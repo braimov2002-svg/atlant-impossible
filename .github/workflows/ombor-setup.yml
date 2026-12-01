@@ -7,7 +7,7 @@ name: Ombor setup files
 on:
   push:
     branches: [main]
-    paths: ['apps/ombor-desktop/**', 'apps/ombor-android/release/**', '.github/workflows/ombor-setup.yml']
+    paths: ['apps/ombor-desktop/**', 'apps/ombor-android/setup/**', '.github/workflows/ombor-setup.yml']
   workflow_dispatch:
 
 permissions:
@@ -58,16 +58,16 @@ jobs:
       contents: write
     steps:
       # The Android file is built and signed by hand (the signing key is not
-      # in the repository) and kept in apps/ombor-android/release.
+      # in the repository) and kept in apps/ombor-android/setup.
       - uses: actions/checkout@v7
         with:
-          sparse-checkout: apps/ombor-android/release
+          sparse-checkout: apps/ombor-android/setup
           sparse-checkout-cone-mode: false
       - uses: actions/download-artifact@v8
         with:
           path: out
           merge-multiple: true
-      - run: cp apps/ombor-android/release/*.apk out/
+      - run: cp apps/ombor-android/setup/*.apk out/
       - env:
           GH_TOKEN: ${{ github.token }}
         run: |

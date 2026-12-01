@@ -743,6 +743,7 @@ def build(lang, passes=2):
     for it in range(passes):
         md_main, labels, figs, tabs = preprocess(lang, abbrev + '\n\n' + main, order, counts)
         counts['figures'], counts['tables'] = len(figs), len(tabs)
+        counts['refs'] = len(order)
         md = '\n\n'.join(ann) + '\n\n' + md_main + '\n\n' + references_md(lang, order)
         # move appendices after the references
         m = re.search(r'^# (APPENDICES|ПРИЛОЖЕНИЯ|ILOVALAR)\b.*$', md, flags=re.M)

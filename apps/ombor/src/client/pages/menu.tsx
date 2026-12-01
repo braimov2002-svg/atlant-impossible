@@ -10,9 +10,11 @@ export function MenuPage() {
   const [saved, setSaved] = useState(false);
   const act = useAction();
   const links: [string, string, Key][] = [
+    // The head of the warehouse hands out roles: first in his menu.
+    ...(user.role === 'admin' ? ([['/users', 'users', 'users']] as [string, string, Key][]) : []),
     ['/requests', 'list', 'requests'], ['/receipts', 'box', 'receipts'], ['/objects', 'building', 'objects'],
     ['/corrections', 'edit', 'corrections'], ['/supply', 'hand', 'supply'], ['/boss', 'bank', 'boss'],
-    ...(user.role === 'admin' ? ([['/users', 'users', 'users'], ['/import', 'upload', 'import']] as [string, string, Key][]) : []),
+    ...(user.role === 'admin' ? ([['/import', 'upload', 'import']] as [string, string, Key][]) : []),
   ];
   const change = () =>
     act.run(() => api('POST', '/auth/me', pw)).then((ok) => { if (ok) { setPw({ current: '', password: '' }); setSaved(true); } });

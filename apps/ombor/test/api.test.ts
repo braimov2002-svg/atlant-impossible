@@ -46,7 +46,7 @@ beforeAll(async () => {
   });
   env = proxy.env;
   stop = proxy.dispose;
-  const sql = ['0001_init.sql', '0002_corrections.sql', '0003_files.sql']
+  const sql = ['0001_init.sql', '0002_corrections.sql', '0003_files.sql', '0004_settings.sql']
     .map((f) => readFileSync(`${root}migrations/${f}`, 'utf8').replace(/--.*$/gm, ''))
     .join('\n');
   for (const stmt of sql.split(';').map((s) => s.trim()).filter(Boolean)) await env.DB.prepare(stmt).run();
@@ -257,6 +257,15 @@ describe('request → payment → receipt', () => {
     expect((await boss('GET', '/dashboard?from=2025-01-01&to=2025-01-31')).body.receipts.count).toBe(0);
     const folders = (await boss('GET', '/objects')).body;
     expect(folders.find((o: any) => o.name === 'Балтон')).toMatchObject({ requests: 3, open_requests: 2, receipts: 3 });
+  });
+
+  it('lets only the head of the warehouse set how often screens refresh', async () => {
+    expect((await boss('GET', '/dashboard')).body.refresh_minutes).toBe(3);
+    expect((await boss('PUT', '/dashboard/refresh', { minutes: 5 })).status).toBe(403);
+    expect((await warehouse('PUT', '/dashboard/refresh', { minutes: 5 })).status).toBe(403);
+    expect((await admin('PUT', '/dashboard/refresh', { minutes: 4 })).status).toBe(400); // not one of the choices
+    expect((await admin('PUT', '/dashboard/refresh', { minutes: 5 })).status).toBe(200);
+    expect((await supply('GET', '/dashboard')).body.refresh_minutes).toBe(5);
   });
 
   it('keeps the receipts journal to the warehouse', async () => {

@@ -1,11 +1,14 @@
 import { useState } from 'react';
+import { REFRESH_CHOICES } from '../../shared/types';
 import { api } from '../api';
+import { refreshNow } from '../refresh';
 import type { Key } from '../i18n';
 import { SETUP_FILES } from '../form';
 import { ErrorLine, Field, Icon, PageHead, useAction, useApp } from '../ui';
 
 export function MenuPage() {
-  const { user, t, lang, setLang, signOut } = useApp();
+  const { user, t, lang, setLang, signOut, refreshMinutes, refreshBadges } = useApp();
+  const setEvery = (minutes: number) => act.run(() => api('PUT', '/dashboard/refresh', { minutes })).then(refreshBadges);
   const [pw, setPw] = useState({ current: '', password: '' });
   const [open, setOpen] = useState<'password' | 'install' | null>(null);
   const [saved, setSaved] = useState(false);
@@ -71,6 +74,23 @@ export function MenuPage() {
               <button className="btn primary" disabled={act.busy}>{t('save')}</button>
             </div>
           </form>
+        )}
+      </div>
+      <div className="card">
+        <div className="line" style={{ alignItems: 'center' }}>
+          <span>
+            <b>{t('auto_refresh')} {refreshMinutes} {t('minutes')}</b>
+          </span>
+          <button className="btn small" onClick={() => { refreshNow(); refreshBadges(); }}>{t('refresh_now')}</button>
+        </div>
+        {/* Only the head of the warehouse chooses the interval; it applies to everyone. */}
+        {user.role === 'admin' && (
+          <label className="field" style={{ marginTop: 10 }}>
+            <span>{t('refresh_every')}</span>
+            <select value={refreshMinutes} disabled={act.busy} onChange={(e) => setEvery(Number(e.target.value))}>
+              {REFRESH_CHOICES.map((m) => <option key={m} value={m}>{m} {t('minutes')}</option>)}
+            </select>
+          </label>
         )}
       </div>
       <button className="btn danger" onClick={signOut}><Icon name="out" size={18} /> {t('sign_out')}</button>

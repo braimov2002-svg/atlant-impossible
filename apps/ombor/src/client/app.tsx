@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState, type ReactNode } from 'react';
 import type { Lang, User } from '../shared/types';
 import { api } from './api';
 import { translator, type Key } from './i18n';
+import { hasNewVersion, onRefresh, setRefreshMinutes } from './refresh';
 import { BossPage } from './pages/boss';
 import { CorrectionsPage } from './pages/corrections';
 import { HomePage } from './pages/home';
@@ -72,6 +73,7 @@ export function App() {
   const [lang, setLangState] = useState<Lang>(() => (localStorage.getItem('ombor_lang') === 'ru' ? 'ru' : 'uz'));
   const [badges, setBadges] = useState<Badges>({ pending: 0, to_pay: 0, open_requests: 0 });
   const [online, setOnline] = useState(navigator.onLine);
+  const [minutes, setMinutes] = useState(3);
   const route = useRoute();
 
   const loadState = useCallback(() => {
@@ -86,7 +88,11 @@ export function App() {
   }, []);
 
   const refreshBadges = useCallback(() => {
-    api('GET', '/dashboard').then((d) => setBadges(d.badges), () => {});
+    api('GET', '/dashboard').then((d) => {
+      setBadges(d.badges);
+      setRefreshMinutes(d.refresh_minutes);
+      setMinutes(d.refresh_minutes);
+    }, () => {});
   }, []);
 
   useEffect(loadState, [loadState]);
@@ -104,13 +110,16 @@ export function App() {
   }, []);
 
   const user = state?.user ?? null;
-  // Counters on the menu: on sign-in, on every page change, and once a minute.
+  // Counters on the menu: on sign-in, on every page change, and every few minutes.
   useEffect(() => {
     if (!user) return;
     refreshBadges();
-    const timer = setInterval(refreshBadges, 60_000);
-    return () => clearInterval(timer);
+    return onRefresh(refreshBadges);
   }, [user, route, refreshBadges]);
+
+  // A newer version of the site: offer it, never reload under someone typing.
+  const [stale, setStale] = useState(false);
+  useEffect(() => onRefresh(() => void hasNewVersion().then((yes) => yes && setStale(true))), []);
 
   const t = translator(lang);
   useEffect(() => {
@@ -145,7 +154,7 @@ export function App() {
   const current = `/${route.split('?')[0].split('/').filter(Boolean)[0] ?? ''}`;
 
   return (
-    <Ctx.Provider value={{ user, lang, t, badges, refreshBadges, setLang, signOut }}>
+    <Ctx.Provider value={{ user, lang, t, badges, refreshMinutes: minutes, refreshBadges, setLang, signOut }}>
       <div className="shell">
         <header className="top">
           <a className="brand" href="#/">
@@ -172,7 +181,15 @@ export function App() {
             </a>
           ))}
         </nav>
-        <main className="main" key={route}>{page(route, user)}</main>
+        <main className="main" key={route}>
+          {stale && (
+            <button className="card line no-print update" onClick={() => window.location.reload()}>
+              <span><b>{t('new_version')}</b><br /><small>{t('new_version_hint')}</small></span>
+              <span className="btn accent small">{t('update_now')}</span>
+            </button>
+          )}
+          {page(route, user)}
+        </main>
       </div>
     </Ctx.Provider>
   );

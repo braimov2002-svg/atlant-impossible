@@ -15,7 +15,7 @@ export function RequestList({ objectId }: { objectId?: number }) {
   const [q, setQ] = useState(''); // typed text, applied after a short pause
   const [limit, setLimit] = useState(PAGE);
   useEffect(() => {
-    const timer = setTimeout(() => setF((x) => ({ ...x, q })), 300);
+    const timer = setTimeout(() => setF((x) => (x.q === q ? x : { ...x, q })), 300);
     return () => clearTimeout(timer);
   }, [q]);
   const list = useLoad(

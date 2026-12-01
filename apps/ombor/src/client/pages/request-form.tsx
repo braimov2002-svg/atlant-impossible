@@ -48,7 +48,8 @@ export function RequestFormPage({ id }: { id?: number }) {
     const ok = await act.run(async () => {
       const saved = id ? (await api('PUT', `/requests/${id}`, body), { id }) : await api('POST', '/requests', body);
       refreshBadges();
-      go(`/requests/${saved.id}`);
+      // A new request opens as the finished form, ready to download as PDF.
+      go(id ? `/requests/${saved.id}` : `/requests/${saved.id}/form?new=1`);
     });
     return ok;
   };

@@ -178,6 +178,7 @@ export function RequestDetailPage({ id }: { id: number }) {
                 </p>
                 {r.note && <p className="muted" style={{ marginTop: 4 }}>{r.note}</p>}
                 <div className="row">
+                  <a className="btn primary" href={`#/requests/${id}/form`}><Icon name="file" size={18} /> {t('ready_form')}</a>
                   <button className="btn accent" disabled={act.busy} onClick={() => act.run(async () => (await pdf()).downloadRequestPdf(id, t))}>
                     <Icon name="download" size={18} /> {t('pdf')}
                   </button>
@@ -283,7 +284,7 @@ export function RequestDetailPage({ id }: { id: number }) {
                 </div>
               )}
             </div>
-            <PrintSheet r={r} />
+            <FormSheet r={r} printOnly />
           </>
         );
       }}
@@ -291,11 +292,11 @@ export function RequestDetailPage({ id }: { id: number }) {
   );
 }
 
-/** The paper form of a request, shown only when printing. Same layout as the PDF. */
-function PrintSheet({ r }: { r: RequestDetail }) {
+/** The request in the company's form. Same layout as the PDF. */
+export function FormSheet({ r, printOnly }: { r: RequestDetail; printOnly?: boolean }) {
   const blank = Math.max(0, FORM_MIN_ROWS - r.items.length);
   return (
-    <div className="print-only sheet">
+    <div className={printOnly ? 'print-only sheet' : 'sheet'}>
       <div className="sheet-head">
         <img src="/logo.png" alt="Atlant Construction" />
         <h2>ЗАЯВКА</h2>

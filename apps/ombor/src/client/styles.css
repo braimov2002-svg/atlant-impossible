@@ -205,6 +205,23 @@ textarea { min-height: 70px; resize: vertical; }
 progress { width: 100%; height: 10px; }
 
 /* ---------- printing a request ---------- */
+/* ---------- the request form (the company's own layout): on screen and on paper ---------- */
+.sheet { background: #fff; color: #000; font-size: 12px; }
+.sheet-head { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #f07d14; padding-bottom: 6px; }
+.sheet-head img { height: 64px; }
+.sheet-head div { text-align: right; line-height: 1.5; }
+.sheet h2 { font-size: 26px; margin: 0; color: #12265c; letter-spacing: 0.04em; }
+.sheet thead th { text-align: center; background: #eef0f5; }
+.sheet table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+.sheet th, .sheet td { border: 1px solid #000; padding: 4px 6px; text-align: left; vertical-align: top; }
+.sheet th { font-size: 11px; }
+.sheet .signs { display: flex; justify-content: space-between; gap: 24px; margin-top: 18px; }
+.sheet .signs div { flex: 1; text-align: center; display: flex; flex-direction: column; gap: 4px; }
+.sheet .signs i { border-bottom: 1px solid #000; height: 26px; }
+.sheet .signs b, .sheet .signs span { display: block; }
+/* On screen the form is a fixed-width page, scaled down to fit a phone. */
+.sheet-view { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; margin-bottom: 12px; }
+.sheet-view .sheet { padding: 20px; }
 .print-only { display: none; }
 @media print {
   .top, .nav, .no-print { display: none !important; }
@@ -212,17 +229,9 @@ progress { width: 100%; height: 10px; }
   .main { max-width: none; padding: 0; }
   body { background: #fff; font-size: 12px; }
   .print-only { display: block; }
-  .sheet-head { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #f07d14; padding-bottom: 6px; }
-  .sheet-head img { height: 64px; }
-  .sheet-head div { text-align: right; line-height: 1.5; }
-  .sheet h2 { font-size: 26px; margin: 0; color: #12265c; letter-spacing: 0.04em; }
-  .sheet thead th { text-align: center; background: #eef0f5; }
-  .sheet table { width: 100%; border-collapse: collapse; margin-top: 12px; }
-  .sheet th, .sheet td { border: 1px solid #000; padding: 4px 6px; text-align: left; vertical-align: top; }
-  .sheet th { font-size: 11px; }
-  .sheet .signs { display: flex; justify-content: space-between; gap: 24px; margin-top: 18px; }
-  .sheet .signs div { flex: 1; text-align: center; display: flex; flex-direction: column; gap: 4px; }
-  .sheet .signs i { border-bottom: 1px solid #000; height: 26px; }
+  .sheet-view { border: 0; border-radius: 0; overflow: visible; height: auto !important; }
+  .sheet-view > div { transform: none !important; width: auto !important; }
+  .sheet-view .sheet { padding: 0; }
   @page { size: A4 landscape; margin: 12mm; }
 }
 

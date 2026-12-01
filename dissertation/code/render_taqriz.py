@@ -11,7 +11,14 @@ SAMPLE = '/tmp/claude-0/-home-user-atlant-impossible/a3417e0c-827d-5a22-9511-48e
 rev = json.load(open(sys.argv[1], encoding='utf-8'))
 out = sys.argv[2]
 
-doc = docx.Document(SAMPLE)                 # page setup A4, margins 3/2/2/2 cm
+import os
+if os.path.exists(SAMPLE):
+    doc = docx.Document(SAMPLE)             # page setup A4, margins 3/2/2/2 cm
+else:                                       # same page setup without the sample file
+    doc = docx.Document()
+    for sec in doc.sections:
+        sec.page_width, sec.page_height = Cm(21.0), Cm(29.7)
+        sec.left_margin, sec.right_margin, sec.top_margin, sec.bottom_margin = Cm(3), Cm(2), Cm(2), Cm(2)
 body = doc.element.body
 for el in list(body):
     if el.tag != qn('w:sectPr'):

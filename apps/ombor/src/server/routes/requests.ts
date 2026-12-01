@@ -85,12 +85,16 @@ app.get('/', async (c) => {
   const limit = Math.min(Number(c.req.query('limit')) || 50, 200);
   const offset = Math.max(Number(c.req.query('offset')) || 0, 0);
   const w = `WHERE ${where.join(' AND ')}`;
-  const rows = await all<RequestSummary>(
-    c.env.DB, `${SUMMARY} ${w} ORDER BY r.date DESC, r.id DESC LIMIT ${limit} OFFSET ${offset}`, ...p,
+  const from = 'FROM requests r LEFT JOIN objects o ON o.id = r.object_id';
+  // First only the ids of this page, then the details (item counts, sums)
+  // for those rows alone.
+  const ids = await all<{ id: number }>(
+    c.env.DB, `SELECT r.id ${from} ${w} ORDER BY r.date DESC, r.id DESC LIMIT ${limit} OFFSET ${offset}`, ...p,
   );
-  const total = await first<{ n: number }>(
-    c.env.DB, `SELECT count(*) n FROM requests r LEFT JOIN objects o ON o.id = r.object_id ${w}`, ...p,
+  const rows = ids.length === 0 ? [] : await all<RequestSummary>(
+    c.env.DB, `${SUMMARY} WHERE r.id IN (${ids.map((r) => r.id).join(',')}) ORDER BY r.date DESC, r.id DESC`,
   );
+  const total = await first<{ n: number }>(c.env.DB, `SELECT count(*) n ${from} ${w}`, ...p);
   return c.json({ rows, total: total!.n });
 });
 

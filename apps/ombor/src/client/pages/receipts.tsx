@@ -82,7 +82,7 @@ export function ReceiptsJournal({ objectId = '', missing }: { objectId?: string;
   const [editing, setEditing] = useState<Receipt | 'new' | null>(null);
   const act = useAction();
   useEffect(() => {
-    const timer = setTimeout(() => setF((x) => (x.q === q ? x : { ...x, q })), 300);
+    const timer = setTimeout(() => setF((x) => (x.q === q ? x : { ...x, q })), 500);
     return () => clearTimeout(timer);
   }, [q]);
   useEffect(() => setF((x) => ({ ...x, missing: missing ?? x.missing })), [missing]);

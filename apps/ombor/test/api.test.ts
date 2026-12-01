@@ -46,10 +46,11 @@ beforeAll(async () => {
   });
   env = proxy.env;
   stop = proxy.dispose;
-  const sql = ['0001_init.sql', '0002_corrections.sql', '0003_files.sql', '0004_settings.sql']
+  const sql = ['0001_init.sql', '0002_corrections.sql', '0003_files.sql', '0004_settings.sql', '0005_light.sql']
     .map((f) => readFileSync(`${root}migrations/${f}`, 'utf8').replace(/--.*$/gm, ''))
     .join('\n');
-  for (const stmt of sql.split(';').map((s) => s.trim()).filter(Boolean)) await env.DB.prepare(stmt).run();
+  // Statements end at a line end; a trigger keeps its inner ';' on one line.
+  for (const stmt of sql.split(/;[ \t]*(?:\n|$)/).map((s) => s.trim()).filter(Boolean)) await env.DB.prepare(stmt).run();
 }, 60_000);
 
 afterAll(() => stop?.());
@@ -268,6 +269,22 @@ describe('request → payment → receipt', () => {
     expect((await supply('GET', '/dashboard')).body.refresh_minutes).toBe(5);
   });
 
+  it('tells the apps when something changed, and only then', async () => {
+    const a = (await boss('GET', '/dashboard/badges')).body;
+    expect(a).toMatchObject({ refresh_minutes: 5, badges: { pending: 0, to_pay: 0, open_requests: 2 } });
+    expect((await boss('GET', '/dashboard/badges')).body.rev).toBe(a.rev); // reading changes nothing
+    const id = (await warehouse('POST', '/receipts', { date: '2026-11-26', name: 'Леска', unit: 'шт', qty: 5, price: 1000 })).body.id;
+    const b = (await boss('GET', '/dashboard/badges')).body;
+    expect(b.rev).not.toBe(a.rev);
+    // Cached totals follow the change at once.
+    const before = (await boss('GET', '/receipts')).body;
+    await warehouse('DELETE', `/receipts/${id}`);
+    const after = (await boss('GET', '/receipts')).body;
+    expect(after.total).toBe(before.total - 1);
+    expect(after.sum).toBe(before.sum - 5000);
+    expect((await boss('GET', '/dashboard/badges')).body.rev).not.toBe(b.rev);
+  });
+
   it('keeps the receipts journal to the warehouse', async () => {
     const row = { date: '2026-11-25', name: 'Гвоздь 80', unit: 'кг', qty: 20, price: 11000.64, supplier: 'MIX SAVDO' };
     expect((await supply('POST', '/receipts', row)).status).toBe(403);
@@ -276,13 +293,13 @@ describe('request → payment → receipt', () => {
     expect((await warehouse('PUT', `/receipts/${id}`, { ...row, qty: 25, price: '' })).status).toBe(200);
     const got = (await boss('GET', '/receipts?q=ГВОЗДЬ')).body.rows[0];
     expect(got).toMatchObject({ qty: 25, price: null });
-    expect((await boss('GET', '/names?q=гвоз')).body).toEqual([{ name: 'Гвоздь 80', unit: 'кг' }]);
+    expect((await boss('GET', '/names')).body).toContainEqual({ name: 'Гвоздь 80', unit: 'кг' });
     expect((await boss('GET', '/receipts?missing=price')).body.rows.map((r: any) => r.name)).toEqual(['Гвоздь 80']);
     expect((await boss('GET', '/receipts?missing=supplier')).body.total).toBe(0);
     // Saving again with nothing changed is not a correction.
     await warehouse('PUT', `/receipts/${id}`, { ...row, qty: 25, price: '' });
     expect((await warehouse('DELETE', `/receipts/${id}?reason=${encodeURIComponent('икки марта киритилган')}`)).status).toBe(200);
-    const log = (await boss('GET', '/receipts/corrections')).body;
+    const log = (await boss('GET', '/receipts/corrections')).body.filter((k: any) => k.name === 'Гвоздь 80');
     expect(log.map((k: any) => k.action)).toEqual(['delete', 'edit']);
     expect(log[0]).toMatchObject({ name: 'Гвоздь 80', reason: 'икки марта киритилган', user: 'ombor' });
     expect(JSON.parse(log[1].changes)).toEqual({ qty: [20, 25], price: [11000.64, null] });

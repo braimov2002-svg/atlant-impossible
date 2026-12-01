@@ -1,21 +1,31 @@
 /**
- * Keeps every open screen fresh: all lists and counters reload themselves
- * every few minutes (three unless the head of the warehouse chose otherwise),
- * and at once when the app comes back to the front after being away longer.
+ * Keeps every open screen fresh. Every few minutes (three unless the head of
+ * the warehouse chose otherwise), and when the app comes back to the front,
+ * the app asks the server whether anything changed; open lists reload only
+ * if it did. That keeps an idle screen from re-reading the whole database.
  */
 let everyMs = 3 * 60 * 1000;
 const listeners = new Set<() => void>();
+let probe: (() => void) | null = null;
 let last = Date.now();
 let timer: ReturnType<typeof setInterval> | undefined;
 
 function tick() {
   if (document.hidden) return; // nobody is looking; catch up when they return
-  refreshNow();
+  last = Date.now();
+  // The app asks the server one small question; it calls refreshNow()
+  // itself if the answer shows that something changed.
+  if (probe) probe();
+  else refreshNow();
 }
 
-/** Reloads every open list and counter right away. */
+/** What to do on every tick (set once by the app). */
+export function setProbe(fn: (() => void) | null) {
+  probe = fn;
+}
+
+/** Reloads every open list right away. */
 export function refreshNow() {
-  last = Date.now();
   for (const fn of [...listeners]) fn();
 }
 
@@ -36,7 +46,7 @@ if (typeof window !== 'undefined') {
   window.addEventListener('online', tick);
 }
 
-/** Calls `fn` on every refresh; returns the function that stops it. */
+/** Calls `fn` whenever open lists should reload; returns the function that stops it. */
 export function onRefresh(fn: () => void) {
   listeners.add(fn);
   return () => {

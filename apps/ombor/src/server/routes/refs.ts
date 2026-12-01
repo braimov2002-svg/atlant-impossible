@@ -1,21 +1,34 @@
 import { Hono } from 'hono';
 import { only } from '../auth';
-import { all, bad, first, lc, like, need, run, text, type Env } from '../db';
+import { all, bad, cached, first, lc, need, run, text, type Env } from '../db';
 
 const app = new Hono<Env>();
 
 // Objects with what was requested and received for each: the "folders".
 app.get('/objects', async (c) =>
   c.json(
-    await all(
-      c.env.DB,
-      `SELECT o.id, o.name, o.prefix, o.active,
-              (SELECT count(*) FROM requests r WHERE r.object_id = o.id) AS requests,
-              (SELECT count(*) FROM requests r WHERE r.object_id = o.id AND r.status != 'received') AS open_requests,
-              (SELECT count(*) FROM receipts x WHERE x.object_id = o.id) AS receipts,
-              (SELECT coalesce(sum(x.qty * x.price), 0) FROM receipts x WHERE x.object_id = o.id) AS sum
-         FROM objects o ORDER BY o.active DESC, o.name`,
-    ),
+    await cached(c.env.DB, 'objects', async () => {
+      const db = c.env.DB;
+      const objects = await all<{ id: number; name: string; prefix: string; active: number }>(
+        db, 'SELECT id, name, prefix, active FROM objects ORDER BY active DESC, name',
+      );
+      // One walk over each table instead of four lookups per object.
+      const req = await all<{ object_id: number; n: number; open: number }>(
+        db, `SELECT object_id, count(*) AS n, sum(status != 'received') AS open FROM requests GROUP BY object_id`,
+      );
+      const rec = await all<{ object_id: number; n: number; sum: number }>(
+        db, 'SELECT object_id, count(*) AS n, coalesce(sum(qty * price), 0) AS sum FROM receipts GROUP BY object_id',
+      );
+      const r = new Map(req.map((x) => [x.object_id, x]));
+      const x = new Map(rec.map((y) => [y.object_id, y]));
+      return objects.map((o) => ({
+        ...o,
+        requests: r.get(o.id)?.n ?? 0,
+        open_requests: r.get(o.id)?.open ?? 0,
+        receipts: x.get(o.id)?.n ?? 0,
+        sum: x.get(o.id)?.sum ?? 0,
+      }));
+    }),
   ),
 );
 
@@ -55,22 +68,25 @@ app.post('/objects/:id/merge', only('boss'), async (c) => {
   return c.json({ ok: true });
 });
 
-app.get('/suppliers', async (c) => c.json(await all(c.env.DB, 'SELECT id, name FROM suppliers ORDER BY name')));
+app.get('/suppliers', async (c) =>
+  c.json(await cached(c.env.DB, 'suppliers', () => all(c.env.DB, 'SELECT id, name FROM suppliers ORDER BY name'))),
+);
 
-// Material names already used, for suggestions while typing.
-app.get('/names', async (c) => {
-  const q = text(c.req.query('q'), 80);
-  if (q.length < 2) return c.json([]);
-  return c.json(
-    await all(
-      c.env.DB,
-      `SELECT name, max(unit) AS unit FROM (
-         SELECT name, unit FROM receipts WHERE search LIKE ?1 ESCAPE '\\'
-         UNION ALL SELECT name, unit FROM request_items WHERE name_lc LIKE ?1 ESCAPE '\\')
-        GROUP BY name ORDER BY name LIMIT 8`,
-      like(q),
+// Every material name already used, with its unit. The browser keeps the
+// list and filters it while the person types, so typing costs no queries.
+app.get('/names', async (c) =>
+  c.json(
+    await cached(
+      c.env.DB, 'names',
+      () => all(
+        c.env.DB,
+        `SELECT name, max(unit) AS unit FROM (
+           SELECT name, unit FROM receipts UNION ALL SELECT name, unit FROM request_items)
+          GROUP BY name ORDER BY name`,
+      ),
+      { maxAge: 3600 },
     ),
-  );
-});
+  ),
+);
 
 export default app;

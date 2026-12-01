@@ -1,7 +1,7 @@
 import { Hono } from 'hono';
 import type { Receipt } from '../../shared/types';
 import { only } from '../auth';
-import { all, bad, date, first, lc, like, need, num, refId, run, text, type Env } from '../db';
+import { all, bad, cached, date, first, lc, like, need, num, refId, run, text, type Env } from '../db';
 import { refreshStatus } from './requests';
 
 const app = new Hono<Env>();
@@ -46,18 +46,21 @@ app.get('/', async (c) => {
   // The Excel report asks for everything in the period at once.
   const limit = Math.min(Number(c.req.query('limit')) || 50, 20000);
   const offset = Math.max(Number(c.req.query('offset')) || 0, 0);
-  const from = `FROM receipts x LEFT JOIN objects o ON o.id = x.object_id LEFT JOIN suppliers s ON s.id = x.supplier_id
-               WHERE ${where.join(' AND ')}`;
-  const rows = await all<Receipt>(
-    c.env.DB,
-    `SELECT x.id, x.date, x.code, x.object_id, o.name AS object, x.request_item_id, x.name, x.unit, x.qty, x.price,
-            s.name AS supplier, x.buyer, x.contract_no, x.invoice_no, x.vehicle, x.vehicle_date, x.currency, x.note
-       ${from} ORDER BY x.date DESC, x.id DESC LIMIT ${limit} OFFSET ${offset}`,
-    ...p,
+  const filter = `FROM receipts x WHERE ${where.join(' AND ')}`;
+  // First only the ids of the rows on this page, then their details: the
+  // names of objects and suppliers are looked up for 50 rows, not for all.
+  const ids = await all<{ id: number }>(
+    c.env.DB, `SELECT x.id ${filter} ORDER BY x.date DESC, x.id DESC LIMIT ${limit} OFFSET ${offset}`, ...p,
   );
-  const tot = await first<{ n: number; sum: number }>(
-    c.env.DB, `SELECT count(*) n, coalesce(sum(x.qty * x.price), 0) sum ${from}`, ...p,
+  const rows = ids.length === 0 ? [] : await all<Receipt>(
+    c.env.DB, `${SELECT} WHERE x.id IN (${ids.map((r) => r.id).join(',')}) ORDER BY x.date DESC, x.id DESC`,
   );
+  const total = () => first<{ n: number; sum: number }>(
+    c.env.DB, `SELECT count(*) n, coalesce(sum(x.qty * x.price), 0) sum ${filter}`, ...p,
+  );
+  // The total walks every matching row, so it is kept until the data
+  // changes (except while searching, where every text is different).
+  const tot = q ? await total() : await cached(c.env.DB, `receipts_total:${JSON.stringify(p.slice(1))}:${missing ?? ''}:${where.length}`, total);
   return c.json({ rows, total: tot!.n, sum: tot!.sum });
 });
 

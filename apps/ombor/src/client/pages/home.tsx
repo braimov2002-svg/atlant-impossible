@@ -34,6 +34,15 @@ export function HomePage() {
           </div>
         )}
       </Loaded>
+      {user.role === 'admin' && (
+        <a className="card line" href="#/users" style={{ alignItems: 'center' }}>
+          <span className="line" style={{ alignItems: 'center', justifyContent: 'flex-start' }}>
+            <Icon name="users" size={26} />
+            <span><b>{t('users')}</b><br /><small className="muted">{t('users_sub')}</small></span>
+          </span>
+          <Icon name="plus" />
+        </a>
+      )}
       <div className="line" style={{ alignItems: 'center' }}>
         <h2>{t('objects')}</h2>
         <a className="btn small" href="#/objects"><Icon name="folder" size={16} /> {t('all')}</a>

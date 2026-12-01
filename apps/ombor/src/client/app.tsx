@@ -12,6 +12,7 @@ import { ObjectPage, ObjectsPage } from './pages/objects';
 import { ReceiptsPage } from './pages/receipts';
 import { ReceivePage } from './pages/receive';
 import { RequestDetailPage } from './pages/request-detail';
+import { RequestReadyPage } from './pages/request-ready';
 import { RequestFormPage } from './pages/request-form';
 import { RequestsPage } from './pages/requests';
 import { SupplyPage } from './pages/supply';
@@ -51,6 +52,7 @@ function page(route: string, user: User): ReactNode {
     if (seg[1] === 'new') return <RequestFormPage />;
     if (id && seg[2] === 'edit') return <RequestFormPage id={id} />;
     if (id && seg[2] === 'receive') return <ReceivePage id={id} />;
+    if (id && seg[2] === 'form') return <RequestReadyPage id={id} fresh={route.includes('new=1')} />;
     if (id) return <RequestDetailPage id={id} />;
     return <RequestsPage />;
   }

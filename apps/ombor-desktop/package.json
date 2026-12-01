@@ -1,0 +1,52 @@
+{
+  "name": "@atlant/ombor-desktop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Омбор бошқаруви — ООО «Atlant Construction»",
+  "author": "Atlant Construction",
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --publish never"
+  },
+  "devDependencies": {
+    "electron": "44.7.0",
+    "electron-builder": "26.17.0"
+  },
+  "build": {
+    "appId": "uz.atlant.ombor",
+    "productName": "Ombor",
+    "executableName": "Ombor",
+    "copyright": "Copyright © 2026 Atlant Construction",
+    "electronVersion": "44.7.0",
+    "directories": { "output": "release", "buildResources": "build" },
+    "files": ["main.cjs", "offline.html", "package.json"],
+    "asar": true,
+    "npmRebuild": false,
+    "publish": null,
+    "win": {
+      "icon": "build/icon.png",
+      "target": [{ "target": "nsis", "arch": ["x64"] }]
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Омбор",
+      "runAfterFinish": true,
+      "artifactName": "Ombor-Windows-Setup.${ext}"
+    },
+    "mac": {
+      "category": "public.app-category.business",
+      "icon": "build/icon.png",
+      "target": [{ "target": "dmg", "arch": ["universal"] }],
+      "artifactName": "Ombor-mac.${ext}",
+      "identity": "-",
+      "hardenedRuntime": false,
+      "gatekeeperAssess": false,
+      "notarize": false,
+      "minimumSystemVersion": "12.0"
+    }
+  }
+}

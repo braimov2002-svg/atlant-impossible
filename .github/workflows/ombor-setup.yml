@@ -1,0 +1,81 @@
+name: Ombor setup files
+
+# Builds the Windows and macOS installers of the Ombor desktop program
+# (apps/ombor-desktop) and puts them in the "ombor-setup" release, next to
+# the Android file. That release is the folder people download from.
+
+on:
+  push:
+    branches: [main]
+    paths: ['apps/ombor-desktop/**', 'apps/ombor-android/setup/**', '.github/workflows/ombor-setup.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ombor-setup
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: ${{ matrix.name }} installer
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: Windows, os: windows-2025, args: --win }
+          - { name: macOS, os: macos-26, args: --mac }
+    env:
+      # No Apple certificate: build.mac.identity "-" signs ad-hoc.
+      CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Build the installer
+        run: npm run dist -w @atlant/ombor-desktop -- ${{ matrix.args }}
+      - uses: actions/upload-artifact@v7
+        with:
+          name: Ombor-${{ matrix.name }}
+          path: |
+            apps/ombor-desktop/release/*.exe
+            apps/ombor-desktop/release/*.dmg
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
+
+  release:
+    name: Put the installers in the ombor-setup release
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      # The Android file is built and signed by hand (the signing key is not
+      # in the repository) and kept in apps/ombor-android/setup.
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: apps/ombor-android/setup
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v8
+        with:
+          path: out
+          merge-multiple: true
+      - run: cp apps/ombor-android/setup/*.apk out/
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Not marked "latest": that stays with the OvozYoz releases, whose
+          # download links point at releases/latest.
+          if ! gh release view ombor-setup --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+            gh release create ombor-setup --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest=false \
+              --title "Омбор — ўрнатувчи файллар" \
+              --notes "Омбор бошқаруви тизими учун ўрнатувчилар: Windows, macOS ва Android. Сайт: https://ombor.braimov2002.workers.dev"
+          fi
+          gh release upload ombor-setup out/* --repo "$GITHUB_REPOSITORY" --clobber

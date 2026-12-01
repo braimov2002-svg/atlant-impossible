@@ -12,7 +12,7 @@ function UserForm({ user, onDone }: { user?: User; onDone: (saved: boolean) => v
   return (
     <form className="card form" onSubmit={(e) => { e.preventDefault(); void save(); }}>
       <Field label={t('full_name')}><input value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} required /></Field>
-      <Field label={t('role')}>
+      <Field label={t('role')} hint={t(`can_${f.role}` as Key)}>
         <select value={f.role} onChange={(e) => setF({ ...f, role: e.target.value as Role })}>
           {ROLES.map((r) => <option key={r} value={r}>{t(`role_${r}` as Key)}</option>)}
         </select>
@@ -39,32 +39,53 @@ function UserForm({ user, onDone }: { user?: User; onDone: (saved: boolean) => v
   );
 }
 
+/** Role distribution: the head of the warehouse adds people and decides what each may do. */
 export function UsersPage() {
-  const { t } = useApp();
+  const { user: me, t } = useApp();
   const q = useLoad(() => api<User[]>('GET', '/users'), []);
   const [editing, setEditing] = useState<User | 'new' | null>(null);
+  const act = useAction();
   const done = (saved: boolean) => { setEditing(null); if (saved) q.reload(); };
+  // Changing the role right in the list, without opening the form.
+  const setRole = (u: User, role: Role) =>
+    act.run(() => api('PUT', `/users/${u.id}`, { name: u.name, role, active: !!u.active })).then(() => q.reload());
   return (
     <>
-      <PageHead back="/menu" title={t('users')}>
+      <PageHead back="/menu" title={t('users')} sub={t('users_sub')}>
         {!editing && <button className="btn primary" onClick={() => setEditing('new')}><Icon name="plus" size={18} /> {t('new_user')}</button>}
       </PageHead>
       {editing && <UserForm key={editing === 'new' ? 'new' : editing.id} user={editing === 'new' ? undefined : editing} onDone={done} />}
+      <ErrorLine text={act.error} />
       <Loaded q={q}>
         {(rows) => (
-          <div className="card flush list">
-            {rows.map((u) => (
-              <div key={u.id} className="line" style={{ alignItems: 'center' }}>
-                <div>
-                  <b>{u.name}</b> {!u.active && <span className="tag">{t('disabled')}</span>}
-                  <div className="meta"><span>{u.login}</span><span>{t(`role_${u.role}` as Key)}</span></div>
+          <>
+            <p className="muted" style={{ margin: '0 2px 8px' }}>{rows.filter((u) => u.active).length} {t('users_count')}</p>
+            <div className="card flush list">
+              {rows.map((u) => (
+                <div key={u.id}>
+                  <div className="line" style={{ alignItems: 'center' }}>
+                    <div>
+                      <b>{u.name}</b> {!u.active && <span className="tag">{t('disabled')}</span>}
+                      <div className="meta"><span>{t('login')}: {u.login}</span></div>
+                    </div>
+                    <button className="iconbtn" aria-label={`${t('edit')}: ${u.name}`} onClick={() => { setEditing(u); window.scrollTo(0, 0); }}><Icon name="edit" size={18} /></button>
+                  </div>
+                  <select value={u.role} disabled={act.busy || u.id === me.id} aria-label={`${t('role')}: ${u.name}`} style={{ marginTop: 8 }}
+                    onChange={(e) => setRole(u, e.target.value as Role)}>
+                    {ROLES.map((r) => <option key={r} value={r}>{t(`role_${r}` as Key)}</option>)}
+                  </select>
                 </div>
-                <button className="iconbtn" aria-label={`${t('edit')}: ${u.name}`} onClick={() => { setEditing(u); window.scrollTo(0, 0); }}><Icon name="edit" size={18} /></button>
-              </div>
-            ))}
-          </div>
+              ))}
+            </div>
+          </>
         )}
       </Loaded>
+      <h2>{t('what_roles_can')}</h2>
+      <div className="card flush list">
+        {ROLES.map((r) => (
+          <div key={r}><b>{t(`role_${r}` as Key)}</b><br /><span className="muted">{t(`can_${r}` as Key)}</span></div>
+        ))}
+      </div>
     </>
   );
 }

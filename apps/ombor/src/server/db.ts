@@ -75,4 +75,43 @@ export async function refIds(db: D1Database, table: 'objects' | 'suppliers', nam
 export const lc = (s: string) => s.toLowerCase();
 
 /** A LIKE pattern for the lower-cased columns. */
+/** The change counter: bumped by database triggers on every write to the working tables. */
+export const rev = async (db: D1Database, key: 'rev' | 'rev_data' = 'rev') =>
+  (await first<{ value: string }>(db, 'SELECT value FROM settings WHERE key = ?', key))?.value ?? '0';
+
+/**
+ * Totals that need a walk over a whole table are kept in a small cache and
+ * recomputed only after the data they come from changed, so that a busy day
+ * does not use up the database's free daily read allowance.
+ * `on` says which counter invalidates the entry; `maxAge` (seconds) instead
+ * ignores changes and refreshes purely by age.
+ */
+export async function cached<T>(
+  db: D1Database, key: string, compute: () => Promise<T>, opts: { on?: 'rev' | 'rev_data'; maxAge?: number } = {},
+): Promise<T> {
+  const now = await rev(db, opts.on ?? 'rev_data');
+  // The cache is an economy, never a requirement: if it cannot be read or
+  // written (for example before its table exists), compute the value.
+  const hit = await first<{ rev: string; age: number; value: string }>(
+    db, `SELECT rev, CAST(strftime('%s', 'now') - strftime('%s', made_at) AS INTEGER) AS age, value FROM cache WHERE key = ?`, key,
+  ).catch(noCache);
+  if (hit && (opts.maxAge ? hit.age < opts.maxAge : hit.rev === now)) return JSON.parse(hit.value) as T;
+  const value = await compute();
+  await db.batch([
+    // Entries for periods nobody looks at any more are dropped.
+    db.prepare(`DELETE FROM cache WHERE made_at < datetime('now', '-2 days')`),
+    db.prepare(
+      `INSERT INTO cache (key, rev, made_at, value) VALUES (?1, ?2, datetime('now'), ?3)
+       ON CONFLICT (key) DO UPDATE SET rev = ?2, made_at = datetime('now'), value = ?3`,
+    ).bind(key, now, JSON.stringify(value)),
+  ]).catch(noCache);
+  return value;
+}
+
+/** A missing cache table is not an error; anything else (such as the daily limit) is. */
+function noCache(e: unknown): null {
+  if (/no such table/i.test(String((e as Error)?.message ?? e))) return null;
+  throw e;
+}
+
 export const like = (q: string) => `%${lc(q).replace(/[\\%_]/g, '\\$&')}%`;

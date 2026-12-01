@@ -32,6 +32,10 @@ app.notFound((c) => c.json({ error: 'not_found' }, 404));
 app.onError((err, c) => {
   if (err instanceof HTTPException) return c.json({ error: err.message }, err.status);
   if (err instanceof SyntaxError) return c.json({ error: 'bad_json' }, 400);
+  // The database's free daily allowance is used up; it returns at midnight UTC.
+  if (/exceeded|limit|quota/i.test(String((err as Error)?.message ?? err)) && /D1|daily|row/i.test(String((err as Error)?.message ?? err))) {
+    return c.json({ error: 'quota' }, 503);
+  }
   console.error(err);
   return c.json({ error: 'server_error' }, 500);
 });

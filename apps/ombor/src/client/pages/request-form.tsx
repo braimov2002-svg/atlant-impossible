@@ -14,7 +14,18 @@ export function RequestFormPage({ id }: { id?: number }) {
   const [f, setF] = useState({ number: '', date: today(), object_id: preset, note: '' });
   // A foreman or master asking for materials is the one who ordered them.
   const [items, setItems] = useState<Item[]>([{ ...blank(), ordered_by: ownOnly(user.role) ? user.name : '' }]);
-  const [names, setNames] = useState<{ name: string; unit: string }[]>([]);
+  // Every material name used so far, loaded once; suggestions are picked
+  // from it here, so typing sends nothing to the server.
+  const names = useLoad(() => api<{ name: string; unit: string }[]>('GET', '/names'), []).data ?? [];
+  const suggest = (typed: string) => {
+    const q = typed.trim().toLowerCase();
+    if (q.length < 2) return [];
+    const out: string[] = [];
+    for (const n of names) {
+      if (n.name.toLowerCase().includes(q) && out.push(n.name) >= 8) break;
+    }
+    return out;
+  };
   const [ready, setReady] = useState(!id);
   const objects = useLoad(() => api<ObjectFolder[]>('GET', '/objects'), []);
   const act = useAction();
@@ -40,7 +51,6 @@ export function RequestFormPage({ id }: { id?: number }) {
   const typeName = (i: number, name: string) => {
     const known = names.find((n) => n.name === name);
     setItem(i, known ? { name, unit: known.unit || items[i].unit } : { name });
-    if (name.length >= 2 && !known) api('GET', `/names${qs({ q: name })}`).then(setNames, () => {});
   };
 
   const save = async () => {
@@ -87,7 +97,7 @@ export function RequestFormPage({ id }: { id?: number }) {
               </div>
               <div className="form">
                 <Field label={t('item_name')} wide>
-                  <Suggest id={`names-${i}`} value={it.name} onChange={(v) => typeName(i, v)} options={names.map((n) => n.name)} required={i === 0} />
+                  <Suggest id={`names-${i}`} value={it.name} onChange={(v) => typeName(i, v)} options={suggest(it.name)} required={i === 0} />
                 </Field>
                 <Field label={t('qty')}><input inputMode="decimal" value={it.qty} onChange={(e) => setItem(i, { qty: e.target.value })} required={!!it.name} /></Field>
                 <Field label={t('unit')}><Suggest id="units" value={it.unit} onChange={(v) => setItem(i, { unit: v })} options={UNITS} /></Field>

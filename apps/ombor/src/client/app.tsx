@@ -1,8 +1,8 @@
-import { useCallback, useEffect, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import type { Lang, User } from '../shared/types';
 import { api } from './api';
-import { translator, type Key } from './i18n';
-import { hasNewVersion, onRefresh, setRefreshMinutes } from './refresh';
+import { errorText, translator, type Key } from './i18n';
+import { hasNewVersion, refreshNow, setProbe, setRefreshMinutes } from './refresh';
 import { BossPage } from './pages/boss';
 import { CorrectionsPage } from './pages/corrections';
 import { HomePage } from './pages/home';
@@ -69,7 +69,7 @@ function page(route: string, user: User): ReactNode {
 
 export function App() {
   const [state, setState] = useState<{ needsSetup: boolean; user: User | null } | null>(null);
-  const [failed, setFailed] = useState(false);
+  const [failed, setFailed] = useState<unknown>(null);
   const [lang, setLangState] = useState<Lang>(() => (localStorage.getItem('ombor_lang') === 'ru' ? 'ru' : 'uz'));
   const [badges, setBadges] = useState<Badges>({ pending: 0, to_pay: 0, open_requests: 0 });
   const [online, setOnline] = useState(navigator.onLine);
@@ -77,23 +77,27 @@ export function App() {
   const route = useRoute();
 
   const loadState = useCallback(() => {
-    setFailed(false);
+    setFailed(null);
     api('GET', '/auth/state').then(
       (s) => {
         setState(s);
         if (s.user) setLangState(s.user.lang);
       },
-      () => setFailed(true),
+      (e) => setFailed(e),
     );
   }, []);
 
   const refreshBadges = useCallback(() => {
-    api('GET', '/dashboard').then((d) => {
+    api('GET', '/dashboard/badges').then((d) => {
       setBadges(d.badges);
       setRefreshMinutes(d.refresh_minutes);
       setMinutes(d.refresh_minutes);
+      // Something was written since we last looked: open lists reload.
+      if (seen.current !== null && seen.current !== d.rev) refreshNow();
+      seen.current = d.rev;
     }, () => {});
   }, []);
+  const seen = useRef<string | null>(null);
 
   useEffect(loadState, [loadState]);
   useEffect(() => {
@@ -114,12 +118,18 @@ export function App() {
   useEffect(() => {
     if (!user) return;
     refreshBadges();
-    return onRefresh(refreshBadges);
   }, [user, route, refreshBadges]);
+  useEffect(() => {
+    if (!user) return;
+    setProbe(() => {
+      refreshBadges();
+      void hasNewVersion().then((yes) => yes && setStale(true));
+    });
+    return () => setProbe(null);
+  }, [user, refreshBadges]);
 
   // A newer version of the site: offer it, never reload under someone typing.
   const [stale, setStale] = useState(false);
-  useEffect(() => onRefresh(() => void hasNewVersion().then((yes) => yes && setStale(true))), []);
 
   const t = translator(lang);
   useEffect(() => {
@@ -137,9 +147,9 @@ export function App() {
     return (
       <div className="splash">
         <Logo size={56} />
-        {failed && (
+        {failed != null && (
           <>
-            <p>{t('e_network')}</p>
+            <p>{errorText(failed, t)}</p>
             <button className="btn primary" onClick={loadState}>{t('retry')}</button>
           </>
         )}

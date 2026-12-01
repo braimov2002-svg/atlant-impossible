@@ -114,7 +114,12 @@ export interface Dashboard {
   payments: Record<PaymentStatus, { sum: number; count: number }>;
   objects: { id: number | null; name: string | null; sum: number; count: number }[];
   badges: { pending: number; to_pay: number; open_requests: number };
+  /** How often every screen refreshes itself; set by the head of the warehouse. */
+  refresh_minutes: number;
 }
+
+/** The refresh intervals the head of the warehouse may choose from, in minutes. */
+export const REFRESH_CHOICES = [1, 2, 3, 5, 10, 15, 30];
 
 export interface ObjectFolder {
   id: number;

@@ -1,6 +1,7 @@
 import { Hono } from 'hono';
-import type { Dashboard, PaymentStatus } from '../../shared/types';
-import { all, date, first, type Env } from '../db';
+import { REFRESH_CHOICES, type Dashboard, type PaymentStatus } from '../../shared/types';
+import { only } from '../auth';
+import { all, bad, date, first, run, type Env } from '../db';
 
 const app = new Hono<Env>();
 
@@ -39,13 +40,27 @@ app.get('/', async (c) => {
     from, to,
   );
   const open = await first<{ n: number }>(db, `SELECT count(*) n FROM requests WHERE status != 'received'`);
+  const every = await first<{ value: string }>(db, `SELECT value FROM settings WHERE key = 'refresh_minutes'`);
   const out: Dashboard = {
     receipts: receipts!,
     payments,
     objects,
     badges: { pending: payments.pending.count, to_pay: payments.approved.count, open_requests: open!.n },
+    refresh_minutes: Number(every?.value) || 3,
   };
   return c.json(out);
+});
+
+// The head of the warehouse decides how often everyone's screens refresh.
+app.put('/refresh', only(), async (c) => {
+  const minutes = Number((await c.req.json()).minutes);
+  if (!REFRESH_CHOICES.includes(minutes)) bad('invalid:minutes');
+  await run(
+    c.env.DB,
+    `INSERT INTO settings (key, value) VALUES ('refresh_minutes', ?1) ON CONFLICT (key) DO UPDATE SET value = ?1`,
+    String(minutes),
+  );
+  return c.json({ ok: true });
 });
 
 const z = () => ({ sum: 0, count: 0 });

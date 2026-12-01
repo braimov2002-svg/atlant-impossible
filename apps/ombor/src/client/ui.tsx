@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import { ownOnly, type Lang, type PaymentStatus, type RequestStatus, type User } from '../shared/types';
 import { errorText, type Key, type Tr } from './i18n';
+import { onRefresh } from './refresh';
 
 // --- app-wide state ------------------------------------------------------
 
@@ -15,6 +16,8 @@ export interface AppCtx {
   lang: Lang;
   t: Tr;
   badges: Badges;
+  /** Minutes between automatic refreshes, as set by the head of the warehouse. */
+  refreshMinutes: number;
   refreshBadges: () => void;
   setLang: (l: Lang) => void;
   signOut: () => void;
@@ -62,17 +65,21 @@ export function useRoute() {
 export function useLoad<T>(load: () => Promise<T>, deps: unknown[]) {
   const [state, setState] = useState<{ data?: T; error?: unknown; loading: boolean }>({ loading: true });
   const run = useRef(0);
-  const reload = useCallback(() => {
+  const reload = useCallback((quiet?: unknown) => {
     const id = ++run.current;
-    setState((s) => ({ ...s, loading: true, error: undefined }));
+    // A quiet reload (the three-minute refresh) changes nothing on screen
+    // until the new data is here, and keeps what is shown if it fails.
+    const silent = quiet === true;
+    if (!silent) setState((s) => ({ ...s, loading: true, error: undefined }));
     load().then(
       (data) => id === run.current && setState({ data, loading: false }),
-      (error) => id === run.current && setState({ error, loading: false }),
+      (error) => id === run.current && !silent && setState({ error, loading: false }),
     );
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, deps);
-  useEffect(reload, [reload]);
-  return { ...state, reload };
+  useEffect(() => reload(), [reload]);
+  useEffect(() => onRefresh(() => reload(true)), [reload]);
+  return { ...state, reload: () => reload() };
 }
 
 /** Shows the loading and error states of useLoad, then the content. */

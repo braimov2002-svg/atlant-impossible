@@ -1,0 +1,48 @@
+// The phone app is a thin shell: it opens the Ombor site full-screen in the
+// phone's own Chrome (a "Trusted Web Activity"). All screens, data and
+// updates come from the site, so this app itself rarely needs rebuilding.
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'uz.atlant.ombor'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'uz.atlant.ombor'
+        minSdk 23
+        targetSdk 35
+        versionCode 1
+        versionName '1.0'
+    }
+
+    signingConfigs {
+        // The signing key is not in the repository. Pass it on the command line:
+        //   gradle assembleRelease -Pombor.keystore=/path/ombor.keystore -Pombor.password=...
+        release {
+            if (project.hasProperty('ombor.keystore')) {
+                storeFile file(project.property('ombor.keystore'))
+                storePassword project.property('ombor.password')
+                keyAlias 'ombor'
+                keyPassword project.property('ombor.password')
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (project.hasProperty('ombor.keystore')) signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.5.0'
+}

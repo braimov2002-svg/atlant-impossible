@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { api } from '../api';
 import type { Key } from '../i18n';
+import { SETUP_FILES } from '../form';
 import { ErrorLine, Field, Icon, PageHead, useAction, useApp } from '../ui';
 
 export function MenuPage() {
@@ -43,7 +44,19 @@ export function MenuPage() {
           <Icon name="key" size={18} /> {t('change_password')}
         </button>{' '}
         <button className="btn" onClick={() => setOpen(open === 'install' ? null : 'install')}><Icon name="phone" size={18} /> {t('install')}</button>
-        {open === 'install' && <p className="muted" style={{ marginTop: 10 }}>{t('install_hint')}</p>}
+        {open === 'install' && (
+          <div style={{ marginTop: 12 }}>
+            <b>{t('install_files')}</b>
+            <div className="row" style={{ marginTop: 8 }}>
+              <a className="btn" href={`${SETUP_FILES}/Ombor-Windows-Setup.exe`}><Icon name="download" size={18} /> Windows</a>
+              <a className="btn" href={`${SETUP_FILES}/Ombor-mac.dmg`}><Icon name="download" size={18} /> macOS</a>
+              <a className="btn" href={`${SETUP_FILES}/Ombor-Android.apk`}><Icon name="download" size={18} /> Android</a>
+            </div>
+            <p className="muted" style={{ marginTop: 8 }}>{t('install_android_hint')}</p>
+            <p style={{ marginTop: 12 }}><b>{t('install_browser')}</b></p>
+            <p className="muted">{t('install_hint')}</p>
+          </div>
+        )}
         {open === 'password' && (
           <form className="form" style={{ marginTop: 12 }} onSubmit={(e) => { e.preventDefault(); void change(); }}>
             <Field label={t('current_password')}>

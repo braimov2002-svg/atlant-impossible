@@ -99,3 +99,19 @@ tr.hl td { background: #fbe9cf; font-weight: 700; }
 .d1 { animation-delay: 0.15s; }
 .d2 { animation-delay: 0.3s; }
 .d3 { animation-delay: 0.45s; }
+
+/* medical flow: steps with arrows */
+.flow { display: flex; align-items: stretch; gap: 12px; }
+.step { flex: 1; background: #fffdf8; border: 2px solid var(--line); border-top: 6px solid var(--teal); border-radius: 12px; padding: 24px 22px; display: flex; flex-direction: column; gap: 10px; }
+.step .sn { font-family: var(--serif); font-size: 44px; font-weight: 600; line-height: 1; color: var(--teal); }
+.step h3 { font-size: 27px; }
+.step .sd { font-size: 24px; line-height: 1.35; color: var(--muted); }
+.flow .arr { flex: 0 0 34px; align-self: center; width: 34px; height: 28px; background: var(--amber); }
+.stage { flex: 1; border-radius: 12px; padding: 32px; display: flex; flex-direction: column; gap: 14px; }
+.stage.s1 { background: #e3eef0; }
+.stage.s2 { background: #f6e7cf; }
+.stage.s3 { background: #ecdde0; }
+.stage .tag { font-size: 24px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); }
+.stage p { font-size: 26px; }
+.note { background: #fffdf8; border-left: 6px solid var(--amber); padding: 20px 28px; }
+.note p { font-size: 26px; }

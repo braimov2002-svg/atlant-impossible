@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import type { RequestDetail } from '../../shared/types';
+import type { Contract, RequestDetail } from '../../shared/types';
 import { api } from '../api';
 import { ErrorLine, Field, fmtMoney, fmtQty, go, Loaded, PageHead, Suggest, today, useAction, useApp, useLoad } from '../ui';
 
@@ -8,6 +8,7 @@ export function ReceivePage({ id }: { id: number }) {
   const { t, refreshBadges } = useApp();
   const q = useLoad(() => api<RequestDetail>('GET', `/requests/${id}`), [id]);
   const suppliers = useLoad(() => api<{ name: string }[]>('GET', '/suppliers'), []);
+  const contracts = useLoad(() => api<Contract[]>('GET', '/contracts'), []);
   const [f, setF] = useState({ date: today(), supplier: '', invoice_no: '', contract_no: '', vehicle: '', vehicle_date: '', note: '' });
   const [lines, setLines] = useState<Record<number, { qty?: string; price?: string }>>({});
   const act = useAction();
@@ -38,7 +39,7 @@ export function ReceivePage({ id }: { id: number }) {
                 <Suggest id="suppliers" value={f.supplier} onChange={(v) => setF({ ...f, supplier: v })} options={(suppliers.data ?? []).map((s) => s.name)} />
               </Field>
               <Field label={t('invoice_no')}><input value={f.invoice_no} onChange={set('invoice_no')} /></Field>
-              <Field label={t('contract_no')}><input value={f.contract_no} onChange={set('contract_no')} /></Field>
+              <Field label={t('contract_no')}><Suggest id="contracts" value={f.contract_no} onChange={(v) => setF({ ...f, contract_no: v })} options={(contracts.data ?? []).map((c) => c.number)} /></Field>
               <Field label={t('vehicle')}><input value={f.vehicle} onChange={set('vehicle')} /></Field>
               <Field label={t('vehicle_date')}><input type="date" value={f.vehicle_date} onChange={set('vehicle_date')} /></Field>
               <Field label={t('note')} wide><input value={f.note} onChange={set('note')} /></Field>

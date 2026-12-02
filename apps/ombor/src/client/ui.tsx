@@ -38,6 +38,7 @@ export const can = (u: User) => ({
   markPaid: u.role === 'admin' || u.role === 'supply' || u.role === 'boss',
   objects: u.role === 'admin' || u.role === 'boss',
   admin: u.role === 'admin',
+  contracts: u.role === 'admin' || u.role === 'supply' || u.role === 'warehouse',
 });
 
 // --- navigation: the page lives in the URL hash --------------------------

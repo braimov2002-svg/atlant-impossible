@@ -1,0 +1,179 @@
+import { useState } from 'react';
+import type { Contract, ContractDetail, ObjectFolder, Receipt } from '../../shared/types';
+import { api } from '../api';
+import { can, Empty, ErrorLine, Field, fmtDate, fmtMoney, fmtQty, go, Icon, Loaded, PageHead, Suggest, today, useAction, useApp, useLoad } from '../ui';
+
+/** A contract entered by hand: adding it, or changing one. */
+function ContractForm({ contract, onDone }: { contract?: Contract; onDone: (saved: boolean) => void }) {
+  const { t } = useApp();
+  const [f, setF] = useState({
+    number: contract?.number ?? '',
+    date: contract?.date ?? today(),
+    supplier: contract?.supplier ?? '',
+    object_id: String(contract?.object_id ?? ''),
+    amount: contract?.amount != null ? String(contract.amount) : '',
+    note: contract?.note ?? '',
+  });
+  const suppliers = useLoad(() => api<{ name: string }[]>('GET', '/suppliers'), []);
+  const objects = useLoad(() => api<ObjectFolder[]>('GET', '/objects'), []);
+  const act = useAction();
+  const save = () =>
+    act.run(() => (contract ? api('PUT', `/contracts/${contract.id}`, f) : api('POST', '/contracts', f))).then((ok) => ok && onDone(true));
+  return (
+    <form className="card form" onSubmit={(e) => { e.preventDefault(); void save(); }}>
+      <h2 className="wide" style={{ margin: 0 }}>{t(contract ? 'edit_contract' : 'new_contract')}</h2>
+      <Field label={t('contract_number')}>
+        <input value={f.number} onChange={(e) => setF({ ...f, number: e.target.value })} required />
+      </Field>
+      <Field label={t('date')}>
+        <input type="date" value={f.date} onChange={(e) => setF({ ...f, date: e.target.value })} required />
+      </Field>
+      <Field label={t('supplier')}>
+        <Suggest id="contract-suppliers" value={f.supplier} onChange={(v) => setF({ ...f, supplier: v })}
+          options={(suppliers.data ?? []).map((s) => s.name)} />
+      </Field>
+      <Field label={t('object')}>
+        <select value={f.object_id} onChange={(e) => setF({ ...f, object_id: e.target.value })}>
+          <option value="" />
+          {(objects.data ?? []).filter((o) => o.active || String(o.id) === f.object_id).map((o) => (
+            <option key={o.id} value={o.id}>{o.name}</option>
+          ))}
+        </select>
+      </Field>
+      <Field label={`${t('contract_amount')}, ${t('sum_unit')}`}>
+        <input inputMode="decimal" value={f.amount} onChange={(e) => setF({ ...f, amount: e.target.value })} />
+      </Field>
+      <Field label={t('note')} wide>
+        <input value={f.note} onChange={(e) => setF({ ...f, note: e.target.value })} />
+      </Field>
+      <div className="wide">
+        <ErrorLine text={act.error} />
+        <div className="row" style={{ margin: 0 }}>
+          <button className="btn primary" disabled={act.busy}>{t('save')}</button>
+          <button type="button" className="btn" onClick={() => onDone(false)}>{t('cancel')}</button>
+        </div>
+      </div>
+    </form>
+  );
+}
+
+/** The list of contracts, with what has arrived under each one. */
+export function ContractsPage() {
+  const { user, t } = useApp();
+  const [adding, setAdding] = useState(false);
+  const [text, setText] = useState('');
+  const list = useLoad(() => api<Contract[]>('GET', '/contracts'), []);
+  const mayWrite = can(user).contracts;
+  return (
+    <>
+      <PageHead title={t('contracts')} sub={t('contracts_sub')}>
+        {mayWrite && !adding && (
+          <button className="btn primary" onClick={() => setAdding(true)}><Icon name="plus" size={18} /> {t('new_contract')}</button>
+        )}
+      </PageHead>
+      {adding && <ContractForm onDone={(saved) => { setAdding(false); if (saved) list.reload(); }} />}
+      <div className="card">
+        <div className="search">
+          <Icon name="search" size={18} />
+          <input value={text} onChange={(e) => setText(e.target.value)} placeholder={t('search_contracts')} aria-label={t('search')} />
+        </div>
+      </div>
+      <Loaded q={list}>
+        {(rows) => {
+          const s = text.trim().toLowerCase();
+          const shown = s ? rows.filter((c) => [c.number, c.supplier, c.object].some((v) => (v ?? '').toLowerCase().includes(s))) : rows;
+          if (shown.length === 0) return <Empty />;
+          return (
+            <div className="card flush list">
+              {shown.map((c) => (
+                <a key={c.id} href={`#/contracts/${c.id}`}>
+                  <div className="line">
+                    <div>
+                      <div className="title">{c.number}</div>
+                      <div>{c.supplier ?? '—'}</div>
+                    </div>
+                    <small className="muted">{fmtDate(c.date)}</small>
+                  </div>
+                  <div className="meta">
+                    {c.object && <span>{c.object}</span>}
+                    {c.amount != null && <span>{t('contract_amount')}: {fmtMoney(c.amount)} {t('sum_unit')}</span>}
+                    <span>{t('contract_received')}: {fmtMoney(c.received_sum)} {t('sum_unit')} ({c.receipts})</span>
+                  </div>
+                </a>
+              ))}
+            </div>
+          );
+        }}
+      </Loaded>
+    </>
+  );
+}
+
+/** One contract: its details, and the receipts that belong to it. */
+export function ContractPage({ id }: { id: number }) {
+  const { user, t } = useApp();
+  const q = useLoad(() => api<ContractDetail>('GET', `/contracts/${id}`), [id]);
+  const [editing, setEditing] = useState(false);
+  const act = useAction();
+  const mayWrite = can(user).contracts;
+  const remove = (c: ContractDetail) =>
+    confirm(t('confirm_delete')) && act.run(() => api('DELETE', `/contracts/${c.id}`)).then((ok) => ok && go('/contracts'));
+  return (
+    <Loaded q={q}>
+      {(c) => (
+        <>
+          <PageHead back="/contracts" title={c.number} sub={[c.supplier, c.object].filter(Boolean).join(' · ')}>
+            <span className="muted">{fmtDate(c.date)}</span>
+          </PageHead>
+          <div className="card">
+            <p>{t('contract_amount')}: <b>{c.amount != null ? `${fmtMoney(c.amount)} ${t('sum_unit')}` : '—'}</b></p>
+            <p>
+              {t('contract_received')}: <b>{fmtMoney(c.received_sum)} {t('sum_unit')}</b>{' '}
+              <span className="muted">({c.receipts} {t('records')})</span>
+            </p>
+            {c.note && <p className="muted" style={{ marginTop: 4 }}>{c.note}</p>}
+            {mayWrite && (
+              <div className="row">
+                {!editing && <button className="btn" onClick={() => setEditing(true)}><Icon name="edit" size={18} /> {t('edit')}</button>}
+                {user.role === 'admin' && (
+                  <button className="btn danger" disabled={act.busy} onClick={() => remove(c)}>
+                    <Icon name="trash" size={18} /> {t('delete')}
+                  </button>
+                )}
+              </div>
+            )}
+            <ErrorLine text={act.error} />
+          </div>
+          {editing && <ContractForm contract={c} onDone={(saved) => { setEditing(false); if (saved) q.reload(); }} />}
+          <h2>{t('contract_lines')}</h2>
+          {c.lines.length === 0 ? <Empty /> : (
+            <div className="card flush">
+              <table className="tbl">
+                <thead>
+                  <tr>
+                    <th>{t('name')}</th><th>{t('date')}</th><th className="num">{t('qty')}</th>
+                    <th className="num">{t('price')}</th><th className="num">{t('sum')}</th><th>{t('object')}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {c.lines.map((x: Receipt) => (
+                    <tr key={x.id}>
+                      <td className="main-cell">{x.name}</td>
+                      <td data-l={t('date')} className="nowrap">{fmtDate(x.date)}</td>
+                      <td data-l={t('qty')} className="num">{fmtQty(x.qty)} {x.unit}</td>
+                      <td data-l={t('price')} className="num">
+                        {x.price ? fmtMoney(x.price) : <span className="muted">{t('no_price')}</span>}
+                      </td>
+                      <td data-l={t('sum')} className="num"><b>{x.price ? fmtMoney(x.qty * x.price) : ''}</b></td>
+                      <td data-l={t('object')}>{x.object}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </>
+      )}
+    </Loaded>
+  );
+}

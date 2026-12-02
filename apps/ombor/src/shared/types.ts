@@ -131,3 +131,23 @@ export interface ObjectFolder {
   receipts: number;
   sum: number;
 }
+
+/** A contract entered by hand; its receipts are the ones with the same number. */
+export interface Contract {
+  id: number;
+  number: string;
+  date: string;
+  supplier_id: number | null;
+  supplier: string | null;
+  object_id: number | null;
+  object: string | null;
+  amount: number | null;
+  note: string;
+  /** Receipt rows linked by the number (any letter case) and what they came to. */
+  receipts: number;
+  received_sum: number;
+}
+
+export interface ContractDetail extends Contract {
+  lines: Receipt[];
+}

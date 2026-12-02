@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import type { ObjectFolder, Receipt } from '../../shared/types';
+import type { Contract, ObjectFolder, Receipt } from '../../shared/types';
 import { api, qs } from '../api';
 import { exportReceipts } from '../excel';
 import {
@@ -19,6 +19,8 @@ function ReceiptForm({ row, objects, onDone }: { row?: Receipt; objects: ObjectF
     vehicle: row?.vehicle ?? '', vehicle_date: row?.vehicle_date ?? '', note: row?.note ?? '', reason: '',
   });
   const suppliers = useLoad(() => api<{ name: string }[]>('GET', '/suppliers'), []);
+  // Contract numbers are picked from the contracts entered by hand.
+  const contracts = useLoad(() => api<Contract[]>('GET', '/contracts'), []);
   const act = useAction();
   const inp = (k: keyof Form, extra: React.InputHTMLAttributes<HTMLInputElement> = {}) =>
     <input value={f[k]} onChange={(e) => setF({ ...f, [k]: e.target.value })} {...extra} />;
@@ -49,7 +51,9 @@ function ReceiptForm({ row, objects, onDone }: { row?: Receipt; objects: ObjectF
       </Field>
       <Field label={t('code')}>{inp('code')}</Field>
       <Field label={t('buyer')}>{inp('buyer')}</Field>
-      <Field label={t('contract_no')}>{inp('contract_no')}</Field>
+      <Field label={t('contract_no')}>
+        <Suggest id="contracts" value={f.contract_no} onChange={(v) => setF({ ...f, contract_no: v })} options={(contracts.data ?? []).map((c) => c.number)} />
+      </Field>
       <Field label={t('invoice_no')}>{inp('invoice_no')}</Field>
       <Field label={t('vehicle')}>{inp('vehicle')}</Field>
       <Field label={t('vehicle_date')}>{inp('vehicle_date', { type: 'date' })}</Field>

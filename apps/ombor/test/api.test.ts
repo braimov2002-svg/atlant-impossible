@@ -46,7 +46,7 @@ beforeAll(async () => {
   });
   env = proxy.env;
   stop = proxy.dispose;
-  const sql = ['0001_init.sql', '0002_corrections.sql', '0003_files.sql', '0004_settings.sql', '0005_light.sql']
+  const sql = ['0001_init.sql', '0002_corrections.sql', '0003_files.sql', '0004_settings.sql', '0005_light.sql', '0006_contracts.sql', '0007_contract_log.sql']
     .map((f) => readFileSync(`${root}migrations/${f}`, 'utf8').replace(/--.*$/gm, ''))
     .join('\n');
   // Statements end at a line end; a trigger keeps its inner ';' on one line.
@@ -283,6 +283,39 @@ describe('request → payment → receipt', () => {
     expect(after.total).toBe(before.total - 1);
     expect(after.sum).toBe(before.sum - 5000);
     expect((await boss('GET', '/dashboard/badges')).body.rev).not.toBe(b.rev);
+  });
+
+  it('keeps contracts entered by hand, and links their receipts by number', async () => {
+    const body = { number: 'ШН-7', date: '2026-11-20', supplier: 'METALL SAVDO', object_id: objectId, amount: 5000, note: 'қўлда' };
+    expect((await boss('POST', '/contracts', { ...body, number: 'ШН-BOSS' })).status).toBe(200); // the director adds contracts too
+    const foreman = client();
+    await admin('POST', '/users', { login: 'prorab-c', name: 'prorab-c', role: 'foreman', password: 'parol123' });
+    await foreman('POST', '/auth/login', { login: 'prorab-c', password: 'parol123' });
+    expect((await foreman('POST', '/contracts', body)).status).toBe(403);
+    expect((await warehouse('POST', '/contracts', { ...body, number: '' })).status).toBe(400);
+    const made = await warehouse('POST', '/contracts', body);
+    expect(made.status).toBe(200);
+    expect((await supply('POST', '/contracts', { ...body, number: 'шн-7' })).status).toBe(409); // the same number in any letter case
+    expect((await warehouse('POST', '/receipts', {
+      date: '2026-11-21', name: 'Цемент', unit: 'мешок', qty: 2, price: 500, contract_no: 'ШН-7',
+      object_id: objectId, supplier: 'METALL SAVDO',
+    })).status).toBe(200);
+    const list = (await boss('GET', '/contracts')).body;
+    expect(list.find((c: any) => c.number === 'ШН-7')).toMatchObject({
+      object: 'Балтон', supplier: 'METALL SAVDO', receipts: 1, received_sum: 1000, amount: 5000,
+    });
+    const one = (await boss('GET', `/contracts/${made.body.id}`)).body;
+    expect(one.lines.map((x: any) => x.name)).toEqual(['Цемент']);
+    expect((await supply('PUT', `/contracts/${made.body.id}`, { ...body, amount: 6000 })).status).toBe(200);
+    expect((await boss('GET', '/contracts')).body.find((c: any) => c.number === 'ШН-7').amount).toBe(6000);
+    expect((await warehouse('DELETE', `/contracts/${made.body.id}`)).status).toBe(403);
+    expect((await admin('DELETE', `/contracts/${made.body.id}`)).status).toBe(200);
+    // Every change is in the log, with who made it; only the head of the warehouse reads it.
+    expect((await boss('GET', '/contracts/log')).status).toBe(403);
+    const log = (await admin('GET', '/contracts/log')).body.filter((k: any) => k.number === 'ШН-7');
+    expect(log.map((k: any) => k.action)).toEqual(['delete', 'edit', 'create']);
+    expect(log.find((k: any) => k.action === 'edit')).toMatchObject({ user: 'snab' });
+    expect(JSON.parse(log.find((k: any) => k.action === 'edit').changes)).toEqual({ amount: [5000, 6000] });
   });
 
   it('keeps the receipts journal to the warehouse', async () => {

@@ -8,11 +8,22 @@ export function HomePage() {
   const now = new Date();
   const from = iso(new Date(now.getFullYear(), now.getMonth(), 1));
   const q = useLoad(() => api<Dashboard>('GET', `/dashboard${qs({ from, to: today() })}`), []);
+  // Everything received so far: the dashboard without a period covers all time.
+  const total = useLoad(() => api<Dashboard>('GET', '/dashboard'), []);
   return (
     <>
       <img className="banner" src="/banner.webp" alt="Atlant Construction" />
       <h1 style={{ margin: '16px 0 2px' }}>{t('hello')}, {user.name}</h1>
       <p className="muted" style={{ marginBottom: 14 }}>{t('slogan')}</p>
+      <Loaded q={total}>
+        {(d) => (
+          <a className="card" href="#/receipts" style={{ display: 'block', marginBottom: 12 }}>
+            <p>{t('total_received')}</p>
+            <p className="big">{fmtMoney(d.receipts.sum)} {t('sum_unit')}</p>
+            <small className="muted">{t('total_received_hint')} · {t('records')}: {d.receipts.count}</small>
+          </a>
+        )}
+      </Loaded>
       <Loaded q={q}>
         {(d) => (
           <div className="stats">

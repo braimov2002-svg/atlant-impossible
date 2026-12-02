@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { ownOnly, type ObjectFolder, type RequestDetail } from '../../shared/types';
 import { api, qs } from '../api';
+import { readRequestFile } from '../requestfile';
 import { ErrorLine, Field, go, Icon, PageHead, Suggest, today, useAction, useApp, useLoad } from '../ui';
 
 interface Item { id?: number; name: string; unit: string; qty: string; spec: string; place: string; work: string; ordered_by: string; executor: string }
@@ -29,6 +30,22 @@ export function RequestFormPage({ id }: { id?: number }) {
   const [ready, setReady] = useState(!id);
   const objects = useLoad(() => api<ObjectFolder[]>('GET', '/objects'), []);
   const act = useAction();
+  const [fileErr, setFileErr] = useState('');
+  const [loaded, setLoaded] = useState(0);
+  // The warehouse keeper's request, written on the company form in Excel: its lines fill the form.
+  const loadFile = async (file: File | undefined) => {
+    if (!file) return;
+    setFileErr('');
+    try {
+      const r = await readRequestFile(file);
+      setItems(r.items.map((i) => ({ ...blank(), ...i, qty: String(i.qty) })));
+      if (r.date) setF((x) => ({ ...x, date: r.date! }));
+      setLoaded(r.items.length);
+    } catch {
+      setLoaded(0);
+      setFileErr(t('bad_request_file'));
+    }
+  };
 
   useEffect(() => {
     if (!id) return;
@@ -70,6 +87,17 @@ export function RequestFormPage({ id }: { id?: number }) {
       <PageHead back={id ? `/requests/${id}` : '/requests'} title={t(id ? 'edit_request' : 'new_request')} />
       {!ready ? <ErrorLine text={act.error} /> : (
         <>
+          {!id && (
+            <div className="card">
+              <label className="btn primary">
+                <Icon name="upload" size={18} /> {t('load_request_file')}
+                <input type="file" accept=".xlsx" hidden onChange={(e) => { void loadFile(e.target.files?.[0]); e.target.value = ''; }} />
+              </label>
+              <p className="muted" style={{ marginTop: 8 }}>{t('load_request_hint')}</p>
+              {loaded > 0 && <p className="ok">{t('loaded_items')}: {loaded}</p>}
+              {fileErr && <p className="err" role="alert">{fileErr}</p>}
+            </div>
+          )}
           <div className="card form">
             <Field label={t('object')}>
               <select value={f.object_id} onChange={(e) => setF({ ...f, object_id: e.target.value })} required>

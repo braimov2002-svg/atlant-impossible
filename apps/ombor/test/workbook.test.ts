@@ -101,3 +101,31 @@ describe('latinName', () => {
     expect(latinName('«»', 'pdf')).toBe('file.pdf');
   });
 });
+
+describe('readRequestRows', () => {
+  it('reads the lines of a request written on the company form', async () => {
+    const { readRequestRows } = await import('../src/client/requestfile');
+    const list = rows([
+      [null, null, null, null, null, null, null, 45970],
+      [null, 'ЗАЯВКА'],
+      [null, 'Описание И Технические Характеристики / Description', 'Единицы измерения', 'Количество / Quantity', 'Место Использования', 'Описание Работы', 'кто заказал', 'характеристика', 'Исполнитель'],
+      [1, 'Бетон М300', 'м3', 18, 'Балтон, 2-блок', 'Монолит', 'Шерзод', 'ГОСТ 7473', 'Жамшид'],
+      [2, 'Арматура Д 12', 'т.н', '10', 'Балтон, 2-блок', 'Монолит', 'Шерзод', null, 'Жамшид'],
+      [3, '', 'шт', 5],
+      [4, 'Без количества', 'шт', null],
+      [null, null, 'Зав Склад', null, 'Прораб'],
+      [5, 'После подписей', 'шт', 1],
+    ]);
+    const r = readRequestRows(list);
+    expect(r.date).toBe(excelDate(45970));
+    expect(r.items).toEqual([
+      { name: 'Бетон М300', unit: 'м3', qty: 18, place: 'Балтон, 2-блок', work: 'Монолит', ordered_by: 'Шерзод', spec: 'ГОСТ 7473', executor: 'Жамшид' },
+      { name: 'Арматура Д 12', unit: 'т.н', qty: 10, place: 'Балтон, 2-блок', work: 'Монолит', ordered_by: 'Шерзод', spec: '', executor: 'Жамшид' },
+    ]);
+  });
+
+  it('gives nothing for a sheet without the form', async () => {
+    const { readRequestRows } = await import('../src/client/requestfile');
+    expect(readRequestRows(rows([[1, 'Что-то', 'шт', 2]]))).toEqual({ date: null, items: [] });
+  });
+});

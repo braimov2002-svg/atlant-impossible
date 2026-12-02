@@ -20,16 +20,15 @@ export interface LoadedRequest {
 const str = (v: Cell) => (v === null ? '' : String(v).replace(/\s+/g, ' ').trim());
 const low = (v: Cell) => str(v).toLowerCase();
 
-/** The name of the first sheet of an .xlsx file. */
-export function firstSheetName(file: Uint8Array): string | null {
+/** The names of all sheets of an .xlsx file, in order. */
+export function sheetNames(file: Uint8Array): string[] {
   const wb = unzipSync(file, { filter: (f) => f.name === 'xl/workbook.xml' })['xl/workbook.xml'];
-  if (!wb) return null;
-  const m = /<sheet\b[^>]*\bname="([^"]*)"/.exec(strFromU8(wb));
-  return m ? m[1].replace(/&amp;/g, '&') : null;
+  if (!wb) return [];
+  return [...strFromU8(wb).matchAll(/<sheet\b[^>]*\bname="([^"]*)"/g)].map((m) => m[1].replace(/&amp;/g, '&'));
 }
 
 /**
- * Reads a request written on the company's form («Наъмуна заява»): the date
+ * Reads a request written on the company form («Наъмуна заява»): the date
  * above the table and the lines under its header, down to the signatures.
  */
 export function readRequestRows(rows: SheetRow[]): LoadedRequest {
@@ -65,13 +64,19 @@ export function readRequestRows(rows: SheetRow[]): LoadedRequest {
   return { date, items };
 }
 
-/** Reads a request file chosen by the warehouse keeper. Throws if the file has no request form. */
+/**
+ * Reads a request file chosen by the warehouse keeper. The request may sit on
+ * any sheet (the company workbook keeps it on its own sheet), so sheets named
+ * like a request are tried first. Throws if no sheet holds a request.
+ */
 export async function readRequestFile(file: File): Promise<LoadedRequest> {
   const bytes = new Uint8Array(await file.arrayBuffer());
-  const name = firstSheetName(bytes);
-  if (!name) throw new Error('bad_file');
-  const sheets = readSheets(bytes, [name], 16);
-  const out = readRequestRows(sheets[name] ?? []);
-  if (out.items.length === 0) throw new Error('bad_file');
-  return out;
+  const names = sheetNames(bytes);
+  const likely = /заяв|заяк|наъмуна/i;
+  const order = [...names.filter((n) => likely.test(n)), ...names.filter((n) => !likely.test(n))];
+  for (const name of order) {
+    const out = readRequestRows(readSheets(bytes, [name], 16)[name] ?? []);
+    if (out.items.length > 0) return out;
+  }
+  throw new Error('bad_file');
 }

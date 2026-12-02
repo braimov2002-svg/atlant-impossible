@@ -17,7 +17,7 @@ export function HomePage() {
       <p className="muted" style={{ marginBottom: 14 }}>{t('slogan')}</p>
       <Loaded q={total}>
         {(d) => (
-          <a className="card" href="#/receipts" style={{ marginBottom: 12 }}>
+          <a className="card" href="#/receipts" style={{ display: 'block', marginBottom: 12 }}>
             <p>{t('total_received')}</p>
             <p className="big">{fmtMoney(d.receipts.sum)} {t('sum_unit')}</p>
             <small className="muted">{t('total_received_hint')} · {t('records')}: {d.receipts.count}</small>

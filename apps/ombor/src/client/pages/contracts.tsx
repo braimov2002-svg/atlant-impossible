@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import type { Contract, ContractDetail, ObjectFolder, Receipt } from '../../shared/types';
+import type { Key } from '../i18n';
 import { api } from '../api';
-import { can, Empty, ErrorLine, Field, fmtDate, fmtMoney, fmtQty, go, Icon, Loaded, PageHead, Suggest, today, useAction, useApp, useLoad } from '../ui';
+import { can, Empty, ErrorLine, Field, fmtDate, fmtMoney, fmtQty, fmtStamp, go, Icon, Loaded, PageHead, Suggest, today, useAction, useApp, useLoad } from '../ui';
 
 /** A contract entered by hand: adding it, or changing one. */
 function ContractForm({ contract, onDone }: { contract?: Contract; onDone: (saved: boolean) => void }) {
@@ -105,6 +106,61 @@ export function ContractsPage() {
           );
         }}
       </Loaded>
+      {user.role === 'admin' && <ContractLog />}
+    </>
+  );
+}
+
+interface LogRow {
+  id: number;
+  number: string;
+  action: 'create' | 'edit' | 'delete';
+  changes: string;
+  created_at: string;
+  user: string | null;
+}
+
+const FIELD_KEY: Record<string, Key> = {
+  number: 'contract_number', date: 'date', supplier: 'supplier', object: 'object', amount: 'contract_amount', note: 'note',
+};
+
+/** Who created, changed and deleted contracts: shown to the head of the warehouse only. */
+function ContractLog() {
+  const { t } = useApp();
+  const q = useLoad(() => api<LogRow[]>('GET', '/contracts/log'), []);
+  const shown = (v: unknown) => (v == null || v === '' ? '—' : typeof v === 'number' ? fmtMoney(v) : String(v));
+  return (
+    <>
+      <h2>{t('contracts_log')}</h2>
+      <Loaded q={q}>
+        {(rows) => rows.length === 0 ? <Empty /> : (
+          <div className="card flush list">
+            {rows.map((k) => (
+              <div key={k.id}>
+                <div className="line">
+                  <b>{k.number}</b>
+                  <span className={`pill ${k.action === 'delete' ? 'p-rejected' : 's-approved'}`}>
+                    {t(k.action === 'create' ? 'act_create' : k.action === 'edit' ? 'act_edit' : 'act_delete')}
+                  </span>
+                </div>
+                <div className="meta">
+                  <span>{fmtStamp(k.created_at, true)}</span>
+                  {k.user && <span>{k.user}</span>}
+                </div>
+                {k.action !== 'create' && (
+                  <ul className="changes">
+                    {Object.entries(JSON.parse(k.changes) as Record<string, [unknown, unknown]>).map(([f, [a, b]]) => (
+                      <li key={f}>
+                        <span className="muted">{FIELD_KEY[f] ? t(FIELD_KEY[f]) : f}:</span> {shown(a)} → <b>{shown(b)}</b>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            ))}
+          </div>
+        )}
+      </Loaded>
     </>
   );
 }
@@ -135,7 +191,7 @@ export function ContractPage({ id }: { id: number }) {
             {mayWrite && (
               <div className="row">
                 {!editing && <button className="btn" onClick={() => setEditing(true)}><Icon name="edit" size={18} /> {t('edit')}</button>}
-                {user.role === 'admin' && (
+                {can(user).contractDelete && (
                   <button className="btn danger" disabled={act.busy} onClick={() => remove(c)}>
                     <Icon name="trash" size={18} /> {t('delete')}
                   </button>

@@ -4,9 +4,11 @@ import { only } from '../auth';
 import { all, bad, cached, date, first, lc, need, num, refId, run, text, type Env } from '../db';
 
 const app = new Hono<Env>();
-// Supply, the warehouse keeper and the head of the warehouse keep contracts;
-// only the head of the warehouse deletes one.
-const writers = only('supply', 'warehouse');
+// The head of the warehouse, the director, supply and the warehouse keeper
+// keep contracts; the director and supply may also delete one. Every change
+// is written to the log that the head of the warehouse reads.
+const writers = only('boss', 'supply', 'warehouse');
+const deleters = only('boss', 'supply');
 
 const CONTRACT = `SELECT c.id, c.number, c.date, c.supplier_id, s.name AS supplier, c.object_id, o.name AS object,
                          c.amount, c.note
@@ -31,6 +33,29 @@ const arrivals = (db: D1Database) =>
     return out;
   });
 
+type Snap = { number: string; date: string; supplier: string | null; object: string | null; amount: number | null; note: string };
+
+async function snapshot(db: D1Database, id: number): Promise<Snap | null> {
+  const c = await first<Contract>(db, `${CONTRACT} WHERE c.id = ?`, id);
+  return c ? { number: c.number, date: c.date, supplier: c.supplier, object: c.object, amount: c.amount, note: c.note } : null;
+}
+
+/** Writes one line to the change log: field → [before, after] for what really changed. */
+async function record(db: D1Database, id: number, action: 'create' | 'edit' | 'delete', before: Snap | null, after: Snap | null, userId: number) {
+  const changes: Record<string, [unknown, unknown]> = {};
+  for (const f of Object.keys(after ?? before ?? {}) as (keyof Snap)[]) {
+    const a = before?.[f] ?? null;
+    const b = after?.[f] ?? null;
+    if (a !== b) changes[f] = [a, b];
+  }
+  if (action === 'edit' && Object.keys(changes).length === 0) return; // saved without a change
+  await run(
+    db,
+    'INSERT INTO contract_log (contract_id, number, action, changes, user_id) VALUES (?, ?, ?, ?, ?)',
+    id, (after ?? before)!.number, action, JSON.stringify(changes), userId,
+  );
+}
+
 app.get('/', async (c) => {
   const db = c.env.DB;
   const rows = await all<Contract>(db, `${CONTRACT} ORDER BY c.date DESC, c.id DESC`);
@@ -39,6 +64,17 @@ app.get('/', async (c) => {
     rows.map((r) => ({ ...r, receipts: got[lc(r.number)]?.n ?? 0, received_sum: got[lc(r.number)]?.s ?? 0 })),
   );
 });
+
+// Who changed what: for the head of the warehouse only. Registered before /:id.
+app.get('/log', only(), async (c) =>
+  c.json(
+    await all(
+      c.env.DB,
+      `SELECT k.id, k.contract_id, k.number, k.action, k.changes, k.created_at, u.name AS user
+         FROM contract_log k LEFT JOIN users u ON u.id = k.user_id ORDER BY k.id DESC LIMIT 300`,
+    ),
+  ),
+);
 
 app.get('/:id', async (c) => {
   const db = c.env.DB;
@@ -90,27 +126,35 @@ app.post('/', writers, async (c) => {
      VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
     v.number, v.numberLc, v.day, v.supplier, v.object, v.amount, v.note, c.get('user').id,
   );
-  return c.json({ id: res.meta.last_row_id });
+  const id = res.meta.last_row_id;
+  await record(db, id, 'create', null, await snapshot(db, id), c.get('user').id);
+  return c.json({ id });
 });
 
 app.put('/:id', writers, async (c) => {
   const db = c.env.DB;
   const id = Number(c.req.param('id'));
+  const before = await snapshot(db, id);
+  if (!before) return bad('not_found', 404);
   const v = await parse(db, await c.req.json());
   if (await first(db, 'SELECT 1 FROM contracts WHERE number_lc = ? AND id != ?', v.numberLc, id)) bad('number_taken', 409);
-  const res = await run(
+  await run(
     db,
     `UPDATE contracts SET number = ?, number_lc = ?, date = ?, supplier_id = ?, object_id = ?, amount = ?, note = ?
       WHERE id = ?`,
     v.number, v.numberLc, v.day, v.supplier, v.object, v.amount, v.note, id,
   );
-  if (!res.meta.changes) bad('not_found', 404);
+  await record(db, id, 'edit', before, await snapshot(db, id), c.get('user').id);
   return c.json({ ok: true });
 });
 
-app.delete('/:id', only(), async (c) => {
-  const res = await run(c.env.DB, 'DELETE FROM contracts WHERE id = ?', Number(c.req.param('id')));
-  if (!res.meta.changes) bad('not_found', 404);
+app.delete('/:id', deleters, async (c) => {
+  const db = c.env.DB;
+  const id = Number(c.req.param('id'));
+  const before = await snapshot(db, id);
+  if (!before) return bad('not_found', 404);
+  await run(db, 'DELETE FROM contracts WHERE id = ?', id);
+  await record(db, id, 'delete', before, null, c.get('user').id);
   return c.json({ ok: true });
 });
 

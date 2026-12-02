@@ -46,7 +46,7 @@ beforeAll(async () => {
   });
   env = proxy.env;
   stop = proxy.dispose;
-  const sql = ['0001_init.sql', '0002_corrections.sql', '0003_files.sql', '0004_settings.sql', '0005_light.sql', '0006_contracts.sql']
+  const sql = ['0001_init.sql', '0002_corrections.sql', '0003_files.sql', '0004_settings.sql', '0005_light.sql', '0006_contracts.sql', '0007_contract_log.sql']
     .map((f) => readFileSync(`${root}migrations/${f}`, 'utf8').replace(/--.*$/gm, ''))
     .join('\n');
   // Statements end at a line end; a trigger keeps its inner ';' on one line.
@@ -287,7 +287,11 @@ describe('request → payment → receipt', () => {
 
   it('keeps contracts entered by hand, and links their receipts by number', async () => {
     const body = { number: 'ШН-7', date: '2026-11-20', supplier: 'METALL SAVDO', object_id: objectId, amount: 5000, note: 'қўлда' };
-    expect((await boss('POST', '/contracts', body)).status).toBe(403);
+    expect((await boss('POST', '/contracts', { ...body, number: 'ШН-BOSS' })).status).toBe(200); // the director adds contracts too
+    const foreman = client();
+    await admin('POST', '/users', { login: 'prorab-c', name: 'prorab-c', role: 'foreman', password: 'parol123' });
+    await foreman('POST', '/auth/login', { login: 'prorab-c', password: 'parol123' });
+    expect((await foreman('POST', '/contracts', body)).status).toBe(403);
     expect((await warehouse('POST', '/contracts', { ...body, number: '' })).status).toBe(400);
     const made = await warehouse('POST', '/contracts', body);
     expect(made.status).toBe(200);
@@ -306,6 +310,12 @@ describe('request → payment → receipt', () => {
     expect((await boss('GET', '/contracts')).body.find((c: any) => c.number === 'ШН-7').amount).toBe(6000);
     expect((await warehouse('DELETE', `/contracts/${made.body.id}`)).status).toBe(403);
     expect((await admin('DELETE', `/contracts/${made.body.id}`)).status).toBe(200);
+    // Every change is in the log, with who made it; only the head of the warehouse reads it.
+    expect((await boss('GET', '/contracts/log')).status).toBe(403);
+    const log = (await admin('GET', '/contracts/log')).body.filter((k: any) => k.number === 'ШН-7');
+    expect(log.map((k: any) => k.action)).toEqual(['delete', 'edit', 'create']);
+    expect(log.find((k: any) => k.action === 'edit')).toMatchObject({ user: 'snab' });
+    expect(JSON.parse(log.find((k: any) => k.action === 'edit').changes)).toEqual({ amount: [5000, 6000] });
   });
 
   it('keeps the receipts journal to the warehouse', async () => {

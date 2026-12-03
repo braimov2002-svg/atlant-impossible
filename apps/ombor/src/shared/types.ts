@@ -62,6 +62,8 @@ export interface RequestSummary {
   note: string;
   created_by: number | null;
   created_by_name: string | null;
+  /** The role of the person who entered the request: a warehouse keeper or a foreman. */
+  created_by_role: Role | null;
   item_count: number;
   pending_payments: number;
   /** What has arrived for this request so far, in money. */

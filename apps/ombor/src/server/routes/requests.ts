@@ -13,7 +13,7 @@ const mayChange = (user: User, r: RequestDetail) => !ownOnly(user.role) || r.cre
 
 const SUMMARY = `
   SELECT r.id, r.number, r.date, r.object_id, o.name AS object, r.status, r.note,
-         r.created_by, u.name AS created_by_name,
+         r.created_by, u.name AS created_by_name, u.role AS created_by_role,
          (SELECT count(*) FROM request_items i WHERE i.request_id = r.id) AS item_count,
          (SELECT count(*) FROM payments p WHERE p.request_id = r.id AND p.status = 'pending') AS pending_payments,
          (SELECT coalesce(sum(x.qty * x.price), 0) FROM receipts x JOIN request_items i ON i.id = x.request_item_id

@@ -174,7 +174,7 @@ export function RequestDetailPage({ id }: { id: number }) {
               <div className="card">
                 <p>
                   {t('date')}: <b>{fmtDate(r.date)}</b> · {t('object')}: <b>{r.object}</b>
-                  {r.created_by_name && <> · {t('created_by')}: {r.created_by_name}</>}
+                  {r.created_by_name && <> · {t('created_by')}: <b>{r.created_by_name}</b>{r.created_by_role && <> ({t(`role_${r.created_by_role}` as Key)})</>}</>}
                 </p>
                 {r.note && <p className="muted" style={{ marginTop: 4 }}>{r.note}</p>}
                 <div className="row">

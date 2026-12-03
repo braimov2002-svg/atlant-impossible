@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { ObjectFolder, RequestStatus, RequestSummary } from '../../shared/types';
 import { api, qs } from '../api';
+import type { Key } from '../i18n';
 import { can, Empty, fmtDate, fmtMoney, Icon, Loaded, PageHead, RequestBadge, useApp, useLoad } from '../ui';
 
 const PAGE = 30;
@@ -64,6 +65,7 @@ export function RequestList({ objectId }: { objectId?: number }) {
                       <div>
                         <div className="title">{r.number}</div>
                         <div>{r.object}</div>
+                        {r.created_by_name && <small className="muted">{t('created_by')}: {r.created_by_name}{r.created_by_role ? ` (${t(`role_${r.created_by_role}` as Key)})` : ''}</small>}
                       </div>
                       <div className="line" style={{ alignItems: 'center', gap: 2 }}>
                         <small className="muted">{fmtDate(r.date)}</small>

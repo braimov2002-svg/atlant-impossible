@@ -244,6 +244,9 @@ describe('request → payment → receipt', () => {
   });
 
   it('lists requests by object and by search text', async () => {
+    const list = (await boss('GET', '/requests')).body.rows;
+    expect(list.length).toBeGreaterThan(0);
+    expect(list[0]).toHaveProperty('created_by_role');
     expect((await boss('GET', `/requests?object_id=${objectId}`)).body.total).toBe(3);
     expect((await boss('GET', '/requests?q=арматура&status=received')).body.rows.map((r: any) => r.number)).toEqual(['АС-001-11-2026']);
     expect((await boss('GET', '/requests?q=100%25')).body.total).toBe(0);

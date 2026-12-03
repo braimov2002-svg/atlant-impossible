@@ -91,7 +91,7 @@ export function RequestFormPage({ id }: { id?: number }) {
             <div className="card">
               <label className="btn primary">
                 <Icon name="upload" size={18} /> {t('load_request_file')}
-                <input type="file" accept=".xlsx" hidden onChange={(e) => { void loadFile(e.target.files?.[0]); e.target.value = ''; }} />
+                <input type="file" accept=".xlsx,.pdf" hidden onChange={(e) => { void loadFile(e.target.files?.[0]); e.target.value = ''; }} />
               </label>
               <p className="muted" style={{ marginTop: 8 }}>{t('load_request_hint')}</p>
               {loaded > 0 && <p className="ok">{t('loaded_items')}: {loaded}</p>}

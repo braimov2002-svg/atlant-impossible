@@ -1,5 +1,6 @@
 import { strFromU8, unzipSync } from 'fflate';
 import { type Cell, excelDate, readSheets, type SheetRow } from './xlsx';
+import { readRequestPdf } from './requestpdf';
 
 export interface LoadedItem {
   name: string;
@@ -70,6 +71,11 @@ export function readRequestRows(rows: SheetRow[]): LoadedRequest {
  * like a request are tried first. Throws if no sheet holds a request.
  */
 export async function readRequestFile(file: File): Promise<LoadedRequest> {
+  if (/\.pdf$/i.test(file.name)) {
+    const out = await readRequestPdf(file);
+    if (out.items.length > 0) return out;
+    throw new Error('bad_file');
+  }
   const bytes = new Uint8Array(await file.arrayBuffer());
   const names = sheetNames(bytes);
   const likely = /заяв|заяк|наъмуна/i;

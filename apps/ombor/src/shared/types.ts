@@ -151,14 +151,3 @@ export interface Contract {
 export interface ContractDetail extends Contract {
   lines: Receipt[];
 }
-
-/** A счёт-фактура: the invoice number written on the receipts under it. */
-export interface Invoice {
-  no: string;
-  supplier: string | null;
-  first: string;
-  last: string;
-  lines: number;
-  sum: number;
-  objects: number;
-}

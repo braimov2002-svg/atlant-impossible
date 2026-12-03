@@ -6,7 +6,6 @@ import { hasNewVersion, refreshNow, setProbe, setRefreshMinutes } from './refres
 import { BossPage } from './pages/boss';
 import { CorrectionsPage } from './pages/corrections';
 import { ContractPage, ContractsPage } from './pages/contracts';
-import { InvoicesPage } from './pages/invoices';
 import { HomePage } from './pages/home';
 import { ImportPage } from './pages/import';
 import { LoginPage } from './pages/login';
@@ -64,7 +63,6 @@ function page(route: string, user: User): ReactNode {
   if (seg[0] === 'objects') return id ? <ObjectPage id={id} /> : <ObjectsPage />;
   if (seg[0] === 'corrections') return <CorrectionsPage />;
   if (seg[0] === 'contracts') return id ? <ContractPage id={id} /> : <ContractsPage />;
-  if (seg[0] === 'invoices') return <InvoicesPage />;
   if (seg[0] === 'menu') return <MenuPage />;
   if (seg[0] === 'users' && user.role === 'admin') return <UsersPage />;
   if (seg[0] === 'import' && user.role === 'admin') return <ImportPage />;

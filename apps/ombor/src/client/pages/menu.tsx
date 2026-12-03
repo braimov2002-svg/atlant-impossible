@@ -17,7 +17,7 @@ export function MenuPage() {
     // The head of the warehouse hands out roles: first in his menu.
     ...(user.role === 'admin' ? ([['/users', 'users', 'users']] as [string, string, Key][]) : []),
     ['/requests', 'list', 'requests'], ['/receipts', 'box', 'receipts'], ['/objects', 'building', 'objects'],
-    ['/contracts', 'file', 'contracts'], ['/invoices', 'file', 'invoices'], ['/corrections', 'edit', 'corrections'], ['/supply', 'hand', 'supply'], ['/boss', 'bank', 'boss'],
+    ['/contracts', 'file', 'contracts'], ['/corrections', 'edit', 'corrections'], ['/supply', 'hand', 'supply'], ['/boss', 'bank', 'boss'],
     ...(user.role === 'admin' ? ([['/import', 'upload', 'import']] as [string, string, Key][]) : []),
   ];
   const change = () =>

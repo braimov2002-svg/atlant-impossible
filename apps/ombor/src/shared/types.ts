@@ -121,6 +121,8 @@ export interface Expense {
   unit: string;
   qty: number;
   note: string;
+  /** The foreman (прораб) who took the material; empty for an automatic line. */
+  foreman: string;
 }
 
 export interface Dashboard {

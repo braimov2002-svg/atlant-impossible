@@ -31,14 +31,14 @@ app.get('/', async (c) => {
   const sql = `
     SELECT * FROM (
       SELECT 'auto' AS source, NULL AS id, date(x.date, '+15 days') AS date, x.object_id, o.name AS object,
-             x.name, x.unit, x.qty, '' AS note
+             x.name, x.unit, x.qty, '' AS note, '' AS foreman
         FROM receipts x LEFT JOIN objects o ON o.id = x.object_id
        WHERE ${autoWhere.join(' AND ')}
        ORDER BY date DESC LIMIT ${take}
     )
     UNION ALL
     SELECT * FROM (
-      SELECT 'manual' AS source, e.id, e.date, e.object_id, o.name AS object, e.name, e.unit, e.qty, e.note
+      SELECT 'manual' AS source, e.id, e.date, e.object_id, o.name AS object, e.name, e.unit, e.qty, e.note, e.foreman
         FROM expenses e LEFT JOIN objects o ON o.id = e.object_id
        ${manualWhere.length ? `WHERE ${manualWhere.join(' AND ')}` : ''}
        ORDER BY e.date DESC, e.id DESC LIMIT ${take}
@@ -55,9 +55,9 @@ app.post('/', writers, async (c) => {
   if (qty <= 0) bad('invalid:qty');
   const res = await run(
     c.env.DB,
-    `INSERT INTO expenses (date, object_id, name, unit, qty, note, created_by) VALUES (?, ?, ?, ?, ?, ?, ?)`,
+    `INSERT INTO expenses (date, object_id, name, unit, qty, note, foreman, created_by) VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
     date(b.date, 'date')!, b.object_id ? Number(b.object_id) : null, need(b.name, 'name', 300),
-    text(b.unit, 30), qty, text(b.note, 300), c.get('user').id,
+    text(b.unit, 30), qty, text(b.note, 300), text(b.foreman, 100), c.get('user').id,
   );
   return c.json({ id: res.meta.last_row_id });
 });

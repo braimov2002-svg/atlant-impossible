@@ -38,6 +38,9 @@ function ReceiptForm({ row, objects, onDone }: { row?: Receipt; objects: ObjectF
       <h2 className="wide" style={{ margin: 0 }}>{t(row ? 'edit_receipt' : 'new_receipt')}</h2>
       <Field label={t('name')} wide>{inp('name', { required: true })}</Field>
       <Field label={t('qty')}>{inp('qty', { required: true, inputMode: 'decimal' })}</Field>
+      <label className="check wide">
+        <input type="checkbox" checked={large} onChange={(e) => setLarge(e.target.checked)} /> {t('large_material')}
+      </label>
       <Field label={t('unit')}>{inp('unit')}</Field>
       <Field label={t('price')}>{inp('price', { inputMode: 'decimal' })}</Field>
       <Field label={t('date')}>{inp('date', { type: 'date', required: true })}</Field>
@@ -59,9 +62,6 @@ function ReceiptForm({ row, objects, onDone }: { row?: Receipt; objects: ObjectF
       <Field label={t('vehicle')}>{inp('vehicle')}</Field>
       <Field label={t('vehicle_date')}>{inp('vehicle_date', { type: 'date' })}</Field>
       <Field label={t('note')} wide>{inp('note')}</Field>
-      <label className="check wide">
-        <input type="checkbox" checked={large} onChange={(e) => setLarge(e.target.checked)} /> {t('large_material')}
-      </label>
       {row && <Field label={t('reason')} wide>{inp('reason')}</Field>}
       <div className="wide">
         <ErrorLine text={act.error} />

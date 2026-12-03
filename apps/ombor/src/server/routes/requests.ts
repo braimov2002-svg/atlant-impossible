@@ -243,7 +243,10 @@ app.post('/:id/receive', only('warehouse'), async (c) => {
   const supplierId = await refId(c.env.DB, 'suppliers', supplier);
   const byId = new Map(d.items.map((i) => [i.id, i]));
   const lines = (Array.isArray(b.lines) ? (b.lines as any[]) : [])
-    .map((l) => ({ item: byId.get(Number(l.item_id)), qty: num(l.qty, 'qty', { optional: true }), price: num(l.price, 'price', { optional: true }) }))
+    .map((l) => ({
+      item: byId.get(Number(l.item_id)), qty: num(l.qty, 'qty', { optional: true }), price: num(l.price, 'price', { optional: true }),
+      large: l.large ? 1 : 0,
+    }))
     .filter((l) => l.qty !== null && l.qty > 0);
   if (lines.length === 0) bad('required:lines');
   if (lines.some((l) => !l.item)) bad('invalid:item');
@@ -253,12 +256,12 @@ app.post('/:id/receive', only('warehouse'), async (c) => {
     lines.map((l) =>
       db.prepare(
         `INSERT INTO receipts (search, date, code, object_id, request_item_id, name, unit, qty, price, supplier_id,
-                               buyer, contract_no, invoice_no, vehicle, vehicle_date, note, created_by)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+                               buyer, contract_no, invoice_no, vehicle, vehicle_date, note, created_by, large)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       ).bind(
         lc(`${l.item!.name} ${d.number} ${supplier}`), day, d.number, d.object_id, l.item!.id, l.item!.name, l.item!.unit, l.qty, l.price, supplierId,
         l.item!.executor, text(b.contract_no, 100), text(b.invoice_no, 100), text(b.vehicle, 100),
-        date(b.vehicle_date, 'vehicle_date', true), text(b.note, 300), c.get('user').id,
+        date(b.vehicle_date, 'vehicle_date', true), text(b.note, 300), c.get('user').id, l.large,
       ),
     ),
   );

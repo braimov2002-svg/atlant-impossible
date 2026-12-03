@@ -46,7 +46,7 @@ beforeAll(async () => {
   });
   env = proxy.env;
   stop = proxy.dispose;
-  const sql = ['0001_init.sql', '0002_corrections.sql', '0003_files.sql', '0004_settings.sql', '0005_light.sql', '0006_contracts.sql', '0007_contract_log.sql']
+  const sql = ['0001_init.sql', '0002_corrections.sql', '0003_files.sql', '0004_settings.sql', '0005_light.sql', '0006_contracts.sql', '0007_contract_log.sql', '0008_expenses.sql']
     .map((f) => readFileSync(`${root}migrations/${f}`, 'utf8').replace(/--.*$/gm, ''))
     .join('\n');
   // Statements end at a line end; a trigger keeps its inner ';' on one line.
@@ -336,6 +336,24 @@ describe('request → payment → receipt', () => {
     expect(log.map((k: any) => k.action)).toEqual(['delete', 'edit']);
     expect(log[0]).toMatchObject({ name: 'Гвоздь 80', reason: 'икки марта киритилган', user: 'ombor' });
     expect(JSON.parse(log[1].changes)).toEqual({ qty: [20, 25], price: [11000.64, null] });
+  });
+
+  it('writes small materials off 15 days after receipt; large ones only by hand', async () => {
+    const small = { date: '2026-01-02', name: 'Целлофан', unit: 'кг', qty: 5, price: 100, supplier: 'MIX SAVDO' };
+    const large = { ...small, name: 'Арматура Д12', unit: 'т', large: 1 };
+    await warehouse('POST', '/receipts', small);
+    await warehouse('POST', '/receipts', large);
+    // Written off on the 15th day after receipt, shown without any entry.
+    const rows = (await boss('GET', '/expenses')).body;
+    expect(rows).toContainEqual(expect.objectContaining({ source: 'auto', date: '2026-01-17', name: 'Целлофан', qty: 5 }));
+    expect(rows.map((r: any) => r.name)).not.toContain('Арматура Д12');
+    // Large materials are entered by hand; supply may not enter them.
+    const exp = { date: '2026-01-20', name: 'Арматура Д12', unit: 'т', qty: 2 };
+    expect((await supply('POST', '/expenses', exp)).status).toBe(403);
+    const id = (await warehouse('POST', '/expenses', exp)).body.id;
+    expect((await boss('GET', '/expenses')).body).toContainEqual(expect.objectContaining({ source: 'manual', id, qty: 2 }));
+    expect((await warehouse('DELETE', `/expenses/${id}`)).status).toBe(200);
+    expect((await boss('GET', '/expenses')).body.filter((r: any) => r.source === 'manual')).toEqual([]);
   });
 });
 

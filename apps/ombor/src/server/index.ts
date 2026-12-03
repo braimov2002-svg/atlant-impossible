@@ -4,6 +4,7 @@ import { sameOrigin, signedIn } from './auth';
 import type { Env } from './db';
 import auth from './routes/auth';
 import contracts from './routes/contracts';
+import expenses from './routes/expenses';
 import dashboard from './routes/dashboard';
 import files from './routes/files';
 import imports from './routes/import';
@@ -27,6 +28,7 @@ app.route('/receipts', receipts);
 app.route('/dashboard', dashboard);
 app.route('/import', imports);
 app.route('/contracts', contracts);
+app.route('/expenses', expenses);
 app.route('/', files);
 app.route('/', refs);
 

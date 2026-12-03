@@ -12,6 +12,7 @@ type Form = Record<'date' | 'code' | 'object_id' | 'name' | 'unit' | 'qty' | 'pr
 
 function ReceiptForm({ row, objects, onDone }: { row?: Receipt; objects: ObjectFolder[]; onDone: (saved: boolean) => void }) {
   const { t } = useApp();
+  const [large, setLarge] = useState(!!row?.large);
   const [f, setF] = useState<Form>({
     date: row?.date ?? today(), code: row?.code ?? '', object_id: String(row?.object_id ?? ''), name: row?.name ?? '',
     unit: row?.unit ?? 'шт', qty: row ? String(row.qty) : '', price: row?.price ? String(row.price) : '',
@@ -25,7 +26,7 @@ function ReceiptForm({ row, objects, onDone }: { row?: Receipt; objects: ObjectF
   const inp = (k: keyof Form, extra: React.InputHTMLAttributes<HTMLInputElement> = {}) =>
     <input value={f[k]} onChange={(e) => setF({ ...f, [k]: e.target.value })} {...extra} />;
   const save = () =>
-    act.run(() => (row ? api('PUT', `/receipts/${row.id}`, f) : api('POST', '/receipts', f))).then((ok) => ok && onDone(true));
+    act.run(() => (row ? api('PUT', `/receipts/${row.id}`, { ...f, large: large ? 1 : 0 }) : api('POST', '/receipts', { ...f, large: large ? 1 : 0 }))).then((ok) => ok && onDone(true));
   // A removal is written to the corrections journal with its reason.
   const remove = () => {
     const reason = f.reason || prompt(t('delete_reason')) || '';
@@ -58,6 +59,9 @@ function ReceiptForm({ row, objects, onDone }: { row?: Receipt; objects: ObjectF
       <Field label={t('vehicle')}>{inp('vehicle')}</Field>
       <Field label={t('vehicle_date')}>{inp('vehicle_date', { type: 'date' })}</Field>
       <Field label={t('note')} wide>{inp('note')}</Field>
+      <label className="check wide">
+        <input type="checkbox" checked={large} onChange={(e) => setLarge(e.target.checked)} /> {t('large_material')}
+      </label>
       {row && <Field label={t('reason')} wide>{inp('reason')}</Field>}
       <div className="wide">
         <ErrorLine text={act.error} />

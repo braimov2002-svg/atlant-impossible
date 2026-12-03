@@ -10,7 +10,7 @@ export function ReceivePage({ id }: { id: number }) {
   const suppliers = useLoad(() => api<{ name: string }[]>('GET', '/suppliers'), []);
   const contracts = useLoad(() => api<Contract[]>('GET', '/contracts'), []);
   const [f, setF] = useState({ date: today(), supplier: '', invoice_no: '', contract_no: '', vehicle: '', vehicle_date: '', note: '' });
-  const [lines, setLines] = useState<Record<number, { qty?: string; price?: string }>>({});
+  const [lines, setLines] = useState<Record<number, { qty?: string; price?: string; large?: boolean }>>({});
   const act = useAction();
   const set = (k: keyof typeof f) => (e: { target: { value: string } }) => setF({ ...f, [k]: e.target.value });
   const num = (s: string | undefined) => Number(String(s ?? '').replace(/\s/g, '').replace(',', '.')) || 0;
@@ -25,7 +25,7 @@ export function ReceivePage({ id }: { id: number }) {
           act.run(async () => {
             await api('POST', `/requests/${id}/receive`, {
               ...f,
-              lines: r.items.map((it) => ({ item_id: it.id, qty: qtyOf(it.id, it.qty - it.received), price: lines[it.id]?.price ?? '' })),
+              lines: r.items.map((it) => ({ item_id: it.id, qty: qtyOf(it.id, it.qty - it.received), price: lines[it.id]?.price ?? '', large: !!lines[it.id]?.large })),
             });
             refreshBadges();
             go(`/requests/${id}`);
@@ -60,6 +60,11 @@ export function ReceivePage({ id }: { id: number }) {
                       <input inputMode="decimal" value={lines[it.id]?.price ?? ''} aria-label={`${t('price')} ${it.name}`}
                         onChange={(e) => setLines({ ...lines, [it.id]: { ...lines[it.id], price: e.target.value } })} />
                     </Field>
+                    <label className="check">
+                      <input type="checkbox" checked={!!lines[it.id]?.large}
+                        onChange={(e) => setLines({ ...lines, [it.id]: { ...lines[it.id], large: e.target.checked } })} />
+                      {t('large_material')}
+                    </label>
                   </div>
                 </div>
               );

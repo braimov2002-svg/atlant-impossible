@@ -107,6 +107,20 @@ export interface Receipt {
   vehicle_date: string | null;
   currency: string;
   note: string;
+  large: number;
+}
+
+/** A line of расход: from a small receipt (automatic) or entered by hand. */
+export interface Expense {
+  source: 'auto' | 'manual';
+  id: number | null;
+  date: string;
+  object_id: number | null;
+  object: string | null;
+  name: string;
+  unit: string;
+  qty: number;
+  note: string;
 }
 
 export interface Dashboard {

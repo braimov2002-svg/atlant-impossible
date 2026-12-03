@@ -7,7 +7,7 @@ import { refreshStatus } from './requests';
 const app = new Hono<Env>();
 
 const SELECT = `SELECT x.id, x.date, x.code, x.object_id, o.name AS object, x.request_item_id, x.name, x.unit, x.qty, x.price,
-            s.name AS supplier, x.buyer, x.contract_no, x.invoice_no, x.vehicle, x.vehicle_date, x.currency, x.note
+            s.name AS supplier, x.buyer, x.contract_no, x.invoice_no, x.vehicle, x.vehicle_date, x.currency, x.note, x.large
        FROM receipts x LEFT JOIN objects o ON o.id = x.object_id LEFT JOIN suppliers s ON s.id = x.supplier_id`;
 const one = (db: D1Database, id: number) => first<Receipt>(db, `${SELECT} WHERE x.id = ?`, id);
 
@@ -72,7 +72,7 @@ async function parse(db: D1Database, b: any) {
     date(b.date, 'date')!, text(b.code, 60), b.object_id ? Number(b.object_id) : null, need(b.name, 'name', 300),
     text(b.unit, 30), qty, num(b.price, 'price', { optional: true }), await refId(db, 'suppliers', b.supplier),
     text(b.buyer, 100), text(b.contract_no, 100), text(b.invoice_no, 100), text(b.vehicle, 100),
-    date(b.vehicle_date, 'vehicle_date', true), text(b.note, 300),
+    date(b.vehicle_date, 'vehicle_date', true), text(b.note, 300), b.large ? 1 : 0,
   ] as const;
 }
 
@@ -81,8 +81,8 @@ app.post('/', only('warehouse'), async (c) => {
   const res = await run(
     c.env.DB,
     `INSERT INTO receipts (search, date, code, object_id, name, unit, qty, price, supplier_id, buyer, contract_no,
-                           invoice_no, vehicle, vehicle_date, note, created_by)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+                           invoice_no, vehicle, vehicle_date, note, large, created_by)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     ...v, c.get('user').id,
   );
   return c.json({ id: res.meta.last_row_id });
@@ -102,7 +102,7 @@ app.put('/:id', only('warehouse'), async (c) => {
   const res = await run(
     c.env.DB,
     `UPDATE receipts SET search = ?, date = ?, code = ?, object_id = ?, name = ?, unit = ?, qty = ?, price = ?, supplier_id = ?,
-            buyer = ?, contract_no = ?, invoice_no = ?, vehicle = ?, vehicle_date = ?, note = ? WHERE id = ?`,
+            buyer = ?, contract_no = ?, invoice_no = ?, vehicle = ?, vehicle_date = ?, note = ?, large = ? WHERE id = ?`,
     ...v, id,
   );
   if (!res.meta.changes) bad('not_found', 404);

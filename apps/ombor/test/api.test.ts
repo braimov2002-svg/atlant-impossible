@@ -46,7 +46,7 @@ beforeAll(async () => {
   });
   env = proxy.env;
   stop = proxy.dispose;
-  const sql = ['0001_init.sql', '0002_corrections.sql', '0003_files.sql', '0004_settings.sql', '0005_light.sql', '0006_contracts.sql', '0007_contract_log.sql', '0008_expenses.sql', '0009_expense_foreman.sql']
+  const sql = ['0001_init.sql', '0002_corrections.sql', '0003_files.sql', '0004_settings.sql', '0005_light.sql', '0006_contracts.sql', '0007_contract_log.sql', '0008_expenses.sql', '0009_expense_foreman.sql', '0010_write_off.sql']
     .map((f) => readFileSync(`${root}migrations/${f}`, 'utf8').replace(/--.*$/gm, ''))
     .join('\n');
   // Statements end at a line end; a trigger keeps its inner ';' on one line.
@@ -357,6 +357,25 @@ describe('request → payment → receipt', () => {
     expect((await boss('GET', '/expenses')).body).toContainEqual(expect.objectContaining({ source: 'manual', id, qty: 2, foreman: 'Валиев Сардор' }));
     expect((await warehouse('DELETE', `/expenses/${id}`)).status).toBe(200);
     expect((await boss('GET', '/expenses')).body.filter((r: any) => r.source === 'manual')).toEqual([]);
+  });
+
+  it('lists small materials not yet written off; a hand write-off takes one out of the 15-day rule', async () => {
+    const today = new Date().toISOString().slice(0, 10);
+    await warehouse('POST', '/receipts', { date: today, name: 'Шуруп 4', unit: 'шт', qty: 60, price: 10, supplier: 'MIX SAVDO' });
+    const row = (await boss('GET', '/expenses/pending')).body.find((r: any) => r.name === 'Шуруп 4');
+    expect(row).toMatchObject({ qty: 60, unit: 'шт' });
+    // Supply may not write off; the warehouse may, once, on the day it chooses.
+    expect((await supply('POST', `/expenses/write-off/${row.id}`, { date: today, foreman: 'Ташматов' })).status).toBe(403);
+    expect((await warehouse('POST', `/expenses/write-off/${row.id}`, { date: today, foreman: 'Ташматов' })).status).toBe(200);
+    expect((await warehouse('POST', `/expenses/write-off/${row.id}`, { date: today, foreman: 'Ташматов' })).status).toBe(409);
+    expect((await boss('GET', '/expenses/pending')).body.map((r: any) => r.name)).not.toContain('Шуруп 4');
+    expect((await boss('GET', '/expenses')).body).toContainEqual(
+      expect.objectContaining({ source: 'manual', name: 'Шуруп 4', qty: 60, date: today, foreman: 'Ташматов' }),
+    );
+    // Deleting that расход gives the material back to the list.
+    const id = (await boss('GET', '/expenses')).body.find((r: any) => r.source === 'manual' && r.name === 'Шуруп 4').id;
+    expect((await warehouse('DELETE', `/expenses/${id}`)).status).toBe(200);
+    expect((await boss('GET', '/expenses/pending')).body.map((r: any) => r.name)).toContain('Шуруп 4');
   });
 });
 

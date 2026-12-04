@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import type { Expense, ObjectFolder } from '../../shared/types';
+import type { Expense, ObjectFolder, PendingReceipt } from '../../shared/types';
 import { api } from '../api';
 import { Empty, ErrorLine, Field, fmtDate, fmtQty, Icon, Loaded, PageHead, Suggest, today, useAction, useApp, useLoad } from '../ui';
 
@@ -21,9 +21,43 @@ export function ExpensesPage() {
   const remove = (e: Expense) =>
     confirm(t('confirm_delete')) && act.run(() => api('DELETE', `/expenses/${e.id}`)).then((ok) => ok && setTick(tick + 1));
 
+  // Materials not yet written off by the 15-day rule; one can be written off by hand on a chosen day.
+  const pending = useLoad(() => api<PendingReceipt[]>('GET', '/expenses/pending'), [tick]);
+  const [wo, setWo] = useState<{ id: number; date: string; foreman: string } | null>(null);
+  const writeOff = () =>
+    wo && act.run(() => api('POST', `/expenses/write-off/${wo.id}`, { date: wo.date, foreman: wo.foreman })).then((ok) => {
+      if (ok) { setWo(null); setTick(tick + 1); }
+    });
+
   return (
     <>
       <PageHead title={t('expenses')} sub={t('expenses_sub')} />
+      {mayEnter && (pending.data ?? []).length > 0 && (
+        <div className="card stack">
+          <h2 style={{ margin: 0 }}>{t('pending_title')}</h2>
+          <p className="muted" style={{ margin: 0 }}>{t('pending_sub')}</p>
+          {(pending.data ?? []).map((p) => (
+            <div className="row" key={p.id}>
+              <span className="muted">{fmtDate(p.date)}</span>
+              <strong>{p.name}</strong>
+              <span className="num">{fmtQty(p.qty)} {p.unit}</span>
+              <span className="muted">{p.object ?? ''}</span>
+              <span className="pill">{t('auto_on')} {fmtDate(p.auto_date)}</span>
+              {wo?.id === p.id ? (
+                <form className="row" onSubmit={(e) => { e.preventDefault(); void writeOff(); }}>
+                  <input type="date" value={wo.date} onChange={(e) => setWo({ ...wo, date: e.target.value })} required />
+                  <input value={wo.foreman} onChange={(e) => setWo({ ...wo, foreman: e.target.value })} placeholder={t('foreman_hint')} required />
+                  <button className="btn primary" disabled={act.busy}>{t('write_off_save')}</button>
+                  <button type="button" className="btn ghost" onClick={() => setWo(null)}>{t('cancel')}</button>
+                </form>
+              ) : (
+                <button className="btn" onClick={() => setWo({ id: p.id, date: today(), foreman: '' })}>{t('write_off')}</button>
+              )}
+            </div>
+          ))}
+          <ErrorLine text={act.error} />
+        </div>
+      )}
       {mayEnter && (
         <form className="card form" onSubmit={(e) => { e.preventDefault(); void save(); }}>
           <h2 className="wide" style={{ margin: 0 }}>{t('new_expense')}</h2>

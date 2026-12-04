@@ -1,7 +1,9 @@
 import { Hono } from 'hono';
 import type { Expense } from '../../shared/types';
 import { only } from '../auth';
-import { all, bad, date, first, need, num, run, text, type Env } from '../db';
+import { all, batch, bad, date, first, need, num, run, text, type Env } from '../db';
+
+type PendingRow = { id: number; date: string; auto_date?: string; object_id: number | null; object?: string | null; name: string; unit: string; qty: number };
 
 const app = new Hono<Env>();
 // The warehouse and the director enter расход of the large materials.
@@ -20,7 +22,7 @@ app.get('/', async (c) => {
   const object = c.req.query('object_id') ? Number(c.req.query('object_id')) : null;
   const take = offset + limit;
 
-  const autoWhere = [`x.large = 0`, `date(x.date, '+15 days') <= date('now')`];
+  const autoWhere = [`x.large = 0`, `x.written_off IS NULL`, `date(x.date, '+15 days') <= date('now')`];
   const manualWhere: string[] = [];
   const p: (string | number)[] = [];
   const pa: (string | number)[] = [];
@@ -49,6 +51,49 @@ app.get('/', async (c) => {
   return c.json(rows);
 });
 
+/**
+ * Small materials received but not yet written off by the 15-day rule.
+ * They are listed so the warehouse can write one off by hand on a chosen day.
+ */
+app.get('/pending', async (c) => {
+  const object = c.req.query('object_id') ? Number(c.req.query('object_id')) : null;
+  const where = [`x.large = 0`, `x.written_off IS NULL`, `date(x.date, '+15 days') > date('now')`];
+  const p: (string | number)[] = [];
+  if (object) { where.push(`x.object_id = ?`); p.push(object); }
+  const rows = await all<PendingRow>(
+    c.env.DB,
+    `SELECT x.id, x.date, date(x.date, '+15 days') AS auto_date, x.object_id, o.name AS object, x.name, x.unit, x.qty
+       FROM receipts x LEFT JOIN objects o ON o.id = x.object_id
+      WHERE ${where.join(' AND ')}
+      ORDER BY x.date ASC, x.id ASC LIMIT 200`,
+    ...p,
+  );
+  return c.json(rows);
+});
+
+/** Writes a small material off by hand on the day chosen, with the foreman who took it. */
+app.post('/write-off/:receiptId', writers, async (c) => {
+  const id = Number(c.req.param('receiptId'));
+  const b = await c.req.json();
+  const row = await first<{ object_id: number | null; name: string; unit: string; qty: number; large: number; written_off: string | null }>(
+    c.env.DB,
+    `SELECT x.object_id, x.name, x.unit, x.qty, x.large, x.written_off FROM receipts x WHERE x.id = ?`,
+    id,
+  );
+  if (!row) return bad('not_found', 404);
+  if (row.large) bad('large:enter_by_hand');
+  if (row.written_off) bad('already_written_off', 409);
+  const day = date(b.date, 'date')!;
+  await batch(c.env.DB, [
+    c.env.DB.prepare(`UPDATE receipts SET written_off = ? WHERE id = ? AND written_off IS NULL`).bind(day, id),
+    c.env.DB.prepare(
+      `INSERT INTO expenses (date, object_id, name, unit, qty, note, foreman, created_by, receipt_id)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    ).bind(day, row.object_id, row.name, row.unit, row.qty, text(b.note, 300), need(b.foreman, 'foreman', 100), c.get('user').id, id),
+  ]);
+  return c.json({ ok: true });
+});
+
 app.post('/', writers, async (c) => {
   const b = await c.req.json();
   const qty = num(b.qty, 'qty')!;
@@ -64,9 +109,13 @@ app.post('/', writers, async (c) => {
 
 app.delete('/:id', writers, async (c) => {
   const id = Number(c.req.param('id'));
-  const row = await first<{ id: number }>(c.env.DB, 'SELECT id FROM expenses WHERE id = ?', id);
+  const row = await first<{ id: number; receipt_id: number | null }>(c.env.DB, 'SELECT id, receipt_id FROM expenses WHERE id = ?', id);
   if (!row) return bad('not_found', 404);
-  await run(c.env.DB, 'DELETE FROM expenses WHERE id = ?', id);
+  // Deleting a hand write-off gives the material back to the 15-day rule.
+  await batch(c.env.DB, [
+    c.env.DB.prepare('DELETE FROM expenses WHERE id = ?').bind(id),
+    ...(row.receipt_id ? [c.env.DB.prepare('UPDATE receipts SET written_off = NULL WHERE id = ?').bind(row.receipt_id)] : []),
+  ]);
   return c.json({ ok: true });
 });
 

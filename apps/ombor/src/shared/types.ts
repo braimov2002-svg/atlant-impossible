@@ -127,6 +127,19 @@ export interface Expense {
   foreman: string;
 }
 
+/** A small material received but not yet written off (within its 15 days). */
+export interface PendingReceipt {
+  id: number;
+  date: string;
+  /** The day the 15-day rule would write it off by itself. */
+  auto_date: string;
+  object_id: number | null;
+  object: string | null;
+  name: string;
+  unit: string;
+  qty: number;
+}
+
 export interface Dashboard {
   receipts: { sum: number; count: number; unpriced: number };
   payments: Record<PaymentStatus, { sum: number; count: number }>;

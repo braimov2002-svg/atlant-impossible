@@ -46,6 +46,7 @@ export function ExpensesPage() {
               {wo?.id === p.id ? (
                 <form className="row" onSubmit={(e) => { e.preventDefault(); void writeOff(); }}>
                   <input type="date" value={wo.date} onChange={(e) => setWo({ ...wo, date: e.target.value })} required />
+                  <button type="button" className="btn ghost" onClick={() => setWo({ ...wo, date: today() })}>{t('today_btn')}</button>
                   <input value={wo.foreman} onChange={(e) => setWo({ ...wo, foreman: e.target.value })} placeholder={t('foreman_hint')} required />
                   <button className="btn primary" disabled={act.busy}>{t('write_off_save')}</button>
                   <button type="button" className="btn ghost" onClick={() => setWo(null)}>{t('cancel')}</button>
@@ -94,6 +95,7 @@ export function ExpensesPage() {
           <button className="btn primary" disabled={act.busy}>{t('save')}</button>
         </form>
       )}
+      <h2 style={{ margin: '12px 0 4px' }}>{t('written_off_list')}</h2>
       <Loaded q={list}>
         {(rows) => rows.length === 0 ? <Empty /> : (
           <div className="stack">

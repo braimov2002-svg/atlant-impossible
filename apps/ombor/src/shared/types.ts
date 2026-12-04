@@ -125,6 +125,8 @@ export interface Expense {
   note: string;
   /** The foreman (прораб) who took the material; empty for an automatic line. */
   foreman: string;
+  /** The receipt an automatic line comes from (or a hand entry was made from). */
+  receipt_id?: number | null;
 }
 
 /** A small material received but not yet written off (within its 15 days). */
@@ -138,6 +140,8 @@ export interface PendingReceipt {
   name: string;
   unit: string;
   qty: number;
+  /** 1 when the automatic write-off is turned off for it; it waits for a hand write-off. */
+  hold: number;
 }
 
 export interface Dashboard {

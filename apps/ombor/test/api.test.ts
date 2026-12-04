@@ -46,7 +46,7 @@ beforeAll(async () => {
   });
   env = proxy.env;
   stop = proxy.dispose;
-  const sql = ['0001_init.sql', '0002_corrections.sql', '0003_files.sql', '0004_settings.sql', '0005_light.sql', '0006_contracts.sql', '0007_contract_log.sql', '0008_expenses.sql', '0009_expense_foreman.sql', '0010_write_off.sql']
+  const sql = ['0001_init.sql', '0002_corrections.sql', '0003_files.sql', '0004_settings.sql', '0005_light.sql', '0006_contracts.sql', '0007_contract_log.sql', '0008_expenses.sql', '0009_expense_foreman.sql', '0010_write_off.sql', '0011_hold.sql']
     .map((f) => readFileSync(`${root}migrations/${f}`, 'utf8').replace(/--.*$/gm, ''))
     .join('\n');
   // Statements end at a line end; a trigger keeps its inner ';' on one line.
@@ -376,6 +376,32 @@ describe('request → payment → receipt', () => {
     const id = (await boss('GET', '/expenses')).body.find((r: any) => r.source === 'manual' && r.name === 'Шуруп 4').id;
     expect((await warehouse('DELETE', `/expenses/${id}`)).status).toBe(200);
     expect((await boss('GET', '/expenses/pending')).body.map((r: any) => r.name)).toContain('Шуруп 4');
+  });
+
+  it('turning automatic write-off off keeps a received material in the list until it is written off by hand', async () => {
+    await warehouse('POST', '/receipts', { date: '2026-01-05', name: 'Кабель ВВГ', unit: 'м', qty: 30, price: 5, supplier: 'MIX SAVDO' });
+    const rows = (await boss('GET', '/expenses')).body;
+    expect(rows.map((r: any) => r.name)).toContain('Кабель ВВГ');
+    const row = rows.find((r: any) => r.name === 'Кабель ВВГ');
+    expect(row.receipt_id).toEqual(expect.any(Number));
+    // Automatic write-off off: it leaves the automatic list and waits in the pending one.
+    expect((await supply('POST', `/expenses/hold/${row.receipt_id}`, { hold: true })).status).toBe(403);
+    expect((await warehouse('POST', `/expenses/hold/${row.receipt_id}`, { hold: true })).status).toBe(200);
+    expect((await boss('GET', '/expenses')).body.map((r: any) => r.name)).not.toContain('Кабель ВВГ');
+    expect((await boss('GET', '/expenses/pending')).body).toContainEqual(expect.objectContaining({ id: row.receipt_id, hold: 1 }));
+    // Written off by hand, it is in the manual list only.
+    expect((await warehouse('POST', `/expenses/write-off/${row.receipt_id}`, { date: '2026-01-20', foreman: 'Ахмедов' })).status).toBe(200);
+    const after = (await boss('GET', '/expenses')).body.filter((r: any) => r.name === 'Кабель ВВГ');
+    expect(after).toEqual([expect.objectContaining({ source: 'manual', date: '2026-01-20', foreman: 'Ахмедов' })]);
+  });
+
+  it('turning automatic write-off back on returns the material to the automatic rule', async () => {
+    await warehouse('POST', '/receipts', { date: '2026-01-06', name: 'Изолента', unit: 'шт', qty: 12, price: 3, supplier: 'MIX SAVDO' });
+    const id = (await boss('GET', '/expenses')).body.find((r: any) => r.name === 'Изолента').receipt_id;
+    await warehouse('POST', `/expenses/hold/${id}`, { hold: true });
+    expect((await boss('GET', '/expenses')).body.map((r: any) => r.name)).not.toContain('Изолента');
+    await warehouse('POST', `/expenses/hold/${id}`, { hold: false });
+    expect((await boss('GET', '/expenses')).body).toContainEqual(expect.objectContaining({ source: 'auto', name: 'Изолента', date: '2026-01-21' }));
   });
 });
 

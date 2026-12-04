@@ -22,7 +22,7 @@ app.get('/', async (c) => {
   const object = c.req.query('object_id') ? Number(c.req.query('object_id')) : null;
   const take = offset + limit;
 
-  const autoWhere = [`x.large = 0`, `x.written_off IS NULL`, `date(x.date, '+15 days') <= date('now')`];
+  const autoWhere = [`x.large = 0`, `x.written_off IS NULL`, `x.hold = 0`, `date(x.date, '+15 days') <= date('now')`];
   const manualWhere: string[] = [];
   const p: (string | number)[] = [];
   const pa: (string | number)[] = [];
@@ -33,14 +33,14 @@ app.get('/', async (c) => {
   const sql = `
     SELECT * FROM (
       SELECT 'auto' AS source, NULL AS id, date(x.date, '+15 days') AS date, x.object_id, o.name AS object,
-             x.name, x.unit, x.qty, '' AS note, '' AS foreman
+             x.name, x.unit, x.qty, '' AS note, '' AS foreman, x.id AS receipt_id
         FROM receipts x LEFT JOIN objects o ON o.id = x.object_id
        WHERE ${autoWhere.join(' AND ')}
        ORDER BY date DESC LIMIT ${take}
     )
     UNION ALL
     SELECT * FROM (
-      SELECT 'manual' AS source, e.id, e.date, e.object_id, o.name AS object, e.name, e.unit, e.qty, e.note, e.foreman
+      SELECT 'manual' AS source, e.id, e.date, e.object_id, o.name AS object, e.name, e.unit, e.qty, e.note, e.foreman, e.receipt_id
         FROM expenses e LEFT JOIN objects o ON o.id = e.object_id
        ${manualWhere.length ? `WHERE ${manualWhere.join(' AND ')}` : ''}
        ORDER BY e.date DESC, e.id DESC LIMIT ${take}
@@ -57,18 +57,35 @@ app.get('/', async (c) => {
  */
 app.get('/pending', async (c) => {
   const object = c.req.query('object_id') ? Number(c.req.query('object_id')) : null;
-  const where = [`x.large = 0`, `x.written_off IS NULL`, `date(x.date, '+15 days') > date('now')`];
+  // Within the 15 days, or kept out of the rule by hand ("автоматикни ўчириш").
+  const where = [`x.large = 0`, `x.written_off IS NULL`, `(x.hold = 1 OR date(x.date, '+15 days') > date('now'))`];
   const p: (string | number)[] = [];
   if (object) { where.push(`x.object_id = ?`); p.push(object); }
   const rows = await all<PendingRow>(
     c.env.DB,
-    `SELECT x.id, x.date, date(x.date, '+15 days') AS auto_date, x.object_id, o.name AS object, x.name, x.unit, x.qty
+    `SELECT x.id, x.date, date(x.date, '+15 days') AS auto_date, x.hold, x.object_id, o.name AS object, x.name, x.unit, x.qty
        FROM receipts x LEFT JOIN objects o ON o.id = x.object_id
       WHERE ${where.join(' AND ')}
       ORDER BY x.date ASC, x.id ASC LIMIT 200`,
     ...p,
   );
   return c.json(rows);
+});
+
+/** Turns the automatic write-off of a received small material off (hold=1) or back on (hold=0). */
+app.post('/hold/:receiptId', writers, async (c) => {
+  const id = Number(c.req.param('receiptId'));
+  const b = await c.req.json();
+  const row = await first<{ large: number; written_off: string | null }>(
+    c.env.DB,
+    `SELECT large, written_off FROM receipts WHERE id = ?`,
+    id,
+  );
+  if (!row) return bad('not_found', 404);
+  if (row.large) bad('large:enter_by_hand');
+  if (row.written_off) bad('already_written_off', 409);
+  await run(c.env.DB, `UPDATE receipts SET hold = ? WHERE id = ?`, b.hold ? 1 : 0, id);
+  return c.json({ ok: true });
 });
 
 /** Writes a small material off by hand on the day chosen, with the foreman who took it. */

@@ -24,6 +24,8 @@ export function ExpensesPage() {
   // Materials not yet written off by the 15-day rule; one can be written off by hand on a chosen day.
   const pending = useLoad(() => api<PendingReceipt[]>('GET', '/expenses/pending'), [tick]);
   const [wo, setWo] = useState<{ id: number; date: string; foreman: string } | null>(null);
+  const setHold = (receiptId: number, hold: boolean) =>
+    act.run(() => api('POST', `/expenses/hold/${receiptId}`, { hold })).then((ok) => ok && setTick(tick + 1));
   const writeOff = () =>
     wo && act.run(() => api('POST', `/expenses/write-off/${wo.id}`, { date: wo.date, foreman: wo.foreman })).then((ok) => {
       if (ok) { setWo(null); setTick(tick + 1); }
@@ -42,7 +44,10 @@ export function ExpensesPage() {
               <strong>{p.name}</strong>
               <span className="num">{fmtQty(p.qty)} {p.unit}</span>
               <span className="muted">{p.object ?? ''}</span>
-              <span className="pill">{t('auto_on')} {fmtDate(p.auto_date)}</span>
+              <span className="pill">{p.hold ? t('held') : `${t('auto_on')} ${fmtDate(p.auto_date)}`}</span>
+              {p.hold ? (
+                <button className="btn ghost" disabled={act.busy} onClick={() => setHold(p.id, false)}>{t('auto_on_btn')}</button>
+              ) : null}
               {wo?.id === p.id ? (
                 <form className="row" onSubmit={(e) => { e.preventDefault(); void writeOff(); }}>
                   <input type="date" value={wo.date} onChange={(e) => setWo({ ...wo, date: e.target.value })} required />
@@ -106,6 +111,9 @@ export function ExpensesPage() {
                 <span className="num">{fmtQty(e.qty)} {e.unit}</span>
                 <span className="muted">{e.object ?? ''}{e.foreman ? ` · ${e.foreman}` : ''}</span>
                 <span className="pill">{e.source === 'auto' ? t('expense_auto') : t('expense_manual')}</span>
+                {e.source === 'auto' && e.receipt_id && mayEnter && (
+                  <button className="btn" disabled={act.busy} onClick={() => setHold(e.receipt_id!, true)}>{t('auto_off_btn')}</button>
+                )}
                 {e.source === 'manual' && mayEnter && (
                   <button className="btn ghost" aria-label={t('delete')} onClick={() => remove(e)}><Icon name="trash" /></button>
                 )}

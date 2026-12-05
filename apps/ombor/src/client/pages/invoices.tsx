@@ -42,6 +42,8 @@ export function InvoicesPage() {
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
   const [parsed, setParsed] = useState<Parsed | null>(null);
+  // The photo that was read, shown beside the fields.
+  const [preview, setPreview] = useState('');
   const [match, setMatch] = useState<Match | null>(null);
   const [f, setF] = useState({ object_id: '', note: '' });
 
@@ -52,6 +54,7 @@ export function InvoicesPage() {
     setBusy(true);
     try {
       const image = await imageDataUrl(file);
+      setPreview(image);
       const r = await api<{ invoice: Parsed | null; match: Match | null; already_saved: number | null }>('POST', '/invoices/parse', { image });
       if (!r.invoice) { setErr(t('invoice_unreadable')); setParsed(null); return; }
       if (r.already_saved) { setErr(t('invoice_already')); }
@@ -70,7 +73,7 @@ export function InvoicesPage() {
   const confirm = () =>
     parsed &&
     act.run(() => api('POST', '/invoices', { ...parsed, object_id: f.object_id, note: f.note })).then((ok) => {
-      if (ok) { setParsed(null); setMatch(null); setErr(''); setTick(tick + 1); }
+      if (ok) { setParsed(null); setMatch(null); setPreview(''); setErr(''); setTick(tick + 1); }
     });
   const remove = (id: number) =>
     window.confirm(t('confirm_delete')) && act.run(() => api('DELETE', `/invoices/${id}`)).then((ok) => ok && setTick(tick + 1));
@@ -93,7 +96,8 @@ export function InvoicesPage() {
           <ErrorLine text={err} />
 
           {parsed && (
-            <div className="stack">
+            <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap', alignItems: 'flex-start' }}>
+            <div className="stack" style={{ flex: '1 1 320px', minWidth: 0 }}>
               <h2 style={{ margin: 0 }}>{t('invoice_check')}</h2>
               <div className="row"><span className="muted">{t('number')}</span><strong>{parsed.number}</strong></div>
               <div className="row"><span className="muted">{t('date')}</span><span>{parsed.date ? fmtDate(parsed.date) : '—'}</span></div>
@@ -122,9 +126,13 @@ export function InvoicesPage() {
               </Field>
               <div className="row">
                 <button className="btn primary" disabled={act.busy} onClick={() => void confirm()}>{t('invoice_confirm')}</button>
-                <button className="btn ghost" onClick={() => { setParsed(null); setMatch(null); }}>{t('cancel')}</button>
+                <button className="btn ghost" onClick={() => { setParsed(null); setMatch(null); setPreview(''); }}>{t('cancel')}</button>
               </div>
               <ErrorLine text={act.error} />
+            </div>
+            {preview && (
+              <img src={preview} alt="" style={{ flex: '0 1 280px', width: 280, maxWidth: '100%', borderRadius: 8, border: '1px solid #ddd' }} />
+            )}
             </div>
           )}
         </div>

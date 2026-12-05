@@ -62,8 +62,10 @@ export function InvoicesPage() {
       setParsed(r.invoice);
       setMatch(r.match);
       setF({ object_id: r.match && r.match.objectIds.length === 1 ? String(r.match.objectIds[0]) : '', note: '' });
-    } catch {
-      setErr(t('photo_failed'));
+    } catch (e) {
+      // The server's reason (e.g. invalid:image, too_large:image, network) is shown next to the message.
+      const code = e instanceof Error ? e.message : '';
+      setErr(`${t('photo_failed')} (${code || 'error'})`);
     } finally {
       setBusy(false);
     }

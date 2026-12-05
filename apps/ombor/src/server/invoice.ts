@@ -4,8 +4,10 @@ export { PHOTO_MODEL as INVOICE_MODEL } from './photo';
 export const INVOICE_PROMPT =
   'This photo shows an invoice (счёт-фактура / хисобварақ-фактура). Return ONLY one JSON object, no other text: ' +
   '{"number": string, "date": "YYYY-MM-DD" or null, "supplier": string, "contract_no": string or "", ' +
-  '"amount": number or null (grand total WITH VAT), "amount_no_vat": number or null (total WITHOUT VAT), ' +
+  '"amount": number or null, "amount_no_vat": number or null, ' +
   '"items": [{"name": string, "qty": number, "price": number or null}]}. ' +
+  'amount is the FINAL payable total, WITH VAT: the line "Жами тўлов учун" / "Итого к оплате" / "Всего с НДС" (e.g. 10 260 000). ' +
+  'amount_no_vat is the subtotal WITHOUT VAT: the line "Жами" / "Итого" before the VAT (НДС / ҚҚС) line (e.g. 9 160 714.28). Never put the no-VAT number into amount. ' +
   'number is the invoice number from the title (e.g. "26/10" in "...-сонли ... 26/10"), not the contract number. ' +
   'contract_no is the number of the contract (шартнома / договор) named in the header, e.g. "19" in "13.11.2026 дағи 19-сонли шартнома". ' +
   'Do not invent values; use null or "" when unclear.';

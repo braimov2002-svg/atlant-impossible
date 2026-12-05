@@ -99,7 +99,8 @@ export function InvoicesPage() {
               <div className="row"><span className="muted">{t('date')}</span><span>{parsed.date ? fmtDate(parsed.date) : '—'}</span></div>
               <div className="row"><span className="muted">{t('supplier')}</span><span>{parsed.supplier || '—'}</span></div>
               <div className="row"><span className="muted">{t('contract_no')}</span><span>{parsed.contract_no || '—'}</span></div>
-              <div className="row"><span className="muted">{t('amount')}</span><span className="num">{parsed.amount ? fmtMoney(parsed.amount) : '—'}</span></div>
+              <div className="row"><span className="muted">{t('amount')} (ҚҚС билан)</span><span className="num">{parsed.amount ? fmtMoney(parsed.amount) : '—'}</span></div>
+              <div className="row"><span className="muted">{t('amount')} (ҚҚСсиз)</span><span className="num">{parsed.amount_no_vat ? fmtMoney(parsed.amount_no_vat) : '—'}</span></div>
               {match && match.count > 0 ? (
                 <div className="stack">
                   <div className="row"><span className="muted">{t('invoice_match_count')}</span><span>{match.count} · {fmtMoney(match.total)}</span></div>

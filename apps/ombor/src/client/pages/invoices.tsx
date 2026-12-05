@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { ObjectFolder } from '../../shared/types';
 import { api } from '../api';
+import { imageDataUrl } from '../image';
 import { Empty, ErrorLine, Field, fmtDate, fmtMoney, Icon, Loaded, PageHead, useAction, useApp, useLoad } from '../ui';
 
 interface Parsed {
@@ -47,15 +48,10 @@ export function InvoicesPage() {
   const readPhoto = async (file: File | undefined) => {
     if (!file) return;
     setErr('');
-    if (file.size > 5_900_000) { setErr(t('photo_too_big')); return; }
+    if (file.size > 30_000_000) { setErr(t('photo_too_big')); return; }
     setBusy(true);
     try {
-      const image = await new Promise<string>((resolve, reject) => {
-        const fr = new FileReader();
-        fr.onload = () => resolve(String(fr.result));
-        fr.onerror = () => reject(fr.error);
-        fr.readAsDataURL(file);
-      });
+      const image = await imageDataUrl(file);
       const r = await api<{ invoice: Parsed | null; match: Match | null; already_saved: number | null }>('POST', '/invoices/parse', { image });
       if (!r.invoice) { setErr(t('invoice_unreadable')); setParsed(null); return; }
       if (r.already_saved) { setErr(t('invoice_already')); }

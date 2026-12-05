@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { ownOnly, type ObjectFolder, type RequestDetail } from '../../shared/types';
 import { api, qs } from '../api';
 import { readRequestFile } from '../requestfile';
+import { imageDataUrl } from '../image';
 import { ErrorLine, Field, go, Icon, PageHead, Suggest, today, useAction, useApp, useLoad } from '../ui';
 
 interface Item { id?: number; name: string; unit: string; qty: string; price: string; spec: string; place: string; work: string; ordered_by: string; executor: string }
@@ -37,15 +38,10 @@ export function RequestFormPage({ id }: { id?: number }) {
   const loadPhoto = async (file: File | undefined) => {
     if (!file) return;
     setFileErr('');
-    if (file.size > 5_900_000) { setFileErr(t('photo_too_big')); return; }
+    if (file.size > 30_000_000) { setFileErr(t('photo_too_big')); return; }
     setPhotoBusy(true);
     try {
-      const image = await new Promise<string>((resolve, reject) => {
-        const fr = new FileReader();
-        fr.onload = () => resolve(String(fr.result));
-        fr.onerror = () => reject(fr.error);
-        fr.readAsDataURL(file);
-      });
+      const image = await imageDataUrl(file);
       const r = await api<{ items: { name: string; unit: string; qty: number; price: number | null }[] }>('POST', '/requests/parse-photo', { image });
       if (r.items.length === 0) { setLoaded(0); setFileErr(t('photo_none')); return; }
       setItems(r.items.map((i) => ({ ...blank(), ...i, qty: String(i.qty), price: i.price != null ? String(i.price) : '' })));

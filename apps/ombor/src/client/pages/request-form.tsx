@@ -4,8 +4,8 @@ import { api, qs } from '../api';
 import { readRequestFile } from '../requestfile';
 import { ErrorLine, Field, go, Icon, PageHead, Suggest, today, useAction, useApp, useLoad } from '../ui';
 
-interface Item { id?: number; name: string; unit: string; qty: string; spec: string; place: string; work: string; ordered_by: string; executor: string }
-const blank = (): Item => ({ name: '', unit: 'шт', qty: '', spec: '', place: '', work: '', ordered_by: '', executor: '' });
+interface Item { id?: number; name: string; unit: string; qty: string; price: number | null; spec: string; place: string; work: string; ordered_by: string; executor: string }
+const blank = (): Item => ({ name: '', unit: 'шт', qty: '', price: null, spec: '', place: '', work: '', ordered_by: '', executor: '' });
 const UNITS = ['шт', 'кг', 'т.н', 'м', 'п/м', 'м2', 'м3', 'литр', 'пара', 'комплект', 'пачка', 'мешок', 'рулон'];
 
 /** New request, or editing one when `id` is given. */

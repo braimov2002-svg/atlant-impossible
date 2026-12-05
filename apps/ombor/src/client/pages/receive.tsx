@@ -20,12 +20,14 @@ export function ReceivePage({ id }: { id: number }) {
       {(r) => {
         // What is still expected is filled in; the user corrects it.
         const qtyOf = (itemId: number, left: number) => lines[itemId]?.qty ?? (left > 0 ? String(left) : '');
-        const total = r.items.reduce((a, it) => a + num(qtyOf(it.id, it.qty - it.received)) * num(lines[it.id]?.price), 0);
+        // The price the request states fills in; the user corrects it.
+        const priceOf = (it: { id: number; price: number | null }) => lines[it.id]?.price ?? (it.price != null ? String(it.price) : '');
+        const total = r.items.reduce((a, it) => a + num(qtyOf(it.id, it.qty - it.received)) * num(priceOf(it)), 0);
         const save = () =>
           act.run(async () => {
             await api('POST', `/requests/${id}/receive`, {
               ...f,
-              lines: r.items.map((it) => ({ item_id: it.id, qty: qtyOf(it.id, it.qty - it.received), price: lines[it.id]?.price ?? '', large: !!lines[it.id]?.large })),
+              lines: r.items.map((it) => ({ item_id: it.id, qty: qtyOf(it.id, it.qty - it.received), price: priceOf(it), large: !!lines[it.id]?.large })),
             });
             refreshBadges();
             go(`/requests/${id}`);
@@ -57,7 +59,7 @@ export function ReceivePage({ id }: { id: number }) {
                         onChange={(e) => setLines({ ...lines, [it.id]: { ...lines[it.id], qty: e.target.value } })} />
                     </Field>
                     <Field label={t('price')}>
-                      <input inputMode="decimal" value={lines[it.id]?.price ?? ''} aria-label={`${t('price')} ${it.name}`}
+                      <input inputMode="decimal" value={priceOf(it)} aria-label={`${t('price')} ${it.name}`}
                         onChange={(e) => setLines({ ...lines, [it.id]: { ...lines[it.id], price: e.target.value } })} />
                     </Field>
                     <label className="check">

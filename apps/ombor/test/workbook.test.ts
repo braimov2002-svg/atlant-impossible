@@ -119,13 +119,24 @@ describe('readRequestRows', () => {
     const r = readRequestRows(list);
     expect(r.date).toBe(excelDate(45970));
     expect(r.items).toEqual([
-      { name: 'Бетон М300', unit: 'м3', qty: 18, place: 'Балтон, 2-блок', work: 'Монолит', ordered_by: 'Шерзод', spec: 'ГОСТ 7473', executor: 'Жамшид' },
-      { name: 'Арматура Д 12', unit: 'т.н', qty: 10, place: 'Балтон, 2-блок', work: 'Монолит', ordered_by: 'Шерзод', spec: '', executor: 'Жамшид' },
+      { name: 'Бетон М300', unit: 'м3', qty: 18, price: null, place: 'Балтон, 2-блок', work: 'Монолит', ordered_by: 'Шерзод', spec: 'ГОСТ 7473', executor: 'Жамшид' },
+      { name: 'Арматура Д 12', unit: 'т.н', qty: 10, price: null, place: 'Балтон, 2-блок', work: 'Монолит', ordered_by: 'Шерзод', spec: '', executor: 'Жамшид' },
     ]);
   });
 
   it('gives nothing for a sheet without the form', async () => {
     const { readRequestRows } = await import('../src/client/requestfile');
     expect(readRequestRows(rows([[1, 'Что-то', 'шт', 2]]))).toEqual({ date: null, items: [] });
+  });
+
+  it('reads the unit price of a line from the «Цена» column', async () => {
+    const cells = (n: number, r: (string | number | null)[]) => ({ n, cells: r });
+    const sheet = [
+      cells(4, ['№', 'Описание', 'Ед.', 'Кол-во', 'Код', null, null, null, null, 'Цена', 'Сумма']),
+      cells(5, [1, 'Муфта 20', 'шт', 10, '0201', null, null, null, null, 750, 7500]),
+      cells(6, [2, 'Муфта 25', 'шт', 6, '0202', null, null, null, null, null, null]),
+    ];
+    const { readRequestRows } = await import('../src/client/requestfile');
+    expect(readRequestRows(sheet as any).items.map((i) => i.price)).toEqual([750, null]);
   });
 });

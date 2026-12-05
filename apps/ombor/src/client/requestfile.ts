@@ -5,6 +5,8 @@ export interface LoadedItem {
   name: string;
   unit: string;
   qty: number;
+  /** The unit price in the column after «Код»; null when the file has none. */
+  price: number | null;
   place: string;
   work: string;
   ordered_by: string;
@@ -53,6 +55,7 @@ export function readRequestRows(rows: SheetRow[]): LoadedRequest {
       name,
       unit: str(r.cells[2]),
       qty,
+      price: typeof r.cells[9] === 'number' && r.cells[9] > 0 ? r.cells[9] : null,
       place: str(r.cells[4]),
       work: str(r.cells[5]),
       ordered_by: str(r.cells[6]),

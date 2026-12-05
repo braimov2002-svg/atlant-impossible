@@ -28,6 +28,8 @@ export interface RequestItem {
   name: string;
   unit: string;
   qty: number;
+  /** The unit price as the company's request states it; null when none. */
+  price: number | null;
   spec: string;
   place: string;
   work: string;

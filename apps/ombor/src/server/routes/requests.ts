@@ -67,6 +67,7 @@ function parseItems(raw: unknown) {
     work: text(it.work, 200),
     ordered_by: text(it.ordered_by, 100),
     executor: text(it.executor, 100),
+    price: num(it.price, 'price', { optional: true }),
   }));
 }
 
@@ -109,7 +110,7 @@ export async function detail(db: D1Database, id: number): Promise<RequestDetail 
   if (!r) return null;
   const items = await all<RequestItem>(
     db,
-    `SELECT i.id, i.pos, i.name, i.unit, i.qty, i.spec, i.place, i.work, i.ordered_by, i.executor,
+    `SELECT i.id, i.pos, i.name, i.unit, i.qty, i.price, i.spec, i.place, i.work, i.ordered_by, i.executor,
             (SELECT coalesce(sum(x.qty), 0) FROM receipts x WHERE x.request_item_id = i.id) AS received
        FROM request_items i WHERE i.request_id = ? ORDER BY i.pos, i.id`,
     id,
@@ -177,9 +178,9 @@ const insertItems = (db: D1Database, requestId: number, items: Item[], firstPos:
     db,
     items.map((it, i) =>
       db.prepare(
-        `INSERT INTO request_items (request_id, pos, name, name_lc, unit, qty, spec, place, work, ordered_by, executor)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-      ).bind(requestId, firstPos + i, it.name, lc(it.name), it.unit, it.qty, it.spec, it.place, it.work, it.ordered_by, it.executor),
+        `INSERT INTO request_items (request_id, pos, name, name_lc, unit, qty, price, spec, place, work, ordered_by, executor)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      ).bind(requestId, firstPos + i, it.name, lc(it.name), it.unit, it.qty, it.price, it.spec, it.place, it.work, it.ordered_by, it.executor),
     ),
   );
 
@@ -206,13 +207,13 @@ app.put('/:id', writers, async (c) => {
     ...items.map((it, idx) =>
       it.id !== null && known.has(it.id)
         ? db.prepare(
-            `UPDATE request_items SET pos = ?, name = ?, name_lc = ?, unit = ?, qty = ?, spec = ?, place = ?, work = ?,
+            `UPDATE request_items SET pos = ?, name = ?, name_lc = ?, unit = ?, qty = ?, price = ?, spec = ?, place = ?, work = ?,
                     ordered_by = ?, executor = ? WHERE id = ?`,
-          ).bind(idx + 1, it.name, lc(it.name), it.unit, it.qty, it.spec, it.place, it.work, it.ordered_by, it.executor, it.id)
+          ).bind(idx + 1, it.name, lc(it.name), it.unit, it.qty, it.price, it.spec, it.place, it.work, it.ordered_by, it.executor, it.id)
         : db.prepare(
-            `INSERT INTO request_items (request_id, pos, name, name_lc, unit, qty, spec, place, work, ordered_by, executor)
-             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-          ).bind(id, idx + 1, it.name, lc(it.name), it.unit, it.qty, it.spec, it.place, it.work, it.ordered_by, it.executor),
+            `INSERT INTO request_items (request_id, pos, name, name_lc, unit, qty, price, spec, place, work, ordered_by, executor)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+          ).bind(id, idx + 1, it.name, lc(it.name), it.unit, it.qty, it.price, it.spec, it.place, it.work, it.ordered_by, it.executor),
     ),
   ]);
   await refreshStatus(db, id, old.status !== 'received');

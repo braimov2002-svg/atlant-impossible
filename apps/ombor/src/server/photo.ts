@@ -1,5 +1,5 @@
 /** Workers AI vision model that reads a photo of a supplier list. */
-export const PHOTO_MODEL = '@cf/meta/llama-3.2-11b-vision-instruct';
+export const PHOTO_MODEL = '@cf/mistralai/mistral-small-3.1-24b-instruct';
 
 export const PHOTO_PROMPT =
   'This photo shows a supplier price list (table of goods). Return ONLY a JSON array, no other text. ' +

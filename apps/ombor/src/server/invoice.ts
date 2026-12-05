@@ -2,10 +2,12 @@
 export { PHOTO_MODEL as INVOICE_MODEL } from './photo';
 
 export const INVOICE_PROMPT =
-  'This photo shows an invoice (счёт-фактура). Return ONLY one JSON object, no other text: ' +
+  'This photo shows an invoice (счёт-фактура / хисобварақ-фактура). Return ONLY one JSON object, no other text: ' +
   '{"number": string, "date": "YYYY-MM-DD" or null, "supplier": string, "contract_no": string or "", ' +
-  '"amount": number or null (total amount), "items": [{"name": string, "qty": number, "price": number or null}]}. ' +
-  'number is the invoice number as written. contract_no is the contract (договор) number if shown, else "". ' +
+  '"amount": number or null (grand total WITH VAT), "amount_no_vat": number or null (total WITHOUT VAT), ' +
+  '"items": [{"name": string, "qty": number, "price": number or null}]}. ' +
+  'number is the invoice number from the title (e.g. "26/10" in "...-сонли ... 26/10"), not the contract number. ' +
+  'contract_no is the number of the contract (шартнома / договор) named in the header, e.g. "19" in "13.11.2026 дағи 19-сонли шартнома". ' +
   'Do not invent values; use null or "" when unclear.';
 
 export interface ParsedInvoice {
@@ -14,6 +16,7 @@ export interface ParsedInvoice {
   supplier: string;
   contract_no: string;
   amount: number | null;
+  amount_no_vat: number | null;
   items: { name: string; qty: number; price: number | null }[];
 }
 
@@ -35,6 +38,7 @@ export function parseInvoice(answer: string): ParsedInvoice | null {
   if (!number) return null;
   const date = typeof raw.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(raw.date) ? raw.date : null;
   const amount = Number.isFinite(num(raw.amount)) && num(raw.amount) > 0 ? num(raw.amount) : null;
+  const noVat = Number.isFinite(num(raw.amount_no_vat)) && num(raw.amount_no_vat) > 0 ? num(raw.amount_no_vat) : null;
   const items = (Array.isArray(raw.items) ? raw.items : []).slice(0, 300).flatMap((i: any) => {
     const name = txt(i?.name, 300);
     const qty = num(i?.qty);
@@ -42,5 +46,5 @@ export function parseInvoice(answer: string): ParsedInvoice | null {
     const price = Number.isFinite(num(i?.price)) && num(i?.price) > 0 ? num(i.price) : null;
     return [{ name, qty, price }];
   });
-  return { number, date, supplier: txt(raw.supplier, 200), contract_no: txt(raw.contract_no, 60), amount, items };
+  return { number, date, supplier: txt(raw.supplier, 200), contract_no: txt(raw.contract_no, 60), amount, amount_no_vat: noVat, items };
 }

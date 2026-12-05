@@ -9,6 +9,7 @@ interface Parsed {
   supplier: string;
   contract_no: string;
   amount: number | null;
+  amount_no_vat: number | null;
 }
 interface Match {
   count: number;
@@ -76,7 +77,10 @@ export function InvoicesPage() {
   const remove = (id: number) =>
     window.confirm(t('confirm_delete')) && act.run(() => api('DELETE', `/invoices/${id}`)).then((ok) => ok && setTick(tick + 1));
 
-  const mismatch = parsed && parsed.amount && match && match.count > 0 && Math.abs(parsed.amount - match.total) > parsed.amount * 0.01;
+  // The receipts may hold prices with or without VAT: the sum must match one of the two totals.
+  const near = (a: number, b: number) => Math.abs(a - b) <= Math.max(a, b) * 0.01;
+  const mismatch = !!parsed && !!match && match.count > 0 && !!parsed.amount &&
+    !near(parsed.amount, match.total) && !(parsed.amount_no_vat != null && near(parsed.amount_no_vat, match.total));
 
   return (
     <>

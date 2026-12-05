@@ -32,6 +32,7 @@ describe('parseInvoice', () => {
       supplier: 'ASIYA PLAST',
       contract_no: '119',
       amount: 3920272,
+      amount_no_vat: null,
       items: [{ name: 'Муфта 20', qty: 10, price: 750 }],
     });
   });
@@ -39,6 +40,17 @@ describe('parseInvoice', () => {
   it('gives nothing without an invoice number', () => {
     expect(parseInvoice('{"supplier":"X"}')).toBeNull();
     expect(parseInvoice('no json')).toBeNull();
+  });
+
+  it('reads the sample invoice: title number, contract from the header, VAT and no-VAT totals', () => {
+    const answer = '{"number":"26/10","date":"2026-11-26","supplier":"BAGDAN PRODUCTS GROUP MCHJ","contract_no":"19","amount":10260000,"amount_no_vat":9160714.28,' +
+      '"items":[{"name":"Royal R WH 2.0 80L","qty":2,"price":1562500},{"name":"Royal R WH 1.5 30","qty":1,"price":1339285.71}]}';
+    const r = parseInvoice(answer);
+    expect(r?.number).toBe('26/10');
+    expect(r?.contract_no).toBe('19');
+    expect(r?.amount).toBe(10260000);
+    expect(r?.amount_no_vat).toBe(9160714.28);
+    expect(r?.items).toHaveLength(2);
   });
 
   it('drops a bad date instead of keeping it', () => {

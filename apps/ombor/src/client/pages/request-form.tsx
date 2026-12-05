@@ -32,6 +32,32 @@ export function RequestFormPage({ id }: { id?: number }) {
   const act = useAction();
   const [fileErr, setFileErr] = useState('');
   const [loaded, setLoaded] = useState(0);
+  // A photo of a supplier list: the model reads its lines; the warehouse keeper checks them before saving.
+  const [photoBusy, setPhotoBusy] = useState(false);
+  const loadPhoto = async (file: File | undefined) => {
+    if (!file) return;
+    setFileErr('');
+    if (file.size > 5_900_000) { setFileErr(t('photo_too_big')); return; }
+    setPhotoBusy(true);
+    try {
+      const image = await new Promise<string>((resolve, reject) => {
+        const fr = new FileReader();
+        fr.onload = () => resolve(String(fr.result));
+        fr.onerror = () => reject(fr.error);
+        fr.readAsDataURL(file);
+      });
+      const r = await api<{ items: { name: string; unit: string; qty: number; price: number | null }[] }>('POST', '/requests/parse-photo', { image });
+      if (r.items.length === 0) { setLoaded(0); setFileErr(t('photo_none')); return; }
+      setItems(r.items.map((i) => ({ ...blank(), ...i, qty: String(i.qty), price: i.price != null ? String(i.price) : '' })));
+      setLoaded(r.items.length);
+    } catch {
+      setLoaded(0);
+      setFileErr(t('photo_failed'));
+    } finally {
+      setPhotoBusy(false);
+    }
+  };
+
   // The warehouse keeper's request, written on the company form in Excel: its lines fill the form.
   const loadFile = async (file: File | undefined) => {
     if (!file) return;
@@ -98,6 +124,11 @@ export function RequestFormPage({ id }: { id?: number }) {
                 <Icon name="upload" size={18} /> {t('load_request_file')}
                 <input type="file" accept=".xlsx" hidden onChange={(e) => { void loadFile(e.target.files?.[0]); e.target.value = ''; }} />
               </label>
+              <label className="btn" style={{ marginLeft: 8 }} aria-disabled={photoBusy}>
+                <Icon name="upload" size={18} /> {photoBusy ? '…' : t('load_photo')}
+                <input type="file" accept="image/jpeg,image/png,image/webp" hidden disabled={photoBusy} onChange={(e) => { void loadPhoto(e.target.files?.[0]); e.target.value = ''; }} />
+              </label>
+              <p className="muted" style={{ marginTop: 8 }}>{t('load_photo_hint')}</p>
               <p className="muted" style={{ marginTop: 8 }}>{t('load_request_hint')}</p>
               {loaded > 0 && <p className="ok">{t('loaded_items')}: {loaded}</p>}
               {fileErr && <p className="err" role="alert">{fileErr}</p>}

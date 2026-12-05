@@ -43,6 +43,8 @@ beforeAll(async () => {
   const proxy = await getPlatformProxy<{ DB: D1Database }>({
     configPath: `${root}wrangler.jsonc`,
     persist: false,
+    // The AI binding is remote-only; the tests do not call it, so it stays off here.
+    remoteBindings: false,
   });
   env = proxy.env;
   stop = proxy.dispose;

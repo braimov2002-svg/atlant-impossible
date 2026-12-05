@@ -3,6 +3,7 @@ import { ownOnly, type Payment, type Receipt, type RequestDetail, type RequestIt
 import { only } from '../auth';
 import { all, bad, batch, date, first, lc, like, need, num, refId, run, text, type Env } from '../db';
 import { filesOf } from './files';
+import { PHOTO_MODEL, PHOTO_PROMPT, parsePhotoItems } from '../photo';
 import { PAYMENT_SELECT } from './payments';
 
 const app = new Hono<Env>();
@@ -141,6 +142,21 @@ export async function detail(db: D1Database, id: number): Promise<RequestDetail 
   };
   return { ...r, items, payments, files: await filesOf(db, id), receipts, signers };
 }
+
+/** Reads a photo of a supplier list into request lines; the warehouse keeper checks them before saving. */
+app.post('/parse-photo', writers, async (c) => {
+  const b = await c.req.json();
+  const image = typeof b.image === 'string' ? b.image : '';
+  const m = /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.exec(image);
+  if (!m) bad('invalid:image');
+  if (image.length > 8_000_000) bad('too_large:image');
+  const ai: any = await c.env.AI.run(PHOTO_MODEL as any, {
+    messages: [{ role: 'user', content: [{ type: 'text', text: PHOTO_PROMPT }, { type: 'image_url', image_url: { url: image } }] }],
+    max_tokens: 4000,
+  } as any);
+  const answer = String(ai?.response ?? ai?.result?.response ?? '');
+  return c.json({ items: parsePhotoItems(answer) });
+});
 
 app.get('/:id', async (c) => {
   const d = await detail(c.env.DB, Number(c.req.param('id')));

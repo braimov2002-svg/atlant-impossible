@@ -4,8 +4,8 @@ import { api, qs } from '../api';
 import { readRequestFile } from '../requestfile';
 import { ErrorLine, Field, go, Icon, PageHead, Suggest, today, useAction, useApp, useLoad } from '../ui';
 
-interface Item { id?: number; name: string; unit: string; qty: string; price: number | null; spec: string; place: string; work: string; ordered_by: string; executor: string }
-const blank = (): Item => ({ name: '', unit: 'шт', qty: '', price: null, spec: '', place: '', work: '', ordered_by: '', executor: '' });
+interface Item { id?: number; name: string; unit: string; qty: string; price: string; spec: string; place: string; work: string; ordered_by: string; executor: string }
+const blank = (): Item => ({ name: '', unit: 'шт', qty: '', price: '', spec: '', place: '', work: '', ordered_by: '', executor: '' });
 const UNITS = ['шт', 'кг', 'т.н', 'м', 'п/м', 'м2', 'м3', 'литр', 'пара', 'комплект', 'пачка', 'мешок', 'рулон'];
 
 /** New request, or editing one when `id` is given. */
@@ -38,7 +38,7 @@ export function RequestFormPage({ id }: { id?: number }) {
     setFileErr('');
     try {
       const r = await readRequestFile(file);
-      setItems(r.items.map((i) => ({ ...blank(), ...i, qty: String(i.qty) })));
+      setItems(r.items.map((i) => ({ ...blank(), ...i, qty: String(i.qty), price: i.price != null ? String(i.price) : '' })));
       if (r.date) setF((x) => ({ ...x, date: r.date! }));
       setLoaded(r.items.length);
     } catch {
@@ -51,7 +51,7 @@ export function RequestFormPage({ id }: { id?: number }) {
     if (!id) return;
     api<RequestDetail>('GET', `/requests/${id}`).then((r) => {
       setF({ number: r.number, date: r.date, object_id: String(r.object_id ?? ''), note: r.note });
-      setItems(r.items.map((i) => ({ ...i, qty: String(i.qty) })));
+      setItems(r.items.map((i) => ({ ...i, qty: String(i.qty), price: i.price != null ? String(i.price) : '' })));
       setReady(true);
     }, (e) => act.setError(String(e.message)));
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -71,7 +71,12 @@ export function RequestFormPage({ id }: { id?: number }) {
   };
 
   const save = async () => {
-    const body = { ...f, object_id: Number(f.object_id), items: items.filter((i) => i.name.trim()) };
+    const toNum = (v: string) => (v.trim() === '' ? null : Number(v.replace(/\s/g, '').replace(',', '.')));
+    const body = {
+      ...f,
+      object_id: Number(f.object_id),
+      items: items.filter((i) => i.name.trim()).map((i) => ({ ...i, price: toNum(i.price) })),
+    };
     const ok = await act.run(async () => {
       const saved = id ? (await api('PUT', `/requests/${id}`, body), { id }) : await api('POST', '/requests', body);
       refreshBadges();
@@ -128,6 +133,7 @@ export function RequestFormPage({ id }: { id?: number }) {
                   <Suggest id={`names-${i}`} value={it.name} onChange={(v) => typeName(i, v)} options={suggest(it.name)} required={i === 0} />
                 </Field>
                 <Field label={t('qty')}><input inputMode="decimal" value={it.qty} onChange={(e) => setItem(i, { qty: e.target.value })} required={!!it.name} /></Field>
+                <Field label={t('price')}><input inputMode="decimal" value={it.price} onChange={(e) => setItem(i, { price: e.target.value })} /></Field>
                 <Field label={t('unit')}><Suggest id="units" value={it.unit} onChange={(v) => setItem(i, { unit: v })} options={UNITS} /></Field>
                 <Field label={t('place')}><input value={it.place} onChange={(e) => setItem(i, { place: e.target.value })} /></Field>
                 <Field label={t('work')}><input value={it.work} onChange={(e) => setItem(i, { work: e.target.value })} /></Field>

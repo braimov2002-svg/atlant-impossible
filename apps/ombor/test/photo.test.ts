@@ -20,3 +20,28 @@ describe('parsePhotoItems', () => {
     expect(parsePhotoItems('[oops')).toEqual([]);
   });
 });
+
+import { parseInvoice } from '../src/server/invoice';
+
+describe('parseInvoice', () => {
+  it('reads the number, date, supplier, contract and items from the answer', () => {
+    const answer = 'Result: {"number":"AB-123","date":"2026-12-04","supplier":"ASIYA PLAST","contract_no":"119","amount":3920272,"items":[{"name":"Муфта 20","qty":10,"price":750},{"name":"","qty":1}]}';
+    expect(parseInvoice(answer)).toEqual({
+      number: 'AB-123',
+      date: '2026-12-04',
+      supplier: 'ASIYA PLAST',
+      contract_no: '119',
+      amount: 3920272,
+      items: [{ name: 'Муфта 20', qty: 10, price: 750 }],
+    });
+  });
+
+  it('gives nothing without an invoice number', () => {
+    expect(parseInvoice('{"supplier":"X"}')).toBeNull();
+    expect(parseInvoice('no json')).toBeNull();
+  });
+
+  it('drops a bad date instead of keeping it', () => {
+    expect(parseInvoice('{"number":"7","date":"04.12.2026"}')?.date).toBeNull();
+  });
+});

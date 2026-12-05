@@ -18,7 +18,7 @@ export function MenuPage() {
     ...(user.role === 'admin' ? ([['/users', 'users', 'users']] as [string, string, Key][]) : []),
     ['/requests', 'list', 'requests'], ['/receipts', 'box', 'receipts'], ['/objects', 'building', 'objects'],
     ['/contracts', 'file', 'contracts'], ['/expenses', 'box', 'expenses'], ['/corrections', 'edit', 'corrections'], ['/supply', 'hand', 'supply'], ['/boss', 'bank', 'boss'],
-    ...(user.role === 'admin' ? ([['/import', 'upload', 'import']] as [string, string, Key][]) : []),
+    ...(user.role === 'admin' ? ([['/invoices', 'file', 'invoices'], ['/import', 'upload', 'import']] as [string, string, Key][]) : []),
   ];
   const change = () =>
     act.run(() => api('POST', '/auth/me', pw)).then((ok) => { if (ok) { setPw({ current: '', password: '' }); setSaved(true); } });

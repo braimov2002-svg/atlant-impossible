@@ -1,0 +1,97 @@
+import { Hono } from 'hono';
+import { only } from '../auth';
+import { all, bad, date, first, lc, need, num, run, text, type Env } from '../db';
+import { PHOTO_MODEL } from '../photo';
+import { INVOICE_MODEL, INVOICE_PROMPT, parseInvoice } from '../invoice';
+
+const app = new Hono<Env>();
+// Счёт-фактуры belong to the head of the warehouse only.
+const admins = only('admin');
+
+/** Receipts whose invoice number is this one (any letter case): what came, where and under which contract. */
+async function matchReceipts(db: D1Database, number: string) {
+  const rows = await all<{ id: number; date: string; name: string; qty: number; price: number | null; contract_no: string; object: string | null; object_id: number | null }>(
+    db,
+    `SELECT x.id, x.date, x.name, x.qty, x.price, x.contract_no, x.object_id, o.name AS object
+       FROM receipts x LEFT JOIN objects o ON o.id = x.object_id
+      WHERE lower(x.invoice_no) = ? ORDER BY x.date, x.id`,
+    lc(number.trim()),
+  );
+  const total = rows.reduce((a, r) => a + r.qty * (r.price ?? 0), 0);
+  const objects = [...new Set(rows.map((r) => r.object).filter((o): o is string => !!o))];
+  const contracts = [...new Set(rows.map((r) => r.contract_no).filter(Boolean))];
+  const objectIds = [...new Set(rows.map((r) => r.object_id).filter((o): o is number => o !== null))];
+  return {
+    count: rows.length,
+    total,
+    objects,
+    objectIds,
+    contracts,
+    first_date: rows[0]?.date ?? null,
+    last_date: rows[rows.length - 1]?.date ?? null,
+    rows,
+  };
+}
+
+/** Reads a счёт-фактура photo and matches it with the receipts; nothing is saved until the head confirms it. */
+app.post('/parse', admins, async (c) => {
+  const b = await c.req.json();
+  const image = typeof b.image === 'string' ? b.image : '';
+  if (!/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(image)) bad('invalid:image');
+  if (image.length > 8_000_000) bad('too_large:image');
+  const ai: any = await c.env.AI.run(PHOTO_MODEL as any, {
+    messages: [{ role: 'user', content: [{ type: 'text', text: INVOICE_PROMPT }, { type: 'image_url', image_url: { url: image } }] }],
+    max_tokens: 4000,
+  } as any);
+  const parsed = parseInvoice(String(ai?.response ?? ai?.result?.response ?? ''));
+  if (!parsed) return c.json({ invoice: null, match: null });
+  const exists = await first<{ id: number }>(c.env.DB, 'SELECT id FROM invoices WHERE number_lc = ?', lc(parsed.number));
+  const match = await matchReceipts(c.env.DB, parsed.number);
+  return c.json({ invoice: parsed, match: { ...match, rows: undefined }, already_saved: exists?.id ?? null });
+});
+
+app.get('/', admins, async (c) => {
+  const rows = await all(
+    c.env.DB,
+    `SELECT i.id, i.number, i.date, i.supplier, i.contract_no, i.amount, o.name AS object, i.created_at
+       FROM invoices i LEFT JOIN objects o ON o.id = i.object_id ORDER BY i.created_at DESC, i.id DESC LIMIT 200`,
+  );
+  return c.json(rows);
+});
+
+app.get('/:id', admins, async (c) => {
+  const id = Number(c.req.param('id'));
+  const inv = await first<any>(
+    c.env.DB,
+    `SELECT i.*, o.name AS object FROM invoices i LEFT JOIN objects o ON o.id = i.object_id WHERE i.id = ?`,
+    id,
+  );
+  if (!inv) return bad('not_found', 404);
+  const match = await matchReceipts(c.env.DB, inv.number);
+  return c.json({ ...inv, match: { ...match, rows: undefined }, lines: match.rows });
+});
+
+/** Confirms a счёт-фактура the head checked: it is kept in its own list. */
+app.post('/', admins, async (c) => {
+  const b = await c.req.json();
+  const number = need(b.number, 'number', 60);
+  const day = b.date ? date(b.date, 'date', true) : null;
+  const objectId = b.object_id ? Number(b.object_id) : null;
+  if (await first(c.env.DB, 'SELECT 1 FROM invoices WHERE number_lc = ?', lc(number))) bad('already_saved', 409);
+  const amount = b.amount === null || b.amount === undefined || b.amount === '' ? null : num(b.amount, 'amount', { min: 0 });
+  const res = await run(
+    c.env.DB,
+    `INSERT INTO invoices (number, number_lc, date, supplier, contract_no, object_id, amount, note, created_by)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    number, lc(number), day, text(b.supplier, 200), text(b.contract_no, 60), objectId, amount, text(b.note, 500), c.get('user').id,
+  );
+  return c.json({ id: res.meta.last_row_id });
+});
+
+app.delete('/:id', admins, async (c) => {
+  const id = Number(c.req.param('id'));
+  await run(c.env.DB, 'DELETE FROM invoices WHERE id = ?', id);
+  return c.json({ ok: true });
+});
+
+export default app;

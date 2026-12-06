@@ -13,7 +13,10 @@
   -webkit-text-size-adjust: 100%;
 }
 * { box-sizing: border-box; }
-html, body { margin: 0; background: var(--bg); }
+/* Body stays transparent: its own background would paint over the
+   z-index:-1 home layers (banner and wordmark), hiding them. */
+html { background: var(--bg); }
+body { margin: 0; background: transparent; }
 body { font-size: 15px; line-height: 1.4; }
 h1 { font-size: 26px; font-weight: 800; margin: 0; letter-spacing: -0.02em; }
 h2 { font-size: 17px; font-weight: 700; margin: 22px 0 10px; }

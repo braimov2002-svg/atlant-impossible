@@ -1,6 +1,9 @@
 import { Hono } from 'hono';
 import { only } from '../auth';
 import { all, bad, date, first, lc, need, num, run, text, type Env } from '../db';
+
+// The photo is stored in the row: keep it well under D1's row size limit.
+const MAX_PHOTO = 1_900_000;
 import { PHOTO_MODEL } from '../photo';
 import { INVOICE_MODEL, INVOICE_PROMPT, parseInvoice } from '../invoice';
 
@@ -53,7 +56,8 @@ app.post('/parse', admins, async (c) => {
 app.get('/', admins, async (c) => {
   const rows = await all(
     c.env.DB,
-    `SELECT i.id, i.number, i.date, i.supplier, i.contract_no, i.amount, o.name AS object, i.created_at
+    `SELECT i.id, i.number, i.date, i.supplier, i.contract_no, i.amount, o.name AS object, i.created_at,
+            EXISTS (SELECT 1 FROM invoice_photos p WHERE p.invoice_id = i.id) AS has_photo
        FROM invoices i LEFT JOIN objects o ON o.id = i.object_id ORDER BY i.created_at DESC, i.id DESC LIMIT 200`,
   );
   return c.json(rows);
@@ -68,7 +72,8 @@ app.get('/:id', admins, async (c) => {
   );
   if (!inv) return bad('not_found', 404);
   const match = await matchReceipts(c.env.DB, inv.number);
-  return c.json({ ...inv, match: { ...match, rows: undefined }, lines: match.rows });
+  const photo = await first(c.env.DB, 'SELECT 1 AS x FROM invoice_photos WHERE invoice_id = ?', id);
+  return c.json({ ...inv, match: { ...match, rows: undefined }, lines: match.rows, has_photo: !!photo });
 });
 
 /** Confirms a счёт-фактура the head checked: it is kept in its own list. */
@@ -85,7 +90,23 @@ app.post('/', admins, async (c) => {
      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     number, lc(number), day, text(b.supplier, 200), text(b.contract_no, 60), objectId, amount, text(b.note, 500), c.get('user').id,
   );
-  return c.json({ id: res.meta.last_row_id });
+  const id = res.meta.last_row_id;
+  // The photo, when it fits, is kept with the invoice (the list shows it).
+  const m = typeof b.photo === 'string' ? /^data:image\/jpeg;base64,([A-Za-z0-9+/=]+)$/.exec(b.photo) : null;
+  if (m && b.photo.length <= MAX_PHOTO) {
+    const bin = Uint8Array.from(atob(m[1]), (ch) => ch.charCodeAt(0));
+    await c.env.DB.prepare('INSERT INTO invoice_photos (invoice_id, mime, data) VALUES (?, ?, ?)').bind(id, 'image/jpeg', bin).run();
+  }
+  return c.json({ id, has_photo: !!m && b.photo.length <= MAX_PHOTO });
+});
+
+/** The photo of a confirmed счёт-фактура, shown in the list. */
+app.get('/:id/photo', admins, async (c) => {
+  const row = await first<{ mime: string; data: ArrayBuffer }>(
+    c.env.DB, 'SELECT mime, data FROM invoice_photos WHERE invoice_id = ?', Number(c.req.param('id')),
+  );
+  if (!row) return bad('not_found', 404);
+  return c.body(new Uint8Array(row.data), 200, { 'Content-Type': row.mime, 'Cache-Control': 'private, max-age=300' });
 });
 
 app.delete('/:id', admins, async (c) => {

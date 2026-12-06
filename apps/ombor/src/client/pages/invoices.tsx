@@ -30,6 +30,7 @@ interface SavedInvoice {
   amount: number | null;
   object: string | null;
   created_at: string;
+  has_photo: number | boolean;
 }
 
 /** Счёт-фактура: the head of the warehouse reads a photo, checks what it matches, and confirms it into its own list. */
@@ -72,7 +73,7 @@ export function InvoicesPage() {
 
   const confirm = () =>
     parsed &&
-    act.run(() => api('POST', '/invoices', { ...parsed, object_id: f.object_id, note: f.note })).then((ok) => {
+    act.run(() => api('POST', '/invoices', { ...parsed, object_id: f.object_id, note: f.note, photo: preview })).then((ok) => {
       if (ok) { setParsed(null); setMatch(null); setPreview(''); setErr(''); setTick(tick + 1); }
     });
   const remove = (id: number) =>
@@ -144,6 +145,11 @@ export function InvoicesPage() {
           <div className="stack">
             {rows.map((r) => (
               <div className="card row" key={r.id}>
+                {r.has_photo ? (
+                  <a href={`/api/invoices/${r.id}/photo`} target="_blank" rel="noreferrer">
+                    <img src={`/api/invoices/${r.id}/photo`} alt="" style={{ width: 56, height: 56, objectFit: 'cover', borderRadius: 6, border: '1px solid #ddd' }} />
+                  </a>
+                ) : null}
                 <strong>{r.number}</strong>
                 <span className="muted">{r.date ? fmtDate(r.date) : ''}</span>
                 <span>{r.supplier}</span>

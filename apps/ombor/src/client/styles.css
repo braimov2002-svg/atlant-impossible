@@ -191,6 +191,10 @@ textarea { min-height: 70px; resize: vertical; }
 .home-bg { position: fixed; inset: 0; z-index: -1; pointer-events: none; background: url('/banner.webp') center / cover no-repeat; opacity: 0.35; }
 /* Big faint wordmark in the empty black space behind the page; cards cover it. */
 .home-wordmark { position: fixed; inset: 0; z-index: -1; pointer-events: none; display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 16px; font-weight: 900; font-size: clamp(28px, 6vw, 88px); letter-spacing: 0.04em; color: #000; opacity: 0.15; user-select: none; }
+/* Inner sections (not the home page): light yellow wash and a larger black wordmark.
+   The wash is a fixed layer below the wordmark, so the wordmark stays visible. */
+.shell.inner::before { content: ''; position: fixed; inset: 0; z-index: -2; pointer-events: none; background: rgba(255, 214, 10, 0.5); }
+.shell.inner .home-wordmark { font-size: calc(clamp(28px, 6vw, 88px) + 8px); color: #000; }
 .banner { width: 100%; border-radius: var(--radius); display: block; aspect-ratio: 1271 / 720; object-fit: cover; background: #1b2a4a; }
 .login { min-height: 100dvh; display: flex; flex-direction: column; background: var(--dark); }
 /* On phones the whole banner is shown, at its own proportions. */

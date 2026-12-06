@@ -185,6 +185,7 @@ textarea { min-height: 70px; resize: vertical; }
 .item-edit .line { align-items: center; margin-bottom: 8px; }
 
 /* banner and sign-in */
+.home-bg { position: fixed; inset: 0; z-index: -1; pointer-events: none; background: url('/banner.webp') center / cover no-repeat; opacity: 0.12; }
 .banner { width: 100%; border-radius: var(--radius); display: block; aspect-ratio: 1271 / 720; object-fit: cover; background: #1b2a4a; }
 .login { min-height: 100dvh; display: flex; flex-direction: column; background: var(--dark); }
 /* On phones the whole banner is shown, at its own proportions. */

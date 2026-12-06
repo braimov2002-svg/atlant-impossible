@@ -2,6 +2,7 @@ import { Hono } from 'hono';
 import { ownOnly, type Payment, type Receipt, type RequestDetail, type RequestItem, type RequestSummary, type User } from '../../shared/types';
 import { only } from '../auth';
 import { all, bad, batch, date, first, lc, like, need, num, refId, run, text, type Env } from '../db';
+import { notify } from '../telegram';
 import { filesOf } from './files';
 import { PHOTO_MODEL, PHOTO_PROMPT, parsePhotoItems } from '../photo';
 import { PAYMENT_SELECT } from './payments';
@@ -180,6 +181,7 @@ app.post('/', writers, async (c) => {
       );
       const id = res.meta.last_row_id;
       await insertItems(c.env.DB, id, items, 1);
+      notify(c, `Янги заявка ${number}`);
       return c.json({ id, number });
     } catch (e) {
       if (!String(e).includes('UNIQUE')) throw e;

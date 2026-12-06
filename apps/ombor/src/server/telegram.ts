@@ -1,0 +1,20 @@
+// Notifications to the owner's Telegram chat. Does nothing unless the bot token secret is set.
+const CHAT_ID = '5001673248';
+
+type Notifier = { env: { TELEGRAM_BOT_TOKEN?: string }; executionCtx?: { waitUntil(p: Promise<unknown>): void } };
+
+/** Sends a message in the background; a failure never breaks the request that triggered it. */
+export function notify(c: Notifier, text: string) {
+  const token = c.env.TELEGRAM_BOT_TOKEN;
+  if (!token) return;
+  const send = fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ chat_id: CHAT_ID, text }),
+  }).catch(() => {});
+  try {
+    c.executionCtx?.waitUntil(send);
+  } catch {
+    // No execution context (tests): the request is simply not awaited.
+  }
+}

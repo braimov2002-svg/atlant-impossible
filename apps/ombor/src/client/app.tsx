@@ -172,6 +172,7 @@ export function App() {
   return (
     <Ctx.Provider value={{ user, lang, t, badges, refreshMinutes: minutes, refreshBadges, setLang, signOut }}>
       <div className="shell">
+        <div className="home-wordmark" aria-hidden="true">ATLANT CONSTRUCTION</div>
         <header className="top">
           <a className="brand" href="#/">
             <Logo />

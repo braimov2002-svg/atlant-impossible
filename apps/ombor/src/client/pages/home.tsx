@@ -14,7 +14,6 @@ export function HomePage() {
     <>
       {/* The banner also sits faintly behind the main page. */}
       <div className="home-bg" aria-hidden="true" />
-      <div className="home-wordmark" aria-hidden="true">ATLANT CONSTRUCTION</div>
       <img className="banner" src="/banner.webp" alt="Atlant Construction" />
       <h1 style={{ margin: '16px 0 2px' }}>{t('hello')}, {user.name}</h1>
       <p className="muted" style={{ marginBottom: 14 }}>{t('slogan')}</p>

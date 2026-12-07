@@ -27,3 +27,10 @@ export function notify(c: Notifier, text: string) {
     // No execution context (tests): the request is simply not awaited.
   }
 }
+
+/** Object name for a message: the object the record belongs to, or a dash when none. */
+export async function objectName(db: D1Database, id: number | null): Promise<string> {
+  if (!id) return '—';
+  const row = await db.prepare('SELECT name FROM objects WHERE id = ?').bind(id).first<{ name: string }>();
+  return row?.name ?? '—';
+}

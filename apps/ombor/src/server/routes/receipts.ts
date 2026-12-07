@@ -2,7 +2,7 @@ import { Hono } from 'hono';
 import type { Receipt } from '../../shared/types';
 import { only } from '../auth';
 import { all, bad, cached, date, first, lc, like, need, num, refId, run, text, type Env } from '../db';
-import { notify } from '../telegram';
+import { notify, objectName } from '../telegram';
 import { refreshStatus } from './requests';
 
 const app = new Hono<Env>();
@@ -86,7 +86,8 @@ app.post('/', only('warehouse'), async (c) => {
      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     ...v, c.get('user').id,
   );
-  notify(c, `Янги приход #${res.meta.last_row_id}`);
+  const obj = await objectName(c.env.DB, Number(v[3]) || null);
+  notify(c, `Янги приход #${res.meta.last_row_id}\nОбъект: ${obj}\nКим: ${c.get('user').name}`);
   return c.json({ id: res.meta.last_row_id });
 });
 

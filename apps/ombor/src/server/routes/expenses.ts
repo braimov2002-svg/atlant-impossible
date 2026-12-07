@@ -1,4 +1,5 @@
 import { Hono } from 'hono';
+import { notify, objectName } from '../telegram';
 import type { Expense } from '../../shared/types';
 import { only } from '../auth';
 import { all, batch, bad, date, first, need, num, run, text, type Env } from '../db';
@@ -121,6 +122,8 @@ app.post('/', writers, async (c) => {
     date(b.date, 'date')!, b.object_id ? Number(b.object_id) : null, need(b.name, 'name', 300),
     text(b.unit, 30), qty, text(b.note, 300), text(b.foreman, 100), c.get('user').id,
   );
+  const obj = await objectName(c.env.DB, b.object_id ? Number(b.object_id) : null);
+  notify(c, `Янги расход: ${b.name}\nОбъект: ${obj}\nКим: ${c.get('user').name}`);
   return c.json({ id: res.meta.last_row_id });
 });
 

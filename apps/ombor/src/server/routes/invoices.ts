@@ -1,6 +1,6 @@
 import { Hono } from 'hono';
 import { only } from '../auth';
-import { notify } from '../telegram';
+import { notify, objectName } from '../telegram';
 import { all, bad, date, first, lc, need, num, run, text, type Env } from '../db';
 
 // The photo is stored in the row: keep it well under D1's row size limit.
@@ -98,7 +98,8 @@ app.post('/', admins, async (c) => {
     const bin = Uint8Array.from(atob(m[1]), (ch) => ch.charCodeAt(0));
     await c.env.DB.prepare('INSERT INTO invoice_photos (invoice_id, mime, data) VALUES (?, ?, ?)').bind(id, 'image/jpeg', bin).run();
   }
-  notify(c, `Янги счёт-фактура ${b.number}`);
+  const obj = await objectName(c.env.DB, b.object_id ? Number(b.object_id) : null);
+  notify(c, `Янги счёт-фактура ${b.number}\nОбъект: ${obj}\nКим: ${c.get('user').name}`);
   return c.json({ id, has_photo: !!m && b.photo.length <= MAX_PHOTO });
 });
 

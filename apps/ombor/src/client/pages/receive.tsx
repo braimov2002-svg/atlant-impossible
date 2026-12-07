@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import type { Contract, RequestDetail } from '../../shared/types';
 import { api } from '../api';
-import { ErrorLine, Field, fmtMoney, fmtQty, go, Loaded, PageHead, Suggest, today, useAction, useApp, useLoad } from '../ui';
+import { imageDataUrl } from '../image';
+import { ErrorLine, Field, fmtMoney, fmtQty, go, Icon, Loaded, PageHead, Suggest, today, useAction, useApp, useLoad } from '../ui';
 
 /** Goods of a request arrived: enter what came, it goes into the receipts journal. */
 export function ReceivePage({ id }: { id: number }) {
@@ -11,7 +12,55 @@ export function ReceivePage({ id }: { id: number }) {
   const contracts = useLoad(() => api<Contract[]>('GET', '/contracts'), []);
   const [f, setF] = useState({ date: today(), supplier: '', invoice_no: '', contract_no: '', vehicle: '', vehicle_date: '', note: '' });
   const [lines, setLines] = useState<Record<number, { qty?: string; price?: string; large?: boolean }>>({});
+  const [photoBusy, setPhotoBusy] = useState(false);
+  const [photoErr, setPhotoErr] = useState('');
+  const [photoInfo, setPhotoInfo] = useState<{ matched: number; total: number; unmatched: string[]; sum: number } | null>(null);
   const act = useAction();
+
+  // Matches a name read from the photo to the request's item: same words, one contains the other.
+  const norm = (v: string) => v.toLowerCase().replace(/[^a-zа-яё0-9]/gi, '');
+  const sameItem = (a: string, b: string) => {
+    const x = norm(a);
+    const y = norm(b);
+    return x.length > 0 && y.length > 0 && (x === y || (Math.min(x.length, y.length) >= 4 && (x.includes(y) || y.includes(x))));
+  };
+
+  // The waybill photo fills the quantities and prices of matching items; the user checks them before saving.
+  const loadPhoto = async (file: File | undefined, items: { id: number; name: string }[]) => {
+    if (!file) return;
+    setPhotoErr('');
+    setPhotoInfo(null);
+    if (file.size > 30_000_000) { setPhotoErr(t('photo_too_big')); return; }
+    setPhotoBusy(true);
+    try {
+      const image = await imageDataUrl(file);
+      const r = await api<{ items: { name: string; unit: string; qty: number; price: number | null }[] }>('POST', '/requests/parse-photo', { image });
+      if (r.items.length === 0) { setPhotoErr(t('photo_none')); return; }
+      const used = new Set<number>();
+      const unmatched: string[] = [];
+      let matched = 0;
+      let sum = 0;
+      const patch: Record<number, { qty?: string; price?: string }> = {};
+      for (const p of r.items) {
+        sum += p.qty * (p.price ?? 0);
+        const hit = items.find((it) => !used.has(it.id) && sameItem(it.name, p.name));
+        if (!hit) { unmatched.push(p.name); continue; }
+        used.add(hit.id);
+        matched++;
+        patch[hit.id] = { qty: String(p.qty), ...(p.price != null ? { price: String(p.price) } : {}) };
+      }
+      setLines((prev) => {
+        const next = { ...prev };
+        for (const [k, v] of Object.entries(patch)) next[Number(k)] = { ...next[Number(k)], ...v };
+        return next;
+      });
+      setPhotoInfo({ matched, total: r.items.length, unmatched, sum });
+    } catch {
+      setPhotoErr(t('photo_failed'));
+    } finally {
+      setPhotoBusy(false);
+    }
+  };
   const set = (k: keyof typeof f) => (e: { target: { value: string } }) => setF({ ...f, [k]: e.target.value });
   const num = (s: string | undefined) => Number(String(s ?? '').replace(/\s/g, '').replace(',', '.')) || 0;
 
@@ -45,6 +94,24 @@ export function ReceivePage({ id }: { id: number }) {
               <Field label={t('vehicle')}><input value={f.vehicle} onChange={set('vehicle')} /></Field>
               <Field label={t('vehicle_date')}><input type="date" value={f.vehicle_date} onChange={set('vehicle_date')} /></Field>
               <Field label={t('note')} wide><input value={f.note} onChange={set('note')} /></Field>
+            </div>
+            <div className="card" style={{ marginBottom: 12 }}>
+              <label className="btn primary" aria-disabled={photoBusy}>
+                <Icon name="upload" size={18} /> {photoBusy ? '…' : t('load_photo')}
+                <input type="file" accept="image/jpeg,image/png,image/webp" hidden disabled={photoBusy}
+                  onChange={(e) => { void loadPhoto(e.target.files?.[0], r.items); e.target.value = ''; }} />
+              </label>
+              <p className="muted" style={{ marginTop: 8 }}>{t('load_photo_hint')}</p>
+              {photoErr && <p className="err">{photoErr}</p>}
+              {photoInfo && (
+                <div style={{ marginTop: 8 }}>
+                  <p className="ok">{t('photo_matched')}: {photoInfo.matched} / {photoInfo.total}</p>
+                  <p><b>{t('photo_total')}: {fmtMoney(photoInfo.sum)} {t('sum_unit')}</b></p>
+                  {photoInfo.unmatched.length > 0 && (
+                    <p className="err">{t('photo_unmatched')}: {photoInfo.unmatched.join(', ')}</p>
+                  )}
+                </div>
+              )}
             </div>
             <p className="muted" style={{ margin: '4px 0 10px' }}>{t('receive_hint')}</p>
             {r.items.map((it, i) => {

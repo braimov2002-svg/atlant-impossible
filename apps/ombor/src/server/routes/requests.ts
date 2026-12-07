@@ -286,6 +286,9 @@ app.post('/:id/receive', only('warehouse'), async (c) => {
     ),
   );
   await refreshStatus(db, id);
+  const sum = lines.reduce((a, l) => a + (l.qty ?? 0) * (l.price ?? 0), 0);
+  const obj = await objectName(db, d.object_id);
+  notify(c, `Приход: заявка ${d.number}\nОбъект: ${obj}\nПоставщик: ${supplier || '—'}\nПозиций: ${lines.length}\nСумма: ${Math.round(sum)}\nКим: ${c.get('user').name}`);
   return c.json({ ok: true, created: lines.length });
 });
 

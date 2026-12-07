@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { ownOnly, type ObjectFolder, type RequestDetail } from '../../shared/types';
 import { api, qs } from '../api';
 import { readRequestFile } from '../requestfile';
+import { parseRequestText } from '../requesttext';
 import { imageDataUrl } from '../image';
 import { ErrorLine, Field, go, Icon, PageHead, Suggest, today, useAction, useApp, useLoad } from '../ui';
 
@@ -33,6 +34,8 @@ export function RequestFormPage({ id }: { id?: number }) {
   const act = useAction();
   const [fileErr, setFileErr] = useState('');
   const [loaded, setLoaded] = useState(0);
+  const [text, setText] = useState('');
+  const [textErr, setTextErr] = useState('');
   // A photo of a supplier list: the model reads its lines; the warehouse keeper checks them before saving.
   const [photoBusy, setPhotoBusy] = useState(false);
   const loadPhoto = async (file: File | undefined) => {
@@ -67,6 +70,21 @@ export function RequestFormPage({ id }: { id?: number }) {
       setLoaded(0);
       setFileErr(t('bad_request_file'));
     }
+  };
+
+  // A request typed or pasted as text: the same fields as the Excel form.
+  const loadText = () => {
+    const r = parseRequestText(text);
+    if (!r.items.length) { setLoaded(0); setTextErr(t('text_empty')); return; }
+    setTextErr('');
+    setItems(r.items.map((i) => ({ ...blank(), name: i.name, unit: i.unit, qty: i.qty, ordered_by: ownOnly(user.role) ? user.name : '' })));
+    if (r.date) setF((x) => ({ ...x, date: r.date! }));
+    const norm = (v: string) => v.toLowerCase().replace(/[.,]/g, ' ').replace(/\s+/g, ' ').trim();
+    const hit = r.object ? (objects.data ?? []).find((o) => norm(o.name) === norm(r.object!)) : undefined;
+    if (hit) setF((x) => ({ ...x, object_id: String(hit.id) }));
+    const extra = [r.object && !hit && `Объект: ${r.object}`, r.section && `Участок: ${r.section}`, r.supplier && `Поставщик: ${r.supplier}`].filter(Boolean).join('; ');
+    if (extra) setF((x) => ({ ...x, note: x.note || extra }));
+    setLoaded(r.items.length);
   };
 
   useEffect(() => {
@@ -126,6 +144,15 @@ export function RequestFormPage({ id }: { id?: number }) {
               </label>
               <p className="muted" style={{ marginTop: 8 }}>{t('load_photo_hint')}</p>
               <p className="muted" style={{ marginTop: 8 }}>{t('load_request_hint')}</p>
+              <label className="field" style={{ marginTop: 12 }}>
+                <span>{t('load_text')}</span>
+                <textarea rows={6} value={text} onChange={(e) => setText(e.target.value)} placeholder={'Заявка на 07.12.2026.\nОбъект: ...\n1) Гипсокартон--6 листов.'} />
+              </label>
+              <p className="muted" style={{ marginTop: 6 }}>{t('load_text_hint')}</p>
+              <button type="button" className="btn" style={{ marginTop: 8 }} disabled={!text.trim()} onClick={loadText}>
+                <Icon name="upload" size={18} /> {t('load_text')}
+              </button>
+              {textErr && <p className="err">{textErr}</p>}
               {loaded > 0 && <p className="ok">{t('loaded_items')}: {loaded}</p>}
               {fileErr && <p className="err" role="alert">{fileErr}</p>}
             </div>

@@ -17,7 +17,8 @@ export function RequestFormPage({ id }: { id?: number }) {
   const preset = new URLSearchParams(window.location.hash.split('?')[1] ?? '').get('object') ?? '';
   const [f, setF] = useState({ number: '', date: today(), object_id: preset, note: '' });
   // A foreman or master asking for materials is the one who ordered them.
-  const [items, setItems] = useState<Item[]>([blank()]);
+  // A new request's executor defaults to the person logged in; they can change it.
+  const [items, setItems] = useState<Item[]>([{ ...blank(), executor: user?.name ?? '' }]);
   // Every material name used so far, loaded once; suggestions are picked
   // from it here, so typing sends nothing to the server.
   const names = useLoad(() => api<{ name: string; unit: string }[]>('GET', '/names'), []).data ?? [];
@@ -78,7 +79,7 @@ export function RequestFormPage({ id }: { id?: number }) {
     const r = parseRequestText(text);
     if (!r.items.length) { setLoaded(0); setTextErr(t('text_empty')); return; }
     setTextErr('');
-    setItems(r.items.map((i) => ({ ...blank(), name: i.name, unit: i.unit, qty: i.qty })));
+    setItems(r.items.map((i) => ({ ...blank(), name: i.name, unit: i.unit, qty: i.qty, executor: user?.name ?? '' })));
     if (r.date) setF((x) => ({ ...x, date: r.date! }));
     const norm = (v: string) => v.toLowerCase().replace(/[.,]/g, ' ').replace(/\s+/g, ' ').trim();
     const hit = r.object ? (objects.data ?? []).find((o) => norm(o.name) === norm(r.object!)) : undefined;

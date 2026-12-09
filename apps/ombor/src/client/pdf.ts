@@ -87,7 +87,11 @@ export async function requestPdf(r: RequestDetail, _t: Tr): Promise<Blob> {
     const x = M + i * col;
     doc.setDrawColor(90).setLineWidth(0.2).rect(x, y, col, 7).rect(x, y + 7, col, 7).rect(x, y + 14, col, 10);
     doc.setFont('DejaVu', 'bold').setFontSize(10).setTextColor(20).text(role, x + col / 2, y + 4.8, { align: 'center' });
-    doc.setFont('DejaVu', 'normal').text(name, x + col / 2, y + 11.8, { align: 'center' });
+    // Long names wrap inside the cell instead of spilling over its borders.
+    const lines = doc.setFont('DejaVu', 'normal').splitTextToSize(name, col - 4) as string[];
+    doc.setFontSize(lines.length > 1 ? 8 : 10);
+    lines.forEach((line, k) => doc.text(line, x + col / 2, lines.length > 1 ? y + 10.3 + k * 2.8 : y + 11.8, { align: 'center' }));
+    doc.setFontSize(10);
   });
   return doc.output('blob');
 }

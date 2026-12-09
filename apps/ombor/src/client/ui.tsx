@@ -200,6 +200,13 @@ export function PageHead({ title, sub, back, children }: { title: string; sub?: 
   );
 }
 
+/** Warns when a quantity has a space as thousands separator ("7 040"): it is read as 7040, not 7,04. */
+export function QtyHint({ value }: { value: string }) {
+  const { t } = useApp();
+  if (!/\d[\s ]\d{3}(?!\d)/.test(value)) return null;
+  return <small className="err">{t('qty_space_hint')}</small>;
+}
+
 export function Field({ label, hint, children, wide }: { label: string; hint?: string; children: ReactNode; wide?: boolean }) {
   return (
     <label className={`field${wide ? ' wide' : ''}`}>

@@ -4,7 +4,7 @@ import { api, qs } from '../api';
 import { readRequestFile } from '../requestfile';
 import { parseRequestText } from '../requesttext';
 import { imageDataUrl } from '../image';
-import { ErrorLine, Field, go, Icon, PageHead, Suggest, today, useAction, useApp, useLoad } from '../ui';
+import { ErrorLine, Field, go, Icon, PageHead, QtyHint, Suggest, today, useAction, useApp, useLoad } from '../ui';
 
 interface Item { id?: number; name: string; unit: string; qty: string; price: string; spec: string; place: string; work: string; ordered_by: string; executor: string }
 const blank = (): Item => ({ name: '', unit: 'шт', qty: '', price: '', spec: '', place: '', work: '', ordered_by: '', executor: '' });
@@ -186,7 +186,7 @@ export function RequestFormPage({ id }: { id?: number }) {
                 <Field label={t('item_name')} wide>
                   <Suggest id={`names-${i}`} value={it.name} onChange={(v) => typeName(i, v)} options={suggest(it.name)} required={i === 0} />
                 </Field>
-                <Field label={t('qty')}><input inputMode="decimal" value={it.qty} onChange={(e) => setItem(i, { qty: e.target.value })} required={!!it.name} /></Field>
+                <Field label={t('qty')}><input inputMode="decimal" value={it.qty} onChange={(e) => setItem(i, { qty: e.target.value })} required={!!it.name} /><QtyHint value={it.qty} /></Field>
                 <Field label={t('price')}><input inputMode="decimal" value={it.price} onChange={(e) => setItem(i, { price: e.target.value })} /></Field>
                 <Field label={t('unit')}><Suggest id="units" value={it.unit} onChange={(v) => setItem(i, { unit: v })} options={UNITS} /></Field>
                 <Field label={t('place')}><input value={it.place} onChange={(e) => setItem(i, { place: e.target.value })} /></Field>

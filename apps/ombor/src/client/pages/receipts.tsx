@@ -3,7 +3,7 @@ import type { Contract, ObjectFolder, Receipt } from '../../shared/types';
 import { api, qs } from '../api';
 import { exportReceipts } from '../excel';
 import {
-  can, Empty, ErrorLine, Field, fmtDate, fmtMoney, fmtQty, Icon, Loaded, PageHead, Suggest, today, useAction, useApp, useLoad,
+  can, Empty, ErrorLine, Field, fmtDate, fmtMoney, fmtQty, Icon, Loaded, PageHead, QtyHint, Suggest, today, useAction, useApp, useLoad,
 } from '../ui';
 
 const PAGE = 50;
@@ -37,7 +37,7 @@ function ReceiptForm({ row, objects, onDone }: { row?: Receipt; objects: ObjectF
     <form className="card form" onSubmit={(e) => { e.preventDefault(); void save(); }}>
       <h2 className="wide" style={{ margin: 0 }}>{t(row ? 'edit_receipt' : 'new_receipt')}</h2>
       <Field label={t('name')} wide>{inp('name', { required: true })}</Field>
-      <Field label={t('qty')}>{inp('qty', { required: true, inputMode: 'decimal' })}</Field>
+      <Field label={t('qty')}>{inp('qty', { required: true, inputMode: 'decimal' })}<QtyHint value={f.qty} /></Field>
       <label className="check wide">
         <input type="checkbox" checked={large} onChange={(e) => setLarge(e.target.checked)} /> {t('large_material')}
       </label>

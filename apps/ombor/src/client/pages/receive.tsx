@@ -2,7 +2,7 @@ import { useState } from 'react';
 import type { Contract, RequestDetail } from '../../shared/types';
 import { api } from '../api';
 import { imageDataUrl } from '../image';
-import { ErrorLine, Field, fmtMoney, fmtQty, go, Icon, Loaded, PageHead, Suggest, today, useAction, useApp, useLoad } from '../ui';
+import { ErrorLine, Field, fmtMoney, fmtQty, go, Icon, Loaded, PageHead, QtyHint, Suggest, today, useAction, useApp, useLoad } from '../ui';
 
 /** Goods of a request arrived: enter what came, it goes into the receipts journal. */
 export function ReceivePage({ id }: { id: number }) {
@@ -139,6 +139,7 @@ export function ReceivePage({ id }: { id: number }) {
                     <Field label={`${t('arrived')}, ${it.unit}`}>
                       <input inputMode="decimal" value={qtyOf(it.id, left)} aria-label={`${t('arrived')} ${it.name}`}
                         onChange={(e) => setLines({ ...lines, [it.id]: { ...lines[it.id], qty: e.target.value } })} />
+                      <QtyHint value={qtyOf(it.id, left)} />
                     </Field>
                     <Field label={t('price')}>
                       <input inputMode="decimal" value={priceOf(it)} aria-label={`${t('price')} ${it.name}`}

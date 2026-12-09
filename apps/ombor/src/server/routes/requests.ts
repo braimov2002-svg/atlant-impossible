@@ -8,7 +8,7 @@ import { PHOTO_MODEL, PHOTO_PROMPT, parsePhotoItems } from '../photo';
 import { PAYMENT_SELECT } from './payments';
 
 const app = new Hono<Env>();
-const writers = only('warehouse', 'supply', 'foreman', 'master');
+const writers = only('warehouse', 'supply', 'foreman', 'master', 'mechanic');
 
 /** Foremen and masters may change only the requests they handed in. */
 const mayChange = (user: User, r: RequestDetail) => !ownOnly(user.role) || r.created_by === user.id;
@@ -135,7 +135,7 @@ export async function detail(db: D1Database, id: number): Promise<RequestDetail 
             (SELECT role FROM users WHERE id = ?) AS author_role`,
     r.created_by,
   );
-  const byForeman = people?.author_role === 'foreman' || people?.author_role === 'master';
+  const byForeman = people?.author_role === 'foreman' || people?.author_role === 'master' || people?.author_role === 'mechanic';
   const signers = {
     warehouse: people?.warehouse ?? '',
     foreman: (byForeman ? r.created_by_name : items.find((i) => i.ordered_by)?.ordered_by) ?? '',

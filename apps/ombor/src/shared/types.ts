@@ -1,12 +1,12 @@
-export type Role = 'admin' | 'warehouse' | 'supply' | 'boss' | 'foreman' | 'master';
+export type Role = 'admin' | 'warehouse' | 'supply' | 'boss' | 'foreman' | 'master' | 'mechanic';
 export type Lang = 'uz' | 'ru';
 export type RequestStatus = 'open' | 'approved' | 'received';
 export type PaymentStatus = 'pending' | 'approved' | 'rejected' | 'paid';
 
-export const ROLES: Role[] = ['admin', 'warehouse', 'supply', 'boss', 'foreman', 'master'];
+export const ROLES: Role[] = ['admin', 'warehouse', 'supply', 'boss', 'foreman', 'master', 'mechanic'];
 
-/** Foremen and masters hand in requests and may change only their own. */
-export const ownOnly = (role: Role) => role === 'foreman' || role === 'master';
+/** Foremen, masters and the chief mechanic hand in requests and may change only their own. */
+export const ownOnly = (role: Role) => role === 'foreman' || role === 'master' || role === 'mechanic';
 
 export interface User {
   id: number;

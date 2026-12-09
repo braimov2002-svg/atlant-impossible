@@ -43,6 +43,7 @@ const NAV: Record<User['role'], NavItem[]> = {
   boss: [N.home, N.boss, N.supply, N.objects, N.menu],
   foreman: [N.home, N.requests, N.objects, N.menu],
   master: [N.home, N.requests, N.objects, N.menu],
+  mechanic: [N.home, N.requests, N.objects, N.menu],
   admin: [N.home, N.receipts, N.requests, N.supply, N.menu], // the head of the warehouse
 };
 

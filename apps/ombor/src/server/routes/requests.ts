@@ -136,12 +136,11 @@ export async function detail(db: D1Database, id: number): Promise<RequestDetail 
     r.created_by,
   );
   const byForeman = people?.author_role === 'foreman' || people?.author_role === 'master' || people?.author_role === 'mechanic';
-  // The "Зав Склад" line shows the head of the warehouse (the active admin) and,
-  // when the request was filed by a warehouse keeper, that keeper too.
-  const byKeeper = people?.author_role === 'warehouse' || people?.author_role === 'supply';
-  const keeper = byKeeper && r.created_by_name && r.created_by_name !== people?.warehouse ? r.created_by_name : '';
+  // The "Зав Склад" box shows the head of the warehouse (the active admin) first,
+  // then whoever filed the request, whatever their role.
+  const author = r.created_by_name && r.created_by_name !== people?.warehouse ? r.created_by_name : '';
   const signers = {
-    warehouse: [people?.warehouse, keeper].filter(Boolean).join(', '),
+    warehouse: [people?.warehouse, author].filter(Boolean).join(', '),
     // The person who actually ordered the material (picked in the form) signs;
     // the author's account name is only a fallback for foreman-type authors.
     foreman: items.find((i) => i.ordered_by)?.ordered_by ?? (byForeman ? r.created_by_name : '') ?? '',

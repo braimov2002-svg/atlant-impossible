@@ -1,9 +1,10 @@
 import { useState } from 'react';
-import type { FileInfo, Payment, RequestDetail } from '../../shared/types';
+import type { FileInfo, ObjectFolder, Payment, Receipt, RequestDetail } from '../../shared/types';
 import { api, upload } from '../api';
 import { exportRequest } from '../excel';
 import { FORM_HEAD, FORM_MIN_ROWS } from '../form';
 import type { Key } from '../i18n';
+import { ReceiptForm } from './receipts';
 import {
   can, ErrorLine, Field, fmtDate, fmtMoney, fmtStamp, fmtQty, go, Icon, Loaded, PageHead, PaymentBadge, RequestBadge, Suggest,
   useAction, useApp, useLoad,
@@ -156,6 +157,9 @@ export function RequestDetailPage({ id }: { id: number }) {
   const { user, t } = useApp();
   const q = useLoad(() => api<RequestDetail>('GET', `/requests/${id}`), [id]);
   const [paying, setPaying] = useState(false);
+  // A receipt already written for this request can be corrected here (quantity, price, supplier).
+  const [editRcpt, setEditRcpt] = useState<Receipt | null>(null);
+  const objects = useLoad(() => api<ObjectFolder[]>('GET', '/objects'), []);
   const act = useAction();
   const rights = can(user);
   return (
@@ -242,12 +246,16 @@ export function RequestDetailPage({ id }: { id: number }) {
                     <h2>{t('receipts')}</h2>
                     <b>{fmtMoney(r.sum)} {t('sum_unit')}</b>
                   </div>
+                  {editRcpt && (
+                    <ReceiptForm key={editRcpt.id} row={editRcpt} objects={objects.data ?? []}
+                      onDone={(saved) => { setEditRcpt(null); if (saved) q.reload(); }} />
+                  )}
                   <div className="card flush">
                     <table className="tbl">
                       <thead>
                         <tr>
                           <th>{t('name')}</th><th>{t('date')}</th><th className="num">{t('qty')}</th><th className="num">{t('price')}</th>
-                          <th className="num">{t('sum')}</th><th>{t('supplier')}</th><th>{t('contract_no')}</th><th>{t('invoice_no')}</th>
+                          <th className="num">{t('sum')}</th><th>{t('supplier')}</th><th>{t('contract_no')}</th><th>{t('invoice_no')}</th><th />
                         </tr>
                       </thead>
                       <tbody>
@@ -261,6 +269,14 @@ export function RequestDetailPage({ id }: { id: number }) {
                             <td data-l={t('supplier')}>{x.supplier}</td>
                             <td data-l={t('contract_no')}>{x.contract_no}</td>
                             <td data-l={t('invoice_no')}>{x.invoice_no}</td>
+                            <td>
+                              {rights.receive && (
+                                <button className="iconbtn" aria-label={`${t('edit')}: ${x.name}`}
+                                  onClick={() => { setEditRcpt(x); window.scrollTo(0, 0); }}>
+                                  <Icon name="edit" size={18} />
+                                </button>
+                              )}
+                            </td>
                           </tr>
                         ))}
                       </tbody>

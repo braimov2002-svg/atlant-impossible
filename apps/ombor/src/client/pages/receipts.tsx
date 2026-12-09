@@ -10,7 +10,7 @@ const PAGE = 50;
 type Form = Record<'date' | 'code' | 'object_id' | 'name' | 'unit' | 'qty' | 'price' | 'supplier' | 'buyer' | 'contract_no'
   | 'invoice_no' | 'vehicle' | 'vehicle_date' | 'note' | 'reason', string>;
 
-function ReceiptForm({ row, objects, onDone }: { row?: Receipt; objects: ObjectFolder[]; onDone: (saved: boolean) => void }) {
+export function ReceiptForm({ row, objects, onDone }: { row?: Receipt; objects: ObjectFolder[]; onDone: (saved: boolean) => void }) {
   const { t } = useApp();
   const [large, setLarge] = useState(!!row?.large);
   const [f, setF] = useState<Form>({

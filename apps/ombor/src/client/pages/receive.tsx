@@ -81,6 +81,21 @@ export function ReceivePage({ id }: { id: number }) {
             refreshBadges();
             go(`/requests/${id}`);
           });
+        // One item on its own: only this line goes into the journal; the rest of the request stays as it is.
+        const saveOne = (it: (typeof r.items)[number]) =>
+          act.run(async () => {
+            await api('POST', `/requests/${id}/receive`, {
+              ...f,
+              lines: [{ item_id: it.id, qty: qtyOf(it.id, it.qty - it.received), price: priceOf(it), large: !!lines[it.id]?.large }],
+            });
+            setLines((prev) => {
+              const next = { ...prev };
+              delete next[it.id];
+              return next;
+            });
+            refreshBadges();
+            q.reload();
+          });
         return (
           <form onSubmit={(e) => { e.preventDefault(); void save(); }}>
             <PageHead back={`/requests/${id}`} title={t('receive_title')} sub={`${r.number} · ${r.object ?? ''}`} />
@@ -135,6 +150,13 @@ export function ReceivePage({ id }: { id: number }) {
                       {t('large_material')}
                     </label>
                   </div>
+                  {left > 0 && (
+                    <button type="button" className="btn primary" style={{ marginTop: 8 }}
+                      disabled={act.busy || num(qtyOf(it.id, left)) <= 0}
+                      onClick={() => void saveOne(it)}>
+                      {t('receive_one')}
+                    </button>
+                  )}
                 </div>
               );
             })}

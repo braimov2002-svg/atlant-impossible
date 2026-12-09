@@ -159,9 +159,17 @@ export function RequestDetailPage({ id }: { id: number }) {
   const [paying, setPaying] = useState(false);
   // A receipt already written for this request can be corrected here (quantity, price, supplier).
   const [editRcpt, setEditRcpt] = useState<Receipt | null>(null);
+  // A receipt row can be taken back: the goods count as not arrived again.
+  const [undoRcpt, setUndoRcpt] = useState<Receipt | null>(null);
   const objects = useLoad(() => api<ObjectFolder[]>('GET', '/objects'), []);
   const act = useAction();
   const rights = can(user);
+  const undoReceipt = (x: Receipt) =>
+    act.run(async () => {
+      await api('DELETE', `/receipts/${x.id}`);
+      setUndoRcpt(null);
+      q.reload();
+    });
   return (
     <Loaded q={q}>
       {(r) => {
@@ -246,6 +254,17 @@ export function RequestDetailPage({ id }: { id: number }) {
                     <h2>{t('receipts')}</h2>
                     <b>{fmtMoney(r.sum)} {t('sum_unit')}</b>
                   </div>
+                  {undoRcpt && (
+                    <div className="card" style={{ marginBottom: 12 }}>
+                      <p><b>{undoRcpt.name}</b> — {fmtQty(undoRcpt.qty)} {undoRcpt.unit}</p>
+                      <p className="err">{t('rcpt_undo_ask')}</p>
+                      <ErrorLine text={act.error} />
+                      <div className="row" style={{ margin: 0 }}>
+                        <button className="btn danger" disabled={act.busy} onClick={() => void undoReceipt(undoRcpt)}>{t('rcpt_undo_yes')}</button>
+                        <button className="btn" disabled={act.busy} onClick={() => setUndoRcpt(null)}>{t('rcpt_undo_no')}</button>
+                      </div>
+                    </div>
+                  )}
                   {editRcpt && (
                     <ReceiptForm key={editRcpt.id} row={editRcpt} objects={objects.data ?? []}
                       onDone={(saved) => { setEditRcpt(null); if (saved) q.reload(); }} />
@@ -274,6 +293,12 @@ export function RequestDetailPage({ id }: { id: number }) {
                                 <button className="iconbtn" aria-label={`${t('edit')}: ${x.name}`}
                                   onClick={() => { setEditRcpt(x); window.scrollTo(0, 0); }}>
                                   <Icon name="edit" size={18} />
+                                </button>
+                              )}
+                              {rights.receive && (
+                                <button className="iconbtn" aria-label={`${t('delete')}: ${x.name}`}
+                                  onClick={() => { setUndoRcpt(x); window.scrollTo(0, 0); }}>
+                                  <Icon name="trash" size={18} />
                                 </button>
                               )}
                             </td>

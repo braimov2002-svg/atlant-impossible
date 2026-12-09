@@ -20,9 +20,7 @@ export function MenuPage() {
     ['/contracts', 'file', 'contracts'], ['/expenses', 'box', 'expenses'], ['/corrections', 'edit', 'corrections'], ['/supply', 'hand', 'supply'], ['/boss', 'bank', 'boss'],
     ...(user.role === 'admin' ? ([['/invoices', 'file', 'invoices'], ['/import', 'upload', 'import']] as [string, string, Key][]) : []),
   ];
-  // Руководитель проекта sees only requests, objects, contracts and approvals.
-  const bossKeys = new Set<Key>(['requests', 'objects', 'contracts', 'boss']);
-  const links = user.role === 'boss' ? allLinks.filter(([, , key]) => bossKeys.has(key)) : allLinks;
+  const links = allLinks;
   const change = () =>
     act.run(() => api('POST', '/auth/me', pw)).then((ok) => { if (ok) { setPw({ current: '', password: '' }); setSaved(true); } });
   return (

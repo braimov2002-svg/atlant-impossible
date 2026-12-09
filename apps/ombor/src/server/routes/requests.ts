@@ -138,7 +138,9 @@ export async function detail(db: D1Database, id: number): Promise<RequestDetail 
   const byForeman = people?.author_role === 'foreman' || people?.author_role === 'master' || people?.author_role === 'mechanic';
   const signers = {
     warehouse: people?.warehouse ?? '',
-    foreman: (byForeman ? r.created_by_name : items.find((i) => i.ordered_by)?.ordered_by) ?? '',
+    // The person who actually ordered the material (picked in the form) signs;
+    // the author's account name is only a fallback for foreman-type authors.
+    foreman: items.find((i) => i.ordered_by)?.ordered_by ?? (byForeman ? r.created_by_name : '') ?? '',
     manager: people?.manager ?? '',
   };
   return { ...r, items, payments, files: await filesOf(db, id), receipts, signers };

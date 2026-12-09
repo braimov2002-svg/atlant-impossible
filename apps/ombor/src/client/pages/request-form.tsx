@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { ownOnly, type ObjectFolder, type RequestDetail } from '../../shared/types';
+import type { ObjectFolder, RequestDetail } from '../../shared/types';
+import { STAFF_NAMES } from '../staff';
 import { api, qs } from '../api';
 import { readRequestFile } from '../requestfile';
 import { parseRequestText } from '../requesttext';
@@ -16,7 +17,7 @@ export function RequestFormPage({ id }: { id?: number }) {
   const preset = new URLSearchParams(window.location.hash.split('?')[1] ?? '').get('object') ?? '';
   const [f, setF] = useState({ number: '', date: today(), object_id: preset, note: '' });
   // A foreman or master asking for materials is the one who ordered them.
-  const [items, setItems] = useState<Item[]>([{ ...blank(), ordered_by: ownOnly(user.role) ? user.name : '' }]);
+  const [items, setItems] = useState<Item[]>([blank()]);
   // Every material name used so far, loaded once; suggestions are picked
   // from it here, so typing sends nothing to the server.
   const names = useLoad(() => api<{ name: string; unit: string }[]>('GET', '/names'), []).data ?? [];
@@ -77,7 +78,7 @@ export function RequestFormPage({ id }: { id?: number }) {
     const r = parseRequestText(text);
     if (!r.items.length) { setLoaded(0); setTextErr(t('text_empty')); return; }
     setTextErr('');
-    setItems(r.items.map((i) => ({ ...blank(), name: i.name, unit: i.unit, qty: i.qty, ordered_by: ownOnly(user.role) ? user.name : '' })));
+    setItems(r.items.map((i) => ({ ...blank(), name: i.name, unit: i.unit, qty: i.qty })));
     if (r.date) setF((x) => ({ ...x, date: r.date! }));
     const norm = (v: string) => v.toLowerCase().replace(/[.,]/g, ' ').replace(/\s+/g, ' ').trim();
     const hit = r.object ? (objects.data ?? []).find((o) => norm(o.name) === norm(r.object!)) : undefined;
@@ -191,7 +192,7 @@ export function RequestFormPage({ id }: { id?: number }) {
                 <Field label={t('unit')}><Suggest id="units" value={it.unit} onChange={(v) => setItem(i, { unit: v })} options={UNITS} /></Field>
                 <Field label={t('place')}><input value={it.place} onChange={(e) => setItem(i, { place: e.target.value })} /></Field>
                 <Field label={t('work')}><input value={it.work} onChange={(e) => setItem(i, { work: e.target.value })} /></Field>
-                <Field label={t('ordered_by')}><input value={it.ordered_by} onChange={(e) => setItem(i, { ordered_by: e.target.value })} /></Field>
+                <Field label={t('ordered_by')}><Suggest id="staff" value={it.ordered_by} onChange={(v) => setItem(i, { ordered_by: v })} options={STAFF_NAMES} /></Field>
                 <Field label={t('executor')}><input value={it.executor} onChange={(e) => setItem(i, { executor: e.target.value })} /></Field>
                 <Field label={t('spec')} wide><input value={it.spec} onChange={(e) => setItem(i, { spec: e.target.value })} /></Field>
               </div>

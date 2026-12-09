@@ -1,5 +1,7 @@
+import { useEffect, useState } from 'react';
 import type { Dashboard } from '../../shared/types';
 import { api, qs } from '../api';
+import { canInstall, isIOS, isStandalone, onInstallChange, promptInstall } from '../install';
 import { fmtMoney, Icon, iso, Loaded, today, useApp, useLoad } from '../ui';
 import { Folders } from './objects';
 
@@ -10,6 +12,10 @@ export function HomePage() {
   const q = useLoad(() => api<Dashboard>('GET', `/dashboard${qs({ from, to: today() })}`), []);
   // Everything received so far: the dashboard without a period covers all time.
   const total = useLoad(() => api<Dashboard>('GET', '/dashboard'), []);
+  // The install button appears when the browser allows it; iPhone gets a hint instead.
+  const [, refresh] = useState(0);
+  useEffect(() => onInstallChange(() => refresh((x) => x + 1)), []);
+  const showIOS = isIOS() && !isStandalone();
   return (
     <>
       {/* The banner also sits faintly behind the main page. */}
@@ -17,6 +23,12 @@ export function HomePage() {
       <img className="banner" src="/banner.webp" alt="Atlant Construction" />
       <h1 style={{ margin: '16px 0 2px' }}>{t('hello')}, {user.name}</h1>
       <p className="muted" style={{ marginBottom: 14 }}>{t('slogan')}</p>
+      {canInstall() && (
+        <button className="btn primary" style={{ marginBottom: 12 }} onClick={() => void promptInstall()}>
+          <Icon name="download" size={18} /> {t('install_app')}
+        </button>
+      )}
+      {showIOS && <p className="card" style={{ marginBottom: 12 }}>{t('install_ios')}</p>}
       <Loaded q={total}>
         {(d) => (
           <a className="card" href="#/receipts" style={{ display: 'block', marginBottom: 12 }}>

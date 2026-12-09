@@ -129,7 +129,6 @@ describe('request → payment → receipt', () => {
     expect(b.body.number).toBe('АС-002-11-2026');
     expect((await warehouse('POST', '/requests', { ...body, date: '2026-12-01' })).body.number).toBe('АС-001-12-2026');
     requestId = a.body.id;
-    expect((await boss('POST', '/requests', body)).status).toBe(403);
     expect((await warehouse('POST', '/requests', { ...body, items: [] })).status).toBe(400);
   });
 

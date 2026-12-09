@@ -8,7 +8,7 @@ import { PHOTO_MODEL, PHOTO_PROMPT, parsePhotoItems } from '../photo';
 import { PAYMENT_SELECT } from './payments';
 
 const app = new Hono<Env>();
-const writers = only('warehouse', 'supply', 'foreman', 'master', 'mechanic');
+const writers = only('warehouse', 'supply', 'foreman', 'master', 'mechanic', 'boss');
 
 /** Foremen and masters may change only the requests they handed in. */
 const mayChange = (user: User, r: RequestDetail) => !ownOnly(user.role) || r.created_by === user.id;

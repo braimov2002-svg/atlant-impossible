@@ -28,9 +28,9 @@ export const useApp = () => useContext(Ctx);
 
 /** What each role may change; the server enforces the same rules. */
 export const can = (u: User) => ({
-  requests: u.role !== 'boss',
+  requests: true,
   /** May this user edit or delete a request created by `authorId`? */
-  changeRequest: (authorId: number | null) => u.role !== 'boss' && (!ownOnly(u.role) || authorId === u.id),
+  changeRequest: (authorId: number | null) => !ownOnly(u.role) || authorId === u.id,
   receive: u.role === 'admin' || u.role === 'warehouse',
   pay: u.role === 'admin' || u.role === 'supply',
   attach: u.role === 'admin' || u.role === 'supply' || u.role === 'warehouse',

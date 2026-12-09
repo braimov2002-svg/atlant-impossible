@@ -6,7 +6,7 @@ export type PaymentStatus = 'pending' | 'approved' | 'rejected' | 'paid';
 export const ROLES: Role[] = ['admin', 'warehouse', 'supply', 'boss', 'foreman', 'master', 'mechanic'];
 
 /** Foremen, masters and the chief mechanic hand in requests and may change only their own. */
-export const ownOnly = (role: Role) => role === 'foreman' || role === 'master' || role === 'mechanic';
+export const ownOnly = (role: Role) => role === 'foreman' || role === 'master' || role === 'mechanic' || role === 'boss';
 
 export interface User {
   id: number;

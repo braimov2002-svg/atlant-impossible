@@ -6,7 +6,7 @@ import { ErrorLine, Field, Icon, Loaded, PageHead, useAction, useApp, useLoad } 
 
 function UserForm({ user, onDone }: { user?: User; onDone: (saved: boolean) => void }) {
   const { t } = useApp();
-  const [f, setF] = useState({ login: user?.login ?? '', name: user?.name ?? '', role: (user?.role ?? 'warehouse') as Role, password: '', active: user ? !!user.active : true });
+  const [f, setF] = useState({ login: user?.login ?? '', name: user?.name ?? '', role: (user?.role ?? 'warehouse') as Role, director: !!user?.director, password: '', active: user ? !!user.active : true });
   const act = useAction();
   const save = () => act.run(() => (user ? api('PUT', `/users/${user.id}`, f) : api('POST', '/users', f))).then((ok) => ok && onDone(true));
   return (
@@ -17,6 +17,11 @@ function UserForm({ user, onDone }: { user?: User; onDone: (saved: boolean) => v
           {ROLES.map((r) => <option key={r} value={r}>{t(`role_${r}` as Key)}</option>)}
         </select>
       </Field>
+      {f.role === 'boss' && (
+        <label className="row wide" style={{ margin: 0 }}>
+          <input type="checkbox" style={{ width: 20, minHeight: 20 }} checked={f.director} onChange={(e) => setF({ ...f, director: e.target.checked })} /> {t('role_director')}
+        </label>
+      )}
       <Field label={t('login')}>
         <input value={f.login} onChange={(e) => setF({ ...f, login: e.target.value })} required disabled={!!user} autoCapitalize="none" autoComplete="off" />
       </Field>
@@ -48,7 +53,7 @@ export function UsersPage() {
   const done = (saved: boolean) => { setEditing(null); if (saved) q.reload(); };
   // Changing the role right in the list, without opening the form.
   const setRole = (u: User, role: Role) =>
-    act.run(() => api('PUT', `/users/${u.id}`, { name: u.name, role, active: !!u.active })).then(() => q.reload());
+    act.run(() => api('PUT', `/users/${u.id}`, { name: u.name, role, active: !!u.active, director: role === 'boss' && !!u.director })).then(() => q.reload());
   return (
     <>
       <PageHead back="/menu" title={t('users')} sub={t('users_sub')}>
@@ -85,6 +90,7 @@ export function UsersPage() {
         {ROLES.map((r) => (
           <div key={r}><b>{t(`role_${r}` as Key)}</b><br /><span className="muted">{t(`can_${r}` as Key)}</span></div>
         ))}
+        <div><b>{t('role_director')}</b><br /><span className="muted">{t('can_director')}</span></div>
       </div>
     </>
   );

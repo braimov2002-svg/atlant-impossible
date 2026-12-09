@@ -15,6 +15,8 @@ export interface User {
   role: Role;
   lang: Lang;
   active: number;
+  /** 1 for a director: a boss account that approves payments and sees every section. */
+  director: number;
 }
 
 export interface Ref {

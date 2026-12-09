@@ -61,7 +61,7 @@ export async function currentUser(c: Context<Env>) {
   if (!token) return null;
   return first<User>(
     c.env.DB,
-    `SELECT u.id, u.login, u.name, u.role, u.lang, u.active
+    `SELECT u.id, u.login, u.name, u.role, u.lang, u.active, u.director
        FROM sessions s JOIN users u ON u.id = s.user_id
       WHERE s.token_hash = ? AND s.expires_at > datetime('now') AND u.active = 1`,
     await sha(token),
@@ -83,6 +83,20 @@ export const only =
     if (role !== 'admin' && !roles.includes(role)) bad('forbidden', 403);
     await next();
   };
+
+/** Approving or rejecting a payment: a director (a boss account with the director flag) or an administrator. */
+export const approver: MiddlewareHandler<Env> = async (c, next) => {
+  const u = c.get('user');
+  if (u.role !== 'admin' && !(u.role === 'boss' && u.director)) bad('forbidden', 403);
+  await next();
+};
+
+/** Marking a payment as paid: the supplier's person, a director or an administrator. */
+export const payer: MiddlewareHandler<Env> = async (c, next) => {
+  const u = c.get('user');
+  if (u.role !== 'admin' && u.role !== 'supply' && !(u.role === 'boss' && u.director)) bad('forbidden', 403);
+  await next();
+};
 
 /** Browsers send Origin on writes; reject writes started from another site. */
 export const sameOrigin: MiddlewareHandler<Env> = async (c, next) => {

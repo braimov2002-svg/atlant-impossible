@@ -48,7 +48,7 @@ beforeAll(async () => {
   });
   env = proxy.env;
   stop = proxy.dispose;
-  const sql = ['0001_init.sql', '0002_corrections.sql', '0003_files.sql', '0004_settings.sql', '0005_light.sql', '0006_contracts.sql', '0007_contract_log.sql', '0008_expenses.sql', '0009_expense_foreman.sql', '0010_write_off.sql', '0011_hold.sql', '0012_request_price.sql', '0013_invoices.sql', '0014_invoice_photos.sql']
+  const sql = ['0001_init.sql', '0002_corrections.sql', '0003_files.sql', '0004_settings.sql', '0005_light.sql', '0006_contracts.sql', '0007_contract_log.sql', '0008_expenses.sql', '0009_expense_foreman.sql', '0010_write_off.sql', '0011_hold.sql', '0012_request_price.sql', '0013_invoices.sql', '0014_invoice_photos.sql', '0015_director.sql']
     .map((f) => readFileSync(`${root}migrations/${f}`, 'utf8').replace(/--.*$/gm, ''))
     .join('\n');
   // Statements end at a line end; a trigger keeps its inner ';' on one line.
@@ -73,7 +73,8 @@ describe('sign-in and users', () => {
 
   it('creates users and signs them in; a wrong password is refused', async () => {
     for (const [c, login, role] of [[warehouse, 'ombor', 'warehouse'], [supply, 'snab', 'supply'], [boss, 'rahbar', 'boss']] as const) {
-      expect((await admin('POST', '/users', { login, name: login, role, password: 'parol123' })).status).toBe(200);
+      // The boss account here is a director: it may approve payments.
+      expect((await admin('POST', '/users', { login, name: login, role, password: 'parol123', director: role === 'boss' })).status).toBe(200);
       expect((await c('POST', '/auth/login', { login, password: 'wrong' })).status).toBe(401);
       expect((await c('POST', '/auth/login', { login: login.toUpperCase(), password: 'parol123' })).status).toBe(200);
     }

@@ -1,6 +1,6 @@
 import { Hono } from 'hono';
 import type { Payment } from '../../shared/types';
-import { only } from '../auth';
+import { approver, only, payer } from '../auth';
 import { all, bad, first, num, refId, run, text, type Env } from '../db';
 import { refreshStatus } from './requests';
 
@@ -43,7 +43,7 @@ const requestOf = async (db: D1Database, id: number) =>
   (await first<{ request_id: number }>(db, 'SELECT request_id FROM payments WHERE id = ?', id))?.request_id;
 
 // The status in WHERE makes each step happen once even if two people press together.
-app.post('/:id/decide', only('boss'), async (c) => {
+app.post('/:id/decide', approver, async (c) => {
   const id = Number(c.req.param('id'));
   const b = await c.req.json();
   const res = await run(
@@ -56,7 +56,7 @@ app.post('/:id/decide', only('boss'), async (c) => {
   return c.json({ ok: true });
 });
 
-app.post('/:id/paid', only('supply', 'boss'), async (c) => {
+app.post('/:id/paid', payer, async (c) => {
   const res = await run(
     c.env.DB, `UPDATE payments SET status = 'paid', paid_at = datetime('now') WHERE id = ? AND status = 'approved'`,
     Number(c.req.param('id')),

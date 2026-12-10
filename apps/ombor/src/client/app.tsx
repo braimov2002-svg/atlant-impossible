@@ -8,6 +8,7 @@ import { ContractorPage } from './pages/contractor';
 import { CorrectionsPage } from './pages/corrections';
 import { ContractPage, ContractsPage } from './pages/contracts';
 import { ExpensesPage } from './pages/expenses';
+import { WrittenOffPage } from './pages/written-off';
 import { InvoicesPage } from './pages/invoices';
 import { HomePage } from './pages/home';
 import { ImportPage } from './pages/import';
@@ -70,6 +71,7 @@ function page(route: string, user: User): ReactNode {
   if (seg[0] === 'expenses') return <ExpensesPage />;
   if (seg[0] === 'invoices' && user.role === 'admin') return <InvoicesPage />;
   if (seg[0] === 'contractor') return <ContractorPage />;
+  if (seg[0] === 'written-off') return <WrittenOffPage />;
   if (seg[0] === 'menu') return <MenuPage />;
   if (seg[0] === 'users' && user.role === 'admin') return <UsersPage />;
   if (seg[0] === 'import' && user.role === 'admin') return <ImportPage />;

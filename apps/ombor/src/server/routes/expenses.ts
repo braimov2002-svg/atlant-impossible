@@ -2,7 +2,7 @@ import { Hono } from 'hono';
 import { notify, objectName } from '../telegram';
 import type { Expense } from '../../shared/types';
 import { only } from '../auth';
-import { all, batch, bad, date, first, need, num, run, text, type Env } from '../db';
+import { all, batch, bad, date, first, lc, need, num, run, text, type Env } from '../db';
 
 type PendingRow = { id: number; date: string; auto_date?: string; object_id: number | null; object?: string | null; name: string; unit: string; qty: number };
 
@@ -34,7 +34,7 @@ app.get('/', async (c) => {
   const sql = `
     SELECT * FROM (
       SELECT 'auto' AS source, NULL AS id, date(x.date, '+15 days') AS date, x.object_id, o.name AS object,
-             x.name, x.unit, x.qty, '' AS note, '' AS foreman, x.id AS receipt_id
+             x.name, x.unit, x.qty, '' AS note, x.buyer AS foreman, x.id AS receipt_id
         FROM receipts x LEFT JOIN objects o ON o.id = x.object_id
        WHERE ${autoWhere.join(' AND ')}
        ORDER BY date DESC LIMIT ${take}
@@ -56,6 +56,36 @@ app.get('/', async (c) => {
  * Small materials received but not yet written off by the 15-day rule.
  * They are listed so the warehouse can write one off by hand on a chosen day.
  */
+/**
+ * Қолдиқ: what is left of each material. Received minus everything written off,
+ * the automatic 15-day write-offs included (they are not rows of expenses).
+ */
+app.get('/stock', async (c) => {
+  const db = c.env.DB;
+  const rec = await all<{ name: string; unit: string; qty: number; large: number; written_off: string | null; hold: number; date: string }>(
+    db, 'SELECT name, unit, qty, large, written_off, hold, date FROM receipts',
+  );
+  const exp = await all<{ name: string; unit: string; qty: number }>(db, 'SELECT name, unit, qty FROM expenses');
+  const today = new Date().toISOString().slice(0, 10);
+  const m = new Map<string, { name: string; unit: string; qty: number }>();
+  const add = (name: string, unit: string, qty: number) => {
+    const k = `${lc(name)}|${lc(unit)}`;
+    const row = m.get(k) ?? { name, unit, qty: 0 };
+    row.qty += qty;
+    m.set(k, row);
+  };
+  for (const r of rec) add(r.name, r.unit, Number(r.qty));
+  for (const e of exp) add(e.name, e.unit, -Number(e.qty));
+  // A small material not yet written off by hand goes out by itself on the 15th day.
+  for (const r of rec) {
+    if (r.large || r.hold || r.written_off) continue;
+    const d = new Date(`${r.date}T00:00:00Z`);
+    d.setUTCDate(d.getUTCDate() + 15);
+    if (d.toISOString().slice(0, 10) <= today) add(r.name, r.unit, -Number(r.qty));
+  }
+  return c.json([...m.values()].filter((x) => Math.abs(x.qty) > 1e-9).sort((a, b) => a.name.localeCompare(b.name)));
+});
+
 /** The foremen of one object, to pick from when a material is written off. */
 app.get('/foremen', async (c) => {
   const objectId = Number(c.req.query('object_id'));

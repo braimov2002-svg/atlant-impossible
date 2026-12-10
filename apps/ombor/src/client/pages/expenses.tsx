@@ -28,7 +28,16 @@ export function ExpensesPage() {
 
   // Materials not yet written off by the 15-day rule; one can be written off by hand on a chosen day.
   const pending = useLoad(() => api<PendingReceipt[]>('GET', '/expenses/pending'), [tick]);
-  const [wo, setWo] = useState<{ id: number; date: string; foreman: string } | null>(null);
+  // Қолдиқ of every material: shown next to a row, so the write-off sees what is left.
+  const stock = useLoad(() => api<{ name: string; unit: string; qty: number }[]>('GET', '/expenses/stock'), [tick]);
+  const stockOf = (name: string, unit: string) =>
+    (stock.data ?? []).find((s) => s.name.toLowerCase() === name.toLowerCase() && s.unit.toLowerCase() === unit.toLowerCase())?.qty;
+  const [wo, setWo] = useState<{ id: number; date: string; foreman: string; object_id: number | null } | null>(null);
+  // Foremen of the object of the material being written off: picked, not typed.
+  const woForemen = useLoad(
+    () => (wo?.object_id ? api<{ name: string; note: string }[]>('GET', `/expenses/foremen?object_id=${wo.object_id}`) : Promise.resolve([])),
+    [wo?.object_id],
+  );
   const setHold = (receiptId: number, hold: boolean) =>
     act.run(() => api('POST', `/expenses/hold/${receiptId}`, { hold })).then((ok) => ok && setTick(tick + 1));
   const writeOff = () =>
@@ -48,6 +57,7 @@ export function ExpensesPage() {
               <span className="muted">{fmtDate(p.date)}</span>
               <strong>{p.name}</strong>
               <span className="num">{fmtQty(p.qty)} {p.unit}</span>
+              <span className="muted">{t('ctr_stock')}: {stockOf(p.name, p.unit) !== undefined ? fmtQty(stockOf(p.name, p.unit) as number) : '—'}</span>
               <span className="muted">{p.object ?? ''}</span>
               <span className="pill">{p.hold ? t('held') : `${t('auto_on')} ${fmtDate(p.auto_date)}`}</span>
               {p.hold ? (
@@ -57,12 +67,20 @@ export function ExpensesPage() {
                 <form className="row" onSubmit={(e) => { e.preventDefault(); void writeOff(); }}>
                   <input type="date" value={wo.date} onChange={(e) => setWo({ ...wo, date: e.target.value })} required />
                   <button type="button" className="btn ghost" onClick={() => setWo({ ...wo, date: today() })}>{t('today_btn')}</button>
+                  {(woForemen.data ?? []).length > 0 && (
+                    <select value="" onChange={(e) => e.target.value && setWo({ ...wo, foreman: e.target.value })}>
+                      <option value="">{t('foreman_pick')}</option>
+                      {(woForemen.data ?? []).map((x) => (
+                        <option key={x.name} value={x.name}>{x.name}{x.note ? ` (${x.note})` : ''}</option>
+                      ))}
+                    </select>
+                  )}
                   <input value={wo.foreman} onChange={(e) => setWo({ ...wo, foreman: e.target.value })} placeholder={t('foreman_hint')} required />
                   <button className="btn primary" disabled={act.busy}>{t('write_off_save')}</button>
                   <button type="button" className="btn ghost" onClick={() => setWo(null)}>{t('cancel')}</button>
                 </form>
               ) : (
-                <button className="btn" onClick={() => setWo({ id: p.id, date: today(), foreman: '' })}>{t('write_off')}</button>
+                <button className="btn" onClick={() => setWo({ id: p.id, date: today(), foreman: '', object_id: p.object_id ?? null })}>{t('write_off')}</button>
               )}
             </div>
           ))}

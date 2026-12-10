@@ -4,7 +4,7 @@ import { api } from '../api';
 import { refreshNow } from '../refresh';
 import type { Key } from '../i18n';
 import { SETUP_FILES } from '../form';
-import { ErrorLine, Field, Icon, PageHead, useAction, useApp } from '../ui';
+import { can, ErrorLine, Field, Icon, PageHead, useAction, useApp } from '../ui';
 
 export function MenuPage() {
   const { user, t, lang, setLang, signOut, refreshMinutes, refreshBadges } = useApp();
@@ -19,6 +19,7 @@ export function MenuPage() {
     ['/requests', 'list', 'requests'], ['/receipts', 'box', 'receipts'], ['/objects', 'building', 'objects'],
     ['/contracts', 'file', 'contracts'], ['/expenses', 'box', 'expenses'], ['/corrections', 'edit', 'corrections'], ['/supply', 'hand', 'supply'], ['/boss', 'bank', 'boss'],
     ...(user.role === 'admin' ? ([['/invoices', 'file', 'invoices'], ['/import', 'upload', 'import']] as [string, string, Key][]) : []),
+    ...(can(user).contractor ? ([['/contractor', 'building', 'contractor_menu']] as [string, string, Key][]) : []),
   ];
   const links = allLinks;
   const change = () =>

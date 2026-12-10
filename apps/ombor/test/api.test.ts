@@ -48,7 +48,7 @@ beforeAll(async () => {
   });
   env = proxy.env;
   stop = proxy.dispose;
-  const sql = ['0001_init.sql', '0002_corrections.sql', '0003_files.sql', '0004_settings.sql', '0005_light.sql', '0006_contracts.sql', '0007_contract_log.sql', '0008_expenses.sql', '0009_expense_foreman.sql', '0010_write_off.sql', '0011_hold.sql', '0012_request_price.sql', '0013_invoices.sql', '0014_invoice_photos.sql', '0015_director.sql']
+  const sql = ['0001_init.sql', '0002_corrections.sql', '0003_files.sql', '0004_settings.sql', '0005_light.sql', '0006_contracts.sql', '0007_contract_log.sql', '0008_expenses.sql', '0009_expense_foreman.sql', '0010_write_off.sql', '0011_hold.sql', '0012_request_price.sql', '0013_invoices.sql', '0014_invoice_photos.sql', '0015_director.sql', '0017_contractor.sql']
     .map((f) => readFileSync(`${root}migrations/${f}`, 'utf8').replace(/--.*$/gm, ''))
     .join('\n');
   // Statements end at a line end; a trigger keeps its inner ';' on one line.
@@ -458,5 +458,21 @@ describe('Excel import', () => {
     await admin('POST', '/import/finish');
     expect((await boss('GET', '/requests?status=approved')).body.total).toBe(0);
     expect((await boss('GET', '/requests?status=open')).body.total).toBe(2);
+  });
+});
+
+describe('contractor stock', () => {
+  it('keeps the contractor stock apart: only its own materials, no expense beyond what came in', async () => {
+    expect((await admin('POST', '/contractor/contractors', { name: 'Гемподрят А' })).status).toBe(200);
+    expect((await admin('POST', '/contractor/contractors', { name: 'гемподрят а' })).status).toBe(409);
+    const k = (await admin('GET', '/contractor/contractors')).body[0].id;
+    expect((await warehouse('POST', '/contractor/objects', { contractor_id: k, name: 'АС-Гемпо 1' })).status).toBe(200);
+    const o = (await warehouse('GET', '/contractor/objects')).body[0].id;
+    expect((await warehouse('POST', '/contractor/movements', { kind: 'in', date: '2026-12-01', object_id: o, name: 'Цемент', unit: 'т', qty: 5 })).status).toBe(200);
+    expect((await warehouse('POST', '/contractor/movements', { kind: 'out', date: '2026-12-02', object_id: o, name: 'Цемент', unit: 'т', qty: 6 })).status).toBe(409);
+    expect((await warehouse('POST', '/contractor/movements', { kind: 'out', date: '2026-12-02', object_id: o, name: 'Цемент', unit: 'т', qty: 2 })).status).toBe(200);
+    const stock = (await warehouse('GET', '/contractor/stock')).body;
+    expect(stock).toEqual([expect.objectContaining({ name: 'Цемент', qty: 3 })]);
+    expect((await supply('POST', '/contractor/movements', { kind: 'in', date: '2026-12-01', object_id: o, name: 'Цемент', unit: 'т', qty: 1 })).status).toBe(403);
   });
 });

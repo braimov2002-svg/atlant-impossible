@@ -13,6 +13,11 @@ export function ExpensesPage() {
   const names = useLoad(() => api<{ name: string; unit: string }[]>('GET', '/names'), []);
   const mayEnter = user.role === 'warehouse' || user.role === 'boss' || user.role === 'admin';
   const [f, setF] = useState({ date: today(), object_id: '', name: '', unit: '', qty: '', foreman: '', note: '' });
+  // The foremen of the chosen object, from the list kept for each object.
+  const foremen = useLoad(
+    () => (f.object_id ? api<{ name: string; note: string }[]>('GET', `/expenses/foremen?object_id=${f.object_id}`) : Promise.resolve([])),
+    [f.object_id],
+  );
   const act = useAction();
   const save = () =>
     act.run(() => api('POST', '/expenses', f)).then((ok) => {
@@ -90,6 +95,16 @@ export function ExpensesPage() {
           <Field label={t('qty')}>
             <input inputMode="decimal" value={f.qty} onChange={(e) => setF({ ...f, qty: e.target.value })} required />
           </Field>
+          {(foremen.data ?? []).length > 0 && (
+            <Field label={t('foreman_pick')} wide>
+              <select value="" onChange={(e) => e.target.value && setF({ ...f, foreman: e.target.value })}>
+                <option value="">{t('ctr_pick')}</option>
+                {(foremen.data ?? []).map((x) => (
+                  <option key={x.name} value={x.name}>{x.name}{x.note ? ` (${x.note})` : ''}</option>
+                ))}
+              </select>
+            </Field>
+          )}
           <Field label={t('foreman')} wide>
             <input value={f.foreman} onChange={(e) => setF({ ...f, foreman: e.target.value })} placeholder={t('foreman_hint')} required />
           </Field>

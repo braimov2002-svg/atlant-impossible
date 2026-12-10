@@ -56,6 +56,13 @@ app.get('/', async (c) => {
  * Small materials received but not yet written off by the 15-day rule.
  * They are listed so the warehouse can write one off by hand on a chosen day.
  */
+/** The foremen of one object, to pick from when a material is written off. */
+app.get('/foremen', async (c) => {
+  const objectId = Number(c.req.query('object_id'));
+  if (!objectId) return c.json([]);
+  return c.json(await all<{ name: string; note: string }>(c.env.DB, 'SELECT name, note FROM object_foremen WHERE object_id = ? ORDER BY name', objectId));
+});
+
 app.get('/pending', async (c) => {
   const object = c.req.query('object_id') ? Number(c.req.query('object_id')) : null;
   // Within the 15 days, or kept out of the rule by hand ("автоматикни ўчириш").

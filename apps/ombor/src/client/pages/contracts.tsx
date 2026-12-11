@@ -2,6 +2,7 @@ import { useState } from 'react';
 import type { Contract, ContractDetail, ObjectFolder, Receipt } from '../../shared/types';
 import type { Key } from '../i18n';
 import { api } from '../api';
+import { objectColor } from '../objcolor';
 import { can, Empty, ErrorLine, Field, fmtDate, fmtMoney, fmtQty, fmtStamp, go, Icon, Loaded, PageHead, Suggest, today, useAction, useApp, useLoad } from '../ui';
 
 /** A contract entered by hand: adding it, or changing one. */
@@ -58,13 +59,31 @@ function ContractForm({ contract, onDone }: { contract?: Contract; onDone: (save
   );
 }
 
-/** The list of contracts, with what has arrived under each one. */
+/** Contracts as folders by object (each object its own colour); open a folder to see its contracts. */
 export function ContractsPage() {
   const { user, t } = useApp();
   const [adding, setAdding] = useState(false);
   const [text, setText] = useState('');
   const list = useLoad(() => api<Contract[]>('GET', '/contracts'), []);
   const mayWrite = can(user).contracts;
+
+  const row = (c: Contract) => (
+    <a key={c.id} href={`#/contracts/${c.id}`}>
+      <div className="line">
+        <div>
+          <div className="title">{c.number}</div>
+          <div>{c.supplier ?? '—'}</div>
+        </div>
+        <small className="muted">{fmtDate(c.date)}</small>
+      </div>
+      <div className="meta">
+        {c.object && <span>{c.object}</span>}
+        {c.amount != null && <span>{t('contract_amount')}: {fmtMoney(c.amount)} {t('sum_unit')}</span>}
+        <span>{t('contract_received')}: {fmtMoney(c.received_sum)} {t('sum_unit')} ({c.receipts})</span>
+      </div>
+    </a>
+  );
+
   return (
     <>
       <PageHead title={t('contracts')} sub={t('contracts_sub')}>
@@ -82,27 +101,35 @@ export function ContractsPage() {
       <Loaded q={list}>
         {(rows) => {
           const s = text.trim().toLowerCase();
-          const shown = s ? rows.filter((c) => [c.number, c.supplier, c.object].some((v) => (v ?? '').toLowerCase().includes(s))) : rows;
-          if (shown.length === 0) return <Empty />;
+          // With a search, every matching contract is listed, whatever the folder.
+          if (s) {
+            const found = rows.filter((c) => [c.number, c.supplier, c.object].some((v) => (v ?? '').toLowerCase().includes(s)));
+            return found.length === 0 ? <Empty /> : <div className="card flush list">{found.map(row)}</div>;
+          }
+          // Every contract is visible: one coloured folder per object, its contracts listed under it.
+          const groups = new Map<string, { id: number | null; name: string; items: Contract[] }>();
+          for (const c of rows) {
+            const key = c.object_id == null ? 'none' : String(c.object_id);
+            const g = groups.get(key) ?? { id: c.object_id, name: c.object ?? t('no_object'), items: [] };
+            g.items.push(c);
+            groups.set(key, g);
+          }
+          if (groups.size === 0) return <Empty />;
           return (
-            <div className="card flush list">
-              {shown.map((c) => (
-                <a key={c.id} href={`#/contracts/${c.id}`}>
-                  <div className="line">
-                    <div>
-                      <div className="title">{c.number}</div>
-                      <div>{c.supplier ?? '—'}</div>
+            <>
+              {[...groups.entries()].map(([key, g]) => {
+                const col = objectColor(g.id);
+                return (
+                  <section key={key} style={{ marginBottom: 14 }}>
+                    <div className="folder" style={{ padding: '10px 14px', marginBottom: 8, ...(col ? { background: col.bg, borderColor: col.edge, borderLeftWidth: 6 } : {}) }}>
+                      <Icon name="folder" size={22} /> <b style={{ display: 'inline', margin: 0, fontSize: 15 }}>{g.name}</b>{' '}
+                      <small className="muted">{g.items.length} {t('contracts_n')}</small>
                     </div>
-                    <small className="muted">{fmtDate(c.date)}</small>
-                  </div>
-                  <div className="meta">
-                    {c.object && <span>{c.object}</span>}
-                    {c.amount != null && <span>{t('contract_amount')}: {fmtMoney(c.amount)} {t('sum_unit')}</span>}
-                    <span>{t('contract_received')}: {fmtMoney(c.received_sum)} {t('sum_unit')} ({c.receipts})</span>
-                  </div>
-                </a>
-              ))}
-            </div>
+                    <div className="card flush list" style={col ? { background: col.bg } : undefined}>{g.items.map(row)}</div>
+                  </section>
+                );
+              })}
+            </>
           );
         }}
       </Loaded>

@@ -67,8 +67,9 @@ export function ContractsPage() {
   const list = useLoad(() => api<Contract[]>('GET', '/contracts'), []);
   const mayWrite = can(user).contracts;
 
-  const row = (c: Contract) => (
-    <a key={c.id} href={`#/contracts/${c.id}`}>
+  const row = (c: Contract) => {
+    const body = (
+      <>
       <div className="line">
         <div>
           <div className="title">{c.number}</div>
@@ -81,8 +82,13 @@ export function ContractsPage() {
         {c.amount != null && <span>{t('contract_amount')}: {fmtMoney(c.amount)} {t('sum_unit')}</span>}
         <span>{t('contract_received')}: {fmtMoney(c.received_sum)} {t('sum_unit')} ({c.receipts})</span>
       </div>
-    </a>
-  );
+      </>
+    );
+    // A number that exists only on receipts has no page of its own: it is shown, not opened.
+    return c.from_receipts
+      ? <div key={`r-${c.number}`} className="loose-row">{body}</div>
+      : <a key={c.id} href={`#/contracts/${c.id}`}>{body}</a>;
+  };
 
   return (
     <>

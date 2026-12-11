@@ -60,9 +60,29 @@ app.get('/', async (c) => {
   const db = c.env.DB;
   const rows = await all<Contract>(db, `${CONTRACT} ORDER BY c.date DESC, c.id DESC`);
   const got = await arrivals(db);
-  return c.json(
-    rows.map((r) => ({ ...r, receipts: got[lc(r.number)]?.n ?? 0, received_sum: got[lc(r.number)]?.s ?? 0 })),
+  const out = rows.map((r) => ({ ...r, receipts: got[lc(r.number)]?.n ?? 0, received_sum: got[lc(r.number)]?.s ?? 0, from_receipts: false }));
+  // Contract numbers that came in with receipts but were never entered by hand are listed too.
+  const known = new Set(rows.map((r) => lc(r.number)));
+  const loose = await all<{ number: string; date: string; object_id: number | null; object: string | null; supplier: string | null }>(
+    db,
+    `SELECT x.contract_no AS number, min(x.date) AS date, max(x.object_id) AS object_id, max(o.name) AS object, max(s.name) AS supplier
+       FROM receipts x
+       LEFT JOIN objects o ON o.id = x.object_id
+       LEFT JOIN suppliers s ON s.id = x.supplier_id
+      WHERE x.contract_no != ''
+      GROUP BY x.contract_no`,
   );
+  const seen = new Set<string>();
+  for (const l of loose) {
+    const key = lc(l.number);
+    if (known.has(key) || seen.has(key)) continue;
+    seen.add(key);
+    out.push({
+      id: 0, number: l.number, date: l.date, supplier_id: null, supplier: l.supplier, object_id: l.object_id, object: l.object,
+      amount: null, note: '', receipts: got[key]?.n ?? 0, received_sum: got[key]?.s ?? 0, from_receipts: true,
+    });
+  }
+  return c.json(out);
 });
 
 // Who changed what: for the head of the warehouse only. Registered before /:id.

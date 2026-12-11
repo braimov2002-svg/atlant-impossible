@@ -187,6 +187,8 @@ export interface Contract {
   /** Receipt rows linked by the number (any letter case) and what they came to. */
   receipts: number;
   received_sum: number;
+  /** Listed only because receipts carry this number; no contract was entered by hand (id is 0). */
+  from_receipts?: boolean;
 }
 
 export interface ContractDetail extends Contract {

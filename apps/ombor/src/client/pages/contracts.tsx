@@ -84,9 +84,9 @@ export function ContractsPage() {
       </div>
       </>
     );
-    // A number that exists only on receipts has no page of its own: it is shown, not opened.
+    // A number that exists only on receipts opens by its number; a contract opens by its id.
     return c.from_receipts
-      ? <div key={`r-${c.number}`} className="loose-row">{body}</div>
+      ? <a key={`r-${c.number}`} href={`#/contracts/by-number?number=${encodeURIComponent(c.number)}`}>{body}</a>
       : <a key={c.id} href={`#/contracts/${c.id}`}>{body}</a>;
   };
 
@@ -199,9 +199,12 @@ function ContractLog() {
 }
 
 /** One contract: its details, and the receipts that belong to it. */
-export function ContractPage({ id }: { id: number }) {
+export function ContractPage({ id, number }: { id?: number; number?: string }) {
   const { user, t } = useApp();
-  const q = useLoad(() => api<ContractDetail>('GET', `/contracts/${id}`), [id]);
+  const q = useLoad(
+    () => api<ContractDetail>('GET', id ? `/contracts/${id}` : `/contracts/by-number?number=${encodeURIComponent(number ?? '')}`),
+    [id, number],
+  );
   const [editing, setEditing] = useState(false);
   const act = useAction();
   const mayWrite = can(user).contracts;
@@ -215,13 +218,14 @@ export function ContractPage({ id }: { id: number }) {
             <span className="muted">{fmtDate(c.date)}</span>
           </PageHead>
           <div className="card">
+            <p>{t('positions')}: <b>{c.lines.length}</b></p>
             <p>{t('contract_amount')}: <b>{c.amount != null ? `${fmtMoney(c.amount)} ${t('sum_unit')}` : '—'}</b></p>
             <p>
               {t('contract_received')}: <b>{fmtMoney(c.received_sum)} {t('sum_unit')}</b>{' '}
               <span className="muted">({c.receipts} {t('records')})</span>
             </p>
             {c.note && <p className="muted" style={{ marginTop: 4 }}>{c.note}</p>}
-            {mayWrite && (
+            {mayWrite && c.id > 0 && (
               <div className="row">
                 {!editing && <button className="btn" onClick={() => setEditing(true)}><Icon name="edit" size={18} /> {t('edit')}</button>}
                 {can(user).contractDelete && (

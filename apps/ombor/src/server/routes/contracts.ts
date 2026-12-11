@@ -96,10 +96,8 @@ app.get('/log', only(), async (c) =>
   ),
 );
 
-app.get('/:id', async (c) => {
-  const db = c.env.DB;
-  const contract = await first<Contract>(db, `${CONTRACT} WHERE c.id = ?`, Number(c.req.param('id')));
-  if (!contract) return bad('not_found', 404);
+/** A contract with the receipts that carry its number, in any letter case: its positions and totals. */
+async function detailOf(db: D1Database, contract: Contract): Promise<ContractDetail> {
   // The receipts whose number is this one in any letter case.
   const seen = await all<{ contract_no: string }>(db, `SELECT DISTINCT contract_no FROM receipts WHERE contract_no != ''`);
   const same = seen.map((r) => r.contract_no).filter((v) => lc(v) === lc(contract.number));
@@ -120,7 +118,44 @@ app.get('/:id', async (c) => {
     received_sum: lines.reduce((a, x) => a + x.qty * (x.price ?? 0), 0),
     lines,
   };
-  return c.json(out);
+  return {
+    ...contract,
+    receipts: lines.length,
+    received_sum: lines.reduce((a, x) => a + x.qty * (x.price ?? 0), 0),
+    lines,
+  };
+}
+
+// A number that exists only on receipts (no contract entered by hand): its positions, by number.
+app.get('/by-number', async (c) => {
+  const db = c.env.DB;
+  const number = need(c.req.query('number'), 'number', 100);
+  const exact = await first<Contract>(db, `${CONTRACT} WHERE c.number_lc = ?`, lc(number));
+  if (exact) return c.json(await detailOf(db, exact));
+  const loose = await all<{ number: string; date: string; object_id: number | null; object: string | null; supplier: string | null }>(
+    db,
+    `SELECT x.contract_no AS number, min(x.date) AS date, max(x.object_id) AS object_id, max(o.name) AS object, max(s.name) AS supplier
+       FROM receipts x
+       LEFT JOIN objects o ON o.id = x.object_id
+       LEFT JOIN suppliers s ON s.id = x.supplier_id
+      WHERE x.contract_no != ''
+      GROUP BY x.contract_no`,
+  );
+  const hit = loose.find((l) => lc(l.number) === lc(number));
+  if (!hit) return bad('not_found', 404);
+  const contract: Contract = {
+    id: 0, number: hit.number, date: hit.date, supplier_id: null, supplier: hit.supplier, object_id: hit.object_id, object: hit.object,
+    amount: null, note: '', receipts: 0, received_sum: 0,
+  };
+  return c.json(await detailOf(db, contract));
+});
+
+
+
+app.get('/:id', async (c) => {
+  const contract = await first<Contract>(c.env.DB, `${CONTRACT} WHERE c.id = ?`, Number(c.req.param('id')));
+  if (!contract) return bad('not_found', 404);
+  return c.json(await detailOf(c.env.DB, contract));
 });
 
 async function parse(db: D1Database, b: any) {

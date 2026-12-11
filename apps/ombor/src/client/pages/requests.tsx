@@ -3,6 +3,7 @@ import type { ObjectFolder, RequestStatus, RequestSummary } from '../../shared/t
 import { api, qs } from '../api';
 import type { Key } from '../i18n';
 import { can, Empty, fmtDate, fmtMoney, Icon, Loaded, PageHead, RequestBadge, useApp, useLoad } from '../ui';
+import { objectColor } from '../objcolor';
 
 const PAGE = 30;
 
@@ -60,7 +61,8 @@ export function RequestList({ objectId }: { objectId?: number }) {
             <>
               <div className="card flush list">
                 {rows.map((r) => (
-                  <a key={r.id} href={`#/requests/${r.id}`}>
+                  <a key={r.id} href={`#/requests/${r.id}`}
+                    style={objectColor(r.object_id) ? { background: objectColor(r.object_id)!.bg, borderLeft: `6px solid ${objectColor(r.object_id)!.edge}` } : undefined}>
                     <div className="line">
                       <div>
                         <div className="title">{r.number}</div>

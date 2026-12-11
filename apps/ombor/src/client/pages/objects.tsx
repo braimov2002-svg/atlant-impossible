@@ -3,6 +3,7 @@ import type { ObjectFolder } from '../../shared/types';
 import { api } from '../api';
 import { can, Empty, ErrorLine, Field, fmtMoney, go, Icon, Loaded, PageHead, useAction, useApp, useLoad } from '../ui';
 import { RequestList } from './requests';
+import { objectColor } from '../objcolor';
 
 /** Objects as folders: opening one shows that object's requests. */
 export function Folders({ limit, reloadKey }: { limit?: number; reloadKey?: number }) {
@@ -16,7 +17,8 @@ export function Folders({ limit, reloadKey }: { limit?: number; reloadKey?: numb
         return rows.length === 0 ? <Empty /> : (
           <div className={`grid${limit ? '' : ' wide'}`}>
             {rows.map((o) => (
-              <a key={o.id} className={`folder${o.active ? '' : ' off'}`} href={`#/objects/${o.id}`}>
+              <a key={o.id} className={`folder${o.active ? '' : ' off'}`} href={`#/objects/${o.id}`}
+                style={objectColor(o.id) ? { background: objectColor(o.id)!.bg, borderColor: objectColor(o.id)!.edge, borderLeftWidth: 6 } : undefined}>
                 <Icon name="folder" size={26} />
                 <b>{o.name}</b>
                 <small className="muted">

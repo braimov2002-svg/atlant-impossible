@@ -57,7 +57,7 @@ app.post('/parse', admins, async (c) => {
 app.get('/', admins, async (c) => {
   const rows = await all(
     c.env.DB,
-    `SELECT i.id, i.number, i.date, i.supplier, i.contract_no, i.amount, o.name AS object, i.created_at,
+    `SELECT i.id, i.number, i.date, i.supplier, i.contract_no, i.amount, i.object_id, o.name AS object, i.created_at,
             EXISTS (SELECT 1 FROM invoice_photos p WHERE p.invoice_id = i.id) AS has_photo
        FROM invoices i LEFT JOIN objects o ON o.id = i.object_id ORDER BY i.created_at DESC, i.id DESC LIMIT 200`,
   );

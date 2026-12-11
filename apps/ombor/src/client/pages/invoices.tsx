@@ -2,6 +2,7 @@ import { useState } from 'react';
 import type { ObjectFolder } from '../../shared/types';
 import { api } from '../api';
 import { imageDataUrl } from '../image';
+import { objectColor } from '../objcolor';
 import { Empty, ErrorLine, Field, fmtDate, fmtMoney, Icon, Loaded, PageHead, useAction, useApp, useLoad } from '../ui';
 
 interface Parsed {
@@ -23,6 +24,7 @@ interface Match {
 }
 interface SavedInvoice {
   id: number;
+  object_id: number | null;
   number: string;
   date: string | null;
   supplier: string;
@@ -47,6 +49,7 @@ export function InvoicesPage() {
   const [preview, setPreview] = useState('');
   const [match, setMatch] = useState<Match | null>(null);
   const [f, setF] = useState({ object_id: '', note: '' });
+  const [q, setQ] = useState('');
 
   const readPhoto = async (file: File | undefined) => {
     if (!file) return;
@@ -140,28 +143,60 @@ export function InvoicesPage() {
       )}
 
       <h2 style={{ margin: '12px 0 4px' }}>{t('invoice_list')}</h2>
+      <div className="card">
+        <div className="search">
+          <Icon name="search" size={18} />
+          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t('search_invoices')} aria-label={t('search')} />
+        </div>
+      </div>
       <Loaded q={list}>
-        {(rows) => rows.length === 0 ? <Empty /> : (
-          <div className="stack">
-            {rows.map((r) => (
-              <div className="card row" key={r.id}>
-                {r.has_photo ? (
-                  <a href={`/api/invoices/${r.id}/photo`} target="_blank" rel="noreferrer">
-                    <img src={`/api/invoices/${r.id}/photo`} alt="" style={{ width: 56, height: 56, objectFit: 'cover', borderRadius: 6, border: '1px solid #ddd' }} />
-                  </a>
-                ) : null}
-                <strong>{r.number}</strong>
-                <span className="muted">{r.date ? fmtDate(r.date) : ''}</span>
-                <span>{r.supplier}</span>
-                <span className="muted">{r.object ?? ''}{r.contract_no ? ` · ${r.contract_no}` : ''}</span>
-                <span className="num">{r.amount ? fmtMoney(r.amount) : ''}</span>
-                {user.role === 'admin' && (
-                  <button className="btn ghost" aria-label={t('delete')} onClick={() => remove(r.id)}><Icon name="trash" /></button>
-                )}
-              </div>
-            ))}
-          </div>
-        )}
+        {(all) => {
+          const s = q.trim().toLowerCase();
+          const rows = s ? all.filter((r) => [r.number, r.supplier, r.contract_no, r.object].some((v) => (v ?? '').toLowerCase().includes(s))) : all;
+          if (rows.length === 0) return <Empty />;
+          // One coloured folder per object; the invoices of that object are listed under it.
+          const groups = new Map<string, { id: number | null; name: string; items: SavedInvoice[] }>();
+          for (const r of rows) {
+            const key = r.object_id == null ? 'none' : String(r.object_id);
+            const g = groups.get(key) ?? { id: r.object_id, name: r.object ?? t('no_object'), items: [] };
+            g.items.push(r);
+            groups.set(key, g);
+          }
+          return (
+            <>
+              {[...groups.entries()].map(([key, g]) => {
+                const col = objectColor(g.id);
+                return (
+                  <section key={key} style={{ marginBottom: 14 }}>
+                    <div className="folder" style={{ padding: '10px 14px', marginBottom: 8, ...(col ? { background: col.bg, borderColor: col.edge, borderLeftWidth: 6 } : {}) }}>
+                      <Icon name="folder" size={22} /> <b style={{ display: 'inline', margin: 0, fontSize: 15 }}>{g.name}</b>{' '}
+                      <small className="muted">{g.items.length} {t('invoices_n')}</small>
+                    </div>
+                    <div className="stack" style={{ gap: 8 }}>
+                      {g.items.map((r) => (
+                        <div className="card row" key={r.id} style={col ? { background: col.bg } : undefined}>
+                          {r.has_photo ? (
+                            <a href={`/api/invoices/${r.id}/photo`} target="_blank" rel="noreferrer">
+                              <img src={`/api/invoices/${r.id}/photo`} alt="" style={{ width: 56, height: 56, objectFit: 'cover', borderRadius: 6, border: '1px solid #ddd' }} />
+                            </a>
+                          ) : null}
+                          <strong>{r.number}</strong>
+                          <span className="muted">{r.date ? fmtDate(r.date) : ''}</span>
+                          <span>{r.supplier}</span>
+                          <span className="muted">{r.contract_no ? `${r.contract_no}` : ''}</span>
+                          <span className="num">{r.amount ? fmtMoney(r.amount) : ''}</span>
+                          {user.role === 'admin' && (
+                            <button className="btn ghost" aria-label={t('delete')} onClick={() => remove(r.id)}><Icon name="trash" /></button>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                  </section>
+                );
+              })}
+            </>
+          );
+        }}
       </Loaded>
     </>
   );

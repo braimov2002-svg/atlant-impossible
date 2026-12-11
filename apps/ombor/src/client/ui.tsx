@@ -144,6 +144,7 @@ export const today = () => iso(new Date());
 // --- small pieces --------------------------------------------------------
 
 const ICONS: Record<string, string> = {
+  palette: 'M12 3a9 9 0 0 0 0 18c1.1 0 1.8-.8 1.8-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3zM7.5 10.5h.01M10.5 7.5h.01M15 8.5h.01',
   home: 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
   box: 'M21 8l-9-5-9 5v8l9 5 9-5zM3 8l9 5 9-5M12 13v8',
   list: 'M9 4h6v3H9zM7 5H5v16h14V5h-2M9 12h6M9 16h6',

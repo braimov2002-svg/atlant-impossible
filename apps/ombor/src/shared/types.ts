@@ -17,6 +17,8 @@ export interface User {
   active: number;
   /** 1 for a director: a boss account that approves payments and sees every section. */
   director: number;
+  /** JSON with the person's own colours (see routes/theme.ts); empty for the default look. */
+  theme?: string;
 }
 
 export interface Ref {

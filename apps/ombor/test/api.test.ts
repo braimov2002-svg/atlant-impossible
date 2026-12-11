@@ -48,7 +48,7 @@ beforeAll(async () => {
   });
   env = proxy.env;
   stop = proxy.dispose;
-  const sql = ['0001_init.sql', '0002_corrections.sql', '0003_files.sql', '0004_settings.sql', '0005_light.sql', '0006_contracts.sql', '0007_contract_log.sql', '0008_expenses.sql', '0009_expense_foreman.sql', '0010_write_off.sql', '0011_hold.sql', '0012_request_price.sql', '0013_invoices.sql', '0014_invoice_photos.sql', '0015_director.sql', '0017_contractor.sql', '0018_object_foremen.sql']
+  const sql = ['0001_init.sql', '0002_corrections.sql', '0003_files.sql', '0004_settings.sql', '0005_light.sql', '0006_contracts.sql', '0007_contract_log.sql', '0008_expenses.sql', '0009_expense_foreman.sql', '0010_write_off.sql', '0011_hold.sql', '0012_request_price.sql', '0013_invoices.sql', '0014_invoice_photos.sql', '0015_director.sql', '0017_contractor.sql', '0018_object_foremen.sql', '0019_theme.sql']
     .map((f) => readFileSync(`${root}migrations/${f}`, 'utf8').replace(/--.*$/gm, ''))
     .join('\n');
   // Statements end at a line end; a trigger keeps its inner ';' on one line.
@@ -474,5 +474,16 @@ describe('contractor stock', () => {
     const stock = (await warehouse('GET', '/contractor/stock')).body;
     expect(stock).toEqual([expect.objectContaining({ name: 'Цемент', qty: 3 })]);
     expect((await supply('POST', '/contractor/movements', { kind: 'in', date: '2026-12-01', object_id: o, name: 'Цемент', unit: 'т', qty: 1 })).status).toBe(403);
+  });
+});
+
+describe('personal colours', () => {
+  it('saves the signed-in user colours, rejects bad ones, and returns them with the user', async () => {
+    expect((await warehouse('PUT', '/theme', { bg: '#EEF4EA', accent: 'nope' })).status).toBe(400);
+    expect((await warehouse('PUT', '/theme', { bg: '#EEF4EA', card: '#f9fbf7' })).status).toBe(200);
+    const state = (await warehouse('GET', '/auth/state')).body;
+    expect(JSON.parse(state.user.theme)).toEqual({ bg: '#eef4ea', card: '#f9fbf7' });
+    expect((await warehouse('PUT', '/theme', {})).status).toBe(200);
+    expect(JSON.parse((await warehouse('GET', '/auth/state')).body.user.theme)).toEqual({});
   });
 });

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import type { FileInfo, ObjectFolder, Payment, Receipt, RequestDetail } from '../../shared/types';
 import { api, upload } from '../api';
 import { exportRequest } from '../excel';
-import { FORM_HEAD, FORM_MIN_ROWS } from '../form';
+import { FORM_HEAD } from '../form';
 import type { Key } from '../i18n';
 import { ReceiptForm } from './receipts';
 import {
@@ -335,7 +335,6 @@ export function RequestDetailPage({ id }: { id: number }) {
 
 /** The request in the company's form. Same layout as the PDF. */
 export function FormSheet({ r, printOnly }: { r: RequestDetail; printOnly?: boolean }) {
-  const blank = Math.max(0, FORM_MIN_ROWS - r.items.length);
   return (
     <div className={printOnly ? 'print-only sheet' : 'sheet'}>
       <div className="sheet-head">
@@ -357,9 +356,6 @@ export function FormSheet({ r, printOnly }: { r: RequestDetail; printOnly?: bool
               <td>{i + 1}</td><td>{it.name}</td><td>{it.unit}</td><td>{fmtQty(it.qty)}</td>
               <td>{it.place}</td><td>{it.work}</td><td>{it.ordered_by}</td><td>{it.spec}</td><td>{it.executor}</td>
             </tr>
-          ))}
-          {Array.from({ length: blank }, (_, i) => (
-            <tr key={`b${i}`}><td>{r.items.length + i + 1}</td>{FORM_HEAD.slice(1).map((h) => <td key={h}>&nbsp;</td>)}</tr>
           ))}
         </tbody>
       </table>

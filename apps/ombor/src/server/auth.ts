@@ -61,7 +61,7 @@ export async function currentUser(c: Context<Env>) {
   if (!token) return null;
   return first<User>(
     c.env.DB,
-    `SELECT u.id, u.login, u.name, u.role, u.lang, u.active, u.director
+    `SELECT u.id, u.login, u.name, u.role, u.lang, u.active, u.director, u.theme
        FROM sessions s JOIN users u ON u.id = s.user_id
       WHERE s.token_hash = ? AND s.expires_at > datetime('now') AND u.active = 1`,
     await sha(token),

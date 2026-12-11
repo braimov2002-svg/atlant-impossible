@@ -6,7 +6,7 @@ import { latinName } from './filename';
 import bold from './fonts/DejaVuSans-Bold.ttf?url';
 import regular from './fonts/DejaVuSans.ttf?url';
 import type { Tr } from './i18n';
-import { FORM_HEAD, FORM_MIN_ROWS } from './form';
+import { FORM_HEAD } from './form';
 
 const NAVY: [number, number, number] = [18, 38, 92];
 const ORANGE: [number, number, number] = [240, 125, 20];
@@ -50,9 +50,8 @@ export async function requestPdf(r: RequestDetail, _t: Tr): Promise<Blob> {
   const top = M + logoH + 2;
   doc.setDrawColor(...ORANGE).setLineWidth(0.8).line(M, top, W - M, top);
 
+  // One row per position: a request with 5 positions prints 5 rows, not a fixed 12.
   const lines = r.items.map((it, i) => [i + 1, it.name, it.unit, qty(it.qty), it.place, it.work, it.ordered_by, it.spec, it.executor]);
-  // Empty numbered lines, as on the paper form.
-  for (let n = lines.length + 1; n <= FORM_MIN_ROWS; n++) lines.push([n, '', '', '', '', '', '', '', '']);
   autoTable(doc, {
     startY: top + 4,
     margin: { left: M, right: M, bottom: 16 },

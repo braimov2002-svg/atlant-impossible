@@ -24,6 +24,8 @@ interface Match {
 }
 interface SavedInvoice {
   id: number;
+  object_ids: number[];
+  objects: string[];
   object_id: number | null;
   number: string;
   date: string | null;
@@ -48,7 +50,7 @@ export function InvoicesPage() {
   // The photo that was read, shown beside the fields.
   const [preview, setPreview] = useState('');
   const [match, setMatch] = useState<Match | null>(null);
-  const [f, setF] = useState({ object_id: '', note: '' });
+  const [f, setF] = useState({ object_ids: [] as number[], note: '' });
   const [q, setQ] = useState('');
 
   const readPhoto = async (file: File | undefined) => {
@@ -64,7 +66,7 @@ export function InvoicesPage() {
       if (r.already_saved) { setErr(t('invoice_already')); }
       setParsed(r.invoice);
       setMatch(r.match);
-      setF({ object_id: r.match && r.match.objectIds.length === 1 ? String(r.match.objectIds[0]) : '', note: '' });
+      setF({ object_ids: r.match ? r.match.objectIds : [], note: '' });
     } catch (e) {
       // The server's reason (e.g. invalid:image, too_large:image, network) is shown next to the message.
       const code = e instanceof Error ? e.message : '';
@@ -76,7 +78,7 @@ export function InvoicesPage() {
 
   const confirm = () =>
     parsed &&
-    act.run(() => api('POST', '/invoices', { ...parsed, object_id: f.object_id, note: f.note, photo: preview })).then((ok) => {
+    act.run(() => api('POST', '/invoices', { ...parsed, object_ids: f.object_ids, note: f.note, photo: preview })).then((ok) => {
       if (ok) { setParsed(null); setMatch(null); setPreview(''); setErr(''); setTick(tick + 1); }
     });
   const remove = (id: number) =>
@@ -119,11 +121,19 @@ export function InvoicesPage() {
               ) : (
                 <ErrorLine text={t('invoice_match_none')} />
               )}
-              <Field label={t('object')}>
-                <select value={f.object_id} onChange={(e) => setF({ ...f, object_id: e.target.value })}>
-                  <option value="" />
-                  {(objects.data ?? []).map((o) => <option key={o.id} value={o.id}>{o.name}</option>)}
-                </select>
+              <Field label={t('object')} hint={t('invoice_objects_hint')}>
+                <div className="stack" style={{ gap: 6 }}>
+                  {(objects.data ?? []).map((o) => (
+                    <label key={o.id} className="row" style={{ margin: 0, alignItems: 'center' }}>
+                      <input
+                        type="checkbox"
+                        checked={f.object_ids.includes(o.id)}
+                        onChange={(e) => setF({ ...f, object_ids: e.target.checked ? [...f.object_ids, o.id] : f.object_ids.filter((x) => x !== o.id) })}
+                      />
+                      <span>{o.name}</span>
+                    </label>
+                  ))}
+                </div>
               </Field>
               <Field label={t('note')}>
                 <input value={f.note} onChange={(e) => setF({ ...f, note: e.target.value })} />
@@ -152,15 +162,21 @@ export function InvoicesPage() {
       <Loaded q={list}>
         {(all) => {
           const s = q.trim().toLowerCase();
-          const rows = s ? all.filter((r) => [r.number, r.supplier, r.contract_no, r.object].some((v) => (v ?? '').toLowerCase().includes(s))) : all;
+          const rows = s ? all.filter((r) => [r.number, r.supplier, r.contract_no, ...r.objects].some((v) => (v ?? '').toLowerCase().includes(s))) : all;
           if (rows.length === 0) return <Empty />;
           // One coloured folder per object; the invoices of that object are listed under it.
           const groups = new Map<string, { id: number | null; name: string; items: SavedInvoice[] }>();
+          // An invoice that covers several objects is listed under each of them.
           for (const r of rows) {
-            const key = r.object_id == null ? 'none' : String(r.object_id);
-            const g = groups.get(key) ?? { id: r.object_id, name: r.object ?? t('no_object'), items: [] };
-            g.items.push(r);
-            groups.set(key, g);
+            const pairs: [number | null, string][] = r.object_ids.length
+              ? r.object_ids.map((oid, k) => [oid, r.objects[k] ?? ''])
+              : [[null, t('no_object')]];
+            for (const [oid, name] of pairs) {
+              const key = oid == null ? 'none' : String(oid);
+              const g = groups.get(key) ?? { id: oid, name, items: [] };
+              g.items.push(r);
+              groups.set(key, g);
+            }
           }
           return (
             <>

@@ -55,13 +55,26 @@ app.post('/parse', admins, async (c) => {
 });
 
 app.get('/', admins, async (c) => {
-  const rows = await all(
-    c.env.DB,
+  const db = c.env.DB;
+  const rows = await all<Record<string, unknown> & { id: number }>(
+    db,
     `SELECT i.id, i.number, i.date, i.supplier, i.contract_no, i.amount, i.object_id, o.name AS object, i.created_at,
             EXISTS (SELECT 1 FROM invoice_photos p WHERE p.invoice_id = i.id) AS has_photo
        FROM invoices i LEFT JOIN objects o ON o.id = i.object_id ORDER BY i.created_at DESC, i.id DESC LIMIT 200`,
   );
-  return c.json(rows);
+  // Every object each invoice covers, in one query.
+  const links = await all<{ invoice_id: number; object_id: number; name: string }>(
+    db,
+    `SELECT io.invoice_id, io.object_id, o.name FROM invoice_objects io JOIN objects o ON o.id = io.object_id ORDER BY o.name`,
+  );
+  const by = new Map<number, { ids: number[]; names: string[] }>();
+  for (const l of links) {
+    const g = by.get(l.invoice_id) ?? { ids: [], names: [] };
+    g.ids.push(l.object_id);
+    g.names.push(l.name);
+    by.set(l.invoice_id, g);
+  }
+  return c.json(rows.map((r) => ({ ...r, object_ids: by.get(r.id)?.ids ?? [], objects: by.get(r.id)?.names ?? [] })));
 });
 
 app.get('/:id', admins, async (c) => {
@@ -82,7 +95,11 @@ app.post('/', admins, async (c) => {
   const b = await c.req.json();
   const number = need(b.number, 'number', 60);
   const day = b.date ? date(b.date, 'date', true) : null;
-  const objectId = b.object_id ? Number(b.object_id) : null;
+  // Every object the invoice covers; the first one is also kept on the invoice itself.
+  const objectIds: number[] = Array.isArray(b.object_ids)
+    ? [...new Set((b.object_ids as unknown[]).map(Number).filter((n) => Number.isInteger(n) && n > 0))]
+    : b.object_id ? [Number(b.object_id)] : [];
+  const objectId = objectIds[0] ?? null;
   if (await first(c.env.DB, 'SELECT 1 FROM invoices WHERE number_lc = ?', lc(number))) bad('already_saved', 409);
   const amount = b.amount === null || b.amount === undefined || b.amount === '' ? null : num(b.amount, 'amount', { min: 0 });
   const res = await run(
@@ -92,13 +109,16 @@ app.post('/', admins, async (c) => {
     number, lc(number), day, text(b.supplier, 200), text(b.contract_no, 60), objectId, amount, text(b.note, 500), c.get('user').id,
   );
   const id = res.meta.last_row_id;
+  for (const oid of objectIds) {
+    await run(c.env.DB, 'INSERT INTO invoice_objects (invoice_id, object_id) VALUES (?, ?)', id, oid);
+  }
   // The photo, when it fits, is kept with the invoice (the list shows it).
   const m = typeof b.photo === 'string' ? /^data:image\/jpeg;base64,([A-Za-z0-9+/=]+)$/.exec(b.photo) : null;
   if (m && b.photo.length <= MAX_PHOTO) {
     const bin = Uint8Array.from(atob(m[1]), (ch) => ch.charCodeAt(0));
     await c.env.DB.prepare('INSERT INTO invoice_photos (invoice_id, mime, data) VALUES (?, ?, ?)').bind(id, 'image/jpeg', bin).run();
   }
-  const obj = await objectName(c.env.DB, b.object_id ? Number(b.object_id) : null);
+  const obj = objectIds.length ? (await Promise.all(objectIds.map((oid) => objectName(c.env.DB, oid)))).join(', ') : '—';
   notify(c, `Янги счёт-фактура ${b.number}\nОбъект: ${obj}\nКим: ${c.get('user').name}`);
   return c.json({ id, has_photo: !!m && b.photo.length <= MAX_PHOTO });
 });
@@ -114,6 +134,7 @@ app.get('/:id/photo', admins, async (c) => {
 
 app.delete('/:id', admins, async (c) => {
   const id = Number(c.req.param('id'));
+  await run(c.env.DB, 'DELETE FROM invoice_objects WHERE invoice_id = ?', id);
   await run(c.env.DB, 'DELETE FROM invoices WHERE id = ?', id);
   return c.json({ ok: true });
 });

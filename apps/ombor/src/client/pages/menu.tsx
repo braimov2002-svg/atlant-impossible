@@ -6,6 +6,12 @@ import type { Key } from '../i18n';
 import { SETUP_FILES } from '../form';
 import { can, ErrorLine, Field, Icon, PageHead, useAction, useApp } from '../ui';
 
+/** Who sees the reports hub: the object report roles, or anyone with a subcontractor or contractor right. */
+const canReports = (u: Parameters<typeof can>[0]) => {
+  const r = can(u);
+  return r.subcontractor || r.contractor || ['admin', 'warehouse', 'foreman', 'master', 'supply'].includes(u.role) || (u.role === 'boss' && !!u.director);
+};
+
 export function MenuPage() {
   const { user, t, lang, setLang, signOut, refreshMinutes, refreshBadges } = useApp();
   const setEvery = (minutes: number) => act.run(() => api('PUT', '/dashboard/refresh', { minutes })).then(refreshBadges);
@@ -21,9 +27,7 @@ export function MenuPage() {
     ...(user.role === 'admin' ? ([['/invoices', 'file', 'invoices'], ['/import', 'upload', 'import']] as [string, string, Key][]) : []),
     ...(can(user).contractor ? ([['/contractor', 'building', 'contractor_menu']] as [string, string, Key][]) : []),
     ...(can(user).subcontractor ? ([['/subcontractor', 'building', 'subcontractor_menu']] as [string, string, Key][]) : []),
-    ...(can(user).subcontractor ? ([['/reports?section=subcontractor', 'list', 'rep_menu_sub']] as [string, string, Key][]) : []),
-    ...(can(user).contractor ? ([['/reports?section=contractor', 'list', 'rep_menu_ctr']] as [string, string, Key][]) : []),
-    ...(['admin', 'warehouse', 'foreman', 'master', 'supply'].includes(user.role) || (user.role === 'boss' && user.director) ? ([['/object-report', 'list', 'rep_menu_obj']] as [string, string, Key][]) : []),
+    ...(canReports(user) ? ([['/reports-hub', 'list', 'reports_hub']] as [string, string, Key][]) : []),
   ];
   const links = allLinks;
   const change = () =>

@@ -23,6 +23,7 @@ export function MenuPage() {
     ...(can(user).subcontractor ? ([['/subcontractor', 'building', 'subcontractor_menu']] as [string, string, Key][]) : []),
     ...(can(user).subcontractor ? ([['/reports?section=subcontractor', 'list', 'rep_menu_sub']] as [string, string, Key][]) : []),
     ...(can(user).contractor ? ([['/reports?section=contractor', 'list', 'rep_menu_ctr']] as [string, string, Key][]) : []),
+    ...(['admin', 'warehouse', 'foreman', 'master', 'supply'].includes(user.role) || (user.role === 'boss' && user.director) ? ([['/object-report', 'list', 'rep_menu_obj']] as [string, string, Key][]) : []),
   ];
   const links = allLinks;
   const change = () =>

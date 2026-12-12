@@ -96,3 +96,28 @@ export async function exportStockReport(rows: StockReportRow[], t: Tr, firmLabel
   ];
   await save(out, [30, 30, 40, 10, 12, 12, 12, 18], latinName(name, 'xlsx'));
 }
+
+export type ObjectReportRow = {
+  date: string; name: string; unit: string; qty: number; price: number | null; sum: number; contract_no: string;
+  supplier: string | null; buyer: string; request_number: string | null; request_date: string | null;
+  request_created_at: string | null; requested_by: string | null;
+};
+
+/** One object's incoming goods for a period: contract, supplier, buyer and who made the request, and when. */
+export async function exportObjectReport(rows: ObjectReportRow[], t: Tr, object: string, from: string, to: string) {
+  const out: Out[][] = [
+    head([object, '', `${t('rep_period_title')}: ${from} — ${to}`]),
+    [],
+    head([t('date'), t('item_name'), t('unit'), t('qty'), t('price'), t('sum'), t('contract_no'), t('supplier'), t('buyer'),
+      t('number'), t('rep_request_date'), t('rep_requested_by')]),
+    ...rows.map((r): Out[] => [
+      day(r.date), { value: r.name }, { value: r.unit }, number(r.qty, '#,##0.###'), number(r.price), number(r.sum),
+      { value: r.contract_no }, { value: r.supplier ?? '' }, { value: r.buyer }, { value: r.request_number ?? '' },
+      day(r.request_date), { value: r.requested_by ?? '' },
+    ]),
+    [],
+    [null, null, null, null, { value: t('rep_total'), fontWeight: 'bold' },
+      number(rows.reduce((a, r) => a + r.sum, 0))],
+  ];
+  await save(out, [12, 44, 10, 10, 14, 16, 18, 30, 18, 14, 14, 22], latinName(`${object} ${from} ${to}`, 'xlsx'));
+}

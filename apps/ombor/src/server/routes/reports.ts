@@ -1,5 +1,5 @@
 import { Hono, type MiddlewareHandler } from 'hono';
-import { all, bad, date, num, type Env } from '../db';
+import { all, bad, date, first, num, type Env } from '../db';
 
 // Reports on the subcontractor and contractor stocks: incoming, outgoing and balance per object and material.
 const app = new Hono<Env>();
@@ -17,6 +17,31 @@ const viewer: MiddlewareHandler<Env> = async (c, next) => {
 };
 
 app.use('*', viewer);
+
+// Incoming goods of one object for a period: the contract, supplier, buyer and the request behind each line.
+app.get('/object', async (c) => {
+  const to = date(c.req.query('to') || new Date().toISOString().slice(0, 10), 'to')!;
+  const from = date(c.req.query('from') || `${to.slice(0, 8)}01`, 'from')!;
+  if (from > to) bad('invalid:period');
+  const objectId = num(c.req.query('object_id') || 0, 'object', { min: 1 })!;
+  const obj = await first<{ name: string }>(c.env.DB, 'SELECT name FROM objects WHERE id = ?', objectId);
+  if (!obj) return bad('not_found', 404);
+  const rows = await all(
+    c.env.DB,
+    `SELECT x.date, x.name, x.unit, x.qty, x.price, x.qty * COALESCE(x.price, 0) AS sum,
+            x.contract_no, s.name AS supplier, x.buyer,
+            r.number AS request_number, r.date AS request_date, r.created_at AS request_created_at, u.name AS requested_by
+       FROM receipts x
+       LEFT JOIN suppliers s ON s.id = x.supplier_id
+       LEFT JOIN request_items i ON i.id = x.request_item_id
+       LEFT JOIN requests r ON r.id = i.request_id
+       LEFT JOIN users u ON u.id = r.created_by
+      WHERE x.object_id = ? AND x.date BETWEEN ? AND ?
+      ORDER BY x.date, x.id`,
+    objectId, from, to,
+  );
+  return c.json({ object: obj.name, from, to, rows });
+});
 
 app.get('/:section', async (c) => {
   const cfg = SECTIONS[c.req.param('section') as keyof typeof SECTIONS];

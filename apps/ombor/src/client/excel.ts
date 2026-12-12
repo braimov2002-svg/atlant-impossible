@@ -75,3 +75,24 @@ export async function uploadWorkbook(w: Workbook, progress: (done: number, total
   await api('POST', '/import/finish');
   return { requests, receipts };
 }
+
+export type StockReportRow = {
+  firm: string; object: string; name: string; unit: string; incoming: number; outgoing: number; balance: number; sum_in: number;
+};
+
+/** The stock report (subcontractor or contractor) for a period, as one sheet with a total row. */
+export async function exportStockReport(rows: StockReportRow[], t: Tr, firmLabel: string, from: string, to: string, name: string) {
+  const out: Out[][] = [
+    head([t('rep_period_title'), '', `${from} — ${to}`]),
+    [],
+    head([firmLabel, t('sub_object'), t('sub_material'), t('unit'), t('rep_in'), t('rep_out'), t('rep_balance'), t('rep_sum')]),
+    ...rows.map((r): Out[] => [
+      { value: r.firm }, { value: r.object }, { value: r.name }, { value: r.unit },
+      number(r.incoming, '#,##0.###'), number(r.outgoing, '#,##0.###'), number(r.balance, '#,##0.###'), number(r.sum_in),
+    ]),
+    [],
+    [null, null, null, null, null, null, { value: t('rep_total'), fontWeight: 'bold' },
+      number(rows.reduce((a, r) => a + r.sum_in, 0))],
+  ];
+  await save(out, [30, 30, 40, 10, 12, 12, 12, 18], latinName(name, 'xlsx'));
+}

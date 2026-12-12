@@ -209,18 +209,68 @@ app.post('/bulk', writers, async (c) => {
   if (items.length === 0 || items.length > 2000) bad('invalid:items');
   if (!(await first(c.env.DB, 'SELECT 1 FROM subcontractor_objects WHERE id = ?', objectId))) bad('not_found', 404);
   const userId = c.get('user').id;
-  const stmts = items.map((raw: Record<string, unknown>) => {
-    const name = need(raw.name, 'name', 200);
-    const unit = text(raw.unit, 20) || '-';
-    const qty = num(raw.qty, 'qty', { min: 0 }) ?? 0;
-    if (qty <= 0) bad('invalid:qty');
-    const price = num(raw.price, 'price', { min: 0, optional: true }) ?? 0;
-    return c.env.DB.prepare(
-      "INSERT INTO subcontractor_movements (object_id, kind, date, name, name_lc, unit, qty, price, note, user_id) VALUES (?, 'in', ?, ?, ?, ?, ?, ?, 'Excel', ?)",
-    ).bind(objectId, day, name, lc(name), unit, qty, price, userId);
-  });
-  await batch(c.env.DB, stmts);
-  return c.json({ count: stmts.length });
+  const rows = items.map((raw: Record<string, unknown>) => ({
+    name: need(raw.name, 'name', 200),
+    unit: text(raw.unit, 20) || '-',
+    qty: num(raw.qty, 'qty', { min: 0 }) ?? 0,
+    price: num(raw.price, 'price', { min: 0, optional: true }) ?? 0,
+  }));
+  if (rows.some((r: { qty: number }) => r.qty <= 0)) bad('invalid:qty');
+  // The load and its lines are written together, so each load can be undone as one.
+  const loadId = Number(
+    (await run(c.env.DB, 'INSERT INTO subcontractor_loads (object_id, date, lines, user_id) VALUES (?, ?, ?, ?)', objectId, day, rows.length, userId))
+      .meta.last_row_id,
+  );
+  await batch(
+    c.env.DB,
+    rows.map((r: { name: string; unit: string; qty: number; price: number }) =>
+      c.env.DB.prepare(
+        "INSERT INTO subcontractor_movements (object_id, kind, date, name, name_lc, unit, qty, price, note, user_id, load_id) VALUES (?, 'in', ?, ?, ?, ?, ?, ?, 'Excel', ?, ?)",
+      ).bind(objectId, day, r.name, lc(r.name), r.unit, r.qty, r.price, userId, loadId),
+    ),
+  );
+  return c.json({ id: loadId, count: rows.length });
+});
+
+// The Excel loads, newest first, so a wrong one can be taken back.
+app.get('/loads', async (c) =>
+  c.json(
+    await all(
+      c.env.DB,
+      `SELECT l.id, l.object_id, o.name AS object, k.name AS subcontractor, l.date, l.lines, l.created_at, u.name AS author,
+              (SELECT COALESCE(SUM(m.qty * m.price), 0) FROM subcontractor_movements m WHERE m.load_id = l.id) AS total
+         FROM subcontractor_loads l
+         JOIN subcontractor_objects o ON o.id = l.object_id
+         JOIN subcontractors k ON k.id = o.subcontractor_id
+         LEFT JOIN users u ON u.id = l.user_id
+        ORDER BY l.id DESC LIMIT 100`,
+    ),
+  ),
+);
+
+// Takes one Excel load back. Refused when the stock it brought has already been spent.
+app.delete('/loads/:id', writers, async (c) => {
+  const id = Number(c.req.param('id'));
+  if (!(await first(c.env.DB, 'SELECT 1 FROM subcontractor_loads WHERE id = ?', id))) bad('not_found', 404);
+  const lines = await all<{ object_id: number; name_lc: string; unit: string; qty: number }>(
+    c.env.DB,
+    `SELECT object_id, name_lc, unit, SUM(qty) AS qty FROM subcontractor_movements WHERE load_id = ? GROUP BY object_id, name_lc, unit`,
+    id,
+  );
+  for (const l of lines) {
+    const s = await first<{ qty: number }>(
+      c.env.DB,
+      `SELECT COALESCE(SUM(CASE WHEN kind = 'in' THEN qty ELSE -qty END), 0) AS qty
+         FROM subcontractor_movements WHERE object_id = ? AND name_lc = ? AND unit = ?`,
+      l.object_id, l.name_lc, l.unit,
+    );
+    if ((s?.qty ?? 0) - Number(l.qty) < -1e-9) bad('not_enough', 409);
+  }
+  await batch(c.env.DB, [
+    c.env.DB.prepare('DELETE FROM subcontractor_movements WHERE load_id = ?').bind(id),
+    c.env.DB.prepare('DELETE FROM subcontractor_loads WHERE id = ?').bind(id),
+  ]);
+  return c.json({ ok: true });
 });
 
 export default app;

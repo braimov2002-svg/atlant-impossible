@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { api } from '../api';
 import { readFirstSheet, type Cell, type SheetRow } from '../xlsx';
-import { ErrorLine, Field, fmtQty, today, useAction, useApp } from '../ui';
+import { ErrorLine, Field, fmtMoney, fmtQty, today, useAction, useApp } from '../ui';
 
-export type LoadItem = { name: string; unit: string; qty: number; price: number };
+export type LoadItem = { name: string; unit: string; qty: number; price: number; sum: number };
 export type LoadObject = { id: number; name: string; subcontractor?: string };
 
 const numOf = (v: Cell) => (typeof v === 'number' ? v : Number(String(v ?? '').replace(/[\s ]/g, '').replace(',', '.')));
@@ -32,9 +32,18 @@ export function readMaterialList(rows: SheetRow[]): LoadItem[] {
       unit: strOf(r.cells[iUnit] ?? null) || '-',
       qty,
       price: sum > 0 ? Math.round((sum / qty) * 100) / 100 : 0,
+      sum,
     });
   }
   return items;
+}
+
+/** The «Итого» value the file itself states, if it has one (the largest number on that row). */
+export function readFileTotal(rows: SheetRow[]): number | null {
+  const row = rows.find((r) => r.cells.some((c) => /итого/i.test(strOf(c))));
+  if (!row) return null;
+  const nums = row.cells.map((c) => numOf(c)).filter((n) => Number.isFinite(n) && n > 0);
+  return nums.length ? Math.max(...nums) : null;
 }
 
 /** Excel loading of incoming materials into one object of a section (subcontractor or contractor). */
@@ -46,14 +55,18 @@ export function MaterialLoad({ objects, endpoint, onDone }: { objects: LoadObjec
   const [date, setDate] = useState(today());
   const [msg, setMsg] = useState('');
   const [fileErr, setFileErr] = useState('');
+  const [fileTotal, setFileTotal] = useState<number | null>(null);
 
   const choose = async (file: File | undefined) => {
     setMsg('');
     setFileErr('');
     setItems([]);
+    setFileTotal(null);
     if (!file) return;
     try {
-      const list = readMaterialList(readFirstSheet(new Uint8Array(await file.arrayBuffer())));
+      const rows = readFirstSheet(new Uint8Array(await file.arrayBuffer()));
+      const list = readMaterialList(rows);
+      setFileTotal(readFileTotal(rows));
       if (list.length === 0) setFileErr(t('xl_no_rows'));
       setItems(list);
     } catch {
@@ -61,7 +74,7 @@ export function MaterialLoad({ objects, endpoint, onDone }: { objects: LoadObjec
     }
   };
 
-  const total = items.reduce((s, i) => s + i.qty * i.price, 0);
+  const total = items.reduce((s, i) => s + i.sum, 0);
   const upload = () =>
     act.run(() => api('POST', endpoint, { object_id: objectId, date, items })).then((ok) => {
       if (ok) {
@@ -89,7 +102,7 @@ export function MaterialLoad({ objects, endpoint, onDone }: { objects: LoadObjec
           <Field label={t('sub_date')}>
             <input type="date" value={date} onChange={(e) => setDate(e.target.value)} />
           </Field>
-          <p className="muted">{items.length} {t('xl_rows')} · {fmtQty(Math.round(total))}</p>
+          <p className="muted">{items.length} {t('xl_rows')}</p>
           <div style={{ maxHeight: 320, overflow: 'auto' }}>
             <table className="list">
               <thead>
@@ -100,6 +113,17 @@ export function MaterialLoad({ objects, endpoint, onDone }: { objects: LoadObjec
                   <tr key={n}><td>{n + 1}</td><td>{i.name}</td><td>{i.unit}</td><td className="num">{fmtQty(i.qty)}</td><td className="num">{i.price || ''}</td></tr>
                 ))}
               </tbody>
+              <tfoot>
+                <tr><th colSpan={4} style={{ textAlign: 'right' }}>{t('xl_total')}</th><th className="num">{fmtMoney(total)}</th></tr>
+                {fileTotal !== null && (
+                  <tr>
+                    <td colSpan={5} className="muted" style={{ textAlign: 'right' }}>
+                      {t('xl_file_total')}: {fmtMoney(fileTotal)}
+                      {Math.abs(fileTotal - total) > 1 && <> · {t('xl_diff')}: {fmtMoney(fileTotal - total)}</>}
+                    </td>
+                  </tr>
+                )}
+              </tfoot>
             </table>
           </div>
           <button className="btn primary" disabled={act.busy || !objectId} onClick={upload}>{t('xl_upload')}</button>

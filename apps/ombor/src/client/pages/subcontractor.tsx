@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { api } from '../api';
 import { MaterialLoad } from './material-load';
-import { can, Empty, ErrorLine, Field, fmtDate, fmtQty, Loaded, PageHead, today, useAction, useApp, useLoad } from '../ui';
+import { can, Empty, ErrorLine, Field, fmtDate, fmtMoney, fmtQty, Loaded, PageHead, today, useAction, useApp, useLoad } from '../ui';
 
 type Subcontractor = { id: number; name: string };
 type Obj = { id: number; name: string; subcontractor: string };
@@ -24,6 +24,7 @@ export function SubcontractorPage() {
   const [newC, setNewC] = useState('');
   const [newO, setNewO] = useState({ subcontractor_id: '', name: '' });
   const acts = useLoad(() => api<ActRow[]>('GET', '/subcontractor/acts'), [tick]);
+  const loads = useLoad(() => api<LoadRow[]>('GET', '/subcontractor/loads'), [tick]);
   const [openAct, setOpenAct] = useState<number | null>(null);
   const [f, setF] = useState({ kind: 'in', date: today(), object_id: '', name: '', unit: '', qty: '', price: '', note: '' });
   const objName = (id: number) => objects.data?.find((o) => o.id === id)?.name ?? '';
@@ -109,6 +110,7 @@ export function SubcontractorPage() {
 
       {canWrite && <ActForm objects={objects.data ?? []} onSaved={refresh} />}
       {canWrite && <MaterialLoad objects={objects.data ?? []} endpoint="/subcontractor/bulk" onDone={refresh} />}
+      {canWrite && <LoadList loads={loads} onChanged={refresh} />}
 
       <div className="card stack">
         <h2 style={{ margin: 0 }}>{t('sub_acts')}</h2>
@@ -268,5 +270,42 @@ function ActSheet({ id, onBack, onDeleted, canWrite }: { id: number; onBack: () 
         )}
       </Loaded>
     </>
+  );
+}
+
+
+type LoadRow = { id: number; object: string; subcontractor: string; date: string; lines: number; total: number; created_at: string; author: string | null };
+
+/** Excel loads of the subcontractor stock. A wrong load can be taken back as a whole. */
+function LoadList({ loads, onChanged }: { loads: ReturnType<typeof useLoad<LoadRow[]>>; onChanged: () => void }) {
+  const { t } = useApp();
+  const act = useAction();
+  const remove = (l: LoadRow) => {
+    if (!window.confirm(t('xl_undo_q'))) return;
+    act.run(() => api('DELETE', `/subcontractor/loads/${l.id}`)).then((ok) => { if (ok) onChanged(); });
+  };
+  return (
+    <div className="card stack">
+      <h2 style={{ margin: 0 }}>{t('xl_loads')}</h2>
+      <ErrorLine text={act.error} />
+      <Loaded q={loads}>
+        {(rows) =>
+          rows.length === 0 ? (
+            <p className="muted">{t('xl_none')}</p>
+          ) : (
+            rows.map((l) => (
+              <div className="row" key={l.id}>
+                <span className="muted">{fmtDate(l.date)}</span>
+                <strong>{l.subcontractor} · {l.object}</strong>
+                <span className="muted">{l.lines} {t('xl_rows')}</span>
+                <span className="num">{fmtMoney(l.total)}</span>
+                <span className="muted">{l.author ?? ''}</span>
+                <button className="btn ghost" disabled={act.busy} onClick={() => remove(l)}>{t('xl_undo')}</button>
+              </div>
+            ))
+          )
+        }
+      </Loaded>
+    </div>
   );
 }

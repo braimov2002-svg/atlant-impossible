@@ -21,6 +21,7 @@ export function MenuPage() {
     ...(user.role === 'admin' ? ([['/invoices', 'file', 'invoices'], ['/import', 'upload', 'import']] as [string, string, Key][]) : []),
     ...(can(user).contractor ? ([['/contractor', 'building', 'contractor_menu']] as [string, string, Key][]) : []),
     ...(can(user).subcontractor ? ([['/subcontractor', 'building', 'subcontractor_menu']] as [string, string, Key][]) : []),
+    ...(can(user).subcontractor || can(user).contractor ? ([['/reports', 'list', 'reports_menu']] as [string, string, Key][]) : []),
   ];
   const links = allLinks;
   const change = () =>

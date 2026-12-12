@@ -293,4 +293,30 @@ app.delete('/movements/:id', writers, async (c) => {
   return c.json({ ok: true });
 });
 
+// Takes back every Excel incoming line of one object, and its loads, in one go. Refused if the stock is already spent.
+app.delete('/excel', writers, async (c) => {
+  const objectId = num(c.req.query('object_id'), 'object', { min: 1 });
+  if (!(await first(c.env.DB, 'SELECT 1 FROM subcontractor_objects WHERE id = ?', objectId))) return bad('not_found', 404);
+  const lines = await all<{ name_lc: string; unit: string; qty: number }>(
+    c.env.DB,
+    `SELECT name_lc, unit, SUM(qty) AS qty FROM subcontractor_movements
+      WHERE object_id = ? AND kind = 'in' AND note = 'Excel' GROUP BY name_lc, unit`,
+    objectId,
+  );
+  for (const l of lines) {
+    const s = await first<{ qty: number }>(
+      c.env.DB,
+      `SELECT COALESCE(SUM(CASE WHEN kind = 'in' THEN qty ELSE -qty END), 0) AS qty
+         FROM subcontractor_movements WHERE object_id = ? AND name_lc = ? AND unit = ?`,
+      objectId, l.name_lc, l.unit,
+    );
+    if ((s?.qty ?? 0) - Number(l.qty) < -1e-9) return bad('not_enough', 409);
+  }
+  await batch(c.env.DB, [
+    c.env.DB.prepare("DELETE FROM subcontractor_movements WHERE object_id = ? AND kind = 'in' AND note = 'Excel'").bind(objectId),
+    c.env.DB.prepare('DELETE FROM subcontractor_loads WHERE object_id = ?').bind(objectId),
+  ]);
+  return c.json({ removed: lines.length });
+});
+
 export default app;

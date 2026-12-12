@@ -115,7 +115,7 @@ export function SubcontractorPage() {
 
       {canWrite && <ActForm objects={objects.data ?? []} onSaved={refresh} />}
       {canWrite && <MaterialLoad objects={objects.data ?? []} endpoint="/subcontractor/bulk" onDone={refresh} />}
-      {canWrite && <LoadList loads={loads} onChanged={refresh} />}
+      {canWrite && <LoadList loads={loads} objects={objects.data ?? []} onChanged={refresh} />}
 
       <div className="card stack">
         <h2 style={{ margin: 0 }}>{t('sub_acts')}</h2>
@@ -285,9 +285,14 @@ function ActSheet({ id, onBack, onDeleted, canWrite }: { id: number; onBack: () 
 type LoadRow = { id: number; object: string; subcontractor: string; date: string; lines: number; total: number; created_at: string; author: string | null };
 
 /** Excel loads of the subcontractor stock. A wrong load can be taken back as a whole. */
-function LoadList({ loads, onChanged }: { loads: ReturnType<typeof useLoad<LoadRow[]>>; onChanged: () => void }) {
+function LoadList({ loads, objects, onChanged }: { loads: ReturnType<typeof useLoad<LoadRow[]>>; objects: Obj[]; onChanged: () => void }) {
   const { t } = useApp();
   const act = useAction();
+  const [objectId, setObjectId] = useState('');
+  const removeAll = () => {
+    if (!window.confirm(t('xl_del_all_q'))) return;
+    act.run(() => api('DELETE', `/subcontractor/excel?object_id=${objectId}`)).then((ok) => { if (ok) onChanged(); });
+  };
   const remove = (l: LoadRow) => {
     if (!window.confirm(t('xl_undo_q'))) return;
     act.run(() => api('DELETE', `/subcontractor/loads/${l.id}`)).then((ok) => { if (ok) onChanged(); });
@@ -295,6 +300,13 @@ function LoadList({ loads, onChanged }: { loads: ReturnType<typeof useLoad<LoadR
   return (
     <div className="card stack">
       <h2 style={{ margin: 0 }}>{t('xl_loads')}</h2>
+      <div className="row">
+        <select value={objectId} onChange={(e) => setObjectId(e.target.value)}>
+          <option value="">{t('sub_pick')}</option>
+          {objects.map((o) => <option key={o.id} value={o.id}>{o.subcontractor} · {o.name}</option>)}
+        </select>
+        <button className="btn ghost" disabled={act.busy || !objectId} onClick={removeAll}>{t('xl_del_all')}</button>
+      </div>
       <ErrorLine text={act.error} />
       <Loaded q={loads}>
         {(rows) =>

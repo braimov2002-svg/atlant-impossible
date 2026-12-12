@@ -4,7 +4,7 @@ import { exportObjectReport, type ObjectReportRow } from '../excel';
 import { Empty, Field, fmtDate, fmtMoney, fmtQty, Loaded, PageHead, today, useApp, useLoad } from '../ui';
 
 type Obj = { id: number; name: string };
-type Report = { object: string; from: string; to: string; rows: ObjectReportRow[] };
+type Report = { object: string; from: string; to: string; head_warehouse: string; manager: string; rows: ObjectReportRow[] };
 
 /** Hisobot: incoming goods of one object for a period, with contract, supplier, buyer and the request behind each line. */
 export function ObjectReportPage() {
@@ -44,7 +44,7 @@ export function ObjectReportPage() {
             disabled={!report.data?.rows.length}
             onClick={() => {
               const r = report.data!;
-              void exportObjectReport(r.rows, t, r.object, r.from, r.to);
+              void exportObjectReport(r.rows, t, r.object, r.from, r.to, r.head_warehouse, r.manager);
             }}>
             {t('rep_excel')}
           </button>
@@ -58,12 +58,14 @@ export function ObjectReportPage() {
               !r || r.rows.length === 0 ? (
                 <Empty />
               ) : (
+                <>
+                <p><strong>{t('rep_head_warehouse')}:</strong> {r.head_warehouse} · <strong>{t('rep_manager')}:</strong> {r.manager}</p>
                 <table className="list">
                   <thead>
                     <tr>
                       <th>{t('date')}</th><th>{t('item_name')}</th><th>{t('unit')}</th><th>{t('qty')}</th><th>{t('price')}</th>
-                      <th>{t('sum')}</th><th>{t('contract_no')}</th><th>{t('supplier')}</th><th>{t('buyer')}</th>
-                      <th>{t('number')}</th><th>{t('rep_request_date')}</th><th>{t('rep_requested_by')}</th>
+                      <th>{t('sum')}</th><th>{t('contract_no')}</th><th>{t('supplier')}</th><th>{t('buyer')}</th><th>{t('rep_received_by')}</th>
+                      <th>{t('number')}</th><th>{t('rep_request_date')}</th><th>{t('rep_requested_by')}</th><th>{t('rep_foreman')}</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -72,8 +74,8 @@ export function ObjectReportPage() {
                         <td>{fmtDate(x.date)}</td><td>{x.name}</td><td>{x.unit}</td>
                         <td className="num">{fmtQty(x.qty)}</td><td className="num">{x.price === null ? '' : fmtMoney(x.price)}</td>
                         <td className="num">{fmtMoney(x.sum)}</td><td>{x.contract_no}</td><td>{x.supplier ?? ''}</td>
-                        <td>{x.buyer}</td><td>{x.request_number ?? ''}</td>
-                        <td>{x.request_date ? fmtDate(x.request_date) : ''}</td><td>{x.requested_by ?? ''}</td>
+                        <td>{x.buyer}</td><td>{x.received_by ?? ''}</td><td>{x.request_number ?? ''}</td>
+                        <td>{x.request_date ? fmtDate(x.request_date) : ''}</td><td>{x.requested_by ?? ''}</td><td>{x.ordered_by ?? ''}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -81,10 +83,11 @@ export function ObjectReportPage() {
                     <tr>
                       <th colSpan={5} style={{ textAlign: 'right' }}>{t('rep_total')}</th>
                       <th className="num">{fmtMoney(r.rows.reduce((s, x) => s + x.sum, 0))}</th>
-                      <th colSpan={6} />
+                      <th colSpan={8} />
                     </tr>
                   </tfoot>
                 </table>
+                </>
               )
             }
           </Loaded>

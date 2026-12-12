@@ -99,25 +99,26 @@ export async function exportStockReport(rows: StockReportRow[], t: Tr, firmLabel
 
 export type ObjectReportRow = {
   date: string; name: string; unit: string; qty: number; price: number | null; sum: number; contract_no: string;
-  supplier: string | null; buyer: string; request_number: string | null; request_date: string | null;
+  supplier: string | null; buyer: string; received_by: string | null; ordered_by: string | null; request_number: string | null; request_date: string | null;
   request_created_at: string | null; requested_by: string | null;
 };
 
 /** One object's incoming goods for a period: contract, supplier, buyer and who made the request, and when. */
-export async function exportObjectReport(rows: ObjectReportRow[], t: Tr, object: string, from: string, to: string) {
+export async function exportObjectReport(rows: ObjectReportRow[], t: Tr, object: string, from: string, to: string, headWarehouse: string, manager: string) {
   const out: Out[][] = [
     head([object, '', `${t('rep_period_title')}: ${from} — ${to}`]),
+    head([`${t('rep_head_warehouse')}: ${headWarehouse}`, '', `${t('rep_manager')}: ${manager}`]),
     [],
     head([t('date'), t('item_name'), t('unit'), t('qty'), t('price'), t('sum'), t('contract_no'), t('supplier'), t('buyer'),
-      t('number'), t('rep_request_date'), t('rep_requested_by')]),
+      t('rep_received_by'), t('number'), t('rep_request_date'), t('rep_requested_by'), t('rep_foreman')]),
     ...rows.map((r): Out[] => [
       day(r.date), { value: r.name }, { value: r.unit }, number(r.qty, '#,##0.###'), number(r.price), number(r.sum),
-      { value: r.contract_no }, { value: r.supplier ?? '' }, { value: r.buyer }, { value: r.request_number ?? '' },
-      day(r.request_date), { value: r.requested_by ?? '' },
+      { value: r.contract_no }, { value: r.supplier ?? '' }, { value: r.buyer }, { value: r.received_by ?? '' }, { value: r.request_number ?? '' },
+      day(r.request_date), { value: r.requested_by ?? '' }, { value: r.ordered_by ?? '' },
     ]),
     [],
     [null, null, null, null, { value: t('rep_total'), fontWeight: 'bold' },
       number(rows.reduce((a, r) => a + r.sum, 0))],
   ];
-  await save(out, [12, 44, 10, 10, 14, 16, 18, 30, 18, 14, 14, 22], latinName(`${object} ${from} ${to}`, 'xlsx'));
+  await save(out, [12, 44, 10, 10, 14, 16, 18, 30, 18, 18, 14, 14, 22, 22], latinName(`${object} ${from} ${to}`, 'xlsx'));
 }

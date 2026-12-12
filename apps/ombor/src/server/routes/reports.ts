@@ -29,9 +29,10 @@ app.get('/object', async (c) => {
   const rows = await all(
     c.env.DB,
     `SELECT x.date, x.name, x.unit, x.qty, x.price, x.qty * COALESCE(x.price, 0) AS sum,
-            x.contract_no, s.name AS supplier, x.buyer,
+            x.contract_no, s.name AS supplier, x.buyer, w.name AS received_by, i.ordered_by,
             r.number AS request_number, r.date AS request_date, r.created_at AS request_created_at, u.name AS requested_by
        FROM receipts x
+       LEFT JOIN users w ON w.id = x.created_by
        LEFT JOIN suppliers s ON s.id = x.supplier_id
        LEFT JOIN request_items i ON i.id = x.request_item_id
        LEFT JOIN requests r ON r.id = i.request_id
@@ -40,7 +41,12 @@ app.get('/object', async (c) => {
       ORDER BY x.date, x.id`,
     objectId, from, to,
   );
-  return c.json({ object: obj.name, from, to, rows });
+  const people = await first<{ warehouse: string | null; manager: string | null }>(
+    c.env.DB,
+    `SELECT (SELECT name FROM users WHERE role = 'admin' AND active = 1 ORDER BY id LIMIT 1) AS warehouse,
+            (SELECT name FROM users WHERE role = 'boss' AND active = 1 ORDER BY id LIMIT 1) AS manager`,
+  );
+  return c.json({ object: obj.name, from, to, head_warehouse: people?.warehouse ?? '', manager: people?.manager ?? '', rows });
 });
 
 app.get('/:section', async (c) => {

@@ -5,8 +5,8 @@ import { can, Empty, ErrorLine, Field, fmtDate, fmtMoney, fmtQty, Loaded, PageHe
 
 type Subcontractor = { id: number; name: string };
 type Obj = { id: number; name: string; subcontractor: string };
-type Stock = { object_id: number; name: string; unit: string; qty: number };
-type Move = { id: number; kind: 'in' | 'out'; date: string; object: string; name: string; unit: string; qty: number; price: number; note: string; author: string };
+type Stock = { object_id: number; name: string; unit: string; qty: number; sum_in: number };
+type Move = { id: number; kind: 'in' | 'out'; date: string; object: string; name: string; unit: string; qty: number; price: number; sum: number; note: string; author: string };
 
 /** Субподряд билан ишлаш: a separate stock for what the subcontractor brings or buys for himself. */
 export function SubcontractorPage() {
@@ -20,6 +20,10 @@ export function SubcontractorPage() {
   const moves = useLoad(() => api<Move[]>('GET', '/subcontractor/movements'), [tick]);
   const act = useAction();
   const refresh = () => setTick((x) => x + 1);
+  const removeMove = (m: Move) => {
+    if (!window.confirm(t('mv_delete_q'))) return;
+    act.run(() => api('DELETE', `/subcontractor/movements/${m.id}`)).then((ok) => { if (ok) refresh(); });
+  };
 
   const [newC, setNewC] = useState('');
   const [newO, setNewO] = useState({ subcontractor_id: '', name: '' });
@@ -45,6 +49,7 @@ export function SubcontractorPage() {
   return (
     <>
       <PageHead title={t('subcontractor_title')} sub={t('subcontractor_sub')} />
+      <div className="row no-print"><a className="btn ghost" href="#/reports?section=subcontractor">{t('reports_menu')}</a></div>
 
       {canWrite && (
         <div className="card stack">
@@ -144,6 +149,7 @@ export function SubcontractorPage() {
                   <span className="muted">{objName(r.object_id)}</span>
                   <strong>{r.name}</strong>
                   <span className="num">{fmtQty(r.qty)} {r.unit}</span>
+                  <span className="num">{fmtMoney(r.sum_in)}</span>
                 </div>
               ))
             )
@@ -164,7 +170,9 @@ export function SubcontractorPage() {
                   <span className="pill">{t(m.kind === 'in' ? 'sub_in' : 'sub_out')}</span>
                   <strong>{m.name}</strong>
                   <span className="num">{fmtQty(m.qty)} {m.unit}</span>
+                  <span className="num">{m.price ? `${fmtMoney(m.price)} × ` : ''}{fmtMoney(m.sum)}</span>
                   <span className="muted">{m.object}</span>
+                  {canWrite && m.kind === 'in' && <button className="btn ghost" disabled={act.busy} onClick={() => removeMove(m)}>{t('delete')}</button>}
                 </div>
               ))
             )

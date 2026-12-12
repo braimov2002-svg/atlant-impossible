@@ -61,7 +61,8 @@ app.get('/stock', async (c) =>
   c.json(
     await all(
       c.env.DB,
-      `SELECT object_id, name, unit, SUM(CASE WHEN kind = 'in' THEN qty ELSE -qty END) AS qty
+      `SELECT object_id, name, unit, SUM(CASE WHEN kind = 'in' THEN qty ELSE -qty END) AS qty,
+              SUM(CASE WHEN kind = 'in' THEN qty * price ELSE 0 END) AS sum_in
          FROM subcontractor_movements GROUP BY object_id, name_lc, unit
         HAVING qty != 0 ORDER BY object_id, name`,
     ),
@@ -72,7 +73,7 @@ app.get('/movements', async (c) => {
   const objectId = Number(c.req.query('object_id') ?? 0) || 0;
   const rows = await all(
     c.env.DB,
-    `SELECT m.id, m.kind, m.date, m.object_id, o.name AS object, m.name, m.unit, m.qty, m.price, m.note, u.name AS author
+    `SELECT m.id, m.kind, m.date, m.object_id, o.name AS object, m.name, m.unit, m.qty, m.price, m.qty * m.price AS sum, m.note, u.name AS author
        FROM subcontractor_movements m
        JOIN subcontractor_objects o ON o.id = m.object_id
        JOIN users u ON u.id = m.user_id
@@ -270,6 +271,25 @@ app.delete('/loads/:id', writers, async (c) => {
     c.env.DB.prepare('DELETE FROM subcontractor_movements WHERE load_id = ?').bind(id),
     c.env.DB.prepare('DELETE FROM subcontractor_loads WHERE id = ?').bind(id),
   ]);
+  return c.json({ ok: true });
+});
+
+// Takes one incoming line back (e.g. an old Excel line made before loads were recorded). Refused if the stock is already spent.
+app.delete('/movements/:id', writers, async (c) => {
+  const id = Number(c.req.param('id'));
+  const row = await first<{ object_id: number; name_lc: string; unit: string; qty: number; kind: string }>(
+    c.env.DB, 'SELECT object_id, name_lc, unit, qty, kind FROM subcontractor_movements WHERE id = ?', id,
+  );
+  if (!row) return bad('not_found', 404);
+  if (row.kind !== 'in') return bad('invalid:kind');
+  const s = await first<{ qty: number }>(
+    c.env.DB,
+    `SELECT COALESCE(SUM(CASE WHEN kind = 'in' THEN qty ELSE -qty END), 0) AS qty
+       FROM subcontractor_movements WHERE object_id = ? AND name_lc = ? AND unit = ?`,
+    row.object_id, row.name_lc, row.unit,
+  );
+  if ((s?.qty ?? 0) - Number(row.qty) < -1e-9) return bad('not_enough', 409);
+  await run(c.env.DB, 'DELETE FROM subcontractor_movements WHERE id = ?', id);
   return c.json({ ok: true });
 });
 

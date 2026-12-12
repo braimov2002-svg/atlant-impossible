@@ -11,7 +11,13 @@ export function ReportsPage() {
   const { t, user } = useApp();
   const rights = can(user);
   const first = `${today().slice(0, 8)}01`;
-  const [section, setSection] = useState<Section>(rights.subcontractor ? 'subcontractor' : 'contractor');
+  // The link from a section page opens the report with that section already chosen (#/reports?section=contractor).
+  const wanted = /section=(subcontractor|contractor)/.exec(window.location.hash)?.[1] as Section | undefined;
+  const [section, setSection] = useState<Section>(
+    wanted && (wanted === 'subcontractor' ? rights.subcontractor : rights.contractor)
+      ? wanted
+      : rights.subcontractor ? 'subcontractor' : 'contractor',
+  );
   const [from, setFrom] = useState(first);
   const [to, setTo] = useState(today());
   const [objectId, setObjectId] = useState('');

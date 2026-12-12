@@ -40,6 +40,7 @@ export function ContractorPage() {
   return (
     <>
       <PageHead title={t('contractor_title')} sub={t('contractor_sub')} />
+      <div className="row no-print"><a className="btn ghost" href="#/reports?section=contractor">{t('reports_menu')}</a></div>
 
       {canWrite && (
       <div className="card stack">

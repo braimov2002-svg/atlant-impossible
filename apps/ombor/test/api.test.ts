@@ -48,7 +48,7 @@ beforeAll(async () => {
   });
   env = proxy.env;
   stop = proxy.dispose;
-  const sql = ['0001_init.sql', '0002_corrections.sql', '0003_files.sql', '0004_settings.sql', '0005_light.sql', '0006_contracts.sql', '0007_contract_log.sql', '0008_expenses.sql', '0009_expense_foreman.sql', '0010_write_off.sql', '0011_hold.sql', '0012_request_price.sql', '0013_invoices.sql', '0014_invoice_photos.sql', '0015_director.sql', '0017_contractor.sql', '0018_object_foremen.sql', '0019_theme.sql', '0020_invoice_objects.sql', '0021_subcontractor.sql', '0022_subcontractor_acts.sql', '0023_subcontractor_loads.sql']
+  const sql = ['0001_init.sql', '0002_corrections.sql', '0003_files.sql', '0004_settings.sql', '0005_light.sql', '0006_contracts.sql', '0007_contract_log.sql', '0008_expenses.sql', '0009_expense_foreman.sql', '0010_write_off.sql', '0011_hold.sql', '0012_request_price.sql', '0013_invoices.sql', '0014_invoice_photos.sql', '0015_director.sql', '0017_contractor.sql', '0018_object_foremen.sql', '0019_theme.sql', '0020_invoice_objects.sql', '0021_subcontractor.sql', '0022_subcontractor_acts.sql', '0023_subcontractor_loads.sql', '0024_contractor_acts_loads.sql']
     .map((f) => readFileSync(`${root}migrations/${f}`, 'utf8').replace(/--.*$/gm, ''))
     .join('\n');
   // Statements end at a line end; a trigger keeps its inner ';' on one line.

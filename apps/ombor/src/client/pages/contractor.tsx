@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { api } from '../api';
+import { MaterialLoad } from './material-load';
 import { can, Empty, ErrorLine, Field, fmtDate, fmtQty, Loaded, PageHead, today, useAction, useApp, useLoad } from '../ui';
 
 type Contractor = { id: number; name: string };
@@ -41,7 +42,7 @@ export function ContractorPage() {
       <PageHead title={t('contractor_title')} sub={t('contractor_sub')} />
 
       {canWrite && (
-        <div className="card stack">
+      <div className="card stack">
           <Field label={t('ctr_new')}>
             <div className="row">
               <input value={newC} onChange={(e) => setNewC(e.target.value)} placeholder={t('ctr_name')} />
@@ -101,6 +102,8 @@ export function ContractorPage() {
           <ErrorLine text={act.error} />
         </form>
       )}
+
+      {canWrite && <MaterialLoad objects={objects.data ?? []} endpoint="/contractor/bulk" onDone={refresh} />}
 
       <div className="card stack">
         <h2 style={{ margin: 0 }}>{t('ctr_stock')}</h2>

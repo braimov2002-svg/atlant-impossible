@@ -1,6 +1,6 @@
 import { Hono, type MiddlewareHandler } from 'hono';
 import type { User } from '../../shared/types';
-import { all, bad, date, first, lc, need, num, run, text, type Env } from '../db';
+import { all, batch, bad, date, first, lc, need, num, run, text, type Env } from '../db';
 
 // Гемподрят: алоҳида склад. Фақат гемподрят ва суб-подрят ҳисобидан олинган материаллар.
 const app = new Hono<Env>();
@@ -113,6 +113,29 @@ app.post('/movements', writers, async (c) => {
     objectId, kind, day, name, lc(name), unit, qty, price, note, c.get('user').id,
   );
   return c.json({ id: res.meta.last_row_id });
+});
+
+// Excel loading: many incoming lines of one object at once.
+app.post('/bulk', writers, async (c) => {
+  const b = await c.req.json();
+  const objectId = num(b.object_id, 'object', { min: 1 });
+  const day = date(b.date, 'date');
+  const items = Array.isArray(b.items) ? b.items : [];
+  if (items.length === 0 || items.length > 2000) bad('invalid:items');
+  if (!(await first(c.env.DB, 'SELECT 1 FROM contractor_objects WHERE id = ?', objectId))) bad('not_found', 404);
+  const userId = c.get('user').id;
+  const stmts = items.map((raw: Record<string, unknown>) => {
+    const name = need(raw.name, 'name', 200);
+    const unit = text(raw.unit, 20) || '-';
+    const qty = num(raw.qty, 'qty', { min: 0 }) ?? 0;
+    if (qty <= 0) bad('invalid:qty');
+    const price = num(raw.price, 'price', { min: 0, optional: true }) ?? 0;
+    return c.env.DB.prepare(
+      "INSERT INTO contractor_movements (object_id, kind, date, name, name_lc, unit, qty, price, note, user_id) VALUES (?, 'in', ?, ?, ?, ?, ?, ?, 'Excel', ?)",
+    ).bind(objectId, day, name, lc(name), unit, qty, price, userId);
+  });
+  await batch(c.env.DB, stmts);
+  return c.json({ count: stmts.length });
 });
 
 export default app;

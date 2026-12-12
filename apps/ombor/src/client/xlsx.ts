@@ -81,3 +81,13 @@ export function excelDate(v: Cell): string | null {
   if (typeof v !== 'number' || v < 36526 || v > 73050) return null; // years 2000..2100
   return new Date(Date.UTC(1899, 11, 30) + Math.floor(v) * 86400000).toISOString().slice(0, 10);
 }
+
+/** Rows of the workbook's first sheet, whatever it is called. */
+export function readFirstSheet(file: Uint8Array, maxCols = 16): SheetRow[] {
+  const book = unzipSync(file, { filter: (f) => f.name === 'xl/workbook.xml' });
+  const workbook = strFromU8(book['xl/workbook.xml'] ?? new Uint8Array());
+  const first = /<sheet\b[^>]*\bname="([^"]*)"/.exec(workbook)?.[1];
+  if (!first) return [];
+  const name = first.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').trim();
+  return readSheets(file, [name], maxCols)[name] ?? [];
+}

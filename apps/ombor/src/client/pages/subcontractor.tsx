@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { api } from '../api';
+import { MaterialLoad } from './material-load';
 import { can, Empty, ErrorLine, Field, fmtDate, fmtQty, Loaded, PageHead, today, useAction, useApp, useLoad } from '../ui';
 
 type Subcontractor = { id: number; name: string };
@@ -107,6 +108,7 @@ export function SubcontractorPage() {
       )}
 
       {canWrite && <ActForm objects={objects.data ?? []} onSaved={refresh} />}
+      {canWrite && <MaterialLoad objects={objects.data ?? []} endpoint="/subcontractor/bulk" onDone={refresh} />}
 
       <div className="card stack">
         <h2 style={{ margin: 0 }}>{t('sub_acts')}</h2>

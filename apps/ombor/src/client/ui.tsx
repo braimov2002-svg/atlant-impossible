@@ -43,6 +43,8 @@ export const can = (u: User) => ({
   /** Гемподрат билан ишлаш: seen by the head of warehouse, warehouse, foreman, site chief, supply and the director. */
   contractor: ['admin', 'warehouse', 'foreman', 'master', 'supply'].includes(u.role) || (u.role === 'boss' && !!u.director),
   contractorWrite: u.role === 'admin' || u.role === 'warehouse' || (u.role === 'boss' && !!u.director),
+  subcontractor: ['admin', 'warehouse', 'foreman', 'master', 'supply'].includes(u.role) || (u.role === 'boss' && !!u.director),
+  subcontractorWrite: u.role === 'admin' || u.role === 'warehouse' || (u.role === 'boss' && !!u.director),
 });
 
 // --- navigation: the page lives in the URL hash --------------------------

@@ -20,6 +20,7 @@ export function MenuPage() {
     ['/contracts', 'file', 'contracts'], ['/expenses', 'box', 'expenses'], ['/written-off', 'box', 'written_off_list'], ['/corrections', 'edit', 'corrections'], ['/supply', 'hand', 'supply'], ['/boss', 'bank', 'boss'], ['/theme', 'palette', 'theme_menu'],
     ...(user.role === 'admin' ? ([['/invoices', 'file', 'invoices'], ['/import', 'upload', 'import']] as [string, string, Key][]) : []),
     ...(can(user).contractor ? ([['/contractor', 'building', 'contractor_menu']] as [string, string, Key][]) : []),
+    ...(can(user).subcontractor ? ([['/subcontractor', 'building', 'subcontractor_menu']] as [string, string, Key][]) : []),
   ];
   const links = allLinks;
   const change = () =>

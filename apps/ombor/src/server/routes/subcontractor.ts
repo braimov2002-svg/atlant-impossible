@@ -1,6 +1,6 @@
 import { Hono, type MiddlewareHandler } from 'hono';
 import type { User } from '../../shared/types';
-import { all, bad, date, first, lc, need, num, run, text, type Env } from '../db';
+import { all, bad, batch, date, first, lc, need, num, run, text, type Env } from '../db';
 
 // Субподряд: алоҳида склад. Фақат субподряд ҳисобидан олинган материаллар.
 const app = new Hono<Env>();
@@ -113,6 +113,91 @@ app.post('/movements', writers, async (c) => {
     objectId, kind, day, name, lc(name), unit, qty, price, note, c.get('user').id,
   );
   return c.json({ id: res.meta.last_row_id });
+});
+
+// Акт приёма-передачи: list, one act with its lines, and create/delete.
+app.get('/acts', async (c) =>
+  c.json(
+    await all(
+      c.env.DB,
+      `SELECT a.id, a.number, a.date, a.object_id, o.name AS object, k.name AS subcontractor,
+              (SELECT COUNT(*) FROM subcontractor_movements m WHERE m.act_id = a.id) AS lines
+         FROM subcontractor_acts a
+         JOIN subcontractor_objects o ON o.id = a.object_id
+         JOIN subcontractors k ON k.id = o.subcontractor_id
+        ORDER BY a.id DESC LIMIT 200`,
+    ),
+  ),
+);
+
+app.get('/acts/:id', async (c) => {
+  const id = Number(c.req.param('id'));
+  const head = await first<{ id: number; number: number; date: string; object: string; subcontractor: string; note: string }>(
+    c.env.DB,
+    `SELECT a.id, a.number, a.date, o.name AS object, k.name AS subcontractor, a.note
+       FROM subcontractor_acts a
+       JOIN subcontractor_objects o ON o.id = a.object_id
+       JOIN subcontractors k ON k.id = o.subcontractor_id
+      WHERE a.id = ?`,
+    id,
+  );
+  if (!head) bad('not_found', 404);
+  const lines = await all(
+    c.env.DB,
+    `SELECT name, unit, qty, price FROM subcontractor_movements WHERE act_id = ? ORDER BY id`,
+    id,
+  );
+  return c.json({ ...head, lines });
+});
+
+app.post('/acts', writers, async (c) => {
+  const b = await c.req.json();
+  const objectId = num(b.object_id, 'object', { min: 1 });
+  const day = date(b.date, 'date')!;
+  const items = Array.isArray(b.items) ? b.items : [];
+  if (items.length === 0) bad('no_items');
+  const obj = await first(c.env.DB, 'SELECT 1 FROM subcontractor_objects WHERE id = ?', objectId);
+  if (!obj) bad('not_found', 404);
+  const clean = items.map((it: Record<string, unknown>) => ({
+    name: need(it.name, 'name', 300),
+    unit: need(it.unit, 'unit', 30),
+    qty: num(it.qty, 'qty', { min: 0.000001 })!,
+    price: num(it.price, 'price', { min: 0, optional: true }) ?? 0,
+  }));
+  const next = await first<{ n: number }>(c.env.DB, 'SELECT COALESCE(MAX(number), 0) + 1 AS n FROM subcontractor_acts');
+  const number = Number(next?.n ?? 1);
+  const note = text(b.note, 300);
+  const userId = c.get('user').id;
+  // The act and its lines are written together, so a half-written act never stays.
+  const actId = Number(
+    (
+      await run(
+        c.env.DB,
+        'INSERT INTO subcontractor_acts (number, date, object_id, note, user_id) VALUES (?, ?, ?, ?, ?)',
+        number, day, objectId, note, userId,
+      )
+    ).meta.last_row_id,
+  );
+  await batch(
+    c.env.DB,
+    clean.map((it: { name: string; unit: string; qty: number; price: number }) =>
+      c.env.DB.prepare(
+        `INSERT INTO subcontractor_movements (object_id, kind, date, name, name_lc, unit, qty, price, note, user_id, act_id)
+         VALUES (?, 'in', ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      ).bind(objectId, day, it.name, lc(it.name), it.unit, it.qty, it.price, `Акт №${number}`, userId, actId),
+    ),
+  );
+  return c.json({ id: actId, number });
+});
+
+app.delete('/acts/:id', writers, async (c) => {
+  const id = Number(c.req.param('id'));
+  if (!(await first(c.env.DB, 'SELECT 1 FROM subcontractor_acts WHERE id = ?', id))) bad('not_found', 404);
+  await batch(c.env.DB, [
+    c.env.DB.prepare('DELETE FROM subcontractor_movements WHERE act_id = ?').bind(id),
+    c.env.DB.prepare('DELETE FROM subcontractor_acts WHERE id = ?').bind(id),
+  ]);
+  return c.json({ ok: true });
 });
 
 export default app;

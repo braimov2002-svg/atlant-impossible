@@ -30,6 +30,7 @@ describe('parseInvoice', () => {
       number: 'AB-123',
       date: '2026-12-04',
       supplier: 'ASIYA PLAST',
+      object: '',
       contract_no: '119',
       amount: 3920272,
       amount_no_vat: null,

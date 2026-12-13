@@ -122,3 +122,24 @@ export async function exportObjectReport(rows: ObjectReportRow[], t: Tr, object:
   ];
   await save(out, [12, 44, 10, 10, 14, 16, 18, 30, 18, 18, 14, 14, 22, 22], latinName(`${object} ${from} ${to}`, 'xlsx'));
 }
+
+export type ConcreteRow = { date: string; grade: string; qty: number; supplier: string | null; object: string | null; invoice_number: string | null };
+
+/** The concrete journal for a period: each delivery in m³, then the total per grade. */
+export async function exportConcrete(rows: ConcreteRow[], byGrade: { grade: string; qty: number }[], t: Tr, from: string, to: string) {
+  const out: Out[][] = [
+    head(['АС бетон', '', `${t('rep_period_title')}: ${from} — ${to}`]),
+    [],
+    head([t('date'), t('concrete_grade'), t('concrete_m3'), t('supplier'), t('object'), t('concrete_source')]),
+    ...rows.map((r): Out[] => [
+      day(r.date), { value: r.grade }, number(r.qty, '#,##0.###'), { value: r.supplier ?? '' }, { value: r.object ?? '' },
+      { value: r.invoice_number ? `${t('concrete_invoice')} ${r.invoice_number}` : t('concrete_manual') },
+    ]),
+    [],
+    head([t('concrete_by_grade')]),
+    ...byGrade.map((g): Out[] => [null, { value: g.grade }, number(g.qty, '#,##0.###')]),
+    [],
+    [null, { value: t('total'), fontWeight: 'bold' }, number(rows.reduce((a, r) => a + r.qty, 0), '#,##0.###')],
+  ];
+  await save(out, [12, 34, 14, 30, 24, 30], latinName(`АС бетон ${from} ${to}`, 'xlsx'));
+}

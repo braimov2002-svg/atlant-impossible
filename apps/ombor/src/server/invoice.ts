@@ -3,11 +3,12 @@ export { PHOTO_MODEL as INVOICE_MODEL } from './photo';
 
 export const INVOICE_PROMPT =
   'This photo shows an invoice (счёт-фактура / хисобварақ-фактура). Return ONLY one JSON object, no other text: ' +
-  '{"number": string, "date": "YYYY-MM-DD" or null, "supplier": string, "contract_no": string or "", ' +
+  '{"number": string, "date": "YYYY-MM-DD" or null, "supplier": string, "object": string or "", "contract_no": string or "", ' +
   '"amount": number or null, "amount_no_vat": number or null, ' +
   '"items": [{"name": string, "qty": number, "price": number or null}]}. ' +
   'amount is the FINAL payable total, WITH VAT: the line "Жами тўлов учун" / "Итого к оплате" / "Всего с НДС" (e.g. 10 260 000). ' +
   'amount_no_vat is the subtotal WITHOUT VAT: the line "Жами" / "Итого" before the VAT (НДС / ҚҚС) line (e.g. 9 160 714.28). Never put the no-VAT number into amount. ' +
+  'object is the construction object the goods are delivered to (Объект / Объект номи / Обьект, e.g. "Floortech"), not the supplier. ' +
   'number is the invoice number from the title (e.g. "26/10" in "...-сонли ... 26/10"), not the contract number. ' +
   'contract_no is the number of the contract (шартнома / договор) named in the header, e.g. "19" in "13.11.2026 дағи 19-сонли шартнома". ' +
   'Do not invent values; use null or "" when unclear.';
@@ -16,6 +17,7 @@ export interface ParsedInvoice {
   number: string;
   date: string | null;
   supplier: string;
+  object: string;
   contract_no: string;
   amount: number | null;
   amount_no_vat: number | null;
@@ -48,5 +50,5 @@ export function parseInvoice(answer: string): ParsedInvoice | null {
     const price = Number.isFinite(num(i?.price)) && num(i?.price) > 0 ? num(i.price) : null;
     return [{ name, qty, price }];
   });
-  return { number, date, supplier: txt(raw.supplier, 200), contract_no: txt(raw.contract_no, 60), amount, amount_no_vat: noVat, items };
+  return { number, date, supplier: txt(raw.supplier, 200), object: txt(raw.object, 200), contract_no: txt(raw.contract_no, 60), amount, amount_no_vat: noVat, items };
 }

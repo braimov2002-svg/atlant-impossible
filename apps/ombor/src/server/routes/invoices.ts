@@ -1,7 +1,8 @@
 import { Hono } from 'hono';
 import { only } from '../auth';
 import { notify, objectName } from '../telegram';
-import { all, bad, date, first, lc, need, num, run, text, type Env } from '../db';
+import { all, bad, date, first, lc, need, num, refId, run, text, type Env } from '../db';
+import { concreteLines, saveGrade } from './concrete';
 
 // The photo is stored in the row: keep it well under D1's row size limit.
 const MAX_PHOTO = 1_900_000;
@@ -51,7 +52,17 @@ app.post('/parse', admins, async (c) => {
   if (!parsed) return c.json({ invoice: null, match: null });
   const exists = await first<{ id: number }>(c.env.DB, 'SELECT id FROM invoices WHERE number_lc = ?', lc(parsed.number));
   const match = await matchReceipts(c.env.DB, parsed.number);
-  return c.json({ invoice: parsed, match: { ...match, rows: undefined }, already_saved: exists?.id ?? null });
+  // The object named on the photo, when it is one of ours (by name, any letter case).
+  const objs = await all<{ id: number; name: string }>(c.env.DB, 'SELECT id, name FROM objects WHERE active = 1');
+  const want = lc(parsed.object || '');
+  const named = want ? objs.find((o) => lc(o.name) === want || lc(o.name).includes(want) || want.includes(lc(o.name))) : undefined;
+  return c.json({
+    invoice: parsed,
+    match: { ...match, rows: undefined },
+    already_saved: exists?.id ?? null,
+    object_named: named ? { id: named.id, name: named.name } : null,
+    concrete: concreteLines(parsed.items),
+  });
 });
 
 app.get('/', admins, async (c) => {
@@ -117,6 +128,16 @@ app.post('/', admins, async (c) => {
   if (m && b.photo.length <= MAX_PHOTO) {
     const bin = Uint8Array.from(atob(m[1]), (ch) => ch.charCodeAt(0));
     await c.env.DB.prepare('INSERT INTO invoice_photos (invoice_id, mime, data) VALUES (?, ?, ?)').bind(id, 'image/jpeg', bin).run();
+  }
+  // Concrete lines of the invoice go into the concrete journal, on the invoice date.
+  const supplierId = b.supplier ? await refId(c.env.DB, 'suppliers', b.supplier) : null;
+  for (const line of concreteLines(b.items)) {
+    const gradeId = await saveGrade(c.env.DB, line.grade);
+    await run(
+      c.env.DB,
+      'INSERT INTO concrete_deliveries (date, grade_id, qty, supplier_id, object_id, invoice_id, created_by) VALUES (?, ?, ?, ?, ?, ?, ?)',
+      day ?? new Date().toISOString().slice(0, 10), gradeId, line.qty, supplierId, objectId, id, c.get('user').id,
+    );
   }
   const obj = objectIds.length ? (await Promise.all(objectIds.map((oid) => objectName(c.env.DB, oid)))).join(', ') : '—';
   notify(c, `Янги счёт-фактура ${b.number}\nОбъект: ${obj}\nКим: ${c.get('user').name}`);

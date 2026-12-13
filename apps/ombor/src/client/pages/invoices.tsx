@@ -3,12 +3,13 @@ import type { ObjectFolder } from '../../shared/types';
 import { api } from '../api';
 import { imageDataUrl } from '../image';
 import { objectColor } from '../objcolor';
-import { Empty, ErrorLine, Field, fmtDate, fmtMoney, Icon, Loaded, PageHead, useAction, useApp, useLoad } from '../ui';
+import { Empty, ErrorLine, Field, fmtDate, fmtMoney, Icon, Loaded, PageHead, useAction, useApp, useLoad, fmtQty } from '../ui';
 
 interface Parsed {
   number: string;
   date: string | null;
   supplier: string;
+  object?: string;
   contract_no: string;
   amount: number | null;
   amount_no_vat: number | null;
@@ -50,6 +51,9 @@ export function InvoicesPage() {
   // The photo that was read, shown beside the fields.
   const [preview, setPreview] = useState('');
   const [match, setMatch] = useState<Match | null>(null);
+  // The concrete lines of the photo (АС бетон) and the object named on it.
+  const [concrete, setConcrete] = useState<{ grade: string; qty: number }[]>([]);
+  const [objectNamed, setObjectNamed] = useState<{ id: number; name: string } | null>(null);
   const [f, setF] = useState({ object_ids: [] as number[], note: '' });
   const [q, setQ] = useState('');
 
@@ -61,12 +65,20 @@ export function InvoicesPage() {
     try {
       const image = await imageDataUrl(file);
       setPreview(image);
-      const r = await api<{ invoice: Parsed | null; match: Match | null; already_saved: number | null }>('POST', '/invoices/parse', { image });
+      const r = await api<{
+        invoice: Parsed | null; match: Match | null; already_saved: number | null;
+        object_named: { id: number; name: string } | null; concrete: { grade: string; qty: number }[];
+      }>('POST', '/invoices/parse', { image });
+      setConcrete(r.concrete ?? []);
+      setObjectNamed(r.object_named);
       if (!r.invoice) { setErr(t('invoice_unreadable')); setParsed(null); return; }
       if (r.already_saved) { setErr(t('invoice_already')); }
       setParsed(r.invoice);
       setMatch(r.match);
-      setF({ object_ids: r.match ? r.match.objectIds : [], note: '' });
+      setF({
+        object_ids: r.match && r.match.objectIds.length ? r.match.objectIds : r.object_named ? [r.object_named.id] : [],
+        note: '',
+      });
     } catch (e) {
       // The server's reason (e.g. invalid:image, too_large:image, network) is shown next to the message.
       const code = e instanceof Error ? e.message : '';
@@ -109,6 +121,16 @@ export function InvoicesPage() {
               <div className="row"><span className="muted">{t('date')}</span><span>{parsed.date ? fmtDate(parsed.date) : '—'}</span></div>
               <div className="row"><span className="muted">{t('supplier')}</span><span>{parsed.supplier || '—'}</span></div>
               <div className="row"><span className="muted">{t('contract_no')}</span><span>{parsed.contract_no || '—'}</span></div>
+              <div className="row"><span className="muted">{t('invoice_object_photo')}</span><span>{objectNamed ? objectNamed.name : (parsed.object || '—')}</span></div>
+              {concrete.length > 0 && (
+                <div className="stack">
+                  <strong>{t('concrete_lines')}</strong>
+                  {concrete.map((c, i) => (
+                    <div key={i} className="row"><span>{c.grade}</span><span className="num">{fmtQty(c.qty)} м³</span></div>
+                  ))}
+                  <div className="row"><span className="muted">{t('total')}</span><span className="num">{fmtQty(concrete.reduce((a, c) => a + c.qty, 0))} м³</span></div>
+                </div>
+              )}
               <div className="row"><span className="muted">{t('amount')} (ҚҚС билан)</span><span className="num">{parsed.amount ? fmtMoney(parsed.amount) : '—'}</span></div>
               <div className="row"><span className="muted">{t('amount')} (ҚҚСсиз)</span><span className="num">{parsed.amount_no_vat ? fmtMoney(parsed.amount_no_vat) : '—'}</span></div>
               {match && match.count > 0 ? (

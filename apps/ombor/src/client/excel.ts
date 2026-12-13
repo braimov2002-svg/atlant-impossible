@@ -126,58 +126,66 @@ export async function exportObjectReport(rows: ObjectReportRow[], t: Tr, object:
 export type ConcreteRow = { date: string; grade: string; qty: number; supplier: string | null; firm: string | null; object: string | null; invoice_number: string | null };
 
 /** The concrete journal for a period: each delivery in m³, then the total per grade. */
-/** Sum m³ into a two-level map: outer key (day or month), inner key (grade). */
-const addTo = (map: Map<string, Map<string, number>>, outer: string, grade: string, qty: number) => {
-  const inner = map.get(outer) ?? new Map<string, number>();
-  inner.set(grade, (inner.get(grade) ?? 0) + qty);
+/** Sum m³ into a two-level map: outer key (day or month), inner key (the row's detail columns). */
+const addTo = (map: Map<string, Map<string, { grade: string; object: string; supplier: string; firm: string; qty: number }>>, outer: string, r: ConcreteRow) => {
+  const inner = map.get(outer) ?? new Map();
+  const key = [r.grade, r.object ?? '', r.supplier ?? '', r.firm ?? ''].join('\u0001');
+  const cur = inner.get(key) ?? { grade: r.grade, object: r.object ?? '', supplier: r.supplier ?? '', firm: r.firm ?? '', qty: 0 };
+  cur.qty += r.qty;
+  inner.set(key, cur);
   map.set(outer, inner);
 };
 
-/** Two sheets in one file: daily (date × grade) and monthly (month × grade, with a monthly total). */
+/** Two sheets in one file: daily (date, grade, object, supplier, firm) and monthly (same columns by month, with monthly totals). */
 export async function exportConcrete(rows: ConcreteRow[], t: Tr, from: string, to: string) {
-  const daily = new Map<string, Map<string, number>>();
-  const monthly = new Map<string, Map<string, number>>();
+  const daily = new Map<string, Map<string, { grade: string; object: string; supplier: string; firm: string; qty: number }>>();
+  const monthly = new Map<string, Map<string, { grade: string; object: string; supplier: string; firm: string; qty: number }>>();
   for (const r of rows) {
     const d = r.date.slice(0, 10);
-    addTo(daily, d, r.grade, r.qty);
-    addTo(monthly, d.slice(0, 7), r.grade, r.qty);
+    addTo(daily, d, r);
+    addTo(monthly, d.slice(0, 7), r);
   }
+  const sortDetail = (m: Map<string, { grade: string; object: string; supplier: string; firm: string; qty: number }>) =>
+    [...m.values()].sort((a, b) =>
+      a.grade.localeCompare(b.grade) || a.object.localeCompare(b.object) || a.supplier.localeCompare(b.supplier) || a.firm.localeCompare(b.firm));
   const total = rows.reduce((a, r) => a + r.qty, 0);
   const title: Out[] = [{ value: `${t('concrete_title')}: ${from} — ${to}`, fontWeight: 'bold' as const }];
+  const cols = [t('concrete_grade'), t('object'), t('supplier'), t('concrete_firm'), t('concrete_m3')];
 
   const dailyRows: Out[][] = [
     title,
     [],
-    head([t('date'), t('concrete_grade'), t('concrete_m3')]),
+    head([t('date'), ...cols]),
     ...[...daily.keys()].sort().flatMap((d) =>
-      [...daily.get(d)!.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([g, q]): Out[] =>
-        [day(d), { value: g }, number(q, '#,##0.###')])),
+      sortDetail(daily.get(d)!).map((x): Out[] => [
+        day(d), { value: x.grade }, { value: x.object }, { value: x.supplier }, { value: x.firm }, number(x.qty, '#,##0.###'),
+      ])),
     [],
-    [null, { value: t('total'), fontWeight: 'bold' as const }, number(total, '#,##0.###')],
+    [null, null, null, null, { value: t('total'), fontWeight: 'bold' as const }, number(total, '#,##0.###')],
   ];
 
   const monthlyRows: Out[][] = [
     title,
     [],
-    head([t('concrete_month'), t('concrete_grade'), t('concrete_m3')]),
-    ...[...monthly.keys()].sort().flatMap((m) => {
-      const grades = [...monthly.get(m)!.entries()].sort(([a], [b]) => a.localeCompare(b));
-      const sum = grades.reduce((a, [, q]) => a + q, 0);
+    head([t('concrete_month'), ...cols]),
+    ...[...monthly.keys()].sort().flatMap((m): Out[][] => {
+      const items = sortDetail(monthly.get(m)!);
+      const sum = items.reduce((a, x) => a + x.qty, 0);
       return [
-        ...grades.map(([g, q]): Out[] => [{ value: m }, { value: g }, number(q, '#,##0.###')]),
-        [{ value: `${m} ${t('total')}`, fontWeight: 'bold' as const }, null, number(sum, '#,##0.###')],
+        ...items.map((x): Out[] => [
+          { value: m }, { value: x.grade }, { value: x.object }, { value: x.supplier }, { value: x.firm }, number(x.qty, '#,##0.###'),
+        ]),
+        [{ value: `${m} ${t('total')}`, fontWeight: 'bold' as const }, null, null, null, null, number(sum, '#,##0.###')],
       ];
     }),
     [],
-    [null, { value: t('total'), fontWeight: 'bold' as const }, number(total, '#,##0.###')],
+    [null, null, null, null, { value: t('total'), fontWeight: 'bold' as const }, number(total, '#,##0.###')],
   ];
 
+  const widths = [14, 34, 24, 30, 30, 14];
   await writeXlsxFile([dailyRows, monthlyRows] as never, {
     sheets: [t('concrete_daily'), t('concrete_monthly')],
-    columns: [
-      [{ width: 12 }, { width: 34 }, { width: 14 }],
-      [{ width: 14 }, { width: 34 }, { width: 14 }],
-    ],
+    columns: [widths.map((width) => ({ width })), widths.map((width) => ({ width }))],
     fileName: latinName(`АС бетон ${from} ${to}`, 'xlsx'),
   } as never);
 }

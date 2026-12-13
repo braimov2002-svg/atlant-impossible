@@ -149,7 +149,13 @@ app.post('/bulk', writers, async (c) => {
   };
   const keyOf = (date: string, grade: string, qty: number, objectId: number | null, kind: string | null, firmId: number | null) =>
     [date, lc(grade), qty, objectId ?? 0, kind ?? '', firmId ?? 0].join('|');
-  const seen = new Set(existing.map((e) => keyOf(e.date, e.grade, e.qty, e.object_id, e.firm_kind, e.firm_id)));
+  // Identical rows are separate trips, so count them: a row is skipped only while
+  // the database already holds as many rows with the same key as the file has so far.
+  const saved = new Map<string, number>();
+  for (const e of existing) {
+    const k = keyOf(e.date, e.grade, e.qty, e.object_id, e.firm_kind, e.firm_id);
+    saved.set(k, (saved.get(k) ?? 0) + 1);
+  }
   const stmts: D1PreparedStatement[] = [];
   let skipped = 0;
   for (const r of clean) {
@@ -158,8 +164,8 @@ app.post('/bulk', writers, async (c) => {
     const supplierId = r.supplier ? await refId(c.env.DB, 'suppliers', r.supplier) : null;
     const oid = objectId(r.object);
     const key = keyOf(r.date, r.grade, r.qty, oid, firm?.kind ?? null, firm?.id ?? null);
-    if (seen.has(key)) { skipped++; continue; }
-    seen.add(key);
+    const left = saved.get(key) ?? 0;
+    if (left > 0) { saved.set(key, left - 1); skipped++; continue; }
     stmts.push(c.env.DB.prepare(
       'INSERT INTO concrete_deliveries (date, grade_id, qty, supplier_id, object_id, created_by, firm_kind, firm_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
     ).bind(r.date, gradeId, r.qty, supplierId, oid, c.get('user').id, firm?.kind ?? null, firm?.id ?? null));

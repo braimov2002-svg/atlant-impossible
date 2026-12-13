@@ -7,7 +7,7 @@ import { mapWorkbook, type Workbook } from './workbook';
 import { readSheets } from './xlsx';
 
 type Out = { value: string | number | Date | null; type?: unknown; format?: string; fontWeight?: 'bold' } | null;
-const head = (labels: string[]): Out[] => labels.map((value) => ({ value, fontWeight: 'bold' }));
+const head = (labels: string[]): Out[] => labels.map((value) => ({ value, fontWeight: 'bold' as const }));
 const day = (iso: string | null): Out =>
   iso ? { value: new Date(`${iso.slice(0, 10)}T00:00:00Z`), type: Date, format: 'dd.mm.yyyy' } : null;
 const number = (value: number | null, format = '#,##0.00'): Out => (value === null ? null : { value, type: Number, format });
@@ -42,7 +42,7 @@ export async function exportReceipts(filter: Record<string, string | number | nu
       { value: x.contract_no }, { value: x.invoice_no }, { value: x.vehicle }, day(x.vehicle_date), { value: x.note },
     ]),
     [],
-    [null, null, null, { value: t('total'), fontWeight: 'bold' }, null, null, null,
+    [null, null, null, { value: t('total'), fontWeight: 'bold' as const }, null, null, null,
       number(rows.reduce((a, x) => a + x.qty * (x.price ?? 0), 0))],
   ];
   await save(out, [12, 18, 18, 44, 8, 10, 14, 16, 30, 16, 18, 14, 16, 12, 24], latinName(name, 'xlsx'));
@@ -91,7 +91,7 @@ export async function exportStockReport(rows: StockReportRow[], t: Tr, firmLabel
       number(r.incoming, '#,##0.###'), number(r.outgoing, '#,##0.###'), number(r.balance, '#,##0.###'), number(r.sum_in),
     ]),
     [],
-    [null, null, null, null, null, null, { value: t('rep_total'), fontWeight: 'bold' },
+    [null, null, null, null, null, null, { value: t('rep_total'), fontWeight: 'bold' as const },
       number(rows.reduce((a, r) => a + r.sum_in, 0))],
   ];
   await save(out, [30, 30, 40, 10, 12, 12, 12, 18], latinName(name, 'xlsx'));
@@ -117,7 +117,7 @@ export async function exportObjectReport(rows: ObjectReportRow[], t: Tr, object:
       day(r.request_date), { value: r.requested_by ?? '' }, { value: r.ordered_by ?? '' },
     ]),
     [],
-    [null, null, null, null, { value: t('rep_total'), fontWeight: 'bold' },
+    [null, null, null, null, { value: t('rep_total'), fontWeight: 'bold' as const },
       number(rows.reduce((a, r) => a + r.sum, 0))],
   ];
   await save(out, [12, 44, 10, 10, 14, 16, 18, 30, 18, 18, 14, 14, 22, 22], latinName(`${object} ${from} ${to}`, 'xlsx'));
@@ -126,20 +126,58 @@ export async function exportObjectReport(rows: ObjectReportRow[], t: Tr, object:
 export type ConcreteRow = { date: string; grade: string; qty: number; supplier: string | null; firm: string | null; object: string | null; invoice_number: string | null };
 
 /** The concrete journal for a period: each delivery in m³, then the total per grade. */
-export async function exportConcrete(rows: ConcreteRow[], byGrade: { grade: string; qty: number }[], t: Tr, from: string, to: string) {
-  const out: Out[][] = [
-    head(['АС бетон', '', `${t('rep_period_title')}: ${from} — ${to}`]),
+/** Sum m³ into a two-level map: outer key (day or month), inner key (grade). */
+const addTo = (map: Map<string, Map<string, number>>, outer: string, grade: string, qty: number) => {
+  const inner = map.get(outer) ?? new Map<string, number>();
+  inner.set(grade, (inner.get(grade) ?? 0) + qty);
+  map.set(outer, inner);
+};
+
+/** Two sheets in one file: daily (date × grade) and monthly (month × grade, with a monthly total). */
+export async function exportConcrete(rows: ConcreteRow[], t: Tr, from: string, to: string) {
+  const daily = new Map<string, Map<string, number>>();
+  const monthly = new Map<string, Map<string, number>>();
+  for (const r of rows) {
+    const d = r.date.slice(0, 10);
+    addTo(daily, d, r.grade, r.qty);
+    addTo(monthly, d.slice(0, 7), r.grade, r.qty);
+  }
+  const total = rows.reduce((a, r) => a + r.qty, 0);
+  const title: Out[] = [{ value: `${t('concrete_title')}: ${from} — ${to}`, fontWeight: 'bold' as const }];
+
+  const dailyRows: Out[][] = [
+    title,
     [],
-    head([t('date'), t('concrete_grade'), t('concrete_m3'), t('supplier'), t('concrete_firm'), t('object'), t('concrete_source')]),
-    ...rows.map((r): Out[] => [
-      day(r.date), { value: r.grade }, number(r.qty, '#,##0.###'), { value: r.supplier ?? '' }, { value: r.firm ?? '' }, { value: r.object ?? '' },
-      { value: r.invoice_number ? `${t('concrete_invoice')} ${r.invoice_number}` : t('concrete_manual') },
-    ]),
+    head([t('date'), t('concrete_grade'), t('concrete_m3')]),
+    ...[...daily.keys()].sort().flatMap((d) =>
+      [...daily.get(d)!.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([g, q]): Out[] =>
+        [day(d), { value: g }, number(q, '#,##0.###')])),
     [],
-    head([t('concrete_by_grade')]),
-    ...byGrade.map((g): Out[] => [null, { value: g.grade }, number(g.qty, '#,##0.###')]),
-    [],
-    [null, { value: t('total'), fontWeight: 'bold' }, number(rows.reduce((a, r) => a + r.qty, 0), '#,##0.###')],
+    [null, { value: t('total'), fontWeight: 'bold' as const }, number(total, '#,##0.###')],
   ];
-  await save(out, [12, 34, 14, 30, 30, 24, 30], latinName(`АС бетон ${from} ${to}`, 'xlsx'));
+
+  const monthlyRows: Out[][] = [
+    title,
+    [],
+    head([t('concrete_month'), t('concrete_grade'), t('concrete_m3')]),
+    ...[...monthly.keys()].sort().flatMap((m) => {
+      const grades = [...monthly.get(m)!.entries()].sort(([a], [b]) => a.localeCompare(b));
+      const sum = grades.reduce((a, [, q]) => a + q, 0);
+      return [
+        ...grades.map(([g, q]): Out[] => [{ value: m }, { value: g }, number(q, '#,##0.###')]),
+        [{ value: `${m} ${t('total')}`, fontWeight: 'bold' as const }, null, number(sum, '#,##0.###')],
+      ];
+    }),
+    [],
+    [null, { value: t('total'), fontWeight: 'bold' as const }, number(total, '#,##0.###')],
+  ];
+
+  await writeXlsxFile([dailyRows, monthlyRows] as never, {
+    sheets: [t('concrete_daily'), t('concrete_monthly')],
+    columns: [
+      [{ width: 12 }, { width: 34 }, { width: 14 }],
+      [{ width: 14 }, { width: 34 }, { width: 14 }],
+    ],
+    fileName: latinName(`АС бетон ${from} ${to}`, 'xlsx'),
+  } as never);
 }

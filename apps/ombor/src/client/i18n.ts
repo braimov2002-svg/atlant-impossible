@@ -278,6 +278,8 @@ const T = {
   concrete_m3: ['Миқдор (м³)', 'Количество (м³)'],
   concrete_add: ['Қўшиш', 'Добавить'],
   concrete_daily: ['Кунлик ҳисоб', 'Суточный учёт'],
+  concrete_monthly: ['Ойлик ҳисоб', 'Месячный учёт'],
+  concrete_month: ['Ой', 'Месяц'],
   concrete_by_grade: ['Марка бўйича жами', 'Итого по маркам'],
   concrete_source: ['Манба', 'Источник'],
   concrete_manual: ['Қўлда', 'Вручную'],

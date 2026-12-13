@@ -239,7 +239,7 @@ export function ConcretePage() {
           <button
             className="btn ghost"
             disabled={!list.data?.rows.length}
-            onClick={() => { const r = list.data!; void exportConcrete(r.rows, r.by_grade, t, r.from, r.to); }}>
+            onClick={() => { const r = list.data!; void exportConcrete(r.rows, t, r.from, r.to); }}>
             {t('rep_excel')}
           </button>
         </div>

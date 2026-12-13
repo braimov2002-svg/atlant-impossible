@@ -1,6 +1,6 @@
 import { Hono, type MiddlewareHandler } from 'hono';
 import { only } from '../auth';
-import { all, bad, date, first, lc, need, num, refId, run, text, type Env } from '../db';
+import { all, batch, bad, date, first, lc, need, num, refId, run, text, type Env } from '../db';
 
 // Concrete (АС бетон): each delivery in m³ by grade, supplier, object and date.
 const app = new Hono<Env>();
@@ -87,6 +87,56 @@ app.delete('/:id', writers, async (c) => {
   const id = num(c.req.param('id'), 'id', { min: 1 })!;
   await run(c.env.DB, 'DELETE FROM concrete_deliveries WHERE id = ?', id);
   return c.json({ ok: true });
+});
+
+/** A list read from an Excel file: rows with date, grade, m³, supplier and object (by name). Duplicates are skipped. */
+app.post('/bulk', writers, async (c) => {
+  const b = await c.req.json();
+  const rows = Array.isArray(b.rows) ? b.rows.slice(0, 2000) : [];
+  if (rows.length === 0) bad('empty:rows');
+  const clean = rows.flatMap((r: any) => {
+    const day = typeof r?.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(r.date) ? r.date : null;
+    const grade = text(r?.grade, 120);
+    const qty = Number(r?.qty);
+    if (!day || !grade || !Number.isFinite(qty) || qty <= 0) return [];
+    return [{ date: day, grade, qty, supplier: text(r?.supplier, 200), object: text(r?.object, 200) }];
+  });
+  if (clean.length === 0) bad('empty:rows');
+  const objects = await all<{ id: number; name: string }>(c.env.DB, 'SELECT id, name FROM objects');
+  const objectId = (name: string) => {
+    const want = lc(name);
+    if (!want) return null;
+    const hit = objects.find((o) => lc(o.name) === want) ?? objects.find((o) => lc(o.name).includes(want) || want.includes(lc(o.name)));
+    return hit?.id ?? null;
+  };
+  const dates = clean.map((r: { date: string }) => r.date).sort();
+  // What is already in the journal for these days: the same line is not written twice.
+  const existing = await all<{ date: string; grade: string; qty: number; object_id: number | null; supplier_id: number | null }>(
+    c.env.DB,
+    `SELECT d.date, g.name AS grade, d.qty, d.object_id, d.supplier_id
+       FROM concrete_deliveries d JOIN concrete_grades g ON g.id = d.grade_id WHERE d.date BETWEEN ? AND ?`,
+    dates[0], dates[dates.length - 1],
+  );
+  const suppliers = await all<{ id: number; name: string }>(c.env.DB, 'SELECT id, name FROM suppliers');
+  const supplierKey = (name: string) => lc(name);
+  const seen = new Set(existing.map((e) => [e.date, lc(e.grade), e.qty, e.object_id ?? 0, e.supplier_id ?? 0].join('|')));
+  const stmts: D1PreparedStatement[] = [];
+  let skipped = 0;
+  for (const r of clean) {
+    const gradeId = await saveGrade(c.env.DB, r.grade);
+    const sup = r.supplier ? suppliers.find((s) => s.name.toLowerCase() === supplierKey(r.supplier)) : undefined;
+    const supplierId = r.supplier ? (sup?.id ?? (await refId(c.env.DB, 'suppliers', r.supplier))) : null;
+    if (r.supplier && !sup && supplierId) suppliers.push({ id: supplierId, name: r.supplier });
+    const oid = objectId(r.object);
+    const key = [r.date, lc(r.grade), r.qty, oid ?? 0, supplierId ?? 0].join('|');
+    if (seen.has(key)) { skipped++; continue; }
+    seen.add(key);
+    stmts.push(c.env.DB.prepare(
+      'INSERT INTO concrete_deliveries (date, grade_id, qty, supplier_id, object_id, created_by) VALUES (?, ?, ?, ?, ?, ?)',
+    ).bind(r.date, gradeId, r.qty, supplierId, oid, c.get('user').id));
+  }
+  await batch(c.env.DB, stmts);
+  return c.json({ saved: stmts.length, skipped });
 });
 
 export default app;

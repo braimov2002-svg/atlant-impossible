@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { api } from '../api';
 import { exportConcrete, type ConcreteRow } from '../excel';
+import { excelDate, readFirstSheet, type Cell, type SheetRow } from '../xlsx';
 import { can, Empty, ErrorLine, Field, fmtDate, fmtQty, Icon, Loaded, PageHead, today, useAction, useApp, useLoad } from '../ui';
 
 type Obj = { id: number; name: string };
@@ -8,6 +9,34 @@ type Sup = { id: number; name: string };
 type Grade = { id: number; name: string };
 type Row = ConcreteRow & { id: number; invoice_id: number | null };
 type Resp = { from: string; to: string; rows: Row[]; by_grade: { grade: string; qty: number }[] };
+
+
+const strOf = (v: Cell) => (v === null ? '' : String(v).replace(/\s+/g, ' ').trim());
+
+export type ConcreteLoadRow = { date: string; grade: string; qty: number; supplier: string; object: string };
+
+/** Reads the concrete list (№, Число, Бетон марка, Ед-изм, кол-во, Поставщик, Примечание): one line per delivery. */
+export function readConcreteList(rows: SheetRow[]): ConcreteLoadRow[] {
+  const head = rows.find((r) => r.cells.some((c) => /марка/i.test(strOf(c))) && r.cells.some((c) => /кол/i.test(strOf(c))));
+  if (!head) return [];
+  const col = (re: RegExp) => head.cells.findIndex((c) => re.test(strOf(c)));
+  const iDate = col(/число|дата|сана/i);
+  const iGrade = col(/марка/i);
+  const iQty = col(/кол/i);
+  const iSup = col(/постав|посав/i);
+  const iObj = col(/примеч|объект/i);
+  return rows.filter((r) => r.n > head.n).flatMap((r) => {
+    const date = iDate >= 0 ? excelDate(r.cells[iDate]) : null;
+    const grade = iGrade >= 0 ? strOf(r.cells[iGrade]) : '';
+    const qty = iQty >= 0 ? Number(r.cells[iQty]) : NaN;
+    if (!date || !grade || !(qty > 0)) return [];
+    return [{
+      date, grade, qty,
+      supplier: iSup >= 0 ? strOf(r.cells[iSup]) : '',
+      object: iObj >= 0 ? strOf(r.cells[iObj]) : '',
+    }];
+  });
+}
 
 /** АС бетон: concrete deliveries in m³ by grade, supplier and object, with the daily account and an Excel report. */
 export function ConcretePage() {
@@ -28,6 +57,39 @@ export function ConcretePage() {
   );
   const act = useAction();
   const [f, setF] = useState({ date: today(), grade: '', qty: '', supplier: '', object_id: '' });
+  // Excel load: the file is read and shown first; nothing is saved until «Кирим қилиш».
+  const [loadRows, setLoadRows] = useState<ConcreteLoadRow[] | null>(null);
+  const [loadFile, setLoadFile] = useState('');
+  const [loadMsg, setLoadMsg] = useState('');
+  const [loadErr, setLoadErr] = useState('');
+  const [loadBusy, setLoadBusy] = useState(false);
+
+  const readFile = async (file: File | undefined) => {
+    if (!file) return;
+    setLoadErr(''); setLoadMsg('');
+    try {
+      const rows = readConcreteList(readFirstSheet(new Uint8Array(await file.arrayBuffer())));
+      setLoadFile(file.name);
+      setLoadRows(rows);
+      if (rows.length === 0) setLoadErr(t('xl_no_rows'));
+    } catch {
+      setLoadErr(t('xl_no_rows'));
+    }
+  };
+  const saveLoad = async () => {
+    if (!loadRows?.length) return;
+    setLoadBusy(true); setLoadErr('');
+    try {
+      const r = await api<{ saved: number; skipped: number }>('POST', '/concrete/bulk', { rows: loadRows });
+      setLoadMsg(`${t('xl_done')}: ${r.saved} · ${r.skipped}`);
+      setLoadRows(null); setLoadFile('');
+      setTick(tick + 1);
+    } catch (e) {
+      setLoadErr(String((e as Error).message));
+    } finally {
+      setLoadBusy(false);
+    }
+  };
 
   const add = () =>
     act.run(() => api('POST', '/concrete', {
@@ -42,6 +104,39 @@ export function ConcretePage() {
   return (
     <>
       <PageHead title={t('concrete_title')} sub={t('concrete_sub')} />
+
+      {writer && (
+        <div className="card stack no-print">
+          <h2 style={{ margin: 0 }}>{t('xl_title')}</h2>
+          <label className="btn ghost" style={{ alignSelf: 'flex-start' }}>
+            <Icon name="upload" size={18} /> {t('xl_file')}
+            <input type="file" accept=".xlsx" hidden onChange={(e) => { void readFile(e.target.files?.[0]); e.target.value = ''; }} />
+          </label>
+          {loadFile && <p className="muted" style={{ margin: 0 }}>{loadFile}</p>}
+          <ErrorLine text={loadErr} />
+          {loadMsg && <p style={{ margin: 0 }}>{loadMsg}</p>}
+          {loadRows && loadRows.length > 0 && (
+            <>
+              <table className="list">
+                <thead>
+                  <tr><th>{t('date')}</th><th>{t('concrete_grade')}</th><th>{t('concrete_m3')}</th><th>{t('supplier')}</th><th>{t('object')}</th></tr>
+                </thead>
+                <tbody>
+                  {loadRows.map((x, i) => (
+                    <tr key={i}><td>{fmtDate(x.date)}</td><td>{x.grade}</td><td className="num">{fmtQty(x.qty)}</td><td>{x.supplier}</td><td>{x.object}</td></tr>
+                  ))}
+                </tbody>
+                <tfoot>
+                  <tr><th colSpan={2} style={{ textAlign: 'right' }}>{t('total')}</th><th className="num">{fmtQty(loadRows.reduce((a, x) => a + x.qty, 0))}</th><th colSpan={2} /></tr>
+                </tfoot>
+              </table>
+              <div className="row">
+                <button className="btn primary" disabled={loadBusy} onClick={() => void saveLoad()}>{t('concrete_save')}</button>
+              </div>
+            </>
+          )}
+        </div>
+      )}
 
       {writer && (
         <div className="card stack no-print">

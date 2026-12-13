@@ -1,5 +1,6 @@
 import { Hono, type MiddlewareHandler } from 'hono';
 import { all, bad, date, first, num, type Env } from '../db';
+import { concreteRows } from './concrete';
 
 // Reports on the subcontractor and contractor stocks: incoming, outgoing and balance per object and material.
 const app = new Hono<Env>();
@@ -46,7 +47,8 @@ app.get('/object', async (c) => {
     `SELECT (SELECT name FROM users WHERE role = 'admin' AND active = 1 ORDER BY id LIMIT 1) AS warehouse,
             (SELECT name FROM users WHERE role = 'boss' AND active = 1 ORDER BY id LIMIT 1) AS manager`,
   );
-  return c.json({ object: obj.name, from, to, head_warehouse: people?.warehouse ?? '', manager: people?.manager ?? '', rows });
+  const concrete = await concreteRows(c.env.DB, from, to, objectId, null);
+  return c.json({ object: obj.name, from, to, head_warehouse: people?.warehouse ?? '', manager: people?.manager ?? '', rows, concrete });
 });
 
 app.get('/:section', async (c) => {
@@ -73,7 +75,18 @@ app.get('/:section', async (c) => {
       ORDER BY o.name, m.name`,
     from, to, from, to, from, to, to, objectId, objectId,
   );
-  return c.json({ from, to, rows });
+  // Concrete given to this section's firms shows as material rows in m³ (no price is kept for concrete).
+  const kind = c.req.param('section') === 'contractor' ? 'contractor' : 'subcontractor';
+  const conc = await concreteRows(c.env.DB, from, to, objectId, kind);
+  const grouped = new Map<string, { object_id: number; object: string; firm: string; name: string; unit: string; incoming: number; outgoing: number; balance: number; sum_in: number }>();
+  for (const x of conc) {
+    const key = [x.object_id, x.firm, x.grade].join('|');
+    const g = grouped.get(key) ?? { object_id: x.object_id ?? 0, object: x.object ?? '', firm: x.firm ?? '', name: x.grade, unit: 'м³', incoming: 0, outgoing: 0, balance: 0, sum_in: 0 };
+    g.incoming += x.qty;
+    g.balance += x.qty;
+    grouped.set(key, g);
+  }
+  return c.json({ from, to, rows: [...rows, ...grouped.values()] });
 });
 
 export default app;

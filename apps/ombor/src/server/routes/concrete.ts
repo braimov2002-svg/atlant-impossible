@@ -13,6 +13,24 @@ const viewer: MiddlewareHandler<Env> = async (c, next) => {
 };
 const writers = only('warehouse');
 
+const FIRM = `CASE d.firm_kind WHEN 'subcontractor' THEN (SELECT name FROM subcontractors WHERE id = d.firm_id)
+                 WHEN 'contractor' THEN (SELECT name FROM contractors WHERE id = d.firm_id) END`;
+
+/** Concrete in a period, optionally for one object and one kind of firm: used by the reports. */
+export async function concreteRows(db: D1Database, from: string, to: string, objectId: number, firmKind: string | null) {
+  return all<{ date: string; grade: string; qty: number; supplier: string | null; object: string | null; firm: string | null; firm_kind: string | null; firm_id: number | null; object_id: number | null }>(
+    db,
+    `SELECT d.date, g.name AS grade, d.qty, s.name AS supplier, o.name AS object, d.object_id, d.firm_kind, d.firm_id, ${FIRM} AS firm
+       FROM concrete_deliveries d
+       JOIN concrete_grades g ON g.id = d.grade_id
+       LEFT JOIN suppliers s ON s.id = d.supplier_id
+       LEFT JOIN objects o ON o.id = d.object_id
+      WHERE d.date BETWEEN ? AND ? AND (? = 0 OR d.object_id = ?) AND (? IS NULL OR d.firm_kind = ?)
+      ORDER BY d.date, g.name, d.id`,
+    from, to, objectId, objectId, firmKind, firmKind,
+  );
+}
+
 /** A grade (марка) as typed: saved once, then offered every time. */
 export async function saveGrade(db: D1Database, name: unknown) {
   const n = text(name, 120);
@@ -49,7 +67,7 @@ app.get('/', viewer, async (c) => {
   const rows = await all(
     c.env.DB,
     `SELECT d.id, d.date, g.name AS grade, d.qty, s.name AS supplier, o.name AS object, d.invoice_id,
-            i.number AS invoice_number
+            i.number AS invoice_number, ${FIRM} AS firm
        FROM concrete_deliveries d
        JOIN concrete_grades g ON g.id = d.grade_id
        LEFT JOIN suppliers s ON s.id = d.supplier_id
@@ -75,10 +93,12 @@ app.post('/', writers, async (c) => {
   const qty = num(b.qty, 'qty', { min: 0.001 })!;
   const supplierId = b.supplier ? await refId(c.env.DB, 'suppliers', b.supplier) : null;
   const objectId = b.object_id ? num(b.object_id, 'object', { min: 1 }) : null;
+  const kind = b.firm_kind === 'subcontractor' || b.firm_kind === 'contractor' ? b.firm_kind : null;
+  const firmId = kind ? num(b.firm_id, 'firm', { min: 1 }) : null;
   const res = await run(
     c.env.DB,
-    'INSERT INTO concrete_deliveries (date, grade_id, qty, supplier_id, object_id, created_by) VALUES (?, ?, ?, ?, ?, ?)',
-    day, gradeId, qty, supplierId, objectId, c.get('user').id,
+    'INSERT INTO concrete_deliveries (date, grade_id, qty, supplier_id, object_id, created_by, firm_kind, firm_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
+    day, gradeId, qty, supplierId, objectId, c.get('user').id, kind, firmId,
   );
   return c.json({ id: res.meta.last_row_id });
 });
@@ -99,7 +119,7 @@ app.post('/bulk', writers, async (c) => {
     const grade = text(r?.grade, 120);
     const qty = Number(r?.qty);
     if (!day || !grade || !Number.isFinite(qty) || qty <= 0) return [];
-    return [{ date: day, grade, qty, supplier: text(r?.supplier, 200), object: text(r?.object, 200) }];
+    return [{ date: day, grade, qty, supplier: text(r?.supplier, 200), firm: text(r?.firm, 200), object: text(r?.object, 200) }];
   });
   if (clean.length === 0) bad('empty:rows');
   const objects = await all<{ id: number; name: string }>(c.env.DB, 'SELECT id, name FROM objects');
@@ -110,30 +130,39 @@ app.post('/bulk', writers, async (c) => {
     return hit?.id ?? null;
   };
   const dates = clean.map((r: { date: string }) => r.date).sort();
-  // What is already in the journal for these days: the same line is not written twice.
-  const existing = await all<{ date: string; grade: string; qty: number; object_id: number | null; supplier_id: number | null }>(
+  const existing = await all<{ date: string; grade: string; qty: number; object_id: number | null; firm_kind: string | null; firm_id: number | null }>(
     c.env.DB,
-    `SELECT d.date, g.name AS grade, d.qty, d.object_id, d.supplier_id
+    `SELECT d.date, g.name AS grade, d.qty, d.object_id, d.firm_kind, d.firm_id
        FROM concrete_deliveries d JOIN concrete_grades g ON g.id = d.grade_id WHERE d.date BETWEEN ? AND ?`,
     dates[0], dates[dates.length - 1],
   );
-  const suppliers = await all<{ id: number; name: string }>(c.env.DB, 'SELECT id, name FROM suppliers');
-  const supplierKey = (name: string) => lc(name);
-  const seen = new Set(existing.map((e) => [e.date, lc(e.grade), e.qty, e.object_id ?? 0, e.supplier_id ?? 0].join('|')));
+  const subs = await all<{ id: number; name: string }>(c.env.DB, 'SELECT id, name FROM subcontractors');
+  const ctrs = await all<{ id: number; name: string }>(c.env.DB, 'SELECT id, name FROM contractors');
+  // The firm written in the file: a subcontractor or a contractor by name.
+  const firmOf = (name: string): { kind: string; id: number } | null => {
+    const want = lc(name);
+    if (!want) return null;
+    const sub = subs.find((x) => lc(x.name) === want);
+    if (sub) return { kind: 'subcontractor', id: sub.id };
+    const ctr = ctrs.find((x) => lc(x.name) === want);
+    return ctr ? { kind: 'contractor', id: ctr.id } : null;
+  };
+  const keyOf = (date: string, grade: string, qty: number, objectId: number | null, kind: string | null, firmId: number | null) =>
+    [date, lc(grade), qty, objectId ?? 0, kind ?? '', firmId ?? 0].join('|');
+  const seen = new Set(existing.map((e) => keyOf(e.date, e.grade, e.qty, e.object_id, e.firm_kind, e.firm_id)));
   const stmts: D1PreparedStatement[] = [];
   let skipped = 0;
   for (const r of clean) {
     const gradeId = await saveGrade(c.env.DB, r.grade);
-    const sup = r.supplier ? suppliers.find((s) => s.name.toLowerCase() === supplierKey(r.supplier)) : undefined;
-    const supplierId = r.supplier ? (sup?.id ?? (await refId(c.env.DB, 'suppliers', r.supplier))) : null;
-    if (r.supplier && !sup && supplierId) suppliers.push({ id: supplierId, name: r.supplier });
+    const firm = firmOf(r.firm);
+    const supplierId = r.supplier ? await refId(c.env.DB, 'suppliers', r.supplier) : null;
     const oid = objectId(r.object);
-    const key = [r.date, lc(r.grade), r.qty, oid ?? 0, supplierId ?? 0].join('|');
+    const key = keyOf(r.date, r.grade, r.qty, oid, firm?.kind ?? null, firm?.id ?? null);
     if (seen.has(key)) { skipped++; continue; }
     seen.add(key);
     stmts.push(c.env.DB.prepare(
-      'INSERT INTO concrete_deliveries (date, grade_id, qty, supplier_id, object_id, created_by) VALUES (?, ?, ?, ?, ?, ?)',
-    ).bind(r.date, gradeId, r.qty, supplierId, oid, c.get('user').id));
+      'INSERT INTO concrete_deliveries (date, grade_id, qty, supplier_id, object_id, created_by, firm_kind, firm_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
+    ).bind(r.date, gradeId, r.qty, supplierId, oid, c.get('user').id, firm?.kind ?? null, firm?.id ?? null));
   }
   await batch(c.env.DB, stmts);
   return c.json({ saved: stmts.length, skipped });

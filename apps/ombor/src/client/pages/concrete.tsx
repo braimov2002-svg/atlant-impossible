@@ -7,13 +7,14 @@ import { can, Empty, ErrorLine, Field, fmtDate, fmtQty, Icon, Loaded, PageHead, 
 type Obj = { id: number; name: string };
 type Sup = { id: number; name: string };
 type Grade = { id: number; name: string };
-type Row = ConcreteRow & { id: number; invoice_id: number | null };
+type Firm = { id: number; name: string };
+type Row = ConcreteRow & { id: number; invoice_id: number | null; firm: string | null };
 type Resp = { from: string; to: string; rows: Row[]; by_grade: { grade: string; qty: number }[] };
 
 
 const strOf = (v: Cell) => (v === null ? '' : String(v).replace(/\s+/g, ' ').trim());
 
-export type ConcreteLoadRow = { date: string; grade: string; qty: number; supplier: string; object: string };
+export type ConcreteLoadRow = { date: string; grade: string; qty: number; supplier: string; firm: string; object: string };
 
 /** Reads the concrete list (№, Число, Бетон марка, Ед-изм, кол-во, Поставщик, Примечание): one line per delivery. */
 export function readConcreteList(rows: SheetRow[]): ConcreteLoadRow[] {
@@ -24,6 +25,8 @@ export function readConcreteList(rows: SheetRow[]): ConcreteLoadRow[] {
   const iGrade = col(/марка/i);
   const iQty = col(/кол/i);
   const iSup = col(/постав|посав/i);
+  // «Примечание» is the object name in the file; a firm column is read only if the file has one.
+  const iFirm = col(/субподряд|гемподряд|фирма|кимга/i);
   const iObj = col(/примеч|объект/i);
   return rows.filter((r) => r.n > head.n).flatMap((r) => {
     const date = iDate >= 0 ? excelDate(r.cells[iDate]) : null;
@@ -33,6 +36,7 @@ export function readConcreteList(rows: SheetRow[]): ConcreteLoadRow[] {
     return [{
       date, grade, qty,
       supplier: iSup >= 0 ? strOf(r.cells[iSup]) : '',
+      firm: iFirm >= 0 ? strOf(r.cells[iFirm]) : '',
       object: iObj >= 0 ? strOf(r.cells[iObj]) : '',
     }];
   });
@@ -51,12 +55,14 @@ export function ConcretePage() {
   const objects = useLoad(() => api<Obj[]>('GET', '/objects'), []);
   const suppliers = useLoad(() => api<Sup[]>('GET', '/suppliers'), [tick]);
   const grades = useLoad(() => api<Grade[]>('GET', '/concrete/grades'), [tick]);
+  const subs = useLoad(() => api<Firm[]>('GET', '/subcontractor/subcontractors'), []);
+  const ctrs = useLoad(() => api<Firm[]>('GET', '/contractor/contractors'), []);
   const list = useLoad(
     () => api<Resp>('GET', `/concrete?from=${from}&to=${to}&object_id=${objectId || 0}&grade_id=${gradeId || 0}`),
     [go, tick],
   );
   const act = useAction();
-  const [f, setF] = useState({ date: today(), grade: '', qty: '', supplier: '', object_id: '' });
+  const [f, setF] = useState({ date: today(), grade: '', qty: '', supplier: '', object_id: '', firm: '' });
   // Excel load: the file is read and shown first; nothing is saved until «Кирим қилиш».
   const [loadRows, setLoadRows] = useState<ConcreteLoadRow[] | null>(null);
   const [loadFile, setLoadFile] = useState('');
@@ -76,11 +82,23 @@ export function ConcretePage() {
       setLoadErr(t('xl_no_rows'));
     }
   };
+  // For the whole file: the firm it went to and the object, when the file does not say (or to override it).
+  const [loadFirm, setLoadFirm] = useState('');
+  const [loadObjId, setLoadObjId] = useState('');
+  const firmName = (v: string) =>
+    v.startsWith('s:') ? (subs.data ?? []).find((x) => String(x.id) === v.slice(2))?.name ?? ''
+    : v.startsWith('c:') ? (ctrs.data ?? []).find((x) => String(x.id) === v.slice(2))?.name ?? '' : '';
+  const finalRows = (loadRows ?? []).map((x) => ({
+    ...x,
+    firm: loadFirm ? firmName(loadFirm) : x.firm,
+    object: loadObjId ? (objects.data ?? []).find((o) => String(o.id) === loadObjId)?.name ?? x.object : x.object,
+  }));
+  const unknownObject = finalRows.some((x) => !(objects.data ?? []).some((o) => o.name.trim().toLowerCase() === x.object.trim().toLowerCase()));
   const saveLoad = async () => {
     if (!loadRows?.length) return;
     setLoadBusy(true); setLoadErr('');
     try {
-      const r = await api<{ saved: number; skipped: number }>('POST', '/concrete/bulk', { rows: loadRows });
+      const r = await api<{ saved: number; skipped: number }>('POST', '/concrete/bulk', { rows: finalRows });
       setLoadMsg(`${t('xl_done')}: ${r.saved} · ${r.skipped}`);
       setLoadRows(null); setLoadFile('');
       setTick(tick + 1);
@@ -95,6 +113,8 @@ export function ConcretePage() {
     act.run(() => api('POST', '/concrete', {
       date: f.date, grade: f.grade, qty: Number(String(f.qty).replace(',', '.')), supplier: f.supplier,
       object_id: f.object_id ? Number(f.object_id) : null,
+      firm_kind: f.firm.startsWith('s:') ? 'subcontractor' : f.firm.startsWith('c:') ? 'contractor' : null,
+      firm_id: f.firm ? Number(f.firm.slice(2)) : null,
     })).then((ok) => { if (ok) { setF({ ...f, grade: '', qty: '', supplier: '' }); setTick(tick + 1); } });
   const remove = (id: number) => {
     if (!window.confirm(t('mv_delete_q'))) return;
@@ -117,17 +137,31 @@ export function ConcretePage() {
           {loadMsg && <p style={{ margin: 0 }}>{loadMsg}</p>}
           {loadRows && loadRows.length > 0 && (
             <>
+              <Field label={t('concrete_firm')}>
+                <select value={loadFirm} onChange={(e) => setLoadFirm(e.target.value)}>
+                  <option value="">— {t('xl_from_file')} —</option>
+                  {(subs.data ?? []).map((x) => <option key={`s${x.id}`} value={`s:${x.id}`}>{x.name}</option>)}
+                  {(ctrs.data ?? []).map((x) => <option key={`c${x.id}`} value={`c:${x.id}`}>{x.name}</option>)}
+                </select>
+              </Field>
+              <Field label={t('object')}>
+                <select value={loadObjId} onChange={(e) => setLoadObjId(e.target.value)}>
+                  <option value="">— {t('xl_from_file')} —</option>
+                  {(objects.data ?? []).map((o) => <option key={o.id} value={o.id}>{o.name}</option>)}
+                </select>
+              </Field>
+              {unknownObject && <ErrorLine text={t('concrete_object_missing')} />}
               <table className="list">
                 <thead>
-                  <tr><th>{t('date')}</th><th>{t('concrete_grade')}</th><th>{t('concrete_m3')}</th><th>{t('supplier')}</th><th>{t('object')}</th></tr>
+                  <tr><th>{t('date')}</th><th>{t('concrete_grade')}</th><th>{t('concrete_m3')}</th><th>{t('supplier')}</th><th>{t('concrete_firm')}</th><th>{t('object')}</th></tr>
                 </thead>
                 <tbody>
-                  {loadRows.map((x, i) => (
-                    <tr key={i}><td>{fmtDate(x.date)}</td><td>{x.grade}</td><td className="num">{fmtQty(x.qty)}</td><td>{x.supplier}</td><td>{x.object}</td></tr>
+                  {finalRows.map((x, i) => (
+                    <tr key={i}><td>{fmtDate(x.date)}</td><td>{x.grade}</td><td className="num">{fmtQty(x.qty)}</td><td>{x.supplier}</td><td>{x.firm}</td><td>{x.object}</td></tr>
                   ))}
                 </tbody>
                 <tfoot>
-                  <tr><th colSpan={2} style={{ textAlign: 'right' }}>{t('total')}</th><th className="num">{fmtQty(loadRows.reduce((a, x) => a + x.qty, 0))}</th><th colSpan={2} /></tr>
+                  <tr><th colSpan={2} style={{ textAlign: 'right' }}>{t('total')}</th><th className="num">{fmtQty(finalRows.reduce((a, x) => a + x.qty, 0))}</th><th colSpan={3} /></tr>
                 </tfoot>
               </table>
               <div className="row">
@@ -157,6 +191,13 @@ export function ConcretePage() {
             <datalist id="concrete-suppliers">
               {(suppliers.data ?? []).map((s) => <option key={s.id} value={s.name} />)}
             </datalist>
+          </Field>
+          <Field label={t('concrete_firm')}>
+            <select value={f.firm} onChange={(e) => setF({ ...f, firm: e.target.value })}>
+              <option value="">—</option>
+              {(subs.data ?? []).map((x) => <option key={`s${x.id}`} value={`s:${x.id}`}>{x.name}</option>)}
+              {(ctrs.data ?? []).map((x) => <option key={`c${x.id}`} value={`c:${x.id}`}>{x.name}</option>)}
+            </select>
           </Field>
           <Field label={t('object')}>
             <select value={f.object_id} onChange={(e) => setF({ ...f, object_id: e.target.value })}>
@@ -246,14 +287,14 @@ export function ConcretePage() {
                   <thead>
                     <tr>
                       <th>{t('date')}</th><th>{t('concrete_grade')}</th><th>{t('concrete_m3')}</th>
-                      <th>{t('supplier')}</th><th>{t('object')}</th><th>{t('concrete_source')}</th>{writer && <th />}
+                      <th>{t('supplier')}</th><th>{t('concrete_firm')}</th><th>{t('object')}</th><th>{t('concrete_source')}</th>{writer && <th />}
                     </tr>
                   </thead>
                   <tbody>
                     {r.rows.map((x) => (
                       <tr key={x.id}>
                         <td>{fmtDate(x.date)}</td><td>{x.grade}</td><td className="num">{fmtQty(x.qty)}</td>
-                        <td>{x.supplier ?? ''}</td><td>{x.object ?? ''}</td>
+                        <td>{x.supplier ?? ''}</td><td>{x.firm ?? ''}</td><td>{x.object ?? ''}</td>
                         <td>{x.invoice_id ? `${t('concrete_invoice')} ${x.invoice_number ?? ''}` : t('concrete_manual')}</td>
                         {writer && (
                           <td className="no-print">

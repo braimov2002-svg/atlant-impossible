@@ -4,7 +4,7 @@ import { exportObjectReport, type ObjectReportRow } from '../excel';
 import { Empty, Field, fmtDate, fmtMoney, fmtQty, Loaded, PageHead, today, useApp, useLoad } from '../ui';
 
 type Obj = { id: number; name: string };
-type Report = { object: string; from: string; to: string; head_warehouse: string; manager: string; rows: ObjectReportRow[] };
+type Report = { object: string; from: string; to: string; head_warehouse: string; manager: string; rows: ObjectReportRow[]; concrete: { date: string; grade: string; qty: number; supplier: string | null; firm: string | null }[] };
 
 /** Hisobot: incoming goods of one object for a period, with contract, supplier, buyer and the request behind each line. */
 export function ObjectReportPage() {
@@ -44,7 +44,7 @@ export function ObjectReportPage() {
             disabled={!report.data?.rows.length}
             onClick={() => {
               const r = report.data!;
-              void exportObjectReport(r.rows, t, r.object, r.from, r.to, r.head_warehouse, r.manager);
+              void exportObjectReport(r.rows, t, r.object, r.from, r.to, r.head_warehouse, r.manager, r.concrete);
             }}>
             {t('rep_excel')}
           </button>
@@ -55,7 +55,7 @@ export function ObjectReportPage() {
         <div className="card stack">
           <Loaded q={report}>
             {(r) =>
-              !r || r.rows.length === 0 ? (
+              !r || (r.rows.length === 0 && r.concrete.length === 0) ? (
                 <Empty />
               ) : (
                 <>
@@ -87,6 +87,21 @@ export function ObjectReportPage() {
                     </tr>
                   </tfoot>
                 </table>
+                {r.concrete.length > 0 && (
+                  <>
+                    <h2 style={{ margin: 0 }}>{t('concrete_in_object')}</h2>
+                    <table className="list">
+                      <thead>
+                        <tr><th>{t('date')}</th><th>{t('concrete_grade')}</th><th>{t('concrete_m3')}</th><th>{t('supplier')}</th><th>{t('concrete_firm')}</th></tr>
+                      </thead>
+                      <tbody>
+                        {r.concrete.map((c, i) => (
+                          <tr key={i}><td>{fmtDate(c.date)}</td><td>{c.grade}</td><td className="num">{fmtQty(c.qty)}</td><td>{c.supplier ?? ''}</td><td>{c.firm ?? ''}</td></tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </>
+                )}
                 </>
               )
             }

@@ -23,7 +23,7 @@ const T = {
   menu: ['Меню', 'Меню'],
   users: ['Роллар тақсимоти', 'Распределение ролей'],
   activity: ['Фаоллик', 'Активность'],
-  journals: ['Журналлар', 'Журналы'],
+  journals: ['Atlant Elektron jurnal', 'Atlant Elektron jurnal'],
   activity_sub: ['Ким фаол, охирги кириш ва иш', 'Кто активен, последний вход и действия'],
   act_status: ['Ҳолат', 'Статус'],
   act_active: ['Фаол', 'Активен'],

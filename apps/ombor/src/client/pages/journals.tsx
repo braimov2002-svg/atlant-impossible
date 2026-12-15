@@ -225,7 +225,10 @@ function titulSheet(j: JournalDetail): Sheet {
       line('Журнал рақами', j.number || '—'),
       line('Объект', j.object || '—'),
       line('Ёзувлар сони', j.entries.length),
+      line('Суратлар сони (архив)', j.photos.length),
       line('Ҳисобот санаси', new Date()),
+      ...(j.photos.length ? [[{ value: 'Суратлар рўйхати', span: 2, fontWeight: 'bold' as const, ...thin }]] : []),
+      ...j.photos.map((ph, i) => [{ value: `${i + 1}. ${ph.name}`, span: 2, ...thin }]),
     ],
   };
 }
@@ -303,6 +306,7 @@ function JournalBody({ j, canWrite, reload, t }: { j: JournalDetail; canWrite: b
   const [form, setForm] = useState<Record<string, string>>({});
   const [page, setPage] = useState('');
   const [photoPage, setPhotoPage] = useState('');
+  const [progress, setProgress] = useState<string | null>(null);
   const [photoErr, setPhotoErr] = useState<string | null>(null);
   const act = useAction();
   const photoAct = useAction();
@@ -317,17 +321,28 @@ function JournalBody({ j, canWrite, reload, t }: { j: JournalDetail; canWrite: b
   const removeEntry = (entryId: number) => act.run(() => api('DELETE', `/journals/entries/${entryId}`)).then(() => reload());
   const removePhoto = (photoId: number) => photoAct.run(() => api('DELETE', `/journals/photos/${photoId}`)).then(() => reload());
 
-  const onPhoto = (file: File | undefined) => {
+  /** Archive attach: uploads the chosen photos one by one into this journal (the page number applies to all of them). */
+  const onPhotos = async (files: FileList | null) => {
     setPhotoErr(null);
-    if (!file) return;
-    if (file.size > MAX_UPLOAD) { setPhotoErr('Сурат 1,9 MB дан катта'); return; }
-    const reader = new FileReader();
-    reader.onload = () => {
-      photoAct.run(() => api('POST', `/journals/${j.id}/photos`, {
-        name: file.name, page: photoPage || null, data: reader.result as string,
-      })).then((ok) => { if (ok) { setPhotoPage(''); reload(); } });
-    };
-    reader.readAsDataURL(file);
+    if (!files || files.length === 0) return;
+    const list = Array.from(files);
+    let done = 0;
+    for (const file of list) {
+      if (file.size > MAX_UPLOAD) { setPhotoErr(`${file.name}: 1,9 MB дан катта, ўтказиб юборилди`); done += 1; setProgress(`${done} / ${list.length}`); continue; }
+      const data = await new Promise<string>((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result as string);
+        reader.onerror = () => reject(reader.error);
+        reader.readAsDataURL(file);
+      });
+      const ok = await photoAct.run(() => api('POST', `/journals/${j.id}/photos`, { name: file.name, page: photoPage || null, data }));
+      done += 1;
+      setProgress(`${done} / ${list.length}`);
+      if (!ok) break;
+    }
+    setProgress(null);
+    setPhotoPage('');
+    reload();
   };
 
   return (
@@ -396,8 +411,8 @@ function JournalBody({ j, canWrite, reload, t }: { j: JournalDetail; canWrite: b
             <Field label="Саҳифа">
               <input inputMode="numeric" value={photoPage} onChange={(e) => setPhotoPage(e.target.value)} />
             </Field>
-            <Field label="Сурат юклаш" hint="JPG, PNG, WEBP · 1,9 MB гача">
-              <input type="file" accept="image/*" onChange={(e) => onPhoto(e.target.files?.[0])} />
+            <Field label="Архив бириктириш" hint={progress ? `Юкланмоқда: ${progress}` : 'Папкадаги барча суратларни бирданига танланг · JPG, PNG, WEBP · 1,9 MB гача'}>
+              <input type="file" accept="image/*" multiple onChange={(e) => void onPhotos(e.target.files)} />
             </Field>
             <div className="wide">
               <ErrorLine text={photoErr ?? photoAct.error} />

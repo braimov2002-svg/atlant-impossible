@@ -16,6 +16,7 @@ export const JOURNAL_KINDS: Record<JournalKind, { title: string; fields: Journal
       f('invoice', 'Накладная или фактура №'),
       f('passport', 'Паспорт или сертификат №'),
       f('supplier', 'Поставщик'),
+      f('supplier_stir', 'СТИР поставщика'),
       f('unit', 'Ед. изм.'),
       f('qty', 'Поставлено — кол-во', 'number'),
       f('sum', 'Поставлено — сумма', 'number'),

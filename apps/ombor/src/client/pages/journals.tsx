@@ -9,7 +9,7 @@ type Entry = { id: number; page: number | null; date: string | null; data: Recor
 type Photo = { id: number; page: number | null; name: string; mime: string; size: number; created_at: string };
 type JournalDetail = { id: number; kind: JournalKind; number: string; object: string; fields: JournalField[]; entries: Entry[]; photos: Photo[] };
 
-const MAX_UPLOAD = 4_000_000;
+const MAX_UPLOAD = 1_900_000;
 const WRITERS = ['admin', 'warehouse', 'foreman', 'master'];
 
 /** Journals list: the four site journals, each with its entries and photos. */
@@ -101,7 +101,7 @@ function JournalBody({ j, canWrite, reload, t }: { j: JournalDetail; canWrite: b
   const onPhoto = (file: File | undefined) => {
     setPhotoErr(null);
     if (!file) return;
-    if (file.size > MAX_UPLOAD) { setPhotoErr('Сурат 4 MB дан катта'); return; }
+    if (file.size > MAX_UPLOAD) { setPhotoErr('Сурат 1,9 MB дан катта'); return; }
     const reader = new FileReader();
     reader.onload = () => {
       photoAct.run(() => api('POST', `/journals/${j.id}/photos`, {
@@ -174,7 +174,7 @@ function JournalBody({ j, canWrite, reload, t }: { j: JournalDetail; canWrite: b
             <Field label="Саҳифа">
               <input inputMode="numeric" value={photoPage} onChange={(e) => setPhotoPage(e.target.value)} />
             </Field>
-            <Field label="Сурат юклаш" hint="JPG, PNG, WEBP · 4 MB гача">
+            <Field label="Сурат юклаш" hint="JPG, PNG, WEBP · 1,9 MB гача">
               <input type="file" accept="image/*" onChange={(e) => onPhoto(e.target.files?.[0])} />
             </Field>
             <div className="wide">

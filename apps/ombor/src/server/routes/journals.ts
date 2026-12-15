@@ -7,7 +7,7 @@ const app = new Hono<Env>();
 // Writing: warehouse, foreman and master (administrators always). Reading: every signed-in user.
 const writers = only('warehouse', 'foreman', 'master');
 
-const MAX_PHOTO = 4_000_000; // bytes, before base64
+const MAX_PHOTO = 1_900_000; // bytes; photos live in a D1 row, which holds up to ~2 MB
 
 /** Keeps only the fields of the journal kind, typed: numbers as numbers, everything else as text. */
 function cleanData(kind: JournalKind, raw: unknown): Record<string, string | number | null> {
@@ -51,21 +51,17 @@ app.post('/', writers, async (c) => {
 });
 
 app.get('/photos/:id', async (c) => {
-  const row = await first<{ key: string; mime: string }>(
-    c.env.DB, 'SELECT key, mime FROM journal_photos WHERE id = ?', Number(c.req.param('id')),
+  const row = await first<{ mime: string; data: ArrayBuffer }>(
+    c.env.DB, 'SELECT mime, data FROM journal_photos WHERE id = ?', Number(c.req.param('id')),
   );
-  if (!row) bad('not_found', 404);
-  const obj = await c.env.JOURNALS?.get(row!.key);
-  if (!obj) bad('not_found', 404);
-  return new Response(obj!.body, { headers: { 'content-type': row!.mime, 'cache-control': 'private, max-age=3600' } });
+  if (!row || !row!.data) bad('not_found', 404);
+  return new Response(row!.data, { headers: { 'content-type': row!.mime, 'cache-control': 'private, max-age=3600' } });
 });
 
 app.delete('/photos/:id', writers, async (c) => {
   const id = Number(c.req.param('id'));
-  const row = await first<{ key: string }>(c.env.DB, 'SELECT key FROM journal_photos WHERE id = ?', id);
-  if (!row) bad('not_found', 404);
-  await c.env.JOURNALS?.delete(row!.key);
-  await run(c.env.DB, 'DELETE FROM journal_photos WHERE id = ?', id);
+  const res = await run(c.env.DB, 'DELETE FROM journal_photos WHERE id = ?', id);
+  if (!res.meta.changes) bad('not_found', 404);
   return c.json({ ok: true });
 });
 
@@ -107,8 +103,6 @@ app.put('/:id', writers, async (c) => {
 
 app.delete('/:id', writers, async (c) => {
   const id = Number(c.req.param('id'));
-  const photos = await all<{ key: string }>(c.env.DB, 'SELECT key FROM journal_photos WHERE journal_id = ?', id);
-  for (const p of photos) await c.env.JOURNALS?.delete(p.key);
   const res = await run(c.env.DB, 'DELETE FROM journals WHERE id = ?', id);
   if (!res.meta.changes) bad('not_found', 404);
   return c.json({ ok: true });
@@ -149,10 +143,8 @@ app.delete('/entries/:entryId', writers, async (c) => {
   return c.json({ ok: true });
 });
 
-/** A page photo: sent as base64 JSON, stored in R2 under the journal. */
+/** A page photo: sent as base64 JSON, stored in D1 next to the journal (no separate bucket needed). */
 app.post('/:id/photos', writers, async (c) => {
-  const bucket = c.env.JOURNALS;
-  if (!bucket) return c.json({ error: 'storage_not_configured' }, 503);
   const id = Number(c.req.param('id'));
   const journal = await first(c.env.DB, 'SELECT id FROM journals WHERE id = ?', id);
   if (!journal) bad('not_found', 404);
@@ -162,13 +154,9 @@ app.post('/:id/photos', writers, async (c) => {
   const bin = Uint8Array.from(atob(m![2]), (ch) => ch.charCodeAt(0));
   if (bin.length === 0 || bin.length > MAX_PHOTO) bad('photo_too_large');
   const page = b.page === undefined || b.page === null || b.page === '' ? null : Math.trunc(Number(b.page)) || null;
-  const key = `journals/${id}/${crypto.randomUUID()}`;
-  await bucket.put(key, bin, { httpMetadata: { contentType: m![1] } });
-  const res = await run(
-    c.env.DB,
-    'INSERT INTO journal_photos (journal_id, page, name, key, mime, size) VALUES (?, ?, ?, ?, ?, ?)',
-    id, page, text(b.name, 200), key, m![1], bin.length,
-  );
+  const res = await c.env.DB.prepare(
+    'INSERT INTO journal_photos (journal_id, page, name, key, mime, size, data) VALUES (?, ?, ?, ?, ?, ?, ?)',
+  ).bind(id, page, text(b.name, 200), '', m![1], bin.length, bin).run();
   return c.json({ id: res.meta.last_row_id });
 });
 

@@ -243,10 +243,60 @@ async function exportJournalExcel(j: JournalDetail) {
   });
 }
 
+const readDataUrl = (file: File) =>
+  new Promise<string>((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result as string);
+    reader.onerror = () => reject(reader.error);
+    reader.readAsDataURL(file);
+  });
+
+/** Stores photos in a journal one by one. Repeated photos (same content) are skipped by the server. */
+async function uploadPhotos(journalId: number, files: File[], page: string | null, onProgress: (done: number) => void) {
+  let added = 0;
+  let duplicates = 0;
+  let skipped = 0;
+  for (let i = 0; i < files.length; i += 1) {
+    const file = files[i];
+    const isImage = /^image\//.test(file.type) || /\.(jpe?g|png|webp)$/i.test(file.name);
+    if (!isImage || file.size > MAX_UPLOAD) {
+      skipped += 1;
+    } else {
+      const data = await readDataUrl(file);
+      const res = await api<{ id: number; duplicate: boolean }>('POST', `/journals/${journalId}/photos`, { name: file.name, page, data });
+      if (res.duplicate) duplicates += 1; else added += 1;
+    }
+    onProgress(i + 1);
+  }
+  return { added, duplicates, skipped };
+}
+
+const summary = (r: { added: number; duplicates: number; skipped: number }) =>
+  `Қўшилди: ${r.added} · Такрор (ўтказилди): ${r.duplicates} · Ўтказиб юборилди: ${r.skipped}`;
+
 /** Electronic journal reports: pick one of the four journal kinds and download its Excel report. */
 export function JournalReportsPage() {
   const q = useLoad(() => api<JournalRow[]>('GET', '/journals'), []);
   const act = useAction();
+  const [target, setTarget] = useState('');
+  const [archProgress, setArchProgress] = useState<string | null>(null);
+  const [archMsg, setArchMsg] = useState<string | null>(null);
+  const [archErr, setArchErr] = useState<string | null>(null);
+  const archive = async (files: FileList | null) => {
+    setArchErr(null);
+    setArchMsg(null);
+    if (!target) { setArchErr('Аввал журнални танланг'); return; }
+    if (!files || files.length === 0) return;
+    const list = Array.from(files);
+    try {
+      const r = await uploadPhotos(Number(target), list, null, (done) => setArchProgress(`${done} / ${list.length}`));
+      setArchMsg(summary(r));
+      q.reload();
+    } catch (e) {
+      setArchErr(String((e as Error).message ?? e));
+    }
+    setArchProgress(null);
+  };
   const download = (r: JournalRow) =>
     act.run(async () => {
       const detail = await api<JournalDetail>('GET', `/journals/${r.id}`);
@@ -261,6 +311,28 @@ export function JournalReportsPage() {
       <Loaded q={q}>
         {(rows) => (
           <div className="stack">
+            <div className="card form">
+              <Field label="Архив журнал">
+                <select value={target} onChange={(e) => setTarget(e.target.value)}>
+                  <option value="">— журнални танланг —</option>
+                  {rows.map((r) => <option key={r.id} value={r.id}>{JOURNAL_KINDS[r.kind].title} · № {r.number || '—'} · {r.object || '—'}</option>)}
+                </select>
+              </Field>
+              <Field label="Архив папка" hint={archProgress ? `Юкланмоқда: ${archProgress}` : 'Папкани ёки суратларни танланг · такрор суратлар автоматик ўтказилмайди'}>
+                <input
+                  type="file"
+                  accept="image/*"
+                  multiple
+                  {...({ webkitdirectory: '' } as Record<string, string>)}
+                  disabled={!target || archProgress !== null}
+                  onChange={(e) => void archive(e.target.files)}
+                />
+              </Field>
+              <div className="wide">
+                <ErrorLine text={archErr ?? ""} />
+                {archMsg && <div className="muted">{archMsg}</div>}
+              </div>
+            </div>
             {(Object.keys(JOURNAL_KINDS) as JournalKind[]).map((kind) => {
               const list = rows.filter((r) => r.kind === kind);
               const color = KIND_COLOR[kind];
@@ -321,24 +393,16 @@ function JournalBody({ j, canWrite, reload, t }: { j: JournalDetail; canWrite: b
   const removeEntry = (entryId: number) => act.run(() => api('DELETE', `/journals/entries/${entryId}`)).then(() => reload());
   const removePhoto = (photoId: number) => photoAct.run(() => api('DELETE', `/journals/photos/${photoId}`)).then(() => reload());
 
-  /** Archive attach: uploads the chosen photos one by one into this journal (the page number applies to all of them). */
+  /** Archive attach: uploads the chosen photos into this journal; repeated photos are skipped. */
   const onPhotos = async (files: FileList | null) => {
     setPhotoErr(null);
     if (!files || files.length === 0) return;
     const list = Array.from(files);
-    let done = 0;
-    for (const file of list) {
-      if (file.size > MAX_UPLOAD) { setPhotoErr(`${file.name}: 1,9 MB дан катта, ўтказиб юборилди`); done += 1; setProgress(`${done} / ${list.length}`); continue; }
-      const data = await new Promise<string>((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => resolve(reader.result as string);
-        reader.onerror = () => reject(reader.error);
-        reader.readAsDataURL(file);
-      });
-      const ok = await photoAct.run(() => api('POST', `/journals/${j.id}/photos`, { name: file.name, page: photoPage || null, data }));
-      done += 1;
-      setProgress(`${done} / ${list.length}`);
-      if (!ok) break;
+    try {
+      const r = await uploadPhotos(j.id, list, photoPage || null, (done) => setProgress(`${done} / ${list.length}`));
+      setPhotoErr(summary(r));
+    } catch (e) {
+      setPhotoErr(String((e as Error).message ?? e));
     }
     setProgress(null);
     setPhotoPage('');

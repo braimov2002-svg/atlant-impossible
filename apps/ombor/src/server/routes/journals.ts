@@ -202,11 +202,16 @@ app.post('/:id/photos', writers, async (c) => {
   if (!m) bad('invalid:image');
   const bin = Uint8Array.from(atob(m![2]), (ch) => ch.charCodeAt(0));
   if (bin.length === 0 || bin.length > MAX_PHOTO) bad('photo_too_large');
+  // Content hash: the same photo sent twice is not stored again.
+  const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', bin));
+  const hash = Array.from(digest, (x) => x.toString(16).padStart(2, '0')).join('');
+  const dup = await first<{ id: number }>(c.env.DB, 'SELECT id FROM journal_photos WHERE journal_id = ? AND key = ?', id, hash);
+  if (dup) return c.json({ id: dup.id, duplicate: true });
   const page = b.page === undefined || b.page === null || b.page === '' ? null : Math.trunc(Number(b.page)) || null;
   const res = await c.env.DB.prepare(
     'INSERT INTO journal_photos (journal_id, page, name, key, mime, size, data) VALUES (?, ?, ?, ?, ?, ?, ?)',
-  ).bind(id, page, text(b.name, 200), '', m![1], bin.length, bin).run();
-  return c.json({ id: res.meta.last_row_id });
+  ).bind(id, page, text(b.name, 200), hash, m![1], bin.length, bin).run();
+  return c.json({ id: res.meta.last_row_id, duplicate: false });
 });
 
 export default app;

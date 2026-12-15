@@ -4,7 +4,7 @@ import { latinName } from '../filename';
 import { JOURNAL_KINDS, canWriteJournal, type JournalField, type JournalKind } from '../../shared/journals';
 import { api } from '../api';
 import type { Tr } from '../i18n';
-import { ErrorLine, Empty, Field, Icon, Loaded, PageHead, useAction, useApp, useLoad } from '../ui';
+import { ErrorLine, Empty, Field, Icon, Loaded, PageHead, Suggest, useAction, useApp, useLoad } from '../ui';
 
 type JournalRow = { id: number; kind: JournalKind; number: string; object: string; created_at: string; entries: number; photos: number };
 type Entry = { id: number; page: number | null; date: string | null; data: Record<string, string | number | null> };
@@ -382,6 +382,33 @@ function JournalBody({ j, canWrite, reload, t }: { j: JournalDetail; canWrite: b
   const [photoErr, setPhotoErr] = useState<string | null>(null);
   const act = useAction();
   const photoAct = useAction();
+  // Suggestion lists for the entry form: suppliers (with STIR), units and material names, concrete grades.
+  const suppliers = useLoad(() => api<{ id: number; name: string; stir: string }[]>('GET', '/suppliers'), []);
+  const names = useLoad(() => api<{ name: string; unit: string }[]>('GET', '/names'), []);
+  const grades = useLoad(() => api<{ id: number; name: string }[]>('GET', '/concrete/grades'), []);
+  const units = Array.from(new Set((names.data ?? []).map((n) => n.unit).filter(Boolean)));
+  const materialOptions = Array.from(new Set([
+    ...(names.data ?? []).map((n) => n.name),
+    ...(j.kind === 'incoming_control' ? (grades.data ?? []).map((g) => g.name) : []),
+  ]));
+  const optionsFor = (key: string): string[] | null => {
+    if (key === 'supplier') return (suppliers.data ?? []).map((s) => s.name);
+    if (key === 'unit') return units;
+    if (key === 'material') return materialOptions;
+    if (key === 'grade') return (grades.data ?? []).map((g) => g.name);
+    return null;
+  };
+
+  /** Sets one field; choosing a supplier fills its STIR automatically. */
+  const setField = (key: string, value: string) =>
+    setForm((prev) => {
+      const next = { ...prev, [key]: value };
+      if (key === 'supplier') {
+        const s = (suppliers.data ?? []).find((x) => x.name === value);
+        if (s?.stir) next.supplier_stir = s.stir;
+      }
+      return next;
+    });
 
   const save = () => {
     const data: Record<string, string | number | null> = {};
@@ -418,16 +445,28 @@ function JournalBody({ j, canWrite, reload, t }: { j: JournalDetail; canWrite: b
           <Field label="Саҳифа">
             <input inputMode="numeric" value={page} onChange={(e) => setPage(e.target.value)} />
           </Field>
-          {j.fields.map((field) => (
-            <Field key={field.key} label={field.label}>
-              <input
-                type={field.type === 'date' ? 'date' : 'text'}
-                inputMode={field.type === 'number' ? 'decimal' : undefined}
-                value={form[field.key] ?? ''}
-                onChange={(e) => setForm({ ...form, [field.key]: e.target.value })}
-              />
-            </Field>
-          ))}
+          {j.fields.map((field) => {
+            const options = optionsFor(field.key);
+            return (
+              <Field key={field.key} label={field.label}>
+                {options ? (
+                  <Suggest
+                    id={`jf-${j.id}-${field.key}`}
+                    value={form[field.key] ?? ''}
+                    options={options}
+                    onChange={(v) => setField(field.key, v)}
+                  />
+                ) : (
+                  <input
+                    type={field.type === 'date' ? 'date' : 'text'}
+                    inputMode={field.type === 'number' ? 'decimal' : undefined}
+                    value={form[field.key] ?? ''}
+                    onChange={(e) => setField(field.key, e.target.value)}
+                  />
+                )}
+              </Field>
+            );
+          })}
           <div className="wide">
             <ErrorLine text={act.error} />
             <button className="btn primary" disabled={act.busy}>{t('save')}</button>

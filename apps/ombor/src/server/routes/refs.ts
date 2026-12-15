@@ -69,7 +69,7 @@ app.post('/objects/:id/merge', only('boss'), async (c) => {
 });
 
 app.get('/suppliers', async (c) =>
-  c.json(await cached(c.env.DB, 'suppliers', () => all(c.env.DB, 'SELECT id, name FROM suppliers ORDER BY name'))),
+  c.json(await cached(c.env.DB, 'suppliers', () => all(c.env.DB, 'SELECT id, name, stir FROM suppliers ORDER BY name'))),
 );
 
 // Every material name already used, with its unit. The browser keeps the

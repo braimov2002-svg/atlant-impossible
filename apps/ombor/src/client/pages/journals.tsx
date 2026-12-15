@@ -12,6 +12,14 @@ type JournalDetail = { id: number; kind: JournalKind; number: string; object: st
 const MAX_UPLOAD = 1_900_000;
 const WRITERS = ['admin', 'warehouse', 'foreman', 'master'];
 
+/** Each journal kind gets its own colour on the list: a bar and a soft background. */
+const KIND_COLOR: Record<JournalKind, { bar: string; bg: string }> = {
+  incoming_control: { bar: '#1d4ed8', bg: '#eff6ff' },
+  concrete: { bar: '#b45309', bg: '#fffbeb' },
+  welding: { bar: '#be123c', bg: '#fff1f2' },
+  general: { bar: '#15803d', bg: '#f0fdf4' },
+};
+
 /** Journals list: the four site journals, each with its entries and photos. */
 export function JournalsPage() {
   const { user, t } = useApp();
@@ -52,12 +60,27 @@ export function JournalsPage() {
           rows.length === 0 ? (
             <Empty />
           ) : (
-            <div className="stack">
+            <div className="stack" style={{ gap: 14 }}>
               {rows.map((j) => (
-                <a key={j.id} href={`#/journals/${j.id}`} className="card" style={{ textDecoration: 'none', color: 'inherit' }}>
-                  <strong>{JOURNAL_KINDS[j.kind].title}</strong>
-                  <div className="muted">№ {j.number || '—'} · {j.object || '—'}</div>
-                  <div className="muted">Ёзувлар: {j.entries} · Суратлар: {j.photos}</div>
+                <a
+                  key={j.id}
+                  href={`#/journals/${j.id}`}
+                  className="card"
+                  style={{
+                    display: 'block',
+                    width: '100%',
+                    boxSizing: 'border-box',
+                    padding: '18px 20px',
+                    marginBottom: 0,
+                    textDecoration: 'none',
+                    color: 'inherit',
+                    borderLeft: `8px solid ${KIND_COLOR[j.kind].bar}`,
+                    background: KIND_COLOR[j.kind].bg,
+                  }}
+                >
+                  <strong style={{ display: 'block', fontSize: 19, color: KIND_COLOR[j.kind].bar, marginBottom: 6 }}>{JOURNAL_KINDS[j.kind].title}</strong>
+                  <div style={{ fontSize: 16 }}>№ {j.number || '—'} · {j.object || '—'}</div>
+                  <div style={{ fontSize: 16, marginTop: 4 }}>Ёзувлар: <b>{j.entries}</b> · Суратлар: <b>{j.photos}</b></div>
                 </a>
               ))}
             </div>

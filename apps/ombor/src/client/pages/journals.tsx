@@ -105,69 +105,163 @@ const PERIODS: { kind: PeriodKind; title: string }[] = [
 /** Period key of an ISO date (YYYY-MM-DD) for the given period kind; unknown dates go to "—". */
 function periodKey(iso: string | null, kind: PeriodKind): string {
   if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return '—';
-  const [y, m] = [iso.slice(0, 4), Number(iso.slice(5, 7))];
+  const y = iso.slice(0, 4);
+  const m = Number(iso.slice(5, 7));
   if (kind === 'day') return iso;
   if (kind === 'month') return `${y}-${String(m).padStart(2, '0')}`;
   if (kind === 'quarter') return `${y} · ${Math.ceil(m / 3)}-чорак`;
   if (kind === 'year') return y;
   // ISO week: Monday-based, week 1 contains the first Thursday.
   const d = new Date(`${iso}T00:00:00Z`);
-  const dayNum = (d.getUTCDay() + 6) % 7;
-  d.setUTCDate(d.getUTCDate() - dayNum + 3);
+  d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7) + 3);
   const firstThu = new Date(Date.UTC(d.getUTCFullYear(), 0, 4));
   const week = 1 + Math.round(((d.getTime() - firstThu.getTime()) / 86400000 - 3 + ((firstThu.getUTCDay() + 6) % 7)) / 7);
   return `${d.getUTCFullYear()}-Н${String(week).padStart(2, '0')}`;
 }
 
-/** Excel: the journal in five sheets (daily, weekly, monthly, quarterly, yearly). Each period gets a subtotal row, a grand total at the end. */
-async function exportJournalExcel(j: JournalDetail) {
-  const numeric = j.fields.filter((f) => f.type === 'number');
-  const headerLabels = ['№ п/п', 'Саҳ.', ...j.fields.map((f) => f.label)];
-  const columns = [8, 8, ...j.fields.map((f) => (f.type === 'number' ? 14 : 24))].map((width) => ({ width }));
-  const bold = (value: string | number) => ({ value, fontWeight: 'bold' as const });
-  const sheetRows: unknown[][] = [];
-  const sheetNames: string[] = [];
-  const sheetColumns: { width: number }[][] = [];
-  const name = `${JOURNAL_KINDS[j.kind].title} ${j.object} ${j.number}`.trim();
+type XlsxCell = string | number | Date | null | Record<string, unknown>;
+type Sheet = { name: string; rows: XlsxCell[][]; columns: { width: number }[] };
 
-  for (const period of PERIODS) {
-    const groups = new Map<string, JournalDetail['entries']>();
-    const sorted = [...j.entries].sort((a, b) => (a.date ?? '').localeCompare(b.date ?? '') || (a.page ?? 0) - (b.page ?? 0) || a.id - b.id);
-    for (const e of sorted) {
-      const k = periodKey(e.date, period.kind);
-      groups.set(k, [...(groups.get(k) ?? []), e]);
+const thin = { borderStyle: 'thin' as const };
+const headCell = (value: string) => ({ value, ...thin, fontWeight: 'bold' as const, backgroundColor: '#e5e7eb', wrap: true, align: 'center' as const, alignVertical: 'center' as const });
+const sumCell = (value: number | string) => ({ value, ...thin, fontWeight: 'bold' as const, backgroundColor: '#f3f4f6' });
+
+/** One entry value as an Excel cell: numbers as numbers, dates as dates, the rest as wrapped text. */
+function fieldCell(field: JournalField, v: string | number | null | undefined): XlsxCell {
+  if (v === null || v === undefined || v === '') return { value: '', ...thin };
+  if (field.type === 'number') {
+    const n = typeof v === 'number' ? v : Number(String(v).replace(',', '.'));
+    if (Number.isFinite(n)) return { value: n, type: Number, format: '#,##0.###', ...thin };
+  }
+  if (field.type === 'date' && typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v)) {
+    return { value: new Date(`${v}T00:00:00`), type: Date, format: 'dd.mm.yyyy', ...thin };
+  }
+  return { value: String(v), wrap: true, alignVertical: 'top' as const, ...thin };
+}
+
+const numberOf = (v: string | number | null | undefined): number | null => {
+  if (v === null || v === undefined || v === '') return null;
+  const n = typeof v === 'number' ? v : Number(String(v).replace(',', '.'));
+  return Number.isFinite(n) ? n : null;
+};
+
+const sortEntries = (list: Entry[]) =>
+  [...list].sort((a, b) => (a.date ?? '').localeCompare(b.date ?? '') || (a.page ?? 0) - (b.page ?? 0) || a.id - b.id);
+
+/** The journal as a printed form: title, object, header row, numbered entries, totals. Optionally grouped by period. */
+function formSheet(j: JournalDetail, name: string, groupBy: PeriodKind | null): Sheet {
+  const numeric = j.fields.filter((f) => f.type === 'number');
+  const cols = j.fields.length + 2;
+  const rows: XlsxCell[][] = [
+    [{ value: `${JOURNAL_KINDS[j.kind].title.toUpperCase()} № ${j.number || '—'}`, span: cols, fontWeight: 'bold', fontSize: 14, align: 'center' }],
+    [{ value: j.object || '—', span: cols, align: 'center' }],
+    ['№ п/п', 'Саҳ.', ...j.fields.map((f) => f.label)].map(headCell),
+  ];
+  const totals = (list: Entry[]) => {
+    const sums: XlsxCell[] = numeric.length ? j.fields.map((f) => {
+      if (f.type !== 'number') return { value: '', ...thin };
+      const total = list.reduce((acc, e) => acc + (numberOf(e.data[f.key]) ?? 0), 0);
+      return sumCell(Math.round(total * 1000) / 1000);
+    }) : [];
+    return sums;
+  };
+  const entries = sortEntries(j.entries);
+  let n = 0;
+  if (groupBy === null) {
+    for (const e of entries) {
+      n += 1;
+      rows.push([{ value: n, ...thin }, { value: e.page ?? '', ...thin }, ...j.fields.map((f) => fieldCell(f, e.data[f.key]))]);
     }
-    const rows: unknown[][] = [headerLabels.map(bold)];
-    const grand = new Map<string, number>();
-    let n = 0;
+    if (entries.length) rows.push([sumCell('ЖАМИ'), sumCell(''), ...totals(entries)]);
+  } else {
+    const groups = new Map<string, Entry[]>();
+    for (const e of entries) groups.set(periodKey(e.date, groupBy), [...(groups.get(periodKey(e.date, groupBy)) ?? []), e]);
     for (const [key, list] of groups) {
-      rows.push([bold(`${key}`), ...headerLabels.slice(1).map(() => null)]);
-      const sums = new Map<string, number>();
+      rows.push([{ value: key, span: cols, fontWeight: 'bold', backgroundColor: '#f3f4f6', ...thin }]);
       for (const e of list) {
         n += 1;
-        rows.push([
-          { value: n },
-          { value: e.page ?? null },
-          ...j.fields.map((f) => {
-            const v = e.data[f.key];
-            if (v === null || v === undefined || v === '') return null;
-            return typeof v === 'number' ? { value: v, type: Number, format: '#,##0.###' } : { value: String(v) };
-          }),
-        ]);
-        for (const f of numeric) {
-          const v = e.data[f.key];
-          if (typeof v === 'number') sums.set(f.key, (sums.get(f.key) ?? 0) + v);
-        }
+        rows.push([{ value: n, ...thin }, { value: e.page ?? '', ...thin }, ...j.fields.map((f) => fieldCell(f, e.data[f.key]))]);
       }
-      rows.push([bold('Жами'), null, ...j.fields.map((f) => (sums.has(f.key) ? { value: sums.get(f.key)!, type: Number, format: '#,##0.###', fontWeight: 'bold' as const } : null))]);
-      for (const [k2, v] of sums) grand.set(k2, (grand.get(k2) ?? 0) + v);
+      rows.push([sumCell('Жами'), sumCell(''), ...totals(list)]);
     }
-    rows.push([bold('ЖАМИ'), null, ...j.fields.map((f) => (grand.has(f.key) ? { value: grand.get(f.key)!, type: Number, format: '#,##0.###', fontWeight: 'bold' as const } : null))]);
-    sheetRows.push(rows);
-    sheetNames.push(period.title);
-    sheetColumns.push(columns);
+    if (entries.length) rows.push([sumCell('ЖАМИ'), sumCell(''), ...totals(entries)]);
   }
-  await writeXlsxFile(sheetRows as never, { sheets: sheetNames, columns: sheetColumns as never, fileName: latinName(name, 'xlsx') });
+  const columns = [{ width: 7 }, { width: 7 }, ...j.fields.map((f) => ({ width: f.type === 'number' ? 16 : f.type === 'date' ? 13 : 26 }))];
+  return { name, rows, columns };
+}
+
+/** Title sheet: journal identity and the date of this report. */
+function titulSheet(j: JournalDetail): Sheet {
+  const line = (label: string, value: XlsxCell) => [{ value: label, ...thin, fontWeight: 'bold' as const }, { value, ...thin }];
+  return {
+    name: 'Титул',
+    columns: [{ width: 30 }, { width: 48 }],
+    rows: [
+      [{ value: 'Журнал титули', span: 2, fontWeight: 'bold', fontSize: 14, align: 'center' }],
+      line('Журнал тури', JOURNAL_KINDS[j.kind].title),
+      line('Журнал рақами', j.number || '—'),
+      line('Объект', j.object || '—'),
+      line('Ёзувлар сони', j.entries.length),
+      line('Ҳисобот санаси', new Date()),
+    ],
+  };
+}
+
+/** Excel report: the printed form first, then the title sheet, then the same entries by day, week, month, quarter and year. */
+async function exportJournalExcel(j: JournalDetail) {
+  const sheets: Sheet[] = [formSheet(j, 'Jadval', null), titulSheet(j), ...PERIODS.map((p) => formSheet(j, p.title, p.kind))];
+  await writeXlsxFile(sheets.map((s) => s.rows) as never, {
+    sheets: sheets.map((s) => s.name),
+    columns: sheets.map((s) => s.columns) as never,
+    fileName: latinName(`${JOURNAL_KINDS[j.kind].title} ${j.object} ${j.number}`.trim(), 'xlsx'),
+  });
+}
+
+/** Electronic journal reports: pick one of the four journal kinds and download its Excel report. */
+export function JournalReportsPage() {
+  const q = useLoad(() => api<JournalRow[]>('GET', '/journals'), []);
+  const act = useAction();
+  const download = (r: JournalRow) =>
+    act.run(async () => {
+      const detail = await api<JournalDetail>('GET', `/journals/${r.id}`);
+      await exportJournalExcel(detail);
+      return true;
+    });
+
+  return (
+    <>
+      <PageHead back="/menu" title="Электрон журнал хисобот" sub="Журнални танланг ва тайёр жадвал кўринишида Excel хисобот олинг" />
+      <ErrorLine text={act.error} />
+      <Loaded q={q}>
+        {(rows) => (
+          <div className="stack">
+            {(Object.keys(JOURNAL_KINDS) as JournalKind[]).map((kind) => {
+              const list = rows.filter((r) => r.kind === kind);
+              const color = KIND_COLOR[kind];
+              const cards = list.length ? list : [null];
+              return cards.map((r, i) => (
+                <div key={`${kind}-${r?.id ?? i}`} className="card stack" style={{ borderLeft: `8px solid ${color.bar}`, background: color.bg, padding: '18px 20px' }}>
+                  <div style={{ fontWeight: 700, fontSize: 19 }}>{JOURNAL_KINDS[kind].title}</div>
+                  {r ? (
+                    <>
+                      <div style={{ fontSize: 16 }}>№ {r.number || '—'} · {r.object || '—'}</div>
+                      <div className="muted" style={{ fontSize: 16 }}>Ёзувлар: {r.entries} та · Суратлар: {r.photos} та</div>
+                      <div className="row" style={{ margin: 0 }}>
+                        <button className="btn primary" disabled={act.busy} onClick={() => void download(r)}>Excel хисобот</button>
+                        <a className="btn" href={`/journals/${r.id}`}>Очиш</a>
+                      </div>
+                    </>
+                  ) : (
+                    <div className="muted" style={{ fontSize: 16 }}>Ҳали бу журнал яратилмаган</div>
+                  )}
+                </div>
+              ));
+            })}
+          </div>
+        )}
+      </Loaded>
+    </>
+  );
 }
 
 /** One journal: quick entry, the entries table, and page photos. */

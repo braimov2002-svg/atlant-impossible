@@ -30,6 +30,7 @@ export function MenuPage() {
     ...(canReports(user) ? ([['/reports-hub', 'list', 'reports_hub']] as [string, string, Key][]) : []),
     ...(['admin', 'warehouse', 'foreman', 'master', 'supply'].includes(user.role) || (user.role === 'boss' && user.director) ? ([['/concrete', 'box', 'concrete_menu']] as [string, string, Key][]) : []),
     ['/journals', 'file', 'journals'],
+    ['/journal-reports', 'list', 'journal_reports'],
   ];
   const links = allLinks;
   const change = () =>

@@ -6,6 +6,50 @@ import { all, bad, first, isRole, lc, need, run, type Env } from '../db';
 const app = new Hono<Env>();
 app.use(only()); // administrators only
 
+/** A signed-in account seen within this many days counts as active. */
+export const ACTIVE_DAYS = 7;
+
+/** Account status: switched off, never signed in, active, or inactive (no sign-in for ACTIVE_DAYS). */
+export function statusOf(active: number, lastSeen: string | null, now = Date.now()): 'disabled' | 'never' | 'active' | 'inactive' {
+  if (!active) return 'disabled';
+  if (!lastSeen) return 'never';
+  const seen = Date.parse(`${lastSeen.replace(' ', 'T')}Z`); // D1 stores UTC as "YYYY-MM-DD HH:MM:SS"
+  return now - seen <= ACTIVE_DAYS * 86_400_000 ? 'active' : 'inactive';
+}
+
+app.get('/activity', async (c) => {
+  const rows = await all<{
+    id: number; login: string; name: string; role: string; active: number;
+    last_login_at: string | null; last_seen_at: string | null;
+    last_action: string | null; last_action_at: string | null; actions_7d: number;
+  }>(
+    c.env.DB,
+    `SELECT u.id, u.login, u.name, u.role, u.active, u.last_login_at, u.last_seen_at,
+            (SELECT method || ' ' || path FROM activity a WHERE a.user_id = u.id ORDER BY a.id DESC LIMIT 1) AS last_action,
+            (SELECT created_at FROM activity a WHERE a.user_id = u.id ORDER BY a.id DESC LIMIT 1) AS last_action_at,
+            (SELECT count(*) FROM activity a WHERE a.user_id = u.id AND a.created_at >= datetime('now', '-${ACTIVE_DAYS} days')) AS actions_7d
+       FROM users u ORDER BY u.active DESC, u.name`,
+  );
+  const now = Date.now();
+  return c.json(rows.map((r) => ({
+    id: r.id, login: r.login, name: r.name, role: r.role,
+    status: statusOf(r.active, r.last_seen_at, now),
+    last_login_at: r.last_login_at, last_seen_at: r.last_seen_at,
+    last_action: r.last_action, last_action_at: r.last_action_at, actions_7d: r.actions_7d,
+  })));
+});
+
+app.get('/activity/log', async (c) => {
+  const userId = Number(c.req.query('user_id'));
+  if (!userId) bad('need:user_id');
+  const limit = Math.min(Number(c.req.query('limit')) || 50, 200);
+  return c.json(await all(
+    c.env.DB,
+    'SELECT method, path, created_at FROM activity WHERE user_id = ? ORDER BY id DESC LIMIT ?',
+    userId, limit,
+  ));
+});
+
 app.get('/', async (c) =>
   c.json(await all<User>(c.env.DB, 'SELECT id, login, name, role, lang, active, director FROM users ORDER BY active DESC, name')),
 );

@@ -58,6 +58,8 @@ app.post('/login', async (c) => {
     bad('bad_login', 401);
   }
   await run(c.env.DB, 'UPDATE users SET fails = 0, locked_until = NULL WHERE id = ?', u!.id);
+  await run(c.env.DB, `UPDATE users SET last_login_at = datetime('now'), last_seen_at = datetime('now') WHERE id = ?`, u!.id);
+  await run(c.env.DB, 'INSERT INTO activity (user_id, method, path) VALUES (?, ?, ?)', u!.id, 'POST', '/auth/login');
   await startSession(c, u!.id);
   return c.json({ ok: true });
 });

@@ -73,7 +73,18 @@ export const signedIn: MiddlewareHandler<Env> = async (c, next) => {
   const user = await currentUser(c);
   if (!user) bad('unauthorized', 401);
   c.set('user', user!);
+  // Last seen, written at most once every five minutes per user.
+  await run(
+    c.env.DB,
+    `UPDATE users SET last_seen_at = datetime('now')
+      WHERE id = ? AND (last_seen_at IS NULL OR last_seen_at < datetime('now', '-5 minutes'))`,
+    user!.id,
+  );
   await next();
+  // What they changed: every successful write, with its path.
+  if (c.req.method !== 'GET' && c.res.status < 400) {
+    await run(c.env.DB, 'INSERT INTO activity (user_id, method, path) VALUES (?, ?, ?)', user!.id, c.req.method, c.req.path.slice(0, 200));
+  }
 };
 
 export const only =

@@ -21,7 +21,7 @@ export function MenuPage() {
   const act = useAction();
   const allLinks: [string, string, Key][] = [
     // The head of the warehouse hands out roles: first in his menu.
-    ...(user.role === 'admin' ? ([['/users', 'users', 'users']] as [string, string, Key][]) : []),
+    ...(user.role === 'admin' ? ([['/users', 'users', 'users'], ['/activity', 'users', 'activity']] as [string, string, Key][]) : []),
     ['/requests', 'list', 'requests'], ['/receipts', 'box', 'receipts'], ['/objects', 'building', 'objects'],
     ['/contracts', 'file', 'contracts'], ['/expenses', 'box', 'expenses'], ['/written-off', 'box', 'written_off_list'], ['/corrections', 'edit', 'corrections'], ['/supply', 'hand', 'supply'], ['/boss', 'bank', 'boss'], ['/theme', 'palette', 'theme_menu'],
     ...(user.role === 'admin' ? ([['/invoices', 'file', 'invoices'], ['/import', 'upload', 'import']] as [string, string, Key][]) : []),

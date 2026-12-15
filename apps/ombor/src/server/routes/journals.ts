@@ -84,7 +84,8 @@ app.get('/:id', async (c) => {
   return c.json({
     ...journal,
     fields: JOURNAL_KINDS[(journal as { kind: JournalKind }).kind as JournalKind].fields,
-    entries: entries.map((e) => ({ ...e, data: JSON.parse(e.data) })),
+    // The entry date lives in its own column; the form and table read it from data.
+    entries: entries.map((e) => ({ ...e, data: { ...JSON.parse(e.data), date: e.date } })),
     photos,
   });
 });

@@ -2,7 +2,7 @@ import { HTTPException } from 'hono/http-exception';
 import { ROLES, type Role, type User } from '../shared/types';
 
 export type Env = {
-  Bindings: { DB: D1Database; ASSETS: Fetcher; AI: Ai; TELEGRAM_BOT_TOKEN?: string };
+  Bindings: { DB: D1Database; ASSETS: Fetcher; AI: Ai; JOURNALS?: R2Bucket; TELEGRAM_BOT_TOKEN?: string };
   Variables: { user: User };
 };
 

@@ -19,6 +19,7 @@ import refs from './routes/refs';
 import requests from './routes/requests';
 import theme from './routes/theme';
 import users from './routes/users';
+import journals from './routes/journals';
 
 const app = new Hono<Env>().basePath('/api');
 
@@ -35,6 +36,7 @@ app.route('/contractor', contractor);
 app.route('/subcontractor', subcontractor);
 app.route('/reports', reports);
 app.route('/concrete', concrete);
+app.route('/journals', journals);
 app.route('/theme', theme);
 app.route('/dashboard', dashboard);
 app.route('/import', imports);

@@ -10,6 +10,7 @@
     "run_worker_first": ["/api/*"]
   },
   "ai": { "binding": "AI" },
+  "r2_buckets": [{ "binding": "JOURNALS", "bucket_name": "ombor-journals" }],
   "d1_databases": [
     {
       "binding": "DB",

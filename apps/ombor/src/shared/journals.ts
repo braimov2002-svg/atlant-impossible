@@ -91,3 +91,10 @@ export const JOURNAL_ACCESS: Record<JournalKind, string[]> = {
 
 export const canOpenJournal = (role: string, kind: unknown): boolean =>
   role === 'admin' || (isJournalKind(kind) && JOURNAL_ACCESS[kind].includes(role));
+
+/** A director (boss account with the director flag) reads every journal and every object but writes nothing. */
+export const canReadJournal = (role: string, director: boolean, kind: unknown): boolean =>
+  director || canOpenJournal(role, kind);
+
+export const canWriteJournal = (role: string, director: boolean, kind: unknown): boolean =>
+  !director && canOpenJournal(role, kind);

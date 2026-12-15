@@ -1,13 +1,17 @@
 import { Hono } from 'hono';
 import { only } from '../auth';
-import { JOURNAL_KINDS, canOpenJournal, isJournalKind, type JournalField, type JournalKind } from '../../shared/journals';
+import { JOURNAL_KINDS, canReadJournal, canWriteJournal, isJournalKind, type JournalField, type JournalKind } from '../../shared/journals';
 import { all, bad, first, run, text, type Env } from '../db';
 
 const app = new Hono<Env>();
 // Writing: warehouse, foreman, section head and project head (administrators always); which journal each may open is checked per kind.
 const writers = only('warehouse', 'foreman', 'master', 'boss');
-const roleOf = (c: { get: (k: 'user') => { role: string } }) => c.get('user').role;
+type Who = { get: (k: 'user') => { role: string; director?: number | boolean | null } };
+const whoRole = (c: Who) => c.get('user').role;
+const whoDirector = (c: Who) => !!c.get('user').director;
 const forbid = (ok: boolean) => { if (!ok) bad('forbidden', 403); };
+const mayRead = (c: Who, kind: string) => canReadJournal(whoRole(c), whoDirector(c), kind);
+const mayWrite = (c: Who, kind: string) => canWriteJournal(whoRole(c), whoDirector(c), kind);
 
 const MAX_PHOTO = 1_900_000; // bytes; photos live in a D1 row, which holds up to ~2 MB
 
@@ -38,13 +42,13 @@ app.get('/', async (c) => {
             (SELECT count(*) FROM journal_photos p WHERE p.journal_id = j.id) AS photos
        FROM journals j ORDER BY j.kind, j.number, j.id`,
   );
-  return c.json(rows.filter((r) => canOpenJournal(roleOf(c), r.kind)));
+  return c.json(rows.filter((r) => mayRead(c, r.kind)));
 });
 
 app.post('/', writers, async (c) => {
   const b = await c.req.json();
   if (!isJournalKind(b.kind)) bad('invalid:kind');
-  forbid(canOpenJournal(roleOf(c), b.kind));
+  forbid(mayWrite(c, b.kind));
   const res = await run(
     c.env.DB,
     'INSERT INTO journals (kind, number, object, created_by) VALUES (?, ?, ?, ?)',
@@ -81,7 +85,7 @@ app.get('/photos/:id', async (c) => {
     Number(c.req.param('id')),
   );
   if (!row || !row!.data) bad('not_found', 404);
-  forbid(canOpenJournal(roleOf(c), row!.kind));
+  forbid(mayRead(c, row!.kind));
   return new Response(row!.data, { headers: { 'content-type': row!.mime, 'cache-control': 'private, max-age=3600' } });
 });
 
@@ -90,7 +94,7 @@ app.delete('/photos/:id', writers, async (c) => {
   const owner = await first<{ kind: string }>(
     c.env.DB, 'SELECT j.kind FROM journal_photos p JOIN journals j ON j.id = p.journal_id WHERE p.id = ?', id,
   );
-  if (owner) forbid(canOpenJournal(roleOf(c), owner.kind));
+  if (owner) forbid(mayWrite(c, owner.kind));
   const res = await run(c.env.DB, 'DELETE FROM journal_photos WHERE id = ?', id);
   if (!res.meta.changes) bad('not_found', 404);
   return c.json({ ok: true });
@@ -102,7 +106,7 @@ app.get('/:id', async (c) => {
     c.env.DB, 'SELECT id, kind, number, object, created_at FROM journals WHERE id = ?', id,
   );
   if (!journal) bad('not_found', 404);
-  forbid(canOpenJournal(roleOf(c), journal!.kind));
+  forbid(mayRead(c, journal!.kind));
   const entries = await all<{ id: number; page: number | null; date: string | null; data: string }>(
     c.env.DB,
     'SELECT id, page, date, data FROM journal_entries WHERE journal_id = ? ORDER BY date, page, id',
@@ -125,7 +129,7 @@ app.get('/:id', async (c) => {
 app.put('/:id', writers, async (c) => {
   const id = Number(c.req.param('id'));
   const owner = await first<{ kind: string }>(c.env.DB, 'SELECT kind FROM journals WHERE id = ?', id);
-  if (owner) forbid(canOpenJournal(roleOf(c), owner.kind));
+  if (owner) forbid(mayWrite(c, owner.kind));
   const b = await c.req.json();
   const res = await run(
     c.env.DB,
@@ -139,7 +143,7 @@ app.put('/:id', writers, async (c) => {
 app.delete('/:id', writers, async (c) => {
   const id = Number(c.req.param('id'));
   const owner = await first<{ kind: string }>(c.env.DB, 'SELECT kind FROM journals WHERE id = ?', id);
-  if (owner) forbid(canOpenJournal(roleOf(c), owner.kind));
+  if (owner) forbid(mayWrite(c, owner.kind));
   const res = await run(c.env.DB, 'DELETE FROM journals WHERE id = ?', id);
   if (!res.meta.changes) bad('not_found', 404);
   return c.json({ ok: true });
@@ -149,7 +153,7 @@ app.post('/:id/entries', writers, async (c) => {
   const id = Number(c.req.param('id'));
   const journal = await first<{ kind: string }>(c.env.DB, 'SELECT kind FROM journals WHERE id = ?', id);
   if (!journal) bad('not_found', 404);
-  forbid(canOpenJournal(roleOf(c), journal!.kind));
+  forbid(mayWrite(c, journal!.kind));
   const b = await c.req.json();
   const data = cleanData(journal!.kind as JournalKind, b.data);
   const page = b.page === undefined || b.page === null || b.page === '' ? null : Math.trunc(Number(b.page)) || null;
@@ -169,7 +173,7 @@ app.put('/entries/:entryId', writers, async (c) => {
     entryId,
   );
   if (!row) bad('not_found', 404);
-  forbid(canOpenJournal(roleOf(c), row!.kind));
+  forbid(mayWrite(c, row!.kind));
   const b = await c.req.json();
   const data = cleanData(row!.kind as JournalKind, b.data);
   await run(c.env.DB, 'UPDATE journal_entries SET date = ?, data = ? WHERE id = ?', entryDate(data), JSON.stringify(data), entryId);
@@ -181,7 +185,7 @@ app.delete('/entries/:entryId', writers, async (c) => {
   const owner = await first<{ kind: string }>(
     c.env.DB, 'SELECT j.kind FROM journal_entries e JOIN journals j ON j.id = e.journal_id WHERE e.id = ?', entryId,
   );
-  if (owner) forbid(canOpenJournal(roleOf(c), owner.kind));
+  if (owner) forbid(mayWrite(c, owner.kind));
   const res = await run(c.env.DB, 'DELETE FROM journal_entries WHERE id = ?', entryId);
   if (!res.meta.changes) bad('not_found', 404);
   return c.json({ ok: true });
@@ -192,7 +196,7 @@ app.post('/:id/photos', writers, async (c) => {
   const id = Number(c.req.param('id'));
   const journal = await first<{ kind: string }>(c.env.DB, 'SELECT kind FROM journals WHERE id = ?', id);
   if (!journal) bad('not_found', 404);
-  forbid(canOpenJournal(roleOf(c), journal!.kind));
+  forbid(mayWrite(c, journal!.kind));
   const b = await c.req.json();
   const m = typeof b.data === 'string' ? /^data:(image\/(?:jpeg|png|webp));base64,(.+)$/.exec(b.data) : null;
   if (!m) bad('invalid:image');

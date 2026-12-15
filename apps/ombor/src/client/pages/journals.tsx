@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import writeXlsxFile from 'write-excel-file';
 import { latinName } from '../filename';
-import { JOURNAL_KINDS, canOpenJournal, type JournalField, type JournalKind } from '../../shared/journals';
+import { JOURNAL_KINDS, canWriteJournal, type JournalField, type JournalKind } from '../../shared/journals';
 import { api } from '../api';
 import type { Tr } from '../i18n';
 import { ErrorLine, Empty, Field, Icon, Loaded, PageHead, useAction, useApp, useLoad } from '../ui';
@@ -29,7 +29,7 @@ export function JournalsPage() {
   const [creating, setCreating] = useState(false);
   const [f, setF] = useState({ kind: 'incoming_control' as JournalKind, number: '', object: '' });
   const act = useAction();
-  const canWrite = WRITERS.includes(user.role);
+  const canWrite = WRITERS.includes(user.role) && !user.director;
   const create = () =>
     act.run(() => api('POST', '/journals', f)).then((ok) => { if (ok) { setCreating(false); setF({ kind: f.kind, number: '', object: '' }); q.reload(); } });
   const objects = useLoad(() => api<{ id: number; name: string; active: number }[]>('GET', '/objects'), []);
@@ -49,7 +49,7 @@ export function JournalsPage() {
         <form className="card form" onSubmit={(e) => { e.preventDefault(); void create(); }}>
           <Field label="Журнал тури">
             <select value={f.kind} onChange={(e) => setF({ ...f, kind: e.target.value as JournalKind })}>
-              {(Object.keys(JOURNAL_KINDS) as JournalKind[]).filter((k) => canOpenJournal(user.role, k)).map((k) => <option key={k} value={k}>{JOURNAL_KINDS[k].title}</option>)}
+              {(Object.keys(JOURNAL_KINDS) as JournalKind[]).filter((k) => canWriteJournal(user.role, !!user.director, k)).map((k) => <option key={k} value={k}>{JOURNAL_KINDS[k].title}</option>)}
             </select>
           </Field>
           <Field label="Журнал рақами"><input value={f.number} onChange={(e) => setF({ ...f, number: e.target.value })} /></Field>
@@ -294,7 +294,7 @@ export function JournalPage({ id }: { id: number }) {
   const canWrite = WRITERS.includes(user.role);
   return (
     <Loaded q={q}>
-      {(j) => <JournalBody j={j} canWrite={canWrite && canOpenJournal(user.role, j.kind)} reload={q.reload} t={t} />}
+      {(j) => <JournalBody j={j} canWrite={canWrite && canWriteJournal(user.role, !!user.director, j.kind)} reload={q.reload} t={t} />}
     </Loaded>
   );
 }

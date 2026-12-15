@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import writeXlsxFile from 'write-excel-file';
+import { latinName } from '../filename';
 import { JOURNAL_KINDS, type JournalField, type JournalKind } from '../../shared/journals';
 import { api } from '../api';
 import type { Tr } from '../i18n';
@@ -91,6 +93,23 @@ export function JournalsPage() {
   );
 }
 
+/** The whole journal as one Excel sheet: № п/п, page, then every field in the form's order. */
+async function exportJournalExcel(j: JournalDetail) {
+  const header = [{ value: '№ п/п', fontWeight: 'bold' as const }, { value: 'Саҳ.', fontWeight: 'bold' as const }, ...j.fields.map((f) => ({ value: f.label, fontWeight: 'bold' as const }))];
+  const body = j.entries.map((e, i) => [
+    { value: i + 1 },
+    { value: e.page ?? null },
+    ...j.fields.map((f) => {
+      const v = e.data[f.key];
+      if (v === null || v === undefined || v === '') return null;
+      return typeof v === 'number' ? { value: v, type: Number, format: '#,##0.###' } : { value: String(v) };
+    }),
+  ]);
+  const widths = [8, 8, ...j.fields.map((f) => (f.type === 'number' ? 14 : 24))];
+  const name = `${JOURNAL_KINDS[j.kind].title} ${j.object} ${j.number}`.trim();
+  await writeXlsxFile([header, ...body] as never, { columns: widths.map((width) => ({ width })), fileName: latinName(name, 'xlsx') });
+}
+
 /** One journal: quick entry, the entries table, and page photos. */
 export function JournalPage({ id }: { id: number }) {
   const { user, t } = useApp();
@@ -161,7 +180,10 @@ function JournalBody({ j, canWrite, reload, t }: { j: JournalDetail; canWrite: b
       )}
 
       <div className="card stack">
-        <h2 style={{ margin: 0 }}>Ёзувлар</h2>
+        <div className="row" style={{ margin: 0, justifyContent: 'space-between' }}>
+          <h2 style={{ margin: 0 }}>Ёзувлар</h2>
+          <button className="btn" onClick={() => void exportJournalExcel(j)}>Excel</button>
+        </div>
         {j.entries.length === 0 ? (
           <Empty />
         ) : (

@@ -93,21 +93,81 @@ export function JournalsPage() {
   );
 }
 
-/** The whole journal as one Excel sheet: № п/п, page, then every field in the form's order. */
+type PeriodKind = 'day' | 'week' | 'month' | 'quarter' | 'year';
+const PERIODS: { kind: PeriodKind; title: string }[] = [
+  { kind: 'day', title: 'Кунлик' },
+  { kind: 'week', title: 'Ҳафталик' },
+  { kind: 'month', title: 'Ойлик' },
+  { kind: 'quarter', title: 'Чораклик' },
+  { kind: 'year', title: 'Йиллик' },
+];
+
+/** Period key of an ISO date (YYYY-MM-DD) for the given period kind; unknown dates go to "—". */
+function periodKey(iso: string | null, kind: PeriodKind): string {
+  if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return '—';
+  const [y, m] = [iso.slice(0, 4), Number(iso.slice(5, 7))];
+  if (kind === 'day') return iso;
+  if (kind === 'month') return `${y}-${String(m).padStart(2, '0')}`;
+  if (kind === 'quarter') return `${y} · ${Math.ceil(m / 3)}-чорак`;
+  if (kind === 'year') return y;
+  // ISO week: Monday-based, week 1 contains the first Thursday.
+  const d = new Date(`${iso}T00:00:00Z`);
+  const dayNum = (d.getUTCDay() + 6) % 7;
+  d.setUTCDate(d.getUTCDate() - dayNum + 3);
+  const firstThu = new Date(Date.UTC(d.getUTCFullYear(), 0, 4));
+  const week = 1 + Math.round(((d.getTime() - firstThu.getTime()) / 86400000 - 3 + ((firstThu.getUTCDay() + 6) % 7)) / 7);
+  return `${d.getUTCFullYear()}-Н${String(week).padStart(2, '0')}`;
+}
+
+/** Excel: the journal in five sheets (daily, weekly, monthly, quarterly, yearly). Each period gets a subtotal row, a grand total at the end. */
 async function exportJournalExcel(j: JournalDetail) {
-  const header = [{ value: '№ п/п', fontWeight: 'bold' as const }, { value: 'Саҳ.', fontWeight: 'bold' as const }, ...j.fields.map((f) => ({ value: f.label, fontWeight: 'bold' as const }))];
-  const body = j.entries.map((e, i) => [
-    { value: i + 1 },
-    { value: e.page ?? null },
-    ...j.fields.map((f) => {
-      const v = e.data[f.key];
-      if (v === null || v === undefined || v === '') return null;
-      return typeof v === 'number' ? { value: v, type: Number, format: '#,##0.###' } : { value: String(v) };
-    }),
-  ]);
-  const widths = [8, 8, ...j.fields.map((f) => (f.type === 'number' ? 14 : 24))];
+  const numeric = j.fields.filter((f) => f.type === 'number');
+  const headerLabels = ['№ п/п', 'Саҳ.', ...j.fields.map((f) => f.label)];
+  const columns = [8, 8, ...j.fields.map((f) => (f.type === 'number' ? 14 : 24))].map((width) => ({ width }));
+  const bold = (value: string | number) => ({ value, fontWeight: 'bold' as const });
+  const sheetRows: unknown[][] = [];
+  const sheetNames: string[] = [];
+  const sheetColumns: { width: number }[][] = [];
   const name = `${JOURNAL_KINDS[j.kind].title} ${j.object} ${j.number}`.trim();
-  await writeXlsxFile([header, ...body] as never, { columns: widths.map((width) => ({ width })), fileName: latinName(name, 'xlsx') });
+
+  for (const period of PERIODS) {
+    const groups = new Map<string, JournalDetail['entries']>();
+    const sorted = [...j.entries].sort((a, b) => (a.date ?? '').localeCompare(b.date ?? '') || (a.page ?? 0) - (b.page ?? 0) || a.id - b.id);
+    for (const e of sorted) {
+      const k = periodKey(e.date, period.kind);
+      groups.set(k, [...(groups.get(k) ?? []), e]);
+    }
+    const rows: unknown[][] = [headerLabels.map(bold)];
+    const grand = new Map<string, number>();
+    let n = 0;
+    for (const [key, list] of groups) {
+      rows.push([bold(`${key}`), ...headerLabels.slice(1).map(() => null)]);
+      const sums = new Map<string, number>();
+      for (const e of list) {
+        n += 1;
+        rows.push([
+          { value: n },
+          { value: e.page ?? null },
+          ...j.fields.map((f) => {
+            const v = e.data[f.key];
+            if (v === null || v === undefined || v === '') return null;
+            return typeof v === 'number' ? { value: v, type: Number, format: '#,##0.###' } : { value: String(v) };
+          }),
+        ]);
+        for (const f of numeric) {
+          const v = e.data[f.key];
+          if (typeof v === 'number') sums.set(f.key, (sums.get(f.key) ?? 0) + v);
+        }
+      }
+      rows.push([bold('Жами'), null, ...j.fields.map((f) => (sums.has(f.key) ? { value: sums.get(f.key)!, type: Number, format: '#,##0.###', fontWeight: 'bold' as const } : null))]);
+      for (const [k2, v] of sums) grand.set(k2, (grand.get(k2) ?? 0) + v);
+    }
+    rows.push([bold('ЖАМИ'), null, ...j.fields.map((f) => (grand.has(f.key) ? { value: grand.get(f.key)!, type: Number, format: '#,##0.###', fontWeight: 'bold' as const } : null))]);
+    sheetRows.push(rows);
+    sheetNames.push(period.title);
+    sheetColumns.push(columns);
+  }
+  await writeXlsxFile(sheetRows as never, { sheets: sheetNames, columns: sheetColumns as never, fileName: latinName(name, 'xlsx') });
 }
 
 /** One journal: quick entry, the entries table, and page photos. */

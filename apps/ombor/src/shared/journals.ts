@@ -79,3 +79,15 @@ export const JOURNAL_KINDS: Record<JournalKind, { title: string; fields: Journal
 
 export const isJournalKind = (v: unknown): v is JournalKind =>
   typeof v === 'string' && Object.prototype.hasOwnProperty.call(JOURNAL_KINDS, v);
+
+/** Roles that may open a journal kind (administrators may open all). The warehouse keeper gets incoming control only;
+ *  the foreman, the section head and the project head get the three works journals. */
+export const JOURNAL_ACCESS: Record<JournalKind, string[]> = {
+  incoming_control: ['warehouse'],
+  concrete: ['foreman', 'master', 'boss'],
+  welding: ['foreman', 'master', 'boss'],
+  general: ['foreman', 'master', 'boss'],
+};
+
+export const canOpenJournal = (role: string, kind: unknown): boolean =>
+  role === 'admin' || (isJournalKind(kind) && JOURNAL_ACCESS[kind].includes(role));

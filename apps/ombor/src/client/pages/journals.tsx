@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import writeXlsxFile from 'write-excel-file';
 import { latinName } from '../filename';
-import { JOURNAL_KINDS, type JournalField, type JournalKind } from '../../shared/journals';
+import { JOURNAL_KINDS, canOpenJournal, type JournalField, type JournalKind } from '../../shared/journals';
 import { api } from '../api';
 import type { Tr } from '../i18n';
 import { ErrorLine, Empty, Field, Icon, Loaded, PageHead, useAction, useApp, useLoad } from '../ui';
@@ -12,7 +12,7 @@ type Photo = { id: number; page: number | null; name: string; mime: string; size
 type JournalDetail = { id: number; kind: JournalKind; number: string; object: string; fields: JournalField[]; entries: Entry[]; photos: Photo[] };
 
 const MAX_UPLOAD = 1_900_000;
-const WRITERS = ['admin', 'warehouse', 'foreman', 'master'];
+const WRITERS = ['admin', 'warehouse', 'foreman', 'master', 'boss'];
 
 /** Each journal kind gets its own colour on the list: a bar and a soft background. */
 const KIND_COLOR: Record<JournalKind, { bar: string; bg: string }> = {
@@ -32,6 +32,12 @@ export function JournalsPage() {
   const canWrite = WRITERS.includes(user.role);
   const create = () =>
     act.run(() => api('POST', '/journals', f)).then((ok) => { if (ok) { setCreating(false); setF({ kind: f.kind, number: '', object: '' }); q.reload(); } });
+  const objects = useLoad(() => api<{ id: number; name: string; active: number }[]>('GET', '/objects'), []);
+  const [objectId, setObjectId] = useState('');
+  const attach = () =>
+    act.run(() => api<{ created: number }>('POST', '/journals/attach', { object_id: Number(objectId) })).then((ok) => {
+      if (ok) { setObjectId(''); q.reload(); }
+    });
 
   return (
     <>
@@ -43,7 +49,7 @@ export function JournalsPage() {
         <form className="card form" onSubmit={(e) => { e.preventDefault(); void create(); }}>
           <Field label="Журнал тури">
             <select value={f.kind} onChange={(e) => setF({ ...f, kind: e.target.value as JournalKind })}>
-              {(Object.keys(JOURNAL_KINDS) as JournalKind[]).map((k) => <option key={k} value={k}>{JOURNAL_KINDS[k].title}</option>)}
+              {(Object.keys(JOURNAL_KINDS) as JournalKind[]).filter((k) => canOpenJournal(user.role, k)).map((k) => <option key={k} value={k}>{JOURNAL_KINDS[k].title}</option>)}
             </select>
           </Field>
           <Field label="Журнал рақами"><input value={f.number} onChange={(e) => setF({ ...f, number: e.target.value })} /></Field>
@@ -57,6 +63,23 @@ export function JournalsPage() {
           </div>
         </form>
       )}
+      {user.role === 'admin' && (
+        <div className="card form">
+          <Field label="Объектни бириктириш">
+            <select value={objectId} onChange={(e) => setObjectId(e.target.value)}>
+              <option value="">— объектни танланг —</option>
+              {(objects.data ?? []).map((o) => <option key={o.id} value={o.id}>{o.name}</option>)}
+            </select>
+          </Field>
+          <div className="wide">
+            <ErrorLine text={act.error} />
+            <button className="btn primary" disabled={!objectId || act.busy} onClick={() => void attach()}>
+              Бириктириш — 4 журнал очилади
+            </button>
+          </div>
+        </div>
+      )}
+
       <Loaded q={q}>
         {(rows) =>
           rows.length === 0 ? (
@@ -271,7 +294,7 @@ export function JournalPage({ id }: { id: number }) {
   const canWrite = WRITERS.includes(user.role);
   return (
     <Loaded q={q}>
-      {(j) => <JournalBody j={j} canWrite={canWrite} reload={q.reload} t={t} />}
+      {(j) => <JournalBody j={j} canWrite={canWrite && canOpenJournal(user.role, j.kind)} reload={q.reload} t={t} />}
     </Loaded>
   );
 }

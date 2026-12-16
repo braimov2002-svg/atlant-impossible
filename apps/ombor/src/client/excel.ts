@@ -1,3 +1,4 @@
+import JSZip from 'jszip';
 import writeXlsxFile from 'write-excel-file';
 import type { Receipt, RequestDetail } from '../shared/types';
 import { api, qs } from './api';
@@ -6,8 +7,11 @@ import type { Tr } from './i18n';
 import { mapWorkbook, type Workbook } from './workbook';
 import { readSheets } from './xlsx';
 
-type Out = { value: string | number | Date | null; type?: unknown; format?: string; fontWeight?: 'bold' } | null;
-const head = (labels: string[]): Out[] => labels.map((value) => ({ value, fontWeight: 'bold' as const }));
+type Out = { value: string | number | Date | null; type?: unknown; format?: string; fontWeight?: 'bold'; backgroundColor?: string } | null;
+const head = (labels: string[], fill?: string): Out[] =>
+  labels.map((value) => ({ value, fontWeight: 'bold' as const, ...(fill ? { backgroundColor: fill } : {}) }));
+/** Light blue, for the header row of the report tables. */
+const HEADER_FILL = '#BDD7EE';
 const day = (iso: string | null): Out =>
   iso ? { value: new Date(`${iso.slice(0, 10)}T00:00:00Z`), type: Date, format: 'dd.mm.yyyy' } : null;
 const number = (value: number | null, format = '#,##0.00'): Out => (value === null ? null : { value, type: Number, format });
@@ -80,12 +84,40 @@ export type StockReportRow = {
   firm: string; object: string; name: string; unit: string; incoming: number; outgoing: number; balance: number; sum_in: number;
 };
 
-/** The stock report (subcontractor or contractor) for a period, as one sheet with a total row. */
+/** Save a blob as a file download. */
+function download(blob: Blob, fileName: string) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = fileName;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+/**
+ * write-excel-file has no autofilter, so the filter is added to the written workbook: an `autoFilter`
+ * element on the sheet and the `_FilterDatabase` name that Excel expects next to it.
+ * `ref` is the header row plus the data rows, e.g. 3..10 for columns A..H.
+ */
+async function withAutoFilter(blob: Blob, sheet: string, ref: string): Promise<Blob> {
+  const zip = await JSZip.loadAsync(blob);
+  const sheetPath = 'xl/worksheets/sheet1.xml';
+  const sheetXml = await zip.file(sheetPath)!.async('string');
+  zip.file(sheetPath, sheetXml.replace('</sheetData>', `</sheetData><autoFilter ref="${ref}"/>`));
+  const abs = ref.replace(/([A-Z]+)(\d+)/g, '$$$1$$$2');
+  const wbXml = await zip.file('xl/workbook.xml')!.async('string');
+  const name = `<definedName name="_xlnm._FilterDatabase" localSheetId="0" hidden="1">'${sheet}'!${abs}</definedName>`;
+  zip.file('xl/workbook.xml', wbXml.replace('<definedNames/>', `<definedNames>${name}</definedNames>`));
+  return zip.generateAsync({ type: 'blob', mimeType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+}
+
+/** The stock report (subcontractor or contractor) for a period, as one sheet with a total row and a filter on the table. */
 export async function exportStockReport(rows: StockReportRow[], t: Tr, firmLabel: string, from: string, to: string, name: string) {
+  const sheet = 'Hisobot';
+  const headerRow = 3;
   const out: Out[][] = [
     head([t('rep_period_title'), '', `${from} — ${to}`]),
     [],
-    head([firmLabel, t('sub_object'), t('sub_material'), t('unit'), t('rep_in'), t('rep_out'), t('rep_balance'), t('rep_sum')]),
+    head([firmLabel, t('sub_object'), t('sub_material'), t('unit'), t('rep_in'), t('rep_out'), t('rep_balance'), t('rep_sum')], HEADER_FILL),
     ...rows.map((r): Out[] => [
       { value: r.firm }, { value: r.object }, { value: r.name }, { value: r.unit },
       number(r.incoming, '#,##0.###'), number(r.outgoing, '#,##0.###'), number(r.balance, '#,##0.###'), number(r.sum_in),
@@ -94,7 +126,13 @@ export async function exportStockReport(rows: StockReportRow[], t: Tr, firmLabel
     [null, null, null, null, null, null, { value: t('rep_total'), fontWeight: 'bold' as const },
       number(rows.reduce((a, r) => a + r.sum_in, 0))],
   ];
-  await save(out, [30, 30, 40, 10, 12, 12, 12, 18], latinName(name, 'xlsx'));
+  const blob = (await writeXlsxFile(out as never, {
+    sheet,
+    columns: [30, 30, 40, 10, 12, 12, 12, 18].map((width) => ({ width })),
+  })) as Blob;
+  // The table is the header row and the data rows; the total row below it stays out of the filter.
+  const filtered = await withAutoFilter(blob, sheet, `A${headerRow}:H${headerRow + rows.length}`);
+  download(filtered, latinName(name, 'xlsx'));
 }
 
 export type ObjectReportRow = {

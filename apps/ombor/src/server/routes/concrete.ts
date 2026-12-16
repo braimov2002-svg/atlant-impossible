@@ -18,9 +18,9 @@ const FIRM = `CASE d.firm_kind WHEN 'subcontractor' THEN (SELECT name FROM subco
 
 /** Concrete in a period, optionally for one object and one kind of firm: used by the reports. */
 export async function concreteRows(db: D1Database, from: string, to: string, objectId: number, firmKind: string | null) {
-  return all<{ date: string; grade: string; qty: number; supplier: string | null; object: string | null; firm: string | null; firm_kind: string | null; firm_id: number | null; object_id: number | null }>(
+  return all<{ date: string; grade: string; qty: number; price: number; supplier: string | null; object: string | null; firm: string | null; firm_kind: string | null; firm_id: number | null; object_id: number | null }>(
     db,
-    `SELECT d.date, g.name AS grade, d.qty, s.name AS supplier, o.name AS object, d.object_id, d.firm_kind, d.firm_id, ${FIRM} AS firm
+    `SELECT d.date, g.name AS grade, d.qty, g.price, s.name AS supplier, o.name AS object, d.object_id, d.firm_kind, d.firm_id, ${FIRM} AS firm
        FROM concrete_deliveries d
        JOIN concrete_grades g ON g.id = d.grade_id
        LEFT JOIN suppliers s ON s.id = d.supplier_id

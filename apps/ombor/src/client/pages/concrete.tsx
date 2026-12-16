@@ -2,14 +2,14 @@ import { useState } from 'react';
 import { api } from '../api';
 import { exportConcrete, type ConcreteRow } from '../excel';
 import { excelDate, readFirstSheet, type Cell, type SheetRow } from '../xlsx';
-import { can, Empty, ErrorLine, Field, fmtDate, fmtQty, Icon, Loaded, PageHead, today, useAction, useApp, useLoad } from '../ui';
+import { can, Empty, ErrorLine, Field, fmtDate, fmtMoney, fmtQty, Icon, Loaded, PageHead, today, useAction, useApp, useLoad } from '../ui';
 
 type Obj = { id: number; name: string };
 type Sup = { id: number; name: string };
-type Grade = { id: number; name: string };
+type Grade = { id: number; name: string; price: number };
 type Firm = { id: number; name: string };
-type Row = ConcreteRow & { id: number; invoice_id: number | null; firm: string | null };
-type Resp = { from: string; to: string; rows: Row[]; by_grade: { grade: string; qty: number }[] };
+type Row = ConcreteRow & { id: number; invoice_id: number | null; firm: string | null; price: number; amount: number };
+type Resp = { from: string; to: string; rows: Row[]; by_grade: { grade: string; qty: number; amount: number }[] };
 
 
 const strOf = (v: Cell) => (v === null ? '' : String(v).replace(/\s+/g, ' ').trim());
@@ -63,6 +63,8 @@ export function ConcretePage() {
   );
   const act = useAction();
   const [f, setF] = useState({ date: today(), grade: '', qty: '', supplier: '', object_id: '', firm: '' });
+  // Grade prices (1 m³, with VAT) typed by the warehouse; the amounts of deliveries follow from them.
+  const [prices, setPrices] = useState<Record<number, string>>({});
   // Excel load: the file is read and shown first; nothing is saved until «Кирим қилиш».
   const [loadRows, setLoadRows] = useState<ConcreteLoadRow[] | null>(null);
   const [loadFile, setLoadFile] = useState('');
@@ -116,6 +118,10 @@ export function ConcretePage() {
       firm_kind: f.firm.startsWith('s:') ? 'subcontractor' : f.firm.startsWith('c:') ? 'contractor' : null,
       firm_id: f.firm ? Number(f.firm.slice(2)) : null,
     })).then((ok) => { if (ok) { setF({ ...f, grade: '', qty: '', supplier: '' }); setTick(tick + 1); } });
+  const savePrice = (g: Grade) =>
+    act.run(() => api('PUT', `/concrete/grades/${g.id}`, { price: Number(String(prices[g.id]).replace(',', '.')) || 0 })).then((ok) => {
+      if (ok) { setPrices((p) => { const n = { ...p }; delete n[g.id]; return n; }); setTick(tick + 1); }
+    });
   const remove = (id: number) => {
     if (!window.confirm(t('mv_delete_q'))) return;
     act.run(() => api('DELETE', `/concrete/${id}`)).then((ok) => { if (ok) setTick(tick + 1); });
@@ -214,6 +220,34 @@ export function ConcretePage() {
         </div>
       )}
 
+      {writer && (
+        <div className="card stack no-print">
+          <h2 style={{ margin: 0 }}>Бетон нархлари (1 м³, НДС билан)</h2>
+          <table className="list">
+            <tbody>
+              {(grades.data ?? []).map((g) => (
+                <tr key={g.id}>
+                  <td>{g.name}</td>
+                  <td>
+                    <input
+                      inputMode="decimal"
+                      value={prices[g.id] ?? String(g.price ?? 0)}
+                      onChange={(e) => setPrices({ ...prices, [g.id]: e.target.value })}
+                    />
+                  </td>
+                  <td>
+                    <button className="btn ghost" disabled={act.busy || prices[g.id] === undefined} onClick={() => savePrice(g)}>
+                      Сақлаш
+                    </button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <ErrorLine text={act.error} />
+        </div>
+      )}
+
       <div className="card stack no-print">
         <Field label={t('rep_from')}>
           <input type="date" value={from} onChange={(e) => setFrom(e.target.value)} />
@@ -276,9 +310,13 @@ export function ConcretePage() {
                 <table className="list">
                   <tbody>
                     {r.by_grade.map((g) => (
-                      <tr key={g.grade}><td>{g.grade}</td><td className="num">{fmtQty(g.qty)}</td></tr>
+                      <tr key={g.grade}><td>{g.grade}</td><td className="num">{fmtQty(g.qty)}</td><td className="num">{fmtMoney(g.amount)}</td></tr>
                     ))}
-                    <tr><th>{t('total')}</th><th className="num">{fmtQty(r.rows.reduce((s, x) => s + x.qty, 0))}</th></tr>
+                    <tr>
+                      <th>{t('total')}</th>
+                      <th className="num">{fmtQty(r.rows.reduce((s, x) => s + x.qty, 0))}</th>
+                      <th className="num">{fmtMoney(r.rows.reduce((s, x) => s + x.amount, 0))}</th>
+                    </tr>
                   </tbody>
                 </table>
 
@@ -286,7 +324,7 @@ export function ConcretePage() {
                 <table className="list">
                   <thead>
                     <tr>
-                      <th>{t('date')}</th><th>{t('concrete_grade')}</th><th>{t('concrete_m3')}</th>
+                      <th>{t('date')}</th><th>{t('concrete_grade')}</th><th>{t('concrete_m3')}</th><th>Нарх</th><th>Сумма, НДС билан</th>
                       <th>{t('supplier')}</th><th>{t('concrete_firm')}</th><th>{t('object')}</th><th>{t('concrete_source')}</th>{writer && <th />}
                     </tr>
                   </thead>
@@ -294,6 +332,7 @@ export function ConcretePage() {
                     {r.rows.map((x) => (
                       <tr key={x.id}>
                         <td>{fmtDate(x.date)}</td><td>{x.grade}</td><td className="num">{fmtQty(x.qty)}</td>
+                        <td className="num">{fmtMoney(x.price)}</td><td className="num">{fmtMoney(x.amount)}</td>
                         <td>{x.supplier ?? ''}</td><td>{x.firm ?? ''}</td><td>{x.object ?? ''}</td>
                         <td>{x.invoice_id ? `${t('concrete_invoice')} ${x.invoice_number ?? ''}` : t('concrete_manual')}</td>
                         {writer && (

@@ -52,8 +52,17 @@ export function concreteLines(items: unknown): { grade: string; qty: number }[] 
 }
 
 app.get('/grades', viewer, async (c) =>
-  c.json(await all(c.env.DB, 'SELECT id, name FROM concrete_grades ORDER BY name')),
+  c.json(await all(c.env.DB, 'SELECT id, name, price FROM concrete_grades ORDER BY name')),
 );
+
+/** The price of 1 m³ of a grade, with VAT: every delivery's amount is qty × this price. */
+app.put('/grades/:id', writers, async (c) => {
+  const id = num(c.req.param('id'), 'id', { min: 1 })!;
+  const b = await c.req.json();
+  const price = num(b.price ?? 0, 'price', { min: 0 })!;
+  await run(c.env.DB, 'UPDATE concrete_grades SET price = ? WHERE id = ?', price, id);
+  return c.json({ ok: true });
+});
 
 app.get('/', viewer, async (c) => {
   const today = new Date().toISOString().slice(0, 10);
@@ -66,7 +75,7 @@ app.get('/', viewer, async (c) => {
   const args = [from, to, objectId, objectId, gradeId, gradeId];
   const rows = await all(
     c.env.DB,
-    `SELECT d.id, d.date, g.name AS grade, d.qty, s.name AS supplier, o.name AS object, d.invoice_id,
+    `SELECT d.id, d.date, g.name AS grade, d.qty, g.price, d.qty * g.price AS amount, s.name AS supplier, o.name AS object, d.invoice_id,
             i.number AS invoice_number, ${FIRM} AS firm
        FROM concrete_deliveries d
        JOIN concrete_grades g ON g.id = d.grade_id
@@ -79,7 +88,7 @@ app.get('/', viewer, async (c) => {
   );
   const byGrade = await all<{ grade: string; qty: number }>(
     c.env.DB,
-    `SELECT g.name AS grade, SUM(d.qty) AS qty FROM concrete_deliveries d JOIN concrete_grades g ON g.id = d.grade_id
+    `SELECT g.name AS grade, SUM(d.qty) AS qty, SUM(d.qty * g.price) AS amount FROM concrete_deliveries d JOIN concrete_grades g ON g.id = d.grade_id
       WHERE ${where} GROUP BY g.name ORDER BY g.name`,
     ...args,
   );

@@ -5,11 +5,13 @@ import { imageDataUrl } from '../image';
 import { objectColor } from '../objcolor';
 import { Empty, ErrorLine, Field, fmtDate, fmtMoney, Icon, Loaded, PageHead, useAction, useApp, useLoad } from '../ui';
 
-/** What is read from the photo: the supplier and the contract named on it. */
+/** What is read from the photo: the supplier, the contract, its date, the specification and the goods lines. */
 interface Parsed {
   supplier: string;
   contract_no: string;
   contract_date: string | null;
+  spec_no: string;
+  items: { name: string; qty: number; price: number }[];
 }
 /** One object that received goods under the contract number, with the arrival dates and the sum. */
 interface ContractObject {
@@ -23,6 +25,26 @@ interface ContractObject {
 interface Analysis {
   contract: { number: string; date: string; supplier: string | null; object_id: number | null; object: string | null } | null;
   objects: ContractObject[];
+}
+/** A receipt that can take this счёт-фактура number (free, or already tied to it). */
+interface Candidate {
+  id: number;
+  date: string;
+  name: string;
+  qty: number;
+  price: number | null;
+  supplier: string | null;
+  contract_no: string;
+  invoice_no: string;
+  spec_no: string;
+}
+/** The suggestion for one goods line of the счёт-фактура. */
+interface MatchLine {
+  name: string;
+  qty: number;
+  ids: number[];
+  covered: boolean;
+  candidates: Candidate[];
 }
 interface SavedInvoice {
   id: number;
@@ -39,7 +61,21 @@ interface SavedInvoice {
   has_photo: number | boolean;
 }
 
-/** Счёт-фактура: the head of the warehouse reads a photo, sees where the contract's goods went, and confirms it into its own list. */
+/** One receipt with a checkbox: ticked when the head keeps it for this счёт-фактура. */
+function PickRow({ r, checked, onToggle }: { r: Candidate; checked: boolean; onToggle: () => void }) {
+  return (
+    <label className="row" style={{ margin: 0, alignItems: 'center' }}>
+      <input type="checkbox" checked={checked} onChange={onToggle} />
+      <span>
+        {fmtDate(r.date)} · {r.name} · {r.qty}
+        {r.spec_no ? ` · ${r.spec_no}` : ''}
+        {r.invoice_no ? ` · ${r.invoice_no}` : ''}
+      </span>
+    </label>
+  );
+}
+
+/** Счёт-фактура: the head of the warehouse reads a photo, sees where the contract's goods went, ticks the receipts and confirms it. */
 export function InvoicesPage() {
   const { t, user } = useApp();
   const [tick, setTick] = useState(0);
@@ -52,8 +88,21 @@ export function InvoicesPage() {
   // The photo that was read, shown beside the fields.
   const [preview, setPreview] = useState('');
   const [analysis, setAnalysis] = useState<Analysis | null>(null);
-  const [f, setF] = useState({ number: '', date: '', object_ids: [] as number[], note: '' });
+  const [f, setF] = useState({ number: '', date: '', spec_no: '', object_ids: [] as number[], note: '' });
+  const [lines, setLines] = useState<MatchLine[]>([]);
+  // The receipts ticked for this счёт-фактура (suggested first, then changed by the head).
+  const [picked, setPicked] = useState<number[]>([]);
+  // Every open receipt of the contract, when the head picks by hand.
+  const [allOpen, setAllOpen] = useState<Candidate[] | null>(null);
   const [q, setQ] = useState('');
+
+  const loadMatch = async (p: Parsed, spec: string) => {
+    const r = await api<{ lines: MatchLine[] }>('POST', '/invoices/match', {
+      contract_no: p.contract_no, supplier: p.supplier, spec_no: spec, items: p.items,
+    });
+    setLines(r.lines);
+    setPicked([...new Set(r.lines.flatMap((l) => l.ids))]);
+  };
 
   const readPhoto = async (file: File | undefined) => {
     if (!file) return;
@@ -67,13 +116,22 @@ export function InvoicesPage() {
       if (!r.invoice) { setErr(t('invoice_unreadable')); setParsed(null); setAnalysis(null); return; }
       setParsed(r.invoice);
       setAnalysis(r.analysis);
+      setAllOpen(null);
       // The objects the contract's goods went to are ticked; the head can change them.
       setF({
         number: '',
         date: '',
+        spec_no: r.invoice.spec_no ?? '',
         object_ids: (r.analysis?.objects ?? []).map((o) => o.object_id).filter((x): x is number => x !== null),
         note: '',
       });
+      try {
+        await loadMatch(r.invoice, r.invoice.spec_no ?? '');
+      } catch {
+        setLines([]);
+        setPicked([]);
+        setErr(t('invoice_match_failed'));
+      }
     } catch (e) {
       // The server's reason (e.g. invalid:image, too_large:image, network) is shown next to the message.
       const code = e instanceof Error ? e.message : '';
@@ -83,17 +141,35 @@ export function InvoicesPage() {
     }
   };
 
-  const reset = () => { setParsed(null); setAnalysis(null); setPreview(''); };
+  const rematch = () => {
+    if (!parsed) return;
+    setErr('');
+    loadMatch(parsed, f.spec_no.trim()).catch(() => setErr(t('invoice_match_failed')));
+  };
+  const loadAll = () => {
+    if (!parsed) return;
+    const qs = new URLSearchParams({ contract: parsed.contract_no, supplier: parsed.supplier, number: f.number.trim() });
+    api<Candidate[]>('GET', `/invoices/candidates?${qs.toString()}`)
+      .then((rows) => setAllOpen(rows))
+      .catch(() => setErr(t('invoice_match_failed')));
+  };
+  const toggle = (id: number) => setPicked((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id]));
+
+  const reset = () => {
+    setParsed(null); setAnalysis(null); setPreview(''); setLines([]); setPicked([]); setAllOpen(null);
+  };
   const confirm = () =>
     parsed &&
     act.run(() => api('POST', '/invoices', {
       number: f.number.trim(), date: f.date, supplier: parsed.supplier, contract_no: parsed.contract_no,
-      object_ids: f.object_ids, note: f.note, photo: preview,
+      spec_no: f.spec_no.trim(), receipt_ids: picked, object_ids: f.object_ids, note: f.note, photo: preview,
     })).then((ok) => {
-      if (ok) { reset(); setErr(''); setTick(tick + 1); }
+      if (ok) { reset(); setF({ number: '', date: '', spec_no: '', object_ids: [], note: '' }); setErr(''); setTick(tick + 1); }
     });
   const remove = (id: number) =>
     window.confirm(t('confirm_delete')) && act.run(() => api('DELETE', `/invoices/${id}`)).then((ok) => ok && setTick(tick + 1));
+
+  const pickedCount = picked.length;
 
   return (
     <>
@@ -140,6 +216,49 @@ export function InvoicesPage() {
               <Field label={t('date')}>
                 <input type="date" value={f.date} onChange={(e) => setF({ ...f, date: e.target.value })} />
               </Field>
+              <Field label={t('invoice_spec')} hint={t('invoice_spec_hint')}>
+                <input value={f.spec_no} onChange={(e) => setF({ ...f, spec_no: e.target.value })} />
+              </Field>
+
+              <div className="stack">
+                <div className="row">
+                  <strong>{t('invoice_lines')}</strong>
+                  <button className="btn ghost" onClick={rematch}>{t('invoice_rematch')}</button>
+                </div>
+                <small className="muted">{t('invoice_pick_hint')}</small>
+                {lines.length === 0 && <ErrorLine text={t('invoice_match_none')} />}
+                {lines.map((l, i) => (
+                  <div key={i} className="card stack" style={{ gap: 6, padding: 10 }}>
+                    <div className="row">
+                      <span>{l.name} · {l.qty}</span>
+                      <span className="num muted">{l.covered ? t('invoice_line_covered') : t('invoice_line_short')}</span>
+                    </div>
+                    {l.candidates.length === 0 ? (
+                      <small className="muted">{t('invoice_line_none')}</small>
+                    ) : (
+                      l.candidates.map((c) => (
+                        <PickRow key={c.id} r={c} checked={picked.includes(c.id)} onToggle={() => toggle(c.id)} />
+                      ))
+                    )}
+                  </div>
+                ))}
+                <div className="row">
+                  <button className="btn ghost" onClick={loadAll}>{t('invoice_pick_manual')}</button>
+                  <small className="muted">{t('invoice_selected')}: {pickedCount}</small>
+                </div>
+                {allOpen && (
+                  allOpen.length === 0 ? (
+                    <ErrorLine text={t('invoice_match_none')} />
+                  ) : (
+                    <div className="stack" style={{ gap: 6 }}>
+                      {allOpen.map((c) => (
+                        <PickRow key={c.id} r={c} checked={picked.includes(c.id)} onToggle={() => toggle(c.id)} />
+                      ))}
+                    </div>
+                  )
+                )}
+              </div>
+
               <Field label={t('object')} hint={t('invoice_objects_hint')}>
                 <div className="stack" style={{ gap: 6 }}>
                   {(objects.data ?? []).map((o) => (

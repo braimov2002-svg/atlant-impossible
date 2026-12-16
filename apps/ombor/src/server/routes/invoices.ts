@@ -2,6 +2,7 @@ import { Hono } from 'hono';
 import { only } from '../auth';
 import { notify, objectName } from '../telegram';
 import { all, bad, date, first, lc, need, num, refId, run, text, type Env } from '../db';
+import { suggestLine, type MatchCandidate } from '../../shared/invoiceMatch';
 import { concreteLines, saveGrade } from './concrete';
 
 // The photo is stored in the row: keep it well under D1's row size limit.
@@ -36,6 +37,43 @@ async function matchReceipts(db: D1Database, number: string) {
     last_date: rows[rows.length - 1]?.date ?? null,
     rows,
   };
+}
+
+/** A receipt that can still take a счёт-фактура number: not tied to another one. */
+interface OpenReceipt extends MatchCandidate {
+  price: number | null;
+  supplier: string | null;
+  contract_no: string;
+  invoice_no: string;
+}
+
+/**
+ * Receipts of a contract and supplier that are free or already carry this invoice number. The contract number is
+ * compared in JavaScript (it has Cyrillic letters, which SQLite's lower() does not fold); the supplier by its stored key.
+ */
+async function openReceipts(db: D1Database, contract: string, supplier: string, number: string): Promise<OpenReceipt[]> {
+  const where = ["(x.invoice_no = '' OR x.invoice_no = ?)"];
+  const params: (string | number)[] = [number];
+  const cn = contract.trim();
+  if (cn) {
+    const known = await all<{ contract_no: string }>(db, "SELECT DISTINCT contract_no FROM receipts WHERE contract_no != ''");
+    const same = known.map((r) => r.contract_no).filter((n) => lc(n) === lc(cn));
+    if (same.length === 0) return [];
+    where.push(`x.contract_no IN (${same.map(() => '?').join(', ')})`);
+    params.push(...same);
+  }
+  const sname = lc(supplier.trim());
+  if (sname) {
+    where.push('s.name_lc = ?');
+    params.push(sname);
+  }
+  return all<OpenReceipt>(
+    db,
+    `SELECT x.id, x.date, x.name, x.qty, x.price, x.spec_no, x.contract_no, x.invoice_no, s.name AS supplier
+       FROM receipts x LEFT JOIN suppliers s ON s.id = x.supplier_id
+      WHERE ${where.join(' AND ')} ORDER BY x.date, x.id LIMIT 3000`,
+    ...params,
+  );
 }
 
 /** One object that received goods under a contract number. */
@@ -103,6 +141,34 @@ app.post('/parse', admins, async (c) => {
   return c.json({ invoice: parsed, analysis: await analyzeContract(c.env.DB, parsed.contract_no) });
 });
 
+/** Suggests the receipts for each goods line of a счёт-фактура, by supplier, contract, name, quantity and specification. */
+app.post('/match', admins, async (c) => {
+  const b = await c.req.json();
+  const contract = text(b.contract_no, 60);
+  const supplier = text(b.supplier, 200);
+  const spec = text(b.spec_no, 60);
+  const lines = (Array.isArray(b.items) ? b.items : []).slice(0, 300).flatMap((i: any): { name: string; qty: number }[] => {
+    const name = text(i?.name, 300);
+    const qty = Number(i?.qty);
+    return name && Number.isFinite(qty) && qty > 0 ? [{ name, qty }] : [];
+  });
+  if (!contract && !supplier) return c.json({ lines: [] });
+  const open = await openReceipts(c.env.DB, contract, supplier, '');
+  const cands: MatchCandidate[] = open.map(({ id, date, name, qty, spec_no }) => ({ id, date, name, qty, spec_no }));
+  return c.json({
+    lines: lines.map((l: { name: string; qty: number }) => {
+      const s = suggestLine(l, cands, spec);
+      return { ...l, ids: s.ids, covered: s.covered, candidates: open.filter((o) => s.pool.some((p) => p.id === o.id)).slice(0, 30) };
+    }),
+  });
+});
+
+/** Every open receipt of a contract and supplier, for choosing by hand. */
+app.get('/candidates', admins, async (c) => {
+  const rows = await openReceipts(c.env.DB, text(c.req.query('contract'), 60), text(c.req.query('supplier'), 200), text(c.req.query('number'), 60));
+  return c.json(rows.slice(0, 300));
+});
+
 app.get('/', admins, async (c) => {
   const db = c.env.DB;
   const rows = await all<Record<string, unknown> & { id: number }>(
@@ -151,13 +217,36 @@ app.post('/', admins, async (c) => {
   const objectId = objectIds[0] ?? null;
   if (await first(c.env.DB, 'SELECT 1 FROM invoices WHERE number_lc = ?', lc(number))) bad('already_saved', 409);
   const amount = b.amount === null || b.amount === undefined || b.amount === '' ? null : num(b.amount, 'amount', { min: 0 });
+  const spec = text(b.spec_no, 60);
   const res = await run(
     c.env.DB,
-    `INSERT INTO invoices (number, number_lc, date, supplier, contract_no, object_id, amount, note, created_by)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-    number, lc(number), day, text(b.supplier, 200), text(b.contract_no, 60), objectId, amount, text(b.note, 500), c.get('user').id,
+    `INSERT INTO invoices (number, number_lc, date, supplier, contract_no, spec_no, object_id, amount, note, created_by)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    number, lc(number), day, text(b.supplier, 200), text(b.contract_no, 60), spec, objectId, amount, text(b.note, 500), c.get('user').id,
   );
   const id = res.meta.last_row_id;
+  // The receipts the head chose are tied to this invoice (and its specification); a receipt tied to another one is left alone.
+  const receiptIds = Array.isArray(b.receipt_ids)
+    ? [...new Set((b.receipt_ids as unknown[]).map(Number).filter((n) => Number.isInteger(n) && n > 0))]
+    : [];
+  for (const rid of receiptIds) {
+    const before = await first<{ id: number; name: string; invoice_no: string; spec_no: string }>(
+      c.env.DB, 'SELECT id, name, invoice_no, spec_no FROM receipts WHERE id = ? AND (invoice_no = ? OR invoice_no = ?)', rid, '', number,
+    );
+    if (!before) continue;
+    await run(
+      c.env.DB,
+      `UPDATE receipts SET invoice_no = ?, spec_no = CASE WHEN spec_no = '' THEN ? ELSE spec_no END WHERE id = ?`,
+      number, spec, rid,
+    );
+    const changes: Record<string, [unknown, unknown]> = { invoice_no: [before.invoice_no, number] };
+    if (spec && before.spec_no !== spec) changes.spec_no = [before.spec_no, spec];
+    await run(
+      c.env.DB,
+      'INSERT INTO corrections (receipt_id, action, name, changes, reason, user_id) VALUES (?, ?, ?, ?, ?, ?)',
+      rid, 'edit', before.name, JSON.stringify(changes), `Счёт-фактура ${number}`, c.get('user').id,
+    );
+  }
   for (const oid of objectIds) {
     await run(c.env.DB, 'INSERT INTO invoice_objects (invoice_id, object_id) VALUES (?, ?)', id, oid);
   }

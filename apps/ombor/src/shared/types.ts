@@ -113,6 +113,7 @@ export interface Receipt {
   buyer: string;
   contract_no: string;
   invoice_no: string;
+  spec_no: string;
   vehicle: string;
   vehicle_date: string | null;
   currency: string;

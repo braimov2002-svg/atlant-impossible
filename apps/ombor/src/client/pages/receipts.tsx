@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import type { Contract, ObjectFolder, Receipt } from '../../shared/types';
 import { api, qs } from '../api';
 import { exportReceipts } from '../excel';
+import { invoiceColor } from '../objcolor';
 import {
   can, Empty, ErrorLine, Field, fmtDate, fmtMoney, fmtQty, Icon, Loaded, PageHead, QtyHint, Suggest, today, useAction, useApp, useLoad,
 } from '../ui';
@@ -168,8 +169,11 @@ export function ReceiptsJournal({ objectId = '', missing }: { objectId?: string;
                     </tr>
                   </thead>
                   <tbody>
-                    {rows.map((x) => (
-                      <tr key={x.id}>
+                    {rows.map((x) => {
+                      // Goods tied to a счёт-фактура share its colour, so the matched arrivals stand out.
+                      const col = invoiceColor(x.invoice_no);
+                      return (
+                      <tr key={x.id} style={col ? { background: col.bg } : undefined} title={x.invoice_no ? `${t('invoice_no')}: ${x.invoice_no}${x.spec_no ? ` · ${x.spec_no}` : ''}` : undefined}>
                         <td className="main-cell">{x.name}</td>
                         <td data-l={t('date')} className="nowrap">{fmtDate(x.date)}</td>
                         <td data-l={t('code')} className="nowrap">{x.code || x.object}</td>
@@ -177,14 +181,18 @@ export function ReceiptsJournal({ objectId = '', missing }: { objectId?: string;
                         <td data-l={t('price')} className="num">{x.price ? fmtMoney(x.price) : <span className="muted">{t('no_price')}</span>}</td>
                         <td data-l={t('sum')} className="num"><b>{x.price ? fmtMoney(x.qty * x.price) : ''}</b></td>
                         <td data-l={t('supplier')}>{x.supplier}</td>
-                        <td data-l={t('contract_no')}>{x.contract_no}</td>
+                        <td data-l={t('contract_no')}>
+                          {x.contract_no}
+                          {x.invoice_no && <div className="muted" style={{ fontSize: 12 }}>{t('invoice_no')}: {x.invoice_no}{x.spec_no ? ` · ${x.spec_no}` : ''}</div>}
+                        </td>
                         <td>{mayEdit && (
                           <button className="iconbtn" aria-label={`${t('edit')}: ${x.name}`} onClick={() => { setEditing(x); window.scrollTo(0, 0); }}>
                             <Icon name="edit" size={18} />
                           </button>
                         )}</td>
                       </tr>
-                    ))}
+                      );
+                    })}
                   </tbody>
                 </table>
               </div>

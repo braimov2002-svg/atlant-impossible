@@ -8,7 +8,7 @@ import { refreshStatus } from './requests';
 const app = new Hono<Env>();
 
 const SELECT = `SELECT x.id, x.date, x.code, x.object_id, o.name AS object, x.request_item_id, x.name, x.unit, x.qty, x.price,
-            s.name AS supplier, x.buyer, x.contract_no, x.invoice_no, x.vehicle, x.vehicle_date, x.currency, x.note, x.large
+            s.name AS supplier, x.buyer, x.contract_no, x.invoice_no, x.spec_no, x.vehicle, x.vehicle_date, x.currency, x.note, x.large
        FROM receipts x LEFT JOIN objects o ON o.id = x.object_id LEFT JOIN suppliers s ON s.id = x.supplier_id`;
 const one = (db: D1Database, id: number) => first<Receipt>(db, `${SELECT} WHERE x.id = ?`, id);
 

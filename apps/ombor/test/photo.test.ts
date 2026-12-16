@@ -24,9 +24,13 @@ describe('parsePhotoItems', () => {
 import { parseInvoice } from '../src/server/invoice';
 
 describe('parseInvoice', () => {
-  it('reads only the supplier, contract number and contract date', () => {
-    const answer = 'Result: {"supplier":"ASIYA PLAST","contract_no":"119","contract_date":"2026-11-13"}';
-    expect(parseInvoice(answer)).toEqual({ supplier: 'ASIYA PLAST', contract_no: '119', contract_date: '2026-11-13' });
+  it('reads the supplier, contract, specification number and goods lines', () => {
+    const answer = 'Result: {"supplier":"ASIYA PLAST","contract_no":"119","contract_date":"2026-11-13","spec_no":"3",'
+      + '"items":[{"name":"Проволока 1,2 мм","qty":1000,"price":11146}]}';
+    expect(parseInvoice(answer)).toEqual({
+      supplier: 'ASIYA PLAST', contract_no: '119', contract_date: '2026-11-13', spec_no: '3',
+      items: [{ name: 'Проволока 1,2 мм', qty: 1000, price: 11146 }],
+    });
   });
 
   it('gives nothing when neither the supplier nor the contract is in the answer', () => {

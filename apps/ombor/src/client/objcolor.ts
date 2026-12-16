@@ -14,3 +14,12 @@ export function objectColor(id: number | null | undefined): { bg: string; edge: 
   if (id == null) return null;
   return PALETTE[Math.abs(Math.trunc(id)) % PALETTE.length];
 }
+
+/** The colour of a счёт-фактура: the same invoice number (any letter case) always gets the same soft background. */
+export function invoiceColor(number: string | null | undefined): { bg: string; edge: string } | null {
+  const key = (number ?? '').trim().toLowerCase();
+  if (!key) return null;
+  let h = 0;
+  for (const ch of key) h = (h * 31 + ch.charCodeAt(0)) | 0;
+  return PALETTE[Math.abs(h) % PALETTE.length];
+}

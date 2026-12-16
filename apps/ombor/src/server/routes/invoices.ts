@@ -38,7 +38,57 @@ async function matchReceipts(db: D1Database, number: string) {
   };
 }
 
-/** Reads a счёт-фактура photo and matches it with the receipts; nothing is saved until the head confirms it. */
+/** One object that received goods under a contract number. */
+interface ContractObject {
+  object_id: number | null;
+  object: string | null;
+  receipts: number;
+  first_date: string;
+  last_date: string;
+  sum: number;
+}
+
+/**
+ * Where a contract's goods went: the contract's own object (if it is in the contracts list) and every object
+ * that received goods under its number, with the first and last arrival and the sum. Read from the receipts.
+ */
+async function analyzeContract(db: D1Database, contractNo: string) {
+  const key = lc(contractNo.trim());
+  if (!key) return { contract: null, objects: [] as ContractObject[] };
+  const contract = await first<{ number: string; date: string; supplier: string | null; object: string | null; object_id: number | null }>(
+    db,
+    `SELECT c.number, c.date, s.name AS supplier, c.object_id, o.name AS object
+       FROM contracts c
+       LEFT JOIN suppliers s ON s.id = c.supplier_id
+       LEFT JOIN objects o ON o.id = c.object_id
+      WHERE lower(c.number) = ?`,
+    key,
+  );
+  const rows = await all<{ object_id: number | null; object: string | null; date: string; qty: number; price: number | null }>(
+    db,
+    `SELECT x.object_id, o.name AS object, x.date, x.qty, x.price
+       FROM receipts x LEFT JOIN objects o ON o.id = x.object_id
+      WHERE lower(x.contract_no) = ? ORDER BY x.date, x.id`,
+    key,
+  );
+  const by = new Map<string, ContractObject>();
+  for (const r of rows) {
+    const k = r.object_id === null ? 'none' : String(r.object_id);
+    const g = by.get(k) ?? { object_id: r.object_id, object: r.object, receipts: 0, first_date: r.date, last_date: r.date, sum: 0 };
+    g.receipts += 1;
+    g.last_date = r.date;
+    g.sum += r.qty * (r.price ?? 0);
+    by.set(k, g);
+  }
+  return {
+    contract: contract
+      ? { number: contract.number, date: contract.date, supplier: contract.supplier, object_id: contract.object_id, object: contract.object }
+      : null,
+    objects: [...by.values()].sort((a, b) => a.first_date.localeCompare(b.first_date)),
+  };
+}
+
+/** Reads the supplier and the contract of a счёт-фактура photo and analyses where the contract's goods went; nothing is saved until the head confirms it. */
 app.post('/parse', admins, async (c) => {
   const b = await c.req.json();
   const image = typeof b.image === 'string' ? b.image : '';
@@ -46,23 +96,11 @@ app.post('/parse', admins, async (c) => {
   if (image.length > 8_000_000) bad('too_large:image');
   const ai: any = await c.env.AI.run(PHOTO_MODEL as any, {
     messages: [{ role: 'user', content: [{ type: 'text', text: INVOICE_PROMPT }, { type: 'image_url', image_url: { url: image } }] }],
-    max_tokens: 4000,
+    max_tokens: 1000,
   } as any);
   const parsed = parseInvoice(String(ai?.response ?? ai?.result?.response ?? ''));
-  if (!parsed) return c.json({ invoice: null, match: null });
-  const exists = await first<{ id: number }>(c.env.DB, 'SELECT id FROM invoices WHERE number_lc = ?', lc(parsed.number));
-  const match = await matchReceipts(c.env.DB, parsed.number);
-  // The object named on the photo, when it is one of ours (by name, any letter case).
-  const objs = await all<{ id: number; name: string }>(c.env.DB, 'SELECT id, name FROM objects WHERE active = 1');
-  const want = lc(parsed.object || '');
-  const named = want ? objs.find((o) => lc(o.name) === want || lc(o.name).includes(want) || want.includes(lc(o.name))) : undefined;
-  return c.json({
-    invoice: parsed,
-    match: { ...match, rows: undefined },
-    already_saved: exists?.id ?? null,
-    object_named: named ? { id: named.id, name: named.name } : null,
-    concrete: concreteLines(parsed.items),
-  });
+  if (!parsed) return c.json({ invoice: null, analysis: null });
+  return c.json({ invoice: parsed, analysis: await analyzeContract(c.env.DB, parsed.contract_no) });
 });
 
 app.get('/', admins, async (c) => {

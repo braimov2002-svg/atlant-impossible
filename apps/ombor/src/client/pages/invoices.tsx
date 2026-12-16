@@ -3,25 +3,26 @@ import type { ObjectFolder } from '../../shared/types';
 import { api } from '../api';
 import { imageDataUrl } from '../image';
 import { objectColor } from '../objcolor';
-import { Empty, ErrorLine, Field, fmtDate, fmtMoney, Icon, Loaded, PageHead, useAction, useApp, useLoad, fmtQty } from '../ui';
+import { Empty, ErrorLine, Field, fmtDate, fmtMoney, Icon, Loaded, PageHead, useAction, useApp, useLoad } from '../ui';
 
+/** What is read from the photo: the supplier and the contract named on it. */
 interface Parsed {
-  number: string;
-  date: string | null;
   supplier: string;
-  object?: string;
   contract_no: string;
-  amount: number | null;
-  amount_no_vat: number | null;
+  contract_date: string | null;
 }
-interface Match {
-  count: number;
-  total: number;
-  objects: string[];
-  objectIds: number[];
-  contracts: string[];
-  first_date: string | null;
-  last_date: string | null;
+/** One object that received goods under the contract number, with the arrival dates and the sum. */
+interface ContractObject {
+  object_id: number | null;
+  object: string | null;
+  receipts: number;
+  first_date: string;
+  last_date: string;
+  sum: number;
+}
+interface Analysis {
+  contract: { number: string; date: string; supplier: string | null; object_id: number | null; object: string | null } | null;
+  objects: ContractObject[];
 }
 interface SavedInvoice {
   id: number;
@@ -38,7 +39,7 @@ interface SavedInvoice {
   has_photo: number | boolean;
 }
 
-/** Счёт-фактура: the head of the warehouse reads a photo, checks what it matches, and confirms it into its own list. */
+/** Счёт-фактура: the head of the warehouse reads a photo, sees where the contract's goods went, and confirms it into its own list. */
 export function InvoicesPage() {
   const { t, user } = useApp();
   const [tick, setTick] = useState(0);
@@ -50,11 +51,8 @@ export function InvoicesPage() {
   const [parsed, setParsed] = useState<Parsed | null>(null);
   // The photo that was read, shown beside the fields.
   const [preview, setPreview] = useState('');
-  const [match, setMatch] = useState<Match | null>(null);
-  // The concrete lines of the photo (АС бетон) and the object named on it.
-  const [concrete, setConcrete] = useState<{ grade: string; qty: number }[]>([]);
-  const [objectNamed, setObjectNamed] = useState<{ id: number; name: string } | null>(null);
-  const [f, setF] = useState({ object_ids: [] as number[], note: '' });
+  const [analysis, setAnalysis] = useState<Analysis | null>(null);
+  const [f, setF] = useState({ number: '', date: '', object_ids: [] as number[], note: '' });
   const [q, setQ] = useState('');
 
   const readPhoto = async (file: File | undefined) => {
@@ -65,18 +63,15 @@ export function InvoicesPage() {
     try {
       const image = await imageDataUrl(file);
       setPreview(image);
-      const r = await api<{
-        invoice: Parsed | null; match: Match | null; already_saved: number | null;
-        object_named: { id: number; name: string } | null; concrete: { grade: string; qty: number }[];
-      }>('POST', '/invoices/parse', { image });
-      setConcrete(r.concrete ?? []);
-      setObjectNamed(r.object_named);
-      if (!r.invoice) { setErr(t('invoice_unreadable')); setParsed(null); return; }
-      if (r.already_saved) { setErr(t('invoice_already')); }
+      const r = await api<{ invoice: Parsed | null; analysis: Analysis | null }>('POST', '/invoices/parse', { image });
+      if (!r.invoice) { setErr(t('invoice_unreadable')); setParsed(null); setAnalysis(null); return; }
       setParsed(r.invoice);
-      setMatch(r.match);
+      setAnalysis(r.analysis);
+      // The objects the contract's goods went to are ticked; the head can change them.
       setF({
-        object_ids: r.match && r.match.objectIds.length ? r.match.objectIds : r.object_named ? [r.object_named.id] : [],
+        number: '',
+        date: '',
+        object_ids: (r.analysis?.objects ?? []).map((o) => o.object_id).filter((x): x is number => x !== null),
         note: '',
       });
     } catch (e) {
@@ -88,18 +83,17 @@ export function InvoicesPage() {
     }
   };
 
+  const reset = () => { setParsed(null); setAnalysis(null); setPreview(''); };
   const confirm = () =>
     parsed &&
-    act.run(() => api('POST', '/invoices', { ...parsed, object_ids: f.object_ids, note: f.note, photo: preview })).then((ok) => {
-      if (ok) { setParsed(null); setMatch(null); setPreview(''); setErr(''); setTick(tick + 1); }
+    act.run(() => api('POST', '/invoices', {
+      number: f.number.trim(), date: f.date, supplier: parsed.supplier, contract_no: parsed.contract_no,
+      object_ids: f.object_ids, note: f.note, photo: preview,
+    })).then((ok) => {
+      if (ok) { reset(); setErr(''); setTick(tick + 1); }
     });
   const remove = (id: number) =>
     window.confirm(t('confirm_delete')) && act.run(() => api('DELETE', `/invoices/${id}`)).then((ok) => ok && setTick(tick + 1));
-
-  // The receipts may hold prices with or without VAT: the sum must match one of the two totals.
-  const near = (a: number, b: number) => Math.abs(a - b) <= Math.max(a, b) * 0.01;
-  const mismatch = !!parsed && !!match && match.count > 0 && !!parsed.amount &&
-    !near(parsed.amount, match.total) && !(parsed.amount_no_vat != null && near(parsed.amount_no_vat, match.total));
 
   return (
     <>
@@ -117,32 +111,35 @@ export function InvoicesPage() {
             <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap', alignItems: 'flex-start' }}>
             <div className="stack" style={{ flex: '1 1 320px', minWidth: 0 }}>
               <h2 style={{ margin: 0 }}>{t('invoice_check')}</h2>
-              <div className="row"><span className="muted">{t('number')}</span><strong>{parsed.number}</strong></div>
-              <div className="row"><span className="muted">{t('date')}</span><span>{parsed.date ? fmtDate(parsed.date) : '—'}</span></div>
               <div className="row"><span className="muted">{t('supplier')}</span><span>{parsed.supplier || '—'}</span></div>
               <div className="row"><span className="muted">{t('contract_no')}</span><span>{parsed.contract_no || '—'}</span></div>
-              <div className="row"><span className="muted">{t('invoice_object_photo')}</span><span>{objectNamed ? objectNamed.name : (parsed.object || '—')}</span></div>
-              {concrete.length > 0 && (
-                <div className="stack">
-                  <strong>{t('concrete_lines')}</strong>
-                  {concrete.map((c, i) => (
-                    <div key={i} className="row"><span>{c.grade}</span><span className="num">{fmtQty(c.qty)} м³</span></div>
-                  ))}
-                  <div className="row"><span className="muted">{t('total')}</span><span className="num">{fmtQty(concrete.reduce((a, c) => a + c.qty, 0))} м³</span></div>
-                </div>
+              <div className="row"><span className="muted">{t('invoice_contract_date')}</span><span>{parsed.contract_date ? fmtDate(parsed.contract_date) : '—'}</span></div>
+              {analysis?.contract && (
+                <div className="row"><span className="muted">{t('invoice_contract_object')}</span><span>{analysis.contract.object ?? '—'}</span></div>
               )}
-              <div className="row"><span className="muted">{t('amount')} (ҚҚС билан)</span><span className="num">{parsed.amount ? fmtMoney(parsed.amount) : '—'}</span></div>
-              <div className="row"><span className="muted">{t('amount')} (ҚҚСсиз)</span><span className="num">{parsed.amount_no_vat ? fmtMoney(parsed.amount_no_vat) : '—'}</span></div>
-              {match && match.count > 0 ? (
-                <div className="stack">
-                  <div className="row"><span className="muted">{t('invoice_match_count')}</span><span>{match.count} · {fmtMoney(match.total)}</span></div>
-                  <div className="row"><span className="muted">{t('object')}</span><span>{match.objects.join(', ') || '—'}</span></div>
-                  <div className="row"><span className="muted">{t('contract_no')}</span><span>{match.contracts.join(', ') || '—'}</span></div>
-                  {mismatch && <ErrorLine text={t('invoice_mismatch')} />}
-                </div>
-              ) : (
-                <ErrorLine text={t('invoice_match_none')} />
-              )}
+
+              <div className="stack">
+                <strong>{t('invoice_analysis')}</strong>
+                {analysis && analysis.objects.length > 0 ? (
+                  analysis.objects.map((o, i) => (
+                    <div key={i} className="row">
+                      <span>{o.object ?? '—'}</span>
+                      <span className="num muted">
+                        {fmtDate(o.first_date)}{o.last_date !== o.first_date ? ` — ${fmtDate(o.last_date)}` : ''} · {o.receipts} {t('invoice_arrivals')} · {fmtMoney(o.sum)}
+                      </span>
+                    </div>
+                  ))
+                ) : (
+                  <ErrorLine text={t('invoice_no_arrivals')} />
+                )}
+              </div>
+
+              <Field label={t('invoice_number')}>
+                <input value={f.number} onChange={(e) => setF({ ...f, number: e.target.value })} />
+              </Field>
+              <Field label={t('date')}>
+                <input type="date" value={f.date} onChange={(e) => setF({ ...f, date: e.target.value })} />
+              </Field>
               <Field label={t('object')} hint={t('invoice_objects_hint')}>
                 <div className="stack" style={{ gap: 6 }}>
                   {(objects.data ?? []).map((o) => (
@@ -161,8 +158,8 @@ export function InvoicesPage() {
                 <input value={f.note} onChange={(e) => setF({ ...f, note: e.target.value })} />
               </Field>
               <div className="row">
-                <button className="btn primary" disabled={act.busy} onClick={() => void confirm()}>{t('invoice_confirm')}</button>
-                <button className="btn ghost" onClick={() => { setParsed(null); setMatch(null); setPreview(''); }}>{t('cancel')}</button>
+                <button className="btn primary" disabled={act.busy || !f.number.trim()} onClick={() => void confirm()}>{t('invoice_confirm')}</button>
+                <button className="btn ghost" onClick={reset}>{t('cancel')}</button>
               </div>
               <ErrorLine text={act.error} />
             </div>

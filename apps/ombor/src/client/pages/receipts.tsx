@@ -9,7 +9,7 @@ import {
 
 const PAGE = 50;
 type Form = Record<'date' | 'code' | 'object_id' | 'name' | 'unit' | 'qty' | 'price' | 'supplier' | 'buyer' | 'contract_no'
-  | 'invoice_no' | 'vehicle' | 'vehicle_date' | 'note' | 'reason', string>;
+  | 'invoice_no' | 'spec_no' | 'vehicle' | 'vehicle_date' | 'note' | 'reason', string>;
 
 export function ReceiptForm({ row, objects, onDone }: { row?: Receipt; objects: ObjectFolder[]; onDone: (saved: boolean) => void }) {
   const { t } = useApp();
@@ -17,7 +17,7 @@ export function ReceiptForm({ row, objects, onDone }: { row?: Receipt; objects: 
   const [f, setF] = useState<Form>({
     date: row?.date ?? today(), code: row?.code ?? '', object_id: String(row?.object_id ?? ''), name: row?.name ?? '',
     unit: row?.unit ?? 'шт', qty: row ? String(row.qty) : '', price: row?.price ? String(row.price) : '',
-    supplier: row?.supplier ?? '', buyer: row?.buyer ?? '', contract_no: row?.contract_no ?? '', invoice_no: row?.invoice_no ?? '',
+    supplier: row?.supplier ?? '', buyer: row?.buyer ?? '', contract_no: row?.contract_no ?? '', invoice_no: row?.invoice_no ?? '', spec_no: row?.spec_no ?? '',
     vehicle: row?.vehicle ?? '', vehicle_date: row?.vehicle_date ?? '', note: row?.note ?? '', reason: '',
   });
   const suppliers = useLoad(() => api<{ name: string }[]>('GET', '/suppliers'), []);
@@ -60,6 +60,7 @@ export function ReceiptForm({ row, objects, onDone }: { row?: Receipt; objects: 
         <Suggest id="contracts" value={f.contract_no} onChange={(v) => setF({ ...f, contract_no: v })} options={(contracts.data ?? []).map((c) => c.number)} />
       </Field>
       <Field label={t('invoice_no')}>{inp('invoice_no')}</Field>
+      <Field label={t('invoice_spec')}>{inp('spec_no')}</Field>
       <Field label={t('vehicle')}>{inp('vehicle')}</Field>
       <Field label={t('vehicle_date')}>{inp('vehicle_date', { type: 'date' })}</Field>
       <Field label={t('note')} wide>{inp('note')}</Field>

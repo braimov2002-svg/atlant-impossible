@@ -13,7 +13,7 @@ const TABS: [Exclude<Missing, ''> | 'history', Key][] = [
 ];
 const FIELD: Record<string, Key> = {
   date: 'date', code: 'code', object: 'object', name: 'name', unit: 'unit', qty: 'qty', price: 'price', supplier: 'supplier',
-  buyer: 'buyer', contract_no: 'contract_no', invoice_no: 'invoice_no', vehicle: 'vehicle', vehicle_date: 'vehicle_date', note: 'note',
+  buyer: 'buyer', contract_no: 'contract_no', invoice_no: 'invoice_no', spec_no: 'invoice_spec', vehicle: 'vehicle', vehicle_date: 'vehicle_date', note: 'note',
 };
 const show = (field: string, v: unknown) =>
   v === null || v === '' ? '—'

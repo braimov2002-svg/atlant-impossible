@@ -1,9 +1,11 @@
-export type Role = 'admin' | 'warehouse' | 'supply' | 'boss' | 'foreman' | 'master' | 'mechanic';
+export type Role = 'admin' | 'warehouse' | 'supply' | 'boss' | 'foreman' | 'master' | 'mechanic' | 'pto';
 export type Lang = 'uz' | 'ru';
 export type RequestStatus = 'open' | 'approved' | 'received';
 export type PaymentStatus = 'pending' | 'approved' | 'rejected' | 'paid';
 
-export const ROLES: Role[] = ['admin', 'warehouse', 'supply', 'boss', 'foreman', 'master', 'mechanic'];
+export const ROLES: Role[] = ['admin', 'warehouse', 'supply', 'boss', 'foreman', 'master', 'mechanic', 'pto'];
+
+/** ПТО sees the object, subcontractor, contractor and journal reports only, and reads them without changing anything. */
 
 /** Foremen, masters and the chief mechanic hand in requests and may change only their own. */
 export const ownOnly = (role: Role) => role === 'foreman' || role === 'master' || role === 'mechanic' || role === 'boss';

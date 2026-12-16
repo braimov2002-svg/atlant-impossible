@@ -1,7 +1,7 @@
 import { Hono } from 'hono';
 import { HTTPException } from 'hono/http-exception';
 import { sameOrigin, signedIn } from './auth';
-import type { Env } from './db';
+import { bad, type Env } from './db';
 import auth from './routes/auth';
 import contracts from './routes/contracts';
 import expenses from './routes/expenses';
@@ -28,6 +28,27 @@ app.route('/auth', auth);
 
 // Everything below needs a signed-in user.
 app.use(signedIn);
+
+/**
+ * The ПТО role sees only the reports: object, subcontractor and contractor reports (their stock, movements, acts
+ * and loads), the journal data for the journal reports, and its own theme. Everything else is refused, and so is
+ * every write.
+ */
+const PTO_READS: RegExp[] = [
+  /^\/(objects|dashboard\/badges)$/,
+  /^\/reports\//,
+  /^\/(subcontractor|contractor)\/(subcontractors|contractors|objects|stock|movements|acts|loads)(\/\d+)?$/,
+  /^\/journals(\/\d+)?$/,
+];
+app.use(async (c, next) => {
+  if (c.get('user')?.role === 'pto') {
+    const path = new URL(c.req.url).pathname.replace(/^\/api/, '');
+    const theme = c.req.method === 'PUT' && path === '/theme';
+    const read = c.req.method === 'GET' && PTO_READS.some((r) => r.test(path));
+    if (!theme && !read) bad('forbidden', 403);
+  }
+  await next();
+});
 app.route('/users', users);
 app.route('/requests', requests);
 app.route('/payments', payments);

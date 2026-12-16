@@ -48,7 +48,7 @@ beforeAll(async () => {
   });
   env = proxy.env;
   stop = proxy.dispose;
-  const sql = ['0001_init.sql', '0002_corrections.sql', '0003_files.sql', '0004_settings.sql', '0005_light.sql', '0006_contracts.sql', '0007_contract_log.sql', '0008_expenses.sql', '0009_expense_foreman.sql', '0010_write_off.sql', '0011_hold.sql', '0012_request_price.sql', '0013_invoices.sql', '0014_invoice_photos.sql', '0015_director.sql', '0017_contractor.sql', '0018_object_foremen.sql', '0019_theme.sql', '0020_invoice_objects.sql', '0021_subcontractor.sql', '0022_subcontractor_acts.sql', '0023_subcontractor_loads.sql', '0024_contractor_acts_loads.sql', '0025_concrete.sql', '0026_concrete_firm.sql', '0027_activity.sql', '0028_journals.sql', '0029_atlant_elektron_import.sql', '0030_journal_photo_data.sql', '0031_supplier_stir.sql', '0032_suppliers_stir.sql', '0033_journal_transcribed_entries.sql', '0034_incoming_archive_entries.sql', '0035_concrete_grade_price.sql']
+  const sql = ['0001_init.sql', '0002_corrections.sql', '0003_files.sql', '0004_settings.sql', '0005_light.sql', '0006_contracts.sql', '0007_contract_log.sql', '0008_expenses.sql', '0009_expense_foreman.sql', '0010_write_off.sql', '0011_hold.sql', '0012_request_price.sql', '0013_invoices.sql', '0014_invoice_photos.sql', '0015_director.sql', '0017_contractor.sql', '0018_object_foremen.sql', '0019_theme.sql', '0020_invoice_objects.sql', '0021_subcontractor.sql', '0022_subcontractor_acts.sql', '0023_subcontractor_loads.sql', '0024_contractor_acts_loads.sql', '0025_concrete.sql', '0026_concrete_firm.sql', '0027_activity.sql', '0028_journals.sql', '0029_atlant_elektron_import.sql', '0030_journal_photo_data.sql', '0031_supplier_stir.sql', '0032_suppliers_stir.sql', '0033_journal_transcribed_entries.sql', '0034_incoming_archive_entries.sql', '0035_concrete_grade_price.sql', '0036_roles_pto.sql']
     .map((f) => readFileSync(`${root}migrations/${f}`, 'utf8').replace(/--.*$/gm, ''))
     .join('\n');
   // Statements end at a line end; a trigger keeps its inner ';' on one line.
@@ -485,5 +485,32 @@ describe('personal colours', () => {
     expect(JSON.parse(state.user.theme)).toEqual({ bg: '#eef4ea', card: '#f9fbf7' });
     expect((await warehouse('PUT', '/theme', {})).status).toBe(200);
     expect(JSON.parse((await warehouse('GET', '/auth/state')).body.user.theme)).toEqual({});
+  });
+});
+
+describe('ПТО role', () => {
+  const pto = client();
+
+  it('lets the head create a ПТО user, who signs in', async () => {
+    expect((await admin('POST', '/users', { login: 'pto', name: 'ПТО', role: 'pto', password: 'parol123' })).status).toBe(200);
+    expect((await pto('POST', '/auth/login', { login: 'pto', password: 'parol123' })).status).toBe(200);
+  });
+
+  it('shows the object, subcontractor, contractor and journal reports', async () => {
+    const objs = await pto('GET', '/objects');
+    expect(objs.status).toBe(200);
+    const id = objs.body[0].id;
+    expect((await pto('GET', `/reports/object?object_id=${id}&from=2026-01-01&to=2026-12-31`)).status).toBe(200);
+    expect((await pto('GET', '/subcontractor/stock')).status).toBe(200);
+    expect((await pto('GET', '/contractor/movements')).status).toBe(200);
+    expect((await pto('GET', '/journals')).status).toBe(200);
+  });
+
+  it('refuses every other section and every write', async () => {
+    for (const p of ['/requests', '/receipts', '/dashboard', '/suppliers', '/contracts', '/invoices', '/supply', '/boss', '/journals/photos/1']) {
+      expect((await pto('GET', p)).status, p).toBe(403);
+    }
+    expect((await pto('POST', '/journals', {})).status).toBe(403);
+    expect((await pto('POST', '/subcontractor/movements', {})).status).toBe(403);
   });
 });

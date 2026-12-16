@@ -12,7 +12,7 @@ const SECTIONS = {
 
 const viewer: MiddlewareHandler<Env> = async (c, next) => {
   const u = c.get('user');
-  const ok = ['admin', 'warehouse', 'foreman', 'master', 'supply'].includes(u.role) || (u.role === 'boss' && !!u.director);
+  const ok = ['admin', 'warehouse', 'foreman', 'master', 'supply', 'pto'].includes(u.role) || (u.role === 'boss' && !!u.director);
   if (!ok) bad('forbidden', 403);
   await next();
 };

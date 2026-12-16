@@ -38,12 +38,12 @@ export const can = (u: User) => ({
   markPaid: u.role === 'admin' || u.role === 'supply' || (u.role === 'boss' && !!u.director),
   objects: u.role === 'admin' || u.role === 'boss',
   admin: u.role === 'admin',
-  contracts: u.role !== 'foreman' && u.role !== 'master' && u.role !== 'mechanic',
+  contracts: u.role !== 'foreman' && u.role !== 'master' && u.role !== 'mechanic' && u.role !== 'pto',
   contractDelete: u.role === 'admin' || u.role === 'boss' || u.role === 'supply',
   /** Гемподрат билан ишлаш: seen by the head of warehouse, warehouse, foreman, site chief, supply and the director. */
-  contractor: ['admin', 'warehouse', 'foreman', 'master', 'supply'].includes(u.role) || (u.role === 'boss' && !!u.director),
+  contractor: ['admin', 'warehouse', 'foreman', 'master', 'supply', 'pto'].includes(u.role) || (u.role === 'boss' && !!u.director),
   contractorWrite: u.role === 'admin' || u.role === 'warehouse' || (u.role === 'boss' && !!u.director),
-  subcontractor: ['admin', 'warehouse', 'foreman', 'master', 'supply'].includes(u.role) || (u.role === 'boss' && !!u.director),
+  subcontractor: ['admin', 'warehouse', 'foreman', 'master', 'supply', 'pto'].includes(u.role) || (u.role === 'boss' && !!u.director),
   subcontractorWrite: u.role === 'admin' || u.role === 'warehouse' || (u.role === 'boss' && !!u.director),
 });
 

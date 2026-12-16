@@ -94,7 +94,7 @@ export const canOpenJournal = (role: string, kind: unknown): boolean =>
 
 /** A director (boss account with the director flag) reads every journal and every object but writes nothing. */
 export const canReadJournal = (role: string, director: boolean, kind: unknown): boolean =>
-  director || canOpenJournal(role, kind);
+  director || role === 'pto' || canOpenJournal(role, kind);
 
 export const canWriteJournal = (role: string, director: boolean, kind: unknown): boolean =>
   !director && canOpenJournal(role, kind);

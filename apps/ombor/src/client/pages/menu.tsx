@@ -32,7 +32,8 @@ export function MenuPage() {
     ['/journals', 'file', 'journals'],
     ['/journal-reports', 'list', 'journal_reports'],
   ];
-  const links = allLinks;
+  // ПТО sees the reports only; the other roles see the whole list.
+  const links = user.role === 'pto' ? allLinks.filter(([path]) => ['/reports-hub', '/journal-reports', '/theme'].includes(path)) : allLinks;
   const change = () =>
     act.run(() => api('POST', '/auth/me', pw)).then((ok) => { if (ok) { setPw({ current: '', password: '' }); setSaved(true); } });
   return (

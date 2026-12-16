@@ -9,7 +9,7 @@ const isDirector = (u: User) => u.role === 'boss' && !!u.director;
 /** Who sees the section: head of warehouse, warehouse, foreman, site chief, supply and the director. */
 const viewer: MiddlewareHandler<Env> = async (c, next) => {
   const u = c.get('user');
-  const ok = ['admin', 'warehouse', 'foreman', 'master', 'supply'].includes(u.role) || isDirector(u);
+  const ok = ['admin', 'warehouse', 'foreman', 'master', 'supply', 'pto'].includes(u.role) || isDirector(u);
   if (!ok) bad('forbidden', 403);
   await next();
 };

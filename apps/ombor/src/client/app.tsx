@@ -45,6 +45,8 @@ const N = {
   boss: { path: '/boss', icon: 'bank', label: 'boss', short: 'boss_short', badge: 'pending' },
   objects: { path: '/objects', icon: 'building', label: 'objects' },
   menu: { path: '/menu', icon: 'menu', label: 'menu' },
+  reportsHub: { path: '/reports-hub', icon: 'list', label: 'reports_hub' },
+  journalReports: { path: '/journal-reports', icon: 'list', label: 'journal_reports' },
 } satisfies Record<string, NavItem>;
 
 /** Five places per role, as on a phone's bottom bar; the rest is under Menu. */
@@ -56,12 +58,17 @@ const NAV: Record<User['role'], NavItem[]> = {
   master: [N.home, N.requests, N.objects, N.menu],
   mechanic: [N.home, N.requests, N.objects, N.menu],
   admin: [N.home, N.receipts, N.requests, N.supply, N.menu], // the head of the warehouse
+  pto: [N.reportsHub, N.journalReports, N.menu],
 };
+
+/** The only pages the ПТО role opens; anything else leads to the reports hub. */
+const PTO_PAGES = ['reports-hub', 'reports', 'object-report', 'subcontractor', 'contractor', 'journal-reports', 'menu', 'theme'];
 
 function page(route: string, user: User): ReactNode {
   const [path] = route.split('?');
   const seg = path.split('/').filter(Boolean);
   const id = Number(seg[1]);
+  if (user.role === 'pto' && (seg.length === 0 || !PTO_PAGES.includes(seg[0]))) return <ReportsHubPage />;
   if (seg.length === 0) return <HomePage />;
   if (seg[0] === 'receipts') return <ReceiptsPage query={new URLSearchParams(route.split('?')[1] ?? '')} />;
   if (seg[0] === 'requests') {

@@ -98,3 +98,11 @@ export const canReadJournal = (role: string, director: boolean, kind: unknown): 
 
 export const canWriteJournal = (role: string, director: boolean, kind: unknown): boolean =>
   !director && canOpenJournal(role, kind);
+
+/** The signature of whoever wrote an entry: the surname and the first letter of the given name ("Каримов Холмирза" → "Каримов Х."). A one-word name stays as it is. */
+export function signerOf(name: string): string {
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  if (parts.length === 0) return '';
+  if (parts.length === 1) return parts[0];
+  return `${parts[0]} ${Array.from(parts[1])[0].toUpperCase()}.`;
+}

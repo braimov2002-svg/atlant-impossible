@@ -1,6 +1,6 @@
 import { Hono } from 'hono';
 import { only } from '../auth';
-import { JOURNAL_KINDS, canReadJournal, canWriteJournal, isJournalKind, type JournalField, type JournalKind } from '../../shared/journals';
+import { JOURNAL_KINDS, canReadJournal, canWriteJournal, isJournalKind, signerOf, type JournalField, type JournalKind } from '../../shared/journals';
 import { all, bad, first, run, text, type Env } from '../db';
 import { syncIncoming } from './concrete';
 
@@ -159,6 +159,8 @@ app.post('/:id/entries', writers, async (c) => {
   forbid(mayWrite(c, journal!.kind));
   const b = await c.req.json();
   const data = cleanData(journal!.kind as JournalKind, b.data);
+  // Whoever writes the entry signs it, unless a signature was typed.
+  if (!data.signer) data.signer = signerOf(c.get('user').name) || null;
   const page = b.page === undefined || b.page === null || b.page === '' ? null : Math.trunc(Number(b.page)) || null;
   const res = await run(
     c.env.DB,
@@ -183,6 +185,7 @@ app.put('/entries/:entryId', writers, async (c) => {
   const prev = await first<{ data: string }>(c.env.DB, 'SELECT data FROM journal_entries WHERE id = ?', entryId);
   const link = prev ? JSON.parse(prev.data).concrete_id : undefined;
   if (typeof link === 'number') data.concrete_id = link;
+  if (!data.signer) data.signer = signerOf(c.get('user').name) || null;
   await run(c.env.DB, 'UPDATE journal_entries SET date = ?, data = ? WHERE id = ?', entryDate(data), JSON.stringify(data), entryId);
   return c.json({ ok: true });
 });

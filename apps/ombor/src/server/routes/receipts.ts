@@ -30,6 +30,16 @@ async function record(db: D1Database, action: 'edit' | 'delete', before: Receipt
     db, 'INSERT INTO corrections (receipt_id, action, name, changes, reason, user_id) VALUES (?, ?, ?, ?, ?, ?)',
     before.id, action, before.name, JSON.stringify(changes), reason, userId,
   );
+  // The same change also goes into the request's history, under the line it belongs to.
+  if (before.request_item_id) {
+    const req = await first<{ request_id: number }>(db, 'SELECT request_id FROM request_items WHERE id = ?', before.request_item_id);
+    if (req) {
+      await run(
+        db, 'INSERT INTO request_changes (request_id, item_id, action, name, changes, user_id) VALUES (?, ?, ?, ?, ?, ?)',
+        req.request_id, before.request_item_id, action, before.name, JSON.stringify(changes), userId,
+      );
+    }
+  }
 }
 
 app.get('/', async (c) => {

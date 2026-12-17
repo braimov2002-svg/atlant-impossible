@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import type { FileInfo, ObjectFolder, Payment, Receipt, RequestDetail } from '../../shared/types';
+import type { FileInfo, ObjectFolder, Payment, Receipt, RequestChange, RequestDetail } from '../../shared/types';
 import { api, upload } from '../api';
 import { exportRequest } from '../excel';
 import { FORM_HEAD } from '../form';
@@ -11,6 +11,34 @@ import {
 } from '../ui';
 
 const STEPS = ['open', 'approved', 'received'] as const;
+
+const CHANGE_LABEL = { add: 'change_add', edit: 'change_edit', delete: 'change_delete', receive: 'change_receive' } as const;
+
+/** Who changed which line of the request, newest first. */
+function History({ rows }: { rows: RequestChange[] }) {
+  const { t } = useApp();
+  return (
+    <div className="card flush list" style={{ marginBottom: 12 }}>
+      {rows.map((h) => {
+        const ch = JSON.parse(h.changes) as Record<string, [unknown, unknown]>;
+        const parts = Object.entries(ch).map(([f, [a, b]]) => `${f}: ${a ?? '—'} → ${b ?? '—'}`);
+        return (
+          <div key={h.id}>
+            <div className="line">
+              <b>{h.name}</b>
+              <span className="pill">{t(CHANGE_LABEL[h.action])}</span>
+            </div>
+            <div className="meta">
+              <span>{fmtStamp(h.created_at, true)}</span>
+              {h.user_login && <span><b>{h.user_login}</b>{h.user_name && ` · ${h.user_name}`}</span>}
+            </div>
+            {parts.length > 0 && <ul className="changes">{parts.map((p) => <li key={p}>{p}</li>)}</ul>}
+          </div>
+        );
+      })}
+    </div>
+  );
+}
 
 // The PDF code (with its font) is loaded only when someone asks for a PDF.
 const pdf = () => import('../pdf');
@@ -247,6 +275,13 @@ export function RequestDetailPage({ id }: { id: number }) {
                   );
                 })}
               </div>
+
+              {r.history.length > 0 && (
+                <>
+                  <h2>{t('history')}</h2>
+                  <History rows={r.history} />
+                </>
+              )}
 
               {r.receipts.length > 0 && (
                 <>

@@ -1,11 +1,20 @@
 import { Hono } from 'hono';
-import { ownOnly, type Payment, type Receipt, type RequestDetail, type RequestItem, type RequestSummary, type User } from '../../shared/types';
+import { ownOnly, type Payment, type Receipt, type RequestChange, type RequestDetail, type RequestItem, type RequestSummary, type User } from '../../shared/types';
 import { only } from '../auth';
 import { all, bad, batch, date, first, lc, like, need, num, refId, run, text, type Env } from '../db';
 import { notify, objectName } from '../telegram';
 import { filesOf } from './files';
 import { PHOTO_MODEL, PHOTO_PROMPT, parsePhotoItems } from '../photo';
 import { PAYMENT_SELECT } from './payments';
+import { diffFields, type Changes } from '../../shared/changes';
+
+const ITEM_FIELDS = ['name', 'unit', 'qty', 'price', 'spec', 'place', 'work', 'ordered_by', 'executor'] as const;
+const HEADER_FIELDS = ['number', 'date', 'object_id', 'note'] as const;
+
+/** Writes the history rows of one save: one row per changed line, one for the header. */
+const historyRow = (db: D1Database, requestId: number, itemId: number | null, action: string, name: string, changes: Changes, userId: number) =>
+  db.prepare('INSERT INTO request_changes (request_id, item_id, action, name, changes, user_id) VALUES (?, ?, ?, ?, ?, ?)')
+    .bind(requestId, itemId, action, name, JSON.stringify(changes), userId);
 
 const app = new Hono<Env>();
 const writers = only('warehouse', 'supply', 'foreman', 'master', 'mechanic', 'boss');
@@ -128,6 +137,13 @@ export async function detail(db: D1Database, id: number): Promise<RequestDetail 
       WHERE i.request_id = ? ORDER BY x.date, x.id`,
     id,
   );
+  const history = await all<RequestChange>(
+    db,
+    `SELECT h.id, h.item_id, h.action, h.name, h.changes, h.created_at, u.login AS user_login, u.name AS user_name
+       FROM request_changes h LEFT JOIN users u ON u.id = h.user_id
+      WHERE h.request_id = ? ORDER BY h.id DESC LIMIT 300`,
+    id,
+  );
   // The form is signed by the head of the warehouse, the foreman who asked
   // and the project manager.
   const people = await first<{ warehouse: string | null; manager: string | null; author_role: string | null }>(
@@ -148,7 +164,7 @@ export async function detail(db: D1Database, id: number): Promise<RequestDetail 
     foreman: items.find((i) => i.ordered_by)?.ordered_by ?? (byForeman ? r.created_by_name : '') ?? '',
     manager: people?.manager ?? '',
   };
-  return { ...r, items, payments, files: await filesOf(db, id), receipts, signers };
+  return { ...r, items, payments, files: await filesOf(db, id), receipts, history, signers };
 }
 
 /** Reads a photo of a supplier list into request lines; the warehouse keeper checks them before saving. */
@@ -187,7 +203,7 @@ app.post('/', writers, async (c) => {
         number, lc(number), day, objectId, text(b.note, 500), c.get('user').id,
       );
       const id = res.meta.last_row_id;
-      await insertItems(c.env.DB, id, items, 1);
+      await insertItems(c.env.DB, id, items, 1, c.get('user').id);
       const obj = await objectName(c.env.DB, objectId);
       notify(c, `Янги заявка ${number}\nОбъект: ${obj}\nКим: ${c.get('user').name}`);
       return c.json({ id, number });
@@ -199,15 +215,16 @@ app.post('/', writers, async (c) => {
 });
 
 type Item = ReturnType<typeof parseItems>[number];
-const insertItems = (db: D1Database, requestId: number, items: Item[], firstPos: number) =>
+const insertItems = (db: D1Database, requestId: number, items: Item[], firstPos: number, userId: number) =>
   batch(
     db,
-    items.map((it, i) =>
+    items.flatMap((it, i) => [
       db.prepare(
-        `INSERT INTO request_items (request_id, pos, name, name_lc, unit, qty, price, spec, place, work, ordered_by, executor)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-      ).bind(requestId, firstPos + i, it.name, lc(it.name), it.unit, it.qty, it.price, it.spec, it.place, it.work, it.ordered_by, it.executor),
-    ),
+        `INSERT INTO request_items (request_id, pos, name, name_lc, unit, qty, price, spec, place, work, ordered_by, executor, created_by, updated_by)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      ).bind(requestId, firstPos + i, it.name, lc(it.name), it.unit, it.qty, it.price, it.spec, it.place, it.work, it.ordered_by, it.executor, userId, userId),
+      historyRow(db, requestId, null, 'add', it.name, diffFields(null, it as unknown as Record<string, unknown>, ITEM_FIELDS), userId),
+    ]),
   );
 
 app.put('/:id', writers, async (c) => {
@@ -225,22 +242,47 @@ app.put('/:id', writers, async (c) => {
   // A line that already has receipts cannot be removed.
   if (old.items.some((i) => !keep.has(i.id) && i.received > 0)) bad('item_has_receipts', 409);
   const db = c.env.DB;
+  const user = c.get('user').id;
   const known = new Set(old.items.map((i) => i.id));
+  const oldById = new Map(old.items.map((i) => [i.id, i]));
+  const header = diffFields(
+    old as unknown as Record<string, unknown>,
+    { number, date: day, object_id: objectId, note: text(b.note, 500) },
+    HEADER_FIELDS,
+  );
+  const history: D1PreparedStatement[] = [];
+  if (Object.keys(header).length > 0) history.push(historyRow(db, id, null, 'edit', number, header, user));
+  for (const i of old.items.filter((i) => !keep.has(i.id))) {
+    history.push(historyRow(db, id, i.id, 'delete', i.name, diffFields(i as unknown as Record<string, unknown>, null, ITEM_FIELDS), user));
+  }
+  const saves: D1PreparedStatement[] = [];
+  items.forEach((it, idx) => {
+    if (it.id !== null && known.has(it.id)) {
+      const before = oldById.get(it.id)!;
+      const changes = diffFields(before as unknown as Record<string, unknown>, it as unknown as Record<string, unknown>, ITEM_FIELDS);
+      saves.push(
+        db.prepare(
+          `UPDATE request_items SET pos = ?, name = ?, name_lc = ?, unit = ?, qty = ?, price = ?, spec = ?, place = ?, work = ?,
+                  ordered_by = ?, executor = ?, updated_by = ? WHERE id = ?`,
+        ).bind(idx + 1, it.name, lc(it.name), it.unit, it.qty, it.price, it.spec, it.place, it.work, it.ordered_by, it.executor, user, it.id),
+      );
+      if (Object.keys(changes).length > 0) history.push(historyRow(db, id, it.id, 'edit', it.name, changes, user));
+    } else {
+      saves.push(
+        db.prepare(
+          `INSERT INTO request_items (request_id, pos, name, name_lc, unit, qty, price, spec, place, work, ordered_by, executor, created_by, updated_by)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        ).bind(id, idx + 1, it.name, lc(it.name), it.unit, it.qty, it.price, it.spec, it.place, it.work, it.ordered_by, it.executor, user, user),
+      );
+      history.push(historyRow(db, id, null, 'add', it.name, diffFields(null, it as unknown as Record<string, unknown>, ITEM_FIELDS), user));
+    }
+  });
   await batch(db, [
     db.prepare('UPDATE requests SET number = ?, number_lc = ?, date = ?, object_id = ?, note = ? WHERE id = ?')
       .bind(number, lc(number), day, objectId, text(b.note, 500), id),
     ...old.items.filter((i) => !keep.has(i.id)).map((i) => db.prepare('DELETE FROM request_items WHERE id = ?').bind(i.id)),
-    ...items.map((it, idx) =>
-      it.id !== null && known.has(it.id)
-        ? db.prepare(
-            `UPDATE request_items SET pos = ?, name = ?, name_lc = ?, unit = ?, qty = ?, price = ?, spec = ?, place = ?, work = ?,
-                    ordered_by = ?, executor = ? WHERE id = ?`,
-          ).bind(idx + 1, it.name, lc(it.name), it.unit, it.qty, it.price, it.spec, it.place, it.work, it.ordered_by, it.executor, it.id)
-        : db.prepare(
-            `INSERT INTO request_items (request_id, pos, name, name_lc, unit, qty, price, spec, place, work, ordered_by, executor)
-             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-          ).bind(id, idx + 1, it.name, lc(it.name), it.unit, it.qty, it.price, it.spec, it.place, it.work, it.ordered_by, it.executor),
-    ),
+    ...saves,
+    ...history,
   ]);
   await refreshStatus(db, id, old.status !== 'received');
   return c.json({ ok: true });
@@ -255,6 +297,7 @@ app.delete('/:id', writers, async (c) => {
   const used = d.payments.length > 0 || d.items.some((i) => i.received > 0);
   if (used && c.get('user').role !== 'admin') bad('request_in_use', 409);
   await run(c.env.DB, 'DELETE FROM file_parts WHERE file_id IN (SELECT id FROM files WHERE request_id = ?)', id);
+  await run(c.env.DB, 'DELETE FROM request_changes WHERE request_id = ?', id);
   await run(c.env.DB, 'DELETE FROM requests WHERE id = ?', id);
   return c.json({ ok: true });
 });
@@ -278,9 +321,10 @@ app.post('/:id/receive', only('warehouse'), async (c) => {
   if (lines.length === 0) bad('required:lines');
   if (lines.some((l) => !l.item)) bad('invalid:item');
   const db = c.env.DB;
+  const user = c.get('user').id;
   await batch(
     db,
-    lines.map((l) =>
+    lines.flatMap((l) => [
       db.prepare(
         `INSERT INTO receipts (search, date, code, object_id, request_item_id, name, unit, qty, price, supplier_id,
                                buyer, contract_no, invoice_no, vehicle, vehicle_date, note, created_by, large, spec_no)
@@ -288,9 +332,10 @@ app.post('/:id/receive', only('warehouse'), async (c) => {
       ).bind(
         lc(`${l.item!.name} ${d.number} ${supplier}`), day, d.number, d.object_id, l.item!.id, l.item!.name, l.item!.unit, l.qty, l.price, supplierId,
         l.item!.executor, text(b.contract_no, 100), text(b.invoice_no, 100), text(b.vehicle, 100),
-        date(b.vehicle_date, 'vehicle_date', true), text(b.note, 300), c.get('user').id, l.large, text(b.spec_no, 60),
+        date(b.vehicle_date, 'vehicle_date', true), text(b.note, 300), user, l.large, text(b.spec_no, 60),
       ),
-    ),
+      historyRow(db, id, l.item!.id, 'receive', l.item!.name, { qty: [null, l.qty] }, user),
+    ]),
   );
   await refreshStatus(db, id);
   const sum = lines.reduce((a, l) => a + (l.qty ?? 0) * (l.price ?? 0), 0);

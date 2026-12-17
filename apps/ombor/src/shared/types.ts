@@ -94,6 +94,8 @@ export interface RequestDetail extends RequestSummary {
   files: FileInfo[];
   /** Receipt rows of this request: prices, suppliers, contracts. */
   receipts: Receipt[];
+  /** Who changed which line, newest first. */
+  history: RequestChange[];
   /** Names printed under the signature lines of the request form. */
   signers: { warehouse: string; foreman: string; manager: string };
 }
@@ -123,6 +125,18 @@ export interface Receipt {
   created_by?: number | null;
   created_by_login?: string | null;
   created_by_name?: string | null;
+}
+
+/** One change in the history of a request: a line added, edited, deleted or received. */
+export interface RequestChange {
+  id: number;
+  item_id: number | null;
+  action: 'add' | 'edit' | 'delete' | 'receive';
+  name: string;
+  changes: string;
+  created_at: string;
+  user_login: string | null;
+  user_name: string | null;
 }
 
 /** A line of расход: from a small receipt (automatic) or entered by hand. */

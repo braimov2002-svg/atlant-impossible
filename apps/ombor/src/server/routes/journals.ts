@@ -175,7 +175,11 @@ app.put('/entries/:entryId', writers, async (c) => {
   if (!row) bad('not_found', 404);
   forbid(mayWrite(c, row!.kind));
   const b = await c.req.json();
-  const data = cleanData(row!.kind as JournalKind, b.data);
+  const data: Record<string, string | number | null> = cleanData(row!.kind as JournalKind, b.data);
+  // A row made from a concrete delivery keeps its link, so the sync does not write it a second time.
+  const prev = await first<{ data: string }>(c.env.DB, 'SELECT data FROM journal_entries WHERE id = ?', entryId);
+  const link = prev ? JSON.parse(prev.data).concrete_id : undefined;
+  if (typeof link === 'number') data.concrete_id = link;
   await run(c.env.DB, 'UPDATE journal_entries SET date = ?, data = ? WHERE id = ?', entryDate(data), JSON.stringify(data), entryId);
   return c.json({ ok: true });
 });

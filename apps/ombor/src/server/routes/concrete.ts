@@ -31,6 +31,39 @@ export async function concreteRows(db: D1Database, from: string, to: string, obj
   );
 }
 
+/**
+ * Every concrete delivery is also a row of its object's incoming control journal (Журнал входного контроля):
+ * the grade, the invoice, the supplier and its STIR, m³ received and accepted, and the defect field
+ * ("нет дефекта"). Each row keeps the delivery id in its data, so a delivery is written once. The journal of
+ * the object is created when it is missing. Runs after every write, so earlier deliveries are filled in too.
+ */
+export async function syncIncoming(db: D1Database) {
+  await run(
+    db,
+    `INSERT INTO journals (kind, number, object, created_by)
+     SELECT 'incoming_control', '1', COALESCE(NULLIF(o.journal_name, ''), o.name), NULL FROM objects o
+      WHERE o.id IN (SELECT object_id FROM concrete_deliveries WHERE object_id IS NOT NULL)
+        AND NOT EXISTS (SELECT 1 FROM journals j WHERE j.kind = 'incoming_control' AND j.object = COALESCE(NULLIF(o.journal_name, ''), o.name))`,
+  );
+  await run(
+    db,
+    `INSERT INTO journal_entries (journal_id, page, date, data, created_by)
+     SELECT j.id, NULL, d.date,
+            json_object('material', g.name, 'invoice', coalesce(i.number, ''), 'passport', NULL,
+                        'supplier', coalesce(s.name, ''), 'supplier_stir', coalesce(s.stir, ''),
+                        'unit', 'м3', 'qty', d.qty, 'defect', 'нет дефекта', 'accepted_qty', d.qty,
+                        'storage_qty', NULL, 'signer', NULL, 'note', NULL, 'concrete_id', d.id),
+            d.created_by
+       FROM concrete_deliveries d
+       JOIN concrete_grades g ON g.id = d.grade_id
+       JOIN objects o ON o.id = d.object_id
+       JOIN journals j ON j.kind = 'incoming_control' AND j.object = COALESCE(NULLIF(o.journal_name, ''), o.name)
+       LEFT JOIN suppliers s ON s.id = d.supplier_id
+       LEFT JOIN invoices i ON i.id = d.invoice_id
+      WHERE NOT EXISTS (SELECT 1 FROM journal_entries e WHERE json_extract(e.data, '$.concrete_id') = d.id)`,
+  );
+}
+
 /** A grade (марка) as typed: saved once, then offered every time. */
 export async function saveGrade(db: D1Database, name: unknown) {
   const n = text(name, 120);
@@ -109,11 +142,14 @@ app.post('/', writers, async (c) => {
     'INSERT INTO concrete_deliveries (date, grade_id, qty, supplier_id, object_id, created_by, firm_kind, firm_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
     day, gradeId, qty, supplierId, objectId, c.get('user').id, kind, firmId,
   );
+  await syncIncoming(c.env.DB);
   return c.json({ id: res.meta.last_row_id });
 });
 
 app.delete('/:id', writers, async (c) => {
   const id = num(c.req.param('id'), 'id', { min: 1 })!;
+  // The journal row made from this delivery goes with it.
+  await run(c.env.DB, "DELETE FROM journal_entries WHERE json_extract(data, '$.concrete_id') = ?", id);
   await run(c.env.DB, 'DELETE FROM concrete_deliveries WHERE id = ?', id);
   return c.json({ ok: true });
 });
@@ -180,6 +216,7 @@ app.post('/bulk', writers, async (c) => {
     ).bind(r.date, gradeId, r.qty, supplierId, oid, c.get('user').id, firm?.kind ?? null, firm?.id ?? null));
   }
   await batch(c.env.DB, stmts);
+  await syncIncoming(c.env.DB);
   return c.json({ saved: stmts.length, skipped });
 });
 

@@ -48,7 +48,7 @@ beforeAll(async () => {
   });
   env = proxy.env;
   stop = proxy.dispose;
-  const sql = ['0001_init.sql', '0002_corrections.sql', '0003_files.sql', '0004_settings.sql', '0005_light.sql', '0006_contracts.sql', '0007_contract_log.sql', '0008_expenses.sql', '0009_expense_foreman.sql', '0010_write_off.sql', '0011_hold.sql', '0012_request_price.sql', '0013_invoices.sql', '0014_invoice_photos.sql', '0015_director.sql', '0017_contractor.sql', '0018_object_foremen.sql', '0019_theme.sql', '0020_invoice_objects.sql', '0021_subcontractor.sql', '0022_subcontractor_acts.sql', '0023_subcontractor_loads.sql', '0024_contractor_acts_loads.sql', '0025_concrete.sql', '0026_concrete_firm.sql', '0027_activity.sql', '0028_journals.sql', '0029_atlant_elektron_import.sql', '0030_journal_photo_data.sql', '0031_supplier_stir.sql', '0032_suppliers_stir.sql', '0033_journal_transcribed_entries.sql', '0034_incoming_archive_entries.sql', '0035_concrete_grade_price.sql', '0036_roles_pto.sql', '0037_invoice_match.sql']
+  const sql = ['0001_init.sql', '0002_corrections.sql', '0003_files.sql', '0004_settings.sql', '0005_light.sql', '0006_contracts.sql', '0007_contract_log.sql', '0008_expenses.sql', '0009_expense_foreman.sql', '0010_write_off.sql', '0011_hold.sql', '0012_request_price.sql', '0013_invoices.sql', '0014_invoice_photos.sql', '0015_director.sql', '0017_contractor.sql', '0018_object_foremen.sql', '0019_theme.sql', '0020_invoice_objects.sql', '0021_subcontractor.sql', '0022_subcontractor_acts.sql', '0023_subcontractor_loads.sql', '0024_contractor_acts_loads.sql', '0025_concrete.sql', '0026_concrete_firm.sql', '0027_activity.sql', '0028_journals.sql', '0029_atlant_elektron_import.sql', '0030_journal_photo_data.sql', '0031_supplier_stir.sql', '0032_suppliers_stir.sql', '0033_journal_transcribed_entries.sql', '0034_incoming_archive_entries.sql', '0035_concrete_grade_price.sql', '0036_roles_pto.sql', '0037_invoice_match.sql', '0038_object_journal_name.sql']
     .map((f) => readFileSync(`${root}migrations/${f}`, 'utf8').replace(/--.*$/gm, ''))
     .join('\n');
   // Statements end at a line end; a trigger keeps its inner ';' on one line.
@@ -494,6 +494,24 @@ describe('ПТО role', () => {
   it('lets the head create a ПТО user, who signs in', async () => {
     expect((await admin('POST', '/users', { login: 'pto', name: 'ПТО', role: 'pto', password: 'parol123' })).status).toBe(200);
     expect((await pto('POST', '/auth/login', { login: 'pto', password: 'parol123' })).status).toBe(200);
+  });
+
+  it('writes each concrete delivery into the incoming control journal, once, and drops it with the delivery', async () => {
+    const objectId = (await boss('POST', '/objects', { name: 'Журнал-объект', prefix: 'ЖО' })).body.id;
+    const made = await warehouse('POST', '/concrete', { date: '2026-12-01', grade: 'Бетон М 400 F200 W-8', qty: 4.5, supplier: 'METALL SAVDO', object_id: objectId });
+    expect(made.status).toBe(200);
+    const journals = (await warehouse('GET', '/journals')).body as any[];
+    const incoming = journals.find((j) => j.kind === 'incoming_control' && j.object === 'Журнал-объект');
+    expect(incoming).toBeTruthy();
+    const rowsOf = async () => ((await warehouse('GET', `/journals/${incoming.id}`)).body.entries as any[])
+      .filter((e) => e.data.qty === 4.5 && e.data.supplier === 'METALL SAVDO');
+    const [row] = await rowsOf();
+    expect(row).toMatchObject({ date: '2026-12-01', data: { material: 'Бетон М 400 F200 W-8', unit: 'м3', qty: 4.5, accepted_qty: 4.5, defect: 'нет дефекта' } });
+    // Another write re-runs the sync: the same delivery is not written again.
+    await warehouse('POST', '/concrete', { date: '2026-12-02', grade: 'Бетон М 400 F200 W-8', qty: 1, object_id: objectId });
+    expect(await rowsOf()).toHaveLength(1);
+    expect((await warehouse('DELETE', `/concrete/${made.body.id}`)).status).toBe(200);
+    expect(await rowsOf()).toHaveLength(0);
   });
 
   it('shows the object, subcontractor, contractor and journal reports', async () => {

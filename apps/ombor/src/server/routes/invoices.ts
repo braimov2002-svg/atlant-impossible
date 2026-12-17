@@ -3,7 +3,7 @@ import { only } from '../auth';
 import { notify, objectName } from '../telegram';
 import { all, bad, date, first, lc, need, num, refId, run, text, type Env } from '../db';
 import { suggestLine, type MatchCandidate } from '../../shared/invoiceMatch';
-import { concreteLines, saveGrade } from './concrete';
+import { concreteLines, saveGrade, syncIncoming } from './concrete';
 
 // The photo is stored in the row: keep it well under D1's row size limit.
 const MAX_PHOTO = 1_900_000;
@@ -266,6 +266,7 @@ app.post('/', admins, async (c) => {
       day ?? new Date().toISOString().slice(0, 10), gradeId, line.qty, supplierId, objectId, id, c.get('user').id,
     );
   }
+  await syncIncoming(c.env.DB);
   const obj = objectIds.length ? (await Promise.all(objectIds.map((oid) => objectName(c.env.DB, oid)))).join(', ') : '—';
   notify(c, `Янги счёт-фактура ${b.number}\nОбъект: ${obj}\nКим: ${c.get('user').name}`);
   return c.json({ id, has_photo: !!m && b.photo.length <= MAX_PHOTO });

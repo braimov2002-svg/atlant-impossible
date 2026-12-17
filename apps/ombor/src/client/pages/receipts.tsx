@@ -166,7 +166,7 @@ export function ReceiptsJournal({ objectId = '', missing }: { objectId?: string;
                   <thead>
                     <tr>
                       <th>{t('name')}</th><th>{t('date')}</th><th>{t('code')}</th><th className="num">{t('qty')}</th>
-                      <th className="num">{t('price')}</th><th className="num">{t('sum')}</th><th>{t('supplier')}</th><th>{t('contract_no')}</th><th />
+                      <th className="num">{t('price')}</th><th className="num">{t('sum')}</th><th>{t('supplier')}</th><th>{t('contract_no')}</th><th>{t('created_by')}</th><th />
                     </tr>
                   </thead>
                   <tbody>
@@ -186,6 +186,7 @@ export function ReceiptsJournal({ objectId = '', missing }: { objectId?: string;
                           {x.contract_no}
                           {x.invoice_no && <div className="muted" style={{ fontSize: 12 }}>{t('invoice_no')}: {x.invoice_no}{x.spec_no ? ` · ${x.spec_no}` : ''}</div>}
                         </td>
+                        <td data-l={t('created_by')}>{x.created_by_login ? <><b>{x.created_by_login}</b>{x.created_by_name && <div className="muted" style={{ fontSize: 12 }}>{x.created_by_name}</div>}</> : ''}</td>
                         <td>{mayEdit && (
                           <button className="iconbtn" aria-label={`${t('edit')}: ${x.name}`} onClick={() => { setEditing(x); window.scrollTo(0, 0); }}>
                             <Icon name="edit" size={18} />

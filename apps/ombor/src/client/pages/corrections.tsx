@@ -5,7 +5,7 @@ import { Empty, fmtDate, fmtMoney, fmtStamp, Loaded, PageHead, useApp, useLoad }
 import { ReceiptsJournal, type Missing } from './receipts';
 
 interface Correction {
-  id: number; action: 'edit' | 'delete'; name: string; changes: string; reason: string; created_at: string; user: string | null;
+  id: number; action: 'edit' | 'delete'; name: string; changes: string; reason: string; created_at: string; user: string | null; user_login?: string | null;
 }
 
 const TABS: [Exclude<Missing, ''> | 'history', Key][] = [
@@ -52,7 +52,7 @@ function History() {
               </div>
               <div className="meta">
                 <span>{fmtStamp(k.created_at, true)}</span>
-                {k.user && <span>{k.user}</span>}
+                {(k.user_login || k.user) && <span>{k.user_login || k.user}{k.user_login && k.user && <span className="muted"> · {k.user}</span>}</span>}
               </div>
               {k.action === 'edit' && (
                 <ul className="changes">

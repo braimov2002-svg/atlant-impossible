@@ -8,8 +8,10 @@ import { refreshStatus } from './requests';
 const app = new Hono<Env>();
 
 const SELECT = `SELECT x.id, x.date, x.code, x.object_id, o.name AS object, x.request_item_id, x.name, x.unit, x.qty, x.price,
-            s.name AS supplier, x.buyer, x.contract_no, x.invoice_no, x.spec_no, x.vehicle, x.vehicle_date, x.currency, x.note, x.large
-       FROM receipts x LEFT JOIN objects o ON o.id = x.object_id LEFT JOIN suppliers s ON s.id = x.supplier_id`;
+            s.name AS supplier, x.buyer, x.contract_no, x.invoice_no, x.spec_no, x.vehicle, x.vehicle_date, x.currency, x.note, x.large,
+            x.created_by, cu.login AS created_by_login, cu.name AS created_by_name
+       FROM receipts x LEFT JOIN objects o ON o.id = x.object_id LEFT JOIN suppliers s ON s.id = x.supplier_id
+       LEFT JOIN users cu ON cu.id = x.created_by`;
 const one = (db: D1Database, id: number) => first<Receipt>(db, `${SELECT} WHERE x.id = ?`, id);
 
 const TRACKED = ['date', 'code', 'object', 'name', 'unit', 'qty', 'price', 'supplier', 'buyer', 'contract_no', 'invoice_no', 'spec_no',
@@ -132,7 +134,7 @@ app.get('/corrections', async (c) =>
   c.json(
     await all(
       c.env.DB,
-      `SELECT k.id, k.receipt_id, k.action, k.name, k.changes, k.reason, k.created_at, u.name AS user
+      `SELECT k.id, k.receipt_id, k.action, k.name, k.changes, k.reason, k.created_at, u.name AS user, u.login AS user_login
          FROM corrections k LEFT JOIN users u ON u.id = k.user_id ORDER BY k.id DESC LIMIT 300`,
     ),
   ),

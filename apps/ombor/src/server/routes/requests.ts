@@ -182,6 +182,19 @@ app.post('/parse-photo', writers, async (c) => {
   return c.json({ items: parsePhotoItems(answer) });
 });
 
+// Every change of every request, newest first: the history menu page.
+app.get('/changes', async (c) =>
+  c.json(
+    await all<RequestChange>(
+      c.env.DB,
+      `SELECT h.id, h.request_id, r.number AS request_number, h.item_id, h.action, h.name, h.changes, h.created_at,
+              u.login AS user_login, u.name AS user_name
+         FROM request_changes h LEFT JOIN requests r ON r.id = h.request_id LEFT JOIN users u ON u.id = h.user_id
+        ORDER BY h.id DESC LIMIT 300`,
+    ),
+  ),
+);
+
 app.get('/:id', async (c) => {
   const d = await detail(c.env.DB, Number(c.req.param('id')));
   return d ? c.json(d) : bad('not_found', 404);

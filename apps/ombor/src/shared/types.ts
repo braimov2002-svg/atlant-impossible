@@ -130,6 +130,9 @@ export interface Receipt {
 /** One change in the history of a request: a line added, edited, deleted or received. */
 export interface RequestChange {
   id: number;
+  /** Set on the all-requests list only. */
+  request_id?: number;
+  request_number?: string | null;
   item_id: number | null;
   action: 'add' | 'edit' | 'delete' | 'receive';
   name: string;

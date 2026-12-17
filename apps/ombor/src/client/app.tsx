@@ -11,6 +11,7 @@ import { ObjectReportPage } from './pages/object-report';
 import { ReportsHubPage } from './pages/reports-hub';
 import { ConcretePage } from './pages/concrete';
 import { CorrectionsPage } from './pages/corrections';
+import { RequestChangesPage } from './pages/request-changes';
 import { ContractPage, ContractsPage } from './pages/contracts';
 import { ExpensesPage } from './pages/expenses';
 import { WrittenOffPage } from './pages/written-off';
@@ -83,6 +84,7 @@ function page(route: string, user: User): ReactNode {
   if (seg[0] === 'boss') return <BossPage />;
   if (seg[0] === 'objects') return id ? <ObjectPage id={id} /> : <ObjectsPage />;
   if (seg[0] === 'corrections') return <CorrectionsPage />;
+  if (seg[0] === 'request-changes') return <RequestChangesPage />;
   if (seg[0] === 'contracts' && seg[1] === 'by-number') return <ContractPage number={new URLSearchParams(route.split('?')[1] ?? '').get('number') ?? ''} />;
   if (seg[0] === 'contracts') return id ? <ContractPage id={id} /> : <ContractsPage />;
   if (seg[0] === 'expenses') return <ExpensesPage />;

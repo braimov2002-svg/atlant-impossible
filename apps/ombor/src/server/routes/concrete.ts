@@ -52,7 +52,7 @@ export async function syncIncoming(db: D1Database) {
             json_object('material', g.name, 'invoice', coalesce(i.number, ''), 'passport', NULL,
                         'supplier', coalesce(s.name, ''), 'supplier_stir', coalesce(s.stir, ''),
                         'unit', 'м3', 'qty', d.qty, 'defect', 'нет дефекта', 'accepted_qty', d.qty,
-                        'storage_qty', NULL, 'signer', NULL, 'note', NULL, 'concrete_id', d.id),
+                        'storage_qty', NULL, 'signer', 'Каримов Х', 'note', NULL, 'concrete_id', d.id),
             d.created_by
        FROM concrete_deliveries d
        JOIN concrete_grades g ON g.id = d.grade_id

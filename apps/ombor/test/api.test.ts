@@ -506,7 +506,7 @@ describe('ПТО role', () => {
     const rowsOf = async () => ((await warehouse('GET', `/journals/${incoming.id}`)).body.entries as any[])
       .filter((e) => e.data.qty === 4.5 && e.data.supplier === 'METALL SAVDO');
     const [row] = await rowsOf();
-    expect(row).toMatchObject({ date: '2026-12-01', data: { material: 'Бетон М 400 F200 W-8', unit: 'м3', qty: 4.5, accepted_qty: 4.5, defect: 'нет дефекта' } });
+    expect(row).toMatchObject({ date: '2026-12-01', data: { material: 'Бетон М 400 F200 W-8', unit: 'м3', qty: 4.5, accepted_qty: 4.5, defect: 'нет дефекта', signer: 'Каримов Х' } });
     // Another write re-runs the sync: the same delivery is not written again.
     await warehouse('POST', '/concrete', { date: '2026-12-02', grade: 'Бетон М 400 F200 W-8', qty: 1, object_id: objectId });
     expect(await rowsOf()).toHaveLength(1);

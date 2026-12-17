@@ -2,6 +2,7 @@ import { Hono } from 'hono';
 import { only } from '../auth';
 import { JOURNAL_KINDS, canReadJournal, canWriteJournal, isJournalKind, type JournalField, type JournalKind } from '../../shared/journals';
 import { all, bad, first, run, text, type Env } from '../db';
+import { syncIncoming } from './concrete';
 
 const app = new Hono<Env>();
 // Writing: warehouse, foreman, section head and project head (administrators always); which journal each may open is checked per kind.
@@ -107,6 +108,8 @@ app.get('/:id', async (c) => {
   );
   if (!journal) bad('not_found', 404);
   forbid(mayRead(c, journal!.kind));
+  // The incoming control journal takes every concrete delivery of its object: rows missing here are filled in on opening.
+  if (journal!.kind === 'incoming_control') await syncIncoming(c.env.DB);
   const entries = await all<{ id: number; page: number | null; date: string | null; data: string }>(
     c.env.DB,
     'SELECT id, page, date, data FROM journal_entries WHERE journal_id = ? ORDER BY date, page, id',

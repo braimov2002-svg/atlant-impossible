@@ -119,6 +119,10 @@ export interface Receipt {
   currency: string;
   note: string;
   large: number;
+  /** Who entered this receipt line: the writer's login and name. */
+  created_by?: number | null;
+  created_by_login?: string | null;
+  created_by_name?: string | null;
 }
 
 /** A line of расход: from a small receipt (automatic) or entered by hand. */

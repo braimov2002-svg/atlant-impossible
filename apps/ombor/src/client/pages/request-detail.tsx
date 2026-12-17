@@ -274,7 +274,7 @@ export function RequestDetailPage({ id }: { id: number }) {
                       <thead>
                         <tr>
                           <th>{t('name')}</th><th>{t('date')}</th><th className="num">{t('qty')}</th><th className="num">{t('price')}</th>
-                          <th className="num">{t('sum')}</th><th>{t('supplier')}</th><th>{t('contract_no')}</th><th>{t('invoice_no')}</th><th />
+                          <th className="num">{t('sum')}</th><th>{t('supplier')}</th><th>{t('contract_no')}</th><th>{t('invoice_no')}</th><th>{t('created_by')}</th><th />
                         </tr>
                       </thead>
                       <tbody>
@@ -288,6 +288,7 @@ export function RequestDetailPage({ id }: { id: number }) {
                             <td data-l={t('supplier')}>{x.supplier}</td>
                             <td data-l={t('contract_no')}>{x.contract_no}</td>
                             <td data-l={t('invoice_no')}>{x.invoice_no}{x.spec_no && <div className="muted" style={{ fontSize: 12 }}>{t('invoice_spec')}: {x.spec_no}</div>}</td>
+                            <td data-l={t('created_by')}>{x.created_by_login ? <><b>{x.created_by_login}</b>{x.created_by_name && <div className="muted" style={{ fontSize: 12 }}>{x.created_by_name}</div>}</> : ''}</td>
                             <td>
                               {rights.receive && (
                                 <button className="iconbtn" aria-label={`${t('edit')}: ${x.name}`}

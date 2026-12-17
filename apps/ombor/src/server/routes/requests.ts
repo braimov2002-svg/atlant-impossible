@@ -121,8 +121,10 @@ export async function detail(db: D1Database, id: number): Promise<RequestDetail 
   const receipts = await all<Receipt>(
     db,
     `SELECT x.id, x.date, x.code, x.object_id, NULL AS object, x.request_item_id, x.name, x.unit, x.qty, x.price,
-            s.name AS supplier, x.buyer, x.contract_no, x.invoice_no, x.vehicle, x.vehicle_date, x.currency, x.note
+            s.name AS supplier, x.buyer, x.contract_no, x.invoice_no, x.vehicle, x.vehicle_date, x.currency, x.note,
+            x.spec_no, x.created_by, cu.login AS created_by_login, cu.name AS created_by_name
        FROM receipts x JOIN request_items i ON i.id = x.request_item_id LEFT JOIN suppliers s ON s.id = x.supplier_id
+       LEFT JOIN users cu ON cu.id = x.created_by
       WHERE i.request_id = ? ORDER BY x.date, x.id`,
     id,
   );

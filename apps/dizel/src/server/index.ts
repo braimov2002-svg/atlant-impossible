@@ -1,0 +1,30 @@
+import { Hono } from 'hono';
+import { HTTPException } from 'hono/http-exception';
+import { sameOrigin, signedIn } from './auth';
+import type { Env } from './db';
+import auth from './routes/auth';
+import settings from './routes/settings';
+import users from './routes/users';
+
+const app = new Hono<Env>().basePath('/api');
+
+app.use(sameOrigin);
+app.route('/auth', auth);
+
+// Everything below needs a signed-in user.
+app.use(signedIn);
+app.route('/users', users);
+app.route('/settings', settings);
+
+app.notFound((c) => c.json({ error: 'not_found' }, 404));
+app.onError((err, c) => {
+  if (err instanceof HTTPException) return c.json({ error: err.message }, err.status);
+  if (err instanceof SyntaxError) return c.json({ error: 'bad_json' }, 400);
+  const msg = String((err as Error)?.message ?? err);
+  // The database's free daily allowance is used up; it returns at midnight UTC.
+  if (/exceeded|limit|quota/i.test(msg) && /D1|daily|row/i.test(msg)) return c.json({ error: 'quota' }, 503);
+  console.error(err);
+  return c.json({ error: 'server_error' }, 500);
+});
+
+export default app;

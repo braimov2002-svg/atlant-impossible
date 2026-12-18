@@ -1,6 +1,6 @@
 import type { Context, MiddlewareHandler } from 'hono';
 import { deleteCookie, getCookie, setCookie } from 'hono/cookie';
-import type { Role, User } from '../shared/types';
+import { capsOf, type Cap, type Role, type User } from '../shared/types';
 import { bad, first, run, type Env } from './db';
 
 const COOKIE = 'dizel_s';
@@ -61,9 +61,9 @@ export async function currentUser(c: Context<Env>) {
   const token = getCookie(c, COOKIE);
   if (!token) return null;
   const th = await sha(token);
-  const u = await first<User & { stale: number }>(
+  const u = await first<Omit<User, 'caps'> & { perms: string; stale: number }>(
     c.env.DB,
-    `SELECT u.id, u.login, u.name, u.role, u.lang, u.active, (s.renewed_at < datetime('now', '-1 day')) AS stale
+    `SELECT u.id, u.login, u.name, u.role, u.lang, u.active, u.perms, (s.renewed_at < datetime('now', '-1 day')) AS stale
        FROM sessions s JOIN users u ON u.id = s.user_id
       WHERE s.token_hash = ? AND s.expires_at > datetime('now') AND u.active = 1`,
     th,
@@ -79,8 +79,8 @@ export async function currentUser(c: Context<Env>) {
       httpOnly: true, sameSite: 'Lax', secure: new URL(c.req.url).protocol === 'https:', path: '/', maxAge: DAYS * 86400,
     });
   }
-  const { stale: _, ...user } = u;
-  return user as User;
+  const { stale: _, perms, ...user } = u;
+  return { ...user, caps: capsOf(user.role, perms) } as User;
 }
 
 /** Every /api call after this needs a signed-in, active user. */
@@ -95,6 +95,14 @@ export const only =
   (...roles: Role[]): MiddlewareHandler<Env> =>
   async (c, next) => {
     if (!roles.includes(c.get('user').role)) bad('forbidden', 403);
+    await next();
+  };
+
+/** The person needs this right (from the role, or switched on for them). */
+export const can =
+  (cap: Cap): MiddlewareHandler<Env> =>
+  async (c, next) => {
+    if (!c.get('user').caps.includes(cap)) bad('forbidden', 403);
     await next();
   };
 

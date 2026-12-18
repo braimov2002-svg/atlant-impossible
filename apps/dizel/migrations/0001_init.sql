@@ -9,6 +9,7 @@ CREATE TABLE users (
   lang TEXT NOT NULL DEFAULT 'uz' CHECK (lang IN ('uz','ru')),
   position TEXT NOT NULL DEFAULT '',
   contract TEXT NOT NULL DEFAULT '',
+  perms TEXT NOT NULL DEFAULT '{}', -- per-person overrides of the role's rights: {"approve": false, ...}
   pass_hash TEXT,              -- NULL: an imported driver who cannot sign in yet
   pass_salt TEXT,
   active INTEGER NOT NULL DEFAULT 1,
@@ -29,7 +30,7 @@ CREATE TABLE settings (
   key TEXT PRIMARY KEY,
   value TEXT NOT NULL
 );
-INSERT INTO settings (key, value) VALUES ('start_date', date('now')), ('refresh_minutes', '3');
+INSERT INTO settings (key, value) VALUES ('start_date', date('now')), ('refresh_minutes', '3'), ('gemini_key', '');
 
 CREATE TABLE objects (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -43,14 +44,15 @@ CREATE TABLE products (
   name TEXT NOT NULL,
   name_ru TEXT NOT NULL DEFAULT '',
   name_lc TEXT NOT NULL UNIQUE,
-  kind TEXT NOT NULL CHECK (kind IN ('fuel','oil')),
+  kind TEXT NOT NULL CHECK (kind IN ('fuel','oil','part')),
+  unit TEXT NOT NULL DEFAULT 'л',
   active INTEGER NOT NULL DEFAULT 1
 );
-INSERT INTO products (name, name_ru, name_lc, kind) VALUES
-  ('Дизел ёқилғиси', 'Дизельное топливо', 'дизел ёқилғиси', 'fuel'),
-  ('Мотор мойи', 'Моторное масло', 'мотор мойи', 'oil'),
-  ('Гидравлика мойи', 'Гидравлическое масло', 'гидравлика мойи', 'oil'),
-  ('Трансмиссия мойи', 'Трансмиссионное масло', 'трансмиссия мойи', 'oil');
+INSERT INTO products (name, name_ru, name_lc, kind, unit) VALUES
+  ('Дизел ёқилғиси', 'Дизельное топливо', 'дизел ёқилғиси', 'fuel', 'л'),
+  ('Мотор мойи', 'Моторное масло', 'мотор мойи', 'oil', 'л'),
+  ('Гидравлика мойи', 'Гидравлическое масло', 'гидравлика мойи', 'oil', 'л'),
+  ('Трансмиссия мойи', 'Трансмиссионное масло', 'трансмиссия мойи', 'oil', 'л');
 
 CREATE TABLE machines (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -82,7 +84,7 @@ CREATE TABLE entries (
   meter_start REAL,
   meter_end REAL,
   hours REAL,
-  liters REAL NOT NULL DEFAULT 0,
+  qty REAL NOT NULL DEFAULT 0,
   note TEXT NOT NULL DEFAULT '',
   status TEXT NOT NULL CHECK (status IN ('pending','approved','rejected')),
   reject_reason TEXT NOT NULL DEFAULT '',
@@ -101,7 +103,7 @@ CREATE TABLE receipts (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   product_id INTEGER NOT NULL REFERENCES products(id),
   date TEXT NOT NULL,
-  liters REAL NOT NULL,
+  qty REAL NOT NULL,
   supplier TEXT NOT NULL DEFAULT '',
   price REAL,
   invoice TEXT NOT NULL DEFAULT '',
@@ -110,13 +112,14 @@ CREATE TABLE receipts (
   created_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
 CREATE INDEX receipts_date ON receipts(date);
+CREATE INDEX receipts_invoice ON receipts(invoice);
 
 -- A stock count: someone measured the tank.
 CREATE TABLE counts (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   product_id INTEGER NOT NULL REFERENCES products(id),
   date TEXT NOT NULL,
-  liters REAL NOT NULL,
+  qty REAL NOT NULL,
   note TEXT NOT NULL DEFAULT '',
   created_by INTEGER REFERENCES users(id),
   created_at TEXT NOT NULL DEFAULT (datetime('now'))

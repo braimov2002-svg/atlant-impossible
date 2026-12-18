@@ -66,3 +66,34 @@ describe('sign-in and accounts', () => {
     expect(row!.d).toBeGreaterThan(300);
   });
 });
+
+describe('rights per person', () => {
+  it('state lists the rights; keeper has issue, mechanic has not', async () => {
+    expect((await keeper('GET', '/auth/state')).body.user.caps).toContain('issue');
+    expect((await mech('GET', '/auth/state')).body.user.caps).not.toContain('issue');
+  });
+
+  it('head switches a right off for the keeper, and on for a driver', async () => {
+    const kid = (await head('GET', '/users')).body.find((u: any) => u.login === 'keeper').id;
+    expect((await head('PATCH', `/users/${kid}`, { perms: { approve: false, bogus: true } })).status).toBe(200);
+    const k = (await head('GET', '/users')).body.find((u: any) => u.id === kid);
+    expect(k.perms).toEqual({ approve: false });
+    expect((await keeper('GET', '/auth/state')).body.user.caps).not.toContain('approve');
+    await head('PATCH', `/users/${kid}`, { perms: {} });
+    await head('PATCH', `/users/${ids.drv2}`, { perms: { reports: true } });
+    expect((await drv2('GET', '/auth/state')).body.user.caps).toEqual(['reports']);
+    await head('PATCH', `/users/${ids.drv2}`, { perms: {} });
+  });
+
+  it('nobody removes their own right to manage accounts', async () => {
+    const me = (await head('GET', '/auth/state')).body.user.id;
+    expect((await head('PATCH', `/users/${me}`, { perms: { users: false } })).body.error).toBe('self_lockout');
+  });
+
+  it('the AI key is stored but never shown', async () => {
+    expect((await head('PATCH', '/settings', { gemini_key: 'AIza-test' })).status).toBe(200);
+    const s = (await keeper('GET', '/settings')).body;
+    expect(s.gemini_key_set).toBe(true);
+    expect(JSON.stringify(s)).not.toContain('AIza');
+  });
+});

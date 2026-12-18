@@ -310,7 +310,6 @@ app.delete('/:id', writers, async (c) => {
   const used = d.payments.length > 0 || d.items.some((i) => i.received > 0);
   if (used && c.get('user').role !== 'admin') bad('request_in_use', 409);
   await run(c.env.DB, 'DELETE FROM file_parts WHERE file_id IN (SELECT id FROM files WHERE request_id = ?)', id);
-  await run(c.env.DB, 'DELETE FROM request_changes WHERE request_id = ?', id);
   await run(c.env.DB, 'DELETE FROM requests WHERE id = ?', id);
   notify(c, `Заявка ${d.number} ўчирилди\nКим: ${c.get('user').name}`);
   return c.json({ ok: true });

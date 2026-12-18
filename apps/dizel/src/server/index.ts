@@ -4,7 +4,11 @@ import { sameOrigin, signedIn } from './auth';
 import type { Env } from './db';
 import auth from './routes/auth';
 import settings from './routes/settings';
+import corrections from './routes/corrections';
+import counts from './routes/counts';
 import entries from './routes/entries';
+import photos from './routes/photos';
+import receipts from './routes/receipts';
 import refs from './routes/refs';
 import users from './routes/users';
 
@@ -18,6 +22,10 @@ app.use(signedIn);
 app.route('/users', users);
 app.route('/settings', settings);
 app.route('/entries', entries);
+app.route('/receipts', receipts);
+app.route('/counts', counts);
+app.route('/corrections', corrections);
+app.route('/photos', photos);
 app.route('/', refs);
 
 app.notFound((c) => c.json({ error: 'not_found' }, 404));

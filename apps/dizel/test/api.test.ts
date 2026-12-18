@@ -222,3 +222,128 @@ describe('driver entries and warehouse issues', () => {
     expect((await mech('POST', '/entries', { product_id: ids.fuel, date: day, recipient: 'x', qty: 1 })).status).toBe(403);
   });
 });
+
+describe('approval, receipts, counts, corrections', () => {
+  it('approve moves pending to approved once', async () => {
+    const r = await mech('POST', `/entries/${ids.e1}/approve`);
+    expect(r.status).toBe(200);
+    expect(r.body.over_stock).toBe(false);
+    expect((await mech('POST', `/entries/${ids.e1}/approve`)).status).toBe(409);
+    expect((await drv('GET', '/entries')).body.find((x: any) => x.id === ids.e1).decided_by_name).toBe('Бош механик');
+  });
+
+  it('reject needs a reason', async () => {
+    const pending = (await keeper('GET', '/entries?status=pending')).body;
+    const oil = pending.find((x: any) => x.product_id === ids.motorOil);
+    expect((await keeper('POST', `/entries/${oil.id}/reject`, {})).body.error).toBe('required:reason');
+    expect((await keeper('POST', `/entries/${oil.id}/reject`, { reason: 'Мой берилмаган' })).status).toBe(200);
+  });
+
+  it('driver cannot approve or correct', async () => {
+    expect((await drv('POST', `/entries/${ids.e1}/approve`)).status).toBe(403);
+    expect((await drv('PATCH', `/entries/${ids.e1}/correct`, { changes: { qty: 1 }, reason: 'x' })).status).toBe(403);
+  });
+
+  it('receipts by invoice create missing products and share the invoice', async () => {
+    const r = await keeper('POST', '/receipts/batch', {
+      date: '2026-12-09', supplier: 'Neft Trade', invoice: 'NK-17', lines: [
+        { product_id: ids.fuel, qty: 1000, price: 12500 },
+        { name: 'Антифриз', qty: 20, unit: 'л' },
+        { name: 'Колодка тормозная', qty: 4 },
+      ],
+    });
+    expect(r.status).toBe(200);
+    expect(r.body.ids).toHaveLength(3);
+    const rows = (await keeper('GET', '/receipts')).body;
+    expect(rows.filter((x: any) => x.invoice === 'NK-17')).toHaveLength(3);
+    const products = (await keeper('GET', '/products')).body;
+    expect(products.find((p: any) => p.name === 'Колодка тормозная')).toMatchObject({ kind: 'part', unit: 'дона' });
+    expect(products.find((p: any) => p.name === 'Антифриз').kind).toBe('part');
+    ids.receipt = rows.find((x: any) => x.product_id === ids.fuel).id;
+  });
+
+  it('a product named like an oil is created as oil', async () => {
+    await keeper('POST', '/receipts/batch', { date: '2026-12-09', lines: [{ name: 'Масло ТАД-17', qty: 10 }] });
+    expect((await keeper('GET', '/products')).body.find((p: any) => p.name === 'Масло ТАД-17').kind).toBe('oil');
+  });
+
+  it('correction without reason is refused', async () => {
+    expect((await keeper('PATCH', `/receipts/${ids.receipt}/correct`, { changes: { qty: 900 } })).body.error).toBe('required:reason');
+  });
+
+  it('correction is logged with before and after', async () => {
+    expect((await keeper('PATCH', `/receipts/${ids.receipt}/correct`, { changes: { qty: 990, supplier: 'Neft Trade' }, reason: 'Накладнойда 990' })).status).toBe(200);
+    const log = (await mech('GET', `/corrections?target=receipt&target_id=${ids.receipt}`)).body;
+    expect(log[0]).toMatchObject({ action: 'edit', changes: { qty: [1000, 990] }, reason: 'Накладнойда 990', user: 'Омборчи' });
+  });
+
+  it('deleting a receipt is logged and removes it', async () => {
+    const extra = (await keeper('POST', '/receipts', { product_id: ids.fuel, date: '2026-12-09', qty: 5 })).body.id;
+    expect((await keeper('DELETE', `/receipts/${extra}`, { reason: 'Хато' })).status).toBe(200);
+    expect((await keeper('GET', '/receipts')).body.some((x: any) => x.id === extra)).toBe(false);
+    expect((await keeper('GET', `/corrections?target=receipt&target_id=${extra}`)).body[0].action).toBe('delete');
+  });
+
+  it('an approved entry is corrected by staff and the change is logged', async () => {
+    expect((await mech('PATCH', `/entries/${ids.e1}/correct`, { changes: { qty: 105 }, reason: 'Чек бўйича' })).status).toBe(200);
+    expect((await mech('GET', `/corrections?target=entry&target_id=${ids.e1}`)).body[0].changes).toEqual({ qty: [110, 105] });
+  });
+
+  it('a count is recorded and shows its gap against the books', async () => {
+    expect((await mech('POST', '/counts', { product_id: ids.fuel, date: '2026-12-12', qty: 800 })).status).toBe(403);
+    const first = await keeper('POST', '/counts', { product_id: ids.fuel, date: '2026-12-12', qty: 800 });
+    expect(first.status).toBe(200);
+    const rows = (await keeper('GET', '/counts')).body;
+    expect(rows[0].gap).toBeNull();
+    await keeper('POST', '/counts', { product_id: ids.fuel, date: '2026-12-13', qty: 790 });
+    expect((await keeper('GET', '/counts')).body[0].gap).toBe(-10);
+  });
+
+  it('approve reports over_stock only after a count', async () => {
+    const r = await drv('POST', '/entries', { product_id: ids.fuel, date: '2026-12-14', machine_id: ids.exc, qty: 5000 });
+    expect((await mech('POST', `/entries/${r.body.id}/approve`)).body.over_stock).toBe(true);
+  });
+
+  it('a photo is attached and served; over 5 MB is refused', async () => {
+    const f = new FormData();
+    f.append('file', new File([new Uint8Array([0xff, 0xd8, 0xff, 1, 2, 3])], 'nk.jpg', { type: 'image/jpeg' }));
+    const r = await keeper.raw('POST', `/photos/receipt/${ids.receipt}`, f);
+    expect(r.status).toBe(200);
+    const pid = ((await r.json()) as any).id;
+    const got = await keeper.raw('GET', `/photos/${pid}`);
+    expect(got.headers.get('content-type')).toBe('image/jpeg');
+    expect(new Uint8Array(await got.arrayBuffer())).toHaveLength(6);
+    const big = new FormData();
+    big.append('file', new File([new Uint8Array(5 * 1024 * 1024 + 1)], 'big.jpg', { type: 'image/jpeg' }));
+    expect(((await (await keeper.raw('POST', `/photos/receipt/${ids.receipt}`, big)).json()) as any).error).toBe('file_size');
+  });
+});
+
+describe('reading an invoice photo', () => {
+  it('without a key it says so', async () => {
+    await head('PATCH', '/settings', { gemini_key: '' });
+    const f = new FormData();
+    f.append('file', new File([new Uint8Array([1, 2, 3])], 'nk.jpg', { type: 'image/jpeg' }));
+    expect(((await (await keeper.raw('POST', '/receipts/scan', f)).json()) as any).error).toBe('no_ai_key');
+  });
+
+  it('returns a checked draft from the AI answer', async () => {
+    await head('PATCH', '/settings', { gemini_key: 'AIza-test' });
+    const real = globalThis.fetch;
+    let asked = '';
+    globalThis.fetch = (async (url: string) => {
+      asked = String(url);
+      const answer = { date: '2026-12-15', supplier: 'Oil Market', invoice: '№ 44', lines: [{ name: 'Мотор мойи', qty: '20', unit: 'л', price: 45000 }, { name: '', qty: 1 }] };
+      return new Response(JSON.stringify({ candidates: [{ content: { parts: [{ text: JSON.stringify(answer) }] } }] }));
+    }) as typeof fetch;
+    try {
+      const f = new FormData();
+      f.append('file', new File([new Uint8Array([1, 2, 3])], 'nk.jpg', { type: 'image/jpeg' }));
+      const r = (await (await keeper.raw('POST', '/receipts/scan', f)).json()) as any;
+      expect(asked).toContain('generativelanguage.googleapis.com');
+      expect(r).toEqual({ date: '2026-12-15', supplier: 'Oil Market', invoice: '№ 44', lines: [{ name: 'Мотор мойи', qty: 20, unit: 'л', price: 45000, product_id: ids.motorOil }] });
+    } finally {
+      globalThis.fetch = real;
+    }
+  });
+});

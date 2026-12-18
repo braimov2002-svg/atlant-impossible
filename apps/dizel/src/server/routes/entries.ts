@@ -1,6 +1,9 @@
 import { Hono } from 'hono';
 import type { Entry, User } from '../../shared/types';
-import { all, bad, date, first, id, num, run, text, type Env } from '../db';
+import { can } from '../auth';
+import { all, bad, date, first, id, need, num, run, text, type Env } from '../db';
+import { stocks } from '../stock';
+import { correctable, remove } from './corrections';
 
 const app = new Hono<Env>();
 
@@ -205,9 +208,45 @@ app.patch('/:id', async (c) => {
 });
 
 app.delete('/:id', async (c) => {
-  const e = await ownPending(c.env.DB, c.get('user'), Number(c.req.param('id')));
+  const u = c.get('user');
+  const eid = Number(c.req.param('id'));
+  // Staff remove with a reason, kept in the history; a driver removes his own waiting entry.
+  if (!isDriver(u)) {
+    if (!u.caps.includes('corrections')) bad('forbidden', 403);
+    const b = await c.req.json().catch(() => ({}));
+    await remove(c.env.DB, u.id, 'entry', eid, (b as any).reason);
+    return c.json({ ok: true });
+  }
+  const e = await ownPending(c.env.DB, u, eid);
   await run(c.env.DB, 'DELETE FROM entries WHERE id = ?', e.id);
   return c.json({ ok: true });
 });
+
+app.post('/:id/approve', can('approve'), async (c) => {
+  const db = c.env.DB;
+  const eid = Number(c.req.param('id'));
+  const res = await run(
+    db, `UPDATE entries SET status = 'approved', decided_by = ?, decided_at = datetime('now') WHERE id = ? AND status = 'pending'`,
+    c.get('user').id, eid,
+  );
+  if (!res.meta.changes) bad((await first(db, 'SELECT 1 FROM entries WHERE id = ?', eid)) ? 'not_pending' : 'not_found', 409);
+  const e = await first<{ product_id: number }>(db, 'SELECT product_id FROM entries WHERE id = ?', eid);
+  const s = (await stocks(db)).get(e!.product_id);
+  // Approving is never blocked: fuel may have arrived before its receipt was written.
+  return c.json({ ok: true, over_stock: !!s?.known && s.known.balance < 0 });
+});
+
+app.post('/:id/reject', can('approve'), async (c) => {
+  const reason = need((await c.req.json().catch(() => ({})) as any).reason, 'reason', 300);
+  const res = await run(
+    c.env.DB,
+    `UPDATE entries SET status = 'rejected', reject_reason = ?, decided_by = ?, decided_at = datetime('now') WHERE id = ? AND status = 'pending'`,
+    reason, c.get('user').id, Number(c.req.param('id')),
+  );
+  if (!res.meta.changes) bad('not_pending', 409);
+  return c.json({ ok: true });
+});
+
+correctable(app, 'entry');
 
 export default app;

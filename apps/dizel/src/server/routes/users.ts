@@ -30,6 +30,8 @@ app.post('/', async (c) => {
   const login = lc(need(b.login, 'login', 40));
   const name = need(b.name, 'name', 80);
   if (!isRole(b.role)) bad('invalid:role');
+  // The head of the warehouse is the top role: only a head makes another head.
+  if (b.role === 'head' && c.get('user').role !== 'head') bad('forbidden', 403);
   // A driver may be added before he has a password; everyone else needs one.
   const pw = b.password ? await hashPassword(validPassword(b.password)) : b.role === 'driver' ? null : bad('password_short');
   if (await first(c.env.DB, 'SELECT 1 FROM users WHERE login = ?', login)) bad('login_taken', 409);
@@ -54,6 +56,8 @@ app.patch('/:id', async (c) => {
   if (uid === c.get('user').id && !capsOf(cur.role, perms).includes('users')) bad('self_lockout');
   const name = b.name === undefined ? cur.name : need(b.name, 'name', 80);
   const role = b.role === undefined ? cur.role : isRole(b.role) ? b.role : bad('invalid:role');
+  // Only a head changes a head's account or makes someone a head.
+  if ((cur.role === 'head' || role === 'head') && c.get('user').role !== 'head') bad('forbidden', 403);
   const active = b.active === undefined ? cur.active : b.active === false || b.active === 0 ? 0 : 1;
   const login = b.login === undefined ? cur.login : lc(need(b.login, 'login', 40));
   // Nobody locks themselves out.

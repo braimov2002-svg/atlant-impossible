@@ -14,18 +14,18 @@ beforeAll(async () => {
 afterAll(() => stopDb());
 
 describe('sign-in and accounts', () => {
-  it('first visitor becomes the chief mechanic, once', async () => {
+  it('first visitor becomes the head of the warehouse (the top role), once', async () => {
     expect((await client()('GET', '/auth/state')).body).toEqual({ needsSetup: true, user: null });
-    const r = await mech('POST', '/auth/setup', { login: 'Mexanik', name: 'Бош механик', password: 'secret1' });
+    const r = await head('POST', '/auth/setup', { login: 'head', name: 'Бош омбор мудири', password: 'secret1' });
     expect(r.status).toBe(200);
-    expect((await mech('GET', '/auth/state')).body.user.role).toBe('mechanic');
+    expect((await head('GET', '/auth/state')).body.user.role).toBe('head');
     expect((await client()('POST', '/auth/setup', { login: 'x', name: 'x', password: 'secret1' })).status).toBe(409);
   });
 
   it('mechanic and head manage accounts, keeper cannot', async () => {
-    const h = await mech('POST', '/users', { login: 'head', name: 'Бош омбор мудири', role: 'head', password: 'secret1' });
-    expect(h.status).toBe(200);
-    expect((await head('POST', '/auth/login', { login: 'head', password: 'secret1' })).status).toBe(200);
+    const m = await head('POST', '/users', { login: 'Mexanik', name: 'Бош механик', role: 'mechanic', password: 'secret1' });
+    expect(m.status).toBe(200);
+    expect((await mech('POST', '/auth/login', { login: 'mexanik', password: 'secret1' })).status).toBe(200);
     const k = await head('POST', '/users', { login: 'keeper', name: 'Омборчи', role: 'keeper', password: 'secret1' });
     expect(k.status).toBe(200);
     expect((await keeper('POST', '/auth/login', { login: 'keeper', password: 'secret1' })).status).toBe(200);
@@ -38,6 +38,17 @@ describe('sign-in and accounts', () => {
     expect((await drv2('POST', '/auth/login', { login: 'drv2', password: 'secret1' })).status).toBe(200);
     const list = (await head('GET', '/users')).body;
     expect(list.find((u: any) => u.id === ids.drv).position).toBe('Водитель Экскаватор 210');
+  });
+
+  it('only the head of the warehouse may create, change or promote to a head account', async () => {
+    const headId = (await head('GET', '/auth/state')).body.user.id;
+    expect((await mech('POST', '/users', { login: 'h2', name: 'Бошқа бош', role: 'head', password: 'secret1' })).status).toBe(403);
+    expect((await mech('PATCH', `/users/${headId}`, { password: 'hacked1' })).status).toBe(403);
+    expect((await mech('PATCH', `/users/${headId}`, { active: false })).status).toBe(403);
+    const k = await mech('POST', '/users', { login: 'k9', name: 'Омборчи 9', role: 'keeper', password: 'secret1' });
+    expect(k.status).toBe(200);
+    expect((await mech('PATCH', `/users/${k.body.id}`, { role: 'head' })).status).toBe(403);
+    expect((await head('PATCH', `/users/${k.body.id}`, { active: false })).status).toBe(200);
   });
 
   it('a driver without a password cannot sign in', async () => {

@@ -14,7 +14,7 @@ app.get('/state', async (c) => {
   return c.json({ needsSetup: !user && (await userCount(c.env.DB)) === 0, user });
 });
 
-// First run only: the first account is the chief mechanic.
+// First run only: the first account is the head of the warehouse, the top role.
 app.post('/setup', async (c) => {
   const b = await c.req.json();
   const login = lc(need(b.login, 'login', 40));
@@ -23,7 +23,7 @@ app.post('/setup', async (c) => {
   const res = await run(
     c.env.DB,
     `INSERT INTO users (login, name, name_lc, role, lang, pass_hash, pass_salt)
-     SELECT ?, ?, ?, 'mechanic', ?, ?, ? WHERE NOT EXISTS (SELECT 1 FROM users)`,
+     SELECT ?, ?, ?, 'head', ?, ?, ? WHERE NOT EXISTS (SELECT 1 FROM users)`,
     login, name, lc(name), b.lang === 'ru' ? 'ru' : 'uz', hash, salt,
   );
   if (!res.meta.changes) bad('already_setup', 409);

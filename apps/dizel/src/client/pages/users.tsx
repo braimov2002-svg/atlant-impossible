@@ -8,8 +8,11 @@ import { AddButton, ErrorLine, Field, Icon, Loaded, PageHead, useAction, useApp,
 const overrides = (role: Role, on: Set<Cap>): Perms =>
   Object.fromEntries(CAPS.filter((c) => on.has(c) !== ROLE_CAPS[role].includes(c)).map((c) => [c, on.has(c)]));
 
+/** The head of the warehouse is the top role, listed first; only a head may give it. */
+const ORDER: Role[] = ['head', ...ROLES.filter((r) => r !== 'head')];
+
 function AccountForm({ acc, onDone }: { acc?: Account; onDone: (saved: boolean) => void }) {
-  const { t } = useApp();
+  const { t, user } = useApp();
   const [f, setF] = useState({
     name: acc?.name ?? '', login: acc?.login ?? '', role: (acc?.role ?? 'driver') as Role, position: acc?.position ?? '',
     contract: acc?.contract ?? '', password: '', active: acc ? !!acc.active : true,
@@ -36,7 +39,7 @@ function AccountForm({ acc, onDone }: { acc?: Account; onDone: (saved: boolean) 
       <Field label={t('full_name')}><input value={f.name} onChange={set('name')} required /></Field>
       <Field label={t('role')}>
         <select value={f.role} onChange={(e) => setRole(e.target.value as Role)}>
-          {ROLES.map((r) => <option key={r} value={r}>{t(`role_${r}` as Key)}</option>)}
+          {ORDER.filter((r) => r !== 'head' || user.role === 'head').map((r) => <option key={r} value={r}>{t(`role_${r}` as Key)}</option>)}
         </select>
       </Field>
       <Field label={t('position')}><input value={f.position} onChange={set('position')} /></Field>
@@ -81,7 +84,7 @@ function AccountForm({ acc, onDone }: { acc?: Account; onDone: (saved: boolean) 
 
 /** People, their roles and each person's own rights. */
 export function UsersPage() {
-  const { t } = useApp();
+  const { t, user } = useApp();
   const q = useLoad(() => api<Account[]>('GET', '/users'), []);
   // Which machine each driver works on, shown beside the name.
   const drivers = useLoad(() => api<DriverRef[]>('GET', '/drivers'), []);
@@ -97,7 +100,7 @@ export function UsersPage() {
       <Loaded q={q}>
         {(rows) => (
           <>
-            {ROLES.map((r) => {
+            {ORDER.map((r) => {
               const group = rows.filter((u) => u.role === r);
               if (!group.length) return null;
               return (
@@ -118,9 +121,9 @@ export function UsersPage() {
                               {extra && <span className="tag">{t('rights')} ✎</span>}
                             </div>
                           </div>
-                          <button className="iconbtn" aria-label={`${t('edit')}: ${u.name}`} onClick={() => { setEditing(u); window.scrollTo(0, 0); }}>
+                          {(u.role !== 'head' || user.role === 'head') && <button className="iconbtn" aria-label={`${t('edit')}: ${u.name}`} onClick={() => { setEditing(u); window.scrollTo(0, 0); }}>
                             <Icon name="edit" size={18} />
-                          </button>
+                          </button>}
                         </div>
                       );
                     })}

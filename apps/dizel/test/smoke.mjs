@@ -49,10 +49,10 @@ try {
   await ready();
   browser = await chromium.launch(existsSync(CHROME) ? { executablePath: CHROME } : {});
 
-  // The first visit creates the chief mechanic.
+  // The first visit creates the head of the warehouse (the top role).
   const desk = await browser.newPage({ viewport: { width: 1280, height: 800 } });
   await desk.goto(site);
-  await desk.fill('input[name=name]', 'Бош механик');
+  await desk.fill('input[name=name]', 'Бош омбор мудири');
   await desk.fill('input[name=login]', 'mech');
   await desk.fill('input[name=password]', 'secret123');
   if (shots) await desk.screenshot({ path: join(shots, 'setup-desktop.png') });
@@ -120,7 +120,7 @@ try {
   ok((await phone.getAttribute('input[name=qty]', 'readonly')) !== null && (await phone.inputValue('input[name=qty]')) === '50',
     'driver form shows the 50 l already written, read-only');
 
-  // The chief mechanic approves the driver's entry from the home screen.
+  // The head of the warehouse approves the driver's entry from the home screen.
   await desk.goto(`${site}/#/`);
   await desk.reload();
   await desk.waitForSelector('.pending .approve').catch(async (e) => {
@@ -130,7 +130,7 @@ try {
   if (shots) await desk.screenshot({ path: join(shots, 'home-desktop.png'), fullPage: true });
   await desk.click('.pending .approve');
   await desk.waitForSelector('.pending .approve', { state: 'detached' });
-  ok(true, 'mechanic approved the entry from home');
+  ok(true, 'head approved the entry from home');
 
   // The timesheet shows the driver's hours, and Excel downloads.
   await desk.goto(`${site}/#/reports?tab=timesheet`);

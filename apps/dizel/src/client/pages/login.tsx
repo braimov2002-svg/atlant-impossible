@@ -4,7 +4,7 @@ import { api } from '../api';
 import { errorText, translator } from '../i18n';
 import { Field, Icon, LangSwitch, Logo } from '../ui';
 
-/** Sign-in; on the very first visit it creates the chief mechanic's account instead. */
+/** Sign-in; on the very first visit it creates the head of the warehouse's account (the top role) instead. */
 export function LoginPage({ setup, lang, setLang, onDone }: {
   setup: boolean; lang: Lang; setLang: (l: Lang) => void; onDone: () => void;
 }) {

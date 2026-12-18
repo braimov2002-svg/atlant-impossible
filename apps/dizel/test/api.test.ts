@@ -504,3 +504,24 @@ describe('fixes from the final review', () => {
     expect((await head('POST', '/import/drivers', two)).body).toEqual({ drivers_added: 0, machines_added: 0, objects_added: 0 });
   });
 });
+
+describe('worked hours', () => {
+  const entry = async (eid: number) =>
+    ((await mech('GET', '/entries?limit=5000')).body as any[]).find((e) => e.id === eid);
+
+  it('are counted from the hour meter when the driver leaves them empty', async () => {
+    const r = await drv('POST', '/entries', { product_id: ids.fuel, date: '2026-12-16', machine_id: ids.exc, meter_start: 9000, meter_end: 9007.5, qty: 0 });
+    expect(r.status).toBe(200);
+    expect((await entry(r.body.id)).hours).toBe(7.5);
+  });
+
+  it('keep what the driver wrote', async () => {
+    const r = await drv('POST', '/entries', { product_id: ids.fuel, date: '2026-12-15', machine_id: ids.exc, meter_start: 9007.5, meter_end: 9017, hours: 8, qty: 0 });
+    expect((await entry(r.body.id)).hours).toBe(8);
+  });
+
+  it('are not guessed from kilometres', async () => {
+    const r = await drv2('POST', '/entries', { product_id: ids.fuel, date: '2026-12-14', machine_id: ids.truck, meter_start: 90000, meter_end: 90120, qty: 0 });
+    expect((await entry(r.body.id)).hours).toBeNull();
+  });
+});

@@ -47,6 +47,9 @@ function DayForm({ refs, onSaved }: { refs: Refs; onSaved: () => void }) {
   const act = useAction();
   const machine = refs.machines.find((m) => String(m.id) === f.machine_id) ?? refs.machines[0];
   const km = machine.meter === 'km';
+  // On an hour meter the worked hours are the meter's difference; the server fills them in the same way.
+  const ms = toNum(f.meter_start), me = toNum(f.meter_end);
+  const autoHours = !km && ms !== null && me !== null && me >= ms ? Math.round((me - ms) * 100) / 100 : null;
   const issuedFuel = issued.find((i) => i.product_id === fuel?.id)?.qty ?? 0;
 
   // The start reading and what the warehouse already gave him today come from the server.
@@ -108,8 +111,9 @@ function DayForm({ refs, onSaved }: { refs: Refs; onSaved: () => void }) {
       <Field label={t(km ? 'end_km' : 'end_hours')}>
         <input name="meter_end" inputMode="decimal" value={f.meter_end} onChange={set('meter_end')} />
       </Field>
-      <Field label={t('hours')}>
-        <input name="hours" inputMode="decimal" value={f.hours} onChange={set('hours')} />
+      <Field label={t('hours')} hint={autoHours !== null && f.hours === '' ? t('hours_auto') : undefined}>
+        <input name="hours" inputMode="decimal" value={f.hours} onChange={set('hours')}
+          placeholder={autoHours !== null ? String(autoHours) : undefined} />
       </Field>
       <Field label={t('fuel_taken')} hint={issuedFuel > 0 ? t('issued_today') : undefined}>
         {issuedFuel > 0

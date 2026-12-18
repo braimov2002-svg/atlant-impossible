@@ -69,6 +69,11 @@ async function authorize(db: D1Database, u: User, x: Input) {
   await mustExist(db, 'products', x.product_id, 'product_id');
   await mustExist(db, 'objects', x.object_id, 'object_id');
   await mustExist(db, 'machines', x.machine_id, 'machine_id');
+  // Hours left empty on an hour-meter machine are the meter's difference.
+  if (x.hours === null && x.machine_id !== null && x.meter_start !== null && x.meter_end !== null && x.meter_end >= x.meter_start) {
+    const m = await first<{ meter: string }>(db, 'SELECT meter FROM machines WHERE id = ?', x.machine_id);
+    if (m?.meter === 'hours') x.hours = Math.round((x.meter_end - x.meter_start) * 100) / 100;
+  }
   if (isDriver(u)) {
     x.driver_id = u.id;
     x.recipient = '';

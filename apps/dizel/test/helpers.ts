@@ -4,7 +4,7 @@ import { getPlatformProxy } from 'wrangler';
 import app from '../src/server/index';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
-export let env: { DB: D1Database };
+export let env: { DB: D1Database; OMBOR: D1Database };
 let stop: () => Promise<void>;
 
 /** A signed-in browser: remembers its cookie between calls. */
@@ -34,7 +34,7 @@ export function client() {
 export type Client = ReturnType<typeof client>;
 
 export async function startDb() {
-  const proxy = await getPlatformProxy<{ DB: D1Database }>({ configPath: `${root}wrangler.jsonc`, persist: false });
+  const proxy = await getPlatformProxy<{ DB: D1Database; OMBOR: D1Database }>({ configPath: `${root}wrangler.jsonc`, persist: false });
   env = proxy.env;
   stop = proxy.dispose;
   const files = readdirSync(`${root}migrations`).filter((f) => f.endsWith('.sql')).sort();

@@ -56,6 +56,10 @@ jobs:
           fi
           test -n "$id"
           sed -i "s/00000000-0000-0000-0000-000000000000/$id/" wrangler.jsonc
+          # The Ombor app's database: its subcontract diesel is read from there.
+          ombor=$(npx wrangler d1 list --json | node -e 'const l=JSON.parse(require("fs").readFileSync(0,"utf8"));console.log(l.find(d=>d.name==="ombor")?.uuid??"")')
+          test -n "$ombor"
+          sed -i "s/11111111-1111-1111-1111-111111111111/$ombor/" wrangler.jsonc
       - name: Update the database structure
         if: steps.ready.outputs.ok
         working-directory: apps/dizel

@@ -1,6 +1,7 @@
 import { Hono } from 'hono';
 import { HTTPException } from 'hono/http-exception';
 import { sameOrigin, signedIn } from './auth';
+import { omborLink } from './ombor';
 import type { Env } from './db';
 import auth from './routes/auth';
 import settings from './routes/settings';
@@ -21,6 +22,7 @@ app.route('/auth', auth);
 
 // Everything below needs a signed-in user.
 app.use(signedIn);
+app.use(omborLink);
 app.route('/users', users);
 app.route('/settings', settings);
 app.route('/entries', entries);

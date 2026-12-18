@@ -1,6 +1,7 @@
 import { Hono } from 'hono';
 import { checkPassword, currentUser, endOtherSessions, endSession, hashPassword, signedIn, startSession, validPassword } from '../auth';
 import { bad, first, lc, need, run, type Env } from '../db';
+import { syncOmbor } from '../ombor';
 
 const MAX_FAILS = 5;
 const LOCK_MINUTES = 5;
@@ -28,6 +29,15 @@ app.post('/setup', async (c) => {
   );
   if (!res.meta.changes) bad('already_setup', 409);
   await run(c.env.DB, `UPDATE settings SET value = date('now') WHERE key = 'start_date'`);
+  // Diesel already written in Ombor's subcontract warehouse comes in now, and counting
+  // starts on its first day, so it shows in the reports too.
+  try {
+    await syncOmbor(c.env);
+    await run(c.env.DB, `UPDATE settings SET value = min(value, coalesce((SELECT min(date) FROM receipts WHERE src LIKE 'sub:%'), value))
+                          WHERE key = 'start_date'`);
+  } catch (err) {
+    console.error('ombor link', err);
+  }
   await startSession(c, res.meta.last_row_id);
   return c.json({ ok: true });
 });

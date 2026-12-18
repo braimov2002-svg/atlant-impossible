@@ -13,6 +13,7 @@
   "dependencies": {
     "fflate": "^0.8.2",
     "hono": "^4.6.0",
+    "qrcode-generator": "^2.0.4",
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "write-excel-file": "^2.0.0"

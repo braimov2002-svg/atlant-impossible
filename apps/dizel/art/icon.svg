@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- App icon: a black fuel drop on white, «АС» (Atlant Construction) under it. -->
+  <rect width="512" height="512" rx="108" fill="#ffffff"/>
+  <path d="M256 56c-54 76-92 128-92 172a92 92 0 0 0 184 0c0-44-38-96-92-172z" fill="#111111"/>
+  <path d="M212 238a44 44 0 0 0 44 44" stroke="#ffffff" stroke-width="16" fill="none" stroke-linecap="round" opacity="0.85"/>
+  <text x="256" y="452" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="120" fill="#f07d14" letter-spacing="6">АС</text>
+</svg>

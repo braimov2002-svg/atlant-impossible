@@ -85,6 +85,14 @@ describe('rights per person', () => {
     await head('PATCH', `/users/${ids.drv2}`, { perms: {} });
   });
 
+  it('rights chosen while adding a person are kept', async () => {
+    const r = await head('POST', '/users', { login: 'keeper2', name: 'Иккинчи омборчи', role: 'keeper', password: 'secret123', perms: { counts: false, bogus: true } });
+    expect(r.status).toBe(200);
+    const k = (await head('GET', '/users')).body.find((u: any) => u.id === r.body.id);
+    expect(k.perms).toEqual({ counts: false });
+    expect(k.caps).not.toContain('counts');
+  });
+
   it('nobody removes their own right to manage accounts', async () => {
     const me = (await head('GET', '/auth/state')).body.user.id;
     expect((await head('PATCH', `/users/${me}`, { perms: { users: false } })).body.error).toBe('self_lockout');

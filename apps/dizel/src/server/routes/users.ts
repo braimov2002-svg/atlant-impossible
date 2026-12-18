@@ -35,10 +35,10 @@ app.post('/', async (c) => {
   if (await first(c.env.DB, 'SELECT 1 FROM users WHERE login = ?', login)) bad('login_taken', 409);
   const res = await run(
     c.env.DB,
-    `INSERT INTO users (login, name, name_lc, role, lang, position, contract, pass_hash, pass_salt)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    `INSERT INTO users (login, name, name_lc, role, lang, position, contract, perms, pass_hash, pass_salt)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     login, name, lc(name), b.role, b.lang === 'ru' ? 'ru' : 'uz', text(b.position, 120), text(b.contract, 120),
-    pw?.hash ?? null, pw?.salt ?? null,
+    JSON.stringify(cleanPerms(b.perms)), pw?.hash ?? null, pw?.salt ?? null,
   );
   return c.json({ id: res.meta.last_row_id });
 });

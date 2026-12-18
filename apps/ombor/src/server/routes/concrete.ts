@@ -42,7 +42,8 @@ export async function syncIncoming(db: D1Database) {
     db,
     `INSERT INTO journals (kind, number, object, created_by)
      SELECT 'incoming_control', '1', COALESCE(NULLIF(o.journal_name, ''), o.name), NULL FROM objects o
-      WHERE o.id IN (SELECT object_id FROM concrete_deliveries WHERE object_id IS NOT NULL)
+      WHERE (o.id IN (SELECT object_id FROM concrete_deliveries WHERE object_id IS NOT NULL)
+             OR (o.journal_name <> '' AND o.id IN (SELECT object_id FROM receipts WHERE request_item_id IS NOT NULL AND date >= '${REQUEST_JOURNAL_FROM}')))
         AND NOT EXISTS (SELECT 1 FROM journals j WHERE j.kind = 'incoming_control' AND j.object = COALESCE(NULLIF(o.journal_name, ''), o.name))`,
   );
   await run(
@@ -62,7 +63,29 @@ export async function syncIncoming(db: D1Database) {
        LEFT JOIN invoices i ON i.id = d.invoice_id
       WHERE NOT EXISTS (SELECT 1 FROM journal_entries e WHERE json_extract(e.data, '$.concrete_id') = d.id)`,
   );
+  // Goods that came in on a request (заявка): main materials of the objects that keep a journal.
+  // Consumable PPR/PVC fittings (ASIYA PLAST) stay out: they are written off, not journaled.
+  await run(
+    db,
+    `INSERT INTO journal_entries (journal_id, page, date, data, created_by)
+     SELECT j.id, NULL, x.date,
+            json_object('material', x.name, 'invoice', coalesce(x.invoice_no, ''), 'passport', NULL,
+                        'supplier', coalesce(s.name, ''), 'supplier_stir', coalesce(s.stir, ''),
+                        'unit', x.unit, 'qty', x.qty, 'defect', 'нет дефекта', 'accepted_qty', x.qty,
+                        'storage_qty', NULL, 'signer', 'Каримов Х', 'note', NULL, 'receipt_id', x.id),
+            x.created_by
+       FROM receipts x
+       JOIN objects o ON o.id = x.object_id
+       JOIN journals j ON j.kind = 'incoming_control' AND j.object = COALESCE(NULLIF(o.journal_name, ''), o.name)
+       LEFT JOIN suppliers s ON s.id = x.supplier_id
+      WHERE x.request_item_id IS NOT NULL AND x.date >= '${REQUEST_JOURNAL_FROM}' AND o.journal_name <> ''
+        AND (s.name IS NULL OR s.name NOT LIKE 'ASIYA%')
+        AND NOT EXISTS (SELECT 1 FROM journal_entries e WHERE json_extract(e.data, '$.receipt_id') = x.id)`,
+  );
 }
+
+/** Request receipts are journaled from this day on. */
+export const REQUEST_JOURNAL_FROM = '2026-12-17';
 
 /** A grade (марка) as typed: saved once, then offered every time. */
 export async function saveGrade(db: D1Database, name: unknown) {

@@ -128,6 +128,7 @@ export const toNum = (s: string) => (s.trim() === '' ? null : Number(s.replace('
 
 const ICONS: Record<string, string> = {
   home: 'M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6',
+  pump: 'M4 21V5a2 2 0 012-2h6a2 2 0 012 2v16M3 21h12M6 8h6M14 9h2a2 2 0 012 2v6a1.5 1.5 0 003 0V8l-3-3',
   drop: 'M12 3c-4 6-7 9.5-7 13a7 7 0 0014 0c0-3.5-3-7-7-13z',
   truck: 'M2 7h11v9H2zM13 10h4l3 3v3h-7M6 19a2 2 0 100-4 2 2 0 000 4zM17 19a2 2 0 100-4 2 2 0 000 4z',
   building: 'M4 21V7l8-4v18M12 9l8 3v9M2 21h20M7 9h2M7 13h2M7 17h2M15 14h2M15 17h2',

@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import type { Entry, ProductKind } from '../../shared/types';
 import { api } from '../api';
+import type { Car } from './petrol';
 import type { Key } from '../i18n';
 import {
-  ErrorLine, Icon, Loaded, PageHead, StatusBadge, entryWho, fmtDate, fmtQty, has, productName, seesOut, useAction, useApp, useLoad,
+  ErrorLine, Icon, Loaded, PageHead, StatusBadge, entryWho, fmtDate, fmtQty, has, productName, seesOut, today, useAction, useApp, useLoad,
 } from '../ui';
 
 interface Dash {
@@ -24,6 +25,7 @@ export function HomePage() {
   const dash = useLoad(() => (office ? api<Dash>('GET', '/dashboard') : Promise.resolve(null)), [office]);
   const tiles: [string, string, Key, boolean][] = [
     ['/issue', 'drop', 'issue', seesOut(user)],
+    ['/petrol', 'pump', 'petrol', seesOut(user)],
     ['/receipts', 'download', 'receipts', has(user, 'receipts')],
     ['/counts', 'check', 'counts', has(user, 'counts') || has(user, 'receipts')],
     ['/reports', 'file', 'reports', has(user, 'reports')],
@@ -41,6 +43,7 @@ export function HomePage() {
           <p>{user.name} · {t(`role_${user.role}` as Key)}</p>
         </div>
       </div>
+      {seesOut(user) && <FuelBadges dash={dash.data} />}
       <div className="grid quick">
         {tiles.filter((x) => x[3]).map(([path, icon, label]) => (
           <a key={path} className="card tile link-tile" href={`#${path}`}>
@@ -155,5 +158,38 @@ function Pending({ onChange }: { onChange: () => void }) {
         ))}
       </Loaded>
     </section>
+  );
+}
+
+/** Two big signs on the home screen: diesel (warehouse stock) and petrol (fuel cards, this month). */
+function FuelBadges({ dash }: { dash: Dash | null | undefined }) {
+  const { t } = useApp();
+  const cars = useLoad(() => api<Car[]>('GET', `/cars?month=${today().slice(0, 7)}`), []);
+  const fuel = dash?.products.find((p) => p.kind === 'fuel');
+  const diesel = fuel?.stock.known ? `${fmtQty(fuel.stock.known.balance)} ${fuel.unit}` : '—';
+  const active = (cars.data ?? []).filter((c) => c.active);
+  const used = active.reduce((s, c) => s + c.used, 0);
+  const limit = active.reduce((s, c) => s + c.month_limit, 0);
+  const over = active.filter((c) => c.left < 0).length;
+  return (
+    <div className="fuel-badges">
+      <a className="fuel-badge diesel" href="#/issue">
+        <span className="fuel-ico"><Icon name="drop" size={30} /></span>
+        <span>
+          <b>{t('diesel_short')}</b>
+          <small>{t('diesel_home')}</small>
+          <strong className={fuel?.stock.known && fuel.stock.known.balance < 0 ? 'neg' : ''}>{diesel}</strong>
+        </span>
+      </a>
+      <a className="fuel-badge petrol" href="#/petrol">
+        <span className="fuel-ico"><Icon name="pump" size={30} /></span>
+        <span>
+          <b>{t('petrol')}</b>
+          <small>{t('petrol_home')}</small>
+          <strong>{cars.data ? `${fmtQty(used)} / ${fmtQty(limit)} л` : '—'}</strong>
+          {over > 0 && <small className="neg">{t('over_limit')}: {over}</small>}
+        </span>
+      </a>
+    </div>
   );
 }

@@ -10,6 +10,7 @@ type Link = { path: string; icon: string; label: Key; cap?: Cap | 'staff' | 'out
 /** Everything that is not on the bottom bar. Each line shows only with its right. */
 const LINKS: Link[] = [
   { path: '/issue', icon: 'drop', label: 'issue', cap: 'out' },
+  { path: '/petrol', icon: 'pump', label: 'petrol', cap: 'out' },
   { path: '/receipts', icon: 'download', label: 'receipts', cap: 'receipts' },
   { path: '/counts', icon: 'check', label: 'counts', cap: 'receipts' },
   { path: '/journal', icon: 'menu', label: 'journal', cap: 'staff' },

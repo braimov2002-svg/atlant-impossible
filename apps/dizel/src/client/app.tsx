@@ -10,6 +10,7 @@ import { HomePage } from './pages/home';
 import { ImportPage } from './pages/import';
 import { InstallPage } from './pages/install';
 import { IssuePage } from './pages/issue';
+import { PetrolPage } from './pages/petrol';
 import { JournalPage } from './pages/journal';
 import { LoginPage } from './pages/login';
 import { MachinesPage } from './pages/machines';
@@ -28,6 +29,7 @@ export type NavItem = { path: string; icon: string; label: Key; cap?: Cap | 'out
 const NAV: NavItem[] = [
   { path: '/', icon: 'home', label: 'home' },
   { path: '/issue', icon: 'drop', label: 'issue', cap: 'out' },
+  { path: '/petrol', icon: 'pump', label: 'petrol', cap: 'out', wide: true },
   { path: '/receipts', icon: 'download', label: 'receipts', cap: 'receipts' },
   { path: '/reports', icon: 'file', label: 'reports', cap: 'reports' },
   { path: '/journal', icon: 'menu', label: 'journal', wide: true },
@@ -60,6 +62,7 @@ function page(route: string, user: User): ReactNode {
     case 'import': return can('import') ? <ImportPage /> : <HomePage />;
     case 'settings': return <SettingsPage />;
     case 'issue': return seesOut(user) ? <IssuePage /> : <HomePage />;
+    case 'petrol': return seesOut(user) ? <PetrolPage /> : <HomePage />;
     case 'receipts': return can('receipts') ? <ReceiptsPage /> : <HomePage />;
     case 'counts': return can('counts') || can('receipts') ? <CountsPage /> : <HomePage />;
     case 'journal': return <JournalPage />;

@@ -148,6 +148,27 @@ try {
   const [download] = await Promise.all([desk.waitForEvent('download'), desk.click('button.excel')]);
   ok(/\.xlsx$/.test(download.suggestedFilename()), `Excel file downloads (${download.suggestedFilename()})`);
 
+  // Petrol by fuel card: its own page, a car with a 200 l limit, a fill, and the two signs on home.
+  await desk.goto(`${site}/#/petrol`);
+  await desk.click('text=Автомобиль қўшиш');
+  await desk.fill('input[name=car_name]', 'Cobalt');
+  await desk.fill('input[name=plate]', '01 A 001 AA');
+  ok((await desk.inputValue('input[name=month_limit]')) === '200', 'a new car gets a 200 l monthly limit');
+  await desk.click('form button.primary');
+  await desk.waitForSelector('select[name=car_id]');
+  await desk.selectOption('select[name=car_id]', { label: 'Cobalt · 01 A 001 AA' });
+  await desk.fill('input[name=qty]', '45');
+  await desk.click('form button.big-btn');
+  await desk.waitForSelector('.car :text("45 л")');
+  const car = await desk.textContent('.car');
+  ok(/155/.test(car) && /45 л/.test(car), 'the car shows 45 l used, 155 l left and the last fill');
+  if (shots) await desk.screenshot({ path: join(shots, 'petrol-desktop.png'), fullPage: true });
+  await desk.goto(`${site}/#/`);
+  await desk.waitForSelector('.fuel-badge.petrol strong:has-text("45")');
+  const badges = await desk.$$eval('.fuel-badge b', (bs) => bs.map((b) => b.textContent.trim()));
+  ok(badges.join('|') === 'Дизел|Бензин', 'home shows the diesel and petrol signs');
+  if (shots) await desk.screenshot({ path: join(shots, 'home-badges.png') });
+
   if (shots) {
     await desk.goto(`${site}/#/menu`);
     await desk.waitForSelector('.shell');

@@ -115,6 +115,12 @@ try {
   await kpage.click('form.issue-form button[type=submit]');
   await kpage.waitForSelector('.issue-done');
   ok(true, 'keeper wrote 50 l for the driver');
+  // The Расход page sums it by object, by who took it and by machine.
+  await kpage.reload();
+  await kpage.waitForSelector('.out-groups');
+  const groups = await kpage.$$eval('.out-groups section', (ss) => ss.map((x) => x.textContent ?? ''));
+  ok(groups.length === 3 && groups.every((g) => g.includes('50')) && groups[0].includes('Синов объекти'), 'расход is summed by object, by who and by machine');
+  if (shots) await kpage.screenshot({ path: join(shots, 'out-desktop.png'), fullPage: true });
   await phone.reload();
   await phone.waitForFunction(() => document.querySelector('input[name=qty]')?.value === '50', null, { timeout: 10000 }).catch(() => {});
   ok((await phone.getAttribute('input[name=qty]', 'readonly')) !== null && (await phone.inputValue('input[name=qty]')) === '50',

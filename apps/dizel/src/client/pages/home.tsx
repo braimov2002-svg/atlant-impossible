@@ -3,7 +3,7 @@ import type { Entry, ProductKind } from '../../shared/types';
 import { api } from '../api';
 import type { Key } from '../i18n';
 import {
-  ErrorLine, Icon, Loaded, PageHead, StatusBadge, entryWho, fmtDate, fmtQty, has, productName, useAction, useApp, useLoad,
+  ErrorLine, Icon, Loaded, PageHead, StatusBadge, entryWho, fmtDate, fmtQty, has, productName, seesOut, useAction, useApp, useLoad,
 } from '../ui';
 
 interface Dash {
@@ -23,7 +23,7 @@ export function HomePage() {
   const office = ['approve', 'receipts', 'issue', 'reports'].some((c) => has(user, c as never));
   const dash = useLoad(() => (office ? api<Dash>('GET', '/dashboard') : Promise.resolve(null)), [office]);
   const tiles: [string, string, Key, boolean][] = [
-    ['/issue', 'drop', 'issue', has(user, 'issue')],
+    ['/issue', 'drop', 'issue', seesOut(user)],
     ['/receipts', 'download', 'receipts', has(user, 'receipts')],
     ['/counts', 'check', 'counts', has(user, 'counts') || has(user, 'receipts')],
     ['/reports', 'file', 'reports', has(user, 'reports')],

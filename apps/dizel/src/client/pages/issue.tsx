@@ -1,43 +1,56 @@
 import { useState } from 'react';
 import type { Entry, Obj, Product } from '../../shared/types';
-import { api } from '../api';
+import { periodRange } from '../../shared/calc';
+import { api, qs } from '../api';
+import { saveExcel, type XCell } from '../excel';
+import type { Key } from '../i18n';
+import { ExcelButton, PeriodPicker, stamp, type Range } from './reports';
 import {
-  ErrorLine, Field, Icon, Loaded, PageHead, StatusBadge, driverLabel, entryWho, fmtDate, fmtQty, productName, toNum, today,
+  ErrorLine, Field, Icon, Loaded, PageHead, StatusBadge, driverLabel, entryWho, has, fmtDate, fmtQty, productName, toNum, today,
   useAction, useApp, useLoad, type DriverRef,
 } from '../ui';
 
 const OTHER = 'other';
 
-/** The keeper writes who took what from the warehouse. */
+/** Расход: everything that left the warehouse. Who has the right writes a new one here. */
 export function IssuePage() {
-  const { t, lang } = useApp();
+  const { t, lang, user } = useApp();
+  const writer = has(user, 'issue');
   const refs = useLoad(() => Promise.all([
     api<Product[]>('GET', '/products'), api<DriverRef[]>('GET', '/drivers'), api<Obj[]>('GET', '/objects'),
   ]), []);
-  const recent = useLoad(() => api<Entry[]>('GET', '/entries?kind=issue&limit=30'), []);
+  // Issued by the warehouse and approved driver fuel alike; rejected and empty lines are not an outflow.
+  const recent = useLoad(() => api<Entry[]>('GET', '/entries?limit=100'), []);
   return (
     <>
       <PageHead back="/" title={t('issue')} sub={t('issue_sub')} />
-      <Loaded q={refs}>
-        {([products, drivers, objects]) => (
-          <IssueForm products={products.filter((p) => p.active)} drivers={drivers} objects={objects.filter((o) => o.active)} onSaved={recent.reload} />
-        )}
-      </Loaded>
+      {writer && <h2 className="section">{t('issue_form')}</h2>}
+      {writer && (
+        <Loaded q={refs}>
+          {([products, drivers, objects]) => (
+            <IssueForm products={products.filter((p) => p.active)} drivers={drivers} objects={objects.filter((o) => o.active)} onSaved={recent.reload} />
+          )}
+        </Loaded>
+      )}
+      <OutSummary />
       <h2 className="section">{t('issued_list')}</h2>
       <Loaded q={recent}>
-        {(rows) => (rows.length === 0 ? <p className="muted center pad">{t('empty')}</p> : (
+        {(all) => {
+          const rows = all.filter((e) => e.status !== 'rejected' && e.qty > 0).slice(0, 50);
+          return rows.length === 0 ? <p className="muted center pad">{t('empty')}</p> : (
           <div className="card flush list">
             {rows.map((e) => (
               <div key={e.id} className="line">
                 <span>
-                  <b>{entryWho(e)}</b><br />
-                  <small className="muted">{fmtDate(e.date)} · {productName({ name: e.product, name_ru: e.product_ru }, lang)}{e.object ? ` · ${e.object}` : ''}</small>
+                  <b>{entryWho(e)}</b> <span className="tag"><Icon name="building" size={12} /> {e.object ?? t('no_object')}</span><br />
+                  <small className="muted">{fmtDate(e.date)} · {productName({ name: e.product, name_ru: e.product_ru }, lang)} · {e.kind === 'driver' ? t('kind_driver') : e.note || t('kind_issue')}</small>
                 </span>
                 <span className="right"><b>{fmtQty(e.qty)} {e.unit}</b><br /><StatusBadge status={e.status} /></span>
               </div>
             ))}
           </div>
-        ))}
+          );
+        }}
       </Loaded>
     </>
   );
@@ -118,5 +131,79 @@ function IssueForm({ products, drivers, objects, onSaved }: { products: Product[
         <button type="submit" className="btn primary big-btn" disabled={act.busy}>{t('save')}</button>
       </div>
     </form>
+  );
+}
+
+type Sum = { name: string; per: Map<string, number> };
+
+/** Adds an outflow line to its group: one total per unit (л, дона …). */
+function addTo(groups: Map<string, Sum>, name: string, unit: string, qty: number) {
+  const g = groups.get(name) ?? { name, per: new Map<string, number>() };
+  g.per.set(unit, (g.per.get(unit) ?? 0) + qty);
+  groups.set(name, g);
+}
+const biggest = (g: Sum) => Math.max(...g.per.values());
+const amount = (g: Sum) => [...g.per].map(([u, q]) => `${fmtQty(q)} ${u}`).join(' · ');
+
+/** Расход for a period: by object, by who took it (subcontractors, drivers, others) and by machine. */
+function OutSummary() {
+  const { t } = useApp();
+  const [range, setRange] = useState<Range>(periodRange('month', today()));
+  const q = useLoad(() => api<Entry[]>('GET', `/entries${qs({ ...range, limit: 5000 })}`), [range.from, range.to]);
+  return (
+    <>
+      <h2 className="section">{t('out_summary')}</h2>
+      <PeriodPicker onChange={setRange} />
+      <Loaded q={q}>
+        {(all) => {
+          // Only approved litres have left the warehouse.
+          const lines = all.filter((e) => e.status === 'approved' && e.qty > 0);
+          const byObject = new Map<string, Sum>();
+          const byWho = new Map<string, Sum>();
+          const byMachine = new Map<string, Sum>();
+          for (const e of lines) {
+            addTo(byObject, e.object ?? t('no_object'), e.unit, e.qty);
+            addTo(byWho, e.driver || e.recipient || '—', e.unit, e.qty);
+            addTo(byMachine, e.machine ?? t('no_machine_short'), e.unit, e.qty);
+          }
+          const groups: [Key, string, Sum[]][] = [
+            ['by_object', 'building', [...byObject.values()]],
+            ['by_who', 'users', [...byWho.values()]],
+            ['by_machine', 'truck', [...byMachine.values()]],
+          ];
+          for (const g of groups) g[2].sort((x, y) => biggest(y) - biggest(x));
+          const excel = () => saveExcel(
+            `Rasxod_${range.from}_${range.to}.xlsx`,
+            `${t('company')} — ${t('issue')} — ${stamp(range)}`,
+            [t('n'), t('name'), t('qty')],
+            groups.flatMap(([title, , rows]) => [
+              [{ value: t(title), bold: true, span: 3 }] as XCell[],
+              ...rows.map((r, i) => [i + 1, r.name, amount(r)] as XCell[]),
+              [] as XCell[],
+            ]),
+            [5, 40, 24],
+          );
+          if (!lines.length) return <p className="muted center pad">{t('empty')}</p>;
+          return (
+            <>
+              <ExcelButton onClick={excel} />
+              <div className="out-groups">
+                {groups.map(([title, icon, rows]) => (
+                  <section key={title} className="card flush list">
+                    <h3 className="out-title"><Icon name={icon} size={16} /> {t(title)}</h3>
+                    {rows.map((r) => (
+                      <div key={r.name} className="line">
+                        <span>{r.name}</span>
+                        <span className="right"><b>{amount(r)}</b></span>
+                      </div>
+                    ))}
+                  </section>
+                ))}
+              </div>
+            </>
+          );
+        }}
+      </Loaded>
+    </>
   );
 }

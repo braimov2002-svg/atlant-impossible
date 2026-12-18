@@ -7,7 +7,7 @@ import type { Key } from '../i18n';
 import { ErrorLine, Icon, Loaded, PageHead, fmtDate, fmtQty, productName, today, useAction, useApp, useLoad, useRoute, whoLabel } from '../ui';
 
 type Tab = 'who' | 'use' | 'timesheet';
-type Range = { from: string; to: string };
+export type Range = { from: string; to: string };
 
 interface WhoRow { driver_id: number | null; recipient: string; machine_id: number | null; product_id: number; qty: number; count: number;
   driver: string; position: string; machine: string; product: string; product_ru: string; unit: string }
@@ -17,7 +17,7 @@ interface Sheet { month: string; objects: Obj[]; rows: { driver_id: number; days
   byObject: Record<number, number>; name: string; position: string; contract: string; machines: string[] }[] }
 
 const PERIODS: (Period | 'custom')[] = ['day', 'week', 'month', 'quarter', 'year', 'custom'];
-const stamp = (r: Range) => (r.from === r.to ? fmtDate(r.from) : `${fmtDate(r.from)} – ${fmtDate(r.to)}`);
+export const stamp = (r: Range) => (r.from === r.to ? fmtDate(r.from) : `${fmtDate(r.from)} – ${fmtDate(r.to)}`);
 const file = (s: string) => s.replace(/[^\p{L}\p{N}]+/gu, '_');
 
 /** Reports for any day, week, month, quarter or year, each downloadable as Excel. */
@@ -43,7 +43,7 @@ export function ReportsPage() {
   );
 }
 
-function PeriodPicker({ onChange }: { onChange: (r: Range) => void }) {
+export function PeriodPicker({ onChange }: { onChange: (r: Range) => void }) {
   const { t } = useApp();
   const [period, setPeriod] = useState<Period | 'custom'>('month');
   const [anchor, setAnchor] = useState(today());
@@ -68,7 +68,7 @@ function PeriodPicker({ onChange }: { onChange: (r: Range) => void }) {
   );
 }
 
-function ExcelButton({ onClick }: { onClick: () => Promise<void> }) {
+export function ExcelButton({ onClick }: { onClick: () => Promise<void> }) {
   const { t } = useApp();
   const act = useAction();
   return (

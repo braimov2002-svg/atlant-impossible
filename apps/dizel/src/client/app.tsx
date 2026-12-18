@@ -19,15 +19,15 @@ import { ObjectsPage, ProductsPage } from './pages/refs';
 import { ReportsPage } from './pages/reports';
 import { SettingsPage } from './pages/settings';
 import { UsersPage } from './pages/users';
-import { Ctx, Icon, Logo, has, useRoute } from './ui';
+import { Ctx, Icon, Logo, has, seesOut, useRoute } from './ui';
 
 /** wide: shown on a computer's side bar only; on a phone it is in the menu. */
-export type NavItem = { path: string; icon: string; label: Key; cap?: Cap; wide?: boolean };
+export type NavItem = { path: string; icon: string; label: Key; cap?: Cap | 'out'; wide?: boolean };
 
 /** The bottom bar on a phone (side bar on a computer). Drivers have only their form. */
 const NAV: NavItem[] = [
   { path: '/', icon: 'home', label: 'home' },
-  { path: '/issue', icon: 'drop', label: 'issue', cap: 'issue' },
+  { path: '/issue', icon: 'drop', label: 'issue', cap: 'out' },
   { path: '/receipts', icon: 'download', label: 'receipts', cap: 'receipts' },
   { path: '/reports', icon: 'file', label: 'reports', cap: 'reports' },
   { path: '/journal', icon: 'menu', label: 'journal', wide: true },
@@ -59,7 +59,7 @@ function page(route: string, user: User): ReactNode {
     case 'users': return can('users') ? <UsersPage /> : <HomePage />;
     case 'import': return can('import') ? <ImportPage /> : <HomePage />;
     case 'settings': return <SettingsPage />;
-    case 'issue': return can('issue') ? <IssuePage /> : <HomePage />;
+    case 'issue': return seesOut(user) ? <IssuePage /> : <HomePage />;
     case 'receipts': return can('receipts') ? <ReceiptsPage /> : <HomePage />;
     case 'counts': return can('counts') || can('receipts') ? <CountsPage /> : <HomePage />;
     case 'journal': return <JournalPage />;
@@ -153,7 +153,7 @@ export function App() {
   }
 
   const signOut = () => api('POST', '/auth/logout').finally(loadState);
-  const nav = user.role === 'driver' ? DRIVER_NAV : NAV.filter((n) => !n.cap || has(user, n.cap));
+  const nav = user.role === 'driver' ? DRIVER_NAV : NAV.filter((n) => !n.cap || (n.cap === 'out' ? seesOut(user) : has(user, n.cap)));
   const current = `/${route.split('?')[0].split('/').filter(Boolean)[0] ?? ''}`;
 
   return (

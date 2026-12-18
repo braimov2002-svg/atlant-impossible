@@ -3,13 +3,13 @@ import type { Cap } from '../../shared/types';
 import { api } from '../api';
 import type { Key } from '../i18n';
 import { refreshNow } from '../refresh';
-import { ErrorLine, Field, Icon, LangSwitch, PageHead, has, useAction, useApp } from '../ui';
+import { ErrorLine, Field, Icon, LangSwitch, PageHead, has, seesOut, useAction, useApp } from '../ui';
 
-type Link = { path: string; icon: string; label: Key; cap?: Cap | 'staff' };
+type Link = { path: string; icon: string; label: Key; cap?: Cap | 'staff' | 'out' };
 
 /** Everything that is not on the bottom bar. Each line shows only with its right. */
 const LINKS: Link[] = [
-  { path: '/issue', icon: 'drop', label: 'issue', cap: 'issue' },
+  { path: '/issue', icon: 'drop', label: 'issue', cap: 'out' },
   { path: '/receipts', icon: 'download', label: 'receipts', cap: 'receipts' },
   { path: '/counts', icon: 'check', label: 'counts', cap: 'receipts' },
   { path: '/journal', icon: 'menu', label: 'journal', cap: 'staff' },
@@ -31,7 +31,7 @@ export function MenuPage() {
   const [saved, setSaved] = useState(false);
   const act = useAction();
   const staff = user.role !== 'driver';
-  const links = LINKS.filter((l) => !l.cap || (l.cap === 'staff' ? staff : has(user, l.cap)));
+  const links = LINKS.filter((l) => !l.cap || (l.cap === 'staff' ? staff : l.cap === 'out' ? seesOut(user) : has(user, l.cap)));
   const change = () =>
     act.run(() => api('POST', '/auth/me', pw)).then((ok) => {
       if (ok) { setPw({ current: '', password: '' }); setSaved(true); }

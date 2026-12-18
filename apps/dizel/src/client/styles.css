@@ -323,3 +323,7 @@ fieldset.rights legend { font-weight: 700; padding: 0 6px; }
 .timesheet .d { min-width: 26px; }
 .timesheet tbody tr:nth-child(even) td { background: #fafbfd; }
 .machine-of { color: var(--navy); font-weight: 600; font-size: 13px; }
+
+/* Расход summary: three lists side by side on a computer, one under another on a phone. */
+.out-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-top: 10px; }
+.out-title { margin: 0; padding: 10px 14px; font-size: 15px; display: flex; gap: 6px; align-items: center; border-bottom: 1px solid #e4e7ee; }

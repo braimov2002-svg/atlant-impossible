@@ -20,6 +20,9 @@ export const useApp = () => useContext(Ctx);
 /** Does the signed-in person have this right? The server checks the same. */
 export const has = (u: User, cap: Cap) => u.caps.includes(cap);
 
+/** Who sees the outgoing list (расход): who writes it, approves it or reads the reports. */
+export const seesOut = (u: User) => has(u, 'issue') || has(u, 'approve') || has(u, 'reports');
+
 // --- navigation: the page lives in the URL hash --------------------------
 
 export const go = (path: string) => {

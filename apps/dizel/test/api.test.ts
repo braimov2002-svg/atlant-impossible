@@ -391,3 +391,34 @@ describe('dashboard and reports', () => {
     expect((await drv('GET', '/reports/who')).status).toBe(403);
   });
 });
+
+describe('importing the «Водители» sheet', () => {
+  const payload = {
+    objects: ['Балтон', 'Кучлук'],
+    drivers: [
+      { name: 'Алиев Вали', position: 'Водитель Экскаватор 60', contract: 'ТД с 25.03.2026', machine: 'Экскаватор 60' },
+      { name: 'Каримов Олим', position: 'Водитель Дамас', contract: 'ГПХ', machine: 'Дамас' },
+      { name: 'Ҳайдовчи Бир', position: 'Водитель Экскаватор 210', contract: 'ТД', machine: 'Экскаватор 210' },
+    ],
+  };
+
+  it('adds drivers, machines and objects', async () => {
+    const r = await head('POST', '/import/drivers', payload);
+    expect(r.body).toEqual({ drivers_added: 2, machines_added: 2, objects_added: 1 });
+    const users = (await head('GET', '/users')).body;
+    const ali = users.find((u: any) => u.name === 'Алиев Вали');
+    expect(ali).toMatchObject({ role: 'driver', can_sign_in: 0, contract: 'ТД с 25.03.2026' });
+    const m = (await head('GET', '/machines')).body;
+    expect(m.find((x: any) => x.name === 'Дамас')).toMatchObject({ meter: 'km', drivers: [{ name: 'Каримов Олим' }] });
+    expect(m.find((x: any) => x.name === 'Экскаватор 210').drivers.map((d: any) => d.name)).toContain('Ҳайдовчи Бир');
+    expect(users.find((u: any) => u.name === 'Ҳайдовчи Бир').contract).toBe('ТД');
+  });
+
+  it('import is idempotent', async () => {
+    expect((await head('POST', '/import/drivers', payload)).body).toEqual({ drivers_added: 0, machines_added: 0, objects_added: 0 });
+  });
+
+  it('keeper cannot import', async () => {
+    expect((await keeper('POST', '/import/drivers', payload)).status).toBe(403);
+  });
+});

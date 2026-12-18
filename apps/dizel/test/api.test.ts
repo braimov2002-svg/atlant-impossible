@@ -97,3 +97,51 @@ describe('rights per person', () => {
     expect(JSON.stringify(s)).not.toContain('AIza');
   });
 });
+
+describe('objects, products and machines', () => {
+  it('four products are there from the start', async () => {
+    const p = (await drv('GET', '/products')).body;
+    expect(p.map((x: any) => x.kind)).toEqual(['fuel', 'oil', 'oil', 'oil']);
+    expect(p[0].unit).toBe('л');
+    ids.fuel = p[0].id;
+    ids.motorOil = p[1].id;
+  });
+
+  it('a spare part is added with its own unit', async () => {
+    const r = await head('POST', '/products', { name: 'Фильтр масляный', kind: 'part', unit: 'дона' });
+    expect(r.status).toBe(200);
+    ids.filter = r.body.id;
+    expect((await head('POST', '/products', { name: 'фильтр МАСЛЯНЫЙ', kind: 'part' })).status).toBe(409);
+    expect((await keeper('POST', '/products', { name: 'Болт', kind: 'part' })).status).toBe(403);
+  });
+
+  it('objects are added and listed', async () => {
+    const r = await mech('POST', '/objects', { name: 'Балтон' });
+    ids.balton = r.body.id;
+    ids.sheron = (await mech('POST', '/objects', { name: 'Шерон' })).body.id;
+    expect((await drv('GET', '/objects')).body.map((o: any) => o.name)).toEqual(['Балтон', 'Шерон']);
+  });
+
+  it('machines carry meter type, norm and drivers', async () => {
+    const r = await mech('POST', '/machines', {
+      name: 'Экскаватор 210', plate: '01A123BC', meter: 'hours', norm: 12, start_meter: 4500, driver_ids: [ids.drv],
+    });
+    expect(r.status).toBe(200);
+    ids.exc = r.body.id;
+    ids.truck = (await mech('POST', '/machines', { name: 'Чакман', meter: 'km', norm: 35, driver_ids: [ids.drv2] })).body.id;
+    const m = (await mech('GET', '/machines')).body.find((x: any) => x.id === ids.exc);
+    expect(m).toMatchObject({ meter: 'hours', norm: 12, start_meter: 4500, drivers: [{ id: ids.drv }] });
+  });
+
+  it('a driver sees only his own machines', async () => {
+    expect((await drv('GET', '/machines')).body.map((x: any) => x.id)).toEqual([ids.exc]);
+  });
+
+  it('duplicate machine name in any case is refused', async () => {
+    expect((await mech('POST', '/machines', { name: 'экскаватор 210' })).status).toBe(409);
+  });
+
+  it('keeper cannot edit machines', async () => {
+    expect((await keeper('PATCH', `/machines/${ids.exc}`, { norm: 1 })).status).toBe(403);
+  });
+});

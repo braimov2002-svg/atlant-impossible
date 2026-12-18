@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { CAPS, ROLES, ROLE_CAPS, capsOf, type Account, type Cap, type Perms, type Role } from '../../shared/types';
 import { api } from '../api';
 import type { Key } from '../i18n';
-import { AddButton, ErrorLine, Field, Icon, Loaded, PageHead, useAction, useApp, useLoad } from '../ui';
+import { AddButton, ErrorLine, Field, Icon, Loaded, PageHead, useAction, useApp, useLoad, type DriverRef } from '../ui';
 
 /** Only the switches that differ from what the role gives are stored. */
 const overrides = (role: Role, on: Set<Cap>): Perms =>
@@ -83,6 +83,9 @@ function AccountForm({ acc, onDone }: { acc?: Account; onDone: (saved: boolean) 
 export function UsersPage() {
   const { t } = useApp();
   const q = useLoad(() => api<Account[]>('GET', '/users'), []);
+  // Which machine each driver works on, shown beside the name.
+  const drivers = useLoad(() => api<DriverRef[]>('GET', '/drivers'), []);
+  const machinesOf = (id: number) => drivers.data?.find((d) => d.id === id)?.machines.map((m) => m.name).join(', ') ?? '';
   const [editing, setEditing] = useState<Account | 'new' | null>(null);
   const done = (saved: boolean) => { setEditing(null); if (saved) q.reload(); };
   return (
@@ -106,7 +109,7 @@ export function UsersPage() {
                       return (
                         <div key={u.id} className="line" style={{ alignItems: 'center' }}>
                           <div>
-                            <b>{u.name}</b> {!u.active && <span className="tag">{t('disabled')}</span>}
+                            <b>{u.name}</b>{u.role === 'driver' && machinesOf(u.id) && <span className="machine-of"> — <Icon name="truck" size={14} /> {machinesOf(u.id)}</span>} {!u.active && <span className="tag">{t('disabled')}</span>}
                             <div className="meta">
                               <span>{t('login')}: {u.login}</span>
                               {u.position && <span>{u.position}</span>}

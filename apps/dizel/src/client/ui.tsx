@@ -227,3 +227,25 @@ export function LangSwitch({ lang, setLang }: { lang: Lang; setLang: (l: Lang) =
     </div>
   );
 }
+
+// --- drivers -------------------------------------------------------------
+
+/** A driver with the machines they work on (GET /drivers). */
+export interface DriverRef {
+  id: number;
+  name: string;
+  position: string;
+  machines: { id: number; name: string; meter: 'hours' | 'km' }[];
+}
+
+/** «Surname Name — machine», the way a driver is shown everywhere. */
+export const whoLabel = (name: string | null | undefined, machines: (string | null | undefined)[]) => {
+  const m = [...new Set(machines.filter(Boolean))].join(', ');
+  return name ? (m ? `${name} — ${m}` : name) : m;
+};
+
+export const driverLabel = (d: DriverRef) => whoLabel(d.name, d.machines.map((m) => m.name));
+
+/** Who an entry went to: the driver and the machine, or the other recipient. */
+export const entryWho = (e: { driver: string | null; machine: string | null; recipient: string }) =>
+  whoLabel(e.driver ?? e.recipient, [e.machine]);

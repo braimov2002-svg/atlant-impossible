@@ -65,9 +65,14 @@ reports.get('/timesheet', async (c) => {
   const rows = await all<CalcEntry>(db, CALC_SQL, `${month}-01`, `${month}-31`);
   const names = await lookups(db);
   const objects = await all<{ id: number; name: string }>(db, 'SELECT id, name FROM objects WHERE active = 1 ORDER BY name');
+  // Which machines each driver works on, so the sheet shows the person and the machine together.
+  const links = await all<{ user_id: number; name: string }>(
+    db, 'SELECT md.user_id, m.name FROM machine_drivers md JOIN machines m ON m.id = md.machine_id ORDER BY m.name',
+  );
   const sheet = timesheet(rows, month).map((r) => {
     const u = names.users.get(r.driver_id);
-    return { ...r, name: u?.name ?? '', position: u?.position ?? '', contract: u?.contract ?? '' };
+    const machines = links.filter((l) => l.user_id === r.driver_id).map((l) => l.name);
+    return { ...r, name: u?.name ?? '', position: u?.position ?? '', contract: u?.contract ?? '', machines };
   });
   sheet.sort((a, b) => a.name.localeCompare(b.name));
   return c.json({ month, objects, rows: sheet });

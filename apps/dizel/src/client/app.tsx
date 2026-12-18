@@ -3,26 +3,37 @@ import type { Cap, Lang, User } from '../shared/types';
 import { api } from './api';
 import { errorText, translator, type Key } from './i18n';
 import { hasNewVersion, setProbe, setRefreshMinutes, refreshNow } from './refresh';
+import { CorrectionsPage } from './pages/corrections';
+import { CountsPage } from './pages/counts';
 import { DriverPage } from './pages/driver';
 import { HomePage } from './pages/home';
 import { ImportPage } from './pages/import';
 import { InstallPage } from './pages/install';
+import { IssuePage } from './pages/issue';
+import { JournalPage } from './pages/journal';
 import { LoginPage } from './pages/login';
 import { MachinesPage } from './pages/machines';
 import { MenuPage } from './pages/menu';
+import { ReceiptsPage } from './pages/receipts';
 import { ObjectsPage, ProductsPage } from './pages/refs';
+import { ReportsPage } from './pages/reports';
 import { SettingsPage } from './pages/settings';
 import { UsersPage } from './pages/users';
 import { Ctx, Icon, Logo, has, useRoute } from './ui';
 
-export type NavItem = { path: string; icon: string; label: Key; cap?: Cap };
+/** wide: shown on a computer's side bar only; on a phone it is in the menu. */
+export type NavItem = { path: string; icon: string; label: Key; cap?: Cap; wide?: boolean };
 
 /** The bottom bar on a phone (side bar on a computer). Drivers have only their form. */
 const NAV: NavItem[] = [
   { path: '/', icon: 'home', label: 'home' },
-  { path: '/machines', icon: 'truck', label: 'machines', cap: 'machines' },
-  { path: '/users', icon: 'users', label: 'users_short', cap: 'users' },
-  { path: '/menu', icon: 'menu', label: 'menu' },
+  { path: '/issue', icon: 'drop', label: 'issue', cap: 'issue' },
+  { path: '/receipts', icon: 'download', label: 'receipts', cap: 'receipts' },
+  { path: '/reports', icon: 'file', label: 'reports', cap: 'reports' },
+  { path: '/journal', icon: 'menu', label: 'journal', wide: true },
+  { path: '/machines', icon: 'truck', label: 'machines', cap: 'machines', wide: true },
+  { path: '/users', icon: 'users', label: 'users_short', cap: 'users', wide: true },
+  { path: '/menu', icon: 'gear', label: 'menu' },
 ];
 const DRIVER_NAV: NavItem[] = [
   { path: '/', icon: 'drop', label: 'my_form' },
@@ -48,6 +59,12 @@ function page(route: string, user: User): ReactNode {
     case 'users': return can('users') ? <UsersPage /> : <HomePage />;
     case 'import': return can('import') ? <ImportPage /> : <HomePage />;
     case 'settings': return <SettingsPage />;
+    case 'issue': return can('issue') ? <IssuePage /> : <HomePage />;
+    case 'receipts': return can('receipts') ? <ReceiptsPage /> : <HomePage />;
+    case 'counts': return can('counts') || can('receipts') ? <CountsPage /> : <HomePage />;
+    case 'journal': return <JournalPage />;
+    case 'corrections': return can('corrections') ? <CorrectionsPage /> : <HomePage />;
+    case 'reports': return can('reports') ? <ReportsPage /> : <HomePage />;
     default: return <HomePage />;
   }
 }
@@ -157,7 +174,7 @@ export function App() {
         </header>
         <nav className="nav" aria-label={t('menu')}>
           {nav.map((n) => (
-            <a key={n.path} href={`#${n.path}`} className={current === n.path ? 'active' : ''}>
+            <a key={n.path} href={`#${n.path}`} className={`${current === n.path ? 'active' : ''}${n.wide ? ' wide-only' : ''}`}>
               <Icon name={n.icon} size={22} />
               <span>{t(n.label)}</span>
             </a>

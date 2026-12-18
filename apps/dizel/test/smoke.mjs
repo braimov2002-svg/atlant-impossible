@@ -96,6 +96,52 @@ try {
   await phone.waitForSelector('form.driver-form');
   ok(true, 'still signed in after a reload');
 
+  // The keeper writes 50 l for the driver; the driver's form then shows it and does not ask again.
+  const kp = await (await api.post(`${site}/api/users`, { data: { login: 'keep', name: 'Синов Омборчи', role: 'keeper', password: 'secret123' } })).json();
+  ok(kp.id > 0, 'keeper account created');
+  const kctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+  const kpage = await kctx.newPage();
+  await kpage.goto(site);
+  await kpage.fill('input[name=login]', 'keep');
+  await kpage.fill('input[name=password]', 'secret123');
+  await kpage.click('button[type=submit]');
+  await kpage.waitForSelector('.shell');
+  await kpage.goto(`${site}/#/issue`);
+  await kpage.waitForSelector('form.issue-form');
+  await kpage.selectOption('select[name=driver_id]', String(drv.id));
+  await kpage.fill('input[name=qty]', '50');
+  await kpage.selectOption('select[name=object_id]', String(obj.id));
+  if (shots) await kpage.screenshot({ path: join(shots, 'issue-desktop.png') });
+  await kpage.click('form.issue-form button[type=submit]');
+  await kpage.waitForSelector('.issue-done');
+  ok(true, 'keeper wrote 50 l for the driver');
+  await phone.reload();
+  await phone.waitForFunction(() => document.querySelector('input[name=qty]')?.value === '50', null, { timeout: 10000 }).catch(() => {});
+  ok((await phone.getAttribute('input[name=qty]', 'readonly')) !== null && (await phone.inputValue('input[name=qty]')) === '50',
+    'driver form shows the 50 l already written, read-only');
+
+  // The chief mechanic approves the driver's entry from the home screen.
+  await desk.goto(`${site}/#/`);
+  await desk.reload();
+  await desk.waitForSelector('.pending .approve').catch(async (e) => {
+    if (shots) await desk.screenshot({ path: join(shots, 'fail-home.png'), fullPage: true });
+    throw e;
+  });
+  if (shots) await desk.screenshot({ path: join(shots, 'home-desktop.png'), fullPage: true });
+  await desk.click('.pending .approve');
+  await desk.waitForSelector('.pending .approve', { state: 'detached' });
+  ok(true, 'mechanic approved the entry from home');
+
+  // The timesheet shows the driver's hours, and Excel downloads.
+  await desk.goto(`${site}/#/reports?tab=timesheet`);
+  await desk.waitForSelector('.timesheet td');
+  const sheet = await desk.textContent('.timesheet');
+  const cells = await desk.$$eval('.timesheet td', (tds) => tds.map((td) => td.textContent.trim()));
+  ok(/Синов Ҳайдовчи/.test(sheet) && /Экскаватор 210/.test(sheet) && cells.includes('8'), 'timesheet shows the driver, the machine and 8 hours');
+  if (shots) await desk.screenshot({ path: join(shots, 'timesheet-desktop.png') });
+  const [download] = await Promise.all([desk.waitForEvent('download'), desk.click('button.excel')]);
+  ok(/\.xlsx$/.test(download.suggestedFilename()), `Excel file downloads (${download.suggestedFilename()})`);
+
   if (shots) {
     await desk.goto(`${site}/#/menu`);
     await desk.waitForSelector('.shell');

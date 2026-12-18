@@ -226,6 +226,15 @@ describe('driver entries and warehouse issues', () => {
     expect(rows.every((x: any) => x.driver_id === ids.drv2)).toBe(true);
   });
 
+  it('staff see the drivers list with their machines; a driver does not', async () => {
+    const list = (await keeper('GET', '/drivers')).body;
+    const d = list.find((x: any) => x.id === ids.drv2);
+    expect(d.name).toBeTruthy();
+    expect(d.machines.map((m: any) => m.id)).toContain(ids.truck);
+    expect(list.every((x: any) => x.pass_hash === undefined)).toBe(true);
+    expect((await drv('GET', '/drivers')).status).toBe(403);
+  });
+
   it('mechanic cannot create entries', async () => {
     expect((await mech('POST', '/entries', { product_id: ids.fuel, date: day, recipient: 'x', qty: 1 })).status).toBe(403);
   });
@@ -393,6 +402,7 @@ describe('dashboard and reports', () => {
     const row = r.rows.find((x: any) => x.driver_id === ids.drv);
     expect(row).toMatchObject({ name: 'Ҳайдовчи Бир', position: 'Водитель Экскаватор 210' });
     expect(row.days[9]).toBe(9);
+    expect(row.machines).toEqual(['Экскаватор 210']);
   });
 
   it('a person without the reports right is refused', async () => {

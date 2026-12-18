@@ -94,6 +94,19 @@ export async function machinesList(db: D1Database, onlyDriver?: number) {
   }));
 }
 
+// Drivers to choose from when the warehouse writes who took fuel: everyone but drivers may see them.
+app.get('/drivers', async (c) => {
+  if (c.get('user').role === 'driver') bad('forbidden', 403);
+  const db = c.env.DB;
+  const people = await all<{ id: number; name: string; position: string }>(
+    db, `SELECT id, name, position FROM users WHERE role = 'driver' AND active = 1 ORDER BY name`,
+  );
+  const links = await all<{ user_id: number; id: number; name: string; meter: 'hours' | 'km' }>(
+    db, `SELECT md.user_id, m.id, m.name, m.meter FROM machine_drivers md JOIN machines m ON m.id = md.machine_id WHERE m.active = 1 ORDER BY m.name`,
+  );
+  return c.json(people.map((p) => ({ ...p, machines: links.filter((l) => l.user_id === p.id).map(({ id, name, meter }) => ({ id, name, meter })) })));
+});
+
 app.get('/machines', async (c) => {
   const u = c.get('user');
   return c.json(await machinesList(c.env.DB, u.role === 'driver' ? u.id : undefined));

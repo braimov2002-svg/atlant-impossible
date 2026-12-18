@@ -81,3 +81,10 @@ export function excelDate(v: Cell): string | null {
   if (typeof v !== 'number' || v < 36526 || v > 73050) return null; // years 2000..2100
   return new Date(Date.UTC(1899, 11, 30) + Math.floor(v) * 86400000).toISOString().slice(0, 10);
 }
+
+/** The names of a workbook's sheets, in order. */
+export function sheetNames(file: Uint8Array): string[] {
+  const book = unzipSync(file, { filter: (f) => f.name === 'xl/workbook.xml' });
+  const workbook = strFromU8(book['xl/workbook.xml'] ?? new Uint8Array());
+  return [...workbook.matchAll(/<sheet\b[^>]*\bname="([^"]*)"/g)].map((m) => decode(m[1]).trim());
+}

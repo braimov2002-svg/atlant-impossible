@@ -132,3 +132,9 @@ npm run dist -w @ovozyoz/desktop -- --win      # .exe (faqat Windows'da)
 ---
 
 *Atlant Group — Создаем будущее, строим успех!*
+
+---
+
+## Atlant Construction — Yoqilg'i-moylash materiallari
+
+Дизел ёқилғиси, мойлар ва эҳтиёт қисмлар ҳисоби: https://dizel.braimov2002.workers.dev — қўлланма: [apps/dizel/README.md](apps/dizel/README.md).

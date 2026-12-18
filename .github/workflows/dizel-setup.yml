@@ -1,0 +1,74 @@
+name: Dizel setup files
+
+# Builds the Windows and macOS installers of the Atlant YMM desktop program
+# (apps/dizel-desktop) and puts them in the "dizel-setup" release.
+# That release is the folder people download from.
+
+on:
+  push:
+    branches: [main]
+    paths: ['apps/dizel-desktop/**', '.github/workflows/dizel-setup.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dizel-setup
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: ${{ matrix.name }} installer
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: Windows, os: windows-2025, args: --win }
+          - { name: macOS, os: macos-26, args: --mac }
+    env:
+      # No Apple certificate: build.mac.identity "-" signs ad-hoc.
+      CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Build the installer
+        run: npm run dist -w @atlant/dizel-desktop -- ${{ matrix.args }}
+      - uses: actions/upload-artifact@v7
+        with:
+          name: YMM-${{ matrix.name }}
+          path: |
+            apps/dizel-desktop/release/*.exe
+            apps/dizel-desktop/release/*.dmg
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
+
+  release:
+    name: Put the installers in the dizel-setup release
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          path: out
+          merge-multiple: true
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Not marked "latest": that stays with the OvozYoz releases, whose
+          # download links point at releases/latest.
+          if ! gh release view dizel-setup --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+            gh release create dizel-setup --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest=false \
+              --title "Atlant YMM — ўрнатувчи файллар" \
+              --notes "Ёқилғи-мойлаш материаллари тизими учун ўрнатувчилар: Windows ва macOS. Сайт: https://dizel.braimov2002.workers.dev"
+          fi
+          gh release upload dizel-setup out/* --repo "$GITHUB_REPOSITORY" --clobber

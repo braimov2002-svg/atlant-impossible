@@ -12,6 +12,8 @@ const out = [
   ['icon.svg', 'public/icon-512.png', 512],
   ['icon-maskable.svg', 'public/icon-maskable.png', 512],
   ['icon-maskable.svg', 'public/apple-touch-icon.png', 180],
+  // The Windows and macOS program (apps/dizel-desktop).
+  ['icon.svg', '../dizel-desktop/build/icon.png', 1024],
 ];
 const browser = await chromium.launch(existsSync(CHROME) ? { executablePath: CHROME } : {});
 const page = await browser.newPage();

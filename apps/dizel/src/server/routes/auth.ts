@@ -1,5 +1,5 @@
 import { Hono } from 'hono';
-import { checkPassword, currentUser, endSession, hashPassword, signedIn, startSession, validPassword } from '../auth';
+import { checkPassword, currentUser, endOtherSessions, endSession, hashPassword, signedIn, startSession, validPassword } from '../auth';
 import { bad, first, lc, need, run, type Env } from '../db';
 
 const MAX_FAILS = 5;
@@ -80,6 +80,7 @@ app.post('/me', signedIn, async (c) => {
     if (!(await checkPassword(String(b.current ?? ''), cur!.pass_hash, cur!.pass_salt))) bad('bad_current');
     const { hash, salt } = await hashPassword(validPassword(b.password));
     await run(c.env.DB, 'UPDATE users SET pass_hash = ?, pass_salt = ? WHERE id = ?', hash, salt, me.id);
+    await endOtherSessions(c, me.id);
   }
   return c.json({ ok: true });
 });

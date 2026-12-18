@@ -62,7 +62,9 @@ reports.get('/timesheet', async (c) => {
   const db = c.env.DB;
   const month = c.req.query('month') ?? '';
   if (!/^\d{4}-\d{2}$/.test(month)) bad('invalid:month');
-  const rows = await all<CalcEntry>(db, CALC_SQL, `${month}-01`, `${month}-31`);
+  // Nothing dated before the day counting started.
+  const start = await setting(db, 'start_date');
+  const rows = await all<CalcEntry>(db, CALC_SQL, `${month}-01` < start ? start : `${month}-01`, `${month}-31`);
   const names = await lookups(db);
   const objects = await all<{ id: number; name: string }>(db, 'SELECT id, name FROM objects WHERE active = 1 ORDER BY name');
   // Which machines each driver works on, so the sheet shows the person and the machine together.

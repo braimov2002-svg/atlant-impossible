@@ -80,9 +80,34 @@ async function authorize(db: D1Database, u: User, x: Input) {
   if (!u.caps.includes('issue')) bad('forbidden', 403);
   if (x.driver_id !== null) {
     if (!(await first(db, `SELECT 1 FROM users WHERE id = ? AND role = 'driver'`, x.driver_id))) bad('invalid:driver_id');
+    // Fuel for a driver who works on machines goes to one of them, or the consumption report would miss it.
+    if (x.machine_id === null && (await isFuel(db, x.product_id))
+        && (await first(db, 'SELECT 1 FROM machine_drivers WHERE user_id = ?', x.driver_id))) bad('required:machine_id');
   } else if (!x.recipient) bad('required:recipient');
   if (x.qty <= 0) bad('invalid:qty');
   return { kind: 'issue' as const, status: 'approved' as const };
+}
+
+const isFuel = async (db: D1Database, productId: number) =>
+  !!(await first(db, `SELECT 1 FROM products WHERE id = ? AND kind = 'fuel'`, productId));
+
+/**
+ * Fuel the driver wrote for himself on a day the warehouse also wrote fuel for him (or the other way round):
+ * the same litres may be counted twice. Returns the other entries; both sides get flagged for checking.
+ */
+async function twiceWritten(db: D1Database, x: Input, kind: string, selfId?: number) {
+  if (x.driver_id === null || x.qty <= 0 || !(await isFuel(db, x.product_id))) return [];
+  return all<{ id: number }>(
+    db,
+    `SELECT id FROM entries WHERE driver_id = ? AND date = ? AND product_id = ? AND kind != ? AND status != 'rejected' AND qty > 0 AND id != ?`,
+    x.driver_id, x.date, x.product_id, kind, selfId ?? 0,
+  );
+}
+
+async function flagTwice(db: D1Database, x: Input, kind: string, selfId?: number) {
+  const others = await twiceWritten(db, x, kind, selfId);
+  for (const o of others) await run(db, 'UPDATE entries SET flagged = 1 WHERE id = ?', o.id);
+  return others.length > 0;
 }
 
 async function flaggedFor(db: D1Database, x: Input, selfId?: number) {
@@ -110,7 +135,7 @@ app.post('/', async (c) => {
   const u = c.get('user');
   const x = read(await c.req.json());
   const { kind, status } = await authorize(c.env.DB, u, x);
-  const flagged = await flaggedFor(c.env.DB, x);
+  const flagged = (await flagTwice(c.env.DB, x, kind)) ? 1 : await flaggedFor(c.env.DB, x);
   return c.json({ id: await insert(c.env.DB, u, x, kind, status, flagged), flagged });
 });
 
@@ -126,7 +151,7 @@ app.post('/batch', async (c) => {
     meter_start: null, meter_end: null, hours: null, note: text(e.note, 500),
   }));
   for (const l of lines) await mustExist(c.env.DB, 'products', l.product_id, 'product_id');
-  const flagged = await flaggedFor(c.env.DB, main);
+  const flagged = (await flagTwice(c.env.DB, main, kind)) ? 1 : await flaggedFor(c.env.DB, main);
   const ids = [await insert(c.env.DB, u, main, kind, status, flagged)];
   for (const l of lines) if (l.qty > 0) ids.push(await insert(c.env.DB, u, l, kind, status, 0));
   return c.json({ ids, flagged });
@@ -196,8 +221,8 @@ app.patch('/:id', async (c) => {
   const u = c.get('user');
   const e = await ownPending(c.env.DB, u, Number(c.req.param('id')));
   const x = read({ ...e, ...(await c.req.json()) });
-  await authorize(c.env.DB, u, x);
-  const flagged = await flaggedFor(c.env.DB, x, e.id);
+  const { kind } = await authorize(c.env.DB, u, x);
+  const flagged = (await flagTwice(c.env.DB, x, kind, e.id)) ? 1 : await flaggedFor(c.env.DB, x, e.id);
   await run(
     c.env.DB,
     `UPDATE entries SET product_id = ?, date = ?, machine_id = ?, object_id = ?, meter_start = ?, meter_end = ?, hours = ?, qty = ?,

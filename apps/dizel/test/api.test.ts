@@ -440,3 +440,56 @@ describe('importing the «Водители» sheet', () => {
     expect((await keeper('POST', '/import/drivers', payload)).status).toBe(403);
   });
 });
+
+describe('fixes from the final review', () => {
+  it('the timesheet ignores entries before start_date', async () => {
+    const r = await drv('POST', '/entries', { product_id: ids.fuel, date: '2026-11-25', machine_id: ids.exc, hours: 7, qty: 0 });
+    expect(r.status).toBe(200);
+    const sheet = (await mech('GET', '/reports/timesheet?month=2026-11')).body;
+    expect(sheet.rows.find((x: any) => x.driver_id === ids.drv)).toBeUndefined();
+  });
+
+  it('fuel written by the driver on a day the warehouse also gave him fuel is flagged, in either order', async () => {
+    // Warehouse first (the keeper gave drv2 50 l on 2026-12-10), then the driver.
+    const late = await drv2('POST', '/entries', { product_id: ids.fuel, date: '2026-12-10', machine_id: ids.truck, qty: 40 });
+    expect(late.body.flagged).toBe(1);
+    // Driver first, then the warehouse: both get flagged.
+    const first = await drv('POST', '/entries', { product_id: ids.fuel, date: '2026-12-14', machine_id: ids.exc, qty: 30 });
+    expect(first.body.flagged).toBe(0);
+    const issue = await keeper('POST', '/entries', { product_id: ids.fuel, date: '2026-12-14', driver_id: ids.drv, machine_id: ids.exc, qty: 30 });
+    expect(issue.body.flagged).toBe(1);
+    const mine = (await drv('GET', '/entries?from=2026-12-14&to=2026-12-14')).body;
+    expect(mine.find((x: any) => x.id === first.body.id).flagged).toBe(1);
+    // A driver's own fuel line of 0 l (the warehouse already wrote it) is not flagged.
+    const zero = await drv('POST', '/entries', { product_id: ids.fuel, date: '2026-12-15', machine_id: ids.exc, qty: 0 });
+    expect(zero.body.flagged).toBe(0);
+  });
+
+  it('fuel for a driver who has machines needs the machine', async () => {
+    const r = await keeper('POST', '/entries', { product_id: ids.fuel, date: '2026-12-16', driver_id: ids.drv, qty: 10 });
+    expect(r.body.error).toBe('required:machine_id');
+  });
+
+  it('changing your own password signs you out everywhere else', async () => {
+    const other = client();
+    expect((await other('POST', '/auth/login', { login: 'keeper', password: 'secret1' })).status).toBe(200);
+    expect((await keeper('POST', '/auth/me', { current: 'secret1', password: 'secret2' })).status).toBe(200);
+    expect((await other('GET', '/auth/state')).body.user).toBeNull();
+    expect((await keeper('GET', '/auth/state')).body.user.login).toBe('keeper');
+  });
+
+  it('two drivers with the same job title get a machine each, and a re-import adds nothing', async () => {
+    const two = {
+      objects: [],
+      drivers: [
+        { name: 'Валиев Сардор', position: 'Водитель Исузи', contract: 'ТД', machine: 'Исузи' },
+        { name: 'Ғаниев Жасур', position: 'Водитель Исузи', contract: 'ТД', machine: 'Исузи' },
+      ],
+    };
+    expect((await head('POST', '/import/drivers', two)).body).toMatchObject({ drivers_added: 2, machines_added: 2 });
+    const m = (await head('GET', '/machines')).body.filter((x: any) => x.name.startsWith('Исузи'));
+    expect(m.map((x: any) => x.name).sort()).toEqual(['Исузи (Валиев)', 'Исузи (Ғаниев)']);
+    expect(m.every((x: any) => x.drivers.length === 1 && x.meter === 'km')).toBe(true);
+    expect((await head('POST', '/import/drivers', two)).body).toEqual({ drivers_added: 0, machines_added: 0, objects_added: 0 });
+  });
+});

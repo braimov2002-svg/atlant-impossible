@@ -96,8 +96,8 @@ function IssueForm({ products, drivers, objects, onSaved }: { products: Product[
       )}
       {driver && driver.machines.length > 1 && (
         <Field label={t('machine')}>
-          <select name="machine_id" value={f.machine_id} onChange={set('machine_id')}>
-            <option value="">{t('none')}</option>
+          <select name="machine_id" value={f.machine_id} onChange={set('machine_id')} required={product?.kind === 'fuel'}>
+            <option value="">{product?.kind === 'fuel' ? t('choose') : t('none')}</option>
             {driver.machines.map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
           </select>
         </Field>

@@ -17,7 +17,14 @@ app.post('/drivers', async (c) => {
     const r = await run(db, 'INSERT OR IGNORE INTO objects (name, name_lc) VALUES (?, ?)', name, lc(name));
     out.objects_added += r.meta.changes;
   }
-  for (const d of (Array.isArray(b.drivers) ? b.drivers : []).slice(0, 500)) {
+  const drivers = (Array.isArray(b.drivers) ? b.drivers : []).slice(0, 500);
+  // The sheet names the kind of vehicle, not the vehicle: when several drivers share it, each gets his own machine.
+  const shared = new Map<string, number>();
+  for (const d of drivers) {
+    const m = lc(text(d?.machine, 120));
+    if (m) shared.set(m, (shared.get(m) ?? 0) + 1);
+  }
+  for (const d of drivers) {
     const name = text(d?.name, 80);
     if (!name) continue;
     const position = text(d.position, 120);
@@ -35,11 +42,14 @@ app.post('/drivers', async (c) => {
       await run(db, 'UPDATE users SET login = ? WHERE id = ?', `d${user.id}`, user.id);
       out.drivers_added++;
     }
-    const machine = text(d.machine, 120);
-    if (!machine) continue;
+    const kind = text(d.machine, 120);
+    if (!kind) continue;
+    // Someone already on a machine keeps it (a manager may have renamed it or added its number plate).
+    if (await first(db, 'SELECT 1 FROM machine_drivers WHERE user_id = ?', user.id)) continue;
+    const machine = (shared.get(lc(kind)) ?? 0) > 1 ? `${kind} (${name.split(' ')[0]})` : kind;
     let m = await first<{ id: number }>(db, 'SELECT id FROM machines WHERE name_lc = ?', lc(machine));
     if (!m) {
-      const r = await run(db, 'INSERT INTO machines (name, name_lc, meter) VALUES (?, ?, ?)', machine, lc(machine), meterFor(machine));
+      const r = await run(db, 'INSERT INTO machines (name, name_lc, meter) VALUES (?, ?, ?)', machine, lc(machine), meterFor(kind));
       m = { id: r.meta.last_row_id };
       out.machines_added++;
     }

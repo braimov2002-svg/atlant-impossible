@@ -57,6 +57,12 @@ export async function endSession(c: Context<Env>) {
   deleteCookie(c, COOKIE, { path: '/' });
 }
 
+/** Signs the person out on every other device: the session making this request stays. */
+export async function endOtherSessions(c: Context<Env>, userId: number) {
+  const token = getCookie(c, COOKIE);
+  await run(c.env.DB, 'DELETE FROM sessions WHERE user_id = ? AND token_hash != ?', userId, token ? await sha(token) : '');
+}
+
 export async function currentUser(c: Context<Env>) {
   const token = getCookie(c, COOKIE);
   if (!token) return null;

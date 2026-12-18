@@ -347,3 +347,47 @@ describe('reading an invoice photo', () => {
     }
   });
 });
+
+describe('dashboard and reports', () => {
+  it('dashboard shows stock per product and what waits', async () => {
+    const d = (await keeper('GET', '/dashboard')).body;
+    expect(d.start_date).toBe('2026-12-01');
+    const fuel = d.products.find((p: any) => p.id === ids.fuel);
+    expect(fuel.stock.received).toBe(990);
+    expect(fuel.stock.known.counted).toBe(790);
+    expect(typeof d.pending).toBe('number');
+    expect((await drv('GET', '/dashboard')).status).toBe(403);
+  });
+
+  it('ignores everything before start_date', async () => {
+    await keeper('POST', '/receipts', { product_id: ids.fuel, date: '2026-11-20', qty: 7777 });
+    const fuel = (await keeper('GET', '/dashboard')).body.products.find((p: any) => p.id === ids.fuel);
+    expect(fuel.stock.received).toBe(990);
+    const who = (await keeper('GET', '/reports/who?from=2026-11-01&to=2026-12-31')).body;
+    expect(who.rows.every((r: any) => r.qty < 7777)).toBe(true);
+  });
+
+  it('who took how much, with names', async () => {
+    const who = (await mech('GET', '/reports/who?from=2026-12-01&to=2026-12-31')).body;
+    const row = who.rows.find((r: any) => r.driver_id === ids.drv2);
+    expect(row).toMatchObject({ driver: 'Ҳайдовчи Икки', machine: 'Чакман', product: 'Дизел ёқилғиси', qty: 50, unit: 'л' });
+    expect(who.rows.some((r: any) => r.recipient === 'Генератор (ижара)')).toBe(true);
+  });
+
+  it('consumption against norm', async () => {
+    const r = (await mech('GET', '/reports/consumption?from=2026-12-01&to=2026-12-31')).body;
+    expect(r.rows.find((x: any) => x.machine_id === ids.exc)).toMatchObject({ machine: 'Экскаватор 210', meter: 'hours', norm: 12 });
+  });
+
+  it('timesheet for a month with object columns', async () => {
+    const r = (await mech('GET', '/reports/timesheet?month=2026-12')).body;
+    expect(r.objects.map((o: any) => o.name)).toEqual(['Балтон', 'Шерон']);
+    const row = r.rows.find((x: any) => x.driver_id === ids.drv);
+    expect(row).toMatchObject({ name: 'Ҳайдовчи Бир', position: 'Водитель Экскаватор 210' });
+    expect(row.days[9]).toBe(9);
+  });
+
+  it('a person without the reports right is refused', async () => {
+    expect((await drv('GET', '/reports/who')).status).toBe(403);
+  });
+});

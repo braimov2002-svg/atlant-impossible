@@ -9,6 +9,7 @@ import counts from './routes/counts';
 import entries from './routes/entries';
 import photos from './routes/photos';
 import receipts from './routes/receipts';
+import reports, { dashboard } from './routes/reports';
 import refs from './routes/refs';
 import users from './routes/users';
 
@@ -26,6 +27,8 @@ app.route('/receipts', receipts);
 app.route('/counts', counts);
 app.route('/corrections', corrections);
 app.route('/photos', photos);
+app.route('/reports', reports);
+app.route('/dashboard', dashboard);
 app.route('/', refs);
 
 app.notFound((c) => c.json({ error: 'not_found' }, 404));

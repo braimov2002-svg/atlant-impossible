@@ -145,3 +145,80 @@ describe('objects, products and machines', () => {
     expect((await keeper('PATCH', `/machines/${ids.exc}`, { norm: 1 })).status).toBe(403);
   });
 });
+
+describe('driver entries and warehouse issues', () => {
+  const day = '2026-12-10';
+
+  it('driver entry starts pending', async () => {
+    const r = await drv('POST', '/entries', {
+      product_id: ids.fuel, date: day, machine_id: ids.exc, object_id: ids.balton,
+      meter_start: 4500, meter_end: 4509, hours: 9, qty: 100,
+    });
+    expect(r.status).toBe(200);
+    expect(r.body.flagged).toBe(0);
+    ids.e1 = r.body.id;
+    const list = (await drv('GET', '/entries')).body;
+    expect(list[0]).toMatchObject({ id: ids.e1, status: 'pending', kind: 'driver', driver_id: ids.drv, machine: 'Экскаватор 210' });
+  });
+
+  it('issue by keeper is approved at once', async () => {
+    const r = await keeper('POST', '/entries', { product_id: ids.fuel, date: day, driver_id: ids.drv2, machine_id: ids.truck, object_id: ids.sheron, qty: 50 });
+    expect(r.status).toBe(200);
+    ids.issue1 = r.body.id;
+    const e = (await keeper('GET', `/entries?kind=issue`)).body[0];
+    expect(e).toMatchObject({ status: 'approved', kind: 'issue', qty: 50, decided_by_name: 'Омборчи' });
+  });
+
+  it('issue needs a driver or a recipient name', async () => {
+    expect((await keeper('POST', '/entries', { product_id: ids.fuel, date: day, qty: 5 })).body.error).toBe('required:recipient');
+    const r = await keeper('POST', '/entries', { product_id: ids.fuel, date: day, recipient: 'Генератор (ижара)', qty: 20 });
+    expect(r.status).toBe(200);
+  });
+
+  it('driver cannot use a machine that is not his', async () => {
+    expect((await drv('POST', '/entries', { product_id: ids.fuel, date: day, machine_id: ids.truck, qty: 1 })).status).toBe(403);
+  });
+
+  it('oil and part lines save with the fuel entry and carry no meter', async () => {
+    const r = await drv('POST', '/entries/batch', {
+      main: { product_id: ids.fuel, date: '2026-12-11', machine_id: ids.exc, object_id: ids.balton, meter_start: 4509, meter_end: 4518, hours: 9, qty: 90 },
+      extras: [{ product_id: ids.motorOil, qty: 4 }, { product_id: ids.filter, qty: 1 }],
+    });
+    expect(r.status).toBe(200);
+    expect(r.body.ids).toHaveLength(3);
+    const rows = (await drv('GET', '/entries?from=2026-12-11&to=2026-12-11')).body;
+    const oil = rows.find((x: any) => x.product_id === ids.motorOil);
+    expect(oil).toMatchObject({ qty: 4, meter_start: null, hours: null, machine_id: ids.exc, status: 'pending', unit: 'л' });
+    expect(rows.find((x: any) => x.product_id === ids.filter).unit).toBe('дона');
+  });
+
+  it('flags readings that go backwards', async () => {
+    const r = await drv('POST', '/entries', { product_id: ids.fuel, date: '2026-12-12', machine_id: ids.exc, meter_start: 4510, meter_end: 4505, hours: 8, qty: 0 });
+    expect(r.status).toBe(200);
+    expect(r.body.flagged).toBe(1);
+    ids.flagged = r.body.id;
+  });
+
+  it('prefill gives the last reading and what the warehouse issued today', async () => {
+    const p = (await drv2('GET', `/entries/prefill?machine_id=${ids.truck}&date=${day}`)).body;
+    expect(p).toEqual({ meter_start: null, issued: [{ product_id: ids.fuel, qty: 50 }] });
+    const q = (await drv('GET', `/entries/prefill?machine_id=${ids.exc}&date=2026-12-13`)).body;
+    expect(q.meter_start).toBe(4505);
+  });
+
+  it('driver edits own pending entry, not someone else\'s or an approved one', async () => {
+    expect((await drv('PATCH', `/entries/${ids.e1}`, { qty: 110 })).status).toBe(200);
+    expect((await drv2('PATCH', `/entries/${ids.e1}`, { qty: 1 })).status).toBe(403);
+    expect((await drv2('PATCH', `/entries/${ids.issue1}`, { qty: 1 })).status).toBe(403);
+    expect((await drv('DELETE', `/entries/${ids.flagged}`)).status).toBe(200);
+  });
+
+  it('a driver sees only his own entries', async () => {
+    const rows = (await drv2('GET', '/entries')).body;
+    expect(rows.every((x: any) => x.driver_id === ids.drv2)).toBe(true);
+  });
+
+  it('mechanic cannot create entries', async () => {
+    expect((await mech('POST', '/entries', { product_id: ids.fuel, date: day, recipient: 'x', qty: 1 })).status).toBe(403);
+  });
+});

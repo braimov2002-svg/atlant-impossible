@@ -4,6 +4,7 @@ import { sameOrigin, signedIn } from './auth';
 import type { Env } from './db';
 import auth from './routes/auth';
 import settings from './routes/settings';
+import entries from './routes/entries';
 import refs from './routes/refs';
 import users from './routes/users';
 
@@ -16,6 +17,7 @@ app.route('/auth', auth);
 app.use(signedIn);
 app.route('/users', users);
 app.route('/settings', settings);
+app.route('/entries', entries);
 app.route('/', refs);
 
 app.notFound((c) => c.json({ error: 'not_found' }, 404));

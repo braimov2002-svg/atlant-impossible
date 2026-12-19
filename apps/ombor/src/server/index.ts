@@ -20,11 +20,14 @@ import requests from './routes/requests';
 import theme from './routes/theme';
 import users from './routes/users';
 import journals from './routes/journals';
+import dieselExport from './routes/diesel-export';
 
 const app = new Hono<Env>().basePath('/api');
 
 app.use(sameOrigin);
 app.route('/auth', auth);
+// Дизел учун махфий токен билан ўқиш: сессия талаб қилинмайди.
+app.route('/', dieselExport);
 
 // Everything below needs a signed-in user.
 app.use(signedIn);

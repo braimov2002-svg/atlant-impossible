@@ -1,0 +1,200 @@
+# Xorijiy universitetlarga hujjat topshirish platformasi — dizayn
+
+Sana: 2026-12-20. Ishchi nom: **Atlant Apply** *(mening qarorim; nom keyin o'zgartiriladi)*.
+
+## Nima uchun
+
+O'zbekistonlik talaba Koreya, Yevropa va Amerika universitetlariga hujjat
+topshirmoqchi bo'lsa, har bir universitetning o'z sayti, o'z formasi, o'z
+hujjat ro'yxati va muddati bor. Talaba qayerga kira olishini, nima yetishmayotganini
+va arizasi qaysi holatda ekanini bitta joyda ko'rmaydi.
+
+Platforma talabaga **bitta profil** beradi: hujjatlarini bir marta yuklaydi,
+o'ziga mos universitetlarni ko'radi, bittasini tanlab **«Yuborish»**ni bosadi,
+keyin ariza holatini (tayyorlanmoqda, yuborildi, ko'rib chiqilmoqda, natija)
+dasturda va emailda kuzatadi.
+
+## Tadqiqot xulosasi (2026-12-19, internet bo'yicha)
+
+Bu cheklovlar dizaynni belgilaydi:
+
+1. **Hech bir qabul tizimida tashqi dastur ariza yuboradigan ochiq API yo'q**:
+   UCAS, Common App, uni-assist, Studielink, Universitaly, Study in Korea,
+   JinhakApply, UWAY. Common App va boshqalar talabadan «arizani o'zim to'ldirdim»
+   deb tasdiqlashni talab qiladi; robot bilan to'ldirish qoidalarni buzadi.
+2. Katta platformalar (ApplyBoard, Edvoy, Leverage Edu, Cialfo) **agentlik**
+   sifatida ishlaydi: talaba bitta profil to'ldiradi, platforma xodimlari arizani
+   universitet portaliga kiritadi, universitet bilan shartnoma bo'yicha komissiya oladi.
+   UCAS agentlarga rasmiy «centre» sifatida ariza topshirishga ruxsat beradi.
+3. **«100% kiradi» degan ma'lumot hech qayerda yo'q.** Faqat minimal talablar
+   (IELTS, TOPIK, GPA) va umumiy foizlar ochiq. AQShda kafolat va'dasi aldov
+   reklamasi hisoblanadi.
+4. Koreya universitetlarining aksariyati onlayn formadan keyin **apostilli asl
+   hujjatlarni pochta orqali** talab qiladi. Uzbek hujjatlari: Davlat test markazi
+   apostili, notarial tarjima.
+5. Natija har universitetning o'z sahifasida, talaba paroli bilan chiqadi.
+   Avtomatik kuzatishning halol yo'li — universitetdan keladigan **email xatlari**.
+6. Koreya 2026 yilda agentliklarga standart shartnoma va ro'yxatdan o'tishni
+   joriy qilmoqda; o'zbek talabalar vizasi bo'yicha nazorat kuchli.
+
+## Tanlangan yo'l: agentlik + dastur (A varianti)
+
+Foydalanuvchi 2026-12-20 da tasdiqlagan.
+
+| Yo'l | Nima beradi | Nega tanlanmadi |
+| --- | --- | --- |
+| **A. Agentlik + dastur** ✅ | Talaba uchun «bitta tugma». Dastur hammasini tayyorlaydi, xodim universitet portaliga kiritadi. Pul universitet komissiyasidan. | — |
+| B. Faqat dastur, talaba o'zi bosadi | Xodim kerak emas, tez ishga tushadi | «O'zi yuboradi» tajribasi yo'q; foydalanuvchi aynan shuni xohlagan |
+| C. Robot portallarni o'zi to'ldiradi | To'liq avtomat ko'rinadi | Portallar qoidalarini buzadi, hisoblar bloklanadi, har portal o'zgarsa buziladi |
+
+## Maqsadlar
+
+- Talaba **Google hisobi** bilan kiradi.
+- Profil: shaxsiy ma'lumot, ta'lim (maktab/kollej/universitet, baholar),
+  til sertifikatlari (IELTS, TOEFL, TOPIK, Duolingo), byudjet, xohlagan davlat
+  va yo'nalish.
+- Hujjat ombori: pasport, attestat/diplom, baholar varaqasi, apostil, tarjimalar,
+  sertifikatlar, bank ma'lumotnomasi, foto, motivatsion xat. Har bir hujjatning
+  holati: yuklangan / xodim tekshirdi / rad etildi (sababi bilan).
+- **Universitetlar ro'yxati**: qidiruv va filtr (davlat, yo'nalish, daraja, narx,
+  til). Talaba o'zi universitet nomini yozib qidira oladi.
+- **Tavsiya**: har bir universitet uchun «Ishonchli / Mos / Qiyin» belgisi va
+  sababi («IELTS talabi 6.0 — sizda 6.5 ✓», «GPA minimal 3.0 — sizda 2.8 ✗»).
+  «Kira olmaydi» degan universitet ham ko'rsatiladi, nima yetishmayotgani bilan.
+- **Universitet sahifasi**: talablar, kerakli hujjatlar ro'yxati (talabada
+  bor/yo'q), qabul muddati va qolgan kunlar, ariza to'lovi.
+- **«Yuborish»**: talaba tasdiqlaydi, ariza xodimlar navbatiga tushadi. Hujjat
+  yetishmasa tugma o'rniga «Yetishmaydi: …» ro'yxati chiqadi.
+- **Ariza holati** — vaqt chizig'i (har bosqich sanasi bilan):
+  `Tayyorlanmoqda → Yuborildi → Hujjatlar pochtada → Ko'rib chiqilmoqda →
+  Suhbat → Qabul qilindi / Rad etildi / Kutish ro'yxati → Taklif qabul qilindi`.
+- Har holat o'zgarishida **dasturda bildirishnoma va email**.
+- **Admin panel** (xodimlar uchun): arizalar navbati, hujjat tekshiruvi, ariza
+  holatini yangilash, universitet katalogini boshqarish, talabaga xabar yozish.
+- **Universitetdan kelgan xatlar**: har talabaning o'z yo'naltirish manzili
+  (masalan `ali-7k2@inbox.<domen>`). Talaba universitet xatlarini shu manzilga
+  yo'naltiradi; xat ariza tarixida ko'rinadi va xodim holatni bir bosishda yangilaydi.
+- Til: o'zbek (lotin) asosiy, rus va ingliz keyingi.
+
+## Maqsad emas (birinchi versiyada)
+
+- Universitet portallarini robot bilan to'ldirish (C yo'l).
+- Talabaning Gmail pochtasini to'g'ridan-to'g'ri o'qish. Gmail o'qish ruxsati
+  Google'ning «restricted» toifasida; xavfsizlik auditi (CASA) talab qiladi.
+  Keyingi bosqichda ko'rib chiqiladi.
+- Platformada to'lov qabul qilish (ariza to'lovini talaba universitetga o'zi
+  to'laydi yoki xodim yo'riqnoma beradi).
+- Viza arizasi, yotoqxona, aviabilet.
+- Universitetlar uchun alohida kabinet.
+- Mobil do'konlarga (App Store / Google Play) chiqarish — veb-ilova telefonda ishlaydi.
+
+## Muvaffaqiyatsizlik bo'lardi, agar
+
+- Talabaga «100% kirasiz» deb va'da qilinsa va u kirmasa.
+- Talabaning pasporti va hujjatlari begona odamga ochilib qolsa.
+- Ariza muddati o'tib ketsa va talaba buni oldindan bilmasa.
+- Talaba «Yuborish»ni bosgandan keyin hech narsa o'zgarmagandek ko'rinsa
+  (xodim kechiksa ham, holat va kutilayotgan vaqt ko'rinishi kerak).
+
+## Bosqichlar
+
+1. **Koreya** (birinchi versiya): 15–30 ta universitet, o'zbek talabalari
+   ko'p boradiganlar (Woosong, Sejong, Inha, Kookmin, SKKU, Hanyang, Korea Univ,
+   Yonsei va boshqalar). Bakalavr, magistratura va til kursi (D-4).
+2. **Yevropa**: Latviya, Litva, Vengriya, Polsha, Italiya, Germaniya, UK.
+3. **Amerika**: AQSh, Kanada.
+
+Katalog va tavsiya mantig'i boshidan barcha davlatlar uchun umumiy tuziladi;
+faqat universitetlar ro'yxati bosqichma-bosqich to'ldiriladi.
+
+## Rollar
+
+| Rol | Nima qila oladi |
+| --- | --- |
+| **Talaba** | O'z profili, hujjatlari, arizalari. Boshqa hech narsa. |
+| **Xodim (menejer)** | Unga biriktirilgan talabalar va arizalar: hujjat tekshirish, holat yangilash, xabar yozish. |
+| **Admin** | Hamma narsa + universitet katalogi + xodimlar. |
+
+## Tavsiya qoidasi *(mening qarorim)*
+
+Har universitet dasturi uchun katalogda: minimal GPA (100 ballik yoki 5 ballik
+shkalada, tizim o'zi aylantiradi), minimal til talabi (IELTS / TOEFL / TOPIK /
+Duolingo — istalgan biri), yillik kontrakt, yashash xarajati, qabul muddati.
+
+- **Kira olmaydi**: biror majburiy talab bajarilmagan yoki muddat o'tgan.
+  Sababi ko'rsatiladi.
+- **Qiyin**: talablar chegarada (masalan GPA minimaldan 5% dan kam yuqori)
+  yoki byudjetdan qimmat.
+- **Mos**: barcha talablar bajarilgan.
+- **Ishonchli**: barcha talablar ancha yuqori bajarilgan (til va GPA
+  minimaldan sezilarli yuqori) va katalogda universitet «yuqori qabul foizi»
+  deb belgilangan.
+
+Ekranda doim yoziladi: «Bu baho — taxmin. Qaror universitetniki.»
+Chegaralar (5% va h.k.) admin sozlamasida o'zgartiriladi.
+
+## Xavfsizlik va shaxsiy ma'lumot
+
+- Hujjatlar alohida yopiq omborda (Cloudflare R2), faqat qisqa muddatli
+  imzolangan havola orqali ochiladi. Talaba faqat o'zinikini, xodim faqat
+  biriktirilgan talabanikini ko'radi.
+- Kim qaysi hujjatni qachon ochgani jurnalga yoziladi.
+- Talaba roziligi: ro'yxatdan o'tishda «platforma xodimlari mening nomimdan
+  universitetga ariza topshirishiga roziman» tasdig'i (sana va vaqt saqlanadi).
+- Talaba hisobini va barcha hujjatlarini o'chirishni so'ray oladi.
+- Pasport fotosi biometrik ma'lumot bo'lishi mumkin — ishga tushirishdan oldin
+  O'zbekiston va GDPR bo'yicha yurist bilan tekshiriladi (dasturdan tashqari vazifa).
+
+## Texnologiya *(mening qarorim, mavjud loyihalar asosida)*
+
+Mavjud `apps/dizel` va `apps/ombor` bilan bir xil:
+
+- **Cloudflare Workers** + **Hono** (server), **React** + **Vite** (ekran),
+  **D1** (baza), **R2** (hujjat fayllari).
+- Kirish: **Google OAuth** (faqat email va ism — `openid email profile`).
+  Xodim va admin ham Google bilan kiradi; rolni admin beradi.
+- Email yuborish: Cloudflare Email Sending yoki Resend.
+- Kiruvchi xatlar: Cloudflare Email Routing → Email Worker.
+- Yangi ilova: `apps/apply`. Boshqa ilovalarga tegmaydi.
+
+## Biznes va huquqiy (dasturdan tashqari, foydalanuvchi vazifasi)
+
+- Agentlik sifatida ro'yxatdan o'tish (O'zbekiston; Koreya 2026 yangi tartibi).
+- Universitetlar bilan agentlik shartnomalari (komissiya).
+- Keyinchalik: British Council agent kursi, ICEF, AIRC (AQSh).
+- Maxfiylik siyosati va foydalanish shartlari.
+
+## Aniqlashtirilgan qarorlar *(mening qarorlarim, tekshiruvdan keyin)*
+
+- **Bir nechta ariza**: talaba bir vaqtda bir nechta universitetga ariza
+  bera oladi (Koreyada odatiy hol). Har arizaning o'z hujjat ro'yxati va
+  yuborilgan paytdagi hujjatlar nusxasi (snapshot) bo'ladi.
+- **Portal hisoblari va kontakt email**: xodim universitet portalida hisobni
+  talaba nomiga, lekin **platforma manzili** (`ali-7k2@inbox.<domen>`) bilan
+  ochadi. Shunda universitet xatlari o'zi platformaga keladi; talaba hech narsa
+  yo'naltirmaydi. Portal talaba shaxsiy emailini talab qilsa, talabaga
+  yo'naltirish yo'riqnomasi ko'rsatiladi.
+- **Portal parollari** platformada shifrlangan holda saqlanadi; faqat shu
+  arizaga biriktirilgan xodim va admin ochadi; har ochish jurnalga yoziladi.
+  Talaba ham o'z portal login-parolini ko'ra oladi (hisob unga tegishli).
+- **Kiruvchi xatlar**: xat tegishli ariza tarixiga tushadi. Matnda «congratulations /
+  admitted / 합격», «unfortunately / 불합격», «interview / 면접» kabi so'zlar
+  bo'lsa, xodimga holatni yangilash **taklifi** chiqadi; holatni xodim tasdiqlaydi.
+- **Kutilayotgan vaqt**: katalogda har universitet uchun natija e'lon qilinadigan
+  sana (yoki «yuborilgandan ~N hafta»). Ichki muddatlar: hujjat tekshiruvi —
+  2 ish kuni, «Yuborish»dan portalga kiritish — 3 ish kuni. Muddat o'tsa adminga
+  ogohlantirish; talabaga «kutilayotgan sana» doim ko'rinadi.
+- **Baholarni solishtirish**: talaba bahoni o'z shkalasida kiritadi (5 ballik,
+  100 ballik, 4.0 GPA, foiz). Tizim hammasini 0–100 foizga aylantiradi
+  (chiziqli: `(baho − min) / (max − min) × 100`), universitet talabi ham
+  foizda saqlanadi. Formula admin sozlamasida jadval bilan almashtirilishi mumkin.
+  Shubhali holatda belgi «Qiyin» bo'ladi, «Kira olmaydi» emas.
+- **Asl hujjatlar pochtasi**: talaba apostilli asllarni Toshkentdagi ofisga
+  olib keladi, agentlik kuryer orqali yuboradi. Arizada kuryer kompaniyasi va
+  trek raqami maydoni bor.
+
+## Quruvchiga qoldirilgan
+
+- Ekranlar ko'rinishi, ranglar.
+- Baza jadvallari tuzilishi.
+- Universitet katalogini boshlang'ich to'ldirish usuli (admin formasi yoki CSV import).

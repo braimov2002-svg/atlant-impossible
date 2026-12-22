@@ -8,16 +8,24 @@ import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { pdf } from '../../apply/scripts/people.mjs';
+import { SECURITY } from '../../apply/src/server/headers.ts';
 
 const require = createRequire(import.meta.url);
 const { _electron } = require('playwright');
 const root = fileURLToPath(new URL('..', import.meta.url));
 const home = mkdtempSync(join(tmpdir(), 'apply-desktop-'));
 
+// The site's real rules for its pages, and a paper to look at.
+const { 'strict-transport-security': _, ...RULES } = SECURITY;
+const PAPER = Buffer.from(await pdf('Passport', 'NAMUNA').arrayBuffer());
+
 const asked = [];
 const site = createServer((req, res) => {
   asked.push(req.url);
   if (req.url.startsWith('/api/auth/desktop')) return res.writeHead(302, { location: '/signed-in' }).end();
+  if (req.url === '/paper.pdf') return res.writeHead(200, { ...RULES, 'content-type': 'application/pdf' }).end(PAPER);
+  if (req.url === '/paper') return res.writeHead(200, { ...RULES, 'content-type': 'text/html' }).end('<!doctype html><title>Paper</title><body>');
   res.writeHead(200, { 'content-type': 'text/html' }).end(`<!doctype html><title>Page ${req.url}</title><a id="out" href="https://example.com/x">out</a><a id="mail" href="mailto:a@example.com">mail</a><a id="in" href="/two">in</a><input>`);
 });
 const listen = (port) => new Promise((r) => site.listen(port, '127.0.0.1', () => r(site.address().port)));
@@ -106,6 +114,15 @@ try {
   await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0].webContents.send('open', '/apps/1'));
   await until('the notification’s link', () => page.evaluate(() => window.links.length === 1));
   step('notifications bring their link back to the page');
+
+  await page.goto(`${SITE}/paper`);
+  await page.evaluate(async () => {
+    const frame = document.createElement('iframe');
+    frame.src = URL.createObjectURL(await (await fetch('/paper.pdf')).blob());
+    document.body.append(frame);
+  });
+  await until('the PDF viewer', async () => page.frames().some((f) => f.url().startsWith('chrome-extension://')));
+  step('shows a PDF inside the page, with the site’s own security rules');
 
   // The site is unreachable: our own page says so, and goes back by itself.
   site.closeAllConnections();

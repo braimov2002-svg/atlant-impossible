@@ -38,7 +38,8 @@ export interface User {
   lang: Lang;
   consent_version: string | null;
 }
-export type Env = { Bindings: Bindings; Variables: { user: User } };
+/** size: how large the database was when the person was looked up. */
+export type Env = { Bindings: Bindings; Variables: { user: User; size: number } };
 export type Ctx = Context<Env>;
 
 export type P = string | number | null;

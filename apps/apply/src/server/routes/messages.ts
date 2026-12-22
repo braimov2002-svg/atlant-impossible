@@ -2,6 +2,7 @@
 import { Hono } from 'hono';
 import type { Message } from '../../shared/types';
 import { limit, needApplication, needStudent, type StudentRowDb } from '../access';
+import { share } from '../auth';
 import { bad, body, first, idOf, longText, stmt, text, type Env } from '../db';
 import { deliver, staffFor } from '../notices';
 import { getSettings } from '../settings';
@@ -55,7 +56,10 @@ app.post('/', async (c) => {
   if (!words) bad('required:body');
   const a = b.application_id == null ? null : await needApplication(c, idOf(b.application_id));
   if (a && a.user_id !== student.id) bad('not_found', 404);
-  if (!staff) await limit(db, `message:${me.id}`, 60, 60);
+  if (!staff) {
+    await limit(db, `message:${me.id}`, 60, 60);
+    await share(c, words);
+  }
 
   const to = staff ? [student.id] : await staffFor(db, student.id, a ? a.staff_id : await keeperOf(db, student));
   const link = pageFor(!staff, student.id);

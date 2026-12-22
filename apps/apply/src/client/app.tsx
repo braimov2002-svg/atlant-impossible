@@ -3,14 +3,14 @@ import type { Lang } from '../shared/names';
 import type { AuthState, Pulse, Role } from '../shared/types';
 import { api, ApiError, NEEDS_CONSENT, offline, SIGNED_OUT } from './api';
 import { Ctx, type AppCtx, type Theme } from './context';
-import { forget, hasNewVersion, invalidate, mend } from './data';
+import { CHANGED, forget, forgetShared, hasNewVersion, mend, outdate } from './data';
 import { desktop } from './desktop';
 import { moveGuest } from './guest';
 import { common } from './i18n/common';
 import { errorText } from './i18n/errors';
 import { translator } from './i18n';
 import { pushAgain, pushForget, pushStop } from './push';
-import { go, match, useRoute } from './router';
+import { go, match, unsaved, useRoute } from './router';
 import { Floats, toast } from './ui/float';
 import { Btn, Empty, Page, Skeleton } from './ui/kit';
 import { Logo } from './ui/logo';
@@ -22,9 +22,10 @@ export interface PageProps { params: Record<string, string> }
 type Load = () => Promise<{ default: ComponentType<PageProps> }>;
 /** Who may open it: anybody, only strangers, anybody signed in, or a role. */
 type Who = 'all' | 'guest' | 'signed' | Role;
-interface Entry { path: string; who: Who[]; view: ComponentType<PageProps>; /** Without the menu, even when signed in. */ bare?: boolean }
-const page = (path: string, who: Who | Who[], load: Load, bare?: boolean): Entry => ({ path, who: [who].flat(), view: lazy(load), bare });
+interface Entry { path: string; who: Who[]; load: Load; view: ComponentType<PageProps>; /** Without the menu, even when signed in. */ bare?: boolean }
+const page = (path: string, who: Who | Who[], load: Load, bare?: boolean): Entry => ({ path, who: [who].flat(), load, view: lazy(load), bare });
 const STAFF: Role[] = ['staff', 'admin'];
+const Again = lazy(() => import('./account/again'));
 
 const PAGES: Entry[] = [
   page('/', 'guest', () => import('./pages/landing')),
@@ -78,6 +79,7 @@ export const nextOf = (query: URLSearchParams, otherwise = '/') => {
 
 // --- the app -------------------------------------------------------------
 
+
 const read = (key: string) => {
   try {
     return localStorage.getItem(key);
@@ -92,6 +94,9 @@ const write = (key: string, value: string) => {
     // A browser that keeps nothing still works, it only forgets the choice.
   }
 };
+/** Whoever was here last is probably here again: the code of their page comes while the server is still being asked. */
+const WAS = 'apply_was';
+if (globalThis.location) PAGES.find((p) => match(p.path, location.pathname) && open(p.who, read(WAS) as Role | null))?.load().catch(() => {});
 const firstLang = (): Lang => {
   const saved = read('apply_lang');
   if (saved === 'uz' || saved === 'ru' || saved === 'en') return saved;
@@ -107,6 +112,8 @@ export function App() {
   const [pulse, setPulse] = useState<Pulse | null>(null);
   const [online, setOnline] = useState(navigator.onLine);
   const [stale, setStale] = useState(false);
+  /** The session is over, but something typed is not saved: the page stays, and signing in lies over it. */
+  const [over, setOver] = useState(false);
   const [slim, setSlim] = useState(!wide.matches);
   const { path, query } = useRoute();
   const user = auth?.user ?? null;
@@ -115,6 +122,7 @@ export function App() {
     try {
       const s = await api<AuthState>('GET', '/auth/state');
       setAuth(s);
+      write(WAS, s.user?.role ?? '');
       setFailed(null);
       if (s.user) {
         setLangState(s.user.lang);
@@ -127,14 +135,21 @@ export function App() {
     }
   }, []);
 
+  const leave = useCallback(() => {
+    forget();
+    pushForget();
+    setOver(false);
+    setPulse(null);
+    setAuth((s) => (s ? { ...s, user: null } : s));
+  }, []);
+  const back = useCallback(async () => {
+    if (!(await reload())?.user) return;
+    setOver(false);
+    outdate();
+  }, [reload]);
   useEffect(() => {
     void reload();
-    const out = () => {
-      forget();
-      pushForget();
-      setPulse(null);
-      setAuth((s) => (s ? { ...s, user: null } : s));
-    };
+    const out = (e: Event) => ((e as CustomEvent).detail !== 'gone' && unsaved() ? setOver(true) : leave());
     const consent = () => void reload();
     const net = () => {
       setOnline(navigator.onLine);
@@ -153,7 +168,7 @@ export function App() {
       window.removeEventListener('offline', net);
       wide.removeEventListener('change', size);
     };
-  }, [reload]);
+  }, [reload, leave]);
 
   // "Anything new?" every half minute while somebody works here, every other minute in a window that is open beside
   // something else (in the desktop program always, for its notifications). What changed is read again; nothing else is.
@@ -163,20 +178,27 @@ export function App() {
   const ask = useCallback(async () => {
     try {
       const p = await api<Pulse>('GET', '/pulse');
+      if (p.me !== uid) {
+        // Somebody else has signed in here, in another window: nothing of the last one may stay, or be saved for them.
+        leave();
+        void go('/', { replace: true, force: true });
+        return void reload();
+      }
+      setOver(false); // signed in again, in another window
       setPulse((old) => {
-        if (desktop && old && p.notices > old.notices) {
+        if (desktop && old && p.notices && p.newest > old.newest) {
           void api<{ id: number; title: string; body: string; link: string }>('GET', '/notifications/latest').then((n) => n.id && desktop!.notify(n), () => {});
         }
         return p;
       });
       desktop?.badge(p.notices + p.messages);
-      if (stamp.current && stamp.current !== p.stamp) invalidate();
+      if (stamp.current && stamp.current !== p.stamp) outdate();
       stamp.current = p.stamp;
       mend(); // the server answers again: no phone says so when it was only out of reach
     } catch {
       // Offline or signed out: the pages say so themselves.
     }
-  }, []);
+  }, [uid, leave, reload]);
   useEffect(() => {
     if (uid !== null && student) moveGuest().catch(() => {}); // kept on the device, tried again next time
   }, [uid, student]);
@@ -217,11 +239,19 @@ export function App() {
       window.removeEventListener('online', seen);
     };
   }, [uid, ask]);
-  // Opening a page may have read messages or notifications.
+  // Opening a page may have read messages or notifications, and what was done on it may have emptied a list.
   useEffect(() => {
     if (uid === null) return;
-    const timer = setTimeout(() => void ask(), 1500);
-    return () => clearTimeout(timer);
+    let timer = setTimeout(ask, 1500);
+    const soon = () => {
+      clearTimeout(timer);
+      timer = setTimeout(ask, 700);
+    };
+    window.addEventListener(CHANGED, soon);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener(CHANGED, soon);
+    };
   }, [path, uid, ask]);
 
   const setLang = useCallback((l: Lang) => {
@@ -246,6 +276,7 @@ export function App() {
       // The session is kept by the server: without it one would only look signed out.
       return toast(errorText(e, lang), { tone: 'bad' });
     }
+    await forgetShared().catch(() => {});
     forget();
     setPulse(null);
     // Both in one step: no page may see itself without its person, or ask them whether to leave.
@@ -303,6 +334,7 @@ export function App() {
     <Ctx.Provider value={ctx}>
       {stale && <div className="update"><span>{t('new_version')}</span><Btn size="s" onClick={() => location.reload()}>{t('update_now')}</Btn></div>}
       {user && user.consent && !mine?.bare ? <Shell slim={slim}>{body}</Shell> : <PublicShell bare={mine?.bare}>{body}</PublicShell>}
+      {over && user && <Suspense><Again user={user} onDone={back} onLeave={leave} /></Suspense>}
       <Floats />
     </Ctx.Provider>
   );

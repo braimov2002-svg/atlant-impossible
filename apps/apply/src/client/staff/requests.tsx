@@ -7,10 +7,10 @@ import { useGet } from '../data';
 import { places } from '../i18n/places';
 import { unis } from '../i18n/universities';
 import { line } from '../places/words';
-import { Link, setQuery, useRoute } from '../router';
-import { Btn, Empty, Page, Show, Tabs } from '../ui/kit';
+import { Link, pageOf, setQuery, useRoute } from '../router';
+import { Btn, Empty, Page, Pager, Show, Tabs } from '../ui/kit';
 import { Tile } from '../ui/tile';
-import { Answer, ASKED, newPath } from './universities/answer';
+import { Answer, newPath, requestsAt } from './universities/answer';
 import { useNext } from './universities/next';
 import { askers, keyOf, useWishes, type Wish } from './universities/wishes';
 import '../css/universities.css';
@@ -21,11 +21,11 @@ const FEW = 4;
 
 export default function Requests() {
   const t = useT(unis);
-  const q = useGet<{ requests: UniRequest[] }>(ASKED);
-  return <Page title={t('requests')}><Show q={q} lines={8}>{({ requests }) => <List all={requests} />}</Show></Page>;
+  const q = useGet<{ requests: UniRequest[]; more: boolean }>(requestsAt(pageOf(useRoute().query)));
+  return <Page title={t('requests')}><Show q={q} lines={8}>{({ requests, more }) => <List all={requests} more={more} />}</Show></Page>;
 }
 
-function List({ all }: { all: UniRequest[] }) {
+function List({ all, more }: { all: UniRequest[]; more: boolean }) {
   const t = useT(unis);
   const together = useWishes();
   const { query } = useRoute();
@@ -33,9 +33,11 @@ function List({ all }: { all: UniRequest[] }) {
   const mine = student ? all.filter((r) => r.student?.id === student) : all;
   const open = mine.filter((r) => r.status === 'open');
   const answered = mine.filter((r) => r.status !== 'open');
+  const page = pageOf(query);
+  const cut = more || page > 1;
   const wishes = together(open);
   // Who comes for one student sees at once what there is.
-  const show = query.get('show') ?? (student && !open.length ? 'answered' : 'open');
+  const show = query.get('show') ?? ((student || page > 1) && !open.length ? 'answered' : 'open');
   const [parts, setParts] = useState(1);
 
   const [picked, setPicked] = useState<Wish | null>(null);
@@ -54,14 +56,14 @@ function List({ all }: { all: UniRequest[] }) {
 
   const name = mine[0]?.student?.name;
   const everybody = <Btn kind="line" onClick={() => setQuery({ student: null, show: null })}>{t('r_everybody')}</Btn>;
-  if (student && !name) return <Empty icon="buildings" title={t('r_only_none')} action={everybody}>{t('r_none_text')}</Empty>;
+  if (student && !name) return <Empty icon="buildings" title={t('r_only_none')} action={everybody}>{t(cut ? 'r_cut' : 'r_none_text')}</Empty>;
   return (
     <div className="stack g20">
       {student ? <div className="un-lead"><h2 className="h2">{t('r_only', { name: name! })}</h2>{everybody}</div>
         : open.length > 0 && <div className="un-lead"><div><h2 className="h2">{t('r_wait', { n: open.length })}</h2><p className="muted">{t('r_wait_text')}</p></div></div>}
       <Tabs
         label={t('show')} value={show === 'answered' ? 'answered' : 'open'} onChange={(k) => setQuery({ show: k })}
-        tabs={[{ key: 'open', label: t('r_open'), count: open.length }, { key: 'answered', label: t('r_answered'), count: answered.length }]}
+        tabs={[{ key: 'open', label: t('r_open'), count: open.length }, { key: 'answered', label: t('r_answered'), count: cut ? undefined : answered.length }]}
       />
       {show === 'answered' ? (
         answered.length ? (
@@ -72,6 +74,7 @@ function List({ all }: { all: UniRequest[] }) {
         ) : <Empty icon="chat-circle-text" title={t('r_none_answered')} />
       ) : wishes.length ? <ul className="rows">{wishes.map((w, i) => <Waiting key={w.requests[0].id} wish={w} onAnswer={() => answer(w, i)} />)}</ul>
         : <Empty icon="check-circle" title={t('r_none')}>{t('r_none_text')}</Empty>}
+      <Pager page={page} more={more} onTurn={(n) => setQuery({ page: n > 1 ? String(n) : null, show: null })} />
       {wish && <Answer wish={wish} university={Number(query.get('university')) || undefined} onClose={close} />}
     </div>
   );

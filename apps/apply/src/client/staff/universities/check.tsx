@@ -34,8 +34,9 @@ export function Check({ id, name, left, onNext, onClose }: { id: number; name: s
   const top = useRef<HTMLDivElement>(null);
   useEffect(() => void top.current?.scrollIntoView({ block: 'end' }), [id]);
   const yes = async () => {
-    const done = await act.run(() => api<{ checked_at: string }>('POST', `/staff/universities/${id}/checked`));
-    if (!done) return;
+    const done = await act.run(() => api<{ checked_at: string }>('POST', `/staff/universities/${id}/checked`, { was: q.data!.updated_at }));
+    // Perhaps a colleague has changed it while it was being compared: then the new numbers come.
+    if (!done) return void refresh();
     put<{ universities: UniLine[] }>('/admin/universities', (old) => old && { universities: old.universities.map((u) => (u.id === id ? { ...u, checked_at: done.checked_at, checked_by: 'staff' } : u)) });
     refresh();
     toast(t('q_done', { name }));

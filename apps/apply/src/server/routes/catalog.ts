@@ -8,7 +8,8 @@ const app = new Hono<Env>();
 /**
  * All that the answer depends on, without opening a document. updated_at counts whole seconds:
  * as long as the second of the last change is running another one may follow unseen, so until
- * then no two answers get the same version.
+ * then no two answers get the same version. The numbers of our students are open to everybody: one
+ * or two answers would tell how a certain person fared, and the app uses them only from safe_count on.
  */
 const STATE = `
   SELECT count(*) AS n, sum(active) AS shown, max(updated_at) AS changed,
@@ -16,7 +17,8 @@ const STATE = `
          (SELECT json_group_object(key, value) FROM settings WHERE key IN ('rates', 'rates_on', 'rules')) AS settings,
          (SELECT json_group_object(u.id || ':' || d.level, json_object('answers', d.answers, 'accepted', d.accepted)) FROM (
             SELECT university_id, json_extract(program, '$.level') AS level, count(*) AS answers, sum(status <> 'rejected') AS accepted
-              FROM applications WHERE status IN ('accepted', 'enrolled', 'declined', 'rejected') GROUP BY 1, 2) d
+              FROM applications WHERE status IN ('accepted', 'enrolled', 'declined', 'rejected') GROUP BY 1, 2
+             HAVING count(*) >= max(3, coalesce((SELECT json_extract(value, '$.safe_count') FROM settings WHERE key = 'rules'), ${DEFAULTS.rules.safe_count}))) d
             JOIN universities u ON u.id = d.university_id AND u.active = 1) AS stats
     FROM universities`;
 

@@ -267,7 +267,7 @@ export default {
     await m.sees('Endi bu ariza sizda');
     await m.sees('Bu siz');
     await other.open(caseOf(a));
-    await other.sees('Bu ariza sizga ochiq emas');
+    await other.sees('Bu arizani ocha olmaysiz');
 
     await m.press('Boshqaga berish');
     await sheet(m).getByLabel('Mas’ul xodim').selectOption({ label: 'Nigora Saidova' });
@@ -383,7 +383,7 @@ export default {
     const a = await t.application(s, { sent: true });
     const m = await t.member();
     await m.open(caseOf(a));
-    const [file] = await Promise.all([m.page.waitForEvent('download'), m.press('Hammasi bitta ZIP')]);
+    const [file] = await Promise.all([m.page.waitForEvent('download'), m.press('Hammasini yuklab olish')]);
     const inside = Object.entries(unzipSync(new Uint8Array(readFileSync(await file.path()))));
     const docs = new Set((await read(m, a)).items.map((i) => i.doc_id).filter(Boolean));
     t.check(inside.length === docs.size, `${docs.size} papers, but ${inside.length} in the ZIP`);

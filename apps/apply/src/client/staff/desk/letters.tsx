@@ -23,17 +23,18 @@ export const hostOf = (url: string) => {
     return url;
   }
 };
+/** A page of theirs, called by its host. */
+export const Site = ({ url }: { url: string }) => <a className="link dk-tap" href={url} target="_blank" rel="noreferrer">{hostOf(url)}</a>;
 
 /** The part of a domain that has one owner: oia.cau.ac.kr → cau.ac.kr. */
 const owner = (host: string) => {
   const parts = host.toLowerCase().split('.');
   return parts.slice(parts.at(-1)!.length === 2 && /^(ac|co|com|edu|go|gob|gov|ne|net|or|org|re)$/.test(parts.at(-2) ?? '') ? -3 : -2).join('.');
 };
-/** The two domains, when a mail did not come from that of the university's site. */
+/** A mail that did not come from the domain of the university's site. */
 export function strange(a: AppDetail, l: Letter) {
   const from = l.source === 'mail' && /@([^\s@>]+)>?$/.exec(l.from)?.[1];
-  const site = hostOf(a.website);
-  return from && owner(from) !== owner(site) ? { from: from.toLowerCase(), site } : null;
+  return !!from && owner(from) !== owner(hostOf(a.website));
 }
 
 /** Anybody can write in the name of a university: its address stands next to the official one. */
@@ -42,7 +43,7 @@ export function Sender({ a, letter }: { a: AppDetail; letter: Letter }) {
   return (
     <dl className="dk-sender">
       <div><dt>{t('from')}</dt><dd>{letter.from}</dd></div>
-      <div><dt>{t('site')}</dt><dd><a className="link" href={a.website} target="_blank" rel="noreferrer">{hostOf(a.website)}</a></dd></div>
+      <div><dt>{t('site')}</dt><dd><Site url={a.website} /></dd></div>
     </dl>
   );
 }
@@ -88,15 +89,17 @@ export function LetterSheet({ a, who, letter: l, open, onClose }: { a: AppDetail
       wide title={l.subject || t('no_subject')} onClose={onClose}
       foot={!l.handled && (
         <>
-          <Btn kind="quiet" busy={busy} onClick={() => void handled()}>{t('letter_handled')}</Btn>
-          {says && <Btn kind="soft" onClick={() => step(null)}>{t('letter_other')}</Btn>}
+          <div className="dk-two">
+            <Btn kind="quiet" busy={busy} onClick={() => void handled()}>{t('letter_handled')}</Btn>
+            {says && <Btn kind="soft" onClick={() => step(null)}>{t('letter_other')}</Btn>}
+          </div>
           <Btn kind={odd ? 'line' : 'main'} onClick={() => step(says)}>{t(says ? `t_${says}` : 'letter_what')}</Btn>
         </>
       )}
     >
       <div className="stack g20">
         <Sender a={a} letter={l} />
-        {odd ? <Banner tone="bad" title={t('strange')}>{t('strange_text', odd)}</Banner> : l.source === 'mail' && !l.handled && <Banner tone="warn" title={t('compare')}>{t('compare_text')}</Banner>}
+        {odd ? <Banner tone="bad" title={t('strange')}>{t('strange_text')}</Banner> : l.source === 'mail' && !l.handled && <Banner tone="warn" title={t('compare')}>{t('compare_text')}</Banner>}
         {l.source === 'staff' && <p className="small muted">{t('letter_by_us', { day: f.moment(l.created_at) })}</p>}
         {!l.handled && l.suggested && <p className="muted">{t('seems_text', { status: f.status(l.suggested) })}</p>}
         {l.body ? <p className="letter-body">{l.body}</p> : <p className="muted">{t('letter_no_text')}</p>}
@@ -121,7 +124,12 @@ export function AddLetter({ a, who, open, onClose }: { a: AppDetail; who: Studen
   const { busy, error, run } = useAction();
   const [form, setForm] = useState({ from: '', subject: '', body: '' });
   const [files, setFiles] = useState<File[]>([]);
+  const [cut, setCut] = useState(false);
   const pick = useRef<HTMLInputElement>(null);
+  const add = (more: File[]) => {
+    setFiles([...files, ...more].slice(0, MAX_FILES));
+    setCut(files.length + more.length > MAX_FILES);
+  };
   const { id, early, stops, close } = useForm(!!(form.subject || form.body || files.length), onClose);
   const subject = form.subject.trim();
   const empty = !form.body.trim() && !files.length;
@@ -143,9 +151,10 @@ export function AddLetter({ a, who, open, onClose }: { a: AppDetail; who: Studen
         <Input label={t('from')} optional value={form.from} onChange={(v) => setForm({ ...form, from: v })} maxLength={200} placeholder={a.university.name} />
         <TextArea label={t('letter_body')} value={form.body} onChange={(v) => setForm({ ...form, body: v })} rows={6} error={early && empty && t('need_body')} />
         <div className="stack g8">
-          <input ref={pick} type="file" hidden multiple accept=".pdf,image/jpeg,image/png,image/webp" onChange={(e) => { setFiles([...files, ...(e.target.files ?? [])].slice(0, MAX_FILES)); e.target.value = ''; }} />
+          <input ref={pick} type="file" hidden multiple accept=".pdf,image/jpeg,image/png,image/webp" onChange={(e) => { add([...(e.target.files ?? [])]); e.target.value = ''; }} />
           {files.map((x, i) => <span key={i} className="dk-file"><Icon name="paperclip" size={18} /><span>{x.name} <small className="muted">{f.size(x.size)}</small></span><IconBtn icon="x" label={t('file_drop', { name: x.name })} onClick={() => setFiles(files.filter((_, n) => n !== i))} /></span>)}
           {files.length < MAX_FILES && <div><Btn kind="soft" size="s" icon="paperclip" onClick={() => pick.current!.click()}>{t('file_add')}</Btn></div>}
+          {cut && <p className="field-error" role="alert"><Icon name="warning-circle/fill" size={18} />{t('files_cut', { n: MAX_FILES })}</p>}
           <p className="field-hint">{t('files_hint')}</p>
         </div>
         <Told lang={lang} {...noticeText('letter', { uni: a.university.name, subject }, lang)} />

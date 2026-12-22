@@ -53,8 +53,15 @@ function read(path: string): Promise<void> {
   return e.busy;
 }
 
-/** Marks answers as out of date; open pages read them again right away. */
+/** Told after every change made here: the numbers in the menu follow it (app.tsx). */
+export const CHANGED = 'apply:changed';
+/** Marks answers as out of date after a change; open pages read them again right away. */
 export function invalidate(...prefixes: string[]) {
+  outdate(...prefixes);
+  window.dispatchEvent(new Event(CHANGED));
+}
+/** The same when something has changed on the server without us. */
+export function outdate(...prefixes: string[]) {
   for (const [path, e] of store) {
     if (path[0] !== '/') continue; // useKept
     if (prefixes.length && !prefixes.some((p) => path === p || path.startsWith(`${p}/`) || path.startsWith(`${p}?`))) continue;
@@ -79,6 +86,14 @@ export function forget() {
     e.at = 0;
     show(e, {});
   }
+}
+/** Files sent here from another app wait in this cache until they are used (public/sw.js). */
+export const SHARED = 'apply-shared';
+/** Without `keys` everything goes: also on signing out, or they would be offered to the next person on this device. */
+export async function forgetShared(keys?: string[]) {
+  if (!('caches' in window)) return;
+  const box = await caches.open(SHARED);
+  for (const key of keys ?? (await box.keys())) await box.delete(key);
 }
 
 export interface Query<T> {

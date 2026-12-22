@@ -290,6 +290,35 @@ export default {
     await says(s, 'Hali arizangiz yo‘q');
   },
 
+  '«back» closes what lies over the page, and the page stays': async (t) => {
+    const s = await t.student({ profile: true });
+    const a = await t.application(s);
+    await s.open('/apps');
+    await s.press(new RegExp(a.name));
+    await s.at(`/apps/${a.id}`);
+    await s.press('Tahrirlash');
+    await dialog(s, 'Arizani o‘zgartirish').waitFor();
+    await s.page.goBack();
+    await dialog(s, 'Arizani o‘zgartirish').waitFor({ state: 'detached' });
+    await s.at(`/apps/${a.id}`);
+    // With something typed it asks first; a second «back» answers the question, not the page.
+    await s.press('Tahrirlash');
+    await s.type(/^Xodimimizga izoh/, 'Yotoqxona ham kerak');
+    await s.page.goBack();
+    await dialog(s, 'Saqlanmagan o‘zgarishlar bor').waitFor();
+    await s.page.goBack();
+    await dialog(s, 'Saqlanmagan o‘zgarishlar bor').waitFor({ state: 'detached' });
+    await s.at(`/apps/${a.id}`);
+    t.check((await dialog(s, 'Arizani o‘zgartirish').getByLabel(/^Xodimimizga izoh/).inputValue()) === 'Yotoqxona ham kerak', 'what was typed is lost');
+    await s.page.goBack();
+    await inside(s, 'Saqlanmagan o‘zgarishlar bor', 'Chiqib ketish');
+    await dialog(s, 'Arizani o‘zgartirish').waitFor({ state: 'detached' });
+    await s.at(`/apps/${a.id}`);
+    // Nothing lies over it any more: now it is the page before.
+    await s.page.goBack();
+    await s.at('/apps');
+  },
+
   'a draft deleted in another window is gone here too': async (t) => {
     t.allow(/404 (GET|PATCH)/);
     const s = await t.student({ profile: true });

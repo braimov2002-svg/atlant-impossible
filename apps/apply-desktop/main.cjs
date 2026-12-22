@@ -82,22 +82,10 @@ function open() {
   });
   // The computer's own "back" key of a mouse or keyboard.
   win.on('app-command', (_e, cmd) => {
-    if (cmd === 'browser-backward') step(-1);
-    if (cmd === 'browser-forward') step(1);
+    if (cmd === 'browser-backward') step(win, -1);
+    if (cmd === 'browser-forward') step(win, 1);
   });
-
-  const page = win.webContents;
-  // No internet: say so; the page tries again by itself.
-  page.on('did-fail-load', (_e, code, _text, url, isMainFrame) => {
-    if (isMainFrame && code !== -3 && ours(url)) void win?.loadFile(path.join(__dirname, 'offline.html'), { query: { lang: state.lang, to: url } });
-  });
-  // Something typed is not saved yet: without this question the window would just not close.
-  page.on('will-prevent-unload', (e) => {
-    const w = words();
-    const go = dialog.showMessageBoxSync(win, { type: 'question', message: w.unsaved, buttons: [w.stay, w.leave], defaultId: 0, cancelId: 0, noLink: true });
-    if (go === 1) e.preventDefault();
-  });
-  page.on('render-process-gone', () => win?.loadURL(`${SITE}/`));
+  win.webContents.on('render-process-gone', () => win?.loadURL(`${SITE}/`));
 
   void win.loadURL(`${SITE}/`);
 }
@@ -109,8 +97,8 @@ function show() {
   win.focus();
 }
 
-function step(n) {
-  const h = win?.webContents.navigationHistory;
+function step(w, n) {
+  const h = w?.webContents.navigationHistory;
   if (n < 0 && h?.canGoBack()) h.goBack();
   if (n > 0 && h?.canGoForward()) h.goForward();
 }
@@ -119,9 +107,11 @@ function step(n) {
 function outside(url) {
   if (/^(https?|mailto|tel|tg):/i.test(url)) void shell.openExternal(url);
 }
+// All this is for every window: the first one, and those opened from it.
 app.on('web-contents-created', (_e, page) => {
   page.setWindowOpenHandler(({ url }) => {
-    if (ours(url)) return { action: 'allow', overrideBrowserWindowOptions: { autoHideMenuBar: true, width: 1000, height: 860 } }; // e.g. a document
+    // E.g. a document. It stays when the first window is closed: something typed in it may not be saved yet.
+    if (ours(url)) return { action: 'allow', outlivesOpener: true, overrideBrowserWindowOptions: { autoHideMenuBar: true, width: 1000, height: 860 } };
     outside(url);
     return { action: 'deny' };
   });
@@ -134,6 +124,16 @@ app.on('web-contents-created', (_e, page) => {
     if (e.isMainFrame && !ours(e.url)) e.preventDefault();
   });
   page.on('will-attach-webview', (e) => e.preventDefault());
+  // No internet: say so; the page tries again by itself.
+  page.on('did-fail-load', (_ev, code, _text, url, isMainFrame) => {
+    if (isMainFrame && code !== -3 && ours(url)) void page.loadFile(path.join(__dirname, 'offline.html'), { query: { lang: state.lang, to: url } });
+  });
+  // Something typed is not saved yet: without this question the window would just not close.
+  page.on('will-prevent-unload', (e) => {
+    const w = words();
+    const go = dialog.showMessageBoxSync(BrowserWindow.fromWebContents(page), { type: 'question', message: w.unsaved, buttons: [w.stay, w.leave], defaultId: 0, cancelId: 0, noLink: true });
+    if (go === 1) e.preventDefault();
+  });
   page.on('context-menu', (_ev, p) => {
     const w = words();
     const items = p.isEditable
@@ -160,9 +160,10 @@ function menu() {
       {
         label: w.view,
         submenu: [
-          { label: w.back, accelerator: MAC ? 'Cmd+[' : 'Alt+Left', click: () => step(-1) },
-          { label: w.forward, accelerator: MAC ? 'Cmd+]' : 'Alt+Right', click: () => step(1) },
-          { label: w.reload, accelerator: 'CmdOrCtrl+R', click: () => win?.webContents.reload() },
+          // `front` is the window the person is looking at.
+          { label: w.back, accelerator: MAC ? 'Cmd+[' : 'Alt+Left', click: (_i, front) => step(front, -1) },
+          { label: w.forward, accelerator: MAC ? 'Cmd+]' : 'Alt+Right', click: (_i, front) => step(front, 1) },
+          { label: w.reload, accelerator: 'CmdOrCtrl+R', click: (_i, front) => front?.webContents.reload() },
           { type: 'separator' },
           { role: 'zoomIn', label: w.larger, accelerator: 'CmdOrCtrl+=' }, { role: 'zoomOut', label: w.smaller }, { role: 'resetZoom', label: w.normal },
           { type: 'separator' },

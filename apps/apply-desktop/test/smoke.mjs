@@ -58,6 +58,15 @@ const until = async (what, test) => {
   assert.fail(`never happened: ${what}`);
 };
 const step = (name) => console.log(`ok  ${name}`);
+/** A window opened from the page, as a click on "open in a new window" does it. */
+const another = async (path) => {
+  const opens = app.waitForEvent('window');
+  await page.evaluate((p) => void window.open(p), path);
+  const second = await opens;
+  second.setDefaultTimeout(8000);
+  second.on('dialog', () => {}); // the program answers it, not the test
+  return second;
+};
 
 let { app, page } = await start();
 try {
@@ -135,6 +144,9 @@ try {
   await app.evaluate(({ BrowserWindow }, url) => BrowserWindow.getAllWindows()[0].loadURL(url).catch(() => {}), `${SITE}/later`);
   await until('the offline page', async () => page.url().startsWith('file:'));
   await until('its words in Russian', async () => (await page.textContent('h1').catch(() => '')) === 'Нет связи с интернетом');
+  const second = await another(`${SITE}/paper`);
+  await until('the offline page in a second window', async () => second.url().startsWith('file:'));
+  await second.close();
   await listen(port);
   await page.evaluate(() => window.dispatchEvent(new Event('online')));
   await page.waitForURL(`${SITE}/later`);
@@ -157,14 +169,36 @@ try {
     globalThis.questions = [];
     dialog.showMessageBoxSync = (_w, o) => (globalThis.questions.push(o.message), 0);
   });
-  await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0].close());
-  await until('the question', async () => (await app.evaluate(() => globalThis.questions.length)) === 1);
-  assert.equal(await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows().length), 1);
-  await app.evaluate(({ dialog }) => void (dialog.showMessageBoxSync = () => 1));
-  const gone = app.waitForEvent('close');
-  await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0].close());
-  await gone;
+  const windows = () => app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows().map((w) => new URL(w.webContents.getURL()).pathname).sort());
+  const close = (path) => app.evaluate(({ BrowserWindow }, p) => BrowserWindow.getAllWindows().find((w) => new URL(w.webContents.getURL()).pathname === p).close(), path);
+  const questions = () => app.evaluate(() => globalThis.questions.length);
+  await close('/');
+  await until('the question', async () => (await questions()) === 1);
+  assert.deepEqual(await windows(), ['/']);
   step('asks before unsaved words are lost');
+
+  const two = await another('/two');
+  await two.waitForURL(`${SITE}/two`);
+  asked.length = 0;
+  await app.evaluate(({ BrowserWindow, Menu }) => {
+    const w = BrowserWindow.getAllWindows().find((x) => x.webContents.getURL().endsWith('/two'));
+    Menu.getApplicationMenu().items.flatMap((i) => i.submenu.items).find((i) => i.accelerator === 'CmdOrCtrl+R').click({}, w, w.webContents);
+  });
+  await until('that window loads again', async () => asked.length > 0);
+  assert.deepEqual(asked, ['/two']);
+  await two.waitForLoadState();
+  await two.fill('input', 'x');
+  await two.evaluate(() => window.addEventListener('beforeunload', (e) => e.preventDefault()));
+  await close('/two');
+  await until('the question of the second window', async () => (await questions()) === 2);
+  assert.deepEqual(await windows(), ['/', '/two']);
+  await app.evaluate(({ dialog }) => void (dialog.showMessageBoxSync = () => 1));
+  await close('/');
+  await until('only the first window is gone', async () => (await windows()).join() === '/two');
+  const gone = app.waitForEvent('close');
+  await close('/two');
+  await gone;
+  step('a second window has its own words, its own question and its own menu');
 } finally {
   await app.close().catch(() => {});
   site.closeAllConnections();

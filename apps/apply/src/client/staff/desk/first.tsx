@@ -7,7 +7,7 @@ import { useGet } from '../../data';
 import { desk } from '../../i18n/desk';
 import { useCatalog } from '../../matches';
 import { Link } from '../../router';
-import { Btn, CopyBtn, Empty, Row, Rows, Section, Show } from '../../ui/kit';
+import { Btn, CopyBtn, Row, Rows, Section, Show } from '../../ui/kit';
 import { Steps } from '../../ui/line';
 import { Tile } from '../../ui/tile';
 import { CompareSheet } from './uni';
@@ -23,11 +23,14 @@ export function FirstDay(p: Props) {
 /** The same day for whoever does not set up the agency. */
 export function FirstDayStaff() {
   const t = useT(desk);
-  const unis = useCatalog().data?.universities ?? [];
+  const open = (useCatalog().data?.universities ?? []).filter((u) => !u.checked_by);
   return (
     <div className="dk-first">
-      <Empty icon="tray" title={t('none_all')}>{t('none_all_text')}</Empty>
-      <Soonest list={unis.filter((u) => !u.checked_by)} />
+      <section className="dk-answer dk-calm">
+        <h2 className="answer">{t('none_all')}</h2>
+        <p className="lead">{t('none_all_text')}{open.length > 0 && ` ${t('first_meanwhile')}`}</p>
+      </section>
+      <Soonest list={open} />
     </div>
   );
 }

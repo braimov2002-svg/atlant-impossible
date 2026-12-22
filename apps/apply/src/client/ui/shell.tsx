@@ -1,6 +1,6 @@
 // The frame around the pages: the menu line, and the head and foot of the public pages.
 import type { ReactNode } from 'react';
-import { LANGS, type Lang } from '../../shared/names';
+import { LANGS, uzText, type Lang } from '../../shared/names';
 import type { Role } from '../../shared/types';
 import { useApp, useFmt, useT } from '../context';
 import { common } from '../i18n/common';
@@ -129,7 +129,7 @@ export function PublicShell({ children, bare }: { children: ReactNode; /** No «
           {tel && <a href={`tel:${tel}`}>{f.phone(org.phone)}</a>}
           {org.telegram && <a href={`https://t.me/${org.telegram}`} target="_blank" rel="noreferrer">@{org.telegram}</a>}
           {org.email && <a href={`mailto:${org.email}`}>{org.email}</a>}
-          {org.address && <span className="muted">{org.address}</span>}
+          {org.address && <span className="muted">{uzText(org.address)}</span>}
         </div>
         <nav className="cluster g24 small" style={{ marginTop: 16 }}>
           <Link to="/universities">{t('universities')}</Link>

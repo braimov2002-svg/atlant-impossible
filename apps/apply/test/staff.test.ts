@@ -37,7 +37,8 @@ async function learner(name = 'Malika Karimova', o: { manager?: number; phone?: 
   await sql('UPDATE users SET find = ? WHERE id = ?', findText(name, email, o.phone), s.id);
   return { ...s, email };
 }
-const uni = async (name = `University ${++n}`, over = {}) => ({ id: await addUniversity({ slug: `u${++n}`, name, ...over }), name });
+// Checked today: the date in sample.ts grows old, and a list of old universities is one of the things tested here.
+const uni = async (name = `University ${++n}`, over = {}) => ({ id: await addUniversity({ slug: `u${++n}`, name, checked_at: today, ...over }), name });
 
 /** An application in any state, written straight into the database. */
 async function put(student: number, status: Status, set: Record<string, string | number | null> = {}, at?: { id: number; name: string }) {
@@ -241,13 +242,15 @@ describe('the dashboard', () => {
     await sql(`UPDATE letters SET handled_at = datetime('now') WHERE id = ?`, await letter(s.id));
     const d = await board(staff.c);
     expect(ids(d.urgent)).toEqual([urgent, next]);
-    expect(d.counts).toEqual({ waiting: 2, late: 1, mine: 1, fix: 1, at_university: 2, accepted: 1, students: 1, requests: 1, threads: 1, letters: 1 });
-    expect((await board(admin.c)).counts).toEqual({ ...d.counts, mine: 0 });
+    expect(d.counts).toEqual({ waiting: 2, late: 1, fix: 1, at_university: 2, accepted: 1, requests: 1, threads: 1, letters: 1 });
+    // How many students there are is only told to an admin, who sets everything up.
+    expect(d.students).toBeUndefined();
+    expect(await board(admin.c)).toMatchObject({ counts: d.counts, students: 1 });
 
     await sql('UPDATE applications SET staff_id = ? WHERE user_id = ?', staff.id, s.id);
     const nothing = await board(other.c);
     // Only the requests are for all of us: they say nothing about a student but the name.
-    expect(nothing.counts).toEqual({ waiting: 0, late: 0, mine: 0, fix: 0, at_university: 0, accepted: 0, students: 0, requests: 1, threads: 0, letters: 0 });
+    expect(nothing.counts).toEqual({ waiting: 0, late: 0, fix: 0, at_university: 0, accepted: 0, requests: 1, threads: 0, letters: 0 });
     expect([nothing.urgent, nothing.closing]).toEqual([[], []]);
     expect(nothing.results.every((r) => !r.sent && !r.accepted && !r.rejected)).toBe(true);
   });
@@ -268,17 +271,17 @@ describe('the dashboard', () => {
     for (const status of ['submitted', 'fix', 'mailed', 'accepted', 'declined'] as Status[]) await put(s.id, status, { staff_id: staff.id });
     await put(s.id, 'draft');
     for (const [who, letters] of [[staff, 3], [other, 2], [admin, 4]] as const) {
-      const { counts } = await board(who.c);
+      const { counts, students: all } = await board(who.c);
       const filters = (await queue(who.c)).counts;
-      expect([counts.waiting, counts.fix, counts.at_university + counts.accepted, counts.mine]).toEqual([filters.work, filters.fix, filters.university, filters.mine]);
+      expect([counts.waiting, counts.fix, counts.at_university + counts.accepted]).toEqual([filters.work, filters.fix, filters.university]);
       const get = async (path: string) => (await who.c('GET', path)).body;
       expect(counts).toMatchObject({
         letters: (await get('/letters')).letters.length,
         requests: (await get('/staff/requests')).requests.length,
         threads: ((await get('/staff/threads')).threads as Thread[]).filter((x) => x.unread).length,
-        students: (await students(who.c)).total,
-        mine: (await queue(who.c, '?filter=mine')).applications.length,
       });
+      if (who === admin) expect(all).toBe((await students(who.c)).total);
+      expect(filters.mine).toBe((await queue(who.c, '?filter=mine')).applications.length);
       expect(counts.letters).toBe(letters);
     }
   });
@@ -404,7 +407,7 @@ describe('students', () => {
     const s = await learner('Malika Karimova', { manager: staff.id });
     await sql(`UPDATE users SET erased_at = datetime('now') WHERE id = ?`, s.id);
     expect((await students(admin.c)).total).toBe(0);
-    expect((await board(admin.c)).counts.students).toBe(0);
+    expect((await board(admin.c)).students).toBe(0);
   });
 });
 
@@ -595,4 +598,21 @@ it('conversations: unread first, then the newest, and only of students I may see
   // The list needs only the beginning of a long one.
   await say(b.id, 'x'.repeat(3000));
   expect((await staff.c('GET', '/staff/threads')).body.threads[0]).toMatchObject({ student: { id: b.id }, last: { body: 'x'.repeat(200) } });
+});
+
+it('a crowd of strangers does not push whoever we look after out of the list of conversations', async () => {
+  const [managed, stranger] = [await learner('Aziz', { manager: staff.id }), await learner('Begona')];
+  const kept = await learner('Bahor');
+  await put(kept.id, 'sent', { staff_id: staff.id });
+  for (const s of [managed, kept, stranger]) await say(s.id, 'Pasportimni topolmayapman');
+  // Made-up accounts cost nothing.
+  await sql(`WITH RECURSIVE n(i) AS (SELECT 1 UNION ALL SELECT i + 1 FROM n WHERE i < 200) INSERT INTO users (email, name) SELECT 'crowd' || i || '@example.com', 'x' FROM n`);
+  await sql(`INSERT INTO messages (student_id, author_id, staff, body) SELECT id, id, 0, 'x' FROM users WHERE email LIKE 'crowd%'`);
+  const list = async (query = '') => (await admin.c('GET', `/staff/threads${query}`)).body as { threads: Thread[]; more: boolean };
+  const [first, second] = [await list(), await list('?page=2')];
+  expect([first.threads.length, first.more]).toEqual([200, true]);
+  expect(first.threads.slice(0, 2).map((t) => t.student.id)).toEqual([kept.id, managed.id]);
+  // The others are on the next page.
+  expect([second.threads.length, second.more, second.threads.at(-1)!.student.id]).toEqual([3, false, stranger.id]);
+  expect((await staff.c('GET', '/staff/threads')).body).toMatchObject({ threads: [{ student: { id: kept.id } }, { student: { id: managed.id } }], more: false });
 });

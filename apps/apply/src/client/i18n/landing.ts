@@ -24,11 +24,11 @@ export const landing = dict({
   go_on: ['Qolgan savollarga ham javob bering', 'Ответьте и на остальные вопросы', 'Answer the other questions too'],
   none: ['Hozircha sizga mos universitet topilmadi', 'Пока нет университета, который вам подходит', 'No university fits you yet'],
   left: ["Yana {n}\u00a0tasi qolgan {k:javobingizga} bog'liq.", 'Ещё\u00a0{n} {n:зависит|зависят|зависят} от {k:последнего ответа|остальных ответов|остальных ответов}.', '{n}\u00a0more {n:depends|depend} on the {k:last answer|other answers}.'],
-  closed: ['Ulardan {n}\u00a0tasida qabul hozir yopiq.', 'В\u00a0{n}\u00a0из\u00a0них приём сейчас закрыт.', '{n}\u00a0of\u00a0them {n:is|are} closed for now.'],
+  closed: ['Ulardan {n}\u00a0tasida qabul hozir yopiq.', 'В\u00a0{n}\u00a0из\u00a0них приём сейчас закрыт.', 'Admissions are closed at {n}\u00a0of\u00a0them.'],
   closed_all: ['Qabul hozir yopiq.', 'Приём сейчас закрыт.', 'Admissions are closed for now.'],
   by_cert: ["Yana {n}\u00a0tasi til sertifikatingizga bog'liq.", 'Ещё\u00a0{n} {n:зависит|зависят|зависят} от вашего сертификата.', '{n}\u00a0more {n:depends|depend} on your certificate.'],
   by_more: ["Yana {n}\u00a0tasi haqida aytish uchun ma'lumotingiz yetishmaydi.", 'По {n}\u00a0{n:университету|университетам|университетам} не хватает ваших данных.', 'For {n}\u00a0more we need your details.'],
-  unlock: ["{test} bo'lsa, yana {n}\u00a0tasi mos keladi.", 'С\u00a0{test} {n:подойдёт|подойдут|подойдут} ещё\u00a0{n}.', 'With {test}, {n}\u00a0more would fit.'],
+  unlock: ["{test} bo'lsa, yana {n}\u00a0tasi mos keladi.", '{test} откроет ещё\u00a0{n}.', 'With {test}, {n}\u00a0more would fit.'],
   skip: ["Koshinlardan keyingi qismga o'tish", 'Пропустить плитки', 'Skip the tiles'],
 
   // --- the best of them
@@ -99,5 +99,5 @@ export const landing = dict({
 
   // --- the app
   app: ['Telefon va kompyuteringiz uchun ilova', 'Приложение для телефона и компьютера', 'The app for your phone and computer'],
-  app_text: ["Shu sahifalarning o'zi, lekin alohida belgi bilan ochiladi va bildirishnomalarni ko'rsatadi.", 'Те же страницы, но открываются со своего значка и показывают уведомления.', 'The same pages, opened from an icon of their own, with notifications.'],
+  app_text: ["Shu sahifalarning o'zi, lekin alohida belgidan va o'z oynasida ochiladi.", 'Те же страницы, но со своим значком и в отдельном окне.', 'The same pages, with an icon and a window of their own.'],
 });

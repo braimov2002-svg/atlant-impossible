@@ -4,7 +4,7 @@ import { tashkentToday } from '../../shared/dates';
 import type { DocType, TeachLang, TestKey } from '../../shared/names';
 import type { AppRow, DocInfo, Needed } from '../../shared/types';
 import { useFmt, useT } from '../context';
-import { useGet } from '../data';
+import { forgetShared, useGet } from '../data';
 import { papers } from '../i18n/papers';
 import { useProfile } from '../matches';
 import { Which } from '../papers/add';
@@ -14,7 +14,7 @@ import { Mine } from '../papers/mine';
 import { Asked, NeededList } from '../papers/needed';
 import { canReplace, Opened } from '../papers/opened';
 import { isBroken, isOpen, isWanted, keyOf, lineOf, needFor, planOf, stateOf, titleOf, type Known, type Place } from '../papers/plan';
-import { Arrived, forgetShared, readShared, type Came } from '../papers/shared';
+import { Arrived, readShared, type Came } from '../papers/shared';
 import { go, setQuery, useRoute } from '../router';
 import { useDocName, useNeeded } from '../ui/docs';
 import { Sheet } from '../ui/float';
@@ -71,18 +71,18 @@ function Papers({ needed, apps, docs, profile, reload }: Known & { reload: () =>
   kept.current = found ?? kept.current;
   const opened = found ?? (swapping ? kept.current : undefined);
   /** Opened from this page: then «back» closes it. */
-  const inside = useRef(false);
+  const [inside, setInside] = useState(false);
   const before = useRef(openId);
   useEffect(() => {
     if (!openId) {
-      inside.current = false;
+      setInside(false);
       setUp(null); // «back» also leaves what was to take its place
-    } else if (!before.current) inside.current = true;
+    } else if (!before.current) setInside(true);
     // What was pressed has gone together with the list, or with the paper it belonged to.
     if (openId !== before.current && document.activeElement === document.body) document.getElementById('main')?.focus({ preventScroll: true });
     before.current = openId;
   }, [openId]);
-  const close = () => (inside.current ? history.back() : setQuery({ doc: null }));
+  const close = () => (inside ? history.back() : setQuery({ doc: null }));
   const removed = () => {
     setLast('');
     close();
@@ -207,7 +207,7 @@ function Papers({ needed, apps, docs, profile, reload }: Known & { reload: () =>
           ) : <>{list}<Section title={t('mine')}>{mine}</Section></>}
         </>
       )}
-      {!wide && opened && <Sheet title={name(opened)} onClose={close} foot={replace} wide tall><Opened key={opened.id} d={opened} need={needFor(opened, plan.items)} today={today} onGone={removed} /></Sheet>}
+      {!wide && opened && <Sheet title={name(opened)} onClose={close} foot={replace} wide tall routed={inside}><Opened key={opened.id} d={opened} need={needFor(opened, plan.items)} today={today} onGone={removed} /></Sheet>}
       {adding && (
         <Which
           title={t('which')} docs={docs} items={plan.items} today={today} onClose={() => setAdding(false)}

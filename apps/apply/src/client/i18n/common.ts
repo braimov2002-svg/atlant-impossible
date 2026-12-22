@@ -53,6 +53,9 @@ export const common = dict({
   search: ['Qidirish', 'Поиск', 'Search'],
   clear: ['Tozalash', 'Очистить', 'Clear'],
   show_all: ["Hammasini ko'rish", 'Показать все', 'Show all'],
+  pages: ['Sahifalar', 'Страницы', 'Pages'],
+  page_prev: ['Oldingilari', 'Предыдущие', 'Previous'],
+  page_next: ['Keyingilari', 'Следующие', 'Next'],
   show_more: ["Yana ko'rsatish", 'Показать ещё', 'Show more'],
   show_less: ['Yopish', 'Свернуть', 'Show less'],
   yes: ['Ha', 'Да', 'Yes'],
@@ -114,10 +117,10 @@ export const common = dict({
   minutes: ['Daqiqa', 'Минуты', 'Minutes'],
   tashkent_time: ['Toshkent vaqti', 'время ташкентское', 'Tashkent time'],
 
-  per_year: ['yiliga', 'в год', 'a year'],
-  per_semester: ['semestriga', 'за семестр', 'a semester'],
-  per_term: ['har 10 haftalik kursga', 'за 10-недельный курс', 'per 10-week term'],
-  per_total: ['butun kursga', 'за весь курс', 'for the whole course'],
+  per_year: ['yiliga', 'в\u00a0год', 'a\u00a0year'],
+  per_semester: ['semestriga', 'за\u00a0семестр', 'a\u00a0semester'],
+  per_term: ['har 10\u00a0haftalik kursga', 'за 10-недельный\u00a0курс', 'per 10-week\u00a0term'],
+  per_total: ['butun\u00a0kursga', 'за весь\u00a0курс', 'for the whole\u00a0course'],
 
   // files
   file_kinds: ['PDF, JPG yoki PNG, 10 MB gacha', 'PDF, JPG или PNG, до 10 МБ', 'PDF, JPG or PNG, up to 10 MB'],

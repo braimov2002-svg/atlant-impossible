@@ -74,7 +74,8 @@ app.onError((err, c) => {
 });
 
 export default {
-  fetch: app.fetch,
+  // Files sent from another app are taken by public/sw.js. Before the app was ever opened it is not there: the documents page then asks for them.
+  fetch: (request, env, ctx) => (new URL(request.url).pathname === '/share' ? Response.redirect(new URL('/docs?shared=1', request.url).href, 303) : app.fetch(request, env, ctx)),
   scheduled: (ctl, env, ctx) => ctx.waitUntil(withKeys(env).then((all) => hourly(all, new Date(ctl.scheduledTime)))),
   email: async (message, env) => onEmail(message, await withKeys(env)),
 } satisfies ExportedHandler<Bindings>;

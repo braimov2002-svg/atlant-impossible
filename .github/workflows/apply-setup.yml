@@ -1,8 +1,8 @@
 name: Apply setup files
 
-# Builds the Windows and macOS installers of the Atlant Apply program
-# (apps/apply-desktop), starts each once to see that it works, and puts them in the
-# "apply-setup" release next to the Android file. The site's /install page links there.
+# Tests the Atlant Apply program (apps/apply-desktop), builds its Windows and macOS
+# installers, starts each once to see that it works, and puts them in the "apply-setup"
+# release next to the Android file. The site's /install page links there.
 
 on:
   push:
@@ -18,6 +18,19 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  test:
+    name: The program's own test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: xvfb-run -a -s "-screen 0 1440x900x24" npm run smoke -w @atlant/apply-desktop
+
   build:
     name: ${{ matrix.name }} installer
     runs-on: ${{ matrix.os }}
@@ -72,7 +85,7 @@ jobs:
 
   release:
     name: Put the installers in the apply-setup release
-    needs: build
+    needs: [test, build]
     # Students install these files: not from any working branch, only from main and the one the app is made on.
     if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/claude/happy-cori-av6vdh'
     runs-on: ubuntu-24.04
@@ -86,7 +99,7 @@ jobs:
           if curl -fsS --retry 3 https://apply.braimov2002.workers.dev/api/auth/state > /dev/null; then
             echo "ok=true" >> "$GITHUB_OUTPUT"
           else
-            echo "::notice::The site does not answer yet; the installers stay in this run's artifacts."
+            echo "::warning::The site does not answer yet; the installers stay in this run's artifacts. Run this workflow again once it does."
           fi
       # The Android file is built and signed by hand (the signing key is not
       # in the repository) and kept in apps/apply-android/setup.

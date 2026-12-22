@@ -213,8 +213,8 @@ export const places = dict({
   // --- one university: how and when
   how: ['Ariza qanday topshiriladi', 'Как подаётся заявка', 'How the application goes in'],
   method: ['Topshirish', 'Подача', 'Sending'],
-  m_portal: ["Universitetning onlayn arizasi orqali. Uni xodimimiz to'ldiradi", 'Через онлайн-заявку университета. Её заполнит наш сотрудник', "Through the university's online form. Our staff fill it in"],
-  m_national: ["Umumiy qabul tizimi orqali. Uni xodimimiz to'ldiradi", 'Через общую систему приёма. Её заполнит наш сотрудник', 'Through a shared admissions system. Our staff fill it in'],
+  m_portal: ["Universitetning onlayn arizasi orqali. Uni xodimimiz to'ldiradi", 'Через онлайн-заявку университета. Её\u00a0заполнит наш сотрудник', "Through the university's online form. Our staff fill it in"],
+  m_national: ["Umumiy qabul tizimi orqali. Uni xodimimiz to'ldiradi", 'Через общую систему приёма. Её\u00a0заполнит наш сотрудник', 'Through a shared admissions system. Our staff fill it in'],
   m_email: ['Elektron pochta orqali. Xatni xodimimiz yuboradi', 'По электронной почте. Письмо отправит наш сотрудник', 'By e-mail. Our staff send it'],
   m_post: ['Pochta orqali. Hujjatlarni xodimimiz yuboradi', 'Почтой. Документы отправит наш сотрудник', 'By post. Our staff send the papers'],
   form: ['Onlayn ariza', 'Онлайн-заявка', 'Online form'],

@@ -227,6 +227,9 @@ export default {
     await s.sees('Burish');
     await s.page.goBack();
     await s.press('Chiqib ketish');
+    await s.page.getByRole('dialog').waitFor({ state: 'detached' });
+    await s.at('/docs');
+    await s.page.goBack();
     await s.at('/');
     t.check((await papers(s)).length === 0, 'nothing should be uploaded');
   },

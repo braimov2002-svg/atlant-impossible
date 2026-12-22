@@ -47,8 +47,8 @@ export const num = (n: number, digits = 0, lang: Lang = 'uz') => {
   return a.replace(/\B(?=(\d{3})+(?!\d))/g, NBSP) + (b && Number(b) ? `${lang === 'en' ? '.' : ','}${b.replace(/0+$/, '')}` : '');
 };
 
-/** «24-dekabr» must not break after its hyphen, nor «24 декабря» after its number, nor «14 600» inside. */
-const keep = (s: string) => s.replace(/(\d)-(?=\p{L})/gu, '$1\u2011').replace(/(\d) (?=\p{L}|\d{3}(?!\d))/gu, `$1${NBSP}`);
+/** «24-dekabr» must not break after its hyphen, nor «24 декабря» or «30 %» after the number, nor «14 600» inside; no line begins with a dash. */
+const keep = (s: string) => s.replace(/(\d)-(?=\p{L})/gu, '$1\u2011').replace(/(\d) (?=\p{L}|%|\d{3}(?!\d))/gu, `$1${NBSP}`).replace(/ (?=[–—] )/g, NBSP);
 
 /** Dates, money and names of things in the chosen language. */
 export function makeFmt(lang: Lang) {

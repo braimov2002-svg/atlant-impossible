@@ -8,7 +8,7 @@ import { Words } from '../../places/facts';
 import { CopyBtn, Facts, Fold, Icon, Section } from '../../ui/kit';
 import { useMedia } from '../../ui/media';
 import { useDetails, type Line } from './details';
-import { hostOf } from './letters';
+import { Site } from './letters';
 import { useItemName } from './papers';
 
 export function HowPart({ a, who }: { a: AppDetail; who: StudentDetail | undefined }) {
@@ -26,7 +26,7 @@ export function HowPart({ a, who }: { a: AppDetail; who: StudentDetail | undefin
         <Facts
           items={[
             [p('method'), x.method ? t(`m_${x.method}`) : unknown],
-            [t('form'), x.apply_url && <a className="link" href={x.apply_url} target="_blank" rel="noreferrer">{hostOf(x.apply_url)}</a>],
+            [t('form'), x.apply_url && <Site url={x.apply_url} />],
             [p('fee'), !x.fee ? unknown : x.fee.amount ? f.money(x.fee.amount, x.fee.currency) : p('none_free')],
             [p('originals'), originals.length ? <>{t('originals_send')}<br /><small>{originals.join(', ')}</small></> : after ? t('originals_after') : x.docs.length ? p('originals_no') : unknown],
             [p('interview'), x.interview ? p(`i_${x.interview}`) : unknown],

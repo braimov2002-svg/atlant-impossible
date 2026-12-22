@@ -162,8 +162,8 @@ describe('the catalog', () => {
 
   it('inactive universities are hidden', async () => {
     const id = await uni();
-    await application((await student()).id, id, 'accepted');
-    expect((await catalog()).stats[`${id}:bachelor`]).toEqual({ answers: 1, accepted: 1 });
+    for (let i = 0; i < 5; i++) await application((await student()).id, id, 'accepted');
+    expect((await catalog()).stats[`${id}:bachelor`]).toEqual({ answers: 5, accepted: 5 });
     await hide(id);
     const without = await catalog();
     expect(without.universities.some((u) => u.id === id)).toBe(false);
@@ -182,7 +182,14 @@ describe('the catalog', () => {
     for (const status of ['accepted', 'enrolled']) await application((await student()).id, id, status, null, '2027-09', 'language');
     const { stats } = await catalog();
     expect(stats[`${id}:bachelor`]).toEqual({ answers: 5, accepted: 3 });
-    expect(stats[`${id}:language`]).toEqual({ answers: 2, accepted: 2 });
+    // Two would tell the world how two people fared, whatever number our staff find enough for "safe".
+    expect(stats[`${id}:language`]).toBeUndefined();
+    await putSetting(env.DB, 'rules', { safe_count: 1 });
+    expect((await catalog()).stats).toMatchObject({ [`${id}:bachelor`]: { answers: 5 } });
+    expect((await catalog()).stats[`${id}:language`]).toBeUndefined();
+    await putSetting(env.DB, 'rules', { safe_count: 6 });
+    expect((await catalog()).stats[`${id}:bachelor`]).toBeUndefined();
+    await env.DB.prepare(`DELETE FROM settings WHERE key = 'rules'`).run();
     expect(stats[`${quiet}:bachelor`]).toBeUndefined();
   });
 
@@ -191,6 +198,7 @@ describe('the catalog', () => {
     const u = doc();
     const [id, other] = [await addUniversity(u), await uni()];
     const app = await application(s.id, id, 'draft');
+    for (let i = 0; i < 5; i++) await application((await student()).id, id, 'accepted');
     await changedAt('2026-01-01 00:00:00');
     let last = (await catalog()).version;
     const changes = async (work: () => Promise<unknown>) => {
@@ -314,6 +322,17 @@ describe('requests', () => {
     expect(await s.c('POST', '/requests', { name: 'Yana bitta' })).toEqual({ status: 429, body: { error: 'too_many' } });
   });
 
+  it('counts among what one connection may write in a day', async () => {
+    const s = await student();
+    await env.DB.prepare('DELETE FROM attempts').run();
+    await ask(s.c, { note: 'ў'.repeat(1000) });
+    expect(await one(`SELECT n FROM attempts WHERE key LIKE 'words:%'`)).toEqual({ n: 2 });
+    await env.DB.prepare(`UPDATE attempts SET n = 5000 WHERE key LIKE 'words:%'`).run();
+    expect(await s.c('POST', '/requests', { name: 'Yana bitta' })).toEqual({ status: 429, body: { error: 'day_full' } });
+    expect(await ask((await student({ manager: staff.id })).c)).toBeGreaterThan(0);
+    await env.DB.prepare('DELETE FROM attempts').run();
+  });
+
   it('can be taken back only while open, and only by its student', async () => {
     const [s, other] = [await student(), await student()];
     const [open, done] = [await ask(s.c), await ask(s.c)];
@@ -346,6 +365,19 @@ describe('requests', () => {
     expect((await mine(s.c))[1].university).toBeNull();
     expect((await admin.c('DELETE', `/admin/universities/${added}`)).status).toBe(200);
     expect((await mine(s.c))[1]).toMatchObject({ id: first, status: 'done', university: null });
+  });
+
+  it('two of us do not answer the same request twice', async () => {
+    const s = await student();
+    const id = await ask(s.c);
+    expect((await answer(id, { was: '' })).status).toBe(200);
+    expect(await answer(id, { answer: 'Boshqa javob', was: '' })).toEqual({ status: 409, body: { error: 'changed' } });
+    // The same once more: only the answer of the server was lost on the way.
+    expect((await answer(id, { was: '' })).status).toBe(200);
+    expect(await notices(s.id, 'request')).toHaveLength(1);
+    // Whoever has read the old one may correct it.
+    expect((await answer(id, { answer: 'Boshqa javob', was: "Qo'shdik" })).status).toBe(200);
+    expect(await mine(s.c)).toMatchObject([{ answer: 'Boshqa javob' }]);
   });
 
   it('an answer needs words, a real decision and a university that can be seen', async () => {
@@ -416,6 +448,11 @@ describe('requests', () => {
     expect((await list('?status=declined')).map((r) => r.id)).toEqual([b]);
     expect((await list('?status=all')).map((r) => r.id)).toEqual([a, d, b, c]);
     expect((await staff.c('GET', '/staff/requests?status=nope')).body.error).toBe('invalid:status');
+    // A long list goes on on the next page, and says so.
+    await env.DB.prepare(`WITH RECURSIVE n(i) AS (SELECT 1 UNION ALL SELECT i + 1 FROM n WHERE i < 299) INSERT INTO requests (user_id, name) SELECT ?, 'x' FROM n`).bind(other.id).run();
+    const pages = await Promise.all(['', '?page=2', '?status=all&page=2'].map(async (query) => (await staff.c('GET', `/staff/requests${query}`)).body));
+    expect(pages.map((p) => [p.requests.length, p.more])).toEqual([[300, true], [1, false], [3, false]]);
+    expect(pages[2].requests.map((r: UniRequest) => r.id)).toEqual([expect.any(Number), b, c]);
     for (const [method, path] of [['GET', ''], ['POST', `/${a}`]]) {
       expect((await s.c(method, `/staff/requests${path}`, method === 'POST' ? { status: 'done', answer: 'x' } : undefined)).status).toBe(403);
     }
@@ -455,7 +492,7 @@ describe('the university editor', () => {
     const { universities } = (await admin.c('GET', '/admin/universities')).body;
     expect(universities.filter((x: { country: string }) => x.country === 'LT')).toEqual([
       expect.objectContaining({ id: hidden, name: 'Alytus', active: false, edited: true }),
-      { id, slug: u.slug, name: 'Vilnius', country: 'LT', city: 'Vilnius', active: true, checked_at: '2026-12-22', edited: false, programs: 2, applications: 2 },
+      { id, slug: u.slug, name: 'Vilnius', name_local: u.name_local, aliases: u.aliases, country: 'LT', city: 'Vilnius', active: true, checked_at: '2026-12-22', edited: false, programs: 2, applications: 2 },
     ]);
   });
 
@@ -512,6 +549,22 @@ describe('the university editor', () => {
     expect(now.updated_at > '2026-01-01 00:00:00').toBe(true);
     expect(await one('SELECT close_on FROM applications WHERE id = ?', draft)).toEqual({ close_on: '2027-06-10' });
     expect(await logged('catalog')).toContain(`${u.slug}: changed`);
+  });
+
+  it('whoever saves or confirms what somebody else has changed meanwhile is told so', async () => {
+    const u = doc();
+    const id = await addUniversity(u);
+    await changedAt('2026-01-01 00:00:00', id);
+    const was = (await admin.c('GET', `/admin/universities/${id}`)).body.updated_at;
+    expect((await admin.c('PUT', `/admin/universities/${id}`, { data: { ...u, city: 'Busan' }, was })).status).toBe(200);
+    const before = await logged('catalog');
+    const changed = { status: 409, body: { error: 'changed' } };
+    expect(await admin.c('PUT', `/admin/universities/${id}`, { data: { ...u, city: 'Daegu' }, was })).toEqual(changed);
+    expect(await staff.c('POST', `/staff/universities/${id}/checked`, { was })).toEqual(changed);
+    expect((await stored(id))!.data).toEqual({ ...u, city: 'Busan' });
+    expect(await logged('catalog')).toEqual(before);
+    const now = (await admin.c('GET', `/admin/universities/${id}`)).body.updated_at;
+    expect((await staff.c('POST', `/staff/universities/${id}/checked`, { was: now })).status).toBe(200);
   });
 
   it('hiding one does not cut it off from new catalog files', async () => {

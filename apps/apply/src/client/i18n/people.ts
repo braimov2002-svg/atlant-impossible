@@ -24,9 +24,6 @@ export const people = dict({
   apps_n: ['{n} ta ariza', '{n} {n:заявка|заявки|заявок}', '{n} {n:application|applications}'],
   apps_0: ["ariza yo'q", 'заявок нет', 'no applications'],
   filled: ["Profil {n}% to'ldirilgan", 'Профиль заполнен на {n}%', 'Profile {n}% complete'],
-  pages: ['Sahifalar', 'Страницы', 'Pages'],
-  page_prev: ['Oldingilari', 'Предыдущие', 'Previous'],
-  page_next: ['Keyingilari', 'Следующие', 'Next'],
   none: ["Hali talaba yo'q", 'Студентов пока нет', 'No students yet'],
   none_text: [
     "Talabalarga shu havolani yuboring. Ular o'zlari ro'yxatdan o'tadi va shu yerda ko'rinadi.",
@@ -257,11 +254,6 @@ export const people = dict({
   threads: ['Yozishmalar', 'Переписки', 'Conversations'],
   pick: ['Yozishmani tanlang', 'Выберите переписку', 'Choose a conversation'],
   pick_text: ["O'qilmagan xabarlar ro'yxatning tepasida turadi.", 'Непрочитанные сообщения стоят вверху списка.', 'Unread messages are at the top of the list.'],
-  threads_most: [
-    "Bu yerda oxirgi {n} ta yozishma. Eskisini talabaning sahifasidan oching.",
-    'Здесь последние {n} {n:переписка|переписки|переписок}. Более старые открываются со страницы студента.',
-    'These are the last {n} {n:conversation|conversations}. Older ones open from the page of the student.',
-  ],
   threads_none: ["Hali xabar yo'q", 'Сообщений пока нет', 'No messages yet'],
   threads_none_text: [
     "Talaba yozganda xabari shu yerda chiqadi. O'zingiz birinchi yozmoqchi bo'lsangiz, talabaning sahifasini oching.",

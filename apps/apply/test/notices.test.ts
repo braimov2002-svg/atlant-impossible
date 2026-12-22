@@ -99,6 +99,22 @@ describe('mail', () => {
     vi.restoreAllMocks();
   });
 
+  it('what strangers make our staff hear of does not take the mails of the students', async () => {
+    const sent = mails();
+    const [boss, s] = [await addUser({ email: 'boss@example.com', role: 'staff' }), await addUser({ email: 'waits@example.com' })];
+    // Four made-up accounts can ask for a hundred universities a day; the free mail service sends a hundred mails.
+    await env.DB.batch(Array.from({ length: 30 }, () => noticeStmt(env.DB, { to: boss, kind: 'new_request', params: { name: 'X', student: 'Y' }, link: '/staff/requests' })));
+    await noticeStmt(env.DB, { to: s, kind: 'interview', params: { uni: 'Sejong', at: '2027-01-10 05:00:00' }, link: '/apps/1' }).run();
+    await noticeStmt(env.DB, { to: boss, kind: 'password_set', params: {}, link: '/settings' }).run();
+    for (let i = 0; i < 4; i++) await flushMail(env, 'https://apply.example', 10);
+    // Twenty a day, and always the news that somebody has set a new password; the rest waits in the app.
+    expect(sent.map((m) => m.to[0]).sort()).toEqual([...Array(21).fill('boss@example.com'), 'waits@example.com']);
+    expect(await many('SELECT mail, count(*) AS n FROM notifications WHERE user_id = ? AND read_at IS NULL GROUP BY mail', boss)).toEqual([{ mail: 0, n: 10 }, { mail: 2, n: 21 }]);
+    await env.DB.prepare('DELETE FROM attempts').run();
+    await noticeStmt(env.DB, { to: boss, kind: 'new_request', params: { name: 'X', student: 'Y' }, link: '/staff/requests' }).run();
+    expect(await flushMail(env, 'https://apply.example')).toBe(1);
+  });
+
   it('a reminder with the same key is given once', async () => {
     const a = await addUser({ email: 'once@example.com' });
     for (let i = 0; i < 2; i++) await noticeStmt(env.DB, { to: a, kind: 'overdue', params: { count: 1 }, link: '/', once: 'k:1' }).run();

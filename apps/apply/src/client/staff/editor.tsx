@@ -1,5 +1,5 @@
 // One university: everything the app knows about it, as a form for somebody who has never seen a data file.
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { PageProps } from '../app';
 import { ApiError } from '../api';
 import { useFmt, useT } from '../context';
@@ -42,8 +42,12 @@ function Desk({ file }: { file: UniFile | null }) {
   const { draft, part } = e;
   const { u } = draft;
   const apps = useUniversities(!!file).data?.universities.find((x) => x.id === file?.id)?.applications ?? 0;
-  const shelf = useShelf(file, apps, () => e.leave('/staff/catalog'));
+  const shelf = useShelf(file, apps, () => e.leave('/staff/catalog'), e.refuse);
   const [sheet, setSheet] = useState<'parts' | 'check' | null>(null);
+  const name = file ? e.was.name : t('new_uni');
+  useEffect(() => {
+    document.title = `${name} — Atlant Apply`;
+  }, [name]);
 
   const list: Part[] = ['general', 'sources', ...u.programs.keys()];
   const next = list[list.indexOf(part) + 1];
@@ -61,7 +65,7 @@ function Desk({ file }: { file: UniFile | null }) {
   const state = file && <State file={file} apps={apps} check={!e.dirty && <Btn kind="soft" size="s" onClick={() => setSheet('check')}>{t('compare')}</Btn>} />;
   return (
     <DraftCtx value={draft}>
-      <Page title={file ? e.was.name : t('new_uni')} back="/staff/catalog" actions={shelf}>
+      <Page title={<span className="un-name">{name}</span>} back="/staff/catalog" actions={shelf}>
         <div className="un-desk">
           {wide
             ? <div className="un-side">{parts}{state}</div>
@@ -76,7 +80,8 @@ function Desk({ file }: { file: UniFile | null }) {
                 {menu}
               </div>
             )}
-          <div className="un-main">
+          {/* Enter saves what was changed. In a new one it would only name all that is still empty. */}
+          <form className="un-main" noValidate onSubmit={(x) => { x.preventDefault(); if (file && e.dirty) e.save(); }}>
             {e.news && <Banner tone="warn" title={t('clash_who', { name: e.news.edited_by?.name || t('somebody') })} action={<Btn kind="line" size="s" onClick={e.openClash}>{t('clash_see')}</Btn>}>{t('clash_keep')}</Banner>}
             <div ref={e.top} tabIndex={-1} className="un-top stack g20">
               {wrong.length > 0 && <Trouble list={wrong} lead={e.lead} />}
@@ -96,10 +101,10 @@ function Desk({ file }: { file: UniFile | null }) {
               <div className="un-dock">
                 <p className="small muted" role="status">{e.dirty && t('dirty')}</p>
                 {e.dirty && file && <Btn kind="line" onClick={e.undo}>{t('undo')}</Btn>}
-                <Btn onClick={e.save}>{t(file ? 'to_review' : 'add')}</Btn>
+                {file ? <Btn type="submit">{t('to_review')}</Btn> : <Btn onClick={e.save}>{t('add')}</Btn>}
               </div>
             )}
-          </div>
+          </form>
         </div>
       </Page>
 

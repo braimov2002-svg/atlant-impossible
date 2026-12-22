@@ -5,7 +5,7 @@ import { sealText } from '../src/server/crypto';
 import type { Bindings } from '../src/server/db';
 import { saveFile } from '../src/server/files';
 import { app } from '../src/server/index';
-import { addUniversity, addUser, client, env, many, meanwhile as rightBefore, one, PASSWORD, pdf, person, signIn, startDb, stopDb } from './helpers';
+import { addUniversity, addUser, client, env, holding, many, meanwhile as rightBefore, one, PASSWORD, pdf, person, signIn, startDb, stopDb } from './helpers';
 
 let mails: any[];
 beforeAll(() => startDb({ RESEND_API_KEY: 'test', MAIL_FROM: 'Atlant Apply <xabar@example.org>' }), 60_000);
@@ -126,6 +126,16 @@ describe('registering', () => {
     // Nobody's address can be read from the counters.
     expect(JSON.stringify(await many('SELECT key FROM attempts'))).not.toMatch(/192\.0|band/);
   });
+
+  it('stops before the database is full, so that whoever has an account still gets in', async () => {
+    await addUser({ email: 'oldin-kirgan@example.com' });
+    await holding(461, async () => {
+      expect(await client()('POST', '/auth/register', form({ email: 'sigmadi@example.com' }))).toEqual(no(503, 'full'));
+      expect(await login('oldin-kirgan@example.com')).toEqual(OK);
+    });
+    expect(await many('SELECT 1 FROM users WHERE email = ?', 'sigmadi@example.com')).toEqual([]);
+    expect(await holding(459, () => client()('POST', '/auth/register', form({ email: 'sigdi@example.com' })))).toEqual(OK);
+  });
 });
 
 describe('a password', () => {
@@ -212,6 +222,29 @@ describe('signing in', () => {
     const got = await Promise.all(Array.from({ length: 12 }, (_, i) => from(i + 2)));
     expect(got.filter((r) => r.status === 401)).toHaveLength(5);
     expect(got.filter((r) => r.body.error === 'too_many')).toHaveLength(7);
+  });
+
+  it('whoever guesses a password does not keep its owner out of a browser that has been in the account', async () => {
+    const [email, other] = ['egasi-shu@example.com', 'boshqa-hisob@example.com'];
+    for (const e of [email, other]) await addUser({ email: e });
+    const mine = client();
+    expect(await login(email, PASSWORD, mine)).toEqual(OK);
+    await login(other);
+    await mine('POST', '/auth/logout');
+    // Others have used up all tries of this place, and those that everybody has together.
+    await sql(`UPDATE attempts SET n = 100`);
+    for (const e of [email, other]) expect(await login(e)).toEqual(no(429, 'too_many'));
+    expect(await login(email, PASSWORD, mine)).toEqual(OK);
+    await sql(`DELETE FROM attempts WHERE key LIKE 'login:%'`);
+    for (const e of [email, other]) expect(await login(e)).toEqual(no(429, 'too_many'));
+    expect(await login(email, PASSWORD, mine)).toEqual(OK);
+
+    // Only into that account, and nobody guesses there for ever either.
+    expect(await login(other, PASSWORD, mine)).toEqual(no(429, 'too_many'));
+    for (let i = 0; i < 5; i++) expect(await login(email, `xato-${i}-parol`, mine)).toEqual(no(401, 'bad_login'));
+    expect(await login(email, PASSWORD, mine)).toEqual(no(429, 'locked'));
+    await sql(`UPDATE attempts SET n = CASE WHEN key LIKE 'tries:%' THEN 100 ELSE 0 END`);
+    expect(await login(email, PASSWORD, mine)).toEqual(no(429, 'too_many'));
   });
 
   it('60 tries in 15 minutes from one place, whoever the account belongs to', async () => {
@@ -563,6 +596,7 @@ describe('deleting the account', () => {
     expect(await c('POST', '/auth/delete', { confirm: 'ochir@example.com' })).toEqual(no(400, 'bad_current'));
     expect(await one('SELECT count(*) AS n FROM files WHERE user_id = ?', id)).toEqual({ n: 1 });
 
+    await login('ochir@example.com', PASSWORD, c);
     expect(await c('POST', '/auth/delete', { password: PASSWORD })).toEqual(OK);
     expect(c.jar.size).toBe(0);
     for (const table of ['files', 'documents', 'profiles', 'notifications', 'push_subs', 'favorites', 'requests', 'letters', 'sessions', 'one_time']) {
@@ -704,6 +738,27 @@ describe('a forgotten password', () => {
     expect(JSON.stringify(await many('SELECT key FROM attempts'))).not.toContain('kop@');
     // The mail that did arrive last still works.
     expect(await reset(codeIn(mails[2], 'reset'))).toEqual(OK);
+  });
+
+  it('strangers cannot use up the links of our staff and of whoever they look after', async () => {
+    const staff = await addUser({ email: 'havola-xodim@example.com', role: 'staff' });
+    const kept = await addUser({ email: 'havola-arizali@example.com' });
+    await sql(
+      `INSERT INTO applications (user_id, university_id, program_code, uni, program, status, staff_id) VALUES (?, ?, 'x', '{}', '{}', 'sent', ?)`, kept, await addUniversity({ slug: 'havola' }), staff,
+    );
+    await addUser({ email: 'havola-menejerli@example.com', manager: staff, verified: false });
+    await addUser({ email: 'havola-begona@example.com' });
+    const full = () => sql(`INSERT INTO attempts (key, n, until) VALUES ('mails', 60, datetime('now', '+1 day')), ('mails:proven', 60, datetime('now', '+1 day'))`);
+    await full();
+    for (const who of ['xodim', 'arizali', 'menejerli', 'begona']) expect(await forgot(`havola-${who}@example.com`)).toEqual(OK);
+    expect(mails.map((m) => m.to[0])).toEqual(['havola-xodim@example.com', 'havola-arizali@example.com', 'havola-menejerli@example.com']);
+    // Five a day for each of them, whoever asks.
+    for (let i = 0; i < 6; i++) {
+      await sql(`DELETE FROM attempts WHERE key NOT LIKE 'reset-mails:%'`);
+      await full();
+      await forgot('havola-xodim@example.com');
+    }
+    expect(mails.filter((m) => m.to[0] === 'havola-xodim@example.com')).toHaveLength(5);
   });
 
   it('a reset link works once and ends other sessions', async () => {

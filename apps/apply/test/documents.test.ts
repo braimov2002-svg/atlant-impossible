@@ -4,7 +4,7 @@ import { profileStmt } from '../src/server/profiles';
 import { addDays, tashkentToday } from '../src/shared/dates';
 import type { Status } from '../src/shared/status';
 import type { DocInfo } from '../src/shared/types';
-import { addUniversity, env, many, one, PASSWORD, pdf, person, startDb, stopDb, upload, withDb, type Client } from './helpers';
+import { addUniversity, env, holding, many, one, PASSWORD, pdf, person, startDb, stopDb, upload, withDb, type Client } from './helpers';
 import { program, student as sampleStudent } from './sample';
 
 type Who = { id: number; c: Client };
@@ -292,6 +292,20 @@ describe('uploading', () => {
     expect(await full(421 * MB)).toEqual(refused(503, 'no_room'));
     expect(await filesOf(s.id)).toEqual([]);
     expect((await full(419 * MB)).status).toBe(200);
+  });
+
+  it('strangers leave the last room for files to our staff and whoever they look after', async () => {
+    const [s, stranger] = [await learner(), await person({ email: `d${++n}@example.com` })];
+    await holding(361, async () => {
+      expect(await send(stranger.c, { type: 'passport' })).toEqual(refused(503, 'no_room'));
+      expect(await filesOf(stranger.id)).toEqual([]);
+      expect((await send(s.c, { type: 'passport' })).status).toBe(200);
+      // Once somebody of ours takes care of them, they go on.
+      expect((await admin.c('PATCH', `/staff/students/${stranger.id}`, { manager_id: staff.id })).status).toBe(200);
+      expect((await send(stranger.c, { type: 'passport' })).status).toBe(200);
+    });
+    const another = await person({ email: `d${++n}@example.com` });
+    expect((await holding(359, () => send(another.c, { type: 'passport' }))).status).toBe(200);
   });
 
   it('a failure changes nothing, and the next try needs only the form', async () => {

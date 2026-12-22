@@ -50,6 +50,11 @@
 .un-strip > h2 > button > .icon { flex: none; color: var(--muted); }
 .un-strip b, .un-strip small { display: block; }
 .un-strip small { color: var(--muted); font-size: 0.875rem; }
+/* On a phone the strip stands right under the head: neither may grow with a long name. */
+@media (max-width: 899px) {
+  .un-name, .un-strip b { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+  .un-name { font-size: 1.375rem; }
+}
 /* A field that gets the focus must not stand under the strip or behind the buttons that save. */
 html:has(.un-strip) { scroll-padding-top: calc(var(--top) + 76px); }
 html:has(.un-dock) { scroll-padding-bottom: calc(var(--bar) + env(safe-area-inset-bottom) + 92px); }
@@ -185,12 +190,18 @@ html:has(.un-dock) { scroll-padding-bottom: calc(var(--bar) + env(safe-area-inse
   .un-wish > .un-who { grid-column: 3; }
   .un-wish > .un-acts { grid-area: 1 / 4; }
 }
+/* Links between lines of text get as much room for the thumb as a button. */
+@media (pointer: coarse) {
+  .un-wish .link { position: relative; }
+  .un-wish .link::after { content: ''; position: absolute; inset: 50% -10px auto; height: 44px; translate: 0 -50%; }
+}
 
 /* the answer */
 .un-which { gap: 12px; }
 .un-picked { display: grid; grid-template-columns: 44px minmax(0, 1fr); align-items: center; column-gap: 14px; padding: 12px 14px; border-radius: 12px; background: var(--tint); }
 .un-picked > .btn { grid-column: 2; justify-self: start; margin: 0 0 -10px -15px; }
 @media (min-width: 640px) { .un-picked { grid-template-columns: 44px minmax(0, 1fr) auto; } .un-picked > .btn { grid-column: auto; margin: 0 -14px 0 0; } }
+.un-to .tick { padding-block: 10px; }
 .un-ready { display: grid; gap: 10px; }
 .un-ready li + li { border-top: 1px solid var(--line); }
 .un-ready li > button { width: 100%; padding: 12px 0; color: inherit; text-align: left; line-height: 1.45; }

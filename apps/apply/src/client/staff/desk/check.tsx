@@ -11,7 +11,7 @@ import { desk } from '../../i18n/desk';
 import { places } from '../../i18n/places';
 import { go, setQuery, useRoute } from '../../router';
 import { Guide } from '../../ui/docs';
-import { toast, useUnsaved } from '../../ui/float';
+import { confirm, toast, useUnsaved } from '../../ui/float';
 import { Banner, Btn, Empty, ErrorLine, Icon, IconBtn, Page, Show, TextArea } from '../../ui/kit';
 import { useMedia } from '../../ui/media';
 import { FileView } from '../../ui/viewer';
@@ -36,9 +36,9 @@ export function Check({ q, back }: { q: Query<AppDetail>; back: string }) {
   const name = useItemName(who.data?.documents);
   /** Refusals that were begun, by paper: looking at the next one loses nothing. */
   const [drafts, setDrafts] = useState<Record<number, string>>({});
-  useUnsaved(Object.values(drafts).some((x) => x.trim()));
-
   const papers = a ? papersOf(a.items) : [];
+  useUnsaved(papers.some((x) => (drafts[x.doc_id!]?.trim() || x.reason) !== x.reason));
+
   // Two lines may share one paper: either of them opens it.
   const asked = a?.items.find((i) => i.key === key)?.doc_id;
   const known = papers.findIndex((i) => i.doc_id === asked);
@@ -106,6 +106,8 @@ function Paper({ a, i, who: { data: who, error: lost }, draft, setDraft, onNext,
   const doc = who?.documents.find((d) => d.id === i.doc_id);
   const refusing = draft !== undefined;
   const open = i.state === 'uploaded';
+  /** Why it was refused before: said again, it can be put better. */
+  const was = i.state === 'rejected' ? i.reason : '';
 
   // The keyboard and a screen reader go on at the new paper, not at the button of the last one.
   const head = useRef<HTMLHeadingElement>(null);
@@ -133,13 +135,19 @@ function Paper({ a, i, who: { data: who, error: lost }, draft, setDraft, onNext,
     await onNext();
   });
   const right = () => void (open || i.state === 'rejected' ? judge('verified') : onNext());
-  const wrong = () => { clear(); setDraft(''); };
-  const refuse = () => (draft?.trim() ? void judge('rejected', draft.trim()) : setEarly(true));
+  const wrong = () => { clear(); setDraft(was); };
+  const refuse = () => {
+    const why = draft?.trim();
+    if (!why) return setEarly(true);
+    // Nothing new to say: the student is not told twice.
+    if (why === was) return setDraft(undefined);
+    void judge('rejected', why);
+  };
 
   useEffect(() => {
     const press = (e: KeyboardEvent) => {
       if (e.repeat || e.altKey || e.ctrlKey || e.metaKey || !(e.target instanceof HTMLElement) || e.target.closest('input, textarea, select') || document.querySelector('dialog[open]')) return;
-      const act = { '1': !refusing && doc && right, '2': !refusing && doc && wrong, ArrowLeft: () => onStep(-1), ArrowRight: () => onStep(1), Escape: () => (refusing ? setDraft(undefined) : void go(back)) }[e.key];
+      const act = { '1': !refusing && doc && right, '2': !refusing && doc && wrong, ArrowLeft: () => onStep(-1), ArrowRight: () => onStep(1), Escape: () => void (refusing ? drop() : go(back)) }[e.key];
       if (!act || busy) return;
       e.preventDefault();
       act();
@@ -158,6 +166,11 @@ function Paper({ a, i, who: { data: who, error: lost }, draft, setDraft, onNext,
     const now = draft ?? '';
     setDraft((now.includes(s) ? now.replace(s, '') : `${now} ${s}`).replace(/ {2,}/g, ' ').trim());
   };
+  /** Words of one's own are not thrown away without a question; the ready-made ones are pressed again in a moment. */
+  const drop = async () => {
+    const own = draft !== was && reasonsFor(i).reduce((s, k) => s.replace(sentence(k), ''), draft ?? '').trim();
+    if (!own || (await confirm({ title: t('unsaved'), text: t('unsaved_hint'), yes: t('leave'), no: t('stay'), danger: true }))) setDraft(undefined);
+  };
   return (
     <div className="dk-check">
       <div>
@@ -172,7 +185,7 @@ function Paper({ a, i, who: { data: who, error: lost }, draft, setDraft, onNext,
           <Guide type={i.type} part={i.part} />
         </div>
         {refusing ? (
-          <form ref={box} className="dk-judge stack" noValidate onSubmit={(e) => { e.preventDefault(); refuse(); }} onKeyDown={(e) => e.key === 'Escape' && setDraft(undefined)}>
+          <form ref={box} className="dk-judge stack" noValidate onSubmit={(e) => { e.preventDefault(); refuse(); }} onKeyDown={(e) => { if (e.key === 'Escape') { e.preventDefault(); void drop(); } }}>
             <div className="stack g8" role="group" aria-labelledby={`${id}why`}>
               <h3 className="h3" id={`${id}why`}>{t('why')}</h3>
               <div className="cluster g8">
@@ -183,18 +196,19 @@ function Paper({ a, i, who: { data: who, error: lost }, draft, setDraft, onNext,
               </div>
             </div>
             <TextArea label={t('why_label')} hint={t('why_hint', { lang: t(`lang_${lang}`) })} lang={lang} rows={3} maxLength={500} value={draft} onChange={setDraft} error={early && !draft.trim() && t('need_why_paper')} />
-            <p className="small muted">{t(['submitted', 'preparing'].includes(a.status) ? 'back_now' : a.status === 'fix' ? 'back_fix' : 'back_not')}{(doc?.used ?? 0) > 1 && ` ${t('back_others', { n: doc!.used - 1 })}`}</p>
+            <p className="small muted">{t(was ? 'back_again' : ['submitted', 'preparing'].includes(a.status) ? 'back_now' : a.status === 'fix' ? 'back_fix' : 'back_not')}{(doc?.used ?? 0) > 1 && ` ${t('back_others', { n: doc!.used - 1 })}`}</p>
             <ErrorLine error={error} />
-            <div className="dk-choice"><Btn kind="line" disabled={busy} onClick={() => setDraft(undefined)}>{t('cancel')}</Btn><Btn type="submit" kind="danger" busy={busy}>{t('send_back')}</Btn></div>
+            <div className="dk-choice"><Btn kind="line" disabled={busy} onClick={() => void drop()}>{t('cancel')}</Btn><Btn type="submit" kind="danger" busy={busy}>{t('send_back')}</Btn></div>
           </form>
         ) : (
           // The second click of a double click would judge the next paper unseen.
           <div className="dk-judge" onClickCapture={(e) => e.detail > 1 && e.stopPropagation()}>
             {!open && <p className="dk-judged"><PaperState i={i} />{doc?.by_staff ? <small className="muted">{t('by_us')}</small> : doc?.reviewed_at && <small className="muted">{f.day(doc.reviewed_at)}</small>}</p>}
-            {i.state === 'rejected' && i.reason && <p className="dk-quote">{i.reason}</p>}
+            {was && <p className="dk-quote">{was}</p>}
+            {i.state === 'rejected' && a.status === 'fix' && <p className="small muted">{t('after_all')}</p>}
             <ErrorLine error={error} />
             <div className="dk-choice">
-              <Btn kind="line" icon="x" disabled={busy || !doc} onClick={wrong}>{t('wrong')}{key('2')}</Btn>
+              <Btn kind="line" icon={was ? undefined : 'x'} disabled={busy || !doc} onClick={wrong}>{t(was ? 'wrong_again' : 'wrong')}{key('2')}</Btn>
               <Btn icon={open || i.state === 'rejected' ? 'check' : undefined} busy={busy} disabled={!doc} onClick={right}>{t(open ? 'right' : i.state === 'rejected' ? 'right_after_all' : 'paper_next')}{key('1')}</Btn>
             </div>
           </div>
@@ -211,7 +225,9 @@ function Against({ head, a, i, who, about, expires }: { head: RefObject<HTMLHead
   const f = useFmt();
   const wish = useWish()(i);
   const details = useDetails();
-  const lines = who ? standsIn(details(a, who), i.type, about) : [];
+  // Where the paper does not say which exam it is, the student's own that this line takes.
+  const exam = about || who?.profile.certs.find((c) => i.tests?.includes(c.test))?.test;
+  const lines = who ? standsIn(details(a, who), i.type, exam) : [];
   const { tests, funds } = a.full_program;
   const wanted = tests.filter((x) => i.tests?.includes(x.test));
   const more: [string, string][] = [

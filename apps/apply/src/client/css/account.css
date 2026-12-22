@@ -1,7 +1,7 @@
 /* Signing up, signing in and the pages around it: what to do on one side, the wall of tiles
    on the other; on a phone a strip of tiles along the bottom of the screen. */
 .ac { --ac-head: max(64px, 60px + env(safe-area-inset-top)); display: grid; grid-template: 1fr auto / minmax(0, 1fr); min-height: calc(100dvh - var(--ac-head)); margin-bottom: -64px; /* the wall stands on the foot of the page */ }
-.ac-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; align-content: start; padding: 20px var(--gap) 40px; text-wrap: pretty; }
+.ac-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; align-content: start; padding: 20px var(--gap) 40px; }
 .ac-title:focus { outline: none; /* no control: the cursor only rests here when the page has changed */ }
 .ac-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
 .ac-link { justify-self: start; padding: 10px 0; margin: -10px 0; /* as high as a thumb, without pushing anything away */ }
@@ -42,11 +42,11 @@
 }
 
 /* The legal texts. */
-.ac-part { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; text-wrap: pretty; }
+.ac-part { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
 .ac-part:focus { outline: none; }
 .ac-part > .btn { justify-self: start; }
 .ac-list { display: grid; gap: 8px; padding-left: 1.2em; list-style: disc; }
 .ac-list > li::marker { color: var(--glaze); }
 .ac-contents { display: grid; gap: 6px; }
 .ac-contents button { padding: 6px 0; text-align: left; color: var(--muted); }
-.ac-contents button:hover { color: var(--link); text-decoration: underline; text-underline-offset: 0.18em; }
+@media (hover: hover) { .ac-contents button:hover { color: var(--link); text-decoration: underline; text-underline-offset: 0.18em; } }

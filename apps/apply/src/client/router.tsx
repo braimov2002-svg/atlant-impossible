@@ -22,11 +22,26 @@ export function useGuard(ask: Guard | null) {
     };
   }, [ask]);
 }
+/** Which part of a list that comes in pages (?page=). */
+export const pageOf = (query: URLSearchParams) => Math.max(1, Math.trunc(Number(query.get('page'))) || 1);
+
+/** Something typed on the open page has not been saved yet. */
+export const unsaved = () => guards.size > 0;
 /** Every part has its say, but the same question is asked only once. */
 async function free() {
   for (const ask of new Set([...guards].reverse().map((g) => g.ask))) if (!(await ask())) return false;
   return true;
 }
+
+/** What lies over the page, the youngest last: «back» closes it, and the page stays. */
+const covers: { close: () => void }[] = [];
+export function cover(close: () => void) {
+  const mine = { close };
+  covers.push(mine);
+  return () => void covers.splice(covers.indexOf(mine), 1);
+}
+/** Waits until the history is back where the page is: closing may change the address. */
+let closing: (() => void) | null = null;
 
 // Where the reader was on each page of the history, to return there with «back».
 const spots = new Map<number, number>();
@@ -73,9 +88,21 @@ if (typeof window !== 'undefined') {
   window.addEventListener('popstate', async (e) => {
     const n = (e.state?.n ?? 0) as number;
     // Back where one was, after choosing to stay: there is nothing to ask.
-    if (n === at && location.pathname + location.search === here) return;
-    if (guards.size && !(await free())) {
+    if (n === at && location.pathname + location.search === here) {
+      const close = closing;
+      closing = null;
+      return close?.();
+    }
+    const top = covers.at(-1);
+    if (top && n < at) {
+      closing = top.close;
       history.go(at - n);
+      return;
+    }
+    if (guards.size && !(await free())) {
+      // «Back» once more while the question stood there has answered it, and gone home already.
+      const now = (history.state?.n ?? 0) as number;
+      if (now !== at) history.go(at - now);
       return;
     }
     spots.set(at, window.scrollY);
@@ -98,6 +125,14 @@ export function useRoute() {
   }, [now]);
 }
 
+/** An address somebody cut in the middle may end in half a letter («%», «%D0»): then it is read as it stands. */
+const readable = (part: string) => {
+  try {
+    return decodeURIComponent(part);
+  } catch {
+    return part;
+  }
+};
 /** match('/apps/:id', '/apps/12') → { id: '12' }; null when it is another page. */
 export function match(pattern: string, path: string): Record<string, string> | null {
   const a = pattern.split('/').filter(Boolean);
@@ -105,7 +140,7 @@ export function match(pattern: string, path: string): Record<string, string> | n
   if (a.length !== b.length) return null;
   const out: Record<string, string> = {};
   for (let i = 0; i < a.length; i++) {
-    if (a[i][0] === ':') out[a[i].slice(1)] = decodeURIComponent(b[i]);
+    if (a[i][0] === ':') out[a[i].slice(1)] = readable(b[i]);
     else if (a[i] !== b[i]) return null;
   }
   return out;

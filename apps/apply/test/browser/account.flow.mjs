@@ -111,6 +111,42 @@ export default {
     await h.sees('5 daqiqadan keyin qayta urinib ko‘ring.');
   },
 
+  'a session that ends in the middle of typing is renewed over the page, and nothing is lost': async (t) => {
+    t.allow(/401 /);
+    const s = await t.student({ profile: true });
+    const a = await t.application(s);
+    await s.open(`/apps/${a.id}`);
+    await s.press('Tahrirlash');
+    const [edit, again] = ['Arizani o‘zgartirish', 'Qayta kiring'].map((name) => s.page.getByRole('dialog', { name }));
+    await edit.getByLabel(/^Xodimimizga izoh/).fill('Yotoqxona ham kerak');
+    await s.ctx.clearCookies();
+    await edit.getByRole('button', { name: 'Saqlash' }).click();
+    await again.getByLabel(/uchun parol$/).fill('boshqa-parol');
+    await again.getByRole('button', { name: 'Kirish', exact: true }).click();
+    await again.getByText('Email yoki parol noto‘g‘ri.').waitFor();
+    await again.getByLabel(/uchun parol$/).fill(t.PASSWORD);
+    await again.getByRole('button', { name: 'Kirish', exact: true }).click();
+    await again.waitFor({ state: 'detached' });
+    t.check((await edit.getByLabel(/^Xodimimizga izoh/).inputValue()) === 'Yotoqxona ham kerak', 'what was typed is lost');
+    await edit.getByRole('button', { name: 'Saqlash' }).click();
+    await edit.waitFor({ state: 'detached' });
+    await s.sees('Yotoqxona ham kerak');
+  },
+
+  'whoever signs in in another window does not get the page of the last one': async (t) => {
+    const [s, other] = [await t.student({ name: 'Malika Karimova', profile: true }), await t.student({ name: 'Dilnoza Yusupova', profile: true })];
+    await s.open('/settings');
+    await s.sees('Malika Karimova');
+    await s.ctx.clearCookies();
+    await s.ctx.addCookies(await other.ctx.cookies());
+    await s.page.evaluate(() => window.dispatchEvent(new Event('online')));
+    await s.at('/');
+    if (t.phone) await s.press('Profil');
+    await s.press('Sozlamalar');
+    await s.sees('Dilnoza Yusupova');
+    await s.seesNot('Malika Karimova');
+  },
+
   'an answer that breaks off on the way leaves a message and a way to try again': async (t) => {
     const g = await t.guest();
     await g.open('/login');

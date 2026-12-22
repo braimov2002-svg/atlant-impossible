@@ -51,6 +51,36 @@ const pickDay = async (p, path, value) => {
   await at(p, path).last().fill(String(y));
 };
 const focus = (p, what) => p.page.waitForFunction((s) => document.activeElement?.matches(s), what);
+/** What went wrong is said where one is looking, not somewhere below. */
+const says = (p, words) =>
+  p.page.waitForFunction((w) => [...document.querySelectorAll('.field-error, .toast')].some((x) => {
+    const { top, bottom } = x.getBoundingClientRect();
+    return x.innerText.includes(w) && top >= 0 && bottom <= innerHeight;
+  }), words);
+const NO_ANSWER = 'Internetga ulanib bo‘lmadi.';
+/** Once, the server does what it is asked and only its answer does not arrive. */
+const loseAnswer = async (p, method) => {
+  let left = 1;
+  await p.page.route('**/api/**', async (r) => {
+    if (r.request().method() !== method || !left--) return r.fallback();
+    await r.fetch();
+    await r.abort('connectionreset');
+  });
+};
+/** What a new university with a name and a country still needs. */
+const fillIn = async (p) => {
+  await p.type('Shahar', 'Daugavpils');
+  await p.type('Universitet sayti', 'https://example.edu');
+  await at(p, 'about.uz', 'textarea').fill('Daugavpils shahridagi universitet.');
+  await p.press(/^Keyingi bo‘lim/);
+  await p.press('Manba qo‘shish');
+  await p.type('Havola', 'https://example.edu/guide');
+  await p.type('Sahifa nomi', 'Admission Guide');
+  await p.press('Dastur qo‘shish');
+  for (const x of ['Bakalavr', 'Ingliz', 'IT va dasturlash']) await p.press(x);
+  await p.press(/^Izoh va ma’lumot manbai/);
+  await p.press('Rasmiy sahifalardan');
+};
 
 export default {
   'new dates and a new price are read over, saved, and students see them at once': async (t) => {
@@ -106,6 +136,7 @@ export default {
     await a.press(/Havolani to‘liq yozing/);
     await focus(a, '[data-at="website"] input');
     await a.type('Universitet sayti', 'https://example.edu');
+    await a.type(/^Boshqa yozilishlari/, 'ventspils, вентспилс, vua');
 
     // What somebody else sends to the university needs a word on who that is.
     await part(t, a, /^Bakalavr/);
@@ -123,6 +154,7 @@ export default {
     await a.sees('Saqlandi');
     const now = await read(a, u);
     t.check(now.website === 'https://example.edu' && now.programs[0].tuition.max === 5000, JSON.stringify([now.website, now.programs[0].tuition]));
+    t.check(now.aliases.join('|') === 'ventspils|вентспилс|vua', JSON.stringify(now.aliases));
     t.check(JSON.stringify(now.programs[0].docs[1]) === '{"type":"recommendation","required":true,"direct":true,"note":{"uz":"Uni o‘qituvchi yuboradi."}}', JSON.stringify(now.programs[0].docs));
     await a.api('DELETE', u.file);
   },
@@ -140,6 +172,10 @@ export default {
     };
     await type();
     await yes(a, 'Qolish');
+    await at(a, 'programs[0].apply_url').press('Enter');
+    await sheet(a).getByText('Nima o‘zgaradi').waitFor();
+    await a.page.keyboard.press('Escape');
+    await focus(a, '[data-at="programs[0].apply_url"] input'); // back where one was typing
     t.check((await at(a, 'programs[0].apply_url').inputValue()) === 'https://example.edu/form', 'what was typed is gone');
     await a.page.reload();
     await a.ready();
@@ -185,7 +221,7 @@ export default {
 
   'a programme is copied, moved, and taken out again': async (t) => {
     const a = await t.member('admin');
-    const u = await add(a);
+    const u = await add(a, { name: `${word()} Technische Universität, Fakultät für Mathematik, Informatik und Naturwissenschaften` });
     const codes = async () => (await read(a, u)).programs.map((p) => p.code).join();
     const save = async (says) => {
       await a.press('Saqlash');
@@ -194,6 +230,13 @@ export default {
       await a.page.getByRole('dialog').waitFor({ state: 'detached' });
     };
     await a.open(`${u.path}?part=1`);
+    if (t.phone) {
+      // However long the name: the way to the other parts does not vanish behind it.
+      await a.page.evaluate(() => window.scrollTo(0, 300));
+      await a.page.waitForFunction(() => window.scrollY > 0);
+      const [name, strip] = await Promise.all(['.page-head', '.un-strip'].map((x) => a.page.locator(x).boundingBox()));
+      t.check(strip.y >= name.y + name.height - 1, `the name covers the parts: ${JSON.stringify([name, strip])}`);
+    }
     await menu(a, 'Dastur amallari', 'Nusxasini yaratish');
     await a.at(/part=2$/);
     await at(a, 'programs[1].name.uz').fill('Bakalavr, dizayn');
@@ -221,6 +264,8 @@ export default {
     await a.sees('Talabalardan yashirilgan');
     t.check(!(await listed(s, u)), 'students still see it');
     await a.open('/staff/catalog?show=hidden');
+    const tab = await a.page.getByRole('tab', { selected: true }).boundingBox();
+    t.check(tab.x >= 0 && tab.x + tab.width <= a.page.viewportSize().width, 'the chosen tab is out of sight');
     await a.press(u.name);
     await a.at(u.path);
     await menu(a, 'Universitet amallari', 'Talabalarga ko‘rsatish');
@@ -305,6 +350,37 @@ export default {
     for (const u of [own, made]) await a.api('DELETE', u.file);
   },
 
+  'when an answer of the server gets lost, nothing is done twice and nothing is said wrong': async (t) => {
+    const a = await t.member('admin');
+    const name = `${word()} Kolleji`;
+    await a.open(`/staff/catalog/new?name=${encodeURIComponent(name)}&country=LV`);
+    await fillIn(a);
+    await a.press('Qo‘shish');
+    await loseAnswer(a, 'POST');
+    await yes(a, 'Qo‘shish');
+    await says(a, NO_ANSWER);
+    t.allow(/^409 POST \/api\/admin\/universities/);
+    await yes(a, 'Qo‘shish');
+    await a.at(/^\/staff\/catalog\/\d+$/); // and not «there is one like this already»
+    await a.sees(`${name} qo‘shildi`);
+
+    await a.sees('Talabalarga ko‘rinadi');
+    await loseAnswer(a, 'PUT');
+    await menu(a, 'Universitet amallari', 'Talabalardan yashirish');
+    await yes(a, 'Talabalardan yashirish');
+    await says(a, NO_ANSWER);
+    await a.sees('Talabalardan yashirilgan'); // as it is now, whatever was said
+
+    await loseAnswer(a, 'DELETE');
+    t.allow(/^404 (GET|DELETE) \/api\/admin\/universities/);
+    for (const last of [false, true]) {
+      await menu(a, 'Universitet amallari', 'O‘chirish');
+      await yes(a, 'O‘chirish');
+      await (last ? a.sees('O‘chirildi') : says(a, NO_ANSWER));
+    }
+    await a.at('/staff/catalog');
+  },
+
   'a wish becomes a university, and the student reads that it is there': async (t) => {
     const s = await t.student();
     const name = `${word()} Politexnika`;
@@ -316,18 +392,8 @@ export default {
     t.check((await a.page.getByLabel('Nomi', { exact: true }).inputValue()) === name, 'the name is not filled in');
     await a.press('Qo‘shish');
     await a.sees(/^\d ta joyni tuzating$/);
-    await a.type('Shahar', 'Daugavpils');
-    await a.type('Universitet sayti', 'https://example.edu');
-    await at(a, 'about.uz', 'textarea').fill('Daugavpils shahridagi universitet.');
-    await a.press(/^Keyingi bo‘lim/);
-    await a.press('Manba qo‘shish');
-    await a.type('Havola', 'https://example.edu/guide');
-    await a.type('Sahifa nomi', 'Admission Guide');
-    await a.press('Dastur qo‘shish');
-    for (const x of ['Bakalavr', 'Ingliz', 'IT va dasturlash']) await a.press(x);
+    await fillIn(a);
     t.check((await at(a, 'programs[0].name.uz').inputValue()) === 'Bakalavr, ingliz tilida', 'the programme has not got its usual name');
-    await a.press(/^Izoh va ma’lumot manbai/);
-    await a.press('Rasmiy sahifalardan');
     await a.press('Qo‘shish');
     await sheet(a).getByText(`${name} ro‘yxatga qo‘shilsinmi?`).waitFor();
     await yes(a, 'Qo‘shish');
@@ -346,24 +412,36 @@ export default {
   },
 
   'two who ask for the same get one answer, with the reason why not': async (t) => {
+    t.allow(/^40[49] POST \/api\/staff\/requests/); // one was taken back meanwhile, another answered by a colleague
     const name = word();
     const [s, other] = [await t.student({ name: 'Zilola Yusupova' }), await t.student({ name: 'Bekzod Rahimov' })];
     await s.api('POST', '/requests', { name: `${name} University`, country: 'PL' });
     await other.api('POST', '/requests', { name: `${name.toLowerCase()} universiteti`, note: 'Grant bormi?' });
+    const { id: again } = await other.api('POST', '/requests', { name, note: 'Javobni kutyapman.' });
     const m = await t.member('staff');
     await m.open('/staff/requests');
     const wish = m.page.locator('.un-wish', { hasText: name });
-    await wish.getByText('2 ta talaba so‘ragan').waitFor();
+    await wish.getByText('2 ta talaba so‘ragan').waitFor(); // three requests, one has asked twice
     t.check(!(await wish.getByText('Ro‘yxatga qo‘shish').count()), 'only an administrator can add one');
     await wish.getByRole('button', { name: /^Javob berish/ }).click();
     await yes(m, '2 ta talabaga yuborish');
     await m.sees('Qo‘shganimiz yoki qo‘sha olmasligimizni tanlang.');
+    await focus(m, 'input[type=radio]');
     await m.press('Qo‘sha olmaymiz');
     await sheet(m).getByRole('button', { name: /chet ellik talabalar uchun qabul topmadik/ }).click();
     const answer = sheet(m).getByLabel('Talabaga javob');
     await answer.fill(`${await answer.inputValue()} Savolingiz bo‘lsa, yozing.`);
+    await m.page.keyboard.press('Escape');
+    await m.sees('Saqlanmagan o‘zgarishlar bor');
+    await yes(m, 'Qolish');
+    await m.ctx.setOffline(true);
+    await yes(m, '2 ta talabaga yuborish');
+    await says(m, NO_ANSWER);
+    await m.ctx.setOffline(false);
+    await other.api('DELETE', `/requests/${again}`);
     await yes(m, '2 ta talabaga yuborish');
     await m.sees('Javob yuborildi');
+    await m.sees('1 ta so‘rov javobsiz qoldi: talaba uni qaytarib olgan.');
     await wish.waitFor({ state: 'detached' });
     for (const p of [s, other]) {
       const { requests: [r] } = await p.api('GET', '/requests');

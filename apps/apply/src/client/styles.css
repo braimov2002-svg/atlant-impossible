@@ -11,7 +11,7 @@
   --tint: #edf5f6;
   --tint-2: #dbeaec;
   --line: #d2e1e4;
-  --edge: #7d90a8; /* borders of things one can type in or press */
+  --edge: #74879f; /* borders of things one can type in or press, on every panel too */
   --main: #1c2f8f; /* main button */
   --main-over: #142270;
   --on-main: #ffffff;
@@ -68,7 +68,7 @@
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background: var(--paper); scroll-padding: calc(var(--top) + 16px) 0 calc(var(--bar) + env(safe-area-inset-bottom) + 16px); }
 /* The pages before signing in: another head and no bar at the bottom. */
 html:has(.public) { --bar: 0px; --top: calc(64px + env(safe-area-inset-top)); }
-body { margin: 0; font: 400 1rem/1.5 var(--text); color: var(--ink); background: var(--paper); overflow-wrap: break-word; }
+body { margin: 0; font: 400 1rem/1.5 var(--text); color: var(--ink); background: var(--paper); overflow-wrap: break-word; text-wrap: pretty; }
 h1, h2, h3, h4, p, ul, ol, dl, dd, figure, fieldset, legend { margin: 0; padding: 0; border: 0; }
 ul, ol { list-style: none; }
 img, svg { display: block; max-width: 100%; }
@@ -146,6 +146,7 @@ b, strong { font-weight: 700; }
 .panel { padding: clamp(18px, 4vw, 28px); border-radius: var(--r-panel); background: var(--tint); }
 .panel.cobalt {
   background: var(--cobalt); color: var(--on-cobalt); --muted: var(--on-cobalt-2); --link: var(--on-cobalt); --focus: #7fe0d9; --line: var(--cobalt-2); --tint: var(--cobalt-2); --tint-2: #3b51bd;
+  --bad: var(--on-cobalt); /* red words cannot be read here: an error is white, and its sign tells it apart */
 }
 .panel.cobalt .btn:not(.soft, .line, .quiet, .danger) { --bg: #ffffff; --fg: #111b4d; --over: #dcf2f0; }
 .panel.cobalt .btn.line { --fg: #fff; border-color: #a9b8ee; }
@@ -219,6 +220,7 @@ a.row, button.row { border-radius: 6px; }
 .check-body > b { font-weight: 600; }
 .check-have { color: var(--muted); font-size: 0.9375rem; }
 .check-body > .link { justify-self: start; font-size: 0.9375rem; }
+@media (pointer: coarse) { .check-body > .link { padding: 12px 0; margin: -12px 0; } }
 .checks > .ok > .check-dot { background: var(--ok); color: var(--paper); }
 .checks > .near > .check-dot, .checks > .ask > .check-dot { background: var(--warn-mark); color: #111b4d; }
 .checks > .fail > .check-dot { background: var(--bad-soft); color: var(--bad); }
@@ -306,7 +308,7 @@ select.input {
 .choice label:has(:checked) { border-color: var(--main); background: var(--main); color: var(--on-main); }
 .choice label:has(:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
 .choice label:has(:disabled) { opacity: 0.5; cursor: not-allowed; }
-.tick { display: flex; gap: 12px; align-items: flex-start; padding: 8px 0; cursor: pointer; }
+.tick { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; cursor: pointer; }
 .tick input { flex: none; display: grid; place-items: center; width: 24px; height: 24px; margin: 0; appearance: none; border: 2px solid var(--edge); border-radius: 6px; background: var(--paper); cursor: pointer; }
 .tick input::before { content: ''; width: 14px; height: 13px; background: var(--on-main); clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%); scale: 0; }
 .tick input:checked { border-color: var(--main); background: var(--main); }
@@ -368,6 +370,8 @@ dialog.sheet > .toasts { top: calc(12px + env(safe-area-inset-top)); bottom: aut
 .page-head { position: sticky; z-index: 20; top: 0; display: flex; align-items: center; gap: 4px; min-height: var(--head); margin-inline: calc(var(--gap) * -1); padding: calc(6px + env(safe-area-inset-top)) calc(var(--gap) - 8px) 6px var(--gap); background: var(--paper); }
 .page-head h1 { flex: 1; min-width: 0; font: 800 1.75rem/1.05 var(--big); }
 .page-head .back { margin-left: -12px; }
+/* It stays on top while the page moves: a long name must not take half the phone. */
+@media (max-width: 899px) { .page-head h1 { display: -webkit-box; margin-block: -2px; padding-block: 2px; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; } }
 .page-lead { color: var(--muted); max-width: 62ch; }
 .page-body { display: grid; gap: 28px; grid-template-columns: minmax(0, 1fr); padding-top: 10px; }
 .with-aside { display: grid; gap: 28px; grid-template-columns: minmax(0, 1fr); align-items: start; }
@@ -412,8 +416,11 @@ dialog.sheet > .toasts { top: calc(12px + env(safe-area-inset-top)); bottom: aut
 /* Before signing in. */
 .public-head { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 12px; min-height: 64px; padding: calc(8px + env(safe-area-inset-top)) var(--gap) 8px; background: var(--paper); }
 /* The name goes where there is no room for it: it falls onto a second line that nobody sees. */
+.public-head .logo-link { display: flex; align-items: center; min-height: 44px; }
 .public-head .logo { display: flex; flex-wrap: wrap; height: 36px; overflow: hidden; }
 .public-head .logo > span { line-height: 36px; }
+/* The foot does not stand high up first and jump down once the page has come. */
+.public > main:has(+ .public-foot) { min-height: calc(100vh - 64px); }
 .public-foot { margin-top: 64px; padding: 32px var(--gap) calc(32px + env(safe-area-inset-bottom)); background: var(--tint); }
 @media (max-width: 899px) { .public-foot .cluster { row-gap: 0; } .public-foot .cluster > * { display: inline-flex; align-items: center; min-height: 44px; } }
 .langs { display: inline-flex; gap: 2px; }
@@ -421,7 +428,13 @@ dialog.sheet > .toasts { top: calc(12px + env(safe-area-inset-top)); bottom: aut
 .langs button[aria-pressed='true'] { color: var(--ink); font-weight: 800; text-decoration: underline; text-decoration-color: var(--glaze); text-decoration-thickness: 4px; text-underline-offset: 6px; }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; scroll-behavior: auto !important; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition: none !important; scroll-behavior: auto !important; }
+}
+.pager { display: flex; align-items: center; justify-content: center; gap: 14px; }
+.pager .on { flex-direction: row-reverse; }
+@media (max-width: 479px) {
+  .pager { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .pager > span { order: -1; grid-column: 1 / -1; text-align: center; }
 }
 @media print { .nav, .side, .toasts, .page-head .icon-btn { display: none !important; } .page { padding: 0; } }
 

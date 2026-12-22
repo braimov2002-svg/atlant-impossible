@@ -1,5 +1,6 @@
 // Both legal texts look the same: the answer, the rest in short, then section by section.
 import type { ReactNode } from 'react';
+import { uzText } from '../../shared/names';
 import { dayText } from '../../shared/notify';
 import { CONSENT_VERSION } from '../../shared/types';
 import { useApp, useT } from '../context';
@@ -33,7 +34,7 @@ export function Legal({ title, answer, parts }: { title: string; answer: string;
   const all: Part[] = [
     ...parts,
     { id: 'changes', title: t('changes'), text: t('changes_text') },
-    { id: 'ask', title: t('ask'), text: reach ? org.address : t('ask_none'), after: <>{user?.consent && user.role === 'student' && <Btn kind="soft" icon="chat-circle-text" to="/messages">{t('ask_here')}</Btn>}<Contacts /></> },
+    { id: 'ask', title: t('ask'), text: reach ? uzText(org.address) : t('ask_none'), after: <>{user?.consent && user.role === 'student' && <Btn kind="soft" icon="chat-circle-text" to="/messages">{t('ask_here')}</Btn>}<Contacts /></> },
   ];
   return (
     <Page

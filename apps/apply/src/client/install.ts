@@ -28,9 +28,9 @@ export const useOffer = () => useSyncExternalStore((fn) => (watchers.add(fn), ()
 export async function install() {
   const { offer } = now;
   if (!offer) return;
-  await offer.prompt();
-  const { outcome } = await offer.userChoice;
-  if (now.offer === offer) keep({ offer: null, done: outcome === 'accepted' });
+  // A browser that does not keep its offer counts as turned down: the page then shows the other way.
+  const done = await offer.prompt().then(() => offer.userChoice).then((c) => c.outcome === 'accepted', () => false);
+  if (now.offer === offer) keep({ offer: null, done });
 }
 
 /** Opened from its icon, without a browser around it: an installed site, or the Android app. */

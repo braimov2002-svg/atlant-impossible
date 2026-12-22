@@ -22,6 +22,7 @@ import { Steps } from '../ui/line';
 import { useMedia } from '../ui/media';
 import { Tile } from '../ui/tile';
 import '../css/landing.css';
+import '../css/places.css'; // the look of the sheet for a certificate: if it came only with the sheet, one failed try would leave it out for good
 
 const FITS: Verdict[] = ['safe', 'good', 'hard', 'wait'];
 /** The wall stands beside the questions, as in landing.css. */
@@ -32,19 +33,25 @@ const BESIDE = '(min-width: 720px) and (min-height: 480px)';
 const LEVELS: Level[] = ['language', 'bachelor', 'master'];
 const MARKS = [5, 4.5, 4, 3.5, 3];
 const CERTS: [TestKey, number][] = [['ielts', 5.5], ['ielts', 6.5], ['topik', 3], ['topik', 4]];
-/** «Another certificate» was the answer, and not yet which one: kept beside the answers, so that it is not asked again. */
-const OTHER = 'apply_guest_other';
+/**
+ * «Another certificate» was the answer, and not yet which one. It is noted in what this device keeps
+ * of the answers (guest.ts): so it goes with them when they are deleted elsewhere or move to a profile.
+ */
+const KEPT = 'apply_guest';
 let other = false;
-try {
-  other = !!localStorage.getItem(OTHER);
-} catch {
-  // It counts while the page is open, as the answers do.
+function saidOther(): boolean {
+  try {
+    return !!JSON.parse(localStorage.getItem(KEPT) ?? '{}').other;
+  } catch {
+    return other; // nothing can be kept here: it counts while the page is open, as the answers do
+  }
 }
-function keepOther(on: boolean) {
+/** After every `tellGuest`, which writes the answers anew. */
+function sayOther(on: boolean) {
   other = on;
   try {
-    if (on) localStorage.setItem(OTHER, '1');
-    else localStorage.removeItem(OTHER);
+    const kept = on && localStorage.getItem(KEPT);
+    if (kept) localStorage.setItem(KEPT, JSON.stringify({ ...JSON.parse(kept), other: true }));
   } catch {
     // As above.
   }
@@ -54,7 +61,7 @@ function read(guest: Profile | null) {
   const level = guest?.goals.level ?? '';
   const from = guest && (isUpper(level) ? guest.uni : guest.school);
   const cert = guest?.certs[0];
-  const held = cert ? `${cert.test} ${cert.score}` : guest?.no_certs ? 'none' : guest && other ? 'other' : '';
+  const held = cert ? `${cert.test} ${cert.score}` : guest?.no_certs ? 'none' : guest && saidOther() ? 'other' : '';
   return { level, from, cert, held, left: [level, from?.grade != null, held].filter((x) => !x).length };
 }
 type Told = ReturnType<typeof read>;
@@ -94,14 +101,14 @@ export default function Landing() {
   }, [told.left, told.held, wide]);
 
   return (
-    <div className="la" style={{ '--wall': `${plan.cols * plan.size}px` } as CSSProperties}>
+    <div className="la" style={{ '--wall': `${plan.width}px` } as CSSProperties}>
       <div className="la-first">
         <div className="la-ask">
           {!online && <Banner tone="warn" icon="wifi-slash">{t('offline')}</Banner>}
           <h1 className="answer la-title">{t('title')}</h1>
           <Questions guest={now} />
         </div>
-        <Wall {...{ catalog, guest, plan, said }} list={told.left < 3 ? list : undefined} onSkip={() => after.current?.focus()}>
+        <Wall {...{ catalog, guest, plan, said }} list={told.left < 3 ? list : undefined} busy={now !== guest} onSkip={() => after.current?.focus()}>
           <Count {...{ told, catalog, list, error, reload }} />
         </Wall>
         <div className="la-best" ref={after} tabIndex={-1}>{told.left < 3 && (list ? <Best list={list} level={levelOf(guest!)} wide={wide} /> : !error && <Skeleton lines={6} />)}</div>
@@ -121,9 +128,9 @@ function Questions({ guest }: { guest: Profile | null }) {
   const f = useFmt();
   const { level, from, cert, held, left } = read(guest);
   /** Kept as it is counted here: then the list of universities counts the same. */
-  const tell = (a: Answers, which = !!guest && other) => {
-    keepOther(which);
+  const tell = (a: Answers, which = held === 'other') => {
     tellGuest(assume(cleanProfile(a, guest ?? emptyProfile())));
+    sayOther(which);
   };
   const study = (some: Partial<School>) => tell(isUpper(level) ? { uni: { degree: level === 'phd' ? 'master' : 'bachelor', ...some } } : { school: some });
   // School ends in June: after that the next one to finish does so a year later.
@@ -146,14 +153,15 @@ function Questions({ guest }: { guest: Profile | null }) {
   const act = useAction();
   const [Sheet, setSheet] = useState<ComponentType<{ one: boolean; onClose: () => void }>>();
   const open = () => act.run(async () => {
-    const [{ Answers }] = await Promise.all([import('../places/answers'), import('../css/places.css')]).catch(() => { throw new ApiError('network', 0); });
+    const { Answers } = await import('../places/answers').catch(() => { throw new ApiError('network', 0); });
     setSheet(() => Answers);
   });
   const box = useRef<HTMLDivElement>(null);
   const close = () => {
     setSheet(undefined);
+    if (guest && !held) tell({}, true); // closed halfway: it is still another one
     // What had opened it is gone once the certificate is told: one goes on from the answer.
-    requestAnimationFrame(() => box.current?.querySelector<HTMLElement>(':checked')?.focus({ preventScroll: true }));
+    requestAnimationFrame(() => (box.current?.querySelector<HTMLElement>(':checked') ?? box.current?.querySelector('input'))?.focus({ preventScroll: true }));
   };
   return (
     <>
@@ -170,7 +178,7 @@ function Questions({ guest }: { guest: Profile | null }) {
         <ErrorLine error={act.error} />
       </div>
       <p className="small muted">
-        {t('free')} {left < 3 && <button type="button" className="link la-tap" onClick={() => { keepOther(false); forgetGuest(); }}>{t('forget')}</button>}
+        {t('free')} {left < 3 && <button type="button" className="link la-tap" onClick={forgetGuest}>{t('forget')}</button>}
       </p>
       {Sheet && <Sheet one onClose={close} />}
     </>
@@ -184,12 +192,22 @@ const USUAL = 56;
 /** The head of the public pages. */
 const HEAD = 64;
 
-interface Plan { rows: number; cols: number; size: number; /** Where the sign is let in: only beside the questions. */ sign?: string }
+interface Plan { size: number; /** Of the whole wall. */ width: number; grid: string; /** Where the sign is let in: only beside the questions. */ sign?: string }
 
-/** Under the questions: as wide as the screen, six tiles in a row on a phone. */
+/** So many places in a line that they fill the room to the pixel: the last ones are one pixel smaller, which nobody sees. */
+function line(n: number, size: number, room = n * size) {
+  const less = n * size - room;
+  return `repeat(${n - less}, ${size}px)${less ? ` repeat(${less}, ${size - 1}px)` : ''}`;
+}
+
+/** Under the questions: as wide as the screen, six tiles in a row on a phone. With more room, as many as leave the fewest places empty. */
 function under(n: number, w: number): Plan {
-  const cols = w < 480 ? 6 : Math.round(w / 68);
-  return { rows: Math.ceil(n / cols), cols, size: Math.ceil(w / cols) };
+  const [least, most] = w < 480 ? [6, 6] : [Math.ceil(w / 90), w / 56];
+  const empty = (c: number) => (c - (n % c)) % c;
+  let cols = least;
+  for (let c = least; c <= most; c++) if (empty(c) < empty(cols)) cols = c;
+  const size = Math.ceil(w / cols);
+  return { size, width: w, grid: `auto ${line(Math.ceil(n / cols), size)} / ${line(cols, size, w)}` };
 }
 /** Too small a place for what the sign says: two lines of headline, about 80 letters and a link, in the sizes of landing.css. */
 const tight = (x: number, y: number) => x < 250 || y < 2 * Math.min(0.114 * (x - 8), 0.23 * (y - 8)) + 24 * Math.ceil(540 / (x - 48)) + 68;
@@ -213,7 +231,7 @@ function beside(n: number, w: number, h: number): Plan {
           const score = size * (1 - (free - wide * tall) * 0.02) * (odd ? 0.86 : 1);
           if (score <= best) continue;
           best = score;
-          plan = { rows, cols, size, sign: `${Math.floor((rows - tall) / 2) + 1} / ${Math.floor((cols - wide) / 2) + 1} / span ${tall} / span ${wide}` };
+          plan = { size, width: cols * size, grid: `${line(rows, size, h)} / ${line(cols, size)}`, sign: `${Math.floor((rows - tall) / 2) + 1} / ${Math.floor((cols - wide) / 2) + 1} / span ${tall} / span ${wide}` };
         }
       }
     }
@@ -258,13 +276,15 @@ function useWave(box: RefObject<HTMLElement | null>, fits: string[], still: bool
   return turns;
 }
 
-function Wall({ catalog, list, guest, plan, said, onSkip, children }: {
+function Wall({ catalog, list, guest, plan, said, busy, onSkip, children }: {
   catalog: Catalog | undefined;
   /** Nothing as long as nothing has been told. */
   list: Match[] | undefined;
   guest: Profile | null;
   plan: Plan;
   said: RefObject<HTMLDivElement | null>;
+  /** An answer has been given that is not counted yet. */
+  busy: boolean;
   onSkip: () => void;
   children: ReactNode;
 }) {
@@ -285,10 +305,10 @@ function Wall({ catalog, list, guest, plan, said, onSkip, children }: {
   return (
     <div
       ref={box} className="la-wall"
-      style={{ gridTemplate: `${plan.sign ? '' : 'auto '}repeat(${plan.rows}, ${plan.size}px) / repeat(${plan.cols}, ${plan.size}px)` }}
+      style={{ gridTemplate: plan.grid, '--tile': `${plan.size}px` } as CSSProperties}
       onPointerOver={(e) => e.pointerType !== 'touch' && point(e)} onPointerLeave={() => setAt('')} onFocus={point} onBlur={() => setAt('')}
     >
-      <div ref={said} className="la-sign" style={{ gridArea: plan.sign }}>
+      <div ref={said} className="la-sign" style={{ gridArea: plan.sign }} aria-busy={busy}>
         <div className={u ? 'sr' : 'la-say'}>{children}</div>
         {u && (
           <div className="la-say" aria-hidden="true">

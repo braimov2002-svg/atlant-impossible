@@ -36,6 +36,7 @@ export const account = dict({
   google_away: ['Brauzeringizda Google ochildi', 'Google открылся в вашем браузере', 'Google has opened in your browser'],
   google_away_text: ["Hisobingizni o'sha yerda tanlang. Keyin dasturning o'zi davom etadi.", 'Выберите там свой аккаунт. Дальше программа продолжит сама.', 'Choose your account there. The program then goes on by itself.'],
   google_again: ['Brauzerni qayta ochish', 'Открыть браузер ещё раз', 'Open the browser again'],
+  google_apart: ['Google yangi oynada ochiladi. Kirganingizdan keyin shu oynaga qayting.', 'Google откроется в новом окне. После входа вернитесь в это.', 'Google opens in a new window. Come back to this one when you are in.'],
 
   // signing up
   reg_title: ["Ro'yxatdan o'ting", 'Создайте аккаунт', 'Create your account'],
@@ -52,6 +53,11 @@ export const account = dict({
   in_setup: ['Ilova hali sozlanmagan', 'Приложение ещё не настроено', 'The app is not set up yet'],
   in_setup_text: ["Agentlik egasi bo'lsangiz, ishni shu yerdan boshlang.", 'Если вы владелец агентства, начните отсюда.', 'If you own the agency, start here.'],
   in_setup_btn: ['Ilovani sozlash', 'Настроить приложение', 'Set up the app'],
+
+  // the session has ended in the middle of typing
+  again: ['Qayta kiring', 'Войдите ещё раз', 'Sign in again'],
+  again_text: ['Hisobga qayta kirish kerak. Yozganlaringiz shu yerda turibdi: kirganingizdan keyin davom etasiz.', 'Нужно снова войти в аккаунт. Всё, что вы написали, на месте: войдите и продолжайте.', 'You need to sign in again. What you typed is still here: go on once you are in.'],
+  again_password: ['{email} uchun parol', 'Пароль для {email}', 'Password for {email}'],
 
   // a forgotten password
   forgot_title: ['Parolni tiklang', 'Восстановите пароль', 'Reset your password'],

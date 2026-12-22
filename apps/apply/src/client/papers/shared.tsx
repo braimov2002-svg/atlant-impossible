@@ -5,28 +5,22 @@ import type { Part } from '../../shared/checklist';
 import type { DocType } from '../../shared/names';
 import type { DocInfo, Needed } from '../../shared/types';
 import { useFmt, useT } from '../context';
+import { SHARED } from '../data';
 import { papers } from '../i18n/papers';
 import { Sheet } from '../ui/float';
 import { Btn, Icon } from '../ui/kit';
 import { Which } from './add';
 
-const BOX = 'apply-shared';
 export interface Came { key: string; file: File }
 
 export async function readShared(): Promise<Came[]> {
   if (!('caches' in window)) return [];
-  const box = await caches.open(BOX);
+  const box = await caches.open(SHARED);
   return Promise.all((await box.keys()).map(async (key) => {
     const res = (await box.match(key))!;
     const type = res.headers.get('content-type') ?? '';
     return { key: key.url, file: new File([await res.blob()], decodeURIComponent(res.headers.get('x-name') ?? 'fayl'), { type }) };
   }));
-}
-/** Without `keys` everything goes. */
-export async function forgetShared(keys?: string[]) {
-  if (!('caches' in window)) return;
-  const box = await caches.open(BOX);
-  for (const key of keys ?? (await box.keys())) await box.delete(key);
 }
 
 const isPicture = (x: Came) => x.file.type.startsWith('image/');

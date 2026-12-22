@@ -1,0 +1,77 @@
+/* Colleagues, the agency's settings and connections, the phone's «more». */
+.of-any { overflow-wrap: anywhere; }
+
+/* --- colleagues --------------------------------------------------------- */
+.of-lead { display: grid; gap: 16px; }
+.of-lead p { max-width: 68ch; margin-top: 4px; }
+.of-me { font-weight: 400; }
+.of-table { margin-inline: -12px; width: calc(100% + 24px); }
+.of-table :is(th, td):first-child { padding-left: 12px; width: 40%; }
+.of-table tbody tr { cursor: pointer; }
+.of-who { font-size: 1rem; font-weight: 700; }
+.of-table tr:hover .of-who { text-decoration: underline; text-underline-offset: 0.18em; }
+.of-mail { display: block; color: var(--muted); font-size: 0.875rem; overflow-wrap: anywhere; }
+@media (min-width: 720px) { .of-lead { grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 32px; } }
+
+/* lines that belong together, each begun by a small station */
+.of-list, .of-can ul { display: grid; gap: 8px; }
+.of-list > li, .of-can li { position: relative; padding-left: 20px; }
+.of-list > li::before, .of-can li::before { content: ''; position: absolute; left: 0; top: 0.5em; width: 9px; height: 9px; border: 2.5px solid var(--glaze); border-radius: 50%; }
+
+/* --- the agency -------------------------------------------------------- */
+/* Beside the preview the form is narrow on a small computer: its own width decides, not that of the window. */
+.of-form { container-type: inline-size; }
+.of-cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+/* a week stays one row, on the smallest phone too */
+.of-days { max-width: 460px; }
+.of-days .choice { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+.of-days .choice label { justify-content: center; padding-inline: 0; }
+.of-clock { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; max-width: 340px; }
+@container (min-width: 540px) { .of-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } .of-cols > .whole { grid-column: 1 / -1; } }
+
+/* the end of a form; in sight for as long as something is not saved */
+.of-dock { display: grid; gap: 10px; padding-top: 14px; border-top: 1px solid var(--line); }
+.of-dock > div { display: flex; align-items: center; gap: 10px; }
+.of-dock > div > p { flex: 1; }
+.of-dock.on { position: sticky; z-index: 10; bottom: calc(var(--bar) + env(safe-area-inset-bottom)); padding-bottom: 14px; background: var(--paper); }
+html:has(.of-dock.on) { scroll-padding-bottom: calc(var(--bar) + env(safe-area-inset-bottom) + 92px); }
+@media (max-width: 639px) {
+  .of-dock.on > div > p { position: absolute; clip-path: inset(50%); }
+  .of-dock.on .btn { flex: 1; }
+}
+
+/* what students see */
+.of-seen { display: grid; gap: 6px; padding: 16px 18px; border: 1.5px solid var(--line); border-radius: var(--r-panel); }
+.of-seen > h3 { color: var(--muted); font-weight: 500; }
+.of-foot { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 4px -18px -16px; padding: 16px 18px; border-radius: 0 0 var(--r-panel) var(--r-panel); background: var(--tint); overflow-wrap: anywhere; }
+
+/* a number and the sentence that says what it does */
+.of-rule { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px 32px; align-items: start; }
+.of-rule + .of-rule, .of-line { margin-top: 12px; }
+.of-rule .with-unit { max-width: 260px; }
+.of-eg { display: grid; gap: 8px; padding-left: 16px; border-left: 4px solid var(--glaze); max-width: 68ch; }
+@media (min-width: 720px) { .of-rule { grid-template-columns: 260px minmax(0, 1fr); } }
+
+/* what a dollar is worth */
+.of-from { max-width: 640px; }
+.of-rates { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); gap: 20px 24px; }
+.of-rates.read { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+.of-rates > p { display: grid; gap: 2px; align-content: space-between; }
+.of-rates b { font-size: 1.125rem; }
+
+/* what the app is connected to */
+/* brought into view after a change, with the heading that stands above it on a phone */
+.of-state { display: grid; gap: 6px; max-width: 68ch; scroll-margin-top: 104px; }
+.of-state:focus { outline: 0; /* no control: reading only goes on here */ }
+.of-room { max-width: 420px; }
+.of-start { justify-items: start; }
+.of-how { display: grid; counter-reset: of-step; max-width: 640px; padding-top: 8px; }
+.of-how > li { position: relative; display: grid; gap: 12px; justify-items: start; padding: 1px 0 26px 44px; counter-increment: of-step; }
+.of-how > li > .field { width: 100%; }
+.of-how > li::before { content: counter(of-step); position: absolute; z-index: 1; left: 0; top: 0; display: grid; place-items: center; width: 28px; height: 28px; border: 3px solid var(--glaze); border-radius: 50%; background: var(--paper); font-size: 0.875rem; font-weight: 700; line-height: 1; }
+.of-how > li:not(:last-child)::after { content: ''; position: absolute; left: 12px; top: 14px; bottom: -14px; width: 4px; background: var(--glaze); }
+.of-how > li:last-child { padding-bottom: 4px; }
+/* A name to look for over there: marked, but no button of ours. */
+.of-how p > b { padding: 1px 4px; margin-inline: -1px; border-radius: 4px; background: var(--tint); font-weight: 600; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.of-value { display: flex; align-items: center; gap: 4px; max-width: 100%; padding-left: 12px; border-radius: var(--r); background: var(--tint); }
+.of-value > code { min-width: 0; padding-block: 8px; font: 500 0.9375rem/1.4 ui-monospace, 'SF Mono', Menlo, Consolas, monospace; overflow-wrap: anywhere; user-select: all; }

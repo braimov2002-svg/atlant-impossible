@@ -23,10 +23,13 @@ export function visible(me: User, u = 'u'): { sql: string; params: P[] } {
 /**
  * SQL for lists: which applications `a` of students `u` somebody of our staff may open, by needApplication's rule.
  * It is narrower than visible(): a student I know from one application may have another that a colleague keeps.
+ * `scan`: for looking through all applications. It asks once for my students and does without `u`.
+ * What is found out by looking somewhere else comes last: it is only asked when nothing else decides.
  */
-export function openable(me: User): { sql: string; params: P[] } {
+export function openable(me: User, scan = false): { sql: string; params: P[] } {
   if (me.role === 'admin') return { sql: '1 = 1', params: [] };
-  return { sql: `(a.staff_id = ? OR u.manager_id = ? OR (a.staff_id IS NULL AND a.status NOT IN ('draft', 'withdrawn')))`, params: [me.id, me.id] };
+  const mine = scan ? 'a.user_id IN (SELECT id FROM users WHERE manager_id = ?)' : 'u.manager_id = ?';
+  return { sql: `(a.staff_id = ? OR (a.staff_id IS NULL AND a.status NOT IN ('draft', 'withdrawn')) OR ${mine})`, params: [me.id, me.id] };
 }
 
 export async function canSee(db: D1Database, me: User, studentId: number): Promise<boolean> {
@@ -135,9 +138,14 @@ export async function logLook(c: Ctx, action: 'file' | 'profile', o: { student: 
   );
 }
 
-/** Counts a try (or `by` of them); stops with 429 once there were more than `max` in `minutes`. */
-export async function limit(db: D1Database, key: string, max: number, minutes: number, { by = 1, code = 'too_many' } = {}) {
-  const row = await first<{ n: number }>(
+/** SQL: one of our staff, or a student they look after. No stranger can make such an account. */
+export const inCare = (u: string) => `(${u}.role <> 'student' OR ${u}.manager_id IS NOT NULL OR EXISTS (SELECT 1 FROM applications k WHERE k.user_id = ${u}.id AND k.staff_id IS NOT NULL))`;
+/** Whether that is so for whoever is asking: where strangers have used up the room, they go on. */
+export const lookedAfter = async (c: Ctx) => !!(await first(c.env.DB, `SELECT 1 FROM users u WHERE u.id = ? AND ${inCare('u')}`, c.get('user').id));
+
+/** Counts `by` more under `key`, for `minutes` from the first one on; answers how many there are. */
+export const countStmt = (db: D1Database, key: string, minutes: number, by = 1) =>
+  stmt(
     db,
     `INSERT INTO attempts (key, n, until) VALUES (?1, ?3, datetime('now', '+' || ?2 || ' minutes'))
      ON CONFLICT (key) DO UPDATE SET
@@ -146,6 +154,9 @@ export async function limit(db: D1Database, key: string, max: number, minutes: n
      RETURNING n`,
     key, minutes, by,
   );
+/** Counts a try (or `by` of them); stops with 429 once there were more than `max` in `minutes`. */
+export async function limit(db: D1Database, key: string, max: number, minutes: number, { by = 1, code = 'too_many' } = {}) {
+  const row = await countStmt(db, key, minutes, by).first<{ n: number }>();
   if (row!.n > max) bad(code, 429);
 }
 /**

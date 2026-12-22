@@ -148,7 +148,7 @@ function Ask({ wish, onChange, waiting, focus, onSent }: { wish: typeof BLANK; o
     setWrong(null);
   };
   return (
-    <form ref={ref} className="stack" onSubmit={send} noValidate>
+    <form ref={ref} className="stack pl-text" onSubmit={send} noValidate>
       <div className="stack g8">
         <Input label={t('r_name')} hint={t('r_name_hint')} error={wrong && t(wrong)} value={wish.name} onChange={(v) => set({ name: v })} maxLength={120} autoComplete="off" data-first />
         {near.length > 0 && <div role="status"><Links say={t('r_near')} list={near} /></div>}

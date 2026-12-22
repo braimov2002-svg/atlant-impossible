@@ -9,6 +9,8 @@ export interface UniLine {
   id: number;
   slug: string;
   name: string;
+  name_local?: string;
+  aliases: string[];
   country: Country;
   city: string;
   active: boolean;

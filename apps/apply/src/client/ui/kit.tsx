@@ -1,7 +1,7 @@
 // The building blocks of every page. Open /gallery.html in development to see them all.
 import {
   useEffect, useId, useLayoutEffect, useRef, useState,
-  type ChangeEvent, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes,
+  type ChangeEvent, type InputHTMLAttributes, type KeyboardEvent, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes,
 } from 'react';
 import { flushSync } from 'react-dom';
 import { isDay } from '../../shared/dates';
@@ -438,18 +438,41 @@ export function Section({ title, action, children, id }: { title?: ReactNode; ac
     </section>
   );
 }
+/** The way back and on in a list that comes in pages. `at` stands between, where it is known how much there is. */
+export function Pager({ page, more, at, onTurn }: { page: number; more: boolean; at?: ReactNode; onTurn: (page: number) => void }) {
+  const t = useT(common);
+  if (page < 2 && !more) return null;
+  return (
+    <nav className="pager" aria-label={t('pages')}>
+      <Btn kind="line" size="s" icon="caret-left" disabled={page < 2} onClick={() => onTurn(page - 1)}>{t('page_prev')}</Btn>
+      {at && <span className="tab-num">{at}</span>}
+      <Btn kind="line" size="s" className="on" icon="caret-right" disabled={!more} onClick={() => onTurn(page + 1)}>{t('page_next')}</Btn>
+    </nav>
+  );
+}
 export function Tabs<K extends string>({ tabs, value, onChange, label }: { tabs: { key: K; label: ReactNode; count?: number }[]; value: K; onChange: (k: K) => void; label: string }) {
   const bar = useRef<HTMLDivElement>(null);
-  // They may be wider than a phone: the chosen one is moved into sight, also after a reload.
+  const counted = tabs.some((x) => x.count !== undefined);
+  // They may be wider than a phone: the chosen one is moved into sight, also after a reload, and again once the numbers have come.
   useLayoutEffect(() => {
     const all = bar.current!.getBoundingClientRect();
     const on = bar.current!.querySelector('[aria-selected=true]')?.getBoundingClientRect();
     if (on) bar.current!.scrollLeft += on.left + on.width / 2 - all.left - all.width / 2;
-  }, [value]);
+  }, [value, counted]);
+  /** One stop for the keyboard; the arrows go from one to the next. */
+  const onKeyDown = (e: KeyboardEvent) => {
+    const at = tabs.findIndex((x) => x.key === value);
+    const to = { ArrowRight: at + 1, ArrowLeft: at - 1, Home: 0, End: -1 }[e.key];
+    if (to === undefined) return;
+    e.preventDefault();
+    const i = (to + tabs.length) % tabs.length;
+    onChange(tabs[i].key);
+    (bar.current!.children[i] as HTMLElement).focus();
+  };
   return (
-    <div ref={bar} className="tabs" role="tablist" aria-label={label}>
+    <div ref={bar} className="tabs" role="tablist" aria-label={label} onKeyDown={onKeyDown}>
       {tabs.map((x) => (
-        <button key={x.key} type="button" role="tab" aria-selected={x.key === value} onClick={() => onChange(x.key)}>{x.label}{x.count !== undefined && <small>{x.count}</small>}</button>
+        <button key={x.key} type="button" role="tab" tabIndex={x.key === value ? 0 : -1} aria-selected={x.key === value} onClick={() => onChange(x.key)}>{x.label}{x.count !== undefined && <small>{x.count}</small>}</button>
       ))}
     </div>
   );

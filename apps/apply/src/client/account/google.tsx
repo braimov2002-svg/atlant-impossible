@@ -17,8 +17,8 @@ const Sign = () => (
 /** Why the server sends people back without having signed them in (src/server/google.ts). */
 export const NOT_IN = ['google_denied', 'google_failed', 'inactive'];
 
-/** Nothing where Google is not switched on. `or`: a form for the same follows below. */
-export function Google({ next, or }: { next: string; or?: boolean }) {
+/** Nothing where Google is not switched on. `or`: a form for the same follows below; `apart`: in a window of its own, this one stays. */
+export function Google({ next, or, apart }: { next: string; or?: boolean; apart?: boolean }) {
   const { features, lang } = useApp();
   const t = useT(account);
   const [away, setAway] = useState(false);
@@ -38,8 +38,9 @@ export function Google({ next, or }: { next: string; or?: boolean }) {
       ) : desktop ? (
         <button type="button" className="btn line l full" onClick={open}>{inside}</button>
       ) : (
-        <a className="btn line l full" href={`/api/auth/google/start?${new URLSearchParams({ next, lang })}`}>{inside}</a>
+        <a className="btn line l full" target={apart ? '_blank' : undefined} href={`/api/auth/google/start?${new URLSearchParams({ next, lang })}`}>{inside}</a>
       )}
+      {apart && !desktop && <p className="muted">{t('google_apart')}</p>}
       {or && <p className="ac-or">{t('or')}</p>}
     </>
   );

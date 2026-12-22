@@ -13,7 +13,7 @@ import { desk } from '../../i18n/desk';
 import { Sheet, toast } from '../../ui/float';
 import { Banner, Btn, Choice, ErrorLine, Icon, IconBtn, Input, Select, TextArea, Tick } from '../../ui/kit';
 import type { Step } from './choose';
-import { changesOf, Fields, isUrl, known, Told, useForm, useTheirClock, type FieldKey, type Form } from './form';
+import { changesOf, Fields, isUrl, known, Told, useForm, usePast, useTheirClock, type FieldKey, type Form } from './form';
 import { Sender, strange } from './letters';
 
 const FIELDS: Partial<Record<Step, FieldKey[]>> = {
@@ -33,7 +33,7 @@ function guess(a: AppDetail, to: Step): Form {
 }
 
 /** `letter`: the step is taken because of what this letter says. */
-export function StepSheet({ a, who, to, letter, onClose, onDone }: { a: AppDetail; who: StudentDetail | undefined; to: Step; letter?: Letter; onClose: () => void; onDone?: () => void }) {
+export function StepSheet({ a, who, to, letter, onClose }: { a: AppDetail; who: StudentDetail | undefined; to: Step; letter?: Letter; onClose: () => void }) {
   const t = useT(desk);
   const f = useFmt();
   const { busy, error, run } = useAction();
@@ -66,9 +66,11 @@ export function StepSheet({ a, who, to, letter, onClose, onDone }: { a: AppDetai
   const shown = isFix || open === 'student';
   const byMail = letter?.source === 'mail';
   const url = form.portal_url.trim();
+  const past = usePast()(form, first);
   const bad = {
+    ...past,
     portal_url: names.includes('portal_url') && !!url && !isUrl(url) && t('need_url'),
-    interview_at: names.includes('interview_at') && !form.interview_at && t('need_moment'),
+    interview_at: names.includes('interview_at') && !form.interview_at ? t('need_moment') : past.interview_at,
   };
   const noNote = mustNote && !words && t(isFix ? 'need_fix' : to === 'rejected' ? 'need_reason' : 'need_why');
   const badAsk = (x: Ask) => (!x.type ? t('need_type') : x.type === 'other' && !x.note.trim() ? t('need_name') : undefined);
@@ -90,7 +92,6 @@ export function StepSheet({ a, who, to, letter, onClose, onDone }: { a: AppDetai
       invalidate();
       toast(t('step_done'));
       onClose();
-      onDone?.();
     });
   };
 

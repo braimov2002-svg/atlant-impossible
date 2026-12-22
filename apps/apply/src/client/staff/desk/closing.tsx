@@ -32,7 +32,7 @@ export function Closing({ list }: { list: Dashboard['closing'] }) {
           </li>
         ))}
       </ol>
-      {!all && list.length > FEW && <Btn kind="quiet" size="s" onClick={() => setAll(true)}>{t('see_all', { n: list.length })}</Btn>}
+      {!all && list.length > FEW && <div className="dk-more"><Btn kind="quiet" size="s" onClick={() => setAll(true)}>{t('see_all', { n: list.length })}</Btn></div>}
     </Section>
   );
 }

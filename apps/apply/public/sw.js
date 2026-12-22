@@ -4,7 +4,11 @@ const CACHE = 'apply-shell-v1';
 /** Files shared to the app from another one wait here until the documents page takes them. */
 const SHARED = 'apply-shared';
 
-self.addEventListener('install', () => self.skipWaiting());
+self.addEventListener('install', (e) => {
+  self.skipWaiting();
+  // The page that is open now was loaded without us: kept here, the app opens without internet from the second time on.
+  e.waitUntil(fetch('/').then(keepPage).catch(() => {}));
+});
 self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches
@@ -18,7 +22,8 @@ self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url);
   if (url.origin !== location.origin || url.pathname.startsWith('/api/')) return;
   if (e.request.method === 'POST' && url.pathname === '/share') return void e.respondWith(takeShared(e.request));
-  if (e.request.method !== 'GET') return;
+  // no-store: the app asks whether there is a new version (hasNewVersion), which a saved copy cannot know.
+  if (e.request.method !== 'GET' || e.request.cache === 'no-store') return;
   const save = (key, res) => {
     if (res.ok) {
       const copy = res.clone();
@@ -28,13 +33,19 @@ self.addEventListener('fetch', (e) => {
   };
   // Built files carry the version in their name: a saved copy is always right.
   if (url.pathname.startsWith('/assets/')) {
-    e.respondWith(caches.match(e.request).then((hit) => hit ?? fetch(e.request).then((res) => save(e.request, res))));
+    e.respondWith(caches.match(e.request).then((hit) => hit ?? fetch(e.request).then((res) => (isPage(res) ? new Response(null, { status: 404 }) : save(e.request, res)))));
     return;
   }
   const page = e.request.mode === 'navigate';
   const key = page ? '/' : e.request;
   const saved = () => caches.match(key);
-  const fresh = fetch(e.request).then((res) => save(key, res));
+  const fresh = fetch(e.request).then((res) => {
+    if (!page) return save(key, res);
+    // Too many requests today, or the server is ill: the app says so in the person's language, an error page does not.
+    if (res.status === 429 || res.status >= 500) return saved().then((hit) => hit ?? res);
+    e.waitUntil(keepPage(res.clone()).catch(() => {}));
+    return res;
+  });
   e.waitUntil(fresh.catch(() => {}));
   // Icons and flags: the saved copy at once, renewed for the next time.
   if (!page) return void e.respondWith(saved().then((hit) => hit ?? fresh));
@@ -43,6 +54,26 @@ self.addEventListener('fetch', (e) => {
   const late = new Promise((go) => setTimeout(go, 4000)).then(saved).then((hit) => hit ?? fresh);
   e.respondWith(Promise.race([fresh, late]).catch(() => saved().then((hit) => hit ?? Response.error())));
 });
+
+/** A script or style the server does not have (it is of another version) is answered with the page: never to be kept in its place. */
+const isPage = (res) => (res.headers.get('content-type') ?? '').startsWith('text/html');
+
+/**
+ * Keeps a page only together with the scripts and styles it names: what opens without internet
+ * has to fit together. Then those of the version before go, or the phone would fill up with every update.
+ */
+async function keepPage(res) {
+  if (!res.ok || !isPage(res)) return;
+  const box = await caches.open(CACHE);
+  const had = (await box.keys()).map((r) => new URL(r.url).pathname);
+  const html = await res.clone().text();
+  const need = [...new Set(html.match(/\/(assets\/[^"]+|theme\.js)/g))];
+  const files = await Promise.all(need.filter((n) => !had.includes(n)).map(async (n) => [n, await fetch(n)]));
+  if (files.some(([, f]) => !f.ok || isPage(f))) return; // the server is between two versions: next time
+  const before = await (await box.match('/'))?.text();
+  for (const [n, f] of [...files, ['/', res]]) await box.put(n, f);
+  if (html !== before) for (const p of had) if (p.startsWith('/assets/') && !need.includes(p)) await box.delete(p);
+}
 
 async function takeShared(request) {
   const form = await request.formData();

@@ -26,6 +26,7 @@ CREATE TABLE users (
 );
 CREATE INDEX users_role ON users(role, id);
 CREATE INDEX users_manager ON users(manager_id) WHERE manager_id IS NOT NULL;
+CREATE INDEX users_erased ON users(id) WHERE erased_at IS NOT NULL;
 
 CREATE TABLE sessions (
   token_hash TEXT PRIMARY KEY,
@@ -181,6 +182,7 @@ CREATE INDEX applications_user ON applications(user_id, updated_at);
 CREATE INDEX applications_status ON applications(status, send_by);
 CREATE INDEX applications_staff ON applications(staff_id, status);
 CREATE INDEX applications_university ON applications(university_id, status);
+CREATE INDEX applications_close ON applications(close_on, id) WHERE sent_at IS NULL;
 
 -- Which document stands at which line of the checklist; replaced ones stay for the record.
 CREATE TABLE application_docs (
@@ -245,7 +247,8 @@ CREATE TABLE messages (
   created_at     TEXT NOT NULL DEFAULT (datetime('now'))
 );
 CREATE INDEX messages_student ON messages(student_id, id);
-CREATE INDEX messages_unread ON messages(student_id) WHERE read_at IS NULL;
+-- "Anything unread for me?" is asked by every open window twice a minute: it must not read what the other side has not read.
+CREATE INDEX messages_unread ON messages(staff, student_id) WHERE read_at IS NULL;
 
 CREATE TABLE notifications (
   id         INTEGER PRIMARY KEY,

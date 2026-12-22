@@ -25,32 +25,34 @@ function clean(v: unknown): University {
 const slugOf = async (c: Ctx, id: number) =>
   (await first<{ slug: string }>(c.env.DB, 'SELECT slug FROM universities WHERE id = ?', id))?.slug ?? bad('not_found', 404);
 
-/** A change and its line in the log, both or neither. */
-async function save(c: Ctx, ref: string, change: D1PreparedStatement) {
+/** A change and its line in the log, both or neither. `id`: of the university that was there before. */
+async function save(c: Ctx, ref: string, change: D1PreparedStatement, id = 0) {
   try {
     return (await c.env.DB.batch([change, logOrUndo(c, 'catalog', { ref })]))[0];
   } catch (err) {
     const msg = String(err);
     if (/UNIQUE constraint failed: universities\.slug/.test(msg)) bad('slug_taken', 409);
     if (/FOREIGN KEY constraint failed/.test(msg)) bad('in_use', 409);
-    // Deleted since we looked it up.
-    if (undone(err)) bad('not_found', 404);
+    if (undone(err)) (await first(c.env.DB, 'SELECT 1 FROM universities WHERE id = ?', id)) ? bad('changed', 409) : bad('not_found', 404);
     throw err;
   }
 }
+/** `updated_at` of what the page showed: whoever was quicker is not overwritten unseen. */
+const seenAt = (b: { was?: unknown } | null) => (typeof b?.was === 'string' ? b.was : null);
 
 /** Drafts follow the catalog. Those that go on to another start: their students hear of it right away. */
 const refresh = (c: Ctx, id?: number) => later(c, refreshDrafts(c.env, id).then((told) => (told.length ? deliver(c, told) : null)));
 
 app.get('/universities', async (c) => {
-  const rows = await all<{ id: number; slug: string; name: string; country: string; city: string; active: number; checked_at: string; checked_by: 'staff' | null; edited: number; programs: number; applications: number }>(
+  const rows = await all<{ id: number; slug: string; name: string; name_local: string | null; aliases: string; country: string; city: string; active: number; checked_at: string; checked_by: 'staff' | null; edited: number; programs: number; applications: number }>(
     c.env.DB,
-    `SELECT u.id, u.slug, json_extract(u.data, '$.name') AS name, u.country, json_extract(u.data, '$.city') AS city, u.active, u.checked_at,
+    `SELECT u.id, u.slug, json_extract(u.data, '$.name') AS name, json_extract(u.data, '$.name_local') AS name_local, json_extract(u.data, '$.aliases') AS aliases,
+            u.country, json_extract(u.data, '$.city') AS city, u.active, u.checked_at,
             json_extract(u.data, '$.checked_by') AS checked_by, u.edited_by IS NOT NULL AS edited, json_array_length(u.data, '$.programs') AS programs,
             (SELECT count(*) FROM applications a WHERE a.university_id = u.id) AS applications
        FROM universities u ORDER BY u.country, name`,
   );
-  return c.json({ universities: rows.map((r) => ({ ...r, active: !!r.active, edited: !!r.edited, checked_by: r.checked_by ?? undefined })) });
+  return c.json({ universities: rows.map((r) => ({ ...r, name_local: r.name_local ?? undefined, aliases: JSON.parse(r.aliases) as string[], active: !!r.active, edited: !!r.edited, checked_by: r.checked_by ?? undefined })) });
 });
 
 app.get('/universities/:id', async (c) => {
@@ -93,9 +95,10 @@ app.put('/universities/:id', async (c) => {
       c.env.DB,
       // Only hidden or shown: the document is still ours, and a new catalog file may go on updating it.
       `UPDATE universities SET slug = ?1, country = ?2, active = coalesce(?3, active), checked_at = ?4,
-              edited_by = CASE WHEN data = ?5 THEN edited_by ELSE ?6 END, data = ?5, updated_at = datetime('now') WHERE id = ?7`,
-      u.slug, u.country, typeof b.active === 'boolean' ? Number(b.active) : null, u.checked_at, JSON.stringify(u), c.get('user').id, id,
+              edited_by = CASE WHEN data = ?5 THEN edited_by ELSE ?6 END, data = ?5, updated_at = datetime('now') WHERE id = ?7 AND coalesce(updated_at = ?8, 1)`,
+      u.slug, u.country, typeof b.active === 'boolean' ? Number(b.active) : null, u.checked_at, JSON.stringify(u), c.get('user').id, id, seenAt(b),
     ),
+    id,
   );
   await refresh(c, id);
   return c.json({ ok: true });
@@ -163,9 +166,11 @@ app.get('/catalog/export', async (c) => {
 export const staffUniversities = new Hono<Env>().post('/:id/checked', staffOnly, async (c) => {
   const id = paramId(c);
   const today = tashkentToday();
+  const was = seenAt(await c.req.json<{ was?: unknown }>().catch(() => null));
   await save(
     c, `${await slugOf(c, id)}: checked`,
-    stmt(c.env.DB, `UPDATE universities SET checked_at = ?1, data = json_set(data, '$.checked_at', ?1, '$.checked_by', 'staff'), updated_at = datetime('now') WHERE id = ?2`, today, id),
+    stmt(c.env.DB, `UPDATE universities SET checked_at = ?1, data = json_set(data, '$.checked_at', ?1, '$.checked_by', 'staff'), updated_at = datetime('now') WHERE id = ?2 AND coalesce(updated_at = ?3, 1)`, today, id, was),
+    id,
   );
   return c.json({ ok: true, checked_at: today });
 });

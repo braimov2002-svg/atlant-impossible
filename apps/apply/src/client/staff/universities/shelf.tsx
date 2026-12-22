@@ -8,8 +8,8 @@ import { confirm, Menu, Sheet, toast } from '../../ui/float';
 import { Btn } from '../../ui/kit';
 import { fileOf, refresh, type UniFile } from './check';
 
-/** The menu for the head of the page; `onGone` leads away from what was deleted. */
-export function useShelf(file: UniFile | null, apps: number, onGone: () => void) {
+/** The menu for the head of the page; `onGone` leads away from what was deleted, `onWrong` shows what the server does not take. */
+export function useShelf(file: UniFile | null, apps: number, onGone: () => void, onWrong: (problems: string[]) => void) {
   const t = useT(unis);
   const say = useErrorText();
   const act = useAction();
@@ -21,11 +21,12 @@ export function useShelf(file: UniFile | null, apps: number, onGone: () => void)
       try {
         // As it stands on the server: what is being typed here is not saved along with it.
         const now = await api<UniFile>('GET', fileOf(id));
-        await api('PUT', fileOf(id), { data: now.data, active: on });
+        await api('PUT', fileOf(id), { data: now.data, active: on, was: now.updated_at });
         put<UniFile>(fileOf(id), { ...now, active: on });
         setUsed(false);
         toast(t(on ? 'unhide_done' : 'hide_done'));
       } catch (e) {
+        if (e instanceof ApiError && e.code === 'invalid_university') onWrong(e.data.problems);
         toast(say(e), { tone: 'bad' });
       }
       // Also when it failed: perhaps only the answer did not arrive.

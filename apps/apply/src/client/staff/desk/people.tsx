@@ -1,7 +1,7 @@
 // The people of a case: the student with every way to reach them, and who of us keeps it.
 import { useState, type ReactNode } from 'react';
 import type { AppDetail, Person, StudentDetail, Thread } from '../../../shared/types';
-import { api } from '../../api';
+import { api, ApiError } from '../../api';
 import { useFmt, useMe, useT } from '../../context';
 import { invalidate, useAction, useGet, type Query } from '../../data';
 import { desk } from '../../i18n/desk';
@@ -30,7 +30,7 @@ function Reach({ who, open }: { who: StudentDetail; open: (o: Open) => void }) {
   const t = useT(desk);
   const f = useFmt();
   const line = (icon: IconName, what: string, text: string, href?: string, shown: ReactNode = text) => text && (
-    <li><Icon name={icon} size={20} />{href ? <a className="link" href={href} target={href.startsWith('http') ? '_blank' : undefined} rel="noreferrer">{shown}</a> : <span>{shown}</span>}<CopyBtn text={text} label={t('copy_of', { what })} /></li>
+    <li><Icon name={icon} size={20} />{href ? <a className="link dk-tap" href={href} target={href.startsWith('http') ? '_blank' : undefined} rel="noreferrer">{shown}</a> : <span>{shown}</span>}<CopyBtn text={text} label={t('copy_of', { what })} /></li>
   );
   const p = who.profile.person;
   const phone = who.phone || p.phone;
@@ -77,9 +77,16 @@ export function KeeperPart({ a, open }: { a: AppDetail; open: (o: Open) => void 
   const take = async () => {
     if (a.staff && !(await confirm({ title: t('take_q'), text: t('take_text', { name: a.staff.name }), yes: t('take'), no: t('cancel') }))) return;
     await run(async () => {
-      await api('PATCH', `/applications/${a.id}/work`, { staff_id: me.id });
+      // The server gives it to whoever asks last, so a colleague who was quicker by a moment is noticed here.
+      const now = await api<AppDetail>('GET', `/applications/${a.id}`).catch((x: unknown) => {
+        if (x instanceof ApiError && x.code === 'not_found') return null;
+        throw x;
+      });
+      const late = !now || (now.staff && now.staff.id !== a.staff?.id && now.staff.id !== me.id);
+      if (!late) await api('PATCH', `/applications/${a.id}/work`, { staff_id: me.id });
       invalidate();
-      toast(t('taken'));
+      if (!late) toast(t('taken'));
+      else if (now) toast(t('take_late', { name: now.staff!.name }), { tone: 'warn' });
     });
   };
   return (

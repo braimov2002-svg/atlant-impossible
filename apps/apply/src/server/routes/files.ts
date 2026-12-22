@@ -3,7 +3,7 @@
 // has much to do: on the free plan each has ten milliseconds.
 import { Hono } from 'hono';
 import { FILE_MAX, FILE_PART } from '../../shared/limits';
-import { limit } from '../access';
+import { limit, lookedAfter } from '../access';
 import { callerKey } from '../auth';
 import { all, bad, first, paramId, type Ctx, type Env } from '../db';
 import { beginFile, dropFiles, FREE, putPart, type FileRow } from '../files';
@@ -12,6 +12,8 @@ const app = new Hono<Env>();
 
 /** What students may upload from one place in a day, in KB: accounts cost nothing, and a stranger with many of them would leave no room for the others. */
 const MAX_DAY = 200 * 1024;
+/** So large may the free database become with the papers of strangers. The rest is for our staff and whoever they look after. */
+const MAX_STRANGERS = 360 * 1024 * 1024;
 
 async function piece(c: Ctx) {
   // Too big for a piece: not even read.
@@ -36,7 +38,10 @@ app.post('/', async (c) => {
   if (size > FILE_MAX) bad('file_big', 413);
   const head = await piece(c);
   await limit(db, `upload:${me.id}`, me.role === 'student' ? 60 : 600, 60);
-  if (me.role === 'student' && !c.env.FILES) await limit(db, await callerKey(c, 'bytes'), MAX_DAY, 24 * 60, { by: Math.ceil(size / 1024), code: 'day_full' });
+  if (me.role === 'student' && !c.env.FILES) {
+    if (c.get('size') > MAX_STRANGERS && !(await lookedAfter(c))) bad('no_room', 503);
+    await limit(db, await callerKey(c, 'bytes'), MAX_DAY, 24 * 60, { by: Math.ceil(size / 1024), code: 'day_full' });
+  }
   // What was given up on the way makes room for the next one.
   await dropFiles(c.env, await all<FileRow>(
     db, `SELECT id, parts, store FROM files f WHERE user_id = ?1 AND uploaded_by = ?1 AND created_at < datetime('now', '-3 hours') AND ${FREE}`, me.id,

@@ -5,7 +5,7 @@ import type { Lang } from '../../shared/names';
 import { useT } from '../context';
 import { translator } from '../i18n';
 import { common } from '../i18n/common';
-import { useGuard } from '../router';
+import { cover, useGuard } from '../router';
 import { Btn, Icon, IconBtn, type Tone } from './kit';
 import type { IconName } from './icons';
 
@@ -13,15 +13,17 @@ import type { IconName } from './icons';
 
 /**
  * A panel over the page: rises from the bottom of a phone, stands in the middle of a
- * computer screen. Esc, «back» on Android and a press beside it close it. With a keyboard at
+ * computer screen. Esc, «back» and a press beside it close it. With a keyboard at
  * hand the cursor goes to what is marked `data-first`; otherwise reading begins at the title.
+ * `routed`: it was opened with an address of its own, so «back» closes it without our doing.
  */
-export function Sheet({ title, onClose, children, foot, wide, tall }: { title: ReactNode; onClose: () => void; children: ReactNode; foot?: ReactNode; wide?: boolean; tall?: boolean }) {
+export function Sheet({ title, onClose, children, foot, wide, tall, routed }: { title: ReactNode; onClose: () => void; children: ReactNode; foot?: ReactNode; wide?: boolean; tall?: boolean; routed?: boolean }) {
   const t = useT(common);
   const ref = useRef<HTMLDialogElement>(null);
   const id = useId();
   const close = useRef(onClose);
   close.current = onClose;
+  useEffect(() => (routed ? undefined : cover(() => close.current())), [routed]);
   useEffect(() => {
     const d = ref.current!;
     const from = document.activeElement as HTMLElement | null;

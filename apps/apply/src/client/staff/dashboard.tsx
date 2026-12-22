@@ -6,7 +6,7 @@ import { useGet } from '../data';
 import { desk } from '../i18n/desk';
 import { Link } from '../router';
 import type { IconName } from '../ui/icons';
-import { Btn, Icon, Page, Row, Rows, Section, Show } from '../ui/kit';
+import { Btn, ErrorLine, Icon, Page, Row, Rows, Section, Show } from '../ui/kit';
 import { useMedia } from '../ui/media';
 import { Closing } from './desk/closing';
 import { FirstDay, FirstDayStaff } from './desk/first';
@@ -29,7 +29,7 @@ export default function DashboardPage() {
   return (
     <Page title={t('home')} aside={wide && side}>
       <Show q={q} lines={9}>
-        {(d) => (quiet ? me.role === 'admin' ? <FirstDay students={d.counts.students} otherwise={<Now d={d} />} /> : <FirstDayStaff /> : (
+        {(d) => (quiet ? me.role === 'admin' ? <FirstDay students={d.students ?? 0} otherwise={<Now d={d} />} /> : <FirstDayStaff /> : (
           <div className="dk-today">
             <Now d={d} />
             {d.urgent.length > 1 && (
@@ -76,9 +76,11 @@ function Now({ d }: { d: Dashboard }) {
 function Side({ d: { counts: n, stale } }: { d: Dashboard }) {
   const t = useT(desk);
   const f = useFmt();
-  const letters = useGet<{ letters: (Letter & { student: Person })[] }>(n.letters ? '/letters' : null).data?.letters;
+  const { data, error } = useGet<{ letters: (Letter & { student: Person })[] }>(n.letters ? '/letters' : null);
+  const letters = data?.letters ?? [];
   const [open, setOpen] = useState<Dashboard['stale'][number]>();
   const [all, setAll] = useState(false);
+  const [allLetters, setAllLetters] = useState(false);
   const line = (key: 'talks' | 'asks', icon: IconName, to: string, count: number) => count > 0 && <Row to={to} lead={<Icon name={icon} size={24} />} title={t(`wait_${key}`, { n: count })} />;
   const FEW = 5;
   return (
@@ -86,23 +88,24 @@ function Side({ d: { counts: n, stale } }: { d: Dashboard }) {
       {n.letters + n.threads + n.requests > 0 && (
         <Section title={t('waits')}>
           <Rows>
-            {letters?.slice(0, FEW).map((l) => (
+            {(allLetters ? letters : letters.slice(0, FEW)).map((l) => (
               <Row
                 key={l.id} to={l.application_id ? `/staff/queue/${l.application_id}` : `/staff/students/${l.student.id}`} lead={<Icon name="envelope-simple" size={24} />}
                 title={l.subject || t('no_subject')} sub={<>{t('wait_letter', { name: l.student.name })}<br />{l.from}</>}
               />
             ))}
-            {letters && letters.length > FEW && <li className="row"><span className="muted">{t('wait_letters_more', { n: letters.length - FEW })}</span></li>}
+            {letters.length > FEW && !allLetters && <li className="dk-more"><Btn kind="quiet" size="s" onClick={() => setAllLetters(true)}>{t('see_all', { n: letters.length })}</Btn></li>}
             {line('talks', 'chat-circle-text', '/staff/messages', n.threads)}
             {line('asks', 'tray', '/staff/requests', n.requests)}
           </Rows>
+          <ErrorLine error={error} />
         </Section>
       )}
       {stale.length > 0 && (
         <Section title={t('old_unis')}>
           <p className="muted dk-hint">{t('old_unis_text')}</p>
           <Rows>{(all ? stale : stale.slice(0, FEW)).map((u) => <Row key={u.id} onClick={() => setOpen(u)} title={u.name} sub={t('old_uni', { day: f.day(u.checked_at) })} />)}</Rows>
-          {stale.length > FEW && !all && <Btn kind="quiet" size="s" onClick={() => setAll(true)}>{t('see_all', { n: stale.length })}</Btn>}
+          {stale.length > FEW && !all && <div className="dk-more"><Btn kind="quiet" size="s" onClick={() => setAll(true)}>{t('see_all', { n: stale.length })}</Btn></div>}
         </Section>
       )}
       {open && <CompareSheet id={open.id} name={open.name} onClose={() => setOpen(undefined)} />}

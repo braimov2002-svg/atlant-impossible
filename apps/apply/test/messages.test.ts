@@ -4,7 +4,7 @@ import { noticeStmt } from '../src/server/notices';
 import { pulseSql } from '../src/server/routes/notifications';
 import { putSetting } from '../src/server/settings';
 import type { Message, Notice, Pulse } from '../src/shared/types';
-import { addUniversity, addUser, env, many, one, person, startDb, stopDb } from './helpers';
+import { addUniversity, addUser, env, holding, many, one, person, startDb, stopDb } from './helpers';
 
 type Someone = Awaited<ReturnType<typeof person>>;
 let admin: Someone, keeper: Someone, manager: Someone, other: Someone;
@@ -101,13 +101,42 @@ describe('the conversation', () => {
 
   it('a student writes at most 60 messages an hour, our staff as many as they need', async () => {
     await say(student, 'the first');
-    expect(await one(`SELECT n, round((julianday(until) - julianday('now')) * 24 * 60) AS minutes FROM attempts`)).toEqual({ n: 1, minutes: 60 });
-    await sql('UPDATE attempts SET n = 59');
+    expect(await many(`SELECT n, round((julianday(until) - julianday('now')) * 24 * 60) AS minutes FROM attempts WHERE key LIKE 'message:%'`)).toEqual([{ n: 1, minutes: 60 }]);
+    await sql(`UPDATE attempts SET n = 59 WHERE key LIKE 'message:%'`);
     expect((await say(student, 'the 60th')).status).toBe(200);
     expect(await say(student, 'the 61st')).toEqual({ status: 429, body: { error: 'too_many' } });
     expect((await say(managed, 'somebody else')).status).toBe(200);
     await sql(`INSERT INTO attempts (key, n, until) VALUES (?, 1000, datetime('now', '+30 minutes'))`, `message:${keeper.id}`);
     expect((await answer('ok')).status).toBe(200);
+  });
+
+  it('strangers with many accounts cannot fill the database: 5 MB a day over one connection, not counting whoever our staff look after', async () => {
+    const [a, b] = [await person({ email: 'stranger1@example.com' }), await person({ email: 'stranger2@example.com' })];
+    // Three bytes a letter.
+    const long = (who: Someone, ip = '192.0.2.10') => who.c('POST', '/messages', { body: '한'.repeat(4000) }, { 'cf-connecting-ip': ip });
+    expect((await long(a)).status).toBe(200);
+    expect(await many(`SELECT n FROM attempts WHERE key LIKE 'words:%'`)).toEqual([{ n: 12 }]);
+    await sql(`UPDATE attempts SET n = 4990 WHERE key LIKE 'words:%'`);
+    expect(await long(b)).toEqual({ status: 429, body: { error: 'day_full' } });
+    expect(await one('SELECT count(*) AS n FROM messages')).toEqual({ n: 1 });
+    // Many people have the same address at a mobile operator.
+    for (const who of [student, managed]) expect((await long(who)).status).toBe(200);
+    expect((await long(b, '192.0.2.11')).status).toBe(200);
+  });
+
+  it('the last part of the database is for our staff and whoever they look after', async () => {
+    const stranger = await person({ email: 'stranger3@example.com' });
+    expect((await holding(459, () => say(stranger, 'Salom'))).status).toBe(200);
+    await holding(461, async () => {
+      for (const [method, path, body] of [['POST', '/messages', { body: 'x' }], ['PATCH', '/profile', { person: { surname: 'KARIMOV' } }], ['POST', '/requests', { name: 'Riga Stradins' }]] as const) {
+        expect(await stranger.c(method, path, body), path).toEqual({ status: 503, body: { error: 'full' } });
+      }
+      // Reading goes on, and so does deleting, which makes room.
+      expect((await stranger.c('GET', '/messages')).status).toBe(200);
+      expect((await stranger.c('DELETE', '/requests/1')).status).toBe(404);
+      for (const who of [student, managed]) expect((await say(who, 'Savol')).status).toBe(200);
+      expect((await answer('Javob')).status).toBe(200);
+    });
   });
 
   it('the conversation or an application of another student is not found', async () => {
@@ -347,7 +376,7 @@ describe('the pulse', () => {
   };
 
   it('counts for a student what is unread', async () => {
-    expect(await pulse(student)).toEqual({ notices: 0, messages: 0, stamp: expect.any(String) });
+    expect(await pulse(student)).toEqual({ notices: 0, newest: 0, messages: 0, stamp: expect.any(String), me: student.id });
     await answer('1');
     await answer('2');
     await say(student, 'mine');
@@ -449,12 +478,42 @@ describe('the pulse', () => {
     expect((await pulse(keeper)).stamp).toMatch(/^[0-9a-f]{16}$/);
   });
 
+  it('stays cheap however much is unread: every open window asks twice a minute', async () => {
+    const fill = (table: string, columns: string, values: string) =>
+      sql(`WITH RECURSIVE n(i) AS (SELECT 1 UNION ALL SELECT i + 1 FROM n WHERE i < 3000) INSERT INTO ${table} (${columns}) SELECT ${values} FROM n`);
+    // Accounts that a stranger has made, with one word each.
+    await fill('users', 'email, name', `'crowd' || i || '@example.com', 'x'`);
+    try {
+      await sql(`INSERT INTO messages (student_id, author_id, staff, body) SELECT id, id, 0, 'x' FROM users WHERE email LIKE 'crowd%'`);
+      await fill('messages', 'student_id, author_id, staff, body', `${student.id}, ${student.id}, 0, 'x'`);
+      // Students do not read everything either.
+      for (const s of [student, managed]) await fill('messages', 'student_id, author_id, staff, body', `${s.id}, ${keeper.id}, 1, 'x'`);
+      await fill('requests', 'user_id, name', `${student.id}, 'x'`);
+      for (const who of [admin, keeper, student]) await fill('notifications', 'user_id, kind, params, link', `${who.id}, 'note', '{}', '/'`);
+      for (const [who, role] of [[admin, 'admin'], [keeper, 'staff'], [student, 'student']] as const) {
+        const { sql: q, params } = pulseSql({ id: who.id, role } as User);
+        expect((await env.DB.prepare(q).bind(...params).all()).meta.rows_read, role).toBeLessThan(1000);
+      }
+      // Beyond 99 the app shows 99+.
+      expect(await pulse(admin)).toMatchObject({ notices: 100, messages: 100, requests: 100 });
+      // The crowd does not hide whoever was there before it.
+      expect(await pulse(keeper)).toMatchObject({ messages: 1 });
+      // And the next notification is still seen: the desktop program tells of it.
+      const { notices, newest } = await pulse(student);
+      await noticeStmt(env.DB, { to: student.id, kind: 'note', params: {}, link: '/' }).run();
+      const next = await pulse(student);
+      expect([notices, next.notices, next.newest > newest]).toEqual([100, 100, true]);
+    } finally {
+      for (const q of ['requests', 'messages', `users WHERE email LIKE 'crowd%'`]) await sql(`DELETE FROM ${q}`);
+    }
+  });
+
   it('never reads a whole table', async () => {
     for (const role of ['student', 'staff', 'admin'] as const) {
       const { sql: q, params } = pulseSql({ id: 1, role } as User);
       const plan = (await env.DB.prepare(`EXPLAIN QUERY PLAN ${q}`).bind(...params).all<{ detail: string }>()).results.map((x) => x.detail);
       expect(plan.length).toBeGreaterThan(5);
-      expect(plan.filter((x) => /^SCAN (?!CONSTANT)/.test(x) && !/USING (COVERING )?INDEX/.test(x)), role).toEqual([]);
+      expect(plan.filter((x) => /^SCAN (?!CONSTANT|\(subquery|w$)/.test(x) && !/USING (COVERING )?INDEX/.test(x)), role).toEqual([]);
     }
   });
 });

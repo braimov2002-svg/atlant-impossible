@@ -81,6 +81,19 @@ describe('a draft', () => {
     expect((await s.c('POST', '/applications', { university_id: u, program_code: 'bachelor-en' })).status).toBe(404);
   });
 
+  it('its copy of the program counts among what one connection may write in a day', async () => {
+    const [s, managed] = [await person({ email: `s${++n}@example.com` }), await person({ email: `s${++n}@example.com`, manager: staff.id })];
+    await env.DB.prepare('DELETE FROM attempts').run();
+    const id = await apply(s.c, await uni());
+    const { size } = (await one<{ size: number }>('SELECT length(program) AS size FROM applications WHERE id = ?', id))!;
+    expect(size).toBeGreaterThan(500);
+    expect(await one(`SELECT n FROM attempts WHERE key LIKE 'words:%'`)).toEqual({ n: Math.ceil(size / 1024) });
+    await env.DB.prepare(`UPDATE attempts SET n = 5000 WHERE key LIKE 'words:%'`).run();
+    expect(await s.c('POST', '/applications', { university_id: await uni(), program_code: 'bachelor-en' })).toEqual({ status: 429, body: { error: 'day_full' } });
+    expect(await apply(managed.c, await uni())).toBeGreaterThan(0);
+    await env.DB.prepare('DELETE FROM attempts').run();
+  });
+
   it('moves to another intake, takes a major and a note, and can be thrown away', async () => {
     const s = await ready();
     const far = { term: month(400), close: addDays(today, 260), sure: false };

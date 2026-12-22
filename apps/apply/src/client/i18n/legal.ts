@@ -187,26 +187,29 @@ Parents may ask to see, correct or erase the data of their child. Please contact
   p_device: ['Qurilmangizda nima qoladi', 'Что остаётся на вашем устройстве', 'What stays on your device'],
   p_device_text: [
     `- Kirganingizni eslab qoladigan kuki (cookie). Hisobdan chiqsangiz yoki 90 kun kirmasangiz, u ishlamay qoladi. Sizni kuzatish uchun kuki ishlatmaymiz.
+- Hisobingizga shu qurilmadan avval kirilganini bir yil eslab turadigan kuki. U tufayli boshqalar parolingizni topishga urinsa ham, siz bu yerdan kira olasiz.
 - Siz tanlagan til va ko'rinish, bildirishnoma shu qurilmada qaysi hisobga yoqilgani.
 - Kirish yoki ro'yxatdan o'tish sahifasida yozgan ismingiz va emailingiz, hisobga kirguningizcha yoki sahifani yopguningizcha.
 - Ilovaning o'z fayllari, tez va yomon aloqada ham ochilishi uchun. Ularda siz haqingizda hech narsa yo'q.
-- Boshqa ilovadan shu yerga yuborgan faylingiz, uni hujjatlaringizga qo'shguningizcha.
+- Boshqa ilovadan shu yerga yuborgan faylingiz, uni hujjatlaringizga qo'shguningizcha yoki hisobdan chiqquningizcha.
 - Ro'yxatdan o'tishdan oldin bergan javoblaringiz. Ular faqat shu qurilmada turadi, ro'yxatdan o'tganingizda profilingizga o'tadi.
 
 Bildirishnoma signalini qurilmangizga Google, Apple, Microsoft yoki Mozilla yetkazadi. Signalning o'zida siz haqingizda hech narsa yo'q.`,
     `- Файл cookie, благодаря которому вы остаётесь в аккаунте. Он перестаёт действовать, когда вы выходите или не заходите 90 дней. Для слежки такие файлы мы не используем.
+- Файл cookie, который год помнит, что с этого устройства уже входили в ваш аккаунт. Благодаря ему вы войдёте отсюда, даже если кто-то другой подбирает ваш пароль.
 - Выбранные вами язык и оформление, а также для какого аккаунта здесь включены уведомления.
 - Имя и почта, которые вы набрали при входе или регистрации, пока вы не войдёте или не закроете страницу.
 - Файлы самого приложения, чтобы оно открывалось быстро и при плохой связи. О вас в них ничего нет.
-- Файл, который вы отправили сюда из другого приложения, пока не добавите его в документы.
+- Файл, который вы отправили сюда из другого приложения, пока не добавите его в документы или не выйдете из аккаунта.
 - Ответы, которые вы дали до регистрации. Они хранятся только на этом устройстве, а после регистрации переходят в ваш профиль.
 
 Сигнал об уведомлении доставляет на устройство Google, Apple, Microsoft или Mozilla. В самом сигнале о вас ничего нет.`,
     `- A cookie that keeps you signed in. It stops working when you sign out or stay away for 90 days. We use no cookies to track you.
+- A cookie that remembers for a year that somebody signed in to your account on this device. Thanks to it you can sign in here even while others are guessing your password.
 - The language and appearance you chose, and which account has notifications switched on here.
 - The name and email you typed to sign in or up, until you are in or close the page.
 - The files of the app itself, so that it opens fast even on a bad connection. They say nothing about you.
-- A file you sent here from another app, until you add it to your documents.
+- A file you sent here from another app, until you add it to your documents or sign out.
 - The answers you gave before signing up. They stay on this device only, and go into your profile when you sign up.
 
 The signal for a notification is delivered to your device by Google, Apple, Microsoft or Mozilla. The signal itself says nothing about you.`,

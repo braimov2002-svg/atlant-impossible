@@ -1,3 +1,4 @@
+# No longer life for /assets/*: a script that is missing around an update is answered with the page, which a phone would then keep in its place for a year.
 /*
   content-security-policy: default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; frame-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
   x-content-type-options: nosniff
@@ -6,6 +7,3 @@
   permissions-policy: camera=(self), geolocation=(), microphone=(), payment=()
   strict-transport-security: max-age=31536000; includeSubDomains
   cache-control: no-cache
-/assets/*
-  ! cache-control
-  cache-control: public, max-age=31536000, immutable

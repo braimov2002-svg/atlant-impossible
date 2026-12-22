@@ -137,7 +137,7 @@ function One({ u, catalog, profile, known }: { u: CatalogUniversity; catalog: Ca
   if (wide) return <div className="with-aside pl-ahead"><aside className="aside"><div className="pl-column stack g32">{answer}{costs}</div></aside><div className="stack g48">{main}</div></div>;
   const door = words.door(ev);
   return (
-    <div>
+    <div className="pl-text">
       <div className="stack g32">{main}</div>
       {student && step && (
         <div className={`pl-dock ${user ? '' : 'guest'}`}>
@@ -155,7 +155,7 @@ function Bare({ u }: { u: CatalogUniversity }) {
   const t = useT(places);
   const student = !user || user.role === 'student';
   return (
-    <div className="stack g32">
+    <div className="stack g32 pl-text">
       <div className="stack g20"><Head u={u} /><About u={u} /></div>
       <Empty icon="hourglass" title={t('no_ways')} action={student && <Btn to={askAt(u.name, !user)}>{t('end_btn')}</Btn>}>{student && t('no_ways_text')}</Empty>
       <Sources u={u} />

@@ -7,7 +7,7 @@ import { DOC_TYPES, type DocType } from '../../shared/names';
 import { canMove, isDecision, STATUSES, type Status } from '../../shared/status';
 import { limit, logAccess, logStmt, needApplication } from '../access';
 import { appDetail, appRows, briefOf, datesOf, dueDay, move, neededBy, programOf, setSql, snapshotOf, useDocs, type Fields } from '../apps';
-import { staffOnly, studentOnly } from '../auth';
+import { share, staffOnly, studentOnly } from '../auth';
 import { openMaybe, sealText } from '../crypto';
 import { all, bad, badWith, body, cut, day, first, idOf, link, longText, paramId, parse, stamp, stmt, text, type Body, type Ctx, type Env } from '../db';
 import { deliver, noticeStmt, staffFor, type NewNotice } from '../notices';
@@ -43,12 +43,14 @@ app.post('/', studentOnly, async (c) => {
   const studies = (await readStudies(db, [me.id])).get(me.id)!;
   const term = wanted || aimFor(program, studies, today, rules)?.term || '';
   const d = datesOf(program, term, rules);
+  const copy = JSON.stringify(program);
+  await share(c, copy);
   try {
     const res = await stmt(
       db,
       `INSERT INTO applications (user_id, university_id, program_code, term, major, uni, program, close_on, close_sure, send_by)
        SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, ? WHERE (SELECT count(*) FROM applications WHERE user_id = ? AND status = 'draft') < 40`,
-      me.id, uid, program.code, term, text(b.major, 120), JSON.stringify(briefOf(uid, u)), JSON.stringify(program), d.close_on, d.close_sure ? 1 : 0, d.send_by, me.id,
+      me.id, uid, program.code, term, text(b.major, 120), JSON.stringify(briefOf(uid, u)), copy, d.close_on, d.close_sure ? 1 : 0, d.send_by, me.id,
     ).run();
     if (!res.meta.changes) bad('too_many_drafts', 409);
     return c.json({ id: res.meta.last_row_id });

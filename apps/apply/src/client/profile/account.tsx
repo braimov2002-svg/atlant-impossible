@@ -4,7 +4,7 @@ import { isFinal } from '../../shared/status';
 import type { AppRow } from '../../shared/types';
 import { api, ApiError, SIGNED_OUT } from '../api';
 import { useApp, useErrorText, useMe, useT } from '../context';
-import { useAction, useGet } from '../data';
+import { forgetShared, useAction, useGet } from '../data';
 import { errors } from '../i18n/errors';
 import { settings } from '../i18n/settings';
 import { pushStop } from '../push';
@@ -90,9 +90,10 @@ export function DeleteSheet({ onClose }: { onClose: () => void }) {
     void run(async () => {
       await api('POST', '/auth/delete', me.has_password ? { password: typed } : { confirm: typed.trim() });
       // Its sign-in went with it. The page changes before this device is tidied up, or the sign-in page would open in between.
-      window.dispatchEvent(new Event(SIGNED_OUT));
+      window.dispatchEvent(new CustomEvent(SIGNED_OUT, { detail: 'gone' }));
       await go('/', { replace: true });
       toast(t('deleted'));
+      await forgetShared().catch(() => {});
       await pushStop();
     });
   };

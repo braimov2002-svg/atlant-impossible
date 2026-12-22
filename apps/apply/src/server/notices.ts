@@ -3,6 +3,8 @@
 import { tashkentToday } from '../shared/dates';
 import type { Lang } from '../shared/names';
 import { noticeText, type NoticeKind, type NoticeParams } from '../shared/notify';
+import type { Role } from '../shared/types';
+import { countStmt } from './access';
 import { all, later, parse, run, stamp, stmt, type Bindings, type Ctx, type P } from './db';
 import { withKeys } from './keys';
 import { mailOn, REFUSED, sendMail } from './mail';
@@ -66,6 +68,12 @@ export async function tell(c: Ctx, notices: NewNotice[]) {
   await deliver(c, notices.map((n) => n.to));
 }
 
+/**
+ * Of the hundred mails a day that are free (see MAILS). Any stranger can cause mails to our staff, who see everything in the
+ * app as well: all of them together get twenty, so that the news about applications still reach the students.
+ */
+const TO_STAFF = { key: 'mails:staff', max: 20 };
+
 const OPEN: Record<Lang, string> = { uz: 'Ilovada ochish', ru: 'Открыть в приложении', en: 'Open in the app' };
 
 /**
@@ -86,15 +94,20 @@ export async function flushMail(env: Bindings, origin: string, max = 20): Promis
   );
   let sent = 0;
   for (const r of rows) {
-    const [u] = await all<{ email: string; lang: Lang; mail_on: number }>(db, 'SELECT email, lang, mail_on FROM users WHERE id = ? AND active = 1 AND email_verified = 1', r.user_id);
-    if (!u?.mail_on) {
+    const [u] = await all<{ email: string; lang: Lang; mail_on: number; role: Role; had: number | null }>(
+      db, `SELECT email, lang, mail_on, role, (SELECT n FROM attempts WHERE key = ? AND until > datetime('now')) AS had FROM users WHERE id = ? AND active = 1 AND email_verified = 1`, TO_STAFF.key, r.user_id,
+    );
+    // That somebody has set a new password is always told.
+    const counted = u?.role !== 'student' && r.kind !== 'password_set';
+    if (!u?.mail_on || (counted && (u.had ?? 0) >= TO_STAFF.max)) {
       await run(db, 'UPDATE notifications SET mail = 0 WHERE id = ?', r.id);
       continue;
     }
     try {
       const { title, body } = noticeText(r.kind, parse<NoticeParams>(r.params, {}), u.lang);
       await sendMail(env, { to: u.email, subject: title, lines: [body], button: { label: OPEN[u.lang], url: origin + r.link }, lang: u.lang });
-      await run(db, 'UPDATE notifications SET mail = 2 WHERE id = ?', r.id);
+      // Together, because a run has few queries.
+      await db.batch([stmt(db, 'UPDATE notifications SET mail = 2 WHERE id = ?', r.id), ...(counted ? [countStmt(db, TO_STAFF.key, 24 * 60)] : [])]);
       sent++;
     } catch (err) {
       console.error('mail', err);

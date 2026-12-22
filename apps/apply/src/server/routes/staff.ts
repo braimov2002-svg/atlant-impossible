@@ -3,9 +3,9 @@ import { Hono } from 'hono';
 import { addDays, tashkentToday } from '../../shared/dates';
 import { cleanProfile, completeness, profileProblems, type Profile } from '../../shared/profile';
 import { fold } from '../../shared/search';
-import { FINAL, type Status } from '../../shared/status';
+import { FINAL, STATUSES, type Status } from '../../shared/status';
 import type { Dashboard, LogAction, StudentDetail, StudentRow, Thread } from '../../shared/types';
-import { logAccess, logLook, needStudent, openable, visible } from '../access';
+import { inCare, logAccess, logLook, needStudent, openable, visible } from '../access';
 import { appRows } from '../apps';
 import { staffOnly } from '../auth';
 import { all, bad, body, first, paramId, stmt, text, type Ctx, type Env, type P, type User } from '../db';
@@ -16,11 +16,13 @@ import { saveProfile } from './profile';
 const app = new Hono<Env>();
 app.use(staffOnly);
 
-// `a` is an application and `u` its student in all the SQL below.
+// `a` is an application and `u` its student in all the SQL below. The database allows so many rows a day, and what goes
+// through all applications is written with them in mind: NOT IN a list counts every row twice, IN a list does not.
 const among = (list: readonly Status[]) => `a.status IN (${list.map((s) => `'${s}'`).join(', ')})`;
 const WORK = among(['submitted', 'preparing']);
 const AWAY = among(['sent', 'mailed', 'review', 'interview', 'waitlist']);
 const DONE = among(FINAL);
+const BUSY = among((Object.keys(STATUSES) as Status[]).filter((s) => s !== 'draft' && !FINAL.includes(s)));
 /** The day our own work must be done by. */
 const DUE = `CASE a.status WHEN 'submitted' THEN a.check_due WHEN 'preparing' THEN a.send_due END`;
 
@@ -56,7 +58,7 @@ const NUMBER = `instr(replace(replace(lower(a.app_number), '-', ''), ' ', ''), ?
 
 const FILTERS: Record<string, string> = {
   work: WORK,
-  mine: `a.staff_id = ? AND NOT ${DONE}`,
+  mine: `a.staff_id = ? AND ${BUSY}`,
   fix: `a.status = 'fix'`,
   university: `(${AWAY} OR a.status = 'accepted')`,
   done: DONE,
@@ -65,13 +67,16 @@ const FILTERS: Record<string, string> = {
 const SOONEST = `ORDER BY ${DONE}, ${DUE} NULLS LAST, a.send_by NULLS LAST, a.id`;
 /** Rows at once: 200 already take most of the 10 ms a request has. The counts tell how many there really are. */
 const ROWS = 100;
+/** The first `n` applications of a long list. They are chosen before anything else is read: each one shown costs a handful of rows more. */
+const firstRows = (c: Ctx, from: string, where: string, params: P[], order: string, n: number) =>
+  appRows(c.env, c.get('user'), `a.id IN (SELECT a.id FROM ${from} WHERE ${where} ${order} LIMIT ${n})`, params, order);
 
 app.get('/queue', async (c) => {
   const db = c.env.DB;
   const me = c.get('user');
   const asked = c.req.query('filter') ?? '';
   const filter = Object.hasOwn(FILTERS, asked) ? asked : 'work';
-  const may = openable(me);
+  const may = openable(me, true);
   const words = wordsOf(c.req.query('q'));
   // The database cannot fold, so the names of the universities people have applied to are compared here.
   const unis = words.length
@@ -82,21 +87,21 @@ app.get('/queue', async (c) => {
       )
     : [];
   const folded = unis.map((n) => ({ id: n.id, names: fold(n.names) }));
+  const from = `applications a${words.length ? ' JOIN users u ON u.id = a.user_id' : ''}`;
   // What is left of an erased student is a number for the statistics, nothing to work on.
-  const where = `a.status != 'draft' AND u.erased_at IS NULL AND ${may.sql}${words.map(() => ` AND (${FOUND} OR ${NUMBER} OR a.university_id IN (SELECT value FROM json_each(?)))`).join('')}`;
+  const where = `a.status != 'draft' AND (${BUSY} OR a.user_id NOT IN (SELECT id FROM users WHERE erased_at IS NOT NULL)) AND ${may.sql}${words.map(() => ` AND (${FOUND} OR ${NUMBER} OR a.university_id IN (SELECT value FROM json_each(?)))`).join('')}`;
   const params: P[] = [
     ...may.params,
     ...words.flatMap((w) => [fold(w), w, w.replace(/-/g, ''), JSON.stringify(folded.filter((n) => n.names.includes(fold(w))).map((n) => n.id))]),
   ];
   const [applications, counts] = await Promise.all([
-    appRows(
-      c.env, me, `${where} AND ${FILTERS[filter]}`, filter === 'mine' ? [...params, me.id] : params,
-      `${filter === 'done' ? 'ORDER BY a.updated_at DESC, a.id DESC' : SOONEST} LIMIT ${ROWS}`,
+    firstRows(
+      c, from, `${where} AND ${FILTERS[filter]}`, filter === 'mine' ? [...params, me.id] : params,
+      filter === 'done' ? 'ORDER BY a.updated_at DESC, a.id DESC' : SOONEST, ROWS,
     ),
     first<Record<string, number>>(
       db,
-      `SELECT ${Object.entries(FILTERS).map(([k, f]) => `count(*) FILTER (WHERE ${f}) AS "${k}"`).join(', ')}
-         FROM applications a JOIN users u ON u.id = a.user_id WHERE ${where}`,
+      `SELECT ${Object.entries(FILTERS).map(([k, f]) => `count(*) FILTER (WHERE ${f}) AS "${k}"`).join(', ')} FROM ${from.replace('applications a', 'applications a NOT INDEXED')} WHERE ${where}`,
       me.id, ...params,
     ),
   ]);
@@ -110,64 +115,67 @@ const monthsTo = (today: string) => {
   const now = Number(today.slice(0, 4)) * 12 + Number(today.slice(5, 7)) - 1;
   return Array.from({ length: 12 }, (_, i) => now - 11 + i).map((m) => `${Math.floor(m / 12)}-${String((m % 12) + 1).padStart(2, '0')}`);
 };
+/** A moment of the database (UTC) lies in this month of Tashkent, where it begins five hours earlier. */
+const during = (column: string, month: string) => {
+  const first = `${month}-01`;
+  const next = `${addDays(first, 31).slice(0, 7)}-01`;
+  return `${column} >= '${addDays(first, -1)} 19:00:00' AND ${column} < '${addDays(next, -1)} 19:00:00'`;
+};
 
 app.get('/dashboard', async (c) => {
   const db = c.env.DB;
   const me = c.get('user');
   const today = tashkentToday();
   const months = monthsTo(today);
-  const may = openable(me);
+  const [may, open] = [openable(me, true), openable(me)];
   const see = visible(me);
-  const [urgent, [work, rest, stale, closing, results]] = await Promise.all([
-    appRows(c.env, me, `${WORK} AND ${may.sql}`, may.params, `${SOONEST} LIMIT 10`),
+  const [urgent, [work, rest, stale, closing]] = await Promise.all([
+    firstRows(c, 'applications a', `${WORK} AND ${may.sql}`, may.params, SOONEST, 10),
     db.batch([
+      // All applications in one go, each of them read once. Each counts in the month it was sent and in the month of the answer.
       stmt(
         db,
-        `SELECT count(*) FILTER (WHERE ${WORK}) AS waiting, count(*) FILTER (WHERE ${DUE} < ?) AS late,
-                count(*) FILTER (WHERE a.staff_id = ? AND NOT ${DONE}) AS mine, count(*) FILTER (WHERE a.status = 'fix') AS fix,
-                count(*) FILTER (WHERE ${AWAY}) AS at_university, count(*) FILTER (WHERE a.status = 'accepted') AS accepted
-           FROM applications a JOIN users u ON u.id = a.user_id WHERE ${may.sql}`,
-        today, me.id, ...may.params,
+        `SELECT count(*) FILTER (WHERE ${WORK}) AS waiting, count(*) FILTER (WHERE ${DUE} < ?) AS late, count(*) FILTER (WHERE a.status = 'fix') AS fix,
+                count(*) FILTER (WHERE ${AWAY}) AS at_university, count(*) FILTER (WHERE a.status = 'accepted') AS accepted,
+                ${months.map((m) => `json_array(count(*) FILTER (WHERE ${during('a.sent_at', m)}), count(*) FILTER (WHERE ${among(['accepted', 'enrolled', 'declined'])} AND ${during('a.decided_at', m)}),
+                  count(*) FILTER (WHERE a.status = 'rejected' AND ${during('a.decided_at', m)})) AS "${m}"`).join(', ')}
+           FROM applications a NOT INDEXED WHERE ${may.sql}`,
+        today, ...may.params,
       ),
       // Each number is that of the list it opens; the requests are open to all of our staff.
       stmt(
         db,
-        `SELECT (SELECT count(*) FROM users u WHERE u.role = 'student' AND u.erased_at IS NULL AND ${see.sql}) AS students,
+        `SELECT ${me.role === 'admin' ? `(SELECT count(*) FROM users WHERE role = 'student' AND erased_at IS NULL) AS students,` : ''}
                 (SELECT count(*) FROM requests WHERE status = 'open') AS requests,
                 (SELECT count(DISTINCT m.student_id) FROM messages m JOIN users u ON u.id = m.student_id
-                  WHERE u.role = 'student' AND m.staff = 0 AND m.read_at IS NULL AND ${see.sql}) AS threads,
+                  WHERE +u.role = 'student' AND m.staff = 0 AND m.read_at IS NULL AND ${see.sql}) AS threads,
                 (SELECT count(*) FROM letters l JOIN users u ON u.id = l.user_id LEFT JOIN applications a ON a.id = l.application_id
-                  WHERE l.handled_at IS NULL AND l.body != '' AND ${see.sql} AND (a.id IS NULL OR ${may.sql})) AS letters`,
-        ...see.params, ...see.params, ...see.params, ...may.params,
+                  WHERE l.handled_at IS NULL AND l.body != '' AND ${see.sql} AND (a.id IS NULL OR ${open.sql})) AS letters`,
+        ...see.params, ...see.params, ...open.params,
       ),
       stmt(db, `SELECT id, json_extract(data, '$.name') AS name, checked_at FROM universities WHERE active = 1 AND checked_at < ? ORDER BY checked_at, id`, addDays(today, -90)),
       stmt(
         db,
         `SELECT a.id, json_extract(a.uni, '$.name') AS university, json_extract(a.uni, '$.slug') AS slug, u.name AS student, a.status, a.send_by, a.close_on, a.close_sure
-           FROM applications a JOIN users u ON u.id = a.user_id
-          WHERE (a.status = 'draft' OR a.status = 'fix' OR ${WORK}) AND a.sent_at IS NULL AND a.close_on BETWEEN ? AND ? AND ${may.sql}
+           FROM applications a INDEXED BY applications_close JOIN users u ON u.id = a.user_id
+          WHERE ${among(['draft', 'fix', 'submitted', 'preparing'])} AND a.sent_at IS NULL AND a.close_on BETWEEN ? AND ? AND ${open.sql}
           ORDER BY a.close_on, a.id LIMIT 50`,
-        today, addDays(today, 30), ...may.params,
-      ),
-      // Each application counts once in the month it was sent and once in the month of the answer.
-      stmt(
-        db,
-        `SELECT strftime('%Y-%m', d.value, '+5 hours') AS month, count(*) FILTER (WHERE d.key = 0) AS sent,
-                count(*) FILTER (WHERE d.key = 1 AND a.status IN ('accepted', 'enrolled', 'declined')) AS accepted,
-                count(*) FILTER (WHERE d.key = 1 AND a.status = 'rejected') AS rejected
-           FROM applications a JOIN users u ON u.id = a.user_id JOIN json_each(json_array(a.sent_at, a.decided_at)) d
-          WHERE d.value >= datetime(?, '-5 hours') AND ${may.sql} GROUP BY 1`,
-        `${months[0]}-01`, ...may.params,
+        today, addDays(today, 30), ...open.params,
       ),
     ]),
   ]);
-  const by = new Map((results.results as Dashboard['results']).map((r) => [r.month, r]));
+  const { waiting, late, fix, at_university, accepted, ...by } = work.results[0] as Dashboard['counts'] & Record<string, string>;
+  const { requests, threads, letters, students } = rest.results[0] as Dashboard['counts'] & { students?: number };
   return c.json({
     urgent,
-    counts: { ...(work.results[0] as object), ...(rest.results[0] as object) } as Dashboard['counts'],
+    counts: { waiting, late, fix, at_university, accepted, requests, threads, letters },
+    students,
     stale: stale.results as Dashboard['stale'],
     closing: (closing.results as Dashboard['closing']).map((x) => ({ ...x, close_sure: !!x.close_sure })),
-    results: months.map((month) => by.get(month) ?? { month, sent: 0, accepted: 0, rejected: 0 }),
+    results: months.map((month) => {
+      const [sent, taken, rejected] = JSON.parse(by[month]) as number[];
+      return { month, sent, accepted: taken, rejected };
+    }),
   } satisfies Dashboard);
 });
 
@@ -300,17 +308,24 @@ app.get('/people', async (c) =>
   c.json({ people: await all(c.env.DB, `SELECT id, name FROM users WHERE ${OURS} ORDER BY name COLLATE NOCASE, id`) }),
 );
 
+/** Conversations at once. */
+const THREADS = 200;
+
 app.get('/threads', async (c) => {
   const see = visible(c.get('user'));
   const rows = await all<{ id: number; name: string; body: string; at: string; staff: number; unread: number }>(
     c.env.DB,
+    // Whoever our staff look after comes before strangers: anybody can make a hundred accounts and write from each.
     `SELECT u.id, u.name, substr(m.body, 1, 200) AS body, m.created_at AS at, m.staff,
             (SELECT count(*) FROM messages x WHERE x.student_id = u.id AND x.staff = 0 AND x.read_at IS NULL) AS unread
        FROM users u JOIN messages m ON m.id = (SELECT max(id) FROM messages WHERE student_id = u.id)
-      WHERE u.role = 'student' AND ${see.sql} ORDER BY unread > 0 DESC, m.id DESC LIMIT 200`,
-    ...see.params,
+      WHERE u.role = 'student' AND ${see.sql} ORDER BY unread > 0 DESC, ${inCare('u')} DESC, m.id DESC LIMIT ${THREADS + 1} OFFSET ?`,
+    ...see.params, (pageOf(c) - 1) * THREADS,
   );
-  return c.json({ threads: rows.map((r): Thread => ({ student: { id: r.id, name: r.name }, last: { body: r.body, at: r.at, staff: !!r.staff }, unread: r.unread })) });
+  return c.json({
+    threads: rows.slice(0, THREADS).map((r): Thread => ({ student: { id: r.id, name: r.name }, last: { body: r.body, at: r.at, staff: !!r.staff }, unread: r.unread })),
+    more: rows.length > THREADS,
+  });
 });
 
 export default app;

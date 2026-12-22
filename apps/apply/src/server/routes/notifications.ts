@@ -77,21 +77,30 @@ app.delete('/push', async (c) => {
 
 // --- the pulse -----------------------------------------------------------
 
+/** Counted as far as the app shows it, 99+: strangers can make as many of most of them as they like, and every open window asks. */
+const some = (from: string) => `(SELECT count(*) FROM (SELECT 1 FROM ${from} LIMIT 100))`;
+/**
+ * Who waits for an answer, one step in the index for each, however much they have written. Those who came
+ * first are found first: a crowd of new accounts does not push them out.
+ */
+const WAITING = `WITH RECURSIVE w(id) AS (
+  SELECT min(student_id) FROM messages WHERE read_at IS NULL AND staff = 0
+  UNION ALL
+  SELECT (SELECT min(student_id) FROM messages WHERE read_at IS NULL AND staff = 0 AND student_id > w.id) FROM w WHERE w.id IS NOT NULL LIMIT 100)`;
+
 /**
  * One query, indexes only: every open app asks it twice a minute. `marks` is anything
  * that comes out differently once something the person may see has changed.
  */
 export function pulseSql(me: User): { sql: string; params: P[] } {
-  const notices = '(SELECT count(*) FROM notifications WHERE user_id = ?1 AND read_at IS NULL) AS notices';
-  const newest = '(SELECT max(id) FROM notifications WHERE user_id = ?1)';
+  const own = `${some('notifications WHERE user_id = ?1 AND read_at IS NULL')} AS notices, (SELECT coalesce(max(id), 0) FROM notifications WHERE user_id = ?1) AS newest`;
   if (me.role === 'student') {
     return {
-      sql: `SELECT ${notices},
-                   (SELECT count(*) FROM messages WHERE student_id = ?1 AND staff = 1 AND read_at IS NULL) AS messages,
+      sql: `SELECT ${own},
+                   ${some('messages WHERE student_id = ?1 AND staff = 1 AND read_at IS NULL')} AS messages,
                    json_array(
-                     ${newest},
                      (SELECT max(id) FROM messages WHERE student_id = ?1),
-                     (SELECT count(*) FROM messages WHERE student_id = ?1 AND staff = 0 AND read_at IS NULL),
+                     ${some('messages WHERE student_id = ?1 AND staff = 0 AND read_at IS NULL')},
                      (SELECT max(id) FROM letters WHERE user_id = ?1),
                      (SELECT count(*) || max(updated_at) FROM applications WHERE user_id = ?1),
                      (SELECT count(*) || max(created_at) || coalesce(max(reviewed_at), '') FROM documents WHERE user_id = ?1),
@@ -102,17 +111,16 @@ export function pulseSql(me: User): { sql: string; params: P[] } {
   const see = visible(me);
   const may = openable(me);
   return {
-    sql: `SELECT ${notices},
-                 (SELECT count(DISTINCT m.student_id) FROM messages m JOIN users u ON u.id = m.student_id WHERE m.read_at IS NULL AND m.staff = 0 AND ${see.sql}) AS messages,
-                 (SELECT count(*) FROM applications a JOIN users u ON u.id = a.user_id WHERE a.status IN ('submitted', 'preparing') AND u.erased_at IS NULL AND ${may.sql}) AS queue,
-                 (SELECT count(*) FROM requests WHERE status = 'open') AS requests,
+    sql: `SELECT ${own},
+                 (${WAITING} SELECT count(*) FROM users u WHERE u.id IN (SELECT id FROM w) AND ${see.sql}) AS messages,
+                 ${some(`applications a JOIN users u ON u.id = a.user_id WHERE a.status IN ('submitted', 'preparing') AND ${may.sql}`)} AS queue,
+                 ${some(`requests WHERE status = 'open'`)} AS requests,
                  json_array(
-                   ${newest},
                    (SELECT max(id) FROM events),
                    (SELECT max(id) FROM messages),
-                   (SELECT count(*) FROM messages WHERE read_at IS NULL),
+                   ${some('messages WHERE read_at IS NULL')},
                    (SELECT max(id) FROM letters),
-                   (SELECT count(*) FROM letters WHERE handled_at IS NULL),
+                   ${some('letters WHERE handled_at IS NULL')},
                    (SELECT max(id) FROM documents),
                    (SELECT max(reviewed_at) FROM documents WHERE reviewed_at IS NOT NULL),
                    (SELECT max(id) FROM requests)) AS marks`,
@@ -122,9 +130,9 @@ export function pulseSql(me: User): { sql: string; params: P[] } {
 
 app.get('/pulse', async (c) => {
   const { sql, params } = pulseSql(c.get('user'));
-  const { marks, ...counts } = (await first<Omit<Pulse, 'stamp'> & { marks: string }>(c.env.DB, sql, ...params))!;
+  const { marks, ...counts } = (await first<Omit<Pulse, 'stamp' | 'me'> & { marks: string }>(c.env.DB, sql, ...params))!;
   // Hashed, because a colleague need not know how much there is of what they may not see.
-  return c.json({ ...counts, stamp: (await sha256(marks + JSON.stringify(counts))).slice(0, 16) } satisfies Pulse);
+  return c.json({ ...counts, stamp: (await sha256(marks + JSON.stringify(counts))).slice(0, 16), me: c.get('user').id } satisfies Pulse);
 });
 
 export default app;

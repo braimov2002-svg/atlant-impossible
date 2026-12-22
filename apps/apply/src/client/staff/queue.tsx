@@ -4,7 +4,7 @@ import type { AppDetail, AppRow } from '../../shared/types';
 import { ApiError, qs } from '../api';
 import type { PageProps } from '../app';
 import { useT } from '../context';
-import { useGet, type Query } from '../data';
+import { useGet } from '../data';
 import { desk } from '../i18n/desk';
 import { go, setQuery, useRoute } from '../router';
 import { Btn, Empty, Page, Rows, SearchBox, Show, Skeleton, Tabs } from '../ui/kit';
@@ -30,6 +30,8 @@ export default function Queue({ params }: PageProps) {
   const to = (one?: number, by = filter) => `/staff/queue${one ? `/${one}` : ''}${qs({ filter: by === 'work' ? '' : by, q })}`;
 
   const one = useGet<AppDetail>(id ? `/applications/${id}` : null);
+  /** Handed to a colleague meanwhile, perhaps under one's eyes: what was read before does not count any more. */
+  const lost = one.error instanceof ApiError && one.error.status === 404;
   const read = useGet<List>(id && !split ? null : `/staff/queue${qs({ filter, q })}`);
   // The last list stays until the next one is here: nothing blinks while somebody types.
   const last = useRef<List>(undefined);
@@ -43,13 +45,22 @@ export default function Queue({ params }: PageProps) {
   }, [split, id, first]);
 
   const box = useRef<HTMLDivElement>(null);
+  const pane = useRef<HTMLElement>(null);
   const wait = useRef<ReturnType<typeof setTimeout>>(undefined);
   /** The arrows go through the list at once; the case opens when they have come to rest. */
   const keys = (e: KeyboardEvent) => {
-    const step = { ArrowDown: 1, ArrowUp: -1 }[e.key];
-    if (!step || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
     const rows = [...(box.current?.querySelectorAll<HTMLAnchorElement>('.dk-row') ?? [])];
     const at = rows.indexOf(document.activeElement as HTMLAnchorElement);
+    if (e.key === 'Enter' && split && at >= 0) {
+      // The keyboard goes on in the case itself, not behind the hundred rows that follow.
+      e.preventDefault();
+      clearTimeout(wait.current);
+      void go(rows[at].getAttribute('href')!, { replace: rows[at].hasAttribute('aria-current') });
+      return pane.current?.focus({ preventScroll: true });
+    }
+    const step = { ArrowDown: 1, ArrowUp: -1 }[e.key];
+    if (!step) return;
     const next = at < 0 ? step > 0 && rows[0] : rows[at + step];
     if (!next) return;
     e.preventDefault();
@@ -72,8 +83,10 @@ export default function Queue({ params }: PageProps) {
     if (row.top < top || row.bottom > end) box.current!.scrollTop += row.top - top - (end - top - row.height) / 2;
   }, [split, id, !list]);
 
-  if (id && query.has('check')) return <Check q={one} back={to(id)} />;
-  if (id && !split) return <Page title={one.data?.student?.name ?? t('application')} back={to()} actions={phone && one.data?.student && <ReachMenu student={one.data.student} />}><One q={one} back={to()} /></Page>;
+  const theCase = lost ? <Empty icon="lock-simple" title={t('gone')} action={<Btn to={to()}>{t('to_queue')}</Btn>}>{t('gone_text')}</Empty> : <Show q={one} lines={10}>{(a) => <Case key={a.id} a={a} split={split} />}</Show>;
+  const student = lost ? undefined : one.data?.student;
+  if (id && query.has('check') && !lost) return <Check q={one} back={to(id)} />;
+  if (id && !split) return <Page title={student?.name ?? t('application')} back={to()} actions={phone && student && <ReachMenu student={student} />}>{theCase}</Page>;
   const find = <div className="dk-find" onKeyDown={keys}><Find q={q} /></div>;
   return (
     <Page title={t('queue')} width="full" actions={split && find}>
@@ -93,20 +106,12 @@ export default function Queue({ params }: PageProps) {
               </div>
             );
             const none = !rows && <None filter={filter} q={q} all={counts.all} />;
-            return split && (rows || id) ? <div className="dk-desk">{rows || none}<div>{id ? <One key={id} q={one} back={to()} split /> : <Skeleton lines={10} />}</div></div> : rows || none;
+            return split && (rows || id) ? <div className="dk-desk">{rows || none}<section className="dk-pane" ref={pane} tabIndex={-1} aria-label={t('application')}>{id ? theCase : <Skeleton lines={10} />}</section></div> : rows || none;
           }}
         </Show>
       </div>
     </Page>
   );
-}
-
-function One({ q, back, split }: { q: Query<AppDetail>; back: string; split?: boolean }) {
-  const t = useT(desk);
-  if (!q.data && q.error instanceof ApiError && q.error.status === 404) {
-    return <Empty icon="lock-simple" title={t('gone')} action={<Btn to={back}>{t('to_queue')}</Btn>}>{t('gone_text')}</Empty>;
-  }
-  return <Show q={q} lines={10}>{(a) => <Case key={a.id} a={a} split={split} />}</Show>;
 }
 
 /** The server is asked a moment after the last letter. */
@@ -130,12 +135,13 @@ function Find({ q }: { q: string }) {
 function None({ filter, q, all }: { filter: Filter; q: string; all: number }) {
   const t = useT(desk);
   if (!q) return <Empty icon={filter === 'work' ? 'checks' : 'tray'} title={t(`none_${filter}`)} action={filter !== 'all' && all > 0 && <Btn kind="soft" onClick={() => setQuery({ filter: 'all' })}>{t('see_all', { n: all })}</Btn>}>{t(`none_${filter}_text`)}</Empty>;
+  const elsewhere = filter !== 'all' && all > 0;
   return (
     <Empty
-      icon="magnifying-glass" title={t('nothing', { q })}
-      action={<div className="cluster">{filter !== 'all' && all > 0 && <Btn onClick={() => setQuery({ filter: 'all' })}>{t('see_all', { n: all })}</Btn>}<Btn kind="soft" onClick={() => setQuery({ q: null })}>{t('clear_find')}</Btn></div>}
+      icon="magnifying-glass" title={t(elsewhere ? 'nothing_here' : 'nothing', { q })}
+      action={<div className="cluster">{elsewhere && <Btn onClick={() => setQuery({ filter: 'all' })}>{t('see_all', { n: all })}</Btn>}<Btn kind="soft" onClick={() => setQuery({ q: null })}>{t('clear_find')}</Btn></div>}
     >
-      {t('nothing_text')}
+      {t(elsewhere ? 'nothing_here_text' : 'nothing_text')}
     </Empty>
   );
 }

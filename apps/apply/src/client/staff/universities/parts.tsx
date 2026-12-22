@@ -1,5 +1,5 @@
 // What stands around the form: its parts as stations, the state the university is in, and what has to be put right.
-import type { ReactNode } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
 import { tashkentToday } from '../../../shared/dates';
 import { isOpen } from '../../../shared/match';
 import type { Program } from '../../../shared/catalog';
@@ -35,8 +35,19 @@ export function Parts({ part, show, onAdd }: { part: Part; show: (part: Part) =>
     return next ? say.intake(next) : t(p.intakes.some((n) => n.term) ? 'i_over' : 'no_dates');
   };
   const about = (x: Part) => (typeof x === 'number' ? dates(u.programs[x]) : x === 'sources' ? t('n_sources', { n: u.sources.length }) : [u.city, u.country && f.country(u.country)].filter(Boolean).join(', '));
+
+  const nav = useRef<HTMLElement>(null);
+  useEffect(() => {
+    // With many programmes the open one may be far down the list. The sheet opens only after this, hence the wait.
+    const id = requestAnimationFrame(() => {
+      const box = nav.current!.closest('.un-side, .sheet-body')!;
+      const [all, on] = [box, nav.current!.querySelector('[aria-current]')!].map((x) => x.getBoundingClientRect());
+      if (on.top < all.top || on.bottom > Math.min(all.bottom, innerHeight)) box.scrollTop += on.top - all.top - all.height / 3;
+    });
+    return () => cancelAnimationFrame(id);
+  }, [part]);
   return (
-    <nav aria-label={t('parts')}>
+    <nav ref={nav} aria-label={t('parts')}>
       <ol className="route col un-parts">
         {parts.map((x) => (
           <li key={x} className={x === part ? 'now' : ''}>

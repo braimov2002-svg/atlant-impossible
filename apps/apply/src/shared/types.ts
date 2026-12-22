@@ -66,8 +66,10 @@ export interface AuthState {
 }
 /** GET /pulse: is there anything new? Asked every 30 s while the app is open. */
 export interface Pulse {
-  /** Unread notifications. */
+  /** Unread notifications. This and the other numbers end at 100: the app shows 99+. */
   notices: number;
+  /** The number of the last notification: a higher one than before means news, however many are unread. */
+  newest: number;
   /** Unread messages (for staff: threads waiting for an answer). */
   messages: number;
   /** Staff only: applications that wait for our work, as on the first list of the queue, and new requests. */
@@ -75,6 +77,8 @@ export interface Pulse {
   requests?: number;
   /** Changes whenever something of mine changed; the client then refreshes the open page. */
   stamp: string;
+  /** Whose session it is: another window may have signed somebody else in. */
+  me: number;
 }
 
 // --- profile and documents -----------------------------------------------
@@ -147,7 +151,7 @@ export interface Catalog {
   stats: Partial<Record<ReturnType<typeof statKey>, Stat>>;
 }
 export type RequestStatus = 'open' | 'done' | 'declined';
-/** "My university is not in the list." GET/POST /requests, GET/POST /staff/requests. */
+/** "My university is not in the list." GET/POST /requests, GET/POST /staff/requests (?status=&page= → { requests, more }). */
 export interface UniRequest {
   id: number;
   name: string;
@@ -320,7 +324,7 @@ export interface Message {
   /** Read by the other side. */
   read: boolean;
 }
-/** GET /staff/threads */
+/** GET /staff/threads?page= → { threads: Thread[]; more: boolean } */
 export interface Thread {
   student: Person;
   last: { body: string; at: string; staff: boolean };
@@ -344,7 +348,9 @@ export interface Notice {
 export interface Dashboard {
   /** Applications waiting for our hands, the most urgent first. */
   urgent: AppRow[];
-  counts: { waiting: number; late: number; mine: number; fix: number; at_university: number; accepted: number; students: number; requests: number; threads: number; letters: number };
+  counts: { waiting: number; late: number; fix: number; at_university: number; accepted: number; requests: number; threads: number; letters: number };
+  /** Told to an admin only, who sets everything up. */
+  students?: number;
   /** Universities whose data was checked more than 90 days ago. */
   stale: { id: number; name: string; checked_at: string }[];
   /** Closing days in the next 30 days of applications not sent yet, drafts included. */

@@ -38,8 +38,19 @@ export function useItemName(docs: DocInfo[] | undefined) {
   return (i: Item) => name({ ...i, about: docs?.find((d) => d.id === i.doc_id)?.about ?? '', for: [] });
 }
 
-export function PaperState({ i }: { i: Item }) {
+/** Whether we know what this programme asks for; otherwise its list holds what is usually wanted. */
+export const isListed = (a: AppDetail) => a.full_program.docs.length > 0;
+
+/** It went to the university with the application. What came after that still has to be looked at and sent on. */
+const went = (a: AppDetail, i: Item, docs: DocInfo[] | undefined) => {
+  const sent = !isOurs(a) && a.line.find((s) => s.key === 'sent')?.at;
+  const came = docs?.find((d) => d.id === i.doc_id)?.created_at;
+  return !!sent && !i.later && !(came && came > sent);
+};
+
+export function PaperState({ i, gone }: { i: Item; gone?: boolean }) {
   const t = useT(desk);
+  if (i.state === 'uploaded' && gone) return <span className="doc-state off"><Icon name="paper-plane-tilt" size={18} />{t('p_gone')}</span>;
   // «Uploaded» is good news for the student; for us it is work.
   if (i.state === 'uploaded') return <span className="doc-state need"><Icon name="magnifying-glass" size={18} />{t('to_check')}</span>;
   return i.state === 'staff' && !i.direct ? <span className="doc-state off"><Icon name="pencil-simple" size={18} />{t('we_fill')}</span> : <DocState state={i.state} later={i.later} direct={i.direct} />;
@@ -64,6 +75,10 @@ export function PapersPart({ a, who }: { a: AppDetail; who: StudentDetail | unde
   const [n, setN] = useState(0);
   const [adding, setAdding] = useState<Item | null>(null);
   const here = papersOf(a.items);
+  const [all, setAll] = useState(false);
+  const state = (i: Item) => ({ i, gone: went(a, i, who?.documents) });
+  // Once the application is out, only what is still to come, or came later, asks for anything.
+  const few = isOurs(a) || a.status === 'fix' || all ? a.items : a.items.filter((i) => takes(a, i) || (i.state === 'uploaded' && !state(i).gone));
   const zip = () => who && run(() => zipOf(a, who, here, setN));
   // Which paper it was says more than that something went wrong.
   const failed = error instanceof ApiError && error.code === 'zip_file' ? t('zip_failed', { doc: name(error.data.item as Item) }) : null;
@@ -82,17 +97,19 @@ export function PapersPart({ a, who }: { a: AppDetail; who: StudentDetail | unde
       action={here.length > 0 && <Btn kind="soft" size="s" icon="download-simple" busy={busy} disabled={!who} onClick={() => void zip()}>{busy ? t('zip_busy', { n: n + 1, total: here.length }) : t('zip')}</Btn>}
     >
       {failed ? <p className="field-error" role="alert"><Icon name="warning-circle/fill" size={18} />{failed}</p> : <ErrorLine error={error} />}
+      {/* While it is being submitted, this is the first thing to do «before»; afterwards it is too late. */}
+      {!isListed(a) && ['draft', 'submitted', 'fix'].includes(a.status) && <p className="muted">{t('unlisted')}</p>}
       <ul className="rows">
-        {a.items.map((i) => {
+        {few.map((i) => {
           const title = name(i);
           const more = i.state === 'rejected' ? i.reason : i.ends ? t('p_ends', { day: f.day(i.ends) }) : '';
-          const wanted = [wish(i), i.usual && t('p_usual')].filter(Boolean).join(' ');
+          const wanted = [wish(i), i.usual && isListed(a) && t('p_usual')].filter(Boolean).join(' ');
           return (
             <li key={i.key} className="row dk-paper">
               <Icon name={DOC_ICON[i.type]} size={26} />
               <span className="row-main">
-                {i.doc_id ? <Link className="row-title" to={link(i.key)}>{title}</Link> : <span className="row-title">{title}</span>}
-                <PaperState i={i} />
+                <span className="row-title">{i.doc_id ? <Link className="dk-open" to={link(i.key)}>{title}</Link> : title}</span>
+                <PaperState {...state(i)} />
                 {more && <span className="dk-why">{more}</span>}
                 {wanted && <span className="row-sub">{wanted}</span>}
                 {i.direct && i.note && <span className="row-sub">{t('p_direct', { note: f.text(i.note) })}</span>}
@@ -105,7 +122,12 @@ export function PapersPart({ a, who }: { a: AppDetail; who: StudentDetail | unde
           );
         })}
       </ul>
-      {!a.items.length && <p className="muted">{t('papers_none')}</p>}
+      {few.length < a.items.length && (
+        <div className="stack g12">
+          {!few.length && <p className="muted">{t('papers_gone')}</p>}
+          <div><Btn kind="line" size="s" onClick={() => setAll(true)}>{t('show_all')}</Btn></div>
+        </div>
+      )}
       {adding && (
         <UploadSheet student={a.student!.id} what={what(adding)} about={<p>{t('upload_for', { name: a.student!.name })}</p>} onClose={() => setAdding(null)} />
       )}

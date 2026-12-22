@@ -1,8 +1,7 @@
 // One application: who and where, the next step, and everything one needs for it.
-import { useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { daysBetween, tashkentToday } from '../../../shared/dates';
 import type { AppDetail, Letter, StudentDetail } from '../../../shared/types';
-import { wasSent } from '../../applications/when';
 import { useFmt, useT } from '../../context';
 import { useGet } from '../../data';
 import { desk } from '../../i18n/desk';
@@ -22,7 +21,7 @@ import { KeeperPart, KeeperSheet, StudentPart, useThread } from './people';
 import { StepSheet } from './step';
 import { HowPart, TypingPart } from './typing';
 import { CompareSheet, UniPart } from './uni';
-import { mustPost } from './words';
+import { isOurs, mustPost } from './words';
 import { WorkPart, WorkSheet } from './work';
 
 /** What is open over the case. */
@@ -40,29 +39,52 @@ export function Case({ a, split }: { a: AppDetail; split?: boolean }) {
   const uni = useCatalog().data?.universities.find((u) => u.id === a.university.id);
   const [now, open] = useState<Open | null>(null);
   const close = () => open(null);
+  const next = useRef<HTMLHeadingElement>(null);
+  const last = useRef<Element>(null);
+  // A button that has gone with what it did takes the focus along: the keyboard and a screen reader go on at the next step.
+  useEffect(() => {
+    if (document.activeElement !== document.body || !last.current || last.current.isConnected) return;
+    last.current = null;
+    next.current?.focus({ preventScroll: true });
+  });
   const preparing = a.status === 'preparing';
+  /** It is with the university: how one applies is over, and what it writes comes first. */
+  const out = !isOurs(a) && a.status !== 'fix';
+  const answered = out && a.letters.length > 0;
   const letter = now?.do === 'letter' && a.letters.find((l) => l.id === now.id);
+  const people = <><StudentPart a={a} q={read} open={open} /><KeeperPart a={a} open={open} /></>;
   return (
-    <div className="dk-case">
+    <div className="dk-case" onFocus={(e) => { last.current = e.target; }}>
       <Head a={a} split={split} />
+      <NextPart a={a} who={who} open={open} head={next} />
+      {/* While it is being typed into the university's form, the details come before the papers and have the whole width. */}
+      {preparing && (
+        <>
+          <div className="dk-parts">
+            <div className="dk-main">
+              {who && <ChangedPart a={a} who={who} />}
+              <BeforePart a={a} who={who} uni={uni} open={open} />
+              <HowPart a={a} who={who} />
+            </div>
+            <div className="dk-side">{people}</div>
+          </div>
+          {who && <TypingPart a={a} who={who} />}
+        </>
+      )}
       <div className="dk-parts">
         <div className="dk-main">
-          <NextPart a={a} who={who} open={open} />
-          {who && <ChangedPart a={a} who={who} />}
-          {preparing && <BeforePart a={a} who={who} uni={uni} open={open} />}
-          {preparing && <HowPart a={a} who={who} />}
+          {!preparing && who && <ChangedPart a={a} who={who} />}
+          {answered && <LettersPart a={a} open={open} />}
           <PapersPart a={a} who={who} />
-          {preparing && who && <TypingPart a={a} who={who} />}
         </div>
         <div className="dk-side">
-          <StudentPart a={a} q={read} open={open} />
-          <KeeperPart a={a} open={open} />
+          {!preparing && people}
           <WorkPart a={a} open={open} />
-          {!preparing && <HowPart a={a} who={who} />}
+          {!preparing && (!out || mustPost(a)) && <HowPart a={a} who={who} />}
           <UniPart a={a} uni={uni} open={open} />
         </div>
         <div className="dk-rest">
-          <LettersPart a={a} open={open} />
+          {!answered && <LettersPart a={a} open={open} />}
           <TalkPart a={a} open={open} />
           {a.status !== 'draft' && <NotesPart a={a} />}
         </div>
@@ -89,7 +111,7 @@ function Head({ a, split }: { a: AppDetail; split?: boolean }) {
         <Tile word={a.university.slug} size={56} />
         <div>
           {split && <h2 className="h1">{a.student!.name}</h2>}
-          <p><Link className="dk-to" to={`/u/${a.university.slug}`}>{a.university.name}</Link></p>
+          <p><Link className="dk-to dk-tap" to={`/u/${a.university.slug}`}>{a.university.name}</Link></p>
           <p className="muted">{f.text(a.program.name)}, {a.major && `${a.major}, `}<span className="nowrap">{f.term(a.term)}</span></p>
         </div>
         <StatusMark status={a.status} />
@@ -101,8 +123,8 @@ function Head({ a, split }: { a: AppDetail; split?: boolean }) {
   );
 }
 
-interface Day { label: string; day: ReactNode; left: string; tone: '' | 'soon' | 'late' }
-/** The days that matter while the application stands where it stands. */
+interface Day { label: string; day: string; left: string; tone: '' | 'soon' | 'late' }
+/** The days to know besides the one that the next step names itself. */
 function useDays() {
   const t = useT(desk);
   const f = useFmt();
@@ -115,24 +137,16 @@ function useDays() {
   };
   return (a: AppDetail): Day[] => {
     const at = (key: string) => a.line.find((s) => s.key === key);
-    const closes = day(t(a.full_program.intakes.find((x) => x.term === a.term)?.soft ? 'w_soft' : 'w_closes'), a.close_on, true, !a.close_sure);
     const sent = at('sent')?.at;
-    const was = sent ? [{ ...day(t('w_sent'), sent), left: '' }] : [];
+    // The next step names the day of the answer, except where something else has to be done first.
+    if (sent) return [{ ...day(t('w_sent'), sent), left: '' }, ...(mustPost(a) || a.status === 'fix' ? [day(t('w_answer'), a.expected_on, false, true)] : [])];
+    const closes = day(t(a.full_program.intakes.find((x) => x.term === a.term)?.soft ? 'w_soft' : 'w_closes'), a.close_on, true, !a.close_sure);
     switch (a.status) {
-      case 'draft': return a.shut || a.blocks.includes('too_early') ? [] : [day(t('w_draft'), a.send_by, true), closes];
-      case 'fix': return wasSent(a) ? [...was, day(t('w_answer'), a.expected_on)] : [day(t('w_fix'), a.send_by, true), closes];
-      case 'submitted': return [day(t('w_check'), a.due?.on, true), day(t('w_send'), at('sent')?.due), closes];
-      case 'preparing': return [day(t('w_send'), a.due?.on, true), closes];
-      case 'interview': return [...was, ...(a.interview_at ? [{ label: t('w_interview'), day: f.moment(a.interview_at), left: f.until(tashkentToday(new Date(`${a.interview_at.replace(' ', 'T')}Z`))), tone: '' as const }] : [])];
-      case 'accepted': return [...was, day(t('w_offer'), a.offer_until, true)];
-      case 'sent':
-      case 'mailed':
-      case 'review':
-      case 'waitlist': {
-        const post = mustPost(a) && a.full_program.intakes.find((x) => x.term === a.term)?.docs_by;
-        return [...was, ...(post ? [day(t('w_post'), post, true)] : []), day(t('w_answer'), a.expected_on, a.expected_on !== null && a.expected_on < today)];
-      }
-      default: return was;
+      case 'draft': return a.shut || a.blocks.includes('too_early') ? [] : [closes];
+      case 'submitted': return [day(t('w_send'), at('sent')?.due), closes];
+      case 'fix':
+      case 'preparing': return [closes];
+      default: return [];
     }
   };
 }

@@ -3,10 +3,10 @@ import { CURRENCIES, type Currency } from '../shared/names';
 import type { Settings } from '../shared/types';
 import { all, parse, run } from './db';
 
-/** Used until the daily job has fetched real rates (src/server/daily.ts). Units per dollar. */
+/** The Central Bank's rates of 22 December 2026, used until the daily job has fetched newer ones (src/server/daily.ts). Units per dollar. */
 const START_RATES: Rates = {
-  USD: 1, EUR: 0.86, KRW: 1450, GBP: 0.75, PLN: 3.65, HUF: 335, CZK: 21, CAD: 1.39, UZS: 12000,
-  SEK: 9.4, CHF: 0.8, TRY: 42, JPY: 155, CNY: 7.1, MYR: 4.1,
+  USD: 1, EUR: 0.934056, KRW: 1332.36, GBP: 0.781922, PLN: 4.1346, HUF: 341.765, CZK: 22.8672, CAD: 1.442, UZS: 12071.1,
+  SEK: 10.5077, CHF: 0.8665, TRY: 51.4432, JPY: 161.53, CNY: 6.7044, MYR: 4.18701,
 };
 
 export const DEFAULTS: Settings = {

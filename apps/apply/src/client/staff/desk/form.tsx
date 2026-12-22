@@ -1,6 +1,7 @@
 // What our staff write down about an application, the same fields in every step and when correcting them.
 import { useId, useState } from 'react';
 import { flushSync } from 'react-dom';
+import { tashkentToday } from '../../../shared/dates';
 import type { Country, Lang } from '../../../shared/names';
 import type { AppDetail, WorkChange } from '../../../shared/types';
 import { msOf } from '../../applications/when';
@@ -24,6 +25,16 @@ export const changesOf = (names: FieldKey[], form: Form, ...before: Form[]) =>
   Object.fromEntries(names.filter((k) => before.some((b) => b[k] !== form[k].trim())).map((k) => [k, form[k].trim()])) as WorkChange;
 
 export const isUrl = (v: string) => /^https?:\/\/[^\s/]+\.[^\s]+$/i.test(v);
+
+/** A new day that is already over is nearly always last year's number, and the student could not answer the offer any more. */
+export function usePast() {
+  const t = useT(desk);
+  const said = (over: boolean) => over && t('need_future');
+  return (form: Form, first: Form): Bad => {
+    const day = (k: 'expected_on' | 'offer_until') => said(!!form[k] && form[k] !== first[k] && form[k] < tashkentToday());
+    return { expected_on: day('expected_on'), offer_until: day('offer_until'), interview_at: said(!!form.interview_at && form.interview_at !== first.interview_at && msOf(form.interview_at) < Date.now()) };
+  };
+}
 
 export function Fields({ names, form, set, bad = {}, hint = {} }: { names: FieldKey[]; form: Form; set: (f: Form) => void; bad?: Bad; hint?: Partial<Record<FieldKey, string>> }) {
   const t = useT(desk);

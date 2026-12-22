@@ -44,7 +44,7 @@ export default {
   ...api,
   fetch(request: Request, env: unknown, ctx: ExecutionContext) {
     const { pathname } = new URL(request.url);
-    if (pathname.startsWith('/api/')) return api.fetch(request, env as never, ctx);
+    if (pathname.startsWith('/api/') || pathname === '/share') return api.fetch(request, env as never, ctx);
     if (request.method !== 'GET' && request.method !== 'HEAD') return new Response(null, { status: 405 });
     // Any other address is a page of the app: the app itself decides what to show. A script
     // of an older version that is gone must not be answered with a page, though.

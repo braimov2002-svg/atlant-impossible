@@ -5,12 +5,13 @@ import { LANGS, type Lang } from '../../../shared/names';
 import { tashkentToday } from '../../../shared/dates';
 import { findUniversities } from '../../../shared/search';
 import type { UniRequest } from '../../../shared/types';
-import { api, qs } from '../../api';
+import { api, ApiError, qs } from '../../api';
 import { useFmt, useMe, useT } from '../../context';
 import { invalidate, put, useAction } from '../../data';
 import { unis } from '../../i18n/universities';
 import { useCatalog } from '../../matches';
 import { line } from '../../places/words';
+import { pageOf, useRoute } from '../../router';
 import { Sheet, toast, useUnsaved } from '../../ui/float';
 import { Btn, Choice, ErrorLine, Row, Rows, SearchBox, stopAtWrong, TextArea, Tick } from '../../ui/kit';
 import { Tile } from '../../ui/tile';
@@ -18,7 +19,8 @@ import { Wrong } from './fields';
 import { useUniversities } from './list';
 import { askers, keyOf, type Wish } from './wishes';
 
-export const ASKED = '/staff/requests?status=all';
+/** The open ones first, then the newest answers. */
+export const requestsAt = (page: number) => `/staff/requests?status=all${page > 1 ? `&page=${page}` : ''}`;
 export const newPath = ({ name, requests: [r] }: Wish) => `/staff/catalog/new${qs({ name, country: r.country || undefined, request: r.status === 'open' ? r.id : undefined })}`;
 
 const READY = { done: ['say_added', 'say_was'], declined: ['say_no_foreign', 'say_no_closed', 'say_no_country', 'say_no_find'] } as const;
@@ -36,6 +38,7 @@ export function Answer({ wish, university, onClose }: { wish: Wish; university?:
   const catalog = useCatalog().data?.universities ?? [];
   const hidden = useUniversities(me.role === 'admin').data?.universities.find((u) => !u.active && wish.requests.some((r) => keyOf(r.name) === keyOf(u.name)));
   const [first] = wish.requests;
+  const page = pageOf(useRoute().query);
   /** As they were when this was opened: what is there now may be a colleague's answer. */
   const [asked] = useState(wish.requests);
   const given = university ?? first.university?.id;
@@ -50,6 +53,7 @@ export function Answer({ wish, university, onClose }: { wish: Wish; university?:
   const [lang, setLang] = useState<Lang>(() => (wish.requests.filter((r) => inRussian(r.note + r.name)).length * 2 > wish.requests.length ? 'ru' : 'uz'));
   const [to, setTo] = useState(() => wish.requests.map((r) => r.id));
   const [tried, setTried] = useState(false);
+  const form = useRef<HTMLDivElement>(null);
 
   // As long as nothing is chosen, what is known speaks: it is on the list by now, or it is not.
   const kind = what || (found ? 'done' : '');
@@ -71,37 +75,39 @@ export function Answer({ wish, university, onClose }: { wish: Wish; university?:
     setTyped(null);
     setReady(k);
   };
+  /** What was pressed is gone then: the cursor goes to what stands in its place. */
+  const pick = (id: number | null) => {
+    flushSync(() => setPicked(id));
+    form.current!.querySelector<HTMLElement>('.un-which :is(input, .btn)')?.focus();
+  };
   const turn = (k: 'done' | 'declined') => {
     setReady(null);
     setWhat(k);
   };
 
   const hits = words.trim() ? findUniversities(words, catalog).slice(0, 6) : [];
-  const form = useRef<HTMLDivElement>(null);
   const send = async () => {
     flushSync(() => setTried(true));
     if (stopAtWrong(form.current!) || !kind) return;
     const answer = text.trim();
     /** Who got it, whom a colleague has answered meanwhile, and who has taken the request back. */
     const [done, late, gone]: number[][] = [[], [], []];
-    const now = await act.run(async () => {
-      // The server does not look whether somebody was quicker: the student would read two answers.
-      const { requests } = await api<{ requests: UniRequest[] }>('GET', ASKED);
+    const sent = await act.run(async () => {
       for (const id of to) {
-        const [was, is] = [asked, requests].map((list) => list.find((r) => r.id === id)?.answer);
-        if (is === undefined) gone.push(id);
-        else if (is !== was && is !== answer) late.push(id);
-        else {
-          await api('POST', `/staff/requests/${id}`, { status: kind, answer, university_id: kind === 'done' ? uni!.id : undefined });
+        try {
+          await api('POST', `/staff/requests/${id}`, { status: kind, answer, was: asked.find((r) => r.id === id)!.answer, university_id: kind === 'done' ? uni!.id : undefined });
           done.push(id);
+        } catch (e) {
+          if (!(e instanceof ApiError) || !['changed', 'not_found'].includes(e.code)) throw e;
+          (e.code === 'changed' ? late : gone).push(id);
         }
       }
-      return requests;
+      return true;
     });
-    if (now) put<{ requests: UniRequest[] }>(ASKED, { requests: now.map((r) => (done.includes(r.id) ? { ...r, status: kind, answer, answered_at: tashkentToday() } : r)) });
+    put<{ requests: UniRequest[]; more: boolean }>(requestsAt(page), (old) => old && { ...old, requests: old.requests.map((r) => (done.includes(r.id) ? { ...r, status: kind, answer, answered_at: tashkentToday() } : r)) });
     // Also when it broke off: some may have their answer already.
     invalidate('/staff/requests', '/staff');
-    if (!now) return;
+    if (!sent) return;
     if (done.length) toast(t('a_sent'));
     if (late.length) toast(t('a_late', { n: late.length }), { tone: 'warn' });
     if (gone.length) toast(t('a_part', { n: gone.length }), { tone: 'warn' });
@@ -123,13 +129,13 @@ export function Answer({ wish, university, onClose }: { wish: Wish; university?:
               <div className="un-picked">
                 <Tile word={uni.slug} size={44} />
                 <span className="row-main"><b>{uni.name}</b><span className="row-sub">{uni.city}, {f.country(uni.country)}</span></span>
-                <Btn kind="quiet" size="s" onClick={() => setPicked(null)}>{t('a_other')}</Btn>
+                <Btn kind="quiet" size="s" onClick={() => pick(null)}>{t('a_other')}</Btn>
               </div>
             ) : (
               <>
-                <SearchBox label={t('a_which')} value={words} onChange={setWords} />
+                <form onSubmit={(e) => { e.preventDefault(); form.current!.querySelector<HTMLElement>('.un-which .row')?.focus(); }}><SearchBox label={t('a_which')} value={words} onChange={setWords} /></form>
                 {tried && <Wrong>{t('e_a_which')}</Wrong>}
-                {hits.length > 0 && <Rows label={t('a_which')}>{hits.map((u) => <Row key={u.id} onClick={() => { setPicked(u.id); setWords(''); }} lead={<Tile word={u.slug} size={44} />} title={u.name} sub={`${u.city}, ${f.country(u.country)}`} />)}</Rows>}
+                {hits.length > 0 && <Rows label={t('a_which')}>{hits.map((u) => <Row key={u.id} onClick={() => { setWords(''); pick(u.id); }} lead={<Tile word={u.slug} size={44} />} title={u.name} sub={`${u.city}, ${f.country(u.country)}`} />)}</Rows>}
                 {words.trim() && !hits.length && <p role="status">{t('a_no_hit')}</p>}
                 {me.role !== 'admin' ? <p className="muted">{t('a_staff')}</p>
                   : hidden ? <div className="stack g8"><p>{t('a_is_hidden', { name: hidden.name })}</p><Btn kind="line" size="s" className="un-self" to={`/staff/catalog/${hidden.id}`}>{t('open')}</Btn></div>
@@ -149,7 +155,7 @@ export function Answer({ wish, university, onClose }: { wish: Wish; university?:
           </div>
         )}
         {many && (
-          <fieldset className="field">
+          <fieldset className="field un-to">
             <legend className="field-label">{t('a_who')}</legend>
             {wish.requests.map((r) => <Tick key={r.id} checked={to.includes(r.id)} onChange={(on) => setTo(on ? [...to, r.id] : to.filter((x) => x !== r.id))} hint={r.note}>{r.student?.name}</Tick>)}
             {tried && !to.length && <Wrong>{t('e_a_who')}</Wrong>}

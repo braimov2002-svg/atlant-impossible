@@ -13,6 +13,9 @@ const focused = (p, what) => p.page.waitForFunction((css) => document.activeElem
 const BELL = /^Bildirishnomalar/;
 /** Asked just as somebody left, or for their device afterwards: the server has to refuse it. */
 const LEFT = /^401 (GET \/api\/pulse|DELETE \/api\/push)/;
+/** A file sent here from another app and left alone (public/sw.js keeps it): the next person on this device must not be offered it. */
+const leaves = (p) => p.page.evaluate(async () => (await caches.open('apply-shared')).put('/shared/0', new Response('pasport')));
+const waiting = (p) => p.page.evaluate(async () => (await (await caches.open('apply-shared')).keys()).length);
 
 export default {
   'somebody new answers part by part and ends at the universities': async (t) => {
@@ -317,8 +320,10 @@ export default {
     await s.page.route('**/api/auth/state', async (r) => (await new Promise((ok) => setTimeout(ok, 600)), r.continue()));
     const asked = [];
     s.page.on('request', (r) => asked.push(new URL(r.url()).pathname));
+    await leaves(s);
     await s.press('Chiqish');
     await s.sees('Kirish');
+    t.check(!(await waiting(s)), 'a file nobody used should be gone too');
     t.check(!asked.some((x) => /applications|documents/.test(x)), 'home should not open once more for somebody who has left');
   },
 
@@ -344,9 +349,11 @@ export default {
     await s.type('Tasdiqlash uchun parolingizni yozing', t.PASSWORD);
     const ways = [];
     s.page.on('framenavigated', (f) => ways.push(new URL(f.url()).pathname));
+    await leaves(s);
     await s.press('Butunlay o‘chirish');
     await s.sees('Hisobingiz o‘chirildi');
     await s.page.waitForFunction(() => window.off); // the next person on this device gets none of theirs
+    t.check(!(await waiting(s)), 'a file nobody used should be gone too');
     t.check(ways.join() === '/', `straight to the page for visitors, not over ${ways}`);
     const again = await (await t.guest()).api('POST', '/auth/login', { email: s.email, password: t.PASSWORD }).then(() => true, () => false);
     t.check(!again, 'nobody should get into a deleted account');
@@ -408,5 +415,24 @@ export default {
     await s.sees(/^Eslatma 1\.$/);
     await s.seesNot('Yana ko‘rsatish');
     t.check((await s.page.getByText(/^Eslatma \d+\.$/).count()) === 53, 'every notification should stand there once');
+  },
+
+  'the program on a computer tells of what is new, however much is unread': async (t) => {
+    const s = await t.student({ profile: true });
+    await s.ctx.addInitScript(() => {
+      window.told = [];
+      window.atlantApply = { platform: 'darwin', version: '1.0.0', google() {}, notify: (n) => window.told.push(n.title), badge() {}, look() {}, onOpen() {} };
+    });
+    // The server counts no further than a hundred.
+    let newest = 7;
+    await s.page.route('**/api/pulse', (r) => r.fulfill({ json: { notices: 100, newest, messages: 0, queue: 0, requests: 0, stamp: '' } }));
+    await s.page.route('**/api/notifications/latest', (r) => r.fulfill({ json: { id: newest, title: `Xabar ${newest}`, body: '', link: '/' } }));
+    await s.open('/docs');
+    await s.page.getByRole('link', { name: 'Bildirishnomalar: 100', exact: true }).waitFor();
+    newest = 8;
+    await s.press('Arizalar'); // the app asks again on every page
+    await s.page.waitForFunction(() => window.told.length);
+    // Pages from vite tell everything twice (StrictMode), built ones once.
+    t.check((await s.page.evaluate(() => [...new Set(window.told)].join())) === 'Xabar 8', 'only what is new should be told');
   },
 };

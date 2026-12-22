@@ -5,12 +5,6 @@
 .pp-site { font-weight: 600; color: var(--ink); overflow-wrap: anywhere; }
 .pp-line { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; font-size: 0.9375rem; }
 .pp-line .mark { font-size: 1rem; }
-.pp-pager { display: flex; align-items: center; justify-content: center; gap: 14px; }
-.pp-after { flex-direction: row-reverse; }
-@media (max-width: 479px) {
-  .pp-pager { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-  .pp-pager > span { order: -1; grid-column: 1 / -1; text-align: center; }
-}
 .pp-invite { display: grid; justify-items: start; gap: 12px; margin-top: 12px; padding-top: 20px; border-top: 1px solid var(--line); }
 .pp-invite > p { max-width: 68ch; }
 .pp-table { margin-inline: -12px; width: calc(100% + 24px); }
@@ -19,10 +13,10 @@
 .pp-table td:first-child { width: 28%; }
 .pp-table td:last-child { white-space: nowrap; }
 .pp-who { display: block; max-width: 30ch; color: var(--ink); font-size: 1rem; font-weight: 700; text-decoration: none; }
-.pp-table tr:hover .pp-who { text-decoration: underline; text-underline-offset: 0.18em; }
+@media (hover: hover) { .pp-table tr:hover .pp-who { text-decoration: underline; text-underline-offset: 0.18em; } }
 .pp-mail { display: block; color: var(--muted); font-size: 0.875rem; overflow-wrap: anywhere; }
 .pp-tel { color: inherit; text-decoration: none; }
-.pp-tel:hover { text-decoration: underline; }
+@media (hover: hover) { .pp-tel:hover { text-decoration: underline; } }
 .pp-full { display: grid; grid-template-columns: 64px auto; align-items: center; justify-content: start; gap: 10px; }
 @media (min-width: 900px) { .pp-find > .with-icon { max-width: 520px; } }
 @media (max-width: 1199px) { .pp-room { display: none; } }
@@ -108,7 +102,7 @@
 .pp-pairs dd { display: flex; align-items: center; justify-content: space-between; gap: 4px; min-height: 32px; font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
 .pp-pairs dd > span { min-width: 0; }
 .pp-pairs dd > .icon-btn { margin-block: -6px; color: var(--muted); }
-.pp-pairs dd > .icon-btn:hover { color: var(--ink); }
+@media (hover: hover) { .pp-pairs dd > .icon-btn:hover { color: var(--ink); } }
 .pp-pairs em { display: flex; gap: 6px; color: var(--bad); font-size: 0.9375rem; font-style: normal; }
 .pp-pairs em > .icon { flex: none; margin-top: 2px; }
 @container (min-width: 440px) {
@@ -141,11 +135,11 @@
 /* all conversations */
 .pp-one { margin-bottom: -22px; /* the window has nothing to scroll besides the messages */ }
 .pp-name { display: inline-block; padding-block: 8px; margin-block: -8px; color: inherit; text-decoration: underline; text-decoration-thickness: 2px; text-decoration-color: var(--edge); text-underline-offset: 0.14em; }
-.pp-name:hover { text-decoration-color: currentColor; }
+@media (hover: hover) { .pp-name:hover { text-decoration-color: currentColor; } }
 .pp-threads { display: grid; gap: 12px; align-content: start; }
 .pp-thread { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 12px; padding: 11px 12px; margin-inline: -12px; border-radius: 12px; color: inherit; text-decoration: none; }
 .pp-thread > .avatar { grid-row: span 2; align-self: center; }
-.pp-thread:hover { background: var(--tint); }
+@media (hover: hover) { .pp-thread:hover { background: var(--tint); } }
 .pp-thread[aria-current] { position: relative; background: var(--tint); }
 .pp-thread[aria-current]::before { content: ''; position: absolute; inset: 14px auto 14px 0; width: 4px; border-radius: 2px; background: var(--main); }
 .pp-thread-top, .pp-thread-said { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }

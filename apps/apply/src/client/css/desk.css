@@ -26,6 +26,7 @@
 .dk-desk { display: grid; grid-template-columns: clamp(290px, 23vw, 360px) minmax(0, 1fr); gap: clamp(28px, 2.6vw, 44px); align-items: start; }
 /* While the page is at its top, the list ends below the window: the room under the last row lets it come up. */
 .dk-desk > .dk-list { position: sticky; top: 16px; max-height: calc(100dvh - 32px); margin-left: -12px; padding-bottom: 160px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.dk-pane, .dk-next > h2 { outline: 0; /* only the place where the keyboard goes on */ }
 .dk-desk .dk-row { position: relative; padding-inline: 12px 8px; }
 .dk-desk .dk-row:focus-visible { outline-offset: -3px; }
 .dk-desk .dk-row[aria-current] { background: var(--tint); }
@@ -38,8 +39,12 @@
 .dk-where { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 16px; align-items: start; }
 .dk-where > div { display: grid; gap: 4px; line-height: 1.35; }
 .dk-where > .mark { grid-column: 2; }
-.dk-to { font-weight: 700; color: inherit; text-decoration: underline; text-decoration-color: var(--edge); text-underline-offset: 0.2em; }
-@media (hover: hover) { .dk-to:hover { text-decoration-color: currentcolor; } }
+.dk-to, .dk-open { color: inherit; text-decoration: underline; text-decoration-color: var(--edge); text-underline-offset: 0.2em; }
+.dk-to { font-weight: 700; }
+/* One line of text, yet as high as a button for the finger. */
+.dk-tap { position: relative; z-index: 1; }
+.dk-tap::after { content: ''; position: absolute; inset: 50% 0 auto; height: 44px; translate: 0 -50%; }
+@media (hover: hover) { .dk-to:hover, .dk-paper:hover .dk-open { text-decoration-color: currentcolor; } }
 .dk-days > div { display: grid; grid-template-columns: minmax(96px, 2fr) 3fr; gap: 12px; align-items: baseline; padding: 5px 0; }
 .dk-days dt { color: var(--muted); font-size: 0.9375rem; }
 .dk-days dd { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; font-weight: 700; }
@@ -56,8 +61,11 @@
 @container (min-width: 700px) {
   .dk-where { grid-template-columns: auto minmax(0, 1fr) auto; }
   .dk-where > .mark { grid-column: auto; margin-top: 8px; }
-  .dk-parts { grid-template-columns: minmax(0, 1fr) clamp(262px, 34%, 330px); grid-template-rows: auto 1fr; column-gap: clamp(28px, 4%, 48px); }
-  .dk-side { grid-area: 1 / 2 / span 2; }
+  .dk-parts { grid-template-columns: minmax(0, 1fr) clamp(262px, 34%, 330px); column-gap: clamp(28px, 4%, 48px); }
+  .dk-side { grid-area: 1 / 2; }
+  /* The rest follows the first column at once, however long the second is. */
+  .dk-parts:has(> .dk-rest) { grid-template-rows: auto 1fr; }
+  .dk-parts:has(> .dk-rest) > .dk-side { grid-row-end: span 2; }
 }
 
 /* From here on the line has room for its words. */
@@ -68,55 +76,65 @@
 .dk-now > .banner { margin-top: 8px; }
 .dk-next { display: grid; gap: 14px; padding: clamp(20px, 4cqi, 32px); }
 .dk-next .cluster { margin-top: 6px; }
+@container (max-width: 519px) { .dk-next .cluster { display: grid; } }
 .dk-next p { max-width: 65ch; overflow-wrap: anywhere; }
 .dk-deeds { display: flex; flex-wrap: wrap; margin-inline: -13px; }
 .dk-quote { padding-left: 14px; border-left: 4px solid var(--glaze); white-space: pre-wrap; }
 .dk-mind { display: flex; align-items: center; gap: 10px; }
 .dk-mind > .icon { flex: none; color: var(--warn-mark); }
 .dk-mind + .dk-hint { margin: 6px 0 12px; }
-.dk-before ul { display: grid; gap: 8px; margin-top: 8px; }
-.dk-before li, .dk-sources li { display: flex; gap: 10px; }
+/* The whole line is pressed: a word inside a sentence is too small for a thumb. */
+.dk-before li, .dk-sources li { position: relative; display: flex; gap: 10px; padding: 10px 0; }
+.dk-before .link::after, .dk-sources .link::after { content: ''; position: absolute; inset: 0; }
+.dk-before li + li { border-top: 1px solid var(--line); }
 .dk-before li > .icon { flex: none; margin-top: 3px; color: var(--warn-mark); }
 .dk-before .link { font-weight: 700; }
 
-/* Its papers. */
-.dk-paper { align-items: flex-start; }
+/* Its papers: the whole line opens one. */
+.dk-paper { position: relative; align-items: flex-start; }
 .dk-paper > .icon { margin-top: 4px; }
 .dk-paper .row-main { gap: 3px; justify-items: start; }
 .dk-paper .doc-state { white-space: normal; }
-.dk-paper a.row-title { color: inherit; text-decoration-color: var(--edge); }
+.dk-open::after { content: ''; position: absolute; inset: 0; }
 .dk-why { font-size: 0.9375rem; line-height: 1.4; overflow-wrap: anywhere; }
-.dk-acts { display: flex; flex: none; margin: -2px -10px -2px 0; }
+.dk-acts { position: relative; display: flex; flex: none; margin: -2px -10px -2px 0; }
 
 /* What goes into the university's form. */
 .dk-hint { margin: -4px 0 14px; }
-.dk-forms { display: grid; gap: 26px 36px; grid-template-columns: minmax(0, 1fr); }
-@container (min-width: 960px) { .dk-forms { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* Read like a page of a book: down the first column, then the second. */
+.dk-forms { columns: 320px 2; column-gap: 36px; }
+.dk-forms > section { break-inside: avoid; padding-bottom: 26px; }
 .dk-lines { margin-top: 6px; }
 .dk-lines > div { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 12px; align-items: center; border-top: 1px solid var(--line); }
 .dk-lines dt { padding: 9px 0; color: var(--muted); font-size: 0.9375rem; line-height: 1.35; }
 .dk-lines dd { display: flex; flex-wrap: wrap; gap: 0 4px; min-width: 0; }
 .dk-lines dd > span { max-width: calc(100% + 8px); margin-left: -8px; }
 .dk-lines dd > .dk-blank { margin: 0; }
-.dk-lines .btn { justify-content: flex-start; max-width: 100%; min-height: 40px; padding: 6px 8px; font-weight: 600; text-align: left; overflow-wrap: anywhere; color: var(--ink); }
+.dk-lines .btn { justify-content: flex-start; max-width: 100%; min-height: 44px; padding: 6px 8px; font-weight: 600; text-align: left; overflow-wrap: anywhere; color: var(--ink); }
 .dk-lines .btn > .icon:first-child { flex: none; color: var(--muted); }
 .dk-lines .btn > .icon:not(:first-child) { flex: none; color: var(--ok); }
-.dk-blank { padding: 9px 0; color: var(--warn); font-weight: 600; }
+.dk-blank { padding: 9px 0 9px 29px; /* under the words that can be copied, not under their icons */ color: var(--warn); font-weight: 600; }
+@media (min-width: 900px) { .dk-lines .btn { min-height: 38px; } }
 
 /* Beside it: people and facts. */
 .dk-side { container-type: inline-size; }
 @container (max-width: 335px) { .dk-side .facts > div { grid-template-columns: minmax(0, 1fr); gap: 0; } }
-.dk-case .section-head > .btn.quiet { flex: none; margin-right: -13px; }
+/* Whatever stands beside it, a heading keeps its place: those of the two columns are on one line. */
+.dk-case .section-head { flex-wrap: wrap; }
+.dk-case .section-head > h2 { flex: 1 1 0; min-width: min-content; }
+.dk-case .section-head > .btn { margin: -9px 0 -9px auto; }
+.dk-case .section-head > .btn.quiet { margin-right: -13px; }
 .dk-reach li { display: flex; align-items: center; gap: 12px; min-height: 44px; }
 .dk-reach li > .icon { flex: none; color: var(--muted); }
 .dk-reach li > :nth-child(2) { flex: 1; min-width: 0; overflow-wrap: anywhere; line-height: 1.35; }
 .dk-person { display: flex; align-items: center; gap: 12px; }
 .dk-person > span:last-child { display: grid; line-height: 1.35; }
-.dk-copyable { display: flex; align-items: center; gap: 4px; min-width: 0; overflow-wrap: anywhere; }
+/* The button beside a line of text does not make the line higher. */
+.dk-copyable { display: flex; align-items: center; gap: 4px; min-width: 0; margin-block: -10px; overflow-wrap: anywhere; }
 .dk-copyable > span:first-child { min-width: 0; }
 .dk-secret { font: 600 1rem/1.4 ui-monospace, monospace; }
 .dk-refused { color: var(--warn); font-weight: 600; }
-.dk-sources { display: grid; gap: 10px; }
+.dk-sources { margin-block: -10px; }
 .dk-sources li > .icon { flex: none; margin-top: 3px; color: var(--muted); }
 .dk-round { display: block; }
 .dk-round small { color: var(--muted); }
@@ -138,12 +156,16 @@
 .dk-sender > div { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 12px; }
 .dk-sender dt { color: var(--muted); }
 .dk-sender dd { font-weight: 700; overflow-wrap: anywhere; }
+/* The smaller answers to a letter share a line: on a phone the letter itself needs the room. */
+.dk-two { display: flex; flex-wrap: wrap; gap: 10px; }
+.dk-two > .btn { flex: 1 1 auto; }
 .dk-asks, .dk-ask { display: grid; gap: 12px; }
 .dk-asks > legend { margin-bottom: 8px; }
 .dk-ask { grid-template-columns: minmax(0, 1fr) 44px; align-items: end; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
 .dk-ask > :last-child { grid-column: 1 / -1; }
 .dk-inline { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; padding-top: 20px; border-top: 1px solid var(--line); }
 .dk-inline > .field { flex: 1 1 260px; }
+.dk-inline > .btn { min-height: 48px; }
 .dk-file { display: flex; align-items: center; gap: 10px; }
 .dk-file > .icon { flex: none; color: var(--muted); }
 .dk-file > span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
@@ -194,6 +216,10 @@
 .dk-today { display: grid; gap: 40px; grid-template-columns: minmax(0, 1fr); }
 .dk-answer { display: grid; justify-items: start; gap: 14px; padding: clamp(22px, 5vw, 44px); }
 .dk-answer .btn { margin-top: 10px; }
+/* What a quiet button says stands under the words above it, not under their edge. */
+.dk-more { margin-left: -15px; }
+li.dk-more { margin-left: 0; padding-left: 23px; }
+.dk-closing + .dk-more { margin-left: 25px; }
 .dk-calm { padding: 0; }
 .dk-closing a { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 16px; padding: 8px 0; color: inherit; text-decoration: none; }
 .dk-closing a > span:first-child { display: grid; line-height: 1.35; }
@@ -201,6 +227,8 @@
 @media (hover: hover) { .dk-closing a:hover b { text-decoration: underline; text-underline-offset: 0.18em; } }
 /* Columns of one width: the same number is a bar of the same length everywhere. */
 .dk-results { table-layout: fixed; }
+.dk-results td { padding-right: 24px; }
+@media (max-width: 639px) { .dk-results td { padding-right: 18px; } }
 .dk-results th { white-space: normal; vertical-align: bottom; }
 .dk-results :is(tbody, tfoot) th { padding-block: 10px; border-top: 1px solid var(--line); vertical-align: middle; }
 .dk-bar { display: grid; grid-template-columns: 2.2ch minmax(0, 1fr); align-items: center; gap: 10px; }

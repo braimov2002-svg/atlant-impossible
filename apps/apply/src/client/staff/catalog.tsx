@@ -1,11 +1,10 @@
 // Every university the app knows: what students see, and whose numbers have to be compared with the site.
-import { useMemo, useRef, useState, type FormEvent } from 'react';
+import { useRef, useState, type FormEvent } from 'react';
 import { findUniversities } from '../../shared/search';
 import { qs } from '../api';
 import { useFmt, useT } from '../context';
 import { places } from '../i18n/places';
 import { unis } from '../i18n/universities';
-import { useCatalog } from '../matches';
 import { useWide } from '../places/wide';
 import { line, whole } from '../places/words';
 import { Link, setQuery, useRoute } from '../router';
@@ -65,13 +64,7 @@ function List({ all }: { all: UniLine[] }) {
   const asked = query.get('show') ?? '';
   const show = (Object.hasOwn(SHOW, asked) ? asked : 'all') as Which;
 
-  const known = useCatalog().data?.universities;
-  /** To be found by every spelling a student may type. */
-  const list = useMemo(() => {
-    const more = new Map(known?.map((u) => [u.id, u]));
-    return all.map((u) => ({ ...u, name_local: more.get(u.id)?.name_local, aliases: more.get(u.id)?.aliases ?? [] }));
-  }, [all, known]);
-  const near = (words.trim() ? findUniversities(words, list) : list).filter((u) => !country || u.country === country);
+  const near = findUniversities(words, all).filter((u) => !country || u.country === country);
   const shown = near.filter(SHOW[show]);
   const countries = [...new Set(all.map((u) => u.country))].map((c) => ({ c, name: f.country(c), n: all.filter((u) => u.country === c).length })).sort((a, b) => a.name.localeCompare(b.name));
   // Found ones stand by closeness, those to be confirmed by need, all others by country.

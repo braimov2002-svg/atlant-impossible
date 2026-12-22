@@ -11,7 +11,6 @@ import { fromBase64Url, fromHex, randomToken, sha256, toBase64Url } from './cryp
 import { bad, first, parse, run, stmt, text, type Bindings, type Ctx } from './db';
 import { findText } from './people';
 
-const COOKIE = 'apply_g';
 const PATH = '/api/auth/google';
 
 /** What the browser keeps while the person is at Google. */
@@ -36,6 +35,11 @@ export const googleOn = (env: Bindings) => !!(env.GOOGLE_CLIENT_ID && env.GOOGLE
 export const googleBack = (origin: string) => `${origin}${PATH}/callback`;
 
 const originOf = (c: Ctx) => new URL(c.req.url).origin;
+/** The cookie of a trip, with the name rule of the session (auth.ts): a trip planted by a neighbouring site would end in a stranger's account. */
+const cookieOf = (c: Ctx) => {
+  const secure = originOf(c).startsWith('https:');
+  return [secure ? '__Host-apply_g' : 'apply_g', { path: '/', secure }] as const;
+};
 /** S256: base64url of the verifier's SHA-256. */
 const challengeOf = async (verifier: string) => toBase64Url(fromHex(await sha256(verifier)));
 
@@ -54,7 +58,8 @@ export async function googleStart(c: Ctx) {
   const trip: Trip = {
     state: randomToken(), verifier: randomToken(), nonce: randomToken(), next: localPath(next), lang: LANGS.includes(lang as Lang) ? (lang as Lang) : 'uz', desktop,
   };
-  setCookie(c, COOKIE, JSON.stringify(trip), { httpOnly: true, sameSite: 'Lax', secure: originOf(c).startsWith('https:'), path: PATH, maxAge: 600 });
+  const [name, where] = cookieOf(c);
+  setCookie(c, name, JSON.stringify(trip), { ...where, httpOnly: true, sameSite: 'Lax', maxAge: 600 });
   const url = new URL('https://accounts.google.com/o/oauth2/v2/auth');
   url.search = new URLSearchParams({
     client_id: c.env.GOOGLE_CLIENT_ID!,
@@ -146,8 +151,9 @@ async function accountOf(env: Bindings, p: Claims, lang: Lang): Promise<Account>
 }
 
 export async function googleCallback(c: Ctx) {
-  const trip = parse<Trip | null>(getCookie(c, COOKIE), null);
-  deleteCookie(c, COOKIE, { path: PATH });
+  const [name, where] = cookieOf(c);
+  const trip = parse<Trip | null>(getCookie(c, name), null);
+  deleteCookie(c, name, where);
   const { state, code, error } = c.req.query();
   const desktop = trip?.desktop;
   if (error === 'access_denied') return failed(c, 'google_denied', desktop);

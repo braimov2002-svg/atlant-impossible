@@ -2,20 +2,23 @@ import { Hono } from 'hono';
 import { REQUESTS_MAX } from '../../shared/limits';
 import type { RequestStatus, UniRequest } from '../../shared/types';
 import { limit } from '../access';
-import { staffOnly, studentOnly } from '../auth';
+import { share, staffOnly, studentOnly } from '../auth';
 import { all, bad, body, first, longText, need, paramId, run, stmt, text, type Env, type P } from '../db';
 import { deliver, noticeStmt, staffFor } from '../notices';
+import { pageOf } from './staff';
 
 type Row = Omit<UniRequest, 'university' | 'student'> & { uni_id: number | null; slug: string; uni: string; user_id: number; student: string };
 
+/** Requests at once; one more tells that there are others. */
+const ROWS = 300;
 /** `seen` says which linked universities may be named: a student gets no link to a hidden one. */
-const rowsOf = (db: D1Database, seen: string, where: string, order: string, ...params: P[]) =>
+const rowsOf = (db: D1Database, seen: string, where: string, order: string, page: number, ...params: P[]) =>
   all<Row>(
     db,
     `SELECT r.id, r.name, r.country, r.note, r.status, r.answer, r.created_at, r.answered_at, r.user_id, s.name AS student,
             u.id AS uni_id, u.slug, json_extract(u.data, '$.name') AS uni
        FROM requests r JOIN users s ON s.id = r.user_id LEFT JOIN universities u ON u.id = r.university_id AND ${seen}
-      WHERE ${where} ORDER BY ${order} LIMIT 300`,
+      WHERE ${where} ORDER BY ${order} LIMIT ${ROWS + 1} OFFSET ${(page - 1) * ROWS}`,
     ...params,
   );
 const shown = ({ uni_id, slug, uni, user_id, student, ...r }: Row, staff = false): UniRequest => ({
@@ -28,7 +31,7 @@ const app = new Hono<Env>();
 app.use(studentOnly);
 
 app.get('/', async (c) => {
-  const rows = await rowsOf(c.env.DB, 'u.active = 1', 'r.user_id = ?', 'r.id DESC', c.get('user').id);
+  const rows = await rowsOf(c.env.DB, 'u.active = 1', 'r.user_id = ?', 'r.id DESC', 1, c.get('user').id);
   return c.json({ requests: rows.map((r) => shown(r)) });
 });
 
@@ -37,8 +40,10 @@ app.post('/', async (c) => {
   const me = c.get('user');
   const b = await body(c);
   const name = need(b.name, 'name', 120);
+  const note = longText(b.note, 1000);
   // Every request sends mails to our staff, also one that is taken back right away.
   await limit(db, `request:${me.id}`, 30, 24 * 60);
+  await share(c, name + note);
   const staff = await staffFor(db, me.id);
   try {
     const [res] = await db.batch([
@@ -47,7 +52,7 @@ app.post('/', async (c) => {
         db,
         `INSERT INTO requests (user_id, name, country, note)
          SELECT ?1, CASE WHEN count(*) < ${REQUESTS_MAX} THEN ?2 END, ?3, ?4 FROM requests WHERE user_id = ?1 AND status = 'open'`,
-        me.id, name, text(b.country, 60), longText(b.note, 1000),
+        me.id, name, text(b.country, 60), note,
       ),
       ...staff.map((to) => noticeStmt(db, { to, kind: 'new_request', params: { name, student: me.name }, link: '/staff/requests' })),
     ]);
@@ -81,8 +86,8 @@ staffRequests.get('/', async (c) => {
   if (!['open', 'done', 'declined', 'all'].includes(status)) bad('invalid:status');
   // Open ones have no answered_at: they come first, the longest waiting on top.
   const order = 'r.answered_at IS NOT NULL, r.answered_at DESC, r.id';
-  const rows = await (status === 'all' ? rowsOf(c.env.DB, '1 = 1', '1 = 1', order) : rowsOf(c.env.DB, '1 = 1', 'r.status = ?', order, status));
-  return c.json({ requests: rows.map((r) => shown(r, true)) });
+  const rows = await (status === 'all' ? rowsOf(c.env.DB, '1 = 1', '1 = 1', order, pageOf(c)) : rowsOf(c.env.DB, '1 = 1', 'r.status = ?', order, pageOf(c), status));
+  return c.json({ requests: rows.slice(0, ROWS).map((r) => shown(r, true)), more: rows.length > ROWS });
 });
 
 staffRequests.post('/:id', async (c) => {
@@ -94,6 +99,8 @@ staffRequests.post('/:id', async (c) => {
   const answer = longText(b.answer, 1000);
   if (!answer) bad('required:answer');
   const link = status === 'done' && b.university_id != null;
+  /** The answer that stood there when this one was written; none while it was open. */
+  const was = typeof b.was === 'string' ? b.was : null;
   const r = await first<{ user_id: number; name: string; uni_id: number | null; slug: string }>(
     db,
     `SELECT r.user_id, r.name, u.id AS uni_id, u.slug
@@ -106,13 +113,17 @@ staffRequests.post('/:id', async (c) => {
     stmt(
       db,
       `UPDATE requests SET status = ?1, answer = ?2, university_id = ?3, answered_by = ?4, answered_at = datetime('now')
-        WHERE id = ?5 AND (status <> ?1 OR answer <> ?2 OR university_id IS NOT ?3)`,
-      status, answer, r.uni_id, c.get('user').id, id,
+        WHERE id = ?5 AND (status <> ?1 OR answer <> ?2 OR university_id IS NOT ?3) AND coalesce(answer = ?6, 1)`,
+      status, answer, r.uni_id, c.get('user').id, id, was,
     ),
     noticeStmt(db, { to: r.user_id, kind: 'request', params: { name: r.name, text: answer }, link: r.uni_id ? `/u/${r.slug}` : '/requests', ifChanged: true }),
   ]);
   if (res.meta.changes) await deliver(c, [r.user_id]);
-  // Either this very answer was there already, or the student has just taken the request back.
-  else if (!(await first(db, 'SELECT 1 FROM requests WHERE id = ?', id))) bad('not_found', 404);
+  else {
+    const now = await first<{ answer: string }>(db, 'SELECT answer FROM requests WHERE id = ?', id);
+    // The student has just taken the request back, or a colleague was quicker; otherwise this very answer was there already.
+    if (!now) bad('not_found', 404);
+    else if (now.answer !== answer) bad('changed', 409);
+  }
   return c.json({ ok: true });
 });

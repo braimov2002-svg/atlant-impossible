@@ -10,7 +10,7 @@
 .route.pf-parts li.now .st-dot { background: var(--cobalt); }
 .pf-part { display: flex; align-items: center; gap: 10px; min-height: var(--row); color: inherit; line-height: 1.3; text-decoration: none; }
 .pf-part b { display: block; }
-.pf-part:hover b { text-decoration: underline; text-underline-offset: 0.18em; }
+@media (hover: hover) { .pf-part:hover b { text-decoration: underline; text-underline-offset: 0.18em; } }
 .pf-part small { display: flex; align-items: center; gap: 5px; color: var(--muted); font-size: 0.9375rem; }
 .pf-big { font: 800 2.5rem/1 var(--big); text-wrap: balance; }
 
@@ -45,7 +45,7 @@
 .pf-unlock { display: flex; align-items: center; gap: 14px; padding: 16px 18px; border-radius: 12px; background: var(--ok-soft); color: var(--ink); line-height: 1.35; text-decoration: none; }
 .pf-unlock > b { flex: 1; }
 .pf-unlock > .icon:first-child { color: var(--ok); }
-.pf-unlock:hover > b { text-decoration: underline; text-underline-offset: 0.18em; }
+@media (hover: hover) { .pf-unlock:hover > b { text-decoration: underline; text-underline-offset: 0.18em; } }
 
 /* whether the answers have arrived */
 .pf-saved { min-height: 1.5em; font-size: 0.9375rem; font-weight: 600; color: var(--muted); }

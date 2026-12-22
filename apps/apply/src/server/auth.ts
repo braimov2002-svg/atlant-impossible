@@ -3,7 +3,8 @@ import type { MiddlewareHandler } from 'hono';
 import { deleteCookie, getCookie, setCookie } from 'hono/cookie';
 import { passwordProblem } from '../shared/limits';
 import { CONSENT_VERSION, type Role } from '../shared/types';
-import { fromHex, randomToken, sha256, toHex } from './crypto';
+import { countStmt, lookedAfter } from './access';
+import { canSeal, fromHex, openText, randomToken, sealText, sha256, toHex } from './crypto';
 import { bad, first, run, stmt, type Ctx, type Env, type User } from './db';
 
 const secure = (c: Ctx) => new URL(c.req.url).protocol === 'https:';
@@ -74,13 +75,25 @@ export async function startSession(c: Ctx, user: { id: number; role: Role }, pas
   ]);
   if (!made.meta.changes) return false;
   setCookie(c, nameFor(c), token, cookie(c, days));
+  if (canSeal(c.env)) setCookie(c, knownFor(c), await sealText(c.env, `${user.id}:${randomToken(8)}`, 'known'), cookie(c, 365));
   return true;
 }
 
-export async function endSession(c: Ctx) {
+const knownFor = (c: Ctx) => (secure(c) ? '__Host-apply_k' : 'apply_k');
+/**
+ * The own counter of a browser that has been in this account before; null for any other. The mark stays after
+ * signing out: whoever guesses the password elsewhere cannot keep the owner out here.
+ */
+export async function knownAs(c: Ctx, userId: number): Promise<string | null> {
+  const mark = getCookie(c, knownFor(c));
+  const name = mark && canSeal(c.env) ? await openText(c.env, mark, 'known').catch(() => '') : '';
+  return name.startsWith(`${userId}:`) ? `try:known:${name}` : null;
+}
+
+export async function endSession(c: Ctx, erased = false) {
   const token = tokenOf(c);
   if (token) await run(c.env.DB, 'DELETE FROM sessions WHERE token_hash = ?', await sha256(token));
-  deleteCookie(c, nameFor(c), { path: '/', secure: secure(c) });
+  for (const name of [nameFor(c), ...(erased ? [knownFor(c)] : [])]) deleteCookie(c, name, { path: '/', secure: secure(c) });
 }
 
 /** Signs the person out everywhere else: the session making this request stays. For a batch. */
@@ -96,14 +109,16 @@ export async function currentUser(c: Ctx): Promise<User | null> {
   const token = tokenOf(c);
   if (!token) return null;
   const hash = await sha256(token);
-  const row = await first<User & { stale: number }>(
+  const { results, meta } = await stmt(
     c.env.DB,
     `SELECT u.id, u.email, u.email_verified, u.name, u.role, u.lang, u.consent_version, (s.renewed_at < datetime('now', '-1 day')) AS stale
        FROM sessions s JOIN users u ON u.id = s.user_id
       WHERE s.token_hash = ? AND s.expires_at > datetime('now') AND u.active = 1`,
     hash,
-  );
+  ).all<User & { stale: number }>();
+  const row = results.at(0);
   if (!row) return null;
+  c.set('size', meta.size_after);
   const { stale, ...user } = row;
   if (stale) {
     const days = DAYS[user.role];
@@ -124,10 +139,18 @@ export const signedIn: MiddlewareHandler<Env> = async (c, next) => {
   await next();
 };
 
+/**
+ * The free database holds 500 MB. Once it is full not even a session can be written: nobody signs in any more. Files stop
+ * at 420 (files.ts); at 460 so does whoever our staff do not look after. The rest is for signing in and for the work.
+ */
+export const LAST = 460 * 1024 * 1024;
 /** A student must have agreed to the current privacy text before anything is stored. */
 export const agreed: MiddlewareHandler<Env> = async (c, next) => {
   const me = c.get('user');
-  if (me.role === 'student' && me.consent_version !== CONSENT_VERSION) bad('consent', 403);
+  if (me.role === 'student') {
+    if (me.consent_version !== CONSENT_VERSION) bad('consent', 403);
+    if (c.get('size') > LAST && !['GET', 'HEAD', 'DELETE'].includes(c.req.method) && !(await lookedAfter(c))) bad('full', 503);
+  }
   await next();
 };
 
@@ -161,3 +184,13 @@ export function placeOf(ip: string) {
 }
 /** Who is asking (and, with `about`, for what), for counting tries: never stored in readable form. */
 export const callerKey = async (c: Ctx, what: string, about = '') => `${what}:${(await sha256(`${placeOf(c.req.header('cf-connecting-ip') ?? 'local')} ${about}`)).slice(0, 32)}`;
+
+/**
+ * What students write, besides files: 5 MB a day from one connection, each piece counted as one KB at least. That is enough
+ * for a whole school; a stranger with a hundred accounts must not fill the database. Whoever our staff look after goes on.
+ */
+export async function share(c: Ctx, words: string) {
+  const kb = Math.ceil(new TextEncoder().encode(words).length / 1024) || 1;
+  const row = await countStmt(c.env.DB, await callerKey(c, 'words'), 24 * 60, kb).first<{ n: number }>();
+  if (row!.n > 5_000 && !(await lookedAfter(c))) bad('day_full', 429);
+}

@@ -93,12 +93,11 @@
 }
 
 .pl-panel, .pl-tally, .pl-say { display: grid; align-content: start; gap: 14px; }
-/* Red words cannot be read on cobalt: an error is white there, and its sign tells it apart. */
-.pl-panel { --bad: var(--on-cobalt); }
 .pl-panel .btn { margin-top: 6px; }
 .pl-score { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 14px; font-weight: 600; }
 .pl-score > .answer { font-variant-numeric: tabular-nums; }
-.pl-panel-what { color: var(--muted); }
+/* Here the start is the last of a list, and may well stand by itself. */
+.pl-panel-what { color: var(--muted); text-wrap: wrap; }
 .pl-panel-what > b { color: var(--on-cobalt); }
 .pl-tally > .route { max-width: 320px; }
 .pl-say > h2 { text-wrap: balance; }

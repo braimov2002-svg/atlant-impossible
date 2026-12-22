@@ -7,9 +7,9 @@ import { qs } from '../api';
 import { useFmt, useT } from '../context';
 import { useGet } from '../data';
 import { people } from '../i18n/people';
-import { Link, setQuery, useRoute } from '../router';
+import { Link, pageOf, setQuery, useRoute } from '../router';
 import { Chat } from '../ui/chat';
-import { Avatar, Btn, Count, Empty, Page, SearchBox, Show } from '../ui/kit';
+import { Avatar, Btn, Count, Empty, Page, Pager, SearchBox, Show } from '../ui/kit';
 import { useMedia } from '../ui/media';
 import { dayOf, hourOf } from './people/when';
 import '../css/people.css';
@@ -19,7 +19,8 @@ export default function Messages() {
   const { query } = useRoute();
   const wide = useMedia('(min-width: 900px)');
   const id = Number(query.get('student')) || undefined;
-  const threads = useGet<{ threads: Thread[] }>('/staff/threads');
+  const page = pageOf(query);
+  const threads = useGet<{ threads: Thread[]; more: boolean }>(`/staff/threads${qs({ page: page > 1 ? page : undefined })}`);
   // The same answer the conversation itself shows: one request for both.
   const talk = useGet<{ student: Person; messages: Message[] }>(id ? `/messages?student=${id}` : null);
   const name = talk.data?.student.name ?? threads.data?.threads.find((x) => x.student.id === id)?.student.name;
@@ -47,7 +48,7 @@ export default function Messages() {
       <Show q={threads} lines={8}>
         {(d) => (!d.threads.length && !id ? <Empty icon="chat-circle-text" title={t('threads_none')} action={<Btn to="/staff/students">{t('to_students')}</Btn>}>{t('threads_none_text')}</Empty> : (
           <div className="pp-talks">
-            <Threads list={d.threads} top={top} open={id} />
+            <Threads list={d.threads} more={d.more} top={top} open={id} />
             {wide && (
               <section className="pp-open">
                 {id ? <><h2 className="h2">{who}</h2>{open}</>
@@ -63,12 +64,11 @@ export default function Messages() {
 
 /** From here on a list is searched rather than read. */
 const LONG = 8;
-/** The server sends no more than these. */
-const MOST = 200;
-function Threads({ list, top, open }: { list: Thread[]; top: Set<number>; open: number | undefined }) {
+function Threads({ list, more, top, open }: { list: Thread[]; more: boolean; top: Set<number>; open: number | undefined }) {
   const t = useT(people);
   const f = useFmt();
-  const q = useRoute().query.get('q') ?? '';
+  const { query } = useRoute();
+  const [q, page] = [query.get('q') ?? '', pageOf(query)];
   const words = q.trim().toLowerCase();
   const shown = list
     .filter((x) => x.student.name.toLowerCase().includes(words))
@@ -83,7 +83,7 @@ function Threads({ list, top, open }: { list: Thread[]; top: Set<number>; open: 
           const day = dayOf(last.at);
           return (
             <li key={student.id}>
-              <Link className={`pp-thread ${unread ? 'new' : ''}`} to={`/staff/messages${qs({ student: student.id, q: q || undefined })}`} replace={!!open} aria-current={student.id === open ? 'page' : undefined}>
+              <Link className={`pp-thread ${unread ? 'new' : ''}`} to={`/staff/messages${qs({ student: student.id, q: q || undefined, page: page > 1 ? page : undefined })}`} replace={!!open} aria-current={student.id === open ? 'page' : undefined}>
                 <Avatar name={student.name} size={44} />
                 <span className="pp-thread-top"><b>{student.name}</b><time>{day === today ? hourOf(last.at) : f.day(day)}</time></span>
                 <span className="pp-thread-said"><span>{last.staff ? t('from_us', { text: last.body }) : last.body}</span>{!!unread && <><Count n={unread} /><span className="sr">{t('unread', { n: unread })}</span></>}</span>
@@ -92,7 +92,7 @@ function Threads({ list, top, open }: { list: Thread[]; top: Set<number>; open: 
           );
         })}
       </ul>
-      {list.length >= MOST && <p className="small muted">{t('threads_most', { n: MOST })}</p>}
+      <Pager page={page} more={more} onTurn={(n) => setQuery({ page: n > 1 ? String(n) : null })} />
     </nav>
   );
 }

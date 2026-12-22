@@ -21,7 +21,7 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 30
     # The keys are given only to the steps that need them, not to the packages that install and build.
     steps:
       - name: Check that Cloudflare is set up
@@ -44,6 +44,13 @@ jobs:
           cache: npm
       - run: npm ci --no-audit --no-fund
         if: steps.ready.outputs.ok
+      - name: Types, tests, list of universities
+        if: steps.ready.outputs.ok
+        # Here too: CI runs beside this job and would turn red only after a mistake is online.
+        run: |
+          npm run typecheck -w @atlant/apply
+          npx vitest run apps/apply
+          npm run catalog:check -w @atlant/apply
       - name: Build
         if: steps.ready.outputs.ok
         run: npm run build -w @atlant/apply

@@ -31,6 +31,16 @@ kelishini bildiradi, qarorni universitet chiqaradi.
 5. **Yana → Universitetlar**: ro‘yxat tayyor keladi. Har bir universitetni rasmiy sahifasi bilan
    solishtirib, **To‘g‘ri, tekshirdim**ni bosing. Shungacha talabaga «Xodimimiz hali tasdiqlamagan» deb ko‘rinadi.
 
+## Talabalar kelishidan oldin: Workers Paid
+
+Birinchi haqiqiy talabadan oldin Cloudflare’da **Workers & Pages → Plans**dan **Workers Paid**ni yoqing (oyiga 5 dollardan).
+Bepul tarif bitta so‘rovga 10 ms protsessor vaqti beradi, parol bilan kirish esa taxminan 13 ms oladi. Sinab ko‘rish uchun
+bu yetadi, lekin Cloudflare bunday so‘rovni to‘xtatishga haqli: unda odam 1102 xatosini ko‘radi.
+
+Bepul tarifning kunlik chegarasi ham bor: 100 000 ta so‘rov va bazaga 100 000 ta yozuv. Tugasa, ilova «Bugungi yuklama
+chegaraga yetdi» deydi va Toshkent vaqti bilan ertalab soat 5 dan keyin yana ishlaydi. Nima bo‘layotgani
+**apply → Metrics → Errors by outcome**da ko‘rinadi: u yerda `Exceeded CPU limit` bo‘lsa, tarif torlik qilyapti.
+
 ## Kalitlar
 
 `scripts/keys.mjs` yaratgan fayl (`FILE_KEY`, `SETUP_CODE`, `VAPID_…`) va Android ilovasining imzo
@@ -80,23 +90,21 @@ javob arizasiga o‘zi ulanadi va xodimga ko‘rinadi.
 
 **Hujjatlar uchun katta joy (R2)**
 
-Hozir hujjatlar shifrlangan holda bazada turadi, chegarasi 500 MB: taxminan 35–45 talaba.
-Qancha joy band bo‘lgani **Ulanishlar**da ko‘rinadi. Ko‘paysa, Cloudflare’da **R2**ni yoqing (karta so‘raydi, 10 GB gacha bepul), `apply-files`
-nomli bucket oching va `wrangler.jsonc`ga qo‘shing:
+Hozir hujjatlar shifrlangan holda bazada turadi, chegarasi 500 MB: taxminan 30–45 talaba.
+Qancha joy band bo‘lgani **Ulanishlar**da ko‘rinadi. Joy tugab ish to‘xtab qolmasligi uchun ilova uning bir qismini saqlab turadi:
+
+- 360 MB dan oshsa, faqat xodim biriktirilgan yoki arizasini xodim olgan talaba hujjat yuklay oladi;
+- 420 MB dan oshsa, hech kim hujjat yuklay olmaydi, qolgan hamma narsa ishlayveradi;
+- 460 MB dan oshsa, yangi hisob ochilmaydi, xodim biriktirilmagan talaba esa yozilganini faqat o‘qiy oladi.
+
+Ko‘paysa, Cloudflare’da **R2**ni yoqing (karta so‘raydi, 10 GB gacha bepul), `apply-files` nomli bucket oching va
+`wrangler.jsonc`ga qo‘shing:
 
 ```jsonc
 "r2_buckets": [{ "binding": "FILES", "bucket_name": "apply-files" }]
 ```
 
 Yangi hujjatlar R2’ga tushadi, eskilari joyida ochilaveradi.
-
-**Talabalar ko‘payganda: Workers Paid** (oyiga 5 dollardan)
-
-Bepul tarif kuniga 100 000 ta so‘rov va bazaga 100 000 ta yozuv beradi, bitta so‘rovga esa 10 ms protsessor vaqti. Ilova
-shunga moslangan: hujjatlar bo‘laklab yuboriladi va ochiladi, har bir bo‘lak 5 ms atrofida vaqt oladi. Kunlik chegara
-tugasa, ilova «Bugungi yuklama chegaraga yetdi» deydi va Toshkent vaqti bilan ertalab soat 5 dan keyin yana ishlaydi. Shu yozuv
-chiqsa yoki **apply → Metrics → Errors by outcome**da `Exceeded CPU limit` ko‘paysa, **Workers & Pages → Plans**da
-**Workers Paid**ni yoqing.
 
 ## Universitetlar ro‘yxati
 
@@ -137,6 +145,6 @@ node scripts/seed-catalog.mjs > /tmp/catalog.sql && npx wrangler d1 execute appl
 Sayt ochilgach GitHub’da **Actions → Apply setup files → Run workflow**ni bosing: Windows, macOS va Android
 fayllari relizga sayt ishlab turgandagina qo‘yiladi, ungacha `/install`dagi havolalar bo‘sh bo‘ladi.
 
-Keyin `main` tarmog‘ida `apps/apply` o‘zgarsa, sayt o‘zi yangilanadi («Apply deploy», GitHub’da
+Keyin `main` tarmog‘ida `apps/apply` o‘zgarsa, sayt testlardan o‘tgach o‘zi yangilanadi («Apply deploy», GitHub’da
 `CLOUDFLARE_API_TOKEN` va `CLOUDFLARE_ACCOUNT_ID` sirlari bo‘lsa). Repozitoriy ochiq: unga
 kalit, odamlarning ismi va agentlik ma'lumotlari qo‘yilmaydi.

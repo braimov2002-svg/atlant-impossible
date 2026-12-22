@@ -1,19 +1,19 @@
 // What is to be done with this case now: one thing, by when, and the button for it.
-import type { ReactNode } from 'react';
+import type { ReactNode, RefObject } from 'react';
 import { blockers } from '../../../shared/checklist';
 import { daysBetween, tashkentToday } from '../../../shared/dates';
-import { canMove } from '../../../shared/status';
 import type { AppDetail, CatalogUniversity, StudentDetail } from '../../../shared/types';
-import { isOver, wasSent } from '../../applications/when';
+import { isOver, msOf, wasSent } from '../../applications/when';
 import { useFmt, useT } from '../../context';
 import { desk } from '../../i18n/desk';
 import { Link } from '../../router';
-import { Banner, Btn, Icon, type BtnProps } from '../../ui/kit';
+import { Banner, Btn, Icon, Section, type BtnProps } from '../../ui/kit';
 import type { Open } from './case';
 import type { Step } from './choose';
 import { useChanged } from './details';
 import { isUrl } from './form';
-import { papersOf, useCheckLink, useItemName } from './papers';
+import { Site } from './letters';
+import { isListed, papersOf, useCheckLink, useItemName } from './papers';
 import { Lines } from './typing';
 import { isStale } from './uni';
 import { isOurs, mustPost } from './words';
@@ -27,14 +27,14 @@ interface Say {
 }
 interface Props { a: AppDetail; who: StudentDetail | undefined; open: (o: Open) => void }
 
-export function NextPart({ a, who, open }: Props) {
+export function NextPart({ a, who, open, head }: Props & { head: RefObject<HTMLHeadingElement | null> }) {
   const t = useT(desk);
   const say = useSay({ a, who, open });
   const letter = isOurs(a) && a.letters.find((l) => !l.handled);
   return (
     <section className="dk-now">
       <div className={`panel dk-next ${say.act ? 'cobalt' : ''}`}>
-        <h2 className="h2">{say.title}</h2>
+        <h2 className="h2" ref={head} tabIndex={-1}>{say.title}</h2>
         {say.text && <div className="stack g8">{say.text}</div>}
         {say.btns && <div className="cluster">{say.btns}</div>}
       </div>
@@ -42,7 +42,6 @@ export function NextPart({ a, who, open }: Props) {
       {a.status !== 'draft' && (
         <div className="dk-deeds">
           {['submitted', 'preparing'].includes(a.status) && <Btn kind="quiet" size="s" onClick={() => open({ do: 'step', to: 'fix' })}>{t('ask_fix')}</Btn>}
-          {canMove(a.status, 'withdrawn') && <Btn kind="quiet" size="s" onClick={() => open({ do: 'step', to: 'withdrawn' })}>{t('t_withdrawn')}</Btn>}
           <Btn kind="quiet" size="s" onClick={() => open({ do: 'other' })}>{t('other')}</Btn>
         </div>
       )}
@@ -62,8 +61,8 @@ function useSay({ a, who, open }: Props): Say {
   const answer = (kind?: BtnProps['kind']) => btn(t('answered'), () => open({ do: 'answer' }), kind);
   const write = (kind?: BtnProps['kind']) => btn(t('write_student'), () => open({ do: 'talk' }), kind);
   /** «24-dekabrgacha tugating, 2 kun qoldi» */
-  const by = (day: string | null | undefined, key: 'due' | 'stu' | 'rep') => {
-    if (!day) return t(key === 'rep' ? 'rep_none' : 'due_none');
+  const by = (day: string | null | undefined, key: 'due' | 'stu' | 'rep' | 'mail') => {
+    if (!day) return t(key === 'rep' || key === 'mail' ? `${key}_none` : 'due_none');
     const left = daysBetween(today, day);
     return t(left < 0 ? `${key}_late` : left ? `${key}_by` : `${key}_today`, { day: f.day(day), n: Math.abs(left) });
   };
@@ -87,7 +86,8 @@ function useSay({ a, who, open }: Props): Say {
         // The last day of a start that is not theirs says nothing.
         text: a.shut ? <p>{t(`n_draft_${a.shut}`)}</p> : a.blocks.includes('too_early') ? <p>{t('n_draft_early', { term: f.term(a.term) })}</p> : (
           <>
-            <p>{by(a.send_by, 'stu')}</p>
+            {/* That nobody knows the day stands above already. */}
+            {a.send_by && <p>{by(a.send_by, 'stu')}</p>}
             {lacks.length > 0 && <p>{t('n_draft_papers', { list: lacks.map(name).join(', ') })}</p>}
             {a.missing.length > 0 && <p>{t('n_draft_fields', { n: a.missing.length })}</p>}
             {!lacks.length && !a.missing.length && <p>{t('n_draft_ready')}</p>}
@@ -104,7 +104,8 @@ function useSay({ a, who, open }: Props): Say {
       }
       const lacks = blockers(a.items);
       if (lacks.length) return { act: true, title: t('n_lacks', { n: lacks.length }), text: <><p>{lacks.map(name).join(', ')}</p><p>{by(a.due?.on, 'due')}</p></>, btns: step('fix', t('n_lacks_btn')) };
-      return { act: true, title: t('n_right'), text: <><p>{t('n_right_text')}</p><p>{by(a.due?.on, 'due')}</p></>, btns: step('preparing', t('n_right_btn')) };
+      const text = <><p>{t('n_right_text')}</p><p>{by(a.due?.on, 'due')}</p></>;
+      return { act: true, title: t('n_right'), text, btns: step('preparing', t('n_right_btn')) };
     }
     case 'preparing': {
       const { method, apply_url } = a.full_program;
@@ -122,13 +123,13 @@ function useSay({ a, who, open }: Props): Say {
         const until = a.full_program.intakes.find((i) => i.term === a.term)?.docs_by;
         return {
           act: true, title: t('n_post'), btns: <>{step('mailed', t('n_post_btn'))}{answer('line')}</>,
-          text: <><p>{a.items.filter((i) => i.original).map(name).join(', ')}</p><p>{until ? t('n_post_by', { day: f.day(until) }) : t('n_post_none')}</p></>,
+          text: <><p>{a.items.filter((i) => i.original).map(name).join(', ')}</p><p>{by(until, 'mail')}</p></>,
         };
       }
       const late = !!a.expected_on && a.expected_on < today;
       const site = a.portal?.url || a.website;
       return {
-        act: late, title: t(late ? 'n_ask' : a.status === 'waitlist' ? 'n_waitlist' : 'n_wait'), text: <p>{a.expected_on ? t(late ? 'n_ask_text' : 'n_wait_by', { day: f.day(a.expected_on) }) : t('n_wait_none')}</p>,
+        act: late, title: t(late ? 'n_ask' : a.status === 'waitlist' ? 'n_waitlist' : 'n_wait'), text: <p>{a.expected_on ? t(late ? 'n_ask_text' : 'n_wait_by', { day: f.day(a.expected_on), left: f.until(a.expected_on) }) : t('n_wait_none')}</p>,
         btns: <>{answer()}<Btn kind="line" icon="arrow-up-right" href={site}>{t(a.portal?.url ? 'open_portal' : 'open_site')}</Btn></>,
       };
     }
@@ -139,7 +140,7 @@ function useSay({ a, who, open }: Props): Say {
       const place = a.interview_place;
       return {
         act: !place, title: t('interview_on', { when: f.moment(a.interview_at) }), btns: <>{place ? write() : edit(t('n_talk_place'))}{answer('line')}{place && edit(t('n_talk_move'), 'line')}</>,
-        text: <p>{t('n_talk_time')} {!place ? t('n_talk_no_place') : isUrl(place) ? <a className="link" href={place} target="_blank" rel="noreferrer">{place}</a> : place}</p>,
+        text: <p>{t('n_talk_time', { left: f.until(tashkentToday(new Date(msOf(a.interview_at)))) })} {!place ? t('n_talk_no_place') : isUrl(place) ? <Site url={place} /> : place}</p>,
       };
     }
     case 'accepted': {
@@ -176,6 +177,7 @@ export function BeforePart({ a, who, uni, open }: Props & { uni: CatalogUniversi
   const direct = ours.filter((i) => i.direct);
   const papers = <a className="link" href="#dk-papers" onClick={(e) => { e.preventDefault(); document.getElementById('dk-papers')?.scrollIntoView(); }}>{t('b_papers')}</a>;
   const list: [text: string, act: ReactNode][] = [];
+  if (!isListed(a)) list.push([t('unlisted'), a.website && <a key="b" className="link" href={a.website} target="_blank" rel="noreferrer">{t('open_site')}</a>]);
   if (uni && isStale(uni)) list.push([t('b_stale'), <button key="b" type="button" className="link" onClick={() => open({ do: 'compare' })}>{t('stale_btn')}</button>]);
   if (unseen.length) list.push([t('b_unseen', { n: unseen.length }), <Link key="b" className="link" to={link('')}>{t('b_check')}</Link>]);
   if (lacks.length) list.push([t('b_lacks', { list: lacks.map(name).join(', ') }), papers]);
@@ -183,10 +185,8 @@ export function BeforePart({ a, who, uni, open }: Props & { uni: CatalogUniversi
   if (direct.length) list.push([t('b_direct', { list: direct.map(name).join(', ') }), <button key="b" type="button" className="link" onClick={() => open({ do: 'talk' })}>{t('write_student')}</button>]);
   if (!list.length) return null;
   return (
-    <section className="dk-before">
-      <h3 className="h3">{t('before')}</h3>
-      <ul>{list.map(([text, act]) => <li key={text}><Icon name="warning/fill" size={18} /><span>{text} {act}</span></li>)}</ul>
-    </section>
+    <Section title={t('before')}>
+      <ul className="dk-before">{list.map(([text, act]) => <li key={text}><Icon name="warning/fill" size={18} /><span>{text} {act}</span></li>)}</ul>
+    </Section>
   );
 }
-

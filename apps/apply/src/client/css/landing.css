@@ -1,17 +1,17 @@
 /* The first page for visitors: the questions, and a wall of tiles that runs to the edge of the
    window. On a phone the wall stands under the questions. How many tiles lie in a row and how
-   large they are is worked out in landing.tsx; --wall is the width that comes of it. */
+   large they are is worked out in landing.tsx: --wall is the width that comes of it, --tile a tile's. */
 .la-first { display: grid; grid-template-columns: minmax(0, 1fr); }
 .la-ask { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 20px; padding: 16px var(--gap) 28px; }
 .la-mark { min-width: 1.25em; text-align: center; /* one digit is a narrow thing to hit */ }
 .la-still { margin-bottom: -11px; }
 .la-thumb { display: block; padding-bottom: 3px; /* a tick is 41 px high, a thumb wants 44 */ }
 .la-which { margin: -4px 0 -10px -15px; /* its words begin where the answers do */ }
-.la-tap { padding-block: 12px; margin-block: -12px; /* as high as a thumb, without pushing anything away */ }
+.la-tap { padding-block: 13px; margin-block: -13px; /* as high as a thumb, without pushing anything away */ }
 
-.la-wall { position: relative; display: grid; overflow: clip; background: var(--tint); /* what is not laid yet */ }
+.la-wall { position: relative; display: grid; contain: paint; /* cuts off what sticks out, on old iPhones too */ background: var(--tint); /* what is not laid yet */ }
 .la-tile { position: relative; display: block; contain: content; }
-.la-face { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 0; }
+.la-face { position: absolute; left: 0; top: 0; width: var(--tile); height: var(--tile); border-radius: 0; }
 /* The ring lies above the drawing, which would cover an outline: dark and light, to be seen on any glaze. */
 .la-tile::after { position: absolute; inset: 0; border: 4px solid var(--ink); outline: 3px solid var(--paper); outline-offset: -7px; }
 .la-tile:focus-visible { outline: 0; }

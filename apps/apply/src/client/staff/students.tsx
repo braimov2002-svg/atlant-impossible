@@ -5,8 +5,8 @@ import { qs } from '../api';
 import { useFmt, useMe, useT } from '../context';
 import { useGet } from '../data';
 import { people } from '../i18n/people';
-import { go, Link, setQuery, useRoute } from '../router';
-import { Btn, CopyBtn, Empty, Icon, Meter, Page, Row, Rows, SearchBox, Show, StatusMark } from '../ui/kit';
+import { go, Link, pageOf, setQuery, useRoute } from '../router';
+import { Btn, CopyBtn, Empty, Icon, Meter, Page, Pager, Row, Rows, SearchBox, Show, StatusMark } from '../ui/kit';
 import { useMedia } from '../ui/media';
 import '../css/people.css';
 
@@ -17,7 +17,7 @@ export default function Students() {
   const me = useMe();
   const { query } = useRoute();
   const q = query.get('q') ?? '';
-  const page = Math.max(1, Math.trunc(Number(query.get('page'))) || 1);
+  const page = pageOf(query);
   const read = useGet<List>(`/staff/students${qs({ q: q || undefined, page: page > 1 ? page : undefined })}`);
   const wide = useMedia('(min-width: 720px)');
   const mouse = useMedia('(pointer: fine)');
@@ -85,13 +85,7 @@ export default function Students() {
           ) : (
             <>
               <div className={now ? '' : 'pp-old'} aria-busy={!now}>{wide ? <Table list={students} /> : <Rows label={t('students')}>{students.map((s) => <Line key={s.id} s={s} />)}</Rows>}</div>
-              {total > page_size && (
-                <nav className="pp-pager" aria-label={t('pages')}>
-                  <Btn kind="line" size="s" icon="caret-left" disabled={page < 2} onClick={() => turn(page - 1)}>{t('page_prev')}</Btn>
-                  <span className="tab-num">{(page - 1) * page_size + 1}–{Math.min(total, page * page_size)} / {total}</span>
-                  <Btn kind="line" size="s" className="pp-after" icon="caret-right" disabled={page * page_size >= total} onClick={() => turn(page + 1)}>{t('page_next')}</Btn>
-                </nav>
-              )}
+              <Pager page={page} more={page * page_size < total} at={`${(page - 1) * page_size + 1}–${Math.min(total, page * page_size)} / ${total}`} onTurn={turn} />
             </>
           ))}
         </Show>

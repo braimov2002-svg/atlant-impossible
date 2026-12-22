@@ -83,7 +83,7 @@ export function Answers({ one: single, onClose }: { one?: boolean; onClose: () =
         </div>
       )}
     >
-      <div className="stack g24">
+      <div className="stack g24 pl-text">
         <Choice label={t('q_level')} options={levelsIn(catalog).map((l) => ({ value: l, label: f.level(l) }))} value={level} onChange={setLevel} />
         <Choice
           label={t(level === 'phd' ? 'q_master' : isUpper(level) ? 'q_bachelor' : 'q_school')}

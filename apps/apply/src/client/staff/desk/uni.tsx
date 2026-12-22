@@ -15,6 +15,7 @@ import { Banner, Btn, ErrorLine, Facts, Fold, Icon, Section, Show } from '../../
 import { useSay } from '../universities/say';
 import type { Open } from './case';
 import { hostOf } from './letters';
+import { isOurs } from './words';
 
 const OLD = 90;
 /** Nobody of us has compared it with the official pages, or too long ago. */
@@ -27,8 +28,8 @@ export function UniPart({ a, uni, open }: { a: AppDetail; uni: CatalogUniversity
   return (
     <Section title={t('uni_data')}>
       <div className="stack g12">
-        {/* While it is being submitted, the same stands next to the next step. */}
-        {isStale(uni) && a.status !== 'preparing' && <Banner tone="warn" title={t('stale')} action={<Btn kind="line" size="s" onClick={() => open({ do: 'compare' })}>{t('stale_btn')}</Btn>} />}
+        {/* While it is being submitted, the same stands next to the next step; afterwards it comes too late. */}
+        {isStale(uni) && isOurs(a) && a.status !== 'preparing' && <Banner tone="warn" title={t('stale')} action={<Btn kind="line" size="s" onClick={() => open({ do: 'compare' })}>{t('stale_btn')}</Btn>} />}
         <p>{t(uni.checked_by ? 'uni_checked' : 'uni_collected', { day: f.day(uni.checked_at) })}</p>
         {a.full_program.confidence === 'secondary' && <p>{t('uni_second')}</p>}
         <Links uni={uni} level={a.program.level} />

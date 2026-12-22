@@ -70,13 +70,26 @@ describe('on the way to Google', () => {
     });
     const [cookie] = res.headers.getSetCookie();
     expect(cookie).toMatch(/^apply_g=/);
-    expect(cookie).toMatch(/; Max-Age=600; Path=\/api\/auth\/google; HttpOnly; SameSite=Lax$/);
-    const secure = await app.request('https://test/api/auth/google/start', { redirect: 'manual' }, env);
-    expect(secure.headers.getSetCookie()[0]).toContain('; Secure');
+    expect(cookie).toMatch(/; Max-Age=600; Path=\/; HttpOnly; SameSite=Lax$/);
 
     // Every trip has codes of its own.
     const again = (await leave(client())).q;
     for (const k of ['state', 'nonce', 'code_challenge']) expect(again[k]).not.toBe(q[k]);
+  });
+
+  it('over https the trip has a name that no neighbouring site can plant', async () => {
+    const send = (path: string, cookie = '') => app.request(`https://test/api/auth/google/${path}`, { redirect: 'manual', headers: { cookie } }, env);
+    const out = await send('start');
+    const [line] = out.headers.getSetCookie();
+    expect(line).toMatch(/^__Host-apply_g=[^;]+; Max-Age=600; Path=\/; HttpOnly; Secure; SameSite=Lax$/);
+    const trip = line.slice(line.indexOf('=') + 1, line.indexOf(';'));
+    const q = Object.fromEntries(new URL(out.headers.get('location')!).searchParams);
+    google({ nonce: q.nonce, sub: 'g-host', email: 'qoshni@example.com' });
+    // The trip of a stranger, who has signed in at Google already: it would end in the stranger's account.
+    expect(where(await send(`callback?code=kod&state=${q.state}`, `apply_g=${trip}`))).toEqual(FAILED);
+    const back = await send(`callback?code=kod&state=${q.state}`, `__Host-apply_g=${trip}`);
+    expect(where(back)).toEqual({ status: 302, to: '/welcome' });
+    expect(back.headers.getSetCookie()).toContain('__Host-apply_g=; Max-Age=0; Path=/; Secure');
   });
 
   it('sends Google the verifier that belongs to the challenge', async () => {

@@ -1,6 +1,6 @@
 // How to get the app on this device; the other devices stand below it as rows that open.
 import qrcode from 'qrcode-generator';
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { useApp, useFmt, useT } from '../context';
 import { useAction } from '../data';
 import { desktop, NEWEST, outdated } from '../desktop';
@@ -24,7 +24,7 @@ const RELEASE = 'https://github.com/braimov2002-svg/atlant-impossible/releases/d
 const FILES = {
   windows: { file: 'Atlant-Apply-Windows-Setup.exe', system: 'Windows', from: 'Windows 10', mb: 115 },
   mac: { file: 'Atlant-Apply-Mac.dmg', system: 'macOS', from: 'macOS 12', mb: 220 },
-  android: { file: 'Atlant-Apply-Android.apk', system: 'Android', from: 'Android 6', mb: 0.64 },
+  android: { file: 'Atlant-Apply-Android.apk', system: 'Android', from: 'Android 6', mb: 0.625 },
 };
 const isProgram = (kind?: Kind): kind is 'windows' | 'mac' => kind === 'windows' || kind === 'mac';
 
@@ -67,7 +67,7 @@ const PROGRAM: Record<'windows' | 'mac', Step[]> = {
   ],
   mac: [
     { title: 'get_open', text: 'open_file_text', sign: FILES.mac.file },
-    { title: 'drag', text: 'drag_text', press: [['Программы', 'Applications']] },
+    { title: 'drag', text: outdated() ? 'replace_text' : 'drag_text', press: [['Программы', 'Applications']] },
     { title: 'try', text: 'try_text', press: [['Готово', 'Done']] },
     { title: 'allow_mac', text: 'allow_mac_text', press: [['Системные настройки', 'System Settings'], ['Конфиденциальность и безопасность', 'Privacy & Security'], ['Все равно открыть', 'Open Anyway']] },
     { title: 'opens', text: 'opens_text', icon: true },
@@ -173,8 +173,8 @@ function Here({ kind }: { kind: Kind | undefined }) {
     if (kind === 'android' && insideAnother()) return [t('first_chrome'), t('first_chrome_text'), copy];
     if (kind === 'iphone' && !inSafari()) return [t('first_safari'), t('first_safari_text'), copy];
     if (offer) return [t(kind === 'android' ? 'android' : 'this'), t('offer_text'), <Btn size="l" busy={busy} onClick={() => void run(install)}>{t('do_install')}</Btn>];
-    if (kind === 'android') return [t('android'), t('menu_text')];
-    if (kind === 'iphone') return [t('iphone'), t('iphone_text')];
+    if (kind === 'android') return [t('from_menu'), t('from_menu_text')];
+    if (kind === 'iphone') return [t('from_safari'), t('from_safari_text')];
     return [t('other'), t('other_text'), home];
   };
   const [title, text, button] = say();
@@ -206,6 +206,9 @@ function Way({ kind }: { kind: Kind }) {
   const t = useT(installing);
   const { offer } = useOffer();
   const { busy, run } = useAction();
+  // Chrome makes its offer when it likes, also in the middle of reading: the steps stay once they are there.
+  const [steps, setSteps] = useState(!offer);
+  if (!offer && !steps) setSteps(true);
   if (isProgram(kind)) {
     return (
       <Section title={t('how')}>
@@ -220,12 +223,9 @@ function Way({ kind }: { kind: Kind }) {
     );
   }
   if (kind === 'iphone') return inSafari() && <Section title={t('how')}><How steps={SAFARI} /></Section>;
-  return (
-    <>
-      {!offer && !insideAnother() && <Section title={t('how')}><How steps={MENU} /></Section>}
-      <div className="in-folds"><Fold title={t('file_way')}><div className="stack g20"><Apk /></div></Fold></div>
-    </>
-  );
+  if (insideAnother()) return null;
+  const file = <div className="in-folds"><Fold title={t('file_way')}><div className="stack g20"><Get kind="android" quiet /><How steps={APK} /></div></Fold></div>;
+  return steps ? <Section title={t('how')}><div className="stack g20"><How steps={MENU} />{file}</div></Section> : file;
 }
 /** Another device: its steps, and its file or the address to open on it. */
 function There({ kind, phone }: { kind: Kind; phone: boolean }) {
@@ -238,12 +238,7 @@ function There({ kind, phone }: { kind: Kind; phone: boolean }) {
       </>
     );
   }
-  if (kind === 'iphone') return <><Address /><How steps={SAFARI} /></>;
-  return <><Address /><div className="in-how"><How steps={MENU} /><Note title={t('file_way')}><Apk /></Note></div></>;
-}
-function Apk() {
-  const t = useT(installing);
-  return <><p>{t('file_why')}</p><Get kind="android" quiet /><How steps={APK} /></>;
+  return <><Address /><How steps={kind === 'iphone' ? SAFARI : MENU} /></>;
 }
 function Address() {
   const t = useT(installing);
@@ -260,7 +255,7 @@ function Phone() {
   const t = useT(installing);
   return (
     <Section title={t('phone')}>
-      <div className="stack g12">
+      <div className="in-scan">
         <Code text={address()} label={t('code', { url: short() })} />
         <p>{t('phone_text')}</p>
       </div>

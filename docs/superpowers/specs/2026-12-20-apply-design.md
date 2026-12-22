@@ -261,7 +261,7 @@ kutilayotgan sana yoziladi. «Tuzatish kerak» va «Bekor qilindi» holatlari ha
 - Har hujjatning qismlari alohida: skan, apostil, tarjima (tili bilan).
 - Telefon kamerasi bilan bir necha betni suratga olib, bitta PDF qilish mumkin.
 - Fayllar serverda shifrlab saqlanadi (AES-GCM). R2 ombori hali yoqilmagan, shuning
-  uchun boshida bazaning o'zida turadi (bepul rejada 500 MB, taxminan 700 ta hujjat);
+  uchun boshida bazaning o'zida turadi (bepul rejada 500 MB, taxminan 500 ta hujjat);
   R2 yoqilsa yangi fayllar o'zi o'sha yerga tushadi.
 - Nomi ro'yxatda yo'q universitetni talaba yozib so'raydi; xodim katalogga qo'shsa,
   talabaga xabar boradi.

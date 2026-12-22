@@ -15,6 +15,7 @@ export class ApiError extends Error {
 export const offline = (e: unknown) => e instanceof ApiError && e.code === 'network';
 
 /** Fired when the server says the session is over; the app then shows the sign-in page. */
+/** With `detail: 'gone'` there is no account to sign in to any more. */
 export const SIGNED_OUT = 'apply:signed-out';
 /** Fired when the person has to agree to a new privacy text first. */
 export const NEEDS_CONSENT = 'apply:consent';

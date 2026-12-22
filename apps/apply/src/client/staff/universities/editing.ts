@@ -65,6 +65,10 @@ export function useEditing(file: UniFile | null) {
     turn(x);
     toTop();
   };
+  useEffect(() => {
+    // With nothing left to save, the button that was pressed is gone.
+    if (dirty) return () => void (document.activeElement === document.body && top.current?.focus({ preventScroll: true }));
+  }, [dirty]);
   const [goal, setGoal] = useState<string | null>(null);
   /** Opens whatever hides the field at `path` and puts the cursor into it. */
   const lead = (path: string) => {
@@ -152,7 +156,10 @@ export function useEditing(file: UniFile | null) {
     else setReview(true);
   }, [want]);
   const save = () => {
-    (document.activeElement as HTMLElement | null)?.blur();
+    const from = document.activeElement as HTMLElement | null;
+    from?.blur();
+    // The sheet that opens gives the cursor back to where it finds it.
+    from?.focus({ preventScroll: true });
     setWant(true);
   };
 
@@ -176,8 +183,14 @@ export function useEditing(file: UniFile | null) {
       return id;
     }
   };
+  /** The server does not take it: the form shows where. */
+  const refuse = (list: string[], doc = mine) => {
+    setRefused({ doc, list });
+    setTold((x) => ({ ...x, tried: true }));
+    toTop();
+  };
   const store = (doc: University, base: University, active: boolean) =>
-    act.run(async () => {
+    act.run(async function again(): Promise<void> {
       const checked = (x: University) => tidy({ ...doc, ...(compared ? { checked_at: tashkentToday(), checked_by: 'staff' } : { checked_at: x.checked_at, checked_by: x.checked_by }) });
       try {
         if (!file) {
@@ -198,7 +211,7 @@ export function useEditing(file: UniFile | null) {
             setReview(false);
             return setClash({ was: base, mine: doc, now });
           }
-          await api('PUT', path, { data: out });
+          await api('PUT', path, { data: out, was: now.updated_at });
         }
         setWas(out);
         setU(out);
@@ -210,16 +223,15 @@ export function useEditing(file: UniFile | null) {
         refresh();
         toast(t('saved'));
       } catch (e) {
+        // Somebody saved in this very moment: what they wrote is read first.
+        if (e instanceof ApiError && e.code === 'changed') return again();
         if (!(e instanceof ApiError) || !['invalid_university', 'slug_taken'].includes(e.code)) throw e;
         setReview(false);
         setClash(null);
+        if (e.code === 'invalid_university') return refuse(e.data.problems, doc);
         setTold((x) => ({ ...x, tried: true }));
-        if (e.code === 'slug_taken') {
-          setTaken(doc.slug);
-          return lead('slug');
-        }
-        setRefused({ doc, list: e.data.problems });
-        toTop();
+        setTaken(doc.slug);
+        lead('slug');
       }
     });
   const saveBoth = () => {
@@ -234,7 +246,7 @@ export function useEditing(file: UniFile | null) {
   };
 
   return {
-    draft, mine, was, rev, dirty, problems, tried: told.tried, part, top, show, lead, addProgram, save, undo, leave, busy: act.busy, error: act.error, compared, setCompared,
+    draft, mine, was, rev, dirty, problems, tried: told.tried, part, top, show, lead, addProgram, save, undo, leave, refuse, busy: act.busy, error: act.error, compared, setCompared,
     review, closeReview: () => { act.clear(); setReview(false); }, store: (active: boolean) => void store(mine, was, active),
     clash, closeClash, saveBoth, /** Somebody has changed it while it is being edited here. */ news: changed && dirty && !act.busy ? file : null, openClash: () => setClash({ was, mine, now: file! }),
   };

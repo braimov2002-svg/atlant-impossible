@@ -96,6 +96,7 @@ const texts = dict({
   closed_no_day: ['Bu qabul yopilgan', 'Этот набор закрыт', 'This intake has closed'],
   papers_by: ['Asl hujjatlar u yerga {day}gacha yetib borishi kerak', 'Оригиналы должны прийти туда до {day}', 'The original papers must be there by {day}'],
   send_by: ['Bizga {day}gacha yuborsangiz, ulguramiz', 'Успеем, если вы отправите нам до {day}', 'We will be in time if you send it to us by {day}'],
+  send_by_about: ['Bizga taxminan {day}gacha yuboring', 'Отправьте нам примерно до {day}', 'Send it to us by about {day}'],
   soft: ['Universitet arizani {day}gacha topshirishni tavsiya qiladi', 'Университет рекомендует подать заявку до {day}', 'The university recommends applying by {day}'],
   soft_passed: ["Bu kun o'tgan, lekin kechroq arizalar ham ko'riladi", 'Этот день прошёл, но рассматривают и более поздние заявки', 'That day has passed, but later applications are looked at too'],
   late: ["Vaqt juda kam: darhol yuborsangiz, urinib ko'ramiz", 'Времени очень мало: отправьте сразу, и мы попробуем', 'Very little time is left: send it at once and we will try'],
@@ -155,7 +156,7 @@ export function Checks({ ev, who = 'you' }: { ev: Evaluation; who?: 'you' | 'the
       const day = f.day(c.close);
       if (c.state === 'fail') return { need: t('closed', { day }), have: t('open_next') };
       if (c.state === 'ask') return { need: t('soft', { day }), have: t('soft_passed') };
-      const have = [c.state === 'near' ? t('late') : c.sendBy && t('send_by', { day: f.day(c.sendBy) }), c.docsBy && t('papers_by', { day: f.day(c.docsBy) })];
+      const have = [c.state === 'near' ? t('late') : c.sendBy && t(ev.intake?.sure === false ? 'send_by_about' : 'send_by', { day: f.day(c.sendBy) }), c.docsBy && t('papers_by', { day: f.day(c.docsBy) })];
       return { need: t(c.soft ? 'soft' : ev.intake?.sure === false ? 'close_about' : 'close', { day }), have: have.filter(Boolean).join('. ') };
     }
     const sum = (n: number) => f.money(n, 'USD');

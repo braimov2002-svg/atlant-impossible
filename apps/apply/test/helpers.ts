@@ -162,6 +162,15 @@ export async function withDb<T>(over: (db: D1Database) => object, work: () => Pr
     env.DB = db;
   }
 }
+/** `work` in a database that already holds `mb` MB, by what it tells wherever the server looks at that. */
+export const holding = <T>(mb: number, work: () => Promise<T>) =>
+  withDb((db) => {
+    const told = <R extends D1Result>(r: R) => ({ ...r, meta: { ...r.meta, size_after: mb * 1024 * 1024 } });
+    const wrap = (s: D1PreparedStatement): object => ({
+      bind: (...p: unknown[]) => wrap(s.bind(...p)), first: () => s.first(), all: () => s.all().then(told), run: () => s.run().then(told),
+    });
+    return { prepare: (sql: string) => (/^SELECT 1$|^INSERT INTO files|FROM sessions s JOIN users/.test(sql) ? wrap(db.prepare(sql)) : db.prepare(sql)) };
+  }, work);
 /** `work`, while somebody else does `other` after it has read and right before it writes. */
 export const meanwhile = <T>(other: () => Promise<unknown>, work: () => Promise<T>) =>
   withDb(

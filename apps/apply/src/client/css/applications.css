@@ -31,12 +31,10 @@
 .ap-head { display: flex; align-items: center; gap: 14px; color: inherit; text-decoration: none; line-height: 1.35; }
 .ap-head > span { display: grid; gap: 2px; min-width: 0; }
 .ap-head > span > span { color: var(--muted); }
-a.ap-head:hover b { text-decoration: underline; text-underline-offset: 0.18em; }
-.ap-now { position: relative; padding: 0; overflow: hidden; --bad: var(--on-cobalt); }
-.ap-ended { --bad: inherit; }
+@media (hover: hover) { a.ap-head:hover b { text-decoration: underline; text-underline-offset: 0.18em; } }
+.ap-now { position: relative; padding: 0; overflow: hidden; }
 .ap-in { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; gap: 14px; padding: clamp(22px, 5vw, 44px); }
 .ap-in > .answer { outline: 0; }
-.ap-in > .lead { text-wrap: pretty; }
 .ap-in > .route { width: 100%; margin-bottom: 6px; }
 .ap-now.cobalt .route li.next { --c: var(--on-cobalt-2); }
 .ap-now.cobalt .route li.next .st-dot { border-width: 2px; background: var(--cobalt); }

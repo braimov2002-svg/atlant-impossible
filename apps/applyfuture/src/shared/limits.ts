@@ -17,3 +17,6 @@ export const FILE_PART = 512 * 1024;
 export const CERTS_MAX = 12;
 /** Requests for a university that wait for an answer at the same time. */
 export const REQUESTS_MAX = 10;
+
+/** The phone app (its version stands in apps/applyfuture-mobile/package.json). One older than `oldest` asks to be renewed and does nothing else. */
+export const PHONE_APP = { newest: '1.0.0', oldest: '1.0.0' };

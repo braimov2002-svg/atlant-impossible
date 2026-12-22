@@ -1,6 +1,6 @@
 import { Hono } from 'hono';
 import { HTTPException } from 'hono/http-exception';
-import { agreed, sameOrigin, signedIn } from './auth';
+import { agreed, phoneApp, sameOrigin, signedIn } from './auth';
 import { hourly } from './daily';
 import type { Bindings, Env } from './db';
 import { SECURITY } from './headers';
@@ -29,7 +29,7 @@ app.use(async (c, next) => {
   // Answers are personal unless a route says otherwise.
   if (!c.res.headers.has('cache-control')) c.res.headers.set('cache-control', 'private, no-store');
 });
-app.use(sameOrigin);
+app.use(phoneApp, sameOrigin);
 // Only these say whether mail and Google are there, or use them at once; `deliver` asks for itself, in the background.
 app.use('/auth/*', async (c, next) => {
   c.env = await withKeys(c.env);

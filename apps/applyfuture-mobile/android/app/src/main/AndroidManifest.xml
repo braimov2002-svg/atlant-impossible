@@ -49,8 +49,8 @@
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="https" />
-                <data android:host="applyfuture.braimov2002.workers.dev" />
+                <data android:scheme="${scheme}" />
+                <data android:host="${host}" />
                 <data android:pathPrefix="/study" />
                 <data android:pathPrefix="/u/" />
                 <data android:pathPrefix="/apps" />

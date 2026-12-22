@@ -3,6 +3,8 @@ import { ApiError } from '../api';
 import { useApp, useMe, useT, type Theme } from '../context';
 import { useAction } from '../data';
 import { desktop, NEWEST, outdated } from '../desktop';
+import { phone } from '../phone';
+import { renewable } from '../phone-app';
 import { settings } from '../i18n/settings';
 import { DeleteSheet, NameSheet, PasswordSheet } from '../profile/account';
 import { Group } from '../profile/group';
@@ -16,7 +18,7 @@ const LANGS = ([['uz', 'O‘zbekcha'], ['ru', 'Русский'], ['en', 'English
 const THEMES: Theme[] = ['auto', 'light', 'dark'];
 
 export default function Settings() {
-  const { lang, setLang, theme, setTheme, online, signOut } = useApp();
+  const { lang, setLang, theme, setTheme, online, signOut, versions } = useApp();
   const me = useMe();
   const t = useT(settings);
   const slim = useMedia('(max-width: 899px)');
@@ -53,6 +55,8 @@ export default function Settings() {
           <Rows>
             {desktop
               ? <Row to={outdated() ? '/install' : undefined} title={t('version')} sub={outdated() ? t('newer', { v: desktop.version, next: NEWEST }) : t('newest', { v: desktop.version })} />
+              : phone
+              ? <Row to={renewable(versions) ? '/install' : undefined} title={t('version_app')} sub={renewable(versions) ? t('newer', { v: phone.version, next: versions!.newest }) : t('newest', { v: phone.version })} />
               : <Row to="/install" title={t('install')} sub={t('install_sub')} />}
             <Row to="/privacy" title={t('privacy')} sub={t('privacy_sub')} />
             <Row to="/terms" title={t('terms')} />

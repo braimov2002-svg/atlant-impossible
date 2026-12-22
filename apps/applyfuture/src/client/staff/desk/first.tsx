@@ -1,5 +1,6 @@
 // The agency's first day: what to do before the first application comes.
 import { useState, type ReactNode } from 'react';
+import { site } from '../../phone';
 import { tashkentToday } from '../../../shared/dates';
 import type { CatalogUniversity, TeamMember } from '../../../shared/types';
 import { useApp, useFmt, useT } from '../../context';
@@ -54,7 +55,7 @@ function Begin({ students, otherwise, people, unis }: Props & { people: number; 
       <section className="panel brand dk-answer">
         <h2 className="answer">{t(`first_${now.key}`)}</h2>
         <p className="lead">{text(now)}</p>
-        {now.to ? <Btn size="l" to={now.to}>{t(`first_${now.key}_btn`)}</Btn> : <CopyBtn text={location.origin} kind="main">{t('first_invite_btn')}</CopyBtn>}
+        {now.to ? <Btn size="l" to={now.to}>{t(`first_${now.key}_btn`)}</Btn> : <CopyBtn text={site()} kind="main">{t('first_invite_btn')}</CopyBtn>}
       </section>
       <div className="dk-first">
         <Section title={t('first')}>
@@ -62,7 +63,7 @@ function Begin({ students, otherwise, people, unis }: Props & { people: number; 
             label={t('first')}
             steps={steps.map((s) => ({
               title: t(`first_${s.key}`), state: s.done ? 'done' : s === now ? 'now' : 'next',
-              text: s.done ? t('first_done') : s !== now && <>{text(s)}<span className="dk-first-act">{s.to ? <Link className="link" to={s.to}>{t(`first_${s.key}_btn`)}</Link> : <CopyBtn text={location.origin}>{t('first_invite_btn')}</CopyBtn>}</span></>,
+              text: s.done ? t('first_done') : s !== now && <>{text(s)}<span className="dk-first-act">{s.to ? <Link className="link" to={s.to}>{t(`first_${s.key}_btn`)}</Link> : <CopyBtn text={site()}>{t('first_invite_btn')}</CopyBtn>}</span></>,
             }))}
           />
         </Section>

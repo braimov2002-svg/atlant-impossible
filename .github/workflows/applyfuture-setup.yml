@@ -7,7 +7,7 @@ name: ApplyFuture setup files
 on:
   push:
     branches: [main, 'claude/**']
-    paths: ['apps/applyfuture-desktop/**', 'apps/apply-android/setup/**', '.github/workflows/applyfuture-setup.yml']
+    paths: ['apps/applyfuture-desktop/**', 'apps/applyfuture-mobile/setup/**', '.github/workflows/applyfuture-setup.yml']
   workflow_dispatch:
 
 permissions:
@@ -102,18 +102,18 @@ jobs:
             echo "::warning::The site does not answer yet; the installers stay in this run's artifacts. Run this workflow again once it does."
           fi
       # The Android file is built and signed by hand (the signing key is not
-      # in the repository) and kept in apps/apply-android/setup.
+      # in the repository) and kept in apps/applyfuture-mobile/setup.
       - uses: actions/checkout@v7
         if: steps.site.outputs.ok
         with:
-          sparse-checkout: apps/apply-android/setup
+          sparse-checkout: apps/applyfuture-mobile/setup
           sparse-checkout-cone-mode: false
       - uses: actions/download-artifact@v8
         if: steps.site.outputs.ok
         with:
           path: out
           merge-multiple: true
-      - run: cp apps/apply-android/setup/*.apk out/
+      - run: cp apps/applyfuture-mobile/setup/*.apk out/
         if: steps.site.outputs.ok
       - if: steps.site.outputs.ok
         env:

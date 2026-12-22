@@ -1,5 +1,6 @@
 // The interview: when, where, how to get there and how to prepare.
 import { daysBetween, tashkentToday } from '../../shared/dates';
+import { give } from '../files';
 import type { AppDetail } from '../../shared/types';
 import { useFmt, useT } from '../context';
 import { applications } from '../i18n/applications';
@@ -28,7 +29,7 @@ export function Interview(frame: Frame) {
   const when = daysBetween(tashkentToday(), day) > 1 ? moment : `${f.until(day)}, ${moment.split(', ').at(-1)}`;
   const ahead = at > Date.now();
   const link = isLink(a.interview_place);
-  const add = () => save(`${a.university.slug}.ics`, calendarOf(a, t('interview_event', { uni: a.university.name })));
+  const add = () => give(new Blob([calendarOf(a, t('interview_event', { uni: a.university.name }))], { type: 'text/calendar;charset=utf-8' }), `${a.university.slug}.ics`);
   return (
     <Panel {...frame} title={t(ahead ? 'interview_big' : 'interview_now_big', { when })} text={[ahead && t('interview_zone'), t('interview_text')].filter(Boolean).join(' ')}>
       {a.interview_place && !link && (
@@ -64,8 +65,3 @@ export function calendarOf(a: AppDetail, title: string) {
   ].map(fold).join('\r\n');
 }
 
-function save(name: string, text: string) {
-  const url = URL.createObjectURL(new Blob([text], { type: 'text/calendar;charset=utf-8' }));
-  Object.assign(document.createElement('a'), { href: url, download: name }).click();
-  setTimeout(() => URL.revokeObjectURL(url), 10_000);
-}

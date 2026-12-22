@@ -65,6 +65,8 @@ export interface AuthState {
   user: Me | null;
   features: Features;
   org: Org;
+  /** Only for the phone app, whose screens do not renew themselves: the newest version there is, and the oldest that still works. */
+  phone?: { newest: string; oldest: string };
 }
 /** GET /pulse: is there anything new? Asked every 30 s while the app is open. */
 export interface Pulse {

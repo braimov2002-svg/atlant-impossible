@@ -40,11 +40,13 @@ export const settings = dict({
   device_none: ["Bu brauzer ekranga bildirishnoma chiqara olmaydi. Chrome, Edge yoki Firefox'da oching.", 'Этот браузер не умеет показывать уведомления. Откройте приложение в Chrome, Edge или Firefox.', 'This browser cannot show notifications. Use Chrome, Edge or Firefox.'],
   device_failed: ["Yoqib bo'lmadi. Sahifani yangilab, qayta urinib ko'ring.", 'Включить не удалось. Обновите страницу и повторите.', 'This did not work. Refresh the page and try again.'],
   program_tells: ["Dastur ochiq turganda bildirishnomalar shu kompyuter ekraniga chiqadi, oyna yig'ilgan bo'lsa ham.", 'Пока программа открыта, уведомления появляются на экране компьютера, даже если окно свёрнуто.', 'While the program is open, notifications appear on this computer, even when the window is minimised.'],
+  app_tells: ["Yangiliklar ilovaning o'zida, qo'ng'iroqcha belgisi ostida turadi. Ekranga chiqadigan bildirishnomalar keyingi versiyada qo'shiladi.", 'Новости собираются в самом приложении, под значком колокольчика. Уведомления на экране телефона появятся в одной из следующих версий.', 'News is kept in the app itself, under the bell. Notifications on the lock screen come with a later version.'],
 
   // the app
   the_app: ['Ilova', 'Приложение', 'The app'],
   install_sub: ['Telefon va kompyuter uchun', 'Для телефона и компьютера', 'For your phone and computer'],
   version: ['Dastur versiyasi', 'Версия программы', 'Version of the program'],
+  version_app: ['Ilova versiyasi', 'Версия приложения', 'Version of the app'],
   newest: ['{v}, eng yangisi', '{v}, самая новая', '{v}, the newest'],
   newer: ['{v}. Yangisi chiqdi: {next}', '{v}. Вышла новая: {next}', '{v}. There is a newer one: {next}'],
   privacy: ["Shaxsiy ma'lumotlaringiz", 'Ваши персональные данные', 'Your personal data'],

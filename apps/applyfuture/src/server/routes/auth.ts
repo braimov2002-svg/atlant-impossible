@@ -1,13 +1,14 @@
 import { Hono } from 'hono';
 import { HTTPException } from 'hono/http-exception';
+import { PHONE_APP } from '../../shared/limits';
 import { LANGS, type Lang } from '../../shared/names';
 import { CONSENT_VERSION, type AuthState, type Role } from '../../shared/types';
 import { inCare, limit, MAILS } from '../access';
 import { eraseStudent, findLink, mailCheck, mailReset } from '../accounts';
-import { callerKey, checkPassword, currentUser, endSession, hashPassword, justSignedIn, knownAs, LAST, otherSessions, signedIn, startSession, studentOnly, validEmail, validPassword } from '../auth';
+import { callerKey, checkPassword, currentUser, endSession, hashPassword, justSignedIn, knownAs, LAST, otherSessions, phoneOrigin, signedIn, startSession, studentOnly, validEmail, validPassword, welcome } from '../auth';
 import { canSeal, same, sha256 } from '../crypto';
 import { bad, body, first, later, need, parse, run, stmt, text, type Bindings, type Body, type Ctx, type Env } from '../db';
-import { desktopLogin, googleCallback, googleOn, googleStart } from '../google';
+import { desktopLogin, googleCallback, googleOn, googleStart, phoneLogin } from '../google';
 import { mailOn } from '../mail';
 import { deliver, noticeStmt } from '../notices';
 import { findText, inboxName } from '../people';
@@ -56,6 +57,7 @@ app.get('/state', async (c) => {
     },
     features: { google: googleOn(env), mail: mailOn(env), push: pushOn(env) ? env.VAPID_PUBLIC! : null, files: canSeal(env), setup },
     org,
+    phone: phoneOrigin(c) ? PHONE_APP : undefined,
   } satisfies AuthState);
 });
 
@@ -81,7 +83,7 @@ app.post('/register', async (c) => {
   if (!made) return bad('email_taken', 409);
   await startSession(c, { id: made.id, role: 'student' });
   if (mailOn(c.env)) await later(c, roomForMail(c).then(() => mailCheck(c.env, originOf(c), { id: made.id, email, lang })));
-  return c.json({ ok: true });
+  return welcome(c);
 });
 
 app.post('/login', async (c) => {
@@ -110,7 +112,7 @@ app.post('/login', async (c) => {
   // Changed since it was read, perhaps to keep this very person out: the old password opens nothing any more.
   if (!(await startSession(c, u, u.pass_hash!))) return bad('bad_login', 401);
   await run(db, 'DELETE FROM attempts WHERE key = ?', here);
-  return c.json({ ok: true });
+  return welcome(c);
 });
 
 app.post('/logout', async (c) => {
@@ -154,7 +156,7 @@ app.post('/setup', async (c) => {
   if (!admin) return bad('already_setup', 409);
   await putSetting(db, 'origin', originOf(c));
   await startSession(c, { id: admin.id, role: 'admin' });
-  return c.json({ ok: true });
+  return welcome(c);
 });
 
 // --- one's own account ---------------------------------------------------
@@ -298,7 +300,7 @@ app.post('/reset', async (c) => {
     await passwordSet(db, u.id).run();
     await deliver(c, [u.id]);
   }
-  return c.json({ ok: true });
+  return welcome(c);
 });
 
 app.post('/verify/send', signedIn, async (c) => {
@@ -335,5 +337,6 @@ app.post('/verify', signedIn, async (c) => {
 app.get('/google/start', googleStart);
 app.get('/google/callback', googleCallback);
 app.get('/desktop', desktopLogin);
+app.post('/phone', phoneLogin);
 
 export default app;

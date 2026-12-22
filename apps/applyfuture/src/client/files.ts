@@ -3,6 +3,7 @@
 // The other end: server/routes/files.ts.
 import { FILE_PART } from '../shared/limits';
 import { ApiError, fail, offline } from './api';
+import { address, credentials } from './phone';
 
 /** Seconds to wait before another try, longer after each one in a row that came to nothing. */
 const WAITS = [1, 2, 4, 8, 16, 20, 20];
@@ -23,14 +24,15 @@ interface Call {
   signal: AbortSignal;
 }
 
-function call(o: Call): Promise<XMLHttpRequest> {
+async function call(o: Call): Promise<XMLHttpRequest> {
+  const who = await credentials();
   return new Promise((resolve, reject) => {
     if (o.signal.aborted) return reject(new ApiError('stopped', 0));
     // fetch cannot tell how much has gone yet.
     const x = new XMLHttpRequest();
-    x.open(o.method, `/api${o.path}`);
+    x.open(o.method, address(o.path));
     x.responseType = 'blob';
-    for (const [k, v] of Object.entries(o.headers ?? {})) x.setRequestHeader(k, v);
+    for (const [k, v] of Object.entries({ ...who, ...o.headers })) x.setRequestHeader(k, v);
     const stop = () => x.abort();
     let clock = setTimeout(stop, SILENCE);
     const heard = (e?: ProgressEvent) => {
@@ -176,18 +178,29 @@ export async function upload<T = any>(path: string, fields: Record<string, strin
 }
 
 /** Fetches a file: '/documents/7/file'. */
-export async function download(path: string, onProgress?: OnProgress, signal = new AbortController().signal): Promise<Blob> {
+export async function download(path: string, onProgress?: OnProgress, signal = new AbortController().signal): Promise<File> {
   const got: Blob[] = [];
   let size = 0;
   let type = '';
+  let name = '';
   const get = async (p: Piece, moved: (bytes: number) => void, stop: AbortSignal) => {
     const x = await call({ method: 'GET', path, headers: { range: `bytes=${p.from}-${p.from + p.size - 1}` }, moved, signal: stop });
     got[p.seq] = x.response;
     // 'bytes 0-524287/1258291'; without it the whole file has come.
     size = Number(x.getResponseHeader('content-range')?.split('/')[1]) || got[p.seq].size;
     type = x.getResponseHeader('content-type') ?? '';
+    name = decodeURIComponent(/filename\*=UTF-8''([^;]+)/.exec(x.getResponseHeader('content-disposition') ?? '')?.[1] ?? '');
   };
   await carry([{ seq: 0, from: 0, size: FILE_PART }], (_, waits) => onProgress?.(size && got[0].size / size, waits), signal, get);
   await carry(cut(size).filter((p) => p.from >= got[0].size), (n, waits) => onProgress?.((got[0].size + n) / size, waits), signal, get);
-  return new Blob(got, { type });
+  return new File(got, name, { type });
+}
+
+/** Hands over a file that was made here: a browser saves it, the phone app takes the click for itself (phone-app.tsx). */
+export function give(file: Blob, name: string) {
+  const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(file), download: name, hidden: true });
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 60_000);
 }

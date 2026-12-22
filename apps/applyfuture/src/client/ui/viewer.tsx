@@ -4,6 +4,7 @@ import { flushSync } from 'react-dom';
 import { useFmt, useT } from '../context';
 import { download } from '../files';
 import { dict } from '../i18n';
+import { phone } from '../phone';
 import { picturesOf } from '../scan';
 import { Btn, ErrorLine, Icon, Spinner } from './kit';
 import { apple, useMedia } from './media';
@@ -42,7 +43,7 @@ export function FileView({ url, name, mime, size }: { /** '/documents/7/file' */
   const [way, setWay] = useState({ part: 0, waits: false });
   const pdf = mime === 'application/pdf';
   // Phones open a PDF in their own reader; there is no room for one inside the page.
-  const reader = useMedia('(min-width: 900px)') && (navigator as { pdfViewerEnabled?: boolean }).pdfViewerEnabled !== false;
+  const reader = useMedia('(min-width: 900px)') && (navigator as { pdfViewerEnabled?: boolean }).pdfViewerEnabled !== false && !phone;
   const scan = SCAN.test(name);
   const read = !pdf || reader || scan;
   const said = scan ? 'PDF' : name;
@@ -79,7 +80,7 @@ export function FileView({ url, name, mime, size }: { /** '/documents/7/file' */
       <div className="split">
         <span className="small muted clip">{said}{size ? `, ${f.size(size)}` : ''}</span>
         {/* What is here already is not fetched again. Only on an iPhone: an app on its home screen may refuse to save it from memory. */}
-        <Btn kind="quiet" size="s" icon="download-simple" href={(!apple() && shown?.file) || `${address}?download=1`} download={name}>{t('download')}</Btn>
+        <Btn kind="quiet" size="s" icon="download-simple" href={((phone || !apple()) && shown?.file) || `${address}?download=1`} download={name}>{t('download')}</Btn>
       </div>
     </div>
   );

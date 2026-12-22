@@ -6,7 +6,7 @@
 // Between the app and the server stands a desk on port 8790. It passes everything on, shows the pages of the site to the phone's
 // browser, and gives out the work: test/inside.js does it on the pages, a finger on what the phone itself puts over them.
 import { execFile } from 'node:child_process';
-import { createReadStream, existsSync, mkdirSync, statSync, writeFileSync } from 'node:fs';
+import { createReadStream, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { createServer, request } from 'node:http';
 import { extname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -18,7 +18,9 @@ const KIND = args[0];
 const API = new URL(opt('api', 'http://127.0.0.1:8791'));
 const SHOTS = opt('shots', 'shots');
 const APP = 'com.applyfuture.app';
-const PASSWORD = 'namuna-parol';
+const PERSON = { name: 'Malika Karimova', email: `phone-${Date.now()}@example.com`, password: 'namuna-parol' };
+/** Two million letters and a bit: a file of several pieces. */
+const PAPER = { name: 'Passport.pdf', type: 'application/pdf', size: 2_100_000 };
 const dist = fileURLToPath(new URL('../../applyfuture/dist', import.meta.url));
 const sleep = (ms) => new Promise((done) => setTimeout(done, ms));
 const exec = promisify(execFile);
@@ -70,7 +72,15 @@ const give = (hand, work, seconds) =>
     queues[hand].push({ id, ...work });
   });
 /** On the pages. */
-const app = (what, work = {}) => give('inside', { do: what, ...work }, 60);
+const app = (what, work = {}) => give('inside', { do: what, ...work }, 90);
+const until = async (what, is, seconds = 20) => {
+  for (const end = Date.now() + seconds * 1000; ;) {
+    const it = await is();
+    if (it) return it;
+    if (Date.now() > end) throw new Error(`${what}: waited ${seconds} seconds`);
+    await sleep(500);
+  }
+};
 
 // --- the two phones ---------------------------------------------------------------------------------------------------------
 
@@ -89,18 +99,15 @@ const android = {
   opens: () => adb('shell', 'am', 'start', '-W', '-n', `${APP}/.MainActivity`),
   closes: () => adb('shell', 'am', 'force-stop', APP),
   link: (url) => adb('shell', 'am', 'start', '-W', '-a', 'android.intent.action.VIEW', '-d', url, '-p', APP),
+  shares: (uri, type) => adb('shell', 'am', 'start', '-W', '-a', 'android.intent.action.SEND', '-d', uri, '-t', type, '--eu', 'android.intent.extra.STREAM', uri, '--grant-read-uri-permission', '-p', APP),
   dark: (on) => adb('shell', 'cmd', 'uimode', 'night', on ? 'yes' : 'no'),
   shot: () => sh('adb', 'exec-out', 'screencap', '-p'),
   back: () => adb('shell', 'input', 'keyevent', 'BACK'),
   front: async () => (await adb('shell', 'dumpsys', 'activity', 'activities')).match(/topResumedActivity=.*? ([\w.]+)\//)?.[1] ?? '',
   async waits(names, seconds = 20) {
-    for (const end = Date.now() + seconds * 1000; ;) {
-      const all = await screen();
-      const it = all.find((n) => names.some((name) => n.names.some((x) => x.toLowerCase() === name.toLowerCase())));
-      if (it) return it;
-      if (Date.now() > end) throw new Error(`Nothing called ${names} on the screen: ${JSON.stringify(all.flatMap((n) => n.names).filter(Boolean))}`);
-      await sleep(500);
-    }
+    let all = [];
+    const seen = async () => (all = await screen()).find((n) => names.some((name) => n.names.some((x) => x.toLowerCase() === name.toLowerCase())));
+    return until(`${names}`, seen, seconds).catch((e) => Promise.reject(new Error(`${e.message}. On the screen: ${JSON.stringify(all.flatMap((n) => n.names).filter(Boolean))}`)));
   },
   async taps(...names) {
     const { x, y } = await this.waits(names);
@@ -109,7 +116,7 @@ const android = {
   /** A real finger on a button of the page. */
   async presses(name) {
     const { x, y, scale } = await app('spot', { name });
-    const page = (await screen()).find((n) => n.kind === 'android.webkit.WebView');
+    const page = await until('the page', async () => (await screen()).find((n) => n.kind === 'android.webkit.WebView'));
     await adb('shell', 'input', 'tap', String(Math.round(page.x1 + x * scale)), String(Math.round(page.y1 + y * scale)));
   },
 };
@@ -148,41 +155,144 @@ const steps = {
   },
   async 'the words to read before registering open beside the form'() {
     await app('go', { path: '/register' });
-    await app('type', { label: 'Full name', value: 'Malika' });
+    await app('type', { label: 'First name and surname', value: PERSON.name });
     await app('press', { name: 'Terms of use' });
     if (KIND === 'ios') await phone.waits(['Done', 'Close']);
-    else for (let i = 0; i < 40 && (await phone.front()) === APP; i++) await sleep(500);
+    else await until('a browser over the app', async () => (await phone.front()) !== APP);
     await sleep(3000);
     await shot('beside-the-app');
     if (KIND === 'ios') await phone.taps('Done', 'Close');
-    else {
-      check((await phone.front()) !== APP, 'no browser over the app');
-      await phone.back();
-    }
+    else await phone.back();
     await app('at', { path: '/register' });
+    check((await app('state')).typed.includes(PERSON.name), 'the name typed before is gone');
   },
-  async 'somebody signs in, and the key lies in the phone\'s safe'() {
-    await app('go', { path: '/login' });
-    await app('type', { label: 'Email', value: 'talaba@example.com' });
-    await app('type', { label: 'Password', value: PASSWORD });
-    await app('press', { name: 'Sign in' });
-    await app('at', { path: '/' });
-    await app('sees', { text: 'Applications' });
+  async 'somebody registers, and the key lies in the phone\'s safe'() {
+    await app('type', { label: 'Email', value: PERSON.email });
+    await app('type', { label: 'Password', value: PERSON.password });
+    await app('press', { name: 'I accept the terms and agree' });
+    await app('press', { name: 'Create an account' });
+    await app('left', { path: '/register' });
     const is = await app('state');
     check(is.key > 20 && is.mark && !is.cookies && !is.over && !is.wrong.length, is);
-    await sleep(1000);
-    await shot('home');
+    await sleep(1500);
+    await shot('registered');
   },
   async 'closed and opened again, one is still there'() {
     await phone.closes();
     await phone.opens();
-    await app('sees', { text: 'Applications' });
-    check((await app('state')).path === '/', 'not at home');
+    await app('go', { path: '/settings' });
+    await app('sees', { text: PERSON.email });
+    await shot('settings');
   },
-  async 'a paper goes up in pieces and is opened by the phone itself'() {
-    await app('go', { path: '/docs' });
+  async 'signed out, the safe is empty; signed in again, it is not'() {
+    await app('press', { name: 'Sign out' });
+    await app('left', { path: '/settings' });
+    check(!(await app('state')).key, 'the key is still there');
+    await app('go', { path: '/login' });
+    await app('type', { label: 'Email', value: PERSON.email });
+    await app('type', { label: 'Password', value: PERSON.password });
+    await app('press', { name: 'Sign in' });
+    await app('at', { path: '/' });
+    await app('sees', { text: 'Applications' });
+    check((await app('state')).key > 20, 'no key');
     await sleep(1000);
-    await shot('documents');
+    await shot('home');
+  },
+  async 'a paper of several pieces goes up'() {
+    await app('go', { path: '/docs' });
+    await app('press', { name: 'Start uploading' });
+    await app('pick', PAPER);
+    await app('press', { name: 'Upload' });
+    await app('sees', { text: 'Document uploaded', ms: 80_000 });
+    await shot('uploaded');
+    await app('press', { name: 'Uploaded 1' });
+    await app('press', { name: 'Passport' });
+    await app('sees', { text: PAPER.name });
+    await shot('paper');
+  },
+  async 'the phone opens it in its own reader'() {
+    await app('press', { name: 'Open' });
+    if (KIND === 'ios') {
+      await phone.waits(['Done', 'Close']);
+      await sleep(1500);
+      await shot('reader');
+      return void (await phone.taps('Done', 'Close'));
+    }
+    // A phone without a program for such files is told so.
+    const what = await Promise.any([
+      until('a reader', async () => (await phone.front()) !== APP).then(() => phone.front()),
+      app('sees', { text: 'There is no app on this phone', ms: 20_000 }).then(() => ''),
+    ]);
+    await sleep(2500);
+    await shot('reader');
+    if (!what) return 'this phone has no reader, and the app says so';
+    console.log(`  opened by ${what}`);
+    await phone.back();
+    await until('the app again', async () => (await phone.front()) === APP);
+  },
+  async 'a copy is saved whole in a folder one chooses'() {
+    await app('press', { name: 'Download' });
+    await sleep(2500);
+    await shot('saving');
+    await phone.taps('Save', 'Move', 'Copy', 'Add', 'Open');
+    await app('sees', { text: 'Saved' });
+    const [sizes, where] = KIND === 'ios'
+      ? [await say('find', `${process.env.HOME}/Library/Developer/CoreSimulator/Devices`, '-path', '*File Provider Storage*', '-name', 'Passport*.pdf', '-exec', 'stat', '-f', '%z', '{}', ';'), 'on the iPhone']
+      : [await adb('shell', 'find', '/sdcard', '-name', "'Passport*.pdf'", '-exec', 'stat', '-c', '%s', '{}', '\\;'), 'on the phone'];
+    check(sizes.trim() === `${PAPER.size}`, `${where}: ${sizes.trim() || 'nothing'} instead of ${PAPER.size} bytes`);
+  },
+  async 'a picture shared by another app asks which paper it is'() {
+    if (KIND !== 'android') return 'the app does not stand in the iPhone\'s list of «Share» yet';
+    writeFileSync(join(SHOTS, 'shared.png'), await phone.shot());
+    await adb('push', join(SHOTS, 'shared.png'), '/sdcard/Pictures/diploma #1.png');
+    const uri = await until('the picture in the gallery', async () => {
+      const id = (await adb('shell', 'content', 'query', '--uri', 'content://media/external/images/media', '--projection', '_id:_display_name')).match(/_id=(\d+), _display_name=diploma #1\.png/)?.[1];
+      return id && `content://media/external/images/media/${id}`;
+    });
+    await phone.shares(uri, 'image/png');
+    await app('sees', { text: 'Which document is this?' });
+    await app('sees', { text: 'diploma #1.png' });
+    await sleep(1000);
+    await shot('shared');
+  },
+  async '«back» closes what lies over the page, then goes a page back, then leaves the app'() {
+    if (KIND === 'android') {
+      await phone.back();
+      await app('gone', { text: 'Which document is this?' });
+    }
+    await app('go', { path: '/' });
+    await app('go', { path: '/docs' });
+    await sleep(500);
+    await phone.back();
+    await app('at', { path: '/' });
+    if (KIND !== 'android') return;
+    // Everything visited before lies behind the first page of this visit.
+    for (let i = 0; i < 12 && (await phone.front()) === APP; i++) {
+      await phone.back();
+      await sleep(1200);
+    }
+    check((await phone.front()) !== APP, 'one cannot get out of the app');
+    await phone.opens();
+    check((await app('state')).key > 20, 'the app has begun anew');
+  },
+  async 'the camera takes a paper'() {
+    if (KIND !== 'android') return 'a simulated iPhone has no camera: to be tried on a real one';
+    await app('go', { path: '/docs' });
+    await app('press', { name: 'Upload the next one' });
+    await phone.presses('Take a photo');
+    await until('the camera', async () => (await phone.front()) !== APP);
+    await sleep(4000);
+    await shot('camera');
+    // The first time it asks about places and shows how it works.
+    for (const words of [['While using the app', 'Only this time', "Don\u2019t allow", "Don't allow"], ['Next', 'Got it', 'OK']]) await phone.waits(words, 3).then(({ x, y }) => adb('shell', 'input', 'tap', `${x}`, `${y}`), () => {});
+    await phone.taps('Shutter', 'Take photo', 'Shutter button');
+    await sleep(3000);
+    await phone.taps('Done', 'OK', 'Save');
+    await until('the app again', async () => (await phone.front()) === APP);
+    await sleep(2500);
+    await shot('photographed');
+    await app('press', { name: 'Upload' });
+    await app('sees', { text: 'Document uploaded', ms: 60_000 });
   },
   async 'a link of the site opens its page in the app'() {
     if (KIND !== 'android') return 'on the iPhone only with an Apple account: links of a site belong to an app that Apple knows';

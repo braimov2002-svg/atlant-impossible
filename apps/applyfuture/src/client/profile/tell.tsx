@@ -5,6 +5,7 @@ import { useApp, useErrorText, useMe, useT } from '../context';
 import { useAction } from '../data';
 import { desktop } from '../desktop';
 import { settings } from '../i18n/settings';
+import { phone } from '../phone';
 import { pushStart, pushState, pushStop, type PushState } from '../push';
 import { Link } from '../router';
 import { Btn, ErrorLine, Icon, Mark, Switch } from '../ui/kit';
@@ -16,8 +17,8 @@ export function Tell() {
   return (
     <>
       {features.mail && <ByEmail />}
-      {desktop ? <p>{t('program_tells')}</p> : features.push && <Device pushKey={features.push} />}
-      {!desktop && !features.mail && !features.push && <><p>{t('in_app')}</p><p><Link className="link" to="/notifications">{t('in_app_open')}</Link></p></>}
+      {desktop ? <p>{t('program_tells')}</p> : phone ? <p>{t('app_tells')}</p> : features.push && <Device pushKey={features.push} />}
+      {!desktop && !phone && !features.mail && !features.push && <><p>{t('in_app')}</p><p><Link className="link" to="/notifications">{t('in_app_open')}</Link></p></>}
     </>
   );
 }

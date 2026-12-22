@@ -3,7 +3,7 @@ import { DOC_TYPES, TESTS, type TestKey } from '../../../shared/names';
 import type { Item } from '../../../shared/checklist';
 import type { AppDetail, DocInfo, StudentDetail } from '../../../shared/types';
 import { ApiError, offline } from '../../api';
-import { download } from '../../files';
+import { download, give } from '../../files';
 
 const EXT: Record<string, string> = { 'application/pdf': 'pdf', 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' };
 /** Latin letters and digits only: other letters do not survive every system. */
@@ -33,8 +33,5 @@ export async function zipOf(a: AppDetail, who: StudentDetail, items: Item[], ste
     out[`${fileName(i, n + 1, who.documents.find((d) => d.id === i.doc_id), whose)}.${EXT[file.type] ?? 'pdf'}`] = new Uint8Array(await file.arrayBuffer());
   }
   // Scans are packed already; doing it again only takes time.
-  const url = URL.createObjectURL(new Blob([zipSync(out, { level: 0 }) as BlobPart], { type: 'application/zip' }));
-  const link = Object.assign(document.createElement('a'), { href: url, download: `${whose}_${latin(a.university.slug)}_${a.term}.zip` });
-  link.click();
-  setTimeout(() => URL.revokeObjectURL(url), 60_000);
+  give(new Blob([zipSync(out, { level: 0 }) as BlobPart], { type: 'application/zip' }), `${whose}_${latin(a.university.slug)}_${a.term}.zip`);
 }

@@ -10,7 +10,20 @@ import { bad, first, run, stmt, type Ctx, type Env, type User } from './db';
 const secure = (c: Ctx) => new URL(c.req.url).protocol === 'https:';
 /** __Host-: another site under the same domain cannot plant one of its own. Browsers take such a name only over https. */
 const nameFor = (c: Ctx) => (secure(c) ? '__Host-apply_s' : 'apply_s');
-const tokenOf = (c: Ctx) => getCookie(c, nameFor(c));
+
+/**
+ * The phone app (apps/applyfuture-mobile) has its screens inside; for them this server is another site. It shows the key of
+ * its session in a header. Cookies count for nothing in its calls: no page that looks like it can use somebody's session.
+ */
+const PHONE = ['https://localhost', 'capacitor://localhost'];
+/** The origin of the phone app's screens when they are asking, null for everybody else. */
+export function phoneOrigin(c: Ctx): string | null {
+  const origin = c.req.header('origin');
+  if (!origin || origin === new URL(c.req.url).origin) return null;
+  // Without https there are only our own computers and tests.
+  return PHONE.includes(origin) || (!secure(c) && /^http:\/\/localhost(:\d+)?$/.test(origin)) ? origin : null;
+}
+const tokenOf = (c: Ctx) => (phoneOrigin(c) ? /^Bearer ([\w-]+)$/.exec(c.req.header('authorization') ?? '')?.[1] : getCookie(c, nameFor(c)));
 /** Days a session lasts after its last use: students stay signed in, staff see other people's papers. */
 const DAYS = { student: 90, staff: 14, admin: 14 } as const satisfies Record<Role, number>;
 const ROUNDS = 100_000; // the most Workers allow for PBKDF2
@@ -74,10 +87,17 @@ export async function startSession(c: Ctx, user: { id: number; role: Role }, pas
     stmt(db, `UPDATE users SET seen_at = datetime('now') WHERE id = ?`, user.id),
   ]);
   if (!made.meta.changes) return false;
-  setCookie(c, nameFor(c), token, cookie(c, days));
-  if (canSeal(c.env)) setCookie(c, knownFor(c), await sealText(c.env, `${user.id}:${randomToken(8)}`, 'known'), cookie(c, 365));
+  const mark = canSeal(c.env) ? await sealText(c.env, `${user.id}:${randomToken(8)}`, 'known') : undefined;
+  if (phoneOrigin(c)) {
+    c.set('pass', { key: token, mark });
+  } else {
+    setCookie(c, nameFor(c), token, cookie(c, days));
+    if (mark) setCookie(c, knownFor(c), mark, cookie(c, 365));
+  }
   return true;
 }
+/** What signing in answers. A browser has its cookie; the phone app keeps the key itself, in the phone's own safe. */
+export const welcome = (c: Ctx, more: Record<string, unknown> = {}) => c.json({ ok: true, ...more, ...c.get('pass') });
 
 const knownFor = (c: Ctx) => (secure(c) ? '__Host-apply_k' : 'apply_k');
 /**
@@ -85,7 +105,7 @@ const knownFor = (c: Ctx) => (secure(c) ? '__Host-apply_k' : 'apply_k');
  * signing out: whoever guesses the password elsewhere cannot keep the owner out here.
  */
 export async function knownAs(c: Ctx, userId: number): Promise<string | null> {
-  const mark = getCookie(c, knownFor(c));
+  const mark = phoneOrigin(c) ? c.req.header('x-applyfuture-mark') : getCookie(c, knownFor(c));
   const name = mark && canSeal(c.env) ? await openText(c.env, mark, 'known').catch(() => '') : '';
   return name.startsWith(`${userId}:`) ? `try:known:${name}` : null;
 }
@@ -93,6 +113,7 @@ export async function knownAs(c: Ctx, userId: number): Promise<string | null> {
 export async function endSession(c: Ctx, erased = false) {
   const token = tokenOf(c);
   if (token) await run(c.env.DB, 'DELETE FROM sessions WHERE token_hash = ?', await sha256(token));
+  if (phoneOrigin(c)) return;
   for (const name of [nameFor(c), ...(erased ? [knownFor(c)] : [])]) deleteCookie(c, name, { path: '/', secure: secure(c) });
 }
 
@@ -126,7 +147,7 @@ export async function currentUser(c: Ctx): Promise<User | null> {
       stmt(c.env.DB, `UPDATE sessions SET expires_at = datetime('now', '+${days} days'), renewed_at = datetime('now') WHERE token_hash = ?`, hash),
       stmt(c.env.DB, `UPDATE users SET seen_at = datetime('now') WHERE id = ?`, user.id),
     ]);
-    setCookie(c, nameFor(c), token, cookie(c, days));
+    if (!phoneOrigin(c)) setCookie(c, nameFor(c), token, cookie(c, days));
   }
   return user;
 }
@@ -166,12 +187,31 @@ export const studentOnly = only('student');
 
 /** Browsers send Origin on writes; a write started from another site is refused. */
 export const sameOrigin: MiddlewareHandler<Env> = async (c, next) => {
-  if (c.req.method !== 'GET' && c.req.method !== 'HEAD') {
+  if (c.req.method !== 'GET' && c.req.method !== 'HEAD' && !phoneOrigin(c)) {
     const origin = c.req.header('origin');
     if (origin && (origin === 'null' || new URL(origin).host !== new URL(c.req.url).host)) bad('forbidden', 403);
     if (!origin && c.req.header('sec-fetch-site') === 'cross-site') bad('forbidden', 403);
   }
   await next();
+};
+
+/** Lets the screens of the phone app read the answers. No cookie goes with their calls, and none is taken from them. */
+export const phoneApp: MiddlewareHandler<Env> = async (c, next) => {
+  const origin = phoneOrigin(c);
+  if (!origin) return next();
+  if (c.req.method === 'OPTIONS') {
+    return c.body(null, 204, {
+      'access-control-allow-origin': origin,
+      'access-control-allow-methods': 'GET, POST, PUT, PATCH, DELETE',
+      'access-control-allow-headers': 'authorization, content-type, range, x-name, x-size, x-applyfuture-mark',
+      'access-control-max-age': '7200',
+      vary: 'origin',
+    });
+  }
+  await next();
+  c.res.headers.set('access-control-allow-origin', origin);
+  c.res.headers.set('access-control-expose-headers', 'content-range, content-disposition');
+  c.res.headers.append('vary', 'origin');
 };
 
 /** One home has one IPv4 address but endless IPv6 ones: of those only the first half counts. */

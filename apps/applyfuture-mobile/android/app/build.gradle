@@ -7,6 +7,8 @@ plugins {
 // One version for both phones: package.json, and PHONE_APP in apps/applyfuture/src/shared/limits.ts.
 def number = new JsonSlurper().parse(file('../../package.json')).version
 def (major, minor, patch) = number.tokenize('.')*.toInteger()
+// The site whose links open in the app; the tests have one of their own (scripts/www.mjs).
+def site = new URI(System.getenv('APPLY_SITE') ?: 'https://applyfuture.braimov2002.workers.dev')
 
 android {
     namespace = 'com.applyfuture.app'
@@ -18,7 +20,7 @@ android {
         targetSdk = rootProject.ext.targetSdkVersion
         versionCode = major * 10000 + minor * 100 + patch
         versionName = number
-        manifestPlaceholders = [plain: 'false']
+        manifestPlaceholders = [plain: 'false', scheme: site.scheme, host: site.host]
     }
 
     androidResources {

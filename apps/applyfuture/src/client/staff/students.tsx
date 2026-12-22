@@ -1,5 +1,6 @@
 // Finding a student in a second: one field, one list, the newest first.
 import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { site as siteNow } from '../phone';
 import type { StudentRow } from '../../shared/types';
 import { qs } from '../api';
 import { useFmt, useMe, useT } from '../context';
@@ -57,7 +58,7 @@ export default function Students() {
     if (first) void go(`/staff/students/${first.id}`);
   }, [enter, text, q, read.data, read.error]);
 
-  const site = location.origin;
+  const site = siteNow();
   const invite = (kind: 'main' | 'soft') => <CopyBtn kind={kind} text={site}>{t('copy_link')}</CopyBtn>;
   const turn = (n: number) => {
     setQuery({ page: n > 1 ? String(n) : null });

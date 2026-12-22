@@ -2,7 +2,7 @@ name: ApplyFuture browser walks
 
 # Starts ApplyFuture with invented people and walks through it in a real browser the way
 # a person does, on phone and on desktop size (apps/applyfuture/test/browser). The rules and the
-# server are tested in CI.
+# server are tested in CI. On a Windows computer it starts it with the command of the README.
 
 on:
   push:
@@ -47,3 +47,29 @@ jobs:
             failed
             demo.log
           retention-days: 7
+
+  windows:
+    name: Started on a Windows computer
+    runs-on: windows-2025
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: npm run demo, then a student signs in
+        shell: pwsh
+        run: |
+          $demo = Start-Process npm.cmd -ArgumentList 'run', 'demo', '-w', '@applyfuture/app' -RedirectStandardOutput demo.log -RedirectStandardError demo.err -NoNewWindow -PassThru
+          for ($i = 0; $i -lt 150 -and -not $demo.HasExited -and -not (Select-String -Quiet READY demo.log); $i++) { Start-Sleep 2 }
+          Get-Content demo.log, demo.err
+          if (-not (Select-String -Quiet READY demo.log)) { Write-Error 'The demo has not started.'; exit 1 }
+          $site = 'http://127.0.0.1:5173'
+          if ((Invoke-WebRequest $site).Content -notmatch 'ApplyFuture') { Write-Error 'The page is not there.'; exit 1 }
+          $body = @{ email = 'talaba@example.com'; password = 'namuna-parol' } | ConvertTo-Json
+          Invoke-RestMethod "$site/api/auth/login" -Method Post -ContentType 'application/json' -Headers @{ Origin = $site } -Body $body -SessionVariable who
+          $state = Invoke-RestMethod "$site/api/auth/state" -WebSession $who
+          if ($state.user.email -ne 'talaba@example.com') { Write-Error 'Nobody is signed in.'; exit 1 }
+          taskkill /pid $demo.Id /T /F

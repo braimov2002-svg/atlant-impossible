@@ -3,6 +3,7 @@
 // server (the app asks every half minute), and after invalidate('/applications').
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { api, offline } from './api';
+import { phone } from './phone';
 
 interface Snap {
   data?: any;
@@ -200,6 +201,7 @@ export function useAction() {
 const scriptOf = (html: string) => /src="(\/assets\/index-[^"]+\.js)"/.exec(html)?.[1] ?? null;
 /** True when the site has a newer version than the one that is open. */
 export async function hasNewVersion() {
+  if (phone) return false; // its screens are inside the app; the server says when it is old (phone-app.tsx)
   const mine = document.querySelector<HTMLScriptElement>('script[src^="/assets/index-"]')?.getAttribute('src');
   if (!mine) return false; // not a built version (development)
   try {

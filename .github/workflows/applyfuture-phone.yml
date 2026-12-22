@@ -2,7 +2,7 @@ name: ApplyFuture on phones
 
 # Builds the app for Android and iPhone (apps/applyfuture-mobile) and uses it on simulated phones the way a person does
 # (apps/applyfuture-mobile/test/phone.mjs). The server with invented people stands on the same machine.
-# The pictures of what was on the screens are kept.
+# The pictures of what was on the screens are kept, small ones also in the log.
 
 on:
   push:
@@ -13,15 +13,14 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: applyfuture-phones-${{ github.ref }}
-  cancel-in-progress: true
-
 jobs:
   android:
     name: Android
     runs-on: ubuntu-24.04
     timeout-minutes: 45
+    concurrency:
+      group: applyfuture-android-${{ github.ref }}
+      cancel-in-progress: true
     env:
       APPLY_SITE: http://10.0.2.2:8790
     steps:
@@ -33,8 +32,7 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - name: Put the pages into the app
         run: |
-          mkdir -p apps/applyfuture/dist && touch apps/applyfuture/dist/theme.js
-          printf '<!doctype html>\n<html lang="en">\n  <head>\n    <meta charset="utf-8" />\n    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />\n    <script src="/theme.js"></script>\n  </head>\n  <body><h1>Sign in</h1></body>\n</html>\n' > apps/applyfuture/dist/index.html
+          npm run build -w @applyfuture/app
           node apps/applyfuture-mobile/scripts/www.mjs --check
           cd apps/applyfuture-mobile && npx cap sync android
       - uses: actions/cache@v5
@@ -67,19 +65,26 @@ jobs:
           tools=$ANDROID_HOME/cmdline-tools/latest/bin
           (yes || true) | $tools/sdkmanager --install emulator platform-tools 'system-images;android-36;google_apis;x86_64' > sdk.log 2>&1 || { tail -30 sdk.log; exit 1; }
           echo no | $tools/avdmanager create avd --name phone --package 'system-images;android-36;google_apis;x86_64' --device pixel_7
-          nohup $ANDROID_HOME/emulator/emulator -avd phone -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 4096 > emulator.log 2>&1 &
+          nohup $ANDROID_HOME/emulator/emulator -avd phone -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -camera-back emulated -memory 4096 > emulator.log 2>&1 &
           timeout 400 bash -c 'adb wait-for-device; until [ "$(adb shell getprop sys.boot_completed | tr -d "\r")" = 1 ]; do sleep 3; done' || { tail -40 emulator.log; exit 1; }
           adb shell settings put global window_animation_scale 0
           adb shell settings put global transition_animation_scale 0
           adb shell settings put global animator_duration_scale 0
           adb shell getprop ro.build.version.release
           adb shell dumpsys package com.google.android.webview | grep versionName | head -1
+      - name: Start the server with invented people
+        run: |
+          node apps/applyfuture/scripts/demo.mjs --port 8791 --dir "$RUNNER_TEMP/demo" --fresh > demo.log 2>&1 &
+          timeout 240 bash -c 'until grep -q READY demo.log; do sleep 2; done' || { cat demo.log; exit 1; }
       - name: Use the app
         run: |
           adb install -r apps/applyfuture-mobile/android/app/build/outputs/apk/debug/app-debug.apk
           node apps/applyfuture-mobile/test/phone.mjs android --shots shots
-      - if: always()
-        run: adb logcat -d > logcat.txt || true
+      - name: What was on the screens
+        if: always()
+        run: |
+          adb logcat -d > logcat.txt || true
+          node apps/applyfuture-mobile/test/pictures.mjs shots
       - uses: actions/upload-artifact@v7
         if: always()
         with:
@@ -87,13 +92,17 @@ jobs:
           path: |
             shots
             logcat.txt
+            demo.log
           retention-days: 14
 
   iphone:
     name: iPhone
-    # Capacitor 9 wants Xcode 27.
+    # Capacitor 9 wants Xcode 27. There are few such machines: one that is being waited for is not given up for a newer push.
     runs-on: xcode-27
     timeout-minutes: 60
+    concurrency:
+      group: applyfuture-iphone-${{ github.ref }}
+      cancel-in-progress: false
     env:
       APPLY_SITE: http://127.0.0.1:8790
     steps:
@@ -105,8 +114,7 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - name: Put the pages into the app
         run: |
-          mkdir -p apps/applyfuture/dist && touch apps/applyfuture/dist/theme.js
-          printf '<!doctype html>\n<html lang="en">\n  <head>\n    <meta charset="utf-8" />\n    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />\n    <script src="/theme.js"></script>\n  </head>\n  <body><h1>Sign in</h1></body>\n</html>\n' > apps/applyfuture/dist/index.html
+          npm run build -w @applyfuture/app
           node apps/applyfuture-mobile/scripts/www.mjs --check
           cd apps/applyfuture-mobile && npx cap sync ios
       - name: Build the app
@@ -126,11 +134,19 @@ jobs:
           xcrun simctl boot "$id"
           xcrun simctl bootstatus "$id"
           xcrun simctl install "$id" "$RUNNER_TEMP/app/Build/Products/Debug-iphonesimulator/App.app"
+      - name: Start the server with invented people
+        run: |
+          nohup node apps/applyfuture/scripts/demo.mjs --port 8791 --dir "$RUNNER_TEMP/demo" --fresh > demo.log 2>&1 &
+          for i in $(seq 120); do grep -q READY demo.log && exit 0; sleep 2; done
+          cat demo.log; exit 1
       - name: Use the app
         run: |
           (xcodebuild test -project apps/applyfuture-mobile/test/ios/Finger.xcodeproj -scheme Finger -destination "id=$PHONE" -derivedDataPath "$RUNNER_TEMP/finger" CODE_SIGN_IDENTITY=- > finger.log 2>&1 &)
           xcrun simctl spawn "$PHONE" log stream --level debug --predicate 'process == "App"' > app.log 2>&1 &
           node apps/applyfuture-mobile/test/phone.mjs ios --shots shots || { tail -30 finger.log; exit 1; }
+      - name: What was on the screens
+        if: always()
+        run: node apps/applyfuture-mobile/test/pictures.mjs shots
       - uses: actions/upload-artifact@v7
         if: always()
         with:
@@ -139,4 +155,5 @@ jobs:
             shots
             finger.log
             app.log
+            demo.log
           retention-days: 14

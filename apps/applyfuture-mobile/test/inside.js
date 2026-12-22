@@ -32,6 +32,7 @@
         secure: isSecureContext && !!crypto.subtle, caches: box, cookies: document.cookie, wrong,
         key: (await phone.get('key'))?.length ?? 0, mark: !!(await phone.get('mark')),
         dark: matchMedia('(prefers-color-scheme: dark)').matches, paper: getComputedStyle(document.body).backgroundColor,
+        typed: [...document.querySelectorAll('input')].filter((i) => i.type !== 'password').map((i) => i.value),
         wide: innerWidth, high: innerHeight, over: document.documentElement.scrollWidth - innerWidth, main: styles.getPropertyValue('--main'),
         agent: navigator.userAgent,
       };
@@ -39,6 +40,7 @@
     sees: ({ text, ms }) => until(`"${text}"`, () => document.body.innerText.includes(text), ms).then(() => true),
     gone: ({ text }) => until(`Without "${text}"`, () => !document.body.innerText.includes(text)).then(() => true),
     at: ({ path }) => until(path, () => location.pathname === path).then(() => true),
+    left: ({ path }) => until(`Another page than ${path}`, () => location.pathname !== path).then(() => true),
     async press({ name }) {
       (await until(name, () => named(name, CLICKS))).click();
       return true;

@@ -24,7 +24,7 @@ export function Contacts() {
           </li>
         ))}
       </Rows>
-      {org.hours && <p className="small muted">{org.hours}</p>}
+      {org.hours && <p className="small muted">{f.hours(org.hours)}</p>}
     </div>
   );
 }

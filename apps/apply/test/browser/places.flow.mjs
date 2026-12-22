@@ -155,6 +155,10 @@ export default {
     const s = await t.student({ profile: true });
     await s.open('/universities');
     await s.sees(/^Bakalavr, maktabni tugatgansiz/);
+    // The filters stand beside the list, but come before its many stops.
+    await s.page.getByLabel('Universitet nomi yoki shahar').press('Tab');
+    const next = await s.page.evaluate(() => (document.activeElement.closest('label') ?? document.activeElement).textContent);
+    t.check(next === (t.phone ? 'O‘zgartirish' : 'Janubiy Koreya'), `after the search box comes «${next}»`);
     const had = (await names(s)).length;
     const more = s.page.getByRole('button', { name: 'Yana ko‘rsatish' });
     await more.press('Enter');
@@ -171,7 +175,8 @@ export default {
     await g.open('/universities');
     await g.sees('Qaysi universitetga topshira olasiz?');
     await g.press('Javob berish');
-    await g.press('Bakalavr');
+    // The filter column behind the sheet has the same words.
+    await g.page.getByRole('dialog').getByText('Bakalavr', { exact: true }).click();
     await g.press('Ha, tugatganman');
     await g.type('O‘rtacha baho', '46');
     await g.page.getByLabel('Til sertifikatingiz').selectOption('ielts');
@@ -265,7 +270,7 @@ export default {
     await s.page.getByRole('alert').waitFor();
     await s.seesNot('So‘rovingiz yuborildi');
     await s.open('/requests');
-    await s.sees(/^Bir vaqtda 10 tagacha so‘rov/);
+    await s.sees(/^Bir vaqtda 10\stagacha so‘rov/);
     t.check(!(await s.page.getByRole('button', { name: /^(Universitet so‘rash|So‘rov yuborish)$/ }).count()), 'an eleventh can be written');
     await s.page.getByRole('button', { name: 'Qaytarib olish' }).first().click();
     await s.page.getByRole('dialog').getByRole('button', { name: 'Qaytarib olish' }).click();
@@ -317,6 +322,20 @@ export default {
     const { id } = await t.application(s);
     await s.press(APPLY);
     await s.at(`/apps/${id}`);
+
+    // Opened again over a slow connection the button is right from the first moment: it is asked for with the rest, not after it.
+    await s.page.addInitScript(() => {
+      window.shown = [];
+      new MutationObserver(() => {
+        const now = document.querySelector('.pl-panel') && [...document.querySelectorAll('.pl-panel .btn, .pl-dock .btn')].map((e) => e.textContent).join();
+        if (now && now !== window.shown.at(-1)) window.shown.push(now);
+      }).observe(document, { childList: true, subtree: true, characterData: true });
+    });
+    await s.page.route(/\/api\/(applications|documents)$/, async (r) => { await new Promise((ok) => setTimeout(ok, 700)); await r.continue(); });
+    await s.open(`/u/${place.slug}?p=${place.program_code}`);
+    await s.sees('Arizani ochish');
+    const shown = await s.page.evaluate(() => window.shown);
+    t.check(shown.length === 1, `the button said ${shown.join(', then ')}`);
   },
 
   'without a certificate the list says what one would open': async (t) => {
@@ -338,6 +357,9 @@ export default {
     await s.open('/u/woosong');
     const [answer, about, head] = [await top(s.page.locator('.pl-panel')), await top(s.page.getByRole('link', { name: 'Universitet sayti' })), await top(s.page.locator('.pl-head'))];
     t.check(t.phone ? head < answer && answer < about : Math.abs(answer - head) < 24, `head ${head}, answer ${answer}, about ${about}`);
+    // Read aloud and with the keyboard it comes first too, though it stands in the column on the right.
+    const early = await s.page.evaluate(() => !!(document.querySelector('.pl-panel').compareDocumentPosition(document.querySelector('.prose a')) & Node.DOCUMENT_POSITION_FOLLOWING));
+    t.check(early, 'the answer is read after the text about the university');
 
     const free = all.find(({ of }) => of.tuition?.max === 0);
     await s.open(free.path);
@@ -353,11 +375,37 @@ export default {
     t.check(!(await s.page.locator('.pl-two .steps').count()), 'a line of dates for a round that is over');
   },
 
+  'the last day of a round is called that, and on the day after it the round is gone': async (t) => {
+    const s = await t.student({ profile: true });
+    const today = new Date().toISOString().slice(0, 10);
+    const all = (await programs(s)).flatMap((x) => x.of.intakes.map((i) => ({ ...x, i })));
+    const found = all.find(({ i }) => i.sure && !i.soft && i.close > today && (!i.open || i.open <= today));
+    if (!found) return;
+    const { path, of, i } = found;
+    // Only the browser's clock is moved: noon in Tashkent, so many days from the closing day.
+    const on = async (days) => {
+      await s.page.clock.setFixedTime(new Date(Date.parse(`${i.close}T07:00:00Z`) + days * 864e5));
+      await s.open(`${path}&t=${i.term}`);
+      // The answer, and the line of the chosen programme.
+      return Promise.all(['.pl-panel', '.pl-way-row.one, .pl-way-row:has(:checked)'].map((x) => s.page.locator(x).innerText()));
+    };
+    for (const [days, words] of [[-1, /ertaga\soxirgi\skun/], [0, /bugun\soxirgi\skun/]]) {
+      const said = await on(days);
+      t.check(said.every((x) => words.test(x)), `${days}: ${said.join(' | ')}`);
+    }
+    await s.press(APPLY);
+    await s.at(/^\/apps\/\d+$/);
+    const { applications } = await s.api('GET', '/applications');
+    t.check(applications[0].program.code === of.code && applications[0].term === i.term, `applied for ${applications[0].program.code}, ${applications[0].term}`);
+    const after = await on(1);
+    t.check(!after.some((x) => /oxirgi\skun/.test(x)), `the day after: ${after.join(' | ')}`);
+  },
+
   'a certificate in the wrong language or with too low a score is not among the papers that are ready': async (t) => {
     const s = await t.student({ profile: true });
     const ready = async (code) => {
       await s.open(`/u/woosong?p=${code}`);
-      return (await s.page.getByText(/ta hujjatdan \d+ tasi tayyor$/).textContent()).match(/dan (\d+)/)[1];
+      return (await s.page.getByText(/ta hujjatdan \d+\stasi tayyor$/).textContent()).match(/dan (\d+)/)[1];
     };
     t.check((await ready('bachelor-en')) === '0', 'something is ready before anything was sent');
     await s.seesNot('Yuklash kerak');

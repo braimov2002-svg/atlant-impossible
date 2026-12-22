@@ -8,6 +8,7 @@ import { settings } from '../i18n/settings';
 import { pushStart, pushState, pushStop, type PushState } from '../push';
 import { Link } from '../router';
 import { Btn, ErrorLine, Icon, Switch } from '../ui/kit';
+import { apple } from '../ui/media';
 
 export function Tell() {
   const { features } = useApp();
@@ -49,7 +50,6 @@ function ByEmail() {
 }
 
 const installed = () => window.matchMedia('(display-mode: standalone)').matches;
-const apple = () => /iPhone|iPad/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 
 function Device({ pushKey }: { pushKey: string }) {
   const t = useT(settings);

@@ -52,7 +52,7 @@ export default function Home() {
             {best.map(({ university: u, best: b }) => (
               <Row
                 key={u.id} to={`/u/${u.slug}`} lead={<Tile word={u.slug} size={56} />} title={u.name} end={<Signal verdict={b.ev.verdict} />}
-                sub={<><Flag country={u.country} /> {u.city}{b.program.level === 'foundation' ? `, ${f.level('foundation').toLowerCase()}` : ''}{b.ev.intake?.close && b.ev.verdict !== 'wait' ? `, ${t('until', { day: f.day(b.ev.intake.close) })}` : ''}</>}
+                sub={<><Flag country={u.country} /> {u.city}{b.program.level === 'foundation' ? `, ${f.level('foundation').toLowerCase()}` : ''}{b.ev.intake?.close && b.ev.verdict !== 'wait' ? `, ${t(b.ev.intake.sure ? 'until' : 'until_about', { day: f.day(b.ev.intake.close) })}` : ''}</>}
               />
             ))}
           </Rows>
@@ -123,11 +123,11 @@ function NextPanel({ next, open }: { next: Next; open: ReturnType<typeof tally> 
       text = t('interview_text', { uni, when: f.moment(a.interview_at) });
     } else if (kind === 'papers') {
       title = t('papers', { n: a.docs.total - a.docs.done });
-      text = a.send_by ? t(a.send_by < today ? 'send_late' : 'papers_text', { uni, day: f.day(a.send_by) }) : t('papers_text_no_day', { uni });
+      text = a.send_by ? t(a.send_by < today ? 'send_late' : a.close_sure ? 'papers_text' : 'papers_text_about', { uni, day: f.day(a.send_by) }) : t('papers_text_no_day', { uni });
       icon = 'upload-simple';
     } else if (kind === 'send') {
       title = t('send');
-      text = a.send_by ? t(a.send_by < today ? 'send_late' : 'send_text', { uni, day: f.day(a.send_by) }) : t('send_text_no_day', { uni });
+      text = a.send_by ? t(a.send_by < today ? 'send_late' : a.close_sure ? 'send_text' : 'send_text_about', { uni, day: f.day(a.send_by) }) : t('send_text_no_day', { uni });
       icon = 'paper-plane-tilt';
     } else {
       title = t('wait');
@@ -182,7 +182,7 @@ function Side({ percent }: { percent: number | undefined }) {
             <Btn kind="soft" icon="chat-circle-text" to="/messages">{t('help_btn')}</Btn>
             {tel && <a className="link" href={`tel:${tel}`}>{f.phone(org.phone)}</a>}
           </div>
-          {org.hours && <p className="small muted">{org.hours}</p>}
+          {org.hours && <p className="small muted">{f.hours(org.hours)}</p>}
         </div>
       </Section>
     </>

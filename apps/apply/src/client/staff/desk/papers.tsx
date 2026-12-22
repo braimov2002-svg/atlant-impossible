@@ -1,0 +1,113 @@
+// The papers of a case: which of them are right, and everything one can do with each.
+import { useState } from 'react';
+import type { Item } from '../../../shared/checklist';
+import { tashkentToday } from '../../../shared/dates';
+import type { AppDetail, DocInfo, StudentDetail } from '../../../shared/types';
+import { ApiError } from '../../api';
+import { useFmt, useT } from '../../context';
+import { useAction } from '../../data';
+import { desk } from '../../i18n/desk';
+import { useNeedName } from '../../papers/needed';
+import { isOpen, titleOf } from '../../papers/plan';
+import { Link, useRoute } from '../../router';
+import { DOC_ICON, DocState } from '../../ui/docs';
+import { Btn, ErrorLine, Icon, IconBtn, Section } from '../../ui/kit';
+import { UploadSheet, type UploadWhat } from '../../ui/upload';
+import { isOurs } from './words';
+import { zipOf } from './zip';
+
+/** Each paper once, in the order of the list: one may stand at two lines. */
+export function papersOf(items: Item[]) {
+  const seen = new Set<number>();
+  return items.filter((i) => i.doc_id !== null && !seen.has(i.doc_id) && seen.add(i.doc_id));
+}
+
+/** The address of the checking view, at a paper or at the first that nobody has looked at. */
+export function useCheckLink() {
+  const { path, query } = useRoute();
+  return (key: string) => {
+    const q = new URLSearchParams(query);
+    q.set('check', key);
+    return `${path}?${q}`;
+  };
+}
+
+/** The name of a line; a certificate is called by its exam once it is here. */
+export function useItemName(docs: DocInfo[] | undefined) {
+  const name = useNeedName();
+  return (i: Item) => name({ ...i, about: docs?.find((d) => d.id === i.doc_id)?.about ?? '', for: [] });
+}
+
+export function PaperState({ i }: { i: Item }) {
+  const t = useT(desk);
+  // «Uploaded» is good news for the student; for us it is work.
+  if (i.state === 'uploaded') return <span className="doc-state need"><Icon name="magnifying-glass" size={18} />{t('to_check')}</span>;
+  return i.state === 'staff' ? <span className="doc-state off"><Icon name="pencil-simple" size={18} />{t('we_fill')}</span> : <DocState state={i.state} later={i.later} />;
+}
+
+/** When and how the university wants it: a scan or the paper itself, now or later. */
+export function useWish() {
+  const t = useT(desk);
+  return (i: Item) => [i.original && t('p_original'), i.after && t('p_after'), i.later && t('p_later'), !i.required && i.state !== 'optional' && t('p_optional')].filter(Boolean).join(' ');
+}
+
+/** The university keeps what it was sent: after that a new paper counts only where one is still awaited or was refused. */
+const takes = (a: AppDetail, i: Item) => isOurs(a) || a.status === 'fix' || (!['declined', 'rejected', 'withdrawn'].includes(a.status) && (isOpen(i) || (i.later && i.state === 'uploaded')));
+
+export function PapersPart({ a, who }: { a: AppDetail; who: StudentDetail | undefined }) {
+  const t = useT(desk);
+  const f = useFmt();
+  const name = useItemName(who?.documents);
+  const wish = useWish();
+  const link = useCheckLink();
+  const { busy, error, run } = useAction();
+  const [n, setN] = useState(0);
+  const [adding, setAdding] = useState<Item | null>(null);
+  const here = papersOf(a.items);
+  const zip = () => who && run(() => zipOf(a, who, here, setN));
+  // Which paper it was says more than that something went wrong.
+  const failed = error instanceof ApiError && error.code === 'zip_file' ? t('zip_failed', { doc: name(error.data.item as Item) }) : null;
+  const what = (i: Item): UploadWhat => {
+    const old = who?.documents.find((d) => d.id === i.doc_id);
+    const ended = old?.expires_on && old.expires_on < tashkentToday() ? old.expires_on : undefined;
+    return {
+      type: i.type, part: i.part, langs: i.langs, tests: i.tests, note: i.note, replaces: i.doc_id ?? undefined, reason: i.reason, about: i.about ?? old?.about,
+      here: who?.documents.flatMap((d) => (d.type === 'language_cert' && d !== old && d.about) || []),
+      title: old?.title || (i.type === 'other' ? titleOf(f.text(i.note)) : ''), expires: (i.type === 'passport' && who?.profile.person.passport_expires) || ended,
+    };
+  };
+  return (
+    <Section
+      id="dk-papers" title={t('papers')}
+      action={here.length > 0 && <Btn kind="soft" size="s" icon="download-simple" busy={busy} disabled={!who} onClick={() => void zip()}>{busy ? t('zip_busy', { n: n + 1, total: here.length }) : t('zip')}</Btn>}
+    >
+      {failed ? <p className="field-error" role="alert"><Icon name="warning-circle/fill" size={18} />{failed}</p> : <ErrorLine error={error} />}
+      <ul className="rows">
+        {a.items.map((i) => {
+          const title = name(i);
+          const more = i.state === 'rejected' ? i.reason : i.ends ? t('p_ends', { day: f.day(i.ends) }) : '';
+          const wanted = [wish(i), i.usual && t('p_usual')].filter(Boolean).join(' ');
+          return (
+            <li key={i.key} className="row dk-paper">
+              <Icon name={DOC_ICON[i.type]} size={26} />
+              <span className="row-main">
+                {i.doc_id ? <Link className="row-title" to={link(i.key)}>{title}</Link> : <span className="row-title">{title}</span>}
+                <PaperState i={i} />
+                {more && <span className="dk-why">{more}</span>}
+                {wanted && <span className="row-sub">{wanted}</span>}
+              </span>
+              <span className="dk-acts">
+                {i.doc_id && <IconBtn icon="download-simple" label={t('download_of', { doc: title })} href={`/api/documents/${i.doc_id}/file?download=1`} />}
+                {takes(a, i) && <IconBtn icon={i.doc_id ? 'swap' : 'upload-simple'} label={t(i.doc_id ? 'replace_of' : 'upload_of', { doc: title })} onClick={() => setAdding(i)} />}
+              </span>
+            </li>
+          );
+        })}
+      </ul>
+      {!a.items.length && <p className="muted">{t('papers_none')}</p>}
+      {adding && (
+        <UploadSheet student={a.student!.id} what={what(adding)} about={<p>{t('upload_for', { name: a.student!.name })}</p>} onClose={() => setAdding(null)} />
+      )}
+    </Section>
+  );
+}

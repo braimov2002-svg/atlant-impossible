@@ -16,14 +16,22 @@ export const CONSENT_VERSION = '2026-12-22';
 
 // --- account -------------------------------------------------------------
 
-/** Our agency's contacts, set by the admin; empty strings are simply not shown. */
+/** When somebody is there to answer, by the clock of Tashkent. `hoursText` says it in words. */
+export interface Hours {
+  /** 1 is Monday, 7 Sunday; in this order, at least one. */
+  days: number[];
+  /** 'HH:MM', `from` before `to`. */
+  from: string;
+  to: string;
+}
+/** Our agency's contacts, set by the admin; what is empty is simply not shown. */
 export interface Org {
   name: string;
   phone: string;
   telegram: string;
   email: string;
   address: string;
-  hours: string;
+  hours: Hours | null;
 }
 export interface Me {
   id: number;
@@ -62,7 +70,7 @@ export interface Pulse {
   notices: number;
   /** Unread messages (for staff: threads waiting for an answer). */
   messages: number;
-  /** Staff only: applications nobody has taken, and new requests. */
+  /** Staff only: applications that wait for our work, as on the first list of the queue, and new requests. */
   queue?: number;
   requests?: number;
   /** Changes whenever something of mine changed; the client then refreshes the open page. */
@@ -257,8 +265,9 @@ export interface AppDetail extends AppRow {
   inbox: string | null;
 }
 /**
- * GET /applications/needed → { needed }: what the student's open applications (drafts and
- * those that came back) ask for, each paper once, with the applications it is for.
+ * GET /applications/needed → { needed }: what the student's applications still ask for, each
+ * paper once, with the applications it is for: all papers of the open ones (drafts and those
+ * that came back, while their doors are open), and what is missing or no good of those on their way.
  */
 export interface Needed extends Item {
   for: { from: { id: number; university: UniBrief; send_by: string | null }; /** The university's own remark on it. */ note?: Text3; /** This one can do without it, or takes it after sending. */ wait?: true }[];
@@ -395,12 +404,21 @@ export interface Settings {
   /** Rates are renewed every day from the Central Bank of Uzbekistan. */
   rates_auto: boolean;
 }
-/** GET /admin/connections: what is switched on, never the secrets themselves. */
+/**
+ * GET /admin/connections: what is switched on, never the secrets themselves. Mail and the sign-in with Google
+ * are connected in the app: PUT /admin/connections/mail { user, password } (a Gmail address and its "app
+ * password") or { key, from } (Resend, with a domain of one's own), PUT /admin/connections/google { id, secret }.
+ * The server first tries them, for mail with a test letter to the admin, and keeps only what works.
+ * DELETE takes off what was connected here (`own`), not what stands in Cloudflare.
+ */
 export interface Connections {
   files: { on: boolean; store: 'd1' | 'r2'; used_mb: number; limit_mb: number };
-  google: { on: boolean; callback: string };
-  /** `full`: the mails a day that people ask for themselves (to prove an address, for a new password) are used up; others go on. */
-  mail: { on: boolean; via: 'resend' | 'cloudflare' | ''; from: string; queued: number; failed: number; full: boolean };
+  google: { on: boolean; own: boolean; callback: string };
+  /**
+   * `via`: 'gmail' needs no domain, the other two do. `full`: the mails a day that people ask for themselves
+   * (to prove an address, for a new password) are used up; others go on.
+   */
+  mail: { on: boolean; own: boolean; via: 'resend' | 'cloudflare' | 'gmail' | ''; from: string; queued: number; failed: number; full: boolean };
   inbox: { on: boolean; domain: string };
   push: { on: boolean; devices: number };
   /** When the hourly job last ran. */

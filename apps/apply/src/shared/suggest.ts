@@ -33,6 +33,8 @@ export function levelOf(p: Profile): Level {
 }
 
 const rank = (v: Verdict) => VERDICT_ORDER.indexOf(v);
+/** Sure enough to count on, possible, closed for now, too little known, not yet. */
+const GROUP: Record<Verdict, number> = { safe: 0, good: 0, hard: 1, wait: 2, info: 3, no: 4 };
 /** Compares by each number in turn; smaller goes first. */
 const byAll = (a: number[], b: number[]) => {
   const i = a.findIndex((x, n) => x !== b[n]);
@@ -66,9 +68,10 @@ export function matchAll(c: Catalog, profile: Profile, today: string, want: Want
     if (options.length) out.push({ university, options, best: options[0] });
   }
   const { countries } = profile.goals;
+  // The country somebody named weighs more than the step from «good» to «safe»: whoever wants Korea is not shown Arizona first.
   const order = (m: Match) => [
-    rank(m.best.ev.verdict), near(m.best), countries.length && countries.includes(m.university.country) ? 0 : 1, -fits(m.best.program, profile),
-    door(m.best), m.university.accept.high ? 0 : 1, price(m.best),
+    GROUP[m.best.ev.verdict], near(m.best), !countries.length || countries.includes(m.university.country) ? 0 : 1, rank(m.best.ev.verdict),
+    -fits(m.best.program, profile), door(m.best), m.university.accept.high ? 0 : 1, price(m.best),
   ];
   return out.sort((a, b) => byAll(order(a), order(b)) || a.university.name.localeCompare(b.university.name));
 }

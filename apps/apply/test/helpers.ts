@@ -3,6 +3,7 @@ import { fileURLToPath } from 'node:url';
 import { vi } from 'vitest';
 import { getPlatformProxy } from 'wrangler';
 import type { University } from '../src/shared/catalog';
+import { FILE_PART } from '../src/shared/limits';
 import { CONSENT_VERSION, type Role } from '../src/shared/types';
 import { hashPassword } from '../src/server/auth';
 import type { Bindings } from '../src/server/db';
@@ -31,21 +32,50 @@ export async function startDb(more: Partial<Bindings> = {}) {
 }
 export const stopDb = () => stop?.();
 
+/**
+ * As the app does it (client/api.ts): the files of a form go ahead, piece by piece, and it carries
+ * their numbers. When one is refused, that is the answer.
+ */
+async function ahead(raw: (method: string, path: string, body: Uint8Array, headers: Record<string, string>) => Promise<Response>, form: FormData, headers: Record<string, string>) {
+  const out: Record<string, unknown> = {};
+  for (const k of new Set(form.keys())) {
+    const values: unknown[] = [];
+    for (const v of form.getAll(k) as (string | File)[]) {
+      if (typeof v === 'string') {
+        values.push(v);
+        continue;
+      }
+      const bytes = new Uint8Array(await v.arrayBuffer());
+      const begun = await raw('POST', '/files', bytes.slice(0, FILE_PART), { 'x-name': encodeURIComponent(v.name), 'x-size': String(v.size), ...headers });
+      if (!begun.ok) return begun;
+      const { id } = (await begun.json()) as { id: number };
+      for (let seq = 1; seq * FILE_PART < bytes.length; seq++) await raw('PUT', `/files/${id}/${seq}`, bytes.slice(seq * FILE_PART, (seq + 1) * FILE_PART), headers);
+      values.push(id);
+    }
+    out[k] = values.length > 1 ? values : values[0];
+  }
+  return out;
+}
+
 /** A browser: remembers its cookies between calls. */
 export function client() {
   const jar = new Map<string, string>();
-  const raw = async (method: string, path: string, body?: unknown, headers: Record<string, string> = {}) => {
-    const form = body instanceof FormData;
+  const raw = async (method: string, path: string, body?: unknown, headers: Record<string, string> = {}): Promise<Response> => {
+    if (body instanceof FormData) {
+      const form = await ahead(raw, body, headers);
+      return form instanceof Response ? form : raw(method, path, form, headers);
+    }
+    const ready = body instanceof Uint8Array;
     const res = await app.request(
       `http://test/api${path}`,
       {
         method,
         headers: {
-          ...(form || body === undefined ? {} : { 'content-type': 'application/json' }),
+          ...(ready || body === undefined ? {} : { 'content-type': 'application/json' }),
           ...(jar.size ? { cookie: [...jar].map(([k, v]) => `${k}=${v}`).join('; ') } : {}),
           ...headers,
         },
-        body: body === undefined ? undefined : form ? body : JSON.stringify(body),
+        body: body === undefined ? undefined : ready ? (body as BodyInit) : JSON.stringify(body),
         redirect: 'manual',
       },
       env,
@@ -113,7 +143,7 @@ export function pdf(size = 200, name = 'hujjat.pdf') {
   bytes.set(new TextEncoder().encode('%PDF-1.4\n'));
   return new File([bytes], name, { type: 'application/pdf' });
 }
-/** A multipart form for POST /documents. */
+/** A form with files, for POST /documents and letters. */
 export function upload(fields: Record<string, string | File>) {
   const f = new FormData();
   for (const [k, v] of Object.entries(fields)) f.append(k, v);

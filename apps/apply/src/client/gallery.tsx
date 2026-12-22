@@ -180,7 +180,7 @@ function Root() {
   return (
     <Ctx.Provider value={{
       user: { id: 1, email: 'talaba@example.com', email_verified: true, name: 'Malika Karimova', role: (q.get('role') as 'student') ?? 'student', lang, has_password: true, has_google: false, consent: true, mail_on: true },
-      features: { google: true, mail: true, push: null, files: true, setup: false }, org: { name: 'Atlant Apply', phone: '', telegram: '', email: '', address: '', hours: '' },
+      features: { google: true, mail: true, push: null, files: true, setup: false }, org: { name: 'Atlant Apply', phone: '', telegram: '', email: '', address: '', hours: null },
       lang, setLang, theme, setTheme, pulse: { notices: 2, messages: 1, queue: 4, requests: 1, stamp: '' }, online: true, reload: none, signOut: async () => {},
     }}>
       <Shell slim={slim}>{q.has('parts') ? <Page title="Bo‘laklar"><Parts /></Page> : <Gallery />}</Shell>

@@ -51,7 +51,8 @@ it('only the admin may enter', async () => {
   const s = await person({ email: 'student@example.com' });
   const calls = [
     ['GET', '/admin/log'], ['GET', '/admin/team'], ['POST', '/admin/team'], ['PATCH', `/admin/team/${staff.id}`], ['POST', `/admin/reset-link/${s.id}`],
-    ['GET', '/admin/settings'], ['PUT', '/admin/settings'], ['GET', '/admin/connections'], ['POST', '/admin/mail-test'], ['POST', `/admin/students/${s.id}/erase`],
+    ['GET', '/admin/settings'], ['PUT', '/admin/settings'], ['GET', '/admin/connections'], ['POST', '/admin/mail-test'],
+    ['PUT', '/admin/connections/mail'], ['DELETE', '/admin/connections/mail'], ['PUT', '/admin/connections/google'], ['DELETE', '/admin/connections/google'], ['POST', `/admin/students/${s.id}/erase`],
   ];
   for (const who of [staff, s]) {
     for (const [method, path] of calls) {
@@ -268,11 +269,23 @@ describe('settings', () => {
     expect(res.body.rules).toEqual({ ...DEFAULTS.rules, near_pct: 7 });
     expect((await admin.c('GET', '/admin/settings')).body).toEqual(res.body);
     // Only what is sent changes.
-    await save({ org: { hours: '9:00–18:00' } });
-    expect((await getSettings(env.DB)).org).toMatchObject({ name: 'Atlant Consulting', hours: '9:00–18:00' });
+    const hours = { days: [1, 2, 3], from: '09:00', to: '18:00' };
+    await save({ org: { hours: { ...hours, days: [3, 1, 2, 1] } } });
+    expect((await getSettings(env.DB)).org).toMatchObject({ name: 'Atlant Consulting', hours });
     // Saving the same again is not a change.
-    await save({ org: { hours: '9:00–18:00' }, rules: { near_pct: 7 } });
+    await save({ org: { hours }, rules: { near_pct: 7 } });
     expect((await logs()).map((l) => [l.action, l.ref])).toEqual([['settings', 'org,rules'], ['settings', 'org']]);
+  });
+
+  it('working hours are days and a time on the clock, or nothing', async () => {
+    const good = { days: [6], from: '10:00', to: '14:30' };
+    for (const v of ['9–18', {}, { ...good, days: [] }, { ...good, days: [0] }, { ...good, days: [8] }, { ...good, days: '1' }, { ...good, to: '10:00' }, { ...good, to: '24:00' }, { ...good, from: '9:00' }]) {
+      expect(await save({ org: { hours: v } }), JSON.stringify(v)).toEqual({ status: 400, body: { error: 'invalid:hours' } });
+    }
+    await save({ org: { hours: good, phone: '1' } });
+    await save({ org: { hours: { days: [1], from: '09:00', to: '18:00' } } });
+    expect((await getSettings(env.DB)).org.hours).toEqual({ days: [1], from: '09:00', to: '18:00' });
+    expect((await save({ org: { hours: null } })).body.org).toEqual({ ...DEFAULTS.org, phone: '1' });
   });
 
   it('what was not sent is neither changed nor on record', async () => {
@@ -314,7 +327,7 @@ describe('settings', () => {
   it('rates set by hand stay until the daily renewal is switched on again', async () => {
     await sql(`INSERT INTO settings (key, value) VALUES ('rates_on', '"2026-01-01"')`);
     // The same numbers sent along with something else are not a change by hand.
-    expect((await save({ rates: DEFAULTS.rates, org: { hours: '9' } })).body).toMatchObject({ rates_auto: true, rates_on: '2026-01-01' });
+    expect((await save({ rates: DEFAULTS.rates, org: { address: '9' } })).body).toMatchObject({ rates_auto: true, rates_on: '2026-01-01' });
     const { body } = await save({ rates: { KRW: 1400, EUR: 0, GBP: 'x', XXX: 5, USD: 7, CZK: true, PLN: 1e308, HUF: [330] } });
     expect(body).toMatchObject({ rates_auto: false, rates_on: today });
     expect(body.rates).toEqual({ ...DEFAULTS.rates, KRW: 1400 });
@@ -359,8 +372,8 @@ describe('connections', () => {
     const off = await read();
     expect(off).toEqual({
       files: { on: true, store: 'd1', used_mb: expect.any(Number), limit_mb: 500 },
-      google: { on: false, callback: 'http://test/api/auth/google/callback' },
-      mail: { on: false, via: '', from: '', queued: 0, failed: 0, full: false },
+      google: { on: false, own: false, callback: 'http://test/api/auth/google/callback' },
+      mail: { on: false, own: false, via: '', from: '', queued: 0, failed: 0, full: false },
       inbox: { on: false, domain: '' },
       push: { on: false, devices: 0 },
       job_at: null,
@@ -416,8 +429,10 @@ describe('connections', () => {
     expect(sent).toMatchObject([{ to: ['admin@example.com'], from: MAIL_FROM, subject: 'Проверочное письмо' }]);
     vi.stubGlobal('fetch', async () => new Response('{"message":"The domain is not verified"}', { status: 403 }));
     const { status, body } = await admin.c('POST', '/admin/mail-test');
-    expect([status, body.error]).toEqual([400, 'mail_failed']);
+    expect([status, body.error]).toEqual([400, 'mail_refused']);
     expect(body.detail).toMatch(/403.*not verified/);
+    vi.stubGlobal('fetch', async () => new Response('busy', { status: 500 }));
+    expect((await admin.c('POST', '/admin/mail-test')).body).toEqual({ error: 'mail_failed', detail: 'resend 500: busy' });
     expect(JSON.stringify(body)).not.toContain(SECRETS.RESEND_API_KEY);
   });
 });

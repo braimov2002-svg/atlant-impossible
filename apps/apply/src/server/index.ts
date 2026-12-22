@@ -5,12 +5,14 @@ import { hourly } from './daily';
 import type { Bindings, Env } from './db';
 import { SECURITY } from './headers';
 import { onEmail } from './inbox';
+import { withKeys } from './keys';
 import admin from './routes/admin';
 import applications from './routes/applications';
 import auth from './routes/auth';
 import catalog from './routes/catalog';
 import documents from './routes/documents';
 import favorites from './routes/favorites';
+import files from './routes/files';
 import letters from './routes/letters';
 import messages from './routes/messages';
 import notifications from './routes/notifications';
@@ -28,6 +30,16 @@ app.use(async (c, next) => {
   if (!c.res.headers.has('cache-control')) c.res.headers.set('cache-control', 'private, no-store');
 });
 app.use(sameOrigin);
+// Only these say whether mail and Google are there, or use them at once; `deliver` asks for itself, in the background.
+app.use('/auth/*', async (c, next) => {
+  c.env = await withKeys(c.env);
+  await next();
+});
+app.use('/admin/*', async (c, next) => {
+  // The admin sees at once what they have just connected or taken off.
+  c.env = await withKeys(c.env, true);
+  await next();
+});
 
 // Open to everyone: signing in, and the list of universities (GET /catalog).
 app.route('/auth', auth);
@@ -36,6 +48,7 @@ app.route('/catalog', catalog);
 // Everything below needs a signed-in user who has agreed to the privacy text.
 app.use(signedIn, agreed);
 app.route('/profile', profile);
+app.route('/files', files);
 app.route('/documents', documents);
 app.route('/applications', applications);
 app.route('/favorites', favorites);
@@ -62,6 +75,6 @@ app.onError((err, c) => {
 
 export default {
   fetch: app.fetch,
-  scheduled: (ctl, env, ctx) => ctx.waitUntil(hourly(env, new Date(ctl.scheduledTime))),
-  email: (message, env) => onEmail(message, env),
+  scheduled: (ctl, env, ctx) => ctx.waitUntil(withKeys(env).then((all) => hourly(all, new Date(ctl.scheduledTime)))),
+  email: async (message, env) => onEmail(message, await withKeys(env)),
 } satisfies ExportedHandler<Bindings>;

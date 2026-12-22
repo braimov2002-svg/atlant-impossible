@@ -91,12 +91,11 @@ await ready(`${API}/api/auth/state`);
 /** A browser: remembers its cookies. */
 function browser(name) {
   const jar = new Map();
-  return async (method, path, body) => {
-    const form = body instanceof FormData;
+  return async (method, path, body, headers = { 'content-type': 'application/json' }) => {
     const res = await fetch(`${API}/api${path}`, {
       method, redirect: 'manual',
-      headers: { origin: API, ...(jar.size ? { cookie: [...jar].map(([k, v]) => `${k}=${v}`).join('; ') } : {}), ...(form || !body ? {} : { 'content-type': 'application/json' }) },
-      body: form ? body : body && JSON.stringify(body),
+      headers: { origin: API, ...(jar.size ? { cookie: [...jar].map(([k, v]) => `${k}=${v}`).join('; ') } : {}), ...(body && headers) },
+      body: Buffer.isBuffer(body) ? body : body && JSON.stringify(body),
     });
     for (const line of res.headers.getSetCookie()) {
       const [k, v] = line.split(';')[0].split(/=(.*)/);
@@ -113,7 +112,7 @@ const made = existsSync(join(DIR, 'people.json')) ? JSON.parse(readFileSync(join
 async function fill() {
   const admin = browser('admin');
   await admin('POST', '/auth/setup', { code: 'namuna', name: 'Aziza Rahimova', email: 'admin@example.com', password: PASSWORD, lang: 'uz' });
-  await admin('PUT', '/admin/settings', { org: { name: 'Namuna Study', phone: '+998901112233', telegram: 'namuna_study', email: 'info@example.com', address: "Toshkent, Navoiy ko'chasi 1", hours: 'Dushanba–shanba, 9:00–18:00' } });
+  await admin('PUT', '/admin/settings', { org: { name: 'Namuna Study', phone: '+998901112233', telegram: 'namuna_study', email: 'info@example.com', address: "Toshkent, Navoiy ko'chasi 1", hours: { days: [1, 2, 3, 4, 5, 6], from: '09:00', to: '18:00' } } });
   const people = { password: PASSWORD, admin: 'admin@example.com' };
   const save = () => (writeFileSync(join(DIR, 'people.json'), JSON.stringify(people)), people);
   if (has('empty')) return save();

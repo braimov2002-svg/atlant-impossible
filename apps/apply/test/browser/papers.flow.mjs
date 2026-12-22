@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { pdf, photo, sends } from '../../scripts/people.mjs';
 
 const file = (name, mimeType, buffer) => ({ name, mimeType, buffer });
@@ -238,7 +239,7 @@ export default {
     await s.sees(/2 sahifa bitta PDF/);
     let tries = 0;
     // The first one never gets through.
-    await s.page.route('**/api/documents', (r) => (r.request().method() === 'POST' && ++tries === 1 ? undefined : r.continue()));
+    await s.page.route('**/api/files', (r) => (++tries === 1 ? undefined : r.continue()));
     const send = s.page.getByRole('button', { name: 'Yuklash', exact: true });
     await Promise.all([s.page.waitForRequest((r) => r.method() === 'POST'), send.dblclick()]);
     // At once it would be the second press of a double one.
@@ -308,23 +309,56 @@ export default {
     t.check((await papers(s)).length === 1, 'one paper should be there');
   },
 
-  'when the connection is lost the chosen file stays, and a second try sends it once': async (t) => {
+  'when the connection is lost it goes on by itself; after a refusal the chosen file stays, and a second try sends it once': async (t) => {
     t.allow(/^409 POST \/api\/documents/);
     const s = await t.student({ profile: true });
     await s.open('/docs');
     await s.press('Yuklashni boshlash');
     await choose(s, await pdfFile('Passport'));
+    let files = 0;
+    await s.page.route('**/api/files', (r) => (files++, r.continue()));
     const trouble = [(r) => r.abort('internetdisconnected'), (r) => r.fulfill({ status: 409, json: { error: 'storage_full' } })];
     await s.page.route('**/api/documents', (r) => (r.request().method() === 'POST' && trouble.length ? trouble.shift()(r) : r.continue()));
     await s.press('Yuklash');
-    await s.sees(/^Internetga ulanib bo‘lmadi/);
-    await s.sees('passport.pdf');
-    await s.press('Qayta urinish');
+    await s.sees(/^Internet uzildi\. Ulanishi bilan davom etamiz/);
     await s.sees(/^Hujjatlar uchun joy tugadi/);
     await s.sees('passport.pdf');
     await s.page.getByRole('button', { name: 'Qayta urinish', exact: true }).dblclick();
     await s.sees('Hujjat yuklandi');
-    t.check((await papers(s)).length === 1, 'it should be sent once');
+    t.check(files === 1 && (await papers(s)).length === 1, `the file was sent ${files} times`);
+  },
+
+  'a large file goes on where the connection broke, and comes back as it was': async (t) => {
+    const s = await t.student({ profile: true });
+    await s.open('/docs');
+    await s.press('Yuklashni boshlash');
+    const scan = Buffer.concat([Buffer.from('%PDF-1.4\n'), Buffer.from(Array.from({ length: 2_300_000 }, (_, i) => (i * 7 + (i >> 9)) % 251))]);
+    await choose(s, file('Pasport.pdf', 'application/pdf', scan));
+    const there = [];
+    s.page.on('response', (r) => /\/api\/files/.test(r.url()) && r.ok() && there.push(r.url().split('/').pop()));
+    // The third piece loses the connection for everything.
+    let broken = false;
+    await s.page.route('**/api/files/*/2', async (r) => {
+      if (!broken) await s.ctx.setOffline((broken = true));
+      await r.continue();
+    });
+    await s.press('Yuklash');
+    await s.sees(/^Internet uzildi\. Ulanishi bilan davom etamiz/);
+    await s.ctx.setOffline(false);
+    await s.sees('Hujjat yuklandi');
+    t.check(there.sort().join() === '1,2,3,4,files', `pieces: ${there}`);
+    const [paper] = await papers(s);
+    // As the page opens it, piece by piece.
+    const back = await s.page.evaluate(async ([id, size, part]) => {
+      const all = [];
+      for (let at = 0; at < size; at += part) {
+        const res = await fetch(`/api/documents/${id}/file`, { headers: { range: `bytes=${at}-${at + part - 1}` } });
+        all.push(res.status, await res.arrayBuffer());
+      }
+      const sum = await crypto.subtle.digest('SHA-256', await new Blob(all.filter((x) => typeof x !== 'number')).arrayBuffer());
+      return { sum: [...new Uint8Array(sum)].map((b) => b.toString(16).padStart(2, '0')).join(''), answers: all.filter((x) => typeof x === 'number').join() };
+    }, [paper.id, paper.size, 512 * 1024]);
+    t.check(paper.size === scan.length && back.sum === createHash('sha256').update(scan).digest('hex') && back.answers === '206,206,206,206,206', `it came back as ${JSON.stringify(back)}`);
   },
 
   'a paper sent back by our staff stands first with the reason and is replaced': async (t) => {
@@ -344,6 +378,33 @@ export default {
     await s.sees('Hamma hujjatlar tayyor');
     const { docs } = (await rows(s)).find((x) => x.id === a.id);
     t.check(docs.done === docs.total, `the application should have everything: ${JSON.stringify(docs)}`);
+  },
+
+  'an application already sent asks for nothing, one that the university sent back comes before all others': async (t) => {
+    // Whoever still goes to school brings the certificate later.
+    const s = await t.student({ profile: { school: { name: 'School No. 17', city: 'Tashkent', end_year: 2027, years: 11, finished: false, grade: 4.6, scale: '5' } } });
+    const a = await t.application(s, { sent: true });
+    await s.open('/docs');
+    await s.sees('Hozir hujjat kerak emas');
+    await s.sees('Keyinroq kerak bo‘ladi');
+    await s.seesNot('Arizani ularsiz ham yuborsa bo‘ladi.');
+    // The next one has all it needs; the one that was sent is not among those to be sent.
+    await t.application(s, { nth: 1, papers: true });
+    await s.open('/docs');
+    await s.sees('Hamma hujjatlar tayyor');
+    await s.sees('Arizani ularsiz ham yuborsa bo‘ladi.');
+    await s.seesNot(/aniqlanmagan/i);
+    const m = await t.member();
+    for (const status of ['preparing', 'sent', 'review']) await m.api('POST', `/applications/${a.id}/status`, { status });
+    await m.api('POST', `/applications/${a.id}/status`, { status: 'fix', note: 'Universitet so‘radi.', ask: [{ type: 'medical', note: 'Forma 086' }] });
+    await s.open('/docs');
+    await s.sees('Yana 1 ta hujjat kerak');
+    await s.sees(`${a.name} uchun. Arizani bizga imkon qadar tez qayta yuboring.`);
+    t.check((await s.page.locator('.pa-stop').first().innerText()).includes(a.name), 'it should stand first');
+    await s.press('Tibbiy ma’lumotnoma: Yuklash');
+    await choose(s, await pdfFile('Medical'));
+    await sent(s);
+    await s.sees(`Endi ${a.name} arizasini oching. Arizani bizga imkon qadar tez qayta yuboring.`);
   },
 
   'an expired certificate is replaced only by one that is still valid': async (t) => {
@@ -380,7 +441,7 @@ export default {
     await s.page.getByRole('dialog').getByRole('button', { name: /^Til sertifikati/ }).click();
     await choose(s, await pdfFile('TOPIK'));
     t.check((await s.page.getByLabel('Imtihon').inputValue()) === 'topik', 'the only exam in the profile should be chosen');
-    t.check((await s.page.getByLabel('Yil').inputValue()) === day(330).slice(0, 4), 'its last year should be filled in');
+    t.check((await s.page.getByLabel('Yil').inputValue()) === `${Number(day(-400).slice(0, 4)) + 2}`, 'its last year should be filled in');
   },
 
   'a link opens the paper itself, after a reload too, and «back» returns to the list': async (t) => {

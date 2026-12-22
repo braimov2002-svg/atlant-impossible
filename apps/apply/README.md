@@ -38,11 +38,13 @@ kaliti repozitoriyda **yo‘q**. Ularni ikki joyda, masalan fleshka va shaxsiy b
 
 - `FILE_KEY` yo‘qolsa, talabalarning hujjatlarini hech kim, hatto siz ham ocha olmaysiz. Uni hech qachon almashtirmang.
 - Kalitlar Cloudflare’da **Workers & Pages → apply → Settings → Variables and Secrets** ichida turadi.
+  Dasturchi email va Google kalitlarini ham shu yerga yozishi mumkin (`GMAIL_USER`, `GMAIL_PASSWORD` yoki `MAIL_FROM`,
+  `RESEND_API_KEY`; `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`): bu yerdagisi ilovada yozilganidan ustun turadi.
 
 ## Keyin ulasa bo‘ladigan narsalar
 
-Bularsiz ham ilova ishlaydi. Qaysi biri ulangani **Yana → Agentlik → Ulanishlar**da ko‘rinadi.
-Hamma qiymatlar o‘sha **Variables and Secrets** bo‘limiga **Secret** turi bilan yoziladi.
+Bularsiz ham ilova ishlaydi. Email va Google bilan kirish ilovaning o‘zida ulanadi:
+**Yana → Agentlik → Ulanishlar**. Ilova har birini avval sinab ko‘radi, ishlasagina saqlaydi.
 
 **Google bilan kirish**
 
@@ -50,27 +52,36 @@ Hamma qiymatlar o‘sha **Variables and Secrets** bo‘limiga **Secret** turi bi
    ilova nomi va emailingizni kiriting, turi **External**.
 2. **Clients → Create client → Web application**. **Authorized redirect URIs**ga
    `https://apply.braimov2002.workers.dev/api/auth/google/callback` ni yozing.
-3. Chiqqan ikki qiymatni `GOOGLE_CLIENT_ID` va `GOOGLE_CLIENT_SECRET` nomi bilan saqlang.
-4. **Audience → Publish app**. Bosilmasa, faqat o‘zingiz qo‘shgan sinovchilar kira oladi.
+3. Chiqqan **Client ID** va **Client secret**ni ilovadagi **Ulanishlar → Google bilan kirish**ga qo‘ying.
+4. Google’da **Audience → Publish app**ni bosing. Bosilmasa, faqat o‘zingiz qo‘shgan sinovchilar kira oladi.
 
-**Email xabarlar** (o‘z domeningiz kerak)
+**Email xabarlar, oddiy Gmail bilan** (domen kerak emas, kuniga 500 tagacha xat)
+
+1. Agentlik uchun alohida Gmail oching: talabalar xatlarni shu manzildan oladi va javobini shunga yozadi.
+2. Shu Gmail’da [ikki bosqichli tekshiruv](https://myaccount.google.com/signinoptions/twosv)ni yoqing.
+3. [myaccount.google.com/apppasswords](https://myaccount.google.com/apppasswords) sahifasida nomiga `Atlant Apply` deb yozib,
+   ilova paroli yarating. Google 16 ta harf ko‘rsatadi. Bu Gmail’ning o‘z paroli emas, uni hech kimga bermang.
+4. Gmail manzili va shu 16 harfni ilovadagi **Ulanishlar → Email**ga yozing. O‘zingizga sinov xati keladi.
+
+Gmail’ning paroli almashsa, Google ilova parollarini ham o‘chiradi. Ilova buni adminlarga aytadi: yangisini yaratib, qayta ulang.
+
+**Email xabarlar, o‘z domeningiz bilan**
 
 1. [resend.com](https://resend.com) da domeningizni qo‘shing va u ko‘rsatgan DNS yozuvlarini domeningizga kiriting.
-2. API kalit yarating: `RESEND_API_KEY`. Jo‘natuvchini ham yozing: `MAIL_FROM`, masalan `Atlant Apply <xabar@domeningiz.uz>`.
-3. **Ulanishlar**da **Sinov xatini yuborish**ni bosib tekshiring.
+2. U yerda API kalit yarating va uni jo‘natuvchi manzil (masalan `xabar@domeningiz.uz`) bilan **Ulanishlar → Email**ga yozing.
 
 Pochta ulanmaguncha parolni unutgan talabaga xodim uning sahifasidan yangi parol havolasini beradi.
 
 **Universitet xatlari ilovaga o‘zi tushishi** (domen Cloudflare’da bo‘lishi kerak)
 
 Domenda **Email Routing**ni yoqing, **Catch-all** xatlarni `apply` Worker’iga yo‘naltiring va
-`INBOX_DOMAIN`ga domenni yozing. Shunda har bir talabaning o‘z manzili bo‘ladi, unga kelgan
+Cloudflare’dagi **Variables and Secrets**ga `INBOX_DOMAIN` nomi bilan domenni yozing. Shunda har bir talabaning o‘z manzili bo‘ladi, unga kelgan
 javob arizasiga o‘zi ulanadi va xodimga ko‘rinadi.
 
 **Hujjatlar uchun katta joy (R2)**
 
-Hozir hujjatlar shifrlangan holda bazada turadi, chegarasi 500 MB: taxminan 40–60 talaba.
-Ko‘paysa, Cloudflare’da **R2**ni yoqing (karta so‘raydi, 10 GB gacha bepul), `apply-files`
+Hozir hujjatlar shifrlangan holda bazada turadi, chegarasi 500 MB: taxminan 35–45 talaba.
+Qancha joy band bo‘lgani **Ulanishlar**da ko‘rinadi. Ko‘paysa, Cloudflare’da **R2**ni yoqing (karta so‘raydi, 10 GB gacha bepul), `apply-files`
 nomli bucket oching va `wrangler.jsonc`ga qo‘shing:
 
 ```jsonc
@@ -78,6 +89,14 @@ nomli bucket oching va `wrangler.jsonc`ga qo‘shing:
 ```
 
 Yangi hujjatlar R2’ga tushadi, eskilari joyida ochilaveradi.
+
+**Talabalar ko‘payganda: Workers Paid** (oyiga 5 dollardan)
+
+Bepul tarif kuniga 100 000 ta so‘rov va bazaga 100 000 ta yozuv beradi, bitta so‘rovga esa 10 ms protsessor vaqti. Ilova
+shunga moslangan: hujjatlar bo‘laklab yuboriladi va ochiladi, har bir bo‘lak 5 ms atrofida vaqt oladi. Kunlik chegara
+tugasa, ilova «Bugungi yuklama chegaraga yetdi» deydi va Toshkent vaqti bilan ertalab soat 5 dan keyin yana ishlaydi. Shu yozuv
+chiqsa yoki **apply → Metrics → Errors by outcome**da `Exceeded CPU limit` ko‘paysa, **Workers & Pages → Plans**da
+**Workers Paid**ni yoqing.
 
 ## Universitetlar ro‘yxati
 
@@ -114,6 +133,9 @@ npm run deploy                                         # yoki deploy:embedded, f
 npx wrangler secret bulk /xavfsiz/joy/apply-keys.json
 node scripts/seed-catalog.mjs > /tmp/catalog.sql && npx wrangler d1 execute apply --remote --yes --file /tmp/catalog.sql
 ```
+
+Sayt ochilgach GitHub’da **Actions → Apply setup files → Run workflow**ni bosing: Windows, macOS va Android
+fayllari relizga sayt ishlab turgandagina qo‘yiladi, ungacha `/install`dagi havolalar bo‘sh bo‘ladi.
 
 Keyin `main` tarmog‘ida `apps/apply` o‘zgarsa, sayt o‘zi yangilanadi («Apply deploy», GitHub’da
 `CLOUDFLARE_API_TOKEN` va `CLOUDFLARE_ACCOUNT_ID` sirlari bo‘lsa). Repozitoriy ochiq: unga

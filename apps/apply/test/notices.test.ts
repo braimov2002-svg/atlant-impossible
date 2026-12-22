@@ -3,7 +3,7 @@ import { flushMail, noticeStmt, staffFor } from '../src/server/notices';
 import { pushEndpoint, wake } from '../src/server/push';
 import { toBase64Url } from '../src/server/crypto';
 import { LANGS, type DocType } from '../src/shared/names';
-import { NOTICE_KINDS, dayText, noticeText, type NoticeKind } from '../src/shared/notify';
+import { NOTICE_KINDS, dayText, hoursText, noticeText, type NoticeKind } from '../src/shared/notify';
 import type { Status } from '../src/shared/status';
 import { addUser, env, many, one, startDb, stopDb } from './helpers';
 
@@ -21,10 +21,12 @@ describe('texts', () => {
   it('every kind has words in every language', () => {
     for (const kind of NOTICE_KINDS) {
       for (const lang of LANGS) {
-        const t = noticeText(kind, { uni: 'Sejong', status: 'accepted', doc: 'passport', reason: 'r', date: '2027-05-21', days: 3, at: '2027-01-10 09:00:00', subject: 's', name: 'n', student: 'st', text: 'tx', note: 'nt', count: 2 }, lang);
-        expect(t.title, `${kind} ${lang}`).toBeTruthy();
-        expect(t.body, `${kind} ${lang}`).toBeTruthy();
-        expect(t.title + t.body, `${kind} ${lang}`).not.toMatch(/undefined|null|NaN|'/);
+        for (const about of [0, 1]) {
+          const t = noticeText(kind, { uni: 'Sejong', status: 'accepted', doc: 'passport', reason: 'r', date: '2027-05-21', days: 3, at: '2027-01-10 09:00:00', subject: 's', name: 'n', student: 'st', text: 'tx', note: 'nt', count: 2, about }, lang);
+          expect(t.title, `${kind} ${lang}`).toBeTruthy();
+          expect(t.body, `${kind} ${lang}`).toBeTruthy();
+          expect(t.title + t.body, `${kind} ${lang}`).not.toMatch(/undefined|null|NaN|'/);
+        }
       }
     }
   });
@@ -47,6 +49,25 @@ describe('texts', () => {
     // The last day itself is no '0 days left'.
     for (const kind of ['deadline', 'offer'] as const) for (const lang of LANGS) expect(noticeText(kind, { uni: 'Sejong', days: 0, date: '2027-05-21' }, lang).title).not.toContain('0');
     expect(noticeText('interview', { uni: 'Sejong', at: '2027-01-10 09:00:00' }, 'uz').body).toBe('2027-yil 10-yanvar, 14:00 (Toshkent vaqti).');
+  });
+
+  it('a new status says what comes next, and until when', () => {
+    const say = (status: Status, date?: string, note?: string) => noticeText('status', { uni: 'Sejong', status, date, note }, 'uz').body;
+    expect(say('accepted', '2027-01-03', '100% grant.')).toBe('Tabriklaymiz, siz qabul qilindingiz! O‘rinni ilovada 2027-yil 3-yanvar kunigacha tasdiqlang, aks holda u boshqaga berilishi mumkin. 100% grant.');
+    expect(say('accepted')).toBe('Tabriklaymiz, siz qabul qilindingiz! Endi o‘rinni ilovada tasdiqlang.');
+    expect(say('sent', '2027-01-15')).toBe('Arizangiz universitetga topshirildi. Endi javobini kutamiz. Javob 2027-yil 15-yanvar atrofida kutiladi.');
+    expect(say('sent')).toBe('Arizangiz universitetga topshirildi. Endi javobini kutamiz.');
+  });
+});
+
+describe('working hours', () => {
+  it('are said the way people do', () => {
+    const say = (days: number[], lang: 'uz' | 'ru' | 'en' = 'uz') => hoursText({ days, from: '09:00', to: '18:30' }, lang);
+    expect(say([1, 2, 3, 4, 5, 6])).toBe('Dushanba–shanba, 9:00–18:30');
+    expect(say([1, 2, 3, 4, 5], 'ru')).toBe('Понедельник–пятница, 9:00–18:30');
+    expect(say([1, 2, 3, 4, 5, 6, 7], 'en')).toBe('Every day, 9:00–18:30');
+    expect(say([1, 3, 5])).toBe('Dushanba, chorshanba, juma, 9:00–18:30');
+    expect(say([1, 2, 4, 5, 6], 'en')).toBe('Monday, Tuesday, Thursday–Saturday, 9:00–18:30');
   });
 });
 

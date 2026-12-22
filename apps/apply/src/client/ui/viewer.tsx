@@ -1,12 +1,12 @@
 // Shows a document: a picture or a PDF, inside the page where the browser can.
 import { useEffect, useState, type MouseEvent, type ReactNode } from 'react';
 import { flushSync } from 'react-dom';
-import { ApiError } from '../api';
 import { useFmt, useT } from '../context';
+import { download } from '../files';
 import { dict } from '../i18n';
 import { picturesOf } from '../scan';
 import { Btn, ErrorLine, Icon, Spinner } from './kit';
-import { useMedia } from './media';
+import { apple, useMedia } from './media';
 import '../css/papers.css';
 
 export { useMedia };
@@ -14,6 +14,7 @@ export { useMedia };
 const texts = dict({
   bigger: ['{name}: kattalashtirish', '{name}: увеличить', '{name}: enlarge'],
   smaller: ['{name}: kichraytirish', '{name}: уменьшить', '{name}: make smaller'],
+  opening: ['Ochilmoqda: {n}%', 'Открываем: {n}%', 'Opening: {n}%'],
 });
 
 /** A picture that grows when it is pressed; the place that was pressed stays in the middle. */
@@ -31,51 +32,56 @@ export function Zoom({ name, children }: { name: string; children: ReactNode }) 
   return <div className={`pa-zoom ${big ? 'big' : ''}`}><button type="button" aria-label={t(big ? 'smaller' : 'bigger', { name })} onClick={flip}>{children}</button></div>;
 }
 
-/** What our own scanner makes is named after the paper (upload.tsx); its pages can be shown as pictures anywhere. */
+/** «school_diploma.pdf»: made by our own scanner (upload.tsx). Its pages can be shown as pictures anywhere, and its name is for the university. */
 const SCAN = /^[a-z_]+\.pdf$/;
 
 export function FileView({ url, name, mime, size }: { /** '/documents/7/file' */ url: string; name: string; mime: string; size?: number }) {
   const t = useT(texts);
   const f = useFmt();
-  const [shown, show] = useState<{ urls: string[]; pdf: boolean } | null>(null);
+  /** `file`: all of it, as it came; `pages`: what is to be seen, unless a reader has to show it. */
+  const [shown, show] = useState<{ file: string; pages: string[] | null } | null>(null);
   const [error, setError] = useState<unknown>(null);
+  const [way, setWay] = useState({ part: 0, waits: false });
   const pdf = mime === 'application/pdf';
   // Phones open a PDF in their own reader; there is no room for one inside the page.
   const reader = useMedia('(min-width: 900px)') && (navigator as { pdfViewerEnabled?: boolean }).pdfViewerEnabled !== false;
-  const read = !pdf || reader || SCAN.test(name);
+  const scan = SCAN.test(name);
+  const read = !pdf || reader || scan;
+  const said = scan ? 'PDF' : name;
   const address = `/api${url}`;
   useEffect(() => {
     if (!read) return;
-    let live = true;
-    let urls: string[] = [];
+    const off = new AbortController();
+    const urls: string[] = [];
+    const keep = (x: Blob) => (urls.push(URL.createObjectURL(x)), urls.at(-1)!);
     show(null);
     setError(null);
+    setWay({ part: 0, waits: false });
     (async () => {
-      const res = await fetch(address, { credentials: 'same-origin' });
-      if (!res.ok) throw new ApiError(res.status === 404 ? 'not_found' : 'server_error', res.status);
-      const file = await res.blob();
-      const pages = pdf ? picturesOf(new Uint8Array(await file.arrayBuffer())) : null;
-      if (!live) return;
-      urls = (pages ?? [file]).map((x) => URL.createObjectURL(x));
-      show({ urls, pdf: pdf && !pages });
-    })().catch((e) => live && setError(e instanceof ApiError ? e : new ApiError('network', 0)));
+      const whole = await download(url, (part, waits) => off.signal.aborted || setWay({ part, waits }), off.signal);
+      const pages = pdf ? picturesOf(new Uint8Array(await whole.arrayBuffer())) : [];
+      if (off.signal.aborted) return;
+      const file = keep(whole);
+      show({ file, pages: pages && (pdf ? pages.map(keep) : [file]) });
+    })().catch((e) => off.signal.aborted || setError(e));
     return () => {
-      live = false;
+      off.abort();
       urls.forEach((x) => URL.revokeObjectURL(x));
     };
-  }, [address, pdf, read]);
+  }, [url, pdf, read]);
   return (
     <div className="stack g12">
       <div className="view">
         {error ? <ErrorLine error={error} />
-          : !read || (shown?.pdf && !reader) ? <div className="view-pdf"><Icon name="file-pdf" size={56} /><Btn kind="line" href={address}>{t('open')}</Btn></div>
-          : !shown ? <Spinner size={32} />
-          : shown.pdf ? <iframe src={`${shown.urls[0]}#navpanes=0&view=FitH`} title={name} />
-          : <Zoom key={shown.urls[0]} name={name}>{shown.urls.map((x) => <img key={x} src={x} alt="" />)}</Zoom>}
+          : !read || (shown && !shown.pages && !reader) ? <div className="view-pdf"><Icon name="file-pdf" size={56} /><Btn kind="line" href={address}>{t('open')}</Btn></div>
+          : !shown ? <div className="view-wait" role="status"><Spinner size={32} />{way.waits ? t('waiting') : way.part > 0 && way.part < 1 && t('opening', { n: Math.round(way.part * 100) })}</div>
+          : !shown.pages ? <iframe src={`${shown.file}#navpanes=0&view=FitH`} title={said} />
+          : <Zoom key={shown.file} name={said}>{shown.pages.map((x) => <img key={x} src={x} alt="" />)}</Zoom>}
       </div>
       <div className="split">
-        <span className="small muted clip">{name}{size ? `, ${f.size(size)}` : ''}</span>
-        <Btn kind="quiet" size="s" icon="download-simple" href={`${address}?download=1`} download={name}>{t('download')}</Btn>
+        <span className="small muted clip">{said}{size ? `, ${f.size(size)}` : ''}</span>
+        {/* What is here already is not fetched again. Only on an iPhone: an app on its home screen may refuse to save it from memory. */}
+        <Btn kind="quiet" size="s" icon="download-simple" href={(!apple() && shown?.file) || `${address}?download=1`} download={name}>{t('download')}</Btn>
       </div>
     </div>
   );

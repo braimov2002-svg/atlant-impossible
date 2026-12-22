@@ -179,7 +179,7 @@
         {
           "type": "recommendation",
           "required": true,
-          "later": true,
+          "direct": true,
           "note": {
             "uz": "Fayl yuklash shart emas: tavsiya beruvchi uni universitetga o'zi onlayn topshiradi (2027-yil mart uchun 10-iyulgacha edi). Uning ismi va emailini xodimimizga yozing.",
             "ru": "Файл загружать не нужно: рекомендатель сам отправляет его в университет онлайн (для марта 2027 года было до 10 июля). Напишите нашему сотруднику его имя и email.",
@@ -293,7 +293,7 @@
         {
           "type": "recommendation",
           "required": true,
-          "later": true,
+          "direct": true,
           "note": {
             "uz": "Fayl yuklash shart emas: tavsiya beruvchi uni universitetga o'zi, faqat onlayn topshiradi. Uning ismi va emailini xodimimizga yozing.",
             "ru": "Файл загружать не нужно: рекомендатель сам отправляет его в университет, только онлайн. Напишите нашему сотруднику его имя и email.",

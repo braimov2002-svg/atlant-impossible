@@ -65,11 +65,11 @@ describe('a letter our staff write down', () => {
     const to = `/applications/${app}/letters`;
     expect(await keeper.c('POST', to, upload({ body: 'text' }))).toEqual({ status: 400, body: { error: 'required:subject' } });
     expect(await keeper.c('POST', to, upload({ subject: 'S', body: ' \n ' }))).toEqual({ status: 400, body: { error: 'required:body' } });
-    expect(await keeper.c('POST', to, { subject: 'S', body: 'not a form' })).toEqual({ status: 400, body: { error: 'bad_form' } });
+    expect(await keeper.c('POST', to, 'words')).toEqual({ status: 400, body: { error: 'bad_json' } });
     expect(await counts()).toEqual(NOTHING);
   });
 
-  it('leaves nothing behind when one of its files is refused', async () => {
+  it('is not written when one of its files is refused', async () => {
     const send = async (...files: File[]) => {
       const form = upload({ subject: 'S', body: 'B' });
       for (const f of files) form.append('file', f);
@@ -78,12 +78,7 @@ describe('a letter our staff write down', () => {
     expect(await send(pdf(), pdf(), pdf(), pdf(), pdf(), pdf())).toEqual({ status: 400, body: { error: 'too_many_files' } });
     expect(await send(pdf(), new File(['plain words'], 'letter.pdf'))).toEqual({ status: 400, body: { error: 'file_type' } });
     expect(await send(pdf(10 * 1024 * 1024 + 1))).toEqual({ status: 413, body: { error: 'file_big' } });
-    // Together more than one request can write.
-    expect(await send(pdf(8 * 1024 * 1024), pdf(8 * 1024 * 1024))).toEqual({ status: 413, body: { error: 'file_big' } });
-    // Far too big: not even read.
-    const huge = await keeper.c('POST', `/applications/${app}/letters`, upload({ subject: 'S', file: pdf() }), { 'content-length': String(11 * 1024 * 1024) });
-    expect(huge).toEqual({ status: 413, body: { error: 'file_big' } });
-    expect(await counts()).toEqual(NOTHING);
+    expect(await counts()).toMatchObject({ letters: 0, events: 0, notifications: 0 });
   });
 
   it('is not stored readable, and not at all without the key', async () => {

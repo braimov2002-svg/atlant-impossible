@@ -5,7 +5,7 @@ import { useApp, useErrorText, useT } from '../context';
 import { papers } from '../i18n/papers';
 import { Banner, Btn, Meter } from '../ui/kit';
 import { useDue } from './needed';
-import { isBroken, isShut, type Plan } from './plan';
+import { isBroken, type Plan } from './plan';
 
 export function Answer({ plan, apps, today, next, onNext }: { plan: Plan; apps: AppRow[]; today: string; next: Needed | undefined; onNext: () => void }) {
   const t = useT(papers);
@@ -14,7 +14,6 @@ export function Answer({ plan, apps, today, next, onNext }: { plan: Plan; apps: 
   const error = useErrorText();
   const left = plan.open.length;
   const still = t(plan.open.every(isBroken) ? 'swap' : 'need', { n: left });
-  const mine = apps.filter((a) => (a.status === 'draft' || a.status === 'fix') && !isShut(a));
   let title: string;
   let text: string;
   let to: [label: string, path: string] | null = null;
@@ -27,8 +26,8 @@ export function Answer({ plan, apps, today, next, onNext }: { plan: Plan; apps: 
     text = `${t(near.left === left ? 'for_all' : 'for_some', { k: near.left, uni: near.university.name })} ${due(near, true)}`;
   } else if (plan.basic) {
     [title, text, to] = [t('basics_done'), t('basics_done_text'), [t('choose_uni'), '/universities']];
-  } else if (mine.length) {
-    const ready = [...mine].sort((a, b) => (a.send_by ?? '9').localeCompare(b.send_by ?? '9')).find((a) => a.docs.done === a.docs.total) ?? mine[0];
+  } else if (plan.stops.length) {
+    const [ready] = plan.stops;
     [title, text, to] = [t('ready'), `${t('ready_text', { uni: ready.university.name })} ${due(ready, true)}`, [t('open_app'), `/apps/${ready.id}`]];
   } else {
     [title, text, to] = [t('rest'), t('rest_text'), [t('rest_btn'), '/apps']];

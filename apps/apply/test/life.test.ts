@@ -208,6 +208,31 @@ describe('papers after the first sending', () => {
     expect((await w.told('new_paper', staff.id)).map((x) => x.params.doc)).toEqual(['passport']);
   });
 
+  it('one that has run out, or will have by the time studies begin, makes room for the new one', async () => {
+    const w = await story();
+    await w.submit();
+    await w.step('sent');
+    const ends = (id: number, on: string) => env.DB.prepare('UPDATE documents SET expires_on = ? WHERE id = ?').bind(on, id).run();
+    const first = w.docs['passport:main'];
+    // Good for the whole time: the university keeps what it was sent.
+    await ends(first, day(400));
+    const spare = await w.bring({ type: 'passport' });
+    expect((await w.line('passport:main'))?.doc_id).toBe(first);
+    await env.DB.prepare('UPDATE documents SET replaced_by = NULL WHERE id = ?').bind(first).run();
+    await env.DB.prepare('DELETE FROM documents WHERE id = ?').bind(spare).run();
+    await ends(first, day(-1));
+    expect(await w.line('passport:main')).toMatchObject({ state: 'expired', doc_id: first });
+    expect((await w.c('GET', '/applications/needed')).body.needed.map((x: { key: string }) => x.key)).toContain('passport:main');
+    const next = await w.bring({ type: 'passport' });
+    expect(await w.line('passport:main')).toMatchObject({ state: 'uploaded', doc_id: next });
+    expect((await w.c('GET', '/applications/needed')).body.needed.map((x: { key: string }) => x.key)).not.toContain('passport:main');
+    expect((await w.told('new_paper', staff.id)).map((x) => x.params.doc)).toEqual(['passport']);
+    // It ends before the first day of studies.
+    await env.DB.prepare(`UPDATE documents SET status = 'verified', expires_on = ? WHERE id = ?`).bind(day(30), next).run();
+    const last = await w.bring({ type: 'passport' });
+    expect((await w.line('passport:main'))?.doc_id).toBe(last);
+  });
+
   it('one that was to follow may be replaced until our staff have looked at it', async () => {
     const w = await story();
     await w.submit();

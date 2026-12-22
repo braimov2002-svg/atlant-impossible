@@ -156,10 +156,10 @@ async function load(env: Bindings, me: Pick<User, 'id' | 'role'>, where: string,
 export const appRows = async (env: Bindings, me: Pick<User, 'id' | 'role'>, where: string, params: P[] = [], tail = 'ORDER BY a.updated_at DESC LIMIT 200'): Promise<AppRow[]> =>
   (await load(env, me, where, params, tail)).map((x) => x.row);
 
-/** The papers all applications of a student still ask for, each once: all of the open ones, and what those already sent are waiting for. */
+/** The papers all applications of a student still ask for, each once: all of the open ones, and what those already sent are waiting for. Where the doors are closed nothing is needed. */
 export async function neededBy(env: Bindings, me: Pick<User, 'id' | 'role'>): Promise<Needed[]> {
   const list = await load(env, me, `a.user_id = ? AND a.status NOT IN ${OVER}`, [me.id], `ORDER BY a.status NOT IN ('draft', 'fix'), a.send_by IS NULL, a.send_by, a.id`);
-  return mergeItems(list.filter((x) => x.row.shut !== 'gone').map(({ row, items }) => {
+  return mergeItems(list.filter((x) => !x.row.shut).map(({ row, items }) => {
     const open = OPEN.includes(row.status);
     const owed = items.filter((i) => open || (i.required && ['missing', 'rejected', 'expired'].includes(i.state)));
     return { from: { id: row.id, university: row.university, send_by: open ? row.send_by : null }, items: owed };
@@ -354,16 +354,17 @@ export async function docArrived(c: Ctx, student: number, doc: DocLike, old: num
   const db = c.env.DB;
   const me = c.get('user');
   const [apps, held] = await Promise.all([
-    all<Pick<ApplicationDb, 'id' | 'status' | 'staff_id' | 'university_id' | 'program_code' | 'uni' | 'needs'>>(
-      db, `SELECT id, status, staff_id, university_id, program_code, uni, needs FROM applications WHERE user_id = ? AND status NOT IN ('draft', 'fix') AND status NOT IN ${OVER}`, student,
+    all<Pick<ApplicationDb, 'id' | 'status' | 'staff_id' | 'university_id' | 'program_code' | 'term' | 'uni' | 'needs'>>(
+      db, `SELECT id, status, staff_id, university_id, program_code, term, uni, needs FROM applications WHERE user_id = ? AND status NOT IN ('draft', 'fix') AND status NOT IN ${OVER}`, student,
     ),
-    all<{ application_id: number; key: string; document_id: number; status: DocLike['status'] }>(
+    all<{ application_id: number; key: string; document_id: number; status: DocLike['status']; expires_on: string | null }>(
       db,
-      `SELECT x.application_id, x.key, x.document_id, d.status
+      `SELECT x.application_id, x.key, x.document_id, d.status, d.expires_on
          FROM application_docs x JOIN applications a ON a.id = x.application_id JOIN documents d ON d.id = x.document_id WHERE a.user_id = ? AND x.replaced_at IS NULL`,
       student,
     ),
   ]);
+  const today = tashkentToday();
   const stmts: D1PreparedStatement[] = [];
   const tell: number[] = [];
   for (const a of apps) {
@@ -373,11 +374,11 @@ export async function docArrived(c: Ctx, student: number, doc: DocLike, old: num
     if (!swapped) {
       const place = placeOf(a.university_id, a.program_code);
       const needs = parse<Need[]>(a.needs, []);
-      // Refused, or to follow and not looked at yet.
-      const refused = mine.find((x) => x.status === 'rejected' || (x.status === 'uploaded' && needs.some((n) => n.key === x.key && n.later)))?.key;
+      // Refused, run out (or it will have by the time studies begin), or to follow and not looked at yet.
+      const lasts = [today, a.term && `${a.term}-01`].sort().at(-1)!;
+      const refused = mine.find((x) => x.status === 'rejected' || (x.expires_on && x.expires_on < lasts) || (x.status === 'uploaded' && needs.some((n) => n.key === x.key && n.later)))?.key;
       const ours = a.status === 'submitted' || a.status === 'preparing';
-      // An "other" paper of which nobody says what it is for answers no university's question.
-      const waits = doc.type === 'other' && !doc.about ? undefined : needs.find((n) => (ours || n.required) && !lines.some((x) => x.key === n.key) && answers(n, doc, place))?.key;
+      const waits = needs.find((n) => (ours || n.required) && !lines.some((x) => x.key === n.key) && answers(n, doc, place))?.key;
       const key = refused ?? waits;
       if (!key) continue;
       stmts.push(
@@ -453,7 +454,7 @@ export async function refreshDrafts(env: Bindings, universityId?: number): Promi
       // Less time than our staff think they have, or none at all; or open again after all.
       ...(known && close && g.ours
         ? [noticesFor(db, {
-            kind: close < today ? 'closed' : 'closing', params: `'uni', json_extract(x.uni, '$.name'), 'student', o.name, 'date', ?1`, link: `'/staff/queue/' || x.id`, once: `x.id || ':' || ?1 || ':' || u.id`,
+            kind: close < today ? 'closed' : 'closing', params: `'uni', json_extract(x.uni, '$.name'), 'student', o.name, 'date', ?1${now.sure ? '' : `, 'about', 1`}`, link: `'/staff/queue/' || x.id`, once: `x.id || ':' || ?1 || ':' || u.id`,
             from: `applications x JOIN users o ON o.id = x.user_id JOIN users u ON ${KEEPER}
                     WHERE x.university_id = ?2 AND x.program_code = ?3 AND x.term = ?4 AND x.sent_at IS NULL AND x.status IN ('submitted', 'preparing')
                       AND x.close_on IS NOT ?1 AND (x.close_on IS NULL OR x.close_on > ?1 OR x.close_on < ?5) AND ${round('?5', 'x.')} IS ?6`,
@@ -505,7 +506,7 @@ export async function refreshDrafts(env: Bindings, universityId?: number): Promi
         next.term, d.close_on, d.close_sure ? 1 : 0, d.send_by, back ? null : (a.moved_from ?? a.term), a.id, a.term,
       ),
       // Nothing moves when the same programme already stands at the new start.
-      noticeStmt(db, { to: a.user_id, kind: 'intake', params: { uni: a.uni, term: next.term, ...(date ? { date } : {}) }, link: `/apps/${a.id}`, ifChanged: true }),
+      noticeStmt(db, { to: a.user_id, kind: 'intake', params: { uni: a.uni, term: next.term, ...(date ? { date, ...(d.close_sure ? {} : { about: 1 }) } : {}) }, link: `/apps/${a.id}`, ifChanged: true }),
     ];
   }));
   return [...told];

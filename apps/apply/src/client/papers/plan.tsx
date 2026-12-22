@@ -22,12 +22,15 @@ export interface Plan {
   basic: boolean;
   /** Came back or ran out. */
   fix: Needed[];
-  /** One for each open application, the nearest day first; without an application the papers stand in `loose`. */
+  /** One for each application still to be sent or lacking something, the most urgent first; without an application the papers stand in `loose`. */
   stops: Stop[];
   loose: Needed[];
   later: Needed[];
   extra: Needed[];
+  /** Our staff fill them in. */
   staff: Needed[];
+  /** Somebody else sends them to the university. */
+  direct: Needed[];
   /** All of them, those already here too. */
   items: Needed[];
   /** What must be uploaded now, in the order of the page. */
@@ -58,19 +61,22 @@ export const canRepeat = (type: DocType) => SEVERAL.includes(type) || ABOUT.incl
 export const needFor = (d: DocInfo, items: Needed[]) => items.find((i) => i.doc_id === d.id);
 /** The application a letter or an «other» paper was brought for. */
 export const appOf = (d: DocInfo, apps: AppRow[]) => (d.type === 'language_cert' ? undefined : apps.find((a) => d.about?.startsWith(`${placeOf(a.university.id, a.program.code)}:`)));
-/** What a paper nobody has asked for is about: without a word the server would take it for the next «other» one a university wants. */
+/** TODO: goes with its last user, staff/people/papers.tsx. */
 export const ownAbout = () => `0:own:other${Date.now()}:main`;
 
 const ORDER = Object.keys(DOC_TYPES);
 const twin = (i: Needed) => i.key.split(':')[0];
 const byKind = (a: Needed, b: Needed) => ORDER.indexOf(a.type) - ORDER.indexOf(b.type) || twin(a).localeCompare(twin(b)) || PARTS.indexOf(a.part) - PARTS.indexOf(b.part);
-const byDay = (a: { send_by: string | null; id: number }, b: { send_by: string | null; id: number }) => (a.send_by ?? '9').localeCompare(b.send_by ?? '9') || a.id - b.id;
 
 /** The application that wants the paper first; those that can wait for it do not count while another cannot. */
 export const soonest = (i: Needed) => (i.for.find((x) => !x.wait) ?? i.for[0]).from;
 
 /** A draft whose university has closed its doors needs nothing any more. */
 export const isShut = (a: AppRow) => !!a.shut;
+/** Still with the student. */
+export const isUnsent = (a: AppRow) => a.status === 'draft' || a.status === 'fix';
+/** Sent already, or back from the university: our own last day means nothing any more, what is missing is missing now. */
+export const isRush = (a: AppRow) => !isUnsent(a) || a.line.some((s) => s.key === 'sent' && s.state === 'done');
 
 /** An uploaded paper in the same words as one on a list. */
 export const stateOf = (d: DocInfo, today: string): ItemState => (d.status !== 'rejected' && d.expires_on && d.expires_on < today ? 'expired' : d.status);
@@ -87,9 +93,14 @@ export interface Known {
   profile: Profile;
 }
 export function planOf({ needed, apps, docs, profile }: Known, today: string, done: ReadonlyMap<string, Place>): Plan {
-  const shut = new Set(apps.filter(isShut).map((a) => a.id));
+  const ids = (is: (a: AppRow) => boolean) => new Set(apps.filter(is).map((a) => a.id));
+  const [shut, unsent, rush] = [ids(isShut), ids(isUnsent), ids(isRush)];
+  const when = (x: { id: number; send_by: string | null }) => (rush.has(x.id) ? '' : x.send_by ?? '9');
+  const byDay = (a: Parameters<typeof when>[0], b: Parameters<typeof when>[0]) => when(a).localeCompare(when(b)) || a.id - b.id;
   const basic = !apps.some((a) => !shut.has(a.id) && (a.turn !== 'nobody' || a.status === 'enrolled'));
   const items = (basic ? basicsOf(profile, docs, today) : needed
+    // The university keeps the copy it was sent, also when it has run out and a newer one is here.
+    .filter((n) => !isBroken(n) || docs.some((d) => d.id === n.doc_id))
     .map((n) => ({ ...n, for: n.for.filter((x) => !shut.has(x.from.id)).sort((a, b) => byDay(a.from, b.from)) }))
     .filter((n) => n.for.length)
     // Those that are left can wait for it: only another one could not.
@@ -110,7 +121,7 @@ export function planOf({ needed, apps, docs, profile }: Known, today: string, do
   const fix = basic ? at('fix') : at('fix').sort((a, b) => byDay(soonest(a), soonest(b)));
   const loose = basic ? at('line') : [];
   return {
-    basic, items, fix, stops, loose, later: at('later'), extra: at('extra'), staff: items.filter((i) => i.state === 'staff'),
+    basic, items, fix, stops: stops.filter((s) => s.left || unsent.has(s.id)), loose, later: at('later'), extra: at('extra'), staff: items.filter((i) => i.staff && !i.direct), direct: items.filter((i) => i.direct),
     open: [...fix, ...loose, ...stops.flatMap((s) => s.items)].filter((i) => isMust(i) && isOpen(i)), total: must.length,
   };
 }

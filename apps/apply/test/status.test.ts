@@ -21,10 +21,18 @@ describe('statuses', () => {
   it('shows the way and where we are', () => {
     expect(row(at('draft'))).toBe('draft:now submitted:next sent:next mailed:next review:next decision:next');
     expect(row(at('submitted', { dates: { submitted: '2026-12-22 10:00:00' } }))).toBe('draft:done submitted:now sent:next mailed:next review:next decision:next');
-    expect(row(at('review'))).toBe('draft:done submitted:done sent:done mailed:done review:now decision:next');
-    expect(row(at('accepted'))).toBe('draft:done submitted:done sent:done mailed:done review:done decision:now enrolled:next');
-    expect(row(at('enrolled'))).toBe('draft:done submitted:done sent:done mailed:done review:done decision:done enrolled:now');
-    expect(row(at('rejected'))).toBe('draft:done submitted:done sent:done mailed:done review:done decision:now');
+    const posted = { dates: { mailed: '2026-12-29 08:00:00' } };
+    expect(row(at('review', posted))).toBe('draft:done submitted:done sent:done mailed:done review:now decision:next');
+    expect(row(at('accepted', posted))).toBe('draft:done submitted:done sent:done mailed:done review:done decision:now enrolled:next');
+    expect(row(at('enrolled', posted))).toBe('draft:done submitted:done sent:done mailed:done review:done decision:done enrolled:now');
+    expect(row(at('rejected', posted))).toBe('draft:done submitted:done sent:done mailed:done review:done decision:now');
+  });
+
+  it('what was passed over is not shown as done', () => {
+    expect(row(at('sent', { interview: 'yes' }))).toBe('draft:done submitted:done sent:now mailed:next review:next interview:next decision:next');
+    expect(row(at('review', { interview: 'yes' }))).toBe('draft:done submitted:done sent:done review:now interview:next decision:next');
+    expect(row(at('accepted', { interview: 'yes' }))).toBe('draft:done submitted:done sent:done review:done decision:now enrolled:next');
+    expect(row(at('accepted', { interview: 'yes', dates: { interview: '2027-01-10 09:00:00' } }))).toContain('review:done interview:done decision:now');
   });
 
   it('mailed station only when originals go by post, interview only when there is one', () => {

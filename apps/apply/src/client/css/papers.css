@@ -1,7 +1,7 @@
 /* Documents: the page /docs, the upload sheet and the file viewer. */
 
 /* --- the answer ---------------------------------------------------------- */
-.pa-answer { container-type: inline-size; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; gap: 14px; padding: clamp(22px, 5vw, 44px); }
+.pa-answer { container-type: inline-size; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; gap: 14px; padding: clamp(22px, 5vw, 44px); text-wrap: pretty; }
 /* Beside the list of a small laptop «17 документов» would be wider than the panel. */
 .pa-answer > .answer { font-size: min(clamp(2.75rem, 1.9rem + 4vw, 4.75rem), 20cqi); }
 .pa-answer > .btn { margin-top: 10px; }
@@ -18,9 +18,6 @@
 .route.pa-line > li::after { top: 22px; bottom: -22px; }
 .route.pa-line > li { padding-bottom: 26px; }
 .route.pa-line > li:last-child { padding-bottom: 0; }
-/* The rows inside the last station are no stations. */
-.route.pa-line .rows > li { min-height: 0; padding: 0; }
-.route.pa-line .rows > li::after { display: none; }
 .route.pa-line > li:has(> .fold) > .st-dot { top: 12px; }
 .pa-stop { display: flex; align-items: flex-start; gap: 12px; min-height: 44px; color: inherit; text-decoration: none; }
 .pa-stop p { line-height: 1.4; }
@@ -104,7 +101,9 @@
 .pa-going > .meter { grid-column: 1 / -1; }
 @media (min-width: 640px) {
   .pa-foot { display: flex; align-items: center; justify-content: flex-end; }
-  .pa-foot > .field-error { flex: 1; }
+  .pa-foot > .btn { flex: none; }
+  .pa-foot > .field-error, .pa-foot > .small { flex: 1; }
+  .pa-foot > .small { order: -1; text-align: start; text-wrap: balance; }
   .pa-strip { margin-inline: -28px; padding-inline: 28px; }
 }
 

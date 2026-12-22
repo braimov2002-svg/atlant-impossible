@@ -42,7 +42,7 @@ export function SendSheet({ a, onClose, onSent, onBlocked }: { a: AppDetail; onC
         {said && <Said e={said} />}
         <div className="ap-head"><Tile word={a.university.slug} size={56} /><span><b>{a.university.name}</b><span>{f.text(a.program.name)}, {f.term(a.term)}</span></span></div>
         <Facts items={[
-          [t('send_name'), person && <>{person.surname} {person.given}<small className="ap-check">{t('send_check')} <Link className="link" to="/profile/person">{t('send_correct')}</Link></small></>],
+          [t('send_name'), person && <>{person.surname} {person.given}<small className="ap-check">{t('send_check')} <Link className="link" to="/profile/person">{t('correct')}</Link></small></>],
           [t('f_major'), a.major],
           [t('f_note'), a.student_note],
         ]} />

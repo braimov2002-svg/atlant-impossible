@@ -1,0 +1,210 @@
+/* --- the list ------------------------------------------------------------ */
+.dk-page { display: grid; gap: 18px; grid-template-columns: minmax(0, 1fr); }
+.dk-list { container-type: inline-size; transition: opacity 0.15s; }
+.dk-old { opacity: 0.55; }
+.dk-list > .small { padding: 14px 0; }
+.dk-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 2px 12px; align-items: center; }
+.dk-row > .tile { grid-row: span 2; align-self: start; margin-top: 2px; }
+.dk-row > .row-main { gap: 0; }
+.dk-row > .dk-due { grid-column: 2; }
+.dk-row > .dk-keeper { grid-area: 1 / 3 / span 2; }
+.dk-row > .icon:last-child { grid-area: 1 / 4 / span 2; color: var(--muted); }
+.dk-due { display: inline-flex; align-items: flex-start; gap: 6px; font-size: 0.9375rem; line-height: 1.35; }
+.dk-due > .icon { flex: none; margin-top: 1px; color: var(--muted); }
+.dk-due.soon, .dk-due.late { font-weight: 700; }
+.dk-due.soon { color: var(--warn); } .dk-due.late { color: var(--bad); }
+.dk-due.soon > .icon, .dk-due.late > .icon { color: inherit; }
+.dk-keeper { display: grid; place-items: center; width: 28px; height: 28px; }
+.dk-keeper > .icon { box-sizing: content-box; padding: 4.5px; border: 1.5px dashed var(--edge); border-radius: 50%; color: var(--muted); }
+@container (min-width: 620px) {
+  .dk-row { grid-template-columns: auto minmax(0, 1fr) minmax(0, 0.9fr) auto auto; gap: 14px; }
+  .dk-row > .tile { grid-row: auto; margin: 0; align-self: center; }
+  .dk-row > .dk-due, .dk-row > .dk-keeper, .dk-row > .icon:last-child { grid-area: auto; }
+}
+
+/* The list and the case beside it. */
+.dk-desk { display: grid; grid-template-columns: clamp(290px, 23vw, 360px) minmax(0, 1fr); gap: clamp(28px, 2.6vw, 44px); align-items: start; }
+/* While the page is at its top, the list ends below the window: the room under the last row lets it come up. */
+.dk-desk > .dk-list { position: sticky; top: 16px; max-height: calc(100dvh - 32px); margin-left: -12px; padding-bottom: 160px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.dk-desk .dk-row { position: relative; padding-inline: 12px 8px; }
+.dk-desk .dk-row:focus-visible { outline-offset: -3px; }
+.dk-desk .dk-row[aria-current] { background: var(--tint); }
+.dk-desk .dk-row[aria-current]::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: var(--glaze); }
+@media (min-width: 900px) { .dk-find { width: min(380px, 34vw); } }
+
+/* --- a case -------------------------------------------------------------- */
+.dk-case { display: grid; gap: 28px; grid-template-columns: minmax(0, 1fr); container-type: inline-size; }
+.dk-head { display: grid; gap: 20px; }
+.dk-where { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 16px; align-items: start; }
+.dk-where > div { display: grid; gap: 4px; line-height: 1.35; }
+.dk-where > .mark { grid-column: 2; }
+.dk-to { font-weight: 700; color: inherit; text-decoration: underline; text-decoration-color: var(--edge); text-underline-offset: 0.2em; }
+@media (hover: hover) { .dk-to:hover { text-decoration-color: currentcolor; } }
+.dk-days > div { display: grid; grid-template-columns: minmax(96px, 2fr) 3fr; gap: 12px; align-items: baseline; padding: 5px 0; }
+.dk-days dt { color: var(--muted); font-size: 0.9375rem; }
+.dk-days dd { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; font-weight: 700; }
+.dk-days dd > .icon { align-self: center; }
+.dk-days small { font-size: 0.9375rem; font-weight: 400; color: var(--muted); }
+.dk-days .soon dd, .dk-days .soon small { color: var(--warn); } .dk-days .late dd, .dk-days .late small { color: var(--bad); }
+@container (min-width: 520px) {
+  .dk-days { display: flex; flex-wrap: wrap; gap: 14px 36px; }
+  .dk-days > div { display: block; padding: 0; }
+  .dk-days dt { font-size: 0.875rem; }
+}
+.dk-line { display: none; }
+.dk-parts, .dk-main, .dk-side, .dk-rest { display: grid; gap: 36px; grid-template-columns: minmax(0, 1fr); align-content: start; }
+@container (min-width: 700px) {
+  .dk-where { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .dk-where > .mark { grid-column: auto; margin-top: 8px; }
+  .dk-parts { grid-template-columns: minmax(0, 1fr) clamp(262px, 34%, 330px); grid-template-rows: auto 1fr; column-gap: clamp(28px, 4%, 48px); }
+  .dk-side { grid-area: 1 / 2 / span 2; }
+}
+
+/* From here on the line has room for its words. */
+@container (min-width: 760px) { .dk-line { display: block; } .dk-line-mini { display: none; } }
+
+/* The next step. */
+.dk-now { display: grid; gap: 6px; }
+.dk-now > .banner { margin-top: 8px; }
+.dk-next { display: grid; gap: 14px; padding: clamp(20px, 4cqi, 32px); }
+.dk-next .cluster { margin-top: 6px; }
+.dk-next p { max-width: 65ch; overflow-wrap: anywhere; }
+.dk-deeds { display: flex; flex-wrap: wrap; margin-inline: -13px; }
+.dk-quote { padding-left: 14px; border-left: 4px solid var(--glaze); white-space: pre-wrap; }
+.dk-mind { display: flex; align-items: center; gap: 10px; }
+.dk-mind > .icon { flex: none; color: var(--warn-mark); }
+.dk-mind + .dk-hint { margin: 6px 0 12px; }
+.dk-before ul { display: grid; gap: 8px; margin-top: 8px; }
+.dk-before li, .dk-sources li { display: flex; gap: 10px; }
+.dk-before li > .icon { flex: none; margin-top: 3px; color: var(--warn-mark); }
+.dk-before .link { font-weight: 700; }
+
+/* Its papers. */
+.dk-paper { align-items: flex-start; }
+.dk-paper > .icon { margin-top: 4px; }
+.dk-paper .row-main { gap: 3px; justify-items: start; }
+.dk-paper .doc-state { white-space: normal; }
+.dk-paper a.row-title { color: inherit; text-decoration-color: var(--edge); }
+.dk-why { font-size: 0.9375rem; line-height: 1.4; overflow-wrap: anywhere; }
+.dk-acts { display: flex; flex: none; margin: -2px -10px -2px 0; }
+
+/* What goes into the university's form. */
+.dk-hint { margin: -4px 0 14px; }
+.dk-forms { display: grid; gap: 26px 36px; grid-template-columns: minmax(0, 1fr); }
+@container (min-width: 960px) { .dk-forms { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.dk-lines { margin-top: 6px; }
+.dk-lines > div { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 12px; align-items: center; border-top: 1px solid var(--line); }
+.dk-lines dt { padding: 9px 0; color: var(--muted); font-size: 0.9375rem; line-height: 1.35; }
+.dk-lines dd { display: flex; flex-wrap: wrap; gap: 0 4px; min-width: 0; }
+.dk-lines dd > span { max-width: calc(100% + 8px); margin-left: -8px; }
+.dk-lines dd > .dk-blank { margin: 0; }
+.dk-lines .btn { justify-content: flex-start; max-width: 100%; min-height: 40px; padding: 6px 8px; font-weight: 600; text-align: left; overflow-wrap: anywhere; color: var(--ink); }
+.dk-lines .btn > .icon:first-child { flex: none; color: var(--muted); }
+.dk-lines .btn > .icon:not(:first-child) { flex: none; color: var(--ok); }
+.dk-blank { padding: 9px 0; color: var(--warn); font-weight: 600; }
+
+/* Beside it: people and facts. */
+.dk-side { container-type: inline-size; }
+@container (max-width: 335px) { .dk-side .facts > div { grid-template-columns: minmax(0, 1fr); gap: 0; } }
+.dk-case .section-head > .btn.quiet { flex: none; margin-right: -13px; }
+.dk-reach li { display: flex; align-items: center; gap: 12px; min-height: 44px; }
+.dk-reach li > .icon { flex: none; color: var(--muted); }
+.dk-reach li > :nth-child(2) { flex: 1; min-width: 0; overflow-wrap: anywhere; line-height: 1.35; }
+.dk-person { display: flex; align-items: center; gap: 12px; }
+.dk-person > span:last-child { display: grid; line-height: 1.35; }
+.dk-copyable { display: flex; align-items: center; gap: 4px; min-width: 0; overflow-wrap: anywhere; }
+.dk-copyable > span:first-child { min-width: 0; }
+.dk-secret { font: 600 1rem/1.4 ui-monospace, monospace; }
+.dk-refused { color: var(--warn); font-weight: 600; }
+.dk-sources { display: grid; gap: 10px; }
+.dk-sources li > .icon { flex: none; margin-top: 3px; color: var(--muted); }
+.dk-round { display: block; }
+.dk-round small { color: var(--muted); }
+.dk-last { display: grid; gap: 2px; }
+.dk-last > span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; overflow-wrap: anywhere; }
+.dk-chat { height: 100%; }
+.dk-chat > .chat { height: 100%; }
+
+/* --- in the sheets -------------------------------------------------------- */
+.dk-told { display: grid; gap: 4px; padding: 14px 16px; border-radius: 12px; background: var(--tint); overflow-wrap: anywhere; }
+.dk-told small { color: var(--muted); font-size: 0.875rem; }
+.dk-told p { white-space: pre-wrap; }
+.dk-sure { display: grid; gap: 6px; padding: 14px 16px 8px; border-radius: 12px; background: var(--warn-soft); }
+.dk-strange { display: flex; gap: 8px; color: var(--bad); font-weight: 700; }
+.dk-strange > .icon { flex: none; margin-top: 2px; }
+.dk-sender { display: grid; gap: 4px; }
+.dk-sender > div { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 12px; }
+.dk-sender dt { color: var(--muted); }
+.dk-sender dd { font-weight: 700; overflow-wrap: anywhere; }
+.dk-asks, .dk-ask { display: grid; gap: 12px; }
+.dk-asks > legend { margin-bottom: 8px; }
+.dk-ask { grid-template-columns: minmax(0, 1fr) 44px; align-items: end; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+.dk-ask > :last-child { grid-column: 1 / -1; }
+.dk-inline { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; padding-top: 20px; border-top: 1px solid var(--line); }
+.dk-inline > .field { flex: 1 1 260px; }
+.dk-file { display: flex; align-items: center; gap: 10px; }
+.dk-file > .icon { flex: none; color: var(--muted); }
+.dk-file > span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+
+/* --- checking ------------------------------------------------------------- */
+.dk-walk { display: flex; align-items: center; gap: 2px; }
+.dk-walk .figure { font-size: 1.5rem; white-space: nowrap; }
+.dk-whose { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 16px; }
+.dk-whose > p { flex: 1; min-width: 0; line-height: 1.35; }
+.dk-whose > .dk-walk { margin-right: -12px; }
+.dk-whose > .route { flex: 1 0 100%; }
+.dk-whose .route li.bad { --c: var(--bad-mark); }
+.dk-check { display: flex; flex-direction: column; gap: 18px; }
+.dk-check .split > .btn { flex: none; }
+.dk-against { display: grid; gap: 18px; grid-template-columns: minmax(0, 1fr); align-content: start; }
+.dk-against > h2 { outline: 0; }
+.dk-check .view iframe { height: max(420px, 78dvh); }
+.dk-match > div { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 12px; align-items: baseline; padding: 8px 0; border-top: 1px solid var(--line); }
+.dk-match dt { color: var(--muted); font-size: 0.9375rem; line-height: 1.35; }
+.dk-match dd { font-size: 1.0625rem; font-weight: 700; line-height: 1.35; overflow-wrap: anywhere; }
+.dk-match .dk-blank { padding: 0; }
+.dk-wish { display: grid; gap: 4px; padding: 14px 16px; border-radius: 12px; background: var(--tint); }
+.dk-judge { display: grid; gap: 12px; }
+.dk-judged { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.dk-choice { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.dk-reason { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 6px 13px; border: 1.5px solid var(--edge); border-radius: var(--r); font-size: 0.9375rem; font-weight: 600; line-height: 1.2; }
+.dk-reason[aria-pressed='true'] { border-color: var(--main); background: var(--main); color: var(--on-main); }
+.dk-key { display: inline-grid; place-items: center; min-width: 22px; height: 22px; margin-left: 10px; vertical-align: 1px; border: 1.5px solid currentcolor; border-radius: 5px; font: 700 0.8125rem/1 var(--text); opacity: 0.7; }
+@media (max-width: 1099px) {
+  /* The two answers stay under the thumb while the paper is looked through; for that they stand in one column with it. */
+  .dk-verdict { display: contents; }
+  .dk-judge:not(form) { position: sticky; z-index: 10; bottom: calc(var(--bar) + env(safe-area-inset-bottom)); margin-inline: calc(var(--gap) * -1); padding: 12px var(--gap); border-top: 1px solid var(--line); background: var(--paper); }
+}
+@media (min-width: 900px) { .dk-reason { min-height: 38px; } .dk-whose > .route { flex: 0 1 320px; } }
+@media (min-width: 1100px) {
+  /* The paper and the two answers fit into the window: nobody scrolls between them a hundred times a day. */
+  .dk-check { --tall: max(420px, 100dvh - 238px); display: grid; grid-template-columns: minmax(0, 1fr) clamp(340px, 30vw, 440px); gap: 36px; }
+  .dk-check .view { min-height: var(--tall); }
+  .dk-check .view img { max-height: var(--tall); }
+  .dk-check .view iframe { height: var(--tall); }
+  .dk-verdict { position: sticky; top: 16px; display: grid; gap: 18px; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(140px, 1fr) auto; max-height: calc(var(--tall) + 40px); }
+  /* Always at the same place of the window, also under a name of two lines. */
+  .dk-judge { position: sticky; bottom: 52px; background: var(--paper); }
+  .dk-against { overflow-y: auto; scrollbar-width: thin; }
+}
+
+/* --- the dashboard --------------------------------------------------------- */
+.dk-today { display: grid; gap: 40px; grid-template-columns: minmax(0, 1fr); }
+.dk-answer { display: grid; justify-items: start; gap: 14px; padding: clamp(22px, 5vw, 44px); }
+.dk-answer .btn { margin-top: 10px; }
+.dk-calm { padding: 0; }
+.dk-closing a { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 16px; padding: 8px 0; color: inherit; text-decoration: none; }
+.dk-closing a > span:first-child { display: grid; line-height: 1.35; }
+.dk-closing small { color: var(--muted); font-size: 0.9375rem; }
+@media (hover: hover) { .dk-closing a:hover b { text-decoration: underline; text-underline-offset: 0.18em; } }
+/* Columns of one width: the same number is a bar of the same length everywhere. */
+.dk-results { table-layout: fixed; }
+.dk-results th { white-space: normal; vertical-align: bottom; }
+.dk-results :is(tbody, tfoot) th { padding-block: 10px; border-top: 1px solid var(--line); vertical-align: middle; }
+.dk-bar { display: grid; grid-template-columns: 2.2ch minmax(0, 1fr); align-items: center; gap: 10px; }
+.dk-bar > i { height: 12px; border-radius: 3px; background: var(--glaze); }
+.dk-first { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: 40px var(--gap); }
+@media (min-width: 900px) { .dk-first { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.dk-first-act { display: block; }
+.dk-first-act > .link { display: inline-flex; align-items: center; min-height: 44px; }
+.dk-first-act > .btn { margin-left: -16px; }

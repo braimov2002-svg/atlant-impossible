@@ -7,16 +7,14 @@ import type { AppDetail, DocInfo, Needed } from '../../shared/types';
 import { useFmt, useT } from '../context';
 import { useGet } from '../data';
 import { applications } from '../i18n/applications';
-import { fields, sections, type FieldPath } from '../i18n/fields';
 import { papers } from '../i18n/papers';
 import { useProfile } from '../matches';
 import { Asked, useNeedName } from '../papers/needed';
 import { canReplace, Opened } from '../papers/opened';
 import { isBroken, isOpen, isWanted, split, stateOf, titleOf } from '../papers/plan';
-import { sectionOf } from '../sections';
 import { DOC_ICON, DocState, useDocName, useExams } from '../ui/docs';
 import { Sheet } from '../ui/float';
-import { Btn, Fold, Icon, Meter, Row, Rows, Section } from '../ui/kit';
+import { Btn, Fold, Icon, Meter, Section } from '../ui/kit';
 import { UploadSheet, type UploadWhat } from '../ui/upload';
 
 export function useItemName() {
@@ -180,22 +178,5 @@ function Line({ i, part, first, acts }: { i: Item; /** Stands under its paper wi
         ? <Btn kind={first ? 'main' : 'soft'} size="s" icon={broken ? 'swap' : 'upload-simple'} className="ap-press ap-whole" aria-label={`${name(i)}: ${does}`} onClick={() => acts.upload(i)}>{does}</Btn>
         : <DocState state={i.state} later={i.later} />}
     </div>
-  );
-}
-
-/** What the profile lacks, by the part of it where each field is filled in. */
-export function Fields({ missing }: { missing: string[] }) {
-  const t = useT(applications);
-  const field = useT(fields);
-  const section = useT(sections);
-  const parts = [...new Set(missing.map(sectionOf))];
-  return (
-    <Section title={t('fields')}>
-      <Rows>
-        {parts.map((s) => (
-          <Row key={s} to={`/profile/${s}`} lead={<Icon name="note-pencil" size={26} />} title={section(s)} sub={missing.filter((x) => sectionOf(x) === s).map((x) => field(x as FieldPath)).join(', ')} />
-        ))}
-      </Rows>
-    </Section>
   );
 }

@@ -68,16 +68,19 @@ export default function Universities() {
 
   const clear = <Btn kind={wide ? 'line' : 'quiet'} onClick={() => setQuery(NO_FILTER)}>{t('clear_filter')}</Btn>;
   // The column keeps its place while the list is on its way: nothing jumps when it comes.
-  const column = wide && (list || !failed) && <div className="pl-column stack g24">{list ? <><Filters {...filters} />{few && clear}</> : <Skeleton lines={8} />}</div>;
+  const column = wide && (!!list || !failed);
   return (
-    <Page title={t('universities')} aside={column}>
-      <div className="pl-find">
+    <Page title={t('universities')}>
+      <div className={column ? 'with-aside pl-ahead pl-around' : 'pl-find'}>
         <form onSubmit={onSearch}><SearchBox label={t('search')} value={wish.q} onChange={(q) => setQuery({ q, n: null })} /></form>
-        <Show q={{ data: list, error: failed, loading: !list, reload: async () => void (await Promise.all([reload(), waits?.reload()])) }} lines={8}>
-          {(whole) => wish.q.trim()
-            ? <Found wish={wish} list={inside!} rest={[...all!, ...rest!]} blank={blank} few={few || wish.saved || wish.open} />
-            : <List {...{ wish, profile, few, blank, wide, unpriced }} list={whole} onFilter={() => setSheet('filters')} onTell={() => setSheet('answers')} />}
-        </Show>
+        {column && <aside className="aside" aria-label={t('filter')}><div className="pl-column stack g24">{list ? <><Filters {...filters} />{few && clear}</> : <Skeleton lines={8} />}</div></aside>}
+        <div className="pl-find">
+          <Show q={{ data: list, error: failed, loading: !list, reload: async () => void (await Promise.all([reload(), waits?.reload()])) }} lines={8}>
+            {(whole) => wish.q.trim()
+              ? <Found wish={wish} list={inside!} rest={[...all!, ...rest!]} blank={blank} few={few || wish.saved || wish.open} />
+              : <List {...{ wish, profile, few, blank, wide, unpriced }} list={whole} onFilter={() => setSheet('filters')} onTell={() => setSheet('answers')} />}
+          </Show>
+        </div>
       </div>
       {sheet === 'answers' && <Answers onClose={() => setSheet(null)} />}
       {sheet === 'filters' && (

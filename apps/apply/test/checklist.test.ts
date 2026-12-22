@@ -122,11 +122,30 @@ describe('documents of one application', () => {
   it('what is asked for anew is not what was there already', () => {
     const has = [doc('passport', { id: 10 }), doc('other', { id: 11 })];
     const needs = askFor(needsOf(program(), student()), [{ type: 'passport', note: 'Yangisi' }, { type: 'other' }], has);
-    const line = (key: string, ...docs: DocLike[]) => at(matchNeeds(needs, docs, TODAY), key);
+    const line = (key: string, ...docs: DocLike[]) => at(matchNeeds(needs, docs, TODAY, { place: '7:bachelor-en' }), key);
     expect(line('passport:main', ...has)).toMatchObject({ state: 'missing', required: true, note: { uz: 'Yangisi' } });
     expect(line('other:main', ...has).state).toBe('missing');
     expect(line('passport:main', ...has, doc('passport', { id: 12 })).doc_id).toBe(12);
-    expect(line('other:main', ...has, doc('other', { id: 13 })).doc_id).toBe(13);
+    expect(line('other:main', ...has, doc('other', { id: 13, about: '7:bachelor-en:other:main' })).doc_id).toBe(13);
+    // An "other" paper of which nobody says what it is for answers no question.
+    expect(line('other:main', ...has, doc('other', { id: 14 })).doc_id).toBeNull();
+  });
+
+  it('what somebody else sends to the university is nothing to upload, and holds nothing up', () => {
+    const note = { uz: "Ustozingiz o'zi yuboradi" };
+    const needs = needsOf(program({ docs: [{ type: 'recommendation', required: true, direct: true, note }] }), student());
+    const letter = doc('recommendation', { id: 21, status: 'verified' });
+    const list = matchNeeds(needs, [letter], TODAY);
+    // A letter written for another university stays out of it.
+    expect(at(list, 'recommendation:main')).toMatchObject({ state: 'staff', direct: true, doc_id: null, note });
+    expect(blockers(list).map((i) => i.type)).not.toContain('recommendation');
+    // Where another university wants a file there is one thing to upload, and one to leave to them.
+    const file = matchNeeds(needsOf(program({ docs: [{ type: 'recommendation', required: true }] }), student()), [], TODAY);
+    expect(mergeItems([{ from: 'A', items: list }, { from: 'B', items: file }]).filter((i) => i.type === 'recommendation').map((i) => [i.state, i.for.map((x) => x.from).join()])).toEqual([['staff', 'A'], ['missing', 'B']]);
+    // Our staff want to see one after all.
+    const more = askFor(needs, [{ type: 'recommendation' }]);
+    expect(more.filter((n) => n.type === 'recommendation').map((n) => [n.key, n.staff, !!n.direct])).toEqual([['recommendation:main', true, true], ['recommendation2:main', false, false]]);
+    expect(at(matchNeeds(more, [letter], TODAY), 'recommendation2:main').doc_id).toBe(21);
   });
 
   it('one more letter is asked for beside the one there is already', () => {

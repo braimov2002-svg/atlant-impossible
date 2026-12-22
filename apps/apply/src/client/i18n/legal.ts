@@ -93,17 +93,17 @@ We do not sell your data or use it for advertising. The app has no ads and no tr
   p_sees_text: [
     `- Xodimlarimiz: sizga biriktirilgan xodim, arizangizni yuritayotgan xodim va administrator. Yuborgan arizangizni hali hech kim olmagan bo'lsa, uni profilingiz, hujjatlaringiz va yozishmalaringiz bilan birga boshqa xodimlarimiz ham ko'ra oladi. Ro'yxatga yangi universitet qo'shishni so'rasangiz, so'rovingizni ismingiz bilan hammasi ko'radi.
 - Siz tanlagan universitetlar: ariza topshirganda ularga ma'lumot va hujjatlaringizni yuboramiz. Keyin har bir universitet ular bilan o'z qoidalari va mamlakati qonunlari bo'yicha ishlaydi.
-- Texnik xizmatlar: ilova Cloudflare kompaniyasining serverlarida ishlaydi. Emailga yuborilgan xatlarni Cloudflare yoki Resend yetkazadi. Google orqali kirsangiz, Google bizga ismingiz, emailingiz va Google hisobingiz raqamini beradi.
+- Texnik xizmatlar: ilova Cloudflare kompaniyasining serverlarida ishlaydi. Emailga yuborilgan xatlarni Google, Cloudflare yoki Resend yetkazadi. Google orqali kirsangiz, Google bizga ismingiz, emailingiz va Google hisobingiz raqamini beradi.
 
 Boshqa talabalar sizni ko'rmaydi. Boshqa hech kimga ma'lumot bermaymiz, qonun majbur qilgan holatlardan tashqari.`,
     `- Наши сотрудники: тот, кто закреплён за вами, тот, кто ведёт вашу заявку, и администратор. Пока отправленную заявку никто не взял, её вместе с вашим профилем, документами и перепиской могут видеть и другие наши сотрудники. Просьбу добавить университет вместе с вашим именем видят все.
 - Университеты, которые вы выбрали: при подаче заявки мы отправляем им ваши данные и документы. Дальше каждый университет работает с ними по своим правилам и законам своей страны.
-- Технические службы: приложение работает на серверах компании Cloudflare. Письма на почту доставляет Cloudflare или Resend. Если вы входите через Google, он передаёт нам ваше имя, почту и номер аккаунта Google.
+- Технические службы: приложение работает на серверах компании Cloudflare. Письма на почту доставляет Google, Cloudflare или Resend. Если вы входите через Google, он передаёт нам ваше имя, почту и номер аккаунта Google.
 
 Другие студенты вас не видят. Больше никому мы данные не передаём, кроме случаев, когда этого требует закон.`,
     `- Our staff: the person assigned to you, the person handling your application and the administrator. Until somebody has taken an application you sent, our other staff can see it too, together with your profile, papers and messages. If you ask us to add a university, all of them see that request with your name.
 - The universities you choose: when we submit your application, we send them your details and papers. From then on each university handles them by its own rules and the laws of its country.
-- Technical services: the app runs on the servers of Cloudflare. Emails are delivered by Cloudflare or Resend. If you sign in with Google, it gives us your name, your email and the number of your Google account.
+- Technical services: the app runs on the servers of Cloudflare. Emails are delivered by Google, Cloudflare or Resend. If you sign in with Google, it gives us your name, your email and the number of your Google account.
 
 Other students cannot see you. We give your data to nobody else, unless the law requires it.`,
   ],

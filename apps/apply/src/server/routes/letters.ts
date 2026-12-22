@@ -1,9 +1,9 @@
 // Letters from universities, for the student and for our staff.
 import { Hono } from 'hono';
-import { logAccess, needApplication, needStudent, visible } from '../access';
+import { logFile, needApplication, needStudent, visible } from '../access';
 import { staffOnly } from '../auth';
 import { bad, body, first, idOf, longText, need, paramId, parse, run, stmt, text, type Ctx, type Env, type P, type User } from '../db';
-import { fileResponse, type FileRow } from '../files';
+import { fileResponse, sentFile, type FileRow } from '../files';
 import { addLetter, MAX_FILES, MAX_TOGETHER, readLetters } from '../letters';
 import { deliver } from '../notices';
 
@@ -47,20 +47,24 @@ app.get('/letters', async (c) => {
 
 app.post('/applications/:id/letters', staffOnly, async (c) => {
   const a = await needApplication(c, paramId(c));
-  // Far too big: not even read.
-  if (Number(c.req.header('content-length')) > MAX_TOGETHER + 200_000) bad('file_big', 413);
-  const form = await c.req.formData().catch(() => bad('bad_form'));
-  const subject = need(form.get('subject'), 'subject');
-  const words = longText(form.get('body'), 20_000);
-  // A form in which no file was chosen sends an empty one without a name.
-  const sent = (form.getAll('file') as unknown[]).filter((f): f is File => f instanceof File && !!(f.size || f.name));
+  const b = await body(c);
+  const subject = need(b.subject, 'subject');
+  const words = longText(b.body, 20_000);
+  // Files came ahead (routes/files.ts): one number or several.
+  const sent = [b.file ?? []].flat();
   if (!words && !sent.length) bad('required:body');
   if (sent.length > MAX_FILES) bad('too_many_files');
-  if (sent.reduce((sum, f) => sum + f.size, 0) > MAX_TOGETHER) bad('file_big', 413);
+  const files: FileRow[] = [];
+  for (const x of sent) files.push(await sentFile(c.env, idOf(x), c.get('user').id));
+  if (files.reduce((sum, f) => sum + f.size, 0) > MAX_TOGETHER) bad('file_big', 413);
   const uni = parse<{ name: string }>(a.uni, { name: '' }).name;
+  const from = text(b.from, 200) || uni;
+  // The same form a second time: the answer to the first was lost on the way.
+  const done = files.length > 0 && (await readLetters(c.env, 'l.application_id = ? AND l.id = (SELECT letter_id FROM letter_files WHERE file_id = ?)', [a.id, files[0].id]))[0]?.letter;
+  if (done && done.from === from && done.subject === subject && done.body === words) return c.json({ id: done.id });
   const id = await addLetter(c.env, {
-    studentId: a.user_id, applicationId: a.id, source: 'staff', by: c.get('user').id, from: text(form.get('from'), 200) || uni, subject, body: words,
-    files: await Promise.all(sent.map(async (f) => ({ name: f.name, bytes: new Uint8Array(await f.arrayBuffer()) }))),
+    studentId: a.user_id, applicationId: a.id, source: 'staff', by: c.get('user').id, from, subject, body: words,
+    files: files.map((f) => f.id),
     notices: [{ to: a.user_id, kind: 'letter', params: { uni, subject }, link: `/apps/${a.id}` }],
   });
   await deliver(c, [a.user_id]);
@@ -103,8 +107,9 @@ app.get('/letters/:id/files/:fileId', async (c) => {
     l.id, paramId(c, 'fileId'),
   );
   if (!f) return bad('not_found', 404);
-  await logAccess(c, 'file', { student: l.user_id, ref: f.name });
-  return fileResponse(c.env, f, c.req.query('download') === '1');
+  const range = c.req.header('range');
+  await logFile(c, { student: l.user_id, ref: f.name, range });
+  return fileResponse(c.env, f, { download: c.req.query('download') === '1', range });
 });
 
 export default app;

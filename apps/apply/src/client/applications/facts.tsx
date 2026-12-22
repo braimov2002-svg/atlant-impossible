@@ -1,5 +1,5 @@
 // What this application is about, how to follow it at the university, and what came from there.
-import { useId, useState } from 'react';
+import { useId, useState, type ReactNode } from 'react';
 import type { AppDetail } from '../../shared/types';
 import { api } from '../api';
 import { useFmt, useT } from '../context';
@@ -8,7 +8,7 @@ import { applications } from '../i18n/applications';
 import { Link } from '../router';
 import { confirm, Sheet, toast, useUnsaved } from '../ui/float';
 import { Letters } from '../ui/history';
-import { Btn, Choice, CopyBtn, ErrorLine, Facts, Input, Section, TextArea } from '../ui/kit';
+import { Btn, Choice, CopyBtn, ErrorLine, Facts, IconBtn, Input, Section, TextArea } from '../ui/kit';
 import { wasSent } from './when';
 
 const canEdit = (a: AppDetail) => a.status === 'draft' || a.status === 'fix';
@@ -28,7 +28,8 @@ export function About({ a }: { a: AppDetail }) {
         [t('f_start'), f.term(a.term)],
         [t('f_send'), waits && day(a.send_by)],
         [t('f_close'), waits && day(a.close_on)],
-        [t('f_tuition'), price ? <><span className="ap-price">{f.range(price.min, price.max, price.currency)}</span> {t(`per_${price.per}`)}</> : t('unknown')],
+        // Where there is little room the line may end after the dash.
+        [t('f_tuition'), !price ? t('unknown') : price.max ? <>{f.range(price.min, price.max, price.currency).replace('–\u00a0', '– ')} <span className="nowrap">{t(`per_${price.per}`)}</span></> : t('free')],
         [t('f_fee'), !fee ? t('unknown') : fee.amount ? f.money(fee.amount, fee.currency) : t('no_fee')],
         [t('f_note'), a.student_note && <span className="ap-note">{a.student_note}</span>],
       ]} />
@@ -83,6 +84,12 @@ function Edit({ a, onClose }: { a: AppDetail; onClose: () => void }) {
   );
 }
 
+/** What is copied more often than read. A long address is best broken after its @. */
+function Copied({ text, label, className, children }: { text: string; label?: string; className?: string; children?: ReactNode }) {
+  const at = text.indexOf('@') + 1;
+  return <span className="ap-copy"><span className={className}>{text.slice(0, at)}{at > 0 && <wbr />}{text.slice(at)}</span><CopyBtn text={text} label={label} />{children}</span>;
+}
+
 /** The account at the university's site. The password is asked of the server only when somebody wants to see it. */
 export function Portal({ a }: { a: AppDetail }) {
   const t = useT(applications);
@@ -95,10 +102,10 @@ export function Portal({ a }: { a: AppDetail }) {
     <Section title={t('portal')}>
       <div className="stack g12">
         <Facts items={[
-          [t('login'), login && <span className="ap-copy">{login}<CopyBtn text={login} label={`${t('login')}: ${t('copy')}`} /></span>],
+          [t('login'), login && <Copied text={login} label={`${t('login')}: ${t('copy')}`} />],
           [t('password'), has_password && (password
-            ? <span className="ap-copy"><span className="ap-secret">{password}</span><CopyBtn text={password} label={`${t('password')}: ${t('copy')}`} /><Btn kind="quiet" size="s" onClick={() => setPassword('')}>{t('hide_password')}</Btn></span>
-            : <Btn kind="soft" size="s" icon="eye" busy={busy} aria-label={`${t('password')}: ${t('show_password')}`} onClick={() => void show()}>{t('show_password')}</Btn>)],
+            ? <Copied className="ap-secret" text={password} label={`${t('password')}: ${t('copy')}`}><IconBtn icon="eye-slash" label={t('hide')} onClick={() => setPassword('')} /></Copied>
+            : <Btn kind="soft" size="s" icon="eye" busy={busy} aria-label={`${t('password')}: ${t('show')}`} onClick={() => void show()}>{t('show')}</Btn>)],
         ]} />
         <ErrorLine error={error} />
         <p className="muted">{t('portal_text')}</p>
@@ -115,7 +122,7 @@ export function Post({ a }: { a: AppDetail }) {
   const { courier, tracking } = a.post;
   return (
     <Section title={t('post')}>
-      <Facts items={[[t('courier'), courier], [t('tracking'), tracking && <span className="ap-copy"><span className="tab-num">{tracking}</span><CopyBtn text={tracking} label={`${t('tracking')}: ${t('copy')}`} /></span>]]} />
+      <Facts items={[[t('courier'), courier], [t('tracking'), tracking && <Copied className="tab-num" text={tracking} label={`${t('tracking')}: ${t('copy')}`} />]]} />
     </Section>
   );
 }
@@ -128,7 +135,7 @@ export function Mail({ a }: { a: AppDetail }) {
   return (
     <Section title={t('letters')}>
       {a.letters.length > 0 && <Letters letters={a.letters} />}
-      {inbox && <p className="muted">{t('inbox')}: <span className="ap-copy"><b>{inbox}</b><CopyBtn text={inbox} /></span></p>}
+      {inbox && <p className="muted">{t('inbox')}: <b><Copied text={inbox} /></b></p>}
     </Section>
   );
 }

@@ -22,6 +22,9 @@ export type Bindings = {
   RESEND_API_KEY?: string;
   /** 'Atlant Apply <xabar@domen.uz>' */
   MAIL_FROM?: string;
+  /** Without a domain: a Gmail address and an "app password" for it (see gmail.ts). */
+  GMAIL_USER?: string;
+  GMAIL_PASSWORD?: string;
   /** Mail to <anything>@INBOX_DOMAIN arrives in src/server/inbox.ts. */
   INBOX_DOMAIN?: string;
 };

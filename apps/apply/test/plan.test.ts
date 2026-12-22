@@ -1,13 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { appOf, keyOf, lineOf, ownAbout, planOf, type Known } from '../src/client/papers/plan';
+import { appOf, keyOf, lineOf, planOf, soonest, type Known } from '../src/client/papers/plan';
 import type { DocNeed } from '../src/shared/catalog';
 import { matchNeeds, mergeItems, needsOf, placeOf } from '../src/shared/checklist';
 import type { DocType, TestKey } from '../src/shared/names';
 import { emptyProfile } from '../src/shared/profile';
+import type { Status } from '../src/shared/status';
 import type { AppRow, DocInfo } from '../src/shared/types';
 
 const TODAY = '2026-12-22';
-interface Asks { uni: string; by?: string | null; closes?: string; docs: DocNeed[]; tests?: TestKey[] }
+interface Asks { uni: string; by?: string | null; closes?: string; docs: DocNeed[]; tests?: TestKey[]; status?: Status; /** The university has had it. */ was?: true }
 const doc = (id: number, type: DocType, more: Partial<DocInfo> = {}) => ({ id, type, part: 'main', lang: '', about: '', title: '', status: 'uploaded', reason: '', expires_on: null, ...more }) as DocInfo;
 
 const idOf = (uni: string) => [...uni].reduce((n, c) => n * 31 + c.charCodeAt(0), 7);
@@ -17,16 +18,20 @@ const about = (uni: string, type: DocType) => `${placeOf(idOf(uni), 'x')}:${type
 function plan(asks: Asks[], docs: DocInfo[] = []) {
   const profile = emptyProfile();
   const from = asks.map((a, i) => ({ id: i + 1, university: { id: idOf(a.uni), name: a.uni, slug: a.uni.toLowerCase() }, send_by: a.by ?? null }) as unknown as Known['needed'][number]['for'][number]['from']);
-  const basics: DocNeed[] = (['passport', 'school_diploma', 'school_transcript'] as const).map((type) => ({ type, required: false }));
+  const basics: DocNeed[] = (['passport', 'school_diploma', 'school_transcript'] as const).filter((type) => !asks.some((a) => a.docs.some((d) => d.type === type))).map((type) => ({ type, required: false }));
   const needed = mergeItems(asks.map((a, i) => ({
     from: from[i],
     items: matchNeeds(
       needsOf({ docs: [...a.docs, ...basics], level: 'bachelor', tests: (a.tests ?? []).map((test) => ({ test, min: 1 })), tests_required: !!a.tests }, profile),
       docs, TODAY, { place: placeOf(idOf(a.uni), 'x') },
-    ),
+      // Of one that has been sent the server names only what it still waits for.
+    ).filter((x) => !a.status || a.status === 'fix' || (x.required && ['missing', 'rejected', 'expired'].includes(x.state))),
   })));
   // The server says whether a draft can still go anywhere.
-  const apps = asks.map((a, i) => ({ ...from[i], status: 'draft', turn: 'student', close_on: a.closes ?? null, close_sure: true, ...(a.closes && a.closes < TODAY ? { shut: 'closed' } : {}) }) as unknown as AppRow);
+  const apps = asks.map((a, i) => ({
+    ...from[i], status: a.status ?? 'draft', turn: 'student', close_on: a.closes ?? null, close_sure: true, line: a.was ? [{ key: 'sent', state: 'done' }] : [],
+    ...(a.closes && a.closes < TODAY ? { shut: 'closed' } : {}),
+  }) as unknown as AppRow);
   return planOf({ needed, apps, docs, profile }, TODAY, new Map());
 }
 const names = (p: ReturnType<typeof plan>) => lineOf(p).map((i) => i.type);
@@ -57,6 +62,29 @@ describe('the order in which papers are asked for', () => {
     expect(names(p)).toEqual(['photo']);
   });
 
+  it('puts what an application already sent still lacks before any day', () => {
+    const cv: DocNeed = { type: 'cv', required: true };
+    const p = plan(
+      [{ uni: 'Soon', by: '2026-12-24', docs: [{ type: 'photo', required: true }, cv] }, { uni: 'Sent', status: 'review', docs: [cv] }, { uni: 'Back', by: '2027-05-01', status: 'fix', was: true, docs: [{ type: 'medical', required: true }] }],
+      [doc(1, 'cv', { expires_on: '2026-12-01' })],
+    );
+    expect(p.stops.map((s) => [s.university.name, s.left])).toEqual([['Sent', 1], ['Back', 1], ['Soon', 2]]);
+    expect(p.fix.map((i) => soonest(i).university.name)).toEqual(['Sent']);
+  });
+
+  it('does not ask again for a paper that has been replaced, though the university has the old one', () => {
+    const old = doc(1, 'cv', { expires_on: '2026-12-01' });
+    const now = plan([{ uni: 'Sent', status: 'review', docs: [{ type: 'cv', required: true }] }], [old]);
+    expect(names(now)).toEqual(['cv']);
+    expect(planOf({ needed: now.fix, apps: [{ id: 1, status: 'review', turn: 'university', line: [] }] as unknown as AppRow[], docs: [doc(2, 'cv')], profile: emptyProfile() }, TODAY, new Map()).open).toEqual([]);
+  });
+
+  it('does not take an application already sent for one to be sent', () => {
+    const p = plan([{ uni: 'Sent', status: 'submitted', docs: [{ type: 'school_diploma', required: true, later: true }] }]);
+    expect(p.stops).toEqual([]);
+    expect(p.later.map((i) => i.type)).toEqual(['school_diploma']);
+  });
+
   it('never waits now for a paper that every application still asking for it can do without', () => {
     // The one that insists on it has closed its doors.
     const p = plan([{ uni: 'Must', closes: '2026-12-10', docs: [{ type: 'cv', required: true }] }, { uni: 'May', by: '2027-02-08', docs: [{ type: 'cv', required: false }] }]);
@@ -74,15 +102,20 @@ describe('the order in which papers are asked for', () => {
   });
 
   it('does not take a paper nobody has asked for for the one a university wants', () => {
-    const p = plan([{ uni: 'A', by: '2027-01-08', docs: [{ type: 'other', required: true }] }], [doc(1, 'other', { about: ownAbout() })]);
+    const p = plan([{ uni: 'A', by: '2027-01-08', docs: [{ type: 'other', required: true }] }], [doc(1, 'other')]);
     expect(names(p)).toEqual(['other']);
-    // As the server wants it to look (routes/documents.ts).
-    expect(ownAbout()).toMatch(/^\d+:[a-z0-9-]+:[a-z_]+\d*:[a-z]+$/);
+  });
+
+  it('asks for nothing that somebody else sends, and names it apart from what our staff fill in', () => {
+    const note = { uz: 'Ustozingiz o‘zi yuboradi.' };
+    const p = plan([{ uni: 'A', by: '2027-01-08', docs: [{ type: 'recommendation', required: true, direct: true, note }, { type: 'application_form', required: true }, { type: 'cv', required: true }] }]);
+    expect([p.open, p.direct, p.staff].map((l) => l.map((i) => i.type))).toEqual([['cv'], ['recommendation'], ['application_form']]);
+    expect(p.direct[0].for[0]).toMatchObject({ from: { university: { name: 'A' } }, note });
   });
 
   it('knows whom a letter was written for', () => {
     const apps = [{ id: 1, university: { id: 7, name: 'A' }, program: { code: 'ba' } }, { id: 2, university: { id: 7, name: 'A' }, program: { code: 'ba-en' } }] as unknown as AppRow[];
     expect(appOf(doc(1, 'motivation', { about: '7:ba-en:motivation:main' }), apps)?.id).toBe(2);
-    for (const d of [doc(1, 'motivation'), doc(1, 'language_cert', { about: 'ielts' }), doc(1, 'other', { about: ownAbout() })]) expect(appOf(d, apps)).toBeUndefined();
+    for (const d of [doc(1, 'motivation'), doc(1, 'language_cert', { about: 'ielts' }), doc(1, 'other')]) expect(appOf(d, apps)).toBeUndefined();
   });
 });

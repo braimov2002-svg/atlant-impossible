@@ -1,5 +1,5 @@
 // Everything that lies over the page: sheets, questions, short messages, menus.
-import { useCallback, useEffect, useId, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
+import { useEffect, useId, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { useT } from '../context';
 import { common } from '../i18n/common';
@@ -123,11 +123,13 @@ export function Floats() {
   );
 }
 
-/** While `dirty`, asks before the page is left. */
+let words: (key: 'unsaved' | 'unsaved_hint' | 'leave' | 'stay') => string;
+const leave = () => confirm({ title: words('unsaved'), text: words('unsaved_hint'), yes: words('leave'), no: words('stay'), danger: true });
+/** While `dirty`, asks before the page is left: once, however many parts of it are not saved. */
 export function useUnsaved(dirty: boolean) {
   const t = useT(common);
-  const ask = useCallback(() => confirm({ title: t('unsaved'), text: t('unsaved_hint'), yes: t('leave'), no: t('stay'), danger: true }), [t]);
-  useGuard(dirty ? ask : null);
+  useEffect(() => void (words = t), [t]);
+  useGuard(dirty ? leave : null);
 }
 
 // --- menu ----------------------------------------------------------------

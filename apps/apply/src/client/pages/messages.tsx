@@ -1,24 +1,25 @@
 import { useState } from 'react';
 import type { AppRow, Person } from '../../shared/types';
 import { Contacts } from '../account/contacts';
-import { useApp, useT } from '../context';
+import { useApp, useFmt, useT } from '../context';
 import { useGet } from '../data';
 import { applications } from '../i18n/applications';
 import { Chat } from '../ui/chat';
 import { Sheet } from '../ui/float';
 import { Avatar, IconBtn, Page, Section } from '../ui/kit';
-import { useMedia } from '../ui/viewer';
+import { useMedia } from '../ui/media';
 import '../css/applications.css';
 
 export default function Messages() {
   const t = useT(applications);
+  const f = useFmt();
   const { org } = useApp();
   const wide = useMedia('(min-width: 1100px)');
   const [open, setOpen] = useState(false);
   return (
     <Page title={t('messages')} actions={!wide && <IconBtn icon="phone" label={t('contacts')} onClick={() => setOpen(true)} />} aside={wide && <Reach />}>
       <div className="ap-talk">
-        {!wide && org.hours && <p className="small muted clip">{t('hours_line', { hours: org.hours })}</p>}
+        {!wide && org.hours && <p className="small muted clip">{t('hours_line', { hours: f.hours(org.hours) })}</p>}
         <Chat empty={<p className="ap-hush">{t('talk_empty')}</p>} />
       </div>
       {open && !wide && <Sheet title={t('contacts')} onClose={() => setOpen(false)}><div className="stack g24"><Reach /></div></Sheet>}

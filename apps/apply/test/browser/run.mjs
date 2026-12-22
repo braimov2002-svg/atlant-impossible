@@ -45,6 +45,8 @@ function tools(size, trouble) {
     // Not in frames without a storage of their own (letters).
     await ctx.addInitScript((l) => { try { localStorage.getItem('apply_lang') ?? localStorage.setItem('apply_lang', l); } catch { /* fine */ } }, lang);
     ctx.setDefaultTimeout(10_000);
+    // A file saved meanwhile must not reload the page under somebody's hands.
+    await ctx.routeWebSocket(/./, () => {});
     const page = await ctx.newPage();
     const say = (what) => !allowed.some((a) => a.test(what)) && trouble.push(`${name}: ${what}`);
     page.on('console', (m) => m.type() === 'error' && !/Failed to load resource/.test(m.text()) && say(m.text()));
@@ -60,11 +62,8 @@ function tools(size, trouble) {
       /** Opens an address of the app and waits until everything is there. */
       open: async (path) => (await page.goto(web + path, { waitUntil: 'load' }), await ready()),
       /** The server directly, signed in as this person. */
-      api: async (method, path, data) => {
-        const form = data instanceof FormData;
-        const res = form
-          ? await ctx.request.fetch(`${web}/api${path}`, { method, headers: { origin: web }, multipart: Object.fromEntries(await Promise.all([...data].map(async ([k, v]) => [k, typeof v === 'string' ? v : { name: v.name, mimeType: v.type, buffer: Buffer.from(await v.arrayBuffer()) }]))) })
-          : await ctx.request.fetch(`${web}/api${path}`, { method, headers: { origin: web }, ...(data ? { data } : {}) });
+      api: async (method, path, data, headers) => {
+        const res = await ctx.request.fetch(`${web}/api${path}`, { method, headers: { origin: web, ...headers }, ...(data ? { data } : {}) });
         const out = await res.json().catch(() => ({}));
         if (!res.ok()) throw new Error(`${method} ${path} → ${res.status()} ${JSON.stringify(out)}`);
         return out;
@@ -143,7 +142,8 @@ const next = async () => {
     const t = tools(f.size, trouble);
     const start = Date.now();
     try {
-      await Promise.race([f.run(t), new Promise((_, no) => setTimeout(() => no(new Error('took longer than 90 s')), 90_000))]);
+      const limit = f.run.limit ?? 90_000; // the long ones say so themselves
+      await Promise.race([f.run(t), new Promise((_, no) => setTimeout(() => no(new Error(`took longer than ${limit / 1000} s`)), limit).unref())]);
       for (const p of t.people) if (p.page.url() !== 'about:blank') await p.ready();
     } catch (e) {
       trouble.unshift(String(e?.message ?? e).split('\n').slice(0, 6).join('\n      '));

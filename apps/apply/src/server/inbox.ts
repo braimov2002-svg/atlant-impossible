@@ -10,6 +10,7 @@ import { deliverAlone } from './daily';
 import { all, cut, first, longText, text, type Bindings } from './db';
 import { sniff } from './files';
 import { addLetter, MAX_FILES, MAX_TOGETHER, type NewLetter } from './letters';
+import { mailAddress } from './mail';
 import { staffFor } from './notices';
 
 const MAX_MAIL = 20 * 1024 * 1024;
@@ -51,7 +52,7 @@ export async function onEmail(message: ForwardableEmailMessage, env: Bindings): 
 
   const address = mail.from?.address ?? '';
   // Our own notices: an account whose e-mail is its own inbox would write to itself for ever.
-  if (address && address.toLowerCase() === env.MAIL_FROM?.toLowerCase().match(/[^\s<]+@[^\s>]+/)?.[0]) return message.setReject('Unknown address');
+  if (address && address.toLowerCase() === mailAddress(env).toLowerCase()) return message.setReject('Unknown address');
 
   const plain = longText(mail.text?.slice(0, 10 * MAX_TEXT), MAX_TEXT);
   // A short plain part may only ask for a program that shows html.

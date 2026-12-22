@@ -71,6 +71,15 @@ export async function googleStart(c: Ctx) {
   return c.redirect(url.href);
 }
 
+const askGoogle = (fields: Record<string, string>) =>
+  fetch('https://oauth2.googleapis.com/token', { method: 'POST', body: new URLSearchParams({ grant_type: 'authorization_code', ...fields }), signal: AbortSignal.timeout(10_000) });
+
+/** Whether Google knows this pair: only then its answer to a made-up code is about the code. */
+export async function googleRefuses(client_id: string, client_secret: string, redirect_uri: string): Promise<'client' | 'callback' | ''> {
+  const { error } = (await (await askGoogle({ code: 'x', client_id, client_secret, redirect_uri })).json()) as { error?: string };
+  return error === 'redirect_uri_mismatch' ? 'callback' : /client/.test(error ?? '') ? 'client' : '';
+}
+
 interface Claims {
   iss: string;
   aud: string;
@@ -83,17 +92,8 @@ interface Claims {
 }
 /** Who it is, from Google itself: the answer comes straight over TLS, so the signature in it adds nothing. */
 async function claimsOf(c: Ctx, code: string, trip: Trip): Promise<Claims> {
-  const res = await fetch('https://oauth2.googleapis.com/token', {
-    method: 'POST',
-    body: new URLSearchParams({
-      grant_type: 'authorization_code',
-      code,
-      client_id: c.env.GOOGLE_CLIENT_ID!,
-      client_secret: c.env.GOOGLE_CLIENT_SECRET!,
-      redirect_uri: googleBack(originOf(c)),
-      code_verifier: trip.verifier,
-    }),
-    signal: AbortSignal.timeout(10_000),
+  const res = await askGoogle({
+    code, client_id: c.env.GOOGLE_CLIENT_ID!, client_secret: c.env.GOOGLE_CLIENT_SECRET!, redirect_uri: googleBack(originOf(c)), code_verifier: trip.verifier,
   });
   if (!res.ok) throw new Error(`token ${res.status}: ${(await res.text()).slice(0, 200)}`);
   const { id_token } = (await res.json()) as { id_token: string };

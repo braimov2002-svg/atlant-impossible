@@ -20,6 +20,15 @@ export function visible(me: User, u = 'u'): { sql: string; params: P[] } {
   };
 }
 
+/**
+ * SQL for lists: which applications `a` of students `u` somebody of our staff may open, by needApplication's rule.
+ * It is narrower than visible(): a student I know from one application may have another that a colleague keeps.
+ */
+export function openable(me: User): { sql: string; params: P[] } {
+  if (me.role === 'admin') return { sql: '1 = 1', params: [] };
+  return { sql: `(a.staff_id = ? OR u.manager_id = ? OR (a.staff_id IS NULL AND a.status NOT IN ('draft', 'withdrawn')))`, params: [me.id, me.id] };
+}
+
 export async function canSee(db: D1Database, me: User, studentId: number): Promise<boolean> {
   if (me.role === 'student') return me.id === studentId;
   const v = visible(me);
@@ -110,6 +119,21 @@ export const logStmt = (c: Ctx, action: LogAction, o: { student?: number | null;
   stmt(c.env.DB, 'INSERT INTO access_log (user_id, student_id, action, ref) VALUES (?, ?, ?, ?)', c.get('user').id, o.student ?? null, action, (o.ref ?? '').slice(0, 200));
 export async function logAccess(c: Ctx, action: LogAction, o: { student?: number | null; ref?: string } = {}) {
   if (c.get('user').role !== 'student') await logStmt(c, action, o).run();
+}
+
+/**
+ * The same for a file. It may be opened piece by piece, which is one look at it: a piece from the middle
+ * writes a line only when there is none yet, for nobody shall read the rest of a file unnoticed.
+ */
+export async function logFile(c: Ctx, o: { student: number; ref: string; range?: string }) {
+  if (!o.range || /^bytes=0-/.test(o.range)) return logAccess(c, 'file', o);
+  if (c.get('user').role === 'student') return;
+  await run(
+    c.env.DB,
+    `INSERT INTO access_log (user_id, student_id, action, ref) SELECT ?1, ?2, 'file', ?3
+      WHERE NOT EXISTS (SELECT 1 FROM access_log WHERE student_id = ?2 AND id > (SELECT max(id) FROM access_log) - 1000 AND user_id = ?1 AND action = 'file' AND ref = ?3 AND created_at > datetime('now', '-1 hour'))`,
+    c.get('user').id, o.student, o.ref.slice(0, 200),
+  );
 }
 
 /** Counts a try (or `by` of them); stops with 429 once there were more than `max` in `minutes`. */

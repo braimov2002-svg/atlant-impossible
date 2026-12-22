@@ -10,7 +10,7 @@ const START_RATES: Rates = {
 };
 
 export const DEFAULTS: Settings = {
-  org: { name: 'Atlant Apply', phone: '', telegram: '', email: '', address: '', hours: '' },
+  org: { name: 'Atlant Apply', phone: '', telegram: '', email: '', address: '', hours: null },
   rules: DEFAULT_RULES,
   rates: START_RATES,
   rates_on: '2026-12-22',
@@ -20,8 +20,10 @@ export const DEFAULTS: Settings = {
 export async function getSettings(db: D1Database): Promise<Settings> {
   const rows = await all<{ key: string; value: string }>(db, `SELECT key, value FROM settings WHERE key IN ('org', 'rules', 'rates', 'rates_on', 'rates_auto')`);
   const by = Object.fromEntries(rows.map((r) => [r.key, r.value]));
+  const org: Settings['org'] = { ...DEFAULTS.org, ...parse(by.org, {}) };
   return {
-    org: { ...DEFAULTS.org, ...parse(by.org, {}) },
+    // They were one text until 22 December 2026.
+    org: typeof org.hours === 'string' ? { ...org, hours: null } : org,
     rules: { ...DEFAULTS.rules, ...parse(by.rules, {}) },
     rates: { ...DEFAULTS.rates, ...parse(by.rates, {}) },
     rates_on: parse(by.rates_on, DEFAULTS.rates_on),

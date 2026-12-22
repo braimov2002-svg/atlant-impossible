@@ -357,17 +357,21 @@ describe('the pulse', () => {
     expect(await pulse(student)).toMatchObject({ notices: 0, messages: 0 });
   });
 
-  it('counts for our staff the threads they may see, untaken applications and open requests', async () => {
+  it('counts for our staff the threads they may see, applications that wait for them and open requests', async () => {
     const free = await addApp(managed.id, { status: 'submitted', staff: null });
     await addApp(managed.id, { status: 'submitted' });
+    await addApp(managed.id, { status: 'preparing' });
+    for (const status of ['draft', 'review'] as const) await addApp(managed.id, { status });
     await sql(`INSERT INTO requests (user_id, name) VALUES (?, 'Yonsei')`, student.id);
     await sql(`INSERT INTO requests (user_id, name, status) VALUES (?, 'Korea', 'done')`, student.id);
     for (const [who, body] of [[student, '1'], [student, '2'], [managed, '3']] as const) await say(who, body);
     await answer('not an unread one of the student');
     const loner = await person({ email: 'loner@example.com' });
     await say(loner, 'only the admin sees this');
-    expect(await pulse(admin)).toMatchObject({ messages: 3, queue: 1, requests: 1 });
-    expect(await pulse(keeper)).toMatchObject({ notices: 1, messages: 2, queue: 1, requests: 1 });
+    expect(await pulse(admin)).toMatchObject({ messages: 3, queue: 3, requests: 1 });
+    expect(await pulse(keeper)).toMatchObject({ notices: 1, messages: 2, queue: 3, requests: 1 });
+    // The same number stands on the list it leads to.
+    for (const who of [admin, keeper, other]) expect((await who.c('GET', '/staff/queue')).body.counts.work).toBe((await pulse(who)).queue);
     // The untaken application opens its student to every colleague.
     expect(await pulse(other)).toMatchObject({ notices: 0, messages: 1, queue: 1 });
     await sql('DELETE FROM applications WHERE id = ?', free);

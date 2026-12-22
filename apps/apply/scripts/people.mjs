@@ -38,11 +38,13 @@ export const profileOf = (surname, given, over = {}) => ({
   ...over,
 });
 
-/** `who` is somebody's `(method, path, body) => answer`. */
-export const sends = (who, fields) => {
-  const f = new FormData();
-  for (const [k, v] of Object.entries(fields)) f.append(k, v);
-  return who('POST', '/documents', f);
+/**
+ * Hands in one paper as the app does it (client/files.ts): the file goes ahead, here in one piece,
+ * and the form carries its number. `who` is somebody's `(method, path, body, headers) => answer`.
+ */
+export const sends = async (who, { file, ...fields }) => {
+  const { id } = await who('POST', '/files', Buffer.from(await file.arrayBuffer()), { 'x-name': encodeURIComponent(file.name), 'x-size': String(file.size) });
+  return who('POST', '/documents', { ...fields, file: id });
 };
 /** Puts in every document the application still lacks. */
 export async function hands(who, id, name) {

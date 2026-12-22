@@ -30,6 +30,8 @@ export interface DocNeed {
   original?: boolean | 'after';
   /** Not needed to submit; asked for later (by `docs_by` of the intake). */
   later?: boolean;
+  /** Whoever writes it sends it to the university themselves: there is nothing to upload, and the note says who and how. */
+  direct?: true;
   note?: Text3;
 }
 
@@ -230,11 +232,12 @@ export function checkUniversity(input: unknown): string[] {
       p.docs.forEach((d: any, j: number) => {
         const dp = `${at}.docs[${j}]`;
         if (!has(DOC_TYPES, d?.type)) return add(`${dp}.type`, `unknown document ${d?.type}`);
-        keys(`${dp}.`, d, ['type', 'required', 'apostille', 'translate', 'original', 'later', 'note']);
+        keys(`${dp}.`, d, ['type', 'required', 'apostille', 'translate', 'original', 'later', 'direct', 'note']);
         if (d.type !== 'other' && d.type !== 'recommendation' && seen.has(d.type)) add(`${dp}.type`, `"${d.type}" is listed twice`);
         seen.add(d.type);
         if (typeof d.required !== 'boolean') add(`${dp}.required`, 'must be true or false');
         for (const k of ['apostille', 'original', 'later']) if (d[k] !== undefined && typeof d[k] !== 'boolean' && !(k !== 'later' && d[k] === 'after')) add(`${dp}.${k}`, k === 'later' ? 'must be true or false' : 'true, false or "after"');
+        if (d.direct !== undefined && (d.direct !== true || !d.note || d.apostille || d.translate || d.original)) add(`${dp}.direct`, 'true, with a note that says who sends it, and without an apostille, a translation or an original');
         if (d.translate !== undefined && (!Array.isArray(d.translate) || !d.translate.length || d.translate.some((l: any) => !has(TEACH_LANGS, l)))) add(`${dp}.translate`, 'list of language codes');
         if ((d.apostille || d.translate) && !DOC_TYPES[d.type as DocType].parts) add(`${dp}`, `${d.type} cannot have an apostille or a translation here; say it in the note`);
         t3(`${dp}.note`, d.note, 300, true);

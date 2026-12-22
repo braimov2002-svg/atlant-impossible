@@ -64,7 +64,7 @@ for (const size of flags.size.split(',')) {
       });
       if (wide) bad.push(wide);
       const file = join(flags.out, `${(path.replace(/^\/|[?#].*$/g, '').replaceAll('/', '-') || 'home')}-${flags.as}-${size}-${theme}-${flags.lang}.png`);
-      await page.screenshot({ path: file, fullPage: full });
+      await page.screenshot({ path: file, fullPage: full, animations: 'disabled' });
       console.log(`${file}${bad.length ? `\n  ${[...new Set(bad)].join('\n  ')}` : ''}`);
       await page.close();
     }

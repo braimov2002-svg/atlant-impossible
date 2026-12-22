@@ -105,6 +105,9 @@ export function stations(a: LineInput): Station[] {
   // A withdrawn application shows only the way it really went.
   if (status === 'withdrawn') keys = keys.filter((k) => k === 'draft' || k === 'decision' || !!dates[k as Status]);
 
+  // Nobody posted anything, or there was no interview after all: what was passed over is not shown as done.
+  const at = keys.indexOf(here);
+  keys = keys.filter((k, i) => i >= at || (k !== 'mailed' && k !== 'interview') || !!dates[k]);
   const now = keys.indexOf(here);
   return keys.map((key, i): Station => {
     const state = i < now ? 'done' : i === now ? 'now' : 'next';

@@ -6,14 +6,14 @@ import { tashkentToday } from '../../shared/dates';
 import { FILE_MAX } from '../../shared/limits';
 import { certEnds } from '../../shared/match';
 import { TEACH_LANGS, TESTS, type DocType, type TeachLang, type TestKey, type Text3 } from '../../shared/names';
-import { ApiError, upload } from '../api';
+import { ApiError } from '../api';
 import { useFmt, useT } from '../context';
 import { invalidate, useAction } from '../data';
+import { upload } from '../files';
 import { dict } from '../i18n';
 import { useProfile } from '../matches';
 import { useDrop } from '../papers/drop';
 import { Pages, type PageShot } from '../papers/pages';
-import { ownAbout } from '../papers/plan';
 import { useGuard } from '../router';
 import { draw, openPicture, pdfOf, toJpeg, type Picture } from '../scan';
 import { Guide, useDocName, useExams, useGuide } from './docs';
@@ -170,8 +170,10 @@ export function UploadSheet({ what, student, files, about, next, onClose, onDone
   const [typed, setTyped] = useState<string | null>(null);
   const expires = typed ?? (ended ? '' : known);
   const [title, setTitle] = useState(what.title ?? '');
-  /** How much has gone, 0 to 1; null while the file is being made. */
-  const [sent, setSent] = useState<number | null>(null);
+  /** How much has gone, 0 to 1, and whether the connection is lost; null while the file is being made. */
+  const [way, setWay] = useState<{ part: number; waits: boolean } | null>(null);
+  /** The file made of these pictures. A second try sends the same one, and goes on where the first one stopped. */
+  const made = useRef<{ pages: PageShot[]; file: File }>(null);
   const body = useRef<HTMLFormElement>(null);
   const stop = useRef<AbortController>(null);
   const began = useRef(0);
@@ -179,7 +181,7 @@ export function UploadSheet({ what, student, files, about, next, onClose, onDone
   // A new version of a certificate is one of the same exam.
   const asksExam = cert && !(what.replaces && what.tests?.length === 1);
   const strange = cert && exam === 'none';
-  const paper = strange ? { type: 'other' as const, about: ownAbout() } : cert ? { type: what.type, about: exam } : what;
+  const paper = strange ? { type: 'other' as const } : cert ? { type: what.type, about: exam } : what;
   const picture = what.type === 'photo';
   const main = (what.part ?? 'main') === 'main';
   const asksLang = what.part === 'translation' && what.langs?.length !== 1;
@@ -248,14 +250,14 @@ export function UploadSheet({ what, student, files, about, next, onClose, onDone
     await run(async () => {
       const { signal } = (stop.current = new AbortController());
       began.current = Date.now();
-      setSent(null);
+      setWay(null);
       try {
-        const file = pdf ?? (await build(pages, what.type));
+        if (!pdf && made.current?.pages !== pages) made.current = { pages, file: await build(pages, what.type) };
         signal.throwIfAborted();
         const { id } = await upload<{ id: number }>('/documents', {
-          file, type: paper.type, part: what.part ?? 'main', lang: lang || undefined, about: paper.about || undefined, title: title || undefined,
+          file: pdf ?? made.current!.file, type: paper.type, part: what.part ?? 'main', lang: lang || undefined, about: paper.about || undefined, title: title || undefined,
           expires_on: (asksDay && expires) || undefined, replaces: strange ? undefined : what.replaces, student,
-        }, setSent, signal);
+        }, (part, waits) => setWay({ part, waits }), signal);
         invalidate();
         toast(t('uploaded'), { action: next });
         if (!live.current) return;
@@ -263,7 +265,9 @@ export function UploadSheet({ what, student, files, about, next, onClose, onDone
         onDone?.(id);
         onClose();
       } catch (e) {
-        if (!signal.aborted) throw e; // to stop it was their own wish
+        if (!signal.aborted) throw e;
+        // To stop it was their own wish; it may have arrived all the same.
+        invalidate();
       } finally {
         unask();
       }
@@ -289,9 +293,9 @@ export function UploadSheet({ what, student, files, about, next, onClose, onDone
   // Each with a key: a «stop» that turns into the «upload» button under the finger would send everything again.
   const foot = busy ? (
     <div key="going" ref={now} className="pa-going" role="status">
-      <span>{sent === null ? t('making') : sent < 1 ? t('uploading', { n: Math.round(sent * 100) }) : t('saving')}</span>
-      {sent !== 1 && <Btn kind="quiet" size="s" onClick={halt}>{t('stop')}</Btn>}
-      <Meter value={Math.round((sent ?? 0) * 100)} label={t('upload')} />
+      <span>{!way ? t('making') : way.waits ? t('waiting') : way.part < 1 ? t('uploading', { n: Math.round(way.part * 100) }) : t('saving')}</span>
+      {(way?.part !== 1 || way.waits) && <Btn kind="quiet" size="s" onClick={halt}>{t('stop')}</Btn>}
+      <Meter value={Math.round((way?.part ?? 0) * 100)} label={t('upload')} />
     </div>
   ) : opening ? (
     <p className="pa-wait" role="status"><Spinner />{t('opening')}</p>

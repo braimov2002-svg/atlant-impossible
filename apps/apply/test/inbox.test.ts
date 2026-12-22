@@ -243,7 +243,7 @@ describe('incoming mail', () => {
   });
 
   it('our own mails are refused: an account whose address is its own inbox would write to itself for ever', async () => {
-    const e = { ...env, MAIL_FROM: 'Atlant Apply <Xabar@example.org>' };
+    const e = { ...env, RESEND_API_KEY: 'test', MAIL_FROM: 'Atlant Apply <Xabar@example.org>' };
     expect(await send({ from: 'Atlant Apply <xabar@example.org>', text: 'x' }, e)).toBeTruthy();
     expect(await send({ from: 'bar@example.org', text: 'x' }, e)).toBeUndefined();
     expect(await one('SELECT count(*) AS n FROM letters')).toEqual({ n: 1 });

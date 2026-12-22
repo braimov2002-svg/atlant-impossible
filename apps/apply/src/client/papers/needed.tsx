@@ -4,10 +4,10 @@ import type { AppRow, Needed } from '../../shared/types';
 import { useFmt, useT } from '../context';
 import { papers } from '../i18n/papers';
 import { Link, useRoute } from '../router';
-import { DOC_ICON, DocState, useDocName, useExams } from '../ui/docs';
+import { DOC_ICON, DocState, OthersSend, useDocName, useExams } from '../ui/docs';
 import { Btn, Fold, Icon, Row, Rows, Section } from '../ui/kit';
 import { Tile } from '../ui/tile';
-import { isBroken, isMust, isWanted, keyOf, lineOf, soonest, split, type Plan, type Stop } from './plan';
+import { isBroken, isMust, isRush, isUnsent, isWanted, keyOf, lineOf, soonest, split, type Plan, type Stop } from './plan';
 
 interface Acts {
   apps: AppRow[];
@@ -35,14 +35,15 @@ const small = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
 /** Somebody may apply to one university twice: it is named once. */
 const unisOf = (list: Needed['for']) => [...new Map(list.map((x) => [x.from.university.id, x.from.university])).values()];
 
-/** Our own last day for an application: «8-yanvargacha», or «taxminan …» while the university has not announced its day. */
+/** Our own last day for an application: «8-yanvargacha», «taxminan …» while the university has not announced its day, «imkon qadar tez» once it has been sent. */
 export function useDue(apps: AppRow[], today: string) {
   const t = useT(papers);
   const f = useFmt();
   /** `send`: as a sentence that asks for it. */
   return ({ id, send_by: on }: { id: number; send_by: string | null }, send?: boolean) => {
-    const sure = apps.find((a) => a.id === id)?.close_sure;
-    const key = on ? (`${on < today ? 'was' : 'by'}_${sure ? 'day' : 'about'}` as const) : 'no_day';
+    const a = apps.find((x) => x.id === id);
+    if (a && isRush(a)) return t(!send ? 'soon' : isUnsent(a) ? 'send_again' : 'send_done');
+    const key = on ? (`${on < today ? 'was' : 'by'}_${a?.close_sure ? 'day' : 'about'}` as const) : 'no_day';
     return t(`${send ? 'send_' : ''}${key}`, { day: f.day(on) });
   };
 }
@@ -51,12 +52,13 @@ export function useDue(apps: AppRow[], today: string) {
 export function NeededList({ plan, bare, ...acts }: { plan: Plan; bare?: boolean } & Acts) {
   const t = useT(papers);
   const name = useNeedName();
-  const { fix, loose, stops, later, extra, staff } = plan;
+  const { fix, loose, stops, later, extra, staff, direct } = plan;
+  const canWait = later.some((i) => i.for.some(({ from }) => acts.apps.some((a) => a.id === from.id && isUnsent(a))));
   return (
     <>
       {lineOf(plan).length > 0 ? (
         <Section title={!bare && t(plan.basic ? 'basics_list' : 'needed')}>
-          {stops.length > 1 && <p className="muted pa-once">{t('once')}</p>}
+          {stops.some((s) => s.items.some((i) => isWanted(i) && unisOf(i.for).length > 1)) && <p className="muted pa-once">{t('once')}</p>}
           {plan.basic ? (
             <>
               {fix.length > 0 && <div className="pa-fix"><h3 className="h3">{t('fix')}</h3><Lines items={fix} {...acts} /></div>}
@@ -66,7 +68,8 @@ export function NeededList({ plan, bare, ...acts }: { plan: Plan; bare?: boolean
           ) : <Stops fix={fix} stops={stops} {...acts} />}
         </Section>
       ) : stops.length > 1 && <Section title={t('ready_apps')}><Apps stops={stops} all={stops} {...acts} /></Section>}
-      {later.length > 0 && <Section title={t('later')}>{stops.length > 0 && <p className="muted">{t('later_text')}</p>}<Lines items={later} {...acts} /></Section>}
+      {later.length > 0 && <Section title={t('later')}>{canWait && <p className="muted">{t('later_text')}</p>}<Lines items={later} {...acts} /></Section>}
+      <OthersSend items={direct.map((i) => ({ key: keyOf(i), type: i.type, uni: unisOf(i.for).map((u) => u.name).join(', '), note: i.for[0].note }))} />
       {(extra.length > 0 || staff.length > 0) && (
         <div>
           {extra.length > 0 && <Fold title={t('extra', { n: extra.length })}><p className="muted">{t('extra_text')}</p><Lines items={extra} {...acts} /></Fold>}
@@ -82,12 +85,14 @@ function useStop({ apps, today }: Pick<Acts, 'apps' | 'today'>, all: Stop[]) {
   const f = useFmt();
   const due = useDue(apps, today);
   return (s: Stop) => {
-    const twin = all.some((x) => x !== s && x.university.id === s.university.id) && apps.find((a) => a.id === s.id);
-    const left = s.send_by ? daysBetween(today, s.send_by) : Infinity;
+    const a = apps.find((x) => x.id === s.id);
+    const twin = all.some((x) => x !== s && x.university.id === s.university.id);
+    const rush = !!a && isRush(a);
+    const by = !rush && s.send_by;
     return {
-      which: twin && `${f.text(twin.program.name)}, ${f.term(twin.term)}`,
-      when: `${cap(due(s))}${s.send_by && left >= 0 ? `, ${f.until(s.send_by)}` : ''}`,
-      soon: left <= 7,
+      which: a && twin && `${f.text(a.program.name)}, ${f.term(a.term)}`,
+      when: <>{cap(due(s))}{by && by >= today && <>, <span className="nowrap">{f.until(by)}</span></>}</>,
+      soon: rush || (by && daysBetween(today, by) <= 7),
     };
   };
 }
@@ -119,7 +124,7 @@ function Stops({ fix, stops, ...acts }: { fix: Needed[]; stops: Stop[] } & Acts)
               <div>
                 <h3 className="h3">{s.university.name}</h3>
                 {which && <p>{which}</p>}
-                <p className={soon ? 'pa-soon' : 'muted'}>{soon && <Icon name="clock-countdown" size={18} />}{when}</p>
+                <p className={soon ? 'pa-soon' : 'muted'}>{soon && <Icon name="clock-countdown" size={18} />}<span>{when}</span></p>
               </div>
             </Link>
             {s.items.length > 0 && <Lines items={s.items} stop={s.id} {...acts} />}
@@ -162,14 +167,18 @@ function Apps({ stops, all, mark, ...acts }: { stops: Stop[]; all: Stop[]; mark?
 /** Parts of the same paper stand under it with their short names. */
 export function Lines({ items, stop, ...acts }: { items: Needed[]; /** The application they are listed under. */ stop?: number } & Acts) {
   const twin = (i: Needed) => i.key.split(':')[0];
+  const whom = (i: Needed) => i.for.map((x) => x.from.id).join();
   return items.length > 0 && (
     <div role="list" className="pa-lines">
-      {items.map((i, n) => <Line key={keyOf(i)} i={i} part={n > 0 && i.part !== 'main' && twin(items[n - 1]) === twin(i)} stop={stop} {...acts} />)}
+      {items.map((i, n) => {
+        const part = n > 0 && i.part !== 'main' && twin(items[n - 1]) === twin(i);
+        return <Line key={keyOf(i)} i={i} part={part} same={part && whom(items[n - 1]) === whom(i)} stop={stop} {...acts} />;
+      })}
     </div>
   );
 }
 
-function Line({ i, part, stop, apps, today, next, onUpload }: { i: Needed; part: boolean; stop?: number } & Acts) {
+function Line({ i, part, same, stop, apps, today, next, onUpload }: { i: Needed; part: boolean; /** For the same universities as the line above. */ same: boolean; stop?: number } & Acts) {
   const t = useT(papers);
   const f = useFmt();
   const name = useNeedName();
@@ -195,9 +204,9 @@ function Line({ i, part, stop, apps, today, next, onUpload }: { i: Needed; part:
         {i.state === 'rejected' && !i.required && <span className="row-sub">{t('not_must')}</span>}
         {wanted && note && <span className="row-sub pa-note">{note}</span>}
         {wanted && i.usual && <span className="row-sub">{t('usual')}</span>}
-        {wanted && from && !here && (
+        {wanted && from && !here && !same && (
           <span className="row-sub">
-            {t(others.length ? 'for_more' : 'for_one', { uni: from.university.name, n: others.length })}{isMust(i) && from.send_by && `, ${due(from)}`}
+            {t(others.length ? 'for_more' : 'for_one', { uni: from.university.name, n: others.length })}{isMust(i) && `, ${due(from)}`}
           </span>
         )}
         {wanted && here && others.length > 0 && (

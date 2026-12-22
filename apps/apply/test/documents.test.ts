@@ -36,7 +36,10 @@ async function put(c: Client, type: string, fields: Record<string, string | File
 const list = async (c: Client, query = '') => (await c('GET', `/documents${query}`)).body.documents as DocInfo[];
 const ids = (docs: DocInfo[]) => docs.map((d) => d.id);
 const row = (id: number) => one('SELECT * FROM documents WHERE id = ?', id);
-const filesOf = (student: number) => many<{ id: number; size: number }>('SELECT id, size FROM files WHERE user_id = ? ORDER BY id', student);
+/** The files of papers. One whose form was refused waits for the next try: pieces.test.ts. */
+const filesOf = (student: number) => many<{ id: number; size: number }>('SELECT id, size FROM files f WHERE user_id = ? AND EXISTS (SELECT 1 FROM documents WHERE file_id = f.id) ORDER BY id', student);
+/** The last one that came, with a paper or without. */
+const lastFile = async (student: number) => (await one<{ id: number }>('SELECT max(id) AS id FROM files WHERE user_id = ?', student))!.id;
 const logOf = (student: number) => many('SELECT user_id, action, ref FROM access_log WHERE student_id = ? ORDER BY id', student);
 
 /** An application kept by `staff` that was given these documents, written straight into the database. */
@@ -164,13 +167,14 @@ describe('uploading', () => {
       [{ type: 'school_diploma', part: 'translation' }, 400, 'required:lang'],
       [{ type: 'school_diploma', part: 'translation', lang: 'uz' }, 400, 'required:lang'],
       [{ type: 'passport', expires_on: '2027-02-30' }, 400, 'invalid:expires_on'],
-      [{ type: 'passport', file: 'passport.pdf' }, 400, 'required:file'],
+      [{ type: 'passport', file: '' }, 400, 'required:file'],
+      [{ type: 'passport', file: 'passport.pdf' }, 404, 'not_found'],
       [{ type: 'passport', file: new File([], 'a.pdf') }, 400, 'file_empty'],
       [{ type: 'passport', file: new File(['<html>'], 'a.pdf', { type: 'application/pdf' }) }, 400, 'file_type'],
       [{ type: 'passport', file: pdf(10 * MB + 1) }, 413, 'file_big'],
     ];
     for (const [fields, status, error] of cases) expect(await send(s.c, fields), error).toEqual(refused(status, error));
-    expect(await s.c('POST', '/documents', { type: 'passport' })).toEqual(refused(400, 'bad_form'));
+    expect(await s.c('POST', '/documents', 'passport')).toEqual(refused(400, 'bad_json'));
     // Refused by its length alone.
     expect(await s.c('POST', '/documents', upload({ type: 'passport', file: pdf() }), { 'content-length': String(11 * MB) })).toEqual(refused(413, 'file_big'));
     expect(await list(s.c)).toEqual([]);
@@ -290,7 +294,7 @@ describe('uploading', () => {
     expect((await full(419 * MB)).status).toBe(200);
   });
 
-  it('nothing is left in files after a failed upload', async () => {
+  it('a failure changes nothing, and the next try needs only the form', async () => {
     const s = await learner();
     const id = await put(s.c, 'passport');
     const files = await filesOf(s.id);
@@ -303,8 +307,11 @@ describe('uploading', () => {
       await sql('DROP TRIGGER stop');
     }
     expect(await filesOf(s.id)).toEqual(files);
-    expect(await many('SELECT file_id FROM file_parts WHERE file_id NOT IN (SELECT file_id FROM documents)')).toEqual([]);
     expect(ids(await list(s.c))).toEqual([id]);
+    const file = await lastFile(s.id);
+    const now = await s.c('POST', '/documents', { type: 'passport', file });
+    expect(await many('SELECT id, file_id FROM documents WHERE user_id = ?', s.id)).toEqual([{ id: now.body.id, file_id: file }]);
+    expect(await many('SELECT id FROM files WHERE user_id = ?', s.id)).toEqual([{ id: file }]);
   });
 
   it('is the same when files are kept in R2', async () => {
@@ -314,6 +321,7 @@ describe('uploading', () => {
       put: async (key: string, bytes: Uint8Array) => box.set(key, bytes),
       get: async (key: string) => (box.has(key) ? { arrayBuffer: async () => box.get(key)!.slice().buffer } : null),
       delete: async (keys: string[]) => keys.forEach((k) => box.delete(k)),
+      list: async ({ prefix }: { prefix: string }) => ({ objects: [...box.keys()].filter((k) => k.startsWith(prefix)) }),
     } as unknown as R2Bucket;
     try {
       await put(s.c, 'passport', { file: pdf(600_000) });
@@ -412,10 +420,10 @@ describe('uploading while something else happens', () => {
     const erase = (s: Who) => async () => expect((await s.c('POST', '/auth/delete', { password: PASSWORD })).status).toBe(200);
     // While the file was still on its way.
     const s = await learner();
-    const form = new Response(upload({ type: 'passport', file: pdf() }));
-    const body = form.body!.pipeThrough(new TransformStream({ flush: erase(s) }));
-    const headers = { 'content-type': form.headers.get('content-type')!, cookie: `apply_s=${s.c.jar.get('apply_s')}` };
-    const res = await app.request('http://test/api/documents', { method: 'POST', headers, body, duplex: 'half' } as RequestInit, env);
+    const file = pdf();
+    const body = file.stream().pipeThrough(new TransformStream({ flush: erase(s) }));
+    const headers = { 'x-size': String(file.size), cookie: `apply_s=${s.c.jar.get('apply_s')}` };
+    const res = await app.request('http://test/api/files', { method: 'POST', headers, body, duplex: 'half' } as RequestInit, env);
     expect({ status: res.status, body: await res.json() }).toEqual(NOT_FOUND);
     // Between looking and writing.
     const late = await learner();
@@ -423,20 +431,20 @@ describe('uploading while something else happens', () => {
     expect(await send(late.c, { type: 'passport' })).toEqual(NOT_FOUND);
     for (const { id } of [s, late]) {
       expect(await many('SELECT id FROM documents WHERE user_id = ?', id)).toEqual([]);
-      expect(await filesOf(id)).toEqual([]);
+      expect(await lastFile(id)).toBeNull();
     }
   });
 
   it('clearing away for such an account does not touch the files of others', async () => {
     const [s, someone] = [await learner(), await learner()];
     before(async () => {
-      const [{ id }] = await filesOf(s.id);
+      const id = await lastFile(s.id);
       expect((await s.c('POST', '/auth/delete', { password: PASSWORD })).status).toBe(200);
       // Its number goes to an upload that has no document yet.
       await sql(`INSERT INTO files (id, user_id, name, mime, size, parts) VALUES (?, ?, 'x.pdf', 'application/pdf', 100, 1)`, id, someone.id);
     }, 1);
     expect(await send(s.c, { type: 'passport' })).toEqual(NOT_FOUND);
-    expect(await filesOf(someone.id)).toHaveLength(1);
+    expect(await lastFile(someone.id)).toBeTruthy();
   });
 });
 
@@ -449,8 +457,6 @@ describe('limits', () => {
     await put(s.c, 'photo');
     const files = await filesOf(s.id);
     expect(await send(s.c, { type: 'cv' })).toEqual(refused(429, 'too_many'));
-    // Whoever uploads: it is the student's place that fills up.
-    expect(await send(staff.c, { type: 'cv', student: String(s.id) })).toEqual(refused(429, 'too_many'));
     expect(await filesOf(s.id)).toEqual(files);
     await put((await learner()).c, 'cv');
     // 59 minutes later, and 61.
@@ -715,7 +721,7 @@ describe('deleting', () => {
       await sql(`INSERT INTO files (id, user_id, name, mime, size, parts) VALUES (?, ?, 'x.pdf', 'application/pdf', 100, 1)`, file_id, s.id);
     });
     expect((await s.c('DELETE', `/documents/${id}`)).status).toBe(200);
-    expect(await filesOf(s.id)).toEqual([{ id: file_id, size: 100 }]);
+    expect(await lastFile(s.id)).toBe(file_id);
   });
 
   it('a document used in a sent application cannot be deleted', async () => {

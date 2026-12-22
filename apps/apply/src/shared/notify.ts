@@ -3,6 +3,7 @@
 import { daysBetween } from './dates.ts';
 import { DOC_TYPES, LANGS, nameOf, uzText, type DocType, type Lang, type Names } from './names.ts';
 import { STATUSES, type Status } from './status.ts';
+import type { Hours } from './types.ts';
 
 export interface NoticeParams {
   uni?: string;
@@ -24,6 +25,8 @@ export interface NoticeParams {
   term?: string;
   /** 1: our own last day has passed, `date` is the one of the university. */
   late?: number;
+  /** 1: the university has not announced its day yet, `date` and `days` go by last year. */
+  about?: number;
 }
 
 const MONTHS: Record<Lang, string[]> = {
@@ -50,6 +53,24 @@ export function dayText(day: string | null | undefined, lang: Lang, today = ''):
   const month = (d ? MONTHS : MONTHS_ALONE)[lang][m - 1];
   if (lang === 'uz') return `${near ? '' : `${y}-yil `}${d ? `${d}-` : ''}${month}`;
   return `${d ? `${d} ` : ''}${month}${near ? '' : ` ${y}`}`;
+}
+
+const WEEKDAYS: Record<Lang, string[]> = {
+  uz: ['dushanba', 'seshanba', 'chorshanba', 'payshanba', 'juma', 'shanba', 'yakshanba'],
+  ru: ['понедельник', 'вторник', 'среда', 'четверг', 'пятница', 'суббота', 'воскресенье'],
+  en: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+};
+/** Monday first. */
+export const weekdayNames = (lang: Lang) => WEEKDAYS[lang];
+/** "Dushanba–shanba, 9:00–18:00"; days that do not follow one another are listed. */
+export function hoursText({ days, from, to }: Hours, lang: Lang): string {
+  const names = WEEKDAYS[lang];
+  const runs: number[][] = [];
+  for (const d of days) (runs.at(-1)?.at(-1) === d - 1 ? runs.at(-1)! : (runs.push([]), runs.at(-1)!)).push(d);
+  const parts = runs.flatMap((r) => (r.length > 2 ? [`${names[r[0] - 1]}–${names[r.at(-1)! - 1]}`] : r.map((d) => names[d - 1])));
+  const when = days.length === 7 ? { uz: 'har kuni', ru: 'ежедневно', en: 'every day' }[lang] : parts.join(', ');
+  const clock = (x: string) => x.replace(/^0/, '');
+  return `${when[0].toUpperCase()}${when.slice(1)}, ${clock(from)}–${clock(to)}`;
 }
 
 /** Russian counting: 1 день, 2 дня, 5 дней. */
@@ -83,13 +104,27 @@ const STATUS_BODY: Record<Status, Names> = {
   withdrawn: ['Ariza bekor qilindi.', 'Заявка отозвана.', 'The application was withdrawn.'],
 };
 
+/** What comes next, when there is something to know: `date` is the last day of an offer, or the day an answer is expected. */
+const STATUS_NEXT: Partial<Record<Status, readonly [Line, Line, Line]>> = {
+  sent: t(
+    (p) => p.date && `Javob ${p.dateText} atrofida kutiladi.`,
+    (p) => p.date && `Ответ ожидается примерно ${p.dateText}.`,
+    (p) => p.date && `The answer is expected around ${p.dateText}.`,
+  ),
+  accepted: t(
+    (p) => (p.date ? `O'rinni ilovada ${p.dateText} kunigacha tasdiqlang, aks holda u boshqaga berilishi mumkin.` : "Endi o'rinni ilovada tasdiqlang."),
+    (p) => (p.date ? `Подтвердите место в приложении до ${p.dateText}, иначе его могут отдать другому.` : 'Теперь подтвердите место в приложении.'),
+    (p) => (p.date ? `Confirm your place in the app by ${p.dateText}, or it may go to someone else.` : 'Now confirm your place in the app.'),
+  ),
+};
+
 const TEXTS = {
   status: {
     title: t((p) => `${p.uni}: ${p.statusText.toLowerCase()}`, (p) => `${p.uni}: ${p.statusText.toLowerCase()}`, (p) => `${p.uni}: ${p.statusText.toLowerCase()}`),
     body: t(
-      (p) => [STATUS_BODY[p.status][0], p.at && `${p.atText} (Toshkent vaqti).`, p.note].filter(Boolean).join(' '),
-      (p) => [STATUS_BODY[p.status][1], p.at && `${p.atText} (по Ташкенту).`, p.note].filter(Boolean).join(' '),
-      (p) => [STATUS_BODY[p.status][2], p.at && `${p.atText} (Tashkent time).`, p.note].filter(Boolean).join(' '),
+      (p) => [STATUS_BODY[p.status][0], p.at && `${p.atText} (Toshkent vaqti).`, STATUS_NEXT[p.status]?.[0](p), p.note].filter(Boolean).join(' '),
+      (p) => [STATUS_BODY[p.status][1], p.at && `${p.atText} (по Ташкенту).`, STATUS_NEXT[p.status]?.[1](p), p.note].filter(Boolean).join(' '),
+      (p) => [STATUS_BODY[p.status][2], p.at && `${p.atText} (Tashkent time).`, STATUS_NEXT[p.status]?.[2](p), p.note].filter(Boolean).join(' '),
     ),
   },
   note: {
@@ -110,20 +145,20 @@ const TEXTS = {
   },
   deadline: {
     title: t(
-      (p) => (p.late ? `${p.uni}: bugunoq yuboring` : p.days ? `${p.uni}: yuborishga ${p.daysText} qoldi` : `${p.uni}: yuborish uchun oxirgi kun bugun`),
-      (p) => (p.late ? `${p.uni}: отправьте сегодня же` : p.days ? `${p.uni}: на отправку ${p.daysText}` : `${p.uni}: сегодня последний день отправки`),
-      (p) => (p.late ? `${p.uni}: send it today` : p.days ? `${p.uni}: ${p.daysText} left to send` : `${p.uni}: today is the last day to send`),
+      (p) => (p.late ? `${p.uni}: bugunoq yuboring` : p.about && !p.days ? `${p.uni}: yuborish vaqti keldi` : p.days ? `${p.uni}: yuborishga ${p.daysText} qoldi` : `${p.uni}: yuborish uchun oxirgi kun bugun`),
+      (p) => (p.late ? `${p.uni}: отправьте сегодня же` : p.about && !p.days ? `${p.uni}: пора отправлять` : p.days ? `${p.uni}: на отправку ${p.daysText}` : `${p.uni}: сегодня последний день отправки`),
+      (p) => (p.late ? `${p.uni}: send it today` : p.about && !p.days ? `${p.uni}: time to send` : p.days ? `${p.uni}: ${p.daysText} left to send` : `${p.uni}: today is the last day to send`),
     ),
     body: t(
       (p) => (p.late
         ? `Bizga yuborish muddati o'tdi, universitet esa ${p.dateText} kunigacha qabul qiladi. Ulgurishga harakat qilamiz, lekin ulgurmasligimiz ham mumkin.`
-        : `Arizani bizga ${p.dateText} kunigacha yuboring, shunda universitetga vaqtida topshiramiz.`),
+        : `Arizani bizga ${p.dateText} kunigacha yuboring, shunda universitetga vaqtida topshiramiz.${p.about ? " Aniq muddatni universitet hali e'lon qilmagan." : ''}`),
       (p) => (p.late
         ? `Срок отправки нам прошёл, но университет принимает заявки до ${p.dateText}. Мы постараемся успеть, но можем и не успеть.`
-        : `Отправьте нам заявку до ${p.dateText}, чтобы мы успели подать её в университет.`),
+        : `Отправьте нам заявку до ${p.dateText}, чтобы мы успели подать её в университет.${p.about ? ' Точный срок университет ещё не объявил.' : ''}`),
       (p) => (p.late
         ? `It was due to us already, but the university takes applications until ${p.dateText}. We will try to make it, but we may not.`
-        : `Send us the application by ${p.dateText} so that we can submit it in time.`),
+        : `Send us the application by ${p.dateText} so that we can submit it in time.${p.about ? ' The university has not announced the exact day yet.' : ''}`),
     ),
   },
   intake: {
@@ -136,7 +171,11 @@ const TEXTS = {
   },
   // Also for whoever keeps the application: then `student` is set.
   closed: {
-    title: t((p) => `${p.uni}: qabul yopildi`, (p) => `${p.uni}: приём закрыт`, (p) => `${p.uni}: applications have closed`),
+    title: t(
+      (p) => (p.about ? `${p.uni}: taxminiy muddat o'tdi` : `${p.uni}: qabul yopildi`),
+      (p) => (p.about ? `${p.uni}: примерный срок прошёл` : `${p.uni}: приём закрыт`),
+      (p) => (p.about ? `${p.uni}: the expected closing day has passed` : `${p.uni}: applications have closed`),
+    ),
     body: t(
       (p) => (p.student ? `${p.student}: ariza topshirilmay qoldi. Talaba bilan keyingi qabulni kelishing.` : `Oxirgi kun ${p.dateText} edi. ${p.status === 'fix' ? "Arizani ochib, keyingi qabulni tanlang yoki «Xabarlar» bo'limida bizga yozing." : "Keyingi qabul e'lon qilinishi bilan arizangizni o'zimiz o'tkazamiz va xabar beramiz."}`),
       (p) => (p.student ? `${p.student}: заявка осталась неподанной. Договоритесь со студентом о следующем наборе.` : `Последний день был ${p.dateText}. ${p.status === 'fix' ? 'Откройте заявку и выберите следующий набор или напишите нам в разделе «Сообщения».' : 'Как только объявят следующий набор, мы сами перенесём заявку и сообщим вам.'}`),
@@ -245,6 +284,14 @@ const TEXTS = {
       () => 'Some applications are past their checking or submission day.',
     ),
   },
+  mail_refused: {
+    title: t(() => 'Email xabarlar ketmayapti', () => 'Письма не уходят', () => 'Emails are not going out'),
+    body: t(
+      () => "Pochta xizmati ulanishni rad etdi, parol almashgan bo'lishi mumkin. Pochtani «Ulanishlar»da qaytadan ulang.",
+      () => 'Почтовая служба отклонила подключение, возможно, сменился пароль. Подключите почту заново в разделе «Подключения».',
+      () => 'The mail service refused the connection; the password may have changed. Connect the mail again under Connections.',
+    ),
+  },
 } as const satisfies Record<string, Texts>;
 export type NoticeKind = keyof typeof TEXTS;
 export const NOTICE_KINDS = Object.keys(TEXTS) as NoticeKind[];
@@ -263,12 +310,13 @@ const UNKNOWN: Texts = { title: t(() => 'Yangi xabar bor', () => 'Есть но�
 
 export function noticeText(kind: NoticeKind, params: NoticeParams, lang: Lang): { title: string; body: string } {
   const i = LANGS.indexOf(lang);
+  const about = params.about ? ['taxminan ', 'примерно ', 'about '][i] : '';
   const p = {
-    uni: '', note: '', reason: '', date: '', days: 0, at: '', place: '', subject: '', name: '', student: '', text: '', count: 0, term: '', late: 0, ...params,
+    uni: '', note: '', reason: '', date: '', days: 0, at: '', place: '', subject: '', name: '', student: '', text: '', count: 0, term: '', late: 0, about: 0, ...params,
     status: params.status ?? 'draft', doc: params.doc ?? 'other',
     docName: nameOf((DOC_TYPES[params.doc!] ?? DOC_TYPES.other).names, lang),
-    dateText: dayText(params.date, lang),
-    daysText: daysText(params.days ?? 0, lang),
+    dateText: about + dayText(params.date, lang),
+    daysText: about + daysText(params.days ?? 0, lang),
     statusText: nameOf(STATUSES[params.status!] ?? ['', '', ''], lang),
     atText: momentText(params.at, lang),
     termText: dayText(params.term, lang),

@@ -5,16 +5,17 @@ import { tashkentToday } from '../../shared/dates';
 import type { Rules } from '../../shared/match';
 import { uzText, type Lang } from '../../shared/names';
 import { FINAL } from '../../shared/status';
-import type { Connections, LogRow, Org, Role, Settings, TeamMember } from '../../shared/types';
+import type { Connections, Hours, LogRow, Org, Role, Settings, TeamMember } from '../../shared/types';
 import { logAccess, logStmt, MAILS, needStudent } from '../access';
 import { eraseStudent, makeLink } from '../accounts';
 import { refreshDrafts } from '../apps';
 import { adminOnly, validEmail } from '../auth';
 import { canSeal } from '../crypto';
-import { all, bad, badWith, body, first, idOf, later, need, paramId, parse, stmt, text, type Body, type Ctx, type Env } from '../db';
-import { googleBack, googleOn } from '../google';
-import { mailOn, mailVia, sendMail } from '../mail';
-import { deliver } from '../notices';
+import { all, bad, badWith, body, first, idOf, later, need, paramId, parse, stmt, text, type Bindings, type Body, type Ctx, type Env } from '../db';
+import { googleBack, googleOn, googleRefuses } from '../google';
+import { saveKeys, type Keys } from '../keys';
+import { mailFrom, mailOn, mailVia, REFUSED, sendMail } from '../mail';
+import { deliver, flushMail } from '../notices';
 import { findText } from '../people';
 import { pushOn } from '../push';
 import { cleanRates, getSettings } from '../settings';
@@ -166,11 +167,18 @@ app.post('/students/:id/erase', async (c) => {
 
 // --- settings ------------------------------------------------------------
 
-const ORG: Record<keyof Org, number> = { name: 60, phone: 60, telegram: 60, email: 100, address: 200, hours: 100 };
+const ORG: Record<Exclude<keyof Org, 'hours'>, number> = { name: 60, phone: 60, telegram: 60, email: 100, address: 200 };
+function cleanHours(v: unknown): Hours | null {
+  if (v === null) return null;
+  const { days, from, to } = section(v);
+  const clock = (x: unknown): x is string => typeof x === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(x);
+  if (!Array.isArray(days) || !days.length || days.some((d) => !Number.isInteger(d) || d < 1 || d > 7) || !clock(from) || !clock(to) || from >= to) return bad('invalid:hours');
+  return { days: [...new Set(days as number[])].sort(), from, to };
+}
 const RULES: Record<keyof Rules, [min: number, max: number]> = { near_pct: [0, 30], safe_rate: [50, 100], safe_count: [1, 50], check_days: [0, 20], portal_days: [0, 20], post_days: [0, 30] };
 const section = (v: unknown): Body => (v && typeof v === 'object' && !Array.isArray(v) ? (v as Body) : {});
 /** What of `next` is not yet so in `old`: the fields of a section, or the value itself. */
-const difference = (old: unknown, next: unknown) => (typeof next === 'object' ? Object.fromEntries(Object.entries(next as Body).filter(([k, v]) => v !== (old as Body)[k])) : next);
+const difference = (old: unknown, next: unknown) => (typeof next === 'object' ? Object.fromEntries(Object.entries(next as Body).filter(([k, v]) => JSON.stringify(v) !== JSON.stringify((old as Body)[k]))) : next);
 
 app.get('/settings', async (c) => c.json(await getSettings(c.env.DB)));
 
@@ -180,7 +188,8 @@ app.put('/settings', async (c) => {
   const old = await getSettings(db);
   const next: Settings = { ...old, org: { ...old.org }, rules: { ...old.rules }, rates: { ...old.rates, ...cleanNew(b.rates) } };
   const [org, rules] = [section(b.org), section(b.rules)];
-  for (const k of Object.keys(ORG) as (keyof Org)[]) if (org[k] !== undefined) next.org[k] = text(org[k], ORG[k]);
+  for (const k of Object.keys(ORG) as (keyof typeof ORG)[]) if (org[k] !== undefined) next.org[k] = text(org[k], ORG[k]);
+  if (org.hours !== undefined) next.org.hours = cleanHours(org.hours);
   // It is the title of our messages.
   if (org.name !== undefined && !next.org.name) bad('required:name');
   if (org.telegram !== undefined) next.org.telegram = next.org.telegram.replace(/^(https?:\/\/)?(t\.me\/)?@?/i, '');
@@ -233,15 +242,16 @@ app.get('/connections', async (c) => {
     `SELECT (SELECT coalesce(sum(size), 0) FROM files WHERE store = 'r2') AS r2,
             (SELECT count(*) FROM notifications WHERE mail = 1) AS queued, (SELECT count(*) FROM notifications WHERE mail = 3) AS failed,
             (SELECT count(*) FROM push_subs) AS devices, (SELECT value FROM settings WHERE key = 'job_at') AS job_at,
+            EXISTS (SELECT 1 FROM settings WHERE key = 'keys:mail') AS own_mail, EXISTS (SELECT 1 FROM settings WHERE key = 'keys:google') AS own_google,
             EXISTS (SELECT 1 FROM attempts a JOIN json_each(?) m ON m.key = a.key WHERE a.n >= m.value AND a.until >= datetime('now')) AS full`,
     JSON.stringify(MAILS),
-  ).all<{ r2: number; queued: number; failed: number; devices: number; job_at: string | null; full: number }>();
+  ).all<{ r2: number; queued: number; failed: number; devices: number; job_at: string | null; own_mail: number; own_google: number; full: number }>();
   const now = res.results[0];
   return c.json({
     // In D1 everything shares the one limit; the database tells its own size.
     files: { on: canSeal(env), store: r2 ? 'r2' : 'd1', used_mb: Math.round(((r2 ? now.r2 : res.meta.size_after) / MB) * 10) / 10, limit_mb: r2 ? 10 * 1024 : 500 },
-    google: { on: googleOn(env), callback: googleBack(originOf(c)) },
-    mail: { on: mailOn(env), via: mailVia(env), from: env.MAIL_FROM ?? '', queued: now.queued, failed: now.failed, full: !!now.full },
+    google: { on: googleOn(env), own: !!now.own_google, callback: googleBack(originOf(c)) },
+    mail: { on: mailOn(env), own: !!now.own_mail, via: mailVia(env), from: mailFrom(env), queued: now.queued, failed: now.failed, full: !!now.full },
     inbox: { on: !!env.INBOX_DOMAIN, domain: env.INBOX_DOMAIN ?? '' },
     push: { on: pushOn(env), devices: now.devices },
     job_at: parse<string | null>(now.job_at, null),
@@ -253,16 +263,68 @@ const TEST_MAIL: Record<Lang, { subject: string; line: string }> = {
   ru: { subject: 'Проверочное письмо', line: 'Почта подключена. Уведомления студентам и сотрудникам будут приходить с этого адреса.' },
   en: { subject: 'Test message', line: 'Mail is connected. Notifications to students and staff will come from this address.' },
 };
-app.post('/mail-test', async (c) => {
-  if (!mailOn(c.env)) bad('mail_off', 409);
+async function testMail(c: Ctx, env: Bindings) {
   const me = c.get('user');
   const { subject, line } = TEST_MAIL[me.lang];
   try {
-    await sendMail(c.env, { to: me.email, subject, lines: [line], lang: me.lang });
+    await sendMail(env, { to: me.email, subject, lines: [line], lang: me.lang });
   } catch (err) {
-    badWith('mail_failed', 400, { detail: String((err as Error)?.message ?? err).slice(0, 300) });
+    const detail = String((err as Error)?.message ?? err).slice(0, 300);
+    badWith(REFUSED.test(detail) ? 'mail_refused' : 'mail_failed', 400, { detail });
   }
+}
+app.post('/mail-test', async (c) => {
+  if (!mailOn(c.env)) bad('mail_off', 409);
+  await testMail(c, c.env);
   return c.json({ ok: true });
 });
+
+const NO_MAIL: Partial<Bindings> = { EMAIL: undefined, MAIL_FROM: undefined, RESEND_API_KEY: undefined, GMAIL_USER: undefined, GMAIL_PASSWORD: undefined };
+
+/** Kept only when the test mail has gone out: { user, password } of a Gmail account, or { key, from } of Resend. */
+app.put('/connections/mail', async (c) => {
+  const b = await body(c);
+  let keys: Keys;
+  if (b.key === undefined) {
+    // Google shows it in groups of four letters, and a phone begins with a capital one.
+    const password = text(b.password, 60).replace(/\s/g, '').toLowerCase();
+    keys = { GMAIL_USER: validEmail(b.user), GMAIL_PASSWORD: password };
+    if (!/^[a-z]{16}$/.test(password)) bad('invalid:gmail_password');
+  } else {
+    keys = { RESEND_API_KEY: text(b.key, 200), MAIL_FROM: `Atlant Apply <${validEmail(b.from)}>` };
+    if (!/^re_\w+$/.test(keys.RESEND_API_KEY!)) bad('invalid:mail_key');
+  }
+  const env = { ...c.env, ...NO_MAIL, ...keys };
+  await testMail(c, env);
+  await saveKeys(c.env, 'keys:mail', keys);
+  await c.env.DB.batch([
+    logStmt(c, 'settings', { ref: 'mail' }),
+    // What could not go out in the last two days (older news is no news) goes now.
+    stmt(c.env.DB, `UPDATE notifications SET mail = 1, mail_tries = 0, mail_next = datetime('now') WHERE mail IN (1, 3) AND created_at >= datetime('now', '-2 days')`),
+  ]);
+  await later(c, flushMail(env, originOf(c)));
+  return c.json({ ok: true });
+});
+
+/** Kept only when Google knows this pair and the way back to us: { id, secret }. */
+app.put('/connections/google', async (c) => {
+  const b = await body(c);
+  const [id, secret] = [need(b.id, 'google_id', 200), need(b.secret, 'google_secret', 200)];
+  if (!/^[\w-]+\.apps\.googleusercontent\.com$/.test(id)) bad('invalid:google_id');
+  const why = await googleRefuses(id, secret, googleBack(originOf(c)));
+  if (why === 'callback') bad('google_callback');
+  if (why) bad('google_client');
+  await saveKeys(c.env, 'keys:google', { GOOGLE_CLIENT_ID: id, GOOGLE_CLIENT_SECRET: secret });
+  await logAccess(c, 'settings', { ref: 'google' });
+  return c.json({ ok: true });
+});
+
+for (const what of ['mail', 'google'] as const) {
+  app.delete(`/connections/${what}`, async (c) => {
+    await saveKeys(c.env, `keys:${what}`, null);
+    await logAccess(c, 'settings', { ref: what });
+    return c.json({ ok: true });
+  });
+}
 
 export default app;

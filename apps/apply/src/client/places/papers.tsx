@@ -26,8 +26,8 @@ export function Papers({ program, profile, ev, place }: { program: Program; prof
   const { data } = useGet<{ documents: DocInfo[] }>(mine ? '/documents' : null);
   // With too low a score a certificate is no use here: the requirements say so, and it is not counted as ready either.
   const enough = (d: DocInfo) => {
-    const mine = profile.certs.filter((c) => c.test === d.about);
-    return !mine.length || mine.some((c) => c.score >= (program.tests.find((n) => n.test === c.test)?.min ?? 0));
+    const scores = profile.certs.filter((c) => c.test === d.about);
+    return !scores.length || scores.some((c) => c.score >= (program.tests.find((n) => n.test === c.test)?.min ?? 0));
   };
   const items = matchNeeds(needsOf(program, profile), (data?.documents ?? []).filter(enough), tashkentToday(), { place, term: ev.intake?.term });
   const all = together(items);
@@ -60,7 +60,7 @@ function List({ groups, states, none }: { groups: Item[][]; states: boolean; non
             {[main, ...parts].map((i, n) => (
               <Fragment key={i.key}>
                 {n ? <span>{name(i, true)}</span> : <b>{name(i)}</b>}
-                {states && !(none && i.state === 'missing' && !i.later) && <span className="pl-paper-state"><DocState state={i.state} later={i.later} /></span>}
+                {states && !(none && i.state === 'missing' && !i.later) && <span className="pl-paper-state"><DocState state={i.state} later={i.later} direct={i.direct} /></span>}
               </Fragment>
             ))}
             {main.ends && <span className="small pl-across">{t('ends', { day: f.day(main.ends) })}</span>}

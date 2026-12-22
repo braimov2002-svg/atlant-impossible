@@ -42,6 +42,7 @@ export const common = dict({
   edit: ['Tahrirlash', 'Изменить', 'Edit'],
   remove: ["O'chirish", 'Удалить', 'Delete'],
   open: ['Ochish', 'Открыть', 'Open'],
+  waiting: ['Internet uzildi. Ulanishi bilan davom etamiz.', 'Связь прервалась. Продолжим, как только она появится.', 'The connection is lost. We go on as soon as it is back.'],
   download: ['Yuklab olish', 'Скачать', 'Download'],
   upload: ['Yuklash', 'Загрузить', 'Upload'],
   replace: ['Almashtirish', 'Заменить', 'Replace'],

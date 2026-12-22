@@ -13,7 +13,7 @@ import { useDrop } from '../papers/drop';
 import { Mine } from '../papers/mine';
 import { Asked, NeededList } from '../papers/needed';
 import { canReplace, Opened } from '../papers/opened';
-import { isBroken, isOpen, isWanted, keyOf, lineOf, needFor, ownAbout, planOf, stateOf, titleOf, type Known, type Place } from '../papers/plan';
+import { isBroken, isOpen, isWanted, keyOf, lineOf, needFor, planOf, stateOf, titleOf, type Known, type Place } from '../papers/plan';
 import { Arrived, forgetShared, readShared, type Came } from '../papers/shared';
 import { go, setQuery, useRoute } from '../router';
 import { useDocName, useNeeded } from '../ui/docs';
@@ -78,6 +78,8 @@ function Papers({ needed, apps, docs, profile, reload }: Known & { reload: () =>
       inside.current = false;
       setUp(null); // «back» also leaves what was to take its place
     } else if (!before.current) inside.current = true;
+    // What was pressed has gone together with the list, or with the paper it belonged to.
+    if (openId !== before.current && document.activeElement === document.body) document.getElementById('main')?.focus({ preventScroll: true });
     before.current = openId;
   }, [openId]);
   const close = () => (inside.current ? history.back() : setQuery({ doc: null }));
@@ -119,9 +121,8 @@ function Papers({ needed, apps, docs, profile, reload }: Known & { reload: () =>
   };
   /** Any paper, whether somebody asks for it or not. */
   const choose = (type: DocType, part: Part, files?: Came[]) => {
-    if (type === 'other') return begin({ type, part, about: ownAbout() }, undefined, { files });
-    // Into which language only the person knows.
-    if (part === 'translation') return begin({ type, part }, undefined, { files });
+    // Whom an «other» paper is for, or into which language something was translated, only the person knows.
+    if (type === 'other' || part === 'translation') return begin({ type, part }, undefined, { files });
     const more = SEVERAL.includes(type) || type === 'language_cert';
     const needs = plan.items.filter((i) => i.type === type && i.part === part && isWanted(i) && !(more && isBroken(i)));
     // Several lines for certificates want different exams: the sheet asks which one this is.
@@ -175,7 +176,7 @@ function Papers({ needed, apps, docs, profile, reload }: Known & { reload: () =>
     if (document.activeElement !== document.body) return;
     const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
     const button = document.querySelector<HTMLElement>('.pa-next');
-    button?.focus({ preventScroll: true });
+    (button ?? document.getElementById('main'))?.focus({ preventScroll: true });
     if (button) button.scrollIntoView({ block: 'center', behavior });
     else window.scrollTo({ top: 0, behavior });
   }, [last, lastItem]);

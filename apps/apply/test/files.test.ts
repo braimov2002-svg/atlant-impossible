@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { openText, sealText, toHex } from '../src/server/crypto';
+import { fromBase64, openText, sealText, toHex } from '../src/server/crypto';
 import { dropFiles, fileResponse, fileRow, readFile, saveFile, sniff } from '../src/server/files';
 import { addUser, env, many, one, pdf, startDb, stopDb } from './helpers';
 
@@ -28,9 +28,10 @@ describe('files', () => {
 
   it('the database holds no readable bytes of it', async () => {
     const id = await save(pdf(5000));
-    const [part] = await many<{ h: string }>('SELECT hex(data) h FROM file_parts WHERE file_id = ?', id);
-    expect(part.h.toLowerCase()).not.toContain(toHex(new TextEncoder().encode('%PDF')));
-    expect(part.h.length).toBe((5000 + 12 + 16) * 2);
+    const [part] = await many<{ data: string }>('SELECT data FROM file_parts WHERE file_id = ?', id);
+    const bytes = fromBase64(part.data);
+    expect(toHex(bytes)).not.toContain(toHex(new TextEncoder().encode('%PDF')));
+    expect(bytes.length).toBe(5000 + 12 + 16);
   });
 
   it('a part moved to another place does not open', async () => {

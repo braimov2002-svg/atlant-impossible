@@ -30,8 +30,10 @@ export interface Need {
   original: boolean;
   /** The paper itself is asked for once they are admitted; until then the scan is enough. */
   after?: true;
-  /** Our staff fill this one in. */
+  /** Nothing the student uploads: our staff fill it in, or (`direct`) somebody else sends it. */
   staff: boolean;
+  /** Whoever writes it sends it to the university themselves. */
+  direct?: true;
   /** Not on the list we have from the university, but everybody asks for it; our staff will make sure. */
   usual?: boolean;
   note?: Text3;
@@ -100,7 +102,7 @@ export function needsOf(program: Pick<Program, 'docs' | 'level' | 'tests' | 'tes
     const twin = docs.slice(0, i).filter((x) => x.type === d.type).length;
     const base = {
       type: d.type, required: d.required, later: !!d.later || pending.includes(d.type),
-      original: d.original === true, ...(d.original === 'after' ? { after: true as const } : {}), staff: DOC_TYPES[d.type].by === 'staff', note: d.note, ...(usual.has(d.type) ? { usual: true } : {}),
+      original: d.original === true, ...(d.original === 'after' ? { after: true as const } : {}), staff: !!d.direct || DOC_TYPES[d.type].by === 'staff', ...(d.direct ? { direct: true as const } : {}), note: d.note, ...(usual.has(d.type) ? { usual: true } : {}),
     };
     const need = (part: Part, langs?: TeachLang[]): Need => ({
       ...base, key: `${d.type}${twin ? twin + 1 : ''}:${part}`, part, ...(langs ? { langs } : {}), ...(part === 'main' ? {} : { note: undefined, original: false, after: undefined }),
@@ -120,9 +122,9 @@ export function askFor(needs: Need[], asks: { type: DocType; note?: string }[], 
   for (const a of asks) {
     const lines = out.filter((n) => n.type === a.type && n.part === 'main');
     const not = has.filter((d) => d.type === a.type).map((d) => d.id);
-    const wish = { required: true, later: false, staff: false, ...(a.note ? { note: { uz: a.note } } : {}), ...(not.length ? { not } : {}) };
+    const wish = { required: true, later: false, staff: false, direct: undefined, ...(a.note ? { note: { uz: a.note } } : {}), ...(not.length ? { not } : {}) };
     const many = SEVERAL.includes(a.type) || ABOUT.includes(a.type);
-    const known = lines.find((n) => (!n.required || n.later) && !(many && has.some((d) => d.key === n.key))) ?? (many ? undefined : lines[0]);
+    const known = lines.find((n) => (!n.required || n.later) && !(many && n.direct) && !(many && has.some((d) => d.key === n.key))) ?? (many ? undefined : lines[0]);
     if (known) Object.assign(known, wish);
     else out.push({ key: `${a.type}${lines.length ? lines.length + 1 : ''}:main`, type: a.type, part: 'main', original: false, ...wish });
   }
@@ -138,10 +140,10 @@ export const placeOf = (university: number, program: string) => `${university}:$
 
 /** How well a paper answers a line: 0 – it is what is asked for, 1 or 2 – it will do; null – it is not. */
 function fit(n: Need, d: DocLike, place = ''): number | null {
-  if (d.type !== n.type || d.part !== n.part || n.not?.includes(d.id) || (n.langs && !n.langs.includes(d.lang as TeachLang))) return null;
+  if (n.direct || d.type !== n.type || d.part !== n.part || n.not?.includes(d.id) || (n.langs && !n.langs.includes(d.lang as TeachLang))) return null;
   if (!ABOUT.includes(n.type)) return 0;
-  // Nobody has told what it is for.
-  if (!d.about) return 2;
+  // Nobody has told what it is for: a certificate or a letter may be the one, of an "other" paper one cannot say.
+  if (!d.about) return n.type === 'other' ? null : 2;
   if (n.type !== 'language_cert') return d.about === `${place}:${n.key}` ? 0 : null;
   if (!n.tests || n.tests.includes(d.about as TestKey)) return 0;
   // Lists are seldom complete: another exam of the same language may do.
@@ -200,7 +202,7 @@ const OPEN: ItemState[] = ['missing', 'rejected', 'expired'];
 const STRONG: ItemState[] = ['rejected', 'expired', 'missing', 'uploaded', 'verified', 'optional', 'staff'];
 
 /** Each place has its own: such lines are the same only while one paper stands at both. */
-const alone = (i: Item) => !!i.not || i.type === 'other' || i.type === 'motivation';
+const alone = (i: Item) => !!i.not || !!i.direct || i.type === 'other' || i.type === 'motivation';
 const shared = (a?: TestKey[], b?: TestKey[]) => (a && b ? a.filter((t) => b.includes(t)) : (a ?? b));
 
 /**

@@ -378,7 +378,7 @@ describe('our staff', () => {
     const s = await sent();
     expect((await step(s.app, { status: 'preparing' })).status).toBe(200);
     expect(await get(s.c, s.app)).toMatchObject({ status: 'preparing', staff: { id: staff.id } });
-    await step(s.app, { status: 'sent', number: 'A-77', portal_url: 'https://apply.example.edu', portal_login: 'malika', portal_password: 'maxfiy-parol' });
+    await step(s.app, { status: 'sent', expected_on: addDays(today, 40), number: 'A-77', portal_url: 'https://apply.example.edu', portal_login: 'malika', portal_password: 'maxfiy-parol' });
     await step(s.app, { status: 'review' });
     await step(s.app, { status: 'interview', interview_at: '2027-02-10T06:00:00.000Z', interview_place: 'Zoom' });
     expect(await get(s.c, s.app)).toMatchObject({ interview_at: '2027-02-10 06:00:00', interview_place: 'Zoom', turn: 'student' });
@@ -386,8 +386,8 @@ describe('our staff', () => {
     const a = await get(s.c, s.app);
     expect(a).toMatchObject({ status: 'accepted', offer_until: addDays(today, 100), portal: { url: 'https://apply.example.edu', login: 'malika', number: 'A-77', has_password: true } });
     expect(a.events.filter((e) => e.kind === 'status').map((e) => e.status)).toEqual(['submitted', 'preparing', 'sent', 'review', 'interview', 'accepted']);
-    const told = await many(`SELECT json_extract(params, '$.status') s, link FROM notifications WHERE user_id = ? AND kind = 'status' ORDER BY id`, s.id);
-    expect(told.map((x) => x.s)).toEqual(['submitted', 'preparing', 'sent', 'review', 'interview', 'accepted']);
+    const told = await many(`SELECT json_extract(params, '$.status') s, json_extract(params, '$.date') date, link FROM notifications WHERE user_id = ? AND kind = 'status' ORDER BY id`, s.id);
+    expect(told.map((x) => [x.s, x.date])).toEqual([['submitted', null], ['preparing', null], ['sent', addDays(today, 40)], ['review', null], ['interview', null], ['accepted', addDays(today, 100)]]);
     expect(told[0].link).toBe(`/apps/${s.app}`);
     expect((await s.c('POST', `/applications/${s.app}/offer`, { accept: true })).status).toBe(200);
     expect((await get(s.c, s.app)).status).toBe('enrolled');

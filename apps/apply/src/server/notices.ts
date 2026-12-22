@@ -1,9 +1,11 @@
 // Telling people: one row per notification, shown in the app, and from it a push
 // and a mail. Texts are made when they are read, in the reader's own language.
+import { tashkentToday } from '../shared/dates';
 import type { Lang } from '../shared/names';
 import { noticeText, type NoticeKind, type NoticeParams } from '../shared/notify';
 import { all, later, parse, run, stamp, stmt, type Bindings, type Ctx, type P } from './db';
-import { mailOn, sendMail } from './mail';
+import { withKeys } from './keys';
+import { mailOn, REFUSED, sendMail } from './mail';
 import { wake } from './push';
 
 export interface NewNotice {
@@ -55,7 +57,7 @@ export const KEEPER = `u.active = 1 AND u.role IN ('staff', 'admin') AND u.id = 
 
 /** After the answer has gone out: wakes the phones and sends the waiting mails. */
 export const deliver = (c: Ctx, userIds: number[]) =>
-  later(c, Promise.all([wake(c.env, userIds), flushMail(c.env, new URL(c.req.url).origin, 5)]));
+  later(c, withKeys(c.env).then((env) => Promise.all([wake(env, userIds), flushMail(env, new URL(c.req.url).origin, 5)])));
 
 /** Notification rows with delivery, when there is no other change to batch with. */
 export async function tell(c: Ctx, notices: NewNotice[]) {
@@ -97,9 +99,21 @@ export async function flushMail(env: Bindings, origin: string, max = 20): Promis
     } catch (err) {
       console.error('mail', err);
       if (r.mail_tries >= 4) await run(db, 'UPDATE notifications SET mail = 3 WHERE id = ?', r.id);
+      if (REFUSED.test(String(err))) {
+        // None of the others would go out either.
+        await sayRefused(db);
+        break;
+      }
     }
   }
   return sent;
+}
+
+/** The admins connect the mail again; until then everybody else counts on it. Once a day. */
+async function sayRefused(db: D1Database) {
+  const admins = await all<{ id: number }>(db, `SELECT id FROM users WHERE role = 'admin' AND active = 1`);
+  const once = `mail_refused:${tashkentToday()}`;
+  await db.batch(admins.map((a) => noticeStmt(db, { to: a.id, kind: 'mail_refused', params: {}, link: '/staff/agency', mail: false, once: `${once}:${a.id}` })));
 }
 
 /** Who of the staff hears about a student: the keeper, else the student's manager, else the admins. */

@@ -6,7 +6,7 @@ import type { Status } from '../shared/status';
 import type { Letter, Person } from '../shared/types';
 import { openText, sealText } from './crypto';
 import { all, bad, parse, run, stmt, type Bindings, type P } from './db';
-import { dropFiles, saveFile, type FileRow } from './files';
+import { dropFiles, FREE, saveFile, type FileRow } from './files';
 import { noticeStmt, type NewNotice } from './notices';
 
 export const MAX_FILES = 5;
@@ -71,7 +71,8 @@ export interface NewLetter {
   from: string;
   subject: string;
   body: string;
-  files: { name: string; bytes: Uint8Array<ArrayBuffer> }[];
+  /** From a mail; or the number of a file that came ahead of our own letter (routes/files.ts), if the caller may use it. */
+  files: ({ name: string; bytes: Uint8Array<ArrayBuffer> } | number)[];
   suggested?: Status | null;
   /** Message-ID of the mail. */
   messageId?: string | null;
@@ -86,9 +87,10 @@ export async function addLetter(env: Bindings, l: NewLetter): Promise<number | n
   const db = env.DB;
   const by = l.by ?? null;
   const files: number[] = [];
+  const ahead = l.files.filter((f) => typeof f === 'number');
   let id = 0;
   try {
-    for (const f of l.files) files.push(await saveFile(env, { studentId: l.studentId, by, ...f }));
+    for (const f of l.files) files.push(typeof f === 'number' ? f : await saveFile(env, { studentId: l.studentId, by, ...f }));
     // The text is sealed for its own row, so the row comes first. Nothing shows it before the text is in.
     const res = await run(
       db,
@@ -101,7 +103,9 @@ export async function addLetter(env: Bindings, l: NewLetter): Promise<number | n
     id = res.meta.last_row_id;
     await db.batch([
       stmt(db, 'UPDATE letters SET body = ?, message_id = ? WHERE id = ?', await sealText(env, l.body, about(id)), l.messageId || null, id),
-      ...files.map((f) => stmt(db, 'INSERT INTO letter_files (letter_id, file_id) VALUES (?, ?)', id, f)),
+      // Not free any more: the number becomes NULL, which the table refuses, and the whole batch is undone.
+      ...files.map((x) => stmt(db, `INSERT INTO letter_files (letter_id, file_id) VALUES (?1, (SELECT id FROM files f WHERE id = ?2 AND ${FREE}))`, id, x)),
+      ...ahead.map((x) => stmt(db, 'UPDATE files SET user_id = ? WHERE id = ?', l.studentId, x)),
       ...(l.applicationId
         ? [
             stmt(db, `INSERT INTO events (application_id, user_id, kind, note, created_at) SELECT application_id, ?, 'letter', subject, created_at FROM letters WHERE id = ?`, by, id),
@@ -112,11 +116,14 @@ export async function addLetter(env: Bindings, l: NewLetter): Promise<number | n
     ]);
     return id;
   } catch (err) {
-    if (files.length) {
-      await dropFiles(env, await all<Pick<FileRow, 'id' | 'parts' | 'store'>>(db, 'SELECT id, parts, store FROM files WHERE id IN (SELECT value FROM json_each(?))', JSON.stringify(files)));
+    // Those that came ahead wait for the next try, unless there will be none: the student is gone.
+    const ours = (err as Error).message === 'not_found' ? files : files.filter((x) => !ahead.includes(x));
+    if (ours.length) {
+      await dropFiles(env, await all<Pick<FileRow, 'id' | 'parts' | 'store'>>(db, 'SELECT id, parts, store FROM files WHERE id IN (SELECT value FROM json_each(?))', JSON.stringify(ours)));
     }
     if (id) await run(db, 'DELETE FROM letters WHERE id = ?', id);
     if (/UNIQUE constraint failed: letters\./.test(String(err))) return null;
+    if (/NOT NULL constraint failed: letter_files/.test(String(err))) bad('file_gone', 409);
     throw err;
   }
 }

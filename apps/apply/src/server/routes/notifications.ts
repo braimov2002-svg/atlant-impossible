@@ -2,7 +2,7 @@
 import { Hono } from 'hono';
 import { noticeText, type NoticeKind, type NoticeParams } from '../../shared/notify';
 import type { Notice, Pulse } from '../../shared/types';
-import { visible } from '../access';
+import { openable, visible } from '../access';
 import { sha256 } from '../crypto';
 import { bad, body, first, parse, run, stmt, type Ctx, type Env, type P, type User } from '../db';
 import { pushEndpoint } from '../push';
@@ -100,10 +100,11 @@ export function pulseSql(me: User): { sql: string; params: P[] } {
     };
   }
   const see = visible(me);
+  const may = openable(me);
   return {
     sql: `SELECT ${notices},
                  (SELECT count(DISTINCT m.student_id) FROM messages m JOIN users u ON u.id = m.student_id WHERE m.read_at IS NULL AND m.staff = 0 AND ${see.sql}) AS messages,
-                 (SELECT count(*) FROM applications WHERE status = 'submitted' AND staff_id IS NULL) AS queue,
+                 (SELECT count(*) FROM applications a JOIN users u ON u.id = a.user_id WHERE a.status IN ('submitted', 'preparing') AND u.erased_at IS NULL AND ${may.sql}) AS queue,
                  (SELECT count(*) FROM requests WHERE status = 'open') AS requests,
                  json_array(
                    ${newest},
@@ -115,7 +116,7 @@ export function pulseSql(me: User): { sql: string; params: P[] } {
                    (SELECT max(id) FROM documents),
                    (SELECT max(reviewed_at) FROM documents WHERE reviewed_at IS NOT NULL),
                    (SELECT max(id) FROM requests)) AS marks`,
-    params: [me.id, ...see.params],
+    params: [me.id, ...see.params, ...may.params],
   };
 }
 

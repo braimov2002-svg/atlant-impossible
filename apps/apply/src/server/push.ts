@@ -3,6 +3,7 @@
 // personal ever passes through Google's or Apple's push servers.
 import { all, run, type Bindings } from './db';
 import { fromBase64Url, toBase64Url } from './crypto';
+import { mailAddress } from './mail';
 
 export const pushOn = (env: Bindings) => !!(env.VAPID_PUBLIC && env.VAPID_PRIVATE);
 
@@ -37,7 +38,7 @@ function signingKey(env: Bindings) {
 
 async function vapid(env: Bindings, endpoint: string, now: number) {
   const part = (o: unknown) => toBase64Url(enc.encode(JSON.stringify(o)));
-  const mail = env.MAIL_FROM?.match(/[^\s<]+@[^\s>]+/)?.[0];
+  const mail = mailAddress(env);
   const head = part({ typ: 'JWT', alg: 'ES256' });
   const claims = part({ aud: new URL(endpoint).origin, exp: Math.floor(now / 1000) + 12 * 3600, sub: mail ? `mailto:${mail}` : 'https://github.com' });
   const sig = await crypto.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, await signingKey(env), enc.encode(`${head}.${claims}`));

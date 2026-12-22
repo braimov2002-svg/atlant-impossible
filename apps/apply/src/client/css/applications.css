@@ -21,6 +21,12 @@
   .ap-row { flex: 0 0 58%; align-items: center; padding: 0; }
 }
 .ap-none { display: grid; gap: 28px; }
+/* The name of a university is not squeezed by the verdict. */
+@media (max-width: 639px) {
+  .row:has(> .ap-chance) { flex-wrap: wrap; }
+  .row:has(> .ap-chance) > .icon:last-child { display: none; }
+  .ap-chance { flex: 0 0 100%; margin-top: -6px; padding-left: 70px; }
+}
 @media (min-width: 900px) { .ap-none { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; } }
 
 /* the page's one answer */
@@ -55,8 +61,7 @@ a.ap-head:hover b { text-decoration: underline; text-underline-offset: 0.18em; }
 .ap-strip b { font-size: 1.125rem; }
 .ap-strip b::first-letter { text-transform: uppercase; }
 .ap-strip > li > span { color: var(--muted); }
-/* On a phone whose turn it is and the time stand side by side, the number below them. */
-@media (max-width: 639px) { .ap-strip { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px 28px; } .ap-strip > li:nth-child(3) { grid-column: 1 / -1; } }
+@media (max-width: 639px) { .ap-strip { column-gap: 28px; } }
 .ap-number { display: flex; align-items: center; gap: 2px; }
 .ap-number > .icon-btn { margin-block: -12px; }
 @media (max-width: 639px) {
@@ -81,6 +86,7 @@ button.ap-whole:not(.btn) { font: inherit; text-align: left; }
 .btn.ap-whole:active { transform: none; /* it would pull the pressed area back to the button */ }
 @media (hover: hover) { .ap-paper:has(.ap-whole):hover .row-title { text-decoration: underline; text-decoration-thickness: 0.08em; text-underline-offset: 0.18em; } }
 .ap-more { margin-top: 24px; }
+.fold + .ap-more { margin-top: 0; }
 @media (max-width: 639px) {
   .btn.ap-press { width: 44px; padding: 0; }
   .ap-press > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -95,12 +101,11 @@ button.ap-whole:not(.btn) { font: inherit; text-align: left; }
 /* facts and people */
 .ap-links { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 12px; }
 .ap-note { white-space: pre-wrap; overflow-wrap: anywhere; font-weight: 400; }
-/* A price is not torn apart at its dash. */
-@media (min-width: 640px) { .ap-price { white-space: nowrap; } }
 .ap-start { margin-left: 8px; font-weight: 500; }
-.ap-copy { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0 4px; min-width: 0; overflow-wrap: anywhere; }
+.ap-copy { display: inline-flex; align-items: center; gap: 4px; max-width: 100%; }
+.ap-copy > span { min-width: 0; overflow-wrap: anywhere; }
 .ap-copy > .icon-btn { margin-block: -10px; }
-.ap-secret { font-family: ui-monospace, monospace; font-weight: 500; overflow-wrap: anywhere; }
+.ap-secret { font-family: ui-monospace, monospace; font-weight: 500; }
 .ap-person { display: flex; align-items: flex-start; gap: 12px; line-height: 1.35; }
 .ap-person > span:last-child { display: grid; min-width: 0; }
 .ap-list-plain { display: grid; gap: 12px; max-width: 65ch; }
@@ -116,9 +121,11 @@ button.ap-whole:not(.btn) { font: inherit; text-align: left; }
 .ap-hush { max-width: 46ch; margin-inline: auto; padding: 20px; color: var(--muted); text-align: center; }
 @media (min-width: 900px) { .ap-talk { --head: 104px; margin-bottom: -44px; } .ap-talk:has(> p) { --head: 132px; } }
 
-/* sent: the ring moves on one station */
-.ap-moved .route .now .st-dot { animation: ap-on 0.7s 0.25s ease-in-out backwards; }
-.ap-moved .route.mini .now .st-dot { animation-name: ap-along; }
+/* sent: the ring moves on one station (without motion there is no waiting for it either) */
+@media (prefers-reduced-motion: no-preference) {
+  .ap-moved .route .now .st-dot { animation: ap-on 0.7s 0.25s ease-in-out backwards; }
+  .ap-moved .route.mini .now .st-dot { animation-name: ap-along; }
+}
 @keyframes ap-on { from { top: -62px; } }
 @keyframes ap-along { from { left: calc(-100% - 3px); } }
 
@@ -128,7 +135,9 @@ button.ap-whole:not(.btn) { font: inherit; text-align: left; }
 .ap-tiles > .tile { flex: none; }
 .ap-band { position: absolute; inset: 0 auto 0 0; display: grid; grid-template-columns: repeat(2, 72px); align-content: start; width: 144px; translate: -144px 0; }
 .ap-band > .tile { border-radius: 0; }
-.ap-first > .ap-in { animation: ap-reveal 1.5s 0.3s cubic-bezier(0.45, 0, 0.35, 1) backwards; }
-.ap-first > .ap-band { animation: ap-run 1.5s 0.3s cubic-bezier(0.45, 0, 0.35, 1) backwards; }
+@media (prefers-reduced-motion: no-preference) {
+  .ap-first > .ap-in { animation: ap-reveal 1.5s 0.3s cubic-bezier(0.45, 0, 0.35, 1) backwards; }
+  .ap-first > .ap-band { animation: ap-run 1.5s 0.3s cubic-bezier(0.45, 0, 0.35, 1) backwards; }
+}
 @keyframes ap-reveal { from { clip-path: inset(0 calc(100% + 72px) 0 0); } to { clip-path: inset(0 -72px 0 0); } }
 @keyframes ap-run { from { left: 0; } to { left: calc(100% + 144px); } }

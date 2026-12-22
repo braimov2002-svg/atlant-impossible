@@ -154,7 +154,8 @@ Mavjud `apps/dizel` va `apps/ombor` bilan bir xil:
   **D1** (baza), **R2** (hujjat fayllari).
 - Kirish: **Google OAuth** (faqat email va ism — `openid email profile`).
   Xodim va admin ham Google bilan kiradi; rolni admin beradi.
-- Email yuborish: Cloudflare Email Sending yoki Resend.
+- Email yuborish: alohida Gmail akkaunti orqali (domensiz, SMTP), domen olingach
+  Resend yoki Cloudflare Email Sending. Admin uni ilovaning o'zida ulaydi.
 - Kiruvchi xatlar: Cloudflare Email Routing → Email Worker.
 - Yangi ilova: `apps/apply`. Boshqa ilovalarga tegmaydi.
 
@@ -267,8 +268,8 @@ kutilayotgan sana yoziladi. «Tuzatish kerak» va «Bekor qilindi» holatlari ha
 
 ### Bildirishnoma
 
-Uch yo'l: ilova ichida, push (telefon va brauzer), email. Email domen ulanganda
-yoqiladi; push domensiz ham ishlaydi. Har kuni ertalab server muddatlarni tekshiradi
+Uch yo'l: ilova ichida, push (telefon va brauzer), email. Email Gmail akkaunti yoki
+domen ulanganda yoqiladi; push hech narsa ulamasdan ham ishlaydi. Har kuni ertalab server muddatlarni tekshiradi
 va 14, 7, 3, 1 kun qolganda eslatadi; xodim kechiksa adminni ogohlantiradi.
 
 ### Katalog

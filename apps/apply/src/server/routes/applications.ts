@@ -273,10 +273,13 @@ app.post('/:id/status', staffOnly, async (c) => {
 
   const shown = b.public !== false;
   const at = to === 'interview' ? String(set.interview_at ?? a.interview_at) : undefined;
+  // The student hears at once until when the university waits, or when it will answer.
+  const { offer_until, expected_on } = { ...a, ...set };
+  const until = to === 'accepted' ? offer_until : to === 'sent' ? expected_on : null;
   await move(c, a, to, {
     set, note, public: shown, unusual: !usual,
     more: [...brought, logStmt(c, 'status', { student: a.user_id, ref: `${a.id}: ${a.status} > ${to}` })],
-    notices: [{ to: a.user_id, kind: 'status', params: { uni: uniName(a), status: to, ...(at ? { at } : {}), ...(shown && note ? { note: cut(note, 600) } : {}) }, link: `/apps/${a.id}` }],
+    notices: [{ to: a.user_id, kind: 'status', params: { uni: uniName(a), status: to, ...(at ? { at } : {}), ...(until && String(until) >= today ? { date: String(until) } : {}), ...(shown && note ? { note: cut(note, 600) } : {}) }, link: `/apps/${a.id}` }],
   });
   return c.json({ ok: true });
 });

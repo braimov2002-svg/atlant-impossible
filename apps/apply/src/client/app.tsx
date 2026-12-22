@@ -152,8 +152,8 @@ export function App() {
     };
   }, [reload]);
 
-  // "Anything new?" every half minute while somebody looks at the app (in the desktop
-  // program always, for its notifications). What changed is read again; nothing else is.
+  // "Anything new?" every half minute while somebody works here, every other minute in a window that is open beside
+  // something else (in the desktop program always, for its notifications). What changed is read again; nothing else is.
   const uid = user?.consent ? user.id : null;
   const student = user?.role === 'student';
   const stamp = useRef('');
@@ -181,18 +181,35 @@ export function App() {
     stamp.current = '';
     void ask();
     pushAgain(uid).catch(() => {});
-    const tick = () => (desktop || !document.hidden) && void ask();
-    const timer = setInterval(tick, 30_000);
-    const seen = () => {
-      if (document.hidden) return;
-      void ask();
+    let looked = Date.now();
+    const newer = () => {
+      if (Date.now() - looked < 10 * 60_000) return;
+      looked = Date.now();
       void hasNewVersion().then((yes) => yes && setStale(true));
     };
+    let n = 0;
+    const tick = () => {
+      if (!desktop && document.hidden) return;
+      // Asked at the full pace, a program left open day and night would spend as many of the day's requests as fifty people.
+      if (document.hasFocus() || ++n % 4 === 0) void ask();
+      newer();
+    };
+    const timer = setInterval(tick, 30_000);
+    let last = 0;
+    const seen = (e: Event) => {
+      // Coming back to the window is often told twice, and some go to and fro between two windows.
+      if (document.hidden || (e.type !== 'online' && Date.now() - last < 5000)) return;
+      last = Date.now();
+      void ask();
+      newer();
+    };
     document.addEventListener('visibilitychange', seen);
+    window.addEventListener('focus', seen);
     window.addEventListener('online', seen);
     return () => {
       clearInterval(timer);
       document.removeEventListener('visibilitychange', seen);
+      window.removeEventListener('focus', seen);
       window.removeEventListener('online', seen);
     };
   }, [uid, ask]);

@@ -60,7 +60,7 @@ CREATE TABLE profiles (
   updated_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
 
--- Files are kept encrypted, in parts of 512 KB, here or in R2.
+-- Files are kept encrypted, in parts of 512 KB, here (as base64) or in R2.
 CREATE TABLE files (
   id          INTEGER PRIMARY KEY AUTOINCREMENT,
   user_id     INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
@@ -76,7 +76,7 @@ CREATE INDEX files_user ON files(user_id);
 CREATE TABLE file_parts (
   file_id INTEGER NOT NULL REFERENCES files(id) ON DELETE CASCADE,
   seq     INTEGER NOT NULL,
-  data    BLOB NOT NULL,
+  data    TEXT NOT NULL,
   PRIMARY KEY (file_id, seq)
 );
 

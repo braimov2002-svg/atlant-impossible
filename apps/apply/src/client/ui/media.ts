@@ -1,5 +1,8 @@
 import { useCallback, useSyncExternalStore } from 'react';
 
+/** An iPhone or an iPad; the latter calls itself a Mac, but no Mac has a touch screen. */
+export const apple = () => /iPhone|iPad/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
 /** Whether a media query holds now; the part of the page that asks is drawn again when that changes. */
 export function useMedia(query: string) {
   const watch = useCallback((fn: () => void) => {

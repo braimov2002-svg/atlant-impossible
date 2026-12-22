@@ -206,17 +206,18 @@ describe('the queue', () => {
     expect((await queue(staff.c)).counts).toEqual({ work: 1, mine: 1, fix: 0, university: 1, done: 1, all: 3 });
   });
 
-  it('finds a student in any spelling, by address and by phone, and a university by its other names', async () => {
+  it('finds a student in any spelling, by address and by phone, a university by its other names, and an application by its number', async () => {
     const a = await learner('Malika Karimova', { manager: staff.id, phone: '+998901234567', email: 'cyndi.fox@example.com' });
     const b = await learner("Shuhrat G'aniyev", { manager: staff.id, phone: '+998935550011' });
     const hidden = await learner('Malika Karimova', { manager: other.id, phone: '+998901234567' });
     const yonsei = await uni('Yonsei University', { aliases: ['Sinchon', 'Ёнсе'] });
     const inha = await uni('Inha University', { name_local: '인하대학교', aliases: [] });
-    const [x, y] = [await put(a.id, 'submitted', {}, yonsei), await put(b.id, 'fix', {}, inha)];
+    const [x, y] = [await put(a.id, 'submitted', { app_number: 'KR-2027 08412' }, yonsei), await put(b.id, 'fix', {}, inha)];
     await put(hidden.id, 'submitted', { staff_id: other.id }, yonsei);
     const found = async (q: string) => ids((await queue(staff.c, `?filter=all&q=${encodeURIComponent(q)}`)).applications);
     for (const q of ['karimova', 'Каримова Малика', 'cyndi.fox@example.com', '90 123-45-67', '+998 90 123']) expect(await found(q), q).toEqual([x]);
     for (const q of ['yonsey', 'ЙОНСЕЙ', 'yonsei malika', 'sinchon', 'ёнсе']) expect(await found(q), q).toEqual([x]);
+    for (const q of ['2027-08412', '08412', 'kr-2027']) expect(await found(q), q).toEqual([x]);
     for (const q of ['ғаниев', 'ganiev', 'G‘aniyev Shuxrat', 'inxa', '인하', '5550011', "G'aniyev 93-555-00-11"]) expect(await found(q), q).toEqual([y]);
     for (const q of ['yonsei shuhrat', 'nobody', '%', '_', '000000']) expect(await found(q), q).toEqual([]);
     // The numbers on the filters are about what was searched for.

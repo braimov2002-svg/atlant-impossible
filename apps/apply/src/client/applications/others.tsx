@@ -1,4 +1,6 @@
 // What comes after an answer: the way into the university, or to the others.
+import { tashkentToday } from '../../shared/dates';
+import { closeOf } from '../../shared/match';
 import type { AppDetail, AppRow } from '../../shared/types';
 import { useFmt, useT } from '../context';
 import { useGet } from '../data';
@@ -20,15 +22,19 @@ export function Others() {
   const known = new Set(apps.map((a) => a.university.id));
   const open = list.filter((m) => !known.has(m.university.id) && ['safe', 'good', 'hard'].includes(m.best.ev.verdict)).slice(0, 3);
   if (!open.length) return null;
+  const today = tashkentToday();
   return (
-    <Section title={t('rejected_next')} action={<Link className="link" to="/universities">{t('show_all')}</Link>}>
+    <Section title={t('rejected_next')} action={<Link className="link nowrap" to="/universities">{t('show_all')}</Link>}>
       <Rows>
-        {open.map(({ university: u, best: b }) => (
-          <Row
-            key={u.id} to={`/u/${u.slug}`} lead={<Tile word={u.slug} size={56} />} title={u.name} end={<Signal verdict={b.ev.verdict} />}
-            sub={<><Flag country={u.country} /> {u.city}{b.ev.intake?.close ? `, ${t('until', { day: f.day(b.ev.intake.close) })}` : ''}</>}
-          />
-        ))}
+        {open.map(({ university: u, best: { program, ev } }) => {
+          const close = closeOf(ev.intake, today);
+          return (
+            <Row
+              key={u.id} to={`/u/${u.slug}`} lead={<Tile word={u.slug} size={56} />} title={u.name} end={<span className="ap-chance"><Signal verdict={ev.verdict} /></span>}
+              sub={<><Flag country={u.country} /> {[u.city, program.level === 'foundation' && f.level('foundation').toLowerCase(), close && t(ev.intake!.sure ? 'until' : 'until_about', { day: f.day(close) })].filter(Boolean).join(', ')}</>}
+            />
+          );
+        })}
       </Rows>
       <Estimate />
     </Section>

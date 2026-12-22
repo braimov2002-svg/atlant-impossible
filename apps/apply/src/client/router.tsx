@@ -5,18 +5,27 @@ import { useEffect, useMemo, useSyncExternalStore, type AnchorHTMLAttributes, ty
 const listeners = new Set<() => void>();
 const tell = () => listeners.forEach((fn) => fn());
 
-/** Asks before leaving a page with unsaved changes; answers whether one may go. */
-let guard: (() => Promise<boolean>) | null = null;
-export function useGuard(fn: (() => Promise<boolean>) | null) {
+type Guard = () => Promise<boolean>;
+/** The parts of the page with something to lose, the youngest last. */
+const guards = new Set<{ ask: Guard }>();
+/** Asks before the page is left; answers whether one may go. */
+export function useGuard(ask: Guard | null) {
   useEffect(() => {
-    guard = fn;
-    const stop = (e: BeforeUnloadEvent) => fn && e.preventDefault();
+    if (!ask) return;
+    const mine = { ask };
+    guards.add(mine);
+    const stop = (e: BeforeUnloadEvent) => e.preventDefault();
     window.addEventListener('beforeunload', stop);
     return () => {
-      if (guard === fn) guard = null;
+      guards.delete(mine);
       window.removeEventListener('beforeunload', stop);
     };
-  }, [fn]);
+  }, [ask]);
+}
+/** Every part has its say, but the same question is asked only once. */
+async function free() {
+  for (const ask of new Set([...guards].reverse().map((g) => g.ask))) if (!(await ask())) return false;
+  return true;
 }
 
 // Where the reader was on each page of the history, to return there with «back».
@@ -37,8 +46,7 @@ function scrollTo(y: number) {
 /** `force`: without asking, at once (signing out). */
 export async function go(path: string, o: { replace?: boolean; force?: boolean } = {}) {
   if (path === here) return void window.scrollTo({ top: 0 });
-  if (guard && !o.force && !(await guard())) return;
-  guard = null;
+  if (guards.size && !o.force && !(await free())) return;
   spots.set(at, window.scrollY);
   if (!o.replace) at++;
   history[o.replace ? 'replaceState' : 'pushState']({ n: at }, '', path);
@@ -66,11 +74,10 @@ if (typeof window !== 'undefined') {
     const n = (e.state?.n ?? 0) as number;
     // Back where one was, after choosing to stay: there is nothing to ask.
     if (n === at && location.pathname + location.search === here) return;
-    if (guard && !(await guard())) {
+    if (guards.size && !(await free())) {
       history.go(at - n);
       return;
     }
-    guard = null;
     spots.set(at, window.scrollY);
     at = n;
     here = location.pathname + location.search;

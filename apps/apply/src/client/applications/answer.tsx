@@ -11,6 +11,7 @@ import { isBroken } from '../papers/plan';
 import { sectionOf } from '../sections';
 import { toast } from '../ui/float';
 import { Btn, ErrorLine } from '../ui/kit';
+import { useWrong } from './fields';
 import { Interview } from './interview';
 import { Offer } from './offer';
 import { Panel, Two, type Frame } from './panel';
@@ -62,13 +63,14 @@ function Working({ fixed, acts, ...frame }: Frame & { fixed: boolean; acts: Acts
   const papers = blockers(a.items);
   const first = papers.find(isBroken) ?? papers[0];
   const [n, m] = [papers.length, a.missing.length];
+  const wrong = useWrong(a.missing);
   const back = a.status === 'fix';
   const said = saidOf(a);
   const stop = a.blocks.find((b) => b !== 'documents' && b !== 'profile');
   if (stop) return <Stopped {...frame} stop={stop} />;
 
   const ready = !n && !m;
-  const title = n ? t(papers.every(isBroken) ? 'replace_big' : 'papers_big', { n }) : m ? t('fields_big', { n: m }) : back ? t(fixed ? 'fix_done_big' : 'w_fix') : t('ready_big');
+  const title = n ? t(papers.every(isBroken) ? 'replace_big' : 'w_papers', { n }) : m ? t(wrong.size === m ? 'correct_big' : 'fields_big', { n: m }) : back ? t(fixed ? 'fix_done_big' : 'w_fix') : t('ready_big');
   const day = f.day(a.send_by);
   const until = a.close_on && a.close_sure && t('uni_until', { day: f.day(a.close_on) });
   // What came back has its day in the strip below; only a day that has passed is worth more words.
@@ -76,13 +78,13 @@ function Working({ fixed, acts, ...frame }: Frame & { fixed: boolean; acts: Acts
   const time = late ? t('send_late', { day }) : back ? '' : !a.send_by ? t(ready ? 'no_day_ready' : 'no_day') : ready ? until : [t(a.close_sure ? 'send_by' : 'send_by_about', { day }), until].filter(Boolean).join(' ');
   const text = back ? t(fixed && ready ? 'fix_done_text' : 'fix_text') : ready ? t('ready_text') : '';
   return (
-    <Panel {...frame} title={title} text={[text, n > 0 && m > 0 && t('also_fields', { n: m }), time].filter(Boolean).join(' ')}>
+    <Panel {...frame} title={title} text={[text, n > 0 && m > 0 && t(wrong.size === m ? 'also_wrong' : 'also_fields', { n: m }), time].filter(Boolean).join(' ')}>
       {said && <Said e={said} />}
       <div className="ap-do">
         {n ? (
           <Btn size="l" icon={isBroken(first) ? 'swap' : 'upload-simple'} onClick={() => acts.paper(first)}><Two title={t(isBroken(first) ? 'replace' : 'upload')} text={name(first)} /></Btn>
         ) : m ? (
-          <Btn size="l" icon="note-pencil" to={`/profile/${sectionOf(a.missing[0])}`}><Two title={t('fill_in')} text={field(a.missing[0] as FieldPath)} /></Btn>
+          <Btn size="l" icon="note-pencil" to={`/profile/${sectionOf(a.missing[0])}`}><Two title={t(wrong.has(a.missing[0]) ? 'correct' : 'fill_in')} text={field(a.missing[0] as FieldPath)} /></Btn>
         ) : back && !fixed ? (
           <>
             <Btn size="l" onClick={acts.look}>{t('see_papers')}</Btn>
@@ -112,7 +114,7 @@ function Stopped({ stop, ...frame }: Frame & { stop: SendBlock }) {
   const early = stop === 'too_early';
   return (
     <Panel
-      {...frame} title={t(early ? 'early_big' : stop === 'closed' ? 'closed_big' : 'no_intake_big')}
+      {...frame} title={t(early ? 'early_big' : stop === 'closed' ? 'closed_big' : 'no_intake_big', { term: f.term(a.term) })}
       text={early ? [t('early_text', { term: f.term(a.term) }), more && t('early_pick')].filter(Boolean).join(' ') : t(more ? 'closed_pick' : 'closed_text')}
     >
       {said && <Said e={said} />}

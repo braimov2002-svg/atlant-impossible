@@ -154,6 +154,7 @@ const toAnswer = countdown('x.offer_until', [1, 3, 7]);
 const valid = countdown('x.expires_on', [7, 30, 90]);
 
 const UNI = `'uni', json_extract(x.uni, '$.name')`;
+const ABOUT = `'about', CASE x.close_sure WHEN 0 THEN 1 END`;
 const PAGE = `'/apps/' || x.id`;
 const OWNER = 'JOIN users u ON u.id = x.user_id AND u.active = 1';
 /** The same reminder for whoever keeps the application, with the name of the student. */
@@ -182,7 +183,7 @@ const REMINDERS: Reminder[] = [
     keeper: keeper(`${UNI}, 'days', ${toAnswer.left}, 'date', x.offer_until`, toAnswer.step, `x.status = 'accepted' AND ${toAnswer.soon} ORDER BY x.offer_until`),
   },
   {
-    kind: 'deadline', params: `${UNI}, 'days', ${toSend.left}, 'date', ${LAST}, 'late', CASE WHEN x.send_by < p.today THEN 1 END`, link: PAGE, once: `x.id || ':' || ${toSend.step}`,
+    kind: 'deadline', params: `${UNI}, 'days', ${toSend.left}, 'date', ${LAST}, 'late', CASE WHEN x.send_by < p.today THEN 1 END, ${ABOUT}`, link: PAGE, once: `x.id || ':' || ${toSend.step}`,
     from: `applications x ${OWNER} WHERE x.status IN ('draft', 'fix') AND (x.status = 'draft' OR x.sent_at IS NULL) AND ${toSend.soon} ORDER BY ${LAST}`,
   },
   {
@@ -193,9 +194,9 @@ const REMINDERS: Reminder[] = [
   },
   {
     // Drafts with another start to go to have gone there already (refreshDrafts).
-    kind: 'closed', params: `${UNI}, 'date', x.close_on, 'status', x.status`, link: PAGE, once: `x.id || ':' || x.close_on`,
+    kind: 'closed', params: `${UNI}, 'date', x.close_on, 'status', x.status, ${ABOUT}`, link: PAGE, once: `x.id || ':' || x.close_on`,
     from: `applications x ${OWNER} WHERE x.status IN ('draft', 'fix') AND ${missed}`,
-    keeper: keeper(`${UNI}, 'date', x.close_on, 'status', x.status`, 'x.close_on', `x.status = 'fix' AND ${missed}`),
+    keeper: keeper(`${UNI}, 'date', x.close_on, 'status', x.status, ${ABOUT}`, 'x.close_on', `x.status = 'fix' AND ${missed}`),
   },
   {
     kind: 'gone', params: UNI, link: PAGE, once: 'x.id',

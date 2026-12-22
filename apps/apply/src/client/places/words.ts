@@ -34,7 +34,9 @@ export function useWords(rates: Rates | undefined) {
     const day = f.day(c.close);
     const { open, sure } = ev.intake!;
     if (open && open > tashkentToday()) return { text: t(sure ? 'from_until' : 'from_until_about', { from: f.day(open), day }), days: c.days! };
-    return { text: t(`until${c.soft ? '_soft' : ''}${sure ? '' : '_about'}`, { day }), left: whole(f.until(c.close)), days: c.days! };
+    // Only a day that is certain and binding can be called the last one.
+    const last = sure && !c.soft && c.days! < 2;
+    return { text: t(`until${c.soft ? '_soft' : ''}${sure ? '' : '_about'}`, { day }), left: whole(last ? t(c.days ? 'last_tomorrow' : 'last_today') : f.until(c.close)), days: c.days! };
   };
   /** The one thing that stands in the way: what is missing, or what makes it harder. */
   const why = (ev: Evaluation): string | undefined => {

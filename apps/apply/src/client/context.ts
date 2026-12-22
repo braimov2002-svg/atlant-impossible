@@ -1,10 +1,10 @@
 import { createContext, useContext, useMemo } from 'react';
 import { COUNTRIES, CURRENCIES, DOC_TYPES, FIELDS, LEVELS, REGIONS, TEACH_LANGS, nameOf, testLabel, testName, text3, uzText, type Country, type Currency, type DocType, type Field, type Lang, type Level, type Names, type Region, type TeachLang, type TestKey, type Text3 } from '../shared/names';
 import { daysBetween, tashkentToday } from '../shared/dates';
-import { dayText, momentText } from '../shared/notify';
+import { dayText, hoursText, momentText } from '../shared/notify';
 import { STATUSES, type Status } from '../shared/status';
 import type { Program } from '../shared/catalog';
-import type { AuthState, Features, Me, Org, Pulse } from '../shared/types';
+import type { AuthState, Features, Hours, Me, Org, Pulse } from '../shared/types';
 import { errorText } from './i18n/errors';
 import { common } from './i18n/common';
 import { translator, type Texts, type Tr } from './i18n';
@@ -75,14 +75,16 @@ export function makeFmt(lang: Lang) {
       return days === 1 ? t('yesterday') : days < 7 ? t('days_ago', { n: days }) : keep(dayText(at, lang, tashkentToday()));
     },
     /** '2027-03' → "2027-yil mart" */
-    term: (term: string) => keep(dayText(term, lang)),
+    term: (term: string) => keep(dayText(term, lang)).replace(/ (?=\d{4}$)/, NBSP),
+    /** "Dushanba–shanba, 9:00–18:00" */
+    hours: (h: Hours) => hoursText(h, lang),
     num: number,
     money,
     /** "4 300 000 – 5 100 000 KRW" */
-    range: (min: number, max: number, cur: string) => (min === max ? money(min, cur) : `${num(min)}${NBSP}–${NBSP}${money(max, cur)}`),
+    range: (min: number, max: number, cur: string) => (min === max ? money(min, cur) : `${number(min)}${NBSP}– ${money(max, cur)}`),
     tuition: (p: Pick<Program, 'tuition'>) => {
       const x = p.tuition;
-      return x ? `${x.min === x.max ? money(x.min, x.currency) : `${num(x.min)}${NBSP}–${NBSP}${money(x.max, x.currency)}`} ${t(`per_${x.per}`)}` : t('unknown');
+      return x ? `${x.min === x.max ? money(x.min, x.currency) : `${number(x.min)}${NBSP}– ${money(x.max, x.currency)}`} ${t(`per_${x.per}`)}` : t('unknown');
     },
     size: (bytes: number) => (bytes < 1024 * 1024 ? `${Math.max(1, Math.round(bytes / 1024))}${NBSP}${lang === 'ru' ? 'КБ' : 'KB'}` : `${number(bytes / 1024 / 1024, 1)}${NBSP}${lang === 'ru' ? 'МБ' : 'MB'}`),
     /** +998901234567 → +998 90 123 45 67 */

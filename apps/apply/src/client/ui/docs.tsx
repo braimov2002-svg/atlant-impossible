@@ -6,7 +6,7 @@ import type { Needed } from '../../shared/types';
 import { useApp, useFmt, useT, type Fmt } from '../context';
 import { useGet } from '../data';
 import { dict } from '../i18n';
-import { Fold, Icon } from './kit';
+import { Btn, Fold, Icon, Row, Rows, Section } from './kit';
 import type { IconName } from './icons';
 
 export const DOC_ICON: Record<DocType, IconName> = {
@@ -33,6 +33,8 @@ const texts = dict({
   s_optional: ['Shart emas', 'Необязательно', 'Optional'],
   s_staff: ["Xodimimiz to'ldiradi", 'Заполнит наш сотрудник', 'Our staff fill it in'],
   s_later: ['Keyinroq kerak bo\'ladi', 'Понадобится позже', 'Needed later'],
+  s_direct: ['Boshqa odam yuboradi', 'Отправит другой человек', 'Sent by somebody else'],
+  write: ['Xodimga yozish', 'Написать сотруднику', 'Write to our staff'],
   guide: ['Bu qanday hujjat, qayerdan olinadi?', 'Что это за документ и где его взять?', 'What is this and where do I get it?'],
   guide_where: ['Qayerdan olinadi', 'Где взять', 'Where to get it'],
   guide_tips: ["Nimaga e'tibor berish kerak", 'На что обратить внимание', 'What to watch for'],
@@ -81,13 +83,24 @@ const STATE: Record<ItemState, { icon: IconName; tone: string }> = {
 };
 /**
  * «Tasdiqlangan», «Almashtirish kerak» … with its own shape. `later`: a required paper that may come
- * after sending. `quiet`: among uploaded papers, where «uploaded» is nothing special.
+ * after sending. `direct`: somebody else sends it. `quiet`: among uploaded papers, where «uploaded» is nothing special.
  */
-export function DocState({ state, later, quiet }: { state: ItemState; later?: boolean; quiet?: boolean }) {
+export function DocState({ state, later, direct, quiet }: { state: ItemState; later?: boolean; direct?: boolean; quiet?: boolean }) {
   const t = useT(texts);
-  const wait = later && state === 'missing';
-  const { icon, tone } = wait ? { icon: 'clock' as IconName, tone: 'off' } : STATE[state];
-  return <span className={`doc-state ${quiet && state === 'uploaded' ? 'off' : tone}`}><Icon name={icon} size={18} />{t(wait ? 's_later' : `s_${state}`)}</span>;
+  const as = direct ? 'direct' : later && state === 'missing' ? 'later' : state;
+  const { icon, tone } = as === 'direct' ? { icon: 'paper-plane-tilt' as IconName, tone: 'off' } : as === 'later' ? { icon: 'clock' as IconName, tone: 'off' } : STATE[as];
+  return <span className={`doc-state ${quiet && state === 'uploaded' ? 'off' : tone}`}><Icon name={icon} size={18} />{t(`s_${as}`)}</span>;
+}
+/** What somebody else sends to the university, such as a letter by a teacher: nothing to upload, and the note says who does it and what we have to know. */
+export function OthersSend({ items, ask }: { items: { key: string; type: DocType; uni?: string; note?: Text3 | null }[]; /** Opens the talk about one application; otherwise the page of messages. */ ask?: () => void }) {
+  const t = useT(texts);
+  const f = useFmt();
+  return items.length > 0 && (
+    <Section title={t('s_direct')}>
+      <Rows>{items.map((i) => <Row key={i.key} lead={<span className="row-top"><Icon name={DOC_ICON[i.type]} size={26} /></span>} title={f.doc(i.type)} sub={i.uni}><span>{f.text(i.note)}</span></Row>)}</Rows>
+      <div><Btn kind="soft" icon="chat-circle-text" to={ask ? undefined : '/messages'} onClick={ask}>{t('write')}</Btn></div>
+    </Section>
+  );
 }
 
 /** What all open applications together still ask for, each paper once (shared/checklist.ts, mergeItems). */

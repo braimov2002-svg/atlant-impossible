@@ -27,6 +27,11 @@
 .pl-order > select { position: absolute; inset: -1.5px; width: calc(100% + 3px); height: calc(100% + 3px); opacity: 0; font-size: 1rem; cursor: pointer; }
 .pl-order:has(:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
 
+/* Read aloud and with the keyboard the column comes before the long text it stands beside; the search box before both. */
+.pl-ahead > :not(.aside) { grid-column: 1; }
+.pl-ahead > .aside { grid-column: 2; grid-row: 1; }
+.with-aside.pl-around { grid-template-rows: auto 1fr; row-gap: 32px; }
+.pl-around > .aside { grid-row: 1 / span 2; }
 /* The column can be taller than the screen: it scrolls by itself then, and after its end the page goes on. */
 .pl-column { max-height: calc(100dvh - 48px); margin: -6px; padding: 6px; overflow-y: auto; scrollbar-width: thin; }
 
@@ -168,8 +173,8 @@
 .pl-note { margin-top: 4px; }
 .pl-wish-text > .btn { margin-top: 6px; }
 .pl-wish-end { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 12px; }
-/* The press may miss the words, the gaps between the lines stay even. */
-.pl-wish-end > .btn { margin: -10px -15px -10px 0; }
+/* Only its words take room: the gaps between the lines stay even, and both fit on one line of a small phone. */
+.pl-wish-end > .btn { margin: -10px -15px; }
 .pl-wish-state { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; line-height: 1.2; }
 .pl-wish-state > .icon { color: var(--muted); }
 .pl-wish-state.done > .icon { color: var(--ok); }

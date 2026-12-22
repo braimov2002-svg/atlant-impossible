@@ -1,7 +1,8 @@
-// Sending mail: through Resend or Cloudflare, whichever is connected. Without
-// either, the app works and says honestly that mail is off.
+// Sending mail: through Resend or Cloudflare with a domain of one's own, or through a Gmail
+// account without one. With none of them the app works and says honestly that mail is off.
 import { uzText, type Lang } from '../shared/names';
 import type { Bindings } from './db';
+import { sendGmail } from './gmail';
 
 export interface Mail {
   to: string;
@@ -13,8 +14,16 @@ export interface Mail {
   lang: Lang;
 }
 
-export const mailVia = (env: Bindings): 'resend' | 'cloudflare' | '' => (!env.MAIL_FROM ? '' : env.RESEND_API_KEY ? 'resend' : env.EMAIL ? 'cloudflare' : '');
+/** The domain comes first: its mails are not counted, and they do not look like somebody's private ones. */
+export const mailVia = (env: Bindings): 'resend' | 'cloudflare' | 'gmail' | '' =>
+  env.MAIL_FROM && env.RESEND_API_KEY ? 'resend' : env.MAIL_FROM && env.EMAIL ? 'cloudflare' : env.GMAIL_USER?.trim() && env.GMAIL_PASSWORD?.trim() ? 'gmail' : '';
 export const mailOn = (env: Bindings) => mailVia(env) !== '';
+/** Who our mails come from, 'Atlant Apply <xabar@domen.uz>'; '' while mail is off. */
+export const mailFrom = (env: Bindings) => {
+  const via = mailVia(env);
+  return via === 'gmail' ? `Atlant Apply <${env.GMAIL_USER!.trim()}>` : via && env.MAIL_FROM!;
+};
+export const mailAddress = (env: Bindings) => mailFrom(env).match(/[^\s<]+@[^\s>]+/)?.[0] ?? '';
 
 const esc = (s: string) => s.replace(/[&<>"']/g, (ch) => `&#${ch.charCodeAt(0)};`);
 const FOOT: Record<Lang, string> = {
@@ -42,12 +51,15 @@ ${button}</td></tr></table>
 
 const mailText = (m: Mail) => [...m.lines.filter(Boolean), ...(m.button ? [`${m.button.label}: ${m.button.url}`] : []), '—', FOOT[m.lang]].join('\n\n');
 
+/** The mail service does not know us (any more): a wrong or changed password, a key that was removed. */
+export const REFUSED = /gmail 53[45]|resend 40[13]/;
+
 /** Throws when the mail service refuses. Does nothing useful without one: check mailOn first. */
 export async function sendMail(env: Bindings, m: Mail): Promise<void> {
   const via = mailVia(env);
   // A line break in a subject could add headers of its own.
   const subject = m.subject.replace(/[\r\n]+/g, ' ').slice(0, 200);
-  const msg = { from: env.MAIL_FROM!, to: m.to, subject, html: mailHtml({ ...m, subject }), text: mailText(m) };
+  const msg = { from: mailFrom(env), to: m.to, subject, html: mailHtml({ ...m, subject }), text: mailText(m) };
   if (via === 'resend') {
     const res = await fetch('https://api.resend.com/emails', {
       method: 'POST',
@@ -57,6 +69,9 @@ export async function sendMail(env: Bindings, m: Mail): Promise<void> {
     if (!res.ok) throw new Error(`resend ${res.status}: ${(await res.text()).slice(0, 200)}`);
   } else if (via === 'cloudflare') {
     await (env.EMAIL as unknown as { send(o: typeof msg): Promise<unknown> }).send(msg);
+  } else if (via === 'gmail') {
+    // Google shows the password in groups of four letters, and so it is copied.
+    await sendGmail(env.GMAIL_USER!.trim(), env.GMAIL_PASSWORD!.replace(/\s/g, ''), msg);
   } else {
     throw new Error('mail is off');
   }

@@ -1,5 +1,5 @@
 // Fields for a number and for a moment.
-import { useEffect, useRef, useState, type InputHTMLAttributes } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type FocusEvent, type InputHTMLAttributes } from 'react';
 import { isDay } from '../../shared/dates';
 import { num, useT } from '../context';
 import { common } from '../i18n/common';
@@ -25,10 +25,20 @@ export function NumberField({ value, onChange, whole, year, unit, ...rest }: Fie
     const n = Number(s.replace(/\s/g, '').replace(',', '.'));
     onChange(s.trim() === '' || Number.isNaN(n) ? null : n);
   };
+  /** Reached with Tab, all of it is marked and typing replaces it. That outlives the text losing its spaces. */
+  const marked = useRef<HTMLInputElement>(null);
+  useLayoutEffect(() => {
+    marked.current?.select();
+    marked.current = null;
+  }, [raw]);
+  const enter = ({ target: el }: FocusEvent<HTMLInputElement>) => {
+    if (el.selectionStart === 0 && el.selectionEnd === el.value.length) marked.current = el;
+    setRaw(value === null ? '' : String(value));
+  };
   return (
     <Input
       {...rest} unit={unit} inputMode={digits ? 'numeric' : 'decimal'} autoComplete={rest.autoComplete ?? 'off'} value={raw ?? shown} onChange={type}
-      onFocus={() => setRaw(value === null ? '' : String(value))} onBlur={() => setRaw(null)}
+      onFocus={enter} onBlur={() => setRaw(null)}
     />
   );
 }

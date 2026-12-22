@@ -15,10 +15,20 @@ export const home = dict({
   interview_btn: ["Tafsilotlarni ko'rish", 'Подробности', 'See the details'],
   papers: ['{n} ta hujjat qoldi', '{n:Остался|Осталось|Осталось} {n} {n:документ|документа|документов}', '{n} {n:document|documents} to go'],
   papers_text: ['{uni} arizasi uchun. Uni bizga {day}gacha yuboring.', 'Для заявки в {uni}. Отправьте её нам до {day}.', 'For the {uni} application. Send it to us by {day}.'],
+  papers_text_about: [
+    "{uni} arizasi uchun. Uni bizga taxminan {day}gacha yuboring: aniq kunni universitet hali e'lon qilmagan.",
+    'Для заявки в {uni}. Отправьте её нам примерно до {day}: точный день университет ещё не объявил.',
+    'For the {uni} application. Send it to us by about {day}: the university has not announced the exact day yet.',
+  ],
   papers_text_no_day: ['{uni} arizasi uchun.', 'Для заявки в {uni}.', 'For the {uni} application.'],
   papers_btn: ['Hujjatlarni yuklash', 'Загрузить документы', 'Upload the documents'],
   send: ['Arizani yuboring', 'Отправьте заявку', 'Send your application'],
   send_text: ["{uni} uchun hujjatlar to'liq. Bizga {day}gacha yuborsangiz, vaqtida topshiramiz.", 'Документы для {uni} готовы. Отправьте заявку до {day}, и мы подадим её вовремя.', 'Your documents for {uni} are complete. Send it by {day} and we will submit in time.'],
+  send_text_about: [
+    "{uni} uchun hujjatlar to'liq. Bizga taxminan {day}gacha yuboring: aniq kunni universitet hali e'lon qilmagan.",
+    'Документы для {uni} готовы. Отправьте заявку примерно до {day}: точный день университет ещё не объявил.',
+    'Your documents for {uni} are complete. Send the application by about {day}: the university has not announced the exact day yet.',
+  ],
   send_text_no_day: ["{uni} uchun hujjatlar to'liq.", 'Документы для {uni} готовы.', 'Your documents for {uni} are complete.'],
   // Our own last day has passed, the university's has not.
   send_late: [
@@ -65,6 +75,7 @@ export const home = dict({
   for_you: ['Sizga mos universitetlar', 'Подходящие вам университеты', 'Universities that fit you'],
   closest: ['Talablari sizga eng yaqin universitetlar', 'Ближе всего к вам по требованиям', 'Your closest matches'],
   until: ['{day}gacha', 'до {day}', 'by {day}'],
+  until_about: ['taxminan {day}gacha', 'примерно до {day}', 'by about {day}'],
   unlock: ['{test} olsangiz, yana {n} ta universitet ochiladi', 'С {test} {n:откроется|откроются|откроются} ещё {n} {n:университет|университета|университетов}', '{test} would open {n} more {n:university|universities}'],
 
   // at the side

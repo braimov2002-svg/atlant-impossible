@@ -5,7 +5,7 @@ import { cleanProfile, completeness, profileProblems, type Profile } from '../..
 import { fold } from '../../shared/search';
 import { FINAL, type Status } from '../../shared/status';
 import type { Dashboard, LogAction, StudentDetail, StudentRow, Thread } from '../../shared/types';
-import { logAccess, needStudent, visible } from '../access';
+import { logAccess, needStudent, openable, visible } from '../access';
 import { appRows } from '../apps';
 import { staffOnly } from '../auth';
 import { all, bad, body, first, paramId, stmt, text, type Ctx, type Env, type P, type User } from '../db';
@@ -23,15 +23,6 @@ const AWAY = among(['sent', 'mailed', 'review', 'interview', 'waitlist']);
 const DONE = among(FINAL);
 /** The day our own work must be done by. */
 const DUE = `CASE a.status WHEN 'submitted' THEN a.check_due WHEN 'preparing' THEN a.send_due END`;
-
-/**
- * Which applications `me` may open: needApplication's rule, for lists. It is narrower than
- * visible(): a student I know from one application may have another that a colleague keeps.
- */
-function openable(me: User): { sql: string; params: P[] } {
-  if (me.role === 'admin') return { sql: '1 = 1', params: [] };
-  return { sql: `(a.staff_id = ? OR u.manager_id = ? OR (a.staff_id IS NULL AND a.status NOT IN ('draft', 'withdrawn')))`, params: [me.id, me.id] };
-}
 
 /**
  * The log line of a change that is decided inside its UPDATE: when the statement before it
@@ -58,6 +49,8 @@ function wordsOf(q: string | undefined) {
 }
 /** One word in users.find, where names are folded but addresses are not. Not LIKE: D1 refuses patterns over 50 bytes. */
 const FOUND = 'instr(u.find, ?) OR instr(u.find, ?)';
+/** The number a university gave, however its parts are divided. */
+const NUMBER = `instr(replace(replace(lower(a.app_number), '-', ''), ' ', ''), ?)`;
 
 // --- the queue -----------------------------------------------------------
 
@@ -90,10 +83,10 @@ app.get('/queue', async (c) => {
     : [];
   const folded = unis.map((n) => ({ id: n.id, names: fold(n.names) }));
   // What is left of an erased student is a number for the statistics, nothing to work on.
-  const where = `a.status != 'draft' AND u.erased_at IS NULL AND ${may.sql}${words.map(() => ` AND (${FOUND} OR a.university_id IN (SELECT value FROM json_each(?)))`).join('')}`;
+  const where = `a.status != 'draft' AND u.erased_at IS NULL AND ${may.sql}${words.map(() => ` AND (${FOUND} OR ${NUMBER} OR a.university_id IN (SELECT value FROM json_each(?)))`).join('')}`;
   const params: P[] = [
     ...may.params,
-    ...words.flatMap((w) => [fold(w), w, JSON.stringify(folded.filter((n) => n.names.includes(fold(w))).map((n) => n.id))]),
+    ...words.flatMap((w) => [fold(w), w, w.replace(/-/g, ''), JSON.stringify(folded.filter((n) => n.names.includes(fold(w))).map((n) => n.id))]),
   ];
   const [applications, counts] = await Promise.all([
     appRows(

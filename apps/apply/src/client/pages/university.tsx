@@ -9,6 +9,7 @@ import { levelOf, matchAll } from '../../shared/suggest';
 import type { Catalog, CatalogUniversity } from '../../shared/types';
 import type { PageProps } from '../app';
 import { useApp, useFmt, useT } from '../context';
+import { useGet } from '../data';
 import { useGuest } from '../guest';
 import { places } from '../i18n/places';
 import { useCatalog, useMatches } from '../matches';
@@ -34,6 +35,10 @@ export default function UniversityPage({ params: { slug } }: PageProps) {
   const saved = useSaved();
   const { catalog, profile, list, error, reload } = useMatches({}, user ? undefined : (guest ?? undefined));
   const { error: missed } = useCatalog();
+  // Both are asked for together with the catalog, not after it. The first decides what the button says: the page waits for it.
+  const mine = user?.role === 'student';
+  const apps = useGet(mine ? '/applications' : null);
+  useGet(mine ? '/documents' : null);
   const u = catalog?.universities.find((x) => x.slug === slug);
   // It may have been added after this device read the list: read it once more before saying no.
   const looked = useRef(false);
@@ -49,7 +54,7 @@ export default function UniversityPage({ params: { slug } }: PageProps) {
       {gone && !u && !missed ? (
         <Empty icon="buildings" title={t('gone')} action={<Btn to="/universities">{t('see_all')}</Btn>}>{t('gone_text')}</Empty>
       ) : (
-        <Show q={{ data: list && u, error: error ?? (gone && missed), loading: !error, reload }} lines={8}>
+        <Show q={{ data: apps.loading ? undefined : list && u, error: error ?? (gone && missed), loading: !error, reload }} lines={8}>
           {(one) => one.programs.length ? <One key={one.id} u={one} catalog={catalog!} profile={profile} known={!!user || !!guest} /> : <Bare u={one} />}
         </Show>
       )}
@@ -85,6 +90,8 @@ function One({ u, catalog, profile, known }: { u: CatalogUniversity; catalog: Ca
     .filter((s) => s.ev.intake?.term === s.term)
     .map((s) => s.ev);
   const ev = starts.find((s) => s.intake!.term === query.get('t')) ?? chosen.ev;
+  // The line of the chosen programme speaks of the chosen start, like the answer does.
+  const ways = options.map((o) => (o === chosen ? { ...o, ev } : o));
 
   const student = !user || user.role === 'student';
   const choice: Chosen = { u, program, ev, major: query.get('m') ?? '', known, onTell: () => setTelling(true) };
@@ -109,7 +116,7 @@ function One({ u, catalog, profile, known }: { u: CatalogUniversity; catalog: Ca
       {/* On a narrow screen the answer stands before the words about the university. */}
       <div className="stack g20"><Head u={u} />{!wide && answer}<About u={u} /></div>
       <div className="stack">
-        <Ways options={options} value={program.code} words={words} plain={!student || !known} />
+        <Ways options={ways} value={program.code} words={words} plain={!student || !known} />
         {student && <Wishes program={program} starts={starts} ev={ev} major={choice.major} words={words} />}
       </div>
       <Section title={t('needs')} action={!user && known && <button type="button" className="link pl-tap" onClick={choice.onTell}>{t('tell_again')}</button>}>
@@ -127,7 +134,7 @@ function One({ u, catalog, profile, known }: { u: CatalogUniversity; catalog: Ca
       {telling && <Answers one onClose={() => setTelling(false)} />}
     </>
   );
-  if (wide) return <div className="with-aside"><div className="stack g48">{main}</div><aside className="aside"><div className="pl-column stack g32">{answer}{costs}</div></aside></div>;
+  if (wide) return <div className="with-aside pl-ahead"><aside className="aside"><div className="pl-column stack g32">{answer}{costs}</div></aside><div className="stack g48">{main}</div></div>;
   const door = words.door(ev);
   return (
     <div>

@@ -47,6 +47,8 @@ export function Route({ line, shape }: { line: Station[]; /** mini: without word
     return f.name(words?.[s.key] ?? STATUSES[s.status]);
   };
   const when = (s: Station) => {
+    // The day the answer is expected stands at the answer.
+    if (s.key === 'review' && line.some((x) => x.key === 'decision' && x.due === s.due)) return s.at ? f.day(s.at) : '';
     if (s.state === 'now' && s.due) return s.key === 'interview' ? f.moment(s.due) : s.key === 'review' || s.key === 'decision' ? t('expected', { day: f.day(s.due) }) : t('until', { day: f.day(s.due) });
     if (s.at) return f.day(s.at);
     if (!s.due) return '';

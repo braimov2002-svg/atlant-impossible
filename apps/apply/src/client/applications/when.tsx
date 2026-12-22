@@ -35,7 +35,7 @@ export function useWhen() {
   const t = useT(applications);
   const f = useFmt();
   const today = tashkentToday();
-  return (a: AppRow): When | null => {
+  return (a: AppRow & Partial<Pick<AppDetail, 'blocks'>>): When | null => {
     const mine = turnOf(a) === 'student';
     const say = (day: string | null, late: Key, none: Key = 'd_none', ahead: Key = 'until'): When => {
       const past = !!day && day < today;
@@ -45,7 +45,8 @@ export function useWhen() {
     switch (a.status) {
       case 'draft':
       case 'fix':
-        if (a.shut) return null;
+        // The last day of a start that is not theirs says nothing.
+        if (a.shut || a.blocks?.includes('too_early')) return null;
         if (wasSent(a)) return { day: null, text: t('d_soon'), short: t('d_soon'), left: '', tone: 'soon' };
         return say(a.send_by, 'd_send_late', 'd_none', a.close_sure ? 'until' : 'until_about');
       case 'submitted': return say(dueOf(a), 'd_check_late');

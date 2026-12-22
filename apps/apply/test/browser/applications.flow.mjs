@@ -82,6 +82,20 @@ export default {
     t.check((await one(s, a.id)).status === 'draft', 'it was sent all the same');
   },
 
+  'what is wrong in the profile is named and leads to its place': async (t) => {
+    const s = await t.student({ profile: true });
+    const a = await t.application(s, { papers: true });
+    await s.api('PATCH', '/profile', { school: { grade: 7, scale: '5' } });
+    await s.open(`/apps/${a.id}`);
+    await says(s, /Profilda 1\sta ma’lumotni tuzating/);
+    await s.sees(/Bu baho tanlangan tizimga to‘g‘ri kelmaydi/);
+    await s.press(/^Profilda tuzatish Attestatdagi o‘rtacha baho$/);
+    await s.at('/profile/study');
+    await s.api('PATCH', '/profile', { school: { grade: 4.6 } });
+    await s.open(`/apps/${a.id}`);
+    await says(s, 'Hammasi tayyor');
+  },
+
   'an application that came back is corrected and sent again': async (t) => {
     const [s, staff] = [await t.student({ profile: true }), await t.member()];
     const a = await t.application(s, { sent: true });
@@ -143,7 +157,7 @@ export default {
     await s.seesNot('maxfiy-parol');
     await s.press('Parol: Ko‘rsatish');
     await s.sees('maxfiy-parol');
-    await s.press('Yashirish');
+    await s.press('Parolni yashirish');
     await s.seesNot('maxfiy-parol');
   },
 

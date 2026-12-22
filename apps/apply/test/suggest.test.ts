@@ -24,6 +24,20 @@ describe('where can this student go?', () => {
     expect(tally(matchAll(c, student(), TODAY))).toEqual({ safe: 1, good: 1, hard: 1, wait: 0, info: 0, no: 1 });
   });
 
+  it('where one can count on a place, the wanted country comes before the higher chance', () => {
+    const c = catalog(
+      { slug: 'us-safe', country: 'US', accept: { high: true } },
+      { slug: 'kr-hard', programs: [program({ min_grade: 85 })] },
+      { slug: 'kr-good' },
+      { slug: 'us-good', country: 'US' },
+      { slug: 'kr-safe', accept: { high: true } },
+    );
+    const goals = (countries: 'KR'[]) => student({ goals: { ...student().goals, countries } });
+    expect(slugs(c, goals(['KR']))).toEqual(['kr-safe', 'kr-good', 'us-safe', 'us-good', 'kr-hard']);
+    // Whoever named no country sees the surest first.
+    expect(slugs(c, goals([]))).toEqual(['us-safe', 'kr-safe', 'kr-good', 'us-good', 'kr-hard']);
+  });
+
   it('among equals: the wanted country, then the wanted field, then the price', () => {
     const c = catalog(
       { slug: 'poland', country: 'PL' },

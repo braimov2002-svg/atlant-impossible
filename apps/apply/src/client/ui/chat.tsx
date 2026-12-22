@@ -21,6 +21,8 @@ const texts = dict({
 interface Talk { student: Person; messages: Message[] }
 interface Waiting { key: number; body: string; error: unknown }
 const LONGEST = 4000;
+/** The day it was written, in Tashkent. */
+const dayOf = (m: Message) => tashkentToday(new Date(`${m.created_at.replace(' ', 'T')}Z`));
 let last = 0;
 
 /** Addresses in a message can be pressed; everything else stays plain text. */
@@ -87,7 +89,6 @@ export function Chat({ student, application, empty }: { student?: number; applic
     void send(body);
   };
 
-  let day = '';
   return (
     <div className="chat">
       <div className="chat-list" ref={box} tabIndex={0} role="log" aria-label={t('list')} onScroll={(e) => { const el = e.currentTarget; near.current = el.scrollHeight - el.scrollTop - el.clientHeight < 80; }}>
@@ -95,10 +96,9 @@ export function Chat({ student, application, empty }: { student?: number; applic
           {({ messages }) => (
             <>
               {!messages.length && !waiting.length && empty}
-              {messages.map((m) => {
-                const on = tashkentToday(new Date(`${m.created_at.replace(' ', 'T')}Z`));
-                const head = on === day ? null : <p className="chat-day">{f.day(on)}</p>;
-                day = on;
+              {messages.map((m, i) => {
+                const on = dayOf(m);
+                const head = i && on === dayOf(messages[i - 1]) ? null : <p className="chat-day">{f.day(on)}</p>;
                 const mine = m.staff === staff;
                 return (
                   <Fragment key={m.id}>

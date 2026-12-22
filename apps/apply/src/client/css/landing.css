@@ -1,0 +1,64 @@
+/* The first page for visitors: the questions, and a wall of tiles that runs to the edge of the
+   window. On a phone the wall stands under the questions. How many tiles lie in a row and how
+   large they are is worked out in landing.tsx; --wall is the width that comes of it. */
+.la-first { display: grid; grid-template-columns: minmax(0, 1fr); }
+.la-ask { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 20px; padding: 16px var(--gap) 28px; }
+.la-still { margin-bottom: -8px; }
+.la-tap { padding-block: 12px; margin-block: -12px; /* as high as a thumb, without pushing anything away */ }
+
+.la-wall { position: relative; display: grid; overflow: clip; background: var(--tint); /* what is not laid yet */ }
+.la-tile { position: relative; display: block; contain: content; }
+.la-face { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 0; }
+/* The ring lies above the drawing, which would cover an outline: dark and light, to be seen on any glaze. */
+.la-tile::after { position: absolute; inset: 0; border: 4px solid var(--ink); outline: 3px solid var(--paper); outline-offset: -7px; }
+.la-tile:focus-visible { outline: 0; }
+.la-tile:focus-visible::after, .la-tile:active::after { content: ''; }
+@media (hover: hover) { .la-tile:hover::after { content: ''; } }
+.la-glaze { animation: la-glaze 0.5s ease-out backwards; animation-delay: calc(var(--turn) * 40ms); }
+/* The glaze runs from the middle of the tile to its corners. */
+@keyframes la-glaze { from { clip-path: circle(0); } to { clip-path: circle(72%); } }
+@media (prefers-reduced-motion: reduce) { .la-glaze { animation: none; } }
+.la-skip { position: absolute; z-index: 2; left: 12px; top: -80px; }
+.la-skip:focus { top: 12px; }
+
+.la-sign { grid-column: 1 / -1; min-width: 0; background: var(--paper); }
+.la-say, .la-lines { display: grid; gap: 6px; }
+.la-say { padding: 0 var(--gap) 18px; }
+.la-count { font: 800 clamp(1.75rem, 1.4rem + 1.6vw, 2.25rem)/1 var(--big); text-wrap: balance; }
+
+.la-at { display: flex; align-items: center; gap: 8px; }
+
+.la-best { container-type: inline-size; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 20px; padding: 28px var(--gap) 0; }
+.la-best:empty { padding: 0; }
+.la-best:focus { outline: 0; }
+.la-chance { display: grid; gap: 4px; justify-items: start; margin-top: 6px; }
+.la-go { width: 100%; }
+
+.la-more { display: grid; grid-template-columns: minmax(0, 1fr); gap: 48px; padding: 56px var(--gap) 0; }
+.la-price { flex: none; display: grid; justify-items: end; gap: 2px; font-variant-numeric: tabular-nums; }
+.la-price > b { font-weight: 600; }
+.la-folds > * + * { border-top: 1px solid var(--line); }
+.la-open { max-width: 68ch; display: grid; gap: 10px; justify-items: start; }
+
+@container (min-width: 440px) {
+  .la-chance { grid-auto-flow: column; justify-content: start; align-items: center; gap: 12px; }
+}
+@media (min-width: 720px) and (min-height: 480px) {
+  .la-first { grid-template: auto 1fr / minmax(0, 1fr) var(--wall); }
+  .la-ask { grid-area: 1 / 1; container-type: inline-size; padding: clamp(20px, 5vh, 56px) clamp(28px, 3.4vw, 56px) 32px var(--gap); }
+  .la-title { font-size: clamp(2.5rem, min(14.4cqw, 8.4vh), 4.75rem); }
+  .la-best { grid-area: 2 / 1; padding: 0 clamp(28px, 3.4vw, 56px) 48px var(--gap); }
+  .la-go { width: auto; justify-self: start; }
+  .la-wall { grid-area: 1 / 2 / span 2; align-self: start; position: sticky; top: var(--top); height: calc(100vh - var(--top)); }
+  .la-sign { container-type: size; border: 4px solid var(--cobalt); overflow: hidden; }
+  .la-say { height: 100%; align-content: center; padding: 8px 20px; }
+  .la-say, .la-lines { gap: 10px; }
+  .la-count { font-size: clamp(1.5rem, min(12.2cqw, 24cqh), 4rem); }
+
+  /* Below, two columns on the same axis as the wall. */
+  .la-more { grid-template-columns: minmax(0, 1fr) var(--wall); gap: 72px 0; padding: 80px 0 0 var(--gap); }
+  .la-way, .la-asks { padding-right: clamp(28px, 3.4vw, 56px); }
+  .la-where { grid-row: span 2; }
+  .la-asks { grid-row: span 2; }
+  .la-where, .la-app { max-width: 760px; padding-right: var(--gap); }
+}

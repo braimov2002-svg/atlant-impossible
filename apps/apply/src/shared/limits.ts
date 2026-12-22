@@ -8,6 +8,11 @@ export const passwordProblem = (v: string): 'password_short' | 'password_common'
 
 /** One file. */
 export const FILE_MAX = 10 * 1024 * 1024;
+/**
+ * A larger one is sent, stored and opened in pieces of this size. It can never be changed:
+ * the files that are there already were cut by it.
+ */
+export const FILE_PART = 512 * 1024;
 /** Certificates in one profile. */
 export const CERTS_MAX = 12;
 /** Requests for a university that wait for an answer at the same time. */

@@ -49,7 +49,7 @@ async function insert(table: string, row: Record<string, string | number | null>
 }
 let n = 0;
 const insertApp = (row: Record<string, string | number | null>) =>
-  insert('applications', { user_id: student, university_id: uni, uni: '{"name":"Sejong University"}', program: '{}', ...row });
+  insert('applications', { user_id: student, university_id: uni, uni: '{"name":"Sejong University"}', program: '{}', close_sure: 1, ...row });
 /** Each for another programme of the university. */
 const addApp = (row: Record<string, string | number | null>) => insertApp({ program_code: `p${++n}`, ...row });
 async function addDoc(row: Record<string, string | number | null>) {
@@ -126,6 +126,24 @@ describe('reminders', () => {
       title: 'Sejong University: send it today',
       body: 'It was due to us already, but the university takes applications until 27 January 2027. We will try to make it, but we may not.',
     });
+  });
+
+  it('a day the university has not announced yet is no promise', async () => {
+    const id = await addApp({ send_by: addDays(DAY, 3), close_on: addDays(DAY, 10), close_sure: 0 });
+    await run();
+    const [{ params }] = await given('deadline');
+    expect(params).toEqual({ uni: 'Sejong University', days: 3, date: addDays(DAY, 3), about: 1 });
+    expect(noticeText('deadline', params, 'en')).toEqual({
+      title: 'Sejong University: about 3 days left to send',
+      body: 'Send us the application by about 23 January 2027 so that we can submit it in time. The university has not announced the exact day yet.',
+    });
+    expect(noticeText('deadline', params, 'uz')).toEqual({
+      title: 'Sejong University: yuborishga taxminan 3 kun qoldi',
+      body: 'Arizani bizga taxminan 2027-yil 23-yanvar kunigacha yuboring, shunda universitetga vaqtida topshiramiz. Aniq muddatni universitet hali e’lon qilmagan.',
+    });
+    await sql('UPDATE applications SET close_on = ? WHERE id = ?', addDays(DAY, -1), id);
+    await run();
+    expect(noticeText('closed', (await given('closed'))[0].params, 'en').title).toBe('Sejong University: the expected closing day has passed');
   });
 
   it('another last day is told of again', async () => {

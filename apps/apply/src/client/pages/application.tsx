@@ -4,9 +4,10 @@ import { api, ApiError } from '../api';
 import type { PageProps } from '../app';
 import { Answer, saidOf } from '../applications/answer';
 import { About, Mail, Portal, Post } from '../applications/facts';
+import { Fields } from '../applications/fields';
 import { Prepare } from '../applications/interview';
 import { Afterwards, Others } from '../applications/others';
-import { Fields, OwedPapers, Papers, SentPapers, usePapers } from '../applications/papers';
+import { OwedPapers, Papers, SentPapers, usePapers } from '../applications/papers';
 import { Ask, People } from '../applications/people';
 import { SendSheet } from '../applications/send';
 import { isOver } from '../applications/when';
@@ -18,8 +19,8 @@ import { confirm, Menu, toast } from '../ui/float';
 import { History } from '../ui/history';
 import { Banner, Btn, Empty, Page, Section, Show } from '../ui/kit';
 import { Route } from '../ui/line';
+import { useMedia } from '../ui/media';
 import { Tile } from '../ui/tile';
-import { useMedia } from '../ui/viewer';
 import '../css/applications.css';
 
 export default function Application({ params }: PageProps) {
@@ -74,7 +75,7 @@ function One({ a, reload }: { a: AppDetail; reload: () => Promise<void> }) {
         {failed && <Banner tone="bad" title={t('not_sent')}>{t('not_sent_text')}</Banner>}
         <Answer
           a={a} heading={heading} line={!wide} just={!!from} fixed={fixed} ask={() => setOver('ask')} moved={moved}
-          acts={{ paper: acts.upload, send: () => setOver('send'), look: () => document.getElementById('ap-papers')?.scrollIntoView({ behavior: smooth() }) }}
+          acts={{ paper: acts.upload, send: () => { setFailed(false); setOver('send'); }, look: () => document.getElementById('ap-papers')?.scrollIntoView({ behavior: smooth() }) }}
         />
       </div>
       {open && a.shut !== 'gone' && (

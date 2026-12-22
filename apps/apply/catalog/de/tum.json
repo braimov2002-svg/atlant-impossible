@@ -28,19 +28,71 @@
     "ru": "Государственный технический университет в Мюнхене. Инженерия, IT, естественные науки, медицина и менеджмент; есть кампусы в Хайльбронне и Штраубинге.",
     "en": "A public technical university in Munich. It teaches engineering, IT, natural sciences, medicine and management, and also has campuses in Heilbronn and Straubing."
   },
-  "accept": { "high": false, "note": null },
+  "accept": {
+    "high": false,
+    "note": null
+  },
   "sources": [
-    { "url": "https://www.tum.de/en/studies/fees/tuition", "title": "TUM: Tuition Fees for Students from Non-EU Countries", "official": true },
-    { "url": "https://www.tum.de/en/studies/fees/tuition/scholarships-and-waivers", "title": "TUM: Scholarships and waivers for international students", "official": true },
-    { "url": "https://www.tum.de/en/studies/application/application-info-portal/admission-requirements/language-certificates", "title": "TUM: Language Certificates", "official": true },
-    { "url": "https://www.tum.de/en/studies/application/bachelor/application-bachelor", "title": "TUM: Applying for a Bachelor's Degree Program", "official": true },
-    { "url": "https://www.tum.de/en/studies/application/master/application-master", "title": "TUM: Applying for a Master's Degree Program", "official": true },
-    { "url": "https://www.tum.de/en/studies/application/application-info-portal/uni-assist", "title": "TUM: Uni-Assist (VPD)", "official": true },
-    { "url": "https://www.tum.de/en/studies/application/application-info-portal/document-requirements", "title": "TUM: Document requirements for application and enrollment", "official": true },
-    { "url": "https://www.tum.de/en/studies/application/application-info-portal/dates-periods-and-deadlines/", "title": "TUM: Dates, Periods and Deadlines", "official": true },
-    { "url": "https://www.tum.de/en/studies/application/other-forms-of-study/preparatory-study-at-the-studienkolleg", "title": "TUM: Preparatory Study at the Studienkolleg", "official": true },
-    { "url": "https://www.uni-assist.de/en/how-to-apply/pay-all-fees/handling-fees/", "title": "uni-assist: Handling fees", "official": true },
-    { "url": "https://anabin.kmk.org/filter/news/newsdetails/artikel//usbekistan.html", "title": "anabin (KMK): Usbekistan", "official": true }
+    {
+      "url": "https://www.tum.de/en/studies/fees/tuition",
+      "title": "TUM: Tuition Fees for Students from Non-EU Countries",
+      "official": true
+    },
+    {
+      "url": "https://www.tum.de/en/studies/fees/tuition/scholarships-and-waivers",
+      "title": "TUM: Scholarships and waivers for international students",
+      "official": true
+    },
+    {
+      "url": "https://www.tum.de/en/studies/application/application-info-portal/admission-requirements/language-certificates",
+      "title": "TUM: Language Certificates",
+      "official": true
+    },
+    {
+      "url": "https://www.tum.de/en/studies/application/bachelor/application-bachelor",
+      "title": "TUM: Applying for a Bachelor's Degree Program",
+      "official": true
+    },
+    {
+      "url": "https://www.tum.de/en/studies/application/master/application-master",
+      "title": "TUM: Applying for a Master's Degree Program",
+      "official": true
+    },
+    {
+      "url": "https://www.tum.de/en/studies/application/application-info-portal/uni-assist",
+      "title": "TUM: Uni-Assist (VPD)",
+      "official": true
+    },
+    {
+      "url": "https://www.tum.de/en/studies/application/application-info-portal/document-requirements",
+      "title": "TUM: Document requirements for application and enrollment",
+      "official": true
+    },
+    {
+      "url": "https://www.tum.de/en/studies/application/application-info-portal/dates-periods-and-deadlines/",
+      "title": "TUM: Dates, Periods and Deadlines",
+      "official": true
+    },
+    {
+      "url": "https://www.tum.de/en/studies/application/other-forms-of-study/preparatory-study-at-the-studienkolleg",
+      "title": "TUM: Preparatory Study at the Studienkolleg",
+      "official": true
+    },
+    {
+      "url": "https://www.uni-assist.de/en/how-to-apply/pay-all-fees/handling-fees/",
+      "title": "uni-assist: Handling fees",
+      "official": true
+    },
+    {
+      "url": "https://anabin.kmk.org/filter/news/newsdetails/artikel//usbekistan.html",
+      "title": "anabin (KMK): Usbekistan",
+      "official": true
+    },
+    {
+      "url": "https://degreefuel.com/international-students/germany-blocked-account-amount-2027/",
+      "title": "Germany Blocked Account for 2027: The €11,904 Amount",
+      "official": false
+    }
   ],
   "checked_at": "2026-12-22",
   "programs": [
@@ -52,16 +104,41 @@
         "ru": "Бакалавриат (на немецком)",
         "en": "Bachelor's (taught in German)"
       },
-      "teach": ["de"],
-      "fields": ["engineering", "it", "science"],
-      "majors": ["Electrical Engineering and Information Technology", "Biochemistry", "Mathematics"],
-      "tuition": { "min": 2300, "max": 3400, "currency": "EUR", "per": "semester", "year": 2027 },
+      "teach": [
+        "de"
+      ],
+      "fields": [
+        "engineering",
+        "it",
+        "science"
+      ],
+      "majors": [
+        "Electrical Engineering and Information Technology",
+        "Biochemistry",
+        "Mathematics"
+      ],
+      "tuition": {
+        "min": 2300,
+        "max": 3400,
+        "currency": "EUR",
+        "per": "semester",
+        "year": 2027
+      },
       "months": null,
-      "fee": { "amount": 75, "currency": "EUR" },
+      "fee": {
+        "amount": 75,
+        "currency": "EUR"
+      },
       "min_grade": null,
       "tests": [
-        { "test": "testdaf", "min": 4 },
-        { "test": "cefr_de", "min": 5 }
+        {
+          "test": "testdaf",
+          "min": 4
+        },
+        {
+          "test": "cefr_de",
+          "min": 5
+        }
       ],
       "tests_required": true,
       "tests_note": {
@@ -70,31 +147,53 @@
         "en": "Accepted: TestDaF (level 4 in all sections), DSH-2, telc Deutsch C1 Hochschule, Goethe-Zertifikat C2 or DSD II (B2 in all four sections)."
       },
       "school_years": null,
-      "funds": { "amount": 11904, "currency": "EUR" },
+      "funds": {
+        "amount": 11904,
+        "currency": "EUR"
+      },
       "docs": [
-        { "type": "passport", "required": true },
+        {
+          "type": "passport",
+          "required": true
+        },
         {
           "type": "school_diploma",
           "required": true,
-          "translate": ["de", "en"],
+          "translate": [
+            "de",
+            "en"
+          ],
           "note": {
             "uz": "TUMga PDF yuklanadi. uni-assistga notarial tasdiqlangan nusxa va tarjima pochta orqali yuboriladi.",
             "ru": "В TUM загружают PDF. В uni-assist заверенную копию и перевод отправляют почтой.",
             "en": "Upload a PDF to TUM. Send a certified copy and the translation to uni-assist by post."
           }
         },
-        { "type": "school_transcript", "required": true, "translate": ["de", "en"] },
+        {
+          "type": "school_transcript",
+          "required": true,
+          "translate": [
+            "de",
+            "en"
+          ]
+        },
         {
           "type": "uni_transcript",
           "required": false,
-          "translate": ["de", "en"],
+          "translate": [
+            "de",
+            "en"
+          ],
           "note": {
             "uz": "O'z yurtingizda universitetda o'qigan bo'lsangiz, albatta qo'shing.",
             "ru": "Обязательно приложите, если уже учились в вузе у себя в стране.",
             "en": "Be sure to add it if you have already studied at a university at home."
           }
         },
-        { "type": "language_cert", "required": true },
+        {
+          "type": "language_cert",
+          "required": true
+        },
         {
           "type": "other",
           "required": true,
@@ -106,7 +205,14 @@
         }
       ],
       "intakes": [
-        { "term": "2027-10", "open": "2027-05-15", "close": "2027-07-15", "docs_by": "2027-08-31", "start": "2027-10-18", "sure": false }
+        {
+          "term": "2027-10",
+          "open": "2027-05-15",
+          "close": "2027-07-15",
+          "docs_by": "2027-08-31",
+          "start": "2027-10-18",
+          "sure": false
+        }
       ],
       "result_weeks": null,
       "method": "portal",
@@ -132,49 +238,98 @@
         "ru": "Бакалавриат (на английском)",
         "en": "Bachelor's (taught in English)"
       },
-      "teach": ["en"],
-      "fields": ["engineering", "it", "business", "aviation"],
-      "majors": ["Aerospace", "Information Engineering (Heilbronn)", "Management and Data Science (Heilbronn)", "Management and Technology"],
-      "tuition": { "min": 2300, "max": 3400, "currency": "EUR", "per": "semester", "year": 2027 },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "engineering",
+        "it",
+        "business",
+        "aviation"
+      ],
+      "majors": [
+        "Aerospace",
+        "Information Engineering (Heilbronn)",
+        "Management and Data Science (Heilbronn)",
+        "Management and Technology"
+      ],
+      "tuition": {
+        "min": 2300,
+        "max": 3400,
+        "currency": "EUR",
+        "per": "semester",
+        "year": 2027
+      },
       "months": null,
-      "fee": { "amount": 75, "currency": "EUR" },
+      "fee": {
+        "amount": 75,
+        "currency": "EUR"
+      },
       "min_grade": null,
       "tests": [
-        { "test": "ielts", "min": 6.5 },
-        { "test": "toefl", "min": 88 }
+        {
+          "test": "ielts",
+          "min": 6.5
+        },
+        {
+          "test": "toefl",
+          "min": 88
+        }
       ],
       "tests_required": true,
       "tests_note": {
-        "uz": "IELTS Academic 6.5, TOEFL iBT 88 yoki Cambridge C1 Advanced / C2 Proficiency (A, B yoki C bahosi). TOEFL ITP va MyBest natijasi olinmaydi. Aerospace va Information Engineering uchun nemis tilini DSH-1 yoki TestDaF 3 bilan tasdiqlash ham mumkin.",
-        "ru": "IELTS Academic 6.5, TOEFL iBT 88 или Cambridge C1 Advanced / C2 Proficiency (оценка A, B или C). TOEFL ITP и результат MyBest не принимают. Для Aerospace и Information Engineering немецкий можно подтвердить и DSH-1 или TestDaF 3.",
-        "en": "IELTS Academic 6.5, TOEFL iBT 88 or Cambridge C1 Advanced / C2 Proficiency (grade A, B or C). TOEFL ITP and MyBest scores are not accepted. For Aerospace and Information Engineering, German may also be shown with DSH-1 or TestDaF 3."
+        "uz": "IELTS Academic 6.5, TOEFL iBT 88 yoki Cambridge C1 Advanced / C2 Proficiency (A, B yoki C bahosi). TOEFL ITP va MyBest natijasi olinmaydi.",
+        "ru": "IELTS Academic 6.5, TOEFL iBT 88 или Cambridge C1 Advanced / C2 Proficiency (оценка A, B или C). TOEFL ITP и результат MyBest не принимают.",
+        "en": "IELTS Academic 6.5, TOEFL iBT 88 or Cambridge C1 Advanced / C2 Proficiency (grade A, B or C). TOEFL ITP and MyBest scores are not accepted."
       },
       "school_years": null,
-      "funds": { "amount": 11904, "currency": "EUR" },
+      "funds": {
+        "amount": 11904,
+        "currency": "EUR"
+      },
       "docs": [
-        { "type": "passport", "required": true },
+        {
+          "type": "passport",
+          "required": true
+        },
         {
           "type": "school_diploma",
           "required": true,
-          "translate": ["de", "en"],
+          "translate": [
+            "de",
+            "en"
+          ],
           "note": {
             "uz": "TUMga PDF yuklanadi. uni-assistga notarial tasdiqlangan nusxa va tarjima pochta orqali yuboriladi.",
             "ru": "В TUM загружают PDF. В uni-assist заверенную копию и перевод отправляют почтой.",
             "en": "Upload a PDF to TUM. Send a certified copy and the translation to uni-assist by post."
           }
         },
-        { "type": "school_transcript", "required": true, "translate": ["de", "en"] },
+        {
+          "type": "school_transcript",
+          "required": true,
+          "translate": [
+            "de",
+            "en"
+          ]
+        },
         {
           "type": "uni_transcript",
           "required": false,
-          "translate": ["de", "en"],
+          "translate": [
+            "de",
+            "en"
+          ],
           "note": {
             "uz": "O'z yurtingizda universitetda o'qigan bo'lsangiz, albatta qo'shing.",
             "ru": "Обязательно приложите, если уже учились в вузе у себя в стране.",
             "en": "Be sure to add it if you have already studied at a university at home."
           }
         },
-        { "type": "language_cert", "required": true },
+        {
+          "type": "language_cert",
+          "required": true
+        },
         {
           "type": "other",
           "required": true,
@@ -186,7 +341,14 @@
         }
       ],
       "intakes": [
-        { "term": "2027-10", "open": "2027-05-15", "close": "2027-07-15", "docs_by": "2027-08-31", "start": "2027-10-18", "sure": false }
+        {
+          "term": "2027-10",
+          "open": "2027-05-15",
+          "close": "2027-07-15",
+          "docs_by": "2027-08-31",
+          "start": "2027-10-18",
+          "sure": false
+        }
       ],
       "result_weeks": null,
       "method": "portal",
@@ -212,16 +374,47 @@
         "ru": "Магистратура (на английском)",
         "en": "Master's (taught in English)"
       },
-      "teach": ["en"],
-      "fields": ["it", "engineering", "business", "science"],
-      "majors": ["Informatics", "Data Engineering and Analytics", "AI in Biomedicine", "Management", "Management and Technology", "Mathematics", "Communications and Electronics Engineering", "Power Engineering"],
-      "tuition": { "min": 4600, "max": 6800, "currency": "EUR", "per": "semester", "year": 2027 },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "it",
+        "engineering",
+        "business",
+        "science"
+      ],
+      "majors": [
+        "Informatics",
+        "Data Engineering and Analytics",
+        "AI in Biomedicine",
+        "Management",
+        "Management and Technology",
+        "Mathematics",
+        "Communications and Electronics Engineering",
+        "Power Engineering"
+      ],
+      "tuition": {
+        "min": 4600,
+        "max": 6800,
+        "currency": "EUR",
+        "per": "semester",
+        "year": 2027
+      },
       "months": null,
-      "fee": { "amount": 75, "currency": "EUR" },
+      "fee": {
+        "amount": 75,
+        "currency": "EUR"
+      },
       "min_grade": null,
       "tests": [
-        { "test": "ielts", "min": 6.5 },
-        { "test": "toefl", "min": 88 }
+        {
+          "test": "ielts",
+          "min": 6.5
+        },
+        {
+          "test": "toefl",
+          "min": 88
+        }
       ],
       "tests_required": true,
       "tests_note": {
@@ -230,21 +423,40 @@
         "en": "IELTS Academic 6.5, TOEFL iBT 88 or Cambridge C1 Advanced / C2 Proficiency (grade A, B or C). TOEFL ITP and MyBest scores are not accepted. For some programs a previous degree taught in English is enough."
       },
       "school_years": null,
-      "funds": { "amount": 11904, "currency": "EUR" },
+      "funds": {
+        "amount": 11904,
+        "currency": "EUR"
+      },
       "docs": [
-        { "type": "passport", "required": true },
+        {
+          "type": "passport",
+          "required": true
+        },
         {
           "type": "uni_diploma",
           "required": true,
-          "translate": ["de", "en"],
+          "translate": [
+            "de",
+            "en"
+          ],
           "note": {
             "uz": "Hali bitirmagan bo'lsangiz, avval baholar ilovasini yuklaysiz. Qabuldan keyin notarial tasdiqlangan nusxa va tarjima qog'ozda beriladi.",
             "ru": "Если ещё не окончили, сначала загрузите выписку с оценками. После зачисления сдают заверенную копию и перевод на бумаге.",
             "en": "If you have not graduated yet, upload your transcript first. After admission a certified copy and the translation are handed in on paper."
           }
         },
-        { "type": "uni_transcript", "required": true, "translate": ["de", "en"] },
-        { "type": "language_cert", "required": true },
+        {
+          "type": "uni_transcript",
+          "required": true,
+          "translate": [
+            "de",
+            "en"
+          ]
+        },
+        {
+          "type": "language_cert",
+          "required": true
+        },
         {
           "type": "other",
           "required": true,
@@ -256,7 +468,13 @@
         }
       ],
       "intakes": [
-        { "term": "2027-10", "open": "2027-02-01", "close": "2027-05-31", "start": "2027-10-18", "sure": false }
+        {
+          "term": "2027-10",
+          "open": "2027-02-01",
+          "close": "2027-05-31",
+          "start": "2027-10-18",
+          "sure": false
+        }
       ],
       "result_weeks": null,
       "method": "portal",
@@ -282,14 +500,31 @@
         "ru": "Studienkolleg: подготовка перед бакалавриатом (на немецком)",
         "en": "Studienkolleg: preparation before a bachelor's (in German)"
       },
-      "teach": ["de"],
+      "teach": [
+        "de"
+      ],
       "fields": [],
-      "majors": ["T course (technical, mathematics, natural sciences)", "M course (medicine, biology)", "W course (business, social sciences)", "G course (humanities, arts)"],
-      "tuition": { "min": 0, "max": 0, "currency": "EUR", "per": "semester" },
+      "majors": [
+        "T course (technical, mathematics, natural sciences)",
+        "M course (medicine, biology)",
+        "W course (business, social sciences)",
+        "G course (humanities, arts)"
+      ],
+      "tuition": {
+        "min": 0,
+        "max": 0,
+        "currency": "EUR",
+        "per": "semester"
+      },
       "months": 12,
       "fee": null,
       "min_grade": null,
-      "tests": [{ "test": "cefr_de", "min": 4 }],
+      "tests": [
+        {
+          "test": "cefr_de",
+          "min": 4
+        }
+      ],
       "tests_required": true,
       "tests_note": {
         "uz": "Ariza uchun nemis tili B2 sertifikati kerak. Keyin kirish imtihoni bor: nemis tili, T, M va W kurslari uchun matematika ham.",
@@ -297,17 +532,44 @@
         "en": "You need a German B2 certificate to apply. Then there is an entrance exam: German, plus mathematics for the T, M and W courses."
       },
       "school_years": null,
-      "funds": { "amount": 11904, "currency": "EUR" },
+      "funds": {
+        "amount": 11904,
+        "currency": "EUR"
+      },
       "docs": [
-        { "type": "passport", "required": true },
-        { "type": "school_diploma", "required": true, "translate": ["de", "en"] },
-        { "type": "school_transcript", "required": true, "translate": ["de", "en"] },
+        {
+          "type": "passport",
+          "required": true
+        },
+        {
+          "type": "school_diploma",
+          "required": true,
+          "translate": [
+            "de",
+            "en"
+          ]
+        },
+        {
+          "type": "school_transcript",
+          "required": true,
+          "translate": [
+            "de",
+            "en"
+          ]
+        },
         {
           "type": "cv",
           "required": true,
-          "note": { "uz": "Nemis tilida.", "ru": "На немецком языке.", "en": "In German." }
+          "note": {
+            "uz": "Nemis tilida.",
+            "ru": "На немецком языке.",
+            "en": "In German."
+          }
         },
-        { "type": "language_cert", "required": true },
+        {
+          "type": "language_cert",
+          "required": true
+        },
         {
           "type": "uni_transcript",
           "required": false,
@@ -319,13 +581,23 @@
         }
       ],
       "intakes": [
-        { "term": "2027-04", "open": "2026-11-15", "close": "2027-01-15", "sure": false },
-        { "term": "2027-10", "open": "2027-05-15", "close": "2027-07-15", "sure": false }
+        {
+          "term": "2027-04",
+          "open": "2026-11-15",
+          "close": "2027-01-15",
+          "sure": false
+        },
+        {
+          "term": "2027-10",
+          "open": "2027-05-15",
+          "close": "2027-07-15",
+          "sure": false
+        }
       ],
       "result_weeks": null,
       "method": "portal",
       "apply_url": "https://www.tum.de/en/studies/application/other-forms-of-study/preparatory-study-at-the-studienkolleg",
-      "interview": "no",
+      "interview": "",
       "scholarship": null,
       "notes": {
         "uz": "Attestati Germaniyada to'g'ridan-to'g'ri tan olinmaydigan o'zbek abituriyentlari uchun asosiy yo'l. Ariza uni-assist orqali emas, to'g'ridan-to'g'ri TUMga beriladi. Faqat bitta kurs tanlanadi. O'qish bepul, universitet yig'imi to'lanadi. Oxirida Feststellungsprüfung topshiriladi. Viza uchun yopiq hisobda 11 904 yevro kerak, bu summa 2027 yilda oshishi mumkin.",

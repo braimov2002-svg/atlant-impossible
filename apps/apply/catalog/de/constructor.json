@@ -1,0 +1,224 @@
+{
+  "slug": "constructor",
+  "name": "Constructor University Bremen",
+  "name_local": "Constructor University",
+  "country": "DE",
+  "city": "Bremen",
+  "kind": "private",
+  "website": "https://constructor.university/",
+  "aliases": [
+    "Constructor",
+    "Constructor University",
+    "Konstruktor",
+    "Konstruktor universiteti",
+    "Konstraktor universiteti",
+    "Jacobs University",
+    "Jacobs University Bremen",
+    "Yakobs universiteti",
+    "Конструктор",
+    "Конструктор университети",
+    "Констрактор",
+    "Якобс университети",
+    "Бремен"
+  ],
+  "qs_rank": null,
+  "about": {
+    "uz": "Bremendagi xususiy universitet. O'qish ingliz tilida, talabalar kampusdagi yotoqxonada yashashi mumkin.",
+    "ru": "Частный университет в Бремене. Учёба на английском, студенты могут жить в общежитии на кампусе.",
+    "en": "A private university in Bremen. Teaching is in English and students can live in housing on campus."
+  },
+  "accept": {
+    "high": false,
+    "note": null
+  },
+  "sources": [
+    {
+      "url": "https://constructor.university/admission-aid/application-information-undergraduate",
+      "title": "Constructor University: Application Information Undergraduate",
+      "official": true
+    },
+    {
+      "url": "https://constructor.university/programs/undergraduate-education/faq-undergraduate-study",
+      "title": "Constructor University: FAQ - Undergraduate Study",
+      "official": true
+    },
+    {
+      "url": "https://constructor.university/sites/default/files/2026-10/2027_CU_Fact_Sheet_Bachelor_Cost_of_Attendance.pdf",
+      "title": "Constructor University: 2027-2028 Cost of attendance, Bachelor programs",
+      "official": true
+    },
+    {
+      "url": "https://constructor.university/admission-aid/financing-undergraduate",
+      "title": "Constructor University: Financing for undergraduates",
+      "official": true
+    },
+    {
+      "url": "https://constructor.university/sites/default/files/2026-08/EFY%20Handbook%202026-27.pdf",
+      "title": "Constructor University: English Foundation Year Program Handbook 2026",
+      "official": true
+    },
+    {
+      "url": "https://degreefuel.com/international-students/germany-blocked-account-amount-2027/",
+      "title": "Germany Blocked Account for 2027: The €11,904 Amount",
+      "official": false
+    }
+  ],
+  "checked_at": "2026-12-22",
+  "programs": [
+    {
+      "code": "bachelor-en",
+      "level": "bachelor",
+      "name": {
+        "uz": "Bakalavr (ingliz tilida)",
+        "ru": "Бакалавриат (на английском)",
+        "en": "Bachelor's (taught in English)"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "it",
+        "engineering",
+        "science"
+      ],
+      "majors": [
+        "Computer Science",
+        "Industrial Engineering & Management",
+        "Biochemistry and Cell Biology"
+      ],
+      "tuition": {
+        "min": 11925,
+        "max": 11925,
+        "currency": "EUR",
+        "per": "semester",
+        "year": 2027
+      },
+      "months": null,
+      "fee": null,
+      "min_grade": null,
+      "tests": [
+        {
+          "test": "ielts",
+          "min": 6.5
+        }
+      ],
+      "tests_required": null,
+      "tests_note": {
+        "uz": "TOEFL iBT, MET va Cambridge imtihonlari ham qabul qilinadi. Kamida 6 yil faqat ingliz tilida o'qigan bo'lsangiz, sertifikat kerak emas.",
+        "ru": "Принимают также TOEFL iBT, MET и экзамены Cambridge. Если вы не менее 6 лет учились только на английском, сертификат не нужен.",
+        "en": "TOEFL iBT, MET and Cambridge exams are accepted too. No certificate is needed if you were taught only in English for at least 6 years."
+      },
+      "school_years": null,
+      "funds": {
+        "amount": 11904,
+        "currency": "EUR"
+      },
+      "docs": [
+        {
+          "type": "passport",
+          "required": true
+        },
+        {
+          "type": "school_diploma",
+          "required": true
+        },
+        {
+          "type": "school_transcript",
+          "required": true
+        },
+        {
+          "type": "language_cert",
+          "required": true
+        }
+      ],
+      "intakes": [
+        {
+          "term": "2027-09",
+          "open": "2026-10-01",
+          "close": "2027-07-31",
+          "sure": true
+        }
+      ],
+      "result_weeks": 4,
+      "method": "portal",
+      "apply_url": "https://constructor.university/admission-aid/application-information-undergraduate",
+      "interview": "",
+      "scholarship": {
+        "uz": "Barcha abituriyentlar maktab baholariga qarab beriladigan stipendiyaga avtomatik ko'rib chiqiladi: 10 000 yevrogacha.",
+        "ru": "Всех поступающих автоматически рассматривают на стипендию по школьным оценкам: до 10 000 евро.",
+        "en": "Every applicant is considered for a scholarship based on school grades: up to 10,000 euros."
+      },
+      "notes": {
+        "uz": "Ro'yxatga olish to'lovi Yevropa Ittifoqidan tashqaridan kelganlar uchun 940 yevro. Kampusda ikki kishilik xona sentabrdan maygacha 4 000 yevro. Erta qabul 2027 yil 1-fevralgacha, keyin arizalar 31-iyulgacha navbat bilan ko'riladi. Javob odatda 2–4 haftada. Viza uchun yopiq hisobda 11 904 yevro kerak, bu summa 2027 yilda oshishi mumkin.",
+        "ru": "Регистрационный сбор для студентов не из ЕС 940 евро. Место в общей комнате на кампусе с сентября по май 4 000 евро. Ранний приём до 1 февраля 2027 года, дальше заявки рассматривают по очереди до 31 июля. Ответ обычно через 2–4 недели. Для визы нужно 11 904 евро на блокированном счёте, в 2027 году сумма может вырасти.",
+        "en": "The enrolment fee for non-EU students is 940 euros. A shared room on campus costs 4,000 euros from September to May. Early admission runs until 1 February 2027; after that applications are reviewed in turn until 31 July. The answer usually comes in 2 to 4 weeks. The visa needs 11,904 euros in a blocked account; this may rise in 2027."
+      },
+      "confidence": "official"
+    },
+    {
+      "code": "foundation",
+      "level": "foundation",
+      "name": {
+        "uz": "Tayyorlov yili (English Foundation Year)",
+        "ru": "Подготовительный год (English Foundation Year)",
+        "en": "English Foundation Year"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [],
+      "tuition": null,
+      "months": null,
+      "fee": null,
+      "min_grade": null,
+      "tests": [
+        {
+          "test": "ielts",
+          "min": 3.5
+        }
+      ],
+      "tests_required": null,
+      "tests_note": null,
+      "school_years": null,
+      "funds": {
+        "amount": 11904,
+        "currency": "EUR"
+      },
+      "docs": [
+        {
+          "type": "passport",
+          "required": true
+        },
+        {
+          "type": "school_diploma",
+          "required": true
+        },
+        {
+          "type": "school_transcript",
+          "required": true
+        },
+        {
+          "type": "language_cert",
+          "required": true
+        }
+      ],
+      "intakes": [
+        {
+          "term": "2027-09",
+          "sure": false
+        }
+      ],
+      "result_weeks": 4,
+      "method": "portal",
+      "apply_url": "https://constructor.university/admission-aid/application-information-undergraduate",
+      "interview": "",
+      "scholarship": null,
+      "notes": {
+        "uz": "Ingliz tili darajasi yoki maktab ta'limi bakalavrga hali yetmaydiganlar uchun. 2027 yil bahorida boshlash uchun ariza 2026 yil 31-dekabrgacha qabul qilinadi.",
+        "ru": "Для тех, кому пока не хватает английского или школьной подготовки для бакалавриата. Чтобы начать весной 2027 года, заявку подают до 31 декабря 2026 года.",
+        "en": "For those whose English or schooling is not yet enough for a bachelor's. To start in spring 2027, apply by 31 December 2026."
+      },
+      "confidence": "official"
+    }
+  ]
+}

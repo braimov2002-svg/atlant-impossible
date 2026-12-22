@@ -65,7 +65,7 @@
       "tests": [],
       "tests_required": false,
       "tests_note": {
-        "uz": "Hujjatlar ro'yxatida til sertifikati yo'q. Darajangizni (1–6) kurs oldidan joylashtirish testi aniqlaydi.",
+        "uz": "Hujjatlar ro'yxatida til sertifikati yo'q. Darajangiz (1–6) kurs boshlanishidan oldingi test bilan aniqlanadi.",
         "ru": "В списке документов языкового сертификата нет. Уровень (1–6) определяет тест перед началом курса.",
         "en": "The list of documents has no language certificate. A placement test before the course decides your level (1–6)."
       },
@@ -235,9 +235,9 @@
           "required": true,
           "later": true,
           "note": {
-            "uz": "D-2 viza uchun: bir yillik o'qish va yashash puli, universitet viza sahifasida 20 000 000 von.",
-            "ru": "Для визы D-2: деньги на год учёбы и жизни, на странице университета о визах указано 20 000 000 вон.",
-            "en": "For the D-2 visa: money for a year of study and living, 20,000,000 won on the university's visa page."
+            "uz": "D-2 viza uchun: bir yillik o'qish va yashash puli. Universitetning eski viza sahifasida 20 000 000 von yozilgan, aniq summani elchixonadan so'rang.",
+            "ru": "Для визы D-2: деньги на год учёбы и жизни. На старой странице университета о визах указано 20 000 000 вон, точную сумму уточните в посольстве.",
+            "en": "For the D-2 visa: money for a year of study and living. The university's older visa page says 20,000,000 won; ask the embassy for the exact amount."
           }
         }
       ],
@@ -254,9 +254,9 @@
         "en": "Korean government scholarship (GKS) through the embassy: 8 semesters free and 1,200,000 won a month. It starts with a Korean course, and you must pass TOPIK 3 within a year."
       },
       "notes": {
-        "uz": "O'zi ham, ota-onasi ham Koreya fuqarosi bo'lmaganlar uchun. To'lovdan keyin yo'nalishni almashtirib bo'lmaydi. Suhbat bu yo'lda yo'q, san'at yo'nalishlarida portfolio yoki imtihon bo'lishi mumkin. Ingliz tilida darslar bor-yo'qligini fakultetdan so'rang. Semestr narxi: gumanitar va ijtimoiy 2 442 000 von, muhandislik 2 998 000 von, eng yuqorisi tibbiyot. Xorijliklar uchun 글로벌인재학부 bo'limi faqat kuzgi qabulda ochiladi.",
-        "ru": "Для тех, кто сам и чьи родители не граждане Кореи. После оплаты сменить направление нельзя. Собеседования на этом пути нет, в искусстве бывают портфолио или экзамен. Есть ли занятия на английском, спросите у факультета. Семестр: гуманитарные и социальные 2 442 000 вон, инженерия 2 998 000 вон, выше всего медицина. Отделение 글로벌인재학부 для иностранцев набирает только осенью.",
-        "en": "For applicants who are not Korean citizens and whose parents are not either. The department cannot be changed after you pay. No interview on this route, but arts may ask for a portfolio or a test. Ask the department if it has classes in English. A semester: humanities and social sciences 2,442,000 won, engineering 2,998,000 won, medicine the most. The department for foreigners, 글로벌인재학부, admits only in the autumn round."
+        "uz": "O'zi ham, ota-onasi ham Koreya fuqarosi bo'lmaganlar uchun. To'lovdan keyin yo'nalishni almashtirib bo'lmaydi. Bu yo'lda umumiy suhbat yo'q, lekin san'at yo'nalishlarida portfolio, imtihon yoki suhbat bo'lishi mumkin. Ingliz tilida darslar bor-yo'qligini fakultetdan so'rang. 2026-yil jadvalida bir semestr: gumanitar va ijtimoiy 2 442 000 von, muhandislik 2 998 000 von, klinik tibbiyot 5 038 000 von. Xorijliklar uchun 글로벌인재학부 bo'limi faqat kuzgi qabulda ochiladi. Hujjatlar ro'yxati oldingi yillar qo'llanmalaridan, ariza oldidan yangisini tekshiring.",
+        "ru": "Для тех, кто сам не гражданин Кореи и чьи родители тоже не граждане Кореи. После оплаты сменить направление нельзя. Общего собеседования на этом пути нет, но на творческих направлениях возможны портфолио, экзамен или собеседование. Спросите у факультета, есть ли занятия на английском. Семестр по таблице 2026 года: гуманитарные и социальные 2 442 000 вон, инженерия 2 998 000 вон, клиническая медицина 5 038 000 вон. Отделение 글로벌인재학부 для иностранцев набирает только осенью. Список документов взят из руководств прошлых лет, перед подачей проверьте новый.",
+        "en": "For applicants who are not Korean citizens and whose parents are not either. The department cannot be changed after you pay. No general interview on this route, but arts may ask for a portfolio, a test or an interview. Ask the department if it has classes in English. A semester in the 2026 table: humanities and social sciences 2,442,000 won, engineering 2,998,000 won, clinical medicine 5,038,000 won. The department for foreigners, 글로벌인재학부, admits only in the autumn round. The document list comes from earlier years' guides, so check the new one before you apply."
       },
       "confidence": "official"
     },
@@ -343,9 +343,9 @@
           "required": true,
           "later": true,
           "note": {
-            "uz": "D-2 viza uchun: bir yillik o'qish va yashash puli, universitet viza sahifasida 20 000 000 von.",
-            "ru": "Для визы D-2: деньги на год учёбы и жизни, на странице университета о визах указано 20 000 000 вон.",
-            "en": "For the D-2 visa: money for a year of study and living, 20,000,000 won on the university's visa page."
+            "uz": "D-2 viza uchun: bir yillik o'qish va yashash puli. Universitetning eski viza sahifasida 20 000 000 von yozilgan, aniq summani elchixonadan so'rang.",
+            "ru": "Для визы D-2: деньги на год учёбы и жизни. На старой странице университета о визах указано 20 000 000 вон, точную сумму уточните в посольстве.",
+            "en": "For the D-2 visa: money for a year of study and living. The university's older visa page says 20,000,000 won; ask the embassy for the exact amount."
           }
         }
       ],
@@ -363,7 +363,7 @@
       },
       "notes": {
         "uz": "O'zi ham, ota-onasi ham Koreya fuqarosi bo'lmaganlar uchun. Semestr narxi: gumanitar 3 109 000 von, muhandislik 3 828 000 von, klinik tibbiyot 5 962 000 von. Birinchi semestrda qo'shimcha 169 000 von kirish to'lovi. Kunduzgi MBA alohida: 10 782 500 von. Mart uchun dastlabki natija oktabr o'rtasida chiqqan.",
-        "ru": "Для тех, кто сам и чьи родители не граждане Кореи. Семестр: гуманитарные 3 109 000 вон, инженерия 3 828 000 вон, клиническая медицина 5 962 000 вон. В первом семестре ещё вступительный взнос 169 000 вон. Дневная MBA отдельно: 10 782 500 вон. Предварительные результаты на март вышли в середине октября.",
+        "ru": "Для тех, кто сам не гражданин Кореи и чьи родители тоже не граждане Кореи. Семестр: гуманитарные 3 109 000 вон, инженерия 3 828 000 вон, клиническая медицина 5 962 000 вон. В первом семестре ещё вступительный взнос 169 000 вон. Дневная MBA отдельно: 10 782 500 вон. Предварительные результаты на март вышли в середине октября.",
         "en": "For applicants who are not Korean citizens and whose parents are not either. A semester: humanities 3,109,000 won, engineering 3,828,000 won, clinical medicine 5,962,000 won. The first semester adds a 169,000 won admission fee. The full-time MBA is separate: 10,782,500 won. Preliminary results for March came out in mid-October."
       },
       "confidence": "official"

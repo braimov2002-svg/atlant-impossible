@@ -1,0 +1,67 @@
+{
+  "slug": "ajou",
+  "name": "Ajou University",
+  "name_local": "아주대학교",
+  "country": "KR",
+  "city": "Suwon",
+  "kind": "private",
+  "website": "https://www.ajou.ac.kr/",
+  "aliases": ["ajou", "ajou universiteti", "ajou university", "aju", "ajoo", "аджу", "ажу", "аджоу", "ачжу", "университет аджу", "아주", "아주대", "아주대학교"],
+  "qs_rank": null,
+  "about": {
+    "uz": "Seuldan janubdagi Suwon shahridagi xususiy universitet. Muhandislik va tibbiyot yo'nalishlari bor.",
+    "ru": "Частный университет в городе Сувон, к югу от Сеула. Есть инженерные и медицинские направления.",
+    "en": "Private university in Suwon, south of Seoul, with engineering and medical schools."
+  },
+  "accept": {"high": false},
+  "sources": [
+    {
+      "url": "https://www.ajou.ac.kr/iadmissions_en/undergraduate/qualification.do",
+      "title": "International Admissions: Eligibility & Admission Schedule",
+      "official": true
+    },
+    {"url": "https://www.ajou.ac.kr/iadmissions_en/undergraduate/scholarship.do", "title": "International Admissions: Scholarship", "official": true},
+    {
+      "url": "https://www.ajou.ac.kr/iadmissions/undergraduate/guideline.do",
+      "title": "Admission guides and online application (모집요강 및 온라인지원)",
+      "official": true
+    },
+    {"url": "https://www.ajou.ac.kr/iadmissions/undergraduate/faqs.do", "title": "International Admissions: FAQs", "official": true}
+  ],
+  "checked_at": "2026-12-22",
+  "programs": [
+    {
+      "code": "bachelor-ko",
+      "level": "bachelor",
+      "name": {"uz": "Bakalavr, koreys tilida", "ru": "Бакалавриат на корейском языке", "en": "Bachelor's, Korean track"},
+      "teach": ["ko"],
+      "fields": ["business", "it", "engineering", "science", "humanities", "social"],
+      "tuition": null,
+      "months": 48,
+      "fee": null,
+      "min_grade": null,
+      "tests": [{"test": "topik", "min": 3}],
+      "tests_required": false,
+      "tests_note": {
+        "uz": "TOPIK bo'lmasa, Ajou universitetining o'z koreys tili imtihonini topshirib kirish mumkin. Koreyadagi til kursining 3-darajasi yoki Sejong instituti sertifikati (Intermediate 3B va yuqori) ham bo'ladi.",
+        "ru": "Без TOPIK можно сдать собственный экзамен Аджу по корейскому. Подойдут и 3-й уровень языкового курса в Корее или сертификат Института Седжон (Intermediate 3B и выше).",
+        "en": "Without TOPIK you can take Ajou's own Korean test. Level 3 of a language course in Korea or a King Sejong Institute certificate (Intermediate 3B or higher) also counts."
+      },
+      "school_years": null,
+      "funds": null,
+      "docs": [],
+      "intakes": [{"term": "2027-03", "open": "2026-09-28", "close": "2026-11-20", "docs_by": "2026-11-20", "result": "2026-12-31", "start": null, "sure": true}],
+      "result_weeks": null,
+      "method": "portal",
+      "apply_url": "https://www.ajou.ac.kr/iadmissions/undergraduate/guideline.do",
+      "interview": "",
+      "scholarship": {
+        "uz": "Birinchi semestr uchun chegirma: TOPIK 6 — 100%, TOPIK 5 — 70%, TOPIK 4 — 50%, TOPIK 3 — 30%.",
+        "ru": "Скидка на первый семестр: TOPIK 6 — 100 %, TOPIK 5 — 70 %, TOPIK 4 — 50 %, TOPIK 3 — 30 %.",
+        "en": "First-semester discount: TOPIK 6 100%, TOPIK 5 70%, TOPIK 4 50%, TOPIK 3 30%."
+      },
+      "notes": null,
+      "confidence": "official"
+    }
+  ]
+}

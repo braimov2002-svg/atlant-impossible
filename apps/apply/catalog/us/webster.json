@@ -1,0 +1,167 @@
+{
+  "slug": "webster",
+  "name": "Webster University",
+  "country": "US",
+  "city": "St. Louis",
+  "kind": "private",
+  "website": "https://www.webster.edu",
+  "aliases": ["webster", "vebster", "uebster", "vebster universiteti", "webster universiteti", "вебстер", "уэбстер", "вебстер университети", "вебстерский университет", "университет вебстера", "webster st louis", "st. louis", "sent-luis", "сент-луис"],
+  "qs_rank": null,
+  "about": {
+    "uz": "Missuri shtatining Sent-Luis shahri yonidagi xususiy universitet. Toshkentda ham kampusi bor. Bu sahifa AQShdagi asosiy kampus haqida.",
+    "ru": "Частный университет рядом с Сент-Луисом, штат Миссури. Есть кампус и в Ташкенте. Здесь описан главный кампус в США.",
+    "en": "A private university next to St. Louis, Missouri. It also has a campus in Tashkent. This page is about the main campus in the US."
+  },
+  "accept": { "high": false },
+  "sources": [
+    { "url": "https://www.webster.edu/admissions/international/international-admission-process.php", "title": "International Admissions Process", "official": true },
+    { "url": "https://www.webster.edu/admissions/undergraduate/tuition.php", "title": "Undergraduate Tuition and Costs 2026-2027", "official": true },
+    { "url": "https://www.webster.edu/catalog/current/undergraduate-catalog/admission.html", "title": "Undergraduate Catalog: Admission", "official": true },
+    { "url": "https://www.webster.edu/catalog/current/undergraduate-catalog/tuition-fees-financial.html", "title": "Undergraduate Catalog: Tuition, Fees, Refunds and Financial Information", "official": true },
+    { "url": "https://www.webster.edu/catalog/current/undergraduate-catalog/financial-information.html", "title": "Undergraduate Catalog: scholarships", "official": true },
+    { "url": "https://www.webster.edu/catalog/current/graduate-catalog/admission.html", "title": "Graduate Catalog: Admission", "official": true }
+  ],
+  "checked_at": "2026-12-22",
+  "programs": [
+    {
+      "code": "bachelor-en",
+      "level": "bachelor",
+      "name": { "uz": "Bakalavr (ingliz tilida)", "ru": "Бакалавриат (на английском)", "en": "Bachelor's (in English)" },
+      "teach": ["en"],
+      "fields": ["humanities", "social", "design"],
+      "tuition": { "min": 33360, "max": 38780, "currency": "USD", "per": "year", "year": 2026 },
+      "months": null,
+      "fee": null,
+      "min_grade": null,
+      "tests": [
+        { "test": "ielts", "min": 6 },
+        { "test": "toefl", "min": 80 },
+        { "test": "duolingo", "min": 110 }
+      ],
+      "tests_required": true,
+      "tests_note": {
+        "uz": "Sertifikat oxirgi 2 yil ichida olingan bo'lsin. Yangi shkaladagi TOEFL: 4. Pearson, Cambridge, Password va iTEP ham qabul qilinadi.",
+        "ru": "Сертификат должен быть получен за последние 2 года. TOEFL по новой шкале: 4. Принимают также Pearson, Cambridge, Password и iTEP.",
+        "en": "The certificate must be from the last 2 years. TOEFL on the new scale: 4. Pearson, Cambridge, Password and iTEP are accepted too."
+      },
+      "school_years": null,
+      "funds": { "amount": 47609, "currency": "USD" },
+      "docs": [
+        {
+          "type": "school_transcript",
+          "required": true,
+          "note": {
+            "uz": "Magistraturada tasdiqlangan inglizcha tarjima so'raladi. Bakalavr uchun tarjima qoidasini Websterdan aniqlashtiring.",
+            "ru": "Для магистратуры нужен заверенный перевод на английский. Правило для бакалавриата уточните в Webster.",
+            "en": "For a master's, a certified English translation is required. Ask Webster about the rule for a bachelor's."
+          }
+        },
+        { "type": "language_cert", "required": true },
+        {
+          "type": "bank_statement",
+          "required": true,
+          "later": true,
+          "note": {
+            "uz": "I-20 (viza uchun hujjat) uchun: kamida bir o'quv yilining o'qish va yashash puli.",
+            "ru": "Для I-20 (документ для визы): деньги на учёбу и жизнь минимум на один учебный год.",
+            "en": "For the I-20 (the document for the visa): money for study and living for at least one academic year."
+          }
+        }
+      ],
+      "intakes": [
+        { "term": "2027-08", "open": null, "close": "2027-06-01", "docs_by": null, "result": null, "start": null, "sure": false }
+      ],
+      "result_weeks": null,
+      "method": "portal",
+      "apply_url": "https://www.webster.edu/admissions/international/international-admission-process.php",
+      "interview": "",
+      "scholarship": {
+        "uz": "Xalqaro talabalar uchun International Academic Scholarship: baho, ariza va insho bo'yicha, o'qish oxirigacha beriladi. Ariza 1-martgacha.",
+        "ru": "International Academic Scholarship для иностранных студентов: по оценкам, заявке и эссе, на весь срок учёбы. Заявка до 1 марта.",
+        "en": "International Academic Scholarship for international students: based on grades, an application and an essay, for the whole programme. Apply by 1 March."
+      },
+      "notes": {
+        "uz": "Narx semestriga 13–18 kredit uchun; Konservatoriya yo'nalishlari 38 780 dollar. F-1 vizasi bilan keladiganlar 6 500 dollar depozit to'laydi, u qaytarilmaydi. Ko'pincha o'rtacha bahosi 3.0 (Amerikaning 4 ballik tizimida) bo'lganlar qabul qilinadi, 2.5 dan boshlab ham jiddiy ko'rib chiqiladi. Hisobda ko'rsatiladigan pul: 33 360 o'qish, 13 000 yashash, 1 249 sug'urta.",
+        "ru": "Цена — за 13–18 кредитов в семестр; программы Консерватории стоят 38 780 долларов. Студенты с визой F-1 платят депозит 6 500 долларов, он не возвращается. Чаще всего принимают со средним баллом 3.0 (по американской 4-балльной шкале), от 2.5 тоже серьёзно рассматривают. Сумма на счёте: 33 360 учёба, 13 000 жизнь, 1 249 страховка.",
+        "en": "The price is for 13–18 credits a semester; Conservatory programmes cost $38,780. F-1 students pay a $6,500 deposit that is not refunded. Those most likely to get in have an average of 3.0 (on the US 4-point scale); from 2.5 you are still seriously considered. Money to show: $33,360 tuition, $13,000 living, $1,249 insurance."
+      },
+      "confidence": "official"
+    },
+    {
+      "code": "master-en",
+      "level": "master",
+      "name": { "uz": "Magistratura (ingliz tilida)", "ru": "Магистратура (на английском)", "en": "Master's (in English)" },
+      "teach": ["en"],
+      "fields": ["humanities", "social"],
+      "tuition": null,
+      "months": null,
+      "fee": { "amount": 50, "currency": "USD" },
+      "min_grade": 62.5,
+      "tests": [
+        { "test": "ielts", "min": 6 },
+        { "test": "toefl", "min": 80 },
+        { "test": "duolingo", "min": 120 }
+      ],
+      "tests_required": true,
+      "tests_note": {
+        "uz": "Sertifikat oxirgi 2 yil ichida olingan bo'lsin. Duolingo: katalogda 120, xalqaro qabul sahifasida 110 yozilgan.",
+        "ru": "Сертификат должен быть получен за последние 2 года. Duolingo: в каталоге указано 120, на странице для иностранцев — 110.",
+        "en": "The certificate must be from the last 2 years. Duolingo: the catalog says 120, the international admissions page says 110."
+      },
+      "school_years": null,
+      "funds": null,
+      "docs": [
+        {
+          "type": "uni_transcript",
+          "required": true,
+          "translate": ["en"],
+          "note": {
+            "uz": "Universitetning o'zi yuboradi yoki universitet muhrlagan konvertda topshiriladi.",
+            "ru": "Отправляет сам университет или сдаётся в конверте, запечатанном университетом.",
+            "en": "Sent by your university itself or handed in in an envelope sealed by it."
+          }
+        },
+        { "type": "language_cert", "required": true },
+        {
+          "type": "motivation",
+          "required": true,
+          "note": {
+            "uz": "300–500 so'zli insho yoki rezyume.",
+            "ru": "Эссе на 300–500 слов или резюме.",
+            "en": "An essay of 300–500 words or a CV."
+          }
+        },
+        {
+          "type": "passport",
+          "required": true,
+          "note": { "uz": "Asosiy sahifa nusxasi.", "ru": "Копия главной страницы.", "en": "Copy of the main page." }
+        },
+        {
+          "type": "bank_statement",
+          "required": true,
+          "later": true,
+          "note": {
+            "uz": "I-20 (viza uchun hujjat) uchun: kamida bir o'quv yilining o'qish va yashash puli.",
+            "ru": "Для I-20 (документ для визы): деньги на учёбу и жизнь минимум на один учебный год.",
+            "en": "For the I-20 (the document for the visa): money for study and living for at least one academic year."
+          }
+        }
+      ],
+      "intakes": [
+        { "term": "2027-08", "open": null, "close": "2027-06-01", "docs_by": null, "result": null, "start": null, "sure": false },
+        { "term": "2027-10", "open": null, "close": "2027-08-15", "docs_by": null, "result": null, "start": null, "sure": false }
+      ],
+      "result_weeks": null,
+      "method": "portal",
+      "apply_url": "https://www.webster.edu/admissions/international/international-admission-process.php",
+      "interview": "",
+      "scholarship": null,
+      "notes": {
+        "uz": "Bakalavr bahosi 4.0 dan kamida 2.5; chet el diplomidagi bahoni Webster o'zi hisoblaydi. F-1 vizasi bilan keladiganlar 6 500 dollar depozit to'laydi, u qaytarilmaydi.",
+        "ru": "Средний балл бакалавриата не ниже 2.5 из 4.0; оценки иностранного диплома Webster пересчитывает сам. Студенты с визой F-1 платят депозит 6 500 долларов, он не возвращается.",
+        "en": "Bachelor's average of at least 2.5 of 4.0; Webster converts the grades of a foreign diploma itself. F-1 students pay a $6,500 deposit that is not refunded."
+      },
+      "confidence": "official"
+    }
+  ]
+}

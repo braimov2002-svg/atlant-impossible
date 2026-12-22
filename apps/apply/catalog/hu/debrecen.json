@@ -42,7 +42,7 @@
     },
     {
       "url": "https://edu.unideb.hu/p/application-procedure",
-      "title": "University of Debrecen: Application procedure (documents, language)",
+      "title": "University of Debrecen: Application procedure 2024/25 (documents, language)",
       "official": true
     },
     {
@@ -62,7 +62,7 @@
     },
     {
       "url": "https://edu.unideb.hu/p/university-of-debrecen-international-scholarship",
-      "title": "University of Debrecen International Scholarship",
+      "title": "University of Debrecen International Scholarship (call of 2023/24)",
       "official": true
     },
     {
@@ -111,7 +111,7 @@
       ],
       "majors": [
         "Business Administration and Management BSc",
-        "Commerce and Marketing BA",
+        "Commerce and Marketing",
         "Business Informatics BSc",
         "Computer Science BSc",
         "Civil Engineering BSc",
@@ -124,7 +124,7 @@
         "Physiotherapy BSc",
         "Health Care and Disease Prevention (Public Health) BSc",
         "English and American Studies BA",
-        "Communication and Media Studies BA"
+        "Communication and Media Studies"
       ],
       "tuition": {
         "min": 6500,
@@ -151,9 +151,9 @@
       ],
       "tests_required": false,
       "tests_note": {
-        "uz": "Ingliz tili B2 bo'lishi kerak. Sertifikat shart emas: onlayn suhbatda ham tekshirishadi. Ingliz va amerika filologiyasiga IELTS 6.0 kerak.",
-        "ru": "Нужен английский B2. Сертификат не обязателен: уровень могут проверить на онлайн-собеседовании. Для англистики и американистики нужен IELTS 6.0.",
-        "en": "You need English at B2. A certificate is not compulsory: they can check it in an online interview. English and American Studies asks for IELTS 6.0."
+        "uz": "Ingliz tili B2 bo'lishi kerak. Sertifikat shart emas: onlayn suhbatda ham tekshirishadi (universitetning 2024/25 yilgi sahifasidan, topshirishdan oldin qayta tekshiring). Ingliz va amerika filologiyasiga IELTS 6.0 kerak.",
+        "ru": "Нужен английский B2. Сертификат не обязателен: уровень могут проверить на онлайн-собеседовании (по странице университета за 2024/25 год, перед подачей проверьте ещё раз). Для англистики и американистики нужен IELTS 6.0.",
+        "en": "You need English at B2. A certificate is not compulsory: they can check it in an online interview (from the university's 2024/25 page, so check again before you apply). English and American Studies asks for IELTS 6.0."
       },
       "school_years": null,
       "funds": null,
@@ -239,8 +239,8 @@
         "en": "From the 2nd year there is up to 20% off tuition. Science and agriculture students had a university scholarship with 30–90% off the first year (check the site for the new terms). A separate route is the Stipendium Hungaricum scholarship."
       },
       "notes": {
-        "uz": "Arizadan tashqari kirish imtihoni uchun 350 AQSh dollari to'lanadi. Muhandislikda (masalan, Civil Engineering) matematika va fizikadan imtihon bor. Narx 2027/28 yil uchun; sug'urta va tibbiy ko'rik narxga kiradi. Ba'zi yo'nalishlarning o'z sahifasida boshqa narx yozilgan (masalan, Public Health 6000), topshirishdan oldin so'rang.",
-        "ru": "Кроме сбора за заявление платят 350 долларов за вступительный экзамен. На инженерии (например, Civil Engineering) сдают математику и физику. Цена на 2027/28 год, в неё входят страховка и медосмотр. На страницах некоторых направлений указана другая цена (например, Public Health 6000), уточните перед подачей.",
+        "uz": "Ariza to'lovidan tashqari kirish imtihoni uchun 350 AQSh dollari to'lanadi. Muhandislikda (masalan, Civil Engineering) matematika va fizikadan imtihon bor. Narx 2027/28 o'quv yili uchun; sug'urta va tibbiy ko'rik narxga kiradi. Ba'zi yo'nalishlarning o'z sahifasida boshqa narx yozilgan (masalan, Public Health 6000), topshirishdan oldin so'rang.",
+        "ru": "Кроме сбора за заявление платят 350 долларов за вступительный экзамен. На инженерии (например, Civil Engineering) сдают математику и физику. Цена на 2027/28 учебный год, в неё входят страховка и медосмотр. На страницах некоторых направлений указана другая цена (например, Public Health 6000), уточните перед подачей.",
         "en": "Besides the application fee you pay USD 350 for the entrance procedure. Engineering (for example Civil Engineering) has exams in mathematics and physics. Prices are for 2027/28 and include health insurance and a medical check-up. Some programme pages show another price (for example Public Health 6,000), so ask before you apply."
       },
       "confidence": "official"
@@ -285,9 +285,9 @@
       ],
       "tests_required": false,
       "tests_note": {
-        "uz": "Ingliz tili B2 bo'lishi kerak. Universitetda IELTS yoki TOEFL shart emas, til darajasi suhbatda ham tekshiriladi.",
-        "ru": "Нужен английский B2. IELTS или TOEFL в университете не обязателен, уровень проверяют и на собеседовании.",
-        "en": "You need English at B2. IELTS or TOEFL is not compulsory at this university; the level can also be checked in an interview."
+        "uz": "Ingliz tili B2 bo'lishi kerak. Universitetda IELTS yoki TOEFL shart emas, til darajasi suhbatda ham tekshiriladi (universitetning 2024/25 yilgi sahifasidan, topshirishdan oldin qayta tekshiring).",
+        "ru": "Нужен английский B2. IELTS или TOEFL в университете не обязателен, уровень проверяют и на собеседовании (по странице университета за 2024/25 год, перед подачей проверьте ещё раз).",
+        "en": "You need English at B2. IELTS or TOEFL is not compulsory at this university; the level can also be checked in an interview (from the university's 2024/25 page, so check again before you apply)."
       },
       "school_years": null,
       "funds": null,
@@ -430,7 +430,7 @@
       },
       "min_grade": null,
       "tests": [],
-      "tests_required": false,
+      "tests_required": null,
       "tests_note": {
         "uz": "Til darajasi yo'nalishga qarab har xil: English Studies uchun C1 (IELTS 7.0), Instruction of English as a Foreign Language uchun IELTS 8.0. Boshqa yo'nalishlarniki o'z sahifasida yozilgan.",
         "ru": "Уровень зависит от направления: English Studies — C1 (IELTS 7.0), Instruction of English as a Foreign Language — IELTS 8.0. Для остальных смотрите страницу программы.",
@@ -479,9 +479,9 @@
           "type": "language_cert",
           "required": false,
           "note": {
-            "uz": "IELTS yoki TOEFL shart emas, lekin bo'lsa, daraja shu bilan isbotlanadi.",
-            "ru": "IELTS или TOEFL не обязателен, но если есть, он подтверждает уровень.",
-            "en": "IELTS or TOEFL is not compulsory, but it proves your level if you have it."
+            "uz": "Bo'lsa, qo'shing: ingliz tili darajasini isbotlaydi. Shart yoki shart emasligini qabul bo'limidan so'rang.",
+            "ru": "Если есть, приложите: подтверждает уровень английского. Обязателен ли он, уточните в приёмной комиссии.",
+            "en": "Add it if you have it: it proves your English. Ask the admission office whether it is compulsory."
           }
         },
         {
@@ -515,9 +515,9 @@
         "en": "From the 2nd year there is up to 20% off tuition. A separate route is the Stipendium Hungaricum scholarship."
       },
       "notes": {
-        "uz": "Arizadan tashqari kirish tartibi uchun 350 AQSh dollari to'lanadi. Narxlar yo'nalishga qarab: masalan, iqtisod va informatika 7500, jamoat salomatligi 8000, molekulyar biologiya 8500 dollar yiliga.",
-        "ru": "Кроме сбора за заявление платят 350 долларов за вступительную процедуру. Цена зависит от направления: например, экономика и информатика 7500, общественное здоровье 8000, молекулярная биология 8500 долларов в год.",
-        "en": "Besides the application fee you pay USD 350 for the entrance procedure. The price depends on the programme: for example economics and computer science 7,500, public health 8,000, molecular biology 8,500 dollars a year."
+        "uz": "Ariza to'lovidan tashqari kirish sinovi uchun 350 AQSh dollari to'lanadi. Narxlar yo'nalishga qarab: masalan, iqtisod va informatika 7500, jamoat salomatligi 8000, molekulyar biologiya 8500 dollar yiliga. 7500 – biz topgan eng past narx, ayrim yo'nalishlar arzonroq bo'lishi mumkin; 10 000 esa magistratura va PhD uchun umumiy jadvaldan olingan.",
+        "ru": "Кроме сбора за заявление платят 350 долларов за вступительную процедуру. Цена зависит от направления: например, экономика и информатика 7500, общественное здоровье 8000, молекулярная биология 8500 долларов в год. 7500 – самая низкая из найденных цен, отдельные программы могут стоить меньше; 10 000 взято из общей таблицы для магистратуры и PhD.",
+        "en": "Besides the application fee you pay USD 350 for the entrance procedure. The price depends on the programme: for example economics and computer science 7,500, public health 8,000, molecular biology 8,500 dollars a year. 7,500 is the lowest price we found, some programmes may cost less; 10,000 comes from a table that covers master's and PhD together."
       },
       "confidence": "official"
     },
@@ -606,9 +606,9 @@
           "type": "language_cert",
           "required": false,
           "note": {
-            "uz": "IELTS yoki TOEFL shart emas, lekin bo'lsa, daraja shu bilan isbotlanadi.",
-            "ru": "IELTS или TOEFL не обязателен, но если есть, он подтверждает уровень.",
-            "en": "IELTS or TOEFL is not compulsory, but it proves your level if you have it."
+            "uz": "Bo'lsa, qo'shing: ingliz tili darajasini isbotlaydi. Shart yoki shart emasligini qabul bo'limidan so'rang.",
+            "ru": "Если есть, приложите: подтверждает уровень английского. Обязателен ли он, уточните в приёмной комиссии.",
+            "en": "Add it if you have it: it proves your English. Ask the admission office whether it is compulsory."
           }
         },
         {
@@ -635,10 +635,10 @@
       "result_weeks": null,
       "method": "portal",
       "apply_url": "https://edu.unideb.hu/p/application-and-admission",
-      "interview": "maybe",
+      "interview": "",
       "scholarship": null,
       "notes": {
-        "uz": "Sentyabrdan maygacha. Ingliz va venger tili, tabiiy fanlar o'qitiladi. Bir semestrda o'rtacha baho kamida 3.5, ikkinchisida 4.0 bo'lsa, 1-kursga imtihonsiz o'tasiz. Kirish tartibi uchun yana 350 AQSh dollari to'lanadi. Fevral–iyun oylarida 5 oylik qisqa kurs ham bor (5500 dollar), 2027-yil fevral uchun qabul tugagan.",
+        "uz": "Sentyabrdan maygacha. Ingliz va venger tili, tabiiy fanlar o'qitiladi. Bir semestrda o'rtacha baho kamida 3.5, ikkinchisida 4.0 bo'lsa, 1-kursga imtihonsiz o'tasiz. Kirish sinovi uchun yana 350 AQSh dollari to'lanadi. Fevral–iyun oylarida 5 oylik qisqa kurs ham bor (5500 dollar), 2027-yil fevral uchun qabul tugagan.",
         "ru": "С сентября по май. Английский, венгерский и естественные науки. Если средний балл в одном семестре не ниже 3.5, а в другом 4.0, на 1 курс берут без экзамена. За вступительную процедуру платят ещё 350 долларов. Есть и короткий курс на 5 месяцев, с февраля по июнь (5500 долларов); приём на февраль 2027 закрыт.",
         "en": "September to May: English, Hungarian and science subjects. With an average of at least 3.5 in one semester and 4.0 in the other you enter the 1st year without an exam. The entrance procedure costs USD 350 extra. There is also a 5-month course from February to June (USD 5,500); applications for February 2027 are closed."
       },
@@ -778,9 +778,143 @@
         "en": "No tuition fee. HUF 43,700 a month, a free dormitory place or HUF 40,000 a month towards housing, and medical insurance."
       },
       "notes": {
-        "uz": "Universitetga emas, Tempus tizimiga topshiriladi. O'zbekiston tomoni (Oliy ta'lim vazirligi) ham nomzod qilib ko'rsatishi shart: vazirlikning o'z tanlovi va muddati bor, uni tezda bilib oling. Bakalavrda huquq, sport, san'at va san'at pedagogikasi yo'nalishlari yo'q. Bir yilda faqat bitta ariza: ko'p topshirilsa, hammasi rad etiladi.",
-        "ru": "Подаётся не в университет, а в систему Tempus. Кандидата должна выдвинуть и узбекская сторона (Министерство высшего образования): у неё свой отбор и свой срок, узнайте их заранее. В бакалавриате нет права, спорта, искусства и художественной педагогики. Только одна заявка в год: если подать несколько, отклонят все.",
-        "en": "You apply in the Tempus system, not to the university. The Uzbek side (the ministry of higher education) must nominate you too: it has its own selection and deadline, so ask early. Law, sport science, arts and arts education are not open at bachelor level. One application a year only: if you send more, all are rejected."
+        "uz": "Universitetga emas, Tempus tizimiga topshiriladi. O'zbekiston tomoni (Oliy ta'lim vazirligi) ham nomzod qilib ko'rsatishi shart: vazirlikning o'z tanlovi va muddati bor, uni tezda bilib oling. Bakalavrda huquq, sport, san'at va san'at pedagogikasi yo'nalishlari yo'q. Bir yilda faqat bitta ariza: bir nechta topshirilsa, hammasi rad etiladi. Universitet imtihoni yoki suhbati 2027-yil mart o'rtasidan may oxirigacha bo'ladi.",
+        "ru": "Подаётся не в университет, а в систему Tempus. Кандидата должна выдвинуть и узбекская сторона (Министерство высшего образования): у неё свой отбор и свой срок, узнайте их заранее. В бакалавриате нет права, спорта, искусства и художественной педагогики. Только одна заявка в год: если подать несколько, отклонят все. Экзамен или собеседование в университете: с середины марта до конца мая 2027.",
+        "en": "You apply in the Tempus system, not to the university. The Uzbek side (the ministry of higher education) must nominate you too: it has its own selection and deadline, so ask early. Law, sport science, arts and arts education are not open at bachelor level. One application a year only: if you send more, all are rejected. The university holds its exam or interview from mid-March to the end of May 2027."
+      },
+      "confidence": "official"
+    },
+    {
+      "code": "master-stipendium-hungaricum",
+      "level": "master",
+      "name": {
+        "uz": "Magistratura: Stipendium Hungaricum granti",
+        "ru": "Магистратура: грант Stipendium Hungaricum",
+        "en": "Master's: Stipendium Hungaricum scholarship"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "business",
+        "it",
+        "engineering",
+        "science",
+        "health",
+        "languages",
+        "agriculture"
+      ],
+      "tuition": {
+        "min": 0,
+        "max": 0,
+        "currency": "HUF",
+        "per": "year",
+        "year": 2027
+      },
+      "months": null,
+      "fee": {
+        "amount": 0,
+        "currency": "HUF"
+      },
+      "min_grade": null,
+      "tests": [],
+      "tests_required": null,
+      "tests_note": {
+        "uz": "Grant uchun til sertifikati shart. Kerakli darajani universitet har bir yo'nalish uchun o'zi belgilaydi, yo'nalish sahifasidan qarang.",
+        "ru": "Для гранта языковой сертификат обязателен. Уровень для каждой программы определяет университет, смотрите страницу программы.",
+        "en": "The scholarship needs a language certificate. The university sets the level for each programme: see the programme page."
+      },
+      "school_years": null,
+      "funds": null,
+      "docs": [
+        {
+          "type": "passport",
+          "required": true,
+          "note": {
+            "uz": "Pasport bo'lmasa, ID karta va ariza bilan topshirsa bo'ladi, lekin grant yutilsa, pasport shart.",
+            "ru": "Без загранпаспорта можно подать ID-карту и заявление, но для получения гранта паспорт обязателен.",
+            "en": "Without a passport you can upload a national ID and a statement, but you need the passport if you win."
+          }
+        },
+        {
+          "type": "uni_diploma",
+          "required": true,
+          "translate": [
+            "en",
+            "hu"
+          ],
+          "note": {
+            "uz": "15-yanvargacha tayyor bo'lmasa, 1-avgustgacha topshirish haqida imzolangan ariza yuklanadi. Tarjimasi notarial tasdiqlanadi.",
+            "ru": "Если к 15 января документа нет, загружают подписанное заявление, что он будет до 1 августа. Перевод заверяется нотариально.",
+            "en": "If it is not ready by 15 January, upload a signed statement that you will add it by 1 August. The translation must be notarised."
+          }
+        },
+        {
+          "type": "uni_transcript",
+          "required": true,
+          "translate": [
+            "en",
+            "hu"
+          ],
+          "note": {
+            "uz": "15-yanvardan keyin yuklab bo'lmaydi. Tarjimasi notarial tasdiqlanadi.",
+            "ru": "После 15 января загрузить нельзя. Перевод заверяется нотариально.",
+            "en": "Cannot be added after 15 January. The translation must be notarised."
+          }
+        },
+        {
+          "type": "language_cert",
+          "required": true,
+          "note": {
+            "uz": "Kerakli darajani universitet belgilaydi. Tayyor bo'lmasa, 1-avgustgacha topshirish haqida ariza yuklanadi.",
+            "ru": "Нужный уровень определяет университет. Если сертификата ещё нет, загружают заявление, что он будет до 1 августа.",
+            "en": "The university sets the level. If it is not ready, upload a statement that you will add it by 1 August."
+          }
+        },
+        {
+          "type": "motivation",
+          "required": true,
+          "note": {
+            "uz": "Kamida 1 bet, Times New Roman 12, o'qish tilida yoki venger tilida.",
+            "ru": "Не меньше 1 страницы, Times New Roman 12, на языке обучения или на венгерском.",
+            "en": "At least 1 page, Times New Roman 12, in the language of the programme or in Hungarian."
+          }
+        },
+        {
+          "type": "medical",
+          "required": true,
+          "later": true,
+          "note": {
+            "uz": "Faqat grant yutganlardan so'raladi. 2026-yil 1-noyabrdan keyin berilgan bo'lishi kerak.",
+            "ru": "Просят только у тех, кто получил грант. Дата выдачи не раньше 1 ноября 2026 года.",
+            "en": "Only asked from those who win. It must be issued on or after 1 November 2026."
+          }
+        }
+      ],
+      "intakes": [
+        {
+          "term": "2027-09",
+          "open": null,
+          "close": "2027-01-15",
+          "docs_by": "2027-08-01",
+          "result": null,
+          "start": null,
+          "sure": true
+        }
+      ],
+      "result_weeks": null,
+      "method": "national",
+      "apply_url": "https://apply.stipendiumhungaricum.hu/",
+      "interview": "maybe",
+      "scholarship": {
+        "uz": "O'qish bepul. Har oy 43 700 forint stipendiya, bepul yotoqxona yoki oyiga 40 000 forint turar joy puli, tibbiy sug'urta.",
+        "ru": "Обучение бесплатное. Стипендия 43 700 форинтов в месяц, бесплатное общежитие или 40 000 форинтов в месяц на жильё, медицинская страховка.",
+        "en": "No tuition fee. HUF 43,700 a month, a free dormitory place or HUF 40,000 a month towards housing, and medical insurance."
+      },
+      "notes": {
+        "uz": "Universitetga emas, Tempus tizimiga topshiriladi. O'zbekiston tomoni (Oliy ta'lim vazirligi) ham nomzod qilib ko'rsatishi shart: vazirlikning o'z tanlovi va muddati bor, uni tezda bilib oling. O'zbekistonliklarga hamma yo'nalish ochiq emas, ro'yxatini Stipendium Hungaricum saytidagi O'zbekiston sahifasidan tekshiring. Bir yilda faqat bitta ariza. Universitet suhbati 2027-yil mart o'rtasidan may oxirigacha bo'ladi.",
+        "ru": "Подаётся не в университет, а в систему Tempus. Кандидата должна выдвинуть и узбекская сторона (Министерство высшего образования): у неё свой отбор и свой срок, узнайте их заранее. Гражданам Узбекистана открыты не все направления, список смотрите на странице Узбекистана на сайте Stipendium Hungaricum. Только одна заявка в год. Собеседование в университете: с середины марта до конца мая 2027.",
+        "en": "You apply in the Tempus system, not to the university. The Uzbek side (the ministry of higher education) must nominate you too: it has its own selection and deadline, so ask early. Not every field is open to Uzbek citizens: check the Uzbekistan page of the Stipendium Hungaricum site. One application a year only. The university interviews from mid-March to the end of May 2027."
       },
       "confidence": "official"
     }

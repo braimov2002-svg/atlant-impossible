@@ -1,0 +1,44 @@
+{
+  "slug": "greenwich",
+  "name": "University of Greenwich",
+  "country": "GB",
+  "city": "London",
+  "kind": "public",
+  "website": "https://www.gre.ac.uk/",
+  "aliases": [
+    "Greenwich",
+    "UoG",
+    "Grinvich",
+    "Grinvich universiteti",
+    "Grenvich",
+    "London Grinvich",
+    "Greenwich London",
+    "Гринвич",
+    "Гринвич университети",
+    "Гринвичский университет"
+  ],
+  "qs_rank": null,
+  "about": {
+    "uz": "Londondagi davlat universiteti.",
+    "ru": "Государственный университет в Лондоне.",
+    "en": "A public university in London."
+  },
+  "accept": {
+    "high": false,
+    "note": null
+  },
+  "sources": [
+    {
+      "url": "https://www.gre.ac.uk/",
+      "title": "University of Greenwich",
+      "official": true
+    },
+    {
+      "url": "https://www.gov.uk/student-visa/money",
+      "title": "GOV.UK: Student visa - Money you need",
+      "official": true
+    }
+  ],
+  "checked_at": "2026-12-22",
+  "programs": []
+}

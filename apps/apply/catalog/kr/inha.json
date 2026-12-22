@@ -86,11 +86,11 @@
       "fee": {"amount": 150000, "currency": "KRW"},
       "min_grade": null,
       "tests": [{"test": "topik", "min": 3}],
-      "tests_required": false,
+      "tests_required": true,
       "tests_note": {
-        "uz": "TOPIK o'rniga koreys tili kursining 4-darajasini bitirgan guvohnoma ham bo'ladi. TOPIK 2 (yoki kursning 3-darajasi) bilan faqat Global Liberal Studies bo'limiga kirish mumkin: u yerda birinchi yili koreys tili uchun alohida to'lanadi (yiliga taxminan 1,5 mln von).",
-        "ru": "Вместо TOPIK подойдёт справка об окончании 4-го уровня курса корейского языка. С TOPIK 2 (или 3-м уровнем курса) берут только на отделение Global Liberal Studies: там в первый год отдельно платят за корейский (около 1,5 млн вон в год).",
-        "en": "Instead of TOPIK, a certificate of finishing level 4 of a Korean language course is accepted. With TOPIK 2 (or level 3 of a course) only the Division of Global Liberal Studies is open; there you pay separately for Korean classes in the first year (about 1.5 million won a year)."
+        "uz": "TOPIK o'rniga koreys tili kursining 4-darajasini bitirgan guvohnoma ham bo'ladi (oxirgi 2 yil ichida olingan).",
+        "ru": "Вместо TOPIK подойдёт справка об окончании 4-го уровня курса корейского языка (не старше 2 лет).",
+        "en": "Instead of TOPIK, a certificate of finishing level 4 of a Korean language course is accepted (not older than 2 years)."
       },
       "school_years": null,
       "funds": {"amount": 16000, "currency": "USD"},
@@ -166,6 +166,101 @@
         "uz": "Narx 2026-yil uchun: gumanitar va ijtimoiy yo'nalishlar 4 253 000 von, muhandislik va san'at 5 462 000 von. Hamshiralik va jismoniy tarbiya faqat mart oyida ochiladi. San'at yo'nalishlariga portfolio kerak.",
         "ru": "Цены за 2026 год: гуманитарные и социальные направления 4 253 000 вон, инженерия и искусство 5 462 000 вон. Сестринское дело и физкультура — только набор на март. Для искусства нужно портфолио.",
         "en": "Prices are for 2026: humanities and social sciences 4,253,000 won, engineering and arts 5,462,000 won. Nursing and physical education only start in March. Arts majors need a portfolio."
+      },
+      "confidence": "official"
+    },
+    {
+      "code": "bachelor-ko-topik2",
+      "level": "bachelor",
+      "name": {
+        "uz": "Global Liberal Studies bo'limi (TOPIK 2 bilan)",
+        "ru": "Отделение Global Liberal Studies (с TOPIK 2)",
+        "en": "Division of Global Liberal Studies (with TOPIK 2)"
+      },
+      "teach": ["ko"],
+      "fields": ["humanities", "social", "business"],
+      "majors": ["Division of Global Liberal Studies"],
+      "tuition": null,
+      "months": 48,
+      "fee": {"amount": 150000, "currency": "KRW"},
+      "min_grade": null,
+      "tests": [{"test": "topik", "min": 2}],
+      "tests_required": true,
+      "tests_note": {
+        "uz": "TOPIK o'rniga koreys tili kursining 3-darajasini bitirgan guvohnoma ham bo'ladi.",
+        "ru": "Вместо TOPIK подойдёт справка об окончании 3-го уровня курса корейского языка.",
+        "en": "Instead of TOPIK, a certificate of finishing level 3 of a Korean language course is accepted."
+      },
+      "school_years": null,
+      "funds": {"amount": 16000, "currency": "USD"},
+      "docs": [
+        {"type": "application_form", "required": true, "original": true},
+        {
+          "type": "photo",
+          "required": true,
+          "note": {
+            "uz": "3,5 × 4,5 sm, ariza shakliga yopishtiriladi",
+            "ru": "3,5 × 4,5 см, на бланк заявления",
+            "en": "3.5 × 4.5 cm, on the application form"
+          }
+        },
+        {"type": "passport", "required": true},
+        {"type": "parents_passport", "required": true},
+        {"type": "school_diploma", "required": true, "apostille": true, "translate": ["en", "ko"], "original": true},
+        {"type": "school_transcript", "required": true, "apostille": true, "translate": ["en", "ko"], "original": true},
+        {
+          "type": "birth_certificate",
+          "required": true,
+          "translate": ["en", "ko"],
+          "original": true,
+          "note": {
+            "uz": "Notarial tarjima bilan. Ota-ona ajrashgan yoki vafot etgan bo'lsa, buni tasdiqlovchi hujjat ham kerak.",
+            "ru": "С нотариальным переводом. Если родители в разводе или кто-то умер, нужен и документ об этом.",
+            "en": "With a notarised translation. If the parents are divorced or one has died, a document proving it is needed too."
+          }
+        },
+        {"type": "language_cert", "required": true},
+        {
+          "type": "bank_statement",
+          "required": true,
+          "original": true,
+          "note": {
+            "uz": "O'zbekiston fuqarolari uchun: O'zbekistondagi KDB Bankdan kamida 16 000 dollar (so'm yoki dollar hisobi). Ingliz tilida, ariza ochilgan kundan 30 kun ichida berilgan bo'lsin. Pul o'qishga qabul qilinguncha hisobda tursin.",
+            "ru": "Для граждан Узбекистана: справка KDB Bank в Узбекистане минимум на 16 000 долларов (счёт в сумах или долларах). На английском, выдана в пределах 30 дней от начала приёма. Деньги должны лежать до дня зачисления.",
+            "en": "For citizens of Uzbekistan: from KDB Bank in Uzbekistan, at least USD 16,000 (sum or dollar account). In English, issued within 30 days of the opening of applications. The money must stay until the day of admission."
+          }
+        },
+        {
+          "type": "other",
+          "required": true,
+          "note": {
+            "uz": "Maktab haqida ma'lumot shakli (Overseas school information), universitet blankasi",
+            "ru": "Форма со сведениями о школе (Overseas school information), бланк университета",
+            "en": "Overseas school information form, the university's own form"
+          }
+        }
+      ],
+      "intakes": [
+        {
+          "term": "2027-03",
+          "open": "2026-09-30",
+          "close": "2026-11-05",
+          "docs_by": "2026-11-12",
+          "result": "2026-12-22",
+          "start": "2027-03-02",
+          "sure": true
+        },
+        {"term": "2027-09", "open": "2027-04-14", "close": "2027-05-11", "docs_by": "2027-05-26", "result": "2027-06-29", "start": null, "sure": true}
+      ],
+      "result_weeks": null,
+      "method": "portal",
+      "apply_url": "https://apply.inha.ac.kr/",
+      "interview": "no",
+      "scholarship": null,
+      "notes": {
+        "uz": "2027-yil martdan ochilgan yangi bo'lim. Birinchi yili koreys tili darslari uchun alohida to'lanadi (yiliga taxminan 1,5 mln von). Mutaxassislik 2-kursda tanlanadi.",
+        "ru": "Новое отделение, набор с марта 2027 года. В первый год отдельно платят за корейский язык (около 1,5 млн вон в год). Специальность выбирают на 2-м курсе.",
+        "en": "A new division, open from March 2027. In the first year you pay separately for Korean classes (about 1.5 million won a year). You choose your major in the second year."
       },
       "confidence": "official"
     },

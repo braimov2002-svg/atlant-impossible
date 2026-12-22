@@ -1,0 +1,60 @@
+{
+  "slug": "kyungpook",
+  "name": "Kyungpook National University",
+  "name_local": "경북대학교",
+  "country": "KR",
+  "city": "Daegu",
+  "kind": "public",
+  "website": "https://www.knu.ac.kr",
+  "aliases": ["kyungpook", "knu", "kyungbuk", "gyeongbuk", "kyungpuk", "kyongbuk", "kyungpook national", "kyungpook milliy universiteti", "кёнбук", "кенбук", "кёнпук", "кенпук", "кюнгпук", "кёнбукский национальный университет", "경북대", "경북대학교"],
+  "qs_rank": null,
+  "about": {
+    "uz": "Janubiy Koreyaning Tegu (Daegu) shahridagi davlat (milliy) universiteti.",
+    "ru": "Государственный (национальный) университет в городе Тэгу, Южная Корея.",
+    "en": "A national (state) university in Daegu, South Korea."
+  },
+  "accept": { "high": false },
+  "flags": [],
+  "sources": [
+    { "url": "https://international.knu.ac.kr/HOME/global/sub.htm?nav_code=glo1549935033", "title": "경북대학교 국제처: admissions for international students, Spring 2027", "official": true },
+    { "url": "https://home.knu.ac.kr/HOME/global/sub.htm?nav_code=glo1729758639", "title": "경북대학교 국제처: admissions for international students, Spring 2027", "official": true }
+  ],
+  "checked_at": "2026-12-22",
+  "programs": [
+    {
+      "code": "bachelor-ko",
+      "level": "bachelor",
+      "name": { "uz": "Bakalavr, koreys tilida", "ru": "Бакалавриат на корейском языке", "en": "Bachelor's, taught in Korean" },
+      "teach": ["ko"],
+      "fields": ["media", "it"],
+      "majors": ["Media and Communication", "Computer Science and Engineering"],
+      "tuition": null,
+      "months": null,
+      "fee": null,
+      "min_grade": null,
+      "tests": [],
+      "tests_required": null,
+      "tests_note": {
+        "uz": "TOPIK darajasi yo'nalishga bog'liq: masalan, media va kommunikatsiya TOPIK 5, kompyuter fanlari TOPIK 4 so'raydi.",
+        "ru": "Уровень TOPIK зависит от факультета: например, медиа и коммуникации – TOPIK 5, компьютерные науки – TOPIK 4.",
+        "en": "The TOPIK level depends on the department: for example media and communication asks for TOPIK 5, computer science for TOPIK 4."
+      },
+      "funds": null,
+      "docs": [],
+      "intakes": [
+        { "term": "2027-03", "open": "2026-10-12", "close": "2026-10-30", "docs_by": null, "result": "2027-01-06", "start": null, "sure": true }
+      ],
+      "result_weeks": null,
+      "method": "portal",
+      "apply_url": "https://international.knu.ac.kr",
+      "interview": "yes",
+      "scholarship": null,
+      "notes": {
+        "uz": "Ariza onlayn to'ldiriladi, hujjatlar skaneri ham saytga yuklanadi. Suhbat 2026-yil 18–27-noyabrda. Hujjatlar koreys yoki ingliz tilida bo'lishi, boshqa tildagilari notarial tarjima qilinishi kerak. Asl nusxalar qabuldan keyin topshiriladi va yuklangan skanlar bilan bir xil bo'lishi shart. Yo'nalishlar ro'yxati to'liq emas: bu yerda faqat ikkitasi bor, qolganini universitetdan so'rang.",
+        "ru": "Заявление заполняют онлайн, сканы документов тоже загружают на сайт. Интервью 18–27 ноября 2026. Документы принимают на корейском или английском, остальные – с нотариальным переводом. Оригиналы сдают после зачисления, они должны совпадать с загруженными сканами. Список специальностей неполный: здесь только две, об остальных спросите в университете.",
+        "en": "The application is filled in online and scans of the documents are uploaded there too. Interviews are on 18–27 November 2026. Documents must be in Korean or English; others need a notarised translation. Originals are handed in after admission and must match the uploaded scans. The list of majors is not complete: only two are shown here, ask the university about the others."
+      },
+      "confidence": "official"
+    }
+  ]
+}

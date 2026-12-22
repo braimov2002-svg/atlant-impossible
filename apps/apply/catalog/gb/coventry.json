@@ -1,0 +1,257 @@
+{
+  "slug": "coventry",
+  "name": "Coventry University",
+  "country": "GB",
+  "city": "Coventry",
+  "kind": "public",
+  "website": "https://www.coventry.ac.uk/",
+  "aliases": [
+    "Coventry",
+    "Koventri",
+    "Koventry",
+    "Kaventri",
+    "Koventri universiteti",
+    "CU",
+    "CU Coventry",
+    "Ковентри",
+    "Ковентри университети",
+    "Университет Ковентри"
+  ],
+  "qs_rank": null,
+  "about": {
+    "uz": "Angliyaning Coventry shahridagi davlat universiteti. Muhandislik, biznes, IT va sun'iy intellekt yo'nalishlari bor.",
+    "ru": "Государственный университет в английском городе Ковентри. Есть инженерия, бизнес, IT и искусственный интеллект.",
+    "en": "A public university in the city of Coventry, England. It teaches engineering, business, IT and artificial intelligence."
+  },
+  "accept": {
+    "high": false,
+    "note": null
+  },
+  "sources": [
+    {
+      "url": "https://www.coventry.ac.uk/international-students-hub/entry-requirements/",
+      "title": "Coventry University: International entry requirements",
+      "official": true
+    },
+    {
+      "url": "https://www.coventry.ac.uk/international-students-hub/new-students/international-application-guide/",
+      "title": "Coventry University: Apply as an international student",
+      "official": true
+    },
+    {
+      "url": "https://www.coventry.ac.uk/study-at-coventry/get-ready/how-to-enrol-international/",
+      "title": "Coventry University: How to enrol - International students",
+      "official": true
+    },
+    {
+      "url": "https://www.ucas.com/applying/applying-to-university/dates-and-deadlines-for-uni-applications",
+      "title": "UCAS: Dates and deadlines for uni applications (2027 entry)",
+      "official": true
+    },
+    {
+      "url": "https://www.gov.uk/student-visa/money",
+      "title": "GOV.UK: Student visa - Money you need",
+      "official": true
+    }
+  ],
+  "checked_at": "2026-12-22",
+  "programs": [
+    {
+      "code": "foundation",
+      "level": "foundation",
+      "name": {
+        "uz": "Xalqaro tayyorlov yili (International Foundation Year)",
+        "ru": "Международный подготовительный год (International Foundation Year)",
+        "en": "International Foundation Year"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [],
+      "tuition": null,
+      "months": null,
+      "fee": null,
+      "min_grade": null,
+      "tests": [],
+      "tests_required": null,
+      "tests_note": null,
+      "school_years": null,
+      "funds": {
+        "amount": 10827,
+        "currency": "GBP"
+      },
+      "docs": [
+        {
+          "type": "passport",
+          "required": true
+        },
+        {
+          "type": "school_diploma",
+          "required": true
+        },
+        {
+          "type": "school_transcript",
+          "required": true
+        }
+      ],
+      "intakes": [],
+      "result_weeks": null,
+      "method": "",
+      "apply_url": "https://www.coventry.ac.uk/international-students-hub/new-students/international-application-guide/",
+      "interview": "",
+      "scholarship": null,
+      "notes": {
+        "uz": "O'zbek maktab attestati ijobiy baholar bilan yetadi. Baholari yaxshi bo'lganlar uchun International Year One (1-kurs o'rnini bosadigan yil) ham bor.",
+        "ru": "Достаточно узбекского школьного аттестата с положительными оценками. Для тех, у кого хорошие оценки, есть International Year One (заменяет 1 курс).",
+        "en": "The Uzbek school certificate with pass grades is enough. Applicants with good grades can also take the International Year One, which replaces year 1."
+      },
+      "confidence": "official"
+    },
+    {
+      "code": "bachelor-en",
+      "level": "bachelor",
+      "name": {
+        "uz": "Bakalavr (ingliz tilida)",
+        "ru": "Бакалавриат (на английском)",
+        "en": "Bachelor's (taught in English)"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "engineering",
+        "business",
+        "it"
+      ],
+      "majors": [
+        "Civil Engineering BSc (Hons)"
+      ],
+      "tuition": null,
+      "months": null,
+      "fee": null,
+      "min_grade": 90,
+      "tests": [],
+      "tests_required": null,
+      "tests_note": null,
+      "school_years": null,
+      "funds": {
+        "amount": 10827,
+        "currency": "GBP"
+      },
+      "docs": [
+        {
+          "type": "passport",
+          "required": true
+        },
+        {
+          "type": "school_diploma",
+          "required": true
+        },
+        {
+          "type": "school_transcript",
+          "required": true
+        },
+        {
+          "type": "other",
+          "required": true,
+          "note": {
+            "uz": "Tan olingan foundation dasturini tugatganlik hujjati.",
+            "ru": "Документ об окончании признанной программы foundation.",
+            "en": "Proof that you completed a recognised foundation programme."
+          }
+        }
+      ],
+      "intakes": [
+        {
+          "term": "2027-09",
+          "open": "2026-09-01",
+          "close": "2027-06-30",
+          "sure": true
+        }
+      ],
+      "result_weeks": null,
+      "method": "national",
+      "apply_url": "https://www.coventry.ac.uk/international-students-hub/new-students/international-application-guide/",
+      "interview": "",
+      "scholarship": null,
+      "notes": {
+        "uz": "1-kursga o'rta maxsus ta'lim diplomi (shahodatnoma) o'rtacha 5 dan 4.5 (90%), asosiy fanlardan kamida 4 baho va tan olingan foundation dasturi kerak. Universitetda 2–3 yil o'qiganlar 2-kursga yoki so'nggi kursga (top-up) qabul qilinishi mumkin. Depozit 8 000 funt. Ariza UCAS orqali: 2027 yil 13-yanvargacha topshirilganlar teng ko'riladi, oxirgi kun 30-iyun.",
+        "ru": "На 1 курс нужен диплом о среднем специальном образовании (шаходатнома) со средним баллом 4.5 из 5 (90 %), не ниже 4 по профильным предметам и признанная программа foundation. Проучившихся в вузе 2–3 года могут взять на 2 курс или на последний (top-up). Депозит 8 000 фунтов. Заявка через UCAS: поданные до 13 января 2027 года рассматривают на равных, последний день 30 июня.",
+        "en": "Year 1 needs the diploma of specialised secondary education (shahodatnoma) with an average of 4.5 out of 5 (90%), at least 4 in key subjects, and a recognised foundation programme. With 2 or 3 years of university you may enter year 2 or the final year (top-up). The deposit is 8,000 pounds. Apply through UCAS: those sent by 13 January 2027 are considered equally; the last day is 30 June."
+      },
+      "confidence": "official"
+    },
+    {
+      "code": "master-en",
+      "level": "master",
+      "name": {
+        "uz": "Magistratura (ingliz tilida)",
+        "ru": "Магистратура (на английском)",
+        "en": "Master's (taught in English)"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "engineering",
+        "business",
+        "it"
+      ],
+      "majors": [
+        "Artificial Intelligence and Human Factors MSc",
+        "Power Electronics and Energy Systems MSc"
+      ],
+      "tuition": null,
+      "months": null,
+      "fee": null,
+      "min_grade": 75,
+      "tests": [
+        {
+          "test": "ielts",
+          "min": 6.5
+        }
+      ],
+      "tests_required": null,
+      "tests_note": {
+        "uz": "IELTS 6.5, har bo'lim kamida 5.5, yoki shunga teng TOEFL.",
+        "ru": "IELTS 6.5, не ниже 5.5 в каждой части, или равный результат TOEFL.",
+        "en": "IELTS 6.5 with at least 5.5 in each part, or an equal TOEFL score."
+      },
+      "school_years": null,
+      "funds": {
+        "amount": 10827,
+        "currency": "GBP"
+      },
+      "docs": [
+        {
+          "type": "passport",
+          "required": true
+        },
+        {
+          "type": "uni_diploma",
+          "required": true
+        },
+        {
+          "type": "uni_transcript",
+          "required": true
+        },
+        {
+          "type": "language_cert",
+          "required": true
+        }
+      ],
+      "intakes": [],
+      "result_weeks": null,
+      "method": "",
+      "apply_url": "https://www.coventry.ac.uk/international-students-hub/new-students/international-application-guide/",
+      "interview": "",
+      "scholarship": null,
+      "notes": {
+        "uz": "Mutaxassis (1991 yildan keyingi) yoki magistr diplomi kerak. Bakalavr diplomi bilan ham qabul qilinadi, agar natija 75% va undan yuqori bo'lsa. Depozit 8 000 funt.",
+        "ru": "Нужен диплом специалиста (после 1991 года) или магистра. С дипломом бакалавра тоже берут, если результат 75 % и выше. Депозит 8 000 фунтов.",
+        "en": "You need a specialist diploma (after 1991) or a master's. A bachelor's diploma can also be accepted if the result is 75% or higher. The deposit is 8,000 pounds."
+      },
+      "confidence": "official"
+    }
+  ]
+}

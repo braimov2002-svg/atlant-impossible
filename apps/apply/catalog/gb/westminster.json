@@ -1,0 +1,237 @@
+{
+  "slug": "westminster",
+  "name": "University of Westminster",
+  "country": "GB",
+  "city": "London",
+  "kind": "public",
+  "website": "https://www.westminster.ac.uk/",
+  "aliases": [
+    "Westminster",
+    "Vestminster",
+    "Vestminster universiteti",
+    "London Vestminster universiteti",
+    "Westminster London",
+    "UoW",
+    "Вестминстер",
+    "Вестминстер университети",
+    "Вестминстерский университет",
+    "Лондон Вестминстер"
+  ],
+  "qs_rank": null,
+  "about": {
+    "uz": "Londondagi davlat universiteti. Toshkentdagi Vestminster universiteti (WIUT) uning hamkori.",
+    "ru": "Государственный университет в Лондоне. Вестминстерский университет в Ташкенте (WIUT) – его партнёр.",
+    "en": "A public university in London. Westminster International University in Tashkent (WIUT) is its partner."
+  },
+  "accept": {
+    "high": false,
+    "note": null
+  },
+  "sources": [
+    {
+      "url": "https://www.westminster.ac.uk/international/your-country/uzbekistan",
+      "title": "University of Westminster: Uzbekistan",
+      "official": true
+    },
+    {
+      "url": "https://www.westminster.ac.uk/about-us/our-university/global-westminster/global-partner-network/westminster-international-university-in-tashkent",
+      "title": "University of Westminster: Westminster International University in Tashkent",
+      "official": true
+    },
+    {
+      "url": "https://www.ucas.com/applying/applying-to-university/dates-and-deadlines-for-uni-applications",
+      "title": "UCAS: Dates and deadlines for uni applications (2027 entry)",
+      "official": true
+    },
+    {
+      "url": "https://www.gov.uk/student-visa/money",
+      "title": "GOV.UK: Student visa - Money you need",
+      "official": true
+    }
+  ],
+  "checked_at": "2026-12-22",
+  "programs": [
+    {
+      "code": "foundation",
+      "level": "foundation",
+      "name": {
+        "uz": "Tayyorlov yili (foundation)",
+        "ru": "Подготовительный год (foundation)",
+        "en": "Foundation year"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [],
+      "majors": [],
+      "tuition": null,
+      "months": null,
+      "fee": null,
+      "min_grade": 56,
+      "tests": [],
+      "tests_required": null,
+      "tests_note": null,
+      "school_years": null,
+      "funds": {
+        "amount": 14130,
+        "currency": "GBP"
+      },
+      "docs": [
+        {
+          "type": "passport",
+          "required": true
+        },
+        {
+          "type": "school_diploma",
+          "required": true
+        },
+        {
+          "type": "school_transcript",
+          "required": true
+        },
+        {
+          "type": "language_cert",
+          "required": true
+        }
+      ],
+      "intakes": [],
+      "result_weeks": null,
+      "method": "",
+      "apply_url": "https://www.westminster.ac.uk/international/your-country/uzbekistan",
+      "interview": "",
+      "scholarship": null,
+      "notes": {
+        "uz": "O'rta ma'lumot to'g'risidagi attestat (shahodatnoma) kerak, o'rtacha baho kamida 56%.",
+        "ru": "Нужен аттестат о среднем образовании, средняя оценка не ниже 56 %.",
+        "en": "You need the certificate of completed secondary education with an average of at least 56%."
+      },
+      "confidence": "official"
+    },
+    {
+      "code": "bachelor-en",
+      "level": "bachelor",
+      "name": {
+        "uz": "Bakalavr (ingliz tilida)",
+        "ru": "Бакалавриат (на английском)",
+        "en": "Bachelor's (taught in English)"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "business",
+        "architecture"
+      ],
+      "tuition": null,
+      "months": null,
+      "fee": null,
+      "min_grade": null,
+      "tests": [],
+      "tests_required": null,
+      "tests_note": null,
+      "school_years": null,
+      "funds": {
+        "amount": 14130,
+        "currency": "GBP"
+      },
+      "docs": [
+        {
+          "type": "passport",
+          "required": true
+        },
+        {
+          "type": "school_diploma",
+          "required": true
+        },
+        {
+          "type": "school_transcript",
+          "required": true
+        },
+        {
+          "type": "language_cert",
+          "required": true
+        }
+      ],
+      "intakes": [
+        {
+          "term": "2027-09",
+          "open": "2026-09-01",
+          "close": "2027-06-30",
+          "sure": true
+        }
+      ],
+      "result_weeks": null,
+      "method": "national",
+      "apply_url": "https://www.westminster.ac.uk/international/your-country/uzbekistan",
+      "interview": "",
+      "scholarship": null,
+      "notes": {
+        "uz": "O'zbek attestatining o'zi 1-kursga yetmaydi: Britaniya dasturi bo'yicha xalqaro foundation kursi, A-level yoki IB kerak. Ariza UCAS orqali: 2027 yil 13-yanvargacha topshirilganlar teng ko'riladi, oxirgi kun 30-iyun.",
+        "ru": "Одного узбекского аттестата для 1 курса мало: нужен международный курс foundation по британской программе, A-level или IB. Заявка через UCAS: поданные до 13 января 2027 года рассматривают на равных, последний день 30 июня.",
+        "en": "The Uzbek school certificate alone is not enough for year 1: you need an international foundation course with a UK syllabus, A levels or the IB. Apply through UCAS: those sent by 13 January 2027 are considered equally; the last day is 30 June."
+      },
+      "confidence": "official"
+    },
+    {
+      "code": "master-en",
+      "level": "master",
+      "name": {
+        "uz": "Magistratura (ingliz tilida)",
+        "ru": "Магистратура (на английском)",
+        "en": "Master's (taught in English)"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "business",
+        "architecture"
+      ],
+      "majors": [
+        "Master of Architecture (MArch) (RIBA pt II)"
+      ],
+      "tuition": null,
+      "months": null,
+      "fee": null,
+      "min_grade": 75,
+      "tests": [],
+      "tests_required": null,
+      "tests_note": null,
+      "school_years": null,
+      "funds": {
+        "amount": 14130,
+        "currency": "GBP"
+      },
+      "docs": [
+        {
+          "type": "passport",
+          "required": true
+        },
+        {
+          "type": "uni_diploma",
+          "required": true
+        },
+        {
+          "type": "uni_transcript",
+          "required": true
+        },
+        {
+          "type": "language_cert",
+          "required": true
+        }
+      ],
+      "intakes": [],
+      "result_weeks": null,
+      "method": "",
+      "apply_url": "https://www.westminster.ac.uk/international/your-country/uzbekistan",
+      "interview": "",
+      "scholarship": null,
+      "notes": {
+        "uz": "Britaniyaning 2:2 darajasi so'ralgan yo'nalishlarga bakalavr diplomi kamida 75% (mutaxassis diplomi 70%), 2:1 so'ralganlarga 85% (mutaxassis 80%) bo'lishi kerak.",
+        "ru": "Где требуют британскую степень 2:2, нужен диплом бакалавра не ниже 75 % (специалиста 70 %), где 2:1 – 85 % (специалиста 80 %).",
+        "en": "Courses asking for a UK 2:2 need a bachelor's diploma of at least 75% (specialist diploma 70%); those asking for a 2:1 need 85% (specialist 80%)."
+      },
+      "confidence": "official"
+    }
+  ]
+}

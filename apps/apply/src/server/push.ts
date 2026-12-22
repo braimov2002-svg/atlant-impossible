@@ -1,0 +1,65 @@
+// Web Push without contents: the message only wakes the app's service worker, which
+// then asks this server (with the person's own session) what is new. So nothing
+// personal ever passes through Google's or Apple's push servers.
+import { all, run, type Bindings } from './db';
+import { fromBase64Url, toBase64Url } from './crypto';
+
+export const pushOn = (env: Bindings) => !!(env.VAPID_PUBLIC && env.VAPID_PRIVATE);
+
+/** Only the browsers' own push services; an address of anything else is refused. */
+const HOSTS = [/^fcm\.googleapis\.com$/, /(^|\.)push\.services\.mozilla\.com$/, /(^|\.)notify\.windows\.com$/, /(^|\.)push\.apple\.com$/];
+export function pushEndpoint(v: unknown): string | null {
+  if (typeof v !== 'string' || v.length > 1000) return null;
+  try {
+    const u = new URL(v);
+    return u.protocol === 'https:' && !u.port && !u.username && HOSTS.some((h) => h.test(u.hostname)) ? u.href : null;
+  } catch {
+    return null;
+  }
+}
+
+const enc = new TextEncoder();
+let key: { raw: string; key: Promise<CryptoKey> } | null = null;
+function signingKey(env: Bindings) {
+  if (key?.raw !== env.VAPID_PRIVATE) {
+    const pub = fromBase64Url(env.VAPID_PUBLIC!); // 0x04, then x and y of 32 bytes each
+    key = {
+      raw: env.VAPID_PRIVATE!,
+      key: crypto.subtle.importKey(
+        'jwk',
+        { kty: 'EC', crv: 'P-256', d: env.VAPID_PRIVATE!, x: toBase64Url(pub.slice(1, 33)), y: toBase64Url(pub.slice(33, 65)), ext: true },
+        { name: 'ECDSA', namedCurve: 'P-256' }, false, ['sign'],
+      ),
+    };
+  }
+  return key!.key;
+}
+
+async function vapid(env: Bindings, endpoint: string, now: number) {
+  const part = (o: unknown) => toBase64Url(enc.encode(JSON.stringify(o)));
+  const mail = env.MAIL_FROM?.match(/[^\s<]+@[^\s>]+/)?.[0];
+  const head = part({ typ: 'JWT', alg: 'ES256' });
+  const claims = part({ aud: new URL(endpoint).origin, exp: Math.floor(now / 1000) + 12 * 3600, sub: mail ? `mailto:${mail}` : 'https://github.com' });
+  const sig = await crypto.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, await signingKey(env), enc.encode(`${head}.${claims}`));
+  return `vapid t=${head}.${claims}.${toBase64Url(new Uint8Array(sig))}, k=${env.VAPID_PUBLIC}`;
+}
+
+/** Wakes the app on every device of these people. Devices that are gone are forgotten. */
+export async function wake(env: Bindings, userIds: number[], now = Date.now()) {
+  if (!pushOn(env) || !userIds.length) return;
+  const ids = [...new Set(userIds)].slice(0, 20);
+  const subs = await all<{ endpoint: string }>(
+    env.DB, `SELECT endpoint FROM push_subs WHERE user_id IN (${ids.map(() => '?').join()}) ORDER BY created_at DESC LIMIT 30`, ...ids,
+  );
+  await Promise.all(
+    subs.map(async ({ endpoint }) => {
+      try {
+        const res = await fetch(endpoint, { method: 'POST', headers: { ttl: '86400', urgency: 'high', authorization: await vapid(env, endpoint, now) } });
+        if (res.status === 404 || res.status === 410) await run(env.DB, 'DELETE FROM push_subs WHERE endpoint = ?', endpoint);
+        else if (!res.ok) console.error('push', res.status, new URL(endpoint).host);
+      } catch (err) {
+        console.error('push', err);
+      }
+    }),
+  );
+}

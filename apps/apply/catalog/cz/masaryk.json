@@ -1,0 +1,190 @@
+{
+  "slug": "masaryk",
+  "name": "Masaryk University",
+  "name_local": "Masarykova univerzita",
+  "country": "CZ",
+  "city": "Brno",
+  "website": "https://www.muni.cz/en",
+  "aliases": [
+    "masarik",
+    "masarik universiteti",
+    "masaryk",
+    "brno universiteti",
+    "brno",
+    "масарик",
+    "масарик университети",
+    "университет масарика",
+    "брно",
+    "muni",
+    "mu",
+    "masarykova univerzita"
+  ],
+  "kind": "",
+  "qs_rank": null,
+  "about": {
+    "uz": "Brno shahridagi universitet. Ingliz tilida informatika, ingliz filologiyasi va pedagogika kabi yo'nalishlar bor.",
+    "ru": "Университет в городе Брно. На английском есть, например, информатика, англистика и педагогика.",
+    "en": "A university in Brno. Programmes in English include informatics, English studies and education."
+  },
+  "accept": {
+    "high": false,
+    "note": null
+  },
+  "sources": [
+    {
+      "url": "https://www.muni.cz/en/bachelors-and-masters-study-programmes/24424-english-language-and-literature",
+      "title": "Masaryk University: English Language and Literature (bachelor)",
+      "official": true
+    },
+    {
+      "url": "https://www.muni.cz/en/bachelors-and-masters-study-programmes/24665-english-language-for-education",
+      "title": "Masaryk University: English Language for Education (bachelor)",
+      "official": true
+    },
+    {
+      "url": "https://www.muni.cz/en/bachelors-and-masters-study-programmes/27699-artificial-intelligence-and-data-processing",
+      "title": "Masaryk University: Artificial intelligence and data processing (master's)",
+      "official": true
+    },
+    {
+      "url": "https://www.fi.muni.cz/international/admission.xhtml",
+      "title": "Masaryk University, Faculty of Informatics: Admission information",
+      "official": true
+    },
+    {
+      "url": "https://www.ped.muni.cz/en/study-with-us/guide",
+      "title": "Masaryk University, Faculty of Education: Step by step guide",
+      "official": true
+    }
+  ],
+  "checked_at": "2026-12-22",
+  "programs": [
+    {
+      "code": "bachelor-en",
+      "level": "bachelor",
+      "name": {
+        "uz": "Bakalavr (ingliz tilida)",
+        "ru": "Бакалавриат (на английском)",
+        "en": "Bachelor's (in English)"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "languages",
+        "education"
+      ],
+      "majors": [
+        "English Language and Literature",
+        "English Language for Education"
+      ],
+      "tuition": {
+        "min": 68000,
+        "max": 76000,
+        "currency": "CZK",
+        "per": "year"
+      },
+      "months": null,
+      "fee": null,
+      "min_grade": null,
+      "tests": [],
+      "tests_required": null,
+      "tests_note": null,
+      "school_years": null,
+      "funds": null,
+      "docs": [
+        {
+          "type": "school_diploma",
+          "required": true,
+          "note": {
+            "uz": "Maktabni tugatganlik hujjati Chexiyada tan olinishi kerak.",
+            "ru": "Документ об окончании школы должны признать в Чехии.",
+            "en": "Your school leaving certificate must be recognised in Czechia."
+          }
+        }
+      ],
+      "intakes": [
+        {
+          "term": "2027-09",
+          "open": null,
+          "close": "2027-03-31",
+          "docs_by": null,
+          "result": null,
+          "start": null,
+          "sure": true
+        }
+      ],
+      "result_weeks": null,
+      "method": "portal",
+      "apply_url": "https://www.muni.cz/en/bachelors-and-masters-study-programmes/24424-english-language-and-literature",
+      "interview": "",
+      "scholarship": null,
+      "notes": {
+        "uz": "Narx va muddat faqat shu ikki yo'nalish uchun: English Language for Education yiliga 68 000 krona, 2027-yil 31-martgacha; English Language and Literature 76 000 krona, 1-dekabrdan 30-aprelgacha. Universitetning boshqa yo'nalishlarida narx va muddat boshqacha bo'lishi mumkin.",
+        "ru": "Цена и срок только для этих двух программ: English Language for Education 68 000 крон в год, до 31 марта 2027; English Language and Literature 76 000 крон, с 1 декабря до 30 апреля. У других программ университета цена и срок могут отличаться.",
+        "en": "Price and dates are for these two programmes only: English Language for Education CZK 68,000 a year, until 31 March 2027; English Language and Literature CZK 76,000, 1 December to 30 April. Other programmes may differ."
+      },
+      "confidence": "secondary"
+    },
+    {
+      "code": "master-en",
+      "level": "master",
+      "name": {
+        "uz": "Magistratura (ingliz tilida)",
+        "ru": "Магистратура (на английском)",
+        "en": "Master's (in English)"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "it"
+      ],
+      "majors": [
+        "Artificial intelligence and data processing"
+      ],
+      "tuition": {
+        "min": 4500,
+        "max": 4500,
+        "currency": "EUR",
+        "per": "year"
+      },
+      "months": null,
+      "fee": null,
+      "min_grade": null,
+      "tests": [],
+      "tests_required": null,
+      "tests_note": null,
+      "school_years": null,
+      "funds": null,
+      "docs": [
+        {
+          "type": "uni_diploma",
+          "required": true
+        }
+      ],
+      "intakes": [
+        {
+          "term": "2027-09",
+          "open": null,
+          "close": "2027-04-30",
+          "docs_by": null,
+          "result": null,
+          "start": null,
+          "sure": true
+        }
+      ],
+      "result_weeks": null,
+      "method": "portal",
+      "apply_url": "https://www.fi.muni.cz/international/admission.xhtml",
+      "interview": "",
+      "scholarship": null,
+      "notes": {
+        "uz": "Narx va muddat Informatika fakulteti uchun. Ingliz tilini yaxshi bilish kerak, aniq ball sahifada yozilmagan. Boshqa fakultetlarda narx va muddat boshqacha bo'lishi mumkin.",
+        "ru": "Цена и срок для факультета информатики. Нужен хороший английский, точный балл на странице не указан. На других факультетах цена и срок могут отличаться.",
+        "en": "Price and deadline are for the Faculty of Informatics. You need a good command of English; the page gives no score. Other faculties may differ."
+      },
+      "confidence": "official"
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "slug": "gachon",
+  "name": "Gachon University",
+  "name_local": "가천대학교",
+  "country": "KR",
+  "city": "Seongnam",
+  "kind": "private",
+  "website": "https://www.gachon.ac.kr/",
+  "aliases": ["gachon", "gachon universiteti", "gachon university", "гачон", "гачхон", "качон", "kachon", "gachun", "университет гачон", "가천", "가천대", "가천대학교"],
+  "qs_rank": null,
+  "about": {
+    "uz": "Seulga yonma-yon Seongnam shahridagi xususiy universitet. Tibbiyot yo'nalishlari Incheon shahridagi alohida kampusda o'qitiladi.",
+    "ru": "Частный университет в городе Соннам, сразу за Сеулом. Медицинские направления — в отдельном кампусе в Инчхоне.",
+    "en": "Private university in Seongnam, right next to Seoul. Medical majors are taught on a separate campus in Incheon."
+  },
+  "accept": {"high": false},
+  "sources": [
+    {
+      "url": "https://www.gachon.ac.kr/bbs/intl/1948/156236/download.do",
+      "title": "Admission guide for foreign undergraduates, March 2027 (2027학년도 1학기 외국인 학부 신·편입학 특별전형 모집요강)",
+      "official": true
+    },
+    {
+      "url": "https://www.gachon.ac.kr/bbs/intl/1948/125773/artclView.do",
+      "title": "Notice: foreign undergraduate admission, March 2027",
+      "official": true
+    }
+  ],
+  "checked_at": "2026-12-22",
+  "programs": [
+    {
+      "code": "bachelor-ko",
+      "level": "bachelor",
+      "name": {"uz": "Bakalavr, koreys tilida", "ru": "Бакалавриат на корейском языке", "en": "Bachelor's, Korean track"},
+      "teach": ["ko"],
+      "fields": ["business", "it", "engineering", "health", "humanities", "social", "design"],
+      "tuition": {"min": 4373800, "max": 5718800, "currency": "KRW", "per": "semester", "year": 2027},
+      "months": 48,
+      "fee": {"amount": 150000, "currency": "KRW"},
+      "min_grade": null,
+      "tests": [{"test": "topik", "min": 3}],
+      "tests_required": true,
+      "tests_note": {
+        "uz": "TOPIK o'rniga: Gachon universitetining o'z koreys tili imtihoni, Sejong instituti sertifikati (Intermediate 1 va yuqori, onlayn kurs emas) yoki KIIP dasturining 3-darajasi. Tish gigiyenasi va tez tibbiy yordam yo'nalishlariga TOPIK 4 kerak.",
+        "ru": "Вместо TOPIK: собственный экзамен Гачона по корейскому, сертификат Института Седжон (Intermediate 1 и выше, не онлайн-курс) или 3-й уровень программы KIIP. Для гигиены полости рта и неотложной помощи нужен TOPIK 4.",
+        "en": "Instead of TOPIK: Gachon's own Korean test, a King Sejong Institute certificate (Intermediate 1 or higher, not an online course) or level 3 of the KIIP programme. Dental hygiene and emergency medical services need TOPIK 4."
+      },
+      "school_years": null,
+      "funds": {"amount": 20000000, "currency": "KRW"},
+      "docs": [
+        {
+          "type": "bank_statement",
+          "required": true,
+          "original": true,
+          "later": true,
+          "note": {
+            "uz": "Faqat qabul qilinganlar topshiradi: kamida 20 mln von.",
+            "ru": "Сдают только зачисленные: минимум 20 млн вон.",
+            "en": "Only admitted students hand it in: at least 20 million won."
+          }
+        }
+      ],
+      "intakes": [
+        {"term": "2027-03", "open": "2026-10-12", "close": "2026-10-23", "docs_by": "2026-10-28", "result": "2026-11-20", "start": null, "sure": true},
+        {"term": "2027-03", "open": "2026-11-23", "close": "2026-12-04", "docs_by": "2026-12-09", "result": "2026-12-24", "start": null, "sure": true},
+        {"term": "2027-03", "open": "2026-12-28", "close": "2027-01-04", "docs_by": "2027-01-06", "result": "2027-01-22", "start": null, "sure": true}
+      ],
+      "result_weeks": null,
+      "method": "portal",
+      "apply_url": null,
+      "interview": "no",
+      "scholarship": {
+        "uz": "Birinchi semestr uchun chegirma: TOPIK 6 — 90%, TOPIK 5 — 80%, TOPIK 4 — 60%, TOPIK 3 — 40%, TOPIK bo'lmasa 30%. Gachon til markazi yoki hamkor muassasa tavsiyasi bilan yana 10%. Keyin baholar va TOPIK darajasiga qarab.",
+        "ru": "Скидка на первый семестр: TOPIK 6 — 90 %, TOPIK 5 — 80 %, TOPIK 4 — 60 %, TOPIK 3 — 40 %, без TOPIK — 30 %. По рекомендации языкового центра Гачона или партнёра ещё 10 %. Дальше — по оценкам и уровню TOPIK.",
+        "en": "First-semester discount: TOPIK 6 90%, TOPIK 5 80%, TOPIK 4 60%, TOPIK 3 40%, no TOPIK 30%. A recommendation from Gachon's language centre or a partner adds 10%. Later it depends on grades and TOPIK level."
+      },
+      "notes": {
+        "uz": "Uch bosqichda qabul qilinadi, birinchi ikkitasi tugagan. Narx: gumanitar va ijtimoiy yo'nalishlar 4 373 800 von, tabiiy fanlar va sport 5 119 800 von, muhandislik 5 718 800 von.",
+        "ru": "Приём идёт в три этапа, первые два закончились. Цена: гуманитарные и социальные направления 4 373 800 вон, естественные науки и спорт 5 119 800 вон, инженерия 5 718 800 вон.",
+        "en": "There are three rounds; the first two are over. Prices: humanities and social sciences 4,373,800 won, science and sports 5,119,800 won, engineering 5,718,800 won."
+      },
+      "confidence": "official"
+    },
+    {
+      "code": "bachelor-en",
+      "level": "bachelor",
+      "name": {"uz": "Bakalavr, ingliz tilida", "ru": "Бакалавриат на английском языке", "en": "Bachelor's, English track"},
+      "teach": ["en"],
+      "fields": ["business"],
+      "tuition": {"min": 4373800, "max": 5718800, "currency": "KRW", "per": "semester", "year": 2027},
+      "months": 48,
+      "fee": {"amount": 150000, "currency": "KRW"},
+      "min_grade": null,
+      "tests": [{"test": "ielts", "min": 5.5}, {"test": "toefl", "min": 59}, {"test": "cefr_en", "min": 4}],
+      "tests_required": true,
+      "tests_note": null,
+      "school_years": null,
+      "funds": {"amount": 20000000, "currency": "KRW"},
+      "docs": [
+        {
+          "type": "bank_statement",
+          "required": true,
+          "original": true,
+          "later": true,
+          "note": {
+            "uz": "Faqat qabul qilinganlar topshiradi: kamida 20 mln von.",
+            "ru": "Сдают только зачисленные: минимум 20 млн вон.",
+            "en": "Only admitted students hand it in: at least 20 million won."
+          }
+        }
+      ],
+      "intakes": [
+        {"term": "2027-03", "open": "2026-10-12", "close": "2026-10-23", "docs_by": "2026-10-28", "result": "2026-11-20", "start": null, "sure": true},
+        {"term": "2027-03", "open": "2026-11-23", "close": "2026-12-04", "docs_by": "2026-12-09", "result": "2026-12-24", "start": null, "sure": true},
+        {"term": "2027-03", "open": "2026-12-28", "close": "2027-01-04", "docs_by": "2027-01-06", "result": "2027-01-22", "start": null, "sure": true}
+      ],
+      "result_weeks": null,
+      "method": "portal",
+      "apply_url": null,
+      "interview": "no",
+      "scholarship": null,
+      "notes": null,
+      "confidence": "official"
+    }
+  ]
+}

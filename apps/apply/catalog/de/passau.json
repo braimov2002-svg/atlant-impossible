@@ -21,18 +21,55 @@
   ],
   "qs_rank": null,
   "about": {
-    "uz": "Bavariyaning Passau shahridagi davlat universiteti. Biznes va iqtisod, huquq, informatika va matematika, gumanitar va ijtimoiy fanlar o'qitiladi.",
-    "ru": "Государственный университет в баварском городе Пассау. Бизнес и экономика, право, информатика и математика, гуманитарные и социальные науки.",
-    "en": "A public university in Passau, Bavaria. It teaches business and economics, law, computer science and mathematics, humanities and social sciences."
+    "uz": "Germaniyaning Passau shahridagi davlat universiteti. Matematika, informatika, sun'iy intellekt va biznes yo'nalishlari ingliz tilida ham o'qitiladi.",
+    "ru": "Государственный университет в немецком городе Пассау. Математику, информатику, искусственный интеллект и бизнес преподают и на английском.",
+    "en": "A public university in Passau, Germany. Mathematics, computer science, artificial intelligence and business are also taught in English."
   },
-  "accept": { "high": false, "note": null },
+  "accept": {
+    "high": false,
+    "note": null
+  },
   "sources": [
-    { "url": "https://www.uni-passau.de/en/academic-calendar", "title": "University of Passau: Academic calendar", "official": true },
-    { "url": "https://www.uni-passau.de/en/bachelors-degrees/mathematics/bsc-mathematics-faq-for-international-applicants", "title": "University of Passau: B.Sc. Mathematics FAQ for international applicants", "official": true },
-    { "url": "https://www.uni-passau.de/en/msc-computer-science/faq-application-msc-computer-science", "title": "University of Passau: FAQ Application M.Sc. Computer Science", "official": true },
-    { "url": "https://www.uni-passau.de/en/msc-busadmin", "title": "University of Passau: M.Sc. Business Administration", "official": true },
-    { "url": "https://www.uni-passau.de/en/study/faqs", "title": "University of Passau: Frequently asked questions", "official": true },
-    { "url": "https://www.uni-assist.de/en/how-to-apply/pay-all-fees/handling-fees/", "title": "uni-assist: Handling fees", "official": true }
+    {
+      "url": "https://www.uni-passau.de/en/academic-calendar",
+      "title": "University of Passau: Academic calendar",
+      "official": true
+    },
+    {
+      "url": "https://www.uni-passau.de/en/bachelors-degrees/mathematics/bsc-mathematics-faq-for-international-applicants",
+      "title": "University of Passau: B.Sc. Mathematics FAQ for international applicants",
+      "official": true
+    },
+    {
+      "url": "https://www.uni-passau.de/en/msc-computer-science/faq-application-msc-computer-science",
+      "title": "University of Passau: FAQ Application M.Sc. Computer Science",
+      "official": true
+    },
+    {
+      "url": "https://www.uni-passau.de/en/msc-busadmin",
+      "title": "University of Passau: M.Sc. Business Administration",
+      "official": true
+    },
+    {
+      "url": "https://www.uni-passau.de/en/study/faqs",
+      "title": "University of Passau: Frequently asked questions",
+      "official": true
+    },
+    {
+      "url": "https://www.uni-assist.de/en/how-to-apply/pay-all-fees/handling-fees/",
+      "title": "uni-assist: Handling fees",
+      "official": true
+    },
+    {
+      "url": "https://degreefuel.com/international-students/germany-blocked-account-amount-2027/",
+      "title": "Germany Blocked Account for 2027: The €11,904 Amount",
+      "official": false
+    },
+    {
+      "url": "https://anabin.kmk.org/filter/news/newsdetails/artikel//usbekistan.html",
+      "title": "anabin (KMK): Usbekistan",
+      "official": true
+    }
   ],
   "checked_at": "2026-12-22",
   "programs": [
@@ -44,14 +81,33 @@
         "ru": "Бакалавриат: математика (на английском)",
         "en": "Bachelor's: Mathematics (taught in English)"
       },
-      "teach": ["en"],
-      "fields": ["science"],
-      "majors": ["Mathematics"],
-      "tuition": { "min": 0, "max": 0, "currency": "EUR", "per": "semester" },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "science"
+      ],
+      "majors": [
+        "Mathematics"
+      ],
+      "tuition": {
+        "min": 0,
+        "max": 0,
+        "currency": "EUR",
+        "per": "semester"
+      },
       "months": null,
-      "fee": { "amount": 75, "currency": "EUR" },
+      "fee": {
+        "amount": 75,
+        "currency": "EUR"
+      },
       "min_grade": null,
-      "tests": [{ "test": "cefr_en", "min": 4 }],
+      "tests": [
+        {
+          "test": "cefr_en",
+          "min": 4
+        }
+      ],
       "tests_required": null,
       "tests_note": {
         "uz": "Ingliz tili B2 darajasida kerak. Nemis tili sertifikati talab qilinmaydi.",
@@ -59,21 +115,208 @@
         "en": "English at level B2 is needed. No German certificate is required."
       },
       "school_years": null,
-      "funds": { "amount": 11904, "currency": "EUR" },
+      "funds": {
+        "amount": 11904,
+        "currency": "EUR"
+      },
       "docs": [
-        { "type": "passport", "required": true },
-        { "type": "school_diploma", "required": true },
-        { "type": "language_cert", "required": true }
+        {
+          "type": "passport",
+          "required": true
+        },
+        {
+          "type": "school_diploma",
+          "required": true
+        },
+        {
+          "type": "language_cert",
+          "required": true
+        }
       ],
       "intakes": [
-        { "term": "2027-10", "open": "2027-04-01", "close": "2027-07-15", "sure": true }
+        {
+          "term": "2027-10",
+          "open": "2027-04-01",
+          "close": "2027-07-15",
+          "sure": true
+        }
       ],
       "result_weeks": null,
       "method": "national",
       "apply_url": "https://www.uni-assist.de/en/",
       "interview": "",
       "scholarship": null,
-      "notes": null,
+      "notes": {
+        "uz": "O'qish haqi yo'q, faqat semestr yig'imi bor (taxminan 128 yevro). O'zbek attestatining o'zi yetmaydi: anabin bo'yicha u faqat Studienkolleg va yakuniy imtihon (Feststellungsprüfung) orqali yo'l ochadi. Ariza uni-assist orqali beriladi: birinchi yo'nalish 75 yevro, har keyingisi 30 yevro. Viza uchun yopiq hisobda 11 904 yevro kerak, bu summa 2027 yilda oshishi mumkin.",
+        "ru": "Платы за обучение нет, есть только семестровый взнос (около 128 евро). Одного узбекского аттестата мало: по anabin он открывает путь только через Studienkolleg и экзамен Feststellungsprüfung. Заявку подают через uni-assist: первое направление 75 евро, каждое следующее 30 евро. Для визы нужно 11 904 евро на блокированном счёте, в 2027 году сумма может вырасти.",
+        "en": "There is no tuition fee, only a semester contribution (about 128 euros). The Uzbek school certificate is not enough by itself: anabin gives access only through a Studienkolleg and the Feststellungsprüfung exam. You apply through uni-assist: 75 euros for the first course, 30 for each further one. The visa needs 11,904 euros in a blocked account; this may rise in 2027."
+      },
+      "confidence": "official"
+    },
+    {
+      "code": "master-en-it",
+      "level": "master",
+      "name": {
+        "uz": "Magistratura: informatika va matematika (ingliz tilida)",
+        "ru": "Магистратура: информатика и математика (на английском)",
+        "en": "Master's: computer science and mathematics (in English)"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "it",
+        "science"
+      ],
+      "majors": [
+        "Computer Science",
+        "AI Engineering",
+        "Mathematics"
+      ],
+      "tuition": {
+        "min": 0,
+        "max": 0,
+        "currency": "EUR",
+        "per": "semester"
+      },
+      "months": null,
+      "fee": {
+        "amount": 75,
+        "currency": "EUR"
+      },
+      "min_grade": null,
+      "tests": [],
+      "tests_required": null,
+      "tests_note": {
+        "uz": "Ingliz tilini ariza paytida tasdiqlash kerak. Computer Science uchun nemis tili A1 ham so'raladi, uni birinchi o'quv yilida topshirsa bo'ladi.",
+        "ru": "Английский подтверждают при подаче заявки. Для Computer Science нужен ещё немецкий A1, его можно сдать в первый год учёбы.",
+        "en": "English is proved when you apply. Computer Science also asks for German A1, which you may hand in during the first year."
+      },
+      "school_years": null,
+      "funds": {
+        "amount": 11904,
+        "currency": "EUR"
+      },
+      "docs": [
+        {
+          "type": "passport",
+          "required": true
+        },
+        {
+          "type": "uni_diploma",
+          "required": true
+        },
+        {
+          "type": "uni_transcript",
+          "required": true
+        },
+        {
+          "type": "language_cert",
+          "required": true
+        }
+      ],
+      "intakes": [
+        {
+          "term": "2027-10",
+          "open": "2027-04-01",
+          "close": "2027-05-31",
+          "sure": true
+        }
+      ],
+      "result_weeks": null,
+      "method": "national",
+      "apply_url": "https://www.uni-assist.de/en/",
+      "interview": "",
+      "scholarship": null,
+      "notes": {
+        "uz": "O'qish haqi yo'q, faqat semestr yig'imi bor (taxminan 128 yevro). Diplom Yevropa iqtisodiy hududidan tashqarida olingan bo'lsa, ariza uni-assist orqali beriladi: birinchi yo'nalish 75 yevro, har keyingisi 30 yevro. Viza uchun yopiq hisobda 11 904 yevro kerak, bu summa 2027 yilda oshishi mumkin.",
+        "ru": "Платы за обучение нет, есть только семестровый взнос (около 128 евро). Если диплом получен вне Европейской экономической зоны, заявку подают через uni-assist: первое направление 75 евро, каждое следующее 30 евро. Для визы нужно 11 904 евро на блокированном счёте, в 2027 году сумма может вырасти.",
+        "en": "There is no tuition fee, only a semester contribution (about 128 euros). With a degree from outside the European Economic Area you apply through uni-assist: 75 euros for the first course, 30 for each further one. The visa needs 11,904 euros in a blocked account; this may rise in 2027."
+      },
+      "confidence": "official"
+    },
+    {
+      "code": "master-en-business",
+      "level": "master",
+      "name": {
+        "uz": "Magistratura: biznes (ingliz tilida)",
+        "ru": "Магистратура: бизнес (на английском)",
+        "en": "Master's: business (in English)"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "business"
+      ],
+      "majors": [
+        "Business Administration"
+      ],
+      "tuition": {
+        "min": 0,
+        "max": 0,
+        "currency": "EUR",
+        "per": "semester"
+      },
+      "months": null,
+      "fee": {
+        "amount": 75,
+        "currency": "EUR"
+      },
+      "min_grade": null,
+      "tests": [
+        {
+          "test": "cefr_en",
+          "min": 4
+        }
+      ],
+      "tests_required": true,
+      "tests_note": {
+        "uz": "Ingliz tili B2 sertifikati kerak. Oldingi universitet yoki maktabda o'qish ingliz tilida bo'lgan bo'lsa, sertifikat so'ralmaydi.",
+        "ru": "Нужен сертификат по английскому уровня B2. Он не нужен, если прежний вуз или школа были на английском.",
+        "en": "An English certificate at level B2 is needed, unless your previous university or school taught in English."
+      },
+      "school_years": null,
+      "funds": {
+        "amount": 11904,
+        "currency": "EUR"
+      },
+      "docs": [
+        {
+          "type": "passport",
+          "required": true
+        },
+        {
+          "type": "uni_diploma",
+          "required": true
+        },
+        {
+          "type": "uni_transcript",
+          "required": true
+        },
+        {
+          "type": "language_cert",
+          "required": true
+        }
+      ],
+      "intakes": [
+        {
+          "term": "2027-10",
+          "open": "2027-04-01",
+          "close": "2027-06-30",
+          "sure": true
+        }
+      ],
+      "result_weeks": null,
+      "method": "national",
+      "apply_url": "https://www.uni-assist.de/en/",
+      "interview": "",
+      "scholarship": null,
+      "notes": {
+        "uz": "O'qish haqi yo'q, faqat semestr yig'imi bor (taxminan 128 yevro). Diplom Yevropa iqtisodiy hududidan tashqarida olingan bo'lsa, ariza uni-assist orqali beriladi: birinchi yo'nalish 75 yevro, har keyingisi 30 yevro. Viza uchun yopiq hisobda 11 904 yevro kerak, bu summa 2027 yilda oshishi mumkin.",
+        "ru": "Платы за обучение нет, есть только семестровый взнос (около 128 евро). Если диплом получен вне Европейской экономической зоны, заявку подают через uni-assist: первое направление 75 евро, каждое следующее 30 евро. Для визы нужно 11 904 евро на блокированном счёте, в 2027 году сумма может вырасти.",
+        "en": "There is no tuition fee, only a semester contribution (about 128 euros). With a degree from outside the European Economic Area you apply through uni-assist: 75 euros for the first course, 30 for each further one. The visa needs 11,904 euros in a blocked account; this may rise in 2027."
+      },
       "confidence": "official"
     }
   ]

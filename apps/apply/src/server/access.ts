@@ -1,0 +1,128 @@
+// The one place that decides who may see whom.
+//   student – only themselves
+//   staff   – students they manage or whose application they keep, and
+//             sent applications nobody has taken yet
+//   admin   – everyone
+// Anything else does not exist for the person asking: 404, never 403.
+import type { LogAction } from '../shared/types';
+import { bad, first, run, stmt, type Ctx, type P, type User } from './db';
+
+/**
+ * SQL for lists: which students `me` may see. `u` is the alias of the users table.
+ * Use as: `WHERE u.role = 'student' AND ${visible(me).sql}` with `...visible(me).params`.
+ */
+export function visible(me: User, u = 'u'): { sql: string; params: P[] } {
+  if (me.role === 'admin') return { sql: '1 = 1', params: [] };
+  if (me.role === 'student') return { sql: `${u}.id = ?`, params: [me.id] };
+  return {
+    sql: `(${u}.manager_id = ? OR EXISTS (SELECT 1 FROM applications va WHERE va.user_id = ${u}.id AND (va.staff_id = ? OR (va.staff_id IS NULL AND va.status NOT IN ('draft', 'withdrawn')))))`,
+    params: [me.id, me.id],
+  };
+}
+
+export async function canSee(db: D1Database, me: User, studentId: number): Promise<boolean> {
+  if (me.role === 'student') return me.id === studentId;
+  const v = visible(me);
+  return !!(await first(db, `SELECT 1 FROM users u WHERE u.id = ? AND u.role = 'student' AND ${v.sql}`, studentId, ...v.params));
+}
+
+export interface StudentRowDb {
+  id: number;
+  name: string;
+  email: string;
+  lang: 'uz' | 'ru' | 'en';
+  email_verified: number;
+  manager_id: number | null;
+  inbox: string | null;
+  created_at: string;
+  seen_at: string | null;
+}
+/** The student, if the signed-in person may see them; otherwise 404. */
+export async function needStudent(c: Ctx, id: number): Promise<StudentRowDb> {
+  const me = c.get('user');
+  const row = await first<StudentRowDb>(
+    c.env.DB,
+    `SELECT id, name, email, lang, email_verified, manager_id, inbox, created_at, seen_at FROM users WHERE id = ? AND role = 'student'`,
+    id,
+  );
+  if (!row || !(await canSee(c.env.DB, me, id))) return bad('not_found', 404);
+  return row;
+}
+
+export interface ApplicationDb {
+  id: number;
+  user_id: number;
+  university_id: number;
+  program_code: string;
+  term: string;
+  major: string;
+  status: import('../shared/status').Status;
+  staff_id: number | null;
+  uni: string;
+  program: string;
+  needs: string | null;
+  extra: string;
+  snapshot: string | null;
+  close_on: string | null;
+  close_sure: number;
+  send_by: string | null;
+  check_due: string | null;
+  send_due: string | null;
+  expected_on: string | null;
+  interview_at: string | null;
+  interview_place: string;
+  offer_until: string | null;
+  portal_url: string;
+  portal_login: string;
+  portal_secret: string | null;
+  app_number: string;
+  courier: string;
+  tracking: string;
+  student_note: string;
+  created_at: string;
+  submitted_at: string | null;
+  sent_at: string | null;
+  decided_at: string | null;
+  updated_at: string;
+}
+/**
+ * The application, if the signed-in person may see it; otherwise 404.
+ * Staff see one application when they keep it, manage the student, or nobody has taken it.
+ */
+export async function needApplication(c: Ctx, id: number): Promise<ApplicationDb> {
+  const me = c.get('user');
+  const row = await first<ApplicationDb & { manager_id: number | null }>(
+    c.env.DB, 'SELECT a.*, u.manager_id FROM applications a JOIN users u ON u.id = a.user_id WHERE a.id = ?', id,
+  );
+  const ok =
+    !!row &&
+    (me.role === 'admin' ||
+      (me.role === 'student'
+        ? row.user_id === me.id
+        : row.staff_id === me.id || row.manager_id === me.id || (row.staff_id === null && !['draft', 'withdrawn'].includes(row.status))));
+  if (!ok) return bad('not_found', 404);
+  const { manager_id: _, ...app } = row!;
+  return app;
+}
+
+/** Notes who of the staff opened or changed what. A student's look at their own things is not logged. */
+export const logStmt = (c: Ctx, action: LogAction, o: { student?: number | null; ref?: string } = {}) =>
+  stmt(c.env.DB, 'INSERT INTO access_log (user_id, student_id, action, ref) VALUES (?, ?, ?, ?)', c.get('user').id, o.student ?? null, action, (o.ref ?? '').slice(0, 200));
+export async function logAccess(c: Ctx, action: LogAction, o: { student?: number | null; ref?: string } = {}) {
+  if (c.get('user').role !== 'student') await logStmt(c, action, o).run();
+}
+
+/** Counts a try; stops with 429 once there were more than `max` in `minutes`. */
+export async function limit(db: D1Database, key: string, max: number, minutes: number) {
+  const row = await first<{ n: number }>(
+    db,
+    `INSERT INTO attempts (key, n, until) VALUES (?, 1, datetime('now', '+' || ? || ' minutes'))
+     ON CONFLICT (key) DO UPDATE SET
+       n = CASE WHEN until < datetime('now') THEN 1 ELSE n + 1 END,
+       until = CASE WHEN until < datetime('now') THEN excluded.until ELSE until END
+     RETURNING n`,
+    key, minutes,
+  );
+  if (row!.n > max) bad('too_many', 429);
+}
+export const clearLimit = (db: D1Database, key: string) => run(db, 'DELETE FROM attempts WHERE key = ?', key);

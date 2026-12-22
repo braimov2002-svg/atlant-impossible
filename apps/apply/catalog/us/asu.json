@@ -143,6 +143,26 @@
       "url": "https://news.asu.edu/20250813-sun-devil-community-asu-welcomes-14600-international-students-fall",
       "title": "ASU welcomes 14,600 international students this fall",
       "official": true
+    },
+    {
+      "url": "https://degrees.asu.edu/masters-phd/major/ASU00/ESCOMSCMS/computer-science-ms",
+      "title": "Computer Science MS: application deadlines",
+      "official": true
+    },
+    {
+      "url": "https://degrees.asu.edu/masters-phd/major/ASU00/ESDSECDAMS/data-science-analytics-and-engineering-computing-and-decision-analytics-ms",
+      "title": "Data Science, Analytics and Engineering MS: application deadlines",
+      "official": true
+    },
+    {
+      "url": "https://globallaunch.asu.edu/learn-english/asu-usa-pathways/deadlines",
+      "title": "ASU-USA Pathways: dates and deadlines",
+      "official": true
+    },
+    {
+      "url": "https://globallaunch.asu.edu/learn-english/asu-usa-pathways/costs",
+      "title": "ASU-USA Pathways: costs and housing 2026-2027",
+      "official": true
     }
   ],
   "checked_at": "2026-12-22",
@@ -180,7 +200,7 @@
         "per": "year",
         "year": 2027
       },
-      "months": 48,
+      "months": null,
       "fee": {
         "amount": 90,
         "currency": "USD"
@@ -286,9 +306,9 @@
         "en": "New American University Scholarship (2027–2028): $10,000 to $17,500 a year depending on grades and English score, for up to 8 semesters. GPA 3.01–3.10: $10,000; 3.11–3.40: $12,000; 3.41–3.80: $13,500; 3.81–3.99: $15,500; 4.0: $17,500."
       },
       "notes": {
-        "uz": "O'qish narxiga yig'imlar qo'shiladi: 2026–2027 da fakultet yig'imi 2 190 dollargacha, xalqaro talaba yig'imi 400 va boshqa 550 dollar. Baho: asosiy fanlardan 4.00 dan 3.00, yoki sinfning eng yaxshi 25 foizi, yoki SAT/ACT. SAT/ACT majburiy emas. 15-yanvar asosiy sana, undan keyin ham ariza qabul qilinishi mumkin. 2027-yil kuzi uchun I-20 16-iyulgacha beriladi.",
-        "ru": "К цене добавляются сборы: в 2026–2027 факультетский до 2 190 долларов, для иностранных студентов 400 и ещё 550 долларов. Оценки: 3.00 из 4.00 по основным предметам, или лучшие 25% класса, или SAT/ACT. SAT/ACT не обязателен. 15 января — основная дата, заявки могут принимать и позже. I-20 на осень 2027 года выдают до 16 июля.",
-        "en": "Fees come on top of tuition: in 2026–2027 a college fee of up to $2,190, an international student fee of $400 and $550 of other fees. Grades: 3.00 of 4.00 in the core subjects, or top 25% of the class, or SAT/ACT. SAT/ACT is not required. 15 January is the regular date; applications may be accepted later too. The I-20 for fall 2027 is issued until 16 July."
+        "uz": "40 234 dollar ASUning 2027–2028 uchun raqami, hali yakuniy bo'lmasligi mumkin; 2026–2027 da 39 062 dollar. Ustiga yig'imlar qo'shiladi: 2026–2027 da fakultet yig'imi 2 190 dollargacha, xalqaro talaba yig'imi 400 va boshqa 550 dollar. Baho: asosiy fanlardan o'rtacha 3.00 (Amerikaning 4 ballik tizimida), yoki sinfning eng yaxshi 25 foizi, yoki SAT/ACT. SAT/ACT majburiy emas. 15-yanvar asosiy sana, undan keyin ham ariza qabul qilinishi mumkin. 2027-yil kuzi uchun I-20 16-iyulgacha beriladi.",
+        "ru": "40 234 доллара — цифра ASU на 2027–2028, она может быть ещё не окончательной; в 2026–2027 — 39 062 доллара. Добавляются сборы: в 2026–2027 факультетский до 2 190 долларов, для иностранных студентов 400 и ещё 550 долларов. Оценки: в среднем 3.00 по основным предметам (по американской 4-балльной шкале), или лучшие 25% класса, или SAT/ACT. SAT/ACT не обязателен. 15 января — основная дата, заявки могут принимать и позже. I-20 на осень 2027 года выдают до 16 июля.",
+        "en": "$40,234 is ASU's figure for 2027–2028 and may not be final yet; in 2026–2027 it is $39,062. Fees come on top: in 2026–2027 a college fee of up to $2,190, an international student fee of $400 and $550 of other fees. Grades: an average of 3.00 in the core subjects (on the US 4-point scale), or top 25% of the class, or SAT/ACT. SAT/ACT is not required. 15 January is the regular date; applications may be accepted later too. The I-20 for fall 2027 is issued until 16 July."
       },
       "confidence": "official"
     },
@@ -450,9 +470,53 @@
       "interview": "",
       "scholarship": null,
       "notes": {
-        "uz": "Narx to'liq yuklama uchun; 2026–2027 jadvalida semestriga 9 kredit uchun 30 348 dollar ko'rsatilgan. Muddatlar yo'nalishga qarab: Computer Science 1-dekabr, Data Science 31-dekabr, Information Systems Management 1-fevral (xalqaro, asosiy) va 1-aprel 2027 (oxirgi). W. P. Carey biznes maktabi uchun hisobda 84 566 dollar ko'rsatiladi. Baho: bakalavrning oxirgi 60 kreditida 4.00 dan 3.00; pastroq bo'lsa ham ko'rib chiqilishi mumkin.",
-        "ru": "Цена — за полную нагрузку; в таблице 2026–2027 за 9 кредитов в семестр указано 30 348 долларов. Сроки зависят от программы: Computer Science — 1 декабря, Data Science — 31 декабря, Information Systems Management — 1 февраля (основной для иностранцев) и 1 апреля 2027 (последний). Для бизнес-школы W. P. Carey на счёте показывают 84 566 долларов. Оценки: 3.00 из 4.00 за последние 60 кредитов бакалавриата; если ниже, заявку всё равно могут рассмотреть.",
-        "en": "The price is for a full load; the 2026–2027 table shows $30,348 for 9 credits a semester. Deadlines depend on the programme: Computer Science 1 December, Data Science 31 December, Information Systems Management 1 February (international priority) and 1 April 2027 (final). For the W. P. Carey business school you show $84,566. Grades: 3.00 of 4.00 in the last 60 credits of the bachelor's; lower may still be considered."
+        "uz": "43 750 dollar ASUning 2027–2028 uchun raqami, hali yakuniy bo'lmasligi mumkin. 2026–2027 jadvalida har semestr 9 kredit olgan talaba uchun yiliga 30 348 dollar yozilgan. Muddatlar yo'nalishga qarab: Computer Science 1-dekabr (ustuvor sana), Data Science 31-dekabr, Information Systems Management 1-fevral (xalqaro, asosiy) va 1-aprel 2027 (oxirgi). W. P. Carey biznes maktabi uchun hisobda 84 566 dollar ko'rsatiladi. Baho: bakalavrning oxirgi 60 kreditida 4.00 dan 3.00; pastroq bo'lsa ham ko'rib chiqilishi mumkin.",
+        "ru": "43 750 долларов — цифра ASU на 2027–2028, она может быть ещё не окончательной. В таблице 2026–2027 — 30 348 долларов в год, если брать по 9 кредитов в семестр. Сроки зависят от программы: Computer Science — 1 декабря (приоритетный срок), Data Science — 31 декабря, Information Systems Management — 1 февраля (основной для иностранцев) и 1 апреля 2027 (последний). Для бизнес-школы W. P. Carey на счёте показывают 84 566 долларов. Оценки: 3.00 из 4.00 за последние 60 кредитов бакалавриата; если ниже, заявку всё равно могут рассмотреть.",
+        "en": "$43,750 is ASU's figure for 2027–2028 and may not be final yet. The 2026–2027 table shows $30,348 a year if you take 9 credits each semester. Deadlines depend on the programme: Computer Science 1 December (priority date), Data Science 31 December, Information Systems Management 1 February (international priority) and 1 April 2027 (final). For the W. P. Carey business school you show $84,566. Grades: 3.00 of 4.00 in the last 60 credits of the bachelor's; lower may still be considered."
+      },
+      "confidence": "official"
+    },
+    {
+      "code": "pathways",
+      "level": "foundation",
+      "name": {
+        "uz": "ASU-USA Pathways (tayyorlov dasturi)",
+        "ru": "ASU-USA Pathways (подготовительная программа)",
+        "en": "ASU-USA Pathways (preparatory programme)"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [],
+      "tuition": null,
+      "months": null,
+      "fee": null,
+      "min_grade": null,
+      "tests": [],
+      "tests_required": null,
+      "school_years": null,
+      "funds": null,
+      "docs": [],
+      "intakes": [
+        {
+          "term": "2027-08",
+          "open": null,
+          "close": "2027-07-12",
+          "docs_by": null,
+          "result": null,
+          "start": "2027-08-12",
+          "sure": true
+        }
+      ],
+      "result_weeks": null,
+      "method": "portal",
+      "apply_url": "https://globallaunch.asu.edu/learn-english/asu-usa-pathways/deadlines",
+      "interview": "",
+      "scholarship": null,
+      "notes": {
+        "uz": "Narx yo'nalish va turiga bog'liq: ASU sahifasida 2026–2027 uchun jami 18 024 dan 46 683 dollargacha yozilgan. Kuzgi semestr 2027-yil 12-avgustdan 10-dekabrgacha. Ingliz tili bali va baho talabini ASUdan aniqlashtiring.",
+        "ru": "Цена зависит от направления и варианта: на странице ASU на 2026–2027 указано от 18 024 до 46 683 долларов всего. Осенний семестр — с 12 августа по 10 декабря 2027. Требования к английскому и оценкам уточните в ASU.",
+        "en": "The price depends on the track: the ASU page lists totals from $18,024 to $46,683 for 2026–2027. The fall session runs from 12 August to 10 December 2027. Ask ASU for the English score and grades it needs."
       },
       "confidence": "official"
     },

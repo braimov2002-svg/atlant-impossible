@@ -1,0 +1,228 @@
+{
+  "slug": "gisma",
+  "name": "GISMA University of Applied Sciences",
+  "name_local": "Gisma University of Applied Sciences",
+  "country": "DE",
+  "city": "Potsdam",
+  "kind": "private",
+  "website": "https://www.gisma.com/",
+  "aliases": [
+    "GISMA",
+    "Gisma",
+    "Gisma Business School",
+    "Gisma universiteti",
+    "Gizma",
+    "Gisma Potsdam",
+    "Gisma Berlin",
+    "Potsdam",
+    "Гисма",
+    "Гизма",
+    "Гисма университети",
+    "Потсдам"
+  ],
+  "qs_rank": null,
+  "about": {
+    "uz": "Potsdamdagi xususiy amaliy fanlar universiteti. Biznes, menejment va IT yo'nalishlari ingliz tilida o'qitiladi.",
+    "ru": "Частный университет прикладных наук в Потсдаме. Бизнес, менеджмент и IT на английском языке.",
+    "en": "A private university of applied sciences in Potsdam. It teaches business, management and IT in English."
+  },
+  "accept": {
+    "high": false,
+    "note": null
+  },
+  "sources": [
+    {
+      "url": "https://www.gisma.com/life-at-gisma/tuition-fees-and-funding",
+      "title": "Gisma: Tuition Fees and Funding",
+      "official": true
+    },
+    {
+      "url": "https://www.gisma.com/programmes/undergraduate/bsc-computer-science",
+      "title": "Gisma: BSc Computer Science",
+      "official": true
+    },
+    {
+      "url": "https://www.gisma.com/programmes/undergraduate/bsc-data-science-ai-and-digital-business",
+      "title": "Gisma: BSc Data Science, AI & Digital Business",
+      "official": true
+    },
+    {
+      "url": "https://www.gisma.com/programmes/undergraduate/bsc-business-management",
+      "title": "Gisma: BSc Business Management",
+      "official": true
+    },
+    {
+      "url": "https://www.gisma.com/programmes/undergraduate/foundation-programme",
+      "title": "Gisma: Foundation Programme",
+      "official": true
+    },
+    {
+      "url": "https://degreefuel.com/international-students/germany-blocked-account-amount-2027/",
+      "title": "Germany Blocked Account for 2027: The €11,904 Amount",
+      "official": false
+    }
+  ],
+  "checked_at": "2026-12-22",
+  "programs": [
+    {
+      "code": "foundation",
+      "level": "foundation",
+      "name": {
+        "uz": "Tayyorlov kursi (ingliz tilida)",
+        "ru": "Подготовительный курс (на английском)",
+        "en": "Foundation programme (in English)"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [],
+      "tuition": {
+        "min": 6920,
+        "max": 6920,
+        "currency": "EUR",
+        "per": "total"
+      },
+      "months": 6,
+      "fee": null,
+      "min_grade": null,
+      "tests": [
+        {
+          "test": "ielts",
+          "min": 5.5
+        }
+      ],
+      "tests_required": null,
+      "tests_note": null,
+      "school_years": null,
+      "funds": {
+        "amount": 11904,
+        "currency": "EUR"
+      },
+      "docs": [
+        {
+          "type": "passport",
+          "required": true
+        },
+        {
+          "type": "school_diploma",
+          "required": true
+        },
+        {
+          "type": "language_cert",
+          "required": true
+        }
+      ],
+      "intakes": [
+        {
+          "term": "2027-04",
+          "sure": false
+        },
+        {
+          "term": "2027-07",
+          "sure": false
+        },
+        {
+          "term": "2027-10",
+          "sure": false
+        }
+      ],
+      "result_weeks": null,
+      "method": "portal",
+      "apply_url": "https://www.gisma.com/programmes/undergraduate/foundation-programme",
+      "interview": "",
+      "scholarship": null,
+      "notes": {
+        "uz": "Olti oylik kurs, yiliga to'rt marta boshlanadi: yanvar, aprel, iyul va oktabrda. Bakalavrga to'g'ridan-to'g'ri qabul shartlari yetmaganlar uchun. Aniq sanalar e'lon qilinmagan.",
+        "ru": "Курс на шесть месяцев, начинается четыре раза в год: в январе, апреле, июле и октябре. Для тех, кому не хватает условий для прямого поступления на бакалавриат. Точные даты не объявлены.",
+        "en": "A six-month course that starts four times a year: January, April, July and October. For those who do not meet the conditions for direct entry to a bachelor's. Exact dates are not announced."
+      },
+      "confidence": "official"
+    },
+    {
+      "code": "bachelor-en",
+      "level": "bachelor",
+      "name": {
+        "uz": "Bakalavr (ingliz tilida)",
+        "ru": "Бакалавриат (на английском)",
+        "en": "Bachelor's (taught in English)"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "business",
+        "it"
+      ],
+      "majors": [
+        "BSc Business Management",
+        "BSc Computer Science",
+        "BSc Data Science, AI & Digital Business"
+      ],
+      "tuition": {
+        "min": 13825,
+        "max": 13825,
+        "currency": "EUR",
+        "per": "year"
+      },
+      "months": 36,
+      "fee": null,
+      "min_grade": null,
+      "tests": [
+        {
+          "test": "ielts",
+          "min": 6
+        }
+      ],
+      "tests_required": false,
+      "tests_note": {
+        "uz": "IELTS 6.0 (har bo'lim kamida 5.5) yoki unga teng TOEFL iBT, PTE, Duolingo. Sertifikat bo'lmasa, Gismaning bepul ingliz tili testini topshirsa bo'ladi.",
+        "ru": "IELTS 6.0 (не ниже 5.5 в каждой части) или равный результат TOEFL iBT, PTE, Duolingo. Без сертификата можно сдать бесплатный тест самой Gisma.",
+        "en": "IELTS 6.0 (no part below 5.5) or an equal score in TOEFL iBT, PTE or Duolingo. Without a certificate you can sit Gisma's own free English test."
+      },
+      "school_years": null,
+      "funds": {
+        "amount": 11904,
+        "currency": "EUR"
+      },
+      "docs": [
+        {
+          "type": "passport",
+          "required": true
+        },
+        {
+          "type": "school_diploma",
+          "required": true
+        },
+        {
+          "type": "language_cert",
+          "required": false
+        }
+      ],
+      "intakes": [
+        {
+          "term": "2027-04",
+          "sure": false
+        },
+        {
+          "term": "2027-07",
+          "sure": false
+        },
+        {
+          "term": "2027-10",
+          "sure": false
+        }
+      ],
+      "result_weeks": null,
+      "method": "portal",
+      "apply_url": "https://www.gisma.com/programmes/undergraduate/bsc-business-management",
+      "interview": "",
+      "scholarship": null,
+      "notes": {
+        "uz": "Attestat o'z yurtingizda bakalavrga kirish huquqini berishi kerak. Chet ellik abituriyentlar kirish testini topshiradi. Oldindan to'lov kamida 2 500 yevro, ayrim davlatlar uchun 3 000 yevro, ba'zi davlatlardan esa bir yillik to'lov to'liq so'raladi. O'zbekiston qaysi guruhda ekanini universitetdan so'rang.",
+        "ru": "Аттестат должен давать право поступать на бакалавриат в вашей стране. Иностранцы сдают вступительный тест. Предоплата не меньше 2 500 евро, для некоторых стран 3 000 евро, а с граждан отдельных стран берут сразу весь год. К какой группе относится Узбекистан, уточните у университета.",
+        "en": "Your school certificate must allow you to enter a bachelor's in your own country. International applicants sit an entrance test. The deposit is at least 2,500 euros, 3,000 for some countries, and applicants from certain countries pay the whole first year. Ask the university which group Uzbekistan is in."
+      },
+      "confidence": "official"
+    }
+  ]
+}

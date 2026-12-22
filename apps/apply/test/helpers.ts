@@ -1,0 +1,116 @@
+import { readdirSync, readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { getPlatformProxy } from 'wrangler';
+import type { University } from '../src/shared/catalog';
+import { CONSENT_VERSION, type Role } from '../src/shared/types';
+import { hashPassword } from '../src/server/auth';
+import type { Bindings } from '../src/server/db';
+import { app } from '../src/server/index';
+import { university } from './sample';
+
+const root = fileURLToPath(new URL('..', import.meta.url));
+export let env: Bindings;
+let stop: () => Promise<void>;
+
+export const FILE_KEY = btoa('0123456789abcdef0123456789abcdef');
+export const PASSWORD = 'sinov-parol';
+
+/** A fresh, empty database. `more` switches features on: { RESEND_API_KEY, MAIL_FROM, … }. */
+export async function startDb(more: Partial<Bindings> = {}) {
+  const proxy = await getPlatformProxy<Bindings>({ configPath: `${root}wrangler.jsonc`, persist: false });
+  env = { ...proxy.env, FILE_KEY, SETUP_CODE: 'birinchi-admin', ...more };
+  stop = proxy.dispose;
+  const files = readdirSync(`${root}migrations`).filter((f) => f.endsWith('.sql')).sort();
+  const sql = files.map((f) => readFileSync(`${root}migrations/${f}`, 'utf8').replace(/--.*$/gm, '')).join('\n');
+  const list = sql.split(/;[ \t]*(?:\n|$)/).map((s) => s.trim()).filter(Boolean);
+  await env.DB.batch(list.map((s) => env.DB.prepare(s)));
+}
+export const stopDb = () => stop?.();
+
+/** A browser: remembers its cookies between calls. */
+export function client() {
+  const jar = new Map<string, string>();
+  const raw = async (method: string, path: string, body?: unknown, headers: Record<string, string> = {}) => {
+    const form = body instanceof FormData;
+    const res = await app.request(
+      `http://test/api${path}`,
+      {
+        method,
+        headers: {
+          ...(form || body === undefined ? {} : { 'content-type': 'application/json' }),
+          ...(jar.size ? { cookie: [...jar].map(([k, v]) => `${k}=${v}`).join('; ') } : {}),
+          ...headers,
+        },
+        body: body === undefined ? undefined : form ? body : JSON.stringify(body),
+        redirect: 'manual',
+      },
+      env,
+    );
+    for (const line of res.headers.getSetCookie()) {
+      const [pair] = line.split(';');
+      const [k, v] = [pair.slice(0, pair.indexOf('=')), pair.slice(pair.indexOf('=') + 1)];
+      if (!v || /max-age=0/i.test(line)) jar.delete(k);
+      else jar.set(k, v);
+    }
+    return res;
+  };
+  const call = async (method: string, path: string, body?: unknown, headers?: Record<string, string>) => {
+    const res = await raw(method, path, body, headers);
+    return { status: res.status, body: (await res.json()) as any };
+  };
+  return Object.assign(call, { raw, jar });
+}
+export type Client = ReturnType<typeof client>;
+
+/** Writes a user straight into the database. Password: PASSWORD. */
+export async function addUser(o: { email: string; name?: string; role?: Role; lang?: string; consent?: boolean; verified?: boolean; manager?: number }): Promise<number> {
+  const { hash, salt } = await hashPassword(PASSWORD);
+  const res = await env.DB.prepare(
+    `INSERT INTO users (email, name, find, role, lang, pass_hash, pass_salt, consent_at, consent_version, email_verified, manager_id)
+     VALUES (?, ?, ?, ?, ?, ?, ?, datetime('now'), ?, ?, ?)`,
+  )
+    .bind(
+      o.email, o.name ?? o.email.split('@')[0], `${(o.name ?? '').toLowerCase()} ${o.email}`, o.role ?? 'student', o.lang ?? 'uz', hash, salt,
+      o.consent === false ? null : CONSENT_VERSION, o.verified === false ? 0 : 1, o.manager ?? null,
+    )
+    .run();
+  return res.meta.last_row_id;
+}
+
+/** A signed-in browser for a user made with addUser (the session is written directly, without /auth/login). */
+export async function signIn(userId: number): Promise<Client> {
+  const c = client();
+  const { randomToken, sha256 } = await import('../src/server/crypto');
+  const token = randomToken();
+  await env.DB.prepare(`INSERT INTO sessions (token_hash, user_id, expires_at) VALUES (?, ?, datetime('now', '+30 days'))`).bind(await sha256(token), userId).run();
+  c.jar.set('apply_s', token);
+  return c;
+}
+/** addUser + signIn. */
+export async function person(o: Parameters<typeof addUser>[0]): Promise<{ id: number; c: Client }> {
+  const id = await addUser(o);
+  return { id, c: await signIn(id) };
+}
+
+/** Puts a university into the catalog; answers its id. */
+export async function addUniversity(over: Partial<University> = {}): Promise<number> {
+  const u = university(over);
+  const res = await env.DB.prepare('INSERT INTO universities (slug, country, data, checked_at) VALUES (?, ?, ?, ?)').bind(u.slug, u.country, JSON.stringify(u), u.checked_at).run();
+  return res.meta.last_row_id;
+}
+
+/** The smallest file that passes as a PDF, made `size` bytes long. */
+export function pdf(size = 200, name = 'hujjat.pdf') {
+  const bytes = new Uint8Array(size);
+  for (let i = 0; i < size; i++) bytes[i] = (i * 31) % 251;
+  bytes.set(new TextEncoder().encode('%PDF-1.4\n'));
+  return new File([bytes], name, { type: 'application/pdf' });
+}
+/** A multipart form for POST /documents. */
+export function upload(fields: Record<string, string | File>) {
+  const f = new FormData();
+  for (const [k, v] of Object.entries(fields)) f.append(k, v);
+  return f;
+}
+export const one = <T = any>(sql: string, ...p: (string | number | null)[]) => env.DB.prepare(sql).bind(...p).first<T>();
+export const many = async <T = any>(sql: string, ...p: (string | number | null)[]) => (await env.DB.prepare(sql).bind(...p).all<T>()).results;

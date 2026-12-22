@@ -1,0 +1,113 @@
+import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
+import { flushMail, noticeStmt, staffFor } from '../src/server/notices';
+import { pushEndpoint, wake } from '../src/server/push';
+import { toBase64Url } from '../src/server/crypto';
+import { LANGS } from '../src/shared/names';
+import { NOTICE_KINDS, dayText, noticeText } from '../src/shared/notify';
+import { addUser, env, many, one, startDb, stopDb } from './helpers';
+
+beforeAll(() => startDb({ RESEND_API_KEY: 'test', MAIL_FROM: 'Atlant Apply <xabar@example.org>' }), 60_000);
+afterAll(() => stopDb());
+afterEach(() => vi.unstubAllGlobals());
+
+const mails = () => {
+  const sent: any[] = [];
+  vi.stubGlobal('fetch', async (_url: string, init: RequestInit) => (sent.push(JSON.parse(String(init.body))), Response.json({ id: '1' })));
+  return sent;
+};
+
+describe('texts', () => {
+  it('every kind has words in every language', () => {
+    for (const kind of NOTICE_KINDS) {
+      for (const lang of LANGS) {
+        const t = noticeText(kind, { uni: 'Sejong', status: 'accepted', doc: 'passport', reason: 'r', date: '2027-05-21', days: 3, at: '2027-01-10 09:00:00', subject: 's', name: 'n', student: 'st', text: 'tx', note: 'nt', count: 2 }, lang);
+        expect(t.title, `${kind} ${lang}`).toBeTruthy();
+        expect(t.body, `${kind} ${lang}`).toBeTruthy();
+        expect(t.title + t.body, `${kind} ${lang}`).not.toMatch(/undefined|null|NaN|'/);
+      }
+    }
+  });
+  it('writes days the way people do', () => {
+    expect(dayText('2027-05-21', 'uz')).toBe('21-may 2027');
+    expect(dayText('2027-05-21', 'ru', 2027)).toBe('21 мая');
+    expect(noticeText('deadline', { uni: 'Sejong', days: 3, date: '2027-05-21' }, 'ru').title).toBe('Sejong: на отправку 3 дня');
+    expect(noticeText('interview', { uni: 'Sejong', at: '2027-01-10 09:00:00' }, 'uz').body).toBe('10-yanvar 2027, 14:00 (Toshkent vaqti).');
+  });
+});
+
+describe('mail', () => {
+  it('goes to proven addresses of people who want it, once, in their language', async () => {
+    const sent = mails();
+    const a = await addUser({ email: 'ru@example.com', lang: 'ru' });
+    const b = await addUser({ email: 'unproven@example.com', verified: false });
+    for (const to of [a, b]) await noticeStmt(env.DB, { to, kind: 'status', params: { uni: 'Sejong <b>', status: 'accepted' }, link: '/apps/1' }).run();
+    expect(await flushMail(env, 'https://apply.example')).toBe(1);
+    expect(await flushMail(env, 'https://apply.example')).toBe(0);
+    expect(sent).toHaveLength(1);
+    expect(sent[0]).toMatchObject({ to: ['ru@example.com'], subject: 'Sejong <b>: принят' });
+    expect(sent[0].html).toContain('https://apply.example/apps/1');
+    expect(sent[0].html).not.toContain('<b>');
+    expect(await one('SELECT mail FROM notifications WHERE user_id = ?', b)).toEqual({ mail: 0 });
+  });
+
+  it('a refused mail is tried again and in the end counted as failed', async () => {
+    vi.stubGlobal('fetch', async () => new Response('no', { status: 500 }));
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    const a = await addUser({ email: 'later@example.com' });
+    await noticeStmt(env.DB, { to: a, kind: 'message', params: { name: 'A', text: 'B' }, link: '/messages' }).run();
+    for (let i = 1; i <= 4; i++) {
+      await env.DB.prepare(`UPDATE notifications SET mail_next = datetime('now', '-1 minute') WHERE user_id = ?`).bind(a).run();
+      await flushMail(env, 'https://x');
+      expect(await one('SELECT mail, mail_tries FROM notifications WHERE user_id = ?', a)).toEqual({ mail: i < 4 ? 1 : 3, mail_tries: i });
+    }
+    vi.restoreAllMocks();
+  });
+
+  it('a reminder with the same key is given once', async () => {
+    const a = await addUser({ email: 'once@example.com' });
+    for (let i = 0; i < 2; i++) await noticeStmt(env.DB, { to: a, kind: 'overdue', params: { count: 1 }, link: '/', once: 'k:1' }).run();
+    expect(await many('SELECT 1 FROM notifications WHERE user_id = ?', a)).toHaveLength(1);
+  });
+});
+
+describe('push', () => {
+  it('only to the real push services', () => {
+    expect(pushEndpoint('https://fcm.googleapis.com/fcm/send/abc')).toBeTruthy();
+    expect(pushEndpoint('https://web.push.apple.com/x')).toBeTruthy();
+    for (const bad of ['http://fcm.googleapis.com/x', 'https://evil.com/fcm.googleapis.com', 'https://fcm.googleapis.com.evil.com/x', 'https://169.254.169.254/', 'x', 5]) expect(pushEndpoint(bad)).toBeNull();
+  });
+
+  it('is signed so that the push service accepts it, and carries nothing', async () => {
+    const pair = await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign', 'verify']);
+    const pub = toBase64Url(new Uint8Array(await crypto.subtle.exportKey('raw', pair.publicKey)));
+    const { d } = await crypto.subtle.exportKey('jwk', pair.privateKey);
+    const keys = { ...env, VAPID_PUBLIC: pub, VAPID_PRIVATE: d! };
+    const a = await addUser({ email: 'push@example.com' });
+    const url = 'https://fcm.googleapis.com/fcm/send/abc';
+    await env.DB.prepare('INSERT INTO push_subs (endpoint, user_id) VALUES (?, ?)').bind(url, a).run();
+    let req: RequestInit | undefined;
+    vi.stubGlobal('fetch', async (_: string, init: RequestInit) => ((req = init), new Response(null, { status: 201 })));
+    await wake(keys, [a]);
+    expect(req!.body).toBeUndefined();
+    const auth = (req!.headers as Record<string, string>).authorization;
+    const [, head, claims, sig] = auth.match(/^vapid t=([^.]+)\.([^.]+)\.([^,]+), k=/)!;
+    const bytes = (s: string) => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), (x) => x.charCodeAt(0));
+    expect(JSON.parse(new TextDecoder().decode(bytes(claims))).aud).toBe('https://fcm.googleapis.com');
+    expect(await crypto.subtle.verify({ name: 'ECDSA', hash: 'SHA-256' }, pair.publicKey, bytes(sig), new TextEncoder().encode(`${head}.${claims}`))).toBe(true);
+    // A device that is gone is forgotten.
+    vi.stubGlobal('fetch', async () => new Response(null, { status: 410 }));
+    await wake(keys, [a]);
+    expect(await many('SELECT 1 FROM push_subs WHERE user_id = ?', a)).toEqual([]);
+  });
+});
+
+describe('who of the staff hears', () => {
+  it('the keeper, else the manager, else the admins', async () => {
+    const admin = await addUser({ email: 'admin@example.com', role: 'admin' });
+    const [m, k] = [await addUser({ email: 'm@example.com', role: 'staff' }), await addUser({ email: 'k@example.com', role: 'staff' })];
+    const [plain, managed] = [await addUser({ email: 's1@example.com' }), await addUser({ email: 's2@example.com', manager: m })];
+    expect(await staffFor(env.DB, plain)).toEqual([admin]);
+    expect(await staffFor(env.DB, managed)).toEqual([m]);
+    expect(await staffFor(env.DB, managed, k)).toEqual([k]);
+  });
+});

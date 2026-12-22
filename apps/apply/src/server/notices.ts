@@ -1,0 +1,99 @@
+// Telling people: one row per notification, shown in the app, and from it a push
+// and a mail. Texts are made when they are read, in the reader's own language.
+import type { Lang } from '../shared/names';
+import { noticeText, type NoticeKind, type NoticeParams } from '../shared/notify';
+import { all, later, parse, run, stamp, stmt, type Bindings, type Ctx } from './db';
+import { mailOn, sendMail } from './mail';
+import { wake } from './push';
+
+export interface NewNotice {
+  to: number;
+  kind: NoticeKind;
+  params: NoticeParams;
+  /** Page of the app it opens: '/apps/12'. */
+  link: string;
+  /** Also by mail, if the person wants mails and the address is proven. Default: yes. */
+  mail?: boolean;
+  /** Give it only once, ever: 'deadline:12:7'. */
+  once?: string;
+}
+
+/**
+ * The INSERT for a notification, to put in the same batch as the change it tells about:
+ * either both happen or neither. Afterwards call `deliver(c, ids)`.
+ */
+export const noticeStmt = (db: D1Database, n: NewNotice) =>
+  stmt(
+    db,
+    `INSERT INTO notifications (user_id, kind, params, link, once, mail, mail_next)
+     SELECT u.id, ?, ?, ?, ?, CASE WHEN ? = 1 AND u.mail_on = 1 AND u.email_verified = 1 THEN 1 ELSE 0 END, datetime('now')
+       FROM users u WHERE u.id = ? AND u.active = 1
+     ON CONFLICT (once) DO NOTHING`,
+    n.kind, JSON.stringify(n.params), n.link, n.once ?? null, n.mail === false ? 0 : 1, n.to,
+  );
+
+/** After the answer has gone out: wakes the phones and sends the waiting mails. */
+export const deliver = (c: Ctx, userIds: number[]) =>
+  later(c, Promise.all([wake(c.env, userIds), flushMail(c.env, new URL(c.req.url).origin, 5)]));
+
+/** Notification rows with delivery, when there is no other change to batch with. */
+export async function tell(c: Ctx, notices: NewNotice[]) {
+  if (!notices.length) return;
+  await c.env.DB.batch(notices.map((n) => noticeStmt(c.env.DB, n)));
+  await deliver(c, notices.map((n) => n.to));
+}
+
+const OPEN: Record<Lang, string> = { uz: 'Ilovada ochish', ru: 'Открыть в приложении', en: 'Open in the app' };
+
+/**
+ * Sends waiting mails, at most `max` at a time. A refused one is tried again after
+ * 10 minutes, an hour and six hours, then marked as failed (the admin sees how many).
+ */
+export async function flushMail(env: Bindings, origin: string, max = 20): Promise<number> {
+  if (!mailOn(env)) return 0;
+  const db = env.DB;
+  // Taking them first, so that two flushes at once do not send the same mail twice.
+  const rows = await all<{ id: number; user_id: number; kind: NoticeKind; params: string; link: string; mail_tries: number }>(
+    db,
+    `UPDATE notifications SET mail_tries = mail_tries + 1,
+            mail_next = datetime('now', CASE mail_tries WHEN 0 THEN '+10 minutes' WHEN 1 THEN '+1 hour' ELSE '+6 hours' END)
+      WHERE id IN (SELECT id FROM notifications WHERE mail = 1 AND mail_next <= datetime('now') ORDER BY id LIMIT ?)
+      RETURNING id, user_id, kind, params, link, mail_tries`,
+    max,
+  );
+  let sent = 0;
+  for (const r of rows) {
+    const [u] = await all<{ email: string; lang: Lang; mail_on: number }>(db, 'SELECT email, lang, mail_on FROM users WHERE id = ? AND active = 1 AND email_verified = 1', r.user_id);
+    if (!u?.mail_on) {
+      await run(db, 'UPDATE notifications SET mail = 0 WHERE id = ?', r.id);
+      continue;
+    }
+    try {
+      const { title, body } = noticeText(r.kind, parse<NoticeParams>(r.params, {}), u.lang);
+      await sendMail(env, { to: u.email, subject: title, lines: [body], button: { label: OPEN[u.lang], url: origin + r.link }, lang: u.lang });
+      await run(db, 'UPDATE notifications SET mail = 2 WHERE id = ?', r.id);
+      sent++;
+    } catch (err) {
+      console.error('mail', err);
+      if (r.mail_tries >= 4) await run(db, 'UPDATE notifications SET mail = 3 WHERE id = ?', r.id);
+    }
+  }
+  return sent;
+}
+
+/** Who of the staff hears about a student: the keeper, else the student's manager, else the admins. */
+export async function staffFor(db: D1Database, studentId: number, keeperId: number | null = null): Promise<number[]> {
+  const rows = await all<{ id: number; rank: number }>(
+    db,
+    `SELECT id, CASE WHEN id = ?1 THEN 0 WHEN id = (SELECT manager_id FROM users WHERE id = ?2) THEN 1 ELSE 2 END AS rank
+       FROM users
+      WHERE active = 1 AND role IN ('staff', 'admin')
+        AND (role = 'admin' OR id = ?1 OR id = (SELECT manager_id FROM users WHERE id = ?2))
+      ORDER BY rank, id`,
+    keeperId ?? 0, studentId,
+  );
+  const best = rows[0]?.rank;
+  return rows.filter((r) => r.rank === best).map((r) => r.id);
+}
+
+export { stamp };

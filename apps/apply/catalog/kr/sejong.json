@@ -46,9 +46,9 @@
       "docs": [
         { "type": "passport", "required": true },
         { "type": "photo", "required": true },
-        { "type": "school_diploma", "required": true, "apostille": true, "translate": ["en", "ko"], "original": true, "note": { "uz": "Apostil va tarjima ariza kunidan 6 oydan eski bo'lmasin. Asli qabuldan keyin pochta bilan yuboriladi.", "ru": "Апостиль и перевод не старше 6 месяцев на день подачи. Оригинал отправляют почтой после зачисления.", "en": "Apostille and translation no older than 6 months on the day you apply. The original is posted after admission." } },
+        { "type": "school_diploma", "required": true, "apostille": true, "translate": ["en", "ko"], "original": true, "note": { "uz": "Ariza topshiriladigan kunda apostil va tarjima 6 oydan eski bo'lmasin. Asl nusxa qabuldan keyin pochta orqali yuboriladi.", "ru": "Апостиль и перевод не старше 6 месяцев на день подачи. Оригинал отправляют почтой после зачисления.", "en": "Apostille and translation no older than 6 months on the day you apply. The original is posted after admission." } },
         { "type": "school_transcript", "required": true, "apostille": true, "translate": ["en", "ko"], "original": true },
-        { "type": "bank_statement", "required": true, "note": { "uz": "O'zbekiston fuqarolari uchun: faqat O'zbekistondagi Koreya bankidan. 10 mln vondan ko'p pul kamida 3 oy turgan bo'lsin, ma'lumotnoma ariza kunidan 1 oy ichida olingan bo'lsin.", "ru": "Для граждан Узбекистана: только из корейского банка в Узбекистане. Больше 10 млн вон лежат не менее 3 месяцев, справка не старше 1 месяца.", "en": "Uzbek citizens: only from a Korean bank located in Uzbekistan. More than KRW 10 million kept for at least 3 months; certificate issued within 1 month of applying." } }
+        { "type": "bank_statement", "required": true, "note": { "uz": "O'zbekiston fuqarolari uchun: ma'lumotnoma faqat O'zbekistondagi Koreya bankidan olinadi. Hisobda 10 mln vondan ko'p pul kamida 3 oy turgan bo'lishi, ma'lumotnoma arizadan oldingi 1 oy ichida berilgan bo'lishi kerak.", "ru": "Для граждан Узбекистана: справка только из корейского банка в Узбекистане. На счёте больше 10 млн вон не менее 3 месяцев, справка выдана не раньше чем за 1 месяц до подачи.", "en": "Citizens of Uzbekistan: only from a Korean bank in Uzbekistan. More than KRW 10 million kept for at least 3 months; the certificate issued no more than 1 month before you apply." } }
       ],
       "intakes": [
         { "term": "2027-03", "open": null, "close": "2027-01-31", "docs_by": null, "result": null, "start": "2027-03-02", "sure": true },
@@ -61,7 +61,7 @@
       "apply_url": "https://sos.sejong.ac.kr/eng/admission/koreaedu/index.do",
       "interview": "yes",
       "scholarship": {
-        "uz": "Semestr oxirida baho, davomat va o'qishga munosabatga qarab grant beriladi.",
+        "uz": "Semestr oxirida baholar, davomat va o'qishga munosabatga qarab stipendiya beriladi.",
         "ru": "В конце семестра дают стипендию за оценки, посещаемость и отношение к учёбе.",
         "en": "Scholarships are given at the end of a term for grades, attendance and attitude."
       },
@@ -84,21 +84,21 @@
       "fee": { "amount": 150000, "currency": "KRW" },
       "min_grade": null,
       "tests": [{ "test": "topik", "min": 3 }],
-      "tests_required": false,
+      "tests_required": true,
       "tests_note": {
-        "uz": "Daraja yo'nalishga bog'liq: ba'zilariga TOPIK 2, ba'zilariga 4, qolganlariga 3. TOPIK o'rniga Sejong til markazi (kamida 2 semestr) yoki King Sejong instituti kursi ham o'tadi. Bitirish uchun TOPIK 4 (san'at va sportda 3) kerak.",
-        "ru": "Уровень зависит от специальности: где-то TOPIK 2, где-то 4, в остальных 3. Вместо TOPIK подходит курс языкового центра Седжон (от 2 семестров) или Института короля Седжона. Для выпуска нужен TOPIK 4 (искусство и спорт: 3).",
-        "en": "The level depends on the major: TOPIK 2 for some, 4 for some, 3 for the rest. Sejong Language Center (2+ terms) or King Sejong Institute courses can replace TOPIK. TOPIK 4 is needed to graduate (3 for arts and sport)."
+        "uz": "Daraja yo'nalishga bog'liq: ba'zilariga TOPIK 2, ba'zilariga 4, qolganlariga 3 kerak; o'z yo'nalishingiznikini qabul qoidalaridan qarang. TOPIK o'rniga Sejong til markazi (kamida 2 semestr) yoki King Sejong instituti kursi ham qabul qilinadi. Bitirish uchun TOPIK 4 (san'at va sportda 3) kerak.",
+        "ru": "Уровень зависит от специальности: для одних TOPIK 2, для других 4, для остальных 3; свою проверьте в правилах приёма. Вместо TOPIK подходит курс языкового центра Седжон (от 2 семестров) или Института короля Седжона. Для выпуска нужен TOPIK 4 (искусство и спорт: 3).",
+        "en": "The level depends on the major: TOPIK 2 for some, 4 for some, 3 for the rest; check yours in the admission guide. Sejong Language Center (2+ terms) or King Sejong Institute courses can replace TOPIK. TOPIK 4 is needed to graduate (3 for arts and sport)."
       },
       "school_years": null,
       "funds": { "amount": 20000000, "currency": "KRW" },
       "docs": [
         { "type": "application_form", "required": true, "note": { "uz": "Onlayn ariza to'ldirilgach, saytdan chop etiladi.", "ru": "Распечатывают с сайта после онлайн-заявки.", "en": "Printed from the site after the online application." } },
         { "type": "passport", "required": true, "note": { "uz": "Faqat xorijga chiqish pasporti, A4 varaqda to'liq nusxa.", "ru": "Только загранпаспорт, полная копия на листе A4.", "en": "Foreign-travel passport only, full copy on A4." } },
-        { "type": "parents_passport", "required": true, "note": { "uz": "Ota va onaniki. Pasport bo'lmasa, ID karta (inglizcha notarial tarjima bilan).", "ru": "Обоих родителей. Если паспорта нет, ID-карта с нотариальным переводом на английский.", "en": "Both parents. Without a passport, an ID card with a notarised English translation." } },
-        { "type": "birth_certificate", "required": true, "translate": ["en"], "note": { "uz": "Ota-ona bilan qarindoshlikni ko'rsatadi, unda ota-ona fuqaroligi yozilgan bo'lsin. Ota yoki ona bo'lmasa, sababi hujjat bilan ko'rsatiladi.", "ru": "Подтверждает родство с родителями, в нём должно быть их гражданство. Если одного из родителей нет, нужен документ о причине.", "en": "Proves you are your parents' child and must show their nationality. If a parent is missing, a document explaining why is needed." } },
-        { "type": "school_diploma", "required": true, "apostille": true, "translate": ["en"], "original": true, "note": { "uz": "Ariza bilan skaner, asli esa qabuldan keyin pochta bilan yuboriladi. O'z vaqtida kelmasa, qabul bekor bo'ladi.", "ru": "С заявкой скан, оригинал почтой после зачисления. Если не придёт в срок, зачисление отменяют.", "en": "A scan with the application, the original by post after admission. If it is late, admission is cancelled." } },
-        { "type": "school_transcript", "required": true, "apostille": true, "translate": ["en"], "original": true },
+        { "type": "parents_passport", "required": true, "note": { "uz": "Ota va onaning pasporti. Pasport bo'lmasa, ID karta (inglizcha notarial tarjimasi bilan).", "ru": "Обоих родителей. Если паспорта нет, ID-карта с нотариальным переводом на английский.", "en": "Both parents. Without a passport, an ID card with a notarised English translation." } },
+        { "type": "birth_certificate", "required": true, "translate": ["en"], "note": { "uz": "Ota-ona bilan qarindoshlikni tasdiqlaydi, unda ota-onaning fuqaroligi yozilgan bo'lishi kerak. Ota yoki ona bo'lmasa, sababini ko'rsatuvchi hujjat kerak.", "ru": "Подтверждает родство с родителями, в нём должно быть их гражданство. Если одного из родителей нет, нужен документ о причине.", "en": "Proves you are your parents' child and must show their nationality. If a parent is missing, a document explaining why is needed." } },
+        { "type": "school_diploma", "required": true, "apostille": true, "translate": ["en"], "original": true, "note": { "uz": "Arizaga skaner nusxasi qo'shiladi, asl nusxa qabuldan keyin pochta orqali yuboriladi. O'z vaqtida yetib kelmasa, qabul bekor qilinadi.", "ru": "С заявкой скан, оригинал почтой после зачисления. Если не придёт в срок, зачисление отменяют.", "en": "A scan with the application, the original by post after admission. If it is late, admission is cancelled." } },
+        { "type": "school_transcript", "required": true, "apostille": true, "translate": ["en"], "original": true, "note": { "uz": "Maktabni hali bitirmaganlar tugagan semestrlar baholarini notarial tarjima bilan topshiradi.", "ru": "Кто ещё учится в школе, подаёт оценки за оконченные семестры с нотариальным переводом.", "en": "If you are still at school, hand in the grades for the finished semesters with a notarised translation." } },
         { "type": "language_cert", "required": true, "note": { "uz": "TOPIK yoki uning o'rnini bosadigan kurs sertifikati, semestr boshlanishidan 2 yil ichida olingan.", "ru": "TOPIK или сертификат курса вместо него, не старше 2 лет к началу семестра.", "en": "TOPIK or a course certificate accepted instead, no older than 2 years at the start of the term." } },
         { "type": "bank_statement", "required": true, "note": { "uz": "Kamida 20 mln von yoki 16 000 AQSh dollari.", "ru": "Не менее 20 млн вон или 16 000 долларов США.", "en": "At least KRW 20 million or USD 16,000." } }
       ],
@@ -110,14 +110,14 @@
       "apply_url": "https://sos.sejong.ac.kr/eng/admission/univ/index.do",
       "interview": "",
       "scholarship": {
-        "uz": "Birinchi semestr kontraktidan chegirma: TOPIK 3 bilan 30%, TOPIK 4 bilan 50%, TOPIK 5 bilan 70%, TOPIK 6 bilan 100%. Sejong til markazida kamida 2 semestr o'qib, Sejong Prep kursiga tanlanganlar birinchi semestr uchun to'lamaydi.",
+        "uz": "Birinchi semestr kontraktiga chegirma: TOPIK 3 bilan 30%, TOPIK 4 bilan 50%, TOPIK 5 bilan 70%, TOPIK 6 bilan 100%. Sejong til markazida kamida 2 semestr o'qib, Sejong Prep kursiga tanlanganlar birinchi semestr uchun to'lamaydi.",
         "ru": "Скидка на первый семестр: TOPIK 3 даёт 30%, TOPIK 4 даёт 50%, TOPIK 5 даёт 70%, TOPIK 6 даёт 100%. Кто проучился в языковом центре Седжон от 2 семестров и отобран на Sejong Prep, за первый семестр не платит.",
         "en": "First-semester discount: 30% with TOPIK 3, 50% with TOPIK 4, 70% with TOPIK 5, 100% with TOPIK 6. Students chosen for the Sejong Prep Course after 2+ terms at the Sejong Language Center pay nothing for the first semester."
       },
       "notes": {
-        "uz": "Narx 2026 yilniki, 2027 yilda oshishi mumkin. 2027 yil mart uchun ikki bosqich bo'lgan: 7-21 sentabr va 22 oktabr-13 noyabr 2026.",
-        "ru": "Цена за 2026 год, в 2027 году может вырасти. На март 2027 было два этапа: 7-21 сентября и 22 октября-13 ноября 2026.",
-        "en": "The price is for 2026 and may rise in 2027. There were two rounds for March 2027: 7-21 September and 22 October-13 November 2026."
+        "uz": "Narx 2026-yil uchun, 2027-yilda oshishi mumkin. 2027-yil mart uchun ikki bosqich bo'lgan: 2026-yil 7–21-sentabr va 22-oktabr – 13-noyabr. TOPIK 2 bilan kirganlar bir yil ichida kamida 300 soatlik koreys tili kursini tugatishi kerak.",
+        "ru": "Цена за 2026 год, в 2027 году может вырасти. На март 2027 было два этапа: 7–21 сентября и 22 октября – 13 ноября 2026. Поступившие с TOPIK 2 должны за год пройти не менее 300 часов корейского.",
+        "en": "The price is for 2026 and may rise in 2027. There were two rounds for March 2027: 7–21 September and 22 October – 13 November 2026. Those admitted with TOPIK 2 must finish at least 300 hours of Korean within a year."
       },
       "confidence": "official"
     },
@@ -135,7 +135,7 @@
       "tests": [{ "test": "ielts", "min": 5.5 }, { "test": "toefl", "min": 59 }, { "test": "teps", "min": 202 }],
       "tests_required": true,
       "tests_note": {
-        "uz": "TOEFL yangi shkalada 3.5, eski 120 ballik shkalada 59. TOEFL ITP o'tmaydi. Sertifikat semestr boshlanishidan 2 yil ichida olingan bo'lsin.",
+        "uz": "TOEFL yangi shkalada 3.5, eski 120 ballik shkalada 59. TOEFL ITP qabul qilinmaydi. Sertifikat semestr boshlanishidan 2 yil ichida olingan bo'lsin.",
         "ru": "TOEFL: 3.5 по новой шкале или 59 по старой (120 баллов). TOEFL ITP не принимают. Сертификат не старше 2 лет к началу семестра.",
         "en": "TOEFL: 3.5 on the new scale or 59 on the old 120-point one. TOEFL ITP is not accepted. The score must be no older than 2 years at the start of the term."
       },
@@ -144,10 +144,10 @@
       "docs": [
         { "type": "application_form", "required": true, "note": { "uz": "Onlayn ariza to'ldirilgach, saytdan chop etiladi.", "ru": "Распечатывают с сайта после онлайн-заявки.", "en": "Printed from the site after the online application." } },
         { "type": "passport", "required": true, "note": { "uz": "Faqat xorijga chiqish pasporti, A4 varaqda to'liq nusxa.", "ru": "Только загранпаспорт, полная копия на листе A4.", "en": "Foreign-travel passport only, full copy on A4." } },
-        { "type": "parents_passport", "required": true, "note": { "uz": "Ota va onaniki. Pasport bo'lmasa, ID karta (inglizcha notarial tarjima bilan).", "ru": "Обоих родителей. Если паспорта нет, ID-карта с нотариальным переводом на английский.", "en": "Both parents. Without a passport, an ID card with a notarised English translation." } },
-        { "type": "birth_certificate", "required": true, "translate": ["en"], "note": { "uz": "Ota-ona bilan qarindoshlikni ko'rsatadi, unda ota-ona fuqaroligi yozilgan bo'lsin. Ota yoki ona bo'lmasa, sababi hujjat bilan ko'rsatiladi.", "ru": "Подтверждает родство с родителями, в нём должно быть их гражданство. Если одного из родителей нет, нужен документ о причине.", "en": "Proves you are your parents' child and must show their nationality. If a parent is missing, a document explaining why is needed." } },
-        { "type": "school_diploma", "required": true, "apostille": true, "translate": ["en"], "original": true, "note": { "uz": "Ariza bilan skaner, asli esa qabuldan keyin pochta bilan yuboriladi. O'z vaqtida kelmasa, qabul bekor bo'ladi.", "ru": "С заявкой скан, оригинал почтой после зачисления. Если не придёт в срок, зачисление отменяют.", "en": "A scan with the application, the original by post after admission. If it is late, admission is cancelled." } },
-        { "type": "school_transcript", "required": true, "apostille": true, "translate": ["en"], "original": true },
+        { "type": "parents_passport", "required": true, "note": { "uz": "Ota va onaning pasporti. Pasport bo'lmasa, ID karta (inglizcha notarial tarjimasi bilan).", "ru": "Обоих родителей. Если паспорта нет, ID-карта с нотариальным переводом на английский.", "en": "Both parents. Without a passport, an ID card with a notarised English translation." } },
+        { "type": "birth_certificate", "required": true, "translate": ["en"], "note": { "uz": "Ota-ona bilan qarindoshlikni tasdiqlaydi, unda ota-onaning fuqaroligi yozilgan bo'lishi kerak. Ota yoki ona bo'lmasa, sababini ko'rsatuvchi hujjat kerak.", "ru": "Подтверждает родство с родителями, в нём должно быть их гражданство. Если одного из родителей нет, нужен документ о причине.", "en": "Proves you are your parents' child and must show their nationality. If a parent is missing, a document explaining why is needed." } },
+        { "type": "school_diploma", "required": true, "apostille": true, "translate": ["en"], "original": true, "note": { "uz": "Arizaga skaner nusxasi qo'shiladi, asl nusxa qabuldan keyin pochta orqali yuboriladi. O'z vaqtida yetib kelmasa, qabul bekor qilinadi.", "ru": "С заявкой скан, оригинал почтой после зачисления. Если не придёт в срок, зачисление отменяют.", "en": "A scan with the application, the original by post after admission. If it is late, admission is cancelled." } },
+        { "type": "school_transcript", "required": true, "apostille": true, "translate": ["en"], "original": true, "note": { "uz": "Maktabni hali bitirmaganlar tugagan semestrlar baholarini notarial tarjima bilan topshiradi.", "ru": "Кто ещё учится в школе, подаёт оценки за оконченные семестры с нотариальным переводом.", "en": "If you are still at school, hand in the grades for the finished semesters with a notarised translation." } },
         { "type": "language_cert", "required": true },
         { "type": "bank_statement", "required": true, "note": { "uz": "Kamida 20 mln von yoki 16 000 AQSh dollari.", "ru": "Не менее 20 млн вон или 16 000 долларов США.", "en": "At least KRW 20 million or USD 16,000." } }
       ],
@@ -159,21 +159,21 @@
       "apply_url": "https://sos.sejong.ac.kr/eng/admission/univ/index.do",
       "interview": "",
       "scholarship": {
-        "uz": "Birinchi semestr kontraktidan chegirma: IELTS 5.5, TOEFL 59 yoki TEPS 202 bilan 30%; IELTS 6.5, TOEFL 86 yoki TEPS 291 bilan 50%; IELTS 8.0, TOEFL 114 yoki TEPS 468 bilan 80%.",
-        "ru": "Скидка на первый семестр: IELTS 5.5, TOEFL 59 или TEPS 202 даёт 30%; IELTS 6.5, TOEFL 86 или TEPS 291 даёт 50%; IELTS 8.0, TOEFL 114 или TEPS 468 даёт 80%.",
-        "en": "First-semester discount: 30% with IELTS 5.5, TOEFL 59 or TEPS 202; 50% with IELTS 6.5, TOEFL 86 or TEPS 291; 80% with IELTS 8.0, TOEFL 114 or TEPS 468."
+        "uz": "Birinchi semestr kontraktiga chegirma: IELTS 5.5, TOEFL 59 yoki New TEPS 202 bilan 30%; IELTS 6.5, TOEFL 86 yoki New TEPS 291 bilan 50%; IELTS 8.0, TOEFL 114 yoki New TEPS 468 bilan 80%.",
+        "ru": "Скидка на первый семестр: IELTS 5.5, TOEFL 59 или New TEPS 202 даёт 30%; IELTS 6.5, TOEFL 86 или New TEPS 291 даёт 50%; IELTS 8.0, TOEFL 114 или New TEPS 468 даёт 80%.",
+        "en": "First-semester discount: 30% with IELTS 5.5, TOEFL 59 or New TEPS 202; 50% with IELTS 6.5, TOEFL 86 or New TEPS 291; 80% with IELTS 8.0, TOEFL 114 or New TEPS 468."
       },
       "notes": {
-        "uz": "Narx 2026 yilniki, 2027 yilda oshishi mumkin. 2027 yil mart uchun ikki bosqich bo'lgan: 7-21 sentabr va 22 oktabr-13 noyabr 2026.",
-        "ru": "Цена за 2026 год, в 2027 году может вырасти. На март 2027 было два этапа: 7-21 сентября и 22 октября-13 ноября 2026.",
-        "en": "The price is for 2026 and may rise in 2027. There were two rounds for March 2027: 7-21 September and 22 October-13 November 2026."
+        "uz": "Narx bakalavrning umumiy jadvalidan olingan, 2026-yil uchun; ingliz tilidagi yo'nalishlarga alohida narx topilmadi. 2027-yilda oshishi mumkin. 2027-yil mart uchun ikki bosqich bo'lgan: 2026-yil 7–21-sentabr va 22-oktabr – 13-noyabr.",
+        "ru": "Цена взята из общей таблицы бакалавриата за 2026 год; отдельной цены для английского потока найти не удалось. В 2027 году может вырасти. На март 2027 было два этапа: 7–21 сентября и 22 октября – 13 ноября 2026.",
+        "en": "The price is from the general undergraduate table for 2026; no separate price for the English track was found. It may rise in 2027. There were two rounds for March 2027: 7–21 September and 22 October – 13 November 2026."
       },
       "confidence": "official"
     },
     {
       "code": "master",
       "level": "master",
-      "name": { "uz": "Magistratura (umumiy magistratura maktabi)", "ru": "Магистратура (общая аспирантура)", "en": "Master's (General Graduate School)" },
+      "name": { "uz": "Magistratura (General Graduate School)", "ru": "Магистратура (General Graduate School)", "en": "Master's (General Graduate School)" },
       "teach": ["ko", "en"],
       "fields": ["business", "engineering", "science", "humanities", "social", "design", "hospitality", "sport"],
       "tuition": { "min": 6323000, "max": 8216000, "currency": "KRW", "per": "semester", "year": 2026 },
@@ -183,14 +183,14 @@
       "tests": [{ "test": "topik", "min": 3 }, { "test": "ielts", "min": 5.5 }, { "test": "toefl", "min": 59 }, { "test": "teps", "min": 202 }],
       "tests_required": null,
       "tests_note": {
-        "uz": "Koreyscha guruh: TOPIK 3, san'at va sportda TOPIK 2 (o'rniga Sejong til markazi kursi ham o'tadi). Inglizcha guruh: IELTS 5.5, TOEFL 3.5 (eski shkalada 59) yoki New TEPS 202.",
-        "ru": "Корейский поток: TOPIK 3, искусство и спорт TOPIK 2 (подходит и курс языкового центра Седжон). Английский поток: IELTS 5.5, TOEFL 3.5 (59 по старой шкале) или New TEPS 202.",
+        "uz": "Koreys tilida: TOPIK 3, san'at va sportda TOPIK 2 (o'rniga Sejong til markazi kursi ham qabul qilinadi). Ingliz tilida: IELTS 5.5, TOEFL 3.5 (eski shkalada 59) yoki New TEPS 202.",
+        "ru": "На корейском: TOPIK 3, искусство и спорт TOPIK 2 (подходит и курс языкового центра Седжон). На английском: IELTS 5.5, TOEFL 3.5 (59 по старой шкале) или New TEPS 202.",
         "en": "Korean track: TOPIK 3, arts and sport TOPIK 2 (a Sejong Language Center course also counts). English track: IELTS 5.5, TOEFL 3.5 (59 on the old scale) or New TEPS 202."
       },
       "school_years": null,
       "funds": null,
       "docs": [
-        { "type": "uni_diploma", "required": true, "apostille": true, "translate": ["en"], "original": true, "note": { "uz": "Ariza bilan skaner, asli qabuldan keyin yuboriladi. Hali bitirmaganlar bitirish kutilayotgani haqida ma'lumotnoma beradi.", "ru": "С заявкой скан, оригинал после зачисления. Кто ещё не окончил, подаёт справку об ожидаемом окончании.", "en": "A scan with the application, the original after admission. If you have not graduated yet, a certificate of expected graduation." } },
+        { "type": "uni_diploma", "required": true, "apostille": true, "translate": ["en"], "original": true, "note": { "uz": "Arizaga skaner nusxasi qo'shiladi, asl nusxa qabuldan keyin yuboriladi. Hali bitirmaganlar bitirishi kutilayotgani haqida ma'lumotnoma topshiradi.", "ru": "С заявкой скан, оригинал после зачисления. Кто ещё не окончил, подаёт справку об ожидаемом окончании.", "en": "A scan with the application, the original after admission. If you have not graduated yet, a certificate of expected graduation." } },
         { "type": "uni_transcript", "required": true, "apostille": true, "translate": ["en"], "original": true },
         { "type": "language_cert", "required": true, "note": { "uz": "Semestr boshlanishidan 2 yil ichida olingan bo'lsin.", "ru": "Не старше 2 лет к началу семестра.", "en": "No older than 2 years at the start of the term." } },
         { "type": "bank_statement", "required": true, "later": true, "original": true }
@@ -204,9 +204,9 @@
       "interview": "",
       "scholarship": null,
       "notes": {
-        "uz": "Birinchi semestrda 990 000 von kirish to'lovi ham bor. Narx 2026 yilniki, 2027 yilda oshishi mumkin. San'at yo'nalishlari narxi topilmadi. Biznes maktabi (MBA) alohida qabul qiladi.",
-        "ru": "В первом семестре ещё вступительный взнос 990 000 вон. Цена за 2026 год, в 2027 году может вырасти. Цену для искусства найти не удалось. Бизнес-школа (MBA) принимает отдельно.",
-        "en": "There is also a KRW 990,000 admission fee in the first semester. The price is for 2026 and may rise in 2027. The price for arts majors was not found. The business school (MBA) admits separately."
+        "uz": "Birinchi semestrda 990 000 von qabul to'lovi ham to'lanadi. Narx 2026-yil uchun, 2027-yilda oshishi mumkin. San'at yo'nalishlarining narxi topilmadi. Hujjatlar ro'yxati to'liq emas. Biznes maktabi (MBA) alohida qabul qiladi.",
+        "ru": "В первом семестре платят ещё вступительный взнос 990 000 вон. Цена за 2026 год, в 2027 году может вырасти. Цену для искусства найти не удалось. Список документов неполный. Бизнес-школа (MBA) принимает отдельно.",
+        "en": "There is also a KRW 990,000 admission fee in the first semester. The price is for 2026 and may rise in 2027. The price for arts majors was not found. The document list is not complete. The business school (MBA) admits separately."
       },
       "confidence": "official"
     }

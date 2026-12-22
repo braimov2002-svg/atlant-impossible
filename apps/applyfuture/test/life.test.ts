@@ -1,10 +1,12 @@
 // Whole stories of applications, over several requests and days, told as what people should
 // experience. The single requests are tested in applications.test.ts and documents.test.ts.
-import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
+import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { refreshDrafts } from '../src/server/apps';
+import { dailyJobs } from '../src/server/daily';
 import { saveFile } from '../src/server/files';
 import { addLetter } from '../src/server/letters';
 import { profileStmt } from '../src/server/profiles';
+import { putSetting } from '../src/server/settings';
 import type { Intake, Program } from '../src/shared/catalog';
 import { addDays, tashkentToday } from '../src/shared/dates';
 import type { DocType } from '../src/shared/names';
@@ -717,5 +719,52 @@ describe('drafts that move', () => {
     const { status, term, close_on } = await w.row();
     if (res.status === 200) expect({ status, term, close_on }).toEqual({ status: 'submitted', term: month(200), close_on: day(10) });
     else expect({ status, term, close_on }).toEqual({ status: 'draft', term: month(400), close_on: day(200) });
+  });
+
+  describe('more of them than one morning moves', () => {
+    const [shut, next] = [at(200, 3), at(400, 250)];
+    const MANY = 100_000;
+    /** So many more students with a draft like this one, at each of these starts. */
+    async function crowd(w: Awaited<ReturnType<typeof story>>, many: number, starts: Intake[]) {
+      await env.DB.batch([
+        env.DB.prepare(
+          `INSERT INTO users (id, email, name, find, consent_at, consent_version, email_verified)
+           WITH RECURSIVE k(i) AS (SELECT 1 UNION ALL SELECT i + 1 FROM k WHERE i < ?2) SELECT ?1 + i, 'crowd' || i || '@example.com', 'S', '', datetime('now'), '1', 1 FROM k`,
+        ).bind(MANY, many),
+        env.DB.prepare('INSERT INTO profiles (user_id, study, percent) SELECT u.id, p.study, 100 FROM users u JOIN profiles p ON p.user_id = ?2 WHERE u.id > ?1').bind(MANY, w.me),
+        ...starts.map((i) =>
+          env.DB.prepare(
+            `INSERT INTO applications (user_id, university_id, program_code, term, uni, program, close_on, close_sure, send_by)
+             SELECT u.id, a.university_id, a.program_code, ?3, a.uni, a.program, ?4, 1, a.send_by FROM users u JOIN applications a ON a.id = ?2 WHERE u.id > ?1`,
+          ).bind(MANY, w.id, i.term, i.close)),
+      ]);
+    }
+    const morning = (d: number) => later(d, () => dailyJobs(env, tashkentToday(), new Date()));
+    /** What the students of this university were told. */
+    const words = (w: { uni: number }) =>
+      many(`SELECT n.kind, count(*) AS n FROM notifications n JOIN applications a ON n.link = '/apps/' || a.id WHERE a.university_id = ? GROUP BY 1 ORDER BY 1`, w.uni);
+    beforeAll(() => putSetting(env.DB, 'rates_auto', false));
+    afterEach(() => env.DB.prepare('DELETE FROM users WHERE id > ?').bind(MANY).run());
+
+    it('nobody is told that there is no other start while there is one', async () => {
+      const w = await story(live([shut, next]));
+      await crowd(w, 230, [shut]);
+      await morning(4);
+      // Whoever is left goes the next day.
+      expect((await words(w)).map((x) => x.kind)).toEqual(['intake']);
+      await morning(5);
+      expect(await words(w)).toEqual([{ kind: 'intake', n: 231 }]);
+    });
+
+    it('those who stand at the next start already stay where they are, hear that the door has closed, and do not hold up the others', async () => {
+      const w = await story(live([shut, next]));
+      await crowd(w, 230, [shut, next]);
+      // Another university, and a draft made after all of theirs.
+      const s = await story(live([shut, next]));
+      await morning(4);
+      expect((await s.row()).term).toBe(next.term);
+      expect(await words(s)).toEqual([{ kind: 'intake', n: 1 }]);
+      expect(await words(w)).toEqual([{ kind: 'closed', n: 230 }, { kind: 'intake', n: 1 }]);
+    });
   });
 });

@@ -490,6 +490,32 @@ export async function docArrived(c: Ctx, student: number, doc: DocLike, old: num
   return { stmts, tell };
 }
 
+/** A list of the programme `p` as it is for citizens of `land`: programFor() of shared/catalog.ts. */
+const listOf = (key: string, land: string) => `coalesce(CASE WHEN ${land} <> '' THEN p.value -> ('$.only.' || ${land} || '.${key}') END, p.value -> '$.${key}')`;
+
+/** In SQL: how the draft `a` of the student `s` (profiles) stands today (?1) among the starts of its programme `p`. */
+export function startsFor(a: string) {
+  const at = (key: string) => `json_extract(i.value, '$.${key}')`;
+  const term = at('term');
+  // isOpen() of shared/rounds.ts.
+  const open = `(${term} >= substr(?1, 1, 7) AND (${at('close')} >= ?1 OR ((${at('close')} IS NULL OR ${at('soft')} = 1)
+                  AND min(coalesce(${at('docs_by')}, '9'), coalesce(${at('result')}, '9'), date(coalesce(${at('start')}, ${term} || '-01'), '-28 days')) >= ?1)))`;
+  const has = (what: string) => `EXISTS (SELECT 1 FROM json_each(${listOf('intakes', `coalesce(json_extract(s.study, '$.extra.citizenship'), '')`)}) i WHERE ${what})`;
+  const ready = readySql(`json_extract(p.value, '$.level')`);
+  const fits = `${open} AND ${term} >= ${ready}`;
+  return {
+    /** Its start is open, and not too early for the student. */
+    stands: has(`${term} = ${a}.term AND ${fits}`),
+    /** It stands before a closed door, or at a start too early for the student, while there is another one open: the one it was moved from, or a later one. */
+    goes: `(${has(`${term} = ${a}.moved_from AND ${fits}`)}
+          OR ((${a}.term < ${ready} OR NOT ${has(`${term} = ${a}.term AND ${open}`)}) AND ${has(`${fits} AND ${term} > ${a}.term`)})
+          OR (NOT ${has(`${term} = ${a}.term`)} AND ${has(fits)}))`,
+    /** The student has the same programme at another start as well: the next one may be taken. */
+    twin: `EXISTS (SELECT 1 FROM applications y WHERE y.user_id = ${a}.user_id AND y.university_id = ${a}.university_id AND y.program_code = ${a}.program_code
+            AND y.id != ${a}.id AND y.status NOT IN ${OVER})`,
+  };
+}
+
 /**
  * Brings applications the university has not had yet up to date with the catalog and the
  * calendar (all, or one university's): their closing days, and when our own work on them is due.
@@ -509,8 +535,6 @@ export async function refreshDrafts(env: Bindings, universityId?: number): Promi
 
   /** Whose citizen the student (`x`: the application) is; '' – not told. */
   const landOf = (x: string) => `coalesce((SELECT json_extract(study, '$.extra.citizenship') FROM profiles WHERE user_id = ${x}.user_id), '')`;
-  /** A list of the programme `p` as it is for citizens of `land`: programFor() of shared/catalog.ts. */
-  const listOf = (key: string, land: string) => `coalesce(CASE WHEN ${land} <> '' THEN p.value -> ('$.only.' || ${land} || '.${key}') END, p.value -> '$.${key}')`;
   // What has left the student stays in the round it was sent for, also when its day is moved, until that has closed.
   const round = (now: string, x = '') => `CASE WHEN ${x}status != 'draft' AND ${x}close_on >= ${now} THEN ${x}close_on END`;
   // One line per round of the chosen start; a start no longer in the catalog has one empty line.
@@ -566,24 +590,14 @@ export async function refreshDrafts(env: Bindings, universityId?: number): Promi
     ];
   }));
 
-  // Drafts that stand before a closed door, or at a start too early for the student, while the same programme has another one open: the one they were moved from, or a later one.
-  const at = (key: string) => `json_extract(i.value, '$.${key}')`;
-  const term = at('term');
-  // isOpen() of shared/rounds.ts.
-  const open = `(${term} >= substr(?1, 1, 7) AND (${at('close')} >= ?1 OR ((${at('close')} IS NULL OR ${at('soft')} = 1)
-                  AND min(coalesce(${at('docs_by')}, '9'), coalesce(${at('result')}, '9'), date(coalesce(${at('start')}, ${term} || '-01'), '-28 days')) >= ?1)))`;
-  const has = (what: string) => `EXISTS (SELECT 1 FROM json_each(${listOf('intakes', `coalesce(json_extract(s.study, '$.extra.citizenship'), '')`)}) i WHERE ${what})`;
-  const ready = readySql(`json_extract(p.value, '$.level')`);
-  const fits = `${open} AND ${term} >= ${ready}`;
+  // First those that are sure to find room: where the same programme stands already nothing moves, today or on any other day.
+  const { goes, twin } = startsFor('a');
   const stuck = await all<{ id: number; user_id: number; term: string; moved_from: string | null; uni: string; program: string }>(
     db,
     `SELECT a.id, a.user_id, a.term, a.moved_from, n.name AS uni, p.value AS program
        FROM applications a JOIN institutions n ON n.id = a.university_id AND n.active = 1 LEFT JOIN profiles s ON s.user_id = a.user_id, json_each(n.data, '$.programs') p
-      WHERE a.status = 'draft' AND json_extract(p.value, '$.code') = a.program_code ${universityId ? 'AND a.university_id = ?2' : ''}
-        AND (${has(`${term} = a.moved_from AND ${fits}`)}
-          OR ((a.term < ${ready} OR NOT ${has(`${term} = a.term AND ${open}`)}) AND ${has(`${fits} AND ${term} > a.term`)})
-          OR (NOT ${has(`${term} = a.term`)} AND ${has(fits)}))
-      ORDER BY a.id LIMIT 200`,
+      WHERE a.status = 'draft' AND json_extract(p.value, '$.code') = a.program_code ${universityId ? 'AND a.university_id = ?2' : ''} AND ${goes}
+      ORDER BY ${twin}, a.id LIMIT 200`,
     today, ...one,
   );
   if (!stuck.length) return [...told];

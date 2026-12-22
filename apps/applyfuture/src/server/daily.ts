@@ -5,7 +5,7 @@ import type { Rates } from '../shared/rounds';
 import { CURRENCIES, type Currency } from '../shared/names';
 import type { NoticeKind } from '../shared/notify';
 import { eraseStudent } from './accounts';
-import { refreshDrafts } from './apps';
+import { refreshDrafts, startsFor } from './apps';
 import { outdateStmts, renewLate } from './catalog';
 import { all, first, parse, run, stamp, stmt, type Bindings } from './db';
 import { dropFiles, type FileRow } from './files';
@@ -42,17 +42,18 @@ export async function hourly(env: Bindings, now: Date): Promise<void> {
   const db = env.DB;
   await part('job_at', () => putSetting(db, 'job_at', stamp(now)));
   const today = tashkentToday(now);
-  const morning = (now.getUTCHours() + 5) % 24 >= 8;
-  // Of two runs only the one that moves the day on does its work.
+  const hour = (now.getUTCHours() + 5) % 24;
+  // Of two runs only one takes the day. It is over (daily_on) when the reminders are given: what is cut off before that is
+  // taken up an hour later, but only until noon – the day's work reads the whole catalog, and D1 allows 5 million rows a day.
   const mine =
-    morning &&
-    (await part('daily_on', () =>
+    hour >= 8 &&
+    (await part('daily_try', () =>
       first(
         db,
-        `INSERT INTO settings (key, value) VALUES ('daily_on', ?)
-         ON CONFLICT (key) DO UPDATE SET value = excluded.value, updated_at = datetime('now') WHERE settings.value < excluded.value
+        `INSERT INTO settings (key, value) SELECT 'daily_try', ?2 WHERE NOT EXISTS (SELECT 1 FROM settings WHERE key = 'daily_on' AND value >= ?1)
+         ON CONFLICT (key) DO UPDATE SET value = excluded.value, updated_at = datetime('now') WHERE settings.value <= ?3
          RETURNING key`,
-        JSON.stringify(today),
+        JSON.stringify(today), JSON.stringify(stamp(now)), JSON.stringify(stamp(new Date(hour < 12 ? now.getTime() - 3_600_000 : Date.parse(today)))),
       ),
     ));
   const told = mine ? await dailyJobs(env, today, now) : [];
@@ -65,14 +66,20 @@ export async function hourly(env: Bindings, now: Date): Promise<void> {
 export async function dailyJobs(env: Bindings, today: string, now: Date): Promise<number[]> {
   const db = env.DB;
   // Who may still be shown comes first, then the drafts that depend on it, then the reminders that count the days to those.
-  await part('catalog', () => db.batch(outdateStmts(db)));
+  const shown = await part('catalog', () => db.batch(outdateStmts(db)));
   const moved = await part('drafts', () => refreshDrafts(env));
+  let done = !!shown && !!moved;
   // All in one question, because a run has few of them; should one be broken, each on its own.
   let told = await remind(db, REMINDERS, today, stamp(now)).catch(() => null);
   if (!told) {
     told = [];
-    for (const r of REMINDERS) told.push(...((await part(r.kind, () => remind(db, [r], today, stamp(now)))) ?? []));
+    for (const r of REMINDERS) {
+      const some = await part(r.kind, () => remind(db, [r], today, stamp(now)));
+      told.push(...(some ?? []));
+      done &&= !!some;
+    }
   }
+  if (done) await part('daily_on', () => putSetting(db, 'daily_on', today));
   await part('rates', () => newRates(env));
   await part('cleaning', () =>
     db.batch([
@@ -157,6 +164,8 @@ function countdown(day: string, steps: number[]) {
 const LAST = `CASE WHEN x.send_by < p.today THEN x.close_on ELSE x.send_by END`;
 const toSend = countdown(`(${LAST})`, [1, 3, 7, 14]);
 const toAnswer = countdown('x.offer_until', [1, 3, 7]);
+const toHandIn = countdown('x.close_on', [0, 1, 3]);
+const toStart = countdown(`(x.term || '-01')`, [45, 60, 90, 120]);
 const valid = countdown('x.expires_on', [7, 30, 90]);
 
 const UNI = `'uni', json_extract(x.uni, '$.name')`;
@@ -169,12 +178,18 @@ const keeper = (params: string, once: string, where: string): Piece => ({
   from: `applications x JOIN users o ON o.id = x.user_id AND o.active = 1 JOIN users u ON ${KEEPER} WHERE ${where}`,
 });
 
-/** When the application came back to the student, and how many days ago that is. */
+/** When the application came back to the student, or the offer came, and how many days ago that is. */
 const ASKED = `(SELECT max(e.created_at) FROM events e WHERE e.application_id = x.id AND e.kind = 'status')`;
 const waited = `CAST(julianday(p.today) - julianday(date(${ASKED}, '+5 hours')) AS INTEGER)`;
 const asked = `${ASKED} || ':' || CASE WHEN ${waited} >= 14 THEN 14 WHEN ${waited} >= 7 THEN 7 ELSE 3 END`;
+/** When the university should have answered. */
+const ANSWER = `coalesce(x.expected_on, date(x.sent_at, '+60 days'))`;
 /** The last day has passed and the university never had it. */
 const missed = `x.sent_at IS NULL AND x.close_on < p.today AND x.close_on >= date(p.today, '-14 days')`;
+/** The programme of the application is in the catalog today (as `p`, which hides the one of today and now: there ?1 is the day). */
+const listed = (what = '1') =>
+  `EXISTS (SELECT 1 FROM institutions n, json_each(n.data, '$.programs') p WHERE n.id = x.university_id AND n.active = 1 AND json_extract(p.value, '$.code') = x.program_code AND ${what})`;
+const { stands, goes, twin } = startsFor('x');
 
 /** The most urgent first: that is also the order in which mails go out. */
 const REMINDERS: Reminder[] = [
@@ -189,6 +204,16 @@ const REMINDERS: Reminder[] = [
     keeper: keeper(`${UNI}, 'days', ${toAnswer.left}, 'date', x.offer_until`, toAnswer.step, `x.status = 'accepted' AND ${toAnswer.soon} ORDER BY x.offer_until`),
   },
   {
+    // Not every university names a last day.
+    kind: 'unanswered', params: `${UNI}, 'days', ${waited}`, link: PAGE, once: `x.id || ':' || ${asked}`,
+    from: `applications x ${OWNER} WHERE x.status = 'accepted' AND x.offer_until IS NULL AND ${waited} BETWEEN 3 AND 60`,
+    keeper: keeper(`${UNI}, 'days', ${waited}`, asked, `x.status = 'accepted' AND x.offer_until IS NULL AND ${waited} BETWEEN 3 AND 60`),
+  },
+  {
+    // It lies with us while the last day of the university comes near.
+    kind: 'closing', ...keeper(`${UNI}, 'date', x.close_on, ${ABOUT}`, toHandIn.step, `x.status IN ('submitted', 'preparing') AND x.sent_at IS NULL AND ${toHandIn.soon} ORDER BY x.close_on`),
+  },
+  {
     kind: 'deadline', params: `${UNI}, 'days', ${toSend.left}, 'date', ${LAST}, 'late', CASE WHEN x.send_by < p.today THEN 1 END, ${ABOUT}`, link: PAGE, once: `x.id || ':' || ${toSend.step}`,
     // Not for a draft that cannot be sent: its start comes before the student has finished school or university.
     from: `applications x ${OWNER} LEFT JOIN profiles s ON s.user_id = x.user_id
@@ -201,20 +226,29 @@ const REMINDERS: Reminder[] = [
     keeper: keeper(`${UNI}, 'days', ${waited}`, asked, `x.status = 'fix' AND ${waited} BETWEEN 7 AND 30 AND (x.sent_at IS NOT NULL OR x.close_on IS NULL OR x.close_on >= p.today)`),
   },
   {
-    // Drafts with another start to go to have gone there already (refreshDrafts).
+    // Drafts with another start to go to have gone there already, or go tomorrow (refreshDrafts).
     kind: 'closed', params: `${UNI}, 'date', x.close_on, 'status', x.status, ${ABOUT}`, link: PAGE, once: `x.id || ':' || x.close_on`,
-    from: `applications x ${OWNER} WHERE x.status IN ('draft', 'fix') AND ${missed}`,
-    keeper: keeper(`${UNI}, 'date', x.close_on, 'status', x.status, ${ABOUT}`, 'x.close_on', `x.status = 'fix' AND ${missed}`),
+    from: `applications x ${OWNER} LEFT JOIN profiles s ON s.user_id = x.user_id WHERE x.status IN ('draft', 'fix') AND ${missed} AND NOT (x.status = 'draft' AND NOT ${twin} AND ${listed(goes)})`,
+    keeper: keeper(`${UNI}, 'date', x.close_on, 'status', x.status, ${ABOUT}`, 'x.close_on', `x.status IN ('fix', 'submitted', 'preparing') AND ${missed}`),
+  },
+  {
+    // A start whose last day nobody has announced: nothing above speaks of it.
+    kind: 'no_day', params: `${UNI}, 'term', x.term`, link: PAGE, once: `x.id || ':' || ${toStart.step}`,
+    from: `applications x ${OWNER} LEFT JOIN profiles s ON s.user_id = x.user_id WHERE x.status = 'draft' AND x.close_on IS NULL AND ${toStart.soon} AND ${listed(stands)}`,
   },
   {
     kind: 'gone', params: UNI, link: PAGE, once: 'x.id',
-    from: `applications x ${OWNER} WHERE x.status = 'draft' AND NOT EXISTS (
-             SELECT 1 FROM institutions n, json_each(n.data, '$.programs') r WHERE n.id = x.university_id AND n.active = 1 AND json_extract(r.value, '$.code') = x.program_code)`,
+    from: `applications x ${OWNER} WHERE x.status = 'draft' AND NOT ${listed()}`,
   },
   {
     // A paper, its apostille and its translation run out together: one reminder for all.
     kind: 'doc_expiring', params: `'doc', x.type, 'date', x.expires_on`, link: `'/docs?doc=' || x.id`, once: `u.id || ':' || x.type || ':' || ${valid.step}`,
     from: `documents x ${OWNER} WHERE x.replaced_by IS NULL AND ${valid.soon} ORDER BY x.expires_on, x.part != 'main', x.id`,
+  },
+  {
+    // The day the university named, or two months: after that somebody has to ask it.
+    kind: 'no_answer', ...keeper(`${UNI}, 'date', ${ANSWER}`, ANSWER, `x.status IN ('sent', 'mailed', 'review', 'interview', 'waitlist')
+            AND ${ANSWER} < p.today AND ${ANSWER} >= date(p.today, '-60 days') AND NOT (x.status = 'interview' AND x.interview_at > p.now)`),
   },
   {
     kind: 'overdue', params: `'count', count(*)`, link: `'/staff/queue'`, once: `u.id || ':' || p.today`,

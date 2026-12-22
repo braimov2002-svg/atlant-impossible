@@ -40,7 +40,7 @@ const begins = (i: Pick<Intake, 'term' | 'start'>) => i.start ?? `${i.term}-01`;
 /**
  * Without a closing day, or with a merely recommended one, a start is over at the latest when the papers have to
  * be there, when the answers are out, or four weeks before studies begin: a visa takes that long, and none of the
- * closing days in the catalog is later. (The server has the same rule in SQL: refreshDrafts.)
+ * closing days in the catalog is later. (The server has the same rule in SQL: startsFor.)
  */
 const overBy = (i: Pick<Intake, 'term' | 'docs_by' | 'result' | 'start'>) => [i.docs_by, i.result, addDays(begins(i), -28)].filter(Boolean).sort()[0]!;
 /** May one still apply? For a start whose month is over nobody can, whatever its closing day says. */

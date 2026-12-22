@@ -222,6 +222,22 @@ const TEXTS = {
       (p) => (p.student ? `${p.student} has not answered the offer yet. The last day is ${p.dateText}.` : `Confirm your place by ${p.dateText}, or it may go to someone else.`),
     ),
   },
+  unanswered: {
+    title: t((p) => `${p.uni}: taklif javob kutyapti`, (p) => `${p.uni}: предложение ждёт ответа`, (p) => `${p.uni}: the offer waits for an answer`),
+    body: t(
+      (p) => (p.student ? `${p.student} taklifga ${p.daysText}dan beri javob bermadi.` : `Sizga o'rin ${p.daysText} oldin taklif qilingan. Ilovada tasdiqlang yoki rad eting.`),
+      (p) => (p.student ? `${p.student}: ответа на предложение нет уже ${p.daysText}.` : `Место предложили ${p.daysText} назад. Подтвердите его в приложении или откажитесь.`),
+      (p) => (p.student ? `${p.student} has not answered the offer for ${p.daysText}.` : `You were offered a place ${p.daysText} ago. Confirm it in the app or decline it.`),
+    ),
+  },
+  no_day: {
+    title: t((p) => `${p.uni}: arizangiz hali yuborilmagan`, (p) => `${p.uni}: заявка ещё не отправлена`, (p) => `${p.uni}: your application is not sent yet`),
+    body: t(
+      (p) => `O'qish ${p.termText} oyida boshlanadi, qabulning oxirgi kuni e'lon qilinmagan. Hujjatlar tayyor bo'lishi bilan yuboring.`,
+      (p) => `Начало учёбы: ${p.termText}, последний день приёма не объявлен. Отправьте заявку, как только будут готовы документы.`,
+      (p) => `Studies start in ${p.termText} and no closing day is announced. Send it as soon as your documents are ready.`,
+    ),
+  },
   letter: {
     // Without a university nobody knows yet who has written.
     title: t((p) => (p.uni ? `${p.uni}: xat keldi` : 'Pochtangizga xat keldi'), (p) => (p.uni ? `${p.uni}: пришло письмо` : 'Вам пришло письмо'), (p) => (p.uni ? `${p.uni}: a letter has arrived` : 'A letter has arrived for you')),
@@ -271,11 +287,19 @@ const TEXTS = {
     body: t((p) => `${p.student}, ${p.uni}`, (p) => `${p.student}, ${p.uni}`, (p) => `${p.student}, ${p.uni}`),
   },
   closing: {
-    title: t((p) => `${p.uni}: qabul muddati o'zgardi`, (p) => `${p.uni}: изменился срок приёма`, (p) => `${p.uni}: the closing day has changed`),
+    title: t((p) => `${p.uni}: oxirgi kun ${p.dateText}`, (p) => `${p.uni}: последний день ${p.dateText}`, (p) => `${p.uni}: closes ${p.about ? '' : 'on '}${p.dateText}`),
     body: t(
       (p) => `${p.student}: ariza ${p.dateText} kunigacha topshirilishi kerak.`,
       (p) => `${p.student}: заявку нужно подать до ${p.dateText}.`,
       (p) => `${p.student}: the application has to be submitted by ${p.dateText}.`,
+    ),
+  },
+  no_answer: {
+    title: t((p) => `${p.uni}: javob kelmadi`, (p) => `${p.uni}: ответа нет`, (p) => `${p.uni}: no answer yet`),
+    body: t(
+      (p) => `${p.student}: javob ${p.dateText} kunigacha kutilgan edi. Universitetdan so'rang.`,
+      (p) => `${p.student}: ответ ждали до ${p.dateText}. Спросите университет.`,
+      (p) => `${p.student}: the answer was expected by ${p.dateText}. Ask the university.`,
     ),
   },
   student_step: {

@@ -19,6 +19,7 @@ copy link share-network printer truck package pencil-simple note-pencil trash ey
 sun moon circle-half sign-out sign-in user user-plus users dots-three dots-three-vertical
 device-mobile desktop windows-logo apple-logo android-logo linux-logo qr-code
 chart-bar chart-line-up clipboard-text list-checks list-magnifying-glass database plug wifi-slash flag confetti push-pin video-camera crop crosshair lightbulb percent
+arrow-square-out signpost path bell-ringing hand-coins wallet calendar-x calendar-plus seal-question check-square square ranking megaphone article link-break
 `.trim().split(/\s+/);
 
 const root = fileURLToPath(new URL('..', import.meta.url));

@@ -1,0 +1,113 @@
+// The sentences on the screens: for everybody and every programme they are whole, in three languages.
+import { describe, expect, it } from 'vitest';
+import type { Program } from '../src/shared/catalog';
+import { findAll } from '../src/shared/find';
+import type { FactState } from '../src/shared/publish';
+import { judge, type Judged, type StepKind, type Why } from '../src/shared/judge';
+import { LANGS } from '../src/shared/names';
+import type { Profile } from '../src/shared/profile';
+import { DEFAULT_RULES } from '../src/shared/rounds';
+import { makeSay } from '../src/client/say';
+import { demoCatalog, type Fate } from './demo';
+import { NOW, PEOPLE, person } from './people';
+import { cert, intake, program, RATES, student, sure, TODAY, university } from './sample';
+
+const setting = { rates: RATES, rules: DEFAULT_RULES, today: TODAY };
+const one = (p: Partial<Program>, who: Profile) => judge(program(p), university(), who, setting);
+const at = (state: FactState, day = '') => ({ state: state === 'draft' ? ('unknown' as const) : state, src: 0, at: day });
+
+/** What the invented institutions do not lead to by themselves. */
+const REST: Judged[] = [
+  // the calendar
+  one({ intakes: [intake({ rolling: true, open: null, close: null })] }, student()),
+  one({ intakes: [intake({ open: null, close: '2027-03-01' })] }, student()),
+  one({ intakes: [intake({ open: '2026-12-01', close: null })] }, student()),
+  one({ intakes: [intake({ open: '2026-10-01', close: '2026-12-01', soft: true })] }, student()),
+  one({ intakes: [intake({ open: '2026-10-01', close: '2026-12-01' })] }, student()),
+  one({ intakes: [intake({ open: '2027-02-01', close: '2027-03-01' })] }, student()),
+  one({ intakes: [] }, student()),
+  one({ intakes: [intake({ open: '2026-12-01', close: '2026-12-28' })] }, student({ extra: { ready: [] } })),
+  // the exam
+  ...[{ score: 5.5 }, { score: 6.5, date: '' }, { score: 6.5, date: '2024-01-10' }, { score: 6.5, date: '2025-02-01' }, { score: 6.5, sections: { writing: 5 } }, { score: 6.5 }].map((c) =>
+    one({ routes: [cert('ielts', 6, { sections: { listening: 6, reading: 6, writing: 6, speaking: 6 } })], intakes: [intake({ open: '2026-12-01', close: '2027-03-01' })] }, student({ certs: [{ test: 'ielts', date: '2026-09-12', ...c }] }))),
+  one({ routes: [cert('ielts', 6)], intakes: [intake({ open: '2026-12-01', close: '2027-03-01' })] }, student({ certs: [{ test: 'ielts', score: 6.5, date: '2025-02-01' }] })),
+  one({ routes: [cert('ielts', 6)] }, student({ certs: [{ test: 'duolingo', score: 130, date: '2026-09-12' }] })),
+  one({ routes: [cert('ielts', 6)] }, student({ certs: [{ test: 'ielts', score: 6.5, date: '' }] })),
+  // people
+  ...[true, false].flatMap((parents) => [{ citizenship: 'KR' }, { citizenship: '' }, { parents: '' }, { parents: 'other' }, {}].map((extra) => one({ needs: [{ kind: 'foreign', value: { parents }, proof: sure() }] }, student({ extra })))),
+  ...[{ min: 18, max: 25 }, { min: 18 }, { max: 25 }].flatMap((value) => ['2010-01-01', '1990-01-01', '2006-01-01', ''].map((birth_date) => one({ needs: [{ kind: 'age', value, proof: sure() }] }, student({ person: { birth_date } })))),
+  ...[0, 2, 5, null].flatMap((n) => [
+    one({ needs: [{ kind: 'work', value: { years: 2 }, proof: sure() }] }, student({ extra: { work_years: n } })),
+    one({ needs: [{ kind: 'gap', value: { max: 3 }, proof: sure() }] }, student({ extra: { gap_years: n } })),
+    one({ needs: [{ kind: 'funds', value: { amount: 20_000_000, currency: 'KRW' }, proof: sure() }] }, student({ extra: { savings: n === null ? null : n * 5000 } })),
+  ]),
+  ...[3, 4.4, null].flatMap((grade) => [{ '5': 4 }, { '100': 70 }, { '4.5': 3 }, {}].flatMap((on) => [true, false].map((finished) => one({ needs: [{ kind: 'grade', value: { on }, proof: sure() }] }, student({ school: { grade, finished, end_year: finished ? 2026 : 2027 } }))))),
+  ...[12, 13].map((min) => one({ needs: [{ kind: 'years', value: { min }, proof: sure() }] }, student())),
+  one({ needs: [{ kind: 'exam', value: { test: 'sat', min: 1200 }, proof: sure() }] }, student()),
+  one({ needs: [{ kind: 'other', value: null, note: { uz: 'Faqat eshituvchilar uchun', en: 'For listeners only' }, proof: sure() }] }, student()),
+  // schools
+  ...(['foundation', 'lyceum'] as const).flatMap((rule) => [null, { degree: 'bachelor', finished: false, end_year: 2028 }].map((uni) => one({ needs: [{ kind: 'education', value: { need: 'school', rule }, proof: sure() }] }, student({ uni })))),
+  ...[true, false, undefined].flatMap((expected) => [2027, 2029, null].map((end_year) =>
+    one({ needs: [{ kind: 'education', value: { need: 'school', ...(expected === undefined ? {} : { expected }) }, proof: sure() }], intakes: [intake({ open: '2026-12-01', close: '2027-03-01', term: '2027-09' })] }, student({ school: { finished: false, end_year } })))),
+  one({ level: 'phd' }, student()),
+  // every way with every doubt
+  ...([['unknown', TODAY], ['draft', ''], ['confirmed', '2026-01-10'], ['confirmed', TODAY]] as [FactState, string][]).flatMap(([state, day]) => (['own_exam', 'interview', 'moi', 'conditional', 'none', 'any'] as const).flatMap((kind) =>
+    [{ levels: { en: 3 }, interview: ['en'], studied_in: 'en' }, { levels: { en: 0 }, interview: [], studied_in: 'uz' }, { levels: {}, interview: null, studied_in: '' }].map((extra) =>
+      one({ routes: [{ kind, lang: 'en', place: kind === 'interview' ? 'online' : undefined, proof: at(state, day) }] }, student({ extra }))))),
+];
+
+const doubts: (Fate | undefined)[] = [undefined, { state: 'unknown', checked_at: '2026-12-01' }, { state: 'draft' }, { state: 'confirmed', checked_at: '2026-02-01' }];
+const all = doubts.flatMap((d) => {
+  const catalog = demoCatalog(d && ((table) => (table === 'accreditations' ? {} : d)));
+  return Object.values(PEOPLE).flatMap((p) => findAll(catalog, p, NOW).map((j) => ({ j: j as Judged, u: j.university, p })));
+});
+const nobody = person({ goals: {} });
+const everything = [...all, ...REST.map((j) => ({ j, u: university(), p: nobody }))];
+
+const WHYS: Record<Why, true> = {
+  fine: true, doubt: true, untold: true, open: true, rolling: true, opens: true, opens_unknown: true, closes_unknown: true, soft_passed: true, closed: true, no_dates: true, after_course: true, to_prepare: true, too_late: true,
+  expected: true, expected_no: true, finish_first: true, degree_first: true, foundation: true, lyceum: true, below: true, near: true, above: true,
+  cert: true, cert_low: true, cert_part_low: true, cert_parts_untold: true, cert_day_untold: true, cert_ended: true, cert_ends: true, cert_other: true, cert_none: true,
+  own_exam: true, interview: true, interview_no: true, moi: true, moi_no: true, conditional: true, not_asked: true, lang_none: true, course: true, citizen: true, parents: true, note: true,
+};
+const KINDS: Record<StepKind, true> = {
+  apply: true, papers: true, tell: true, certificate: true, learn: true, practise: true, letter: true, finish: true, foundation: true, grade: true, funds: true, work: true, ask_them: true, read: true, wait: true, next_round: true,
+};
+const broken = /[{}]|undefined|null|NaN|\bobject\b|Infinity|\.\.|(^|\s),|\s\s|^\s|\s$|: *\.$|\(\)|\b[a-z]_[a-z]+/;
+
+describe('what the screens say', () => {
+  it('has met every finding and every kind of step there is', () => {
+    const seen = new Set(everything.flatMap(({ j }) => j.checks.flatMap((c) => [c.why, ...(c.ways ?? []).map((w) => w.why)])));
+    expect(Object.keys(WHYS).filter((w) => !seen.has(w as Why))).toEqual([]);
+    const kinds = new Set(everything.flatMap(({ j }) => j.steps.map((s) => s.kind)));
+    expect(Object.keys(KINDS).filter((k) => !kinds.has(k as StepKind))).toEqual([]);
+  });
+
+  for (const lang of LANGS)
+    it(`says all of it in whole sentences: ${lang}`, () => {
+      const say = makeSay(lang);
+      const bad = new Set<string>();
+      const look = (where: string, s: string, empty = false) => {
+        if ((!s && !empty) || broken.test(s)) bad.add(`${where}: «${s}»`);
+      };
+      for (const { j, u } of everything) {
+        look('verdict', say.verdict(j));
+        for (const c of j.checks) {
+          look(`need ${c.key} ${c.why}`, say.need(c, j, u.country));
+          look(`have ${c.key} ${c.why}`, say.have(c), true);
+          look(`brief ${c.key} ${c.why}`, say.brief(c));
+          look(`told ${c.key}`, say.told(c.proof, u.sources).text);
+          for (const w of c.ways ?? []) {
+            look(`way ${w.route} ${w.why}`, say.way(w));
+            look(`have way ${w.route} ${w.why}`, say.have(w), true);
+          }
+        }
+        for (const a of say.acts(j, u)) {
+          look(`title ${a.kind}`, a.title);
+          look(`text ${a.kind}`, a.text, true);
+          if (a.kind === 'ask_them') expect(a.href).toMatch(/^https:/);
+        }
+      }
+      expect([...bad].slice(0, 40)).toEqual([]);
+    });
+});

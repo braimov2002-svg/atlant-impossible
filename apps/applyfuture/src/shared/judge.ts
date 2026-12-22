@@ -78,7 +78,9 @@ export interface Check {
   most?: number;
   /** Of money: in dollars, as `usd` is. */
   have?: number;
+  /** The scale of `need`; the person's own average, `have`, is on `own`. */
   scale?: Scale;
+  own?: Scale;
   currency?: Currency;
   /** The `need` in dollars. */
   usd?: number;
@@ -228,7 +230,7 @@ function grade(row: Extract<Requirement, { kind: 'grade' }>, program: Program, p
   const named = e && on[e.scale] !== undefined ? e.scale : (Object.keys(on)[0] as Scale);
   const need = { need: on[named]!, scale: named };
   if (!e || e.grade === null) return { ...untold('grade', row.proof, 'grade'), ...need };
-  const have = { ...need, have: e.grade };
+  const have = { ...need, have: e.grade, own: e.scale };
   // Whoever has finished cannot raise it any more.
   const low: State = e.finished ? 'never' : 'lack';
   if (on[e.scale] !== undefined) return e.grade >= on[e.scale]! ? out('met', 'fine', have) : out(low, 'below', have);
@@ -454,9 +456,11 @@ function stepsFor(group: Group, checks: Check[]): Step[] {
     const todo = checks.find((c) => c.key === 'papers')?.docs ?? [];
     return [...(todo.length ? [{ kind: 'papers' as const, checks: [], docs: todo }] : []), { kind: 'apply', checks: [] }];
   }
+  // Where something cannot be got any more, nothing else is worth the trouble.
+  const last = open.filter((c) => c.state === 'never');
   // One answer may settle several requirements, and one letter may ask about several.
   const one = new Map<string, Step>();
-  for (const step of open.map(stepOf)) {
+  for (const step of (last.length ? last : open).map(stepOf)) {
     const key = step.kind === 'tell' ? `tell:${step.question}` : step.kind === 'ask_them' || step.kind === 'read' ? step.kind : `${step.kind}:${step.checks[0].key}`;
     const same = one.get(key);
     if (same) same.checks.push(...step.checks);

@@ -11,7 +11,7 @@ import type { IconName } from './icons';
 
 export const DOC_ICON: Record<DocType, IconName> = {
   passport: 'identification-card', photo: 'user-focus', school_diploma: 'certificate', school_transcript: 'exam', uni_diploma: 'graduation-cap', uni_transcript: 'exam', enrollment: 'student',
-  language_cert: 'translate', motivation: 'note-pencil', recommendation: 'signature', cv: 'user', bank_statement: 'bank', sponsor_letter: 'handshake', parents_income: 'coins',
+  language_cert: 'translate', moi: 'student', motivation: 'note-pencil', recommendation: 'signature', cv: 'user', bank_statement: 'bank', sponsor_letter: 'handshake', parents_income: 'coins',
   birth_certificate: 'baby', family_certificate: 'users-three', parents_passport: 'users', medical: 'heartbeat', criminal_record: 'gavel', portfolio: 'palette', experience: 'suitcase',
   application_form: 'clipboard-text', consent_form: 'signature', other: 'file-text',
 };

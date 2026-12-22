@@ -84,19 +84,10 @@ export const common = dict({
   unknown: ['aniqlanmagan', 'не уточнено', 'not confirmed yet'],
   about_date: ['taxminan', 'примерно', 'approximately'],
   estimate: [
-    'Bu baho — taxmin. Yakuniy qaror universitetniki.',
-    'Это примерная оценка. Окончательное решение за университетом.',
-    'This is an estimate. The final decision is the university\'s.',
+    "Biz javoblaringizni rasmiy talablar bilan solishtiramiz. Qabul qilish yoki qilmaslikni universitet hal qiladi.",
+    'Мы сравниваем ваши ответы с официальными требованиями. Решение о приёме принимает университет.',
+    'We compare your answers with the official requirements. The university decides who gets in.',
   ],
-
-  // the answers to «can I get in?»
-  v_safe: ['Juda mos', 'Отлично подходит', 'Strong match'],
-  v_good: ['Mos', 'Подходит', 'Good match'],
-  v_hard: ['Qiyinroq', 'Сложнее', 'A stretch'],
-  v_wait: ['Keyingi qabulda', 'В следующий набор', 'Next intake'],
-  v_info: ["Ma'lumot kerak", 'Нужны данные', 'Needs your details'],
-  v_no: ['Hozircha mos emas', 'Пока не подходит', 'Not yet'],
-  v_met: ['Talablar: {met} / {total}', 'Требования: {met} / {total}', 'Requirements: {met} / {total}'],
 
   // whose turn it is
   turn_student: ['Navbat sizda', 'Сейчас ваш ход', 'It is your turn'],
@@ -124,6 +115,8 @@ export const common = dict({
   per_semester: ['semestriga', 'за\u00a0семестр', 'a\u00a0semester'],
   per_term: ['har 10\u00a0haftalik kursga', 'за 10-недельный\u00a0курс', 'per 10-week\u00a0term'],
   per_total: ['butun\u00a0kursga', 'за весь\u00a0курс', 'for the whole\u00a0course'],
+  per_month: ['oyiga', 'в\u00a0месяц', 'a\u00a0month'],
+  free: ['bepul', 'бесплатно', 'free'],
 
   // files
   file_kinds: ['PDF, JPG yoki PNG, 10 MB gacha', 'PDF, JPG или PNG, до 10 МБ', 'PDF, JPG or PNG, up to 10 MB'],

@@ -1,6 +1,7 @@
 // The data desk: how facts come in, who may confirm them, and what students see of it.
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type { DataInstitution } from '../src/shared/types';
+// @ts-expect-error a script without types
 import { demoFiles, enters, opens } from '../scripts/invent.mjs';
 import { env, person, startDb, stopDb, type Client } from './helpers';
 

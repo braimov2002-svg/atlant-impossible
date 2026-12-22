@@ -88,7 +88,25 @@ export const errors = dict({
   google_callback: ["Google'da qaytish manzili boshqacha yozilgan. Shu sahifadagi manzilni nusxalab, «Authorized redirect URIs» ro'yxatiga qo'shing.", 'В Google указан другой адрес возврата. Скопируйте адрес с этой страницы и добавьте его в список «Authorized redirect URIs».', 'Google has another return address. Copy the one on this page and add it to "Authorized redirect URIs".'],
   slug_taken: ['Bu qisqa nom boshqa universitetda bor. Boshqasini tanlang.', 'Такое короткое имя уже занято другим университетом. Выберите другое.', 'Another university has this short name. Choose another one.'],
   in_use: ["Bu universitetga arizalar bor, uni o'chirib bo'lmaydi. Ro'yxatdan yashirish mumkin.", 'По этому университету есть заявки, удалить его нельзя. Можно скрыть его из списка.', 'There are applications to this university, so it cannot be deleted. You can hide it.'],
-  invalid_university: ["Universitet ma'lumotida xato bor. Ko'rsatilgan joylarni tuzating.", 'В данных университета есть ошибки. Исправьте указанные места.', 'There are mistakes in the university data. Fix the places shown.'],
+
+  // the catalog's desk
+  invalid_fact: ["Yozilgan qiymatlarda xato bor. Belgilangan joylarni tuzating.", 'В значениях есть ошибки. Исправьте отмеченные места.', 'Some values are not right. Correct the marked ones.'],
+  fixed_field: ["Bu maydonni o'zgartirib bo'lmaydi: arizalar va havolalar unga bog'langan.", 'Это поле изменить нельзя: от него зависят заявки и ссылки.', 'This field cannot be changed: applications and links depend on it.'],
+  not_ready: ["E'lon qilish uchun hali kerakli ma'lumot tasdiqlanmagan. Nima yetishmasligi sahifada yozilgan.", 'Для публикации ещё не всё подтверждено. Чего не хватает, указано на странице.', 'Not everything needed for publishing is confirmed yet. The page says what is missing.'],
+  not_opened: ["Avval rasmiy sahifani shu yerdan oching va solishtiring, keyin tasdiqlang.", 'Сначала откройте отсюда официальную страницу и сверьте, потом подтверждайте.', 'Open the official page from here and compare first, then confirm.'],
+  code_taken: ["Bu universitetda shunday kodli dastur bor. Boshqa kod yozing.", 'У этого университета уже есть программа с таким кодом. Укажите другой.', 'This institution already has a programme with this code. Choose another one.'],
+  source_twice: ["Bu sahifa ro'yxatda bor.", 'Эта страница уже есть в списке.', 'This page is already on the list.'],
+  source_in_use: ["Bu sahifaga tayangan ma'lumotlar bor. Avval ularni boshqa manbaga o'tkazing yoki o'chiring.", 'На эту страницу опираются данные. Сначала перенесите их на другой источник или удалите.', 'Some facts rest on this page. Move them to another source or delete them first.'],
+  country_twice: ["Bu davlat ro'yxatda bor.", 'Эта страна уже есть в списке.', 'This country is already on the list.'],
+  'invalid:source_id': ["Manbani tanlang: ma'lumot qaysi sahifadan olingan.", 'Выберите источник: с какой страницы взяты данные.', 'Choose the source: which page the fact is from.'],
+  'invalid:facts': ["Belgilanganlar topilmadi. Sahifani yangilab, qaytadan belgilang.", 'Отмеченное не найдено. Обновите страницу и отметьте снова.', 'The marked facts were not found. Refresh the page and mark them again.'],
+  'invalid:country': ['Davlatni tanlang.', 'Выберите страну.', 'Choose a country.'],
+  'invalid:code': ["Davlat kodi ikki katta harfdan iborat, masalan KR.", 'Код страны состоит из двух заглавных букв, например KR.', 'A country code is two capital letters, such as KR.'],
+  'invalid:zone': ["Vaqt mintaqasi bunday yoziladi: Asia/Seoul.", 'Часовой пояс пишется так: Asia/Seoul.', 'A time zone is written like this: Asia/Seoul.'],
+  'invalid:currency': ['Valyutani tanlang.', 'Выберите валюту.', 'Choose a currency.'],
+  'invalid:list_count': ["Rasmiy ro'yxatdagi muassasalar sonini butun son bilan yozing.", 'Укажите число учреждений в реестре целым числом.', 'Enter the number of institutions on the official list as a whole number.'],
+  'invalid:list_url': ["Rasmiy ro'yxat havolasi https:// bilan boshlanadi.", 'Ссылка на официальный реестр начинается с https://.', 'The link to the official list begins with https://.'],
+  'required:text': ['Nima xato ekanini yozing.', 'Напишите, что неверно.', 'Write what is wrong.'],
 });
 
 const table: Record<string, readonly [string, string, string]> = errors;

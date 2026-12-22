@@ -141,5 +141,3 @@ export function draftFile(w: NonNullable<Awaited<ReturnType<typeof whole>>>): ob
     programs: w.programs.filter((p) => p.replaces_id === null).map((p) => ({ ...fact(p), ...Object.fromEntries(PROGRAM_TABLES.map((t) => [t, own(p.facts.filter((f) => f.table === t)).map(fact)])) })),
   };
 }
-export type { Draft };
-export { cleanFact };

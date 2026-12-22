@@ -38,16 +38,17 @@ const STAFF: Place[] = [
   { to: '/staff/students', icon: 'graduation-cap', label: 'students' },
   { to: '/staff/messages', icon: 'chat-circle-text', label: 'messages', count: 'messages' },
   { to: '/staff/requests', icon: 'question', label: 'requests', count: 'requests', wide: true },
+  { to: '/staff/data', icon: 'database', label: 'catalog', wide: true },
   { to: '/study', icon: 'buildings', label: 'universities', wide: true, also: ['/u'] },
   { to: '/settings', icon: 'gear', label: 'settings', wide: true },
-  { to: '/staff/more', icon: 'list', label: 'more', slim: true, also: ['/staff/requests', '/study', '/u', '/settings', '/staff/catalog', '/staff/team', '/staff/agency', '/staff/log', '/notifications'] },
+  { to: '/staff/more', icon: 'list', label: 'more', slim: true, also: ['/staff/requests', '/study', '/u', '/settings', '/staff/data', '/staff/team', '/staff/office', '/staff/log', '/notifications'] },
 ];
 const ADMIN: Place[] = [
   ...STAFF.slice(0, 5),
-  { to: '/staff/catalog', icon: 'buildings', label: 'catalog', wide: true, also: ['/u', '/study'] },
+  { to: '/staff/data', icon: 'database', label: 'catalog', wide: true, also: ['/u', '/study'] },
   { to: '/staff/team', icon: 'users-three', label: 'team', wide: true },
   { to: '/staff/log', icon: 'list-checks', label: 'log', wide: true },
-  { to: '/staff/agency', icon: 'gear', label: 'settings', wide: true, also: ['/settings'] },
+  { to: '/staff/office', icon: 'gear', label: 'settings', wide: true, also: ['/settings'] },
   STAFF.at(-1)!,
 ];
 const PLACES: Record<Role, Place[]> = { student: STUDENT, staff: STAFF, admin: ADMIN };

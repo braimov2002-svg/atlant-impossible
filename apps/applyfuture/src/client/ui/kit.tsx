@@ -8,7 +8,6 @@ import { isDay } from '../../shared/dates';
 import type { Country } from '../../shared/names';
 import { monthNames } from '../../shared/notify';
 import { STATUSES, type Status } from '../../shared/status';
-import type { Verdict } from '../../shared/match';
 import { useApp, useErrorText, useFmt, useT } from '../context';
 import type { Query } from '../data';
 import { dict } from '../i18n';
@@ -198,12 +197,6 @@ export const Mark = ({ tone = 'plain', icon, children }: { tone?: Tone; icon?: I
 export function StatusMark({ status }: { status: Status }) {
   const f = useFmt();
   return <Mark tone={STATUS_TONE[status]} icon={STATUS_ICON[status]}>{f.name(STATUSES[status])}</Mark>;
-}
-const SIGNAL: Record<Verdict, IconName> = { safe: 'checks', good: 'check', hard: 'warning', wait: 'clock', info: 'question', no: 'x' };
-/** The answer to "can I get in?" as a word with its own shape (never colour alone). */
-export function Signal({ verdict, children }: { verdict: Verdict; children?: ReactNode }) {
-  const t = useT(common);
-  return <span className={cx('signal', verdict)}><span className="signal-dot"><Icon name={SIGNAL[verdict]} size={15} /></span>{children ?? t(`v_${verdict}`)}</span>;
 }
 /** Goes under every list or page with verdicts. */
 export function Estimate() {

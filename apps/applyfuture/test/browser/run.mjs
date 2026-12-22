@@ -87,8 +87,15 @@ function tools(size, trouble) {
     return p;
   }
 
+  /** The whole catalog as the screens put it together: the head, and the institutions of every open country. */
+  async function catalog(p) {
+    const head = await p.api('GET', '/catalog');
+    const lists = await Promise.all(head.countries.filter((k) => k.state === 'open').map((k) => p.api('GET', `/catalog/${k.code}`)));
+    return { ...head, universities: lists.flatMap((l) => l.universities) };
+  }
+
   return {
-    size, phone, people, PASSWORD, hands, openPlaces, profileOf,
+    size, phone, people, PASSWORD, hands, openPlaces, catalog, profileOf,
     /** A refusal or console error that belongs to the flow: t.allow(/409 POST/). */
     allow: (what) => void allowed.push(what),
     check: (ok, what) => {
@@ -119,8 +126,7 @@ function tools(size, trouble) {
     },
     /** An application of this student at the first open university; `sent`: with all papers, handed in. */
     async application(student, { sent = false, papers = sent, nth = 0 } = {}) {
-      const { universities } = await student.api('GET', '/catalog');
-      const place = openPlaces(universities)[nth];
+      const place = openPlaces((await catalog(student)).universities)[nth];
       const { id } = await student.api('POST', '/applications', { university_id: place.university_id, program_code: place.program_code });
       if (papers) await hands(student.api, id, student.person);
       if (sent) await student.api('POST', `/applications/${id}/submit`);

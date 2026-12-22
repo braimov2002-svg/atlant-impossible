@@ -1,0 +1,248 @@
+// What the rules have found, as sentences (the words are in i18n/judge.ts). One place for all screens:
+// the list, the card, the application and our staff read the same thing about the same programme.
+import { useMemo } from 'react';
+import type { Fact, Proof, Source, University } from '../shared/catalog';
+import { isStale } from '../shared/catalog';
+import { EXAM_SITES } from '../shared/exams';
+import { lacking, reasons } from '../shared/find';
+import type { Check, Judged, Step } from '../shared/judge';
+import { scoreText, type DocType, type Lang, type Section, type TestKey } from '../shared/names';
+import type { Cert, Question } from '../shared/profile';
+import { useApp, makeFmt } from './context';
+import { translator } from './i18n';
+import { common } from './i18n/common';
+import { judge } from './i18n/judge';
+
+/** Something to do: `to` is a page of the app, `href` one outside; `label` is what the link says. */
+export interface Act {
+  kind: Step['kind'];
+  title: string;
+  text: string;
+  to?: string;
+  href?: string;
+  label?: string;
+}
+/** Where a fact comes from and how far it can be trusted. */
+export interface Told {
+  text: string;
+  /** solid – confirmed lately; old – confirmed, but too long ago; open – not determined. */
+  state: 'solid' | 'old' | 'open';
+  href: string | null;
+  /** 'Official page' */
+  link: string;
+}
+type Where = Pick<University, 'sources' | 'website' | 'country'>;
+
+/** The questionnaire, opened at one question. */
+export const askFor = (q: Question) => `/study/answers?q=${q}`;
+const TELLING: Check['key'][] = ['language', 'grade', 'exam', 'funds', 'window', 'education'];
+const small = (s: string) => s[0].toLowerCase() + s.slice(1);
+
+export function makeSay(lang: Lang) {
+  const t = translator<typeof judge & typeof common>(lang, judge, common);
+  const f = makeFmt(lang);
+  const usd = (n: number) => f.money(Math.round(n), 'USD');
+  const papers = (docs: DocType[] = []) => docs.map((d) => small(f.doc(d))).join(', ');
+  const held = (c: Cert) => f.result(c.test, c.score);
+  const wanted = (c: Check) => (c.test && c.need !== undefined ? f.result(c.test, c.need) : '');
+  /** 'in English' */
+  const within = (c: Pick<Check, 'lang'>) => (c.lang ? f.inLang(c.lang) : '');
+  const money = (c: Check) => `${f.money(c.need!, c.currency!)}${c.usd && c.currency !== 'USD' ? ` (${f.usd(c.usd)})` : ''}`;
+
+  function parts(test: TestKey, list: Partial<Record<Section, number>>, keys = Object.keys(list) as Section[]) {
+    const all = keys.map((k) => list[k]!);
+    if (keys.length === 4 && all.every((n) => n === all[0])) return t('w_each', { n: scoreText(test, all[0]) });
+    return keys.map((k) => `${small(f.section(k))} ${scoreText(test, list[k]!)}`).join(', ');
+  }
+  /** One way to show the language: "IELTS 6.0 or higher (each part at least 5.5)", "An interview in English, online" */
+  function way(c: Pick<Check, 'route' | 'test' | 'need' | 'parts' | 'lang' | 'place'>): string {
+    const at = c.place ? `, ${t(c.place)}` : '';
+    const l = c.lang ? f.teach(c.lang) : '';
+    const x = c.test && c.need !== undefined ? f.result(c.test, c.need) : '';
+    switch (c.route) {
+      case 'certificate': return c.parts ? t('w_parts', { x, parts: parts(c.test!, c.parts) }) : t('w_certificate', { x });
+      case 'own_exam': return t('w_own_exam', { lang: l }) + at;
+      case 'interview': return f.upper(t('w_interview', { in: within(c) })) + at;
+      case 'moi': return t('w_moi', { in: within(c) });
+      case 'conditional': return x ? t('w_conditional_test', { x }) : t('w_conditional', { lang: l });
+      case 'none': return t('w_none');
+      default: return t('w_any');
+    }
+  }
+
+  /** What the page asks for. */
+  function need(c: Check, j?: Pick<Judged, 'intake'>, country = ''): string {
+    const known = c.need !== undefined;
+    const where = country ? f.country(country) : '';
+    switch (c.key) {
+      case 'accreditation': return t('n_accreditation');
+      case 'window': return j?.intake ? t('n_window_term', { term: f.term(j.intake.term) }) : t('n_window');
+      case 'papers': return t('n_papers');
+      case 'education': return t(c.why === 'foundation' ? 'n_foundation' : c.why === 'lyceum' ? 'n_lyceum' : `n_${c.degree ?? 'school'}`);
+      case 'grade': return known ? t('n_grade', { x: f.mark(c.need!, c.scale!) }) : t(c.why === 'fine' ? 'n_grade_none' : 'n_grade_unknown');
+      case 'years': return known ? t('n_years', { n: c.need! }) : t('n_years_unknown');
+      case 'foreign': return c.why === 'doubt' ? t('n_foreign_unknown') : t(c.why === 'parents' || c.question === 'parents' ? 'n_foreign_parents' : 'n_foreign', { country: where });
+      case 'funds': return known ? t('n_funds', { x: money(c) }) : t('n_funds_unknown');
+      case 'age':
+        return known && c.most !== undefined ? t('n_age', { a: c.need!, b: c.most }) : known ? t('n_age_min', { a: c.need! }) : c.most !== undefined ? t('n_age_max', { b: c.most }) : t('n_age_unknown');
+      case 'gap': return c.most !== undefined ? t('n_gap', { n: c.most }) : t('n_gap_unknown');
+      case 'work': return known ? t('n_work', { n: c.need! }) : t('n_work_unknown');
+      case 'exam': return c.test ? t('w_certificate', { x: wanted(c) }) : t('n_exam_unknown');
+      case 'complete': return t('n_complete');
+      case 'other': return t('n_other');
+      case 'language': return c.route ? way(c) : t('n_language');
+    }
+  }
+
+  /** Why we do not rely on what the catalog says. */
+  const doubt = (c: Pick<Check, 'doubt' | 'proof'>) =>
+    c.doubt === 'unsaid' ? t('unsaid', { day: f.day(c.proof?.at) }) : c.doubt === 'old' ? told(c.proof).text : t('unchecked');
+
+  /** How it stands with this person; '' where there is nothing to add. `unsure`: what they have answered with «I don't know». */
+  function have(c: Check, unsure: Question[] = []): string {
+    const day = f.day(c.day);
+    const year = c.year ?? '';
+    switch (c.why) {
+      case 'doubt': return c.key === 'papers' && !c.doubt ? '' : doubt(c);
+      case 'untold': return t(c.question && unsure.includes(c.question) ? 'h_unsure' : 'h_untold');
+      case 'fine': case 'below': case 'above': case 'near':
+        if (c.have === undefined) return c.key === 'education' || c.key === 'papers' ? t('h_done') : '';
+        switch (c.key) {
+          case 'grade': return t(c.why === 'near' ? 'h_grade_near' : 'h_grade', { x: f.mark(c.have, c.own ?? c.scale!) });
+          case 'years': return t('h_years', { n: c.have });
+          case 'funds': return c.why === 'below' ? t('h_money_low', { x: usd(c.have), y: usd(c.usd! - c.have) }) : t('h_money', { x: usd(c.have) });
+          case 'age': return t('h_age', { n: c.have });
+          case 'gap': return t('h_gap', { n: c.have });
+          case 'work': return t('h_work', { n: c.have });
+          default: return '';
+        }
+      case 'open': case 'opens': case 'opens_unknown': case 'soft_passed': return t(`h_${c.why}`, { day });
+      case 'rolling': case 'closes_unknown': case 'no_dates': case 'after_course': return t(`h_${c.why}`);
+      case 'closed': return day ? t('h_closed', { day }) : t('h_closed_no_day');
+      case 'to_prepare': return t('h_to_prepare', { list: papers(c.docs) });
+      case 'too_late': return t('h_too_late', { day, list: papers(c.docs) });
+      case 'expected': return t(c.state === 'ask' ? 'h_expected_ask' : 'h_expected', { year });
+      case 'expected_no': case 'finish_first': return t(`h_${c.why}`, { year });
+      case 'degree_first': case 'lyceum': return c.course ? t('h_year') : t(`h_${c.why}`);
+      case 'foundation': return t(c.course ? 'h_year' : c.state === 'ask' ? 'h_foundation_ask' : 'h_foundation');
+      case 'cert': return day ? t('h_cert_until', { x: held(c.cert!), day }) : t('h_cert', { x: held(c.cert!) });
+      case 'cert_low': case 'cert_parts_untold': case 'cert_day_untold': case 'cert_other': return t(`h_${c.why}`, { x: held(c.cert!) });
+      case 'cert_ended': case 'cert_ends': return t(`h_${c.why}`, { x: held(c.cert!), day });
+      case 'cert_part_low': {
+        const low = (Object.keys(c.parts ?? {}) as Section[]).filter((k) => (c.cert!.sections?.[k] ?? Infinity) < c.parts![k]!);
+        return t('h_cert_part_low', { x: held(c.cert!), parts: parts(c.test!, c.cert!.sections ?? {}, low) });
+      }
+      case 'cert_none': case 'own_exam': case 'interview': case 'interview_no': case 'moi': case 'moi_no': case 'conditional': case 'lang_none': case 'course': return t(`h_${c.why}`);
+      case 'not_asked': return '';
+      case 'citizen': return t('h_citizen_there');
+      case 'parents': return c.state === 'ask' ? t('h_parents') : '';
+      case 'note': return t('h_read');
+    }
+  }
+
+  /** The same in a few words, for a list. */
+  function brief(c: Check): string {
+    const l = c.lang ? f.teach(c.lang) : '';
+    const topic = small(c.key === 'language' ? t('n_language') : c.key === 'education' ? t('n_education') : c.key === 'window' ? t('n_window') : need({ ...c, need: undefined, most: undefined, test: undefined, why: 'doubt' }));
+    if (c.key === 'complete') return t('s_not_all');
+    if (c.why === 'doubt') return t('s_unknown', { x: topic });
+    if (c.why === 'untold') return t('s_untold', { x: topic });
+    switch (c.key) {
+      case 'window':
+        return c.why === 'open' ? t('s_open', { day: f.day(c.day) }) : c.why === 'rolling' ? t('s_rolling') : c.why === 'opens' ? t('s_opens', { day: f.day(c.day) }) : c.why === 'closed' ? t('s_closed') : c.why === 'no_dates' ? t('s_no_dates') : small(have(c));
+      case 'papers': return t('s_papers', { n: c.docs?.length ?? 0 });
+      case 'education': return c.state === 'met' ? (c.why === 'expected' ? small(have(c)) : t(`s_${c.degree ?? 'school'}`)) : small(c.why === 'expected' ? have(c) : need(c));
+      case 'grade': return c.state === 'met' ? (c.have === undefined ? t('s_grade_none') : t('s_grade', { x: f.mark(c.have, c.own ?? c.scale!) })) : t('s_grade_need', { x: f.mark(c.need!, c.scale!) });
+      case 'funds': return c.state === 'met' ? t('s_funds') : small(need(c));
+      case 'foreign': return t(c.why === 'parents' ? 's_foreign_parents' : 's_foreigners');
+      case 'exam': return c.state === 'met' ? t('s_cert', { x: held(c.cert!) }) : wanted(c);
+      case 'language':
+        switch (c.why) {
+          case 'cert': return t('s_cert', { x: held(c.cert!) });
+          case 'interview': case 'interview_no': return t('s_interview', { in: within(c) });
+          case 'own_exam': return t('s_own_exam', { lang: l });
+          case 'conditional': case 'course': return t('s_conditional');
+          case 'not_asked': return t('s_none');
+          case 'moi': case 'moi_no': return t('s_moi', { in: within(c) });
+          default: return c.test ? wanted(c) : small(way(c));
+        }
+      default: return small(need(c));
+    }
+  }
+
+  /** One question for the institution, as the end of the sentence "Find out …". */
+  function question(c: Check): string {
+    if (c.state === 'never') return t('a_exception');
+    switch (c.key) {
+      case 'window': return t(c.why === 'soft_passed' ? 'a_window_late' : 'a_window');
+      case 'education': return t(c.why === 'expected' ? 'a_expected' : c.why === 'foundation' ? 'a_foundation' : 'a_education');
+      case 'grade': return t(c.why === 'near' ? 'a_grade_near' : 'a_grade');
+      case 'years': return c.have !== undefined ? t('a_years', { n: c.have }) : t('a_years_unknown');
+      case 'language': return c.why === 'cert_other' ? t('a_cert', { x: held(c.cert!) }) : c.why === 'cert_ends' ? t('a_cert_ends', { x: held(c.cert!) }) : t('a_language');
+      case 'exam': return c.why === 'cert_other' ? t('a_cert', { x: held(c.cert!) }) : c.why === 'cert_ends' ? t('a_cert_ends', { x: held(c.cert!) }) : t('a_exam');
+      case 'foreign': return t(c.why === 'parents' ? 'a_parents' : 'a_foreign');
+      case 'accreditation': case 'complete': return t('a_complete');
+      default: return t(`a_${c.key}`);
+    }
+  }
+
+  const sourceOf = (p: Proof | null | undefined, sources: Source[] = []) => (p && p.src >= 0 ? sources[p.src] : undefined);
+
+  /** What there is to do next, and where. */
+  function act(s: Step, u?: Where): Act {
+    const c = s.checks[0] as Check | undefined;
+    const l = c?.lang ? f.teach(c.lang) : '';
+    const page = c && sourceOf(c.proof, u?.sources);
+    const open = page || u ? { href: page?.url ?? u!.website, label: t('t_open_page') } : {};
+    const make = (title: string, text = '', more: Partial<Act> = {}): Act => ({ kind: s.kind, title: f.upper(title), text, ...more });
+    switch (s.kind) {
+      case 'apply': return make(t('t_apply'));
+      case 'papers': return make(t('t_papers', { n: s.docs?.length ?? 0 }), c?.why === 'too_late' ? have(c) : `${f.upper(papers(s.docs))}`);
+      case 'tell': return make(t(`q_${s.question!}`), '', { to: askFor(s.question!), label: t('t_answer') });
+      case 'certificate': {
+        const site = c!.test && EXAM_SITES[c!.test];
+        // Other certificates that would do as well.
+        const also = (c!.ways ?? []).filter((w) => w.route === 'certificate' && w.test !== c!.test && w.state === 'lack').map((w) => way(w));
+        const text = [c!.why === 'cert_none' ? '' : `${have(c!)}.`, also.length ? t('t_or', { list: also.join('; ') }) : ''].filter(Boolean).join(' ');
+        return make(c!.why === 'cert_ended' ? t('t_certificate_new', { x: f.test(c!.test!) }) : t('t_certificate', { x: wanted(c!) }), text, site ? { href: site, label: t('t_exam_site') } : {});
+      }
+      case 'learn': return make(t('t_learn', { lang: l }), t('t_learn_text', { way: small(way(c!)) }));
+      case 'practise': return make(t('t_practise', { in: within(c!) }), c!.place ? `${way(c!)}.` : '');
+      case 'letter': return make(t('t_letter', { in: within(c!) }), t('t_letter_text'));
+      case 'finish': return c!.why === 'degree_first' ? make(t('t_degree', { x: small(need(c!)) })) : make(t('t_finish'), c!.year ? t('t_finish_text', { year: c!.year }) : '');
+      case 'foundation': return make(t('t_foundation'), t('t_foundation_text'), { to: `/study?levels=foundation${u ? `&countries=${u.country}` : ''}`, label: t('t_find_years') });
+      case 'grade': return make(t('t_grade', { x: f.mark(c!.need!, c!.scale!) }), `${have(c!)}.`);
+      case 'funds': return make(t('t_funds', { x: money(c!) }), `${have(c!)}.`);
+      case 'work': return make(t('t_work', { n: c!.need! }), `${have(c!)}.`);
+      case 'ask_them': return make(t('t_ask'), t('t_ask_text', { list: [...new Set(s.checks.map(question))].join('; ') }), open);
+      case 'read': return make(t('t_read'), s.checks.map((x) => f.text(x.note)).filter(Boolean).join(' '), open);
+      case 'wait': return make(t('t_wait'), `${t('h_opens', { day: f.day(s.day) })}.`);
+      case 'next_round': return make(t('t_next_round'), `${have(c!)}. ${t('t_next_round_text')}`);
+    }
+  }
+
+  /** The source of a fact and the day of the last look, as one line. */
+  function told(p: Proof | null | undefined, sources: Source[] = [], term?: Fact['term'], today = new Date().toISOString().slice(0, 10)): Told {
+    const s = sourceOf(p, sources);
+    const base = { href: s?.url ?? null, link: t(s ? (s.kind === 'official' ? 'source' : s.kind === 'other' ? 'other_page' : s.kind) : 'source') };
+    if (!p || p.state === 'unknown') return { ...base, state: 'open', text: p?.at ? t('unsaid', { day: f.day(p.at) }) : t('unchecked') };
+    if (isStale(p, today)) return { ...base, state: 'old', text: term && term <= today.slice(0, 7) ? t('old_term', { term: f.term(term) }) : t('old', { day: f.day(p.at) }) };
+    return { ...base, state: 'solid', text: t('checked', { day: f.day(p.at) }) };
+  }
+
+  return {
+    t, f, need, have, way, brief, act, told,
+    /** "Why it fits", a few words each; first what is special about this one. */
+    fits: (j: Judged) => [...reasons(j)].sort((a, b) => TELLING.indexOf(a.key) - TELLING.indexOf(b.key)).map(brief),
+    /** "What is missing", a few words each. */
+    lacks: (j: Judged) => [...new Set(lacking(j).filter((c) => j.group !== 'no' || c.state === 'never').map(brief))],
+    acts: (j: Judged, u?: Where) => j.steps.map((s) => act(s, u)),
+    /** "You can apply now", "Through an interview", "2 steps left" */
+    verdict: (j: Pick<Judged, 'group' | 'via' | 'steps'>) => (j.group === 'b' && j.via ? t(`via_${j.via}`) : j.group === 'c' ? t('c_steps', { n: j.steps.length }) : t(j.group)),
+  };
+}
+export type Say = ReturnType<typeof makeSay>;
+export function useSay(): Say {
+  const { lang } = useApp();
+  return useMemo(() => makeSay(lang), [lang]);
+}

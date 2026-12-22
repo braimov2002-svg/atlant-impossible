@@ -1,9 +1,13 @@
 import { createContext, useContext, useMemo } from 'react';
-import { COUNTRIES, CURRENCIES, DOC_TYPES, FIELDS, LEVELS, REGIONS, TEACH_LANGS, nameOf, testLabel, testName, text3, uzText, type Country, type Currency, type DocType, type Field, type Lang, type Level, type Names, type Region, type TeachLang, type TestKey, type Text3 } from '../shared/names';
+import {
+  CURRENCIES, DOC_TYPES, FIELDS, LEVELS, SECTIONS, TEACH_LANGS, countryName, nameOf, testLabel, testName, text3, uzText,
+  type Country, type Currency, type DocType, type Field, type Lang, type Level, type Names, type Section, type TeachLang, type TestKey, type Text3,
+} from '../shared/names';
 import { daysBetween, tashkentToday } from '../shared/dates';
 import { dayText, hoursText, momentText } from '../shared/notify';
+import { SCALES, type Scale } from '../shared/profile';
 import { STATUSES, type Status } from '../shared/status';
-import type { Program } from '../shared/catalog';
+import type { Fee } from '../shared/catalog';
 import type { AuthState, Features, Hours, Me, Org, Pulse } from '../shared/types';
 import { errorText } from './i18n/errors';
 import { common } from './i18n/common';
@@ -57,6 +61,8 @@ export function makeFmt(lang: Lang) {
   const inDays = (n: number) => (n === 0 ? t('today') : n === 1 ? t('tomorrow') : n > 1 ? t('days_left', { n }) : n === -1 ? t('yesterday') : t('days_ago', { n: -n }));
   const number = (n: number, digits = 0) => num(n, digits, lang);
   const money = (n: number, cur: Currency | string) => `${number(n, n < 100 && n % 1 ? 2 : 0)}${NBSP}${cur}`;
+  /** "4 300 000 – 5 100 000 KRW" */
+  const range = (min: number, max: number, cur: string) => (min === max ? money(min, cur) : `${number(min)}${NBSP}– ${money(max, cur)}`);
   return {
     /** '2027-05-21' or a timestamp → "21-may"; with the year when it is far away. */
     day: (d: string | null | undefined) => (d ? keep(dayText(d.length > 10 ? tashkentToday(new Date(`${d.replace(' ', 'T')}Z`)) : d, lang, tashkentToday())) : ''),
@@ -80,22 +86,28 @@ export function makeFmt(lang: Lang) {
     hours: (h: Hours) => hoursText(h, lang),
     num: number,
     money,
-    /** "4 300 000 – 5 100 000 KRW" */
-    range: (min: number, max: number, cur: string) => (min === max ? money(min, cur) : `${number(min)}${NBSP}– ${money(max, cur)}`),
-    tuition: (p: Pick<Program, 'tuition'>) => {
-      const x = p.tuition;
-      return x ? `${x.min === x.max ? money(x.min, x.currency) : `${number(x.min)}${NBSP}– ${money(x.max, x.currency)}`} ${t(`per_${x.per}`)}` : t('unknown');
-    },
+    range,
+    /** What came out of the exchange rates is never exact: "≈ 3 200 USD". */
+    usd: (min: number, max = min) => `≈${NBSP}${range(Math.round(min), Math.round(max), 'USD')}`,
+    /** "4 300 000 – 5 100 000 KRW a semester", "free", "not determined" */
+    fee: (x: Pick<Fee, 'min' | 'max' | 'currency' | 'per'> | null | undefined) =>
+      !x || x.min === null ? t('unknown') : !x.min && !x.max ? t('free') : `${range(x.min, x.max ?? x.min, x.currency)}${x.per === 'once' ? '' : ` ${t(`per_${x.per}`)}`}`,
+    /** An average on its own scale: "4.6 / 5", "GPA 3.2 / 4.3", "85%" */
+    mark: (n: number, scale: Scale) => (scale === '100' ? `${number(n, 1)}%` : `${scale[0] === '4' ? 'GPA ' : ''}${number(n, 2)}${NBSP}/${NBSP}${number(SCALES[scale].max, 1)}`),
     size: (bytes: number) => (bytes < 1024 * 1024 ? `${Math.max(1, Math.round(bytes / 1024))}${NBSP}${lang === 'ru' ? 'КБ' : 'KB'}` : `${number(bytes / 1024 / 1024, 1)}${NBSP}${lang === 'ru' ? 'МБ' : 'MB'}`),
     /** +998901234567 → +998 90 123 45 67 */
     phone: (p: string) => p.replace(/^\+998(\d\d)(\d{3})(\d\d)(\d\d)$/, `+998${NBSP}$1${NBSP}$2${NBSP}$3${NBSP}$4`),
     name,
+    /** For the beginning of a sentence. */
+    upper: (s: string) => (s ? s[0].toUpperCase() + s.slice(1) : s),
     text: (x: Text3 | null | undefined) => keep(lang === 'uz' || !x?.[lang] ? uzText(text3(x, lang)) : text3(x, lang)),
-    country: (c: Country) => name(COUNTRIES[c].names),
-    region: (r: Region) => name(REGIONS[r]),
+    country: (c: Country) => (lang === 'uz' ? uzText(countryName(c, lang)) : countryName(c, lang)),
     level: (l: Level) => name(LEVELS[l]),
     field: (f: Field) => name(FIELDS[f]),
     teach: (l: TeachLang) => name(TEACH_LANGS[l]),
+    /** "in English", "ingliz tilida", "на английском" */
+    inLang: (l: TeachLang) => (lang === 'uz' ? `${name(TEACH_LANGS[l])} tilida` : lang === 'ru' ? `на ${name(TEACH_LANGS[l]).replace(/ий$/, 'ом').replace(/т$/, 'те')}` : `in ${name(TEACH_LANGS[l])}`),
+    section: (s: Section) => name(SECTIONS[s]),
     doc: (d: DocType) => name(DOC_TYPES[d].names),
     /** 'IELTS', 'CEFR (nemis tili)' */
     test: (x: TestKey) => testName(x, lang),

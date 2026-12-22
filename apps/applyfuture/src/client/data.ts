@@ -1,7 +1,7 @@
 // Reading from the server. useGet('/applications') shows what is already known at
 // once and brings it up to date: when the page opens, when something changed on the
 // server (the app asks every half minute), and after invalidate('/applications').
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { api, offline } from './api';
 
 interface Snap {
@@ -87,6 +87,11 @@ export function forget() {
     show(e, {});
   }
 }
+/** Asked before something is sent; the answer then tells whether the same person is still here to get it. */
+export const stillHere = () => {
+  const me = person;
+  return () => me === person;
+};
 /** Files sent here from another app wait in this cache until they are used (public/sw.js). */
 export const SHARED = 'apply-shared';
 /** Without `keys` everything goes: also on signing out, or they would be offered to the next person on this device. */
@@ -125,6 +130,33 @@ export function useGet<T>(path: string | null, fresh = 15_000): Query<T> {
     if (path) await read(path);
   }, [path]);
   return { data: snap?.data as T | undefined, error: snap?.error, loading: !!path && snap?.data === undefined && !snap?.error, reload };
+}
+
+/** Several paths at once: `data` has one place for each, filled as the answers come in. */
+export function useMany<T>(paths: string[], fresh = 15_000): { data: (T | undefined)[]; errors: unknown[]; reload: () => Promise<void> } {
+  const key = paths.join('\n');
+  const list = useMemo(() => (key ? key.split('\n') : []), [key]);
+  const last = useRef<{ list: string[]; snaps: Snap[] }>({ list: [], snaps: [] });
+  const snaps = useSyncExternalStore(
+    useCallback(
+      (fn: () => void) => {
+        for (const p of list) entry(p).watchers.add(fn);
+        return () => list.forEach((p) => entry(p).watchers.delete(fn));
+      },
+      [list],
+    ),
+    () => {
+      const now = list.map((p) => entry(p).snap);
+      // The same answers have to be the same array, or React would never stop drawing.
+      if (last.current.list !== list || now.some((s, i) => s !== last.current.snaps[i])) last.current = { list, snaps: now };
+      return last.current.snaps;
+    },
+  );
+  useEffect(() => {
+    for (const p of list) if (Date.now() - entry(p).at > fresh) void read(p);
+  }, [list, fresh]);
+  const reload = useCallback(async () => void (await Promise.all(list.map(read))), [list]);
+  return useMemo(() => ({ data: snaps.map((s) => s.data as T | undefined), errors: snaps.map((s) => s.error), reload }), [snaps, reload]);
 }
 
 /** Like useState, but it outlives the page: what was half written stands there again on the way back. Gone on signing out. */

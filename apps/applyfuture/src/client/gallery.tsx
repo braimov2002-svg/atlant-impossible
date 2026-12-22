@@ -5,16 +5,18 @@ import { createRoot } from 'react-dom/client';
 import type { Lang } from '../shared/names';
 import { stations, type LineInput } from '../shared/status';
 import { emptyProfile } from '../shared/profile';
-import { DEFAULT_RULES, evaluate } from '../shared/match';
-import type { Program } from '../shared/catalog';
+import { findAll } from '../shared/find';
+import { NOW, PEOPLE } from '../../test/people';
 import { Ctx, type Theme } from './context';
 import { Chat } from './ui/chat';
-import { Checks } from './ui/checks';
+import { useCatalog } from './matches';
+import { useSay } from './say';
+import { Checks, GroupLetter, Origin, Steps, Verdict } from './ui/checks';
 import { DocState, Guide } from './ui/docs';
 import { MomentField, NumberField } from './ui/fields';
 import { Floats, Menu, Sheet, confirm, toast } from './ui/float';
 import { History, Letters } from './ui/history';
-import { Avatar, Banner, Btn, Choice, DateField, Empty, Estimate, Facts, Flag, IconBtn, Input, Meter, Page, Password, Row, Rows, SearchBox, Section, Select, Signal, Skeleton, StatusMark, Switch, Tabs, Tag, TextArea, Tick } from './ui/kit';
+import { Avatar, Banner, Btn, Choice, DateField, Empty, Estimate, Facts, Flag, IconBtn, Input, Meter, Page, Password, Row, Rows, SearchBox, Section, Select, Skeleton, StatusMark, Switch, Tabs, Tag, TextArea, Tick } from './ui/kit';
 import { Route } from './ui/line';
 import { Langs, Shell } from './ui/shell';
 import { Tile } from './ui/tile';
@@ -25,15 +27,33 @@ const line = (over: Partial<LineInput>) =>
   stations({ status: 'preparing', dates: { draft: '2026-12-01 09:00:00', submitted: '2026-12-10 09:00:00' }, originals: true, interview: 'yes', check_due: '2026-12-12', send_due: '2026-12-28', expected: '2027-02-20', interview_at: null, ...over });
 const SLUGS = ['sejong', 'woosong', 'yonsei', 'inha', 'gachon', 'latvia', 'debrecen', 'masaryk', 'passau', 'tum', 'asu', 'webster', 'coventry', 'snu', 'kyungpook', 'pusan', 'ajou', 'incheon', 'vistula', 'sapienza', 'greenwich', 'ucw', 'gisma', 'constructor'];
 
-const PROGRAM: Program = {
-  code: 'ba', level: 'bachelor', name: { uz: 'Bakalavr' }, teach: ['ko', 'en'], fields: ['business'], tuition: { min: 3400000, max: 4600000, currency: 'KRW', per: 'semester' }, tests: [{ test: 'topik', min: 3 }, { test: 'ielts', min: 5.5 }],
-  tests_required: true, docs: [], intakes: [{ term: '2027-09', open: '2027-04-01', close: '2027-05-21', sure: false }], method: 'portal', interview: 'maybe', confidence: 'official', min_grade: 60, school_years: 11,
-};
-const evaluation = (change: (p: ReturnType<typeof emptyProfile>) => void) => {
-  const profile = emptyProfile();
-  change(profile);
-  return evaluate({ profile, program: PROGRAM, university: { country: 'KR', accept: { high: false } } as never, rates: { USD: 1, KRW: 1380 }, rules: DEFAULT_RULES, today: '2026-12-22' });
-};
+/** The seven people of the module's description and the demo's institutions: the first programme of each group. */
+function Groups() {
+  const { data } = useCatalog();
+  const say = useSay();
+  const [who, setWho] = useState(Object.keys(PEOPLE)[0]);
+  if (!data) return <Skeleton />;
+  const all = findAll(data, who ? PEOPLE[who] : emptyProfile(), NOW);
+  const first = (['a', 'b', 'c', 'no'] as const).flatMap((g) => all.find((x) => x.group === g) ?? []);
+  return (
+    <>
+      <Select label="Who" value={who} onChange={setWho} empty="Somebody who has told nothing" options={Object.keys(PEOPLE).map((k) => ({ value: k, label: k }))} />
+      <p className="cluster g20">{(['a', 'b', 'c', 'no'] as const).map((g) => <span key={g} className="cluster g8"><GroupLetter group={g} />{all.filter((x) => x.group === g).length}</span>)}</p>
+      <div className="cols">
+        {first.map((x) => (
+          <div key={x.group} className="stack g16">
+            <Verdict j={x} big />
+            <b>{x.university.name}, {say.f.text(x.program.name)}</b>
+            <p>{say.fits(x).join(', ')}</p>
+            <Steps j={x} u={x.university} apply={<Btn size="s">Apply</Btn>} />
+            <Checks j={x} u={x.university} unsure={who ? PEOPLE[who].extra.unsure : []} blank={!who} />
+            <Origin proof={x.program.fees[0]?.proof} sources={x.university.sources} />
+          </div>
+        ))}
+      </div>
+    </>
+  );
+}
 
 function Parts() {
   const [n, setN] = useState<number | null>(4.6);
@@ -42,14 +62,7 @@ function Parts() {
   const [up, setUp] = useState<UploadWhat | null>(null);
   return (
     <>
-      <Section title="Kira olamanmi?">
-        <div className="cols">
-          <Checks ev={evaluation((p) => { Object.assign(p.school, { name: '12-maktab', end_year: 2026, years: 11, finished: true, grade: 4.6 }); p.certs = [{ test: 'ielts', score: 6, date: '', number: '' }]; p.goals.budget = 5000; })} />
-          <Checks ev={evaluation((p) => { Object.assign(p.school, { name: '12-maktab', end_year: 2026, years: 11, finished: true, grade: 3.2 }); p.no_certs = true; p.goals.budget = 4000; })} />
-          <Checks ev={evaluation(() => {})} />
-          <Checks ev={evaluation(() => {})} who="nobody" />
-        </div>
-      </Section>
+      <Section title="Can I get in?"><Groups /></Section>
       <Section title="Raqam va vaqt">
         <div className="cols"><NumberField label="Baho" value={n} onChange={setN} hint={String(n)} /><NumberField label="Yil" whole value={year} onChange={setYear} hint={String(year)} /><div className="whole"><MomentField label="Suhbat" value={at} onChange={setAt} hint={at || '–'} /></div></div>
       </Section>
@@ -76,14 +89,16 @@ function Parts() {
     </>
   );
 }
-/** The gallery has no server: a few answers made up here. */
+/** The catalog comes from the demo's server; the other answers are made up here. */
 const said = [
   { id: 1, staff: true, author: 'Dilnoza', body: 'Assalomu alaykum! Pasportingizning muddati 2027-yil mayda tugaydi. Koreya uchun yangisini olish kerak bo‘ladi.', application_id: null, created_at: '2026-12-21 05:10:00', read: true },
   { id: 2, staff: false, author: 'Malika Karimova', body: 'Rahmat, ertaga topshiraman.', application_id: null, created_at: '2026-12-21 05:12:00', read: true },
   { id: 3, staff: true, author: 'Dilnoza', body: 'Navbatga shu yerda yozilasiz: https://my.gov.uz', application_id: 4, created_at: '2026-12-22 04:00:00', read: false },
 ];
+const real = window.fetch.bind(window);
 window.fetch = async (url, init) => {
   const path = String(url);
+  if (path.startsWith('/api/catalog')) return real(url, init);
   const answer = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } });
   await new Promise((r) => setTimeout(r, 300));
   if (path.includes('/messages') && init?.method === 'POST') return answer({ error: 'too_many' }, 429);
@@ -120,14 +135,13 @@ function Gallery() {
       </Section>
       <Section title="Ro‘yxat">
         <Rows>
-          <Row to="/u/sejong" lead={<Tile word="sejong" size={60} />} title="Sejong University" sub={<><Flag country="KR" /> Seul, 25-maygacha</>} end={<Signal verdict="safe" />} />
-          <Row to="/u/inha" lead={<Tile word="inha" size={60} />} title="Inha University" sub={<><Flag country="KR" /> Incheon</>} end={<Signal verdict="good" />} />
+          <Row to="/u/sejong" lead={<Tile word="sejong" size={60} />} title="Sejong University" sub={<><Flag country="KR" /> Seul, 25-maygacha</>} end={<GroupLetter group="a" />} />
+          <Row to="/u/inha" lead={<Tile word="inha" size={60} />} title="Inha University" sub={<><Flag country="KR" /> Incheon</>} end={<GroupLetter group="b" />} />
           <Row lead={<Avatar name="Malika Karimova" />} title="Malika Karimova" sub="IELTS 6.5" end={<StatusMark status="fix" />} />
         </Rows>
         <Estimate />
       </Section>
       <Section title="Holatlar">
-        <div className="cluster g20">{(['safe', 'good', 'hard', 'wait', 'info', 'no'] as const).map((v) => <Signal key={v} verdict={v} />)}</div>
         <div className="cluster g20" style={{ marginTop: 14 }}>{(['draft', 'submitted', 'fix', 'review', 'accepted', 'rejected', 'withdrawn'] as const).map((s) => <StatusMark key={s} status={s} />)}</div>
         <div className="cluster" style={{ marginTop: 14 }}><Tag>Bakalavr</Tag><Tag tone="ok">Tasdiqlandi</Tag><Tag tone="warn">taxminan</Tag><Tag tone="bad">Rad etildi</Tag></div>
         <div style={{ marginTop: 14 }}><Meter value={72} label="Profil" /></div>

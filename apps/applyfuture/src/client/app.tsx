@@ -30,8 +30,10 @@ const Again = lazy(() => import('./account/again'));
 const PAGES: Entry[] = [
   page('/', 'guest', () => import('./pages/landing')),
   page('/', 'student', () => import('./pages/home')),
-  page('/study', 'all', () => import('./pages/catalog')),
+  page('/study', 'all', () => import('./pages/study')),
+  page('/study/answers', 'all', () => import('./pages/answers')),
   page('/u/:slug', 'all', () => import('./pages/university')),
+  page('/u/:slug/:code', 'all', () => import('./pages/program')),
   page('/login', 'guest', () => import('./pages/login'), true),
   page('/register', 'guest', () => import('./pages/register'), true),
   page('/setup', 'guest', () => import('./pages/setup'), true),
@@ -61,11 +63,15 @@ const PAGES: Entry[] = [
   page('/staff/messages', STAFF, () => import('./staff/messages')),
   page('/staff/requests', STAFF, () => import('./staff/requests')),
   page('/staff/more', STAFF, () => import('./staff/more')),
-  page('/staff/catalog', 'admin', () => import('./staff/catalog')),
-  page('/staff/catalog/:id', 'admin', () => import('./staff/editor')),
+  page('/staff/data', STAFF, () => import('./staff/data/overview')),
+  page('/staff/data/queue', STAFF, () => import('./staff/data/queue')),
+  page('/staff/data/reports', STAFF, () => import('./staff/data/reports')),
+  page('/staff/data/log', STAFF, () => import('./staff/data/log')),
+  page('/staff/data/u/:id', STAFF, () => import('./staff/data/institution')),
+  page('/staff/data/:country', STAFF, () => import('./staff/data/country')),
   page('/staff/team', 'admin', () => import('./staff/team')),
   page('/staff/log', 'admin', () => import('./staff/log')),
-  page('/staff/agency', 'admin', () => import('./staff/agency')),
+  page('/staff/office', 'admin', () => import('./staff/office')),
 ];
 
 const homeOf = (role: Role) => (role === 'student' ? '/' : '/staff');

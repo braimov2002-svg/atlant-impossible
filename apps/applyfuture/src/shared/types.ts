@@ -26,7 +26,7 @@ export interface Hours {
   from: string;
   to: string;
 }
-/** Our agency's contacts, set by the admin; what is empty is simply not shown. */
+/** How to reach our office, set by the admin; what is empty is simply not shown. */
 export interface Org {
   name: string;
   phone: string;
@@ -384,8 +384,8 @@ export interface UniRequest {
   university: { id: number; slug: string; name: string } | null;
   created_at: string;
   answered_at: string | null;
-  /** Staff only. */
-  student?: { id: number; name: string };
+  /** Staff only. `lang`: the one the student reads the app in, and the answer. */
+  student?: { id: number; name: string; lang: Lang };
 }
 
 // --- applications --------------------------------------------------------

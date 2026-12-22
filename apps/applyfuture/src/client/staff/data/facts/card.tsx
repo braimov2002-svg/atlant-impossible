@@ -28,12 +28,12 @@ export function FactLine({ table, row, around, mixed, nameId }: { table: FactTab
 }
 
 /** Field by field, what was there and what comes in its place. */
-export function ChangeList({ changes, plain }: { changes: Change[]; /** Two versions side by side, neither of them the old one: theirs and mine. */ plain?: boolean }) {
+export function ChangeList({ changes, plain, heads }: { changes: Change[]; /** Two versions side by side, neither of them the old one: theirs and mine. */ plain?: boolean; /** For a change that lies behind us: before and after. */ heads?: readonly [string, string] }) {
   const { t } = useWords();
   const [Was, Now] = plain ? (['span', 'span'] as const) : (['del', 'ins'] as const);
   return (
     <dl className="da-changes" aria-label={t(plain ? 'clash' : 'changes')}>
-      <div className="da-changes-head"><dt><span className="sr">{t('changes')}</span></dt><dd>{t(plain ? 'clash_theirs' : 'was')}</dd><dd>{t(plain ? 'clash_mine' : 'will_be')}</dd></div>
+      <div className="da-changes-head"><dt><span className="sr">{t('changes')}</span></dt><dd>{heads?.[0] ?? t(plain ? 'clash_theirs' : 'was')}</dd><dd>{heads?.[1] ?? t(plain ? 'clash_mine' : 'will_be')}</dd></div>
       {changes.map((c) => (
         <div key={c.key}>
           <dt>{c.label}</dt>

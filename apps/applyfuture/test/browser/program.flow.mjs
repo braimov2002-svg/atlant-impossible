@@ -37,7 +37,7 @@ export default {
     const g = await t.guest('en');
     await g.open(ENGLISH);
     await heading(g, "Bachelor's in English");
-    await g.sees('Could you get in here?');
+    await g.sees('Is this programme for you?');
     // The calendar is the same for everybody; all the rest is only told.
     t.check(!(await count(g, '.pg .letter')) && (await count(g, '#requirements .checks > li:not(.plain):not(:has(.inner))')) <= 1, 'a verdict on somebody who has said nothing');
     await has(t, g, 'programme', 'Bachelor\'s', 'English', '4 years', 'DEMO Ministry of Education', 'QS ranking', 'Official register');
@@ -53,7 +53,7 @@ export default {
     await g.at('/study/answers');
     await g.ready();
     await g.press(/Uzbekistan/);
-    await g.press(/^(Back to the university|Go back)$/);
+    await g.press(/^(Back to the programme|Go back)$/);
     await g.at(ENGLISH);
     await g.ready();
     await g.page.locator('.pg-answer .verdict').waitFor();
@@ -102,6 +102,74 @@ export default {
     await s.api('DELETE', here.replace('/apps', '/applications'));
     await s.open(ENGLISH);
     await s.seesNot('You already have an application here');
+  },
+
+  'without a connection an application waits; pressed twice, it is begun once': async (t) => {
+    const s = await t.student({ profile: true, lang: 'en' });
+    await s.open(ENGLISH);
+    await s.sees('You can apply now');
+    await s.ctx.setOffline(true);
+    await s.press('Start an application');
+    await s.page.getByRole('alert').filter({ hasText: 'No connection' }).filter({ visible: true }).first().waitFor();
+    await s.ctx.setOffline(false);
+    await s.page.getByRole('button', { name: 'Start an application', exact: true }).filter({ visible: true }).first().dblclick();
+    await s.at(/^\/apps\/\d+$/);
+    const { applications } = await s.api('GET', '/applications');
+    t.check(applications.length === 1, `${applications.length} applications from two presses`);
+  },
+
+  'an application begun on another device is opened, not begun again': async (t) => {
+    t.allow(/^409 POST \/api\/applications/);
+    const s = await t.student({ profile: true, lang: 'en' });
+    // The app asks now and then whether anything has changed. Left without an answer, the page goes on offering to begin.
+    await s.page.route(/\/api\/pulse$/, () => {});
+    await s.open(ENGLISH);
+    await s.sees('Start an application');
+    const place = (await t.catalog(s)).universities.find((u) => u.slug === 'demo-hangang');
+    const { id } = await s.api('POST', '/applications', { university_id: place.id, program_code: 'bachelor-en' });
+    await s.press('Start an application');
+    await s.at(`/apps/${id}`);
+    await s.page.unroute(/\/api\/pulse$/);
+
+    // Over a slow connection nothing is offered that is taken back a moment later.
+    await s.page.addInitScript(() => {
+      window.shown = [];
+      new MutationObserver(() => {
+        const now = [...document.querySelectorAll('.pg-answer .btn, .pg-dock .btn')].map((e) => e.textContent.trim()).join();
+        if (now && now !== window.shown.at(-1)) window.shown.push(now);
+      }).observe(document, { childList: true, subtree: true, characterData: true });
+    });
+    await s.page.route(/\/api\/(applications|documents)$/, async (r) => { await new Promise((ok) => setTimeout(ok, 700)); await r.continue(); });
+    await s.open(ENGLISH);
+    await s.sees('You already have an application here');
+    const shown = await s.page.evaluate(() => window.shown);
+    t.check(!shown.join().includes('Start an application'), `the buttons said ${shown.join(', then ')}`);
+    await s.page.unrouteAll({ behavior: 'ignoreErrors' });
+  },
+
+  'the last day of a round is called that, and on the day after it the round is gone': async (t) => {
+    const s = await t.student({ profile: true, lang: 'en' });
+    const place = programOf((await t.catalog(s)).universities.find((u) => u.slug === 'demo-hangang'), ENGLISH);
+    const round = place.intakes.find((i) => i.close >= new Date().toISOString().slice(0, 10));
+    // Whoever still has to gather them is told that the time is too short.
+    await s.api('PATCH', '/profile', { extra: { citizenship: 'UZ', parents: 'same', ready: [...new Set(place.docs.map((d) => d.type))] } });
+    // Only the browser's clock is moved: noon in Tashkent, so many days after the closing day.
+    const on = async (days) => {
+      await s.page.clock.setFixedTime(new Date(Date.parse(`${round.close}T07:00:00Z`) + days * 864e5));
+      await s.open(ENGLISH);
+      return (await Promise.all(['.pg-answer', '#dates'].map((x) => s.page.locator(x).innerText()))).join('\n').replace(/\u00a0/g, ' ');
+    };
+    for (const [days, words] of [[-1, /Open until [^\n]*tomorrow/], [0, /Open until [^\n]*today/]]) {
+      const said = await on(days);
+      t.check(words.test(said) && /You can apply now/.test(said), `${days}: ${said}`);
+    }
+    await s.press('Start an application');
+    await s.at(/^\/apps\/\d+$/);
+    const { applications: [made] } = await s.api('GET', '/applications');
+    t.check(made.program.code === 'bachelor-en' && made.term === round.term, `applied for ${made.program.code}, ${made.term}`);
+    await s.api('DELETE', `/applications/${made.id}`);
+    const after = await on(1);
+    t.check(!/You can apply now|today|tomorrow/.test(after), `the day after: ${after}`);
   },
 
   'where something is missing the step comes first, and one may apply all the same': async (t) => {
@@ -204,8 +272,26 @@ export default {
     const line = await s.page.locator('#papers .pg-part').filter({ hasText: 'Passport' }).innerText();
     t.check(line.includes('Uploaded'), `the passport reads "${line}"`);
     await has(t, s, 'requirements', /Still to prepare: (?!.*passport)/);
-    await s.press('Upload papers');
+    await s.press('Upload documents');
     await s.at('/docs');
+  },
+
+  'a certificate for another language is not among the documents that are ready, and too low a score is told above them': async (t) => {
+    const s = await t.student({ profile: true, lang: 'en' });
+    const ready = async (path) => {
+      await s.open(path);
+      return Number((await part(s, 'papers')).replace(/\u00a0/g, ' ').match(/(\d+) of \d+ are ready/)[1]);
+    };
+    t.check((await ready(ENGLISH)) === 0, 'something is ready before anything was sent');
+    await sends(s.api, { type: 'language_cert', about: 'ielts', file: pdf('IELTS', 'MALIKA KARIMOVA') });
+    t.check((await ready(ENGLISH)) === 1, 'the certificate does not count');
+    t.check((await ready(KOREAN)) === 0, 'IELTS counts where Korean is asked for');
+    const { profile } = await s.api('GET', '/profile');
+    await s.api('PATCH', '/profile', { certs: profile.certs.map((c) => ({ ...c, score: 4.5 })) });
+    // Nobody is kept from sending it; but nobody can overlook either that it is not enough.
+    await s.open(ENGLISH);
+    t.check((await letter(s)) === 'C', `with IELTS 4.5 the verdict is ${await letter(s)}`);
+    await has(t, s, 'requirements', 'IELTS 5.5', 'Now IELTS 4.5');
   },
 
   'three ways to apply: into the system, through the cabinet, by yourself': async (t) => {
@@ -222,7 +308,7 @@ export default {
     t.check(!(await count(s, '.pg-shared, #how .btn.soft')), 'a partner looks like a stranger');
     await look((u) => (u.submit = 'cabinet'), 'the university reads it here', 'through its cabinet on ApplyFuture');
     await look((u, p) => ((p.method = 'national'), (p.interview = 'yes')), 'fill in the application on the national portal and send it', 'The national admissions portal', /Interview\s+Yes/);
-    await look((u, p) => ((p.method = 'email'), (p.fees = p.fees.map((f) => (f.kind === 'application' ? { ...f, min: 0, max: 0 } : f)))), 'send the application to the university', 'Outside ApplyFuture', 'By e-mail');
+    await look((u, p) => ((p.method = 'email'), (p.fees = p.fees.map((f) => (f.kind === 'application' ? { ...f, min: 0, max: 0 } : f)))), 'send the application to the university', 'Outside ApplyFuture', 'By email');
     t.check(!(await part(s, 'how')).includes('pay the application fee'), 'there is nothing to pay');
     await look((u, p) => ((p.method = ''), (p.interview = '')), /Interview\s+Not determined/, /How applications are taken\s+Not determined/);
   },
@@ -363,7 +449,7 @@ export default {
     await g.at(ENGLISH);
     await g.ready();
     await g.page.emulateMedia({ reducedMotion: 'reduce' });
-    for (const [name, id] of [['Costs', 'costs'], ['Visa', 'visa'], ['Papers', 'papers']]) {
+    for (const [name, id] of [['Costs', 'costs'], ['Visa', 'visa'], ['Documents', 'papers']]) {
       await g.page.locator('.pg-jump').getByRole('link', { name, exact: true }).click();
       await g.page.waitForFunction((x) => document.activeElement?.closest(`#${x}`), id);
       // Neither the head of the page nor the row of headings may lie over it.

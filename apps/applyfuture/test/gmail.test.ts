@@ -17,21 +17,21 @@ beforeEach(() => {
   Object.assign(gmail, { taken: [], reached: [], says: {} });
 });
 const send = (o: { to?: string; subject?: string; text?: string; html?: string } = {}, patience?: number) =>
-  sendGmail('agentlik@example.com', gmail.password, { from: 'ApplyFuture <agentlik@example.com>', to: 'talaba@example.com', subject: 'Salom', text: 'Matn', html: '<p>Matn</p>', ...o }, patience);
+  sendGmail('idora@example.com', gmail.password, { from: 'ApplyFuture <idora@example.com>', to: 'talaba@example.com', subject: 'Salom', text: 'Matn', html: '<p>Matn</p>', ...o }, patience);
 
-it('a mail goes out through the agency’s Gmail, encrypted, and arrives as it was written', async () => {
+it('a mail goes out through our own Gmail, encrypted, and arrives as it was written', async () => {
   const text = 'Qabul qilindingiz. Поздравляем! Oʻqish 1-martda boshlanadi.\n.\nBir qator nuqta.';
   await send({ subject: 'Сеульский национальный университет: вас приняли, ответьте до 5 января', text, html: `<p>${text}</p>` });
   expect(gmail.reached).toEqual([{ address: { hostname: 'smtp.gmail.com', port: 465 }, options: { secureTransport: 'on', allowHalfOpen: false } }]);
   const [{ raw, ...way }] = gmail.taken;
-  expect(way).toEqual({ user: 'agentlik@example.com', from: '<agentlik@example.com>', to: '<talaba@example.com>' });
+  expect(way).toEqual({ user: 'idora@example.com', from: '<idora@example.com>', to: '<talaba@example.com>' });
   // Only plain letters and short lines: nothing on the way can spoil it.
   expect(raw).toMatch(/^[\r\n -~]*$/);
   expect(Math.max(...raw.split('\r\n').map((l) => l.length))).toBeLessThanOrEqual(76);
   const mail = await PostalMime.parse(raw);
   expect(mail).toMatchObject({
     subject: 'Сеульский национальный университет: вас приняли, ответьте до 5 января',
-    from: { name: 'ApplyFuture', address: 'agentlik@example.com' }, to: [{ address: 'talaba@example.com' }],
+    from: { name: 'ApplyFuture', address: 'idora@example.com' }, to: [{ address: 'talaba@example.com' }],
   });
   expect([mail.text?.trim(), mail.html?.trim()]).toEqual([text, `<p>${text}</p>`]);
   expect(Math.abs(Date.parse(mail.date!) - Date.now())).toBeLessThan(5000);
@@ -61,12 +61,12 @@ const secrets = async () => JSON.stringify([await many('SELECT * FROM settings')
 describe('connected by the admin in the app itself', () => {
   const MAIL = '/admin/connections/mail';
   const GOOGLE = '/admin/connections/google';
-  const ON = { user: ' Agentlik@example.com ', password: 'Abcd efgh ijkl mnop' };
+  const ON = { user: ' Idora@example.com ', password: 'Abcd efgh ijkl mnop' };
   const to = () => gmail.taken.map((m) => m.to);
 
   it('a Gmail account is tried with a letter to the admin and kept only when that has gone out', async () => {
     expect((await admin.c('PUT', MAIL, { ...ON, password: 'mening-parolim' })).body).toEqual({ error: 'invalid:gmail_password' });
-    expect((await admin.c('PUT', MAIL, { ...ON, user: 'agentlik' })).body).toEqual({ error: 'invalid:email' });
+    expect((await admin.c('PUT', MAIL, { ...ON, user: 'idora' })).body).toEqual({ error: 'invalid:email' });
     expect(gmail.reached).toEqual([]);
     const { status, body } = await admin.c('PUT', MAIL, { ...ON, password: 'ponm lkji hgfe dcba' });
     expect([status, body.error]).toEqual([400, 'mail_refused']);
@@ -74,9 +74,9 @@ describe('connected by the admin in the app itself', () => {
     expect(await features()).toMatchObject({ mail: false });
 
     expect(await admin.c('PUT', MAIL, ON)).toEqual({ status: 200, body: { ok: true } });
-    expect(gmail.taken).toMatchObject([{ user: 'agentlik@example.com', to: '<admin@example.com>' }]);
+    expect(gmail.taken).toMatchObject([{ user: 'idora@example.com', to: '<admin@example.com>' }]);
     expect(await features()).toMatchObject({ mail: true });
-    expect((await connections()).mail).toMatchObject({ on: true, own: true, via: 'gmail', from: 'ApplyFuture <agentlik@example.com>' });
+    expect((await connections()).mail).toMatchObject({ on: true, own: true, via: 'gmail', from: 'ApplyFuture <idora@example.com>' });
     expect(await secrets()).not.toMatch(/abcd ?efgh/i);
     expect(await many('SELECT action, ref FROM access_log')).toEqual([{ action: 'settings', ref: 'mail' }]);
   });

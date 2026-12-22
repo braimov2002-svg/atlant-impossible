@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { askFor, blockers, matchNeeds, mergeItems, needsOf, progress, standNeeds, type DocLike } from '../src/shared/checklist';
+import type { Program } from '../src/shared/catalog';
 import { cert, program, student, sure, TODAY } from './sample';
 
 const doc = (type: string, over: Partial<DocLike> = {}): DocLike =>
@@ -67,11 +68,11 @@ describe('documents of one application', () => {
   });
 
   it('the certificate is asked for only when the program needs one', () => {
-    const line = (over: Parameters<typeof program>[0]) => needsOf(program(over), student()).find((n) => n.type === 'language_cert');
+    const line = (over: Parameters<typeof program>[0], who = student()) => needsOf(program(over), who).find((n) => n.type === 'language_cert');
     const docs = [{ type: 'passport' as const, required: true }];
     expect(line({})).toMatchObject({ required: true });
-    // One can also show the language in an interview.
-    expect(line({ routes: [cert('ielts', 5.5), { kind: 'interview', lang: 'en', proof: sure() }] })).toMatchObject({ required: false });
+    // One can also show the language in an interview, whoever has no certificate.
+    expect(line({ routes: [cert('ielts', 5.5), { kind: 'interview', lang: 'en', proof: sure() }] }, student({ certs: [] }))).toMatchObject({ required: false });
     // Only the requirements speak of it, the list of papers does not: our staff make sure.
     expect(line({ docs })).toMatchObject({ required: true, usual: true });
     expect(line({ docs, routes: [{ kind: 'none', proof: sure() }] })).toBeUndefined();
@@ -119,6 +120,21 @@ describe('documents of one application', () => {
     expect(at(matchNeeds(english, [doc('language_cert', { id: 4, about: 'duolingo' })], TODAY), 'language_cert:main').doc_id).toBe(4);
     // Of those that count only the ones the student has passed are asked for.
     expect(needsOf(program(), student()).find((n) => n.type === 'language_cert')!.tests).toEqual(['ielts']);
+  });
+
+  it('whoever gets in by a certificate has to show it, whoever goes another way need not', () => {
+    const line = (routes: Program['routes'], who = student(), docs: Program['docs'] = []) => needsOf(program({ routes, docs }), who).find((n) => n.type === 'language_cert');
+    const none = student({ certs: [] });
+    const ways: Program['routes'] = [cert('ielts', 5.5), { kind: 'interview', lang: 'en', proof: sure() }];
+    expect(line(ways)).toMatchObject({ required: true, usual: true, tests: ['ielts'] });
+    expect(line(ways, none)).toBeUndefined();
+    // The same where the page names the certificate itself, whether as a must or not.
+    for (const required of [true, false]) {
+      expect(line(ways, student(), [{ type: 'language_cert', required }])!.required).toBe(true);
+      expect(line(ways, none, [{ type: 'language_cert', required }])!.required).toBe(false);
+    }
+    // Where nothing is asked for, nothing has to be shown.
+    expect(line([cert('ielts', 5.5), { kind: 'none', proof: sure() }])).toBeUndefined();
   });
 
   it('a letter written for one university is not sent to another', () => {

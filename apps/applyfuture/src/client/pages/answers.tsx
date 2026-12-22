@@ -7,13 +7,15 @@ import { ASK, AskedBox, lead } from '../answers/questions';
 import { beginAt, isDone, ORDER, questionIn, questionsOf, RARE, stepIn, stepOf, stillOpen, type Step } from '../answers/steps';
 import { TallyBar, TallyPanel, useTally, type Tally } from '../answers/tally';
 import { useApp, useT } from '../context';
+import { forgetGuest } from '../guest';
 import { answers, asked as about, steps, steps_short } from '../i18n/answers';
 import { profile } from '../i18n/profile';
 import { usePerson, useProfile } from '../matches';
 import { nextOnEnter } from '../profile/ask';
 import { DraftBox, save, stay, useArrival, useDraft } from '../profile/draft';
 import { Saved, Trouble } from '../profile/sign';
-import { Link, useRoute } from '../router';
+import { go, Link, useRoute } from '../router';
+import { confirm, toast } from '../ui/float';
 import { Btn, Empty, Icon, Page, Show } from '../ui/kit';
 import { useMedia } from '../ui/media';
 import '../css/profile.css';
@@ -42,7 +44,10 @@ function Staff() {
 }
 
 /** Whoever was sent here for one answer goes back to where it was missing. */
-const BACK: Readonly<Record<string, 'to_study' | 'to_place' | 'to_app'>> = { study: 'to_study', u: 'to_place', apps: 'to_app' };
+function backTo(next: string) {
+  const [page, , program] = new URL(next, 'http://app').pathname.slice(1).split('/');
+  return page === 'study' ? 'to_study' : page === 'u' ? (program ? 'to_program' : 'to_place') : page === 'apps' ? 'to_app' : 'to_before';
+}
 
 function Questionnaire() {
   const { p, state } = useDraft();
@@ -68,7 +73,7 @@ function Questionnaire() {
   const top = useArrival<HTMLHeadingElement>(step);
 
   const way = next
-    ? { to: next, long: t(BACK[next.split(/[/?#]/)[1]] ?? 'to_before'), short: t('back_short') }
+    ? { to: next, long: t(backTo(next)), short: t('back_short') }
     : tally.is === 'empty' ? { to: '/study', long: t('see_countries'), short: t('countries_short') } : { to: '/study', long: t('see'), short: t('see_short') };
   return (
     <AskedBox value={asked}>
@@ -182,14 +187,26 @@ function Rest({ tally, to }: { tally: Tally; to: (place: { q: Question }) => str
     </section>
   );
 }
-/** An account is offered once, at the end, and nothing depends on it. */
+/** An account is offered once, at the end, and nothing depends on it. On somebody else's device one leaves nothing behind. */
 function Keep() {
   const { guest } = useDraft();
+  const { told } = usePerson();
   const t = useT(answers);
+  const forget = async () => {
+    if (!(await confirm({ title: t('forget_ask'), yes: t('forget'), danger: true }))) return;
+    await save();
+    forgetGuest();
+    toast(t('forgotten'));
+    stay(true);
+    await go('/study/answers?step=you');
+  };
   return guest && (
     <section className="panel an-keep">
       <div className="stack g4"><h2 className="h3">{t('keep')}</h2><p className="muted">{t('keep_text')}</p></div>
-      <Btn kind="line" to="/register?next=/study">{t('register')}</Btn>
+      <div className="cluster">
+        <Btn kind="line" to="/register?next=/study">{t('register')}</Btn>
+        {told && <Btn kind="quiet" onClick={() => void forget()}>{t('forget')}</Btn>}
+      </div>
     </section>
   );
 }

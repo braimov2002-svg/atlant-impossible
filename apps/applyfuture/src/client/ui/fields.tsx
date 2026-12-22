@@ -1,7 +1,7 @@
 // Fields for a number and for a moment.
 import { useEffect, useLayoutEffect, useRef, useState, type FocusEvent, type InputHTMLAttributes } from 'react';
 import { isDay } from '../../shared/dates';
-import { num, useT } from '../context';
+import { useFmt, useT } from '../context';
 import { common } from '../i18n/common';
 import { DateField, Field, Input, type FieldProps } from './kit';
 
@@ -11,12 +11,13 @@ export function NumberField({ value, onChange, whole, year, money, unit, ...rest
   onChange: (n: number | null) => void;
   /** No parts: people, money. */
   whole?: boolean;
-  /** Four digits without the space that a sum of money gets. */
+  /** Four digits without the mark that a sum of money gets between its thousands. */
   year?: boolean;
   /** A sum copied from a page: «43,000» and «43.000» are thousands, «43.50» is not. */
   money?: boolean;
   unit?: string;
 } & Pick<InputHTMLAttributes<HTMLInputElement>, 'placeholder' | 'disabled' | 'autoComplete' | 'autoFocus'>) {
+  const { num } = useFmt();
   /** What is being typed; null when the field is not in use. */
   const [raw, setRaw] = useState<string | null>(null);
   const digits = whole || year;

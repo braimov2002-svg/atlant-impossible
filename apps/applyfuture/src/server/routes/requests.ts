@@ -1,5 +1,6 @@
 import { Hono } from 'hono';
 import { REQUESTS_MAX } from '../../shared/limits';
+import type { Lang } from '../../shared/names';
 import type { RequestStatus, UniRequest } from '../../shared/types';
 import { limit } from '../access';
 import { share, staffOnly, studentOnly } from '../auth';
@@ -7,7 +8,7 @@ import { all, bad, body, first, longText, need, paramId, run, stmt, text, type E
 import { deliver, noticeStmt, staffFor } from '../notices';
 import { pageOf } from './staff';
 
-type Row = Omit<UniRequest, 'university' | 'student'> & { uni_id: number | null; slug: string; uni: string; user_id: number; student: string };
+type Row = Omit<UniRequest, 'university' | 'student'> & { uni_id: number | null; slug: string; uni: string; user_id: number; student: string; lang: Lang };
 
 /** Requests at once; one more tells that there are others. */
 const ROWS = 300;
@@ -15,16 +16,16 @@ const ROWS = 300;
 const rowsOf = (db: D1Database, seen: string, where: string, order: string, page: number, ...params: P[]) =>
   all<Row>(
     db,
-    `SELECT r.id, r.name, r.country, r.note, r.status, r.answer, r.created_at, r.answered_at, r.user_id, s.name AS student,
+    `SELECT r.id, r.name, r.country, r.note, r.status, r.answer, r.created_at, r.answered_at, r.user_id, s.name AS student, s.lang,
             u.id AS uni_id, u.slug, u.name AS uni
        FROM requests r JOIN users s ON s.id = r.user_id LEFT JOIN institutions u ON u.id = r.university_id AND ${seen}
       WHERE ${where} ORDER BY ${order} LIMIT ${ROWS + 1} OFFSET ${(page - 1) * ROWS}`,
     ...params,
   );
-const shown = ({ uni_id, slug, uni, user_id, student, ...r }: Row, staff = false): UniRequest => ({
+const shown = ({ uni_id, slug, uni, user_id, student, lang, ...r }: Row, staff = false): UniRequest => ({
   ...r,
   university: uni_id ? { id: uni_id, slug, name: uni } : null,
-  ...(staff ? { student: { id: user_id, name: student } } : {}),
+  ...(staff ? { student: { id: user_id, name: student, lang } } : {}),
 });
 
 const app = new Hono<Env>();

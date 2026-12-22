@@ -1,4 +1,4 @@
-// Mail through an ordinary Gmail account: the way for an agency without a domain of its own. Google wants an
+// Mail through an ordinary Gmail account: the way for an office without a domain of its own. Google wants an
 // "app password" for it, never the password of the account itself, and takes up to 500 mails a day.
 import { connect } from 'cloudflare:sockets';
 import { toBase64 } from './crypto';

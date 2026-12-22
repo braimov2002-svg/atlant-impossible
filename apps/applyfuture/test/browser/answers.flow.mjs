@@ -1,5 +1,5 @@
 // The questionnaire (/study/answers): five steps, numbers that move with every answer, and the way back to where an answer was missing.
-const STEPS = ['You and your studies', 'What you want', 'Languages', 'Money', 'Papers and experience'];
+const STEPS = ['You and your studies', 'What you want', 'Languages', 'Money', 'Documents and experience'];
 /** Every question, and the step it stands in. */
 const QUESTIONS = {
   citizenship: 0, parents: 0, birth: 0, education: 0, end_year: 0, grade: 0,
@@ -165,6 +165,26 @@ export default {
     await g.open('/study/answers?q=nonsense');
     await step(g, 0);
   }, { limit: 200_000 }),
+
+  'on a device of somebody else the answers are deleted at the end, and nothing stays': async (t) => {
+    const g = await t.guest('en');
+    await g.open('/study/answers?step=goals');
+    await answer(g, 'level', "Bachelor's");
+    await g.sees('Saved on this device');
+    await g.open('/study/answers?step=papers');
+    await answer(g, 'work', 'No, or less than a year');
+    await g.press('Delete the answers');
+    await g.page.getByRole('dialog').getByRole('button', { name: 'Cancel' }).click();
+    t.check(await g.page.evaluate(() => !!localStorage.getItem('apply_guest')), 'they are gone without a yes');
+    await g.press('Delete the answers');
+    await g.page.getByRole('dialog').getByRole('button', { name: 'Delete the answers' }).click();
+    await g.sees('The answers are deleted');
+    await step(g, 0);
+    await g.page.waitForTimeout(400); // nothing that was still on its way brings them back
+    t.check(await g.page.evaluate(() => !localStorage.getItem('apply_guest')), 'something of them stays on the device');
+    await g.open('/study/answers?step=papers');
+    await g.seesNot('Delete the answers');
+  },
 
   'whoever was sent here for one answer goes back to where it was missing': async (t) => {
     const g = await t.guest('en');

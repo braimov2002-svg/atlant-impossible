@@ -85,9 +85,10 @@ export function needsOf(program: Pick<Program, 'docs' | 'level' | 'routes'>, pro
   const passed = exams.filter((t) => profile.certs.some((c) => c.test === t.test && c.score >= t.min));
   const tests = (passed.length ? passed : exams).map((t) => t.test);
   const cert = docs.findIndex((d) => d.type === 'language_cert');
-  // Where there are other ways than a certificate, one can do without it.
-  if (cert >= 0) docs[cert] = { ...docs[cert], required: docs[cert].required && must !== false };
-  else if (must) {
+  // Whoever gets in by a certificate has to show it; the others can do without where there are other ways.
+  const shows = passed.length > 0 && !program.routes.some((r) => r.kind === 'none');
+  if (cert >= 0) docs[cert] = { ...docs[cert], required: shows || (docs[cert].required && must !== false) };
+  else if (must || shows) {
     docs.push({ type: 'language_cert', required: true });
     usual.add('language_cert');
   }

@@ -216,3 +216,97 @@ describe('whatever is sent to a route', () => {
     expect(await admin('POST', '/data/import', huge, { 'content-length': String(huge.length) })).toEqual({ status: 413, body: { error: 'file_big' } });
   });
 });
+
+describe('a file nobody would write', () => {
+  const load = async (file: unknown, by: unknown = 'ai') => staff('POST', '/data/import', { file, by });
+  const rows = async () => (await one(`SELECT ${['institutions', 'sources', ...FACT_TABLES].map((t) => `(SELECT count(*) FROM ${t})`).join(` || ':' || `)} AS n`)).n;
+  /** Every place in a value, as a list of keys. */
+  const places = (v: unknown, at: string[] = []): string[][] => [at, ...(v && typeof v === 'object' ? Object.entries(v).flatMap(([k, x]) => places(x, [...at, k])) : [])];
+  const put = (v: object, at: string[], x: unknown) => {
+    const copy = structuredClone(v);
+    const last = at.slice(0, -1).reduce((o: any, k) => o[k], copy);
+    last[at.at(-1)!] = x;
+    return copy;
+  };
+
+  it('with something else at any place of it is read to its end, and the place is named', async () => {
+    const file = draft('places');
+    for (const at of places(file).slice(1)) {
+      // The line to the database wants to be looked after meanwhile.
+      await new Promise(setImmediate);
+      for (const [what, v] of Object.entries(NASTY)) {
+        const { draft: d, problems } = readDraft(put(file, at, v));
+        for (const p of problems) expect(p, `${at.join('.')}: ${what}`).toMatch(/^[\w.-]+:[a-z_]+$/);
+        for (const x of [d.institution, ...Object.values(d.sources), ...d.accreditations.map((f) => f.row), ...d.programs.flatMap((q) => [q.row, ...Object.values(q.facts).flat().map((f) => f.row)])]) sound(x);
+      }
+    }
+  });
+
+  it('is refused as a whole, and nothing of it is there', async () => {
+    const before = await rows();
+    const good = draft('refused');
+    for (const file of [
+      undefined, null, 5, 'x', [], [good], {}, { programs: 5 }, { ...good, programs: { length: 1 } }, { ...good, programs: [null, 5, 'x', [], {}] }, { ...good, sources: [] }, { ...good, sources: { guide: null } }, { ...good, accreditations: 'x' },
+      { ...good, slug: '../../etc' }, { ...good, slug: 'Straße' }, { ...good, slug: '' }, { ...good, country: 'XX' }, { ...good, country: 'kr' }, { ...good, state: 'published' }, { ...good, id: 1 }, JSON.parse(JSON.stringify(good).replace('"guide":{', '"__proto__":{')),
+      { ...good, programs: [programme('a'), programme('a')] }, { ...good, programs: [programme('a', { state: 'confirmed', checked_at: TODAY })] }, { ...good, programs: [programme('a', { intakes: [{ term: TERM, opens: day(5), closes: day(4), source: 'guide', quote: 'x' }] })] },
+      { country: 'KR', country_visa_rules: [null], sources: null }, { country: 'XX', country_visa_rules: [] }, { country: 'KR', country_visa_rules: 'x', list: 'x' }, { country: 'KR', country_visa_rules: [], sources: {}, list: { name: 'x', url: 'javascript:alert(1)', count: 5 } },
+    ]) {
+      const r = await load(file);
+      expect(r.status, JSON.stringify(r.body)).toBe(200);
+      expect(r.body.problems, JSON.stringify(file)?.slice(0, 200)).not.toEqual([]);
+      expect(r.body).toMatchObject({ id: null, added: 0, changed: 0, same: 0, kept: 0 });
+    }
+    for (const by of [null, 'institution', 'admin', 'AI', ['ai'], { toString: 'ai' }]) expect(await load(good, by)).toEqual({ status: 400, body: { error: 'invalid:by' } });
+    expect(await rows()).toBe(before);
+  });
+
+  it('two hundred programmes come in at once, and out as they are', async () => {
+    const file = draft('two-hundred', { programs: Array.from({ length: 200 }, (_, n) => programme(`p-${n}`)) });
+    const { id, added } = await brings(staff, file);
+    expect(added).toBe(1 + 200 * 7);
+    expect(await brings(staff, file)).toMatchObject({ added: 0, changed: 0, same: added, kept: 0 });
+    const d = await detailOf(staff, id);
+    expect(d.programs.map((p) => p.row.code)).toEqual(file.programs.map((p) => p.code));
+    expect(d.programs.every((p) => p.facts.length === 6)).toBe(true);
+    // Of so many, one that is confirmed is one that students see.
+    await checks(admin, [d.accreditations[0], d.programs[7], ...d.programs[7].facts]);
+    await does(admin)('POST', `/data/institutions/${id}/state`, { state: 'published' });
+    const { universities } = await does(student)<CatalogCountry>('GET', '/catalog/KR');
+    expect(universities.find((u) => u.id === id)!.programs.map((p) => p.code)).toEqual(['p-7']);
+  }, 60_000);
+
+  it('more than one institution can be – what students read of it is one value of the database, 2 MB at most – is refused at once', async () => {
+    const before = await rows();
+    const note = { uz: 'x'.repeat(400), ru: 'ж'.repeat(400), en: 'x'.repeat(400) };
+    const facts = (n: number) => programme(`p-${n}`, { required_documents: Array.from({ length: 12 }, () => ({ type: 'passport', source: 'guide', quote: 'Passport', note })) });
+    const r = await load(draft('too-big', { programs: Array.from({ length: 120 }, (_, n) => facts(n)) }));
+    expect(r.body).toMatchObject({ id: null, problems: ['file:too_long'] });
+    expect(await rows()).toBe(before);
+    expect((await load(draft('just-fits', { programs: Array.from({ length: 80 }, (_, n) => facts(n)) }))).body.problems).toEqual([]);
+  }, 60_000);
+
+  it('Korean, emoji and markup are words like any other: they arrive as they were written, and twice they are the same', async () => {
+    const name = `한국😀대학교 ${'가'.repeat(151)}😀😀`;
+    const three = { uz: `O'zbek ${HTML} 👩‍💻`, ru: `Русский "текст" 'и' \\ 👩‍💻`, en: `English & <b>bold</b> \u2028 👩‍💻` };
+    const file = draft('words', {
+      name, name_local: '한국어 대학교', aliases: ['한국😀', HTML, 'A"B', `O'Brien`], about: three,
+      programs: [programme('bachelor-ko', { name: three, majors: ['컴퓨터공학 😀', '<i>x</i>'], note: three, quote: `1. "한국어" <b>&amp;</b>\n2. ${'글😀'.repeat(490)}` })],
+    });
+    const id = await enters(admin, file);
+    expect(await brings(staff, file)).toMatchObject({ added: 0, changed: 0, same: 8, kept: 0 });
+    const text = await (await student.raw('GET', '/catalog/KR')).text();
+    const u = (JSON.parse(text) as CatalogCountry).universities.find((x) => x.id === id)!;
+    const line = (x: Record<string, string>) => Object.fromEntries(Object.entries(x).map(([k, v]) => [k, v.replace('\u2028', ' ').replace(/ +/g, ' ')]));
+    expect(u).toMatchObject({ name: name.slice(0, 159), name_local: '한국어 대학교', about: line(three) });
+    expect(u.programs[0]).toMatchObject({ name: line(three), majors: ['컴퓨터공학 😀', '<i>x</i>'] });
+    expect(text).not.toContain('\ufffd');
+    // It is told as data, never as a page.
+    for (const path of ['/catalog', '/catalog/KR', `/data/institutions/${id}`, `/data/institutions/${id}/file`]) {
+      const { headers } = await admin.raw('GET', path);
+      expect([headers.get('content-type'), headers.get('x-content-type-options')], path).toEqual(['application/json', 'nosniff']);
+    }
+    // And out of the file it gives back it comes in unchanged.
+    const again = await does(staff)('GET', `/data/institutions/${id}/file`);
+    expect(await brings(staff, again)).toMatchObject({ id, added: 0, changed: 0, same: 8, kept: 0 });
+  });
+});

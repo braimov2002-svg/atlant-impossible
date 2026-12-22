@@ -86,8 +86,8 @@ Ma'lumotlaringizni sotmaymiz va reklama uchun ishlatmaymiz. Ilovada reklama ham,
 
 Мы не продаём ваши данные и не используем их для рекламы. В приложении нет ни рекламы, ни программ слежения.`,
     `- To show which universities' requirements you meet.
-- To check your papers and submit the application the way the university asks.
-- To tell you about deadlines, missing papers and answers.
+- To check your documents and submit the application the way the university asks.
+- To tell you about deadlines, missing documents and answers.
 
 We do not sell your data or use it for advertising. The app has no ads and no trackers.`,
   ],
@@ -104,8 +104,8 @@ Boshqa talabalar sizni ko'rmaydi. Boshqa hech kimga ma'lumot bermaymiz, qonun ma
 - Технические службы: приложение работает на серверах компании Cloudflare. Письма на почту доставляет Google, Cloudflare или Resend. Если вы входите через Google, он передаёт нам ваше имя, почту и номер аккаунта Google.
 
 Другие студенты вас не видят. Больше никому мы данные не передаём, кроме случаев, когда этого требует закон.`,
-    `- Our staff: the person assigned to you, the person handling your application and the administrator. Until somebody has taken an application you sent, our other staff can see it too, together with your profile, papers and messages. If you ask us to add a university or report a mistake in our data, all of them see it with your name.
-- The universities you choose: when we submit your application, we send them your details and papers. From then on each university handles them by its own rules and the laws of its country.
+    `- Our staff: the person assigned to you, the person handling your application and the administrator. Until somebody has taken an application you sent, our other staff can see it too, together with your profile, documents and messages. If you ask us to add a university or report a mistake in our data, all of them see it with your name.
+- The universities you choose: when we submit your application, we send them your details and documents. From then on each university handles them by its own rules and the laws of its country.
 - Technical services: the app runs on the servers of Cloudflare. Emails are delivered by Google, Cloudflare or Resend. If you sign in with Google, it gives us your name, your email and the number of your Google account.
 
 Other students cannot see you. We give your data to nobody else, unless the law requires it.`,
@@ -153,7 +153,7 @@ O'chirilgan ma'lumot bazaning texnik nusxalarida yana 30 kungacha qolishi mumkin
 
 If you delete your account, your profile, files, letters, messages and the account itself are erased at once. Of an application only statistics remain: which university, when and how it ended. There is nothing about you in them.
 
-Erased data may remain in technical copies of the database for up to 30 days. We cannot take back papers already sent to a university.`,
+Erased data may remain in technical copies of the database for up to 30 days. We cannot take back documents already sent to a university.`,
   ],
 
   p_rights: ['Sizning huquqlaringiz', 'Ваши права', 'Your rights'],
@@ -234,7 +234,7 @@ The signal for a notification is delivered to your device by Google, Apple, Micr
   ],
 
   t_do: ['Biz nima qilamiz', 'Что мы делаем', 'What we do'],
-  t_do_short: ['Topshirishdan oldin hujjatlaringizni tekshiramiz', 'Перед подачей мы проверяем ваши документы', 'We check your papers before we submit'],
+  t_do_short: ['Topshirishdan oldin hujjatlaringizni tekshiramiz', 'Перед подачей мы проверяем ваши документы', 'We check your documents before we submit'],
   t_do_text: [
     `- Universitetlarning rasmiy talablarini manbasi bilan ko'rsatamiz.
 - Yuborgan hujjatlaringizni ko'rib chiqamiz va nimani tuzatish kerakligini aytamiz.
@@ -245,7 +245,7 @@ The signal for a notification is delivered to your device by Google, Apple, Micr
 - Подаём готовую заявку так, как требует университет.
 - Передаём вам ответ университета. Состояние заявки видно в приложении.`,
     `- We show the official requirements of universities with their source.
-- We check the papers you send and tell you what has to be corrected.
+- We check the documents you send and tell you what has to be corrected.
 - We submit the complete application the way the university requires.
 - We pass the university's answer on to you. The app shows where your application stands.`,
   ],
@@ -271,7 +271,7 @@ A university can change its requirements at any time. Every university page link
   ],
 
   t_you: ['Siz nimaga javob berasiz', 'За что отвечаете вы', 'What you are responsible for'],
-  t_you_short: ["Ma'lumotlaringiz to'g'ri, hujjatlaringiz haqiqiy bo'lishi shart", 'Ваши данные должны быть верными, а документы подлинными', 'Your details must be true and your papers genuine'],
+  t_you_short: ["Ma'lumotlaringiz to'g'ri, hujjatlaringiz haqiqiy bo'lishi shart", 'Ваши данные должны быть верными, а документы подлинными', 'Your details must be true and your documents genuine'],
   t_you_text: [
     `- Ma'lumotlaringiz to'g'ri bo'lsin. Xato tufayli ariza rad etilishi mumkin.
 - Hujjatlaringiz haqiqiy bo'lsin. Soxta yoki o'zgartirilgan hujjat bilan ariza topshirmaymiz. Universitet buni keyin bilsa ham, qabulni bekor qilishi mumkin.
@@ -282,7 +282,7 @@ A university can change its requirements at any time. Every university page link
 - Вовремя читайте сообщения и уведомления. Если ответить поздно, срок может пройти.
 - Никому не сообщайте свой пароль. Наши сотрудники его не спрашивают.`,
     `- Give true details. A mistake can get an application rejected.
-- Send genuine papers. We do not submit applications with forged or altered documents. A university can withdraw an admission even if it finds out later.
+- Send genuine documents. We do not submit applications with forged or altered documents. A university can withdraw an admission even if it finds out later.
 - Read messages and notifications in time. A late answer can mean a missed deadline.
 - Tell nobody your password. Our staff never ask for it.`,
   ],
@@ -325,7 +325,7 @@ The university's application fee, tuition, translation, visa and travel are sepa
 - Если мы обнаружим поддельные документы или аккаунт на чужое имя, мы прекратим по нему работу и можем его удалить. Причину мы объясним.`,
     `- An account is for one person and in that person's own name.
 - You can delete it in the settings at any time. A deleted account cannot be restored, and work on unfinished applications stops.
-- If we find forged papers or an account in somebody else's name, we stop working on it and may delete the account. We will tell you why.`,
+- If we find forged documents or an account in somebody else's name, we stop working on it and may delete the account. We will tell you why.`,
   ],
 
   t_fault: ['Ilova ishlamay qolsa', 'Если приложение не работает', 'If the app does not work'],

@@ -11,6 +11,11 @@
     "not_found_handling": "single-page-application",
     "run_worker_first": ["/api/*", "/share"]
   },
+  // The database stands in the European Union. The server works beside it: a page that asks it five questions
+  // then waits for one way across the continent and not for five.
+  "placement": { "region": "aws:eu-central-1" },
+  // What went wrong is kept for a few days, who asked for what is not.
+  "observability": { "enabled": true, "logs": { "invocation_logs": false } },
   "triggers": { "crons": ["7 * * * *"] },
   "d1_databases": [
     {

@@ -71,6 +71,18 @@ it('institutions and a country come in as drafts, and a second time nothing happ
   for (const line of again.said) expect(line).toMatch(/: 0 new, 0 changed, \d+ as they were, 0 kept/);
 });
 
+it('an institution whose recognition nobody has found yet comes in too, and cannot be published', async () => {
+  const file = { ...demoFiles()[0], slug: 'demo-unproven', accreditations: [] };
+  const { bad, said } = await load(put('demo-unproven.json', file));
+  expect([bad, said[0]]).toEqual([0, expect.stringMatching(/^demo-unproven: \d+ new/)]);
+  const list: DataInstitution[] = (await admin('GET', '/data/institutions?country=KR')).body;
+  const id = await env.DB.prepare(`SELECT id, updated_at FROM institutions WHERE slug = 'demo-unproven'`).first<{ id: number; updated_at: string }>();
+  expect(JSON.stringify(list)).toContain('demo-unproven');
+  expect((await admin('GET', `/data/institutions/${id!.id}`)).body.blocks).toContain('accreditation');
+  const { status, body } = await admin('POST', `/data/institutions/${id!.id}/state`, { state: 'published', was: id!.updated_at });
+  expect([status, body.error, body.blocks]).toEqual([409, 'not_ready', expect.arrayContaining(['accreditation'])]);
+});
+
 it('a newer file changes drafts, never what an administrator has saved', async () => {
   const was = ((await admin('GET', '/data/countries/KR')).body as DataCountryDetail).country.updated_at;
   expect((await admin('PATCH', '/data/countries/KR', { was, list_count: 41 })).status).toBe(200);

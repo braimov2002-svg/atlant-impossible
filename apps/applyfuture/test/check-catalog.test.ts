@@ -94,12 +94,15 @@ describe('a file', () => {
     expect(round('2027-04-05', 'until 4 May 2027, results in April')).toEqual(['bachelor-hospitality.intakes.0: 2027-04-05 is not in its quote']);
   });
 
-  it('without a proof of recognition it is not finished, and one hears all the same what else is missing', () => {
+  it('one without a proof of recognition may come in, and the list of what is missing begins with it', () => {
     const { status, lines } = check({ [HERE]: draft('demo-haedong', (f) => {
       f.accreditations = [];
       f.programs[0].tuition_fees = [];
     }) });
-    expect([status, ...lines]).toEqual([1, `✗ ${HERE}`, '✗ accreditations:required', 'bachelor-hospitality: not determined: price, application fee']);
+    expect([status, ...lines]).toEqual([
+      0, `· ${HERE}`, 'no proof of recognition: students see nothing of it until somebody has added one from the official register',
+      'bachelor-hospitality: not determined: price, application fee',
+    ]);
   });
 
   it('lies where it belongs, under its own name, and only once', () => {

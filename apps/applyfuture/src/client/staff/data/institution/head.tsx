@@ -1,23 +1,23 @@
 // Which institution it is and how it stands with students; while they do not see it, what is missing and where one goes on.
 import type { ReactNode } from 'react';
 import { tashkentToday } from '../../../../shared/dates';
-import type { DataPlace } from '../../../../shared/types';
 import { useT } from '../../../context';
 import { program } from '../../../i18n/program';
-import type { IconName } from '../../../ui/icons';
-import { Btn, Flag, Icon, Mark, Tag, type Tone } from '../../../ui/kit';
+import { Btn, Flag, Icon, Tag } from '../../../ui/kit';
 import { Tile } from '../../../ui/tile';
-import { AddFact, keyOf, useDesk } from '../facts';
+import { AddFact, isOpen, keyOf, useDesk } from '../facts';
+import { PlaceMark, stateOf } from '../lists/place';
 import { usePublishing } from './publish';
 import { deskOf, needsOf, NOWHERE, type Need } from './way';
 
-const STATES: Record<DataPlace['state'], [Tone, IconName]> = { draft: ['warn', 'pencil-simple'], published: ['ok', 'check-circle'], hidden: ['off', 'eye-slash'] };
-
 export function Head() {
-  const { institution, words: { t, f } } = useDesk();
+  const { institution, facts, words: { t, f } } = useDesk();
   const kind = useT(program);
-  const { place } = institution!;
-  const [tone, icon] = place.state === 'published' && !place.active ? (['warn', 'eye-slash'] as const) : STATES[place.state];
+  const { admin, busy, hide } = usePublishing();
+  const { place, blocks } = institution!;
+  const state = stateOf(place, !blocks.includes('country'));
+  const waiting = facts.filter(isOpen);
+  const old = waiting.filter((x) => x.state !== 'draft').length;
   return (
     <div className="di-head">
       <Tile word={place.slug} size={64} plain={!place.active} />
@@ -27,12 +27,17 @@ export function Head() {
         <p className="di-where"><Flag country={place.country} />{place.city}, {f.country(place.country)}</p>
       </div>
       <div className="di-stand">
-        <Mark tone={tone} icon={icon}>{t(`i_${place.state}`)}</Mark>
-        <p className="small">
-          {t(place.active ? 'i_seen' : 'i_unseen')}{place.active && place.checked_at && ` ${t('i_oldest', { day: f.day(place.checked_at) })}`}
-        </p>
-        {/* Anybody else finds nothing at this address. */}
-        {place.active && <Btn kind="line" size="s" icon="eye" to={`/u/${place.slug}`}>{t('i_as_students')}</Btn>}
+        <PlaceMark state={state} />
+        {/* One that is published and not seen says so in its mark. */}
+        {state !== 'unseen' && <p>{t(place.active ? 'i_seen' : 'i_unseen')}{place.active && place.checked_at && ` ${t('i_oldest', { day: f.day(place.checked_at) })}`}</p>}
+        <p>{!waiting.length ? t('facts_none') : old ? t('i_left_old', { n: waiting.length, m: old }) : t('facts_left', { n: waiting.length })}</p>
+        {place.state === 'published' && (
+          <div className="cluster">
+            {/* Nobody finds anything at this address before that. */}
+            {place.active && <Btn kind="line" size="s" icon="eye" to={`/u/${place.slug}`}>{t('i_as_students')}</Btn>}
+            {admin && <Btn kind="quiet" size="s" icon="eye-slash" busy={busy} onClick={() => void hide()}>{t('i_hide')}</Btn>}
+          </div>
+        )}
       </div>
     </div>
   );
@@ -54,7 +59,7 @@ export function Steps() {
     : need.key === 'programs' ? t(need.why === 'draft' ? 'i_programs_draft' : 'i_programs_none', { n: need.n })
     : need.why === 'old' ? t('i_accreditation_old', { day: day(need, 'checked') })
     : need.why === 'over' ? t('i_accreditation_over', { day: day(need, 'until') })
-    : t(`i_accreditation_${need.why as 'none' | 'draft' | 'unsaid'}`);
+    : t(`i_accreditation_${need.why as 'none' | 'draft' | 'marked' | 'unsaid'}`);
   const way = (need: Need) =>
     need.key === 'country' ? <Btn size="s" kind="line" to={`/staff/data/${place.country}`}>{t('i_to_country')}</Btn>
     : need.fact ? <Btn size="s" kind="line" to={deskOf(place.id, { source: String(need.fact.source_id ?? NOWHERE), fact: keyOf(need.fact) })}>{t('i_compare')}</Btn>

@@ -2,7 +2,7 @@ import { dict } from './index';
 
 /** The first page for visitors. The questions it shares with the questionnaire have their words in answers.ts. */
 export const landing = dict({
-  title: ['Qayerga kira olasiz?', 'Куда вы можете поступить?', 'Where can you get in?'],
+  title: ['Qayerga topshira olasiz?', 'Куда вы можете подать документы?', 'Where can you apply?'],
   lead: [
     "IELTS bilan, koreys tili bilan yoki umuman sertifikatsiz: to'rtta savol chet eldagi qaysi dasturlarga hozir topshira olishingizni va qolganlariga nima yetishmasligini ko'rsatadi.",
     'С IELTS, с корейским или совсем без сертификата: четыре вопроса покажут, на какие программы за рубежом можно подавать уже сейчас и чего не хватает для остальных.',
@@ -157,9 +157,9 @@ export const landing = dict({
   ],
   ask_cost: ['Bu pullikmi?', 'Это платно?', 'Does it cost anything?'],
   ask_cost_text: [
-    "Qayerga kira olishingizni bilish bepul, hisob ham kerak emas. Ariza bo'yicha xizmatimiz narxi siz bilan alohida kelishiladi: to'lashdan oldin uni yozma so'rang. Ilova orqali pul to'lanmaydi. Universitetning ariza to'lovi, o'qish, tarjima, viza va yo'l alohida xarajat.",
-    'Узнать, куда вы можете поступить, можно бесплатно и без аккаунта. Цена нашей работы над заявкой согласуется с вами отдельно: попросите её письменно, прежде чем платить. Через приложение деньги не платят. Сбор университета за заявку, обучение, переводы, виза и дорога оплачиваются отдельно.',
-    'Finding out where you can get in is free and needs no account. The price of our work on an application is agreed with you separately: ask for it in writing before you pay. No money is paid through the app. The university’s application fee, tuition, translations, visa and travel are costs of their own.',
+    "Qayerga topshira olishingizni bilish bepul, hisob ham kerak emas. Ariza bo'yicha xizmatimiz narxi siz bilan alohida kelishiladi: to'lashdan oldin uni yozma so'rang. Ilova orqali pul to'lanmaydi. Universitetning ariza to'lovi, o'qish, tarjima, viza va yo'l alohida xarajat.",
+    'Узнать, куда вы можете подать документы, можно бесплатно и без аккаунта. Цена нашей работы над заявкой согласуется с вами отдельно: попросите её письменно, прежде чем платить. Через приложение деньги не платят. Сбор университета за заявку, обучение, переводы, виза и дорога оплачиваются отдельно.',
+    'Finding out where you can apply is free and needs no account. The price of our work on an application is agreed with you separately: ask for it in writing before you pay. No money is paid through the app. The university’s application fee, tuition, translations, visa and travel are costs of their own.',
   ],
   ask_sure: ['Qabul qilinishim kafolatlanadimi?', 'Поступление гарантировано?', 'Is admission guaranteed?'],
   ask_sure_text: [

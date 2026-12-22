@@ -36,7 +36,7 @@ export const account = dict({
 
   // signing up
   reg_title: ["Ro'yxatdan o'ting", 'Создайте аккаунт', 'Create your account'],
-  reg_text: ['Ariza va hujjatlaringiz shu yerda turadi.', 'Здесь будут ваши заявки и документы.', 'Your applications and papers are kept here.'],
+  reg_text: ['Ariza va hujjatlaringiz shu yerda turadi.', 'Здесь будут ваши заявки и документы.', 'Your applications and documents are kept here.'],
   reg_guest: ["Javoblaringiz yo'qolmaydi, ular profilingizga o'tadi.", 'Ваши ответы не пропадут: они перейдут в профиль.', 'Your answers are not lost: they go into your profile.'],
   reg_have: ['Hisobingiz bormi?', 'Уже есть аккаунт?', 'Already have an account?'],
   reg_taken: ['Shu email bilan kirish', 'Войти с этой почтой', 'Sign in with this email'],

@@ -68,6 +68,7 @@ const PAGES: Entry[] = [
   page('/staff/data/queue', STAFF, () => import('./staff/data/queue')),
   page('/staff/data/reports', STAFF, () => import('./staff/data/reports')),
   page('/staff/data/log', STAFF, () => import('./staff/data/log')),
+  page('/staff/data/import', STAFF, () => import('./staff/data/import')),
   page('/staff/data/u/:id', STAFF, () => import('./staff/data/institution')),
   page('/staff/data/:country', STAFF, () => import('./staff/data/country')),
   page('/staff/team', 'admin', () => import('./staff/team')),

@@ -6,7 +6,7 @@ import { answers, blockers, matchNeeds, mergeItems, needsOf, placeOf, progress, 
 import { addWorkDays, daysBetween, tashkentToday } from '../shared/dates';
 import type { DocType } from '../shared/names';
 import { changedFields, cleanProfile, missingFor, type Profile } from '../shared/profile';
-import { aimFor, closeOf, intakeOf, isOpen, openIntakes, outBy, readyFrom, sendByOf, type Rounds, type Rules } from '../shared/rounds';
+import { aimFor, closeOf, intakeOf, isOpen, isSure, openIntakes, outBy, readyFrom, sendByOf, type Rounds, type Rules } from '../shared/rounds';
 import { isFinal, stations, turnOf, type Status } from '../shared/status';
 import type { AppDetail, AppEvent, AppRow, Needed, SendBlock, UniBrief } from '../shared/types';
 import type { ApplicationDb } from './access';
@@ -35,7 +35,7 @@ export const programOf = (u: University | null | undefined, code: string, of: Pi
 export function datesOf(program: Program, term: string, rules: Rules, today = tashkentToday()) {
   const intake = intakeOf(program, term, today, rules);
   const close = closeOf(intake, today);
-  return { intake, close_on: close, close_sure: !!close && !!intake?.sure, send_by: sendByOf(program, intake, today, rules), expected_on: intake?.result ?? null };
+  return { intake, close_on: close, close_sure: !!close && isSure(intake, today), send_by: sendByOf(program, intake, today, rules), expected_on: intake?.result ?? null };
 }
 
 /** The university has not had it yet: such an application follows the calendar of the catalog. */
@@ -235,7 +235,7 @@ export async function appDetail(env: Bindings, me: User, id: number): Promise<{ 
     // One that came back before the university had it may still be moved to another start the student will be ready for.
     intakes:
       working && !app.sent_at && row.shut !== 'gone'
-        ? openIntakes(x.starts, today, x.rules).filter((i) => i.term !== app.term && i.term >= readyFrom(program, person!.profile)).map((i) => ({ term: i.term, close: i.close ?? null, sure: i.sure }))
+        ? openIntakes(x.starts, today, x.rules).filter((i) => i.term !== app.term && i.term >= readyFrom(program, person!.profile)).map((i) => ({ term: i.term, close: i.close ?? null, sure: isSure(i, today) }))
         : [],
     student_note: app.student_note,
     portal:
@@ -452,9 +452,9 @@ export async function refreshDrafts(env: Bindings, universityId?: number): Promi
   // What has left the student stays in the round it was sent for, also when its day is moved, until that has closed.
   const round = (now: string, x = '') => `CASE WHEN ${x}status != 'draft' AND ${x}close_on >= ${now} THEN ${x}close_on END`;
   // One line per round of the chosen start; a start no longer in the catalog has one empty line.
-  const lines = await all<{ university_id: number; program_code: string; term: string; round: string | null; land: string; ours: number; close: string | null; sure: number | null; soft: number | null; docs_by: string | null; result: string | null; start: string | null; post: number | null }>(
+  const lines = await all<{ university_id: number; program_code: string; term: string; round: string | null; land: string; ours: number; close: string | null; sure: number | null; at: string | null; soft: number | null; docs_by: string | null; result: string | null; start: string | null; post: number | null }>(
     db,
-    `SELECT a.*, json_extract(i.value, '$.close') AS close, json_extract(i.value, '$.sure') AS sure, json_extract(i.value, '$.soft') AS soft, json_extract(i.value, '$.docs_by') AS docs_by,
+    `SELECT a.*, json_extract(i.value, '$.close') AS close, json_extract(i.value, '$.sure') AS sure, json_extract(i.value, '$.proof.at') AS at, json_extract(i.value, '$.soft') AS soft, json_extract(i.value, '$.docs_by') AS docs_by,
             json_extract(i.value, '$.result') AS result, json_extract(i.value, '$.start') AS start,
             json_extract(p.value, '$.method') = 'post' OR EXISTS (SELECT 1 FROM json_each(${listOf('docs', 'a.land')}) d WHERE json_extract(d.value, '$.original') = 1 AND json_extract(d.value, '$.later') IS NOT 1) AS post
        FROM (SELECT university_id, program_code, term, ${round('?')} AS round, ${landOf('applications')} AS land, max(status IN ('submitted', 'preparing')) AS ours FROM applications
@@ -472,7 +472,7 @@ export async function refreshDrafts(env: Bindings, universityId?: number): Promi
   await write([...starts.values()].flatMap((rounds) => {
     const [g] = rounds;
     const program: Rounds = {
-      intakes: rounds.map((r) => ({ term: r.term, open: null, close: r.close, sure: !!r.sure, ...(r.soft ? { soft: true } : {}), docs_by: r.docs_by, result: r.result, start: r.start, proof: { state: 'unknown', src: -1, at: '' } })),
+      intakes: rounds.map((r) => ({ term: r.term, open: null, close: r.close, sure: !!r.sure, ...(r.soft ? { soft: true } : {}), docs_by: r.docs_by, result: r.result, start: r.start, proof: { state: 'unknown', src: -1, at: r.at ?? '' } })),
       method: g.post ? 'post' : '',
     };
     const away = (day: string) => Math.abs(daysBetween(g.round!, day));
@@ -487,7 +487,7 @@ export async function refreshDrafts(env: Bindings, universityId?: number): Promi
       // Less time than our staff think they have, or none at all; or open again after all.
       ...(known && close && g.ours
         ? [noticesFor(db, {
-            kind: close < today ? 'closed' : 'closing', params: `'uni', json_extract(x.uni, '$.name'), 'student', o.name, 'date', ?1${now.sure ? '' : `, 'about', 1`}`, link: `'/staff/queue/' || x.id`, once: `x.id || ':' || ?1 || ':' || u.id`,
+            kind: close < today ? 'closed' : 'closing', params: `'uni', json_extract(x.uni, '$.name'), 'student', o.name, 'date', ?1${isSure(now, today) ? '' : `, 'about', 1`}`, link: `'/staff/queue/' || x.id`, once: `x.id || ':' || ?1 || ':' || u.id`,
             from: `applications x JOIN users o ON o.id = x.user_id JOIN users u ON ${KEEPER}
                     WHERE x.university_id = ?2 AND x.program_code = ?3 AND x.term = ?4 AND x.sent_at IS NULL AND x.status IN ('submitted', 'preparing')
                       AND x.close_on IS NOT ?1 AND (x.close_on IS NULL OR x.close_on > ?1 OR x.close_on < ?5) AND ${round('?5', 'x.')} IS ?6 AND ${landOf('x')} = ?7`,
@@ -499,7 +499,7 @@ export async function refreshDrafts(env: Bindings, universityId?: number): Promi
                 check_due = CASE WHEN ?7 < check_due THEN ?7 ELSE check_due END, send_due = CASE WHEN ?7 < send_due THEN ?7 ELSE send_due END
           WHERE university_id = ?1 AND program_code = ?2 AND term = ?3 AND sent_at IS NULL AND (status = 'draft'${known ? ` OR status IN ${OURS}` : ''})
             AND ${round('?8')} IS ?9 AND ${landOf('applications')} = ?10 AND (close_on IS NOT ?4 OR close_sure IS NOT ?5 OR send_by IS NOT ?6)`,
-        ...at, close, close && now.sure ? 1 : 0, sendByOf(program, now, today, rules), out && out < today ? today : out, today, g.round, g.land,
+        ...at, close, close && isSure(now, today) ? 1 : 0, sendByOf(program, now, today, rules), out && out < today ? today : out, today, g.round, g.land,
       ),
     ];
   }));

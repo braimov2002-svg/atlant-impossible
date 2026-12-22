@@ -1,0 +1,408 @@
+{
+  "slug": "hanyang",
+  "name": "Hanyang University",
+  "name_local": "한양대학교",
+  "country": "KR",
+  "city": "Seoul",
+  "kind": "private",
+  "website": "https://www.hanyang.ac.kr/",
+  "aliases": [
+    "hanyang",
+    "hanyang universiteti",
+    "hanyang university",
+    "han yang",
+    "xanyang",
+    "xanyan",
+    "hanyan",
+    "hanjang",
+    "ханянг",
+    "ҳанянг",
+    "ханян",
+    "ҳанян",
+    "ханъян",
+    "ханьян",
+    "ханянг университети",
+    "университет ханян",
+    "университет ханъян",
+    "한양",
+    "한양대",
+    "한양대학교",
+    "hyu"
+  ],
+  "qs_rank": null,
+  "about": {
+    "uz": "Seulning Seongdong tumanidagi xususiy universitet, muhandislik yo'nalishlari bilan tanilgan. Bu yerda faqat Seul kampusi haqida yozilgan: Ansan shahridagi ERICA kampusi alohida qabul qiladi.",
+    "ru": "Частный университет в районе Сондон города Сеул, известен инженерными специальностями. Здесь описан только сеульский кампус: кампус ERICA в городе Ансан принимает отдельно.",
+    "en": "Private university in Seongdong district, Seoul, known for engineering. This page covers the Seoul campus only: the ERICA campus in Ansan admits separately."
+  },
+  "accept": {"high": false},
+  "sources": [
+    {
+      "url": "https://iie.hanyang.ac.kr/front/regular/introduce/schedule",
+      "title": "Hanyang Institute of International Education: regular Korean course, 2027 terms and registration periods (Korean)",
+      "official": true
+    },
+    {
+      "url": "https://iie.hanyang.ac.kr/front/regular/admission/tuition",
+      "title": "Hanyang Institute of International Education: tuition and application fee (Korean)",
+      "official": true
+    },
+    {
+      "url": "https://iie.hanyang.ac.kr/front/regular/admission/application",
+      "title": "Hanyang Institute of International Education: how to apply, documents and bank balance for D-4-1 (Korean)",
+      "official": true
+    },
+    {
+      "url": "https://iie.hanyang.ac.kr/front/regular/dormitory?lang=eng",
+      "title": "Hanyang Institute of International Education: dormitory",
+      "official": true
+    },
+    {
+      "url": "https://oia.hanyang.ac.kr/file/procFileOutput?file_srl=1820363&file_key=6b24dc41GVZSBKtZIsaHpdgV1aX1X4-B3VtyGDWNBchNBDBc",
+      "title": "Acceptance Guideline, 2027 Spring Semester, Undergraduate International Admission (PDF)",
+      "official": true
+    },
+    {
+      "url": "https://oia.hanyang.ac.kr/sub4_01/1820360",
+      "title": "Office of International Affairs: notice for undergraduates admitted for March 2027, 18 December 2026 (Korean)",
+      "official": true
+    },
+    {
+      "url": "https://oia.hanyang.ac.kr/files/attach/filebox/2024/01/2024_1_undergraduate_en.pdf",
+      "title": "Undergraduate Admission Guideline, Spring 2024 (PDF, older): TOPIK 4, International Studies IELTS 6.5 / TOEFL 89",
+      "official": true
+    },
+    {
+      "url": "https://oia.hanyang.ac.kr/files/attach/filebox/2024/02/2024_2_undergraduate_en.pdf",
+      "title": "Undergraduate Admission Guideline, Fall 2024 (PDF, older): application fee, second choice of major",
+      "official": true
+    },
+    {
+      "url": "https://k-admission.com/universities/hanyang/",
+      "title": "K-Admission: Hanyang University International Admission Guide (Spring 2027)",
+      "official": false
+    },
+    {
+      "url": "https://www.studyu.org/en/university-hanyang",
+      "title": "StudyU: Hanyang University, tuition, scholarships, admission without TOPIK",
+      "official": false
+    },
+    {"url": "https://koreastudy.in/universities/hanyang-university/", "title": "KoreaStudy: Hanyang University, English track", "official": false},
+    {
+      "url": "https://www.pinagencykorea.com/blog/hanyang-university-international-students-seoul-erica",
+      "title": "Pin Agency Korea: Hanyang University for international students, Seoul and ERICA",
+      "official": false
+    },
+    {
+      "url": "https://www.koreajoongangdaily.com/korea/universities-to-offer-international-students-more-english-track-programs-scholarship-opportunities-in-fall-2026/12202564",
+      "title": "Korea JoongAng Daily: admission of international students for autumn 2026",
+      "official": false
+    }
+  ],
+  "checked_at": "2026-12-22",
+  "programs": [
+    {
+      "code": "language",
+      "level": "language",
+      "name": {"uz": "Koreys tili kursi", "ru": "Курс корейского языка", "en": "Korean language course"},
+      "teach": ["ko"],
+      "fields": [],
+      "tuition": {"min": 1850000, "max": 1850000, "currency": "KRW", "per": "term"},
+      "months": null,
+      "fee": {"amount": 150000, "currency": "KRW"},
+      "min_grade": null,
+      "tests": [],
+      "tests_required": false,
+      "tests_note": {
+        "uz": "Hujjatlar ro'yxatida til sertifikati yo'q. Daraja kurs oldidan o'tkaziladigan test bilan aniqlanadi (bahorgi kurs uchun 2027-yil 23-fevralda).",
+        "ru": "В списке документов языкового сертификата нет. Уровень определяют тестом перед курсом (для весеннего курса 23 февраля 2027 года).",
+        "en": "The list of documents has no language certificate. A placement test before the course sets your level (23 February 2027 for the spring course)."
+      },
+      "school_years": null,
+      "funds": {"amount": 10000000, "currency": "KRW"},
+      "docs": [
+        {
+          "type": "application_form",
+          "required": true,
+          "note": {
+            "uz": "Institut saytida onlayn to'ldiriladi.",
+            "ru": "Заполняется онлайн на сайте института.",
+            "en": "Filled in online on the institute's site."
+          }
+        },
+        {"type": "passport", "required": true, "note": {"uz": "1 ta nusxa.", "ru": "1 копия.", "en": "1 copy."}},
+        {
+          "type": "photo",
+          "required": true,
+          "note": {"uz": "2 ta rangli foto, 3×4 sm.", "ru": "2 цветных фото 3×4 см.", "en": "2 colour photos, 3×4 cm."}
+        },
+        {
+          "type": "school_diploma",
+          "required": true,
+          "note": {
+            "uz": "Oxirgi tugatgan o'quv yurtingiz hujjati: maktab, kollej yoki universitet. Apostil va tarjima kerakligini aniqlay olmadik, institutdan so'rang.",
+            "ru": "Документ об окончании последнего места учёбы: школы, колледжа или университета. Нужны ли апостиль и перевод, выяснить не удалось, спросите институт.",
+            "en": "Proof that you finished your last place of study: school, college or university. We could not find out whether an apostille and a translation are needed, so ask the institute."
+          }
+        },
+        {
+          "type": "bank_statement",
+          "required": true,
+          "original": true,
+          "note": {
+            "uz": "D-4 viza uchun: kamida 10 mln von yoki 8 000 AQSh dollari. Ma'lumotnoma arizadan oldingi 1 oy ichida olingan, pul kamida 6 oyga muzlatilgan bo'lishi kerak. Asl nusxasi topshiriladi.",
+            "ru": "Для визы D-4: не менее 10 млн вон или 8 000 долларов США. Справка выдана не раньше чем за месяц до заявки, деньги заморожены минимум на 6 месяцев. Сдают оригинал.",
+            "en": "For the D-4 visa: at least KRW 10 million or USD 8,000. Issued no more than a month before you apply, with the money frozen for at least 6 months. The original is handed in."
+          }
+        },
+        {
+          "type": "family_certificate",
+          "required": false,
+          "note": {
+            "uz": "Faqat pul ota-onangiz hisobida bo'lsa: notarial tasdiqlangan asl nusxa.",
+            "ru": "Только если деньги на счёте родителя: оригинал, заверенный нотариально.",
+            "en": "Only if the money is in a parent's account: a notarised original."
+          }
+        },
+        {
+          "type": "experience",
+          "required": false,
+          "note": {
+            "uz": "Oxirgi o'qishni tugatganingizga 1 yildan oshgan bo'lsa: shu davrda nima qilganingizni ko'rsatadigan hujjat, masalan, ish joyidan ma'lumotnoma.",
+            "ru": "Если после окончания учёбы прошло больше года: документ о том, чем вы занимались, например справка с работы.",
+            "en": "If more than a year has passed since you finished studying: a paper showing what you did, such as proof of employment."
+          }
+        }
+      ],
+      "intakes": [
+        {"term": "2027-03", "open": "2026-12-09", "close": "2027-01-07", "docs_by": null, "result": null, "start": "2027-03-03", "sure": true},
+        {"term": "2027-06", "open": "2027-03-10", "close": "2027-04-08", "docs_by": null, "result": null, "start": "2027-06-02", "sure": true},
+        {"term": "2027-09", "open": "2027-06-09", "close": "2027-07-08", "docs_by": null, "result": null, "start": "2027-09-01", "sure": true},
+        {"term": "2027-12", "open": "2027-09-08", "close": "2027-10-07", "docs_by": null, "result": null, "start": null, "sure": true}
+      ],
+      "result_weeks": null,
+      "method": "portal",
+      "apply_url": "https://iie.hanyang.ac.kr/front/regular/admission/application",
+      "interview": "",
+      "scholarship": null,
+      "notes": {
+        "uz": "Ariza to'lovi qaytarilmaydi. Narxga darsliklar kirmaydi (bir kursga taxminan 55 000 von). Yotoqxona bir kursga: ayollar uchun 1 880 000 von, erkaklar uchun 1 627 000 von. Bahorgi kurs 2027-yil 3-martdan 12-maygacha.",
+        "ru": "Сбор за заявку не возвращают. Учебники оплачивают отдельно (около 55 000 вон за курс). Общежитие за курс: женское 1 880 000 вон, мужское 1 627 000 вон. Весенний курс идёт с 3 марта по 12 мая 2027 года.",
+        "en": "The application fee is not refunded. Textbooks are extra (about KRW 55,000 a term). Dormitory per term: KRW 1,880,000 for women, KRW 1,627,000 for men. The spring term runs from 3 March to 12 May 2027."
+      },
+      "confidence": "official"
+    },
+    {
+      "code": "bachelor-ko",
+      "level": "bachelor",
+      "name": {"uz": "Bakalavr, koreys tilida", "ru": "Бакалавриат на корейском языке", "en": "Bachelor's, Korean track"},
+      "teach": ["ko"],
+      "fields": ["engineering", "it", "science", "business", "humanities", "social", "design", "sport"],
+      "tuition": {"min": 5279000, "max": 7820000, "currency": "KRW", "per": "semester", "year": 2026},
+      "months": null,
+      "fee": {"amount": 142000, "currency": "KRW"},
+      "min_grade": null,
+      "tests": [{"test": "topik", "min": 4}],
+      "tests_required": false,
+      "tests_note": {
+        "uz": "O'qishni boshlash uchun TOPIK 4 yoki Hanyang til institutining 4-darajasi kerak. Usiz ham qabul qilishlari mumkin, lekin unda birinchi semestrda akademik ta'til olib, koreys tilini o'rganasiz. TOPIK 4 universitetning 2024-yilgi qo'llanmasida va 2027-yil mart qabuli haqidagi norasmiy saytlarda yozilgan; ariza oldidan yangi qo'llanmani tekshiring.",
+        "ru": "Чтобы начать учёбу, нужен TOPIK 4 или 4-й уровень языкового института Ханян. Принять могут и без него, но тогда на первый семестр берут академический отпуск и учат корейский. TOPIK 4 указан в руководстве университета 2024 года и на неофициальных сайтах о приёме на март 2027 года; перед подачей проверьте новое руководство.",
+        "en": "To start your studies you need TOPIK 4 or level 4 at Hanyang's language institute. You may be admitted without it, but then you take leave for the first semester and study Korean. TOPIK 4 is named in the university's 2024 guide and on unofficial sites about the March 2027 admission; check the new guide before you apply."
+      },
+      "school_years": null,
+      "funds": {"amount": 20000000, "currency": "KRW"},
+      "docs": [
+        {"type": "application_form", "required": true, "note": {"uz": "Onlayn to'ldiriladi.", "ru": "Заполняется онлайн.", "en": "Filled in online."}},
+        {"type": "passport", "required": true},
+        {
+          "type": "parents_passport",
+          "required": true,
+          "note": {
+            "uz": "Ota-onaning fuqaroligini tasdiqlash uchun.",
+            "ru": "Подтверждает гражданство родителей.",
+            "en": "Proves your parents' nationality."
+          }
+        },
+        {
+          "type": "birth_certificate",
+          "required": true,
+          "translate": ["en", "ko"],
+          "note": {
+            "uz": "Ota-ona bilan qarindoshlikni tasdiqlash uchun. Aynan qaysi hujjat kerakligini universitetdan so'rang.",
+            "ru": "Подтверждает родство с родителями. Какой именно документ нужен, уточните у университета.",
+            "en": "Proves you are your parents' child. Ask the university exactly which paper it wants."
+          }
+        },
+        {
+          "type": "school_diploma",
+          "required": true,
+          "apostille": true,
+          "translate": ["en", "ko"],
+          "original": true,
+          "note": {
+            "uz": "Apostil o'rniga Koreya konsulligi tasdig'i ham bo'ladi. Hujjat ingliz yoki koreys tilida bo'lmasa, notarial tarjimaning asl nusxasi kerak. Maktabni hali bitirmagan bo'lsangiz, yakuniy hujjat qabuldan keyin topshiriladi. 2027-yil mart uchun yetishmagan hujjatlar 22-yanvargacha qabul qilinadi.",
+            "ru": "Вместо апостиля подойдёт подтверждение консульства Кореи. Если документ не на английском или корейском, нужен оригинал нотариального перевода. Кто ещё учится в школе, сдаёт итоговый документ после зачисления. Для марта 2027 года недостающие документы принимают до 22 января.",
+            "en": "Confirmation by a Korean consulate will do instead of an apostille. If the paper is not in English or Korean, the original notarised translation is needed. If you are still at school, the final paper is handed in after admission. For March 2027 missing papers are accepted until 22 January."
+          }
+        },
+        {"type": "school_transcript", "required": true, "apostille": true, "translate": ["en", "ko"], "original": true},
+        {
+          "type": "language_cert",
+          "required": false,
+          "note": {
+            "uz": "TOPIK natijasi yoki Hanyang til institutining 4-daraja hujjati, agar bo'lsa.",
+            "ru": "Результат TOPIK или документ о 4-м уровне института Ханян, если есть.",
+            "en": "A TOPIK result or proof of level 4 at Hanyang's institute, if you have one."
+          }
+        },
+        {
+          "type": "portfolio",
+          "required": false,
+          "note": {
+            "uz": "Faqat san'at va sport yo'nalishlari uchun: portfolio yoki video.",
+            "ru": "Только для искусства и спорта: портфолио или видео.",
+            "en": "Only for arts and sports majors: a portfolio or a video."
+          }
+        },
+        {
+          "type": "bank_statement",
+          "required": true,
+          "original": true,
+          "later": true,
+          "note": {
+            "uz": "Qabuldan keyin, D-2 viza uchun: kamida 20 mln von yoki 15 000 AQSh dollari. Ma'lumotnoma CoA (viza hujjati) so'rashdan oldingi 20 kun ichida olinadi yoki pul 2027-yil 31-martdan keyingacha muzlatiladi. Asl nusxasi pochta orqali yuboriladi.",
+            "ru": "После зачисления, для визы D-2: не менее 20 млн вон или 15 000 долларов США. Справку берут не раньше чем за 20 дней до запроса CoA (документ для визы) или замораживают деньги на срок после 31 марта 2027 года. Оригинал отправляют почтой.",
+            "en": "After admission, for the D-2 visa: at least KRW 20 million or USD 15,000. Issued within 20 days before you ask for the CoA (the visa paper), or with the money frozen until after 31 March 2027. The original goes by post."
+          }
+        }
+      ],
+      "intakes": [
+        {
+          "term": "2027-03",
+          "open": "2026-09-01",
+          "close": "2026-09-18",
+          "docs_by": "2026-09-30",
+          "result": "2026-12-18",
+          "start": "2027-03-02",
+          "sure": true
+        },
+        {"term": "2027-09", "open": "2027-03-04", "close": "2027-03-27", "docs_by": "2027-04-03", "result": null, "start": null, "sure": false}
+      ],
+      "result_weeks": null,
+      "method": "portal",
+      "apply_url": "https://oia.hanyang.ac.kr/admission",
+      "interview": "",
+      "scholarship": {
+        "uz": "StudyU saytiga ko'ra, birinchi semestr kontraktiga chegirma: TOPIK 6 bilan 100%, TOPIK 5 bilan 50% (Koreyada maktab bitirganlarga TOPIK 5 chegirmasi berilmaydi). Universitet hujjatlarida HISP stipendiyasi ham tilga olingan, uning miqdori va shartlarini topa olmadik.",
+        "ru": "По данным сайта StudyU, скидка на первый семестр: TOPIK 6 даёт 100%, TOPIK 5 даёт 50% (выпускникам корейских школ скидку за TOPIK 5 не дают). В документах университета упомянута и стипендия HISP; её размер и условия найти не удалось.",
+        "en": "According to the StudyU site, first-semester discount: 100% with TOPIK 6, 50% with TOPIK 5 (the TOPIK 5 one is not for graduates of Korean high schools). The university's papers also mention a HISP scholarship; we could not find its size or conditions."
+      },
+      "notes": {
+        "uz": "Narx 2026-yil kuzi uchun, 2027-yilda oshishi mumkin. Narx, ariza to'lovi va muddati 2027-yil mart qabuli haqidagi norasmiy saytlardan (K-Admission, StudyU). Bir semestr: gumanitar va ijtimoiy yo'nalishlar 5 279 000 von, tabiiy fanlar va sport 6 150 000, muhandislik 6 960 000, san'at 6 976 000, musiqa 7 820 000. Ikkinchi yo'nalishni ham tanlasangiz, ariza to'loviga 27 000 von qo'shiladi. Hujjatlar faqat pochta orqali qabul qilinadi. Mart qabuli yopilgan. 2027-yil sentabr sanalarini topa olmadik: bu yerda 2026-yilgi muddat (4–27-mart) bir yilga surilgan.",
+        "ru": "Цена за осень 2026 года, в 2027 году может вырасти. Цена, сбор и срок подачи взяты с неофициальных сайтов о приёме на март 2027 года (K-Admission, StudyU). Семестр: гуманитарные и социальные направления 5 279 000 вон, естественные науки и спорт 6 150 000, инженерия 6 960 000, искусство 6 976 000, музыка 7 820 000. За вторую специальность к сбору добавляют 27 000 вон. Документы принимают только по почте. Приём на март закрыт. Даты на сентябрь 2027 года найти не удалось: здесь срок 2026 года (4–27 марта), сдвинутый на год.",
+        "en": "The price is for autumn 2026 and may rise in 2027. Price, fee and application dates come from unofficial sites about the March 2027 admission (K-Admission, StudyU). One semester: humanities and social sciences KRW 5,279,000, natural sciences and sport 6,150,000, engineering 6,960,000, arts 6,976,000, music 7,820,000. A second choice of major adds KRW 27,000 to the fee. Papers are accepted by post only. March is closed. We could not find dates for September 2027: shown are the 2026 ones (4–27 March) moved by a year."
+      },
+      "confidence": "secondary"
+    },
+    {
+      "code": "bachelor-en",
+      "level": "bachelor",
+      "name": {"uz": "Bakalavr, ingliz tilida", "ru": "Бакалавриат на английском языке", "en": "Bachelor's, English track"},
+      "teach": ["en"],
+      "fields": ["social", "it", "business"],
+      "majors": ["International Studies", "Data Science", "Global Management"],
+      "tuition": {"min": 5279000, "max": 5279000, "currency": "KRW", "per": "semester", "year": 2026},
+      "months": null,
+      "fee": {"amount": 142000, "currency": "KRW"},
+      "min_grade": null,
+      "tests": [{"test": "ielts", "min": 6}, {"test": "toefl", "min": 80}],
+      "tests_required": true,
+      "tests_note": {
+        "uz": "Data Science va Global Management uchun IELTS 6.0 yoki TOEFL 80, International Studies uchun IELTS 6.5 yoki TOEFL 89 kerak. TOPIK kerak emas. 6.5 va 89 universitetning 2024-yilgi qo'llanmasida bor, 6.0 va 80 norasmiy saytlardan olingan: ariza oldidan yangi qo'llanmani tekshiring.",
+        "ru": "Для Data Science и Global Management нужен IELTS 6.0 или TOEFL 80, для International Studies нужен IELTS 6.5 или TOEFL 89. TOPIK не нужен. Баллы 6.5 и 89 есть в руководстве университета 2024 года, 6.0 и 80 взяты с неофициальных сайтов: перед подачей проверьте новое руководство.",
+        "en": "Data Science and Global Management need IELTS 6.0 or TOEFL 80, International Studies IELTS 6.5 or TOEFL 89. TOPIK is not needed. The 6.5 and 89 are in the university's 2024 guide; the 6.0 and 80 come from unofficial sites, so check the new guide before you apply."
+      },
+      "school_years": null,
+      "funds": {"amount": 20000000, "currency": "KRW"},
+      "docs": [
+        {"type": "application_form", "required": true, "note": {"uz": "Onlayn to'ldiriladi.", "ru": "Заполняется онлайн.", "en": "Filled in online."}},
+        {"type": "passport", "required": true},
+        {
+          "type": "parents_passport",
+          "required": true,
+          "note": {
+            "uz": "Ota-onaning fuqaroligini tasdiqlash uchun.",
+            "ru": "Подтверждает гражданство родителей.",
+            "en": "Proves your parents' nationality."
+          }
+        },
+        {
+          "type": "birth_certificate",
+          "required": true,
+          "translate": ["en", "ko"],
+          "note": {
+            "uz": "Ota-ona bilan qarindoshlikni tasdiqlash uchun. Aynan qaysi hujjat kerakligini universitetdan so'rang.",
+            "ru": "Подтверждает родство с родителями. Какой именно документ нужен, уточните у университета.",
+            "en": "Proves you are your parents' child. Ask the university exactly which paper it wants."
+          }
+        },
+        {
+          "type": "school_diploma",
+          "required": true,
+          "apostille": true,
+          "translate": ["en", "ko"],
+          "original": true,
+          "note": {
+            "uz": "Apostil o'rniga Koreya konsulligi tasdig'i ham bo'ladi. Hujjat ingliz yoki koreys tilida bo'lmasa, notarial tarjimaning asl nusxasi kerak. Maktabni hali bitirmagan bo'lsangiz, yakuniy hujjat qabuldan keyin topshiriladi. 2027-yil mart uchun yetishmagan hujjatlar 22-yanvargacha qabul qilinadi.",
+            "ru": "Вместо апостиля подойдёт подтверждение консульства Кореи. Если документ не на английском или корейском, нужен оригинал нотариального перевода. Кто ещё учится в школе, сдаёт итоговый документ после зачисления. Для марта 2027 года недостающие документы принимают до 22 января.",
+            "en": "Confirmation by a Korean consulate will do instead of an apostille. If the paper is not in English or Korean, the original notarised translation is needed. If you are still at school, the final paper is handed in after admission. For March 2027 missing papers are accepted until 22 January."
+          }
+        },
+        {"type": "school_transcript", "required": true, "apostille": true, "translate": ["en", "ko"], "original": true},
+        {
+          "type": "language_cert",
+          "required": true,
+          "note": {"uz": "IELTS yoki TOEFL natijasi.", "ru": "Результат IELTS или TOEFL.", "en": "IELTS or TOEFL result."}
+        },
+        {
+          "type": "bank_statement",
+          "required": true,
+          "original": true,
+          "later": true,
+          "note": {
+            "uz": "Qabuldan keyin, D-2 viza uchun: kamida 20 mln von yoki 15 000 AQSh dollari. Ma'lumotnoma CoA (viza hujjati) so'rashdan oldingi 20 kun ichida olinadi yoki pul 2027-yil 31-martdan keyingacha muzlatiladi. Asl nusxasi pochta orqali yuboriladi.",
+            "ru": "После зачисления, для визы D-2: не менее 20 млн вон или 15 000 долларов США. Справку берут не раньше чем за 20 дней до запроса CoA (документ для визы) или замораживают деньги на срок после 31 марта 2027 года. Оригинал отправляют почтой.",
+            "en": "After admission, for the D-2 visa: at least KRW 20 million or USD 15,000. Issued within 20 days before you ask for the CoA (the visa paper), or with the money frozen until after 31 March 2027. The original goes by post."
+          }
+        }
+      ],
+      "intakes": [
+        {
+          "term": "2027-03",
+          "open": "2026-09-01",
+          "close": "2026-09-18",
+          "docs_by": "2026-09-30",
+          "result": "2026-12-18",
+          "start": "2027-03-02",
+          "sure": true
+        },
+        {"term": "2027-09", "open": "2027-03-04", "close": "2027-03-27", "docs_by": "2027-04-03", "result": null, "start": null, "sure": false}
+      ],
+      "result_weeks": null,
+      "method": "portal",
+      "apply_url": "https://oia.hanyang.ac.kr/admission",
+      "interview": "",
+      "scholarship": {
+        "uz": "Universitet hujjatlarida HISP stipendiyasi tilga olingan, uning miqdori va shartlarini topa olmadik. IELTS yoki TOEFL uchun chegirma bor-yo'qligini universitetdan so'rang.",
+        "ru": "В документах университета упомянута стипендия HISP; её размер и условия найти не удалось. Есть ли скидка за IELTS или TOEFL, спросите университет.",
+        "en": "The university's papers mention a HISP scholarship; we could not find its size or conditions. Ask the university whether there is a discount for IELTS or TOEFL."
+      },
+      "notes": {
+        "uz": "Narx 2026-yil kuzi uchun, 2027-yilda oshishi mumkin. Norasmiy saytlarda ingliz tilidagi o'qish uchun bitta narx bor: semestriga 5 279 000 von. Bu gumanitar va ijtimoiy yo'nalishlar narxi, Data Science narxini universitetdan so'rang. Ariza to'lovi va muddati ham norasmiy saytlardan (K-Admission, StudyU). Ikkinchi yo'nalishni ham tanlasangiz, ariza to'loviga 27 000 von qo'shiladi. Hujjatlar faqat pochta orqali qabul qilinadi. Mart qabuli yopilgan. 2027-yil sentabr sanalarini topa olmadik: bu yerda 2026-yilgi muddat (4–27-mart) bir yilga surilgan.",
+        "ru": "Цена за осень 2026 года, в 2027 году может вырасти. На неофициальных сайтах для учёбы на английском указана одна цена: 5 279 000 вон за семестр. Это цена гуманитарных и социальных направлений, цену Data Science уточните в университете. Сбор и срок подачи тоже с неофициальных сайтов (K-Admission, StudyU). За вторую специальность к сбору добавляют 27 000 вон. Документы принимают только по почте. Приём на март закрыт. Даты на сентябрь 2027 года найти не удалось: здесь срок 2026 года (4–27 марта), сдвинутый на год.",
+        "en": "The price is for autumn 2026 and may rise in 2027. Unofficial sites name one price for study in English: KRW 5,279,000 a semester. That is the price of humanities and social sciences, so ask the university about Data Science. The fee and the application dates also come from unofficial sites (K-Admission, StudyU). A second choice of major adds KRW 27,000 to the fee. Papers are accepted by post only. March is closed. We could not find dates for September 2027: shown are the 2026 ones (4–27 March) moved by a year."
+      },
+      "confidence": "secondary"
+    }
+  ]
+}

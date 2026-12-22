@@ -1,0 +1,213 @@
+{
+  "slug": "yonsei",
+  "name": "Yonsei University",
+  "name_local": "연세대학교",
+  "country": "KR",
+  "city": "Seoul",
+  "kind": "private",
+  "website": "https://www.yonsei.ac.kr/",
+  "aliases": ["yonsei", "yonsey", "yonsay", "yonse", "yonsei universiteti", "yonsei university", "uic", "underwood", "kli", "йонсей", "йонсе", "ёнсе", "ёнсэ", "ёнсей", "енсе", "енсей", "йонсей университети", "ёнсе университети", "университет ёнсе", "университет йонсей", "연세", "연세대", "연대", "연세대학교"],
+  "qs_rank": null,
+  "about": {
+    "uz": "Seulning Seodaemun tumanidagi xususiy universitet, asosiy kampusi Sinchonda. Bakalavrning birinchi ikki semestri Incheondagi xalqaro kampusda o'tadi. Wonju shahridagi Mirae kampusi alohida qabul qiladi.",
+    "ru": "Частный университет в районе Содэмун в Сеуле, главный кампус в Синчхоне. Первые два семестра бакалавриата проходят в международном кампусе в Инчхоне. Кампус Мирэ в Вонджу набирает отдельно.",
+    "en": "Private university in Seodaemun-gu, Seoul, with its main campus in Sinchon. Bachelor's students spend their first two semesters at the International Campus in Incheon. The Mirae campus in Wonju admits separately."
+  },
+  "accept": { "high": false },
+  "sources": [
+    { "url": "https://admission.yonsei.ac.kr/seoul/admission/html/international/guide.asp", "title": "Office of Admissions: international admission, Spring 2027 application guide (Seoul campus)", "official": true },
+    { "url": "https://admission.yonsei.ac.kr/seoul/upload/guide/20260529144906YVFHLB.PDF", "title": "Application guide 2027, Seoul campus: International Student Track and GLC International Student Track (PDF)", "official": true },
+    { "url": "https://www2.yonsei.ac.kr/entrance/2027/intl/2027_3_docu/2027_3_intl_plan_eng.pdf", "title": "Guide for foreign applicants, March 2027 (PDF, English version of the Korean guide)", "official": true },
+    { "url": "https://www2.yonsei.ac.kr/entrance/2026/intl/2026_9_docu/Fall%202026%20Application%20Guide%20for%20International%20Students(Eng).pdf", "title": "Fall 2026 Application Guide for International Students (PDF)", "official": true },
+    { "url": "https://www2.yonsei.ac.kr/entrance/2026/intl/2026_9_docu/Fall%202026%20Application%20Guide%20for%20International%20Students(Kor).pdf", "title": "Fall 2026 Application Guide for International Students (PDF, Korean)", "official": true },
+    { "url": "https://www2.yonsei.ac.kr/entrance/plan/2027_plan.pdf", "title": "Admission plan 2027, Seoul campus (PDF, Korean)", "official": true },
+    { "url": "https://admission.yonsei.ac.kr/seoul/upload/guide/20261127110713ZQ7EE9.PDF", "title": "Transfer admission guide 2027, Seoul campus (PDF, Korean): bank balance for degree students", "official": true },
+    { "url": "https://admission.yonsei.ac.kr/seoul/upload/guide/20260529223906M8G4UJ.PDF", "title": "Application guide 2027 for overseas Koreans, Seoul campus (PDF, Korean): bank balance for degree freshmen", "official": true },
+    { "url": "https://www.yonsei.ac.kr/sites/sc/down/2026_fee1.pdf", "title": "Undergraduate tuition table 2026 (PDF, Korean)", "official": true },
+    { "url": "https://www.yonsei.ac.kr/sites/sc/down/2026_fee2.pdf", "title": "General Graduate School tuition table 2026 (PDF, Korean)", "official": true },
+    { "url": "https://glc.yonsei.ac.kr/en/scholarship/", "title": "Global Leaders College: scholarships", "official": true },
+    { "url": "https://uic.yonsei.ac.kr/main/admission.php?mid=m04_02_02", "title": "Underwood International College: first-year students, 2027 rounds", "official": true },
+    { "url": "https://uic.yonsei.ac.kr/main/admission.php?mid=m04_02_05", "title": "Underwood International College: admissions", "official": true },
+    { "url": "https://uic.yonsei.ac.kr/main/admission.php?mid=m04_02_03", "title": "Underwood International College: admissions (page m04_02_03)", "official": true },
+    { "url": "https://uic.yonsei.ac.kr/main/admission.php?mid=m04_05", "title": "Underwood International College: admissions (page m04_05)", "official": true },
+    { "url": "https://www.yskli.com/course.php?mid=E01_01", "title": "Yonsei Korean Language Institute (KLI): regular program, 2027 terms and price", "official": true },
+    { "url": "https://www.yskli.com/course.php?mid=E01_06", "title": "Yonsei Korean Language Institute (KLI): course and application information", "official": true },
+    { "url": "https://graduate.yonsei.ac.kr/graduate/admission/forein_schedule.do", "title": "Graduate School: timetable for foreign applicants (Korean)", "official": true },
+    { "url": "https://bce.yonsei.ac.kr/_res/graduate/etc/s_f_guide_2027-1_k.pdf", "title": "Graduate School: guide for foreign applicants, March 2027, Seoul campus (PDF, Korean)", "official": true }
+  ],
+  "checked_at": "2026-12-22",
+  "programs": [
+    {
+      "code": "language",
+      "level": "language",
+      "name": { "uz": "Koreys tili kursi (D-4 viza)", "ru": "Курс корейского языка (виза D-4)", "en": "Korean language course (D-4 visa)" },
+      "teach": ["ko"],
+      "fields": [],
+      "tuition": { "min": 1960000, "max": 1960000, "currency": "KRW", "per": "term", "year": 2027 },
+      "months": null,
+      "fee": { "amount": 130000, "currency": "KRW" },
+      "min_grade": null,
+      "tests": [],
+      "tests_required": false,
+      "tests_note": {
+        "uz": "Hujjatlar ro'yxatida til sertifikati yo'q. Daraja kurs oldidan test bilan aniqlanadi.",
+        "ru": "В списке документов языкового сертификата нет. Уровень определяют тестом перед курсом.",
+        "en": "The list of documents has no language certificate. A placement test before the course sets your level."
+      },
+      "school_years": null,
+      "funds": null,
+      "docs": [
+        { "type": "passport", "required": true, "note": { "uz": "Nusxasi saytga yuklanadi.", "ru": "Копию загружают на сайт.", "en": "A copy is uploaded to the site." } },
+        { "type": "photo", "required": true, "note": { "uz": "3,5 × 4,5 sm.", "ru": "3,5 × 4,5 см.", "en": "3.5 × 4.5 cm." } },
+        { "type": "school_diploma", "required": true, "apostille": true, "translate": ["ko", "en"], "original": true, "note": { "uz": "Oxirgi o'qigan joyingiz attestati yoki diplomi. Skaneri saytga yuklanadi, qog'ozi pochta orqali yuboriladi. Asl nusxa bitta bo'lsa, notarial nusxasi apostil yoki Koreya konsulligi tasdig'i bilan yuboriladi. Tarjima notarial.", "ru": "Аттестат или диплом с последнего места учёбы. Скан загружают на сайт, бумагу отправляют почтой. Если оригинал один, отправляют нотариальную копию с апостилем или заверением консульства Кореи. Перевод нотариальный.", "en": "Certificate or diploma from the last place you studied. Upload a scan, then post the paper. If you have only one original, post a notarised copy with an apostille or a Korean consulate's confirmation. The translation must be notarised." } },
+        { "type": "school_transcript", "required": true, "note": { "uz": "O'zbekiston fuqarolaridan qo'shimcha so'raladi. Tarjimasi haqida alohida yozilmagan, attestat kabi tarjima qildirgan ma'qul.", "ru": "Дополнительно просят у граждан Узбекистана. О переводе отдельно не сказано, советуем перевести, как и аттестат.", "en": "Asked in addition from citizens of Uzbekistan. Nothing separate is said about a translation; we advise translating it like the certificate." } },
+        { "type": "birth_certificate", "required": true, "note": { "uz": "O'zbekiston fuqarolaridan qo'shimcha so'raladi. O'rniga oila tarkibi haqida ma'lumotnoma ham bo'ladi. Buni ham tarjima qildirgan ma'qul.", "ru": "Дополнительно просят у граждан Узбекистана. Подойдёт и справка о составе семьи. Советуем тоже перевести.", "en": "Asked in addition from citizens of Uzbekistan. A family relation certificate will do instead. We advise translating this too." } },
+        { "type": "bank_statement", "required": true, "note": { "uz": "O'zbekiston fuqarolari uchun moliyaviy hujjat boshqacha, summasini topa olmadik: ma'lumotnoma olishdan oldin KLIdan so'rang. U oxirgi 30 kunda berilgan bo'lishi kerak. Elchixona viza uchun yangisini so'rashi mumkin.", "ru": "Для граждан Узбекистана финансовый документ другой, сумму мы не нашли: спросите в KLI, прежде чем брать справку. Она должна быть выдана за последние 30 дней. Посольство может попросить новую для визы.", "en": "The financial paper is different for citizens of Uzbekistan and we did not find the amount: ask KLI before you get it. It must be issued within the last 30 days. The embassy may ask for a new one for the visa." } }
+      ],
+      "intakes": [
+        { "term": "2027-03", "open": "2026-12-07", "close": "2027-01-15", "docs_by": null, "result": null, "start": "2027-03-05", "sure": true },
+        { "term": "2027-06", "open": "2027-03-08", "close": "2027-04-16", "docs_by": null, "result": null, "start": "2027-06-03", "sure": true },
+        { "term": "2027-09", "open": "2027-06-07", "close": "2027-07-16", "docs_by": null, "result": null, "start": "2027-09-01", "sure": true }
+      ],
+      "result_weeks": null,
+      "method": "portal",
+      "apply_url": "https://www.yskli.com/course.php?mid=E01_01",
+      "interview": "",
+      "scholarship": null,
+      "notes": {
+        "uz": "Kursni Yonsei koreys tili instituti (KLI) o'tkazadi, bir semestr 200 soat. Narx 2027-yil uchun, darsliklar alohida. O'zbekiston fuqarolari 4 semestrga (1 yil) yozilishi kerak, puli birdan to'lanadimi, so'rang. Vizani KLI rasmiylashtirmaydi. Ariza faqat onlayn beriladi, uning to'lovi qaytarilmaydi. Mart uchun: ariza 15-yanvar, Toshkent vaqti bilan 13:00 gacha, kontrakt 22-yanvargacha, daraja testi 2-martda. Ertalabki guruhlarda joylar to'lov tartibida beriladi. Qishki semestrga ariza 2027-yil 6-sentabrdan qabul qilinadi, dars sanalarini topa olmadik.",
+        "ru": "Курс ведёт институт корейского языка Ёнсе (KLI), в семестре 200 часов. Цена на 2027 год, учебники отдельно. Граждане Узбекистана записываются на 4 семестра (1 год), спросите, платят ли за всё сразу. Визу KLI не оформляет. Заявление подают только онлайн, сбор за него не возвращают. На март: заявление до 15 января, 13:00 по Ташкенту, оплата учёбы до 22 января, тест на уровень 2 марта. Места в утренних группах дают в порядке оплаты. На зимний семестр заявления принимают с 6 сентября 2027, даты занятий мы не нашли.",
+        "en": "The course is run by the Yonsei Korean Language Institute (KLI); a term is 200 hours. The price is for 2027, textbooks are extra. Citizens of Uzbekistan must sign up for 4 terms (1 year); ask if you pay for all at once. KLI does not arrange the visa. You can apply only online; the application fee is not refunded. For March: apply by 15 January, 13:00 Tashkent time, pay tuition by 22 January, placement test on 2 March. Places in morning classes go in the order of payment. Winter term applications open on 6 September 2027; we did not find the class dates."
+      },
+      "confidence": "official"
+    },
+    {
+      "code": "bachelor-ko",
+      "level": "bachelor",
+      "name": { "uz": "Bakalavr, koreys tilida", "ru": "Бакалавриат на корейском языке", "en": "Bachelor's, Korean track" },
+      "teach": ["ko"],
+      "fields": ["humanities", "social", "business", "science", "engineering", "education", "health"],
+      "tuition": { "min": 3809000, "max": 6713000, "currency": "KRW", "per": "semester", "year": 2026 },
+      "months": 48,
+      "fee": { "amount": 200000, "currency": "KRW" },
+      "min_grade": null,
+      "tests": [],
+      "tests_required": null,
+      "tests_note": {
+        "uz": "Koreys yoki ingliz tilini hujjat bilan isbotlash shart, lekin eng past ballni topa olmadik: qo'llanmadan qarang. Bittasi yetadi: til testi, standart imtihon, koreys tili markazi sertifikati yoki maktabda koreys yoxud ingliz tilida o'qiganingiz haqida hujjat. Mutaxassislikka o'tish uchun TOPIK 3, bitirish uchun TOPIK 4 kerak; tibbiyot, stomatologiya, hamshiralik va farmatsevtikada TOPIK 5.",
+        "ru": "Корейский или английский нужно подтвердить документом, но минимальный балл мы не нашли: смотрите в правилах приёма. Хватит одного: языковой тест, стандартный экзамен, сертификат курсов корейского или справка, что школа была на корейском или английском. Для перехода на специальность нужен TOPIK 3, для выпуска TOPIK 4; в медицине, стоматологии, сестринском деле и фармации TOPIK 5.",
+        "en": "You must prove Korean or English with a document, but we did not find the minimum score: check the guide. One is enough: a language test, a standardised exam, a Korean language centre certificate, or proof that your school taught in Korean or English. You need TOPIK 3 to enter your major and TOPIK 4 to graduate; medicine, dentistry, nursing and pharmacy need TOPIK 5."
+      },
+      "school_years": null,
+      "funds": { "amount": 22000000, "currency": "KRW" },
+      "docs": [
+        { "type": "application_form", "required": true, "note": { "uz": "Onlayn ariza va Yonseining o'z shakli: qayerda va qachon o'qigansiz.", "ru": "Онлайн-заявление и форма Ёнсе: где и когда вы учились.", "en": "The online application and Yonsei's own form: where and when you studied." } },
+        { "type": "motivation", "required": true, "note": { "uz": "O'zingiz haqingizda xat, Yonseining o'z shaklida.", "ru": "Рассказ о себе на бланке Ёнсе.", "en": "A personal statement on Yonsei's own form." } },
+        { "type": "school_diploma", "required": true, "apostille": true, "translate": ["ko", "en"], "original": true, "note": { "uz": "Asl nusxa pochta orqali yuboriladi. Avval notarial tarjima, keyin apostil yoki konsullik tasdig'i. 2027-yil mart uchun maktabni 2027-yil fevraldan kechikmay bitirish shart.", "ru": "Оригинал отправляют почтой. Сначала нотариальный перевод, потом апостиль или заверение консульства. Для марта 2027 школу нужно окончить не позднее февраля 2027.", "en": "The original goes by post. Notarised translation first, then the apostille or consular confirmation. For March 2027 you must finish school by February 2027." } },
+        { "type": "school_transcript", "required": true, "translate": ["ko", "en"], "original": true, "note": { "uz": "O'qigan barcha maktab, litsey yoki kollejlaringizdan. Tarjima notarial.", "ru": "Из всех школ, лицеев или колледжей, где вы учились. Перевод нотариальный.", "en": "From every school, lyceum or college you attended. The translation must be notarised." } },
+        { "type": "birth_certificate", "required": true, "translate": ["ko", "en"], "original": true, "note": { "uz": "Ota-onangiz kimligini ko'rsatadi: ular ham, siz ham Koreya fuqarosi bo'lmasligi kerak. O'rniga buni tasdiqlovchi boshqa rasmiy hujjat ham bo'ladi. Tarjima notarial.", "ru": "Показывает, кто ваши родители: ни они, ни вы не должны быть гражданами Кореи. Подойдёт и другой официальный документ об этом. Перевод нотариальный.", "en": "Shows who your parents are: neither they nor you may be Korean citizens. Another legal paper proving this will do instead. The translation must be notarised." } },
+        { "type": "language_cert", "required": true, "original": true, "note": { "uz": "Yoki tilni tasdiqlovchi boshqa hujjat. Ariza yopiladigan kunda amal qilishi va hujjatlar muddatigacha pochta orqali yetib borishi kerak.", "ru": "Или другое подтверждение языка. Должен действовать в день закрытия приёма и прийти почтой до срока подачи документов.", "en": "Or another proof of language. It must be valid on the closing day and arrive by post by the document deadline." } },
+        { "type": "bank_statement", "required": true, "later": true, "original": true, "note": { "uz": "Qabul qilinganlar topshiradi, kuni natijalar bilan e'lon qilinadi. Kamida 22 000 000 von, 2027-yil 31-maygacha yoki undan uzoqroq yechib bo'lmaydigan qilib qo'yiladi. Bank xodimi imzosi, muhr yoki QR-kod kerak.", "ru": "Сдают зачисленные, день объявляют вместе с результатами. Не меньше 22 000 000 вон, без права снятия до 31 мая 2027 или дольше. Нужна подпись сотрудника банка, печать или QR-код.", "en": "Handed in after admission; the day is announced with the results. At least 22,000,000 won, frozen until 31 May 2027 or later, with a bank officer's signature, a stamp or a QR code." } }
+      ],
+      "intakes": [
+        { "term": "2027-03", "open": "2026-09-01", "close": "2026-09-17", "docs_by": "2026-09-30", "result": "2026-12-04", "start": null, "sure": true },
+        { "term": "2027-09", "open": null, "close": null, "docs_by": null, "result": null, "start": null, "sure": false }
+      ],
+      "result_weeks": null,
+      "method": "portal",
+      "apply_url": "https://admission.yonsei.ac.kr/seoul/admission/html/international/guide.asp",
+      "interview": "maybe",
+      "scholarship": {
+        "uz": "2027-yil qoidalarida yaxshi baholar, ilmiy ishda qatnashish va magistraturaga bog'langan tadqiqot yordamchiligi uchun stipendiyalar bor, summalari yozilmagan. Global Leaders College saytining eskiroq sahifasida kuchli xorijiy birinchi kurs talabalariga kontraktning hammasini yoki yarmini qoplaydigan stipendiya va muhtojlarga yordam ko'rsatilgan.",
+        "ru": "В правилах на 2027 год есть стипендии за хорошие оценки, участие в исследованиях и работу ассистентом в связке с магистратурой, суммы не указаны. На более старой странице Global Leaders College есть стипендия для сильных иностранных первокурсников (вся оплата или половина) и помощь нуждающимся.",
+        "en": "The 2027 guide has scholarships for good grades, for taking part in research and for research assistants linked to the graduate school; no amounts are given. An older page of the Global Leaders College lists a scholarship for strong foreign freshmen (full or half tuition) and help for those in need."
+      },
+      "notes": {
+        "uz": "Tibbiyot, stomatologiya va farmatsevtikaga ariza 230 000 von. Xorijliklar 1-kursni Global Leaders College (GLC) qoshidagi umumiy bo'limda o'qib, shu bo'lim narxini to'laydi, uni topa olmadik. 2026-yil jadvali, bir semestr: gumanitar, ijtimoiy, tabiiy fanlar va biznes 3 809 000–4 428 000 von, muhandislik 5 021 000, GLC 6 298 000, tibbiyot 6 518 000 (1–2-kurs), birinchi semestr 195 000 qimmatroq. Xorijliklarga alohida narx topmadik. GLC alohida yo'l: hujjatlari boshqa, faqat maktabni Koreyadan tashqarida bitirganlarga. Suhbat Seulda, kimga kerakligini bilmaymiz.",
+        "ru": "Заявление на медицину, стоматологию и фармацию: 230 000 вон. Первый курс иностранцы учатся на общем отделении Global Leaders College (GLC) и платят по его цене, её мы не нашли. Таблица 2026 года, за семестр: гуманитарные, социальные, естественные науки и бизнес 3 809 000–4 428 000 вон, инженерия 5 021 000, GLC 6 298 000, медицина 6 518 000 (1–2 курс), первый семестр на 195 000 дороже. Отдельной цены для иностранцев мы не нашли. GLC набирает отдельно, со своим списком документов, и только окончивших школу вне Кореи. Собеседование в Сеуле; кому оно нужно, мы не знаем.",
+        "en": "Applying to medicine, dentistry or pharmacy costs 230,000 won. Foreigners spend year 1 in a general division of the Global Leaders College (GLC) and pay its price, which we did not find. 2026 table, per semester: humanities, social sciences, science and business 3,809,000–4,428,000 won, engineering 5,021,000, GLC 6,298,000, medicine 6,518,000 (years 1–2), the first semester 195,000 more. We found no separate price for foreigners. GLC is a separate track with its own papers, only for those who finished school outside Korea. Interviews are in Seoul; we do not know who needs one."
+      },
+      "confidence": "official"
+    },
+    {
+      "code": "bachelor-en",
+      "level": "bachelor",
+      "name": { "uz": "Bakalavr, ingliz tilida (Underwood International College)", "ru": "Бакалавриат на английском языке (Underwood International College)", "en": "Bachelor's, English track (Underwood International College)" },
+      "teach": ["en"],
+      "fields": ["humanities", "social", "science", "engineering"],
+      "tuition": { "min": 8202000, "max": 8416000, "currency": "KRW", "per": "semester" },
+      "months": 48,
+      "fee": { "amount": 150, "currency": "USD" },
+      "min_grade": null,
+      "tests": [],
+      "tests_required": null,
+      "tests_note": {
+        "uz": "2027-yil qabulidan ingliz tilini hujjat bilan isbotlash shart, lekin kollej eng past ballni yozmagan. TOEFL, IELTS, CEFR sertifikati, IB yoki AP ingliz tili kurslari yoki ingliz tilida so'zlashadigan davlat maktabining diplomi bo'ladi.",
+        "ru": "С набора 2027 года английский нужно подтвердить документом, но минимальный балл колледж не указывает. Подойдут TOEFL, IELTS, сертификат CEFR, курсы английского IB или AP либо диплом школы англоязычной страны.",
+        "en": "From 2027 entry you must prove your English with a document, but the college names no minimum score. TOEFL, IELTS, a CEFR certificate, IB or AP English courses, or a diploma from a school in an English-speaking country will do."
+      },
+      "school_years": null,
+      "funds": null,
+      "docs": [
+        { "type": "language_cert", "required": true, "note": { "uz": "Yoki ingliz tilini tasdiqlovchi boshqa hujjat.", "ru": "Или другое подтверждение английского.", "en": "Or another proof of English." } }
+      ],
+      "intakes": [
+        { "term": "2027-03", "open": "2026-08-26", "close": "2026-09-22", "docs_by": null, "result": "2026-12-18", "start": null, "sure": true },
+        { "term": "2027-09", "open": "2027-02-01", "close": "2027-03-10", "docs_by": null, "result": "2027-06-23", "start": null, "sure": true }
+      ],
+      "result_weeks": null,
+      "method": "portal",
+      "apply_url": "https://uic.yonsei.ac.kr/main/admission.php?mid=m04_02_02",
+      "interview": "",
+      "scholarship": {
+        "uz": "Kollej barcha xorijlik abituriyentlarni stipendiyaga o'zi ko'rib chiqadi, alohida ariza kerak emas. Stipendiyalardan biri 4 yillik kontraktni to'liq qoplaydi; nechta o'rin borligini va kimga berilishini topa olmadik. Underwood Legacy stipendiyasiga kamida 4 semestr o'qigan va o'rtacha bahosi 3.5 dan past bo'lmaganlar da'vogar bo'la oladi.",
+        "ru": "Колледж сам рассматривает всех иностранных абитуриентов на стипендию, отдельного заявления не нужно. Одна из стипендий покрывает оплату за все 4 года; сколько мест и кому её дают, мы не нашли. На Underwood Legacy Scholarship могут претендовать те, кто проучился не меньше 4 семестров со средним баллом от 3.5.",
+        "en": "The college considers all foreign applicants for a scholarship by itself; no separate application is needed. One scholarship covers tuition for all 4 years; we did not find how many places there are or who gets it. The Underwood Legacy Scholarship is open to those with at least 4 semesters behind them and an average of 3.5 or higher."
+      },
+      "notes": {
+        "uz": "Ariza kollej saytida yoki Common Application orqali beriladi. Kollej sahifasida ariza to'lovi 150 dollar, vondagi narxni topa olmadik. 2027-yil sentabrga ariza 10-mart, Toshkent vaqti bilan 13:00 da yopiladi. Natija 23-iyunda, lekin sahifada iyul boshi ham deyilgan. Hujjatlar chop etib yuboriladi va kollejga yetib borgandagina hisobga olinadi. Narx xorijliklar uchun, yili yozilmagan: semestri 8 202 000 von, boshqa to'lovlar bilan 8 258 000, birinchisi 8 416 000. Hujjatlar ro'yxati to'liq emas. Yonseida boshqa bakalavr yo'llariga hisobda 22 000 000 von kerak, bu yerdagisini kollejdan so'rang.",
+        "ru": "Заявление подают на сайте колледжа или на сайте Common Application. На странице колледжа сбор 150 долларов, цену в вонах мы не нашли. Приём на сентябрь 2027 закрывается 10 марта в 13:00 по Ташкенту. Результаты 23 июня, но на той же странице есть и «начало июля». Документы печатают и отправляют, сданными они считаются, только когда дошли до колледжа. Цена для иностранцев, год не указан: семестр 8 202 000 вон, с другими сборами 8 258 000, первый 8 416 000. Список документов неполный. В других потоках бакалавриата Ёнсе просит 22 000 000 вон на счёте, здесь сумму уточните в колледже.",
+        "en": "Apply on the college's site or through the Common Application. The college's page gives a fee of 150 dollars; we found no price in won. Applications for September 2027 close on 10 March, 13:00 Tashkent time. Results come on 23 June, though the same page also says early July. Print and post the papers: they count only once they reach the college. The price is for foreigners, no year given: 8,202,000 won a semester, 8,258,000 with other fees, the first one 8,416,000. The document list is not complete. Other Yonsei bachelor's tracks need 22,000,000 won in a bank account; ask the college about it."
+      },
+      "confidence": "official"
+    },
+    {
+      "code": "master",
+      "level": "master",
+      "name": { "uz": "Magistratura (General Graduate School)", "ru": "Магистратура (General Graduate School)", "en": "Master's (General Graduate School)" },
+      "teach": ["ko", "en"],
+      "fields": ["humanities", "social", "business", "science", "engineering", "health", "design", "sport"],
+      "tuition": { "min": 5217000, "max": 8038000, "currency": "KRW", "per": "semester", "year": 2026 },
+      "months": null,
+      "fee": null,
+      "min_grade": null,
+      "tests": [],
+      "tests_required": null,
+      "tests_note": {
+        "uz": "Koreys yoki ingliz tilini bilish kerak. Eng past ballni har bir yo'nalish o'zi belgilaydi: qo'llanmadan o'z yo'nalishingiznikini qarang.",
+        "ru": "Нужен корейский или английский. Минимальный балл каждая специальность устанавливает сама: свой смотрите в правилах приёма.",
+        "en": "You need Korean or English. Each department sets its own minimum score: look yours up in the admission guide."
+      },
+      "school_years": null,
+      "funds": null,
+      "docs": [
+        { "type": "uni_diploma", "required": true, "apostille": true, "note": { "uz": "Xorijda o'qiganlar apostilni diplomning asl nusxasiga qo'ydiradi.", "ru": "Окончившие вуз за рубежом ставят апостиль на оригинал диплома.", "en": "If you studied abroad, the apostille goes on the original degree certificate." } },
+        { "type": "language_cert", "required": true, "note": { "uz": "Qaysi test va necha ball kerakligini yo'nalish belgilaydi.", "ru": "Какой тест и балл нужен, решает специальность.", "en": "The department decides which test and score." } }
+      ],
+      "intakes": [
+        { "term": "2027-03", "open": "2026-10-07", "close": "2026-10-14", "docs_by": null, "result": "2026-12-04", "start": null, "sure": true }
+      ],
+      "result_weeks": null,
+      "method": "",
+      "apply_url": "https://graduate.yonsei.ac.kr/graduate/admission/forein_schedule.do",
+      "interview": "yes",
+      "scholarship": null,
+      "notes": {
+        "uz": "Og'zaki imtihon bor: 2027-yil mart qabulida chaqirilganlar 2026-yil 6-noyabrda e'lon qilingan, imtihon 14-noyabrda bo'lgan, ayrim yo'nalishlarda boshqa kun bo'lishi mumkin. Seul va Mirae kampuslariga birga topshirib bo'lmaydi. 2026-yil jadvali, bir semestr: gumanitar va ijtimoiy fanlar 5 217 000 von, biznes 5 244 000, tabiiy fanlar 6 298 000, tibbiyot 7 219 000, muhandislik 7 342 000, musiqa 8 038 000. Birinchi semestrda qabul to'lovi ham bor, odatda 1 028 000 von. Xorijliklarga alohida narx, ariza to'lovi, eng past ballar, to'liq hujjatlar ro'yxati va 2027-yil sentabr sanalarini topa olmadik.",
+        "ru": "Есть устный экзамен: в наборе на март 2027 приглашённых объявили 6 ноября 2026, экзамен был 14 ноября, на некоторых специальностях день может быть другим. Подать сразу в кампусы Сеул и Мирэ нельзя. Таблица 2026 года, за семестр: гуманитарные и социальные науки 5 217 000 вон, бизнес 5 244 000, естественные науки 6 298 000, медицина 7 219 000, инженерия 7 342 000, музыка 8 038 000. В первом семестре есть и вступительный взнос, обычно 1 028 000 вон. Отдельную цену для иностранцев, сбор за заявление, минимальные баллы, полный список документов и даты на сентябрь 2027 мы не нашли.",
+        "en": "There is an oral test: for March 2027 the list of those invited came out on 6 November 2026 and the test was on 14 November; some departments may choose another day. You cannot apply to the Seoul and Mirae campuses at once. 2026 table, per semester: humanities and social sciences 5,217,000 won, business 5,244,000, science 6,298,000, medicine 7,219,000, engineering 7,342,000, music 8,038,000. The first semester adds an admission fee, usually 1,028,000 won. We did not find a separate price for foreigners, the application fee, minimum scores, the full list of papers or the September 2027 dates."
+      },
+      "confidence": "official"
+    }
+  ]
+}

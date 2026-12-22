@@ -385,8 +385,11 @@ export function readDraft(raw: unknown): { draft: Draft; problems: string[] } {
     if (!facts.language_routes.length) problems.push(`${at}.language_routes:required`);
     return { ...p, facts };
   });
-  if (!accreditations.length) problems.push('accreditations:required');
+  // One without a proof of recognition comes in like any other draft: the desk says what it lacks, and nobody can publish it.
   if (!programs.length) problems.push('programs:required');
+  // What students read of an institution is one value of the database, and that takes 2 MB. (The quotes stay at the desk.)
+  const told = JSON.stringify([accreditations, programs], (k, v) => (k === 'quote' || v === null ? undefined : v));
+  if (new TextEncoder().encode(told).length > 1_900_000) problems.push('file:too_long');
   return { draft: { institution: inst.row, sources, accreditations, programs }, problems };
 }
 

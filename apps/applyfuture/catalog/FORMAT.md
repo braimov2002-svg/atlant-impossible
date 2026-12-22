@@ -121,7 +121,8 @@ author sends it). `other` needs a `note`.
 
 ### `accreditations`
 Who recognises the institution: `body`, `number`, `valid_from`, `valid_until`. Source: the register of the ministry or the accreditation
-body, where the institution's own name stands in the quote. Without a confirmed one the institution is never shown.
+body, where the institution's own name stands in the quote. Where the register could not be opened the list stays empty: the file comes in
+all the same, but without a confirmed proof the institution is never shown to students.
 
 ## `country.json`
 

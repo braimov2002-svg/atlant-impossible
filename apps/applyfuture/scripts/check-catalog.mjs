@@ -107,8 +107,8 @@ for (const file of files) {
       sum.facts += facts.length;
       sum.unsaid += facts.filter((x) => !x.row.said).length;
       for (const x of facts) for (const n of unquoted(x)) open.push(`${x.where}: ${n} is not in its quote`);
-      // An institution without a proof of recognition is not finished, but can be looked through.
-      if (problems.every((p) => p === 'accreditations:required')) {
+      if (!draft.accreditations.length) open.push('no proof of recognition: students see nothing of it until somebody has added one from the official register');
+      if (!problems.length) {
         for (const p of document(draft).programs) {
           const lacks = [
             !p.intakes.some((i) => i.sure) && 'dates', p.routes.some((r) => r.kind === 'any' || r.proof.state !== 'confirmed') && 'language', !p.needs.some((n) => n.kind === 'education') && 'education',

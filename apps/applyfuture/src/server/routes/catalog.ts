@@ -4,9 +4,9 @@ import { Hono } from 'hono';
 import type { CountryInfo } from '../../shared/catalog';
 import { fromColumns } from '../../shared/facts';
 import { compileVisa, type StoredSource } from '../../shared/publish';
-import { REPORT_PARTS, type CatalogHead, type NewReport, type Place } from '../../shared/types';
+import { CONSENT_VERSION, REPORT_PARTS, type CatalogHead, type NewReport, type Place } from '../../shared/types';
 import { limit } from '../access';
-import { callerKey, currentUser, signedIn, studentOnly } from '../auth';
+import { agreed, callerKey, currentUser, LAST, signedIn, studentOnly } from '../auth';
 import type { FactDb } from '../catalog';
 import { sha256 } from '../crypto';
 import { all, bad, body, cut, first, longText, parse, run, stmt, text, type Ctx, type Env } from '../db';
@@ -103,7 +103,7 @@ const watch = new Hono<Env>();
 watch.use(signedIn, studentOnly);
 watch.get('/', async (c) => c.json({ countries: (await all<{ country: string }>(c.env.DB, 'SELECT country FROM country_watch WHERE user_id = ? ORDER BY created_at', c.get('user').id)).map((r) => r.country) }));
 /** One that is open already can be waited for as well, as long as none of its institutions is shown. */
-watch.put('/:country', async (c) => {
+watch.put('/:country', agreed, async (c) => {
   const res = await first(
     c.env.DB,
     `INSERT INTO country_watch (user_id, country) SELECT ?, k.code FROM countries k WHERE k.code = ? AND (k.state = 'soon' OR (k.state = 'open' AND NOT EXISTS (SELECT 1 FROM institutions i WHERE i.country = k.code AND i.active = 1)))
@@ -131,9 +131,12 @@ app.post('/reports', async (c) => {
   const place = await first<{ id: number; name: string }>(db, 'SELECT id, name FROM institutions WHERE slug = ? AND active = 1', text(b.university, 60));
   if (!place) return bad('not_found', 404);
   const me = await currentUser(c);
+  // Strangers have as many addresses as they like; the database takes 100,000 rows a day from all of us together.
+  if (!me) await limit(db, 'report', 200, 24 * 60);
+  if ((await run(db, 'SELECT 1')).meta.size_after > LAST) bad('full', 503);
   const staff = await all<{ id: number }>(db, `SELECT id FROM users WHERE active = 1 AND role IN ('staff', 'admin')`);
   await db.batch([
-    stmt(db, 'INSERT INTO reports (institution_id, program_code, part, text, user_id) VALUES (?, ?, ?, ?, ?)', place.id, text(b.program, 60), b.part as string, words, me?.role === 'student' ? me.id : null),
+    stmt(db, 'INSERT INTO reports (institution_id, program_code, part, text, user_id) VALUES (?, ?, ?, ?, ?)', place.id, text(b.program, 60), b.part as string, words, me?.role === 'student' && me.consent_version === CONSENT_VERSION ? me.id : null),
     // In the app only: a mail for each would let anybody fill our boxes.
     ...staff.map((s) => noticeStmt(db, { to: s.id, kind: 'new_report', params: { uni: place.name, text: cut(words, 200) }, link: `/staff/data/reports`, mail: false })),
   ]);

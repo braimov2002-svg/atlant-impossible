@@ -1,0 +1,124 @@
+// A line of the log in words, and what stood there before and after it.
+import { TABLES, type FactRow, type FactTable } from '../../../../shared/facts';
+import type { DataLine } from '../../../../shared/types';
+import { dayOf } from '../../people/when';
+import { ChangeList, useWords, type AnyTable, type RowWords } from '../facts';
+
+const isFact = (table: DataLine['table']): table is FactTable => table in TABLES;
+
+/** Lines that tell one thing, the newest first: somebody confirmed the rows of a page one after the other. */
+export type Deed = [DataLine, ...DataLine[]];
+/** What was done about one institution or country in a row. */
+export interface Run { key: string; first: DataLine; deeds: Deed[] }
+
+const placeOf = (x: DataLine) => JSON.stringify([x.institution?.id ?? isGone(x), x.country]);
+const deedOf = (x: DataLine) => (isFact(x.table) || x.action === 'open' ? JSON.stringify([placeOf(x), x.by, x.action, x.source?.url ?? x.note]) : String(x.id));
+/** It was about an institution that has been deleted since: only those lines have lost theirs. */
+export const isGone = (x: DataLine) => !x.institution && (x.table === 'institutions' || x.table === 'reports' || (isFact(x.table) && x.table !== 'country_visa_rules'));
+
+export function byDay(lines: DataLine[]): [day: string, runs: Run[]][] {
+  const days = new Map<string, Run[]>();
+  for (const x of lines) {
+    const day = dayOf(x.at);
+    const runs = days.get(day) ?? [];
+    days.set(day, runs);
+    let run = runs.at(-1);
+    if (!run || placeOf(run.first) !== placeOf(x)) runs.push((run = { key: `${day} ${x.id}`, first: x, deeds: [] }));
+    const last = run.deeds.at(-1);
+    if (last && deedOf(last[0]) === deedOf(x)) last.push(x);
+    else run.deeds.push([x]);
+  }
+  return [...days];
+}
+
+const nameOf = (row: FactRow | null) => {
+  const x = (row?.institution ?? row) as { name?: unknown } | null;
+  return typeof x?.name === 'string' ? x.name : '';
+};
+const pageOf = (x: DataLine) => {
+  const title = x.source?.title ?? (x.after ?? x.before)?.title;
+  return typeof title === 'string' && title ? title : x.note;
+};
+
+/** What a fact says. A line of long ago may lack what the words need: then it is at least named. */
+function factOf(x: DataLine, w: RowWords): string {
+  const row = x.after ?? x.before;
+  if (!isFact(x.table)) return '';
+  try {
+    if (row) return w.line(x.table, row);
+  } catch { /* named below */ }
+  return w.t(x.table);
+}
+function changesOf(x: DataLine, w: RowWords) {
+  if (!x.before || !x.after || x.table === 'reports') return [];
+  try {
+    return w.changes(x.table as AnyTable, x.before, x.after);
+  } catch {
+    return [];
+  }
+}
+
+/** What was done, in one sentence. `notes`: the page it is from, the programme it is of, the answer that was given. */
+export function tellOf(deed: Deed, w: RowWords): { text: string; notes: string[] } {
+  const { t, f } = w;
+  const [x] = deed;
+  const n = deed.length;
+  if (x.action === 'open') return { text: t('dl_l_open', { x: pageOf(x) }), notes: n > 1 ? [t('dl_l_times', { n })] : [] };
+  if (isFact(x.table)) {
+    const act = x.action as 'create' | 'edit' | 'confirm' | 'unknown' | 'outdate' | 'delete';
+    const program = x.table !== 'country_visa_rules' && x.note && deed.every((l) => l.note === x.note) ? t('dl_l_program', { x: x.note }) : '';
+    return { text: n > 1 ? t(`dl_ln_${act}`, { n }) : t(`dl_l_${act}`, { x: factOf(x, w) }), notes: [x.source?.title ?? '', program] };
+  }
+  if (x.action === 'import') {
+    let n: { by?: 'ai' | 'staff' | 'institution'; added?: number; changed?: number } = {};
+    try {
+      n = JSON.parse(x.note) as typeof n;
+    } catch { /* a line of long ago */ }
+    return { text: t('dl_l_import', { n: n.added ?? 0, m: n.changed ?? 0 }), notes: n.by ? [w.drafted(n.by)] : [] };
+  }
+  switch (x.table) {
+    case 'institutions': {
+      const act = x.action as 'create' | 'edit' | 'publish' | 'hide' | 'delete';
+      return { text: act === 'delete' ? t('dl_l_place_delete', { x: nameOf(x.before) || x.note }) : t(`dl_l_place_${act}`), notes: [] };
+    }
+    case 'countries': {
+      if (x.action === 'create') return { text: t('dl_l_land_create'), notes: [] };
+      const keys = Object.keys(x.after ?? {});
+      const state = x.after?.state !== x.before?.state && (x.after?.state as 'open' | 'soon' | 'hidden' | undefined);
+      return { text: state ? t(`dl_l_land_${state}`) : t(keys.length && keys.every((k) => k.startsWith('list_')) ? 'dl_l_land_list' : 'dl_l_land_edit'), notes: [] };
+    }
+    case 'sources': return { text: t(`dl_l_page_${x.action as 'create' | 'edit' | 'delete'}`, { x: pageOf(x) }), notes: [] };
+    default: {
+      const [, state, answer] = /^(fixed|right): ([\s\S]*)$/.exec(x.note) ?? [];
+      return { text: t(state === 'fixed' ? 'dl_l_answer_fixed' : 'dl_l_answer_right'), notes: [f.upper(answer ?? x.note)] };
+    }
+  }
+}
+
+/** One by one what was confirmed, and field by field what became of it. */
+export function Details({ deed }: { deed: Deed }) {
+  const w = useWords();
+  const { t } = w;
+  const [x] = deed;
+  const many = deed.length > 1 && isFact(x.table);
+  const lines = deed.map((line) => ({ line, changes: changesOf(line, w) }));
+  if (!many && !lines[0].changes.length) return null;
+  const list = (changes: (typeof lines)[number]['changes']) => changes.length > 0 && <div className="dl-change"><ChangeList changes={changes} heads={[t('dl_before'), t('dl_after')]} /></div>;
+  /** The same row of several programmes is said once. */
+  const rows = new Map<string, { text: string; of: string[]; changes: (typeof lines)[number]['changes'] }>();
+  if (many) {
+    for (const { line, changes } of lines) {
+      const text = factOf(line, w);
+      const key = JSON.stringify([text, changes]);
+      const row = rows.get(key) ?? { text, of: [], changes };
+      if (line.note && line.table !== 'country_visa_rules') row.of.push(line.note);
+      rows.set(key, row);
+    }
+  }
+  return (
+    <details className="dl-more">
+      <summary>{t(many ? 'dl_l_show' : 'dl_l_changes')}</summary>
+      {many ? <ul>{[...rows].map(([key, r]) => <li key={key}>{r.text}{r.of.length > 0 && <small>{r.of.join(', ')}</small>}{list(r.changes)}</li>)}</ul> : list(lines[0].changes)}
+    </details>
+  );
+}

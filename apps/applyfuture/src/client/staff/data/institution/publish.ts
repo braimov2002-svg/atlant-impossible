@@ -8,7 +8,8 @@ import { confirm, toast } from '../../../ui/float';
 import { isOpen, useDesk } from '../facts';
 import { gapsOf } from './way';
 
-const changed = () => invalidate('/data', '/staff/dashboard', '/catalog');
+/** The desk, its numbers and what students read are not what they were. */
+export const settle = () => invalidate('/data', '/staff/dashboard', '/catalog');
 
 export function usePublishing() {
   const { institution, facts, words: { t, f } } = useDesk();
@@ -28,7 +29,7 @@ export function usePublishing() {
         toast(errorText(e), { tone: 'bad' });
       }
       // Also when it failed: perhaps only the answer did not arrive.
-      changed();
+      settle();
     });
   const publish = async () => {
     const today = tashkentToday();
@@ -53,12 +54,12 @@ export function usePublishing() {
         // Gone already: a moment ago, only the answer did not arrive, or by a colleague.
         if (!(e instanceof ApiError && e.status === 404)) {
           toast(errorText(e), { tone: 'bad' });
-          return changed();
+          return settle();
         }
       }
       // First away from the page, then everything is read anew: it would only find that this one is missing.
       await go(`/staff/data/${place.country}`, { replace: true, force: true });
-      changed();
+      settle();
       toast(t('i_delete_done', { name }), { tone: 'ok' });
     });
   };

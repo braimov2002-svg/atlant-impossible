@@ -161,7 +161,7 @@ describe('the conversation', () => {
 });
 
 describe('who hears of a message', () => {
-  it('the student hears from the agency, our staff from the student', async () => {
+  it('the student hears from our office, our staff from the student', async () => {
     await answer(`Birinchi qator.\nIkkinchi 🙂${'x'.repeat(200)}`);
     const text = `Birinchi qator. Ikkinchi 🙂${'x'.repeat(114)}`;
     expect([...text]).toHaveLength(140);

@@ -53,7 +53,7 @@ export const fields = dict({
   'extra.studied_in': ["Oldingi o'qish tili", 'Язык прежней учёбы', 'Language of earlier studies'],
   'extra.savings': ['Bank hisobidagi pul', 'Деньги на банковском счёте', 'Money in a bank account'],
   'extra.grant': ['Grant', 'Грант', 'Grant'],
-  'extra.ready': ['Tayyor hujjatlar', 'Готовые документы', 'Papers that are ready'],
+  'extra.ready': ['Tayyor hujjatlar', 'Готовые документы', 'Documents that are ready'],
   'extra.work_years': ['Ish tajribasi', 'Опыт работы', 'Work experience'],
   'extra.gap_years': ["O'qishdagi tanaffus", 'Перерыв в учёбе', 'Break in studies'],
 });

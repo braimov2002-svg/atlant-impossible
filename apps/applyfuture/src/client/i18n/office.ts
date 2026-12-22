@@ -5,9 +5,9 @@ import { dict } from './index';
 
 /** The phone's way to everything that has no place in the bar at the bottom. */
 export const more = dict({
-  requests_sub: ["Talabalar so'ragan, bizda hali yo'q universitetlar", 'Университеты, о которых просят студенты, а у нас их ещё нет', 'Universities students ask for and we do not have yet'],
+  requests_sub: ["Talabalar qidirib topmagan muassasalar", 'Учебные заведения, которые студенты искали и не нашли', 'Institutions students looked for and did not find'],
   universities_sub: ['Talablari, narxlari va muddatlari', 'Требования, цены и сроки', 'Requirements, prices and deadlines'],
-  catalog_sub: ["Universitetlar: ro'yxatni to'ldirish va tekshirish", 'Университеты: пополнить и проверить список', 'Universities: add to the list and check it'],
+  catalog_sub: ["Muassasa va dasturlarni kiritish, ma'lumotlarini tekshirish", 'Внести заведения и программы, проверить данные о них', 'Enter institutions and programmes, check the facts about them'],
   team_sub: ['Kim ishlaydi va nima qila oladi', 'Кто работает и что может делать', 'Who works here and what they can do'],
   log_sub: ['Kim, qachon, nima qilgani', 'Кто, когда и что сделал', 'Who did what, and when'],
   agency: ['Ofis sozlamalari', 'Настройки офиса', 'Office settings'],

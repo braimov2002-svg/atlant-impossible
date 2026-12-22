@@ -27,7 +27,7 @@ export default function Messages() {
   );
 }
 
-/** When an answer can be expected, as far as the agency has said when it works. */
+/** When an answer can be expected, as far as our working hours are known. */
 function Hours() {
   const t = useT(applications);
   const f = useFmt();

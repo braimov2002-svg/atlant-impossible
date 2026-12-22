@@ -16,9 +16,11 @@ const today = tashkentToday();
 const month = (n: number) => addDays(today, n).slice(0, 7);
 let n = 0;
 
-/** A program whose dates are always ahead of today. */
-const live = (over = {}) =>
-  program({ intakes: [{ term: month(200), open: addDays(today, -10), close: addDays(today, 60), result: addDays(today, 90), sure: true, proof: sure() }], ...over });
+/** A program whose dates are always ahead of today; somebody has looked at them today. */
+const live = (over = {}) => {
+  const p = program({ intakes: [{ term: month(200), open: addDays(today, -10), close: addDays(today, 60), result: addDays(today, 90), sure: true, proof: sure() }], ...over });
+  return { ...p, intakes: p.intakes.map((i) => ({ ...i, proof: sure(0, today) })) };
+};
 
 async function doc(userId: number, type: DocType, part = 'main', lang = '', status = 'uploaded') {
   const bytes = new TextEncoder().encode('%PDF-1.4 sinov');
@@ -164,7 +166,7 @@ describe('a start that has closed', () => {
 
   it('for the citizens of one country, who have days and papers of their own, may still be open for the others', async () => {
     const [soon, next] = [month(200), month(400)];
-    const round = (term: string, close: number) => ({ term, close: addDays(today, close), sure: true });
+    const round = (term: string, close: number) => ({ term, close: addDays(today, close), sure: true, proof: sure(0, today) });
     const paper = (type: DocType) => ({ type, required: true });
     const offer = (all: number, uz: number) =>
       [live({ intakes: [round(soon, all), round(next, 300)], docs: [paper('passport')], only: { UZ: { intakes: [round(soon, uz), round(next, 250)], docs: [paper('passport'), paper('cv')] } } })];

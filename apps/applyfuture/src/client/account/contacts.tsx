@@ -3,7 +3,7 @@ import { account } from '../i18n/account';
 import type { IconName } from '../ui/icons';
 import { Icon, Rows } from '../ui/kit';
 
-/** The ways to reach our staff, as far as the agency has filled them in. */
+/** The ways to reach our staff, as far as the office settings name them. */
 export function Contacts() {
   const { org } = useApp();
   const t = useT(account);

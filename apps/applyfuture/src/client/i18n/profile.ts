@@ -62,7 +62,7 @@ export const profile = dict({
   school: ['Maktab', 'Школа', 'School'],
   uni: ['Universitet', 'Университет', 'University'],
   uni_needed: ['Magistratura va doktoranturaga qabulda shu javoblarga qaraladi.', 'На эти ответы смотрят при приёме в магистратуру и докторантуру.', "Universities look at these answers for a master's or a PhD."],
-  besides: ['Hujjatlar va tajriba', 'Документы и опыт', 'Papers and experience'],
+  besides: ['Hujjatlar va tajriba', 'Документы и опыт', 'Documents and experience'],
   uni_drop: ["Universitet haqidagi javoblar o'chirilsinmi?", 'Удалить ответы об университете?', 'Delete your answers about the university?'],
 
   // certificates
@@ -119,7 +119,7 @@ export const profile = dict({
     'Less than a year is left. Think about renewing it so that it lasts until your visa.',
   ],
   extra: ['Yana 3 ta ixtiyoriy savol', 'Ещё 3 необязательных вопроса', '3 more optional questions'],
-  native_hint: ['Hujjatlardagi yozuv bilan solishtirish uchun.', 'Чтобы сверить с написанием в документах.', 'To compare it with your papers.'],
+  native_hint: ['Hujjatlardagi yozuv bilan solishtirish uchun.', 'Чтобы сверить с написанием в документах.', 'To compare it with your documents.'],
   birth_place_hint: ["Pasportdagidek. Viza anketasida so'raladi.", 'Как в паспорте. Спрашивают в анкете на визу.', 'As in the passport. Visa forms ask for it.'],
   phone_hint: ["Arizangiz bo'yicha shu raqamga qo'ng'iroq qilamiz.", 'По этому номеру мы звоним о вашей заявке.', 'We call this number about your application.'],
   address_eg: ["Tuman, ko'cha, uy", 'Район, улица, дом', 'District, street, house'],

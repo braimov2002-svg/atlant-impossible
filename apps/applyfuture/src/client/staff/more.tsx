@@ -28,11 +28,12 @@ export default function More() {
     <Page title={t('more')} width="narrow">
       <Rows label={t('more')}>
         {place('/staff/requests', 'question', t('requests'), t('requests_sub'), pulse?.requests)}
-        {admin ? place('/staff/catalog', 'buildings', t('catalog'), t('catalog_sub')) : place('/study', 'buildings', t('universities'), t('universities_sub'))}
+        {place('/staff/data', 'database', t('catalog'), t('catalog_sub'))}
+        {place('/study', 'buildings', t('universities'), t('universities_sub'))}
         {admin && (
           <>
             {place('/staff/team', 'users-three', t('team'), t('team_sub'))}
-            <Row to={troubles?.length ? '/staff/agency?part=links' : '/staff/agency'} lead={<Icon name="gear" size={26} />} title={t('agency')} sub={t('agency_sub')}>
+            <Row to={troubles?.length ? '/staff/office?part=links' : '/staff/office'} lead={<Icon name="gear" size={26} />} title={t('agency')} sub={t('agency_sub')}>
               {!!troubles?.length && <Mark tone="warn">{t('agency_bad')}</Mark>}
             </Row>
             {place('/staff/log', 'list-checks', t('log'), t('log_sub'))}

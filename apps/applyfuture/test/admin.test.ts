@@ -294,7 +294,7 @@ describe('settings', () => {
     expect(await logs()).toMatchObject([{ action: 'settings', ref: 'rules' }]);
   });
 
-  it('the agency always has a name: it is the title of our messages', async () => {
+  it('the office always has a name: it is the title of our messages', async () => {
     for (const name of ['', '  ', null, { uz: 'Atlant' }]) expect(await save({ org: { name, phone: '1' } })).toEqual({ status: 400, body: { error: 'required:name' } });
     expect(await getSettings(env.DB)).toEqual(DEFAULTS);
   });

@@ -22,6 +22,12 @@ function zonesOf(code: string): string[] {
     return [];
   }
 }
+/** Of several the easternmost: a closing day ends there first. */
+const eastOf = (zones: string[]) => {
+  const now = new Date();
+  const clock = (zone: string) => now.toLocaleString('sv-SE', { timeZone: zone });
+  return zones.reduce((a, b) => (clock(b) > clock(a) ? b : a), zones[0] ?? '');
+};
 const timeIn = (zone: string) => new Date().toLocaleTimeString('en-GB', { timeZone: zone, hour: '2-digit', minute: '2-digit' });
 /** 'EUR' → "EUR, euro" */
 function moneyName(code: string, lang: Lang) {
@@ -32,7 +38,7 @@ function moneyName(code: string, lang: Lang) {
 const NAMES = { en: 'name_en', uz: 'name_uz', ru: 'name_ru' } as const;
 const named = (code: string) => ({
   code, ...(Object.fromEntries(LANGS.map((l) => [NAMES[l], code && countryName(code, l)])) as Record<(typeof NAMES)[Lang], string>),
-  zone: zonesOf(code).length === 1 ? zonesOf(code)[0] : '',
+  zone: eastOf(zonesOf(code)),
 });
 
 export function CountrySheet({ all, country, code = '', onClose }: { /** Those that are there already. */ all: DataCountry[]; /** The one to correct; left out – a new one. */ country?: DataCountry; /** The new one to begin with. */ code?: string; onClose: () => void }) {
@@ -87,7 +93,7 @@ export function CountrySheet({ all, country, code = '', onClose }: { /** Those t
           options={[...CURRENCIES].sort().map((c) => ({ value: c, label: moneyName(c, lang) }))}
         />
         <Select
-          label={t('f_time_zone')} hint={value.zone ? t('dl_there_now', { time: timeIn(value.zone) }) : own.length > 1 ? t('dl_h_zones') : undefined} error={bad('zone')} value={value.zone} onChange={(zone) => set({ zone })}
+          label={t('f_time_zone')} hint={[own.length > 1 && t('dl_h_zones'), value.zone && t('dl_there_now', { time: timeIn(value.zone) })].filter(Boolean).join(' ')} error={bad('zone')} value={value.zone} onChange={(zone) => set({ zone })}
           options={zones.map((z) => ({ value: z, label: z.replaceAll('_', ' ') }))}
         />
         <Select label={t('f_wave')} hint={t('dl_h_wave')} options={waves} empty={false} value={value.wave} onChange={(wave) => set({ wave })} />

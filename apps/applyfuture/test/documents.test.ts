@@ -436,7 +436,8 @@ describe('uploading while something else happens', () => {
     const s = await learner();
     const file = pdf();
     const body = file.stream().pipeThrough(new TransformStream({ flush: erase(s) }));
-    const headers = { 'x-size': String(file.size), cookie: `apply_s=${s.c.jar.get('apply_s')}` };
+    // As a browser sends it: with its length, so that it is read by the route itself and not before the sign-in.
+    const headers = { 'x-size': String(file.size), 'content-length': String(file.size), cookie: `apply_s=${s.c.jar.get('apply_s')}` };
     const res = await app.request('http://test/api/files', { method: 'POST', headers, body, duplex: 'half' } as RequestInit, env);
     expect({ status: res.status, body: await res.json() }).toEqual(NOT_FOUND);
     // Between looking and writing.

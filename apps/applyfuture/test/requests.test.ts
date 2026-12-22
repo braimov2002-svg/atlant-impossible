@@ -242,7 +242,7 @@ describe('requests', () => {
     await env.DB.prepare(`UPDATE requests SET answered_at = datetime('now', '-1 day') WHERE id = ?`).bind(c).run();
     const list = async (query = '') => (await staff.c('GET', `/staff/requests${query}`)).body.requests as UniRequest[];
     expect((await list()).map((r) => r.id)).toEqual([a, d]);
-    expect((await list('?status=open')).map((r) => r.student)).toEqual([{ id: s.id, name: 'Malika Karimova' }, { id: other.id, name: 'Sardor Aliyev' }]);
+    expect((await list('?status=open')).map((r) => r.student)).toEqual([{ id: s.id, name: 'Malika Karimova', lang: 'uz' }, { id: other.id, name: 'Sardor Aliyev', lang: 'uz' }]);
     expect((await list('?status=done')).map((r) => r.id)).toEqual([c]);
     expect((await list('?status=declined')).map((r) => r.id)).toEqual([b]);
     expect((await list('?status=all')).map((r) => r.id)).toEqual([a, d, b, c]);

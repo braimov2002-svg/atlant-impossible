@@ -110,7 +110,7 @@ const pub = dict({
   privacy: ["Shaxsiy ma'lumotlar", 'Персональные данные', 'Privacy'],
   terms: ['Shartlar', 'Условия', 'Terms'],
 });
-/** Pages before signing in: a head with the sign and the languages, a foot with the agency's contacts. */
+/** Pages before signing in: a head with the sign and the languages, a foot with our contacts. */
 export function PublicShell({ children, bare }: { children: ReactNode; /** No «sign in» in the head: this is the sign-in page itself. */ bare?: boolean }) {
   const { org, user } = useApp();
   const t = useT(pub);

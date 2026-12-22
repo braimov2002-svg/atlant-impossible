@@ -4,12 +4,13 @@ import type { DataCountry, DataDesk } from '../../../shared/types';
 import { useApp, useMe } from '../../context';
 import { useGet } from '../../data';
 import { line } from '../../places/words';
-import { go, Link, setQuery, useRoute } from '../../router';
+import { Link, setQuery, useRoute } from '../../router';
 import { Btn, CopyBtn, Empty, Flag, Icon, Meter, Page, Row, Rows, Section, Show } from '../../ui/kit';
 import { useMedia } from '../../ui/media';
 import { useWords } from './facts';
 import { allLack, coverOf, isEmpty, lacksOf, reportOf, StateMark, sumOf } from './lists/country';
 import { CountrySheet } from './lists/country-form';
+import { None, press } from './lists/table';
 
 export default function Overview() {
   const { t } = useWords();
@@ -80,20 +81,22 @@ function Progress({ list }: { list: DataCountry[] }) {
   return (
     <Section title={t('dl_far')} action={<CopyBtn text={reportOf(list, words)}>{t('dl_copy_report')}</CopyBtn>}>
       <div className="panel dl-far">
-        <div>
-          <p className="dl-sum"><b className="figure">{f.num(all.institutions)}</b> {t('dl_sum_places', { n: all.institutions })}</p>
-          {all.lists > 0 && <Meter value={all.entered} max={all.listed} label={t('dl_of_lists', { x: all.entered, n: all.listed, m: all.lists })} />}
-          <p>{all.lists ? t('dl_of_lists', { x: all.entered, n: all.listed, m: all.lists }) : t('dl_no_lists')}</p>
-          <p className="muted">{t('dl_published_seen', { n: all.published, m: all.active })}</p>
-        </div>
-        <div>
-          <p className="dl-sum"><b className="figure">{f.num(all.programs)}</b> {t('dl_sum_programs', { n: all.programs })}</p>
-          {all.programs > 0 && <Meter value={all.confirmed} max={all.programs} label={t('dl_confirmed_of', { n: all.programs, x: all.confirmed })} />}
-          <p>{all.programs ? t('dl_confirmed_of', { n: all.programs, x: all.confirmed }) : t('dl_no_programs_yet')}</p>
-        </div>
-        <div>
-          <h3 className="h3">{t('dl_lacks')}</h3>
-          {lacks.length ? <ul className="dl-lacks">{lacks.map((x) => <li key={x}>{x}</li>)}</ul> : <p>{t('dl_lacks_none')}</p>}
+        <div className="dl-far-in">
+          <div>
+            <p className="dl-sum"><b className="figure">{f.num(all.institutions)}</b> {t('dl_sum_places', { n: all.institutions })}</p>
+            {all.lists > 0 && <Meter value={all.entered} max={all.listed} label={t('dl_of_lists', { x: all.entered, n: all.listed, m: all.lists })} />}
+            <p>{all.lists ? t('dl_of_lists', { x: all.entered, n: all.listed, m: all.lists }) : t('dl_no_lists')}</p>
+            <p className="muted">{t('dl_published_seen', { n: all.published, m: all.active })}</p>
+          </div>
+          <div>
+            <p className="dl-sum"><b className="figure">{f.num(all.programs)}</b> {t('dl_sum_programs', { n: all.programs })}</p>
+            {all.programs > 0 && <Meter value={all.confirmed} max={all.programs} label={t('dl_confirmed_of', { n: all.programs, x: all.confirmed })} />}
+            <p>{all.programs ? t('dl_confirmed_of', { n: all.programs, x: all.confirmed }) : t('dl_no_programs_yet')}</p>
+          </div>
+          <div>
+            <h3 className="h3">{t('dl_lacks')}</h3>
+            {lacks.length ? <ul className="dl-lacks">{lacks.map((x) => <li key={x}>{x}</li>)}</ul> : <p>{t('dl_lacks_none')}</p>}
+          </div>
         </div>
       </div>
     </Section>
@@ -109,8 +112,6 @@ function useWaves(list: DataCountry[]) {
   return waves.map((n) => [n, list.filter((c) => c.wave === n).sort((a, b) => f.text(a.name).localeCompare(f.text(b.name), lang))] as const);
 }
 const Countries = ({ list }: { list: DataCountry[] }) => (useMedia('(min-width: 1024px)') ? <Table list={list} /> : <Lines list={list} />);
-
-const None = () => <><span className="muted" aria-hidden="true">–</span><span className="sr">0</span></>;
 
 function Table({ list }: { list: DataCountry[] }) {
   const words = useWords();
@@ -132,13 +133,7 @@ function Table({ list }: { list: DataCountry[] }) {
             {countries.map((c) => {
               const to = `/staff/data/${c.code}`;
               return (
-                // The name is the link; a press anywhere else in the line does the same, unless words are being selected.
-                <tr
-                  key={c.code} onClick={(e) => {
-                    if ((e.target as Element).closest('a') || getSelection()?.toString()) return;
-                    e.ctrlKey || e.metaKey ? window.open(to) : void go(to);
-                  }}
-                >
+                <tr key={c.code} onClick={press(to)}>
                   <td><Link className="dl-name" to={to}><Flag country={c.code} />{f.text(c.name)}</Link><span className="dl-tight"><StateMark state={c.state} /></span></td>
                   <td className="dl-room"><StateMark state={c.state} /></td>
                   <td>
@@ -172,11 +167,11 @@ function Lines({ list }: { list: DataCountry[] }) {
           <Rows label={t('dl_wave', { n: wave })}>
             {countries.map((c) => (
               <Row
-                key={c.code} to={`/staff/data/${c.code}`} lead={<Flag country={c.code} />} title={f.text(c.name)} end={<StateMark state={c.state} />}
+                key={c.code} to={`/staff/data/${c.code}`} lead={<Flag country={c.code} />} title={<span className="dl-title"><span>{f.text(c.name)}</span><StateMark state={c.state} /></span>}
                 sub={!isEmpty(c) && line([coverOf(c, words), c.institutions > 0 && t('dl_published_n', { n: c.published })])}
               >
                 {c.programs > 0 && <span className="row-sub">{t('dl_programs_n', { n: c.programs, m: c.confirmed })}</span>}
-                {lacksOf(c, words).length > 0 && <span className="row-sub">{t('dl_lacks')}: {lacksOf(c, words).join(', ')}</span>}
+                {!isEmpty(c) && lacksOf(c, words).length > 0 && <span className="row-sub">{t('dl_lacks')}: {lacksOf(c, words).join(', ')}</span>}
                 {c.watching > 0 && <span className="row-sub">{t('dl_watching_n', { n: c.watching })}</span>}
               </Row>
             ))}

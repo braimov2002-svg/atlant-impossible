@@ -1,8 +1,10 @@
 // Addresses inside the desk of one institution, and what its parts work out of the same data.
-import type { Program, Proof } from '../../../../shared/catalog';
+import { FRESH_MONTHS, type Program, type Proof } from '../../../../shared/catalog';
+import { addMonths } from '../../../../shared/dates';
 import { doubtOf } from '../../../../shared/judge';
 import type { DataFact, DataInstitution } from '../../../../shared/types';
 import { qs } from '../../../api';
+import { keyOf } from '../facts/desk';
 
 export const VIEWS = ['pages', 'programs', 'general', 'reports'] as const;
 export type View = (typeof VIEWS)[number];
@@ -13,13 +15,23 @@ export const deskOf = (id: number, at: { view?: View; source?: string; program?:
 export const NOWHERE = 'none';
 /** What `program` is in the address of what holds for the whole institution. */
 export const WHOLE = 'all';
+/** The address names a page, a programme or a fact, and it is there: a colleague may have deleted it since. */
+export function isThere(x: Pick<DataInstitution, 'sources' | 'accreditations' | 'programs'>, view: View, query: URLSearchParams): boolean {
+  const [source, program, fact] = ['source', 'program', 'fact'].map((k) => query.get(k));
+  const facts = [...x.accreditations, ...x.programs, ...x.programs.flatMap((p) => p.facts)];
+  if (view !== 'pages' && view !== 'programs') return false;
+  if (fact && facts.some((y) => keyOf(y) === fact)) return true;
+  return view === 'programs'
+    ? program === WHOLE || x.programs.some((p) => String(p.id) === program)
+    : source === NOWHERE ? facts.some((y) => !y.source_id) : x.sources.some((s) => String(s.id) === source);
+}
 
 // --- what still keeps students from seeing it ---------------------------------------
 
 export interface Need {
   key: DataInstitution['blocks'][number];
-  /** `none`: nothing is entered. `draft`: it waits to be compared. `old`: compared too long ago. `over`: its term has run out. `unsaid`: the page does not say it. */
-  why: 'none' | 'draft' | 'old' | 'over' | 'unsaid' | 'closed';
+  /** `none`: nothing is entered. `draft`: it waits to be compared. `old`: compared too long ago. `marked`: somebody marked it as out of date. `over`: its term has run out. `unsaid`: the page does not say it. */
+  why: 'none' | 'draft' | 'old' | 'marked' | 'over' | 'unsaid' | 'closed';
   /** Where one goes on: the row to compare. */
   fact?: DataFact;
   n: number;
@@ -32,8 +44,9 @@ export function needsOf(x: Pick<DataInstitution, 'blocks' | 'accreditations' | '
     const drafts = rows.filter((y) => y.state === 'draft');
     if (drafts.length) return { key, why: 'draft', fact: drafts[0], n: drafts.length };
     const told = rows.find((y) => y.row.said !== false);
-    if (told) return { key, why: (told.row.valid_until as string | null) && (told.row.valid_until as string) < today ? 'over' : 'old', fact: told, n: 1 };
-    return { key, why: rows.length ? 'unsaid' : 'none', n: 0 };
+    if (!told) return { key, why: rows.length ? 'unsaid' : 'none', n: 0 };
+    const until = told.row.valid_until as string | null | undefined;
+    return { key, why: until && until < today ? 'over' : told.checked_at && addMonths(told.checked_at, FRESH_MONTHS) < today ? 'old' : 'marked', fact: told, n: 1 };
   });
 }
 

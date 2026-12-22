@@ -1,6 +1,6 @@
 // The calendar of an institution: which round is open, by when things have to be ready, what a
 // year costs in dollars, how long a certificate holds. Whether somebody can get in is in judge.ts.
-import { tuitionOf, type Intake, type Program } from './catalog.ts';
+import { isStale, tuitionOf, type Intake, type Program } from './catalog.ts';
 import { addDays, addWorkDays } from './dates.ts';
 import { isUpper, TESTS, type Currency, type TestKey } from './names.ts';
 import type { Cert, Profile } from './profile.ts';
@@ -50,6 +50,8 @@ export const isOpen = (i: Pick<Intake, 'term' | 'close' | 'soft' | 'docs_by' | '
 export const isSilent = (i: Intake) => !i.rolling && ![i.open, i.close, i.docs_by, i.result, i.start].some(Boolean);
 /** The day that really counts now: a recommended one that has passed no longer does. */
 export const closeOf = (i: Pick<Intake, 'close' | 'soft'> | null | undefined, today: string) => (!i?.close || (i.soft && i.close < today) ? null : i.close);
+/** Its days are confirmed, and somebody has looked at them lately enough: else they are told as days that may have changed. */
+export const isSure = (i: Pick<Intake, 'sure' | 'proof'> | null | undefined, today: string) => !!i?.sure && !isStale(i.proof, today);
 /** The last day an application may leave us: the closing day, or earlier where the papers themselves have to arrive. */
 export function outBy(program: Partial<Pick<Program, 'docs' | 'method'>>, i: Pick<Intake, 'close' | 'soft' | 'docs_by'> | null | undefined, today: string, rules: Rules): string | null {
   const close = closeOf(i, today);

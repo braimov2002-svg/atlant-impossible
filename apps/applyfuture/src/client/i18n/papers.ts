@@ -81,7 +81,7 @@ export const papers = dict({
   g_school: ["Ta'lim", 'Образование', 'Education'],
   g_language: ['Til', 'Язык', 'Language'],
   g_money: ['Moliya va oila', 'Финансы и семья', 'Money and family'],
-  g_letters: ['Xatlar va boshqalar', 'Письма и другое', 'Letters and other papers'],
+  g_letters: ['Xatlar va boshqalar', 'Письма и другое', 'Letters and other documents'],
   valid: ['{day}gacha amal qiladi', 'Действует до {day}', 'Valid until {day}'],
   ends: ['Muddati yaqinda tugaydi: {day}', 'Срок скоро истечёт: {day}', 'Expires soon: {day}'],
   ends_early: ["Muddati {day} kuni, o'qish boshlanmasdan tugaydi", 'Срок истечёт {day}, до начала учёбы', 'Expires on {day}, before studies begin'],

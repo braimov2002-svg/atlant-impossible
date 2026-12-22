@@ -59,7 +59,7 @@ export default {
     const p = await t.guest();
     const all = (await t.catalog(p)).universities.flatMap((u) => u.programs).length;
     await p.open('/');
-    await heading(p, 'Qayerga kira olasiz?');
+    await heading(p, 'Qayerga topshira olasiz?');
     let before = await counted(p);
     t.check(!(await told(p)).length && !before.a && !before.b && before.c === all, `before anybody has said a word: ${JSON.stringify(before)} of ${all}`);
     t.check(!(await p.page.locator('.la .fr').count()), 'programmes are near to somebody who has said nothing');

@@ -20,6 +20,7 @@ export const answers = dict({
   countries_short: ['Davlatlar', 'Страны', 'Countries'],
   to_study: ['Natijalarga qaytish', 'Вернуться к результатам', 'Back to the results'],
   to_place: ['Universitetga qaytish', 'Вернуться к университету', 'Back to the university'],
+  to_program: ['Dasturga qaytish', 'Вернуться к программе', 'Back to the programme'],
   to_app: ['Arizaga qaytish', 'Вернуться к заявке', 'Back to the application'],
   to_before: ['Oldingi sahifaga qaytish', 'Вернуться на прежнюю страницу', 'Back to the page before'],
   back_short: ['Qaytish', 'Вернуться', 'Go back'],
@@ -92,7 +93,7 @@ export const answers = dict({
   year_will: ['Qaysi yili tugatasiz?', 'В каком году вы окончите?', 'Which year will you finish?'],
   year_any: ['Qaysi yili tugatgansiz yoki tugatasiz?', 'В каком году вы окончили или окончите?', 'Which year did you finish, or will you finish?'],
   q_grade: ["O'rtacha bahoyingiz qancha?", 'Какой у вас средний балл?', 'What is your average mark?'],
-  grade_hint: ["Hujjatingizdagi tizimda yozing: o'girib o'tirish shart emas.", 'Пишите в той системе, что в вашем документе: переводить не нужно.', 'Use the scale on your own papers: there is no need to convert it.'],
+  grade_hint: ["Hujjatingizdagi tizimda yozing: o'girib o'tirish shart emas.", 'Пишите в той системе, что в вашем документе: переводить не нужно.', 'Use the scale on your own documents: there is no need to convert it.'],
 
   // 2. what you want
   q_level: ["Qaysi darajada o'qimoqchisiz?", 'На каком уровне хотите учиться?', 'What level do you want to study at?'],
@@ -173,7 +174,7 @@ export const answers = dict({
   ],
 
   // 5. papers and experience
-  q_ready: ['Qaysi hujjatlaringiz tayyor?', 'Какие документы у вас готовы?', 'Which papers do you have ready?'],
+  q_ready: ['Qaysi hujjatlaringiz tayyor?', 'Какие документы у вас готовы?', 'Which documents do you have ready?'],
   ready_hint: ["Hozir qo'lingizda borini belgilang.", 'Отметьте то, что уже есть на руках.', 'Tick what you have in hand now.'],
   ready_none: ['Hali hech qaysisi', 'Пока ничего', 'None of them yet'],
   q_work: ['Ish tajribangiz bormi?', 'Есть ли у вас опыт работы?', 'Do you have work experience?'],
@@ -194,6 +195,9 @@ export const answers = dict({
     'Сейчас они есть только на этом устройстве. После регистрации они будут и в телефоне, и на компьютере.',
     'Right now they are only on this device. With an account you have them on your phone and on your computer.',
   ],
+  forget: ["Javoblarni o'chirish", 'Удалить ответы', 'Delete the answers'],
+  forget_ask: ["Javoblaringiz shu qurilmadan o'chirilsinmi?", 'Удалить ваши ответы с этого устройства?', 'Delete your answers from this device?'],
+  forgotten: ["Javoblar o'chirildi", 'Ответы удалены', 'The answers are deleted'],
 
   // our staff
   staff_title: ['Anketa', 'Анкета', 'Questionnaire'],
@@ -213,14 +217,14 @@ export const steps = dict({
   goals: ['Nimani xohlaysiz', 'Чего вы хотите', 'What you want'],
   languages: ['Tillar', 'Языки', 'Languages'],
   money: ['Pul', 'Деньги', 'Money'],
-  papers: ['Hujjatlar va tajriba', 'Документы и опыт', 'Papers and experience'],
+  papers: ['Hujjatlar va tajriba', 'Документы и опыт', 'Documents and experience'],
 } satisfies Record<Step, readonly [string, string, string]>);
 export const steps_short = dict({
   you: ['Siz', 'Вы', 'You'],
   goals: ['Maqsad', 'Цель', 'Goal'],
   languages: ['Tillar', 'Языки', 'Languages'],
   money: ['Pul', 'Деньги', 'Money'],
-  papers: ['Hujjatlar', 'Документы', 'Papers'],
+  papers: ['Hujjatlar', 'Документы', 'Documents'],
 } satisfies Record<Step, readonly [string, string, string]>);
 
 /** What a question is about, for the list of those still open. */
@@ -242,7 +246,7 @@ export const asked = dict({
   budget: ['Yillik byudjet', 'Бюджет на год', 'Yearly budget'],
   grant: ['Grant', 'Грант', 'Grant'],
   savings: ["Bank hisobidagi pul", 'Деньги на счёте', 'Money in a bank account'],
-  ready: ['Tayyor hujjatlar', 'Готовые документы', 'Papers that are ready'],
+  ready: ['Tayyor hujjatlar', 'Готовые документы', 'Documents that are ready'],
   work: ['Ish tajribasi', 'Опыт работы', 'Work experience'],
   gap: ["O'qishdagi tanaffus", 'Перерыв в учёбе', 'Break in studies'],
 } satisfies Record<Question, readonly [string, string, string]>);

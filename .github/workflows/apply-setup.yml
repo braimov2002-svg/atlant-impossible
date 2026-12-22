@@ -27,7 +27,8 @@ jobs:
       matrix:
         include:
           - { name: Windows, os: windows-2025, args: --win }
-          - { name: macOS, os: macos-26, args: --mac }
+          # The Intel machines: the ARM ones were so busy that jobs were given up after 15 minutes.
+          - { name: macOS, os: macos-15-intel, args: --mac }
     env:
       # No Apple certificate: build.mac.identity "-" signs ad-hoc.
       CSC_IDENTITY_AUTO_DISCOVERY: 'false'

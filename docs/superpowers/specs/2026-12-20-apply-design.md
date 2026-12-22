@@ -86,7 +86,8 @@ Foydalanuvchi 2026-12-20 da tasdiqlagan.
   to'laydi yoki xodim yo'riqnoma beradi).
 - Viza arizasi, yotoqxona, aviabilet.
 - Universitetlar uchun alohida kabinet.
-- Mobil do'konlarga (App Store / Google Play) chiqarish — veb-ilova telefonda ishlaydi.
+- Mobil do'konlarga (App Store / Google Play) chiqarish. Telefon va kompyuter
+  ilovasi do'konsiz o'rnatiladi (pastda, «2026-12-22 qo'shimcha»).
 
 ## Muvaffaqiyatsizlik bo'lardi, agar
 
@@ -198,3 +199,82 @@ Mavjud `apps/dizel` va `apps/ombor` bilan bir xil:
 - Ekranlar ko'rinishi, ranglar.
 - Baza jadvallari tuzilishi.
 - Universitet katalogini boshlang'ich to'ldirish usuli (admin formasi yoki CSV import).
+
+## 2026-12-22 qo'shimcha: telefon va kompyuter ilovasi
+
+Foydalanuvchi 2026-12-22 da so'radi: «mukammal ilova, app va desktop uchun».
+Quyidagilar shu so'rovga javoban qabul qilingan qarorlar *(mening qarorlarim)*.
+
+### Qurilmalar
+
+| Qayerda | Qanday o'rnatiladi | Nima beradi |
+| --- | --- | --- |
+| **Android** | APK fayl yoki Chrome'dagi «O'rnatish» tugmasi | To'liq ekran, push-bildirishnoma, Telegramdan «Ulashish» orqali hujjat qo'shish, kamera bilan skaner |
+| **iPhone** | Safari → Ulashish → «Bosh ekranga» | To'liq ekran, push-bildirishnoma (iOS 16.4+), kamera bilan skaner |
+| **Windows / macOS** | O'rnatuvchi fayl (exe / dmg) | Alohida oyna, tizim bildirishnomasi, fayllarni sudrab tashlash |
+| **Brauzer** | Hech narsa | Hammasi |
+
+Bitta kod: hamma qurilma bitta saytni ochadi, yangilanish o'zi keladi.
+Talaba ekranlari avval telefon uchun, xodim ekranlari avval kompyuter uchun chiziladi;
+ikkalasi ham ikkala o'lchamda ishlaydi. Yorug' va qorong'i ko'rinish bor.
+
+### Kirish
+
+- **Email + parol** darhol ishlaydi. **Google bilan kirish** tugmasi foydalanuvchi
+  Google Cloud'da OAuth kalit yaratib, serverga qo'ygandan keyin paydo bo'ladi.
+- Google kompyuter dasturi ichidagi oynada kirishga ruxsat bermaydi, shuning uchun
+  desktop dastur kirishni oddiy brauzerda ochadi va `atlantapply://` orqali qaytadi
+  (bir martalik kod + maxfiy tekshiruv).
+- Tasdiqlanmagan email bilan ochilgan hisobga keyin shu email egasi Google orqali kirsa,
+  eski parol va sessiyalar bekor qilinadi (begona odam oldindan hisob ochib qo'ya olmaydi).
+- **Birinchi admin** faqat maxfiy o'rnatish kodi bilan yaratiladi. Sayt ochiq
+  turgani uchun «birinchi kirgan admin bo'ladi» qoidasi ishlatilmaydi.
+- Email ulanmagan paytda parolni unutgan talabaga admin bir martalik havola beradi.
+
+### «100%» masalasi
+
+Talaba har universitetda **rasmiy talablarning necha foizi bajarilganini** ko'radi
+(masalan «Talablar: 5 / 5»). Bu fakt, va'da emas; yonida doim «Yakuniy qaror
+universitetniki» turadi. «Ishonchli» belgisi faqat katalogdagi «yuqori qabul foizi»
+yoki platformaning o'z natijalari (kamida 5 ta natija, 80% dan ko'pi qabul) bo'lsa chiqadi.
+
+### Universitet muddati va bizning muddat
+
+Xodimga vaqt kerak (2 + 3 ish kuni). Shuning uchun talabaga asosiy sana sifatida
+**«Bizga … gacha yuboring»** ko'rsatiladi (universitet muddatidan 5 ish kuni oldin),
+universitetning o'z muddati yonida yoziladi. Bizning sana o'tib, universitetniki
+o'tmagan bo'lsa, yuborish mumkin, lekin «ulgurmasligimiz mumkin» ogohlantirishi chiqadi.
+
+### Holatlar
+
+`Tayyorlanmoqda → Tekshiruvda → Universitetga topshirildi → Asl hujjatlar pochtada →
+Ko'rib chiqilmoqda → Suhbat → Qabul qilindi / Rad etildi / Kutish ro'yxati → Taklif qabul qilindi`.
+
+Birinchi variantdagi «Yuborildi» ikkiga bo'lindi: «Tekshiruvda» (bizga keldi) va
+«Universitetga topshirildi». Aks holda talaba ariza universitetga yetib bordi deb
+o'ylab qoladi. Har holatda **navbat kimda** (sizda / xodimda / universitetda) va
+kutilayotgan sana yoziladi. «Tuzatish kerak» va «Bekor qilindi» holatlari ham bor.
+
+### Hujjatlar
+
+- Har hujjatning qismlari alohida: skan, apostil, tarjima (tili bilan).
+- Telefon kamerasi bilan bir necha betni suratga olib, bitta PDF qilish mumkin.
+- Fayllar serverda shifrlab saqlanadi (AES-GCM). R2 ombori hali yoqilmagan, shuning
+  uchun boshida bazaning o'zida turadi (bepul rejada 500 MB, taxminan 700 ta hujjat);
+  R2 yoqilsa yangi fayllar o'zi o'sha yerga tushadi.
+- Nomi ro'yxatda yo'q universitetni talaba yozib so'raydi; xodim katalogga qo'shsa,
+  talabaga xabar boradi.
+
+### Bildirishnoma
+
+Uch yo'l: ilova ichida, push (telefon va brauzer), email. Email domen ulanganda
+yoqiladi; push domensiz ham ishlaydi. Har kuni ertalab server muddatlarni tekshiradi
+va 14, 7, 3, 1 kun qolganda eslatadi; xodim kechiksa adminni ogohlantiradi.
+
+### Katalog
+
+Boshlang'ich to'plam rasmiy manbalardan yig'iladi: Koreya ~30, Yevropa ~30,
+Amerika ~14 universitet. Har universitetda manba havolalari va tekshirilgan sana bor.
+Topilmagan qiymat bo'sh qoladi va «aniqlanmagan» deb ko'rsatiladi, taxmin yozilmaydi.
+Taxminiy sanalar (o'tgan yilgi jadval bo'yicha) «taxminan» belgisi bilan chiqadi.
+Admin hammasini o'zgartira oladi; 90 kundan eski ma'lumot «qayta tekshiring» ro'yxatiga tushadi.

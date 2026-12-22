@@ -1,0 +1,45 @@
+# University catalog: one JSON file per university
+
+`catalog/<country code in lower case>/<slug>.json`, checked by
+`node scripts/check-catalog.mjs` (run it from `apps/apply`). The exact shape is
+`University` in `src/shared/catalog.ts`; all allowed codes are in `src/shared/names.ts`.
+
+## The rule above all others
+
+**Never guess.** Students decide where to spend their money and a year of their
+life from these numbers. Write a value only if a source states it. What no
+source states stays `null` (or out of the list) and the app says "not known".
+Leave out a wrong-looking number rather than "fixing" it.
+
+- Prefer the university's own site and its admission guide (PDF). `official: true`
+  marks such sources, and government ones. Agencies, blogs, aggregators and
+  Wikipedia are `official: false`.
+- `confidence: "official"` only if tuition, tests and dates of that program come
+  from official sources. Otherwise `"secondary"`.
+- `checked_at` is the day you checked.
+
+## Fields people get wrong
+
+| Field | How to fill it |
+| --- | --- |
+| `programs` | One entry per *route a student applies through*, not per major: e.g. `bachelor-en` (English track), `bachelor-ko` (Korean track), `master-en`, `language`. Split only when requirements, price or dates differ. Usually 2–5 entries. |
+| `majors` | Official English names of majors in that route, the main ones (up to about 30). |
+| `fields` | Codes of the fields those majors fall into. Used by the search filter. |
+| `tuition` | For an international student. `min`/`max` across majors, `per` as the university charges it (`semester`, `year`, `term` for language courses, `total`). `year` is the year the price is for. |
+| `fee` | Application fee. |
+| `min_grade` | Percent 0–100, **only if the university publishes a minimum**. Convert linearly from its scale (e.g. 2.5 of 4.0 → 62.5) and say the original in `notes`. |
+| `tests` | Any ONE of them is enough. Codes in `TESTS`. CEFR as numbers: B1=3, B2=4, C1=5. |
+| `tests_required` | `true` a certificate is a must; `false` one can apply without (say how in `tests_note`: own test, interview, condition before graduation); `null` the source does not say. |
+| `school_years` | Only when the country or university demands a number of years above 11 (Uzbek school is 11 years), e.g. Italy 12. |
+| `funds` | Balance to show in a bank account for the admission or the visa. |
+| `docs` | What the applicant hands in. `required: false` for "if you have it". `apostille`, `translate` (any one of the languages is enough), `original` (paper goes by post), `later` (not needed to submit, asked for afterwards). For bachelor's use `school_*`, for master's `uni_*`. |
+| `intakes` | Upcoming intakes only: studies starting in 2027 (and later, if announced). `sure: true` only for dates the university has announced for that very intake. If only last year's dates are known, move them by a year and set `sure: false`. If nothing is known, leave the list empty. |
+| `method` | `portal` the university's own online form (including UWAY / Jinhak), `national` a country-wide system (uni-assist, Studielink, Universitaly, OUAC, UCAS), `email`, `post`. |
+| `accept.high` | `true` only with a source that shows a high admission rate (say it in `accept.note`). Otherwise `false`. |
+| `flags` | Korea: `ieqas_degree` / `ieqas_language` if the school is on the Ministry of Education's current list of certified universities (degree / language course); `visa_restricted` if it is on the current list of schools with visa restrictions. |
+| `aliases` | How a student from Uzbekistan may type the name: Uzbek Latin and Cyrillic spellings, abbreviations, the local name without "University". |
+| `about` | One or two plain facts (where it is, what it is known for). No praise, no advertising. |
+
+Texts are `{ "uz": …, "ru": …, "en": … }`: Uzbek in Latin letters with plain
+apostrophes (`o'qish`), Russian, English. Uzbek is a must; write all three.
+Short and plain: the reader is a school leaver.

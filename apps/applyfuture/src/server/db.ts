@@ -2,6 +2,7 @@ import type { Context } from 'hono';
 import { HTTPException } from 'hono/http-exception';
 import { isDay } from '../shared/dates';
 import type { Lang } from '../shared/names';
+import { UNSEEN } from '../shared/profile';
 import type { Role } from '../shared/types';
 
 export type Bindings = {
@@ -92,11 +93,11 @@ export async function body(c: Ctx): Promise<Body> {
 export const cut = (s: string, max: number) => s.slice(0, max).replace(/[\ud800-\udbff]$/, '');
 
 export const text = (v: unknown, max = 300) =>
-  cut((typeof v === 'string' || typeof v === 'number' ? String(v) : '').trim().replace(/\s+/g, ' '), max);
+  cut((typeof v === 'string' || typeof v === 'number' ? String(v) : '').replace(UNSEEN, '').trim().replace(/\s+/g, ' '), max);
 
 /** Text that keeps its line breaks (messages, notes). */
 export const longText = (v: unknown, max = 4000) =>
-  cut((typeof v === 'string' ? v : '').replace(/\r\n?/g, '\n').replace(/[^\S\n]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim(), max);
+  cut((typeof v === 'string' ? v : '').replace(UNSEEN, '').replace(/\r\n?/g, '\n').replace(/[^\S\n]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim(), max);
 
 export function need(v: unknown, field: string, max = 300) {
   const s = text(v, max);

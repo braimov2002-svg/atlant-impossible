@@ -133,11 +133,13 @@ function applicationOf(apps: App[], words: string, senders: string[]): { app: Ap
   };
   const low = words.toLowerCase();
   const named = apps.filter((a) => mentions(low, a.app_number.trim().toLowerCase()));
-  const known = (app: App | null) => ({ app, sure: !!app });
-  if (named.length) return known(only(named));
   const domains = senders.map((s) => registrable(/@([^@\s>]+)$/.exec(s)?.[1] ?? '')).filter(Boolean);
-  const near = apps.filter((a) => domains.includes(siteOf(a.website)));
-  if (near.length) return known(only(near));
+  const near = (list: App[]) => list.filter((a) => domains.includes(siteOf(a.website)));
+  const known = (app: App | null) => ({ app, sure: !!app });
+  // Two universities may count alike: then the sender says which of them it is.
+  if (named.length) return known(only(named) ?? only(near(named)));
+  const theirs = near(apps);
+  if (theirs.length) return known(only(theirs));
   return { app: only(apps.filter((a) => a.away)), sure: false };
 }
 

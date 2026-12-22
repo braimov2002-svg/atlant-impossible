@@ -10,7 +10,7 @@ import { confirm, Menu, toast } from '../../ui/float';
 import { Choice, Icon } from '../../ui/kit';
 import { Dates } from './dates';
 import { moneyOf, nameFor, same, tidy, useDraft, useProgram, type Part } from './draft';
-import { At, CurrencyOf, Langs, Line, Money, Names, Num, One, Pick, Words } from './fields';
+import { At, CurrencyOf, Langs, Line, Money, Names, Num, One, Pick, Words, Wrong } from './fields';
 import { Needs } from './needs';
 import { Papers } from './papers';
 import { openFor, partOf, useSay, type Section } from './say';
@@ -27,7 +27,7 @@ function Drawer({ id, title, sum, wrong, children }: { id: Section; title: strin
         <button type="button" aria-expanded={on} aria-controls={body} onClick={() => flip(id)}>
           <span className="row-main">
             <span className="h3">{title}</span>
-            {!on && (wrong ? <span className="field-error"><Icon name="warning-circle/fill" size={18} />{t('fix', { n: wrong })}</span> : <span className="un-sum">{sum || t('empty')}</span>)}
+            {!on && (wrong ? <Wrong>{t('fix', { n: wrong })}</Wrong> : <span className="un-sum">{sum || t('empty')}</span>)}
           </span>
           <Icon name="caret-down" size={20} />
         </button>

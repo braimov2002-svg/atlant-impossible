@@ -255,7 +255,7 @@ export default {
 
     await a.type('Universitet nomi yoki shahar', u.name);
     await a.at(/q=/);
-    await a.press(`To‘g‘ri, tekshirdim: ${u.name}`);
+    await a.press(`Tekshirish: ${u.name}`);
     await sheet(a).getByText(/4\s000\sEUR/).waitFor();
     await sheet(a).getByRole('link', { name: /Admission Guide/ }).waitFor();
     await yes(a, 'To‘g‘ri, tekshirdim');
@@ -284,7 +284,7 @@ export default {
     await a.sees(/^Bu faylda universitetlar topilmadi/);
     await choose({ universities: [fresh, { ...own.data, city: 'Liepaja' }, wrong] });
     await a.sees('Faylda 3 ta universitet bor');
-    await a.sees('Xatosi bor 1 tasi yuklanmaydi');
+    await a.sees('1 tasida xato bor, ular yuklanmaydi');
     await sheet(a).getByText('Bu joyni to‘ldiring.').waitFor();
     await yes(a, '2 tasini yuklash');
     await a.sees('Fayl yuklandi');
@@ -299,7 +299,7 @@ export default {
     await a.press('Orqaga');
     await a.at(/^\/staff\/catalog\?q=/);
 
-    const [download] = await Promise.all([a.page.waitForEvent('download'), menu(a, 'Fayl bilan ishlash', 'Hammasini faylga saqlash')]);
+    const [download] = await Promise.all([a.page.waitForEvent('download'), menu(a, 'Fayl bilan ishlash', 'Faylga saqlash')]);
     const { universities } = JSON.parse(readFileSync(await download.path(), 'utf8'));
     t.check([fresh, own].every((u) => universities.some((x) => x.slug === u.slug)), 'the saved file is not whole');
     for (const u of [own, made]) await a.api('DELETE', u.file);
@@ -326,7 +326,7 @@ export default {
     await a.press('Dastur qo‘shish');
     for (const x of ['Bakalavr', 'Ingliz', 'IT va dasturlash']) await a.press(x);
     t.check((await at(a, 'programs[0].name.uz').inputValue()) === 'Bakalavr, ingliz tilida', 'the programme has not got its usual name');
-    await a.press(/^Izoh va ishonchlilik/);
+    await a.press(/^Izoh va ma’lumot manbai/);
     await a.press('Rasmiy sahifalardan');
     await a.press('Qo‘shish');
     await sheet(a).getByText(`${name} ro‘yxatga qo‘shilsinmi?`).waitFor();

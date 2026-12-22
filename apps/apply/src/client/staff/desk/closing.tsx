@@ -19,8 +19,8 @@ export function Closing({ list }: { list: Dashboard['closing'] }) {
   return (
     <Section title={t('closing')}>
       <ol className="route col dk-closing">
-        {[...days].map(([day, some]) => (
-          <li key={day} className={daysBetween(today, day) <= 3 ? 'now bad' : 'now'}>
+        {[...days].map(([day, some], n) => (
+          <li key={day} className={daysBetween(today, day) <= 3 ? 'now bad' : n ? 'next' : 'now'}>
             <span className="st-dot" aria-hidden />
             <p><b>{f.day(day)}</b> <span className="muted">{f.until(day)}</span></p>
             {some.map((x) => (

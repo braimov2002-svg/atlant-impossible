@@ -26,9 +26,8 @@ interface Ask { type: DocType | ''; note: string }
 function guess(a: AppDetail, to: Step): Form {
   const form = known(a);
   const today = tashkentToday();
-  const { apply_url, method, result_weeks } = a.full_program;
+  const { result_weeks } = a.full_program;
   if (form.expected_on < today) form.expected_on = to === 'sent' && result_weeks ? addDays(today, result_weeks * 7) : '';
-  if (to === 'sent' && (method === 'portal' || method === 'national')) form.portal_url ||= apply_url ?? '';
   if (form.interview_at && msOf(form.interview_at) < Date.now()) form.interview_at = '';
   return form;
 }
@@ -121,7 +120,7 @@ export function StepSheet({ a, who, to, letter, onClose, onDone }: { a: AppDetai
         )}
         <Fields
           names={names} form={form} set={setForm} bad={early ? bad : undefined}
-          hint={{ expected_on: to === 'sent' && weeks ? t('h_weeks', { n: weeks }) : t('h_expected'), portal_password: t('h_password'), offer_until: t('h_offer'), interview_at: theirs, interview_place: t('h_place') }}
+          hint={{ portal_url: t('h_portal'), expected_on: to === 'sent' && weeks ? t('h_weeks', { n: weeks }) : t('h_expected'), portal_password: t('h_password'), offer_until: t('h_offer'), interview_at: theirs, interview_place: t('h_place') }}
         />
         <TextArea label={t(isFix ? 'l_fix' : to === 'rejected' ? 'l_reason' : odd ? 'l_why' : 'l_note')} optional={!mustNote} error={(early && noNote) || undefined} value={note} onChange={setNote} maxLength={2000} rows={3} />
         {isFix && <Asks list={asks} set={setAsks} bad={early ? badAsk : undefined} />}

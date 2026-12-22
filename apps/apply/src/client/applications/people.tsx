@@ -21,5 +21,12 @@ export function People({ a, ask }: { a: AppDetail; ask: () => void }) {
 
 export function Ask({ a, onClose }: { a: AppDetail; onClose: () => void }) {
   const t = useT(applications);
-  return <Sheet title={t('ask')} tall onClose={onClose}><div className="ap-ask"><Chat application={a.id} empty={t('ask_empty')} /></div></Sheet>;
+  return (
+    <Sheet title={t('ask')} onClose={onClose}>
+      <div className="ap-ask">
+        <p className="small muted clip">{t('ask_about', { uni: a.university.name })}</p>
+        <Chat application={a.id} empty={<p className="ap-hush">{t('ask_empty')}</p>} />
+      </div>
+    </Sheet>
+  );
 }

@@ -1,7 +1,9 @@
 // Everything that lies over the page: sheets, questions, short messages, menus.
 import { useEffect, useId, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
+import type { Lang } from '../../shared/names';
 import { useT } from '../context';
+import { translator } from '../i18n';
 import { common } from '../i18n/common';
 import { useGuard } from '../router';
 import { Btn, Icon, IconBtn, type Tone } from './kit';
@@ -123,13 +125,18 @@ export function Floats() {
   );
 }
 
-let words: (key: 'unsaved' | 'unsaved_hint' | 'leave' | 'stay') => string;
-const leave = () => confirm({ title: words('unsaved'), text: words('unsaved_hint'), yes: words('leave'), no: words('stay'), danger: true });
-/** While `dirty`, asks before the page is left: once, however many parts of it are not saved. */
+/** The question before typed words are lost; answers whether they may go. */
+export function mayLose() {
+  const t = translator<typeof common>(document.documentElement.lang as Lang, common);
+  return confirm({ title: t('unsaved'), text: t('unsaved_hint'), yes: t('leave'), no: t('stay'), danger: true });
+}
+/**
+ * While `dirty`, asks before the page is left: once, however many parts of it are not saved.
+ * What it gives back asks the same for a sheet that is about to close: `if (await free()) onClose()`.
+ */
 export function useUnsaved(dirty: boolean) {
-  const t = useT(common);
-  useEffect(() => void (words = t), [t]);
-  useGuard(dirty ? leave : null);
+  useGuard(dirty ? mayLose : null);
+  return async () => !dirty || mayLose();
 }
 
 // --- menu ----------------------------------------------------------------
@@ -138,6 +145,11 @@ export interface MenuItem { label: string; icon?: IconName; run: () => void; bad
 export function Menu({ label, icon = 'dots-three', items }: { label: string; icon?: IconName; items: (MenuItem | false | null | undefined)[] }) {
   const [open, setOpen] = useState(false);
   const box = useRef<HTMLDivElement>(null);
+  /** The focus goes back to the menu's own button: a sheet opened from here gives it back there. */
+  const shut = () => {
+    setOpen(false);
+    box.current?.querySelector('button')?.focus();
+  };
   useEffect(() => {
     if (!open) return;
     const buttons = () => [...box.current!.querySelectorAll<HTMLElement>('[role=menuitem]')];
@@ -146,10 +158,8 @@ export function Menu({ label, icon = 'dots-three', items }: { label: string; ico
     const key = (e: KeyboardEvent) => {
       const list = buttons();
       const at = list.indexOf(document.activeElement as HTMLElement);
-      if (e.key === 'Escape') {
-        setOpen(false);
-        box.current?.querySelector('button')?.focus();
-      } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      if (e.key === 'Escape') shut();
+      else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
         e.preventDefault();
         list[(at + (e.key === 'ArrowDown' ? 1 : -1) + list.length) % list.length]?.focus();
       }
@@ -167,7 +177,7 @@ export function Menu({ label, icon = 'dots-three', items }: { label: string; ico
       {open && (
         <div className="menu-list" role="menu">
           {items.map((x) => x && (
-            <button key={x.label} type="button" role="menuitem" className={x.bad ? 'bad' : ''} onClick={() => { setOpen(false); x.run(); }}>
+            <button key={x.label} type="button" role="menuitem" className={x.bad ? 'bad' : ''} onClick={() => { shut(); x.run(); }}>
               {x.icon && <Icon name={x.icon} size={20} />}{x.label}
             </button>
           ))}

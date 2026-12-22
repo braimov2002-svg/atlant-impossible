@@ -18,9 +18,9 @@ import { profile } from '../i18n/profile';
 import { useMatches } from '../matches';
 import { Link } from '../router';
 import { NumberField } from '../ui/fields';
-import { confirm } from '../ui/float';
+import { confirm, useUnsaved } from '../ui/float';
 import { Btn, Choice, DateField, ErrorLine, Icon, Input, Row, Rows, Select, stopAtWrong, Tick } from '../ui/kit';
-import { pathsOf, save, tell, useDraft, writing } from './draft';
+import { pathsOf, save, tell, useDraft } from './draft';
 import { FormSheet } from './sheet';
 
 export function Certs() {
@@ -82,10 +82,7 @@ function CertSheet({ old, onClose }: { old: Cert | null; onClose: () => void }) 
   const e = useT(errors);
   const say = useT(problems);
   const dirty = JSON.stringify(c) !== JSON.stringify(old ?? EMPTY);
-  useEffect(() => {
-    writing(dirty && !busy);
-    return () => writing(false);
-  }, [dirty, busy]);
+  const free = useUnsaved(dirty);
   const change = (some: Partial<typeof c>) => setC({ ...c, ...some });
   const whole = c.test !== '' && c.score !== null ? (c as Cert) : null;
   const wrong = whole ? profileProblems({ ...emptyProfile(), certs: [whole] }) : {};
@@ -111,7 +108,7 @@ function CertSheet({ old, onClose }: { old: Cert | null; onClose: () => void }) 
     if (await confirm({ title: t('drop_cert', { name: f.result(old!.test, old!.score) }), yes: t('remove'), danger: true })) void keep((list) => list.filter((x) => !same(x, old!)));
   };
   const close = async () => {
-    if (!dirty || (await confirm({ title: t('unsaved'), text: t('unsaved_hint'), yes: t('leave'), no: t('stay'), danger: true }))) onClose();
+    if (await free()) onClose();
   };
 
   const x = c.test ? TESTS[c.test] : null;

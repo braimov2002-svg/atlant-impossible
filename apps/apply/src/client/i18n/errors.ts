@@ -55,6 +55,7 @@ export const errors = dict({
   storage_key: ["Fayl kaliti serverda noto'g'ri. Biz bilan bog'laning.", 'На сервере неверный ключ файлов. Свяжитесь с нами.', 'The file key on the server is wrong. Contact us.'],
   too_many_files: ["Bir xatga ko'pi bilan 5 ta fayl biriktiriladi.", 'К письму можно приложить не более 5 файлов.', 'A letter can have 5 files at most.'],
   doc_used: ["Bu hujjat ariza bilan yuborilgan, uni o'chirib bo'lmaydi. Yangisiga almashtirish mumkin.", 'Документ отправлен с заявкой, удалить его нельзя. Можно заменить новым.', 'This document was sent with an application and cannot be deleted. You can replace it with a new one.'],
+  doc_judged: ["Bu hujjatni hamkasbingiz hozirgina baholadi. Yangi holatini ko'ring.", 'Коллега только что проверил этот документ. Посмотрите его новое состояние.', 'A colleague has just judged this document. Look at how it stands now.'],
   doc_replaced: ["Bu hujjat o'rniga yangisi yuklangan. Yangisini oching.", 'Вместо этого документа загружен новый. Откройте его.', 'A newer version of this document was uploaded. Open that one.'],
 
   // applications

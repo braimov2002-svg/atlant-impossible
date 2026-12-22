@@ -4,6 +4,7 @@ import { DOC_TYPES, type DocType } from '../../../shared/names';
 import { useFmt, useT } from '../../context';
 import { places } from '../../i18n/places';
 import { unis } from '../../i18n/universities';
+import { useCatalog } from '../../matches';
 import { useDraft, useProgram } from './draft';
 import { AddBy, At, Item, Langs, One, Words } from './fields';
 import { useSay } from './say';
@@ -20,6 +21,7 @@ export function Papers({ i }: { i: number }) {
   const say = useSay();
   const { p, put, at } = useProgram(i);
   const { flip } = useDraft();
+  const post = useCatalog().data?.rules.post_days;
   const free = (Object.keys(DOC_TYPES) as DocType[]).filter((x) => MANY.includes(x) || !p.docs.some((d) => d.type === x));
   const add = (type: string) => {
     put({ docs: [...p.docs, { type: type as DocType, required: true }] });
@@ -47,7 +49,7 @@ export function Papers({ i }: { i: number }) {
                 {!d.direct && (
                   <>
                     <One
-                      path={`${path}.original`} label={t('l_original')} hint={d.original === true ? t('h_original') : undefined} value={is(d.original)} onChange={(v) => change({ original: as<DocNeed['original']>(v) })}
+                      path={`${path}.original`} label={t('l_original')} hint={d.original === true && post ? t('h_original', { n: post }) : undefined} value={is(d.original)} onChange={(v) => change({ original: as<DocNeed['original']>(v) })}
                       options={[{ value: 'no', label: t('o_no') }, { value: 'yes', label: t('o_yes') }, { value: 'after', label: t('o_after') }]}
                     />
                     {DOC_TYPES[d.type].parts && (

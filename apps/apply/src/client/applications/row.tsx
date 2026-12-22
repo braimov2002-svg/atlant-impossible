@@ -9,11 +9,9 @@ import { useProfile } from '../matches';
 import { Row, StatusMark } from '../ui/kit';
 import { Route } from '../ui/line';
 import { Tile } from '../ui/tile';
-import { Day, isOver, useWhen } from './when';
+import { Day, turnOf, useWhen } from './when';
 
-const WHAT: Partial<Record<Status, keyof typeof applications>> = {
-  fix: 'w_fix', submitted: 'w_check', preparing: 'w_prepare', sent: 'w_answer', mailed: 'w_answer', review: 'w_answer', interview: 'w_interview', waitlist: 'w_place', accepted: 'w_offer',
-};
+const WHAT: Partial<Record<Status, keyof typeof applications>> = { fix: 'w_fix', interview: 'w_interview', accepted: 'w_offer' };
 
 export function AppLine({ a }: { a: AppRow }) {
   const t = useT(applications);
@@ -23,14 +21,14 @@ export function AppLine({ a }: { a: AppRow }) {
   const when = useWhen()(early ? { ...a, blocks: ['too_early'] } : a);
   const left = a.docs.total - a.docs.done;
   const lacks = profile ? missingFor(profile, { level: a.program.level, country: a.university.country }).length : 0;
-  const what = a.shut ? t(a.shut === 'gone' ? 'w_gone' : 'w_closed')
+  // Where somebody else is at work, its state and the day say enough.
+  const what = a.shut ? t(a.shut === 'gone' ? 'w_gone' : a.status === 'fix' ? 'closed_big' : 'w_closed')
     : early ? t('early_big')
     : a.status === 'draft' ? t(left ? 'w_papers' : lacks ? 'fields_big' : 'w_send', { n: left || lacks })
-    : isOver(a) && a.status === 'interview' ? t('w_answer')
-    : WHAT[a.status] && t(WHAT[a.status]!);
+    : turnOf(a) === 'student' && t(when?.tone === 'late' && a.status === 'accepted' ? 'offer_late_big' : WHAT[a.status]!);
   return (
     <Row
-      to={`/apps/${a.id}`} lead={<Tile word={a.university.slug} size={56} />} title={a.university.name} sub={<>{f.text(a.program.name)}, <span className="nowrap">{f.term(a.term)}</span></>}
+      to={`/apps/${a.id}`} lead={<Tile word={a.university.slug} size={56} />} title={a.university.name} sub={<>{f.text(a.program.name)}{a.term && <>, <span className="nowrap">{f.term(a.term)}</span></>}</>}
       end={
         <span className="ap-row">
           {(what || when) && <span className="ap-what">{what && <b>{what}</b>}{when && <Day when={when} />}</span>}

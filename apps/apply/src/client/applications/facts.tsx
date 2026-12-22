@@ -6,9 +6,10 @@ import { useFmt, useT } from '../context';
 import { invalidate, useAction } from '../data';
 import { applications } from '../i18n/applications';
 import { Link } from '../router';
-import { confirm, Sheet, toast, useUnsaved } from '../ui/float';
+import { Sheet, toast, useUnsaved } from '../ui/float';
 import { Letters } from '../ui/history';
 import { Btn, Choice, CopyBtn, ErrorLine, Facts, IconBtn, Input, Section, TextArea } from '../ui/kit';
+import { useChange } from './change';
 import { wasSent } from './when';
 
 const canEdit = (a: AppDetail) => a.status === 'draft' || a.status === 'fix';
@@ -17,19 +18,15 @@ export function About({ a }: { a: AppDetail }) {
   const t = useT(applications);
   const f = useFmt();
   const [editing, setEditing] = useState(false);
-  const { fee, tuition: price } = a.full_program;
-  const day = (d: string | null) => (d ? t(a.close_sure ? 'until' : 'until_about', { day: f.day(d) }) : t('unknown'));
-  const waits = canEdit(a) && !wasSent(a) && !a.shut;
+  const { fee, tuition } = a.full_program;
   return (
     <Section title={t('about')} action={canEdit(a) && a.shut !== 'gone' && <Btn kind="quiet" size="s" icon="pencil-simple" onClick={() => setEditing(true)}>{t('edit')}</Btn>}>
       <Facts items={[
         [t('f_program'), f.text(a.program.name)],
         [t('f_major'), a.major],
-        [t('f_start'), f.term(a.term)],
-        [t('f_send'), waits && day(a.send_by)],
-        [t('f_close'), waits && day(a.close_on)],
-        // Where there is little room the line may end after the dash.
-        [t('f_tuition'), !price ? t('unknown') : price.max ? <>{f.range(price.min, price.max, price.currency).replace('–\u00a0', '– ')} <span className="nowrap">{t(`per_${price.per}`)}</span></> : t('free')],
+        [t('f_start'), f.term(a.term) || t('unknown')],
+        [t('f_close'), canEdit(a) && !wasSent(a) && !a.shut && (a.close_on ? t(a.close_sure ? 'until' : 'until_about', { day: f.day(a.close_on) }) : t('unknown'))],
+        [t('f_tuition'), tuition?.max === 0 ? t('free') : f.tuition(a.full_program)],
         [t('f_fee'), !fee ? t('unknown') : fee.amount ? f.money(fee.amount, fee.currency) : t('no_fee')],
         [t('f_note'), a.student_note && <span className="ap-note">{a.student_note}</span>],
       ]} />
@@ -42,21 +39,21 @@ export function About({ a }: { a: AppDetail }) {
   );
 }
 
-/** The start, the major and a word to our staff: open until our staff have it. */
+/** The start, the major and a word to our staff: open until our staff have it. What the university has seen stays. */
 function Edit({ a, onClose }: { a: AppDetail; onClose: () => void }) {
   const t = useT(applications);
   const f = useFmt();
   const id = useId();
-  const { busy, error, run } = useAction();
+  const { busy, error, change } = useChange();
   const [term, setTerm] = useState(a.term);
   const [major, setMajor] = useState(a.major);
   const [note, setNote] = useState(a.student_note);
   const dirty = term !== a.term || major !== a.major || note !== a.student_note;
-  useUnsaved(dirty);
+  const free = useUnsaved(dirty);
   const close = async () => {
-    if (!dirty || (await confirm({ title: t('unsaved'), text: t('unsaved_hint'), yes: t('leave'), no: t('stay'), danger: true }))) onClose();
+    if (await free()) onClose();
   };
-  const save = () => run(async () => {
+  const save = () => change(async () => {
     if (dirty) {
       await api('PATCH', `/applications/${a.id}`, { major, student_note: note, ...(term === a.term ? {} : { term }) });
       invalidate();
@@ -75,7 +72,7 @@ function Edit({ a, onClose }: { a: AppDetail; onClose: () => void }) {
             options={starts.map((i) => ({ value: i.term, label: <>{f.term(i.term)}{i.close && <small className="ap-start">{t(i.sure ? 'until' : 'until_about', { day: f.day(i.close) })}</small>}</> }))}
           />
         )}
-        <Input label={t('f_major')} hint={t('edit_major_hint')} optional value={major} onChange={setMajor} maxLength={120} list={majors.length ? `${id}-majors` : undefined} />
+        {!wasSent(a) && <Input label={t('f_major')} hint={t('edit_major_hint')} optional value={major} onChange={setMajor} maxLength={120} list={majors.length ? `${id}-majors` : undefined} />}
         {majors.length > 0 && <datalist id={`${id}-majors`}>{majors.map((m) => <option key={m} value={m} />)}</datalist>}
         <TextArea label={t('f_note')} hint={t('edit_note_hint')} optional value={note} onChange={setNote} maxLength={1000} rows={4} />
         <ErrorLine error={error} />

@@ -12,7 +12,7 @@ import { Btn, Empty, Page, Show, Tabs } from '../ui/kit';
 import { Tile } from '../ui/tile';
 import { Answer, ASKED, newPath } from './universities/answer';
 import { useNext } from './universities/next';
-import { keyOf, useWishes, type Wish } from './universities/wishes';
+import { askers, keyOf, useWishes, type Wish } from './universities/wishes';
 import '../css/universities.css';
 
 /** So many answered ones at a time, and so many students under one university. */
@@ -54,7 +54,7 @@ function List({ all }: { all: UniRequest[] }) {
 
   const name = mine[0]?.student?.name;
   const everybody = <Btn kind="line" onClick={() => setQuery({ student: null, show: null })}>{t('r_everybody')}</Btn>;
-  if (student && !name) return <Empty icon="buildings" title={t('r_only_none')} action={everybody} />;
+  if (student && !name) return <Empty icon="buildings" title={t('r_only_none')} action={everybody}>{t('r_none_text')}</Empty>;
   return (
     <div className="stack g20">
       {student ? <div className="un-lead"><h2 className="h2">{t('r_only', { name: name! })}</h2>{everybody}</div>
@@ -93,12 +93,13 @@ function Waiting({ wish, onAnswer }: { wish: Wish; onAnswer: () => void }) {
   const [whole, setWhole] = useState(false);
   const { name, here, requests } = wish;
   const some = whole ? requests : requests.slice(0, FEW);
+  const n = askers(requests);
   return (
     <li className="un-wish">
       <Tile word={here?.slug ?? name} size={44} plain={!here} />
       <div className="row-main">
         <h3 className="row-title">{name}</h3>
-        <span className="row-sub">{line([where(requests), requests.length > 1 && t('r_students', { n: requests.length })])}</span>
+        <span className="row-sub">{line([where(requests), n > 1 && t('r_students', { n })])}</span>
         {here && <span className="mark ok"><Link className="link" to={`/u/${here.slug}`}>{t('r_here')}</Link></span>}
       </div>
       <ul className="un-who">

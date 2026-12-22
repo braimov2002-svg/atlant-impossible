@@ -53,6 +53,8 @@ describe('statuses', () => {
   it('a fix stands where it happened', () => {
     expect(at('fix').find((x) => x.state === 'now')).toMatchObject({ key: 'submitted', tone: 'warn' });
     expect(at('fix', { dates: { sent: '2026-12-29 08:00:00' } }).find((x) => x.state === 'now')).toMatchObject({ key: 'review', tone: 'warn' });
+    // While the student has it we cannot say by when we submit it.
+    expect(at('fix').filter((x) => x.due).map((x) => x.key)).toEqual(['decision']);
   });
 
   it('a withdrawn application stops where it was', () => {

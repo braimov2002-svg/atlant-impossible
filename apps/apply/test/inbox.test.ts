@@ -334,6 +334,17 @@ describe('which application', () => {
     } finally {
       await sql(`UPDATE applications SET app_number = 'SJ-2027-0042' WHERE id = ?`, sejong);
     }
+    // Two universities that count alike: the sender tells them apart, and a stranger does not.
+    await sql(`UPDATE applications SET app_number = 'SJ-2027-0042' WHERE id = ?`, inha);
+    try {
+      for (const [from, app] of [['x@inha.ac.kr', inha], ['x@sejong.ac.kr', sejong], ['x@portal.example', null]] as const) {
+        await sql('DELETE FROM letters');
+        await send({ from, text: 'Your number is SJ-2027-0042' });
+        expect(await landed(), from).toBe(app);
+      }
+    } finally {
+      await sql(`UPDATE applications SET app_number = '' WHERE id = ?`, inha);
+    }
   });
 
   it('else the domain of the sender', async () => {

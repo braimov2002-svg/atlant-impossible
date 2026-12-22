@@ -72,7 +72,7 @@ export function Case({ a, split }: { a: AppDetail; split?: boolean }) {
       {now?.do === 'other' && <OtherSheet a={a} onClose={close} onPick={(to) => open({ do: 'step', to })} />}
       {now?.do === 'work' && <WorkSheet a={a} who={who} onClose={close} />}
       {now?.do === 'keeper' && <KeeperSheet a={a} who={who} onClose={close} />}
-      {now?.do === 'compare' && uni && <CompareSheet uni={uni} code={a.program.code} onClose={close} />}
+      {now?.do === 'compare' && <CompareSheet id={a.university.id} name={a.university.name} code={a.program.code} onClose={close} />}
       {now?.do === 'add_letter' && <AddLetter a={a} who={who} open={open} onClose={close} />}
       {letter && <LetterSheet a={a} who={who} letter={letter} open={open} onClose={close} />}
       {now?.do === 'talk' && <Sheet tall title={a.student!.name} onClose={close}><div className="dk-chat"><Chat student={a.student!.id} application={a.id} empty={t('talk_empty')} /></div></Sheet>}
@@ -119,7 +119,7 @@ function useDays() {
     const sent = at('sent')?.at;
     const was = sent ? [{ ...day(t('w_sent'), sent), left: '' }] : [];
     switch (a.status) {
-      case 'draft': return a.shut ? [] : [day(t('w_draft'), a.send_by, true), closes];
+      case 'draft': return a.shut || a.blocks.includes('too_early') ? [] : [day(t('w_draft'), a.send_by, true), closes];
       case 'fix': return wasSent(a) ? [...was, day(t('w_answer'), a.expected_on)] : [day(t('w_fix'), a.send_by, true), closes];
       case 'submitted': return [day(t('w_check'), a.due?.on, true), day(t('w_send'), at('sent')?.due), closes];
       case 'preparing': return [day(t('w_send'), a.due?.on, true), closes];

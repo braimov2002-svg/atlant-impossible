@@ -120,10 +120,10 @@ function Paper({ a, i, who: { data: who, error: lost }, draft, setDraft, onNext,
 
   const judge = (status: 'verified' | 'rejected', reason = '') => run(async () => {
     try {
-      await api('POST', `/documents/${i.doc_id}/review`, { status, reason });
+      await api('POST', `/documents/${i.doc_id}/review`, { status, reason, was: doc?.status });
     } catch (x) {
-      if (!(x instanceof ApiError && x.code === 'doc_replaced')) throw x;
-      // The student was quicker: the page shows the new one.
+      if (!(x instanceof ApiError && ['doc_replaced', 'doc_judged'].includes(x.code))) throw x;
+      // The student or a colleague was quicker: the page shows how it stands now.
       toast(errorText(x), { tone: 'warn' });
       return invalidate();
     }

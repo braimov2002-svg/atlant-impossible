@@ -70,7 +70,7 @@ Gmail’ning paroli almashsa, Google ilova parollarini ham o‘chiradi. Ilova bu
 1. [resend.com](https://resend.com) da domeningizni qo‘shing va u ko‘rsatgan DNS yozuvlarini domeningizga kiriting.
 2. U yerda API kalit yarating va uni jo‘natuvchi manzil (masalan `xabar@domeningiz.uz`) bilan **Ulanishlar → Email**ga yozing.
 
-Pochta ulanmaguncha parolni unutgan talabaga xodim uning sahifasidan yangi parol havolasini beradi.
+Pochta ulanmaguncha parolni unutgan talabaga admin uning sahifasidan yangi parol havolasini beradi.
 
 **Universitet xatlari ilovaga o‘zi tushishi** (domen Cloudflare’da bo‘lishi kerak)
 

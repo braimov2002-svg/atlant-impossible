@@ -17,9 +17,8 @@ import { FORMS } from '../../profile/forms';
 import { Saved, Trouble } from '../../profile/sign';
 import { setQuery } from '../../router';
 import { sectionOf, SECTIONS, type Section } from '../../sections';
-import { Sheet } from '../../ui/float';
+import { mayLose, Sheet } from '../../ui/float';
 import { Btn, CopyBtn, Icon } from '../../ui/kit';
-import { useLeave } from './leave';
 import '../../css/profile.css';
 
 /** A university's form begins with the person, not with their wishes. */
@@ -188,10 +187,9 @@ function Edit({ part, onClose }: { part: Section; onClose: () => void }) {
   const name = useT(sections);
   const { error } = useDraft();
   const Questions = FORMS[part];
-  const leave = useLeave();
   const close = async () => {
     if (!(await save())) {
-      if (!(await leave())) return;
+      if (!(await mayLose())) return;
       drop();
     }
     onClose();

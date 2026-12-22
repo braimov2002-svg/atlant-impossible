@@ -1,21 +1,23 @@
 // The first page for visitors: three questions, and beside them a wall with one tile for every
 // university there is. The ones that fit get their glaze while the answers come.
-import { memo, startTransition, useDeferredValue, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from 'react';
+import { memo, startTransition, useDeferredValue, useEffect, useLayoutEffect, useMemo, useRef, useState, type ComponentType, type CSSProperties, type ReactNode, type RefObject } from 'react';
 import { tashkentToday } from '../../shared/dates';
 import { yearlyUsd, type Verdict } from '../../shared/match';
 import { isUpper, type Country, type Level, type TestKey } from '../../shared/names';
 import { cleanProfile, emptyProfile, SCALES, type Profile, type School } from '../../shared/profile';
 import { levelOf, tally, unlocks, type Match } from '../../shared/suggest';
 import type { Catalog, CatalogUniversity } from '../../shared/types';
-import { useApp, useErrorText, useFmt, useT } from '../context';
+import { ApiError } from '../api';
+import { useApp, useFmt, useT } from '../context';
+import { useAction } from '../data';
 import { desktop } from '../desktop';
-import { forgetGuest, tellGuest, useGuest } from '../guest';
+import { forgetGuest, tellGuest, useGuest, type Answers } from '../guest';
 import { landing } from '../i18n/landing';
 import { inApp } from '../install';
 import { useMatches } from '../matches';
-import { useWords } from '../places/words';
+import { useWords, whole } from '../places/words';
 import { Link } from '../router';
-import { Banner, Btn, Choice, Estimate, Flag, Fold, Row, Rows, Section, Signal, Skeleton, Tick } from '../ui/kit';
+import { Banner, Btn, Choice, ErrorLine, Estimate, Flag, Fold, Row, Rows, Section, Signal, Skeleton, Tick } from '../ui/kit';
 import { Steps } from '../ui/line';
 import { useMedia } from '../ui/media';
 import { Tile } from '../ui/tile';
@@ -30,15 +32,30 @@ const BESIDE = '(min-width: 720px) and (min-height: 480px)';
 const LEVELS: Level[] = ['language', 'bachelor', 'master'];
 const MARKS = [5, 4.5, 4, 3.5, 3];
 const CERTS: [TestKey, number][] = [['ielts', 5.5], ['ielts', 6.5], ['topik', 3], ['topik', 4]];
-/** «Another certificate» was the answer: it is told in the profile, here we only remember not to ask again. */
-let later = false;
+/** «Another certificate» was the answer, and not yet which one: kept beside the answers, so that it is not asked again. */
+const OTHER = 'apply_guest_other';
+let other = false;
+try {
+  other = !!localStorage.getItem(OTHER);
+} catch {
+  // It counts while the page is open, as the answers do.
+}
+function keepOther(on: boolean) {
+  other = on;
+  try {
+    if (on) localStorage.setItem(OTHER, '1');
+    else localStorage.removeItem(OTHER);
+  } catch {
+    // As above.
+  }
+}
 
 function read(guest: Profile | null) {
   const level = guest?.goals.level ?? '';
   const from = guest && (isUpper(level) ? guest.uni : guest.school);
   const cert = guest?.certs[0];
-  const told = [!!level, from?.grade != null, !!cert || !!guest?.no_certs || later];
-  return { level, from, cert, none: !!guest?.no_certs, left: told.filter((x) => !x).length };
+  const held = cert ? `${cert.test} ${cert.score}` : guest?.no_certs ? 'none' : guest && other ? 'other' : '';
+  return { level, from, cert, held, left: [level, from?.grade != null, held].filter((x) => !x).length };
 }
 type Told = ReturnType<typeof read>;
 
@@ -67,11 +84,14 @@ export default function Landing() {
   }, [t]);
 
   // On a phone the wall is below: the last answer brings it into view, and one sees it change.
-  const before = useRef(told.left);
+  // Not «another certificate»: the button to tell which one stands right under it.
+  const before = useRef(told);
   useEffect(() => {
-    if (before.current && !told.left && !wide) said.current?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-    before.current = told.left;
-  }, [told.left, wide]);
+    const { left, held } = before.current;
+    before.current = told;
+    if (wide || told.left || (told.held === held ? !left : told.held === 'other' || !(left || held === 'other'))) return;
+    said.current?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }, [told.left, told.held, wide]);
 
   return (
     <div className="la" style={{ '--wall': `${plan.cols * plan.size}px` } as CSSProperties}>
@@ -79,12 +99,12 @@ export default function Landing() {
         <div className="la-ask">
           {!online && <Banner tone="warn" icon="wifi-slash">{t('offline')}</Banner>}
           <h1 className="answer la-title">{t('title')}</h1>
-          <Questions told={read(now)} />
+          <Questions guest={now} />
         </div>
         <Wall {...{ catalog, guest, plan, said }} list={told.left < 3 ? list : undefined} onSkip={() => after.current?.focus()}>
           <Count {...{ told, catalog, list, error, reload }} />
         </Wall>
-        <div className="la-best" ref={after} tabIndex={-1}>{told.left < 3 && (list ? <Best list={list} level={levelOf(guest!)} /> : !error && <Skeleton lines={6} />)}</div>
+        <div className="la-best" ref={after} tabIndex={-1}>{told.left < 3 && (list ? <Best list={list} level={levelOf(guest!)} wide={wide} /> : !error && <Skeleton lines={6} />)}</div>
       </div>
       <div className="la-more">
         <Way />
@@ -96,11 +116,16 @@ export default function Landing() {
   );
 }
 
-function Questions({ told }: { told: Told }) {
+function Questions({ guest }: { guest: Profile | null }) {
   const t = useT(landing);
   const f = useFmt();
-  const { level, from, cert } = told;
-  const study = (some: Partial<School>) => tellGuest(isUpper(level) ? { uni: { degree: level === 'phd' ? 'master' : 'bachelor', ...some } } : { school: some });
+  const { level, from, cert, held, left } = read(guest);
+  /** Kept as it is counted here: then the list of universities counts the same. */
+  const tell = (a: Answers, which = !!guest && other) => {
+    keepOther(which);
+    tellGuest(assume(cleanProfile(a, guest ?? emptyProfile())));
+  };
+  const study = (some: Partial<School>) => tell(isUpper(level) ? { uni: { degree: level === 'phd' ? 'master' : 'bachelor', ...some } } : { school: some });
   // School ends in June: after that the next one to finish does so a year later.
   const today = tashkentToday();
   const year = from?.end_year ?? Number(today.slice(0, 4)) + (today.slice(5) > '06-30' ? 1 : 0);
@@ -111,24 +136,43 @@ function Questions({ told }: { told: Told }) {
   const mark = from?.grade == null ? '' : from.scale === '5' ? String(from.grade) : `${from.grade} / ${SCALES[from.scale].max}`;
   if (mark && !marks.some((x) => x.value === mark)) marks.push({ value: mark, label: from!.scale === '5' ? f.num(from!.grade!, 2) : mark });
   const certs = CERTS.map(([test, score]) => ({ value: `${test} ${score}`, label: f.result(test, score) }));
-  const held = cert ? `${cert.test} ${cert.score}` : told.none ? 'none' : later ? 'other' : '';
   if (cert && !certs.some((x) => x.value === held)) certs.push({ value: held, label: f.result(cert.test, cert.score) });
   const setCert = (v: string) => {
-    later = v === 'other';
     const [test, score] = v.split(' ');
-    tellGuest({ certs: score ? [{ test: test as TestKey, score: Number(score), date: '', number: '' }] : [], no_certs: v === 'none' });
+    tell({ certs: score ? [{ test: test as TestKey, score: Number(score), date: '', number: '' }] : [], no_certs: v === 'none' }, v === 'other');
+  };
+
+  // Any certificate with any score is told on the sheet of the universities, which comes only when it is asked for.
+  const act = useAction();
+  const [Sheet, setSheet] = useState<ComponentType<{ one: boolean; onClose: () => void }>>();
+  const open = () => act.run(async () => {
+    const [{ Answers }] = await Promise.all([import('../places/answers'), import('../css/places.css')]).catch(() => { throw new ApiError('network', 0); });
+    setSheet(() => Answers);
+  });
+  const box = useRef<HTMLDivElement>(null);
+  const close = () => {
+    setSheet(undefined);
+    // What had opened it is gone once the certificate is told: one goes on from the answer.
+    requestAnimationFrame(() => box.current?.querySelector<HTMLElement>(':checked')?.focus({ preventScroll: true }));
   };
   return (
     <>
-      <Choice label={t('q_level')} options={levels.map((l) => ({ value: l, label: f.level(l) }))} value={level} onChange={(l) => tellGuest({ goals: { level: l }, uni: isUpper(l) ? { degree: 'bachelor' } : null })} />
+      <Choice label={t('q_level')} options={levels.map((l) => ({ value: l, label: f.level(l) }))} value={level} onChange={(l) => tell({ goals: { level: l }, uni: isUpper(l) ? { degree: 'bachelor' } : null })} />
       <div>
-        <Choice label={t(isUpper(level) ? 'q_mark_uni' : 'q_mark')} options={marks} value={mark} onChange={(v) => study({ grade: Number(v), scale: '5', ...(from?.finished == null ? { finished: true } : {}) })} />
-        <div className="la-still"><Tick checked={from?.finished === false} onChange={(on) => study(on ? { finished: false, end_year: year } : { finished: true, end_year: null })}>{t('still', { year })}</Tick></div>
+        <Choice label={t(isUpper(level) ? 'q_mark_uni' : 'q_mark')} options={marks.map((m) => ({ ...m, label: <span className="la-mark">{m.label}</span> }))} value={mark} onChange={(v) => study({ grade: Number(v), scale: '5' })} />
+        <div className="la-still"><Tick checked={from?.finished === false} onChange={(on) => study(on ? { finished: false, end_year: year } : { finished: true, end_year: null })}><span className="la-thumb">{t('still', { year })}</span></Tick></div>
       </div>
-      <Choice label={t('q_cert')} options={[{ value: 'none', label: t('no_cert') }, ...certs, { value: 'other', label: t('other') }]} value={held} onChange={setCert} hint={held === 'other' && t('other_hint')} />
+      <div ref={box}>
+        <Choice
+          label={t('q_cert')} options={[{ value: 'none', label: t('no_cert') }, ...certs, { value: 'other', label: t('other') }]} value={held} onChange={setCert}
+          hint={held === 'other' && <Btn kind="quiet" size="s" className="la-which" busy={act.busy} onClick={open}>{t('other_which')}</Btn>}
+        />
+        <ErrorLine error={act.error} />
+      </div>
       <p className="small muted">
-        {t('free')} {told.left < 3 && <button type="button" className="link la-tap" onClick={() => { later = false; forgetGuest(); }}>{t('forget')}</button>}
+        {t('free')} {left < 3 && <button type="button" className="link la-tap" onClick={() => { keepOther(false); forgetGuest(); }}>{t('forget')}</button>}
       </p>
+      {Sheet && <Sheet one onClose={close} />}
     </>
   );
 }
@@ -147,6 +191,8 @@ function under(n: number, w: number): Plan {
   const cols = w < 480 ? 6 : Math.round(w / 68);
   return { rows: Math.ceil(n / cols), cols, size: Math.ceil(w / cols) };
 }
+/** Too small a place for what the sign says: two lines of headline, about 80 letters and a link, in the sizes of landing.css. */
+const tight = (x: number, y: number) => x < 250 || y < 2 * Math.min(0.114 * (x - 8), 0.23 * (y - 8)) + 24 * Math.ceil(540 / (x - 48)) + 68;
 /**
  * Beside the questions: as high as the window and up to its edge. Of all ways to lay the tiles
  * the one with the largest, that has a place for the sign among them and leaves few empty.
@@ -162,7 +208,7 @@ function beside(n: number, w: number, h: number): Plan {
       for (let tall = 1; tall < rows - 1; tall++) {
         for (let wide = Math.min(cols, Math.floor(free / tall)); wide > 0; wide--) {
           const [x, y] = [wide * size, tall * size];
-          if (x < 250 || y < 96 || x * y < 50_000) break;
+          if (tight(x, y)) break;
           const odd = wide > cols - 2 || x / y < 1.2 || x / y > 4;
           const score = size * (1 - (free - wide * tall) * 0.02) * (odd ? 0.86 : 1);
           if (score <= best) continue;
@@ -193,7 +239,7 @@ function usePlan(n: number, is: boolean) {
 
 /**
  * When each of the fitting ones gets its glaze: one after another, once, and only while somebody
- * can see it. What was told before the page opened is there at once.
+ * can see it. What was told before the page opened is there at once; what no longer fits loses it at once.
  */
 function useWave(box: RefObject<HTMLElement | null>, fits: string[], still: boolean) {
   const [turns, setTurns] = useState(new Map<string, number>());
@@ -204,10 +250,9 @@ function useWave(box: RefObject<HTMLElement | null>, fits: string[], still: bool
     return () => eye.disconnect();
   }, [box]);
   useEffect(() => {
-    if (!seen) return;
     startTransition(() => setTurns((old) => {
       let i = 0;
-      return new Map(fits.map((slug) => [slug, old.get(slug) ?? (still ? -20 : i++)]));
+      return new Map(fits.filter((slug) => seen || still || old.has(slug)).map((slug) => [slug, old.get(slug) ?? (still ? -20 : i++)]));
     }));
   }, [seen, fits, still]);
   return turns;
@@ -256,60 +301,76 @@ function Wall({ catalog, list, guest, plan, said, onSkip, children }: {
       {tiles.length > 0 && <button type="button" className="btn la-skip" onClick={onSkip}>{t('skip')}</button>}
       {tiles.map((x) => {
         const v = verdicts.get(x.slug);
-        return <Place key={x.slug} u={x} turn={turns.get(x.slug)} label={`${x.name}, ${x.city}${v ? `. ${t(`v_${v}`)}` : ''}`} />;
+        return <Place key={x.slug} u={x} turn={turns.get(x.slug)} named={!!plan.sign} label={`${x.name}, ${x.city}${v ? `. ${t(`v_${v}`)}` : ''}`} />;
       })}
     </div>
   );
 }
 
-const Place = memo(function Place({ u, turn, label }: { u: CatalogUniversity; turn: number | undefined; label: string }) {
+const Place = memo(function Place({ u, turn, label, named }: { u: CatalogUniversity; turn: number | undefined; label: string; /** By the sign, when the mouse is over it. */ named: boolean }) {
   return (
-    <Link className="la-tile" to={`/u/${u.slug}`} title={u.name} aria-label={label} data-slug={u.slug} style={{ '--turn': turn } as CSSProperties}>
+    <Link className="la-tile" to={`/u/${u.slug}`} title={named ? undefined : u.name} aria-label={label} data-slug={u.slug} style={{ '--turn': turn } as CSSProperties}>
       <Tile word={u.slug} plain className="la-face" />
       {turn !== undefined && <Tile word={u.slug} className="la-face la-glaze" />}
     </Link>
   );
 });
 
-/** The answer in one sentence. */
+/** The answer in one sentence, what would make it a larger one, and the way to the list. */
 function Count({ told, catalog, list, error, reload }: { told: Told; catalog: Catalog | undefined; list: Match[] | undefined; error: unknown; reload: () => Promise<void> }) {
   const t = useT(landing);
   const f = useFmt();
-  const text = useErrorText();
-  if (error) return <Banner tone="bad" title={text(error)} action={<Btn kind="line" size="s" icon="arrow-clockwise" onClick={() => void reload()}>{t('retry')}</Btn>} />;
+  if (error) {
+    return (
+      <>
+        <ErrorLine error={error} />
+        <p><Btn kind="line" size="s" icon="arrow-clockwise" onClick={() => void reload()}>{t('retry')}</Btn></p>
+      </>
+    );
+  }
   const say = (): [string, ...(string | false)[]] => {
     if (!catalog || !list) return [t('coming')];
     const total = catalog.universities.length;
     if (told.left === 3) return [t('wall', { n: total, k: new Set(catalog.universities.map((u) => u.country)).size }), t('wall_text')];
     const n = tally(list);
     const fit = n.safe + n.good + n.hard + n.wait;
-    const key = !fit && unlocks(list)[0];
+    const [key] = unlocks(list);
     return [
       fit ? t('fits', { total, n: fit }) : t(told.left ? 'go_on' : 'none'),
       n.wait > 0 && (n.wait === fit ? t('closed_all') : t('closed', { n: n.wait })),
       // For a language course nobody asks for marks or certificates: nothing is left to say there.
-      n.info > 0 && (told.left ? t('left', { n: told.left }) : t(later ? 'by_cert' : 'by_more', { n: n.info })),
-      !!key && t('unlock', { test: f.result(key.test, key.min), n: key.count }),
+      told.left ? n.info > 0 && fit > 0 && t('left', { n: n.info, k: told.left })
+        : key ? t('unlock', { test: whole(f.result(key.test, key.min)), n: key.count })
+          : n.info > 0 && t(told.held === 'other' ? 'by_cert' : 'by_more', { n: n.info }),
     ];
   };
   const [title, ...more] = say();
   return (
-    <div className="la-lines" role="status">
-      <p className="la-count">{title}</p>
-      <p>{more.filter(Boolean).join(' ')}</p>
-    </div>
+    <>
+      <div className="la-lines" role="status">
+        <p className="la-count">{title}</p>
+        <p>{more.filter(Boolean).join(' ')}</p>
+      </div>
+      {list && told.left < 3 && <p><Link className="link la-tap" to="/universities">{t('show_all')}</Link></p>}
+    </>
   );
 }
 
-function Best({ list, level }: { list: Match[]; level: Level }) {
+function Best({ list, level, wide }: { list: Match[]; level: Level; wide: boolean }) {
   const t = useT(landing);
   const f = useFmt();
   const { door } = useWords(undefined);
+  const of = (...is: Verdict[]) => list.filter((m) => is.includes(m.best.ev.verdict)).slice(0, 3);
+  // Those of which too little is known are neither good nor close.
+  const fit = of(...FITS);
+  const best = fit.length ? fit : of('no');
+  // Beside the questions the wall is always in sight, and with it the same link on its sign.
+  const all = !wide && <Link className="link la-tap la-all" to="/universities">{t('show_all')}</Link>;
   return (
     <>
-      <Section title={t(FITS.includes(list[0]?.best.ev.verdict) ? 'best' : 'closest')} action={<Link className="link la-tap" to="/universities">{t('show_all')}</Link>}>
+      {best.length > 0 && <Section title={t(fit.length ? 'best' : 'closest', { n: best.length })} action={all}>
         <Rows>
-          {list.slice(0, 3).map(({ university: u, best: { program, ev } }) => {
+          {best.map(({ university: u, best: { program, ev } }) => {
             const { text, left } = door(ev);
             return (
               <Row key={u.id} to={`/u/${u.slug}`} lead={<Tile word={u.slug} size={56} />} title={u.name} sub={<span className="la-at"><Flag country={u.country} />{[u.city, f.country(u.country), program.level !== level && f.level(program.level).toLowerCase()].filter(Boolean).join(', ')}</span>}>
@@ -319,7 +380,7 @@ function Best({ list, level }: { list: Match[]; level: Level }) {
           })}
         </Rows>
         <Estimate />
-      </Section>
+      </Section>}
       <Btn size="l" className="la-go" to="/register">{t('go')}</Btn>
     </>
   );

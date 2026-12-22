@@ -1,6 +1,8 @@
 import { useState } from 'react';
+import { daysBetween, tashkentToday } from '../../shared/dates';
 import type { AppRow, Person } from '../../shared/types';
 import { Contacts } from '../account/contacts';
+import { atWork } from '../applications/hours';
 import { useApp, useFmt, useT } from '../context';
 import { useGet } from '../data';
 import { applications } from '../i18n/applications';
@@ -12,19 +14,28 @@ import '../css/applications.css';
 
 export default function Messages() {
   const t = useT(applications);
-  const f = useFmt();
-  const { org } = useApp();
   const wide = useMedia('(min-width: 1100px)');
   const [open, setOpen] = useState(false);
   return (
     <Page title={t('messages')} actions={!wide && <IconBtn icon="phone" label={t('contacts')} onClick={() => setOpen(true)} />} aside={wide && <Reach />}>
       <div className="ap-talk">
-        {!wide && org.hours && <p className="small muted clip">{t('hours_line', { hours: f.hours(org.hours) })}</p>}
+        {!wide && <Hours />}
         <Chat empty={<p className="ap-hush">{t('talk_empty')}</p>} />
       </div>
       {open && !wide && <Sheet title={t('contacts')} onClose={() => setOpen(false)}><div className="stack g24"><Reach /></div></Sheet>}
     </Page>
   );
+}
+
+/** When an answer can be expected, as far as the agency has said when it works. */
+function Hours() {
+  const t = useT(applications);
+  const f = useFmt();
+  const { org } = useApp();
+  const work = org.hours && atWork(org.hours);
+  if (!work) return null;
+  const near = 'day' in work && daysBetween(tashkentToday(), work.day) < 2;
+  return <p className="small muted">{'until' in work ? t('hours_now', work) : t('hours_then', { from: work.from, day: near ? f.until(work.day) : f.day(work.day) })}</p>;
 }
 
 /** Who answers here, and the other ways to reach them. */
@@ -46,7 +57,7 @@ function Reach() {
             <div key={who.id} className="ap-person"><Avatar name={who.name} size={44} /><span><b>{who.name}</b><span className="muted">{t(unis.size > 1 ? 'who_many' : 'who_one', { unis: [...unis].join(', ') })}</span></span></div>
           ))}
           {!keepers.size && <p>{t('who_anyone')}</p>}
-          {org.hours && <p className="muted">{t('hours_text')}</p>}
+          <Hours />
         </div>
       </Section>
       {(org.phone || org.telegram || org.email) && <Section title={t('contacts_more')}><div className="ap-reach"><Contacts /></div></Section>}

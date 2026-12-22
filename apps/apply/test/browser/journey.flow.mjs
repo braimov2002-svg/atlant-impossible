@@ -126,7 +126,7 @@ const journey = async (t) => {
   await s.sees('KR-2027-0091');
   await s.press('O‘rinni qabul qilaman');
   await inSheet(s, 'Ha, qabul qilaman');
-  await answer('O‘rin sizniki');
+  await answer('Siz o‘rinni qabul qildingiz');
   await m.open(new URL(m.page.url()).pathname);
   await m.sees('O‘rin tasdiqlandi');
 };

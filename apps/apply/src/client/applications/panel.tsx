@@ -5,6 +5,8 @@ import { useFmt, useT } from '../context';
 import { applications } from '../i18n/applications';
 import { CopyBtn } from '../ui/kit';
 import { Route } from '../ui/line';
+import { Tile } from '../ui/tile';
+import type { Step } from './sure';
 import { turnOf, useWhen } from './when';
 
 /** What every state of the answer needs. */
@@ -14,11 +16,11 @@ export interface Frame {
   /** The line stands in the panel where there is no column for it. */
   line: boolean;
   ask: () => void;
-  /** It has just gone on by the student's own hand. */
-  moved: () => Promise<void>;
+  /** Asks before a step that cannot be taken back. */
+  sure: (step: Step) => void;
 }
 
-export function Panel({ a, heading, line, title, text, quiet, className = '', cover, children }: Omit<Frame, 'ask' | 'moved'> & {
+export function Panel({ a, heading, line, title, text, quiet, className = '', cover, children }: Omit<Frame, 'ask' | 'sure'> & {
   title: ReactNode;
   text?: ReactNode;
   /** An application that is over: no longer glazed. */
@@ -39,7 +41,7 @@ export function Panel({ a, heading, line, title, text, quiet, className = '', co
         {text && <p className="lead">{text}</p>}
         {children}
         <ul className="ap-strip">
-          <li><b>{t(`turn_${turnOf(a)}`)}</b><span>{f.status(a.status)}</span></li>
+          <li><b>{t(a.shut === 'closed' && !a.intakes.length ? 'w_closed' : `turn_${turnOf(a)}`)}</b><span>{f.status(a.status)}</span></li>
           {when && <li><b>{when.left || when.short}</b>{when.left && <span>{when.short}</span>}</li>}
           {a.portal?.number && <li><b className="ap-number"><span className="tab-num">{a.portal.number}</span><CopyBtn text={a.portal.number} label={`${t('app_number')}: ${t('copy')}`} /></b><span>{t('app_number')}</span></li>}
         </ul>
@@ -51,3 +53,10 @@ export function Panel({ a, heading, line, title, text, quiet, className = '', co
 
 /** A button that says what it does and, below that, with what. */
 export const Two = ({ title, text }: { title: string; text: string }) => <span className="ap-two"><b>{title}</b><small>{text}</small></span>;
+
+/** What `ap-head` is about: the programme and its start; with `uni`, at which university. */
+export function Programme({ a, uni }: { a: AppDetail; uni?: boolean }) {
+  const f = useFmt();
+  const [name, ...rest] = [uni && a.university.name, f.text(a.program.name), f.term(a.term)].filter(Boolean);
+  return <><Tile word={a.university.slug} size={56} /><span><b>{name}</b><span>{rest.join(', ')}</span></span></>;
+}

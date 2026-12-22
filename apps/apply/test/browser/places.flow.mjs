@@ -317,11 +317,14 @@ export default {
     t.allow(/^409 POST \/api\/applications/);
     const s = await t.student({ profile: true });
     const [place] = t.openPlaces((await s.api('GET', '/catalog')).universities);
+    // The app asks now and then whether anything has changed. Left without an answer, the page goes on offering to begin.
+    await s.page.route(/\/api\/pulse$/, () => {});
     await s.open(`/u/${place.slug}?p=${place.program_code}`);
     await s.page.getByRole('button', { name: APPLY }).waitFor();
     const { id } = await t.application(s);
     await s.press(APPLY);
     await s.at(`/apps/${id}`);
+    await s.page.unroute(/\/api\/pulse$/);
 
     // Opened again over a slow connection the button is right from the first moment: it is asked for with the rest, not after it.
     await s.page.addInitScript(() => {
@@ -336,6 +339,7 @@ export default {
     await s.sees('Arizani ochish');
     const shown = await s.page.evaluate(() => window.shown);
     t.check(shown.length === 1, `the button said ${shown.join(', then ')}`);
+    await s.page.unrouteAll({ behavior: 'ignoreErrors' });
   },
 
   'without a certificate the list says what one would open': async (t) => {
@@ -422,6 +426,8 @@ export default {
     // The list is read a second time first; while that fails, nobody can say there is no such university.
     let read = 0;
     await s.page.route('**/api/catalog*', (r) => (++read === 2 ? r.abort() : r.continue()));
+    // As soon as the server answers anything again, the page reads it by itself: here a person is quicker.
+    await s.page.route(/\/api\/pulse$/, () => {});
     await s.open('/u/no-such-university');
     await s.press('Qayta urinish');
     await s.sees('Bu universitet ro‘yxatda yo‘q');

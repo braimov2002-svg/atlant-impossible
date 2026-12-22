@@ -301,7 +301,7 @@ describe('the dashboard', () => {
     const d = await board(staff.c);
     expect(d.stale).toEqual([{ id: older.id, name: 'Older University', checked_at: addDays(today, -200) }, { id: old.id, name: 'Old University', checked_at: addDays(today, -91) }]);
     expect(ids(d.closing)).toEqual([last, back, soon]);
-    expect(d.closing[2]).toEqual({ id: soon, university: 'Old University', student: 'Malika Karimova', status: 'draft', send_by: addDays(today, 23), close_on: addDays(today, 30) });
+    expect(d.closing[2]).toEqual({ id: soon, university: 'Old University', slug: `u${old.id}`, student: 'Malika Karimova', status: 'draft', send_by: addDays(today, 23), close_on: addDays(today, 30), close_sure: false });
     // What nobody has taken is everyone's; a draft is only the student's and the manager's.
     expect(ids((await board(other.c)).closing)).toEqual([last, back]);
   });
@@ -436,6 +436,8 @@ describe('one student', () => {
     });
     expect(d.documents.find((x) => x.id === photo)).toMatchObject({ title: 'Rasm', used: 0 });
     expect(d.documents).toEqual((await staff.c('GET', `/documents?student=${s.id}`)).body.documents);
+    // An open page reads itself anew: one look, one line.
+    await staff.c('GET', `/staff/students/${s.id}`);
     expect(await logs()).toEqual([{ user_id: staff.id, student_id: s.id, action: 'profile', ref: '' }]);
   });
 

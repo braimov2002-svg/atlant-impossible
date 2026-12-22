@@ -35,7 +35,12 @@ interface Saving { compared: boolean; onCompared: (yes: boolean) => void; busy: 
 function Compared({ compared, onCompared, error }: Saving) {
   const t = useT(unis);
   const f = useFmt();
-  return <div className="stack g8"><Tick checked={compared} onChange={onCompared} hint={t('h_compared', { day: f.day(tashkentToday()) })}>{t('compared')}</Tick><ErrorLine error={error} /></div>;
+  return (
+    <>
+      <Tick checked={compared} onChange={onCompared} hint={t('h_compared', { day: f.day(tashkentToday()) })}>{t('compared')}</Tick>
+      <div className="un-failed"><ErrorLine error={error} /></div>
+    </>
+  );
 }
 
 /** `was` is null for a university that is not in the list yet. */

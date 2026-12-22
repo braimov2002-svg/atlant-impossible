@@ -86,7 +86,7 @@ function Soonest({ list }: { list: CatalogUniversity[] }) {
     <Section title={t('first_see')}>
       <p className="muted dk-hint">{t('first_see_text')}</p>
       <Rows>{first.map(({ u, close, sure }) => <Row key={u.id} onClick={() => setOpen(u)} lead={<Tile word={u.slug} />} title={u.name} sub={`${t('w_closes')}: ${sure ? '' : `${t('about_date')} `}${f.day(close)}`} />)}</Rows>
-      {open && <CompareSheet uni={open} onClose={() => setOpen(undefined)} />}
+      {open && <CompareSheet id={open.id} name={open.name} onClose={() => setOpen(undefined)} />}
     </Section>
   );
 }

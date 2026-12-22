@@ -11,7 +11,7 @@ import { places } from '../i18n/places';
 import { Facts, Fold, Icon, Section } from '../ui/kit';
 import { Steps } from '../ui/line';
 import { shut } from './wish';
-import { isShort } from './words';
+import { isShort, whole } from './words';
 
 /** Short words stand on the page, long ones open on a press. */
 export function Words({ title, text }: { title: string; text: string }) {
@@ -34,7 +34,7 @@ export function Costs({ program: p, catalog }: { program: Program; catalog: Cata
     <Section title={t('costs')}>
       <Facts
         items={[
-          [t(isShort(p) ? 'tuition_all' : 'tuition'), !tuition || !year ? unknown : !tuition.max ? t('none_free') : <>{both(year.min, year.max, tuition.currency)}{tuition.per !== 'year' && !isShort(p) && <><br /><small>{f.tuition(p)}</small></>}</>],
+          [t(isShort(p) ? 'tuition_all' : 'tuition'), !tuition || !year ? unknown : !tuition.max ? t('none_free') : <>{both(year.min, year.max, tuition.currency)}{tuition.per !== 'year' && !isShort(p) && <><br /><small>{f.range(tuition.min, tuition.max, tuition.currency)} {whole(t(`per_${tuition.per}`))}</small></>}</>],
           [t('fee'), one(p.fee)],
           [t('funds'), one(p.funds)],
         ]}

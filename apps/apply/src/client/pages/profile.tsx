@@ -1,7 +1,7 @@
 import { Fragment, useEffect } from 'react';
 import type { Match } from '../../shared/suggest';
 import type { AppRow } from '../../shared/types';
-import type { PageProps } from '../app';
+import { nextOf, type PageProps } from '../app';
 import { useFmt, useT } from '../context';
 import { useGet } from '../data';
 import { fields, sections } from '../i18n/fields';
@@ -12,7 +12,7 @@ import { jump, nextOnEnter } from '../profile/ask';
 import { DraftBox, stay, useDraft, useHead } from '../profile/draft';
 import { FORMS } from '../profile/forms';
 import { Fit, nextPart, Saved, Sign, Strip, Trouble, useFit, useLeft } from '../profile/sign';
-import { go, Link } from '../router';
+import { go, Link, useRoute } from '../router';
 import { SECTIONS, type Section as Part } from '../sections';
 import { Btn, Estimate, Flag, IconBtn, Page, Row, Rows, Section, Show, Signal } from '../ui/kit';
 import { Tile } from '../ui/tile';
@@ -89,12 +89,21 @@ function Overview() {
   );
 }
 
+/** An application or a university that lacks an answer sends the student here for it, and this is the way back. */
+const BACK = { apps: 'to_app', u: 'to_uni', universities: 'to_unis' } as const;
+function useErrand() {
+  const next = nextOf(useRoute().query, '');
+  const label = BACK[next.split(/[/?]/)[1] as keyof typeof BACK];
+  return label && { next, label };
+}
+
 function Form({ part, head }: { part: Part; head?: boolean }) {
   const { p, left } = useDraft();
   const t = useT(profile);
   const name = useT(sections);
   const field = useT(fields);
   const Questions = FORMS[part];
+  const errand = useErrand();
   const next = nextPart(left, part);
   const { wrong, open } = part === 'certs' ? { wrong: [], open: [] } : left[part];
   const first = wrong[0] ?? open[0];
@@ -115,14 +124,15 @@ function Form({ part, head }: { part: Part; head?: boolean }) {
         ? <div className="pf-box"><Questions /></div> /* its sheet holds a form of its own */
         : <form className="pf-box" noValidate onSubmit={(e) => e.preventDefault()} onKeyDown={nextOnEnter}><div className="pf-form"><Questions /></div></form>}
       {/* The last open question is whether there is a certificate: it stands right above. */}
-      {(next || first || !left[part].open.length) && (
+      {(errand || next || first || !left[part].open.length) && (
         <div className="pf-onward">
           {named(t('look'), t('fix', { n: wrong.length }), wrong)}
           {named(t('not_yet'), t('left', { n: open.length }), open)}
-          {next ? <Btn size="l" to={`/profile/${next}`} onClick={stay}>{t('next')}</Btn>
+          {errand ? <Btn size="l" to={errand.next}>{t(errand.label)}</Btn>
+            : next ? <Btn size="l" to={`/profile/${next}`} onClick={stay}>{t('next')}</Btn>
             : first ? <Btn size="l" onClick={() => jump(first)}>{t(wrong.length ? 'to_wrong' : 'to_left')}</Btn>
               : <Btn size="l" to="/profile" onClick={stay}>{t('done')}</Btn>}
-          {next && <span className="muted">{t('next_part', { name: name(next) })}</span>}
+          {next && !errand && <span className="muted">{t('next_part', { name: name(next) })}</span>}
         </div>
       )}
     </div>

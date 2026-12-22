@@ -5,7 +5,7 @@ import { places } from '../../i18n/places';
 import { unis } from '../../i18n/universities';
 import { Btn, Tag } from '../../ui/kit';
 import { useDraft } from './draft';
-import { At, Item, Line, One } from './fields';
+import { At, Item, Line, One, Wrong } from './fields';
 
 const isLink = (s: string) => /^https?:\/\/\S+\.\S+$/.test(s.trim());
 /** 'https://www.wsu.ac.kr/english/…' → 'wsu.ac.kr' */
@@ -22,7 +22,6 @@ export function Sources() {
   };
   return (
     <div className="stack g20">
-      <p className="muted">{t('sources_text')}</p>
       {u.sources.length > 0 && (
         <ul className="un-items" aria-label={w('sources')}>
           {u.sources.map((s, i) => {
@@ -42,7 +41,7 @@ export function Sources() {
           })}
         </ul>
       )}
-      <At path="sources">{(error) => <><Btn kind="line" icon="plus" className="un-self" onClick={add}>{t('add_source')}</Btn>{error && <p className="field-error">{error}</p>}</>}</At>
+      <At path="sources">{(error) => <><Btn kind="line" icon="plus" className="un-self" onClick={add}>{t('add_source')}</Btn>{error && <Wrong>{error}</Wrong>}</>}</At>
     </div>
   );
 }

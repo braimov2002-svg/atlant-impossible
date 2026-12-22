@@ -42,7 +42,7 @@ export function PaperState({ i }: { i: Item }) {
   const t = useT(desk);
   // «Uploaded» is good news for the student; for us it is work.
   if (i.state === 'uploaded') return <span className="doc-state need"><Icon name="magnifying-glass" size={18} />{t('to_check')}</span>;
-  return i.state === 'staff' ? <span className="doc-state off"><Icon name="pencil-simple" size={18} />{t('we_fill')}</span> : <DocState state={i.state} later={i.later} />;
+  return i.state === 'staff' && !i.direct ? <span className="doc-state off"><Icon name="pencil-simple" size={18} />{t('we_fill')}</span> : <DocState state={i.state} later={i.later} direct={i.direct} />;
 }
 
 /** When and how the university wants it: a scan or the paper itself, now or later. */
@@ -51,8 +51,8 @@ export function useWish() {
   return (i: Item) => [i.original && t('p_original'), i.after && t('p_after'), i.later && t('p_later'), !i.required && i.state !== 'optional' && t('p_optional')].filter(Boolean).join(' ');
 }
 
-/** The university keeps what it was sent: after that a new paper counts only where one is still awaited or was refused. */
-const takes = (a: AppDetail, i: Item) => isOurs(a) || a.status === 'fix' || (!['declined', 'rejected', 'withdrawn'].includes(a.status) && (isOpen(i) || (i.later && i.state === 'uploaded')));
+/** The university keeps what it was sent: after that a new paper counts only where one is still awaited or was refused. What somebody else sends never passes through our hands. */
+const takes = (a: AppDetail, i: Item) => !i.direct && (isOurs(a) || a.status === 'fix' || (!['declined', 'rejected', 'withdrawn'].includes(a.status) && (isOpen(i) || (i.later && i.state === 'uploaded'))));
 
 export function PapersPart({ a, who }: { a: AppDetail; who: StudentDetail | undefined }) {
   const t = useT(desk);
@@ -95,9 +95,10 @@ export function PapersPart({ a, who }: { a: AppDetail; who: StudentDetail | unde
                 <PaperState i={i} />
                 {more && <span className="dk-why">{more}</span>}
                 {wanted && <span className="row-sub">{wanted}</span>}
+                {i.direct && i.note && <span className="row-sub">{t('p_direct', { note: f.text(i.note) })}</span>}
               </span>
               <span className="dk-acts">
-                {i.doc_id && <IconBtn icon="download-simple" label={t('download_of', { doc: title })} href={`/api/documents/${i.doc_id}/file?download=1`} />}
+                {i.doc_id && <IconBtn icon="download-simple" label={t('download_of', { doc: title })} href={`/api/documents/${i.doc_id}/file?download=1`} download />}
                 {takes(a, i) && <IconBtn icon={i.doc_id ? 'swap' : 'upload-simple'} label={t(i.doc_id ? 'replace_of' : 'upload_of', { doc: title })} onClick={() => setAdding(i)} />}
               </span>
             </li>

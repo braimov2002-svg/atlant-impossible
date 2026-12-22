@@ -20,4 +20,15 @@ export default {
     await s.page.locator(`a[href="/apps/${a.id}"]`).first().click();
     await s.at(`/apps/${a.id}`);
   },
+  'a page opened without internet says so, and opens by itself when it is back': async (t) => {
+    t.allow(/dynamically imported module|net::ERR_INTERNET_DISCONNECTED/);
+    const s = await t.student();
+    await s.open('/');
+    await s.ctx.setOffline(true);
+    await s.press('Hujjatlar');
+    await s.sees(/^Internetga ulanib bo‘lmadi/);
+    await s.ctx.setOffline(false);
+    await s.page.getByRole('heading', { name: 'Hujjatlar', exact: true }).first().waitFor();
+    await s.seesNot(/^Internetga ulanib bo‘lmadi/);
+  },
 };

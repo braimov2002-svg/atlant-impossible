@@ -1,6 +1,6 @@
 // Letters from universities, for the student and for our staff.
 import { Hono } from 'hono';
-import { logFile, needApplication, needStudent, visible } from '../access';
+import { logLook, needApplication, needStudent, visible } from '../access';
 import { staffOnly } from '../auth';
 import { bad, body, first, idOf, longText, need, paramId, parse, run, stmt, text, type Ctx, type Env, type P, type User } from '../db';
 import { fileResponse, sentFile, type FileRow } from '../files';
@@ -107,9 +107,8 @@ app.get('/letters/:id/files/:fileId', async (c) => {
     l.id, paramId(c, 'fileId'),
   );
   if (!f) return bad('not_found', 404);
-  const range = c.req.header('range');
-  await logFile(c, { student: l.user_id, ref: f.name, range });
-  return fileResponse(c.env, f, { download: c.req.query('download') === '1', range });
+  await logLook(c, 'file', { student: l.user_id, ref: f.name });
+  return fileResponse(c.env, f, { download: c.req.query('download') === '1', range: c.req.header('range') });
 });
 
 export default app;

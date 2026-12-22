@@ -5,7 +5,7 @@ import { cleanProfile, completeness, profileProblems, type Profile } from '../..
 import { fold } from '../../shared/search';
 import { FINAL, type Status } from '../../shared/status';
 import type { Dashboard, LogAction, StudentDetail, StudentRow, Thread } from '../../shared/types';
-import { logAccess, needStudent, openable, visible } from '../access';
+import { logAccess, logLook, needStudent, openable, visible } from '../access';
 import { appRows } from '../apps';
 import { staffOnly } from '../auth';
 import { all, bad, body, first, paramId, stmt, text, type Ctx, type Env, type P, type User } from '../db';
@@ -143,7 +143,7 @@ app.get('/dashboard', async (c) => {
       stmt(db, `SELECT id, json_extract(data, '$.name') AS name, checked_at FROM universities WHERE active = 1 AND checked_at < ? ORDER BY checked_at, id`, addDays(today, -90)),
       stmt(
         db,
-        `SELECT a.id, json_extract(a.uni, '$.name') AS university, u.name AS student, a.status, a.send_by, a.close_on
+        `SELECT a.id, json_extract(a.uni, '$.name') AS university, json_extract(a.uni, '$.slug') AS slug, u.name AS student, a.status, a.send_by, a.close_on, a.close_sure
            FROM applications a JOIN users u ON u.id = a.user_id
           WHERE (a.status = 'draft' OR a.status = 'fix' OR ${WORK}) AND a.sent_at IS NULL AND a.close_on BETWEEN ? AND ? AND ${may.sql}
           ORDER BY a.close_on, a.id LIMIT 50`,
@@ -166,7 +166,7 @@ app.get('/dashboard', async (c) => {
     urgent,
     counts: { ...(work.results[0] as object), ...(rest.results[0] as object) } as Dashboard['counts'],
     stale: stale.results as Dashboard['stale'],
-    closing: closing.results as Dashboard['closing'],
+    closing: (closing.results as Dashboard['closing']).map((x) => ({ ...x, close_sure: !!x.close_sure })),
     results: months.map((month) => by.get(month) ?? { month, sent: 0, accepted: 0, rejected: 0 }),
   } satisfies Dashboard);
 });
@@ -227,7 +227,7 @@ app.get('/students/:id', async (c) => {
   const db = c.env.DB;
   const me = c.get('user');
   const s = await needStudent(c, paramId(c));
-  await logAccess(c, 'profile', { student: s.id });
+  await logLook(c, 'profile', { student: s.id });
   const rows = studentRows(me);
   const may = openable(me);
   const [row, { profile }, documents, apps] = await Promise.all([

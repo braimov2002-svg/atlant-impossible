@@ -5,14 +5,14 @@ export const landing = dict({
   title: ['Qaysi universitetlarga kira olasiz?', 'Куда вы можете поступить?', 'Which universities can you get into?'],
 
   // --- three questions
-  q_level: ["Qanday o'qish izlayapsiz?", 'Что вас интересует?', 'What are you looking for?'],
-  q_mark: ["Attestatingizdagi o'rtacha baho", 'Средний балл в аттестате', 'Average mark at school, out of 5'],
-  q_mark_uni: ["Diplomingizdagi o'rtacha baho", 'Средний балл в дипломе', "Average mark for your bachelor's, out of 5"],
+  q_level: ["Qaysi darajada o'qimoqchisiz?", 'На каком уровне хотите учиться?', 'Which level do you want to study at?'],
+  q_mark: ["Attestatingizdagi o'rtacha baho", 'Средний балл аттестата', 'Average mark at school, out of 5'],
+  q_mark_uni: ["Diplomingizdagi o'rtacha baho", 'Средний балл диплома', "Average mark for your bachelor's, out of 5"],
   still: ["Hali o'qiyapman, {year}-yilda tugataman", 'Ещё учусь, окончу в {year} году', 'Still studying, finishing in {year}'],
   q_cert: ['Til sertifikatingiz', 'Языковой сертификат', 'Your language certificate'],
   no_cert: ["Hali yo'q", 'Пока нет', 'None yet'],
   other: ['Boshqa', 'Другой', 'Another one'],
-  other_hint: ["Uni ro'yxatdan o'tgach, profilingizda yozasiz.", 'Вы укажете его в профиле после регистрации.', 'You can add it to your profile once you have an account.'],
+  other_which: ['Sertifikat va ballni yozish', 'Указать сертификат и балл', 'Add the certificate and score'],
   free: ["Ro'yxatdan o'tish shart emas, javoblar faqat shu qurilmada saqlanadi.", 'Регистрация не нужна, ответы хранятся только на этом устройстве.', 'No account needed, and your answers stay on this device.'],
   forget: ["Javoblarni o'chirish", 'Удалить ответы', 'Delete the answers'],
 
@@ -23,16 +23,16 @@ export const landing = dict({
   fits: ['{total}\u00a0ta universitetdan {n}\u00a0tasi sizga mos', 'Вам {n:подходит|подходят|подходят} {n}\u00a0из\u00a0{total} {total:университета|университетов|университетов}', '{n}\u00a0of\u00a0{total} universities {n:fits|fit} you'],
   go_on: ['Qolgan savollarga ham javob bering', 'Ответьте и на остальные вопросы', 'Answer the other questions too'],
   none: ['Hozircha sizga mos universitet topilmadi', 'Пока нет университета, который вам подходит', 'No university fits you yet'],
-  left: ['Yana {n} ta savol qoldi.', '{n:Остался|Осталось|Осталось} ещё {n} {n:вопрос|вопроса|вопросов}.', '{n} {n:question|questions} to go.'],
-  closed: ['Ulardan {n} tasida qabul hozir yopiq.', 'В {n} из них приём сейчас закрыт.', '{n} of them {n:is|are} closed for now.'],
+  left: ["Yana {n}\u00a0tasi qolgan {k:javobingizga} bog'liq.", 'Ещё\u00a0{n} {n:зависит|зависят|зависят} от {k:последнего ответа|остальных ответов|остальных ответов}.', '{n}\u00a0more {n:depends|depend} on the {k:last answer|other answers}.'],
+  closed: ['Ulardan {n}\u00a0tasida qabul hozir yopiq.', 'В\u00a0{n}\u00a0из\u00a0них приём сейчас закрыт.', '{n}\u00a0of\u00a0them {n:is|are} closed for now.'],
   closed_all: ['Qabul hozir yopiq.', 'Приём сейчас закрыт.', 'Admissions are closed for now.'],
-  by_cert: ["Yana {n} tasi til sertifikatingizga bog'liq.", 'Ещё {n} {n:зависит|зависят|зависят} от вашего сертификата.', '{n} more {n:depends|depend} on your certificate.'],
-  by_more: ["Yana {n} tasi haqida aytish uchun ma'lumotingiz yetishmaydi.", 'По {n} {n:университету|университетам|университетам} не хватает ваших данных.', 'For {n} more we need your details.'],
-  unlock: ["{test} bo'lsa, {n} ta universitet ochiladi.", '{test} откроет {n} {n:университет|университета|университетов}.', '{test} would open {n} {n:university|universities}.'],
+  by_cert: ["Yana {n}\u00a0tasi til sertifikatingizga bog'liq.", 'Ещё\u00a0{n} {n:зависит|зависят|зависят} от вашего сертификата.', '{n}\u00a0more {n:depends|depend} on your certificate.'],
+  by_more: ["Yana {n}\u00a0tasi haqida aytish uchun ma'lumotingiz yetishmaydi.", 'По {n}\u00a0{n:университету|университетам|университетам} не хватает ваших данных.', 'For {n}\u00a0more we need your details.'],
+  unlock: ["{test} bo'lsa, yana {n}\u00a0tasi mos keladi.", 'С\u00a0{test} {n:подойдёт|подойдут|подойдут} ещё\u00a0{n}.', 'With {test}, {n}\u00a0more would fit.'],
   skip: ["Koshinlardan keyingi qismga o'tish", 'Пропустить плитки', 'Skip the tiles'],
 
   // --- the best of them
-  best: ['Sizga eng moslari', 'Больше всего вам подходят', 'Your best matches'],
+  best: ['Sizga eng {n:moslari}', 'Больше всего вам {n:подходит|подходят|подходят}', 'Your best {n:match|matches}'],
   closest: ['Talablari sizga eng yaqinlari', 'Ближе всего к вам по требованиям', 'Your closest matches'],
   go: ["Ro'yxatdan o'tib, davom etish", 'Зарегистрироваться и продолжить', 'Create an account and continue'],
 

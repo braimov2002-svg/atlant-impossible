@@ -34,6 +34,15 @@ export function datesOf(program: Program, term: string, rules: Rules, today = ta
   return { intake, close_on: close, close_sure: !!close && !!intake?.sure, send_by: sendByOf(program, intake, today, rules), expected_on: intake?.result ?? null };
 }
 
+/** The university has not had it yet: such an application follows the calendar of the catalog. */
+const UNSENT = `a.sent_at IS NULL AND a.status IN ('draft', 'fix')`;
+/**
+ * What a list shows of an application: without the longest parts, which only its own page needs. That is the sealed
+ * copy of the profile and, once it has gone to the university, more of the programme than its name.
+ */
+const LISTED = `${['id', 'user_id', 'university_id', 'program_code', 'term', 'major', 'status', 'staff_id', 'uni', 'needs', 'close_on', 'close_sure', 'send_by', 'check_due', 'send_due',
+  'expected_on', 'interview_at', 'offer_until', 'created_at', 'submitted_at', 'sent_at', 'updated_at'].map((name) => `a.${name}`).join()},
+  CASE WHEN ${UNSENT} THEN a.program ELSE json_object('level', a.program -> '$.level', 'name', a.program -> '$.name', 'interview', a.program -> '$.interview') END AS program`;
 type Row = ApplicationDb & { student: string; keeper: string | null; live: string | null; live_uni: string | null; website: string | null };
 interface Loaded {
   app: Row;
@@ -46,6 +55,17 @@ interface Loaded {
   rules: Rules;
 }
 
+/** Looking through the whole list again for each row would cost a hundred rows ten thousand looks. */
+function groupBy<T, K>(list: T[], key: (x: T) => K): Map<K, T[]> {
+  const out = new Map<K, T[]>();
+  for (const x of list) {
+    const k = key(x);
+    const group = out.get(k);
+    if (group) group.push(x);
+    else out.set(k, [x]);
+  }
+  return out;
+}
 const chunks = <T>(list: T[], size = 90) => Array.from({ length: Math.ceil(list.length / size) }, (_, i) => list.slice(i * size, (i + 1) * size));
 /** SELECT … WHERE x IN (…) for any number of ids: D1 takes at most 100 values at once. */
 async function byIds<T>(db: D1Database, ids: number[], sql: (marks: string) => string) {
@@ -55,16 +75,14 @@ async function byIds<T>(db: D1Database, ids: number[], sql: (marks: string) => s
 }
 
 const DOC = 'd.id, d.type, d.part, d.lang, d.about, d.status, d.reason, d.expires_on';
-/** The university has not had it yet: such an application follows the calendar of the catalog. */
-const UNSENT = `a.sent_at IS NULL AND a.status IN ('draft', 'fix')`;
 
-async function load(env: Bindings, me: Pick<User, 'id' | 'role'>, where: string, params: P[], tail = ''): Promise<Loaded[]> {
+async function load(env: Bindings, me: Pick<User, 'id' | 'role'>, where: string, params: P[], tail = '', columns = LISTED): Promise<Loaded[]> {
   const db = env.DB;
   const today = tashkentToday();
   const apps = await all<Row>(
     db,
     // A draft follows the catalog; what was sent keeps its own copy of the programme.
-    `SELECT a.*, u.name AS student, s.name AS keeper, json_extract(n.data, '$.website') AS website,
+    `SELECT ${columns}, u.name AS student, s.name AS keeper, json_extract(n.data, '$.website') AS website,
             CASE WHEN ${UNSENT} AND n.active = 1 THEN (SELECT p.value FROM json_each(n.data, '$.programs') p WHERE json_extract(p.value, '$.code') = a.program_code) END AS live,
             CASE WHEN a.status = 'draft' AND n.active = 1 THEN json_object('slug', n.slug, 'name', json_extract(n.data, '$.name'), 'name_local', coalesce(json_extract(n.data, '$.name_local'), ''),
                    'country', n.country, 'city', json_extract(n.data, '$.city')) END AS live_uni
@@ -90,6 +108,9 @@ async function load(env: Bindings, me: Pick<User, 'id' | 'role'>, where: string,
     byIds<{ application_id: number; status: Status; at: string }>(db, ids, (m) => `SELECT application_id, status, max(created_at) AS at FROM events WHERE kind = 'status' AND application_id IN (${m}) GROUP BY application_id, status`),
   ]);
 
+  const mine = groupBy(current, (d) => d.user_id);
+  const stood = groupBy(used, (d) => d.application_id);
+  const went = groupBy(steps, (s) => s.application_id);
   return apps.map((app) => {
     const live = parse<Program | null>(app.live, null);
     const draft = app.status === 'draft';
@@ -101,9 +122,9 @@ async function load(env: Bindings, me: Pick<User, 'id' | 'role'>, where: string,
     const needs = parse<Need[] | null>(app.needs, null) ?? (draft ? needsOf(program, studies.get(app.user_id)!) : []);
     const around = { place: placeOf(app.university_id, app.program_code), term: app.term };
     const items = OPEN.includes(app.status)
-      ? matchNeeds(needs, current.filter((d) => d.user_id === app.user_id), today, around)
+      ? matchNeeds(needs, mine.get(app.user_id) ?? [], today, around)
       // With us or the university: each paper stays at the line it was handed in for.
-      : standNeeds(needs, used.filter((d) => d.application_id === app.id), today, around);
+      : standNeeds(needs, stood.get(app.id) ?? [], today, around);
     // Back with the student while its round closed: the next round for the same start, if there is one.
     const missed = unsent && !!app.close_on && app.close_on < today;
     const dates = draft || missed ? datesOf(starts, app.term, settings.rules, today) : app;
@@ -133,7 +154,7 @@ async function load(env: Bindings, me: Pick<User, 'id' | 'role'>, where: string,
       docs: progress(items),
       line: stations({
         status: app.status,
-        dates: { draft: app.created_at, ...Object.fromEntries(steps.filter((s) => s.application_id === app.id).map((s) => [s.status, s.at])) },
+        dates: { draft: app.created_at, ...Object.fromEntries((went.get(app.id) ?? []).map((s) => [s.status, s.at])) },
         originals: needs.some((n) => n.original),
         interview: program.interview,
         check_due: app.check_due,
@@ -172,7 +193,7 @@ export const snapshotOf = (id: number) => `snapshot:${id}`;
 /** One application in full, and what the server itself needs to send it. The caller has checked who is asking. */
 export async function appDetail(env: Bindings, me: User, id: number): Promise<{ detail: AppDetail; app: ApplicationDb; needs: Need[]; starts: Program; profile: Awaited<ReturnType<typeof readProfile>>['profile'] | null }> {
   const db = env.DB;
-  const [x] = await load(env, me, 'a.id = ?', [id]);
+  const [x] = await load(env, me, 'a.id = ?', [id], '', 'a.*');
   if (!x) return bad('not_found', 404);
   const { app, row, program, items } = x;
   const today = tashkentToday();

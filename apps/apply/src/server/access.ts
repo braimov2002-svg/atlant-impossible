@@ -122,17 +122,16 @@ export async function logAccess(c: Ctx, action: LogAction, o: { student?: number
 }
 
 /**
- * The same for a file. It may be opened piece by piece, which is one look at it: a piece from the middle
- * writes a line only when there is none yet, for nobody shall read the rest of a file unnoticed.
+ * The same for a mere look. A file comes piece by piece, and an open page reads itself anew: whoever looks
+ * at the same thing again within the hour leaves no further line.
  */
-export async function logFile(c: Ctx, o: { student: number; ref: string; range?: string }) {
-  if (!o.range || /^bytes=0-/.test(o.range)) return logAccess(c, 'file', o);
+export async function logLook(c: Ctx, action: 'file' | 'profile', o: { student: number; ref?: string }) {
   if (c.get('user').role === 'student') return;
   await run(
     c.env.DB,
-    `INSERT INTO access_log (user_id, student_id, action, ref) SELECT ?1, ?2, 'file', ?3
-      WHERE NOT EXISTS (SELECT 1 FROM access_log WHERE student_id = ?2 AND id > (SELECT max(id) FROM access_log) - 1000 AND user_id = ?1 AND action = 'file' AND ref = ?3 AND created_at > datetime('now', '-1 hour'))`,
-    c.get('user').id, o.student, o.ref.slice(0, 200),
+    `INSERT INTO access_log (user_id, student_id, action, ref) SELECT ?1, ?2, ?3, ?4
+      WHERE NOT EXISTS (SELECT 1 FROM access_log WHERE student_id = ?2 AND id > (SELECT max(id) FROM access_log) - 1000 AND user_id = ?1 AND action = ?3 AND ref = ?4 AND created_at > datetime('now', '-1 hour'))`,
+    c.get('user').id, o.student, action, (o.ref ?? '').slice(0, 200),
   );
 }
 

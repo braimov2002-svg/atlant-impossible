@@ -7,7 +7,7 @@ import { useGet } from '../data';
 import { unis } from '../i18n/universities';
 import { useWide } from '../places/wide';
 import { Sheet } from '../ui/float';
-import { Banner, Btn, Empty, ErrorLine, Icon, Page, Show } from '../ui/kit';
+import { Banner, Btn, Empty, Icon, Page, Show } from '../ui/kit';
 import { Check, fileOf, type UniFile } from './universities/check';
 import { DraftCtx, type Part } from './universities/draft';
 import { useEditing } from './universities/editing';
@@ -58,10 +58,10 @@ function Desk({ file }: { file: UniFile | null }) {
   };
   const parts = <Parts part={part} show={show} onAdd={add} />;
   const menu = typeof part === 'number' && <ProgramMenu i={part} show={show} />;
-  const state = file && <State file={file} apps={apps} check={!e.dirty && <Btn kind="soft" size="s" icon="check" onClick={() => setSheet('check')}>{t('check')}</Btn>} />;
+  const state = file && <State file={file} apps={apps} check={!e.dirty && <Btn kind="soft" size="s" onClick={() => setSheet('check')}>{t('compare')}</Btn>} />;
   return (
     <DraftCtx value={draft}>
-      <Page title={file ? e.was.name : t('new_uni')} back="/staff/catalog" actions={shelf.menu}>
+      <Page title={file ? e.was.name : t('new_uni')} back="/staff/catalog" actions={shelf}>
         <div className="un-desk">
           {wide
             ? <div className="un-side">{parts}{state}</div>
@@ -77,14 +77,13 @@ function Desk({ file }: { file: UniFile | null }) {
               </div>
             )}
           <div className="un-main">
-            <ErrorLine error={shelf.error} />
             {e.news && <Banner tone="warn" title={t('clash_who', { name: e.news.edited_by?.name || t('somebody') })} action={<Btn kind="line" size="s" onClick={e.openClash}>{t('clash_see')}</Btn>}>{t('clash_keep')}</Banner>}
             <div ref={e.top} tabIndex={-1} className="un-top stack g20">
               {wrong.length > 0 && <Trouble list={wrong} lead={e.lead} />}
               {!wide && part === 'general' && state}
               <div>
                 {wide && <div className="section-head un-part-head"><h2 className="h2"><PartName part={part} /></h2>{menu}</div>}
-                <p className="muted">{t('leave_empty')}</p>
+                <p className="muted">{t(part === 'sources' ? 'sources_text' : 'leave_empty')}</p>
               </div>
             </div>
             <div key={`${e.rev} ${part}`}>{part === 'general' ? <General /> : part === 'sources' ? <Sources /> : <ProgramForm i={part} />}</div>

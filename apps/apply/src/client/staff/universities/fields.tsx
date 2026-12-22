@@ -20,6 +20,8 @@ export function At({ path, children }: { path: string; children: (error: string 
     </div>
   );
 }
+/** What is wrong where no single field can say it. */
+export const Wrong = ({ children }: { children: ReactNode }) => <span className="field-error"><Icon name="warning-circle/fill" size={18} />{children}</span>;
 /** Puts the cursor into the field at `path`, or into the nearest thing around it that is on the page. */
 export function reach(path: string) {
   for (let p = path, last = ''; p !== last; last = p, p = p.replace(/(\.[^.[\]]+|\[\d+\])$/, '')) {
@@ -83,15 +85,15 @@ export function Words({ path, label, hint, value, onChange, short, optional }: {
   );
 }
 
-/** Many short names, one on each line. */
-export function Names({ path, label, hint, value, onChange }: { path: string; label: string; hint: string; value: string[]; onChange: (list: string[]) => void }) {
+/** Many short names, one on each line. `flow`: one after another with commas, where no name has a comma in it. */
+export function Names({ path, label, hint, value, onChange, flow }: { path: string; label: string; hint: string; value: string[]; onChange: (list: string[]) => void; flow?: boolean }) {
   /** What is being typed, with its empty lines. */
   const [raw, setRaw] = useState<string | null>(null);
   const type = (s: string) => {
     setRaw(s);
-    onChange(s.split('\n').map((x) => x.trim()).filter(Boolean));
+    onChange(s.split(flow ? /[,;\n]/ : '\n').map((x) => x.trim()).filter(Boolean));
   };
-  return <At path={path}>{(error) => <TextArea label={label} optional hint={hint} error={error} rows={4} spellCheck={false} value={raw ?? value.join('\n')} onChange={type} onBlur={() => setRaw(null)} />}</At>;
+  return <At path={path}>{(error) => <TextArea label={label} optional hint={hint} error={error} rows={4} spellCheck={false} value={raw ?? value.join(flow ? ', ' : '\n')} onChange={type} onBlur={() => setRaw(null)} />}</At>;
 }
 
 /** Languages: those of this country at hand, all others at a press. */
@@ -191,10 +193,10 @@ export function Item({ path, title, sub, mark, children, drop, onDrop }: { path:
     <li className="un-item" data-at={path} data-on={on || undefined}>
       <button type="button" className="un-item-head" aria-expanded={on} onClick={() => flip(path)}>
         <span className="row-main"><span className="row-title">{title}</span>{!on && sub && <span className="row-sub">{sub}</span>}</span>
-        {wrong ? <span className="field-error"><Icon name="warning-circle/fill" size={18} />{t('has_wrong')}</span> : mark}
+        {wrong ? <Wrong>{t('has_wrong')}</Wrong> : mark}
         <Icon name="caret-down" size={18} />
       </button>
-      {on && <div className="un-item-body stack g20">{own && <p className="field-error">{own}</p>}{children}<Btn kind="quiet" size="s" icon="trash" className="un-drop" onClick={out}>{drop}</Btn></div>}
+      {on && <div className="un-item-body stack g20">{own && <Wrong>{own}</Wrong>}{children}<Btn kind="quiet" size="s" icon="trash" className="un-drop" onClick={out}>{drop}</Btn></div>}
     </li>
   );
 }

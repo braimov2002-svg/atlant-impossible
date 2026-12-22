@@ -76,7 +76,7 @@ function speak(t: Tr<typeof unis & typeof common>, w: Tr<typeof places & typeof 
     about: all(p.level && f.level(p.level), p.teach.length > 0 && t('in_lang', { x: langs(p) }), ...p.fields.map((x) => low(f.field(x))), p.months && t('n_months', { n: p.months })),
     needs: all(
       p.min_grade != null && t('grade_from', { x: grade(p) }), p.tests.length > 0 && or(p.tests.map(test)), !p.tests.length && p.tests_required === false && t('no_test'),
-      p.school_rule && t(`rule_${p.school_rule}`), p.school_years && w('need_years', { n: p.school_years }),
+      p.school_rule && low(t(`rule_${p.school_rule}`)), p.school_years && w('need_years', { n: p.school_years }),
     ),
     costs: all(
       p.tuition && p.tuition.min !== null && p.tuition.per && (p.tuition.max ? f.tuition(p) : w('free')), p.fee && t('fee_is', { x: p.fee.amount ? f.money(p.fee.amount, p.fee.currency) : w('none_free') }),

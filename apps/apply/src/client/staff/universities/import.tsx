@@ -8,6 +8,7 @@ import { unis } from '../../i18n/universities';
 import { Sheet } from '../../ui/float';
 import { Banner, Btn, ErrorLine, Facts, Fold, Meter } from '../../ui/kit';
 import { refresh } from './check';
+import { Wrong } from './fields';
 import { useUniversities } from './list';
 import { useSay, type Problem } from './say';
 
@@ -97,7 +98,7 @@ export function Import({ onClose }: { onClose: () => void }) {
             <Meter value={done.n} max={total} label={t('import')} />
           </div>
         )}
-        {act.error ? <><p>{t('f_broken')}</p><ErrorLine error={act.error} /></> : null}
+        {act.error ? <>{!!done?.n && <p>{t('f_broken')}</p>}<ErrorLine error={act.error} /></> : null}
         {ready && (
           <div className="stack g8" role="status">
             <p className="h3">{t('f_done')}</p>
@@ -107,9 +108,9 @@ export function Import({ onClose }: { onClose: () => void }) {
         )}
         {whole && whole.bad.length > 0 && (
           <section className="stack g8">
-            <p className="field-error">{t(ready ? 'f_problems' : 'f_wrong', { n: whole.bad.length })}</p>
+            <Wrong>{t(ready ? 'f_problems' : 'f_wrong', { n: whole.bad.length })}</Wrong>
             {whole.bad.map((x, i) => (
-              <Fold key={i} title={<>{x.name} <small className="muted">{t('fix', { n: x.problems.length })}</small></>} open={whole.bad.length === 1}>
+              <Fold key={i} title={<>{x.name} <small className="muted">{t('f_n', { n: x.problems.length })}</small></>} open={whole.bad.length === 1}>
                 <ul className="un-wrongs">{x.problems.map((p, j) => <li key={j}><b>{p.place}</b> {p.text}{p.raw && <small className="muted"> {p.raw}</small>}</li>)}</ul>
               </Fold>
             ))}

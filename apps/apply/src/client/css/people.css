@@ -54,8 +54,8 @@
 .pp-inbox .icon-btn { flex: none; margin-block: -10px; }
 @media (min-width: 640px) {
   .pp-head { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .pp-bio { display: grid; padding-top: 0; }
-  .pp-bio > div { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: center; gap: 12px; min-height: 44px; }
+  .pp-bio { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 0 14px; padding-top: 0; }
+  .pp-bio > div { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; gap: inherit; min-height: 44px; }
   .pp-bio > div + div { border-top: 1px solid var(--line); }
   .pp-bio > .pp-inbox { grid-template-columns: minmax(0, 1fr); padding-block: 10px; }
 }
@@ -157,9 +157,10 @@
 .pp-thread.new b { font-weight: 800; }
 .pp-thread.new .pp-thread-said { color: var(--ink); font-weight: 600; }
 @media (min-width: 900px) {
-  .pp-talks { display: grid; grid-template-columns: minmax(280px, 340px) minmax(0, 1fr); height: calc(100dvh - 128px); min-height: 420px; margin-bottom: -48px; }
+  /* The window stands still: the list and the messages scroll, each in its own column. */
+  .pp-talks { display: grid; grid-template: minmax(0, 1fr) / minmax(280px, 340px) minmax(0, 1fr); height: calc(100dvh - 128px); min-height: 420px; margin-bottom: -48px; }
   /* Room around the search, or its ring is cut off where the list scrolls. */
-  .pp-threads { overflow-y: auto; grid-template-rows: auto; padding: 6px 20px 12px 12px; margin: -6px 0 0 -12px; border-right: 1px solid var(--line); }
+  .pp-threads { position: relative; overflow-y: auto; grid-template-rows: auto; padding: 6px 20px 12px 12px; margin: -6px 0 0 -12px; border-right: 1px solid var(--line); }
   .pp-open { display: flex; flex-direction: column; gap: 10px; min-width: 0; padding-left: 28px; }
   .pp-open > .empty { margin: auto; }
   .pp-open > .chat { flex: 1; height: auto; min-height: 0; }

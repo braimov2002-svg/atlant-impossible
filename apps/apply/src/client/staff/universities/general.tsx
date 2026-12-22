@@ -46,7 +46,7 @@ export function General() {
       </div>
       <Words path="about" label={t('l_about')} hint={t('h_about')} value={u.about} onChange={(about) => put({ about })} />
       <div className="cols">
-        <Names path="aliases" label={t('l_aliases')} hint={t('h_aliases', { x: 'вусонг' })} value={u.aliases} onChange={(aliases) => put({ aliases })} />
+        <Names path="aliases" flow label={t('l_aliases')} hint={t('h_aliases', { x: 'вусонг' })} value={u.aliases} onChange={(aliases) => put({ aliases })} />
         <div className="stack g20">
           {korea && (
             <At path="flags">

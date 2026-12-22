@@ -9,9 +9,9 @@ type Key = keyof typeof applications;
 export interface When {
   /** Null while nobody knows it. */
   day: string | null;
-  /** «31-dekabrgacha»; once the day has passed, what it was: «Yuborish muddati 31-dekabr edi» */
+  /** As a list says it: «24-dekabrgacha tekshiramiz», «Yuborish muddati 31-dekabr edi» */
   text: string;
-  /** The same where the words around it say what has passed: «31-dekabr edi» */
+  /** The day alone, where the words around it say what for: «24-dekabrgacha», «31-dekabr edi» */
   short: string;
   /** «9 kun qoldi», «bugun», «3 soat qoldi»; empty without a day. */
   left: string;
@@ -28,8 +28,8 @@ export const isOver = (a: Pick<AppRow, 'interview_at'>) => !!a.interview_at && m
 export const wasSent = (a: Pick<AppRow, 'line'>) => a.line.some((s) => s.key === 'sent' && s.state === 'done');
 /** The day by which we do our part. */
 export const dueOf = (a: Pick<AppRow, 'line'>) => a.line.find((s) => s.state === 'now')?.due?.slice(0, 10) ?? null;
-/** Whom everybody waits for: after an interview the university's word, after a closed intake its next one. */
-export const turnOf = (a: AppRow & Partial<Pick<AppDetail, 'intakes'>>) => ((a.status === 'interview' && isOver(a)) || (a.shut === 'closed' && a.intakes && !a.intakes.length) ? 'university' : a.turn);
+/** After an interview everybody waits for the university's word. */
+export const turnOf = (a: AppRow) => (a.status === 'interview' && isOver(a) ? 'university' : a.turn);
 
 export function useWhen() {
   const t = useT(applications);
@@ -37,10 +37,10 @@ export function useWhen() {
   const today = tashkentToday();
   return (a: AppRow & Partial<Pick<AppDetail, 'blocks'>>): When | null => {
     const mine = turnOf(a) === 'student';
-    const say = (day: string | null, late: Key, none: Key = 'd_none', ahead: Key = 'until'): When => {
+    const say = (day: string | null, late: Key, { ahead = 'until', none = 'd_none', short = ahead }: { ahead?: Key; none?: Key; short?: Key } = {}): When => {
       const past = !!day && day < today;
-      const [text, short] = [late, 'was' as const].map((k) => t(!day ? none : past ? k : ahead, { day: f.day(day) }));
-      return { day, text, short, left: day ? f.until(day) : '', tone: past ? (mine ? 'late' : 'slow') : day && mine && daysBetween(today, day) <= 7 ? 'soon' : '' };
+      const tell = (before: Key, after: Key) => t(!day ? none : past ? after : before, { day: f.day(day) });
+      return { day, text: tell(ahead, late), short: tell(short, 'was'), left: day ? f.until(day) : '', tone: past ? (mine ? 'late' : 'slow') : day && mine && daysBetween(today, day) <= 7 ? 'soon' : '' };
     };
     switch (a.status) {
       case 'draft':
@@ -48,11 +48,11 @@ export function useWhen() {
         // The last day of a start that is not theirs says nothing.
         if (a.shut || a.blocks?.includes('too_early')) return null;
         if (wasSent(a)) return { day: null, text: t('d_soon'), short: t('d_soon'), left: '', tone: 'soon' };
-        return say(a.send_by, 'd_send_late', 'd_none', a.close_sure ? 'until' : 'until_about');
-      case 'submitted': return say(dueOf(a), 'd_check_late');
-      case 'preparing': return say(dueOf(a), 'd_submit_late');
+        return say(a.send_by, 'd_send_late', { ahead: a.close_sure ? 'until' : 'until_about' });
+      case 'submitted': return say(dueOf(a), 'd_check_late', { ahead: 'd_check', short: 'until' });
+      case 'preparing': return say(dueOf(a), 'd_submit_late', { ahead: 'd_submit', short: 'until' });
       case 'interview': {
-        if (!a.interview_at) return say(null, 'd_interview_was', 'd_interview_none');
+        if (!a.interview_at) return say(null, 'd_interview_was', { none: 'd_interview_none' });
         const at = msOf(a.interview_at);
         const day = tashkentToday(new Date(at));
         const min = Math.ceil((at - Date.now()) / 60_000);
@@ -65,7 +65,7 @@ export function useWhen() {
       case 'sent':
       case 'mailed':
       case 'review':
-      case 'waitlist': return say(a.expected_on, 'd_answer_late', 'd_answer_none', 'around');
+      case 'waitlist': return say(a.expected_on, 'd_answer_late', { ahead: 'd_answer', none: 'd_answer_none', short: 'around' });
       default: return null;
     }
   };

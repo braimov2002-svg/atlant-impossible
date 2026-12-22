@@ -1,6 +1,6 @@
 // The interview: when, where, how to get there and how to prepare.
+import { daysBetween, tashkentToday } from '../../shared/dates';
 import type { AppDetail } from '../../shared/types';
-import { tashkentToday } from '../../shared/dates';
 import { useFmt, useT } from '../context';
 import { applications } from '../i18n/applications';
 import { Btn, CopyBtn, Icon, Section } from '../ui/kit';
@@ -16,21 +16,27 @@ export function Interview(frame: Frame) {
   if (!a.interview_at) return <Panel {...frame} title={t('interview_none_big')} text={t('interview_none_text')} />;
   if (isOver(a)) {
     return (
-      <Panel {...frame} title={t('interview_was_big', { day: f.day(tashkentToday(new Date(msOf(a.interview_at)))) })} text={t('interview_was_text')}>
+      <Panel {...frame} title={t('interview_was_big')} text={t('interview_was_text')}>
         <div className="ap-do"><Btn size="l" kind="line" icon="chat-circle-text" onClick={frame.ask}>{t('ask')}</Btn></div>
       </Panel>
     );
   }
+  const at = msOf(a.interview_at);
+  const day = tashkentToday(new Date(at));
+  const moment = f.moment(a.interview_at);
+  // «bugun, 10:00» and «ertaga, 10:00» are nearer than any date.
+  const when = daysBetween(tashkentToday(), day) > 1 ? moment : `${f.until(day)}, ${moment.split(', ').at(-1)}`;
+  const ahead = at > Date.now();
   const link = isLink(a.interview_place);
   const add = () => save(`${a.university.slug}.ics`, calendarOf(a, t('interview_event', { uni: a.university.name })));
   return (
-    <Panel {...frame} title={t('interview_big', { when: f.moment(a.interview_at) })} text={t('interview_text')}>
+    <Panel {...frame} title={t(ahead ? 'interview_big' : 'interview_now_big', { when })} text={[ahead && t('interview_zone'), t('interview_text')].filter(Boolean).join(' ')}>
       {a.interview_place && !link && (
         <p className="ap-place"><Icon name="map-pin" /><span><span className="sr">{t('interview_place')}: </span>{a.interview_place}</span><CopyBtn text={a.interview_place} label={`${t('interview_place')}: ${t('copy')}`} /></p>
       )}
       <div className="ap-do">
         {link && <Btn size="l" icon="video-camera" href={a.interview_place}>{t('interview_join')}</Btn>}
-        <Btn size="l" kind={link ? 'line' : 'main'} icon="calendar-check" onClick={add}>{t('interview_add')}</Btn>
+        {ahead && <Btn size="l" kind={link ? 'line' : 'main'} icon="calendar-check" onClick={add}>{t('interview_add')}</Btn>}
       </div>
     </Panel>
   );

@@ -4,7 +4,6 @@ import type { Dashboard, Letter, Person } from '../../shared/types';
 import { useFmt, useMe, useT } from '../context';
 import { useGet } from '../data';
 import { desk } from '../i18n/desk';
-import { useCatalog } from '../matches';
 import { Link } from '../router';
 import type { IconName } from '../ui/icons';
 import { Btn, Icon, Page, Row, Rows, Section, Show } from '../ui/kit';
@@ -78,7 +77,7 @@ function Side({ d: { counts: n, stale } }: { d: Dashboard }) {
   const t = useT(desk);
   const f = useFmt();
   const letters = useGet<{ letters: (Letter & { student: Person })[] }>(n.letters ? '/letters' : null).data?.letters;
-  const [open, setOpen] = useState(0);
+  const [open, setOpen] = useState<Dashboard['stale'][number]>();
   const [all, setAll] = useState(false);
   const line = (key: 'talks' | 'asks', icon: IconName, to: string, count: number) => count > 0 && <Row to={to} lead={<Icon name={icon} size={24} />} title={t(`wait_${key}`, { n: count })} />;
   const FEW = 5;
@@ -102,17 +101,11 @@ function Side({ d: { counts: n, stale } }: { d: Dashboard }) {
       {stale.length > 0 && (
         <Section title={t('old_unis')}>
           <p className="muted dk-hint">{t('old_unis_text')}</p>
-          <Rows>{(all ? stale : stale.slice(0, FEW)).map((u) => <Row key={u.id} onClick={() => setOpen(u.id)} title={u.name} sub={t('old_uni', { day: f.day(u.checked_at) })} />)}</Rows>
+          <Rows>{(all ? stale : stale.slice(0, FEW)).map((u) => <Row key={u.id} onClick={() => setOpen(u)} title={u.name} sub={t('old_uni', { day: f.day(u.checked_at) })} />)}</Rows>
           {stale.length > FEW && !all && <Btn kind="quiet" size="s" onClick={() => setAll(true)}>{t('see_all', { n: stale.length })}</Btn>}
         </Section>
       )}
-      {open > 0 && <Compare id={open} onClose={() => setOpen(0)} />}
+      {open && <CompareSheet id={open.id} name={open.name} onClose={() => setOpen(undefined)} />}
     </>
   );
-}
-
-/** The whole catalog is read only once somebody wants to compare. */
-function Compare({ id, onClose }: { id: number; onClose: () => void }) {
-  const uni = useCatalog().data?.universities.find((u) => u.id === id);
-  return uni ? <CompareSheet uni={uni} onClose={onClose} /> : null;
 }

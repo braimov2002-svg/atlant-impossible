@@ -102,8 +102,10 @@ export interface DocInfo extends DocLike {
   /** Our staff uploaded it, so they may delete it. */
   by_staff: boolean;
 }
-/** POST /documents: multipart `file` and these fields. Answers { id }. */
+/** POST /documents. Answers { id }. */
 export interface DocUpload {
+  /** The number of a file that was sent ahead (server/routes/files.ts). */
+  file: number;
   type: DocType;
   part?: Part;
   /** Language of a translation. */
@@ -120,6 +122,8 @@ export interface DocReview {
   status: Extract<DocStatus, 'verified' | 'rejected'>;
   /** Required when rejecting; the student sees it. */
   reason?: string;
+  /** What it was when the page was read. By now it is something else: 409 doc_judged. */
+  was?: DocStatus;
 }
 
 // --- catalog -------------------------------------------------------------
@@ -344,7 +348,7 @@ export interface Dashboard {
   /** Universities whose data was checked more than 90 days ago. */
   stale: { id: number; name: string; checked_at: string }[];
   /** Closing days in the next 30 days of applications not sent yet, drafts included. */
-  closing: { id: number; university: string; student: string; status: Status; send_by: string | null; close_on: string }[];
+  closing: { id: number; university: string; slug: string; student: string; status: Status; send_by: string | null; close_on: string; close_sure: boolean }[];
   /** Last twelve months. */
   results: { month: string; sent: number; accepted: number; rejected: number }[];
 }

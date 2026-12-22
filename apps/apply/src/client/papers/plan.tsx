@@ -61,8 +61,6 @@ export const canRepeat = (type: DocType) => SEVERAL.includes(type) || ABOUT.incl
 export const needFor = (d: DocInfo, items: Needed[]) => items.find((i) => i.doc_id === d.id);
 /** The application a letter or an «other» paper was brought for. */
 export const appOf = (d: DocInfo, apps: AppRow[]) => (d.type === 'language_cert' ? undefined : apps.find((a) => d.about?.startsWith(`${placeOf(a.university.id, a.program.code)}:`)));
-/** TODO: goes with its last user, staff/people/papers.tsx. */
-export const ownAbout = () => `0:own:other${Date.now()}:main`;
 
 const ORDER = Object.keys(DOC_TYPES);
 const twin = (i: Needed) => i.key.split(':')[0];

@@ -1,9 +1,9 @@
 import { Component, lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, type ComponentType, type ReactNode } from 'react';
 import type { Lang } from '../shared/names';
 import type { AuthState, Pulse, Role } from '../shared/types';
-import { api, NEEDS_CONSENT, offline, SIGNED_OUT } from './api';
+import { api, ApiError, NEEDS_CONSENT, offline, SIGNED_OUT } from './api';
 import { Ctx, type AppCtx, type Theme } from './context';
-import { forget, hasNewVersion, invalidate } from './data';
+import { forget, hasNewVersion, invalidate, mend } from './data';
 import { desktop } from './desktop';
 import { moveGuest } from './guest';
 import { common } from './i18n/common';
@@ -136,7 +136,10 @@ export function App() {
       setAuth((s) => (s ? { ...s, user: null } : s));
     };
     const consent = () => void reload();
-    const net = () => setOnline(navigator.onLine);
+    const net = () => {
+      setOnline(navigator.onLine);
+      if (navigator.onLine) mend();
+    };
     const size = () => setSlim(!wide.matches);
     window.addEventListener(SIGNED_OUT, out);
     window.addEventListener(NEEDS_CONSENT, consent);
@@ -169,6 +172,7 @@ export function App() {
       desktop?.badge(p.notices + p.messages);
       if (stamp.current && stamp.current !== p.stamp) invalidate();
       stamp.current = p.stamp;
+      mend(); // the server answers again: no phone says so when it was only out of reach
     } catch {
       // Offline or signed out: the pages say so themselves.
     }
@@ -309,23 +313,28 @@ function Go({ to }: { to: string }) {
   return null;
 }
 
+/** The file of a page did not come: there is no connection, or an update has replaced it. */
+const isGone = (error: unknown) => /dynamically imported module|Importing a module|Failed to fetch|preload CSS/i.test(String(error));
 /** A page that breaks does not take the whole app with it. */
 class Guarded extends Component<{ children: ReactNode }, { error: unknown }> {
   state = { error: null as unknown };
   static getDerivedStateFromError = (error: unknown) => ({ error });
   componentDidCatch(error: unknown) {
+    if (!isGone(error)) return;
+    // Starting anew without a connection would end in the browser's own page.
+    if (!navigator.onLine) window.addEventListener('online', () => location.reload(), { once: true });
     // After an update the old page asks for files that are gone: load the new version, once.
-    const gone = /dynamically imported module|Importing a module|Failed to fetch|preload CSS/i.test(String(error));
-    if (gone && sessionStorage.getItem('apply_reloaded') !== location.pathname) {
+    else if (sessionStorage.getItem('apply_reloaded') !== location.pathname) {
       sessionStorage.setItem('apply_reloaded', location.pathname);
       location.reload();
     }
   }
   render() {
-    if (!this.state.error) return this.props.children;
+    const { error } = this.state;
+    if (!error) return this.props.children;
     return (
       <Ctx.Consumer>
-        {({ lang }) => <div className="page" style={{ paddingTop: 32 }}><Empty icon="warning-circle" title={errorText(this.state.error, lang)} action={<Btn icon="arrow-clockwise" onClick={() => location.reload()}>{translator<typeof common>(lang, common)('retry')}</Btn>} /></div>}
+        {({ lang }) => <div className="page" style={{ paddingTop: 32 }}><Empty icon="warning-circle" title={errorText(isGone(error) ? new ApiError('network', 0) : error, lang)} action={<Btn icon="arrow-clockwise" onClick={() => location.reload()}>{translator<typeof common>(lang, common)('retry')}</Btn>} /></div>}
       </Ctx.Consumer>
     );
   }

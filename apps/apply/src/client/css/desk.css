@@ -120,6 +120,8 @@
 .dk-sources li > .icon { flex: none; margin-top: 3px; color: var(--muted); }
 .dk-round { display: block; }
 .dk-round small { color: var(--muted); }
+.dk-asked { display: grid; gap: 8px; }
+.dk-asked small { display: block; }
 .dk-last { display: grid; gap: 2px; }
 .dk-last > span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; overflow-wrap: anywhere; }
 .dk-chat { height: 100%; }
@@ -155,10 +157,8 @@
 .dk-whose > .route { flex: 1 0 100%; }
 .dk-whose .route li.bad { --c: var(--bad-mark); }
 .dk-check { display: flex; flex-direction: column; gap: 18px; }
-.dk-check .split > .btn { flex: none; }
 .dk-against { display: grid; gap: 18px; grid-template-columns: minmax(0, 1fr); align-content: start; }
 .dk-against > h2 { outline: 0; }
-.dk-check .view iframe { height: max(420px, 78dvh); }
 .dk-match > div { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 12px; align-items: baseline; padding: 8px 0; border-top: 1px solid var(--line); }
 .dk-match dt { color: var(--muted); font-size: 0.9375rem; line-height: 1.35; }
 .dk-match dd { font-size: 1.0625rem; font-weight: 700; line-height: 1.35; overflow-wrap: anywhere; }
@@ -175,12 +175,14 @@
   .dk-verdict { display: contents; }
   .dk-judge:not(form) { position: sticky; z-index: 10; bottom: calc(var(--bar) + env(safe-area-inset-bottom)); margin-inline: calc(var(--gap) * -1); padding: 12px var(--gap); border-top: 1px solid var(--line); background: var(--paper); }
 }
+/* Half a screen or a tablet: under the paper the first lines to compare it with are seen too. A press makes it large. */
+@media (min-width: 640px) and (max-width: 1099px) { .dk-check .view iframe { height: max(340px, 52dvh); } .dk-check .pa-zoom:not(.big) img { max-height: 52dvh; } }
 @media (min-width: 900px) { .dk-reason { min-height: 38px; } .dk-whose > .route { flex: 0 1 320px; } }
 @media (min-width: 1100px) {
   /* The paper and the two answers fit into the window: nobody scrolls between them a hundred times a day. */
   .dk-check { --tall: max(420px, 100dvh - 238px); display: grid; grid-template-columns: minmax(0, 1fr) clamp(340px, 30vw, 440px); gap: 36px; }
   .dk-check .view { min-height: var(--tall); }
-  .dk-check .view img { max-height: var(--tall); }
+  .dk-check .pa-zoom:not(.big) img, .dk-check .pa-zoom.big { max-height: var(--tall); }
   .dk-check .view iframe { height: var(--tall); }
   .dk-verdict { position: sticky; top: 16px; display: grid; gap: 18px; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(140px, 1fr) auto; max-height: calc(var(--tall) + 40px); }
   /* Always at the same place of the window, also under a name of two lines. */

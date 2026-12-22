@@ -8,7 +8,7 @@ import { unis } from '../../i18n/universities';
 import { NumberField } from '../../ui/fields';
 import { Icon, IconBtn, Select, Tick } from '../../ui/kit';
 import { useDraft, useProgram } from './draft';
-import { AddBy, At, Num, One, Words } from './fields';
+import { AddBy, At, Num, One, Words, Wrong } from './fields';
 
 /** 4.3 is used by some Korean universities but by no student of ours: only its percent is kept. */
 type Named = Scale | '4.3' | 'other';
@@ -100,7 +100,7 @@ export function Needs({ i }: { i: number }) {
           {(error) => (
             <div className="stack g12">
               <div><h4 className="h3">{t('l_tests')}</h4><p className="field-hint">{t('h_tests')}</p></div>
-              {error && <p className="field-error">{error}</p>}
+              {error && <Wrong>{error}</Wrong>}
               {p.tests.length > 0 && <ul className="un-tests">{p.tests.map((x, j) => <Test key={x.test} i={i} j={j} />)}</ul>}
               <AddBy label={t('l_test')} button={t('add_test')} options={free.map((k) => ({ value: k, label: f.test(k) }))} onAdd={(k) => put({ tests: [...p.tests, { test: k, min: null } as unknown as TestNeed] })} />
             </div>

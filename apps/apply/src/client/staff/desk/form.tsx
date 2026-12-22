@@ -5,10 +5,9 @@ import type { Country, Lang } from '../../../shared/names';
 import type { AppDetail, WorkChange } from '../../../shared/types';
 import { msOf } from '../../applications/when';
 import { useFmt, useT } from '../../context';
-import { common } from '../../i18n/common';
 import { desk } from '../../i18n/desk';
 import { MomentField } from '../../ui/fields';
-import { confirm, useUnsaved } from '../../ui/float';
+import { useUnsaved } from '../../ui/float';
 import { DateField, Input, Password, stopAtWrong } from '../../ui/kit';
 
 export type FieldKey = 'number' | 'portal_url' | 'portal_login' | 'portal_password' | 'expected_on' | 'courier' | 'tracking' | 'interview_at' | 'interview_place' | 'offer_until';
@@ -61,10 +60,9 @@ export function Told({ lang, title, body }: { lang: Lang; title: string; body: s
 
 /** A form in a sheet: its id, whether «save» was pressed too early (only then it complains), and the question before typed words are lost. */
 export function useForm(dirty: boolean, onClose: () => void) {
-  const t = useT(common);
   const id = useId();
   const [early, setEarly] = useState(false);
-  useUnsaved(dirty);
+  const free = useUnsaved(dirty);
   return {
     id, early,
     /** Whether something is missing or wrong; shows it and goes to the first of it. */
@@ -73,7 +71,7 @@ export function useForm(dirty: boolean, onClose: () => void) {
       return stopAtWrong(document.getElementById(id)!);
     },
     close: async () => {
-      if (!dirty || (await confirm({ title: t('unsaved'), text: t('unsaved_hint'), yes: t('leave'), no: t('stay'), danger: true }))) onClose();
+      if (await free()) onClose();
     },
   };
 }

@@ -13,6 +13,9 @@ const field = (p, label) => sheet(p).getByRole('textbox', { name: label });
 const yes = (p, label) => sheet(p).getByRole('button', { name: label, exact: true }).click();
 const row = (p, name) => p.page.getByRole('button', { name }).filter({ visible: true }).first();
 const papers = async (s) => (await s.api('GET', '/documents')).documents;
+const day = (n) => new Date(Date.now() + n * 864e5 + 5 * 36e5).toISOString().slice(0, 10);
+/** The field holds what was typed into it. */
+const keeps = async (t, input, text) => t.check((await input.inputValue()) === text, `"${text}" should still be there`);
 
 export default {
   'a colleague finds a student, looks after them, and gives them back': async (t) => {
@@ -46,11 +49,28 @@ export default {
     await m.page.reload();
     await m.press('Qaytarib berish');
     await yes(m, 'Qaytarib berish');
-    await m.sees('Talaba qaytarildi');
+    await m.sees('Talaba endi sizda emas');
     await m.sees('O‘zimga olish');
   },
 
-  'a wrong paper goes back with a reason, and the next one opens': async (t) => {
+  'a list survives a lost connection, and an address of long ago': async (t) => {
+    const name = named('Gavhar');
+    const s = await t.student({ name });
+    const a = await t.member('admin');
+    await a.open('/staff/students?page=999');
+    await a.sees('Malika Karimova'); // the oldest one, on the last page there is
+    await a.ctx.setOffline(true);
+    await a.type('Talabani qidirish', surname(name));
+    await a.page.getByRole('button', { name: 'Qayta urinish' }).waitFor();
+    await keeps(t, a.page.getByLabel('Talabani qidirish').first(), surname(name));
+    await a.seesNot(/topilmadi/); // nobody has looked yet
+    await a.ctx.setOffline(false);
+    await a.sees(/^1 ta topildi/); // by itself
+    await a.press(t.phone ? new RegExp(name) : name);
+    await a.at(await pageOf(s));
+  },
+
+  'a wrong paper goes back with a reason, and nobody judges one they have not seen': async (t) => {
     const s = await t.student({ name: named('Malika'), profile: true });
     const { id } = await t.application(s, { sent: true });
     const a = await t.member('admin');
@@ -58,14 +78,35 @@ export default {
     await a.press('Tekshirishni boshlash');
     const title = sheet(a).getByRole('heading').first();
     const first = await title.innerText();
-    await a.press('Noto‘g‘ri');
+    await a.press('Rad etish');
     await a.press('Talabaga qaytarish');
-    await a.sees('Sababini yozing: talaba nimani tuzatishni bilishi kerak.');
+    await a.sees('Tayyor sababni tanlang yoki o‘zingiz yozing.');
     await a.press('Xira');
+    const why = field(a, 'Talaba shuni o‘qiydi');
+    const text = `${await why.inputValue()} Muhri ham ko‘rinsin.`;
+    t.check(/^Rasm xira/.test(text), 'the ready-made reason should be written out');
+    await why.fill(text);
+    // Neither a change of mind nor a key pressed by mistake loses what was typed.
+    await a.press('Bekor qilish');
+    await a.press('Rad etish');
+    await keeps(t, why, text);
+    await a.page.keyboard.press('Escape');
+    await yes(a, 'Qolish');
+    await keeps(t, why, text);
     await a.press('Talabaga qaytarish');
     await a.sees('Talabaga xabar berildi');
     await a.page.waitForFunction((was) => document.querySelector('dialog[open] h2')?.innerText !== was, first);
-    await a.press('To‘g‘ri');
+    // Pressed once more just as the next paper comes up: that one nobody has seen.
+    await a.page.getByRole('button', { name: 'To‘g‘ri', exact: true }).click({ trial: true });
+    await a.page.evaluate(async () => {
+      const title = document.querySelector('dialog[open] h2');
+      const press = () => [...document.querySelectorAll('dialog[open] .sheet-foot .btn')].at(-1).click();
+      const next = new Promise((come) => new MutationObserver(come).observe(title, { childList: true, characterData: true, subtree: true }));
+      press();
+      await next;
+      await new Promise((later) => setTimeout(later, 250));
+      press();
+    });
     await a.sees('Hujjat tasdiqlandi');
     await a.press('Yopish');
     await a.sees('Talabadan kutyapmiz');
@@ -75,7 +116,38 @@ export default {
     t.check(all.filter((d) => d.status === 'rejected').length === 1 && all.filter((d) => d.status === 'verified').length === 1, 'one paper should be wrong and one right');
     t.check((await s.api('GET', `/applications/${id}`)).status === 'fix', 'the application should be back with the student');
     await s.open('/docs');
-    await s.sees(/Rasm xira/);
+    await s.sees(/Muhri ham ko‘rinsin/);
+  },
+
+  'whoever keeps an application is told its next step, a colleague is not': async (t) => {
+    const s = await t.student({ name: named('Farida'), profile: true });
+    const { id, name } = await t.application(s, { sent: true });
+    const at = await pageOf(s);
+    const [m, a] = [await t.member('staff'), await t.member('admin')];
+    const moves = (status, more) => m.api('POST', `/applications/${id}/status`, { status, ...more });
+    await moves('preparing');
+    await m.open(at);
+    await m.sees('Arizani universitetga topshiring');
+    await a.open(at);
+    await a.sees(`${name} arizasini Jasur Toshmatov olib boryapti.`);
+    await a.seesNot('Arizani universitetga topshiring');
+
+    // A place that is lost in nine days goes before papers nobody has looked through.
+    await moves('sent', { number: 'HS-27-0091' });
+    await moves('accepted', { offer_until: day(9) });
+    await m.page.reload();
+    await m.sees(new RegExp(`^${name}: talaba o‘rinni .*gacha tasdiqlashi`));
+    await m.press('Eslatma yozish');
+    const text = `${await field(m, 'Xabar').inputValue()}\nQo‘ng‘iroq qilaman.`;
+    t.check(/Taklif qilingan o‘rinni/.test(text), 'the reminder should name the place');
+    await field(m, 'Xabar').fill(text);
+    await m.page.keyboard.press('Escape');
+    await yes(m, 'Qolish');
+    await keeps(t, field(m, 'Xabar'), text);
+    await m.press('Yuborish');
+    await m.sees('Xabar yuborildi');
+    await m.press('Tekshirishni boshlash');
+    await sheet(m).getByText('Tekshirish kerak').waitFor();
   },
 
   'staff put a profile right, and the student finds it so': async (t) => {
@@ -106,12 +178,55 @@ export default {
     t.check((await s.page.getByLabel('Pasport raqami').inputValue()) === 'AA7654321', 'the student should see what we wrote');
   },
 
+  'a half-written message is still there on the way back, and one that could not be sent goes later': async (t) => {
+    t.allow(/net::ERR_FAILED/);
+    const s = await t.student();
+    const box = s.page.getByRole('textbox', { name: 'Xabar yozing' });
+    const away = async () => {
+      await s.press('Hujjatlar');
+      await s.at('/docs');
+      await s.page.goBack();
+      await s.at('/messages');
+    };
+    await s.open('/messages');
+    await box.fill('Pasportim');
+    await away();
+    await keeps(t, box, 'Pasportim');
+
+    await s.page.route('**/api/messages', (r) => (r.request().method() === 'POST' ? r.abort() : r.fallback()));
+    await box.fill('Pasportim qachon kerak?');
+    await s.press('Yuborish');
+    await s.sees('Yuborilmadi.');
+    await keeps(t, box, '');
+    await away();
+    await s.sees('Yuborilmadi.');
+    await s.page.unroute('**/api/messages');
+    await s.press('Qayta urinish');
+    await s.page.getByText('Yuborilmadi.').waitFor({ state: 'detached' });
+    const { messages } = await s.api('GET', '/messages');
+    t.check(messages.length === 1 && messages[0].body === 'Pasportim qachon kerak?', `our staff should have the message once, not ${messages.length} times`);
+
+    // Whoever signs in next on this device finds nothing of it.
+    await box.fill('Maxfiy gap');
+    const next = await t.student();
+    await s.page.evaluate(() => window.dispatchEvent(new Event('apply:signed-out')));
+    await s.at((/^\/login/));
+    await s.type('Email', next.email);
+    await s.page.locator('input[type="password"]').first().fill(t.PASSWORD);
+    await s.press('Kirish');
+    await s.page.waitForURL((u) => u.pathname !== '/login');
+    await s.press('Hujjatlar');
+    await s.page.evaluate(() => { history.pushState({ n: 99 }, '', '/messages'); dispatchEvent(new PopStateEvent('popstate', { state: { n: 99 } })); });
+    await box.waitFor();
+    await keeps(t, box, '');
+  },
+
   'a message comes by itself and is answered': async (t) => {
     const name = named('Sevara');
     const s = await t.student({ name });
     const a = await t.member('admin');
     await a.open('/staff/messages');
-    await s.api('POST', '/messages', { body: 'Pasportim qachon kerak?' });
+    await s.api('POST', '/messages', { body: `${'Assalomu alaykum!\n'.repeat(60)}Pasportim qachon kerak?` });
     const line = a.page.getByRole('link', { name: new RegExp(name) });
     await line.filter({ hasText: '1 ta o‘qilmagan xabar' }).waitFor({ timeout: 40_000 });
     await line.click();
@@ -126,13 +241,27 @@ export default {
     await s.open('/messages');
     await said(s, 'Hujjat yuborishdan oldin.');
 
-    if (t.phone) {
-      await a.page.goBack();
-      await a.sees('Rahmat, tushundim.');
-      await line.click();
-    }
+    // Found by name, read, and back to what was found.
+    await a.open(`/staff/messages?q=${surname(name)}`);
+    await line.click();
+    await said(a, 'Rahmat, tushundim.');
+    const still = () => document.documentElement.scrollHeight <= innerHeight && document.querySelector('.chat textarea').getBoundingClientRect().bottom <= innerHeight;
+    t.check(await a.page.evaluate(still), 'however long the talk, the window should stand still with the field in it');
+    if (t.phone) await a.page.goBack();
+    await keeps(t, a.page.getByLabel('Ism bo‘yicha topish').first(), surname(name));
+    if (t.phone) await line.click();
     await a.press(name);
-    await a.at(await pageOf(s));
+    const at = await pageOf(s);
+    await a.at(at);
+    if (t.phone) {
+      await a.press('Xabar yozish');
+      await said(a, 'Rahmat, tushundim.');
+      await a.page.reload(); // the open conversation stands in the address
+      await said(a, 'Rahmat, tushundim.');
+      await a.press('Yopish');
+      await a.page.getByRole('dialog').waitFor({ state: 'hidden' });
+      await a.at(at);
+    }
   },
 
   'a reminder goes out in the language of the student, who then gets somebody of their own': async (t) => {
@@ -200,6 +329,8 @@ export default {
     await a.press('Havoladan nusxa olish');
     t.check((await a.page.evaluate(() => navigator.clipboard.readText())) === link, 'the link should be ready to be pasted');
     await a.press('Tayyor');
+    await a.page.getByRole('dialog').waitFor({ state: 'hidden' });
+    t.check((await a.page.evaluate(() => document.activeElement.getAttribute('aria-label'))) === 'Boshqa amallar', 'the keyboard should be back at the menu');
     const g = await t.guest();
     await g.open(pathOf(link));
     await g.sees(`${s.email} hisobi uchun.`);
@@ -242,5 +373,14 @@ export default {
     await a.at('/staff/log');
     await a.press(name);
     await a.at(await pageOf(s));
+
+    const [was, is] = [named('Umida'), named('Umida')];
+    const { id } = await a.api('POST', '/admin/team', { name: was, email: `${surname(was)}@example.com`.toLowerCase(), role: 'staff' });
+    await a.api('PATCH', `/admin/team/${id}`, { name: is });
+    await a.api('PATCH', `/admin/team/${id}`, { active: false });
+    await a.open('/staff/log');
+    await a.sees(`Xodim qo‘shgan: ${was}, xodim`);
+    await a.sees(`${was}: endi ismi «${is}»`);
+    await a.sees(`${is}: hisobi o‘chirib qo‘yilgan`);
   },
 };

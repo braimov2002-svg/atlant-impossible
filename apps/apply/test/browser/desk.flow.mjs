@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { unzipSync } from 'fflate';
+import { photo, sends } from '../../scripts/people.mjs';
 
 /** Somebody who is the only one of this name: the demo fills up with people. */
 const letters = () => Array.from({ length: 9 }, () => 'abdeiklmnorstuz'[Math.floor(Math.random() * 15)]).join('');
@@ -95,6 +96,23 @@ export default {
     await s.sees(/Kunduzi oling\./);
   },
 
+  'a photographed paper grows when it is pressed, next to what it is compared with': async (t) => {
+    const name = named('Lola');
+    const s = await t.student({ name, profile: true });
+    await sends(s.api, { type: 'passport', file: photo() });
+    const a = await t.application(s, { sent: true });
+    const m = await t.member();
+    await m.open(`${caseOf(a)}?check=passport:main`);
+    await m.page.locator('.dk-check img').waitFor();
+    const height = () => m.page.evaluate(() => document.querySelector('.dk-check img').clientHeight);
+    const small = await height();
+    await m.press(/kattalashtirish$/);
+    await m.page.waitForFunction((h) => document.querySelector('.dk-check img').clientHeight > 2 * h, small);
+    await m.sees(surname(name).toUpperCase());
+    await m.press(/kichraytirish$/);
+    await m.page.waitForFunction((h) => document.querySelector('.dk-check img').clientHeight === h, small);
+  },
+
   'an application is submitted, and its number and password are kept': async (t) => {
     t.allow(/^403 GET \/api\/applications\/\d+\/portal/);
     const name = named('Kamila');
@@ -109,6 +127,7 @@ export default {
     t.check((await m.page.evaluate(() => navigator.clipboard.readText())) === family, 'the surname should be ready to be pasted');
     await m.press('Topshirildi');
     const [number, secret] = [`KR-${letters()}`, `sir ${letters()}`];
+    t.check(!(await field(m, 'Kabinet manzili').inputValue()), 'the page about applying is not the portal: only a person knows its address');
     await field(m, 'Universitetdagi ariza raqami').fill(number);
     await field(m, 'Kabinet manzili').fill('kabinet');
     await field(m, 'Kabinet logini').fill('dongseo-7');
@@ -322,6 +341,41 @@ export default {
     await m.press('Shu arizani ochish');
     await m.at(caseOf(urgent[0]));
     await m.sees(urgent[0].student.name);
+  },
+
+  'the data of a university are compared with its own page before submitting': async (t) => {
+    const m = await t.member();
+    const { universities } = await m.api('GET', '/catalog');
+    const confirmed = new Set(universities.filter((u) => u.checked_by).map((u) => u.id));
+    const left = t.openPlaces(universities).flatMap((x, nth) => (confirmed.has(x.university_id) ? [] : [nth]));
+    t.check(left.length > 1, 'every university has been confirmed: start the demo afresh');
+    const s = await t.student({ name: named('Shahnoza'), profile: true });
+    const a = await t.application(s, { sent: true, nth: left[t.phone ? 0 : 1] });
+    await bring(m, a, 'preparing');
+    await m.open(caseOf(a));
+    await m.sees('Rasmiy sahifa bilan solishtiring.');
+    await m.press('Solishtirish');
+    t.check(/^https?:/.test(await sheet(m).getByRole('link').first().getAttribute('href')), 'the official page should be a press away');
+    await inSheet(m, 'To‘g‘ri, tekshirdim');
+    await m.sees('Tekshirilgan deb belgilandi');
+    await m.page.getByText('Rasmiy sahifa bilan solishtiring.').first().waitFor({ state: 'hidden' });
+    const now = (await m.api('GET', '/catalog')).universities.find((u) => u.id === a.university_id);
+    t.check(now.checked_by === 'staff', 'nobody should be asked again for the next student');
+  },
+
+  'a paper that somebody else sends to the university is not asked of us': async (t) => {
+    const m = await t.member();
+    const { universities } = await m.api('GET', '/catalog');
+    const nth = t.openPlaces(universities).findIndex((x) => universities.find((u) => u.id === x.university_id).programs.find((p) => p.code === x.program_code).docs.some((d) => d.direct && d.required));
+    const s = await t.student({ name: named('Laylo'), profile: true });
+    const a = await t.application(s, { sent: true, nth });
+    await bring(m, a, 'preparing');
+    await m.open(caseOf(a));
+    await m.sees(/^Buni universitetga boshqa odam o‘zi yuboradi/);
+    const paper = m.page.locator('.dk-paper').filter({ hasText: 'Boshqa odam yuboradi' });
+    t.check((await paper.count()) === 1 && !(await paper.getByRole('button').count()), 'there should be nothing to upload for it');
+    await m.press('Talabaga yozish');
+    await sheet(m).getByRole('textbox').waitFor();
   },
 
   'all papers come as one ZIP with names a university can read': async (t) => {

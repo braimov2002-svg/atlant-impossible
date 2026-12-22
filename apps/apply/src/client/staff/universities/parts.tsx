@@ -9,6 +9,7 @@ import { unis } from '../../i18n/universities';
 import { Banner, Btn, Icon } from '../../ui/kit';
 import type { UniFile } from './check';
 import { useDraft, type Part } from './draft';
+import { Wrong } from './fields';
 import { Checked } from './list';
 import { partOf, useSay, type Problem } from './say';
 
@@ -42,7 +43,7 @@ export function Parts({ part, show, onAdd }: { part: Part; show: (part: Part) =>
             <span className="st-dot" />
             <button type="button" className="un-part" aria-current={x === part ? 'step' : undefined} onClick={() => show(x)}>
               <b><PartName part={x} /></b>
-              {problems.some((p) => partOf(p.path) === x && errorAt(p.path)) ? <span className="field-error"><Icon name="warning-circle/fill" size={18} />{t('has_wrong')}</span> : <small>{about(x)}</small>}
+              {problems.some((p) => partOf(p.path) === x && errorAt(p.path)) ? <Wrong>{t('has_wrong')}</Wrong> : <small>{about(x)}</small>}
             </button>
           </li>
         ))}

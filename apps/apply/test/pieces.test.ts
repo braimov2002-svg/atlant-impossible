@@ -282,13 +282,11 @@ describe('opening', () => {
     await sql('DELETE FROM access_log');
     for (const seq of [0, 1, 2]) await ask(staff, `bytes=${seq * FILE_PART}-${(seq + 1) * FILE_PART - 1}`);
     expect(await opened()).toEqual([{ user_id: staff.id, ref: 'cv' }]);
-    await ask(staff, 'bytes=0-9');
-    expect(await opened()).toHaveLength(2);
-    // Everything but the first byte.
+    // Later once more, everything but the first byte.
     await sql(`UPDATE access_log SET created_at = datetime('now', '-2 hours')`);
     await ask(staff, 'bytes=1-');
-    expect(await opened()).toHaveLength(3);
+    expect(await opened()).toHaveLength(2);
     await ask(student, 'bytes=1-');
-    expect(await opened()).toHaveLength(3);
+    expect(await opened()).toHaveLength(2);
   });
 });

@@ -1,5 +1,6 @@
 // The papers of one student: what is here, whether it is right, and one more in their name.
 import { useEffect, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import type { Part } from '../../../shared/checklist';
 import { DOC_TYPES, type DocType, type TeachLang, type TestKey } from '../../../shared/names';
 import { isFinal } from '../../../shared/status';
@@ -12,16 +13,15 @@ import { papers } from '../../i18n/papers';
 import { people } from '../../i18n/people';
 import { Which } from '../../papers/add';
 import { groups, GROUPS } from '../../papers/mine';
-import { appOf, canRepeat, endsSoon, ownAbout, stateOf } from '../../papers/plan';
+import { appOf, canRepeat, endsSoon, stateOf } from '../../papers/plan';
 import { setQuery } from '../../router';
 import { DOC_ICON, DocState, useDocName } from '../../ui/docs';
 import { confirm, Sheet, toast, useUnsaved } from '../../ui/float';
-import { Banner, Btn, Choice, ErrorLine, Facts, Icon, Row, Rows, TextArea } from '../../ui/kit';
+import { Banner, Btn, Choice, ErrorLine, Facts, Icon, Row, Rows, stopAtWrong, TextArea } from '../../ui/kit';
 import { useMedia } from '../../ui/media';
 import { UploadSheet, type UploadWhat } from '../../ui/upload';
 import { FileView } from '../../ui/viewer';
 import { Compare, isCompared, useDay } from './facts';
-import { useLeave } from './leave';
 
 /** Uploaded by the student, and nobody has said yet whether it is right. */
 export const unchecked = (s: StudentDetail, today: string) => s.documents.filter((d) => stateOf(d, today) === 'uploaded');
@@ -91,14 +91,13 @@ export function PaperSheet({ s, d, today, onSwap }: { s: StudentDetail; d: DocIn
   const [no, setNo] = useState<{ id: number; text: string; open: boolean; tried?: boolean }>();
   const why = no?.open && no.id === d.id ? no : null;
   const typed = !!why?.text.trim();
-  const leave = useLeave();
-  useUnsaved(typed);
+  const free = useUnsaved(typed);
   const state = stateOf(d, today);
   const renew = renewal(d, s.apps, today);
   const left = unchecked(s, today).filter((x) => x.id !== d.id);
   const shut = () => setQuery({ doc: null });
   const close = async () => {
-    if (!typed || (await leave())) shut();
+    if (await free()) shut();
   };
 
   const page = useRef<HTMLDivElement>(null);
@@ -118,22 +117,24 @@ export function PaperSheet({ s, d, today, onSwap }: { s: StudentDetail; d: DocIn
   const judge = (status: 'verified' | 'rejected', reason = '') =>
     run(async () => {
       try {
-        await api('POST', `/documents/${d.id}/review`, { status, reason });
+        await api('POST', `/documents/${d.id}/review`, { status, reason, was: d.status });
       } catch (x) {
-        // Changed under our hands: the page shows the one that is there now.
-        if (x instanceof ApiError && x.code === 'doc_replaced') {
-          toast(errorText(x), { tone: 'warn' });
-          shut();
-          return invalidate();
-        }
-        throw x;
+        if (!(x instanceof ApiError && ['doc_replaced', 'doc_judged'].includes(x.code))) throw x;
+        // Changed under our hands: the page shows the one that is there now, and what a colleague said about it.
+        toast(errorText(x), { tone: 'warn' });
+        if (x.code === 'doc_replaced') shut();
+        return invalidate();
       }
       const next = state === 'uploaded' ? left[0] : undefined;
       toast(t(status === 'rejected' ? 'was_wrong' : next || state !== 'uploaded' ? 'was_right' : 'all_checked'));
       setQuery({ doc: next ? String(next.id) : null });
       invalidate();
     });
-  const sendBack = () => (typed ? void judge('rejected', why!.text.trim()) : setNo({ ...why!, tried: true }));
+  const sendBack = () => {
+    if (typed) return void judge('rejected', why!.text.trim());
+    flushSync(() => setNo({ ...why!, tried: true }));
+    stopAtWrong(box.current!);
+  };
   const remove = async () => {
     if (!(await confirm({ title: w('delete_q'), text: t('delete_final'), yes: t('remove'), danger: true }))) return;
     await run(async () => {
@@ -177,7 +178,7 @@ export function PaperSheet({ s, d, today, onSwap }: { s: StudentDetail; d: DocIn
             <form ref={box} id="pp-why" className="stack" noValidate onSubmit={(x) => { x.preventDefault(); sendBack(); }}>
               <Choice many label={t('reason')} options={whys.map((x) => ({ value: x, label: t(`q_${x}`) }))} value={whys.filter((x) => why.text.includes(say(x)))} onChange={pick} />
               <TextArea
-                rows={4} maxLength={500} label={t('reason_label')} hint={t('reason_hint', { lang: t(`lang_${s.lang}`) })} error={why.tried && !typed && t('reason_need')} lang={s.lang}
+                rows={4} maxLength={500} label={t('reason_label')} hint={t('reads', { lang: t(`in_${s.lang}`) })} error={why.tried && !typed && t('reason_need')} lang={s.lang}
                 value={why.text} onChange={(text) => setNo({ ...why, text })}
               />
               <p className="small muted">{t('reject_text')}</p>
@@ -225,7 +226,7 @@ export function AddPaper({ s, today, what: known, onClose }: { s: StudentDetail;
   const pick = (type: DocType, part: Part) => {
     const same = s.documents.filter((d) => d.type === type && d.part === part);
     setWhat({
-      type, part, about: type === 'other' ? ownAbout() : undefined,
+      type, part,
       here: type === 'language_cert' ? same.flatMap((d) => d.about || []) : undefined,
       expires: type === 'passport' ? s.profile.person.passport_expires || undefined : undefined,
       replaces: !canRepeat(type) && part !== 'translation' ? same[0]?.id : undefined,

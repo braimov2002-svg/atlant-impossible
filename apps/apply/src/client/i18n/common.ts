@@ -95,7 +95,7 @@ export const common = dict({
   // whose turn it is
   turn_student: ['Navbat sizda', 'Сейчас ваш ход', 'It is your turn'],
   turn_staff: ['Navbat bizda', 'Сейчас наш ход', 'We are on it'],
-  turn_university: ['Navbat universitetda', 'Сейчас ход университета', 'The university is on it'],
+  turn_university: ['Navbat universitetda', 'Сейчас ход университета', "It is the university's turn"],
   turn_nobody: ['Yakunlangan', 'Завершено', 'Finished'],
 
   // dates

@@ -5,7 +5,7 @@ import { tashkentToday } from '../../shared/dates';
 import { certEnds } from '../../shared/match';
 import { DOC_TYPES, TEACH_LANGS, TESTS, type DocType } from '../../shared/names';
 import type { DocInfo, DocReview } from '../../shared/types';
-import { canSee, logFile, logStmt, needStudent } from '../access';
+import { canSee, logLook, logStmt, needStudent } from '../access';
 import { docArrived, docRejected, docReplaced } from '../apps';
 import { staffOnly } from '../auth';
 import { all, bad, body, day, first, idOf, later, need, paramId, stamp, stmt, text, type Bindings, type Ctx, type Env } from '../db';
@@ -204,9 +204,8 @@ app.post('/', async (c) => {
 
 app.get('/:id/file', async (c) => {
   const d = await needDoc(c);
-  const range = c.req.header('range');
-  const res = await fileResponse(c.env, { ...d, id: d.file_id }, { download: c.req.query('download') === '1', range });
-  await logFile(c, { student: d.user_id, ref: d.type, range });
+  const res = await fileResponse(c.env, { ...d, id: d.file_id }, { download: c.req.query('download') === '1', range: c.req.header('range') });
+  await logLook(c, 'file', { student: d.user_id, ref: d.type });
   return res;
 });
 
@@ -237,15 +236,21 @@ app.post('/:id/review', staffOnly, async (c) => {
   const back = reason ? await docRejected(c, { id: d.id, user_id: d.user_id, type: d.type, reason }) : { stmts: [], tell: [] };
   try {
     await db.batch([
-      stmt(db, `UPDATE documents SET status = ?, reason = ?, reviewed_by = ?, reviewed_at = datetime('now') WHERE id = ? AND replaced_by IS NULL`, status, reason, me.id, d.id),
-      // Not the current version (any more): action becomes NULL, which the table refuses, and the whole batch is undone.
-      stmt(db, `INSERT INTO access_log (user_id, student_id, action, ref) SELECT ?, ?, CASE WHEN changes() = 1 THEN 'review' END, ?`, me.id, d.user_id, d.type),
+      stmt(
+        db, `UPDATE documents SET status = ?1, reason = ?2, reviewed_by = ?3, reviewed_at = datetime('now') WHERE id = ?4 AND replaced_by IS NULL AND status = coalesce(?5, status)`,
+        status, reason, me.id, d.id, text(b.was) || null,
+      ),
+      // Not the current version (any more), or a colleague was quicker: action becomes NULL, which the table refuses, and the whole batch is undone.
+      stmt(db, `INSERT INTO access_log (user_id, student_id, action, ref) SELECT ?, ?, CASE WHEN changes() = 1 THEN 'review' END, ?`, me.id, d.user_id, `${d.type}: ${status}`),
       ...back.stmts,
       ...(reason ? [noticeStmt(db, { to: d.user_id, kind: 'doc_rejected', params: { doc: d.type, reason }, link: `/docs?doc=${d.id}` })] : []),
     ]);
   } catch (err) {
-    if (/NOT NULL constraint failed: access_log\.action/.test(String(err))) bad('doc_replaced', 409);
-    throw err;
+    if (!/NOT NULL constraint failed: access_log\.action/.test(String(err))) throw err;
+    const now = await first<{ mine: number }>(db, 'SELECT status = ? AND reason = ? AND reviewed_by IS ? AS mine FROM documents WHERE id = ? AND replaced_by IS NULL', status, reason, me.id, d.id);
+    // The same a second time: only the answer to the first was lost on the way.
+    if (!now?.mine) bad(now ? 'doc_judged' : 'doc_replaced', 409);
+    return c.json({ ok: true });
   }
   if (reason) await deliver(c, [d.user_id, ...back.tell]);
   return c.json({ ok: true });

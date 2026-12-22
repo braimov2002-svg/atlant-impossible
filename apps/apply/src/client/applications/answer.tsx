@@ -3,15 +3,16 @@ import { blockers, type Item } from '../../shared/checklist';
 import { daysBetween, tashkentToday } from '../../shared/dates';
 import type { AppDetail, AppEvent, SendBlock } from '../../shared/types';
 import { api } from '../api';
-import { useFmt, useT } from '../context';
-import { invalidate, useAction } from '../data';
+import { useFmt, useMe, useT } from '../context';
+import { invalidate } from '../data';
 import { applications } from '../i18n/applications';
 import { fields, type FieldPath } from '../i18n/fields';
 import { isBroken } from '../papers/plan';
 import { sectionOf } from '../sections';
 import { toast } from '../ui/float';
-import { Btn, ErrorLine } from '../ui/kit';
-import { useWrong } from './fields';
+import { Btn, CopyBtn, ErrorLine, Icon } from '../ui/kit';
+import { useChange } from './change';
+import { fillIn, useWrong } from './fields';
 import { Interview } from './interview';
 import { Offer } from './offer';
 import { Panel, Two, type Frame } from './panel';
@@ -25,8 +26,7 @@ export interface Acts {
   look: () => void;
   send: () => void;
 }
-/** `just`: sent a moment ago. `fixed`: something was changed since it came back. */
-export function Answer({ just, fixed, acts, ...frame }: Frame & { just: boolean; fixed: boolean; acts: Acts }) {
+export function Answer({ just, fixed, acts, ...frame }: Frame & { /** Sent a moment ago. */ just: boolean; /** Something was changed since it came back. */ fixed: boolean; acts: Acts }) {
   switch (frame.a.status) {
     case 'draft':
     case 'fix': return <Working {...frame} fixed={fixed} acts={acts} />;
@@ -71,11 +71,10 @@ function Working({ fixed, acts, ...frame }: Frame & { fixed: boolean; acts: Acts
 
   const ready = !n && !m;
   const title = n ? t(papers.every(isBroken) ? 'replace_big' : 'w_papers', { n }) : m ? t(wrong.size === m ? 'correct_big' : 'fields_big', { n: m }) : back ? t(fixed ? 'fix_done_big' : 'w_fix') : t('ready_big');
-  const day = f.day(a.send_by);
-  const until = a.close_on && a.close_sure && t('uni_until', { day: f.day(a.close_on) });
-  // What came back has its day in the strip below; only a day that has passed is worth more words.
+  const days = { day: f.day(a.send_by), close: f.day(a.close_on) };
   const late = !!a.send_by && a.send_by < today && !wasSent(a);
-  const time = late ? t('send_late', { day }) : back ? '' : !a.send_by ? t(ready ? 'no_day_ready' : 'no_day') : ready ? until : [t(a.close_sure ? 'send_by' : 'send_by_about', { day }), until].filter(Boolean).join(' ');
+  // What came back has its day in the strip below; only a day that has passed is worth more words.
+  const time = late ? t('send_late', days) : back ? '' : !a.send_by ? t(ready ? 'no_day_ready' : 'no_day') : !ready ? t(a.close_sure ? 'send_by' : 'send_by_about', days) : a.close_sure && t('uni_until', days);
   const text = back ? t(fixed && ready ? 'fix_done_text' : 'fix_text') : ready ? t('ready_text') : '';
   return (
     <Panel {...frame} title={title} text={[text, n > 0 && m > 0 && t(wrong.size === m ? 'also_wrong' : 'also_fields', { n: m }), time].filter(Boolean).join(' ')}>
@@ -84,7 +83,7 @@ function Working({ fixed, acts, ...frame }: Frame & { fixed: boolean; acts: Acts
         {n ? (
           <Btn size="l" icon={isBroken(first) ? 'swap' : 'upload-simple'} onClick={() => acts.paper(first)}><Two title={t(isBroken(first) ? 'replace' : 'upload')} text={name(first)} /></Btn>
         ) : m ? (
-          <Btn size="l" icon="note-pencil" to={`/profile/${sectionOf(a.missing[0])}`}><Two title={t(wrong.has(a.missing[0]) ? 'correct' : 'fill_in')} text={field(a.missing[0] as FieldPath)} /></Btn>
+          <Btn size="l" icon="note-pencil" to={fillIn(sectionOf(a.missing[0]), a.id)}><Two title={t(wrong.has(a.missing[0]) ? 'correct' : 'fill_in')} text={field(a.missing[0] as FieldPath)} /></Btn>
         ) : back && !fixed ? (
           <>
             <Btn size="l" onClick={acts.look}>{t('see_papers')}</Btn>
@@ -114,14 +113,14 @@ function Stopped({ stop, ...frame }: Frame & { stop: SendBlock }) {
   const early = stop === 'too_early';
   return (
     <Panel
-      {...frame} title={t(early ? 'early_big' : stop === 'closed' ? 'closed_big' : 'no_intake_big', { term: f.term(a.term) })}
-      text={early ? [t('early_text', { term: f.term(a.term) }), more && t('early_pick')].filter(Boolean).join(' ') : t(more ? 'closed_pick' : 'closed_text')}
+      {...frame} title={t(early ? 'early_big' : stop === 'closed' ? 'closed_big' : 'no_intake_big')}
+      text={early ? [t('early_text', { term: f.term(a.term) }), more && t('early_pick')].filter(Boolean).join(' ') : t(more ? 'closed_pick' : a.status === 'fix' ? 'closed_wait' : 'closed_text')}
     >
       {said && <Said e={said} />}
       {more && <Starts a={a} />}
       <div className="ap-do">
         {!more && others}
-        {early && <Btn size={more ? 'm' : 'l'} kind="line" to="/profile/study">{t('early_btn')}</Btn>}
+        {early && <Btn size={more ? 'm' : 'l'} kind="line" to={fillIn('study', a.id)}>{t('early_btn')}</Btn>}
       </div>
     </Panel>
   );
@@ -131,8 +130,8 @@ function Stopped({ stop, ...frame }: Frame & { stop: SendBlock }) {
 function Starts({ a }: { a: AppDetail }) {
   const t = useT(applications);
   const f = useFmt();
-  const { busy, error, run } = useAction();
-  const move = (term: string) => run(async () => {
+  const { busy, error, change } = useChange();
+  const move = (term: string) => change(async () => {
     await api('PATCH', `/applications/${a.id}`, { term });
     invalidate();
     toast(t('moved', { term: f.term(term) }));
@@ -156,13 +155,15 @@ function Waiting({ just, ...frame }: Frame & { just: boolean }) {
   const { a } = frame;
   const t = useT(applications);
   const f = useFmt();
+  const me = useMe();
   const today = tashkentToday();
   if (a.turn === 'staff') {
     const due = dueOf(a);
-    const day = f.day(due);
     const late = !!due && due < today;
     const check = a.status === 'submitted';
-    const text = late ? t('ours_late', { day }) : check && just ? t(due ? 'sent_text' : 'sent_text_no_day', { day }) : t(`${check ? 'check' : 'prepare'}_text${due ? '' : '_no_day'}`, { day });
+    // What the university sent back goes to it again as it is: the student's own press has brought it this far.
+    const again = !check && a.events.filter((e) => e.kind === 'status').at(-1)?.by?.id === me.id;
+    const text = t(late ? 'ours_late' : check ? (just ? 'sent_text' : 'check_text') : again ? 'again_text' : 'prepare_text', { day: f.day(due) });
     return (
       <Panel {...frame} title={t(just ? 'sent_big' : check ? 'check_big' : 'prepare_big')} text={text}>
         {late && <div className="ap-do"><Btn size="l" icon="chat-circle-text" onClick={frame.ask}>{t('ask')}</Btn></div>}
@@ -180,7 +181,14 @@ function Waiting({ just, ...frame }: Frame & { just: boolean }) {
   }
   const quietly = a.expected_on && daysBetween(today, a.expected_on) >= 0;
   return (
-    <Panel {...frame} title={t(a.status === 'sent' ? 'sent_uni_big' : a.status === 'mailed' ? 'mailed_big' : 'review_big')} text={a.status === 'mailed' ? `${t('mailed_text')} ${answer}` : answer}>
+    <Panel {...frame} title={t(a.status === 'sent' ? 'sent_uni_big' : a.status === 'mailed' ? 'mailed_big' : 'review_big')} text={answer}>
+      {a.status === 'mailed' && a.post && (
+        <p className="ap-place">
+          <Icon name="package" />
+          <span><span className="sr">{t('post')}: </span>{[a.post.courier, a.post.tracking].filter(Boolean).join(', ')}</span>
+          {a.post.tracking && <CopyBtn text={a.post.tracking} label={`${t('tracking')}: ${t('copy')}`} />}
+        </p>
+      )}
       {!quietly && <div className="ap-do"><Btn size="l" kind="line" icon="chat-circle-text" onClick={frame.ask}>{t('ask')}</Btn></div>}
     </Panel>
   );

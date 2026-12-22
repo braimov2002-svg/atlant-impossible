@@ -3,7 +3,10 @@
    large they are is worked out in landing.tsx; --wall is the width that comes of it. */
 .la-first { display: grid; grid-template-columns: minmax(0, 1fr); }
 .la-ask { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 20px; padding: 16px var(--gap) 28px; }
-.la-still { margin-bottom: -8px; }
+.la-mark { min-width: 1.25em; text-align: center; /* one digit is a narrow thing to hit */ }
+.la-still { margin-bottom: -11px; }
+.la-thumb { display: block; padding-bottom: 3px; /* a tick is 41 px high, a thumb wants 44 */ }
+.la-which { margin: -4px 0 -10px -15px; /* its words begin where the answers do */ }
 .la-tap { padding-block: 12px; margin-block: -12px; /* as high as a thumb, without pushing anything away */ }
 
 .la-wall { position: relative; display: grid; overflow: clip; background: var(--tint); /* what is not laid yet */ }
@@ -23,7 +26,7 @@
 
 .la-sign { grid-column: 1 / -1; min-width: 0; background: var(--paper); }
 .la-say, .la-lines { display: grid; gap: 6px; }
-.la-say { padding: 0 var(--gap) 18px; }
+.la-say { padding: 0 var(--gap) 18px; text-wrap: pretty; }
 .la-count { font: 800 clamp(1.75rem, 1.4rem + 1.6vw, 2.25rem)/1 var(--big); text-wrap: balance; }
 
 .la-at { display: flex; align-items: center; gap: 8px; }
@@ -31,6 +34,7 @@
 .la-best { container-type: inline-size; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 20px; padding: 28px var(--gap) 0; }
 .la-best:empty { padding: 0; }
 .la-best:focus { outline: 0; }
+.la-all { white-space: nowrap; }
 .la-chance { display: grid; gap: 4px; justify-items: start; margin-top: 6px; }
 .la-go { width: 100%; }
 
@@ -53,10 +57,10 @@
   .la-sign { container-type: size; border: 4px solid var(--cobalt); overflow: hidden; }
   .la-say { height: 100%; align-content: center; padding: 8px 20px; }
   .la-say, .la-lines { gap: 10px; }
-  .la-count { font-size: clamp(1.5rem, min(12.2cqw, 24cqh), 4rem); }
+  .la-count { font-size: clamp(1.5rem, min(11.4cqw, 23cqh), 4rem); }
 
-  /* Below, two columns on the same axis as the wall. */
-  .la-more { grid-template-columns: minmax(0, 1fr) var(--wall); gap: 72px 0; padding: 80px 0 0 var(--gap); }
+  /* Below, two columns on the same axis as the wall. An answer that opens on the left moves nothing on the right. */
+  .la-more { grid-template: auto auto 1fr / minmax(0, 1fr) var(--wall); gap: 72px 0; padding: 80px 0 0 var(--gap); }
   .la-way, .la-asks { padding-right: clamp(28px, 3.4vw, 56px); }
   .la-where { grid-row: span 2; }
   .la-asks { grid-row: span 2; }

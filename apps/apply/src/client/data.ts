@@ -2,7 +2,7 @@
 // once and brings it up to date: when the page opens, when something changed on the
 // server (the app asks every half minute), and after invalidate('/applications').
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
-import { api } from './api';
+import { api, offline } from './api';
 
 interface Snap {
   data?: any;
@@ -56,10 +56,15 @@ function read(path: string): Promise<void> {
 /** Marks answers as out of date; open pages read them again right away. */
 export function invalidate(...prefixes: string[]) {
   for (const [path, e] of store) {
+    if (path[0] !== '/') continue; // useKept
     if (prefixes.length && !prefixes.some((p) => path === p || path.startsWith(`${p}/`) || path.startsWith(`${p}?`))) continue;
     e.at = 0;
     if (e.watchers.size) void (e.busy ?? Promise.resolve()).then(() => read(path));
   }
+}
+/** What could not be read for want of a connection is read as soon as there is one again. */
+export function mend() {
+  for (const [path, e] of store) if (e.watchers.size && offline(e.snap.error)) void read(path);
 }
 /** Puts an answer in place without asking the server (after a change we made ourselves). */
 export function put<T>(path: string, change: T | ((old: T | undefined) => T | undefined)) {
@@ -105,6 +110,14 @@ export function useGet<T>(path: string | null, fresh = 15_000): Query<T> {
     if (path) await read(path);
   }, [path]);
   return { data: snap?.data as T | undefined, error: snap?.error, loading: !!path && snap?.data === undefined && !snap?.error, reload };
+}
+
+/** Like useState, but it outlives the page: what was half written stands there again on the way back. Gone on signing out. */
+export function useKept<T>(name: string, first: T) {
+  const key = `kept:${name}`;
+  const { data = first } = useGet<T>(key, Infinity);
+  const set = (change: T | ((old: T) => T)) => put<T>(key, (old = first) => (typeof change === 'function' ? (change as (old: T) => T)(old) : change));
+  return [data, set] as const;
 }
 
 /** Runs a change: `busy` while it goes on, `error` when it failed. Answers what `fn` answered. */

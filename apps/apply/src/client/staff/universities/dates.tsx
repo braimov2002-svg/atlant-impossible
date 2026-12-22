@@ -8,7 +8,7 @@ import { unis } from '../../i18n/universities';
 import { toast } from '../../ui/float';
 import { Btn, Tag, Tick } from '../../ui/kit';
 import { useDraft, useProgram } from './draft';
-import { At, Day, Item, Month, Num, One } from './fields';
+import { At, Day, Item, Month, Num, One, Wrong } from './fields';
 import { useSay } from './say';
 
 const DAYS = ['open', 'close', 'docs_by', 'result', 'start'] as const;
@@ -64,7 +64,7 @@ export function Dates({ i }: { i: number }) {
                     path={`${path}.sure`} label={t('l_sure')} value={n.sure ? 'yes' : 'no'} onChange={(v) => change({ sure: v === 'yes' })}
                     options={[{ value: 'yes', label: t('sure_yes') }, { value: 'no', label: t('sure_no') }]}
                   />
-                  <At path={`${path}.soft`}>{(error) => <><Tick checked={!!n.soft} onChange={(soft) => change({ soft })} hint={t('h_soft')}>{t('l_soft')}</Tick>{error && <p className="field-error">{error}</p>}</>}</At>
+                  <At path={`${path}.soft`}>{(error) => <><Tick checked={!!n.soft} onChange={(soft) => change({ soft })} hint={t('h_soft')}>{t('l_soft')}</Tick>{error && <Wrong>{error}</Wrong>}</>}</At>
                   {n.term && !twice && <Btn kind="line" size="s" icon="copy" className="un-self" onClick={() => again(n)}>{t('next_year')}</Btn>}
                 </Item>
               );

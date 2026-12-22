@@ -149,7 +149,7 @@ function Line({ u, bare, wide, onCheck }: { u: UniLine; bare: boolean; wide: boo
       </span>
       {wide && <span className="row-sub">{line(counts)}</span>}
       <Checked u={u} />
-      {mustCheck(u) && <Btn kind="soft" size="s" icon="check" aria-label={`${t('check')}: ${u.name}`} onClick={onCheck}>{t('check')}</Btn>}
+      {mustCheck(u) && <Btn kind="soft" size="s" aria-label={`${t('compare')}: ${u.name}`} onClick={onCheck}>{t('compare')}</Btn>}
     </li>
   );
 }

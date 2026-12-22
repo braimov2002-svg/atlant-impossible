@@ -40,8 +40,10 @@ export function useDeed() {
   return ({ action, ref, gone, by }: Deed): { text: ReactNode; note?: string } => {
     if (gone) return { text: t('gone') };
     switch (action) {
-      case 'file': case 'doc_add': case 'doc_delete': case 'review':
-        return { text: t(action, { what: ref in DOC_TYPES ? f.doc(ref as DocType) : ref }) };
+      case 'file': case 'doc_add': case 'doc_delete': case 'review': {
+        const [type, verdict] = ref in DOC_TYPES ? [ref] : (/^(\w+): (verified|rejected)$/.exec(ref)?.slice(1) ?? []);
+        return { text: t(action, { what: type ? f.doc(type as DocType) : ref }), note: verdict && t(verdict as 'verified') };
+      }
       case 'profile':
         return { text: ref ? t('profile_edit', { what: list(ref.split(',').map((x) => part(sectionOf(x)))) }) : t('profile') };
       case 'portal_password':

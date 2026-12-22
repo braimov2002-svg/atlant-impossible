@@ -1,12 +1,13 @@
 // One conversation: a student and our staff.
-import { Fragment, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { Fragment, useEffect, useLayoutEffect, useRef, type ReactNode } from 'react';
 import { tashkentToday } from '../../shared/dates';
 import type { Message, Person } from '../../shared/types';
 import { api, qs } from '../api';
 import { useApp, useErrorText, useFmt, useT } from '../context';
-import { put, useGet } from '../data';
+import { put, useGet, useKept } from '../data';
 import { dict } from '../i18n';
 import { Link } from '../router';
+import { toast } from './float';
 import { Btn, Icon, IconBtn, Show } from './kit';
 
 const texts = dict({
@@ -15,6 +16,7 @@ const texts = dict({
   read: ["o'qildi", 'прочитано', 'read'],
   sending: ['yuborilmoqda', 'отправляем', 'sending'],
   not_sent: ['Yuborilmadi.', 'Не отправлено.', 'Not sent.'],
+  not_gone: ['Xabaringiz yuborilmadi. Qayta oching, matni saqlanib turibdi.', 'Сообщение не отправлено. Откройте его снова: текст сохранён.', 'Your message was not sent. Open it again: the text is still there.'],
   about_app: ['Ariza haqida', 'О заявке', 'About the application'],
   too_long: ['Xabar juda uzun: {n} belgi ortiqcha.', 'Слишком длинное сообщение: лишних символов {n}.', 'The message is too long by {n} {n:character|characters}.'],
 });
@@ -41,8 +43,11 @@ export function Chat({ student, application, empty }: { student?: number; applic
   const staff = user!.role !== 'student';
   const path = `/messages${qs({ student })}`;
   const q = useGet<Talk>(path);
-  const [text, setText] = useState('');
-  const [waiting, setWaiting] = useState<Waiting[]>([]);
+  // What was written and has not gone waits for its author, a question about an application at that application. In
+  // memory only: a passport number has no place on the device.
+  const place = `${path} ${application ?? ''}`;
+  const [text, setText] = useKept(`text ${place}`, '');
+  const [waiting, setWaiting] = useKept<Waiting[]>(`waiting ${place}`, []);
   const box = useRef<HTMLDivElement>(null);
   const list = q.data?.messages;
   const newest = list?.at(-1)?.id ?? 0;
@@ -79,6 +84,8 @@ export function Chat({ student, application, empty }: { student?: number; applic
       setWaiting((w) => w.filter((x) => x.key !== key));
     } catch (error) {
       setWaiting((w) => w.map((x) => (x.key === key ? { ...x, error } : x)));
+      // The author has gone on, sure that it was sent.
+      if (!box.current) toast(t('not_gone'), { tone: 'bad' });
     }
   };
   const over = text.trim().length - LONGEST;
@@ -128,7 +135,7 @@ export function Chat({ student, application, empty }: { student?: number; applic
       </div>
       <form className="chat-form" onSubmit={(e) => { e.preventDefault(); submit(); }}>
         <textarea
-          className="input" rows={1} aria-label={t('write')} placeholder={t('write')} value={text} onChange={(e) => setText(e.target.value)}
+          className="input" rows={1} data-first aria-label={t('write')} placeholder={t('write')} value={text} onChange={(e) => setText(e.target.value)}
           onKeyDown={(e) => {
             // On a computer Enter sends and Shift+Enter begins a new line; a phone's Enter is only a new line.
             if (e.key !== 'Enter' || e.shiftKey || e.nativeEvent.isComposing || window.matchMedia('(pointer: coarse)').matches) return;

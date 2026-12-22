@@ -1,6 +1,6 @@
 // The building blocks of every page. Open /gallery.html in development to see them all.
 import {
-  useEffect, useId, useRef, useState,
+  useEffect, useId, useLayoutEffect, useRef, useState,
   type ChangeEvent, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes,
 } from 'react';
 import { flushSync } from 'react-dom';
@@ -78,13 +78,13 @@ export function Btn({ children, kind = 'main', size = 'm', icon, busy, full, dis
   return <button className={cls} type={type} form={form} disabled={disabled} aria-disabled={busy || undefined} aria-busy={busy || undefined} onClick={busy ? undefined : onClick} {...aria}>{inside}</button>;
 }
 /** A round button with only a picture; `label` is read aloud and shown on hover. */
-export function IconBtn({ icon, label, to, href, onClick, count, disabled, size = 24, className, ...rest }: {
-  icon: IconName; label: string; to?: string; href?: string; onClick?: () => void; count?: number; disabled?: boolean; size?: number; className?: string; 'aria-expanded'?: boolean; 'aria-pressed'?: boolean;
+export function IconBtn({ icon, label, to, href, download, onClick, count, disabled, size = 24, className, ...rest }: {
+  icon: IconName; label: string; to?: string; href?: string; /** `href` is a file to keep: no window opens for it. */ download?: boolean; onClick?: () => void; count?: number; disabled?: boolean; size?: number; className?: string; 'aria-expanded'?: boolean; 'aria-pressed'?: boolean;
 }) {
   const inside = <><Icon name={icon} size={size} /><Count n={count} /></>;
   const props = { className: cx('icon-btn', className), 'aria-label': count ? `${label}: ${count}` : label, title: label, ...rest };
   if (to) return <Link to={to} onClick={onClick} {...props}>{inside}</Link>;
-  if (href) return <a href={href} target="_blank" rel="noreferrer" {...props}>{inside}</a>;
+  if (href) return <a href={href} {...(download ? { download: '' } : { target: '_blank', rel: 'noreferrer' })} {...props}>{inside}</a>;
   return <button type="button" onClick={onClick} disabled={disabled} {...props}>{inside}</button>;
 }
 /** Copies `text` and says so. */
@@ -185,7 +185,7 @@ export function Fold({ title, open, children }: { title: ReactNode; open?: boole
 // --- state of things -----------------------------------------------------
 
 export const STATUS_TONE: Record<Status, Tone> = {
-  draft: 'off', submitted: 'plain', fix: 'warn', preparing: 'plain', sent: 'plain', mailed: 'plain', review: 'plain', interview: 'warn', waitlist: 'warn',
+  draft: 'off', submitted: 'plain', fix: 'warn', preparing: 'plain', sent: 'plain', mailed: 'plain', review: 'plain', interview: 'plain', waitlist: 'warn',
   accepted: 'ok', enrolled: 'ok', declined: 'off', rejected: 'bad', withdrawn: 'off',
 };
 export function StatusMark({ status }: { status: Status }) {
@@ -253,11 +253,11 @@ export function Select({ label, hint, error, optional, options, empty, value, on
     </Field>
   );
 }
-export function Password({ label, hint, error, value, onChange, ...rest }: FieldProps & Own<InputHTMLAttributes<HTMLInputElement>>) {
+export function Password({ label, hint, error, optional, value, onChange, ...rest }: FieldProps & Own<InputHTMLAttributes<HTMLInputElement>>) {
   const t = useT(kit);
   const [open, setOpen] = useState(false);
   return (
-    <Field {...{ label, hint, error }}>
+    <Field {...{ label, hint, error, optional }}>
       {(ids) => (
         <div className="with-icon">
           <input className="input" autoComplete="current-password" {...rest} {...ids} type={open ? 'text' : 'password'} value={value} onChange={(e) => onChange(e.target.value)} />
@@ -439,8 +439,15 @@ export function Section({ title, action, children, id }: { title?: ReactNode; ac
   );
 }
 export function Tabs<K extends string>({ tabs, value, onChange, label }: { tabs: { key: K; label: ReactNode; count?: number }[]; value: K; onChange: (k: K) => void; label: string }) {
+  const bar = useRef<HTMLDivElement>(null);
+  // They may be wider than a phone: the chosen one is moved into sight, also after a reload.
+  useLayoutEffect(() => {
+    const all = bar.current!.getBoundingClientRect();
+    const on = bar.current!.querySelector('[aria-selected=true]')?.getBoundingClientRect();
+    if (on) bar.current!.scrollLeft += on.left + on.width / 2 - all.left - all.width / 2;
+  }, [value]);
   return (
-    <div className="tabs" role="tablist" aria-label={label}>
+    <div ref={bar} className="tabs" role="tablist" aria-label={label}>
       {tabs.map((x) => (
         <button key={x.key} type="button" role="tab" aria-selected={x.key === value} onClick={() => onChange(x.key)}>{x.label}{x.count !== undefined && <small>{x.count}</small>}</button>
       ))}

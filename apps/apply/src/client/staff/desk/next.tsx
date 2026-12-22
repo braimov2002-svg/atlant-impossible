@@ -84,7 +84,8 @@ function useSay({ a, who, open }: Props): Say {
       const lacks = blockers(a.items);
       return {
         title: t('n_draft'), btns: write(),
-        text: a.shut ? <p>{t(`n_draft_${a.shut}`)}</p> : (
+        // The last day of a start that is not theirs says nothing.
+        text: a.shut ? <p>{t(`n_draft_${a.shut}`)}</p> : a.blocks.includes('too_early') ? <p>{t('n_draft_early', { term: f.term(a.term) })}</p> : (
           <>
             <p>{by(a.send_by, 'stu')}</p>
             {lacks.length > 0 && <p>{t('n_draft_papers', { list: lacks.map(name).join(', ') })}</p>}
@@ -109,7 +110,7 @@ function useSay({ a, who, open }: Props): Say {
       const { method, apply_url } = a.full_program;
       return {
         act: true, title: t('n_send'), text: <><p>{t(`how_${method || 'none'}`)}</p><p>{by(a.due?.on, 'due')}</p></>,
-        btns: <>{step('sent', t('n_send_btn'))}{(apply_url || a.website) && <Btn kind="line" icon="arrow-up-right" href={apply_url || a.website}>{t(apply_url ? 'open_form' : 'open_site')}</Btn>}</>,
+        btns: <>{step('sent', t('n_send_btn'))}{(apply_url || a.website) && <Btn kind="line" icon="arrow-up-right" href={apply_url || a.website}>{t(apply_url ? 'form' : 'open_site')}</Btn>}</>,
       };
     }
     case 'fix': return { title: t('n_fix'), text: <>{said}<p>{wasSent(a) ? t('n_fix_uni') : by(a.send_by, 'stu')}</p></>, btns: <>{write()}{step(wasSent(a) ? 'preparing' : 'submitted', t(wasSent(a) ? 't_preparing' : 't_submitted'), 'line')}</> };
@@ -170,13 +171,16 @@ export function BeforePart({ a, who, uni, open }: Props & { uni: CatalogUniversi
   const name = useItemName(who?.documents);
   const unseen = papersOf(a.items).filter((i) => i.state === 'uploaded');
   const lacks = blockers(a.items);
-  const forms = a.items.filter((i) => i.state === 'staff' && i.required && !i.later);
+  const ours = a.items.filter((i) => i.state === 'staff' && i.required && !i.later);
+  const forms = ours.filter((i) => !i.direct);
+  const direct = ours.filter((i) => i.direct);
   const papers = <a className="link" href="#dk-papers" onClick={(e) => { e.preventDefault(); document.getElementById('dk-papers')?.scrollIntoView(); }}>{t('b_papers')}</a>;
   const list: [text: string, act: ReactNode][] = [];
   if (uni && isStale(uni)) list.push([t('b_stale'), <button key="b" type="button" className="link" onClick={() => open({ do: 'compare' })}>{t('stale_btn')}</button>]);
   if (unseen.length) list.push([t('b_unseen', { n: unseen.length }), <Link key="b" className="link" to={link('')}>{t('b_check')}</Link>]);
   if (lacks.length) list.push([t('b_lacks', { list: lacks.map(name).join(', ') }), papers]);
   if (forms.length) list.push([t('b_forms', { list: forms.map(name).join(', ') }), papers]);
+  if (direct.length) list.push([t('b_direct', { list: direct.map(name).join(', ') }), <button key="b" type="button" className="link" onClick={() => open({ do: 'talk' })}>{t('write_student')}</button>]);
   if (!list.length) return null;
   return (
     <section className="dk-before">

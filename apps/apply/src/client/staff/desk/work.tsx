@@ -47,8 +47,10 @@ function Secret({ a }: { a: AppDetail }) {
   if (error instanceof ApiError && error.code === 'take_first') return <span className="dk-refused">{t('take_first')}</span>;
   return (
     <>
-      <Btn kind="soft" size="s" icon="eye" busy={busy} onClick={() => void run(async () => setWord((await api<{ password: string }>('GET', `/applications/${a.id}/portal`)).password))}>{t('secret_show')}</Btn>
-      <small className="muted">{t('secret_log')}</small>
+      <div className="cluster g8">
+        <Btn kind="soft" size="s" icon="eye" busy={busy} onClick={() => void run(async () => setWord((await api<{ password: string }>('GET', `/applications/${a.id}/portal`)).password))}>{t('secret_show')}</Btn>
+        <small>{t('secret_log')}</small>
+      </div>
       <ErrorLine error={error} />
     </>
   );
@@ -86,7 +88,7 @@ export function WorkSheet({ a, who, onClose }: { a: AppDetail; who: StudentDetai
   return (
     <Sheet title={t('work')} onClose={() => void close()} foot={<><Btn kind="quiet" onClick={() => void close()}>{t('cancel')}</Btn><Btn type="submit" form={id} busy={busy}>{t(told ? 'step_yes' : 'save')}</Btn></>}>
       <form id={id} className="stack g20" noValidate onSubmit={(e) => { e.preventDefault(); save(); }}>
-        <Fields names={names} form={form} set={setForm} bad={early ? { portal_url: bad } : undefined} hint={{ expected_on: t('h_expected'), portal_password: t(a.portal?.has_password ? 'h_password_has' : 'h_password'), offer_until: t('h_offer'), interview_at: theirs, interview_place: t('h_place') }} />
+        <Fields names={names} form={form} set={setForm} bad={early ? { portal_url: bad } : undefined} hint={{ portal_url: t('h_portal'), expected_on: t('h_expected'), portal_password: t(a.portal?.has_password ? 'h_password_has' : 'h_password'), offer_until: t('h_offer'), interview_at: theirs, interview_place: t('h_place') }} />
         {told && <Told lang={lang} {...noticeText('interview', { uni: a.university.name, at: form.interview_at, place: form.interview_place }, lang)} />}
         <ErrorLine error={error} />
       </form>

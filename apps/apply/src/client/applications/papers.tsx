@@ -89,7 +89,7 @@ export function usePapers(a: AppDetail) {
 
 const twin = (i: Item) => i.key.split(':')[0];
 /** A paper stands together with its apostille and its translation. */
-function groupsOf(items: Item[]) {
+export function groupsOf(items: Item[]) {
   const out = new Map<string, Item[]>();
   for (const i of items) out.set(twin(i), [...(out.get(twin(i)) ?? []), i]);
   return [...out.values()];
@@ -111,7 +111,7 @@ export function Papers({ a, acts }: { a: AppDetail; acts: PaperActs }) {
   const extra = rest.filter((g) => g.some((i) => i.state === 'optional'));
   const later = rest.filter((g) => !extra.includes(g) && g.some(isOpen));
   const ready = rest.filter((g) => !extra.includes(g) && !later.includes(g));
-  const staff = a.items.filter((i) => i.staff);
+  const staff = a.items.filter((i) => i.staff && !i.direct);
   const originals = a.items.filter((i) => i.original && !i.staff);
   // Behind a closed door no paper is the next thing to do.
   const first = a.blocks.some((b) => b !== 'documents' && b !== 'profile') ? undefined : blockers(a.items).find(isBroken) ?? blockers(a.items)[0];

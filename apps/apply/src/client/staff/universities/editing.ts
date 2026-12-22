@@ -11,6 +11,7 @@ import { confirm, toast, useUnsaved } from '../../ui/float';
 import { fileOf, refresh, type UniFile } from './check';
 import { newProgram, newUniversity, same, tidy, type Draft, type Held, type Part } from './draft';
 import { reach } from './fields';
+import type { UniLine } from './list';
 import { merge } from './merge';
 import { openFor, partOf, useSay } from './say';
 
@@ -162,12 +163,25 @@ export function useEditing(file: UniFile | null) {
     if (next) void go(next, { replace: true });
   }, [next]);
 
+  const add = async (data: University, active: boolean) => {
+    try {
+      return (await api<{ id: number }>('POST', '/admin/universities', { data, active })).id;
+    } catch (e) {
+      if (!(e instanceof ApiError) || e.code !== 'slug_taken') throw e;
+      // The very same: added a moment ago, only the answer did not arrive.
+      const { universities } = await api<{ universities: UniLine[] }>('GET', '/admin/universities');
+      const id = universities.find((x) => x.slug === data.slug)?.id;
+      if (!id || !same(tidy((await api<UniFile>('GET', fileOf(id))).data), data)) throw e;
+      await api('PUT', fileOf(id), { data, active });
+      return id;
+    }
+  };
   const store = (doc: University, base: University, active: boolean) =>
     act.run(async () => {
       const checked = (x: University) => tidy({ ...doc, ...(compared ? { checked_at: tashkentToday(), checked_by: 'staff' } : { checked_at: x.checked_at, checked_by: x.checked_by }) });
       try {
         if (!file) {
-          const { id } = await api<{ id: number }>('POST', '/admin/universities', { data: checked(doc), active });
+          const id = await add(checked(doc), active);
           refresh();
           // A student is waiting for it: the answer is the next step.
           const request = active ? Number(query.get('request')) : 0;

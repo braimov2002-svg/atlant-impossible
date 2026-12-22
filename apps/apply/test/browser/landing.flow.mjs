@@ -55,7 +55,7 @@ export default {
     t.check(listed === all && can + shut === fit, `first page: ${fit} of ${all}, ${shut} closed; list: ${can} of ${listed}`);
   },
 
-  'a tile opens its university, and the answers are still there on the way back and the next day': async (t) => {
+  'a tile opens its university, and the answers are still there on the way back and after a reload': async (t) => {
     const p = await t.guest();
     await p.open('/');
     await tell(p, 'Magistratura', '4,5', 'Hali yo‘q');

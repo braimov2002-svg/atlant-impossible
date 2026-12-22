@@ -56,12 +56,12 @@ export function Check({ id, name, left, onNext, onClose }: { id: number; name: s
       <Show q={q} lines={8}>
         {({ data }) => (
           <div className="stack g24">
-            <div className="stack g12 un-ask">
+            <div className="stack g12">
               <p className="prose">{t('q_text')} {t('q_says', { day: f.day(tashkentToday()) })}</p>
               <div className="cluster"><Btn kind="line" size="s" icon="arrow-up-right" href={data.website}>{siteOf(data.website)}</Btn>{left > 0 && <span className="muted">{t('q_left', { n: left })}</span>}</div>
-              <ErrorLine error={act.error} />
             </div>
             <div className="un-compare"><Numbers u={data} /><Sources u={{ ...data, id }} /></div>
+            <div className="un-failed"><ErrorLine error={act.error} /></div>
           </div>
         )}
       </Show>

@@ -35,12 +35,13 @@ function Reach({ who, open }: { who: StudentDetail; open: (o: Open) => void }) {
   const p = who.profile.person;
   const phone = who.phone || p.phone;
   const unread = useThread(who.id)?.unread ?? 0;
+  const [box, host] = who.email.split('@');
   return (
     <div className="stack g12">
       <ul className="dk-reach">
         {line('phone', t('d_phone'), phone, `tel:${phone}`, f.phone(phone))}
         {line('telegram-logo', 'Telegram', p.telegram && `@${p.telegram}`, `https://t.me/${p.telegram}`)}
-        {line('envelope-simple', 'Email', who.email, `mailto:${who.email}`)}
+        {line('envelope-simple', 'Email', who.email, `mailto:${who.email}`, <>{box}@<wbr />{host}</>)}
         <li><Icon name="translate" size={20} /><span>{t(`lang_${who.lang}`)}</span></li>
       </ul>
       <div><Btn kind={unread ? 'line' : 'soft'} size="s" icon="chat-circle-text" onClick={() => open({ do: 'talk' })}>{unread ? t('talk_new', { n: unread }) : t('write')}</Btn></div>

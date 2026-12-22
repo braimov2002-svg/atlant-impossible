@@ -58,7 +58,7 @@ export default function Students() {
   }, [enter, text, q, read.data, read.error]);
 
   const site = location.origin;
-  const invite = <CopyBtn kind="soft" text={site}>{t('copy_link')}</CopyBtn>;
+  const invite = (kind: 'main' | 'soft') => <CopyBtn kind={kind} text={site}>{t('copy_link')}</CopyBtn>;
   const turn = (n: number) => {
     setQuery({ page: n > 1 ? String(n) : null });
     window.scrollTo(0, 0);
@@ -67,7 +67,7 @@ export default function Students() {
     return (
       <Page title={t('students')}>
         {me.role === 'admin'
-          ? <Empty icon="users-three" title={t('none')} action={<div className="stack g12"><p className="pp-site">{site}</p><div>{invite}</div></div>}>{t('none_text')}</Empty>
+          ? <Empty icon="users-three" title={t('none')} action={<div className="stack g12"><p className="pp-site">{site}</p><div>{invite('main')}</div></div>}>{t('none_text')}</Empty>
           : <Empty icon="users-three" title={t('none_mine')} action={<Btn to="/staff/queue">{t('to_queue')}</Btn>}>{t('none_mine_text')}</Empty>}
       </Page>
     );
@@ -98,7 +98,7 @@ export default function Students() {
         <div className="pp-invite">
           {me.role !== 'admin' && <p className="muted">{t('whose')}</p>}
           <p className="muted">{t('invite')} <span className="pp-site">{site}</span></p>
-          {invite}
+          {invite('soft')}
         </div>
       </div>
     </Page>

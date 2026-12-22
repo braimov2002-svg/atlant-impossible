@@ -20,9 +20,9 @@ import { DOC_ICON, useDocName } from '../../ui/docs';
 import { toast, useUnsaved } from '../../ui/float';
 import { Btn, ErrorLine, Icon, Row, Rows, Section as Part, TextArea } from '../../ui/kit';
 import { useFieldName } from './facts';
-import { useLeave } from './leave';
 import { renewal, unchecked } from './papers';
 import { dayOf } from './when';
+import { useShowWrong } from './wrong';
 
 /** Something only the student can do. */
 export type Want =
@@ -54,16 +54,21 @@ export const isOthers = (a: AppRow, me: number) => !!a.staff && a.staff.id !== m
 export const oursFirst = (apps: AppRow[], me: number) =>
   apps.filter((a) => a.turn === 'staff').sort((a, b) => Number(isOthers(a, me)) - Number(isOthers(b, me)) || (a.due?.on ?? '9').localeCompare(b.due?.on ?? '9'));
 
+/** A place that is lost unless the student confirms it within two weeks. */
+const offerOf = (s: StudentDetail, today: string, me: number) =>
+  s.apps.find((a) => a.status === 'accepted' && !isOthers(a, me) && !!a.offer_until && a.offer_until >= today && daysBetween(today, a.offer_until) <= 14);
+
 export type Step = 'app' | 'papers' | 'answer' | 'ask' | 'calm';
 /** The one thing for me to do now. `beside`: the conversation is in view, so an unread message needs no step of its own. */
 export function stepOf(s: StudentDetail, wants: Want[], thread: Thread | undefined, today: string, me: number, beside: boolean): Step {
   const [a] = oursFirst(s.apps, me);
   if (a && !isOthers(a, me)) return 'app';
+  // Whoever was written to yesterday is not written to again today.
+  const asked = thread?.last.staff && daysBetween(dayOf(thread.last.at), today) < 3;
+  if (offerOf(s, today, me) && !asked && !thread?.unread) return 'ask';
   // Whoever keeps an application looks through its papers too.
   if (!a && unchecked(s, today).length) return 'papers';
   if (!beside && thread?.unread) return 'answer';
-  // Whoever was written to yesterday is not written to again today.
-  const asked = thread?.last.staff && daysBetween(dayOf(thread.last.at), today) < 3;
   return wants.length && !asked ? 'ask' : 'calm';
 }
 
@@ -95,8 +100,10 @@ export function Next({ step, s, wants, thread, today, onAsk, onTalk }: {
     }
     case 'answer':
       return panel(t('do_answer'), <span className="pp-quote">{thread!.last.body}</span>, <Btn size="l" onClick={onTalk}>{t('do_answer_btn')}</Btn>);
-    case 'ask':
-      return panel(t('do_ask'), t('do_ask_text', { n: wants.length }), <Btn size="l" onClick={onAsk}>{t('remind')}</Btn>);
+    case 'ask': {
+      const offer = offerOf(s, today, me.id);
+      return panel(t('do_ask'), offer ? t('do_ask_offer', { uni: offer.university.name, day: f.day(offer.offer_until) }) : t('do_ask_text', { n: wants.length }), <Btn size="l" onClick={onAsk}>{t('remind')}</Btn>);
+    }
   }
   const at = s.apps.filter((x) => x.turn === 'university');
   return (
@@ -173,11 +180,11 @@ export function Reminder({ s, wants, onClose }: { s: StudentDetail; wants: Want[
   const [text, setText] = useState(first);
   const [tried, setTried] = useState(false);
   const { busy, error, run } = useAction();
-  const leave = useLeave();
-  const changed = text !== first;
-  useUnsaved(changed);
+  const empty = tried && !text.trim();
+  const box = useShowWrong(empty);
+  const free = useUnsaved(text !== first);
   const close = async () => {
-    if (!changed || (await leave())) onClose();
+    if (await free()) onClose();
   };
   const send = () => {
     setTried(true);
@@ -191,10 +198,12 @@ export function Reminder({ s, wants, onClose }: { s: StudentDetail; wants: Want[
   };
   return (
     <FormSheet title={t('r_title')} yes={t('send')} busy={busy} onClose={() => void close()} onSend={send}>
-      <TextArea
-        rows={12} maxLength={4000} lang={s.lang} label={t('r_label')} hint={t('r_hint', { lang: t(`lang_${s.lang}`) })} value={text} onChange={setText}
-        error={tried && !text.trim() && t('r_empty')}
-      />
+      <div ref={box}>
+        <TextArea
+          rows={12} maxLength={4000} lang={s.lang} label={t('r_label')} hint={t('reads', { lang: t(`in_${s.lang}`) })} value={text} onChange={setText}
+          error={empty && t('r_empty')}
+        />
+      </div>
       <ErrorLine error={error} />
     </FormSheet>
   );

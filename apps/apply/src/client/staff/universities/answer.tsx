@@ -1,5 +1,6 @@
 // The answer to a wish for a university: added, or why not.
-import { useState } from 'react';
+import { useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { LANGS, type Lang } from '../../../shared/names';
 import { tashkentToday } from '../../../shared/dates';
 import { findUniversities } from '../../../shared/search';
@@ -10,11 +11,12 @@ import { invalidate, put, useAction } from '../../data';
 import { unis } from '../../i18n/universities';
 import { useCatalog } from '../../matches';
 import { line } from '../../places/words';
-import { Sheet, toast } from '../../ui/float';
-import { Btn, Choice, ErrorLine, Row, Rows, SearchBox, TextArea, Tick } from '../../ui/kit';
+import { Sheet, toast, useUnsaved } from '../../ui/float';
+import { Btn, Choice, ErrorLine, Row, Rows, SearchBox, stopAtWrong, TextArea, Tick } from '../../ui/kit';
 import { Tile } from '../../ui/tile';
+import { Wrong } from './fields';
 import { useUniversities } from './list';
-import { keyOf, type Wish } from './wishes';
+import { askers, keyOf, type Wish } from './wishes';
 
 export const ASKED = '/staff/requests?status=all';
 export const newPath = ({ name, requests: [r] }: Wish) => `/staff/catalog/new${qs({ name, country: r.country || undefined, request: r.status === 'open' ? r.id : undefined })}`;
@@ -57,6 +59,12 @@ export function Answer({ wish, university, onClose }: { wish: Wish; university?:
   const sentence = (key: Ready) => line([unis[key][LANGS.indexOf(lang)].replaceAll('{name}', name)]);
   const key = ready ?? (kind === 'done' && uni ? (university ? 'say_added' : 'say_was') : null);
   const text = typed ?? (key ? sentence(key) : '');
+  /** Written by hand and not sent: a press beside the sheet must not throw it away. */
+  const unsent = !!typed?.trim() && typed !== first.answer;
+  const free = useUnsaved(unsent);
+  const close = async () => {
+    if (!act.busy && (await free())) onClose();
+  };
   const use = (k: Ready) => {
     // What was written by hand is not lost.
     if (typed?.trim()) return setTyped(`${typed.trim()} ${sentence(k)}`);
@@ -69,9 +77,10 @@ export function Answer({ wish, university, onClose }: { wish: Wish; university?:
   };
 
   const hits = words.trim() ? findUniversities(words, catalog).slice(0, 6) : [];
+  const form = useRef<HTMLDivElement>(null);
   const send = async () => {
-    setTried(true);
-    if (!kind || (kind === 'done' && !uni) || !text.trim() || !to.length) return;
+    flushSync(() => setTried(true));
+    if (stopAtWrong(form.current!) || !kind) return;
     const answer = text.trim();
     /** Who got it, whom a colleague has answered meanwhile, and who has taken the request back. */
     const [done, late, gone]: number[][] = [[], [], []];
@@ -100,16 +109,16 @@ export function Answer({ wish, university, onClose }: { wish: Wish; university?:
   };
   const many = wish.requests.length > 1;
   return (
-    <Sheet title={t('a_title', { name: wish.name })} onClose={onClose} foot={<><Btn kind="line" onClick={onClose}>{t('cancel')}</Btn><Btn icon="paper-plane-tilt" busy={act.busy} onClick={send}>{many ? t('a_send_n', { n: to.length }) : t('a_send')}</Btn></>}>
-      <div className="stack g24">
+    <Sheet title={t('a_title', { name: wish.name })} onClose={() => void close()} foot={<><Btn kind="line" onClick={() => void close()}>{t('cancel')}</Btn><Btn icon="paper-plane-tilt" busy={act.busy} onClick={send}>{many ? t('a_send_n', { n: askers(wish.requests.filter((r) => to.includes(r.id))) }) : t('a_send')}</Btn></>}>
+      <div ref={form} className="stack g24">
         {!many && <div><b>{first.student?.name}</b>{first.note && <p className="un-note">{first.note}</p>}</div>}
         <Choice
           label={t('a_what')} error={tried && !kind && t('e_a_what')} value={kind} onChange={turn}
           options={[{ value: 'done', label: t('a_done') }, { value: 'declined', label: t('a_declined') }]}
         />
         {kind === 'done' && (
-          <div className="stack g12">
-            <p className="field-label">{t('a_which')}</p>
+          <fieldset className="field un-which">
+            <legend className="field-label">{t('a_which')}</legend>
             {uni ? (
               <div className="un-picked">
                 <Tile word={uni.slug} size={44} />
@@ -119,15 +128,15 @@ export function Answer({ wish, university, onClose }: { wish: Wish; university?:
             ) : (
               <>
                 <SearchBox label={t('a_which')} value={words} onChange={setWords} />
+                {tried && <Wrong>{t('e_a_which')}</Wrong>}
                 {hits.length > 0 && <Rows label={t('a_which')}>{hits.map((u) => <Row key={u.id} onClick={() => { setPicked(u.id); setWords(''); }} lead={<Tile word={u.slug} size={44} />} title={u.name} sub={`${u.city}, ${f.country(u.country)}`} />)}</Rows>}
                 {words.trim() && !hits.length && <p role="status">{t('a_no_hit')}</p>}
-                {tried && <p className="field-error">{t('e_a_which')}</p>}
                 {me.role !== 'admin' ? <p className="muted">{t('a_staff')}</p>
                   : hidden ? <div className="stack g8"><p>{t('a_is_hidden', { name: hidden.name })}</p><Btn kind="line" size="s" className="un-self" to={`/staff/catalog/${hidden.id}`}>{t('open')}</Btn></div>
                     : <Btn kind="line" size="s" icon="plus" className="un-self" to={newPath(wish)}>{t('a_add')}</Btn>}
               </>
             )}
-          </div>
+          </fieldset>
         )}
         {kind && (kind === 'declined' || uni) && (
           <div className="stack g12">
@@ -143,10 +152,10 @@ export function Answer({ wish, university, onClose }: { wish: Wish; university?:
           <fieldset className="field">
             <legend className="field-label">{t('a_who')}</legend>
             {wish.requests.map((r) => <Tick key={r.id} checked={to.includes(r.id)} onChange={(on) => setTo(on ? [...to, r.id] : to.filter((x) => x !== r.id))} hint={r.note}>{r.student?.name}</Tick>)}
-            {tried && !to.length && <p className="field-error">{t('e_a_who')}</p>}
+            {tried && !to.length && <Wrong>{t('e_a_who')}</Wrong>}
           </fieldset>
         )}
-        <ErrorLine error={act.error} />
+        <div className="un-failed"><ErrorLine error={act.error} /></div>
       </div>
     </Sheet>
   );

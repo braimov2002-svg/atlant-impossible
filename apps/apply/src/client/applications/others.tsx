@@ -24,7 +24,7 @@ export function Others() {
   if (!open.length) return null;
   const today = tashkentToday();
   return (
-    <Section title={t('rejected_next')} action={<Link className="link nowrap" to="/universities">{t('show_all')}</Link>}>
+    <Section title={t('fits')} action={<Link className="link nowrap" to="/universities">{t('show_all')}</Link>}>
       <Rows>
         {open.map(({ university: u, best: { program, ev } }) => {
           const close = closeOf(ev.intake, today);

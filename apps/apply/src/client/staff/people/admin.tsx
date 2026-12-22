@@ -10,6 +10,7 @@ import { FormSheet } from '../../profile/sheet';
 import { go } from '../../router';
 import { Menu, Sheet, toast } from '../../ui/float';
 import { Banner, Btn, Choice, CopyBtn, ErrorLine, Facts, Input, Show } from '../../ui/kit';
+import { useShowWrong } from './wrong';
 
 export function AdminMenu({ s }: { s: StudentDetail }) {
   const t = useT(people);
@@ -94,6 +95,7 @@ function Erase({ s, onClose }: { s: StudentDetail; onClose: () => void }) {
   const [typed, setTyped] = useState('');
   const { busy, error, run } = useAction();
   const wrong = error instanceof ApiError && error.code === 'bad_confirm';
+  const box = useShowWrong(error);
   // What a university already has can only be called back there.
   const there = s.apps.filter((a) => !isFinal(a.status) && a.line.some((x) => x.key === 'sent' && x.state !== 'next'));
   const send = () =>
@@ -107,10 +109,12 @@ function Erase({ s, onClose }: { s: StudentDetail; onClose: () => void }) {
     <FormSheet danger title={t('erase_q', { name: s.name })} yes={t('erase_yes')} busy={busy} onClose={onClose} onSend={() => void send()}>
       <Facts items={[[t('erase_goes'), t('erase_goes_text')], [t('erase_stays'), t('erase_stays_text')]]} />
       {there.length > 0 && <Banner tone="warn">{t('erase_apps', { list: there.map((a) => a.university.name).join(', ') })}</Banner>}
-      <Input
-        label={t('erase_type', { email: s.email })} type="email" autoComplete="off" autoCapitalize="none" spellCheck={false} value={typed} onChange={setTyped}
-        error={wrong ? t('erase_differs') : error ? text(error) : undefined}
-      />
+      <div ref={box}>
+        <Input
+          label={t('erase_type', { email: s.email })} type="email" autoComplete="off" autoCapitalize="none" spellCheck={false} value={typed} onChange={setTyped}
+          error={wrong ? t('erase_differs') : error ? text(error) : undefined}
+        />
+      </div>
     </FormSheet>
   );
 }

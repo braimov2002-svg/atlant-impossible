@@ -79,7 +79,7 @@ function Keeper({ s }: { s: StudentDetail }) {
     <div className="pp-keeper" ref={box} tabIndex={-1}>
       <p><small>{t('keeper')}</small><b>{!s.manager ? t('keeper_none') : mine ? t('you') : s.manager.name}</b></p>
       <div className="cluster g8">
-        {!s.manager && <Btn size="s" kind={admin ? 'line' : 'main'} busy={busy} onClick={() => void set(me.id, t('taken'))}>{t('take')}</Btn>}
+        {!s.manager && <Btn size="s" kind="line" busy={busy} onClick={() => void set(me.id, t('taken'))}>{t('take')}</Btn>}
         {mine && <Btn size="s" kind="line" busy={busy} onClick={() => void giveBack()}>{t('give_back')}</Btn>}
         {admin && <Btn size="s" kind="line" disabled={busy} onClick={() => setHand(true)}>{t(s.manager ? 'hand_over' : 'assign')}</Btn>}
       </div>

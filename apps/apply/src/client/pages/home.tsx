@@ -93,7 +93,7 @@ function Start({ catalog }: { catalog: Catalog | undefined }) {
 function AppLine({ a }: { a: AppRow }) {
   const f = useFmt();
   return (
-    <Row to={`/apps/${a.id}`} lead={<Tile word={a.university.slug} size={56} />} title={a.university.name} sub={`${f.text(a.program.name)}, ${f.term(a.term)}`} end={<span className="app-state"><StatusMark status={a.status} /><Route line={a.line} shape="mini" /></span>} />
+    <Row to={`/apps/${a.id}`} lead={<Tile word={a.university.slug} size={56} />} title={a.university.name} sub={[f.text(a.program.name), a.term && f.term(a.term)].filter(Boolean).join(', ')} end={<span className="app-state"><StatusMark status={a.status} /><Route line={a.line} shape="mini" /></span>} />
   );
 }
 

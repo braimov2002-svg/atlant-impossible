@@ -109,7 +109,10 @@ function tools(size, trouble) {
     async member(role = 'staff', lang = 'uz') {
       const p = await browserOf(role, lang);
       p.email = { staff: 'xodim@example.com', other: 'xodim2@example.com', admin: 'admin@example.com' }[role];
-      await p.api('POST', '/auth/login', { email: p.email, password: PASSWORD });
+      p.session = free[role] ??= [];
+      const kept = p.session.pop();
+      if (kept) await p.ctx.addCookies(kept);
+      if (!kept || !(await p.api('GET', '/auth/state')).user) await p.api('POST', '/auth/login', { email: p.email, password: PASSWORD });
       await p.api('POST', '/auth/consent', {});
       await p.api('POST', '/auth/me', { lang });
       return p;
@@ -126,6 +129,8 @@ function tools(size, trouble) {
   };
 }
 
+/** Sessions of our staff that no flow uses at the moment: the server lets the same person sign in only so many times an hour. */
+const free = {};
 const flows = [];
 for (const file of readdirSync(here).filter((f) => f.endsWith('.flow.mjs')).sort()) {
   const area = file.replace('.flow.mjs', '');
@@ -153,6 +158,7 @@ const next = async () => {
       if (shots) for (const [i, p] of t.people.entries()) await p.page.screenshot({ path: join(shots, `${f.area}-${f.name.replace(/\W+/g, '-').slice(0, 40)}-${f.size}-${i}.png`) }).catch(() => {});
     }
     console.log(`${trouble.length ? '✗' : '✓'} ${f.area}, ${f.size}: ${f.name} (${((Date.now() - start) / 1000).toFixed(1)} s)${[...new Set(trouble)].slice(0, 6).map((x) => `\n    ${x}`).join('')}`);
+    for (const p of t.people) p.session?.push(await p.ctx.cookies().catch(() => []));
     await Promise.all(t.people.map((p) => p.ctx.close()));
   }
 };

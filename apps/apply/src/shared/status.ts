@@ -116,7 +116,7 @@ export function stations(a: LineInput): Station[] {
     const due =
       state === 'done' ? undefined
       : key === 'submitted' ? (status === 'preparing' ? a.send_due : status === 'fix' ? null : a.check_due)
-      : key === 'sent' ? (state === 'next' ? a.send_due : null)
+      : key === 'sent' ? (state === 'next' && status !== 'fix' ? a.send_due : null) // counted anew when it is sent again
       : key === 'interview' ? a.interview_at
       : key === 'review' ? (state === 'now' && status !== 'fix' ? a.expected : null)
       : key === 'decision' ? (state === 'next' || status === 'waitlist' ? a.expected : null)

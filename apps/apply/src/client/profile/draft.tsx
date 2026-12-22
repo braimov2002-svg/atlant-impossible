@@ -6,12 +6,11 @@ import { createContext, useContext, useEffect, useMemo, useRef, useSyncExternalS
 import { cleanProfile, completeness, profileProblems, type Family, type Goals, type Person, type ProblemCode, type Profile, type School, type Uni } from '../../shared/profile';
 import type { ProfileInfo } from '../../shared/types';
 import { api, ApiError } from '../api';
-import { useApp, useMe, useT } from '../context';
+import { useApp, useMe } from '../context';
 import { invalidate, put } from '../data';
-import { common } from '../i18n/common';
 import { useGuard, useRoute } from '../router';
 import { sectionOf, SECTIONS, type Section } from '../sections';
-import { confirm } from '../ui/float';
+import { mayLose } from '../ui/float';
 
 export interface Changes {
   person?: Partial<Person>;
@@ -33,10 +32,8 @@ interface State {
   kept: boolean;
   /** The question that is being answered, and what stood there before. */
   typing: { at: string; was: unknown } | null;
-  /** A certificate half written in its sheet: only the button there sends it. */
-  sheet: boolean;
 }
-const fresh = (who: number): State => ({ who, waiting: {}, going: {}, error: null, kept: false, typing: null, sheet: false });
+const fresh = (who: number): State => ({ who, waiting: {}, going: {}, error: null, kept: false, typing: null });
 let state = fresh(0);
 const watchers = new Set<() => void>();
 const watch = (fn: () => void) => {
@@ -106,9 +103,6 @@ export const drop = () => {
 export const typing = (now: State['typing']) => {
   if (now !== state.typing) set({ typing: now });
 };
-export const writing = (sheet: boolean) => {
-  if (sheet !== state.sheet) set({ sheet });
-};
 
 /** Set by links between the parts of the profile: there the text is still in memory, nothing is lost. */
 let hop = false;
@@ -164,7 +158,7 @@ export function DraftBox({ info, student, children }: { info: Pick<ProfileInfo, 
     };
   }, [id, student, reload]);
 
-  const { waiting, going, error, kept, typing: open, sheet } = mine;
+  const { waiting, going, error, kept, typing: open } = mine;
   const p = useMemo(() => cleanProfile(merge(going, waiting), info.profile), [going, waiting, info.profile]);
   const sure = useMemo(() => {
     if (!open || !profileProblems(p)[open.at]) return p;
@@ -172,7 +166,7 @@ export function DraftBox({ info, student, children }: { info: Pick<ProfileInfo, 
     return { ...p, [part]: { ...p[part], [key]: open.was } } as Profile;
   }, [p, open]);
   const busy = any(waiting) || any(going);
-  useLeaving(busy, sheet);
+  useLeaving(busy);
   const draft = useMemo<Draft>(() => {
     const problems = profileProblems(sure);
     const { missing } = completeness(sure);
@@ -183,9 +177,8 @@ export function DraftBox({ info, student, children }: { info: Pick<ProfileInfo, 
   return <Ctx.Provider value={draft}>{children}</Ctx.Provider>;
 }
 
-/** Nobody leaves the profile while something has not arrived: it is sent first, and only if that fails is the person asked. Half a certificate is never sent. */
-function useLeaving(busy: boolean, sheet: boolean) {
-  const t = useT(common);
+/** Nobody leaves the profile while something has not arrived: it is sent first, and only if that fails is the person asked. */
+function useLeaving(busy: boolean) {
   const { path } = useRoute();
   const ask = useMemo(
     () => async () => {
@@ -193,12 +186,12 @@ function useLeaving(busy: boolean, sheet: boolean) {
       const inside = hop || (location.pathname !== path && location.pathname.startsWith('/profile'));
       // On a slow connection nobody is kept waiting for longer than this.
       const safe = inside || (await Promise.race([save(), new Promise<boolean>((late) => setTimeout(late, 4000, false))]));
-      if (safe && !sheet) return true;
-      if (!(await confirm({ title: t('unsaved'), text: t('unsaved_hint'), yes: t('leave'), no: t('stay'), danger: true }))) return false;
-      if (!safe) drop();
+      if (safe) return true;
+      if (!(await mayLose())) return false;
+      drop();
       return true;
     },
-    [t, path, sheet],
+    [path],
   );
-  useGuard(busy || sheet ? ask : null);
+  useGuard(busy ? ask : null);
 }

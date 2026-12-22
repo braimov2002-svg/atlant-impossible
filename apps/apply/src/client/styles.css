@@ -129,7 +129,7 @@ b, strong { font-weight: 700; }
 .count {
   display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px; background: #cf2845; color: #fff; font: 700 0.75rem/1 var(--text); font-variant-numeric: tabular-nums;
 }
-.icon-btn .count, .nav-item .icon + .count { position: absolute; top: 2px; left: 50%; margin-left: 4px; box-shadow: 0 0 0 2px var(--paper); }
+.icon-btn .count, .nav-item .icon + .count { position: absolute; top: 2px; left: 50%; margin-left: 4px; translate: min(0px, 25px - 100%) 0; box-shadow: 0 0 0 2px var(--paper); } /* «99+» too ends inside the screen */
 @media (min-width: 900px) { .btn { min-height: 44px; } .btn.s { min-height: 38px; } .btn.l { min-height: 54px; } }
 
 /* --- icons, tiles, flags ------------------------------------------------ */
@@ -395,7 +395,7 @@ dialog.sheet > .toasts { top: calc(12px + env(safe-area-inset-top)); bottom: aut
   .nav-item { flex: none; flex-direction: row; justify-content: flex-start; gap: 12px; height: 46px; padding: 0 12px 0 48px; border-radius: var(--r); color: var(--ink); font-size: 1rem; }
   .nav-item::before { content: ''; position: absolute; left: 17px; top: 18px; width: 11px; height: 11px; border-radius: 50%; background: var(--tint); border: 3px solid var(--glaze); }
   .nav-item[aria-current='page']::before { visibility: hidden; }
-  .nav-item .icon + .count { position: static; order: 3; margin-left: auto; box-shadow: none; }
+  .nav-item .icon + .count { position: static; order: 3; margin-left: auto; translate: none; box-shadow: none; }
   .page { max-width: 1240px; margin-inline: auto; padding: 0 clamp(28px, 4vw, 56px) 72px; }
   .page.narrow { max-width: 860px; }
   .page.full { max-width: none; }
@@ -450,7 +450,7 @@ dialog.sheet > .toasts { top: calc(12px + env(safe-area-inset-top)); bottom: aut
 
 /* --- a conversation ------------------------------------------------------ */
 .chat { display: flex; flex-direction: column; gap: 10px; height: calc(100dvh - var(--head) - var(--bar) - 28px - env(safe-area-inset-bottom)); min-height: 320px; }
-.chat-list { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 6px; padding: 4px 2px; }
+.chat-list { position: relative; /* holds the .sr words, or the page grows with them */ flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 6px; padding: 4px 2px; }
 .chat-list > :first-child { margin-top: auto; }
 .chat-day { align-self: center; margin: 10px 0 4px; color: var(--muted); font-size: 0.875rem; font-weight: 600; }
 .chat-msg { align-self: flex-start; max-width: min(82%, 60ch); padding: 9px 14px 7px; border-radius: 4px 16px 16px 16px; background: var(--tint); }

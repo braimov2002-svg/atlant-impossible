@@ -623,7 +623,7 @@ describe('checking', () => {
     expect(await list(s.c)).toMatchObject([{ id, status: 'rejected', reason: 'Rasm xira', reviewed_at: expect.any(String) }]);
     expect((await row(id)).reviewed_by).toBe(staff.id);
     expect(await told(s.id)).toEqual([{ kind: 'doc_rejected', params: { doc: 'passport', reason: 'Rasm xira' }, link: `/docs?doc=${id}` }]);
-    expect(await logOf(s.id)).toEqual([{ user_id: staff.id, action: 'review', ref: 'passport' }]);
+    expect(await logOf(s.id)).toEqual([{ user_id: staff.id, action: 'review', ref: 'passport: rejected' }]);
 
     await review({ status: 'rejected', reason: 'x'.repeat(900) });
     expect((await row(id)).reason).toHaveLength(500);
@@ -688,6 +688,23 @@ describe('checking', () => {
     expect(await list(s.c)).toMatchObject([{ status: 'uploaded' }]);
     expect(await told(s.id)).toEqual([]);
     expect(await logOf(s.id)).toEqual([]);
+  });
+
+  it('of two colleagues the second is told what the first has said', async () => {
+    const s = await learner();
+    const id = await put(s.c, 'passport');
+    const say = (who: typeof staff, status: string, was: string, reason = '') => who.c('POST', `/documents/${id}/review`, { status, was, reason });
+    expect((await say(staff, 'rejected', 'uploaded', 'Rasm xira')).status).toBe(200);
+    expect(await say(admin, 'verified', 'uploaded')).toEqual(refused(409, 'doc_judged'));
+    expect(await say(admin, 'rejected', 'uploaded', 'Rasm xira')).toEqual(refused(409, 'doc_judged'));
+    expect(await list(s.c)).toMatchObject([{ status: 'rejected', reason: 'Rasm xira' }]);
+    expect((await row(id)).reviewed_by).toBe(staff.id);
+    // One's own a second time, because no answer came: done, but the student hears of it once.
+    expect((await say(staff, 'rejected', 'uploaded', 'Rasm xira')).status).toBe(200);
+    expect(await told(s.id)).toHaveLength(1);
+    // Whoever has seen it may judge otherwise.
+    expect((await say(admin, 'verified', 'rejected')).status).toBe(200);
+    expect(await logOf(s.id)).toMatchObject([{ user_id: staff.id, ref: 'passport: rejected' }, { user_id: admin.id, ref: 'passport: verified' }]);
   });
 
   it('an application with a rejected document goes back to the student', async () => {

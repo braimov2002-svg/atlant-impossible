@@ -15,6 +15,9 @@ export const profile = dict({
   not_yet: ['Javobsiz qoldi:', 'Осталось ответить:', 'Still to answer:'],
   to_left: ['Javob berish', 'Ответить', 'Answer'],
   next_part: ['Keyingisi: {name}', 'Дальше: {name}', 'Next: {name}'],
+  to_app: ['Arizaga qaytish', 'Вернуться к заявке', 'Back to the application'],
+  to_uni: ['Universitetga qaytish', 'Вернуться к университету', 'Back to the university'],
+  to_unis: ['Universitetlarga qaytish', 'Вернуться к университетам', 'Back to the universities'],
   full: ["Profil to'liq", 'Профиль заполнен', 'Your profile is complete'],
   full_text: [
     "Universitet tanlang. Bu javoblar har bir arizaga o'zi tushadi.",

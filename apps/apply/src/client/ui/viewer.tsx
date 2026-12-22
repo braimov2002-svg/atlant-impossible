@@ -9,8 +9,6 @@ import { Btn, ErrorLine, Icon, Spinner } from './kit';
 import { apple, useMedia } from './media';
 import '../css/papers.css';
 
-export { useMedia };
-
 const texts = dict({
   bigger: ['{name}: kattalashtirish', '{name}: увеличить', '{name}: enlarge'],
   smaller: ['{name}: kichraytirish', '{name}: уменьшить', '{name}: make smaller'],

@@ -8,7 +8,7 @@ import type { Problem } from './say';
 // --- something new -------------------------------------------------------
 
 export const newUniversity = (name = '', country = ''): University => ({
-  slug: slugOf(name), name, country: (country in COUNTRIES ? country : '') as Country, city: '', kind: '', website: '', aliases: [], about: { uz: '' }, accept: { high: false },
+  slug: slugOf(name), name, country: (Object.hasOwn(COUNTRIES, country) ? country : '') as Country, city: '', kind: '', website: '', aliases: [], about: { uz: '' }, accept: { high: false },
   sources: [], checked_at: tashkentToday(), programs: [],
 });
 /** Its level and where its numbers come from have to be chosen: nothing is taken for granted. */

@@ -127,6 +127,17 @@ jobs:
           npm run build -w @applyfuture/app
           node apps/applyfuture-mobile/scripts/www.mjs --check
           cd apps/applyfuture-mobile && npx cap sync ios
+      - name: Start the server with invented people
+        # Before the phone is switched on: filling it at the same time is too much for this small machine.
+        run: |
+          sudo mdutil -a -i off > /dev/null || true
+          nohup node apps/applyfuture/scripts/demo.mjs --port 8791 --dir "$RUNNER_TEMP/demo" --fresh > demo.log 2>&1 &
+          for i in $(seq 120); do
+            if grep -q READY demo.log; then echo "::notice title=The machine with the server::$(memory_pressure -Q | tail -1), load $(sysctl -n vm.loadavg), disk $(df -h / | tail -1 | awk '{print $4}') free"; exit 0; fi
+            sleep 2
+          done
+          cat demo.log; exit 1
+        timeout-minutes: 6
       - name: Build the app
         working-directory: apps/applyfuture-mobile/ios/App
         run: |
@@ -144,11 +155,7 @@ jobs:
           xcrun simctl boot "$id"
           xcrun simctl bootstatus "$id"
           xcrun simctl install "$id" "$RUNNER_TEMP/app/Build/Products/Debug-iphonesimulator/App.app"
-      - name: Start the server with invented people
-        run: |
-          nohup node apps/applyfuture/scripts/demo.mjs --port 8791 --dir "$RUNNER_TEMP/demo" --fresh > demo.log 2>&1 &
-          for i in $(seq 120); do grep -q READY demo.log && exit 0; sleep 2; done
-          cat demo.log; exit 1
+          echo "::notice title=The machine with server and phone::$(memory_pressure -Q | tail -1), load $(sysctl -n vm.loadavg), disk $(df -h / | tail -1 | awk '{print $4}') free"
       - name: Use the app
         run: |
           (xcodebuild test -project apps/applyfuture-mobile/test/ios/Finger.xcodeproj -scheme Finger -destination "id=$PHONE" -derivedDataPath "$RUNNER_TEMP/finger" CODE_SIGN_IDENTITY=- > finger.log 2>&1 &)

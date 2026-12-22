@@ -7,7 +7,7 @@ import type { Role } from '../shared/types';
 import { countStmt } from './access';
 import { all, later, parse, run, stamp, stmt, type Bindings, type Ctx, type P } from './db';
 import { withKeys } from './keys';
-import { mailOn, REFUSED, sendMail } from './mail';
+import { FULL, mailOn, REFUSED, sendMail } from './mail';
 import { wake } from './push';
 
 export interface NewNotice {
@@ -111,6 +111,11 @@ export async function flushMail(env: Bindings, origin: string, max = 20): Promis
       sent++;
     } catch (err) {
       console.error('mail', err);
+      if (FULL.test(String(err))) {
+        // No fault of this mail, and the others would fare no better: they wait, and it costs them none of their tries.
+        await run(db, 'UPDATE notifications SET mail_tries = mail_tries - 1 WHERE mail = 1 AND id IN (SELECT value FROM json_each(?))', JSON.stringify(rows.slice(rows.indexOf(r)).map((x) => x.id)));
+        break;
+      }
       if (r.mail_tries >= 4) await run(db, 'UPDATE notifications SET mail = 3 WHERE id = ?', r.id);
       if (REFUSED.test(String(err))) {
         // None of the others would go out either.

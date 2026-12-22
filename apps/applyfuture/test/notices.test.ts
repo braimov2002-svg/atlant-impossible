@@ -99,6 +99,34 @@ describe('mail', () => {
     vi.restoreAllMocks();
   });
 
+  it('when the mail service takes no more today, the mails wait until it does, however long that is', async () => {
+    let [room, asked] = [1, 0];
+    const sent: string[] = [];
+    vi.stubGlobal('fetch', async (_url: string, init: RequestInit) => {
+      asked++;
+      if (room-- <= 0) return Response.json({ statusCode: 429, name: 'daily_quota_exceeded', message: 'You have reached your daily email sending quota.' }, { status: 429 });
+      sent.push(JSON.parse(String(init.body)).to[0]);
+      return Response.json({ id: '1' });
+    });
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    const three = [await addUser({ email: 'full1@example.com' }), await addUser({ email: 'full2@example.com' }), await addUser({ email: 'full3@example.com' })];
+    for (const to of three) await noticeStmt(env.DB, { to, kind: 'message', params: { name: 'A', text: 'B' }, link: '/messages' }).run();
+    const state = () => many('SELECT mail, mail_tries AS tries FROM notifications WHERE user_id IN (?, ?, ?) ORDER BY id', ...three);
+    // Far more often than a mail is tried that is refused for itself.
+    for (let i = 0; i < 6; i++) {
+      await env.DB.prepare(`UPDATE notifications SET mail_next = datetime('now', '-1 minute') WHERE mail = 1`).run();
+      await flushMail(env, 'https://x');
+    }
+    expect(await state()).toEqual([{ mail: 2, tries: 1 }, { mail: 1, tries: 0 }, { mail: 1, tries: 0 }]);
+    // One question each time is enough to learn it.
+    expect(asked).toBe(7);
+    room = 100;
+    await env.DB.prepare(`UPDATE notifications SET mail_next = datetime('now', '-1 minute') WHERE mail = 1`).run();
+    expect(await flushMail(env, 'https://x')).toBe(2);
+    expect(sent).toEqual(['full1@example.com', 'full2@example.com', 'full3@example.com']);
+    vi.restoreAllMocks();
+  });
+
   it('what strangers make our staff hear of does not take the mails of the students', async () => {
     const sent = mails();
     const [boss, s] = [await addUser({ email: 'boss@example.com', role: 'staff' }), await addUser({ email: 'waits@example.com' })];

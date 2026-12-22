@@ -114,7 +114,7 @@ function Job({ at }: { at: string | null }) {
       <Fold open title={t('job_how')}>
         <How>
           <Step say={t('job_1')}><Out to={CLOUDFLARE}>{t('cf_site')}</Out></Step>
-          <Step say={t('job_2')}><Value text="7 * * * *" /></Step>
+          <Step say={t('job_2')}><Value text="7,17,27,37,47,57 * * * *" /></Step>
           <Step say={t('job_3')} />
         </How>
       </Fold>

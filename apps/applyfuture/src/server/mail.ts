@@ -53,6 +53,8 @@ const mailText = (m: Mail) => [...m.lines.filter(Boolean), ...(m.button ? [`${m.
 
 /** The mail service does not know us (any more): a wrong or changed password, a key that was removed. */
 export const REFUSED = /gmail 53[45]|resend 40[13]/;
+/** It takes no more mails today, or this month, whoever they are for. */
+export const FULL = /gmail 550 5\.4\.5|(?:dai|month)ly[\w ]*(?:limit|quota)/i;
 
 /** Throws when the mail service refuses. Does nothing useful without one: check mailOn first. */
 export async function sendMail(env: Bindings, m: Mail): Promise<void> {

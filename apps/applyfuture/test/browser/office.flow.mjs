@@ -452,8 +452,8 @@ export default {
     await a.at(/part=links/);
     const first = a.page.getByRole('main').getByRole('heading', { level: 2 });
     await a.sees('To‘xtab qolgan');
-    t.check(same((await first.allInnerTexts()).slice(0, 2), ['1 ta ulanish e’tibor talab qilyapti', 'Soatlik ish'].map((w) => w.replace('1 ta', '1\u00a0ta'))), `on top: ${(await first.allInnerTexts()).slice(0, 2)}`);
-    await a.sees('7 * * * *');
+    t.check(same((await first.allInnerTexts()).slice(0, 2), ['1 ta ulanish e’tibor talab qilyapti', 'Avtomatik ishlar'].map((w) => w.replace('1 ta', '1\u00a0ta'))), `on top: ${(await first.allInnerTexts()).slice(0, 2)}`);
+    await a.sees('7,17,27,37,47,57 * * * *');
     x.kept.job_at = hoursAgo(0.2);
     await a.page.reload();
     await a.sees('Yana 4 ta narsani ulash mumkin');

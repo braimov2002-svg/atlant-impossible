@@ -1,5 +1,5 @@
-// The hourly job (cron in wrangler.jsonc): sends waiting mails, and once a day, from eight
-// in the morning in Tashkent, reminds people, fetches exchange rates and cleans up.
+// The job that runs every ten minutes (`hourly`; cron in wrangler.jsonc): sends waiting mails, wakes the phones that
+// are left, and once a day, from eight in the morning in Tashkent, reminds people, fetches exchange rates and cleans up.
 import { daysBetween, tashkentToday } from '../shared/dates';
 import type { Rates } from '../shared/rounds';
 import { CURRENCIES, type Currency } from '../shared/names';

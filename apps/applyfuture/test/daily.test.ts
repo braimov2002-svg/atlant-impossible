@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { eraseStudent } from '../src/server/accounts';
 import { refreshDrafts } from '../src/server/apps';
@@ -679,6 +680,32 @@ describe('every hour', () => {
     expect(new Set(woken).size).toBe(34);
     expect(woken).toHaveLength(34);
     expect(woken.some((x) => x.includes(`/${left[0]}-`))).toBe(false);
+  });
+
+  it('however many are reminded on one morning, everybody is woken the same day and nobody at night', async () => {
+    const line = /"crons": \["([\d,]+) \* \* \* \*"\]/.exec(readFileSync(new URL('../wrangler.jsonc', import.meta.url), 'utf8'))!;
+    const e: Bindings = { ...env, ...(await pushKeys()) };
+    const MANY = 320;
+    await sql(
+      `INSERT INTO users (id, email, name, find, consent_at, consent_version, email_verified)
+       WITH RECURSIVE k(i) AS (SELECT 1 UNION ALL SELECT i + 1 FROM k WHERE i < ?) SELECT 90000 + i, 'wave' || i || '@example.com', 'S', '', datetime('now'), '1', 1 FROM k`, MANY,
+    );
+    await sql(`INSERT INTO push_subs (endpoint, user_id) SELECT 'https://fcm.googleapis.com/fcm/send/' || id, id FROM users WHERE id > 90000`);
+    await sql(`INSERT INTO applications (user_id, university_id, program_code, uni, program, send_by) SELECT id, ?, 'p1', '{"name":"Sejong University"}', '{}', ? FROM users WHERE id > 90000`, uni, DAY);
+    const rang: string[] = [];
+    let clock = '';
+    vi.stubGlobal('fetch', async () => (rang.push(clock), new Response(null, { status: 201 })));
+    const two = (x: number | string) => String(x).padStart(2, '0');
+    // From eight in the morning in Tashkent for 24 hours, whenever wrangler.jsonc starts the job.
+    for (let h = 3; h < 27; h++) for (const m of line[1].split(',')) {
+      clock = `${two((h + 5) % 24)}:${two(m)}`;
+      await hourly(e, at(h < 24 ? DAY : addDays(DAY, 1), `${two(h % 24)}:${two(m)}`));
+    }
+    await sql('DELETE FROM users WHERE id > 90000');
+    expect(rang).toHaveLength(MANY);
+    expect(rang.filter((t) => t >= '22:00' || t < '08:00')).toEqual([]);
+    // Our admin is shown the same line, should it have to be put in again by hand.
+    expect(readFileSync(new URL('../src/client/staff/office/links.tsx', import.meta.url), 'utf8')).toContain(`"${line[1]} * * * *"`);
   });
 
   it('stays below the 50 queries that one run may make, even on a busy morning', async () => {

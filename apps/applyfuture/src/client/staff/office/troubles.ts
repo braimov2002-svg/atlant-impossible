@@ -7,7 +7,7 @@ export type Trouble = 'files' | 'room' | 'mail' | 'job';
 
 const HOUR = 3_600_000;
 const since = (at: string) => Date.now() - Date.parse(`${at.replace(' ', 'T')}Z`);
-/** The job runs once an hour; two hours without it are no accident any more. */
+/** The job runs every ten minutes; two hours without it are no accident any more. */
 export const jobLate = (at: string | null) => !!at && since(at) > 2 * HOUR;
 /** In the database new papers are refused from 420 of its 500 MB on: this leaves time to act. */
 export const roomLow = ({ on, used_mb, limit_mb }: Connections['files']) => on && used_mb >= limit_mb * 0.7;

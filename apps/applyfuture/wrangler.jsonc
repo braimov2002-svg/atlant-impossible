@@ -16,7 +16,7 @@
   "placement": { "region": "aws:eu-central-1" },
   // What went wrong is kept for a few days, who asked for what is not.
   "observability": { "enabled": true, "logs": { "invocation_logs": false } },
-  "triggers": { "crons": ["7 * * * *"] },
+  "triggers": { "crons": ["7,17,27,37,47,57 * * * *"] },
   "d1_databases": [
     {
       "binding": "DB",

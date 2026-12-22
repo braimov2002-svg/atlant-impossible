@@ -134,7 +134,7 @@ npm run catalog:check -w @applyfuture/app                 # qoralama fayllar toâ
 ```
 
 - `src/shared`: server va ekranlar birga ishlatadigan qoidalar (moslik, holatlar, hujjatlar roâ€˜yxati).
-- `src/server`: Hono API, Cloudflare Worker, ma'lumotlar D1 (SQLite) bazasida. Har soatlik ish `daily.ts` da.
+- `src/server`: Hono API, Cloudflare Worker, ma'lumotlar D1 (SQLite) bazasida. Har 10 daqiqada ishlaydigan qism `daily.ts` da.
 - `src/client`: React ekranlari. Matnlar `i18n`, umumiy qismlar `ui` ichida; hammasi bir sahifada: `gallery.html`.
 
 Yangi joyga birinchi marta chiqarish (`apps/applyfuture` ichida):

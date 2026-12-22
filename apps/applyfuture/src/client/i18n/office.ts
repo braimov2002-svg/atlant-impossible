@@ -552,14 +552,14 @@ export const links = dict({
   r2_3: ["Ilova kodidagi wrangler.jsonc fayliga shu qatorni qo'shib, ilovani qayta chiqarish kerak. Bu dasturchining ishi, unga shuni yuboring:", 'В файл wrangler.jsonc в коде приложения нужно добавить эту строку и выпустить приложение заново. Это работа разработчика, отправьте ему:', "This line has to go into the file wrangler.jsonc in the app's code, and the app has to be published again. That is a developer's work; send them this:"],
   r2_after: ["Shundan keyin yangi hujjatlar R2 omboriga tushadi, eskilari ham ochilaveradi.", 'После этого новые документы попадут в R2, а старые будут открываться как прежде.', 'From then on new papers go to R2, and the old ones still open.'],
 
-  // the hourly job
-  job: ['Soatlik ish', 'Ежечасные задачи', 'Hourly tasks'],
+  // the job of every ten minutes
+  job: ['Avtomatik ishlar', 'Автоматические задачи', 'Automatic tasks'],
   job_for: ['Eslatmalar, navbatdagi xatlar, valyuta kurslari', 'Напоминания, письма из очереди, курсы валют', 'Reminders, waiting emails, exchange rates'],
   job_on: ['Oxirgi marta {ago} ishladi.', 'Последний раз выполнялись {ago}.', 'They last ran {ago}.'],
   job_never: ['Hali ishlamagan. Birinchi marta bir soat ichida ishga tushadi.', 'Ещё не выполнялись. Первый раз запустятся в течение часа.', 'They have not run yet. The first time comes within an hour.'],
   job_wait: ['Kutilmoqda', 'Ожидание', 'Waiting'],
   job_late: ["To'xtab qolgan", 'Остановились', 'Stopped'],
-  job_late_text: ["Har soatda ishlashi kerak, oxirgisi {ago} bo'lgan. Muddat eslatmalari va navbatdagi xatlar ketmayapti.", 'Должны выполняться каждый час, но последний раз это было {ago}. Напоминания о сроках и письма из очереди не уходят.', 'They should run every hour, but last ran {ago}. Reminders of deadlines and waiting emails are not going out.'],
+  job_late_text: ["Har 10 daqiqada ishlashi kerak, oxirgisi {ago} bo'lgan. Muddat eslatmalari va navbatdagi xatlar ketmayapti.", 'Должны выполняться каждые 10 минут, но последний раз это было {ago}. Напоминания о сроках и письма из очереди не уходят.', 'They should run every 10 minutes, but last ran {ago}. Reminders of deadlines and waiting emails are not going out.'],
   job_how: ['Nima qilish kerak?', 'Что делать?', 'What to do'],
   job_1: ["Cloudflare'da **Workers & Pages** ichidan **apply** ni oching. **Settings**, keyin **Triggers** ga o'ting.", 'В Cloudflare откройте **Workers & Pages**, затем **apply**. Перейдите в **Settings**, затем **Triggers**.', 'In Cloudflare open **Workers & Pages**, then **apply**. Go to **Settings**, then **Triggers**.'],
   job_2: ["**Cron Triggers** da shu qator turishi kerak. Yo'q bo'lsa, qo'shing:", 'В **Cron Triggers** должна быть эта строка. Если её нет, добавьте:', '**Cron Triggers** should hold this line. If it is missing, add it:'],

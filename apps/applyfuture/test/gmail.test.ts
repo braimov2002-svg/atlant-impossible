@@ -107,6 +107,21 @@ describe('connected by the admin in the app itself', () => {
     expect((await connections()).mail).toMatchObject({ queued: 0, failed: 0 });
   });
 
+  it('when Google has taken as many as it takes in a day, the others wait for the next one', async () => {
+    const student = await addUser({ email: 'c@example.com' });
+    // Its answer has several lines. A full mailbox is another matter: that one is its owner's.
+    gmail.says = { DATA: '550-5.4.5 Daily user sending limit exceeded. For more information on Gmail\r\n550 5.4.5 sending limits go to https://support.google.com/a/answer/166852' };
+    await admin.c('POST', '/messages', { student_id: student, body: 'Bugun ketmaydi' });
+    const state = () => one('SELECT mail, mail_tries AS tries FROM notifications WHERE user_id = ?', student);
+    expect(await state()).toEqual({ mail: 1, tries: 0 });
+    gmail.says = { DATA: '552 5.2.2 The recipient has exceeded their storage quota' };
+    await env.DB.prepare(`UPDATE notifications SET mail_next = datetime('now', '-1 minute') WHERE mail = 1`).run();
+    await admin.c('POST', '/messages', { student_id: student, body: 'Ertaga ham' });
+    expect(await state()).toMatchObject({ mail: 1, tries: 1 });
+    gmail.says = {};
+    await env.DB.prepare('DELETE FROM notifications WHERE user_id = ?').bind(student).run();
+  });
+
   it('taken off again, mail is off; a domain with Resend works the same way', async () => {
     expect((await admin.c('DELETE', MAIL)).status).toBe(200);
     expect(await features()).toMatchObject({ mail: false });

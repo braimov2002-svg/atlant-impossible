@@ -9,8 +9,9 @@ const config: CapacitorConfig = {
   webDir: 'www',
   // Letters of the interface may be made bigger with two fingers, as in a browser.
   zoomEnabled: true,
-  server: { androidScheme: plain ? 'http' : 'https', cleartext: plain },
-  android: { path: 'android', webContentsDebuggingEnabled: !!plain },
+  server: { androidScheme: plain ? 'http' : 'https', cleartext: plain, errorPath: 'old.html' },
+  // The oldest browser the pages are built for: vite.config.ts of the site.
+  android: { path: 'android', minWebViewVersion: 105, webContentsDebuggingEnabled: !!plain },
   ios: { path: 'ios', webContentsDebuggingEnabled: !!plain, allowsLinkPreview: false },
   plugins: {
     // It stays until the first page is drawn (bridge.ts, ready); the time is for a page that never comes.

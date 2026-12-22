@@ -33,6 +33,7 @@ const RULES = [
   "default-src 'self'", `connect-src 'self' blob: ${site}`, "img-src 'self' data: blob:", "media-src 'self' blob:", "frame-src 'self' blob:",
   "object-src 'none'", "base-uri 'none'", "form-action 'self'",
 ].join('; ');
+copyFileSync(join(root, 'src/old.html'), join(to, 'old.html'));
 if (check) copyFileSync(join(root, 'test/inside.js'), join(to, 'inside.js'));
 const page = readFileSync(join(to, 'index.html'), 'utf8');
 const theme = '<script src="/theme.js"></script>';

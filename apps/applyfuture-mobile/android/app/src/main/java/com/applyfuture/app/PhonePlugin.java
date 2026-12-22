@@ -174,11 +174,11 @@ public class PhonePlugin extends Plugin {
             if (String.valueOf(uri.getAuthority()).startsWith(getContext().getPackageName())) continue;
             try (InputStream in = from.openInputStream(uri)) {
                 if (in == null) continue;
-                String name = nameOf(uri);
-                File file = place(arrived, name);
+                // The page asks for it by its address, where a «#» of a name would have another meaning.
+                File file = place(arrived, "file");
                 Files.copy(in, file.toPath());
                 String type = from.getType(uri);
-                files.put(new JSObject().put("path", file.getPath()).put("name", name).put("type", type == null ? "" : type));
+                files.put(new JSObject().put("path", file.getPath()).put("name", nameOf(uri)).put("type", type == null ? "" : type));
             } catch (IOException | SecurityException e) {
                 // This one could not be read; the others can.
             }

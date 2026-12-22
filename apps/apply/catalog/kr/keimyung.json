@@ -1,0 +1,725 @@
+{
+  "slug": "keimyung",
+  "name": "Keimyung University",
+  "name_local": "계명대학교",
+  "country": "KR",
+  "city": "Daegu",
+  "kind": "private",
+  "website": "https://www.kmu.ac.kr/",
+  "aliases": [
+    "keimyung",
+    "keimyung universiteti",
+    "keimyung university",
+    "keymyung",
+    "keymyong",
+    "kemyong",
+    "kemyung",
+    "kemyon",
+    "gyemyeong",
+    "kmu",
+    "кемён",
+    "кемен",
+    "кеймён",
+    "кемёнг",
+    "кемюнг",
+    "кеймюнг",
+    "кеймюнг университети",
+    "университет кемён",
+    "계명",
+    "계명대",
+    "계명대학교"
+  ],
+  "qs_rank": null,
+  "about": {
+    "uz": "Tegu (Daegu) shahridagi xususiy universitet. Gumanitar, ijtimoiy va tabiiy fanlar, muhandislik, musiqa va tasviriy san'at yo'nalishlari bor. Seuldagi Kookmin universiteti bilan adashtirmang: u ham KMU deb qisqartiriladi.",
+    "ru": "Частный университет в городе Тэгу. Есть гуманитарные, социальные и естественные науки, инженерия, музыка и изобразительное искусство. Не путайте с университетом Кукмин в Сеуле: его тоже сокращают как KMU.",
+    "en": "Private university in Daegu. It teaches humanities, social and natural sciences, engineering, music and fine arts. Not to be confused with Kookmin University in Seoul, which is also shortened to KMU."
+  },
+  "accept": {"high": false},
+  "flags": ["ieqas_degree", "ieqas_language"],
+  "sources": [
+    {
+      "url": "https://inco.kmu.ac.kr/sites/asiacenter/download/2027koreanspring.pdf",
+      "title": "2027학년도 1학기 외국인 특별전형 모집요강(안): undergraduate guide for foreigners, March 2027, marked as a draft (PDF)",
+      "official": true
+    },
+    {
+      "url": "https://inco.kmu.ac.kr/asiacenter/9951/subview.do",
+      "title": "International Cooperation Team: undergraduate admission for foreigners (학부)",
+      "official": true
+    },
+    {
+      "url": "https://inco.kmu.ac.kr/sites/asiacenter/download/2026koreanfall.pdf",
+      "title": "2026학년도 2학기 외국인 특별전형 모집요강: undergraduate guide for foreigners, September 2026 (PDF)",
+      "official": true
+    },
+    {
+      "url": "https://www.kmu.ac.kr/uni/eng/file/2026AdmissionGuidelines.pdf",
+      "title": "Keimyung University Admission Guidelines for International Students, 2026 Fall (PDF, English)",
+      "official": true
+    },
+    {
+      "url": "https://kintlcenter.kmu.ac.kr/kintlcenter/9811/subview.do",
+      "title": "Korean Language Center: course, price and 2027 terms (과정소개)",
+      "official": true
+    },
+    {
+      "url": "https://kintlcenter.kmu.ac.kr/kintlcenter/9812/subview.do",
+      "title": "Korean Language Center: documents and bank balance (등록안내)",
+      "official": true
+    },
+    {
+      "url": "https://textiledesign.kmu.ac.kr/sites/gs/files/admission/2027%20Spring%20Admission/2027%20Spring%20Semester%20Graduate%20School%20Admission%20Guidelines(9.4).pdf",
+      "title": "2027 Spring Semester Graduate School Admission Guidelines (PDF, September 2026)",
+      "official": true
+    },
+    {"url": "https://gs.kmu.ac.kr/gs/8393/subview.do", "title": "Graduate School: admission calendar (일반대학원 입학안내)", "official": true},
+    {
+      "url": "https://www.immigration.go.kr/bbs/moj/182/490757/download.do",
+      "title": "Ministries of Justice and Education, 12 February 2026: certified universities (IEQAS, 2025 result) and schools under stricter visa checks (교육국제화역량 인증대학)",
+      "official": true
+    },
+    {
+      "url": "https://www.visaforkorea-vt.com/upload/2025%EB%85%84%20%EA%B5%90%EC%9C%A1%EA%B5%AD%EC%A0%9C%ED%99%94%EC%97%AD%EB%9F%89%20%EC%9D%B8%EC%A6%9D%EB%8C%80%ED%95%99%20%EB%B0%8F%20%EB%B9%84%EC%9E%90%EC%8B%AC%EC%82%AC%20%EA%B0%95%ED%99%94%EB%8C%80%ED%95%99%20%EB%AA%85%EB%8B%A8_1.pdf",
+      "title": "The same 2025 lists as a short PDF, Korean visa application centre in Vietnam",
+      "official": false
+    }
+  ],
+  "checked_at": "2026-12-22",
+  "programs": [
+    {
+      "code": "language",
+      "level": "language",
+      "name": {"uz": "Koreys tili kursi", "ru": "Курс корейского языка", "en": "Korean language course"},
+      "teach": ["ko"],
+      "fields": [],
+      "tuition": {"min": 1300000, "max": 1300000, "currency": "KRW", "per": "term"},
+      "months": null,
+      "fee": null,
+      "min_grade": null,
+      "tests": [],
+      "tests_required": false,
+      "tests_note": {
+        "uz": "Sertifikat shart emas. TOPIK bo'lsa, qo'shib topshirish mumkin. Daraja kurs oldidan test bilan aniqlanadi.",
+        "ru": "Сертификат не обязателен. Если есть TOPIK, его можно приложить. Уровень определяют тестом перед курсом.",
+        "en": "No certificate is needed. If you have TOPIK, you can add it. A placement test before the course sets your level."
+      },
+      "school_years": null,
+      "funds": {"amount": 8000000, "currency": "KRW"},
+      "docs": [
+        {
+          "type": "application_form",
+          "required": true,
+          "note": {
+            "uz": "Blankasi til markazi saytidagi yuklab olish bo'limida.",
+            "ru": "Бланк лежит на сайте языкового центра в разделе загрузок.",
+            "en": "The form is in the download section of the Korean Language Center's site."
+          }
+        },
+        {
+          "type": "motivation",
+          "required": true,
+          "note": {
+            "uz": "O'quv reja, ariza blankasi bilan birga.",
+            "ru": "План учёбы, вместе с бланком заявления.",
+            "en": "A study plan, together with the application form."
+          }
+        },
+        {"type": "passport", "required": true, "note": {"uz": "Nusxasi.", "ru": "Копия.", "en": "A copy."}},
+        {
+          "type": "school_diploma",
+          "required": true,
+          "apostille": true,
+          "note": {
+            "uz": "Oxirgi bitirgan o'quv yurtingiz hujjati. Hali o'qiyotgan bo'lsangiz, o'qish joyidan ma'lumotnoma. Apostil o'rniga Koreya elchixonasi tasdig'i ham bo'ladi.",
+            "ru": "Документ о последнем оконченном обучении. Если ещё учитесь, справка с места учёбы. Вместо апостиля подходит заверение посольства Кореи.",
+            "en": "From the last school or university you finished; if you still study, an enrolment certificate. Confirmation by the Korean embassy can replace the apostille."
+          }
+        },
+        {"type": "school_transcript", "required": true, "apostille": true},
+        {
+          "type": "bank_statement",
+          "required": true,
+          "note": {
+            "uz": "O'z nomingizda kamida 8 mln von. Saytda bu summa 2025-yil qishki semestr uchun yozilgan: hozirgisini so'rang.",
+            "ru": "На ваше имя, не менее 8 млн вон. На сайте эта сумма указана для зимнего семестра 2025 года: уточните нынешнюю.",
+            "en": "In your own name, at least KRW 8 million. The site gives this amount for the winter 2025 term: ask for the current one."
+          }
+        },
+        {
+          "type": "family_certificate",
+          "required": false,
+          "note": {
+            "uz": "Faqat bank ma'lumotnomasi ota-onangiz nomida bo'lsa.",
+            "ru": "Только если банковская справка на имя родителей.",
+            "en": "Only if the bank certificate is in a parent's name."
+          }
+        },
+        {"type": "language_cert", "required": false, "note": {"uz": "TOPIK, agar bo'lsa.", "ru": "TOPIK, если есть.", "en": "TOPIK, if you have it."}}
+      ],
+      "intakes": [
+        {"term": "2027-03", "open": "2026-12-01", "close": "2026-12-12", "docs_by": null, "result": null, "start": "2027-03-10", "sure": true},
+        {"term": "2027-06", "open": "2027-03-08", "close": "2027-03-19", "docs_by": null, "result": null, "start": "2027-06-01", "sure": true},
+        {"term": "2027-09", "open": "2027-05-30", "close": "2027-06-11", "docs_by": null, "result": null, "start": "2027-09-10", "sure": true},
+        {"term": "2027-12", "open": "2027-09-06", "close": "2027-09-17", "docs_by": null, "result": null, "start": "2027-12-01", "sure": true}
+      ],
+      "result_weeks": null,
+      "method": "email",
+      "apply_url": "https://kintlcenter.kmu.ac.kr/kintlcenter/9812/subview.do",
+      "interview": "",
+      "scholarship": null,
+      "notes": {
+        "uz": "Hujjatlar korean@kmu.ac.kr manziliga yuboriladi. Yangi talaba bir marta yana 100 000 von kirish to'lovi to'laydi, u qaytarilmaydi. Bir semestr 10 hafta, haftada 5 kun, 200 soat; 6 ta daraja bor. D-4 viza uchun kamida 2 semestrga yozilish kerak. Shu yerda 3-darajani bitirganlar Keimyung bakalavriga TOPIKsiz topshira oladi.",
+        "ru": "Документы отправляют на korean@kmu.ac.kr. Новые студенты один раз платят ещё 100 000 вон вступительного взноса, его не возвращают. Семестр: 10 недель, 5 дней в неделю, 200 часов; всего 6 уровней. Для визы D-4 записываются минимум на 2 семестра. Окончив здесь 3-й уровень, на бакалавриат Кемён можно подать без TOPIK.",
+        "en": "Papers are sent to korean@kmu.ac.kr. New students also pay a one-time KRW 100,000 entrance fee, which is not refunded. A term is 10 weeks, 5 days a week, 200 hours; there are 6 levels. For a D-4 visa you sign up for at least 2 terms. If you finish level 3 here, you can apply for a Keimyung bachelor's without TOPIK."
+      },
+      "confidence": "official"
+    },
+    {
+      "code": "bachelor-ko",
+      "level": "bachelor",
+      "name": {"uz": "Bakalavr, koreys tilida", "ru": "Бакалавриат на корейском языке", "en": "Bachelor's, Korean track"},
+      "teach": ["ko"],
+      "fields": ["humanities", "social", "business", "science", "engineering", "design", "sport"],
+      "tuition": {"min": 3320000, "max": 4926000, "currency": "KRW", "per": "semester", "year": 2026},
+      "months": 48,
+      "fee": {"amount": 75000, "currency": "KRW"},
+      "min_grade": null,
+      "tests": [{"test": "topik", "min": 3}],
+      "tests_required": false,
+      "tests_note": {
+        "uz": "Ko'p yo'nalishlarga TOPIK 3, san'at va sportning ko'pchiligiga TOPIK 2. O'rniga: Keimyungning o'z koreys tili imtihoni (KKPT), uning til markazida 3-daraja yoki koreys tilida o'qitiladigan maktab yoxud universitetni bitirganlik. 2026-yilda KKPTga yozilish hujjatlar qabuli tugashidan taxminan bir hafta oldin yopilgan: oldindan so'rang.",
+        "ru": "Для большинства специальностей TOPIK 3, для большей части искусства и спорта TOPIK 2. Вместо него: экзамен самого Кемён (KKPT), 3-й уровень в его языковом центре или оконченная школа либо вуз на корейском. В 2026 году запись на KKPT закрывали примерно за неделю до конца приёма документов: спросите заранее.",
+        "en": "Most majors need TOPIK 3, most arts and sport majors TOPIK 2. Instead you can pass Keimyung's own Korean test (KKPT), finish level 3 at its Korean Language Center, or have finished a school or university taught in Korean. In 2026 sign-up for KKPT closed about a week before the documents did: ask early."
+      },
+      "school_years": null,
+      "funds": {"amount": 16000000, "currency": "KRW"},
+      "docs": [
+        {
+          "type": "application_form",
+          "required": true,
+          "original": true,
+          "note": {
+            "uz": "uwayapply.com saytida onlayn to'ldiriladi va chop etiladi.",
+            "ru": "Заполняют онлайн на uwayapply.com и распечатывают.",
+            "en": "Filled in online at uwayapply.com and printed."
+          }
+        },
+        {
+          "type": "consent_form",
+          "required": true,
+          "original": true,
+          "note": {
+            "uz": "Shaxsiy ma'lumotlarni yig'ish va ishlatishga rozilik, universitet blankasida.",
+            "ru": "Согласие на сбор и использование личных данных, на бланке университета.",
+            "en": "Consent to the collection and use of personal data, on the university's form."
+          }
+        },
+        {"type": "passport", "required": true, "note": {"uz": "Nusxasi.", "ru": "Копия.", "en": "A copy."}},
+        {
+          "type": "parents_passport",
+          "required": true,
+          "note": {
+            "uz": "Ota va onaning shaxsini tasdiqlovchi hujjat nusxasi.",
+            "ru": "Копии удостоверений личности обоих родителей.",
+            "en": "Copies of both parents' identity documents."
+          }
+        },
+        {
+          "type": "birth_certificate",
+          "required": true,
+          "translate": ["ko", "en"],
+          "original": true,
+          "note": {
+            "uz": "Ota-onangizning farzandi ekaningizni tasdiqlaydigan davlat hujjati, notarial tasdiqlangan. Qo'llanmadagi misollar ichida tug'ilganlik guvohnomasi ham bor.",
+            "ru": "Государственный документ о родстве с родителями, заверенный у нотариуса. Среди примеров в правилах есть свидетельство о рождении.",
+            "en": "A state document proving that you are your parents' child, notarised. The examples in the guide include a birth certificate."
+          }
+        },
+        {
+          "type": "school_diploma",
+          "required": true,
+          "apostille": true,
+          "translate": ["ko", "en"],
+          "original": true,
+          "note": {
+            "uz": "Notarial tasdiqlanadi, keyin apostil qo'yiladi; o'rniga konsullik tasdig'i ham bo'ladi. Hali bitirmaganlar bitirishi kutilayotgani haqida ma'lumotnoma, o'qish boshlanguncha esa attestatni topshiradi. Hujjatlar qaytarilmaydi.",
+            "ru": "Заверяют у нотариуса, затем ставят апостиль; вместо него подходит консульское заверение. Кто ещё учится, подаёт справку об ожидаемом окончании, а до начала учёбы аттестат. Документы не возвращают.",
+            "en": "Notarised, then with an apostille; consular confirmation can replace it. If you are still at school, a certificate of expected graduation now and the final one before studies begin. Papers are not returned."
+          }
+        },
+        {
+          "type": "school_transcript",
+          "required": true,
+          "apostille": true,
+          "translate": ["ko", "en"],
+          "original": true,
+          "note": {
+            "uz": "Barcha yillar baholari, xuddi shunday tasdiqlangan.",
+            "ru": "Оценки за все годы, заверенные так же.",
+            "en": "Grades for all years, confirmed in the same way."
+          }
+        },
+        {
+          "type": "language_cert",
+          "required": false,
+          "note": {
+            "uz": "Bo'lsa, nusxasi. Qabul yopiladigan kunda muddati o'tmagan bo'lsin.",
+            "ru": "Если есть, копия. В день закрытия приёма он должен действовать.",
+            "en": "If you have one, a copy. It must still be valid on the closing day."
+          }
+        },
+        {
+          "type": "bank_statement",
+          "required": true,
+          "original": true,
+          "note": {
+            "uz": "O'qishingizga kafil bo'ladigan kishi nomida kamida 16 mln von, kamida 1 oy turgan bo'lsin. Hujjat topshirishdan oldingi 1 oy ichida olinadi. Keimyung koreys tili markazini bitirganlarga 8 mln von yetadi.",
+            "ru": "На имя финансового гаранта: не менее 16 млн вон, не меньше 1 месяца на счёте. Справка не старше 1 месяца на день подачи. Выпускникам языкового центра Кемён достаточно 8 млн.",
+            "en": "In your financial guarantor's name: at least KRW 16 million, kept for at least 1 month. Issued no more than 1 month before you hand in the papers. KRW 8 million is enough for graduates of Keimyung's Korean Language Center."
+          }
+        },
+        {
+          "type": "motivation",
+          "required": false,
+          "note": {
+            "uz": "Faqat suhbatsiz yo'l uchun: o'quv reja va faoliyatingizni ko'rsatadigan hujjatlar.",
+            "ru": "Только для пути без собеседования: план учёбы и документы о ваших занятиях и достижениях.",
+            "en": "Only for the route without an interview: a study plan and papers that show your activities."
+          }
+        }
+      ],
+      "intakes": [
+        {"term": "2027-03", "open": "2026-09-21", "close": "2026-10-23", "docs_by": "2026-10-30", "result": "2026-11-13", "start": null, "sure": true},
+        {"term": "2027-03", "open": "2026-11-30", "close": "2027-01-04", "docs_by": "2027-01-04", "result": "2027-01-21", "start": null, "sure": true},
+        {
+          "term": "2027-09",
+          "open": "2027-03-23",
+          "close": "2027-04-17",
+          "docs_by": "2027-04-24",
+          "result": "2027-05-22",
+          "start": null,
+          "sure": false
+        },
+        {
+          "term": "2027-09",
+          "open": "2027-06-22",
+          "close": "2027-06-26",
+          "docs_by": "2027-07-02",
+          "result": "2027-07-22",
+          "start": null,
+          "sure": false
+        }
+      ],
+      "result_weeks": null,
+      "method": "portal",
+      "apply_url": "https://inco.kmu.ac.kr/asiacenter/9951/subview.do",
+      "interview": "maybe",
+      "scholarship": {
+        "uz": "Birinchi semestr kontraktiga chegirma: TOPIK 5 yoki 6 bilan 100%, TOPIK 4 bilan 70%, TOPIK 3 va undan past yoki sertifikatsiz 50%. Etnik koreyslarga TOPIK 5 va 6 bilan 70%. San'at va sport uchun qo'llanmada alohida chegara bor (TOPIK 3): universitetdan so'rang. Masalan, gumanitar yo'nalishda birinchi semestr 50% bilan 1 730 000 von, 70% bilan 1 038 000 von.",
+        "ru": "Скидка на первый семестр: TOPIK 5 или 6 даёт 100%, TOPIK 4 даёт 70%, TOPIK 3 и ниже или без сертификата 50%. Этническим корейцам с TOPIK 5 и 6 дают 70%. Для искусства и спорта в правилах отдельный порог (TOPIK 3): спросите университет. Например, на гуманитарных первый семестр со скидкой 50% стоит 1 730 000 вон, с 70% 1 038 000 вон.",
+        "en": "First-semester discount: 100% with TOPIK 5 or 6, 70% with TOPIK 4, 50% with TOPIK 3, lower or none. Ethnic Koreans with TOPIK 5 or 6 get 70%. For arts and sport the guide has a separate level (TOPIK 3): ask the university. For example, in the humanities the first semester is KRW 1,730,000 with 50% off and KRW 1,038,000 with 70% off."
+      },
+      "notes": {
+        "uz": "Narx (2026-yil, o'zgarishi mumkin): gumanitar, ijtimoiy fanlar 3 320 000 von, tabiiy fanlar va sport 4 277 000, muhandislik 4 600 000, san'at 4 926 000. Birinchi semestr 140 000 von qimmatroq. Musiqa, sahna, tasviriy san'atda ariza to'lovi 105 000 von. Ikki yo'l: suhbat bilan yoki faqat hujjat bo'yicha. Mart uchun oxirgi bosqich 2027-yil 4-yanvar soat 17:00 da (Toshkentda 13:00) yopiladi, qog'ozlar ham shu kungacha yetib borsin; suhbat 14–16-yanvar. Mart qoidalari loyiha deb belgilangan. Sentabr sanalari 2026-yilnikidan bir yilga surilgan; onlayn ariza qog'ozlardan bir haftacha oldin yopiladi.",
+        "ru": "Цены (2026, могут измениться): гуманитарные и социальные науки 3 320 000 вон, естественные и спорт 4 277 000, инженерия 4 600 000, искусство 4 926 000. Первый семестр дороже на 140 000. Для музыки, сцены и изобразительного искусства сбор 105 000 вон. Есть два пути: с собеседованием или только по документам. Последний этап на март закрывается 4 января 2027 в 17:00 (в Ташкенте 13:00), бумаги должны прийти к этому дню; собеседование 14–16 января. Правила на март помечены как проект. Даты сентября сдвинуты на год с 2026-го; онлайн-форма закрывается примерно за неделю до срока для бумаг.",
+        "en": "Prices (2026, may change): humanities and social sciences KRW 3,320,000, science and sport 4,277,000, engineering 4,600,000, arts 4,926,000. The first semester costs 140,000 more. For music, stage and fine arts the application fee is KRW 105,000. Two routes: with an interview or on documents only. The last round for March closes on 4 January 2027 at 17:00 (13:00 in Tashkent) and papers must arrive by that day; interviews are on 14–16 January. The March guide is marked as a draft. The September dates are those of 2026 moved by a year; the online form closes about a week before papers are due."
+      },
+      "confidence": "official"
+    },
+    {
+      "code": "bachelor-en",
+      "level": "bachelor",
+      "name": {
+        "uz": "Bakalavr, ingliz tilida (Keimyung Adams College)",
+        "ru": "Бакалавриат на английском языке (Keimyung Adams College)",
+        "en": "Bachelor's, English track (Keimyung Adams College)"
+      },
+      "teach": ["en"],
+      "fields": ["business", "social"],
+      "majors": ["International Business", "International Relations"],
+      "tuition": {"min": 3320000, "max": 3320000, "currency": "KRW", "per": "semester", "year": 2026},
+      "months": 48,
+      "fee": {"amount": 75000, "currency": "KRW"},
+      "min_grade": null,
+      "tests": [{"test": "ielts", "min": 5.5}, {"test": "toefl", "min": 80}],
+      "tests_required": true,
+      "tests_note": {
+        "uz": "TOEFL yangi shkalada 4.0, eski 120 ballik shkalada 80. Maktab yoki universitetni ingliz tilida o'qib bitirganlarga sertifikat kerak emas. Bu talablar 2026-yil kuzgi qabul qoidalaridan: mart uchun universitetdan aniqlab oling.",
+        "ru": "TOEFL: 4.0 по новой шкале или 80 по старой (120 баллов). Тем, кто окончил школу или университет на английском языке, сертификат не нужен. Это требования на осень 2026 года: для марта уточните в университете.",
+        "en": "TOEFL: 4.0 on the new scale or 80 on the old 120-point one. If you finished a school or university taught in English, you need no certificate. These are the autumn 2026 rules: for March, check with the university."
+      },
+      "school_years": null,
+      "funds": {"amount": 16000000, "currency": "KRW"},
+      "docs": [
+        {
+          "type": "application_form",
+          "required": true,
+          "original": true,
+          "note": {
+            "uz": "uwayapply.com saytida onlayn to'ldiriladi va chop etiladi.",
+            "ru": "Заполняют онлайн на uwayapply.com и распечатывают.",
+            "en": "Filled in online at uwayapply.com and printed."
+          }
+        },
+        {
+          "type": "consent_form",
+          "required": true,
+          "original": true,
+          "note": {
+            "uz": "Shaxsiy ma'lumotlarni yig'ish va ishlatishga rozilik, universitet blankasida.",
+            "ru": "Согласие на сбор и использование личных данных, на бланке университета.",
+            "en": "Consent to the collection and use of personal data, on the university's form."
+          }
+        },
+        {"type": "passport", "required": true, "note": {"uz": "Nusxasi.", "ru": "Копия.", "en": "A copy."}},
+        {
+          "type": "parents_passport",
+          "required": true,
+          "note": {
+            "uz": "Ota va onaning shaxsini tasdiqlovchi hujjat nusxasi.",
+            "ru": "Копии удостоверений личности обоих родителей.",
+            "en": "Copies of both parents' identity documents."
+          }
+        },
+        {
+          "type": "birth_certificate",
+          "required": true,
+          "translate": ["ko", "en"],
+          "original": true,
+          "note": {
+            "uz": "Ota-onangizning farzandi ekaningizni tasdiqlaydigan davlat hujjati, notarial tasdiqlangan. Qo'llanmadagi misollar ichida tug'ilganlik guvohnomasi ham bor.",
+            "ru": "Государственный документ о родстве с родителями, заверенный у нотариуса. Среди примеров в правилах есть свидетельство о рождении.",
+            "en": "A state document proving that you are your parents' child, notarised. The examples in the guide include a birth certificate."
+          }
+        },
+        {
+          "type": "school_diploma",
+          "required": true,
+          "apostille": true,
+          "translate": ["ko", "en"],
+          "original": true,
+          "note": {
+            "uz": "Notarial tasdiqlanadi, keyin apostil qo'yiladi; o'rniga konsullik tasdig'i ham bo'ladi. Hali bitirmaganlar bitirishi kutilayotgani haqida ma'lumotnoma, o'qish boshlanguncha esa attestatni topshiradi. Hujjatlar qaytarilmaydi.",
+            "ru": "Заверяют у нотариуса, затем ставят апостиль; вместо него подходит консульское заверение. Кто ещё учится, подаёт справку об ожидаемом окончании, а до начала учёбы аттестат. Документы не возвращают.",
+            "en": "Notarised, then with an apostille; consular confirmation can replace it. If you are still at school, a certificate of expected graduation now and the final one before studies begin. Papers are not returned."
+          }
+        },
+        {
+          "type": "school_transcript",
+          "required": true,
+          "apostille": true,
+          "translate": ["ko", "en"],
+          "original": true,
+          "note": {
+            "uz": "Barcha yillar baholari, xuddi shunday tasdiqlangan.",
+            "ru": "Оценки за все годы, заверенные так же.",
+            "en": "Grades for all years, confirmed in the same way."
+          }
+        },
+        {
+          "type": "language_cert",
+          "required": true,
+          "note": {
+            "uz": "Nusxasi. Qabul yopiladigan kunda muddati o'tmagan bo'lsin.",
+            "ru": "Копия. В день закрытия приёма он должен действовать.",
+            "en": "A copy. It must still be valid on the closing day."
+          }
+        },
+        {
+          "type": "bank_statement",
+          "required": true,
+          "original": true,
+          "note": {
+            "uz": "O'qishingizga kafil bo'ladigan kishi nomida kamida 16 mln von, kamida 1 oy turgan bo'lsin. Hujjat topshirishdan oldingi 1 oy ichida olinadi. Keimyung koreys tili markazini bitirganlarga 8 mln von yetadi.",
+            "ru": "На имя финансового гаранта: не менее 16 млн вон, не меньше 1 месяца на счёте. Справка не старше 1 месяца на день подачи. Выпускникам языкового центра Кемён достаточно 8 млн.",
+            "en": "In your financial guarantor's name: at least KRW 16 million, kept for at least 1 month. Issued no more than 1 month before you hand in the papers. KRW 8 million is enough for graduates of Keimyung's Korean Language Center."
+          }
+        },
+        {
+          "type": "motivation",
+          "required": false,
+          "note": {
+            "uz": "Faqat suhbatsiz yo'l uchun: o'quv reja va faoliyatingizni ko'rsatadigan hujjatlar.",
+            "ru": "Только для пути без собеседования: план учёбы и документы о ваших занятиях и достижениях.",
+            "en": "Only for the route without an interview: a study plan and papers that show your activities."
+          }
+        }
+      ],
+      "intakes": [
+        {"term": "2027-03", "open": "2026-09-21", "close": "2026-10-23", "docs_by": "2026-10-30", "result": "2026-11-13", "start": null, "sure": true},
+        {"term": "2027-03", "open": "2026-11-30", "close": "2027-01-04", "docs_by": "2027-01-04", "result": "2027-01-21", "start": null, "sure": true},
+        {
+          "term": "2027-09",
+          "open": "2027-03-23",
+          "close": "2027-04-17",
+          "docs_by": "2027-04-24",
+          "result": "2027-05-22",
+          "start": null,
+          "sure": false
+        },
+        {
+          "term": "2027-09",
+          "open": "2027-06-22",
+          "close": "2027-06-26",
+          "docs_by": "2027-07-02",
+          "result": "2027-07-22",
+          "start": null,
+          "sure": false
+        }
+      ],
+      "result_weeks": null,
+      "method": "portal",
+      "apply_url": "https://inco.kmu.ac.kr/asiacenter/9951/subview.do",
+      "interview": "maybe",
+      "scholarship": {
+        "uz": "Birinchi semestr kontraktiga chegirma: TOEFL 80 yoki IELTS 5.5 bilan 50%, TOPIK 4 bilan 70%.",
+        "ru": "Скидка на первый семестр: TOEFL 80 или IELTS 5.5 даёт 50%, TOPIK 4 даёт 70%.",
+        "en": "First-semester discount: 50% with TOEFL 80 or IELTS 5.5, 70% with TOPIK 4."
+      },
+      "notes": {
+        "uz": "Ikkala yo'nalishga Keimyung Adams College orqali kiriladi, qaysi biriga taqsimlash tartibi keyin e'lon qilinadi. Narx gumanitar va ijtimoiy fanlar bo'yicha (2026-yil), ingliz tili uchun alohida narx topilmadi; birinchi semestr 140 000 von qimmatroq. Ikki yo'l bor: suhbat bilan yoki faqat hujjatlar bo'yicha. Mart uchun oxirgi bosqich 2027-yil 4-yanvar soat 17:00 da (Toshkentda 13:00) yopiladi, qog'ozlar ham shu kungacha yetib borsin; suhbat 14–16-yanvar. Sentabr sanalari 2026-yilnikidan bir yilga surilgan; onlayn ariza qog'ozlardan bir haftacha oldin yopiladi.",
+        "ru": "На обе специальности поступают через Keimyung Adams College, порядок распределения объявят позже. Цена как для гуманитарных и социальных наук (2026), отдельной цены для английского потока мы не нашли; первый семестр дороже на 140 000 вон. Есть два пути: с собеседованием или только по документам. Последний этап на март закрывается 4 января 2027 в 17:00 (в Ташкенте 13:00), бумаги должны прийти к этому дню; собеседование 14–16 января. Даты сентября сдвинуты на год с 2026-го; онлайн-форма закрывается примерно за неделю до срока для бумаг.",
+        "en": "Both majors admit through Keimyung Adams College; how students are placed will be announced later. The price is that of humanities and social sciences (2026): we found no separate one for the English track. The first semester costs KRW 140,000 more. There are two routes: with an interview or on documents only. The last round for March closes on 4 January 2027 at 17:00 (13:00 in Tashkent) and papers must arrive by that day; interviews are on 14–16 January. The September dates are those of 2026 moved by a year; the online form closes about a week before papers are due."
+      },
+      "confidence": "official"
+    },
+    {
+      "code": "bachelor-en-digipen",
+      "level": "bachelor",
+      "name": {
+        "uz": "O'yin muhandisligi (DigiPen), ingliz tilida",
+        "ru": "Разработка игр (DigiPen), на английском языке",
+        "en": "DigiPen Game Engineering, English track"
+      },
+      "teach": ["en"],
+      "fields": ["it"],
+      "majors": ["DigiPen Game Engineering"],
+      "tuition": null,
+      "months": 48,
+      "fee": {"amount": 75000, "currency": "KRW"},
+      "min_grade": null,
+      "tests": [
+        {"test": "ielts", "min": 5},
+        {"test": "toefl", "min": 61},
+        {"test": "toeic", "min": 600}
+      ],
+      "tests_required": true,
+      "tests_note": null,
+      "school_years": null,
+      "funds": {"amount": 16000000, "currency": "KRW"},
+      "docs": [
+        {
+          "type": "application_form",
+          "required": true,
+          "original": true,
+          "note": {
+            "uz": "uwayapply.com saytida onlayn to'ldiriladi va chop etiladi.",
+            "ru": "Заполняют онлайн на uwayapply.com и распечатывают.",
+            "en": "Filled in online at uwayapply.com and printed."
+          }
+        },
+        {
+          "type": "consent_form",
+          "required": true,
+          "original": true,
+          "note": {
+            "uz": "Shaxsiy ma'lumotlarni yig'ish va ishlatishga rozilik, universitet blankasida.",
+            "ru": "Согласие на сбор и использование личных данных, на бланке университета.",
+            "en": "Consent to the collection and use of personal data, on the university's form."
+          }
+        },
+        {"type": "passport", "required": true, "note": {"uz": "Nusxasi.", "ru": "Копия.", "en": "A copy."}},
+        {
+          "type": "parents_passport",
+          "required": true,
+          "note": {
+            "uz": "Ota va onaning shaxsini tasdiqlovchi hujjat nusxasi.",
+            "ru": "Копии удостоверений личности обоих родителей.",
+            "en": "Copies of both parents' identity documents."
+          }
+        },
+        {
+          "type": "birth_certificate",
+          "required": true,
+          "translate": ["ko", "en"],
+          "original": true,
+          "note": {
+            "uz": "Ota-onangizning farzandi ekaningizni tasdiqlaydigan davlat hujjati, notarial tasdiqlangan. Qo'llanmadagi misollar ichida tug'ilganlik guvohnomasi ham bor.",
+            "ru": "Государственный документ о родстве с родителями, заверенный у нотариуса. Среди примеров в правилах есть свидетельство о рождении.",
+            "en": "A state document proving that you are your parents' child, notarised. The examples in the guide include a birth certificate."
+          }
+        },
+        {
+          "type": "school_diploma",
+          "required": true,
+          "apostille": true,
+          "translate": ["ko", "en"],
+          "original": true,
+          "note": {
+            "uz": "Notarial tasdiqlanadi, keyin apostil qo'yiladi; o'rniga konsullik tasdig'i ham bo'ladi. Hali bitirmaganlar bitirishi kutilayotgani haqida ma'lumotnoma, o'qish boshlanguncha esa attestatni topshiradi. Hujjatlar qaytarilmaydi.",
+            "ru": "Заверяют у нотариуса, затем ставят апостиль; вместо него подходит консульское заверение. Кто ещё учится, подаёт справку об ожидаемом окончании, а до начала учёбы аттестат. Документы не возвращают.",
+            "en": "Notarised, then with an apostille; consular confirmation can replace it. If you are still at school, a certificate of expected graduation now and the final one before studies begin. Papers are not returned."
+          }
+        },
+        {
+          "type": "school_transcript",
+          "required": true,
+          "apostille": true,
+          "translate": ["ko", "en"],
+          "original": true,
+          "note": {
+            "uz": "Barcha yillar baholari, xuddi shunday tasdiqlangan.",
+            "ru": "Оценки за все годы, заверенные так же.",
+            "en": "Grades for all years, confirmed in the same way."
+          }
+        },
+        {
+          "type": "language_cert",
+          "required": true,
+          "note": {
+            "uz": "Nusxasi. Qabul yopiladigan kunda muddati o'tmagan bo'lsin.",
+            "ru": "Копия. В день закрытия приёма он должен действовать.",
+            "en": "A copy. It must still be valid on the closing day."
+          }
+        },
+        {
+          "type": "bank_statement",
+          "required": true,
+          "original": true,
+          "note": {
+            "uz": "O'qishingizga kafil bo'ladigan kishi nomida kamida 16 mln von, kamida 1 oy turgan bo'lsin. Hujjat topshirishdan oldingi 1 oy ichida olinadi. Keimyung koreys tili markazini bitirganlarga 8 mln von yetadi.",
+            "ru": "На имя финансового гаранта: не менее 16 млн вон, не меньше 1 месяца на счёте. Справка не старше 1 месяца на день подачи. Выпускникам языкового центра Кемён достаточно 8 млн.",
+            "en": "In your financial guarantor's name: at least KRW 16 million, kept for at least 1 month. Issued no more than 1 month before you hand in the papers. KRW 8 million is enough for graduates of Keimyung's Korean Language Center."
+          }
+        },
+        {
+          "type": "motivation",
+          "required": false,
+          "note": {
+            "uz": "Faqat suhbatsiz yo'l uchun: o'quv reja va faoliyatingizni ko'rsatadigan hujjatlar.",
+            "ru": "Только для пути без собеседования: план учёбы и документы о ваших занятиях и достижениях.",
+            "en": "Only for the route without an interview: a study plan and papers that show your activities."
+          }
+        }
+      ],
+      "intakes": [
+        {
+          "term": "2027-09",
+          "open": "2027-03-23",
+          "close": "2027-04-17",
+          "docs_by": "2027-04-24",
+          "result": "2027-05-22",
+          "start": null,
+          "sure": false
+        },
+        {
+          "term": "2027-09",
+          "open": "2027-06-22",
+          "close": "2027-06-26",
+          "docs_by": "2027-07-02",
+          "result": "2027-07-22",
+          "start": null,
+          "sure": false
+        }
+      ],
+      "result_weeks": null,
+      "method": "portal",
+      "apply_url": "https://inco.kmu.ac.kr/asiacenter/9951/subview.do",
+      "interview": "maybe",
+      "scholarship": {
+        "uz": "Xorijliklar uchun umumiy chegirma (birinchi semestr): TOEFL 80 yoki IELTS 5.5 bilan 50%, TOPIK 4 bilan 70%. Bu yo'nalishga ham tegishlimi, aniqlay olmadik: universitetdan so'rang.",
+        "ru": "Общая скидка для иностранцев (первый семестр): TOEFL 80 или IELTS 5.5 даёт 50%, TOPIK 4 даёт 70%. Действует ли она на этой специальности, выяснить не удалось: спросите университет.",
+        "en": "General discount for foreigners (first semester): 50% with TOEFL 80 or IELTS 5.5, 70% with TOPIK 4. We could not confirm that it covers this major: ask the university."
+      },
+      "notes": {
+        "uz": "Xorijliklar bu yo'nalishga faqat sentabrda qabul qilinadi. Talablar va sanalar 2026-yil sentabr qoidalaridan, sanalar bir yilga surilgan; onlayn ariza qog'oz hujjatlardan taxminan bir hafta oldin yopiladi. Narxini aniqlay olmadik; ikki diplomli dastur uchun yana 1 381 000 von to'lanadi (qaysi davr uchunligi yozilmagan). Ikki yo'l bor: suhbat bilan yoki faqat hujjatlar bo'yicha.",
+        "ru": "Иностранцев на эту специальность берут только в сентябре. Требования и даты из правил на сентябрь 2026 года, даты сдвинуты на год; онлайн-форма закрывается примерно за неделю до срока для бумаг. Цену выяснить не удалось; за программу двух дипломов доплачивают 1 381 000 вон (за какой период, не указано). Есть два пути: с собеседованием или только по документам.",
+        "en": "Foreigners are admitted to this major only in September. Requirements and dates are from the September 2026 guide, the dates moved by a year; the online form closes about a week before papers are due. We could not find out the price; the double-degree track costs KRW 1,381,000 more (the guide does not say for what period). There are two routes: with an interview or on documents only."
+      },
+      "confidence": "official"
+    },
+    {
+      "code": "master",
+      "level": "master",
+      "name": {
+        "uz": "Magistratura (General Graduate School)",
+        "ru": "Магистратура (General Graduate School)",
+        "en": "Master's (General Graduate School)"
+      },
+      "teach": ["ko", "en"],
+      "fields": ["design"],
+      "tuition": null,
+      "months": 24,
+      "fee": {"amount": 60000, "currency": "KRW"},
+      "min_grade": null,
+      "tests": [
+        {"test": "topik", "min": 3},
+        {"test": "ielts", "min": 5.5},
+        {"test": "toefl", "min": 80},
+        {"test": "teps", "min": 326}
+      ],
+      "tests_required": false,
+      "tests_note": {
+        "uz": "Koreys tilida: TOPIK 3, o'rniga Keimyungning o'z imtihoni (KKPT) yoki uning koreys tili markazida 2-daraja ham bo'ladi. Ingliz tilida: IELTS 5.5, TOEFL 80 yoki New TEPS 326. Sertifikat ariza yopiladigan kunda 2 yildan eski bo'lmasin.",
+        "ru": "На корейском: TOPIK 3, вместо него подходит экзамен самого Кемён (KKPT) или 2-й уровень в его языковом центре. На английском: IELTS 5.5, TOEFL 80 или New TEPS 326. Сертификат не старше 2 лет на день закрытия приёма.",
+        "en": "Korean track: TOPIK 3, or Keimyung's own test (KKPT), or level 2 at its Korean Language Center. English track: IELTS 5.5, TOEFL 80 or New TEPS 326. The certificate must be no older than 2 years on the closing day."
+      },
+      "school_years": null,
+      "funds": {"amount": 16000000, "currency": "KRW"},
+      "docs": [
+        {
+          "type": "application_form",
+          "required": true,
+          "original": true,
+          "note": {
+            "uz": "Onlayn arizadan keyin boshqa hujjatlar bilan birga universitetga shaxsan topshiriladi. O'zbekistondan qanday yuborishni so'rang.",
+            "ru": "После онлайн-заявки сдают в университете лично вместе с остальными документами. Как прислать их из Узбекистана, спросите.",
+            "en": "After the online application it is handed in at the university in person with the other papers. Ask how to send them from Uzbekistan."
+          }
+        },
+        {
+          "type": "uni_diploma",
+          "required": true,
+          "apostille": true,
+          "translate": ["ko", "en"],
+          "original": true,
+          "note": {
+            "uz": "Tarjima notarial. Apostil o'rniga Koreya elchixonasi yoki davlatingizning Koreyadagi elchixonasi tasdig'i ham bo'ladi. Hujjatlar 1 yildan eski bo'lmasin.",
+            "ru": "Перевод нотариальный. Вместо апостиля подходит заверение посольства Кореи или посольства вашей страны в Корее. Документы не старше 1 года.",
+            "en": "The translation must be notarised. Confirmation by the Korean embassy, or by your country's embassy in Korea, can replace the apostille. Papers must be no older than 1 year."
+          }
+        },
+        {"type": "language_cert", "required": false},
+        {
+          "type": "bank_statement",
+          "required": true,
+          "original": true,
+          "note": {
+            "uz": "Kamida 16 mln von. Hozir Keimyungda o'qiyotgan yoki uni bitirayotganlarga 8 mln von yetadi. Pul Koreyada yashagan davringizda hisobda turishi kerak.",
+            "ru": "Не менее 16 млн вон. Тем, кто уже учится в Кемён или заканчивает его, достаточно 8 млн. Деньги должны лежать на счёте всё время пребывания в Корее.",
+            "en": "At least KRW 16 million; 8 million is enough if you already study at Keimyung or are about to graduate from it. The money must stay in the account during your stay in Korea."
+          }
+        }
+      ],
+      "intakes": [
+        {"term": "2027-03", "open": "2026-10-19", "close": "2026-11-06", "docs_by": "2026-11-13", "result": "2027-01-08", "start": null, "sure": true}
+      ],
+      "result_weeks": null,
+      "method": "portal",
+      "apply_url": "https://gs.kmu.ac.kr/gs/8393/subview.do",
+      "interview": "yes",
+      "scholarship": {
+        "uz": "Til sertifikatiga qarab kontraktga 20, 30 yoki 50% chegirma beriladi (mablag' yetsa). 50% uchun TOPIK 4 yoki ingliz tilidagi yo'nalish so'raydigan natija va boshqa shartlar kerak.",
+        "ru": "В зависимости от языкового сертификата дают скидку 20, 30 или 50%, если хватает бюджета. Для 50% нужен TOPIK 4 или балл, который требуют для английского потока, и другие условия.",
+        "en": "20, 30 or 50% off tuition depending on the language certificate, if the budget allows. The 50% needs TOPIK 4 or the score asked for on the English track, plus other conditions."
+      },
+      "notes": {
+        "uz": "Narx topilmadi. Amaliy imtihonli san'at kafedralarida ariza to'lovi 80 000 von. Viza sababli semestr boshlanganidan keyin 15 kun ichida Koreyaga kira olmasangiz, qabul bekor qilinadi. Hujjatlar va kafedralar ro'yxati to'liq emas. Sentabr sanalari topilmadi. Biznes maktabi (Graduate School of Business) alohida qabul qiladi.",
+        "ru": "Цену найти не удалось. На кафедрах искусства с практическим экзаменом сбор 80 000 вон. Если из-за визы вы не въедете в Корею в течение 15 дней после начала семестра, зачисление отменят. Списки документов и кафедр неполные. Даты на сентябрь найти не удалось. Бизнес-школа (Graduate School of Business) принимает отдельно.",
+        "en": "The price was not found. In arts departments with a practical exam the application fee is KRW 80,000. If a visa delay keeps you from entering Korea within 15 days of the start of the semester, admission is cancelled. The lists of documents and departments are not complete. The September dates were not found. The Graduate School of Business admits separately."
+      },
+      "confidence": "official"
+    }
+  ]
+}

@@ -1,0 +1,179 @@
+{
+  "slug": "kookmin",
+  "name": "Kookmin University",
+  "name_local": "국민대학교",
+  "country": "KR",
+  "city": "Seoul",
+  "kind": "private",
+  "website": "https://www.kookmin.ac.kr/",
+  "aliases": ["kookmin", "kukmin", "gukmin", "kookmin universiteti", "kookmin university", "kmu", "кукмин", "кокмин", "кукмин университети", "университет кукмин", "국민", "국민대", "국민대학교"],
+  "qs_rank": null,
+  "about": {
+    "uz": "Seul shimolidagi Seongbuk tumanida, Bukhansan tog'i etagida joylashgan xususiy universitet. Dizayn, avtomobil muhandisligi, biznes va IT yo'nalishlari bor.",
+    "ru": "Частный университет на севере Сеула, в районе Сонбук, у подножия горы Пукхансан. Есть дизайн, автомобильная инженерия, бизнес и IT.",
+    "en": "Private university in Seongbuk-gu in the north of Seoul, at the foot of Bukhansan mountain. It has design, automotive engineering, business and IT majors."
+  },
+  "accept": { "high": false },
+  "sources": [
+    { "url": "https://iat.kookmin.ac.kr/admission/community/notice/666", "title": "Spring 2027 International Undergraduate, Freshman Admissions: three rounds (2027-1 부모학생외국인 신입학 특별전형)", "official": true },
+    { "url": "https://iat.kookmin.ac.kr/admission/apply/freshman", "title": "International admissions: undergraduate freshmen, who can apply, papers, periods (학부 신입)", "official": true },
+    { "url": "https://iat.kookmin.ac.kr/admission/scholarship/department", "title": "International admissions: undergraduate scholarships (학부 장학금)", "official": true },
+    { "url": "https://iat.kookmin.ac.kr/images/admission/program/department_en02.pdf", "title": "International Undergraduate Admissions, Spring Semester 2025 (PDF)", "official": true },
+    { "url": "https://iat.kookmin.ac.kr/images/admission/program/department_en.pdf", "title": "Kookmin University Undergraduate Admission Guideline (PDF)", "official": true },
+    { "url": "https://iat.kookmin.ac.kr/images/admission/program/department_zh.pdf", "title": "Undergraduate admission guide in Chinese (PDF, 外国人招生简章)", "official": true },
+    { "url": "https://iat.kookmin.ac.kr/images/admission/intro/n_leaflet_brochure_eng.pdf", "title": "Study at KMU, Seoul, Korea: brochure (PDF)", "official": true },
+    { "url": "https://iat.kookmin.ac.kr/images/admission/intro/brochure_leaflet_eng_01.pdf", "title": "Kookmin University leaflet in English (PDF)", "official": true },
+    { "url": "https://www.studyinkorea.go.kr/ja/expo/cyber_expo_new_booth.do?expo_no=35&ei_code=530260", "title": "Study in Korea (government site): Kookmin University, tuition by college (no year given)", "official": true },
+    { "url": "https://m.studyinkorea.go.kr/ja/sub/college_info/college_info.do?ei_code=530260", "title": "Study in Korea (government site, mobile version): Kookmin University", "official": true },
+    { "url": "https://k-edu.vn/dai-hoc-kookmin-han-quoc/", "title": "K-Edu: Đại học Kookmin, học phí, học bổng 2027 (agency, in Vietnamese)", "official": false },
+    { "url": "https://hathanhglobal.com.vn/ho-so-tuyen-sinh-dai-hoc-kookmin/", "title": "Hà Thanh: Hồ sơ tuyển sinh Đại học Kookmin (agency, in Vietnamese)", "official": false },
+    { "url": "https://thanhphatduhoc.com/kookmin-university-korean-language-program-hoc-phi-lo-trinh-va-dieu-ca/", "title": "Thành Phát: Kookmin University Korean Language Program, học phí 2026 (agency, in Vietnamese)", "official": false },
+    { "url": "https://newocean.edu.vn/truong-dai-hoc-kookmin-han-quoc.html", "title": "Newocean: Trường Đại học Kookmin, học phí, điều kiện tuyển sinh (agency, in Vietnamese)", "official": false }
+  ],
+  "checked_at": "2026-12-22",
+  "programs": [
+    {
+      "code": "language",
+      "level": "language",
+      "name": { "uz": "Koreys tili kursi", "ru": "Курс корейского языка", "en": "Korean language course" },
+      "teach": ["ko"],
+      "fields": [],
+      "tuition": { "min": 1550000, "max": 1650000, "currency": "KRW", "per": "term" },
+      "months": null,
+      "fee": { "amount": 100000, "currency": "KRW" },
+      "min_grade": null,
+      "tests": [],
+      "tests_required": null,
+      "tests_note": null,
+      "school_years": null,
+      "funds": { "amount": 10000000, "currency": "KRW" },
+      "docs": [],
+      "intakes": [
+        { "term": "2027-03", "open": null, "close": null, "docs_by": null, "result": null, "start": null, "sure": false },
+        { "term": "2027-06", "open": null, "close": null, "docs_by": null, "result": null, "start": null, "sure": false },
+        { "term": "2027-09", "open": null, "close": null, "docs_by": null, "result": null, "start": null, "sure": false },
+        { "term": "2027-12", "open": null, "close": null, "docs_by": null, "result": null, "start": null, "sure": false }
+      ],
+      "result_weeks": null,
+      "method": "",
+      "apply_url": "https://iat.kookmin.ac.kr/admission",
+      "interview": "",
+      "scholarship": {
+        "uz": "Kookmin til markazida o'qib, keyin shu universitet bakalavriatiga kirganlarga birinchi semestr kontraktidan chegirma bor. Foizi tugatgan darajangizga bog'liq, 6-daraja uchun 100%.",
+        "ru": "Кто учился в языковом центре Кукмин и потом поступил в бакалавриат этого университета, получает скидку на первый семестр. Процент зависит от оконченного уровня, за 6-й уровень 100%.",
+        "en": "Students of Kookmin's language centre who then enter a bachelor's course at the university get a first-semester discount. It depends on the level you finished: 100% for level 6."
+      },
+      "notes": {
+        "uz": "Bir kurs 10 hafta; kurslar mart, iyun, sentabr va dekabrda boshlanadi. Narx: 1 550 000 von universitet broshyurasidan (yili yozilmagan), 1 650 000 von Vetnam agentliklari saytlaridan (2026-yil uchun). Ariza to'lovi va hisobdagi pul (D-4 viza uchun kamida 10 mln von) ham faqat agentliklardan. 2027-yil ariza muddatlari, hujjatlar ro'yxati va til talabini topa olmadik. Mart kursiga hali ulgurish mumkinmi, universitetdan so'rang: iat.kookmin.ac.kr.",
+        "ru": "Один курс: 10 недель; начало в марте, июне, сентябре и декабре. Цена: 1 550 000 вон из брошюры университета (год не указан), 1 650 000 вон с сайтов вьетнамских агентств (за 2026 год). Сбор за заявку и сумма на счёте (для визы D-4 не менее 10 млн вон) тоже только от агентств. Сроки подачи на 2027 год, список документов и требования к языку найти не удалось. Можно ли ещё успеть на мартовский курс, спросите университет: iat.kookmin.ac.kr.",
+        "en": "One course is 10 weeks; courses start in March, June, September and December. Price: KRW 1,550,000 is from the university's brochure (no year given), KRW 1,650,000 from the sites of Vietnamese agencies (for 2026). The application fee and the bank balance (at least KRW 10 million for the D-4 visa) are also from agencies only. We could not find the 2027 application dates, the list of papers or a language requirement. Ask the university if you can still make the March course: iat.kookmin.ac.kr."
+      },
+      "confidence": "secondary"
+    },
+    {
+      "code": "bachelor-ko",
+      "level": "bachelor",
+      "name": { "uz": "Bakalavr, koreys tilida", "ru": "Бакалавриат на корейском языке", "en": "Bachelor's, Korean track" },
+      "teach": ["ko"],
+      "fields": ["business", "it", "engineering", "humanities", "social", "law", "design", "media", "architecture"],
+      "tuition": { "min": 4101000, "max": 5403000, "currency": "KRW", "per": "semester" },
+      "months": 48,
+      "fee": null,
+      "min_grade": null,
+      "tests": [{ "test": "topik", "min": 3 }],
+      "tests_required": true,
+      "tests_note": {
+        "uz": "TOPIK 3 universitetning 2025-yil bahorgi qo'llanmasidan. O'rniga Kookmin til markazi sertifikati, King Sejong instituti SKA testidan 296 ball (o'rta daraja) yoki koreys tili bo'yicha kollej diplomi ham o'tadi. Saytdagi boshqa, yili yozilmagan qo'llanmada TOPIK 4 ko'rsatilgan: 2027-yil talabini arizadan oldin so'rang. 2025-yilda Global Business Administration yo'nalishi sertifikat so'ramagan.",
+        "ru": "TOPIK 3 из руководства университета на весну 2025 года. Вместо него подходят сертификат языкового центра Кукмин, 296 баллов (средний уровень) в тесте SKA Института короля Седжона или диплом колледжа по корейскому языку. В другом руководстве на сайте, без года, стоит TOPIK 4: до подачи узнайте требование на 2027 год. В 2025 году направление Global Business Administration сертификата не просило.",
+        "en": "TOPIK 3 is from the university's guide for spring 2025. A certificate from Kookmin's language centre, 296 points (intermediate) in the King Sejong Institute's SKA test or a college degree in Korean can replace it. Another guide on the site, with no year, says TOPIK 4: ask about 2027 before you apply. In 2025 the Global Business Administration major asked for no certificate."
+      },
+      "school_years": null,
+      "funds": null,
+      "docs": [
+        { "type": "application_form", "required": true },
+        { "type": "motivation", "required": true, "note": { "uz": "O'zingiz haqingizda xat va o'quv reja. Universitetning oldingi qo'llanmasida qo'lda yozish so'ralgan.", "ru": "Рассказ о себе и план учёбы. В прежнем руководстве университета просили писать от руки.", "en": "Personal statement and study plan. An earlier guide of the university asks you to write them by hand." } },
+        { "type": "consent_form", "required": true },
+        { "type": "passport", "required": true },
+        { "type": "parents_passport", "required": true, "note": { "uz": "Ota va onaning shaxsini tasdiqlovchi hujjat nusxasi. Ular ham, siz ham Koreya fuqarosi bo'lmasligi shart.", "ru": "Копии удостоверений личности отца и матери. Ни они, ни вы не должны быть гражданами Кореи.", "en": "Copies of both parents' identity documents. Neither they nor you may be Korean citizens." } },
+        { "type": "school_diploma", "required": true, "apostille": true, "translate": ["ko", "en"], "original": true, "note": { "uz": "Apostil o'rniga Koreya elchixonasi yoki konsulligi tasdig'i ham o'tadi. Tarjima notarial: koreys tiligami yoki inglizchagami, so'rang. Maktabni hali bitirmaganlar bitirishi kutilayotgani haqida ma'lumotnoma topshiradi.", "ru": "Вместо апостиля подходит заверение посольства или консульства Кореи. Перевод нотариальный: на корейский или на английский, уточните. Кто ещё не окончил школу, подаёт справку об ожидаемом окончании.", "en": "Confirmation by a Korean embassy or consulate can replace the apostille. The translation must be notarised: ask if it should be Korean or English. If you are still at school, hand in a certificate of expected graduation." } },
+        { "type": "school_transcript", "required": true, "translate": ["ko", "en"], "original": true, "note": { "uz": "Tarjima notarial. Apostil ham kerakmi, universitetdan so'rang.", "ru": "Перевод нотариальный. Нужен ли и апостиль, спросите университет.", "en": "The translation must be notarised. Ask the university if it needs an apostille too." } },
+        { "type": "language_cert", "required": true, "note": { "uz": "TOPIK yoki koreys tili kursi sertifikati.", "ru": "TOPIK или сертификат курса корейского языка.", "en": "TOPIK or a certificate of a Korean language course." } },
+        { "type": "other", "required": false, "note": { "uz": "Koreyadagi bank daftarchasi nusxasi. Ariza to'lovini qaytarish uchun so'raladi. Koreyada hisobingiz bo'lmasa, nima qilishni universitetdan so'rang.", "ru": "Копия корейской банковской книжки. Её просят, чтобы вернуть сбор за заявку. Если счёта в Корее нет, спросите университет, что делать.", "en": "Copy of a Korean bankbook. It is asked for so that the application fee can be refunded. If you have no account in Korea, ask the university what to do." } }
+      ],
+      "intakes": [
+        { "term": "2027-03", "open": "2026-10-06", "close": "2026-10-22", "docs_by": null, "result": null, "start": null, "sure": true },
+        { "term": "2027-03", "open": "2026-11-09", "close": "2026-11-26", "docs_by": null, "result": null, "start": null, "sure": true },
+        { "term": "2027-03", "open": "2026-12-07", "close": "2026-12-29", "docs_by": null, "result": null, "start": null, "sure": true },
+        { "term": "2027-09", "open": null, "close": null, "docs_by": null, "result": null, "start": null, "sure": false }
+      ],
+      "result_weeks": null,
+      "method": "portal",
+      "apply_url": "https://iat.kookmin.ac.kr/admission/community/notice/666",
+      "interview": "maybe",
+      "scholarship": {
+        "uz": "Birinchi semestr kontraktiga chegirma: TOPIK 3 bilan 30%, TOPIK 4 bilan 50%, TOPIK 5 bilan 70%, TOPIK 6 bilan 100%. Shu qabul orqali kirgan boshqa xorijliklarga 20%. Kookmin til markazida o'qiganlarga chegirma tugatgan darajasiga qarab beriladi, 6-daraja uchun 100%.",
+        "ru": "Скидка на первый семестр: TOPIK 3 даёт 30%, TOPIK 4 даёт 50%, TOPIK 5 даёт 70%, TOPIK 6 даёт 100%. Остальным иностранцам, поступившим этим путём, 20%. Учившимся в языковом центре Кукмин скидку дают по оконченному уровню, за 6-й уровень 100%.",
+        "en": "First-semester discount: 30% with TOPIK 3, 50% with TOPIK 4, 70% with TOPIK 5, 100% with TOPIK 6. Other foreigners admitted this way get 20%. Students of Kookmin's language centre get a discount by the level they finished, 100% for level 6."
+      },
+      "notes": {
+        "uz": "Ariza uwayapply.com orqali, oxirgi kuni Toshkent vaqti bilan 12:00 gacha. Hujjatlar pochta orqali yoki shaxsan topshiriladi: ular ham shu kungacha yetib borishi kerakmi, hoziroq so'rang. Sentabrga ariza odatda aprel o'rtasidan iyun boshigacha. Narx Koreya hukumatining Study in Korea saytidan, yili yozilmagan: gumanitar va ijtimoiy fanlar 4 101 000 von, biznes 4 237 000–4 372 000, tabiiy fanlar 4 716 000–4 921 000, dizayn 5 403 000, qabul to'lovi 352 000. Hozir qimmatroq bo'lishi mumkin: Ha Thanh agentligi muhandislik va dizaynga 5,8–6,8 mln deydi. Ariza to'lovi va hisobdagi pulni ham so'rang.",
+        "ru": "Заявку подают на uwayapply.com, в последний день до 12:00 по Ташкенту. Документы отправляют почтой или приносят: сразу спросите, должны ли и они прийти к этому дню. На сентябрь обычно подают с середины апреля до начала июня. Цена с сайта правительства Кореи Study in Korea, год не указан: гуманитарные и социальные науки 4 101 000 вон, бизнес 4 237 000–4 372 000, естественные 4 716 000–4 921 000, дизайн 5 403 000, вступительный взнос 352 000. Сейчас может быть дороже: агентство Ha Thanh пишет 5,8–6,8 млн за инженерию и дизайн. Уточните и сбор за заявку, и сумму на счёте.",
+        "en": "Apply at uwayapply.com, on the last day by 12:00 Tashkent time. Papers go by post or in person: ask at once if they must arrive by that day too. For September people usually apply from mid-April to early June. The price is from the Korean government's site Study in Korea, with no year: humanities and social sciences KRW 4,101,000, business 4,237,000–4,372,000, sciences 4,716,000–4,921,000, design 5,403,000, admission fee 352,000. It may be higher now: the agency Ha Thanh says 5.8–6.8 million for engineering and design. Ask about the application fee and the bank balance too."
+      },
+      "confidence": "official"
+    },
+    {
+      "code": "bachelor-en",
+      "level": "bachelor",
+      "name": { "uz": "Bakalavr, ingliz tilida", "ru": "Бакалавриат на английском языке", "en": "Bachelor's, English track" },
+      "teach": ["en"],
+      "fields": ["business"],
+      "majors": ["KMU International Business School (KIBS)"],
+      "tuition": { "min": 5642000, "max": 5642000, "currency": "KRW", "per": "semester" },
+      "months": 48,
+      "fee": null,
+      "min_grade": null,
+      "tests": [{ "test": "ielts", "min": 5.5 }, { "test": "toefl", "min": 80 }],
+      "tests_required": true,
+      "tests_note": {
+        "uz": "Ballar universitetning 2025-yil bahorgi qo'llanmasidan. 2027-yil uchun o'zgarmaganini universitetdan so'rang.",
+        "ru": "Баллы из руководства университета на весну 2025 года. Не изменились ли они на 2027 год, спросите университет.",
+        "en": "The scores are from the university's guide for spring 2025. Ask the university if they are the same for 2027."
+      },
+      "school_years": null,
+      "funds": null,
+      "docs": [
+        { "type": "application_form", "required": true },
+        { "type": "motivation", "required": true, "note": { "uz": "O'zingiz haqingizda xat va o'quv reja. Universitetning oldingi qo'llanmasida qo'lda yozish so'ralgan.", "ru": "Рассказ о себе и план учёбы. В прежнем руководстве университета просили писать от руки.", "en": "Personal statement and study plan. An earlier guide of the university asks you to write them by hand." } },
+        { "type": "consent_form", "required": true },
+        { "type": "passport", "required": true },
+        { "type": "parents_passport", "required": true, "note": { "uz": "Ota va onaning shaxsini tasdiqlovchi hujjat nusxasi. Ular ham, siz ham Koreya fuqarosi bo'lmasligi shart.", "ru": "Копии удостоверений личности отца и матери. Ни они, ни вы не должны быть гражданами Кореи.", "en": "Copies of both parents' identity documents. Neither they nor you may be Korean citizens." } },
+        { "type": "school_diploma", "required": true, "apostille": true, "translate": ["ko", "en"], "original": true, "note": { "uz": "Apostil o'rniga Koreya elchixonasi yoki konsulligi tasdig'i ham o'tadi. Tarjima notarial: koreys tiligami yoki inglizchagami, so'rang. Maktabni hali bitirmaganlar bitirishi kutilayotgani haqida ma'lumotnoma topshiradi.", "ru": "Вместо апостиля подходит заверение посольства или консульства Кореи. Перевод нотариальный: на корейский или на английский, уточните. Кто ещё не окончил школу, подаёт справку об ожидаемом окончании.", "en": "Confirmation by a Korean embassy or consulate can replace the apostille. The translation must be notarised: ask if it should be Korean or English. If you are still at school, hand in a certificate of expected graduation." } },
+        { "type": "school_transcript", "required": true, "translate": ["ko", "en"], "original": true, "note": { "uz": "Tarjima notarial. Apostil ham kerakmi, universitetdan so'rang.", "ru": "Перевод нотариальный. Нужен ли и апостиль, спросите университет.", "en": "The translation must be notarised. Ask the university if it needs an apostille too." } },
+        { "type": "language_cert", "required": true },
+        { "type": "other", "required": false, "note": { "uz": "Koreyadagi bank daftarchasi nusxasi. Ariza to'lovini qaytarish uchun so'raladi. Koreyada hisobingiz bo'lmasa, nima qilishni universitetdan so'rang.", "ru": "Копия корейской банковской книжки. Её просят, чтобы вернуть сбор за заявку. Если счёта в Корее нет, спросите университет, что делать.", "en": "Copy of a Korean bankbook. It is asked for so that the application fee can be refunded. If you have no account in Korea, ask the university what to do." } }
+      ],
+      "intakes": [
+        { "term": "2027-03", "open": "2026-10-06", "close": "2026-10-22", "docs_by": null, "result": null, "start": null, "sure": true },
+        { "term": "2027-03", "open": "2026-11-09", "close": "2026-11-26", "docs_by": null, "result": null, "start": null, "sure": true },
+        { "term": "2027-03", "open": "2026-12-07", "close": "2026-12-29", "docs_by": null, "result": null, "start": null, "sure": true },
+        { "term": "2027-09", "open": null, "close": null, "docs_by": null, "result": null, "start": null, "sure": false }
+      ],
+      "result_weeks": null,
+      "method": "portal",
+      "apply_url": "https://iat.kookmin.ac.kr/admission/community/notice/666",
+      "interview": "maybe",
+      "scholarship": {
+        "uz": "Birinchi semestr kontraktiga chegirma ingliz tili balliga qarab 30%, 50%, 70% yoki 100%: IELTS 6.5 bilan 30%, IELTS 8.0 bilan 100%. 50% va 70% uchun ballarni topa olmadik. Shu qabul orqali kirgan boshqa xorijliklarga 20%.",
+        "ru": "Скидка на первый семестр зависит от балла по английскому: 30%, 50%, 70% или 100%. IELTS 6.5 даёт 30%, IELTS 8.0 даёт 100%. Баллы для 50% и 70% найти не удалось. Остальным иностранцам, поступившим этим путём, 20%.",
+        "en": "The first-semester discount depends on your English score: 30%, 50%, 70% or 100%. IELTS 6.5 gives 30%, IELTS 8.0 gives 100%. We could not find the scores for 50% and 70%. Other foreigners admitted this way get 20%."
+      },
+      "notes": {
+        "uz": "Bu yo'l faqat KMU International Business School (KIBS) uchun. Ariza uwayapply.com orqali, oxirgi kuni Toshkent vaqti bilan 12:00 gacha. Hujjatlar pochta orqali yoki shaxsan topshiriladi: ular ham shu kungacha yetib borishi kerakmi, hoziroq so'rang. Sentabrga ariza odatda aprel o'rtasidan iyun boshigacha. Narx Koreya hukumatining Study in Korea saytidan, yili yozilmagan; u yerda 352 000 von qabul to'lovi ham bor. K-Edu agentligi 2026-yil uchun 5 156 000 von deydi. Hozirgi narx, ariza to'lovi va hisobdagi pulni so'rang.",
+        "ru": "Этот путь только для KMU International Business School (KIBS). Заявку подают на uwayapply.com, в последний день до 12:00 по Ташкенту. Документы отправляют почтой или приносят: сразу спросите, должны ли и они прийти к этому дню. На сентябрь обычно подают с середины апреля до начала июня. Цена с сайта правительства Кореи Study in Korea, год не указан; там есть и вступительный взнос 352 000 вон. Агентство K-Edu пишет 5 156 000 вон за 2026 год. Уточните нынешнюю цену, сбор за заявку и сумму на счёте.",
+        "en": "This route is only for KMU International Business School (KIBS). Apply at uwayapply.com, on the last day by 12:00 Tashkent time. Papers go by post or in person: ask at once if they must arrive by that day too. For September people usually apply from mid-April to early June. The price is from the Korean government's site Study in Korea, with no year; it also names an admission fee of KRW 352,000. The agency K-Edu says KRW 5,156,000 for 2026. Ask for the current price, the application fee and the bank balance."
+      },
+      "confidence": "official"
+    }
+  ]
+}

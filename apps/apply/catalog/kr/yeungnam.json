@@ -1,0 +1,167 @@
+{
+  "slug": "yeungnam",
+  "name": "Yeungnam University",
+  "name_local": "영남대학교",
+  "country": "KR",
+  "city": "Gyeongsan",
+  "kind": "private",
+  "website": "https://www.yu.ac.kr",
+  "aliases": ["yeungnam", "yeungnam universiteti", "yeungnam university", "yongnam", "youngnam", "yeongnam", "yungnam", "yengnam", "yonnam", "yu", "ённам", "йоннам", "йеннам", "еннам", "ёнгнам", "йонгнам", "енгнам", "юнгнам", "янгнам", "ённам университети", "университет ённам", "университет йоннам", "영남", "영남대", "영남대학교"],
+  "qs_rank": null,
+  "about": {
+    "uz": "Gyeongsan shahridagi xususiy universitet, Tegu (Daegu) shahri yonida. Koreys tilidan o'z testi (YU TOPIK) va koreys tili instituti bor.",
+    "ru": "Частный университет в городе Кёнсан, рядом с Тэгу. Есть собственный тест по корейскому (YU TOPIK) и институт корейского языка.",
+    "en": "Private university in Gyeongsan, next to Daegu. It has its own Korean test (YU TOPIK) and a Korean language institute."
+  },
+  "accept": { "high": false },
+  "sources": [
+    { "url": "https://isa.yu.ac.kr/isa/enterance/admission.do", "title": "International Student Admissions Team: undergraduate admission, Spring 2027 schedule (유학생입학팀, 학부 신편입학)", "official": true },
+    { "url": "https://www.yu.ac.kr/cms/etcResourceDown.do?site=%24cms%24JYZyA&key=%24cms%24EwBmFZE1VwRRsEeaAICMlAMdfQOEOAwhwHmOFtawHuPyCdS4CM9gIBOCoa-IAdDA7YB3LgoeOC7A-IBVdgi5PyApY4Kg1A+oEAxwC2j-QK81gAcmAdAAcAJgDMgA", "title": "2025 Spring Semester Admission Guidelines for International Students (PDF): language requirement and documents", "official": true },
+    { "url": "https://www.yu.ac.kr/english/admissions/financial-aid-undergraduate.do", "title": "Undergraduate financial aid: tuition waivers for international students", "official": true },
+    { "url": "https://www.yu.ac.kr/is/academic/scholarship.do", "title": "International student services: scholarships (장학금)", "official": true },
+    { "url": "https://isa.yu.ac.kr/isa/topik/application-info.do", "title": "YU TOPIK: registration and test days (신청안내)", "official": true },
+    { "url": "https://www.yu.ac.kr/isa/board/notice.do?mode=view&articleNo=228657727", "title": "2026학년도 1학기 학부 외국인 특별전형 등록자 등록금 추가납부 안내: tuition went up by 2.8% in 2026", "official": true },
+    { "url": "https://www.yu.ac.kr/english/admissions/overview.do", "title": "Undergraduate admissions overview (old page without a date): TOPIK 2 and a fee of USD 48", "official": true },
+    { "url": "https://www.yu.ac.kr/isen/student/immigration.do", "title": "International student services: immigration", "official": true },
+    { "url": "https://kli.yu.ac.kr/kli/enterance/admission.do", "title": "Korean language institute: how and when to apply (한국어·국제언어교육원, 입학지원)", "official": true },
+    { "url": "https://www.yu.ac.kr/kli/curriculum/regular-course.do", "title": "Korean language institute: regular course, term dates, price and application fee (정규과정)", "official": true },
+    { "url": "https://engraduate.yu.ac.kr/engraduate/admissions/admission-guideline.do", "title": "Graduate School: admission guideline, Spring 2027 rounds", "official": true },
+    { "url": "https://www.yu.ac.kr/engraduate/admissions/application-procedures.do", "title": "Graduate School: application procedures and fee", "official": true },
+    { "url": "https://www.yu.ac.kr/engraduate/admissions/application-schedule.do", "title": "Graduate School: application schedule", "official": true },
+    { "url": "https://www.yu.ac.kr/engraduate/prospective/tuition-fees.do", "title": "Graduate School: Tuition & Fees", "official": true },
+    { "url": "https://www.yu.ac.kr/engraduate/prospective/scholarship-for-international-students.do", "title": "Graduate School: Scholarship for International Students", "official": true },
+    { "url": "https://www.yu.ac.kr/engraduate/current/visa.do", "title": "Graduate School: visa papers and bank balance", "official": true },
+    { "url": "https://www.yu.ac.kr/cms/etcResourceDown.do?site=%24cms%24A4Z1Q&key=%24cms%24EwBmBYAIEEAdYDYEsDGBDALkg9gO0gOICuSAJgKaQAUAkrhggHSQDKGRF9AzgJSOykAZkA", "title": "Spring Admission, 2024: Park Chung Hee School of Policy and Saemaul (PDF)", "official": true },
+    { "url": "https://studyabroadaide.com/institutions/yeungnam-university/", "title": "Study Abroad Aide: Yeungnam University, tuition and admissions", "official": false },
+    { "url": "https://globalscholarships.com/institutions/yeungnam-university/", "title": "Global Scholarships: Yeungnam University", "official": false }
+  ],
+  "checked_at": "2026-12-22",
+  "programs": [
+    {
+      "code": "bachelor-ko",
+      "level": "bachelor",
+      "name": { "uz": "Bakalavr, koreys tilida", "ru": "Бакалавриат на корейском языке", "en": "Bachelor's, Korean track" },
+      "teach": ["ko"],
+      "fields": ["humanities", "social", "science", "engineering", "design"],
+      "tuition": { "min": 5826000, "max": 9028000, "currency": "KRW", "per": "year" },
+      "months": null,
+      "fee": null,
+      "min_grade": null,
+      "tests": [{ "test": "topik", "min": 3 }],
+      "tests_required": true,
+      "tests_note": {
+        "uz": "TOPIK 3 yoki unga teng natija: Sejong institutining SKA testi yoki universitetning o'z testi YU TOPIK (2025-yilda 55 000 von, faqat bitta qabulga yaraydi). E'lon qilingan YU TOPIK kunlarining oxirgisi 2026-yil 18-dekabr edi. Universitetning inglizcha sahifalaridan birida TOPIK 2 yozilgan, lekin unda sana yo'q.",
+        "ru": "TOPIK 3 или равный результат: тест SKA Института короля Седжона или собственный тест университета YU TOPIK (55 000 вон в 2025 году, действует только на один набор). Последний объявленный день YU TOPIK был 18 декабря 2026. На одной из английских страниц университета указан TOPIK 2, но на ней нет даты.",
+        "en": "TOPIK 3 or an equal result: the King Sejong Institute's SKA test or the university's own YU TOPIK (KRW 55,000 in 2025, valid for one intake only). The last announced YU TOPIK day was 18 December 2026. One of the university's English pages says TOPIK 2, but it carries no date."
+      },
+      "school_years": null,
+      "funds": { "amount": 16000000, "currency": "KRW" },
+      "docs": [
+        { "type": "school_diploma", "required": true, "apostille": true, "translate": ["en", "ko"], "original": true, "note": { "uz": "Arizaga nusxasi yetadi, asl nusxasi qabuldan keyin, yakuniy ro'yxatdan o'tishgacha topshiriladi. Tarjima notarial bo'lsin. Maktabni hali bitirmaganlar yakuniy hujjatni o'qish boshlanishidan oldin topshiradi.", "ru": "К заявке подойдёт копия, оригинал сдают после зачисления, до окончательной регистрации. Перевод нотариальный. Кто ещё учится в школе, сдаёт итоговый документ до начала учёбы.", "en": "A copy is enough for the application; the original is handed in after admission, before final registration. The translation must be notarised. If you are still at school, hand in the final certificate before studies begin." } },
+        { "type": "school_transcript", "required": true, "apostille": true, "translate": ["en", "ko"], "original": true },
+        { "type": "birth_certificate", "required": true, "translate": ["en", "ko"], "note": { "uz": "Notarial tarjimasi bilan. Ota-ona ajrashgan, vafot etgan, qayta turmush qurgan yoki onangiz yolg'iz bo'lsa, buni tasdiqlovchi hujjat ham kerak.", "ru": "С нотариальным переводом. Если родители в разводе, умерли, вступили в новый брак или мать одна, нужен и документ об этом.", "en": "With a notarised translation. If your parents are divorced, deceased or remarried, or your mother is single, a document showing this is needed too." } },
+        { "type": "language_cert", "required": true, "note": { "uz": "TOPIK, SKA yoki YU TOPIK natijasi.", "ru": "Результат TOPIK, SKA или YU TOPIK.", "en": "A TOPIK, SKA or YU TOPIK result." } },
+        { "type": "bank_statement", "required": true, "later": true, "note": { "uz": "D-2 viza uchun. Aniq talabni universitet qabuldan keyin aytadi; uning viza sahifalarida 16 mln vondan ko'p deb yozilgan.", "ru": "Для визы D-2. Точное требование университет сообщает после зачисления; на его визовых страницах указано больше 16 млн вон.", "en": "For the D-2 visa. The university gives the exact rule after admission; its visa pages say more than KRW 16 million." } }
+      ],
+      "intakes": [
+        { "term": "2027-03", "open": "2026-10-12", "close": "2026-11-11", "docs_by": "2026-11-13", "result": "2026-11-23", "start": "2027-03-01", "sure": true },
+        { "term": "2027-03", "open": "2026-12-09", "close": "2027-01-06", "docs_by": "2027-01-08", "result": "2027-01-18", "start": "2027-03-01", "sure": true },
+        { "term": "2027-09", "open": null, "close": null, "docs_by": null, "result": null, "start": null, "sure": false }
+      ],
+      "result_weeks": null,
+      "method": "portal",
+      "apply_url": "https://www.uwayapply.com",
+      "interview": "",
+      "scholarship": {
+        "uz": "Birinchi semestr kontraktiga chegirma: TOPIK 5 yoki 6 bilan 100%, TOPIK 4 bilan 70%, qolganlarga 50%. Ikkinchi semestrdan boshlab chegirma 30% dan 100% gacha, u oldingi semestr baholari va TOPIK darajasiga bog'liq. TOPIK 4 bo'lmasdan kirib, uni 4 semestr ichida olganlarga 500 000 von beriladi.",
+        "ru": "Скидка на первый семестр: TOPIK 5 или 6 даёт 100%, TOPIK 4 даёт 70%, остальным 50%. Со второго семестра от 30% до 100% по оценкам прошлого семестра и уровню TOPIK. Кто поступил без TOPIK 4 и получил его за 4 семестра, получает 500 000 вон.",
+        "en": "First-semester discount: 100% with TOPIK 5 or 6, 70% with TOPIK 4, 50% for the others. From the second semester 30% to 100%, by last semester's grades and TOPIK level. Students admitted without TOPIK 4 who reach it within 4 semesters get KRW 500,000."
+      },
+      "notes": {
+        "uz": "2027-yil mart uchun ikkinchi bosqich: onlayn ariza 6-yanvar soat 17:00 gacha (Toshkentda 13:00), hujjatlar 8-yanvargacha pochta orqali yoki shaxsan topshiriladi, qabul qilinganlar 19–21-yanvarda to'laydi. Til talabi va hujjatlar 2025-yil bahorgi qoidalardan, ro'yxat to'liq bo'lmasligi mumkin. Narx boshqa saytdan, yili yozilmagan; 2026-yilda universitet kontraktni 2,8% ga oshirgan, hozir qimmatroq bo'lishi mumkin. Hozirgi ariza to'lovi (eski sahifada 48 dollar), 2027-yil sentabr sanalari va yo'nalishlar ro'yxati topilmadi (sohalar magistraturaning narx jadvalidan olingan).",
+        "ru": "Второй этап на март 2027: онлайн-заявка до 6 января, 17:00 (13:00 по Ташкенту), документы почтой или лично до 8 января, зачисленные платят 19–21 января. Требования к языку и документы из правил на весну 2025, список может быть неполным. Цена с другого сайта, год не указан; в 2026 году университет поднял плату на 2,8%, сейчас может быть выше. Нынешний сбор за заявку (на старой странице 48 долларов), даты на сентябрь 2027 и список специальностей найти не удалось (области взяты из таблицы цен магистратуры).",
+        "en": "Second round for March 2027: online application until 6 January, 17:00 (13:00 in Tashkent); papers by post or in person by 8 January; those admitted pay on 19–21 January. Language rules and documents are from the Spring 2025 guide, so the list may not be complete. The price is from another site, with no year; in 2026 the university raised tuition by 2.8%, so it may be higher now. Not found: the current application fee (an old page says USD 48), the dates for September 2027 and the list of majors (the fields are taken from the graduate school's price table)."
+      },
+      "confidence": "secondary"
+    },
+    {
+      "code": "language",
+      "level": "language",
+      "name": { "uz": "Koreys tili kursi", "ru": "Курс корейского языка", "en": "Korean language course" },
+      "teach": ["ko"],
+      "fields": [],
+      "tuition": { "min": 1300000, "max": 1300000, "currency": "KRW", "per": "term" },
+      "months": null,
+      "fee": { "amount": 80000, "currency": "KRW" },
+      "min_grade": null,
+      "tests": [],
+      "tests_required": false,
+      "tests_note": {
+        "uz": "Kurs 1-darajadan 6-darajagacha. Darajangiz kurs oldidan test bilan aniqlanadi (2027-yil bahori uchun 16-fevralda).",
+        "ru": "Уровни с 1 по 6. Ваш уровень определяют тестом перед курсом (на весну 2027 он 16 февраля).",
+        "en": "Levels 1 to 6. A test before the course sets your level (on 16 February for spring 2027)."
+      },
+      "school_years": null,
+      "funds": null,
+      "docs": [],
+      "intakes": [
+        { "term": "2027-03", "open": null, "close": "2027-01-19", "docs_by": null, "result": null, "start": "2027-03-03", "sure": false },
+        { "term": "2027-06", "open": null, "close": null, "docs_by": null, "result": null, "start": "2027-06-01", "sure": false },
+        { "term": "2027-09", "open": null, "close": null, "docs_by": null, "result": null, "start": "2027-09-01", "sure": false },
+        { "term": "2027-12", "open": null, "close": null, "docs_by": null, "result": null, "start": "2027-12-01", "sure": false }
+      ],
+      "result_weeks": 2,
+      "method": "",
+      "apply_url": "https://kli.yu.ac.kr/kli/enterance/admission.do",
+      "interview": "",
+      "scholarship": null,
+      "notes": {
+        "uz": "Bir semestr 10 hafta, 200 soat, yiliga 4 ta semestr. Universitet jadvalida bir semestr jami 2 272 000 von: unga boshqa xarajatlar ham kiradi, qaysilari ekani topilmadi. 2027-yil bahorgi semestri 3-martdan 12-maygacha. Chet eldan ariza uchun oxirgi kun 19-yanvar deb yozilgan, saytning boshqa sahifasida esa dekabr boshidan yanvar boshigacha: ertaroq topshiring, O'zbekiston uchun kunni institutdan so'rang. Qolgan sanalar 2026-yildan olingan. Javob hujjatlardan keyin taxminan 10 kun ichida keladi, viza hujjatlari to'lovdan keyin beriladi. Hujjatlar ro'yxati va bankdagi summa topilmadi.",
+        "ru": "Один семестр: 10 недель, 200 часов, 4 семестра в год. В таблице университета за семестр всего 2 272 000 вон: туда входят и другие расходы, но какие, найти не удалось. Весенний семестр 2027: с 3 марта по 12 мая. Последним днём заявок из-за рубежа указано 19 января, а на другой странице сайта срок с начала декабря до начала января: подавайте раньше, день для Узбекистана уточните у института. Остальные даты взяты из 2026 года. Ответ приходит примерно в течение 10 дней после документов, бумаги для визы дают после оплаты. Список документов и сумму на счёте найти не удалось.",
+        "en": "One term is 10 weeks and 200 hours, 4 terms a year. The university's table totals KRW 2,272,000 for one term: this includes other costs, but we did not find which. The spring 2027 term runs from 3 March to 12 May. The last day for applications from abroad is given as 19 January, but another page of the site says early December to early January: apply early and ask the institute about Uzbekistan. The other start days are taken from 2026. The answer comes within about 10 days after the papers, visa papers after you pay. The list of documents and the bank balance were not found."
+      },
+      "confidence": "official"
+    },
+    {
+      "code": "master",
+      "level": "master",
+      "name": { "uz": "Magistratura (Graduate School)", "ru": "Магистратура (Graduate School)", "en": "Master's (Graduate School)" },
+      "teach": ["ko"],
+      "fields": ["humanities", "social", "science", "engineering", "design", "sport"],
+      "tuition": { "min": 3905000, "max": 6050000, "currency": "KRW", "per": "semester" },
+      "months": null,
+      "fee": { "amount": 100000, "currency": "KRW" },
+      "min_grade": null,
+      "tests": [],
+      "tests_required": null,
+      "tests_note": {
+        "uz": "Qabul uchun eng past daraja topilmadi, universitetdan so'rang. Stipendiya jadvalida TOPIK bilan birga IELTS, TOEFL va TOEIC ham hisobga olinadi, lekin ingliz tilida o'qitiladigan dastur bor-yo'qligi topilmadi.",
+        "ru": "Минимальный уровень для поступления найти не удалось, спросите университет. В таблице стипендий наравне с TOPIK учитывают IELTS, TOEFL и TOEIC, но есть ли программы на английском, найти не удалось.",
+        "en": "The minimum level for admission was not found, so ask the university. Its scholarship table counts IELTS, TOEFL and TOEIC as well as TOPIK, but whether any programme is taught in English was not found."
+      },
+      "school_years": null,
+      "funds": { "amount": 16000000, "currency": "KRW" },
+      "docs": [],
+      "intakes": [
+        { "term": "2027-03", "open": "2026-09-14", "close": "2026-10-16", "docs_by": "2026-10-23", "result": "2026-11-16", "start": null, "sure": true },
+        { "term": "2027-03", "open": "2026-11-16", "close": "2026-12-11", "docs_by": "2026-12-18", "result": "2027-01-11", "start": null, "sure": true },
+        { "term": "2027-09", "open": "2027-05-19", "close": "2027-06-19", "docs_by": null, "result": null, "start": null, "sure": false }
+      ],
+      "result_weeks": null,
+      "method": "portal",
+      "apply_url": "https://www.uwayapply.com",
+      "interview": "",
+      "scholarship": {
+        "uz": "Birinchi semestrda til natijasiga qarab kontraktga 20% dan 100% gacha chegirma. 100% uchun TOPIK 6, IELTS 7, TOEFL 100 yoki TOEIC 900 kerak. Eng katta chegirma olganlar haftasiga 10 soatgacha darsda yoki laboratoriyada yordam beradi. Keyingi semestrlarda baholar va til darajasiga qaraladi. Ilmiy maqola topshirganlar uchun yana 20% lik stipendiya bor.",
+        "ru": "В первом семестре скидка от 20% до 100% по языковому результату. Для 100% нужен TOPIK 6, IELTS 7, TOEFL 100 или TOEIC 900. Получившие самые большие скидки до 10 часов в неделю помогают на занятиях или в лаборатории. Дальше смотрят на оценки и уровень языка. Есть ещё стипендия в 20% для тех, кто сдаёт научную статью.",
+        "en": "First-semester discount of 20% to 100% by language score. 100% needs TOPIK 6, IELTS 7, TOEFL 100 or TOEIC 900. Those with the biggest discounts help in class or in the lab for up to 10 hours a week. Later semesters depend on grades and language level. Another 20% scholarship is for students who submit a research paper."
+      },
+      "notes": {
+        "uz": "2027-yil mart uchun ikki bosqich bo'lgan: 2026-yil 14-sentabr – 16-oktabr va 16-noyabr – 11-dekabr. Faqat bitta bo'limga topshirish mumkin. Sentabr sanalari taxminiy: 2025-yilda ariza 19-maydan 19-iyungacha qabul qilingan. Bir semestr narxi: gumanitar va ijtimoiy fanlar 3 905 000 von, tabiiy fanlar va muhandislik taxminan 5,46 mln, san'at va sport taxminan 6,05 mln, boshqa sohalarniki topilmadi. Hujjatlar ro'yxati topilmadi. Bankdagi 16 mln von viza uchun kerak. Park Chung Hee School of Policy and Saemaul maktabining o'z qabul qoidalari bor.",
+        "ru": "На март 2027 было два этапа: 14 сентября – 16 октября и 16 ноября – 11 декабря 2026. Подать можно только на одну кафедру. Сентябрьские даты примерные: в 2025 году заявки принимали с 19 мая по 19 июня. Цена за семестр: гуманитарные и социальные науки 3 905 000 вон, естественные науки и инженерия около 5,46 млн, искусство и спорт около 6,05 млн, для других областей найти не удалось. Список документов найти не удалось. 16 млн вон на счёте нужны для визы. У школы Park Chung Hee School of Policy and Saemaul свои правила приёма.",
+        "en": "There were two rounds for March 2027: 14 September – 16 October and 16 November – 11 December 2026. You can apply to one department only. The September dates are approximate: in 2025 applications ran from 19 May to 19 June. Price per semester: humanities and social sciences KRW 3,905,000, natural sciences and engineering about 5.46 million, arts and sport about 6.05 million; prices of other fields were not found. The list of documents was not found. The KRW 16 million in the bank is for the visa. The Park Chung Hee School of Policy and Saemaul has its own admission guide."
+      },
+      "confidence": "official"
+    }
+  ]
+}

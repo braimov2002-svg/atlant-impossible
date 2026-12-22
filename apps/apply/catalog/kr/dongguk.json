@@ -1,0 +1,163 @@
+{
+  "slug": "dongguk",
+  "name": "Dongguk University",
+  "name_local": "동국대학교",
+  "country": "KR",
+  "city": "Seoul",
+  "kind": "private",
+  "website": "https://www.dongguk.edu/",
+  "aliases": ["dongguk", "donguk", "tongguk", "dongguk universiteti", "dongguk university", "dgu", "донггук", "донгук", "тонгук", "донгук университети", "университет донгук", "동국", "동국대", "동국대학교"],
+  "qs_rank": null,
+  "about": {
+    "uz": "Seul markazidagi (Jung tumani, Namsan tog'i etagi) xususiy universitet, unga buddaviylar jamoasi asos solgan. Buddashunoslikdan tashqari gumanitar fanlar, biznes, muhandislik va san'at yo'nalishlari bor. Bu yerda faqat Seul kampusi haqida yozilgan, Gyeongju shahridagi WISE kampusi bilan adashtirmang.",
+    "ru": "Частный университет в центре Сеула (район Чунгу, у подножия горы Намсан), основан буддийской общиной. Кроме буддологии есть гуманитарные науки, бизнес, инженерия и искусство. Здесь речь только о кампусе в Сеуле, не путайте его с кампусом WISE в Кёнджу.",
+    "en": "Private university in central Seoul (Jung-gu, at the foot of Namsan), founded by the Buddhist community. Besides Buddhist studies it has humanities, business, engineering and arts majors. This page covers only the Seoul campus, not the WISE campus in Gyeongju."
+  },
+  "accept": { "high": false },
+  "sources": [
+    { "url": "https://www.dongguk.edu/article/INTSTUNOTICE/detail/26766179", "title": "Undergraduate admission for international students, March 2027, round 1 (2027학년도 1학기 학부 외국인 입학 안내, 2026-09-10)", "official": true },
+    { "url": "https://www.dongguk.edu/main", "title": "Main page: results of round 1 for March 2027 (2026-12-07) and the deposit notice (2026-12-10)", "official": true },
+    { "url": "https://www.dongguk.edu/article/INTSTUNOTICE/detail/26762771", "title": "Undergraduate admission for international students, March 2026, round 2, with the rules of the Korean level test (last year's notice, 2025-12-02)", "official": true },
+    { "url": "https://www.dongguk.edu/eng/page/422", "title": "Dongguk University English site: admission of international students (page 422)", "official": true },
+    { "url": "https://www.dongguk.edu/eng/page/446", "title": "Dongguk University English site: admission of international students (page 446)", "official": true },
+    { "url": "https://www.dongguk.edu/eng/page/420", "title": "Dongguk University English site: admission of international students (page 420)", "official": true },
+    { "url": "https://www.dongguk.edu/eng/page/443", "title": "Dongguk University English site: admission of international students (page 443)", "official": true },
+    { "url": "https://www.dongguk.edu/resources/pdf/26_Stduent_Guide_Book_Eng.pdf", "title": "2026 Guide Book for International Students (PDF)", "official": true },
+    { "url": "https://ipsi.dongguk.edu/upload/file/20250929130107XJYECH.PDF", "title": "Admission guide 2026 for Korean applicants, tuition of 2025 by field (2026학년도 정시모집요강, PDF)", "official": true },
+    { "url": "https://interlang.dongguk.edu/bbs/board.php?bo_table=interlangen2_2", "title": "Dongguk Institute of Korean Language: Academic Calendar 2027", "official": true },
+    { "url": "https://interlang.dongguk.edu/bbs/board.php?bo_table=interlangen2_3", "title": "Dongguk Institute of Korean Language: Admission and Registration", "official": true },
+    { "url": "https://interlang.dongguk.edu/pdf/2026/%EC%96%B4%ED%95%99%EC%9B%90%20%ED%99%8D%EB%B3%B4%202026-%EC%98%81%EC%96%B4(%EA%B2%8C%EC%8B%9C%EC%9A%A9).pdf", "title": "Dongguk Institute of Korean Language: brochure 2026 (PDF)", "official": true },
+    { "url": "https://www.koreaherald.com/article/10907128", "title": "The Korea Herald: Dongguk to launch college exclusively for international students in 2028", "official": false },
+    { "url": "https://www.shiksha.com/studyabroad/usa/universities/dongguk-university/admissions", "title": "Shiksha: Dongguk University, application dates and deadlines", "official": false }
+  ],
+  "checked_at": "2026-12-22",
+  "programs": [
+    {
+      "code": "language",
+      "level": "language",
+      "name": { "uz": "Koreys tili kursi", "ru": "Курс корейского языка", "en": "Korean language course" },
+      "teach": ["ko"],
+      "fields": [],
+      "tuition": { "min": 1800000, "max": 1800000, "currency": "KRW", "per": "term" },
+      "months": null,
+      "fee": { "amount": 100000, "currency": "KRW" },
+      "min_grade": null,
+      "tests": [],
+      "tests_required": false,
+      "tests_note": {
+        "uz": "Institut hujjatlari ro'yxatida til sertifikati yo'q.",
+        "ru": "В списке документов института нет языкового сертификата.",
+        "en": "The institute's list of documents has no language certificate."
+      },
+      "school_years": null,
+      "funds": { "amount": 10000000, "currency": "KRW" },
+      "docs": [
+        { "type": "school_diploma", "required": true, "apostille": true, "translate": ["en", "ko"], "note": { "uz": "Apostil ariza kuniga 1 yildan eski bo'lmasin. O'rniga Koreya konsulligi tasdig'i ham o'tadi. Tarjima notarial bo'lishi kerak.", "ru": "Апостиль не старше 1 года на день подачи. Вместо него подходит заверение консульства Кореи. Перевод должен быть нотариальным.", "en": "Apostille no older than 1 year on the day you apply. A Korean consulate's confirmation also counts. The translation must be notarised." } },
+        { "type": "school_transcript", "required": true, "apostille": true, "translate": ["en", "ko"], "note": { "uz": "Talablar attestatniki bilan bir xil.", "ru": "Требования те же, что к аттестату.", "en": "Same rules as for the certificate." } },
+        { "type": "bank_statement", "required": true, "note": { "uz": "Kamida 10 mln von. Ingliz tilida, arizadan oldingi 1 oy ichida berilgan, o'zingiz yoki ota-onangiz nomida.", "ru": "Не менее 10 млн вон. На английском, выдана не раньше чем за 1 месяц до подачи, на ваше имя или на имя родителя.", "en": "At least KRW 10 million. In English, issued no more than 1 month before you apply, in your name or a parent's." } },
+        { "type": "family_certificate", "required": false, "translate": ["en", "ko"], "note": { "uz": "Faqat pul ota-onangiz hisobida bo'lsa kerak.", "ru": "Нужна, только если деньги на счёте родителя.", "en": "Only if the money is in a parent's account." } }
+      ],
+      "intakes": [
+        { "term": "2027-03", "open": null, "close": "2027-02-15", "docs_by": null, "result": null, "start": "2027-03-15", "sure": false },
+        { "term": "2027-06", "open": null, "close": "2027-05-17", "docs_by": null, "result": null, "start": "2027-06-14", "sure": false },
+        { "term": "2027-09", "open": null, "close": "2027-08-23", "docs_by": null, "result": null, "start": "2027-09-20", "sure": false },
+        { "term": "2027-12", "open": null, "close": "2027-11-15", "docs_by": null, "result": null, "start": "2027-12-13", "sure": false }
+      ],
+      "result_weeks": null,
+      "method": "email",
+      "apply_url": "https://interlang.dongguk.edu/bbs/board.php?bo_table=interlangen2_3",
+      "interview": "",
+      "scholarship": null,
+      "notes": {
+        "uz": "Bir kurs 10 hafta, haftada 5 kun, yiliga 4 ta kurs bor. Narxga darslik, madaniy tadbirlar va sug'urta kiradi. D-4 viza kerak bo'lsa, kurs boshlanishidan kamida 4 hafta oldin ariza beriladi: bu yerdagi oxirgi kunlar shu qoida bo'yicha hisoblangan. Institut taqvimida bahorgi kurs yonida 21-dekabr – 18-fevral yozilgan, bu ariza muddati bo'lishi mumkin. Avval ariza ko'rib chiqiladi, keyin hujjatlar so'raladi. Vizani o'zingiz Koreya elchixonasida olasiz. Nechta kursga yozilish va qaysi hujjatlar kerakligi davlatga bog'liq: O'zbekiston uchun klc@dongguk.edu orqali so'rang.",
+        "ru": "Один курс: 10 недель, 5 дней в неделю, в году 4 курса. В цену входят учебники, культурная программа и страховка. Если нужна виза D-4, подают минимум за 4 недели до начала курса: последние дни посчитаны по этому правилу. В календаре института рядом с весенним курсом стоит 21 декабря – 18 февраля, возможно, это срок подачи. Сначала рассматривают заявку, потом просят документы. Визу вы оформляете сами в посольстве Кореи. На сколько курсов записываться и какие нужны документы, зависит от страны: про Узбекистан спросите на klc@dongguk.edu.",
+        "en": "One course is 10 weeks, 5 days a week, with 4 courses a year. The price includes textbooks, cultural activities and insurance. If you need a D-4 visa, apply at least 4 weeks before the course starts: the closing days here are worked out from that rule. The institute's calendar shows 21 December – 18 February next to the spring course; this may be the application period. The application is reviewed first, then papers are asked for. You get the visa yourself at the Korean embassy. The number of courses to sign up for and the papers depend on the country: ask klc@dongguk.edu about Uzbekistan."
+      },
+      "confidence": "official"
+    },
+    {
+      "code": "bachelor-ko",
+      "level": "bachelor",
+      "name": { "uz": "Bakalavr, koreys tilida", "ru": "Бакалавриат на корейском языке", "en": "Bachelor's, Korean track" },
+      "teach": ["ko"],
+      "fields": ["business", "it", "engineering", "science", "humanities", "social", "design", "media"],
+      "tuition": { "min": 3864000, "max": 5100000, "currency": "KRW", "per": "semester" },
+      "months": 48,
+      "fee": { "amount": 100000, "currency": "KRW" },
+      "min_grade": null,
+      "tests": [{ "test": "topik", "min": 3 }],
+      "tests_required": false,
+      "tests_note": {
+        "uz": "TOPIK 3 universitetning inglizcha sahifasidan. Sertifikat onlayn arizaning oxirgi kuniga 2 yildan oshmagan bo'lsin. TOPIK bo'lmasa, universitetning o'z koreys tili testida 3-darajani olish kerak: unga arizada yoziladi, faqat Seulda, universitetning o'zida topshiriladi (2026-yil mart qoidasi). TOPIK 3 yoki undan past daraja bilan kirganlarda yo'nalishga o'tish uchun qo'shimcha shartlar bor.",
+        "ru": "TOPIK 3 взят с английской страницы университета. Сертификат не старше 2 лет на последний день онлайн-подачи. Без TOPIK нужно сдать на 3-й уровень собственный тест университета: на него записываются в заявке и сдают только в самом университете в Сеуле (правила набора на март 2026). У поступивших с TOPIK 3 или ниже есть дополнительные условия перед переходом на специальность.",
+        "en": "TOPIK 3 is from the university's English page. The certificate must be no older than 2 years on the last day of online applications. Without TOPIK you must reach level 3 in the university's own Korean test: you sign up in the application and take it only at the university in Seoul (rules of March 2026). With TOPIK 3 or lower there are extra conditions before you enter your department."
+      },
+      "school_years": null,
+      "funds": { "amount": 20000000, "currency": "KRW" },
+      "docs": [
+        { "type": "application_form", "required": true },
+        { "type": "passport", "required": true, "note": { "uz": "Talaba ham, ota-onasi ham Koreya fuqarosi bo'lmasligi shart.", "ru": "Ни студент, ни его родители не должны быть гражданами Кореи.", "en": "Neither the student nor the parents may be Korean citizens." } },
+        { "type": "school_diploma", "required": true, "translate": ["ko", "en"], "note": { "uz": "Tarjima notarial, notarial nusxa 1 yildan eski bo'lmasin. Maktabni Koreyadan tashqarida bitirganlardan \"Certificate of Academic Verification\" ham so'raladi: apostil yetadimi, universitetdan so'rang.", "ru": "Перевод нотариальный, нотариальная копия не старше 1 года. От окончивших школу не в Корее просят ещё \"Certificate of Academic Verification\": хватит ли апостиля, спросите университет.", "en": "The translation must be notarised, a notarised copy no older than 1 year. Graduates of schools outside Korea also need a \"Certificate of Academic Verification\": ask the university if an apostille is enough." } },
+        { "type": "school_transcript", "required": true, "translate": ["ko", "en"], "note": { "uz": "Tarjima notarial.", "ru": "Перевод нотариальный.", "en": "The translation must be notarised." } },
+        { "type": "language_cert", "required": false, "note": { "uz": "Bo'lsa. Bo'lmasa, Seulda universitetning koreys tili testi topshiriladi.", "ru": "Если есть. Без него сдают тест университета по корейскому в Сеуле.", "en": "If you have one. Without it you take the university's Korean test in Seoul." } },
+        { "type": "bank_statement", "required": true, "later": true, "note": { "uz": "Kamida 20 mln von. Faqat qabul qilinganlardan, kontrakt to'liq to'langandan keyin so'raladi.", "ru": "Не менее 20 млн вон. Просят только у зачисленных, после полной оплаты учёбы.", "en": "At least KRW 20 million. Asked only from those admitted, after tuition is paid in full." } }
+      ],
+      "intakes": [
+        { "term": "2027-03", "open": "2026-10-08", "close": "2026-10-21", "docs_by": null, "result": "2026-12-07", "start": null, "sure": true },
+        { "term": "2027-09", "open": "2027-04-01", "close": "2027-04-14", "docs_by": null, "result": null, "start": null, "sure": false }
+      ],
+      "result_weeks": null,
+      "method": "portal",
+      "apply_url": "https://www.dongguk.edu/article/INTSTUNOTICE/detail/26766179",
+      "interview": "",
+      "scholarship": {
+        "uz": "Birinchi semestr kontraktiga chegirma: TOPIK 3 bilan 30%, TOPIK 4, 5 yoki 6 bilan 50%. Ikkinchi semestrdan TOPIK 5 yoki 6 bo'lgan talabalar uchun alohida stipendiya bor.",
+        "ru": "Скидка на первый семестр: TOPIK 3 даёт 30%, TOPIK 4, 5 или 6 даёт 50%. Со второго семестра есть отдельные стипендии для студентов с TOPIK 5 или 6.",
+        "en": "First-semester discount: 30% with TOPIK 3, 50% with TOPIK 4, 5 or 6. From the second semester there are separate awards for students with TOPIK 5 or 6."
+      },
+      "notes": {
+        "uz": "Mart uchun birinchi bosqich tugagan. O'tgan yili ikkinchi bosqich ham bo'lgan, e'loni 2-dekabrda chiqqan; bu yil bunday e'lonni topmadik, universitetdan hoziroq so'rang. Sentabr sanalari norasmiy saytdan: 2026-yilgi birinchi bosqich, bir yilga surilgan. Narx universitetning inglizcha sahifasidan, yili yozilmagan: gumanitar fanlar 3 864 000 von, tabiiy fanlar 4 482 000, muhandislik va san'at 5 100 000 (koreyslar uchun 2025-yilgi narxga yaqin). Birinchi semestrda 204 000 von qabul to'lovi ham bor. Teatr va tasviriy san'atning ariza to'lovi boshqa. Hujjatlar ro'yxati to'liq bo'lmasligi mumkin.",
+        "ru": "Первый этап на март завершён. В прошлом году был и второй этап, объявление вышло 2 декабря; в этом году мы такого объявления не нашли, сразу спросите университет. Даты на сентябрь: первый этап 2026 года с неофициального сайта, сдвинутый на год. Цена с английской страницы университета, год не указан: гуманитарные науки 3 864 000 вон, естественные 4 482 000, инженерия и искусство 5 100 000 (близко к цене 2025 года для корейцев). В первом семестре есть ещё вступительный взнос 204 000 вон. Для театра и изобразительного искусства сбор за заявку другой. Список документов может быть неполным.",
+        "en": "Round 1 for March is over. Last year there was a second round, announced on 2 December; we found no such notice this year, so ask the university at once. The September dates are round 1 of 2026 from an unofficial site, moved by a year. The price is from the university's English page, with no year: humanities KRW 3,864,000, sciences 4,482,000, engineering and arts 5,100,000 (close to the 2025 price for Korean students). The first semester adds a KRW 204,000 admission fee. Theatre and Fine Art have another application fee. The list of papers may not be complete."
+      },
+      "confidence": "secondary"
+    },
+    {
+      "code": "master",
+      "level": "master",
+      "name": { "uz": "Magistratura (General Graduate School)", "ru": "Магистратура (General Graduate School)", "en": "Master's (General Graduate School)" },
+      "teach": ["ko", "en"],
+      "fields": ["business", "it", "engineering", "science", "health", "humanities", "social", "design"],
+      "tuition": { "min": 5274000, "max": 6966000, "currency": "KRW", "per": "semester" },
+      "months": 24,
+      "fee": { "amount": 75000, "currency": "KRW" },
+      "min_grade": null,
+      "tests": [{ "test": "topik", "min": 3 }, { "test": "ielts", "min": 5.5 }, { "test": "toefl", "min": 71 }, { "test": "teps", "min": 327 }],
+      "tests_required": null,
+      "tests_note": {
+        "uz": "Shulardan bittasi yetarli, onlayn ariza tugaydigan kunga 2 yildan oshmagan bo'lsin. Gumanitar, ijtimoiy, tabiiy fanlar va muhandislikning ayrim yo'nalishlari hamda tibbiyot sertifikat so'ramaydi. Bu universitetning inglizcha sahifasidan, u eski bo'lishi mumkin: o'z yo'nalishingiz talabini universitetdan so'rang.",
+        "ru": "Достаточно одного из них, не старше 2 лет на последний день онлайн-подачи. Часть направлений гуманитарных, социальных, естественных наук и инженерии, а также медицина сертификата не просят. Это с английской страницы университета, она может быть старой: про своё направление спросите университет.",
+        "en": "One of these is enough, no older than 2 years on the last day of online applications. Some departments in humanities, social sciences, sciences and engineering, and all medical ones, ask for no certificate. This is from the university's English page, which may be old: ask the university about your department."
+      },
+      "school_years": null,
+      "funds": null,
+      "docs": [],
+      "intakes": [],
+      "result_weeks": null,
+      "method": "portal",
+      "apply_url": null,
+      "interview": "",
+      "scholarship": {
+        "uz": "Birinchi semestr kontraktiga chegirma: TOPIK 3 bilan 30%, TOPIK 4, 5 yoki 6 bilan 50%. IELTS 5.5, TOEFL 71 yoki New TEPS 327 bilan ham 50%.",
+        "ru": "Скидка на первый семестр: TOPIK 3 даёт 30%, TOPIK 4, 5 или 6 даёт 50%. IELTS 5.5, TOEFL 71 или New TEPS 327 тоже дают 50%.",
+        "en": "First-semester discount: 30% with TOPIK 3, 50% with TOPIK 4, 5 or 6. IELTS 5.5, TOEFL 71 or New TEPS 327 also gives 50%."
+      },
+      "notes": {
+        "uz": "Narx universitetning inglizcha sahifasidan, u eski bo'lishi mumkin, hozirgi narxni so'rang: gumanitar va ijtimoiy fanlar 5 274 000 von, tabiiy fanlar 6 118 000, muhandislik va san'at 6 966 000. Birinchi semestrda 1 047 000 von qabul to'lovi ham bor. 2027-yil muddatlarini, hujjatlar ro'yxatini va qaysi yo'nalishlar inglizcha o'qitilishini topa olmadik: universitetdan so'rang (+82 2 2260 3438).",
+        "ru": "Цена с английской страницы университета, она может быть старой, уточните нынешнюю: гуманитарные и социальные науки 5 274 000 вон, естественные 6 118 000, инженерия и искусство 6 966 000. В первом семестре платят ещё вступительный взнос 1 047 000 вон. Сроки на 2027 год, список документов и направления с обучением на английском найти не удалось: спросите университет (+82 2 2260 3438).",
+        "en": "The price is from the university's English page and may be old, so ask for the current one: humanities and social sciences KRW 5,274,000, sciences 6,118,000, engineering and arts 6,966,000. The first semester adds a KRW 1,047,000 admission fee. We could not find the 2027 dates, the list of papers or which departments teach in English: ask the university (+82 2 2260 3438)."
+      },
+      "confidence": "secondary"
+    }
+  ]
+}

@@ -1,0 +1,564 @@
+{
+  "slug": "skku",
+  "name": "Sungkyunkwan University",
+  "name_local": "성균관대학교",
+  "country": "KR",
+  "city": "Seoul",
+  "kind": "private",
+  "website": "https://www.skku.edu/",
+  "aliases": [
+    "skku",
+    "sungkyunkwan",
+    "sungkyunkwan universiteti",
+    "sungkyunkwan university",
+    "sung kyun kwan",
+    "sungkyunkvan",
+    "sungkyungkwan",
+    "sungkyungwan",
+    "sunkyunkvan",
+    "songyungvan",
+    "songgyungvan",
+    "sungkyun",
+    "seonggyungwan",
+    "сунгкюнкван",
+    "сунгкюнгван",
+    "сункюнкван",
+    "сонгюнгван",
+    "сонгюнкван",
+    "сонгунгван",
+    "сонгкюнкван",
+    "сунгкюнкван университети",
+    "университет сонгюнгван",
+    "университет сунгкюнкван",
+    "성균관",
+    "성균관대",
+    "성대",
+    "성균관대학교"
+  ],
+  "qs_rank": null,
+  "about": {
+    "uz": "Ikki kampusli xususiy universitet: gumanitar va ijtimoiy fanlar Seulda, tabiiy fanlar va muhandislik Suwon shahrida. O'z tarixini 1398-yildan boshlaydi.",
+    "ru": "Частный университет с двумя кампусами: гуманитарные и социальные науки в Сеуле, естественные науки и инженерия в городе Сувон. Ведёт свою историю с 1398 года.",
+    "en": "Private university with two campuses: humanities and social sciences in Seoul, natural sciences and engineering in Suwon. It traces its history back to 1398."
+  },
+  "accept": {"high": false},
+  "sources": [
+    {
+      "url": "https://www.timeshighereducation.com/cms-academic/sites/default/files/institution_downloads/2026-10/5.%20Undergraduate%20Admission%20Guide_2027%20Spring.pdf",
+      "title": "SKKU Undergraduate Admission Guide, 2027 Spring (PDF: the university's own guide, kept in its Times Higher Education profile): dates of both rounds, prices, fee, documents, language rules",
+      "official": true
+    },
+    {
+      "url": "https://admission-global.skku.edu/eng/etc/bbs_list.html?ctg_cd=Undergraduate",
+      "title": "Admission of international students: undergraduate notices (2027 Spring dates, scholarships)",
+      "official": true
+    },
+    {"url": "https://admission-global.skku.edu/eng/", "title": "Admission of international students: main page", "official": true},
+    {
+      "url": "https://koreansli.skku.edu/ksli_eng/program/regular_sw.do",
+      "title": "Korean Language Center: regular program, Suwon campus, 2027 sessions and price",
+      "official": true
+    },
+    {
+      "url": "https://koreansli.skku.edu/ksli_eng/program/regular.do",
+      "title": "Korean Language Center: regular program, Seoul campus, 2026 price and application fee",
+      "official": true
+    },
+    {
+      "url": "https://koreansli.skku.edu/ksli_jpn/regular/regular.do",
+      "title": "Korean Language Center (page in Japanese): regular program, Seoul campus, 2027 sessions",
+      "official": true
+    },
+    {
+      "url": "https://koreansli.skku.edu/ksli_chi/program/regular.do",
+      "title": "Korean Language Center (page in Chinese): regular program, Seoul campus, 2027 sessions",
+      "official": true
+    },
+    {
+      "url": "https://koreansli.skku.edu/ksli_eng/application/regular_g.do",
+      "title": "Korean Language Center: how to apply, documents and bank balance (older page)",
+      "official": true
+    },
+    {"url": "https://koreansli.skku.edu/ksli_eng/program/visa.do", "title": "Korean Language Center: D-4 visa", "official": true},
+    {
+      "url": "https://koreansli.skku.edu/_res/ksli/etc/brochure_eng_25.pdf",
+      "title": "Korean Language Center: brochure 2025 (PDF), application fee in 2025",
+      "official": true
+    },
+    {
+      "url": "https://www.timeshighereducation.com/sites/default/files/institution_downloads/pride_with_skku01.06v.pdf",
+      "title": "SKKU brochure (PDF, older, no date): TOPIK 3, TOEFL iBT 80, IELTS 5.5",
+      "official": true
+    },
+    {
+      "url": "https://sscience.skku.edu/eng_sscience/admnissions/undergraduate.do",
+      "title": "SKKU College of Social Sciences: undergraduate admission (older page): TOPIK 3",
+      "official": true
+    },
+    {
+      "url": "https://oiss.skku.edu/oiss/notice.do?mode=download&articleNo=187618&attachNo=160334",
+      "title": "SKKU: choosing a major from Exploratory Studies, IELTS 6.5 or TOEFL 80 for English-taught majors",
+      "official": true
+    },
+    {
+      "url": "https://www.studyu.org/en/university-skku",
+      "title": "StudyU: Sungkyunkwan University, last day of the second round for March 2027, engineering in English, English scores, scholarships",
+      "official": false
+    }
+  ],
+  "checked_at": "2026-12-22",
+  "programs": [
+    {
+      "code": "language-suwon",
+      "level": "language",
+      "name": {"uz": "Koreys tili kursi, Suwon kampusi", "ru": "Курс корейского языка, кампус в Сувоне", "en": "Korean language course, Suwon campus"},
+      "teach": ["ko"],
+      "fields": [],
+      "tuition": {"min": 1550000, "max": 1550000, "currency": "KRW", "per": "term", "year": 2027},
+      "months": null,
+      "fee": {"amount": 80000, "currency": "KRW"},
+      "min_grade": null,
+      "tests": [],
+      "tests_required": false,
+      "tests_note": {
+        "uz": "Hujjatlar ro'yxatida til sertifikati yo'q. Ariza bilan Pre-test shakli to'ldiriladi, daraja kurs oldidan test bilan aniqlanadi (bahorgi kurs uchun 2027-yil 4-martda).",
+        "ru": "В списке документов языкового сертификата нет. С заявлением заполняют форму Pre-test, уровень определяют тестом перед курсом (для весеннего курса 4 марта 2027).",
+        "en": "The list of documents has no language certificate. You fill in a Pre-test form with the application; a placement test before the course sets your level (4 March 2027 for the spring course)."
+      },
+      "school_years": null,
+      "funds": {"amount": 10000000, "currency": "KRW"},
+      "docs": [
+        {
+          "type": "application_form",
+          "required": true,
+          "note": {
+            "uz": "Onlayn ariza va Pre-test shakli to'ldiriladi.",
+            "ru": "Заполняют онлайн-заявление и форму Pre-test.",
+            "en": "You fill in the online application and the Pre-test form."
+          }
+        },
+        {"type": "passport", "required": true, "note": {"uz": "Nusxasi.", "ru": "Копия.", "en": "A copy."}},
+        {
+          "type": "school_diploma",
+          "required": true,
+          "apostille": true,
+          "translate": ["ko"],
+          "original": true,
+          "note": {
+            "uz": "Oxirgi o'qigan joyingiz hujjatlari. Apostil arizadan oldingi 6 oy ichida qo'yilgan bo'lsin, o'rniga Koreya konsulligi tasdig'i ham bo'ladi. Tarjima notarial, uning nusxasi o'tmaydi. Inglizcha tarjima yetadimi, markazdan so'rang.",
+            "ru": "Документы с последнего места учёбы. Апостиль поставлен не раньше чем за 6 месяцев до подачи, подойдёт и заверение консульства Кореи. Перевод нотариальный, его копию не принимают. Хватит ли перевода на английский, спросите в центре.",
+            "en": "Papers from the last place you studied. The apostille must be no older than 6 months when you apply; a Korean consulate's confirmation will do instead. The translation must be notarised, a copy of it does not count. Ask the centre if an English translation is enough."
+          }
+        },
+        {
+          "type": "bank_statement",
+          "required": true,
+          "note": {
+            "uz": "Kamida 10 000 000 von yoki shunga teng pul, oxirgi 30 kundagi holat. Hisob o'zingizning yoki ota-onangizning nomida bo'lishi mumkin.",
+            "ru": "Не меньше 10 000 000 вон или равная сумма, состояние счёта за последние 30 дней. Счёт может быть на ваше имя или на имя родителя.",
+            "en": "At least KRW 10,000,000 or the same in another currency, as it stood within the last 30 days. The account may be yours or a parent's."
+          }
+        },
+        {
+          "type": "birth_certificate",
+          "required": true,
+          "translate": ["ko"],
+          "note": {
+            "uz": "O'zbekiston fuqarolaridan so'raladi: o'qish pulini ota-onangiz to'lashini isbotlaydi. O'rniga oila tarkibi haqida ma'lumotnoma ham bo'ladi. Tarjima notarial.",
+            "ru": "Просят у граждан Узбекистана: подтверждает, что за учёбу платят родители. Подойдёт и справка о составе семьи. Перевод нотариальный.",
+            "en": "Asked from citizens of Uzbekistan: it helps prove that your parents pay for your studies. A family relation certificate will do instead. The translation must be notarised."
+          }
+        },
+        {
+          "type": "parents_passport",
+          "required": true,
+          "note": {
+            "uz": "O'zbekiston fuqarolaridan so'raladi: ota-onangiz pasporti yoki ID kartasi nusxasi.",
+            "ru": "Просят у граждан Узбекистана: копия паспортов или ID-карт родителей.",
+            "en": "Asked from citizens of Uzbekistan: a copy of your parents' passports or ID cards."
+          }
+        },
+        {
+          "type": "parents_income",
+          "required": true,
+          "translate": ["ko"],
+          "note": {
+            "uz": "O'zbekiston fuqarolaridan so'raladi: ota-onangizning ish joyidan va daromadi haqida ma'lumotnomalar. Tarjima notarial.",
+            "ru": "Просят у граждан Узбекистана: справки о работе и о доходе родителей. Перевод нотариальный.",
+            "en": "Asked from citizens of Uzbekistan: your parents' employment and income certificates. The translation must be notarised."
+          }
+        }
+      ],
+      "intakes": [
+        {"term": "2027-03", "open": "2026-12-07", "close": "2027-01-22", "docs_by": null, "result": null, "start": "2027-03-08", "sure": true},
+        {"term": "2027-06", "open": "2027-03-15", "close": "2027-04-30", "docs_by": null, "result": null, "start": "2027-06-07", "sure": true},
+        {"term": "2027-09", "open": "2027-06-14", "close": "2027-07-30", "docs_by": null, "result": null, "start": "2027-09-06", "sure": true},
+        {"term": "2027-12", "open": "2027-09-08", "close": "2027-10-29", "docs_by": null, "result": null, "start": "2027-12-06", "sure": true}
+      ],
+      "result_weeks": null,
+      "method": "portal",
+      "apply_url": "https://koreansli.skku.edu/ksli_eng/application/regular_g.do",
+      "interview": "",
+      "scholarship": null,
+      "notes": {
+        "uz": "Bir kurs 10 hafta. Narx 2027-yil bahoridan, 2026-yilda 1 500 000 von edi. D-4 viza uchun kamida 2 ta kursga yozilish shart. Kurs puli qabul qilinganingizdan keyin Flywire orqali to'lanadi. Ariza to'lovini faqat yangi talabalar to'laydi, u qaytarilmaydi. Vizasi uzoqroq chiqadigan davlatlar (Nepal, Mongoliya, Myanma, Bangladesh, Vyetnam) uchun bahorgi ariza 31-dekabrda yopiladi, O'zbekiston bu ro'yxatda yo'q. Hujjatlar talabi markazning eskiroq sahifasidan, topshirishdan oldin tekshiring.",
+        "ru": "Один курс длится 10 недель. Цена действует с весны 2027, в 2026 году была 1 500 000 вон. Для визы D-4 нужно записаться минимум на 2 курса. Учёбу оплачивают через Flywire после зачисления. Сбор за заявление платят только новые студенты, его не возвращают. Для стран, где визу ждут дольше (Непал, Монголия, Мьянма, Бангладеш, Вьетнам), приём на весну закрывается 31 декабря, Узбекистана в этом списке нет. Требования к документам взяты со старой страницы центра, проверьте их перед подачей.",
+        "en": "A term is 10 weeks. The price applies from spring 2027; in 2026 it was KRW 1,500,000. For a D-4 visa you must sign up for at least 2 terms. Tuition is paid through Flywire after you are accepted. Only new students pay the application fee; it is not refunded. For countries where the visa takes longer (Nepal, Mongolia, Myanmar, Bangladesh, Vietnam) the spring deadline is 31 December; Uzbekistan is not on that list. The document rules come from an older page of the centre, so check them before you apply."
+      },
+      "confidence": "official"
+    },
+    {
+      "code": "language-seoul",
+      "level": "language",
+      "name": {"uz": "Koreys tili kursi, Seul kampusi", "ru": "Курс корейского языка, кампус в Сеуле", "en": "Korean language course, Seoul campus"},
+      "teach": ["ko"],
+      "fields": [],
+      "tuition": {"min": 1780000, "max": 1780000, "currency": "KRW", "per": "term", "year": 2026},
+      "months": null,
+      "fee": {"amount": 80000, "currency": "KRW"},
+      "min_grade": null,
+      "tests": [],
+      "tests_required": false,
+      "tests_note": {
+        "uz": "Hujjatlar ro'yxatida til sertifikati yo'q. Ariza bilan Pre-test shakli to'ldiriladi.",
+        "ru": "В списке документов языкового сертификата нет. С заявлением заполняют форму Pre-test.",
+        "en": "The list of documents has no language certificate. You fill in a Pre-test form with the application."
+      },
+      "school_years": null,
+      "funds": {"amount": 10000000, "currency": "KRW"},
+      "docs": [
+        {
+          "type": "application_form",
+          "required": true,
+          "note": {
+            "uz": "Onlayn ariza va Pre-test shakli to'ldiriladi.",
+            "ru": "Заполняют онлайн-заявление и форму Pre-test.",
+            "en": "You fill in the online application and the Pre-test form."
+          }
+        },
+        {"type": "passport", "required": true, "note": {"uz": "Nusxasi.", "ru": "Копия.", "en": "A copy."}},
+        {
+          "type": "school_diploma",
+          "required": true,
+          "apostille": true,
+          "translate": ["ko"],
+          "original": true,
+          "note": {
+            "uz": "Oxirgi o'qigan joyingiz hujjatlari. Apostil arizadan oldingi 6 oy ichida qo'yilgan bo'lsin, o'rniga Koreya konsulligi tasdig'i ham bo'ladi. Tarjima notarial, uning nusxasi o'tmaydi. Inglizcha tarjima yetadimi, markazdan so'rang.",
+            "ru": "Документы с последнего места учёбы. Апостиль поставлен не раньше чем за 6 месяцев до подачи, подойдёт и заверение консульства Кореи. Перевод нотариальный, его копию не принимают. Хватит ли перевода на английский, спросите в центре.",
+            "en": "Papers from the last place you studied. The apostille must be no older than 6 months when you apply; a Korean consulate's confirmation will do instead. The translation must be notarised, a copy of it does not count. Ask the centre if an English translation is enough."
+          }
+        },
+        {
+          "type": "bank_statement",
+          "required": true,
+          "note": {
+            "uz": "Kamida 10 000 000 von yoki shunga teng pul, oxirgi 30 kundagi holat. Hisob o'zingizning yoki ota-onangizning nomida bo'lishi mumkin.",
+            "ru": "Не меньше 10 000 000 вон или равная сумма, состояние счёта за последние 30 дней. Счёт может быть на ваше имя или на имя родителя.",
+            "en": "At least KRW 10,000,000 or the same in another currency, as it stood within the last 30 days. The account may be yours or a parent's."
+          }
+        },
+        {
+          "type": "birth_certificate",
+          "required": true,
+          "translate": ["ko"],
+          "note": {
+            "uz": "O'zbekiston fuqarolaridan so'raladi: o'qish pulini ota-onangiz to'lashini isbotlaydi. O'rniga oila tarkibi haqida ma'lumotnoma ham bo'ladi. Tarjima notarial.",
+            "ru": "Просят у граждан Узбекистана: подтверждает, что за учёбу платят родители. Подойдёт и справка о составе семьи. Перевод нотариальный.",
+            "en": "Asked from citizens of Uzbekistan: it helps prove that your parents pay for your studies. A family relation certificate will do instead. The translation must be notarised."
+          }
+        },
+        {
+          "type": "parents_passport",
+          "required": true,
+          "note": {
+            "uz": "O'zbekiston fuqarolaridan so'raladi: ota-onangiz pasporti yoki ID kartasi nusxasi.",
+            "ru": "Просят у граждан Узбекистана: копия паспортов или ID-карт родителей.",
+            "en": "Asked from citizens of Uzbekistan: a copy of your parents' passports or ID cards."
+          }
+        },
+        {
+          "type": "parents_income",
+          "required": true,
+          "translate": ["ko"],
+          "note": {
+            "uz": "O'zbekiston fuqarolaridan so'raladi: ota-onangizning ish joyidan va daromadi haqida ma'lumotnomalar. Tarjima notarial.",
+            "ru": "Просят у граждан Узбекистана: справки о работе и о доходе родителей. Перевод нотариальный.",
+            "en": "Asked from citizens of Uzbekistan: your parents' employment and income certificates. The translation must be notarised."
+          }
+        }
+      ],
+      "intakes": [
+        {"term": "2027-03", "open": "2026-12-07", "close": "2027-01-22", "docs_by": null, "result": null, "start": "2027-03-08", "sure": true},
+        {"term": "2027-06", "open": "2027-03-15", "close": "2027-04-30", "docs_by": null, "result": null, "start": "2027-06-07", "sure": true},
+        {"term": "2027-09", "open": "2027-06-14", "close": "2027-07-30", "docs_by": null, "result": null, "start": "2027-09-06", "sure": true},
+        {"term": "2027-12", "open": "2027-09-08", "close": "2027-10-29", "docs_by": null, "result": null, "start": "2027-12-06", "sure": true}
+      ],
+      "result_weeks": null,
+      "method": "portal",
+      "apply_url": "https://koreansli.skku.edu/ksli_eng/application/regular_g.do",
+      "interview": "",
+      "scholarship": null,
+      "notes": {
+        "uz": "Bir kurs taxminan 10 hafta, bahorgisi 2027-yil 8-mart – 17-may. 2027-yil sanalari markazning yaponcha va xitoycha sahifalaridan olingan, inglizchasida hali 2026-yil turibdi. Narx 2026-yil uchun, 2027-yilgisini topa olmadik. Suwonda narx bahordan 50 000 von oshadi. Ariza to'lovini faqat yangi talabalar to'laydi, u qaytarilmaydi. D-4 viza uchun kamida 2 ta kursga yozilish shart. Hujjatlar talabi markazning eskiroq sahifasidan, topshirishdan oldin tekshiring.",
+        "ru": "Один курс длится около 10 недель, весенний идёт 8 марта – 17 мая 2027. Даты 2027 года взяты с японской и китайской страниц центра, на английской пока стоит 2026 год. Цена за 2026 год, на 2027 мы её не нашли. В Сувоне с весны она вырастет на 50 000 вон. Сбор за заявление платят только новые студенты, его не возвращают. Для визы D-4 нужно записаться минимум на 2 курса. Требования к документам взяты со старой страницы центра, проверьте их перед подачей.",
+        "en": "A term is about 10 weeks; the spring one runs 8 March – 17 May 2027. The 2027 dates come from the centre's Japanese and Chinese pages; the English page still shows 2026. The price is for 2026; we did not find the one for 2027, and in Suwon it goes up by KRW 50,000 from spring. Only new students pay the application fee; it is not refunded. For a D-4 visa you must sign up for at least 2 terms. The document rules come from an older page of the centre, so check them before you apply."
+      },
+      "confidence": "official"
+    },
+    {
+      "code": "bachelor-ko",
+      "level": "bachelor",
+      "name": {"uz": "Bakalavr, koreys tilida", "ru": "Бакалавриат на корейском языке", "en": "Bachelor's, Korean track"},
+      "teach": ["ko"],
+      "fields": ["humanities", "social", "business", "science", "engineering", "it", "media", "design", "sport"],
+      "majors": [
+        "Humanities",
+        "Social Sciences",
+        "Business Administration",
+        "Natural Sciences",
+        "Engineering",
+        "Sport Science",
+        "Film, Television and Multimedia",
+        "Fashion Design",
+        "Theatre",
+        "Exploratory Studies"
+      ],
+      "tuition": {"min": 5380000, "max": 7219000, "currency": "KRW", "per": "semester", "year": 2026},
+      "months": null,
+      "fee": {"amount": 150000, "currency": "KRW"},
+      "min_grade": null,
+      "tests": [{"test": "topik", "min": 4}],
+      "tests_required": true,
+      "tests_note": {
+        "uz": "Koreys tilini hujjatlar muddatigacha isbotlash shart. Qo'llanmaning biz ko'rgan qismida TOPIK 4, eski buklet va bir fakultet sahifasida TOPIK 3 yozilgan: o'z yo'nalishingiznikini qo'llanmadan qarang. TOPIKsiz kuchli abituriyentga shartli taklif (Preliminary Admission Offer) berilishi mumkin: 2 yil ichida TOPIK 4 olib, o'sha yo'nalishga qayta topshirasiz. Bitirish uchun TOPIK 5 kerak.",
+        "ru": "Корейский нужно подтвердить до срока подачи документов. В той части правил, что мы видели, указан TOPIK 4, в старом буклете и на странице одного факультета TOPIK 3: уровень для своей специальности смотрите в правилах. Сильным абитуриентам без TOPIK могут дать условное предложение (Preliminary Admission Offer): за 2 года сдаёте TOPIK 4 и снова подаёте туда же. Для выпуска нужен TOPIK 5.",
+        "en": "You must prove your Korean by the document deadline. The part of the guide we saw names TOPIK 4; an old brochure and one college's page say TOPIK 3. Look up the level for your major in the guide. Strong applicants without TOPIK may get a Preliminary Admission Offer: pass TOPIK 4 within 2 years and apply to the same major again. You need TOPIK 5 to graduate."
+      },
+      "school_years": null,
+      "funds": null,
+      "docs": [
+        {
+          "type": "application_form",
+          "required": true,
+          "note": {
+            "uz": "Onlayn to'ldiriladi. Shundan keyin hujjatlar universitetga oxirgi kuni soat 13:00 gacha (Toshkent vaqti) yetib borishi kerak, ular qaytarilmaydi.",
+            "ru": "Заполняют онлайн. Потом документы должны прийти в университет до 13:00 последнего дня (время Ташкента), их не возвращают.",
+            "en": "Filled in online. After that the papers must reach the university by 13:00 Tashkent time on the last day; they are not returned."
+          }
+        },
+        {
+          "type": "passport",
+          "required": true,
+          "note": {
+            "uz": "Rangli nusxasi. Ariza kunida amal qilishi kerak.",
+            "ru": "Цветная копия. Должен действовать в день подачи.",
+            "en": "A colour copy. It must be valid on the day you apply."
+          }
+        },
+        {"type": "parents_passport", "required": true, "note": {"uz": "Rangli nusxasi.", "ru": "Цветная копия.", "en": "A colour copy."}},
+        {
+          "type": "family_certificate",
+          "required": true,
+          "translate": ["en", "ko"],
+          "note": {
+            "uz": "Ota-onangiz kimligini ko'rsatadi, tarjimasi bilan. AQSh fuqarolari uchun tug'ilganlik guvohnomasi yetadi deyilgan, O'zbekiston uchun ham shundaymi, universitetdan so'rang.",
+            "ru": "Показывает, кто ваши родители, нужен с переводом. Для граждан США указано свидетельство о рождении; подойдёт ли оно из Узбекистана, спросите университет.",
+            "en": "Shows who your parents are; a translation is needed. For US citizens the university names a birth certificate; ask whether one from Uzbekistan will do."
+          }
+        },
+        {
+          "type": "school_diploma",
+          "required": true,
+          "apostille": true,
+          "translate": ["en", "ko"],
+          "original": true,
+          "note": {
+            "uz": "Asl nusxasi kerak. Oxirgi 3 oyda berilgan hujjatlar tavsiya etiladi. Tarjimani davlat idorasi yoki akkreditatsiyaga ega tashkilot tasdiqlaydi, o'zingiz yoki qarindoshingiz qilgan tarjima o'tmaydi.",
+            "ru": "Нужен оригинал. Советуют документы, выданные за последние 3 месяца. Перевод заверяет госорган или аккредитованная организация, перевод, сделанный вами или родственником, не принимают.",
+            "en": "The original is needed. Papers issued within the last 3 months are recommended. The translation is certified by a state or accredited body; one made by you or a relative does not count."
+          }
+        },
+        {
+          "type": "school_transcript",
+          "required": true,
+          "apostille": true,
+          "translate": ["en", "ko"],
+          "original": true,
+          "note": {
+            "uz": "Attestat bilan bir xil talab: asl nusxa, apostil, tasdiqlangan tarjima.",
+            "ru": "Требования те же, что к аттестату: оригинал, апостиль, заверенный перевод.",
+            "en": "The same rules as for the certificate: original, apostille, certified translation."
+          }
+        },
+        {
+          "type": "language_cert",
+          "required": true,
+          "original": true,
+          "note": {
+            "uz": "TOPIK natijasi. Topshirish kunida amal qilishi kerak.",
+            "ru": "Результат TOPIK. Должен действовать в день подачи.",
+            "en": "Your TOPIK result. It must be valid on the day you hand it in."
+          }
+        }
+      ],
+      "intakes": [
+        {
+          "term": "2027-03",
+          "open": "2026-08-12",
+          "close": "2026-08-21",
+          "docs_by": "2026-09-04",
+          "result": "2026-10-23",
+          "start": "2027-03-01",
+          "sure": true
+        },
+        {
+          "term": "2027-03",
+          "open": "2026-11-04",
+          "close": "2026-11-13",
+          "docs_by": "2026-11-27",
+          "result": "2027-01-08",
+          "start": "2027-03-01",
+          "sure": true
+        },
+        {"term": "2027-09", "open": null, "close": null, "docs_by": null, "result": null, "start": null, "sure": false}
+      ],
+      "result_weeks": null,
+      "method": "portal",
+      "apply_url": "https://admission-global.skku.edu/eng/",
+      "interview": "",
+      "scholarship": {
+        "uz": "Birinchi semestr kontraktiga chegirma: TOPIK 6 bilan 100%, TOPIK 5 bilan 50%. U Koreyadan tashqarida maktab bitirganlar uchun. Yana Global Leader stipendiyasi bor: Global Economics, Global Business Administration va Biomedical Engineering'ga eng yuqori natija bilan kirganlarga. Universitet uni qaysi davlatlar fuqarolari olishi mumkinligi ro'yxatini e'lon qiladi, unda O'zbekiston bormi, ko'ra olmadik.",
+        "ru": "Скидка на первый семестр: TOPIK 6 даёт 100%, TOPIK 5 даёт 50%. Она для тех, кто окончил школу за пределами Кореи. Есть и стипендия Global Leader: для поступивших с самыми высокими результатами на Global Economics, Global Business Administration и Biomedical Engineering. Университет публикует список стран, чьи граждане могут её получить; есть ли в нём Узбекистан, мы не увидели.",
+        "en": "First-semester discount: 100% with TOPIK 6, 50% with TOPIK 5. It is for those who finished school outside Korea. There is also the Global Leader scholarship for the highest-scoring entrants to Global Economics, Global Business Administration and Biomedical Engineering. The university publishes a list of countries whose citizens can get it; we could not see whether Uzbekistan is on it."
+      },
+      "notes": {
+        "uz": "Narx qo'llanmadan: 2026-yil birinchi semestri bo'yicha, ichida 198 000 von kirish to'lovi bor. Gumanitar, ijtimoiy fanlar va biznes 5 380 000 von, tabiiy fanlar va sport 6 212 000, muhandislik, kino, moda va teatr 6 990 000, Exploratory Studies 7 219 000 (unga faqat shartli taklifi borlar topshiradi). Shartli taklif bilan qayta ariza 30 000 von. 2027-yil martga ikki bosqich bo'lgan, ikkalasi ham yopilgan: 12–21-avgust va 4–13-noyabr (oxirgi kun StudyU saytidan). Sentabr sanalarini va bankda qancha pul ko'rsatish kerakligini topa olmadik.",
+        "ru": "Цена из правил приёма: по первому семестру 2026 года, в ней 198 000 вон вступительного взноса. Гуманитарные, социальные науки и бизнес 5 380 000 вон, естественные науки и спорт 6 212 000, инженерия, кино, мода и театр 6 990 000, Exploratory Studies 7 219 000 (туда подают только с условным предложением). Повторная подача с ним стоит 30 000 вон. На март 2027 было два этапа, оба закрыты: 12–21 августа и 4–13 ноября (последний день взят с сайта StudyU). Даты на сентябрь и сумму на счёте в банке мы не нашли.",
+        "en": "Prices are from the guide: first semester of 2026, including a KRW 198,000 entrance fee. Humanities, social sciences and business 5,380,000, natural sciences and sport 6,212,000, engineering, film, fashion and theatre 6,990,000, Exploratory Studies 7,219,000 (only for those with a Preliminary Admission Offer). Applying again with that offer costs KRW 30,000. March 2027 had two rounds, both closed: 12–21 August and 4–13 November (the last day is from the StudyU site). We did not find the September dates or the bank balance to show."
+      },
+      "confidence": "secondary"
+    },
+    {
+      "code": "bachelor-en",
+      "level": "bachelor",
+      "name": {"uz": "Bakalavr, ingliz tilida", "ru": "Бакалавриат на английском языке", "en": "Bachelor's, English track"},
+      "teach": ["en"],
+      "fields": ["engineering"],
+      "tuition": {"min": 6990000, "max": 8264000, "currency": "KRW", "per": "semester", "year": 2026},
+      "months": null,
+      "fee": {"amount": 150000, "currency": "KRW"},
+      "min_grade": null,
+      "tests": [],
+      "tests_required": null,
+      "tests_note": {
+        "uz": "Ingliz tili sertifikati shart (TOEFL iBT, IELTS, TEPS yoki TOEIC). StudyU saytiga ko'ra, ariza uchun eng past ball belgilanmagan, universitetning bir sahifasida esa ball yo'nalishga bog'liq deyilgan: qo'llanmadan tekshiring. Taqqoslash uchun: Exploratory Studies'dan ingliz tilidagi yo'nalishga o'tishga IELTS 6.5 yoki TOEFL iBT 4.5 (eski shkalada 80) kerak.",
+        "ru": "Сертификат по английскому обязателен (TOEFL iBT, IELTS, TEPS или TOEIC). По данным StudyU, минимальный балл для подачи не установлен, а на одной из страниц университета сказано, что он зависит от специальности: проверьте в правилах. Для сравнения: для перехода из Exploratory Studies на специальность на английском нужен IELTS 6.5 или TOEFL iBT 4.5 (80 по старой шкале).",
+        "en": "An English certificate is a must (TOEFL iBT, IELTS, TEPS or TOEIC). According to StudyU, no minimum score is set for applying, but a page of the university says it depends on the major: check the guide. For comparison: moving from Exploratory Studies to an English-taught major takes IELTS 6.5 or TOEFL iBT 4.5 (80 on the old scale)."
+      },
+      "school_years": null,
+      "funds": null,
+      "docs": [
+        {
+          "type": "application_form",
+          "required": true,
+          "note": {
+            "uz": "Onlayn to'ldiriladi. Shundan keyin hujjatlar universitetga oxirgi kuni soat 13:00 gacha (Toshkent vaqti) yetib borishi kerak, ular qaytarilmaydi.",
+            "ru": "Заполняют онлайн. Потом документы должны прийти в университет до 13:00 последнего дня (время Ташкента), их не возвращают.",
+            "en": "Filled in online. After that the papers must reach the university by 13:00 Tashkent time on the last day; they are not returned."
+          }
+        },
+        {
+          "type": "passport",
+          "required": true,
+          "note": {
+            "uz": "Rangli nusxasi. Ariza kunida amal qilishi kerak.",
+            "ru": "Цветная копия. Должен действовать в день подачи.",
+            "en": "A colour copy. It must be valid on the day you apply."
+          }
+        },
+        {"type": "parents_passport", "required": true, "note": {"uz": "Rangli nusxasi.", "ru": "Цветная копия.", "en": "A colour copy."}},
+        {
+          "type": "family_certificate",
+          "required": true,
+          "translate": ["en", "ko"],
+          "note": {
+            "uz": "Ota-onangiz kimligini ko'rsatadi, tarjimasi bilan. AQSh fuqarolari uchun tug'ilganlik guvohnomasi yetadi deyilgan, O'zbekiston uchun ham shundaymi, universitetdan so'rang.",
+            "ru": "Показывает, кто ваши родители, нужен с переводом. Для граждан США указано свидетельство о рождении; подойдёт ли оно из Узбекистана, спросите университет.",
+            "en": "Shows who your parents are; a translation is needed. For US citizens the university names a birth certificate; ask whether one from Uzbekistan will do."
+          }
+        },
+        {
+          "type": "school_diploma",
+          "required": true,
+          "apostille": true,
+          "translate": ["en", "ko"],
+          "original": true,
+          "note": {
+            "uz": "Asl nusxasi kerak. Oxirgi 3 oyda berilgan hujjatlar tavsiya etiladi. Tarjimani davlat idorasi yoki akkreditatsiyaga ega tashkilot tasdiqlaydi, o'zingiz yoki qarindoshingiz qilgan tarjima o'tmaydi.",
+            "ru": "Нужен оригинал. Советуют документы, выданные за последние 3 месяца. Перевод заверяет госорган или аккредитованная организация, перевод, сделанный вами или родственником, не принимают.",
+            "en": "The original is needed. Papers issued within the last 3 months are recommended. The translation is certified by a state or accredited body; one made by you or a relative does not count."
+          }
+        },
+        {
+          "type": "school_transcript",
+          "required": true,
+          "apostille": true,
+          "translate": ["en", "ko"],
+          "original": true,
+          "note": {
+            "uz": "Attestat bilan bir xil talab: asl nusxa, apostil, tasdiqlangan tarjima.",
+            "ru": "Требования те же, что к аттестату: оригинал, апостиль, заверенный перевод.",
+            "en": "The same rules as for the certificate: original, apostille, certified translation."
+          }
+        },
+        {
+          "type": "language_cert",
+          "required": true,
+          "original": true,
+          "note": {
+            "uz": "Rasmiy natijaning asl nusxasi: TOEFL iBT, IELTS, TEPS yoki TOEIC. Ariza qabuli boshlangan kunda 2 yildan eski bo'lmasin va topshirish kunida amal qilsin. TOEFL MyBest va IELTS One Skill Retake natijalari o'tmaydi.",
+            "ru": "Оригинал официального результата: TOEFL iBT, IELTS, TEPS или TOEIC. Не старше 2 лет на день начала приёма и действует в день подачи. Результаты TOEFL MyBest и IELTS One Skill Retake не принимают.",
+            "en": "The original official score report: TOEFL iBT, IELTS, TEPS or TOEIC. No older than 2 years on the day applications open, and valid on the day you hand it in. TOEFL MyBest and IELTS One Skill Retake scores do not count."
+          }
+        }
+      ],
+      "intakes": [
+        {
+          "term": "2027-03",
+          "open": "2026-08-12",
+          "close": "2026-08-21",
+          "docs_by": "2026-09-04",
+          "result": "2026-10-23",
+          "start": "2027-03-01",
+          "sure": true
+        },
+        {
+          "term": "2027-03",
+          "open": "2026-11-04",
+          "close": "2026-11-13",
+          "docs_by": "2026-11-27",
+          "result": "2027-01-08",
+          "start": "2027-03-01",
+          "sure": true
+        },
+        {"term": "2027-09", "open": null, "close": null, "docs_by": null, "result": null, "start": null, "sure": false}
+      ],
+      "result_weeks": null,
+      "method": "portal",
+      "apply_url": "https://admission-global.skku.edu/eng/",
+      "interview": "",
+      "scholarship": {
+        "uz": "Birinchi semestr kontraktiga chegirma: IELTS 8.0 yoki TOEFL iBT 110 bilan 100%, IELTS 7.0 yoki TOEFL iBT 95 bilan 50% (qo'llanmadan tekshiring). Global Leader: Global Economics, Global Business Administration va Biomedical Engineering'ga eng yuqori natija bilan kirganlarga butun o'qish davrida 50%, o'rtacha baho 3.5 dan tushmasa. Universitet uni qaysi davlatlar fuqarolari olishi mumkinligi ro'yxatini e'lon qiladi, unda O'zbekiston bormi, ko'ra olmadik.",
+        "ru": "Скидка на первый семестр: IELTS 8.0 или TOEFL iBT 110 даёт 100%, IELTS 7.0 или TOEFL iBT 95 даёт 50% (проверьте в правилах). Global Leader: 50% на весь срок учёбы поступившим с самыми высокими результатами на Global Economics, Global Business Administration и Biomedical Engineering, если средний балл не ниже 3.5. Университет публикует список стран, чьи граждане могут её получить; есть ли в нём Узбекистан, мы не увидели.",
+        "en": "First-semester discount: 100% with IELTS 8.0 or TOEFL iBT 110, 50% with IELTS 7.0 or TOEFL iBT 95 (check this in the guide). Global Leader: 50% for the whole programme for the highest-scoring entrants to Global Economics, Global Business Administration and Biomedical Engineering, as long as the average stays at 3.5 or higher. The university publishes a list of countries whose citizens can get it; we could not see whether Uzbekistan is on it."
+      },
+      "notes": {
+        "uz": "Narx qo'llanmadan: 2026-yil birinchi semestri bo'yicha, ichida 198 000 von kirish to'lovi bor. StudyU saytiga ko'ra, muhandislikni ingliz tilida o'qish mumkin: 6 990 000 von. Qo'llanmadagi eng baland narx Global Business Administration'da, 8 264 000, Global Economics 7 412 000. Bu ikkisi ingliz tilidami va yana qaysi yo'nalishlar ingliz tilida, ko'ra olmadik: topshirishdan oldin so'rang. 2027-yil martga ikki bosqich bo'lgan, ikkalasi ham yopilgan: 12–21-avgust va 4–13-noyabr (oxirgi kun StudyU saytidan). Sentabr sanalarini va bankda qancha pul ko'rsatish kerakligini topa olmadik.",
+        "ru": "Цена из правил приёма: по первому семестру 2026 года, в ней 198 000 вон вступительного взноса. По данным StudyU, на английском можно изучать инженерию: 6 990 000 вон. Самая высокая цена в правилах у Global Business Administration, 8 264 000, Global Economics стоит 7 412 000. Преподают ли их на английском и какие ещё есть специальности на английском, мы не увидели: спросите до подачи. На март 2027 было два этапа, оба закрыты: 12–21 августа и 4–13 ноября (последний день взят с сайта StudyU). Даты на сентябрь и сумму на счёте в банке мы не нашли.",
+        "en": "Prices are from the guide: first semester of 2026, including a KRW 198,000 entrance fee. StudyU says engineering can be studied in English: 6,990,000. The highest price in the guide is Global Business Administration, 8,264,000; Global Economics is 7,412,000. Whether these two are taught in English, and which other majors are, we could not see: ask before you apply. March 2027 had two rounds, both closed: 12–21 August and 4–13 November (the last day is from the StudyU site). We did not find the September dates or the bank balance to show."
+      },
+      "confidence": "secondary"
+    }
+  ]
+}

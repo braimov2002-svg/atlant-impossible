@@ -63,7 +63,12 @@ createServer((req, res) => {
 const give = (hand, work, seconds) =>
   new Promise((done, no) => {
     const id = ++last;
-    const late = setTimeout(() => (waiting.delete(id), no(new Error(`${hand}: no answer to ${JSON.stringify(work)}`))), seconds * 1000);
+    const late = setTimeout(() => {
+      waiting.delete(id);
+      // Nobody has fetched it: it must not be done in the middle of a later step.
+      queues[hand] = queues[hand].filter((x) => x.id !== id);
+      no(new Error(`${hand}: no answer to ${JSON.stringify(work)}`));
+    }, seconds * 1000);
     waiting.set(id, (answer) => {
       clearTimeout(late);
       waiting.delete(id);
@@ -309,7 +314,15 @@ const steps = {
 };
 
 let failed = 0;
+const names = Object.keys(steps);
+const end = Date.now() + 25 * 60_000;
 for (const [name, step] of Object.entries(steps)) {
+  // A machine for this is waited for by others too: where the app does not even open, or everything takes for ever, there is nothing more to learn.
+  if ((failed && name === names[1]) || Date.now() > end) {
+    failed = names.length - names.indexOf(name) + failed;
+    console.log(`✗ given up before «${name}»`);
+    break;
+  }
   try {
     const why = await step();
     console.log(why ? `– ${name}: ${why}` : `✓ ${name}`);
@@ -320,5 +333,5 @@ for (const [name, step] of Object.entries(steps)) {
   }
 }
 if (KIND === 'ios') await finger('end').catch(() => {});
-console.log(failed ? `${failed} of ${Object.keys(steps).length} failed` : 'all passed');
+console.log(failed ? `${failed} of ${names.length} failed` : 'all passed');
 process.exit(failed ? 1 : 0);

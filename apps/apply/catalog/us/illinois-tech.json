@@ -216,7 +216,7 @@
           "required": true,
           "later": true,
           "note": {
-            "uz": "I-20 uchun: 6 oydan eski bo'lmagan hujjatlar, inglizcha yoki tasdiqlangan tarjima bilan. Yashashga yiliga kamida 16 800 dollar hisoblanadi; aniq summa ariza kabinetidagi I-20 Request Form da ko'rinadi.",
+            "uz": "I-20 uchun: 6 oydan eski bo'lmagan hujjatlar, inglizcha yoki tasdiqlangan tarjima bilan. Yashashga yiliga kamida 16 800 dollar hisoblanadi; aniq summa ariza kabinetidagi I-20 Request Form shaklida ko'rinadi.",
             "ru": "Для I-20: документы не старше 6 месяцев, на английском или с заверенным переводом. На жизнь считают минимум 16 800 долларов в год; точную сумму показывает I-20 Request Form в кабинете заявки.",
             "en": "For the I-20: papers not older than 6 months, in English or with a certified translation. Living costs count as at least $16,800 a year; the exact total is shown in the I-20 Request Form in your applicant account."
           }
@@ -244,7 +244,7 @@
         "en": "There are scholarships of $40,000 to $100,000 over four years for international undergraduates. Everyone is considered for the Heald Scholarship and the International Tuition Scholarship, whichever deadline they use."
       },
       "notes": {
-        "uz": "Narx 2026–27 yil uchun, yangi talabalarga. Ustiga yig'imlar 1 850, yotoqxona va ovqat 18 548 dollar; universitet hisobida bir yilda jami taxminan 80 688 dollar. Ariza Common App orqali topshiriladi. AQShdan tashqarida yashovchilar uchun muddat 15-may (2027-yil uchun tekshiring); keyin kelgan arizalar alohida ko'rib chiqiladi. Ariza to'lovi bo'yicha universitet sahifalari har xil yozgan: ariza ichida tekshiring.",
+        "uz": "Narx 2026–27 o'quv yilida boshlaydigan yangi talabalar uchun. Ustiga yig'imlar 1 850, yotoqxona va ovqat 18 548 dollar; universitet hisobida bir yilda jami taxminan 80 688 dollar. Ariza Common App orqali topshiriladi. AQShdan tashqarida yashovchilar uchun muddat 15-may (2027-yil uchun tekshiring); keyin kelgan arizalar alohida ko'rib chiqiladi. Ariza to'lovi haqida universitet sahifalarida har xil yozilgan: arizaning o'zida tekshiring.",
         "ru": "Цена на 2026–27 учебный год для новых студентов. Сверху сборы 1 850, общежитие и питание 18 548 долларов; по расчёту университета всего около 80 688 долларов в год. Заявку подают через Common App. Для тех, кто живёт за пределами США, срок 15 мая (на 2027 год проверьте); более поздние заявки рассматривают отдельно. О сборе за заявку страницы университета пишут по-разному: проверьте в самой заявке.",
         "en": "The price is for new students in 2026–27. On top come fees of $1,850 and housing and food of $18,548; the university puts the total at about $80,688 a year. You apply through the Common App. For people living outside the US the deadline is 15 May (check it for 2027); later applications are looked at case by case. The university's pages disagree about an application fee: check in the application itself."
       },
@@ -271,7 +271,7 @@
         "amount": 100,
         "currency": "USD"
       },
-      "min_grade": 75,
+      "min_grade": 75, "min_scale": "4",
       "tests": [
         {
           "test": "ielts",

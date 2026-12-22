@@ -103,6 +103,7 @@ function AppLine({ a }: { a: AppRow }) {
 function NextPanel({ next, open }: { next: Next; open: ReturnType<typeof tally> | null }) {
   const t = useT(home);
   const f = useFmt();
+  const today = tashkentToday();
   let title: string = '';
   let text = '';
   let btn: string = '';
@@ -115,7 +116,7 @@ function NextPanel({ next, open }: { next: Next; open: ReturnType<typeof tally> 
     btn = t(`${kind}_btn`);
     if (kind === 'offer') {
       title = t('offer');
-      text = a.offer_until ? t('offer_text', { uni, day: f.day(a.offer_until) }) : t('offer_text_no_day', { uni });
+      text = a.offer_until ? t(a.offer_until < today ? 'offer_late' : 'offer_text', { uni, day: f.day(a.offer_until) }) : t('offer_text_no_day', { uni });
     } else if (kind === 'fix') {
       title = t('fix');
       text = t('fix_text', { uni });
@@ -124,15 +125,15 @@ function NextPanel({ next, open }: { next: Next; open: ReturnType<typeof tally> 
       text = t('interview_text', { uni, when: f.moment(a.interview_at) });
     } else if (kind === 'papers') {
       title = t('papers', { n: a.docs.total - a.docs.done });
-      text = a.send_by ? t('papers_text', { uni, day: f.day(a.send_by) }) : t('papers_text_no_day', { uni });
+      text = a.send_by ? t(a.send_by < today ? 'send_late' : 'papers_text', { uni, day: f.day(a.send_by) }) : t('papers_text_no_day', { uni });
       icon = 'upload-simple';
     } else if (kind === 'send') {
       title = t('send');
-      text = a.send_by ? t('send_text', { uni, day: f.day(a.send_by) }) : t('send_text_no_day', { uni });
+      text = a.send_by ? t(a.send_by < today ? 'send_late' : 'send_text', { uni, day: f.day(a.send_by) }) : t('send_text_no_day', { uni });
       icon = 'paper-plane-tilt';
     } else {
       title = t('wait');
-      text = a.turn === 'staff' ? t('wait_staff', { uni }) : a.expected_on ? t('wait_uni', { uni, day: f.day(a.expected_on) }) : t('wait_uni_no_day', { uni });
+      text = a.turn === 'staff' ? t('wait_staff', { uni }) : a.expected_on && a.expected_on >= today ? t('wait_uni', { uni, day: f.day(a.expected_on) }) : t('wait_uni_no_day', { uni });
     }
   } else if (next.kind === 'profile') {
     [title, text, btn, to] = [t('profile_big'), t('profile_text'), t('profile_btn'), '/profile'];

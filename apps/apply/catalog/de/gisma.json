@@ -119,8 +119,8 @@
       "interview": "",
       "scholarship": null,
       "notes": {
-        "uz": "Olti oylik kurs, yiliga to'rt marta boshlanadi: yanvar, aprel, iyul va oktabrda. Bakalavrga to'g'ridan-to'g'ri qabul shartlari yetmaganlar uchun. Aniq sanalar e'lon qilinmagan.",
-        "ru": "Курс на шесть месяцев, начинается четыре раза в год: в январе, апреле, июле и октябре. Для тех, кому не хватает условий для прямого поступления на бакалавриат. Точные даты не объявлены.",
+        "uz": "Olti oylik kurs, yiliga to'rt marta boshlanadi: yanvar, aprel, iyul va oktabrda. Bakalavrga to'g'ridan-to'g'ri kirish shartlariga hali javob bermaydiganlar uchun. Aniq sanalar e'lon qilinmagan.",
+        "ru": "Курс на шесть месяцев, начинается четыре раза в год: в январе, апреле, июле и октябре. Для тех, кто пока не отвечает условиям прямого поступления на бакалавриат. Точные даты не объявлены.",
         "en": "A six-month course that starts four times a year: January, April, July and October. For those who do not meet the conditions for direct entry to a bachelor's. Exact dates are not announced."
       },
       "confidence": "official"
@@ -131,7 +131,7 @@
       "name": {
         "uz": "Bakalavr (ingliz tilida)",
         "ru": "Бакалавриат (на английском)",
-        "en": "Bachelor's (taught in English)"
+        "en": "Bachelor's (in English)"
       },
       "teach": [
         "en"
@@ -162,7 +162,7 @@
       ],
       "tests_required": false,
       "tests_note": {
-        "uz": "IELTS 6.0 (har bo'lim kamida 5.5) yoki unga teng TOEFL iBT, PTE, Duolingo. Sertifikat bo'lmasa, Gismaning bepul ingliz tili testini topshirsa bo'ladi.",
+        "uz": "IELTS 6.0 (har bir bo'lim kamida 5.5) yoki unga teng TOEFL iBT, PTE, Duolingo. Sertifikat bo'lmasa, Gismaning bepul ingliz tili testini topshirsa bo'ladi.",
         "ru": "IELTS 6.0 (не ниже 5.5 в каждой части) или равный результат TOEFL iBT, PTE, Duolingo. Без сертификата можно сдать бесплатный тест самой Gisma.",
         "en": "IELTS 6.0 (no part below 5.5) or an equal score in TOEFL iBT, PTE or Duolingo. Without a certificate you can sit Gisma's own free English test."
       },

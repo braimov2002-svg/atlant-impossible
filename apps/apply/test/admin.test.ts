@@ -302,11 +302,11 @@ describe('settings', () => {
 
   it('take only whole numbers in sensible ranges as rules', async () => {
     const wrong: [string, unknown[]][] = [
-      ['near_pct', [-1, 31, 2.5, '', null, 'x']], ['safe_rate', [49, 101]], ['safe_count', [0, 51]], ['check_days', [-1, 21]], ['portal_days', [-1, 21, true]],
+      ['near_pct', [-1, 31, 2.5, '', null, 'x']], ['safe_rate', [49, 101]], ['safe_count', [0, 51]], ['check_days', [-1, 21]], ['portal_days', [-1, 21, true]], ['post_days', [-1, 31]],
     ];
     for (const [k, list] of wrong) for (const v of list) expect(await save({ org: { name: 'Yangi' }, rules: { [k]: v } }), `${k} ${v}`).toEqual({ status: 400, body: { error: `invalid:${k}` } });
     expect((await getSettings(env.DB))).toEqual(DEFAULTS);
-    const edge = { near_pct: 0, safe_rate: 100, safe_count: 50, check_days: 0, portal_days: 20 };
+    const edge = { near_pct: 0, safe_rate: 100, safe_count: 50, check_days: 0, portal_days: 20, post_days: 30 };
     expect((await save({ rules: edge })).body.rules).toEqual(edge);
     expect((await save({ rates_auto: 'yes' })).body).toEqual({ error: 'invalid:rates_auto' });
   });
@@ -331,6 +331,10 @@ describe('settings', () => {
     expect(await day()).toBe(addWorkDays(close, -5));
     await save({ rules: { check_days: 4 } });
     expect(await day()).toBe(addWorkDays(close, -7));
+    // The same for the days on the way, where the papers themselves are wanted.
+    await sql(`UPDATE universities SET data = json_set(data, '$.programs[0].method', 'post') WHERE id = ?`, uni);
+    await save({ rules: { post_days: 10 } });
+    expect(await day()).toBe(addWorkDays(addDays(close, -10), -7));
   });
 
   it('a draft that goes on to the next start on that occasion is announced at once', async () => {

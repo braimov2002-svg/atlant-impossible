@@ -142,8 +142,11 @@ describe('a start that has closed', () => {
     expect(await refreshDrafts(env, u)).toEqual([]);
     expect((await s.c('POST', `/applications/${id}/submit`)).status).toBe(200);
     await put(u, [live({ intakes: [{ ...soft, soft: false }, next] })]);
+    // Only whoever works on it hears that the doors have closed.
+    expect(await refreshDrafts(env, u)).toEqual([admin.id]);
     expect(await refreshDrafts(env, u)).toEqual([]);
     expect((await get(s.c, id)).term).toBe(soft.term);
+    expect(await notices(s.id)).toEqual([]);
   });
 
   it('does not make a second application for the same start', async () => {

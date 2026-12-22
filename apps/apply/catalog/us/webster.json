@@ -134,9 +134,9 @@
       ],
       "tests_required": true,
       "tests_note": {
-        "uz": "Sertifikat 2 yildan eski bo'lmasin; 2026–2027 katalogida TOEFL uchun 1 yil deyilgan. Yangi shkaladagi TOEFL: 4. Pearson, Cambridge, Password va iTEP ham qabul qilinadi.",
-        "ru": "Сертификату не больше 2 лет; в каталоге 2026–2027 для TOEFL указан 1 год. TOEFL по новой шкале: 4. Принимают также Pearson, Cambridge, Password и iTEP.",
-        "en": "The certificate must not be older than 2 years; for TOEFL the 2026–2027 catalog says 1 year. TOEFL on the new scale: 4. Pearson, Cambridge, Password and iTEP are accepted too."
+        "uz": "Sertifikat 2 yildan eski bo'lmasin; 2026–2027-yilgi katalogda TOEFL uchun 1 yil deyilgan. Yangi shkaladagi TOEFL: 4. Pearson, Cambridge, Password va iTEP ham qabul qilinadi.",
+        "ru": "Сертификату не больше 2 лет; в каталоге на 2026–2027 год для TOEFL указан 1 год. TOEFL по новой шкале: 4. Принимают также Pearson, Cambridge, Password и iTEP.",
+        "en": "The certificate must not be older than 2 years; for TOEFL the 2026–2027 catalogue says 1 year. TOEFL on the new scale: 4. Pearson, Cambridge, Password and iTEP are accepted too."
       },
       "school_years": null,
       "funds": {
@@ -189,11 +189,11 @@
       "scholarship": {
         "uz": "1-kursga kiradigan xalqaro talabalar uchun stipendiya yiliga 12 000 dan 20 000 dollargacha (2026–2027), maktab baholariga qarab, o'qish oxirigacha. Alohida ariza kerak emas. Katalogda ariza va insho so'raladigan International Academic Scholarship ham bor, muddati 1-mart.",
         "ru": "Стипендия для иностранцев на 1 курсе — от 12 000 до 20 000 долларов в год (2026–2027), зависит от школьных оценок, на весь срок учёбы. Отдельная заявка не нужна. В каталоге есть и International Academic Scholarship с заявкой и эссе, срок 1 марта.",
-        "en": "The scholarship for international first-year students is $12,000 to $20,000 a year (2026–2027), depending on school grades, for the whole programme. No separate application is needed. The catalog also has an International Academic Scholarship with an application and an essay, deadline 1 March."
+        "en": "The scholarship for international first-year students is $12,000 to $20,000 a year (2026–2027), depending on school grades, for the whole programme. No separate application is needed. The catalogue also has an International Academic Scholarship with an application and an essay, deadline 1 March."
       },
       "notes": {
-        "uz": "Narx bir o'quv yili uchun, har semestr 13–18 kredit olganda; Konservatoriya yo'nalishlari yiliga 38 780 dollar. F-1 vizasi bilan keladiganlar viza olgach 7 kun ichida 6 500 dollar depozit to'laydi, u qaytarilmaydi. Ko'pincha o'rtacha bahosi 3.0 (Amerikaning 4 ballik tizimida) bo'lganlar qabul qilinadi, 2.5 dan boshlab ham jiddiy ko'rib chiqiladi. Hisobda ko'rsatiladigan pul: 33 360 o'qish, 13 000 yashash, 1 249 sug'urta. Webster chet eldan topshiruvchilarga hujjatlarni o'qish boshlanishidan 4–6 oy oldin yuborishni maslahat beradi.",
-        "ru": "Цена — за учебный год, если брать 13–18 кредитов в семестр; программы Консерватории — 38 780 долларов в год. Студенты с визой F-1 в течение 7 дней после получения визы платят депозит 6 500 долларов, он не возвращается. Чаще всего принимают со средним баллом 3.0 (по американской 4-балльной шкале), от 2.5 тоже серьёзно рассматривают. Сумма на счёте: 33 360 учёба, 13 000 жизнь, 1 249 страховка. Webster советует иностранцам отправлять документы за 4–6 месяцев до начала учёбы.",
+        "uz": "Narx bir o'quv yili uchun, har semestr 13–18 kredit olganda; Konservatoriya yo'nalishlari yiliga 38 780 dollar. F-1 vizasi bilan keladiganlar viza olgach 7 kun ichida 6 500 dollar depozit to'laydi, u qaytarilmaydi. Ko'pincha o'rtacha bahosi 3.0 (Amerikaning 4 ballik tizimida) bo'lganlar qabul qilinadi, 2.5 dan boshlab ham jiddiy ko'rib chiqiladi. Hisobda ko'rsatiladigan pul: o'qishga 33 360, yashashga 13 000, sug'urtaga 1 249 dollar. Webster chet eldan topshiruvchilarga hujjatlarni o'qish boshlanishidan 4–6 oy oldin yuborishni maslahat beradi.",
+        "ru": "Цена — за учебный год, если брать 13–18 кредитов в семестр; программы Консерватории — 38 780 долларов в год. Студенты с визой F-1 в течение 7 дней после получения визы платят депозит 6 500 долларов, он не возвращается. Чаще всего принимают со средним баллом 3.0 (по американской 4-балльной шкале), от 2.5 тоже серьёзно рассматривают. Сумма на счёте: 33 360 долларов на учёбу, 13 000 на жизнь, 1 249 на страховку. Webster советует иностранцам отправлять документы за 4–6 месяцев до начала учёбы.",
         "en": "The price is for an academic year with 13–18 credits each semester; Conservatory programmes cost $38,780 a year. F-1 students pay a $6,500 deposit within 7 days of getting the visa; it is not refunded. Those most likely to get in have an average of 3.0 (on the US 4-point scale); from 2.5 you are still seriously considered. Money to show: $33,360 tuition, $13,000 living, $1,249 insurance. Webster advises applicants from abroad to send their documents 4–6 months before studies start."
       },
       "confidence": "official"
@@ -226,7 +226,7 @@
         "amount": 50,
         "currency": "USD"
       },
-      "min_grade": 62.5,
+      "min_grade": 62.5, "min_scale": "4",
       "tests": [
         {
           "test": "ielts",
@@ -245,7 +245,7 @@
       "tests_note": {
         "uz": "Sertifikat oxirgi 2 yil ichida olingan bo'lsin. Duolingo: katalogda 120, xalqaro qabul sahifasida 110 yozilgan.",
         "ru": "Сертификат должен быть получен за последние 2 года. Duolingo: в каталоге указано 120, на странице для иностранцев — 110.",
-        "en": "The certificate must be from the last 2 years. Duolingo: the catalog says 120, the international admissions page says 110."
+        "en": "The certificate must be from the last 2 years. Duolingo: the catalogue says 120, the international admissions page says 110."
       },
       "school_years": null,
       "funds": {
@@ -260,9 +260,9 @@
             "en"
           ],
           "note": {
-            "uz": "Universitetning o'zi yuboradi yoki universitet muhrlagan konvertda topshiriladi.",
-            "ru": "Отправляет сам университет или сдаётся в конверте, запечатанном университетом.",
-            "en": "Sent by your university itself or handed in in an envelope sealed by it."
+            "uz": "Uni universitetning o'zi yuboradi yoki siz universitet muhrlagan konvertda topshirasiz.",
+            "ru": "Документ отправляет сам университет, или вы сдаёте его в конверте, который запечатал университет.",
+            "en": "Your university sends it, or you submit it in an envelope the university has sealed."
           }
         },
         {
@@ -324,8 +324,8 @@
       "interview": "",
       "scholarship": null,
       "notes": {
-        "uz": "14 400 dollar — Webster xalqaro magistrant uchun hisoblagan bir yillik o'qish puli. Bir kredit 800 dollar, pedagogika maktabida 710 dollar. Hisobda ko'rsatiladigan pul: 14 400 o'qish, 13 000 yashash, 1 249 sug'urta. F-1 vizasi bilan keladiganlar viza olgach 7 kun ichida 6 500 dollar depozit to'laydi, u qaytarilmaydi. Bakalavrda o'rtacha baho kamida 2.5 (Amerikaning 4 ballik tizimida); chet el diplomidagi bahoni Webster o'zi hisoblaydi.",
-        "ru": "14 400 долларов — годовая плата, которую Webster указывает для иностранного магистранта. Один кредит стоит 800 долларов, в школе педагогики 710. Сумма на счёте: 14 400 учёба, 13 000 жизнь, 1 249 страховка. Студенты с визой F-1 в течение 7 дней после получения визы платят депозит 6 500 долларов, он не возвращается. Средний балл бакалавриата не ниже 2.5 (по американской 4-балльной шкале); оценки иностранного диплома Webster пересчитывает сам.",
+        "uz": "14 400 dollar — Webster xalqaro magistrant uchun hisoblagan bir yillik o'qish puli. Bir kredit 800 dollar, pedagogika maktabida 710 dollar. Hisobda ko'rsatiladigan pul: o'qishga 14 400, yashashga 13 000, sug'urtaga 1 249 dollar. F-1 vizasi bilan keladiganlar viza olgach 7 kun ichida 6 500 dollar depozit to'laydi, u qaytarilmaydi. Bakalavrda o'rtacha baho kamida 2.5 (Amerikaning 4 ballik tizimida); chet el diplomidagi bahoni Webster o'zi hisoblaydi.",
+        "ru": "14 400 долларов — годовая плата, которую Webster указывает для иностранного магистранта. Один кредит стоит 800 долларов, в школе педагогики 710. Сумма на счёте: 14 400 долларов на учёбу, 13 000 на жизнь, 1 249 на страховку. Студенты с визой F-1 в течение 7 дней после получения визы платят депозит 6 500 долларов, он не возвращается. Средний балл бакалавриата не ниже 2.5 (по американской 4-балльной шкале); оценки иностранного диплома Webster пересчитывает сам.",
         "en": "$14,400 is the yearly tuition Webster gives for an international master's student. One credit costs $800, in the School of Education $710. Money to show: $14,400 tuition, $13,000 living, $1,249 insurance. F-1 students pay a $6,500 deposit within 7 days of getting the visa; it is not refunded. Bachelor's average of at least 2.5 (on the US 4-point scale); Webster converts the grades of a foreign diploma itself."
       },
       "confidence": "official"

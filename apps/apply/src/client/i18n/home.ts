@@ -3,8 +3,9 @@ import { dict } from './index';
 export const home = dict({
   // the large panel
   offer: ['Siz qabul qilindingiz!', 'Вы приняты!', 'You are in!'],
-  offer_text: ['{uni} sizga joy berdi. {day}gacha javob bering.', '{uni} предлагает вам место. Ответьте до {day}.', '{uni} has offered you a place. Answer by {day}.'],
-  offer_text_no_day: ["{uni} sizga joy berdi. O'rningizni tasdiqlang.", '{uni} предлагает вам место. Подтвердите его.', '{uni} has offered you a place. Confirm it.'],
+  offer_text: ["{uni} sizga o'rin berdi. {day}gacha javob bering.", '{uni} предлагает вам место. Ответьте до {day}.', '{uni} has offered you a place. Answer by {day}.'],
+  offer_late: ['{uni}: javob berish muddati {day} edi. Darhol bizga yozing.', '{uni}: срок ответа был {day}. Срочно напишите нам.', '{uni}: your answer was due on {day}. Write to us at once.'],
+  offer_text_no_day: ["{uni} sizga o'rin berdi. O'rningizni tasdiqlang.", '{uni} предлагает вам место. Подтвердите его.', '{uni} has offered you a place. Confirm it.'],
   offer_btn: ["Taklifni ko'rish", 'Посмотреть предложение', 'See the offer'],
   fix: ['Arizani tuzating', 'Исправьте заявку', 'Fix your application'],
   fix_text: ["{uni} arizasida o'zgartirish kerak bo'lgan joy bor.", 'В заявке в {uni} нужно кое-что изменить.', 'Something in the {uni} application has to change.'],
@@ -19,23 +20,29 @@ export const home = dict({
   send: ['Arizani yuboring', 'Отправьте заявку', 'Send your application'],
   send_text: ["{uni} uchun hujjatlar to'liq. Bizga {day}gacha yuborsangiz, vaqtida topshiramiz.", 'Документы для {uni} готовы. Отправьте заявку до {day}, и мы подадим её вовремя.', 'Your documents for {uni} are complete. Send it by {day} and we will submit in time.'],
   send_text_no_day: ["{uni} uchun hujjatlar to'liq.", 'Документы для {uni} готовы.', 'Your documents for {uni} are complete.'],
+  // Our own last day has passed, the university's has not.
+  send_late: [
+    '{uni}: bizga yuborish muddati {day} edi. Bugunoq yuboring: ulgurishga harakat qilamiz, lekin ulgurmasligimiz ham mumkin.',
+    '{uni}: срок отправки нам был {day}. Отправьте сегодня же: мы постараемся успеть, но можем и не успеть.',
+    '{uni}: it was due to us on {day}. Send it today: we will try to make it, but we may not.',
+  ],
   send_btn: ['Arizani ochish', 'Открыть заявку', 'Open the application'],
   wait: ['Hammasi joyida', 'Всё идёт по плану', 'Everything is on track'],
-  wait_staff: ['{uni} arizasi bizda, tekshiryapmiz. Sizdan hozir hech narsa kerak emas.', 'Заявка в {uni} у нас, мы её проверяем. От вас сейчас ничего не нужно.', 'We are checking your {uni} application. You do not need to do anything now.'],
-  wait_uni: ['{uni} javobini taxminan {day}gacha kutamiz.', 'Ответ {uni} ждём примерно до {day}.', 'We expect the answer of {uni} around {day}.'],
+  wait_staff: ['{uni} arizasi bizda, u ustida ishlayapmiz. Sizdan hozir hech narsa kerak emas.', 'Заявка в {uni} у нас, мы над ней работаем. От вас сейчас ничего не нужно.', 'We are working on your {uni} application. You do not need to do anything now.'],
+  wait_uni: ['{uni} javobini taxminan {day}gacha kutamiz.', 'Ответ {uni} ждём примерно до {day}.', 'We expect an answer from {uni} around {day}.'],
   wait_uni_no_day: ["{uni} arizangizni ko'rib chiqyapti.", '{uni} рассматривает вашу заявку.', '{uni} is reviewing your application.'],
   wait_btn: ["Arizani ko'rish", 'Посмотреть заявку', 'See the application'],
   profile_big: ["O'zingiz haqingizda yozing", 'Расскажите о себе', 'Tell us about yourself'],
   profile_text: [
-    'Bir marta to\'ldirasiz. Shundan keyin qaysi universitetga kira olishingiz darhol ko\'rinadi.',
-    'Заполнить нужно один раз. Сразу станет видно, в какие университеты вы можете поступить.',
-    'You fill it in once. Then you see at once which universities you can enter.',
+    "Bir marta to'ldirasiz. Shundan keyin qaysi universitetlarga topshira olishingiz darhol ko'rinadi.",
+    'Заполнить нужно один раз. Сразу станет видно, в какие университеты вы можете подать заявку.',
+    'You fill it in once. Then you see at once which universities you can apply to.',
   ],
   profile_btn: ["Profilni to'ldirish", 'Заполнить профиль', 'Fill in the profile'],
   choose: ['{n} ta universitet sizga ochiq', '{n:Вам открыт|Вам открыты|Вам открыты} {n} {n:университет|университета|университетов}', '{n} {n:university is|universities are} open to you'],
-  choose_text: ["Ma'lumotlaringiz ularning rasmiy talablariga to'g'ri keladi. Birini tanlab, ariza boshlang.", 'Ваши данные подходят под их официальные требования. Выберите один и начните заявку.', 'Your details meet their official requirements. Pick one and start an application.'],
+  choose_text: ["Talablarini ma'lumotlaringiz bilan solishtirdik: ularga topshira olasiz. Birini tanlab, ariza boshlang.", 'Мы сравнили их требования с вашими данными: туда можно подать заявку. Выберите один и начните заявку.', 'We compared their requirements with your details: you can apply to them. Pick one and start an application.'],
   choose_none: ['Universitet tanlang', 'Выберите университет', 'Choose a university'],
-  choose_none_text: ["Har birida nima yetishmayotgani va nima qilsa ochilishi yozilgan.", 'Для каждого указано, чего не хватает и что сделать, чтобы поступить.', 'Each one shows what is missing and what would open the door.'],
+  choose_none_text: ["Har birida nima yetishmayotgani va nima qilsa ochilishi yozilgan.", 'Для каждого указано, чего не хватает и что сделать, чтобы подать заявку.', 'Each one shows what is missing and what would open the door.'],
   choose_btn: ["Universitetlarni ko'rish", 'Смотреть университеты', 'See the universities'],
 
   // before the first application
@@ -43,7 +50,7 @@ export const home = dict({
   step_profile: ["O'zingiz haqingizda yozasiz", 'Вы рассказываете о себе', 'You tell us about yourself'],
   step_profile_text: ["Ta'lim, sertifikat, maqsad: besh daqiqa", 'Образование, сертификат, цель: пять минут', 'Education, certificate, goal: five minutes'],
   step_choose: ['Universitet tanlaysiz', 'Выбираете университет', 'You choose a university'],
-  step_choose_text: ["Har birida kira olishingiz ko'rinib turadi", 'У каждого видно, сможете ли вы поступить', 'Each one shows whether you can get in'],
+  step_choose_text: ["Har birida topshira olish-olmasligingiz ko'rinib turadi", 'У каждого видно, можете ли вы подать заявку', 'Each one shows whether you can apply'],
   step_docs: ['Hujjatlarni yuklaysiz', 'Загружаете документы', 'You upload your documents'],
   step_docs_text: ['Bir marta yuklaysiz, hamma arizalarga ishlatiladi', 'Один раз: они подойдут для всех заявок', 'Once: they serve all your applications'],
   step_send: ['Arizani yuborasiz', 'Отправляете заявку', 'You send the application'],
@@ -56,7 +63,7 @@ export const home = dict({
   // lists
   my_apps: ['Arizalaringiz', 'Ваши заявки', 'Your applications'],
   for_you: ['Sizga mos universitetlar', 'Подходящие вам университеты', 'Universities that fit you'],
-  closest: ['Eng yaqin universitetlar', 'Ближе всего к вам', 'Closest to you'],
+  closest: ['Talablari sizga eng yaqin universitetlar', 'Ближе всего к вам по требованиям', 'Your closest matches'],
   until: ['{day}gacha', 'до {day}', 'by {day}'],
   unlock: ['{test} olsangiz, yana {n} ta universitet ochiladi', 'С {test} {n:откроется|откроются|откроются} ещё {n} {n:университет|университета|университетов}', '{test} would open {n} more {n:university|universities}'],
 

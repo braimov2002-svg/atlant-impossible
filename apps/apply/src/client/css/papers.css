@@ -1,0 +1,113 @@
+/* Documents: the page /docs, the upload sheet and the file viewer. */
+
+/* --- the answer ---------------------------------------------------------- */
+.pa-answer { display: grid; justify-items: start; gap: 14px; padding: clamp(22px, 5vw, 44px); }
+.pa-answer > .btn { margin-top: 10px; }
+.pa-progress { display: grid; gap: 6px; width: min(100%, 440px); font-weight: 600; }
+.pa-progress .st-dot { transition: background-color 0.3s, border-color 0.3s; }
+.pa-progress .route li.next { --c: var(--on-cobalt-2); }
+.pa-progress .route li.next .st-dot { border-width: 2px; background: var(--cobalt); }
+
+/* --- the line of applications with their papers --------------------------- */
+.pa-once { margin-bottom: 18px; text-wrap: pretty; }
+.pa-after { margin-top: 20px; }
+.pa-fix { margin-bottom: 28px; }
+.route.pa-line > li > .st-dot { top: 10px; }
+.route.pa-line > li::after { top: 22px; bottom: -22px; }
+.route.pa-line > li { padding-bottom: 26px; }
+.route.pa-line > li:last-child { padding-bottom: 0; }
+/* The rows inside the last station are no stations. */
+.route.pa-line .rows > li { min-height: 0; padding: 0; }
+.route.pa-line .rows > li::after { display: none; }
+.route.pa-line > li:has(> .fold) > .st-dot { top: 12px; }
+.pa-stop { display: flex; align-items: flex-start; gap: 12px; min-height: 44px; color: inherit; text-decoration: none; }
+.pa-stop p { line-height: 1.4; }
+.pa-stop-fix { padding: 10px 0; }
+.pa-stop:hover h3 { text-decoration: underline; text-underline-offset: 0.18em; text-decoration-thickness: 0.08em; }
+.pa-stop-end { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; padding-top: 10px; }
+.pa-soon { display: inline-flex; gap: 6px; color: var(--warn); font-weight: 600; line-height: 1.35; }
+.pa-soon > .icon, .pa-why > .icon { margin-top: 2px; }
+
+.pa-lines > * + *:not(.pa-part, :has(> .pa-part)) { border-top: 1px solid var(--line); }
+.pa-row { --press: 44px; position: relative; align-items: flex-start; gap: 12px; min-height: 0; }
+.pa-row > .icon:first-child { margin-top: calc((var(--press) - 26px) / 2); color: var(--link); }
+.pa-row > .icon:last-child, .pa-row > .doc-state { align-self: center; }
+.pa-row > .row-main { align-content: center; min-height: var(--press); }
+.pa-part { padding-top: 0; }
+.pa-part > .icon:first-child { visibility: hidden; }
+.pa-part .row-title { font-weight: 600; }
+.pa-why { align-items: flex-start; font-size: 1rem; }
+.pa-note { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+.pa-also { display: flex; align-items: center; gap: 4px; margin-top: 3px; }
+.pa-part > .row-main:has(> .pa-also) { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+.pa-part .pa-also { margin: 0; }
+.pa-facts { display: flex; flex-wrap: wrap; gap: 0 12px; font-size: 0.9375rem; }
+.pa-see { z-index: 1; justify-self: start; padding-block: 4px; }
+/* One line of text, yet as high as a button for the finger. */
+.pa-see, .pa-stop-end .link { position: relative; }
+.pa-see::after, .pa-stop-end .link::after { content: ''; position: absolute; inset: 50% -10px auto; height: 44px; translate: 0 -50%; }
+/* The whole line is pressed, though only its button is one. */
+.pa-whole { text-decoration: none; color: inherit; }
+.pa-whole::after { content: ''; position: absolute; inset: 0; }
+.btn.pa-whole { color: var(--fg); }
+.btn.pa-whole:active { transform: none; /* it would pull the pressed area back to the button */ }
+/* On a phone the last line touched would stay underlined. */
+@media (hover: hover) { .pa-row:has(.pa-whole):hover .row-title { text-decoration: underline; text-decoration-thickness: 0.08em; text-underline-offset: 0.18em; } }
+@media (max-width: 639px) {
+  .btn.pa-do { width: 44px; padding: 0; }
+  .pa-do > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .route.pa-line > li { padding-left: 36px; }
+}
+@media (min-width: 640px) { .pa-do { min-width: 118px; } }
+@media (min-width: 900px) { .pa-row { --press: 38px; } }
+
+/* --- what is here --------------------------------------------------------- */
+.pa-mine { width: calc(100% + 20px); margin-inline: -10px; padding: 9px 10px; }
+.pa-mine > .row-main { min-height: 0; padding-block: 3px; }
+.pa-mine[aria-current] { background: var(--tint); }
+/* Stays beside the list and ends where the window does, over the empty space below the page too. */
+.pa-shelf { max-height: calc(100dvh - 86px); margin: 14px -12px -72px; padding: 0 12px 20px; overflow-y: auto; scrollbar-width: thin; }
+.pa-shelf h3 { margin-bottom: 4px; }
+
+/* --- who asks for it ------------------------------------------------------ */
+.pa-asked, .pa-original { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; align-items: start; }
+.pa-asked > span { display: grid; gap: 2px; align-content: center; min-height: 32px; }
+
+/* --- looking at a file ---------------------------------------------------- */
+.pa-zoom { width: 100%; }
+.pa-zoom > button { display: grid; justify-items: center; gap: 10px; width: 100%; cursor: zoom-in; }
+.pa-zoom.big { max-height: 74dvh; overflow: auto; overscroll-behavior: contain; border-radius: 6px; }
+.pa-zoom.big > button { width: max(200%, 900px); cursor: zoom-out; }
+.pa-zoom.big :is(img, canvas) { width: 100%; max-height: none; }
+
+/* --- handing in ----------------------------------------------------------- */
+.pa-look { display: block; max-width: 100%; max-height: clamp(200px, 100dvh - 370px, min(48dvh, 440px)); border-radius: 6px; background: var(--tint); }
+.pa-strip { display: flex; gap: 10px; margin-inline: -20px; padding: 4px 20px; overflow-x: auto; scrollbar-width: thin; }
+.pa-strip button { position: relative; display: block; width: 64px; height: 64px; border-radius: 8px; background: var(--tint); }
+.pa-strip img { width: 100%; height: 100%; object-fit: contain; }
+.pa-strip b { position: absolute; left: 4px; bottom: 4px; min-width: 20px; padding: 0 5px; border-radius: 5px; background: var(--paper); font-size: 0.8125rem; line-height: 20px; text-align: center; }
+.pa-strip .icon { position: absolute; right: 2px; top: 2px; color: var(--warn-mark); }
+.pa-strip [aria-current] { outline: 3px solid var(--main); outline-offset: -1px; }
+.pa-tools { display: flex; justify-content: center; gap: 4px; }
+.pa-tools button { flex: 0 1 112px; display: grid; justify-items: center; align-content: start; gap: 4px; min-height: 56px; padding: 6px 2px; border-radius: 8px; font-size: 0.875rem; font-weight: 600; line-height: 1.2; text-align: center; }
+.pa-tools button:hover { background: var(--tint); }
+.pa-tools button:disabled { opacity: 0.4; cursor: not-allowed; }
+.pa-file { flex-wrap: wrap; padding: 12px 14px; border-radius: 12px; background: var(--tint); overflow-wrap: anywhere; }
+.pa-foot { display: grid; gap: 10px; width: 100%; }
+.pa-foot > .small { text-align: center; }
+.pa-wait { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; width: 100%; font-weight: 600; }
+.pa-going { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px 12px; width: 100%; font-weight: 600; }
+.pa-going > .meter { grid-column: 1 / -1; }
+@media (min-width: 640px) {
+  .pa-foot { display: flex; align-items: center; justify-content: flex-end; }
+  .pa-foot > .field-error { flex: 1; }
+  .pa-strip { margin-inline: -28px; padding-inline: 28px; }
+}
+
+/* --- files that came by themselves ---------------------------------------- */
+.pa-drop { position: fixed; z-index: 50; inset: 0; display: grid; place-items: center; border: 6px solid var(--glaze); background: var(--veil); pointer-events: none; }
+.pa-drop > p { display: grid; justify-items: center; gap: 12px; padding: 28px 44px; border-radius: var(--r-panel); background: var(--paper); }
+label.pa-came { cursor: pointer; }
+.pa-came > input { flex: none; width: 24px; height: 24px; margin: 0; accent-color: var(--main); }
+.pa-thumb { flex: none; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 8px; background: var(--tint); overflow: hidden; }
+.pa-thumb > img { width: 100%; height: 100%; object-fit: cover; }

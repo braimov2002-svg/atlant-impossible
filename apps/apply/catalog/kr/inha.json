@@ -11,7 +11,7 @@
   "about": {
     "uz": "Seulga yaqin Incheon shahridagi xususiy universitet. Muhandislik yo'nalishlari ko'p. Bu Toshkentdagi Inha universiteti emas, Koreyadagi universitetning o'zi.",
     "ru": "Частный университет в городе Инчхон, рядом с Сеулом. Много инженерных направлений. Это не университет Инха в Ташкенте, а сам университет в Корее.",
-    "en": "Private university in Incheon, next to Seoul, with many engineering majors. This is the university in Korea itself, not Inha University in Tashkent."
+    "en": "A private university in Incheon, next to Seoul, with many engineering majors. This is the university in Korea itself, not Inha University in Tashkent."
   },
   "accept": {"high": false},
   "sources": [
@@ -109,16 +109,16 @@
           "type": "photo",
           "required": true,
           "note": {
-            "uz": "3,5 × 4,5 sm, ariza shakliga yopishtiriladi",
-            "ru": "3,5 × 4,5 см, на бланк заявления",
-            "en": "3.5 × 4.5 cm, on the application form"
+            "uz": "3,5 × 4,5 sm, ariza shakliga yopishtiriladi.",
+            "ru": "3,5 × 4,5 см, наклеивают на бланк заявления.",
+            "en": "3.5 × 4.5 cm, glued to the application form."
           }
         },
         {"type": "passport", "required": true},
         {
           "type": "parents_passport",
           "required": true,
-          "note": {"uz": "Pasport bo'lmasa, ID karta nusxasi ham bo'ladi", "ru": "Если паспорта нет, подойдёт копия ID-карты", "en": "A copy of the ID card will do if there is no passport"}
+          "note": {"uz": "Pasport bo'lmasa, ID karta nusxasi ham bo'ladi.", "ru": "Если паспорта нет, подойдёт копия ID-карты.", "en": "A copy of the ID card will do if there is no passport."}
         },
         {"type": "school_diploma", "required": true, "apostille": true, "translate": ["en", "ko"], "original": true},
         {"type": "school_transcript", "required": true, "apostille": true, "translate": ["en", "ko"], "original": true},
@@ -139,18 +139,18 @@
           "required": true,
           "original": true,
           "note": {
-            "uz": "O'zbekiston fuqarolari uchun: O'zbekistondagi KDB Bankdan kamida 16 000 dollar (so'm yoki dollarda, ota-onaniki ham bo'ladi), ingliz tilida. Pul kamida 1 oydan beri turgani yozilsin. Ariza ochilgan kundan 30 kun ichida olinadi. Pul qabul kunigacha tursin, viza uchun yana tekshirilishi mumkin.",
+            "uz": "O'zbekiston fuqarolari uchun: O'zbekistondagi KDB Bankdan kamida 16 000 dollar (so'm yoki dollarda, ota-onaniki ham bo'ladi), ingliz tilida. Pul kamida 1 oydan beri turgani yozilsin. Qabul ochilgan kundan 30 kun ichida olinadi. Pul qabul kunigacha tursin, viza uchun yana tekshirilishi mumkin.",
             "ru": "Для граждан Узбекистана: справка KDB Bank в Узбекистане, от 16 000 долларов (в сумах или долларах, можно счёт родителей), на английском. В ней указано, что деньги лежат не меньше 1 месяца. Выдана в пределах 30 дней от начала приёма. Деньги лежат до зачисления, для визы их могут проверить снова.",
-            "en": "Citizens of Uzbekistan: KDB Bank in Uzbekistan, at least USD 16,000 (soums or dollars, a parent's account is fine), in English. It must say the money has been there for at least 1 month. Issued within 30 days of applications opening. Keep the money until admission; it may be rechecked for the visa."
+            "en": "Citizens of Uzbekistan: KDB Bank in Uzbekistan, at least $16,000 (soums or dollars, a parent's account is fine), in English. It must say the money has been there for at least 1 month. Issued within 30 days of applications opening. Keep the money until admission; it may be rechecked for the visa."
           }
         },
         {
           "type": "other",
           "required": true,
           "note": {
-            "uz": "Maktab haqida ma'lumot shakli (Overseas school information), universitet blankasi",
-            "ru": "Форма со сведениями о школе (Overseas school information), бланк университета",
-            "en": "Overseas school information form, the university's own form"
+            "uz": "Maktab haqida ma'lumot shakli (Overseas school information). Universitet blankasida to'ldiriladi.",
+            "ru": "Форма со сведениями о школе (Overseas school information). Заполняют на бланке университета.",
+            "en": "Overseas school information form. It is the university's own form."
           }
         }
       ],
@@ -171,14 +171,14 @@
       "apply_url": "https://apply.inha.ac.kr/",
       "interview": "no",
       "scholarship": {
-        "uz": "Birinchi semestr uchun: TOPIK 4 — kontraktning 30 foizi, TOPIK 5 — yarmi, TOPIK 6 — hammasi. Keyingi semestrlarda baholarga qarab beriladi.",
-        "ru": "За первый семестр: TOPIK 4 — 30 % оплаты, TOPIK 5 — половина, TOPIK 6 — вся сумма. Дальше — по оценкам.",
+        "uz": "Birinchi semestr uchun: TOPIK 4 — kontraktning 30%i, TOPIK 5 — yarmi, TOPIK 6 — hammasi. Keyingi semestrlarda baholarga qarab beriladi.",
+        "ru": "За первый семестр: TOPIK 4 — 30% оплаты, TOPIK 5 — половина, TOPIK 6 — вся сумма. Дальше — по оценкам.",
         "en": "For the first semester: TOPIK 4 covers 30% of tuition, TOPIK 5 half, TOPIK 6 all of it. Later semesters depend on grades."
       },
       "notes": {
         "uz": "Narx 2026-yil uchun: gumanitar va ijtimoiy yo'nalishlar 4 253 000 von, muhandislik va san'at 5 462 000 von. Hamshiralik va jismoniy tarbiya yo'nalishlariga qabul faqat martda bo'ladi. San'at yo'nalishlariga portfolio kerak.",
         "ru": "Цены за 2026 год: гуманитарные и социальные направления 4 253 000 вон, инженерия и искусство 5 462 000 вон. Сестринское дело и физкультура — только набор на март. Для искусства нужно портфолио.",
-        "en": "Prices are for 2026: humanities and social sciences 4,253,000 won, engineering and arts 5,462,000 won. Nursing and physical education only start in March. Arts majors need a portfolio."
+        "en": "Prices are for 2026: humanities and social sciences KRW 4,253,000, engineering and arts KRW 5,462,000. Nursing and physical education only start in March. Arts majors need a portfolio."
       },
       "confidence": "official"
     },
@@ -212,16 +212,16 @@
           "type": "photo",
           "required": true,
           "note": {
-            "uz": "3,5 × 4,5 sm, ariza shakliga yopishtiriladi",
-            "ru": "3,5 × 4,5 см, на бланк заявления",
-            "en": "3.5 × 4.5 cm, on the application form"
+            "uz": "3,5 × 4,5 sm, ariza shakliga yopishtiriladi.",
+            "ru": "3,5 × 4,5 см, наклеивают на бланк заявления.",
+            "en": "3.5 × 4.5 cm, glued to the application form."
           }
         },
         {"type": "passport", "required": true},
         {
           "type": "parents_passport",
           "required": true,
-          "note": {"uz": "Pasport bo'lmasa, ID karta nusxasi ham bo'ladi", "ru": "Если паспорта нет, подойдёт копия ID-карты", "en": "A copy of the ID card will do if there is no passport"}
+          "note": {"uz": "Pasport bo'lmasa, ID karta nusxasi ham bo'ladi.", "ru": "Если паспорта нет, подойдёт копия ID-карты.", "en": "A copy of the ID card will do if there is no passport."}
         },
         {"type": "school_diploma", "required": true, "apostille": true, "translate": ["en", "ko"], "original": true},
         {"type": "school_transcript", "required": true, "apostille": true, "translate": ["en", "ko"], "original": true},
@@ -242,18 +242,18 @@
           "required": true,
           "original": true,
           "note": {
-            "uz": "O'zbekiston fuqarolari uchun: O'zbekistondagi KDB Bankdan kamida 16 000 dollar (so'm yoki dollarda, ota-onaniki ham bo'ladi), ingliz tilida. Pul kamida 1 oydan beri turgani yozilsin. Ariza ochilgan kundan 30 kun ichida olinadi. Pul qabul kunigacha tursin, viza uchun yana tekshirilishi mumkin.",
+            "uz": "O'zbekiston fuqarolari uchun: O'zbekistondagi KDB Bankdan kamida 16 000 dollar (so'm yoki dollarda, ota-onaniki ham bo'ladi), ingliz tilida. Pul kamida 1 oydan beri turgani yozilsin. Qabul ochilgan kundan 30 kun ichida olinadi. Pul qabul kunigacha tursin, viza uchun yana tekshirilishi mumkin.",
             "ru": "Для граждан Узбекистана: справка KDB Bank в Узбекистане, от 16 000 долларов (в сумах или долларах, можно счёт родителей), на английском. В ней указано, что деньги лежат не меньше 1 месяца. Выдана в пределах 30 дней от начала приёма. Деньги лежат до зачисления, для визы их могут проверить снова.",
-            "en": "Citizens of Uzbekistan: KDB Bank in Uzbekistan, at least USD 16,000 (soums or dollars, a parent's account is fine), in English. It must say the money has been there for at least 1 month. Issued within 30 days of applications opening. Keep the money until admission; it may be rechecked for the visa."
+            "en": "Citizens of Uzbekistan: KDB Bank in Uzbekistan, at least $16,000 (soums or dollars, a parent's account is fine), in English. It must say the money has been there for at least 1 month. Issued within 30 days of applications opening. Keep the money until admission; it may be rechecked for the visa."
           }
         },
         {
           "type": "other",
           "required": true,
           "note": {
-            "uz": "Maktab haqida ma'lumot shakli (Overseas school information), universitet blankasi",
-            "ru": "Форма со сведениями о школе (Overseas school information), бланк университета",
-            "en": "Overseas school information form, the university's own form"
+            "uz": "Maktab haqida ma'lumot shakli (Overseas school information). Universitet blankasida to'ldiriladi.",
+            "ru": "Форма со сведениями о школе (Overseas school information). Заполняют на бланке университета.",
+            "en": "Overseas school information form. It is the university's own form."
           }
         }
       ],
@@ -277,7 +277,7 @@
       "notes": {
         "uz": "2027-yil martdan ochilgan yangi bo'lim. Birinchi yili koreys tili darslari uchun alohida to'lanadi (yiliga taxminan 1,5 mln von). Mutaxassislik 2-kursda tanlanadi.",
         "ru": "Новое отделение, набор с марта 2027 года. В первый год отдельно платят за корейский язык (около 1,5 млн вон в год). Специальность выбирают на 2-м курсе.",
-        "en": "A new division, open from March 2027. In the first year you pay separately for Korean classes (about 1.5 million won a year). You choose your major in the second year."
+        "en": "A new division, open from March 2027. In the first year you pay separately for Korean classes (about KRW 1.5 million a year). You choose your major in the second year."
       },
       "confidence": "official"
     },
@@ -307,16 +307,16 @@
           "type": "photo",
           "required": true,
           "note": {
-            "uz": "3,5 × 4,5 sm, ariza shakliga yopishtiriladi",
-            "ru": "3,5 × 4,5 см, на бланк заявления",
-            "en": "3.5 × 4.5 cm, on the application form"
+            "uz": "3,5 × 4,5 sm, ariza shakliga yopishtiriladi.",
+            "ru": "3,5 × 4,5 см, наклеивают на бланк заявления.",
+            "en": "3.5 × 4.5 cm, glued to the application form."
           }
         },
         {"type": "passport", "required": true},
         {
           "type": "parents_passport",
           "required": true,
-          "note": {"uz": "Pasport bo'lmasa, ID karta nusxasi ham bo'ladi", "ru": "Если паспорта нет, подойдёт копия ID-карты", "en": "A copy of the ID card will do if there is no passport"}
+          "note": {"uz": "Pasport bo'lmasa, ID karta nusxasi ham bo'ladi.", "ru": "Если паспорта нет, подойдёт копия ID-карты.", "en": "A copy of the ID card will do if there is no passport."}
         },
         {"type": "school_diploma", "required": true, "apostille": true, "translate": ["en", "ko"], "original": true},
         {"type": "school_transcript", "required": true, "apostille": true, "translate": ["en", "ko"], "original": true},
@@ -337,18 +337,18 @@
           "required": true,
           "original": true,
           "note": {
-            "uz": "O'zbekiston fuqarolari uchun: O'zbekistondagi KDB Bankdan kamida 16 000 dollar (so'm yoki dollarda, ota-onaniki ham bo'ladi), ingliz tilida. Pul kamida 1 oydan beri turgani yozilsin. Ariza ochilgan kundan 30 kun ichida olinadi. Pul qabul kunigacha tursin, viza uchun yana tekshirilishi mumkin.",
+            "uz": "O'zbekiston fuqarolari uchun: O'zbekistondagi KDB Bankdan kamida 16 000 dollar (so'm yoki dollarda, ota-onaniki ham bo'ladi), ingliz tilida. Pul kamida 1 oydan beri turgani yozilsin. Qabul ochilgan kundan 30 kun ichida olinadi. Pul qabul kunigacha tursin, viza uchun yana tekshirilishi mumkin.",
             "ru": "Для граждан Узбекистана: справка KDB Bank в Узбекистане, от 16 000 долларов (в сумах или долларах, можно счёт родителей), на английском. В ней указано, что деньги лежат не меньше 1 месяца. Выдана в пределах 30 дней от начала приёма. Деньги лежат до зачисления, для визы их могут проверить снова.",
-            "en": "Citizens of Uzbekistan: KDB Bank in Uzbekistan, at least USD 16,000 (soums or dollars, a parent's account is fine), in English. It must say the money has been there for at least 1 month. Issued within 30 days of applications opening. Keep the money until admission; it may be rechecked for the visa."
+            "en": "Citizens of Uzbekistan: KDB Bank in Uzbekistan, at least $16,000 (soums or dollars, a parent's account is fine), in English. It must say the money has been there for at least 1 month. Issued within 30 days of applications opening. Keep the money until admission; it may be rechecked for the visa."
           }
         },
         {
           "type": "other",
           "required": true,
           "note": {
-            "uz": "Maktab haqida ma'lumot shakli (Overseas school information), universitet blankasi",
-            "ru": "Форма со сведениями о школе (Overseas school information), бланк университета",
-            "en": "Overseas school information form, the university's own form"
+            "uz": "Maktab haqida ma'lumot shakli (Overseas school information). Universitet blankasida to'ldiriladi.",
+            "ru": "Форма со сведениями о школе (Overseas school information). Заполняют на бланке университета.",
+            "en": "Overseas school information form. It is the university's own form."
           }
         }
       ],
@@ -409,8 +409,8 @@
       "apply_url": "https://apply.inha.ac.kr/",
       "interview": "yes",
       "scholarship": {
-        "uz": "Global Vision: bo'lajak ilmiy rahbar tavsiyasi bilan kirish to'lovi va kontraktning hammasi, buning evaziga 2 semestr yordamchi bo'lib ishlanadi. Jeongseok: koreys yoki ingliz tili sertifikati natijasiga qarab beriladi. O'rinlar soni cheklangan. Stipendiya saqlanishi uchun o'rtacha baho 4,5 dan kamida 3,75 bo'lsin.",
-        "ru": "Global Vision: по рекомендации будущего научного руководителя, покрывает вступительный взнос и всю оплату; взамен 2 семестра работы ассистентом. Jeongseok: по результату теста по корейскому или английскому. Число мест ограничено. Чтобы сохранить стипендию, нужен средний балл не ниже 3,75 из 4,5.",
+        "uz": "Global Vision: bo'lajak ilmiy rahbar tavsiyasi bilan beriladi, kirish to'lovi va kontraktni to'liq qoplaydi; buning evaziga 2 semestr yordamchi bo'lib ishlaysiz. Jeongseok: koreys yoki ingliz tili sertifikati natijasiga qarab beriladi. O'rinlar soni cheklangan. Stipendiya saqlanishi uchun o'rtacha baho 4.5 balldan kamida 3.75 bo'lsin.",
+        "ru": "Global Vision: по рекомендации будущего научного руководителя, покрывает вступительный взнос и всю оплату; взамен 2 семестра работы ассистентом. Jeongseok: по результату теста по корейскому или английскому. Число мест ограничено. Чтобы сохранить стипендию, нужен средний балл не ниже 3.75 из 4.5.",
         "en": "Global Vision: on the recommendation of your future advisor, covers the admission fee and all tuition in return for two semesters as an assistant. Jeongseok: based on your Korean or English test result. Places are limited. To keep a scholarship you need a GPA of at least 3.75 out of 4.5."
       },
       "notes": {

@@ -78,12 +78,12 @@ export const common = dict({
   about_date: ['taxminan', 'примерно', 'approximately'],
   estimate: [
     'Bu baho — taxmin. Yakuniy qaror universitetniki.',
-    'Это оценка. Окончательное решение за университетом.',
+    'Это примерная оценка. Окончательное решение за университетом.',
     'This is an estimate. The final decision is the university\'s.',
   ],
 
   // the answers to «can I get in?»
-  v_safe: ['Ishonchli', 'Надёжно', 'Strong match'],
+  v_safe: ['Juda mos', 'Отлично подходит', 'Strong match'],
   v_good: ['Mos', 'Подходит', 'Good match'],
   v_hard: ['Qiyinroq', 'Сложнее', 'A stretch'],
   v_wait: ['Keyingi qabulda', 'В следующий набор', 'Next intake'],
@@ -101,7 +101,7 @@ export const common = dict({
   today: ['bugun', 'сегодня', 'today'],
   tomorrow: ['ertaga', 'завтра', 'tomorrow'],
   yesterday: ['kecha', 'вчера', 'yesterday'],
-  days_left: ['{n} kun qoldi', 'осталось {n} {n:день|дня|дней}', '{n} {n:day|days} left'],
+  days_left: ['{n} kun qoldi', '{n:остался|осталось|осталось} {n} {n:день|дня|дней}', '{n} {n:day|days} left'],
   days_ago: ['{n} kun oldin', '{n} {n:день|дня|дней} назад', '{n} {n:day|days} ago'],
   hours_ago: ['{n} soat oldin', '{n} {n:час|часа|часов} назад', '{n} {n:hour|hours} ago'],
   minutes_ago: ['{n} daqiqa oldin', '{n} {n:минуту|минуты|минут} назад', '{n} {n:minute|minutes} ago'],

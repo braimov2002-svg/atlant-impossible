@@ -24,9 +24,9 @@
   ],
   "qs_rank": null,
   "about": {
-    "uz": "Seuldagi davlat universiteti, asosiy kampusi Gvanak tumanida. Gumanitar fanlardan muhandislik va tibbiyotgacha deyarli barcha sohalarda o'qitadi.",
+    "uz": "Seuldagi davlat universiteti, asosiy kampusi Gwanak tumanida. Gumanitar fanlardan muhandislik va tibbiyotgacha deyarli barcha sohalarda o'qitadi.",
     "ru": "Государственный университет в Сеуле, главный кампус в районе Кванак. Обучает почти по всем направлениям: от гуманитарных наук до инженерии и медицины.",
-    "en": "National university in Seoul with its main campus in Gwanak district. It teaches almost every field, from humanities to engineering and medicine."
+    "en": "A national university in Seoul with its main campus in Gwanak district. It teaches almost every field, from humanities to engineering and medicine."
   },
   "accept": { "high": false },
   "sources": [
@@ -115,9 +115,9 @@
           "type": "bank_statement",
           "required": true,
           "note": {
-            "uz": "Kamida 10 000 000 von, oxirgi 30 kunda berilgan. O'zingiz yoki ota-onangiz nomida. Faqat D-4 viza kerak bo'lganlar uchun.",
-            "ru": "Не меньше 10 000 000 вон, выдана за последние 30 дней. На ваше имя или на имя родителя. Только для тех, кому нужна виза D-4.",
-            "en": "At least 10,000,000 won, issued within the last 30 days, in your name or a parent's. Only for those who need a D-4 visa."
+            "uz": "Kamida 10 mln von, oxirgi 30 kunda berilgan. O'zingiz yoki ota-onangiz nomida. Faqat D-4 viza kerak bo'lganlar uchun.",
+            "ru": "Не меньше 10 млн вон, выдана за последние 30 дней. На ваше имя или на имя родителя. Только для тех, кому нужна виза D-4.",
+            "en": "At least KRW 10 million, issued within the last 30 days, in your name or a parent's. Only for those who need a D-4 visa."
           }
         },
         {
@@ -142,8 +142,8 @@
       "scholarship": null,
       "notes": {
         "uz": "Bir chorak 10 hafta, yiliga 4 chorak. Chorak narxi: ertalabki guruh 1 800 000 von, tushdan keyingi guruh 1 650 000 von, yuqori akademik guruh 1 450 000 von. Narx har chorakda o'zgarishi mumkin, to'lashdan oldin tekshiring. Ariza to'lovi qaytarilmaydi.",
-        "ru": "Один семестр курса длится 10 недель, в году их 4. Цена: утренняя группа 1 800 000 вон, дневная 1 650 000 вон, продвинутая академическая 1 450 000 вон. Цена может меняться каждый семестр, проверьте её перед оплатой. Сбор за заявление не возвращают.",
-        "en": "One term is 10 weeks, four terms a year. Price per term: morning class 1,800,000 won, afternoon class 1,650,000 won, advanced academic class 1,450,000 won. The price can change every term, so check it before you pay. The application fee is not refunded."
+        "ru": "Один семестр курса длится 10 недель, в году их 4. Цена: утренняя группа 1 800 000 вон, дневная 1 650 000 вон, продвинутая академическая 1 450 000 вон. Цена может меняться каждый семестр, проверьте её перед оплатой. Сбор за заявку не возвращают.",
+        "en": "One term is 10 weeks, four terms a year. Price per term: morning class KRW 1,800,000, afternoon class KRW 1,650,000, advanced academic class KRW 1,450,000. The price can change every term, so check it before you pay. The application fee is not refunded."
       },
       "confidence": "official"
     },
@@ -188,9 +188,9 @@
         {
           "type": "school_diploma",
           "required": true,
-          "apostille": true,
+          "apostille": "after",
           "translate": ["ko", "en"],
-          "original": true,
+          "original": "after",
           "note": {
             "uz": "Arizada skaner nusxa yuklanadi. Dastlabki qabuldan keyin apostilli asl nusxa pochta orqali yuboriladi. Tarjima notarial.",
             "ru": "При подаче загружают скан. После предварительного зачисления оригинал с апостилем отправляют почтой. Перевод нотариальный.",
@@ -200,9 +200,9 @@
         {
           "type": "school_transcript",
           "required": true,
-          "apostille": true,
+          "apostille": "after",
           "translate": ["ko", "en"],
-          "original": true,
+          "original": "after",
           "note": {
             "uz": "Arizada skaner nusxa yuklanadi. Dastlabki qabuldan keyin apostilli asl nusxa pochta orqali yuboriladi. Tarjima notarial.",
             "ru": "При подаче загружают скан. После предварительного зачисления оригинал с апостилем отправляют почтой. Перевод нотариальный.",
@@ -235,9 +235,9 @@
           "required": true,
           "later": true,
           "note": {
-            "uz": "D-2 viza uchun: bir yillik o'qish va yashash puli. Universitetning eski viza sahifasida 20 000 000 von yozilgan, aniq summani elchixonadan so'rang.",
-            "ru": "Для визы D-2: деньги на год учёбы и жизни. На старой странице университета о визах указано 20 000 000 вон, точную сумму уточните в посольстве.",
-            "en": "For the D-2 visa: money for a year of study and living. The university's older visa page says 20,000,000 won; ask the embassy for the exact amount."
+            "uz": "D-2 viza uchun: bir yillik o'qish va yashash puli. Universitetning eski viza sahifasida 20 mln von yozilgan, aniq summani elchixonadan so'rang.",
+            "ru": "Для визы D-2: деньги на год учёбы и жизни. На старой странице университета о визах указано 20 млн вон, точную сумму уточните в посольстве.",
+            "en": "For the D-2 visa: money for a year of study and living. The university's older visa page says KRW 20 million; ask the embassy for the exact amount."
           }
         }
       ],
@@ -249,14 +249,14 @@
       "apply_url": "https://en.snu.ac.kr/admission/undergraduate/application",
       "interview": "maybe",
       "scholarship": {
-        "uz": "Koreya hukumati granti (GKS) elchixona orqali: 8 semestr o'qish bepul va oyiga 1 200 000 von. Avval koreys tili kursi o'qiladi, bir yilda TOPIK 3 olish shart.",
+        "uz": "Koreya hukumati granti (GKS) elchixona orqali: 8 semestr o'qish bepul va oyiga 1 200 000 von. Avval koreys tili kursi o'qiladi, bir yil ichida TOPIK 3 olish shart.",
         "ru": "Грант правительства Кореи (GKS) через посольство: 8 семестров бесплатно и 1 200 000 вон в месяц. Сначала курс корейского, за год нужно сдать TOPIK 3.",
-        "en": "Korean government scholarship (GKS) through the embassy: 8 semesters free and 1,200,000 won a month. It starts with a Korean course, and you must pass TOPIK 3 within a year."
+        "en": "Korean government scholarship (GKS) through the embassy: 8 semesters free and KRW 1,200,000 a month. It starts with a Korean course, and you must pass TOPIK 3 within a year."
       },
       "notes": {
-        "uz": "O'zi ham, ota-onasi ham Koreya fuqarosi bo'lmaganlar uchun. To'lovdan keyin yo'nalishni almashtirib bo'lmaydi. Bu yo'lda umumiy suhbat yo'q, lekin san'at yo'nalishlarida portfolio, imtihon yoki suhbat bo'lishi mumkin. Ingliz tilida darslar bor-yo'qligini fakultetdan so'rang. 2026-yil jadvalida bir semestr: gumanitar va ijtimoiy 2 442 000 von, muhandislik 2 998 000 von, klinik tibbiyot 5 038 000 von. Xorijliklar uchun 글로벌인재학부 bo'limi faqat kuzgi qabulda ochiladi. Hujjatlar ro'yxati oldingi yillar qo'llanmalaridan, ariza oldidan yangisini tekshiring.",
-        "ru": "Для тех, кто сам не гражданин Кореи и чьи родители тоже не граждане Кореи. После оплаты сменить направление нельзя. Общего собеседования на этом пути нет, но на творческих направлениях возможны портфолио, экзамен или собеседование. Спросите у факультета, есть ли занятия на английском. Семестр по таблице 2026 года: гуманитарные и социальные 2 442 000 вон, инженерия 2 998 000 вон, клиническая медицина 5 038 000 вон. Отделение 글로벌인재학부 для иностранцев набирает только осенью. Список документов взят из руководств прошлых лет, перед подачей проверьте новый.",
-        "en": "For applicants who are not Korean citizens and whose parents are not either. The department cannot be changed after you pay. No general interview on this route, but arts may ask for a portfolio, a test or an interview. Ask the department if it has classes in English. A semester in the 2026 table: humanities and social sciences 2,442,000 won, engineering 2,998,000 won, clinical medicine 5,038,000 won. The department for foreigners, 글로벌인재학부, admits only in the autumn round. The document list comes from earlier years' guides, so check the new one before you apply."
+        "uz": "O'zi ham, ota-onasi ham Koreya fuqarosi bo'lmaganlar uchun. To'lovdan keyin yo'nalishni almashtirib bo'lmaydi. Bu yo'lda umumiy suhbat yo'q, lekin san'at yo'nalishlarida portfolio, imtihon yoki suhbat bo'lishi mumkin. Ingliz tilida darslar bor-yo'qligini fakultetdan so'rang. 2026-yil jadvalida bir semestr narxi: gumanitar va ijtimoiy 2 442 000 von, muhandislik 2 998 000 von, klinik tibbiyot 5 038 000 von. Xorijliklar uchun 글로벌인재학부 bo'limi faqat kuzgi qabulda ochiladi. Hujjatlar ro'yxati oldingi yillar qo'llanmalaridan, ariza oldidan yangisini tekshiring.",
+        "ru": "Для тех, кто сам не гражданин Кореи и чьи родители тоже не граждане Кореи. После оплаты сменить направление нельзя. Общего собеседования на этом пути нет, но на творческих направлениях возможны портфолио, экзамен или собеседование. Спросите у факультета, есть ли занятия на английском. Цена семестра по таблице 2026 года: гуманитарные и социальные 2 442 000 вон, инженерия 2 998 000 вон, клиническая медицина 5 038 000 вон. Отделение 글로벌인재학부 для иностранцев набирает только осенью. Список документов взят из руководств прошлых лет, перед подачей проверьте новый.",
+        "en": "For applicants who are not Korean citizens and whose parents are not either. The department cannot be changed after you pay. No general interview on this route, but arts may ask for a portfolio, a test or an interview. Ask the department if it has classes in English. Price per semester in the 2026 table: humanities and social sciences KRW 2,442,000, engineering KRW 2,998,000, clinical medicine KRW 5,038,000. The department for foreigners, 글로벌인재학부, admits only in the autumn round. The document list comes from earlier years' guides, so check the new one before you apply."
       },
       "confidence": "official"
     },
@@ -283,7 +283,7 @@
       "tests_note": {
         "uz": "Shulardan bittasi yetarli. Koreya universiteti qoshidagi til markazida 4-darajani bitirganlik ham o'tadi. Ayrim yo'nalishlar ko'proq so'raydi: masalan, biznes boshqaruvi va san'at menejmenti TOPIK 6.",
         "ru": "Достаточно одного из них. Подходит и оконченный 4-й уровень языкового центра при корейском университете. Некоторые направления требуют больше: например, бизнес-администрирование и арт-менеджмент TOPIK 6.",
-        "en": "Any one of these is enough. Finishing level 4 at a Korean university's language institute also counts. Some departments ask for more: business administration and arts management want TOPIK 6."
+        "en": "Any one of these is enough. Finishing level 4 at a Korean university's language institute also counts. Some departments ask for more: for example, business administration and arts management want TOPIK 6."
       },
       "funds": { "amount": 20000000, "currency": "KRW" },
       "docs": [
@@ -301,9 +301,9 @@
         {
           "type": "uni_diploma",
           "required": true,
-          "apostille": true,
+          "apostille": "after",
           "translate": ["ko", "en"],
-          "original": true,
+          "original": "after",
           "note": {
             "uz": "Arizada skaner nusxa yuklanadi. Apostilli asl nusxa dastlabki qabuldan keyin yuboriladi. Tarjima notarial. Mart uchun diplom 28-fevralgacha olingan bo'lishi kerak.",
             "ru": "При подаче загружают скан. Оригинал с апостилем отправляют после предварительного зачисления. Перевод нотариальный. Для марта диплом нужен до 28 февраля.",
@@ -313,9 +313,9 @@
         {
           "type": "uni_transcript",
           "required": true,
-          "apostille": true,
+          "apostille": "after",
           "translate": ["ko", "en"],
-          "original": true
+          "original": "after"
         },
         { "type": "language_cert", "required": true },
         { "type": "passport", "required": true },
@@ -343,9 +343,9 @@
           "required": true,
           "later": true,
           "note": {
-            "uz": "D-2 viza uchun: bir yillik o'qish va yashash puli. Universitetning eski viza sahifasida 20 000 000 von yozilgan, aniq summani elchixonadan so'rang.",
-            "ru": "Для визы D-2: деньги на год учёбы и жизни. На старой странице университета о визах указано 20 000 000 вон, точную сумму уточните в посольстве.",
-            "en": "For the D-2 visa: money for a year of study and living. The university's older visa page says 20,000,000 won; ask the embassy for the exact amount."
+            "uz": "D-2 viza uchun: bir yillik o'qish va yashash puli. Universitetning eski viza sahifasida 20 mln von yozilgan, aniq summani elchixonadan so'rang.",
+            "ru": "Для визы D-2: деньги на год учёбы и жизни. На старой странице университета о визах указано 20 млн вон, точную сумму уточните в посольстве.",
+            "en": "For the D-2 visa: money for a year of study and living. The university's older visa page says KRW 20 million; ask the embassy for the exact amount."
           }
         }
       ],
@@ -357,14 +357,14 @@
       "apply_url": "https://en.snu.ac.kr/admission/graduate/application",
       "interview": "maybe",
       "scholarship": {
-        "uz": "SNU Global Scholarship (faqat magistratura va doktorantura): 1-tur o'qish bepul, oyiga 1 200 000 von va aviachipta puli, 2-tur faqat o'qish bepul.",
-        "ru": "SNU Global Scholarship (только магистратура и докторантура): 1-й тип даёт бесплатную учёбу, 1 200 000 вон в месяц и деньги на авиабилет, 2-й тип только бесплатную учёбу.",
-        "en": "SNU Global Scholarship (graduate students only): type 1 gives free tuition, 1,200,000 won a month and airfare support, type 2 gives free tuition only."
+        "uz": "SNU Global Scholarship (faqat magistratura va doktorantura): 1-tur — o'qish bepul, oyiga 1 200 000 von va aviachipta puli; 2-tur — faqat o'qish bepul.",
+        "ru": "SNU Global Scholarship (только магистратура и докторантура): 1-й тип даёт бесплатную учёбу, 1 200 000 вон в месяц и деньги на авиабилет; 2-й тип — только бесплатную учёбу.",
+        "en": "SNU Global Scholarship (graduate students only): type 1 gives free tuition, KRW 1,200,000 a month and airfare support; type 2 gives free tuition only."
       },
       "notes": {
         "uz": "O'zi ham, ota-onasi ham Koreya fuqarosi bo'lmaganlar uchun. Semestr narxi: gumanitar 3 109 000 von, muhandislik 3 828 000 von, klinik tibbiyot 5 962 000 von. Birinchi semestrda qo'shimcha 169 000 von kirish to'lovi. Kunduzgi MBA alohida: 10 782 500 von. Mart uchun dastlabki natija oktabr o'rtasida chiqqan.",
-        "ru": "Для тех, кто сам не гражданин Кореи и чьи родители тоже не граждане Кореи. Семестр: гуманитарные 3 109 000 вон, инженерия 3 828 000 вон, клиническая медицина 5 962 000 вон. В первом семестре ещё вступительный взнос 169 000 вон. Дневная MBA отдельно: 10 782 500 вон. Предварительные результаты на март вышли в середине октября.",
-        "en": "For applicants who are not Korean citizens and whose parents are not either. A semester: humanities 3,109,000 won, engineering 3,828,000 won, clinical medicine 5,962,000 won. The first semester adds a 169,000 won admission fee. The full-time MBA is separate: 10,782,500 won. Preliminary results for March came out in mid-October."
+        "ru": "Для тех, кто сам не гражданин Кореи и чьи родители тоже не граждане Кореи. Цена за семестр: гуманитарные 3 109 000 вон, инженерия 3 828 000 вон, клиническая медицина 5 962 000 вон. В первом семестре ещё вступительный взнос 169 000 вон. Дневная программа MBA — отдельно: 10 782 500 вон. Предварительные результаты на март вышли в середине октября.",
+        "en": "For applicants who are not Korean citizens and whose parents are not either. Price per semester: humanities KRW 3,109,000, engineering KRW 3,828,000, clinical medicine KRW 5,962,000. The first semester adds a KRW 169,000 admission fee. The full-time MBA is separate: KRW 10,782,500. Preliminary results for March came out in mid-October."
       },
       "confidence": "official"
     }

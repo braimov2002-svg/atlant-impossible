@@ -11,7 +11,7 @@
   "about": {
     "uz": "Seuldan janubdagi Suwon shahridagi xususiy universitet. Muhandislik va tibbiyot yo'nalishlari bor.",
     "ru": "Частный университет в городе Сувон, к югу от Сеула. Есть инженерные и медицинские направления.",
-    "en": "Private university in Suwon, south of Seoul, with engineering and medical schools."
+    "en": "A private university in Suwon, south of Seoul, with engineering and medical schools."
   },
   "accept": {"high": false},
   "sources": [
@@ -43,8 +43,8 @@
       "tests": [{"test": "topik", "min": 3}],
       "tests_required": false,
       "tests_note": {
-        "uz": "TOPIK 3 hali qo'lingizda bo'lmasa, lekin olishni kutayotgan bo'lsangiz ham ariza bersa bo'ladi. TOPIK bo'lmasa, Ajou universitetining o'z koreys tili imtihonini topshirib kirish mumkin. Koreyadagi til kursining 3-darajasi yoki Sejong instituti sertifikati (Intermediate 3B va yuqori) ham bo'ladi.",
-        "ru": "Подать заявление можно и тогда, когда TOPIK 3 ещё только ожидается. Без TOPIK можно сдать собственный экзамен Аджу по корейскому. Подойдут и 3-й уровень языкового курса в Корее или сертификат Института Седжон (Intermediate 3B и выше).",
+        "uz": "TOPIK 3 hali qo'lingizda bo'lmasa, lekin olishni kutayotgan bo'lsangiz ham ariza bersa bo'ladi. TOPIK bo'lmasa, Ajou universitetining o'z koreys tili imtihonini topshirib kirish mumkin. Koreyadagi til kursining 3-darajasi yoki King Sejong instituti sertifikati (Intermediate 3B va yuqori) ham bo'ladi.",
+        "ru": "Подать заявку можно и тогда, когда TOPIK 3 ещё только ожидается. Без TOPIK можно сдать собственный экзамен Аджу по корейскому. Подойдут и 3-й уровень языкового курса в Корее, и сертификат Института короля Седжона (Intermediate 3B и выше).",
         "en": "You can also apply while you are still waiting for your TOPIK 3. Without TOPIK you can take Ajou's own Korean test. Level 3 of a language course in Korea or a King Sejong Institute certificate (Intermediate 3B or higher) also counts."
       },
       "school_years": null,
@@ -57,7 +57,7 @@
       "interview": "",
       "scholarship": {
         "uz": "Birinchi semestr uchun chegirma: TOPIK 6 — 100%, TOPIK 5 — 70%, TOPIK 4 — 50%, TOPIK 3 — 30%. Ariza yopilgandan keyin olingan yuqoriroq TOPIK natijasini ham universitet belgilagan kungacha yuborsa bo'ladi.",
-        "ru": "Скидка на первый семестр: TOPIK 6 — 100 %, TOPIK 5 — 70 %, TOPIK 4 — 50 %, TOPIK 3 — 30 %. Более высокий результат TOPIK можно прислать и после закрытия приёма, до дня, который назначит университет.",
+        "ru": "Скидка на первый семестр: TOPIK 6 — 100%, TOPIK 5 — 70%, TOPIK 4 — 50%, TOPIK 3 — 30%. Более высокий результат TOPIK можно прислать и после закрытия приёма, до дня, который назначит университет.",
         "en": "First-semester discount: TOPIK 6: 100%, TOPIK 5: 70%, TOPIK 4: 50%, TOPIK 3: 30%. A better TOPIK result can still be sent after applications close, by the day the university sets."
       },
       "notes": {

@@ -33,7 +33,7 @@
   "about": {
     "uz": "Tegu (Daegu) shahridagi xususiy universitet. Gumanitar, ijtimoiy va tabiiy fanlar, muhandislik, musiqa va tasviriy san'at yo'nalishlari bor. Seuldagi Kookmin universiteti bilan adashtirmang: u ham KMU deb qisqartiriladi.",
     "ru": "Частный университет в городе Тэгу. Есть гуманитарные, социальные и естественные науки, инженерия, музыка и изобразительное искусство. Не путайте с университетом Кукмин в Сеуле: его тоже сокращают как KMU.",
-    "en": "Private university in Daegu. It teaches humanities, social and natural sciences, engineering, music and fine arts. Not to be confused with Kookmin University in Seoul, which is also shortened to KMU."
+    "en": "A private university in Daegu. It teaches humanities, social and natural sciences, engineering, music and fine arts. Not to be confused with Kookmin University in Seoul, which is also shortened to KMU."
   },
   "accept": {"high": false},
   "flags": ["ieqas_degree", "ieqas_language"],
@@ -171,7 +171,7 @@
       "notes": {
         "uz": "Hujjatlar korean@kmu.ac.kr manziliga yuboriladi. Yangi talaba bir marta yana 100 000 von kirish to'lovi to'laydi, u qaytarilmaydi. Bir semestr 10 hafta, haftada 5 kun, 200 soat; 6 ta daraja bor. D-4 viza uchun kamida 2 semestrga yozilish kerak. Shu yerda 3-darajani bitirganlar Keimyung bakalavriga TOPIKsiz topshira oladi.",
         "ru": "Документы отправляют на korean@kmu.ac.kr. Новые студенты один раз платят ещё 100 000 вон вступительного взноса, его не возвращают. Семестр: 10 недель, 5 дней в неделю, 200 часов; всего 6 уровней. Для визы D-4 записываются минимум на 2 семестра. Окончив здесь 3-й уровень, на бакалавриат Кемён можно подать без TOPIK.",
-        "en": "Papers are sent to korean@kmu.ac.kr. New students also pay a one-time KRW 100,000 entrance fee, which is not refunded. A term is 10 weeks, 5 days a week, 200 hours; there are 6 levels. For a D-4 visa you sign up for at least 2 terms. If you finish level 3 here, you can apply for a Keimyung bachelor's without TOPIK."
+        "en": "Papers are sent to korean@kmu.ac.kr. New students also pay a one-time KRW 100,000 admission fee, which is not refunded. A term is 10 weeks, 5 days a week, 200 hours; there are 6 levels. For a D-4 visa you sign up for at least 2 terms. If you finish level 3 here, you can apply for a Keimyung bachelor's without TOPIK."
       },
       "confidence": "official"
     },
@@ -322,7 +322,7 @@
       },
       "notes": {
         "uz": "Narx (2026-yil, o'zgarishi mumkin): gumanitar, ijtimoiy fanlar 3 320 000 von, tabiiy fanlar va sport 4 277 000, muhandislik 4 600 000, san'at 4 926 000. Birinchi semestr 140 000 von qimmatroq. Musiqa, sahna, tasviriy san'atda ariza to'lovi 105 000 von. Ikki yo'l: suhbat bilan yoki faqat hujjat bo'yicha. Mart uchun oxirgi bosqich 2027-yil 4-yanvar soat 17:00 da (Toshkentda 13:00) yopiladi, qog'ozlar ham shu kungacha yetib borsin; suhbat 14–16-yanvar. Mart qoidalari loyiha deb belgilangan. Sentabr sanalari 2026-yilnikidan bir yilga surilgan; onlayn ariza qog'ozlardan bir haftacha oldin yopiladi.",
-        "ru": "Цены (2026, могут измениться): гуманитарные и социальные науки 3 320 000 вон, естественные и спорт 4 277 000, инженерия 4 600 000, искусство 4 926 000. Первый семестр дороже на 140 000. Для музыки, сцены и изобразительного искусства сбор 105 000 вон. Есть два пути: с собеседованием или только по документам. Последний этап на март закрывается 4 января 2027 в 17:00 (в Ташкенте 13:00), бумаги должны прийти к этому дню; собеседование 14–16 января. Правила на март помечены как проект. Даты сентября сдвинуты на год с 2026-го; онлайн-форма закрывается примерно за неделю до срока для бумаг.",
+        "ru": "Цены (2026 год, могут измениться): гуманитарные и социальные науки 3 320 000 вон, естественные и спорт 4 277 000, инженерия 4 600 000, искусство 4 926 000. Первый семестр дороже на 140 000. Для музыки, сцены и изобразительного искусства сбор 105 000 вон. Есть два пути: с собеседованием или только по документам. Последний этап на март закрывается 4 января 2027 года в 17:00 (в Ташкенте 13:00), бумаги должны прийти к этому дню; собеседование 14–16 января. Правила на март помечены как проект. Даты сентября сдвинуты на год с 2026-го; онлайн-форма закрывается примерно за неделю до срока для бумаг.",
         "en": "Prices (2026, may change): humanities and social sciences KRW 3,320,000, science and sport 4,277,000, engineering 4,600,000, arts 4,926,000. The first semester costs 140,000 more. For music, stage and fine arts the application fee is KRW 105,000. Two routes: with an interview or on documents only. The last round for March closes on 4 January 2027 at 17:00 (13:00 in Tashkent) and papers must arrive by that day; interviews are on 14–16 January. The March guide is marked as a draft. The September dates are those of 2026 moved by a year; the online form closes about a week before papers are due."
       },
       "confidence": "official"
@@ -479,7 +479,7 @@
       },
       "notes": {
         "uz": "Ikkala yo'nalishga Keimyung Adams College orqali kiriladi, qaysi biriga taqsimlash tartibi keyin e'lon qilinadi. Narx gumanitar va ijtimoiy fanlar bo'yicha (2026-yil), ingliz tili uchun alohida narx topilmadi; birinchi semestr 140 000 von qimmatroq. Ikki yo'l bor: suhbat bilan yoki faqat hujjatlar bo'yicha. Mart uchun oxirgi bosqich 2027-yil 4-yanvar soat 17:00 da (Toshkentda 13:00) yopiladi, qog'ozlar ham shu kungacha yetib borsin; suhbat 14–16-yanvar. Sentabr sanalari 2026-yilnikidan bir yilga surilgan; onlayn ariza qog'ozlardan bir haftacha oldin yopiladi.",
-        "ru": "На обе специальности поступают через Keimyung Adams College, порядок распределения объявят позже. Цена как для гуманитарных и социальных наук (2026), отдельной цены для английского потока мы не нашли; первый семестр дороже на 140 000 вон. Есть два пути: с собеседованием или только по документам. Последний этап на март закрывается 4 января 2027 в 17:00 (в Ташкенте 13:00), бумаги должны прийти к этому дню; собеседование 14–16 января. Даты сентября сдвинуты на год с 2026-го; онлайн-форма закрывается примерно за неделю до срока для бумаг.",
+        "ru": "На обе специальности поступают через Keimyung Adams College, порядок распределения объявят позже. Цена как для гуманитарных и социальных наук (2026 год), отдельной цены для английского потока мы не нашли; первый семестр дороже на 140 000 вон. Есть два пути: с собеседованием или только по документам. Последний этап на март закрывается 4 января 2027 года в 17:00 (в Ташкенте 13:00), бумаги должны прийти к этому дню; собеседование 14–16 января. Даты сентября сдвинуты на год с 2026-го; онлайн-форма закрывается примерно за неделю до срока для бумаг.",
         "en": "Both majors admit through Keimyung Adams College; how students are placed will be announced later. The price is that of humanities and social sciences (2026): we found no separate one for the English track. The first semester costs KRW 140,000 more. There are two routes: with an interview or on documents only. The last round for March closes on 4 January 2027 at 17:00 (13:00 in Tashkent) and papers must arrive by that day; interviews are on 14–16 January. The September dates are those of 2026 moved by a year; the online form closes about a week before papers are due."
       },
       "confidence": "official"
@@ -696,7 +696,7 @@
           "required": true,
           "original": true,
           "note": {
-            "uz": "Kamida 16 mln von. Hozir Keimyungda o'qiyotgan yoki uni bitirayotganlarga 8 mln von yetadi. Pul Koreyada yashagan davringizda hisobda turishi kerak.",
+            "uz": "Kamida 16 mln von. Hozir Keimyungda o'qiyotgan yoki uni bitirayotganlarga 8 mln von yetadi. Pul Koreyada yashaydigan davringizda hisobda turishi kerak.",
             "ru": "Не менее 16 млн вон. Тем, кто уже учится в Кемён или заканчивает его, достаточно 8 млн. Деньги должны лежать на счёте всё время пребывания в Корее.",
             "en": "At least KRW 16 million; 8 million is enough if you already study at Keimyung or are about to graduate from it. The money must stay in the account during your stay in Korea."
           }

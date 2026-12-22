@@ -1,15 +1,15 @@
 import { Hono } from 'hono';
-import { checkUniversity, type University } from '../../shared/catalog';
+import { checkUniversity, type Program, type University } from '../../shared/catalog';
 import { askFor, type Need } from '../../shared/checklist';
-import { addWorkDays, tashkentToday } from '../../shared/dates';
+import { addDays, tashkentToday } from '../../shared/dates';
 import { aimFor, openIntakes } from '../../shared/match';
 import { DOC_TYPES, type DocType } from '../../shared/names';
-import { canMove, STATUSES, type Status } from '../../shared/status';
+import { canMove, isDecision, STATUSES, type Status } from '../../shared/status';
 import { limit, logAccess, logStmt, needApplication } from '../access';
 import { appDetail, appRows, briefOf, datesOf, dueDay, move, neededBy, programOf, setSql, useDocs, type Fields } from '../apps';
 import { staffOnly, studentOnly } from '../auth';
 import { openMaybe, sealText } from '../crypto';
-import { bad, badWith, body, cut, day, first, idOf, link, longText, paramId, parse, stamp, stmt, text, type Body, type Ctx, type Env } from '../db';
+import { all, bad, badWith, body, cut, day, first, idOf, link, longText, paramId, parse, stamp, stmt, text, type Body, type Ctx, type Env } from '../db';
 import { deliver, noticeStmt, staffFor, type NewNotice } from '../notices';
 import { readStudies } from '../profiles';
 import { getSettings } from '../settings';
@@ -76,16 +76,18 @@ app.patch('/:id', studentOnly, async (c) => {
   if (b.student_note !== undefined) set.student_note = longText(b.student_note, 1000);
   if (b.major !== undefined) set.major = text(b.major, 120);
   if (b.term !== undefined && b.term !== a.term) {
-    if (a.status !== 'draft') bad('changed', 409);
-    const { detail } = await appDetail(c.env, c.get('user'), a.id);
+    // The university has it already, for the start it was sent for.
+    if (a.sent_at) bad('changed', 409);
+    const { detail, starts } = await appDetail(c.env, c.get('user'), a.id);
     const term = text(b.term, 7);
     if (!detail.intakes.some((i) => i.term === term)) bad('invalid:term');
-    const d = datesOf(detail.full_program, term, (await getSettings(db)).rules);
-    Object.assign(set, { term, close_on: d.close_on, close_sure: d.close_sure ? 1 : 0, send_by: d.send_by });
+    const d = datesOf(starts, term, (await getSettings(db)).rules);
+    Object.assign(set, { term, moved_from: null, close_on: d.close_on, close_sure: d.close_sure ? 1 : 0, send_by: d.send_by });
   }
   if (Object.keys(set).length) {
     try {
-      await stmt(db, `UPDATE applications SET ${setSql(set)}, updated_at = datetime('now') WHERE id = ? AND status = ?`, ...Object.values(set), a.id, a.status).run();
+      const res = await stmt(db, `UPDATE applications SET ${setSql(set)}, updated_at = datetime('now') WHERE id = ? AND status = ?`, ...Object.values(set), a.id, a.status).run();
+      if (!res.meta.changes) bad('changed', 409);
     } catch (err) {
       if (/UNIQUE constraint failed/.test(String(err))) bad('duplicate', 409);
       throw err;
@@ -101,20 +103,23 @@ app.delete('/:id', studentOnly, async (c) => {
   return c.json({ ok: true });
 });
 
-/** «Yuborish»: everything is checked again here, whatever the screen showed. */
+/** «Yuborish»: everything is checked again here, whatever the screen showed. `term`: the start that stood there. */
 app.post('/:id/submit', studentOnly, async (c) => {
   const db = c.env.DB;
   const me = c.get('user');
   const a = await needApplication(c, paramId(c));
+  const b = (await c.req.json().catch(() => ({}))) as Body;
   if (a.status !== 'draft' && a.status !== 'fix') bad('changed', 409);
-  const { detail, needs, profile } = await appDetail(c.env, me, a.id);
+  const { detail, needs, starts, profile } = await appDetail(c.env, me, a.id);
+  // The draft has gone on to another start since the page was opened: they have to see it first.
+  if (b?.term !== undefined && b.term !== detail.term) bad('changed', 409);
   if (detail.blocks.length) badWith('blocked', 409, { blocks: detail.blocks, missing: detail.missing });
 
   const today = tashkentToday();
   const { rules } = await getSettings(db);
   // Something the university itself asked for need not be checked from the beginning.
   const to: Status = a.sent_at ? 'preparing' : 'submitted';
-  const open = a.sent_at ? null : detail.close_on;
+  const open = a.sent_at ? null : { program: starts, term: detail.term, close_on: detail.close_on };
   const manager = await first<{ manager_id: number | null }>(db, 'SELECT manager_id FROM users WHERE id = ?', me.id);
   const keeper = a.staff_id ?? manager?.manager_id ?? null;
   const set: Fields = {
@@ -122,12 +127,13 @@ app.post('/:id/submit', studentOnly, async (c) => {
     program: JSON.stringify(detail.full_program),
     needs: JSON.stringify(needs),
     snapshot: await sealText(c.env, JSON.stringify({ at: stamp(), profile }), `snapshot:${a.id}`),
+    term: detail.term,
     close_on: detail.close_on,
     close_sure: detail.close_sure ? 1 : 0,
     send_by: detail.send_by,
     expected_on: detail.expected_on,
-    check_due: dueDay(rules.check_days, open, today),
-    send_due: a.sent_at ? dueDay(rules.portal_days, null, today) : minDay(addWorkDays(dueDay(rules.check_days, open, today), rules.portal_days), open),
+    check_due: dueDay(rules.check_days, open, rules, today),
+    send_due: dueDay(a.sent_at ? rules.portal_days : rules.check_days + rules.portal_days, open, rules, today),
     submitted_at: stamp(),
     staff_id: keeper,
   };
@@ -139,7 +145,6 @@ app.post('/:id/submit', studentOnly, async (c) => {
   await move(c, a, to, { set, more: useDocs(db, a.id, detail.items), notices });
   return c.json({ ok: true, status: to });
 });
-const minDay = (d: string, close: string | null) => (close && close < d ? close : d);
 
 /** The student changes their mind about an application already with us or the university. */
 app.post('/:id/withdraw', studentOnly, async (c) => {
@@ -160,6 +165,8 @@ app.post('/:id/offer', studentOnly, async (c) => {
   const b = await body(c);
   if (typeof b.accept !== 'boolean') bad('required:accept');
   if (a.status !== 'accepted') bad('changed', 409);
+  // Our staff can still write it down when the university agrees.
+  if (b.accept && a.offer_until && a.offer_until < tashkentToday()) bad('offer_over', 409);
   const to: Status = b.accept ? 'enrolled' : 'declined';
   const notices = (await staffFor(c.env.DB, me.id, a.staff_id)).map(
     (id): NewNotice => ({ to: id, kind: 'student_step', params: { uni: uniName(a), status: to, student: me.name }, link: `/staff/queue/${a.id}` }),
@@ -214,6 +221,9 @@ const asksOf = (v: unknown): { type: DocType; note?: string }[] =>
     return { type: type as DocType, note: text((x as Body).note, 300) };
   });
 
+/** Whoever is here has been at the university. */
+const AT_UNIVERSITY: Status[] = ['sent', 'mailed', 'review', 'interview', 'waitlist', 'accepted', 'rejected'];
+
 app.post('/:id/status', staffOnly, async (c) => {
   const db = c.env.DB;
   const me = c.get('user');
@@ -229,22 +239,38 @@ app.post('/:id/status', staffOnly, async (c) => {
   if (!note && (!usual || to === 'rejected' || (to === 'fix' && !ask.length))) bad('required:note');
 
   const set = await factsOf(c, a.id, b);
-  if (to === 'interview' && !(set.interview_at ?? a.interview_at)) bad('required:interview_at');
+  // A second interview is on another day than the first.
+  if (to === 'interview' && !set.interview_at && !(a.interview_at && a.interview_at > stamp())) bad('required:interview_at');
   const { rules } = await getSettings(db);
-  if (to === 'submitted') set.check_due = dueDay(rules.check_days, a.sent_at ? null : a.close_on);
-  if (to === 'preparing') set.send_due = dueDay(rules.portal_days, a.sent_at ? null : a.close_on);
-  if (to === 'sent' && !a.sent_at) set.sent_at = stamp();
-  if (to === 'accepted' || to === 'rejected' || to === 'waitlist') set.decided_at = stamp();
-  if (ask.length) set.needs = JSON.stringify(askFor(parse<Need[]>(a.needs, []), ask));
+  const today = tashkentToday();
+  const program = parse<Program>(a.program, {} as Program);
+  if (!a.sent_at && AT_UNIVERSITY.includes(to)) {
+    set.sent_at = stamp();
+    // Counted from now on, unless the university has named the day.
+    if (!a.expected_on && set.expected_on === undefined && program.result_weeks && !isDecision(to)) set.expected_on = addDays(today, program.result_weeks * 7);
+  }
+  // Taken back: it was not at the university after all.
+  const back = a.status === 'sent' && (to === 'submitted' || to === 'preparing');
+  if (back) Object.assign(set, { sent_at: null, expected_on: datesOf(program, a.term, rules, today).expected_on });
+  const open = a.sent_at && !back ? null : { program, term: a.term, close_on: a.close_on };
+  if (to === 'submitted') set.check_due = dueDay(rules.check_days, open, rules, today);
+  if (to === 'preparing') set.send_due = dueDay(rules.portal_days, open, rules, today);
+  if (isDecision(to)) set.decided_at = stamp();
+  if (ask.length) {
+    const has = await all<{ id: number; type: DocType }>(db, 'SELECT d.id, d.type FROM application_docs x JOIN documents d ON d.id = x.document_id WHERE x.application_id = ? AND x.replaced_at IS NULL', a.id);
+    set.needs = JSON.stringify(askFor(parse<Need[]>(a.needs, []), ask, has));
+  }
+  // Moved on by hand: what the student has brought meanwhile comes along.
+  const brought = a.status === 'fix' && to !== 'withdrawn' ? useDocs(db, a.id, (await appDetail(c.env, me, a.id)).detail.items) : [];
   // Whoever works on it keeps it.
   if (!a.staff_id) set.staff_id = me.id;
 
-  const open = b.public !== false;
+  const shown = b.public !== false;
   const at = to === 'interview' ? String(set.interview_at ?? a.interview_at) : undefined;
   await move(c, a, to, {
-    set, note, public: open, unusual: !usual,
-    more: [logStmt(c, 'status', { student: a.user_id, ref: `${a.id}: ${a.status} > ${to}` })],
-    notices: [{ to: a.user_id, kind: 'status', params: { uni: uniName(a), status: to, ...(at ? { at } : {}), ...(open && note ? { note: cut(note, 600) } : {}) }, link: `/apps/${a.id}` }],
+    set, note, public: shown, unusual: !usual,
+    more: [...brought, logStmt(c, 'status', { student: a.user_id, ref: `${a.id}: ${a.status} > ${to}` })],
+    notices: [{ to: a.user_id, kind: 'status', params: { uni: uniName(a), status: to, ...(at ? { at } : {}), ...(shown && note ? { note: cut(note, 600) } : {}) }, link: `/apps/${a.id}` }],
   });
   return c.json({ ok: true });
 });
@@ -268,9 +294,10 @@ app.patch('/:id/work', staffOnly, async (c) => {
   }
   const changed = (Object.keys(set) as (keyof Fields)[]).filter((k) => k === 'portal_secret' || set[k] !== a[k]);
   if (!changed.length) return c.json({ ok: true });
-  // A new time for an interview already announced must not be missed.
-  if (a.status === 'interview' && set.interview_at && set.interview_at !== a.interview_at) {
-    notices.push({ to: a.user_id, kind: 'interview', params: { uni: uniName(a), at: String(set.interview_at), place: String(set.interview_place ?? a.interview_place) }, link: `/apps/${a.id}` });
+  // Another time or place for an interview already announced must not be missed.
+  const at = set.interview_at === undefined ? a.interview_at : set.interview_at;
+  if (a.status === 'interview' && at && (changed.includes('interview_at') || changed.includes('interview_place'))) {
+    notices.push({ to: a.user_id, kind: 'interview', params: { uni: uniName(a), at: String(at), place: String(set.interview_place ?? a.interview_place) }, link: `/apps/${a.id}` });
   }
   await db.batch([
     stmt(db, `UPDATE applications SET ${setSql(set)}, updated_at = datetime('now') WHERE id = ?`, ...Object.values(set), a.id),

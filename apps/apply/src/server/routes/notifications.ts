@@ -111,7 +111,9 @@ export function pulseSql(me: User): { sql: string; params: P[] } {
                    (SELECT max(id) FROM messages),
                    (SELECT count(*) FROM messages WHERE read_at IS NULL),
                    (SELECT max(id) FROM letters),
+                   (SELECT count(*) FROM letters WHERE handled_at IS NULL),
                    (SELECT max(id) FROM documents),
+                   (SELECT max(reviewed_at) FROM documents WHERE reviewed_at IS NOT NULL),
                    (SELECT max(id) FROM requests)) AS marks`,
     params: [me.id, ...see.params],
   };

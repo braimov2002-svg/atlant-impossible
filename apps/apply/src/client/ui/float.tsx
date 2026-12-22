@@ -20,12 +20,15 @@ export function Sheet({ title, onClose, children, foot, wide, tall }: { title: R
   close.current = onClose;
   useEffect(() => {
     const d = ref.current!;
+    const from = document.activeElement as HTMLElement | null;
     if (!d.open) d.showModal();
     const { overflow } = document.body.style;
     document.body.style.overflow = 'hidden';
     return () => {
       document.body.style.overflow = overflow;
       if (d.open) d.close();
+      // The dialog is already off the page: the browser itself no longer gives the focus back.
+      from?.focus({ preventScroll: true });
     };
   }, []);
   return (

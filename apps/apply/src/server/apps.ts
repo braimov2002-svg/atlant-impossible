@@ -2,16 +2,17 @@
 // list and in full, how it moves from one status to the next, and what a changed
 // document does to it.
 import type { Program, University } from '../shared/catalog';
-import { blockers, matchNeeds, mergeItems, needsOf, progress, type DocLike, type Item, type Need } from '../shared/checklist';
-import { addDays, addWorkDays, tashkentToday } from '../shared/dates';
-import { aimFor, closeOf, intakeOf, openIntakes, sendByOf, type Rules } from '../shared/match';
+import { answers, blockers, matchNeeds, mergeItems, needsOf, placeOf, progress, standNeeds, type DocLike, type Item, type Need } from '../shared/checklist';
+import { addWorkDays, tashkentToday } from '../shared/dates';
+import { aimFor, closeOf, intakeOf, isOpen, openIntakes, outBy, readyFrom, sendByOf, type Rounds, type Rules } from '../shared/match';
+import type { DocType } from '../shared/names';
 import { missingFor } from '../shared/profile';
 import { stations, turnOf, type Status } from '../shared/status';
 import type { AppDetail, AppEvent, AppRow, Needed, SendBlock, UniBrief } from '../shared/types';
 import type { ApplicationDb } from './access';
 import { all, bad, parse, stmt, type Bindings, type Ctx, type P, type User } from './db';
 import { lettersFor } from './letters';
-import { deliver, noticeStmt, type NewNotice } from './notices';
+import { deliver, KEEPER, noticesFor, noticeStmt, staffFor, type NewNotice } from './notices';
 import { readProfile, readStudies } from './profiles';
 import { getSettings } from './settings';
 
@@ -19,32 +20,28 @@ import { getSettings } from './settings';
 const OPEN: Status[] = ['draft', 'fix'];
 /** Still in our hands: a better version of a document is taken at once. */
 const OURS = `('submitted', 'preparing', 'fix')`;
+/** Nothing more will come of it. Whoever has a place may still owe papers. */
+const OVER = `('declined', 'rejected', 'withdrawn')`;
 
 export const briefOf = (id: number, u: University): UniBrief => ({ id, slug: u.slug, name: u.name, name_local: u.name_local ?? '', country: u.country, city: u.city });
 export const programOf = (u: University | null | undefined, code: string) => u?.programs.find((p) => p.code === code) ?? null;
 
-/** What follows from the chosen start: closing day, our own last day, expected answer. */
+/** What follows from the chosen start: the closing day, our own last day and, where the university has named it, the day of the answer. */
 export function datesOf(program: Program, term: string, rules: Rules, today = tashkentToday()) {
   const intake = intakeOf(program, term, today, rules);
   const close = closeOf(intake, today);
-  return {
-    intake,
-    close_on: close,
-    close_sure: !!close && !!intake?.sure,
-    send_by: sendByOf(close, rules),
-    expected_on: intake?.result ?? (close && program.result_weeks ? addDays(close, program.result_weeks * 7) : null),
-  };
+  return { intake, close_on: close, close_sure: !!close && !!intake?.sure, send_by: sendByOf(program, intake, today, rules), expected_on: intake?.result ?? null };
 }
 
-type Row = ApplicationDb & { student: string; keeper: string | null; live: string | null; website: string | null };
+type Row = ApplicationDb & { student: string; keeper: string | null; live: string | null; live_uni: string | null; website: string | null };
 interface Loaded {
   app: Row;
   row: AppRow;
   program: Program;
+  /** The programme as the catalog has it today, for its rounds: they may have moved since. */
+  starts: Program;
   needs: Need[];
   items: Item[];
-  /** A draft whose programme has left the catalog. */
-  gone: boolean;
   rules: Rules;
 }
 
@@ -56,7 +53,9 @@ async function byIds<T>(db: D1Database, ids: number[], sql: (marks: string) => s
   return out;
 }
 
-const DOC = 'd.id, d.type, d.part, d.lang, d.status, d.reason, d.expires_on';
+const DOC = 'd.id, d.type, d.part, d.lang, d.about, d.status, d.reason, d.expires_on';
+/** The university has not had it yet: such an application follows the calendar of the catalog. */
+const UNSENT = `a.sent_at IS NULL AND a.status IN ('draft', 'fix')`;
 
 async function load(env: Bindings, me: Pick<User, 'id' | 'role'>, where: string, params: P[], tail = ''): Promise<Loaded[]> {
   const db = env.DB;
@@ -65,7 +64,9 @@ async function load(env: Bindings, me: Pick<User, 'id' | 'role'>, where: string,
     db,
     // A draft follows the catalog; what was sent keeps its own copy of the programme.
     `SELECT a.*, u.name AS student, s.name AS keeper, json_extract(n.data, '$.website') AS website,
-            CASE WHEN a.status = 'draft' AND n.active = 1 THEN n.data END AS live
+            CASE WHEN ${UNSENT} AND n.active = 1 THEN (SELECT p.value FROM json_each(n.data, '$.programs') p WHERE json_extract(p.value, '$.code') = a.program_code) END AS live,
+            CASE WHEN a.status = 'draft' AND n.active = 1 THEN json_object('slug', n.slug, 'name', json_extract(n.data, '$.name'), 'name_local', coalesce(json_extract(n.data, '$.name_local'), ''),
+                   'country', n.country, 'city', json_extract(n.data, '$.city')) END AS live_uni
        FROM applications a
        JOIN users u ON u.id = a.user_id
        JOIN universities n ON n.id = a.university_id
@@ -81,26 +82,35 @@ async function load(env: Bindings, me: Pick<User, 'id' | 'role'>, where: string,
     getSettings(db),
     readStudies(db, drafts.map((a) => a.user_id)),
     byIds<DocLike & { user_id: number }>(db, working.map((a) => a.user_id), (m) => `SELECT d.user_id, ${DOC} FROM documents d WHERE d.replaced_by IS NULL AND d.user_id IN (${m}) ORDER BY d.id`),
-    byIds<DocLike & { application_id: number }>(
+    byIds<DocLike & { application_id: number; key: string }>(
       db, apps.filter((a) => !OPEN.includes(a.status)).map((a) => a.id),
-      (m) => `SELECT ad.application_id, ${DOC} FROM application_docs ad JOIN documents d ON d.id = ad.document_id WHERE ad.replaced_at IS NULL AND ad.application_id IN (${m}) ORDER BY d.id`,
+      (m) => `SELECT ad.application_id, ad.key, ${DOC} FROM application_docs ad JOIN documents d ON d.id = ad.document_id WHERE ad.replaced_at IS NULL AND ad.application_id IN (${m}) ORDER BY d.id`,
     ),
     byIds<{ application_id: number; status: Status; at: string }>(db, ids, (m) => `SELECT application_id, status, max(created_at) AS at FROM events WHERE kind = 'status' AND application_id IN (${m}) GROUP BY application_id, status`),
   ]);
 
   return apps.map((app) => {
-    const u = parse<University | null>(app.live, null);
-    const live = programOf(u, app.program_code);
+    const live = parse<Program | null>(app.live, null);
     const draft = app.status === 'draft';
+    const unsent = OPEN.includes(app.status) && !app.sent_at;
     const program = (draft && live) || parse<Program>(app.program, {} as Program);
-    const university = draft && u ? briefOf(app.university_id, u) : { ...parse<UniBrief>(app.uni, {} as UniBrief), id: app.university_id };
+    const starts = live ?? program;
+    const university = { ...parse<UniBrief>(app.live_uni ?? app.uni, {} as UniBrief), id: app.university_id };
     // Of an erased student only the numbers are left: no needs, no profile.
     const needs = parse<Need[] | null>(app.needs, null) ?? (draft ? needsOf(program, studies.get(app.user_id)!) : []);
-    const docs = OPEN.includes(app.status) ? current.filter((d) => d.user_id === app.user_id) : used.filter((d) => d.application_id === app.id);
-    const items = matchNeeds(needs, docs, today);
+    const around = { place: placeOf(app.university_id, app.program_code), term: app.term };
+    const items = OPEN.includes(app.status)
+      ? matchNeeds(needs, current.filter((d) => d.user_id === app.user_id), today, around)
+      // With us or the university: each paper stays at the line it was handed in for.
+      : standNeeds(needs, used.filter((d) => d.application_id === app.id), today, around);
     // Back with the student while its round closed: the next round for the same start, if there is one.
-    const missed = app.status === 'fix' && !app.sent_at && !!app.close_on && app.close_on < today;
-    const dates = draft || missed ? datesOf(program, app.term, settings.rules, today) : app;
+    const missed = unsent && !!app.close_on && app.close_on < today;
+    const dates = draft || missed ? datesOf(starts, app.term, settings.rules, today) : app;
+    const shut =
+      draft && !live ? 'gone' as const
+      // Without any start in the catalog our staff find out when the university takes applications.
+      : unsent && starts.intakes?.length && (dates.close_on ? dates.close_on < today : !starts.intakes.some((i) => i.term === app.term && isOpen(i, today))) ? 'closed' as const
+      : null;
     const due =
       app.status === 'submitted' && app.check_due ? { what: 'check' as const, on: app.check_due }
       : app.status === 'preparing' && app.send_due ? { what: 'send' as const, on: app.send_due }
@@ -134,9 +144,10 @@ async function load(env: Bindings, me: Pick<User, 'id' | 'role'>, where: string,
       created_at: app.created_at,
       submitted_at: app.submitted_at,
       updated_at: app.updated_at,
+      ...(shut ? { shut } : {}),
       ...(me.role === 'student' ? {} : { student: { id: app.user_id, name: app.student }, due: due && { ...due, late: due.on < today } }),
     };
-    return { app, row, program, needs, items, gone: draft && !live, rules: settings.rules };
+    return { app, row, program, starts, needs, items, rules: settings.rules };
   });
 }
 
@@ -144,14 +155,18 @@ async function load(env: Bindings, me: Pick<User, 'id' | 'role'>, where: string,
 export const appRows = async (env: Bindings, me: Pick<User, 'id' | 'role'>, where: string, params: P[] = [], tail = 'ORDER BY a.updated_at DESC LIMIT 200'): Promise<AppRow[]> =>
   (await load(env, me, where, params, tail)).map((x) => x.row);
 
-/** The papers all open applications of a student ask for, each once. */
+/** The papers all applications of a student still ask for, each once: all of the open ones, and what those already sent are waiting for. */
 export async function neededBy(env: Bindings, me: Pick<User, 'id' | 'role'>): Promise<Needed[]> {
-  const open = await load(env, me, `a.user_id = ? AND a.status IN ('draft', 'fix')`, [me.id], 'ORDER BY a.send_by IS NULL, a.send_by, a.id');
-  return mergeItems(open.filter((x) => !x.gone).map(({ row, items }) => ({ from: { id: row.id, university: row.university, send_by: row.send_by }, items })));
+  const list = await load(env, me, `a.user_id = ? AND a.status NOT IN ${OVER}`, [me.id], `ORDER BY a.status NOT IN ('draft', 'fix'), a.send_by IS NULL, a.send_by, a.id`);
+  return mergeItems(list.filter((x) => x.row.shut !== 'gone').map(({ row, items }) => {
+    const open = OPEN.includes(row.status);
+    const owed = items.filter((i) => open || (i.required && ['missing', 'rejected', 'expired'].includes(i.state)));
+    return { from: { id: row.id, university: row.university, send_by: open ? row.send_by : null }, items: owed };
+  }));
 }
 
 /** One application in full, and what the server itself needs to send it. The caller has checked who is asking. */
-export async function appDetail(env: Bindings, me: User, id: number): Promise<{ detail: AppDetail; app: ApplicationDb; needs: Need[]; profile: Awaited<ReturnType<typeof readProfile>>['profile'] | null }> {
+export async function appDetail(env: Bindings, me: User, id: number): Promise<{ detail: AppDetail; app: ApplicationDb; needs: Need[]; starts: Program; profile: Awaited<ReturnType<typeof readProfile>>['profile'] | null }> {
   const db = env.DB;
   const [x] = await load(env, me, 'a.id = ?', [id]);
   if (!x) return bad('not_found', 404);
@@ -169,11 +184,10 @@ export async function appDetail(env: Bindings, me: User, id: number): Promise<{ 
   const missing = person ? missingFor(person.profile, { level: program.level, country: row.university.country }) : [];
 
   const blocks: SendBlock[] = [];
-  if (x.gone) blocks.push('program_gone');
+  if (row.shut === 'gone') blocks.push('program_gone');
   else if (working) {
-    if (app.status === 'draft' && program.intakes.length && !program.intakes.some((i) => i.term === app.term)) blocks.push('no_intake');
-    // Once it has been at the university, a fix is not stopped by the closing day.
-    else if (row.close_on && row.close_on < today && !app.sent_at) blocks.push('closed');
+    if (row.shut) blocks.push(x.starts.intakes.some((i) => i.term === app.term) ? 'closed' : 'no_intake');
+    else if (app.status === 'draft' && app.term && app.term < readyFrom(program, person!.profile)) blocks.push('too_early');
     if (blockers(items).length) blocks.push('documents');
     if (missing.length) blocks.push('profile');
   }
@@ -186,9 +200,10 @@ export async function appDetail(env: Bindings, me: User, id: number): Promise<{ 
     items,
     missing,
     blocks,
+    // One that came back before the university had it may still be moved to another start.
     intakes:
-      app.status === 'draft'
-        ? openIntakes(program, today, x.rules).filter((i) => i.term !== app.term).map((i) => ({ term: i.term, close: i.close ?? null, sure: i.sure }))
+      working && !app.sent_at && row.shut !== 'gone'
+        ? openIntakes(x.starts, today, x.rules).filter((i) => i.term !== app.term).map((i) => ({ term: i.term, close: i.close ?? null, sure: i.sure }))
         : [],
     student_note: app.student_note,
     portal:
@@ -208,14 +223,14 @@ export async function appDetail(env: Bindings, me: User, id: number): Promise<{ 
     letters: mine ? letters.map((l) => ({ ...l, suggested: null })) : letters,
     inbox: inbox && env.INBOX_DOMAIN ? `${inbox}@${env.INBOX_DOMAIN}` : null,
   };
-  return { detail, app, needs: x.needs, profile: person?.profile ?? null };
+  return { detail, app, needs: x.needs, starts: x.starts, profile: person?.profile ?? null };
 }
 
 /** Column names and values for an UPDATE. */
 export type Fields = Partial<Record<keyof ApplicationDb, P>>;
 /** Whoever has left the team in the meantime keeps nothing: such an application is open to all of our staff. */
-const KEEPER = `(SELECT id FROM users WHERE id = ? AND active = 1 AND role IN ('staff', 'admin'))`;
-export const setSql = (set: Fields) => Object.keys(set).map((k) => `${k} = ${k === 'staff_id' ? KEEPER : '?'}`).join(', ');
+const OF_US = `(SELECT id FROM users WHERE id = ? AND active = 1 AND role IN ('staff', 'admin'))`;
+export const setSql = (set: Fields) => Object.keys(set).map((k) => `${k} = ${k === 'staff_id' ? OF_US : '?'}`).join(', ');
 
 /**
  * Moves an application to another status: the change, its line in the history, whatever
@@ -320,82 +335,173 @@ export function docReplaced(db: D1Database, oldId: number, newId: number): D1Pre
 }
 
 /**
- * Brings drafts up to date with the catalog and the calendar (all, or one university's):
- * their closing days, and those whose start has closed go on to the next one there is.
+ * What a new paper means for the applications that have left the student. The university keeps
+ * what it was sent, but a line that still waits for such a paper, or whose paper our staff have
+ * refused, takes it. Whoever keeps the application hears of it, also when `docReplaced` has just
+ * swapped a version (`old`). Answers the statements for the end of the caller's batch and whom
+ * to `deliver` to.
+ */
+export async function docArrived(c: Ctx, student: number, doc: DocLike, old: number[]): Promise<{ stmts: D1PreparedStatement[]; tell: number[] }> {
+  const db = c.env.DB;
+  const me = c.get('user');
+  const [apps, held] = await Promise.all([
+    all<Pick<ApplicationDb, 'id' | 'status' | 'staff_id' | 'university_id' | 'program_code' | 'uni' | 'needs'>>(
+      db, `SELECT id, status, staff_id, university_id, program_code, uni, needs FROM applications WHERE user_id = ? AND status NOT IN ('draft', 'fix') AND status NOT IN ${OVER}`, student,
+    ),
+    all<{ application_id: number; key: string; document_id: number; rejected: number }>(
+      db,
+      `SELECT x.application_id, x.key, x.document_id, d.status = 'rejected' AS rejected
+         FROM application_docs x JOIN applications a ON a.id = x.application_id JOIN documents d ON d.id = x.document_id WHERE a.user_id = ? AND x.replaced_at IS NULL`,
+      student,
+    ),
+  ]);
+  const stmts: D1PreparedStatement[] = [];
+  const tell: number[] = [];
+  for (const a of apps) {
+    const lines = held.filter((x) => x.application_id === a.id);
+    const mine = lines.filter((x) => old.includes(x.document_id));
+    const swapped = mine.length > 0 && (a.status === 'submitted' || a.status === 'preparing');
+    if (!swapped) {
+      const place = placeOf(a.university_id, a.program_code);
+      const refused = mine.find((x) => x.rejected)?.key;
+      // An "other" paper of which nobody says what it is for answers no university's question.
+      const waits = doc.type === 'other' && !doc.about ? undefined : parse<Need[]>(a.needs, []).find((n) => !lines.some((x) => x.key === n.key) && answers(n, doc, place))?.key;
+      const key = refused ?? waits;
+      if (!key) continue;
+      stmts.push(
+        stmt(db, `UPDATE application_docs SET replaced_at = datetime('now') WHERE application_id = ? AND key = ? AND replaced_at IS NULL AND document_id IN (SELECT value FROM json_each(?))`, a.id, key, JSON.stringify(old)),
+        // Not when another paper was faster.
+        stmt(
+          db,
+          `INSERT INTO application_docs (application_id, key, document_id)
+           SELECT a.id, ?2, ?3 FROM applications a WHERE a.id = ?1 AND NOT EXISTS (SELECT 1 FROM application_docs x WHERE x.application_id = a.id AND x.key = ?2 AND x.replaced_at IS NULL)`,
+          a.id, key, doc.id,
+        ),
+      );
+    }
+    stmts.push(stmt(db, `INSERT INTO events (application_id, user_id, kind, doc) SELECT ?, ?, 'edit', ?${swapped ? '' : ' WHERE changes() = 1'}`, a.id, me.id, doc.type));
+    if (me.role !== 'student') continue;
+    const uni = parse<{ name: string }>(a.uni, { name: '' }).name;
+    for (const to of await staffFor(db, student, a.staff_id)) {
+      tell.push(to);
+      stmts.push(noticeStmt(db, { to, kind: 'new_paper', params: { uni, student: me.name, doc: doc.type as DocType }, link: `/staff/queue/${a.id}`, mail: false, ifChanged: true }));
+    }
+  }
+  return { stmts, tell };
+}
+
+/**
+ * Brings applications the university has not had yet up to date with the catalog and the
+ * calendar (all, or one university's): their closing days, and when our own work on them is due.
+ * Drafts whose start has closed go on to the next one there is, and back when it opens again.
  * Answers who got a notification about that, for the caller to `deliver` to.
  */
 export async function refreshDrafts(env: Bindings, universityId?: number): Promise<number[]> {
   const db = env.DB;
   const { rules } = await getSettings(db);
   const today = tashkentToday();
+  const one = universityId ? [universityId] : [];
+  const told = new Set<number>();
+  /** Runs the statements and notes the people they answer. */
+  const write = async (list: D1PreparedStatement[]) => {
+    for (const part of chunks(list, 200)) for (const r of await db.batch<{ user_id?: number }>(part)) for (const x of r.results ?? []) if (x.user_id) told.add(x.user_id);
+  };
+
   // One line per round of the chosen start; a start no longer in the catalog has one empty line.
-  const lines = await all<{ university_id: number; program_code: string; term: string; close_on: string | null; sure: number | null; soft: number | null }>(
+  const lines = await all<{ university_id: number; program_code: string; term: string; ours: number; close: string | null; sure: number | null; soft: number | null; docs_by: string | null; post: number | null }>(
     db,
-    `SELECT DISTINCT a.university_id, a.program_code, a.term, json_extract(i.value, '$.close') AS close_on, json_extract(i.value, '$.sure') AS sure, json_extract(i.value, '$.soft') AS soft
-       FROM applications a JOIN universities n ON n.id = a.university_id
-       LEFT JOIN json_each(n.data, '$.programs') p ON json_extract(p.value, '$.code') = a.program_code
-       LEFT JOIN json_each(p.value, '$.intakes') i ON json_extract(i.value, '$.term') = a.term
-      WHERE a.status = 'draft' ${universityId ? 'AND a.university_id = ?' : ''}`,
-    ...(universityId ? [universityId] : []),
+    `SELECT a.*, json_extract(i.value, '$.close') AS close, json_extract(i.value, '$.sure') AS sure, json_extract(i.value, '$.soft') AS soft, json_extract(i.value, '$.docs_by') AS docs_by,
+            json_extract(p.value, '$.method') = 'post' OR EXISTS (SELECT 1 FROM json_each(p.value, '$.docs') d WHERE json_extract(d.value, '$.original') = 1 AND json_extract(d.value, '$.later') IS NOT 1) AS post
+       FROM (SELECT university_id, program_code, term, max(status IN ('submitted', 'preparing')) AS ours FROM applications
+              WHERE sent_at IS NULL AND (status = 'draft' OR status IN ${OURS}) ${universityId ? 'AND university_id = ?' : ''} GROUP BY university_id, program_code, term) a
+       JOIN universities n ON n.id = a.university_id
+       LEFT JOIN json_each(CASE n.active WHEN 1 THEN n.data ELSE '{}' END, '$.programs') p ON json_extract(p.value, '$.code') = a.program_code
+       LEFT JOIN json_each(p.value, '$.intakes') i ON json_extract(i.value, '$.term') = a.term`,
+    ...one,
   );
   const starts = new Map<string, typeof lines>();
   for (const l of lines) {
     const key = JSON.stringify([l.university_id, l.program_code, l.term]);
     starts.set(key, [...(starts.get(key) ?? []), l]);
   }
-  const changes = [...starts.values()].map((rounds) => {
+  await write([...starts.values()].flatMap((rounds) => {
     const [g] = rounds;
-    const now = intakeOf({ intakes: rounds.map((r) => ({ term: r.term, close: r.close_on, sure: !!r.sure, soft: !!r.soft })) }, g.term, today, rules)!;
+    const program: Rounds = { intakes: rounds.map((r) => ({ term: r.term, close: r.close, sure: !!r.sure, soft: !!r.soft, docs_by: r.docs_by })), method: g.post ? 'post' : '' };
+    const now = intakeOf(program, g.term, today, rules)!;
     const close = closeOf(now, today);
-    return stmt(
-      db,
-      `UPDATE applications SET close_on = ?1, close_sure = ?2, send_by = ?3
-        WHERE status = 'draft' AND university_id = ?4 AND program_code = ?5 AND term = ?6 AND (close_on IS NOT ?1 OR close_sure IS NOT ?2 OR send_by IS NOT ?3)`,
-      close, close && now.sure ? 1 : 0, sendByOf(close, rules), g.university_id, g.program_code, g.term,
-    );
-  });
-  for (const part of chunks(changes, 200)) await db.batch(part);
+    const out = outBy(program, now, today, rules);
+    const at = [g.university_id, g.program_code, g.term];
+    // What lies with us keeps its days when the catalog no longer knows its start.
+    const known = g.sure !== null;
+    return [
+      // Less time than our staff think they have, or none at all.
+      ...(known && close && g.ours
+        ? [noticesFor(db, {
+            kind: close < today ? 'closed' : 'closing', params: `'uni', json_extract(x.uni, '$.name'), 'student', o.name, 'date', ?1`, link: `'/staff/queue/' || x.id`, once: `x.id || ':' || ?1 || ':' || u.id`,
+            from: `applications x JOIN users o ON o.id = x.user_id JOIN users u ON ${KEEPER}
+                    WHERE x.university_id = ?2 AND x.program_code = ?3 AND x.term = ?4 AND x.sent_at IS NULL AND x.status IN ('submitted', 'preparing') AND (x.close_on IS NULL OR x.close_on > ?1)`,
+          }, close, ...at)]
+        : []),
+      stmt(
+        db,
+        `UPDATE applications SET close_on = ?4, close_sure = ?5, send_by = ?6,
+                check_due = CASE WHEN ?7 < check_due THEN ?7 ELSE check_due END, send_due = CASE WHEN ?7 < send_due THEN ?7 ELSE send_due END
+          WHERE university_id = ?1 AND program_code = ?2 AND term = ?3 AND sent_at IS NULL AND (status = 'draft'${known ? ` OR status IN ${OURS}` : ''})
+            AND (close_on IS NOT ?4 OR close_sure IS NOT ?5 OR send_by IS NOT ?6)`,
+        ...at, close, close && now.sure ? 1 : 0, sendByOf(program, now, today, rules), out && out < today ? today : out,
+      ),
+    ];
+  }));
 
-  // Drafts that stand before a closed door while the same programme has a later start open.
+  // Drafts that stand before a closed door while the same programme has another start open: the one they were moved from, or a later one.
   const open = (i: string) => `(json_extract(${i}.value, '$.close') >= ?1 OR ((json_extract(${i}.value, '$.close') IS NULL OR json_extract(${i}.value, '$.soft') = 1) AND json_extract(${i}.value, '$.term') || '-01' > ?1))`;
-  const stuck = await all<{ id: number; user_id: number; term: string; uni: string; program: string }>(
+  const has = (what: string) => `EXISTS (SELECT 1 FROM json_each(p.value, '$.intakes') i WHERE ${what})`;
+  const term = `json_extract(i.value, '$.term')`;
+  const stuck = await all<{ id: number; user_id: number; term: string; moved_from: string | null; uni: string; program: string }>(
     db,
-    `SELECT a.id, a.user_id, a.term, json_extract(n.data, '$.name') AS uni, p.value AS program
+    `SELECT a.id, a.user_id, a.term, a.moved_from, json_extract(n.data, '$.name') AS uni, p.value AS program
        FROM applications a JOIN universities n ON n.id = a.university_id AND n.active = 1, json_each(n.data, '$.programs') p
       WHERE a.status = 'draft' AND json_extract(p.value, '$.code') = a.program_code ${universityId ? 'AND a.university_id = ?2' : ''}
-        AND NOT EXISTS (SELECT 1 FROM json_each(p.value, '$.intakes') i WHERE json_extract(i.value, '$.term') = a.term AND ${open('i')})
-        AND EXISTS (SELECT 1 FROM json_each(p.value, '$.intakes') i WHERE json_extract(i.value, '$.term') > a.term AND ${open('i')})
+        AND (${has(`${term} = a.moved_from AND ${open('i')}`)}
+          OR (NOT ${has(`${term} = a.term AND ${open('i')}`)} AND ${has(`${open('i')} AND ${term} > a.term`)})
+          OR (NOT ${has(`${term} = a.term`)} AND ${has(open('i'))}))
       ORDER BY a.id LIMIT 200`,
-    today, ...(universityId ? [universityId] : []),
+    today, ...one,
   );
-  if (!stuck.length) return [];
+  if (!stuck.length) return [...told];
   const studies = await readStudies(db, stuck.map((a) => a.user_id));
-  const told = new Set<number>();
-  const moves = stuck.flatMap((a) => {
+  await write(stuck.flatMap((a) => {
     const program = parse<Program>(a.program, {} as Program);
     const p = studies.get(a.user_id)!;
+    const back = openIntakes(program, today, rules).find((i) => i.term === a.moved_from);
     // The wish was for the start that has closed: from here on the nearest one will do.
-    const next = aimFor(program, { ...p, goals: { ...p.goals, term: '' } }, today, rules);
-    if (!next || next.term <= a.term) return [];
+    const lost = !program.intakes.some((i) => i.term === a.term);
+    const next = back ?? aimFor(program, { ...p, goals: { ...p.goals, term: lost ? a.term : '' } }, today, rules);
+    if (!next || (!back && !lost && next.term <= a.term)) return [];
     const d = datesOf(program, next.term, rules, today);
-    const date = d.send_by && d.send_by >= today ? { date: d.send_by } : {};
-    told.add(a.user_id);
+    // Our own last day may have passed while the university still takes applications.
+    const date = d.send_by && d.send_by >= today ? d.send_by : d.close_on;
     return [
       stmt(
         db,
-        `UPDATE OR IGNORE applications SET term = ?, close_on = ?, close_sure = ?, send_by = ?, updated_at = datetime('now') WHERE id = ? AND status = 'draft' AND term = ?`,
-        next.term, d.close_on, d.close_sure ? 1 : 0, d.send_by, a.id, a.term,
+        `UPDATE OR IGNORE applications SET term = ?, close_on = ?, close_sure = ?, send_by = ?, moved_from = ?, updated_at = datetime('now') WHERE id = ? AND status = 'draft' AND term = ? RETURNING user_id`,
+        next.term, d.close_on, d.close_sure ? 1 : 0, d.send_by, back ? null : (a.moved_from ?? a.term), a.id, a.term,
       ),
       // Nothing moves when the same programme already stands at the new start.
-      noticeStmt(db, { to: a.user_id, kind: 'intake', params: { uni: a.uni, term: next.term, ...date }, link: `/apps/${a.id}`, once: `intake:${a.id}:${next.term}`, ifChanged: true }),
+      noticeStmt(db, { to: a.user_id, kind: 'intake', params: { uni: a.uni, term: next.term, ...(date ? { date } : {}) }, link: `/apps/${a.id}`, ifChanged: true }),
     ];
-  });
-  for (const part of chunks(moves, 200)) await db.batch(part);
+  }));
   return [...told];
 }
 
-/** Our own working days, but never later than the university's closing day. */
-export function dueDay(days: number, close: string | null | undefined, today = tashkentToday()) {
+/**
+ * Our own working days, but never later than the last day it may leave us (`a`: what the
+ * university has not had yet); at once when that day has passed and the door is still open.
+ */
+export function dueDay(days: number, a: { program: Rounds; term: string; close_on: string | null } | null, rules: Rules, today = tashkentToday()) {
   const day = addWorkDays(today, days);
-  return close && close >= today && close < day ? close : day;
+  if (!a?.close_on || a.close_on < today) return day;
+  const out = outBy(a.program, { ...intakeOf(a.program, a.term, today, rules), close: a.close_on, soft: false }, today, rules)!;
+  const last = out < today ? today : out;
+  return last < day ? last : day;
 }

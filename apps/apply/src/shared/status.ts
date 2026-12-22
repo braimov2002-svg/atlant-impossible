@@ -2,7 +2,7 @@
 import type { Names } from './names.ts';
 
 export const STATUSES = {
-  draft: ['Tayyorlanmoqda', 'Готовится', 'In preparation'],
+  draft: ['Qoralama', 'Черновик', 'Draft'],
   submitted: ['Tekshiruvda', 'На проверке', 'Being checked'],
   fix: ['Tuzatish kerak', 'Нужно исправить', 'Needs a fix'],
   preparing: ['Topshirishga tayyorlanmoqda', 'Готовим к подаче', 'Getting ready to submit'],
@@ -11,7 +11,7 @@ export const STATUSES = {
   review: ["Universitet ko'rib chiqmoqda", 'Университет рассматривает', 'Under review'],
   interview: ['Suhbat', 'Собеседование', 'Interview'],
   waitlist: ["Kutish ro'yxatida", 'В листе ожидания', 'On the waiting list'],
-  accepted: ['Qabul qilindi', 'Принят', 'Admitted'],
+  accepted: ['Qabul qilindi', 'Место предложено', 'Admitted'],
   enrolled: ["O'rin tasdiqlandi", 'Место подтверждено', 'Place confirmed'],
   declined: ['Taklif rad etildi', 'Предложение отклонено', 'Offer declined'],
   rejected: ['Rad etildi', 'Отказ', 'Not admitted'],
@@ -20,6 +20,7 @@ export const STATUSES = {
 export type Status = keyof typeof STATUSES;
 
 const DECISIONS: Status[] = ['accepted', 'rejected', 'waitlist'];
+export const isDecision = (s: Status) => DECISIONS.includes(s);
 
 /** The usual moves of our staff. Anything else needs a note and is marked in the history. */
 export const TRANSITIONS: Record<Status, Status[]> = {

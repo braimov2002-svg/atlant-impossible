@@ -20,6 +20,9 @@ const texts = dict({
   apostille_of: ['{doc}: apostil', '{doc}: апостиль', '{doc}: apostille'],
   translation_of: ['{doc}: tarjimasi', '{doc}: перевод', '{doc}: translation'],
   translation_to: ['{doc}: {langs} tiliga tarjimasi', '{doc}: перевод, {langs}', '{doc}: translation, {langs}'],
+  apostille: ['Apostili', 'Апостиль', 'Its apostille'],
+  translation: ['Tarjimasi', 'Перевод', 'Its translation'],
+  translation_in: ['Tarjimasi: {langs} tiliga', 'Перевод: {langs}', 'Its translation: {langs}'],
   or: [' yoki ', ' или ', ' or '],
   s_verified: ['Tasdiqlangan', 'Подтверждён', 'Approved'],
   s_uploaded: ['Yuklangan', 'Загружен', 'Uploaded'],
@@ -35,18 +38,19 @@ const texts = dict({
 });
 
 interface Paper { type: DocType; part?: Part; lang?: string; langs?: TeachLang[]; title?: string }
-export function docName(f: Fmt, t: ReturnType<typeof useT<typeof texts>>, p: Paper) {
+/** `part`: only what sets it apart from the paper itself, for a line right under that one. */
+export function docName(f: Fmt, t: ReturnType<typeof useT<typeof texts>>, p: Paper, part?: boolean) {
   const doc = p.type === 'other' && p.title ? p.title : f.doc(p.type);
-  if (p.part === 'apostille') return t('apostille_of', { doc });
+  if (p.part === 'apostille') return t(part ? 'apostille' : 'apostille_of', { doc });
   if (p.part !== 'translation') return doc;
   const langs = (p.lang ? [p.lang as TeachLang] : (p.langs ?? [])).map((l) => f.teach(l)).join(t('or'));
-  return langs ? t('translation_to', { doc, langs }) : t('translation_of', { doc });
+  return langs ? t(part ? 'translation_in' : 'translation_to', { doc, langs }) : t(part ? 'translation' : 'translation_of', { doc });
 }
 /** docs({ type: 'school_diploma', part: 'translation', langs: ['en', 'ko'] }) → «Attestat…: ingliz yoki koreys tiliga tarjimasi» */
 export function useDocName() {
   const t = useT(texts);
   const f = useFmt();
-  return (p: Paper) => docName(f, t, p);
+  return (p: Paper, part?: boolean) => docName(f, t, p, part);
 }
 
 const STATE: Record<ItemState, { icon: IconName; tone: string }> = {
@@ -58,12 +62,15 @@ const STATE: Record<ItemState, { icon: IconName; tone: string }> = {
   optional: { icon: 'minus', tone: 'off' },
   staff: { icon: 'pencil-simple', tone: 'off' },
 };
-/** «Tasdiqlangan», «Almashtirish kerak» … with its own shape. `later`: a required paper that may come after sending. */
-export function DocState({ state, later }: { state: ItemState; later?: boolean }) {
+/**
+ * «Tasdiqlangan», «Almashtirish kerak» … with its own shape. `later`: a required paper that may come
+ * after sending. `quiet`: among uploaded papers, where «uploaded» is nothing special.
+ */
+export function DocState({ state, later, quiet }: { state: ItemState; later?: boolean; quiet?: boolean }) {
   const t = useT(texts);
   const wait = later && state === 'missing';
   const { icon, tone } = wait ? { icon: 'clock' as IconName, tone: 'off' } : STATE[state];
-  return <span className={`doc-state ${tone}`}><Icon name={icon} size={18} />{t(wait ? 's_later' : `s_${state}`)}</span>;
+  return <span className={`doc-state ${quiet && state === 'uploaded' ? 'off' : tone}`}><Icon name={icon} size={18} />{t(wait ? 's_later' : `s_${state}`)}</span>;
 }
 
 /** What all open applications together still ask for, each paper once (shared/checklist.ts, mergeItems). */

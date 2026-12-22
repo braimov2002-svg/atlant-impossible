@@ -26,7 +26,7 @@
   "about": {
     "uz": "Xususiy universitet. Gumanitar yo'nalishlar Seuldagi kampusda, muhandislik va tabiiy fanlar Yongin shahridagi kampusda o'qitiladi.",
     "ru": "Частный университет. Гуманитарные направления — в кампусе в Сеуле, инженерные и естественные — в Ёнине.",
-    "en": "Private university. Humanities are taught on the Seoul campus, engineering and sciences on the Yongin campus."
+    "en": "A private university. Humanities are taught on the Seoul campus, engineering and sciences on the Yongin campus."
   },
   "accept": {"high": false},
   "sources": [
@@ -74,9 +74,9 @@
       "apply_url": null,
       "interview": "",
       "scholarship": {
-        "uz": "Birinchi yil uchun (2026-yilgi jadval): TOPIK 3 — kontraktning 40%, TOPIK 4 — 60% (shundan 20% yashash puli), TOPIK 5 — 70%, TOPIK 6 — 80%. Kirgandan keyin birinchi marta TOPIK 4 olganga 300 000 von. Keyingi semestrlarda baholarga qarab, TOPIK 4 bo'lishi shart: o'rtacha baho kamida 4,0 bo'lsa 100%, kamida 3,5 bo'lsa 50%.",
-        "ru": "За первый год (таблица 2026 года): TOPIK 3 — 40 % оплаты, TOPIK 4 — 60 % (из них 20 % на проживание), TOPIK 5 — 70 %, TOPIK 6 — 80 %. Кто впервые получит TOPIK 4 после поступления, получает 300 000 вон. Дальше по оценкам, и обязательно нужен TOPIK 4: средний балл от 4,0 даёт 100 %, от 3,5 — 50 %.",
-        "en": "For the first year (2026 table): TOPIK 3: 40% of tuition, TOPIK 4: 60% (20% of it as living support), TOPIK 5: 70%, TOPIK 6: 80%. Reaching TOPIK 4 for the first time after admission brings 300,000 won. Later it depends on grades, and TOPIK 4 is a must: a GPA of at least 4.0 gives 100%, at least 3.5 gives 50%."
+        "uz": "Birinchi yil uchun (2026-yilgi jadval): TOPIK 3 — kontraktning 40%, TOPIK 4 — 60% (shundan 20% yashash puli), TOPIK 5 — 70%, TOPIK 6 — 80%. Kirgandan keyin birinchi marta TOPIK 4 olganga 300 000 von beriladi. Keyingi semestrlarda baholarga qarab, TOPIK 4 bo'lishi shart: o'rtacha baho kamida 4.0 bo'lsa 100%, kamida 3.5 bo'lsa 50%.",
+        "ru": "За первый год (таблица 2026 года): TOPIK 3 — 40% оплаты, TOPIK 4 — 60% (из них 20% на проживание), TOPIK 5 — 70%, TOPIK 6 — 80%. Кто впервые получит TOPIK 4 после поступления, получает 300 000 вон. Дальше по оценкам, и обязательно нужен TOPIK 4: средний балл от 4.0 даёт 100%, от 3.5 — 50%.",
+        "en": "For the first year (2026 table): TOPIK 3: 40% of tuition, TOPIK 4: 60% (20% of it as living support), TOPIK 5: 70%, TOPIK 6: 80%. Reaching TOPIK 4 for the first time after admission brings KRW 300,000. Later it depends on grades, and TOPIK 4 is a must: a GPA of at least 4.0 gives 100%, at least 3.5 gives 50%."
       },
       "notes": {
         "uz": "2027-yil muddatlari, narxi va hujjatlarini international.mju.ac.kr saytidan tekshiring. Ingliz tilidagi yo'nalish ham bor, unda chegirma TOEFL yoki IELTS natijasiga qarab beriladi.",
@@ -111,8 +111,8 @@
       "scholarship": null,
       "notes": {
         "uz": "Bahorgi kurs 2027-yil 10-martdan 21-maygacha, unga ariza muddatini til markazidan so'rang. Yozgi kursga arizalar 10–31-mart kunlari olinadi. Hisobda kamida 10 mln von borligi D-4 vizasi uchun so'raladi. 2027-yil narxini topa olmadik.",
-        "ru": "Весенний курс идёт с 10 марта по 21 мая 2027 года, срок подачи на него уточните в языковом центре. На летний курс заявления принимают 10–31 марта. Остаток на счёте от 10 млн вон нужен для визы D-4. Цену на 2027 год найти не удалось.",
-        "en": "The spring course runs from 10 March to 21 May 2027; ask the language centre about its application deadline. Applications for the summer course are taken 10–31 March. A balance of at least 10 million won is needed for the D-4 visa. We could not find the 2027 price."
+        "ru": "Весенний курс идёт с 10 марта по 21 мая 2027 года, срок подачи на него уточните в языковом центре. На летний курс заявки принимают 10–31 марта. Остаток на счёте от 10 млн вон нужен для визы D-4. Цену на 2027 год найти не удалось.",
+        "en": "The spring course runs from 10 March to 21 May 2027; ask the language centre about its application deadline. Applications for the summer course are taken 10–31 March. A balance of at least KRW 10 million is needed for the D-4 visa. We could not find the 2027 price."
       },
       "confidence": "official"
     }

@@ -1,13 +1,16 @@
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import { eraseStudent } from '../src/server/accounts';
 import { refreshDrafts } from '../src/server/apps';
 import { toBase64Url } from '../src/server/crypto';
 import { dailyJobs, hourly, ratesFrom } from '../src/server/daily';
 import type { Bindings } from '../src/server/db';
 import { getSettings, putSetting } from '../src/server/settings';
+import type { Program } from '../src/shared/catalog';
 import { addDays } from '../src/shared/dates';
 import type { Rates } from '../src/shared/match';
 import { noticeText } from '../src/shared/notify';
 import { addUniversity, addUser, env, many, one, startDb, stopDb } from './helpers';
+import { program } from './sample';
 
 // Tested with the applications; here it only matters that it is asked, and what happens when it fails.
 vi.mock('../src/server/apps', async (original) => ({ ...(await original<typeof import('../src/server/apps')>()), refreshDrafts: vi.fn(async () => []) }));
@@ -17,7 +20,8 @@ const sql = (q: string, ...p: (string | number | null)[]) => env.DB.prepare(q).b
 
 beforeAll(async () => {
   await startDb();
-  uni = await addUniversity();
+  // One programme for each addApp below; this job asks for nothing but their codes.
+  uni = await addUniversity({ programs: [program(), ...Array.from({ length: 300 }, (_, i) => ({ code: `p${i + 1}` }) as Program)] });
   admin = await addUser({ email: 'admin@example.com', role: 'admin' });
   keeper = await addUser({ email: 'keeper@example.com', role: 'staff' });
   other = await addUser({ email: 'other@example.com', role: 'staff' });
@@ -44,8 +48,10 @@ async function insert(table: string, row: Record<string, string | number | null>
   return res.meta.last_row_id;
 }
 let n = 0;
-const addApp = (row: Record<string, string | number | null>) =>
-  insert('applications', { user_id: student, university_id: uni, program_code: `p${++n}`, uni: '{"name":"Sejong University"}', program: '{}', ...row });
+const insertApp = (row: Record<string, string | number | null>) =>
+  insert('applications', { user_id: student, university_id: uni, uni: '{"name":"Sejong University"}', program: '{}', ...row });
+/** Each for another programme of the university. */
+const addApp = (row: Record<string, string | number | null>) => insertApp({ program_code: `p${++n}`, ...row });
 async function addDoc(row: Record<string, string | number | null>) {
   const file_id = await insert('files', { user_id: row.user_id ?? student, name: 'a.pdf', mime: 'application/pdf', size: 1, parts: 1 });
   return insert('documents', { user_id: student, type: 'passport', file_id, ...row });
@@ -98,6 +104,7 @@ describe('reminders', () => {
   });
 
   it('a missed day does not lose the reminder, and only the nearest one is given', async () => {
+    await addApp({ send_by: addDays(DAY, -1) }); // over
     await addApp({ send_by: addDays(DAY, 5) });
     await run();
     expect(await days('deadline')).toEqual([5]);
@@ -115,6 +122,13 @@ describe('reminders', () => {
     await sql('UPDATE applications SET send_by = ? WHERE id = ?', addDays(DAY, 8), id);
     await run(addDays(DAY, 1));
     expect((await given('deadline')).map((x) => [x.params.days, x.params.date])).toEqual([[7, addDays(DAY, 7)], [7, addDays(DAY, 8)]]);
+  });
+
+  it('count the days to the dates the catalog gives today', async () => {
+    const id = await addApp({ send_by: null });
+    vi.mocked(refreshDrafts).mockImplementation(async () => (await sql('UPDATE applications SET send_by = ? WHERE id = ?', addDays(DAY, 3), id), []));
+    await run();
+    expect(await days('deadline')).toEqual([3]);
   });
 
   it('only what still has to be sent to us: drafts, and what came back before it was at the university', async () => {
@@ -135,7 +149,61 @@ describe('reminders', () => {
     const id = await addApp({ status: 'accepted', offer_until });
     for (const status of ['enrolled', 'declined', 'waitlist']) await addApp({ status, offer_until });
     for (let left = 9; left >= -1; left--) await run(addDays(offer_until, -left));
-    expect(await given('offer')).toEqual([7, 3, 1].map((left) => ({ user_id: student, params: { uni: 'Sejong University', days: left, date: offer_until }, link: `/apps/${id}`, mail: 1 })));
+    const told = (await given('offer')).sort((a, b) => a.user_id - b.user_id);
+    expect(told.filter((x) => x.user_id === student)).toEqual([7, 3, 1].map((left) => ({ user_id: student, params: { uni: 'Sejong University', days: left, date: offer_until }, link: `/apps/${id}`, mail: 1 })));
+    // Whoever keeps the application can call them; without a keeper or a manager it is the admin.
+    expect(told.filter((x) => x.user_id !== student)).toEqual([7, 3, 1].map((left) => ({ user_id: admin, params: { uni: 'Sejong University', days: left, date: offer_until, student: 's1' }, link: `/staff/queue/${id}`, mail: 1 })));
+  });
+
+  it('what was asked for and has not come: after 3, 7 and 14 days, from the seventh day on also to whoever keeps it', async () => {
+    /** Came back `days` days ago, by the clock of Tashkent. */
+    const back = async (days: number, more = {}) => {
+      const id = await addApp({ status: 'fix', staff_id: keeper, ...more });
+      for (const [status, before] of [['submitted', 20], ['fix', 0]] as const) await insert('events', { application_id: id, user_id: keeper, kind: 'status', status, created_at: `${addDays(DAY, -days - before - 1)} 20:00:00` });
+      await insert('events', { application_id: id, user_id: keeper, kind: 'note', created_at: `${DAY} 01:00:00` });
+      return id;
+    };
+    const id = await back(0);
+    for (let d = 0; d <= 31; d++) await run(addDays(DAY, d));
+    const told = await given('waiting');
+    expect(told.filter((x) => x.user_id === student)).toEqual([3, 7, 14].map((days) => ({ user_id: student, params: { uni: 'Sejong University', days }, link: `/apps/${id}`, mail: 1 })));
+    expect(told.filter((x) => x.user_id !== student)).toEqual([7, 14].map((days) => ({ user_id: keeper, params: { uni: 'Sejong University', days, student: 's1' }, link: `/staff/queue/${id}`, mail: 1 })));
+
+    // Close to the last day the reminder about that day says it; what the university waits for has none.
+    await sql('DELETE FROM applications');
+    await sql('DELETE FROM notifications');
+    await back(4, { send_by: addDays(DAY, 10), close_on: addDays(DAY, 17) });
+    const sent = await back(4, { send_by: addDays(DAY, 10), close_on: addDays(DAY, 17), sent_at: '2027-01-02 08:00:00' });
+    await run();
+    expect((await given('waiting')).map((x) => x.link)).toEqual([`/apps/${sent}`]);
+  });
+
+  it('a door that has closed: the student is told once, whoever keeps it only of what had been in our hands', async () => {
+    const close_on = addDays(DAY, -1);
+    const draft = await addApp({ close_on });
+    const fix = await addApp({ close_on, status: 'fix', staff_id: keeper });
+    // The university has these, or the day is long gone or still to come.
+    await addApp({ close_on, status: 'fix', sent_at: '2027-01-02 08:00:00' });
+    await addApp({ close_on: addDays(DAY, -15) });
+    await addApp({ close_on: DAY });
+    await run();
+    await run(DAY, '09:07');
+    expect((await given('closed')).sort((a, b) => a.user_id - b.user_id)).toEqual([
+      { user_id: keeper, params: { uni: 'Sejong University', date: close_on, status: 'fix', student: 's1' }, link: `/staff/queue/${fix}`, mail: 1 },
+      { user_id: student, params: { uni: 'Sejong University', date: close_on, status: 'draft' }, link: `/apps/${draft}`, mail: 1 },
+      { user_id: student, params: { uni: 'Sejong University', date: close_on, status: 'fix' }, link: `/apps/${fix}`, mail: 1 },
+    ]);
+  });
+
+  it('a programme taken off the list is told to those who have a draft for it, once', async () => {
+    const hidden = await addUniversity({ slug: 'hidden' });
+    await sql('UPDATE universities SET active = 0 WHERE id = ?', hidden);
+    const [off, away] = [await insertApp({ program_code: 'phd-ko' }), await insertApp({ program_code: 'bachelor-en', university_id: hidden })];
+    await insertApp({ program_code: 'bachelor-en' });
+    await insertApp({ program_code: 'phd-ko', status: 'submitted', term: '2027-09' });
+    await run();
+    await run(addDays(DAY, 1));
+    expect(await given('gone')).toEqual([off, away].map((id) => ({ user_id: student, params: { uni: 'Sejong University' }, link: `/apps/${id}`, mail: 1 })));
   });
 
   it('an interview today or tomorrow, by the clock of Tashkent', async () => {
@@ -168,6 +236,10 @@ describe('reminders', () => {
     await sql('UPDATE documents SET replaced_by = ? WHERE id = ?', await addDoc({ type: 'medical', expires_on: '2028-06-01' }), stale);
     for (const left of [91, 90, 89, 31, 30, 29, 8, 7, 6, 1, 0, -1]) await run(addDays(expires_on, -left));
     expect(await given('doc_expiring')).toEqual([1, 2, 3].map(() => ({ user_id: student, params: { doc: 'passport', date: expires_on }, link: '/docs', mail: 1 })));
+    // Another paper with the same last day is another reminder.
+    await addDoc({ type: 'medical', expires_on });
+    await run(addDays(expires_on, -5));
+    expect((await given('doc_expiring')).map((x) => x.params.doc)).toEqual(['passport', 'passport', 'passport', 'medical']);
   });
 
   it('overdue work reaches the admin once a day', async () => {
@@ -179,15 +251,19 @@ describe('reminders', () => {
     await addApp({ status: 'submitted', check_due: DAY, staff_id: keeper });
     await addApp({ status: 'preparing', send_due: DAY, check_due: yesterday, staff_id: other });
     await addApp({ status: 'fix', check_due: yesterday, send_due: yesterday, staff_id: other });
+    // Colleagues who have left hear nothing, but their work is still late.
+    const gone = [await addUser({ email: 'left@example.com', role: 'staff' }), await addUser({ email: 'left-too@example.com', role: 'admin' })];
+    await sql('UPDATE users SET active = 0 WHERE id IN (?, ?)', ...gone);
+    await addApp({ status: 'submitted', check_due: yesterday, staff_id: gone[0] });
     await run();
     await run(DAY, '09:07');
     const told = (await given('overdue')).sort((a, b) => a.user_id - b.user_id);
     expect(told).toEqual([
-      { user_id: admin, params: { count: 3 }, link: '/staff/queue', mail: 1 },
+      { user_id: admin, params: { count: 4 }, link: '/staff/queue', mail: 1 },
       { user_id: keeper, params: { count: 2 }, link: '/staff/queue', mail: 1 },
     ]);
     await run(addDays(DAY, 1));
-    expect((await given('overdue')).filter((x) => x.user_id === admin).map((x) => x.params.count)).toEqual([3, 5]);
+    expect((await given('overdue')).filter((x) => x.user_id === admin).map((x) => x.params.count)).toEqual([4, 6]);
   });
 
   it('an admin who works on applications hears of all late ones, once', async () => {
@@ -208,7 +284,7 @@ describe('reminders', () => {
     }
     await run();
     expect(await many('SELECT kind, mail FROM notifications WHERE user_id IN (?, ?) AND mail <> 0', off, unproven)).toEqual([]);
-    expect(await one('SELECT count(*) AS n, count(mail_next) AS next FROM notifications')).toEqual({ n: 8, next: 8 });
+    expect(await one('SELECT count(*) AS n, count(mail_next) AS next FROM notifications WHERE user_id IN (?, ?)', off, unproven)).toEqual({ n: 8, next: 8 });
   });
 
   it('answers whom to wake, the most urgent first and last those whose drafts moved to a later start', async () => {
@@ -279,6 +355,17 @@ describe('exchange rates', () => {
     expect([s.rates.UZS, s.rates_on]).toEqual([12100, '2027-01-18']);
     expect(log).toHaveBeenCalledTimes(answers.length);
   });
+
+  it('do not take the place of those our admin sets by hand at that very moment', async () => {
+    await putSetting(env.DB, 'rates_auto', true);
+    vi.stubGlobal('fetch', async () => {
+      await putSetting(env.DB, 'rates_auto', false);
+      await putSetting(env.DB, 'rates', { UZS: 13000 });
+      return Response.json(bank(LIST));
+    });
+    await run();
+    expect((await getSettings(env.DB)).rates.UZS).toBe(13000);
+  });
 });
 
 it('cleans up what has run out, and read notifications after 180 days', async () => {
@@ -326,6 +413,44 @@ it('what a run that was cut off in the middle has left goes after a day', async 
   expect(gone).toEqual([`files/${away}/0`, `files/${away}/1`]);
 });
 
+it('older versions of a paper go a month after the newer one came, unless an application holds them', async () => {
+  /** Versions of one paper that came so many days ago, the last one the current. */
+  const versions = async (type: string, ...ages: number[]) => {
+    const ids: number[] = [];
+    for (const age of ages) {
+      const file_id = await insert('files', { user_id: student, name: 'a.pdf', mime: 'application/pdf', size: 1, parts: 1, created_at: `${addDays(DAY, -age)} 01:00:00` });
+      ids.push(await insert('documents', { user_id: student, type, file_id, created_at: `${addDays(DAY, -age)} 01:00:00` }));
+      if (ids.length > 1) await sql('UPDATE documents SET replaced_by = ? WHERE id = ?', ids.at(-1)!, ids.at(-2)!);
+    }
+    return ids;
+  };
+  await sql('DELETE FROM documents');
+  const [, p2, p3] = await versions('passport', 90, 60, 40);
+  const held = await versions('photo', 90, 60);
+  await insert('application_docs', { application_id: await addApp({ status: 'sent', sent_at: '2026-11-01 08:00:00' }), key: 'photo:main', document_id: held[0] });
+  const recent = await versions('medical', 90, 29);
+  const ids = async (table: string) => (await many(`SELECT id FROM ${table} ORDER BY id`)).map((x) => x.id);
+  await run();
+  // From the oldest on, so that the one before it never becomes the current paper.
+  expect(await ids('documents')).toEqual([p2, p3, ...held, ...recent].sort((a, b) => a - b));
+  await run(addDays(DAY, 1));
+  const left = [p3, ...held, ...recent].sort((a, b) => a - b);
+  expect(await ids('documents')).toEqual([...left].filter((id) => id !== recent[0]));
+  expect((await ids('files')).length).toBe(left.length - 1);
+  expect(await many('SELECT id FROM documents WHERE replaced_by IS NULL ORDER BY id')).toEqual([p3, held[1], recent[1]].map((id) => ({ id })));
+});
+
+it('what comes in for a student while they are being erased goes the next day', async () => {
+  const id = await addUser({ email: 'erased@example.com' });
+  await eraseStudent(env, id);
+  await addDoc({ user_id: id });
+  await insert('messages', { student_id: id, author_id: id, staff: 0, body: 'x' });
+  const stays = await addDoc({});
+  await run();
+  expect(await many('SELECT user_id FROM documents WHERE user_id = ? UNION ALL SELECT user_id FROM files WHERE user_id = ? UNION ALL SELECT student_id FROM messages WHERE student_id = ?', id, id, id)).toEqual([]);
+  expect(await many('SELECT id FROM documents WHERE id = ?', stays)).toHaveLength(1);
+});
+
 it('one part failing does not stop the others', async () => {
   const log = quiet();
   /** Something to do for every part. */
@@ -339,6 +464,9 @@ it('one part failing does not stop the others', async () => {
   await addApp({ status: 'accepted', offer_until: DAY });
   await addApp({ status: 'interview', interview_at: `${DAY} 12:00:00` });
   await addApp({ status: 'submitted', check_due: '2027-01-01' });
+  await insert('events', { application_id: await addApp({ status: 'fix' }), kind: 'status', status: 'fix', created_at: `${addDays(DAY, -3)} 08:00:00` });
+  await addApp({ close_on: addDays(DAY, -1) });
+  await insertApp({ program_code: 'phd-ko' });
   await addDoc({ expires_on: DAY });
   await putSetting(env.DB, 'rates_auto', true);
   vi.stubGlobal('fetch', async () => Response.json(bank(LIST)));
@@ -348,7 +476,8 @@ it('one part failing does not stop the others', async () => {
     ...((await many('SELECT 1 FROM attempts')).length ? {} : { cleaned: true }),
     ...((await many(`SELECT 1 FROM files WHERE name = 'left.pdf'`)).length ? {} : { leftovers: true }),
   });
-  const everything = { interview: true, offer: true, deadline: true, doc_expiring: true, overdue: true, rates: true, cleaned: true, leftovers: true };
+  const kinds = ['interview', 'offer', 'deadline', 'waiting', 'closed', 'gone', 'doc_expiring', 'overdue'];
+  const everything: Record<string, true> = { ...Object.fromEntries(kinds.map((k) => [k, true as const])), rates: true, cleaned: true, leftovers: true };
 
   await work();
   vi.mocked(refreshDrafts).mockRejectedValue(new Error('down'));
@@ -357,7 +486,7 @@ it('one part failing does not stop the others', async () => {
   expect(log).toHaveBeenCalledTimes(1);
 
   // Each statement in turn is the one that fails.
-  const hit = { interview: 'interview_at', offer: 'offer_until', deadline: 'x.send_by', doc_expiring: 'expires_on', overdue: 'check_due', rates: `'rates_on'`, cleaned: 'attempts', leftovers: 'letter_files' };
+  const hit = { ...Object.fromEntries(kinds.map((k) => [k, `'${k}:'`])), rates: `'rates_on'`, cleaned: 'attempts', leftovers: 'letter_files' };
   for (const [part, words] of Object.entries(hit)) {
     await work();
     await sql(`DELETE FROM settings WHERE key = 'rates'`);
@@ -367,7 +496,7 @@ it('one part failing does not stop the others', async () => {
       get: (t, k) => (k === 'prepare' ? (q: string) => { if (q.includes(words)) throw new Error('down'); return t.prepare(q); } : (t[k as 'batch'] as Function).bind(t)),
     });
     await dailyJobs({ ...env, DB: broken }, DAY, at(DAY));
-    const { [part as keyof typeof everything]: _, ...rest } = everything;
+    const { [part]: _, ...rest } = everything;
     expect(await done(), part).toEqual(rest);
     expect(log, part).toHaveBeenCalledTimes(1);
   }
@@ -428,12 +557,14 @@ describe('every hour', () => {
         student, JSON.stringify({ uni: 'Inha University', days, date: '2026-12-31' }), age);
     // Weeks without a mail service, which is connected today.
     for (let i = 0; i < 25; i++) await waiting('-20 days', 14);
+    // Those that went out or failed long ago stay marked as such.
+    await sql(`UPDATE notifications SET mail = 2 + id % 2 WHERE id IN (SELECT max(id) FROM notifications UNION SELECT max(id) - 1 FROM notifications)`);
     await waiting('-1 day', 3);
     await putSetting(env.DB, 'origin', 'https://apply.example');
     await hourly({ ...env, ...MAILS }, at(DAY));
     expect(subjects).toEqual(['Inha University: yuborishga 3 kun qoldi']);
     // They stay in the app.
-    expect(await one(`SELECT count(*) AS n FROM notifications WHERE kind = 'deadline'`)).toEqual({ n: 26 });
+    expect(await many(`SELECT mail, count(*) AS n FROM notifications WHERE kind = 'deadline' GROUP BY mail`)).toEqual([{ mail: 0, n: 23 }, { mail: 2, n: 2 }, { mail: 3, n: 1 }]);
   });
 
   it('wakes the phones of those who got a reminder', async () => {
@@ -446,6 +577,23 @@ describe('every hour', () => {
     await hourly(e, at(DAY));
     await hourly(e, at(DAY, '04:07'));
     expect(woken).toEqual(['https://fcm.googleapis.com/fcm/send/student']);
+  });
+
+  it('one run reaches 20 people, the next one those who were left', async () => {
+    const e: Bindings = { ...env, ...(await pushKeys()) };
+    const woken: string[] = [];
+    vi.stubGlobal('fetch', async (url: string) => (woken.push(url), new Response(null, { status: 201 })));
+    for (let i = 0; i < 25; i++) {
+      const user_id = await addUser({ email: `many${i}@example.com` });
+      await insert('push_subs', { endpoint: `https://fcm.googleapis.com/fcm/send/${user_id}`, user_id });
+      await addApp({ user_id, send_by: addDays(DAY, i % 10) });
+    }
+    await hourly(e, at(DAY));
+    expect(woken).toHaveLength(20);
+    await hourly(e, at(DAY, '04:07'));
+    expect(new Set(woken).size).toBe(25);
+    await hourly(e, at(DAY, '05:07'));
+    expect(woken).toHaveLength(25);
   });
 
   it('stays below the 50 queries that one run may make, even on a busy morning', async () => {

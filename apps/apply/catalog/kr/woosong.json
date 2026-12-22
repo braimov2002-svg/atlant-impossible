@@ -28,7 +28,7 @@
   "about": {
     "uz": "Daejeon shahridagi xususiy universitet. Temiryo'l, mehmonxona va oshpazlik yo'nalishlari hamda SolBridge biznes maktabi bilan tanilgan.",
     "ru": "Частный университет в городе Тэджон. Известен железнодорожным, гостиничным и кулинарным направлениями и бизнес-школой SolBridge.",
-    "en": "Private university in Daejeon, known for railway, hotel and culinary majors and for the SolBridge business school."
+    "en": "A private university in Daejeon, known for railway, hotel and culinary majors and for the SolBridge business school."
   },
   "accept": {"high": false},
   "sources": [
@@ -62,8 +62,8 @@
       "tests": [{"test": "topik", "min": 3}],
       "tests_required": true,
       "tests_note": {
-        "uz": "TOPIK o'rniga bittasi yetadi: KIIP dasturining 3-darajasi, Sejong instituti sertifikati (Intermediate 1) yoki Woosong til markazida 1 yil o'qib, uning imtihonidan o'tish. Hamshiralik uchun TOPIK 5 va TOEIC 701 (yoki unga teng ingliz tili natijasi) kerak.",
-        "ru": "Вместо TOPIK хватит одного: 3-й уровень программы KIIP, сертификат Института Седжон (Intermediate 1) или год в языковом центре Вусонга и его экзамен. Для сестринского дела нужны TOPIK 5 и TOEIC 701 (или равный результат по английскому).",
+        "uz": "TOPIK o'rniga shulardan bittasi yetadi: KIIP dasturining 3-darajasi, King Sejong instituti sertifikati (Intermediate 1) yoki Woosong til markazida 1 yil o'qib, uning imtihonidan o'tish. Hamshiralik uchun TOPIK 5 va TOEIC 701 (yoki unga teng ingliz tili natijasi) kerak.",
+        "ru": "Вместо TOPIK достаточно чего-то одного: 3-й уровень программы KIIP, сертификат Института короля Седжона (Intermediate 1) или год в языковом центре Вусонга и его экзамен. Для сестринского дела нужны TOPIK 5 и TOEIC 701 (или равный результат по английскому).",
         "en": "One of these is enough instead of TOPIK: level 3 of the KIIP programme, a King Sejong Institute certificate (Intermediate 1), or a year at Woosong's language centre and its test. Nursing needs TOPIK 5 and TOEIC 701 (or an equal English result)."
       },
       "school_years": null,
@@ -74,7 +74,7 @@
         {
           "type": "parents_passport",
           "required": true,
-          "note": {"uz": "Pasport yoki ID karta nusxasi", "ru": "Копия паспорта или ID-карты", "en": "Copy of passport or ID card"}
+          "note": {"uz": "Pasport yoki ID karta nusxasi.", "ru": "Копия паспорта или ID-карты.", "en": "A copy of the passport or ID card."}
         },
         {
           "type": "school_diploma",
@@ -82,8 +82,8 @@
           "apostille": true,
           "original": true,
           "note": {
-            "uz": "Asli topshiriladi. Uni qayta olib bo'lmasa, notarial tasdiqlangan nusxasi bo'ladi. Apostil qo'yadigan davlatlardan Koreya konsulligi tasdig'i qabul qilinmaydi.",
-            "ru": "Сдают оригинал. Если его нельзя получить заново, подойдёт нотариально заверенная копия. От стран, где ставят апостиль, подтверждение консульства Кореи не принимают.",
+            "uz": "Asli topshiriladi. Uni qayta olib bo'lmasa, notarial tasdiqlangan nusxasi ham bo'ladi. Apostil qo'yadigan davlatlardan Koreya konsulligi tasdig'i qabul qilinmaydi.",
+            "ru": "Сдают оригинал. Если его нельзя получить заново, подойдёт нотариально заверенная копия. От стран, где ставят апостиль, заверение консульства Кореи не принимают.",
             "en": "Hand in the original. If it cannot be issued again, a notarised copy will do. A Korean consulate's confirmation is not accepted from countries that issue apostilles."
           }
         },
@@ -96,7 +96,7 @@
           "note": {
             "uz": "Homiy (masalan, ota-ona) hisobida kamida 16 mln vonga teng pul, bank Koreyada yoki chet elda bo'lishi mumkin. Koreyada viza bilan yashayotganlar o'z hisobini ko'rsatadi. Topshirishdan ko'pi bilan 1 oy oldin berilgan bo'lsin.",
             "ru": "На счёте спонсора (например, родителей) сумма не меньше 16 млн вон, банк корейский или иностранный. Кто живёт в Корее по визе, показывает свой счёт. Справка не старше 1 месяца на день подачи.",
-            "en": "At least the equivalent of 16 million won in the sponsor's account (for example the parents'), in a Korean or foreign bank. People living in Korea on a visa show their own account. Issued no more than 1 month before you hand it in."
+            "en": "At least the equivalent of KRW 16 million in the sponsor's account (for example the parents'), in a Korean or foreign bank. People living in Korea on a visa show their own account. Issued no more than 1 month before you hand it in."
           }
         }
       ],
@@ -109,14 +109,14 @@
       "apply_url": "https://apply.wsu.ac.kr/",
       "interview": "yes",
       "scholarship": {
-        "uz": "Koreys tilidagi yo'nalishlarda chegirma TOPIK darajasi va baholarga bog'liq: TOPIK 5 — 100% gacha, TOPIK 4 — 40–60%, TOPIK 3 — 30–50%. TOPIK 6 bilan 4 yil bepul, agar har semestr bahosi 3,75 dan past bo'lmasa. Woosong til markazini bitirganlarga birinchi semestr uchun 50%.",
-        "ru": "На корейском треке скидка зависит от TOPIK и оценок: TOPIK 5 — до 100 %, TOPIK 4 — 40–60 %, TOPIK 3 — 30–50 %. С TOPIK 6 все 4 года бесплатно, если средний балл каждого семестра не ниже 3,75. Выпускникам языкового центра Вусонга — 50 % за первый семестр.",
-        "en": "On the Korean track the discount depends on TOPIK and grades: TOPIK 5: up to 100%, TOPIK 4: 40-60%, TOPIK 3: 30-50%. With TOPIK 6 all four years are free if every semester's grade is at least 3.75. Those who finish Woosong's language centre get 50% off the first semester."
+        "uz": "Koreys tilidagi yo'nalishlarda chegirma TOPIK darajasi va baholarga bog'liq: TOPIK 5 — 100% gacha, TOPIK 4 — 40–60%, TOPIK 3 — 30–50%. TOPIK 6 bilan 4 yil bepul, agar har bir semestr bahosi 3.75 dan past bo'lmasa. Woosong til markazini bitirganlarga birinchi semestr uchun 50%.",
+        "ru": "На программах на корейском скидка зависит от TOPIK и оценок: TOPIK 5 — до 100%, TOPIK 4 — 40–60%, TOPIK 3 — 30–50%. С TOPIK 6 все 4 года бесплатно, если средний балл каждого семестра не ниже 3.75. Выпускникам языкового центра Вусонга — 50% за первый семестр.",
+        "en": "On the Korean track the discount depends on TOPIK and grades: up to 100% with TOPIK 5, 40–60% with TOPIK 4, 30–50% with TOPIK 3. With TOPIK 6 all four years are free if every semester's grade is at least 3.75. Those who finish Woosong's language centre get 50% off the first semester."
       },
       "notes": {
-        "uz": "Chet eldan arizalar 2027-yil 15-yanvar soat 18:00 gacha (Toshkentda 14:00), Koreyada yashayotganlardan 5-fevralgacha. Onlayn suhbat bor: o'rtacha ball 70 dan past bo'lsa, qabul qilinmaydi. Talaba ham, ota-onasi ham Koreya fuqarosi bo'lmasligi shart. Javob emailda keladi. Sentabr uchun 2026-yilda suhbatlar 3-martdan 3-avgustgacha bo'lgan, 2027-yil sanalari hali yo'q. Narx 2026-yil uchun, yo'nalishga bog'liq va 2027-yilda o'zgarishi mumkin. Hamshiralik va fizioterapiya narxini topa olmadik. Yangi talaba bir marta 650–825 dollar kirish to'lovi ham to'laydi.",
-        "ru": "Заявки из-за рубежа принимают до 15 января 2027 года, 18:00 (14:00 по Ташкенту), от живущих в Корее — до 5 февраля. Есть онлайн-собеседование: при среднем балле ниже 70 не принимают. Ни студент, ни родители не должны быть гражданами Кореи. Ответ приходит по email. На сентябрь в 2026 году собеседования шли с 3 марта по 3 августа, дат 2027 года ещё нет. Цена за 2026 год, зависит от направления и в 2027 году может измениться. Цену сестринского дела и физиотерапии найти не удалось. Новички один раз платят и вступительный взнос, 650–825 долларов.",
-        "en": "Applications from abroad are taken until 15 January 2027, 18:00 (14:00 in Tashkent), from people living in Korea until 5 February. There is an online interview; an average score below 70 means rejection. Neither the student nor the parents may be Korean citizens. The answer comes by email. For September, interviews in 2026 ran from 3 March to 3 August; there are no 2027 dates yet. The price is for 2026, depends on the major and may change for 2027. We could not find the price of nursing and physical therapy. New students also pay an enrolment fee of 650-825 dollars once."
+        "uz": "Chet eldan arizalar 2027-yil 15-yanvar soat 18:00 gacha (Toshkentda 14:00), Koreyada yashayotganlardan 5-fevralgacha. Onlayn suhbat bor: o'rtacha ball 70 dan past bo'lsa, qabul qilinmaydi. Talaba ham, ota-onasi ham Koreya fuqarosi bo'lmasligi shart. Javob emailga keladi. Sentabr uchun 2026-yilda suhbatlar 3-martdan 3-avgustgacha bo'lgan, 2027-yil sanalari hali yo'q. Narx 2026-yil uchun, yo'nalishga bog'liq va 2027-yilda o'zgarishi mumkin. Hamshiralik va fizioterapiya narxini topa olmadik. Yangi talaba bir marta 650–825 dollar kirish to'lovi ham to'laydi.",
+        "ru": "Заявки из-за рубежа принимают до 15 января 2027 года, 18:00 (14:00 по Ташкенту), от живущих в Корее — до 5 февраля. Есть онлайн-собеседование: при среднем балле ниже 70 не принимают. Ни студент, ни родители не должны быть гражданами Кореи. Ответ приходит по email. На сентябрь в 2026 году собеседования шли с 3 марта по 3 августа, дат 2027 года ещё нет. Цена за 2026 год, зависит от направления и в 2027 году может измениться. Цену сестринского дела и физиотерапии найти не удалось. Новые студенты один раз платят и вступительный взнос, 650–825 долларов.",
+        "en": "Applications from abroad are taken until 15 January 2027, 18:00 (14:00 in Tashkent), from people living in Korea until 5 February. There is an online interview; an average score below 70 means rejection. Neither the student nor the parents may be Korean citizens. The answer comes by email. For September, interviews in 2026 ran from 3 March to 3 August; there are no 2027 dates yet. The price is for 2026, depends on the major and may change for 2027. We could not find the price of nursing and physical therapy. New students also pay a one-time admission fee of $650–825."
       },
       "confidence": "official"
     },
@@ -146,7 +146,7 @@
         {
           "type": "parents_passport",
           "required": true,
-          "note": {"uz": "Pasport yoki ID karta nusxasi", "ru": "Копия паспорта или ID-карты", "en": "Copy of passport or ID card"}
+          "note": {"uz": "Pasport yoki ID karta nusxasi.", "ru": "Копия паспорта или ID-карты.", "en": "A copy of the passport or ID card."}
         },
         {
           "type": "school_diploma",
@@ -154,8 +154,8 @@
           "apostille": true,
           "original": true,
           "note": {
-            "uz": "Asli topshiriladi. Uni qayta olib bo'lmasa, notarial tasdiqlangan nusxasi bo'ladi. Apostil qo'yadigan davlatlardan Koreya konsulligi tasdig'i qabul qilinmaydi.",
-            "ru": "Сдают оригинал. Если его нельзя получить заново, подойдёт нотариально заверенная копия. От стран, где ставят апостиль, подтверждение консульства Кореи не принимают.",
+            "uz": "Asli topshiriladi. Uni qayta olib bo'lmasa, notarial tasdiqlangan nusxasi ham bo'ladi. Apostil qo'yadigan davlatlardan Koreya konsulligi tasdig'i qabul qilinmaydi.",
+            "ru": "Сдают оригинал. Если его нельзя получить заново, подойдёт нотариально заверенная копия. От стран, где ставят апостиль, заверение консульства Кореи не принимают.",
             "en": "Hand in the original. If it cannot be issued again, a notarised copy will do. A Korean consulate's confirmation is not accepted from countries that issue apostilles."
           }
         },
@@ -168,7 +168,7 @@
           "note": {
             "uz": "Homiy (masalan, ota-ona) hisobida kamida 16 mln vonga teng pul, bank Koreyada yoki chet elda bo'lishi mumkin. Koreyada viza bilan yashayotganlar o'z hisobini ko'rsatadi. Topshirishdan ko'pi bilan 1 oy oldin berilgan bo'lsin.",
             "ru": "На счёте спонсора (например, родителей) сумма не меньше 16 млн вон, банк корейский или иностранный. Кто живёт в Корее по визе, показывает свой счёт. Справка не старше 1 месяца на день подачи.",
-            "en": "At least the equivalent of 16 million won in the sponsor's account (for example the parents'), in a Korean or foreign bank. People living in Korea on a visa show their own account. Issued no more than 1 month before you hand it in."
+            "en": "At least the equivalent of KRW 16 million in the sponsor's account (for example the parents'), in a Korean or foreign bank. People living in Korea on a visa show their own account. Issued no more than 1 month before you hand it in."
           }
         }
       ],
@@ -181,14 +181,14 @@
       "apply_url": "https://apply.wsu.ac.kr/",
       "interview": "yes",
       "scholarship": {
-        "uz": "Chegirma IELTS yoki TOEFL natijasiga qarab 30% dan 80% gacha (2026-yilgi jadval). Eng kattasi IELTS 7,5–8 va undan yuqori natija uchun.",
-        "ru": "Скидка от 30 до 80 % в зависимости от результата IELTS или TOEFL (таблица 2026 года). Самая большая — за IELTS 7,5–8 и выше.",
-        "en": "Discount of 30 to 80% depending on the IELTS or TOEFL result (2026 table). The largest is for IELTS 7.5-8 and above."
+        "uz": "Chegirma IELTS yoki TOEFL natijasiga qarab 30% dan 80% gacha (2026-yilgi jadval). Eng kattasi IELTS 7.5–8 va undan yuqori natija uchun.",
+        "ru": "Скидка от 30 до 80% в зависимости от результата IELTS или TOEFL (таблица 2026 года). Самая большая — за IELTS 7.5–8 и выше.",
+        "en": "A discount of 30 to 80% depending on the IELTS or TOEFL result (2026 table). The largest is for IELTS 7.5–8 and above."
       },
       "notes": {
-        "uz": "Chet eldan arizalar 2027-yil 15-yanvar soat 18:00 gacha (Toshkentda 14:00), Koreyada yashayotganlardan 5-fevralgacha. Onlayn suhbat bor: o'rtacha ball 70 dan past bo'lsa, qabul qilinmaydi. Talaba ham, ota-onasi ham Koreya fuqarosi bo'lmasligi shart. Javob emailda keladi. Sentabr uchun 2026-yilda suhbatlar 3-martdan 3-avgustgacha bo'lgan, 2027-yil sanalari hali yo'q. 2026-yil narxi: AI Management va Global Hospitality yiliga 6 792 dollar, SolBridge 12 592 (2027-yil qo'llanmasida esa semestriga 5 247: universitetdan so'rang). Yangi talaba bir marta 650–825 dollar kirish to'lovi ham to'laydi.",
-        "ru": "Заявки из-за рубежа принимают до 15 января 2027 года, 18:00 (14:00 по Ташкенту), от живущих в Корее — до 5 февраля. Есть онлайн-собеседование: при среднем балле ниже 70 не принимают. Ни студент, ни родители не должны быть гражданами Кореи. Ответ приходит по email. На сентябрь в 2026 году собеседования шли с 3 марта по 3 августа, дат 2027 года ещё нет. Цены 2026 года: AI Management и Global Hospitality 6 792 доллара в год, SolBridge 12 592 (а в руководстве на 2027 год — 5 247 за семестр: уточните). Новички один раз платят и вступительный взнос, 650–825 долларов.",
-        "en": "Applications from abroad are taken until 15 January 2027, 18:00 (14:00 in Tashkent), from people living in Korea until 5 February. There is an online interview; an average score below 70 means rejection. Neither the student nor the parents may be Korean citizens. The answer comes by email. For September, interviews in 2026 ran from 3 March to 3 August; there are no 2027 dates yet. 2026 prices: AI Management and Global Hospitality 6,792 dollars a year, SolBridge 12,592 (but 5,247 a semester in the 2027 guide: ask the university). New students also pay an enrolment fee of 650-825 dollars once."
+        "uz": "Chet eldan arizalar 2027-yil 15-yanvar soat 18:00 gacha (Toshkentda 14:00), Koreyada yashayotganlardan 5-fevralgacha. Onlayn suhbat bor: o'rtacha ball 70 dan past bo'lsa, qabul qilinmaydi. Talaba ham, ota-onasi ham Koreya fuqarosi bo'lmasligi shart. Javob emailga keladi. Sentabr uchun 2026-yilda suhbatlar 3-martdan 3-avgustgacha bo'lgan, 2027-yil sanalari hali yo'q. 2026-yil narxi: AI Management va Global Hospitality yiliga 6 792 dollar, SolBridge 12 592 (2027-yil qo'llanmasida esa semestriga 5 247: universitetdan so'rang). Yangi talaba bir marta 650–825 dollar kirish to'lovi ham to'laydi.",
+        "ru": "Заявки из-за рубежа принимают до 15 января 2027 года, 18:00 (14:00 по Ташкенту), от живущих в Корее — до 5 февраля. Есть онлайн-собеседование: при среднем балле ниже 70 не принимают. Ни студент, ни родители не должны быть гражданами Кореи. Ответ приходит по email. На сентябрь в 2026 году собеседования шли с 3 марта по 3 августа, дат 2027 года ещё нет. Цены 2026 года: AI Management и Global Hospitality — 6 792 доллара в год, SolBridge — 12 592 (а в руководстве на 2027 год — 5 247 за семестр: спросите университет). Новые студенты один раз платят и вступительный взнос, 650–825 долларов.",
+        "en": "Applications from abroad are taken until 15 January 2027, 18:00 (14:00 in Tashkent), from people living in Korea until 5 February. There is an online interview; an average score below 70 means rejection. Neither the student nor the parents may be Korean citizens. The answer comes by email. For September, interviews in 2026 ran from 3 March to 3 August; there are no 2027 dates yet. 2026 prices: AI Management and Global Hospitality $6,792 a year, SolBridge $12,592 (but $5,247 a semester in the 2027 guide: ask the university). New students also pay a one-time admission fee of $650–825."
       },
       "confidence": "official"
     }

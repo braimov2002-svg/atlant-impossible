@@ -151,7 +151,7 @@
       ],
       "tests_required": false,
       "tests_note": {
-        "uz": "Ingliz tili B2 bo'lishi kerak. Sertifikat shart emas: onlayn suhbatda ham tekshirishadi (universitetning 2024/25 yilgi sahifasidan, topshirishdan oldin qayta tekshiring). Ingliz va amerika filologiyasiga IELTS 6.0 kerak.",
+        "uz": "Ingliz tili B2 bo'lishi kerak. Sertifikat shart emas: onlayn suhbatda ham tekshirishadi (universitetning 2024/25-yilgi sahifasidan, topshirishdan oldin qayta tekshiring). Ingliz va amerika filologiyasiga IELTS 6.0 kerak.",
         "ru": "Нужен английский B2. Сертификат не обязателен: уровень могут проверить на онлайн-собеседовании (по странице университета за 2024/25 год, перед подачей проверьте ещё раз). Для англистики и американистики нужен IELTS 6.0.",
         "en": "You need English at B2. A certificate is not compulsory: they can check it in an online interview (from the university's 2024/25 page, so check again before you apply). English and American Studies asks for IELTS 6.0."
       },
@@ -213,8 +213,8 @@
           "required": true,
           "note": {
             "uz": "Ariza to'lovi (150 AQSh dollari) kvitansiyasi. Bu pul qaytarilmaydi.",
-            "ru": "Квитанция об оплате сбора за заявление (150 долларов). Эти деньги не возвращают.",
-            "en": "Bank receipt for the application fee (USD 150). It is not refunded."
+            "ru": "Квитанция об оплате сбора за заявку (150 долларов). Эти деньги не возвращают.",
+            "en": "Bank receipt for the application fee ($150). It is not refunded."
           }
         }
       ],
@@ -239,9 +239,9 @@
         "en": "From the 2nd year there is up to 20% off tuition. Science and agriculture students had a university scholarship with 30–90% off the first year (check the site for the new terms). A separate route is the Stipendium Hungaricum scholarship."
       },
       "notes": {
-        "uz": "Ariza to'lovidan tashqari kirish imtihoni uchun 350 AQSh dollari to'lanadi. Muhandislikda (masalan, Civil Engineering) matematika va fizikadan imtihon bor. Narx 2027/28 o'quv yili uchun; sug'urta va tibbiy ko'rik narxga kiradi. Ba'zi yo'nalishlarning o'z sahifasida boshqa narx yozilgan (masalan, Public Health 6000), topshirishdan oldin so'rang.",
-        "ru": "Кроме сбора за заявление платят 350 долларов за вступительный экзамен. На инженерии (например, Civil Engineering) сдают математику и физику. Цена на 2027/28 учебный год, в неё входят страховка и медосмотр. На страницах некоторых направлений указана другая цена (например, Public Health 6000), уточните перед подачей.",
-        "en": "Besides the application fee you pay USD 350 for the entrance procedure. Engineering (for example Civil Engineering) has exams in mathematics and physics. Prices are for 2027/28 and include health insurance and a medical check-up. Some programme pages show another price (for example Public Health 6,000), so ask before you apply."
+        "uz": "Ariza to'lovidan tashqari kirish sinovi uchun 350 AQSh dollari to'lanadi. Muhandislikda (masalan, Civil Engineering) matematika va fizikadan imtihon bor. Narx 2027/28 o'quv yili uchun; sug'urta va tibbiy ko'rik narxga kiradi. Ba'zi yo'nalishlarning o'z sahifasida boshqa narx yozilgan (masalan, Public Health 6 000), topshirishdan oldin so'rang.",
+        "ru": "Кроме сбора за заявку платят 350 долларов за вступительную процедуру. На инженерии (например, Civil Engineering) сдают математику и физику. Цена на 2027/28 учебный год, в неё входят страховка и медосмотр. На страницах некоторых направлений указана другая цена (например, Public Health 6 000), уточните перед подачей.",
+        "en": "Besides the application fee you pay $350 for the entrance procedure. Engineering (for example Civil Engineering) has exams in mathematics and physics. Prices are for 2027/28 and include health insurance and a medical check-up. Some programme pages show another price (for example Public Health $6,000), so ask before you apply."
       },
       "confidence": "official"
     },
@@ -285,7 +285,7 @@
       ],
       "tests_required": false,
       "tests_note": {
-        "uz": "Ingliz tili B2 bo'lishi kerak. Universitetda IELTS yoki TOEFL shart emas, til darajasi suhbatda ham tekshiriladi (universitetning 2024/25 yilgi sahifasidan, topshirishdan oldin qayta tekshiring).",
+        "uz": "Ingliz tili B2 bo'lishi kerak. Universitetda IELTS yoki TOEFL shart emas, til darajasi suhbatda ham tekshiriladi (universitetning 2024/25-yilgi sahifasidan, topshirishdan oldin qayta tekshiring).",
         "ru": "Нужен английский B2. IELTS или TOEFL в университете не обязателен, уровень проверяют и на собеседовании (по странице университета за 2024/25 год, перед подачей проверьте ещё раз).",
         "en": "You need English at B2. IELTS or TOEFL is not compulsory at this university; the level can also be checked in an interview (from the university's 2024/25 page, so check again before you apply)."
       },
@@ -347,8 +347,8 @@
           "required": true,
           "note": {
             "uz": "Ariza to'lovi (150 AQSh dollari) kvitansiyasi. Bu pul qaytarilmaydi.",
-            "ru": "Квитанция об оплате сбора за заявление (150 долларов). Эти деньги не возвращают.",
-            "en": "Bank receipt for the application fee (USD 150). It is not refunded."
+            "ru": "Квитанция об оплате сбора за заявку (150 долларов). Эти деньги не возвращают.",
+            "en": "Bank receipt for the application fee ($150). It is not refunded."
           }
         }
       ],
@@ -373,9 +373,9 @@
         "en": "From the 2nd year good students can get a discount, at most 30% of the annual fee in medicine and dentistry."
       },
       "notes": {
-        "uz": "Kirish imtihoni majburiy: biologiya va tanlovga ko'ra kimyo yoki fizika, yozma va og'zaki. Imtihon uchun alohida 350 AQSh dollari to'lanadi. Tibbiyot va stomatologiya yiliga 19 500, farmatsevtika 8000 dollar (2027/28).",
-        "ru": "Вступительный экзамен обязателен: биология и на выбор химия или физика, письменно и устно. За экзамен отдельно платят 350 долларов. Медицина и стоматология 19 500 в год, фармация 8000 долларов (2027/28).",
-        "en": "The entrance exam is compulsory: biology plus chemistry or physics, written and oral. The exam costs USD 350 extra. Medicine and dentistry are USD 19,500 a year, pharmacy USD 8,000 (2027/28)."
+        "uz": "Kirish imtihoni majburiy: biologiya va tanlovga ko'ra kimyo yoki fizika, yozma va og'zaki. Imtihon uchun alohida 350 AQSh dollari to'lanadi. Tibbiyot va stomatologiya yiliga 19 500, farmatsevtika 8 000 dollar (2027/28).",
+        "ru": "Вступительный экзамен обязателен: биология и на выбор химия или физика, письменно и устно. За экзамен отдельно платят 350 долларов. Медицина и стоматология — 19 500 долларов в год, фармация — 8 000 (2027/28).",
+        "en": "The entrance exam is compulsory: biology plus chemistry or physics, written and oral. The exam costs $350 extra. Medicine and dentistry are $19,500 a year, pharmacy $8,000 (2027/28)."
       },
       "confidence": "official"
     },
@@ -489,8 +489,8 @@
           "required": true,
           "note": {
             "uz": "Ariza to'lovi (150 AQSh dollari) kvitansiyasi. Bu pul qaytarilmaydi.",
-            "ru": "Квитанция об оплате сбора за заявление (150 долларов). Эти деньги не возвращают.",
-            "en": "Bank receipt for the application fee (USD 150). It is not refunded."
+            "ru": "Квитанция об оплате сбора за заявку (150 долларов). Эти деньги не возвращают.",
+            "en": "Bank receipt for the application fee ($150). It is not refunded."
           }
         }
       ],
@@ -515,9 +515,9 @@
         "en": "From the 2nd year there is up to 20% off tuition. A separate route is the Stipendium Hungaricum scholarship."
       },
       "notes": {
-        "uz": "Ariza to'lovidan tashqari kirish sinovi uchun 350 AQSh dollari to'lanadi. Narxlar yo'nalishga qarab: masalan, iqtisod va informatika 7500, jamoat salomatligi 8000, molekulyar biologiya 8500 dollar yiliga. 7500 – biz topgan eng past narx, ayrim yo'nalishlar arzonroq bo'lishi mumkin; 10 000 esa magistratura va PhD uchun umumiy jadvaldan olingan.",
-        "ru": "Кроме сбора за заявление платят 350 долларов за вступительную процедуру. Цена зависит от направления: например, экономика и информатика 7500, общественное здоровье 8000, молекулярная биология 8500 долларов в год. 7500 – самая низкая из найденных цен, отдельные программы могут стоить меньше; 10 000 взято из общей таблицы для магистратуры и PhD.",
-        "en": "Besides the application fee you pay USD 350 for the entrance procedure. The price depends on the programme: for example economics and computer science 7,500, public health 8,000, molecular biology 8,500 dollars a year. 7,500 is the lowest price we found, some programmes may cost less; 10,000 comes from a table that covers master's and PhD together."
+        "uz": "Ariza to'lovidan tashqari kirish sinovi uchun 350 AQSh dollari to'lanadi. Narx yo'nalishga bog'liq: masalan, iqtisod va informatika yiliga 7 500, jamoat salomatligi 8 000, molekulyar biologiya 8 500 dollar. 7 500 — biz topgan eng past narx, ayrim yo'nalishlar arzonroq bo'lishi mumkin; 10 000 esa magistratura va PhD uchun umumiy jadvaldan olingan.",
+        "ru": "Кроме сбора за заявку платят 350 долларов за вступительную процедуру. Цена зависит от направления: например, экономика и информатика 7 500, общественное здоровье 8 000, молекулярная биология 8 500 долларов в год. 7 500 — самая низкая из найденных цен, отдельные программы могут стоить меньше; 10 000 взято из общей таблицы для магистратуры и PhD.",
+        "en": "Besides the application fee you pay $350 for the entrance procedure. The price depends on the programme: for example economics and computer science $7,500, public health $8,000, molecular biology $8,500 a year. $7,500 is the lowest price we found, some programmes may cost less; $10,000 comes from a table that covers master's and PhD together."
       },
       "confidence": "official"
     },
@@ -616,8 +616,8 @@
           "required": true,
           "note": {
             "uz": "Ariza to'lovi (150 AQSh dollari) kvitansiyasi. Bu pul qaytarilmaydi.",
-            "ru": "Квитанция об оплате сбора за заявление (150 долларов). Эти деньги не возвращают.",
-            "en": "Bank receipt for the application fee (USD 150). It is not refunded."
+            "ru": "Квитанция об оплате сбора за заявку (150 долларов). Эти деньги не возвращают.",
+            "en": "Bank receipt for the application fee ($150). It is not refunded."
           }
         }
       ],
@@ -638,9 +638,9 @@
       "interview": "",
       "scholarship": null,
       "notes": {
-        "uz": "Sentyabrdan maygacha. Ingliz va venger tili, tabiiy fanlar o'qitiladi. Bir semestrda o'rtacha baho kamida 3.5, ikkinchisida 4.0 bo'lsa, 1-kursga imtihonsiz o'tasiz. Kirish sinovi uchun yana 350 AQSh dollari to'lanadi. Fevral–iyun oylarida 5 oylik qisqa kurs ham bor (5500 dollar), 2027-yil fevral uchun qabul tugagan. Dasturning o'z sahifasida boshqa narx yozilgan (6000 dollar), topshirishdan oldin so'rang.",
-        "ru": "С сентября по май. Английский, венгерский и естественные науки. Если средний балл в одном семестре не ниже 3.5, а в другом 4.0, на 1 курс берут без экзамена. За вступительную процедуру платят ещё 350 долларов. Есть и короткий курс на 5 месяцев, с февраля по июнь (5500 долларов); приём на февраль 2027 закрыт. На странице самой программы указана другая цена (6000 долларов), уточните перед подачей.",
-        "en": "September to May: English, Hungarian and science subjects. With an average of at least 3.5 in one semester and 4.0 in the other you enter the 1st year without an exam. The entrance procedure costs USD 350 extra. There is also a 5-month course from February to June (USD 5,500); applications for February 2027 are closed. The programme's own page shows another price (USD 6,000), so ask before you apply."
+        "uz": "Sentabrdan maygacha. Ingliz va venger tili, tabiiy fanlar o'qitiladi. Bir semestrda o'rtacha baho kamida 3.5, ikkinchisida 4.0 bo'lsa, 1-kursga imtihonsiz o'tasiz. Kirish sinovi uchun yana 350 AQSh dollari to'lanadi. Fevral–iyun oylarida 5 oylik qisqa kurs ham bor (5 500 dollar), 2027-yil fevral uchun qabul tugagan. Dasturning o'z sahifasida boshqa narx yozilgan (6 000 dollar), topshirishdan oldin so'rang.",
+        "ru": "С сентября по май. Английский, венгерский и естественные науки. Если средний балл в одном семестре не ниже 3.5, а в другом 4.0, на 1 курс берут без экзамена. За вступительную процедуру платят ещё 350 долларов. Есть и короткий курс на 5 месяцев, с февраля по июнь (5 500 долларов); приём на февраль 2027 года закрыт. На странице самой программы указана другая цена (6 000 долларов), уточните перед подачей.",
+        "en": "September to May: English, Hungarian and science subjects. With an average of at least 3.5 in one semester and 4.0 in the other you enter the 1st year without an exam. The entrance procedure costs $350 extra. There is also a 5-month course from February to June ($5,500); applications for February 2027 are closed. The programme's own page shows another price ($6,000), so ask before you apply."
       },
       "confidence": "official"
     },
@@ -778,8 +778,8 @@
         "en": "No tuition fee. HUF 43,700 a month, a free dormitory place or HUF 40,000 a month towards housing, and medical insurance."
       },
       "notes": {
-        "uz": "Universitetga emas, Tempus tizimiga topshiriladi. O'zbekiston tomoni (Oliy ta'lim vazirligi) ham nomzod qilib ko'rsatishi shart: vazirlikning o'z tanlovi va muddati bor, uni tezda bilib oling. Bakalavrda huquq, sport, san'at va san'at pedagogikasi yo'nalishlari yo'q. Bir yilda faqat bitta ariza: bir nechta topshirilsa, hammasi rad etiladi. Universitet imtihoni yoki suhbati 2027-yil mart o'rtasidan may oxirigacha bo'ladi.",
-        "ru": "Подаётся не в университет, а в систему Tempus. Кандидата должна выдвинуть и узбекская сторона (Министерство высшего образования): у неё свой отбор и свой срок, узнайте их заранее. В бакалавриате нет права, спорта, искусства и художественной педагогики. Только одна заявка в год: если подать несколько, отклонят все. Экзамен или собеседование в университете: с середины марта до конца мая 2027.",
+        "uz": "Ariza universitetga emas, Tempus tizimiga topshiriladi. O'zbekiston tomoni (Oliy ta'lim vazirligi) ham nomzod qilib ko'rsatishi shart: vazirlikning o'z tanlovi va muddati bor, uni oldindan bilib oling. Bakalavrda huquq, sport, san'at va san'at pedagogikasi yo'nalishlari yo'q. Bir yilda faqat bitta ariza: bir nechta topshirilsa, hammasi rad etiladi. Universitet imtihoni yoki suhbati 2027-yil mart o'rtasidan may oxirigacha bo'ladi.",
+        "ru": "Заявку подают не в университет, а в систему Tempus. Кандидата должна выдвинуть и узбекская сторона (Министерство высшего образования): у неё свой отбор и свой срок, узнайте их заранее. В бакалавриате нет права, спорта, искусства и художественной педагогики. Только одна заявка в год: если подать несколько, отклонят все. Экзамен или собеседование в университете: с середины марта до конца мая 2027 года.",
         "en": "You apply in the Tempus system, not to the university. The Uzbek side (the ministry of higher education) must nominate you too: it has its own selection and deadline, so ask early. Law, sport science, arts and arts education are not open at bachelor level. One application a year only: if you send more, all are rejected. The university holds its exam or interview from mid-March to the end of May 2027."
       },
       "confidence": "official"
@@ -912,8 +912,8 @@
         "en": "No tuition fee. HUF 43,700 a month, a free dormitory place or HUF 40,000 a month towards housing, and medical insurance."
       },
       "notes": {
-        "uz": "Universitetga emas, Tempus tizimiga topshiriladi. O'zbekiston tomoni (Oliy ta'lim vazirligi) ham nomzod qilib ko'rsatishi shart: vazirlikning o'z tanlovi va muddati bor, uni tezda bilib oling. O'zbekistonliklarga hamma yo'nalish ochiq emas, ro'yxatini Stipendium Hungaricum saytidagi O'zbekiston sahifasidan tekshiring. Bir yilda faqat bitta ariza. Universitet suhbati 2027-yil mart o'rtasidan may oxirigacha bo'ladi.",
-        "ru": "Подаётся не в университет, а в систему Tempus. Кандидата должна выдвинуть и узбекская сторона (Министерство высшего образования): у неё свой отбор и свой срок, узнайте их заранее. Гражданам Узбекистана открыты не все направления, список смотрите на странице Узбекистана на сайте Stipendium Hungaricum. Только одна заявка в год. Собеседование в университете: с середины марта до конца мая 2027.",
+        "uz": "Ariza universitetga emas, Tempus tizimiga topshiriladi. O'zbekiston tomoni (Oliy ta'lim vazirligi) ham nomzod qilib ko'rsatishi shart: vazirlikning o'z tanlovi va muddati bor, uni oldindan bilib oling. O'zbekistonliklarga hamma yo'nalish ochiq emas, ro'yxatini Stipendium Hungaricum saytidagi O'zbekiston sahifasidan tekshiring. Bir yilda faqat bitta ariza. Universitet suhbati 2027-yil mart o'rtasidan may oxirigacha bo'ladi.",
+        "ru": "Заявку подают не в университет, а в систему Tempus. Кандидата должна выдвинуть и узбекская сторона (Министерство высшего образования): у неё свой отбор и свой срок, узнайте их заранее. Гражданам Узбекистана открыты не все направления, список смотрите на странице Узбекистана на сайте Stipendium Hungaricum. Только одна заявка в год. Собеседование в университете: с середины марта до конца мая 2027 года.",
         "en": "You apply in the Tempus system, not to the university. The Uzbek side (the ministry of higher education) must nominate you too: it has its own selection and deadline, so ask early. Not every field is open to Uzbek citizens: check the Uzbekistan page of the Stipendium Hungaricum site. One application a year only. The university interviews from mid-March to the end of May 2027."
       },
       "confidence": "official"

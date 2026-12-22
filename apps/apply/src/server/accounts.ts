@@ -55,7 +55,7 @@ interface Words {
 }
 const CHECK: Record<Lang, Words> = {
   uz: {
-    subject: 'Pochta manzilingizni tasdiqlang',
+    subject: 'Email manzilingizni tasdiqlang',
     lines: [
       'Tugmani bosing: shunda bu manzil sizniki ekanini bilamiz va arizangiz haqidagi xabarlarni shu yerga yuboramiz. Havola 24 soat ishlaydi.',
       "Agar ro'yxatdan o'tmagan bo'lsangiz, bu xatga e'tibor bermang.",

@@ -39,7 +39,7 @@
   "about": {
     "uz": "Ikki kampusli xususiy universitet: gumanitar va ijtimoiy fanlar Seulda, tabiiy fanlar va muhandislik Suwon shahrida. O'z tarixini 1398-yildan boshlaydi.",
     "ru": "Частный университет с двумя кампусами: гуманитарные и социальные науки в Сеуле, естественные науки и инженерия в городе Сувон. Ведёт свою историю с 1398 года.",
-    "en": "Private university with two campuses: humanities and social sciences in Seoul, natural sciences and engineering in Suwon. It traces its history back to 1398."
+    "en": "A private university with two campuses: humanities and social sciences in Seoul, natural sciences and engineering in Suwon. It traces its history back to 1398."
   },
   "accept": {"high": false},
   "sources": [
@@ -122,7 +122,7 @@
       "tests_required": false,
       "tests_note": {
         "uz": "Hujjatlar ro'yxatida til sertifikati yo'q. Ariza bilan Pre-test shakli to'ldiriladi, daraja kurs oldidan test bilan aniqlanadi (bahorgi kurs uchun 2027-yil 4-martda).",
-        "ru": "В списке документов языкового сертификата нет. С заявлением заполняют форму Pre-test, уровень определяют тестом перед курсом (для весеннего курса 4 марта 2027).",
+        "ru": "В списке документов языкового сертификата нет. Вместе с заявкой заполняют форму Pre-test, уровень определяют тестом перед курсом (для весеннего курса — 4 марта 2027 года).",
         "en": "The list of documents has no language certificate. You fill in a Pre-test form with the application; a placement test before the course sets your level (4 March 2027 for the spring course)."
       },
       "school_years": null,
@@ -133,7 +133,7 @@
           "required": true,
           "note": {
             "uz": "Onlayn ariza va Pre-test shakli to'ldiriladi.",
-            "ru": "Заполняют онлайн-заявление и форму Pre-test.",
+            "ru": "Заполняют онлайн-заявку и форму Pre-test.",
             "en": "You fill in the online application and the Pre-test form."
           }
         },
@@ -154,9 +154,9 @@
           "type": "bank_statement",
           "required": true,
           "note": {
-            "uz": "Kamida 10 000 000 von yoki shunga teng pul, oxirgi 30 kundagi holat. Hisob o'zingizning yoki ota-onangizning nomida bo'lishi mumkin.",
-            "ru": "Не меньше 10 000 000 вон или равная сумма, состояние счёта за последние 30 дней. Счёт может быть на ваше имя или на имя родителя.",
-            "en": "At least KRW 10,000,000 or the same in another currency, as it stood within the last 30 days. The account may be yours or a parent's."
+            "uz": "Kamida 10 mln von yoki shunga teng pul, oxirgi 30 kundagi holat. Hisob o'zingizning yoki ota-onangizning nomida bo'lishi mumkin.",
+            "ru": "Не меньше 10 млн вон или равная сумма, состояние счёта за последние 30 дней. Счёт может быть на ваше имя или на имя родителя.",
+            "en": "At least KRW 10 million or the same in another currency, as it stood within the last 30 days. The account may be yours or a parent's."
           }
         },
         {
@@ -202,7 +202,7 @@
       "scholarship": null,
       "notes": {
         "uz": "Bir kurs 10 hafta. Narx 2027-yil bahoridan, 2026-yilda 1 500 000 von edi. D-4 viza uchun kamida 2 ta kursga yozilish shart. Kurs puli qabul qilinganingizdan keyin Flywire orqali to'lanadi. Ariza to'lovini faqat yangi talabalar to'laydi, u qaytarilmaydi. Vizasi uzoqroq chiqadigan davlatlar (Nepal, Mongoliya, Myanma, Bangladesh, Vyetnam) uchun bahorgi ariza 31-dekabrda yopiladi, O'zbekiston bu ro'yxatda yo'q. Hujjatlar talabi markazning eskiroq sahifasidan, topshirishdan oldin tekshiring.",
-        "ru": "Один курс длится 10 недель. Цена действует с весны 2027, в 2026 году была 1 500 000 вон. Для визы D-4 нужно записаться минимум на 2 курса. Учёбу оплачивают через Flywire после зачисления. Сбор за заявление платят только новые студенты, его не возвращают. Для стран, где визу ждут дольше (Непал, Монголия, Мьянма, Бангладеш, Вьетнам), приём на весну закрывается 31 декабря, Узбекистана в этом списке нет. Требования к документам взяты со старой страницы центра, проверьте их перед подачей.",
+        "ru": "Один курс длится 10 недель. Цена действует с весны 2027 года, в 2026 году была 1 500 000 вон. Для визы D-4 нужно записаться минимум на 2 курса. Учёбу оплачивают через Flywire после зачисления. Сбор за заявку платят только новые студенты, его не возвращают. Для стран, где визу ждут дольше (Непал, Монголия, Мьянма, Бангладеш, Вьетнам), приём на весну закрывается 31 декабря, Узбекистана в этом списке нет. Требования к документам взяты со старой страницы центра, проверьте их перед подачей.",
         "en": "A term is 10 weeks. The price applies from spring 2027; in 2026 it was KRW 1,500,000. For a D-4 visa you must sign up for at least 2 terms. Tuition is paid through Flywire after you are accepted. Only new students pay the application fee; it is not refunded. For countries where the visa takes longer (Nepal, Mongolia, Myanmar, Bangladesh, Vietnam) the spring deadline is 31 December; Uzbekistan is not on that list. The document rules come from an older page of the centre, so check them before you apply."
       },
       "confidence": "official"
@@ -221,7 +221,7 @@
       "tests_required": false,
       "tests_note": {
         "uz": "Hujjatlar ro'yxatida til sertifikati yo'q. Ariza bilan Pre-test shakli to'ldiriladi.",
-        "ru": "В списке документов языкового сертификата нет. С заявлением заполняют форму Pre-test.",
+        "ru": "В списке документов языкового сертификата нет. Вместе с заявкой заполняют форму Pre-test.",
         "en": "The list of documents has no language certificate. You fill in a Pre-test form with the application."
       },
       "school_years": null,
@@ -232,7 +232,7 @@
           "required": true,
           "note": {
             "uz": "Onlayn ariza va Pre-test shakli to'ldiriladi.",
-            "ru": "Заполняют онлайн-заявление и форму Pre-test.",
+            "ru": "Заполняют онлайн-заявку и форму Pre-test.",
             "en": "You fill in the online application and the Pre-test form."
           }
         },
@@ -253,9 +253,9 @@
           "type": "bank_statement",
           "required": true,
           "note": {
-            "uz": "Kamida 10 000 000 von yoki shunga teng pul, oxirgi 30 kundagi holat. Hisob o'zingizning yoki ota-onangizning nomida bo'lishi mumkin.",
-            "ru": "Не меньше 10 000 000 вон или равная сумма, состояние счёта за последние 30 дней. Счёт может быть на ваше имя или на имя родителя.",
-            "en": "At least KRW 10,000,000 or the same in another currency, as it stood within the last 30 days. The account may be yours or a parent's."
+            "uz": "Kamida 10 mln von yoki shunga teng pul, oxirgi 30 kundagi holat. Hisob o'zingizning yoki ota-onangizning nomida bo'lishi mumkin.",
+            "ru": "Не меньше 10 млн вон или равная сумма, состояние счёта за последние 30 дней. Счёт может быть на ваше имя или на имя родителя.",
+            "en": "At least KRW 10 million or the same in another currency, as it stood within the last 30 days. The account may be yours or a parent's."
           }
         },
         {
@@ -301,7 +301,7 @@
       "scholarship": null,
       "notes": {
         "uz": "Bir kurs taxminan 10 hafta, bahorgisi 2027-yil 8-mart – 17-may. 2027-yil sanalari markazning yaponcha va xitoycha sahifalaridan olingan, inglizchasida hali 2026-yil turibdi. Narx 2026-yil uchun, 2027-yilgisini topa olmadik. Suwonda narx bahordan 50 000 von oshadi. Ariza to'lovini faqat yangi talabalar to'laydi, u qaytarilmaydi. D-4 viza uchun kamida 2 ta kursga yozilish shart. Hujjatlar talabi markazning eskiroq sahifasidan, topshirishdan oldin tekshiring.",
-        "ru": "Один курс длится около 10 недель, весенний идёт 8 марта – 17 мая 2027. Даты 2027 года взяты с японской и китайской страниц центра, на английской пока стоит 2026 год. Цена за 2026 год, на 2027 мы её не нашли. В Сувоне с весны она вырастет на 50 000 вон. Сбор за заявление платят только новые студенты, его не возвращают. Для визы D-4 нужно записаться минимум на 2 курса. Требования к документам взяты со старой страницы центра, проверьте их перед подачей.",
+        "ru": "Один курс длится около 10 недель, весенний идёт 8 марта – 17 мая 2027 года. Даты 2027 года взяты с японской и китайской страниц центра, на английской пока стоит 2026 год. Цена за 2026 год, на 2027 год мы её не нашли. В Сувоне с весны она вырастет на 50 000 вон. Сбор за заявку платят только новые студенты, его не возвращают. Для визы D-4 нужно записаться минимум на 2 курса. Требования к документам взяты со старой страницы центра, проверьте их перед подачей.",
         "en": "A term is about 10 weeks; the spring one runs 8 March – 17 May 2027. The 2027 dates come from the centre's Japanese and Chinese pages; the English page still shows 2026. The price is for 2026; we did not find the one for 2027, and in Suwon it goes up by KRW 50,000 from spring. Only new students pay the application fee; it is not refunded. For a D-4 visa you must sign up for at least 2 terms. The document rules come from an older page of the centre, so check them before you apply."
       },
       "confidence": "official"
@@ -434,8 +434,8 @@
       },
       "notes": {
         "uz": "Narx qo'llanmadan: 2026-yil birinchi semestri bo'yicha, ichida 198 000 von kirish to'lovi bor. Gumanitar, ijtimoiy fanlar va biznes 5 380 000 von, tabiiy fanlar va sport 6 212 000, muhandislik, kino, moda va teatr 6 990 000, Exploratory Studies 7 219 000 (unga faqat shartli taklifi borlar topshiradi). Shartli taklif bilan qayta ariza 30 000 von. 2027-yil martga ikki bosqich bo'lgan, ikkalasi ham yopilgan: 12–21-avgust va 4–13-noyabr (oxirgi kun StudyU saytidan). Sentabr sanalarini va bankda qancha pul ko'rsatish kerakligini topa olmadik.",
-        "ru": "Цена из правил приёма: по первому семестру 2026 года, в ней 198 000 вон вступительного взноса. Гуманитарные, социальные науки и бизнес 5 380 000 вон, естественные науки и спорт 6 212 000, инженерия, кино, мода и театр 6 990 000, Exploratory Studies 7 219 000 (туда подают только с условным предложением). Повторная подача с ним стоит 30 000 вон. На март 2027 было два этапа, оба закрыты: 12–21 августа и 4–13 ноября (последний день взят с сайта StudyU). Даты на сентябрь и сумму на счёте в банке мы не нашли.",
-        "en": "Prices are from the guide: first semester of 2026, including a KRW 198,000 entrance fee. Humanities, social sciences and business 5,380,000, natural sciences and sport 6,212,000, engineering, film, fashion and theatre 6,990,000, Exploratory Studies 7,219,000 (only for those with a Preliminary Admission Offer). Applying again with that offer costs KRW 30,000. March 2027 had two rounds, both closed: 12–21 August and 4–13 November (the last day is from the StudyU site). We did not find the September dates or the bank balance to show."
+        "ru": "Цена из правил приёма: по первому семестру 2026 года, в ней 198 000 вон вступительного взноса. Гуманитарные, социальные науки и бизнес 5 380 000 вон, естественные науки и спорт 6 212 000, инженерия, кино, мода и театр 6 990 000, Exploratory Studies 7 219 000 (туда подают только с условным предложением). Повторная подача с ним стоит 30 000 вон. На март 2027 года было два этапа, оба закрыты: 12–21 августа и 4–13 ноября (последний день взят с сайта StudyU). Даты на сентябрь и сумму на счёте в банке мы не нашли.",
+        "en": "Prices are from the guide: first semester of 2026, including a KRW 198,000 admission fee. Humanities, social sciences and business KRW 5,380,000, natural sciences and sport 6,212,000, engineering, film, fashion and theatre 6,990,000, Exploratory Studies 7,219,000 (only for those with a Preliminary Admission Offer). Applying again with that offer costs KRW 30,000. March 2027 had two rounds, both closed: 12–21 August and 4–13 November (the last day is from the StudyU site). We did not find the September dates or the bank balance to show."
       },
       "confidence": "secondary"
     },
@@ -555,8 +555,8 @@
       },
       "notes": {
         "uz": "Narx qo'llanmadan: 2026-yil birinchi semestri bo'yicha, ichida 198 000 von kirish to'lovi bor. StudyU saytiga ko'ra, muhandislikni ingliz tilida o'qish mumkin: 6 990 000 von. Qo'llanmadagi eng baland narx Global Business Administration'da, 8 264 000, Global Economics 7 412 000. Bu ikkisi ingliz tilidami va yana qaysi yo'nalishlar ingliz tilida, ko'ra olmadik: topshirishdan oldin so'rang. 2027-yil martga ikki bosqich bo'lgan, ikkalasi ham yopilgan: 12–21-avgust va 4–13-noyabr (oxirgi kun StudyU saytidan). Sentabr sanalarini va bankda qancha pul ko'rsatish kerakligini topa olmadik.",
-        "ru": "Цена из правил приёма: по первому семестру 2026 года, в ней 198 000 вон вступительного взноса. По данным StudyU, на английском можно изучать инженерию: 6 990 000 вон. Самая высокая цена в правилах у Global Business Administration, 8 264 000, Global Economics стоит 7 412 000. Преподают ли их на английском и какие ещё есть специальности на английском, мы не увидели: спросите до подачи. На март 2027 было два этапа, оба закрыты: 12–21 августа и 4–13 ноября (последний день взят с сайта StudyU). Даты на сентябрь и сумму на счёте в банке мы не нашли.",
-        "en": "Prices are from the guide: first semester of 2026, including a KRW 198,000 entrance fee. StudyU says engineering can be studied in English: 6,990,000. The highest price in the guide is Global Business Administration, 8,264,000; Global Economics is 7,412,000. Whether these two are taught in English, and which other majors are, we could not see: ask before you apply. March 2027 had two rounds, both closed: 12–21 August and 4–13 November (the last day is from the StudyU site). We did not find the September dates or the bank balance to show."
+        "ru": "Цена из правил приёма: по первому семестру 2026 года, в ней 198 000 вон вступительного взноса. По данным StudyU, на английском можно изучать инженерию: 6 990 000 вон. Самая высокая цена в правилах у Global Business Administration, 8 264 000, Global Economics стоит 7 412 000. Преподают ли их на английском и какие ещё есть специальности на английском, мы не увидели: спросите до подачи. На март 2027 года было два этапа, оба закрыты: 12–21 августа и 4–13 ноября (последний день взят с сайта StudyU). Даты на сентябрь и сумму на счёте в банке мы не нашли.",
+        "en": "Prices are from the guide: first semester of 2026, including a KRW 198,000 admission fee. StudyU says engineering can be studied in English: KRW 6,990,000. The highest price in the guide is Global Business Administration, 8,264,000; Global Economics is 7,412,000. Whether these two are taught in English, and which other majors are, we could not see: ask before you apply. March 2027 had two rounds, both closed: 12–21 August and 4–13 November (the last day is from the StudyU site). We did not find the September dates or the bank balance to show."
       },
       "confidence": "secondary"
     }

@@ -6,23 +6,25 @@ import { useApp, useFmt, useT } from '../context';
 import { dict } from '../i18n';
 import { Sheet } from './float';
 import type { IconName } from './icons';
-import { Btn, Icon, Row, Rows, STATUS_TONE, Tag } from './kit';
+import { Banner, Btn, Icon, Row, Rows, STATUS_TONE, Tag } from './kit';
 import { FileView } from './viewer';
 
 const texts = dict({
-  letter_came: ['Universitetdan xat keldi', 'Пришло письмо из университета', 'A letter from the university arrived'],
+  letter_came: ['Xat keldi', 'Пришло письмо', 'A letter arrived'],
+  not_seen: ["Xodimlarimiz bu xatni hali ko'rmagan. Pul so'ralsa to'lamang, avval bizga yozing.", 'Наши сотрудники ещё не видели это письмо. Если просят заплатить, сначала напишите нам.', 'Our staff have not looked at this letter yet. If it asks for money, write to us before paying.'],
   changed: ["O'zgartirildi: {what}", 'Изменено: {what}', 'Changed: {what}'],
+  new_paper: ['Yangi hujjat: {doc}', 'Новый документ: {doc}', 'New document: {doc}'],
   only_staff: ["Faqat xodimlar ko'radi", 'Видят только сотрудники', 'Only staff can see this'],
   unusual: ['Odatdagi tartibdan tashqari', 'Вне обычного порядка', 'Out of the usual order'],
   system: ['Tizim', 'Система', 'The system'],
   earlier: ["Oldingilarini ko'rsatish ({n})", 'Показать более ранние ({n})', 'Show earlier ones ({n})'],
-  f_staff_id: ["mas'ul xodim", 'ответственный', 'who keeps it'],
+  f_staff_id: ["mas'ul xodim", 'ответственный', 'staff member in charge'],
   f_app_number: ['ariza raqami', 'номер заявки', 'application number'],
   f_portal_url: ['kabinet havolasi', 'ссылка на кабинет', 'portal link'],
   f_portal_login: ['kabinet logini', 'логин кабинета', 'portal login'],
   f_portal_secret: ['kabinet paroli', 'пароль кабинета', 'portal password'],
-  f_courier: ['pochta', 'служба доставки', 'courier'],
-  f_tracking: ['pochta raqami', 'трек-номер', 'tracking number'],
+  f_courier: ['yetkazib berish xizmati', 'служба доставки', 'courier'],
+  f_tracking: ['trek raqami', 'трек-номер', 'tracking number'],
   f_expected_on: ['kutilayotgan javob kuni', 'ожидаемый день ответа', 'expected answer day'],
   f_interview_at: ['suhbat vaqti', 'время собеседования', 'interview time'],
   f_interview_place: ['suhbat joyi', 'место собеседования', 'interview place'],
@@ -45,6 +47,7 @@ export function History({ events, first = 5 }: { events: AppEvent[]; first?: num
   const look = (e: AppEvent): { icon: IconName; tone: string; title: string } => {
     if (e.kind === 'letter') return { icon: 'envelope-simple', tone: 'plain', title: t('letter_came') };
     if (e.kind === 'note') return { icon: 'note-pencil', tone: 'off', title: '' };
+    if (e.kind === 'edit' && e.doc) return { icon: 'file-text', tone: 'plain', title: t('new_paper', { doc: f.doc(e.doc) }) };
     if (e.kind === 'edit') return { icon: 'pencil-simple', tone: 'off', title: t('changed', { what: e.note.split(',').map((k) => (`f_${k}` in texts ? t(`f_${k}` as Key) : k)).join(', ') }) };
     const tone = STATUS_TONE[e.status!];
     return { icon: tone === 'ok' ? 'check-circle/fill' : tone === 'warn' ? 'warning/fill' : tone === 'bad' ? 'x-circle/fill' : 'flag', tone, title: f.name(STATUSES[e.status!]) + (e.doc ? `: ${f.doc(e.doc)}` : '') };
@@ -96,6 +99,8 @@ export function Letters({ letters, foot }: { letters: Letter[]; foot?: (letter: 
         <Sheet title={letter.subject || t('no_subject')} wide onClose={() => setOpen(null)} foot={foot?.(letter, () => setOpen(null))}>
           <div className="stack g20">
             <p className="small muted">{letter.from}, {f.moment(letter.created_at)}</p>
+            {/* Anybody can write to the student's address in the name of a university. */}
+            {!foot && letter.source === 'mail' && !letter.handled && <Banner tone="warn">{t('not_seen')}</Banner>}
             {letter.body ? <p className="letter-body">{letter.body}</p> : <p className="muted">{t('no_text')}</p>}
             {letter.files.map((x) => <FileView key={x.id} url={`/letters/${letter.id}/files/${x.id}`} name={x.name} mime={x.mime} size={x.size} />)}
           </div>

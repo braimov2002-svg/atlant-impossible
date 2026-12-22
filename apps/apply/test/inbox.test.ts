@@ -53,6 +53,8 @@ interface Part {
 interface Mail {
   to?: string;
   from?: string;
+  /** The address of the envelope, where failures are reported to. */
+  bounce?: string;
   subject?: string;
   id?: string | null;
   text?: string;
@@ -94,7 +96,7 @@ function mail(o: Mail) {
   const bytes = new TextEncoder().encode(raw);
   let refused: string | undefined;
   const message = {
-    from: 'bounce@mailer.example.net',
+    from: o.bounce ?? 'bounce@mailer.example.net',
     to: o.to ?? ADDRESS,
     headers: new Headers(id ? { 'message-id': id } : {}),
     raw: new Response(bytes).body!,
@@ -158,7 +160,8 @@ describe('incoming mail', () => {
 
   it('capital letters and +tags in the address do not matter', async () => {
     expect(await send({ to: 'Malika-Karimova-7F3A9+sejong@Xat.Example.org', text: 'x' })).toBeUndefined();
-    expect(await many('SELECT user_id FROM letters')).toEqual([{ user_id: student.id }]);
+    expect(await send({ text: 'x' }, { ...env, INBOX_DOMAIN: 'Xat.Example.org' })).toBeUndefined();
+    expect(await many('SELECT user_id FROM letters')).toEqual([{ user_id: student.id }, { user_id: student.id }]);
   });
 
   it('refuses what is too big, what cannot be sealed and what cannot be read', async () => {
@@ -189,8 +192,11 @@ describe('incoming mail', () => {
 
   it('when the database fails nothing is left, the sender hears "later" and the next try gets through', async () => {
     const again = { id: '<retry@example.edu>', text: 'x', files: [{ name: 'a.pdf', bytes: await bytes() }] };
+    // For a moment only: that must not cost the letter its files either.
+    let moment = true;
+    const fails = (list: D1PreparedStatement[]) => moment && list.length > 2 && !(moment = false);
     const down = new Proxy(env.DB, {
-      get: (t, k) => (k === 'batch' ? (list: D1PreparedStatement[]) => (list.length > 2 ? Promise.reject(new Error('down')) : t.batch(list)) : (t[k as 'prepare'] as Function).bind(t)),
+      get: (t, k) => (k === 'batch' ? (list: D1PreparedStatement[]) => (fails(list) ? Promise.reject(new Error('down')) : t.batch(list)) : (t[k as 'prepare'] as Function).bind(t)),
     });
     const m = mail(again);
     await expect(onEmail(m.message, { ...env, DB: down })).rejects.toThrow('down');
@@ -246,16 +252,19 @@ describe('incoming mail', () => {
   it('a flood to one address is put off, not refused, and does not hold up the others', async () => {
     const second = await addUser({ email: 's4@example.com' });
     await sql(`UPDATE users SET inbox = 'second-22222' WHERE id = ?`, second);
-    for (let i = 0; i < 40; i++) expect(await send({ text: 'x' })).toBeUndefined();
+    expect(await send({ text: 'x' })).toBeUndefined();
+    expect(await one(`SELECT n, round((julianday(until) - julianday('now')) * 24) AS hours FROM attempts`)).toEqual({ n: 1, hours: 24 });
+    await sql('UPDATE attempts SET n = 39');
+    expect(await send({ text: 'the 40th' })).toBeUndefined();
     const real = mail({ id: '<real@example.edu>', text: 'x' });
     // A letter that matters may be among them: its sender hears "later" and tries again.
     await expect(onEmail(real.message, env)).rejects.toThrow();
     expect(real.refused()).toBeUndefined();
-    expect(await one('SELECT count(*) AS n FROM letters')).toEqual({ n: 40 });
+    expect(await one('SELECT count(*) AS n FROM letters')).toEqual({ n: 2 });
     expect(await send({ to: 'second-22222@xat.example.org', text: 'x' })).toBeUndefined();
     await sql(`UPDATE attempts SET until = datetime('now', '-1 minute')`);
     expect(await send({ id: '<real@example.edu>', text: 'x' })).toBeUndefined();
-    expect(await one('SELECT count(*) AS n FROM letters')).toEqual({ n: 42 });
+    expect(await one('SELECT count(*) AS n FROM letters')).toEqual({ n: 4 });
   });
 
   it('the largest letter stays within the 50 queries that one run may make', async () => {
@@ -288,7 +297,7 @@ describe('incoming mail', () => {
   });
 
   it('the address of the sender cannot be hidden behind a long name', async () => {
-    await send({ from: `"Sejong University ${'.'.repeat(400)}" <someone@example.com>`, text: 'x' });
+    await send({ from: `"Sejong University ${'.'.repeat(600)}" <someone@example.com>`, text: 'x' });
     expect((await one('SELECT sender FROM letters')).sender).toMatch(/^Sejong University \.+ <someone@example\.com>$/);
   });
 
@@ -313,6 +322,18 @@ describe('which application', () => {
     await sql('DELETE FROM letters');
     await send({ from: 'x@inha.ac.kr', text: 'No. SJ-2027-00421' });
     expect(await landed()).toBe(inha);
+    await sql('DELETE FROM letters');
+    await send({ from: 'x@inha.ac.kr', text: 'Not SJ-2027-00421 but SJ-2027-0042' });
+    expect(await landed()).toBe(sejong);
+    // A short one stands in many letters by chance.
+    await sql(`UPDATE applications SET app_number = '12' WHERE id = ?`, sejong);
+    try {
+      await sql('DELETE FROM letters');
+      await send({ from: 'x@inha.ac.kr', text: 'The interview is on 12 January.' });
+      expect(await landed()).toBe(inha);
+    } finally {
+      await sql(`UPDATE applications SET app_number = 'SJ-2027-0042' WHERE id = ?`, sejong);
+    }
   });
 
   it('else the domain of the sender', async () => {
@@ -321,6 +342,10 @@ describe('which application', () => {
       await send({ from, text: 'x' });
       expect(await landed(), from).toBe(app);
     }
+    // Sent through a portal that writes in the name of the university.
+    await sql('DELETE FROM letters');
+    await send({ from: 'noreply@portal.example', bounce: 'b1@mail.inha.ac.kr', text: 'x' });
+    expect(await landed()).toBe(inha);
     // Two applications are at universities and nothing tells which one is meant.
     for (const from of ['a@gachon.ac.kr', 'a@notsejong.ac.kr', 'a@ac.kr', 'nobody']) {
       await sql('DELETE FROM letters');
@@ -333,7 +358,7 @@ describe('which application', () => {
     await send({ from: 'a@example.com', subject: 'Hello', text: 'x' });
     const told = (await many('SELECT user_id, kind, params, link FROM notifications ORDER BY user_id DESC')).map((x) => ({ ...x, params: JSON.parse(x.params) }));
     expect(told).toEqual([
-      { user_id: student.id, kind: 'letter', params: { uni: '', subject: 'Hello' }, link: '/apps' },
+      { user_id: student.id, kind: 'letter', params: { uni: '', subject: 'a@example.com: Hello' }, link: '/apps' },
       { user_id: admin.id, kind: 'new_letter', params: { student: 'Malika Karimova', subject: 'Hello' }, link: `/staff/students/${student.id}` },
     ]);
     expect(await many('SELECT 1 FROM events')).toEqual([]);
@@ -355,11 +380,18 @@ describe('which application', () => {
     };
     const one = await at({ status: 'draft', sent: false }, { status: 'review' }, { status: 'rejected' });
     expect(await one.letter()).toBe(one.made[1]);
-    // Sent back for a paper after it had been at the university.
-    const back = await at({ status: 'fix' }, { status: 'fix', sent: false });
-    expect(await back.letter()).toBe(back.made[0]);
-    const none = await at({ status: 'draft', sent: false }, { status: 'submitted', sent: false });
-    expect(await none.letter()).toBeNull();
+    for (const [list, sent, there] of [
+      [['sent', 'mailed', 'review', 'interview', 'waitlist', 'accepted', 'enrolled'], true, true],
+      // Sent back for a paper after it had been at the university.
+      [['fix', 'preparing'], true, true],
+      [['draft', 'submitted', 'fix', 'preparing'], false, false],
+      [['declined', 'rejected', 'withdrawn'], true, false],
+    ] as const) {
+      for (const status of list) {
+        const x = await at({ status, sent });
+        expect(await x.letter(), `${status} ${sent}`).toBe(there ? x.made[0] : null);
+      }
+    }
     // Two programmes of the same university: the one that is there; if both are, nobody knows.
     const same = await at({ status: 'draft', sent: false }, { status: 'mailed' });
     expect(await same.letter('a@ut.ee')).toBe(same.made[1]);
@@ -369,6 +401,22 @@ describe('which application', () => {
     const draft = await at({ status: 'draft', sent: false });
     expect(await draft.letter('a@ut.ee')).toBe(draft.made[0]);
     expect(await draft.letter()).toBeNull();
+  });
+
+  it('a stranger does not speak for the university: the title of the notice is the address of the sender', async () => {
+    const id = await addUser({ email: `fee${++n}@example.com` });
+    await sql('UPDATE users SET inbox = ? WHERE id = ?', `fee-${n}`, id);
+    const to = `fee-${n}@xat.example.org`;
+    const app = await addApp(id, 'Tartu', 'https://ut.ee', { app_number: 'UT-55-2027' });
+    const title = async (o: Mail) => {
+      for (const t of ['letters', 'notifications']) await sql(`DELETE FROM ${t}`);
+      await send({ to, subject: 'Pay the fee', text: 'x', ...o });
+      const note = await one(`SELECT params, link FROM notifications WHERE kind = 'letter'`);
+      return { ...JSON.parse(note.params), link: note.link };
+    };
+    expect(await title({ from: 'Tartu <fee@example.com>' })).toEqual({ uni: '', subject: 'fee@example.com: Pay the fee', link: `/apps/${app}` });
+    expect(await title({ from: 'office@ut.ee' })).toEqual({ uni: 'Tartu', subject: 'Pay the fee', link: `/apps/${app}` });
+    expect(await title({ from: 'a@example.com', text: 'Your application UT-55-2027 has arrived' })).toMatchObject({ uni: 'Tartu' });
   });
 
   it('compares the parts of a domain that belong to one owner', () => {
@@ -397,6 +445,13 @@ describe('attachments', () => {
     const [words, , last] = (await body()).split('\n');
     expect(words).toBe('See the files.');
     expect(last).toMatch(/: form\.docx, fake\.pdf, empty\.pdf$/);
+  });
+
+  it('that line stays short, and the signature of a mail program is no paper', async () => {
+    const junk = { bytes: new TextEncoder().encode('PK') };
+    const files = [{ name: 'smime.p7s', type: 'application/pkcs7-signature', ...junk }, { name: 'a'.repeat(300), ...junk }, { type: 'application/zip', ...junk }, ...Array.from({ length: 25 }, (_, i) => ({ name: `${i}.docx`, ...junk }))];
+    await send({ text: 'x', files });
+    expect((await body()).split(': ')[1].split(', ')).toEqual(['a'.repeat(100), 'application/zip', ...Array.from({ length: 18 }, (_, i) => `${i}.docx`)]);
   });
 
   it('that line is written in the language of the student', async () => {
@@ -431,12 +486,53 @@ describe('attachments', () => {
     const MB = 1024 * 1024;
     const has = (size: number, by: number | null) => sql(`INSERT INTO files (user_id, name, mime, size, parts, uploaded_by) VALUES (?, 'x.pdf', 'application/pdf', ?, 1, ?)`, student.id, size, by);
     await has(40 * MB - 1000, null);
-    // What the student or our staff put in is counted elsewhere.
+    // What the student or our staff put in is counted elsewhere, and what others got is theirs.
     await has(70 * MB, student.id);
     await has(70 * MB, keeper.id);
+    await sql(`INSERT INTO files (user_id, name, mime, size, parts) VALUES (?, 'x.pdf', 'application/pdf', ?, 1)`, (await person({ email: 's5@example.com' })).id, 40 * MB);
     await send({ text: 'Dear Malika', files: [{ name: 'large.pdf', bytes: await bytes(1001) }, { name: 'small.pdf', bytes: await bytes(1000) }] });
     expect(await names()).toEqual(['small.pdf']);
     expect(await body()).toMatch(/^Dear Malika\n\n.*40 MB.*: large\.pdf$/);
+  });
+
+  it('are kept only for who has handed an application in', async () => {
+    const id = await addUser({ email: `early${++n}@example.com` });
+    const to = `early-${n}@xat.example.org`;
+    await sql('UPDATE users SET inbox = ? WHERE id = ?', to.split('@')[0], id);
+    const draft = await addApp(id, 'Tartu', 'https://ut.ee', { status: 'draft', sent: false });
+    const letter = async () => {
+      await sql('DELETE FROM letters');
+      await send({ to, from: 'office@ut.ee', text: 'Hello', files: [{ name: 'a.pdf', bytes: await bytes() }] });
+      const [l] = await lettersFor(env, draft);
+      return { files: l.files.map((f) => f.name), body: l.body };
+    };
+    expect(await letter()).toEqual({ files: [], body: expect.stringMatching(/^Hello\n\n.*: a\.pdf$/) });
+    await sql(`UPDATE applications SET status = 'submitted' WHERE id = ?`, draft);
+    expect(await letter()).toEqual({ files: ['a.pdf'], body: 'Hello' });
+  });
+
+  it('a long letter gives way to that line and does not end in half a sign', async () => {
+    for (const name of ['a.docx', 'ab.docx']) {
+      await sql('DELETE FROM letters');
+      await send({ text: '\u{1f642}'.repeat(10_001), files: [{ name, bytes: new TextEncoder().encode('PK') }] });
+      expect(await body()).toMatch(new RegExp(`^(\u{1f642}){9000,}\n\n.*: ${name}$`, 'u'));
+    }
+  });
+
+  it('when the database takes no more files the words arrive all the same', async () => {
+    const file = { name: 'offer.pdf', bytes: await bytes() };
+    const full = new Proxy(env.DB, {
+      get: (t, k) =>
+        k === 'prepare'
+          ? (q: string) =>
+              q.startsWith('INSERT INTO files')
+                ? { bind: (...p: unknown[]) => ({ run: async () => t.prepare(q).bind(...p).run().then((r) => ({ ...r, meta: { ...r.meta, size_after: 421 * 1024 * 1024 } })) }) }
+                : t.prepare(q)
+          : (t[k as 'batch'] as Function).bind(t),
+    });
+    expect(await send({ text: 'You are admitted.', files: [file] }, { ...env, DB: full })).toBeUndefined();
+    expect(await body()).toMatch(/^You are admitted\.\n\n.*: offer\.pdf$/);
+    expect(await one('SELECT suggested, (SELECT count(*) FROM files) AS files, (SELECT count(*) FROM letters) AS letters FROM letters')).toEqual({ suggested: 'accepted', files: 0, letters: 1 });
   });
 
   it('a small picture inside the text is decoration, a large one may be the letter itself', async () => {

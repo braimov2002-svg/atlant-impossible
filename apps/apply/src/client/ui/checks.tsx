@@ -1,7 +1,8 @@
 // "Can I get in?", point by point: what the university officially asks and what there is.
+import { tashkentToday } from '../../shared/dates';
 import type { Check, CheckState, Evaluation } from '../../shared/match';
 import { testLabel } from '../../shared/names';
-import { num, useFmt, useT } from '../context';
+import { useFmt, useT } from '../context';
 import { dict } from '../i18n';
 import { Link } from '../router';
 import type { IconName } from './icons';
@@ -21,24 +22,26 @@ const texts = dict({
   master: ["Magistr diplomi bo'lishi", 'Диплом магистра', "A master's degree"],
   edu_ok: ['Bor', 'Есть', 'You have it'],
   edu_ok_they: ['Bor', 'Есть', 'Has it'],
+  edu_early: ['Keyingi qabulgacha tugatasiz', 'К следующему набору вы закончите', 'You will have finished by the next intake'],
+  edu_early_they: ['Keyingi qabulgacha tugatadi', 'К следующему набору закончит', 'Will have finished by the next intake'],
   edu_no: ["O'qish boshlanguncha hali bo'lmaydi", 'К началу учёбы ещё не будет', 'Not there yet when studies begin'],
   need_foundation: [
-    "Shahodatnomaning o'zi yetmaydi: avval tayyorlov yili (foundation) kerak",
+    "Attestatning o'zi yetmaydi: avval tayyorlov yili (foundation) kerak",
     'Одного аттестата мало: сначала нужен подготовительный год (foundation)',
     'The school certificate alone is not enough: a foundation year comes first',
   ],
   ask_foundation: [
-    "Shahodatnomaning o'zi yetmaydi, lekin universitetda o'qiganingiz yordam berishi mumkin. Oldindan so'rab bilamiz",
+    "Attestatning o'zi yetmaydi, lekin universitetda o'qiganingiz yordam berishi mumkin. Oldindan so'rab bilamiz",
     'Одного аттестата мало, но учёба в вузе может помочь. Мы заранее уточним',
     'The school certificate alone is not enough, but your time at a university may count. We will ask first',
   ],
   ask_foundation_they: [
-    "Shahodatnomaning o'zi yetmaydi, universitetda o'qigani hisobga olinishi mumkin: so'rash kerak",
+    "Attestatning o'zi yetmaydi, universitetda o'qigani hisobga olinishi mumkin: so'rash kerak",
     'Одного аттестата мало, учёба в вузе может засчитаться: нужно уточнить',
     'The school certificate alone is not enough, time at a university may count: ask the university',
   ],
   ask_lyceum: [
-    'Litsey yoki kollej diplomi kerak, oddiy maktab shahodatnomasi yetmaydi',
+    'Litsey yoki kollej diplomi kerak, oddiy maktab attestati yetmaydi',
     'Нужен диплом лицея или колледжа, обычного школьного аттестата мало',
     'A lyceum or college diploma is needed, an ordinary school certificate is not enough',
   ],
@@ -56,13 +59,31 @@ const texts = dict({
     'You have {x}. It is not on the list, we will ask first whether it is accepted',
   ],
   other_cert_they: ["Talabada {x}. Ro'yxatda u yo'q: so'rash kerak", 'У студента {x}. В списке его нет: нужно уточнить', 'The student has {x}. It is not on the list: ask the university'],
+  have_until: ['Sizda {x}, {day}gacha amal qiladi', 'У вас {x}, действует до {day}', 'You have {x}, valid until {day}'],
+  have_until_they: ['Talabada {x}, {day}gacha amal qiladi', 'У студента {x}, действует до {day}', 'The student has {x}, valid until {day}'],
+  have_ends: ["Sizda {x}, lekin {day} kuni muddati tugaydi. Yangisi kerak bo'ladi", 'У вас {x}, но срок истекает {day}. Понадобится новый', 'You have {x}, but it runs out on {day}. You will need a new one'],
+  have_ends_they: ["Talabada {x}, {day} kuni muddati tugaydi. Yangisi kerak bo'ladi", 'У студента {x}, срок истекает {day}. Понадобится новый', 'The student has {x}, it runs out on {day}. A new one will be needed'],
+  have_ended: ['Sizda {x}, lekin muddati {day} kuni tugagan. Yangisi kerak', 'У вас {x}, но срок истёк {day}. Нужен новый', 'You have {x}, but it ran out on {day}. You need a new one'],
+  have_ended_they: ['Talabada {x}, muddati {day} kuni tugagan. Yangisi kerak', 'У студента {x}, срок истёк {day}. Нужен новый', 'The student has {x}, it ran out on {day}. A new one is needed'],
+  lang_ask: [
+    "Talab e'lon qilinmagan. Sertifikat kerakligini universitetdan so'rab bilamiz",
+    'Требование не опубликовано. Мы уточним в университете, нужен ли сертификат',
+    'No requirement is published. We will ask the university whether a certificate is needed',
+  ],
+  lang_ask_they: ["Talab e'lon qilinmagan: sertifikat kerakligini so'rash kerak", 'Требование не опубликовано: уточните, нужен ли сертификат', 'No requirement is published: ask whether a certificate is needed'],
   no_cert: ["Sizda mos sertifikat hali yo'q", 'Подходящего сертификата у вас пока нет', 'You do not have such a certificate yet'],
   no_cert_they: ["Mos sertifikati hali yo'q", 'Подходящего сертификата пока нет', 'No such certificate yet'],
   tell_cert: ['Sertifikatingizni yozing', 'Укажите свой сертификат', 'Tell us about your certificate'],
 
   grade: ["O'rtacha baho kamida {n}%", 'Средний балл не ниже {n}%', 'An average grade of {n}% or more'],
   grade_unknown: ["O'rtacha baho", 'Средний балл', 'Average grade'],
-  tell_grade: ["O'rtacha bahoingizni yozing", 'Укажите свой средний балл', 'Tell us your average grade'],
+  grade_ask: [
+    "Sizda {x}. Baholar turlicha hisoblanadi, universitetdan so'rab bilamiz",
+    'У вас {x}. Баллы пересчитывают по-разному, мы уточним в университете',
+    'You have {x}. Grades are converted in different ways, so we will ask the university',
+  ],
+  grade_ask_they: ["Talabada {x}. Baholar turlicha hisoblanadi: so'rash kerak", 'У студента {x}. Баллы пересчитывают по-разному: нужно уточнить', 'The student has {x}. Grades are converted in different ways: ask the university'],
+  tell_grade: ["O'rtacha bahoyingizni yozing", 'Укажите свой средний балл', 'Tell us your average grade'],
 
   years: ["Kamida {n} yil o'qigan bo'lish", 'Не менее {n} {n:года|лет|лет} обучения', 'At least {n} years of schooling'],
   years_n: ['{n} yil', '{n} {n:год|года|лет}', '{n} {n:year|years}'],
@@ -73,11 +94,13 @@ const texts = dict({
   close_about: ['Ariza taxminan {day}gacha qabul qilinadi', 'Приём заявок примерно до {day}', 'Applications close around {day}'],
   close_unknown: ['Ariza topshirish muddati', 'Срок подачи заявок', 'Closing day'],
   closed: ['Qabul {day} kuni yopilgan', 'Приём закрылся {day}', 'Applications closed on {day}'],
+  closed_no_day: ['Bu qabul yopilgan', 'Этот набор закрыт', 'This intake has closed'],
+  papers_by: ['Asl hujjatlar u yerga {day}gacha yetib borishi kerak', 'Оригиналы должны прийти туда до {day}', 'The original papers must be there by {day}'],
   send_by: ['Bizga {day}gacha yuborsangiz, ulguramiz', 'Успеем, если вы отправите нам до {day}', 'We will be in time if you send it to us by {day}'],
   soft: ['Universitet arizani {day}gacha topshirishni tavsiya qiladi', 'Университет рекомендует подать заявку до {day}', 'The university recommends applying by {day}'],
   soft_passed: ["Bu kun o'tgan, lekin kechroq arizalar ham ko'riladi", 'Этот день прошёл, но рассматривают и более поздние заявки', 'That day has passed, but later applications are looked at too'],
   late: ["Vaqt juda kam: darhol yuborsangiz, urinib ko'ramiz", 'Времени очень мало: отправьте сразу, и мы попробуем', 'Very little time is left: send it at once and we will try'],
-  open_next: ['Keyingi qabulni kuting', 'Дождитесь следующего приёма', 'Wait for the next intake'],
+  open_next: ['Keyingi qabulni kuting', 'Дождитесь следующего набора', 'Wait for the next intake'],
 
   budget: ["O'qish yiliga {sum} dan", 'Учёба от {sum} в год', 'Tuition from {sum} a year'],
   your_budget: ['Byudjetingiz {sum}', 'Ваш бюджет {sum}', 'Your budget is {sum}'],
@@ -105,6 +128,7 @@ export function Checks({ ev, who = 'you' }: { ev: Evaluation; who?: 'you' | 'the
     if (c.key === 'education') {
       const have =
         c.state === 'ok' ? t(they ? 'edu_ok_they' : 'edu_ok')
+        : c.early ? t(they ? 'edu_early_they' : 'edu_early')
         : c.state === 'ask' ? t(c.rule === 'lyceum' ? 'ask_lyceum' : they ? 'ask_foundation_they' : 'ask_foundation')
         : c.state === 'fail' ? t(c.rule === 'foundation' ? 'need_foundation' : 'edu_no')
         : undefined;
@@ -113,20 +137,27 @@ export function Checks({ ev, who = 'you' }: { ev: Evaluation; who?: 'you' | 'the
     if (c.key === 'language') {
       const tests = c.needs.map((n) => testLabel(n.test, n.min)).join(t('or'));
       const need = c.free ? (tests ? t('no_test_but', { tests }) : t('no_test')) : tests || t('lang_unknown');
-      const have = c.have ? t(c.state === 'ask' ? (they ? 'other_cert_they' : 'other_cert') : they ? 'have_they' : 'have', { x: testLabel(c.have.test, c.have.score) }) : c.state === 'fail' ? t(they ? 'no_cert_they' : 'no_cert') : undefined;
-      return { need, have, tell: t('tell_cert'), to: '/profile/certs' };
+      const x = c.have ? testLabel(c.have.test, c.have.score) : '';
+      const key =
+        !c.have ? (c.state === 'fail' ? 'no_cert' : c.state === 'ask' ? 'lang_ask' : null)
+        : c.state === 'ask' ? 'other_cert'
+        : !c.until ? 'have'
+        : c.until < tashkentToday() ? 'have_ended'
+        : c.state === 'ok' ? 'have_until' : 'have_ends';
+      return { need, have: key ? t(they ? `${key}_they` : key, { x, day: c.until ? f.day(c.until) : '' }) : undefined, tell: t('tell_cert'), to: '/profile/certs' };
     }
-    if (c.key === 'grade') return { need: c.need === null ? t('grade_unknown') : t('grade', { n: num(c.need, 1) }), have: c.have !== null && c.need !== null ? t(they ? 'have_they' : 'have', { x: `${num(c.have, 1)}%` }) : undefined, tell: t('tell_grade'), to: '/profile/study' };
+    if (c.key === 'grade') return { need: c.need === null ? t('grade_unknown') : t('grade', { n: f.num(c.need, 1) }), have: c.have !== null && c.need !== null ? t(c.state === 'ask' ? (they ? 'grade_ask_they' : 'grade_ask') : they ? 'have_they' : 'have', { x: `${f.num(c.have, 1)}%` }) : undefined, tell: t('tell_grade'), to: '/profile/study' };
     if (c.key === 'years') {
       const have = c.have === null ? undefined : t(they ? 'have_they' : 'have', { x: t('years_n', { n: c.have }) });
       return { need: t('years', { n: c.need }), have: c.state === 'ask' && !they ? t('years_ask', { have: have! }) : have, tell: t('tell_years'), to: '/profile/study' };
     }
     if (c.key === 'deadline') {
-      if (!c.close) return { need: t('close_unknown') };
+      if (!c.close) return c.state === 'fail' ? { need: t('closed_no_day'), have: t('open_next') } : { need: t('close_unknown') };
       const day = f.day(c.close);
       if (c.state === 'fail') return { need: t('closed', { day }), have: t('open_next') };
       if (c.state === 'ask') return { need: t('soft', { day }), have: t('soft_passed') };
-      return { need: t(c.soft ? 'soft' : ev.intake?.sure === false ? 'close_about' : 'close', { day }), have: c.state === 'near' ? t('late') : c.sendBy ? t('send_by', { day: f.day(c.sendBy) }) : undefined };
+      const have = [c.state === 'near' ? t('late') : c.sendBy && t('send_by', { day: f.day(c.sendBy) }), c.docsBy && t('papers_by', { day: f.day(c.docsBy) })];
+      return { need: t(c.soft ? 'soft' : ev.intake?.sure === false ? 'close_about' : 'close', { day }), have: have.filter(Boolean).join('. ') };
     }
     const sum = (n: number) => f.money(n, 'USD');
     return { need: t('budget', { sum: sum(c.need!) }), have: t(they ? 'their_budget' : 'your_budget', { sum: sum(c.have!) }) };

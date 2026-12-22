@@ -55,7 +55,7 @@
     "tips": {
       "uz": "Baholar ilovasi alohida hujjat, uni ham yuklang. Asl nusxani ehtiyot qiling: Koreya universitetlari ko'pincha apostilli asl nusxani pochta orqali yuborishni so'raydi. Attestatdagi ismingiz pasportdagidan farq qilsa, bizga oldindan yozing.",
       "ru": "Приложение с оценками — отдельный документ, загрузите и его. Берегите оригинал: корейские университеты часто просят прислать его почтой с апостилем. Если имя в аттестате не такое, как в паспорте, напишите нам заранее.",
-      "en": "The grade sheet is a separate document, so upload it too. Keep the original safe: Korean universities often want it sent by post with an apostille. If the name differs from your passport, write to us in advance."
+      "en": "The transcript with your grades is a separate document, so upload it too. Keep the original safe: Korean universities often want it sent by post with an apostille. If the name differs from your passport, write to us in advance."
     },
     "sources": [
       "https://my.gov.uz/uz/service/642",
@@ -66,7 +66,7 @@
   },
   "school_transcript": {
     "what": {
-      "uz": "Attestat yoki kollej diplomining ilovasi: fanlar va baholar ro'yxati. Universitet o'rtacha bahoingizni shundan hisoblaydi.",
+      "uz": "Attestat yoki kollej diplomining ilovasi: fanlar va baholar ro'yxati. Universitet o'rtacha bahoyingizni shundan hisoblaydi.",
       "ru": "Приложение к аттестату или диплому колледжа: список предметов и оценок. По нему университет считает ваш средний балл.",
       "en": "The annex to your school certificate or college diploma: a list of subjects and grades. The university works out your average from it."
     },
@@ -298,7 +298,7 @@
     },
     "tips": {
       "uz": "Koreyada odatda notarial tarjima ham so'raladi. Ota-onangiz ajrashgan yoki biri vafot etgan bo'lsa, Inha va Sejong buni ko'rsatadigan hujjatni ham so'raydi. Ismlar pasportdagidan farq qilsa, bizga oldindan yozing.",
-      "ru": "В Корее обычно просят и нотариальный перевод. Если родители в разводе или кто-то умер, Inha и Sejong просят ещё и документ об этом. Если имена отличаются от паспортов, напишите нам заранее.",
+      "ru": "В Корее обычно просят и нотариальный перевод. Если родители в разводе или одного из них нет в живых, Inha и Sejong просят ещё и документ об этом. Если имена отличаются от паспортов, напишите нам заранее.",
       "en": "Korean universities usually want a notarised translation too. If your parents are divorced or one has died, Inha and Sejong also want a document that shows it. If the names differ from the passports, write to us in advance."
     },
     "sources": [
@@ -434,7 +434,7 @@
       "en": "The university's own application form: your personal details, education and chosen major."
     },
     "where": {
-      "uz": "Uni xodimlarimiz profilingizdagi ma'lumotlar bilan to'ldiradi. Imzoingiz kerak bo'lsa, sizga yozamiz: shaklni tekshirasiz, imzolaysiz va qayta yuklaysiz.",
+      "uz": "Uni xodimlarimiz profilingizdagi ma'lumotlar bilan to'ldiradi. Imzoyingiz kerak bo'lsa, sizga yozamiz: shaklni tekshirasiz, imzolaysiz va qayta yuklaysiz.",
       "ru": "Его заполняют наши сотрудники по данным вашего профиля. Если нужна ваша подпись, мы напишем: вы проверите бланк, подпишете и загрузите обратно.",
       "en": "Our staff fill it in from your profile. If your signature is needed, we will write to you: check the form, sign it and upload it again."
     },
@@ -452,7 +452,7 @@
       "en": "By signing this form you allow the university to check your school certificate or diploma: it asks the place where you studied whether the document is genuine."
     },
     "where": {
-      "uz": "Shaklni xodimlarimiz tayyorlaydi. Sizdan maktab yoki universitetingizning to'liq nomi, manzili, telefoni, emaili va o'z imzoingiz kerak bo'ladi.",
+      "uz": "Shaklni xodimlarimiz tayyorlaydi. Sizdan maktab yoki universitetingizning to'liq nomi, manzili, telefoni, emaili va o'z imzoyingiz kerak bo'ladi.",
       "ru": "Бланк готовят наши сотрудники. От вас нужны полное название, адрес, телефон и email вашей школы или университета и ваша подпись.",
       "en": "Our staff prepare the form. From you we need the full name, address, phone and email of your school or university, and your signature."
     },
@@ -471,7 +471,7 @@
     },
     "where": {
       "uz": "Aynan nima kerakligi ariza sahifasidagi izohda yozilgan. Izoh bo'lmasa yoki tushunarsiz bo'lsa, hujjat yig'ishdan oldin bizga yozing.",
-      "ru": "Что именно нужно, написано в примечании на странице заявки. Если примечания нет или оно непонятно, напишите нам до того, как собирать документ.",
+      "ru": "Что именно нужно, написано в комментарии на странице заявки. Если комментария нет или он непонятен, напишите нам до того, как собирать документ.",
       "en": "The note on the application page says what exactly is needed. If there is no note or it is not clear, write to us before you start collecting papers."
     },
     "tips": {

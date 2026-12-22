@@ -27,7 +27,7 @@ const choose = async (p, files, button = 'Fayl tanlash') => {
 };
 const sheet = (p, title) => p.page.getByRole('dialog', { name: title }).waitFor();
 const papers = async (p) => (await p.api('GET', '/documents')).documents;
-const left = async (p) => Number(/^Yana (\d+) ta hujjat kerak$/.exec(await p.page.locator('.answer').innerText())?.[1]);
+const left = async (p) => Number(/^Yana (\d+)\sta hujjat kerak$/.exec(await p.page.locator('.answer').innerText())?.[1]);
 /** On a phone what is uploaded has a tab of its own; on a computer it stands beside the list. */
 const mine = (t, p) => t.phone && p.press(/^Yuklangan \d+$/);
 
@@ -51,7 +51,7 @@ export default {
     await s.open('/docs');
     await s.sees('5 ta hujjatdan 2 tasi tayyor');
     const [a, b] = await papers(s);
-    t.check(a.expires_on === '2034-01-31' && b.mime === 'image/png' | b.mime === 'image/jpeg', `kept: ${JSON.stringify([a, b])}`);
+    t.check(a.expires_on === '2034-01-31' && b.mime === 'image/jpeg', `kept: ${JSON.stringify([a, b])}`);
   },
 
   'one paper serves every university that asks for it, and the last one leads to the application': async (t) => {
@@ -61,17 +61,13 @@ export default {
     await s.sees('Hamma hujjatlar tayyor');
     const second = await t.application(s, { nth: 1 });
     await s.open('/docs');
+    const { docs } = (await s.api('GET', '/applications')).applications.find((x) => x.id === second.id);
     const n = await left(s);
-    if (n) {
-      await s.sees(second.name);
-      await s.press(/^(Yuklashni boshlash|Keyingisini yuklash)$/);
-      await choose(s, await pdfFile('Hujjat'));
-      if (await s.page.getByLabel('Qaysi tilga tarjima qilingan').count()) await s.page.getByLabel('Qaysi tilga tarjima qilingan').selectOption({ index: 1 });
-      await s.press('Yuklash');
-      await s.sees('Hujjat yuklandi');
-      await s.page.waitForFunction((was) => Number(/\d+/.exec(document.querySelector('.answer').textContent)?.[0] ?? 0) === was - 1, n);
-    }
+    t.check(n > 0 && n < docs.total, `${n} papers are asked for, though the second application needs ${docs.total} and some are here`);
+    await s.sees(second.name);
     await t.hands(s.api, second.id, s.person);
+    // Two universities that want «another document» want two different ones.
+    await sends(s.api, { type: 'other', title: 'Boshqa', file: pdf('Boshqa', s.person) });
     await s.open('/docs');
     await s.sees('Hamma hujjatlar tayyor');
     await s.press(/^Arizani ochish$/);
@@ -90,7 +86,7 @@ export default {
     await s.press('Oldinga');
     // Leaving by mistake is asked about first.
     await s.page.keyboard.press('Escape');
-    await sheet(s, 'Rasm hali yuklanmagan');
+    await sheet(s, '2 ta rasm hali yuklanmagan');
     await s.press('Qolish');
     await s.press('Yuklash');
     await s.sees('Hujjat yuklandi');
@@ -109,7 +105,7 @@ export default {
     await choose(s, file('Pasport.docx', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', Buffer.from('PK')));
     await s.sees(/^Pasport\.docx to‘g‘ri kelmaydi: PDF, JPG yoki PNG kerak/);
     await choose(s, file('katta.pdf', 'application/pdf', Buffer.alloc(11 * 1024 * 1024, 1)));
-    await s.sees(/^Fayl 11 MB, 10 MB gacha bo‘lishi kerak/);
+    await s.sees(/^Fayl 11\sMB, 10\sMB gacha bo‘lishi kerak/);
     await choose(s, file('IMG_0007.HEIC', 'image/heic', Buffer.from('ftypheic')));
     await s.sees(/^IMG_0007\.HEIC ochilmadi\. Uni JPG yoki PDF qilib saqlab/);
     await choose(s, await pdfFile('Passport'));
@@ -137,7 +133,7 @@ export default {
 
   'a paper sent back by our staff stands first with the reason and is replaced': async (t) => {
     const s = await t.student({ profile: true });
-    const a = await t.application(s, { papers: true });
+    const a = await t.application(s, { sent: true });
     const d = (await papers(s)).find((x) => x.type === 'school_transcript' && x.part === 'main');
     const m = await t.member();
     await m.api('POST', `/documents/${d.id}/review`, { status: 'rejected', reason: 'Muhr ko‘rinmayapti.' });
@@ -152,6 +148,31 @@ export default {
     await s.sees('Hamma hujjatlar tayyor');
     const { docs } = (await s.api('GET', '/applications')).applications.find((x) => x.id === a.id);
     t.check(docs.done === docs.total, `the application should have everything: ${JSON.stringify(docs)}`);
+  },
+
+  'an expired certificate is replaced only by one that is still valid': async (t) => {
+    const day = (from) => new Date(Date.now() + from * 864e5).toISOString().slice(0, 10);
+    const s = await t.student({ profile: true });
+    await sends(s.api, { type: 'language_cert', file: pdf('IELTS', s.person), expires_on: day(-5) });
+    await s.open('/docs');
+    await s.press('Til sertifikati: Almashtirish');
+    await s.sees(/^Muddati tugagan: /);
+    await choose(s, await pdfFile('IELTS'));
+    await s.press('Yuklash');
+    await s.sees('Yangi hujjatda yozilgan muddatni kiriting.');
+    const fill = async (date) => {
+      const [y, m, d] = date.split('-').map(Number);
+      await s.page.getByLabel('Kun').fill(String(d));
+      await s.page.getByLabel('Oy').selectOption(String(m));
+      await s.page.getByLabel('Yil').fill(String(y));
+    };
+    await fill(day(-1));
+    await s.sees(/^Bu kun o‘tib ketgan/);
+    await fill(day(300));
+    await s.page.getByLabel('Yil').press('Enter');
+    await s.sees('Hujjat yuklandi');
+    const [d] = await papers(s);
+    t.check(d.expires_on === day(300), `kept until ${d.expires_on}`);
   },
 
   'a link opens the paper itself, after a reload too, and «back» returns to the list': async (t) => {
@@ -178,7 +199,7 @@ export default {
   'a paper that went with an application is kept, one that nobody has is deleted': async (t) => {
     const s = await t.student({ profile: true });
     await t.application(s, { sent: true });
-    const used = (await papers(s)).find((x) => x.type === 'photo');
+    const used = (await papers(s)).find((x) => x.used);
     await s.open(`/docs?doc=${used.id}`);
     await s.sees(/o‘chirib bo‘lmaydi\. Almashtirish mumkin\.$/);
     await s.seesNot('Hujjatni o‘chirish');
@@ -199,21 +220,27 @@ export default {
   'files sent from another app are named here and leave nothing behind': async (t) => {
     const s = await t.student({ profile: true });
     await s.open('/docs');
-    const page = await shot(s, 'IMG_1.jpg', 'Attestat');
-    // public/sw.js leaves them like this.
-    await s.page.evaluate(async (data) => {
-      const box = await caches.open('apply-shared');
-      const bytes = Uint8Array.from(atob(data), (c) => c.charCodeAt(0));
-      for (const n of [0, 1]) await box.put(`/shared/${n}`, new Response(bytes, { headers: { 'content-type': 'image/jpeg', 'x-name': `IMG_${n}.jpg` } }));
+    const page = await shot(s, '1.jpg', 'Attestat');
+    await s.page.evaluate(() => navigator.serviceWorker.register('/sw.js'));
+    await s.page.waitForFunction(() => navigator.serviceWorker.controller);
+    // Android sends them as a form, which public/sw.js takes.
+    await s.page.evaluate((data) => {
+      const files = new DataTransfer();
+      for (const name of ['Аттестат.jpg', "Ilova o'ng tomoni.jpg"]) files.items.add(new File([Uint8Array.from(atob(data), (c) => c.charCodeAt(0))], name, { type: 'image/jpeg' }));
+      const form = Object.assign(document.createElement('form'), { method: 'POST', action: '/share', enctype: 'multipart/form-data' });
+      const input = Object.assign(document.createElement('input'), { type: 'file', name: 'files', multiple: true });
+      input.files = files.files;
+      form.append(input);
+      document.body.append(form);
+      form.submit();
     }, page.buffer.toString('base64'));
-    await s.open('/docs?shared=1');
     await sheet(s, 'Bu qaysi hujjat?');
-    await s.page.getByRole('checkbox', { name: /IMG_1/ }).uncheck();
+    await s.page.getByRole('checkbox', { name: /^Ilova/ }).uncheck();
     await s.press(/^Attestat yoki kollej diplomi$/);
     await s.press('Yuklash');
     // The other one is still waiting for its name.
     await sheet(s, 'Bu qaysi hujjat?');
-    await s.sees('IMG_1.jpg');
+    await s.sees("Ilova o'ng tomoni.jpg");
     await s.press(/^Maktab baholari ilovasi$/);
     await s.press('Yuklash');
     await s.sees('Yana 3 ta hujjat kerak');

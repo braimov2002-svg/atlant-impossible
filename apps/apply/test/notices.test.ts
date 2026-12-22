@@ -50,7 +50,7 @@ describe('mail', () => {
     expect(await flushMail(env, 'https://apply.example')).toBe(1);
     expect(await flushMail(env, 'https://apply.example')).toBe(0);
     expect(sent).toHaveLength(1);
-    expect(sent[0]).toMatchObject({ to: ['ru@example.com'], subject: 'Sejong <b>: принят' });
+    expect(sent[0]).toMatchObject({ to: ['ru@example.com'], subject: 'Sejong <b>: место предложено' });
     expect(sent[0].html).toContain('https://apply.example/apps/1');
     expect(sent[0].html).not.toContain('<b>');
     expect(await one('SELECT mail FROM notifications WHERE user_id = ?', b)).toEqual({ mail: 0 });

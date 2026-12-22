@@ -72,7 +72,7 @@
       "tuition": null,
       "months": null,
       "fee": null,
-      "min_grade": 50,
+      "min_grade": 56, "min_scale": "100",
       "tests": [],
       "tests_required": null,
       "tests_note": null,
@@ -89,9 +89,9 @@
       "interview": "",
       "scholarship": null,
       "notes": {
-        "uz": "O'rta ma'lumot to'g'risidagi attestat (shahodatnoma) kerak, o'rtacha baho kamida 56% (O'zbekiston reyting tizimida bu «3» bahosining boshi). Bu umumiy mezon: har yo'nalishning o'z shartlari bor. Viza uchun Londonda oyiga 1 570 funt, 9 oygacha (14 130 funt), va to'lanmagan o'qish haqi hisobda ketma-ket 28 kun turishi kerak. gov.uk sahifalarida summa har xil, tekshiring.",
-        "ru": "Нужен аттестат о среднем образовании, средняя оценка не ниже 56 % (в узбекской рейтинговой системе с этого начинается «3»). Это общий ориентир: у каждой программы свои условия. Для визы в Лондоне 28 дней подряд на счёте должны лежать 1 570 фунтов в месяц, до 9 месяцев (14 130 фунтов), и неоплаченная учёба. На страницах gov.uk суммы разные, проверьте.",
-        "en": "You need the certificate of completed secondary education with an average of at least 56% (in Uzbekistan's rating system that is where a mark of 3 begins). This is a guideline: each course has its own conditions. For the visa in London, hold 1,570 pounds a month for up to 9 months (14,130 pounds) plus unpaid tuition for 28 days in a row. Gov.uk pages give different amounts, so check."
+        "uz": "O'rta ma'lumot to'g'risidagi attestat (shahodatnoma) kerak, o'rtacha baho kamida 56% (O'zbekiston reyting tizimida «3» baho shundan boshlanadi). Bu umumiy mezon: har bir yo'nalishning o'z shartlari bor. Viza uchun hisobda oyiga 1 570 funt (Londonda, 9 oygacha: 14 130 funt) va to'lanmagan o'qish haqi ketma-ket 28 kun turishi kerak. gov.uk saytida summa har xil, tekshiring.",
+        "ru": "Нужен аттестат о среднем образовании, средняя оценка не ниже 56% (в узбекской рейтинговой системе с этого начинается «3»). Это общий ориентир: у каждой программы свои условия. Для визы на счёте 28 дней подряд должны лежать 1 570 фунтов в месяц (в Лондоне, до 9 месяцев: 14 130 фунтов) и неоплаченная часть стоимости обучения. На страницах gov.uk суммы разные, проверьте.",
+        "en": "You need the certificate of completed secondary education with an average of at least 56% (in Uzbekistan's rating system that is where a mark of 3 begins). This is a guideline: each course has its own conditions. For the visa your account must hold 1,570 pounds a month (in London, up to 9 months: 14,130 pounds) plus unpaid tuition for 28 days in a row. Gov.uk pages give different amounts, so check."
       },
       "confidence": "secondary"
     },
@@ -101,7 +101,7 @@
       "name": {
         "uz": "Bakalavr (ingliz tilida)",
         "ru": "Бакалавриат (на английском)",
-        "en": "Bachelor's (taught in English)"
+        "en": "Bachelor's (in English)"
       },
       "teach": [
         "en"
@@ -137,9 +137,9 @@
       "interview": "",
       "scholarship": null,
       "notes": {
-        "uz": "O'zbek attestatining o'zi 1-kursga yetmaydi: Britaniya dasturi bo'yicha xalqaro foundation kursi, A-level yoki IB kerak. Har yo'nalishning o'z shartlari bor. UCAS sanalari: teng ko'rilishi uchun 2027 yil 13-yanvargacha, oxirgi kun 30-iyun. Boshqa yo'l bormi, universitetdan so'rang. Viza uchun Londonda oyiga 1 570 funt, 9 oygacha (14 130 funt), va to'lanmagan o'qish haqi hisobda ketma-ket 28 kun turishi kerak. gov.uk sahifalarida summa har xil, tekshiring.",
-        "ru": "Одного узбекского аттестата для 1 курса мало: нужен международный курс foundation по британской программе, A-level или IB. У каждой программы свои условия. Даты UCAS: для равного рассмотрения до 13 января 2027 года, последний день 30 июня. Есть ли другой способ, спросите в вузе. Для визы в Лондоне 28 дней подряд на счёте должны лежать 1 570 фунтов в месяц, до 9 месяцев (14 130 фунтов), и неоплаченная учёба. На страницах gov.uk суммы разные, проверьте.",
-        "en": "The Uzbek school certificate alone is not enough for year 1: you need an international foundation course with a UK syllabus, A levels or the IB. Each course has its own conditions. UCAS dates: 13 January 2027 for equal consideration, 30 June is the last day. Ask the university about other ways to apply. For the visa in London, hold 1,570 pounds a month for up to 9 months (14,130 pounds) plus unpaid tuition for 28 days in a row. Gov.uk pages give different amounts, so check."
+        "uz": "O'zbek attestatining o'zi 1-kursga yetmaydi: Britaniya dasturi bo'yicha xalqaro foundation kursi, A-level yoki IB kerak. Har yo'nalishning o'z shartlari bor. UCAS: 2027-yil 13-yanvargacha kelgan arizalar teng ko'riladi, oxirgi kun 30-iyun. UCASsiz yo'l bormi, universitetdan so'rang. Viza uchun hisobda oyiga 1 570 funt (Londonda, 9 oygacha: 14 130 funt) va to'lanmagan o'qish haqi ketma-ket 28 kun turishi kerak. gov.uk saytida summa har xil, tekshiring.",
+        "ru": "Одного узбекского аттестата для 1 курса мало: нужен международный курс foundation по британской программе, A-level или IB. У каждой программы свои условия. UCAS: заявки до 13 января 2027 года рассматривают на равных, последний день 30 июня. Можно ли подать без UCAS, спросите в вузе. Для визы на счёте 28 дней подряд должны лежать 1 570 фунтов в месяц (в Лондоне, до 9 месяцев: 14 130 фунтов) и неоплаченная часть стоимости обучения. На страницах gov.uk суммы разные, проверьте.",
+        "en": "The Uzbek school certificate alone is not enough for year 1: you need an international foundation course with a UK syllabus, A levels or the IB. Each course has its own conditions. UCAS dates: 13 January 2027 for equal consideration, 30 June is the last day. Ask the university about other ways to apply. For the visa your account must hold 1,570 pounds a month (in London, up to 9 months: 14,130 pounds) plus unpaid tuition for 28 days in a row. Gov.uk pages give different amounts, so check."
       },
       "confidence": "secondary"
     },
@@ -149,7 +149,7 @@
       "name": {
         "uz": "Magistratura (ingliz tilida)",
         "ru": "Магистратура (на английском)",
-        "en": "Master's (taught in English)"
+        "en": "Master's (in English)"
       },
       "teach": [
         "en"
@@ -163,7 +163,7 @@
       "tuition": null,
       "months": null,
       "fee": null,
-      "min_grade": 75,
+      "min_grade": 75, "min_scale": "100",
       "tests": [],
       "tests_required": null,
       "tests_note": null,
@@ -180,9 +180,9 @@
       "interview": "",
       "scholarship": null,
       "notes": {
-        "uz": "Britaniyaning 2:2 darajasi so'ralgan yo'nalishlarga bakalavr diplomi kamida 75% (mutaxassis diplomi 70%), 2:1 so'ralganlarga 85% (mutaxassis 80%) bo'lishi kerak. Bu umumiy mezon: har yo'nalishning o'z shartlari bor. Viza uchun Londonda oyiga 1 570 funt, 9 oygacha (14 130 funt), va to'lanmagan o'qish haqi hisobda ketma-ket 28 kun turishi kerak. gov.uk sahifalarida summa har xil, tekshiring.",
-        "ru": "Где требуют британскую степень 2:2, нужен диплом бакалавра не ниже 75 % (специалиста 70 %), где 2:1 – 85 % (специалиста 80 %). Это общий ориентир: у каждой программы свои условия. Для визы в Лондоне 28 дней подряд на счёте должны лежать 1 570 фунтов в месяц, до 9 месяцев (14 130 фунтов), и неоплаченная учёба. На страницах gov.uk суммы разные, проверьте.",
-        "en": "Courses asking for a UK 2:2 need a bachelor's diploma of at least 75% (specialist diploma 70%); those asking for a 2:1 need 85% (specialist 80%). This is a guideline: each course has its own conditions. For the visa in London, hold 1,570 pounds a month for up to 9 months (14,130 pounds) plus unpaid tuition for 28 days in a row. Gov.uk pages give different amounts, so check."
+        "uz": "Britaniyaning 2:2 darajasi so'ralgan yo'nalishlarga bakalavr diplomi kamida 75% (mutaxassis diplomi 70%), 2:1 so'ralganlarga 85% (mutaxassis 80%) bo'lishi kerak. Bu umumiy mezon: har bir yo'nalishning o'z shartlari bor. Viza uchun hisobda oyiga 1 570 funt (Londonda, 9 oygacha: 14 130 funt) va to'lanmagan o'qish haqi ketma-ket 28 kun turishi kerak. gov.uk saytida summa har xil, tekshiring.",
+        "ru": "Где требуют британскую степень 2:2, нужен диплом бакалавра не ниже 75% (специалиста — 70%), где 2:1 — 85% (специалиста — 80%). Это общий ориентир: у каждой программы свои условия. Для визы на счёте 28 дней подряд должны лежать 1 570 фунтов в месяц (в Лондоне, до 9 месяцев: 14 130 фунтов) и неоплаченная часть стоимости обучения. На страницах gov.uk суммы разные, проверьте.",
+        "en": "Courses asking for a UK 2:2 need a bachelor's diploma of at least 75% (specialist diploma 70%); those asking for a 2:1 need 85% (specialist 80%). This is a guideline: each course has its own conditions. For the visa your account must hold 1,570 pounds a month (in London, up to 9 months: 14,130 pounds) plus unpaid tuition for 28 days in a row. Gov.uk pages give different amounts, so check."
       },
       "confidence": "secondary"
     }

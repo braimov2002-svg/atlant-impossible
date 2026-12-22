@@ -15,7 +15,7 @@ export interface Text3 {
 
 export const LEVELS = {
   language: ["Til kursi", 'Языковой курс', 'Language course'],
-  foundation: ["Tayyorlov kursi", 'Подготовительный курс', 'Foundation year'],
+  foundation: ['Tayyorlov yili', 'Подготовительный год', 'Foundation year'],
   college: ["Kollej (2–3 yil)", 'Колледж (2–3 года)', 'College (2–3 years)'],
   bachelor: ['Bakalavr', 'Бакалавриат', "Bachelor's"],
   master: ['Magistratura', 'Магистратура', "Master's"],
@@ -175,7 +175,7 @@ export const DOC_TYPES = {
   portfolio: { by: 'student', parts: false, names: ['Portfolio', 'Портфолио', 'Portfolio'] },
   experience: { by: 'student', parts: true, names: ['Ish staji hujjati', 'Подтверждение стажа', 'Proof of work experience'] },
   application_form: { by: 'staff', parts: false, names: ['Universitet ariza shakli', 'Бланк заявления университета', 'University application form'] },
-  consent_form: { by: 'staff', parts: false, names: ["Ma'lumotlarni tekshirishga rozilik shakli", 'Согласие на проверку документов', 'Consent for document verification'] },
+  consent_form: { by: 'staff', parts: false, names: ['Hujjatlarni tekshirishga rozilik shakli', 'Согласие на проверку документов', 'Consent for document verification'] },
   other: { by: 'student', parts: true, names: ['Boshqa hujjat', 'Другой документ', 'Other document'] },
 } as const satisfies Record<string, { by: 'student' | 'staff'; parts: boolean; names: Names }>;
 export type DocType = keyof typeof DOC_TYPES;

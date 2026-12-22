@@ -9,6 +9,7 @@ import { canSeal, same, sha256 } from '../crypto';
 import { bad, body, first, later, need, parse, run, stmt, text, type Bindings, type Body, type Ctx, type Env } from '../db';
 import { desktopLogin, googleCallback, googleOn, googleStart } from '../google';
 import { mailOn } from '../mail';
+import { deliver, noticeStmt } from '../notices';
 import { findText, inboxName } from '../people';
 import { pushOn } from '../push';
 import { getSettings, putSetting } from '../settings';
@@ -25,10 +26,13 @@ const nameOf = (v: unknown) => need(v, 'name', 80);
 const ADMIN = `SELECT 1 FROM users WHERE role = 'admin' AND active = 1`;
 const hasAdmin = async (db: D1Database) => !!(await first(db, `${ADMIN} LIMIT 1`));
 /** The mail service sends a hundred a day for free: whatever anybody asks for here, news about applications find room. */
-async function roomForMail(c: Ctx) {
+async function roomForMail(c: Ctx, proven = false) {
   await limit(c.env.DB, await callerKey(c, 'mails'), 40, DAY);
-  await limit(c.env.DB, 'mails', 60, DAY);
+  // Made-up accounts cost nothing: they must not use up what somebody who has lost the password needs.
+  await limit(c.env.DB, proven ? 'mails:proven' : 'mails', proven ? 20 : 40, DAY);
 }
+/** Whoever did it, the owner of the account hears of it. */
+const passwordSet = (db: D1Database, id: number) => noticeStmt(db, { to: id, kind: 'password_set', params: {}, link: '/settings' });
 
 app.get('/state', async (c) => {
   const { env } = c;
@@ -89,7 +93,7 @@ app.post('/login', async (c) => {
   // many places at once has its end as well.
   const here = await callerKey(c, 'try', email);
   await limit(db, here, 5, 5, { code: 'locked' });
-  await limit(db, `tries:${(await sha256(email)).slice(0, 32)}`, 100, 60, { code: 'locked' });
+  await limit(db, `tries:${(await sha256(email)).slice(0, 32)}`, 100, 60);
   const u = await first<{ id: number; role: Role; active: number; pass_hash: string | null; pass_salt: string | null }>(
     db, 'SELECT id, role, active, pass_hash, pass_salt FROM users WHERE email = ?', email,
   );
@@ -204,12 +208,13 @@ app.post('/me', signedIn, async (c) => {
         name, find, langOf(b.lang, null), typeof b.mail_on === 'boolean' ? Number(b.mail_on) : null, fresh?.hash ?? null, fresh?.salt ?? null, fresh?.old ?? null, me.id,
       ),
       // Everybody else is out; a link for a new password that is still on its way would undo this one.
-      ...(fresh ? [await otherSessions(c, me.id), stmt(db, `DELETE FROM one_time WHERE user_id = ? AND kind = 'reset'`, me.id)] : []),
+      ...(fresh ? [await otherSessions(c, me.id), stmt(db, `DELETE FROM one_time WHERE user_id = ? AND kind = 'reset'`, me.id), passwordSet(db, me.id)] : []),
     ]);
   } catch (err) {
     if (/NOT NULL constraint failed: users\.lang/.test(String(err))) bad('bad_current');
     throw err;
   }
+  if (fresh) await deliver(c, [me.id]);
   return c.json({ ok: true });
 });
 
@@ -226,11 +231,11 @@ app.post('/delete', signedIn, studentOnly, async (c) => {
 
 async function sendReset(c: Ctx, email: string) {
   const { env } = c;
-  const u = await first<{ id: number; email: string; lang: Lang }>(env.DB, 'SELECT id, email, lang FROM users WHERE email = ? AND active = 1', email);
+  const u = await first<{ id: number; email: string; lang: Lang; proven: number }>(env.DB, 'SELECT id, email, lang, email_verified AS proven FROM users WHERE email = ? AND active = 1', email);
   if (!u) return;
   try {
     await limit(env.DB, `reset-mail:${u.id}`, 3, 60);
-    await roomForMail(c);
+    await roomForMail(c, !!u.proven);
   } catch (err) {
     // Enough of them for this hour; the person asking is not told.
     if (err instanceof HTTPException) return;
@@ -272,6 +277,11 @@ app.post('/reset', async (c) => {
   const u = done.results.at(0);
   if (!u) return bad('link_expired');
   await startSession(c, u);
+  // The administrator gave this link out: somebody else may have opened it.
+  if (link.data !== 'mail') {
+    await passwordSet(db, u.id).run();
+    await deliver(c, [u.id]);
+  }
   return c.json({ ok: true });
 });
 
@@ -291,10 +301,12 @@ app.post('/verify/send', signedIn, async (c) => {
   return c.json({ ok: true });
 });
 
-app.post('/verify', async (c) => {
+/** Only for whoever is signed in to that very account: a stranger may have signed up with the address, and its owner must not prove it for them. */
+app.post('/verify', signedIn, async (c) => {
   const db = c.env.DB;
   const link = await findLink(db, 'verify', (await body(c)).token);
   if (!link) return bad('link_expired');
+  if (link.user_id !== c.get('user').id) bad('other_account', 403);
   const [done] = await db.batch([
     // The address it was sent to must still be the one of the account.
     stmt(db, 'UPDATE users SET email_verified = 1 WHERE id = ? AND email = ? AND active = 1', link.user_id, link.data),

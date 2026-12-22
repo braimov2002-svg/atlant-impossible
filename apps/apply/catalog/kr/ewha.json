@@ -1,0 +1,167 @@
+{
+  "slug": "ewha",
+  "name": "Ewha Womans University",
+  "name_local": "이화여자대학교",
+  "country": "KR",
+  "city": "Seoul",
+  "kind": "private",
+  "website": "https://www.ewha.ac.kr/",
+  "aliases": ["ewha", "ewha womans", "ewha women", "ewha women's university", "ewha universiteti", "ewha ayollar universiteti", "ewha qizlar universiteti", "ihva", "ixva", "ihwa", "ivha", "ivxa", "evha", "evxa", "ehwa", "ixva ayollar universiteti", "ихва", "ивха", "эвха", "эхва", "ихва университети", "ихва аёллар университети", "университет ихва", "женский университет ихва", "университет ивха", "이화", "이대", "이화여대", "이화여자대학교"],
+  "qs_rank": null,
+  "about": {
+    "uz": "Seulning Seodaemun tumanidagi xususiy ayollar universiteti, 1886-yilda ochilgan. Faqat ayollar topshira oladi. Gumanitar va ijtimoiy fanlar, biznes, muhandislik, hamshiralik va san'at yo'nalishlari bor.",
+    "ru": "Частный женский университет в районе Содэмун города Сеул, открыт в 1886 году. Поступать могут только женщины. Есть гуманитарные и социальные науки, бизнес, инженерия, сестринское дело и искусство.",
+    "en": "Private women's university in Seodaemun district, Seoul, founded in 1886. Only women can apply. It teaches humanities, social sciences, business, engineering, nursing and arts."
+  },
+  "accept": { "high": false },
+  "sources": [
+    { "url": "https://isa.ewha.ac.kr/sites/oisa/file/ag_english.pdf", "title": "Spring 2027 Admissions for International Applicants (PDF)", "official": true },
+    { "url": "https://isa.ewha.ac.kr/sites/oisa/file/ag_korean.pdf", "title": "2027학년도 전기 외국인특별전형 모집요강 (PDF)", "official": true },
+    { "url": "https://isa.ewha.ac.kr/oisa/1442/subview.do", "title": "International admission overview: schedule, language requirement, tuition", "official": true },
+    { "url": "https://isa.ewha.ac.kr/oisa/1420/subview.do", "title": "Scholarships for international students", "official": true },
+    { "url": "http://isa.ewha.ac.kr/bbs/oisa/251/13364/download.do", "title": "Spring 2026 Admissions for International Applicants (PDF): graduate prices with and without the admission fee", "official": true },
+    { "url": "http://isa.ewha.ac.kr/sites/oisa/file/English_Brochure.pdf", "title": "Ewha brochure for international students (PDF)", "official": true }
+  ],
+  "checked_at": "2026-12-22",
+  "programs": [
+    {
+      "code": "bachelor-ko",
+      "level": "bachelor",
+      "name": { "uz": "Bakalavr, koreys tilida", "ru": "Бакалавриат на корейском языке", "en": "Bachelor's, Korean track" },
+      "teach": ["ko"],
+      "fields": ["humanities", "social", "business", "science", "engineering", "it", "health", "design"],
+      "tuition": { "min": 4640000, "max": 6310000, "currency": "KRW", "per": "semester", "year": 2026 },
+      "months": null,
+      "fee": { "amount": 150000, "currency": "KRW" },
+      "min_grade": null,
+      "tests": [{ "test": "topik", "min": 3 }],
+      "tests_required": false,
+      "tests_note": {
+        "uz": "Birinchi kursga til sertifikatisiz topshirsa bo'ladi. Avval bir yil Global Scholars Programda o'qiysiz. O'z yo'nalishingizga o'tish uchun TOPIK 3 (yoki unga teng daraja), bitirish uchun TOPIK 4 kerak. Boshqa universitetdan o'tish sharti boshqacha: qo'llanmadan qarang.",
+        "ru": "На первый курс можно подать без языкового сертификата. Год вы учитесь в Global Scholars Program. Чтобы перейти на свою специальность, нужен TOPIK 3 (или равный уровень), для выпуска TOPIK 4. Для перевода из другого вуза условия другие: смотрите в руководстве.",
+        "en": "You can apply for the first year without a language certificate. You spend one year in the Global Scholars Program. To move on to your major you need TOPIK 3 (or an equal level), to graduate TOPIK 4. For a transfer from another university the rules differ: see the guide."
+      },
+      "school_years": null,
+      "funds": { "amount": 20000000, "currency": "KRW" },
+      "docs": [
+        { "type": "application_form", "required": true, "note": { "uz": "Faqat onlayn. To'lovdan keyin raqam beriladi, ariza shundagina topshirilgan hisoblanadi.", "ru": "Только онлайн. После оплаты сбора дают номер, лишь тогда заявка считается поданной.", "en": "Online only. You get a number after paying the fee; only then is the application complete." } },
+        { "type": "passport", "required": true, "note": { "uz": "Nusxasi.", "ru": "Копия.", "en": "A copy." } },
+        { "type": "parents_passport", "required": true, "note": { "uz": "Ota va onaning pasport nusxasi. Ular ham, siz ham Koreya fuqarosi bo'lmasligi kerak.", "ru": "Копии паспортов отца и матери. Ни они, ни вы не должны быть гражданами Кореи.", "en": "Copies of both parents' passports. Neither they nor you may be Korean citizens." } },
+        { "type": "birth_certificate", "required": true, "translate": ["ko", "en"], "original": "after", "note": { "uz": "Ota-onangiz kimligini ko'rsatadi. O'rniga oila tarkibi haqida ma'lumotnoma ham bo'ladi. Tarjima notarial. Topshirilgan hujjatlar qaytarilmaydi.", "ru": "Показывает, кто ваши родители. Подойдёт и справка о составе семьи. Перевод нотариальный. Сданные документы не возвращают.", "en": "Shows who your parents are. A family relation certificate will do instead. The translation must be notarised. Papers are not given back." } },
+        { "type": "school_diploma", "required": true, "apostille": true, "translate": ["ko", "en"], "original": "after", "note": { "uz": "Apostil yoki konsullik tasdig'i bilan, tarjima notarial. Topshirilgan hujjatlar qaytarilmaydi. Asl nusxani ikkinchi marta olib bo'lmasa, uni bergan joy yoki Ewha tasdiqlagan nusxani topshiring. 2027-yil mart uchun maktabni 28-fevralgacha bitirish shart.", "ru": "С апостилем или заверением консульства, перевод нотариальный. Сданные документы не возвращают. Если второй раз оригинал не выдают, сдайте копию, заверенную тем, кто его выдал, или самим университетом. Для марта 2027 школу нужно окончить до 28 февраля.", "en": "With an apostille or consular confirmation and a notarised translation. Papers are not given back. If the original cannot be issued a second time, hand in a copy certified by the body that issued it or by Ewha. For March 2027 you must finish school by 28 February." } },
+        { "type": "language_cert", "required": false, "note": { "uz": "TOPIK bo'lsa, qo'shing: stipendiya uchun u ariza kunida amal qilishi kerak.", "ru": "Приложите TOPIK, если он есть: для стипендии он должен действовать в день подачи.", "en": "Add TOPIK if you have it: for the scholarship it must be valid on the day you apply." } },
+        { "type": "bank_statement", "required": true, "original": "after", "note": { "uz": "Kamida 20 000 000 von. Koreyada yashayotgan bo'lsangiz, Koreya bankidan va o'z nomingizda bo'lsin.", "ru": "Не меньше 20 000 000 вон. Если вы уже живёте в Корее, нужна справка из корейского банка на ваше имя.", "en": "At least 20,000,000 won. If you already live in Korea, it must come from a Korean bank and be in your own name." } }
+      ],
+      "intakes": [
+        { "term": "2027-03", "open": "2026-09-02", "close": "2026-10-08", "docs_by": "2026-11-27", "result": "2026-12-18", "start": null, "sure": true },
+        { "term": "2027-09", "open": null, "close": null, "docs_by": null, "result": null, "start": null, "sure": false }
+      ],
+      "result_weeks": null,
+      "method": "portal",
+      "apply_url": "https://isa.ewha.ac.kr/oisa/1442/subview.do",
+      "interview": "maybe",
+      "scholarship": {
+        "uz": "Birinchi kursga ariza kunidagi TOPIK darajasiga qarab beriladi: TOPIK 4 faqat birinchi semestr kontraktining bir qismini, TOPIK 5 kontraktning yarmini, TOPIK 6 hammasini va kirish to'lovini qoplaydi. TOPIK 5 va 6 uchun stipendiya boshqa universitetdan o'tganlarga ham beriladi. Alohida ariza kerak emas, universitet o'zi tanlaydi. Hali olinmagan TOPIK hisobga olinmaydi. TOPIK 5 va 6 uchun necha semestr to'lanishini topa olmadik.",
+        "ru": "Первокурсникам по уровню TOPIK на день подачи: TOPIK 4 покрывает часть оплаты только первого семестра, TOPIK 5 половину оплаты, TOPIK 6 всю оплату и вступительный взнос. За TOPIK 5 и 6 дают и тем, кто переводится из другого вуза. Отдельная заявка не нужна, университет выбирает сам. TOPIK, который вы только собираетесь получить, не считается. Сколько семестров оплачивают за TOPIK 5 и 6, мы не нашли.",
+        "en": "For freshmen, by your TOPIK level on the day you apply: TOPIK 4 covers part of the tuition for the first semester only, TOPIK 5 half of the tuition, TOPIK 6 all of it and the admission fee. TOPIK 5 and 6 count for transfer students too. No separate form, the university chooses. A TOPIK you only expect to get does not count. We did not find how many semesters are paid for with TOPIK 5 and 6."
+      },
+      "notes": {
+        "uz": "Faqat ayollar uchun. Narxlar 2026-yil kuzidan, o'zgarishi mumkin: HOKMA kollejining Global bo'limi semestriga taxminan 6 310 000 von, boshqa fakultetlar 4 640 000 vondan. Global Scholars yili qancha turadi, kirish to'lovi narx ichidami, onlayn tavsiyanoma kerakmi, so'rang. Dastlabki qabuldan keyin asl nusxalar Ewhaga yetib borishi kerak (mart uchun 16–27-noyabr); kechiksa, qabul bekor bo'lishi mumkin. Musiqada imtihon Ewhaning o'zida, boshqalarda telefon yoki video suhbat bo'lishi mumkin. 2027-yil sentabr sanalarini va yo'nalishlarni topa olmadik, hujjatlar ro'yxati to'liq bo'lmasligi mumkin.",
+        "ru": "Только для женщин. Цены за осень 2026, могут измениться: отделение Global колледжа HOKMA около 6 310 000 вон за семестр, другие факультеты от 4 640 000. Спросите, сколько стоит год Global Scholars, входит ли в цену вступительный взнос, нужна ли онлайн-рекомендация. После предварительного зачисления оригиналы должны дойти до Ewha (для марта 16–27 ноября); если опоздают, зачисление могут отменить. На музыке экзамен в самом университете, у других возможно собеседование по телефону или видео. Даты на сентябрь 2027 и список специальностей мы не нашли, список документов может быть неполным.",
+        "en": "Women only. Prices are for autumn 2026 and may change: the Global division of HOKMA College about 6,310,000 won a semester, other colleges from 4,640,000. Ask what the Global Scholars year costs, if the price includes the admission fee and if you need an online recommendation. After preliminary admission the originals must reach Ewha (for March: 16–27 November); if they are late, the admission may be cancelled. Music has an audition at Ewha; others may be interviewed by phone or video. We did not find the September 2027 dates or the majors; the list of papers may be incomplete."
+      },
+      "confidence": "official"
+    },
+    {
+      "code": "bachelor-en",
+      "level": "bachelor",
+      "name": { "uz": "Bakalavr, ingliz tilida (International Studies)", "ru": "Бакалавриат на английском языке (International Studies)", "en": "Bachelor's, English track (International Studies)" },
+      "teach": ["en"],
+      "fields": ["social"],
+      "majors": ["International Studies"],
+      "tuition": { "min": 5090000, "max": 5570000, "currency": "KRW", "per": "semester", "year": 2026 },
+      "months": null,
+      "fee": { "amount": 150000, "currency": "KRW" },
+      "min_grade": null,
+      "tests": [{ "test": "ielts", "min": 6 }, { "test": "toefl", "min": 80 }, { "test": "teps", "min": 326 }],
+      "tests_required": true,
+      "tests_note": {
+        "uz": "Shulardan bittasi yetarli. 2026-yil 21-yanvardan boshlab topshirilgan TOEFL uchun yangi shkalada 4.0 kerak. TOEFL Home Edition qabul qilinadi, MyBest ballari yo'q. Bu yo'nalishni bitirish uchun TOPIK 4 talab qilinmaydi.",
+        "ru": "Достаточно одного из них. Для TOEFL, сданного с 21 января 2026 года, нужно 4.0 по новой шкале. TOEFL Home Edition принимают, баллы MyBest нет. Для выпуска с этого направления TOPIK 4 не требуют.",
+        "en": "Any one of these is enough. For a TOEFL taken from 21 January 2026 on you need 4.0 on the new scale. The TOEFL Home Edition is accepted, MyBest scores are not. TOPIK 4 is not required to graduate from this division."
+      },
+      "school_years": null,
+      "funds": { "amount": 20000000, "currency": "KRW" },
+      "docs": [
+        { "type": "application_form", "required": true, "note": { "uz": "Faqat onlayn. To'lovdan keyin raqam beriladi, ariza shundagina topshirilgan hisoblanadi.", "ru": "Только онлайн. После оплаты сбора дают номер, лишь тогда заявка считается поданной.", "en": "Online only. You get a number after paying the fee; only then is the application complete." } },
+        { "type": "passport", "required": true, "note": { "uz": "Nusxasi.", "ru": "Копия.", "en": "A copy." } },
+        { "type": "parents_passport", "required": true, "note": { "uz": "Ota va onaning pasport nusxasi. Ular ham, siz ham Koreya fuqarosi bo'lmasligi kerak.", "ru": "Копии паспортов отца и матери. Ни они, ни вы не должны быть гражданами Кореи.", "en": "Copies of both parents' passports. Neither they nor you may be Korean citizens." } },
+        { "type": "birth_certificate", "required": true, "translate": ["ko", "en"], "original": "after", "note": { "uz": "Ota-onangiz kimligini ko'rsatadi. O'rniga oila tarkibi haqida ma'lumotnoma ham bo'ladi. Tarjima notarial. Topshirilgan hujjatlar qaytarilmaydi.", "ru": "Показывает, кто ваши родители. Подойдёт и справка о составе семьи. Перевод нотариальный. Сданные документы не возвращают.", "en": "Shows who your parents are. A family relation certificate will do instead. The translation must be notarised. Papers are not given back." } },
+        { "type": "school_diploma", "required": true, "apostille": true, "translate": ["ko", "en"], "original": "after", "note": { "uz": "Apostil yoki konsullik tasdig'i bilan, tarjima notarial. Topshirilgan hujjatlar qaytarilmaydi. Asl nusxani ikkinchi marta olib bo'lmasa, uni bergan joy yoki Ewha tasdiqlagan nusxani topshiring. 2027-yil mart uchun maktabni 28-fevralgacha bitirish shart.", "ru": "С апостилем или заверением консульства, перевод нотариальный. Сданные документы не возвращают. Если второй раз оригинал не выдают, сдайте копию, заверенную тем, кто его выдал, или самим университетом. Для марта 2027 школу нужно окончить до 28 февраля.", "en": "With an apostille or consular confirmation and a notarised translation. Papers are not given back. If the original cannot be issued a second time, hand in a copy certified by the body that issued it or by Ewha. For March 2027 you must finish school by 28 February." } },
+        { "type": "language_cert", "required": true, "note": { "uz": "IELTS, TOEFL iBT yoki New TEPS.", "ru": "IELTS, TOEFL iBT или New TEPS.", "en": "IELTS, TOEFL iBT or New TEPS." } },
+        { "type": "bank_statement", "required": true, "original": "after", "note": { "uz": "Kamida 20 000 000 von. Koreyada yashayotgan bo'lsangiz, Koreya bankidan va o'z nomingizda bo'lsin.", "ru": "Не меньше 20 000 000 вон. Если вы уже живёте в Корее, нужна справка из корейского банка на ваше имя.", "en": "At least 20,000,000 won. If you already live in Korea, it must come from a Korean bank and be in your own name." } }
+      ],
+      "intakes": [
+        { "term": "2027-03", "open": "2026-09-02", "close": "2026-10-08", "docs_by": "2026-11-27", "result": "2026-12-18", "start": null, "sure": true },
+        { "term": "2027-09", "open": null, "close": null, "docs_by": null, "result": null, "start": null, "sure": false }
+      ],
+      "result_weeks": null,
+      "method": "portal",
+      "apply_url": "https://isa.ewha.ac.kr/oisa/1442/subview.do",
+      "interview": "maybe",
+      "scholarship": {
+        "uz": "Biz topgan stipendiyalar IELTS yoki TOEFL emas, ariza kunidagi TOPIK bo'yicha: TOPIK 4 faqat birinchi semestr kontraktining bir qismini, TOPIK 5 kontraktning yarmini, TOPIK 6 hammasini va kirish to'lovini qoplaydi. Ular birinchi kurs uchun; bu yo'nalishda ham beriladimi, universitetdan so'rang.",
+        "ru": "Стипендии, которые мы нашли, дают не за IELTS или TOEFL, а за TOPIK на день подачи: TOPIK 4 покрывает часть оплаты только первого семестра, TOPIK 5 половину оплаты, TOPIK 6 всю оплату и вступительный взнос. Они для первокурсников; дают ли их и на этом направлении, спросите университет.",
+        "en": "The scholarships we found go by TOPIK on the day you apply, not by IELTS or TOEFL: TOPIK 4 covers part of the tuition for the first semester only, TOPIK 5 half of the tuition, TOPIK 6 all of it and the admission fee. They are for freshmen; ask the university whether this division counts too."
+      },
+      "notes": {
+        "uz": "Faqat ayollar uchun. Narx 2026-yil kuzidan, o'zgarishi mumkin. Qo'llanmadagi narxlar jadvali aniq o'qilmadi: yuqori chegara 5 530 000 yoki 5 570 000 von. Aniq summa qancha, unga kirish to'lovi ham kiradimi, onlayn tavsiyanoma kerakmi, birinchi kursdagi Global Scholars Program va TOPIK 3 sharti bu yerga ham tegishlimi, so'rang. Dastlabki qabuldan keyin asl nusxalar Ewhaga yetib borishi kerak (2027-yil mart uchun 16–27-noyabr); kechiksa, qabul bekor bo'lishi mumkin. Telefon yoki video suhbat bo'lishi mumkin. 2027-yil sentabr sanalarini topa olmadik, hujjatlar ro'yxati to'liq bo'lmasligi mumkin.",
+        "ru": "Только для женщин. Цена за осень 2026, может измениться. Таблица цен в руководстве читается нечётко: верхняя граница 5 530 000 или 5 570 000 вон. Спросите, какова точная сумма, входит ли в неё вступительный взнос, нужна ли онлайн-рекомендация и касаются ли вас год Global Scholars Program и TOPIK 3 на первом курсе. После предварительного зачисления оригиналы должны дойти до Ewha (для марта 2027: 16–27 ноября); если опоздают, зачисление могут отменить. Возможно собеседование по телефону или видео. Даты на сентябрь 2027 не нашли, список документов может быть неполным.",
+        "en": "Women only. The price is for autumn 2026 and may change. The price table in the guide was hard to read: the upper limit is 5,530,000 or 5,570,000 won. Ask for the exact sum, if it includes the admission fee, if you need an online recommendation, and whether the first-year Global Scholars Program and TOPIK 3 apply here too. After preliminary admission the originals must reach Ewha (for March 2027: 16–27 November); if they are late, the admission may be cancelled. There may be an interview by phone or video. We did not find the September 2027 dates; the list of papers may be incomplete."
+      },
+      "confidence": "official"
+    },
+    {
+      "code": "master",
+      "level": "master",
+      "name": { "uz": "Magistratura, xorijliklar uchun qabul", "ru": "Магистратура, приём иностранцев", "en": "Master's, international admission" },
+      "teach": ["ko"],
+      "fields": ["humanities", "social", "business", "science", "engineering", "health", "design", "sport"],
+      "tuition": { "min": 6350000, "max": 9530000, "currency": "KRW", "per": "semester", "year": 2026 },
+      "months": null,
+      "fee": { "amount": 150000, "currency": "KRW" },
+      "min_grade": null,
+      "tests": [],
+      "tests_required": null,
+      "tests_note": {
+        "uz": "Magistratura uchun eng past ballni aniq topa olmadik. 2027-yil qo'llanmasida til sertifikati talab qilinganlar uchun TOPIK 4 yoki Koreya universiteti til markazining 4-darajasi tilga olingan. O'z yo'nalishingiz shartini qo'llanmadan qarang.",
+        "ru": "Точный минимум для магистратуры мы не нашли. В руководстве на 2027 год для тех, кому нужен языковой сертификат, упомянут TOPIK 4 или 4-й уровень языкового центра корейского университета. Условие своей специальности смотрите в руководстве.",
+        "en": "We did not find the exact minimum for the master's. For those who need a language certificate, the 2027 guide mentions TOPIK 4 or level 4 of a Korean university's language centre. Look up your department's rule in the guide."
+      },
+      "school_years": null,
+      "funds": { "amount": 20000000, "currency": "KRW" },
+      "docs": [
+        { "type": "application_form", "required": true, "note": { "uz": "Faqat onlayn. To'lovdan keyin raqam beriladi, ariza shundagina topshirilgan hisoblanadi.", "ru": "Только онлайн. После оплаты сбора дают номер, лишь тогда заявка считается поданной.", "en": "Online only. You get a number after paying the fee; only then is the application complete." } },
+        { "type": "passport", "required": true, "note": { "uz": "Nusxasi.", "ru": "Копия.", "en": "A copy." } },
+        { "type": "parents_passport", "required": true, "note": { "uz": "Ota va onaning pasport nusxasi. Ular ham, siz ham Koreya fuqarosi bo'lmasligi kerak.", "ru": "Копии паспортов отца и матери. Ни они, ни вы не должны быть гражданами Кореи.", "en": "Copies of both parents' passports. Neither they nor you may be Korean citizens." } },
+        { "type": "birth_certificate", "required": true, "translate": ["ko", "en"], "original": true, "note": { "uz": "Ota-onangiz kimligini ko'rsatadi. O'rniga oila tarkibi haqida ma'lumotnoma ham bo'ladi. Tarjima notarial. Topshirilgan hujjatlar qaytarilmaydi.", "ru": "Показывает, кто ваши родители. Подойдёт и справка о составе семьи. Перевод нотариальный. Сданные документы не возвращают.", "en": "Shows who your parents are. A family relation certificate will do instead. The translation must be notarised. Papers are not given back." } },
+        { "type": "bank_statement", "required": true, "original": true, "note": { "uz": "Kamida 20 000 000 von. Koreyada yashayotgan bo'lsangiz, Koreya bankidan va o'z nomingizda bo'lsin.", "ru": "Не меньше 20 000 000 вон. Если вы уже живёте в Корее, нужна справка из корейского банка на ваше имя.", "en": "At least 20,000,000 won. If you already live in Korea, it must come from a Korean bank and be in your own name." } }
+      ],
+      "intakes": [
+        { "term": "2027-03", "open": "2026-09-02", "close": "2026-10-08", "docs_by": "2026-11-27", "result": "2026-12-18", "start": null, "sure": true },
+        { "term": "2027-09", "open": null, "close": null, "docs_by": null, "result": null, "start": null, "sure": false }
+      ],
+      "result_weeks": null,
+      "method": "portal",
+      "apply_url": "https://isa.ewha.ac.kr/oisa/1442/subview.do",
+      "interview": "maybe",
+      "scholarship": null,
+      "notes": {
+        "uz": "Faqat ayollar uchun. Semestr narxi 2026-yil kuzidan, o'zgarishi mumkin: gumanitar, ijtimoiy fanlar va biznes 6 350 000 von, tabiiy fanlar va muhandislik 7 360 000–8 580 000, san'at va sport 6 350 000–8 650 000, tibbiyot 9 530 000. Birinchi semestr kirish to'lovi sababli taxminan 1 030 000 von qimmatroq. Hujjatlar ro'yxati to'liq emas: diplom va baholar uchun qoidani (apostil, tarjima) topa olmadik. Onlayn tavsiyanoma kerakmi, so'rang. Til bo'yicha aniq shartni, stipendiyalarni va 2027-yil sentabr sanalarini ham topa olmadik.",
+        "ru": "Только для женщин. Цена за семестр по осени 2026, может измениться: гуманитарные, социальные науки и бизнес 6 350 000 вон, естественные науки и инженерия 7 360 000–8 580 000, искусство и спорт 6 350 000–8 650 000, медицина 9 530 000. Первый семестр примерно на 1 030 000 вон дороже из-за вступительного взноса. Список документов неполный: правило для диплома и оценок (апостиль, перевод) мы не нашли. Спросите, нужна ли онлайн-рекомендация. Точное требование к языку, стипендии и даты на сентябрь 2027 тоже не нашли.",
+        "en": "Women only. Prices per semester are for autumn 2026 and may change: humanities, social sciences and business 6,350,000 won, science and engineering 7,360,000–8,580,000, arts and sport 6,350,000–8,650,000, medicine 9,530,000. The first semester costs about 1,030,000 won more because of the admission fee. The list of papers is not complete: we did not find the rule for the diploma and grades (apostille, translation). Ask if you need an online recommendation letter. We did not find the exact language requirement, scholarships or the September 2027 dates either."
+      },
+      "confidence": "official"
+    }
+  ]
+}

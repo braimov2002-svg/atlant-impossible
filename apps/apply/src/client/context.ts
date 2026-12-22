@@ -41,10 +41,10 @@ export function useErrorText() {
 }
 
 const NBSP = '\u00a0';
-/** 4300000 → 4 300 000 */
-export const num = (n: number, digits = 0) => {
+/** 4300000 → 4 300 000; 62.5 → 62,5 and in English 62.5 */
+export const num = (n: number, digits = 0, lang: Lang = 'uz') => {
   const [a, b] = n.toFixed(digits).split('.');
-  return a.replace(/\B(?=(\d{3})+(?!\d))/g, NBSP) + (b && Number(b) ? `,${b.replace(/0+$/, '')}` : '');
+  return a.replace(/\B(?=(\d{3})+(?!\d))/g, NBSP) + (b && Number(b) ? `${lang === 'en' ? '.' : ','}${b.replace(/0+$/, '')}` : '');
 };
 
 /** «24-dekabr» must not break after its hyphen, nor «24 декабря» after its number. */
@@ -55,7 +55,8 @@ export function makeFmt(lang: Lang) {
   const t = translator<typeof common>(lang, common);
   const name = (n: Names) => (lang === 'uz' ? uzText(nameOf(n, lang)) : nameOf(n, lang));
   const inDays = (n: number) => (n === 0 ? t('today') : n === 1 ? t('tomorrow') : n > 1 ? t('days_left', { n }) : n === -1 ? t('yesterday') : t('days_ago', { n: -n }));
-  const money = (n: number, cur: Currency | string) => `${num(n, n < 100 && n % 1 ? 2 : 0)}${NBSP}${cur}`;
+  const number = (n: number, digits = 0) => num(n, digits, lang);
+  const money = (n: number, cur: Currency | string) => `${number(n, n < 100 && n % 1 ? 2 : 0)}${NBSP}${cur}`;
   return {
     /** '2027-05-21' or a timestamp → "21-may"; with the year when it is far away. */
     day: (d: string | null | undefined) => (d ? keep(dayText(d.length > 10 ? tashkentToday(new Date(`${d.replace(' ', 'T')}Z`)) : d, lang, tashkentToday())) : ''),
@@ -75,7 +76,7 @@ export function makeFmt(lang: Lang) {
     },
     /** '2027-03' → "2027-yil mart" */
     term: (term: string) => keep(dayText(term, lang)),
-    num,
+    num: number,
     money,
     /** "4 300 000 – 5 100 000 KRW" */
     range: (min: number, max: number, cur: string) => (min === max ? money(min, cur) : `${num(min)}${NBSP}–${NBSP}${money(max, cur)}`),
@@ -83,7 +84,7 @@ export function makeFmt(lang: Lang) {
       const x = p.tuition;
       return x ? `${x.min === x.max ? money(x.min, x.currency) : `${num(x.min)}${NBSP}–${NBSP}${money(x.max, x.currency)}`} ${t(`per_${x.per}`)}` : t('unknown');
     },
-    size: (bytes: number) => (bytes < 1024 * 1024 ? `${Math.max(1, Math.round(bytes / 1024))}${NBSP}KB` : `${num(bytes / 1024 / 1024, 1)}${NBSP}MB`),
+    size: (bytes: number) => (bytes < 1024 * 1024 ? `${Math.max(1, Math.round(bytes / 1024))}${NBSP}${lang === 'ru' ? 'КБ' : 'KB'}` : `${number(bytes / 1024 / 1024, 1)}${NBSP}${lang === 'ru' ? 'МБ' : 'MB'}`),
     /** +998901234567 → +998 90 123 45 67 */
     phone: (p: string) => p.replace(/^\+998(\d\d)(\d{3})(\d\d)(\d\d)$/, `+998${NBSP}$1${NBSP}$2${NBSP}$3${NBSP}$4`),
     name,

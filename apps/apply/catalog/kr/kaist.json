@@ -1,0 +1,125 @@
+{
+  "slug": "kaist",
+  "name": "KAIST",
+  "name_local": "한국과학기술원",
+  "country": "KR",
+  "city": "Daejeon",
+  "kind": "public",
+  "website": "https://www.kaist.ac.kr/",
+  "aliases": ["kaist", "kaist universiteti", "kaist university", "kayst", "kaist instituti", "advanced institute of science and technology", "ilg'or fan va texnologiyalar instituti", "кайст", "каист", "кайст университети", "университет кайст", "институт кайст", "передовой институт науки и технологий", "카이스트", "한국과학기술원"],
+  "qs_rank": null,
+  "about": {
+    "uz": "Daejeon shahridagi davlat ilm-fan va texnologiya instituti. To'liq nomi: Korea Advanced Institute of Science and Technology. Muhandislik va aniq fanlar bilan tanilgan.",
+    "ru": "Государственный институт науки и технологий в городе Тэджон. Полное название: Korea Advanced Institute of Science and Technology. Известен инженерией и точными науками.",
+    "en": "State institute of science and technology in Daejeon. The full name is Korea Advanced Institute of Science and Technology. Known for engineering and the exact sciences."
+  },
+  "accept": { "high": false },
+  "sources": [
+    { "url": "https://admission.kaist.ac.kr/wz/api/common/files/view/intl-undergraduate/pdf/Admissions_Guide_for_2027_admission.pdf", "title": "2027 Admissions Guide for international undergraduate applicants (PDF)", "official": true },
+    { "url": "https://admission.kaist.ac.kr/intl-undergraduate/application/ApplicationGuide/ApplicationTimeline", "title": "KAIST Application Timeline, international undergraduate admission 2027", "official": true },
+    { "url": "https://admission.kaist.ac.kr/intl-undergraduate/support/coa", "title": "Cost of attendance for international undergraduates: tuition, stipend, dormitory", "official": true },
+    { "url": "https://admission.kaist.ac.kr/intl-graduate/Admission/YearlyTimelines", "title": "International graduate admission: yearly timelines", "official": true },
+    { "url": "https://admission.kaist.ac.kr/intl-graduate/FinancialSupport/Scholarship/KAISTScholarship", "title": "Graduate scholarships: KAIST Scholarship and KGPS", "official": true },
+    { "url": "https://admission.kaist.ac.kr/wz/api/board/44/2237/download/0", "title": "KAIST International Graduate Admission, Spring 2027 (PDF)", "official": true },
+    { "url": "https://admission.kaist.ac.kr/wz/api/board/44/1676/download/0/", "title": "2024 Spring KAIST International Graduate Admission Application Guide (PDF)", "official": true },
+    { "url": "https://admission.kaist.ac.kr/wz/api/admin/files/view/intl-undergraduate/KAIST%20Admission%20Guideline%20for%20International%20Applicants%202025%20(including%20fee%20waiver).pdf", "title": "KAIST Admission Guideline for International Applicants 2025 (PDF)", "official": true }
+  ],
+  "checked_at": "2026-12-22",
+  "programs": [
+    {
+      "code": "bachelor-en",
+      "level": "bachelor",
+      "name": { "uz": "Bakalavr, xorijliklar uchun qabul", "ru": "Бакалавриат, приём иностранцев", "en": "Bachelor's, international admission" },
+      "teach": ["en"],
+      "fields": ["engineering", "science", "it"],
+      "tuition": { "min": 0, "max": 0, "currency": "KRW", "per": "semester", "year": 2027 },
+      "months": null,
+      "fee": { "amount": 80, "currency": "USD" },
+      "min_grade": null,
+      "tests": [{ "test": "ielts", "min": 6.5 }, { "test": "toefl", "min": 83 }, { "test": "toeic", "min": 720 }, { "test": "teps", "min": 326 }],
+      "tests_required": true,
+      "tests_note": {
+        "uz": "Sertifikat shart, lekin bu ballar KAIST tavsiyasi, qat'iy chegara emas. 2026-yil 21-yanvardan boshlab topshirilgan TOEFL uchun yangi shkalada 4.5. 2027-yil 14-yanvargacha bo'lgan qabulga 2025-yil 4-fevraldan oldin topshirilgan imtihon o'tmaydi.",
+        "ru": "Сертификат обязателен, но эти баллы KAIST рекомендует, это не строгий минимум. Для TOEFL, сданного с 21 января 2026 года, 4.5 по новой шкале. В наборе до 14 января 2027 года не подойдёт экзамен, сданный раньше 4 февраля 2025 года.",
+        "en": "A certificate is a must, but KAIST calls these scores recommended, not a strict minimum. For a TOEFL taken from 21 January 2026 on it is 4.5 on the new scale. In the round that closes on 14 January 2027, a test taken before 4 February 2025 does not count."
+      },
+      "school_years": null,
+      "funds": null,
+      "docs": [
+        { "type": "application_form", "required": true, "note": { "uz": "Onlayn to'ldiriladi, hujjatlar skaneri ham shu yerga yuklanadi. Bu bosqichda pochta orqali hech narsa yuborilmaydi.", "ru": "Заполняют онлайн, туда же загружают сканы документов. На этом этапе по почте ничего не отправляют.", "en": "Filled in online; scans of your papers are uploaded there too. Nothing goes by post at this stage." } },
+        { "type": "motivation", "required": true, "note": { "uz": "Onlayn arizadagi insho savollariga javoblar. Savollar 2027-yil qo'llanmasining 18-betida.", "ru": "Ответы на вопросы для эссе в онлайн-заявке. Вопросы на странице 18 руководства на 2027 год.", "en": "Answers to the essay questions in the online form. The questions are on page 18 of the 2027 guide." } },
+        { "type": "school_transcript", "required": true, "translate": ["en"], "note": { "uz": "O'qigan barcha maktab, litsey yoki kollejlaringizdan, oxirgi 2–3 yil uchun, hali tugamagan fanlar bilan. Tarjimada tarjima byurosi yoki notarius muhri bo'lsin. Universitetda o'qigan bo'lsangiz, u yerdagi baholar ham kerak.", "ru": "Из всех школ, лицеев или колледжей, где вы учились, за последние 2–3 года, вместе с ещё не законченными предметами. На переводе нужна печать бюро переводов или нотариуса. Если учились в вузе, нужны оценки и оттуда.", "en": "From every school, lyceum or college you attended, for the last 2–3 years, including subjects still in progress. The translation needs the seal of a translation office or a notary. If you have studied at a university, its grades too." } },
+        { "type": "language_cert", "required": true, "note": { "uz": "Ingliz tili: IELTS, TOEFL iBT, TOEIC yoki New TEPS, bittasi yetadi.", "ru": "Английский: IELTS, TOEFL iBT, TOEIC или New TEPS, достаточно одного.", "en": "English: IELTS, TOEFL iBT, TOEIC or New TEPS; one is enough." } },
+        { "type": "other", "required": true, "note": { "uz": "Kamida bitta rasmiy imtihon natijasi: SAT, ACT, AP, IB, A-Level yoki mamlakatingizdagi bitiruv yoxud universitetga kirish imtihoni. Matematika va tabiiy fanlardan kuchli natija tavsiya etiladi. O'zbekistondagi kirish imtihoni o'tadimi, KAISTdan so'rang.", "ru": "Результат хотя бы одного официального экзамена: SAT, ACT, AP, IB, A-Level либо выпускной или вступительный экзамен вашей страны. Советуют показать сильные математику и естественные науки. Подойдёт ли вступительный экзамен Узбекистана, спросите KAIST.", "en": "The result of at least one official exam: SAT, ACT, AP, IB, A-Level or your country's national school-leaving or university entrance exam. Strong maths and science are encouraged. Ask KAIST whether the Uzbek entrance exam will do." } },
+        { "type": "passport", "required": true, "note": { "uz": "Pasport yoki ID karta nusxasi.", "ru": "Копия паспорта или ID-карты.", "en": "A copy of your passport or ID card." } },
+        { "type": "recommendation", "required": false, "note": { "uz": "2027-yil qabulidan boshlab ixtiyoriy, ko'pi bilan 2 ta.", "ru": "С набора 2027 года по желанию, не больше 2.", "en": "Optional from the 2027 admission on, up to 2." } },
+        { "type": "other", "required": false, "note": { "uz": "Ixtiyoriy: maktabning baholash tizimi va natijalaringiz haqidagi ma'lumotnomasi (school report), mukofotlar.", "ru": "По желанию: справка школы о её системе оценок и ваших результатах (school report), награды.", "en": "Optional: your school's report on its grading system and your results, and any awards." } }
+      ],
+      "intakes": [
+        { "term": "2027-03", "open": "2026-09-22", "close": "2026-10-22", "docs_by": null, "result": "2027-01-07", "start": null, "sure": true },
+        { "term": "2027-09", "open": "2026-09-22", "close": "2026-10-22", "docs_by": null, "result": "2027-01-07", "start": null, "sure": true },
+        { "term": "2027-09", "open": "2026-11-10", "close": "2027-01-14", "docs_by": null, "result": "2027-03-25", "start": null, "sure": true }
+      ],
+      "result_weeks": null,
+      "method": "portal",
+      "apply_url": "https://univapply.kaist.ac.kr/interapply/",
+      "interview": "maybe",
+      "scholarship": {
+        "uz": "Narx 0 deb ko'rsatilgan, chunki 2027-yil qo'llanmasiga ko'ra bakalavrdagi barcha xorijlik talabalarga to'liq yordam beriladi: stipendiya kontraktni qoplaydi, yashash uchun ham pul beriladi (KAIST saytida yil bo'yi oyiga 350 000 von). Stipendiyani saqlash uchun yaxshi baholar kerak. Usiz kontrakt, shu saytga ko'ra, semestriga 3 433 000 von (sahifada sana yo'q). Oldingi qo'llanmalardan birida tibbiy sug'urta ham bor.",
+        "ru": "Цена указана как 0, потому что по руководству на 2027 год все иностранные студенты бакалавриата получают полную поддержку: стипендия покрывает обучение, также дают деньги на жизнь (на сайте KAIST 350 000 вон в месяц круглый год). Чтобы сохранить стипендию, нужны хорошие оценки. Без неё обучение, по данным того же сайта, стоит 3 433 000 вон за семестр (даты на странице нет). В одном из прежних руководств есть и медицинская страховка.",
+        "en": "The price is shown as 0 because, by the 2027 guide, every international bachelor's student gets full support: the scholarship covers tuition, and there is money for living costs (KAIST's site says 350,000 won a month all year round). You need good grades to keep the scholarship. Without it, tuition on the same site is 3,433,000 won a semester (the page has no date). An earlier guide also lists health insurance."
+      },
+      "notes": {
+        "uz": "2027-yil mart uchun faqat erta bosqich bor edi, u yopilgan. 2027-yil sentabr uchun asosiy bosqichda hamma narsa 14-yanvar, Toshkent vaqti bilan 14:00 gacha yuklanishi kerak. Maktabni mart uchun 28-fevralgacha, sentabr uchun 31-avgustgacha bitirish shart. Sizda Koreya fuqaroligi bo'lmasligi kerak; ota-onangizdan birida bo'lsa, avval KAISTdan so'rang. Ariza to'lovidan ozod qilishni so'rasa bo'ladi. Yotoqxonada umumiy xonadan joy oyiga taxminan 166 000 von (sahifada sana yo'q). Yo'nalishlar ro'yxatini, viza uchun bank summasini va apostil qoidasini topa olmadik.",
+        "ru": "На март 2027 был только ранний этап, он закрыт. На сентябрь 2027 в основном этапе всё нужно загрузить до 14 января, 14:00 по Ташкенту. Школу нужно окончить до 28 февраля для марта и до 31 августа для сентября. У вас не должно быть гражданства Кореи; если оно есть у кого-то из родителей, сначала спросите KAIST. Можно попросить освободить вас от сбора за заявку. Место в общей комнате общежития около 166 000 вон в месяц (даты на странице нет). Список специальностей, сумму в банке для визы и правило об апостиле мы не нашли.",
+        "en": "For March 2027 there was only the Early round, which has closed. For September 2027, in the Regular round, everything must be uploaded by 14 January, 14:00 Tashkent time. You must finish school by 28 February for March and by 31 August for September. You may not hold Korean citizenship; if one of your parents does, ask KAIST first. You can ask for the application fee to be waived. A place in a shared dormitory room is about 166,000 won a month (the page has no date). We did not find the list of majors, the bank balance for the visa or the apostille rule."
+      },
+      "confidence": "official"
+    },
+    {
+      "code": "master",
+      "level": "master",
+      "name": { "uz": "Magistratura, xorijliklar uchun qabul", "ru": "Магистратура, приём иностранцев", "en": "Master's, international admission" },
+      "teach": ["en"],
+      "fields": ["engineering", "science", "it"],
+      "tuition": null,
+      "months": null,
+      "fee": null,
+      "min_grade": null,
+      "tests": [],
+      "tests_required": null,
+      "tests_note": {
+        "uz": "Ingliz tili sertifikati so'raladi: 2027-yil mart qabuli uchun imtihon 2024-yil 1-sentabrdan oldin topshirilgan bo'lmasligi kerak edi. Eng past ballni topa olmadik. Bakalavrda KAIST IELTS 6.5 yoki TOEFL 83 ni tavsiya qiladi.",
+        "ru": "Сертификат по английскому просят: для марта 2027 экзамен нужно было сдать не раньше 1 сентября 2024 года. Минимальный балл мы не нашли. Для бакалавриата KAIST рекомендует IELTS 6.5 или TOEFL 83.",
+        "en": "An English certificate is asked for: for March 2027 the test had to be taken no earlier than 1 September 2024. We did not find the minimum score. For the bachelor's KAIST recommends IELTS 6.5 or TOEFL 83."
+      },
+      "school_years": null,
+      "funds": null,
+      "docs": [
+        { "type": "application_form", "required": true, "note": { "uz": "Onlayn. Ishlamoqchi bo'lgan 3 tagacha professorni yozasiz. 2024-yil qo'llanmasida maqolalar, ish staji va tavsiya beruvchilar ham so'ralgan.", "ru": "Онлайн. Можно назвать до 3 профессоров, у которых вы хотите работать. В руководстве 2024 года спрашивали ещё о публикациях, стаже и рекомендателях.", "en": "Online. You name up to 3 professors you would like to work with. The 2024 guide also asked about publications, work experience and referees." } },
+        { "type": "uni_diploma", "required": true, "apostille": "after", "note": { "uz": "Arizaga skaneri yuklanadi. Apostil yoki konsullik tasdig'i faqat qabul qilinganlardan so'raladi. 2027-yil mart uchun diplom 2027-yil fevral oxirigacha olinishi kerak.", "ru": "К заявке загружают скан. Апостиль или заверение консульства просят только у зачисленных. Для марта 2027 диплом нужно получить до конца февраля 2027.", "en": "Upload a scan with the application. The apostille or consular confirmation is asked only from those admitted. For March 2027 the degree must be finished by the end of February 2027." } },
+        { "type": "uni_transcript", "required": true, "apostille": "after", "note": { "uz": "Diplom bilan bir xil: avval skaner, apostil qabuldan keyin.", "ru": "Как и с дипломом: сначала скан, апостиль после зачисления.", "en": "The same as the diploma: a scan first, the apostille after admission." } },
+        { "type": "language_cert", "required": true, "note": { "uz": "Ingliz tili imtihoni natijasi.", "ru": "Результат экзамена по английскому.", "en": "Your English test result." } }
+      ],
+      "intakes": [
+        { "term": "2027-03", "open": "2026-08-18", "close": "2026-09-01", "docs_by": null, "result": null, "start": null, "sure": true },
+        { "term": "2027-09", "open": null, "close": null, "docs_by": null, "result": null, "start": null, "sure": false }
+      ],
+      "result_weeks": null,
+      "method": "portal",
+      "apply_url": "https://univapply.kaist.ac.kr/",
+      "interview": "",
+      "scholarship": {
+        "uz": "KAIST stipendiyasi: kontraktning hammasi, tibbiy sug'urta va oylik pul (miqdori tadqiqotdagi ishingizga bog'liq). KGPS dasturi magistrlarga 4 semestr davomida kontraktning hammasini va oyiga 1 000 000 von beradi. KAIST stipendiyasiga topshirganlar KGPSga ham avtomatik ko'riladi.",
+        "ru": "Стипендия KAIST: всё обучение, медицинская страховка и деньги каждый месяц (сумма зависит от работы в исследованиях). Программа KGPS даёт магистрантам всё обучение и 1 000 000 вон в месяц на 4 семестра. Тех, кто подаёт на стипендию KAIST, автоматически рассматривают и на KGPS.",
+        "en": "KAIST Scholarship: full tuition, health insurance and a monthly sum that depends on your part in research. KGPS gives master's students full tuition and 1,000,000 won a month for 4 semesters. Whoever applies for the KAIST Scholarship is considered for KGPS automatically."
+      },
+      "notes": {
+        "uz": "KAIST jadvalida 2027-yil sentabr uchun sanalar hali yo'q edi. Odatda sentabrga ikki bosqich bo'ladi: dekabrda va martda, har biri oy boshidan oxirigacha. Dekabr bosqichi allaqachon ochilgan va tez orada yopilishi mumkin: KAIST saytini darrov tekshiring. Koreya fuqarolari, ikki fuqaroligi borlar ham, bu yo'l bilan topshira olmaydi. Narxni, ariza to'lovini, eng past ballni, natija kunini va hujjatlarning to'liq ro'yxatini topa olmadik.",
+        "ru": "На странице KAIST с графиком дат на сентябрь 2027 ещё не было. Обычно на сентябрь бывает два этапа: в декабре и в марте, каждый с начала до конца месяца. Декабрьский, возможно, уже открыт и скоро закроется: сразу проверьте сайт KAIST. Граждане Кореи, в том числе с двойным гражданством, по этому пути подать не могут. Цену, сбор за заявку, минимальный балл, день результатов и полный список документов мы не нашли.",
+        "en": "KAIST's timeline page had no dates for September 2027 yet. There are usually two rounds for September, in December and in March, each from early to late in the month. The December one may already be open and may close soon: check the KAIST site right away. Korean citizens, also those with two citizenships, cannot apply this way. We did not find the price, the application fee, the minimum score, the result day or the full list of papers."
+      },
+      "confidence": "official"
+    }
+  ]
+}

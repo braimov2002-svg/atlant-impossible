@@ -1,0 +1,375 @@
+// Whole stories of applications, over several requests and days, told as what people should
+// experience. The single requests are tested in applications.test.ts and documents.test.ts.
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
+import { refreshDrafts } from '../src/server/apps';
+import { saveFile } from '../src/server/files';
+import { addLetter } from '../src/server/letters';
+import { profileStmt } from '../src/server/profiles';
+import type { Intake, Program } from '../src/shared/catalog';
+import { addDays, tashkentToday } from '../src/shared/dates';
+import type { DocType } from '../src/shared/names';
+import type { AppDetail, DocInfo } from '../src/shared/types';
+import { addUniversity, env, many, meanwhile, one, pdf, person, startDb, stopDb, upload, type Client } from './helpers';
+import { program, student as sampleStudent } from './sample';
+
+let staff: { id: number; c: Client };
+let admin: { id: number; c: Client };
+beforeAll(async () => {
+  await startDb();
+  admin = await person({ email: 'admin@example.com', role: 'admin', name: 'Admin' });
+  staff = await person({ email: 'staff@example.com', role: 'staff', name: 'Xodim' });
+}, 60_000);
+afterAll(() => stopDb());
+
+const today = tashkentToday();
+const day = (n: number) => addDays(today, n);
+const month = (n: number) => day(n).slice(0, 7);
+/** A start `term` days from now whose doors close in `close` days. */
+const at = (term: number, close: number): Intake => ({ term: month(term), close: day(close), sure: true });
+const live = (intakes: Intake[] = [at(200, 60)], over: Partial<Program> = {}) => program({ intakes, ...over });
+
+const NEEDED: [type: DocType, part: string, lang: string][] = [
+  ['passport', 'main', ''], ['photo', 'main', ''], ['school_diploma', 'main', ''], ['school_diploma', 'apostille', ''], ['school_diploma', 'translation', 'en'],
+  ['school_transcript', 'main', ''], ['language_cert', 'main', ''],
+];
+async function addDoc(user: number, type: DocType, part = 'main', lang = '', status = 'uploaded') {
+  const file = await saveFile(env, { studentId: user, by: user, name: `${type}.pdf`, bytes: new TextEncoder().encode('%PDF-1.4 sinov') });
+  const res = await env.DB.prepare('INSERT INTO documents (user_id, type, part, lang, file_id, status) VALUES (?, ?, ?, ?, ?, ?)').bind(user, type, part, lang, file, status).run();
+  return res.meta.last_row_id;
+}
+
+let n = 0;
+/** A student with a full profile and every paper, and a draft for a university of its own. */
+async function story(p: Program = live(), profile = {}) {
+  const s = await person({ email: `s${++n}@example.com`, name: 'Malika Karimova', manager: staff.id });
+  await (await profileStmt(env, s.id, sampleStudent(profile))).run();
+  const docs: Record<string, number> = {};
+  for (const [type, part, lang] of NEEDED) docs[`${type}:${part}`] = await addDoc(s.id, type, part, lang);
+  const uni = await addUniversity({ slug: `u${++n}`, name: `University ${n}`, programs: [p] });
+  const id: number = (await s.c('POST', '/applications', { university_id: uni, program_code: p.code })).body.id;
+  const page = async (c: Client): Promise<AppDetail> => (await c('GET', `/applications/${id}`)).body;
+  return {
+    c: s.c, me: s.id, docs, uni, id, page,
+    row: () => one('SELECT * FROM applications WHERE id = ?', id),
+    submit: (body?: object) => s.c('POST', `/applications/${id}/submit`, body),
+    /** The student chooses another start. */
+    choose: (term: string) => s.c('PATCH', `/applications/${id}`, { term }),
+    step: async (status: string, more: object = {}) => (await staff.c('POST', `/applications/${id}/status`, { status, ...more })).status,
+    bring: async (fields: Record<string, string>, c = s.c): Promise<number> => (await c('POST', '/documents', upload({ ...fields, ...(c === s.c ? {} : { student: String(s.id) }), file: pdf() }))).body.id,
+    line: async (key: string) => (await page(staff.c)).items.find((i) => i.key === key),
+    /** The catalog learns something new; answers who is told of it. */
+    catalog: async (...programs: Program[]) => {
+      await env.DB.prepare(`UPDATE universities SET data = json_set(data, '$.programs', json(?)) WHERE id = ?`).bind(JSON.stringify(programs), uni).run();
+      return refreshDrafts(env, uni);
+    },
+    told: async (kind: string, who = s.id) =>
+      (await many('SELECT params, link, mail FROM notifications WHERE user_id = ? AND kind = ? AND link LIKE ? ORDER BY id', who, kind, `%/${id}`)).map((x) => ({ ...x, params: JSON.parse(x.params) })),
+  };
+}
+
+/** Does `work` some days from now. */
+async function later<T>(days: number, work: () => Promise<T>) {
+  vi.useFakeTimers({ now: Date.now() + days * 86_400_000, toFake: ['Date'] });
+  try {
+    return await work();
+  } finally {
+    vi.useRealTimers();
+  }
+}
+
+describe('closing days', () => {
+  it('one that is put off reaches an application that came back for a fix', async () => {
+    const w = await story(live([at(200, 10)]));
+    expect((await w.submit()).status).toBe(200);
+    expect(await w.step('fix', { note: 'Rasm' })).toBe(200);
+    await w.catalog(live([at(200, 25)]));
+    await later(12, async () => expect((await w.submit()).status).toBe(200));
+  });
+
+  it('one that turns out to be earlier hurries our own work, and whoever does it hears of it once', async () => {
+    const w = await story(live([at(200, 30)]));
+    await w.submit();
+    await w.step('preparing');
+    expect(await w.catalog(live([at(200, 2)]))).toEqual([staff.id]);
+    const { close_on, send_due } = await w.row();
+    expect(close_on).toBe(day(2));
+    expect(send_due <= day(2)).toBe(true);
+    expect(await w.told('closing', staff.id)).toEqual([{ params: { uni: `University ${n}`, student: 'Malika Karimova', date: day(2) }, link: `/staff/queue/${w.id}`, mail: 1 }]);
+    expect(await refreshDrafts(env, w.uni)).toEqual([]);
+    // More time than they had thought is no reason to disturb anybody.
+    expect(await w.catalog(live([at(200, 20)]))).toEqual([]);
+    expect((await w.row()).close_on).toBe(day(20));
+  });
+
+  it('one that has passed already is told as what it is', async () => {
+    const w = await story(live([at(200, 30)]));
+    await w.submit();
+    expect(await w.catalog(live([at(200, -1)]))).toEqual([staff.id]);
+    expect((await w.told('closed', staff.id)).map((x) => x.params.date)).toEqual([day(-1)]);
+    expect(await w.told('closing', staff.id)).toEqual([]);
+  });
+
+  it('a fix whose start has closed can go on to the next one', async () => {
+    const w = await story(live([at(200, 10), at(400, 200)]));
+    await w.submit();
+    await w.step('fix', { note: 'Rasm' });
+    await later(12, async () => {
+      expect(await w.page(w.c)).toMatchObject({ shut: 'closed', blocks: ['closed'], intakes: [{ term: month(400) }] });
+      expect((await w.choose(month(400))).status).toBe(200);
+      expect((await w.submit()).status).toBe(200);
+      expect(await w.row()).toMatchObject({ term: month(400), close_on: day(200), status: 'submitted' });
+    });
+  });
+
+  it('a start before the end of school is not sent', async () => {
+    // Finishes in the summer of next year; one start is before that, one after.
+    const next = Number(today.slice(0, 4)) + 1;
+    const early: Intake = { term: `${next}-03`, close: day(20), sure: true };
+    const good: Intake = { term: `${next}-09`, close: day(100), sure: true };
+    const w = await story(live([early, good], { docs: [{ type: 'passport', required: true }] }), {
+      school: { name: 'School No. 17', city: 'Tashkent', end_year: next, years: 11, finished: false, grade: 4.5, scale: '5' }, goals: { level: 'bachelor', term: early.term },
+    });
+    await w.bring({ type: 'enrollment' });
+    expect((await w.row()).term).toBe(good.term);
+    await w.choose(early.term);
+    expect((await w.page(w.c)).blocks).toEqual(['too_early']);
+    expect((await w.submit()).body).toMatchObject({ error: 'blocked', blocks: ['too_early'] });
+    await w.choose(good.term);
+    expect((await w.submit()).status).toBe(200);
+  });
+});
+
+describe('papers after the first sending', () => {
+  it('one that may come later is seen in the application, and whoever keeps it hears of it', async () => {
+    const w = await story();
+    await w.submit();
+    await w.step('preparing');
+    const id = await w.bring({ type: 'bank_statement' });
+    expect(await w.line('bank_statement:main')).toMatchObject({ state: 'uploaded', doc_id: id });
+    expect(await w.told('new_paper', staff.id)).toEqual([{ params: { uni: `University ${n}`, student: 'Malika Karimova', doc: 'bank_statement' }, link: `/staff/queue/${w.id}`, mail: 0 }]);
+    expect((await w.page(staff.c)).events.at(-1)).toMatchObject({ kind: 'edit', doc: 'bank_statement', by: { id: w.me } });
+    // What our staff bring themselves is on record, and news to nobody.
+    await w.bring({ type: 'bank_statement' }, staff.c);
+    expect((await w.page(staff.c)).events.filter((e) => e.doc === 'bank_statement').map((e) => e.by?.id)).toEqual([w.me, staff.id]);
+    expect(await w.told('new_paper', staff.id)).toHaveLength(1);
+  });
+
+  it('a better version while we check is told as well', async () => {
+    const w = await story();
+    await w.submit();
+    const id = await w.bring({ type: 'passport' });
+    expect(await w.line('passport:main')).toMatchObject({ state: 'uploaded', doc_id: id });
+    expect((await w.told('new_paper', staff.id)).map((x) => x.params.doc)).toEqual(['passport']);
+  });
+
+  it('the university keeps what it was sent; a paper refused since then makes room for the new one', async () => {
+    const w = await story();
+    await w.submit();
+    await w.step('sent');
+    await w.bring({ type: 'photo' });
+    expect(await w.line('photo:main')).toMatchObject({ doc_id: w.docs['photo:main'] });
+    expect(await w.told('new_paper', staff.id)).toEqual([]);
+    expect((await staff.c('POST', `/documents/${w.docs['passport:main']}/review`, { status: 'rejected', reason: 'Muddati tugagan' })).status).toBe(200);
+    expect((await w.row()).status).toBe('sent');
+    expect(await w.line('passport:main')).toMatchObject({ state: 'rejected' });
+    const id = await w.bring({ type: 'passport' });
+    expect(await w.line('passport:main')).toMatchObject({ state: 'uploaded', doc_id: id });
+    expect((await w.told('new_paper', staff.id)).map((x) => x.params.doc)).toEqual(['passport']);
+  });
+
+  it('an asked paper stays when our staff move the application on by hand', async () => {
+    const w = await story();
+    await w.submit();
+    await w.step('fix', { ask: [{ type: 'motivation' }] });
+    const id = await w.bring({ type: 'motivation' });
+    expect(await w.step('preparing')).toBe(200);
+    expect(await w.line('motivation:main')).toMatchObject({ state: 'uploaded', doc_id: id });
+  });
+
+  it('a paper asked for anew is not the one the university has already', async () => {
+    const w = await story();
+    await w.submit();
+    await w.step('sent');
+    await w.step('fix', { ask: [{ type: 'passport', note: 'Muddati uzaytirilgani' }] });
+    expect((await w.page(w.c)).blocks).toEqual(['documents']);
+    expect((await w.submit()).status).toBe(409);
+    await w.bring({ type: 'passport' });
+    expect((await w.submit()).status).toBe(200);
+  });
+
+  it('a checked translation counts although one into another language was refused', async () => {
+    const w = await story();
+    await env.DB.prepare(`UPDATE documents SET status = 'rejected', reason = 'Muhr yo‘q' WHERE id = ?`).bind(w.docs['school_diploma:translation']).run();
+    const ko = await addDoc(w.me, 'school_diploma', 'translation', 'ko', 'verified');
+    expect((await w.page(w.c)).items.find((i) => i.key === 'school_diploma:translation')).toMatchObject({ state: 'verified', doc_id: ko });
+    expect((await w.submit()).status).toBe(200);
+  });
+
+  it('a letter written for one university does not go to another', async () => {
+    const letter = live(undefined, { docs: [{ type: 'motivation', required: true }] });
+    const w = await story(letter);
+    const second = await addUniversity({ slug: `u${++n}`, name: `University ${n}`, programs: [letter] });
+    const id = (await w.c('POST', '/applications', { university_id: second, program_code: letter.code })).body.id;
+    const line = async (app: number) => ((await w.c('GET', `/applications/${app}`)).body as AppDetail).items.find((i) => i.key === 'motivation:main')!;
+    const [mine, theirs] = [await line(w.id), await line(id)];
+    expect(mine.about).toBeTruthy();
+    expect(theirs.about).not.toBe(mine.about);
+
+    const first = await w.bring({ type: 'motivation', about: mine.about! });
+    expect(await line(w.id)).toMatchObject({ state: 'uploaded', doc_id: first });
+    expect(await line(id)).toMatchObject({ state: 'missing', doc_id: null });
+    const other = await w.bring({ type: 'motivation', about: theirs.about! });
+    // A better one takes the place of its own forerunner only.
+    const better = await w.bring({ type: 'motivation', about: mine.about! });
+    expect([(await line(w.id)).doc_id, (await line(id)).doc_id]).toEqual([better, other]);
+    const { documents } = (await w.c('GET', '/documents')).body as { documents: DocInfo[] };
+    expect(documents.filter((d) => d.type === 'motivation').map((d) => [d.id, d.about])).toEqual([[other, theirs.about], [better, mine.about]]);
+    for (const about of ['x', '1:bachelor-en:motivation:main; DROP', '../../etc']) expect((await w.c('POST', '/documents', upload({ type: 'motivation', about, file: pdf() }))).body).toEqual({ error: 'invalid:about' });
+    expect((await w.c('POST', '/documents', upload({ type: 'language_cert', about: 'klingon', file: pdf() }))).body).toEqual({ error: 'invalid:about' });
+  });
+
+  it('an "other" paper nobody has said a word about is not taken for the one that is waited for', async () => {
+    const w = await story(live(undefined, { docs: [{ type: 'other', required: true, later: true, note: { uz: 'Sog‘lig‘i haqida shakl' } }] }));
+    await w.submit();
+    const about = (await w.line('other:main'))!.about!;
+    await w.bring({ type: 'other', title: 'Diplom ilovasi' });
+    expect(await w.line('other:main')).toMatchObject({ state: 'missing' });
+    const id = await w.bring({ type: 'other', about });
+    expect(await w.line('other:main')).toMatchObject({ state: 'uploaded', doc_id: id });
+  });
+
+  it('a last day put right in the profile is put right on the paper, unless it is another passport', async () => {
+    const w = await story();
+    const save = (over: object) => w.c('PATCH', '/profile', { person: { ...sampleStudent().person, ...over } });
+    const id = await w.bring({ type: 'passport' });
+    const ends = async () => (await one('SELECT expires_on FROM documents WHERE id = ?', id)).expires_on;
+    expect(await ends()).toBe('2034-01-31');
+    expect((await save({ passport_expires: '2033-01-31' })).status).toBe(200);
+    expect(await ends()).toBe('2033-01-31');
+    await save({ passport_no: 'FA7654321', passport_expires: '2036-05-05' });
+    expect(await ends()).toBe('2033-01-31');
+    // Two years for an IELTS, counted from the exam.
+    const cert = await w.bring({ type: 'language_cert', about: 'ielts' });
+    expect((await one('SELECT expires_on, about FROM documents WHERE id = ?', cert))).toEqual({ expires_on: '2028-10-09', about: 'ielts' });
+    await w.c('PATCH', '/profile', { certs: [{ test: 'ielts', score: 6.5, date: '2026-11-10' }] });
+    expect((await one('SELECT expires_on FROM documents WHERE id = ?', cert)).expires_on).toBe('2028-11-09');
+  });
+});
+
+describe('steps of our staff', () => {
+  it('«sent» taken back is as if it had not been', async () => {
+    const w = await story(live([at(200, 10)]));
+    await w.submit();
+    await w.step('sent');
+    expect((await w.row()).sent_at).toBeTruthy();
+    expect(await w.step('preparing', { note: 'adashib bosildi' })).toBe(200);
+    expect((await w.row()).sent_at).toBeNull();
+    await w.step('fix', { note: 'Rasm' });
+    await later(12, async () => expect((await w.submit()).body).toMatchObject({ error: 'blocked', blocks: ['closed'] }));
+  });
+
+  it('with «sent» left out, a fix the university asks for is still not stopped by the closing day', async () => {
+    const w = await story(live([at(200, 10)]));
+    await w.submit();
+    await w.step('review', { note: 'pochta orqali' });
+    await later(12, async () => {
+      await w.step('fix', { note: 'Rasm' });
+      expect((await w.submit()).body).toEqual({ ok: true, status: 'preparing' });
+    });
+  });
+
+  it('what the university has cannot be moved to another start', async () => {
+    const w = await story(live([at(200, 30), at(400, 200)]));
+    await w.submit();
+    await w.step('sent');
+    await w.step('fix', { note: 'Rasm' });
+    expect((await w.page(w.c)).intakes).toEqual([]);
+    expect(await w.choose(month(400))).toEqual({ status: 409, body: { error: 'changed' } });
+  });
+
+  it('a new link for an interview reaches the student', async () => {
+    const w = await story();
+    await w.submit();
+    await w.step('interview', { note: 'x', interview_at: `${day(5)}T06:00:00Z`, interview_place: 'https://zoom.us/j/1' });
+    await staff.c('PATCH', `/applications/${w.id}/work`, { interview_place: 'https://zoom.us/j/2' });
+    expect((await w.told('interview')).map((x) => x.params.place)).toEqual(['https://zoom.us/j/2']);
+  });
+
+  it('an offer whose last day has passed is not accepted without a word; our staff may still write it down', async () => {
+    const w = await story();
+    await w.submit();
+    await w.step('accepted', { note: 'x', offer_until: day(3) });
+    await later(5, async () => {
+      expect(await w.c('POST', `/applications/${w.id}/offer`, { accept: true })).toEqual({ status: 409, body: { error: 'offer_over' } });
+      expect((await w.row()).status).toBe('accepted');
+      expect(await w.step('enrolled')).toBe(200);
+    });
+  });
+
+  it('a guess at what a letter means stays with our staff', async () => {
+    const w = await story();
+    await w.submit();
+    await addLetter(env, { studentId: w.me, applicationId: w.id, from: 'a@example.edu', subject: 'x', body: 'y', source: 'mail', suggested: 'rejected', files: [] });
+    expect((await w.page(w.c)).letters.map((l) => l.suggested)).toEqual([null]);
+    expect((await w.page(staff.c)).letters.map((l) => l.suggested)).toEqual(['rejected']);
+  });
+});
+
+describe('drafts that move', () => {
+  const twice = [at(200, 10), at(400, 200)];
+  const missed = [at(200, -1), at(400, 200)];
+
+  it('a slip in a closing day, put right a minute later, leaves the draft where it was', async () => {
+    const w = await story(live(twice));
+    await w.catalog(live(missed));
+    expect((await w.row()).term).toBe(month(400));
+    await w.catalog(live(twice));
+    expect((await w.row()).term).toBe(month(200));
+    // Whoever has chosen the later start themselves stays there.
+    expect((await w.choose(month(400))).status).toBe(200);
+    await w.catalog(live(missed));
+    await w.catalog(live(twice));
+    expect((await w.row()).term).toBe(month(400));
+  });
+
+  it('the month of a start put right: the draft follows', async () => {
+    const w = await story(live([at(200, 60)]));
+    await w.catalog(live([at(170, 60)]));
+    expect(await w.row()).toMatchObject({ term: month(170), close_on: day(60) });
+  });
+
+  it('every move is told, with the day while there is still one', async () => {
+    const w = await story(live(twice));
+    expect(await w.catalog(live(missed))).toEqual([w.me]);
+    expect(await w.told('intake')).toHaveLength(1);
+    await w.catalog(live(twice));
+    expect((await w.told('intake')).map((x) => x.params.term)).toEqual([month(400), month(200)]);
+    // Our own last day is over, the one of the university is not.
+    const soon = await story(live([at(200, 10), at(400, 3)]));
+    await soon.catalog(live([at(200, -1), at(400, 3)]));
+    expect((await soon.told('intake')).map((x) => x.params)).toEqual([{ uni: `University ${n}`, term: month(400), date: day(3) }]);
+  });
+
+  it('only those whose draft has moved are woken', async () => {
+    const w = await story(live(twice));
+    // They stand at the next start already.
+    await w.c('POST', '/applications', { university_id: w.uni, program_code: 'bachelor-en', term: month(400) });
+    expect(await w.catalog(live(missed))).toEqual([]);
+  });
+
+  it('a page opened before the draft moved does not send it unseen', async () => {
+    const w = await story(live(twice));
+    const seen = (await w.page(w.c)).term;
+    await w.catalog(live(missed));
+    expect(await w.submit({ term: seen })).toEqual({ status: 409, body: { error: 'changed' } });
+    expect((await w.submit({ term: (await w.page(w.c)).term })).status).toBe(200);
+  });
+
+  it('what is sent is one start, not the name of one with the days of another', async () => {
+    const w = await story(live(twice));
+    const res = await meanwhile(async () => expect((await w.choose(month(400))).status).toBe(200), () => w.submit({ term: month(200) }));
+    const { status, term, close_on } = await w.row();
+    if (res.status === 200) expect({ status, term, close_on }).toEqual({ status: 'submitted', term: month(200), close_on: day(10) });
+    else expect({ status, term, close_on }).toEqual({ status: 'draft', term: month(400), close_on: day(200) });
+  });
+});

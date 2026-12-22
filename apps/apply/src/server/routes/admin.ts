@@ -167,7 +167,7 @@ app.post('/students/:id/erase', async (c) => {
 // --- settings ------------------------------------------------------------
 
 const ORG: Record<keyof Org, number> = { name: 60, phone: 60, telegram: 60, email: 100, address: 200, hours: 100 };
-const RULES: Record<keyof Rules, [min: number, max: number]> = { near_pct: [0, 30], safe_rate: [50, 100], safe_count: [1, 50], check_days: [0, 20], portal_days: [0, 20] };
+const RULES: Record<keyof Rules, [min: number, max: number]> = { near_pct: [0, 30], safe_rate: [50, 100], safe_count: [1, 50], check_days: [0, 20], portal_days: [0, 20], post_days: [0, 30] };
 const section = (v: unknown): Body => (v && typeof v === 'object' && !Array.isArray(v) ? (v as Body) : {});
 /** What of `next` is not yet so in `old`: the fields of a section, or the value itself. */
 const difference = (old: unknown, next: unknown) => (typeof next === 'object' ? Object.fromEntries(Object.entries(next as Body).filter(([k, v]) => v !== (old as Body)[k])) : next);
@@ -209,7 +209,7 @@ app.put('/settings', async (c) => {
     logStmt(c, 'settings', { ref: changed.join() }),
   ]);
   // Our own last day for sending follows from how many days we need.
-  if (next.rules.check_days !== old.rules.check_days || next.rules.portal_days !== old.rules.portal_days) {
+  if ((['check_days', 'portal_days', 'post_days'] as const).some((k) => next.rules[k] !== old.rules[k])) {
     await later(c, refreshDrafts(c.env).then((told) => (told.length ? deliver(c, told) : null)));
   }
   return c.json(await getSettings(db));

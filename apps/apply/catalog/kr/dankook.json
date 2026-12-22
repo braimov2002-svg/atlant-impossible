@@ -25,7 +25,7 @@
   "about": {
     "uz": "Xususiy universitet. Ikki kampusi bor: Seulga yaqin Yongin shahrida (Jukjeon) va Cheonan shahrida.",
     "ru": "Частный университет с двумя кампусами: в Ёнине рядом с Сеулом (Чукчон) и в Чхонане.",
-    "en": "Private university with two campuses: Jukjeon in Yongin, next to Seoul, and Cheonan."
+    "en": "A private university with two campuses: Jukjeon in Yongin, next to Seoul, and Cheonan."
   },
   "accept": {"high": false},
   "sources": [
@@ -53,7 +53,7 @@
       "tests_required": false,
       "tests_note": {
         "uz": "TOPIK 3 bo'lmasa, faqat universitetning o'zida yozma imtihon topshira oladiganlar ariza bera oladi.",
-        "ru": "Без TOPIK 3 подать заявление могут только те, кто сможет сдать письменный экзамен в самом университете.",
+        "ru": "Без TOPIK 3 подать заявку могут только те, кто сможет сдать письменный экзамен в самом университете.",
         "en": "Without TOPIK 3 you can apply only if you can sit the written exam at the university itself."
       },
       "school_years": 12,

@@ -1,7 +1,7 @@
 // Finding a university by the way a student in Uzbekistan types its name:
 // "yonsey", "Йонсей", "vusong", "우송", with a letter wrong here and there.
 import type { University } from './catalog.ts';
-import { COUNTRIES } from './names.ts';
+import { COUNTRIES, type Country } from './names.ts';
 
 const CYRILLIC: Record<string, string> = {
   а: 'a', б: 'b', в: 'v', г: 'g', д: 'd', е: 'e', ё: 'yo', ж: 'j', з: 'z', и: 'i', й: 'y', к: 'k', л: 'l', м: 'm', н: 'n', о: 'o', п: 'p',
@@ -22,7 +22,7 @@ export function fold(s: string) {
     .replace(/ł/g, 'l')
     .replace(/kh|x/g, 'h')
     .replace(/ph/g, 'f')
-    .replace(/dj|dzh/g, 'j')
+    .replace(/dj|dzh|chj|zh/g, 'j') // «Сечжон», «Тэджон»
     .replace(/oo|ou/g, 'u')
     .replace(/ee/g, 'i')
     .replace(/w/g, 'v')
@@ -32,6 +32,12 @@ export function fold(s: string) {
 }
 
 const words = (s: string) => fold(s).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+
+/** What people also call these places. */
+const COUNTRY_TOO: Partial<Record<Country, string>> = {
+  KR: 'koreys korean корейский', US: 'usa сша amerika american американский', GB: 'uk angliya england английский', DE: 'olmoniya немецкий german',
+};
+const CITY_TOO: Record<string, string> = { Daejeon: 'tejon taejon', Daegu: 'tegu taegu', Busan: 'pusan', Incheon: 'inchxon', Gwangju: 'kvanju' };
 
 /** Letters to change, add, drop or swap to turn one word into the other; stops counting above `max`. */
 function distance(a: string, b: string, max: number) {
@@ -54,7 +60,7 @@ function distance(a: string, b: string, max: number) {
 function wordScore(q: string, w: string) {
   if (q === w) return 5;
   if (w.startsWith(q)) return 4;
-  if (q.length >= 3 && w.includes(q)) return 3;
+  if (q.length >= 4 && w.includes(q)) return 3;
   const max = q.length >= 8 ? 2 : q.length >= 5 ? 1 : 0;
   if (max && distance(q, w, max) <= max) return 2;
   if (max && w.length > q.length && distance(q, w.slice(0, q.length), max) <= 1) return 1;
@@ -69,29 +75,32 @@ const wordsOf = (u: Findable) => {
     hit = {
       // Everyone writes "university" in their own language.
       names: [...words([u.name, u.name_local ?? '', u.slug, ...u.aliases].join(' ')), ...words('universitet университет universitеti')],
-      places: words([u.city, ...(COUNTRIES[u.country]?.names ?? [])].join(' ')),
+      places: words([u.city, CITY_TOO[u.city] ?? '', ...(COUNTRIES[u.country]?.names ?? []), COUNTRY_TOO[u.country] ?? ''].join(' ')),
     };
     index.set(u, hit);
   }
   return hit;
 };
 
-/** Every word typed must be found; names count for more than places. The best match first. */
+/** Every word typed must be found; names count for more than places. The best match first, and guesses at a wrong letter only when nothing is written that way. */
 export function findUniversities<T extends Findable>(query: string, list: T[]): T[] {
-  const typed = words(query);
+  // «Koreya universitetlari»: that they are universities goes without saying.
+  const typed = words(query).filter((w) => !/^(universit|vuz|oligoh)/.test(w));
   if (!typed.length) return list;
-  return list
-    .map((u) => {
-      const { names, places } = wordsOf(u);
-      let sum = 0;
-      for (const q of typed) {
-        const best = Math.max(0, ...names.map((w) => wordScore(q, w) * 2), ...places.map((w) => wordScore(q, w)));
-        if (!best) return { u, sum: 0 };
-        sum += best;
-      }
-      return { u, sum };
-    })
-    .filter((x) => x.sum > 0)
-    .sort((a, b) => b.sum - a.sum)
-    .map((x) => x.u);
+  const found = list.flatMap((u) => {
+    const { names, places } = wordsOf(u);
+    let sum = 0;
+    let guess = false;
+    for (const q of typed) {
+      const best = (list: string[]) => Math.max(0, ...list.map((w) => wordScore(q, w)));
+      const [name, place] = [best(names), best(places)];
+      if (!name && !place) return [];
+      // A country or a city written in full says more than the beginning of a name.
+      sum += Math.max(name * 2, place === 5 ? 9 : place);
+      guess ||= Math.max(name, place) < 3;
+    }
+    return [{ u, sum, guess }];
+  });
+  const sure = found.filter((x) => !x.guess);
+  return (sure.length ? sure : found).sort((a, b) => b.sum - a.sum).map((x) => x.u);
 }

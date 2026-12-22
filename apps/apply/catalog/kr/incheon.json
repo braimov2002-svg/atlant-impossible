@@ -26,7 +26,7 @@
   "about": {
     "uz": "Incheon shahridagi davlat universiteti, Songdo tumanida joylashgan.",
     "ru": "Государственный университет в Инчхоне, находится в районе Сонгдо.",
-    "en": "National university in Incheon, in the Songdo district."
+    "en": "A national university in Incheon, in the Songdo district."
   },
   "accept": {"high": false},
   "sources": [
@@ -73,8 +73,8 @@
       "scholarship": null,
       "notes": {
         "uz": "Ma'lumotlar 2023–2026-yilgi qo'llanmalardan. 2027-yil mart qabuli haqidagi e'lon 2026-yil 1-sentabrda chiqqan: muddatlar, narx va hujjatlarni admission.inu.ac.kr saytidan tekshiring. 2026-yil mart qabulida hujjatlar 13-fevralgacha olingan, shuning uchun 2027-yil mart qabuli hali ochiq bo'lishi mumkin: tezroq bilib oling. Ota-onaning hech biri Koreya fuqarosi bo'lmasligi kerak. Onlayn ariza chop etilib, hujjatlar bilan birga pochta orqali yoki shaxsan topshiriladi. Ijro san'ati yo'nalishiga video yuboriladi.",
-        "ru": "Данные из руководств 2023–2026 годов. Объявление о наборе на март 2027 года вышло 1 сентября 2026 года: сроки, цену и документы проверьте на admission.inu.ac.kr. На март 2026 года документы принимали до 13 февраля, поэтому набор на март 2027 года ещё может быть открыт: узнайте поскорее. Никто из родителей не должен быть гражданином Кореи. Онлайн-заявление распечатывают и вместе с документами отправляют почтой или сдают лично. На исполнительские искусства присылают видео.",
-        "en": "Taken from the 2023-2026 guides. The notice for March 2027 came out on 1 September 2026: check the dates, price and documents at admission.inu.ac.kr. For March 2026 papers were taken until 13 February, so March 2027 may still be open: find out soon. Neither parent may be a Korean citizen. The online application is printed and sent by post or handed in with the documents. Performing arts applicants send a video."
+        "ru": "Данные из руководств 2023–2026 годов. Объявление о наборе на март 2027 года вышло 1 сентября 2026 года: сроки, цену и документы проверьте на admission.inu.ac.kr. На март 2026 года документы принимали до 13 февраля, поэтому набор на март 2027 года ещё может быть открыт: узнайте поскорее. Никто из родителей не должен быть гражданином Кореи. Онлайн-заявку распечатывают и вместе с документами отправляют почтой или сдают лично. На исполнительские искусства присылают видео.",
+        "en": "Taken from the 2023–2026 guides. The notice for March 2027 came out on 1 September 2026: check the dates, price and documents at admission.inu.ac.kr. For March 2026 papers were taken until 13 February, so March 2027 may still be open: find out soon. Neither parent may be a Korean citizen. The online application is printed and sent by post or handed in with the documents. Performing arts applicants send a video."
       },
       "confidence": "secondary"
     }

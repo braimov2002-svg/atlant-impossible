@@ -26,7 +26,7 @@
   "qs_rank": null,
   "about": {
     "uz": "Janubiy Koreyaning Busan shahridagi davlat (milliy) universiteti. Asosiy kampusi Busanning Geumjeong tumanida.",
-    "ru": "Государственный (национальный) университет в городе Пусан, Южная Корея. Главный кампус находится в районе Кымджонгу.",
+    "ru": "Государственный (национальный) университет в городе Пусан, Южная Корея. Главный кампус находится в районе Кымджон.",
     "en": "A national (state) university in Busan, South Korea. The main campus is in the Geumjeong district."
   },
   "accept": {
@@ -173,7 +173,7 @@
       "name": {
         "uz": "Bakalavr, koreys tilida",
         "ru": "Бакалавриат на корейском языке",
-        "en": "Bachelor's, taught in Korean"
+        "en": "Bachelor's, Korean track"
       },
       "teach": [
         "ko"
@@ -298,9 +298,9 @@
           "required": true,
           "original": true,
           "note": {
-            "uz": "Kamida 16 000 000 von, talaba, otasi yoki onasi nomida, topshirishdan oldingi 30 kun ichida olingan. Universitet saytida esa 18 000 AQSh dollari yozilgan, topshirishdan oldin aniqlang.",
-            "ru": "Не меньше 16 000 000 вон на имя студента, отца или матери, выдана не раньше чем за 30 дней до подачи. На сайте университета указано 18 000 долларов США, уточните сумму до подачи.",
-            "en": "At least KRW 16,000,000 in the name of the applicant, father or mother, issued within 30 days before submission. The university's website says USD 18,000, so check the amount before you apply."
+            "uz": "Kamida 16 mln von, talaba, otasi yoki onasi nomida, topshirishdan oldingi 30 kun ichida olingan. Universitet saytida esa 18 000 AQSh dollari yozilgan, topshirishdan oldin aniqlang.",
+            "ru": "Не меньше 16 млн вон на имя студента, отца или матери, выдана не раньше чем за 30 дней до подачи. На сайте университета указано 18 000 долларов США, уточните сумму до подачи.",
+            "en": "At least KRW 16 million in the name of the applicant, father or mother, issued within 30 days before submission. The university's website says $18,000, so check the amount before you apply."
           }
         },
         {
@@ -345,8 +345,8 @@
       },
       "notes": {
         "uz": "Talablar 2026-yil kuzgi qabul qo'llanmasidan. Narx: gumanitar va ijtimoiy yo'nalishlar 2 069 000 von, muhandislik 2 932 000 von; hamshiralik va san'at narxini qo'llanmadan tekshiring. Chet eldagilar bilan suhbat telefon yoki Zoom orqali. 2027-yil mart sanalari boshqa qabul turi qo'llanmasidan olingan, shuning uchun taxminiy.",
-        "ru": "Требования из руководства набора осени 2026. Цена: гуманитарные и социальные – 2 069 000 вон, инженерные – 2 932 000 вон; цену сестринского дела и искусства смотрите в руководстве. Интервью с теми, кто за границей, – по телефону или в Zoom. Даты на март 2027 взяты из руководства другого вида приёма, поэтому примерные.",
-        "en": "Requirements are from the Fall 2026 guide. Price: humanities and social sciences KRW 2,069,000, engineering KRW 2,932,000; check the guide for nursing and arts. Applicants abroad are interviewed by phone or Zoom. The March 2027 dates come from the guide of another admission track, so they are approximate."
+        "ru": "Требования взяты из руководства на осень 2026 года. Цена: гуманитарные и социальные – 2 069 000 вон, инженерные – 2 932 000 вон; цену сестринского дела и искусства смотрите в руководстве. Собеседование с теми, кто за границей, проводят по телефону или в Zoom. Даты на март 2027 года взяты из руководства другого вида приёма, поэтому примерные.",
+        "en": "Requirements are from the autumn 2026 guide. Price: humanities and social sciences KRW 2,069,000, engineering KRW 2,932,000; check the guide for nursing and arts. Applicants abroad are interviewed by phone or Zoom. The March 2027 dates come from the guide of another admission track, so they are approximate."
       },
       "confidence": "official"
     },
@@ -355,8 +355,8 @@
       "level": "bachelor",
       "name": {
         "uz": "Bakalavr, ingliz tilida (Global Studies)",
-        "ru": "Бакалавриат на английском (Global Studies)",
-        "en": "Bachelor's in English (Global Studies)"
+        "ru": "Бакалавриат на английском языке (Global Studies)",
+        "en": "Bachelor's, English track (Global Studies)"
       },
       "teach": [
         "en"
@@ -467,9 +467,9 @@
           "required": true,
           "original": true,
           "note": {
-            "uz": "Kamida 16 000 000 von, talaba, otasi yoki onasi nomida, topshirishdan oldingi 30 kun ichida olingan. Universitet saytida esa 18 000 AQSh dollari yozilgan, topshirishdan oldin aniqlang.",
-            "ru": "Не меньше 16 000 000 вон на имя студента, отца или матери, выдана не раньше чем за 30 дней до подачи. На сайте университета указано 18 000 долларов США, уточните сумму до подачи.",
-            "en": "At least KRW 16,000,000 in the name of the applicant, father or mother, issued within 30 days before submission. The university's website says USD 18,000, so check the amount before you apply."
+            "uz": "Kamida 16 mln von, talaba, otasi yoki onasi nomida, topshirishdan oldingi 30 kun ichida olingan. Universitet saytida esa 18 000 AQSh dollari yozilgan, topshirishdan oldin aniqlang.",
+            "ru": "Не меньше 16 млн вон на имя студента, отца или матери, выдана не раньше чем за 30 дней до подачи. На сайте университета указано 18 000 долларов США, уточните сумму до подачи.",
+            "en": "At least KRW 16 million in the name of the applicant, father or mother, issued within 30 days before submission. The university's website says $18,000, so check the amount before you apply."
           }
         },
         {
@@ -510,8 +510,8 @@
       "scholarship": null,
       "notes": {
         "uz": "Talablar 2026-yil kuzgi qabul qo'llanmasidan. Bu yo'nalish uchun aniq narxni qo'llanmadan tekshiring. Hamma darslar ingliz tilida ekani manbalarda aniq aytilmagan, universitetdan so'rang. 2027-yil mart sanalari boshqa qabul turi qo'llanmasidan olingan, shuning uchun taxminiy.",
-        "ru": "Требования из руководства набора осени 2026. Точную цену этого направления смотрите в руководстве. В источниках прямо не сказано, что все занятия на английском, уточните в университете. Даты на март 2027 взяты из руководства другого вида приёма, поэтому примерные.",
-        "en": "Requirements are from the Fall 2026 guide. Check the guide for the exact price of this department. The sources do not say outright that all classes are in English, so ask the university. The March 2027 dates come from the guide of another admission track, so they are approximate."
+        "ru": "Требования взяты из руководства на осень 2026 года. Точную цену этого направления смотрите в руководстве. В источниках прямо не сказано, что все занятия на английском, уточните в университете. Даты на март 2027 года взяты из руководства другого вида приёма, поэтому примерные.",
+        "en": "Requirements are from the autumn 2026 guide. Check the guide for the exact price of this department. The sources do not say outright that all classes are in English, so ask the university. The March 2027 dates come from the guide of another admission track, so they are approximate."
       },
       "confidence": "official"
     },
@@ -519,9 +519,9 @@
       "code": "master",
       "level": "master",
       "name": {
-        "uz": "Magistratura (umumiy)",
-        "ru": "Магистратура (общая)",
-        "en": "Master's (general graduate school)"
+        "uz": "Magistratura (General Graduate School)",
+        "ru": "Магистратура (General Graduate School)",
+        "en": "Master's (General Graduate School)"
       },
       "teach": [
         "ko",
@@ -568,7 +568,7 @@
       "tests_required": true,
       "tests_note": {
         "uz": "TOPIK yoki ingliz tili sertifikatidan bittasi yetadi. Ayrim kafedralar ko'proq so'raydi, masalan biznes boshqaruvi TOPIK 5.",
-        "ru": "Достаточно одного: TOPIK или сертификат по английскому. Некоторые кафедры требуют больше, например бизнес-администрирование – TOPIK 5.",
+        "ru": "Достаточно одного: TOPIK или сертификат по английскому. Некоторые кафедры требуют больше, например бизнес-администрирование — TOPIK 5.",
         "en": "One is enough: TOPIK or an English certificate. Some departments ask for more, for example business administration asks for TOPIK 5."
       },
       "funds": null,
@@ -619,13 +619,13 @@
       "interview": "",
       "scholarship": {
         "uz": "2026-yil bahorgi qo'llanmaga ko'ra TOPIK 4 va undan yuqori bo'lsa, o'qish haqining yarmi qoplanadi.",
-        "ru": "По руководству весны 2026: при TOPIK 4 и выше покрывают половину платы за учёбу.",
-        "en": "According to the Spring 2026 guide, TOPIK 4 or higher covers half of the tuition."
+        "ru": "По руководству на весну 2026 года при TOPIK 4 и выше покрывают половину платы за учёбу.",
+        "en": "According to the spring 2026 guide, TOPIK 4 or higher covers half of the tuition."
       },
       "notes": {
-        "uz": "Birinchi semestrda yana 181 000 von qabul to'lovi bor. Narx: gumanitar va ijtimoiy yo'nalishlar 2 652 000 von, muhandislik 3 799 000 von. Boshqa fakultetlar narxini va hujjatlarning to'liq ro'yxatini qo'llanmadan tekshiring. Til talablari 2026-yil bahorgi qo'llanmadan.",
-        "ru": "В первом семестре добавляется вступительный взнос 181 000 вон. Цена: гуманитарные и социальные – 2 652 000 вон, инженерные – 3 799 000 вон. Цену других факультетов и полный список документов смотрите в руководстве. Языковые требования из руководства весны 2026.",
-        "en": "The first semester adds an admission fee of KRW 181,000. Price: humanities and social sciences KRW 2,652,000, engineering KRW 3,799,000. See the guide for the prices of other colleges and the full list of documents. The language requirements are from the Spring 2026 guide."
+        "uz": "Birinchi semestrda yana 181 000 von kirish to'lovi bor. Narx: gumanitar va ijtimoiy yo'nalishlar 2 652 000 von, muhandislik 3 799 000 von. Boshqa fakultetlar narxini va hujjatlarning to'liq ro'yxatini qo'llanmadan tekshiring. Til talablari 2026-yil bahorgi qo'llanmadan.",
+        "ru": "В первом семестре добавляется вступительный взнос 181 000 вон. Цена: гуманитарные и социальные – 2 652 000 вон, инженерные – 3 799 000 вон. Цену других факультетов и полный список документов смотрите в руководстве. Языковые требования взяты из руководства на весну 2026 года.",
+        "en": "The first semester adds an admission fee of KRW 181,000. Price: humanities and social sciences KRW 2,652,000, engineering KRW 3,799,000. See the guide for the prices of other colleges and the full list of documents. The language requirements are from the spring 2026 guide."
       },
       "confidence": "official"
     }

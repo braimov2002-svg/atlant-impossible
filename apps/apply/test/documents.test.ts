@@ -92,7 +92,7 @@ describe('uploading', () => {
     const docs = await list(s.c);
     expect(ids(docs)).toEqual([passport, paper, stamp, english, extra]);
     expect(docs[0]).toEqual({
-      id: passport, type: 'passport', part: 'main', lang: '', status: 'uploaded', reason: '', expires_on: '2031-05-06', title: '',
+      id: passport, type: 'passport', part: 'main', lang: '', about: '', status: 'uploaded', reason: '', expires_on: '2031-05-06', title: '',
       name: 'Mening pasportim.pdf', mime: 'application/pdf', size: 700, created_at: expect.any(String), reviewed_at: null, used: 0, by_staff: false,
     });
     expect(docs[1].title).toHaveLength(120);
@@ -238,13 +238,23 @@ describe('uploading', () => {
     const big = (c: Client, student: number, ip = '192.0.2.77') =>
       c('POST', '/documents', upload({ file: pdf(1.5 * MB), type: 'other', ...(c === staff.c ? { student: String(student) } : {}) }), { 'cf-connecting-ip': ip });
     expect((await big(s.c, s.id)).status).toBe(200);
-    expect(await many(`SELECT n FROM attempts WHERE key LIKE 'bytes:%' AND n = 2`)).toHaveLength(1);
-    await sql(`UPDATE attempts SET n = 199 WHERE key LIKE 'bytes:%'`);
-    expect(await big(someone.c, someone.id)).toEqual(refused(429, 'too_many'));
+    expect(await many(`SELECT n FROM attempts WHERE key LIKE 'bytes:%' AND n = 1536`)).toHaveLength(1);
+    await sql(`UPDATE attempts SET n = 199 * 1024 WHERE key LIKE 'bytes:%'`);
+    expect(await big(someone.c, someone.id)).toEqual(refused(429, 'day_full'));
     expect((await big(staff.c, someone.id)).status).toBe(200);
     expect((await big(someone.c, someone.id, '192.0.2.78')).status).toBe(200);
     expect(await filesOf(someone.id)).toHaveLength(2);
     await sql(`DELETE FROM attempts WHERE key LIKE 'bytes:%'`);
+  });
+
+  it('what came by mail does not take the room of the papers, and their own scan under ours goes with their next one', async () => {
+    const s = await learner();
+    await sql(`INSERT INTO files (user_id, name, mime, size, parts, uploaded_by) VALUES (?, 'x.pdf', 'application/pdf', ?, 1, NULL)`, s.id, 40 * MB);
+    const own = await put(s.c, 'passport');
+    const ours = await put(staff.c, 'passport', { student: String(s.id) });
+    expect((await many('SELECT id FROM documents WHERE user_id = ? ORDER BY id', s.id)).map((d) => d.id)).toEqual([own, ours]);
+    const next = await put(s.c, 'passport');
+    expect((await many('SELECT id FROM documents WHERE user_id = ?', s.id)).map((d) => d.id)).toEqual([next]);
   });
 
   it('files leave the last part of the database to everything else', async () => {

@@ -430,7 +430,7 @@ describe('one student', () => {
     expect(ids(d.apps).sort()).toEqual([id, draft].sort());
     expect(ids(d.documents)).toEqual([now, photo]);
     expect(d.documents.find((x) => x.id === now)).toEqual({
-      id: now, type: 'passport', part: 'main', lang: '', status: 'verified', reason: '', expires_on: '2034-01-31', title: '', name: 'passport.pdf',
+      id: now, type: 'passport', part: 'main', lang: '', about: '', status: 'verified', reason: '', expires_on: '2034-01-31', title: '', name: 'passport.pdf',
       mime: 'application/pdf', size: 14, created_at: expect.any(String), reviewed_at: '2026-12-01 10:00:00', used: 1, by_staff: false,
     });
     expect(d.documents.find((x) => x.id === photo)).toMatchObject({ title: 'Rasm', used: 0 });

@@ -63,12 +63,13 @@ if (typeof window !== 'undefined') {
   if (!history.state) history.replaceState({ n: 0 }, '');
   window.addEventListener('popstate', async (e) => {
     const n = (e.state?.n ?? 0) as number;
+    // Back where one was, after choosing to stay: there is nothing to ask.
+    if (n === at && location.pathname + location.search === here) return;
     if (guard && !(await guard())) {
       history.go(at - n);
       return;
     }
     guard = null;
-    if (n === at && location.pathname + location.search === here) return;
     spots.set(at, window.scrollY);
     at = n;
     here = location.pathname + location.search;

@@ -35,7 +35,7 @@
   "about": {
     "uz": "Seuldan janubdagi Asan shahrida joylashgan xususiy universitet. Gumanitar va ijtimoiy fanlar, muhandislik, san'at, sog'liq va sport yo'nalishlari hamda o'zining koreys tili instituti bor.",
     "ru": "Частный университет в городе Асан, к югу от Сеула. Есть гуманитарные и социальные науки, инженерия, искусство, здоровье и спорт, а также свой институт корейского языка.",
-    "en": "Private university in Asan, a city south of Seoul. It teaches humanities, social sciences, engineering, arts, health and sport, and has its own Korean Language Institute."
+    "en": "A private university in Asan, a city south of Seoul. It teaches humanities, social sciences, engineering, arts, health and sport, and has its own Korean Language Institute."
   },
   "accept": {"high": false},
   "flags": ["ieqas_degree", "ieqas_language"],
@@ -171,8 +171,8 @@
       "interview": "",
       "scholarship": null,
       "notes": {
-        "uz": "Narx 2026-yil qoidalaridan, o'zgarishi mumkin. Yangi talaba bir marta yana 100 000 von qabul to'lovi to'laydi. Sug'urta alohida: qo'llanmada 12 oyga 100 000 von, saytda 120 000 von deyilgan. Bir semestr 10 hafta, haftada 5 kun, 200 soat; darsliklar taxminan 50 000 von. 2027-yil sanalarini topmadik: bu yerda 2026-yil sanalari bir yilga surilgan. Viza ishlarini semestrdan kamida 2 oy oldin boshlang.",
-        "ru": "Цена из правил 2026 года, может измениться. Новые студенты один раз платят ещё 100 000 вон за зачисление. Страховка отдельно: в правилах 100 000 вон за 12 месяцев, на сайте 120 000. Семестр: 10 недель, 5 дней в неделю, 200 часов; учебники около 50 000 вон. Дат на 2027 год мы не нашли: здесь даты 2026 года, сдвинутые на год. Оформление визы начинайте минимум за 2 месяца до начала.",
+        "uz": "Narx 2026-yil qoidalaridan, o'zgarishi mumkin. Yangi talaba bir marta yana 100 000 von kirish to'lovi to'laydi. Sug'urta alohida: qo'llanmada 12 oyga 100 000 von, saytda 120 000 von deyilgan. Bir semestr 10 hafta, haftada 5 kun, 200 soat; darsliklar taxminan 50 000 von. 2027-yil sanalarini topmadik: bu yerda 2026-yil sanalari bir yilga surilgan. Viza ishlarini semestrdan kamida 2 oy oldin boshlang.",
+        "ru": "Цена из правил 2026 года, может измениться. Новые студенты один раз платят ещё вступительный взнос, 100 000 вон. Страховка отдельно: в правилах 100 000 вон за 12 месяцев, на сайте 120 000. Семестр: 10 недель, 5 дней в неделю, 200 часов; учебники около 50 000 вон. Дат на 2027 год мы не нашли: здесь даты 2026 года, сдвинутые на год. Оформление визы начинайте минимум за 2 месяца до начала.",
         "en": "The price is from the 2026 guide and may change. New students also pay a one-time KRW 100,000 admission fee. Insurance is extra: KRW 100,000 for 12 months in the guide, 120,000 on the site. A term is 10 weeks, 5 days a week, 200 hours; textbooks are about KRW 50,000. We did not find the 2027 dates: these are the 2026 ones moved by a year. Start the visa paperwork at least 2 months before the term."
       },
       "confidence": "official"
@@ -202,10 +202,10 @@
           "required": true,
           "apostille": true,
           "translate": ["ko", "en"],
-          "original": true,
+          "original": "after",
           "note": {
             "uz": "Ariza onlayn topshiriladi, asl hujjatlarni faqat qabul qilinganlar pochta orqali yoki shaxsan beradi. Apostil o'rniga konsullik tasdig'i ham bo'ladi, tarjima notarial. Muddatida berilmasa, qabul bekor qilinishi mumkin. Hujjatlar qaytarilmaydi.",
-            "ru": "Подают онлайн, оригиналы сдают по почте или лично только зачисленные. Вместо апостиля подходит консульское заверение, перевод нотариальный. Не сдадите в срок, зачисление могут отменить. Документы не возвращают.",
+            "ru": "Подают онлайн, оригиналы сдают по почте или лично только зачисленные. Вместо апостиля подходит консульское заверение, перевод нотариальный. Не сдадите в срок — зачисление могут отменить. Документы не возвращают.",
             "en": "You apply online; only admitted students hand in the originals, by post or in person. Consular confirmation can replace the apostille; the translation must be notarised. If they are late, admission can be cancelled. Papers are not returned."
           }
         },
@@ -225,7 +225,7 @@
           "translate": ["ko", "en"],
           "note": {
             "uz": "Unda siz va ota-onangizning fuqaroligi hamda qarindoshligingiz ko'rinishi kerak. O'rniga oila tarkibi haqida ma'lumotnoma ham bo'ladi. Tarjima notarial.",
-            "ru": "Должны быть видны гражданство ваше и родителей и родство. Вместо него подходит справка о составе семьи. Перевод нотариальный.",
+            "ru": "В нём должны быть видны ваше гражданство, гражданство родителей и родство. Вместо него подходит справка о составе семьи. Перевод нотариальный.",
             "en": "It must show the nationality of you and your parents and that you are their child. A family certificate is accepted instead. The translation must be notarised."
           }
         },
@@ -250,7 +250,7 @@
         {
           "type": "bank_statement",
           "required": true,
-          "original": true,
+          "original": "after",
           "note": {
             "uz": "Kamida 16 mln von (universitetning koreys tili institutini bitirganlarga 8 mln), 30 kundan eski bo'lmasin. Chet eldan ariza bilan birga berish mumkin. Qo'llanmada Koreya bankidagi o'z hisobingiz haqida yozilgan: O'zbekistondan qaysi hisob to'g'ri kelishini so'rang.",
             "ru": "Не менее 16 млн вон (8 млн для выпускников языкового института университета), справка не старше 30 дней. Из-за границы её можно подать вместе с заявкой. В правилах говорится о своём счёте в корейском банке: спросите, какой счёт подойдёт из Узбекистана.",
@@ -273,7 +273,7 @@
       },
       "notes": {
         "uz": "Narx 2026-yil mart uchun, o'zgarishi mumkin: gumanitar va ijtimoiy fanlar 3 724 850 von, tabiiy fanlar va sport 4 273 225, muhandislik, san'at va sog'liq 4 582 775. 2027-yil mart sanalarini topmadik: universitetning Admission sahifasida 2027-yil qo'llanmasi bor, lekin uni ocha olmadik. Qo'llanmada xorijliklar jadvaldan tashqari yil davomida ham qabul qilinishi yozilgan: universitetdan so'rang. Sentabr sanalari 2026-yilnikidan bir yilga surilgan. Maktab o'rniga GED kabi imtihon guvohnomasi o'tmaydi, ikki fuqaroligi borlar topshira olmaydi. Hujjatlar ro'yxati to'liq emas.",
-        "ru": "Цена на март 2026 года, может измениться: гуманитарные и социальные науки 3 724 850 вон, естественные науки и спорт 4 273 225, инженерия, искусство и здоровье 4 582 775. Дат на март 2027 года мы не нашли: на странице Admission университета есть правила на 2027 год, но открыть их не удалось. По правилам иностранцев принимают и вне графика, весь год: спросите университет. Даты сентября сдвинуты на год с 2026-го. Свидетельства по экзамену вроде GED вместо школы не принимают, люди с двойным гражданством подавать не могут. Список документов неполный.",
+        "ru": "Цена на март 2026 года, может измениться: гуманитарные и социальные науки 3 724 850 вон, естественные науки и спорт 4 273 225, инженерия, искусство и здоровье 4 582 775. Дат на март 2027 года мы не нашли: на странице Admission университета есть правила на 2027 год, но открыть их не удалось. По правилам иностранцев принимают и вне графика, весь год: спросите университет. Даты сентября сдвинуты на год с 2026-го. Свидетельства по экзамену вроде GED вместо школы не принимают, люди с двойным гражданством подать заявку не могут. Список документов неполный.",
         "en": "The price is for March 2026 and may change: humanities and social sciences KRW 3,724,850, science and sport 4,273,225, engineering, arts and health 4,582,775. We did not find the March 2027 dates: the university's Admission page lists a 2027 guide, but we could not open it. The guide says foreigners are also admitted all year round, outside the calendar: ask the university. The September dates are those of 2026 moved by a year. Equivalency exams such as GED are not accepted instead of school, and dual nationals cannot apply. The document list is not complete."
       },
       "confidence": "official"
@@ -309,10 +309,10 @@
           "required": true,
           "apostille": true,
           "translate": ["ko", "en"],
-          "original": true,
+          "original": "after",
           "note": {
             "uz": "Ariza onlayn topshiriladi, asl hujjatlarni faqat qabul qilinganlar pochta orqali yoki shaxsan beradi. Apostil o'rniga konsullik tasdig'i ham bo'ladi, tarjima notarial. Muddatida berilmasa, qabul bekor qilinishi mumkin. Hujjatlar qaytarilmaydi.",
-            "ru": "Подают онлайн, оригиналы сдают по почте или лично только зачисленные. Вместо апостиля подходит консульское заверение, перевод нотариальный. Не сдадите в срок, зачисление могут отменить. Документы не возвращают.",
+            "ru": "Подают онлайн, оригиналы сдают по почте или лично только зачисленные. Вместо апостиля подходит консульское заверение, перевод нотариальный. Не сдадите в срок — зачисление могут отменить. Документы не возвращают.",
             "en": "You apply online; only admitted students hand in the originals, by post or in person. Consular confirmation can replace the apostille; the translation must be notarised. If they are late, admission can be cancelled. Papers are not returned."
           }
         },
@@ -332,7 +332,7 @@
           "translate": ["ko", "en"],
           "note": {
             "uz": "Unda siz va ota-onangizning fuqaroligi hamda qarindoshligingiz ko'rinishi kerak. O'rniga oila tarkibi haqida ma'lumotnoma ham bo'ladi. Tarjima notarial.",
-            "ru": "Должны быть видны гражданство ваше и родителей и родство. Вместо него подходит справка о составе семьи. Перевод нотариальный.",
+            "ru": "В нём должны быть видны ваше гражданство, гражданство родителей и родство. Вместо него подходит справка о составе семьи. Перевод нотариальный.",
             "en": "It must show the nationality of you and your parents and that you are their child. A family certificate is accepted instead. The translation must be notarised."
           }
         },
@@ -349,7 +349,7 @@
         {
           "type": "bank_statement",
           "required": true,
-          "original": true,
+          "original": "after",
           "note": {
             "uz": "Kamida 16 mln von (universitetning koreys tili institutini bitirganlarga 8 mln), 30 kundan eski bo'lmasin. Chet eldan ariza bilan birga berish mumkin. Qo'llanmada Koreya bankidagi o'z hisobingiz haqida yozilgan: O'zbekistondan qaysi hisob to'g'ri kelishini so'rang.",
             "ru": "Не менее 16 млн вон (8 млн для выпускников языкового института университета), справка не старше 30 дней. Из-за границы её можно подать вместе с заявкой. В правилах говорится о своём счёте в корейском банке: спросите, какой счёт подойдёт из Узбекистана.",
@@ -371,8 +371,8 @@
         "en": "40% or 50% off the first semester, depending on your English score. The site names IELTS 5.5 or TOEFL 80 for 50%, but its table may be old: ask the university."
       },
       "notes": {
-        "uz": "Narx umumiy jadvaldan, 2026-yil mart uchun; ingliz tilidagi yo'nalishlarga alohida narx topilmadi, o'zgarishi mumkin. 2027-yil mart sanalarini topmadik: universitetning Admission sahifasida 2027-yil qo'llanmasi bor, lekin uni ocha olmadik. Qo'llanmada xorijliklar jadvaldan tashqari yil davomida ham qabul qilinishi yozilgan: universitetdan so'rang. Sentabr sanalari 2026-yilnikidan bir yilga surilgan. Maktab o'rniga GED kabi imtihon guvohnomasi o'tmaydi, ikki fuqaroligi borlar topshira olmaydi. Hujjatlar ro'yxati to'liq emas.",
-        "ru": "Цена из общей таблицы на март 2026 года; отдельной цены для английского потока мы не нашли, она может измениться. Дат на март 2027 года мы не нашли: на странице Admission университета есть правила на 2027 год, но открыть их не удалось. По правилам иностранцев принимают и вне графика, весь год: спросите университет. Даты сентября сдвинуты на год с 2026-го. Свидетельства по экзамену вроде GED вместо школы не принимают, люди с двойным гражданством подавать не могут. Список документов неполный.",
+        "uz": "Narx umumiy jadvaldan, 2026-yil mart uchun; ingliz tilidagi yo'nalishlarga alohida narx topilmadi. Narx o'zgarishi mumkin. 2027-yil mart sanalarini topmadik: universitetning Admission sahifasida 2027-yil qo'llanmasi bor, lekin uni ocha olmadik. Qo'llanmada xorijliklar jadvaldan tashqari yil davomida ham qabul qilinishi yozilgan: universitetdan so'rang. Sentabr sanalari 2026-yilnikidan bir yilga surilgan. Maktab o'rniga GED kabi imtihon guvohnomasi o'tmaydi, ikki fuqaroligi borlar topshira olmaydi. Hujjatlar ro'yxati to'liq emas.",
+        "ru": "Цена из общей таблицы на март 2026 года; отдельной цены для программ на английском мы не нашли. Цена может измениться. Дат на март 2027 года мы не нашли: на странице Admission университета есть правила на 2027 год, но открыть их не удалось. По правилам иностранцев принимают и вне графика, весь год: спросите университет. Даты сентября сдвинуты на год с 2026-го. Свидетельства по экзамену вроде GED вместо школы не принимают, люди с двойным гражданством подать заявку не могут. Список документов неполный.",
         "en": "The price is from the general table for March 2026 and may change; we found no separate price for the English track. We did not find the March 2027 dates: the university's Admission page lists a 2027 guide, but we could not open it. The guide says foreigners are also admitted all year round, outside the calendar: ask the university. The September dates are those of 2026 moved by a year. Equivalency exams such as GED are not accepted instead of school, and dual nationals cannot apply. The document list is not complete."
       },
       "confidence": "official"
@@ -400,7 +400,7 @@
       ],
       "tests_required": null,
       "tests_note": {
-        "uz": "Ingliz tilidagi yo'nalishlarga IELTS 5.5, TOEFL 71 yoki New TEPS 326 yetadi, TOPIK kerak emas. TOPIK 4 koreys tili va adabiyoti uchun yozilgan; boshqa kafedralar darajasini topmadik, universitetdan so'rang.",
+        "uz": "Ingliz tilidagi yo'nalishlarga IELTS 5.5, TOEFL 71 yoki New TEPS 326 yetadi, TOPIK kerak emas. TOPIK 4 koreys tili va adabiyoti uchun yozilgan; boshqa kafedralar uchun kerakli darajani topmadik, universitetdan so'rang.",
         "ru": "Для программ на английском достаточно IELTS 5.5, TOEFL 71 или New TEPS 326, TOPIK не нужен. TOPIK 4 указан для корейского языка и литературы; уровень для других кафедр мы не нашли, спросите университет.",
         "en": "English-taught programmes need IELTS 5.5, TOEFL 71 or New TEPS 326, and no TOPIK. TOPIK 4 is stated for Korean Language and Literature; we did not find the level for other departments, so ask the university."
       },

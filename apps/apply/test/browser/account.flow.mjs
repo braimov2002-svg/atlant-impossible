@@ -10,6 +10,8 @@ const pretend = (p, features) =>
   });
 const field = (p, label) => p.page.getByLabel(label).first();
 const inFocus = (p) => p.page.evaluate(() => document.activeElement?.getAttribute('type') ?? document.activeElement?.tagName);
+/** The page has become its next one: a screen reader has to go on from the new heading. */
+const headed = (p, title) => p.page.waitForFunction((x) => document.activeElement?.tagName === 'H1' && document.activeElement.textContent === x, title);
 
 export default {
   'a visitor signs up on the way to a page, puts mistakes right and comes back another day': async (t) => {
@@ -20,7 +22,7 @@ export default {
     await g.press('Ro‘yxatdan o‘tish');
     await g.at('/register');
     await g.sees('Shundan keyin so‘ragan sahifangiz ochiladi.');
-    await g.sees('Kamida 8 belgi');
+    await g.sees('Kamida 8 ta belgi');
     const email = anybody();
     await g.type('Ism va familiya', 'Malika Karimova');
     await g.type('Email', 'malika@');
@@ -41,16 +43,25 @@ export default {
     await g.sees('Bu parolni topish oson.');
     t.check((await inFocus(g)) === 'password', 'a password the server refuses should have the cursor');
     await g.type('Parol', t.PASSWORD);
-    await field(g, 'Parol').press('Enter');
+    let sent = 0;
+    g.page.on('request', (r) => r.url().endsWith('/api/auth/register') && sent++);
+    await g.ctx.setOffline(true);
+    await g.press('Ro‘yxatdan o‘tish');
+    await g.sees('Internetga ulanib bo‘lmadi.');
+    t.check((await field(g, 'Parol').inputValue()) === t.PASSWORD && (await g.page.getByRole('checkbox').isChecked()), 'the lost connection took the answers with it');
+    await g.ctx.setOffline(false);
+    sent = 0;
+    await g.page.getByRole('button', { name: 'Ro‘yxatdan o‘tish' }).dblclick();
     await g.at('/docs');
+    t.check(sent === 1, `signed up ${sent} times`);
 
-    await g.api('POST', '/auth/logout');
-    await g.open('/login');
-    await g.type('Email', ` ${email.toUpperCase()} `);
-    await g.type('Parol', t.PASSWORD);
-    await g.press('Kirish');
-    await g.at('/');
-    t.check((await g.api('GET', '/auth/state')).user.email === email, 'somebody else is signed in');
+    const later = await t.guest();
+    await later.open('/login');
+    await later.type('Email', ` ${email.toUpperCase()} `);
+    await later.type('Parol', t.PASSWORD);
+    await later.press('Kirish');
+    await later.at('/');
+    t.check((await later.api('GET', '/auth/state')).user.email === email, 'somebody else is signed in');
   },
 
   'an email that has an account already leads to signing in with it': async (t) => {
@@ -100,6 +111,17 @@ export default {
     await h.sees('5 daqiqadan keyin qayta urinib ko‘ring.');
   },
 
+  'an answer that breaks off on the way leaves a message and a way to try again': async (t) => {
+    const g = await t.guest();
+    await g.open('/login');
+    await g.page.route('**/api/auth/state', (route) => route.fulfill({ status: 200, contentType: 'application/json', body: '{"user":nu' }));
+    await g.page.reload();
+    await g.sees('Internetga ulanib bo‘lmadi.');
+    await g.page.unroute('**/api/auth/state');
+    await g.press('Qayta urinish');
+    await g.sees('Hisobingizga kiring');
+  },
+
   'a forgotten password: our staff give a link, it works once': async (t) => {
     t.allow(/^400 POST \/api\/auth\/reset/);
     const s = await t.student();
@@ -127,7 +149,7 @@ export default {
     await late.open(pathOf(link));
     await late.type('Yangi parol', 'yana-bir-parol');
     await late.press('Saqlash va kirish');
-    await late.sees('Havola endi ishlamaydi');
+    await headed(late, 'Havola endi ishlamaydi');
     await late.sees('+998 90 111 22 33');
     await late.press('Kirish sahifasiga qaytish');
     await late.at('/login');
@@ -146,7 +168,8 @@ export default {
     await g.open('/privacy');
     await g.press('Orqaga');
     await g.at('/welcome');
-    await g.press('Chiqish');
+    // The address is '/' for a moment before that as well.
+    await Promise.all([g.page.waitForResponse('**/api/auth/state'), g.press('Chiqish')]);
     await g.at('/');
 
     await g.open('/login');
@@ -157,7 +180,7 @@ export default {
     await g.page.getByRole('radio', { name: 'Русский' }).check();
     await g.sees('Прежде чем начать');
     await g.press('Продолжить');
-    await g.sees(/Чтобы продолжить/);
+    await g.sees('Поставьте галочку, чтобы продолжить.');
     await g.type('Имя и фамилия', 'Nodira Rahimova-Aliyeva');
     await g.page.getByRole('checkbox').check();
     await g.press('Продолжить');
@@ -185,10 +208,21 @@ export default {
     const g = await t.guest();
     await g.open('/register');
     await g.type('Ism va familiya', 'Malika Karimova');
-    const [terms] = await Promise.all([g.ctx.waitForEvent('page'), g.page.getByRole('link', { name: /Foydalanish shartlarini/ }).click()]);
+    await g.type('Email', 'malika@example.com');
+    await g.type('Parol', t.PASSWORD);
+    const agree = g.page.getByRole('checkbox');
+    await g.page.getByText('Shartlarga va shaxsiy').click({ position: { x: 12, y: 12 } });
+    t.check((await agree.isChecked()) && g.ctx.pages().length === 1, 'the words beside the box have to tick it and nothing else');
+    await agree.uncheck();
+    const [terms] = await Promise.all([g.ctx.waitForEvent('page'), g.page.getByRole('link', { name: /^Shartlar \(/ }).click()]);
     await terms.getByRole('heading', { name: 'Foydalanish shartlari' }).waitFor();
     await terms.close();
-    t.check((await field(g, 'Ism va familiya').inputValue()) === 'Malika Karimova' && !(await g.page.getByRole('checkbox').isChecked()), 'what was typed got lost');
+    t.check((await field(g, 'Parol').inputValue()) === t.PASSWORD && !(await agree.isChecked()), 'what was typed got lost');
+    // A phone short of memory drops the page while the text is being read.
+    await g.page.reload();
+    await g.ready();
+    t.check((await field(g, 'Ism va familiya').inputValue()) === 'Malika Karimova' && (await field(g, 'Email').inputValue()) === 'malika@example.com', 'name and email have to be typed again');
+    t.check((await field(g, 'Parol').inputValue()) === '', 'a password must not be kept');
 
     await g.open('/privacy');
     await g.press('Istagan payt ko‘rasiz, tuzatasiz yoki hammasini o‘chirasiz');
@@ -201,10 +235,16 @@ export default {
   },
 
   'Google stands first where it is switched on, and comes back with a reason when it did not work': async (t) => {
+    t.allow(/^401 POST \/api\/auth\/login/);
     const g = await t.guest();
     await pretend(g, { google: true });
     await g.open('/login?next=%2Fapps&error=google_denied');
     await g.sees('Google orqali kirish bekor qilindi.');
+    await g.type('Email', anybody());
+    await g.type('Parol', t.PASSWORD);
+    await g.press('Kirish');
+    await g.sees('Email yoki parol noto‘g‘ri.');
+    await g.seesNot('Google orqali kirish bekor qilindi.');
     const button = g.page.getByRole('link', { name: 'Google orqali davom etish' });
     t.check((await button.getAttribute('href')) === '/api/auth/google/start?next=%2Fapps&lang=uz', `Google is asked with ${await button.getAttribute('href')}`);
     t.check((await button.boundingBox()).y < (await field(g, 'Email').boundingBox()).y, 'Google should stand above the form');
@@ -224,30 +264,59 @@ export default {
     await g.open('/forgot');
     await g.press('Havolani yuborish');
     await g.sees('Email manzilingizni yozing.');
-    await g.type('Email', 'malika@example.com');
+    const email = 'abdurahmonova.sharofatxon.2007@student.toshkent-davlat-universiteti.uz';
+    await g.type('Email', email);
     await g.press('Havolani yuborish');
-    await g.sees('Pochtangizni oching');
-    await g.sees(/malika@example\.com bilan ochilgan hisob/);
+    await headed(g, 'Pochtangizni oching');
+    await g.sees(`${email} bilan ochilgan hisob`);
+    // To the mailbox and back.
+    await g.page.reload();
+    await g.ready();
+    await g.sees(`${email} bilan ochilgan hisob`);
+    t.check(!(await g.page.getByText('Xat kelmadimi?').count()), 'too early for the other way');
     await g.press('Yana yuborish');
-    await g.sees('Yana yuborildi');
-    t.check(asked.join() === 'malika@example.com,malika@example.com', `asked for ${asked}`);
+    await g.sees('So‘rov yana yuborildi');
+    t.check(asked.join() === `${email},${email}`, `asked for ${asked}`);
+    // The server keeps quiet when it sends no more of them: our staff can make the link, today or after a reload.
+    await g.sees('Xat kelmadimi?');
+    await g.page.reload();
+    await g.ready();
+    await g.sees('Parolni xodimimiz tiklab beradi.');
+    t.check(await g.page.locator('main a[href^="tel:"]').isVisible(), 'no way to reach our staff');
     await g.press('Boshqa email yozish');
-    t.check((await field(g, 'Email').inputValue()) === 'malika@example.com', 'the email has to be typed again');
+    await g.sees('Parolni tiklang');
+    t.check((await inFocus(g)) === (t.phone ? 'H1' : 'email'), 'the cursor got lost');
+    t.check((await field(g, 'Email').inputValue()) === email, 'the email has to be typed again');
   },
 
   'an email is confirmed by opening its link, an old link says what to do': async (t) => {
-    t.allow(/^400 POST \/api\/auth\/verify/);
+    t.allow(/^40[03] POST \/api\/auth\/verify/);
+    // The owner has to be signed in: the link asks for it and goes on by itself.
+    const s = await t.student();
     const g = await t.guest();
     await g.open('/verify/eski-havola');
-    await g.sees('Havola endi ishlamaydi');
-    await g.sees('hisobingizga kiring va sozlamalarda yangi xat so‘rang');
+    await g.at('/login');
+    await g.type('Email', s.email);
+    await g.type('Parol', t.PASSWORD);
+    await g.press('Kirish');
+    await g.at('/verify/eski-havola');
+    await headed(g, 'Havola endi ishlamaydi');
     let times = 0;
     await g.page.route('**/api/auth/verify', (route) => (times++, route.fulfill({ json: { ok: true } })));
     await g.open('/verify/yangi-havola');
-    await g.sees('Emailingiz tasdiqlandi');
+    await headed(g, 'Emailingiz tasdiqlandi');
     t.check(times === 1, `the link was used ${times} times`);
-    await g.press('Kirish');
+    await g.press('Asosiy sahifaga o‘tish');
+    await g.at('/');
+    // The letter belongs to another account than the one signed in here.
+    await g.page.unroute('**/api/auth/verify');
+    await g.page.route('**/api/auth/verify', (route) => route.fulfill({ status: 403, json: { error: 'other_account' } }));
+    await g.open('/verify/birovniki');
+    await headed(g, 'Email tasdiqlanmadi');
+    await g.sees('Bu havola boshqa hisobniki.');
+    await g.press('Chiqish');
     await g.at('/login');
+    t.check(new URL(g.page.url()).searchParams.get('next') === '/verify/birovniki', 'the link is lost on the way');
   },
 
   'the owner sets the app up': async (t) => {

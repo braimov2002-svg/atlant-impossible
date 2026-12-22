@@ -17,17 +17,35 @@ const AHEAD: Partial<Record<StationKey, Names>> = {
   draft: ['Tayyorlash', 'Подготовка', 'Preparation'],
   submitted: ["Bizning tekshiruv", 'Наша проверка', 'Our check'],
   sent: ['Universitetga topshirish', 'Подача в университет', 'Submission to the university'],
-  mailed: ['Asl hujjatlar pochtasi', 'Отправка оригиналов', 'Posting the originals'],
+  mailed: ["Asl hujjatlarni jo'natish", 'Отправка оригиналов', 'Posting the originals'],
   review: ["Universitet ko'rib chiqishi", 'Рассмотрение', 'Review'],
   interview: ['Suhbat', 'Собеседование', 'Interview'],
   enrolled: ["O'rinni tasdiqlash", 'Подтверждение места', 'Confirming the place'],
 };
+/** One already behind is named by what has happened there. */
+const PASSED: Partial<Record<StationKey, Names>> = {
+  draft: ['Tayyorlandi', 'Подготовлено', 'Prepared'],
+  submitted: ['Tekshirildi', 'Проверено', 'Checked'],
+  mailed: ["Asl hujjatlar jo'natildi", 'Оригиналы отправлены', 'Originals posted'],
+  review: ["Universitet ko'rib chiqdi", 'Рассмотрено университетом', 'Reviewed by the university'],
+  interview: ["Suhbat bo'lib o'tdi", 'Собеседование прошло', 'Interview held'],
+};
+/** Whether what the station stands for really happened: it may have been passed over, or the application taken back in the middle of it. */
+function happened(line: Station[], i: number) {
+  const { key, at } = line[i];
+  if (line[i + 1]?.status === 'withdrawn') return key === 'sent' || key === 'mailed';
+  return !!at || (key !== 'mailed' && key !== 'interview');
+}
 
 export function Route({ line, shape }: { line: Station[]; /** mini: without words, for lists; col: down the page; auto: across the page where there is room, down it where there is not */ shape: 'mini' | 'col' | 'auto' }) {
   const { lang } = useApp();
   const t = useT(texts);
   const f = useFmt();
-  const name = (s: Station) => (s.status === 'decision' ? t('decision') : f.name(s.state === 'next' ? (AHEAD[s.key] ?? STATUSES[s.status]) : STATUSES[s.status]));
+  const name = (s: Station, i: number) => {
+    if (s.status === 'decision') return t('decision');
+    const words = s.state === 'now' ? undefined : s.state === 'done' && happened(line, i) ? PASSED : AHEAD;
+    return f.name(words?.[s.key] ?? STATUSES[s.status]);
+  };
   const when = (s: Station) => {
     if (s.state === 'now' && s.due) return s.key === 'interview' ? f.moment(s.due) : s.key === 'review' || s.key === 'decision' ? t('expected', { day: f.day(s.due) }) : t('until', { day: f.day(s.due) });
     if (s.at) return f.day(s.at);
@@ -37,7 +55,7 @@ export function Route({ line, shape }: { line: Station[]; /** mini: without word
   const now = line.findIndex((s) => s.state === 'now');
   if (shape === 'mini') {
     return (
-      <ol className="route mini" role="img" aria-label={now < 0 ? t('way') : t('step_of', { n: now + 1, total: line.length, name: name(line[now]) })}>
+      <ol className="route mini" role="img" aria-label={now < 0 ? t('way') : t('step_of', { n: now + 1, total: line.length, name: name(line[now], now) })}>
         {line.map((s) => <li key={s.key} className={`${s.state} ${s.tone}`}><span className="st-dot" /></li>)}
       </ol>
     );
@@ -45,10 +63,10 @@ export function Route({ line, shape }: { line: Station[]; /** mini: without word
   return (
     <div className="route-box">
       <ol className={`route col ${shape}`} aria-label={t('way')} lang={lang}>
-        {line.map((s) => (
+        {line.map((s, i) => (
           <li key={s.key} className={`${s.state} ${s.tone}`} aria-current={s.state === 'now' ? 'step' : undefined}>
             <span className="st-dot" aria-hidden="true" />
-            <span className="st-text"><span className="st-name">{name(s)}</span>{when(s) && <span className="st-when">{when(s)}</span>}</span>
+            <span className="st-text"><span className="st-name">{name(s, i)}</span>{when(s) && <span className="st-when">{when(s)}</span>}</span>
           </li>
         ))}
       </ol>

@@ -1,7 +1,7 @@
 // From the whole catalog to "where can this student go?": every university with its
 // best way in, the surest first, and what one more certificate would open.
 import type { Program } from './catalog.ts';
-import { evaluate, VERDICT_ORDER, yearlyUsd, type Evaluation, type Verdict } from './match.ts';
+import { evaluate, statKey, VERDICT_ORDER, yearlyUsd, type Evaluation, type Verdict } from './match.ts';
 import { TESTS, type Country, type Field, type Level, type TestKey } from './names.ts';
 import type { Profile } from './profile.ts';
 import type { Catalog, CatalogUniversity } from './types.ts';
@@ -56,7 +56,7 @@ export function matchAll(c: Catalog, profile: Profile, today: string, want: Want
       .filter((x) => (wanted === 'all' || x.level === wanted) && (!want.field || !x.fields.length || x.fields.includes(want.field)))
       .map((program): Option => ({
         program,
-        ev: evaluate({ profile, program, university, rates: c.rates, rules: c.rules, today, stats: c.stats[university.id] }),
+        ev: evaluate({ profile, program, university, rates: c.rates, rules: c.rules, today, stats: c.stats[statKey(university.id, program.level)] }),
         usd: yearlyUsd(program.tuition, program.months, c.rates)?.min ?? null,
       }));
     const direct = at(level);

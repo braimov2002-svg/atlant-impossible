@@ -5,6 +5,7 @@ import {
   COUNTRIES, CURRENCIES, DOC_TYPES, FIELDS, LEVELS, TEACH_LANGS, TESTS,
   type Country, type Currency, type DocType, type Field, type Level, type TeachLang, type TestKey, type Text3,
 } from './names.ts';
+import { SCALES, type Scale } from './profile.ts';
 
 export interface Source {
   url: string;
@@ -21,12 +22,12 @@ export interface TestNeed {
 export interface DocNeed {
   type: DocType;
   required: boolean;
-  /** The scan must carry an apostille (or consular legalisation). */
-  apostille?: boolean;
+  /** The scan must carry an apostille (or consular legalisation): true – to apply; 'after' – only once they are admitted. */
+  apostille?: boolean | 'after';
   /** Translation needed into any ONE of these languages. */
   translate?: TeachLang[];
-  /** The paper original goes to the university by post. */
-  original?: boolean;
+  /** The paper itself goes to the university by post: true – with the application; 'after' – once they are admitted, a scan is enough until then. */
+  original?: boolean | 'after';
   /** Not needed to submit; asked for later (by `docs_by` of the intake). */
   later?: boolean;
   note?: Text3;
@@ -59,10 +60,14 @@ export interface Program {
   fee?: { amount: number; currency: Currency } | null;
   /** Lowest average grade, as 0–100 %. Only when the university publishes one. */
   min_grade?: number | null;
+  /** The scale the university itself names it on («75 % of 100», «4.5 of 5», «3.0 of 4»): marks on that scale are compared to the letter. */
+  min_scale?: Scale;
   /** Any ONE of these is enough. */
   tests: TestNeed[];
   /** true: a certificate is a must; false: one can apply without; null: not stated. */
   tests_required: boolean | null;
+  /** The certificate must not run out before studies begin. Left out: it is enough on the day of applying. */
+  tests_to_start?: boolean;
   tests_note?: Text3 | null;
   /** Years of schooling the applicant must have behind them (e.g. 12 for Italy). */
   school_years?: number | null;
@@ -180,7 +185,7 @@ export function checkUniversity(input: unknown): string[] {
     const at = `programs[${i}]`;
     if (!p || typeof p !== 'object') return add(at, 'not an object');
     keys(`${at}.`, p, [
-      'code', 'level', 'name', 'teach', 'fields', 'majors', 'tuition', 'months', 'fee', 'min_grade', 'tests', 'tests_required', 'tests_note',
+      'code', 'level', 'name', 'teach', 'fields', 'majors', 'tuition', 'months', 'fee', 'min_grade', 'min_scale', 'tests', 'tests_required', 'tests_to_start', 'tests_note',
       'school_years', 'school_rule', 'funds', 'docs', 'intakes', 'result_weeks', 'method', 'apply_url', 'interview', 'scholarship', 'notes', 'confidence',
     ]);
     if (typeof p.code !== 'string' || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(p.code) || p.code.length > 60) add(`${at}.code`, 'must be like "bachelor-en"');
@@ -203,6 +208,7 @@ export function checkUniversity(input: unknown): string[] {
     money(`${at}.fee`, p.fee);
     money(`${at}.funds`, p.funds);
     if (p.min_grade != null && (!isNum(p.min_grade) || p.min_grade < 0 || p.min_grade > 100)) add(`${at}.min_grade`, 'percent, 0–100');
+    if (p.min_scale !== undefined && (!has(SCALES, p.min_scale) || p.min_grade == null)) add(`${at}.min_scale`, `${Object.keys(SCALES).join(', ')}, and only together with min_grade`);
     if (!Array.isArray(p.tests)) add(`${at}.tests`, 'must be a list');
     else
       p.tests.forEach((t: any, j: number) => {
@@ -212,6 +218,7 @@ export function checkUniversity(input: unknown): string[] {
       });
     if (![true, false, null].includes(p.tests_required)) add(`${at}.tests_required`, 'true, false or null');
     if (p.tests_required === true && !p.tests?.length) add(`${at}.tests`, 'a certificate is required, but none is listed');
+    if (p.tests_to_start !== undefined && typeof p.tests_to_start !== 'boolean') add(`${at}.tests_to_start`, 'must be true or false');
     t3(`${at}.tests_note`, p.tests_note, 400, true);
     if (p.school_years != null && (!Number.isInteger(p.school_years) || p.school_years < 9 || p.school_years > 18)) add(`${at}.school_years`, '9–18');
     if (p.school_rule !== undefined && !['foundation', 'lyceum'].includes(p.school_rule)) add(`${at}.school_rule`, 'foundation, lyceum or nothing');
@@ -225,7 +232,7 @@ export function checkUniversity(input: unknown): string[] {
         if (d.type !== 'other' && d.type !== 'recommendation' && seen.has(d.type)) add(`${dp}.type`, `"${d.type}" is listed twice`);
         seen.add(d.type);
         if (typeof d.required !== 'boolean') add(`${dp}.required`, 'must be true or false');
-        for (const k of ['apostille', 'original', 'later']) if (d[k] !== undefined && typeof d[k] !== 'boolean') add(`${dp}.${k}`, 'must be true or false');
+        for (const k of ['apostille', 'original', 'later']) if (d[k] !== undefined && typeof d[k] !== 'boolean' && !(k !== 'later' && d[k] === 'after')) add(`${dp}.${k}`, k === 'later' ? 'must be true or false' : 'true, false or "after"');
         if (d.translate !== undefined && (!Array.isArray(d.translate) || !d.translate.length || d.translate.some((l: any) => !has(TEACH_LANGS, l)))) add(`${dp}.translate`, 'list of language codes');
         if ((d.apostille || d.translate) && !DOC_TYPES[d.type as DocType].parts) add(`${dp}`, `${d.type} cannot have an apostille or a translation here; say it in the note`);
         t3(`${dp}.note`, d.note, 300, true);

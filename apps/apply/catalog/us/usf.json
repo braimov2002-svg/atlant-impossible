@@ -113,8 +113,8 @@
       ],
       "tests_required": true,
       "tests_note": {
-        "uz": "1-kursga SAT, ACT yoki CLT shart. SAT: Reading and Writing 490 va Math 480. ACT: English 17, Reading 19, Math 19. CLT: Verbal va Writing 38, Quantitative 16. IELTS, TOEFL va Duolingo ularning o'rnini bosmaydi. 2025–2026 katalogida ingliz tili bali ham yozilgan (IELTS 6.5, TOEFL 79, Duolingo 110): u ham kerakmi, universitetdan so'rang.",
-        "ru": "На 1 курс обязателен SAT, ACT или CLT. SAT: Reading and Writing 490 и Math 480. ACT: English 17, Reading 19, Math 19. CLT: Verbal и Writing 38, Quantitative 16. IELTS, TOEFL и Duolingo их не заменяют. В каталоге 2025–2026 указан и балл по английскому (IELTS 6.5, TOEFL 79, Duolingo 110): уточните в университете, нужен ли он тоже.",
+        "uz": "1-kursga SAT, ACT yoki CLT shart. SAT: Reading and Writing 490 va Math 480. ACT: English 17, Reading 19, Math 19. CLT: Verbal va Writing 38, Quantitative 16. IELTS, TOEFL va Duolingo ularning o'rnini bosmaydi. 2025–2026-yilgi katalogda ingliz tili bali ham yozilgan (IELTS 6.5, TOEFL 79, Duolingo 110): u ham kerakmi, universitetdan so'rang.",
+        "ru": "На 1 курс обязателен SAT, ACT или CLT. SAT: Reading and Writing 490 и Math 480. ACT: English 17, Reading 19, Math 19. CLT: Verbal и Writing 38, Quantitative 16. IELTS, TOEFL и Duolingo их не заменяют. В каталоге на 2025–2026 год указан и балл по английскому (IELTS 6.5, TOEFL 79, Duolingo 110): уточните в университете, нужен ли он тоже.",
         "en": "First-year students must have the SAT, ACT or CLT. SAT: Reading and Writing 490 and Math 480. ACT: English 17, Reading 19, Math 19. CLT: Verbal and Writing 38, Quantitative 16. IELTS, TOEFL and Duolingo do not replace them. The 2025–2026 catalogue also lists an English score (IELTS 6.5, TOEFL 79, Duolingo 110): ask the university whether you need that as well."
       },
       "school_years": null,
@@ -180,8 +180,8 @@
         "en": "Green and Gold Presidential Waiver: up to $11,000 off a year. It needs a complete application (with the fee, test score and transcripts) before 15 January."
       },
       "notes": {
-        "uz": "Bir kredit 670.42 dollar (2026–27, yig'imlari bilan), narx yiliga 30 kredit uchun hisoblangan; universitet bu summa o'zgarishi mumkin deydi. Qabuldan keyin 1-maygacha 200 dollar depozit to'lanadi, u qaytarilmaydi, birinchi semestr puliga qo'shiladi. Sanalar 2025–2026 yil katalogidan bir yilga surilgan: tekshiring.",
-        "ru": "Один кредит стоит 670.42 доллара (2026–27, со сборами), цена посчитана за 30 кредитов в год; университет пишет, что сумма может измениться. После зачисления до 1 мая вносят депозит 200 долларов: он не возвращается и идёт в счёт первого семестра. Даты взяты из каталога 2025–2026 и сдвинуты на год: проверьте.",
+        "uz": "Bir kredit 670,42 dollar (2026–27, yig'imlari bilan), narx yiliga 30 kredit uchun hisoblangan; universitet bu summa o'zgarishi mumkin deydi. Qabuldan keyin 1-maygacha 200 dollar depozit to'lanadi, u qaytarilmaydi, birinchi semestr puliga qo'shiladi. Sanalar 2025–2026-yilgi katalogdan olinib, bir yilga surilgan: tekshiring.",
+        "ru": "Один кредит стоит 670,42 доллара (2026–27, со сборами), цена посчитана за 30 кредитов в год; университет пишет, что сумма может измениться. После зачисления до 1 мая вносят депозит 200 долларов: он не возвращается и идёт в счёт первого семестра. Даты взяты из каталога на 2025–2026 год и сдвинуты на год: проверьте.",
         "en": "One credit costs $670.42 (2026–27, fees included) and the price is for 30 credits a year; the university says the amount may change. After admission a deposit of $200 is due by 1 May: it is not refunded and counts towards the first semester. The dates come from the 2025–2026 catalogue, moved by a year: check them."
       },
       "confidence": "official"
@@ -214,7 +214,7 @@
       "tuition": null,
       "months": null,
       "fee": null,
-      "min_grade": 75,
+      "min_grade": 75, "min_scale": "4",
       "tests": [
         {
           "test": "ielts",
@@ -230,6 +230,7 @@
         }
       ],
       "tests_required": true,
+      "tests_to_start": true,
       "tests_note": {
         "uz": "2026-yil 21-yanvardan keyin topshirilgan TOEFL yangi shkalada 4.5. Natija o'qish boshlanishidan ko'pi bilan 2 yil oldin olingan bo'lsin.",
         "ru": "TOEFL, сданный после 21 января 2026 года, по новой шкале 4.5. Результат получен не раньше чем за 2 года до начала учёбы.",

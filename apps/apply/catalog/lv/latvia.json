@@ -198,9 +198,9 @@
           "type": "other",
           "required": true,
           "note": {
-            "uz": "SAT natijasi (kamida 1200), oxirgi 5 yilda topshirilgan. Maktabni Yevropa Ittifoqidan tashqarida bitirganlardan ko'p yo'nalishda so'raladi.",
-            "ru": "Результат SAT (не ниже 1200) за последние 5 лет. Его требуют на многих программах от окончивших школу вне ЕС.",
-            "en": "SAT result (1200 or more) from the last 5 years. Many programmes ask for it from those who finished school outside the EU."
+            "uz": "SAT natijasi. Kamida 1200, oxirgi 5 yilda topshirilgan. Maktabni Yevropa Ittifoqidan tashqarida bitirganlardan ko'p yo'nalishda so'raladi.",
+            "ru": "Результат SAT. Не ниже 1200, за последние 5 лет. Его требуют на многих программах от окончивших школу вне ЕС.",
+            "en": "SAT result. 1200 or more, from the last 5 years. Many programmes ask for it from those who finished school outside the EU."
           }
         }
       ],
@@ -217,9 +217,9 @@
       "interview": "maybe",
       "scholarship": null,
       "notes": {
-        "uz": "Narx tekshirilgan uch yo'nalish bo'yicha, boshqalarida farq qilishi mumkin. Business Administration va International Finance uchun onlayn suhbat bor. 20-iyun — viza kerak bo'lgan fuqarolar uchun muddat. Qo'shimcha tekshiruv ro'yxatidagi davlatlar uchun muddat 30-aprel. O'zbekiston bu ro'yxatda bor-yo'qligi aniqlanmagan, shuning uchun 30-aprelgacha topshiring. Bir martalik depozit 500 EUR, o'qishni bitirgach ariza bilan qaytariladi. Hujjatlarni AIC baholaydi: 54,60 EUR.",
-        "ru": "Цена — по трём проверенным программам, на других может отличаться. На Business Administration и International Finance есть онлайн-собеседование. 20 июня — срок для граждан, которым нужна виза. Для стран из списка дополнительной проверки срок — 30 апреля. Есть ли в этом списке Узбекистан, не установлено, поэтому подавайте до 30 апреля. Разовый депозит 500 EUR, возвращают по заявлению после окончания учёбы. Документы оценивает AIC: 54,60 EUR.",
-        "en": "The price is from three programmes we checked; others may differ. Business Administration and International Finance have an online interview. 20 June is the deadline for citizens who need a visa. For countries on the additional-check list it is 30 April. Whether Uzbekistan is on that list has not been established, so apply by 30 April. One-time deposit of 500 EUR, returned on request after graduation. AIC assesses the documents: 54.60 EUR."
+        "uz": "Narx tekshirilgan uch yo'nalish bo'yicha, boshqalarida farq qilishi mumkin. Business Administration va International Finance uchun onlayn suhbat bor. 20-iyun — viza kerak bo'lgan fuqarolar uchun muddat. Qo'shimcha tekshiruv ro'yxatidagi davlatlar uchun muddat 30-aprel. O'zbekistonning bu ro'yxatda bor-yo'qligi aniqlanmagan, shuning uchun 30-aprelgacha topshiring. Bir martalik depozit 500 yevro, o'qishni bitirgach ariza bilan qaytariladi. Hujjatlarni AIC baholaydi: 54,60 yevro.",
+        "ru": "Цена — по трём проверенным программам, на других может отличаться. На Business Administration и International Finance есть онлайн-собеседование. 20 июня — срок для граждан, которым нужна виза. Для стран из списка дополнительной проверки срок — 30 апреля. Есть ли в этом списке Узбекистан, не установлено, поэтому подавайте до 30 апреля. Разовый депозит 500 евро, возвращают по заявлению после окончания учёбы. Документы оценивает AIC: 54,60 евро.",
+        "en": "The price is from three programmes we checked; others may differ. Business Administration and International Finance have an online interview. 20 June is the deadline for citizens who need a visa. For countries on the additional-check list it is 30 April. Whether Uzbekistan is on that list has not been established, so apply by 30 April. One-time deposit of 500 euros, returned on request after graduation. AIC assesses the documents: 54.60 euros."
       },
       "confidence": "official"
     },
@@ -282,7 +282,7 @@
       "interview": "",
       "scholarship": null,
       "notes": {
-        "uz": "Stomatologiyaga qabul 2026-yil 1-dekabrda ochilgan. 20-iyun — universitetning viza kerak bo'lgan fuqarolar uchun umumiy muddati. Qo'shimcha tekshiruv ro'yxatidagi davlatlar uchun muddat 30-aprel. O'zbekiston bu ro'yxatda bor-yo'qligi aniqlanmagan, shuning uchun 30-aprelgacha topshiring.",
+        "uz": "Stomatologiyaga qabul 2026-yil 1-dekabrda ochilgan. 20-iyun — universitetning viza kerak bo'lgan fuqarolar uchun umumiy muddati. Qo'shimcha tekshiruv ro'yxatidagi davlatlar uchun muddat 30-aprel. O'zbekistonning bu ro'yxatda bor-yo'qligi aniqlanmagan, shuning uchun 30-aprelgacha topshiring.",
         "ru": "Приём на стоматологию открыт с 1 декабря 2026 года. 20 июня — общий срок университета для граждан, которым нужна виза. Для стран из списка дополнительной проверки срок — 30 апреля. Есть ли в этом списке Узбекистан, не установлено, поэтому подавайте до 30 апреля.",
         "en": "Admission to Dentistry opened on 1 December 2026. 20 June is the university's general deadline for citizens who need a visa. For countries on the additional-check list it is 30 April. Whether Uzbekistan is on that list has not been established, so apply by 30 April."
       },
@@ -374,9 +374,9 @@
       "interview": "yes",
       "scholarship": null,
       "notes": {
-        "uz": "Narx tekshirilgan uch yo'nalish bo'yicha (eng qimmati International Finance and Banking), boshqalarida farq qilishi mumkin. Yevropa Ittifoqidan tashqaridagi fuqarolar onlayn suhbatdan o'tadi. 20-iyun — viza kerak bo'lgan fuqarolar uchun muddat. Qo'shimcha tekshiruv ro'yxatidagi davlatlar uchun muddat 30-aprel. O'zbekiston bu ro'yxatda bor-yo'qligi aniqlanmagan, shuning uchun 30-aprelgacha topshiring. Diplomni AIC baholaydi: 54,60 EUR.",
-        "ru": "Цена — по трём проверенным программам (самая дорогая — International Finance and Banking), на других может отличаться. Граждане стран вне ЕС проходят онлайн-собеседование. 20 июня — срок для граждан, которым нужна виза. Для стран из списка дополнительной проверки срок — 30 апреля. Есть ли в этом списке Узбекистан, не установлено, поэтому подавайте до 30 апреля. Диплом оценивает AIC: 54,60 EUR.",
-        "en": "The price is from three programmes we checked (the most expensive is International Finance and Banking); others may differ. Citizens of non-EU countries have an online interview. 20 June is the deadline for citizens who need a visa. For countries on the additional-check list it is 30 April. Whether Uzbekistan is on that list has not been established, so apply by 30 April. AIC assesses the diploma: 54.60 EUR."
+        "uz": "Narx tekshirilgan uch yo'nalish bo'yicha (eng qimmati International Finance and Banking), boshqalarida farq qilishi mumkin. Yevropa Ittifoqidan tashqaridagi fuqarolar onlayn suhbatdan o'tadi. 20-iyun — viza kerak bo'lgan fuqarolar uchun muddat. Qo'shimcha tekshiruv ro'yxatidagi davlatlar uchun muddat 30-aprel. O'zbekistonning bu ro'yxatda bor-yo'qligi aniqlanmagan, shuning uchun 30-aprelgacha topshiring. Diplomni AIC baholaydi: 54,60 yevro.",
+        "ru": "Цена — по трём проверенным программам (самая дорогая — International Finance and Banking), на других может отличаться. Граждане стран вне ЕС проходят онлайн-собеседование. 20 июня — срок для граждан, которым нужна виза. Для стран из списка дополнительной проверки срок — 30 апреля. Есть ли в этом списке Узбекистан, не установлено, поэтому подавайте до 30 апреля. Диплом оценивает AIC: 54,60 евро.",
+        "en": "The price is from three programmes we checked (the most expensive is International Finance and Banking); others may differ. Citizens of non-EU countries have an online interview. 20 June is the deadline for citizens who need a visa. For countries on the additional-check list it is 30 April. Whether Uzbekistan is on that list has not been established, so apply by 30 April. AIC assesses the diploma: 54.60 euros."
       },
       "confidence": "official"
     }

@@ -1,5 +1,6 @@
 // Whatever the day is and whichever intakes are open, one of these begins an application.
 const APPLY = /^(Shu universitetga topshirish|Ariza boshlash)$/;
+const CAN = /^\d+\sta universitetdan \d+\stasiga topshira olasiz$/;
 const NOWHERE = 'Qwxz Instituti';
 const EN = { level: 'bachelor', countries: [], fields: [], teach: ['en'], budget: null, term: '' };
 
@@ -19,11 +20,15 @@ export default {
   'a name typed with a mistake finds the university, one press opens an application, and only one': async (t) => {
     const s = await t.student({ profile: { goals: EN } });
     await s.open('/universities');
-    await s.sees(/^\d+ ta universitetdan \d+ tasiga topshira olasiz$/);
+    await s.sees(CAN);
     await s.type('Universitet nomi yoki shahar', 'вусонг униерситети');
     await s.sees(/^Topildi: \d/);
     t.check((await names(s))[0] === 'Woosong University', `found first: ${(await names(s))[0]}`);
-    await s.press('Woosong University');
+    // The search key puts a phone's keyboard away; on a computer it goes on to the first one found.
+    await s.page.keyboard.press('Enter');
+    const at = await s.page.evaluate(() => (document.activeElement === document.body ? '' : document.activeElement.textContent));
+    t.check(at === (t.phone ? '' : 'Woosong University'), `after Enter the focus is on «${at}»`);
+    await (t.phone ? s.press('Woosong University') : s.page.keyboard.press('Enter'));
     await s.at('/u/woosong');
     await s.press(APPLY);
     await s.at(/^\/apps\/\d+$/);
@@ -81,6 +86,11 @@ export default {
     await s.press('Saqlaganlarim');
     await s.at(/saved=1/);
     t.check(String(await names(s)) === name, `saved: ${await names(s)}`);
+    // A filter that leaves none of them says so, and one press brings them back.
+    const { country } = (await s.api('GET', '/catalog')).universities.find((u) => u.name === name);
+    await s.open(`/universities?saved=1&country=${country === 'KR' ? 'LV' : 'KR'}`);
+    await s.sees('Bu filtrga mos universitet yo‘q');
+    await s.press('Filtrni tozalash');
     await s.press(name);
     await s.at(/^\/u\//);
     await s.press(`Saqlab qo‘yish: ${name}`);
@@ -96,18 +106,18 @@ export default {
     await g.press('Javob berish');
     await g.press('Bakalavr');
     await g.press('Ha, tugatganman');
-    await g.type('O‘rtacha bahoyingiz', '46');
+    await g.type('O‘rtacha baho', '46');
     await g.page.getByLabel('Til sertifikatingiz').selectOption('ielts');
-    await g.page.getByLabel('Balingiz').selectOption('6.5');
+    await g.page.getByLabel('Ballingiz').selectOption('6.5');
     // A mark that cannot be is said at once and counts as no answer.
     await g.sees('Yana 1 ta savol qoldi');
-    await g.type('O‘rtacha bahoyingiz', '4.6');
-    await g.sees(/^\d+ ta universitetga topshira olasiz$/);
+    await g.type('O‘rtacha baho', '4.6');
+    await g.sees(/^\d+\sta universitetga topshira olasiz$/);
     await g.press('Ro‘yxatni ko‘rish');
-    await g.sees(/^\d+ ta universitetdan \d+ tasiga topshira olasiz$/);
+    await g.sees(CAN);
     await g.page.reload();
     await g.ready();
-    await g.sees(/IELTS 6\.5/);
+    await g.sees(/IELTS\s6\.5/);
 
     await g.type('Universitet nomi yoki shahar', 'woosong');
     await g.press('Woosong University');
@@ -133,15 +143,15 @@ export default {
     await g.sees('Shu universitetga topshira olasizmi?');
     await g.press('Javob berish');
     await g.press('Ha, tugatganman');
-    await g.type('O‘rtacha bahoyingiz', '4.6');
+    await g.type('O‘rtacha baho', '4.6');
     await g.page.getByLabel('Til sertifikatingiz').selectOption('none');
     await g.press('Natijani ko‘rish');
     await g.sees('IELTS 5.5 kerak');
     await g.press('Javoblarni o‘zgartirish');
     await g.page.getByLabel('Til sertifikatingiz').selectOption('ielts');
-    await g.page.getByLabel('Balingiz').selectOption('7');
+    await g.page.getByLabel('Ballingiz').selectOption('7');
     await g.press('Natijani ko‘rish');
-    await g.sees(/to‘g‘ri keladi$|^Sizga mos, lekin/);
+    await g.sees(/talablarga .*javob berasiz$|^Sizga mos, lekin/);
   },
 
   'a university that is missing is asked for in one press, a mistake is put right, a wish is taken back': async (t) => {
@@ -194,6 +204,12 @@ export default {
     const s = await t.student();
     const { universities } = await s.api('GET', '/catalog');
     const u = universities.at(-1);
+    // Nobody has answered yet, but it is in the list by now.
+    const { id: early } = await s.api('POST', '/requests', { name: u.name.toUpperCase() });
+    await s.open('/requests');
+    await s.sees(/^Endi ro‘yxatda bor:/);
+    await s.api('DELETE', `/requests/${early}`);
+
     const { id } = await s.api('POST', '/requests', { name: NOWHERE });
     const staff = await t.member('staff');
     await staff.api('POST', `/staff/requests/${id}`, { status: 'done', answer: 'Shu nom bilan topasiz.', university_id: u.id });
@@ -224,31 +240,38 @@ export default {
     await s.page.locator('.pl-key').click();
     await s.at(/unlock=/);
     await s.sees(said.trim());
-    const n = Number(said.match(/(\d+) ta/)[1]);
+    const n = Number(said.match(/(\d+)\sta/)[1]);
     t.check((await names(s)).length === Math.min(n, 30), `${said}, but ${(await names(s)).length} are listed`);
     await s.press('Hamma universitetlarni ko‘rish');
-    await s.sees(/^\d+ ta universitetdan/);
+    await s.sees(/^\d+\sta universitetdan/);
   },
 
   'too little known: the page asks for it, and an address that is no university says so': async (t) => {
     const s = await t.student();
+    // The list is read a second time first; while that fails, nobody can say there is no such university.
+    let read = 0;
+    await s.page.route('**/api/catalog*', (r) => (++read === 2 ? r.abort() : r.continue()));
     await s.open('/u/no-such-university');
+    await s.press('Qayta urinish');
     await s.sees('Bu universitet ro‘yxatda yo‘q');
     await s.press('Hamma universitetlarni ko‘rish');
     await s.at('/universities');
-    await s.sees('Bahoyingiz va til sertifikatingizni yozing');
+    await s.sees('O‘rtacha baho va til sertifikatingizni yozing');
     await s.press('O‘qish joyi va bahoni yozish');
     await s.at('/profile/study');
   },
 
   'our staff read the same pages without an answer for a student': async (t) => {
     const p = await t.member('staff');
+    // This account is shared by all walks: its terms may not be accepted yet, or another language left on.
+    await p.api('POST', '/auth/consent', {});
+    await p.api('POST', '/auth/me', { lang: 'uz' });
     await p.open('/universities');
-    await p.sees(/^\d+ ta davlatda \d+ ta universitet$/);
+    await p.sees(/^\d+\sta davlatda \d+\sta universitet$/);
     await p.page.locator('.pl-open').first().click();
     await p.at(/^\/u\//);
     await p.sees('Talablar');
     await p.seesNot(APPLY);
-    await p.seesNot('talab to‘g‘ri keladi');
+    await p.seesNot('talabga javob berasiz');
   },
 };

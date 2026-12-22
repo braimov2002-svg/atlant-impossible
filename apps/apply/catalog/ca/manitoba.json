@@ -115,7 +115,7 @@
         "amount": 130,
         "currency": "CAD"
       },
-      "min_grade": 70,
+      "min_grade": 70, "min_scale": "100",
       "tests": [
         {
           "test": "ielts",
@@ -131,10 +131,11 @@
         }
       ],
       "tests_required": true,
+      "tests_to_start": true,
       "tests_note": {
-        "uz": "IELTSda har bir bo'lim kamida 6.0, Duolingoda 105, TOEFLda 20 bo'lsin. 2026-yil 21-yanvardan topshirilgan TOEFL yangi shkalada: umumiy 4.5, har bir bo'lim 4.0. Sertifikat o'qish boshlanganda ham amal qilsin (2 yil).",
-        "ru": "В IELTS каждая часть не ниже 6.0, в Duolingo 105, в TOEFL 20. TOEFL, сданный с 21 января 2026 года, по новой шкале: 4.5 в целом, каждая часть 4.0. Сертификат должен действовать и на начало учёбы (2 года).",
-        "en": "Each part at least 6.0 in IELTS, 105 in Duolingo, 20 in TOEFL. TOEFL taken from 21 January 2026, on the new scale: 4.5 overall, 4.0 in each part. The certificate must still be valid when studies start (2 years)."
+        "uz": "IELTSda har bir bo'lim kamida 6.0, Duolingoda 105, TOEFLda 20 bo'lsin. 2026-yil 21-yanvardan boshlab topshirilgan TOEFL yangi shkalada: umumiy 4.5, har bir bo'lim 4.0. Sertifikat 2 yil amal qiladi, o'qish boshlanganda ham kuchda bo'lishi kerak.",
+        "ru": "В IELTS каждая часть не ниже 6.0, в Duolingo 105, в TOEFL 20. TOEFL, сданный с 21 января 2026 года, по новой шкале: 4.5 в целом, каждая часть 4.0. Сертификат действует 2 года, к началу учёбы он ещё должен быть в силе.",
+        "en": "Each part at least 6.0 in IELTS, 105 in Duolingo, 20 in TOEFL. TOEFL taken from 21 January 2026, on the new scale: 4.5 overall, 4.0 in each part. A certificate is valid for 2 years and must still be valid when studies start."
       },
       "school_years": null,
       "funds": {
@@ -159,8 +160,8 @@
       "interview": "",
       "scholarship": null,
       "notes": {
-        "uz": "Narx universitet hisobida bir yilga, yig'imlari bilan (yili aniq emas): Arts 24 000, biznes 26 700, Science 28 000, muhandislik 31 400 Kanada dollari. University 1 (birinchi yil dasturi) uchun ingliz tili, matematika va yana ikki fandan o'rtacha 70% kerak, har biri kamida 60%. Ariza portalida 2027-yil kuzi uchun 1-mart yozilgan, 2027-yil qo'llanmasida xorijliklarga 1-may: 1-martgacha topshiring. O'qish ruxsatnomasi (study permit) uchun o'qish va yo'l pulidan tashqari yashashga 23 448 Kanada dollari ko'rsatiladi. O'zbek attestati bo'yicha alohida qoida topilmadi: universitetdan so'rang.",
-        "ru": "Цена — оценка университета за год со сборами (какой год — неясно): Arts 24 000, бизнес 26 700, Science 28 000, инженерия 31 400 канадских долларов. Для University 1 (программа первого года) нужно в среднем 70% по английскому, математике и ещё двум предметам, каждый не ниже 60%. На портале заявок для осени 2027 указано 1 марта, в справочнике 2027 года для иностранцев — 1 мая: подавайте до 1 марта. Для разрешения на учёбу (study permit) кроме денег на обучение и дорогу показывают 23 448 канадских долларов на жизнь. Отдельного правила для узбекского аттестата мы не нашли: уточните в университете.",
+        "uz": "Narx universitet hisobiga ko'ra bir yilga, yig'imlari bilan (yili aniq emas): Arts 24 000, biznes 26 700, Science 28 000, muhandislik 31 400 Kanada dollari. University 1 (birinchi yil dasturi) uchun ingliz tili, matematika va yana ikki fandan o'rtacha 70% kerak, har biri kamida 60%. Ariza portalida 2027-yil kuzi uchun 1-mart yozilgan, 2027-yilgi qo'llanmada xorijliklarga 1-may: 1-martgacha topshiring. O'qish ruxsatnomasi (study permit) uchun o'qish va yo'l pulidan tashqari yashash uchun 23 448 Kanada dollari ko'rsatiladi. O'zbek attestati haqida alohida qoida topmadik: universitetdan so'rang.",
+        "ru": "Цена за год по расчёту университета, со сборами (год неясен): Arts 24 000, бизнес 26 700, Science 28 000, инженерия 31 400 канадских долларов. Для University 1 (программа первого года) нужно в среднем 70% по английскому, математике и ещё двум предметам, по каждому не ниже 60%. На портале на осень 2027 года указано 1 марта, в справочнике 2027 года для иностранцев — 1 мая: подавайте до 1 марта. Для разрешения на учёбу (study permit) кроме денег на обучение и дорогу показывают 23 448 канадских долларов на жизнь. Отдельного правила для узбекского аттестата мы не нашли: уточните в университете.",
         "en": "The price is the university's own estimate for a year, fees included (for which year is not clear): Arts CAD 24,000, business 26,700, Science 28,000, engineering 31,400. University 1 (the first-year programme) needs an average of 70% in English, mathematics and two more subjects, each at least 60%. The application portal gives 1 March for autumn 2027, the 2027 viewbook 1 May for international students: apply by 1 March. For the study permit you show CAD 23,448 for living, on top of the money for tuition and travel. We found no separate rule for the Uzbek certificate: ask the university."
       },
       "confidence": "official"

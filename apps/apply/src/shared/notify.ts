@@ -66,7 +66,7 @@ const t = (uz: Line, ru: Line, en: Line) => [uz, ru, en] as const;
 /** What a new status means for the student, in one sentence. */
 const STATUS_BODY: Record<Status, Names> = {
   draft: ['', '', ''],
-  submitted: ['Hujjatlaringiz qabul qilindi va tekshirilmoqda.', 'Документы получены, мы их проверяем.', 'We have your documents and are checking them.'],
+  submitted: ['Hujjatlaringiz bizga yetib keldi, ularni tekshiryapmiz.', 'Документы получены, мы их проверяем.', 'We have your documents and are checking them.'],
   fix: ["Arizada tuzatish kerak bo'lgan joy bor. Ochib ko'ring.", 'В заявке нужно кое-что исправить. Откройте её.', 'Something in the application needs a fix. Open it to see what.'],
   preparing: ["Hujjatlar joyida. Arizani universitetga topshirishga tayyorlayapmiz.", 'Документы в порядке. Готовим заявку к подаче.', 'Your documents are fine. We are preparing the submission.'],
   sent: ['Arizangiz universitetga topshirildi. Endi javobini kutamiz.', 'Заявка подана в университет. Ждём ответа.', 'Your application is with the university. Now we wait for the answer.'],
@@ -91,7 +91,7 @@ const TEXTS = {
     ),
   },
   note: {
-    title: t((p) => `${p.uni}: yangi izoh`, (p) => `${p.uni}: новая заметка`, (p) => `${p.uni}: a new note`),
+    title: t((p) => `${p.uni}: yangi izoh`, (p) => `${p.uni}: новый комментарий`, (p) => `${p.uni}: a new note`),
     body: t((p) => p.note, (p) => p.note, (p) => p.note),
   },
   doc_rejected: {
@@ -126,6 +126,35 @@ const TEXTS = {
       (p) => `Your application now aims for studies starting in ${p.termText}. ${p.date ? `Send it to us by ${p.dateText}.` : 'The closing day is not announced yet; get your documents ready meanwhile.'}`,
     ),
   },
+  // Also for whoever keeps the application: then `student` is set.
+  closed: {
+    title: t((p) => `${p.uni}: qabul yopildi`, (p) => `${p.uni}: приём закрыт`, (p) => `${p.uni}: applications have closed`),
+    body: t(
+      (p) => (p.student ? `${p.student}: ariza topshirilmay qoldi. Talaba bilan keyingi qabulni kelishing.` : `Oxirgi kun ${p.dateText} edi. ${p.status === 'fix' ? "Arizani ochib, keyingi qabulni tanlang yoki «Xabarlar» bo'limida bizga yozing." : "Keyingi qabul e'lon qilinishi bilan arizangizni o'zimiz o'tkazamiz va xabar beramiz."}`),
+      (p) => (p.student ? `${p.student}: заявка осталась неподанной. Договоритесь со студентом о следующем наборе.` : `Последний день был ${p.dateText}. ${p.status === 'fix' ? 'Откройте заявку и выберите следующий набор или напишите нам в разделе «Сообщения».' : 'Как только объявят следующий набор, мы сами перенесём заявку и сообщим вам.'}`),
+      (p) => (p.student ? `${p.student}: the application was not submitted. Agree on the next intake with the student.` : `The last day was ${p.dateText}. ${p.status === 'fix' ? 'Open the application and choose the next intake, or write to us in Messages.' : 'As soon as the next intake is announced we will move your application and tell you.'}`),
+    ),
+  },
+  gone: {
+    title: t((p) => `${p.uni}: dastur ro'yxatdan olindi`, (p) => `${p.uni}: программа снята со списка`, (p) => `${p.uni}: the programme was taken off the list`),
+    body: t(
+      () => "Hozircha bu dasturga ariza topshirib bo'lmaydi. Hujjatlaringiz saqlangan, boshqa dastur yoki universitetni tanlang.",
+      () => 'Сейчас подать на неё заявку нельзя. Ваши документы сохранены, выберите другую программу или университет.',
+      () => 'You cannot apply for it at the moment. Your documents are kept; choose another programme or university.',
+    ),
+  },
+  waiting: {
+    title: t(
+      (p) => (p.student ? `${p.uni}: talaba hali javob bermadi` : `${p.uni}: tuzatishingizni kutyapmiz`),
+      (p) => (p.student ? `${p.uni}: от студента пока нет ответа` : `${p.uni}: ждём вашего исправления`),
+      (p) => (p.student ? `${p.uni}: no answer from the student yet` : `${p.uni}: we are waiting for your fix`),
+    ),
+    body: t(
+      (p) => (p.student ? `${p.student}: tuzatish ${p.daysText} oldin so'ralgan.` : `Tuzatishni ${p.daysText} oldin so'ragan edik. Arizani ochsangiz, nima kerakligi yozilgan.`),
+      (p) => (p.student ? `${p.student}: исправление запрошено ${p.daysText} назад.` : `Мы попросили об исправлении ${p.daysText} назад. Откройте заявку, там написано, что нужно.`),
+      (p) => (p.student ? `${p.student}: the fix was asked for ${p.daysText} ago.` : `We asked for a fix ${p.daysText} ago. Open the application to see what is needed.`),
+    ),
+  },
   interview: {
     title: t((p) => `${p.uni}: suhbat yaqin`, (p) => `${p.uni}: скоро собеседование`, (p) => `${p.uni}: interview coming up`),
     body: t(
@@ -141,13 +170,14 @@ const TEXTS = {
       (p) => (p.days ? `${p.uni}: ${p.daysText} left to answer` : `${p.uni}: today is the last day to answer`),
     ),
     body: t(
-      (p) => `O'rningizni ${p.dateText} kunigacha tasdiqlang, aks holda u boshqaga berilishi mumkin.`,
-      (p) => `Подтвердите место до ${p.dateText}, иначе его могут отдать другому.`,
-      (p) => `Confirm your place by ${p.dateText}, or it may go to someone else.`,
+      (p) => (p.student ? `${p.student} taklifga hali javob bermadi. Oxirgi kun ${p.dateText}.` : `O'rningizni ${p.dateText} kunigacha tasdiqlang, aks holda u boshqaga berilishi mumkin.`),
+      (p) => (p.student ? `Ответа на предложение пока нет: ${p.student}. Последний день ${p.dateText}.` : `Подтвердите место до ${p.dateText}, иначе его могут отдать другому.`),
+      (p) => (p.student ? `${p.student} has not answered the offer yet. The last day is ${p.dateText}.` : `Confirm your place by ${p.dateText}, or it may go to someone else.`),
     ),
   },
   letter: {
-    title: t((p) => `${p.uni || 'Universitet'}: xat keldi`, (p) => `${p.uni || 'Университет'}: пришло письмо`, (p) => `${p.uni || 'University'}: a letter has arrived`),
+    // Without a university nobody knows yet who has written.
+    title: t((p) => (p.uni ? `${p.uni}: xat keldi` : 'Pochtangizga xat keldi'), (p) => (p.uni ? `${p.uni}: пришло письмо` : 'Вам пришло письмо'), (p) => (p.uni ? `${p.uni}: a letter has arrived` : 'A letter has arrived for you')),
     body: t((p) => p.subject, (p) => p.subject, (p) => p.subject),
   },
   message: {
@@ -158,6 +188,14 @@ const TEXTS = {
     title: t((p) => `So'rovingizga javob: ${p.name}`, (p) => `Ответ на запрос: ${p.name}`, (p) => `About your request: ${p.name}`),
     body: t((p) => p.text, (p) => p.text, (p) => p.text),
   },
+  password_set: {
+    title: t(() => "Hisobingiz paroli o'zgardi", () => 'Пароль вашего аккаунта изменён', () => 'Your password was changed'),
+    body: t(
+      () => "Buni siz qilmagan bo'lsangiz, parolni darhol tiklang va bizga yozing.",
+      () => 'Если это были не вы, сразу восстановите пароль и напишите нам.',
+      () => 'If this was not you, reset the password at once and write to us.',
+    ),
+  },
   // For our staff.
   new_application: {
     title: t((p) => `Yangi ariza: ${p.uni}`, (p) => `Новая заявка: ${p.uni}`, (p) => `New application: ${p.uni}`),
@@ -166,6 +204,18 @@ const TEXTS = {
   fixed: {
     title: t((p) => `Tuzatib yuborildi: ${p.uni}`, (p) => `Исправлено: ${p.uni}`, (p) => `Fixed and sent back: ${p.uni}`),
     body: t((p) => p.student, (p) => p.student, (p) => p.student),
+  },
+  new_paper: {
+    title: t((p) => `Yangi hujjat: ${p.docName}`, (p) => `Новый документ: ${p.docName}`, (p) => `New document: ${p.docName}`),
+    body: t((p) => `${p.student}, ${p.uni}`, (p) => `${p.student}, ${p.uni}`, (p) => `${p.student}, ${p.uni}`),
+  },
+  closing: {
+    title: t((p) => `${p.uni}: qabul muddati o'zgardi`, (p) => `${p.uni}: изменился срок приёма`, (p) => `${p.uni}: the closing day has changed`),
+    body: t(
+      (p) => `${p.student}: ariza ${p.dateText} kunigacha topshirilishi kerak.`,
+      (p) => `${p.student}: заявку нужно подать до ${p.dateText}.`,
+      (p) => `${p.student}: the application has to be submitted by ${p.dateText}.`,
+    ),
   },
   student_step: {
     title: t((p) => `${p.uni}: ${p.statusText.toLowerCase()}`, (p) => `${p.uni}: ${p.statusText.toLowerCase()}`, (p) => `${p.uni}: ${p.statusText.toLowerCase()}`),

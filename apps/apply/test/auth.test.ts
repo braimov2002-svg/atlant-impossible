@@ -28,6 +28,8 @@ const codeIn = (mail: any, page: 'reset' | 'verify') => (String(mail?.text).matc
 const form = (over: Record<string, unknown> = {}) => ({ email: 'yangi@example.com', password: PASSWORD, name: 'Malika Karimova', lang: 'ru', consent: true, ...over });
 const login = (email: string, password: unknown = PASSWORD, c = client()) => c('POST', '/auth/login', { email, password });
 const state = async (c = client()) => (await c('GET', '/auth/state')).body;
+/** What the owner of an account was told about a new password; mail 2: it went out. */
+const passwordNews = (id: number) => many(`SELECT link, mail FROM notifications WHERE user_id = ? AND kind = 'password_set'`, id);
 
 /** With other secrets for a moment. */
 async function having(change: Partial<Bindings>, work: () => Promise<void>) {
@@ -98,7 +100,7 @@ describe('registering', () => {
   it('sends the address check in the language of the student, if mail is on', async () => {
     await client()('POST', '/auth/register', form({ email: 'tekshir@example.com', name: '<b>http://yomon.example</b>', lang: 'uz' }));
     expect(mails).toHaveLength(1);
-    expect(mails[0]).toMatchObject({ to: ['tekshir@example.com'], subject: 'Pochta manzilingizni tasdiqlang' });
+    expect(mails[0]).toMatchObject({ to: ['tekshir@example.com'], subject: 'Email manzilingizni tasdiqlang' });
     expect(codeIn(mails[0], 'verify')).toBeTruthy();
     // Whoever typed the address also typed the name: a stranger's words do not go out in our mail.
     expect(mails[0].html + mails[0].text).not.toContain('yomon');
@@ -199,7 +201,7 @@ describe('signing in', () => {
     await sql(`UPDATE attempts SET n = 95 WHERE key LIKE 'tries:%'`);
     const got = await Promise.all(Array.from({ length: 12 }, (_, i) => from(i + 2)));
     expect(got.filter((r) => r.status === 401)).toHaveLength(5);
-    expect(got.filter((r) => r.body.error === 'locked')).toHaveLength(7);
+    expect(got.filter((r) => r.body.error === 'too_many')).toHaveLength(7);
   });
 
   it('60 tries in 15 minutes from one place, whoever the account belongs to', async () => {
@@ -423,6 +425,9 @@ describe('my own account', () => {
     expect(await login('parol@example.com', 'yangi-parol-1')).toEqual(OK);
     // A link asked for before that is of no use any more.
     expect(await client()('POST', '/auth/reset', { token: link, password: 'begona-parol' })).toEqual(no(400, 'link_expired'));
+    // Whoever did it, the owner of the account hears of it; and only of a new password, not of a new name.
+    await c('POST', '/auth/me', { name: 'Nodira' });
+    expect(await passwordNews(id)).toEqual([{ link: '/settings', mail: 2 }]);
   });
 
   it('a new password that cannot be saved signs nobody out', async () => {
@@ -715,6 +720,8 @@ describe('a forgotten password', () => {
     await forgot('tikla@example.com');
     expect(await reset(codeIn(mails[1], 'reset'), 'yangi-parol-3', c)).toEqual(OK);
     expect((await state(c)).user).toMatchObject({ id, email_verified: true, consent: true });
+    // Whoever has just opened the mailbox needs no mail about it.
+    expect(await passwordNews(id)).toEqual([]);
   });
 
   it('a link from the admin does not prove the address', async () => {
@@ -722,6 +729,8 @@ describe('a forgotten password', () => {
     const c = client();
     expect(await reset(await makeLink(env, id, 'reset', 60), 'yangi-parol-2', c)).toEqual(OK);
     expect((await state(c)).user).toMatchObject({ id, email_verified: false });
+    // Somebody else may have got hold of it.
+    expect(await passwordNews(id)).toHaveLength(1);
   });
 
   it('a new password that cannot be saved does not use the link up', async () => {
@@ -773,7 +782,7 @@ describe('a forgotten password', () => {
 });
 
 describe('proving the address', () => {
-  const verify = (token: unknown) => client()('POST', '/auth/verify', { token });
+  const verify = (c: any, token: unknown) => c('POST', '/auth/verify', { token });
 
   it('the link in the mail proves it, once', async () => {
     const { id, c } = await person({ email: 'isbot@example.com', verified: false, lang: 'en' });
@@ -781,11 +790,11 @@ describe('proving the address', () => {
     expect(mails[0]).toMatchObject({ to: ['isbot@example.com'], subject: 'Confirm your e-mail address' });
     expect(await one(`SELECT expires_at BETWEEN datetime('now', '+1439 minutes') AND datetime('now', '+1440 minutes') AS day FROM one_time WHERE user_id = ?`, id)).toEqual({ day: 1 });
     const token = codeIn(mails[0], 'verify');
-    expect(await verify('0'.repeat(64))).toEqual(no(400, 'link_expired'));
+    expect(await verify(c, '0'.repeat(64))).toEqual(no(400, 'link_expired'));
     expect((await state(c)).user.email_verified).toBe(false);
-    expect(await verify(token)).toEqual(OK);
+    expect(await verify(c, token)).toEqual(OK);
     expect((await state(c)).user.email_verified).toBe(true);
-    expect(await verify(token)).toEqual(no(400, 'link_expired'));
+    expect(await verify(c, token)).toEqual(no(400, 'link_expired'));
 
     // Nothing left to prove: no more mails.
     expect(await c('POST', '/auth/verify/send')).toEqual(OK);
@@ -796,8 +805,8 @@ describe('proving the address', () => {
     const { c } = await person({ email: 'isbot-yarim@example.com', verified: false });
     await c('POST', '/auth/verify/send');
     const token = codeIn(mails[0], 'verify');
-    await failing('email_verified', async () => expect((await verify(token)).status).toBe(500));
-    expect(await verify(token)).toEqual(OK);
+    await failing('email_verified', async () => expect((await verify(c, token)).status).toBe(500));
+    expect(await verify(c, token)).toEqual(OK);
     expect((await state(c)).user.email_verified).toBe(true);
   });
 
@@ -805,14 +814,30 @@ describe('proving the address', () => {
     const { id, c } = await person({ email: 'eski-manzil@example.com', verified: false });
     await c('POST', '/auth/verify/send');
     await sql('UPDATE users SET email = ? WHERE id = ?', 'yangi-manzil@example.com', id);
-    expect(await verify(codeIn(mails[0], 'verify'))).toEqual(no(400, 'link_expired'));
+    expect(await verify(c, codeIn(mails[0], 'verify'))).toEqual(no(400, 'link_expired'));
     expect(await one('SELECT email_verified FROM users WHERE id = ?', id)).toEqual({ email_verified: 0 });
+  });
+
+  it('only for whoever is signed in to that very account', async () => {
+    const { id, c } = await person({ email: 'birovniki@example.com', verified: false });
+    const other = await person({ email: 'boshqa@example.com', verified: false });
+    await c('POST', '/auth/verify/send');
+    const token = codeIn(mails[0], 'verify');
+    expect(await verify(client(), token)).toEqual(no(401, 'unauthorized'));
+    expect(await verify(other.c, token)).toEqual(no(403, 'other_account'));
+    expect(await many('SELECT email_verified FROM users WHERE id IN (?, ?)', id, other.id)).toEqual([{ email_verified: 0 }, { email_verified: 0 }]);
+    expect(await verify(c, token)).toEqual(OK);
   });
 
   it('all these mails together leave room for the news about applications', async () => {
     const { c } = await person({ email: 'kop-xat@example.com', verified: false });
     await addUser({ email: 'kop-xat-2@example.com' });
-    for (const key of ['mails', 'mails:%']) {
+    // Made-up accounts have used up their share: whoever has proven the address still gets a link.
+    await sql(`INSERT INTO attempts (key, n, until) VALUES ('mails', 60, datetime('now', '+1 day'))`);
+    expect(await client()('POST', '/auth/forgot', { email: 'kop-xat-2@example.com' })).toEqual(OK);
+    expect(mails.map((m) => m.to[0])).toEqual(['kop-xat-2@example.com']);
+    await sql('DELETE FROM attempts');
+    for (const key of ['mails%', 'mails:%']) {
       expect(await c('POST', '/auth/verify/send')).toEqual(OK);
       const sent = mails.length;
       await sql('UPDATE attempts SET n = 60 WHERE key LIKE ?', key);

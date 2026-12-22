@@ -14,9 +14,9 @@ const STATE = `
   SELECT count(*) AS n, sum(active) AS shown, max(updated_at) AS changed,
          CASE WHEN max(updated_at) >= datetime('now') THEN random() END AS fresh,
          (SELECT json_group_object(key, value) FROM settings WHERE key IN ('rates', 'rates_on', 'rules')) AS settings,
-         (SELECT json_group_object(u.id, json_object('answers', d.answers, 'accepted', d.accepted)) FROM (
-            SELECT university_id, count(*) AS answers, sum(status <> 'rejected') AS accepted
-              FROM applications WHERE status IN ('accepted', 'enrolled', 'declined', 'rejected') GROUP BY university_id) d
+         (SELECT json_group_object(u.id || ':' || d.level, json_object('answers', d.answers, 'accepted', d.accepted)) FROM (
+            SELECT university_id, json_extract(program, '$.level') AS level, count(*) AS answers, sum(status <> 'rejected') AS accepted
+              FROM applications WHERE status IN ('accepted', 'enrolled', 'declined', 'rejected') GROUP BY 1, 2) d
             JOIN universities u ON u.id = d.university_id AND u.active = 1) AS stats
     FROM universities`;
 

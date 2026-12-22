@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { toBase64Url } from '../src/server/crypto';
 import { DEFAULTS, putSetting } from '../src/server/settings';
-import { checkUniversity, type University } from '../src/shared/catalog';
+import { checkUniversity, type Program, type University } from '../src/shared/catalog';
 import { addDays, tashkentToday } from '../src/shared/dates';
 import type { Catalog, UniRequest } from '../src/shared/types';
 import { addUniversity, client, env, many, meanwhile, one, person, startDb, stopDb, withDb, type Client } from './helpers';
@@ -40,9 +40,9 @@ const stored = async (key: string | number) => {
   return row && { ...row, data: JSON.parse(row.data) as University };
 };
 /** An application that stands at `status`, however it got there. */
-async function application(user: number, universityId: number, status: string, close: string | null = null, term = '2027-09') {
+async function application(user: number, universityId: number, status: string, close: string | null = null, term = '2027-09', level: Program['level'] = 'bachelor') {
   const r = await env.DB.prepare(`INSERT INTO applications (user_id, university_id, program_code, term, major, status, uni, program, close_on) VALUES (?, ?, 'bachelor-en', ?, ?, ?, '{}', ?, ?)`)
-    .bind(user, universityId, term, String(++n), status, JSON.stringify(program()), close)
+    .bind(user, universityId, term, String(++n), status, JSON.stringify(program({ level })), close)
     .run();
   return r.meta.last_row_id;
 }
@@ -118,7 +118,7 @@ describe('the catalog', () => {
     for (const tag of [etag, '"another"']) {
       const sql = await sqlOf(() => guest.raw('GET', '/catalog', undefined, { 'if-none-match': tag }));
       expect(sql).toHaveLength(1);
-      expect(sql[0]).not.toContain('json_extract');
+      expect(sql[0]).not.toMatch(/\bdata\b/);
     }
     await admin.c('PUT', `/admin/universities/${id}`, { data: { ...u, city: 'Daegu' } });
     await changedAt('2026-01-01 00:00:01', id);
@@ -145,13 +145,13 @@ describe('the catalog', () => {
     const [s, id] = [await student(), await uni()];
     await env.DB.prepare(
       `WITH RECURSIVE k(i) AS (SELECT 1 UNION ALL SELECT i + 1 FROM k WHERE i < 200)
-       INSERT INTO applications (user_id, university_id, program_code, status, uni, program) SELECT ?, ?, 'bachelor-en', 'rejected', '{}', '{}' FROM k`,
+       INSERT INTO applications (user_id, university_id, program_code, status, uni, program) SELECT ?, ?, 'bachelor-en', 'rejected', '{}', '{"level":"bachelor"}' FROM k`,
     ).bind(s.id, id).run();
     const [state] = await sqlOf(catalog);
     const { meta } = await env.DB.prepare(state).all();
     const { most } = await one('SELECT 2 * (SELECT count(*) FROM applications) + 2 * (SELECT count(*) FROM universities) + 10 AS most');
     expect(meta.rows_read).toBeLessThan(most);
-    expect((await catalog()).stats[id]).toEqual({ answers: 200, accepted: 0 });
+    expect((await catalog()).stats[`${id}:bachelor`]).toEqual({ answers: 200, accepted: 0 });
   });
 
   it('is sorted by country, then by name', async () => {
@@ -163,11 +163,11 @@ describe('the catalog', () => {
   it('inactive universities are hidden', async () => {
     const id = await uni();
     await application((await student()).id, id, 'accepted');
-    expect((await catalog()).stats[id]).toEqual({ answers: 1, accepted: 1 });
+    expect((await catalog()).stats[`${id}:bachelor`]).toEqual({ answers: 1, accepted: 1 });
     await hide(id);
     const without = await catalog();
     expect(without.universities.some((u) => u.id === id)).toBe(false);
-    expect(without.stats[id]).toBeUndefined();
+    expect(without.stats[`${id}:bachelor`]).toBeUndefined();
     await hide(id, 1);
     expect((await catalog()).universities.some((u) => u.id === id)).toBe(true);
   });
@@ -178,9 +178,12 @@ describe('the catalog', () => {
       await application((await student()).id, id, status);
     }
     await application((await student()).id, quiet, 'review');
+    // A language course takes almost everybody: that says nothing about the bachelor's.
+    for (const status of ['accepted', 'enrolled']) await application((await student()).id, id, status, null, '2027-09', 'language');
     const { stats } = await catalog();
-    expect(stats[id]).toEqual({ answers: 5, accepted: 3 });
-    expect(stats[quiet]).toBeUndefined();
+    expect(stats[`${id}:bachelor`]).toEqual({ answers: 5, accepted: 3 });
+    expect(stats[`${id}:language`]).toEqual({ answers: 2, accepted: 2 });
+    expect(stats[`${quiet}:bachelor`]).toBeUndefined();
   });
 
   it('whatever shows gives a new version, and nothing else does', async () => {

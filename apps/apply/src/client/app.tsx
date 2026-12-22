@@ -9,7 +9,7 @@ import { moveGuest } from './guest';
 import { common } from './i18n/common';
 import { errorText } from './i18n/errors';
 import { translator } from './i18n';
-import { pushAgain, pushStop } from './push';
+import { pushAgain, pushForget, pushStop } from './push';
 import { go, match, useRoute } from './router';
 import { Floats } from './ui/float';
 import { Btn, Empty, Page, Skeleton } from './ui/kit';
@@ -36,7 +36,7 @@ const PAGES: Entry[] = [
   page('/setup', 'guest', () => import('./pages/setup'), true),
   page('/forgot', 'guest', () => import('./pages/forgot'), true),
   page('/reset/:token', 'all', () => import('./pages/reset'), true),
-  page('/verify/:token', 'all', () => import('./pages/verify'), true),
+  page('/verify/:token', 'signed', () => import('./pages/verify'), true),
   page('/desktop-login', 'all', () => import('./pages/desktop-login'), true),
   page('/welcome', 'signed', () => import('./pages/welcome'), true),
   page('/install', 'all', () => import('./pages/install')),
@@ -97,7 +97,7 @@ const firstLang = (): Lang => {
   if (saved === 'uz' || saved === 'ru' || saved === 'en') return saved;
   return navigator.language.startsWith('ru') ? 'ru' : 'uz';
 };
-const wide = window.matchMedia('(min-width: 900px)');
+const wide = globalThis.matchMedia?.('(min-width: 900px)'); // the test of the dictionaries loads the pages without a window
 
 export function App() {
   const [auth, setAuth] = useState<AuthState | null>(null);
@@ -119,7 +119,7 @@ export function App() {
       if (s.user) {
         setLangState(s.user.lang);
         write('apply_lang', s.user.lang);
-      }
+      } else pushForget();
       return s;
     } catch (e) {
       setFailed(e);
@@ -131,6 +131,7 @@ export function App() {
     void reload();
     const out = () => {
       forget();
+      pushForget();
       setPulse(null);
       setAuth((s) => (s ? { ...s, user: null } : s));
     };

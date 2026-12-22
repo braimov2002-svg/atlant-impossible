@@ -1,0 +1,54 @@
+/* Signing up, signing in and the pages around it: what to do on one side, the wall of tiles
+   on the other; on a phone a strip of tiles along the bottom of the screen. */
+.ac { --ac-head: max(64px, 60px + env(safe-area-inset-top)); display: grid; grid-template: 1fr auto / minmax(0, 1fr); min-height: calc(100dvh - var(--ac-head)); margin-bottom: -64px; /* the wall stands on the foot of the page */ }
+.ac-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; align-content: start; padding: 20px var(--gap) 40px; text-wrap: pretty; }
+.ac-title:focus { outline: none; /* no control: the cursor only rests here when the page has changed */ }
+.ac-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
+.ac-form > * { scroll-margin: calc(var(--ac-head) + 16px) 0 16px; }
+.ac-link { justify-self: start; padding: 10px 0; margin: -10px 0; /* as high as a thumb, without pushing anything away */ }
+.ac-texts { display: flex; flex-wrap: wrap; column-gap: 20px; padding-left: 36px; /* under the words of the tick */ }
+.ac-texts > a { padding: 10px 0; }
+.ac-ways { overflow-wrap: anywhere; /* an address longer than a phone is wide */ }
+.ac-or { display: flex; align-items: center; gap: 14px; color: var(--muted); }
+.ac-or::before, .ac-or::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+.ac-ok { display: inline-flex; align-items: center; gap: 6px; color: var(--ok); font-weight: 600; }
+.ac-wall { display: grid; align-content: start; overflow: hidden; background: var(--on-cobalt); /* white in the dark too, or the joints between the tiles show */ }
+.ac-wall > span { display: block; line-height: 0; }
+.ac-tile { width: 100%; height: auto; border-radius: 0; }
+
+@media (max-width: 719px) {
+  /* One row, only whole tiles. */
+  .ac-wall { grid-template: auto / repeat(auto-fill, minmax(max(48px, 9vw), 1fr)); grid-auto-rows: 0; }
+}
+@media (min-width: 720px) {
+  .ac { grid-template: auto / clamp(400px, 36vw, 580px) minmax(0, 1fr); }
+  .ac-main { padding-block: clamp(20px, 4.5vh, 64px) 72px; padding-right: clamp(32px, 4vw, 56px); }
+  .ac-main > .btn:not(.full), .ac-form > .btn:not(.full) { justify-self: start; }
+  .ac-main > .ac-title { font-size: clamp(2.5rem, 3.9vw, 4rem); /* one line of the narrow column */ }
+  .ac-wall { position: sticky; top: var(--ac-head); height: calc(100dvh - var(--ac-head)); grid-template-columns: repeat(auto-fill, minmax(max(104px, 8.5vw, 10vh), 1fr)); }
+  /* A sign let into the tiles, like the name of a station. */
+  .ac-sign { grid-area: 4 / 1 / auto / -1; display: grid; align-content: center; gap: 6px; padding: 18px 28px; background: var(--paper); border: 4px solid var(--cobalt); }
+  .ac-sign > .h2 { font-size: clamp(1.75rem, 2.4vw, 3rem); }
+}
+@media (min-width: 720px) and (max-height: 960px) {
+  /* The button at the end of the longest form shows without scrolling where it can. */
+  .ac-main { gap: 18px; padding-top: 24px; }
+  .ac-form { gap: 14px; }
+}
+@media (min-width: 720px) and (max-height: 600px) {
+  .ac-sign { grid-row: 2; }
+}
+@media (min-width: 1200px) {
+  .ac-sign { grid-column: 2 / span 4; padding-block: 0; /* as high as a tile */ }
+}
+
+/* The legal texts. */
+.ac-part { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; text-wrap: pretty; scroll-margin-top: calc(80px + env(safe-area-inset-top)); }
+.ac-part:focus { outline: none; }
+.ac-part > .btn { justify-self: start; }
+.ac-list { display: grid; gap: 8px; padding-left: 1.2em; list-style: disc; }
+.ac-list > li::marker { color: var(--glaze); }
+.public .aside:has(.ac-contents) { top: 88px; /* below the head of the public pages */ }
+.ac-contents { display: grid; gap: 6px; }
+.ac-contents button { padding: 6px 0; text-align: left; color: var(--muted); }
+.ac-contents button:hover { color: var(--link); text-decoration: underline; text-underline-offset: 0.18em; }

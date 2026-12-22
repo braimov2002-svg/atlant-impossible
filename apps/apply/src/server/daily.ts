@@ -4,11 +4,12 @@ import { tashkentToday } from '../shared/dates';
 import type { Rates } from '../shared/match';
 import { CURRENCIES, type Currency } from '../shared/names';
 import type { NoticeKind } from '../shared/notify';
+import { eraseStudent } from './accounts';
 import { refreshDrafts } from './apps';
 import { all, first, parse, run, stamp, stmt, type Bindings } from './db';
 import { dropFiles, type FileRow } from './files';
-import { flushMail } from './notices';
-import { wake } from './push';
+import { flushMail, KEEPER, noticesFor } from './notices';
+import { wake, wakeWaiting } from './push';
 import { cleanRates, getSettings, putSetting } from './settings';
 
 /** One part failing must not stop the others. */
@@ -30,7 +31,8 @@ export async function deliverAlone(env: Bindings, userIds: number[], mails: numb
     // and a mail that cannot be marked as sent would go out again.
     if (origin) await flushMail(env, origin, mails);
   } finally {
-    await wake(env, userIds);
+    // Those a run before this one had no room for, when it has nobody of its own.
+    await (userIds.length ? wake(env, userIds) : wakeWaiting(env));
   }
 }
 
@@ -61,8 +63,12 @@ export async function dailyJobs(env: Bindings, today: string, now: Date): Promis
   const db = env.DB;
   // First, because the reminders count the days to what it writes.
   const moved = await part('drafts', () => refreshDrafts(env));
-  const told: number[] = [];
-  for (const r of REMINDERS) told.push(...((await part(r.kind, () => remind(db, r, today, stamp(now)))) ?? []));
+  // All in one question, because a run has few of them; should one be broken, each on its own.
+  let told = await remind(db, REMINDERS, today, stamp(now)).catch(() => null);
+  if (!told) {
+    told = [];
+    for (const r of REMINDERS) told.push(...((await part(r.kind, () => remind(db, [r], today, stamp(now)))) ?? []));
+  }
   await part('rates', () => newRates(env));
   await part('cleaning', () =>
     db.batch([
@@ -74,9 +80,17 @@ export async function dailyJobs(env: Bindings, today: string, now: Date): Promis
       stmt(db, `UPDATE notifications SET mail = 0 WHERE mail = 1 AND created_at < datetime('now', '-2 days')`),
       // A letter whose text never came: see leftovers.
       stmt(db, `DELETE FROM letters WHERE body = '' AND created_at < datetime(?, '-1 day')`, stamp(now)),
+      // Older versions no application was sent with. From the oldest on: the one before it would become the current paper.
+      stmt(
+        db,
+        `DELETE FROM documents WHERE (SELECT n.created_at FROM documents n WHERE n.id = documents.replaced_by) < datetime(?, '-30 days')
+            AND NOT EXISTS (SELECT 1 FROM documents o WHERE o.replaced_by = documents.id) AND NOT EXISTS (SELECT 1 FROM application_docs x WHERE x.document_id = documents.id)`,
+        stamp(now),
+      ),
     ]),
   );
   await part('leftovers', () => leftovers(env, stamp(now)));
+  await part('erased', () => eraseAgain(env));
   return [...new Set([...told, ...(moved ?? [])])];
 }
 
@@ -90,30 +104,35 @@ async function leftovers(env: Bindings, now: string) {
   ));
 }
 
+/** Something still on its way while a student was erased may have come in after it. */
+async function eraseAgain(env: Bindings) {
+  const has = (t: string, k = 'user_id') => `EXISTS (SELECT 1 FROM ${t} WHERE ${k} = u.id)`;
+  const u = await first<{ id: number }>(env.DB, `SELECT id FROM users u WHERE erased_at IS NOT NULL AND (${has('files')} OR ${has('documents')} OR ${has('letters')} OR ${has('messages', 'student_id')}) LIMIT 1`);
+  if (u) await eraseStudent(env, u.id);
+}
+
 // --- reminders -----------------------------------------------------------
 
 /** Pieces of SQL about x (the application or paper), u (who hears of it) and p (today, now). */
-interface Reminder {
-  kind: NoticeKind;
+interface Piece {
   params: string;
   link: string;
   /** What makes it another reminder: its subject, and the day or hour it is about. */
   once: string;
   from: string;
 }
+interface Reminder extends Piece {
+  kind: NoticeKind;
+  /** What whoever keeps the application hears about it. */
+  keeper?: Piece;
+}
 
-/** Gives a reminder to everybody it concerns, by the mail rule of noticeStmt; answers who got one. */
-async function remind(db: D1Database, r: Reminder, today: string, now: string) {
-  const rows = await all<{ user_id: number }>(
-    db,
-    `WITH p (today, now) AS (SELECT ?, ?)
-     INSERT INTO notifications (user_id, kind, params, link, once, mail, mail_next)
-     SELECT u.id, '${r.kind}', json_object(${r.params}), ${r.link}, '${r.kind}:' || ${r.once}, CASE WHEN u.mail_on = 1 AND u.email_verified = 1 THEN 1 ELSE 0 END, datetime('now')
-       FROM p CROSS JOIN ${r.from}
-     ON CONFLICT (once) DO NOTHING RETURNING user_id`,
-    today, now,
+/** Gives reminders to everybody they concern; answers who got one. */
+async function remind(db: D1Database, list: Reminder[], today: string, now: string) {
+  const told = await db.batch<{ user_id: number }>(
+    list.flatMap((r) => [r, ...(r.keeper ? [r.keeper] : [])].map((x) => noticesFor(db, { ...x, kind: r.kind, from: `(SELECT ?1 AS today, ?2 AS now) p CROSS JOIN ${x.from}` }, today, now))),
   );
-  return rows.map((row) => row.user_id);
+  return told.flatMap((r) => r.results.map((row) => row.user_id));
 }
 
 /**
@@ -135,6 +154,18 @@ const valid = countdown('x.expires_on', [7, 30, 90]);
 const UNI = `'uni', json_extract(x.uni, '$.name')`;
 const PAGE = `'/apps/' || x.id`;
 const OWNER = 'JOIN users u ON u.id = x.user_id AND u.active = 1';
+/** The same reminder for whoever keeps the application, with the name of the student. */
+const keeper = (params: string, once: string, where: string): Piece => ({
+  params: `${params}, 'student', o.name`, link: `'/staff/queue/' || x.id`, once: `x.id || ':' || ${once} || ':' || u.id`,
+  from: `applications x JOIN users o ON o.id = x.user_id AND o.active = 1 JOIN users u ON ${KEEPER} WHERE ${where}`,
+});
+
+/** When the application came back to the student, and how many days ago that is. */
+const ASKED = `(SELECT max(e.created_at) FROM events e WHERE e.application_id = x.id AND e.kind = 'status')`;
+const waited = `CAST(julianday(p.today) - julianday(date(${ASKED}, '+5 hours')) AS INTEGER)`;
+const asked = `${ASKED} || ':' || CASE WHEN ${waited} >= 14 THEN 14 WHEN ${waited} >= 7 THEN 7 ELSE 3 END`;
+/** The last day has passed and the university never had it. */
+const missed = `x.sent_at IS NULL AND x.close_on < p.today AND x.close_on >= date(p.today, '-14 days')`;
 
 /** The most urgent first: that is also the order in which mails go out. */
 const REMINDERS: Reminder[] = [
@@ -146,10 +177,28 @@ const REMINDERS: Reminder[] = [
   {
     kind: 'offer', params: `${UNI}, 'days', ${toAnswer.left}, 'date', x.offer_until`, link: PAGE, once: `x.id || ':' || ${toAnswer.step}`,
     from: `applications x ${OWNER} WHERE x.status = 'accepted' AND ${toAnswer.soon} ORDER BY x.offer_until`,
+    keeper: keeper(`${UNI}, 'days', ${toAnswer.left}, 'date', x.offer_until`, toAnswer.step, `x.status = 'accepted' AND ${toAnswer.soon} ORDER BY x.offer_until`),
   },
   {
     kind: 'deadline', params: `${UNI}, 'days', ${toSend.left}, 'date', x.send_by`, link: PAGE, once: `x.id || ':' || ${toSend.step}`,
     from: `applications x ${OWNER} WHERE x.status IN ('draft', 'fix') AND (x.status = 'draft' OR x.sent_at IS NULL) AND ${toSend.soon} ORDER BY x.send_by`,
+  },
+  {
+    // What was asked for and has not come. Close to the last day the reminder above says it.
+    kind: 'waiting', params: `${UNI}, 'days', ${waited}`, link: PAGE, once: `x.id || ':' || ${asked}`,
+    from: `applications x ${OWNER} WHERE x.status = 'fix' AND ${waited} BETWEEN 3 AND 30 AND (x.sent_at IS NOT NULL OR x.send_by IS NULL OR x.send_by > date(p.today, '+14 days'))`,
+    keeper: keeper(`${UNI}, 'days', ${waited}`, asked, `x.status = 'fix' AND ${waited} BETWEEN 7 AND 30 AND (x.sent_at IS NOT NULL OR x.close_on IS NULL OR x.close_on >= p.today)`),
+  },
+  {
+    // Drafts with another start to go to have gone there already (refreshDrafts).
+    kind: 'closed', params: `${UNI}, 'date', x.close_on, 'status', x.status`, link: PAGE, once: `x.id || ':' || x.close_on`,
+    from: `applications x ${OWNER} WHERE x.status IN ('draft', 'fix') AND ${missed}`,
+    keeper: keeper(`${UNI}, 'date', x.close_on, 'status', x.status`, 'x.close_on', `x.status = 'fix' AND ${missed}`),
+  },
+  {
+    kind: 'gone', params: UNI, link: PAGE, once: 'x.id',
+    from: `applications x ${OWNER} WHERE x.status = 'draft' AND NOT EXISTS (
+             SELECT 1 FROM universities n, json_each(n.data, '$.programs') r WHERE n.id = x.university_id AND n.active = 1 AND json_extract(r.value, '$.code') = x.program_code)`,
   },
   {
     // A paper, its apostille and its translation run out together: one reminder for all.
@@ -196,7 +245,9 @@ async function newRates({ DB: db }: Bindings) {
   if (!fresh) throw new Error(`no usable rates (${res.status}); the old ones stay`);
   await run(
     db,
-    `INSERT INTO settings (key, value) VALUES ('rates', ?), ('rates_on', ?)
+    // Unless the admin has just set them by hand.
+    `INSERT INTO settings (key, value)
+     SELECT r.key, r.value FROM (SELECT 'rates' AS key, ? AS value UNION ALL SELECT 'rates_on', ?) r WHERE NOT EXISTS (SELECT 1 FROM settings WHERE key = 'rates_auto' AND value = 'false')
      ON CONFLICT (key) DO UPDATE SET value = excluded.value, updated_at = datetime('now')`,
     JSON.stringify(fresh.rates), JSON.stringify(fresh.on),
   );

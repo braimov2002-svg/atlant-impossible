@@ -73,6 +73,11 @@ describe('the conversation', () => {
     expect(await reads(student)).toEqual([false, true]);
     expect(await reads(keeper, `?student=${student.id}`)).toEqual([false, true]);
     expect(await reads(student)).toEqual([true, true]);
+    // And only once: a look at a long conversation must not write all of it anew.
+    await sql(`UPDATE messages SET read_at = '2026-01-01 00:00:00'`);
+    await reads(student);
+    await reads(keeper, `?student=${student.id}`);
+    expect(await many('SELECT DISTINCT read_at FROM messages')).toEqual([{ read_at: '2026-01-01 00:00:00' }]);
   });
 
   it('gives the last 200, oldest first, and with `after` only what is newer', async () => {
@@ -95,11 +100,14 @@ describe('the conversation', () => {
   });
 
   it('a student writes at most 60 messages an hour, our staff as many as they need', async () => {
-    await sql(`INSERT INTO attempts (key, n, until) VALUES (?, 59, datetime('now', '+30 minutes'))`, `message:${student.id}`);
+    await say(student, 'the first');
+    expect(await one(`SELECT n, round((julianday(until) - julianday('now')) * 24 * 60) AS minutes FROM attempts`)).toEqual({ n: 1, minutes: 60 });
+    await sql('UPDATE attempts SET n = 59');
     expect((await say(student, 'the 60th')).status).toBe(200);
     expect(await say(student, 'the 61st')).toEqual({ status: 429, body: { error: 'too_many' } });
-    expect((await answer('ok')).status).toBe(200);
     expect((await say(managed, 'somebody else')).status).toBe(200);
+    await sql(`INSERT INTO attempts (key, n, until) VALUES (?, 1000, datetime('now', '+30 minutes'))`, `message:${keeper.id}`);
+    expect((await answer('ok')).status).toBe(200);
   });
 
   it('the conversation or an application of another student is not found', async () => {
@@ -146,6 +154,12 @@ describe('who hears of a message', () => {
     expect(await heard(managed, { application_id: kept })).toEqual([keeper.id]);
     await sql('DELETE FROM applications WHERE id = ?', kept);
     expect(await heard(student)).toEqual([keeper.id]);
+    const old = await addApp(student.id, { staff: other.id });
+    await sql(`UPDATE applications SET updated_at = '2026-01-01 00:00:00' WHERE id = ?`, old);
+    expect(await heard(student)).toEqual([keeper.id]);
+    await sql(`UPDATE applications SET updated_at = '2036-01-01 00:00:00' WHERE id = ?`, old);
+    expect(await heard(student)).toEqual([other.id]);
+    await sql('DELETE FROM applications WHERE id = ?', old);
     // Nobody has taken this one yet.
     const free = await addApp(student.id, { status: 'submitted', staff: null });
     expect(await heard(student, { application_id: free })).toEqual([admin.id]);
@@ -179,16 +193,22 @@ describe('who hears of a message', () => {
     expect(mails).toHaveLength(1);
   });
 
-  it('whoever wants no mails or has not proven the address gets only the notification', async () => {
+  it('whoever wants no mails or has not proven the address gets only the notification, a closed account nothing', async () => {
     const quiet = await person({ email: 'quiet@example.com', manager: keeper.id });
     const unproven = await person({ email: 'unproven@example.com', manager: keeper.id, verified: false });
+    const closed = await person({ email: 'closed@example.com', manager: keeper.id });
     await sql('UPDATE users SET mail_on = 0 WHERE id = ?', quiet.id);
-    for (const s of [quiet, unproven]) {
-      expect((await say(keeper, 'Salom', { student_id: s.id })).status).toBe(200);
-      expect(await notices(s.id)).toMatchObject([{ params: { name: 'Atlant', text: 'Salom' }, link: '/messages' }]);
+    await sql('UPDATE users SET active = 0 WHERE id = ?', closed.id);
+    const { RESEND_API_KEY } = env;
+    // Without a mail service the rows show who is meant to get a mail.
+    env.RESEND_API_KEY = undefined;
+    try {
+      for (const s of [student, quiet, unproven, closed]) expect((await say(keeper, 'Salom', { student_id: s.id })).status).toBe(200);
+    } finally {
+      env.RESEND_API_KEY = RESEND_API_KEY;
     }
-    expect(await many('SELECT mail FROM notifications')).toEqual([{ mail: 0 }, { mail: 0 }]);
-    expect(mails).toEqual([]);
+    expect(await many('SELECT user_id, mail FROM notifications ORDER BY id')).toEqual([{ user_id: student.id, mail: 1 }, { user_id: quiet.id, mail: 0 }, { user_id: unproven.id, mail: 0 }]);
+    expect(await notices(quiet.id)).toMatchObject([{ params: { name: 'Atlant', text: 'Salom' }, link: '/messages' }]);
   });
 
   it('each conversation and each colleague has a notification of its own', async () => {
@@ -274,6 +294,13 @@ describe('notifications', () => {
     await ru.c('POST', '/notifications/read', { ids: [newest.id] });
     expect(await latest(ru)).toMatchObject({ title: 'Sejong: пришло письмо', body: 'Admission', link: '/apps/7' });
     expect(await latest(student)).toEqual({ id: 0 });
+    // A renewed one keeps its number and is the newest all the same.
+    await answer('Birinchi');
+    await give(student.id, 1);
+    await sql(`UPDATE notifications SET created_at = datetime('now', '-1 minute')`);
+    expect(await latest(student)).toMatchObject({ body: 'n1' });
+    await answer('Ikkinchi');
+    expect(await latest(student)).toMatchObject({ title: 'Atlant', body: 'Ikkinchi', link: '/messages' });
   });
 });
 
@@ -353,15 +380,30 @@ describe('the pulse', () => {
       return (await sql(`INSERT INTO documents (user_id, type, file_id) VALUES (?, 'passport', ?)`, user, f.meta.last_row_id)).meta.last_row_id;
     };
     const mine = await doc(student.id);
+    const old = await doc(student.id);
+    await sql(`UPDATE documents SET created_at = '2026-01-01 00:00:00' WHERE id = ?`, old);
+    const draft = await addApp(student.id, { status: 'draft', staff: null });
+    await sql(`UPDATE applications SET updated_at = '2026-01-01 00:00:00' WHERE id = ?`, draft);
     await say(student, 'savol');
     const changes: Record<string, () => Promise<unknown>> = {
       message: () => answer('yangi'),
+      // Between two looks as many may go as come.
+      'message read and another written': async () => {
+        await keeper.c('GET', `/messages?student=${student.id}`);
+        await say(student, 'yana savol');
+      },
       'message read by our staff': () => keeper.c('GET', `/messages?student=${student.id}`),
+      'notification read and another come': async () => {
+        await student.c('POST', '/notifications/read');
+        await noticeStmt(env.DB, { to: student.id, kind: 'note', params: {}, link: '/' }).run();
+      },
       'notification read': () => student.c('POST', '/notifications/read'),
       application: () => sql(`UPDATE applications SET updated_at = datetime('now', '+1 hour') WHERE id = ?`, app),
+      'application deleted': () => sql('DELETE FROM applications WHERE id = ?', draft),
       letter: () => sql(`INSERT INTO letters (user_id, source) VALUES (?, 'mail')`, student.id),
       'document uploaded': () => doc(student.id),
       'document checked': () => sql(`UPDATE documents SET status = 'verified', reviewed_at = datetime('now') WHERE id = ?`, mine),
+      'document deleted': () => sql('DELETE FROM documents WHERE id = ?', old),
       profile: () => sql(`INSERT INTO profiles (user_id, study) VALUES (?, '{}')`, student.id),
     };
     for (const [what, change] of Object.entries(changes)) expect(await moves(student, change), what).toBe(true);
@@ -377,15 +419,27 @@ describe('the pulse', () => {
   it('a colleague\'s stamp changes when work comes in or is done, and says nothing about how much there is', async () => {
     const changes: Record<string, () => Promise<unknown>> = {
       message: () => say(student, 'savol'),
+      'message read and another written': async () => {
+        await admin.c('GET', `/messages?student=${student.id}`);
+        await say(student, 'yana savol');
+      },
       'message read by a colleague': () => admin.c('GET', `/messages?student=${student.id}`),
+      'message of a colleague': () => say(admin, 'javob', { student_id: student.id }),
+      'message read by the student': () => student.c('GET', '/messages'),
       'step of an application': () => sql(`INSERT INTO events (application_id, kind, status) VALUES (?, 'status', 'review')`, app),
       request: () => sql(`INSERT INTO requests (user_id, name) VALUES (?, 'Pusan')`, student.id),
-      'request answered': () => sql(`UPDATE requests SET status = 'done' WHERE name = 'Pusan'`),
+      'request answered and another come': async () => {
+        await sql(`UPDATE requests SET status = 'done' WHERE name = 'Pusan'`);
+        await sql(`INSERT INTO requests (user_id, name) VALUES (?, 'Ulsan')`, student.id);
+      },
+      'request answered': () => sql(`UPDATE requests SET status = 'done' WHERE name = 'Ulsan'`),
       letter: () => sql(`INSERT INTO letters (user_id, source) VALUES (?, 'mail')`, student.id),
+      'letter handled by a colleague': () => sql(`UPDATE letters SET handled_at = datetime('now') WHERE id = (SELECT max(id) FROM letters)`),
       document: async () => {
         const f = await sql(`INSERT INTO files (user_id, name, mime, size, parts) VALUES (?, 'b.pdf', 'application/pdf', 1, 1)`, student.id);
         await sql(`INSERT INTO documents (user_id, type, file_id) VALUES (?, 'photo', ?)`, student.id, f.meta.last_row_id);
       },
+      'document checked by a colleague': () => sql(`UPDATE documents SET status = 'verified', reviewed_at = datetime('now') WHERE id = (SELECT max(id) FROM documents)`),
     };
     for (const [what, change] of Object.entries(changes)) expect(await moves(keeper, change), what).toBe(true);
     expect((await pulse(keeper)).stamp).toMatch(/^[0-9a-f]{16}$/);

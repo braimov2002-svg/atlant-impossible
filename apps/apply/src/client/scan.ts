@@ -8,7 +8,19 @@ export interface Picture {
 
 /** Opens a picture upright (phones store "which side is up" apart from the picture). */
 export async function openPicture(file: Blob): Promise<ImageBitmap> {
-  return createImageBitmap(file, { imageOrientation: 'from-image' });
+  try {
+    return await createImageBitmap(file, { imageOrientation: 'from-image' });
+  } catch {
+    // Apple's browsers show an iPhone's HEIC in a page, yet refuse to open it directly.
+    const img = new Image();
+    img.src = URL.createObjectURL(file);
+    try {
+      await img.decode();
+      return await createImageBitmap(img);
+    } finally {
+      URL.revokeObjectURL(img.src);
+    }
+  }
 }
 
 /** The picture turned by quarter turns to the right and at most `long` pixels on its long side. */
@@ -77,4 +89,15 @@ export function pdfOf(pictures: Picture[]): Blob {
   put(`xref\n0 ${count}\n0000000000 65535 f \n${starts.slice(1).map((s) => `${String(s).padStart(10, '0')} 00000 n \n`).join('')}`);
   put(`trailer\n<< /Size ${count} /Root 1 0 R >>\nstartxref\n${table}\n%%EOF\n`);
   return new Blob(out, { type: 'application/pdf' });
+}
+
+/** The pages of a PDF that pdfOf() made, for screens without room for a PDF reader; null for any other PDF. */
+export function picturesOf(pdf: Uint8Array<ArrayBuffer>): Blob[] | null {
+  const text = new TextDecoder('latin1').decode(pdf);
+  const count = Number(/\/Type \/Pages \/Count (\d+)/.exec(text)?.[1]);
+  const pages = [...text.matchAll(/\/BitsPerComponent 8 \/Filter \/DCTDecode \/Length (\d+) >>\nstream\n/g)].map((m) => {
+    const from = m.index + m[0].length;
+    return new Blob([pdf.subarray(from, from + Number(m[1]))], { type: 'image/jpeg' });
+  });
+  return pages.length && pages.length === count ? pages : null;
 }

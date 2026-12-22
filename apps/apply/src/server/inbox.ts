@@ -6,7 +6,7 @@ import type { Status } from '../shared/status';
 import { limit } from './access';
 import { canSeal } from './crypto';
 import { deliverAlone } from './daily';
-import { all, first, longText, text, type Bindings } from './db';
+import { all, cut, first, longText, text, type Bindings } from './db';
 import { MAX_BYTES, sniff } from './files';
 import { addLetter, MAX_FILES, MAX_TOGETHER, type NewLetter } from './letters';
 import { staffFor } from './notices';
@@ -15,7 +15,7 @@ const MAX_MAIL = 20 * 1024 * 1024;
 const MAX_TEXT = 20_000;
 // Anybody can write to these addresses: one student's mail must not fill the database of all.
 const MAX_A_DAY = 40;
-/** Files from all mails of a student together. Less than a student may store, so that room for documents is left. */
+/** Files from all mails of a student together: beside the student's own room for documents, not out of it. */
 const MAX_KEPT = 40 * 1024 * 1024;
 
 /**
@@ -29,10 +29,11 @@ export async function onEmail(message: ForwardableEmailMessage, env: Bindings): 
   const messageId = text(message.headers.get('message-id'), 500) || null;
   const student =
     env.INBOX_DOMAIN && domain === env.INBOX_DOMAIN.toLowerCase()
-      ? await first<{ id: number; name: string; lang: Lang; known: number; kept: number }>(
+      ? await first<{ id: number; name: string; lang: Lang; known: number; kept: number; busy: number }>(
           db,
           `SELECT u.id, u.name, u.lang, EXISTS (SELECT 1 FROM letters l WHERE l.user_id = u.id AND l.message_id = ?) AS known,
-                  (SELECT coalesce(sum(size), 0) FROM files WHERE user_id = u.id AND uploaded_by IS NULL) AS kept
+                  (SELECT coalesce(sum(size), 0) FROM files WHERE user_id = u.id AND uploaded_by IS NULL) AS kept,
+                  EXISTS (SELECT 1 FROM applications WHERE user_id = u.id AND status != 'draft') AS busy
              FROM users u WHERE u.inbox = ? AND u.role = 'student' AND u.active = 1`,
           messageId, name,
         )
@@ -51,8 +52,6 @@ export async function onEmail(message: ForwardableEmailMessage, env: Bindings): 
   // Our own notices: an account whose e-mail is its own inbox would write to itself for ever.
   if (address && address.toLowerCase() === env.MAIL_FROM?.toLowerCase().match(/[^\s<]+@[^\s>]+/)?.[0]) return message.setReject('Unknown address');
 
-  const { files, left } = sortOut(mail.attachments, Math.min(MAX_TOGETHER, MAX_KEPT - student.kept));
-  const note = left.length ? `${LEFT[student.lang]}: ${left.join(', ')}` : '';
   const plain = longText(mail.text?.slice(0, 10 * MAX_TEXT), MAX_TEXT);
   // A short plain part may only ask for a program that shows html.
   const marked = plain.length < 200 ? htmlText(mail.html ?? '') : '';
@@ -69,16 +68,27 @@ export async function onEmail(message: ForwardableEmailMessage, env: Bindings): 
        FROM applications a JOIN universities n ON n.id = a.university_id WHERE a.user_id = ?`,
     student.id,
   );
-  const a = applicationOf(apps, `${subject}\n${words}`, [address, message.from]);
+  const { app: a, sure } = applicationOf(apps, `${subject}\n${words}`, [address, message.from]);
   const staff = await staffFor(db, student.id, a?.staff_id ?? null);
-  const id = await addLetter(env, {
-    studentId: student.id, applicationId: a?.id ?? null, source: 'mail', from, subject, files, messageId,
-    body: [words.slice(0, MAX_TEXT - note.length), note].filter(Boolean).join('\n\n'),
-    suggested: suggestStatus(text(mail.subject), words),
-    notices: [
-      { to: student.id, kind: 'letter', params: { uni: a?.uni ?? '', subject }, link: a ? `/apps/${a.id}` : '/apps' },
-      ...staff.map((to) => ({ to, kind: 'new_letter' as const, params: { student: student.name, subject }, link: a ? `/staff/queue/${a.id}` : `/staff/students/${student.id}` })),
-    ],
+  const letter = (room: number): NewLetter => {
+    const { files, left } = sortOut(mail.attachments, room);
+    const note = left.length ? `${LEFT[student.lang]}: ${left.join(', ')}` : '';
+    return {
+      studentId: student.id, applicationId: a?.id ?? null, source: 'mail', from, subject, files, messageId,
+      body: [cut(words, MAX_TEXT - note.length), note].filter(Boolean).join('\n\n'),
+      suggested: suggestStatus(text(mail.subject), words),
+      notices: [
+        // Anybody can write a name into a mail. Where only our guess speaks for the university, the title is the sender's address.
+        { to: student.id, kind: 'letter', params: sure ? { uni: a!.uni, subject } : { uni: '', subject: `${address || message.from}: ${subject}` }, link: a ? `/apps/${a.id}` : '/apps' },
+        ...staff.map((to) => ({ to, kind: 'new_letter' as const, params: { student: student.name, subject }, link: a ? `/staff/queue/${a.id}` : `/staff/students/${student.id}` })),
+      ],
+    };
+  };
+  // Nobody writes to a student who has handed nothing in yet, except by mistake or to fill our database.
+  const id = await addLetter(env, letter(student.busy ? Math.min(MAX_TOGETHER, MAX_KEPT - student.kept) : 0)).catch((err) => {
+    // Files are refused before the database is quite full, and that does not pass by itself: the words still fit.
+    if (err?.message !== 'no_room') throw err;
+    return addLetter(env, letter(0));
   });
   // The letter is safe now; trouble with telling people must not send it back.
   if (id) await deliverAlone(env, [student.id, ...staff], 5).catch((err) => console.error('letter', err));
@@ -113,19 +123,20 @@ function mentions(words: string, number: string): boolean {
   return false;
 }
 
-/** By its number, else by the sender's domain, else the only one that is at a university. */
-function applicationOf(apps: App[], words: string, senders: string[]): App | null {
+/** By its number, else by the sender's domain, else (not sure) the only one that is at a university. */
+function applicationOf(apps: App[], words: string, senders: string[]): { app: App | null; sure: boolean } {
   const only = (list: App[]) => {
     const rest = list.length > 1 ? list.filter((a) => a.away) : list;
     return rest.length === 1 ? rest[0] : null;
   };
   const low = words.toLowerCase();
   const named = apps.filter((a) => mentions(low, a.app_number.trim().toLowerCase()));
-  if (named.length) return only(named);
+  const known = (app: App | null) => ({ app, sure: !!app });
+  if (named.length) return known(only(named));
   const domains = senders.map((s) => registrable(/@([^@\s>]+)$/.exec(s)?.[1] ?? '')).filter(Boolean);
   const near = apps.filter((a) => domains.includes(siteOf(a.website)));
-  if (near.length) return only(near);
-  return only(apps.filter((a) => a.away));
+  if (near.length) return known(only(near));
+  return { app: only(apps.filter((a) => a.away)), sure: false };
 }
 
 // --- what came with it ---------------------------------------------------

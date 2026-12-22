@@ -38,12 +38,16 @@ export async function api<T = any>(method: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'D
   } catch {
     throw new ApiError('network', 0);
   }
-  const data = (await res.json().catch(() => ({}))) as Record<string, any>;
+  const data = (await res.json().catch(() => {
+    // Cut off on the way: what was to be read is as good as not there; what was to be done is done.
+    if (res.ok && method === 'GET') throw new ApiError('network', 0);
+    return {};
+  })) as Record<string, any>;
   return res.ok ? (data as T) : fail(res.status, data, path);
 }
 
-/** Sends a form with files; `onProgress` hears a number from 0 to 1. */
-export function upload<T = any>(path: string, fields: Record<string, string | number | Blob | Blob[] | undefined>, onProgress?: (part: number) => void): Promise<T> {
+/** Sends a form with files; `onProgress` hears a number from 0 to 1, `signal` stops it. */
+export function upload<T = any>(path: string, fields: Record<string, string | number | Blob | Blob[] | undefined>, onProgress?: (part: number) => void, signal?: AbortSignal): Promise<T> {
   const form = new FormData();
   for (const [k, v] of Object.entries(fields)) {
     if (v === undefined) continue;
@@ -55,6 +59,8 @@ export function upload<T = any>(path: string, fields: Record<string, string | nu
     x.open('POST', `/api${path}`);
     x.upload.onprogress = (e) => e.lengthComputable && onProgress?.(e.loaded / e.total);
     x.onerror = () => reject(new ApiError('network', 0));
+    x.onabort = () => reject(new ApiError('stopped', 0));
+    signal?.addEventListener('abort', () => x.abort());
     x.onload = () => {
       let data: any = {};
       try {

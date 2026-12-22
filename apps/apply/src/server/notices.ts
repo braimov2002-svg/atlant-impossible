@@ -2,7 +2,7 @@
 // and a mail. Texts are made when they are read, in the reader's own language.
 import type { Lang } from '../shared/names';
 import { noticeText, type NoticeKind, type NoticeParams } from '../shared/notify';
-import { all, later, parse, run, stamp, stmt, type Bindings, type Ctx } from './db';
+import { all, later, parse, run, stamp, stmt, type Bindings, type Ctx, type P } from './db';
 import { mailOn, sendMail } from './mail';
 import { wake } from './push';
 
@@ -20,6 +20,10 @@ export interface NewNotice {
   ifChanged?: boolean;
 }
 
+/** mail, mail_next, push: by mail to whoever wants that and has a proven address, and on their devices (`wake`). */
+const ways = (mail = true) =>
+  `${mail ? 'CASE WHEN u.mail_on = 1 AND u.email_verified = 1 THEN 1 ELSE 0 END' : '0'}, datetime('now'), EXISTS (SELECT 1 FROM push_subs ps WHERE ps.user_id = u.id)`;
+
 /**
  * The INSERT for a notification, to put in the same batch as the change it tells about:
  * either both happen or neither. Afterwards call `deliver(c, ids)`.
@@ -27,12 +31,27 @@ export interface NewNotice {
 export const noticeStmt = (db: D1Database, n: NewNotice) =>
   stmt(
     db,
-    `INSERT INTO notifications (user_id, kind, params, link, once, mail, mail_next)
-     SELECT u.id, ?, ?, ?, ?, CASE WHEN ? = 1 AND u.mail_on = 1 AND u.email_verified = 1 THEN 1 ELSE 0 END, datetime('now')
+    `INSERT INTO notifications (user_id, kind, params, link, once, mail, mail_next, push)
+     SELECT u.id, ?, ?, ?, ?, ${ways(n.mail)}
        FROM users u WHERE u.id = ? AND u.active = 1${n.ifChanged ? ' AND changes() = 1' : ''}
      ON CONFLICT (once) DO NOTHING`,
-    n.kind, JSON.stringify(n.params), n.link, n.once ?? null, n.mail === false ? 0 : 1, n.to,
+    n.kind, JSON.stringify(n.params), n.link, n.once ?? null, n.to,
   );
+
+/** The same for everybody a query finds, each time only once. All pieces are SQL; `u` is who hears of it, and a word that is NULL is left out. Answers their ids. */
+export const noticesFor = (db: D1Database, n: { kind: NoticeKind; params: string; link: string; once: string; from: string }, ...values: P[]) =>
+  stmt(
+    db,
+    `INSERT INTO notifications (user_id, kind, params, link, once, mail, mail_next, push)
+     SELECT u.id, '${n.kind}', json_patch('{}', json_object(${n.params})), ${n.link}, '${n.kind}:' || ${n.once}, ${ways()}
+       FROM ${n.from}
+     ON CONFLICT (once) DO NOTHING RETURNING user_id`,
+    ...values,
+  );
+
+const ofUs = (id: string) => `(SELECT id FROM users WHERE id = ${id} AND active = 1 AND role IN ('staff', 'admin'))`;
+/** For `noticesFor`: `u` is who of the staff hears about application `x` of student `o`, chosen as in `staffFor`. */
+export const KEEPER = `u.active = 1 AND u.role IN ('staff', 'admin') AND u.id = coalesce(${ofUs('x.staff_id')}, ${ofUs('o.manager_id')}, CASE u.role WHEN 'admin' THEN u.id END)`;
 
 /** After the answer has gone out: wakes the phones and sends the waiting mails. */
 export const deliver = (c: Ctx, userIds: number[]) =>

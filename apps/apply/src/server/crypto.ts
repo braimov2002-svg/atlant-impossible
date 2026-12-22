@@ -6,7 +6,7 @@ const enc = new TextEncoder();
 const dec = new TextDecoder();
 
 // Newer engines convert natively, which matters for megabytes; Node 22 (tests) does not have it yet.
-type Native = { fromHex?: (s: string) => Bytes };
+type Native = { fromHex?: (s: string) => Bytes; fromBase64?: (s: string) => Bytes };
 const native = Uint8Array as unknown as Native;
 const PAIRS = Array.from({ length: 256 }, (_, i) => i.toString(16).padStart(2, '0'));
 
@@ -23,8 +23,20 @@ export function fromHex(s: string): Bytes {
   for (let i = 0; i < out.length; i++) out[i] = parseInt(s.slice(i * 2, i * 2 + 2), 16);
   return out;
 }
-export const toBase64 = (b: Uint8Array) => btoa(Array.from(b, (x) => String.fromCharCode(x)).join(''));
-export const fromBase64 = (s: string): Bytes => Uint8Array.from(atob(s), (ch) => ch.charCodeAt(0));
+export function toBase64(bytes: Uint8Array): string {
+  const own = (bytes as unknown as { toBase64?: () => string }).toBase64;
+  if (own) return own.call(bytes);
+  let raw = '';
+  for (let i = 0; i < bytes.length; i++) raw += String.fromCharCode(bytes[i]);
+  return btoa(raw);
+}
+export function fromBase64(s: string): Bytes {
+  if (native.fromBase64) return native.fromBase64(s);
+  const raw = atob(s);
+  const out = new Uint8Array(raw.length);
+  for (let i = 0; i < out.length; i++) out[i] = raw.charCodeAt(i);
+  return out;
+}
 export const toBase64Url = (b: Uint8Array) => toBase64(b).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 export const fromBase64Url = (s: string) => fromBase64(s.replace(/-/g, '+').replace(/_/g, '/'));
 

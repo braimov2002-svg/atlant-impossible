@@ -100,7 +100,7 @@
         "amount": 70,
         "currency": "USD"
       },
-      "min_grade": 62.5,
+      "min_grade": 62.5, "min_scale": "4",
       "tests": [
         {
           "test": "ielts",
@@ -121,7 +121,7 @@
       ],
       "tests_required": false,
       "tests_note": {
-        "uz": "Ball yetmasa, shartli qabul bo'lishi mumkin: avval universitetning ESL markazida ingliz tili o'qiladi, keyin asosiy dastur boshlanadi. TOEFL uydan (Home Edition) ham bo'ladi, MyBest natijasi olinmaydi.",
+        "uz": "Ball yetmasa, shartli qabul bo'lishi mumkin: avval universitetning ESL markazida ingliz tili o'qiladi, keyin asosiy dastur boshlanadi. TOEFLni uydan topshirsa ham bo'ladi (Home Edition), MyBest natijasi olinmaydi.",
         "ru": "Если балла не хватает, могут принять условно: сначала английский в центре ESL университета, потом основная программа. TOEFL можно сдать и из дома (Home Edition), результат MyBest не принимают.",
         "en": "If the score is too low, admission can be conditional: first English at the university's ESL Center, then the programme itself. The TOEFL Home Edition is fine; MyBest scores are not accepted."
       },
@@ -189,8 +189,8 @@
       "interview": "",
       "scholarship": null,
       "notes": {
-        "uz": "Ingliz tili balli asosiy dasturga yetmaydiganlar uchun: IELTS 5.0 yoki TOEFL 54 dan (2026–2027 katalogi). Narx va sanalarni universitetdan so'rang.",
-        "ru": "Для тех, кому не хватает балла по английскому для основной программы: IELTS от 5.0 или TOEFL от 54 (каталог 2026–2027). Цену и даты уточните в университете.",
+        "uz": "Ingliz tili balli asosiy dasturga yetmaydiganlar uchun: IELTS 5.0 yoki TOEFL 54 dan (2026–2027-yilgi katalog). Narx va sanalarni universitetdan so'rang.",
+        "ru": "Для тех, кому не хватает балла по английскому для основной программы: IELTS от 5.0 или TOEFL от 54 (каталог на 2026–2027 год). Цену и даты уточните в университете.",
         "en": "For people whose English score is too low for the main programme: from IELTS 5.0 or TOEFL 54 (2026–2027 catalogue). Ask the university about the price and dates."
       },
       "confidence": "official"

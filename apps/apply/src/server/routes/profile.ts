@@ -1,5 +1,6 @@
 // What students tell about themselves. The screens save by themselves while they type.
 import { Hono } from 'hono';
+import { certEnds } from '../../shared/match';
 import { cleanProfile, completeness, profileProblems, type Profile } from '../../shared/profile';
 import type { ProfileInfo } from '../../shared/types';
 import { studentOnly } from '../auth';
@@ -35,6 +36,23 @@ export async function again<T>(lost: RegExp, work: () => Promise<T>): Promise<T>
   return bad('changed', 409);
 }
 
+/**
+ * The passport and the certificates among the papers have their last day from here. A mistake put
+ * right here is put right there too; another passport or exam is another paper.
+ */
+function lastDays(db: D1Database, id: number, old: Profile, now: Profile): D1PreparedStatement[] {
+  const follow = (type: string, about: string, was: string | null, is: string | null) =>
+    was === is ? [] : [stmt(db, `UPDATE documents SET expires_on = ? WHERE user_id = ? AND type = ? AND part = 'main' AND about = ? AND replaced_by IS NULL AND expires_on IS ?`, is, id, type, about, was)];
+  const [a, b] = [old.person, now.person];
+  return [
+    ...(a.passport_no && a.passport_no !== b.passport_no ? [] : follow('passport', '', a.passport_expires || null, b.passport_expires || null)),
+    ...now.certs.flatMap((c) => {
+      const same = old.certs.filter((x) => x.test === c.test);
+      return same.length === 1 && now.certs.filter((x) => x.test === c.test).length === 1 ? follow('language_cert', c.test, certEnds(same[0]), certEnds(c)) : [];
+    }),
+  ];
+}
+
 /** Saves the sections that were sent, on top of whatever another save has left there meanwhile. */
 export const saveProfile = (env: Bindings, who: { id: number; email: string }, sections: unknown): Promise<ProfileInfo> =>
   again(/NOT NULL constraint failed: profiles\.study/, async () => {
@@ -53,6 +71,7 @@ export const saveProfile = (env: Bindings, who: { id: number; email: string }, s
       ...(changed.includes('person')
         ? [stmt(db, 'UPDATE users SET name = ?1, find = ?2 WHERE id = ?3 AND (name != ?1 OR find != ?2)', name, findText(name, who.email, profile.person.phone), who.id)]
         : []),
+      ...lastDays(db, who.id, old, profile),
       stmt(db, 'SELECT updated_at FROM profiles WHERE user_id = ?', who.id),
     ]);
     return info(profile, done.at(-1)!.results[0].updated_at);

@@ -2,7 +2,7 @@
 // Dates are 'YYYY-MM-DD', moments are UTC 'YYYY-MM-DD HH:MM:SS' as SQLite writes them.
 import type { Program, University } from './catalog.ts';
 import type { DocLike, DocStatus, Item, Part } from './checklist.ts';
-import type { Rates, Rules } from './match.ts';
+import type { Rates, Rules, statKey } from './match.ts';
 import type { Country, DocType, Lang, Level, Text3 } from './names.ts';
 import type { NoticeKind, NoticeParams } from './notify.ts';
 import type { ProblemCode, Profile } from './profile.ts';
@@ -101,6 +101,8 @@ export interface DocUpload {
   /** Language of a translation. */
   lang?: string;
   title?: string;
+  /** `DocLike.about`: the exam of a language certificate, or the line of the list the paper is for (`Item.about`). */
+  about?: string;
   expires_on?: string;
   /** Puts the new file in place of this one (needed only for types that may repeat). */
   replaces?: number;
@@ -129,8 +131,8 @@ export interface Catalog {
   /** Day the exchange rates are from. */
   rates_on: string;
   rules: Rules;
-  /** By university id. */
-  stats: Record<string, Stat>;
+  /** By university and level, see `statKey`. */
+  stats: Partial<Record<ReturnType<typeof statKey>, Stat>>;
 }
 export type RequestStatus = 'open' | 'done' | 'declined';
 /** "My university is not in the list." GET/POST /requests, GET/POST /staff/requests. */
@@ -187,6 +189,8 @@ export interface AppRow {
   created_at: string;
   submitted_at: string | null;
   updated_at: string;
+  /** It cannot be sent as it is: its programme has left the catalog, or its start no longer takes applications. */
+  shut?: 'gone' | 'closed';
   /** Staff only. */
   student?: Person;
   /** Staff only: what must be done by when, and whether that day has passed. */
@@ -194,10 +198,11 @@ export interface AppRow {
 }
 
 /**
- * Why «Yuborish» does not work yet. `no_intake`: the chosen start is no longer offered.
+ * Why «Yuborish» does not work yet. `no_intake`: the chosen start is no longer offered;
+ * `too_early`: it begins before the student finishes school (for a master's: university).
  * Our own last day (send_by) only warns; the university's closing day stops.
  */
-export type SendBlock = 'documents' | 'profile' | 'closed' | 'program_gone' | 'no_intake';
+export type SendBlock = 'documents' | 'profile' | 'closed' | 'program_gone' | 'no_intake' | 'too_early';
 export interface AppEvent {
   id: number;
   at: string;

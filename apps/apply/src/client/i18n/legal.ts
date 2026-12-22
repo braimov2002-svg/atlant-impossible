@@ -1,0 +1,335 @@
+// The two legal texts. They say what this app really does: whoever changes how data is kept,
+// who sees it or what is erased, changes these words too, and CONSENT_VERSION in shared/types.ts.
+//
+// An empty line begins a new paragraph; lines with "- " make a list, and the words of such
+// a line up to a colon are set in bold. {org} is the name of the agency from its settings.
+import { dict } from './index';
+
+export const legal = dict({
+  since: ['{day}dan amal qiladi', 'Действует с {day}', 'In force since {day}'],
+  short: ['Qisqasi', 'Коротко', 'In short'],
+  contents: ['Mundarija', 'Содержание', 'Contents'],
+  ask: ["Biz bilan bog'lanish", 'Как с нами связаться', 'How to reach us'],
+  ask_none: ["Savol bo'lsa, agentlik xodimiga murojaat qiling.", 'Если есть вопросы, обратитесь к сотруднику агентства.', 'If you have a question, ask the staff of the agency.'],
+  ask_here: ['Ilovada xabar yozish', 'Написать в приложении', 'Write to us in the app'],
+  changes: ["Matn o'zgarsa", 'Если текст изменится', 'If this text changes'],
+  changes_text: [
+    "Yangi matn kuchga kirsa, ilovaga keyingi kirganingizda uni ko'rsatamiz va roziligingizni qayta so'raymiz.",
+    'Когда вступит в силу новый текст, мы покажем его при следующем входе в приложение и снова попросим согласия.',
+    'When a new text comes into force, we show it the next time you open the app and ask for your consent again.',
+  ],
+
+  // --- personal data -----------------------------------------------------
+
+  p_title: ["Shaxsiy ma'lumotlaringiz", 'Ваши персональные данные', 'Your personal data'],
+  p_answer: ["Ularni xodimlarimiz va siz tanlagan universitetlar ko'radi", 'Их видим мы и выбранные вами университеты', 'Seen by our staff and the universities you choose'],
+
+  p_who: ['Kim javob beradi', 'Кто отвечает за данные', 'Who is responsible'],
+  p_who_text: [
+    "Ma'lumotlaringiz uchun {org} javob beradi. Savol, iltimos yoki shikoyat bo'lsa, to'g'ridan-to'g'ri bizga murojaat qiling.",
+    'За ваши данные отвечает {org}. С вопросом, просьбой или жалобой обращайтесь прямо к нам.',
+    '{org} is responsible for your data. If you have a question, a request or a complaint, come straight to us.',
+  ],
+
+  p_what: ['Nimalarni saqlaymiz', 'Что мы храним', 'What we keep'],
+  p_what_short: ["Faqat ariza uchun kerak narsani so'raymiz", 'Мы спрашиваем только то, что нужно для заявки', 'We only ask for what an application needs'],
+  p_what_text: [
+    `O'zingiz yozgan yoki yuklagan narsalar, universitetlar javobi va xodimlarimizning izohlari:
+
+- Hisob: ism, email, ilova tili, oxirgi marta kirgan vaqtingiz va bildirishnoma yoqilgan qurilmalaringiz. Parolning o'zi emas, faqat undan olingan kod saqlanadi, bu koddan parolni tiklab bo'lmaydi.
+- Profil: o'qish maqsadi va byudjeti, ta'lim, til sertifikatlari, pasport ma'lumotlari, telefon, Telegram, manzil, ota-onangizning ismi, ishi va telefoni.
+- Hujjatlar: pasport, attestat, sertifikat va ariza uchun kerak boshqa fayllar. Ba'zi universitetlar tibbiy ma'lumotnoma yoki sudlanmaganlik haqida ma'lumotnomani ham so'raydi.
+- Arizalar: saqlab qo'ygan yoki ro'yxatga qo'shishni so'ragan universitetlaringiz, ariza qayerga va qachon topshirilgani, hozir qaysi bosqichda ekani, universitet saytidagi hisobingizning logini va paroli.
+- Izohlar: xodimlarimiz arizangiz ustida ishlaganda yozib boradi. Ba'zilarini faqat xodimlarimiz ko'radi.
+- Yozishmalar: biz bilan yozishmangiz va universitetlardan kelgan xatlar.
+- Ulanish: internet manzilingizdan (IP) olingan kod. U orqali haddan ko'p urinishlarni to'xtatamiz, masalan begonalar parolingizni terib topa olmaydi. Kod ko'pi bilan ikki kun turadi.
+
+Ota-onangiz haqidagi ma'lumotni ularning roziligi bilan kiriting.`,
+    `То, что вы сами написали или загрузили, ответы университетов и заметки наших сотрудников:
+
+- Аккаунт: имя, почта, язык приложения, время последнего входа и устройства, на которых включены уведомления. Сам пароль мы не храним, только полученный из него код, по которому пароль не восстановить.
+- Профиль: цель учёбы и бюджет, образование, языковые сертификаты, паспортные данные, телефон, Telegram, адрес, имена, работа и телефоны родителей.
+- Документы: паспорт, аттестат, сертификат и другие файлы, нужные для заявки. Некоторые университеты просят и медицинскую справку или справку о несудимости.
+- Заявки: университеты, которые вы сохранили или просили добавить, куда и когда подана заявка, на каком она сейчас этапе, логин и пароль вашего аккаунта на сайте университета.
+- Заметки: их делают наши сотрудники, пока ведут вашу заявку. Некоторые видят только они.
+- Переписка: ваши сообщения с нами и письма университетов.
+- Подключение: код, полученный из вашего интернет-адреса (IP). С его помощью мы останавливаем слишком частые попытки, например подбор пароля. Он хранится не дольше двух дней.
+
+Данные о родителях указывайте с их согласия.`,
+    `What you type or upload yourself, what universities reply and what our staff note down:
+
+- Account: your name, email, language, the time you last used the app and the devices with notifications switched on. We never store the password itself, only a code made from it that cannot be turned back into the password.
+- Profile: your goal and budget, education, language certificates, passport details, phone, Telegram, address, and the names, jobs and phones of your parents.
+- Documents: passport, school certificate, language certificate and other files an application needs. Some universities also ask for a medical or police clearance certificate.
+- Applications: the universities you saved or asked us to add, where and when an application was submitted, how far it has got, and the login and password of your account on the university's site.
+- Notes: our staff write them while they work on your application. Some of them only our staff can see.
+- Messages: your conversation with us and letters from universities.
+- Connection: a code made from your internet address (IP). It lets us stop too many attempts, such as somebody guessing your password, and is deleted within two days.
+
+Enter details about your parents with their consent.`,
+  ],
+
+  p_why: ['Nima uchun kerak', 'Зачем они нужны', 'What it is for'],
+  p_why_short: ["Ma'lumotlaringizni sotmaymiz, reklama uchun ishlatmaymiz", 'Не продаём данные и не используем их для рекламы', 'We do not sell your data or use it for advertising'],
+  p_why_text: [
+    `- Qaysi universitet talablariga mos kelishingizni ko'rsatish uchun.
+- Hujjatlaringizni tekshirish va arizani universitet talab qilgandek topshirish uchun.
+- Muddatlar, yetishmayotgan hujjatlar va javoblar haqida sizga xabar berish uchun.
+
+Ma'lumotlaringizni sotmaymiz va reklama uchun ishlatmaymiz. Ilovada reklama ham, sizni kuzatadigan dasturlar ham yo'q.`,
+    `- Чтобы показать, требованиям каких университетов вы соответствуете.
+- Чтобы проверить документы и подать заявку так, как просит университет.
+- Чтобы сообщать вам о сроках, недостающих документах и ответах.
+
+Мы не продаём ваши данные и не используем их для рекламы. В приложении нет ни рекламы, ни программ слежения.`,
+    `- To show which universities' requirements you meet.
+- To check your papers and submit the application the way the university asks.
+- To tell you about deadlines, missing papers and answers.
+
+We do not sell your data or use it for advertising. The app has no ads and no trackers.`,
+  ],
+
+  p_sees: ["Kim ko'radi", 'Кто их видит', 'Who sees it'],
+  p_sees_text: [
+    `- Xodimlarimiz: sizga biriktirilgan xodim, arizangizni yuritayotgan xodim va administrator. Yuborgan arizangizni hali hech kim olmagan bo'lsa, uni profilingiz, hujjatlaringiz va yozishmalaringiz bilan birga boshqa xodimlarimiz ham ko'ra oladi. Ro'yxatga yangi universitet qo'shishni so'rasangiz, so'rovingizni ismingiz bilan hammasi ko'radi.
+- Siz tanlagan universitetlar: ariza topshirganda ularga ma'lumot va hujjatlaringizni yuboramiz. Keyin har bir universitet ular bilan o'z qoidalari va mamlakati qonunlari bo'yicha ishlaydi.
+- Texnik xizmatlar: ilova Cloudflare kompaniyasining serverlarida ishlaydi. Emailga yuborilgan xatlarni Cloudflare yoki Resend yetkazadi. Google orqali kirsangiz, Google bizga ismingiz, emailingiz va Google hisobingiz raqamini beradi.
+
+Boshqa talabalar sizni ko'rmaydi. Boshqa hech kimga ma'lumot bermaymiz, qonun majbur qilgan holatlardan tashqari.`,
+    `- Наши сотрудники: тот, кто закреплён за вами, тот, кто ведёт вашу заявку, и администратор. Пока отправленную заявку никто не взял, её вместе с вашим профилем, документами и перепиской могут видеть и другие наши сотрудники. Просьбу добавить университет вместе с вашим именем видят все.
+- Университеты, которые вы выбрали: при подаче заявки мы отправляем им ваши данные и документы. Дальше каждый университет работает с ними по своим правилам и законам своей страны.
+- Технические службы: приложение работает на серверах компании Cloudflare. Письма на почту доставляет Cloudflare или Resend. Если вы входите через Google, он передаёт нам ваше имя, почту и номер аккаунта Google.
+
+Другие студенты вас не видят. Больше никому мы данные не передаём, кроме случаев, когда этого требует закон.`,
+    `- Our staff: the person assigned to you, the person handling your application and the administrator. Until somebody has taken an application you sent, our other staff can see it too, together with your profile, papers and messages. If you ask us to add a university, all of them see that request with your name.
+- The universities you choose: when we submit your application, we send them your details and papers. From then on each university handles them by its own rules and the laws of its country.
+- Technical services: the app runs on the servers of Cloudflare. Emails are delivered by Cloudflare or Resend. If you sign in with Google, it gives us your name, your email and the number of your Google account.
+
+Other students cannot see you. We give your data to nobody else, unless the law requires it.`,
+  ],
+
+  p_safe: ['Qayerda va qanday himoyalangan', 'Где они хранятся и как защищены', 'Where it is kept and how it is protected'],
+  p_safe_short: ["Fayllar va pasport ma'lumotlari shifrlangan holda turadi", 'Файлы и паспортные данные хранятся зашифрованными', 'Files and passport details are stored encrypted'],
+  p_safe_text: [
+    `Ma'lumotlar Cloudflare serverlarida, O'zbekistondan tashqarida saqlanadi.
+
+- Yuklangan fayllar, pasport, tug'ilgan kun, manzil va oila haqidagi ma'lumotlar, universitet xatlarining matni va universitet saytlarining parollari shifrlangan. Shifr kaliti bazadan alohida turadi.
+- Xodim profilingizni yoki hujjatingizni ochsa, kim va qachon ochgani jurnalga yoziladi. Jurnalni administrator ko'radi.
+- Ilovaga kirish parolingizni hech kim, hatto xodimlarimiz ham ko'ra olmaydi.
+
+Qolganini, masalan ism, email, telefon raqami, ta'lim, yozishmalar va izohlarni alohida shifrlamaymiz. Shuning uchun xabarlarda parol yoki karta raqamini yozmang.`,
+    `Данные хранятся на серверах Cloudflare за пределами Узбекистана.
+
+- Загруженные файлы, паспортные данные, дата рождения, адрес, сведения о семье, текст писем университетов и пароли от их сайтов зашифрованы. Ключ хранится отдельно от базы.
+- Когда сотрудник открывает ваш профиль или документ, в журнал записывается, кто и когда это сделал. Журнал видит администратор.
+- Ваш пароль от приложения не видит никто, даже наши сотрудники.
+
+Остальное, например имя, почту, номер телефона, образование, переписку и заметки, мы отдельно не шифруем. Поэтому не пишите в сообщениях пароли и номера карт.`,
+    `Your data is stored on Cloudflare servers outside Uzbekistan.
+
+- Uploaded files, passport details, date of birth, address, family details, the text of letters from universities and the passwords for their sites are encrypted. The key is kept apart from the database.
+- When a member of our staff opens your profile or a document, a log records who did it and when. The administrator sees the log.
+- Nobody can see your password for the app, not even our staff.
+
+The rest, such as your name, email, phone number, education, messages and notes, is not encrypted separately. So do not write passwords or card numbers in messages.`,
+  ],
+
+  p_keep: ['Qancha saqlanadi', 'Сколько они хранятся', 'How long it is kept'],
+  p_keep_text: [
+    `Hisobingiz bor ekan, hammasi saqlanadi: keyingi safar boshqatdan to'ldirmaysiz. Hujjatni almashtirsangiz, eskisi o'chadi. Yuborilgan arizadagi nusxa esa ariza bilan qoladi.
+
+Hisobni o'chirsangiz, profil, fayllar, xatlar, yozishmalar va hisobning o'zi darhol o'chadi. Arizangizdan bizda faqat statistika qoladi: qaysi universitet, qachon va natijasi. Unda siz haqingizda hech narsa bo'lmaydi.
+
+O'chirilgan ma'lumot bazaning texnik nusxalarida yana 30 kungacha qolishi mumkin. Universitetga yuborilgan hujjatlarni esa qaytarib ololmaymiz.`,
+    `Пока у вас есть аккаунт, всё сохраняется: в следующий раз не придётся заполнять заново. Если вы заменяете документ, старый удаляется. Копия в уже отправленной заявке остаётся вместе с заявкой.
+
+Если вы удалите аккаунт, профиль, файлы, письма, переписка и сам аккаунт исчезнут сразу. От заявки у нас останется только статистика: какой университет, когда и чем закончилось. О вас в ней ничего нет.
+
+В технических копиях базы удалённые данные могут оставаться ещё до 30 дней. Документы, уже отправленные в университет, мы вернуть не можем.`,
+    `While you have an account, everything is kept, so you need not fill it in again next time. When you replace a document, the old one is deleted. The copy in an application you have already sent stays with that application.
+
+If you delete your account, your profile, files, letters, messages and the account itself are erased at once. Of an application only statistics remain: which university, when and how it ended. There is nothing about you in them.
+
+Erased data may remain in technical copies of the database for up to 30 days. We cannot take back papers already sent to a university.`,
+  ],
+
+  p_rights: ['Sizning huquqlaringiz', 'Ваши права', 'Your rights'],
+  p_rights_short: ["Istagan payt ko'rasiz, tuzatasiz yoki hammasini o'chirasiz", 'Вы можете в любой момент всё посмотреть, исправить или удалить', 'You can see, correct or erase everything at any time'],
+  p_rights_text: [
+    `- Ko'rish: profil, hujjatlar, arizalar va yozishmalar ilovada doim ochiq, fayllarni yuklab olsa bo'ladi. Faqat xodimlarimiz ko'radigan izohlarni bizdan so'raysiz.
+- Tuzatish: ma'lumotlarni profil va hujjatlar sahifasida o'zingiz o'zgartirasiz.
+- O'chirish: sozlamalarda butun hisobni o'chirasiz yoki bizdan shuni so'raysiz.
+- Rozilikni qaytarib olish: hisobni o'chiring yoki bizga yozing, ma'lumotlaringiz bilan ishlashni to'xtatamiz. Unda arizalaringizni davom ettira olmaymiz.`,
+    `- Посмотреть: профиль, документы, заявки и переписка всегда открыты вам в приложении, файлы можно скачать. О заметках, которые видят только сотрудники, спросите нас.
+- Исправить: данные вы меняете сами на страницах профиля и документов.
+- Удалить: удалите весь аккаунт в настройках или попросите об этом нас.
+- Отозвать согласие: удалите аккаунт или напишите нам, и мы прекратим работу с вашими данными. Продолжить ваши заявки мы тогда не сможем.`,
+    `- See: your profile, documents, applications and messages are always open to you in the app, and you can download the files. For the notes only our staff can see, ask us.
+- Correct: you change your details yourself on the profile and documents pages.
+- Erase: delete the whole account in the settings, or ask us to do it.
+- Withdraw consent: delete the account or write to us, and we stop working with your data. We cannot continue your applications then.`,
+  ],
+
+  p_minor: ["18 yoshga to'lmagan bo'lsangiz", 'Если вам нет 18 лет', 'If you are under 18'],
+  p_minor_short: ["18 yoshga to'lmaganlar ota-onasi bilan birga rozilik beradi", 'Если вам нет 18 лет, согласие даёте вместе с родителями', 'Under 18, you agree together with a parent'],
+  p_minor_text: [
+    `Bu matnni ota-onangiz yoki vasiyingiz bilan birga o'qing va hisobni ularning roziligi bilan oching.
+
+Ota-onalar farzandining ma'lumotlarini ko'rishni, tuzatishni yoki o'chirishni so'rashi mumkin. Buning uchun bizga murojaat qiling.`,
+    `Прочитайте этот текст вместе с родителями или опекуном и создавайте аккаунт с их согласия.
+
+Родители могут попросить показать, исправить или удалить данные своего ребёнка. Для этого обратитесь к нам.`,
+    `Read this text together with a parent or guardian, and open the account with their consent.
+
+Parents may ask to see, correct or erase the data of their child. Please contact us for this.`,
+  ],
+
+  p_device: ['Qurilmangizda nima qoladi', 'Что остаётся на вашем устройстве', 'What stays on your device'],
+  p_device_text: [
+    `- Kirganingizni eslab qoladigan kuki (cookie). Hisobdan chiqsangiz yoki 90 kun kirmasangiz, u ishlamay qoladi. Sizni kuzatish uchun kuki ishlatmaymiz.
+- Siz tanlagan til va ko'rinish, bildirishnoma shu qurilmada qaysi hisobga yoqilgani.
+- Kirish yoki ro'yxatdan o'tish sahifasida yozgan ismingiz va emailingiz, hisobga kirguningizcha yoki sahifani yopguningizcha.
+- Ilovaning o'z fayllari, tez va yomon aloqada ham ochilishi uchun. Ularda siz haqingizda hech narsa yo'q.
+- Boshqa ilovadan shu yerga yuborgan faylingiz, uni hujjatlaringizga qo'shguningizcha.
+- Ro'yxatdan o'tishdan oldin bergan javoblaringiz. Ular faqat shu qurilmada turadi, ro'yxatdan o'tganingizda profilingizga o'tadi.
+
+Bildirishnoma signalini qurilmangizga Google, Apple, Microsoft yoki Mozilla yetkazadi. Signalning o'zida siz haqingizda hech narsa yo'q.`,
+    `- Файл cookie, благодаря которому вы остаётесь в аккаунте. Он перестаёт действовать, когда вы выходите или не заходите 90 дней. Для слежки такие файлы мы не используем.
+- Выбранные вами язык и оформление, а также для какого аккаунта здесь включены уведомления.
+- Имя и почта, которые вы набрали при входе или регистрации, пока вы не войдёте или не закроете страницу.
+- Файлы самого приложения, чтобы оно открывалось быстро и при плохой связи. О вас в них ничего нет.
+- Файл, который вы отправили сюда из другого приложения, пока не добавите его в документы.
+- Ответы, которые вы дали до регистрации. Они хранятся только на этом устройстве, а после регистрации переходят в ваш профиль.
+
+Сигнал об уведомлении доставляет на устройство Google, Apple, Microsoft или Mozilla. В самом сигнале о вас ничего нет.`,
+    `- A cookie that keeps you signed in. It stops working when you sign out or stay away for 90 days. We use no cookies to track you.
+- The language and appearance you chose, and which account has notifications switched on here.
+- The name and email you typed to sign in or up, until you are in or close the page.
+- The files of the app itself, so that it opens fast even on a bad connection. They say nothing about you.
+- A file you sent here from another app, until you add it to your documents.
+- The answers you gave before signing up. They stay on this device only, and go into your profile when you sign up.
+
+The signal for a notification is delivered to your device by Google, Apple, Microsoft or Mozilla. The signal itself says nothing about you.`,
+  ],
+
+  // --- terms of use ------------------------------------------------------
+
+  t_title: ['Foydalanish shartlari', 'Условия использования', 'Terms of use'],
+  t_answer: ['Arizani biz topshiramiz, universitet qaror qiladi', 'Заявку подаём мы, решает университет', 'We submit the application, the university decides'],
+
+  t_who: ['Biz kimmiz', 'Кто мы', 'Who we are'],
+  t_who_text: [
+    "{org} O'zbekistondagi o'quvchi va talabalarga chet el universitetlariga ariza topshirishda yordam beradi. Bu ilova shu ish uchun yaratilgan. Biz universitet ham, elchixona ham emasmiz va ularning nomidan gapirmaymiz.",
+    '{org} помогает школьникам и студентам из Узбекистана подавать заявки в зарубежные университеты. Приложение сделано для этой работы. Мы не университет и не посольство и не говорим от их имени.',
+    '{org} helps school leavers and students from Uzbekistan apply to universities abroad. This app is where that work is done. We are neither a university nor an embassy, and we do not speak for them.',
+  ],
+
+  t_do: ['Biz nima qilamiz', 'Что мы делаем', 'What we do'],
+  t_do_short: ['Topshirishdan oldin hujjatlaringizni tekshiramiz', 'Перед подачей мы проверяем ваши документы', 'We check your papers before we submit'],
+  t_do_text: [
+    `- Universitetlarning rasmiy talablarini manbasi bilan ko'rsatamiz.
+- Yuborgan hujjatlaringizni ko'rib chiqamiz va nimani tuzatish kerakligini aytamiz.
+- To'liq arizani universitet talab qilgan yo'l bilan topshiramiz.
+- Universitet javobini sizga yetkazamiz. Arizaning holati ilovada ko'rinib turadi.`,
+    `- Показываем официальные требования университетов со ссылкой на источник.
+- Проверяем присланные документы и говорим, что нужно исправить.
+- Подаём готовую заявку так, как требует университет.
+- Передаём вам ответ университета. Состояние заявки видно в приложении.`,
+    `- We show the official requirements of universities with their source.
+- We check the papers you send and tell you what has to be corrected.
+- We submit the complete application the way the university requires.
+- We pass the university's answer on to you. The app shows where your application stands.`,
+  ],
+
+  t_no: ["Nimani va'da qilmaymiz", 'Чего мы не обещаем', 'What we cannot promise'],
+  t_no_short: ['Ilovadagi baholar va hisoblar kafolat emas', 'Оценки и расчёты в приложении не гарантия', 'Ratings and calculations in the app are not a guarantee'],
+  t_no_text: [
+    `- Qabul haqida universitet qaror qiladi, grant haqida esa uni beradigan tashkilot.
+- Viza haqida elchixona yoki konsullik qaror qiladi.
+- Ilovadagi «Mos» yoki «Qiyinroq» kabi baholar, xarajatlar va taxminiy sanalar hisob-kitob natijasi. Ular kafolat emas.
+
+Universitet talablarini istagan payt o'zgartirishi mumkin. Har bir universitet sahifasida rasmiy manbaga havola bor: muhim qaror qabul qilishdan oldin uni ham oching.`,
+    `- О приёме решает университет, о гранте тот, кто его даёт.
+- О визе решает посольство или консульство.
+- Оценки в приложении, например «Подходит» или «Сложнее», расходы и примерные даты получены расчётом. Это не гарантия.
+
+Университет может изменить требования в любой момент. На странице каждого университета есть ссылка на официальный источник: откройте и его, прежде чем принимать важное решение.`,
+    `- The university decides on admission, and whoever gives a grant decides on the grant.
+- The embassy or consulate decides on the visa.
+- Ratings in the app such as “Good match” or “A stretch”, costs and approximate dates are calculated. They are not a guarantee.
+
+A university can change its requirements at any time. Every university page links to the official source: open it too before you make an important decision.`,
+  ],
+
+  t_you: ['Siz nimaga javob berasiz', 'За что отвечаете вы', 'What you are responsible for'],
+  t_you_short: ["Ma'lumotlaringiz to'g'ri, hujjatlaringiz haqiqiy bo'lishi shart", 'Ваши данные должны быть верными, а документы подлинными', 'Your details must be true and your papers genuine'],
+  t_you_text: [
+    `- Ma'lumotlaringiz to'g'ri bo'lsin. Xato tufayli ariza rad etilishi mumkin.
+- Hujjatlaringiz haqiqiy bo'lsin. Soxta yoki o'zgartirilgan hujjat bilan ariza topshirmaymiz. Universitet buni keyin bilsa ham, qabulni bekor qilishi mumkin.
+- Xabar va bildirishnomalarni vaqtida o'qing. Javobingiz kechiksa, muddat o'tib ketishi mumkin.
+- Parolingizni hech kimga aytmang. Xodimlarimiz uni so'ramaydi.`,
+    `- Указывайте верные данные. Из-за ошибки заявку могут отклонить.
+- Присылайте подлинные документы. С поддельными или изменёнными документами мы заявку не подаём. Университет может отменить приём, даже если узнает об этом позже.
+- Вовремя читайте сообщения и уведомления. Если ответить поздно, срок может пройти.
+- Никому не сообщайте свой пароль. Наши сотрудники его не спрашивают.`,
+    `- Give true details. A mistake can get an application rejected.
+- Send genuine papers. We do not submit applications with forged or altered documents. A university can withdraw an admission even if it finds out later.
+- Read messages and notifications in time. A late answer can mean a missed deadline.
+- Tell nobody your password. Our staff never ask for it.`,
+  ],
+
+  t_days: ['Muddatlar', 'Сроки', 'Deadlines'],
+  t_days_short: ["Arizani bizga ko'rsatilgan kundan kechikmay yuboring", 'Отправляйте заявку нам не позже указанного дня', 'Send us the application by the day shown'],
+  t_days_text: [
+    `Universitet muddati ma'lum bo'lsa, arizani bizga qaysi kungacha yuborish kerakligi ham yoziladi. Bu kun universitet muddatidan oldinroq, chunki tekshirish va topshirishga vaqt kerak. Kechroq yuborsangiz, ulgurmasligimiz mumkin.
+
+Yonida «taxminan» deb yozilgan sanani universitet hali e'lon qilmagan. U o'zgarishi mumkin.`,
+    `Если срок университета известен, в заявке указано и то, до какого дня её нужно отправить нам. Этот день раньше срока университета, потому что на проверку и подачу нужно время. Если отправить позже, мы можем не успеть.
+
+Дату с пометкой «примерно» университет ещё не объявил. Она может измениться.`,
+    `When the university's deadline is known, the application also shows the day by which you have to send it to us. That day is earlier than the deadline, because checking and submitting take time. If you send it later, we may not make it.
+
+A date marked “approximately” has not been announced by the university yet. It may change.`,
+  ],
+
+  t_money: ["To'lovlar", 'Оплата', 'Payments'],
+  t_money_short: ['Xizmat narxi ilovada emas, alohida kelishiladi', 'Цена услуг оговаривается отдельно, не в приложении', 'The price of our service is agreed separately, not in the app'],
+  t_money_text: [
+    `Ilova orqali pul to'lanmaydi. Xizmatimiz narxi, uni to'lash va qaytarish tartibi siz bilan alohida kelishiladi. To'lashdan oldin shularni yozma shaklda so'rang.
+
+Universitetning ariza to'lovi, o'qish puli, tarjima, viza va yo'l alohida xarajatlar. Qaysi biri bizning narxga kirishini ham oldindan so'rang.`,
+    `Через приложение деньги не платят. Цена наших услуг, порядок оплаты и возврата оговариваются с вами отдельно. До оплаты попросите всё это в письменном виде.
+
+Сбор университета за заявку, плата за учёбу, перевод, виза и дорога оплачиваются отдельно. Заранее спросите, что из этого входит в нашу цену.`,
+    `No money is paid through the app. The price of our service, and how it is paid and refunded, are agreed with you separately. Ask for all of it in writing before you pay.
+
+The university's application fee, tuition, translation, visa and travel are separate costs. Ask in advance which of them our price includes.`,
+  ],
+
+  t_account: ['Hisobingiz', 'Ваш аккаунт', 'Your account'],
+  t_account_text: [
+    `- Hisob bir kishi uchun, uning o'z nomiga ochiladi.
+- Uni sozlamalarda istagan payt o'chirasiz. O'chirilgan hisobni tiklab bo'lmaydi, tugamagan arizalar bo'yicha ish to'xtaydi.
+- Soxta hujjat yoki birovning nomiga ochilgan hisobni aniqlasak, u bo'yicha ishni to'xtatamiz va hisobni o'chirishimiz mumkin. Sababini aytamiz.`,
+    `- Аккаунт создаётся для одного человека и на его имя.
+- Удалить его можно в настройках в любой момент. Восстановить удалённый аккаунт нельзя, работа по незавершённым заявкам прекращается.
+- Если мы обнаружим поддельные документы или аккаунт на чужое имя, мы прекратим по нему работу и можем его удалить. Причину мы объясним.`,
+    `- An account is for one person and in that person's own name.
+- You can delete it in the settings at any time. A deleted account cannot be restored, and work on unfinished applications stops.
+- If we find forged papers or an account in somebody else's name, we stop working on it and may delete the account. We will tell you why.`,
+  ],
+
+  t_fault: ['Ilova ishlamay qolsa', 'Если приложение не работает', 'If the app does not work'],
+  t_fault_text: [
+    "Internet yoki tashqi xizmatlar tufayli ilova ba'zan ochilmasligi mumkin. Muddat yaqin bo'lsa, kutib o'tirmang, darhol biz bilan bog'laning.",
+    'Иногда приложение может не открываться из-за интернета или внешних служб. Если срок близко, не ждите, сразу свяжитесь с нами.',
+    'The app may sometimes fail to open because of the internet or outside services. If a deadline is near, do not wait: contact us at once.',
+  ],
+
+  t_dispute: ["Kelishmovchilik bo'lsa", 'Если возник спор', 'If we disagree'],
+  t_dispute_text: [
+    "Avval bizga yozing: ko'p narsani gaplashib hal qilsa bo'ladi. Kelisha olmasak, masala qonunda belgilangan tartibda ko'riladi.",
+    'Сначала напишите нам: многое можно решить разговором. Если договориться не получится, вопрос решается в порядке, установленном законом.',
+    'Write to us first: most things can be settled by talking. If we cannot agree, the matter is settled as the law provides.',
+  ],
+});

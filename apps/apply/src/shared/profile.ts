@@ -16,9 +16,10 @@ export const SCALES = {
 } as const satisfies Record<string, { min: number; max: number; names: Names }>;
 export type Scale = keyof typeof SCALES;
 
+/** Null also for a mark the scale does not have: 87 out of 5 says nothing. */
 export function gradePercent(grade: number | null | undefined, scale: Scale): number | null {
-  if (grade === null || grade === undefined) return null;
   const { min, max } = SCALES[scale];
+  if (grade === null || grade === undefined || grade < min || grade > max) return null;
   return Math.round(((grade - min) / (max - min)) * 1000) / 10;
 }
 
@@ -210,8 +211,18 @@ export function cleanProfile(input: unknown, base: Profile = emptyProfile()): Pr
 
 // --- checking ------------------------------------------------------------
 
-export type ProblemCode = 'latin' | 'passport' | 'birth' | 'phone' | 'grade' | 'score' | 'future' | 'year' | 'order';
+export type ProblemCode = 'latin' | 'passport' | 'birth' | 'phone' | 'grade' | 'score' | 'future' | 'year' | 'order' | 'expired';
 const LATIN = /^[A-Z][A-Z '`‘’ʻʼ.-]*$/;
+
+/** A certificate nobody can hold: a score its exam does not give, or a test day still to come. */
+export function certProblems(c: Pick<Cert, 'test' | 'score' | 'date'>, today: string): { score?: 'score'; date?: 'future' } {
+  const t = TESTS[c.test];
+  const steps = (c.score - t.min) / t.step;
+  return {
+    ...(c.score < t.min || c.score > t.max || Math.abs(steps - Math.round(steps)) > 1e-6 ? { score: 'score' as const } : {}),
+    ...(c.date && c.date > today ? { date: 'future' as const } : {}),
+  };
+}
 
 /** What is typed wrong, by field: { 'person.passport_no': 'passport' }. Empty fields are not wrong. */
 export function profileProblems(p: Profile, today = tashkentToday()): Record<string, ProblemCode> {
@@ -223,6 +234,7 @@ export function profileProblems(p: Profile, today = tashkentToday()): Record<str
     const age = Number(today.slice(0, 4)) - Number(a.birth_date.slice(0, 4));
     if (age < 14 || age > 80) out['person.birth_date'] = 'birth';
   }
+  if (a.passport_expires && a.passport_expires < today) out['person.passport_expires'] = 'expired';
   if (a.passport_issued && a.passport_expires && a.passport_expires <= a.passport_issued) out['person.passport_expires'] = 'order';
   const phones = { 'person.phone': a.phone, 'family.father_phone': p.family.father_phone, 'family.mother_phone': p.family.mother_phone };
   for (const [k, v] of Object.entries(phones)) if (v && !(v.startsWith('+998') ? /^\+998\d{9}$/ : /^\+\d{8,15}$/).test(v)) out[k] = 'phone';
@@ -234,10 +246,7 @@ export function profileProblems(p: Profile, today = tashkentToday()): Record<str
   }
   if (school.years !== null && (school.years < 8 || school.years > 14)) out['school.years'] = 'year';
   p.certs.forEach((c, i) => {
-    const t = TESTS[c.test];
-    const steps = (c.score - t.min) / t.step;
-    if (c.score < t.min || c.score > t.max || Math.abs(steps - Math.round(steps)) > 1e-6) out[`certs.${i}.score`] = 'score';
-    if (c.date && c.date > today) out[`certs.${i}.date`] = 'future';
+    for (const [field, code] of Object.entries(certProblems(c, today))) out[`certs.${i}.${field}`] = code;
   });
   return out;
 }
@@ -255,13 +264,17 @@ const filled = (p: Profile, path: string) => {
   return v !== '' && v !== null && v !== undefined;
 };
 
-/** What still has to be filled in for one application. */
-export function missingFor(p: Profile, to: { level: Level; country: string }): string[] {
+/** Typed so that it cannot be right. The number of a passport or a phone may simply be a foreign one: our staff look at those. */
+const wrongIn = (p: Profile, today: string) =>
+  Object.entries(profileProblems(p, today)).filter(([, code]) => code !== 'passport' && code !== 'phone').map(([path]) => (path.startsWith('certs.') ? 'certs' : path));
+
+/** What still has to be filled in, or put right, for one application. */
+export function missingFor(p: Profile, to: { level: Level; country: string }, today = tashkentToday()): string[] {
   const need: string[] = [...BASIC];
   // Korean forms and the visa ask for both parents.
   if (to.country === 'KR') need.push('family.father_name', 'family.mother_name');
   if (to.level === 'master' || to.level === 'phd') need.push('uni.name', 'uni.end_year', 'uni.grade');
-  return need.filter((path) => !filled(p, path));
+  return [...new Set([...need.filter((path) => !filled(p, path)), ...wrongIn(p, today)])];
 }
 
 /** The whole profile, whatever the goal is. */

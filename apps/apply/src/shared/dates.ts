@@ -15,13 +15,16 @@ export const addDays = (day: string, n: number) => iso(ms(day) + n * DAY);
 /** Whole days from one day to another; negative when `to` is earlier. */
 export const daysBetween = (from: string, to: string) => Math.round((ms(to) - ms(from)) / DAY);
 
-/** `n` working days (Monday to Friday) after `day`; before it when `n` is negative. */
+/** Holidays of Uzbekistan that fall on the same day every year. The two Hayits move, and nobody can tell them years ahead. */
+const HOLIDAYS = ['01-01', '03-08', '03-21', '05-09', '09-01', '10-01', '12-08'];
+
+/** `n` working days (Monday to Friday, without holidays) after `day`; before it when `n` is negative. */
 export function addWorkDays(day: string, n: number) {
   let t = ms(day);
   for (let left = Math.abs(n); left > 0; ) {
     t += n < 0 ? -DAY : DAY;
     const wd = new Date(t).getUTCDay();
-    if (wd !== 0 && wd !== 6) left--;
+    if (wd !== 0 && wd !== 6 && !HOLIDAYS.includes(iso(t).slice(5))) left--;
   }
   return iso(t);
 }

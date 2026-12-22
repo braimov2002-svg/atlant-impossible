@@ -28,14 +28,14 @@
   "about": {
     "uz": "Arizona shtatidagi davlat universiteti, asosiy kampusi Finiks yonidagi Tempe shahrida. 2025-yil kuzida bu yerda 14 600 xalqaro talaba o'qigan.",
     "ru": "Государственный университет в штате Аризона, главный кампус в городе Темпе рядом с Финиксом. Осенью 2025 года здесь учились 14 600 иностранных студентов.",
-    "en": "A public university in Arizona; the main campus is in Tempe, next to Phoenix. In fall 2025 it had 14,600 international students."
+    "en": "A public university in Arizona; the main campus is in Tempe, next to Phoenix. In autumn 2025 it had 14,600 international students."
   },
   "accept": {
     "high": true,
     "note": {
-      "uz": "2025-yil kuzida 1-kursga 69 617 ariza kelgan, 61 533 tasi qabul qilingan (88%). Xalqaro abituriyentlardan 8 906 tadan 8 009 tasi (90%).",
+      "uz": "2025-yil kuzida 1-kursga 69 617 ariza kelgan, 61 533 tasi qabul qilingan (88%). Xalqaro abituriyentlarning 8 906 tasidan 8 009 tasi (90%).",
       "ru": "Осенью 2025 года на 1-й курс подали 69 617 заявок, приняли 61 533 (88%). Из иностранных абитуриентов — 8 009 из 8 906 (90%).",
-      "en": "For fall 2025, 61,533 of 69,617 first-year applicants were admitted (88%); of international applicants 8,009 of 8,906 (90%)."
+      "en": "For autumn 2025, 61,533 of 69,617 first-year applicants were admitted (88%); of international applicants 8,009 of 8,906 (90%)."
     }
   },
   "sources": [
@@ -205,7 +205,7 @@
         "amount": 90,
         "currency": "USD"
       },
-      "min_grade": 75,
+      "min_grade": 75, "min_scale": "4",
       "tests": [
         {
           "test": "ielts",
@@ -226,7 +226,7 @@
       ],
       "tests_required": false,
       "tests_note": {
-        "uz": "Muhandislik: IELTS 6.5 / TOEFL 79 / Duolingo 105; hamshiralik: IELTS 6.5; jurnalistika: IELTS 7.0 / TOEFL 100 / Duolingo 120. 2026-yil 21-yanvardan topshirilgan TOEFL yangi shkalada: umumiy va har bir bo'lim 3.5. Ball yetmasa, shartli qabul bo'lishi mumkin: ingliz tili talabini bajarishga 3 semestrgacha vaqt beriladi.",
+        "uz": "Muhandislik: IELTS 6.5 / TOEFL 79 / Duolingo 105; hamshiralik: IELTS 6.5; jurnalistika: IELTS 7.0 / TOEFL 100 / Duolingo 120. 2026-yil 21-yanvardan boshlab topshirilgan TOEFL yangi shkalada: umumiy va har bir bo'lim 3.5. Ball yetmasa, shartli qabul bo'lishi mumkin: ingliz tili talabini bajarishga 3 semestrgacha vaqt beriladi.",
         "ru": "Инженерия: IELTS 6.5 / TOEFL 79 / Duolingo 105; сестринское дело: IELTS 6.5; журналистика: IELTS 7.0 / TOEFL 100 / Duolingo 120. TOEFL, сданный с 21 января 2026 года, — по новой шкале: 3.5 в целом и в каждой части. Если баллов не хватает, возможно условное зачисление: до 3 семестров на выполнение требования по английскому.",
         "en": "Engineering: IELTS 6.5 / TOEFL 79 / Duolingo 105; nursing: IELTS 6.5; journalism: IELTS 7.0 / TOEFL 100 / Duolingo 120. TOEFL taken from 21 January 2026 uses the new scale: 3.5 overall and in every section. Below the minimum, conditional admission is possible: up to 3 semesters to meet the English requirement."
       },
@@ -307,9 +307,9 @@
         "en": "New American University Scholarship (2027–2028): $10,000 to $17,500 a year depending on grades and English score, for up to 8 semesters. GPA on the US 4-point scale (not the Uzbek 5-point one) 3.01–3.10: $10,000; 3.11–3.40: $12,000; 3.41–3.80: $13,500; 3.81–3.99: $15,500; 4.0: $17,500."
       },
       "notes": {
-        "uz": "40 234 dollar ASUning 2027–2028 uchun raqami, hali yakuniy bo'lmasligi mumkin; 2026–2027 da 39 062 dollar. Ustiga yig'imlar qo'shiladi: 2026–2027 da fakultet yig'imi 2 190 dollargacha, xalqaro talaba yig'imi 400 va boshqa 550 dollar. Baho: asosiy fanlardan o'rtacha 3.00 (Amerikaning 4 ballik tizimida), yoki sinfning eng yaxshi 25 foizi, yoki SAT/ACT. SAT/ACT majburiy emas. 15-yanvar ustuvor sana (2026-yil kuzi uchun shunday edi), undan keyin ham ariza qabul qilinishi mumkin. 2027-yil kuzi uchun I-20 16-iyulgacha beriladi.",
-        "ru": "40 234 доллара — цифра ASU на 2027–2028, она может быть ещё не окончательной; в 2026–2027 — 39 062 доллара. Добавляются сборы: в 2026–2027 факультетский до 2 190 долларов, для иностранных студентов 400 и ещё 550 долларов. Оценки: в среднем 3.00 по основным предметам (по американской 4-балльной шкале), или лучшие 25% класса, или SAT/ACT. SAT/ACT не обязателен. 15 января — приоритетный срок (так было для осени 2026 года), заявки могут принимать и позже. I-20 на осень 2027 года выдают до 16 июля.",
-        "en": "$40,234 is ASU's figure for 2027–2028 and may not be final yet; in 2026–2027 it is $39,062. Fees come on top: in 2026–2027 a college fee of up to $2,190, an international student fee of $400 and $550 of other fees. Grades: an average of 3.00 in the core subjects (on the US 4-point scale), or top 25% of the class, or SAT/ACT. SAT/ACT is not required. 15 January is the priority date (as it was for fall 2026); applications may be accepted later too. The I-20 for fall 2027 is issued until 16 July."
+        "uz": "40 234 dollar — ASU 2027–2028-yil uchun bergan narx, u hali yakuniy bo'lmasligi mumkin; 2026–2027-yilda 39 062 dollar. Ustiga yig'imlar qo'shiladi: 2026–2027-yilda fakultet yig'imi 2 190 dollargacha, xalqaro talaba yig'imi 400 va boshqa 550 dollar. Baho: asosiy fanlardan o'rtacha 3.00 (Amerikaning 4 ballik tizimida), yoki sinfning eng yaxshi 25% o'quvchisi qatorida bo'lish, yoki SAT/ACT. SAT/ACT majburiy emas. 15-yanvar — ustuvor sana (2026-yil kuzi uchun shunday edi), undan keyin ham ariza qabul qilinishi mumkin. 2027-yil kuzi uchun I-20 16-iyulgacha beriladi.",
+        "ru": "40 234 доллара — цифра ASU на 2027–2028 год, она может быть ещё не окончательной; в 2026–2027 году — 39 062 доллара. Добавляются сборы: в 2026–2027 году факультетский до 2 190 долларов, для иностранных студентов 400 и ещё 550 долларов. Оценки: в среднем 3.00 по основным предметам (по американской 4-балльной шкале), или лучшие 25% класса, или SAT/ACT. SAT/ACT не обязателен. 15 января — приоритетный срок (так было для осени 2026 года), заявки могут принимать и позже. I-20 на осень 2027 года выдают до 16 июля.",
+        "en": "$40,234 is ASU's figure for 2027–2028 and may not be final yet; in 2026–2027 it is $39,062. Fees come on top: in 2026–2027 a college fee of up to $2,190, an international student fee of $400 and $550 of other fees. Grades: an average of 3.00 in the core subjects (on the US 4-point scale), or top 25% of the class, or SAT/ACT. SAT/ACT is not required. 15 January is the priority date (as it was for autumn 2026); applications may be accepted later too. The I-20 for autumn 2027 is issued until 16 July."
       },
       "confidence": "official"
     },
@@ -350,7 +350,7 @@
         "amount": 120,
         "currency": "USD"
       },
-      "min_grade": 75,
+      "min_grade": 75, "min_scale": "4",
       "tests": [
         {
           "test": "ielts",
@@ -370,8 +370,9 @@
         }
       ],
       "tests_required": true,
+      "tests_to_start": true,
       "tests_note": {
-        "uz": "2026-yil 21-yanvardan topshirilgan TOEFL yangi shkalada kamida 4 bo'lsin. Ayrim yo'nalishlar yuqoriroq ball so'raydi. Sertifikat o'qish boshlanishidan 2 yildan ortiq oldin olingan bo'lmasin.",
+        "uz": "2026-yil 21-yanvardan boshlab topshirilgan TOEFL yangi shkalada kamida 4 bo'lsin. Ayrim yo'nalishlar yuqoriroq ball so'raydi. Sertifikat o'qish boshlanishidan 2 yildan ortiq oldin olingan bo'lmasin.",
         "ru": "TOEFL, сданный с 21 января 2026 года, — не ниже 4 по новой шкале. Некоторые программы просят больше. Сертификат должен быть получен не раньше чем за 2 года до начала учёбы.",
         "en": "TOEFL taken from 21 January 2026 must be at least 4 on the new scale. Some programmes ask for more. The certificate must be taken no more than 2 years before studies start."
       },
@@ -428,9 +429,9 @@
           "type": "other",
           "required": false,
           "note": {
-            "uz": "GRE yoki GMAT, faqat yo'nalish so'rasa.",
-            "ru": "GRE или GMAT, только если требует программа.",
-            "en": "GRE or GMAT, only if the programme asks for it."
+            "uz": "GRE yoki GMAT natijasi. Faqat yo'nalish so'rasa kerak.",
+            "ru": "Результат GRE или GMAT. Нужен, только если его требует программа.",
+            "en": "GRE or GMAT score. Only if the programme asks for it."
           }
         },
         {
@@ -471,8 +472,8 @@
       "interview": "",
       "scholarship": null,
       "notes": {
-        "uz": "43 750 dollar ASUning 2027–2028 uchun raqami, hali yakuniy bo'lmasligi mumkin. 2026–2027 jadvalida har semestr 9 kredit olgan talaba uchun yiliga 30 348 dollar yozilgan. Muddatlar yo'nalishga qarab: Computer Science 1-dekabr (ustuvor sana), Data Science 31-dekabr, Information Systems Management 1-fevral (xorijliklar uchun ustuvor sana) va 2027-yil 1-aprel (oxirgi sana). W. P. Carey biznes maktabi uchun hisobda 84 566 dollar ko'rsatiladi. Baho: bakalavrning oxirgi 60 kreditida o'rtacha 3.00 (Amerikaning 4 ballik tizimida); pastroq bo'lsa ham ko'rib chiqilishi mumkin.",
-        "ru": "43 750 долларов — цифра ASU на 2027–2028, она может быть ещё не окончательной. В таблице 2026–2027 — 30 348 долларов в год, если брать по 9 кредитов в семестр. Сроки зависят от программы: Computer Science — 1 декабря (приоритетный срок), Data Science — 31 декабря, Information Systems Management — 1 февраля (приоритетный для иностранцев) и 1 апреля 2027 (последний). Для бизнес-школы W. P. Carey на счёте показывают 84 566 долларов. Оценки: в среднем 3.00 (по американской 4-балльной шкале) за последние 60 кредитов бакалавриата; если ниже, заявку всё равно могут рассмотреть.",
+        "uz": "43 750 dollar — ASU 2027–2028-yil uchun bergan narx, u hali yakuniy bo'lmasligi mumkin. 2026–2027-yilgi jadvalda har semestr 9 kredit olgan talaba uchun yiliga 30 348 dollar yozilgan. Muddatlar yo'nalishga qarab: Computer Science 1-dekabr (ustuvor sana), Data Science 31-dekabr, Information Systems Management 1-fevral (xorijliklar uchun ustuvor sana) va 2027-yil 1-aprel (oxirgi sana). W. P. Carey biznes maktabi uchun hisobda 84 566 dollar ko'rsatiladi. Baho: bakalavrning oxirgi 60 kreditida o'rtacha 3.00 (Amerikaning 4 ballik tizimida); pastroq bo'lsa ham ko'rib chiqilishi mumkin.",
+        "ru": "43 750 долларов — цифра ASU на 2027–2028 год, она может быть ещё не окончательной. В таблице на 2026–2027 год — 30 348 долларов в год, если брать по 9 кредитов в семестр. Сроки зависят от программы: Computer Science — 1 декабря (приоритетный срок), Data Science — 31 декабря, Information Systems Management — 1 февраля (приоритетный для иностранцев) и 1 апреля 2027 года (последний). Для бизнес-школы W. P. Carey на счёте показывают 84 566 долларов. Оценки: в среднем 3.00 (по американской 4-балльной шкале) за последние 60 кредитов бакалавриата; если ниже, заявку всё равно могут рассмотреть.",
         "en": "$43,750 is ASU's figure for 2027–2028 and may not be final yet. The 2026–2027 table shows $30,348 a year if you take 9 credits each semester. Deadlines depend on the programme: Computer Science 1 December (priority date), Data Science 31 December, Information Systems Management 1 February (international priority) and 1 April 2027 (final). For the W. P. Carey business school you show $84,566. Grades: an average of 3.00 (on the US 4-point scale) in the last 60 credits of the bachelor's; lower may still be considered."
       },
       "confidence": "official"
@@ -515,9 +516,9 @@
       "interview": "",
       "scholarship": null,
       "notes": {
-        "uz": "Narx yo'nalish va turiga bog'liq: ASU sahifasida 2026–2027 uchun jami 18 024 dan 46 683 dollargacha yozilgan. Kuzgi semestr 2027-yil 12-avgustdan 10-dekabrgacha. Ingliz tili bali va baho talabini ASUdan aniqlashtiring.",
-        "ru": "Цена зависит от направления и варианта: на странице ASU на 2026–2027 указано от 18 024 до 46 683 долларов всего. Осенний семестр — с 12 августа по 10 декабря 2027. Требования к английскому и оценкам уточните в ASU.",
-        "en": "The price depends on the track: the ASU page lists totals from $18,024 to $46,683 for 2026–2027. The fall session runs from 12 August to 10 December 2027. Ask ASU for the English score and grades it needs."
+        "uz": "Narx yo'nalish va turiga bog'liq: ASU sahifasida 2026–2027-yil uchun jami 18 024 dan 46 683 dollargacha yozilgan. Kuzgi semestr 2027-yil 12-avgustdan 10-dekabrgacha. Ingliz tili bali va baho talabini ASUdan aniqlashtiring.",
+        "ru": "Цена зависит от направления и варианта: на странице ASU на 2026–2027 год указано от 18 024 до 46 683 долларов всего. Осенний семестр — с 12 августа по 10 декабря 2027 года. Требования к английскому и оценкам уточните в ASU.",
+        "en": "The price depends on the track: the ASU page lists totals from $18,024 to $46,683 for 2026–2027. The autumn session runs from 12 August to 10 December 2027. Ask ASU for the English score and grades it needs."
       },
       "confidence": "official"
     },
@@ -596,8 +597,8 @@
       "interview": "",
       "scholarship": null,
       "notes": {
-        "uz": "Yana 575 dollar yig'im va taxminan 250 dollar kitob uchun. 18 yoshdan; 17 yoshda maktabni bitirganlik hujjati va ota-ona roziligi bilan. Advanced 2 darajasini B- (80%) bilan tugatgan talabaga ASUga kirishda TOEFL kerak bo'lmaydi. ASUga shartli qabul qilinganlar 125 dollar ariza pulini to'lamaydi.",
-        "ru": "Ещё 575 долларов сборов и около 250 долларов на учебники. С 18 лет; в 17 лет — с документом об окончании школы и согласием родителей. Кто закончил уровень Advanced 2 с оценкой B- (80%), тому TOEFL для поступления в ASU не нужен. Условно зачисленные в ASU не платят взнос 125 долларов.",
+        "uz": "Yana 575 dollar yig'im va taxminan 250 dollar kitob uchun. 18 yoshdan; 17 yoshda maktabni bitirganlik hujjati va ota-ona roziligi bilan. Advanced 2 darajasini B- (80%) bilan tugatgan talabaga ASUga kirishda TOEFL kerak bo'lmaydi. ASUga shartli qabul qilinganlar 125 dollar ariza to'lovini to'lamaydi.",
+        "ru": "Ещё 575 долларов сборов и около 250 долларов на учебники. С 18 лет; в 17 лет — с документом об окончании школы и согласием родителей. Кто закончил уровень Advanced 2 с оценкой B- (80%), тому TOEFL для поступления в ASU не нужен. Условно зачисленные в ASU не платят сбор за заявку (125 долларов).",
         "en": "Another $575 of fees and about $250 for books. From age 18; at 17 with proof of finishing school and the parents' consent. If you finish the Advanced 2 level with B- (80%), ASU does not ask for TOEFL. Those conditionally admitted to ASU do not pay the $125 application fee."
       },
       "confidence": "official"

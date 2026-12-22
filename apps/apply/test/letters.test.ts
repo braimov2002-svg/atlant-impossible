@@ -160,10 +160,11 @@ describe('the lists', () => {
   });
 
   it('a letter that is still being written is not shown', async () => {
-    await env.DB.prepare(`INSERT INTO letters (user_id, application_id, source, subject) VALUES (?, ?, 'mail', 'half')`).bind(student.id, app).run();
+    const { meta } = await env.DB.prepare(`INSERT INTO letters (user_id, application_id, source, subject) VALUES (?, ?, 'mail', 'half')`).bind(student.id, app).run();
     expect(await lettersFor(env, app)).toEqual([]);
     expect((await student.c('GET', '/letters')).body.letters).toEqual([]);
     expect((await keeper.c('GET', '/letters')).body.letters).toEqual([]);
+    expect(await keeper.c('POST', `/letters/${meta.last_row_id}/handled`)).toEqual({ status: 404, body: { error: 'not_found' } });
   });
 });
 

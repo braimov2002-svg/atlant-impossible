@@ -6,7 +6,7 @@ import { DOC_TYPES, type DocType } from '../../shared/names';
 import { aimFor, openIntakes } from '../../shared/rounds';
 import { canMove, isDecision, STATUSES, type Status } from '../../shared/status';
 import { limit, logAccess, logStmt, needApplication } from '../access';
-import { appDetail, appRows, briefOf, datesOf, dueDay, move, neededBy, programOf, sendDay, setSql, snapshotOf, useDocs, type Fields } from '../apps';
+import { appDetail, appRows, AT_UNIVERSITY, briefOf, datesOf, docReplaced, dueDay, move, neededBy, programOf, sendDay, setSql, snapshotOf, useDocs, type Fields } from '../apps';
 import { share, staffOnly, studentOnly } from '../auth';
 import { openMaybe, sealText } from '../crypto';
 import { all, bad, badWith, body, cut, day, first, idOf, link, longText, paramId, parse, stamp, stmt, text, type Body, type Ctx, type Env } from '../db';
@@ -87,7 +87,7 @@ app.patch('/:id', studentOnly, async (c) => {
     const term = text(b.term, 7);
     if (!detail.intakes.some((i) => i.term === term)) bad('invalid:term');
     const d = datesOf(starts, term, (await getSettings(db)).rules);
-    Object.assign(set, { term, moved_from: null, close_on: d.close_on, close_sure: d.close_sure ? 1 : 0, send_by: d.send_by });
+    Object.assign(set, { term, moved_from: null, close_on: d.close_on, close_sure: d.close_sure ? 1 : 0, send_by: d.send_by, expected_on: d.expected_on });
   }
   if (Object.keys(set).length) {
     try {
@@ -131,7 +131,8 @@ app.post('/:id/submit', studentOnly, async (c) => {
     uni: JSON.stringify(detail.university),
     program: JSON.stringify(detail.full_program),
     needs: JSON.stringify(needs),
-    snapshot: await sealText(c.env, JSON.stringify({ at: stamp(), profile }), snapshotOf(a.id)),
+    // What the university has is what was sent to it, not what stands in the profile when it asks for one paper more.
+    ...(a.sent_at ? {} : { snapshot: await sealText(c.env, JSON.stringify({ at: stamp(), profile }), snapshotOf(a.id)) }),
     term: detail.term,
     close_on: detail.close_on,
     close_sure: detail.close_sure ? 1 : 0,
@@ -145,7 +146,8 @@ app.post('/:id/submit', studentOnly, async (c) => {
   const student = { uni: detail.university.name, student: me.name };
   const notices: NewNotice[] = [
     ...(await staffFor(db, me.id, keeper)).map((id): NewNotice => ({ to: id, kind: a.status === 'fix' ? 'fixed' : 'new_application', params: student, link: `/staff/queue/${a.id}` })),
-    { to: me.id, kind: 'status', params: { uni: student.uni, status: to }, link: `/apps/${a.id}` },
+    // Also when it goes on to «preparing»: nobody has looked at it yet.
+    { to: me.id, kind: 'status', params: { uni: student.uni, status: 'submitted' }, link: `/apps/${a.id}` },
   ];
   await move(c, a, to, { set, more: useDocs(db, a.id, detail.items), notices });
   return c.json({ ok: true, status: to });
@@ -226,9 +228,6 @@ const asksOf = (v: unknown): { type: DocType; note?: string }[] =>
     return { type: type as DocType, note: text((x as Body).note, 300) };
   });
 
-/** Whoever is here has been at the university. */
-const AT_UNIVERSITY: Status[] = ['sent', 'mailed', 'review', 'interview', 'waitlist', 'accepted', 'rejected'];
-
 app.post('/:id/status', staffOnly, async (c) => {
   const db = c.env.DB;
   const me = c.get('user');
@@ -236,12 +235,16 @@ app.post('/:id/status', staffOnly, async (c) => {
   const b = await body(c);
   const to = b.status as Status;
   if (typeof to !== 'string' || !Object.hasOwn(STATUSES, to) || to === 'draft') bad('invalid:status');
-  // A draft is the student's own business; a second press or a colleague was faster.
-  if (a.status === 'draft' || a.status === to) bad('changed', 409);
   const note = longText(b.note, 2000);
   const ask = to === 'fix' ? asksOf(b.ask) : [];
+  // One thing more, asked for by somebody who has seen that the student still looks for the first.
+  const again = to === 'fix' && a.status === to && b.from === to;
+  // A draft is the student's own business; a second press or a colleague was faster.
+  if (a.status === 'draft' || (a.status === to && !again) || (b.from !== undefined && b.from !== a.status)) bad('changed', 409);
   const usual = canMove(a.status, to);
-  if (!note && (!usual || to === 'rejected' || (to === 'fix' && !ask.length))) bad('required:note');
+  // The student has to know why, and a note that only we can see does not tell them.
+  const silent = !note || b.public === false;
+  if ((!note && !usual) || (silent && (to === 'rejected' || (to === 'fix' && !ask.length)))) bad('required:note');
 
   const set = await factsOf(c, a.id, b);
   // A second interview is on another day than the first.
@@ -260,12 +263,24 @@ app.post('/:id/status', staffOnly, async (c) => {
   if (to === 'submitted') set.check_due = dueDay(rules.check_days, open, rules, today);
   if (to === 'preparing') set.send_due = sendDay(rules.portal_days, open, rules, today);
   if (isDecision(to)) set.decided_at = stamp();
+  const items = a.status === 'fix' && to !== 'withdrawn' ? (await appDetail(c.env, me, a.id)).detail.items : null;
   if (ask.length) {
-    const has = await all<{ id: number; type: DocType; key: string }>(db, 'SELECT d.id, d.type, x.key FROM application_docs x JOIN documents d ON d.id = x.document_id WHERE x.application_id = ? AND x.replaced_at IS NULL', a.id);
+    const has = items ? items.flatMap(({ doc_id, type, key }) => (doc_id ? [{ id: doc_id, type, key }] : [])) : await all<{ id: number; type: DocType; key: string }>(db, 'SELECT d.id, d.type, x.key FROM application_docs x JOIN documents d ON d.id = x.document_id WHERE x.application_id = ? AND x.replaced_at IS NULL', a.id);
     set.needs = JSON.stringify(askFor(parse<Need[]>(a.needs, []), ask, has));
   }
   // Moved on by hand: what the student has brought meanwhile comes along.
-  const brought = a.status === 'fix' && to !== 'withdrawn' ? useDocs(db, a.id, (await appDetail(c.env, me, a.id)).detail.items) : [];
+  const brought = items && !again ? useDocs(db, a.id, items) : [];
+  // «Sent» taken back: so do the versions that have come since, which the university was not to get.
+  const since = back
+    ? await all<{ old: number; now: number }>(
+        db,
+        `WITH RECURSIVE v(old, id, next) AS (
+           SELECT d.id, d.id, d.replaced_by FROM application_docs x JOIN documents d ON d.id = x.document_id WHERE x.application_id = ? AND x.replaced_at IS NULL
+           UNION ALL SELECT v.old, d.id, d.replaced_by FROM v JOIN documents d ON d.id = v.next)
+         SELECT DISTINCT old, id AS now FROM v WHERE next IS NULL AND id != old`,
+        a.id,
+      )
+    : [];
   // Whoever works on it keeps it.
   if (!a.staff_id) set.staff_id = me.id;
 
@@ -276,7 +291,7 @@ app.post('/:id/status', staffOnly, async (c) => {
   const until = to === 'accepted' ? offer_until : to === 'sent' ? expected_on : null;
   await move(c, a, to, {
     set, note, public: shown, unusual: !usual,
-    more: [...brought, logStmt(c, 'status', { student: a.user_id, ref: `${a.id}: ${a.status} > ${to}` })],
+    more: [...brought, ...since.flatMap((v) => docReplaced(db, v.old, v.now)), logStmt(c, 'status', { student: a.user_id, ref: `${a.id}: ${a.status} > ${to}` })],
     notices: [{ to: a.user_id, kind: 'status', params: { uni: uniName(a), status: to, ...(at ? { at } : {}), ...(until && String(until) >= today ? { date: String(until) } : {}), ...(shown && note ? { note: cut(note, 600) } : {}) }, link: `/apps/${a.id}` }],
   });
   return c.json({ ok: true });

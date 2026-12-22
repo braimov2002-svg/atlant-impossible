@@ -5,7 +5,7 @@ import { DOC_TYPES, type DocType } from '../../../shared/names';
 import { noticeText } from '../../../shared/notify';
 import { canMove } from '../../../shared/status';
 import type { AppDetail, Letter, StatusChange, StudentDetail } from '../../../shared/types';
-import { api } from '../../api';
+import { api, ApiError } from '../../api';
 import { msOf, wasSent } from '../../applications/when';
 import { useFmt, useT } from '../../context';
 import { invalidate, useAction } from '../../data';
@@ -40,8 +40,9 @@ export function StepSheet({ a, who, to, letter, onClose }: { a: AppDetail; who: 
   const [form, setForm] = useState(first);
   const [note, setNote] = useState('');
   const [asks, setAsks] = useState<Ask[]>([]);
-  // A refusal is explained to the student; what we write down with other steps is mostly for ourselves.
-  const [open, setOpen] = useState<'staff' | 'student'>(to === 'rejected' ? 'student' : 'staff');
+  // What to correct and why it was refused, the student has to know; what we write down with other steps is mostly for ourselves.
+  const told = to === 'fix' || to === 'rejected';
+  const [open, setOpen] = useState<'staff' | 'student'>('staff');
   const [sure, setSure] = useState(false);
   const [began] = useState(a.status);
   /** A colleague was quicker. (While we save, it is our own step that arrives.) */
@@ -62,7 +63,7 @@ export function StepSheet({ a, who, to, letter, onClose }: { a: AppDetail; who: 
   const isFix = to === 'fix';
   const odd = !canMove(a.status, to);
   const mustNote = odd || to === 'rejected' || (isFix && !asks.length);
-  const shown = isFix || open === 'student';
+  const shown = told || open === 'student';
   const byMail = letter?.source === 'mail';
   const url = form.portal_url.trim();
   const past = usePast()(form, first);
@@ -78,14 +79,17 @@ export function StepSheet({ a, who, to, letter, onClose }: { a: AppDetail; who: 
   const save = () => {
     if (fresh.current || stops()) return;
     void run(async () => {
-      // The server is not told which status we looked at, so it is compared here.
-      const now = await api<AppDetail>('GET', `/applications/${a.id}`);
-      if (now.status !== a.status) return invalidate();
       const change: StatusChange = {
-        status: to, ...changesOf(names, form, known(a), first), ...(words && { note: words, public: shown }),
+        status: to, from: a.status, ...changesOf(names, form, known(a), first), ...(words && { note: words, public: shown }),
         ...(isFix && asks.length > 0 && { ask: asks.map((x) => ({ type: x.type as DocType, note: x.note.trim() || undefined })) }),
       };
-      await api('POST', `/applications/${a.id}/status`, change);
+      try {
+        await api('POST', `/applications/${a.id}/status`, change);
+      } catch (x) {
+        if (!(x instanceof ApiError && x.code === 'changed')) throw x;
+        // A colleague or the student was quicker: the page shows how it stands now.
+        return invalidate();
+      }
       // The letter has been dealt with; should that fail, it stays in the list and can be ticked off there.
       if (letter && !letter.handled) await api('POST', `/letters/${letter.id}/handled`).catch(() => {});
       invalidate();
@@ -94,7 +98,8 @@ export function StepSheet({ a, who, to, letter, onClose }: { a: AppDetail; who: 
     });
   };
 
-  if (moved && a.status === to) {
+  // Something more can still be asked for.
+  if (moved && a.status === to && !isFix) {
     return <Sheet title={t(`t_${to}`)} onClose={onClose} foot={<Btn onClick={onClose}>{t('close')}</Btn>}><Banner tone="ok" title={t('done_already')}>{t('done_already_text', { status: f.status(to) })}</Banner></Sheet>;
   }
   const lang = who?.lang ?? 'uz';
@@ -111,7 +116,7 @@ export function StepSheet({ a, who, to, letter, onClose }: { a: AppDetail; who: 
       <form id={id} className="stack g20" noValidate onSubmit={(e) => { e.preventDefault(); save(); }}>
         {moved && <div ref={news}><Banner tone="warn" title={t('moved', { status: f.status(a.status) })}>{t('moved_text')}</Banner></div>}
         {odd && <Banner tone="warn" title={t('odd')}>{t('odd_text', { from: f.status(a.status), to: f.status(to) })}</Banner>}
-        <p>{t(`s_${to}`)}{to === 'withdrawn' && wasSent(a) && ` ${t('s_withdrawn_uni')}`}</p>
+        <p>{t(to === a.status ? 's_fix_more' : `s_${to}`)}{to === 'withdrawn' && wasSent(a) && ` ${t('s_withdrawn_uni')}`}</p>
         {byMail && (
           <div className="dk-sure">
             <Sender a={a} letter={letter} />
@@ -125,7 +130,7 @@ export function StepSheet({ a, who, to, letter, onClose }: { a: AppDetail; who: 
         />
         <TextArea label={t(isFix ? 'l_fix' : to === 'rejected' ? 'l_reason' : odd ? 'l_why' : 'l_note')} optional={!mustNote} error={(early && noNote) || undefined} value={note} onChange={setNote} maxLength={2000} rows={3} />
         {isFix && <Asks list={asks} set={setAsks} bad={early ? badAsk : undefined} />}
-        {!isFix && words && <Choice label={t('who_sees')} options={[{ value: 'staff', label: t('see_staff') }, { value: 'student', label: t('see_student') }]} value={open} onChange={setOpen} />}
+        {!told && words && <Choice label={t('who_sees')} options={[{ value: 'staff', label: t('see_staff') }, { value: 'student', label: t('see_student') }]} value={open} onChange={setOpen} />}
         <Told lang={lang} {...noticeText('status', { uni: a.university.name, status: to, note: shown ? words.slice(0, 600) : '', at: to === 'interview' ? form.interview_at : '', date: until >= tashkentToday() ? until : '' }, lang)} />
         <ErrorLine error={error} />
       </form>

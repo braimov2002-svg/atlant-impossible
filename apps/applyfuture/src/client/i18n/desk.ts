@@ -253,6 +253,7 @@ export const desk = dict({
   t_submitted: ['Tekshiruvga qaytarish', 'Вернуть на проверку', 'Put it back to checking'],
   t_preparing: ['Topshirishga tayyorlash', 'Начать подготовку к подаче', 'Get it ready to submit'],
   ask_fix: ["Tuzatish so'rash", 'Попросить исправить', 'Ask for a fix'],
+  ask_again: ["Yana tuzatish so'rash", 'Попросить исправить ещё', 'Ask for one more fix'],
   t_fix: ["Talabadan tuzatish so'rash", 'Попросить студента исправить', 'Ask the student to fix something'],
   t_sent: ['Ariza topshirildi', 'Заявка подана', 'The application is submitted'],
   t_mailed: ["Asl hujjatlar jo'natildi", 'Оригиналы отправлены', 'The originals are sent'],
@@ -267,6 +268,7 @@ export const desk = dict({
   s_submitted: ["Ariza tekshiruvga qaytadi, hujjatlarni yana bir bor ko'rib chiqasiz.", 'Заявка вернётся на проверку, документы нужно будет посмотреть ещё раз.', 'The application goes back to checking, and the documents have to be looked at again.'],
   s_preparing: ['Tekshiruv tugadi. Endi arizani universitetga topshirasiz.', 'Проверка закончена. Дальше вы подаёте заявку в университет.', 'Checking is finished. Next you submit the application to the university.'],
   s_fix: ['Nima kerakligini yozing. Ariza talabaga qaytadi, u tuzatib, qayta yuboradi.', 'Напишите, что нужно. Заявка вернётся студенту, он исправит её и отправит снова.', 'Write what is needed. The application goes back to the student, who corrects it and sends it again.'],
+  s_fix_more: ["Yana nima kerakligini yozing. Avvalgi so'rov ham talabada qoladi.", 'Напишите, что ещё нужно. Прежняя просьба тоже останется у студента.', 'Write what else is needed. The student still sees the earlier request.'],
   s_sent: [
     "Universitet bergan raqam va kabinet ma'lumotlarini yozib qo'ying: javobni keyin shular bilan topasiz. Yo'g'ini bo'sh qoldiring.",
     'Запишите номер и данные кабинета, которые дал университет: по ним вы потом найдёте ответ. Чего нет, оставьте пустым.',

@@ -26,7 +26,7 @@ export const isDecision = (s: Status) => DECISIONS.includes(s);
 export const TRANSITIONS: Record<Status, Status[]> = {
   draft: [],
   submitted: ['preparing', 'fix', 'sent', 'withdrawn'],
-  fix: ['submitted', 'preparing', 'withdrawn'],
+  fix: ['fix', 'submitted', 'preparing', 'withdrawn'], // one thing more is asked for
   preparing: ['sent', 'fix', 'withdrawn'],
   sent: ['mailed', 'review', 'interview', ...DECISIONS, 'fix', 'withdrawn'],
   mailed: ['review', 'interview', ...DECISIONS, 'fix', 'withdrawn'],
@@ -93,8 +93,8 @@ const TONE: Partial<Record<Status, Station['tone']>> = {
 export function stations(a: LineInput): Station[] {
   const { status, dates } = a;
   let here = PLACE[status];
-  // The university itself asked for something more.
-  if (status === 'fix' && dates.sent) here = 'review';
+  // The university itself asked for something more, and our staff have not passed it on yet.
+  if (here === 'submitted' && dates.sent) here = 'review';
 
   let keys: StationKey[] = ['draft', 'submitted', 'sent'];
   if (a.originals || dates.mailed || status === 'mailed') keys.push('mailed');
@@ -111,14 +111,14 @@ export function stations(a: LineInput): Station[] {
   const now = keys.indexOf(here);
   return keys.map((key, i): Station => {
     const state = i < now ? 'done' : i === now ? 'now' : 'next';
-    const st: Station['status'] = state === 'now' ? status : key === 'decision' ? (dates.accepted ? 'accepted' : 'decision') : (key as Status);
+    const st: Station['status'] = state === 'now' ? status : key === 'decision' ? (state === 'done' && dates.accepted ? 'accepted' : 'decision') : (key as Status);
     const at = state === 'next' ? undefined : st === 'decision' ? undefined : (dates[st] ?? (key === 'draft' ? dates.draft : undefined));
     const due =
       state === 'done' ? undefined
       : key === 'submitted' ? (status === 'preparing' ? a.send_due : status === 'fix' ? null : a.check_due)
       : key === 'sent' ? (state === 'next' && status !== 'fix' ? a.send_due : null) // counted anew when it is sent again
       : key === 'interview' ? a.interview_at
-      : key === 'review' ? (state === 'now' && status !== 'fix' ? a.expected : null)
+      : key === 'review' ? (state !== 'now' || status === 'fix' ? null : status === 'preparing' ? a.send_due : status === 'submitted' ? a.check_due : a.expected)
       : key === 'decision' ? (state === 'next' || status === 'waitlist' ? a.expected : null)
       : null;
     return { key, status: st, state, tone: state === 'now' ? (TONE[status] ?? 'plain') : 'plain', ...(at ? { at } : {}), ...(due ? { due } : {}) };

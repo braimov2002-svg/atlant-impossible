@@ -21,6 +21,8 @@ import { getSettings } from './settings';
 const OPEN: Status[] = ['draft', 'fix'];
 /** Still in our hands: a better version of a document is taken at once. */
 const OURS = `('submitted', 'preparing', 'fix')`;
+/** Whoever is here has been at the university. */
+export const AT_UNIVERSITY: Status[] = ['sent', 'mailed', 'review', 'interview', 'waitlist', 'accepted', 'rejected'];
 /** Nothing more will come of it. Whoever has a place may still owe papers. */
 const OVER = `('declined', 'rejected', 'withdrawn')`;
 
@@ -114,6 +116,10 @@ async function load(env: Bindings, me: Pick<User, 'id' | 'role'>, where: string,
   const stood = groupBy(used, (d) => d.application_id);
   const went = groupBy(steps, (s) => s.application_id);
   return apps.map((app) => {
+    // When it was last at each step. «Sent» taken back was never there; gone on past it by hand, it was there all the same.
+    const at: Partial<Record<Status, string>> = Object.fromEntries((went.get(app.id) ?? []).map((s) => [s.status, s.at]));
+    if (!app.sent_at) for (const s of AT_UNIVERSITY) delete at[s];
+    else if (!at.sent || at.sent < app.sent_at) at.sent = app.sent_at;
     const study = studies.get(app.user_id);
     const now = parse<Program | null>(app.live, null);
     const live = now && study ? programFor(now, study.extra.citizenship, app.term) : null;
@@ -159,7 +165,7 @@ async function load(env: Bindings, me: Pick<User, 'id' | 'role'>, where: string,
       docs: progress(items),
       line: stations({
         status: app.status,
-        dates: { draft: app.created_at, ...Object.fromEntries((went.get(app.id) ?? []).map((s) => [s.status, s.at])) },
+        dates: { draft: app.created_at, ...at },
         originals: needs.some((n) => n.original),
         interview: program.interview,
         check_due: app.check_due,
@@ -267,17 +273,18 @@ export const setSql = (set: Fields) => Object.keys(set).map((k) => `${k} = ${k =
 /**
  * Moves an application to another status: the change, its line in the history, whatever
  * belongs to it and the notifications happen together or not at all. When somebody else
- * was faster, nothing happens and the answer is 409 `changed`.
+ * was faster, nothing happens and the answer is 409 `changed`. (Its needs are compared too:
+ * while it is being fixed, one paper more may be asked for without another status.)
  */
 export async function move(
-  c: Ctx, app: Pick<ApplicationDb, 'id' | 'status'>, to: Status,
+  c: Ctx, app: Pick<ApplicationDb, 'id' | 'status' | 'needs'>, to: Status,
   o: { set?: Fields; note?: string; public?: boolean; unusual?: boolean; more?: D1PreparedStatement[]; notices?: NewNotice[] } = {},
 ) {
   const db = c.env.DB;
   const set = o.set ?? {};
   try {
     await db.batch([
-      stmt(db, `UPDATE applications SET status = ?, updated_at = datetime('now')${Object.keys(set).length ? `, ${setSql(set)}` : ''} WHERE id = ? AND status = ?`, to, ...Object.values(set), app.id, app.status),
+      stmt(db, `UPDATE applications SET status = ?, updated_at = datetime('now')${Object.keys(set).length ? `, ${setSql(set)}` : ''} WHERE id = ? AND status = ? AND needs IS ?`, to, ...Object.values(set), app.id, app.status, app.needs),
       // No row changed: application_id becomes NULL, which the table refuses, and the whole batch is undone.
       stmt(
         db, `INSERT INTO events (application_id, user_id, kind, status, unusual, note, public) SELECT CASE WHEN changes() = 1 THEN ? END, ?, 'status', ?, ?, ?, ?`,

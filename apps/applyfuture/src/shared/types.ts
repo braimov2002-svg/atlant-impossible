@@ -521,6 +521,8 @@ export interface NewApplication {
 /** POST /applications/:id/status (staff) */
 export interface StatusChange {
   status: Status;
+  /** The status the page showed. When it is another one by now, nothing happens: 409 `changed`. From `fix` to `fix`: one thing more. */
+  from?: Status;
   /** Required for `fix`, `rejected` and any unusual step. */
   note?: string;
   /** Whether the student sees the note (default yes). */
@@ -540,7 +542,7 @@ export interface StatusChange {
   offer_until?: string;
 }
 /** PATCH /applications/:id/work (staff): the same fields without a step, and who keeps it. */
-export type WorkChange = Omit<StatusChange, 'status' | 'note' | 'public' | 'ask'> & { staff_id?: number | null };
+export type WorkChange = Omit<StatusChange, 'status' | 'from' | 'note' | 'public' | 'ask'> & { staff_id?: number | null };
 
 // --- messages and notifications ------------------------------------------
 

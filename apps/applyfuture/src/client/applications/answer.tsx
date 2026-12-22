@@ -3,7 +3,7 @@ import { blockers, type Item } from '../../shared/checklist';
 import { daysBetween, tashkentToday } from '../../shared/dates';
 import type { AppDetail, AppEvent, SendBlock } from '../../shared/types';
 import { api } from '../api';
-import { useFmt, useMe, useT } from '../context';
+import { useFmt, useT } from '../context';
 import { invalidate } from '../data';
 import { applications } from '../i18n/applications';
 import { fields, type FieldPath } from '../i18n/fields';
@@ -156,15 +156,12 @@ function Waiting({ just, ...frame }: Frame & { just: boolean }) {
   const { a } = frame;
   const t = useT(applications);
   const f = useFmt();
-  const me = useMe();
   const today = tashkentToday();
   if (a.turn === 'staff') {
     const due = dueOf(a);
     const late = !!due && due < today;
     const check = a.status === 'submitted';
-    // What the university sent back goes to it again as it is: the student's own press has brought it this far.
-    const again = !check && a.events.filter((e) => e.kind === 'status').at(-1)?.by?.id === me.id;
-    const text = t(late ? 'ours_late' : check ? (just ? 'sent_text' : 'check_text') : again ? 'again_text' : 'prepare_text', { day: f.day(due) });
+    const text = t(late ? 'ours_late' : check ? (just ? 'sent_text' : 'check_text') : wasSent(a) ? 'again_text' : 'prepare_text', { day: f.day(due) });
     return (
       <Panel {...frame} title={t(just ? 'sent_big' : check ? 'check_big' : 'prepare_big')} text={text}>
         {late && <div className="ap-do"><Btn size="l" icon="chat-circle-text" onClick={frame.ask}>{t('ask')}</Btn></div>}

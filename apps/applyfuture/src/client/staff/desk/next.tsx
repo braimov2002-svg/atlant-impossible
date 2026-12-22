@@ -43,7 +43,7 @@ export function NextPart({ a, who, open, head }: Props & { head: RefObject<HTMLH
       {letter && <Banner icon="envelope-simple" title={t('n_letter')} action={<Btn kind="line" size="s" onClick={() => open({ do: 'letter', id: letter.id })}>{t('n_letter_btn')}</Btn>}>{letter.subject}<br />{letter.from}</Banner>}
       {a.status !== 'draft' && (
         <div className="dk-deeds">
-          {['submitted', 'preparing'].includes(a.status) && <Btn kind="quiet" size="s" onClick={() => open({ do: 'step', to: 'fix' })}>{t('ask_fix')}</Btn>}
+          {['submitted', 'preparing', 'fix'].includes(a.status) && <Btn kind="quiet" size="s" onClick={() => open({ do: 'step', to: 'fix' })}>{t(a.status === 'fix' ? 'ask_again' : 'ask_fix')}</Btn>}
           <Btn kind="quiet" size="s" onClick={() => open({ do: 'other' })}>{t('other')}</Btn>
         </div>
       )}

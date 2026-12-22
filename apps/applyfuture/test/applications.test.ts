@@ -463,6 +463,31 @@ describe('our staff', () => {
     expect((await get(s.c, s.app)).docs).toEqual({ done: 8, total: 8 });
   });
 
+  it('one thing more can be asked for while the student still looks for the first', async () => {
+    const s = await sent();
+    await step(s.app, { status: 'sent' });
+    await step(s.app, { status: 'fix', note: 'Familiyangizni to‘liq yozing', ask: [{ type: 'recommendation' }] });
+    expect((await step(s.app, { status: 'fix', from: 'fix', ask: [{ type: 'medical' }] })).status).toBe(200);
+    const a = await get(s.c, s.app);
+    expect(a.items.filter((i) => i.state === 'missing' && i.required && !i.later).map((i) => i.type)).toEqual(['recommendation', 'medical']);
+    expect(a.events.filter((e) => e.status === 'fix').map((e) => e.unusual)).toEqual([false, false]);
+    // Words alone will do as well, but not a second press on the first request.
+    expect((await step(s.app, { status: 'fix', from: 'fix' })).body.error).toBe('required:note');
+    expect((await step(s.app, { status: 'fix', from: 'fix', note: 'Rasm foni oq bo‘lsin' })).status).toBe(200);
+    for (const from of [undefined, 'sent']) expect((await step(s.app, { status: 'fix', from, note: 'Familiyangizni to‘liq yozing', ask: [{ type: 'medical' }] })).status).toBe(409);
+    expect(await many(`SELECT 1 FROM notifications WHERE user_id = ? AND kind = 'status' AND json_extract(params, '$.status') = 'fix'`, s.id)).toHaveLength(3);
+  });
+
+  it('the student has to read why: a note that only we can see is not enough', async () => {
+    const s = await sent();
+    const secret = { note: 'Har kuni qo‘ng‘iroq qiladi', public: false };
+    for (const status of ['fix', 'rejected']) expect((await step(s.app, { status, ...secret })).body.error, status).toBe('required:note');
+    expect((await get(s.c, s.app)).status).toBe('submitted');
+    // The papers that are asked for speak for themselves, and other steps can do without a word.
+    expect((await step(s.app, { status: 'fix', ask: [{ type: 'medical' }], ...secret })).status).toBe(200);
+    expect((await step(s.app, { status: 'preparing', ...secret })).status).toBe(200);
+  });
+
   it('a fix the university asked for goes back to «preparing», not to the start', async () => {
     const s = await sent();
     await step(s.app, { status: 'sent' });

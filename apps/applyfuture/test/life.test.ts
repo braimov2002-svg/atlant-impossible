@@ -154,6 +154,17 @@ describe('closing days', () => {
     });
   });
 
+  it('the day of the answer moves along to the other start', async () => {
+    const [first, next] = [start(month(200), day(10), { result: day(90) }), start(month(400), day(200), { result: day(300) })];
+    const w = await story(live([first, next]));
+    await w.submit();
+    await w.step('fix', { note: 'Rasm' });
+    await later(12, async () => {
+      expect((await w.choose(next.term)).status).toBe(200);
+      expect((await w.page(w.c)).expected_on).toBe(day(300));
+    });
+  });
+
   it('a start before the end of school is not sent', async () => {
     // Finishes in the summer of next year; one start is before that, one after.
     const next = Number(today.slice(0, 4)) + 1;
@@ -411,6 +422,8 @@ describe('papers after the first sending', () => {
 });
 
 describe('steps of our staff', () => {
+  const way = async (w: Awaited<ReturnType<typeof story>>) => Object.fromEntries((await w.page(w.c)).line.map((x) => [x.key, x.state]));
+
   it('«sent» taken back is as if it had not been', async () => {
     const w = await story(live([at(200, 10)]));
     await w.submit();
@@ -419,7 +432,21 @@ describe('steps of our staff', () => {
     expect(await w.step('preparing', { note: 'adashib bosildi' })).toBe(200);
     expect((await w.row()).sent_at).toBeNull();
     await w.step('fix', { note: 'Rasm' });
+    // The student still has our last day before them, so they have to see it.
+    expect(await way(w)).toMatchObject({ submitted: 'now', sent: 'next' });
     await later(12, async () => expect((await w.submit()).body).toMatchObject({ error: 'blocked', blocks: ['closed'] }));
+  });
+
+  it('a paper brought while «sent» stood there by mistake goes along once that is taken back', async () => {
+    const w = await story();
+    await w.submit();
+    await w.step('sent');
+    await w.bring({ type: 'passport' });
+    const better = await w.bring({ type: 'passport' });
+    expect((await w.line('passport:main'))?.doc_id).toBe(w.docs['passport:main']);
+    expect(await w.step('preparing', { note: 'adashib bosildi' })).toBe(200);
+    expect(await w.line('passport:main')).toMatchObject({ state: 'uploaded', doc_id: better });
+    expect((await w.line('photo:main'))?.doc_id).toBe(w.docs['photo:main']);
   });
 
   it('a wrong step past «sent» can be taken back as well', async () => {
@@ -451,8 +478,47 @@ describe('steps of our staff', () => {
     await w.step('review', { note: 'pochta orqali' });
     await later(12, async () => {
       await w.step('fix', { note: 'Rasm' });
+      expect(await way(w)).toMatchObject({ sent: 'done', review: 'now' });
       expect((await w.submit()).body).toEqual({ ok: true, status: 'preparing' });
     });
+  });
+
+  it('an answer to the university leaves the application there, and nobody has looked at it yet', async () => {
+    const w = await story();
+    await w.submit();
+    await w.step('sent');
+    await w.step('fix', { note: 'Rasm' });
+    expect((await w.submit()).body).toEqual({ ok: true, status: 'preparing' });
+    expect(await way(w)).toMatchObject({ submitted: 'done', sent: 'done', review: 'now' });
+    expect((await w.page(w.c)).line.find((x) => x.state === 'now')).toMatchObject({ status: 'preparing', due: (await w.row()).send_due });
+    // Not «your documents are checked».
+    expect((await w.told('status')).map((x) => x.params.status)).toEqual(['submitted', 'sent', 'fix', 'submitted']);
+  });
+
+  it('what the university has never seen is still marked as changed after an answer to it', async () => {
+    const w = await story();
+    await w.submit();
+    await w.step('sent');
+    await w.c('PATCH', '/profile', { person: { passport_no: 'FA7654321' } });
+    expect((await w.page(staff.c)).changed).toEqual(['person.passport_no']);
+    await w.step('fix', { note: 'Rasm' });
+    expect((await w.submit()).status).toBe(200);
+    expect((await w.page(staff.c)).changed).toEqual(['person.passport_no']);
+  });
+
+  it('a step is taken only from where the page stood, not after a colleague or the student was quicker', async () => {
+    const w = await story();
+    await w.submit();
+    // Both have it open. The admin refuses the passport, then whoever keeps it presses the next step.
+    expect((await admin.c('POST', `/documents/${w.docs['passport:main']}/review`, { status: 'rejected', reason: 'Burchagi kesilgan' })).status).toBe(200);
+    expect(await w.step('preparing', { from: 'submitted' })).toBe(409);
+    expect((await w.row()).status).toBe('fix');
+    expect((await w.told('status')).map((x) => x.params.status)).toEqual(['submitted']);
+    expect((await w.c('POST', `/applications/${w.id}/withdraw`)).status).toBe(200);
+    expect(await w.step('sent', { from: 'fix', note: 'Raqami 2027-00123' })).toBe(409);
+    expect((await w.row()).status).toBe('withdrawn');
+    // Seen as it is, it can still be opened again.
+    expect(await w.step('submitted', { from: 'withdrawn', note: 'adashib' })).toBe(200);
   });
 
   it('what the university has cannot be moved to another start', async () => {

@@ -36,9 +36,12 @@ const texts = dict({
 });
 type Key = keyof typeof texts;
 
-/** The words with which an application came to where it stands. The reason of a refused paper may have been put better since. */
+/** The words with which an application came to where it stands, and those that were added there. The reason of a refused paper may have been put better since. */
 export function lastWord(a: AppDetail): AppEvent | undefined {
-  const last = a.events.filter((e) => e.kind === 'status' && e.status === a.status).at(-1);
+  const steps = a.events.filter((e) => e.kind === 'status');
+  const here = steps.slice(steps.map((e) => e.status !== a.status).lastIndexOf(true) + 1);
+  const last = here.at(-1);
+  if (last && here.length > 1) return { ...last, note: here.filter((e) => e.note && !e.doc).map((e) => e.note).join('\n') };
   const now = last?.doc ? a.items.filter((i) => i.type === last.doc && i.state === 'rejected').map((i) => i.reason) : [];
   return last && now.length && !now.includes(last.note) ? { ...last, note: now[0] } : last;
 }

@@ -1,13 +1,16 @@
 // Answers are kept by themselves: a moment after the last key, on leaving a field, when the app
 // is put away, and again once the internet is back. Only what was changed is sent, so two open
 // windows do not undo each other. What has not arrived yet lives in memory only: a passport
-// number has no place on the device.
+// number has no place on the device. The questionnaire asks with the same fields; what a guest
+// answers there stays on the device, and has arrived as soon as it is said.
 import { createContext, useContext, useEffect, useMemo, useRef, useSyncExternalStore, type ReactNode } from 'react';
-import { cleanProfile, completeness, profileProblems, type Family, type Goals, type Person, type ProblemCode, type Profile, type School, type Uni } from '../../shared/profile';
+import { cleanProfile, completeness, profileProblems, type Cert, type Extra, type Family, type Goals, type Person, type ProblemCode, type Profile, type School, type Uni } from '../../shared/profile';
 import type { ProfileInfo } from '../../shared/types';
 import { api, ApiError } from '../api';
-import { useApp, useMe } from '../context';
+import { useApp } from '../context';
 import { invalidate, put } from '../data';
+import type { Answers } from '../guest';
+import { usePerson } from '../matches';
 import { useGuard, useRoute } from '../router';
 import { sectionOf, SECTIONS, type Section } from '../sections';
 import { mayLose } from '../ui/float';
@@ -19,10 +22,12 @@ export interface Changes {
   /** null: never studied at a university. */
   uni?: Partial<Uni> | null;
   goals?: Partial<Goals>;
+  extra?: Partial<Extra>;
+  certs?: Cert[];
   no_certs?: boolean;
 }
 interface State {
-  /** The student who writes; for our staff the student they write for, as a negative number. */
+  /** The student who writes; for our staff the student they write for, as a negative number; 0 is a guest. */
   who: number;
   /** Not sent yet, and on its way. */
   waiting: Changes;
@@ -47,17 +52,15 @@ const set = (change: Partial<State>) => {
 const any = (c: Changes) => Object.keys(c).length > 0;
 const merge = (a: Changes, b: Changes): Changes => {
   const out: Record<string, unknown> = { ...a, ...b };
-  for (const k of ['person', 'family', 'school', 'uni', 'goals'] as const) if (a[k] && b[k]) out[k] = { ...a[k], ...b[k] };
+  for (const k of ['person', 'family', 'school', 'uni', 'goals', 'extra'] as const) if (a[k] && b[k]) out[k] = { ...a[k], ...b[k] };
   return out;
 };
 
 let timer: ReturnType<typeof setTimeout> | undefined;
 let work: Promise<boolean> | null = null;
 let tries = 0;
-/** The name of the account follows the passport: the app reads it again. */
-let renamed = () => {};
-/** Where a profile is read from and sent to: one's own, or that of a student whose page our staff have open. */
-export const pathsOf = (student?: number) => (student ? { from: `/staff/students/${student}`, to: `/staff/students/${student}/profile` } : { from: '/profile', to: '/profile' });
+/** Takes the answers to where they belong; the page that is open says how. */
+let send: (change: Changes) => Promise<void> = async () => {};
 
 /** Sends what is waiting; answers whether everything has arrived. */
 export function save(): Promise<boolean> {
@@ -65,17 +68,12 @@ export function save(): Promise<boolean> {
   if (work) return work.then((fine) => fine && save());
   if (!any(state.waiting)) return Promise.resolve(true);
   const { who, waiting } = state;
-  const { from, to } = pathsOf(who < 0 ? -who : undefined);
   set({ waiting: {}, going: waiting });
   work = (async () => {
     try {
-      const info = await api<ProfileInfo>('PATCH', to, waiting);
+      await send(waiting);
       tries = 0;
-      if (state.who !== who) return true;
-      put<ProfileInfo>(from, (old) => ({ ...old, ...info }));
-      set({ going: {}, error: null, kept: true });
-      invalidate('/applications');
-      if (waiting.person) renamed();
+      if (state.who === who) set({ going: {}, error: null, kept: true });
       return true;
     } catch (error) {
       // Dropped meanwhile, or somebody else has signed in.
@@ -89,11 +87,18 @@ export function save(): Promise<boolean> {
   })();
   return work;
 }
-/** A new answer: shown at once, sent when the typing stops. */
+/** A new answer: shown at once, sent when the typing stops. The device needs no such patience. */
 export function tell(change: Changes) {
   set({ waiting: merge(state.waiting, change) });
   clearTimeout(timer);
-  timer = setTimeout(save, 800);
+  if (state.who) timer = setTimeout(save, 800);
+  else void save();
+}
+/** For what is changed with a button of its own: it arrives now or not at all. */
+export async function tellNow(change: Changes) {
+  await save();
+  await send(change);
+  set({ kept: true });
 }
 export const drop = () => {
   clearTimeout(timer);
@@ -104,7 +109,7 @@ export const typing = (now: State['typing']) => {
   if (now !== state.typing) set({ typing: now });
 };
 
-/** Set by links between the parts of the profile: there the text is still in memory, nothing is lost. */
+/** Set by links between the parts of the profile and the steps of the questionnaire: there the text is still in memory, nothing is lost. */
 let hop = false;
 let pressed = false;
 export const stay = (press?: unknown) => {
@@ -112,13 +117,13 @@ export const stay = (press?: unknown) => {
   pressed = !!press;
   setTimeout(() => (hop = false));
 };
-/** The head of a page of the profile: whoever pressed a link to it goes on here, also with the keyboard. */
-export function useHead<T extends HTMLElement>() {
+/** The head of a part or a step: whoever pressed a link to it goes on here, also with the keyboard. */
+export function useArrival<T extends HTMLElement>(at?: string) {
   const head = useRef<T>(null);
   useEffect(() => {
     if (pressed) head.current?.focus({ preventScroll: true });
     pressed = false;
-  }, []);
+  }, [at]);
   return head;
 }
 
@@ -134,19 +139,31 @@ export interface Draft {
   error: unknown;
   /** Whose profile it is when one of our staff fills it in. */
   student?: number;
+  /** Nobody has signed in: the answers stay on this device. */
+  guest: boolean;
 }
 const Ctx = createContext<Draft>(null as never);
 export const useDraft = () => useContext(Ctx);
 
 export function DraftBox({ info, student, children }: { info: Pick<ProfileInfo, 'profile'>; /** Only for our staff. */ student?: number; children: ReactNode }) {
-  const me = useMe();
-  const id = student ? -student : me.id;
-  const { reload } = useApp();
+  const { user, reload } = useApp();
+  const { tell: keep } = usePerson();
+  const id = student ? -student : (user?.id ?? 0);
   const now = useSyncExternalStore(watch, () => state);
   const mine = useMemo(() => (now.who === id ? now : fresh(id)), [now, id]);
   useEffect(() => {
     set(state.who === id ? { kept: false } : fresh(id));
-    renamed = student ? () => invalidate('/staff/students') : () => void reload();
+    send = async (change) => {
+      if (student) {
+        const info = await api<ProfileInfo>('PATCH', `/staff/students/${student}/profile`, change);
+        put<ProfileInfo>(`/staff/students/${student}`, (old) => ({ ...old, ...info }));
+        invalidate('/applications', ...(change.person ? ['/staff/students'] : []));
+      } else {
+        await keep(change as Answers);
+        // The name of the account follows the passport: the app reads it again.
+        if (id && change.person) void reload();
+      }
+    };
     void save();
     const away = () => document.hidden && void save();
     const back = () => void save();
@@ -156,7 +173,7 @@ export function DraftBox({ info, student, children }: { info: Pick<ProfileInfo, 
       document.removeEventListener('visibilitychange', away);
       window.removeEventListener('online', back);
     };
-  }, [id, student, reload]);
+  }, [id, student, keep, reload]);
 
   const { waiting, going, error, kept, typing: open } = mine;
   const p = useMemo(() => cleanProfile(merge(going, waiting), info.profile), [going, waiting, info.profile]);
@@ -172,18 +189,24 @@ export function DraftBox({ info, student, children }: { info: Pick<ProfileInfo, 
     const { missing } = completeness(sure);
     const of = (list: string[], s: Section) => list.filter((path) => sectionOf(path) === s);
     const left = Object.fromEntries(SECTIONS.map((s) => [s, { open: of(missing, s), wrong: of(Object.keys(problems), s) }])) as Draft['left'];
-    return { p, sure, problems, left, state: error ? 'failed' : busy ? 'saving' : kept ? 'saved' : 'calm', error, student };
-  }, [p, sure, error, busy, kept, student]);
+    return { p, sure, problems, left, state: error ? 'failed' : busy ? 'saving' : kept ? 'saved' : 'calm', error, student, guest: !id };
+  }, [p, sure, error, busy, kept, student, id]);
   return <Ctx.Provider value={draft}>{children}</Ctx.Provider>;
 }
 
-/** Nobody leaves the profile while something has not arrived: it is sent first, and only if that fails is the person asked. */
+const HERE = /^\/(profile|study\/answers)(\/|$)/;
+const address = () => location.pathname + location.search;
+/** Nobody leaves the questions while something has not arrived: it is sent first, and only if that fails is the person asked. */
 function useLeaving(busy: boolean) {
-  const { path } = useRoute();
+  useRoute(); // draws again with every new address
+  const was = useRef('');
+  useEffect(() => {
+    was.current = address();
+  });
   const ask = useMemo(
     () => async () => {
       // «Back» has already changed the address, a press on a link has not.
-      const inside = hop || (location.pathname !== path && location.pathname.startsWith('/profile'));
+      const inside = hop || (address() !== was.current && HERE.test(location.pathname));
       // On a slow connection nobody is kept waiting for longer than this.
       const safe = inside || (await Promise.race([save(), new Promise<boolean>((late) => setTimeout(late, 4000, false))]));
       if (safe) return true;
@@ -191,7 +214,7 @@ function useLeaving(busy: boolean) {
       drop();
       return true;
     },
-    [path],
+    [],
   );
   useGuard(busy ? ask : null);
 }

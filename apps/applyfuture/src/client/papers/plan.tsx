@@ -1,9 +1,9 @@
 // From «what each application needs» to the order in which the page says it.
+import type { Route } from '../../shared/catalog';
 import { ABOUT, matchNeeds, needsOf, PARTS, placeOf, SEVERAL, type ItemState } from '../../shared/checklist';
 import { daysBetween } from '../../shared/dates';
 import { DOC_TYPES, uzText, type DocType } from '../../shared/names';
 import type { Profile } from '../../shared/profile';
-import { levelOf } from '../../shared/suggest';
 import type { AppRow, DocInfo, Needed, UniBrief } from '../../shared/types';
 
 /** Where a paper stood when it was uploaded: it stays there, ticked, until the page is left. */
@@ -81,8 +81,15 @@ export const stateOf = (d: DocInfo, today: string): ItemState => (d.status !== '
 /** The last day is less than two months away: time to get a new one. */
 export const endsSoon = (d: DocInfo, today: string) => !!d.expires_on && d.expires_on >= today && daysBetween(today, d.expires_on) <= 60;
 
-const basicsOf = (profile: Profile, docs: DocInfo[], today: string): Needed[] =>
-  matchNeeds(needsOf({ docs: [], level: levelOf(profile), tests: [], tests_required: true }, profile), docs, today).map((i) => ({ ...i, usual: false, for: [] }));
+/** What they want to study, or else what comes after what they have. */
+const levelOf = ({ goals, uni }: Profile) => goals.level || (uni?.degree === 'master' ? 'phd' : uni?.degree === 'bachelor' ? 'master' : 'bachelor');
+/** Some certificate, of whichever exam. */
+const CERTIFICATE: Route = { kind: 'certificate', proof: { state: 'unknown', src: -1, at: '' } };
+/** Whoever has a certificate shows it everywhere. Without one there are other ways in: nobody has to get one before choosing a university. */
+const basicsOf = (profile: Profile, docs: DocInfo[], today: string): Needed[] => {
+  const some = profile.certs.length > 0 || docs.some((d) => d.type === 'language_cert');
+  return matchNeeds(needsOf({ docs: [], level: levelOf(profile), routes: some ? [CERTIFICATE] : [] }, profile), docs, today).map((i) => ({ ...i, usual: false, for: [] }));
+};
 
 export interface Known {
   needed: Needed[];

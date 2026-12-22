@@ -1,6 +1,6 @@
 // Every building block on one page, for looking at them while developing
 // (`npm run ui`, then /gallery.html). Not part of the built app.
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import type { Lang } from '../shared/names';
 import { stations, type LineInput } from '../shared/status';
@@ -20,6 +20,7 @@ import { Avatar, Banner, Btn, Choice, DateField, Empty, Estimate, Facts, Flag, I
 import { Route } from './ui/line';
 import { Langs, Shell } from './ui/shell';
 import { Tile } from './ui/tile';
+import FactsGallery from './staff/data/facts/gallery';
 import { FoundList, FoundRow } from './study/row';
 import { UploadSheet, type UploadWhat } from './ui/upload';
 import './styles.css';
@@ -101,7 +102,7 @@ const said = [
 const real = window.fetch.bind(window);
 window.fetch = async (url, init) => {
   const path = String(url);
-  if (path.startsWith('/api/catalog')) return real(url, init);
+  if (path.startsWith('/api/catalog') || path.startsWith('/api/data')) return real(url, init);
   const answer = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } });
   await new Promise((r) => setTimeout(r, 300));
   if (path.includes('/messages') && init?.method === 'POST') return answer({ error: 'too_many' }, 429);
@@ -191,6 +192,7 @@ const q = new URLSearchParams(location.search);
 function Root() {
   const [lang, setLang] = useState<Lang>((q.get('lang') as Lang) ?? 'uz');
   const [theme, setTheme] = useState<Theme>('auto');
+  useEffect(() => void (document.documentElement.lang = lang), [lang]);
   const slim = !window.matchMedia('(min-width: 1024px)').matches;
   const none = async () => undefined;
   return (
@@ -199,7 +201,7 @@ function Root() {
       features: { google: true, mail: true, push: null, files: true, setup: false }, org: { name: 'ApplyFuture', phone: '', telegram: '', email: '', address: '', hours: null },
       lang, setLang, theme, setTheme, pulse: { notices: 2, newest: 2, messages: 1, queue: 4, requests: 1, stamp: '', me: 1 }, online: true, reload: none, signOut: async () => {},
     }}>
-      <Shell slim={slim}>{q.has('parts') ? <Page title="Bo‘laklar"><Parts /></Page> : <Gallery />}</Shell>
+      <Shell slim={slim}>{q.has('facts') ? <FactsGallery of={q.get('facts')!} /> : q.has('parts') ? <Page title="Bo‘laklar"><Parts /></Page> : <Gallery />}</Shell>
       <Floats />
     </Ctx.Provider>
   );

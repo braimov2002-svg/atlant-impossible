@@ -50,6 +50,8 @@ const drop = <T extends object>(o: T): T => Object.fromEntries(Object.entries(o)
 
 /** Has a moderator found it on the page? Then its values may be told; else only that they are not known. */
 const isTold = (x: Stored) => (x.state === 'confirmed' || x.state === 'outdated') && x.row.said !== false;
+/** What a moderator let pass as a note; the page may say something useful without saying the thing itself. */
+const seenNote = (x: Stored) => (x.state === 'draft' ? {} : note(x.row));
 
 function requirement(x: Stored, proof: Proof): Requirement {
   const r = x.row;
@@ -60,22 +62,22 @@ function requirement(x: Stored, proof: Proof): Requirement {
     interview: {}, contest: {}, women: {}, other: {},
   };
   const value = kind === 'education' && typeof expected === 'boolean' ? { ...values.education, expected } : values[kind];
-  return { kind, value: isTold(x) ? value : null, proof, ...term(r), ...(isTold(x) ? note(r) : {}), ...(r.mandatory === false ? { soft: true } : {}) } as Requirement;
+  return { kind, value: isTold(x) ? value : null, proof, ...term(r), ...seenNote(x), ...(x.state !== 'draft' && r.mandatory === false ? { soft: true } : {}) } as Requirement;
 }
 function route(x: Stored, proof: Proof): Route {
   const r = x.row;
-  if (!isTold(x)) return { kind: 'any', proof, ...term(r), ...(x.state === 'unknown' ? note(r) : {}) };
+  if (!isTold(x)) return { kind: 'any', proof, ...term(r), ...seenNote(x) };
   return drop({
     kind: r.kind as Route['kind'], test: r.test as TestKey, min: (r.min_total ?? undefined) as number | undefined, sections: (r.sections ?? undefined) as Partial<Record<Section, number>> | undefined,
     to_start: (r.to_start || undefined) as true | undefined, lang: r.language as TeachLang, course: r.course as string, place: r.place as Route['place'], proof, ...term(r), ...note(r),
   });
 }
 const fee = (x: Stored, proof: Proof): Fee => {
-  const r = x.row;
-  const told = isTold(x);
+  // Of a price that nobody has confirmed not even the currency.
+  const r: FactRow = isTold(x) ? x.row : { kind: x.row.kind, term: x.row.term };
   return {
-    kind: r.kind as Fee['kind'], min: told ? (r.amount_min as number) : null, max: told ? ((r.amount_max ?? null) as number | null) : null, currency: (r.currency ?? 'USD') as Currency, per: (r.per ?? 'year') as Fee['per'],
-    ...(told && r.year ? { year: r.year as number } : {}), proof, ...term(r), ...(told ? note(r) : {}),
+    kind: r.kind as Fee['kind'], min: (r.amount_min ?? null) as number | null, max: (r.amount_max ?? null) as number | null, currency: (r.currency ?? 'USD') as Currency, per: (r.per ?? 'year') as Fee['per'],
+    ...(r.year ? { year: r.year as number } : {}), proof, ...term(r), ...seenNote(x),
   };
 };
 const intake = (x: Stored, proof: Proof): Intake => {
@@ -106,8 +108,8 @@ function program(x: CatalogRecord['programs'][number], proof: (x: Stored) => Pro
     const routes = of('language_routes');
     const drafts = routes.filter((r) => !isTold(r));
     return {
-      // Days nobody has confirmed are not told at all: one would plan by them.
-      intakes: of('intakes').filter(isTold).map((r) => intake(r, proof(r))),
+      // Days nobody has confirmed are not told at all: one would plan by them. That a start has none yet is told, with the page to look at.
+      intakes: of('intakes').filter((r) => isTold(r) || r.state === 'unknown').map((r) => intake(r, proof(r))),
       needs: of('admission_requirements').map((r) => requirement(r, proof(r))),
       // Several ways that wait for a moderator make one «not determined yet».
       routes: [...routes.filter(isTold), ...drafts.slice(0, 1)].map((r) => route(r, proof(r))),
@@ -165,7 +167,7 @@ export function compileVisa(rows: Stored[], sources: StoredSource[]): { visa: Vi
     const told = isTold(x);
     return {
       kind: r.kind as VisaRule['kind'], citizenship: (r.citizenship ?? '') as string, levels: (r.levels ?? []) as Level[], amount: told ? ((r.amount ?? null) as number | null) : null, currency: (r.currency ?? null) as Currency | null,
-      proof: proof(x), ...(told ? note(r) : {}),
+      proof: proof(x), ...note(r),
     };
   });
   return { visa, sources: list() };

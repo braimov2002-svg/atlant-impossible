@@ -1,7 +1,8 @@
 // «What must be done today?»
 import { useState } from 'react';
+import { daysBetween, tashkentToday } from '../../shared/dates';
 import type { Dashboard, Letter, Person } from '../../shared/types';
-import { useFmt, useMe, useT } from '../context';
+import { useMe, useT } from '../context';
 import { useGet } from '../data';
 import { desk } from '../i18n/desk';
 import { Link } from '../router';
@@ -9,12 +10,14 @@ import type { IconName } from '../ui/icons';
 import { Btn, ErrorLine, Icon, Page, Row, Rows, Section, Show } from '../ui/kit';
 import { useMedia } from '../ui/media';
 import { Closing } from './desk/closing';
-import { FirstDay, FirstDayStaff } from './desk/first';
+import { DataPart } from './desk/data';
+import { FirstDay } from './desk/first';
 import { Results } from './desk/results';
-import { CompareSheet } from './desk/uni';
 import { CaseRow, useTodo } from './desk/words';
 import '../css/desk.css';
 
+/** Late, or due within a week. What waits until an admission opens is not urgent. */
+const pressing = (list: Dashboard['urgent']) => list.filter((a) => !a.due || daysBetween(tashkentToday(), a.due.on) <= 7);
 /** Nothing has been sent yet and nobody waits for anything: still the time of setting things up. */
 const isQuiet = ({ counts: n, urgent, closing, results }: Dashboard) =>
   !urgent.length && !closing.length && !results.some((r) => r.sent) && !(n.fix + n.at_university + n.accepted + n.letters + n.threads + n.requests);
@@ -23,18 +26,18 @@ export default function DashboardPage() {
   const t = useT(desk);
   const me = useMe();
   const q = useGet<Dashboard>('/staff/dashboard');
-  const wide = useMedia('(min-width: 1100px)');
+  const wide = useMedia('(min-width: 1024px)');
   const quiet = !!q.data && isQuiet(q.data);
   const side = q.data && !quiet && <Side d={q.data} />;
   return (
     <Page title={t('home')} aside={wide && side}>
       <Show q={q} lines={9}>
-        {(d) => (quiet ? me.role === 'admin' ? <FirstDay students={d.students ?? 0} otherwise={<Now d={d} />} /> : <FirstDayStaff /> : (
+        {(d) => (quiet ? me.role === 'admin' ? <FirstDay d={d} otherwise={<Quiet d={d} />} /> : <Quiet d={d} /> : (
           <div className="dk-today">
             <Now d={d} />
-            {d.urgent.length > 1 && (
-              <Section title={t('urgent')} action={d.counts.waiting > d.urgent.length && <Link className="link" to="/staff/queue">{t('show_all')}</Link>}>
-                <div className="dk-list"><Rows>{d.urgent.map((a) => <CaseRow key={a.id} a={a} to={`/staff/queue/${a.id}`} />)}</Rows></div>
+            {pressing(d.urgent).length > 1 && (
+              <Section title={t('urgent')} action={d.counts.waiting > pressing(d.urgent).length && <Link className="link" to="/staff/queue">{t('show_all')}</Link>}>
+                <div className="dk-list"><Rows>{pressing(d.urgent).map((a) => <CaseRow key={a.id} a={a} to={`/staff/queue/${a.id}`} />)}</Rows></div>
               </Section>
             )}
             {!wide && side}
@@ -46,6 +49,9 @@ export default function DashboardPage() {
     </Page>
   );
 }
+
+/** No application has come yet: then the catalog is our work. */
+const Quiet = ({ d }: { d: Dashboard }) => <div className="dk-first"><Now d={d} /><DataPart data={d.data} /></div>;
 
 /** The one sentence with the numbers that matter, and the button for the most urgent thing. */
 function Now({ d }: { d: Dashboard }) {
@@ -73,14 +79,11 @@ function Now({ d }: { d: Dashboard }) {
 }
 
 /** What waits besides the applications: only where there is something. */
-function Side({ d: { counts: n, stale } }: { d: Dashboard }) {
+function Side({ d: { counts: n, data } }: { d: Dashboard }) {
   const t = useT(desk);
-  const f = useFmt();
-  const { data, error } = useGet<{ letters: (Letter & { student: Person })[] }>(n.letters ? '/letters' : null);
-  const letters = data?.letters ?? [];
-  const [open, setOpen] = useState<Dashboard['stale'][number]>();
+  const q = useGet<{ letters: (Letter & { student: Person })[] }>(n.letters ? '/letters' : null);
+  const letters = q.data?.letters ?? [];
   const [all, setAll] = useState(false);
-  const [allLetters, setAllLetters] = useState(false);
   const line = (key: 'talks' | 'asks', icon: IconName, to: string, count: number) => count > 0 && <Row to={to} lead={<Icon name={icon} size={24} />} title={t(`wait_${key}`, { n: count })} />;
   const FEW = 5;
   return (
@@ -88,27 +91,20 @@ function Side({ d: { counts: n, stale } }: { d: Dashboard }) {
       {n.letters + n.threads + n.requests > 0 && (
         <Section title={t('waits')}>
           <Rows>
-            {(allLetters ? letters : letters.slice(0, FEW)).map((l) => (
+            {(all ? letters : letters.slice(0, FEW)).map((l) => (
               <Row
                 key={l.id} to={l.application_id ? `/staff/queue/${l.application_id}` : `/staff/students/${l.student.id}`} lead={<Icon name="envelope-simple" size={24} />}
                 title={l.subject || t('no_subject')} sub={<>{t('wait_letter', { name: l.student.name })}<br />{l.from}</>}
               />
             ))}
-            {letters.length > FEW && !allLetters && <li className="dk-more"><Btn kind="quiet" size="s" onClick={() => setAllLetters(true)}>{t('see_all', { n: letters.length })}</Btn></li>}
+            {letters.length > FEW && !all && <li className="dk-more"><Btn kind="quiet" size="s" onClick={() => setAll(true)}>{t('see_all', { n: letters.length })}</Btn></li>}
             {line('talks', 'chat-circle-text', '/staff/messages', n.threads)}
-            {line('asks', 'tray', '/staff/requests', n.requests)}
+            {line('asks', 'question', '/staff/requests', n.requests)}
           </Rows>
-          <ErrorLine error={error} />
+          <ErrorLine error={q.error} />
         </Section>
       )}
-      {stale.length > 0 && (
-        <Section title={t('old_unis')}>
-          <p className="muted dk-hint">{t('old_unis_text')}</p>
-          <Rows>{(all ? stale : stale.slice(0, FEW)).map((u) => <Row key={u.id} onClick={() => setOpen(u)} title={u.name} sub={t('old_uni', { day: f.day(u.checked_at) })} />)}</Rows>
-          {stale.length > FEW && !all && <div className="dk-more"><Btn kind="quiet" size="s" onClick={() => setAll(true)}>{t('see_all', { n: stale.length })}</Btn></div>}
-        </Section>
-      )}
-      {open && <CompareSheet id={open.id} name={open.name} onClose={() => setOpen(undefined)} />}
+      <DataPart data={data} />
     </>
   );
 }

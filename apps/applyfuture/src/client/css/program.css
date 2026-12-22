@@ -1,0 +1,133 @@
+/* The card of a programme and the page of an institution. Prefix: pg-. Both arrange themselves by the width they have. */
+.pg { container: pg / inline-size; display: grid; gap: 24px; grid-template-columns: minmax(0, 1fr); }
+
+/* --- which institution ---------------------------------------------------- */
+.pg-id { display: flex; align-items: flex-start; gap: 14px; }
+.pg-id > .tile { border-radius: var(--r-tile); }
+.pg-id-text { min-width: 0; display: grid; gap: 2px; justify-items: start; line-height: 1.4; }
+.pg-uni { position: relative; color: var(--ink); font-size: 1.0625rem; font-weight: 650; line-height: 1.35; text-decoration: underline; text-decoration-color: var(--edge); }
+/* A line of text is lower than a finger: it answers above and below too. */
+.pg-uni::after { content: ''; position: absolute; inset: -11px 0; }
+.pg-where { display: flex; align-items: center; gap: 7px; color: var(--muted); }
+.pg-demo { margin-top: 4px; }
+
+/* --- the answer beside the facts ------------------------------------------ */
+.pg-frame { display: grid; gap: 32px; grid-template-columns: minmax(0, 1fr); }
+.pg-main { display: grid; gap: 44px; grid-template-columns: minmax(0, 1fr); align-content: start; }
+.pg-side { display: grid; gap: 14px; align-content: start; grid-template-columns: minmax(0, 1fr); }
+.pg-answer { display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr); }
+.pg-say { display: grid; gap: 16px; align-content: start; justify-items: start; }
+.pg-verdict { display: grid; gap: 8px; justify-items: start; }
+.pg-verdict > p { font-size: 0.9375rem; line-height: 1.45; }
+.pg-verdict > p > span { color: var(--muted); }
+.pg-mine { display: grid; gap: 10px; justify-items: start; padding-bottom: 18px; border-bottom: 1px solid var(--line); justify-self: stretch; }
+.pg-mine > p:not(.h2) { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+.pg-terms { display: grid; gap: 7px; }
+.pg-terms > li { display: flex; gap: 10px; line-height: 1.4; }
+.pg-terms .icon { flex: none; margin-top: 1px; color: var(--muted); }
+.pg-left { white-space: nowrap; }
+.pg-next { display: grid; gap: 14px; align-content: start; padding-top: 20px; border-top: 1px solid var(--line); }
+.pg-quiet { display: grid; gap: 10px; justify-items: start; }
+.pg-next > .pg-quiet { margin-top: 4px; padding-top: 16px; border-top: 1px solid var(--line); }
+.pg-own { display: grid; gap: 8px; justify-items: start; margin-top: 6px; }
+.pg-under { display: grid; gap: 6px; justify-items: start; padding-inline: 2px; }
+.pg-under > .link { position: relative; }
+.pg-under > .link::after { content: ''; position: absolute; inset: -12px -6px; }
+
+/* It takes the place that .page leaves free below: at the end of the page it still stands on the menu. */
+.pg-dock { position: sticky; z-index: 10; bottom: calc(var(--bar) + env(safe-area-inset-bottom)); display: grid; margin: 4px calc(var(--gap) * -1) -40px; padding: 10px var(--gap) 12px; border-top: 1px solid var(--line); background: var(--paper); }
+.public .pg-dock { bottom: 0; padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
+.pg-dock > p { display: none; }
+.pg-dock > div { display: grid; gap: 6px; }
+
+/* --- the headings to go to ------------------------------------------------- */
+.pg-jump { margin-inline: calc(var(--gap) * -1); }
+.pg-jump > ul { display: flex; gap: 8px; padding: 4px var(--gap); overflow-x: auto; scrollbar-width: none; }
+.pg-jump a { display: flex; align-items: center; min-height: 44px; padding: 8px 14px; border-radius: var(--r); background: var(--tint); color: var(--ink); font-size: 0.9375rem; font-weight: 600; line-height: 1.2; text-decoration: none; white-space: nowrap; }
+@media (hover: hover) { .pg-jump a:hover { background: var(--tint-2); } }
+.pg-main > section > .section-head > h2:focus, .pg-visa > h2:focus { outline: none; }
+
+/* --- the facts ------------------------------------------------------------- */
+.pg-main .checks:not(.inner) { margin-top: 4px; }
+.pg-value { display: grid; gap: 3px; justify-items: start; }
+.pg-value > .origin, .pg-value .origin { font-weight: 400; }
+.pg-lines { display: grid; gap: 14px; }
+.pg-usd { font-weight: 500; color: var(--muted); }
+.pg-old { color: var(--warn) !important; }
+.pg-open { color: var(--muted); font-weight: 500; }
+.pg-hint { padding: 12px 16px; border-radius: 14px; background: var(--tint); font-size: 0.9375rem; line-height: 1.5; }
+.pg-notes { display: grid; gap: 4px; margin-top: 20px; }
+.pg-after { margin-top: 8px; }
+.pg-grants { display: grid; gap: 10px; margin-top: 8px; }
+.pg-grants li { padding: 12px 0; border-top: 1px solid var(--line); }
+.pg-grants li:last-child { padding-bottom: 0; }
+
+.pg-ready { display: grid; gap: 6px; max-width: 420px; }
+.pg-papers > li { display: flex; gap: 14px; padding: 14px 0; }
+.pg-papers > li + li { border-top: 1px solid var(--line); }
+.pg-papers > li > .icon { flex: none; color: var(--path); }
+.pg-paper { flex: 1; min-width: 0; display: grid; gap: 5px; line-height: 1.4; }
+.pg-part { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; }
+.pg-part > .doc-state { min-height: 1.4rem; font-size: 0.875rem; }
+
+.pg-rounds { display: grid; gap: 28px; }
+.pg-rounds > li + li { padding-top: 24px; border-top: 1px solid var(--line); }
+
+.pg-shared { display: grid; border: 1px solid var(--line); border-radius: 16px; background: var(--card); }
+.pg-shared > div { display: grid; gap: 10px; align-content: start; padding: 18px 20px; }
+.pg-shared > div + div { border-top: 1px solid var(--line); }
+.pg-shared ul { display: grid; gap: 10px; }
+.pg-shared li { display: flex; gap: 10px; line-height: 1.45; }
+.pg-shared li > .icon { flex: none; margin-top: 1px; color: var(--path); }
+
+/* Not a requirement of the institution: it stands apart, in a frame of its own. */
+.pg-visa { display: grid; gap: 14px; }
+.pg-visa > h2 { display: flex; gap: 12px; }
+.pg-visa > h2 > .icon { flex: none; margin-top: 1px; color: var(--path); }
+.pg-visa > p { max-width: 68ch; }
+.pg-visa > .pg-hint { padding: 0; background: none; font-size: 1rem; }
+
+.pg-sources { display: grid; gap: 14px; }
+.pg-sources > li { position: relative; display: grid; gap: 2px; justify-items: start; }
+.pg-sources .link { overflow-wrap: anywhere; }
+/* The day below belongs to it: both are pressed. */
+.pg-sources .link::after { content: ''; position: absolute; inset: -7px 0; }
+.pg-sources .icon { display: inline-block; margin-left: 5px; vertical-align: -2px; }
+.pg-report { justify-self: start; }
+.pg-thanks { display: flex; gap: 14px; align-items: flex-start; }
+.pg-thanks > .icon { flex: none; color: var(--ok); }
+.pg-invite { display: grid; gap: 10px; }
+.pg-invite .btn { margin-top: 4px; }
+
+@container pg (max-width: 899.98px) {
+  /* The button waits in the dock: twice in sight would be once too often. */
+  .pg-answer .pg-own { display: none; }
+}
+@container pg (min-width: 600px) {
+  .pg-dock { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 20px; }
+  .pg-dock > p { display: grid; gap: 1px; line-height: 1.35; }
+  .pg-shared { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .pg-shared > div + div { border-top: 0; border-left: 1px solid var(--line); }
+}
+@container pg (min-width: 700px) and (max-width: 899.98px) {
+  .pg-answer.wide { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; }
+  .pg-answer.wide > .pg-next { padding: 0 0 0 32px; border-top: 0; border-left: 1px solid var(--line); }
+}
+@container pg (min-width: 900px) {
+  .pg-frame { grid-template-columns: minmax(0, 1fr) 324px; gap: 40px; align-items: start; }
+  .pg-main { grid-area: 1 / 1; gap: 52px; }
+  /* Taller than the window it scrolls by itself, and after its end the page goes on. */
+  .pg-side { grid-area: 1 / 2; position: sticky; top: calc(var(--top) + 18px); max-height: calc(100dvh - var(--top) - 36px); margin: -6px; padding: 6px; overflow-y: auto; scrollbar-width: thin; }
+  .pg-dock { display: none; }
+  .pg-jump { position: sticky; z-index: 5; top: var(--top); margin-inline: 0; border-bottom: 1px solid var(--line); background: var(--paper); }
+  .pg-jump > ul { gap: 14px; padding: 6px 0 0; }
+  .pg-jump a { padding: 8px 0; border-radius: 0; background: none; color: var(--muted); font-size: 0.875rem; }
+  .pg-jump a:hover { background: none; color: var(--ink); }
+  .pg-jump a[aria-current] { color: var(--ink); box-shadow: inset 0 -3px var(--path); }
+  .pg-main > section { scroll-margin-top: 60px; }
+}
+@container pg (min-width: 1000px) {
+  .pg-frame { grid-template-columns: minmax(0, 1fr) 340px; gap: 48px; }
+  .pg-jump > ul { gap: 24px; }
+  .pg-jump a { font-size: 0.9375rem; }
+}

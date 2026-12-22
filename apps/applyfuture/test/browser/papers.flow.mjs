@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
 import { pdf, photo, sends } from '../../scripts/people.mjs';
+import { certNeeded, certsFor } from '../../src/shared/catalog.ts';
 
 const file = (name, mimeType, buffer) => ({ name, mimeType, buffer });
 const pdfFile = async (title, name = 'MALIKA KARIMOVA') => {
@@ -37,10 +38,10 @@ const sent = async (p) => {
   await p.sees('Hujjat yuklandi');
 };
 /** Applies to this many universities with such a programme. */
-const applies = async (t, p, such, many = 1) => {
-  const { universities } = await p.api('GET', '/catalog');
+const applies = async (t, p, such, many = 1, level = 'bachelor') => {
+  const { universities } = await t.catalog(p);
   const of = (x) => universities.find((u) => u.id === x.university_id).programs.find((y) => y.code === x.program_code);
-  const places = t.openPlaces(universities).filter((x) => such(of(x))).slice(0, many);
+  const places = t.openPlaces(universities, level).filter((x) => such(of(x))).slice(0, many);
   for (const x of places) Object.assign(x, await p.api('POST', '/applications', { university_id: x.university_id, program_code: x.program_code }));
   t.check(places.length === many, `only ${places.length} such programmes`);
   return places;
@@ -93,15 +94,15 @@ export default {
 
   'a certificate counts for its own exam only': async (t) => {
     const s = await t.student({ profile: { certs: [] } });
-    await applies(t, s, (x) => x.tests_required && x.tests.length && x.tests.every((y) => y.test === 'topik'));
+    await applies(t, s, (x) => certNeeded(x) && certsFor(x).every((y) => y.test === 'ielts'));
     await s.open('/docs');
     const n = await left(s);
-    await s.press('TOPIK sertifikati: Yuklash');
-    await sheet(s, 'TOPIK sertifikati');
-    await choose(s, await pdfFile('IELTS'));
-    await s.page.getByLabel('Imtihon').selectOption({ label: 'IELTS' });
-    await s.sees('Bu yerga kerak: TOPIK');
+    await s.press('IELTS sertifikati: Yuklash');
     await sheet(s, 'IELTS sertifikati');
+    await choose(s, await pdfFile('TOPIK'));
+    await s.page.getByLabel('Imtihon').selectOption({ label: 'TOPIK' });
+    await s.sees('Bu yerga kerak: IELTS');
+    await sheet(s, 'TOPIK sertifikati');
     await sent(s);
     // One we have no name for becomes a paper of its own.
     await mine(t, s);
@@ -111,23 +112,24 @@ export default {
     await s.page.getByLabel('Imtihon').selectOption({ label: 'Boshqa sertifikat' });
     await s.type('Bu qanday hujjat', 'HSK 4');
     await sent(s);
-    await s.sees('IELTS sertifikati');
+    await s.sees('TOPIK sertifikati');
     await s.sees('HSK 4');
     t.check((await left(s)) === n, 'neither of them is what this university asks for');
     if (t.phone) await s.press(/^Kerak \d+$/);
-    await s.press('TOPIK sertifikati: Yuklash');
-    await choose(s, await pdfFile('TOPIK'));
+    await s.press('IELTS sertifikati: Yuklash');
+    await choose(s, await pdfFile('IELTS'));
     await sent(s);
     await s.sees(`Yana ${n - 1}\u00a0ta hujjat kerak`);
     const about = (await papers(s)).map((d) => `${d.type} ${d.type === 'other' ? d.title : d.about}`);
-    t.check(about.join() === 'language_cert ielts,language_cert topik,other HSK 4', `kept as: ${about}`);
+    t.check(about.join() === 'language_cert topik,language_cert ielts,other HSK 4', `kept as: ${about}`);
   },
 
   'a letter is for one university, a paper nobody asked for is for none': async (t) => {
     const s = await t.student({ profile: true });
-    const has = (x, type) => x.docs.some((d) => d.type === type && d.required && !d.later);
-    const [a, b] = await applies(t, s, (x) => has(x, 'motivation'), 2);
-    if (!(await s.api('GET', '/applications/needed')).needed.some((i) => i.type === 'other')) await applies(t, s, (x) => has(x, 'other'));
+    const [a, b] = await applies(t, s, (x) => x.docs.some((d) => d.type === 'motivation' && d.required && !d.later), 2, 'master');
+    // A third one wants a paper that has no name of its own.
+    const c = await t.application(s, { sent: true });
+    await (await t.member()).api('POST', `/applications/${c.id}/status`, { status: 'fix', note: 'Universitet so‘radi.', ask: [{ type: 'other', note: 'Universitet shakli.' }] });
     await s.open('/docs');
     const n = await left(s);
     const letters = s.page.getByRole('button', { name: 'Motivatsion xat va o‘quv reja: Yuklash', exact: true });
@@ -170,7 +172,7 @@ export default {
 
   'with many applications each one is on the page, two to one university can be told apart': async (t) => {
     const s = await t.student({ profile: true });
-    const { universities } = await s.api('GET', '/catalog');
+    const { universities } = await t.catalog(s);
     const twice = universities.map((u) => u.programs.flatMap((x) => t.openPlaces([{ ...u, programs: [x] }]).map((place) => ({ ...place, says: x.name.uz })))).find((x) => x.length > 1).slice(0, 2);
     for (const x of twice) await s.api('POST', '/applications', { university_id: x.university_id, program_code: x.program_code });
     for (let nth = 0; (await rows(s)).length < 9; nth++) await t.application(s, { nth }).catch(() => {});

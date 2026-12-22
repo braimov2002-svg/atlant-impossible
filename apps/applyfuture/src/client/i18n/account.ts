@@ -8,8 +8,6 @@ addErrors(dict({
 }));
 
 export const account = dict({
-  // the wall of tiles
-
   // fields
   name: ['Ism va familiya', 'Имя и фамилия', 'First name and surname'],
   name_hint: ['Pasportdagi kabi, masalan Malika Karimova', 'Как в паспорте, например Malika Karimova', 'As in your passport, for example Malika Karimova'],
@@ -49,7 +47,7 @@ export const account = dict({
   in_forgot: ['Parolni unutdingizmi?', 'Забыли пароль?', 'Forgot your password?'],
   in_none: ["Hisobingiz yo'qmi?", 'Нет аккаунта?', 'No account yet?'],
   in_setup: ['Ilova hali sozlanmagan', 'Приложение ещё не настроено', 'The app is not set up yet'],
-  in_setup_text: ["Agentlik egasi bo'lsangiz, ishni shu yerdan boshlang.", 'Если вы владелец агентства, начните отсюда.', 'If you own the agency, start here.'],
+  in_setup_text: ["Ilovani siz o'rnatgan bo'lsangiz, ishni shu yerdan boshlang.", 'Если приложение установили вы, начните отсюда.', 'If you installed the app, start here.'],
   in_setup_btn: ['Ilovani sozlash', 'Настроить приложение', 'Set up the app'],
 
   // the session has ended in the middle of typing
@@ -62,7 +60,7 @@ export const account = dict({
   forgot_text: ["Hisobingiz emailini yozing. Unga havola yuboramiz: uni ochib, yangi parol qo'yasiz.", 'Укажите почту вашего аккаунта. Мы пришлём ссылку, по ней вы зададите новый пароль.', 'Enter the email of your account. We will send a link where you choose a new password.'],
   forgot_btn: ['Havolani yuborish', 'Отправить ссылку', 'Send the link'],
   forgot_ask: ["Parolni xodimimiz tiklab beradi. Bizga yozing yoki qo'ng'iroq qiling va hisobingiz emailini ayting: yangi parol uchun havola beramiz.", 'Пароль поможет восстановить наш сотрудник. Напишите или позвоните нам и назовите почту аккаунта: мы дадим ссылку для нового пароля.', 'Our staff will help. Write or call and tell us the email of your account: we will give you a link for a new password.'],
-  forgot_ask_none: ["Parolni agentlik xodimi tiklab beradi. Agentlikka murojaat qiling va hisobingiz emailini ayting.", 'Пароль поможет восстановить сотрудник агентства. Обратитесь в агентство и назовите почту аккаунта.', 'The staff of the agency will help. Contact the agency and tell them the email of your account.'],
+  forgot_ask_none: ["Parolni xodimimiz tiklab beradi. Unga murojaat qiling va hisobingiz emailini ayting.", 'Пароль поможет восстановить наш сотрудник. Обратитесь к нему и назовите почту аккаунта.', 'Our staff will help. Contact them and tell them the email of your account.'],
   forgot_google: ["Google orqali ro'yxatdan o'tgan bo'lsangiz, parol kerak emas.", 'Если вы регистрировались через Google, пароль не нужен.', 'If you signed up with Google, you need no password.'],
   sent_title: ['Pochtangizni oching', 'Проверьте почту', 'Check your email'],
   sent_text: ["{email} bilan ochilgan hisob bo'lsa, xat bir necha daqiqada keladi. Undagi havola bir soat ishlaydi.", 'Если с адресом {email} есть аккаунт, письмо придёт через несколько минут. Ссылка в нём действует один час.', 'If there is an account with {email}, the email arrives in a few minutes. The link in it works for one hour.'],
@@ -99,7 +97,7 @@ export const account = dict({
   setup_next: ['Uch qadamda tayyor', 'Готово за три шага', 'Ready in three steps'],
   setup_1: ['Administrator hisobi', 'Аккаунт администратора', 'The administrator account'],
   setup_1_text: ['Shu sahifada', 'На этой странице', 'On this page'],
-  setup_2: ["Agentlik ma'lumotlari", 'Данные агентства', 'About the agency'],
+  setup_2: ["Aloqa ma'lumotlari", 'Контакты', 'Contact details'],
   setup_2_text: ['Telefon, Telegram, manzil: talabalar sizni shular orqali topadi', 'Телефон, Telegram, адрес: по ним вас найдут студенты', 'Phone, Telegram, address: this is how students reach you'],
   setup_3: ['Xodimlar', 'Сотрудники', 'Your colleagues'],
   setup_3_text: ["Ularni qo'shasiz, har biriga kirish havolasi beriladi", 'Вы добавите их, и каждый получит ссылку для входа', 'You add them, and each gets a link to sign in'],

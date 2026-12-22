@@ -11,7 +11,7 @@ function hash(s: string) {
   return (h ^ (h >>> 13)) >>> 0;
 }
 
-const COMMON = new Set(['university', 'universitet', 'universiteti', 'университет', 'institute', 'college', 'national', 'state', 'of', 'the', 'and', 'in', 'for', 'de', 'di', 'du', 'la']);
+const COMMON = new Set(['university', 'universitet', 'universiteti', 'университет', 'institute', 'college', 'national', 'state', 'of', 'the', 'and', 'in', 'for', 'de', 'di', 'du', 'la', 'demo']);
 /** 'kaist' → KAIST, 'seoul-national' → S, 'chung-ang' → CA, 'Harvard University' → H */
 export function letters(word: string) {
   const all = word.split(/[\s\-–.,()]+/).filter(Boolean);

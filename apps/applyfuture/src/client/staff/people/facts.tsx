@@ -2,12 +2,13 @@
 // form, put right where the student could not.
 import type { ReactNode } from 'react';
 import { tashkentToday } from '../../../shared/dates';
-import { certEnds } from '../../../shared/match';
-import { TESTS, testLabel, type DocType, type TestKey } from '../../../shared/names';
+import { certEnds } from '../../../shared/rounds';
+import { TESTS, levelName, testLabel, type DocType, type TeachLang, type TestKey } from '../../../shared/names';
 import { dayText } from '../../../shared/notify';
-import { gradePercent, SCALES, type Profile, type School, type Uni } from '../../../shared/profile';
+import { gradePercent, SCALES, type Profile, type Question, type School, type SelfLevel, type Uni } from '../../../shared/profile';
 import type { DocInfo, StudentDetail } from '../../../shared/types';
 import { useApp, useFmt, useT } from '../../context';
+import { answers } from '../../i18n/answers';
 import { fields, problems, sections, type FieldPath } from '../../i18n/fields';
 import { people } from '../../i18n/people';
 import { places, profile } from '../../i18n/profile';
@@ -23,12 +24,15 @@ import '../../css/profile.css';
 
 /** A university's form begins with the person, not with their wishes. */
 const ORDER: Section[] = ['person', 'study', 'certs', 'family', 'goals'];
-const PATHS: Record<Exclude<Section, 'certs'>, FieldPath[]> = {
-  person: ['person.surname', 'person.given', 'person.native_name', 'person.birth_date', 'person.gender', 'person.birth_place', 'person.passport_no', 'person.passport_issued', 'person.passport_expires', 'person.region', 'person.address'],
-  study: ['school.name', 'school.city', 'school.end_year', 'school.years', 'school.grade', 'uni.name', 'uni.degree', 'uni.major', 'uni.end_year', 'uni.grade'],
-  family: ['family.father_name', 'family.father_job', 'family.father_phone', 'family.mother_name', 'family.mother_job', 'family.mother_phone', 'family.sponsor'],
-  goals: ['goals.level', 'goals.countries', 'goals.fields', 'goals.teach', 'goals.term', 'goals.budget'],
+const PATHS: Record<Section, FieldPath[]> = {
+  person: ['person.surname', 'person.given', 'person.native_name', 'person.birth_date', 'person.gender', 'person.birth_place', 'extra.citizenship', 'person.passport_no', 'person.passport_issued', 'person.passport_expires', 'person.region', 'person.address'],
+  study: ['school.kind', 'school.name', 'school.city', 'school.end_year', 'school.years', 'school.grade', 'uni.name', 'uni.degree', 'uni.major', 'uni.end_year', 'uni.grade', 'extra.studied_in', 'extra.work_years', 'extra.gap_years', 'extra.ready'],
+  certs: ['extra.levels', 'extra.interview'],
+  family: ['family.father_name', 'family.father_job', 'family.father_phone', 'family.mother_name', 'family.mother_job', 'family.mother_phone', 'extra.parents', 'family.sponsor'],
+  goals: ['goals.level', 'goals.countries', 'goals.fields', 'goals.teach', 'goals.term', 'goals.budget', 'extra.grant', 'extra.savings'],
 };
+/** The question behind an answer, where the two are called differently. */
+const ASKED: Partial<Record<FieldPath, Question>> = { 'person.birth_date': 'birth', 'school.kind': 'education', 'extra.work_years': 'work', 'extra.gap_years': 'gap' };
 
 /** A date as it goes into a form: always with its year. */
 export function useDay() {
@@ -43,18 +47,19 @@ export function useFieldName() {
   return (path: string) => (path in people ? t(path as keyof typeof people) : name((path.startsWith('certs.') ? 'certs' : path) as FieldPath));
 }
 
-interface Said { label: string; value: ReactNode; /** What goes into a form: a date as 2007-05-21. */ copy?: string; wrong?: string; /** The student still has to answer it. */ open?: boolean }
+interface Said { label: string; value: ReactNode; /** What goes into a form: a date as 2007-05-21. */ copy?: string; wrong?: string; /** The student still has to answer it. */ open?: boolean; /** Too long for a cell. */ long?: boolean }
 
 /** One answer, as it is said and as it is copied. */
 function useSaid({ profile: p, problems: found, missing }: StudentDetail) {
   const t = useT(people);
   const w = useT(profile);
+  const said = useT(answers);
   const place = useT(places);
   const wrong = useT(problems);
   const name = useFieldName();
   const day = useDay();
   const f = useFmt();
-  const { person, family, school, uni, goals } = p;
+  const { person, family, school, uni, goals, extra } = p;
   const year = (x: School | Uni | null) => x?.end_year && (x.finished === false ? t('studying', { year: x.end_year }) : String(x.end_year));
   const grade = (x: School | Uni | null) => {
     if (x?.grade == null) return null;
@@ -62,23 +67,35 @@ function useSaid({ profile: p, problems: found, missing }: StudentDetail) {
     return `${f.num(x.grade, 2)} (${f.name(SCALES[x.scale].names)})${n === null ? '' : `, ${t('grade_percent', { n: f.num(n) })}`}`;
   };
   const region = Object.entries(places).find(([, [uz]]) => uz === person.region)?.[0];
+  const years = (n: number | null, none: string) => n !== null && (n ? w('years_n', { n }) : none);
+  const several = (list: string[]) => f.upper(list.join(', '));
   /** Those that are chosen or counted: said in words, and nothing to copy. */
   const inWords: Partial<Record<FieldPath, ReactNode>> = {
     'person.gender': person.gender && w(person.gender === 'm' ? 'male' : 'female'),
     'person.region': region ? place(region as keyof typeof places) : person.region,
     'family.sponsor': family.sponsor && t(`sponsor_${family.sponsor}`),
     'school.end_year': year(school), 'uni.end_year': year(uni), 'school.grade': grade(school), 'uni.grade': grade(uni),
-    'school.years': school.years && w('years_n', { n: school.years }),
+    'school.years': school.years && w('years_n', { n: school.years }), 'school.kind': school.kind && said(`k_${school.kind}`),
     'uni.degree': uni?.degree && f.level(uni.degree),
     'goals.level': goals.level && f.level(goals.level), 'goals.countries': goals.countries.map(f.country).join(', '), 'goals.fields': goals.fields.map(f.field).join(', '),
-    'goals.teach': goals.teach.map(f.teach).join(', ').replace(/^./, (c) => c.toUpperCase()), 'goals.term': goals.term && f.term(goals.term), 'goals.budget': goals.budget && t('budget_year', { money: f.money(goals.budget, 'USD') }),
+    'goals.teach': several(goals.teach.map(f.teach)), 'goals.term': goals.term && f.term(goals.term), 'goals.budget': goals.budget !== null && t('budget_year', { money: f.money(goals.budget, 'USD') }),
+    'extra.citizenship': extra.citizenship && f.country(extra.citizenship), 'extra.parents': extra.parents && t(`parents_${extra.parents}`),
+    'extra.levels': several((Object.entries(extra.levels) as [TeachLang, SelfLevel][]).map(([l, n]) => (n ? `${f.teach(l)} ${levelName(n)}` : t('level_none', { lang: f.teach(l) })))),
+    'extra.interview': extra.interview && (several(extra.interview.map(f.teach)) || t('interview_none')), 'extra.studied_in': extra.studied_in && f.upper(f.teach(extra.studied_in)),
+    'extra.savings': extra.savings !== null && f.money(extra.savings, 'USD'), 'extra.grant': extra.grant && t(`grant_${extra.grant}`),
+    'extra.ready': extra.ready && (extra.ready.map(f.doc).join(', ') || t('ready_none')),
+    'extra.work_years': years(extra.work_years, t('work_none')), 'extra.gap_years': years(extra.gap_years, t('gap_none')),
+  };
+  const dunno = (path: FieldPath) => {
+    const q = ASKED[path] ?? (path.split('.')[1] as Question);
+    return extra.unsure.includes(q) && <span className="muted">{t(q === 'countries' || q === 'term' ? 'any' : 'dunno')}</span>;
   };
   return (path: FieldPath): Said => {
     const [part, key] = path.split('.') as ['person', 'surname'];
     const about = { label: name(path), wrong: found[path] && wrong(found[path]), open: missing.includes(path) };
-    if (path in inWords) return { ...about, value: inWords[path] };
+    if (path in inWords) return { ...about, value: inWords[path] || dunno(path), long: path === 'extra.ready' };
     const raw = p[part]?.[key] ?? '';
-    return { ...about, copy: raw, value: /^\d{4}-\d\d-\d\d$/.test(raw) ? day(raw) : key.endsWith('phone') ? f.phone(raw) : raw };
+    return { ...about, copy: raw, value: (/^\d{4}-\d\d-\d\d$/.test(raw) ? day(raw) : key.endsWith('phone') ? f.phone(raw) : raw) || dunno(path) };
   };
 }
 
@@ -89,7 +106,7 @@ function Pairs({ items }: { items: Said[] }) {
     <div className="pp-pairs-box">
       <dl className="pp-pairs">
         {items.map((x) => (
-          <div key={x.label}>
+          <div key={x.label} className={x.long ? 'pp-long' : undefined}>
             <dt>{x.label}</dt>
             <dd>
               <span>{x.value || <span className={x.open ? 'pp-over' : 'muted'}>{t('blank')}</span>}{x.wrong && <em><Icon name="warning-circle/fill" size={16} />{x.wrong}</em>}</span>
@@ -126,8 +143,9 @@ export function ProfileFacts({ s }: { s: StudentDetail }) {
   return (
     <div className="pp-parts">
       {ORDER.map((x) => {
-        const list = x === 'certs' ? certs : [PATHS[x].map(said).filter((i) => i.value || i.wrong || i.open)];
+        const list = [...(x === 'certs' ? certs : []), PATHS[x].map(said).filter((i) => i.value || i.wrong || i.open)].filter((items) => items.length);
         const bare = !list.some((items) => items.some((i) => i.value));
+        const without = x === 'certs' && s.profile.no_certs && !certs.length;
         return (
           <section key={x} className="pp-part">
             <div className="pp-part-head">
@@ -135,7 +153,8 @@ export function ProfileFacts({ s }: { s: StudentDetail }) {
               <Btn kind="quiet" size="s" icon="pencil-simple" aria-label={t('edit_of', { part: part(x) })} onClick={() => setQuery({ edit: x })}>{t('edit')}</Btn>
             </div>
             <div className="stack g12">
-              {bare ? <p className="muted">{t(x === 'certs' && s.profile.no_certs ? 'no_cert' : 'nothing_in')}</p> : list.map((items, i) => <Pairs key={i} items={items} />)}
+              {without ? <p className="muted">{t('no_cert')}</p> : bare && <p className="muted">{t('nothing_in')}</p>}
+              {!bare && list.map((items, i) => <Pairs key={i} items={items} />)}
             </div>
           </section>
         );
@@ -152,7 +171,7 @@ const COMPARE: Partial<Record<DocType, FieldPath[]>> = {
   school_diploma: [...NAME, 'school.name', 'school.end_year', 'school.grade'], school_transcript: [...NAME, 'school.name', 'school.end_year', 'school.grade'],
   uni_diploma: [...NAME, 'uni.name', 'uni.degree', 'uni.major', 'uni.end_year', 'uni.grade'], uni_transcript: [...NAME, 'uni.name', 'uni.major', 'uni.end_year', 'uni.grade'],
   enrollment: [...NAME, 'person.birth_date'], recommendation: NAME, cv: NAME, experience: NAME, medical: [...NAME, 'person.birth_date'], criminal_record: [...NAME, 'person.birth_date', 'person.passport_no'],
-  bank_statement: [...PARENTS, 'family.sponsor'], sponsor_letter: [...PARENTS, 'family.sponsor'], parents_income: [...PARENTS, 'family.father_job', 'family.mother_job'],
+  bank_statement: [...PARENTS, 'family.sponsor', 'extra.savings'], sponsor_letter: [...PARENTS, 'family.sponsor'], parents_income: [...PARENTS, 'family.father_job', 'family.mother_job'],
   birth_certificate: [...NAME, 'person.birth_date', 'person.birth_place', ...PARENTS], family_certificate: [...NAME, ...PARENTS], parents_passport: PARENTS,
 };
 export const isCompared = ({ type, part }: DocInfo) => part !== 'apostille' && (type === 'language_cert' || !!COMPARE[type]);

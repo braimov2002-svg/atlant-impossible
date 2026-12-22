@@ -1,191 +1,254 @@
+// A student's home page: what matters today comes first. The next step of an application under way, what else waits,
+// where they can apply in three numbers, and the answers that would settle something. Whoever is new gets one beginning.
+import { useMemo, type ReactNode } from 'react';
 import { tashkentToday } from '../../shared/dates';
+import { results, wishesOf, type Found, type Results } from '../../shared/find';
 import { nextStep, type Next } from '../../shared/next';
-import { tally, unlocks } from '../../shared/suggest';
-import type { AppRow, Catalog, DocInfo } from '../../shared/types';
-import { useApp, useFmt, useT } from '../context';
+import type { Question } from '../../shared/profile';
+import type { AppRow, DocInfo } from '../../shared/types';
+import { askedBy, stillOpen } from '../answers/steps';
+import { AppLine } from '../applications/row';
+import { groupOf, useOrder } from '../applications/when';
+import { useApp, useErrorText, useFmt, useT } from '../context';
 import { useGet } from '../data';
+import { Letters } from '../home/letters';
+import { answers, asked } from '../i18n/answers';
+import { applications } from '../i18n/applications';
+import { common } from '../i18n/common';
 import { home } from '../i18n/home';
-import { useMatches, useProfile } from '../matches';
+import { study } from '../i18n/study';
+import { useChances, useProfile, type Chances } from '../matches';
+import { useDue } from '../papers/needed';
+import { isBroken, planOf } from '../papers/plan';
+import { useSaved } from '../places/saved';
 import { Link } from '../router';
+import { askFor, useSay } from '../say';
+import { awaited } from '../study/countries';
+import { useNeeded } from '../ui/docs';
 import type { IconName } from '../ui/icons';
-import { Btn, Estimate, Flag, Icon, Meter, Page, Row, Rows, Section, Show, Signal, Skeleton, StatusMark } from '../ui/kit';
+import { Btn, Estimate, Icon, Page, Row, Rows, Section, Show } from '../ui/kit';
 import { Route, Steps } from '../ui/line';
 import { Summit } from '../ui/logo';
-import { Tile } from '../ui/tile';
+import '../css/applications.css';
 import '../css/home.css';
 
 export default function Home() {
+  const t = useT(home);
   const apps = useGet<{ applications: AppRow[] }>('/applications');
   const profile = useProfile();
-  const { list, catalog } = useMatches();
+  if (apps.data && profile.data) return <Today list={apps.data.applications} />;
+  const error = apps.error ?? profile.error;
+  const reload = async () => void (await Promise.all([apps.reload(), profile.reload()]));
+  return <Page title={t('home')} aside={<Help />}><Show q={{ data: undefined, error, loading: !error, reload }} lines={8}>{() => null}</Show></Page>;
+}
+
+function Today({ list }: { list: AppRow[] }) {
   const t = useT(home);
-  const f = useFmt();
-  const percent = profile.data?.percent ?? 0;
-  // Where an application is already under way there is nothing left to suggest.
-  const taken = new Set(apps.data?.applications.filter((a) => a.turn !== 'nobody').map((a) => a.university.id));
-  const free = list?.filter((m) => !taken.has(m.university.id)) ?? [];
-  const open = free.filter((m) => ['safe', 'good', 'hard'].includes(m.best.ev.verdict));
-  const best = (open.length ? open : free).slice(0, 4);
-  const unlock = list && unlocks(list)[0];
+  const order = useOrder();
+  const chances = useChances();
+  const { all, profile, told } = chances;
+  const found = useMemo(() => (all && told ? results(all, wishesOf(profile)) : undefined), [all, profile, told]);
+  const open = useMemo(() => (all && told ? stillOpen(profile, askedBy(all, profile)) : []), [all, profile, told]);
+
+  // Whether somebody is new is not a matter of percent here: they are, as long as nothing has been answered.
+  const next = nextStep({ apps: list, percent: 100, today: tashkentToday(), profile });
+  const live = order(list.filter((a) => a.turn !== 'nobody' || a.status === 'enrolled'));
+  const won = live.find((a) => a.status === 'enrolled');
+  const now: Now | null = 'app' in next ? next : won ? { kind: 'won', app: won } : null;
+  const others = live.filter((a) => a.id !== now?.app.id);
+  const mine = others.filter((a) => groupOf(a) === 'student').length;
+  // Nothing fits yet, and one answer might change that: then it is asked for before everything else.
+  const ask = !now && found && !found.groups.a.length && !found.groups.b.length ? open[0] : undefined;
+  const where = <Where {...chances} {...{ found, ask }} first={!now} />;
 
   return (
-    <Page title={t('home')} aside={<Side percent={profile.data?.percent} />}>
-      <Show q={apps} lines={6}>
-        {({ applications }) => {
-          const next = nextStep({ apps: applications, percent, today: tashkentToday(), profile: profile.data?.profile });
-          const active = applications.filter((a) => a.turn !== 'nobody');
-          return (
-            <>
-              {profile.data || next.kind !== 'profile' ? <NextPanel next={next} open={list ? tally(list) : null} /> : <Skeleton lines={5} />}
-              {active.length > 0 && (
-                <Section title={t('my_apps')} action={<Link className="link" to="/apps">{t('show_all')}</Link>}>
-                  <Rows>{active.slice(0, 5).map((a) => <AppLine key={a.id} a={a} />)}</Rows>
-                </Section>
-              )}
-              {next.kind === 'profile' && profile.data && <Start catalog={catalog} />}
-            </>
-          );
-        }}
-      </Show>
-      {best.length > 0 && percent >= 60 && (
-        <Section title={t(open.length ? 'for_you' : 'closest')} action={<Link className="link" to="/study">{t('show_all')}</Link>}>
-          <Rows>
-            {best.map(({ university: u, best: b }) => (
-              <Row
-                key={u.id} to={`/u/${u.slug}`} lead={<Tile word={u.slug} size={56} />} title={u.name} end={<Signal verdict={b.ev.verdict} />}
-                sub={<><Flag country={u.country} /> {u.city}{b.program.level === 'foundation' ? `, ${f.level('foundation').toLowerCase()}` : ''}{b.ev.intake?.close && b.ev.verdict !== 'wait' ? `, ${t(b.ev.intake.sure ? 'until' : 'until_about', { day: f.day(b.ev.intake.close) })}` : ''}</>}
-              />
-            ))}
-          </Rows>
-          <Estimate />
-          {unlock && unlock.count > 1 && (
-            <Link className="unlock" to={`/study?unlock=${unlock.test}`}>
-              <Icon name="key" size={26} /><b>{t('unlock', { test: f.result(unlock.test, unlock.min), n: unlock.count })}</b><Icon name="caret-right" size={18} />
-            </Link>
-          )}
+    <Page
+      title={t('home')}
+      aside={<>{now && (told ? where : <Begin plain />)}<Questions open={open.filter((x) => x !== ask).slice(0, 3)} /><Help /></>}
+    >
+      {now ? <NextPanel now={now} /> : told ? where : <Begin />}
+      <Also {...{ list, chances, found, now }} />
+      {others.length > 0 && (
+        <Section title={t(now ? 'others' : 'my_apps')} action={<Link className="link nowrap" to="/apps">{t('show_all')}</Link>}>
+          <div className="ap-list"><Rows>{others.slice(0, Math.min(5, Math.max(3, mine))).map((a) => <AppLine key={a.id} a={a} />)}</Rows></div>
         </Section>
       )}
+      {!now && !told && <How />}
     </Page>
   );
 }
 
-/** For somebody who has just arrived: what will happen, and what there is to choose from. */
-function Start({ catalog }: { catalog: Catalog | undefined }) {
-  const t = useT(home);
-  const steps = ['profile', 'choose', 'docs', 'send', 'answer'] as const;
-  const list = catalog?.universities ?? [];
-  return (
-    <div className="home-start">
-      <Section title={t('steps')}>
-        <Steps label={t('steps')} steps={steps.map((k, i) => ({ title: t(`step_${k}`), text: t(`step_${k}_text`), state: i ? 'next' : 'now' }))} />
-      </Section>
-      {list.length > 0 && (
-        <Section title={t('wall', { n: list.length })} action={<Link className="link" to="/study">{t('show_all')}</Link>}>
-          <Link className="home-wall" to="/study">
-            <span className="home-few">{list.slice(0, 20).map((u) => <Tile key={u.id} word={u.slug} size={64} />)}</span>
-            <p className="muted">{t('wall_text', { n: new Set(list.map((u) => u.country)).size })}</p>
-          </Link>
-        </Section>
-      )}
-    </div>
-  );
-}
+// --- the one thing to do now ---------------------------------------------------
 
-function AppLine({ a }: { a: AppRow }) {
-  const f = useFmt();
-  return (
-    <Row to={`/apps/${a.id}`} lead={<Tile word={a.university.slug} size={56} />} title={a.university.name} sub={[f.text(a.program.name), a.term && f.term(a.term)].filter(Boolean).join(', ')} end={<span className="app-state"><StatusMark status={a.status} /><Route line={a.line} shape="mini" /></span>} />
-  );
-}
-
-/** The page's answer: the one thing to do now. */
-function NextPanel({ next, open }: { next: Next; open: ReturnType<typeof tally> | null }) {
+type Now = Extract<Next, { app: AppRow }> | { kind: 'won'; app: AppRow };
+function NextPanel({ now }: { now: Now }) {
   const t = useT(home);
+  const a = useT(applications);
   const f = useFmt();
   const today = tashkentToday();
-  let title: string = '';
-  let text = '';
-  let btn: string = '';
-  let to = '/';
-  let icon: IconName | undefined;
-  if ('app' in next) {
-    const { app: a, kind } = next;
-    const uni = a.university.name;
-    to = `/apps/${a.id}`;
-    btn = t(`${kind}_btn`);
-    if (kind === 'offer') {
-      title = t('offer');
-      text = a.offer_until ? t(a.offer_until < today ? 'offer_late' : 'offer_text', { uni, day: f.day(a.offer_until) }) : t('offer_text_no_day', { uni });
-    } else if (kind === 'fix') {
-      title = t('fix');
-      text = t('fix_text', { uni });
-    } else if (kind === 'interview') {
-      title = t('interview');
-      text = t('interview_text', { uni, when: f.moment(a.interview_at) });
-    } else if (kind === 'papers') {
-      title = t('papers', { n: a.docs.total - a.docs.done });
-      text = a.send_by ? t(a.send_by < today ? 'send_late' : a.close_sure ? 'papers_text' : 'papers_text_about', { uni, day: f.day(a.send_by) }) : t('papers_text_no_day', { uni });
-      icon = 'upload-simple';
-    } else if (kind === 'send' || kind === 'fields') {
-      title = 'fields' in next ? t('fields', { n: next.fields }) : t('send');
-      text = a.send_by ? t(a.send_by < today ? 'send_late' : a.close_sure ? 'send_text' : 'send_text_about', { uni, day: f.day(a.send_by) }) : t('send_text_no_day', { uni });
-      icon = kind === 'send' ? 'paper-plane-tilt' : 'note-pencil';
-    } else {
-      title = t('wait');
-      text = a.turn === 'staff' ? t('wait_staff', { uni }) : a.expected_on && a.expected_on >= today ? t('wait_uni', { uni, day: f.day(a.expected_on) }) : t('wait_uni_no_day', { uni });
+  const { app, kind } = now;
+  const uni = app.university.name;
+  /** There is no way left to draw: this is the top. */
+  const top = kind === 'offer' || kind === 'won';
+  const by = (sure: 'papers_text' | 'send_text') =>
+    app.send_by ? t(app.send_by < today ? 'send_late' : app.close_sure ? sure : `${sure}_about`, { uni, day: f.day(app.send_by) }) : t(`${sure}_no_day`, { uni });
+  const [title, text, icon] = ((): [string, string, IconName?] => {
+    switch (kind) {
+      case 'offer': return [t('offer'), app.offer_until ? t(app.offer_until < today ? 'offer_late' : 'offer_text', { uni, day: f.day(app.offer_until) }) : t('offer_text_no_day', { uni })];
+      case 'won': return [a('won'), t('won_text', { uni })];
+      case 'fix': return [t('fix'), t('fix_text', { uni })];
+      case 'interview': return [t('interview'), t('interview_text', { uni, when: f.moment(app.interview_at) })];
+      case 'papers': return [t('papers', { n: app.docs.total - app.docs.done }), by('papers_text'), 'upload-simple'];
+      case 'fields': return [t('fields', { n: now.fields }), by('send_text'), 'note-pencil'];
+      case 'send': return [t('send'), by('send_text'), 'paper-plane-tilt'];
+      case 'wait':
+        return [t('wait'), app.turn === 'staff' ? t('wait_staff', { uni }) : app.expected_on && app.expected_on >= today ? t('wait_uni', { uni, day: f.day(app.expected_on) }) : t('wait_uni_no_day', { uni })];
     }
-  } else if (next.kind === 'profile') {
-    [title, text, btn, to] = [t('profile_big'), t('profile_text'), t('profile_btn'), '/profile'];
-  } else {
-    const n = open ? open.safe + open.good + open.hard : 0;
-    [title, text, btn, to] = n ? [t('choose', { n }), t('choose_text'), t('choose_btn'), '/study'] : [t('choose_none'), t('choose_none_text'), t('choose_btn'), '/study'];
-  }
+  })();
   return (
-    <section className={`panel brand home-next ${next.kind === 'offer' ? 'home-offer' : ''}`}>
-      {next.kind === 'offer' && <Summit />}
+    <section className="panel brand home-next">
+      {top && <Summit />}
       <h2 className="answer">{title}</h2>
       <p className="lead">{text}</p>
-      <Btn size="l" to={to} icon={icon}>{btn}</Btn>
+      {!top && <Route line={app.line} shape="mini" />}
+      <Btn size="l" to={`/apps/${app.id}`} icon={icon}>{t(kind === 'won' ? 'send_btn' : `${kind}_btn`)}</Btn>
     </section>
   );
 }
 
-function Side({ percent }: { percent: number | undefined }) {
+/** For somebody new. `plain`: an application is under way already, so this is not the first thing on the page. */
+function Begin({ plain }: { plain?: boolean }) {
+  const t = useT(home);
+  if (plain) return <Section title={t('where')}><div className="stack g16"><p className="prose">{t('begin_text')}</p><div><Btn kind="soft" to="/study/answers">{t('begin_btn')}</Btn></div></div></Section>;
+  return (
+    <section className="panel brand home-next">
+      <h2 className="answer">{t('begin')}</h2>
+      <p className="lead">{t('begin_text')}</p>
+      <Btn size="l" to="/study/answers">{t('begin_btn')}</Btn>
+    </section>
+  );
+}
+function How() {
+  const t = useT(home);
+  const steps = ['answer', 'choose', 'docs', 'send', 'end'] as const;
+  return <Section title={t('steps')}><Steps label={t('steps')} steps={steps.map((k, i) => ({ title: t(`step_${k}`), text: t(`step_${k}_text`), state: i ? 'next' : 'now' }))} /></Section>;
+}
+
+// --- where one can apply ---------------------------------------------------------
+
+/** The three letters and the way to the results. `first`: no application is under way, so this is the page's answer. */
+function Where({ all, catalog, profile, error, reload, found, ask, first }: Chances & {
+  found: Results | undefined;
+  /** The answer that would settle most. */
+  ask?: { question: Question; count: number };
+  first: boolean;
+}) {
+  const t = useT(home);
+  const s = useT(study);
+  const c = useT(common);
+  const say = useSay();
+  const errorText = useErrorText();
+  const { countries } = profile.goals;
+  const head = (title: string, text: string) => (first ? <><h2 className="answer">{title}</h2><p className="lead">{text}</p></> : <p>{text}</p>);
+  const go = (label: string) => first && <Btn size="l" to="/study">{label}</Btn>;
+
+  const inside = ((): ReactNode => {
+    if (!all || !catalog || !found) {
+      if (!error) return <>{first && <span className="skeleton home-load" role="status" aria-label={c('loading')} />}<Letters found={undefined} /></>;
+      return <>{first && <h2 className="h2">{t('where')}</h2>}<p className="home-failed" role="alert"><Icon name="warning-circle/fill" size={20} />{errorText(error)}</p><Btn kind="line" icon="arrow-clockwise" onClick={() => void reload()}>{c('retry')}</Btn></>;
+    }
+    if (!all.length) return <>{head(s('wait_title'), s('wait_told'))}{first && <Letters found={undefined} blank />}{go(t('countries'))}</>;
+    const here = catalog.countries.filter((k) => !awaited(k)).map((k) => k.code);
+    if (countries.length && !countries.some((k) => here.includes(k))) return <>{head(t('soon', { names: countries.map(say.f.country).join(', ') }), t('soon_text'))}{go(t('countries'))}</>;
+    const { a, b, c: far } = found.groups;
+    if (!a.length && !b.length && !far.length) return <>{head(t('none'), t('none_text'))}{go(t('see'))}</>;
+    return (
+      <>
+        {first && (a.length ? head(s('can', { n: a.length }), t('pick'))
+          : b.length ? head(s('can_b', { n: b.length }), say.t('b_text'))
+          : head(s('can_c', { n: Math.min(...far.map((x) => x.steps.length)) }), ask ? t('settle', { ask: say.t(`q_${ask.question}`), n: ask.count }) : say.t('c_text')))}
+        <Letters found={found} />
+        {ask ? <div className="cluster g12 home-both"><Btn size="l" to={`${askFor(ask.question)}&next=/`}>{say.t('t_answer')}</Btn><Btn size="l" kind="line" to="/study">{t('see')}</Btn></div> : go(t('see'))}
+        <Estimate />
+      </>
+    );
+  })();
+  return first
+    ? <section className="panel home-where">{inside}</section>
+    : <Section title={t('where')} action={<Link className="link nowrap" to="/study">{t('show_all')}</Link>}><div className="home-where">{inside}</div></Section>;
+}
+
+/** The answers that most programmes still wait for. */
+function Questions({ open }: { open: { question: Question; count: number }[] }) {
+  const t = useT(home);
+  const s = useT(answers);
+  const name = useT(asked);
+  if (!open.length) return null;
+  return (
+    <Section title={t('open')}>
+      <Rows>{open.map(({ question, count }) => <Row key={question} to={`${askFor(question)}&next=/`} title={name(question)} sub={s('still_n', { n: count })} />)}</Rows>
+    </Section>
+  );
+}
+
+// --- what else waits ---------------------------------------------------------------
+
+/** News, papers and closing days that the panel above has not named yet. */
+function Also({ list, chances: { all, profile, told }, found, now }: { list: AppRow[]; chances: Chances; found: Results | undefined; now: Now | null }) {
+  const t = useT(home);
+  const { f } = useSay();
+  const { pulse } = useApp();
+  const today = tashkentToday();
+  const due = useDue(list, today);
+  const needed = useNeeded().data?.needed;
+  const docs = useGet<{ documents: DocInfo[] }>('/documents').data?.documents;
+  const saved = useSaved()?.ids;
+  const plan = useMemo(() => needed && docs && planOf({ needed, docs, apps: list, profile }, today, new Map()), [needed, docs, list, profile, today]);
+  const [kept, closing] = useMemo(() => {
+    if (!all || !found) return [[], []];
+    const taken = new Set(list.filter((a) => a.turn !== 'nobody').map((a) => a.university.id));
+    const near = (some: Found[]) => some.filter((x) => x.open && x.days !== null && x.days <= 30 && !taken.has(x.university.id)
+      // Whoever takes a course first applies for a later start: the closing day of today's is not theirs.
+      && x.checks.find((k) => k.key === 'window')?.why !== 'after_course').sort((x, y) => x.days! - y.days!);
+    const mine = near(all.filter((x) => (x.group === 'a' || x.group === 'b') && saved?.includes(x.university.id)));
+    return [mine.filter((x, i) => mine.findIndex((y) => y.university.id === x.university.id) === i), near(found.groups.a)];
+  }, [all, found, list, saved]);
+
+  const news = pulse?.messages ?? 0;
+  const bad = plan?.fix.length ?? 0;
+  const lack = plan?.open.filter((i) => !isBroken(i)).length ?? 0;
+  const stops = plan?.stops.filter((x) => x.left) ?? [];
+  // What the panel says already would only be noise here.
+  const said = now?.kind === 'papers' ? now.app.docs.total - now.app.docs.done : 0;
+  const nearest = ([x]: Found[]) => t('nearest', { uni: x.university.name, left: f.inDays(x.days!) });
+  const line = (icon: IconName, title: string, sub: string, to: string, tone = '') => <Row key={icon} to={to} lead={<Icon name={icon} size={24} className={`home-icon ${tone}`} />} title={title} sub={sub} />;
+  const lines = [
+    news > 0 && line('chat-circle-text', t('news', { n: news }), t('news_text'), '/messages'),
+    bad > 0 && line('warning-circle/fill', t('bad', { n: bad }), t('bad_text'), '/docs', 'bad'),
+    stops.length > 0 && lack > said && line('files', t('lack', { n: lack }), `${t(stops.length > 1 ? 'lack_first' : 'lack_for', { uni: stops[0].university.name })} ${due(stops[0], true)}`, '/docs'),
+    kept.length > 0 && line('star/fill', t('kept', { n: kept.length }), nearest(kept), '/study?saved=1&sort=date'),
+    !now && closing.length > 0 && line('clock-countdown', t('closing', { n: closing.length }), nearest(closing), '/study?group=a&sort=date'),
+    told && plan?.basic && lack > 0 && line('files', t('basics', { n: lack }), t('basics_text'), '/docs'),
+  ].filter(Boolean);
+  if (!lines.length) return null;
+  return <Section title={t('also')}><Rows>{lines}</Rows></Section>;
+}
+
+function Help() {
   const { org } = useApp();
   const t = useT(home);
   const f = useFmt();
-  const docs = useGet<{ documents: DocInfo[] }>('/documents');
-  const main = docs.data?.documents.filter((d) => d.part === 'main') ?? [];
-  const bad = docs.data?.documents.filter((d) => d.status === 'rejected').length ?? 0;
   const tel = org.phone.replace(/[^\d+]/g, '');
   return (
-    <>
-      <Section title={t('ready')}>
-        <div className="stack g12">
-          {percent !== undefined && (
-            <Link className="ready" to="/profile">
-              <span>{percent >= 100 ? t('profile_done') : t('profile_part', { n: percent })}</span>
-              <Meter value={percent} label={t('profile')} />
-            </Link>
-          )}
-          {docs.data && (
-            <Link className="ready" to="/docs">
-              <span>{t('docs_n', { n: main.length })}</span>
-              {bad > 0 && <span className="ready-bad"><Icon name="warning-circle/fill" size={18} />{t('docs_bad', { n: bad })}</span>}
-            </Link>
-          )}
+    <Section title={t('help')}>
+      <div className="stack g12">
+        <p className="muted">{t('help_text')}</p>
+        <div className="cluster">
+          <Btn kind="soft" icon="chat-circle-text" to="/messages">{t('help_btn')}</Btn>
+          {tel && <a className="link" href={`tel:${tel}`}>{f.phone(org.phone)}</a>}
         </div>
-      </Section>
-      <Section title={t('help')}>
-        <div className="stack g12">
-          <p className="muted">{t('help_text')}</p>
-          <div className="cluster">
-            <Btn kind="soft" icon="chat-circle-text" to="/messages">{t('help_btn')}</Btn>
-            {tel && <a className="link" href={`tel:${tel}`}>{f.phone(org.phone)}</a>}
-          </div>
-          {org.hours && <p className="small muted">{f.hours(org.hours)}</p>}
-        </div>
-      </Section>
-    </>
+        {org.hours && <p className="small muted">{f.hours(org.hours)}</p>}
+      </div>
+    </Section>
   );
 }

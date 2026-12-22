@@ -153,8 +153,8 @@ describe('at the same moment', () => {
       const s = await student();
       const all = full();
       await Promise.all([save(s.c, { person: all.person }), save(s.c, { family: all.family }), save(s.c, { school: all.school }), save(s.c, { goals: all.goals })]);
-      expect((await get(s.c)).profile).toEqual({ ...all, certs: [] });
-      await Promise.all([save(s.c, { person: { address: 'Samarqand' } }), save(s.c, { certs: all.certs })]);
+      expect((await get(s.c)).profile).toEqual({ ...all, certs: [], extra: full({ extra: {} }).extra });
+      await Promise.all([save(s.c, { person: { address: 'Samarqand' } }), save(s.c, { certs: all.certs }), save(s.c, { extra: all.extra })]);
       expect((await get(s.c)).profile).toEqual({ ...all, person: { ...all.person, address: 'Samarqand' } });
     }
   });

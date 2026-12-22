@@ -3,7 +3,7 @@ import type { AppDetail } from '../../shared/types';
 import { ApiError } from '../api';
 import type { PageProps } from '../app';
 import { Answer, saidOf } from '../applications/answer';
-import { About, Mail, Portal, Post } from '../applications/facts';
+import { About, cardOf, Mail, Portal, Post } from '../applications/facts';
 import { Fields } from '../applications/fields';
 import { Prepare } from '../applications/interview';
 import { Afterwards, Others } from '../applications/others';
@@ -44,7 +44,7 @@ type Over = 'send' | 'ask' | Step;
 
 function One({ a, reload }: { a: AppDetail; reload: () => Promise<void> }) {
   const t = useT(applications);
-  const wide = useMedia('(min-width: 1100px)');
+  const wide = useMedia('(min-width: 1200px)'); // as .with-aside in styles.css
   const { docs, sheets, acts } = usePapers(a);
   const [over, setOver] = useState<Over | null>(null);
   /** The status to which the student's own press has brought it: the line shows that step once. */
@@ -110,7 +110,7 @@ function One({ a, reload }: { a: AppDetail; reload: () => Promise<void> }) {
   return (
     <Page title={a.university.name} back="/apps" actions={items.some(Boolean) && <Menu label={t('more')} items={items} />} aside={wide && <>{way}{about}{people}</>}>
       <div className={`stack g24 ${just ? 'ap-moved' : ''}`}>
-        <Link className="ap-head" to={`/u/${a.university.slug}`}><Programme a={a} /></Link>
+        <Link className="ap-head" to={cardOf(a)}><Programme a={a} /></Link>
         {failed === a.status && <Banner tone="bad" title={t('not_sent')}>{t('not_sent_text')}</Banner>}
         <Answer
           a={a} heading={heading} line={!wide} just={just} fixed={fixed} ask={ask} sure={setOver}

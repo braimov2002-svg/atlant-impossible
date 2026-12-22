@@ -98,7 +98,7 @@ describe('connected by the admin in the app itself', () => {
     await env.DB.prepare('DELETE FROM notifications').run();
     gmail.password = 'yangiyangiyangiy';
     for (const id of [a, b]) await news(id);
-    expect(await many(`SELECT user_id, link, mail FROM notifications WHERE kind = 'mail_refused'`)).toEqual([{ user_id: admin.id, link: '/staff/agency', mail: 0 }]);
+    expect(await many(`SELECT user_id, link, mail FROM notifications WHERE kind = 'mail_refused'`)).toEqual([{ user_id: admin.id, link: '/staff/office', mail: 0 }]);
     // Hours later one of them has been given up.
     await env.DB.prepare('UPDATE notifications SET mail = 3 WHERE user_id = ?').bind(a).run();
     expect((await connections()).mail).toMatchObject({ queued: 1, failed: 1 });

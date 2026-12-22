@@ -33,6 +33,11 @@ const REST: Judged[] = [
   one({ routes: [cert('ielts', 6)], intakes: [intake({ open: '2026-12-01', close: '2027-03-01' })] }, student({ certs: [{ test: 'ielts', score: 6.5, date: '2025-02-01' }] })),
   one({ routes: [cert('ielts', 6)] }, student({ certs: [{ test: 'duolingo', score: 130, date: '2026-09-12' }] })),
   one({ routes: [cert('ielts', 6)] }, student({ certs: [{ test: 'ielts', score: 6.5, date: '' }] })),
+  // finished courses, and exams of which any score will do
+  ...[{ test: 'sejong', score: 3 }, { test: 'sejong', score: 1 }, { test: 'ko_course', score: 3 }].flatMap((c) => [undefined, { uz: 'Faqat shu universitetning kursi', en: 'Only a course of this university' }].map((note) =>
+    one({ routes: [cert('sejong', 2, { note }), cert('ko_course', 3, { note })] }, student({ certs: [c] })))),
+  one({ routes: [cert('ko_course', 3)] }, student({ certs: [], no_certs: true })),
+  ...[true, false].map((no_certs) => one({ routes: [cert('ielts', 0), cert('toefl6', 1)], needs: [{ kind: 'exam', value: { test: 'sat', min: 400 }, proof: sure() }] }, student({ certs: [], no_certs }))),
   // people
   ...[true, false].flatMap((parents) => [{ citizenship: 'KR' }, { citizenship: '' }, { parents: '' }, { parents: 'other' }, {}].map((extra) => one({ needs: [{ kind: 'foreign', value: { parents }, proof: sure() }] }, student({ extra })))),
   ...[{ min: 18, max: 25 }, { min: 18 }, { max: 25 }].flatMap((value) => ['2010-01-01', '1990-01-01', '2006-01-01', ''].map((birth_date) => one({ needs: [{ kind: 'age', value, proof: sure() }] }, student({ person: { birth_date } })))),
@@ -67,7 +72,7 @@ const everything = [...all, ...REST.map((j) => ({ j, u: university(), p: nobody 
 const WHYS: Record<Why, true> = {
   fine: true, doubt: true, untold: true, open: true, rolling: true, opens: true, opens_unknown: true, closes_unknown: true, soft_passed: true, closed: true, no_dates: true, after_course: true, to_prepare: true, too_late: true,
   expected: true, expected_no: true, finish_first: true, degree_first: true, foundation: true, lyceum: true, below: true, near: true, above: true,
-  cert: true, cert_low: true, cert_part_low: true, cert_parts_untold: true, cert_day_untold: true, cert_ended: true, cert_ends: true, cert_other: true, cert_none: true,
+  cert: true, cert_low: true, cert_part_low: true, cert_parts_untold: true, cert_day_untold: true, cert_ended: true, cert_ends: true, cert_other: true, cert_course: true, cert_none: true,
   own_exam: true, interview: true, interview_no: true, moi: true, moi_no: true, conditional: true, not_asked: true, lang_none: true, course: true, citizen: true, parents: true, note: true,
 };
 const KINDS: Record<StepKind, true> = {

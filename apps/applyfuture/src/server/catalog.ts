@@ -9,38 +9,85 @@ import { compile, oldestCheck, stateNow, type CatalogRecord, type FactState, typ
 import type { DataFact, DataInstitution, DataPlace, DataProgram, DataSource } from '../shared/types';
 import { all, parse, stmt, type P } from './db';
 
+// --- many at once ---------------------------------------------------------------
+
+/**
+ * SQL: the moment of a change. Moments count whole seconds, and whoever changes something says which moment they saw (`was`):
+ * a second change within one gets the next, so that no two states of a row look the same.
+ */
+export const LATER = `max(datetime('now'), datetime(updated_at, '+1 second'))`;
+/** Stops the whole batch where `wrong` holds: the name of a table is never NULL. */
+export const stopWhen = (db: D1Database, wrong: string, ...p: P[]) => stmt(db, `INSERT INTO verification_log (table_name, action) SELECT NULL, 'edit' WHERE ${wrong}`, ...p);
+export const wasStopped = (err: unknown) => /NOT NULL constraint failed: verification_log\.table_name/.test(String(err));
+/** Stops it when these rows are no longer as somebody saw them. */
+export const unchanged = (db: D1Database, table: string, refs: { id: number; was: string }[]) =>
+  stopWhen(
+    db, `(SELECT count(*) FROM ${table} f JOIN json_each(?1) j ON f.id = j.value ->> 'id' AND f.updated_at = j.value ->> 'was') <> ?2`,
+    JSON.stringify(refs.map(({ id, was }) => ({ id, was }))), refs.length,
+  );
+/** A row and the draft beside it are looked at together: when that one comes, changes or goes, the row gets a new moment too. */
+export const lift = (db: D1Database, table: FactTable, ids: number[]) => stmt(db, `UPDATE ${table} SET updated_at = ${LATER} WHERE id IN (SELECT value FROM json_each(?))`, JSON.stringify(ids));
+
+/** A list as JSON, in parts that a statement can take: 2 MB each, and a sign has up to three bytes. */
+export function packs(list: unknown[]): string[] {
+  const out: string[] = [];
+  let part = '';
+  for (const x of list) {
+    const s = JSON.stringify(x);
+    if (part && part.length + s.length > 600_000) {
+      out.push(`[${part}]`);
+      part = '';
+    }
+    part += (part && ',') + s;
+  }
+  return part ? [...out, `[${part}]`] : out;
+}
+
 // --- which are seen, and in what state ---------------------------------------
 
-/** Students see an institution when it is published, its country is open, and its recognition is confirmed and has not run out. */
+/** Students see an institution when it is published, its country is open, and its recognition is confirmed, not too long ago, and has not run out. (The plus: of its own rows only, not of all in this state.) */
 const SEEN = `(state = 'published' AND EXISTS (SELECT 1 FROM countries c WHERE c.code = institutions.country AND c.state = 'open')
-  AND EXISTS (SELECT 1 FROM accreditations a WHERE a.institution_id = institutions.id AND a.state = 'confirmed' AND a.said = 1 AND (a.valid_until IS NULL OR a.valid_until >= date('now', '+5 hours')))
+  AND EXISTS (SELECT 1 FROM accreditations a WHERE a.institution_id = institutions.id AND +a.state = 'confirmed' AND a.said = 1 AND a.checked_at >= date('now', '+5 hours', '-${FRESH_MONTHS} months')
+    AND (a.valid_until IS NULL OR a.valid_until >= date('now', '+5 hours')))
   AND EXISTS (SELECT 1 FROM programs p WHERE p.institution_id = institutions.id AND p.replaces_id IS NULL AND p.said = 1 AND p.state IN ('confirmed', 'outdated')))`;
 /** Works out anew who is seen; `where` narrows it. */
 export const activeStmt = (db: D1Database, where = '1 = 1', ...p: P[]) =>
-  stmt(db, `UPDATE institutions SET active = ${SEEN}, updated_at = datetime('now') WHERE active <> ${SEEN} AND ${where}`, ...p);
+  stmt(db, `UPDATE institutions SET active = ${SEEN}, updated_at = ${LATER} WHERE active <> ${SEEN} AND ${where}`, ...p);
 
-const one = (t: FactTable, place: string, term: string, join = '') => `SELECT '${t}' AS tbl, f.id, ${place}.institution_id, f.source_id, f.state, f.checked_at, ${term} AS term FROM ${t} f ${join}`;
-const EACH = [
-  one('accreditations', 'f', `''`), one('programs', 'f', `''`), ...PROGRAM_TABLES.map((t) => one(t, 'p', 'f.term', 'JOIN programs p ON p.id = f.program_id')),
-];
+const one = (t: FactTable, place = 'f', join = '') => `SELECT '${t}' AS tbl, f.id, ${place}.institution_id, f.source_id, f.state, f.checked_at, f.replaces_id FROM ${t} f ${join}`;
+const EACH = [one('accreditations'), one('programs'), ...PROGRAM_TABLES.map((t) => one(t, 'p', 'JOIN programs p ON p.id = f.program_id'))];
 /** SQL: all rows of facts of institutions, with what every one of them has. In two halves: D1 takes at most five SELECTs in a row. */
 export const FACTS = `(SELECT * FROM (${EACH.slice(0, 4).join(' UNION ALL ')}) UNION ALL SELECT * FROM (${EACH.slice(4).join(' UNION ALL ')}))`;
-/** SQL about a row of facts: `stateNow` says 'outdated', or will within a month. */
-export const OLD = (f: string, term = true) =>
-  `(${f}.state = 'outdated' OR (${f}.state <> 'draft' AND (${f}.checked_at < date('now', '+5 hours', '-5 months')${term ? ` OR (${f}.term <> '' AND ${f}.term < strftime('%Y-%m', 'now', '+5 hours'))` : ''})))`;
+/**
+ * SQL about a row of facts: out of date, or it will be within a month. (What was said of a start that is over is marked once a day.)
+ * Where a start had no days yet (`days`: a row about a start) somebody looks again after a month: they come out one day, and the round must not pass unseen.
+ */
+export const OLD = (f: string, days = `${f}.tbl = 'intakes'`) =>
+  `(${f}.state = 'outdated' OR (${f}.state IN ('confirmed', 'unknown') AND ${f}.checked_at < date('now', '+5 hours', CASE WHEN ${f}.state = 'unknown' AND ${days} THEN '-1 month' ELSE '-5 months' END)))`;
 
-const LIST = `i.id, i.slug, i.name, i.name_local, i.country, i.city, i.kind, i.type, i.aliases, i.demo, i.state, i.active, i.checked_at,
-  (SELECT count(*) FROM programs p WHERE p.institution_id = i.id AND p.replaces_id IS NULL) AS programs,
-  (SELECT count(*) FROM programs p WHERE p.institution_id = i.id AND p.replaces_id IS NULL AND p.state <> 'draft') AS confirmed,
-  coalesce(n.drafts, 0) AS drafts, coalesce(n.checked, 0) AS checked, coalesce(n.old, 0) AS old,
-  (SELECT count(*) FROM reports r WHERE r.institution_id = i.id AND r.state = 'open') AS reports
-  FROM institutions i LEFT JOIN (
-    SELECT f.institution_id, count(*) FILTER (WHERE f.state = 'draft') AS drafts, count(*) FILTER (WHERE f.state <> 'draft' AND NOT ${OLD('f')}) AS checked, count(*) FILTER (WHERE ${OLD('f')}) AS old
-      FROM ${FACTS} f`;
+/** What the lists of the desk tell of an institution stands beside it: worked out for every look, each would read all facts there are. */
+const COUNTED = {
+  programs: `f.tbl = 'programs' AND f.replaces_id IS NULL`, confirmed: `f.tbl = 'programs' AND f.replaces_id IS NULL AND f.state <> 'draft'`, drafts: `f.state = 'draft'`, checked: `f.state <> 'draft' AND NOT ${OLD('f')}`, old: OLD('f'),
+};
+/** Counts anew, for one institution or for all. */
+const countStmt = (db: D1Database, id?: number) => {
+  const keys = Object.keys(COUNTED) as (keyof typeof COUNTED)[];
+  const news = keys.map((k) => `coalesce(n.${k}, 0)`).join(', ');
+  return stmt(
+    db,
+    `UPDATE institutions SET (${keys.join(', ')}) = (${news})
+       FROM institutions i LEFT JOIN (SELECT f.institution_id, ${keys.map((k) => `count(*) FILTER (WHERE ${COUNTED[k]}) AS ${k}`).join(', ')} FROM ${FACTS} f ${id ? 'WHERE f.institution_id = ?1' : ''} GROUP BY 1) n ON n.institution_id = i.id
+      WHERE i.id = institutions.id AND (${keys.map((k) => `i.${k}`).join(', ')}) IS NOT (${news}) ${id ? 'AND i.id = ?1' : ''}`,
+    ...(id ? [id] : []),
+  );
+};
+
+const LIST = `i.id, i.slug, i.name, i.name_local, i.country, i.city, i.kind, i.type, i.aliases, i.demo, i.state, i.active, i.checked_at, i.programs, i.confirmed, i.drafts, i.checked, i.old,
+  (SELECT count(*) FROM reports r WHERE r.institution_id = i.id AND r.state = 'open') AS reports FROM institutions i`;
 type PlaceDb = Omit<DataPlace, 'aliases' | 'demo' | 'active'> & { aliases: string; demo: number; active: number };
 const place = (r: PlaceDb): DataPlace => ({ ...r, aliases: parse<string[]>(r.aliases, []), demo: !!r.demo, active: !!r.active });
 export const placesOf = async (db: D1Database, country: string): Promise<DataPlace[]> =>
-  (await all<PlaceDb>(db, `SELECT ${LIST} WHERE f.institution_id IN (SELECT id FROM institutions WHERE country = ?1) GROUP BY 1) n ON n.institution_id = i.id WHERE i.country = ?1 ORDER BY i.name COLLATE NOCASE`, country)).map(place);
+  (await all<PlaceDb>(db, `SELECT ${LIST} WHERE i.country = ? ORDER BY i.name COLLATE NOCASE`, country)).map(place);
 
 // --- one institution with everything it has -------------------------------------
 
@@ -54,11 +101,15 @@ export const factOf = (table: FactTable, r: FactDb, today: string): DataFact => 
   };
 };
 const CHECKER = '(SELECT u.name FROM users u WHERE u.id = f.checked_by) AS checker';
+/** SQL: a look at the page `s` by user `?1` within the last day – at the address it has now, which the line notes. */
+export const LOOK = `FROM verification_log l WHERE l.action = 'open' AND l.user_id = ?1 AND l.source_id = s.id AND l.at > datetime('now', '-1 day') AND l.note = s.url`;
+/** SQL: whose source it is, put so that the index can lead there (sources_once), hence the plus before a column; '0' – of a country itself. */
+export const PAGE_OF = (place: string) => `coalesce(s.institution_id, 0) = +${place}`;
 /** `me`: whose looks at the sources count. */
 const sourcesStmt = (db: D1Database, where: string, me: number, p: P) =>
   stmt(
     db,
-    `SELECT s.id, s.url, s.title, s.kind, s.language, s.seen_at, (SELECT max(l.at) FROM verification_log l WHERE l.action = 'open' AND l.user_id = ?1 AND l.source_id = s.id AND l.at > datetime('now', '-1 day')) AS opened_at
+    `SELECT s.id, s.url, s.title, s.kind, s.language, s.seen_at, (SELECT max(l.at) ${LOOK}) AS opened_at
        FROM sources s WHERE ${where} ORDER BY s.id`,
     me, p,
   );
@@ -80,7 +131,7 @@ export async function whole(db: D1Database, id: number, me = 0): Promise<Whole |
   const today = tashkentToday();
   const [head, sources, acc, programs, ...tables] = (await db.batch([
     stmt(db, 'SELECT * FROM institutions WHERE id = ?', id),
-    sourcesStmt(db, 's.institution_id = ?2', me, id),
+    sourcesStmt(db, PAGE_OF('?2'), me, id),
     stmt(db, `SELECT f.*, ${CHECKER} FROM accreditations f WHERE f.institution_id = ? ORDER BY f.id`, id),
     stmt(db, `SELECT f.*, ${CHECKER} FROM programs f WHERE f.institution_id = ? ORDER BY f.id`, id),
     ...PROGRAM_TABLES.map((t) => stmt(db, `SELECT f.*, ${CHECKER} FROM ${t} f JOIN programs p ON p.id = f.program_id WHERE p.institution_id = ? ORDER BY f.id`, id)),
@@ -115,21 +166,26 @@ export async function renew(db: D1Database, id: number, me = 0): Promise<{ whole
   await db.batch([
     // Whoever changed something since then puts it together after us.
     stmt(db, 'UPDATE institutions SET data = ?, checked_at = ?, data_rev = rev WHERE id = ? AND rev = ?', JSON.stringify(shown), oldestCheck(shown), id, w.rev),
+    countStmt(db, id),
     activeStmt(db, 'id = ?', id),
   ]);
   return { whole: w, shown };
 }
-/** For the hourly job: documents that lag behind their rows. */
+/**
+ * For the hourly job: who may still be shown, because a recognition runs out at midnight; and documents that lag behind
+ * their rows – any of them, so that one that cannot be put together does not keep the others waiting.
+ */
 export async function renewLate(db: D1Database, most = 1) {
-  for (const r of await all<{ id: number }>(db, 'SELECT id FROM institutions WHERE data_rev < rev LIMIT ?', most)) await renew(db, r.id);
+  const [, late] = await db.batch<{ id: number }>([activeStmt(db), stmt(db, 'SELECT id FROM institutions WHERE data_rev < rev ORDER BY random() LIMIT ?', most)]);
+  for (const r of late.results) await renew(db, r.id);
 }
-export const touch = (db: D1Database, id: number) => stmt(db, `UPDATE institutions SET rev = rev + 1, updated_at = datetime('now') WHERE id = ?`, id);
+export const touch = (db: D1Database, id: number) => stmt(db, `UPDATE institutions SET rev = rev + 1, updated_at = ${LATER} WHERE id = ?`, id);
 
 export async function detail(db: D1Database, id: number, me: number, reports: DataInstitution['reports']): Promise<DataInstitution | null> {
   const w = await whole(db, id, me);
   if (!w) return null;
   const [[r], [n]] = (await db.batch([
-    stmt(db, `SELECT ${LIST} WHERE f.institution_id = ?1) n ON n.institution_id = i.id WHERE i.id = ?1`, id),
+    stmt(db, `SELECT ${LIST} WHERE i.id = ?`, id),
     stmt(db, `SELECT (SELECT count(*) FROM applications WHERE university_id = i.id) AS applications, (SELECT state FROM countries WHERE code = i.country) AS country FROM institutions i WHERE i.id = ?`, id),
   ])).map((x) => x.results as never[]) as unknown as [[PlaceDb], [{ applications: number; country: string }]];
   const { institution } = w.record;
@@ -151,7 +207,7 @@ export async function visaOf(db: D1Database, country: string, me = 0): Promise<{
   const today = tashkentToday();
   const [rows, sources] = (await db.batch([
     stmt(db, `SELECT f.*, ${CHECKER} FROM country_visa_rules f WHERE f.country = ? ORDER BY f.id`, country),
-    sourcesStmt(db, 's.institution_id IS NULL AND s.country = ?2', me, country),
+    sourcesStmt(db, `${PAGE_OF('0')} AND s.country = ?2`, me, country),
   ])).map((r) => r.results as FactDb[]);
   return {
     facts: rows.map((r) => factOf('country_visa_rules', r, today)),
@@ -173,35 +229,34 @@ export interface NewRow {
   replaces?: number | null;
 }
 /**
- * Puts rows of one table in with one statement, however many they are. The institution, its programmes and
+ * Puts rows of one table in with a statement or two, however many they are. The institution, its programmes and
  * its sources may have come in with the statements before it: they are found by slug, code and address.
  */
 export const insertRows = (db: D1Database, table: Exclude<FactTable, 'country_visa_rules'>, slug: string, rows: NewRow[], by: DataFact['drafted_by']) => {
   const cols = columnsOf(table);
   const own = spec(table).parent === 'institution';
-  return stmt(
+  return packs(rows.map((r) => ({ p: r.program ?? null, s: r.source, r: r.replaces ?? null, v: toColumns(table, r.row) }))).map((part) => stmt(
     db,
     `INSERT INTO ${table} (${parentOf(table)}, source_id, drafted_by, replaces_id, ${cols.join(', ')})
      SELECT ${own ? 'i.id' : `(SELECT p.id FROM programs p WHERE p.institution_id = i.id AND p.replaces_id IS NULL AND p.code = json_extract(j.value, '$.p'))`},
-            (SELECT s.id FROM sources s WHERE s.institution_id = i.id AND s.url = json_extract(j.value, '$.s')), ?1, json_extract(j.value, '$.r'),
+            (SELECT s.id FROM sources s WHERE ${PAGE_OF('i.id')} AND s.country = i.country AND s.url = json_extract(j.value, '$.s')), ?1, json_extract(j.value, '$.r'),
             ${cols.map((_, n) => `json_extract(j.value, '$.v[${n}]')`).join(', ')}
        FROM json_each(?2) j JOIN institutions i ON i.slug = ?3`,
-    by, JSON.stringify(rows.map((r) => ({ p: r.program ?? null, s: r.source, r: r.replaces ?? null, v: toColumns(table, r.row) }))), slug,
-  );
+    by, part, slug,
+  ));
 };
 /** New values for a row, whose state the caller decides. */
 export const changeRow = (db: D1Database, table: FactTable, id: number, row: FactRow, source: number | null, more = `drafted_by = 'staff'`) =>
-  stmt(db, `UPDATE ${table} SET ${columnsOf(table).map((c) => `${c} = ?`).join(', ')}, source_id = ?, ${more}, updated_at = datetime('now') WHERE id = ?`, ...toColumns(table, row), source, id);
+  stmt(db, `UPDATE ${table} SET ${columnsOf(table).map((c) => `${c} = ?`).join(', ')}, source_id = ?, ${more}, updated_at = ${LATER} WHERE id = ?`, ...toColumns(table, row), source, id);
 
 const ALL = Object.keys(TABLES) as FactTable[];
 const hasTerm = (table: FactTable) => columnsOf(table).includes('term');
-const count = (where: string) => ALL.map((t) => `(SELECT count(*) FROM ${t} WHERE ${where})`).join(' + ');
-/** What waits at the data desk: { drafts, old, reports }. Asked often; the indexes lead straight to those rows. */
+/** What waits at the data desk: { drafts, old, reports }. Asked often. */
 export const queueStmt = (db: D1Database) =>
   stmt(
     db,
-    `SELECT ${count(`state = 'draft'`)} AS drafts, ${count(`state = 'outdated'`)} + ${count(`state IN ('confirmed', 'unknown') AND checked_at < date('now', '+5 hours', '-5 months')`)} AS old,
-            (SELECT count(*) FROM reports WHERE state = 'open') AS reports`,
+    `SELECT coalesce(sum(drafts), 0) + (SELECT count(*) FROM country_visa_rules f WHERE f.state = 'draft') AS drafts, coalesce(sum(old), 0) + (SELECT count(*) FROM country_visa_rules f WHERE ${OLD('f', '0')}) AS old,
+            (SELECT count(*) FROM reports WHERE state = 'open') AS reports FROM institutions`,
   );
 
 /** Once a day: marks what nobody has compared with its page for half a year, or was said of a start that is over, and sees who may still be shown. */
@@ -211,5 +266,6 @@ export const outdateStmts = (db: D1Database) => [
       db,
       `UPDATE ${t} SET state = 'outdated' WHERE state IN ('confirmed', 'unknown') AND (checked_at < date('now', '+5 hours', '-${FRESH_MONTHS} months')${hasTerm(t) ? ` OR (term <> '' AND term < strftime('%Y-%m', 'now', '+5 hours'))` : ''})`,
     )),
+  countStmt(db),
   activeStmt(db),
 ];

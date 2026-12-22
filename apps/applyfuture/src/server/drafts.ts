@@ -1,10 +1,11 @@
 // Draft files: what somebody, or a machine, has found on the official pages. Coming in, every fact becomes
 // a row that waits for a moderator. Where the catalog has the institution already, only what the file says
-// differently is put beside the rows that are there; nothing confirmed is ever overwritten.
-import { columnsOf, isCountryDraft, PROGRAM_TABLES, readCountryDraft, readDraft, spec, toColumns, type FactRow, type FactTable } from '../shared/facts';
-import type { DataFact, DataImport } from '../shared/types';
-import { insertRows, parentOf, renew, touch, visaOf, whole, type NewRow } from './catalog';
-import { first, stmt, type Ctx, type P } from './db';
+// differently is put beside the rows that are there; nothing confirmed is ever overwritten, and what our
+// staff have corrected or thrown away does not come back with a file from before that day.
+import { columnsOf, FACT_TABLES, isCountryDraft, PROGRAM_TABLES, readCountryDraft, readDraft, toColumns, type DraftFact, type FactRow, type FactTable } from '../shared/facts';
+import type { DataFact, DataImport, Role } from '../shared/types';
+import { insertRows, LATER, lift, packs, PAGE_OF, parentOf, renew, stopWhen, touch, unchanged, visaOf, wasStopped, whole, type NewRow } from './catalog';
+import { all, bad, first, parse, stmt, type Ctx, type P } from './db';
 
 type Own = Exclude<FactTable, 'country_visa_rules'>;
 /** What a row is about: another row of the same is its newer version, not a further one. */
@@ -25,48 +26,99 @@ const says = (table: FactTable, r: FactRow) => {
 
 interface Plan {
   add: NewRow[];
-  /** Drafts of a machine that get the newer values. */
-  redo: { id: number; row: NewRow }[];
+  /** Drafts of a machine that get the newer values; `beside`: the row whose place they want. */
+  redo: { id: number; beside: number | null; row: NewRow }[];
   same: number;
   kept: number;
 }
 /** What to do with the rows of a file, given those that are there. */
-function plan(table: FactTable, there: DataFact[], news: NewRow[]): Plan {
+function plan(table: FactTable, there: DataFact[], news: NewRow[], refused: (n: NewRow) => boolean): Plan {
   const out: Plan = { add: [], redo: [], same: 0, kept: 0 };
-  const left = there.filter((x) => x.replaces_id === null);
-  const take = (x: DataFact) => left.splice(left.indexOf(x), 1);
-  const beside = (x: DataFact) => there.find((y) => y.replaces_id === x.id);
+  const known = there.map((x) => ({ x, says: says(table, x.row), topic: topic(table, x.row) }));
+  const beside = new Map(known.map((y) => [y.x.replaces_id, y]));
+  const left = new Set(known.filter((y) => y.x.replaces_id === null));
+  const take = (fits: (y: (typeof known)[number]) => boolean) => {
+    const y = [...left].find(fits);
+    if (y) left.delete(y);
+    return y?.x;
+  };
   // Those that say the same first: of two rounds for one start each keeps its own row.
   const rest = news.filter((n) => {
-    const x = left.find((y) => says(table, y.row) === says(table, n.row) || (beside(y) && says(table, beside(y)!.row) === says(table, n.row)));
-    if (x) { take(x); out.same++; }
-    return !x;
+    const s = says(table, n.row);
+    if (take((y) => y.says === s || beside.get(y.x.id)?.says === s)) out.same++;
+    else if (refused(n)) out.kept++;
+    else return true;
+    return false;
   });
   for (const n of rest) {
-    const x = left.find((y) => topic(table, y.row) === topic(table, n.row));
+    const about = topic(table, n.row);
+    const x = take((y) => y.topic === about);
     if (!x) { out.add.push(n); continue; }
-    take(x);
-    const draft = x.state === 'draft' ? x : beside(x);
+    const draft = x.state === 'draft' ? x : beside.get(x.id)?.x;
     if (draft?.drafted_by === 'staff') out.kept++;
-    else if (draft) out.redo.push({ id: draft.id, row: n });
+    else if (draft) out.redo.push({ id: draft.id, beside: draft.replaces_id, row: n });
     else out.add.push({ ...n, replaces: x.id });
   }
   return out;
 }
 
+/** What our staff have done to the rows of an institution or a country, by the log. */
+interface Past {
+  /** Has somebody turned this value into another one, or thrown it away, since the day the file was taken from its page? */
+  refused: (table: FactTable) => (n: NewRow) => boolean;
+  /** Fields of the institution itself that somebody has written, if only to empty them. */
+  written: Set<string>;
+}
+async function past(db: D1Database, institution: number | null, country: string, sources: FactRow[]): Promise<Past> {
+  const seen = new Map(sources.map((s) => [s.url as string, s.seen_at as string]));
+  const lines = await all<{ table: FactTable | 'institutions'; program: string; before: string; after: string | null; day: string }>(
+    db,
+    `SELECT table_name AS "table", note AS program, before, after, date(at, '+5 hours') AS day FROM verification_log
+      WHERE institution_id IS ?1 AND country = ?2 AND before IS NOT NULL
+        AND (table_name = 'institutions' OR (table_name IN (${FACT_TABLES.map((t) => `'${t}'`).join()}) AND at >= datetime(?3, '-1 day'))) ORDER BY id`,
+    institution, country, [...seen.values()].sort()[0] ?? '',
+  );
+  const last = new Map<string, string>();
+  const written = new Set<string>();
+  const key = (table: FactTable, program: string | undefined, row: FactRow) => `${table} ${program ?? ''} ${says(table, row)}`;
+  for (const l of lines) {
+    const [before, after] = [parse<FactRow>(l.before, {}), parse<FactRow | null>(l.after, null)];
+    if (l.table === 'institutions') Object.keys(after ?? {}).forEach((k) => written.add(k));
+    else if (!after || says(l.table, before) !== says(l.table, after)) last.set(key(l.table, l.program, before), l.day);
+  }
+  return { refused: (table) => (n) => (last.get(key(table, n.program, n.row)) ?? '') >= (seen.get(n.source) ?? ''), written };
+}
+
+/** A file is held against the rows as they are. Whoever changes one of them meanwhile stops it, and it looks again. */
+async function again<T>(work: () => Promise<T>): Promise<T> {
+  for (let tries = 1; ; tries++) {
+    try {
+      return await work();
+    } catch (err) {
+      if (!wasStopped(err)) throw err;
+      if (tries === 3) return bad('changed', 409);
+    }
+  }
+}
+
 /** What the functions here need of a request: scripts/import-drafts.mjs calls them too, without one. */
-type Caller = { env: Pick<Ctx['env'], 'DB'>; get: (key: 'user') => { id: number | null } };
+type Caller = { env: Pick<Ctx['env'], 'DB'>; get: (key: 'user') => { id: number | null; role?: Role } };
 
 /** Newer values for drafts of a machine; `where` finds the source by its address (`?2`: whose source it is). */
-const redoStmt = (db: D1Database, table: FactTable, rows: Plan['redo'], where: string, owner: string) => {
+const redoStmts = (db: D1Database, table: FactTable, rows: Plan['redo'], where: string, owner: string, by: DataFact['drafted_by']) => {
   const cols = columnsOf(table);
-  return stmt(
+  return packs(rows.map((x) => ({ id: x.id, s: x.row.source, v: toColumns(table, x.row.row) }))).map((part) => stmt(
     db,
-    `UPDATE ${table} SET ${cols.map((k, n) => `${k} = json_extract(j.value, '$.v[${n}]')`).join(', ')}, updated_at = datetime('now'),
+    `UPDATE ${table} SET ${cols.map((k, n) => `${k} = json_extract(j.value, '$.v[${n}]')`).join(', ')}, drafted_by = ?3, updated_at = ${LATER},
             source_id = (${where} AND s.url = json_extract(j.value, '$.s'))
-       FROM json_each(?1) j WHERE ${table}.id = json_extract(j.value, '$.id')`,
-    JSON.stringify(rows.map((x) => ({ id: x.id, s: x.row.source, v: toColumns(table, x.row.row) }))), owner,
-  );
+       FROM json_each(?1) j WHERE ${table}.id = json_extract(j.value, '$.id') AND ${table}.state = 'draft'`,
+    part, owner, by,
+  ));
+};
+/** The rows beside which something new waits. */
+const lifted = (db: D1Database, table: FactTable, p: Pick<Plan, 'add' | 'redo'>) => {
+  const ids = [...p.add.map((x) => x.replaces), ...p.redo.map((x) => x.beside)].filter((x) => x != null);
+  return ids.length ? [lift(db, table, ids)] : [];
 };
 
 /** A country's file: its visa rules become drafts, and its official list is filled in where nobody has written one. */
@@ -79,11 +131,14 @@ async function importCountry(c: Caller, raw: unknown, by: 'ai' | 'staff'): Promi
   if (problems.length) return out;
   const table = 'country_visa_rules';
   const { facts } = await visaOf(db, country);
-  const { add, redo, same, kept } = plan(table, facts, draft.rules.map((x) => ({ row: x.row, source: draft.sources[x.source].url as string })));
+  const { refused } = await past(db, null, country, Object.values(draft.sources));
+  const { add, redo, same, kept } = plan(table, facts, draft.rules.map((x) => ({ row: x.row, source: draft.sources[x.source].url as string })), refused(table));
   Object.assign(out, { added: add.length, changed: redo.length + add.filter((x) => x.replaces).length, same, kept });
   const cols = columnsOf(table);
-  const source = `SELECT s.id FROM sources s WHERE s.institution_id IS NULL AND s.country = ?2`;
+  const source = `SELECT s.id FROM sources s WHERE ${PAGE_OF('0')} AND s.country = ?2`;
   await db.batch([
+    unchanged(db, table, facts.map((f) => ({ id: f.id, was: f.updated_at }))),
+    stopWhen(db, `(SELECT count(*) FROM ${table} WHERE country = ?) <> ?`, country, facts.length),
     stmt(
       db,
       `INSERT INTO sources (country, url, title, kind, language, seen_at)
@@ -91,17 +146,18 @@ async function importCountry(c: Caller, raw: unknown, by: 'ai' | 'staff'): Promi
        ON CONFLICT DO UPDATE SET seen_at = max(coalesce(seen_at, ''), excluded.seen_at)`,
       JSON.stringify(Object.values(draft.sources)), country,
     ),
-    ...(add.length
-      ? [stmt(
-          db,
-          `INSERT INTO ${table} (${parentOf(table)}, source_id, drafted_by, replaces_id, ${cols.join(', ')})
-           SELECT ?2, (${source} AND s.url = json_extract(j.value, '$.s')), ?3, json_extract(j.value, '$.r'), ${cols.map((_, n) => `json_extract(j.value, '$.v[${n}]')`).join(', ')} FROM json_each(?1) j`,
-          JSON.stringify(add.map((r) => ({ s: r.source, r: r.replaces ?? null, v: toColumns(table, r.row) }))), country, by,
-        )]
+    ...packs(add.map((r) => ({ s: r.source, r: r.replaces ?? null, v: toColumns(table, r.row) }))).map((part) => stmt(
+      db,
+      `INSERT INTO ${table} (${parentOf(table)}, source_id, drafted_by, replaces_id, ${cols.join(', ')})
+       SELECT ?2, (${source} AND s.url = json_extract(j.value, '$.s')), ?3, json_extract(j.value, '$.r'), ${cols.map((_, n) => `json_extract(j.value, '$.v[${n}]')`).join(', ')} FROM json_each(?1) j`,
+      part, country, by,
+    )),
+    ...redoStmts(db, table, redo, source, country, by),
+    ...lifted(db, table, { add, redo }),
+    // Nobody has compared the list yet: students see how far we are only once an administrator has saved it. A moderator changes nothing about a country.
+    ...(list && c.get('user').role !== 'staff'
+      ? [stmt(db, `UPDATE countries SET list_name = ?, list_url = ?, list_count = ?, updated_at = ${LATER} WHERE code = ? AND list_checked_at IS NULL`, list.name, list.url, list.count, country)]
       : []),
-    ...(redo.length ? [redoStmt(db, table, redo, source, country)] : []),
-    // Nobody has compared the list yet: students see how far we are only once an administrator has saved it.
-    ...(list ? [stmt(db, `UPDATE countries SET list_name = ?, list_url = ?, list_count = ?, updated_at = datetime('now') WHERE code = ? AND list_checked_at IS NULL`, list.name, list.url, list.count, country)] : []),
     stmt(
       db, `INSERT INTO verification_log (user_id, country, table_name, action, note) VALUES (?, ?, 'countries', 'import', ?)`,
       c.get('user').id, country, JSON.stringify({ by, added: out.added, changed: out.changed, same, kept }),
@@ -110,8 +166,9 @@ async function importCountry(c: Caller, raw: unknown, by: 'ai' | 'staff'): Promi
   return out;
 }
 
-export async function importDraft(c: Caller, raw: unknown, by: 'ai' | 'staff'): Promise<DataImport> {
-  if (isCountryDraft(raw)) return importCountry(c, raw, by);
+export const importDraft = (c: Caller, raw: unknown, by: 'ai' | 'staff'): Promise<DataImport> => again(() => (isCountryDraft(raw) ? importCountry : importInstitution)(c, raw, by));
+
+async function importInstitution(c: Caller, raw: unknown, by: 'ai' | 'staff'): Promise<DataImport> {
   const db = c.env.DB;
   const { draft, problems } = readDraft(raw);
   const i = draft.institution as Record<string, P> & { slug: string; country: string };
@@ -122,39 +179,44 @@ export async function importDraft(c: Caller, raw: unknown, by: 'ai' | 'staff'): 
   const known = await first<{ id: number; country: string }>(db, 'SELECT id, country FROM institutions WHERE slug = ?', i.slug);
   if (known && known.country !== i.country) return { ...out, problems: ['country:other'] };
   const now = known && (await whole(db, known.id));
+  const { refused, written } = now ? await past(db, now.id, i.country, Object.values(draft.sources)) : { refused: () => () => false, written: new Set() };
 
-  const url = (source: string) => draft.sources[source].url as string;
-  const rows = (table: Own): NewRow[] =>
-    table === 'accreditations' ? draft.accreditations.map((x) => ({ row: x.row, source: url(x.source) }))
-    : table === 'programs' ? draft.programs.map((x) => ({ row: x.row, source: url(x.source) }))
-    : draft.programs.flatMap((p) => p.facts[table].map((x) => ({ row: x.row, source: url(x.source), program: p.row.code as string })));
+  const news = (list: DraftFact[], program?: string): NewRow[] => list.map((x) => ({ row: x.row, source: draft.sources[x.source].url as string, program }));
   const changes: D1PreparedStatement[] = [];
+  const programs = new Map(now?.programs.filter((p) => p.replaces_id === null).map((p) => [p.row.code as string, p]));
+  /** Programmes of the file that will be there: one our staff have thrown away stays away with everything it has. */
+  const here = new Set(programs.keys());
   for (const table of ['accreditations', 'programs', ...PROGRAM_TABLES] as Own[]) {
-    const news = rows(table);
-    const there = (code?: string): DataFact[] => {
-      if (!now) return [];
-      if (table === 'accreditations') return now.accreditations;
-      return table === 'programs' ? now.programs : (now.programs.find((p) => p.replaces_id === null && p.row.code === code)?.facts.filter((f) => f.table === table) ?? []);
-    };
-    const parts = spec(table).parent === 'institution' ? [undefined] : draft.programs.map((p) => p.row.code as string);
-    const p = parts.map((code) => plan(table, there(code), news.filter((n) => n.program === code)));
+    const p = table === 'accreditations' || table === 'programs'
+      ? [plan(table, now?.[table] ?? [], news(draft[table]), refused(table))]
+      : draft.programs.map(({ row, facts: { [table]: list } }): Plan => {
+          const code = row.code as string;
+          return here.has(code) ? plan(table, programs.get(code)?.facts.filter((f) => f.table === table) ?? [], news(list, code), refused(table)) : { add: [], redo: [], same: 0, kept: list.length };
+        });
     const add = p.flatMap((x) => x.add);
     const redo = p.flatMap((x) => x.redo);
+    if (table === 'programs') add.forEach((x) => here.add(x.row.code as string));
     out.added += add.length;
     out.changed += redo.length + add.filter((x) => x.replaces).length;
     out.same += p.reduce((n, x) => n + x.same, 0);
     out.kept += p.reduce((n, x) => n + x.kept, 0);
-    if (add.length) changes.push(insertRows(db, table, i.slug, add, by));
-    if (redo.length) changes.push(redoStmt(db, table, redo, 'SELECT s.id FROM sources s JOIN institutions n ON n.id = s.institution_id WHERE n.slug = ?2', i.slug));
+    changes.push(
+      ...insertRows(db, table, i.slug, add, by),
+      ...redoStmts(db, table, redo, `SELECT s.id FROM institutions n JOIN sources s ON ${PAGE_OF('n.id')} AND s.country = n.country WHERE n.slug = ?2`, i.slug, by),
+      ...lifted(db, table, { add, redo }),
+    );
   }
   const text = (v: unknown) => (v === null || v === undefined ? null : typeof v === 'object' ? JSON.stringify(v) : typeof v === 'boolean' ? Number(v) : (v as P));
   const fields = ['name_local', 'kind', 'website', 'qs_rank', 'qs_url', 'about', 'aliases'] as const;
+  // What stands there stays; only what nobody has written yet is filled in, and nothing once it is out: students would read it at once. A rank and its page are one.
+  const rank = now && (now.record.institution.qs_rank || written.has('qs_rank') || written.has('qs_url'));
+  const free = now?.published_at ? [] : fields.filter((k) => !written.has(k) && !(rank && k.startsWith('qs_')));
   await db.batch([
-    // What stands there stays; only what was empty is filled in.
+    stopWhen(db, '(SELECT rev FROM institutions WHERE slug = ?) IS NOT ?', i.slug, now?.rev ?? null),
     stmt(
       db,
       `INSERT INTO institutions (slug, country, name, city, type, submit, demo, ${fields.join(', ')}) VALUES (${Array(7 + fields.length).fill('?').join(', ')})
-       ON CONFLICT (slug) DO UPDATE SET ${fields.map((k) => `${k} = CASE WHEN coalesce(${k}, '') IN ('', '[]') THEN excluded.${k} ELSE ${k} END`).join(', ')}`,
+       ON CONFLICT (slug) DO ${free.length ? `UPDATE SET ${free.map((k) => `${k} = CASE WHEN coalesce(${k}, '') IN ('', '[]') THEN excluded.${k} ELSE ${k} END`).join(', ')}` : 'NOTHING'}`,
       i.slug, i.country, i.name, i.city, i.type, i.submit, i.demo ? 1 : 0, ...fields.map((k) => text(i[k])),
     ),
     stmt(
@@ -170,7 +232,7 @@ export async function importDraft(c: Caller, raw: unknown, by: 'ai' | 'staff'): 
       `INSERT INTO verification_log (user_id, country, institution_id, table_name, row_id, action, note) SELECT ?, country, id, 'institutions', id, 'import', ? FROM institutions WHERE slug = ?`,
       c.get('user').id, JSON.stringify({ by, added: out.added, changed: out.changed, same: out.same, kept: out.kept }), i.slug,
     ),
-    ...(known ? [touch(db, known.id)] : []),
+    ...(now ? [touch(db, now.id)] : []),
   ]);
   const { id } = (await first<{ id: number }>(db, 'SELECT id FROM institutions WHERE slug = ?', i.slug))!;
   await renew(db, id);
@@ -178,7 +240,7 @@ export async function importDraft(c: Caller, raw: unknown, by: 'ai' | 'staff'): 
 }
 
 /** The same kind of file again, from the rows as they are; what waits beside a confirmed row is left out. */
-export function draftFile(w: NonNullable<Awaited<ReturnType<typeof whole>>>): object {
+export function draftFile(w: NonNullable<Awaited<ReturnType<typeof whole>>>): Record<string, unknown> & { programs: object[] } {
   const name = (id: number | null) => `s${w.sources.findIndex((s) => s.id === id) + 1}`;
   const full = (row: FactRow) => Object.fromEntries(Object.entries(row).filter(([k, v]) => v !== null && v !== '' && !(Array.isArray(v) && !v.length) && !(k === 'said' && v === true)));
   const fact = (x: DataFact) => ({ ...full(x.row), source: name(x.source_id) });

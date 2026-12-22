@@ -17,7 +17,7 @@ export function manyFiles() {
   const files = demoFiles();
   return Object.entries(MORE).flatMap(([slug, names]) => {
     const like = files.find((f) => f.slug === slug);
-    const word = like.name.split(' ').find((w) => slug.includes(w.toLowerCase()));
+    const word = like.name.split(' ').find((w) => w !== 'DEMO' && slug.includes(w.toLowerCase()));
     return names.map(([name, city], n) => {
       const own = name.toLowerCase().normalize('NFD').replace(/[^a-z]/g, '');
       const text = JSON.stringify(like).replaceAll(word, name).replaceAll(slug, `demo-${own}`);
@@ -67,7 +67,8 @@ const VISA = {
 /** Opens the countries of the demo and enters their invented visa rules. */
 export async function opens(admin, codes = ['KR', 'DE', 'IT']) {
   for (const code of codes) {
-    await admin('PATCH', `/data/countries/${code}`, { state: 'open', list_name: 'DEMO register of recognised institutions', list_url: `https://demo-register.example/${code.toLowerCase()}`, list_count: 40 });
+    const { country } = await admin('GET', `/data/countries/${code}`);
+    await admin('PATCH', `/data/countries/${code}`, { was: country.updated_at, state: 'open', list_name: 'DEMO register of recognised institutions', list_url: `https://demo-register.example/${code.toLowerCase()}`, list_count: 40 });
     if (!VISA[code]) continue;
     const { id: source_id } = await admin('POST', '/data/sources', { country: code, url: `https://demo-visa.example/${code.toLowerCase()}`, title: 'DEMO visa rules', kind: 'official', language: 'en' });
     for (const row of VISA[code]) await admin('POST', '/data/facts/country_visa_rules', { parent: code, source_id, row });

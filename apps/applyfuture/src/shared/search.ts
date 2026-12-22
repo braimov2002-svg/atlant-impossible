@@ -87,12 +87,19 @@ export function findUniversities<T extends Findable>(query: string, list: T[]): 
   // «Koreya universitetlari»: that they are universities goes without saying.
   const typed = words(query).filter((w) => !/^(universit|vuz|oligoh)/.test(w));
   if (!typed.length) return list;
+  // The same words come again and again in a long list: each is compared once.
+  const looks = typed.map((q) => {
+    const seen = new Map<string, number>();
+    return (list: string[]) => list.reduce((best, w) => {
+      if (!seen.has(w)) seen.set(w, wordScore(q, w));
+      return Math.max(best, seen.get(w)!);
+    }, 0);
+  });
   const found = list.flatMap((u) => {
     const { names, places } = wordsOf(u);
     let sum = 0;
     let guess = false;
-    for (const q of typed) {
-      const best = (list: string[]) => Math.max(0, ...list.map((w) => wordScore(q, w)));
+    for (const best of looks) {
       const [name, place] = [best(names), best(places)];
       if (!name && !place) return [];
       // A country or a city written in full says more than the beginning of a name.

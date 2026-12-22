@@ -364,12 +364,12 @@ export function missingFor(p: Profile, to: { level: Level; country: string }, to
   return [...new Set([...need.filter((path) => !filled(p, path)), ...wrong])];
 }
 
-/** The whole profile, whatever the goal is. */
+/** The whole profile, whatever the goal is. A wish may stay open: «I don't mind» is an answer too. */
 export function completeness(p: Profile): { percent: number; missing: string[] } {
   const need: string[] = [...BASIC, ...(p.goals.countries.includes('KR') ? PARENTS : []), 'goals.level', ...(isUpper(p.goals.level) ? UNI : [])];
-  const missing = need.filter((path) => !filled(p, path));
+  const missing = need.filter((path) => !filled(p, path) && !(path === 'goals.level' && p.extra.unsure.includes('level')));
   if (!p.certs.length && !p.no_certs) missing.push('certs');
-  if (!p.goals.countries.length) missing.push('goals.countries');
+  if (!p.goals.countries.length && !p.extra.unsure.includes('countries')) missing.push('goals.countries');
   const total = need.length + 2;
   return { percent: Math.round(((total - missing.length) / total) * 100), missing };
 }

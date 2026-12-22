@@ -14,7 +14,7 @@ import '../css/applications.css';
 
 export default function Messages() {
   const t = useT(applications);
-  const wide = useMedia('(min-width: 1100px)');
+  const wide = useMedia('(min-width: 1200px)'); // as .with-aside in styles.css
   const [open, setOpen] = useState(false);
   return (
     <Page title={t('messages')} actions={!wide && <IconBtn icon="phone" label={t('contacts')} onClick={() => setOpen(true)} />} aside={wide && <Reach />}>

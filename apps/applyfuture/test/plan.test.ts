@@ -3,9 +3,10 @@ import { appOf, keyOf, lineOf, planOf, soonest, type Known } from '../src/client
 import type { DocNeed } from '../src/shared/catalog';
 import { matchNeeds, mergeItems, needsOf, placeOf } from '../src/shared/checklist';
 import type { DocType, TestKey } from '../src/shared/names';
-import { emptyProfile } from '../src/shared/profile';
+import { emptyProfile, type Profile } from '../src/shared/profile';
 import type { Status } from '../src/shared/status';
 import type { AppRow, DocInfo } from '../src/shared/types';
+import { cert } from './sample';
 
 const TODAY = '2026-12-22';
 interface Asks { uni: string; by?: string | null; closes?: string; docs: DocNeed[]; tests?: TestKey[]; status?: Status; /** The university has had it. */ was?: true }
@@ -22,7 +23,7 @@ function plan(asks: Asks[], docs: DocInfo[] = []) {
   const needed = mergeItems(asks.map((a, i) => ({
     from: from[i],
     items: matchNeeds(
-      needsOf({ docs: [...a.docs, ...basics], level: 'bachelor', tests: (a.tests ?? []).map((test) => ({ test, min: 1 })), tests_required: !!a.tests }, profile),
+      needsOf({ docs: [...a.docs, ...basics], level: 'bachelor', routes: (a.tests ?? []).map((test) => cert(test, 1)) }, profile),
       docs, TODAY, { place: placeOf(idOf(a.uni), 'x') },
       // Of one that has been sent the server names only what it still waits for.
     ).filter((x) => !a.status || a.status === 'fix' || (x.required && ['missing', 'rejected', 'expired'].includes(x.state))),
@@ -111,6 +112,15 @@ describe('the order in which papers are asked for', () => {
     const p = plan([{ uni: 'A', by: '2027-01-08', docs: [{ type: 'recommendation', required: true, direct: true, note }, { type: 'application_form', required: true }, { type: 'cv', required: true }] }]);
     expect([p.open, p.direct, p.staff].map((l) => l.map((i) => i.type))).toEqual([['cv'], ['recommendation'], ['application_form']]);
     expect(p.direct[0].for[0]).toMatchObject({ from: { university: { name: 'A' } }, note });
+  });
+
+  it('wants a certificate, before a university is chosen, only from somebody who has one', () => {
+    const basics = (docs: DocInfo[], certs: Profile['certs'] = []) => planOf({ needed: [], apps: [], docs, profile: { ...emptyProfile(), certs } }, TODAY, new Map());
+    const all: DocType[] = ['passport', 'photo', 'school_diploma', 'school_transcript'];
+    expect(new Set(names(basics([])))).toEqual(new Set(all));
+    expect(new Set(names(basics([], [{ test: 'ielts', score: 6, date: '2026-10-10', number: '' }])))).toEqual(new Set([...all, 'language_cert']));
+    // One that was uploaded and has run out, though the profile does not know of it.
+    expect(basics([doc(1, 'language_cert', { about: 'ielts', expires_on: '2026-12-01' })]).fix.map((i) => i.type)).toEqual(['language_cert']);
   });
 
   it('knows whom a letter was written for', () => {

@@ -1,6 +1,6 @@
 import { createContext, useContext, useMemo } from 'react';
 import {
-  CURRENCIES, DOC_TYPES, FIELDS, LEVELS, SECTIONS, TEACH_LANGS, countryName, nameOf, testLabel, testName, text3, uzText,
+  CURRENCIES, DOC_TYPES, FIELDS, LEVELS, SECTIONS, TEACH_LANGS, countryName, nameOf, scoreText, testLabel, testName, text3, uzText,
   type Country, type Currency, type DocType, type Field, type Lang, type Level, type Names, type Section, type TeachLang, type TestKey, type Text3,
 } from '../shared/names';
 import { daysBetween, tashkentToday } from '../shared/dates';
@@ -118,6 +118,8 @@ export function makeFmt(lang: Lang) {
     doc: (d: DocType) => name(DOC_TYPES[d].names),
     /** 'IELTS', 'CEFR (nemis tili)' */
     test: (x: TestKey) => testName(x, lang),
+    /** '6.5', 'B2', "o'rta 1" */
+    score: (x: TestKey, score: number) => scoreText(x, score, lang),
     /** 'IELTS 6.5', 'Nemis tili B2' */
     result: (x: TestKey, score: number) => testLabel(x, score, lang),
     status: (s: Status) => name(STATUSES[s]),

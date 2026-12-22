@@ -144,7 +144,7 @@ export function AddLetter({ a, who, open, onClose }: { a: AppDetail; who: Studen
   };
   const lang = who?.lang ?? 'uz';
   return (
-    <Sheet title={t('letter_add_title')} onClose={() => void close()} foot={<><Btn kind="quiet" onClick={() => void close()}>{t('cancel')}</Btn><Btn type="submit" form={id} busy={busy}>{t('step_yes')}</Btn></>}>
+    <Sheet title={t('letter_add_title')} onClose={() => void close()} foot={<><Btn kind="line" onClick={() => void close()}>{t('cancel')}</Btn><Btn type="submit" form={id} busy={busy}>{t('step_yes')}</Btn></>}>
       <form id={id} className="stack g20" noValidate onSubmit={(e) => { e.preventDefault(); save(); }}>
         <p>{t('letter_add_text')}</p>
         <Input label={t('letter_subject')} value={form.subject} onChange={(v) => setForm({ ...form, subject: v })} maxLength={300} error={early && !subject && t('need_subject')} />

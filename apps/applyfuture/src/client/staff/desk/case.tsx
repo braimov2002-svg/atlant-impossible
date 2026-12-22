@@ -5,7 +5,6 @@ import type { AppDetail, Letter, StudentDetail } from '../../../shared/types';
 import { useFmt, useT } from '../../context';
 import { useGet } from '../../data';
 import { desk } from '../../i18n/desk';
-import { useCatalog } from '../../matches';
 import { Link } from '../../router';
 import { Chat } from '../../ui/chat';
 import { Sheet } from '../../ui/float';
@@ -18,9 +17,9 @@ import { BeforePart, ChangedPart, NextPart } from './next';
 import { NotesPart } from './notes';
 import { PapersPart } from './papers';
 import { KeeperPart, KeeperSheet, StudentPart, useThread } from './people';
+import { StandPart, useStand } from './stand';
 import { StepSheet } from './step';
 import { HowPart, TypingPart } from './typing';
-import { CompareSheet, UniPart } from './uni';
 import { isOurs, mustPost } from './words';
 import { WorkPart, WorkSheet } from './work';
 
@@ -29,14 +28,14 @@ export type Open =
   | { do: 'step'; to: Step; letter?: Letter }
   | { do: 'answer'; letter?: Letter }
   | { do: 'letter'; id: number }
-  | { do: 'other' | 'work' | 'keeper' | 'compare' | 'add_letter' | 'talk' };
+  | { do: 'other' | 'work' | 'keeper' | 'add_letter' | 'talk' };
 
 /** `split`: beside the list, where no page has said yet whose it is. */
 export function Case({ a, split }: { a: AppDetail; split?: boolean }) {
   const t = useT(desk);
   const read = useGet<StudentDetail>(`/staff/students/${a.student!.id}`);
   const who = read.data;
-  const uni = useCatalog().data?.universities.find((u) => u.id === a.university.id);
+  const stand = useStand(a, read);
   const [now, open] = useState<Open | null>(null);
   const close = () => open(null);
   const next = useRef<HTMLHeadingElement>(null);
@@ -63,8 +62,8 @@ export function Case({ a, split }: { a: AppDetail; split?: boolean }) {
           <div className="dk-parts">
             <div className="dk-main">
               {who && <ChangedPart a={a} who={who} />}
-              <BeforePart a={a} who={who} uni={uni} open={open} />
-              <HowPart a={a} who={who} />
+              <BeforePart a={a} who={who} stand={stand.data} open={open} />
+              <HowPart a={a} who={who} stand={stand.data} />
             </div>
             <div className="dk-side">{people}</div>
           </div>
@@ -80,8 +79,8 @@ export function Case({ a, split }: { a: AppDetail; split?: boolean }) {
         <div className="dk-side">
           {!preparing && people}
           <WorkPart a={a} open={open} />
-          {!preparing && (!out || mustPost(a)) && <HowPart a={a} who={who} />}
-          <UniPart a={a} uni={uni} open={open} />
+          {!preparing && (!out || mustPost(a)) && <HowPart a={a} who={who} stand={stand.data} />}
+          {isOurs(a) && <StandPart a={a} q={stand} />}
         </div>
         <div className="dk-rest">
           {!answered && <LettersPart a={a} open={open} />}
@@ -94,7 +93,6 @@ export function Case({ a, split }: { a: AppDetail; split?: boolean }) {
       {now?.do === 'other' && <OtherSheet a={a} onClose={close} onPick={(to) => open({ do: 'step', to })} />}
       {now?.do === 'work' && <WorkSheet a={a} who={who} onClose={close} />}
       {now?.do === 'keeper' && <KeeperSheet a={a} who={who} onClose={close} />}
-      {now?.do === 'compare' && <CompareSheet id={a.university.id} name={a.university.name} code={a.program.code} onClose={close} />}
       {now?.do === 'add_letter' && <AddLetter a={a} who={who} open={open} onClose={close} />}
       {letter && <LetterSheet a={a} who={who} letter={letter} open={open} onClose={close} />}
       {now?.do === 'talk' && <Sheet tall title={a.student!.name} onClose={close}><div className="dk-chat"><Chat student={a.student!.id} application={a.id} empty={t('talk_empty')} /></div></Sheet>}

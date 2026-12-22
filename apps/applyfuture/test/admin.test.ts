@@ -9,7 +9,7 @@ import { addDays, addWorkDays, tashkentToday } from '../src/shared/dates';
 import type { Status } from '../src/shared/status';
 import type { Connections, LogRow, Settings, TeamMember } from '../src/shared/types';
 import { addUniversity, addUser, client, env, many, one, PASSWORD, person, startDb, stopDb, type Client } from './helpers';
-import { program, student as sampleStudent } from './sample';
+import { intake, program, student as sampleStudent } from './sample';
 
 const SECRETS = {
   RESEND_API_KEY: 'sirli-resend', GOOGLE_CLIENT_ID: 'sirli-google-id', GOOGLE_CLIENT_SECRET: 'sirli-google', VAPID_PUBLIC: 'sirli-vapid-ochiq', VAPID_PRIVATE: 'sirli-vapid',
@@ -29,7 +29,7 @@ type Who = { id: number; c: Client };
 let admin: Who;
 let staff: Who;
 beforeEach(async () => {
-  await env.DB.batch(['access_log', 'applications', 'users', 'universities', 'settings', 'attempts'].map((t) => env.DB.prepare(`DELETE FROM ${t}`)));
+  await env.DB.batch(['access_log', 'applications', 'users', 'institutions', 'settings', 'attempts'].map((t) => env.DB.prepare(`DELETE FROM ${t}`)));
   admin = await person({ email: 'admin@example.com', role: 'admin', name: 'Admin' });
   staff = await person({ email: 'staff@example.com', role: 'staff', name: 'Xodim' });
 });
@@ -263,17 +263,17 @@ describe('settings', () => {
 
   it('are cleaned, kept apart and logged by name', async () => {
     expect((await admin.c('GET', '/admin/settings')).body as Settings).toEqual(DEFAULTS);
-    const res = await save({ org: { name: ' Atlant   Consulting ', telegram: 'https://t.me/@applyfuture_uz', phone: 'x'.repeat(500), nonsense: 'y' }, rules: { near_pct: 7 } });
+    const res = await save({ org: { name: ' Atlant   Consulting ', telegram: 'https://t.me/@applyfuture_uz', phone: 'x'.repeat(500), nonsense: 'y' }, rules: { prep_days: 7 } });
     expect(res.status).toBe(200);
     expect(res.body.org).toEqual({ ...DEFAULTS.org, name: 'Atlant Consulting', telegram: 'applyfuture_uz', phone: expect.stringMatching(/^x{1,60}$/) });
-    expect(res.body.rules).toEqual({ ...DEFAULTS.rules, near_pct: 7 });
+    expect(res.body.rules).toEqual({ ...DEFAULTS.rules, prep_days: 7 });
     expect((await admin.c('GET', '/admin/settings')).body).toEqual(res.body);
     // Only what is sent changes.
     const hours = { days: [1, 2, 3], from: '09:00', to: '18:00' };
     await save({ org: { hours: { ...hours, days: [3, 1, 2, 1] } } });
     expect((await getSettings(env.DB)).org).toMatchObject({ name: 'Atlant Consulting', hours });
     // Saving the same again is not a change.
-    await save({ org: { hours }, rules: { near_pct: 7 } });
+    await save({ org: { hours }, rules: { prep_days: 7 } });
     expect((await logs()).map((l) => [l.action, l.ref])).toEqual([['settings', 'org,rules'], ['settings', 'org']]);
   });
 
@@ -290,7 +290,7 @@ describe('settings', () => {
 
   it('what was not sent is neither changed nor on record', async () => {
     await sql(`INSERT INTO settings (key, value) VALUES ('org', '{"telegram":"@applyfuture_uz","phone":"+998 90 123 45 67"}')`);
-    expect((await save({ rules: { near_pct: 7 } })).body.org).toEqual({ ...DEFAULTS.org, telegram: '@applyfuture_uz', phone: '+998 90 123 45 67' });
+    expect((await save({ rules: { prep_days: 7 } })).body.org).toEqual({ ...DEFAULTS.org, telegram: '@applyfuture_uz', phone: '+998 90 123 45 67' });
     expect(await logs()).toMatchObject([{ action: 'settings', ref: 'rules' }]);
   });
 
@@ -302,24 +302,24 @@ describe('settings', () => {
   it('saved at the same moment are all kept', async () => {
     for (const round of [1, 2]) {
       const all = await Promise.all([
-        save({ org: { phone: `+998 90 123 45 6${round}` }, rules: { near_pct: 10 + round } }), save({ org: { address: `Toshkent ${round}` }, rules: { safe_count: 10 + round } }),
+        save({ org: { phone: `+998 90 123 45 6${round}` }, rules: { prep_days: 10 + round } }), save({ org: { address: `Toshkent ${round}` }, rules: { post_days: 10 + round } }),
         save({ rates: { KRW: 1400 + round } }), save({ rates: { EUR: 0.8 + round / 100 } }),
       ]);
       expect(all.map((r) => r.status)).toEqual([200, 200, 200, 200]);
       const now = await getSettings(env.DB);
       expect(now.org).toEqual({ ...DEFAULTS.org, phone: `+998 90 123 45 6${round}`, address: `Toshkent ${round}` });
-      expect(now.rules).toEqual({ ...DEFAULTS.rules, near_pct: 10 + round, safe_count: 10 + round });
+      expect(now.rules).toEqual({ ...DEFAULTS.rules, prep_days: 10 + round, post_days: 10 + round });
       expect(now).toMatchObject({ rates: { ...DEFAULTS.rates, KRW: 1400 + round, EUR: 0.8 + round / 100 }, rates_auto: false, rates_on: today });
     }
   });
 
   it('take only whole numbers in sensible ranges as rules', async () => {
     const wrong: [string, unknown[]][] = [
-      ['near_pct', [-1, 31, 2.5, '', null, 'x']], ['safe_rate', [49, 101]], ['safe_count', [0, 51]], ['check_days', [-1, 21]], ['portal_days', [-1, 21, true]], ['post_days', [-1, 31]],
+      ['prep_days', [-1, 61, 2.5, '', null, 'x']], ['check_days', [-1, 21]], ['portal_days', [-1, 21, true]], ['post_days', [-1, 31]],
     ];
     for (const [k, list] of wrong) for (const v of list) expect(await save({ org: { name: 'Yangi' }, rules: { [k]: v } }), `${k} ${v}`).toEqual({ status: 400, body: { error: `invalid:${k}` } });
     expect((await getSettings(env.DB))).toEqual(DEFAULTS);
-    const edge = { near_pct: 0, safe_rate: 100, safe_count: 50, check_days: 0, portal_days: 20, post_days: 30 };
+    const edge = { check_days: 0, portal_days: 20, post_days: 30, prep_days: 60 };
     expect((await save({ rules: edge })).body.rules).toEqual(edge);
     expect((await save({ rates_auto: 'yes' })).body).toEqual({ error: 'invalid:rates_auto' });
   });
@@ -346,21 +346,21 @@ describe('settings', () => {
   it('a new number of our working days moves the last day of drafts', async () => {
     const s = await person({ email: 's@example.com' });
     const close = addDays(today, 60);
-    const uni = await addUniversity({ slug: `u${++n}`, programs: [program({ intakes: [{ term: '2031-09', close, sure: true }] })] });
+    const uni = await addUniversity({ slug: `u${++n}`, programs: [program({ intakes: [intake({ term: '2031-09', close })] })] });
     const { body } = await s.c('POST', '/applications', { university_id: uni, program_code: 'bachelor-en' });
     const day = async () => (await one('SELECT send_by FROM applications WHERE id = ?', body.id)).send_by;
     expect(await day()).toBe(addWorkDays(close, -5));
     await save({ rules: { check_days: 4 } });
     expect(await day()).toBe(addWorkDays(close, -7));
     // The same for the days on the way, where the papers themselves are wanted.
-    await sql(`UPDATE universities SET data = json_set(data, '$.programs[0].method', 'post') WHERE id = ?`, uni);
+    await sql(`UPDATE institutions SET data = json_set(data, '$.programs[0].method', 'post') WHERE id = ?`, uni);
     await save({ rules: { post_days: 10 } });
     expect(await day()).toBe(addWorkDays(addDays(close, -10), -7));
   });
 
   it('a draft that goes on to the next start on that occasion is announced at once', async () => {
     const s = await person({ email: 's@example.com' });
-    const intakes = [{ term: '2031-03', close: addDays(today, -1), sure: true }, { term: '2031-09', close: addDays(today, 60), sure: true }];
+    const intakes = [intake({ term: '2031-03', close: addDays(today, -1) }), intake({ term: '2031-09', close: addDays(today, 60) })];
     const uni = await addUniversity({ slug: `u${++n}`, programs: [program({ intakes })] });
     const id = await put(s.id, 'draft');
     await sql(`UPDATE applications SET university_id = ?, term = '2031-03' WHERE id = ?`, uni, id);

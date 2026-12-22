@@ -156,6 +156,23 @@ describe('what students read', () => {
     expect(p.fees.find((f) => f.kind === 'application')).toMatchObject({ min: null, proof: { state: 'unknown', at: TODAY } });
   });
 
+  it('where the page does not say the thing itself, the note tells what it says instead', () => {
+    const note = { uz: 'Narx yanvarda aytiladi.', ru: '', en: 'The price will be told in January.' };
+    const silent = (state: FactState) => {
+      const r = recordOf(draft());
+      for (const t of ['tuition_fees', 'admission_requirements', 'language_routes', 'intakes'] as const) {
+        const [x] = r.programs[1].facts[t];
+        r.programs[1].facts[t] = [{ ...x, state, row: { kind: x.row.kind, term: x.row.term, said: false, note } as Raw as typeof x.row }];
+      }
+      const p = ko(compile(r));
+      return [p.fees[0], p.needs[0], p.routes[0], p.intakes[0]];
+    };
+    for (const x of silent('unknown')) expect(x).toMatchObject({ note, proof: { state: 'unknown' } });
+    expect(silent('unknown')[0]).toMatchObject({ min: null, max: null });
+    // What nobody has looked at yet stays inside, its note too.
+    expect(JSON.stringify(silent('draft'))).not.toContain('January');
+  });
+
   it('terms of their own for citizens of one country', () => {
     const r = recordOf(draft());
     const [route] = r.programs[1].facts.language_routes;

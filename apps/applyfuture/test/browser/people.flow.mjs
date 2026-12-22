@@ -178,6 +178,32 @@ export default {
     t.check((await s.page.getByLabel('Pasport raqami').inputValue()) === 'AA7654321', 'the student should see what we wrote');
   },
 
+  'what decides where one can go is read beside the rest, and what nobody told is not taken for a no': async (t) => {
+    const s = await t.student({ name: named('Munisa'), profile: {
+      certs: [], no_certs: true,
+      extra: { citizenship: 'UZ', parents: '', levels: { en: 3, ko: 0 }, interview: [], studied_in: 'ru', savings: 12000, grant: 'must', ready: ['passport', 'photo'], work_years: 0, gap_years: 2, unsure: ['budget'] },
+      goals: { level: 'bachelor', countries: ['KR'], fields: ['it'], teach: ['en'], budget: null, term: '' },
+    } });
+    const m = await t.member('admin');
+    await m.open(await pageOf(s));
+    const says = async (name, value) => {
+      const line = m.page.locator('.pp-pairs > div').filter({ has: m.page.locator('dt').getByText(name, { exact: true }) }).locator('dd');
+      t.check((await line.innerText()).trim() === value, `${name}: ${await line.innerText()}`);
+    };
+    await m.sees('Hali sertifikati yo‘q');
+    await says('Fuqarolik', 'O‘zbekiston');
+    await says('Tillar, o‘z bahosi bo‘yicha', 'Ingliz B1, koreys: bilmaydi');
+    await says('Suhbat tillari', 'Hozircha hech qaysi tilda');
+    await says('Oldingi o‘qish tili', 'Rus');
+    await says('Ish tajribasi', 'Yo‘q yoki bir yildan kam');
+    await says('O‘qishdagi tanaffus', '2 yil');
+    await says('Tayyor hujjatlar, o‘zi aytgan', 'Xorijga chiqish pasporti, Foto');
+    await says('Grant', 'Grantsiz o‘qiy olmaydi');
+    await says('Bank hisobidagi pul', '12\u00a0000\u00a0USD');
+    await says('Bir yillik o‘qish uchun byudjet', 'Hali bilmaydi'); // answered, and yet not known
+    await m.seesNot('Ota-onasining fuqaroligi'); // never asked, so nothing is claimed
+  },
+
   'a half-written message is still there on the way back, and one that could not be sent goes later': async (t) => {
     t.allow(/net::ERR_FAILED/);
     const s = await t.student();

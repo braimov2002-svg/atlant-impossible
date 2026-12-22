@@ -25,7 +25,7 @@ export function Frame({ title, lead, children }: { title: string; lead?: ReactNo
       </div>
       <div className="ac-brand" aria-hidden="true">
         <Summit className="first" />
-        <p>{t('slogan').split(/(?<=\.) /).map((line) => <span key={line}>{line}</span>)}</p>
+        <p>{t('slogan').replace('. ', '.\n').split('\n').map((line) => <span key={line}>{line}</span>)}</p>
       </div>
     </div>
   );

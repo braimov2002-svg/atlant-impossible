@@ -111,7 +111,9 @@ async function leftovers(env: Bindings, now: string) {
 /** Something still on its way while a student was erased may have come in after it. */
 async function eraseAgain(env: Bindings) {
   const has = (t: string, k = 'user_id') => `EXISTS (SELECT 1 FROM ${t} WHERE ${k} = u.id)`;
-  const u = await first<{ id: number }>(env.DB, `SELECT id FROM users u WHERE erased_at IS NOT NULL AND (${has('files')} OR ${has('documents')} OR ${has('letters')} OR ${has('messages', 'student_id')}) LIMIT 1`);
+  // Reports have no index by student: one list of them for all.
+  const late = [has('files'), has('documents'), has('letters'), has('messages', 'student_id'), has('requests'), 'u.id IN (SELECT user_id FROM reports)'];
+  const u = await first<{ id: number }>(env.DB, `SELECT id FROM users u WHERE erased_at IS NOT NULL AND (${late.join(' OR ')}) LIMIT 1`);
   if (u) await eraseStudent(env, u.id);
 }
 

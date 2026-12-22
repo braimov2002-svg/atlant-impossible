@@ -1,51 +1,133 @@
 import { dict } from './index';
 
-/** The first page for visitors. */
+/** The first page for visitors. The questions it shares with the questionnaire have their words in answers.ts. */
 export const landing = dict({
-  title: ['Qaysi universitetlarga kira olasiz?', 'Куда вы можете поступить?', 'Which universities can you get into?'],
+  title: ['Qayerga kira olasiz?', 'Куда вы можете поступить?', 'Where can you get in?'],
+  lead: [
+    "IELTS bilan, koreys tili bilan yoki umuman sertifikatsiz: to'rtta savol chet eldagi qaysi dasturlarga hozir topshira olishingizni va qolganlariga nima yetishmasligini ko'rsatadi.",
+    'С IELTS, с корейским или совсем без сертификата: четыре вопроса покажут, на какие программы за рубежом можно подавать уже сейчас и чего не хватает для остальных.',
+    'With IELTS, with Korean or with no certificate at all: four questions show which programmes abroad you can apply to now, and what is missing for the rest.',
+  ],
 
-  // --- three questions
-  q_level: ["Qaysi darajada o'qimoqchisiz?", 'На каком уровне хотите учиться?', 'Which level do you want to study at?'],
-  q_mark: ["Attestatingizdagi o'rtacha baho", 'Средний балл аттестата', 'Average mark at school, out of 5'],
-  q_mark_uni: ["Diplomingizdagi o'rtacha baho", 'Средний балл диплома', "Average mark for your bachelor's, out of 5"],
-  still: ["Hali o'qiyapman, {year}-yilda tugataman", 'Ещё учусь, окончу в {year} году', 'Still studying, finishing in {year}'],
-  q_cert: ['Til sertifikatingiz', 'Языковой сертификат', 'Your language certificate'],
+  // --- four questions
   no_cert: ["Hali yo'q", 'Пока нет', 'None yet'],
-  other: ['Boshqa', 'Другой', 'Another one'],
-  other_which: ['Sertifikat va ballni yozish', 'Указать сертификат и балл', 'Add the certificate and score'],
-  free: ["Ro'yxatdan o'tish shart emas, javoblar faqat shu qurilmada saqlanadi.", 'Регистрация не нужна, ответы хранятся только на этом устройстве.', 'No account needed, and your answers stay on this device.'],
+  other_cert: ['Boshqasi', 'Другой', 'Another one'],
+  which_cert: ['Qaysi sertifikat?', 'Какой сертификат?', 'Which certificate?'],
+  score: ['{test} natijangiz', 'Ваш результат {test}', 'Your {test} score'],
+  test_day: ['Imtihon kuni', 'День экзамена', 'Test day'],
+  holds: [
+    "Natija {n}\u00a0yil amal qiladi. Kunini yozmasangiz, hali kuchda ekanini bilib bo'lmaydi.",
+    'Результат действует {n}\u00a0{n:год|года|лет}. Без даты не понять, действует ли он ещё.',
+    'A result is valid for {n}\u00a0{n:year|years}. Without the test day we cannot tell whether yours still is.',
+  ],
+  q_lang: ['Qaysi chet tilini yaxshiroq bilasiz?', 'Какой иностранный язык вы знаете лучше всего?', 'Which foreign language do you know best?'],
+  no_lang: ['Hech qaysisini', 'Никакой', 'None'],
+  q_well: ['Uni qanchalik bilasiz?', 'Насколько хорошо?', 'How well do you know it?'],
+  interview: ["Shu tilda suhbatdan o'ta olaman", 'Смогу пройти на нём собеседование', 'I could do an interview in this language'],
+  interview_hint: ["Ba'zi universitetlar sertifikat o'rniga suhbat o'tkazadi.", 'Некоторые университеты вместо сертификата проводят собеседование.', 'Instead of a certificate some universities hold an interview.'],
+  q_stage: ["O'qishingiz qaysi bosqichda?", 'На каком этапе ваша учёба?', 'Where are you in your studies?'],
+  st_school: ["Maktabda o'qiyman", 'Учусь в школе', 'Still at school'],
+  st_left: ['Maktabni tugatganman', 'Школа окончена', 'Finished school'],
+  st_uni: ["Universitetda o'qiyman", 'Учусь в университете', 'At university'],
+  st_bachelor: ['Bakalavr diplomim bor', 'Есть диплом бакалавра', "Have a bachelor's degree"],
+  st_master: ['Magistr diplomim bor', 'Есть диплом магистра', "Have a master's degree"],
+  stage_hint: ["Litsey va kollej ham maktab o'rnida.", 'Лицей и колледж здесь тоже считаются школой.', 'A lyceum or a college counts as school here.'],
+  mark_school: ["Maktabdagi o'rtacha bahoyingiz", 'Средний балл в школе', 'Your average mark at school'],
+  mark_uni: ["Universitetdagi o'rtacha bahoyingiz", 'Средний балл в университете', 'Your average mark at university'],
+  mark_hint: [
+    "5 ballik tizimda, eng yaqinini tanlang. Aniq bahoni yoki boshqa tizimni keyingi savollarda yozasiz.",
+    'По пятибалльной шкале, выберите ближайший. Точный балл или другую шкалу можно указать в следующих вопросах.',
+    'Out of 5: choose the nearest. You can give the exact mark, or another scale, in the questions that follow.',
+  ],
+  free: ["Ro'yxatdan o'tish shart emas, javoblaringiz shu qurilmada saqlanadi.", 'Регистрация не нужна, ответы хранятся на этом устройстве.', 'No account needed, and your answers stay on this device.'],
   forget: ["Javoblarni o'chirish", 'Удалить ответы', 'Delete the answers'],
 
-  // --- the wall
-  wall: ['{k}\u00a0ta davlatda {n}\u00a0ta universitet', '{n} {n:университет|университета|университетов} в\u00a0{k} {k:стране|странах|странах}', '{n} {n:university|universities} in {k} {k:country|countries}'],
-  wall_text: ['Har bir koshin bitta universitet. Javob bersangiz, sizga moslari rangga kiradi.', 'Каждая плитка — университет. Ответьте, и подходящие вам станут цветными.', 'Each tile is a university. Answer, and the ones that fit you get their colours.'],
-  coming: ["Universitetlar ro'yxati yuklanmoqda", 'Загружаем список университетов', 'Loading the universities'],
-  fits: ['{total}\u00a0ta universitetdan {n}\u00a0tasi sizga mos', 'Вам {n:подходит|подходят|подходят} {n}\u00a0из\u00a0{total} {total:университета|университетов|университетов}', '{n}\u00a0of\u00a0{total} universities {n:fits|fit} you'],
-  go_on: ['Qolgan savollarga ham javob bering', 'Ответьте и на остальные вопросы', 'Answer the other questions too'],
-  none: ['Hozircha sizga mos universitet topilmadi', 'Пока нет университета, который вам подходит', 'No university fits you yet'],
-  left: ["Yana {n}\u00a0tasi qolgan {k:javobingizga} bog'liq.", 'Ещё\u00a0{n} {n:зависит|зависят|зависят} от {k:последнего ответа|остальных ответов|остальных ответов}.', '{n}\u00a0more {n:depends|depend} on the {k:last answer|other answers}.'],
-  closed: ['Ulardan {n}\u00a0tasida qabul hozir yopiq.', 'В\u00a0{n}\u00a0из\u00a0них приём сейчас закрыт.', 'Admissions are closed at {n}\u00a0of\u00a0them.'],
-  closed_all: ['Qabul hozir yopiq.', 'Приём сейчас закрыт.', 'Admissions are closed for now.'],
-  by_cert: ["Yana {n}\u00a0tasi til sertifikatingizga bog'liq.", 'Ещё\u00a0{n} {n:зависит|зависят|зависят} от вашего сертификата.', '{n}\u00a0more {n:depends|depend} on your certificate.'],
-  by_more: ["Yana {n}\u00a0tasi haqida aytish uchun ma'lumotingiz yetishmaydi.", 'По {n}\u00a0{n:университету|университетам|университетам} не хватает ваших данных.', 'For {n}\u00a0more we need your details.'],
-  unlock: ["{test} bo'lsa, yana {n}\u00a0tasi mos keladi.", '{test} откроет ещё\u00a0{n}.', 'With {test}, {n}\u00a0more would fit.'],
-  skip: ["Koshinlardan keyingi qismga o'tish", 'Пропустить плитки', 'Skip the tiles'],
+  // --- the three letters beside them
+  board: ['Natija', 'Результат', 'Your result'],
+  over: ['{k}\u00a0ta davlatda {n}\u00a0ta dastur', '{n}\u00a0{n:программа|программы|программ} в\u00a0{k}\u00a0{k:стране|странах|странах}', '{n}\u00a0{n:programme|programmes} in {k}\u00a0{k:country|countries}'],
+  start: [
+    "Siz haqingizda hali hech narsa ma'lum emas, shuning uchun hammasi C da. Har bir javob ularni siljitadi.",
+    'О вас пока ничего не известно, поэтому все они на C. Каждый ответ их сдвигает.',
+    'We know nothing about you yet, so all of them are at C. Every answer moves them.',
+  ],
+  unlock: ['Ulardan {n}\u00a0tasiga faqat {x} yetishmayapti.', 'Для {n} из них не хватает только {x}.', '{x} is all that is missing for {n} of them.'],
+  waiting: ['{n}\u00a0ta dastur qolgan javoblaringizni kutyapti.', '{n}\u00a0{n:программа ждёт|программы ждут|программ ждут} остальных ответов.', '{n}\u00a0{n:programme is|programmes are} waiting for your other answers.'],
+  settled: ["Hamma savolga javob berilgan: har bir dasturda yana nima qilish kerakligi yozilgan.", 'На все вопросы есть ответы: у каждой программы написано, что ещё сделать.', 'You have answered everything: each programme says what is left to do.'],
+  not_now: ["Yana {n}\u00a0tasi hozircha bo'lmaydi", 'Ещё {n} пока не {n:получится|получатся|получатся}', '{n}\u00a0more {n:is|are} not possible for now'],
+  none_level: ["Katalogda bu darajadagi dastur hali yo'q.", 'В каталоге пока нет программ этого уровня.', 'The catalog has no programme at this level yet.'],
+  none_wishes: ["Hamma xohishingizga birdan mos dastur yo'q. Natijalar sahifasida qaysi biri nimani yopayotgani yozilgan.", 'Программы, которая отвечает всем пожеланиям сразу, нет. На странице результатов видно, что именно мешает.', 'No programme matches all your wishes at once. The results page shows which one stands in the way.'],
+  first: ['Birinchi dasturlar tekshirilmoqda', 'Первые программы сейчас сверяются', 'The first programmes are being checked'],
+  first_text: [
+    "Har bir talabni universitetning rasmiy sahifasi bilan solishtiryapmiz, shu bois hozir ko'rsatadigan dastur yo'q. Savollarga hozir ham javob bersangiz bo'ladi: birinchi universitetlar qo'shilishi bilan harflar yonida sonlar paydo bo'ladi.",
+    'Мы сверяем каждое требование с официальной страницей университета, поэтому показать пока нечего. Ответить можно уже сейчас: как только появятся первые университеты, рядом с буквами будут числа.',
+    'We are comparing every requirement with the official page of its university, so there is nothing to show yet. You can answer now all the same: the letters get their numbers with the first universities.',
+  ],
+  go_all: ['Barcha savollarga javob berish', 'Ответить на все вопросы', 'Answer all the questions'],
+  go_rest: ['Qolgan savollarga javob berish', 'Ответить на остальные вопросы', 'Answer the other questions'],
+  go_change: ["Javoblarni o'zgartirish", 'Изменить ответы', 'Change your answers'],
+  see: ["Dasturlarni ko'rish", 'Посмотреть программы', 'See the programmes'],
+  nearest: ['Sizga eng yaqinlari', 'Ближе всего к вам', 'Nearest to you'],
 
-  // --- the best of them
-  best: ['Sizga eng {n:moslari}', 'Больше всего вам {n:подходит|подходят|подходят}', 'Your best {n:match|matches}'],
-  closest: ['Talablari sizga eng yaqinlari', 'Ближе всего к вам по требованиям', 'Your closest matches'],
-  go: ["Ro'yxatdan o'tib, davom etish", 'Зарегистрироваться и продолжить', 'Create an account and continue'],
+  // --- how it works
+  how: ['Bu qanday ishlaydi', 'Как это работает', 'How it works'],
+  how_answer: ['Siz javob berasiz', 'Вы отвечаете', 'You answer'],
+  how_answer_text: [
+    "Nima o'qigansiz, qaysi tillarni bilasiz, qancha to'lay olasiz: beshta qisqa bosqich. «Bilmayman» ham javob, u hech narsani yopib qo'ymaydi.",
+    'Что вы окончили, какие языки знаете, сколько можете платить: пять коротких шагов. «Не знаю» тоже ответ, он ничего не закрывает.',
+    'What you have finished, which languages you speak, what you can pay: five short steps. “I don’t know” is an answer too, and it closes no door.',
+  ],
+  how_compare: ['Biz solishtiramiz', 'Мы сравниваем', 'We compare'],
+  how_compare_text: [
+    "Har bir dasturning rasmiy talablari javoblaringiz bilan birma-bir solishtiriladi: til, baho, hujjatlar, pul, muddat. Harf shundan kelib chiqadi.",
+    'Официальные требования каждой программы сравниваются с вашими ответами по одному: язык, оценки, документы, деньги, сроки. Из этого и складывается буква.',
+    'We check the official requirements of each programme against your answers, one by one: language, marks, documents, money, dates. That decides its letter.',
+  ],
+  how_a: ['Hammasi bajarilgan.', 'Всё выполнено.', 'Everything is met.'],
+  how_b: ["Biri boshqa yo'l bilan bajariladi: suhbat, universitetning o'z imtihoni yoki til kursi.", 'Что-то выполняется другим путём: через собеседование, экзамен университета или языковой курс.', 'Something is met another way: through an interview, the university’s own test or a language course.'],
+  how_c: ["Biror narsa yetishmaydi yoki hali noma'lum.", 'Чего-то не хватает, или что-то пока неизвестно.', 'Something is missing, or not known yet.'],
+  how_next: ["Keyingi qadamni ko'rasiz", 'Вы видите следующий шаг', 'You see the next step'],
+  how_next_text: [
+    "Qaysi ball yetishmaydi, qaysi hujjatni olish, universitetdan nimani so'rash kerak va qaysi kungacha. Hech kim quruq «yo'q» bilan qolmaydi.",
+    'Какого балла не хватает, какой документ получить, о чём спросить университет и до какого дня. Никто не остаётся с голым «нет».',
+    'Which score is missing, which document to get, what to ask the university, and by which day. Nobody is left with a bare no.',
+  ],
+
+  // --- where the data comes from
+  trust: ["Ma'lumot qayerdan olinadi", 'Откуда данные', 'Where the data comes from'],
+  trust_lead: [
+    "Tasdiqlangan har bir qiymat ortida rasmiy sahifa va uni tekshirgan kunimiz turadi.",
+    'За каждым подтверждённым значением стоят официальная страница и день, когда мы его проверили.',
+    'Every confirmed value comes with its official page and the day we checked it.',
+  ],
+  trust_unknown: ["Sahifada yozilmagan narsani o'zimizdan qo'shmaymiz: «aniqlanmagan» deb yozamiz.", 'Чего на странице нет, мы не додумываем: так и пишем, «не определено».', 'If the page does not say something, we do not fill it in: it reads “not determined”.'],
+  trust_old: ["Olti oydan oshgan ma'lumot eskirgan hisoblanadi. Unga tayangan dastur A ga tushmaydi.", 'Данные старше полугода считаются устаревшими. Программа, которая на них держится, не получит A.', 'After six months a value counts as out of date, and a programme that depends on it cannot be an A.'],
+  trust_wrong: ["Xato topsangiz, dastur sahifasidan xabar bering: rasmiy sahifani yana ochib ko'ramiz.", 'Заметили ошибку? Сообщите со страницы программы: мы снова откроем официальную страницу.', 'Found a mistake? Report it on the page of the programme, and we will check the official page again.'],
+  example: ['Katalogdan bir misol', 'Пример из каталога', 'One example from the catalog'],
+  tuition: ["O'qish narxi", 'Стоимость обучения', 'Tuition'],
+  fee: ["Ariza to'lovi", 'Сбор за заявку', 'Application fee'],
+
+  // --- countries
+  lands: ['Davlatlar', 'Страны', 'Countries'],
+  covered: ["Rasmiy ro'yxatdagi {n}\u00a0ta oliygohdan {m}\u00a0tasi kiritilgan", 'Внесено {m} из {n} учебных заведений официального списка', '{m} of the {n} institutions on the official list are entered'],
+  entered: ['{m}\u00a0ta universitet kiritilgan', '{m:Внесён|Внесено|Внесено} {m}\u00a0{m:университет|университета|университетов}', '{m}\u00a0{m:institution|institutions} entered'],
+  first_here: ['Birinchi universitetlar rasmiy sahifalari bilan solishtirilmoqda', 'Первые университеты сверяются с их официальными страницами', 'The first institutions are being compared with their official pages'],
+  lands_soon: ['Keyingilari', 'На очереди', 'Coming next'],
+  soon_text: [
+    "Bu davlatlar birin-ketin ochiladi. Hisobingiz bo'lsa, kerakli davlat ochilganda xabar beramiz.",
+    'Эти страны открываются одна за другой. Если у вас есть аккаунт, мы сообщим, когда откроется нужная.',
+    'These open one after another. With an account you can ask us to tell you when yours does.',
+  ],
 
   // --- how an application travels, and who acts
-  way: ["Arizaning yo'li", 'Путь заявки', 'How an application travels'],
+  way: ["Ariza bersangiz nima bo'ladi", 'Что происходит с заявкой', 'What happens when you apply'],
   way_papers: ['Siz hujjatlarni tayyorlaysiz', 'Вы готовите документы', 'You prepare the documents'],
   way_papers_text: [
-    "Universitetni tanlasangiz, qaysi hujjatlar kerakligi ro'yxat bo'lib chiqadi. Har birini bir marta yuklaysiz, u hamma arizaga yaraydi.",
-    'Выберите университет, и появится список нужных документов. Каждый загружаете один раз, он подойдёт для всех заявок.',
-    'Choose a university and you get the list of papers it wants. You upload each one once, for all your applications.',
+    "Dasturni tanlasangiz, unga kerakli hujjatlar ro'yxat bo'lib chiqadi. Har birini bir marta yuklaysiz, u hamma arizaga yaraydi.",
+    'Выберите программу, и появится список нужных документов. Каждый загружаете один раз, он подойдёт для всех заявок.',
+    'Choose a programme and you get the list of documents it asks for. You upload each one once, for all your applications.',
   ],
   way_check: ['Biz tekshiramiz', 'Мы проверяем', 'We check them'],
-  way_check_text: ["Xodimimiz har bir hujjatni ko'radi. Xatosi bo'lsa, nimani tuzatishni yozadi.", 'Наш сотрудник смотрит каждый документ и пишет, что исправить, если что-то не так.', 'Our staff look at every paper. If something is wrong, they tell you what to fix.'],
+  way_check_text: ["Xodimimiz har bir hujjatni ko'radi. Xatosi bo'lsa, nimani tuzatishni yozadi.", 'Наш сотрудник смотрит каждый документ и пишет, что исправить, если что-то не так.', 'Our staff look at every document. If something is wrong, they tell you what to fix.'],
   way_send: ['Biz universitetga topshiramiz', 'Мы подаём заявку в университет', 'We submit your application'],
   way_send_text: ["Universitetning o'zi qanday so'rasa, shunday: saytida, email orqali yoki pochta bilan.", 'Так, как просит сам университет: на его сайте, по электронной почте или обычной почтой.', 'The way the university itself asks for it: on its website, by email or by post.'],
   way_review: ["Universitet ko'rib chiqadi", 'Университет рассматривает заявку', 'The university reviews it'],
@@ -55,28 +137,37 @@ export const landing = dict({
   way_place: ["Siz o'rinni tasdiqlaysiz", 'Вы подтверждаете место', 'You confirm your place'],
   way_place_text: ["Qabul qilinsangiz, taklifga qaysi kungacha javob berish kerakligi ko'rinib turadi.", 'Если вас приняли, видно, до какого дня нужно ответить на предложение.', 'If you are accepted, you see by which day to answer the offer.'],
 
-  // --- what is in the catalog
-  where: ["Qaysi davlatlarda o'qish mumkin", 'В каких странах можно учиться', 'Where you can study'],
-  has: ['{n} ta universitet', '{n} {n:университет|университета|университетов}', '{n} {n:university|universities}'],
-  from: ['{x} dan', 'от {x}', 'from {x}'],
-  free_too: ['Bepuli ham bor', 'Есть и бесплатно', 'Some are free'],
-  free_only: ["O'qish bepul", 'Обучение бесплатное', 'No tuition'],
-  no_price: ['Narxi aniqlanmagan', 'Цена не уточнена', 'Price not confirmed yet'],
-  where_note: [
-    "Bakalavrda bir yillik o'qishning eng past narxi, dollarda, {day} kursi bo'yicha.",
-    'Самая низкая цена года обучения на бакалавриате, в долларах по курсу на {day}.',
-    "The lowest tuition for a year of a bachelor's, in dollars at the rate of {day}.",
+  // --- the app
+  app: ['Telefonda ham, kompyuterda ham', 'На телефоне и на компьютере', 'On your phone and your computer'],
+  app_text: [
+    "Ilovani Android, iPhone, Windows va Mac qurilmalariga o'rnatsa bo'ladi, hisob hammasida bitta: telefonda boshlaganingizni kompyuterda davom ettirasiz. Hech narsa o'rnatmay, brauzerda ishlatsangiz ham bo'ladi.",
+    'Приложение можно установить на Android, iPhone, Windows и Mac, аккаунт везде один: начинаете на телефоне, продолжаете на компьютере. Можно и ничего не устанавливать, а работать в браузере.',
+    'You can install the app on Android, iPhone, Windows and Mac, with one account for all of them: start on the phone, go on at the computer. Or install nothing and stay in the browser.',
   ],
+
+  begin: ['Savollardan boshlash', 'Начать с вопросов', 'Start with the questions'],
 
   // --- honest questions
   asks: ["Savolingiz bo'lsa", 'Если есть вопросы', 'Questions you may have'],
+  ask_none: ["Sertifikatim yo'q. Shunda ham topshira olamanmi?", 'У меня нет сертификата. Можно ли всё равно подать?', 'I have no certificate. Can I still apply?'],
+  ask_none_text: [
+    "Tilni suhbatda yoki o'z imtihonida tekshiradigan, yoki avval til kursiga oladigan universitetlar bor: bunday dasturlar B harfi bilan chiqadi. Tilni noldan boshlaganlar uchun til kurslari bor. Qolganlarida qaysi sertifikat va necha ball kerakligi yozilgan.",
+    'Есть университеты, которые проверяют язык на собеседовании или на своём экзамене либо сначала берут на языковой курс: такие программы стоят под буквой B. Кто начинает язык с нуля, может начать с языкового курса. У остальных написано, какой сертификат и какой балл нужны.',
+    'Some universities interview you, give you a test of their own, or take you into a language course first: their programmes are marked B. If you are starting from zero, a language course is a way to begin. The others say which certificate they want, and which score.',
+  ],
+  ask_cost: ['Bu pullikmi?', 'Это платно?', 'Does it cost anything?'],
+  ask_cost_text: [
+    "Qayerga kira olishingizni bilish bepul, hisob ham kerak emas. Ariza bo'yicha xizmatimiz narxi siz bilan alohida kelishiladi: to'lashdan oldin uni yozma so'rang. Ilova orqali pul to'lanmaydi. Universitetning ariza to'lovi, o'qish, tarjima, viza va yo'l alohida xarajat.",
+    'Узнать, куда вы можете поступить, можно бесплатно и без аккаунта. Цена нашей работы над заявкой согласуется с вами отдельно: попросите её письменно, прежде чем платить. Через приложение деньги не платят. Сбор университета за заявку, обучение, переводы, виза и дорога оплачиваются отдельно.',
+    'Finding out where you can get in is free and needs no account. The price of our work on an application is agreed with you separately: ask for it in writing before you pay. No money is paid through the app. The university’s application fee, tuition, translations, visa and travel are costs of their own.',
+  ],
   ask_sure: ['Qabul qilinishim kafolatlanadimi?', 'Поступление гарантировано?', 'Is admission guaranteed?'],
   ask_sure_text: [
-    "Yo'q. Qabul haqida faqat universitetning o'zi qaror qiladi, buni hech kim va'da qila olmaydi. Biz universitet e'lon qilgan talablarni siz aytgan ma'lumotlar bilan solishtiramiz. Grant haqida uni beradigan tashkilot, viza haqida elchixona qaror qiladi.",
-    'Нет. О приёме решает только сам университет, и обещать его никто не может. Мы сравниваем опубликованные требования с тем, что вы о себе рассказали. О гранте решает тот, кто его даёт, о визе решает посольство.',
-    'No. Only the university decides who gets in, and nobody can promise it. We compare the requirements it has published with what you tell us. A grant is decided by whoever gives it, a visa by the embassy.',
+    "Yo'q. Qabul haqida faqat universitetning o'zi qaror qiladi, buni hech kim va'da qila olmaydi. A harfi ham faqat bitta narsani bildiradi: e'lon qilingan majburiy talablar bajarilgan. Grant haqida uni beradigan tashkilot, viza haqida elchixona qaror qiladi.",
+    'Нет. О приёме решает только сам университет, и обещать его никто не может. Буква A тоже значит лишь одно: опубликованные обязательные требования выполнены. О гранте решает тот, кто его даёт, о визе — посольство.',
+    'No. Only the university decides who gets in, and nobody can promise it. An A means just one thing: the mandatory requirements it has published are met. A grant is decided by whoever gives it, a visa by the embassy.',
   ],
-  ask_who: ["Hujjatlarimni kim ko'radi?", 'Кто увидит мои документы?', 'Who sees my papers?'],
+  ask_who: ["Hujjatlarimni kim ko'radi?", 'Кто увидит мои документы?', 'Who sees my documents?'],
   ask_who_text: [
     "Xodimlarimiz va siz tanlagan universitet. Boshqa talabalar ko'rmaydi. Fayllar shifrlab saqlanadi, xodim faylingizni ochsa, kim va qachon ochgani jurnalga yoziladi.",
     'Наши сотрудники и выбранный вами университет. Другие студенты их не увидят. Файлы хранятся в зашифрованном виде, а когда сотрудник открывает файл, в журнал записывается, кто и когда это сделал.',
@@ -86,18 +177,8 @@ export const landing = dict({
   ask_missing: ["Universitetim ro'yxatda bo'lmasa-chi?", 'А если моего университета нет в списке?', 'What if my university is not in the list?'],
   ask_missing_text: ["Ro'yxatdan o'tib, nomini bizga yozib yuboring. Xodimimiz tekshirib, javobini ilovada yozadi.", 'Зарегистрируйтесь и пришлите нам его название. Сотрудник проверит и ответит в приложении.', 'Create an account and send us its name. Our staff will look into it and answer in the app.'],
   ask_missing_more: ["Universitet so'rash", 'Спросить об университете', 'Ask for a university'],
-  ask_answer: ['Universitet javobini qanday bilaman?', 'Как я узнаю ответ университета?', "How do I learn the university's answer?"],
+  ask_answer: ['Universitet javobini qanday bilaman?', 'Как я узнаю ответ университета?', 'How will I hear from the university?'],
   ask_answer_text: ["Arizangizdagi har bir o'zgarish haqida ilovada bildirishnoma chiqadi, javob haqida ham.", 'О каждом изменении в заявке в приложении появляется уведомление, об ответе тоже.', 'Every change in your application brings a notification in the app, and so does the answer.'],
   ask_answer_push: ["Qurilmangizda bildirishnomalarni yoqsangiz, ilova yopiq bo'lsa ham ko'rasiz.", 'Включите уведомления на устройстве, и вы увидите его, даже когда приложение закрыто.', 'Turn notifications on for your device and you see it even when the app is closed.'],
   ask_answer_mail: ['Emailingizni tasdiqlasangiz, u yerga ham yozamiz.', 'Подтвердите почту, и мы напишем и туда.', 'Once you confirm your email, we write there too.'],
-  ask_where: ['Qaysi qurilmalarda ishlaydi?', 'На каких устройствах это работает?', 'What does it run on?'],
-  ask_where_text: [
-    "Telefon va kompyuter brauzerida. Android, iPhone, Windows va macOS qurilmalariga o'rnatsa ham bo'ladi. Hisobingiz hamma joyda bitta: telefonda boshlaganingizni kompyuterda davom ettirasiz.",
-    'В браузере телефона и компьютера. Можно и установить: на Android, iPhone, Windows и macOS. Аккаунт везде один: начинаете на телефоне, продолжаете на компьютере.',
-    'In the browser of a phone or a computer. You can also install it on Android, iPhone, Windows and macOS. Your account is the same everywhere: start on the phone, go on at the computer.',
-  ],
-
-  // --- the app
-  app: ['Telefon va kompyuteringiz uchun ilova', 'Приложение для телефона и компьютера', 'The app for your phone and computer'],
-  app_text: ["Shu sahifalarning o'zi, lekin alohida belgidan va o'z oynasida ochiladi.", 'Те же страницы, но со своим значком и в отдельном окне.', 'The same pages, with an icon and a window of their own.'],
 });

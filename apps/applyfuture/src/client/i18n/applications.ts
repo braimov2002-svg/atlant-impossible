@@ -22,7 +22,7 @@ export const applications = dict({
   how_send: ['Bir bosishda yuborasiz', 'Отправляете одним нажатием', 'You send it with one press'],
   how_send_text: ['Xodimimiz tekshirib, universitetga topshiradi', 'Наш сотрудник проверит заявку и подаст её в университет', 'Our staff check it and submit it to the university'],
   how_answer: ["Javobni shu yerda ko'rasiz", 'Ответ увидите здесь', 'You see the answer here'],
-  how_answer_text: ['Har bir qadam haqida xabar keladi', 'О каждом шаге придёт уведомление', 'You are told about every step'],
+  how_answer_text: ['Har bir qadam haqida xabar keladi', 'О каждом шаге придёт уведомление', 'We let you know about every step'],
 
   // --- what is waited for
   w_papers: ['Yana {n}\u00a0ta hujjat kerak', '{n:Нужен|Нужны|Нужно} ещё {n}\u00a0{n:документ|документа|документов}', '{n}\u00a0more {n:document|documents} needed'],
@@ -221,7 +221,6 @@ export const applications = dict({
   f_tuition: ["O'qish narxi", 'Стоимость учёбы', 'Tuition'],
   f_fee: ["Ariza to'lovi", 'Сбор за заявку', 'Application fee'],
   no_fee: ["to'lov yo'q", 'нет', 'none'],
-  free: ['bepul', 'бесплатно', 'free'],
   sources: ['Talablar va manbalar', 'Требования и источники', 'Requirements and sources'],
   website: ['Universitet sayti', 'Сайт университета', 'University website'],
   edit_title: ["Arizani o'zgartirish", 'Изменить заявку', 'Change the application'],

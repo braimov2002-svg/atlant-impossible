@@ -7,7 +7,7 @@ import { addDays, addWorkDays, tashkentToday } from '../src/shared/dates';
 import type { DocType } from '../src/shared/names';
 import type { AppDetail, Needed } from '../src/shared/types';
 import { addUniversity, addUser, env, many, meanwhile, one, person, signIn, startDb, stopDb, type Client } from './helpers';
-import { program, student as sampleStudent } from './sample';
+import { program, student as sampleStudent, sure } from './sample';
 
 beforeAll(() => startDb(), 60_000);
 afterAll(() => stopDb());
@@ -18,7 +18,7 @@ let n = 0;
 
 /** A program whose dates are always ahead of today. */
 const live = (over = {}) =>
-  program({ intakes: [{ term: month(200), open: addDays(today, -10), close: addDays(today, 60), result: addDays(today, 90), sure: true }], ...over });
+  program({ intakes: [{ term: month(200), open: addDays(today, -10), close: addDays(today, 60), result: addDays(today, 90), sure: true, proof: sure() }], ...over });
 
 async function doc(userId: number, type: DocType, part = 'main', lang = '', status = 'uploaded') {
   const bytes = new TextEncoder().encode('%PDF-1.4 sinov');
@@ -77,7 +77,7 @@ describe('a draft', () => {
     expect((await s.c('POST', '/applications', { university_id: 99999, program_code: 'bachelor-en' })).status).toBe(404);
     expect((await s.c('POST', '/applications', { university_id: u, program_code: 'nope' })).status).toBe(404);
     expect((await s.c('POST', '/applications', { university_id: u, program_code: 'bachelor-en', term: '2020-01' })).body.error).toBe('invalid:term');
-    await env.DB.prepare('UPDATE universities SET active = 0 WHERE id = ?').bind(u).run();
+    await env.DB.prepare('UPDATE institutions SET active = 0 WHERE id = ?').bind(u).run();
     expect((await s.c('POST', '/applications', { university_id: u, program_code: 'bachelor-en' })).status).toBe(404);
   });
 
@@ -109,7 +109,7 @@ describe('a draft', () => {
     const s = await ready();
     const u = await uni();
     const id = await apply(s.c, u);
-    const put = (programs: unknown) => env.DB.prepare(`UPDATE universities SET data = json_set(data, '$.programs', json(?)) WHERE id = ?`).bind(JSON.stringify(programs), u).run();
+    const put = (programs: unknown) => env.DB.prepare(`UPDATE institutions SET data = json_set(data, '$.programs', json(?)) WHERE id = ?`).bind(JSON.stringify(programs), u).run();
     await put([live({ intakes: [{ term: month(200), close: addDays(today, 30), sure: true }] })]);
     await refreshDrafts(env, u);
     expect(await one('SELECT close_on FROM applications WHERE id = ?', id)).toEqual({ close_on: addDays(today, 30) });
@@ -121,7 +121,7 @@ describe('a draft', () => {
 });
 
 describe('a start that has closed', () => {
-  const put = (u: number, programs: unknown) => env.DB.prepare(`UPDATE universities SET data = json_set(data, '$.programs', json(?)) WHERE id = ?`).bind(JSON.stringify(programs), u).run();
+  const put = (u: number, programs: unknown) => env.DB.prepare(`UPDATE institutions SET data = json_set(data, '$.programs', json(?)) WHERE id = ?`).bind(JSON.stringify(programs), u).run();
   const notices = (user: number) => many(`SELECT params, link FROM notifications WHERE user_id = ? AND kind = 'intake'`, user);
 
   it('the draft goes on to the next one as soon as it is known, and the student hears of it once', async () => {
@@ -160,6 +160,26 @@ describe('a start that has closed', () => {
     expect(await refreshDrafts(env, u)).toEqual([]);
     expect((await get(s.c, id)).term).toBe(soft.term);
     expect(await notices(s.id)).toEqual([]);
+  });
+
+  it('for the citizens of one country, who have days and papers of their own, may still be open for the others', async () => {
+    const [soon, next] = [month(200), month(400)];
+    const round = (term: string, close: number) => ({ term, close: addDays(today, close), sure: true });
+    const paper = (type: DocType) => ({ type, required: true });
+    const offer = (all: number, uz: number) =>
+      [live({ intakes: [round(soon, all), round(next, 300)], docs: [paper('passport')], only: { UZ: { intakes: [round(soon, uz), round(next, 250)], docs: [paper('passport'), paper('cv')] } } })];
+    const u = await uni({ programs: offer(60, 30) });
+    const [uz, kz] = [await ready(), await ready({}, { extra: { citizenship: 'KZ' } })];
+    const [a, b] = [await apply(uz.c, u), await apply(kz.c, u)];
+    const days = async () => (await many('SELECT term, close_on FROM applications WHERE id IN (?, ?) ORDER BY id', a, b)).map((r) => [r.term, r.close_on]);
+    expect(await days()).toEqual([[soon, addDays(today, 30)], [soon, addDays(today, 60)]]);
+    expect([await get(uz.c, a), await get(kz.c, b)].map((x) => x.items.some((i) => i.type === 'cv'))).toEqual([true, false]);
+    await put(u, offer(50, 20));
+    await refreshDrafts(env, u);
+    expect(await days()).toEqual([[soon, addDays(today, 20)], [soon, addDays(today, 50)]]);
+    await put(u, offer(50, -1));
+    expect(await refreshDrafts(env, u)).toEqual([uz.id]);
+    expect(await days()).toEqual([[next, addDays(today, 250)], [soon, addDays(today, 50)]]);
   });
 
   it('does not make a second application for the same start', async () => {
@@ -223,6 +243,18 @@ describe('sending', () => {
     // Later changes of the profile do not change what was sent.
     await (await profileStmt(env, s.id, sampleStudent({ school: { name: 'S', end_year: 2027, finished: false, years: 11, grade: 5, scale: '5' } }))).run();
     expect((await get(s.c, id)).docs).toEqual({ done: 7, total: 7 });
+  });
+
+  it('our days for submitting count from when the university takes applications', async () => {
+    const s = await ready();
+    const open = addDays(today, 40);
+    const id = await apply(s.c, await uni({ programs: [live({ intakes: [{ term: month(200), open, close: addDays(today, 90), sure: true, proof: sure() }] })] }));
+    const due = async () => one('SELECT check_due, send_due FROM applications WHERE id = ?', id);
+    await s.c('POST', `/applications/${id}/submit`);
+    // The papers are checked at once all the same.
+    expect(await due()).toEqual({ check_due: addWorkDays(today, 2), send_due: addWorkDays(open, 2 + 3) });
+    await staff.c('POST', `/applications/${id}/status`, { status: 'preparing' });
+    expect((await due()).send_due).toBe(addWorkDays(open, 3));
   });
 
   it('our staff see what the student has changed since', async () => {
@@ -328,7 +360,7 @@ describe('sending', () => {
 
   it('works for a university whose documents and dates nobody knows yet', async () => {
     const s = await ready();
-    const id = await apply(s.c, await uni({ programs: [live({ docs: [], intakes: [], tests: [], tests_required: null })] }));
+    const id = await apply(s.c, await uni({ programs: [live({ docs: [], intakes: [], routes: [{ kind: 'any', proof: { state: 'unknown', src: -1, at: '' } }] })] }));
     expect(await get(s.c, id)).toMatchObject({ blocks: [], close_on: null, send_by: null, term: '' });
     expect((await s.c('POST', `/applications/${id}/submit`)).status).toBe(200);
   });

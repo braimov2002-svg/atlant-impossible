@@ -10,7 +10,8 @@ describe('error texts', () => {
     const codes = new Set<string>();
     for (const f of files) {
       const text = readFileSync(join(dir, f), 'utf8');
-      for (const call of text.matchAll(/\b(?:bad|badWith)\(([^)]*)/g)) for (const m of call[1].matchAll(/['`]([a-z_]+(?::[a-z_]+)?)/g)) codes.add(m[1]);
+      // What comes with a code in { … } is explained at the place it is about (test/data-words.test.ts).
+      for (const call of text.matchAll(/\b(?:bad|badWith)\(([^){]*)/g)) for (const m of call[1].matchAll(/['`]([a-z_]+(?::[a-z_]+)?)/g)) codes.add(m[1]);
       for (const m of text.matchAll(/error: '([a-z_]+)'|error=([a-z_]+)/g)) codes.add(m[1] ?? m[2]);
     }
     expect(codes.size).toBeGreaterThan(40);

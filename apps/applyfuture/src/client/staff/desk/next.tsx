@@ -2,10 +2,11 @@
 import type { ReactNode, RefObject } from 'react';
 import { blockers } from '../../../shared/checklist';
 import { daysBetween, tashkentToday } from '../../../shared/dates';
-import type { AppDetail, CatalogUniversity, StudentDetail } from '../../../shared/types';
+import type { AppDetail, StudentDetail } from '../../../shared/types';
 import { isOver, msOf, wasSent } from '../../applications/when';
 import { useFmt, useT } from '../../context';
 import { desk } from '../../i18n/desk';
+import { useSay as useJudge } from '../../say';
 import { Link } from '../../router';
 import { lastWord } from '../../ui/history';
 import { Banner, Btn, Icon, Section, type BtnProps } from '../../ui/kit';
@@ -15,8 +16,8 @@ import { useChanged } from './details';
 import { isUrl } from './form';
 import { Site } from './letters';
 import { isListed, papersOf, useCheckLink, useItemName } from './papers';
+import { factsOf, type Stand } from './stand';
 import { Lines } from './typing';
-import { isStale } from './uni';
 import { isOurs, mustPost } from './words';
 
 interface Say {
@@ -109,10 +110,14 @@ function useSay({ a, who, open }: Props): Say {
       return { act: true, title: t('n_right'), text, btns: step('preparing', t('n_right_btn')) };
     }
     case 'preparing': {
-      const { method, apply_url } = a.full_program;
+      const { method, apply_url, intakes } = a.full_program;
+      const rounds = intakes.filter((i) => i.term === a.term);
+      const opens = (rounds.find((i) => i.close === a.close_on) ?? rounds[0])?.open;
+      const early = !wasSent(a) && !!opens && opens > today;
       return {
-        act: true, title: t('n_send'), text: <><p>{t(`how_${method || 'none'}`)}</p><p>{by(a.due?.on, 'due')}</p></>,
-        btns: <>{step('sent', t('n_send_btn'))}{(apply_url || a.website) && <Btn kind="line" icon="arrow-up-right" href={apply_url || a.website}>{t(apply_url ? 'form' : 'open_site')}</Btn>}</>,
+        act: !early, title: early ? t('n_early', { day: f.day(opens) }) : t('n_send'),
+        text: <>{early && <p>{t('n_early_text')}</p>}<p>{t(`how_${method || 'none'}`)}</p><p>{by(a.due?.on, 'due')}</p></>,
+        btns: <>{step('sent', t('n_send_btn'), early ? 'line' : 'main')}{(apply_url || a.website) && <Btn kind="line" icon="arrow-up-right" href={apply_url || a.website}>{t(apply_url ? 'form' : 'open_site')}</Btn>}</>,
       };
     }
     case 'fix': return { title: t('n_fix'), text: <>{said}<p>{wasSent(a) ? t('n_fix_uni') : by(a.send_by, 'stu')}</p></>, btns: <>{write()}{step(wasSent(a) ? 'preparing' : 'submitted', t(wasSent(a) ? 't_preparing' : 't_submitted'), 'line')}</> };
@@ -167,19 +172,26 @@ export function ChangedPart({ a, who }: { a: AppDetail; who: StudentDetail }) {
 }
 
 /** Before it goes to the university: what is easily forgotten and costs a year. */
-export function BeforePart({ a, who, uni, open }: Props & { uni: CatalogUniversity | undefined }) {
+export function BeforePart({ a, who, stand, open }: Props & { /** null: students cannot see the programme; undefined: not known yet. */ stand: Stand | null | undefined }) {
   const t = useT(desk);
   const link = useCheckLink();
   const name = useItemName(who?.documents);
+  const judge = useJudge();
   const unseen = papersOf(a.items).filter((i) => i.state === 'uploaded');
   const lacks = blockers(a.items);
   const ours = a.items.filter((i) => i.state === 'staff' && i.required && !i.later);
   const forms = ours.filter((i) => !i.direct);
   const direct = ours.filter((i) => i.direct);
-  const papers = <a className="link" href="#dk-papers" onClick={(e) => { e.preventDefault(); document.getElementById('dk-papers')?.scrollIntoView(); }}>{t('b_papers')}</a>;
+  const down = (id: string, text: string) => <a className="link" href={`#${id}`} onClick={(e) => { e.preventDefault(); document.getElementById(id)?.scrollIntoView(); }}>{text}</a>;
+  const papers = down('dk-papers', t('b_papers'));
   const list: [text: string, act: ReactNode][] = [];
   if (!isListed(a)) list.push([t('unlisted'), a.website && <a key="b" className="link" href={a.website} target="_blank" rel="noreferrer">{t('open_site')}</a>]);
-  if (uni && isStale(uni)) list.push([t('b_stale'), <button key="b" type="button" className="link" onClick={() => open({ do: 'compare' })}>{t('stale_btn')}</button>]);
+  if (stand === null) list.push([t('b_gone'), <Link key="b" className="link" to={factsOf(a)}>{t('stand_open')}</Link>]);
+  else if (stand?.doubts.length) list.push([t('b_doubt', { n: stand.doubts.length }), <Link key="b" className="link" to={factsOf(a)}>{t('b_doubt_btn')}</Link>]);
+  // Only what the student lacks: papers have a line of their own, and what nobody has confirmed stands above.
+  const unmet = stand?.found.checks.filter((c) => (c.state === 'lack' || c.state === 'never') && c.key !== 'papers' && c.key !== 'window') ?? [];
+  const short = stand && (stand.found.group === 'c' || stand.found.group === 'no') ? judge.lacks({ ...stand.found, checks: unmet }) : [];
+  if (short.length) list.push([t('b_short', { list: short.join(', ') }), down('dk-stand', t('b_short_btn'))]);
   if (unseen.length) list.push([t('b_unseen', { n: unseen.length }), <Link key="b" className="link" to={link('')}>{t('b_check')}</Link>]);
   if (lacks.length) list.push([t('b_lacks', { list: lacks.map(name).join(', ') }), papers]);
   if (forms.length) list.push([t('b_forms', { list: forms.map(name).join(', ') }), papers]);

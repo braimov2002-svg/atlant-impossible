@@ -1,0 +1,82 @@
+// The papers: which ones, in what form, and which of them the student has already.
+import { matchNeeds, needsOf, placeOf, progress, type Item } from '../../shared/checklist';
+import type { Found } from '../../shared/find';
+import type { Profile } from '../../shared/profile';
+import type { DocInfo } from '../../shared/types';
+import { useApp, useFmt, useT } from '../context';
+import { program as words } from '../i18n/program';
+import { Origin } from '../ui/checks';
+import { DOC_ICON, DocState, useDocName } from '../ui/docs';
+import { Btn, Icon, Meter, Section } from '../ui/kit';
+
+export function Papers({ x, profile, docs, today }: { x: Found; profile: Profile; docs: DocInfo[]; today: string }) {
+  const { user } = useApp();
+  const t = useT(words);
+  const f = useFmt();
+  const name = useDocName();
+  const student = user?.role === 'student';
+  const { university: u, program: p } = x;
+  const items = matchNeeds(needsOf(p, profile), docs, today, { place: placeOf(u.id, p.code), term: x.intake?.term });
+  const { done, total } = progress(items);
+
+  // A paper with its apostille and its translation is one thing to get.
+  const papers = new Map<string, Item[]>();
+  for (const i of items) {
+    const key = i.key.split(':')[0];
+    papers.set(key, [...(papers.get(key) ?? []), i]);
+  }
+  // Mostly the whole list is from one page and one day: then that is said once, below it.
+  const proofs = p.docs.map((d) => d.proof);
+  const one = proofs.length > 0 && proofs.every((q) => q && q.state === proofs[0]!.state && q.src === proofs[0]!.src && q.at === proofs[0]!.at) ? proofs[0]! : null;
+  const nth = (i: Item, list: Item[]) => list.filter((y) => y.type === i.type && y.part === 'main').indexOf(i);
+
+  /** `said`: the words beside it tell already that it comes later. */
+  const state = (i: Item, said: boolean) => {
+    const later = i.later && !said;
+    // That it is not there yet is plain from the count above and from what stands at the others.
+    if (student && !i.direct) return i.state === 'missing' && !later ? null : <DocState state={i.state} later={later} />;
+    if (i.part === 'main' && profile.extra.ready?.includes(i.type)) return <span className="doc-state ok"><Icon name="check-circle" size={18} />{t('has')}</span>;
+    // What there is to say to anybody: that it is optional, comes later, or is not theirs to bring.
+    return i.state === 'optional' || i.state === 'staff' || later ? <DocState state={i.state} later={later} direct={i.direct} /> : null;
+  };
+  return (
+    <Section id="papers" title={t('papers')}>
+      <div className="stack">
+        {!p.docs.length && <p className="pg-hint">{t('papers_unknown')}</p>}
+        {student && total > 0 && (
+          <div className="pg-ready"><Meter value={done} max={total} label={t('papers')} /><span className="small muted">{t('papers_have', { done, total })}</span></div>
+        )}
+        <ul className="pg-papers">
+          {[...papers].map(([key, parts]) => {
+            const main = parts[0];
+            const own = p.docs.filter((d) => d.type === main.type)[nth(main, items)];
+            return (
+              <li key={key}>
+                <Icon name={DOC_ICON[main.type]} size={24} />
+                <div className="pg-paper">
+                  {parts.map((i) => {
+                    const after = i.part === 'apostille' && own?.apostille === 'after';
+                    return (
+                      <p key={i.key} className="pg-part">
+                        <span>{i.part === 'main' ? <b>{name(i)}</b> : name(i, true)}{after && `, ${t('apostille_after')}`}</span>
+                        {state(i, after)}
+                      </p>
+                    );
+                  })}
+                  {main.original && <p className="small muted">{t('by_post')}</p>}
+                  {main.after && <p className="small muted">{t('after')}</p>}
+                  {main.usual && p.docs.length > 0 && <p className="small muted">{t('usual')}</p>}
+                  {main.ends && <p className="small pg-old">{t('ends', { day: f.day(main.ends) })}</p>}
+                  {main.note && <p className="small">{f.text(main.note)}</p>}
+                  {!one && own?.proof && <Origin proof={own.proof} sources={u.sources} term={own.term} />}
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+        {one && <Origin proof={one} sources={u.sources} />}
+        {student && done < total && <div><Btn kind="line" size="s" icon="upload-simple" to="/docs">{t('papers_upload')}</Btn></div>}
+      </div>
+    </Section>
+  );
+}

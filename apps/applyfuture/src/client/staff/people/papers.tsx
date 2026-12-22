@@ -45,7 +45,7 @@ export function Papers({ s, today }: { s: StudentDetail; today: string }) {
   const w = useT(papers);
   const f = useFmt();
   const name = useDocName();
-  const wide = useMedia('(min-width: 640px)');
+  const wide = useMedia('(min-width: 600px)');
   if (!s.documents.length) return <p className="muted">{t('papers_none')}</p>;
   return (
     <div className="pp-parts">

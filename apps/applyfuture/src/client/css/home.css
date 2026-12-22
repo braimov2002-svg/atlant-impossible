@@ -1,28 +1,28 @@
+/* A student's home page (pages/home.tsx). Prefix: home-. The three letters are in letters.css. */
 .home-next { position: relative; display: grid; justify-items: start; gap: 14px; padding: clamp(22px, 5vw, 44px); overflow: hidden; }
 .home-next .btn { margin-top: 10px; }
 .home-next > :not(.summit) { position: relative; z-index: 1; }
 /* The words end before the way up; on a phone the way stands below them, beside the button. */
-@media (min-width: 600px) { .home-next:has(> .summit) > :not(.summit, .btn) { max-width: calc(100% - 280px); } }
-@media (max-width: 599px) { .home-next > .summit { width: 176px; right: -34px; bottom: -44px; } }
-.app-state { display: grid; gap: 8px; justify-items: end; width: 190px; }
-.app-state .route { width: 100%; }
-.app-state .mark { text-align: right; }
-@media (max-width: 599px) {
-  .row:has(.app-state) { flex-wrap: wrap; }
-  .row:has(.app-state) > .icon:last-child { display: none; }
-  .app-state { width: 100%; justify-items: start; padding-left: 70px; margin-top: -4px; }
-  .app-state .mark { text-align: left; }
+@media (min-width: 600px) {
+  .home-next > .summit { width: min(300px, 42%); }
+  .home-next:has(> .summit) > :not(.summit, .btn) { max-width: 62%; }
 }
-.unlock { display: flex; align-items: center; gap: 14px; margin-top: 16px; padding: 16px 18px; border-radius: 12px; background: var(--ok-soft); color: var(--ink); text-decoration: none; line-height: 1.35; }
-.unlock > b { flex: 1; }
-.unlock > .icon:first-child { color: var(--ok); }
-@media (hover: hover) { .unlock:hover > b { text-decoration: underline; text-underline-offset: 0.18em; } }
-.home-start { display: grid; gap: var(--gap); }
-@media (min-width: 1024px) { .home-start { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
-.home-wall { display: block; color: inherit; text-decoration: none; }
-.home-wall > .home-few { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
-.home-wall .tile { width: 100%; height: auto; }
-@media (hover: hover) { .home-wall:hover > p { text-decoration: underline; text-underline-offset: 0.18em; } }
-.ready { display: grid; gap: 8px; color: inherit; font-weight: 600; text-decoration: none; }
-@media (hover: hover) { .ready:hover > span:first-child { text-decoration: underline; text-underline-offset: 0.18em; } }
-.ready-bad { display: flex; align-items: center; gap: 6px; color: var(--bad); font-size: 0.9375rem; }
+@media (max-width: 599px) { .home-next > .summit { width: 176px; right: -66px; bottom: -44px; } }
+
+/* How far this application has come, in white on the blue. */
+.home-next > .route { width: min(100%, 420px); margin-top: 6px; }
+.home-next .route li.next { --c: var(--on-brand-2); }
+.home-next .route li.next .st-dot { border-width: 2px; background: var(--brand); }
+.home-next .route li.now { --c: #ffffff; }
+.home-next .route li.now .st-dot { background: var(--brand); }
+
+.home-where { container: ls / inline-size; display: grid; gap: 14px; justify-items: start; }
+.home-where > .ls { width: 100%; }
+.home-where.panel { padding: clamp(20px, 4vw, 36px); }
+.home-load { display: block; width: min(100%, 420px); height: clamp(2.2rem, 1.6rem + 2.4vw, 3.4rem); }
+.home-failed { display: flex; align-items: center; gap: 8px; color: var(--bad); font-weight: 600; }
+.home-failed > .icon { flex: none; }
+
+.home-icon { flex: none; color: var(--link); }
+.home-icon.bad { color: var(--bad); }
+@media (max-width: 599px) { .home-both, .home-both > .btn, .home-where > .btn { width: 100%; } }

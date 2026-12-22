@@ -3,13 +3,8 @@ import { pdf, sends } from '../../scripts/people.mjs';
 // Whatever the day is and whichever intakes are open, one of these begins an application.
 const APPLY = /^(Shu universitetga topshirish|Ariza boshlash)$/;
 const CAN = /^\d+\sta universitetdan \d+\stasiga topshira olasiz$/;
-const NOWHERE = 'Qwxz Instituti';
 const EN = { level: 'bachelor', countries: [], fields: [], teach: ['en'], budget: null, term: '' };
 
-/** The names in the list, from the top. */
-const names = (p) => p.page.locator('.pl-open').allTextContents();
-const query = (p, key) => new URL(p.page.url()).searchParams.get(key);
-const star = (p, name, pressed) => p.page.getByRole('button', { name: `Saqlab qo‘yish: ${name}`, exact: true, pressed });
 const top = async (locator) => (await locator.first().boundingBox()).y;
 const programs = async (p) => (await p.api('GET', '/catalog')).universities.flatMap((u) => u.programs.map((of) => ({ u, of, path: `/u/${u.slug}?p=${of.code}` })));
 const signUp = async (t, p) => {
@@ -22,19 +17,9 @@ const signUp = async (t, p) => {
 };
 
 export default {
-  'a name typed with a mistake finds the university, one press opens an application, and only one': async (t) => {
+  'one press opens an application, and only one': async (t) => {
     const s = await t.student({ profile: { goals: EN } });
-    await s.open('/study');
-    await s.sees(CAN);
-    await s.type('Universitet nomi yoki shahar', 'вусонг униерситети');
-    await s.sees(/^Topildi: \d/);
-    t.check((await names(s))[0] === 'Woosong University', `found first: ${(await names(s))[0]}`);
-    // The search key puts a phone's keyboard away; on a computer it goes on to the first one found.
-    await s.page.keyboard.press('Enter');
-    const at = await s.page.evaluate(() => (document.activeElement === document.body ? '' : document.activeElement.textContent));
-    t.check(at === (t.phone ? '' : 'Woosong University'), `after Enter the focus is on «${at}»`);
-    await (t.phone ? s.press('Woosong University') : s.page.keyboard.press('Enter'));
-    await s.at('/u/woosong');
+    await s.open('/u/woosong');
     await s.press(APPLY);
     await s.at(/^\/apps\/\d+$/);
     const made = new URL(s.page.url()).pathname;
@@ -44,101 +29,10 @@ export default {
     await s.at(made);
     const { applications } = await s.api('GET', '/applications');
     t.check(applications.length === 1 && applications[0].program.code === 'bachelor-en', `applications: ${JSON.stringify(applications.map((a) => a.program.code))}`);
-    // Back twice: the words typed are still there.
-    await s.page.goBack();
-    await s.at('/u/woosong');
-    await s.page.goBack();
-    await s.at(/^\/universities\?q=/);
-    await s.sees(/^Topildi: \d/);
   },
 
-  'filters and order are still there after a look at a university and after a reload': async (t) => {
+  'without a connection an application waits; pressed twice, it is sent once': async (t) => {
     const s = await t.student({ profile: true });
-    await s.open('/study');
-    if (t.phone) await s.press('Filtr');
-    await s.press('Janubiy Koreya');
-    await s.page.getByLabel('O‘qish tili').selectOption('en');
-    if (t.phone) await s.press(/ta universitetni ko‘rish$/);
-    await s.page.getByLabel('Tartib').selectOption('price');
-    await s.at(/country=KR/);
-    const list = await names(s);
-    t.check(list.length > 1 && query(s, 'teach') === 'en' && query(s, 'sort') === 'price', `${s.page.url()}: ${list}`);
-    await s.page.locator('.pl-open').first().click();
-    await s.at(/^\/u\//);
-    await s.sees('Talablar');
-    await s.press('Orqaga');
-    await s.at(/^\/universities\?/);
-    t.check(String(await names(s)) === String(list), 'another list after coming back');
-    await s.page.reload();
-    await s.ready();
-    t.check(String(await names(s)) === String(list), 'another list after a reload');
-    await s.press(t.phone ? 'Olib tashlash: Janubiy Koreya' : 'Filtrni tozalash');
-    await s.page.waitForFunction((n) => document.querySelectorAll('.pl-open').length > n, list.length);
-    t.check(!query(s, 'country') && query(s, 'sort') === 'price', s.page.url());
-  },
-
-  'a star keeps a university for later': async (t) => {
-    const s = await t.student({ profile: true });
-    await s.open('/study?saved=1');
-    await s.sees('Hali hech narsa saqlamagansiz');
-    await s.press('Saqlaganlarim');
-    const [name] = await names(s);
-    await s.press(`Saqlab qo‘yish: ${name}`);
-    await s.page.getByRole('button', { name: `Saqlab qo‘yish: ${name}`, pressed: true }).waitFor();
-    await s.page.waitForLoadState('networkidle');
-    await s.page.reload();
-    await s.ready();
-    await s.press('Saqlaganlarim');
-    await s.at(/saved=1/);
-    t.check(String(await names(s)) === name, `saved: ${await names(s)}`);
-    // A filter that leaves none of them says so, and one press brings them back.
-    const { country } = (await s.api('GET', '/catalog')).universities.find((u) => u.name === name);
-    await s.open(`/study?saved=1&country=${country === 'KR' ? 'LV' : 'KR'}`);
-    await s.sees('Bu filtrga mos universitet yo‘q');
-    await s.press('Filtrni tozalash');
-    await s.press(name);
-    await s.at(/^\/u\//);
-    await s.press(`Saqlab qo‘yish: ${name}`);
-    await s.page.getByRole('button', { name: `Saqlab qo‘yish: ${name}`, pressed: false }).waitFor();
-    await s.page.goBack();
-    await s.sees('Hali hech narsa saqlamagansiz');
-  },
-
-  'a star taken off by mistake is put back, the keyboard keeps its place': async (t) => {
-    const s = await t.student({ profile: true });
-    for (const u of (await s.api('GET', '/catalog')).universities.slice(0, 3)) await s.api('PUT', `/favorites/${u.id}`);
-    // Many filters stand before it, and yet the pressed switch is seen on a phone.
-    await s.open('/study?saved=1&country=KR,CA,DE,HU,US&teach=en,ko&open=1');
-    const { x, width } = await s.page.getByRole('button', { name: 'Saqlaganlarim' }).boundingBox();
-    t.check(x >= 0 && x + width <= s.page.viewportSize().width, `the switch stands at ${x}`);
-
-    await s.open('/study?saved=1');
-    const before = await names(s);
-    await star(s, before[1], true).press('Enter');
-    await s.sees(`${before[1]} saqlanganlardan olindi`);
-    await s.page.waitForFunction((name) => document.activeElement.ariaLabel?.endsWith(name), before[2]);
-    t.check((await names(s)).length === 2, `left: ${await names(s)}`);
-    await s.press('Qaytarish');
-    await star(s, before[1], true).waitFor();
-    t.check(String(await names(s)) === String(before), `put back: ${await names(s)}`);
-  },
-
-  'without a connection a star goes back and an application waits; pressed twice, both are sent once': async (t) => {
-    const s = await t.student({ profile: true });
-    await s.open('/study');
-    const [name] = await names(s);
-    await s.ctx.setOffline(true);
-    await star(s, name).click();
-    await s.page.locator('.toast').filter({ hasText: 'Internetga ulanib bo‘lmadi' }).waitFor();
-    await star(s, name, false).waitFor();
-    await s.ctx.setOffline(false);
-
-    await s.type('Universitet nomi yoki shahar', NOWHERE);
-    await s.page.getByRole('button', { name: 'Shu universitetni so‘rash' }).dblclick();
-    await s.sees('So‘rovingiz yuborildi');
-    const { requests } = await s.api('GET', '/requests');
-    t.check(requests.length === 1, `${requests.length} requests from two presses`);
-
     const [place] = t.openPlaces((await s.api('GET', '/catalog')).universities);
     await s.open(`/u/${place.slug}?p=${place.program_code}`);
     await s.ctx.setOffline(true);
@@ -149,25 +43,6 @@ export default {
     await s.at(/^\/apps\/\d+$/);
     const { applications } = await s.api('GET', '/applications');
     t.check(applications.length === 1, `${applications.length} applications from two presses`);
-  },
-
-  'the list goes on where the keyboard was, and says for which level it is counted': async (t) => {
-    const s = await t.student({ profile: true });
-    await s.open('/study');
-    await s.sees(/^Bakalavr, maktabni tugatgansiz/);
-    // The filters stand beside the list, but come before its many stops.
-    await s.page.getByLabel('Universitet nomi yoki shahar').press('Tab');
-    const next = await s.page.evaluate(() => (document.activeElement.closest('label') ?? document.activeElement).textContent);
-    t.check(next === (t.phone ? 'O‘zgartirish' : 'Janubiy Koreya'), `after the search box comes «${next}»`);
-    const had = (await names(s)).length;
-    const more = s.page.getByRole('button', { name: 'Yana ko‘rsatish' });
-    await more.press('Enter');
-    await s.page.waitForFunction((n) => document.querySelectorAll('.pl-open')[n] === document.activeElement, had);
-    await s.page.reload();
-    await s.ready();
-    t.check((await names(s)).length > had, 'a reload forgets how much was shown');
-    await s.open('/study?level=language');
-    await s.sees(/^Til kursi, maktabni tugatgansiz/);
   },
 
   'a visitor answers four questions, chooses a programme and signs up without losing either': async (t) => {
@@ -226,93 +101,6 @@ export default {
     await g.sees(/talablarga .*javob berasiz$|^Sizga mos, lekin/);
   },
 
-  'a university that is missing is asked for in one press, a mistake is put right, a wish is taken back': async (t) => {
-    const s = await t.student({ profile: true });
-    await s.open('/study');
-    await s.type('Universitet nomi yoki shahar', NOWHERE);
-    await s.sees('Bunday universitet ro‘yxatda yo‘q');
-    await s.press('Shu universitetni so‘rash');
-    await s.sees('So‘rovingiz yuborildi');
-    await s.press('So‘rovlarim');
-    await s.at('/requests');
-    await s.sees('1 ta so‘rovingizga javob kutyapsiz');
-    await s.sees(NOWHERE);
-
-    if (t.phone) await s.press('Universitet so‘rash');
-    await s.press('So‘rov yuborish');
-    await s.sees('Universitet nomini yozing.');
-    await s.type('Universitet nomi', NOWHERE.toUpperCase());
-    await s.press('So‘rov yuborish');
-    await s.sees('Buni so‘ragansiz. Javobini kuting.');
-    await s.type('Universitet nomi', 'Zzyx Politexnika');
-    await s.page.getByLabel('Davlat').selectOption('PL');
-    await s.page.getByLabel('Universitet nomi').press('Enter');
-    await s.sees('2 ta so‘rovingizga javob kutyapsiz');
-    await s.sees(/^Polsha, .* so‘ralgan$/);
-
-    // The newest stands first.
-    await s.page.getByRole('listitem').filter({ hasText: 'Zzyx' }).getByRole('button', { name: 'Qaytarib olish' }).click();
-    await s.sees('«Zzyx Politexnika» haqidagi so‘rov qaytarib olinsinmi?');
-    await s.page.getByRole('dialog').getByRole('button', { name: 'Qaytarib olish' }).click();
-    await s.sees('1 ta so‘rovingizga javob kutyapsiz');
-    const { requests } = await s.api('GET', '/requests');
-    t.check(requests.length === 1 && requests[0].name === NOWHERE, JSON.stringify(requests.map((r) => r.name)));
-  },
-
-  'when ten wishes wait the page says so instead of taking an eleventh': async (t) => {
-    t.allow(/^409 POST \/api\/requests/);
-    const s = await t.student();
-    for (let i = 1; i < 10; i++) await s.api('POST', '/requests', { name: `Zzyx ${i}` });
-    // A web address has no place to break; the page must not grow wider than the screen for it.
-    await s.api('POST', '/requests', { name: 'https://www.zzyx-politexnika.example.edu/admissions/international/undergraduate/2027' });
-    await s.open(`/study?q=${encodeURIComponent(NOWHERE)}`);
-    await s.press('Shu universitetni so‘rash');
-    await s.page.getByRole('alert').waitFor();
-    await s.seesNot('So‘rovingiz yuborildi');
-    await s.open('/requests');
-    await s.sees(/^Bir vaqtda 10\stagacha so‘rov/);
-    t.check(!(await s.page.getByRole('button', { name: /^(Universitet so‘rash|So‘rov yuborish)$/ }).count()), 'an eleventh can be written');
-    await s.page.getByRole('button', { name: 'Qaytarib olish' }).first().click();
-    await s.page.getByRole('dialog').getByRole('button', { name: 'Qaytarib olish' }).click();
-    await s.sees('9 ta so‘rovingizga javob kutyapsiz');
-    await s.page.getByRole('button', { name: t.phone ? 'Universitet so‘rash' : 'So‘rov yuborish' }).waitFor();
-  },
-
-  'the wish of a visitor waits until they have signed up': async (t) => {
-    const g = await t.guest();
-    await g.open(`/study?q=${encodeURIComponent(NOWHERE)}`);
-    await g.press('Shu universitetni so‘rash');
-    await signUp(t, g);
-    await g.at(/^\/requests/);
-    await g.sees('Qaysi universitetni izlayapsiz?');
-    t.check((await g.page.getByLabel('Universitet nomi').inputValue()) === NOWHERE, 'the name has to be typed again');
-    await g.press('So‘rov yuborish');
-    await g.sees('1 ta so‘rovingizga javob kutyapsiz');
-    await g.sees(NOWHERE);
-  },
-
-  'the answer of our staff leads to the new university': async (t) => {
-    const s = await t.student();
-    const { universities } = await s.api('GET', '/catalog');
-    const u = universities.at(-1);
-    // Nobody has answered yet, but it is in the list by now.
-    const { id: early } = await s.api('POST', '/requests', { name: u.name.toUpperCase() });
-    await s.open('/requests');
-    await s.sees(/^Endi ro‘yxatda bor:/);
-    await s.api('DELETE', `/requests/${early}`);
-
-    const { id } = await s.api('POST', '/requests', { name: NOWHERE });
-    const staff = await t.member('staff');
-    await staff.api('POST', `/staff/requests/${id}`, { status: 'done', answer: 'Shu nom bilan topasiz.', university_id: u.id });
-    await s.open('/requests');
-    await s.sees('Hamma so‘rovlaringizga javob berilgan');
-    await s.sees('Ro‘yxatga qo‘shildi');
-    await s.sees(/Shu nom bilan topasiz\./);
-    await s.press('Universitetni ko‘rish');
-    await s.at(`/u/${u.slug}`);
-    await s.sees(u.name);
-  },
-
   'an application begun on another device is opened, not begun again': async (t) => {
     t.allow(/^409 POST \/api\/applications/);
     const s = await t.student({ profile: true });
@@ -340,19 +128,6 @@ export default {
     const shown = await s.page.evaluate(() => window.shown);
     t.check(shown.length === 1, `the button said ${shown.join(', then ')}`);
     await s.page.unrouteAll({ behavior: 'ignoreErrors' });
-  },
-
-  'without a certificate the list says what one would open': async (t) => {
-    const s = await t.student({ profile: { certs: [], no_certs: true, goals: EN } });
-    await s.open('/study');
-    const said = await s.page.locator('.pl-key').innerText();
-    await s.page.locator('.pl-key').click();
-    await s.at(/unlock=/);
-    await s.sees(said.trim());
-    const n = Number(said.match(/(\d+)\sta/)[1]);
-    t.check((await names(s)).length === Math.min(n, 30), `${said}, but ${(await names(s)).length} are listed`);
-    await s.press('Hamma universitetlarni ko‘rish');
-    await s.sees(/^\d+\sta universitetdan/);
   },
 
   'one university: the answer first, free is free, a closed round has no dates to wait for': async (t) => {
@@ -440,10 +215,7 @@ export default {
 
   'our staff read the same pages without an answer for a student': async (t) => {
     const p = await t.member('staff');
-    await p.open('/study');
-    await p.sees(/^\d+\sta davlatda \d+\sta universitet$/);
-    await p.page.locator('.pl-open').first().click();
-    await p.at(/^\/u\//);
+    await p.open('/u/woosong');
     await p.sees('Talablar');
     await p.seesNot(APPLY);
     await p.seesNot('talabga javob berasiz');

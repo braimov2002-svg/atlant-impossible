@@ -20,8 +20,8 @@ const PAGE = 50;
 const ICONS: Record<Notice['kind'], IconName> = {
   status: 'paper-plane-tilt', note: 'note-pencil', doc_rejected: 'warning', doc_expiring: 'clock-countdown', deadline: 'clock-countdown', intake: 'calendar-blank',
   interview: 'video-camera', offer: 'clock-countdown', letter: 'envelope-simple', message: 'chat-circle-text', request: 'buildings',
-  closed: 'calendar-blank', gone: 'x-circle', waiting: 'clock-countdown', password_set: 'warning', new_paper: 'file-text', closing: 'clock-countdown',
-  new_application: 'tray', fixed: 'check-circle', student_step: 'paper-plane-tilt', new_letter: 'envelope-simple', new_request: 'buildings', overdue: 'warning', mail_refused: 'warning',
+  closed: 'calendar-blank', gone: 'x-circle', waiting: 'clock-countdown', password_set: 'warning', new_paper: 'file-text', closing: 'clock-countdown', country_open: 'globe-simple', report: 'check-circle',
+  new_application: 'tray', fixed: 'check-circle', student_step: 'paper-plane-tilt', new_letter: 'envelope-simple', new_request: 'buildings', overdue: 'warning', mail_refused: 'warning', new_report: 'flag',
 };
 const NEWS: Partial<Record<Status, IconName>> = { fix: 'warning', interview: 'video-camera', accepted: 'seal-check', enrolled: 'seal-check', rejected: 'x-circle', declined: 'x-circle', withdrawn: 'x-circle' };
 const iconOf = (n: Notice) => (n.kind === 'status' || n.kind === 'student_step' ? NEWS[n.params.status!] : undefined) ?? ICONS[n.kind];

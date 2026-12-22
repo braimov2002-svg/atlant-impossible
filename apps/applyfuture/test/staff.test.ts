@@ -1,5 +1,6 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { eraseStudent } from '../src/server/accounts';
+import { renew } from '../src/server/catalog';
 import { saveFile } from '../src/server/files';
 import { addLetter } from '../src/server/letters';
 import { findText } from '../src/server/people';
@@ -25,7 +26,7 @@ let staff: Who;
 /** A colleague who has nothing to do with anybody here. */
 let other: Who;
 beforeEach(async () => {
-  await env.DB.batch(['access_log', 'applications', 'users', 'universities'].map((t) => env.DB.prepare(`DELETE FROM ${t}`)));
+  await env.DB.batch(['access_log', 'applications', 'users', 'institutions'].map((t) => env.DB.prepare(`DELETE FROM ${t}`)));
   admin = await person({ email: 'admin@example.com', role: 'admin', name: 'Admin' });
   staff = await person({ email: 'staff@example.com', role: 'staff', name: 'Xodim' });
   other = await person({ email: 'other@example.com', role: 'staff', name: 'Begona' });
@@ -37,8 +38,7 @@ async function learner(name = 'Malika Karimova', o: { manager?: number; phone?: 
   await sql('UPDATE users SET find = ? WHERE id = ?', findText(name, email, o.phone), s.id);
   return { ...s, email };
 }
-// Checked today: the date in sample.ts grows old, and a list of old universities is one of the things tested here.
-const uni = async (name = `University ${++n}`, over = {}) => ({ id: await addUniversity({ slug: `u${++n}`, name, checked_at: today, ...over }), name });
+const uni = async (name = `University ${++n}`, over = {}) => ({ id: await addUniversity({ slug: `u${++n}`, name, ...over }), name });
 
 /** An application in any state, written straight into the database. */
 async function put(student: number, status: Status, set: Record<string, string | number | null> = {}, at?: { id: number; name: string }) {
@@ -286,14 +286,31 @@ describe('the dashboard', () => {
     }
   });
 
-  it('names old catalog data and the closing days of the next 30 days', async () => {
-    const old = await uni('Old University', { checked_at: addDays(today, -91) });
-    const older = await uni('Older University', { checked_at: addDays(today, -200) });
-    await uni('Fresh University', { checked_at: addDays(today, -90) });
-    const gone = await uni('Hidden University', { checked_at: addDays(today, -300) });
-    await sql('UPDATE universities SET active = 0 WHERE id = ?', gone.id);
+  it('counts what waits at the data desk: drafts, what has to be looked at again, and reports', async () => {
+    const { id } = await uni();
+    const desk = async () => (await board(staff.c)).data;
+    expect(await desk()).toEqual({ drafts: 0, old: 0, reports: 0 });
+    // A month before nobody can rely on it any more it is time to compare it with its page again.
+    await sql(
+      `INSERT INTO accreditations (institution_id, body, state, checked_at) VALUES (?1, 'New', 'draft', NULL), (?1, 'Right', 'confirmed', date('now', '+5 hours', '-5 months')),
+         (?1, 'Soon old', 'confirmed', date('now', '+5 hours', '-5 months', '-1 day')), (?1, 'Not said', 'unknown', date('now', '+5 hours', '-5 months', '-1 day')), (?1, 'Old', 'outdated', date('now', '+5 hours'))`,
+      id,
+    );
+    await sql(`INSERT INTO programs (institution_id, code) VALUES (?, 'draft')`, id);
+    await sql(`INSERT INTO reports (institution_id, text, state) VALUES (?1, 'Narx eski', 'open'), (?1, 'Narx eski', 'fixed'), (?1, 'Narx eski', 'right')`, id);
+    // As after every change at the desk.
+    await renew(env.DB, id);
+    expect(await desk()).toEqual({ drafts: 2, old: 3, reports: 1 });
+    // The rules for a visa belong to nobody's page but the country's.
+    await sql(`INSERT INTO country_visa_rules (country, kind, state, checked_at) VALUES ('KR', 'funds', 'draft', NULL), ('KR', 'fee', 'outdated', date('now', '+5 hours')), ('KR', 'other', 'confirmed', date('now', '+5 hours'))`);
+    expect(await desk()).toEqual({ drafts: 3, old: 4, reports: 1 });
+    await sql('DELETE FROM country_visa_rules');
+  });
+
+  it('names the closing days of the next 30 days', async () => {
+    const place = await uni('Sejong University');
     const s = await learner('Malika Karimova', { manager: staff.id });
-    const soon = await put(s.id, 'draft', { close_on: addDays(today, 30), send_by: addDays(today, 23) }, old);
+    const soon = await put(s.id, 'draft', { close_on: addDays(today, 30), send_by: addDays(today, 23) }, place);
     const last = await put(s.id, 'preparing', { close_on: today });
     const back = await put(s.id, 'fix', { close_on: addDays(today, 3) });
     await put(s.id, 'draft', { close_on: addDays(today, 31) });
@@ -302,9 +319,8 @@ describe('the dashboard', () => {
     // The university itself asked for a paper: this one has been there already.
     await put(s.id, 'fix', { close_on: addDays(today, 3), sent_at: '2026-12-01 10:00:00' });
     const d = await board(staff.c);
-    expect(d.stale).toEqual([{ id: older.id, name: 'Older University', checked_at: addDays(today, -200) }, { id: old.id, name: 'Old University', checked_at: addDays(today, -91) }]);
     expect(ids(d.closing)).toEqual([last, back, soon]);
-    expect(d.closing[2]).toEqual({ id: soon, university: 'Old University', slug: `u${old.id}`, student: 'Malika Karimova', status: 'draft', send_by: addDays(today, 23), close_on: addDays(today, 30), close_sure: false });
+    expect(d.closing[2]).toEqual({ id: soon, university: 'Sejong University', slug: `u${place.id}`, student: 'Malika Karimova', status: 'draft', send_by: addDays(today, 23), close_on: addDays(today, 30), close_sure: false });
     // What nobody has taken is everyone's; a draft is only the student's and the manager's.
     expect(ids((await board(other.c)).closing)).toEqual([last, back]);
   });

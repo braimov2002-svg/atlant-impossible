@@ -1,9 +1,11 @@
 // The catalog, the person, and what each programme says to them.
 import { useCallback, useMemo } from 'react';
-import type { Country } from '../shared/names';
+import { ABOUT } from '../shared/checklist';
+import { tashkentToday } from '../shared/dates';
+import type { Country, DocType } from '../shared/names';
 import { cleanProfile, emptyProfile, type Profile } from '../shared/profile';
 import { findAll, type Found } from '../shared/find';
-import type { Catalog, CatalogCountry, CatalogHead, ProfileInfo } from '../shared/types';
+import type { Catalog, CatalogCountry, CatalogHead, DocInfo, ProfileInfo } from '../shared/types';
 import { api } from './api';
 import { useApp } from './context';
 import { invalidate, put, stillHere, useGet, useMany, type Query } from './data';
@@ -98,12 +100,22 @@ export interface Chances {
   error: unknown;
   reload: () => Promise<void>;
 }
+/** What a student has uploaded needs no preparing: the verdict and the list of papers have to say the same. */
+function papersHere(docs: DocInfo[] = []): DocType[] {
+  const today = tashkentToday();
+  // A letter written for one place is no letter for another.
+  const good = docs.filter((d) => d.part === 'main' && d.status !== 'rejected' && !(d.expires_on && d.expires_on < today) && (d.type === 'language_cert' || !ABOUT.includes(d.type)));
+  return good.map((d) => d.type);
+}
 /** `about`: somebody else than who looks (our staff see a student's chances). `only`: these countries. */
 export function useChances(about?: Profile, only?: Country[]): Chances {
+  const { user } = useApp();
   const cat = useCatalog(only);
   const me = usePerson();
+  // A student sees nobody's chances but their own, also while an answer is still being typed.
+  const docs = useGet<{ documents: DocInfo[] }>(user?.role === 'student' ? '/documents' : null);
   const profile = about ?? me.profile;
-  const wait = !about && me.wait;
-  const all = useMemo(() => (cat.data && !wait ? findAll(cat.data, profile) : undefined), [cat.data, profile, wait]);
+  const wait = (!about && me.wait) || docs.loading;
+  const all = useMemo(() => (cat.data && !wait ? findAll(cat.data, profile, undefined, papersHere(docs.data?.documents)) : undefined), [cat.data, profile, docs.data, wait]);
   return { all, catalog: cat.data, profile, told: !!about || me.told, error: all ? null : (cat.error ?? me.error), reload: cat.reload };
 }

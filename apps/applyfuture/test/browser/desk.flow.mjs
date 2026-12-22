@@ -8,6 +8,7 @@ const named = (given, family = `Q${letters()}`) => `${given} ${family}`;
 const surname = (name) => name.split(' ')[1];
 const caseOf = ({ id }) => `/staff/queue/${id}`;
 const read = (p, { id }) => p.api('GET', `/applications/${id}`);
+const programOf = (universities, { university_id, program_code }) => universities.find((u) => u.id === university_id).programs.find((x) => x.code === program_code);
 /** What lies on top of the page, and its buttons: the page behind may have some of the same name. */
 const sheet = (p) => p.page.getByRole('dialog').last();
 const inSheet = (p, label) => sheet(p).getByRole('button', { name: label, exact: typeof label === 'string' }).click();
@@ -187,7 +188,13 @@ export default {
     await s.sees(promised);
 
     // In the post office the connection drops; what was typed stays, and two presses are one step.
+    // No invented university wants the papers themselves.
+    await pretend(m, `**/api/applications/${a.id}`, (x) => ({
+      ...x, items: x.items.map((i) => ({ ...i, original: i.type === 'school_diploma' })),
+      line: x.line.flatMap((step) => (step.key === 'sent' && x.status === 'sent' ? [step, { key: 'mailed', state: 'next' }] : [step])),
+    }));
     await m.open(caseOf(a));
+    await m.sees('Asl hujjatlarni pochta bilan jo‘nating');
     await m.press('Jo‘natildi');
     await field(m, 'Trek raqami').fill('JD 0146 0000 1234');
     await m.ctx.setOffline(true);
@@ -309,10 +316,7 @@ export default {
     const a = await t.application(s, { sent: true });
     const m = await t.member();
     await bring(m, a, 'preparing', 'sent');
-    const letter = new FormData();
-    letter.set('subject', 'Notice of admission');
-    letter.set('body', 'We are pleased to admit you. Please pay the deposit.');
-    await m.api('POST', `/applications/${a.id}/letters`, letter);
+    await m.api('POST', `/applications/${a.id}/letters`, { subject: 'Notice of admission', body: 'We are pleased to admit you. Please pay the deposit.' });
     // As if it had come to the mailbox, from an address that only looks like theirs.
     let handled = false;
     await m.page.route('**/api/letters/*/handled', (r) => ((handled = true), r.continue()));
@@ -431,52 +435,94 @@ export default {
     await m.sees(urgent[0].student.name);
   },
 
-  'an agency with nothing yet is told what to do first': async (t) => {
-    const nothing = (d) => ({ urgent: [], counts: Object.fromEntries(Object.keys(d.counts).map((k) => [k, 0])), stale: [], closing: [], results: [] });
+  'an office with nothing yet is told what to do first': async (t) => {
+    const nothing = (d) => ({ urgent: [], counts: Object.fromEntries(Object.keys(d.counts).map((k) => [k, 0])), data: { drafts: 12, old: 0, reports: 0 }, closing: [], results: [] });
+    const alone = ({ team, ...rest }) => ({ ...rest, team: team.slice(0, 1) });
     const admin = await t.member('admin');
     await pretend(admin, '**/api/staff/dashboard', nothing);
-    await pretend(admin, '**/api/admin/team', ({ team, ...rest }) => ({ ...rest, team: team.slice(0, 1) }));
+    await pretend(admin, '**/api/admin/team', alone);
     await admin.open('/staff');
     await admin.sees('Birinchi arizagacha');
     await admin.page.getByRole('heading', { name: 'Hamkasblaringizni qo‘shing', level: 2 }).waitFor();
     await admin.press('Xodim qo‘shish');
     await admin.at('/staff/team');
 
-    // Whoever does not set up the agency has something to do as well.
+    // Students see no institution before one of us has confirmed its data.
+    await admin.page.unroute('**/api/admin/team');
+    await pretend(admin, '**/api/catalog', ({ countries, ...rest }) => ({ ...rest, countries: countries.map((k) => ({ ...k, entered: 0 })) }));
+    await admin.open('/staff');
+    await admin.page.getByRole('heading', { name: 'Universitetlar ma’lumotini tasdiqlang', level: 2 }).waitFor();
+    await admin.sees('12 ta ma’lumot tasdiqlanishini kutyapti');
+    await admin.press('Katalogni ochish');
+    await admin.at('/staff/data');
+
+    // Whoever does not set up the office has something to do as well.
     const m = await t.member();
     await pretend(m, '**/api/staff/dashboard', nothing);
     await m.open('/staff');
-    await m.sees('Hali ariza yo‘q');
-    await m.sees(/Hozircha universitetlar ma’lumotini rasmiy sahifa bilan solishtiring/);
+    await m.sees('Sizni kutayotgan ariza yo‘q');
+    await m.press('12 ta ma’lumot tasdiqlanishini kutyapti');
+    await m.at('/staff/data/queue');
   },
 
-  'the data of a university are compared with its own page before submitting': async (t) => {
+  'what nobody has confirmed is named before submitting, and leads to the facts': async (t) => {
     const m = await t.member();
-    const { universities } = await m.api('GET', '/catalog');
-    const confirmed = new Set(universities.filter((u) => u.checked_by).map((u) => u.id));
-    const left = t.openPlaces(universities).flatMap((x, nth) => (confirmed.has(x.university_id) ? [] : [nth]));
-    t.check(left.length > 1, 'every university has been confirmed: start the demo afresh');
+    const { universities } = await t.catalog(m);
+    const nth = t.openPlaces(universities).findIndex((x) => programOf(universities, x).checked.state === 'unknown');
+    t.check(nth >= 0, 'the demo should have a programme whose requirements nobody has confirmed');
     const s = await t.student({ name: named('Shahnoza'), profile: true });
-    const a = await t.application(s, { sent: true, nth: left[t.phone ? 0 : 1] });
+    const a = await t.application(s, { sent: true, nth });
     await bring(m, a, 'preparing');
     await m.open(caseOf(a));
-    await m.sees('Rasmiy sahifa bilan solishtiring.');
-    await m.press('Solishtirish');
-    t.check(/^https?:/.test(await sheet(m).getByRole('link').first().getAttribute('href')), 'the official page should be a press away');
-    await inSheet(m, 'To‘g‘ri, tekshirdim');
-    await m.sees('Tekshirilgan deb belgilandi');
-    await m.page.getByText('Rasmiy sahifa bilan solishtiring.').first().waitFor({ state: 'hidden' });
-    const now = (await m.api('GET', '/catalog')).universities.find((u) => u.id === a.university_id);
-    t.check(now.checked_by === 'staff', 'nobody should be asked again for the next student');
+    const warned = await m.page.locator('.dk-before li').filter({ hasText: 'tasdiqlanmagan yoki eskirgan' }).innerText();
+    const listed = await m.page.locator('.dk-doubts li').count();
+    t.check(listed > 0 && warned.includes(`${listed} ta`), `each of them should be named: "${warned}", but ${listed} below`);
+    t.check(await m.page.locator('.dk-doubts').getByRole('link', { name: 'Rasmiy sahifa' }).count(), 'the official page should be a press away');
+    await m.press('Rasmiy sahifa bilan solishtirish');
+    await m.at(`/staff/data/u/${a.university_id}`);
+  },
+
+  'a student who does not meet every requirement is noticed before submitting': async (t) => {
+    const s = await t.student({ name: named('Shoira'), profile: { certs: [], no_certs: true } });
+    const m = await t.member('admin');
+    const { universities } = await t.catalog(m);
+    const nth = t.openPlaces(universities).findIndex((x) => programOf(universities, x).code === 'bachelor-en');
+    const a = await t.application(s, { nth });
+    // The papers are as if they were there: this is about what the student can do.
+    await pretend(m, `**/api/applications/${a.id}`, (x) => ({ ...x, status: 'preparing', items: x.items.map((i) => (i.staff ? i : { ...i, state: 'verified', doc_id: 1 })) }));
+    await m.open(caseOf(a));
+    const warned = m.page.locator('.dk-before li').filter({ hasText: 'hamma talabga mos emas' });
+    await warned.waitFor();
+    await warned.getByRole('link', { name: 'Talablarni ko‘rish' }).click();
+    t.check(await m.page.locator('#dk-stand').evaluate((el) => el.getBoundingClientRect().top < innerHeight), 'the requirements should come into view');
+    await m.page.locator('#dk-stand').getByText('Barcha talablar').click();
+    await m.page.locator('#dk-stand .checks').first().waitFor();
+  },
+
+  'nobody is hurried to submit before the admission opens': async (t) => {
+    const today = new Date().toISOString().slice(0, 10);
+    const m = await t.member();
+    const { universities } = await t.catalog(m);
+    const nth = t.openPlaces(universities).findIndex((x) => programOf(universities, x).intakes.every((i) => i.open > today));
+    t.check(nth >= 0, 'the demo should have a programme whose admission opens later');
+    const s = await t.student({ name: named('Mohira'), profile: true });
+    const a = await t.application(s, { sent: true, nth });
+    await bring(m, a, 'preparing');
+    const { due, full_program } = await read(m, a);
+    t.check(due.on > full_program.intakes[0].open, `submitting is due on ${due.on}, but the admission opens on ${full_program.intakes[0].open}`);
+    await m.open(caseOf(a));
+    await m.page.getByRole('heading', { name: /^Qabul \d+.\S+da ochiladi$/, level: 2 }).waitFor();
+    t.check(!(await m.page.locator('.dk-next.brand').count()), 'there is nothing to do before that day');
   },
 
   'a paper that somebody else sends to the university is not asked of us': async (t) => {
-    const m = await t.member();
-    const { universities } = await m.api('GET', '/catalog');
-    const nth = t.openPlaces(universities).findIndex((x) => universities.find((u) => u.id === x.university_id).programs.find((p) => p.code === x.program_code).docs.some((d) => d.direct && d.required));
     const s = await t.student({ name: named('Laylo'), profile: true });
-    const a = await t.application(s, { sent: true, nth });
+    const a = await t.application(s, { sent: true });
+    const m = await t.member();
     await bring(m, a, 'preparing');
+    // No invented university asks for one.
+    const direct = { key: 'recommendation:main', type: 'recommendation', part: 'main', required: true, later: false, staff: true, direct: true, original: false, state: 'staff' };
+    await pretend(m, `**/api/applications/${a.id}`, (x) => ({ ...x, items: [...x.items, { ...x.items[0], doc_id: null, langs: null, note: null, ...direct }] }));
     await m.open(caseOf(a));
     await m.sees(/^Buni universitetga boshqa odam o‘zi yuboradi/);
     const paper = m.page.locator('.dk-paper').filter({ hasText: 'Boshqa odam yuboradi' });

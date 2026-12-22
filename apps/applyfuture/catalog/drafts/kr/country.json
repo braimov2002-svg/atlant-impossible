@@ -1,0 +1,524 @@
+{
+  "country": "KR",
+  "sources": {
+    "hufs-guide": {
+      "url": "https://international.hufs.ac.kr/sites/international/contents/files/2027spring/HUFS_2027-1_Admission_guide(ENG).pdf",
+      "title": "Hankuk University of Foreign Studies, Seoul: undergraduate admission guide for international students, spring 2027 (PDF), p. 17: bank papers for the certificate of admission and the visa",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-22"
+    },
+    "konkuk-graduate": {
+      "url": "https://www.konkuk.ac.kr/bbs/ciss/1483/1227600/download.do",
+      "title": "Konkuk University, Seoul: graduate admission guide for international students, spring 2027 (PDF of 28 September 2026): bank papers",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-22"
+    },
+    "sunmoon-return": {
+      "url": "https://global.sunmoon.ac.kr/board/notice-2026-1197",
+      "title": "Sun Moon University, Asan: notice of 2 June 2026, visa information for students who return in autumn 2026",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-22"
+    },
+    "hansung-course": {
+      "url": "https://www.hansung.ac.kr/bbs/hansung/2174/64911/download.do",
+      "title": "한성대학교 (Hansung University, Seoul): guide to the Korean language course 2027 (PDF): application papers",
+      "kind": "official",
+      "language": "ko",
+      "seen_at": "2026-12-22"
+    },
+    "hansung-countries": {
+      "url": "https://www.hansung.ac.kr/bbs/korean/1887/22876/artclView.do",
+      "title": "한성대학교 (Hansung University, Seoul): notice of the Korean language course with the guide of 2026: countries whose applicants must ask first",
+      "kind": "official",
+      "language": "ko",
+      "seen_at": "2026-12-22"
+    },
+    "hanyang-accepted": {
+      "url": "https://oia.hanyang.ac.kr/sub4_01/1820360",
+      "title": "Hanyang University, Seoul: Acceptance Guidelines, 2027 Spring, Undergraduate (PDF in the notice of 18 December 2026): certificate of admission p. 11, visa application p. 12",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-22"
+    },
+    "kaist-visa": {
+      "url": "https://admission.kaist.ac.kr/intl-graduate/admittedStudents/visa",
+      "title": "KAIST, Daejeon: Apply for Student Visa, page for admitted graduate students (without a date)",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-22"
+    },
+    "kaist-certificate": {
+      "url": "https://admission.kaist.ac.kr/intl-graduate/admittedStudents/Prepare",
+      "title": "KAIST, Daejeon: Prepare for COA (Certificate of Admission), page for admitted graduate students (without a date)",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-22"
+    },
+    "dongseo-guide": {
+      "url": "https://uni.dongseo.ac.kr/iec/index.php?pCode=admission&mode=fdn&idx=799&num=1",
+      "title": "Dongseo University, Busan: admission guide for international students, spring 2027 (PDF, version of 17 December 2026), p. 11: apostille",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-22"
+    },
+    "dongseo-course": {
+      "url": "https://uni.dongseo.ac.kr/iec/index.php?pCode=admission&mode=fdn&idx=819&num=1",
+      "title": "Dongseo University, Busan: application guide for the Korean language course, spring 2027 (PDF): required papers",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-22"
+    },
+    "kyunghee-guide": {
+      "url": "https://iadmission.khu.ac.kr/upload/contents/202608/202608140232586120.pdf",
+      "title": "Kyung Hee University: undergraduate admission guide for international students, spring 2027 (PDF of 14 August 2026): visa information p. 69, family papers by country p. 71",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-22"
+    },
+    "kyunghee-graduate": {
+      "url": "https://iadmission.khu.ac.kr/upload/contents/202609/202609030457450100.pdf",
+      "title": "Kyung Hee University: graduate admission guide for international students, spring 2027 (PDF of 3 September 2026), p. 46: proof of language",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-22"
+    },
+    "jeonbuk-notice": {
+      "url": "https://ioffice.jbnu.ac.kr/bbs/ioffice/5310/401183/artclView.do",
+      "title": "Jeonbuk National University, Jeonju: notice on graduate admission, spring 2027 (changed on 18 November 2026)",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-22"
+    },
+    "jeonbuk-graduate": {
+      "url": "https://ioffice.jbnu.ac.kr/bbs/ioffice/5310/362658/download.do",
+      "title": "Jeonbuk National University, Jeonju: graduate admission guide, spring 2027, English edition (PDF of pictures, 28 September 2026), p. 15: visa after admission",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-22"
+    },
+    "soongsil-guide": {
+      "url": "https://iphak.ssu.ac.kr/upload/SSU(1)_26110615579.pdf",
+      "title": "숭실대학교 (Soongsil University, Seoul): 2027학년도 1학기 순수외국인 특별전형 모집요강, Korean edition of 6 November 2026, which prevails (PDF), p. 6: bank papers",
+      "kind": "official",
+      "language": "ko",
+      "seen_at": "2026-12-22"
+    },
+    "konkuk-visa": {
+      "url": "https://www.konkuk.ac.kr/ciss/18329/subview.do",
+      "title": "Konkuk University, Seoul: 비자·체류 (visa and stay), page of the International Student Center (without a date)",
+      "kind": "official",
+      "language": "ko",
+      "seen_at": "2026-12-22"
+    },
+    "konkuk-language": {
+      "url": "https://www.konkuk.ac.kr/kli-eng/19105/subview.do",
+      "title": "Konkuk University Language Institute, Seoul: admission to the Korean course (without a date)",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-22"
+    },
+    "sunmoon-visa": {
+      "url": "https://global.sunmoon.ac.kr/pages/visa",
+      "title": "Sun Moon University, Asan: 비자 (visa), page changed on 18 December 2026",
+      "kind": "official",
+      "language": "ko",
+      "seen_at": "2026-12-22"
+    },
+    "sunmoon-work": {
+      "url": "https://global.sunmoon.ac.kr/pages/part-time-work",
+      "title": "Sun Moon University, Asan: 시간제취업 (part-time work), page changed on 22 December 2026",
+      "kind": "official",
+      "language": "ko",
+      "seen_at": "2026-12-22"
+    },
+    "dongguk-guidebook": {
+      "url": "https://www.dongguk.edu/resources/pdf/26_Stduent_Guide_Book_Eng.pdf",
+      "title": "Dongguk University, Seoul: 2026 Guide Book for International Students (PDF of 26 March 2026), p. 50-51: permission for a part-time job",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-22"
+    }
+  },
+  "country_visa_rules": [
+    {
+      "kind": "funds",
+      "levels": [
+        "bachelor"
+      ],
+      "amount": 20000000,
+      "currency": "KRW",
+      "note": {
+        "en": "Universities in the Seoul area name this sum. The certificate is in your own name or a parent's and not older than 30 days when you apply for the visa; the embassy may ask for more papers about money.",
+        "uz": "Seul va uning atrofidagi universitetlar shu summani aytadi. Ma'lumotnoma o'zingizning yoki ota-onangizdan birining nomida bo'ladi va viza so'raladigan kuni 30 kundan eski bo'lmasligi kerak; elchixona pul haqida yana hujjat so'rashi mumkin.",
+        "ru": "Эту сумму называют вузы Сеула и его окрестностей. Справка – на ваше имя или имя родителя и не старше 30 дней на день подачи на визу; посольство может попросить и другие бумаги о деньгах."
+      },
+      "source": "hufs-guide",
+      "quote": "Bank balance certificate issued under the applicant’s name or parent's name … Original document issued within 30 days from the visa issuance (or change) application date … Minimum 20,000,000 KRW, or the equivalent amount in foreign currency … Submit 1 copy to the Korean … Embassy or Immigration Office when applying for visa … Additional financial documents may be requested by the Immigration Office or diplomatic missions."
+    },
+    {
+      "kind": "funds",
+      "levels": [
+        "master",
+        "phd"
+      ],
+      "amount": 20000000,
+      "currency": "KRW",
+      "note": {
+        "en": "Universities in the Seoul area name this sum, and the embassy looks at the paper again. Konkuk University takes only a deposit that stays frozen for at least six months; others have other terms, so ask yours before you go to the bank.",
+        "uz": "Seul va uning atrofidagi universitetlar shu summani aytadi, elchixona esa hujjatni yana bir bor tekshiradi. Konkuk universiteti faqat kamida olti oyga muzlatilgan omonatni qabul qiladi; boshqalarning sharti boshqacha, bankka borishdan oldin o'z universitetingizdan so'rang.",
+        "ru": "Эту сумму называют вузы Сеула и его окрестностей, а посольство проверяет справку ещё раз. Университет Конкук принимает только вклад, замороженный не меньше чем на полгода; у других условия иные, спросите свой вуз до похода в банк."
+      },
+      "source": "konkuk-graduate",
+      "quote": "KRW 20,000,000 … Only time deposits that have been frozen for 6 months or more starting from the announcement date of admission results are accepted … The above required documents are requested in accordance with the financial capacity evaluation criteria for issuing a student visa, as stipulated by the Ministry of Justice, and will be reviewed by the Korean embassy or consulate in the applicant’s country during the visa issuance process."
+    },
+    {
+      "kind": "funds",
+      "levels": [
+        "bachelor",
+        "master",
+        "phd"
+      ],
+      "amount": 16000000,
+      "currency": "KRW",
+      "note": {
+        "en": "Universities outside the Seoul area name this lower sum, here Sun Moon University in Asan: for one year of tuition and living. Ask your university and the embassy which of the sums holds for you.",
+        "uz": "Seul va uning atrofidan tashqaridagi universitetlar shu kamroq summani aytadi, bu yerda Asandagi Sun Moon universiteti: bir yillik o'qish puli va yashash uchun. Siz uchun qaysi summa kerakligini universitetingiz va elchixonadan so'rang.",
+        "ru": "Эту меньшую сумму называют вузы за пределами Сеула и его окрестностей, здесь – университет Сонмун в Асане: на год учёбы и жизни. Какая сумма нужна вам, спросите в своём вузе и в посольстве."
+      },
+      "source": "sunmoon-return",
+      "quote": "One copy for visa application at the Korean Embassy … The bank balance must be at least KRW 16,000,000 (to cover one year of tuition and living expenses). … Required documents may vary depending on the embassy."
+    },
+    {
+      "kind": "funds",
+      "levels": [
+        "language"
+      ],
+      "amount": 10000000,
+      "currency": "KRW",
+      "note": {
+        "en": "For a language course in Seoul, here at Hansung University: two originals not older than 30 days, one for the university and one for the visa. Outside the Seoul area the sum may be lower, so ask your university.",
+        "uz": "Seuldagi til kursi uchun, bu yerda Hansung universiteti: 30 kundan eski bo'lmagan ikkita asl nusxa, biri universitetga, biri vizaga. Seuldan tashqarida summa kamroq bo'lishi mumkin, universitetingizdan so'rang.",
+        "ru": "Для языкового курса в Сеуле, здесь – в университете Хансон: два оригинала не старше 30 дней, один для вуза, другой для визы. За пределами Сеула сумма может быть меньше, спросите свой вуз."
+      },
+      "source": "hansung-course",
+      "quote": "잔액 KRW 10,000,000 이상 은행 잔고증명서 원본 2부 (신청일 기준 30일 이내 발급) … 1부는 지원 시 제출하며, 나머지 1부는 비자 신청 시 제출 [English: two originals of a bank certificate showing at least KRW 10,000,000 (issued within 30 days before the application); one is handed in with the application, the other one when applying for the visa]"
+    },
+    {
+      "kind": "document",
+      "levels": [
+        "bachelor"
+      ],
+      "note": {
+        "en": "You hand in the papers yourself at the Korean embassy or consulate: the form, the certificate of admission, a copy of the university's business registration, your passport, a copy of your ID card, a photo of 3.5 × 4.5 cm and a paper about your family. The embassy may also want your school certificate and the bank certificate.",
+        "uz": "Hujjatlarni Koreya elchixonasi yoki konsulligiga o'zingiz topshirasiz: anketa, qabul guvohnomasi, universitet ro'yxatdan o'tganligi guvohnomasining nusxasi, pasport, shaxsni tasdiqlovchi hujjat nusxasi, 3,5 × 4,5 sm surat va oila haqidagi hujjat. Elchixona attestat va bank ma'lumotnomasini ham so'rashi mumkin.",
+        "ru": "Документы вы подаёте лично в посольство или консульство Кореи: анкету, свидетельство о приёме, копию регистрационного свидетельства вуза, паспорт, копию удостоверения личности, фото 3,5 × 4,5 см и документ о семье. Посольство может попросить ещё аттестат и справку из банка."
+      },
+      "source": "hanyang-accepted",
+      "quote": "Apply in person at the local Korean embassy or consulate. … Visa application form … Certificate of Admission (CoA) … Business registration certificate copy … Passport … One photo (3.5cm × 4.5cm) … Family relationship certificate … ID copy … Submit additional documents if requested by the local embassy or consulate (academic certificates, bank balance certificate, etc.)."
+    },
+    {
+      "kind": "document",
+      "levels": [
+        "master",
+        "phd"
+      ],
+      "note": {
+        "en": "At the embassy you hand in the form, a photo not older than six months, your passport, the certificate of admission, the university's business registration and the receipt for the tuition. It may also ask for diplomas with transcripts, a paper about your family and a tuberculosis test.",
+        "uz": "Elchixonaga anketa, olti oydan eski bo'lmagan surat, pasport, qabul guvohnomasi, universitet ro'yxatdan o'tganligi guvohnomasi va o'qish puli to'langani haqidagi kvitansiya topshiriladi. U diplomlarni baholari bilan, oila haqidagi hujjat va sil testi natijasini ham so'rashi mumkin.",
+        "ru": "В посольство сдают анкету, фото не старше полугода, паспорт, свидетельство о приёме, регистрационное свидетельство вуза и квитанцию об оплате учёбы. Там могут попросить и дипломы с оценками, документ о семье и результат теста на туберкулёз."
+      },
+      "source": "kaist-visa",
+      "quote": "When applying for a student visa outside Korea, you must provide … Application form, photograph taken within six months, and current passport … COA, Certificate of Business Registration, receipt of the tuition fee payment … You may also need to provide … Degrees and transcripts … Certificate of family registration or an equivalent public document … Tuberculosis test result … Materials required for the visa application may vary by the Korean embassy"
+    },
+    {
+      "kind": "document",
+      "levels": [
+        "bachelor"
+      ],
+      "note": {
+        "en": "The certificate of admission, without which there is no visa, comes only once the first tuition is paid and the original bank certificate has arrived. Ask the university what you get back if the visa is refused.",
+        "uz": "Qabul guvohnomasi (usiz viza berilmaydi) faqat birinchi o'qish puli to'lanib, bank ma'lumotnomasining asli yetib borganidan keyin beriladi. Viza rad etilsa, qancha pul qaytarilishini universitetdan so'rang.",
+        "ru": "Свидетельство о приёме, без которого нет визы, выдают только после оплаты первого семестра и получения оригинала справки из банка. Спросите в вузе, сколько вернут, если в визе откажут."
+      },
+      "source": "hanyang-accepted",
+      "quote": "The CoA is issued only after all missing documents are submitted, tuition is paid and the original bank balance certificate is received."
+    },
+    {
+      "kind": "document",
+      "levels": [
+        "master",
+        "phd"
+      ],
+      "note": {
+        "en": "You can ask for the certificate of admission, without which there is no visa, only after the first tuition is paid, or earlier if a grant covers all of it. Ask the university what you get back if the visa is refused.",
+        "uz": "Qabul guvohnomasini (usiz viza berilmaydi) faqat birinchi semestr puli to'langanidan keyin so'rash mumkin, o'qish pulini to'liq qoplaydigan grant bo'lsa, undan oldin ham. Viza rad etilsa, qancha pul qaytarilishini universitetdan so'rang.",
+        "ru": "Свидетельство о приёме, без которого нет визы, можно запросить только после оплаты первого семестра, а если грант покрывает всю учёбу, то и раньше. Спросите в вузе, сколько вернут, если в визе откажут."
+      },
+      "source": "kaist-certificate",
+      "quote": "You can request a COA only after your first-semester tuition is paid. However, those with FULL tuition grants from KAIST or other institutions/ organizations are able to request a COA before the payment period."
+    },
+    {
+      "kind": "document",
+      "levels": [
+        "master",
+        "phd"
+      ],
+      "note": {
+        "en": "If you are still studying, the university gives you the certificate of admission, which the visa needs, only after you have handed in your final diploma. Jeonbuk National University refers to guidelines of the Ministry of Justice.",
+        "uz": "Hali o'qiyotgan bo'lsangiz, viza uchun kerak bo'ladigan qabul guvohnomasini universitet faqat yakuniy diplomni topshirganingizdan keyin beradi. Jeonbuk milliy universiteti bunda Koreya Adliya vazirligi ko'rsatmalariga tayanadi.",
+        "ru": "Если вы ещё учитесь, свидетельство о приёме, нужное для визы, вуз выдаст только после того, как вы сдадите итоговый диплом. Национальный университет Чонбук ссылается на указания Министерства юстиции Кореи."
+      },
+      "source": "jeonbuk-notice",
+      "quote": "Applicants who are expected to graduate cannot be issued an admission letter until they submit their degree-related documents by the deadline, in accordance with the Ministry of Justice guidelines"
+    },
+    {
+      "kind": "document",
+      "levels": [
+        "master",
+        "phd"
+      ],
+      "note": {
+        "en": "Jeonbuk National University says: for the visa the passport has to be valid for at least two more years. If yours runs out earlier, renew it first.",
+        "uz": "Jeonbuk milliy universiteti aytishicha, viza uchun pasport yana kamida ikki yil amal qilishi kerak. Muddati ertaroq tugasa, avval pasportni yangilang.",
+        "ru": "Национальный университет Чонбук пишет: для визы паспорт должен действовать ещё не меньше двух лет. Если срок истекает раньше, сначала обновите паспорт."
+      },
+      "source": "jeonbuk-graduate",
+      "quote": "Admitted candidates staying overseas who need to obtain a student visa (D-2) must apply for the visa at the Korean Embassy or Consulate in their home country. Please note that the passport must be valid for at least two (2) years."
+    },
+    {
+      "kind": "document",
+      "levels": [
+        "master",
+        "phd"
+      ],
+      "note": {
+        "en": "The embassy may want further proof of language before it gives the visa; that depends on the embassy and on you. Ask it before you apply which certificate it takes.",
+        "uz": "Viza berishdan oldin elchixona til bo'yicha qo'shimcha hujjat so'rashi mumkin; bu elchixonaga va sizning holatingizga bog'liq. Topshirishdan oldin qaysi sertifikat kerakligini undan so'rang.",
+        "ru": "Перед выдачей визы посольство может попросить дополнительное подтверждение языка; это зависит от посольства и от вашего случая. Спросите там до подачи, какой сертификат подойдёт."
+      },
+      "source": "kyunghee-graduate",
+      "quote": "Additional language skills may … be required for visa issuance depending on the application … diplomatic office and the individual … circumstances of the student"
+    },
+    {
+      "kind": "document",
+      "levels": [
+        "bachelor"
+      ],
+      "note": {
+        "en": "Kyung Hee University advises everyone who needs a visa to have papers about the parents' work and income ready. What is asked differs from office to office, so ask the embassy.",
+        "uz": "Kyung Hee universiteti viza kerak bo'lganlarga ota-onaning ish joyi va daromadi haqidagi ma'lumotnomalarni oldindan tayyorlab qo'yishni maslahat beradi. Talablar idoraga qarab farq qiladi, elchixonadan so'rang.",
+        "ru": "Университет Кёнхи советует всем, кому нужна виза, заранее подготовить справки о работе и доходах родителей. Требования в разных ведомствах отличаются, спросите в посольстве."
+      },
+      "source": "kyunghee-guide",
+      "quote": "In case of applicants who need Visa, document preparation in advance is highly recommended for fast Visa issuance. … Document: ‘The Proof of Employment of parents’ and ‘The Proof of Income of parents’ … This information may vary from each immigration office"
+    },
+    {
+      "kind": "document",
+      "levels": [
+        "bachelor",
+        "master",
+        "phd"
+      ],
+      "note": {
+        "en": "Citizens of 35 countries, Uzbekistan among them, also hand in a tuberculosis test. Ask the embassy which clinic's paper it takes.",
+        "uz": "35 mamlakat, jumladan O'zbekiston fuqarolari sil testi natijasini ham topshiradi. Qaysi shifoxona ma'lumotnomasi qabul qilinishini elchixonadan so'rang.",
+        "ru": "Граждане 35 стран, в том числе Узбекистана, сдают и справку о тесте на туберкулёз. Спросите в посольстве, справку какой клиники оно принимает."
+      },
+      "source": "hanyang-accepted",
+      "quote": "TB test certificates are required only for nationals of the listed countries. … Countries requiring TB testing (35) … Uzbekistan"
+    },
+    {
+      "kind": "document",
+      "note": {
+        "en": "Papers that have to be confirmed for the visa get an apostille instead of the consul's stamp if they come from a country of the Apostille Convention. Uzbekistan is one of these.",
+        "uz": "Viza uchun tasdiqlanishi kerak bo'lgan hujjat Apostil konvensiyasiga a'zo mamlakatdan bo'lsa, unga konsul tasdig'i o'rniga apostil qo'yiladi. O'zbekiston shu konvensiyaga a'zo.",
+        "ru": "На документы, которые нужно заверить для визы, вместо заверения консула ставят апостиль, если они выданы в стране Конвенции об апостиле. Узбекистан в неё входит."
+      },
+      "source": "dongseo-guide",
+      "quote": "For applications such as the issuance of a Certificate for Visa Issuance, documents that require consular legalization may be accepted with either traditional consular authentication (for non-member countries) or Apostille certification (for member countries). … Status of Apostille Member Countries (as of July 9, 2026) … Uzbekistan"
+    },
+    {
+      "kind": "document",
+      "note": {
+        "en": "For Uzbekistan, Kazakhstan, Kyrgyzstan, Ukraine and Thailand the paper about your family is the birth certificate.",
+        "uz": "O'zbekiston, Qozog'iston, Qirg'iziston, Ukraina va Tailand uchun oila haqidagi hujjat – tug'ilganlik guvohnomasi.",
+        "ru": "Для Узбекистана, Казахстана, Кыргызстана, Украины и Таиланда документ о семье – свидетельство о рождении."
+      },
+      "source": "kyunghee-guide",
+      "quote": "Regional Family Relations Certificate document(Example) … Kyrgyzstan·Kazakhstan·Uzbekistan·Ukraina·Thailand birth certificate … The Sources from Republic of Korea Immigration Service"
+    },
+    {
+      "kind": "document",
+      "levels": [
+        "language"
+      ],
+      "note": {
+        "en": "You pay for the course first; only then comes the certificate of admission for the visa. From the papers to the visa it can take more than a month. Ask the school what you get back if the visa is refused.",
+        "uz": "Avval kurs puli to'lanadi, viza uchun qabul guvohnomasi shundan keyingina beriladi. Hujjat topshirishdan vizagacha bir oydan ko'proq vaqt ketishi mumkin. Viza rad etilsa, qancha pul qaytarilishini so'rang.",
+        "ru": "Сначала оплачивают курс, и только потом выдают свидетельство о приёме для визы. От подачи документов до визы может пройти больше месяца. Спросите, сколько вернут, если в визе откажут."
+      },
+      "source": "konkuk-language",
+      "quote": "Acceptance notice and tuition invoices … Tuition payments … Certificate of Admission for visa issuance … Depending on the country, it takes about more than a month from receiving the application documents to obtaining a visa"
+    },
+    {
+      "kind": "other",
+      "levels": [
+        "bachelor",
+        "master",
+        "phd"
+      ],
+      "note": {
+        "en": "Do not come on a tourist visa (C-3) to change it in Korea: it is not changed into a student visa (D-2).",
+        "uz": "Sayyohlik vizasi (C-3) bilan borib, uni Koreyada almashtirishni o'ylamang: u talaba vizasiga (D-2) o'zgartirilmaydi.",
+        "ru": "Не приезжайте по туристической визе (C-3), чтобы сменить её в Корее: на студенческую (D-2) её не меняют."
+      },
+      "source": "sunmoon-visa",
+      "quote": "C-3(관광)비자입국 후 D-2(유학)비자로 변경불가 [English: after entering on a C-3 (tourist) visa, a change to the D-2 (student) visa is not possible]"
+    },
+    {
+      "kind": "other",
+      "citizenship": "UZ",
+      "levels": [
+        "bachelor",
+        "master",
+        "phd"
+      ],
+      "note": {
+        "en": "Do not come on a short visit visa to change it in Korea. Uzbekistan is on the list of 21 countries whose citizens cannot do that; only the C-3-8 visa is an exception.",
+        "uz": "Qisqa muddatli viza bilan borib, uni Koreyada talaba vizasiga almashtirishni o'ylamang. O'zbekiston fuqarolariga bu mumkin bo'lmagan 21 mamlakat ro'yxatida; faqat C-3-8 vizasi bundan mustasno.",
+        "ru": "Не приезжайте по краткосрочной визе, чтобы сменить её в Корее на студенческую. Узбекистан входит в список 21 страны, гражданам которых это не разрешено; исключение – только виза C-3-8."
+      },
+      "source": "konkuk-visa",
+      "quote": "단기비자 소유자: C38 및 고시21개 국가 및 중점관리 5개 국가를 제외한 국가의 C31,C34,B1,B2소유자 … 고시 21개국 | 가나, 나이지리아, 네팔, 미얀마, 방글라데시, 베트남, 몽골, 스리랑카, 우즈베키스탄 [English: holders of short visas who may change to D-2: C-3-8, and C-3-1, C-3-4, B-1, B-2 of countries other than the 21 listed ones and the 5 under special watch; the 21 countries: Ghana, Nigeria, Nepal, Myanmar, Bangladesh, Vietnam, Mongolia, Sri Lanka, Uzbekistan and others]"
+    },
+    {
+      "kind": "other",
+      "citizenship": "UZ",
+      "levels": [
+        "bachelor"
+      ],
+      "note": {
+        "en": "The bank certificate has to come from KDB Bank, a Korean bank that works in Uzbekistan. Soongsil University wants at least 20,000 US dollars there for 30 days or longer; other universities name other sums and times, so ask yours before you open the account.",
+        "uz": "Bank ma'lumotnomasi O'zbekistonda ishlaydigan Koreya banki – KDB Bankdan bo'lishi kerak. Soongsil universiteti u yerda kamida 20 000 AQSH dollari 30 kun yoki undan ko'p turishini talab qiladi; boshqa universitetlarda summa va muddat boshqacha, hisob ochishdan oldin o'zingiznikidan so'rang.",
+        "ru": "Справка должна быть из KDB Bank – корейского банка, работающего в Узбекистане. Университет Сунсиль требует, чтобы там не меньше 30 дней лежало хотя бы 20 000 долларов США; у других вузов другие суммы и сроки, спросите свой до открытия счёта."
+      },
+      "source": "soongsil-guide",
+      "quote": "D-2 사증 발급이 필요한 지원자 … 우즈벡 USD 20,000 이상 KDB BANK 30일 이상 예치 [English: applicants who need a D-2 visa … Uzbekistan: USD 20,000 or more, deposited with KDB BANK for 30 days or more]"
+    },
+    {
+      "kind": "other",
+      "citizenship": "UZ",
+      "levels": [
+        "master",
+        "phd"
+      ],
+      "note": {
+        "en": "The bank certificate has to come from a Korean bank that works in Uzbekistan. KAIST wants at least 10,000 US dollars to have been there for three months or longer; other universities name other sums and times, so ask yours early.",
+        "uz": "Bank ma'lumotnomasi O'zbekistonda ishlaydigan Koreya bankidan bo'lishi kerak. KAIST u yerda kamida 10 000 AQSH dollari uch oy yoki undan ko'p turgan bo'lishini talab qiladi; boshqa universitetlarda summa va muddat boshqacha, o'zingiznikidan oldindan so'rang.",
+        "ru": "Справка должна быть из корейского банка, работающего в Узбекистане. KAIST требует, чтобы там не меньше трёх месяцев лежало хотя бы 10 000 долларов США; у других вузов другие суммы и сроки, спросите свой заранее."
+      },
+      "source": "kaist-certificate",
+      "quote": "Uzbek students must submit bank statements issued by a Korean bank located in Uzbekistan, with a balance of at least USD 10,000 held for three months at a minimum."
+    },
+    {
+      "kind": "other",
+      "citizenship": "UZ",
+      "levels": [
+        "language"
+      ],
+      "note": {
+        "en": "For a language course, too, the bank certificate has to come from KDB Bank in Uzbekistan, says Dongseo University in Busan; it advises you to keep the money there for at least 30 days. Ask your university whether it wants the same.",
+        "uz": "Til kursi uchun ham bank ma'lumotnomasi O'zbekistondagi KDB Bankdan bo'lishi kerak, deydi Busandagi Dongseo universiteti; u pulni kamida 30 kun ushlab turishni maslahat beradi. O'z universitetingiz ham shuni talab qiladimi, so'rang.",
+        "ru": "Для языкового курса справка тоже должна быть из KDB Bank в Узбекистане, пишет университет Донсо в Пусане; он советует держать там деньги не меньше 30 дней. Спросите, требует ли того же ваш вуз."
+      },
+      "source": "dongseo-course",
+      "quote": "For applicants from Uzbekistan, only bank statements issued by KDB Bank of Uzbekistan are accepted (deposit of at least 30 days is recommended)."
+    },
+    {
+      "kind": "other",
+      "citizenship": "UZ",
+      "levels": [
+        "language"
+      ],
+      "note": {
+        "en": "Uzbekistan is on a list of 21 countries of the Korean Minister of Justice. For a language course, applications from some of them are limited or need the recommendation of a partner institution, says Hansung University: ask your university whether you can apply before you prepare papers.",
+        "uz": "O'zbekiston Koreya Adliya vaziri e'lon qilgan 21 mamlakat ro'yxatida. Hansung universiteti yozishicha, ulardan ba'zilariga til kursi uchun topshirish cheklangan yoki hamkor tashkilot tavsiyasi kerak: hujjat yig'ishdan oldin topshira olasizmi, universitetingizdan so'rang.",
+        "ru": "Узбекистан входит в список 21 страны, объявленный министром юстиции Кореи. На языковой курс заявки из некоторых таких стран ограничены или требуют рекомендации партнёра, пишет университет Хансон: до сбора документов спросите в своём вузе, можете ли вы подать заявку."
+      },
+      "source": "hansung-countries",
+      "quote": "법무부장관 고시 21개국 … 우즈베키스탄 … 해당 국가 출신자는 지원 전 반드시 사전 상담 및 지원 가능 여부를 문의해 주시기 바랍니다. … 학교 및 법무부 관리 기준에 따라, 일부 국가는 지원이 제한되거나 협약 기관 추천을 통해서만 지원이 가능합니다. [English: 21 countries announced by the Minister of Justice, among them Uzbekistan; people from these countries must ask for advice and whether they can apply before they apply; by the rules of the school and of the Ministry of Justice, applications from some countries are limited or possible only on the recommendation of a partner institution]"
+    },
+    {
+      "kind": "other",
+      "levels": [
+        "language"
+      ],
+      "note": {
+        "en": "The visa for a language course (D-4-1) is for studies of at least six months, and the stay can be extended to two years at most. A tourist visa cannot be changed into it in Korea.",
+        "uz": "Til kursi vizasi (D-4-1) kamida olti oylik o'qish uchun beriladi, muddati ko'pi bilan ikki yilgacha uzaytiriladi. Sayyohlik vizasini Koreyada unga almashtirib bo'lmaydi.",
+        "ru": "Визу для языкового курса (D-4-1) дают на учёбу не меньше полугода, пребывание можно продлить самое большее до двух лет. Туристическую визу в Корее на неё не меняют."
+      },
+      "source": "konkuk-language",
+      "quote": "All students must be enrolled in school for at least six months in order to get this visa … Stay period can be extended to a maximum of two years … Tourism (C-3-2, C-3-9) visas cannot be changed to D-4 or D-4-1"
+    },
+    {
+      "kind": "other",
+      "citizenship": "UZ",
+      "levels": [
+        "language"
+      ],
+      "note": {
+        "en": "The visa for a language course (D-4-1) is for studies of at least six months, and the stay can be extended to two years at most. A tourist visa cannot be changed into it in Korea.",
+        "uz": "Til kursi vizasi (D-4-1) kamida olti oylik o'qish uchun beriladi, muddati ko'pi bilan ikki yilgacha uzaytiriladi. Sayyohlik vizasini Koreyada unga almashtirib bo'lmaydi.",
+        "ru": "Визу для языкового курса (D-4-1) дают на учёбу не меньше полугода, пребывание можно продлить самое большее до двух лет. Туристическую визу в Корее на неё не меняют."
+      },
+      "source": "konkuk-language",
+      "quote": "All students must be enrolled in school for at least six months in order to get this visa … Stay period can be extended to a maximum of two years … Tourism (C-3-2, C-3-9) visas cannot be changed to D-4 or D-4-1"
+    },
+    {
+      "kind": "work",
+      "levels": [
+        "bachelor"
+      ],
+      "note": {
+        "en": "The immigration office has to permit the job first. During the semester up to 30 hours a week with TOPIK 3 (first and second year) or TOPIK 4 (third and fourth year), without it up to 10; hours in the holidays do not count.",
+        "uz": "Avval immigratsiya idorasi ishlashga ruxsat berishi kerak. Semestr davomida TOPIK 3 (1–2-kurs) yoki TOPIK 4 (3–4-kurs) bilan haftasiga 30 soatgacha, usiz 10 soatgacha ishlasa bo'ladi; ta'tildagi soatlar hisobga kirmaydi.",
+        "ru": "Сначала работу должна разрешить иммиграционная служба. В семестре – до 30 часов в неделю с TOPIK 3 (1–2 курс) или TOPIK 4 (3–4 курс), без него – до 10; часы в каникулы не считают."
+      },
+      "source": "dongguk-guidebook",
+      "quote": "international Students must get permission from the immigration office before start part-time job. … Have at least C 2.0 GPA … Holder of Freshmen ~ Sophmore : TOPIK Lvl 3 or above / Junior ~ Senior and graduate course : Topik Lvl 4 or above … permitted only as follows: Undergraduate: up to 10 hours per week … Undergraduate : 30 Hours a Week … During School Semesters (weekends are included), but during the break, it will not be counted"
+    },
+    {
+      "kind": "work",
+      "levels": [
+        "master",
+        "phd"
+      ],
+      "note": {
+        "en": "The immigration office has to permit the job first. During the semester up to 35 hours a week with TOPIK 4, without it up to 15; hours in the holidays do not count.",
+        "uz": "Avval immigratsiya idorasi ishlashga ruxsat berishi kerak. Semestr davomida TOPIK 4 bilan haftasiga 35 soatgacha, usiz 15 soatgacha ishlasa bo'ladi; ta'tildagi soatlar hisobga kirmaydi.",
+        "ru": "Сначала работу должна разрешить иммиграционная служба. В семестре – до 35 часов в неделю с TOPIK 4, без него – до 15; часы в каникулы не считают."
+      },
+      "source": "dongguk-guidebook",
+      "quote": "international Students must get permission from the immigration office before start part-time job. … Have at least C 2.0 GPA … Junior ~ Senior and graduate course : Topik Lvl 4 or above … Master's / Doctoral: up to 15 hours per week … Graduate : 35 Hours a Week … During School Semesters (weekends are included), but during the break, it will not be counted"
+    },
+    {
+      "kind": "work",
+      "levels": [
+        "bachelor",
+        "master",
+        "phd"
+      ],
+      "note": {
+        "en": "In a programme taught in English, an English certificate stands in for TOPIK: TOEFL iBT 71 or IELTS 5.5, still valid. You can ask for the permit as soon as you have started the degree.",
+        "uz": "Ingliz tilida o'qitiladigan dasturda TOPIK o'rniga ingliz tili sertifikati o'tadi: muddati tugamagan TOEFL iBT 71 yoki IELTS 5.5. Ruxsatni o'qishga kirgan zahoti so'rash mumkin.",
+        "ru": "На программе на английском вместо TOPIK годится действующий сертификат по английскому: TOEFL iBT 71 или IELTS 5.5. Разрешение можно запросить сразу после поступления."
+      },
+      "source": "sunmoon-work",
+      "quote": "D-2정규학위(석, 박사 포함) 입학 후 바로 신청 가능 … 영어트랙 유학생: 영어공인어학시험 성적표 제출(유효기간내 TOEFL iBT 71, IELTS 5.5 이상) [English: D-2 for a regular degree (master and doctorate included): may apply right after admission; students of the English track: hand in the result of an official English test (still valid, TOEFL iBT 71, IELTS 5.5 or more)]"
+    }
+  ]
+}

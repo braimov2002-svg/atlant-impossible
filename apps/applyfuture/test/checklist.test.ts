@@ -1,10 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { askFor, blockers, matchNeeds, mergeItems, needsOf, progress, standNeeds, type DocLike } from '../src/shared/checklist';
-import { program, student, TODAY } from './sample';
+import { cert, program, student, sure, TODAY } from './sample';
 
 const doc = (type: string, over: Partial<DocLike> = {}): DocLike =>
   ({ id: 1, type, part: 'main', lang: '', status: 'uploaded', expires_on: null, reason: '', ...over }) as DocLike;
 const keys = (l: { key: string }[]) => l.map((n) => n.key);
+/** Nobody has found out yet how one shows the language there. */
+const unknown = { kind: 'any' as const, proof: { state: 'unknown' as const, src: -1, at: '' } };
 
 describe('documents of one application', () => {
   it('apostille and translation become separate parts', () => {
@@ -65,14 +67,24 @@ describe('documents of one application', () => {
   });
 
   it('the certificate is asked for only when the program needs one', () => {
-    const free = needsOf(program({ tests: [], tests_required: false }), student());
-    expect(free.find((n) => n.type === 'language_cert')!.required).toBe(false);
-    const silent = needsOf(program({ docs: [{ type: 'passport', required: true }] }), student());
-    expect(silent.find((n) => n.type === 'language_cert')!.required).toBe(true);
-    expect(silent.find((n) => n.type === 'language_cert')).not.toHaveProperty('usual');
-    // Exams are named, but not whether one can do without: usual, and our staff make sure.
-    const unsure = needsOf(program({ docs: [{ type: 'passport', required: true }], tests_required: null }), student());
-    expect(unsure.find((n) => n.type === 'language_cert')).toMatchObject({ required: true, usual: true });
+    const line = (over: Parameters<typeof program>[0]) => needsOf(program(over), student()).find((n) => n.type === 'language_cert');
+    const docs = [{ type: 'passport' as const, required: true }];
+    expect(line({})).toMatchObject({ required: true });
+    // One can also show the language in an interview.
+    expect(line({ routes: [cert('ielts', 5.5), { kind: 'interview', lang: 'en', proof: sure() }] })).toMatchObject({ required: false });
+    // Only the requirements speak of it, the list of papers does not: our staff make sure.
+    expect(line({ docs })).toMatchObject({ required: true, usual: true });
+    expect(line({ docs, routes: [{ kind: 'none', proof: sure() }] })).toBeUndefined();
+    expect(line({ docs, routes: [unknown] })).toBeUndefined();
+  });
+
+  it('whoever goes by the language of their last studies brings the letter that says so', () => {
+    const p = program({ routes: [cert('ielts', 5.5), { kind: 'moi', lang: 'en', proof: sure() }] });
+    const letter = (over: Record<string, unknown>) => needsOf(p, student(over)).find((n) => n.type === 'moi');
+    expect(letter({ certs: [], extra: { studied_in: 'en' } })).toMatchObject({ key: 'moi:main', required: true });
+    expect(letter({ certs: [], extra: { studied_in: 'uz' } })).toBeUndefined();
+    // Whoever has the certificate needs no letter.
+    expect(letter({ extra: { studied_in: 'en' } })).toBeUndefined();
   });
 
   it('staff can ask for more', () => {
@@ -95,7 +107,7 @@ describe('documents of one application', () => {
   });
 
   it('a certificate counts for its own exam', () => {
-    const needs = needsOf(program({ tests: [{ test: 'topik', min: 3 }] }), student({ certs: [] }));
+    const needs = needsOf(program({ routes: [cert('topik', 3)] }), student({ certs: [] }));
     const line = (...docs: DocLike[]) => at(matchNeeds(needs, docs, TODAY), 'language_cert:main');
     const [topik, ielts, old] = [doc('language_cert', { id: 1, about: 'topik' }), doc('language_cert', { id: 2, about: 'ielts', status: 'verified' }), doc('language_cert', { id: 3 })];
     expect(line(topik, ielts, old)).toMatchObject({ doc_id: 1, state: 'uploaded', tests: ['topik'] });
@@ -181,7 +193,7 @@ describe('documents of one application', () => {
   });
 
   it('several applications ask for a paper once, but each for its own letter', () => {
-    const needs = needsOf(program({ docs: [{ type: 'passport', required: true }, { type: 'motivation', required: true }, { type: 'language_cert', required: true }], tests: [{ test: 'ielts', min: 5.5 }, { test: 'topik', min: 3 }] }), student({ certs: [] }));
+    const needs = needsOf(program({ docs: [{ type: 'passport', required: true }, { type: 'motivation', required: true }, { type: 'language_cert', required: true }], routes: [cert('ielts', 5.5), cert('topik', 3)] }), student({ certs: [] }));
     const korean = needs.map((n) => (n.type === 'language_cert' ? { ...n, tests: ['topik' as const] } : n));
     const list = mergeItems([{ from: 'A', items: matchNeeds(needs, [], TODAY, { place: '1:x' }) }, { from: 'B', items: matchNeeds(korean, [], TODAY, { place: '2:x' }) }]);
     const lines = (type: string) => list.filter((i) => i.type === type);
@@ -194,10 +206,10 @@ describe('documents of one application', () => {
   it('nobody gets by without the basics, whatever the published list says', () => {
     const empty = needsOf(program({ docs: [] }), student());
     expect(keys(empty)).toEqual(['passport:main', 'school_diploma:main', 'school_transcript:main', 'photo:main', 'language_cert:main']);
-    expect(empty.filter((n) => n.usual).map((n) => n.type)).toEqual(['passport', 'school_diploma', 'school_transcript', 'photo']);
+    expect(empty.filter((n) => n.usual).map((n) => n.type)).toEqual(['passport', 'school_diploma', 'school_transcript', 'photo', 'language_cert']);
     expect(keys(needsOf(program({ docs: [], level: 'master' }), student()))).toContain('uni_diploma:main');
 
-    const short = needsOf(program({ docs: [{ type: 'school_diploma', required: true, apostille: true }, { type: 'bank_statement', required: true }], tests: [], tests_required: null }), student());
+    const short = needsOf(program({ docs: [{ type: 'school_diploma', required: true, apostille: true }, { type: 'bank_statement', required: true }], routes: [unknown] }), student());
     expect(keys(short)).toEqual(['passport:main', 'school_transcript:main', 'school_diploma:main', 'school_diploma:apostille', 'bank_statement:main']);
     expect(short.filter((n) => n.usual).map((n) => n.type)).toEqual(['passport', 'school_transcript']);
     // A complete list stays exactly as the university has it.

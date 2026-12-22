@@ -252,7 +252,7 @@ export default {
     const shown = t.phone ? value : `@${value}`;
     const field = (name) => a.page.getByRole('textbox', { name });
     try {
-      await a.open('/staff/agency');
+      await a.open('/staff/office');
       await field('Telefon').fill('+998 90 111');
       await a.page.getByLabel('Tugashi').selectOption('08:00');
       await a.press('Saqlash');
@@ -281,10 +281,11 @@ export default {
     const a = await admin(t);
     const { rules } = await a.api('GET', '/admin/settings');
     const sent = await ownSettings(a);
-    await a.open('/staff/agency?part=rules');
-    await a.sees('Qabulni hech kimga va’da qilib bo‘lmaydi');
-    await a.type('Talabdan necha foiz yuqorigacha', '8');
-    await a.sees(/Talabaniki 70% dan 78% gacha bo‘lsa, «Qiyinroq» deymiz/);
+    await a.open('/staff/office?part=rules');
+    await a.type('Hujjat to‘plash uchun kerak', '0');
+    await a.sees('Hujjatlari tayyor bo‘lmagan odam ham oxirgi kungacha ulguradi deb hisoblaymiz.');
+    await a.type('Hujjat to‘plash uchun kerak', '21');
+    await a.sees(/^Oxirgi kun .+dan oldin bo‘lsa, hujjatlari tayyor bo‘lmagan odamga «ulgurmaysiz» deymiz\.$/);
     await a.type('Hujjatlarni tekshirish', '99');
     await a.press('Saqlash');
     await a.sees('0 dan 20 gacha butun son yozing.');
@@ -296,13 +297,18 @@ export default {
     await a.press('Saqlash');
     await yes(a, 'O‘zgartirish');
     await a.sees('Saqlandi');
-    t.check(same(sent, [{ rules: { near_pct: 8, check_days: 4 } }]), `sent: ${JSON.stringify(sent)}`);
+    t.check(same(sent, [{ rules: { check_days: 4, prep_days: 21 } }]), `sent: ${JSON.stringify(sent)}`);
+    // The days for gathering papers move no application: nothing to ask about.
+    await a.type('Hujjat to‘plash uchun kerak', '20');
+    await a.press('Saqlash');
+    await a.sees('Hammasi saqlangan');
+    t.check(same(sent.at(-1), { rules: { prep_days: 20 } }), `sent: ${JSON.stringify(sent)}`);
     await a.press('Boshlang‘ich sonlarni qo‘yish');
-    await a.sees(/Talabaniki 70% dan 75% gacha bo‘lsa/);
     await a.sees('Saqlanmagan o‘zgarishlar bor');
+    t.check((await a.page.getByRole('textbox', { name: /^Hujjatlarni tekshirish/ }).inputValue()) === '2', 'the original numbers should be back');
     // The server itself takes them in this form too.
-    const { near_pct, check_days } = rules;
-    t.check(same((await a.api('PUT', '/admin/settings', { rules: { near_pct, check_days } })).rules, rules), 'the same numbers should change nothing');
+    const { check_days, prep_days } = rules;
+    t.check(same((await a.api('PUT', '/admin/settings', { rules: { check_days, prep_days } })).rules, rules), 'the same numbers should change nothing');
   },
 
   'rates typed by hand stay until the bank is asked again': async (t) => {
@@ -314,7 +320,7 @@ export default {
     const ringgit = a.page.getByRole('textbox', { name: 'Malayziya ringgiti' });
     const rest = a.page.getByText('Katalogda hozir uchramaydigan valyutalar');
     try {
-      await a.open('/staff/agency?part=rates');
+      await a.open('/staff/office?part=rates');
       await a.seesNot('Hammasi saqlangan'); // nothing to type while the bank is asked
       await a.page.route('**/api/admin/settings', (r) => r.abort(), { times: 1 });
       await bank.click();
@@ -349,7 +355,7 @@ export default {
     const a = await admin(t);
     const x = await ownLinks(a);
     const mail = part(a, 'Email');
-    await a.open('/staff/agency?part=links');
+    await a.open('/staff/office?part=links');
     await a.sees('Yana 4 ta narsani ulash mumkin');
     await mail.getByText('Qanday ulanadi?').click();
     await a.press('Sinab ko‘rish va ulash');
@@ -403,7 +409,7 @@ export default {
     const x = await ownLinks(a);
     const google = part(a, 'Google bilan kirish');
     await pockets(a);
-    await a.open('/staff/agency?part=links');
+    await a.open('/staff/office?part=links');
     await google.getByText('Qanday ulanadi?').click();
     await a.press(/^Nusxa olish: http/);
     t.check((await copied(a)) === x.kept.google.callback && /\/api\/auth\/google\/callback$/.test(x.kept.google.callback), `copied: ${await copied(a)}`);
@@ -436,13 +442,13 @@ export default {
       await a.open('/staff');
       await a.press('Yana');
       await a.sees('Ulanishlarda e’tibor kerak');
-      await a.press(/^Agentlik/);
+      await a.press(/^Ofis sozlamalari/);
     } else {
-      await a.open('/staff/agency');
+      await a.open('/staff/office');
       await a.sees('1 ta ulanish e’tibor talab qilyapti');
       await a.press('Ko‘rish');
     }
-    await a.at('/staff/agency');
+    await a.at('/staff/office');
     await a.at(/part=links/);
     const first = a.page.getByRole('main').getByRole('heading', { level: 2 });
     await a.sees('To‘xtab qolgan');
@@ -456,9 +462,9 @@ export default {
 
   'what is not saved is asked about, and a part of the page keeps its address': async (t) => {
     const a = await admin(t);
-    const name = a.page.getByRole('textbox', { name: 'Agentlik nomi' });
+    const name = a.page.getByRole('textbox', { name: 'Nomi', exact: true });
     await a.open('/staff/team');
-    await a.open('/staff/agency');
+    await a.open('/staff/office');
     await name.fill('Boshqa nom');
     await a.press('Kurslar');
     await a.sees('Saqlanmagan o‘zgarishlar bor');
@@ -466,22 +472,22 @@ export default {
     t.check((await name.inputValue()) === 'Boshqa nom', 'what was typed should still be there');
     await a.press('Kurslar');
     await yes(a, 'Chiqib ketish');
-    await a.at(/^\/staff\/agency\?part=rates$/);
+    await a.at(/^\/staff\/office\?part=rates$/);
     await a.page.reload();
     await a.sees('1 dollar necha turadi?');
     await a.press('Qoidalar');
-    await a.sees('«Juda mos» deb qachon aytamiz');
+    await a.sees('Hujjat to‘plash');
     // The parts are one page: one step back leaves it.
     await a.page.goBack();
     await a.at('/staff/team');
     await a.page.goForward();
-    await a.at(/^\/staff\/agency\?part=rules$/);
+    await a.at(/^\/staff\/office\?part=rules$/);
   },
 
   '«Yana» leads to what is not in the bar, changes the language and signs out': async (t) => {
     const a = await admin(t);
     await a.open('/staff/more');
-    for (const place of [/^So‘rovlar/, /^Katalog/, /^Xodimlar/, /^Agentlik/, /^Jurnal/, /^Bildirishnomalar\s/]) await a.page.getByRole('main').getByRole('link', { name: place }).waitFor();
+    for (const place of [/^So‘rovlar/, /^Katalog/, /^Xodimlar/, /^Ofis sozlamalari/, /^Jurnal/, /^Bildirishnomalar\s/]) await a.page.getByRole('main').getByRole('link', { name: place }).waitFor();
     await a.page.getByRole('main').getByRole('link', { name: /^Jurnal/ }).click();
     await a.at('/staff/log');
     await a.page.goBack();
@@ -491,7 +497,7 @@ export default {
     await m.open('/staff/more');
     const main = m.page.getByRole('main');
     await main.getByRole('link', { name: /^Universitetlar/ }).waitFor();
-    t.check(!(await main.getByRole('link', { name: /^(Xodimlar|Agentlik|Jurnal|Katalog)/ }).count()), 'only an admin has these');
+    t.check(!(await main.getByRole('link', { name: /^(Xodimlar|Ofis sozlamalari|Jurnal)/ }).count()), 'only an admin has these');
     await main.getByRole('button', { name: 'Русский' }).click();
     await m.sees('Ещё');
     await m.page.reload();

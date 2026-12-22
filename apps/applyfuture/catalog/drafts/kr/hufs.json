@@ -1,0 +1,2120 @@
+{
+  "slug": "hufs",
+  "name": "Hankuk University of Foreign Studies",
+  "name_local": "한국외국어대학교",
+  "country": "KR",
+  "city": "Seoul",
+  "kind": "private",
+  "type": "university",
+  "website": "https://international.hufs.ac.kr/",
+  "aliases": [
+    "hufs",
+    "hankuk",
+    "hanguk",
+    "xankuk",
+    "xanguk",
+    "hankuk universiteti",
+    "hanguk universiteti",
+    "hankuk university",
+    "hankuk chet tillar universiteti",
+    "xankuk chet tillar universiteti",
+    "koreya chet tillar universiteti",
+    "хуфс",
+    "хафс",
+    "ханкук",
+    "хангук",
+    "ханкук университети",
+    "хангук университети",
+    "университет хангук",
+    "университет ханкук",
+    "университет иностранных языков хангук",
+    "университет иностранных языков ханкук",
+    "корейский университет иностранных языков",
+    "외대",
+    "한국외대",
+    "한국외국어대"
+  ],
+  "submit": "portal",
+  "about": {
+    "en": "A private university in Seoul that teaches 45 languages. The main campus is in the Dongdaemun district, the Global Campus in the city of Yongin; a third one opens in Songdo in March 2027, with a division only for international students.",
+    "uz": "Seuldagi xususiy universitet, unda 45 ta til o'qitiladi. Asosiy kampusi Dongdaemun tumanida, Global kampusi Yongin shahrida; 2027-yil martda Songdoda uchinchisi ochiladi, u yerda faqat xorijliklar uchun bo'lim bor.",
+    "ru": "Частный университет в Сеуле, где преподают 45 языков. Главный кампус – в районе Тондэмун, кампус Global – в городе Ёнин; в марте 2027 года откроется третий, в Сондо, с отделением только для иностранцев."
+  },
+  "sources": {
+    "ug": {
+      "url": "https://international.hufs.ac.kr/sites/international/contents/files/2027spring/HUFS_2027-1_Admission_guide(ENG).pdf",
+      "title": "2027 Spring Admissions: General International Undergraduate Admissions Guide",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-22"
+    },
+    "grad": {
+      "url": "https://international.hufs.ac.kr/sites/international/contents/files/2027spring/ENG_2027-1_HUFS_Admission_Guide(IMBA_MET_TESOL)_FNL.pdf",
+      "title": "2027 Spring graduate admission guide for international students: IMBA, MET, TESOL",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-22"
+    },
+    "home": {
+      "url": "https://international.hufs.ac.kr/international/index.do",
+      "title": "HUFS International Admissions: home page with the open rounds",
+      "kind": "official",
+      "language": "ko",
+      "seen_at": "2026-12-22"
+    },
+    "ug-list": {
+      "url": "https://international.hufs.ac.kr/international/14929/subview.do",
+      "title": "HUFS International Admissions: Undergraduate, list of guides and notices",
+      "kind": "official",
+      "language": "ko",
+      "seen_at": "2026-12-22"
+    },
+    "grad-list": {
+      "url": "https://international.hufs.ac.kr/international/14937/subview.do",
+      "title": "HUFS International Admissions: Graduate, list of guides and notices",
+      "kind": "official",
+      "language": "ko",
+      "seen_at": "2026-12-22"
+    }
+  },
+  "accreditations": [],
+  "programs": [
+    {
+      "code": "language",
+      "level": "language",
+      "name": {
+        "en": "Korean language course",
+        "uz": "Koreys tili kursi",
+        "ru": "Курс корейского языка"
+      },
+      "teach": [
+        "ko"
+      ],
+      "fields": [
+        "languages"
+      ],
+      "note": {
+        "en": "The admission pages of the university name neither days nor papers for this course; they point to the centre's own site, www.korean.ac.kr. Look there before you plan.",
+        "uz": "Universitetning qabul sahifalarida bu kursning kunlari ham, hujjatlari ham yozilmagan; ular markazning o'z saytiga, www.korean.ac.kr ga yo'naltiradi. Reja tuzishdan oldin o'sha yerga qarang.",
+        "ru": "На страницах приёма вуза нет ни дней, ни документов для этого курса; они отсылают к собственному сайту центра, www.korean.ac.kr. Посмотрите там, прежде чем планировать."
+      },
+      "source": "ug",
+      "quote": "the university’s Center of Korean Language and Culture (CKLC)—a 10-week regular course",
+      "intakes": [
+        {
+          "term": "2027-03",
+          "said": false,
+          "source": "home"
+        },
+        {
+          "term": "2027-06",
+          "said": false,
+          "source": "home"
+        },
+        {
+          "term": "2027-09",
+          "said": false,
+          "source": "home"
+        },
+        {
+          "term": "2027-12",
+          "said": false,
+          "source": "home"
+        }
+      ],
+      "admission_requirements": [
+        {
+          "kind": "education",
+          "said": false,
+          "source": "home"
+        }
+      ],
+      "language_routes": [
+        {
+          "kind": "certificate",
+          "said": false,
+          "source": "home"
+        }
+      ],
+      "tuition_fees": [
+        {
+          "kind": "tuition",
+          "amount_min": 1700000,
+          "currency": "KRW",
+          "per": "term",
+          "term": "2027-03",
+          "note": {
+            "en": "The bachelor's guide for spring 2027 names this sum as the price of one term. Compare it with the centre's own price list, www.korean.ac.kr, before you pay.",
+            "uz": "Bakalavrning 2027-yil bahorgi qo'llanmasida bir mavsum narxi sifatida shu summa yozilgan. To'lashdan oldin uni markazning o'z narxlar ro'yxati bilan solishtiring: www.korean.ac.kr.",
+            "ru": "Эту сумму как цену одного семестра курса называет руководство для бакалавров на весну 2027 года. Перед оплатой сверьте её с прейскурантом самого центра: www.korean.ac.kr."
+          },
+          "source": "ug",
+          "quote": "1,700,000 KRW … ※ The amount … corresponding to 100% of … the tuition for one semester … of the regular course at CKLC"
+        },
+        {
+          "kind": "application",
+          "said": false,
+          "source": "home"
+        }
+      ],
+      "scholarships": [
+        {
+          "name": {
+            "en": "KRW 1,700,000 towards the bachelor's after two terms here",
+            "uz": "Bu yerda ikki mavsum o'qisangiz, bakalavr uchun 1 700 000 von",
+            "ru": "1 700 000 вон на бакалавриат после двух семестров здесь"
+          },
+          "term": "2027-03",
+          "note": {
+            "en": "For those who then enter the bachelor's at HUFS; keep the proof that you paid for the course. With TOPIK 5 it is half the tuition for a year instead.",
+            "uz": "Keyin HUFS bakalavriga kirganlar uchun; kurs puli to'langani haqidagi hujjatni saqlang. TOPIK 5 bo'lsa, buning o'rniga bir yil o'qish pulining yarmi beriladi.",
+            "ru": "Для тех, кто затем поступит в бакалавриат HUFS; сохраните подтверждение оплаты курса. С TOPIK 5 вместо этого – половина платы за год."
+          },
+          "source": "ug",
+          "quote": "1,700,000 KRW   - Applicants who have taken at two (or more) sessions in … HUFS Center for Korean Language and/or Culture (CKLC)"
+        }
+      ],
+      "required_documents": []
+    },
+    {
+      "code": "bachelor-ko",
+      "level": "bachelor",
+      "name": {
+        "en": "Bachelor's in Korean",
+        "uz": "Koreys tilidagi bakalavr",
+        "ru": "Бакалавриат на корейском"
+      },
+      "teach": [
+        "ko"
+      ],
+      "fields": [
+        "languages",
+        "humanities",
+        "social",
+        "business",
+        "education",
+        "media",
+        "science",
+        "engineering",
+        "it",
+        "hospitality",
+        "sport"
+      ],
+      "majors": [
+        "English Linguistics and Language Technology (ELLT)",
+        "English Literature and Culture",
+        "English for International Conferences and Communication",
+        "French Language",
+        "German",
+        "Russian",
+        "Spanish",
+        "Italian",
+        "Portuguese",
+        "Dutch",
+        "Scandinavian Languages",
+        "Malay-Indonesian Studies",
+        "Thai",
+        "Vietnamese Studies",
+        "Indian & South Asian Studies",
+        "Arabic",
+        "Turkish and Azerbaijani",
+        "Persian and Iranian Studies",
+        "Mongolian Studies",
+        "Chinese Language, Literature and Culture",
+        "Chinese Foreign Affairs and Commerce",
+        "Japanese Language, Literature and Culture",
+        "Integrated Japanese Studies",
+        "Political Science and Diplomacy",
+        "Public Administration",
+        "Media Communication",
+        "International Economics and Law",
+        "Economics",
+        "Business Administration",
+        "English Education",
+        "Korean Education",
+        "French Education",
+        "German Education",
+        "Chinese Education",
+        "Language & AI",
+        "Social Science & AI",
+        "Korean as a Foreign Language (KFL)",
+        "Philosophy (Global Campus)",
+        "History (Global Campus)",
+        "Linguistics and Cognitive Science (Global Campus)",
+        "Polish Studies (Global Campus)",
+        "Romanian Studies (Global Campus)",
+        "Czech and Slovak Studies (Global Campus)",
+        "Hungarian Studies (Global Campus)",
+        "South Slavic Studies (Global Campus)",
+        "Greek Studies and Bulgarian Studies (Global Campus)",
+        "Central Asian Studies (Global Campus)",
+        "African Studies (Global Campus)",
+        "Ukrainian Studies (Global Campus)",
+        "Korean Studies (Global Campus)",
+        "Global Business & Technology (Global Campus)",
+        "International Finance (Global Campus)",
+        "Mathematics (Global Campus)",
+        "Statistics (Global Campus)",
+        "Electronic Physics (Global Campus)",
+        "Environmental Science (Global Campus)",
+        "Bioscience and Biotechnology (Global Campus)",
+        "Chemistry (Global Campus)",
+        "Computer Engineering (Global Campus)",
+        "AI Robotics (Global Campus)",
+        "Semiconductor Engineering (Global Campus)",
+        "Electronics Engineering (Global Campus)",
+        "Industrial and Management Engineering (Global Campus)",
+        "Biomedical Engineering (Global Campus)",
+        "Convergence Studies (Ingenium College) (Global Campus)",
+        "Digital Contents (Global Campus)",
+        "Tourism & Wellness (Global Campus)",
+        "Global Sport Industry (Global Campus)",
+        "AI Data Convergence (Global Campus)",
+        "Finance & AI (Global Campus)",
+        "Climate Changes (Global Campus)",
+        "Open Majors for International Students (Songdo Campus)",
+        "Global Biosciences & Business (Songdo Campus)"
+      ],
+      "months": 48,
+      "method": "portal",
+      "apply_url": "http://uwayapply.com/",
+      "note": {
+        "en": "The last round for March 2027 closed on 20 November 2026; the days for September are not published yet. You may name two majors, even on different campuses; if the first is in the College of Education, the second must be in another college.",
+        "uz": "2027-yil mart uchun oxirgi qabul 2026-yil 20-noyabrda yopilgan; sentabr uchun kunlar hali e'lon qilinmagan. Ikkita yo'nalish ko'rsatish mumkin, hatto turli kampuslarda ham; birinchisi pedagogika fakultetida (College of Education) bo'lsa, ikkinchisi boshqa fakultetdan bo'lishi shart.",
+        "ru": "Последний приём на март 2027 года закрылся 20 ноября 2026 года; дни для сентября ещё не объявлены. Можно указать два направления, даже на разных кампусах; если первое – на педагогическом факультете (College of Education), второе должно быть с другого."
+      },
+      "source": "ug",
+      "quote": "All colleges and … Korean Track   departments except … English Track … 4 years (freshman) … you must also select a second-choice major from a college other than the College of Education",
+      "intakes": [
+        {
+          "term": "2027-09",
+          "said": false,
+          "source": "ug-list"
+        }
+      ],
+      "admission_requirements": [
+        {
+          "kind": "education",
+          "need": "school",
+          "expected": true,
+          "term": "2027-03",
+          "note": {
+            "en": "A certificate gained by an equivalency exam, home schooling or online school is not accepted. After one year at a university you can also apply for the second year, after two years for the third.",
+            "uz": "Ekvivalentlik imtihoni, uy ta'limi yoki onlayn maktab orqali olingan attestat qabul qilinmaydi. Universitetda bir yil o'qiganlar 2-kursga, ikki yil o'qiganlar 3-kursga ham topshirishi mumkin.",
+            "ru": "Аттестат, полученный через экзамен на эквивалентность, домашнее обучение или онлайн-школу, не принимают. После года в вузе можно подать и на второй курс, после двух лет – на третий."
+          },
+          "source": "ug",
+          "quote": "Completed (or will be completed prior to Admission) primary and secondary school either in or outside Korea"
+        },
+        {
+          "kind": "foreign",
+          "parents": true,
+          "term": "2027-03",
+          "note": {
+            "en": "Nor can you apply this way if the parent you live with is now married to a Korean citizen. If you or your parents were once Korean citizens, that must have ended before you entered high school.",
+            "uz": "Siz bilan yashaydigan ota-onangiz hozir Koreya fuqarosi bilan turmush qurgan bo'lsa ham, bu yo'l bilan topshirib bo'lmaydi. Siz yoki ota-onangiz ilgari Koreya fuqarosi bo'lgan bo'lsa, bu fuqarolik siz yuqori sinflarga (high school) o'tguningizcha tugagan bo'lishi kerak.",
+            "ru": "Нельзя подать заявку этим путём и тогда, когда родитель, с которым вы живёте, сейчас в браке с гражданином Кореи. Если вы или родители раньше были гражданами Кореи, это гражданство должно было прекратиться до вашего перехода в старшие классы (high school)."
+          },
+          "source": "ug",
+          "quote": "Both biological parents and/or the current legal guardians must not be holders of Korean citizenship. … A Korean citizen applicant with dual citizenship cannot apply as an international student. … The applicant and their parents should have acquired foreign nationality before the applicant entered high school."
+        },
+        {
+          "kind": "interview",
+          "mandatory": false,
+          "term": "2027-03",
+          "note": {
+            "en": "Held online, if you send no language certificate or the department asks for it. A department may also want to see you in person.",
+            "uz": "Til sertifikati yubormasangiz yoki yo'nalish so'rasa bo'ladi, onlayn o'tadi. Yo'nalish shaxsan kelishingizni ham so'rashi mumkin.",
+            "ru": "Проходит онлайн – если вы не приложили языковой сертификат или его просит направление. Направление может пригласить и на личную встречу."
+          },
+          "source": "ug",
+          "quote": "Applicants must participate in an interview if requested by the department they applied for. … Interviews will be conducted online. … Upon request from faculty, an onsite or online personal interview may also be required."
+        },
+        {
+          "kind": "funds",
+          "amount": 20000000,
+          "currency": "KRW",
+          "term": "2027-03",
+          "note": {
+            "en": "Asked for only after admission, for the certificate of admission and the visa. In your own or a parent's name, not older than 30 days on the day you apply for the visa.",
+            "uz": "Faqat qabul qilingandan keyin, qabul guvohnomasi va viza uchun so'raladi. O'zingizning yoki ota-onangizdan birining nomida, vizaga topshirgan kuningizda 30 kundan eski bo'lmasin.",
+            "ru": "Просят только после зачисления – для свидетельства о приёме и визы. На ваше имя или имя родителя, не старше 30 дней на день подачи на визу."
+          },
+          "source": "ug",
+          "quote": "Minimum 20,000,000 KRW, or the equivalent amount in foreign currency … Bank balance certificate issued under the applicant’s name or parent's name … Submit 1 copy to the Office of International Admissions and Management"
+        }
+      ],
+      "language_routes": [
+        {
+          "kind": "certificate",
+          "test": "topik",
+          "min_total": 3,
+          "term": "2027-03",
+          "note": {
+            "en": "It must be valid on the day you apply.",
+            "uz": "Ariza topshirgan kuningizda amal qilib turishi kerak.",
+            "ru": "Он должен действовать в день подачи заявки."
+          },
+          "source": "ug",
+          "quote": "Korean Track … ① TOPIK Level 3 or above … Language proficiency documents must be valid at the date of application."
+        },
+        {
+          "kind": "certificate",
+          "test": "ko_course",
+          "min_total": 3,
+          "term": "2027-03",
+          "note": {
+            "en": "At HUFS itself, or at another university in Korea with the IEQAS certificate of the Ministry of Education.",
+            "uz": "HUFSning o'zida yoki Ta'lim vazirligining IEQAS sertifikatiga ega boshqa Koreya universitetida.",
+            "ru": "В самом HUFS или в другом вузе Кореи с сертификатом IEQAS Министерства образования."
+          },
+          "source": "ug",
+          "quote": "② A certificate of level 3 completion or above from the Korean Language Center(CKLC) at HUFS … ③ A certificate of level 3 completion or above from a Korean language center at other IEQAS … universities* in Korea accredited by the Korean Ministry of Education"
+        },
+        {
+          "kind": "certificate",
+          "test": "sejong",
+          "min_total": 3,
+          "term": "2027-03",
+          "source": "ug",
+          "quote": "④ A certificate of completion from the King Sejong Institute (중급 1 or above) [English: 중급 1 is Intermediate 1]"
+        },
+        {
+          "kind": "interview",
+          "language": "ko",
+          "place": "online",
+          "term": "2027-03",
+          "note": {
+            "en": "For those who send no certificate; the interview is in Korean. Students whose Korean is still weak spend up to a year in an intensive Korean programme after admission.",
+            "uz": "Sertifikat yubormaganlar uchun; suhbat koreys tilida bo'ladi. Koreys tili hali sust bo'lganlar qabuldan keyin bir yilgacha koreys tilining jadal dasturida o'qiydi.",
+            "ru": "Для тех, кто не приложил сертификат; собеседование на корейском. Кому ещё не хватает корейского, тот после зачисления до года учится по интенсивной программе корейского."
+          },
+          "source": "ug",
+          "quote": "International undergraduate admission students can apply without proof of language proficiency. Those who did not submit language proficiency documents, however, will be required to participate in an interview. … Interviews will be conducted online."
+        }
+      ],
+      "tuition_fees": [
+        {
+          "kind": "tuition",
+          "amount_min": 4496000,
+          "amount_max": 5592000,
+          "currency": "KRW",
+          "per": "semester",
+          "year": 2026,
+          "term": "2027-03",
+          "note": {
+            "en": "The first semester. Seoul majors except AI, Songdo open majors, and languages, humanities and business on the Global Campus 4,496,000; natural sciences and Climate Changes 5,129,000; Ingenium College 5,339,000; digital contents, tourism and sport 5,360,000; engineering, AI and Global Biosciences & Business 5,592,000. A student fee of 21,000 comes on top; prices of autumn 2026.",
+            "uz": "Birinchi semestr. AI dan boshqa Seul yo'nalishlari, Songdodagi ochiq yo'nalishlar, Global kampusdagi tillar, gumanitar fanlar va biznes 4 496 000; tabiiy fanlar va iqlim o'zgarishi (Climate Changes) 5 129 000; Ingenium fakulteti 5 339 000; raqamli kontent, turizm va sport 5 360 000; muhandislik, AI va Global Biosciences & Business 5 592 000. Ustiga 21 000 talabalar badali qo'shiladi; 2026-yil kuzgi narxlar.",
+            "ru": "Первый семестр. Направления в Сеуле кроме AI, открытые направления в Сондо, языки, гуманитарные науки и бизнес на кампусе Global – 4 496 000; естественные науки и изменение климата (Climate Changes) 5 129 000; факультет Ingenium 5 339 000; цифровой контент, туризм и спорт 5 360 000; инженерия, AI и Global Biosciences & Business 5 592 000. Плюс студенческий взнос 21 000; цены осени 2026 года."
+          },
+          "source": "ug",
+          "quote": "Initial    Regular … KRW 4,496,000   KRW 4,298,000 … KRW 5,129,000   KRW 4,931,000 … KRW 5,592,000   KRW 5,394,000 … KRW 5,339,000   KRW 5,141,000 … KRW 5,360,000   KRW 5,162,000 … The amount noted above is for 2026 Fall semester and subject to change."
+        },
+        {
+          "kind": "tuition",
+          "amount_min": 4298000,
+          "amount_max": 5394000,
+          "currency": "KRW",
+          "per": "semester",
+          "year": 2026,
+          "term": "2027-03",
+          "note": {
+            "en": "Every semester from the second on: 4,298,000 where the first costs 4,496,000; natural sciences and Climate Changes 4,931,000; Ingenium College 5,141,000; digital contents, tourism and sport 5,162,000; engineering, AI and Global Biosciences & Business 5,394,000.",
+            "uz": "Ikkinchi semestrdan boshlab har semestr: birinchisi 4 496 000 bo'lgan yo'nalishlar 4 298 000; tabiiy fanlar va iqlim o'zgarishi 4 931 000; Ingenium fakulteti 5 141 000; raqamli kontent, turizm va sport 5 162 000; muhandislik, AI va Global Biosciences & Business 5 394 000.",
+            "ru": "Каждый семестр начиная со второго: 4 298 000 там, где первый стоит 4 496 000; естественные науки и изменение климата 4 931 000; факультет Ingenium 5 141 000; цифровой контент, туризм и спорт 5 162 000; инженерия, AI и Global Biosciences & Business 5 394 000."
+          },
+          "source": "ug",
+          "quote": "Initial    Regular … KRW 4,496,000   KRW 4,298,000 … KRW 5,129,000   KRW 4,931,000 … KRW 5,592,000   KRW 5,394,000 … KRW 5,339,000   KRW 5,141,000 … KRW 5,360,000   KRW 5,162,000"
+        },
+        {
+          "kind": "application",
+          "amount_min": 158000,
+          "currency": "KRW",
+          "per": "once",
+          "term": "2027-03",
+          "note": {
+            "en": "Paid online when you apply on Uway Apply; it is not given back.",
+            "uz": "Uway Applyda ariza topshirganda onlayn to'lanadi, qaytarilmaydi.",
+            "ru": "Оплачивается онлайн при подаче на Uway Apply, не возвращается."
+          },
+          "source": "ug",
+          "quote": "Online   KRW 158,000   Online payment (uwayapply.com) … The application fee is non-refundable"
+        },
+        {
+          "kind": "insurance",
+          "term": "2027-03",
+          "said": false,
+          "source": "ug"
+        },
+        {
+          "kind": "dormitory",
+          "amount_min": 1337000,
+          "amount_max": 2502000,
+          "currency": "KRW",
+          "per": "semester",
+          "term": "2027-03",
+          "note": {
+            "en": "Seoul: 2,502,000 for six months in Global Hall. Global Campus: 1,337,000 for four months; the Songdo campus has no dormitory of its own.",
+            "uz": "Seul: Global Hallda olti oyga 2 502 000. Global kampus: to'rt oyga 1 337 000; Songdo kampusining o'z yotoqxonasi yo'q.",
+            "ru": "Сеул: 2 502 000 за шесть месяцев в Global Hall. Кампус Global: 1 337 000 за четыре месяца; у кампуса Сондо своего общежития нет."
+          },
+          "source": "ug",
+          "quote": "Residence Period   6 months   4 months … Dormitory Fee   2,502,000 KRW   1,337,000 KRW … The Songdo Campus does not operate a separate on-campus dormitory."
+        }
+      ],
+      "scholarships": [
+        {
+          "name": {
+            "en": "TOPIK 6: the first semester free",
+            "uz": "TOPIK 6: birinchi semestr bepul",
+            "ru": "TOPIK 6: первый семестр бесплатно"
+          },
+          "covers": "part",
+          "term": "2027-03",
+          "note": {
+            "en": "IELTS 8.0 or TOEFL 6.0 (110 on the old scale) earns the same. Nobody applies for a scholarship separately, and a newcomer gets only one at a time.",
+            "uz": "IELTS 8.0 yoki TOEFL 6.0 (eski shkalada 110) ham xuddi shuni beradi. Stipendiyaga alohida ariza berilmaydi, yangi kelganlar bir vaqtda faqat bittasini oladi.",
+            "ru": "То же дают IELTS 8.0 или TOEFL 6.0 (110 по старой шкале). Отдельной заявки на стипендию нет, и новичок получает только одну за раз."
+          },
+          "source": "ug",
+          "quote": "- TOPIK/TOPIK IBT Level 6 … Language Excellence   Full tuition … Scholarship A   1 semester … Freshmen cannot benefit from more than one scholarship at a time."
+        },
+        {
+          "name": {
+            "en": "TOPIK 5: half off the first semester",
+            "uz": "TOPIK 5: birinchi semestrga 50% chegirma",
+            "ru": "TOPIK 5: скидка 50% на первый семестр"
+          },
+          "covers": "part",
+          "term": "2027-03",
+          "note": {
+            "en": "IELTS 7.0 or TOEFL 5.5 (100 on the old scale) earns the same.",
+            "uz": "IELTS 7.0 yoki TOEFL 5.5 (eski shkalada 100) ham xuddi shuni beradi.",
+            "ru": "То же дают IELTS 7.0 или TOEFL 5.5 (100 по старой шкале)."
+          },
+          "source": "ug",
+          "quote": "Language Excellence   Half tuition … Scholarship B   1 semester … - TOPIK/TOPIK IBT Level 5"
+        },
+        {
+          "name": {
+            "en": "TOPIK 4: 30% off the first semester",
+            "uz": "TOPIK 4: birinchi semestrga 30% chegirma",
+            "ru": "TOPIK 4: скидка 30% на первый семестр"
+          },
+          "covers": "part",
+          "term": "2027-03",
+          "note": {
+            "en": "Only a result sent in while applications are open counts.",
+            "uz": "Faqat ariza muddati ichida yuborilgan natija hisobga olinadi.",
+            "ru": "Засчитывают только результат, присланный в срок приёма заявок."
+          },
+          "source": "ug",
+          "quote": "Language Excellence   30% tuition … - TOPIK/TOPIK IBT Level 4 … Scholarship C   1 semester … Only documents submitted within the application period will be taken into consideration when determining scholarship recipients."
+        },
+        {
+          "name": {
+            "en": "For the best admission scores",
+            "uz": "Qabul ballari eng yuqori bo'lganlarga",
+            "ru": "За лучшие баллы при приёме"
+          },
+          "covers": "part",
+          "term": "2027-03",
+          "note": {
+            "en": "Top 5%: the first semester free; top 10%: half of it; top 20%: KRW 1,000,000. Up to ten students each.",
+            "uz": "Eng yaxshi 5%: birinchi semestr bepul; 10%: yarmi; 20%: 1 000 000 von. Har biri ko'pi bilan o'n talabaga.",
+            "ru": "Лучшие 5%: первый семестр бесплатно; 10%: половина; 20%: 1 000 000 вон. Каждая – не больше чем десяти студентам."
+          },
+          "source": "ug",
+          "quote": "President   - Top 5% Admission score   Up to 10 students … Vice President   - Top 10% Admission score   Up to 10 students … 1,000,000 KRW   - Top 20% Admission score   Up to 10 students"
+        },
+        {
+          "name": {
+            "en": "Two terms of the Korean course at HUFS: KRW 1,700,000",
+            "uz": "HUFSda koreys tili kursining ikki mavsumi: 1 700 000 von",
+            "ru": "Два семестра курса корейского в HUFS: 1 700 000 вон"
+          },
+          "term": "2027-03",
+          "note": {
+            "en": "For those who took two terms or more at the university's language centres before the bachelor's. Send the proof of payment for the course with the application.",
+            "uz": "Bakalavrdan oldin universitetning til markazlarida kamida ikki mavsum o'qiganlar uchun. Ariza bilan birga kurs puli to'langani haqidagi hujjatni yuboring.",
+            "ru": "Для тех, кто до бакалавриата проучился в языковых центрах вуза не меньше двух семестров. Приложите к заявке подтверждение оплаты курса."
+          },
+          "source": "ug",
+          "quote": "1,700,000 KRW   - Applicants who have taken at two (or more) sessions in … When applying, applicants are required to submit the … Proof of Tuition Payment"
+        },
+        {
+          "name": {
+            "en": "Two terms of the Korean course and TOPIK 5: half the tuition for a year",
+            "uz": "Koreys tili kursining ikki mavsumi va TOPIK 5: bir yilga 50% chegirma",
+            "ru": "Два семестра курса корейского и TOPIK 5: скидка 50% на год"
+          },
+          "covers": "part",
+          "term": "2027-03",
+          "note": {
+            "en": "Send the proof of payment for the course with the application.",
+            "uz": "Ariza bilan birga kurs puli to'langani haqidagi hujjatni yuboring.",
+            "ru": "Приложите к заявке подтверждение оплаты курса."
+          },
+          "source": "ug",
+          "quote": "HUFS Global B   Half tuition for 1 year … the HUFS Center of Korean Language and Culture (CKLC) … for at least two semesters and hold TOPIK or TOPIK IBT … Level 5 or higher"
+        },
+        {
+          "name": {
+            "en": "Global Campus: 30% off for four years",
+            "uz": "Global kampus: to'rt yilga 30% chegirma",
+            "ru": "Кампус Global: скидка 30% на четыре года"
+          },
+          "covers": "part",
+          "term": "2027-03",
+          "note": {
+            "en": "For majors on the Global Campus in Yongin, if your admission score is 80 or more out of 100.",
+            "uz": "Yongindagi Global kampus yo'nalishlari uchun, qabul balingiz 100 dan 80 yoki yuqori bo'lsa.",
+            "ru": "Для направлений кампуса Global в Ёнине, если балл при приёме 80 и выше из 100."
+          },
+          "source": "ug",
+          "quote": "30% tuition for … - Global Campus students … HUFS Global Campus   4 years (freshman)/ … - Admission score of 80 or above"
+        },
+        {
+          "name": {
+            "en": "Songdo open majors: half the tuition and KRW 1,200,000 a semester",
+            "uz": "Songdodagi ochiq yo'nalishlar: 50% chegirma va har semestr 1 200 000 von",
+            "ru": "Открытые направления в Сондо: скидка 50% и 1 200 000 вон за семестр"
+          },
+          "covers": "part",
+          "term": "2027-03",
+          "note": {
+            "en": "The money is for living costs. Both end when you choose your major, at the latest after four semesters.",
+            "uz": "Pul yashash xarajatlari uchun. Yo'nalish tanlaganingizda ikkalasi ham tugaydi, eng kechi bilan to'rt semestrdan keyin.",
+            "ru": "Деньги – на проживание. И то и другое заканчивается, когда вы выберете направление, самое позднее через четыре семестра."
+          },
+          "source": "ug",
+          "quote": "Newly admitted students in the Division of Open Majors for International Students are expected to receive a 50% tuition scholarship and a living allowance of KRW 1.2 million per semester until they select a major"
+        },
+        {
+          "name": {
+            "en": "Later, for good grades: KRW 700,000 to 1,000,000",
+            "uz": "Keyinroq, yaxshi baholar uchun: 700 000 – 1 000 000 von",
+            "ru": "Потом, за хорошие оценки: от 700 000 до 1 000 000 вон"
+          },
+          "term": "2027-03",
+          "note": {
+            "en": "For an average of 3.5 and at least 12 credits in the semester before; up to 100 students a year.",
+            "uz": "Oldingi semestrda o'rtacha baho 3.5 va kamida 12 kredit bo'lsa; yiliga ko'pi bilan 100 talabaga.",
+            "ru": "При среднем балле 3.5 и не меньше 12 кредитов в предыдущем семестре; до 100 студентов в год."
+          },
+          "source": "ug",
+          "quote": "KRW 700,000    - Completion of at least 12 credits in the previous semester Up to 100 students … ~ KRW 1,000,000   - GPA of 3.5 of above in the previous semester   per year"
+        }
+      ],
+      "required_documents": [
+        {
+          "type": "application_form",
+          "original": "yes",
+          "term": "2027-03",
+          "note": {
+            "en": "Fill it in on Uway Apply, print it and send it with the papers. They must have arrived by the closing day, the postmark does not count: OIAM, #102 Minerva Complex, Hankuk University of Foreign Studies, 107 Imun-ro, Dongdaemun-gu, Seoul 02450.",
+            "uz": "Uway Applyda to'ldirib, chop eting va hujjatlar bilan birga yuboring. Hujjatlar oxirgi kungacha yetib borishi kerak, pochta muhri sanasi hisobga olinmaydi: OIAM, #102 Minerva Complex, Hankuk University of Foreign Studies, 107 Imun-ro, Dongdaemun-gu, Seoul 02450.",
+            "ru": "Заполните на Uway Apply, распечатайте и отправьте с документами. Они должны прийти до последнего дня, дата на штемпеле не считается: OIAM, #102 Minerva Complex, Hankuk University of Foreign Studies, 107 Imun-ro, Dongdaemun-gu, Seoul 02450."
+          },
+          "source": "ug",
+          "quote": "Complete the form and print it out from the application website (http://uwayapply.com) … sent by registered mail or submitted directly to HUFS OIAM. … only documents received … by the submission deadline will be accepted. … #102 Minerva Complex, Hankuk University of Foreign Studies, … 107 Imun-ro, Dongdaemun-gu, Seoul 02450, South Korea"
+        },
+        {
+          "type": "motivation",
+          "original": "yes",
+          "term": "2027-03",
+          "note": {
+            "en": "Two forms of the university on Uway Apply: about yourself and a study plan. Written in Korean, with a study plan for each major you name.",
+            "uz": "Uway Applydagi universitetning ikki shakli: o'zingiz haqingizda va o'quv reja. Koreys tilida yoziladi, har bir tanlangan yo'nalish uchun alohida o'quv reja kerak.",
+            "ru": "Две формы вуза на Uway Apply: о себе и план учёбы. Пишутся на корейском, план учёбы – отдельно для каждого выбранного направления."
+          },
+          "source": "ug",
+          "quote": "in Korean, while applicants to the English Track must write them in English. … a separate Study Plan must be … submitted for each chosen department/major. … The personal statement and study plan must … be written using the Hankuk University of Foreign Studies template"
+        },
+        {
+          "type": "school_transcript",
+          "apostille": "yes",
+          "translate": [
+            "ko",
+            "en"
+          ],
+          "original": "yes",
+          "term": "2027-03",
+          "note": {
+            "en": "Scans go into the online form first, then the originals by registered mail or in person. No paper may be older than a year; an apostille that is late may follow after the results.",
+            "uz": "Avval skanlar onlayn arizaga yuklanadi, keyin asl nusxalar buyurtma xat bilan yoki shaxsan topshiriladi. Hujjat bir yildan eski bo'lmasin; kechikkan apostilni natijalardan keyin ham yuborsa bo'ladi.",
+            "ru": "Сначала сканы в онлайн-заявку, потом оригиналы заказным письмом или лично. Документ не старше года; если апостиль опаздывает, его можно дослать после результатов."
+          },
+          "source": "ug",
+          "quote": "① Translation notarization of high school transcript certificate + Apostille documents … submit hardcopies of the original documents by registered mail … All submitted documents must be issued within one year from the date of application."
+        },
+        {
+          "type": "school_diploma",
+          "apostille": "yes",
+          "translate": [
+            "ko",
+            "en"
+          ],
+          "original": "yes",
+          "term": "2027-03",
+          "note": {
+            "en": "If you are still at school, a certificate that you are about to finish; the final one must be there before the semester starts. Nothing is given back, and a copy counts only if a notary certified it and the university's staff checked it.",
+            "uz": "Hali maktabda o'qiyotgan bo'lsangiz, bitirish arafasida ekaningiz haqidagi ma'lumotnoma; yakuniy hujjat semestr boshlanishidan oldin yetib borishi kerak. Hujjatlar qaytarilmaydi, nusxa esa notarius tasdiqlab, universitet xodimlari tekshirgandagina o'tadi.",
+            "ru": "Если вы ещё учитесь в школе – справка о предстоящем окончании; окончательный документ нужен до начала семестра. Документы не возвращают, а копию берут, только если её заверил нотариус и проверили сотрудники вуза."
+          },
+          "source": "ug",
+          "quote": "② Translation notarization of high school graduation certificate + Apostille … Apostilled documents are needed if the institution is located in a member state that recognizes Apostille Verification … All documents must be original. If originals cannot be submitted, copies can be submitted only if the copies are notarized and verified … Submitted documents will not be returned."
+        },
+        {
+          "type": "language_cert",
+          "required": false,
+          "original": "yes",
+          "term": "2027-03",
+          "note": {
+            "en": "Without it you are asked to an interview.",
+            "uz": "Sertifikatsiz topshirganlar suhbatga chaqiriladi.",
+            "ru": "Без него пригласят на собеседование."
+          },
+          "source": "ug",
+          "quote": "5. Official Certificate of Proficiency in Korean <Optional> … submit hardcopies of the original documents by registered mail"
+        },
+        {
+          "type": "passport",
+          "term": "2027-03",
+          "source": "ug",
+          "quote": "- Submit a copy of a valid passport. … If the name on any documents is different from the legal name on your passport, the applicant must submit an additional legal document verifying that he or she is the same person",
+          "note": {
+            "en": "If your name is written differently in other papers, add an official paper which says that it is the same person.",
+            "uz": "Boshqa hujjatlarda ismingiz boshqacha yozilgan bo'lsa, bu bir odam ekanini tasdiqlaydigan rasmiy hujjatni ham qo'shing.",
+            "ru": "Если в других документах имя написано иначе, приложите официальную бумагу о том, что это один и тот же человек."
+          }
+        },
+        {
+          "type": "other",
+          "required": false,
+          "term": "2027-03",
+          "source": "ug",
+          "quote": "8. A copy of the applicant’s Residence Card (RC) … Applicants who have had or currently have an Residence Card (RC) should submit a copy",
+          "note": {
+            "en": "Only if you have, or once had, a Korean residence card (RC): a copy of it.",
+            "uz": "Faqat Koreya yashash kartangiz (RC) bo'lsa yoki ilgari bo'lgan bo'lsa: uning nusxasi.",
+            "ru": "Только если у вас есть или раньше была карта резидента Кореи (RC): её копия."
+          }
+        },
+        {
+          "type": "parents_passport",
+          "term": "2027-03",
+          "note": {
+            "en": "Of both parents; another official paper that shows their citizenship is accepted too.",
+            "uz": "Ikkala ota-onaniki; fuqaroligini ko'rsatadigan boshqa rasmiy hujjat ham o'tadi.",
+            "ru": "Обоих родителей; подойдёт и другой официальный документ, где указано их гражданство."
+          },
+          "source": "ug",
+          "quote": "9. A copy of both parents’ passports … or official documents indicating parents’ nationality"
+        },
+        {
+          "type": "birth_certificate",
+          "translate": [
+            "ko",
+            "en"
+          ],
+          "original": "yes",
+          "term": "2027-03",
+          "note": {
+            "en": "Any official paper that shows who your parents are. If they are divorced or one of them has died, add the paper about that.",
+            "uz": "Ota-onangiz kimligini ko'rsatadigan istalgan rasmiy hujjat. Ular ajrashgan yoki biri vafot etgan bo'lsa, shu haqdagi hujjatni ham qo'shing.",
+            "ru": "Любой официальный документ, из которого видно, кто ваши родители. Если они в разводе или один из них умер, приложите документ об этом."
+          },
+          "source": "ug",
+          "quote": "10. Official document indicating family relationship between … Certificate of Family Relations, Certificate of Birth, Certificate of Family Register, … Documents in languages other than Korean and English must be translated into Korean or English and must be notarized"
+        },
+        {
+          "type": "sponsor_letter",
+          "original": "yes",
+          "term": "2027-03",
+          "note": {
+            "en": "A form of the university on Uway Apply about who pays for your studies.",
+            "uz": "O'qishingizga kim to'lashi haqida universitetning Uway Applydagi shakli.",
+            "ru": "Форма вуза на Uway Apply о том, кто платит за учёбу."
+          },
+          "source": "ug",
+          "quote": "11. Financial Certification   Complete the form and print it out from the Uway application website"
+        },
+        {
+          "type": "consent_form",
+          "original": "yes",
+          "term": "2027-03",
+          "note": {
+            "en": "A form on Uway Apply: you allow the university to check your school papers.",
+            "uz": "Uway Applydagi shakl: maktab hujjatlaringizni tekshirishga rozilik.",
+            "ru": "Форма на Uway Apply: согласие на проверку ваших школьных документов."
+          },
+          "source": "ug",
+          "quote": "12. Agreement for Verification of Academic Records"
+        },
+        {
+          "type": "recommendation",
+          "required": false,
+          "original": "yes",
+          "term": "2027-03",
+          "note": {
+            "en": "Not required. On the university's form, in a sealed envelope with the teacher's signature.",
+            "uz": "Shart emas. Universitet shaklida, o'qituvchi imzosi bilan yopilgan konvertda.",
+            "ru": "Не обязательно. На форме вуза, в запечатанном конверте с подписью учителя."
+          },
+          "source": "ug",
+          "quote": "13. Letter of Recommendation(s) from your teacher/professor … ※ Optional   ※ Be sure to submit it in a sealed condition."
+        },
+        {
+          "type": "other",
+          "required": false,
+          "term": "2027-03",
+          "note": {
+            "en": "Only if you have them: certificates of a language course at HUFS, awards, other certificates.",
+            "uz": "Faqat bo'lsa: HUFS til kursi sertifikatlari, mukofotlar, boshqa sertifikatlar.",
+            "ru": "Только если есть: свидетельства о языковом курсе в HUFS, награды, другие сертификаты."
+          },
+          "source": "ug",
+          "quote": "14. Miscellaneous (certificate of completion for CKLC or … FLTTC, records of awards, certificates of qualification(s), … - Submit only if applicable."
+        },
+        {
+          "type": "bank_statement",
+          "original": "after",
+          "later": true,
+          "term": "2027-03",
+          "note": {
+            "en": "Not with the application: the university writes to those it has admitted.",
+            "uz": "Ariza bilan birga emas: universitet qabul qilinganlarga o'zi yozadi.",
+            "ru": "Не вместе с заявкой: вуз сам напишет тем, кого зачислил."
+          },
+          "source": "ug",
+          "quote": "Instructions regarding the submission of bank balance certificates will be provided separately to final admitted applicants at a later date."
+        },
+        {
+          "type": "medical",
+          "required": false,
+          "later": true,
+          "term": "2027-03",
+          "note": {
+            "en": "A tuberculosis test, only for those who get a place in the dormitory.",
+            "uz": "Sil kasalligi tekshiruvi, faqat yotoqxonadan joy olganlar uchun.",
+            "ru": "Проверка на туберкулёз – только для тех, кто получил место в общежитии."
+          },
+          "source": "ug",
+          "quote": "Students selected for dormitory admission must submit a tuberculosis test certificate."
+        }
+      ]
+    },
+    {
+      "code": "bachelor-en",
+      "level": "bachelor",
+      "name": {
+        "en": "Bachelor's in English",
+        "uz": "Ingliz tilidagi bakalavr",
+        "ru": "Бакалавриат на английском"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "social"
+      ],
+      "majors": [
+        "International Studies (Seoul Campus)"
+      ],
+      "months": 48,
+      "method": "portal",
+      "apply_url": "http://uwayapply.com/",
+      "note": {
+        "en": "To graduate you need TOPIK 3 as well. The last round for March 2027 closed on 20 November 2026; the days for September are not published yet.",
+        "uz": "Bitirish uchun TOPIK 3 ham kerak. 2027-yil mart uchun oxirgi qabul 2026-yil 20-noyabrda yopilgan; sentabr uchun kunlar hali e'lon qilinmagan.",
+        "ru": "Чтобы окончить учёбу, нужен ещё и TOPIK 3. Последний приём на март 2027 года закрылся 20 ноября 2026 года; дни для сентября ещё не объявлены."
+      },
+      "source": "ug",
+      "quote": "English Track   International … (100% English   Studies … lectures)   (Seoul Campus) … Departments marked with asterisks (*) are English track majors. … 4 years (freshman)",
+      "intakes": [
+        {
+          "term": "2027-09",
+          "said": false,
+          "source": "ug-list"
+        }
+      ],
+      "admission_requirements": [
+        {
+          "kind": "education",
+          "need": "school",
+          "expected": true,
+          "term": "2027-03",
+          "note": {
+            "en": "A certificate gained by an equivalency exam, home schooling or online school is not accepted. After one year at a university you can also apply for the second year, after two years for the third.",
+            "uz": "Ekvivalentlik imtihoni, uy ta'limi yoki onlayn maktab orqali olingan attestat qabul qilinmaydi. Universitetda bir yil o'qiganlar 2-kursga, ikki yil o'qiganlar 3-kursga ham topshirishi mumkin.",
+            "ru": "Аттестат, полученный через экзамен на эквивалентность, домашнее обучение или онлайн-школу, не принимают. После года в вузе можно подать и на второй курс, после двух лет – на третий."
+          },
+          "source": "ug",
+          "quote": "Completed (or will be completed prior to Admission) primary and secondary school either in or outside Korea"
+        },
+        {
+          "kind": "foreign",
+          "parents": true,
+          "term": "2027-03",
+          "note": {
+            "en": "Nor can you apply this way if the parent you live with is now married to a Korean citizen. If you or your parents were once Korean citizens, that must have ended before you entered high school.",
+            "uz": "Siz bilan yashaydigan ota-onangiz hozir Koreya fuqarosi bilan turmush qurgan bo'lsa ham, bu yo'l bilan topshirib bo'lmaydi. Siz yoki ota-onangiz ilgari Koreya fuqarosi bo'lgan bo'lsa, bu fuqarolik siz yuqori sinflarga (high school) o'tguningizcha tugagan bo'lishi kerak.",
+            "ru": "Нельзя подать заявку этим путём и тогда, когда родитель, с которым вы живёте, сейчас в браке с гражданином Кореи. Если вы или родители раньше были гражданами Кореи, это гражданство должно было прекратиться до вашего перехода в старшие классы (high school)."
+          },
+          "source": "ug",
+          "quote": "Both biological parents and/or the current legal guardians must not be holders of Korean citizenship. … A Korean citizen applicant with dual citizenship cannot apply as an international student. … The applicant and their parents should have acquired foreign nationality before the applicant entered high school."
+        },
+        {
+          "kind": "interview",
+          "mandatory": false,
+          "term": "2027-03",
+          "note": {
+            "en": "Held online, if you send no language certificate or the department asks for it. A department may also want to see you in person.",
+            "uz": "Til sertifikati yubormasangiz yoki yo'nalish so'rasa bo'ladi, onlayn o'tadi. Yo'nalish shaxsan kelishingizni ham so'rashi mumkin.",
+            "ru": "Проходит онлайн – если вы не приложили языковой сертификат или его просит направление. Направление может пригласить и на личную встречу."
+          },
+          "source": "ug",
+          "quote": "Applicants must participate in an interview if requested by the department they applied for. … Interviews will be conducted online. … Upon request from faculty, an onsite or online personal interview may also be required."
+        },
+        {
+          "kind": "funds",
+          "amount": 20000000,
+          "currency": "KRW",
+          "term": "2027-03",
+          "note": {
+            "en": "Asked for only after admission, for the certificate of admission and the visa. In your own or a parent's name, not older than 30 days on the day you apply for the visa.",
+            "uz": "Faqat qabul qilingandan keyin, qabul guvohnomasi va viza uchun so'raladi. O'zingizning yoki ota-onangizdan birining nomida, vizaga topshirgan kuningizda 30 kundan eski bo'lmasin.",
+            "ru": "Просят только после зачисления – для свидетельства о приёме и визы. На ваше имя или имя родителя, не старше 30 дней на день подачи на визу."
+          },
+          "source": "ug",
+          "quote": "Minimum 20,000,000 KRW, or the equivalent amount in foreign currency … Bank balance certificate issued under the applicant’s name or parent's name … Submit 1 copy to the Office of International Admissions and Management"
+        }
+      ],
+      "language_routes": [
+        {
+          "kind": "certificate",
+          "test": "ielts",
+          "min_total": 5.5,
+          "term": "2027-03",
+          "note": {
+            "en": "Academic; IELTS Online counts, IELTS Indicator does not. No certificate is asked of native speakers, citizens of countries where English is official and people with at least three years of high school or university in an English-speaking country, unless they have since lived two years or more where English is not spoken.",
+            "uz": "Academic turi; IELTS Online o'tadi, IELTS Indicator o'tmaydi. Ona tili ingliz tili bo'lganlardan, ingliz tili rasmiy til bo'lgan davlat fuqarolaridan va ingliz tilli davlatda kamida uch yil yuqori sinflarda (high school) yoki universitetda o'qiganlardan sertifikat so'ralmaydi; lekin o'shandan keyin boshqa tilli davlatda ikki yil va undan ko'p yashaganlar uni topshiradi.",
+            "ru": "Модуль Academic; IELTS Online подходит, IELTS Indicator – нет. Сертификат не просят у носителей языка, граждан стран, где английский официальный, и тех, кто не меньше трёх лет учился в старших классах или в вузе англоязычной страны; но если после этого они два года и дольше жили в неанглоязычной стране, он нужен."
+          },
+          "source": "ug",
+          "quote": "② IELTS 5.5 or above … IELTS Academic Band Score and IELTS Online are accepted, but IELTS Indicator is not accepted. … who have completed at least three years of high school or university education in an English-speaking country are not required to submit an official English proficiency test score. However, applicants who have resided in a non-English-speaking country for two years or more after completing their studies or obtaining their degree must submit"
+        },
+        {
+          "kind": "certificate",
+          "test": "toefl6",
+          "min_total": 3.5,
+          "term": "2027-03",
+          "note": {
+            "en": "The new scale. MyBest scores and the Home Edition count, TOEFL ITP does not.",
+            "uz": "Yangi shkala. MyBest natijasi va uyda topshiriladigan Home Edition ham o'tadi, TOEFL ITP o'tmaydi.",
+            "ru": "Новая шкала. MyBest и домашняя версия (Home Edition) подходят, TOEFL ITP – нет."
+          },
+          "source": "ug",
+          "quote": "① TOEFL iBT 3.5 or above (59 or above for score reports issued before Jan 20, 2026) … TOEFL iBT MyBest Scores and Home Edition are accepted, but TOEFL ITP results are not accepted."
+        },
+        {
+          "kind": "certificate",
+          "test": "toefl",
+          "min_total": 59,
+          "term": "2027-03",
+          "note": {
+            "en": "The old scale, for score reports issued before 20 January 2026.",
+            "uz": "Eski shkala, 2026-yil 20-yanvardan oldin berilgan natijalar uchun.",
+            "ru": "Старая шкала – для результатов, выданных до 20 января 2026 года."
+          },
+          "source": "ug",
+          "quote": "(59 or above for score reports issued before Jan 20, 2026)"
+        },
+        {
+          "kind": "interview",
+          "language": "en",
+          "place": "online",
+          "term": "2027-03",
+          "note": {
+            "en": "For those who send no certificate: your English is then judged in the interview.",
+            "uz": "Sertifikat yubormaganlar uchun: ingliz tilingiz shu suhbatda baholanadi.",
+            "ru": "Для тех, кто не приложил сертификат: ваш английский оценят на собеседовании."
+          },
+          "source": "ug",
+          "quote": "International undergraduate admission students can apply without proof of language proficiency. Those who did not submit language proficiency documents, however, will be required to participate in an interview. … Interviews will be conducted online."
+        }
+      ],
+      "tuition_fees": [
+        {
+          "kind": "tuition",
+          "amount_min": 4496000,
+          "currency": "KRW",
+          "per": "semester",
+          "year": 2026,
+          "term": "2027-03",
+          "note": {
+            "en": "The first semester; a student fee of 21,000 comes on top. This is the price of autumn 2026.",
+            "uz": "Birinchi semestr; ustiga 21 000 talabalar badali qo'shiladi. Bu 2026-yil kuzgi narx.",
+            "ru": "Первый семестр; плюс студенческий взнос 21 000. Это цена осени 2026 года."
+          },
+          "source": "ug",
+          "quote": "Initial    Regular … (All departments at the Seoul Campus, excluding the College of AI Convergence) … KRW 4,496,000   KRW 4,298,000 … The amount noted above is for 2026 Fall semester and subject to change."
+        },
+        {
+          "kind": "tuition",
+          "amount_min": 4298000,
+          "currency": "KRW",
+          "per": "semester",
+          "year": 2026,
+          "term": "2027-03",
+          "note": {
+            "en": "Every semester from the second on.",
+            "uz": "Ikkinchi semestrdan boshlab har semestr.",
+            "ru": "Каждый семестр начиная со второго."
+          },
+          "source": "ug",
+          "quote": "Initial    Regular … (All departments at the Seoul Campus, excluding the College of AI Convergence) … KRW 4,496,000   KRW 4,298,000"
+        },
+        {
+          "kind": "application",
+          "amount_min": 158000,
+          "currency": "KRW",
+          "per": "once",
+          "term": "2027-03",
+          "note": {
+            "en": "Paid online when you apply on Uway Apply; it is not given back.",
+            "uz": "Uway Applyda ariza topshirganda onlayn to'lanadi, qaytarilmaydi.",
+            "ru": "Оплачивается онлайн при подаче на Uway Apply, не возвращается."
+          },
+          "source": "ug",
+          "quote": "Online   KRW 158,000   Online payment (uwayapply.com) … The application fee is non-refundable"
+        },
+        {
+          "kind": "insurance",
+          "term": "2027-03",
+          "said": false,
+          "source": "ug"
+        },
+        {
+          "kind": "dormitory",
+          "amount_min": 2502000,
+          "currency": "KRW",
+          "per": "semester",
+          "term": "2027-03",
+          "note": {
+            "en": "For six months in Global Hall; you apply on the dormitory's own site after admission.",
+            "uz": "Global Hallda olti oy uchun; ariza qabuldan keyin yotoqxonaning o'z saytida topshiriladi.",
+            "ru": "За шесть месяцев в Global Hall; заявка – после зачисления на собственном сайте общежития."
+          },
+          "source": "ug",
+          "quote": "Seoul Campus (Global Hall) … Residence Period   6 months … Dormitory Fee   2,502,000 KRW"
+        }
+      ],
+      "scholarships": [
+        {
+          "name": {
+            "en": "IELTS 8.0 or TOEFL 6.0: the first semester free",
+            "uz": "IELTS 8.0 yoki TOEFL 6.0: birinchi semestr bepul",
+            "ru": "IELTS 8.0 или TOEFL 6.0: первый семестр бесплатно"
+          },
+          "covers": "part",
+          "term": "2027-03",
+          "note": {
+            "en": "110 on the old TOEFL scale, or TOPIK 6, earns the same. Nobody applies for a scholarship separately, and a newcomer gets only one at a time.",
+            "uz": "Eski TOEFL shkalasidagi 110 ball yoki TOPIK 6 ham xuddi shuni beradi. Stipendiyaga alohida ariza berilmaydi, yangi kelganlar bir vaqtda faqat bittasini oladi.",
+            "ru": "То же дают 110 баллов по старой шкале TOEFL или TOPIK 6. Отдельной заявки на стипендию нет, и новичок получает только одну за раз."
+          },
+          "source": "ug",
+          "quote": "Language Excellence   Full tuition   - TOEFL iBT 6.0 (110~120 for score reports issued before … - IELTS 8.0~9.0 … Freshmen cannot benefit from more than one scholarship at a time."
+        },
+        {
+          "name": {
+            "en": "IELTS 7.0 or TOEFL 5.5: half off the first semester",
+            "uz": "IELTS 7.0 yoki TOEFL 5.5: birinchi semestrga 50% chegirma",
+            "ru": "IELTS 7.0 или TOEFL 5.5: скидка 50% на первый семестр"
+          },
+          "covers": "part",
+          "term": "2027-03",
+          "note": {
+            "en": "100 on the old TOEFL scale, or TOPIK 5, earns the same. Only a result sent in while applications are open counts.",
+            "uz": "Eski TOEFL shkalasidagi 100 ball yoki TOPIK 5 ham xuddi shuni beradi. Faqat ariza muddati ichida yuborilgan natija hisobga olinadi.",
+            "ru": "То же дают 100 баллов по старой шкале TOEFL или TOPIK 5. Засчитывают только результат, присланный в срок приёма заявок."
+          },
+          "source": "ug",
+          "quote": "Language Excellence   Half tuition   - TOEFL iBT 5.5 (100~109 for score reports issued before … - IELTS 7.0~7.5 … Only documents submitted within the application period will be taken into consideration when determining scholarship recipients."
+        },
+        {
+          "name": {
+            "en": "TOPIK 4: 30% off the first semester",
+            "uz": "TOPIK 4: birinchi semestrga 30% chegirma",
+            "ru": "TOPIK 4: скидка 30% на первый семестр"
+          },
+          "covers": "part",
+          "term": "2027-03",
+          "note": {
+            "en": "Only a result sent in while applications are open counts.",
+            "uz": "Faqat ariza muddati ichida yuborilgan natija hisobga olinadi.",
+            "ru": "Засчитывают только результат, присланный в срок приёма заявок."
+          },
+          "source": "ug",
+          "quote": "Language Excellence   30% tuition … - TOPIK/TOPIK IBT Level 4 … Scholarship C   1 semester … Only documents submitted within the application period will be taken into consideration when determining scholarship recipients."
+        },
+        {
+          "name": {
+            "en": "For the best admission scores",
+            "uz": "Qabul ballari eng yuqori bo'lganlarga",
+            "ru": "За лучшие баллы при приёме"
+          },
+          "covers": "part",
+          "term": "2027-03",
+          "note": {
+            "en": "Top 5%: the first semester free; top 10%: half of it; top 20%: KRW 1,000,000. Up to ten students each.",
+            "uz": "Eng yaxshi 5%: birinchi semestr bepul; 10%: yarmi; 20%: 1 000 000 von. Har biri ko'pi bilan o'n talabaga.",
+            "ru": "Лучшие 5%: первый семестр бесплатно; 10%: половина; 20%: 1 000 000 вон. Каждая – не больше чем десяти студентам."
+          },
+          "source": "ug",
+          "quote": "President   - Top 5% Admission score   Up to 10 students … Vice President   - Top 10% Admission score   Up to 10 students … 1,000,000 KRW   - Top 20% Admission score   Up to 10 students"
+        },
+        {
+          "name": {
+            "en": "Two terms at a HUFS language centre: KRW 1,700,000",
+            "uz": "HUFS til markazida ikki mavsum: 1 700 000 von",
+            "ru": "Два семестра в языковом центре HUFS: 1 700 000 вон"
+          },
+          "term": "2027-03",
+          "note": {
+            "en": "For two terms or more before the bachelor's at CKLC (Korean) or FLTTC (English). Send the proof of payment for the course with the application.",
+            "uz": "Bakalavrdan oldin CKLC (koreys tili) yoki FLTTC (ingliz tili) markazida kamida ikki mavsum o'qiganlar uchun. Ariza bilan birga kurs puli to'langani haqidagi hujjatni yuboring.",
+            "ru": "Для тех, кто до бакалавриата проучился не меньше двух семестров в CKLC (корейский) или FLTTC (английский). Приложите к заявке подтверждение оплаты курса."
+          },
+          "source": "ug",
+          "quote": "1,700,000 KRW   - Applicants who have taken at two (or more) sessions in … HUFS Center for Korean Language and/or Culture (CKLC) … or Foreign Language Training and Testing Center (FLTTC) … When applying, applicants are required to submit the … Proof of Tuition Payment"
+        },
+        {
+          "name": {
+            "en": "Two terms at the HUFS language centre FLTTC: half the tuition for a year",
+            "uz": "HUFSning FLTTC til markazida ikki mavsum: bir yilga 50% chegirma",
+            "ru": "Два семестра в языковом центре HUFS (FLTTC): скидка 50% на год"
+          },
+          "covers": "part",
+          "term": "2027-03",
+          "note": {
+            "en": "You also need IELTS 7.0 or TOEFL 5.5 (100 on the old scale) and the proof of payment for the course.",
+            "uz": "Bundan tashqari IELTS 7.0 yoki TOEFL 5.5 (eski shkalada 100) va kurs puli to'langani haqidagi hujjat kerak.",
+            "ru": "Нужны ещё IELTS 7.0 или TOEFL 5.5 (100 по старой шкале) и подтверждение оплаты курса."
+          },
+          "source": "ug",
+          "quote": "HUFS Global B   Half tuition for 1 year … HUFS Foreign Language Training and Testing Center (FLTTC) … for at least two semesters and hold a TOEFL iBT score of 5.5, a TOEFL iBT score of 100–109 for score reports issued on or before January 20, 2026, or an IELTS score of 7.0–7.5"
+        },
+        {
+          "name": {
+            "en": "Later, for good grades: KRW 700,000 to 1,000,000",
+            "uz": "Keyinroq, yaxshi baholar uchun: 700 000 – 1 000 000 von",
+            "ru": "Потом, за хорошие оценки: от 700 000 до 1 000 000 вон"
+          },
+          "term": "2027-03",
+          "note": {
+            "en": "For an average of 3.5 and at least 12 credits in the semester before; up to 100 students a year.",
+            "uz": "Oldingi semestrda o'rtacha baho 3.5 va kamida 12 kredit bo'lsa; yiliga ko'pi bilan 100 talabaga.",
+            "ru": "При среднем балле 3.5 и не меньше 12 кредитов в предыдущем семестре; до 100 студентов в год."
+          },
+          "source": "ug",
+          "quote": "KRW 700,000    - Completion of at least 12 credits in the previous semester Up to 100 students … ~ KRW 1,000,000   - GPA of 3.5 of above in the previous semester   per year"
+        }
+      ],
+      "required_documents": [
+        {
+          "type": "application_form",
+          "original": "yes",
+          "term": "2027-03",
+          "note": {
+            "en": "Fill it in on Uway Apply, print it and send it with the papers. They must have arrived by the closing day, the postmark does not count: OIAM, #102 Minerva Complex, Hankuk University of Foreign Studies, 107 Imun-ro, Dongdaemun-gu, Seoul 02450.",
+            "uz": "Uway Applyda to'ldirib, chop eting va hujjatlar bilan birga yuboring. Hujjatlar oxirgi kungacha yetib borishi kerak, pochta muhri sanasi hisobga olinmaydi: OIAM, #102 Minerva Complex, Hankuk University of Foreign Studies, 107 Imun-ro, Dongdaemun-gu, Seoul 02450.",
+            "ru": "Заполните на Uway Apply, распечатайте и отправьте с документами. Они должны прийти до последнего дня, дата на штемпеле не считается: OIAM, #102 Minerva Complex, Hankuk University of Foreign Studies, 107 Imun-ro, Dongdaemun-gu, Seoul 02450."
+          },
+          "source": "ug",
+          "quote": "Complete the form and print it out from the application website (http://uwayapply.com) … sent by registered mail or submitted directly to HUFS OIAM. … only documents received … by the submission deadline will be accepted. … #102 Minerva Complex, Hankuk University of Foreign Studies, … 107 Imun-ro, Dongdaemun-gu, Seoul 02450, South Korea"
+        },
+        {
+          "type": "motivation",
+          "original": "yes",
+          "term": "2027-03",
+          "note": {
+            "en": "Two forms of the university on Uway Apply: about yourself and a study plan. Written in English.",
+            "uz": "Uway Applydagi universitetning ikki shakli: o'zingiz haqingizda va o'quv reja. Ingliz tilida yoziladi.",
+            "ru": "Две формы вуза на Uway Apply: о себе и план учёбы. Пишутся на английском."
+          },
+          "source": "ug",
+          "quote": "in Korean, while applicants to the English Track must write them in English. … a separate Study Plan must be … submitted for each chosen department/major. … The personal statement and study plan must … be written using the Hankuk University of Foreign Studies template"
+        },
+        {
+          "type": "school_transcript",
+          "apostille": "yes",
+          "translate": [
+            "ko",
+            "en"
+          ],
+          "original": "yes",
+          "term": "2027-03",
+          "note": {
+            "en": "Scans go into the online form first, then the originals by registered mail or in person. No paper may be older than a year; an apostille that is late may follow after the results.",
+            "uz": "Avval skanlar onlayn arizaga yuklanadi, keyin asl nusxalar buyurtma xat bilan yoki shaxsan topshiriladi. Hujjat bir yildan eski bo'lmasin; kechikkan apostilni natijalardan keyin ham yuborsa bo'ladi.",
+            "ru": "Сначала сканы в онлайн-заявку, потом оригиналы заказным письмом или лично. Документ не старше года; если апостиль опаздывает, его можно дослать после результатов."
+          },
+          "source": "ug",
+          "quote": "① Translation notarization of high school transcript certificate + Apostille documents … submit hardcopies of the original documents by registered mail … All submitted documents must be issued within one year from the date of application."
+        },
+        {
+          "type": "school_diploma",
+          "apostille": "yes",
+          "translate": [
+            "ko",
+            "en"
+          ],
+          "original": "yes",
+          "term": "2027-03",
+          "note": {
+            "en": "If you are still at school, a certificate that you are about to finish; the final one must be there before the semester starts. Nothing is given back, and a copy counts only if a notary certified it and the university's staff checked it.",
+            "uz": "Hali maktabda o'qiyotgan bo'lsangiz, bitirish arafasida ekaningiz haqidagi ma'lumotnoma; yakuniy hujjat semestr boshlanishidan oldin yetib borishi kerak. Hujjatlar qaytarilmaydi, nusxa esa notarius tasdiqlab, universitet xodimlari tekshirgandagina o'tadi.",
+            "ru": "Если вы ещё учитесь в школе – справка о предстоящем окончании; окончательный документ нужен до начала семестра. Документы не возвращают, а копию берут, только если её заверил нотариус и проверили сотрудники вуза."
+          },
+          "source": "ug",
+          "quote": "② Translation notarization of high school graduation certificate + Apostille … Apostilled documents are needed if the institution is located in a member state that recognizes Apostille Verification … All documents must be original. If originals cannot be submitted, copies can be submitted only if the copies are notarized and verified … Submitted documents will not be returned."
+        },
+        {
+          "type": "language_cert",
+          "required": false,
+          "original": "yes",
+          "term": "2027-03",
+          "note": {
+            "en": "Without it you are asked to an interview. If your second choice is taught in Korean, a Korean certificate is wanted too.",
+            "uz": "Sertifikatsiz topshirganlar suhbatga chaqiriladi. Ikkinchi tanlovingiz koreys tilida bo'lsa, koreys tili sertifikati ham kerak.",
+            "ru": "Без него пригласят на собеседование. Если второй выбор – на корейском, нужен и сертификат по корейскому."
+          },
+          "source": "ug",
+          "quote": "6. Official Certificate of English Language Proficiency <Optional> … submit hardcopies of the original documents by registered mail"
+        },
+        {
+          "type": "passport",
+          "term": "2027-03",
+          "source": "ug",
+          "quote": "- Submit a copy of a valid passport. … If the name on any documents is different from the legal name on your passport, the applicant must submit an additional legal document verifying that he or she is the same person",
+          "note": {
+            "en": "If your name is written differently in other papers, add an official paper which says that it is the same person.",
+            "uz": "Boshqa hujjatlarda ismingiz boshqacha yozilgan bo'lsa, bu bir odam ekanini tasdiqlaydigan rasmiy hujjatni ham qo'shing.",
+            "ru": "Если в других документах имя написано иначе, приложите официальную бумагу о том, что это один и тот же человек."
+          }
+        },
+        {
+          "type": "other",
+          "required": false,
+          "term": "2027-03",
+          "source": "ug",
+          "quote": "8. A copy of the applicant’s Residence Card (RC) … Applicants who have had or currently have an Residence Card (RC) should submit a copy",
+          "note": {
+            "en": "Only if you have, or once had, a Korean residence card (RC): a copy of it.",
+            "uz": "Faqat Koreya yashash kartangiz (RC) bo'lsa yoki ilgari bo'lgan bo'lsa: uning nusxasi.",
+            "ru": "Только если у вас есть или раньше была карта резидента Кореи (RC): её копия."
+          }
+        },
+        {
+          "type": "parents_passport",
+          "term": "2027-03",
+          "note": {
+            "en": "Of both parents; another official paper that shows their citizenship is accepted too.",
+            "uz": "Ikkala ota-onaniki; fuqaroligini ko'rsatadigan boshqa rasmiy hujjat ham o'tadi.",
+            "ru": "Обоих родителей; подойдёт и другой официальный документ, где указано их гражданство."
+          },
+          "source": "ug",
+          "quote": "9. A copy of both parents’ passports … or official documents indicating parents’ nationality"
+        },
+        {
+          "type": "birth_certificate",
+          "translate": [
+            "ko",
+            "en"
+          ],
+          "original": "yes",
+          "term": "2027-03",
+          "note": {
+            "en": "Any official paper that shows who your parents are. If they are divorced or one of them has died, add the paper about that.",
+            "uz": "Ota-onangiz kimligini ko'rsatadigan istalgan rasmiy hujjat. Ular ajrashgan yoki biri vafot etgan bo'lsa, shu haqdagi hujjatni ham qo'shing.",
+            "ru": "Любой официальный документ, из которого видно, кто ваши родители. Если они в разводе или один из них умер, приложите документ об этом."
+          },
+          "source": "ug",
+          "quote": "10. Official document indicating family relationship between … Certificate of Family Relations, Certificate of Birth, Certificate of Family Register, … Documents in languages other than Korean and English must be translated into Korean or English and must be notarized"
+        },
+        {
+          "type": "sponsor_letter",
+          "original": "yes",
+          "term": "2027-03",
+          "note": {
+            "en": "A form of the university on Uway Apply about who pays for your studies.",
+            "uz": "O'qishingizga kim to'lashi haqida universitetning Uway Applydagi shakli.",
+            "ru": "Форма вуза на Uway Apply о том, кто платит за учёбу."
+          },
+          "source": "ug",
+          "quote": "11. Financial Certification   Complete the form and print it out from the Uway application website"
+        },
+        {
+          "type": "consent_form",
+          "original": "yes",
+          "term": "2027-03",
+          "note": {
+            "en": "A form on Uway Apply: you allow the university to check your school papers.",
+            "uz": "Uway Applydagi shakl: maktab hujjatlaringizni tekshirishga rozilik.",
+            "ru": "Форма на Uway Apply: согласие на проверку ваших школьных документов."
+          },
+          "source": "ug",
+          "quote": "12. Agreement for Verification of Academic Records"
+        },
+        {
+          "type": "recommendation",
+          "required": false,
+          "original": "yes",
+          "term": "2027-03",
+          "note": {
+            "en": "Not required. On the university's form, in a sealed envelope with the teacher's signature.",
+            "uz": "Shart emas. Universitet shaklida, o'qituvchi imzosi bilan yopilgan konvertda.",
+            "ru": "Не обязательно. На форме вуза, в запечатанном конверте с подписью учителя."
+          },
+          "source": "ug",
+          "quote": "13. Letter of Recommendation(s) from your teacher/professor … ※ Optional   ※ Be sure to submit it in a sealed condition."
+        },
+        {
+          "type": "other",
+          "required": false,
+          "term": "2027-03",
+          "note": {
+            "en": "Only if you have them: certificates of a language course at HUFS, awards, other certificates.",
+            "uz": "Faqat bo'lsa: HUFS til kursi sertifikatlari, mukofotlar, boshqa sertifikatlar.",
+            "ru": "Только если есть: свидетельства о языковом курсе в HUFS, награды, другие сертификаты."
+          },
+          "source": "ug",
+          "quote": "14. Miscellaneous (certificate of completion for CKLC or … FLTTC, records of awards, certificates of qualification(s), … - Submit only if applicable."
+        },
+        {
+          "type": "bank_statement",
+          "original": "after",
+          "later": true,
+          "term": "2027-03",
+          "note": {
+            "en": "Not with the application: the university writes to those it has admitted.",
+            "uz": "Ariza bilan birga emas: universitet qabul qilinganlarga o'zi yozadi.",
+            "ru": "Не вместе с заявкой: вуз сам напишет тем, кого зачислил."
+          },
+          "source": "ug",
+          "quote": "Instructions regarding the submission of bank balance certificates will be provided separately to final admitted applicants at a later date."
+        },
+        {
+          "type": "medical",
+          "required": false,
+          "later": true,
+          "term": "2027-03",
+          "note": {
+            "en": "A tuberculosis test, only for those who get a place in the dormitory.",
+            "uz": "Sil kasalligi tekshiruvi, faqat yotoqxonadan joy olganlar uchun.",
+            "ru": "Проверка на туберкулёз – только для тех, кто получил место в общежитии."
+          },
+          "source": "ug",
+          "quote": "Students selected for dormitory admission must submit a tuberculosis test certificate."
+        }
+      ]
+    },
+    {
+      "code": "master-business-media",
+      "level": "master",
+      "name": {
+        "en": "Master's in Korean: business (IMBA) and media (MET)",
+        "uz": "Koreys tilidagi magistratura: biznes (IMBA) va media (MET)",
+        "ru": "Магистратура на корейском: бизнес (IMBA) и медиа (MET)"
+      },
+      "teach": [
+        "ko"
+      ],
+      "fields": [
+        "business",
+        "media"
+      ],
+      "majors": [
+        "IMBA (Graduate School of Business)",
+        "MET: Media, Entertainment, Technology (Graduate School of GMC)"
+      ],
+      "months": 24,
+      "method": "portal",
+      "apply_url": "https://apply.hufsintlgrad.ac.kr/entr/sub1000?lang=ko",
+      "note": {
+        "en": "Full-time study, which by the guide can also be finished in a year and a half; some IMBA courses are in Chinese too. The other master's degrees and the doctorate are not in this guide: the general graduate school has its own site, gra.hufs.ac.kr.",
+        "uz": "Kunduzgi o'qish, qo'llanmaga ko'ra uni bir yarim yilda tugatish ham mumkin; IMBAning ayrim darslari xitoy tilida ham o'tiladi. Boshqa magistratura yo'nalishlari va doktorantura bu qo'llanmada yo'q: ularning (Graduate School) o'z sayti bor, gra.hufs.ac.kr.",
+        "ru": "Дневное обучение, по руководству его можно закончить и за полтора года; часть курсов IMBA идёт и на китайском. Других магистратур и докторантуры в этом руководстве нет: у них (Graduate School) свой сайт, gra.hufs.ac.kr."
+      },
+      "source": "grad",
+      "quote": "Applicants to the Graduate School of Business and the Graduate School of Global Media & Communication are evaluated based on TOPIK. … Academic System   2 years (1.5 years)",
+      "intakes": [
+        {
+          "term": "2027-03",
+          "opens": "2026-12-14",
+          "closes": "2026-12-28",
+          "note": {
+            "en": "An extra third round, open until 14:00 Korean time (10:00 in Tashkent). By the guide the papers must be in by then as well, by post or in person; ask first which majors still have places: +82-2-2173-2938.",
+            "uz": "Qo'shimcha uchinchi qabul, Koreya vaqti bilan soat 14:00 gacha (Toshkentda 10:00). Qo'llanmaga ko'ra hujjatlar ham shu vaqtgacha pochta orqali yoki shaxsan topshirilishi kerak; avval qaysi yo'nalishlarda joy borligini so'rang: +82-2-2173-2938.",
+            "ru": "Дополнительный третий приём, до 14:00 по корейскому времени (10:00 в Ташкенте). По руководству к этому сроку нужны и сами документы, почтой или лично; сначала спросите, на каких направлениях ещё есть места: +82-2-2173-2938."
+          },
+          "source": "home",
+          "quote": "★ 2027학년도 전기(3월) 3차(추가) 원서접수 … 3rd Round Applications … 2026.12.14.(월) ~ 12.28.(월) 14:00 (KST) … Admission Guide (IMBA / MET / TESOL) [English: spring semester (March) 2027, third (extra) round of applications, Mon 14 December to Mon 28 December 2026, 14:00 (KST)]"
+        },
+        {
+          "term": "2027-09",
+          "said": false,
+          "source": "grad-list"
+        }
+      ],
+      "admission_requirements": [
+        {
+          "kind": "education",
+          "need": "bachelor",
+          "expected": true,
+          "term": "2027-03",
+          "note": {
+            "en": "Those who finish now bring the diploma before the semester starts. A temporary certificate of the degree is not accepted.",
+            "uz": "Endi bitirayotganlar diplomni semestr boshlanishidan oldin topshiradi. Diplom o'rniga beriladigan vaqtinchalik guvohnoma qabul qilinmaydi.",
+            "ru": "Кто заканчивает учёбу сейчас, приносит диплом до начала семестра. Временное свидетельство вместо диплома не принимают."
+          },
+          "source": "grad",
+          "quote": "- A graduate or an expected graduate of a regular four-year bachelor’s degree program. … Expected graduates must submit the required documents before the start of the semester … Temporary degrees will not be accepted."
+        },
+        {
+          "kind": "foreign",
+          "parents": true,
+          "term": "2027-03",
+          "note": {
+            "en": "Nobody with two citizenships can apply. Whoever has changed citizenship must have done so before applications opened.",
+            "uz": "Ikki fuqaroligi borlar topshira olmaydi. Fuqaroligini o'zgartirganlar buni ariza qabuli boshlanishidan oldin qilgan bo'lishi kerak.",
+            "ru": "Людям с двумя гражданствами подать заявку нельзя. Кто сменил гражданство, должен был сделать это до начала приёма заявок."
+          },
+          "source": "grad",
+          "quote": "- A foreign national with foreign national parents … Applicants with dual nationality are not eligible to apply. … Applicants who have acquired foreign nationality before the start date of the application period are eligible to apply."
+        },
+        {
+          "kind": "interview",
+          "term": "2027-03",
+          "note": {
+            "en": "Held online; it gives 80 of the 100 points.",
+            "uz": "Onlayn o'tadi; 100 balldan 80 tasi shunga beriladi.",
+            "ru": "Проходит онлайн и даёт 80 баллов из 100."
+          },
+          "source": "grad",
+          "quote": "- Online Interview … Document Screening   Interview Evaluation   Total Score … Points   20   80   100"
+        },
+        {
+          "kind": "funds",
+          "amount": 20000000,
+          "currency": "KRW",
+          "term": "2027-03",
+          "note": {
+            "en": "Asked for only after admission, for the certificate of admission. In your own or a parent's name, not older than 30 days.",
+            "uz": "Faqat qabul qilingandan keyin, qabul guvohnomasi uchun so'raladi. O'zingizning yoki ota-onangizdan birining nomida, 30 kundan eski bo'lmasin.",
+            "ru": "Просят только после зачисления – для свидетельства о приёме. На ваше имя или имя родителя, не старше 30 дней."
+          },
+          "source": "grad",
+          "quote": "Minimum 20,000,000 KRW … the bank balance certificate is to be submitted only by successful applicants."
+        }
+      ],
+      "language_routes": [
+        {
+          "kind": "certificate",
+          "test": "topik",
+          "min_total": 1,
+          "term": "2027-03",
+          "note": {
+            "en": "The guide names no lowest level; TOPIK 4 or higher brings extra points. It must be valid on the closing day.",
+            "uz": "Qo'llanmada eng past daraja aytilmagan; TOPIK 4 va undan yuqorisi qo'shimcha ball beradi. Qabulning oxirgi kunida amal qilib turishi kerak.",
+            "ru": "Минимальный уровень в руководстве не назван; TOPIK 4 и выше даёт дополнительные баллы. Должен действовать в последний день приёма."
+          },
+          "source": "grad",
+          "quote": "- Official Korean or English Proficiency Test Score … Only transcripts valid as of the application deadline will be accepted. … - Test of Proficiency in Korean: TOPIK (TOPIK iBT is also acceptable) … Applicants to the Graduate School of Business and the Graduate School of Global Media & Communication are evaluated … based on TOPIK. Additional points and scholarships are awarded to those who hold TOPIK Level 4 or higher."
+        },
+        {
+          "kind": "interview",
+          "language": "ko",
+          "place": "online",
+          "term": "2027-03",
+          "note": {
+            "en": "For those who send no certificate: your Korean is then judged in the interview.",
+            "uz": "Sertifikat yubormaganlar uchun: koreys tilingiz shu suhbatda baholanadi.",
+            "ru": "Для тех, кто не приложил сертификат: ваш корейский оценят на собеседовании."
+          },
+          "source": "grad",
+          "quote": "If no official score is available, language proficiency will be assessed during the interview. … - Online Interview … Applicants to the Graduate School of Business and the Graduate School of Global Media & Communication are evaluated based on TOPIK."
+        }
+      ],
+      "tuition_fees": [
+        {
+          "kind": "tuition",
+          "amount_min": 5908000,
+          "amount_max": 6982000,
+          "currency": "KRW",
+          "per": "semester",
+          "year": 2026,
+          "term": "2027-03",
+          "note": {
+            "en": "IMBA 6,982,000, MET 5,908,000. These are the prices of autumn 2026.",
+            "uz": "IMBA 6 982 000, MET 5 908 000. Bular 2026-yil kuzgi narxlar.",
+            "ru": "IMBA 6 982 000, MET 5 908 000. Это цены осени 2026 года."
+          },
+          "source": "grad",
+          "quote": "Graduate School of Business … 1,015,000   6,982,000   7,997,000 … IMBA Major … 1,070,000   5,908,000   6,978,000 … MET Major … The tuition fee is based on the second semester of 2026 and is subject to change"
+        },
+        {
+          "kind": "admission",
+          "amount_min": 1015000,
+          "amount_max": 1070000,
+          "currency": "KRW",
+          "per": "once",
+          "year": 2026,
+          "term": "2027-03",
+          "note": {
+            "en": "IMBA 1,015,000, MET 1,070,000; paid together with the first semester. The entrance fee and the tuition come back in full if you withdraw before the semester begins.",
+            "uz": "IMBA 1 015 000, MET 1 070 000; birinchi semestr puli bilan birga to'lanadi. Semestr boshlanishidan oldin voz kechsangiz, kirish badali ham, o'qish puli ham to'liq qaytariladi.",
+            "ru": "IMBA 1 015 000, MET 1 070 000; платится вместе с первым семестром. Если отказаться до начала семестра, и вступительный взнос, и плату за учёбу вернут полностью."
+          },
+          "source": "grad",
+          "quote": "Admission Fee   Total Tuition Fee … 1,015,000   6,982,000   7,997,000 … 1,070,000   5,908,000   6,978,000 … Before Semester Admission Fee / … Begins Tuition Full Refund"
+        },
+        {
+          "kind": "application",
+          "amount_min": 120000,
+          "currency": "KRW",
+          "per": "once",
+          "term": "2027-03",
+          "note": {
+            "en": "It is not given back.",
+            "uz": "Qaytarilmaydi.",
+            "ru": "Не возвращается."
+          },
+          "source": "grad",
+          "quote": "- Application Fee 120,000 KRW … The application fee paid after the completion of the application submission will not be refunded."
+        },
+        {
+          "kind": "insurance",
+          "term": "2027-03",
+          "said": false,
+          "source": "grad"
+        },
+        {
+          "kind": "dormitory",
+          "term": "2027-03",
+          "said": false,
+          "source": "grad"
+        }
+      ],
+      "scholarships": [
+        {
+          "name": {
+            "en": "TOPIK 4 or higher: 20% off the first semester",
+            "uz": "TOPIK 4 va undan yuqori: birinchi semestrga 20% chegirma",
+            "ru": "TOPIK 4 и выше: скидка 20% на первый семестр"
+          },
+          "covers": "part",
+          "term": "2027-03",
+          "note": {
+            "en": "Given without a separate application if the result is there by the closing day.",
+            "uz": "Natija qabulning oxirgi kunidan kechikmay yetib borsa, alohida arizasiz beriladi.",
+            "ru": "Даётся без отдельной заявки, если результат пришёл не позже последнего дня приёма."
+          },
+          "source": "grad",
+          "quote": "TOPIK Level 4 or higher … 20% reduction in tuition … (1st semester only) … Valid test scores must be submitted by the application deadline."
+        },
+        {
+          "name": {
+            "en": "Graduates of the HUFS bachelor's: half off the first semester",
+            "uz": "HUFS bakalavrini bitirganlar: birinchi semestrga 50% chegirma",
+            "ru": "Выпускникам бакалавриата HUFS: скидка 50% на первый семестр"
+          },
+          "covers": "part",
+          "term": "2027-03",
+          "note": {
+            "en": "It can be combined with the 20% for TOPIK 4.",
+            "uz": "TOPIK 4 uchun beriladigan 20% bilan qo'shiladi.",
+            "ru": "Суммируется с 20% за TOPIK 4."
+          },
+          "source": "grad",
+          "quote": "50% reduction in tuition   Graduates of HUFS undergraduate programs … The Language Proficiency Scholarship may be combined with the HUFS Alumni Scholarship"
+        },
+        {
+          "name": {
+            "en": "Former exchange or visiting students of HUFS: half off the first semester",
+            "uz": "HUFSda almashinuv bo'yicha o'qiganlar: birinchi semestrga 50% chegirma",
+            "ru": "Учившимся в HUFS по обмену: скидка 50% на первый семестр"
+          },
+          "covers": "part",
+          "term": "2027-03",
+          "note": {
+            "en": "Send the proof with the application. It cannot be combined with the discount for a language certificate.",
+            "uz": "Tasdiqlovchi hujjatni ariza bilan yuboring. Til sertifikati uchun chegirma bilan birga berilmaydi.",
+            "ru": "Приложите подтверждение к заявке. Не суммируется со скидкой за языковой сертификат."
+          },
+          "source": "grad",
+          "quote": "HUFS Exchange/Visiting   50% reduction in tuition … Must submit supporting document … Will be automatically selected during the admission period (no need to apply)."
+        }
+      ],
+      "required_documents": [
+        {
+          "type": "application_form",
+          "original": "yes",
+          "term": "2027-03",
+          "note": {
+            "en": "Filled in online, printed and sent with the papers to: International Admissions and Management Team, #102 Minerva Complex, Hankuk University of Foreign Studies, 107 Imun-ro, Dongdaemun-gu, Seoul 02450.",
+            "uz": "Onlayn to'ldiriladi, chop etiladi va hujjatlar bilan shu manzilga yuboriladi: International Admissions and Management Team, #102 Minerva Complex, Hankuk University of Foreign Studies, 107 Imun-ro, Dongdaemun-gu, Seoul 02450.",
+            "ru": "Заполняется онлайн, распечатывается и отправляется с документами по адресу: International Admissions and Management Team, #102 Minerva Complex, Hankuk University of Foreign Studies, 107 Imun-ro, Dongdaemun-gu, Seoul 02450."
+          },
+          "source": "grad",
+          "quote": "- Complete the online application form and print out from the application website … Applicants must submit all the required documents by the deadline either by post or in-person. … #102, Minerva Complex, Hankuk University of Foreign Studies, … 107, Imun-ro, Dongdaemun-gu, Seoul, 02450, KOREA"
+        },
+        {
+          "type": "motivation",
+          "original": "yes",
+          "term": "2027-03",
+          "note": {
+            "en": "Two forms of the university: about yourself and a study plan. In Korean, English or Chinese.",
+            "uz": "Universitetning ikki shakli: o'zingiz haqingizda va o'quv (tadqiqot) reja. Koreys, ingliz yoki xitoy tilida.",
+            "ru": "Две формы вуза: о себе и план учёбы (исследования). На корейском, английском или китайском."
+          },
+          "source": "grad",
+          "quote": "2   Personal Statement … 3   Study(Research) Plan   ※ Korean, English, Chinese Available"
+        },
+        {
+          "type": "uni_diploma",
+          "apostille": "yes",
+          "translate": [
+            "ko",
+            "en"
+          ],
+          "original": "yes",
+          "term": "2027-03",
+          "note": {
+            "en": "The certificate of graduation and, if it is a separate paper, the diploma (degree certificate); not older than two years, and not given back. A late apostille may follow after the results; a translation certified by a notary in Korea is not accepted.",
+            "uz": "Bitirganlik haqidagi ma'lumotnoma va, alohida hujjat bo'lsa, diplom (degree certificate); ikki yildan eski bo'lmasin, qaytarilmaydi. Kechikkan apostilni natijalardan keyin ham yuborsa bo'ladi; Koreyadagi notarius tasdiqlagan tarjima qabul qilinmaydi.",
+            "ru": "Справка об окончании вуза и, если это отдельный документ, диплом (degree certificate); не старше двух лет, не возвращают. Опоздавший апостиль можно дослать после результатов; перевод, заверенный нотариусом в Корее, не принимают."
+          },
+          "source": "grad",
+          "quote": "- Certificate of (Expected) Graduation (Apostille or Consular Authentication) … Documents not written in Korean or English must be submitted with a notarized translation in Korean or English. … Korean Notary Office Notarizations are not accepted … Submitted documents will not be returned … applicants who are unable to submit Apostille Certifications … must submit these documents after the Results Announcement. … Apostille Member States … Uzbekistan … must submit their Graduation Certificate, Degree Certificate, and Academic Transcript with either an Apostille"
+        },
+        {
+          "type": "uni_transcript",
+          "apostille": "yes",
+          "translate": [
+            "ko",
+            "en"
+          ],
+          "original": "yes",
+          "term": "2027-03",
+          "note": {
+            "en": "For all semesters; if you changed university, also the papers of the earlier one. If the grading scale is not shown, a paper about it may be asked for.",
+            "uz": "Barcha semestrlar bo'yicha; universitetni almashtirgan bo'lsangiz, oldingisining hujjatlari ham. Baholash shkalasi ko'rsatilmagan bo'lsa, u haqda ma'lumotnoma so'ralishi mumkin.",
+            "ru": "За все семестры; если вы переводились, то и документы прежнего вуза. Если шкала оценок не указана, могут попросить справку о ней."
+          },
+          "source": "grad",
+          "quote": "- Academic Transcript (Apostille or Consular Authentication) … Academic documents must be issued within 2 years from the application date … If the transcript does not indicate the GPA scale and the maximum score, applicants may be required to submit either a GPA scale certificate"
+        },
+        {
+          "type": "consent_form",
+          "original": "yes",
+          "term": "2027-03",
+          "note": {
+            "en": "Two forms of the university: one lets it check your diploma, one lets it keep your data.",
+            "uz": "Universitetning ikki shakli: diplomingizni tekshirishga va ma'lumotlaringizni saqlashga rozilik.",
+            "ru": "Две формы вуза: согласие на проверку диплома и на хранение ваших данных."
+          },
+          "source": "grad",
+          "quote": "Consent for Verification of … Consent for Collection and Use of … Personal Information"
+        },
+        {
+          "type": "language_cert",
+          "required": false,
+          "original": "yes",
+          "term": "2027-03",
+          "note": {
+            "en": "If you have one: TOPIK. It must be valid on the closing day.",
+            "uz": "Bo'lsa: TOPIK. Qabulning oxirgi kunida amal qilib turishi kerak.",
+            "ru": "Если есть: TOPIK. Должен действовать в последний день приёма."
+          },
+          "source": "grad",
+          "quote": "- Korean Proficiency (TOPIK/TOPIK iBT) or English Proficiency (TOEFL iBT, IELTS) … - Holders only"
+        },
+        {
+          "type": "passport",
+          "term": "2027-03",
+          "source": "grad",
+          "quote": "- Valid Passport before expiration date"
+        },
+        {
+          "type": "other",
+          "required": false,
+          "term": "2027-03",
+          "source": "grad",
+          "quote": "- Residence Card (Holders only)",
+          "note": {
+            "en": "Only if you have a Korean residence card (RC): a copy of it.",
+            "uz": "Faqat Koreya yashash kartangiz (RC) bo'lsa: uning nusxasi.",
+            "ru": "Только если у вас есть карта резидента Кореи (RC): её копия."
+          }
+        },
+        {
+          "type": "parents_passport",
+          "term": "2027-03",
+          "note": {
+            "en": "Of both parents; an ID card or another state paper is accepted too. A certificate about their citizenship must not be older than a year.",
+            "uz": "Ikkala ota-onaniki; ID-karta yoki boshqa davlat hujjati ham o'tadi. Fuqaroligi haqidagi ma'lumotnoma bir yildan eski bo'lmasin.",
+            "ru": "Обоих родителей; подойдёт и ID-карта или другой государственный документ. Справка об их гражданстве – не старше года."
+          },
+          "source": "grad",
+          "quote": "- Passport, National ID Card, or other government-issued documents … nationality and family-related documents must be issued within 1 year"
+        },
+        {
+          "type": "birth_certificate",
+          "translate": [
+            "ko",
+            "en"
+          ],
+          "original": "yes",
+          "term": "2027-03",
+          "note": {
+            "en": "Not older than a year. If your parents are divorced or one of them has died, add the state paper about that.",
+            "uz": "Bir yildan eski bo'lmasin. Ota-onangiz ajrashgan yoki biri vafot etgan bo'lsa, shu haqdagi davlat hujjatini ham qo'shing.",
+            "ru": "Не старше года. Если родители в разводе или один из них умер, приложите государственный документ об этом."
+          },
+          "source": "grad",
+          "quote": "- Family Relationship Certificate, Birth Certificate, etc. … If issued in a language other than Korean or English, a notarized translation is required. … nationality and family-related documents must be issued within 1 year"
+        },
+        {
+          "type": "sponsor_letter",
+          "original": "yes",
+          "term": "2027-03",
+          "note": {
+            "en": "A form of the university about who pays for your studies.",
+            "uz": "O'qishingizga kim to'lashi haqida universitet shakli.",
+            "ru": "Форма вуза о том, кто платит за учёбу."
+          },
+          "source": "grad",
+          "quote": "11   Financial Certification   - HUFS-Designated Form"
+        },
+        {
+          "type": "bank_statement",
+          "original": "after",
+          "later": true,
+          "term": "2027-03",
+          "note": {
+            "en": "Not with the application: the university writes to those it has admitted. A copy of a bank book is not accepted.",
+            "uz": "Ariza bilan birga emas: universitet qabul qilinganlarga o'zi yozadi. Bank daftarchasi nusxasi o'tmaydi.",
+            "ru": "Не вместе с заявкой: вуз сам напишет тем, кого зачислил. Копия банковской книжки не подходит."
+          },
+          "source": "grad",
+          "quote": "Instructions regarding the submission of bank balance certificates will be provided separately to final admitted applicants at a later date."
+        }
+      ]
+    },
+    {
+      "code": "master-tesol",
+      "level": "master",
+      "name": {
+        "en": "Master's in English: teaching English (TESOL)",
+        "uz": "Ingliz tilidagi magistratura: ingliz tili o'qitish (TESOL)",
+        "ru": "Магистратура на английском: преподавание английского (TESOL)"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "education",
+        "languages"
+      ],
+      "majors": [
+        "English Language Teaching (ELT)",
+        "ELT Materials & Technology (ELT MT)"
+      ],
+      "months": 24,
+      "method": "portal",
+      "apply_url": "https://apply.hufsintlgrad.ac.kr/entr/sub1000?lang=ko",
+      "note": {
+        "en": "Classes are in the evening, so ask before you pay whether you can get a student visa for them: +82-2-2173-2938. The programme trains teachers of English.",
+        "uz": "Darslar kechqurun bo'ladi, shuning uchun pul to'lashdan oldin bunday o'qishga talaba vizasi beriladimi, so'rang: +82-2-2173-2938. Dastur ingliz tili o'qituvchilarini tayyorlaydi.",
+        "ru": "Занятия вечером, поэтому до оплаты спросите, дают ли на такую учёбу студенческую визу: +82-2-2173-2938. Программа готовит учителей английского."
+      },
+      "source": "grad",
+      "quote": "Department of English Language Teaching* … Graduate School of TESOL … Department of ELT Materials & Technology* … Majors marked with an asterisk(*) are offered in the English Track. … 2 years (4 semesters)",
+      "intakes": [
+        {
+          "term": "2027-03",
+          "opens": "2026-12-14",
+          "closes": "2026-12-28",
+          "note": {
+            "en": "An extra third round, open until 14:00 Korean time (10:00 in Tashkent). By the guide the papers must be in by then as well, by post or in person; ask first which majors still have places: +82-2-2173-2938.",
+            "uz": "Qo'shimcha uchinchi qabul, Koreya vaqti bilan soat 14:00 gacha (Toshkentda 10:00). Qo'llanmaga ko'ra hujjatlar ham shu vaqtgacha pochta orqali yoki shaxsan topshirilishi kerak; avval qaysi yo'nalishlarda joy borligini so'rang: +82-2-2173-2938.",
+            "ru": "Дополнительный третий приём, до 14:00 по корейскому времени (10:00 в Ташкенте). По руководству к этому сроку нужны и сами документы, почтой или лично; сначала спросите, на каких направлениях ещё есть места: +82-2-2173-2938."
+          },
+          "source": "home",
+          "quote": "★ 2027학년도 전기(3월) 3차(추가) 원서접수 … 3rd Round Applications … 2026.12.14.(월) ~ 12.28.(월) 14:00 (KST) … Admission Guide (IMBA / MET / TESOL) [English: spring semester (March) 2027, third (extra) round of applications, Mon 14 December to Mon 28 December 2026, 14:00 (KST)]"
+        },
+        {
+          "term": "2027-09",
+          "said": false,
+          "source": "grad-list"
+        }
+      ],
+      "admission_requirements": [
+        {
+          "kind": "education",
+          "need": "bachelor",
+          "expected": true,
+          "term": "2027-03",
+          "note": {
+            "en": "Those who finish now bring the diploma before the semester starts. A temporary certificate of the degree is not accepted.",
+            "uz": "Endi bitirayotganlar diplomni semestr boshlanishidan oldin topshiradi. Diplom o'rniga beriladigan vaqtinchalik guvohnoma qabul qilinmaydi.",
+            "ru": "Кто заканчивает учёбу сейчас, приносит диплом до начала семестра. Временное свидетельство вместо диплома не принимают."
+          },
+          "source": "grad",
+          "quote": "- A graduate or an expected graduate of a regular four-year bachelor’s degree program. … Expected graduates must submit the required documents before the start of the semester … Temporary degrees will not be accepted."
+        },
+        {
+          "kind": "foreign",
+          "parents": true,
+          "term": "2027-03",
+          "note": {
+            "en": "Nobody with two citizenships can apply. Whoever has changed citizenship must have done so before applications opened.",
+            "uz": "Ikki fuqaroligi borlar topshira olmaydi. Fuqaroligini o'zgartirganlar buni ariza qabuli boshlanishidan oldin qilgan bo'lishi kerak.",
+            "ru": "Людям с двумя гражданствами подать заявку нельзя. Кто сменил гражданство, должен был сделать это до начала приёма заявок."
+          },
+          "source": "grad",
+          "quote": "- A foreign national with foreign national parents … Applicants with dual nationality are not eligible to apply. … Applicants who have acquired foreign nationality before the start date of the application period are eligible to apply."
+        },
+        {
+          "kind": "interview",
+          "term": "2027-03",
+          "note": {
+            "en": "Held online; it gives 80 of the 100 points.",
+            "uz": "Onlayn o'tadi; 100 balldan 80 tasi shunga beriladi.",
+            "ru": "Проходит онлайн и даёт 80 баллов из 100."
+          },
+          "source": "grad",
+          "quote": "- Online Interview … Document Screening   Interview Evaluation   Total Score … Points   20   80   100"
+        },
+        {
+          "kind": "funds",
+          "amount": 20000000,
+          "currency": "KRW",
+          "term": "2027-03",
+          "note": {
+            "en": "Asked for only after admission, for the certificate of admission. In your own or a parent's name, not older than 30 days.",
+            "uz": "Faqat qabul qilingandan keyin, qabul guvohnomasi uchun so'raladi. O'zingizning yoki ota-onangizdan birining nomida, 30 kundan eski bo'lmasin.",
+            "ru": "Просят только после зачисления – для свидетельства о приёме. На ваше имя или имя родителя, не старше 30 дней."
+          },
+          "source": "grad",
+          "quote": "Minimum 20,000,000 KRW … the bank balance certificate is to be submitted only by successful applicants."
+        }
+      ],
+      "language_routes": [
+        {
+          "kind": "certificate",
+          "test": "ielts",
+          "min_total": 0,
+          "term": "2027-03",
+          "note": {
+            "en": "The guide names no lowest score; 7.0 or higher brings extra points. It must be valid on the closing day.",
+            "uz": "Qo'llanmada eng past ball aytilmagan; 7.0 va undan yuqorisi qo'shimcha ball beradi. Qabulning oxirgi kunida amal qilib turishi kerak.",
+            "ru": "Минимальный балл в руководстве не назван; 7.0 и выше дают дополнительные баллы. Должен действовать в последний день приёма."
+          },
+          "source": "grad",
+          "quote": "- Official Korean or English Proficiency Test Score … Only transcripts valid as of the application deadline will be accepted. … - Test of English Proficiency Test: TOEFL iBT, IELTS … additional points and scholarships are awarded to applicants with an IELTS score of 7.0 … or higher or a TOEFL iBT score of 5.0 (100 for those who took the test before Jan 21, 2026) or higher."
+        },
+        {
+          "kind": "certificate",
+          "test": "toefl6",
+          "min_total": 1,
+          "term": "2027-03",
+          "note": {
+            "en": "The new scale. The guide names no lowest score; 5.0 or higher brings extra points. It must be valid on the closing day.",
+            "uz": "Yangi shkala. Qo'llanmada eng past ball aytilmagan; 5.0 va undan yuqorisi qo'shimcha ball beradi. Qabulning oxirgi kunida amal qilib turishi kerak.",
+            "ru": "Новая шкала. Минимальный балл в руководстве не назван; 5.0 и выше дают дополнительные баллы. Должен действовать в последний день приёма."
+          },
+          "source": "grad",
+          "quote": "- Official Korean or English Proficiency Test Score … Only transcripts valid as of the application deadline will be accepted. … - Test of English Proficiency Test: TOEFL iBT, IELTS … additional points and scholarships are awarded to applicants with an IELTS score of 7.0 … or higher or a TOEFL iBT score of 5.0 (100 for those who took the test before Jan 21, 2026) or higher."
+        },
+        {
+          "kind": "certificate",
+          "test": "toefl",
+          "min_total": 0,
+          "term": "2027-03",
+          "note": {
+            "en": "The old scale, for tests taken before 21 January 2026. The guide names no lowest score; 100 or higher brings extra points. It must be valid on the closing day.",
+            "uz": "Eski shkala, 2026-yil 21-yanvargacha topshirilgan imtihonlar uchun. Qo'llanmada eng past ball aytilmagan; 100 va undan yuqorisi qo'shimcha ball beradi. Qabulning oxirgi kunida amal qilib turishi kerak.",
+            "ru": "Старая шкала, для экзаменов до 21 января 2026 года. Минимальный балл в руководстве не назван; 100 и выше дают дополнительные баллы. Должен действовать в последний день приёма."
+          },
+          "source": "grad",
+          "quote": "- Official Korean or English Proficiency Test Score … Only transcripts valid as of the application deadline will be accepted. … - Test of English Proficiency Test: TOEFL iBT, IELTS … additional points and scholarships are awarded to applicants with an IELTS score of 7.0 … or higher or a TOEFL iBT score of 5.0 (100 for those who took the test before Jan 21, 2026) or higher."
+        },
+        {
+          "kind": "interview",
+          "language": "en",
+          "place": "online",
+          "term": "2027-03",
+          "note": {
+            "en": "For those who send no certificate: your English is then judged in the interview.",
+            "uz": "Sertifikat yubormaganlar uchun: ingliz tilingiz shu suhbatda baholanadi.",
+            "ru": "Для тех, кто не приложил сертификат: ваш английский оценят на собеседовании."
+          },
+          "source": "grad",
+          "quote": "If no official score is available, language proficiency will be assessed during the interview. … - Online Interview … - Test of English Proficiency Test: TOEFL iBT, IELTS"
+        }
+      ],
+      "tuition_fees": [
+        {
+          "kind": "tuition",
+          "amount_min": 5246000,
+          "currency": "KRW",
+          "per": "semester",
+          "year": 2026,
+          "term": "2027-03",
+          "note": {
+            "en": "This is the price of autumn 2026.",
+            "uz": "Bu 2026-yil kuzgi narx.",
+            "ru": "Это цена осени 2026 года."
+          },
+          "source": "grad",
+          "quote": "Graduate School of TESOL   1,070,000   5,246,000   6,316,000 … The tuition fee is based on the second semester of 2026 and is subject to change"
+        },
+        {
+          "kind": "admission",
+          "amount_min": 1070000,
+          "currency": "KRW",
+          "per": "once",
+          "year": 2026,
+          "term": "2027-03",
+          "note": {
+            "en": "Paid together with the first semester. The entrance fee and the tuition come back in full if you withdraw before the semester begins.",
+            "uz": "Birinchi semestr puli bilan birga to'lanadi. Semestr boshlanishidan oldin voz kechsangiz, kirish badali ham, o'qish puli ham to'liq qaytariladi.",
+            "ru": "Платится вместе с первым семестром. Если отказаться до начала семестра, и вступительный взнос, и плату за учёбу вернут полностью."
+          },
+          "source": "grad",
+          "quote": "Admission Fee   Total Tuition Fee … Graduate School of TESOL   1,070,000   5,246,000   6,316,000 … Before Semester Admission Fee / … Begins Tuition Full Refund"
+        },
+        {
+          "kind": "application",
+          "amount_min": 120000,
+          "currency": "KRW",
+          "per": "once",
+          "term": "2027-03",
+          "note": {
+            "en": "It is not given back.",
+            "uz": "Qaytarilmaydi.",
+            "ru": "Не возвращается."
+          },
+          "source": "grad",
+          "quote": "- Application Fee 120,000 KRW … The application fee paid after the completion of the application submission will not be refunded."
+        },
+        {
+          "kind": "insurance",
+          "term": "2027-03",
+          "said": false,
+          "source": "grad"
+        },
+        {
+          "kind": "dormitory",
+          "term": "2027-03",
+          "said": false,
+          "source": "grad"
+        }
+      ],
+      "scholarships": [
+        {
+          "name": {
+            "en": "IELTS 7.0 or TOEFL 5.0: 20% off the first semester",
+            "uz": "IELTS 7.0 yoki TOEFL 5.0: birinchi semestrga 20% chegirma",
+            "ru": "IELTS 7.0 или TOEFL 5.0: скидка 20% на первый семестр"
+          },
+          "covers": "part",
+          "term": "2027-03",
+          "note": {
+            "en": "100 on the old TOEFL scale counts too. Given without a separate application if the result is there by the closing day.",
+            "uz": "Eski TOEFL shkalasidagi 100 ball ham o'tadi. Natija qabulning oxirgi kunidan kechikmay yetib borsa, alohida arizasiz beriladi.",
+            "ru": "Подходят и 100 баллов по старой шкале TOEFL. Даётся без отдельной заявки, если результат пришёл не позже последнего дня приёма."
+          },
+          "source": "grad",
+          "quote": "for the Graduate School of TESOL: – IELTS 7.0 or TOEFL iBT 5.0 (100 … for those who took the test before Jan 21, 2026) or higher … 20% reduction in tuition"
+        },
+        {
+          "name": {
+            "en": "Former exchange or visiting students of HUFS: half off the first semester",
+            "uz": "HUFSda almashinuv bo'yicha o'qiganlar: birinchi semestrga 50% chegirma",
+            "ru": "Учившимся в HUFS по обмену: скидка 50% на первый семестр"
+          },
+          "covers": "part",
+          "term": "2027-03",
+          "note": {
+            "en": "Send the proof with the application. It cannot be combined with the discount for a language certificate.",
+            "uz": "Tasdiqlovchi hujjatni ariza bilan yuboring. Til sertifikati uchun chegirma bilan birga berilmaydi.",
+            "ru": "Приложите подтверждение к заявке. Не суммируется со скидкой за языковой сертификат."
+          },
+          "source": "grad",
+          "quote": "HUFS Exchange/Visiting   50% reduction in tuition … Must submit supporting document … Will be automatically selected during the admission period (no need to apply)."
+        }
+      ],
+      "required_documents": [
+        {
+          "type": "application_form",
+          "original": "yes",
+          "term": "2027-03",
+          "note": {
+            "en": "Filled in online, printed and sent with the papers to: International Admissions and Management Team, #102 Minerva Complex, Hankuk University of Foreign Studies, 107 Imun-ro, Dongdaemun-gu, Seoul 02450.",
+            "uz": "Onlayn to'ldiriladi, chop etiladi va hujjatlar bilan shu manzilga yuboriladi: International Admissions and Management Team, #102 Minerva Complex, Hankuk University of Foreign Studies, 107 Imun-ro, Dongdaemun-gu, Seoul 02450.",
+            "ru": "Заполняется онлайн, распечатывается и отправляется с документами по адресу: International Admissions and Management Team, #102 Minerva Complex, Hankuk University of Foreign Studies, 107 Imun-ro, Dongdaemun-gu, Seoul 02450."
+          },
+          "source": "grad",
+          "quote": "- Complete the online application form and print out from the application website … Applicants must submit all the required documents by the deadline either by post or in-person. … #102, Minerva Complex, Hankuk University of Foreign Studies, … 107, Imun-ro, Dongdaemun-gu, Seoul, 02450, KOREA"
+        },
+        {
+          "type": "motivation",
+          "original": "yes",
+          "term": "2027-03",
+          "note": {
+            "en": "Two forms of the university: about yourself and a study plan. In Korean, English or Chinese.",
+            "uz": "Universitetning ikki shakli: o'zingiz haqingizda va o'quv (tadqiqot) reja. Koreys, ingliz yoki xitoy tilida.",
+            "ru": "Две формы вуза: о себе и план учёбы (исследования). На корейском, английском или китайском."
+          },
+          "source": "grad",
+          "quote": "2   Personal Statement … 3   Study(Research) Plan   ※ Korean, English, Chinese Available"
+        },
+        {
+          "type": "uni_diploma",
+          "apostille": "yes",
+          "translate": [
+            "ko",
+            "en"
+          ],
+          "original": "yes",
+          "term": "2027-03",
+          "note": {
+            "en": "The certificate of graduation and, if it is a separate paper, the diploma (degree certificate); not older than two years, and not given back. A late apostille may follow after the results; a translation certified by a notary in Korea is not accepted.",
+            "uz": "Bitirganlik haqidagi ma'lumotnoma va, alohida hujjat bo'lsa, diplom (degree certificate); ikki yildan eski bo'lmasin, qaytarilmaydi. Kechikkan apostilni natijalardan keyin ham yuborsa bo'ladi; Koreyadagi notarius tasdiqlagan tarjima qabul qilinmaydi.",
+            "ru": "Справка об окончании вуза и, если это отдельный документ, диплом (degree certificate); не старше двух лет, не возвращают. Опоздавший апостиль можно дослать после результатов; перевод, заверенный нотариусом в Корее, не принимают."
+          },
+          "source": "grad",
+          "quote": "- Certificate of (Expected) Graduation (Apostille or Consular Authentication) … Documents not written in Korean or English must be submitted with a notarized translation in Korean or English. … Korean Notary Office Notarizations are not accepted … Submitted documents will not be returned … applicants who are unable to submit Apostille Certifications … must submit these documents after the Results Announcement. … Apostille Member States … Uzbekistan … must submit their Graduation Certificate, Degree Certificate, and Academic Transcript with either an Apostille"
+        },
+        {
+          "type": "uni_transcript",
+          "apostille": "yes",
+          "translate": [
+            "ko",
+            "en"
+          ],
+          "original": "yes",
+          "term": "2027-03",
+          "note": {
+            "en": "For all semesters; if you changed university, also the papers of the earlier one. If the grading scale is not shown, a paper about it may be asked for.",
+            "uz": "Barcha semestrlar bo'yicha; universitetni almashtirgan bo'lsangiz, oldingisining hujjatlari ham. Baholash shkalasi ko'rsatilmagan bo'lsa, u haqda ma'lumotnoma so'ralishi mumkin.",
+            "ru": "За все семестры; если вы переводились, то и документы прежнего вуза. Если шкала оценок не указана, могут попросить справку о ней."
+          },
+          "source": "grad",
+          "quote": "- Academic Transcript (Apostille or Consular Authentication) … Academic documents must be issued within 2 years from the application date … If the transcript does not indicate the GPA scale and the maximum score, applicants may be required to submit either a GPA scale certificate"
+        },
+        {
+          "type": "consent_form",
+          "original": "yes",
+          "term": "2027-03",
+          "note": {
+            "en": "Two forms of the university: one lets it check your diploma, one lets it keep your data.",
+            "uz": "Universitetning ikki shakli: diplomingizni tekshirishga va ma'lumotlaringizni saqlashga rozilik.",
+            "ru": "Две формы вуза: согласие на проверку диплома и на хранение ваших данных."
+          },
+          "source": "grad",
+          "quote": "Consent for Verification of … Consent for Collection and Use of … Personal Information"
+        },
+        {
+          "type": "language_cert",
+          "required": false,
+          "original": "yes",
+          "term": "2027-03",
+          "note": {
+            "en": "If you have one: TOEFL iBT or IELTS. It must be valid on the closing day.",
+            "uz": "Bo'lsa: TOEFL iBT yoki IELTS. Qabulning oxirgi kunida amal qilib turishi kerak.",
+            "ru": "Если есть: TOEFL iBT или IELTS. Должен действовать в последний день приёма."
+          },
+          "source": "grad",
+          "quote": "- Korean Proficiency (TOPIK/TOPIK iBT) or English Proficiency (TOEFL iBT, IELTS) … - Holders only"
+        },
+        {
+          "type": "passport",
+          "term": "2027-03",
+          "source": "grad",
+          "quote": "- Valid Passport before expiration date"
+        },
+        {
+          "type": "other",
+          "required": false,
+          "term": "2027-03",
+          "source": "grad",
+          "quote": "- Residence Card (Holders only)",
+          "note": {
+            "en": "Only if you have a Korean residence card (RC): a copy of it.",
+            "uz": "Faqat Koreya yashash kartangiz (RC) bo'lsa: uning nusxasi.",
+            "ru": "Только если у вас есть карта резидента Кореи (RC): её копия."
+          }
+        },
+        {
+          "type": "parents_passport",
+          "term": "2027-03",
+          "note": {
+            "en": "Of both parents; an ID card or another state paper is accepted too. A certificate about their citizenship must not be older than a year.",
+            "uz": "Ikkala ota-onaniki; ID-karta yoki boshqa davlat hujjati ham o'tadi. Fuqaroligi haqidagi ma'lumotnoma bir yildan eski bo'lmasin.",
+            "ru": "Обоих родителей; подойдёт и ID-карта или другой государственный документ. Справка об их гражданстве – не старше года."
+          },
+          "source": "grad",
+          "quote": "- Passport, National ID Card, or other government-issued documents … nationality and family-related documents must be issued within 1 year"
+        },
+        {
+          "type": "birth_certificate",
+          "translate": [
+            "ko",
+            "en"
+          ],
+          "original": "yes",
+          "term": "2027-03",
+          "note": {
+            "en": "Not older than a year. If your parents are divorced or one of them has died, add the state paper about that.",
+            "uz": "Bir yildan eski bo'lmasin. Ota-onangiz ajrashgan yoki biri vafot etgan bo'lsa, shu haqdagi davlat hujjatini ham qo'shing.",
+            "ru": "Не старше года. Если родители в разводе или один из них умер, приложите государственный документ об этом."
+          },
+          "source": "grad",
+          "quote": "- Family Relationship Certificate, Birth Certificate, etc. … If issued in a language other than Korean or English, a notarized translation is required. … nationality and family-related documents must be issued within 1 year"
+        },
+        {
+          "type": "sponsor_letter",
+          "original": "yes",
+          "term": "2027-03",
+          "note": {
+            "en": "A form of the university about who pays for your studies.",
+            "uz": "O'qishingizga kim to'lashi haqida universitet shakli.",
+            "ru": "Форма вуза о том, кто платит за учёбу."
+          },
+          "source": "grad",
+          "quote": "11   Financial Certification   - HUFS-Designated Form"
+        },
+        {
+          "type": "bank_statement",
+          "original": "after",
+          "later": true,
+          "term": "2027-03",
+          "note": {
+            "en": "Not with the application: the university writes to those it has admitted. A copy of a bank book is not accepted.",
+            "uz": "Ariza bilan birga emas: universitet qabul qilinganlarga o'zi yozadi. Bank daftarchasi nusxasi o'tmaydi.",
+            "ru": "Не вместе с заявкой: вуз сам напишет тем, кого зачислил. Копия банковской книжки не подходит."
+          },
+          "source": "grad",
+          "quote": "Instructions regarding the submission of bank balance certificates will be provided separately to final admitted applicants at a later date."
+        }
+      ]
+    }
+  ]
+}

@@ -19,65 +19,48 @@ const file = async (f) => ({ name: f.name, mimeType: f.type, buffer: Buffer.from
 const journey = async (t) => {
   const family = `Q${Array.from({ length: 8 }, () => 'abdeiklmnorstuz'[Math.floor(Math.random() * 15)]).join('')}`;
 
-  // --- the student: three answers, an account, a profile
+  // --- a stranger answers a few questions and sees where they can apply
   const s = await t.guest();
   await s.open('/');
-  await s.press('Bakalavr');
-  await s.press('4,5');
-  await s.press('IELTS 6.5');
-  await s.sees(/^\d+\sta universitetdan \d+\stasi sizga mos$/);
-  await s.press('Ro‘yxatdan o‘tib, davom etish');
-  await s.at('/register');
+  for (const name of ['Bakalavr', 'IELTS', 'Maktabni tugatganman', '4,5', 'O‘zbekiston', 'Ha']) {
+    await s.page.getByRole('radio', { name, exact: true }).or(s.page.getByRole('checkbox', { name, exact: true })).check();
+  }
+  await field(s, 'IELTS natijangiz').selectOption('6.5');
+  await day(group(s, 'Imtihon kuni'), new Date(Date.now() - 60 * 864e5).toISOString().slice(0, 10));
+  await s.page.locator('.la-strip .ls[aria-busy=false] a[href="/study?group=a"]').waitFor();
+  const open = Number(await s.page.locator('.la-strip .ls-n').first().innerText());
+  await s.press('Dasturlarni ko‘rish');
+  await s.at('/study');
+  await s.sees(new RegExp(`^Hozir ${open}\\sta dasturga topshira olasiz$`));
+
+  // --- a programme in Korea, and an account for it
+  if (t.phone) await s.press(/^Filtrlar/);
+  await s.press('Janubiy Koreya');
+  if (t.phone) await inSheet(s, /^\d+\sta dasturni ko‘rish$/);
+  await s.page.waitForFunction(() => [...document.querySelectorAll('.fr-where')].every((x) => x.textContent.includes('Janubiy Koreya')) && document.querySelector('.fr'));
+  const place = await s.page.locator('.fr-title').first().innerText();
+  await s.page.locator('.fr-title').first().click();
+  await s.at(/^\/u\/[^/]+\/[^/]+$/);
+  const card = new URL(s.page.url()).pathname;
+  await s.sees('Hozir topshirish mumkin');
+  await s.press('Ariza boshlash');
+  await s.at(/^\/register\?next=/);
   await s.type('Ism va familiya', `Dilnoza ${family}`);
   await s.type('Email', `j${Date.now()}@example.com`);
   await s.type('Parol', t.PASSWORD);
   await s.page.getByRole('checkbox').check();
   await s.press('Ro‘yxatdan o‘tish');
-  await s.at('/');
-
-  await s.press('Profilni to‘ldirish');
-  await s.at(/^\/profile/);
-  await s.open('/profile/goals');
-  await s.press('Janubiy Koreya');
-  await s.press('Davom etish');
-  await s.at('/profile/study');
-  await s.type('Maktab, litsey yoki kollej', '17-maktab');
-  await s.type('Tugatgan yil', '2026');
-  // The certificate is known from the first page: nobody is asked again.
-  await s.press('Davom etish');
-  await s.at('/profile/person');
-  await s.type('Familiya', family);
-  await s.type(/^Ism$/, 'Dilnoza');
-  await day(group(s, 'Tug‘ilgan sana'), '2008-04-12');
-  await s.press('Ayol');
-  await s.type('Pasport raqami', 'FA 7654321');
-  await day(group(s, 'Pasport muddati'), '2034-01-31');
-  await s.type('Telefon', '90 123 45 67');
-  await s.type('Yashash manzili', 'Toshkent, Chilonzor 5, 12');
-  await s.press('Davom etish');
-  await s.at('/profile/family');
-  await s.type('Otangizning ismi', `${family} Alisher`);
-  await s.type('Onangizning ismi', `${family} Nodira`);
-  await s.press('Tayyor');
-  await s.sees('Profil to‘liq');
-
-  // --- a university, its papers, one press
-  await s.press('Universitetlarni ko‘rish');
-  await s.at('/study');
-  await s.sees(/^\d+\sta universitetdan \d+\stasiga topshira olasiz$/);
-  // They want Korea: the first one on the list is there.
-  await s.page.locator('.pl-list').first().getByText('Janubiy Koreya').first().waitFor();
-  const place = await s.page.locator('.pl-open').first().innerText();
-  await s.page.locator('.pl-open').first().click();
-  await s.at(/^\/u\//);
-  await s.press(/^(Shu universitetga topshirish|Ariza boshlash)$/);
+  await s.at(card);
+  await s.press('Ariza boshlash');
   await s.at(/^\/apps\/\d+$/);
   const at = new URL(s.page.url()).pathname;
+
+  // --- its papers, one after the other
   const answer = (text) => s.page.locator('.answer', { hasText: text }).waitFor();
   for (;;) {
-    await answer(/hujjat kerak|Hammasi tayyor/);
+    await answer(/hujjat kerak|ma’lumot kerak/);
     const says = await s.page.locator('.answer').innerText();
-    if (/Hammasi tayyor/.test(says)) break;
+    if (/ma’lumot kerak/.test(says)) break;
     const left = Number(/Yana (\d+)\sta hujjat kerak/.exec(says)?.[1]);
     if (!(await sheet(s).count())) await s.press(/^Yuklash /);
     await sheet(s).waitFor();
@@ -88,6 +71,36 @@ const journey = async (t) => {
     await inSheet(s, 'Yuklash');
     await s.page.waitForFunction((n) => !new RegExp(`Yana ${n}\\s`).test(document.querySelector('.answer')?.innerText ?? ''), left);
   }
+
+  // --- what the forms want to know besides; each part leads back to the application
+  await s.press(/^Profilni to‘ldirish Familiya$/);
+  await s.at('/profile/person');
+  await s.type('Familiya', family);
+  await s.type(/^Ism$/, 'Dilnoza');
+  await day(group(s, 'Tug‘ilgan sana'), '2008-04-12');
+  await s.press('Ayol');
+  await s.type('Pasport raqami', 'FA 7654321');
+  await day(group(s, 'Pasport muddati'), '2034-01-31');
+  await s.type('Telefon', '90 123 45 67');
+  await s.type('Yashash manzili', 'Toshkent, Chilonzor 5, 12');
+  await s.press('Arizaga qaytish');
+  await s.at(at);
+  await s.press(/^Profilni to‘ldirish Maktab, litsey yoki kollej$/);
+  await s.at('/profile/study');
+  // What the first page has asked is not asked again.
+  t.check((await field(s, 'Attestatdagi o‘rtacha baho').inputValue()).replace(',', '.') === '4.5', 'the grade of the first page is not here');
+  await s.type('Maktab, litsey yoki kollej', '17-maktab');
+  await s.type('Tugatgan yil', '2026');
+  await s.press('Arizaga qaytish');
+  await s.at(at);
+  await s.press(/^Profilni to‘ldirish Otangizning ismi$/);
+  await s.at('/profile/family');
+  await s.type('Otangizning ismi', `${family} Alisher`);
+  await s.type('Onangizning ismi', `${family} Nodira`);
+  await s.press('Arizaga qaytish');
+  await s.at(at);
+
+  await answer('Hammasi tayyor');
   await s.press('Arizani yuborish');
   await inSheet(s, 'Arizani yuborish');
   await answer('Arizangiz yuborildi');
@@ -131,4 +144,4 @@ const journey = async (t) => {
   await m.sees('O‘rin tasdiqlandi');
 };
 
-export default { 'a stranger answers three questions and ends with a place at a university': Object.assign(journey, { limit: 300_000 }) };
+export default { 'a stranger answers a few questions and ends with a place at a university': Object.assign(journey, { limit: 300_000 }) };

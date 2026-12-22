@@ -6,7 +6,7 @@ import { DOC_TYPES, type DocType } from '../../shared/names';
 import { aimFor, openIntakes } from '../../shared/rounds';
 import { canMove, isDecision, STATUSES, type Status } from '../../shared/status';
 import { limit, logAccess, logStmt, needApplication } from '../access';
-import { appDetail, appRows, briefOf, datesOf, dueDay, move, neededBy, programOf, setSql, snapshotOf, useDocs, type Fields } from '../apps';
+import { appDetail, appRows, briefOf, datesOf, dueDay, move, neededBy, programOf, sendDay, setSql, snapshotOf, useDocs, type Fields } from '../apps';
 import { share, staffOnly, studentOnly } from '../auth';
 import { openMaybe, sealText } from '../crypto';
 import { all, bad, badWith, body, cut, day, first, idOf, link, longText, paramId, parse, stamp, stmt, text, type Body, type Ctx, type Env } from '../db';
@@ -138,7 +138,7 @@ app.post('/:id/submit', studentOnly, async (c) => {
     send_by: detail.send_by,
     expected_on: detail.expected_on,
     check_due: dueDay(rules.check_days, open, rules, today),
-    send_due: dueDay(a.sent_at ? rules.portal_days : rules.check_days + rules.portal_days, open, rules, today),
+    send_due: sendDay(a.sent_at ? rules.portal_days : rules.check_days + rules.portal_days, open, rules, today),
     submitted_at: stamp(),
     staff_id: keeper,
   };
@@ -258,7 +258,7 @@ app.post('/:id/status', staffOnly, async (c) => {
   if (back) Object.assign(set, { sent_at: null, expected_on: datesOf(program, a.term, rules, today).expected_on });
   const open = a.sent_at && !back ? null : { program, term: a.term, close_on: a.close_on };
   if (to === 'submitted') set.check_due = dueDay(rules.check_days, open, rules, today);
-  if (to === 'preparing') set.send_due = dueDay(rules.portal_days, open, rules, today);
+  if (to === 'preparing') set.send_due = sendDay(rules.portal_days, open, rules, today);
   if (isDecision(to)) set.decided_at = stamp();
   if (ask.length) {
     const has = await all<{ id: number; type: DocType; key: string }>(db, 'SELECT d.id, d.type, x.key FROM application_docs x JOIN documents d ON d.id = x.document_id WHERE x.application_id = ? AND x.replaced_at IS NULL', a.id);

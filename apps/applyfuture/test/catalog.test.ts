@@ -1,67 +1,89 @@
-import { readdirSync, readFileSync } from 'node:fs';
-import { basename, dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
+// How the document of an institution is read: whose terms, for which start, how old, and what is not said there.
 import { describe, expect, it } from 'vitest';
-import { checkUniversity, type Program, type University } from '../src/shared/catalog';
-import { byPost } from '../src/shared/match';
-import type { TestKey } from '../src/shared/names';
+import { accredited, applicationFee, certNeeded, certsFor, gradeNeeded, isSolid, isStale, mergeRows, needOf, programFor, tuitionOf, type DocNeed, type Fee, type Proof, type Requirement } from '../src/shared/catalog';
+import { cert, program, sure, TODAY, university } from './sample';
 
-const root = fileURLToPath(new URL('../catalog', import.meta.url));
-const files = readdirSync(root, { recursive: true, encoding: 'utf8' }).filter((f) => f.endsWith('.json')).sort();
-const all = files.map((file) => ({ file, u: JSON.parse(readFileSync(join(root, file), 'utf8')) as University }));
+const grade = (min: number, over: Partial<Requirement> = {}) => ({ kind: 'grade', value: { on: { '100': min } }, proof: sure(), ...over }) as Requirement;
+const fee = (over: Partial<Fee> = {}): Fee => ({ kind: 'tuition', min: 100, max: null, currency: 'USD', per: 'year', proof: sure(), ...over });
 
-describe('the catalog in the repository', () => {
-  it.each(all)('$file', ({ file, u }) => {
-    expect(checkUniversity(u)).toEqual([]);
-    expect(u.slug).toBe(basename(file, '.json'));
-    expect(u.country.toLowerCase()).toBe(dirname(file));
-    // Nobody can apply where there is no programme.
-    expect(u.programs.length).toBeGreaterThan(0);
-    // Whoever reads a number must be able to look it up.
-    expect(u.sources.some((s) => s.official)).toBe(true);
+describe('the age of a fact', () => {
+  it('counts from the day somebody looked, and half a year is the end of it', () => {
+    const at = (day: string, state: Proof['state'] = 'confirmed') => ({ state, src: 0, at: day });
+    // Today is 22 December.
+    expect(['2026-06-22', '2026-06-21'].map((day) => [isStale(at(day), TODAY), isSolid(at(day), TODAY)])).toEqual([[false, true], [true, false]]);
+    expect([isStale(at(TODAY, 'outdated'), TODAY), isSolid(at(TODAY, 'outdated'), TODAY)]).toEqual([true, false]);
+    // Nobody has looked yet, or found nothing: that is not old, and nothing to rely on either.
+    for (const day of ['', TODAY]) expect([isStale(at(day, 'unknown'), TODAY), isSolid(at(day, 'unknown'), TODAY)]).toEqual([false, false]);
+  });
+});
+
+describe('a special rule', () => {
+  it('takes the place of the general one about the same thing, and of nothing else', () => {
+    const routes = mergeRows('routes', [cert('ielts', 5.5), cert('toefl', 71), { kind: 'moi', lang: 'en', proof: sure() }], [cert('ielts', 7), { kind: 'moi', lang: 'ko', proof: sure() }]);
+    expect(routes.map((r) => `${r.kind} ${r.test ?? r.lang} ${r.min ?? ''}`.trim())).toEqual(['certificate toefl 71', 'moi en', 'certificate ielts 7', 'moi ko']);
   });
 
-  it('every university is there once', () => {
-    expect(new Set(all.map((x) => x.u.slug)).size).toBe(all.length);
+  it('where there may be several of a kind it comes on top', () => {
+    const other = (en: string): Requirement => ({ kind: 'other', value: {}, note: { uz: en, en }, proof: sure() });
+    expect(mergeRows('needs', [grade(70), other('A portfolio')], [grade(80), other('A letter of the embassy')]).map((x) => (x.kind === 'grade' ? x.value!.on['100'] : x.note!.en))).toEqual(['A portfolio', 80, 'A letter of the embassy']);
+    const doc = (type: DocNeed['type'], required = true): DocNeed => ({ type, required });
+    expect(mergeRows('docs', [doc('passport'), doc('recommendation')], [doc('passport', false), doc('recommendation')])).toEqual([doc('recommendation'), doc('passport', false), doc('recommendation')]);
+    const grant = (en: string) => ({ name: { uz: en, en }, covers: 'part' as const, proof: sure() });
+    expect(mergeRows('grants', [grant('A')], [grant('B')])).toHaveLength(2);
+  });
+});
+
+describe('the programme for one start', () => {
+  const p = program({ needs: [grade(70), grade(80, { term: '2027-09' })], fees: [fee({ min: 100, term: '2026-09' }), fee({ min: 110, term: '2027-03' })], only: { UZ: { needs: [grade(60), grade(65, { term: '2027-09' })] } } });
+  const at = (term: string, citizenship = '') => programFor(p, citizenship, term);
+
+  it('what holds for this one goes before what holds for all', () => {
+    expect(['2027-03', '2027-09', ''].map((term) => needOf(at(term), 'grade')!.value!.on['100'])).toEqual([70, 80, 70]);
+    expect(['2027-03', '2027-09'].map((term) => needOf(at(term, 'UZ'), 'grade')!.value!.on['100'])).toEqual([60, 65]);
+    expect(at('2027-09').needs).toHaveLength(1);
   });
 
-  // The app reads the fields. What stands in a note alone changes no answer, no reminder and no list of papers.
-  it.each(all)('the notes of $file ask for nothing that its fields do not know', ({ u }) => {
-    if (/women's university/.test(u.about.en!)) expect(u.flags).toContain('women_only');
-    for (const p of u.programs) {
-      if (/\b(by|until) \d{1,2} [A-Z][a-z]+ 20\d\d/.test(p.notes?.en ?? '')) expect(p.intakes, p.code).not.toEqual([]);
-      if (/\bpost the papers\b/.test(p.notes?.en ?? '')) expect(byPost(p), p.code).toBe(true);
-      if (/\bmajors (need|also assess) .*portfolio/.test(p.notes?.en ?? '')) expect(p.docs.map((d) => d.type), p.code).toContain('portfolio');
-      for (const d of p.docs) {
-        // A statement will do until the certificate is there: whoever has none yet is not refused.
-        if (d.type === 'language_cert' && /If it is not ready/.test(d.note?.en ?? '')) expect(p.tests_required, p.code).not.toBe(true);
-        if (/^With a notarised translation/.test(d.note?.en ?? '')) expect(d.translate, `${p.code}, ${d.type}`).toBeTruthy();
-        // An exam besides the language is no paper to fetch: the answer has to name it.
-        if (d.type === 'other' && d.required && /\b(SAT|ACT|GMAT|GRE|TOEIC)\b/.test(d.note?.en ?? '')) expect(d.earned, p.code).toBe(true);
-      }
-    }
+  it('what was said only for others comes from the last of them, as something to ask about', () => {
+    expect(at('2027-03').fees).toEqual([fee({ min: 110, term: '2027-03' })]);
+    // Its start stays with it: the page tells which one the price was for.
+    expect(at('2027-09').fees).toEqual([fee({ min: 110, term: '2027-03', proof: { ...sure(), state: 'outdated' } })]);
+    // One that is not known does not become an old one.
+    const nobody = { state: 'unknown' as const, src: -1, at: '' };
+    expect(programFor(program({ fees: [fee({ min: null, term: '2026-09', proof: nobody })] }), '', '2027-09').fees[0].proof).toEqual(nobody);
+  });
+});
+
+describe('not told is not «none»', () => {
+  it('a certificate: needed, one of several ways, or not determined', () => {
+    const by = (...routes: Parameters<typeof certNeeded>[0]['routes']) => certNeeded({ routes });
+    expect(by(cert('ielts', 6), cert('topik', 3))).toBe(true);
+    expect(by(cert('ielts', 6), { kind: 'interview', proof: sure() })).toBe(false);
+    expect([by({ kind: 'any', proof: sure() }), by()]).toEqual([null, null]);
+    expect(certsFor({ routes: [cert('ielts', 6), { kind: 'own_exam', proof: sure() }, cert('topik', 3)] })).toEqual([{ test: 'ielts', min: 6 }, { test: 'topik', min: 3 }]);
   });
 
-  // Nor does it look at the major a student picks: one with a day or a score of its own is a route of its own.
-  it.each<[string, string, Partial<Record<TestKey, number>>, 'its own day'?]>([
-    ['york', 'Schulich School of Business', { ielts: 7, duolingo: 130 }, 'its own day'], ['york', 'Engineering (Lassonde)', { ielts: 6.5 }, 'its own day'],
-    ['york', 'Design', { ielts: 6.5 }, 'its own day'], ['york', 'Nursing', { ielts: 7, duolingo: 130 }],
-    ['memorial', 'Nursing (BScN)', {}, 'its own day'], ['memorial', 'Music', {}, 'its own day'], ['memorial', 'Commerce (co-op)', {}, 'its own day'], ['memorial', 'Engineering', {}, 'its own day'],
-    ['ubc', 'Nursing', {}, 'its own day'], ['ubc', 'Computer Science (MSc)', { ielts: 7 }], ['ubc', 'English (MA)', { ielts: 7.5 }],
-    ['asu', 'Software Engineering', { ielts: 6.5, toefl: 79, duolingo: 105 }], ['asu', 'Nursing', { ielts: 6.5 }], ['asu', 'Journalism and Mass Communication', { ielts: 7, toefl: 100, duolingo: 120 }],
-    ['asu', 'Computer Science', {}, 'its own day'], ['asu', 'Data Science, Analytics and Engineering', {}, 'its own day'], ['asu', 'Information Systems Management', {}, 'its own day'],
-    ['masaryk', 'English Language for Education', {}, 'its own day'], ['latvia', 'English Studies', { ielts: 7, toefl: 100 }],
-    ['debrecen', 'English and American Studies BA', { ielts: 6 }], ['debrecen', 'English Studies MA', { ielts: 7 }], ['debrecen', 'Instruction of English as a Foreign Language MA', { ielts: 8 }],
-    ['hanyang', 'International Studies', { ielts: 6.5, toefl: 89 }], ['woosong', 'Nursing', { topik: 5 }], ['soongsil', 'Film Arts', { topik: 4 }],
-    ['snu', 'Business Administration', { topik: 6 }], ['pusan', 'Psychology', { topik: 5 }], ['kyungpook', 'Media and Communication', { topik: 5 }], ['kyungpook', 'Computer Science and Engineering', { topik: 4 }],
-    ['gachon', 'Tourism', { topik: 4 }], ['chungang', 'Medicine', { topik: 6 }], ['chonnam', 'Culture and Tourism Management (Yeosu Campus)', { topik: 2 }], ['inha', 'Nursing', { topik: 3 }, 'its own day'],
-    ['hertfordshire', 'Physiotherapy', { ielts: 7 }], ['hertfordshire', 'Medicine (MBBS)', { ielts: 7 }, 'its own day'], ['hertfordshire', 'Social Work', { ielts: 7 }], ['berea', 'Nursing', { toefl: 83 }],
-  ])('%s: %s has a route of its own', (slug, major, scores, day) => {
-    const { programs } = all.find((x) => x.u.slug === slug)!.u;
-    const own = programs.filter((p) => p.majors?.includes(major) && programs.some((g) => p.code.startsWith(`${g.code}-`)));
-    expect(own).toHaveLength(1);
-    expect(Object.fromEntries(own[0].tests.map((t) => [t.test, t.min]))).toMatchObject(scores);
-    const days = (p: Program) => p.intakes.map((i) => `${i.term} ${i.close}`);
-    if (day) expect(days(own[0])).not.toEqual(days(programs.find((g) => own[0].code.startsWith(`${g.code}-`))!));
+  it('a price', () => {
+    expect(tuitionOf({ fees: [fee({ kind: 'dormitory' }), fee({ min: 100 })] })).toMatchObject({ kind: 'tuition', min: 100, max: 100 });
+    expect(tuitionOf({ fees: [fee({ min: 100, max: 150 })] })).toMatchObject({ min: 100, max: 150 });
+    const applying = (min: number | null) => applicationFee({ fees: [fee({ kind: 'application', min, per: 'once' })] });
+    expect([applying(0)?.amount, applying(70)?.amount, applying(null)]).toEqual([0, 70, null]);
+    expect([tuitionOf({ fees: [fee({ min: null })] }), tuitionOf({ fees: [] }), applicationFee({ fees: [fee()] })]).toEqual([null, null, null]);
   });
+
+  it('an average: of several scales the hardest one counts', () => {
+    expect(gradeNeeded({ '100': 70 })).toBe(70);
+    expect(gradeNeeded({ '100': 70, '4.5': 4 })).toBeGreaterThan(80);
+    expect(gradeNeeded({})).toBeNull();
+  });
+});
+
+it('recognised is only who stands in the register, confirmed, and still today', () => {
+  const [said] = university().accreditations;
+  const by = (...list: Partial<typeof said>[]) => accredited({ accreditations: list.map((a) => ({ ...said, ...a })) }, TODAY)?.body;
+  expect(by({ body: 'Ministry' })).toBe('Ministry');
+  expect(by({ until: TODAY, body: 'Ministry' })).toBe('Ministry');
+  expect(by({ until: '2026-12-21' })).toBeUndefined();
+  for (const state of ['unknown', 'outdated'] as const) expect(by({ proof: { ...sure(), state } })).toBeUndefined();
+  expect(by({ until: '2026-12-21', body: 'Old' }, { until: '2030-01-01', body: 'New' })).toBe('New');
+  expect(by()).toBeUndefined();
 });

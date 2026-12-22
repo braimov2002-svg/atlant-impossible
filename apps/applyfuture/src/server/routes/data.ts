@@ -6,9 +6,12 @@ import { tashkentToday } from '../../shared/dates';
 import { cleanFact, cleanInstitution, cleanSource, columnsOf, INSTITUTION_FIELDS, spec, TABLES, toColumns, type FactRow, type FactTable, type Raw } from '../../shared/facts';
 import { CITIZENSHIPS, CURRENCIES } from '../../shared/names';
 import { REPORT_PARTS, type DataCountry, type DataDesk, type DataGroup, type DataLine, type DataReport, type FactRef, type FactsDone } from '../../shared/types';
+import { refreshDrafts } from '../apps';
 import { adminOnly, staffOnly } from '../auth';
-import { activeStmt, blocksOf, changeRow, detail, FACTS, factOf, OLD, parentOf, placesOf, queueStmt, renew, touch, visaOf, whole, type FactDb } from '../catalog';
-import { all, bad, badWith, body, first, idOf, link, longText, need, paramId, parse, stmt, text, type Ctx, type Env, type P } from '../db';
+import {
+  activeStmt, blocksOf, changeRow, detail, FACTS, factOf, LATER, lift, LOOK, OLD, packs, parentOf, placesOf, queueStmt, renew, stopWhen, touch, unchanged, visaOf, wasStopped, whole, type FactDb,
+} from '../catalog';
+import { all, bad, badWith, body, first, idOf, later, link, longText, need, paramId, parse, stmt, text, type Ctx, type Env, type P } from '../db';
 import { draftFile, importDraft } from '../drafts';
 import { deliver, noticesFor, noticeStmt } from '../notices';
 import { pageOf } from './staff';
@@ -16,6 +19,8 @@ import { pageOf } from './staff';
 const app = new Hono<Env>();
 app.use(staffOnly);
 
+/** The code of a country as it stands in the table: nothing is guessed from what only looks like one. */
+const codeOf = (v: unknown) => (typeof v === 'string' ? v : '');
 const tableOf = (v: unknown): FactTable => (typeof v === 'string' && Object.hasOwn(TABLES, v) ? (v as FactTable) : bad('not_found', 404));
 
 interface Line {
@@ -29,36 +34,29 @@ interface Line {
   after?: object | null;
   note?: string;
 }
-/** Who did what, and what stood there before and after. All lines in one statement. */
-const logLines = (c: Ctx, lines: Line[]) =>
-  stmt(
+/** Who did what, and what stood there before and after. Many lines in few statements. */
+const logLines = (c: Ctx, lines: Line[], where = '') =>
+  packs(lines).map((part) => stmt(
     c.env.DB,
     `INSERT INTO verification_log (user_id, country, institution_id, table_name, row_id, action, source_id, before, after, note)
      SELECT ?, j.value ->> 'country', j.value ->> 'institution', j.value ->> 'table', j.value ->> 'row_id', j.value ->> 'action', j.value ->> 'source', j.value ->> 'before', j.value ->> 'after', coalesce(j.value ->> 'note', '')
-       FROM json_each(?) j`,
-    c.get('user').id, JSON.stringify(lines),
-  );
-/** Stops the whole batch when these rows are no longer what the page showed: a table name is never NULL. */
-const unchanged = (db: D1Database, table: string, refs: { id: number; was: string }[]) =>
-  stmt(
-    db,
-    `INSERT INTO verification_log (table_name, action) SELECT NULL, 'edit'
-      WHERE (SELECT count(*) FROM ${table} f JOIN json_each(?1) j ON f.id = j.value ->> 'id' AND f.updated_at = j.value ->> 'was') <> ?2`,
-    JSON.stringify(refs.map(({ id, was }) => ({ id, was }))), refs.length,
-  );
-/** Runs the changes together; somebody else was quicker: 409. */
-async function together(c: Ctx, list: D1PreparedStatement[]) {
+       FROM json_each(?) j ${where}`,
+    c.get('user').id, part,
+  ));
+/** Runs the changes together; somebody else was quicker: 409. `held`: what to say when something still hangs on a row that should go. */
+async function together(c: Ctx, list: D1PreparedStatement[], held = 'changed') {
   try {
     return await c.env.DB.batch(list);
   } catch (err) {
     const msg = String(err);
-    if (/NOT NULL constraint failed: verification_log\.table_name/.test(msg)) bad('changed', 409);
+    if (wasStopped(err)) bad('changed', 409);
     if (/UNIQUE constraint failed: institutions\.slug/.test(msg)) bad('slug_taken', 409);
     // Two at once wanted to put a draft beside the same row.
     if (/UNIQUE constraint failed: \w+\.replaces_id/.test(msg)) bad('changed', 409);
     if (/UNIQUE constraint failed: programs/.test(msg)) bad('code_taken', 409);
+    if (/UNIQUE constraint failed: countries/.test(msg)) bad('country_twice', 409);
     if (/UNIQUE constraint failed.*sources/.test(msg)) bad('source_twice', 409);
-    if (/FOREIGN KEY constraint failed/.test(msg)) bad('in_use', 409);
+    if (/FOREIGN KEY constraint failed/.test(msg)) bad(held, 409);
     throw err;
   }
 }
@@ -71,14 +69,10 @@ type CountryDb = Record<'code' | 'name_en' | 'name_uz' | 'name_ru' | 'currency' 
 const countries = async (db: D1Database, where = '1 = 1', ...p: P[]): Promise<DataCountry[]> =>
   (await all<CountryDb>(
     db,
-    `SELECT c.*, count(i.id) AS institutions, count(i.id) FILTER (WHERE i.state = 'published') AS published, coalesce(sum(i.active), 0) AS active, coalesce(sum(n.programs), 0) AS programs,
-            coalesce(sum(n.confirmed), 0) AS confirmed, coalesce(sum(n.drafts), 0) + (SELECT count(*) FROM country_visa_rules v WHERE v.country = c.code AND v.state = 'draft') AS drafts,
+    `SELECT c.*, count(i.id) AS institutions, count(i.id) FILTER (WHERE i.state = 'published') AS published, coalesce(sum(i.active), 0) AS active, coalesce(sum(i.programs), 0) AS programs,
+            coalesce(sum(i.confirmed), 0) AS confirmed, coalesce(sum(i.drafts), 0) + (SELECT count(*) FROM country_visa_rules v WHERE v.country = c.code AND v.state = 'draft') AS drafts,
             (SELECT count(*) FROM country_watch w WHERE w.country = c.code) AS watching
-       FROM countries c LEFT JOIN institutions i ON i.country = c.code
-       LEFT JOIN (SELECT f.institution_id, count(*) FILTER (WHERE f.state = 'draft') AS drafts, count(*) FILTER (WHERE f.tbl = 'programs' AND r.replaces_id IS NULL) AS programs,
-                         count(*) FILTER (WHERE f.tbl = 'programs' AND r.replaces_id IS NULL AND f.state <> 'draft') AS confirmed
-                    FROM ${FACTS} f LEFT JOIN programs r ON f.tbl = 'programs' AND r.id = f.id GROUP BY 1) n ON n.institution_id = i.id
-      WHERE ${where} GROUP BY c.code ORDER BY c.wave, c.name_en`,
+       FROM countries c LEFT JOIN institutions i ON i.country = c.code WHERE ${where} GROUP BY c.code ORDER BY c.wave, c.name_en`,
     ...p,
   )).map((r) => ({
     code: r.code, name: { uz: r.name_uz, ru: r.name_ru, en: r.name_en }, currency: r.currency as DataCountry['currency'], zone: r.time_zone, wave: r.wave, state: r.state as DataCountry['state'],
@@ -91,17 +85,22 @@ app.get('/', async (c) => {
   return c.json({ countries: list, queue: queue! } satisfies DataDesk);
 });
 
+/** So many institutions come up at once, the most urgent ones; the next follow when these are done. */
+const AT_ONCE = 20;
 app.get('/queue', async (c) => {
   const db = c.env.DB;
   const old = c.req.query('kind') === 'old';
   const country = c.req.query('country') ?? '';
-  const rows = (where: string) =>
-    `SELECT i.id, i.slug, i.name, coalesce(i.country, f.country) AS country, f.source_id, s.url, s.title, s.kind, count(*) AS rows, min(f.checked_at) AS checked_at
-       FROM ${where} LEFT JOIN sources s ON s.id = f.source_id WHERE ${old ? OLD('f', true) : `f.state = 'draft'`} AND (?1 = '' OR coalesce(i.country, f.country) = ?1) GROUP BY i.id, 4, f.source_id`;
+  // The plus keeps SQLite from going through everything in this state, of whichever institution.
+  const rows = (from: string, country: string, where: string, days?: string) =>
+    `SELECT i.id, i.slug, i.name, ${country} AS country, f.source_id, s.url, s.title, s.kind, count(*) AS rows, min(f.checked_at) AS checked_at
+       FROM ${from} LEFT JOIN sources s ON s.id = f.source_id WHERE ${old ? OLD('+f', days) : `+f.state = 'draft'`} AND ${where} GROUP BY i.id, 4, f.source_id`;
   const list = await all<{ id: number | null; slug: string; name: string; country: string; source_id: number | null; url: string; title: string; kind: 'official'; rows: number; checked_at: string | null }>(
     db,
-    `SELECT * FROM (${rows(`(SELECT *, '' AS country FROM ${FACTS}) f JOIN institutions i ON i.id = f.institution_id`)}
-      UNION ALL ${rows(`(SELECT *, '' AS term FROM country_visa_rules) f LEFT JOIN institutions i ON 0`)})
+    `SELECT * FROM (${rows(
+      `${FACTS} f JOIN institutions i ON i.id = f.institution_id`, 'i.country',
+      `f.institution_id IN (SELECT id FROM institutions WHERE ${old ? 'old' : 'drafts'} > 0 AND (?1 = '' OR country = ?1) ORDER BY ${old ? 'checked_at, ' : ''}country, name LIMIT ${AT_ONCE})`,
+    )} UNION ALL ${rows('country_visa_rules f LEFT JOIN institutions i ON 0', 'f.country', `(?1 = '' OR f.country = ?1)`, '0')})
       ORDER BY ${old ? 'checked_at, ' : ''}country, name, source_id LIMIT 500`,
     country,
   );
@@ -117,14 +116,16 @@ const LINES = 100;
 app.get('/log', async (c) => {
   const q = (k: string) => c.req.query(k) ?? '';
   const where = [q('institution') && 'l.institution_id = ?', q('country') && 'l.country = ?', q('before') && 'l.id < ?'].filter(Boolean).join(' AND ');
-  const rows = await all<Omit<DataLine, 'source' | 'before' | 'after'> & { url: string | null; title: string | null; before: string | null; after: string | null }>(
+  const rows = await all<Omit<DataLine, 'source' | 'institution' | 'before' | 'after'> & { institution_id: number | null; institution: string | null; url: string | null; title: string | null; before: string | null; after: string | null }>(
     c.env.DB,
-    `SELECT l.id, l.at, u.name AS "by", l.action, l.table_name AS "table", l.row_id, l.note, l.before, l.after, s.url, s.title
-       FROM verification_log l LEFT JOIN users u ON u.id = l.user_id LEFT JOIN sources s ON s.id = l.source_id ${where && `WHERE ${where}`} ORDER BY l.id DESC LIMIT ${LINES + 1}`,
+    `SELECT l.id, l.at, u.name AS "by", l.action, l.table_name AS "table", l.row_id, l.country, i.id AS institution_id, i.name AS institution, l.note, ${['before', 'after'].map((k) => `CASE WHEN length(l.${k}) < 20000 THEN l.${k} END AS ${k}`).join(', ')}, s.url, s.title
+       FROM verification_log l LEFT JOIN users u ON u.id = l.user_id LEFT JOIN institutions i ON i.id = l.institution_id LEFT JOIN sources s ON s.id = l.source_id ${where && `WHERE ${where}`} ORDER BY l.id DESC LIMIT ${LINES + 1}`,
     ...[q('institution') && idOf(q('institution')), q('country'), q('before') && idOf(q('before'))].filter(Boolean) as P[],
   );
   return c.json({
-    lines: rows.slice(0, LINES).map(({ url, title, before, after, ...r }): DataLine => ({ ...r, source: url ? { url, title: title ?? '' } : null, before: parse<FactRow | null>(before, null), after: parse<FactRow | null>(after, null) })),
+    lines: rows.slice(0, LINES).map(({ institution_id, institution, url, title, before, after, ...r }): DataLine => ({
+      ...r, institution: institution_id ? { id: institution_id, name: institution ?? '' } : null, source: url ? { url, title: title ?? '' } : null, before: parse<FactRow | null>(before, null), after: parse<FactRow | null>(after, null),
+    })),
     more: rows.length > LINES,
   });
 });
@@ -162,16 +163,35 @@ const pick = (b: Raw): [string, P][] => {
 app.post('/countries', adminOnly, async (c) => {
   const b = await body(c);
   const code = need(b.code, 'code', 2).toUpperCase();
-  if (!Object.hasOwn(CITIZENSHIPS, code)) bad('invalid:code');
+  if (!CITIZENSHIPS.includes(code)) bad('invalid:code');
   const values = Object.fromEntries(pick({ wave: 9, state: 'soon', name_en: '', name_uz: '', name_ru: '', currency: '', zone: '', ...b }));
   if (await first(c.env.DB, 'SELECT 1 FROM countries WHERE code = ?', code)) bad('country_twice', 409);
   const keys = Object.keys(values);
   await together(c, [
     stmt(c.env.DB, `INSERT INTO countries (code, ${keys.join(', ')}) VALUES (?, ${keys.map(() => '?').join(', ')})`, code, ...Object.values(values)),
-    logLines(c, [{ action: 'create', table: 'countries', country: code, after: values }]),
+    ...logLines(c, [{ action: 'create', table: 'countries', country: code, after: values }]),
   ]);
   return c.json({ ok: true });
 });
+
+/** To whoever waits for a country: it is open and there is an institution to see. Then they wait no longer: should it close once more, they can ask again. */
+const openedFor = (db: D1Database, code: string) => [
+  noticesFor(
+    db,
+    {
+      kind: 'country_open', params: `'name', CASE u.lang WHEN 'uz' THEN k.name_uz WHEN 'ru' THEN k.name_ru ELSE k.name_en END`, link: `'/study?country=' || k.code`, once: `k.code || ':' || u.id || ':' || w.created_at`,
+      from: `country_watch w JOIN countries k ON k.code = w.country AND k.state = 'open' JOIN users u ON u.id = w.user_id AND u.active = 1
+        WHERE w.country = ? AND EXISTS (SELECT 1 FROM institutions i WHERE i.country = k.code AND i.active = 1)`,
+    },
+    code,
+  ),
+  stmt(db, 'DELETE FROM country_watch WHERE country = ?1 AND EXISTS (SELECT 1 FROM institutions WHERE country = ?1 AND active = 1)', code),
+];
+/** The same once an institution there may have become visible. */
+async function tellOpened(c: Ctx, code: string) {
+  const [told] = await c.env.DB.batch<{ user_id: number }>(openedFor(c.env.DB, code));
+  if (told.results.length) await deliver(c, told.results.map((r) => r.user_id));
+}
 
 app.patch('/countries/:code', adminOnly, async (c) => {
   const db = c.env.DB;
@@ -179,30 +199,25 @@ app.patch('/countries/:code', adminOnly, async (c) => {
   const b = await body(c);
   const now = await first<CountryDb>(db, 'SELECT * FROM countries WHERE code = ?', code);
   if (!now) return bad('not_found', 404);
-  if (typeof b.was === 'string' && b.was !== now.updated_at) bad('changed', 409);
+  const was = need(b.was, 'was', 30);
+  if (was !== now.updated_at) bad('changed', 409);
   const values = pick(b);
   if (!values.length) return c.json({ ok: true });
   const listed = values.some(([k]) => k.startsWith('list_'));
-  const opens = values.some(([k, v]) => k === 'state' && v === 'open') && now.state !== 'open';
+  const turns = values.find(([k, v]) => k === 'state' && v !== now.state);
+  const opens = turns?.[1] === 'open';
   const done = await together(c, [
+    stopWhen(db, '(SELECT updated_at FROM countries WHERE code = ?) IS NOT ?', code, was),
     stmt(
-      db, `UPDATE countries SET ${values.map(([k]) => `${k} = ?`).join(', ')}, updated_at = datetime('now')${listed ? ', list_checked_at = ?, list_checked_by = ?' : ''} WHERE code = ?`,
+      db, `UPDATE countries SET ${values.map(([k]) => `${k} = ?`).join(', ')}, updated_at = ${LATER}${listed ? ', list_checked_at = ?, list_checked_by = ?' : ''} WHERE code = ?`,
       ...values.map(([, v]) => v), ...(listed ? [tashkentToday(), c.get('user').id] : []), code,
     ),
     activeStmt(db, 'country = ?', code),
-    logLines(c, [{ action: 'edit', table: 'countries', country: code, before: Object.fromEntries(values.map(([k]) => [k, (now as unknown as Record<string, P>)[k]])), after: Object.fromEntries(values) }]),
-    ...(opens
-      ? [noticesFor(
-          db,
-          {
-            kind: 'country_open', params: `'name', CASE u.lang WHEN 'uz' THEN k.name_uz WHEN 'ru' THEN k.name_ru ELSE k.name_en END`, link: `'/study?country=' || k.code`, once: `k.code || ':' || u.id`,
-            from: `country_watch w JOIN countries k ON k.code = w.country JOIN users u ON u.id = w.user_id AND u.active = 1 WHERE w.country = ?`,
-          },
-          code,
-        )]
-      : []),
+    ...logLines(c, [{ action: 'edit', table: 'countries', country: code, before: Object.fromEntries(values.map(([k]) => [k, (now as unknown as Record<string, P>)[k]])), after: Object.fromEntries(values) }]),
+    ...(opens ? openedFor(db, code) : []),
   ]);
-  if (opens) await deliver(c, (done.at(-1)!.results as { user_id: number }[]).map((r) => r.user_id));
+  if (opens) await deliver(c, (done.at(-2)!.results as { user_id: number }[]).map((r) => r.user_id));
+  if (turns) await follow(c);
   return c.json({ ok: true });
 });
 
@@ -250,15 +265,17 @@ app.patch('/institutions/:id', async (c) => {
   const b = await body(c);
   const w = await whole(db, id);
   if (!w) return bad('not_found', 404);
-  if (typeof b.was === 'string' && b.was !== w.updated_at) bad('changed', 409);
+  const was = need(b.was, 'was', 30);
+  if (was !== w.updated_at) bad('changed', 409);
   const before = Object.fromEntries(placeRow({}, w.record.institution as unknown as Raw));
   const row = placeRow(b, w.record.institution as unknown as Raw).filter(([k, v]) => before[k] !== v);
   // Links to it are out in the world once it has been published, and its country is where it is.
   if (row.some(([k]) => k === 'country' || (k === 'slug' && w.published_at))) bad('fixed_field', 409);
   if (row.length) {
     await together(c, [
-      stmt(db, `UPDATE institutions SET ${row.map(([k]) => `${k} = ?`).join(', ')}, rev = rev + 1, updated_at = datetime('now') WHERE id = ?`, ...row.map(([, v]) => v), id),
-      logLines(c, [{ action: 'edit', table: 'institutions', row_id: id, institution: id, country: w.record.institution.country, before: Object.fromEntries(row.map(([k]) => [k, before[k]])), after: Object.fromEntries(row) }]),
+      unchanged(db, 'institutions', [{ id, was }]),
+      stmt(db, `UPDATE institutions SET ${row.map(([k]) => `${k} = ?`).join(', ')}, rev = rev + 1, updated_at = ${LATER} WHERE id = ?`, ...row.map(([, v]) => v), id),
+      ...logLines(c, [{ action: 'edit', table: 'institutions', row_id: id, institution: id, country: w.record.institution.country, before: Object.fromEntries(row.map(([k]) => [k, before[k]])), after: Object.fromEntries(row) }]),
     ]);
     await renew(db, id);
   }
@@ -276,12 +293,15 @@ app.post('/institutions/:id/state', adminOnly, async (c) => {
   await together(c, [
     stmt(
       db, `UPDATE institutions SET state = ?1, published_at = CASE ?1 WHEN 'published' THEN coalesce(published_at, datetime('now')) ELSE published_at END, published_by = CASE ?1 WHEN 'published' THEN ?2 ELSE published_by END,
-              rev = rev + 1, updated_at = datetime('now') WHERE id = ?3`,
+              rev = rev + 1, updated_at = ${LATER} WHERE id = ?3 AND state <> ?1`,
       state as string, c.get('user').id, id,
     ),
-    logLines(c, [{ action: state === 'published' ? 'publish' : 'hide', table: 'institutions', row_id: id, institution: id, country: w.record.institution.country }]),
+    // Asked twice, it is done once.
+    ...logLines(c, [{ action: state === 'published' ? 'publish' : 'hide', table: 'institutions', row_id: id, institution: id, country: w.record.institution.country }], 'WHERE changes() = 1'),
   ]);
   await renew(db, id);
+  await follow(c, id);
+  if (state === 'published') await tellOpened(c, w.record.institution.country);
   return c.json({ ok: true });
 });
 /** Applications hold on to their institution: such a one can only be hidden. */
@@ -290,10 +310,16 @@ app.delete('/institutions/:id', adminOnly, async (c) => {
   const id = paramId(c);
   const w = await whole(db, id);
   if (!w) return bad('not_found', 404);
+  const { country, slug } = w.record.institution;
+  const { programs, ...rest } = draftFile(w);
   await together(c, [
-    logLines(c, [{ action: 'delete', table: 'institutions', row_id: id, country: w.record.institution.country, before: draftFile(w), note: w.record.institution.slug }]),
+    // Nobody has worked on it since: what goes is what the log keeps.
+    stopWhen(db, '(SELECT rev FROM institutions WHERE id = ?) IS NOT ?', id, w.rev),
+    ...logLines(c, [
+      { action: 'delete', table: 'institutions', row_id: id, country, before: rest, note: slug }, ...programs.map((before): Line => ({ action: 'delete', table: 'programs', country, before, note: slug })),
+    ]),
     stmt(db, 'DELETE FROM institutions WHERE id = ?', id),
-  ]);
+  ], 'in_use');
   return c.json({ ok: true });
 });
 
@@ -312,6 +338,7 @@ interface SourceDb {
   url: string;
   title: string;
   kind: string;
+  language: string | null;
 }
 const needSource = async (c: Ctx, id: number) => (await first<SourceDb>(c.env.DB, 'SELECT * FROM sources WHERE id = ?', id)) ?? bad('not_found', 404);
 function sourceRow(b: Raw) {
@@ -325,11 +352,11 @@ app.post('/sources', async (c) => {
   const row = sourceRow(b);
   const at = b.institution != null
     ? await first<{ id: number | null; country: string }>(db, 'SELECT id, country FROM institutions WHERE id = ?', idOf(b.institution))
-    : await first<{ id: number | null; country: string }>(db, 'SELECT NULL AS id, code AS country FROM countries WHERE code = ?', text(b.country, 2));
+    : await first<{ id: number | null; country: string }>(db, 'SELECT NULL AS id, code AS country FROM countries WHERE code = ?', codeOf(b.country));
   if (!at) return bad('not_found', 404);
   const [res] = await together(c, [
     stmt(db, `INSERT INTO sources (institution_id, country, url, title, kind, language, seen_at) VALUES (?, ?, ?, ?, ?, ?, ?)`, at.id, at.country, row.url, row.title, row.kind, row.language, tashkentToday()),
-    logLines(c, [{ action: 'create', table: 'sources', institution: at.id, country: at.country, after: row }]),
+    ...logLines(c, [{ action: 'create', table: 'sources', institution: at.id, country: at.country, after: row }]),
   ]);
   return c.json({ id: res.meta.last_row_id });
 });
@@ -337,15 +364,17 @@ app.patch('/sources/:id', async (c) => {
   const db = c.env.DB;
   const s = await needSource(c, paramId(c));
   const row = sourceRow({ ...s, ...(await body(c)) });
-  if (row.url !== s.url || row.kind !== s.kind) {
-    // What was confirmed was compared with that very page: another page is another source.
-    const tables = s.institution_id ? FACTS : `(SELECT source_id, state FROM country_visa_rules)`;
-    if (await first(db, `SELECT 1 FROM ${tables} f WHERE f.source_id = ? AND f.state <> 'draft' LIMIT 1`, s.id)) bad('source_in_use', 409);
-  }
+  const other = row.url !== s.url || row.kind !== s.kind;
+  // What was confirmed was compared with that very page: another page is another source.
+  const used = `EXISTS (SELECT 1 FROM ${s.institution_id ? FACTS : `(SELECT source_id, state FROM country_visa_rules)`} f WHERE f.source_id = ? AND f.state <> 'draft')`;
+  if (other && (await first(db, `SELECT 1 WHERE ${used}`, s.id))) bad('source_in_use', 409);
   await together(c, [
+    stopWhen(db, 'NOT EXISTS (SELECT 1 FROM sources WHERE id = ? AND url = ? AND title = ? AND kind = ? AND language IS ?)', s.id, s.url, s.title, s.kind, s.language),
+    ...(other ? [stopWhen(db, used, s.id)] : []),
     stmt(db, 'UPDATE sources SET url = ?, title = ?, kind = ?, language = ? WHERE id = ?', row.url, row.title, row.kind, row.language, s.id),
-    logLines(c, [{ action: 'edit', table: 'sources', row_id: s.id, source: s.id, institution: s.institution_id, country: s.country, before: { url: s.url, title: s.title, kind: s.kind }, after: { url: row.url, title: row.title, kind: row.kind } }]),
-    ...(s.institution_id ? [touch(db, s.institution_id)] : []),
+    ...logLines(c, [{ action: 'edit', table: 'sources', row_id: s.id, source: s.id, institution: s.institution_id, country: s.country, before: { url: s.url, title: s.title, kind: s.kind }, after: { url: row.url, title: row.title, kind: row.kind } }]),
+    // Students read its title, of a country's page in the head of the catalog.
+    s.institution_id ? touch(db, s.institution_id) : stmt(db, `UPDATE countries SET updated_at = ${LATER} WHERE code = ?`, s.country),
   ]);
   if (s.institution_id) await renew(db, s.institution_id);
   return c.json({ ok: true });
@@ -353,44 +382,52 @@ app.patch('/sources/:id', async (c) => {
 app.delete('/sources/:id', async (c) => {
   const s = await needSource(c, paramId(c));
   await together(c, [
-    logLines(c, [{ action: 'delete', table: 'sources', institution: s.institution_id, country: s.country, before: { url: s.url, title: s.title, kind: s.kind } }]),
-    // One that a fact is taken from stays: the tables refuse, `in_use`.
+    ...logLines(c, [{ action: 'delete', table: 'sources', institution: s.institution_id, country: s.country, before: { url: s.url, title: s.title, kind: s.kind } }]),
+    // One that a fact is taken from stays: the tables refuse.
     stmt(c.env.DB, 'DELETE FROM sources WHERE id = ?', s.id),
-  ]);
+  ], 'source_in_use');
   return c.json({ ok: true });
 });
-/** "I am looking at that page now." */
+/** "I am looking at that page now", at the address it has now: should it get another one, that is another page. */
 app.post('/sources/:id/open', async (c) => {
   const s = await needSource(c, paramId(c));
   const row = await first<{ at: string }>(
-    c.env.DB, `INSERT INTO verification_log (user_id, country, institution_id, table_name, row_id, action, source_id) VALUES (?, ?, ?, 'sources', ?4, 'open', ?4) RETURNING at`,
-    c.get('user').id, s.country, s.institution_id, s.id,
+    c.env.DB, `INSERT INTO verification_log (user_id, country, institution_id, table_name, row_id, action, source_id, note) VALUES (?, ?, ?, 'sources', ?4, 'open', ?4, ?) RETURNING at`,
+    c.get('user').id, s.country, s.institution_id, s.id, s.url,
   );
   return c.json({ opened_at: row!.at });
 });
 
 // --- facts ------------------------------------------------------------------------
 
-type Loaded = FactDb & { place: number | null; land: string; source_kind: string | null; opened: number };
+type Loaded = FactDb & { place: number | null; land: string; program: string | null; source_kind: string | null; source_url: string | null; opened: number };
 /** Rows of one table with where they belong, and whether I have opened their source within the last day. */
 const load = (c: Ctx, table: FactTable, ids: number[]) => {
   const { parent } = spec(table);
   const [where, from] =
-    parent === 'country' ? ['NULL AS place, f.country AS land', '']
-    : parent === 'institution' ? ['i.id AS place, i.country AS land', 'JOIN institutions i ON i.id = f.institution_id']
-    : ['i.id AS place, i.country AS land', 'JOIN programs p ON p.id = f.program_id JOIN institutions i ON i.id = p.institution_id'];
+    parent === 'country' ? ['NULL AS place, f.country AS land, NULL AS program', '']
+    : parent === 'institution' ? ['i.id AS place, i.country AS land, NULL AS program', 'JOIN institutions i ON i.id = f.institution_id']
+    : ['i.id AS place, i.country AS land, p.code AS program', 'JOIN programs p ON p.id = f.program_id JOIN institutions i ON i.id = p.institution_id'];
   return stmt(
     c.env.DB,
-    `SELECT f.*, NULL AS checker, ${where}, s.kind AS source_kind, EXISTS (SELECT 1 FROM verification_log l WHERE l.action = 'open' AND l.user_id = ?1 AND l.source_id = f.source_id AND l.at > datetime('now', '-1 day')) AS opened
+    `SELECT f.*, NULL AS checker, ${where}, s.kind AS source_kind, s.url AS source_url, EXISTS (SELECT 1 ${LOOK}) AS opened
        FROM ${table} f ${from} LEFT JOIN sources s ON s.id = f.source_id WHERE f.id IN (SELECT value FROM json_each(?2))`,
     c.get('user').id, JSON.stringify(ids),
   );
 };
+/** Where a row belongs, for its line in the log: a fact of a programme is noted with the programme's code (drafts.ts looks for it). */
+const at = (r: Loaded) => ({ institution: r.place, country: r.land, note: r.program ?? '' });
 const one = async (c: Ctx, table: FactTable, id: number) => (await load(c, table, [id]).first<Loaded>()) ?? bad('not_found', 404);
-/** Makes the change and puts the document of the institution together anew. */
-async function change(c: Ctx, place: number | null, list: D1PreparedStatement[]) {
+/** Applications follow the catalog. Those that go on to another start: their students hear of it right away. */
+const follow = (c: Ctx, id?: number) => later(c, refreshDrafts(c.env, id).then((told) => (told.length ? deliver(c, told) : null)));
+/** Makes the change and puts the document of the institution together anew. `seen`: it is more than a draft that changes. */
+async function change(c: Ctx, place: number | null, list: D1PreparedStatement[], seen = false) {
   const done = await together(c, [...list, ...(place ? [touch(c.env.DB, place)] : [])]);
-  if (place) await renew(c.env.DB, place);
+  const now = place ? await renew(c.env.DB, place) : null;
+  if (place && now && seen) {
+    await follow(c, place);
+    await tellOpened(c, now.whole.record.institution.country);
+  }
   return done;
 }
 function factRow(table: FactTable, v: unknown): FactRow {
@@ -410,23 +447,31 @@ app.post('/facts/:table', async (c) => {
   const db = c.env.DB;
   const table = tableOf(c.req.param('table'));
   const b = await body(c);
-  const { parent } = spec(table);
-  const at = await first<{ place: number | null; land: string }>(
+  const kind = spec(table).parent;
+  const parent = kind === 'country' ? codeOf(b.parent) : idOf(b.parent);
+  const to = await first<{ place: number | null; land: string }>(
     db,
-    parent === 'country' ? 'SELECT NULL AS place, code AS land FROM countries WHERE code = ?'
-    : parent === 'institution' ? 'SELECT id AS place, country AS land FROM institutions WHERE id = ?'
+    kind === 'country' ? 'SELECT NULL AS place, code AS land FROM countries WHERE code = ?'
+    : kind === 'institution' ? 'SELECT id AS place, country AS land FROM institutions WHERE id = ?'
     : 'SELECT i.id AS place, i.country AS land FROM programs p JOIN institutions i ON i.id = p.institution_id WHERE p.id = ? AND p.replaces_id IS NULL',
-    parent === 'country' ? text(b.parent, 2) : idOf(b.parent),
+    parent,
   );
-  if (!at) return bad('not_found', 404);
+  if (!to) return bad('not_found', 404);
   const row = factRow(table, b.row);
-  const source = await sourceFor(c, b.source_id, at.place, at.land);
-  const cols = columnsOf(table);
-  const [res] = await change(c, at.place, [
-    stmt(db, `INSERT INTO ${table} (${parentOf(table)}, source_id, ${cols.join(', ')}) VALUES (?, ?, ${cols.map(() => '?').join(', ')})`, b.parent as P, source, ...toColumns(table, row)),
-    stmt(db, `INSERT INTO verification_log (user_id, country, institution_id, table_name, row_id, action, source_id, after) VALUES (?, ?, ?, ?, last_insert_rowid(), 'create', ?, ?)`, c.get('user').id, at.land, at.place, table, source, JSON.stringify(row)),
+  const source = await sourceFor(c, b.source_id, to.place, to.land);
+  const cols = [parentOf(table), 'source_id', ...columnsOf(table)];
+  const values = [parent, source, ...toColumns(table, row)];
+  // Sent twice, it is there once: the second is told the number of the first.
+  const same = `SELECT id FROM ${table} WHERE ${cols.map((k, n) => `${k} IS ?${n + 1}`).join(' AND ')} AND replaces_id IS NULL`;
+  const [, , there] = await change(c, to.place, [
+    stmt(db, `INSERT INTO ${table} (${cols.join(', ')}) SELECT ${cols.map((_, n) => `?${n + 1}`).join(', ')} WHERE NOT EXISTS (${same})`, ...values),
+    stmt(
+      db, `INSERT INTO verification_log (user_id, country, institution_id, table_name, row_id, action, source_id, after) SELECT ?, ?, ?, ?, last_insert_rowid(), 'create', ?, ? WHERE changes() = 1`,
+      c.get('user').id, to.land, to.place, table, source, JSON.stringify(row),
+    ),
+    stmt(db, same, ...values),
   ]);
-  return c.json({ id: res.meta.last_row_id });
+  return c.json({ id: (there.results as { id: number }[])[0].id });
 });
 
 app.put('/facts/:table/:id', async (c) => {
@@ -439,27 +484,33 @@ app.put('/facts/:table/:id', async (c) => {
   if (was !== now.updated_at) bad('changed', 409);
   const row = factRow(table, b.row);
   const source = await sourceFor(c, b.source_id, now.place, now.land);
-  const before = factOf(table, now, tashkentToday()).row;
+  const today = tashkentToday();
+  const before = factOf(table, now, today).row;
   // Applications and links find a programme by its code.
   if (table === 'programs' && row.code !== before.code && (now.state !== 'draft' || now.replaces_id)) badWith('invalid_fact', 400, { problems: ['code:fixed'] });
-  const line = (row_id: number): Line => ({ action: 'edit', table, row_id, institution: now.place, country: now.land, source, before, after: row });
+  const line = (row_id: number, old = before): Line => ({ action: 'edit', table, row_id, source, before: old, after: row, ...at(now) });
   if (now.state === 'draft') {
-    await change(c, now.place, [unchanged(db, table, [{ id, was }]), changeRow(db, table, id, row, source), logLines(c, [line(id)])]);
+    await change(c, now.place, [
+      unchanged(db, table, [{ id, was }]), changeRow(db, table, id, row, source), ...(now.replaces_id ? [lift(db, table, [now.replaces_id])] : []), ...logLines(c, [line(id)]),
+    ]);
     return c.json({ id });
   }
-  if (source === now.source_id && JSON.stringify(toColumns(table, row)) === JSON.stringify(toColumns(table, before))) return c.json({ id });
   // What students see stays as it is until somebody has confirmed the change.
-  const waiting = await first<{ id: number }>(db, `SELECT id FROM ${table} WHERE replaces_id = ?`, id);
+  const waiting = await first<FactDb>(db, `SELECT * FROM ${table} WHERE replaces_id = ?`, id);
   if (waiting) {
-    await change(c, now.place, [unchanged(db, table, [{ id, was }]), changeRow(db, table, waiting.id, row, source), logLines(c, [line(waiting.id)])]);
+    await change(c, now.place, [
+      unchanged(db, table, [{ id, was }, { id: waiting.id, was: waiting.updated_at }]), changeRow(db, table, waiting.id, row, source), lift(db, table, [id]), ...logLines(c, [line(waiting.id, factOf(table, waiting, today).row)]),
+    ]);
     return c.json({ id: waiting.id });
   }
+  if (source === now.source_id && JSON.stringify(toColumns(table, row)) === JSON.stringify(toColumns(table, before))) return c.json({ id });
   const cols = columnsOf(table);
   const parent = parentOf(table);
   const [, res] = await change(c, now.place, [
     unchanged(db, table, [{ id, was }]),
     stmt(db, `INSERT INTO ${table} (${parent}, source_id, replaces_id, ${cols.join(', ')}) VALUES (?, ?, ?, ${cols.map(() => '?').join(', ')})`, now[parent] as P, source, id, ...toColumns(table, row)),
-    logLines(c, [line(id)]),
+    lift(db, table, [id]),
+    ...logLines(c, [line(id)]),
   ]);
   return c.json({ id: res.meta.last_row_id });
 });
@@ -480,10 +531,11 @@ app.delete('/facts/:table/:id', async (c) => {
   await change(c, now.place, [
     unchanged(db, table, [{ id, was }]),
     // A draft that waited beside it stands for itself from now on; with a programme everything of it goes.
-    ...(table === 'programs' ? [stmt(db, 'DELETE FROM programs WHERE replaces_id = ?', id)] : [stmt(db, `UPDATE ${table} SET replaces_id = NULL WHERE replaces_id = ?`, id)]),
+    ...(table === 'programs' ? [stmt(db, 'DELETE FROM programs WHERE replaces_id = ?', id)] : [stmt(db, `UPDATE ${table} SET replaces_id = NULL, updated_at = ${LATER} WHERE replaces_id = ?`, id)]),
+    ...(now.replaces_id ? [lift(db, table, [now.replaces_id])] : []),
     stmt(db, `DELETE FROM ${table} WHERE id = ?`, id),
-    logLines(c, [{ action: 'delete', table, row_id: id, institution: now.place, country: now.land, source: now.source_id, before: factOf(table, now, tashkentToday()).row }]),
-  ]);
+    ...logLines(c, [{ action: 'delete', table, row_id: id, source: now.source_id, before: factOf(table, now, tashkentToday()).row, ...at(now) }]),
+  ], now.state !== 'draft');
   return c.json({ ok: true });
 });
 
@@ -492,7 +544,8 @@ const MOST = 50;
 async function asked(c: Ctx, may: (table: FactTable, r: Loaded) => FactsDone['refused'][number]['why'] | null) {
   const { facts } = await body(c);
   if (!Array.isArray(facts) || !facts.length || facts.length > MOST) bad('invalid:facts');
-  const refs = (facts as Raw[]).map((f): FactRef => ({ table: tableOf(f?.table), id: idOf(f?.id), was: String(f?.was ?? '') }));
+  // Named twice, it is one row.
+  const refs = [...new Map((facts as Raw[]).map((f): FactRef => ({ table: tableOf(f?.table), id: idOf(f?.id), was: text(f?.was) })).map((r) => [`${r.table}:${r.id}`, r])).values()];
   const tables = [...new Set(refs.map((r) => r.table))];
   const loaded = await c.env.DB.batch<Loaded>(tables.map((t) => load(c, t, refs.filter((r) => r.table === t).map((r) => r.id))));
   const refused: FactsDone['refused'] = [];
@@ -505,6 +558,12 @@ async function asked(c: Ctx, may: (table: FactTable, r: Loaded) => FactsDone['re
   }
   const places = new Set(good.map(({ now }) => `${now.land}:${now.place}`));
   if (places.size > 1) bad('invalid:facts');
+  // A draft takes the place of its row: that one as it was is not meant as well.
+  const taken = new Set(good.map(({ ref, now }) => `${ref.table}:${now.replaces_id}`));
+  for (const x of good.filter(({ ref }) => taken.has(`${ref.table}:${ref.id}`))) {
+    good.splice(good.indexOf(x), 1);
+    refused.push({ table: x.ref.table, id: x.ref.id, why: 'changed' });
+  }
   return { good, refused, place: good[0]?.now.place ?? null, land: good[0]?.now.land ?? '', tables: tables.filter((t) => good.some((g) => g.ref.table === t)) };
 }
 
@@ -524,6 +583,11 @@ app.post('/confirm', async (c) => {
       : [];
     const old = (g: (typeof good)[number]) => (g.now.replaces_id ? olds[tables.indexOf(g.ref.table)].results.find((r) => r.id === g.now.replaces_id) : undefined);
     await change(c, place, [
+      // The pages are the ones that were looked at.
+      stopWhen(
+        db, `EXISTS (SELECT 1 FROM json_each(?) j LEFT JOIN sources s ON s.id = j.value ->> 'id' WHERE s.url IS NOT j.value ->> 'url' OR s.kind IS NOT j.value ->> 'kind')`,
+        JSON.stringify([...new Map(good.map(({ now }) => [now.source_id, { id: now.source_id, url: now.source_url, kind: now.source_kind }])).values()]),
+      ),
       ...tables.flatMap((t) => {
         const mine = good.filter((g) => g.ref.table === t);
         const moved = JSON.stringify(mine.filter(old).map((g) => g.ref.id));
@@ -539,18 +603,18 @@ app.post('/confirm', async (c) => {
             : []),
           stmt(
             db,
-            `UPDATE ${t} SET state = CASE ${columnsOf(t).includes('term') ? `WHEN term <> '' AND term < ?1 THEN 'outdated' ` : ''}WHEN said = 0 THEN 'unknown' ELSE 'confirmed' END, checked_at = ?2, checked_by = ?3, replaces_id = NULL, updated_at = datetime('now')
+            `UPDATE ${t} SET state = CASE ${columnsOf(t).includes('term') ? `WHEN term <> '' AND term < ?1 THEN 'outdated' ` : ''}WHEN said = 0 THEN 'unknown' ELSE 'confirmed' END, checked_at = ?2, checked_by = ?3, replaces_id = NULL, updated_at = ${LATER}
               WHERE id IN (SELECT value FROM json_each(?4))`,
             today.slice(0, 7), today, c.get('user').id, final,
           ),
         ];
       }),
-      logLines(c, good.map((g) => {
+      ...logLines(c, good.map((g) => {
         const after = factOf(g.ref.table, g.now, today).row;
         const was = old(g) ?? (g.now.state === 'draft' ? undefined : g.now);
-        return { action: after.said === false ? 'unknown' : 'confirm', table: g.ref.table, row_id: old(g)?.id ?? g.ref.id, institution: place, country: land, source: g.now.source_id, before: was ? factOf(g.ref.table, was, today).row : null, after };
+        return { action: after.said === false ? 'unknown' : 'confirm', table: g.ref.table, row_id: old(g)?.id ?? g.ref.id, source: g.now.source_id, before: was ? factOf(g.ref.table, was, today).row : null, after, ...at(g.now) };
       })),
-    ]);
+    ], true);
   }
   return c.json({ done: good.length, refused } satisfies FactsDone);
 });
@@ -562,10 +626,10 @@ app.post('/outdate', async (c) => {
     await change(c, place, [
       ...tables.flatMap((t) => {
         const mine = good.filter((g) => g.ref.table === t).map((g) => g.ref);
-        return [unchanged(db, t, mine), stmt(db, `UPDATE ${t} SET state = 'outdated', updated_at = datetime('now') WHERE id IN (SELECT value FROM json_each(?))`, JSON.stringify(mine.map((r) => r.id)))];
+        return [unchanged(db, t, mine), stmt(db, `UPDATE ${t} SET state = 'outdated', updated_at = ${LATER} WHERE id IN (SELECT value FROM json_each(?))`, JSON.stringify(mine.map((r) => r.id)))];
       }),
-      logLines(c, good.map((g) => ({ action: 'outdate', table: g.ref.table, row_id: g.ref.id, institution: place, country: land, source: g.now.source_id }))),
-    ]);
+      ...logLines(c, good.map((g) => ({ action: 'outdate', table: g.ref.table, row_id: g.ref.id, source: g.now.source_id, ...at(g.now) }))),
+    ], true);
   }
   return c.json({ done: good.length, refused } satisfies FactsDone);
 });
@@ -591,9 +655,10 @@ app.post('/reports/:id', async (c) => {
   if (!r) return bad('not_found', 404);
   if (r.state !== 'open') bad('changed', 409);
   await together(c, [
+    stopWhen(db, `(SELECT state FROM reports WHERE id = ?) IS NOT 'open'`, id),
     stmt(db, `UPDATE reports SET state = ?, answer = ?, answered_by = ?, answered_at = datetime('now') WHERE id = ?`, b.state as string, answer, c.get('user').id, id),
     ...(r.user_id ? [noticeStmt(db, { to: r.user_id, kind: 'report', params: { uni: r.name, text: answer }, link: `/u/${r.slug}` })] : []),
-    logLines(c, [{ action: 'answer', table: 'reports', row_id: id, institution: r.institution_id, country: r.country, note: `${b.state}: ${answer}`.slice(0, 300) }]),
+    ...logLines(c, [{ action: 'answer', table: 'reports', row_id: id, institution: r.institution_id, country: r.country, note: `${b.state}: ${answer}`.slice(0, 300) }]),
   ]);
   if (r.user_id) await deliver(c, [r.user_id]);
   return c.json({ ok: true });

@@ -1,7 +1,8 @@
-// The questions of the profile. A field shows exactly what is typed while it is in use, and
-// afterwards what was kept of it; what is wrong is said once the field is left.
+// The typed fields of the profile and the questionnaire. A field shows exactly what is typed while
+// it is in use, and afterwards what was kept of it; what is wrong is said once the field is left.
 import { useEffect, useRef, useState, type ComponentProps, type KeyboardEvent, type ReactNode } from 'react';
 import { gradePercent, hasCyrillic, SCALE_ORDER, SCALES, type Scale, type Uni } from '../../shared/profile';
+import { instead, QUESTION_AT } from '../answers/steps';
 import { useFmt, useT } from '../context';
 import { fields, problems, type FieldPath } from '../i18n/fields';
 import { profile } from '../i18n/profile';
@@ -10,8 +11,8 @@ import { Btn, DateField, Input, Select } from '../ui/kit';
 import { save, tell, typing, useDraft, type Changes } from './draft';
 import { toLatin } from './latin';
 
-type Path = Exclude<FieldPath, 'certs' | 'no_certs' | `goals.${string}`>;
-interface Ask { at: Path; label?: ReactNode; hint?: ReactNode; optional?: boolean }
+type Path = Exclude<FieldPath, 'certs' | 'no_certs'>;
+export interface Ask { at: Path; label?: ReactNode; hint?: ReactNode; optional?: boolean }
 
 export const BLANK_UNI: Uni = { name: '', degree: '', major: '', end_year: null, finished: null, grade: null, scale: '100' };
 
@@ -21,7 +22,11 @@ function useAsk(at: Path) {
   const say = useT(problems);
   const [part, key] = at.split('.') as ['person', 'surname'];
   const value: unknown = { ...p, uni: p.uni ?? BLANK_UNI }[part][key];
-  return { name: name(at), value, wrong: found[at] && say(found[at]), change: (v: unknown) => tell({ [part]: { [key]: v } } as Changes) };
+  const change = (v: unknown) => {
+    const answer = { [part]: { [key]: v } } as Changes;
+    tell(QUESTION_AT[at] ? instead(p, QUESTION_AT[at], answer) : answer);
+  };
+  return { name: name(at), value, wrong: found[at] && say(found[at]), change };
 }
 
 /** Knows when a question is entered and left. A complaint already made stays until it is put right. */
@@ -92,6 +97,16 @@ export function Day({ at, label, hint, optional, autoComplete }: Ask & { autoCom
   );
 }
 
+/** A number with its unit: a sum in dollars, years of work. */
+export function Amount({ at, label, hint, optional, whole = true, ...rest }: Ask & Pick<ComponentProps<typeof NumberField>, 'unit' | 'whole' | 'placeholder'>) {
+  const { name, value, wrong, change } = useAsk(at);
+  return (
+    <Hold at={at} value={value} wrong={wrong}>
+      <NumberField {...rest} whole={whole} label={label ?? name} hint={hint} optional={optional} error={wrong} value={value as number | null} onChange={change} />
+    </Hold>
+  );
+}
+
 /** A mark and the scale it is on, and what universities will make of it. */
 export function Grade({ part, optional }: { part: 'school' | 'uni'; optional?: boolean }) {
   const { p, sure } = useDraft();
@@ -114,15 +129,17 @@ export function Grade({ part, optional }: { part: 'school' | 'uni'; optional?: b
 
 /** To the question with this path. */
 export function jump(path: string) {
-  const el = document.querySelector(`[data-at='${path}']`);
+  const el = document.querySelector(`[data-at~='${path}']`);
   el?.scrollIntoView({ block: 'center' });
   el?.querySelector<HTMLElement>('input, select')?.focus({ preventScroll: true });
 }
 /** Enter goes to the next question, as «Next» on the phone's keyboard does; after the last one to the button below. */
 export function nextOnEnter(e: KeyboardEvent<HTMLElement>) {
   const el = e.target as HTMLElement;
-  if (e.key !== 'Enter' || !el.matches('input:not([type=radio], [type=checkbox]), select')) return;
+  // A sheet that was opened from here sends its own answers with Enter.
+  if (e.key !== 'Enter' || !el.matches('input:not([type=radio], [type=checkbox]), select') || el.closest('dialog')) return;
   e.preventDefault();
-  const all = [...e.currentTarget.querySelectorAll<HTMLElement>('input, select, textarea, a.btn, button.btn')].filter((x) => x.offsetParent !== null);
-  (all[all.indexOf(el) + 1] ?? document.querySelector<HTMLElement>('.pf-onward > .btn'))?.focus();
+  // «I don't know» beside a field is for whoever left it empty.
+  const all = [...e.currentTarget.querySelectorAll<HTMLElement>('input, select, textarea, a.btn, button.btn')].filter((x) => x.offsetParent !== null && !x.closest('.an-typed .tick'));
+  (all[all.indexOf(el) + 1] ?? document.querySelector<HTMLElement>('.pf-next'))?.focus();
 }

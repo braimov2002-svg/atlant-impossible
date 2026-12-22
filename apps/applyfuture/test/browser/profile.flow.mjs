@@ -7,6 +7,15 @@ const day = async (p, label, date) => {
   await box.getByLabel('Oy').selectOption(String(m));
   await box.getByLabel('Yil').fill(String(y));
 };
+const ago = (days) => new Date(Date.now() - days * 864e5).toISOString().slice(0, 10);
+/** How many programmes are in A, B and C, beside the parts or in the strip above them. */
+const numbers = async (p) => {
+  const found = await p.page.waitForFunction(() => {
+    const list = [...document.querySelectorAll('.an-rows, .an-three')].find((x) => x.offsetParent);
+    return list?.ariaBusy === 'false' && [...list.querySelectorAll('.an-n')].map((x) => Number(x.textContent.replace(/\D/g, '')));
+  });
+  return found.jsonValue();
+};
 const told = async (p) => (await p.api('GET', '/profile')).profile;
 /** Where the keyboard goes on. */
 const focused = (p, what) => p.page.waitForFunction((css) => document.activeElement?.matches(css), what);
@@ -31,10 +40,12 @@ export default {
     await s.at('/profile/goals');
     await s.press('Bakalavr');
     await s.press('Janubiy Koreya');
+    const [, , before] = await numbers(s);
     await s.press('Davom etish');
 
     await s.at('/profile/study');
     await focused(s, '.pf-top');
+    await s.press('Maktab');
     await s.press('Ha, tugatganman');
     await s.type('Maktab, litsey yoki kollej', '17-maktab');
     await s.type('Tugatgan yil', '2026');
@@ -49,10 +60,11 @@ export default {
     await field(s, 'Imtihon').selectOption('ielts');
     await s.type('Ball', '6.5');
     await field(s, 'Ball').press('Enter');
-    await s.press(/^IELTS 6\.5 ?Imtihon kuni yozilmagan/);
+    await s.press(/^IELTS 6\.5 ?Imtihon kunini yozing/);
+    await day(s, 'Imtihon topshirilgan kun', ago(60));
+    await s.press('Saqlash');
+    await s.press(/^IELTS 6\.5 ?\d{4}.yil \S+gacha amal qiladi/);
     await s.press('Yopish');
-    await s.sees(/^Hozir \d+ ta universitet sizga ochiq/);
-    await s.sees(/^Bu baho — taxmin/);
     await s.press('Davom etish');
 
     await s.at('/profile/person');
@@ -60,6 +72,7 @@ export default {
     await s.type(/^Ism$/, 'malika');
     await day(s, 'Tug‘ilgan sana', '2008-04-12');
     await s.press('Ayol');
+    await s.press('O‘zbekiston');
     await s.type('Pasport raqami', 'fa 1234567');
     await day(s, 'Pasport muddati', '2034-01-31');
     await s.type('Telefon', '90 123 45 67');
@@ -76,11 +89,14 @@ export default {
     await s.at('/profile');
     await s.sees('Profil to‘liq');
 
-    const { person, school, certs, family } = await told(s);
+    const [a, b, c] = await numbers(s);
+    t.check(a + b > 0 && c < before, `with everything told more should be open than ${a}, ${b}, ${c}`);
+    await s.press('Universitetlarni ko‘rish');
+    await s.at('/study'); // only once everything has arrived
+    const { person, school, certs, family, extra } = await told(s);
+    t.check(extra.citizenship === 'UZ' && school.kind === 'school' && school.finished, 'what the rules ask should be kept');
     t.check(person.surname === 'KARIMOVA' && person.passport_no === 'FA1234567' && person.phone === '+998901234567', 'the person should be kept as the forms need it');
     t.check(school.grade === 4.6 && certs.length === 1 && family.mother_name === 'KARIMOVA NODIRA', 'school, certificate and parents should be kept');
-    await s.press('Universitetlarni ko‘rish');
-    await s.at('/study');
   },
 
   'a mistake is explained beside its field once it is left, and Cyrillic letters get a Latin offer': async (t) => {
@@ -207,13 +223,13 @@ export default {
     await s.sees('Kun, oy va yilni to‘liq yozing.');
     await field(s, 'Kun').fill('');
     await s.press('Saqlash');
-    await s.press(/^IELTS 6\.0 ?Imtihon kuni yozilmagan/);
+    await s.press(/^IELTS 6\.0 ?Imtihon kunini yozing/);
     await s.type('Ball', '7');
     await s.press('Yopish');
     await s.sees('Saqlanmagan o‘zgarishlar bor');
     await s.press('Qolish');
     await s.press('Saqlash');
-    await s.press(/^IELTS 7\.0 ?Imtihon kuni yozilmagan/);
+    await s.press(/^IELTS 7\.0 ?Imtihon kunini yozing/);
     const [taken, ends] = [-200, 530].map((days) => new Date(Date.now() + days * 864e5).toISOString().slice(0, 10));
     await day(s, 'Imtihon topshirilgan kun', taken);
     await s.press('Saqlash');
@@ -222,6 +238,7 @@ export default {
     await s.sees('IELTS 7.0 o‘chirilsinmi?');
     await s.page.getByRole('dialog', { name: 'IELTS 7.0 o‘chirilsinmi?' }).getByRole('button', { name: 'O‘chirish' }).click();
     await s.sees(/^Hali sertifikatim yo‘q/);
+    await s.page.waitForFunction(() => !document.querySelector('dialog[open]')); // the page shows it at once, the sheet waits for the server
     t.check(!(await told(s)).certs.length, 'the certificate should be gone');
     await focused(s, '.pf-box button:not(dialog *)');
   },
@@ -249,23 +266,42 @@ export default {
     await field(s, 'Imtihon').selectOption('ielts');
     await s.type('Ball', '6.5');
     await s.press('Saqlash');
+    await s.page.getByRole('dialog').waitFor({ state: 'detached' }); // its title says the same as the button
     await s.sees('Ko‘pi bilan 12 ta sertifikat saqlanadi.');
     await s.seesNot('Sertifikat qo‘shish');
   },
 
   'what is not needed is not called done, and nobody is sent where an application is under way': async (t) => {
     const family = { father_name: '', father_job: '', mother_name: '', mother_job: '', father_phone: '', mother_phone: '', sponsor: '' };
-    const s = await t.student({ profile: { family, goals: { level: 'bachelor', countries: ['LV', 'CA', 'HU'], fields: [], teach: [], budget: null, term: '' } } });
+    const s = await t.student({ profile: { family, goals: { level: 'bachelor', countries: ['DE', 'IT'], fields: [], teach: [], budget: null, term: '' } } });
     await s.open('/profile');
     await s.sees('Profil to‘liq');
     await s.sees('Faqat Koreya uchun kerak');
+    // Nothing is open to this student yet: nobody is told to choose a university, but what comes nearest is there.
+    await s.sees('Javoblaringiz tayyor. Natijalarda yana nima yetishmayotgani yozilgan.');
+    await s.sees('Bularga bir qadam qoldi');
+    await s.seesNot(/^Universitet tanlang/);
     const first = s.page.locator('main a[href^="/u/"]').first();
-    const href = await first.getAttribute('href');
-    const place = t.openPlaces((await s.api('GET', '/catalog')).universities).find((x) => href === `/u/${x.slug}`);
-    await s.api('POST', '/applications', { university_id: place.university_id, program_code: place.program_code });
+    const [, , slug, program_code] = (await first.getAttribute('href')).split('/');
+    const { id: university_id } = (await t.catalog(s)).universities.find((u) => u.slug === slug);
+    await s.api('POST', '/applications', { university_id, program_code });
     await s.open('/profile');
-    await first.waitFor();
-    t.check(!(await s.page.locator(`a[href="${href}"]`).count()), 'an application is already under way there');
+    await s.sees('Natijalarni ko‘rish');
+    await numbers(s);
+    t.check(!(await s.page.locator(`main a[href^="/u/${slug}/"]`).count()), 'an application is already under way there');
+  },
+
+  '«it does not matter» is an answer: nothing is left to ask, and what is open now comes first': async (t) => {
+    const s = await t.student({ profile: { goals: { level: 'bachelor', countries: [], fields: [], teach: [], budget: null, term: '' }, extra: { citizenship: 'UZ', parents: 'same', unsure: ['countries', 'fields', 'term'] } } });
+    await s.open('/profile');
+    await s.sees('Profil to‘liq');
+    await s.sees('Topshirish mumkin');
+    t.check((await numbers(s))[0] > 0, 'with a certificate and good marks something is open');
+    await s.open('/profile/goals');
+    t.check(await s.page.locator("[data-q='countries']").getByRole('checkbox', { name: 'Farqi yo‘q' }).isChecked(), 'the answer should be seen');
+    await s.open('/profile');
+    await s.press('Universitetlarni ko‘rish');
+    await s.at('/study');
   },
 
   'the password is changed with the current one': async (t) => {
@@ -423,9 +459,10 @@ export default {
       window.told = [];
       window.applyFuture = { platform: 'darwin', version: '1.0.0', google() {}, notify: (n) => window.told.push(n.title), badge() {}, look() {}, onOpen() {} };
     });
+    const { user } = await s.api('GET', '/auth/state');
     // The server counts no further than a hundred.
     let newest = 7;
-    await s.page.route('**/api/pulse', (r) => r.fulfill({ json: { notices: 100, newest, messages: 0, queue: 0, requests: 0, stamp: '' } }));
+    await s.page.route('**/api/pulse', (r) => r.fulfill({ json: { me: user.id, notices: 100, newest, messages: 0, queue: 0, requests: 0, stamp: '' } }));
     await s.page.route('**/api/notifications/latest', (r) => r.fulfill({ json: { id: newest, title: `Xabar ${newest}`, body: '', link: '/' } }));
     await s.open('/docs');
     await s.page.getByRole('link', { name: 'Bildirishnomalar: 100', exact: true }).waitFor();

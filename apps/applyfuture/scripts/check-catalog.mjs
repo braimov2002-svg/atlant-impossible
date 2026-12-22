@@ -1,22 +1,25 @@
 // Checks draft files before anybody imports them (catalog/FORMAT.md says how they are written):
 //   node scripts/check-catalog.mjs [--texts <folder>] [file or folder …]        without a path: catalog/drafts
 // --texts  a folder with the text of the pages, <folder>/<slug or country>/<source>.txt: every quote has to stand there word for word.
-// Prints what is wrong, what a student would still find undetermined, and ends with an error if anything is wrong.
+// Prints what is wrong; figures and days that do not stand in their own quote, for a second look; what a student would
+// still find undetermined. Ends with an error if anything is wrong.
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
-import { basename, dirname, join } from 'node:path';
+import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { anyScore, TESTS } from '../src/shared/names.ts';
 import { compile } from '../src/shared/publish.ts';
 import { isCountryDraft, PROGRAM_TABLES, readCountryDraft, readDraft } from '../src/shared/facts.ts';
 
 const args = process.argv.slice(2);
 const at = args.indexOf('--texts');
 const [, texts] = at < 0 ? [] : args.splice(at, 2);
+if (at >= 0 && !texts) throw new Error('--texts: which folder?');
 const root = fileURLToPath(new URL('../catalog/drafts', import.meta.url));
 const walk = (p) => (statSync(p).isDirectory() ? readdirSync(p).sort().flatMap((n) => walk(join(p, n))) : p.endsWith('.json') ? [p] : []);
 const files = (args.length ? args : [root]).flatMap(walk);
 
-/** Line breaks, columns and soft hyphens of a page do not count; its words and figures do. */
-const plain = (s) => s.normalize('NFKC').replace(/[\u00ad\u200b-\u200d\ufeff]/g, '').replace(/[‘’ʼ`´]/g, "'").replace(/[“”„]/g, '"').replace(/[‐-―−]/g, '-').replace(/\s+/g, '').toLowerCase();
+/** Line breaks, columns, soft hyphens and the control signs of a PDF do not count; the words and figures of a page do. */
+const plain = (s) => s.normalize('NFKC').replace(/[\u0000-\u001f\u00ad\u200b-\u200f\ufeff]/g, '').replace(/[‘’ʼ`´]/g, "'").replace(/[“”„]/g, '"').replace(/[‐-―−]/g, '-').replace(/\s+/g, '').toLowerCase();
 function misquoted(name, facts) {
   const pages = {};
   return facts.flatMap(({ where, row, source }) => {
@@ -24,8 +27,40 @@ function misquoted(name, facts) {
     pages[source] ??= [`${source}.txt`].map((f) => join(texts, name, f)).filter(existsSync).map((f) => plain(readFileSync(f, 'utf8')))[0] ?? null;
     if (pages[source] === null) return [`${where}: no text of the page "${source}" to compare with`];
     // " … " joins two places of the same page; what stands in [English: …] is our translation for the moderator.
-    return row.quote.replace(/\[English:[^\]]*\]/g, '').split(/\s*(?:…|\[\.\.\.\])\s*/).filter((x) => x.trim()).every((part) => pages[source].includes(plain(part))) ? [] : [`${where}: the quote is not on the page "${source}": ${row.quote.slice(0, 90)}`];
+    const parts = row.quote.replace(/\[English:[^\]]*\]/g, '').split(/\s*(?:…|\[\.\.\.\])\s*/).filter((x) => x.trim());
+    return parts.length && parts.every((part) => pages[source].includes(plain(part))) ? [] : [`${where}: the quote is not on the page "${source}": ${row.quote.slice(0, 90)}`];
   });
+}
+
+const UNITS = { 만: 1e4, 천: 1e3, 억: 1e8, thousand: 1e3, million: 1e6 };
+/** All figures of a text, however it writes thousands: "4,300,000", "4 300 000", "4.300.000", "430만". */
+function figures(text) {
+  const found = new Set();
+  const add = (s) => found.add(Number(s));
+  for (const [all] of text.matchAll(/\d{1,3}(?:[,. '’]\d{3})+(?!\d)|\d+(?:[.,]\d+)?/g)) {
+    add(all.replace(/[,. '’]/g, ''));
+    add(all.replace(',', '.'));
+    all.split(/[,. '’]/).forEach(add);
+  }
+  for (const [, n, unit] of text.matchAll(/(\d[\d,.]*)\s*(만|천|억|thousand|million)/gi)) found.add(Math.round(Number(n.replace(/,/g, '')) * UNITS[unit.toLowerCase()]));
+  ['one|first', 'two|second', 'three|third', 'four|fourth', 'five|fifth', 'six|sixth', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'].forEach((w, i) => new RegExp(`\\b(${w})\\b`, 'i').test(text) && found.add(i + 1));
+  return found;
+}
+const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+/** Scores, sums and days of a row that its own quote does not show: mistyped, or proved elsewhere on the page. (0: "free", "no lowest score".) */
+function unquoted({ row }) {
+  if (!row.quote) return [];
+  const quote = row.quote.normalize('NFKC');
+  const known = figures(quote);
+  const levels = row.test && (row.test.startsWith('cefr_') || row.test === 'jlpt' || TESTS[row.test]?.levels);
+  const any = row.test && [row.min_total, row.min].some((n) => typeof n === 'number' && anyScore(row.test, n));
+  const numbers = levels || any ? [] : [row.min_total, row.min, row.max, row.years, row.amount, row.amount_min, row.amount_max, ...Object.values(row.sections ?? {}), ...Object.values(row.on ?? {})];
+  const days = ['opens', 'closes', 'docs_by', 'result_on', 'starts_on', 'valid_from', 'valid_until'].map((k) => row[k]).filter((d) => typeof d === 'string');
+  const shown = (day) => {
+    const [, m, d] = day.split('-').map(Number);
+    return known.has(d) && (known.has(m) || quote.toLowerCase().includes(MONTHS[m - 1])) || new RegExp(`(^|\\D)0?${m}[./-]\\s?0?${d}(?!\\d)`).test(quote);
+  };
+  return [...numbers.filter((n) => typeof n === 'number' && n && !known.has(n)), ...days.filter((d) => !shown(d))];
 }
 
 /** The document students would read if a moderator confirmed every row of the file today. */
@@ -46,7 +81,7 @@ for (const file of files) {
   const open = [];
   try {
     const raw = JSON.parse(readFileSync(file, 'utf8'));
-    const folder = basename(dirname(file));
+    const folder = basename(dirname(resolve(file)));
     if (isCountryDraft(raw)) {
       const { draft, problems: found } = readCountryDraft(raw);
       problems = found;
@@ -71,7 +106,9 @@ for (const file of files) {
       sum.programs += draft.programs.length;
       sum.facts += facts.length;
       sum.unsaid += facts.filter((x) => !x.row.said).length;
-      if (!problems.length) {
+      for (const x of facts) for (const n of unquoted(x)) open.push(`${x.where}: ${n} is not in its quote`);
+      // An institution without a proof of recognition is not finished, but can be looked through.
+      if (problems.every((p) => p === 'accreditations:required')) {
         for (const p of document(draft).programs) {
           const lacks = [
             !p.intakes.some((i) => i.sure) && 'dates', p.routes.some((r) => r.kind === 'any' || r.proof.state !== 'confirmed') && 'language', !p.needs.some((n) => n.kind === 'education') && 'education',

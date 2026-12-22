@@ -27,7 +27,7 @@ export default function Student({ params }: PageProps) {
   const admin = useMe().role === 'admin';
   // Each reading is written down in the log: not more often than somebody could want it.
   const q = useGet<StudentDetail>(`/staff/students/${id}`, 60_000);
-  const wide = useMedia('(min-width: 1100px)');
+  const wide = useMedia('(min-width: 1200px)'); // as .with-aside in styles.css
   const s = q.data;
   const gone = q.error instanceof ApiError && q.error.status === 404;
   if (gone) {
@@ -73,7 +73,7 @@ function Whole({ s, beside }: { s: StudentDetail; /** The conversation stands be
   // The way to the reminder, unless it is the next step already.
   const remind = wants.length > 0 && step !== 'ask' && <Btn kind="soft" size="s" icon="paper-plane-tilt" onClick={ask}>{t('remind')}</Btn>;
   return (
-    <div className="stack g32">
+    <div className="stack g32 pp-page">
       <Head s={s} talk={!beside && <Btn kind="soft" icon="chat-circle-text" onClick={talk}>{t('write')}{!!thread?.unread && <> <Count n={thread.unread} /></>}</Btn>} />
       <Next step={step} s={s} wants={wants} thread={thread} today={today} onAsk={ask} onTalk={talk} />
       <Wanted wants={gaps} action={remind} />

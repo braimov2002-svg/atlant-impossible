@@ -6,7 +6,7 @@ import { isStale } from '../shared/catalog';
 import { EXAM_SITES } from '../shared/exams';
 import { lacking, reasons } from '../shared/find';
 import type { Check, Judged, Step } from '../shared/judge';
-import { scoreText, type DocType, type Lang, type Section, type TestKey } from '../shared/names';
+import { anyScore, scoreText, TESTS, type DocType, type Lang, type Section, type TestKey } from '../shared/names';
 import type { Cert, Question } from '../shared/profile';
 import { useApp, makeFmt } from './context';
 import { translator } from './i18n';
@@ -33,8 +33,8 @@ export interface Told {
 }
 type Where = Pick<University, 'sources' | 'website' | 'country'>;
 
-/** The questionnaire, opened at one question. */
-export const askFor = (q: Question) => `/study/answers?q=${q}`;
+/** The questionnaire, opened at one question; it leads back to the page that lacked the answer. */
+export const askFor = (q: Question) => `/study/answers?${new URLSearchParams({ q, ...(typeof location === 'undefined' ? {} : { next: location.pathname + location.search }) })}`;
 const TELLING: Check['key'][] = ['language', 'grade', 'exam', 'funds', 'window', 'education'];
 const small = (s: string) => s[0].toLowerCase() + s.slice(1);
 
@@ -44,15 +44,16 @@ export function makeSay(lang: Lang) {
   const usd = (n: number) => f.money(Math.round(n), 'USD');
   const papers = (docs: DocType[] = []) => docs.map((d) => small(f.doc(d))).join(', ');
   const held = (c: Cert) => f.result(c.test, c.score);
-  const wanted = (c: Check) => (c.test && c.need !== undefined ? f.result(c.test, c.need) : '');
+  const any = (c: Pick<Check, 'test' | 'need'>) => !!c.test && c.need !== undefined && anyScore(c.test, c.need);
+  const wanted = (c: Check) => (any(c) ? f.test(c.test!) : c.test && c.need !== undefined ? f.result(c.test, c.need) : '');
   /** 'in English' */
   const within = (c: Pick<Check, 'lang'>) => (c.lang ? f.inLang(c.lang) : '');
   const money = (c: Check) => `${f.money(c.need!, c.currency!)}${c.usd && c.currency !== 'USD' ? ` (${f.usd(c.usd)})` : ''}`;
 
   function parts(test: TestKey, list: Partial<Record<Section, number>>, keys = Object.keys(list) as Section[]) {
     const all = keys.map((k) => list[k]!);
-    if (keys.length === 4 && all.every((n) => n === all[0])) return t('w_each', { n: scoreText(test, all[0]) });
-    return keys.map((k) => `${small(f.section(k))} ${scoreText(test, list[k]!)}`).join(', ');
+    if (keys.length === 4 && all.every((n) => n === all[0])) return t('w_each', { n: scoreText(test, all[0], lang) });
+    return keys.map((k) => `${small(f.section(k))} ${scoreText(test, list[k]!, lang)}`).join(', ');
   }
   /** One way to show the language: "IELTS 6.0 or higher (each part at least 5.5)", "An interview in English, online" */
   function way(c: Pick<Check, 'route' | 'test' | 'need' | 'parts' | 'lang' | 'place'>): string {
@@ -60,7 +61,7 @@ export function makeSay(lang: Lang) {
     const l = c.lang ? f.teach(c.lang) : '';
     const x = c.test && c.need !== undefined ? f.result(c.test, c.need) : '';
     switch (c.route) {
-      case 'certificate': return c.parts ? t('w_parts', { x, parts: parts(c.test!, c.parts) }) : t('w_certificate', { x });
+      case 'certificate': return c.parts ? t('w_parts', { x, parts: parts(c.test!, c.parts) }) : any(c) ? t('w_any_score', { x: f.test(c.test!) }) : t('w_certificate', { x });
       case 'own_exam': return t('w_own_exam', { lang: l }) + at;
       case 'interview': return f.upper(t('w_interview', { in: within(c) })) + at;
       case 'moi': return t('w_moi', { in: within(c) });
@@ -81,13 +82,13 @@ export function makeSay(lang: Lang) {
       case 'education': return t(c.why === 'foundation' ? 'n_foundation' : c.why === 'lyceum' ? 'n_lyceum' : `n_${c.degree ?? 'school'}`);
       case 'grade': return known ? t('n_grade', { x: f.mark(c.need!, c.scale!) }) : t(c.why === 'fine' ? 'n_grade_none' : 'n_grade_unknown');
       case 'years': return known ? t('n_years', { n: c.need! }) : t('n_years_unknown');
-      case 'foreign': return c.why === 'doubt' ? t('n_foreign_unknown') : t(c.why === 'parents' || c.question === 'parents' ? 'n_foreign_parents' : 'n_foreign', { country: where });
+      case 'foreign': return c.why === 'doubt' ? t('n_foreign_unknown') : t(c.why === 'parents' || c.question === 'parents' || c.parents ? 'n_foreign_parents' : 'n_foreign', { country: where });
       case 'funds': return known ? t('n_funds', { x: money(c) }) : t('n_funds_unknown');
       case 'age':
         return known && c.most !== undefined ? t('n_age', { a: c.need!, b: c.most }) : known ? t('n_age_min', { a: c.need! }) : c.most !== undefined ? t('n_age_max', { b: c.most }) : t('n_age_unknown');
       case 'gap': return c.most !== undefined ? t('n_gap', { n: c.most }) : t('n_gap_unknown');
       case 'work': return known ? t('n_work', { n: c.need! }) : t('n_work_unknown');
-      case 'exam': return c.test ? t('w_certificate', { x: wanted(c) }) : t('n_exam_unknown');
+      case 'exam': return c.test ? t(any(c) ? 'w_any_score' : 'w_certificate', { x: wanted(c) }) : t('n_exam_unknown');
       case 'complete': return t('n_complete');
       case 'other': return t('n_other');
       case 'language': return c.route ? way(c) : t('n_language');
@@ -96,7 +97,7 @@ export function makeSay(lang: Lang) {
 
   /** Why we do not rely on what the catalog says. */
   const doubt = (c: Pick<Check, 'doubt' | 'proof'>) =>
-    c.doubt === 'unsaid' ? t('unsaid', { day: f.day(c.proof?.at) }) : c.doubt === 'old' ? told(c.proof).text : t('unchecked');
+    c.doubt === 'unsaid' ? t('unsaid', { day: f.day(c.proof?.at) }) : c.doubt === 'old' ? f.upper(told(c.proof).text) : t('unchecked');
 
   /** How it stands with this person; '' where there is nothing to add. `unsure`: what they have answered with «I don't know». */
   function have(c: Check, unsure: Question[] = []): string {
@@ -136,6 +137,7 @@ export function makeSay(lang: Lang) {
       case 'not_asked': return '';
       case 'citizen': return t('h_citizen_there');
       case 'parents': return c.state === 'ask' ? t('h_parents') : '';
+      case 'cert_course': return t('h_cert_course', { x: held(c.cert!) });
       case 'note': return t('h_read');
     }
   }
@@ -168,6 +170,13 @@ export function makeSay(lang: Lang) {
         }
       default: return small(need(c));
     }
+  }
+
+  /** What one way to show the language asks for, in a few words, whoever reads it: "IELTS 5.5", "an interview in English". */
+  function asks(w: Check): string {
+    if (w.why === 'doubt') return brief(w);
+    const why = { own_exam: 'own_exam', interview: 'interview', moi: 'moi', conditional: 'conditional', none: 'not_asked', certificate: 'cert_none', any: 'doubt' } as const;
+    return brief({ ...w, why: why[w.route ?? 'any'] });
   }
 
   /** One question for the institution, as the end of the sentence "Find out …". */
@@ -204,7 +213,7 @@ export function makeSay(lang: Lang) {
         // Other certificates that would do as well.
         const also = (c!.ways ?? []).filter((w) => w.route === 'certificate' && w.test !== c!.test && w.state === 'lack').map((w) => way(w));
         const text = [c!.why === 'cert_none' ? '' : `${have(c!)}.`, also.length ? t('t_or', { list: also.join('; ') }) : ''].filter(Boolean).join(' ');
-        return make(c!.why === 'cert_ended' ? t('t_certificate_new', { x: f.test(c!.test!) }) : t('t_certificate', { x: wanted(c!) }), text, site ? { href: site, label: t('t_exam_site') } : {});
+        return make(c!.why === 'cert_ended' ? t('t_certificate_new', { x: f.test(c!.test!) }) : t(TESTS[c!.test!].course ? 't_course' : any(c!) ? 't_any_score' : 't_certificate', { x: wanted(c!) }), text, site ? { href: site, label: t('t_exam_site') } : {});
       }
       case 'learn': return make(t('t_learn', { lang: l }), t('t_learn_text', { way: small(way(c!)) }));
       case 'practise': return make(t('t_practise', { in: within(c!) }), c!.place ? `${way(c!)}.` : '');
@@ -217,7 +226,7 @@ export function makeSay(lang: Lang) {
       case 'ask_them': return make(t('t_ask'), t('t_ask_text', { list: [...new Set(s.checks.map(question))].join('; ') }), open);
       case 'read': return make(t('t_read'), s.checks.map((x) => f.text(x.note)).filter(Boolean).join(' '), open);
       case 'wait': return make(t('t_wait'), `${t('h_opens', { day: f.day(s.day) })}.`);
-      case 'next_round': return make(t('t_next_round'), `${have(c!)}. ${t('t_next_round_text')}`);
+      case 'next_round': return make(t('t_next_round'), `${have(c!)}. ${t('t_next_round_text')}`, open);
     }
   }
 
@@ -237,7 +246,7 @@ export function makeSay(lang: Lang) {
   }
 
   return {
-    t, f, need, have, way, brief, act, told,
+    t, f, need, have, way, brief, asks, act, told,
     /** What a year costs, as found (shared/find.ts): "≈ $3,200 a year", "Free to ≈ $3,200 a year", "No tuition fee". */
     price: (p: { min: number; max: number } | null) =>
       !p ? t('no_price') : !p.max ? t('no_tuition') : `${p.min ? f.usd(p.min, p.max) : t('price_upto', { x: f.usd(p.max) })} ${t('per_year')}`,

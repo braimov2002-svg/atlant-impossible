@@ -1,5 +1,6 @@
 // «Is this paper right?» One after another: the paper large, beside it what it has to agree with.
 import { useEffect, useId, useRef, useState, type RefObject } from 'react';
+import { certsFor, needOf } from '../../../shared/catalog';
 import type { Item } from '../../../shared/checklist';
 import { TESTS, type DocType, type TestKey } from '../../../shared/names';
 import type { AppDetail, StudentDetail } from '../../../shared/types';
@@ -8,7 +9,6 @@ import { makeFmt, useErrorText, useFmt, useT } from '../../context';
 import { invalidate, put, useAction, useGet, type Query } from '../../data';
 import { translator } from '../../i18n';
 import { desk } from '../../i18n/desk';
-import { places } from '../../i18n/places';
 import { go, setQuery, useRoute } from '../../router';
 import { Guide } from '../../ui/docs';
 import { confirm, toast, useUnsaved } from '../../ui/float';
@@ -30,7 +30,7 @@ const reasonsFor = ({ type, part }: Item): Why[] =>
 export function Check({ q, back }: { q: Query<AppDetail>; back: string }) {
   const t = useT(desk);
   const key = useRoute().query.get('check');
-  const wide = useMedia('(min-width: 900px)');
+  const wide = useMedia('(min-width: 600px)');
   const a = q.data;
   const who = useGet<StudentDetail>(a ? `/staff/students/${a.student!.id}` : null);
   const name = useItemName(who.data?.documents);
@@ -221,20 +221,19 @@ function Paper({ a, i, who: { data: who, error: lost }, draft, setDraft, onNext,
 /** What stands in the profile, and what this university wants of the paper. */
 function Against({ head, a, i, who, about, expires }: { head: RefObject<HTMLHeadingElement | null>; a: AppDetail; i: Item; who: StudentDetail | undefined; about: string; expires: string }) {
   const t = useT(desk);
-  const p = useT(places);
   const f = useFmt();
   const wish = useWish()(i);
   const details = useDetails();
   // Where the paper does not say which exam it is, the student's own that this line takes.
   const exam = about || who?.profile.certs.find((c) => i.tests?.includes(c.test))?.test;
   const lines = who ? standsIn(details(a, who), i.type, exam) : [];
-  const { tests, funds } = a.full_program;
-  const wanted = tests.filter((x) => i.tests?.includes(x.test));
+  const wanted = certsFor(a.full_program).filter((x) => i.tests?.includes(x.test));
+  const funds = needOf(a.full_program, 'funds')?.value;
   const more: [string, string][] = [
     // That of a passport stands in the profile.
     ...(expires && i.type !== 'passport' ? [[t('valid_until'), f.day(expires)] as [string, string]] : []),
     ...(i.type === 'language_cert' && wanted.length ? [[t('exams'), wanted.map((x) => f.result(x.test, x.min)).join(', ')] as [string, string]] : []),
-    ...(i.type === 'bank_statement' && funds ? [[p('funds'), f.money(funds.amount, funds.currency)] as [string, string]] : []),
+    ...(i.type === 'bank_statement' && funds ? [[t('funds'), f.money(funds.amount, funds.currency)] as [string, string]] : []),
   ];
   const bare = who && !lines.length && !more.length;
   const unknown = i.type === 'language_cert' && who && about in TESTS && !who.profile.certs.some((c) => c.test === about);

@@ -1,6 +1,6 @@
 // One application in the list: what to do or to wait for, by when, and how far it has come.
-import { readyFrom } from '../../shared/match';
 import { missingFor } from '../../shared/profile';
+import { readyFrom } from '../../shared/rounds';
 import type { Status } from '../../shared/status';
 import type { AppRow } from '../../shared/types';
 import { useFmt, useT } from '../context';

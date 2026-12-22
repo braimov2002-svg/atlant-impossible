@@ -3,7 +3,7 @@
 // it, and draft files (catalog/FORMAT.md) are checked with it.
 import { FEE_KINDS, FEE_PER, INSTITUTION_TYPES, METHODS, ROUTE_KINDS, SOURCE_KINDS, SUBMITS, VISA_KINDS, type RequirementKind, type RouteKind } from './catalog.ts';
 import { isDay } from './dates.ts';
-import { CURRENCIES, DOC_TYPES, FIELDS, isCountry, LEVELS, SECTIONS, TEACH_LANGS, TESTS, type Section, type TestKey, type Text3 } from './names.ts';
+import { CITIZENSHIPS, CURRENCIES, DOC_TYPES, FIELDS, isCountry, LEVELS, SECTIONS, TEACH_LANGS, TESTS, type Section, type TestKey, type Text3 } from './names.ts';
 import { SCALES, type Scale } from './profile.ts';
 
 /**
@@ -147,19 +147,34 @@ export const columnsOf = (table: FactTable): string[] => [
 export type Raw = Record<string, unknown>;
 export type Value = string | number | boolean | string[] | Text3 | Record<string, number> | null;
 export type FactRow = Record<string, Value>;
-const line = (v: unknown, max: number) => (typeof v === 'string' || typeof v === 'number' ? String(v) : '').replace(/\s+/g, ' ').trim().slice(0, max);
+/** What nobody can have typed: control characters, half of an emoji. */
+const STRAY = /[\ud800-\udfff\0-\x08\x0e-\x1f\x7f]/gu;
+/** At most so many signs, not ending inside an emoji or in a gap: cleaned once more it is the same. */
+const cut = (s: string, max: number) => s.trim().slice(0, max).replace(/[\ud800-\udbff]$/, '').trim();
+const line = (v: unknown, max: number) => cut((typeof v === 'string' || typeof v === 'number' ? String(v) : '').replace(STRAY, '').replace(/\s+/g, ' '), max);
+const isAddress = (s: string) => {
+  try {
+    return !!new URL(s);
+  } catch {
+    return false;
+  }
+};
 const isObject = (v: unknown): v is Raw => !!v && typeof v === 'object' && !Array.isArray(v);
 const isEmpty = (v: unknown) => v === undefined || v === null || v === '' || (Array.isArray(v) && !v.length) || (isObject(v) && !Object.keys(v).length);
 const isNumber = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v);
 
 /** The value of one field, or `undefined` where it is no such value. Empty becomes null. */
 function cleanValue(v: unknown, f: FieldSpec, row: Raw): Value | undefined {
-  if (f.kind === 'flag') return v === undefined || v === null || v === '' ? !!f.yes : v === true || v === 1;
+  if (f.kind === 'flag') return v === undefined || v === null || v === '' ? !!f.yes : v === 0 || v === 1 ? !!v : typeof v === 'boolean' ? v : undefined;
   if (isEmpty(v)) return null;
   switch (f.kind) {
     case 'text': return typeof v === 'string' || typeof v === 'number' ? line(v, f.max ?? 200) || null : undefined;
-    case 'long': return typeof v === 'string' ? v.replace(/\r\n?/g, '\n').trim().slice(0, f.max ?? 2000) || null : undefined;
-    case 'words': return Array.isArray(v) ? [...new Set(v.map((x) => line(x, 160)).filter(Boolean))].slice(0, 200) : undefined;
+    case 'long': return typeof v === 'string' ? cut(v.replace(/\r\n?|\v|\f/g, '\n').replace(STRAY, ''), f.max ?? 2000) || null : undefined;
+    case 'words': {
+      if (!Array.isArray(v)) return undefined;
+      const list = [...new Set(v.map((x) => line(x, 160)).filter(Boolean))].slice(0, 200);
+      return list.length ? list : null;
+    }
     case 'text3': {
       if (!isObject(v)) return undefined;
       const [en, uz, ru] = (['en', 'uz', 'ru'] as const).map((l) => line(v[l], 1500));
@@ -172,17 +187,19 @@ function cleanValue(v: unknown, f: FieldSpec, row: Raw): Value | undefined {
     case 'one': return typeof v === 'string' && f.of!.includes(v) ? v : undefined;
     case 'many': return Array.isArray(v) && v.every((x) => f.of!.includes(x as string)) ? [...new Set(v as string[])] : undefined;
     case 'link': {
-      const s = line(v, 500);
-      return /^https?:\/\/[^\s/]+\.[^\s/]+/.test(s) ? s : undefined;
+      const s = line(v, 501);
+      // Cut off, it would lead somewhere else.
+      return s.length <= 500 && /^https?:\/\/[^\s/]+\.[^\s/]+\S*$/.test(s) && isAddress(s) ? s : undefined;
     }
-    case 'country': return isCountry(v) ? v : undefined;
+    // Not any two letters: a rule for the citizens of "UK" would hold for nobody.
+    case 'country': return CITIZENSHIPS.includes(v as string) ? (v as string) : undefined;
     case 'marks': {
       if (!isObject(v)) return undefined;
       const list = Object.entries(v);
       return list.every(([k, n]) => Object.hasOwn(SCALES, k) && isNumber(n) && n >= SCALES[k as Scale].min && n <= SCALES[k as Scale].max) ? (Object.fromEntries(list) as Record<string, number>) : undefined;
     }
     case 'parts': {
-      const max = TESTS[row.test as TestKey]?.section;
+      const max = typeof row.test === 'string' && Object.hasOwn(TESTS, row.test) ? TESTS[row.test as TestKey].section : undefined;
       if (!isObject(v) || !max) return undefined;
       const list = Object.entries(v).filter(([, n]) => n !== null && n !== '');
       return list.every(([k, n]) => Object.hasOwn(SECTIONS, k as Section) && isNumber(n) && n >= 0 && n <= max) ? (Object.fromEntries(list) as Record<string, number>) : undefined;

@@ -143,18 +143,20 @@ export async function eraseStudent(env: Bindings, userId: number): Promise<void>
     ),
     stmt(db, `UPDATE events SET note = '' WHERE application_id IN (SELECT id FROM applications WHERE user_id = ?)`, userId),
     // Their own notifications, and what our staff were told about them: the link says about whom.
-    // Not so with a request, and since then it may have been taken back and the student renamed:
-    // of those only the ones that came with somebody else's request stay (same words, same moment).
+    // Not so with a report, which is known by its words and its moment. Nor with a request, and since then that may have
+    // been taken back and the student renamed: of those only the ones that came with somebody else's request stay.
     stmt(
       db,
       `DELETE FROM notifications WHERE user_id = ?1 OR (user_id IN (SELECT id FROM users WHERE role IN ('staff', 'admin')) AND (
          link IN (?2, ?3) OR link IN (SELECT '/staff/queue/' || id FROM applications WHERE user_id = ?1)
+         OR (link = '/staff/data/reports' AND EXISTS (SELECT 1 FROM reports r WHERE r.user_id = ?1
+           AND instr(r.text, json_extract(params, '$.text')) = 1 AND notifications.created_at BETWEEN r.created_at AND datetime(r.created_at, '2 seconds')))
          OR (link = '/staff/requests' AND (json_extract(params, '$.name'), created_at) NOT IN (
            SELECT name, datetime(created_at, late.value || ' seconds') FROM requests, json_each('[0, 1, 2]') AS late WHERE user_id <> ?1))))`,
       userId, `/staff/students/${userId}`, `/staff/messages?student=${userId}`,
     ),
     stmt(db, 'DELETE FROM messages WHERE student_id = ?', userId),
-    ...['documents', 'files', 'profiles', 'push_subs', 'favorites', 'requests', 'letters', 'sessions', 'one_time'].map((t) => stmt(db, `DELETE FROM ${t} WHERE user_id = ?`, userId)),
+    ...['documents', 'files', 'profiles', 'push_subs', 'favorites', 'country_watch', 'requests', 'reports', 'letters', 'sessions', 'one_time'].map((t) => stmt(db, `DELETE FROM ${t} WHERE user_id = ?`, userId)),
     stmt(db, `UPDATE access_log SET student_id = NULL, ref = '' WHERE student_id = ?`, userId),
     stmt(
       db,

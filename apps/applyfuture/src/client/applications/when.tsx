@@ -71,6 +71,18 @@ export function useWhen() {
   };
 }
 
+/** What waits for the student comes first, then a place that is theirs, then the others by whose turn it is. */
+const GROUPS = ['student', 'won', 'staff', 'university', 'shut', 'nobody'] as const;
+export type Group = (typeof GROUPS)[number];
+/** A draft for a closed intake is moved to the next one by itself; what came back waits for the student's choice. */
+export const groupOf = (a: AppRow): Group => (a.shut === 'closed' && a.status === 'draft' ? 'shut' : a.status === 'enrolled' ? 'won' : turnOf(a));
+/** The order in which applications matter: by those groups, and in each an offer before everything else, then the nearest day. */
+export function useOrder() {
+  const when = useWhen();
+  const rank = (a: AppRow) => `${GROUPS.indexOf(groupOf(a))}${a.status === 'accepted' ? 0 : 1}${when(a)?.day ?? '9'}`;
+  return (list: AppRow[]) => [...list].sort((a, b) => rank(a).localeCompare(rank(b)));
+}
+
 const ICON = { soon: 'clock-countdown', late: 'warning-circle/fill', slow: 'hourglass-medium' } as const;
 /** «31-dekabrgacha, 9 kun qoldi» */
 export function Day({ when }: { when: When }) {

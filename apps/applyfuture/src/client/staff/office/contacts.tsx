@@ -1,4 +1,4 @@
-// What students see of the agency. Beside the form stands the same thing as they will see it.
+// How students reach us. Beside the form stands the same thing as they will see it.
 import { useState, type FormEvent } from 'react';
 import { flushSync } from 'react-dom';
 import { weekdayNames } from '../../../shared/notify';
@@ -9,7 +9,7 @@ import { wrongEmail } from '../../account/form';
 import { api, ApiError } from '../../api';
 import { Ctx, useApp, useErrorText, useFmt, useT } from '../../context';
 import { put, useAction, useGet } from '../../data';
-import { agency } from '../../i18n/office';
+import { office } from '../../i18n/office';
 import { toast } from '../../ui/float';
 import { Choice, Icon, Input, Row, Rows, Select, stopAtWrong } from '../../ui/kit';
 import { Dock } from './dock';
@@ -27,7 +27,7 @@ const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b)
 const HALF_HOURS = Array.from({ length: 35 }, (_, i) => `${String(6 + Math.floor(i / 2)).padStart(2, '0')}:${i % 2 ? '30' : '00'}`);
 
 export function ContactsPart({ kept }: { kept: Org }) {
-  const t = useT(agency);
+  const t = useT(office);
   const f = useFmt();
   const say = useErrorText();
   const { lang, reload } = useApp();
@@ -117,7 +117,7 @@ export function ContactsPart({ kept }: { kept: Org }) {
 
 /** On the first day: who else works here. */
 function Next() {
-  const t = useT(agency);
+  const t = useT(office);
   const list = useGet<{ team: TeamMember[] }>('/admin/team').data?.team;
   return list?.length === 1 ? <Rows><Row to="/staff/team" lead={<Icon name="user-plus" size={26} />} title={t('next_team')} sub={t('next_team_sub')} /></Rows> : null;
 }
@@ -125,7 +125,7 @@ function Next() {
 /** The two places where the details stand, with what is in the form at this moment. The links work: one can try them. */
 function Seen({ org }: { org: Org }) {
   const app = useApp();
-  const t = useT(agency);
+  const t = useT(office);
   const f = useFmt();
   const reach = org.phone || org.telegram || org.email;
   return (

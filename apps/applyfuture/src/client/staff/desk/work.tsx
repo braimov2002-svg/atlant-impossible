@@ -87,7 +87,7 @@ export function WorkSheet({ a, who, onClose }: { a: AppDetail; who: StudentDetai
   // Another hour or place is told to the student at once.
   const told = a.status === 'interview' && form.interview_at && ('interview_at' in change || 'interview_place' in change);
   return (
-    <Sheet title={t('work')} onClose={() => void close()} foot={<><Btn kind="quiet" onClick={() => void close()}>{t('cancel')}</Btn><Btn type="submit" form={id} busy={busy}>{t(told ? 'step_yes' : 'save')}</Btn></>}>
+    <Sheet title={t('work')} onClose={() => void close()} foot={<><Btn kind="line" onClick={() => void close()}>{t('cancel')}</Btn><Btn type="submit" form={id} busy={busy}>{t(told ? 'step_yes' : 'save')}</Btn></>}>
       <form id={id} className="stack g20" noValidate onSubmit={(e) => { e.preventDefault(); save(); }}>
         <Fields names={names} form={form} set={setForm} bad={early ? bad : undefined} hint={{ portal_url: t('h_portal'), expected_on: t('h_expected'), portal_password: t(a.portal?.has_password ? 'h_password_has' : 'h_password'), offer_until: t('h_offer'), interview_at: theirs, interview_place: t('h_place') }} />
         {told && <Told lang={lang} {...noticeText('interview', { uni: a.university.name, at: form.interview_at, place: form.interview_place }, lang)} />}

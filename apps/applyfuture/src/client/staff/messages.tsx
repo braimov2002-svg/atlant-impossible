@@ -17,7 +17,7 @@ import '../css/people.css';
 export default function Messages() {
   const t = useT(people);
   const { query } = useRoute();
-  const wide = useMedia('(min-width: 900px)');
+  const wide = useMedia('(min-width: 1024px)');
   const id = Number(query.get('student')) || undefined;
   const page = pageOf(query);
   const threads = useGet<{ threads: Thread[]; more: boolean }>(`/staff/threads${qs({ page: page > 1 ? page : undefined })}`);

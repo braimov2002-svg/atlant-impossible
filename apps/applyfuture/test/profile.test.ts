@@ -18,16 +18,16 @@ describe('profile', () => {
   it('keeps what it knows and drops the rest', () => {
     const p = cleanProfile({
       person: { surname: ' karimova ', phone: '90 123-45-67', passport_no: 'fa 1234567', evil: 1 },
-      goals: { level: 'king', countries: ['KR', 'XX'], budget: '8 000' },
+      goals: { level: 'king', countries: ['KR', 'Korea', 7], budget: '8 000' },
       certs: [{ test: 'ielts', score: '6,5', date: '2026-10-10' }, { test: 'nope', score: 1 }],
-      extra: true,
+      nonsense: true,
     });
     expect(p.person.surname).toBe('KARIMOVA');
     expect(p.person.phone).toBe('+998901234567');
     expect(p.person.passport_no).toBe('FA1234567');
     expect(p.goals).toMatchObject({ level: '', countries: ['KR'], budget: 8000 });
     expect(p.certs).toEqual([{ test: 'ielts', score: 6.5, date: '2026-10-10', number: '' }]);
-    expect('extra' in p || 'evil' in p.person).toBe(false);
+    expect('nonsense' in p || 'evil' in p.person).toBe(false);
   });
 
   it('changes only the sections it is given', () => {
@@ -101,6 +101,8 @@ describe('exams', () => {
   it('are named in the language of the reader', () => {
     expect(LANGS.map((l) => testLabel('cefr_de', 4, l))).toEqual(['Nemis tili B2', 'Немецкий B2', 'German B2']);
     expect(LANGS.map((l) => testName('cefr_en', l))).toEqual(['CEFR (ingliz tili)', 'CEFR (английский)', 'CEFR (English)']);
+    expect(LANGS.map((l) => testLabel('sejong', 3, l))).toEqual(["Qirol Sejong instituti, o'rta 1", 'Институт короля Седжона, средний 1', 'King Sejong Institute, Intermediate 1']);
+    expect(LANGS.map((l) => testLabel('ko_course', 4, l))).toEqual(['Koreya universitetidagi koreys tili kursi, 4-daraja', 'Курс корейского при корейском университете, уровень 4', 'Korean course at a Korean university, level 4']);
     expect([testLabel('ielts', 6, 'uz'), testLabel('topik', 4, 'ru'), testLabel('toefl', 71, 'en'), testName('sat', 'uz')]).toEqual(['IELTS 6.0', 'TOPIK 4', 'TOEFL iBT 71', 'SAT']);
   });
 });

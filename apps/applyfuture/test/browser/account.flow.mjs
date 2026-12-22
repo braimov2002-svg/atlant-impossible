@@ -377,7 +377,7 @@ export default {
     await g.sees('O‘rnatish kodi noto‘g‘ri.');
     await g.type('O‘rnatish kodi', 'togri-kod');
     await g.press('Administrator hisobini ochish');
-    await g.at('/staff/agency');
+    await g.at('/staff/office');
   },
 
   'the browser hands signing in over to the program': async (t) => {

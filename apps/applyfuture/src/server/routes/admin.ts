@@ -69,7 +69,8 @@ app.post('/team', async (c) => {
   const role = teamRole(b.role);
   try {
     const [res] = await db.batch([
-      stmt(db, 'INSERT INTO users (email, name, role, find) VALUES (?, ?, ?, ?) ON CONFLICT DO NOTHING', email, name, role, findText(name, email)),
+      // They begin in the language of whoever lets them in, and choose their own on the first page.
+      stmt(db, 'INSERT INTO users (email, name, role, find, lang) VALUES (?, ?, ?, ?, ?) ON CONFLICT DO NOTHING', email, name, role, findText(name, email), c.get('user').lang),
       logOrUndo(c, 'role', { ref: `${name}: ${role}` }),
     ]);
     const id = res.meta.last_row_id;

@@ -1,68 +1,90 @@
-/* The first page for visitors: the questions, and a wall of tiles that runs to the edge of the
-   window. On a phone the wall stands under the questions. How many tiles lie in a row and how
-   large they are is worked out in landing.tsx: --wall is the width that comes of it, --tile a tile's. */
-.la-first { display: grid; grid-template-columns: minmax(0, 1fr); }
-.la-ask { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 20px; padding: 16px var(--gap) 28px; }
-.la-mark { min-width: 1.25em; text-align: center; /* one digit is a narrow thing to hit */ }
-.la-still { margin-bottom: -11px; }
-.la-thumb { display: block; padding-bottom: 3px; /* a tick is 41 px high, a thumb wants 44 */ }
-.la-which { margin: -4px 0 -10px -15px; /* its words begin where the answers do */ }
-.la-tap { padding-block: 13px; margin-block: -13px; /* as high as a thumb, without pushing anything away */ }
+/* The first page for visitors. Prefixes: la-, and qk- for its questions. */
+.la { max-width: calc(1376px + 2 * var(--gap)); margin: 0 auto; padding: 0 var(--gap); }
+.la-title { font: 700 clamp(2.375rem, 1.5rem + 3.7vw, 4.25rem)/1.04 var(--text); letter-spacing: -0.04em; text-wrap: balance; }
+/* As high as a thumb, without pushing anything away. */
+.la .link { padding-block: 12px; margin-block: -12px; }
 
-.la-wall { position: relative; display: grid; contain: paint; /* cuts off what sticks out, on old iPhones too */ background: var(--tint); /* what is not laid yet */ }
-.la-tile { position: relative; display: block; contain: content; }
-.la-face { position: absolute; left: 0; top: 0; width: var(--tile); height: var(--tile); border-radius: 0; }
-/* The ring lies above the drawing, which would cover an outline: dark and light, to be seen on any glaze. */
-.la-tile::after { position: absolute; inset: 0; border: 4px solid var(--ink); outline: 3px solid var(--paper); outline-offset: -7px; }
-.la-tile:focus-visible { outline: 0; }
-.la-tile:focus-visible::after, .la-tile:active::after { content: ''; }
-@media (hover: hover) { .la-tile:hover::after { content: ''; } }
-.la-glaze { animation: la-glaze 0.5s ease-out backwards; animation-delay: calc(var(--turn) * 40ms); }
-/* The glaze runs from the middle of the tile to its corners. */
-@keyframes la-glaze { from { clip-path: circle(0); } to { clip-path: circle(72%); } }
-@media (prefers-reduced-motion: reduce) { .la-glaze { animation: none; } }
-.la-skip { position: absolute; z-index: 2; left: 12px; top: -80px; }
-.la-skip:focus { top: 12px; }
-
-.la-sign { grid-column: 1 / -1; min-width: 0; background: var(--paper); }
-.la-say, .la-lines { display: grid; gap: 6px; }
-.la-say { padding: 0 var(--gap) 18px; text-wrap: pretty; }
-.la-count { font: 800 clamp(1.75rem, 1.4rem + 1.6vw, 2.25rem)/1 var(--text); text-wrap: balance; }
-
-.la-at { display: flex; align-items: center; gap: 8px; }
-
-.la-best { container-type: inline-size; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 20px; padding: 28px var(--gap) 0; }
-.la-best:empty { padding: 0; }
-.la-best:focus { outline: 0; }
-.la-all { white-space: nowrap; }
-.la-chance { display: grid; gap: 4px; justify-items: start; margin-top: 6px; }
-.la-go { width: 100%; }
-
-.la-more { display: grid; grid-template-columns: minmax(0, 1fr); gap: 48px; padding: 56px var(--gap) 0; }
-.la-price { flex: none; display: grid; justify-items: end; gap: 2px; font-variant-numeric: tabular-nums; }
-.la-price > b { font-weight: 600; }
-.la-folds > * + * { border-top: 1px solid var(--line); }
-.la-open { max-width: 68ch; display: grid; gap: 10px; justify-items: start; }
-
-@container (min-width: 440px) {
-  .la-chance { grid-auto-flow: column; justify-content: start; align-items: center; gap: 12px; }
+/* --- the finder: questions, and what they come to --- */
+.la-finder { display: flex; flex-direction: column; gap: 32px; padding-top: clamp(16px, 3vw, 44px); }
+.la-head { display: grid; gap: 16px; }
+.la-head > .lead, .la-body > .lead { text-wrap: pretty; }
+.la-ask { display: grid; gap: 34px; align-content: start; }
+.qk { display: grid; gap: 20px; }
+.qk-pair { display: grid; gap: 16px 20px; align-items: start; }
+.la-free { color: var(--muted); font-size: 0.9375rem; }
+/* On a phone the letters lie at the lower edge of the window until the page has come down to them. */
+.la-board { display: contents; }
+.la-strip { position: sticky; bottom: 0; z-index: 10; margin: 0 calc(-1 * var(--gap)); padding: 0 var(--gap) env(safe-area-inset-bottom); border: solid var(--line); border-width: 1px 0; background: var(--card); }
+.la-over { margin-bottom: -16px; font-size: 1.125rem; font-weight: 650; line-height: 1.35; letter-spacing: -0.01em; }
+.la-over > .skeleton { display: block; width: 16em; max-width: 100%; }
+.la-failed { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 12px 0; }
+.la-said { display: grid; gap: 14px; }
+.la-go { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
+.la-go > .btn { flex: 1 1 auto; }
+@media (max-width: 1023px) {
+  /* What is jumped to must not end up under the letters. */
+  html:has(.public .la) { --bar: 104px; }
+  .la-strip.blank { position: static; }
+  .la-strip.blank:has(> .la-failed) { position: sticky; }
+  .la-strip:has(> .la-failed) > .ls { display: none; }
 }
-@media (min-width: 720px) and (min-height: 480px) {
-  .la-first { grid-template: auto 1fr / minmax(0, 1fr) var(--wall); }
-  .la-ask { grid-area: 1 / 1; container-type: inline-size; padding: clamp(20px, 5vh, 56px) clamp(28px, 3.4vw, 56px) 32px var(--gap); }
-  .la-title { font-size: clamp(2.5rem, min(14.4cqw, 8.4vh), 4.75rem); }
-  .la-best { grid-area: 2 / 1; padding: 0 clamp(28px, 3.4vw, 56px) 48px var(--gap); }
-  .la-go { width: auto; justify-self: start; }
-  .la-wall { grid-area: 1 / 2 / span 2; align-self: start; position: sticky; top: var(--top); height: calc(100vh - var(--top)); }
-  .la-sign { container-type: size; border: 4px solid var(--brand); overflow: hidden; }
-  .la-say { height: 100%; align-content: center; padding: 8px 20px; }
-  .la-say, .la-lines { gap: 10px; }
-  .la-count { font-size: clamp(1.5rem, min(11.4cqw, 23cqh), 4rem); }
+@media (min-width: 600px) {
+  .qk-pair { grid-template-columns: minmax(0, 13rem) minmax(0, 24rem); }
+  .la-go > .btn { flex: none; }
+}
+@media (min-width: 1024px) {
+  .la-finder { display: grid; grid-template: 'head board' auto 'ask board' 1fr / minmax(0, 1fr) minmax(380px, 440px); gap: 36px clamp(48px, 6vw, 104px); }
+  .la-head { grid-area: head; }
+  .la-ask { grid-area: ask; }
+  .la-board { grid-area: board; display: grid; gap: 10px; align-self: start; position: sticky; top: calc(var(--top) + 24px); padding: 26px 30px 30px; border: 1px solid var(--line); border-radius: var(--r-panel); background: var(--card); }
+  .la-strip { position: static; margin: 0; padding: 0; border: 0; background: none; }
+  .la-over { margin: 0; }
+  .la-go > .btn { flex: 1 1 100%; }
+}
 
-  /* Below, two columns on the same axis as the wall. An answer that opens on the left moves nothing on the right. */
-  .la-more { grid-template: auto auto 1fr / minmax(0, 1fr) var(--wall); gap: 72px 0; padding: 80px 0 0 var(--gap); }
-  .la-way, .la-asks { padding-right: clamp(28px, 3.4vw, 56px); }
-  .la-where { grid-row: span 2; }
-  .la-asks { grid-row: span 2; }
-  .la-where, .la-app { max-width: 760px; padding-right: var(--gap); }
+@media (min-width: 1024px) and (max-height: 759px) {
+  .la-board { gap: 4px; top: calc(var(--top) + 12px); padding: 18px 26px 22px; }
+  .la-go { gap: 8px; }
+  .la-go > .btn { min-height: 48px; }
+}
+
+/* --- below: a heading at the left, its text at the right --- */
+.la-part { display: grid; gap: 22px; margin-top: clamp(44px, 6vw, 80px); padding-top: clamp(28px, 4vw, 48px); border-top: 1px solid var(--line); }
+.la-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; align-content: start; min-width: 0; }
+.la-body > p, .la-how p { max-width: 66ch; }
+.la-body > .fr-list { margin-top: -18px; }
+.la-how, .la-list { display: grid; gap: 28px; }
+.la-how > li { display: grid; gap: 8px; }
+.la-means { display: grid; gap: 10px; margin-top: 6px; }
+.la-means > li { display: flex; gap: 12px; }
+.la-list { gap: 12px; }
+.la-example { padding: 18px 20px 8px; border: 1px solid var(--line); border-radius: var(--r-panel); background: var(--card); }
+.la-example > figcaption { color: var(--muted); font-size: 0.9375rem; }
+.la-example > p { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; margin: 6px 0 12px; }
+.la-example dl > div { display: grid; gap: 2px 20px; padding: 12px 0; border-top: 1px solid var(--line); }
+.la-example dt { color: var(--muted); font-size: 0.9375rem; }
+.la-example dd { display: grid; gap: 3px; justify-items: start; }
+.la-lands > li { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 4px 14px; padding: 16px 0; border-top: 1px solid var(--line); }
+.la-lands > li:first-child { padding-top: 0; border-top: 0; }
+.la-lands .flag { width: 30px; height: 20px; }
+.la-lands > li > .link { justify-self: start; font-size: 1.125rem; }
+.la-lands > li > :nth-child(n + 3) { grid-column: 2; justify-self: start; }
+.la-soon { display: flex; flex-wrap: wrap; gap: 10px 22px; }
+.la-soon > li { display: inline-flex; align-items: center; gap: 8px; }
+.la-asks > .fold { border-top: 1px solid var(--line); }
+.la-asks > .fold:first-child { border-top: 0; }
+.la-asks .fold > summary { min-height: 60px; font-size: 1.0625rem; }
+.la-asks .fold-body { display: grid; gap: 12px; max-width: 66ch; padding-bottom: 22px; }
+.la-end { display: grid; gap: 28px; justify-items: start; margin-top: clamp(72px, 10vw, 136px); }
+@media (min-width: 720px) {
+  .la-how > li { grid-template-columns: minmax(0, 14rem) minmax(0, 1fr); gap: 8px 28px; }
+  .la-example dl > div { grid-template-columns: minmax(0, 11rem) minmax(0, 1fr); }
+  .la-how > li > :not(h3) { grid-column: 2; }
+  .la-lands > li { grid-template-columns: auto minmax(0, 13rem) minmax(0, 1fr); }
+  .la-lands > li > :nth-child(n + 3) { grid-column: 3; }
+}
+@media (min-width: 1024px) {
+  .la-part { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 0 48px; }
+  /* The heading stays beside its text for as long as that lasts. */
+  .la-part > h2 { position: sticky; top: calc(var(--top) + 24px); align-self: start; }
 }

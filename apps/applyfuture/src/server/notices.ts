@@ -126,7 +126,7 @@ export async function flushMail(env: Bindings, origin: string, max = 20): Promis
 async function sayRefused(db: D1Database) {
   const admins = await all<{ id: number }>(db, `SELECT id FROM users WHERE role = 'admin' AND active = 1`);
   const once = `mail_refused:${tashkentToday()}`;
-  await db.batch(admins.map((a) => noticeStmt(db, { to: a.id, kind: 'mail_refused', params: {}, link: '/staff/agency', mail: false, once: `${once}:${a.id}` })));
+  await db.batch(admins.map((a) => noticeStmt(db, { to: a.id, kind: 'mail_refused', params: {}, link: '/staff/office', mail: false, once: `${once}:${a.id}` })));
 }
 
 /** Who of the staff hears about a student: the keeper, else the student's manager, else the admins. */

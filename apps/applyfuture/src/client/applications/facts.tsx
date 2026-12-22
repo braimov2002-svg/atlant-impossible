@@ -1,11 +1,16 @@
 // What this application is about, how to follow it at the university, and what came from there.
 import { useId, useState, type ReactNode } from 'react';
+import type { Fee } from '../../shared/catalog';
+import { inUsd, yearlyUsd } from '../../shared/rounds';
 import type { AppDetail } from '../../shared/types';
 import { api } from '../api';
 import { useFmt, useT } from '../context';
 import { invalidate, useAction } from '../data';
 import { applications } from '../i18n/applications';
+import { useHead } from '../matches';
 import { Link } from '../router';
+import { useSay } from '../say';
+import { Origin } from '../ui/checks';
 import { Sheet, toast, useUnsaved } from '../ui/float';
 import { Letters } from '../ui/history';
 import { Btn, Choice, CopyBtn, ErrorLine, Facts, IconBtn, Input, Section, TextArea } from '../ui/kit';
@@ -13,12 +18,32 @@ import { useChange } from './change';
 import { wasSent } from './when';
 
 const canEdit = (a: AppDetail) => a.status === 'draft' || a.status === 'fix';
+/** The page of the programme, with every requirement and where it is written; of the institution, once it is no longer offered. */
+export const cardOf = (a: Pick<AppDetail, 'university' | 'program' | 'shut'>) => `/u/${a.university.slug}${a.shut === 'gone' ? '' : `/${a.program.code}`}`;
 
 export function About({ a }: { a: AppDetail }) {
   const t = useT(applications);
   const f = useFmt();
+  const say = useSay();
+  const rates = useHead().data?.rates ?? {};
   const [editing, setEditing] = useState(false);
-  const { fee, tuition } = a.full_program;
+  const { fees } = a.full_program;
+  const year = yearlyUsd(a.full_program, rates);
+  /** As the page of the university has it, then in dollars, and the day somebody last looked. */
+  const price = (kind: Fee['kind'], usd: string | false | null) => {
+    const x = fees.find((y) => y.kind === kind);
+    if (!x) return t('unknown');
+    const known = x.min !== null;
+    return (
+      <span className="ap-price">
+        {known && (kind === 'application' && !x.min ? t('no_fee') : f.fee(x))}
+        {known && usd && x.currency !== 'USD' && <small>{usd}</small>}
+        <Origin proof={x.proof} sources={[]} term={x.term} />
+      </span>
+    );
+  };
+  const fee = fees.find((x) => x.kind === 'application' && x.min);
+  const once = fee && inUsd(fee.min!, fee.currency, rates);
   return (
     <Section title={t('about')} action={canEdit(a) && a.shut !== 'gone' && <Btn kind="quiet" size="s" icon="pencil-simple" onClick={() => setEditing(true)}>{t('edit')}</Btn>}>
       <Facts items={[
@@ -26,12 +51,12 @@ export function About({ a }: { a: AppDetail }) {
         [t('f_major'), a.major],
         [t('f_start'), f.term(a.term) || t('unknown')],
         [t('f_close'), canEdit(a) && !wasSent(a) && !a.shut && (a.close_on ? t(a.close_sure ? 'until' : 'until_about', { day: f.day(a.close_on) }) : t('unknown'))],
-        [t('f_tuition'), tuition?.max === 0 ? t('free') : f.tuition(a.full_program)],
-        [t('f_fee'), !fee ? t('unknown') : fee.amount ? f.money(fee.amount, fee.currency) : t('no_fee')],
+        [t('f_tuition'), price('tuition', year && year.max > 0 && say.price(year))],
+        [t('f_fee'), price('application', !!once && f.usd(once))],
         [t('f_note'), a.student_note && <span className="ap-note">{a.student_note}</span>],
       ]} />
       <p className="ap-links">
-        <Link className="link" to={`/u/${a.university.slug}`}>{t('sources')}</Link>
+        <Link className="link" to={cardOf(a)}>{t('sources')}</Link>
         {a.website && <a className="link" href={a.website} target="_blank" rel="noreferrer">{t('website')}</a>}
       </p>
       {editing && <Edit a={a} onClose={() => setEditing(false)} />}

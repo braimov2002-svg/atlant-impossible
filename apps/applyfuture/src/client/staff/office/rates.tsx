@@ -1,13 +1,14 @@
 // What a dollar is worth: from the Central Bank every morning, or typed in by hand.
 import { useState, type FormEvent } from 'react';
 import { flushSync } from 'react-dom';
+import { needOf } from '../../../shared/catalog';
 import { daysBetween, tashkentToday } from '../../../shared/dates';
 import { CURRENCIES, type Currency } from '../../../shared/names';
 import type { Settings } from '../../../shared/types';
 import { api } from '../../api';
 import { useFmt, useT } from '../../context';
 import { invalidate, put, useAction } from '../../data';
-import { agency } from '../../i18n/office';
+import { office } from '../../i18n/office';
 import { useCatalog } from '../../matches';
 import { NumberField } from '../../ui/fields';
 import { confirm, toast } from '../../ui/float';
@@ -21,9 +22,9 @@ const ALL = CURRENCIES.filter((c): c is Cur => c !== 'USD');
 const OLD = 7;
 
 export function RatesPart({ kept }: { kept: Settings }) {
-  const t = useT(agency);
+  const t = useT(office);
   const f = useFmt();
-  const catalog = useCatalog().data;
+  const catalog = useCatalog();
   const flip = useAction();
   /** Where the switch is on its way to: it moves at once, and back if the server refuses. */
   const [going, setGoing] = useState<boolean | null>(null);
@@ -31,7 +32,10 @@ export function RatesPart({ kept }: { kept: Settings }) {
   const [own, setOwn] = useState<Partial<Record<Cur, number | null>>>({});
   const [tried, setTried] = useState(false);
   const { rates, rates_on: on, rates_auto: auto } = kept;
-  const found = new Set(catalog?.universities.flatMap((u) => u.programs.map((p) => p.tuition?.currency)));
+  const found = new Set<string | undefined>([
+    ...(catalog.data?.countries.filter((x) => x.state === 'open').map((x) => x.currency) ?? []),
+    ...(catalog.data?.universities.flatMap((u) => u.programs.flatMap((p) => [...p.fees.map((x) => x.currency), needOf(p, 'funds')?.value?.currency])) ?? []),
+  ]);
   // The soum is not in the prices, but every student counts in it.
   const near = ALL.filter((c) => c === 'UZS' || found.has(c)).sort((a, b) => Number(b === 'UZS') - Number(a === 'UZS'));
   const rest = ALL.filter((c) => !near.includes(c));
@@ -75,7 +79,7 @@ export function RatesPart({ kept }: { kept: Settings }) {
     <div className={auto ? 'of-rates read' : 'of-rates'}>
       {list.map((c) =>
         auto ? <p key={c}><span className="muted">{t(c)}</span><b className="tab-num">{rates[c] ? `${f.num(rates[c], rates[c] < 100 ? 4 : 2)} ${c}` : t('unknown')}</b></p> : (
-          <NumberField key={c} label={t(c)} unit={c} value={typed[c] ?? null} onChange={(v) => { if (error) clear(); setOwn({ ...own, [c]: v }); }} error={tried && bad(c) && t('k_bad')} />
+          <NumberField key={c} label={t(c)} unit={c} money value={typed[c] ?? null} onChange={(v) => { if (error) clear(); setOwn({ ...own, [c]: v }); }} error={tried && bad(c) && t('k_bad')} />
         ))}
     </div>
   );
@@ -92,7 +96,7 @@ export function RatesPart({ kept }: { kept: Settings }) {
       <form className="stack g20" noValidate onSubmit={send}>
         <div><h2 className="h2">{t('k_dollar')}</h2><p className="muted">{t('k_dollar_text')}</p></div>
         {grid(near)}
-        {catalog && rest.length > 0 && <Fold title={t('k_rest')} open={tried && rest.some(bad)}>{grid(rest)}</Fold>}
+        {!catalog.loading && rest.length > 0 && <Fold title={t('k_rest')} open={tried && rest.some(bad)}>{grid(rest)}</Fold>}
         {!auto && <Dock dirty={changed.length > 0} busy={busy} error={error} onUndo={undo} />}
       </form>
     </div>
@@ -100,6 +104,6 @@ export function RatesPart({ kept }: { kept: Settings }) {
 }
 
 function Bank() {
-  const t = useT(agency);
+  const t = useT(office);
   return <Btn kind="line" size="s" icon="arrow-up-right" href="https://cbu.uz/uz/arkhiv-kursov-valyut/">{t('k_bank')}</Btn>;
 }

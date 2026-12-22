@@ -41,7 +41,7 @@
    "body": "DEMO Ministry of Universities",
    "valid_until": "2028-02-29",
    "source": "register",
-   "quote": "Listed as recognised."
+   "quote": "Listed as recognised until 2028-02-29."
   }
  ],
  "programs": [
@@ -114,7 +114,7 @@
      "year": 2027,
      "amount_max": 2800,
      "source": "call",
-     "quote": "Tuition 156 EUR per year"
+     "quote": "Tuition 156 to 2800 EUR per year"
     },
     {
      "kind": "application",
@@ -238,7 +238,7 @@
      "year": 2027,
      "amount_max": 2800,
      "source": "call",
-     "quote": "Tuition 156 EUR per year"
+     "quote": "Tuition 156 to 2800 EUR per year"
     },
     {
      "kind": "application",

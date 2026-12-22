@@ -186,6 +186,12 @@ interface TestInfo {
   section?: number;
   /** The certificates commonly handed in at this level. */
   also?: string;
+  /** Its name, where that is not the same in every language. */
+  names?: Names;
+  /** What its levels are called, from `min` on. */
+  levels?: readonly Names[];
+  /** A finished course and no exam: whose courses count, each institution says itself, in the note beside it. */
+  course?: true;
 }
 const cefr = (lang: TeachLang, also = ''): TestInfo => ({ name: 'CEFR', lang, min: 1, max: 6, step: 1, strong: 1, years: 0, ...(also ? { also } : {}) });
 /**
@@ -203,6 +209,17 @@ const TEST_LIST = {
   cefr_en: cefr('en', 'Cambridge, LanguageCert'),
   topik: { name: 'TOPIK', lang: 'ko', min: 1, max: 6, step: 1, strong: 1, years: 2 },
   kiip: { name: 'KIIP', lang: 'ko', min: 1, max: 5, step: 1, strong: 1, years: 0 },
+  // Both follow the national curriculum: levels 1 and 2 are for beginners, 3 and 4 the middle ones.
+  ko_course: {
+    name: 'Korean course', lang: 'ko', min: 1, max: 6, step: 1, strong: 1, years: 0, course: true,
+    names: ['Koreya universitetidagi koreys tili kursi', 'Курс корейского при корейском университете', 'Korean course at a Korean university'],
+    levels: [1, 2, 3, 4, 5, 6].map((n): Names => [`${n}-daraja`, `уровень ${n}`, `level ${n}`]),
+  },
+  sejong: {
+    name: 'King Sejong Institute', lang: 'ko', min: 1, max: 4, step: 1, strong: 1, years: 0, course: true,
+    names: ['Qirol Sejong instituti', 'Институт короля Седжона', 'King Sejong Institute'],
+    levels: [["boshlang'ich 1", 'начальный 1', 'Beginner 1'], ["boshlang'ich 2", 'начальный 2', 'Beginner 2'], ["o'rta 1", 'средний 1', 'Intermediate 1'], ["o'rta 2", 'средний 2', 'Intermediate 2']],
+  },
   jlpt: { name: 'JLPT', lang: 'ja', min: 1, max: 5, step: 1, strong: 1, years: 0 },
   hsk: { name: 'HSK', lang: 'zh', min: 1, max: 9, step: 1, strong: 1, years: 2 },
   testdaf: { name: 'TestDaF', lang: 'de', min: 3, max: 5, step: 1, strong: 1, years: 0, section: 5 },
@@ -254,13 +271,18 @@ const isCefr = (test: TestKey) => test.startsWith('cefr_');
 const cefrLang = (test: TestKey, lang: Lang) => `${nameOf(TEACH_LANGS[TESTS[test].lang as TeachLang], lang)}${lang === 'uz' ? ' tili' : ''}`;
 const capital = (s: string) => s[0].toUpperCase() + s.slice(1);
 /** 'IELTS', 'CEFR (nemis tili)' */
-export const testName = (test: TestKey, lang: Lang) => (isCefr(test) ? `CEFR (${cefrLang(test, lang)})` : TESTS[test].name);
-/** '6.5', '4', 'B2', 'N3' */
-export const scoreText = (test: TestKey, score: number) =>
-  isCefr(test) ? (CEFR[score] ?? String(score)) : test === 'jlpt' ? `N${6 - score}` : test === 'dsh' ? `DSH-${score}` : TESTS[test].step < 1 ? score.toFixed(1) : String(score);
-/** 'IELTS 6.5', 'TOPIK 4', 'Nemis tili B2', 'DSH-2' — how a result is written. */
+export const testName = (test: TestKey, lang: Lang) => (isCefr(test) ? `CEFR (${cefrLang(test, lang)})` : TESTS[test].names ? nameOf(TESTS[test].names, lang) : TESTS[test].name);
+/** '6.5', '4', 'B2', 'N3', 'Intermediate 1' */
+export const scoreText = (test: TestKey, score: number, lang: Lang = 'en') => {
+  const { levels, min, step } = TESTS[test];
+  const level = levels?.[score - min];
+  return level ? nameOf(level, lang) : isCefr(test) ? (CEFR[score] ?? String(score)) : test === 'jlpt' ? `N${6 - score}` : test === 'dsh' ? `DSH-${score}` : step < 1 ? score.toFixed(1) : String(score);
+};
+/** 'IELTS 6.5', 'TOPIK 4', 'Nemis tili B2', 'DSH-2', 'King Sejong Institute, Intermediate 1' — how a result is written. */
 export const testLabel = (test: TestKey, score: number, lang: Lang) =>
-  test === 'dsh' ? scoreText(test, score) : `${isCefr(test) ? capital(cefrLang(test, lang)) : TESTS[test].name} ${scoreText(test, score)}`;
+  test === 'dsh' ? scoreText(test, score) : `${isCefr(test) ? capital(cefrLang(test, lang)) : testName(test, lang)}${TESTS[test].levels ? ',' : ''} ${scoreText(test, score, lang)}`;
+/** The exam has to be taken, and that is all: the lowest score of its scale is enough. Of levels the first one is a level like the others. */
+export const anyScore = (test: TestKey, min: number) => min <= TESTS[test].min && (TESTS[test].step < 1 || TESTS[test].max > 9);
 
 /**
  * Documents a university may ask for. `by: 'staff'` ones are filled in by our staff.

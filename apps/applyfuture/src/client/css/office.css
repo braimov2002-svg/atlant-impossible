@@ -1,4 +1,4 @@
-/* Colleagues, the agency's settings and connections, the phone's «more». */
+/* Colleagues, the settings and connections of the office. */
 .of-any { overflow-wrap: anywhere; }
 
 /* --- colleagues --------------------------------------------------------- */
@@ -9,16 +9,16 @@
 .of-table :is(th, td):first-child { padding-left: 12px; width: 40%; }
 .of-table tbody tr { cursor: pointer; }
 .of-who { font-size: 1rem; font-weight: 700; }
-.of-table tr:hover .of-who { text-decoration: underline; text-underline-offset: 0.18em; }
+@media (hover: hover) { .of-table tr:hover .of-who { text-decoration: underline; text-underline-offset: 0.18em; } }
 .of-mail { display: block; color: var(--muted); font-size: 0.875rem; overflow-wrap: anywhere; }
-@media (min-width: 720px) { .of-lead { grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 32px; } }
+@media (min-width: 600px) { .of-lead { grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 32px; } }
 
-/* lines that belong together, each begun by a small station */
+/* lines that belong together */
 .of-list, .of-can ul { display: grid; gap: 8px; }
 .of-list > li, .of-can li { position: relative; padding-left: 20px; }
-.of-list > li::before, .of-can li::before { content: ''; position: absolute; left: 0; top: 0.5em; width: 9px; height: 9px; border: 2.5px solid var(--path); border-radius: 50%; }
+.of-list > li::before, .of-can li::before { content: ''; position: absolute; left: 0; top: 0.5em; width: 8px; height: 8px; border: 2px solid var(--edge); border-radius: 50%; }
 
-/* --- the agency -------------------------------------------------------- */
+/* --- the settings ------------------------------------------------------- */
 /* Beside the preview the form is narrow on a small computer: its own width decides, not that of the window. */
 .of-form { container-type: inline-size; }
 .of-cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
@@ -26,7 +26,7 @@
 .of-days { max-width: 460px; }
 .of-days .choice { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
 .of-days .choice label { justify-content: center; padding-inline: 0; }
-.of-clock { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; max-width: 340px; }
+.of-clock { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; max-width: 460px; }
 @container (min-width: 540px) { .of-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } .of-cols > .whole { grid-column: 1 / -1; } }
 
 /* the end of a form; in sight for as long as something is not saved */
@@ -45,12 +45,15 @@ html:has(.of-dock.on) { scroll-padding-bottom: calc(var(--bar) + env(safe-area-i
 .of-seen > h3 { color: var(--muted); font-weight: 500; }
 .of-foot { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 4px -18px -16px; padding: 16px 18px; border-radius: 0 0 var(--r-panel) var(--r-panel); background: var(--tint); overflow-wrap: anywhere; }
 
-/* a number and the sentence that says what it does */
+/* the tabs above have a line of their own */
+.of-rules > .pf-group:first-child { padding-top: 0; border-top: 0; }
+/* a number and the sentence that says what it does: beside each other where the sentence has room for it */
+.of-rules > .pf-group > :last-child { container-type: inline-size; }
 .of-rule { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px 32px; align-items: start; }
 .of-rule + .of-rule, .of-line { margin-top: 12px; }
 .of-rule .with-unit { max-width: 260px; }
-.of-eg { display: grid; gap: 8px; padding-left: 16px; border-left: 4px solid var(--path); max-width: 68ch; }
-@media (min-width: 720px) { .of-rule { grid-template-columns: 260px minmax(0, 1fr); } }
+.of-eg { display: grid; gap: 8px; padding-left: 14px; border-left: 2px solid var(--line); max-width: 68ch; }
+@container (min-width: 540px) { .of-rule { grid-template-columns: 260px minmax(0, 1fr); } }
 
 /* what a dollar is worth */
 .of-from { max-width: 640px; }
@@ -62,6 +65,7 @@ html:has(.of-dock.on) { scroll-padding-bottom: calc(var(--bar) + env(safe-area-i
 /* what the app is connected to */
 /* brought into view after a change, with the heading that stands above it on a phone */
 .of-state { display: grid; gap: 6px; max-width: 68ch; scroll-margin-top: 104px; }
+.of-state > .mark { justify-self: start; }
 .of-state:focus { outline: 0; /* no control: reading only goes on here */ }
 .of-room { max-width: 420px; }
 .of-start { justify-items: start; }

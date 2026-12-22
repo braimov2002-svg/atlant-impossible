@@ -18,7 +18,7 @@ export function WhoCan() {
         {(['staff', 'admin'] as const).map((role) => (
           <div key={role} className="stack g8">
             <h3 className="h3">{t(`can_${role}`)}</h3>
-            <ul>{([1, 2, 3, 4] as const).map((n) => <li key={n}>{t(`can_${role}_${n}`)}</li>)}</ul>
+            <ul>{([1, 2, 3, 4, 5] as const).map((n) => <li key={n}>{t(`can_${role}_${n}`)}</li>)}</ul>
           </div>
         ))}
       </div>

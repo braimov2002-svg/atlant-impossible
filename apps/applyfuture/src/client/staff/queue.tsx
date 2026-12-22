@@ -22,8 +22,8 @@ interface List { applications: AppRow[]; counts: Record<Filter, number> }
 export default function Queue({ params }: PageProps) {
   const t = useT(desk);
   const { query } = useRoute();
-  const split = useMedia('(min-width: 1180px)');
-  const phone = useMedia('(max-width: 899px)');
+  const split = useMedia('(min-width: 1200px)'); // as .with-aside in styles.css
+  const small = useMedia('(max-width: 1023px)');
   const id = params.id ? Number(params.id) : 0;
   const filter = FILTERS.find((k) => k === query.get('filter')) ?? 'work';
   const q = query.get('q') ?? '';
@@ -86,7 +86,7 @@ export default function Queue({ params }: PageProps) {
   const theCase = lost ? <Empty icon="lock-simple" title={t('gone')} action={<Btn to={to()}>{t('to_queue')}</Btn>}>{t('gone_text')}</Empty> : <Show q={one} lines={10}>{(a) => <Case key={a.id} a={a} split={split} />}</Show>;
   const student = lost ? undefined : one.data?.student;
   if (id && query.has('check') && !lost) return <Check q={one} back={to(id)} />;
-  if (id && !split) return <Page title={student?.name ?? t('application')} back={to()} actions={phone && student && <ReachMenu student={student} />}>{theCase}</Page>;
+  if (id && !split) return <Page title={student?.name ?? t('application')} back={to()} actions={small && student && <ReachMenu student={student} />}>{theCase}</Page>;
   const find = <div className="dk-find" onKeyDown={keys}><Find q={q} /></div>;
   return (
     <Page title={t('queue')} width="full" actions={split && find}>

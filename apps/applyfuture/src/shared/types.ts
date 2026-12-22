@@ -305,7 +305,7 @@ export interface FactsDone {
    */
   refused: { table: FactTable; id: number; why: 'changed' | 'not_opened' | 'source' | 'wrong' | 'gone' }[];
 }
-/** GET /data/queue?kind=drafts|old&country= → { groups }: what waits, by the page it is to be compared with. */
+/** GET /data/queue?kind=drafts|old&country= → { groups }: what waits, by the page it is to be compared with; of twenty institutions at a time, those with the oldest checks first. */
 export interface DataGroup {
   institution: { id: number; slug: string; name: string; country: Country } | null;
   country: Country;
@@ -338,6 +338,9 @@ export interface DataLine {
   action: (typeof DATA_ACTIONS)[number];
   table: FactTable | 'institutions' | 'countries' | 'sources' | 'reports';
   row_id: number | null;
+  country: Country | null;
+  /** null – it is about the country, or the institution was deleted later. */
+  institution: { id: number; name: string } | null;
   source: { url: string; title: string } | null;
   before: FactRow | null;
   after: FactRow | null;

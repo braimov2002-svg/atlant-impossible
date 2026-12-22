@@ -1,7 +1,7 @@
 // Pictures of the running demo (scripts/demo.mjs --web 5173):
-//   node apps/applyfuture/scripts/shot.mjs --web 5173 --as student --size phone,desktop --theme light,dark --lang uz --out /tmp/shots /apps /docs
+//   node apps/applyfuture/scripts/shot.mjs --web 5173 --as student --size phone,desktop --theme light,dark --lang en,uz --out /tmp/shots /apps /docs
 // --as     student | new_student | no_certificate | staff | admin | nobody
-// --size   phone (390×844), small (360×640), tablet (820×1180), desktop (1440×900); --full takes the whole page
+// --size   phone (390×844), small (360×640), tablet (820×1180), desktop (1440×900), or any other as 1150x800; --full takes the whole page
 // --click  a CSS selector or text=… to press before the picture (may repeat); --wait ms after that
 // Says what went wrong on each page: errors in the console, refused requests, a page wider than the screen.
 import { existsSync, mkdirSync, readFileSync } from 'node:fs';
@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url';
 const { chromium } = createRequire(import.meta.url)('playwright');
 const root = fileURLToPath(new URL('..', import.meta.url));
 const args = process.argv.slice(2);
-const flags = { web: '5173', as: 'student', size: 'phone,desktop', theme: 'light', lang: 'uz', out: '.', wait: '400', port: '', scale: '1' };
+const flags = { web: '5173', as: 'student', size: 'phone,desktop', theme: 'light', lang: 'en', out: '.', wait: '400', port: '', scale: '1' };
 const clicks = [];
 const paths = [];
 let full = false;
@@ -36,39 +36,39 @@ if (flags.as !== 'nobody') {
   if (!res.ok()) throw new Error(`sign-in: ${res.status()} ${await res.text()}`);
   // Our staff have not agreed to the terms yet, and would be asked for it on every page.
   await ctx.request.post(`${web}/api/auth/consent`, { data: {}, headers: { origin: web } });
-  await ctx.request.post(`${web}/api/auth/me`, { data: { lang: flags.lang }, headers: { origin: web } });
   cookies = await ctx.cookies();
   await ctx.close();
 }
-for (const size of flags.size.split(',')) {
-  for (const theme of flags.theme.split(',')) {
-    const [width, height] = SIZES[size];
-    const ctx = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: Number(flags.scale), hasTouch: width < 900, isMobile: width < 900 });
-    await ctx.addCookies(cookies);
-    await ctx.addInitScript(([l, t]) => { try { localStorage.setItem('apply_lang', l); localStorage.setItem('apply_theme', t); } catch { /* a letter's frame has no storage */ } }, [flags.lang, theme]);
-    for (const path of paths) {
-      const page = await ctx.newPage();
-      const bad = [];
-      page.on('console', (m) => m.type() === 'error' && bad.push(m.text()));
-      page.on('pageerror', (e) => bad.push(String(e)));
-      page.on('response', (r) => r.status() >= 400 && bad.push(`${r.status()} ${r.url().replace(web, '')}`));
-      await page.goto(web + path, { waitUntil: 'load' });
-      await page.waitForFunction(() => document.fonts.status === 'loaded' && !document.querySelector('.splash, .skeleton'), null, { timeout: 15_000 }).catch(() => bad.push('still loading after 15 s'));
-      for (const c of clicks) await page.locator(c).first().click({ timeout: 5000 }).catch((e) => bad.push(`click ${c}: ${String(e).split('\n')[0]}`));
-      await page.waitForTimeout(Number(flags.wait));
-      const wide = await page.evaluate(() => {
-        const w = document.documentElement.clientWidth;
-        if (document.documentElement.scrollWidth <= w) return '';
-        const el = [...document.querySelectorAll('body *')].find((e) => e.getBoundingClientRect().right > w + 1 && getComputedStyle(e).position !== 'fixed');
-        return `wider than the screen: ${el?.tagName}.${el?.className}`;
-      });
-      if (wide) bad.push(wide);
-      const file = join(flags.out, `${(path.replace(/^\/|[?#].*$/g, '').replaceAll('/', '-') || 'home')}-${flags.as}-${size}-${theme}-${flags.lang}.png`);
-      await page.screenshot({ path: file, fullPage: full, animations: 'disabled' });
-      console.log(`${file}${bad.length ? `\n  ${[...new Set(bad)].join('\n  ')}` : ''}`);
-      await page.close();
-    }
-    await ctx.close();
+const looks = flags.lang.split(',').flatMap((lang) => flags.size.split(',').flatMap((size) => flags.theme.split(',').map((theme) => ({ lang, size, theme }))));
+for (const { lang, size, theme } of looks) {
+  const [width, height] = SIZES[size] ?? size.split('x').map(Number);
+  const ctx = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: Number(flags.scale), hasTouch: width < 900, isMobile: width < 900 });
+  await ctx.addCookies(cookies);
+  // Somebody signed in has their language in the account.
+  if (cookies.length) await ctx.request.post(`${web}/api/auth/me`, { data: { lang }, headers: { origin: web } });
+  await ctx.addInitScript(([l, t]) => { try { localStorage.setItem('apply_lang', l); localStorage.setItem('apply_theme', t); } catch { /* a letter's frame has no storage */ } }, [lang, theme]);
+  for (const path of paths) {
+    const page = await ctx.newPage();
+    const bad = [];
+    page.on('console', (m) => m.type() === 'error' && bad.push(m.text()));
+    page.on('pageerror', (e) => bad.push(String(e)));
+    page.on('response', (r) => r.status() >= 400 && bad.push(`${r.status()} ${r.url().replace(web, '')}`));
+    await page.goto(web + path, { waitUntil: 'load' });
+    await page.waitForFunction(() => document.fonts.status === 'loaded' && !document.querySelector('.splash, .skeleton'), null, { timeout: 15_000 }).catch(() => bad.push('still loading after 15 s'));
+    for (const c of clicks) await page.locator(c).first().click({ timeout: 5000 }).catch((e) => bad.push(`click ${c}: ${String(e).split('\n')[0]}`));
+    await page.waitForTimeout(Number(flags.wait));
+    const wide = await page.evaluate(() => {
+      const w = document.documentElement.clientWidth;
+      if (document.documentElement.scrollWidth <= w) return '';
+      const el = [...document.querySelectorAll('body *')].find((e) => e.getBoundingClientRect().right > w + 1 && getComputedStyle(e).position !== 'fixed');
+      return `wider than the screen: ${el?.tagName}.${el?.className}`;
+    });
+    if (wide) bad.push(wide);
+    const file = join(flags.out, `${path.replace(/^\//, '').replace(/[^\w.-]+/g, '-').slice(0, 80) || 'home'}-${flags.as}-${size}-${theme}-${lang}.png`);
+    await page.screenshot({ path: file, fullPage: full, animations: 'disabled' });
+    console.log(`${file}${bad.length ? `\n  ${[...new Set(bad)].join('\n  ')}` : ''}`);
+    await page.close();
   }
+  await ctx.close();
 }
 await browser.close();

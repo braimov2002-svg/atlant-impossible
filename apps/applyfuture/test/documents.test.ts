@@ -165,7 +165,7 @@ describe('uploading', () => {
       [{ type: 'passport', part: 'apostille' }, 400, 'invalid:part'],
       [{ type: 'school_diploma', part: 'copy' }, 400, 'invalid:part'],
       [{ type: 'school_diploma', part: 'translation' }, 400, 'required:lang'],
-      [{ type: 'school_diploma', part: 'translation', lang: 'uz' }, 400, 'required:lang'],
+      [{ type: 'school_diploma', part: 'translation', lang: 'toString' }, 400, 'required:lang'],
       [{ type: 'passport', expires_on: '2027-02-30' }, 400, 'invalid:expires_on'],
       [{ type: 'passport', file: '' }, 400, 'required:file'],
       [{ type: 'passport', file: 'passport.pdf' }, 404, 'not_found'],

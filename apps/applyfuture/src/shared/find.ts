@@ -4,10 +4,10 @@
 import { applicationFee, isSolid, type Program, type RouteKind } from './catalog.ts';
 import { daysBetween, todayIn } from './dates.ts';
 import { effortOf, judgeAll, type Check, type Group, type Judged } from './judge.ts';
-import { TESTS, type Country, type Field, type Level, type TeachLang, type TestKey } from './names.ts';
+import { FIELDS, TESTS, type Country, type DocType, type Field, type Level, type TeachLang, type TestKey } from './names.ts';
 import type { Profile, Question } from './profile.ts';
 import { closeOf, inUsd, isOpen, yearlyUsd } from './rounds.ts';
-import { findUniversities } from './search.ts';
+import { findUniversities, type Findable } from './search.ts';
 import type { Catalog, CatalogUniversity } from './types.ts';
 
 /** One programme for one person. */
@@ -26,11 +26,12 @@ export interface Found extends Judged {
   effort: number;
 }
 
-export function findAll(c: Pick<Catalog, 'universities' | 'countries' | 'rates' | 'rules'>, profile: Profile, now = new Date()): Found[] {
+/** `here`: the papers this person has given us already. */
+export function findAll(c: Pick<Catalog, 'universities' | 'countries' | 'rates' | 'rules'>, profile: Profile, now = new Date(), here?: DocType[]): Found[] {
   const zones = new Map(c.countries.map((k) => [k.code, todayIn(k.zone, now)]));
   return c.universities.flatMap((university) => {
     const today = zones.get(university.country) ?? todayIn('Asia/Tashkent', now);
-    return judgeAll(university, profile, { rates: c.rates, rules: c.rules, today }).map((j, nth): Found => {
+    return judgeAll(university, profile, { rates: c.rates, rules: c.rules, today, here }).map((j, nth): Found => {
       const fee = applicationFee(j.program);
       const live = j.program.intakes
         .filter((i) => isSolid(i.proof, today) && isOpen(i, today) && (i.open ? i.open <= today : !!i.rolling))
@@ -87,8 +88,19 @@ export const wishesOf = (p: Profile): Filter => ({
 
 const ways = (x: Found) => x.program.routes.map((r) => r.kind);
 const english = (test: TestKey | undefined) => !!test && TESTS[test].lang === 'en';
-const RULES: { [K in FilterKey]: (x: Found, v: Filter[K], named: Set<number> | null) => boolean } = {
-  q: (x, _, named) => !named || named.has(x.university.id),
+/** What a programme is found by: its institution, what it is called itself, and its subjects. */
+const known = new WeakMap<Program, Findable>();
+function wordsFor({ university: u, base }: Found): Findable {
+  let hit = known.get(base);
+  if (!hit) known.set(base, (hit = { ...u, aliases: [...u.aliases, ...Object.values(base.name), ...base.fields.flatMap((f) => FIELDS[f])] }));
+  return hit;
+}
+let asked: { all: Found[]; q: string; found: Set<Findable> } | undefined;
+/** `relax` asks the same for every filter: the last answer is kept. */
+const foundBy = (all: Found[], q: string) => (asked?.all === all && asked.q === q ? asked : (asked = { all, q, found: new Set(findUniversities(q, all.map(wordsFor))) })).found;
+
+const RULES: { [K in FilterKey]: (x: Found, v: Filter[K], found: Set<Findable> | null) => boolean } = {
+  q: (x, _, found) => !found || found.has(wordsFor(x)),
   countries: (x, v) => v.includes(x.university.country),
   city: (x, v) => x.university.city === v,
   kind: (x, v) => x.university.kind === v,
@@ -111,8 +123,8 @@ const RULES: { [K in FilterKey]: (x: Found, v: Filter[K], named: Set<number> | n
 /** Those a filter lets through; `without` leaves one of its conditions aside. */
 function through(all: Found[], f: Filter, without?: FilterKey): Found[] {
   const on = activeKeys(f).filter((k) => k !== without);
-  const named = on.includes('q') ? new Set(findUniversities(f.q, [...new Map(all.map((x) => [x.university.id, x.university])).values()]).map((u) => u.id)) : null;
-  return all.filter((x) => on.every((k) => (RULES[k] as (x: Found, v: unknown, named: Set<number> | null) => boolean)(x, f[k], named)));
+  const found = on.includes('q') ? foundBy(all, f.q) : null;
+  return all.filter((x) => on.every((k) => (RULES[k] as (x: Found, v: unknown, found: Set<Findable> | null) => boolean)(x, f[k], found)));
 }
 
 export interface Results {

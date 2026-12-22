@@ -1,0 +1,992 @@
+{
+  "slug": "soongsil",
+  "name": "Soongsil University",
+  "name_local": "숭실대학교",
+  "country": "KR",
+  "city": "Seoul",
+  "type": "university",
+  "website": "https://ssu.ac.kr/",
+  "aliases": [
+    "soongsil",
+    "sungsil",
+    "songsil",
+    "sunsil",
+    "sungshil",
+    "sunshil",
+    "soongsil universiteti",
+    "sungsil universiteti",
+    "soongsil university",
+    "ssu",
+    "сунгсил",
+    "сунгсиль",
+    "сунсил",
+    "сунсиль",
+    "сунгшил",
+    "суншил",
+    "сунгсил университети",
+    "университет сунсиль",
+    "숭실",
+    "숭실대",
+    "숭실대학교"
+  ],
+  "submit": "portal",
+  "about": {
+    "en": "A Christian university in Seoul: every student has to take Christian courses and chapel (services). About 1,600 foreign students study here.",
+    "uz": "Seuldagi xristian universiteti: har bir talaba xristianlik fanlari va chapel (ibodat yig'ini) dan o'tishi shart. Bu yerda 1600 ga yaqin chet ellik talaba o'qiydi.",
+    "ru": "Христианский университет в Сеуле: каждый студент обязан пройти христианские предметы и чапел (богослужения). Здесь учится около 1600 иностранных студентов."
+  },
+  "sources": {
+    "guide-ko": {
+      "url": "https://iphak.ssu.ac.kr/upload/SSU(1)_26110615579.pdf",
+      "title": "2027학년도 1학기 순수외국인 특별전형 신·편입학 모집요강: guide for foreign applicants, March 2027, the Korean edition of 6 November 2026, which prevails (PDF)",
+      "kind": "official",
+      "language": "ko",
+      "seen_at": "2026-12-22"
+    },
+    "guide-en": {
+      "url": "https://iphak.ssu.ac.kr/upload/SSU(1)_26102292916.pdf",
+      "title": "Admissions Guide for Spring 2027, Special Procedures for New and Transfer International Students: English edition (PDF)",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-22"
+    },
+    "board": {
+      "url": "https://iphak.ssu.ac.kr/board/notice_list.asp?page=1&srchoption=&keyword=&flag=7&page_no=1_7_1",
+      "title": "순수외국인 공지사항: notices for foreign applicants (the newest of 18 December 2026)",
+      "kind": "official",
+      "language": "ko",
+      "seen_at": "2026-12-22"
+    }
+  },
+  "accreditations": [],
+  "programs": [
+    {
+      "code": "bachelor-ko",
+      "level": "bachelor",
+      "name": {
+        "en": "Bachelor's in Korean",
+        "uz": "Koreys tilidagi bakalavr",
+        "ru": "Бакалавриат на корейском"
+      },
+      "teach": [
+        "ko"
+      ],
+      "fields": [
+        "business",
+        "it",
+        "engineering",
+        "science",
+        "humanities",
+        "languages",
+        "social",
+        "law",
+        "education",
+        "media",
+        "architecture",
+        "sport"
+      ],
+      "majors": [
+        "Christian Studies",
+        "Korean Language and Literature",
+        "English Language and Literature",
+        "German Language and Literature",
+        "French Language and Literature",
+        "Chinese Language and Literature",
+        "Japanese Language and Literature",
+        "Philosophy",
+        "History",
+        "Sports",
+        "Law",
+        "International Legal Affairs",
+        "Social Welfare",
+        "Public Administration",
+        "Political Science and Diplomacy",
+        "Information Sociology",
+        "Mass Communication",
+        "Lifelong Education",
+        "Economics",
+        "Global Commerce",
+        "Business Administration",
+        "Accounting",
+        "Entrepreneurship & Small Business",
+        "Finance",
+        "Mathematics",
+        "Physics",
+        "Chemistry",
+        "Statistics and Actuarial Science",
+        "Medical-biosystematics",
+        "Chemical Engineering",
+        "Materials Science and Engineering",
+        "Electrical Engineering",
+        "Mechanical Engineering",
+        "Industrial & Information Systems Engineering",
+        "Architectural Design & Architectural Engineering",
+        "Computer Science and Engineering",
+        "School of Electronic Engineering",
+        "Global School of Media",
+        "AI Software"
+      ],
+      "method": "portal",
+      "apply_url": "https://admission.ssu.ac.kr/",
+      "note": {
+        "en": "You are chosen by your papers alone, without an interview. TOPIK 4 is needed to graduate, and every student has to take Christian courses and chapel. The major Architecture (건축학) takes five years.",
+        "uz": "Faqat hujjatlaringizga qarab tanlashadi, suhbat yo'q. Bitirish uchun TOPIK 4 kerak, har bir talaba xristianlik fanlari va chapel (ibodat yig'ini) dan o'tishi shart. Architecture (건축학) yo'nalishi besh yillik.",
+        "ru": "Отбирают только по документам, без собеседования. Для выпуска нужен TOPIK 4, и каждый студент обязан пройти христианские предметы и чапел (богослужения). Специальность Architecture (건축학) рассчитана на пять лет."
+      },
+      "source": "guide-ko",
+      "quote": "전 학과(부) … 한국어능력시험(TOPIK) 3급 이상 성적 취득자 … 서류종합평가 … 모든 학생은 소정의 기독교 과목과 채플을 이수하여야 합니다 … 졸업 전까지 TOPIK 4급 이상을 취득하여야 졸업 가능함 … 건축학(5년 과정)전공 [English: all departments … TOPIK level 3 or higher … assessment of the papers … all students have to complete certain Christian courses and chapel … only those who gain TOPIK 4 or higher can graduate … Architecture (a course of 5 years)]",
+      "intakes": [
+        {
+          "opens": "2026-12-28",
+          "closes": "2026-12-30",
+          "docs_by": "2027-01-04",
+          "result_on": "2027-01-21",
+          "starts_on": "2027-03-02",
+          "term": "2027-03",
+          "note": {
+            "en": "The last round for March: from 10:00 on 28 December to 17:00 on 30 December in Korea (06:00 and 13:00 in Tashkent). The original papers must have arrived in Seoul by 17:00 on 4 January 2027, otherwise you are refused.",
+            "uz": "Mart uchun oxirgi qabul: Koreya vaqti bilan 28-dekabr 10:00 dan 30-dekabr 17:00 gacha (Toshkentda 06:00 va 13:00). Hujjatlarning asli 2027-yil 4-yanvar soat 17:00 gacha Seulga yetib borishi kerak, aks holda rad etiladi.",
+            "ru": "Последний набор на март: с 10:00 28 декабря до 17:00 30 декабря по Корее (06:00 и 13:00 по Ташкенту). Оригиналы документов должны прийти в Сеул до 17:00 4 января 2027, иначе отказ."
+          },
+          "source": "guide-ko",
+          "quote": "3차 … 온라인 접수: admission.ssu.ac.kr … 2026.12.28.(월) … 10:00 … 30.(수) 17:00 … 제출 서류가 마감 시간까지 도착하지 않으 … 면 불합격 처리함 … 2027.01.04.(월) … 2027.01.21.(목) … 2027.03.02.(화) … 전형일정의 날짜와 시간은 한국시간 기준임 [English: third round, online at admission.ssu.ac.kr: 28 December 2026 (Mon) 10:00 to 30 December (Wed) 17:00; papers that have not arrived by the closing hour, 4 January 2027 (Mon) 17:00, mean refusal; results 21 January 2027 (Thu, provisional); studies begin 2 March 2027 (Tue); all in Korean time]"
+        },
+        {
+          "term": "2027-09",
+          "said": false,
+          "source": "board"
+        }
+      ],
+      "admission_requirements": [
+        {
+          "kind": "education",
+          "need": "school",
+          "expected": true,
+          "term": "2027-03",
+          "note": {
+            "en": "A certificate gained by an exam for externs (like the GED), home schooling or an online school is not accepted. After a year or more at a university, or after a junior college (전문대학, higher education), you may also transfer, except into Architecture, Electronic Engineering and AI Software.",
+            "uz": "Eksternat imtihoni (masalan GED) bilan olingan attestat, uyda yoki onlayn maktabda o'qish qabul qilinmaydi. Universitetda kamida bir yil o'qigan yoki junior college (전문대학, oliy ta'lim bosqichi) bitirganlar o'qishini ko'chirishi ham mumkin, faqat Architecture, Electronic Engineering va AI Software yo'nalishlariga emas.",
+            "ru": "Аттестат, полученный экстерном (например, GED), домашнее и онлайн-обучение не принимают. После года и более в вузе или после junior college (전문대학, ступень высшего образования) можно и перевестись, но не на Architecture, Electronic Engineering и AI Software."
+          },
+          "source": "guide-ko",
+          "quote": "평생교육과정 등의 학력으로는 지원이 불가함 … 국내외 검정고시(미국, 캐나다의 GED, 중국의 자학고시 등)를 통해 취득한 학력으로는 지원이 불가함 … 국내·외에서 대한민국 초, 중, 고, 전(全) 교육에 상응하는 교육과정을 전부 이수한 외국인 … 사이버학습의 학력은 인정하지 않음 … 고등학교 졸업(예정)증명서 … 국내·외 전문대학 졸업(예정)자 … 해외 소재 정규대학(학사학위과정)에서 1학년 이상을 이수하고 … 신입학만 모집 [English: education gained by home schooling, life-long learning and the like does not entitle to apply … nor does one gained by an equivalency exam (GED, Chinese self-study exam …) … foreigners who have completed all schooling that corresponds to primary, middle and high school in Korea … online schooling is not recognised … certificate of (expected) graduation from high school … (transfer) graduates of a junior college in or outside Korea … or who have completed the first year or more at a regular university abroad … (some departments) new students only]"
+        },
+        {
+          "kind": "foreign",
+          "parents": true,
+          "term": "2027-03",
+          "note": {
+            "en": "Whoever is a Korean citizen as well is not accepted. If you or your parents once were Korean citizens, all of you must have become citizens of another country before you began high school, and you have to prove it.",
+            "uz": "Ayni paytda Koreya fuqarosi ham bo'lgan odam qabul qilinmaydi. Siz yoki ota-onangiz ilgari Koreya fuqarosi bo'lgan bo'lsa, hammangiz siz yuqori sinflarga o'tguningizcha boshqa davlat fuqaroligini olgan bo'lishingiz va buni isbotlashingiz kerak.",
+            "ru": "Тех, у кого есть и корейское гражданство, не принимают. Если вы или родители раньше были гражданами Кореи, все должны были получить другое гражданство до того, как вы начали старшую школу, и это нужно доказать."
+          },
+          "source": "guide-en",
+          "quote": "1. Nationality: Both applicant and his or her parents must be foreign nationals … If a Korean national acquires a foreign nationality, both the parents and the applicant … should have obtained foreign nationality (citizenship) before beginning an educational … program equivalent to the Korean high school curriculum … 2) Dual nationality with Korea is not qualified."
+        },
+        {
+          "kind": "other",
+          "term": "2027-03",
+          "note": {
+            "en": "Whoever already studies at another university has to leave it before the first day here. If you are enrolled at two universities, the admission may be withdrawn.",
+            "uz": "Boshqa universitetda o'qiyotganlar bu yerdagi birinchi kungacha u yerdan chiqishi kerak. Ikki universitetda hisobda tursangiz, qabul bekor qilinishi mumkin.",
+            "ru": "Кто уже учится в другом вузе, должен уйти оттуда до первого дня учёбы здесь. Если вы числитесь в двух вузах, зачисление могут отменить."
+          },
+          "source": "guide-en",
+          "quote": "If you are already enrolled in a university and accepted to this school, you must drop out of the previous university before the entrance date. If you enroll in more than one university, your admission to this school may be canceled."
+        },
+        {
+          "kind": "funds",
+          "amount": 20000000,
+          "currency": "KRW",
+          "term": "2027-03",
+          "note": {
+            "en": "In your own or a parent's account; students who come from Soongsil's own Korean course show 10,000,000 won. The bank paper is asked for only after admission, for March by 17:00 on 22 February 2027 in Korea (13:00 in Tashkent); without it no letter for the visa is issued.",
+            "uz": "O'zingiz yoki ota-onangizdan birining hisobida; Soongsilning o'z koreys tili kursidan o'tayotganlar 10 000 000 von ko'rsatadi. Bank ma'lumotnomasi faqat qabuldan keyin so'raladi, mart uchun Koreya vaqti bilan 2027-yil 22-fevral 17:00 gacha (Toshkentda 13:00); usiz viza uchun xat berilmaydi.",
+            "ru": "На вашем счёте или счёте родителя; кто переходит с курса корейского в самом Сунсиле, показывает 10 000 000 вон. Справку банка просят только после зачисления, для марта до 17:00 22 февраля 2027 по Корее (13:00 по Ташкенту); без неё не выдадут письмо для визы."
+          },
+          "source": "guide-en",
+          "quote": "Minimum balance of KRW 20 million (KRW 10 million if swifting from … Soongsil Language Course D-4 to D-2 visa) … Submit after tuition fee payment (certificate of admission will be issued afterwards) … Original copy issued under applicant’s or parent’s name by the bank in or out of Korea within 30 days … 22.Feb.(Mon) 17:00"
+        },
+        {
+          "kind": "funds",
+          "citizenship": "UZ",
+          "amount": 20000,
+          "currency": "USD",
+          "term": "2027-03",
+          "note": {
+            "en": "For citizens of Uzbekistan the money, USD 20,000 or more, has to lie in KDB Bank for more than 30 days, in your own or a parent's name, so open the account early. The bank paper is asked for only after admission, for March by 17:00 on 22 February 2027 in Korea (13:00 in Tashkent); without it no letter for the visa is issued.",
+            "uz": "O'zbekiston fuqarolari uchun pul, kamida 20 000 AQSH dollari, KDB Bankda, o'zingiz yoki ota-onangizdan birining nomida 30 kundan ko'proq turishi kerak, shuning uchun hisobni oldindan oching. Bank ma'lumotnomasi faqat qabuldan keyin so'raladi, mart uchun Koreya vaqti bilan 2027-yil 22-fevral 17:00 gacha (Toshkentda 13:00); usiz viza uchun xat berilmaydi.",
+            "ru": "Для граждан Узбекистана деньги, от 20 000 долларов США, должны лежать в KDB Bank больше 30 дней, на ваше имя или имя родителя, поэтому откройте счёт заранее. Справку банка просят только после зачисления, для марта до 17:00 22 февраля 2027 по Корее (13:00 по Ташкенту); без неё не выдадут письмо для визы."
+          },
+          "source": "guide-en",
+          "quote": "Uzbekistan … KDB Bank deposit over USD 20,000 for more than 30 days … Submit after tuition fee payment (certificate of admission will be issued afterwards) … Original copy issued under applicant’s or parent’s name by the bank in or out of Korea within 30 days … 22.Feb.(Mon) 17:00"
+        }
+      ],
+      "language_routes": [
+        {
+          "kind": "certificate",
+          "test": "topik",
+          "min_total": 3,
+          "term": "2027-03",
+          "note": {
+            "en": "Instead of TOPIK one of these is enough too: level 3 of Soongsil's own Korean course, finished within the last two years, or Intermediate 1 at a King Sejong Institute outside Korea (its online courses do not count). The paper has to be valid on the days of application.",
+            "uz": "TOPIK o'rniga bulardan biri ham yetarli: Soongsilning o'z koreys tili kursining so'nggi ikki yilda tugatilgan 3-darajasi yoki Koreyadan tashqaridagi King Sejong institutida Intermediate 1 (onlayn kurslari o'tmaydi). Hujjat ariza kunlarida amal qilib turgan bo'lishi kerak.",
+            "ru": "Вместо TOPIK достаточно и одного из этого: 3 уровень курса корейского в самом Сунсиле, законченный за последние два года, или Intermediate 1 в Институте короля Седжона за пределами Кореи (онлайн-курсы не считаются). Документ должен действовать в дни подачи."
+          },
+          "source": "guide-ko",
+          "quote": "아래 자격요건 중 1가지 이상의 조건을 만족하는 자 … 1) 한국어능력시험(TOPIK) 3급 이상 성적 취득자 … 2) 숭실대학교 한국어교육원 한국어과정 정규 3급 이상 수료자 … 3) 해외 세종학당 기본 교육과정 한국어 중급 1 이상 이수자(온라인 과정 불인정) … 어학능력 입증서류는 원서접수 기간 내 유효한 증서(한국어교육과정은 2년 이내 수료) [English: whoever meets at least one of these conditions … TOPIK level 3 or higher … level 3 or higher of the regular Korean course at Soongsil's Korean Language Institute … Intermediate 1 or higher of the standard course of a King Sejong Institute abroad (online courses do not count) … language papers have to be valid within the application period (a language course finished within 2 years)]"
+        },
+        {
+          "kind": "own_exam",
+          "language": "ko",
+          "place": "online",
+          "term": "2027-03",
+          "note": {
+            "en": "For March 2027 it is too late: the sign-up ended on 17 December 2026. It is an online speaking test for 40,000 won; 60 of 100 points are enough, and the result counts only here.",
+            "uz": "2027-yil mart uchun kech: testga yozilish 2026-yil 17-dekabrda tugagan. Bu onlayn og'zaki test, 40 000 von; 100 dan 60 ball yetarli, natija faqat shu universitetda o'tadi.",
+            "ru": "На март 2027 уже поздно: запись закончилась 17 декабря 2026. Это устный онлайн-тест за 40 000 вон; достаточно 60 баллов из 100, результат годится только здесь."
+          },
+          "source": "guide-ko",
+          "quote": "4) 숭실대학교 한국어능력시험 합격자(합격기준 : 60점 이상 취득, 100점 만점) … 본 시험의 성적은 숭실대학교 학사과정 입학 지원을 위해서만 사용할 수 있으며 … 2026.12.14.(월) ~ … 17.(목) … 전형료(40,000원) 결제 … 온라인 구술 시험 [English: whoever has passed Soongsil's Korean test (60 of 100 points or more) … the result can be used only to apply for a bachelor's at Soongsil … (third round) 14 to 17 December 2026 … fee 40,000 won … an online oral test]"
+        }
+      ],
+      "tuition_fees": [
+        {
+          "kind": "tuition",
+          "amount_min": 4892000,
+          "amount_max": 6509000,
+          "currency": "KRW",
+          "per": "semester",
+          "year": 2027,
+          "term": "2027-03",
+          "note": {
+            "en": "The first semester. Languages, history, law, economics, business administration 4,892,000; mathematics, accounting, mass communication 5,501,000; physics, chemistry, sports 5,878,000; engineering, computers, media 6,393,000; finance, international legal affairs, AI software 6,509,000. Insurance and student union fees come on top. If the admission is cancelled after classes have begun, the tuition may not be paid back.",
+            "uz": "Birinchi semestr. Tillar, tarix, huquq, iqtisod, biznes boshqaruvi 4 892 000; matematika, buxgalteriya, ommaviy kommunikatsiya 5 501 000; fizika, kimyo, sport 5 878 000; muhandislik, kompyuter, media 6 393 000; moliya, xalqaro huquqiy ishlar, AI Software 6 509 000. Sug'urta va talabalar kengashi badali alohida qo'shiladi. Qabul darslar boshlangandan keyin bekor bo'lsa, o'qish to'lovi qaytarilmasligi mumkin.",
+            "ru": "Первый семестр. Языки, история, право, экономика, управление бизнесом 4 892 000; математика, бухучёт, массовые коммуникации 5 501 000; физика, химия, спорт 5 878 000; инженерия, компьютеры, медиа 6 393 000; финансы, международное право, AI Software 6 509 000. Страховку и взнос студенческого совета платят дополнительно. Если зачисление отменят после начала занятий, плату за учёбу могут не вернуть."
+          },
+          "source": "guide-en",
+          "quote": "Tuition when entering … Korean Language and Literature 4,892,000 … History 4,892,000 … Law 4,892,000 … Economics 4,892,000 … Business Administration 4,892,000 … Mathematics 5,501,000 … Accounting 5,501,000 … Mass Communication 5,501,000 … Physics 5,878,000 … Chemistry 5,878,000 … Sports 5,878,000 … Mechanical Engineering 6,393,000 … Computer Science and Engineering 6,393,000 … Global School of Media 6,393,000 … Finance 6,509,000 … International Legal Affairs 6,509,000 … AI Software 6,509,000 … Insurance and … student … association fees … will be added … Tuition fees may be subjected to change according to the school policy. … Tuition may not be refunded if the admission is canceled after the start of class."
+        },
+        {
+          "kind": "application",
+          "amount_min": 90000,
+          "currency": "KRW",
+          "per": "once",
+          "term": "2027-03",
+          "note": {
+            "en": "It is never paid back, and once it is paid nothing in the form can be changed. You can apply for one subject only.",
+            "uz": "U qaytarilmaydi va to'langach arizada hech narsa o'zgartirib bo'lmaydi. Faqat bitta yo'nalishga topshirsa bo'ladi.",
+            "ru": "Его не возвращают, и после оплаты в заявлении ничего нельзя изменить. Подать можно только на одну специальность."
+          },
+          "source": "guide-en",
+          "quote": "You may only apply once … Once the application fee is paid, you can not correct the application information, cancel application or get refund of the application fee. … Other Majors … KRW 90,000"
+        },
+        {
+          "kind": "dormitory",
+          "amount_min": 1400000,
+          "amount_max": 1650000,
+          "currency": "KRW",
+          "per": "semester",
+          "term": "2027-03",
+          "note": {
+            "en": "About 1,400,000 won for the 16 weeks of a semester in the hall on campus, two to a room (25 weeks about 2,100,000); about 1,650,000 in Sewon Villa outside the campus, women only, four in a flat. How to ask for a place is told together with the results.",
+            "uz": "Kampusdagi yotoqxonada semestrning 16 haftasi taxminan 1 400 000 von, xonada ikki kishi (25 hafta taxminan 2 100 000); kampusdan tashqaridagi Sewon Villa'da taxminan 1 650 000, faqat qizlar uchun, bir uyda to'rt kishi. Joy qanday so'ralishi natijalar bilan birga aytiladi.",
+            "ru": "В общежитии на кампусе около 1 400 000 вон за 16 недель семестра, двое в комнате (25 недель около 2 100 000); в Sewon Villa за пределами кампуса около 1 650 000, только для девушек, четверо в квартире. Как попросить место, сообщают вместе с результатами."
+          },
+          "source": "guide-ko",
+          "quote": "레지던스홀 … (교내 기숙사) … 2인실 … 16주(학기) … 약 1,400,000원 … 25주(반기) … 약 2,100,000원 … 세원빌라 … (교외, 여학생 전용) … (4인실) … 약 1,650,000원 … 자세한 내용과 신청 기간 등 정보는 합격자 발표 시 안내 [English: Residence Hall (on campus), rooms for two, 16 weeks (semester) about 1,400,000 won, 25 weeks (half a year) about 2,100,000 won … Sewon Villa (off campus, women only), for four, about 1,650,000 won … details and the days to apply are given with the results]"
+        },
+        {
+          "kind": "insurance",
+          "term": "2027-03",
+          "said": false,
+          "source": "guide-en"
+        }
+      ],
+      "scholarships": [
+        {
+          "name": {
+            "en": "Full tuition for TOPIK 6",
+            "uz": "TOPIK 6 uchun o'qish to'lig'icha bepul",
+            "ru": "Полная оплата учёбы за TOPIK 6"
+          },
+          "covers": "full",
+          "term": "2027-03",
+          "note": {
+            "en": "Only for the first semester; one scholarship per person.",
+            "uz": "Faqat birinchi semestr uchun; bir kishiga bitta stipendiya.",
+            "ru": "Только на первый семестр; одному человеку одна стипендия."
+          },
+          "source": "guide-en",
+          "quote": "TOPIK 6 … Tuition 100% waived … Entrance scholarship is granted for the first semester only … Only one type of scholarship is granted"
+        },
+        {
+          "name": {
+            "en": "40 to 80 percent off for TOPIK 3, 4 or 5",
+            "uz": "TOPIK 3, 4 yoki 5 uchun 40-80 foiz chegirma",
+            "ru": "Скидка 40-80 процентов за TOPIK 3, 4 или 5"
+          },
+          "covers": "part",
+          "term": "2027-03",
+          "note": {
+            "en": "TOPIK 3 takes 40 percent off, TOPIK 4 60 percent, TOPIK 5 80 percent. Only for the first semester; one scholarship per person. In the last March round no better certificate can be added after you have applied.",
+            "uz": "TOPIK 3 bilan 40, TOPIK 4 bilan 60, TOPIK 5 bilan 80 foiz kam to'laysiz. Faqat birinchi semestr uchun; bir kishiga bitta stipendiya. Mart uchun oxirgi qabulda arizadan keyin yaxshiroq sertifikat qo'shib bo'lmaydi.",
+            "ru": "С TOPIK 3 платят на 40 процентов меньше, с TOPIK 4 на 60, с TOPIK 5 на 80. Только на первый семестр; одному человеку одна стипендия. В последнем наборе на март после подачи лучший сертификат добавить нельзя."
+          },
+          "source": "guide-en",
+          "quote": "TOPIK 5 … Tuition 80% waived … TOPIK 4 … Tuition 60% waived … TOPIK 3 … Tuition 40% waived … Entrance scholarship is granted for the first semester only … Only one type of scholarship is granted … For scholarship purpose only … 21.Dec.2026(Mon) ~ … 23.Dec.(Wed) 15:00"
+        },
+        {
+          "name": {
+            "en": "30 or 40 percent off for Soongsil's own test or Korean course",
+            "uz": "Soongsilning o'z testi yoki koreys tili kursi uchun 30 yoki 40 foiz chegirma",
+            "ru": "Скидка 30 или 40 процентов за тест или курс корейского Сунсиля"
+          },
+          "covers": "part",
+          "term": "2027-03",
+          "note": {
+            "en": "30 percent for the best results in the university's own Korean test, 40 percent for a finished level 4 of its own Korean course. Only for the first semester; one scholarship per person.",
+            "uz": "Universitetning o'z koreys tili testida eng yaxshi natija uchun 30 foiz, o'z kursining tugatilgan 4-darajasi uchun 40 foiz. Faqat birinchi semestr uchun; bir kishiga bitta stipendiya.",
+            "ru": "30 процентов за лучшие результаты в собственном тесте вуза, 40 процентов за законченный 4 уровень его курса корейского. Только на первый семестр; одному человеку одна стипендия."
+          },
+          "source": "guide-en",
+          "quote": "Excellent score in Soongsil Korean Profiency Test … Tuition 30% waived … Applicant who have completed level 4 or higher of … Tuition 40% waived … Entrance scholarship is granted for the first semester only … Only one type of scholarship is granted"
+        },
+        {
+          "name": {
+            "en": "From the second semester, for marks and TOPIK",
+            "uz": "Ikkinchi semestrdan, baholar va TOPIK uchun",
+            "ru": "Со второго семестра, за оценки и TOPIK"
+          },
+          "covers": "part",
+          "term": "2027-03",
+          "note": {
+            "en": "With TOPIK 4 and at least 12 credits in the semester before you pay 20 percent less from an average of 3.0, 40 percent from 3.5, 50 percent from 3.8. With TOPIK 6, 15 credits and 4.3 you pay nothing; without TOPIK 4 there is no discount. For at most 8 semesters.",
+            "uz": "TOPIK 4 va oldingi semestrda kamida 12 kredit bo'lsa, o'rtacha 3.0 dan 20 foiz, 3.5 dan 40 foiz, 3.8 dan 50 foiz kam to'laysiz. TOPIK 6, 15 kredit va 4.3 bilan hech narsa to'lamaysiz; TOPIK 4 siz chegirma yo'q. Ko'pi bilan 8 semestr.",
+            "ru": "С TOPIK 4 и не меньше чем 12 кредитами в прошлом семестре платят на 20 процентов меньше при среднем балле от 3.0, на 40 от 3.5, на 50 от 3.8. С TOPIK 6, 15 кредитами и 4.3 не платят ничего; без TOPIK 4 скидки нет. Не больше 8 семестров."
+          },
+          "source": "guide-en",
+          "quote": "Scholarship for Continuing Students … Minimum of 15 credits … GPA 4.3 or higher … Tuition 100% waived … (with TOPIK 6) … Minimum of 12 credits … TOPIK 4 or better … Without TOPIK 4 … GPA 3.8 or higher … Tuition 50% waived … No Tuition waiver … GPA 3.5 ~ 3.8 … Tuition 40% waived … GPA 3.0 ~ 3.5 … Tuition 20% waived … 8 semesters for new admissions"
+        },
+        {
+          "name": {
+            "en": "200,000 won for TOPIK 5 gained while studying",
+            "uz": "O'qish davrida olingan TOPIK 5 uchun 200 000 von",
+            "ru": "200 000 вон за TOPIK 5, полученный во время учёбы"
+          },
+          "term": "2027-03",
+          "note": {
+            "en": "Paid once, and only to those who did not already get the entrance scholarship for TOPIK 5 or 6.",
+            "uz": "Bir marta beriladi, faqat kirishda TOPIK 5 yoki 6 uchun stipendiya olmaganlarga.",
+            "ru": "Выплачивают один раз и только тем, кто не получил при поступлении стипендию за TOPIK 5 или 6."
+          },
+          "source": "guide-ko",
+          "quote": "TOPIK 우수장학금: 200,000원 … TOPIK 5급 이상 취득자. 단, 입학 시 TOPIK 5급 이상 증서를 제출하여 … 이에 해당하는 장학금을 수혜 받지 않은 경우 지급 … 재학기간 중 1회만 지급 [English: TOPIK award: 200,000 won … for those who gain TOPIK 5 or higher, if they did not get the scholarship for a TOPIK 5 or higher handed in at admission … paid only once during the studies]"
+        }
+      ],
+      "required_documents": [
+        {
+          "type": "application_form",
+          "original": "yes",
+          "term": "2027-03",
+          "note": {
+            "en": "After the online application you get an admission ticket: print it and put it with your papers. They go to the admissions office in Seoul by post or by hand and are not given back.",
+            "uz": "Onlayn arizadan keyin qatnashchi varaqasi chiqadi: uni chop etib, hujjatlaringizga qo'shing. Ular Seuldagi qabul bo'limiga pochta orqali yoki shaxsan topshiriladi va qaytarilmaydi.",
+            "ru": "После онлайн-заявления появляется талон участника: распечатайте его и приложите к документам. Их отправляют в приёмный отдел в Сеуле почтой или приносят лично, назад их не отдают."
+          },
+          "source": "guide-en",
+          "quote": "Admission Ticket … Download and print after completing online application … Send by post or in-person(Office … Must arrive before the deadline … All submitted documents will not be returned"
+        },
+        {
+          "type": "photo",
+          "term": "2027-03",
+          "note": {
+            "en": "Uploaded with the online application, best a passport photo. A photo with a cap counts as a missing paper, and then you may be refused.",
+            "uz": "Onlayn arizaga yuklanadi, yaxshisi pasport uchun olingan rasm. Bosh kiyimdagi rasm topshirilmagan hujjat hisoblanadi va rad etilishingiz mumkin.",
+            "ru": "Загружают в онлайн-заявление, лучше как на паспорт. Фото в головном уборе считают несданным документом, и вам могут отказать."
+          },
+          "source": "guide-en",
+          "quote": "Your personal portrait photo must be uploaded. Passport photos are … Photos with a cap on or non-portrait photos are not … allowed. Illegitimate photos may result in disqualification because they count"
+        },
+        {
+          "type": "school_diploma",
+          "apostille": "yes",
+          "translate": [
+            "ko",
+            "en"
+          ],
+          "original": "yes",
+          "term": "2027-03",
+          "note": {
+            "en": "Not older than six months and with a notarised translation. Papers are kept: if you cannot give the original away, you have to show it in person at the admissions office together with a copy. Whoever is still at school hands in the final certificate and marks before the letter of admission.",
+            "uz": "Olti oydan eski bo'lmasin, tarjimasi notarial tasdiqlansin. Hujjatlar qaytarilmaydi: aslini bera olmasangiz, uni nusxasi bilan qabul bo'limiga shaxsan ko'rsatish kerak. Hali maktabda o'qiyotganlar yakuniy attestat va baholarni qabul xatidan oldin topshiradi.",
+            "ru": "Не старше шести месяцев, перевод заверен нотариально. Документы не возвращают: если оригинал отдать нельзя, его показывают лично в приёмном отделе вместе с копией. Кто ещё учится в школе, сдаёт итоговый аттестат и оценки до письма о зачислении."
+          },
+          "source": "guide-en",
+          "quote": "Original copy of accredited academic documents … High school certificate of graduation (or expected) … Apostille Certificate (Apostille Convention Countries) … Accredited by the Korean consulate located in the country of the graduated … all the other documents should … be issued·notarized within 6 month … If the original document is not in Korean or English, all documents must be translated and notarized in either Korean or English … All submitted documents will not be returned … you must bring the original and the copied version of the document to the school … Expected graduates must submit the accredited graduation certificate and transcript including the last semester before receiving the certificate of admission."
+        },
+        {
+          "type": "school_transcript",
+          "translate": [
+            "ko",
+            "en"
+          ],
+          "original": "yes",
+          "term": "2027-03",
+          "note": {
+            "en": "The marks of all years of high school, not older than six months. A paper that is not in Korean or English needs a notarised translation.",
+            "uz": "Yuqori sinflarning hamma yillaridagi baholar, olti oydan eski bo'lmasin. Koreys yoki ingliz tilida bo'lmagan hujjatga notarial tasdiqlangan tarjima kerak.",
+            "ru": "Оценки за все годы старшей школы, не старше шести месяцев. Если документ не на корейском или английском, нужен нотариально заверенный перевод."
+          },
+          "source": "guide-en",
+          "quote": "High school transcript … all studying years … If the original copy is in English or Korean, notarization unrequired … all the other documents should … be issued·notarized within 6 month"
+        },
+        {
+          "type": "language_cert",
+          "original": "yes",
+          "term": "2027-03",
+          "note": {
+            "en": "The proof of the way you have chosen; it has to be valid on the days of application. A certificate of a language course must not be older than two years.",
+            "uz": "Tanlagan yo'lingizning isboti; u ariza kunlarida amal qilib turgan bo'lishi kerak. Til kursi guvohnomasi ikki yildan eski bo'lmasin.",
+            "ru": "Подтверждение выбранного вами способа; оно должно действовать в дни подачи. Справка о языковом курсе не старше двух лет."
+          },
+          "source": "guide-en",
+          "quote": "Language Score Documents … Valid documents upon the application period … Language School must be completed within 2 years"
+        },
+        {
+          "type": "birth_certificate",
+          "translate": [
+            "ko",
+            "en"
+          ],
+          "original": "yes",
+          "term": "2027-03",
+          "note": {
+            "en": "It has to show you and both parents and not be older than six months. If your parents are divorced, one has died or married again, or one is not named, add the official paper about it.",
+            "uz": "Unda siz va ota-onangiz ko'rsatilgan bo'lishi kerak, olti oydan eski bo'lmasin. Ota-onangiz ajrashgan, biri vafot etgan yoki qayta turmush qurgan yoxud biri ko'rsatilmagan bo'lsa, shu haqdagi rasmiy hujjatni qo'shing.",
+            "ru": "В нём должны быть вы и оба родителя, не старше шести месяцев. Если родители в разводе, один умер или вступил в новый брак либо не указан, приложите официальный документ об этом."
+          },
+          "source": "guide-en",
+          "quote": "Issued by the government … Either the family register or the certificate of family … relations or the birth certificate … In case the applicant needs to prove that his or her parent(s) is/are divorced, … dead, remarried, or unwed, corresponding documents must also be … If the original document is not in Korean or English, all documents must be translated and notarized in either Korean or English … all the other documents should … be issued·notarized within 6 month"
+        },
+        {
+          "type": "parents_passport",
+          "translate": [
+            "ko",
+            "en"
+          ],
+          "term": "2027-03",
+          "note": {
+            "en": "Of both parents: a copy of the passport, or the ID card with a notarised translation.",
+            "uz": "Ota va onaning ikkalasiniki: pasport nusxasi yoki ID-karta, tarjimasi notarial tasdiqlangan holda.",
+            "ru": "Обоих родителей: копия паспорта или ID-карта с нотариально заверенным переводом."
+          },
+          "source": "guide-en",
+          "quote": "Official ID (Parents) … Copy of passport or official ID translated and notarized"
+        },
+        {
+          "type": "passport",
+          "term": "2027-03",
+          "source": "guide-en",
+          "quote": "Copy of passport(applicant)"
+        },
+        {
+          "type": "enrollment",
+          "required": false,
+          "apostille": "yes",
+          "translate": [
+            "ko",
+            "en"
+          ],
+          "original": "yes",
+          "term": "2027-03",
+          "note": {
+            "en": "Only for a transfer: a certificate that you study at a university, together with the school certificate; after a junior college (전문대학) its diploma.",
+            "uz": "Faqat o'qishni ko'chirish uchun: universitetda o'qiyotganingiz haqida ma'lumotnoma va maktab attestati; junior college (전문대학) dan keyin uning diplomi.",
+            "ru": "Только для перевода: справка, что вы учитесь в вузе, вместе со школьным аттестатом; после junior college (전문대학) его диплом."
+          },
+          "source": "guide-en",
+          "quote": "Original copy of accredited academic documents … University: Certificate of enrollment (or expected graduation), … High School certificate of graduation (accredited) … College: Certificate of graduation (or expected) … Apostille Certificate (Apostille Convention Countries) … If the original document is not in Korean or English, all documents must be translated and notarized in either Korean or English"
+        },
+        {
+          "type": "uni_transcript",
+          "required": false,
+          "translate": [
+            "ko",
+            "en"
+          ],
+          "original": "yes",
+          "term": "2027-03",
+          "note": {
+            "en": "Only for a transfer. It has to say how many semesters and credits the degree there takes: for year 2 you need a quarter of them, for year 3 half.",
+            "uz": "Faqat o'qishni ko'chirish uchun. Unda u yerdagi diplom uchun nechta semestr va kredit kerakligi yozilgan bo'lsin: 2-kursga ularning choragi, 3-kursga yarmi kerak.",
+            "ru": "Только для перевода. В нём должно быть указано, сколько семестров и кредитов нужно там для диплома: на 2 курс требуется четверть, на 3 курс половина."
+          },
+          "source": "guide-en",
+          "quote": "University (or College) transcript … Information on required number of semester, credit hours, … conditions for the calculation of credit hours must be … included … university education (and earned 1/4 credits required for graduation) … university education (and earned 1/2 credits required for graduation)"
+        },
+        {
+          "type": "other",
+          "required": false,
+          "original": "yes",
+          "term": "2027-03",
+          "note": {
+            "en": "If you have studied Korean at a language school in Korea: its certificate and your marks there.",
+            "uz": "Koreyadagi til maktabida koreys tilini o'qigan bo'lsangiz: uning guvohnomasi va u yerdagi baholaringiz.",
+            "ru": "Если вы учили корейский в языковой школе в Корее: её справка и ваши оценки там."
+          },
+          "source": "guide-en",
+          "quote": "Certificate of Completion or … Enrollment, Transcript from a … If applicable … Korean Language Institute"
+        },
+        {
+          "type": "other",
+          "required": false,
+          "term": "2027-03",
+          "note": {
+            "en": "If you already live in Korea: a copy of your registration card.",
+            "uz": "Hozir Koreyada yashayotgan bo'lsangiz: chet ellik guvohnomangiz (ID) nusxasi.",
+            "ru": "Если вы уже живёте в Корее: копия вашей карты регистрации иностранца."
+          },
+          "source": "guide-en",
+          "quote": "Copy of Alien Registration … If applicable"
+        },
+        {
+          "type": "other",
+          "required": false,
+          "term": "2027-03",
+          "note": {
+            "en": "Only if you or your parents once were Korean citizens: the papers that show the new citizenship and the loss of the Korean one.",
+            "uz": "Faqat siz yoki ota-onangiz ilgari Koreya fuqarosi bo'lgan bo'lsa: yangi fuqarolik olingani va Koreya fuqaroligi yo'qotilgani haqidagi hujjatlar.",
+            "ru": "Только если вы или родители раньше были гражданами Кореи: документы о новом гражданстве и об утрате корейского."
+          },
+          "source": "guide-en",
+          "quote": "Certificates of acquisition … of foreign nationality … and loss of Korean … Only in the case of acquisition of foreign nationality"
+        },
+        {
+          "type": "bank_statement",
+          "later": true,
+          "original": "after",
+          "term": "2027-03",
+          "note": {
+            "en": "Not older than 30 days when you hand it in. Whoever is registered in Korea needs a Korean bank and an account in the own name.",
+            "uz": "Topshirayotganda 30 kundan eski bo'lmasin. Koreyada ro'yxatdan o'tganlarga Koreya banki va o'z nomidagi hisob kerak.",
+            "ru": "Не старше 30 дней при подаче. Кто зарегистрирован в Корее, тому нужен корейский банк и счёт на своё имя."
+          },
+          "source": "guide-en",
+          "quote": "Bank Balance Statement … Submit after tuition fee payment (certificate of admission will be issued afterwards) … Original copy issued under applicant’s or parent’s name by the bank in or out of Korea within 30 days … 22.Feb.(Mon) 17:00 … If the applicant is alien registered in Korea, bank statement issued under the applicant’s name by the Korean bank is approved only"
+        }
+      ]
+    },
+    {
+      "code": "bachelor-ko-film",
+      "level": "bachelor",
+      "name": {
+        "en": "Bachelor's in Korean: Film Arts",
+        "uz": "Koreys tilidagi bakalavr: kino san'ati (Film Arts)",
+        "ru": "Бакалавриат на корейском: киноискусство (Film Arts)"
+      },
+      "teach": [
+        "ko"
+      ],
+      "fields": [
+        "media",
+        "design"
+      ],
+      "majors": [
+        "Film Arts"
+      ],
+      "method": "portal",
+      "apply_url": "https://admission.ssu.ac.kr/",
+      "note": {
+        "en": "The rounds for March 2027 are over: Film Arts had only the first two. TOPIK 4 is needed to graduate too, and every student has to take Christian courses and chapel.",
+        "uz": "2027-yil mart uchun qabul tugagan: Film Arts faqat birinchi ikki bosqichda bo'lgan. Bitirish uchun ham TOPIK 4 kerak, har bir talaba xristianlik fanlari va chapel (ibodat yig'ini) dan o'tishi shart.",
+        "ru": "Набор на март 2027 закончен: на Film Arts были только первые два этапа. TOPIK 4 нужен и для выпуска, и каждый студент обязан пройти христианские предметы и чапел (богослужения)."
+      },
+      "source": "guide-ko",
+      "quote": "예술창작학부 … 영화예술전공 … 1,2차 모집 … 신입학만 모집 … 한국어능력시험(TOPIK) 4급 이상 성적 취득자 … 모든 학생은 소정의 기독교 과목과 채플을 이수하여야 합니다 … 졸업 전까지 TOPIK 4급 이상을 취득하여야 졸업 가능함 [English: School of Creative Arts, Film Arts … first and second round … new students only … TOPIK level 4 or higher … all students have to complete certain Christian courses and chapel … only those who gain TOPIK 4 or higher can graduate]",
+      "intakes": [
+        {
+          "term": "2027-09",
+          "said": false,
+          "source": "board"
+        }
+      ],
+      "admission_requirements": [
+        {
+          "kind": "education",
+          "need": "school",
+          "expected": true,
+          "term": "2027-03",
+          "note": {
+            "en": "A certificate gained by an exam for externs (like the GED), home schooling or an online school is not accepted. Nobody can transfer into Film Arts from another university.",
+            "uz": "Eksternat imtihoni (masalan GED) bilan olingan attestat, uyda yoki onlayn maktabda o'qish qabul qilinmaydi. Film Arts yo'nalishiga boshqa universitetdan o'qishni ko'chirib bo'lmaydi.",
+            "ru": "Аттестат, полученный экстерном (например, GED), домашнее и онлайн-обучение не принимают. Перевестись на Film Arts из другого вуза нельзя."
+          },
+          "source": "guide-ko",
+          "quote": "평생교육과정 등의 학력으로는 지원이 불가함 … 국내외 검정고시(미국, 캐나다의 GED, 중국의 자학고시 등)를 통해 취득한 학력으로는 지원이 불가함 … 국내·외에서 대한민국 초, 중, 고, 전(全) 교육에 상응하는 교육과정을 전부 이수한 외국인 … 사이버학습의 학력은 인정하지 않음 … 고등학교 졸업(예정)증명서 … 신입학만 모집 [English: education gained by home schooling, life-long learning and the like does not entitle to apply … nor does one gained by an equivalency exam (GED, Chinese self-study exam …) … foreigners who have completed all schooling that corresponds to primary, middle and high school in Korea … online schooling is not recognised … certificate of (expected) graduation from high school … (Film Arts) new students only]"
+        },
+        {
+          "kind": "foreign",
+          "parents": true,
+          "term": "2027-03",
+          "note": {
+            "en": "Whoever is a Korean citizen as well is not accepted. If you or your parents once were Korean citizens, all of you must have become citizens of another country before you began high school, and you have to prove it.",
+            "uz": "Ayni paytda Koreya fuqarosi ham bo'lgan odam qabul qilinmaydi. Siz yoki ota-onangiz ilgari Koreya fuqarosi bo'lgan bo'lsa, hammangiz siz yuqori sinflarga o'tguningizcha boshqa davlat fuqaroligini olgan bo'lishingiz va buni isbotlashingiz kerak.",
+            "ru": "Тех, у кого есть и корейское гражданство, не принимают. Если вы или родители раньше были гражданами Кореи, все должны были получить другое гражданство до того, как вы начали старшую школу, и это нужно доказать."
+          },
+          "source": "guide-en",
+          "quote": "1. Nationality: Both applicant and his or her parents must be foreign nationals … If a Korean national acquires a foreign nationality, both the parents and the applicant … should have obtained foreign nationality (citizenship) before beginning an educational … program equivalent to the Korean high school curriculum … 2) Dual nationality with Korea is not qualified."
+        },
+        {
+          "kind": "other",
+          "term": "2027-03",
+          "note": {
+            "en": "Whoever already studies at another university has to leave it before the first day here. If you are enrolled at two universities, the admission may be withdrawn.",
+            "uz": "Boshqa universitetda o'qiyotganlar bu yerdagi birinchi kungacha u yerdan chiqishi kerak. Ikki universitetda hisobda tursangiz, qabul bekor qilinishi mumkin.",
+            "ru": "Кто уже учится в другом вузе, должен уйти оттуда до первого дня учёбы здесь. Если вы числитесь в двух вузах, зачисление могут отменить."
+          },
+          "source": "guide-en",
+          "quote": "If you are already enrolled in a university and accepted to this school, you must drop out of the previous university before the entrance date. If you enroll in more than one university, your admission to this school may be canceled."
+        },
+        {
+          "kind": "funds",
+          "amount": 20000000,
+          "currency": "KRW",
+          "term": "2027-03",
+          "note": {
+            "en": "In your own or a parent's account; students who come from Soongsil's own Korean course show 10,000,000 won. The bank paper is asked for only after admission, for March by 17:00 on 22 February 2027 in Korea (13:00 in Tashkent); without it no letter for the visa is issued.",
+            "uz": "O'zingiz yoki ota-onangizdan birining hisobida; Soongsilning o'z koreys tili kursidan o'tayotganlar 10 000 000 von ko'rsatadi. Bank ma'lumotnomasi faqat qabuldan keyin so'raladi, mart uchun Koreya vaqti bilan 2027-yil 22-fevral 17:00 gacha (Toshkentda 13:00); usiz viza uchun xat berilmaydi.",
+            "ru": "На вашем счёте или счёте родителя; кто переходит с курса корейского в самом Сунсиле, показывает 10 000 000 вон. Справку банка просят только после зачисления, для марта до 17:00 22 февраля 2027 по Корее (13:00 по Ташкенту); без неё не выдадут письмо для визы."
+          },
+          "source": "guide-en",
+          "quote": "Minimum balance of KRW 20 million (KRW 10 million if swifting from … Soongsil Language Course D-4 to D-2 visa) … Submit after tuition fee payment (certificate of admission will be issued afterwards) … Original copy issued under applicant’s or parent’s name by the bank in or out of Korea within 30 days … 22.Feb.(Mon) 17:00"
+        },
+        {
+          "kind": "funds",
+          "citizenship": "UZ",
+          "amount": 20000,
+          "currency": "USD",
+          "term": "2027-03",
+          "note": {
+            "en": "For citizens of Uzbekistan the money, USD 20,000 or more, has to lie in KDB Bank for more than 30 days, in your own or a parent's name, so open the account early. The bank paper is asked for only after admission, for March by 17:00 on 22 February 2027 in Korea (13:00 in Tashkent); without it no letter for the visa is issued.",
+            "uz": "O'zbekiston fuqarolari uchun pul, kamida 20 000 AQSH dollari, KDB Bankda, o'zingiz yoki ota-onangizdan birining nomida 30 kundan ko'proq turishi kerak, shuning uchun hisobni oldindan oching. Bank ma'lumotnomasi faqat qabuldan keyin so'raladi, mart uchun Koreya vaqti bilan 2027-yil 22-fevral 17:00 gacha (Toshkentda 13:00); usiz viza uchun xat berilmaydi.",
+            "ru": "Для граждан Узбекистана деньги, от 20 000 долларов США, должны лежать в KDB Bank больше 30 дней, на ваше имя или имя родителя, поэтому откройте счёт заранее. Справку банка просят только после зачисления, для марта до 17:00 22 февраля 2027 по Корее (13:00 по Ташкенту); без неё не выдадут письмо для визы."
+          },
+          "source": "guide-en",
+          "quote": "Uzbekistan … KDB Bank deposit over USD 20,000 for more than 30 days … Submit after tuition fee payment (certificate of admission will be issued afterwards) … Original copy issued under applicant’s or parent’s name by the bank in or out of Korea within 30 days … 22.Feb.(Mon) 17:00"
+        },
+        {
+          "kind": "interview",
+          "term": "2027-03",
+          "note": {
+            "en": "The papers count 40 percent, the interview 60. Day and place are announced on the admissions site.",
+            "uz": "Hujjatlar 40 foiz, suhbat 60 foiz hisoblanadi. Kuni va joyi qabul saytida e'lon qilinadi.",
+            "ru": "Документы дают 40 процентов, собеседование 60. День и место объявляют на сайте приёмного отдела."
+          },
+          "source": "guide-en",
+          "quote": "Document 40% Based on the documents submitted … Interview 60% … Details will be notified on website … Interviews are conducted only for film"
+        }
+      ],
+      "language_routes": [
+        {
+          "kind": "certificate",
+          "test": "topik",
+          "min_total": 4,
+          "term": "2027-03",
+          "note": {
+            "en": "Only TOPIK counts for this subject: neither a language course nor the university's own test is enough. It has to be valid on the days of application.",
+            "uz": "Bu yo'nalishda faqat TOPIK o'tadi: til kursi ham, universitetning o'z testi ham yetmaydi. U ariza kunlarida amal qilib turgan bo'lishi kerak.",
+            "ru": "Для этой специальности подходит только TOPIK: ни языкового курса, ни собственного теста вуза недостаточно. Он должен действовать в дни подачи."
+          },
+          "source": "guide-en",
+          "quote": "Film Arts * TOPIK Grade 4 or better … Documents regarding language certificates must be valid on the application period"
+        }
+      ],
+      "tuition_fees": [
+        {
+          "kind": "tuition",
+          "amount_min": 7084000,
+          "currency": "KRW",
+          "per": "semester",
+          "year": 2027,
+          "term": "2027-03",
+          "note": {
+            "en": "The price of the first semester. Insurance and student union fees come on top. If the admission is cancelled after classes have begun, the tuition may not be paid back.",
+            "uz": "Birinchi semestr narxi. Sug'urta va talabalar kengashi badali alohida qo'shiladi. Qabul darslar boshlangandan keyin bekor bo'lsa, o'qish to'lovi qaytarilmasligi mumkin.",
+            "ru": "Цена первого семестра. Страховку и взнос студенческого совета платят дополнительно. Если зачисление отменят после начала занятий, плату за учёбу могут не вернуть."
+          },
+          "source": "guide-en",
+          "quote": "Tuition when entering … Major in Film Arts 7,084,000 … Insurance and … student … association fees … will be added … Tuition fees may be subjected to change according to the school policy. … Tuition may not be refunded if the admission is canceled after the start of class."
+        },
+        {
+          "kind": "application",
+          "amount_min": 90000,
+          "currency": "KRW",
+          "per": "once",
+          "term": "2027-03",
+          "note": {
+            "en": "It is never paid back. For 40,000 won more you may apply for one other subject as well, but enrol only in one.",
+            "uz": "U qaytarilmaydi. Yana 40 000 vonga boshqa bitta yo'nalishga ham topshirsa bo'ladi, lekin faqat bittasiga o'qishga kiriladi.",
+            "ru": "Его не возвращают. Ещё за 40 000 вон можно подать и на одну другую специальность, но зачислиться только на одну."
+          },
+          "source": "guide-ko",
+          "quote": "1) 예술전형 지원자는 일반전형을 복수로 지원할 수 있으며, 모두 합격하면 한 전형만 등록할 수 있습니다. … 전형료 납부 후에는 원서 내용 수정이나 접수 취소 및 전형료 반환 등이 불가합니다. … 복수(일반전형)지원 전형료 … 예술 전형 … 90,000원 … 40,000원 [English: whoever applies in the arts track may also apply in the general track; if both succeed, enrolment is possible in one only … after the fee is paid nothing in the form can be changed, the application cannot be cancelled and the fee is not paid back … fee for the additional application … arts track 90,000 won … 40,000 won]"
+        },
+        {
+          "kind": "dormitory",
+          "amount_min": 1400000,
+          "amount_max": 1650000,
+          "currency": "KRW",
+          "per": "semester",
+          "term": "2027-03",
+          "note": {
+            "en": "About 1,400,000 won for the 16 weeks of a semester in the hall on campus, two to a room (25 weeks about 2,100,000); about 1,650,000 in Sewon Villa outside the campus, women only, four in a flat. How to ask for a place is told together with the results.",
+            "uz": "Kampusdagi yotoqxonada semestrning 16 haftasi taxminan 1 400 000 von, xonada ikki kishi (25 hafta taxminan 2 100 000); kampusdan tashqaridagi Sewon Villa'da taxminan 1 650 000, faqat qizlar uchun, bir uyda to'rt kishi. Joy qanday so'ralishi natijalar bilan birga aytiladi.",
+            "ru": "В общежитии на кампусе около 1 400 000 вон за 16 недель семестра, двое в комнате (25 недель около 2 100 000); в Sewon Villa за пределами кампуса около 1 650 000, только для девушек, четверо в квартире. Как попросить место, сообщают вместе с результатами."
+          },
+          "source": "guide-ko",
+          "quote": "레지던스홀 … (교내 기숙사) … 2인실 … 16주(학기) … 약 1,400,000원 … 25주(반기) … 약 2,100,000원 … 세원빌라 … (교외, 여학생 전용) … (4인실) … 약 1,650,000원 … 자세한 내용과 신청 기간 등 정보는 합격자 발표 시 안내 [English: Residence Hall (on campus), rooms for two, 16 weeks (semester) about 1,400,000 won, 25 weeks (half a year) about 2,100,000 won … Sewon Villa (off campus, women only), for four, about 1,650,000 won … details and the days to apply are given with the results]"
+        },
+        {
+          "kind": "insurance",
+          "term": "2027-03",
+          "said": false,
+          "source": "guide-en"
+        }
+      ],
+      "scholarships": [
+        {
+          "name": {
+            "en": "Full tuition for TOPIK 6",
+            "uz": "TOPIK 6 uchun o'qish to'lig'icha bepul",
+            "ru": "Полная оплата учёбы за TOPIK 6"
+          },
+          "covers": "full",
+          "term": "2027-03",
+          "note": {
+            "en": "Only for the first semester; one scholarship per person.",
+            "uz": "Faqat birinchi semestr uchun; bir kishiga bitta stipendiya.",
+            "ru": "Только на первый семестр; одному человеку одна стипендия."
+          },
+          "source": "guide-en",
+          "quote": "TOPIK 6 … Tuition 100% waived … Entrance scholarship is granted for the first semester only … Only one type of scholarship is granted"
+        },
+        {
+          "name": {
+            "en": "60 or 80 percent off for TOPIK 4 or 5",
+            "uz": "TOPIK 4 yoki 5 uchun 60 yoki 80 foiz chegirma",
+            "ru": "Скидка 60 или 80 процентов за TOPIK 4 или 5"
+          },
+          "covers": "part",
+          "term": "2027-03",
+          "note": {
+            "en": "TOPIK 4 takes 60 percent off, TOPIK 5 80 percent. Only for the first semester; one scholarship per person.",
+            "uz": "TOPIK 4 bilan 60 foiz, TOPIK 5 bilan 80 foiz kam to'laysiz. Faqat birinchi semestr uchun; bir kishiga bitta stipendiya.",
+            "ru": "С TOPIK 4 платят на 60 процентов меньше, с TOPIK 5 на 80. Только на первый семестр; одному человеку одна стипендия."
+          },
+          "source": "guide-en",
+          "quote": "TOPIK 5 … Tuition 80% waived … TOPIK 4 … Tuition 60% waived … Entrance scholarship is granted for the first semester only … Only one type of scholarship is granted"
+        },
+        {
+          "name": {
+            "en": "From the second semester, for marks and TOPIK",
+            "uz": "Ikkinchi semestrdan, baholar va TOPIK uchun",
+            "ru": "Со второго семестра, за оценки и TOPIK"
+          },
+          "covers": "part",
+          "term": "2027-03",
+          "note": {
+            "en": "With TOPIK 4 and at least 12 credits in the semester before you pay 20 percent less from an average of 3.0, 40 percent from 3.5, 50 percent from 3.8. With TOPIK 6, 15 credits and 4.3 you pay nothing; without TOPIK 4 there is no discount. For at most 8 semesters.",
+            "uz": "TOPIK 4 va oldingi semestrda kamida 12 kredit bo'lsa, o'rtacha 3.0 dan 20 foiz, 3.5 dan 40 foiz, 3.8 dan 50 foiz kam to'laysiz. TOPIK 6, 15 kredit va 4.3 bilan hech narsa to'lamaysiz; TOPIK 4 siz chegirma yo'q. Ko'pi bilan 8 semestr.",
+            "ru": "С TOPIK 4 и не меньше чем 12 кредитами в прошлом семестре платят на 20 процентов меньше при среднем балле от 3.0, на 40 от 3.5, на 50 от 3.8. С TOPIK 6, 15 кредитами и 4.3 не платят ничего; без TOPIK 4 скидки нет. Не больше 8 семестров."
+          },
+          "source": "guide-en",
+          "quote": "Scholarship for Continuing Students … Minimum of 15 credits … GPA 4.3 or higher … Tuition 100% waived … (with TOPIK 6) … Minimum of 12 credits … TOPIK 4 or better … Without TOPIK 4 … GPA 3.8 or higher … Tuition 50% waived … No Tuition waiver … GPA 3.5 ~ 3.8 … Tuition 40% waived … GPA 3.0 ~ 3.5 … Tuition 20% waived … 8 semesters for new admissions"
+        },
+        {
+          "name": {
+            "en": "200,000 won for TOPIK 5 gained while studying",
+            "uz": "O'qish davrida olingan TOPIK 5 uchun 200 000 von",
+            "ru": "200 000 вон за TOPIK 5, полученный во время учёбы"
+          },
+          "term": "2027-03",
+          "note": {
+            "en": "Paid once, and only to those who did not already get the entrance scholarship for TOPIK 5 or 6.",
+            "uz": "Bir marta beriladi, faqat kirishda TOPIK 5 yoki 6 uchun stipendiya olmaganlarga.",
+            "ru": "Выплачивают один раз и только тем, кто не получил при поступлении стипендию за TOPIK 5 или 6."
+          },
+          "source": "guide-ko",
+          "quote": "TOPIK 우수장학금: 200,000원 … TOPIK 5급 이상 취득자. 단, 입학 시 TOPIK 5급 이상 증서를 제출하여 … 이에 해당하는 장학금을 수혜 받지 않은 경우 지급 … 재학기간 중 1회만 지급 [English: TOPIK award: 200,000 won … for those who gain TOPIK 5 or higher, if they did not get the scholarship for a TOPIK 5 or higher handed in at admission … paid only once during the studies]"
+        }
+      ],
+      "required_documents": [
+        {
+          "type": "application_form",
+          "original": "yes",
+          "term": "2027-03",
+          "note": {
+            "en": "After the online application you get an admission ticket: print it and put it with your papers. They go to the admissions office in Seoul by post or by hand and are not given back.",
+            "uz": "Onlayn arizadan keyin qatnashchi varaqasi chiqadi: uni chop etib, hujjatlaringizga qo'shing. Ular Seuldagi qabul bo'limiga pochta orqali yoki shaxsan topshiriladi va qaytarilmaydi.",
+            "ru": "После онлайн-заявления появляется талон участника: распечатайте его и приложите к документам. Их отправляют в приёмный отдел в Сеуле почтой или приносят лично, назад их не отдают."
+          },
+          "source": "guide-en",
+          "quote": "Admission Ticket … Download and print after completing online application … Send by post or in-person(Office … Must arrive before the deadline … All submitted documents will not be returned"
+        },
+        {
+          "type": "photo",
+          "term": "2027-03",
+          "note": {
+            "en": "Uploaded with the online application, best a passport photo. A photo with a cap counts as a missing paper, and then you may be refused.",
+            "uz": "Onlayn arizaga yuklanadi, yaxshisi pasport uchun olingan rasm. Bosh kiyimdagi rasm topshirilmagan hujjat hisoblanadi va rad etilishingiz mumkin.",
+            "ru": "Загружают в онлайн-заявление, лучше как на паспорт. Фото в головном уборе считают несданным документом, и вам могут отказать."
+          },
+          "source": "guide-en",
+          "quote": "Your personal portrait photo must be uploaded. Passport photos are … Photos with a cap on or non-portrait photos are not … allowed. Illegitimate photos may result in disqualification because they count"
+        },
+        {
+          "type": "school_diploma",
+          "apostille": "yes",
+          "translate": [
+            "ko",
+            "en"
+          ],
+          "original": "yes",
+          "term": "2027-03",
+          "note": {
+            "en": "Not older than six months and with a notarised translation. Papers are kept: if you cannot give the original away, you have to show it in person at the admissions office together with a copy. Whoever is still at school hands in the final certificate and marks before the letter of admission.",
+            "uz": "Olti oydan eski bo'lmasin, tarjimasi notarial tasdiqlansin. Hujjatlar qaytarilmaydi: aslini bera olmasangiz, uni nusxasi bilan qabul bo'limiga shaxsan ko'rsatish kerak. Hali maktabda o'qiyotganlar yakuniy attestat va baholarni qabul xatidan oldin topshiradi.",
+            "ru": "Не старше шести месяцев, перевод заверен нотариально. Документы не возвращают: если оригинал отдать нельзя, его показывают лично в приёмном отделе вместе с копией. Кто ещё учится в школе, сдаёт итоговый аттестат и оценки до письма о зачислении."
+          },
+          "source": "guide-en",
+          "quote": "Original copy of accredited academic documents … High school certificate of graduation (or expected) … Apostille Certificate (Apostille Convention Countries) … Accredited by the Korean consulate located in the country of the graduated … all the other documents should … be issued·notarized within 6 month … If the original document is not in Korean or English, all documents must be translated and notarized in either Korean or English … All submitted documents will not be returned … you must bring the original and the copied version of the document to the school … Expected graduates must submit the accredited graduation certificate and transcript including the last semester before receiving the certificate of admission."
+        },
+        {
+          "type": "school_transcript",
+          "translate": [
+            "ko",
+            "en"
+          ],
+          "original": "yes",
+          "term": "2027-03",
+          "note": {
+            "en": "The marks of all years of high school, not older than six months. A paper that is not in Korean or English needs a notarised translation.",
+            "uz": "Yuqori sinflarning hamma yillaridagi baholar, olti oydan eski bo'lmasin. Koreys yoki ingliz tilida bo'lmagan hujjatga notarial tasdiqlangan tarjima kerak.",
+            "ru": "Оценки за все годы старшей школы, не старше шести месяцев. Если документ не на корейском или английском, нужен нотариально заверенный перевод."
+          },
+          "source": "guide-en",
+          "quote": "High school transcript … all studying years … If the original copy is in English or Korean, notarization unrequired … all the other documents should … be issued·notarized within 6 month"
+        },
+        {
+          "type": "language_cert",
+          "original": "yes",
+          "term": "2027-03",
+          "note": {
+            "en": "The TOPIK result; it has to be valid on the days of application.",
+            "uz": "TOPIK natijasi; u ariza kunlarida amal qilib turgan bo'lishi kerak.",
+            "ru": "Результат TOPIK; он должен действовать в дни подачи."
+          },
+          "source": "guide-en",
+          "quote": "Language Score Documents … Valid documents upon the application period … TOPIK Grade 4 or better"
+        },
+        {
+          "type": "birth_certificate",
+          "translate": [
+            "ko",
+            "en"
+          ],
+          "original": "yes",
+          "term": "2027-03",
+          "note": {
+            "en": "It has to show you and both parents and not be older than six months. If your parents are divorced, one has died or married again, or one is not named, add the official paper about it.",
+            "uz": "Unda siz va ota-onangiz ko'rsatilgan bo'lishi kerak, olti oydan eski bo'lmasin. Ota-onangiz ajrashgan, biri vafot etgan yoki qayta turmush qurgan yoxud biri ko'rsatilmagan bo'lsa, shu haqdagi rasmiy hujjatni qo'shing.",
+            "ru": "В нём должны быть вы и оба родителя, не старше шести месяцев. Если родители в разводе, один умер или вступил в новый брак либо не указан, приложите официальный документ об этом."
+          },
+          "source": "guide-en",
+          "quote": "Issued by the government … Either the family register or the certificate of family … relations or the birth certificate … In case the applicant needs to prove that his or her parent(s) is/are divorced, … dead, remarried, or unwed, corresponding documents must also be … If the original document is not in Korean or English, all documents must be translated and notarized in either Korean or English … all the other documents should … be issued·notarized within 6 month"
+        },
+        {
+          "type": "parents_passport",
+          "translate": [
+            "ko",
+            "en"
+          ],
+          "term": "2027-03",
+          "note": {
+            "en": "Of both parents: a copy of the passport, or the ID card with a notarised translation.",
+            "uz": "Ota va onaning ikkalasiniki: pasport nusxasi yoki ID-karta, tarjimasi notarial tasdiqlangan holda.",
+            "ru": "Обоих родителей: копия паспорта или ID-карта с нотариально заверенным переводом."
+          },
+          "source": "guide-en",
+          "quote": "Official ID (Parents) … Copy of passport or official ID translated and notarized"
+        },
+        {
+          "type": "passport",
+          "term": "2027-03",
+          "source": "guide-en",
+          "quote": "Copy of passport(applicant)"
+        },
+        {
+          "type": "portfolio",
+          "term": "2027-03",
+          "note": {
+            "en": "A video of about five minutes in which you introduce yourself. Put it on YouTube or Vimeo and give the link when you apply.",
+            "uz": "O'zingizni tanishtiradigan taxminan besh daqiqalik video. Uni YouTube yoki Vimeo'ga joylab, havolasini ariza berishda ko'rsatasiz.",
+            "ru": "Видео примерно на пять минут, в котором вы рассказываете о себе. Его загружают на YouTube или Vimeo и дают ссылку при подаче."
+          },
+          "source": "guide-en",
+          "quote": "Self Introducing Video for … Video length: around 5 min … Upload the video on Youtube or Vimeo and submit the URL when you apply"
+        },
+        {
+          "type": "other",
+          "required": false,
+          "original": "yes",
+          "term": "2027-03",
+          "note": {
+            "en": "If you have studied Korean at a language school in Korea: its certificate and your marks there.",
+            "uz": "Koreyadagi til maktabida koreys tilini o'qigan bo'lsangiz: uning guvohnomasi va u yerdagi baholaringiz.",
+            "ru": "Если вы учили корейский в языковой школе в Корее: её справка и ваши оценки там."
+          },
+          "source": "guide-en",
+          "quote": "Certificate of Completion or … Enrollment, Transcript from a … If applicable … Korean Language Institute"
+        },
+        {
+          "type": "other",
+          "required": false,
+          "term": "2027-03",
+          "note": {
+            "en": "If you already live in Korea: a copy of your registration card.",
+            "uz": "Hozir Koreyada yashayotgan bo'lsangiz: chet ellik guvohnomangiz (ID) nusxasi.",
+            "ru": "Если вы уже живёте в Корее: копия вашей карты регистрации иностранца."
+          },
+          "source": "guide-en",
+          "quote": "Copy of Alien Registration … If applicable"
+        },
+        {
+          "type": "other",
+          "required": false,
+          "term": "2027-03",
+          "note": {
+            "en": "Only if you or your parents once were Korean citizens: the papers that show the new citizenship and the loss of the Korean one.",
+            "uz": "Faqat siz yoki ota-onangiz ilgari Koreya fuqarosi bo'lgan bo'lsa: yangi fuqarolik olingani va Koreya fuqaroligi yo'qotilgani haqidagi hujjatlar.",
+            "ru": "Только если вы или родители раньше были гражданами Кореи: документы о новом гражданстве и об утрате корейского."
+          },
+          "source": "guide-en",
+          "quote": "Certificates of acquisition … of foreign nationality … and loss of Korean … Only in the case of acquisition of foreign nationality"
+        },
+        {
+          "type": "bank_statement",
+          "later": true,
+          "original": "after",
+          "term": "2027-03",
+          "note": {
+            "en": "Not older than 30 days when you hand it in. Whoever is registered in Korea needs a Korean bank and an account in the own name.",
+            "uz": "Topshirayotganda 30 kundan eski bo'lmasin. Koreyada ro'yxatdan o'tganlarga Koreya banki va o'z nomidagi hisob kerak.",
+            "ru": "Не старше 30 дней при подаче. Кто зарегистрирован в Корее, тому нужен корейский банк и счёт на своё имя."
+          },
+          "source": "guide-en",
+          "quote": "Bank Balance Statement … Submit after tuition fee payment (certificate of admission will be issued afterwards) … Original copy issued under applicant’s or parent’s name by the bank in or out of Korea within 30 days … 22.Feb.(Mon) 17:00 … If the applicant is alien registered in Korea, bank statement issued under the applicant’s name by the Korean bank is approved only"
+        }
+      ]
+    }
+  ]
+}

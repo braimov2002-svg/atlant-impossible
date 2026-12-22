@@ -7,8 +7,8 @@ import type { Bindings } from '../src/server/db';
 import { getSettings, putSetting } from '../src/server/settings';
 import type { Program } from '../src/shared/catalog';
 import { addDays } from '../src/shared/dates';
-import type { Rates } from '../src/shared/match';
 import { noticeText } from '../src/shared/notify';
+import type { Rates } from '../src/shared/rounds';
 import { addUniversity, addUser, env, many, one, startDb, stopDb } from './helpers';
 import { program } from './sample';
 
@@ -252,7 +252,7 @@ describe('reminders', () => {
 
   it('a programme taken off the list is told to those who have a draft for it, once', async () => {
     const hidden = await addUniversity({ slug: 'hidden' });
-    await sql('UPDATE universities SET active = 0 WHERE id = ?', hidden);
+    await sql(`UPDATE institutions SET state = 'hidden', active = 0 WHERE id = ?`, hidden);
     const [off, away] = [await insertApp({ program_code: 'phd-ko' }), await insertApp({ program_code: 'bachelor-en', university_id: hidden })];
     await insertApp({ program_code: 'bachelor-en' });
     await insertApp({ program_code: 'phd-ko', status: 'submitted', term: '2027-09' });
@@ -354,10 +354,10 @@ describe('reminders', () => {
   });
 });
 
-/** The Central Bank's list as it is published: everything is text. */
+/** The Central Bank's list as it is published: everything is text, and not all of it is a country's money. */
 const bank = (soums: Record<string, [nominal: string, rate: string]>, Date = '19.01.2027') =>
   Object.entries(soums).map(([Ccy, [Nominal, Rate]], i) => ({ id: i, Code: '000', Ccy, CcyNm_EN: Ccy, Nominal, Rate, Diff: '-1.5', Date }));
-const LIST = { USD: ['1', '12500.00'], EUR: ['1', '14500.00'], KRW: ['1', '8.75'], JPY: ['10', '800.00'], RUB: ['1', '150.00'] } satisfies Record<string, [string, string]>;
+const LIST = { USD: ['1', '12500.00'], EUR: ['1', '14500.00'], KRW: ['1', '8.75'], JPY: ['10', '800.00'], XDR: ['1', '17000.00'] } satisfies Record<string, [string, string]>;
 const OLD: Rates = { USD: 1, EUR: 0.86, KRW: 1450, JPY: 155, UZS: 12000, GBP: 0.75 };
 
 describe('exchange rates', () => {
@@ -392,7 +392,7 @@ describe('exchange rates', () => {
     expect(fetched.mock.calls.map((x) => x[0])).toEqual(['https://cbu.uz/uz/arkhiv-kursov-valyut/json/']);
     const s = await getSettings(env.DB);
     expect(s.rates).toMatchObject({ USD: 1, UZS: 12500, EUR: 0.862069, KRW: 1428.57 });
-    expect(s.rates).not.toHaveProperty('RUB');
+    expect(s.rates).not.toHaveProperty('XDR');
     expect(s.rates_on).toBe('2027-01-19');
   });
 
@@ -495,14 +495,22 @@ it('older versions of a paper go a month after the newer one came, unless an app
   expect(await many('SELECT id FROM documents WHERE replaced_by IS NULL ORDER BY id')).toEqual([p3, held[1], recent[1]].map((id) => ({ id })));
 });
 
-it('what comes in for a student while they are being erased goes the next day', async () => {
-  const id = await addUser({ email: 'erased@example.com' });
-  await eraseStudent(env, id);
-  await addDoc({ user_id: id });
-  await insert('messages', { student_id: id, author_id: id, staff: 0, body: 'x' });
+it('what comes in for a student while they are being erased goes the next day, whatever it is', async () => {
   const stays = await addDoc({});
-  await run();
-  expect(await many('SELECT user_id FROM documents WHERE user_id = ? UNION ALL SELECT user_id FROM files WHERE user_id = ? UNION ALL SELECT student_id FROM messages WHERE student_id = ?', id, id, id)).toEqual([]);
+  const late: [string, (id: number) => Promise<unknown>][] = [
+    ['documents WHERE user_id', (id) => addDoc({ user_id: id })],
+    ['messages WHERE student_id', (id) => insert('messages', { student_id: id, author_id: id, staff: 0, body: 'x' })],
+    ['requests WHERE user_id', (id) => insert('requests', { user_id: id, name: 'x' })],
+    ['reports WHERE user_id', (id) => insert('reports', { user_id: id, institution_id: uni, text: 'x' })],
+  ];
+  for (const [i, [where, comes]] of late.entries()) {
+    const id = await addUser({ email: `late${i}@example.com` });
+    await eraseStudent(env, id);
+    await comes(id);
+    await run();
+    expect(await many(`SELECT 1 FROM ${where} = ?`, id), where).toEqual([]);
+    expect(await many('SELECT 1 FROM files WHERE user_id = ?', id)).toEqual([]);
+  }
   expect(await many('SELECT id FROM documents WHERE id = ?', stays)).toHaveLength(1);
 });
 

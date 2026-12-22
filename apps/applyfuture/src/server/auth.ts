@@ -168,7 +168,7 @@ export const studentOnly = only('student');
 export const sameOrigin: MiddlewareHandler<Env> = async (c, next) => {
   if (c.req.method !== 'GET' && c.req.method !== 'HEAD') {
     const origin = c.req.header('origin');
-    if (origin && (origin === 'null' || new URL(origin).host !== new URL(c.req.url).host)) bad('forbidden', 403);
+    if (origin && (!URL.canParse(origin) || new URL(origin).host !== new URL(c.req.url).host)) bad('forbidden', 403);
     if (!origin && c.req.header('sec-fetch-site') === 'cross-site') bad('forbidden', 403);
   }
   await next();

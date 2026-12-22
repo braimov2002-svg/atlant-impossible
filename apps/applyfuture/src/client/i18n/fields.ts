@@ -23,6 +23,7 @@ export const fields = dict({
   'family.mother_job': ['Onangizning ishi', 'Работа матери', "Mother's job"],
   'family.mother_phone': ['Onangizning telefoni', 'Телефон матери', "Mother's phone"],
   'family.sponsor': ["O'qish pulini kim to'laydi", 'Кто оплачивает учёбу', 'Who pays for the studies'],
+  'school.kind': ["O'quv yurti turi", 'Вид учебного заведения', 'Kind of school'],
   'school.name': ['Maktab, litsey yoki kollej', 'Школа, лицей или колледж', 'School, lyceum or college'],
   'school.city': ['Shahar yoki tuman', 'Город или район', 'City or district'],
   'school.end_year': ['Tugatgan yil', 'Год окончания', 'Year of finishing'],
@@ -45,6 +46,16 @@ export const fields = dict({
   'goals.teach': ["Qaysi tilda o'qimoqchi", 'Язык обучения', 'Language of study'],
   'goals.budget': ["Bir yillik o'qish uchun byudjet", 'Бюджет на год учёбы', 'Budget for a year of tuition'],
   'goals.term': ['Qachondan boshlab', 'Желаемое начало', 'Wanted start'],
+  'extra.citizenship': ['Fuqarolik', 'Гражданство', 'Citizenship'],
+  'extra.parents': ['Ota-onangizning fuqaroligi', 'Гражданство родителей', "Parents' citizenship"],
+  'extra.levels': ['Tillarni bilish darajasi', 'Уровень языков', 'Level of languages'],
+  'extra.interview': ['Suhbatga tayyorlik', 'Готовность к собеседованию', 'Ready for an interview'],
+  'extra.studied_in': ["Oldingi o'qish tili", 'Язык прежней учёбы', 'Language of earlier studies'],
+  'extra.savings': ['Bank hisobidagi pul', 'Деньги на банковском счёте', 'Money in a bank account'],
+  'extra.grant': ['Grant', 'Грант', 'Grant'],
+  'extra.ready': ['Tayyor hujjatlar', 'Готовые документы', 'Papers that are ready'],
+  'extra.work_years': ['Ish tajribasi', 'Опыт работы', 'Work experience'],
+  'extra.gap_years': ["O'qishdagi tanaffus", 'Перерыв в учёбе', 'Break in studies'],
 });
 export type FieldPath = keyof typeof fields;
 

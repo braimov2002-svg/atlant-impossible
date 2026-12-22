@@ -508,8 +508,8 @@ export async function refreshDrafts(env: Bindings, universityId?: number): Promi
   const at = (key: string) => `json_extract(i.value, '$.${key}')`;
   const term = at('term');
   // isOpen() of shared/rounds.ts.
-  const open = `(${at('close')} >= ?1 OR ((${at('close')} IS NULL OR ${at('soft')} = 1)
-                  AND min(coalesce(${at('docs_by')}, '9'), coalesce(${at('result')}, '9'), date(coalesce(${at('start')}, ${term} || '-01'), '-28 days')) >= ?1))`;
+  const open = `(${term} >= substr(?1, 1, 7) AND (${at('close')} >= ?1 OR ((${at('close')} IS NULL OR ${at('soft')} = 1)
+                  AND min(coalesce(${at('docs_by')}, '9'), coalesce(${at('result')}, '9'), date(coalesce(${at('start')}, ${term} || '-01'), '-28 days')) >= ?1)))`;
   const has = (what: string) => `EXISTS (SELECT 1 FROM json_each(${listOf('intakes', `coalesce(json_extract(s.study, '$.extra.citizenship'), '')`)}) i WHERE ${what})`;
   const ready = readySql(`json_extract(p.value, '$.level')`);
   const fits = `${open} AND ${term} >= ${ready}`;
@@ -561,4 +561,9 @@ export function dueDay(days: number, a: { program: Rounds; term: string; close_o
   const out = outBy(a.program, { ...intakeOf(a.program, a.term, today, rules), close: a.close_on, soft: undefined }, today, rules)!;
   const last = out < today ? today : out;
   return last < day ? last : day;
+}
+/** The day by which it goes to the university: our days count from when that takes applications. */
+export function sendDay(days: number, a: Parameters<typeof dueDay>[1], rules: Rules, today = tashkentToday()) {
+  const opens = a && intakeOf(a.program, a.term, today, rules)?.open;
+  return dueDay(days, a, rules, opens && opens > today ? opens : today);
 }

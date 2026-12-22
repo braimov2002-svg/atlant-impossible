@@ -20,12 +20,6 @@
   .row:has(> .ap-row) > .icon:last-child { display: block; }
   .ap-row { flex: 0 0 58%; align-items: center; padding: 0; }
 }
-/* The name of a university is not squeezed by the verdict. */
-@media (max-width: 599px) {
-  .row:has(> .ap-chance) { flex-wrap: wrap; }
-  .row:has(> .ap-chance) > .icon:last-child { display: none; }
-  .ap-chance { flex: 0 0 100%; margin-top: -6px; padding-left: 70px; }
-}
 
 /* the page's one answer */
 .ap-head { display: flex; align-items: center; gap: 14px; color: inherit; text-decoration: none; line-height: 1.35; }
@@ -99,6 +93,8 @@ button.ap-whole:not(.btn) { font: inherit; text-align: left; }
 /* facts and people */
 .ap-links { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 12px; }
 .ap-note { white-space: pre-wrap; overflow-wrap: anywhere; font-weight: 400; }
+.ap-price { display: grid; gap: 2px; justify-items: start; }
+.ap-price > .origin { font-weight: 400; }
 .ap-start { margin-left: 8px; font-weight: 500; }
 .ap-copy { display: inline-flex; align-items: center; gap: 4px; max-width: 100%; }
 .ap-copy > span { min-width: 0; overflow-wrap: anywhere; }

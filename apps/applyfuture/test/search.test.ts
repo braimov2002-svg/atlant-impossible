@@ -1,8 +1,7 @@
-import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import type { University } from '../src/shared/catalog';
-import { findUniversities, fold } from '../src/shared/search';
 import { uzText } from '../src/shared/names';
+import { findUniversities, fold, type Findable } from '../src/shared/search';
+import { demoFiles } from './demo';
 import { university } from './sample';
 
 const list = [
@@ -37,9 +36,18 @@ describe('typed names', () => {
   it('folds letters', () => expect(fold("O'zbekiston Г‘ишт")).toBe(fold('Oʻzbekiston Gʻisht')));
 });
 
-describe('in the real catalog', () => {
-  const folder = new URL('../catalog/', import.meta.url);
-  const all = readdirSync(folder, { recursive: true, encoding: 'utf8' }).filter((f) => /^[a-z]{2}\/.*\.json$/.test(f)).map((f) => JSON.parse(readFileSync(new URL(f, folder), 'utf8')) as University);
+describe('among many, in several countries', () => {
+  // The invented ones of /demo, and names as they are in life.
+  const all = [
+    ...(demoFiles() as unknown as Findable[]),
+    ...([
+      ['sejong', 'KR', 'Seoul', 'Sejong University', '세종대학교'], ['yonsei', 'KR', 'Seoul', 'Yonsei University', '연세대학교'], ['ajou', 'KR', 'Suwon', 'Ajou University', '아주대학교'],
+      ['woosong', 'KR', 'Daejeon', 'Woosong University', '우송대학교'], ['chungnam', 'KR', 'Daejeon', 'Chungnam National University', '충남대학교'], ['keimyung', 'KR', 'Daegu', 'Keimyung University', '계명대학교'],
+      ['arizona-state', 'US', 'Tempe', 'Arizona State University'], ['american', 'US', 'Washington', 'American University'], ['south-carolina', 'US', 'Columbia', 'University of South Carolina'],
+      ['coventry', 'GB', 'Coventry', 'Coventry University'], ['greenwich', 'GB', 'London', 'University of Greenwich'], ['aachen', 'DE', 'Aachen', 'RWTH Aachen University'],
+      ['toronto', 'CA', 'Toronto', 'University of Toronto'], ['british-columbia', 'CA', 'Vancouver', 'University of British Columbia'],
+    ] as const).map(([slug, country, city, name, name_local = '']) => ({ slug, country, city, name, name_local, aliases: [] })),
+  ];
   const found = (q: string) => findUniversities(q, all);
 
   it('a country is found by every name people have for it', () => {
@@ -48,11 +56,13 @@ describe('in the real catalog', () => {
       US: ['amerika', 'usa', 'США', 'aqsh', 'Америка'],
       GB: ['angliya', 'uk', 'Англия', 'britaniya'],
       DE: ['germaniya', 'olmoniya', 'Германия'],
+      IT: ['italiya', 'Италия'],
     })) for (const q of names) {
-      // All of that country at the top, with room for one that has the word in its name: British Columbia.
-      const there = all.filter((u) => u.country === c).length;
-      expect(found(q).slice(0, there + 1).filter((u) => u.country === c).length, q).toBe(there);
-      expect(found(q).length - there, q).toBeLessThan(4);
+      // All of them, first; after them at most one that has the word in its name.
+      const there = all.filter((u) => u.country === c).map((u) => u.slug).sort();
+      const slugs = found(q).map((u) => u.slug);
+      expect(slugs.slice(0, there.length).sort(), q).toEqual(there);
+      expect([[], ['british-columbia']], q).toContainEqual(slugs.slice(there.length));
     }
   });
 
@@ -61,8 +71,12 @@ describe('in the real catalog', () => {
     expect(cities('tejon')).toEqual(['Daejeon']);
     expect(cities('тэджон')).toEqual(['Daejeon']);
     expect(cities('tegu')).toEqual(['Daegu']);
+    expect(cities('pusan')).toEqual(['Busan']);
     const first = (q: string) => found(q)[0]?.slug;
-    for (const [q, slug] of [['sezhong', 'sejong'], ['Сечжон', 'sejong'], ['azhu', 'ajou'], ['Аджу', 'ajou'], ['toronto universiteti', 'toronto'], ['yonsey', 'yonsei'], ['vusong', 'woosong']]) expect(first(q), q).toBe(slug);
+    for (const [q, slug] of [
+      ['sezhong', 'sejong'], ['Сечжон', 'sejong'], ['azhu', 'ajou'], ['Аджу', 'ajou'], ['toronto universiteti', 'toronto'], ['yonsey', 'yonsei'], ['vusong', 'woosong'],
+      ['xangan', 'demo-hangang'], ['Ханган', 'demo-hangang'], ['데모한강대학교', 'demo-hangang'], ['Хэдон', 'demo-haedong'], ['lindental universiteti', 'demo-lindental'],
+    ]) expect(first(q), q).toBe(slug);
   });
 });
 

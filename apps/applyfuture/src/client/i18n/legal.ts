@@ -2,7 +2,7 @@
 // who sees it or what is erased, changes these words too, and CONSENT_VERSION in shared/types.ts.
 //
 // An empty line begins a new paragraph; lines with "- " make a list, and the words of such
-// a line up to a colon are set in bold. {org} is the name of the agency from its settings.
+// a line up to a colon are set in bold. {org} is our name as the settings have it.
 import { dict } from './index';
 
 export const legal = dict({
@@ -10,7 +10,7 @@ export const legal = dict({
   short: ['Qisqasi', 'Коротко', 'In short'],
   contents: ['Mundarija', 'Содержание', 'Contents'],
   ask: ["Biz bilan bog'lanish", 'Как с нами связаться', 'How to reach us'],
-  ask_none: ["Savol bo'lsa, agentlik xodimiga murojaat qiling.", 'Если есть вопросы, обратитесь к сотруднику агентства.', 'If you have a question, ask the staff of the agency.'],
+  ask_none: ["Savol bo'lsa, xodimimizga murojaat qiling.", 'Если есть вопросы, обратитесь к нашему сотруднику.', 'If you have a question, ask our staff.'],
   ask_here: ['Ilovada xabar yozish', 'Написать в приложении', 'Write to us in the app'],
   changes: ["Matn o'zgarsa", 'Если текст изменится', 'If this text changes'],
   changes_text: [
@@ -37,9 +37,10 @@ export const legal = dict({
     `O'zingiz yozgan yoki yuklagan narsalar, universitetlar javobi va xodimlarimizning izohlari:
 
 - Hisob: ism, email, ilova tili, oxirgi marta kirgan vaqtingiz va bildirishnoma yoqilgan qurilmalaringiz. Parolning o'zi emas, faqat undan olingan kod saqlanadi, bu koddan parolni tiklab bo'lmaydi.
-- Profil: o'qish maqsadi va byudjeti, ta'lim, til sertifikatlari, pasport ma'lumotlari, telefon, Telegram, manzil, ota-onangizning ismi, ishi va telefoni.
+- Profil: o'qish maqsadi va byudjeti, ta'lim, til bilimi va sertifikatlari, fuqarolik, pasport ma'lumotlari, telefon, Telegram, manzil, bank hisobida ko'rsata oladigan pulingiz, ish tajribangiz, ota-onangizning ismi, ishi, telefoni va fuqaroligi siznikidek yoki boshqa ekani.
 - Hujjatlar: pasport, attestat, sertifikat va ariza uchun kerak boshqa fayllar. Ba'zi universitetlar tibbiy ma'lumotnoma yoki sudlanmaganlik haqida ma'lumotnomani ham so'raydi.
-- Arizalar: saqlab qo'ygan yoki ro'yxatga qo'shishni so'ragan universitetlaringiz, ariza qayerga va qachon topshirilgani, hozir qaysi bosqichda ekani, universitet saytidagi hisobingizning logini va paroli.
+- So'rovlar: qabuli ochilganda xabar berishimizni so'ragan davlatlaringiz, ro'yxatga qo'shishni so'ragan universitetlaringiz va ma'lumotlarimizdagi xatolar haqida yozganlaringiz.
+- Arizalar: saqlab qo'ygan universitetlaringiz, ariza qayerga va qachon topshirilgani, hozir qaysi bosqichda ekani, universitet saytidagi hisobingizning logini va paroli.
 - Izohlar: xodimlarimiz arizangiz ustida ishlaganda yozib boradi. Ba'zilarini faqat xodimlarimiz ko'radi.
 - Yozishmalar: biz bilan yozishmangiz va universitetlardan kelgan xatlar.
 - Ulanish: internet manzilingizdan (IP) olingan kod. U orqali haddan ko'p urinishlarni to'xtatamiz, masalan begonalar parolingizni terib topa olmaydi. Kod ko'pi bilan ikki kun turadi.
@@ -48,9 +49,10 @@ Ota-onangiz haqidagi ma'lumotni ularning roziligi bilan kiriting.`,
     `То, что вы сами написали или загрузили, ответы университетов и комментарии наших сотрудников:
 
 - Аккаунт: имя, почта, язык приложения, время последнего входа и устройства, на которых включены уведомления. Сам пароль мы не храним, только полученный из него код, по которому пароль не восстановить.
-- Профиль: цель учёбы и бюджет, образование, языковые сертификаты, паспортные данные, телефон, Telegram, адрес, имена, работа и телефоны родителей.
+- Профиль: цель учёбы и бюджет, образование, знание языков и сертификаты, гражданство, паспортные данные, телефон, Telegram, адрес, сумма, которую вы можете показать на счёте, опыт работы, имена, работа и телефоны родителей и то, такое же ли у них гражданство, как у вас.
 - Документы: паспорт, аттестат, сертификат и другие файлы, нужные для заявки. Некоторые университеты просят и медицинскую справку или справку о несудимости.
-- Заявки: университеты, которые вы сохранили или просили добавить, куда и когда подана заявка, на каком она сейчас этапе, логин и пароль вашего аккаунта на сайте университета.
+- Просьбы: страны, об открытии которых вы просили сообщить, университеты, которые вы просили добавить, и то, что вы написали об ошибках в наших данных.
+- Заявки: университеты, которые вы сохранили, куда и когда подана заявка, на каком она сейчас этапе, логин и пароль вашего аккаунта на сайте университета.
 - Комментарии: их пишут наши сотрудники, пока ведут вашу заявку. Некоторые видят только они.
 - Переписка: ваши сообщения с нами и письма университетов.
 - Подключение: код, полученный из вашего интернет-адреса (IP). С его помощью мы останавливаем слишком частые попытки, например подбор пароля. Он хранится не дольше двух дней.
@@ -59,9 +61,10 @@ Ota-onangiz haqidagi ma'lumotni ularning roziligi bilan kiriting.`,
     `What you type or upload yourself, what universities reply and what our staff note down:
 
 - Account: your name, email, language, the time you last used the app and the devices with notifications switched on. We never store the password itself, only a code made from it that cannot be turned back into the password.
-- Profile: your goal and budget, education, language certificates, passport details, phone, Telegram, address, and the names, jobs and phones of your parents.
+- Profile: your goal and budget, education, languages and certificates, citizenship, passport details, phone, Telegram, address, the money you can show in a bank account, your work experience, the names, jobs and phones of your parents, and whether they have the same citizenship as you.
 - Documents: passport, school certificate, language certificate and other files an application needs. Some universities also ask for a medical or police clearance certificate.
-- Applications: the universities you saved or asked us to add, where and when an application was submitted, how far it has got, and the login and password of your account on the university's site.
+- Requests: the countries you asked us to tell you about, the universities you asked us to add, and what you wrote about mistakes in our data.
+- Applications: the universities you saved, where and when an application was submitted, how far it has got, and the login and password of your account on the university's site.
 - Notes: our staff write them while they work on your application. Some of them only our staff can see.
 - Messages: your conversation with us and letters from universities.
 - Connection: a code made from your internet address (IP). It lets us stop too many attempts, such as somebody guessing your password, and is deleted within two days.
@@ -91,17 +94,17 @@ We do not sell your data or use it for advertising. The app has no ads and no tr
 
   p_sees: ["Kim ko'radi", 'Кто их видит', 'Who sees it'],
   p_sees_text: [
-    `- Xodimlarimiz: sizga biriktirilgan xodim, arizangizni yuritayotgan xodim va administrator. Yuborgan arizangizni hali hech kim olmagan bo'lsa, uni profilingiz, hujjatlaringiz va yozishmalaringiz bilan birga boshqa xodimlarimiz ham ko'ra oladi. Ro'yxatga yangi universitet qo'shishni so'rasangiz, so'rovingizni ismingiz bilan hammasi ko'radi.
+    `- Xodimlarimiz: sizga biriktirilgan xodim, arizangizni yuritayotgan xodim va administrator. Yuborgan arizangizni hali hech kim olmagan bo'lsa, uni profilingiz, hujjatlaringiz va yozishmalaringiz bilan birga boshqa xodimlarimiz ham ko'ra oladi. Ro'yxatga yangi universitet qo'shishni so'rasangiz yoki ma'lumotlarimizdagi xatoni aytsangiz, buni ismingiz bilan hammasi ko'radi.
 - Siz tanlagan universitetlar: ariza topshirganda ularga ma'lumot va hujjatlaringizni yuboramiz. Keyin har bir universitet ular bilan o'z qoidalari va mamlakati qonunlari bo'yicha ishlaydi.
 - Texnik xizmatlar: ilova Cloudflare kompaniyasining serverlarida ishlaydi. Emailga yuborilgan xatlarni Google, Cloudflare yoki Resend yetkazadi. Google orqali kirsangiz, Google bizga ismingiz, emailingiz va Google hisobingiz raqamini beradi.
 
 Boshqa talabalar sizni ko'rmaydi. Boshqa hech kimga ma'lumot bermaymiz, qonun majbur qilgan holatlardan tashqari.`,
-    `- Наши сотрудники: тот, кто закреплён за вами, тот, кто ведёт вашу заявку, и администратор. Пока отправленную заявку никто не взял, её вместе с вашим профилем, документами и перепиской могут видеть и другие наши сотрудники. Просьбу добавить университет вместе с вашим именем видят все.
+    `- Наши сотрудники: тот, кто закреплён за вами, тот, кто ведёт вашу заявку, и администратор. Пока отправленную заявку никто не взял, её вместе с вашим профилем, документами и перепиской могут видеть и другие наши сотрудники. Просьбу добавить университет и сообщение об ошибке в наших данных вместе с вашим именем видят все.
 - Университеты, которые вы выбрали: при подаче заявки мы отправляем им ваши данные и документы. Дальше каждый университет работает с ними по своим правилам и законам своей страны.
 - Технические службы: приложение работает на серверах компании Cloudflare. Письма на почту доставляет Google, Cloudflare или Resend. Если вы входите через Google, он передаёт нам ваше имя, почту и номер аккаунта Google.
 
 Другие студенты вас не видят. Больше никому мы данные не передаём, кроме случаев, когда этого требует закон.`,
-    `- Our staff: the person assigned to you, the person handling your application and the administrator. Until somebody has taken an application you sent, our other staff can see it too, together with your profile, papers and messages. If you ask us to add a university, all of them see that request with your name.
+    `- Our staff: the person assigned to you, the person handling your application and the administrator. Until somebody has taken an application you sent, our other staff can see it too, together with your profile, papers and messages. If you ask us to add a university or report a mistake in our data, all of them see it with your name.
 - The universities you choose: when we submit your application, we send them your details and papers. From then on each university handles them by its own rules and the laws of its country.
 - Technical services: the app runs on the servers of Cloudflare. Emails are delivered by Google, Cloudflare or Resend. If you sign in with Google, it gives us your name, your email and the number of your Google account.
 
@@ -117,21 +120,21 @@ Other students cannot see you. We give your data to nobody else, unless the law 
 - Xodim profilingizni yoki hujjatingizni ochsa, kim va qachon ochgani jurnalga yoziladi. Jurnalni administrator ko'radi.
 - Ilovaga kirish parolingizni hech kim, hatto xodimlarimiz ham ko'ra olmaydi.
 
-Qolganini, masalan ism, email, telefon raqami, ta'lim, yozishmalar va izohlarni alohida shifrlamaymiz. Shuning uchun xabarlarda parol yoki karta raqamini yozmang.`,
+Qolganini, masalan ism, email, telefon raqami, fuqarolik, ta'lim, byudjet, yozishmalar va izohlarni alohida shifrlamaymiz. Shuning uchun xabarlarda parol yoki karta raqamini yozmang.`,
     `Данные хранятся на серверах Cloudflare за пределами Узбекистана.
 
 - Загруженные файлы, паспортные данные, дата рождения, адрес, сведения о семье, текст писем университетов и пароли от их сайтов зашифрованы. Ключ хранится отдельно от базы.
 - Когда сотрудник открывает ваш профиль или документ, в журнал записывается, кто и когда это сделал. Журнал видит администратор.
 - Ваш пароль от приложения не видит никто, даже наши сотрудники.
 
-Остальное, например имя, почту, номер телефона, образование, переписку и комментарии, мы отдельно не шифруем. Поэтому не пишите в сообщениях пароли и номера карт.`,
+Остальное, например имя, почту, номер телефона, гражданство, образование, бюджет, переписку и комментарии, мы отдельно не шифруем. Поэтому не пишите в сообщениях пароли и номера карт.`,
     `Your data is stored on Cloudflare servers outside Uzbekistan.
 
 - Uploaded files, passport details, date of birth, address, family details, the text of letters from universities and the passwords for their sites are encrypted. The key is kept apart from the database.
 - When a member of our staff opens your profile or a document, a log records who did it and when. The administrator sees the log.
 - Nobody can see your password for the app, not even our staff.
 
-The rest, such as your name, email, phone number, education, messages and notes, is not encrypted separately. So do not write passwords or card numbers in messages.`,
+The rest, such as your name, email, phone number, citizenship, education, budget, messages and notes, is not encrypted separately. So do not write passwords or card numbers in messages.`,
   ],
 
   p_keep: ['Qancha saqlanadi', 'Сколько они хранятся', 'How long it is kept'],
@@ -193,6 +196,7 @@ Parents may ask to see, correct or erase the data of their child. Please contact
 - Ilovaning o'z fayllari, tez va yomon aloqada ham ochilishi uchun. Ularda siz haqingizda hech narsa yo'q.
 - Boshqa ilovadan shu yerga yuborgan faylingiz, uni hujjatlaringizga qo'shguningizcha yoki hisobdan chiqquningizcha.
 - Ro'yxatdan o'tishdan oldin bergan javoblaringiz. Ular faqat shu qurilmada turadi, ro'yxatdan o'tganingizda profilingizga o'tadi.
+- Bir narsa ikki marta so'ralmasligi va ko'rsatilmasligi uchun kichik belgilar: kirishdan oldin qaysi mamlakatni so'raganingiz va qabul qilinganingiz haqidagi xabarni ko'rganingiz.
 
 Bildirishnoma signalini qurilmangizga Google, Apple, Microsoft yoki Mozilla yetkazadi. Signalning o'zida siz haqingizda hech narsa yo'q.`,
     `- Файл cookie, благодаря которому вы остаётесь в аккаунте. Он перестаёт действовать, когда вы выходите или не заходите 90 дней. Для слежки такие файлы мы не используем.
@@ -202,6 +206,7 @@ Bildirishnoma signalini qurilmangizga Google, Apple, Microsoft yoki Mozilla yetk
 - Файлы самого приложения, чтобы оно открывалось быстро и при плохой связи. О вас в них ничего нет.
 - Файл, который вы отправили сюда из другого приложения, пока не добавите его в документы или не выйдете из аккаунта.
 - Ответы, которые вы дали до регистрации. Они хранятся только на этом устройстве, а после регистрации переходят в ваш профиль.
+- Небольшие пометки, чтобы не спрашивать и не показывать одно и то же дважды: о какой стране вы спросили до входа и что вы уже видели новость о зачислении.
 
 Сигнал об уведомлении доставляет на устройство Google, Apple, Microsoft или Mozilla. В самом сигнале о вас ничего нет.`,
     `- A cookie that keeps you signed in. It stops working when you sign out or stay away for 90 days. We use no cookies to track you.
@@ -211,6 +216,7 @@ Bildirishnoma signalini qurilmangizga Google, Apple, Microsoft yoki Mozilla yetk
 - The files of the app itself, so that it opens fast even on a bad connection. They say nothing about you.
 - A file you sent here from another app, until you add it to your documents or sign out.
 - The answers you gave before signing up. They stay on this device only, and go into your profile when you sign up.
+- Small notes, so that nothing is asked or shown twice: which country you asked about before signing in, and that you have seen the news of an admission.
 
 The signal for a notification is delivered to your device by Google, Apple, Microsoft or Mozilla. The signal itself says nothing about you.`,
   ],
@@ -222,9 +228,9 @@ The signal for a notification is delivered to your device by Google, Apple, Micr
 
   t_who: ['Biz kimmiz', 'Кто мы', 'Who we are'],
   t_who_text: [
-    "{org} O'zbekistondagi o'quvchi va talabalarga chet el universitetlariga ariza topshirishda yordam beradi. Bu ilova shu ish uchun yaratilgan. Biz universitet ham, elchixona ham emasmiz va ularning nomidan gapirmaymiz.",
-    '{org} помогает школьникам и студентам из Узбекистана подавать заявки в зарубежные университеты. Приложение сделано для этой работы. Мы не университет и не посольство и не говорим от их имени.',
-    '{org} helps school leavers and students from Uzbekistan apply to universities abroad. This app is where that work is done. We are neither a university nor an embassy, and we do not speak for them.',
+    "{org} chet el universitetlarini topish va ularga ariza topshirishda yordam beradi. Bu ilova shu ish uchun yaratilgan. Biz universitet ham, elchixona ham emasmiz va ularning nomidan gapirmaymiz.",
+    '{org} помогает найти зарубежный университет и подать туда заявку. Приложение сделано для этой работы. Мы не университет и не посольство и не говорим от их имени.',
+    '{org} helps people find universities abroad and apply to them. This app is where that work is done. We are neither a university nor an embassy, and we do not speak for them.',
   ],
 
   t_do: ['Biz nima qilamiz', 'Что мы делаем', 'What we do'],
@@ -245,21 +251,21 @@ The signal for a notification is delivered to your device by Google, Apple, Micr
   ],
 
   t_no: ["Nimani va'da qilmaymiz", 'Чего мы не обещаем', 'What we cannot promise'],
-  t_no_short: ['Ilovadagi baholar va hisoblar kafolat emas', 'Оценки и расчёты в приложении не гарантия', 'Ratings and calculations in the app are not a guarantee'],
+  t_no_short: ['Ilovadagi guruhlar va hisoblar kafolat emas', 'Группы и расчёты в приложении не гарантия', 'Groups and calculations in the app are not a guarantee'],
   t_no_text: [
     `- Qabul haqida universitet qaror qiladi, grant haqida esa uni beradigan tashkilot.
 - Viza haqida elchixona yoki konsullik qaror qiladi.
-- Ilovadagi «Mos» yoki «Qiyinroq» kabi baholar, xarajatlar va taxminiy sanalar hisob-kitob natijasi. Ular kafolat emas.
+- A, B va C guruhlari, xarajatlar va taxminiy sanalarni ilova hisoblaydi. Bu kafolat emas: A hozir ariza topshira olishingizni bildiradi, qabul qilinishingizni emas.
 
 Universitet talablarini istagan payt o'zgartirishi mumkin. Har bir universitet sahifasida rasmiy manbaga havola bor: muhim qaror qabul qilishdan oldin uni ham oching.`,
     `- О приёме решает университет, о гранте тот, кто его даёт.
 - О визе решает посольство или консульство.
-- Оценки в приложении, например «Подходит» или «Сложнее», расходы и примерные даты получены расчётом. Это не гарантия.
+- Группы A, B и C, расходы и примерные даты приложение рассчитывает. Это не гарантия: A значит, что вы можете подать заявку сейчас, а не что вас примут.
 
 Университет может изменить требования в любой момент. На странице каждого университета есть ссылка на официальный источник: откройте и его, прежде чем принимать важное решение.`,
     `- The university decides on admission, and whoever gives a grant decides on the grant.
 - The embassy or consulate decides on the visa.
-- Ratings in the app such as “Good match” or “A stretch”, costs and approximate dates are calculated. They are not a guarantee.
+- The groups A, B and C, costs and approximate dates are calculated by the app. They are not a guarantee: A means that you can apply now, not that you will be admitted.
 
 A university can change its requirements at any time. Every university page links to the official source: open it too before you make an important decision.`,
   ],

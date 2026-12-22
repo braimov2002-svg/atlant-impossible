@@ -43,8 +43,11 @@ const begins = (i: Pick<Intake, 'term' | 'start'>) => i.start ?? `${i.term}-01`;
  * closing days in the catalog is later. (The server has the same rule in SQL: refreshDrafts.)
  */
 const overBy = (i: Pick<Intake, 'term' | 'docs_by' | 'result' | 'start'>) => [i.docs_by, i.result, addDays(begins(i), -28)].filter(Boolean).sort()[0]!;
-/** May one still apply? */
-export const isOpen = (i: Pick<Intake, 'term' | 'close' | 'soft' | 'docs_by' | 'result' | 'start'>, today: string) => (!!i.close && i.close >= today) || ((!i.close || !!i.soft) && overBy(i) >= today);
+/** May one still apply? For a start whose month is over nobody can, whatever its closing day says. */
+export const isOpen = (i: Pick<Intake, 'term' | 'close' | 'soft' | 'docs_by' | 'result' | 'start'>, today: string) =>
+  i.term >= today.slice(0, 7) && ((!!i.close && i.close >= today) || ((!i.close || !!i.soft) && overBy(i) >= today));
+/** Only the month of the studies is known: the institution has not published any day of it yet. One can get ready for it, no more. */
+export const isSilent = (i: Intake) => !i.rolling && ![i.open, i.close, i.docs_by, i.result, i.start].some(Boolean);
 /** The day that really counts now: a recommended one that has passed no longer does. */
 export const closeOf = (i: Pick<Intake, 'close' | 'soft'> | null | undefined, today: string) => (!i?.close || (i.soft && i.close < today) ? null : i.close);
 /** The last day an application may leave us: the closing day, or earlier where the papers themselves have to arrive. */
@@ -119,6 +122,6 @@ const CEFR_FROM: Partial<Record<TestKey, readonly [number, number, number, numbe
 /** 3 – B1, 4 – B2, 5 – C1, 6 – C2; lower ones as they are; 0 – not to be compared. */
 export const cefrOf = (test: TestKey, score: number) => {
   if (test.startsWith('cefr_')) return score;
-  const from = CEFR_FROM[test];
+  const from = CEFR_FROM[TESTS[test].course ? 'topik' : test];
   return from ? 2 + from.filter((x) => score >= x).length : 0;
 };

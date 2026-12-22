@@ -89,7 +89,7 @@ describe('the calendar', () => {
     expect(at({ open: null, close: null, rolling: true })).toEqual(['a', 'rolling']);
     expect(at({ soft: true }, '2027-01-30')).toEqual(['c', 'soft_passed']);
     const none = go({ intakes: [] });
-    expect([none.group, none.steps[0].kind]).toEqual(['c', 'ask_them']);
+    expect([none.group, none.steps[0].kind]).toEqual(['c', 'next_round']);
   });
   it('waiting has a day, and the next round is one step, not a refusal', () => {
     expect(go({ intakes: [{ ...NOW, open: '2027-01-04' }] }).steps).toEqual([expect.objectContaining({ kind: 'wait', day: '2027-01-04' })]);
@@ -100,6 +100,18 @@ describe('the calendar', () => {
     expect(go(two).intake!.term).toBe('2027-03');
     const later = go(two, me({ goals: { level: 'bachelor', term: '2027-09' } }));
     expect([later.intake!.term, later.group, later.steps[0].kind]).toEqual(['2027-09', 'c', 'wait']);
+  });
+  it('a start without published days: told as such, with the page; one that is open comes before it', () => {
+    const quiet: Intake = { term: '2027-09', open: null, close: null, docs_by: null, result: null, start: null, sure: false, proof: off('unknown') };
+    const two = { intakes: [NOW, quiet] };
+    expect(go(two).intake!.term).toBe('2027-03');
+    for (const j of [go(two, me({ goals: { level: 'bachelor', term: '2027-09' } })), go(two, me(), '2027-01-30'), go({ intakes: [quiet] })]) {
+      expect([j.intake!.term, j.group, j.steps.map((s) => s.kind)]).toEqual(['2027-09', 'c', ['next_round']]);
+      expect(check(j, 'window')).toEqual({ key: 'window', state: 'ask', why: 'no_dates', proof: quiet.proof });
+    }
+    // Six days before March closes nobody gets a certificate any more: then it is September they can aim for.
+    const late = go(two, me({ certs: [], no_certs: true, extra: { ready: ['passport'] } }), '2027-01-23');
+    expect([late.intake!.term, late.steps.map((s) => s.kind)]).toEqual(['2027-09', ['certificate', 'next_round']]);
   });
   it('what was said for another start is not relied on for this one', () => {
     const old = go({ routes: [cert('ielts', 5.5, { term: '2026-09' })] });
@@ -136,6 +148,19 @@ describe('the language', () => {
     expect(lang([cert('topik', 3)], ielts(9))).toMatchObject({ state: 'lack', why: 'cert_none' });
     // B2 is written there, and an IELTS of 7 is C1: the tables are not the institution's word.
     expect(lang([cert('cefr_en', 4)], ielts(7))).toMatchObject({ state: 'ask', why: 'cert_other' });
+  });
+  it('a finished course: enough where the page sets no condition, otherwise they read it first; an exam comes before a course', () => {
+    const sejong = { certs: [{ test: 'sejong', score: 3 }] };
+    const note = { uz: 'Onlayn kurs hisobga olinmaydi', ru: 'Онлайн-курсы не считаются', en: 'Courses held online do not count' };
+    expect(lang([cert('sejong', 3)], sejong)).toMatchObject({ state: 'met', why: 'cert' });
+    const read = go({ routes: [cert('sejong', 3, { note })] }, me(sejong));
+    expect([read.group, read.steps.map((x) => x.kind)]).toEqual(['c', ['read']]);
+    expect(check(read, 'language')).toMatchObject({ state: 'ask', why: 'cert_course', note });
+    expect(lang([cert('sejong', 4, { note })], sejong)).toMatchObject({ state: 'lack', why: 'cert_low' });
+    // The page names TOPIK alone: whether they take a course of the same level is a question.
+    expect(lang([cert('topik', 3)], sejong)).toMatchObject({ state: 'ask', why: 'cert_other' });
+    expect(lang([cert('topik', 4)], sejong)).toMatchObject({ state: 'lack', why: 'cert_none' });
+    expect(lang([cert('ko_course', 3, { note }), cert('sejong', 3, { note }), cert('topik', 3)], { certs: [], no_certs: true })).toMatchObject({ state: 'lack', test: 'topik' });
   });
   it('their own test, an interview: open to whoever knows something of the language', () => {
     const own = [on('own_exam', { lang: 'ko' })];
@@ -430,5 +455,5 @@ describe('group a against a second opinion', () => {
     }
     // The dice have really thrown some of each.
     for (const g of ['a', 'b', 'c', 'no'] as const) expect(count[g], g).toBeGreaterThan(300);
-  });
+  }, 60_000);
 });

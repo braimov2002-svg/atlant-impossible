@@ -1,0 +1,157 @@
+/* The catalog's desk (staff/data): facts beside the words of the page they are from, and their form. Prefix: da- */
+
+/* --- the page facts are from --------------------------------------------- */
+.da-group { container: da-group / inline-size; display: grid; gap: 4px; padding-top: 8px; }
+.da-group + .da-group { margin-top: 40px; }
+.da-source { display: grid; gap: 14px 24px; padding-bottom: 14px; border-bottom: 2px solid var(--line); }
+.da-source-main { display: grid; gap: 4px; min-width: 0; }
+.da-source-main > .h3 { overflow-wrap: anywhere; }
+.da-source-end { display: flex; flex-wrap: wrap; align-items: start; gap: 8px; }
+.da-open { display: contents; }
+.da-opened { display: flex; gap: 8px; margin-top: 4px; font-size: 0.9375rem; line-height: 1.4; }
+.da-opened > .icon { flex: none; margin-top: 2px; }
+.da-opened.ok > .icon { color: var(--ok); } .da-opened.warn > .icon { color: var(--warn); } .da-opened.bad { color: var(--bad); } .da-opened.off > .icon { color: var(--muted); }
+.da-left { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 24px; padding: 12px 0 4px; }
+.da-keys { display: none; color: var(--muted); }
+.da-keys kbd { display: inline-grid; place-items: center; min-width: 24px; margin-left: 12px; padding: 1px 6px; border: 1px solid var(--edge); border-radius: 6px; background: var(--card); color: var(--ink); font: inherit; font-size: 0.8125rem; line-height: 1.4; }
+@media (hover: hover) and (pointer: fine) { .da-keys { display: block; } }
+.da-part-title { display: grid; gap: 2px; padding: 20px 0 6px; font-size: 1rem; line-height: 1.35; }
+.da-foot { position: sticky; bottom: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 20px; padding: 8px 0; border-top: 1px solid var(--line); background: var(--paper); }
+@media (max-width: 1023px) { .da-foot { bottom: calc(64px + env(safe-area-inset-bottom)); /* above the menu at the bottom */ } }
+@media (max-width: 599px) { .da-foot .btn { flex-grow: 1; } }
+
+/* --- a fact -------------------------------------------------------------- */
+.da-card { display: grid; grid-template-columns: auto minmax(0, 1fr); padding: 18px 0; border-top: 1px solid var(--line); outline-offset: 6px; border-radius: 2px; }
+/* Whatever the keys come to is not under the bar at the bottom. */
+.da-card, .da-card :is(input, button, a) { scroll-margin: 90px 0 160px; }
+.da-part > .da-card:first-of-type { border-top: 0; padding-top: 8px; }
+.da-card[aria-busy] { opacity: 0.7; }
+/* What stands before a fact says at a glance whether it waits: a box to tick, or the sign of how it stands. */
+.da-sign, .da-tick { grid-column: 1; width: 24px; margin-right: 14px; }
+.da-sign { color: var(--muted); }
+.da-sign.ok { color: var(--ok); } .da-sign.warn { color: var(--warn); } .da-sign.bad { color: var(--bad); }
+.da-tick { position: relative; align-self: start; height: 24px; cursor: pointer; }
+.da-tick::before { content: ''; position: absolute; inset: -10px; /* as large as a finger */ }
+.da-tick input { position: relative; display: grid; place-items: center; width: 24px; height: 24px; margin: 0; appearance: none; border: 2px solid var(--edge); border-radius: 7px; background: var(--card); cursor: pointer; }
+.da-tick input::before { content: ''; width: 14px; height: 13px; background: var(--on-main); clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%); scale: 0; }
+.da-tick input:checked { border-color: var(--main); background: var(--main); }
+.da-tick input:checked::before { scale: 1; }
+.da-tick input:disabled { opacity: 0.45; cursor: not-allowed; }
+@media (forced-colors: active) { .da-tick input { appearance: auto; } .da-tick input::before { content: none; } }
+.da-body { grid-column: 2; display: grid; gap: 12px 32px; grid-template-columns: minmax(0, 1fr); min-width: 0; }
+.da-words { display: grid; gap: 3px; align-content: start; min-width: 0; overflow-wrap: anywhere; }
+.da-name { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; line-height: 1.4; }
+.da-about { color: var(--muted); font-size: 0.875rem; }
+.da-value { font-size: 1.0625rem; line-height: 1.45; font-variant-numeric: tabular-nums; }
+.da-unsaid { color: var(--muted); }
+.da-scope { display: flex; gap: 7px; margin-top: 3px; font-size: 0.9375rem; line-height: 1.4; }
+.da-scope > .icon, .da-lacks > .icon, .da-why > .icon, .da-waits > .icon { flex: none; margin-top: 2px; }
+.da-note { margin-top: 3px; color: var(--muted); }
+.da-lacks, .da-why, .da-waits { display: flex; gap: 7px; color: var(--warn); }
+.da-waits, .da-why { color: var(--muted); }
+/* The page's own words are what one compares with: they stand in another colour, on a level with ours. */
+.da-quote { margin: 0; padding: 10px 14px; border-radius: 12px; background: var(--tint); line-height: 1.5; white-space: pre-line; overflow-wrap: anywhere; align-self: start; }
+.da-quote.none { background: none; padding-inline: 0; color: var(--muted); font-size: 0.9375rem; }
+.da-end { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; }
+.da-state { display: grid; gap: 6px; }
+.da-standing { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.da-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.da-changes { display: grid; gap: 0; margin: 0; }
+.da-changes > div { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 16px; padding: 7px 0; border-top: 1px solid var(--line); font-size: 0.9375rem; line-height: 1.4; }
+.da-changes > div:first-child { border-top: 0; }
+.da-changes dt { grid-column: 1 / -1; color: var(--muted); font-size: 0.875rem; }
+.da-changes dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.da-changes del { color: var(--muted); }
+.da-changes ins { text-decoration: none; font-weight: 600; }
+.da-changes .da-changes-head { padding-bottom: 2px; color: var(--muted); font-size: 0.875rem; }
+.da-changes .da-changes-head dt { display: contents; }
+
+@container da-group (min-width: 560px) {
+  .da-source { grid-template-columns: minmax(0, 1fr) auto; }
+  .da-source-end { justify-content: end; }
+  .da-changes > div { grid-template-columns: minmax(120px, 0.7fr) 1fr 1fr; }
+  .da-changes dt { grid-column: auto; }
+  .da-changes .da-changes-head dt { display: block; }
+}
+@container da-group (min-width: 760px) {
+  .da-body { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .da-changes, .da-end { grid-column: 1 / -1; }
+  .da-state { flex: 1; min-width: 260px; }
+}
+@container da-group (max-width: 559px) { .da-card.open .da-actions .btn { flex: 1 1 auto; } }
+/* Its words begin where the text above them does. */
+.da-card:not(.open) .da-actions .btn.quiet { margin-left: -12px; }
+@container da-group (min-width: 760px) { .da-card:not(.open) .da-actions .btn.quiet { margin-left: 0; } }
+
+/* --- the form ------------------------------------------------------------ */
+.da-form { container: da-form / inline-size; display: grid; }
+.da-form > * { min-width: 0; }
+.da-top { margin-bottom: 20px; }
+.da-pane { display: grid; gap: 20px; align-content: start; min-width: 0; padding-bottom: 28px; }
+.da-fields { container: da-fields / inline-size; }
+.da-fields-in { display: grid; gap: 20px; }
+.da-fields-in > * { min-width: 0; }
+.da-three, .da-four { display: grid; gap: 12px 16px; }
+.da-three .field-label, .da-four .field-label, .da-mark .field-label { font-weight: 400; font-size: 0.9375rem; }
+.da-four { grid-template-columns: 1fr 1fr; }
+.da-mark { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 4px; max-width: 320px; }
+.da-page { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin-top: -8px; }
+.da-page .da-opened { flex: 1 1 220px; margin: 0; }
+.da-new { display: grid; gap: 16px; padding: 18px; border: 1px solid var(--line); border-radius: var(--r); }
+.da-reads { display: grid; gap: 6px; padding-top: 16px; border-top: 1px solid var(--line); }
+/* Buttons that are only words begin where the fields above them do. */
+.da-pane .btn.quiet { margin-left: -16px; }
+/* Two dates in a row: the longest month still has to fit. */
+.da-fields .date-parts { grid-template-columns: 48px minmax(0, 1fr) 64px; gap: 4px; }
+.da-fields .date-parts > select { padding-left: 10px; padding-right: 26px; background-position: right 6px center; }
+@container da-fields (min-width: 400px) {
+  .da-fields-in { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .da-fields-in > .whole { grid-column: 1 / -1; }
+}
+@container da-fields (min-width: 460px) { .da-four { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 900px) {
+  .da-form { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 8px 40px; }
+  .da-form > .whole { grid-column: 1 / -1; }
+  /* What comes of the typing stays in sight. */
+  .da-reads { position: sticky; bottom: -28px; z-index: 1; padding-bottom: 20px; background: var(--card); /* over the sheet's own padding */ }
+}
+
+/* === the lists of the desk (dl-) =========================================== */
+
+/* --- the overview -------------------------------------------------------- */
+.dl-waits { border: 1px solid var(--line); border-radius: var(--r-panel); background: var(--card); overflow: hidden; }
+.dl-waits > * + * { border-top: 1px solid var(--line); }
+.dl-wait { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 4px 16px; height: 100%; padding: 16px 18px; color: inherit; text-decoration: none; }
+.dl-wait > b { min-width: 2ch; font: 700 1.75rem/1.1 var(--text); letter-spacing: -0.025em; }
+.dl-wait > .icon { color: var(--muted); }
+.dl-wait:focus-visible { outline-offset: -3px; }
+@media (hover: hover) { .dl-wait:hover { background: var(--tint); } }
+@media (min-width: 1200px) {
+  .dl-waits { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+  .dl-waits > * + * { border-top: 0; border-left: 1px solid var(--line); }
+}
+.dl-far { container: dl-far / inline-size; padding: 0; }
+.dl-far > div { display: grid; gap: 10px; align-content: start; padding: 20px; }
+.dl-far > div + div { border-top: 1px solid var(--line); }
+.dl-sum { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; font-weight: 600; }
+.dl-lacks { display: grid; gap: 8px; }
+.dl-wave { padding-bottom: 4px; }
+
+/* --- countries and institutions as a table -------------------------------- */
+.dl-table { container: dl-table / inline-size; margin-inline: -12px; }
+.dl-table tr > :first-child { padding-left: 12px; }
+.dl-table td { height: 52px; }
+.dl-table tbody > tr:not(.dl-head) { cursor: pointer; }
+@media (hover: hover) { .dl-table tbody > tr:not(.dl-head):hover { background: var(--tint); } }
+.dl-table .dl-head th { padding-top: 22px; color: var(--ink); font-size: 1rem; font-weight: 650; }
+.dl-table .dl-head:hover { background: none; }
+.dl-name { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); font-weight: 650; text-decoration: none; }
+.dl-table tr:hover .dl-name { text-decoration: underline; text-underline-offset: 0.18em; }
+.dl-cover { display: grid; gap: 6px; max-width: 150px; }
+.dl-cover .meter { height: 5px; }
+.dl-table .dl-lack { color: var(--muted); min-width: 170px; }
+.dl-table .dl-tight { display: none; }
+@container dl-table (max-width: 859px) {
+  .dl-table .dl-room { display: none; }
+  .dl-table .dl-tight { display: block; margin-top: 4px; }
+}

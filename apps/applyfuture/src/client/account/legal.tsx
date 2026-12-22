@@ -29,7 +29,7 @@ function jump(id: string) {
 export function Legal({ title, answer, parts }: { title: string; answer: string; parts: Part[] }) {
   const { user, org, lang } = useApp();
   const t = useT(legal);
-  const roomy = useMedia('(min-width: 1100px)'); // as .with-aside in styles.css
+  const roomy = useMedia('(min-width: 1200px)'); // as .with-aside in styles.css
   const reach = !!(org.phone || org.telegram || org.email || org.address);
   const all: Part[] = [
     ...parts,

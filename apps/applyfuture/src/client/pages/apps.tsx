@@ -1,7 +1,7 @@
 import type { AppRow } from '../../shared/types';
 import { Others } from '../applications/others';
 import { AppLine } from '../applications/row';
-import { turnOf, useWhen } from '../applications/when';
+import { groupOf, useOrder, type Group } from '../applications/when';
 import { useT } from '../context';
 import { useGet } from '../data';
 import { applications } from '../i18n/applications';
@@ -21,18 +21,13 @@ export default function Apps() {
   );
 }
 
-/** What waits for the student comes first, then a place that is theirs, then the others by whose turn it is. */
+/** Those over stand below, folded. */
 const GROUPS = [['student', 'turn_student'], ['won', 'won'], ['staff', 'turn_staff'], ['university', 'turn_university'], ['shut', 'shut']] as const;
-type Group = (typeof GROUPS)[number][0] | 'nobody';
-/** A draft for a closed intake is moved to the next one by itself; what came back waits for the student's choice. */
-const groupOf = (a: AppRow): Group => (a.shut === 'closed' && a.status === 'draft' ? 'shut' : a.status === 'enrolled' ? 'won' : turnOf(a));
 
 function List({ list }: { list: AppRow[] }) {
   const t = useT(applications);
-  const when = useWhen();
-  // A place already offered comes before everything else, then the nearest day.
-  const rank = (a: AppRow) => `${a.status === 'accepted' ? 0 : 1}${when(a)?.day ?? '9'}`;
-  const at = (g: Group) => list.filter((a) => groupOf(a) === g).sort((a, b) => rank(a).localeCompare(rank(b)));
+  const sorted = useOrder()(list);
+  const at = (g: Group) => sorted.filter((a) => groupOf(a) === g);
   const rows = (some: AppRow[]) => <div className="ap-list"><Rows>{some.map((a) => <AppLine key={a.id} a={a} />)}</Rows></div>;
   const mine = at('student').length;
   const over = at('nobody');

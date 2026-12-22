@@ -1,11 +1,11 @@
 // The end of a form that is saved by itself: while something is not saved it stays in sight.
 import { useT } from '../../context';
-import { agency } from '../../i18n/office';
+import { office } from '../../i18n/office';
 import { useUnsaved } from '../../ui/float';
 import { Btn, ErrorLine } from '../../ui/kit';
 
 export function Dock({ dirty, busy, error, onUndo }: { dirty: boolean; busy: boolean; error: unknown; onUndo: () => void }) {
-  const t = useT(agency);
+  const t = useT(office);
   useUnsaved(dirty);
   return (
     <div className={dirty ? 'of-dock on' : 'of-dock'}>

@@ -19,7 +19,7 @@ export default function Team() {
   const t = useT(team);
   const { features } = useApp();
   const q = useGet<{ team: TeamMember[] }>('/admin/team');
-  const wide = useMedia('(min-width: 720px)');
+  const wide = useMedia('(min-width: 600px)');
   const [open, setOpen] = useState<Open | null>(null);
   const close = () => setOpen(null);
   const see = (m: TeamMember) => setOpen({ do: 'see', m });

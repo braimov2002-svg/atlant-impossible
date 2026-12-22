@@ -113,7 +113,7 @@ export function day(v: unknown, field: string): string | null {
 }
 
 export const idOf = (v: unknown): number => {
-  const n = Number(v);
+  const n = typeof v === 'string' || typeof v === 'number' ? Number(v) : 0;
   if (!Number.isInteger(n) || n <= 0) bad('not_found', 404);
   return n;
 };

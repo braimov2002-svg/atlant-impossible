@@ -27,11 +27,13 @@ export function FoundRow({ f, plain, inside, end }: FoundRowProps) {
   const name = fmt.text(f.program.name);
   const open = f.checks.find((c) => c.key === 'window');
   const ways = f.checks.find((c) => c.key === 'language')?.ways ?? [];
+  // Whoever takes a course first applies for a later start: the closing day of today's is not theirs.
+  const days = f.open && open?.why !== 'after_course' ? f.days : null;
   // Two weeks are little time for papers.
-  const soon = f.open && f.days !== null && f.days <= 14;
+  const soon = days !== null && days <= 14;
   const first = say.acts(f, u)[0];
   const lines: [string, string][] = plain
-    ? [[t('n_language'), ways.map((w) => say.brief(w)).join(', ')]]
+    ? [[t('n_language'), [...new Set(ways.map(say.asks))].join(', ')]]
     : f.group === 'c'
       ? [[t('what_lacks'), say.lacks(f).join(', ')], [t('next_step'), first.title]]
       : f.group === 'no'
@@ -48,7 +50,7 @@ export function FoundRow({ f, plain, inside, end }: FoundRowProps) {
       </div>
       <div className="fr-terms">
         <b className="tab-num">{say.price(f.price)}</b>
-        {open && <span className={soon ? 'soon' : undefined}>{soon && <Icon name="clock-countdown" size={18} />}{fmt.upper(say.brief(open))}{f.open && f.days !== null && f.days <= 60 && `, ${fmt.inDays(f.days)}`}</span>}
+        {open && <span className={soon ? 'soon' : undefined}>{soon && <Icon name="clock-countdown" size={18} />}{fmt.upper(say.brief(open))}{days !== null && days <= 60 && `, ${fmt.inDays(days)}`}</span>}
       </div>
       <div className="fr-say">
         {!plain && <Verdict j={f} />}

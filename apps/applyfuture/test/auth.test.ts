@@ -550,6 +550,8 @@ describe('deleting the account', () => {
     // Asked and written as in life, so that our staff is told the way the routes do it.
     await c('POST', '/requests', { name: `Universitet, ${words}`, note: words });
     await sql('UPDATE requests SET answer = ? WHERE user_id = ?', words, id);
+    await c('POST', '/catalog/reports', { university: (await one('SELECT slug FROM institutions WHERE id = ?', uni)).slug, part: 'other', text: words });
+    await c('PUT', '/catalog/notify/JP');
     await c('POST', '/messages', { body: words });
     await sql('INSERT INTO messages (student_id, author_id, staff, body) VALUES (?, ?, 1, ?)', id, staff, words);
     await sql('INSERT INTO push_subs (endpoint, user_id) VALUES (?, ?)', `https://fcm.googleapis.com/${id}`, id);
@@ -599,7 +601,7 @@ describe('deleting the account', () => {
     await login('ochir@example.com', PASSWORD, c);
     expect(await c('POST', '/auth/delete', { password: PASSWORD })).toEqual(OK);
     expect(c.jar.size).toBe(0);
-    for (const table of ['files', 'documents', 'profiles', 'notifications', 'push_subs', 'favorites', 'requests', 'letters', 'sessions', 'one_time']) {
+    for (const table of ['files', 'documents', 'profiles', 'notifications', 'push_subs', 'favorites', 'requests', 'reports', 'country_watch', 'letters', 'sessions', 'one_time']) {
       expect(await many(`SELECT 1 FROM ${table} WHERE user_id = ?`, id), table).toEqual([]);
     }
     expect(await many('SELECT 1 FROM messages WHERE student_id = ?', id)).toEqual([]);
@@ -636,7 +638,7 @@ describe('deleting the account', () => {
     const words = ['nargiza', 'toshmatova', 'fa1234567', 'chilonzor'];
     expect(readable(await dump(), words)).toEqual(expect.arrayContaining([
       'access_log.ref', 'applications.app_number', 'applications.interview_place', 'applications.major', 'applications.needs', 'applications.portal_login', 'applications.student_note',
-      'applications.tracking', 'documents.title', 'events.note', 'files.name', 'letters.subject', 'messages.body', 'notifications.params', 'one_time.data', 'profiles.study', 'requests.note',
+      'applications.tracking', 'documents.title', 'events.note', 'files.name', 'letters.subject', 'messages.body', 'notifications.params', 'one_time.data', 'profiles.study', 'reports.text', 'requests.note',
       'users.email', 'users.find', 'users.google_sub', 'users.inbox', 'users.name',
     ]));
 
@@ -672,7 +674,7 @@ describe('deleting the account', () => {
     const left = (await many('SELECT kind, params, link FROM notifications WHERE user_id = ?', staff)).map((n) => `${n.kind} ${n.link} ${JSON.parse(n.params).student ?? ''}`.trim());
     expect(left.sort()).toEqual([
       `message /staff/messages?student=${other.id}`, `new_application /staff/queue/${other.apps[1]} Aziza Karimova`, `new_letter /staff/queue/${other.apps[1]} Aziza Karimova`,
-      `new_letter /staff/students/${other.id} Aziza Karimova`, 'new_request /staff/requests Aziza Karimova', 'new_request /staff/requests Jasur Rahimov',
+      `new_letter /staff/students/${other.id} Aziza Karimova`, 'new_report /staff/data/reports', 'new_request /staff/requests Aziza Karimova', 'new_request /staff/requests Jasur Rahimov',
     ]);
     expect(await many('SELECT user_id FROM requests WHERE user_id IN (?, ?)', other.id, third.id)).toHaveLength(2);
   });

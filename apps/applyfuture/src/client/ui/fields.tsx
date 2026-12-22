@@ -6,13 +6,15 @@ import { common } from '../i18n/common';
 import { DateField, Field, Input, type FieldProps } from './kit';
 
 /** «6,5» and «6.5» are both understood; null while there is nothing or not a number. */
-export function NumberField({ value, onChange, whole, year, unit, ...rest }: FieldProps & {
+export function NumberField({ value, onChange, whole, year, money, unit, ...rest }: FieldProps & {
   value: number | null;
   onChange: (n: number | null) => void;
   /** No parts: people, money. */
   whole?: boolean;
   /** Four digits without the space that a sum of money gets. */
   year?: boolean;
+  /** A sum copied from a page: «43,000» and «43.000» are thousands, «43.50» is not. */
+  money?: boolean;
   unit?: string;
 } & Pick<InputHTMLAttributes<HTMLInputElement>, 'placeholder' | 'disabled' | 'autoComplete' | 'autoFocus'>) {
   /** What is being typed; null when the field is not in use. */
@@ -22,7 +24,7 @@ export function NumberField({ value, onChange, whole, year, unit, ...rest }: Fie
   const type = (typed: string) => {
     const s = typed.replace(digits ? /[^\d\s]/g : /[^\d\s.,]/g, '');
     setRaw(s);
-    const n = Number(s.replace(/\s/g, '').replace(',', '.'));
+    const n = Number((money ? s.replace(/[.,](?=\d{3}(?!\d))/g, '') : s).replace(/\s/g, '').replace(',', '.'));
     onChange(s.trim() === '' || Number.isNaN(n) ? null : n);
   };
   /** Reached with Tab, all of it is marked and typing replaces it. That outlives the text losing its spaces. */

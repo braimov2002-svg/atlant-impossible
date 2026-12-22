@@ -8,7 +8,9 @@
 A file becomes rows in the database (`src/server/drafts.ts`). Every row is a draft: a moderator opens its page, compares, and
 confirms it, corrects it or writes "the page does not say". Students see nothing of it before that.
 Check a file with `node scripts/check-catalog.mjs <file>`; the exact fields are in `src/shared/facts.ts`, all codes in
-`src/shared/names.ts`, an example of the shape is `demo/demo-hangang.json`.
+`src/shared/names.ts`, an example of the shape is `demo/demo-hangang.json`. With `--texts <folder>` (`<slug>/<source>.txt`, the
+text of each page as it was read) it looks up every quote on its page, word for word. It also names each sum, score and day that
+its own quote does not show: look at those again, and quote the place they come from.
 
 ## The rules above all others
 
@@ -62,7 +64,7 @@ language it is taught. Codes: lower-case letters, digits, hyphens; they never ch
 | `term` | `"2027-03"`: holds for the studies that begin in that month only. Dates always have one; prices and requirements when the guide is of one intake |
 | `citizenship` | `"UZ"`: holds for citizens of this country only. For everybody: leave it out |
 | `note` | what a student has to know besides the value, in three languages, one or two plain sentences: `{ "en": …, "uz": …, "ru": … }`. Not a repetition of the value |
-| `said` | `false`: the page was read and does not say it. Then `kind` (or `type`) stands alone, with `source`, and no `quote` |
+| `said` | `false`: the page was read and does not say it. Then `kind` (or `type`, or `term`) stands with its `source` and without values or a `quote`. A `note` may say what the page does tell instead: "The page asks for a certificate and does not name the lowest score." |
 
 Numbers are numbers (`4300000`, not `"4,300,000"`), days `YYYY-MM-DD`, months `YYYY-MM`. A day is the day in that country; an hour of
 closing goes into the `note`.
@@ -70,7 +72,8 @@ closing goes into the `note`.
 ### `intakes` – one row for each round of applications
 `term` (start of studies), `opens`, `closes`, `docs_by` (papers have to be there), `result_on`, `starts_on`, `rolling: true` (taken all
 the time), `soft: true` (`closes` is only recommended). Write only days the institution has published for that intake. If none are
-published yet: `{ "term": "2027-09", "said": false, "source": … }`. Rounds that are over are left out.
+published yet: `{ "term": "2027-09", "said": false, "source": … }` – students see that this start has no days yet, and the desk has the
+page looked at again after a month. Rounds that are over are left out.
 
 ### `admission_requirements` – by `kind`; `"mandatory": false` when it is only recommended
 | `kind` | besides |
@@ -88,7 +91,7 @@ published yet: `{ "term": "2027-09", "said": false, "source": … }`. Rounds tha
 ### `language_routes` – one row for every way to show the language; any one of them is enough
 | `kind` | besides |
 | --- | --- |
-| `certificate` | `test`, `min_total`, `sections` (lowest parts: `listening reading writing speaking`), `to_start: true` (must still hold when studies begin). One row for each exam and each minimum |
+| `certificate` | `test`, `min_total`, `sections` (lowest parts: `listening reading writing speaking`), `to_start: true` (must still hold when studies begin). One row for each exam and each minimum. The exam is a must, but no lowest score is asked: the lowest value of its scale (`0` for IELTS); the app then says "any score", and the `note` names a recommended one |
 | `own_exam` | `language`, `place`: `online` or `onsite` – the institution's own language test |
 | `interview` | `language`, `place` – the language is judged in an interview, no certificate is needed |
 | `moi` | `language` – a letter that earlier studies were in that language |
@@ -97,6 +100,9 @@ published yet: `{ "term": "2027-09", "said": false, "source": … }`. Rounds tha
 
 The page says nothing about the language: one row `{ "kind": "certificate", "said": false, "source": … }` – never `none`.
 Another certificate that is accepted but has no code here goes into the `note` of the nearest row.
+Finished courses of Korean have codes too: `ko_course` (at a university in Korea, levels 1–6) and `sejong` (King Sejong Institute: 1 Beginner 1,
+2 Beginner 2, 3 Intermediate 1, 4 Intermediate 2). Whose courses count, how much attendance they ask for and whether online ones do goes into the
+`note`. With a `note` nobody is told that they can apply before having read it; without one the course counts like an exam.
 TOEFL iBT has two scales: `toefl` (0–120) and `toefl6` (1–6, since 21 January 2026); write a row for each the page names.
 Different minimums for groups of majors: split the programme, or, when only a few majors differ, take the general minimum and name them in the `note`.
 

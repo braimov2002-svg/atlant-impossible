@@ -55,7 +55,7 @@ export function Checks({ j, u, unsure, blank, staff }: ChecksProps) {
         <span className="check-dot">{!plain && <Icon name={LOOK[c.state]} size={16} />}</span>
         <span className="check-body">
           <b>{name}{!plain && <span className="sr">, {t(c.state)}</span>}</b>
-          {c.soft && <span className="check-have">{t('soft')}</span>}
+          {c.soft && <span className="check-have">{say.f.upper(t('soft'))}</span>}
           {c.note && <span className="check-note">{say.f.text(c.note)}</span>}
           {have && <span className="check-have">{have}</span>}
           {!plain && !staff && c.question && <Link className="link" to={askFor(c.question)}>{t(`q_${c.question}`)}</Link>}

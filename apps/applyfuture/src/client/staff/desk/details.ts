@@ -85,6 +85,7 @@ const STANDS: Record<DocType, string[]> = {
   bank_statement: ['family.sponsor', ...PARENTS, ...NAME], sponsor_letter: ['family.sponsor', ...PARENTS, ...NAME], parents_income: ['family.father_name', 'family.father_job', 'family.mother_name', 'family.mother_job'],
   birth_certificate: [...NAME, BIRTH, 'person.birth_place', ...PARENTS], family_certificate: [...NAME, ...PARENTS], parents_passport: PARENTS,
   medical: [...NAME, BIRTH], criminal_record: [...NAME, BIRTH, 'person.passport_no'], portfolio: NAME, experience: NAME,
+  moi: [...NAME, ...SCHOOL, ...UNI],
   application_form: [...NAME, BIRTH, 'person.passport_no', 'to.uni', 'to.program', 'to.term'], consent_form: [...NAME, BIRTH, 'school.name'], other: NAME,
 };
 /** `about`: the exam of a certificate. */

@@ -19,7 +19,7 @@ export default function Setup() {
   const f = useForm({ code: !code.trim() && 'required:code', name: !name.trim() && 'required:name', email: wrongEmail(email), password: wrongPassword(password) }, async () => {
     await api('POST', '/auth/setup', { code, name, email, password, lang });
     await enter();
-    await go('/staff/agency', { replace: true });
+    await go('/staff/office', { replace: true });
   });
 
   if (!features.setup) return <Frame title={t('setup_over')} lead={t('setup_over_text')}><Btn size="l" to="/login">{t('sign_in')}</Btn></Frame>;

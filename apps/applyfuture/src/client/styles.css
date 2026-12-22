@@ -442,6 +442,8 @@ dialog.sheet > .toasts { top: calc(12px + env(safe-area-inset-top)); bottom: aut
 
 /* Before signing in. */
 .public-head { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 12px; min-height: 64px; padding: calc(8px + env(safe-area-inset-top)) var(--gap) 8px; background: var(--paper); }
+/* On a phone the head of the page itself stays on top: this one would lie under it, with «Sign in» out of reach. */
+@media (max-width: 1023px) { .public:has(.page-head) > .public-head { position: static; } }
 /* The name goes where there is no room for it: it falls onto a second line that nobody sees. */
 .public-head .logo-link { display: flex; align-items: center; min-height: 48px; }
 .public-head .logo { display: flex; flex-wrap: wrap; height: 36px; overflow: hidden; }

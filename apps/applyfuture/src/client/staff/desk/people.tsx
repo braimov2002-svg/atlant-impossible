@@ -9,6 +9,7 @@ import { go, Link } from '../../router';
 import { confirm, Menu, Sheet, toast } from '../../ui/float';
 import type { IconName } from '../../ui/icons';
 import { Avatar, Btn, CopyBtn, ErrorLine, Icon, Section, Select, Show } from '../../ui/kit';
+import { address } from '../address';
 import type { Open } from './case';
 
 /** The conversation with a student, without opening it; null where there is none, undefined until that is known. */
@@ -35,13 +36,12 @@ function Reach({ who, open }: { who: StudentDetail; open: (o: Open) => void }) {
   const p = who.profile.person;
   const phone = who.phone || p.phone;
   const unread = useThread(who.id)?.unread ?? 0;
-  const [box, host] = who.email.split('@');
   return (
     <div className="stack g12">
       <ul className="dk-reach">
         {line('phone', t('d_phone'), phone, `tel:${phone}`, f.phone(phone))}
         {line('telegram-logo', 'Telegram', p.telegram && `@${p.telegram}`, `https://t.me/${p.telegram}`)}
-        {line('envelope-simple', 'Email', who.email, `mailto:${who.email}`, <>{box}@<wbr />{host}</>)}
+        {line('envelope-simple', 'Email', who.email, `mailto:${who.email}`, address(who.email))}
         <li><Icon name="translate" size={20} /><span>{t(`lang_${who.lang}`)}</span></li>
       </ul>
       <div><Btn kind={unread ? 'line' : 'soft'} size="s" icon="chat-circle-text" onClick={() => open({ do: 'talk' })}>{unread ? t('talk_new', { n: unread }) : t('write')}</Btn></div>
@@ -117,7 +117,7 @@ export function KeeperSheet({ a, who, onClose }: { a: AppDetail; who: StudentDet
     invalidate();
   });
   return (
-    <Sheet title={t('hand_q')} onClose={onClose} foot={<><Btn kind="quiet" onClick={onClose}>{t('cancel')}</Btn><Btn disabled={!to} busy={busy} onClick={() => void save()}>{t(to === NOBODY ? 'hand_free' : 'hand_yes')}</Btn></>}>
+    <Sheet title={t('hand_q')} onClose={onClose} foot={<><Btn kind="line" onClick={onClose}>{t('cancel')}</Btn><Btn disabled={!to} busy={busy} onClick={() => void save()}>{t(to === NOBODY ? 'hand_free' : 'hand_yes')}</Btn></>}>
       <div className="stack g20">
         <Select
           label={t('keeper')} value={to} onChange={setTo}

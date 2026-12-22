@@ -19,7 +19,7 @@ export default function Students() {
   const q = query.get('q') ?? '';
   const page = pageOf(query);
   const read = useGet<List>(`/staff/students${qs({ q: q || undefined, page: page > 1 ? page : undefined })}`);
-  const wide = useMedia('(min-width: 720px)');
+  const wide = useMedia('(min-width: 600px)');
   const mouse = useMedia('(pointer: fine)');
   // An old address: there are fewer pages by now.
   const pages = read.data && Math.ceil(read.data.total / read.data.page_size);
@@ -84,7 +84,7 @@ export default function Students() {
             <Empty icon="magnifying-glass" title={t('nothing', { q })} action={<Btn kind="soft" onClick={() => setText('')}>{t('clear_search')}</Btn>}>{t('nothing_text')}</Empty>
           ) : (
             <>
-              <div className={now ? '' : 'pp-old'} aria-busy={!now}>{wide ? <Table list={students} /> : <Rows label={t('students')}>{students.map((s) => <Line key={s.id} s={s} />)}</Rows>}</div>
+              <div className={now ? 'pp-list' : 'pp-list pp-old'} aria-busy={!now}>{wide ? <Table list={students} /> : <Rows label={t('students')}>{students.map((s) => <Line key={s.id} s={s} />)}</Rows>}</div>
               <Pager page={page} more={page * page_size < total} at={`${(page - 1) * page_size + 1}–${Math.min(total, page * page_size)} / ${total}`} onTurn={turn} />
             </>
           ))}

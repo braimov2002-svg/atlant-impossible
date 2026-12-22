@@ -15,7 +15,7 @@ import {
 import { addDays, daysBetween } from './dates.ts';
 import { isUpper, TESTS, type Country, type Currency, type DocType, type Section, type TeachLang, type TestKey, type Text3 } from './names.ts';
 import { certProblems, gradePercent, SCALES, type Cert, type Profile, type Question, type Scale } from './profile.ts';
-import { byPost, cefrOf, certEnds, certValid, closeOf, hasBachelor, inUsd, isOpen, openIntakes, pickIntake, readyFrom, type Rates, type Rules } from './rounds.ts';
+import { byPost, cefrOf, certEnds, certValid, closeOf, hasBachelor, inUsd, isOpen, isSilent, openIntakes, pickIntake, readyFrom, type Rates, type Rules } from './rounds.ts';
 
 /**
  * met – fulfilled, and the page confirms it; way – fulfilled on a condition (see group b);
@@ -48,7 +48,7 @@ export type Why =
   // numbers: average, years of school, money, age, years without studies, years of work
   | 'below' | 'near' | 'above'
   // language, one for each way
-  | 'cert' | 'cert_low' | 'cert_part_low' | 'cert_parts_untold' | 'cert_day_untold' | 'cert_ended' | 'cert_ends' | 'cert_other' | 'cert_none'
+  | 'cert' | 'cert_low' | 'cert_part_low' | 'cert_parts_untold' | 'cert_day_untold' | 'cert_ended' | 'cert_ends' | 'cert_other' | 'cert_course' | 'cert_none'
   | 'own_exam' | 'interview' | 'interview_no' | 'moi' | 'moi_no' | 'conditional' | 'not_asked' | 'lang_none' | 'course'
   | 'citizen' | 'parents'
   | 'note';
@@ -89,6 +89,8 @@ export interface Check {
   docs?: DocType[];
   /** The course or preparatory year of the same institution that comes first, by its code. */
   course?: string;
+  /** Of `foreign`: it holds for the parents too, whatever the person has told so far. */
+  parents?: true;
   /** Of the language: every way there is, the best first. */
   ways?: Check[];
 }
@@ -125,6 +127,8 @@ export interface Setting {
   rules: Rules;
   /** The day it is in the country of the institution. */
   today: string;
+  /** Papers that are here already, whatever the questionnaire was told. */
+  here?: DocType[];
 }
 
 const NEED: Record<Program['level'], 'school' | 'bachelor' | 'master'> = { language: 'school', foundation: 'school', college: 'school', bachelor: 'school', master: 'bachelor', phd: 'master' };
@@ -143,11 +147,11 @@ const untold = (key: CheckKey, proof: Proof, question: Question): Check => ({ ke
 
 function windowOf(i: Intake | null, today: string): Check {
   const base = { key: 'window' as const, proof: i?.proof ?? null };
-  if (!i) return { ...base, state: 'ask', why: 'no_dates' };
+  if (!i || isSilent(i)) return { ...base, state: 'ask', why: 'no_dates' };
   const close = closeOf(i, today);
   const say = (state: State, why: Why, day?: string | null): Check => ({ ...base, state, why, ...(day ? { day } : {}) });
   const doubt = doubtOf(i.proof, today);
-  if (!isOpen(i, today)) return { ...say('lack', 'closed', i.close), ...(doubt ? { doubt } : {}) };
+  if (!isOpen(i, today)) return { ...say('lack', 'closed', i.close && i.close < today ? i.close : null), ...(doubt ? { doubt } : {}) };
   if (i.open && i.open > today) return { ...say('lack', 'opens', i.open), ...(doubt ? { doubt } : {}) };
   const now =
     i.rolling && !i.close ? say('met', 'rolling')
@@ -168,7 +172,7 @@ function papers(program: Program, i: Intake | null, p: Profile, s: Setting): Che
   const proof = (doubtful ?? program.docs.find((d) => d.proof))?.proof ?? null;
   const base = { key: 'papers' as const, proof };
   if (!program.docs.length) return { ...base, state: 'ask', why: 'doubt', doubt: 'unchecked' };
-  const missing = docs.filter((d) => !p.extra.ready?.includes(d));
+  const missing = docs.filter((d) => !p.extra.ready?.includes(d) && !s.here?.includes(d));
   const close = i && closeOf(i, s.today);
   // Where the papers themselves have to be there in time, a courier needs a week of it.
   const last = close && byPost(program) ? addDays(i!.docs_by ?? close, -s.rules.post_days) : close;
@@ -293,6 +297,8 @@ function certificate(r: Route, listed: (TestKey | undefined)[], i: Intake | null
     if (parts.some(([k]) => cert.sections?.[k] === undefined)) return { ...x, state: 'ask', why: 'cert_parts_untold', question: 'certs' };
     // Most institutions look at it on the closing day: whether an earlier end matters, only they can say.
     if (ends && close && ends < close) return { ...x, state: 'ask', why: 'cert_ends', day: ends };
+    // «Only our own course», «not the ones held online»: whether theirs is meant, they have to read.
+    if (TESTS[test].course && r.note) return { ...x, state: 'ask', why: 'cert_course' };
     return { ...x, state: 'met', why: 'cert', ...(ends ? { day: ends } : {}) };
   });
   const best = each.sort((a, b) => RANK[a.state] - RANK[b.state] || b.have! - a.have!)[0];
@@ -348,7 +354,8 @@ function farness(c: Check, p: Profile): number {
   if (c.why === 'moi_no') return 20;
   const known = (c.lang && knows(p, c.lang)) || 0;
   const level = c.test ? cefrOf(c.test, c.need!) || 3 : 1;
-  return 3 + 2 * Math.max(0, level - known) + (known ? 0 : 3);
+  // Nobody is sent to a course for months where an exam does as well.
+  return 3 + 2 * Math.max(0, level - known) + (known ? 0 : 3) + (c.test && TESTS[c.test].course ? 10 : 0);
 }
 const WAYS: (RouteKind | 'any')[] = ['none', 'certificate', 'moi', 'interview', 'own_exam', 'conditional', 'any'];
 
@@ -395,7 +402,7 @@ function rest(program: Program, country: Country, i: Intake | null, p: Profile, 
         case 'foreign': {
           if (!row.value) return vague('foreign');
           const { citizenship, parents } = p.extra;
-          if (!citizenship) return untold('foreign', row.proof, 'citizenship');
+          if (!citizenship) return { ...untold('foreign', row.proof, 'citizenship'), ...(row.value.parents && { parents: true }) };
           if (citizenship === country) return settle({ key: 'foreign', state: 'never', why: 'citizen', proof: row.proof }, row, s.today);
           if (row.value.parents && !parents) return untold('foreign', row.proof, 'parents');
           return settle({ key: 'foreign', state: row.value.parents && parents === 'other' ? 'ask' : 'met', why: row.value.parents ? 'parents' : 'fine', proof: row.proof }, row, s.today);
@@ -430,7 +437,9 @@ function groupOf(checks: Check[]): Group {
 function stepOf(c: Check): Step {
   const step = (kind: StepKind, more: Partial<Step> = {}): Step => ({ kind, checks: [c], ...more });
   if (c.question) return step('tell', { question: c.question });
-  if (c.key === 'other') return step('read');
+  if (c.key === 'other' || c.why === 'cert_course') return step('read');
+  // Nothing to ask: they will publish the days, and we will look again.
+  if (c.why === 'no_dates') return step('next_round');
   if (c.state === 'ask' || (c.state === 'never' && c.why !== 'degree_first')) return step('ask_them');
   switch (c.why) {
     case 'opens': return step('wait', { day: c.day });
@@ -491,7 +500,9 @@ function judgeFor(base: Program, i: Intake | null, place: Place, p: Profile, s: 
   ]);
 }
 const GROUPS: Group[] = ['a', 'b', 'c', 'no'];
-export const better = (a: Judged, b: Judged) => GROUPS.indexOf(a.group) - GROUPS.indexOf(b.group) || a.steps.length - b.steps.length;
+/** The time left is too short for the papers, and they are not all that is missing. */
+const isLate = (j: Judged) => Number(j.steps.length > 1 && j.checks.some((c) => c.why === 'too_late'));
+export const better = (a: Judged, b: Judged) => GROUPS.indexOf(a.group) - GROUPS.indexOf(b.group) || a.steps.length - b.steps.length || isLate(a) - isLate(b);
 
 const monthNo = (term: string) => Number(term.slice(0, 4)) * 12 + Number(term.slice(5, 7));
 /** For the start that suits this person best: the one they want where there is such a one, otherwise the closest to it, or the first that is open. */

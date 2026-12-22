@@ -1,5 +1,5 @@
 // Who it is: how to reach them, and who of us looks after them.
-import { Fragment, useRef, useState, type ReactNode } from 'react';
+import { useRef, useState, type ReactNode } from 'react';
 import type { StudentDetail } from '../../../shared/types';
 import { api } from '../../api';
 import { useFmt, useMe, useT } from '../../context';
@@ -8,10 +8,8 @@ import { people } from '../../i18n/people';
 import { confirm, toast } from '../../ui/float';
 import { Btn, CopyBtn, ErrorLine, Icon } from '../../ui/kit';
 import type { IconName } from '../../ui/icons';
+import { address } from '../address';
 import { HandOver } from './admin';
-
-/** A long address goes on in the next line after its @, not in the middle of a word. */
-const address = (mail: string) => mail.split(/(?<=@)/).map((x, i) => <Fragment key={i}>{i > 0 && <wbr />}{x}</Fragment>);
 
 export function Head({ s, talk }: { s: StudentDetail; /** The button to the conversation, where that does not stand beside the page. */ talk?: ReactNode }) {
   const t = useT(people);

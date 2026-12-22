@@ -11,7 +11,7 @@ import type { DocType } from '../src/shared/names';
 import { nextStep } from '../src/shared/next';
 import type { AppDetail, AppRow, DocInfo } from '../src/shared/types';
 import { addUniversity, env, many, meanwhile, one, pdf, person, startDb, stopDb, upload, type Client } from './helpers';
-import { program, student as sampleStudent } from './sample';
+import { program, student as sampleStudent, sure } from './sample';
 
 let staff: { id: number; c: Client };
 let admin: { id: number; c: Client };
@@ -25,8 +25,9 @@ afterAll(() => stopDb());
 const today = tashkentToday();
 const day = (n: number) => addDays(today, n);
 const month = (n: number) => day(n).slice(0, 7);
+const start = (term: string, close: string | null, over: Partial<Intake> = {}): Intake => ({ term, open: null, close, sure: true, proof: sure(), ...over });
 /** A start `term` days from now whose doors close in `close` days. */
-const at = (term: number, close: number): Intake => ({ term: month(term), close: day(close), sure: true });
+const at = (term: number, close: number) => start(month(term), day(close));
 const live = (intakes: Intake[] = [at(200, 60)], over: Partial<Program> = {}) => program({ intakes, ...over });
 
 const NEEDED: [type: DocType, part: string, lang: string][] = [
@@ -60,7 +61,7 @@ async function story(p: Program = live(), profile = {}) {
     line: async (key: string) => (await page(staff.c)).items.find((i) => i.key === key),
     /** The catalog learns something new; answers who is told of it. */
     catalog: async (...programs: Program[]) => {
-      await env.DB.prepare(`UPDATE universities SET data = json_set(data, '$.programs', json(?)) WHERE id = ?`).bind(JSON.stringify(programs), uni).run();
+      await env.DB.prepare(`UPDATE institutions SET data = json_set(data, '$.programs', json(?)) WHERE id = ?`).bind(JSON.stringify(programs), uni).run();
       return refreshDrafts(env, uni);
     },
     told: async (kind: string, who = s.id) =>
@@ -156,8 +157,7 @@ describe('closing days', () => {
   it('a start before the end of school is not sent', async () => {
     // Finishes in the summer of next year; one start is before that, one after.
     const next = Number(today.slice(0, 4)) + 1;
-    const early: Intake = { term: `${next}-03`, close: day(20), sure: true };
-    const good: Intake = { term: `${next}-09`, close: day(100), sure: true };
+    const [early, good] = [start(`${next}-03`, day(20)), start(`${next}-09`, day(100))];
     const w = await story(live([early, good], { docs: [{ type: 'passport', required: true }] }), {
       school: { name: 'School No. 17', city: 'Tashkent', end_year: next, years: 11, finished: false, grade: 4.5, scale: '5' }, goals: { level: 'bachelor', term: early.term },
     });
@@ -171,8 +171,7 @@ describe('closing days', () => {
 
   it('a draft for a start before the end of school waits for a later one, and nobody is told to send it', async () => {
     const next = Number(today.slice(0, 4)) + 1;
-    const early: Intake = { term: `${next}-03`, close: day(20), sure: true };
-    const good: Intake = { term: `${next}-09`, close: day(100), sure: true };
+    const [early, good] = [start(`${next}-03`, day(20)), start(`${next}-09`, day(100))];
     const pupil = { school: { name: 'School No. 17', city: 'Tashkent', end_year: next, years: 11, finished: false, grade: 4.5, scale: '5' } };
     const only = { docs: [{ type: 'passport' as const, required: true }] };
     // The catalog knows of nothing later yet: the wish stands.
@@ -197,8 +196,7 @@ describe('closing days', () => {
 
   it('a master\'s begins after the last year at university', async () => {
     const next = Number(today.slice(0, 4)) + 1;
-    const early: Intake = { term: `${next}-03`, close: day(20), sure: true };
-    const good: Intake = { term: `${next}-09`, close: day(100), sure: true };
+    const [early, good] = [start(`${next}-03`, day(20)), start(`${next}-09`, day(100))];
     const uni = (over: object) => ({ goals: { level: 'master' }, uni: { name: 'TSU', degree: 'bachelor', end_year: next, finished: false, grade: 80, scale: '100', ...over } });
     const master = (...intakes: Intake[]) => live(intakes, { code: 'master-en', level: 'master' });
     const [last, second] = [await story(master(early), uni({})), await story(master(early), uni({ degree: 'master' }))];
@@ -209,10 +207,10 @@ describe('closing days', () => {
   });
 
   it('a start without a closing day ends when the papers are due or the answers are out, for the page and for the list alike', async () => {
-    const start = (over: Partial<Intake>): Intake => ({ term: month(200), close: null, sure: true, ...over });
+    const endless = (over: Partial<Intake> = {}) => start(month(200), null, over);
     const next = at(400, 300);
     for (const over of [{ docs_by: day(10) }, { result: day(10) }, { start: day(38) }]) {
-      const w = await story(live([start(over), next]));
+      const w = await story(live([endless(over), next]));
       expect((await w.page(w.c)).blocks).toEqual([]);
       await later(10, async () => expect(await refreshDrafts(env, w.uni)).toEqual([]));
       await later(11, async () => {
@@ -222,7 +220,7 @@ describe('closing days', () => {
       });
     }
     // Four weeks before the first of its month when even the day of the first lecture is not known.
-    const w = await story(live([start({}), next]));
+    const w = await story(live([endless(), next]));
     const [y, m] = month(200).split('-').map(Number);
     const first = Math.round((Date.UTC(y, m - 1, 1) - Date.parse(today)) / 86_400_000);
     await later(first - 28, async () => expect((await w.page(w.c)).shut).toBeUndefined());
@@ -518,7 +516,7 @@ describe('drafts that move', () => {
   });
 
   it('an earlier start without a day does not hide the next one that is open', async () => {
-    const unknown: Intake = { term: month(100), close: null, sure: false };
+    const unknown = start(month(100), null, { sure: false });
     const w = await story(live([unknown, at(200, 10), at(400, 200)]));
     await w.choose(month(200));
     await w.catalog(live([unknown, at(200, -1), at(400, 200)]));

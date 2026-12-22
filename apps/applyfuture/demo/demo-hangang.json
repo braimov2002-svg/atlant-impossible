@@ -56,7 +56,7 @@
    "body": "DEMO Ministry of Education",
    "valid_until": "2028-02-29",
    "source": "register",
-   "quote": "Listed as recognised."
+   "quote": "Listed as recognised until 2028-02-29."
   }
  ],
  "programs": [
@@ -195,7 +195,7 @@
      "result_on": "2027-02-05",
      "starts_on": "2027-03-02",
      "source": "guide",
-     "quote": "Applications 2026-11-30 to 2027-01-15"
+     "quote": "Applications 2026-11-30 to 2027-01-15, results 2027-02-05, studies begin 2027-03-02"
     },
     {
      "term": "2027-09",
@@ -251,7 +251,7 @@
      "year": 2027,
      "amount_max": 5200000,
      "source": "fees",
-     "quote": "Tuition 3900000 KRW per semester"
+     "quote": "Tuition 3900000 to 5200000 KRW per semester"
     },
     {
      "kind": "application",

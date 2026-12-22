@@ -9,7 +9,7 @@ import { limit } from '../access';
 import { callerKey, currentUser, signedIn, studentOnly } from '../auth';
 import type { FactDb } from '../catalog';
 import { sha256 } from '../crypto';
-import { all, bad, body, first, longText, parse, run, stmt, text, type Ctx, type Env } from '../db';
+import { all, bad, body, cut, first, longText, parse, run, stmt, text, type Ctx, type Env } from '../db';
 import { deliver, noticeStmt } from '../notices';
 import { DEFAULTS, getSettings } from '../settings';
 
@@ -21,8 +21,10 @@ const app = new Hono<Env>();
  * long as the second of the last change is running another one may follow unseen, so until then no two are the same.
  */
 const kept = new Map<string, { version: string; body: Uint8Array }>();
+/** A longer one is not kept, and never as a whole in our hands: a Worker has 128 MB for everything. */
+const SHORT = 4_000_000;
 const FRESH = (at: string) => `CASE WHEN ${at} >= datetime('now') THEN random() END`;
-async function answer(c: Ctx, key: string, state: object | null, make: (version: string) => Promise<BlobPart[]>) {
+async function answer(c: Ctx, key: string, state: object | null, make: (version: string) => AsyncGenerator<string>) {
   const version = (await sha256(JSON.stringify([state, DEFAULTS]))).slice(0, 16);
   const etag = `"${version}"`;
   // Handed over with the answer: set on `c` they would go out with an error too, and browsers would keep it.
@@ -30,15 +32,35 @@ async function answer(c: Ctx, key: string, state: object | null, make: (version:
   // A compressed answer comes back with the weak form, W/"…".
   const known = (c.req.header('if-none-match') ?? '').split(',').map((t) => t.trim().replace(/^W\//, ''));
   if (known.includes(etag)) return c.body(null, 304, headers);
-  let have = kept.get(key);
-  if (have?.version !== version) {
-    have = { version, body: new Uint8Array(await new Blob(await make(version)).arrayBuffer()) };
+  const told = { ...headers, 'content-type': 'application/json' };
+  const have = kept.get(key);
+  if (have?.version === version) return c.body(have.body as Uint8Array<ArrayBuffer>, 200, told);
+
+  const parts = make(version);
+  const utf8 = new TextEncoder();
+  const read: Uint8Array[] = [];
+  let [size, done] = [0, false];
+  /** The beginning is waited for: whatever fails there is still told as an error. */
+  while (!done && size <= SHORT) {
+    const part = await parts.next();
+    done = !!part.done;
+    if (!part.done) size += read[read.push(utf8.encode(part.value)) - 1].length;
+  }
+  if (done) {
+    const body = new Uint8Array(await new Blob(read as BlobPart[]).arrayBuffer());
     kept.delete(key);
-    kept.set(key, have);
+    kept.set(key, { version, body });
     // A few countries are enough to remember; the longest unused goes first.
     if (kept.size > 6) kept.delete(kept.keys().next().value!);
+    return c.body(body, 200, told);
   }
-  return c.body(have.body as Uint8Array<ArrayBuffer>, 200, { ...headers, 'content-type': 'application/json' });
+  return c.body(new ReadableStream<Uint8Array>({
+    async pull(to) {
+      const part = read.length ? { done: false, value: read.shift()! } : await parts.next().then((p) => ({ done: p.done, value: p.done ? undefined : utf8.encode(p.value) }));
+      if (part.value) to.enqueue(part.value);
+      else to.close();
+    },
+  }), 200, told);
 }
 
 const HEAD = `
@@ -48,7 +70,7 @@ const HEAD = `
 
 app.get('/', async (c) => {
   const db = c.env.DB;
-  return answer(c, '', await first<object>(db, HEAD), async (version) => {
+  return answer(c, '', await first<object>(db, HEAD), async function* (version) {
     const [[countries, visa, sources, places], { rates, rates_on, rules }] = await Promise.all([
       db.batch([
         stmt(db, `SELECT * FROM countries WHERE state <> 'hidden' ORDER BY state = 'open' DESC, wave, name_en`),
@@ -71,7 +93,7 @@ app.get('/', async (c) => {
         ),
       })),
     };
-    return [JSON.stringify(head)];
+    yield JSON.stringify(head);
   });
 });
 
@@ -80,9 +102,13 @@ app.get('/', async (c) => {
 const watch = new Hono<Env>();
 watch.use(signedIn, studentOnly);
 watch.get('/', async (c) => c.json({ countries: (await all<{ country: string }>(c.env.DB, 'SELECT country FROM country_watch WHERE user_id = ? ORDER BY created_at', c.get('user').id)).map((r) => r.country) }));
+/** One that is open already can be waited for as well, as long as none of its institutions is shown. */
 watch.put('/:country', async (c) => {
   const res = await first(
-    c.env.DB, `INSERT INTO country_watch (user_id, country) SELECT ?, code FROM countries WHERE code = ? AND state = 'soon' ON CONFLICT DO UPDATE SET created_at = created_at RETURNING country`, c.get('user').id, c.req.param('country'),
+    c.env.DB,
+    `INSERT INTO country_watch (user_id, country) SELECT ?, k.code FROM countries k WHERE k.code = ? AND (k.state = 'soon' OR (k.state = 'open' AND NOT EXISTS (SELECT 1 FROM institutions i WHERE i.country = k.code AND i.active = 1)))
+     ON CONFLICT DO UPDATE SET created_at = created_at RETURNING country`,
+    c.get('user').id, c.req.param('country'),
   );
   if (!res) bad('not_found', 404);
   return c.json({ ok: true });
@@ -109,7 +135,7 @@ app.post('/reports', async (c) => {
   await db.batch([
     stmt(db, 'INSERT INTO reports (institution_id, program_code, part, text, user_id) VALUES (?, ?, ?, ?, ?)', place.id, text(b.program, 60), b.part as string, words, me?.role === 'student' ? me.id : null),
     // In the app only: a mail for each would let anybody fill our boxes.
-    ...staff.map((s) => noticeStmt(db, { to: s.id, kind: 'new_report', params: { uni: place.name, text: words.slice(0, 200) }, link: `/staff/data/reports`, mail: false })),
+    ...staff.map((s) => noticeStmt(db, { to: s.id, kind: 'new_report', params: { uni: place.name, text: cut(words, 200) }, link: `/staff/data/reports`, mail: false })),
   ]);
   await deliver(c, staff.map((s) => s.id));
   return c.json({ ok: true });
@@ -117,20 +143,33 @@ app.post('/reports', async (c) => {
 
 // --- one country -------------------------------------------------------------------
 
+/** So many documents at a time; more only where a country would else take more than forty questions to the database. */
+const AT_ONCE = 20;
 app.get('/:country', async (c) => {
   const db = c.env.DB;
   const country = c.req.param('country');
-  const state = await first<{ state: string | null }>(
+  const state = await first<{ state: string | null; places: string }>(
     db, `SELECT k.state, count(i.id) || ':' || coalesce(sum(i.rev), 0) || ':' || coalesce(sum(i.data_rev), 0) || ':' || coalesce(max(i.updated_at), '') AS places, ${FRESH('max(i.updated_at)')} AS f1
            FROM countries k LEFT JOIN institutions i ON i.country = k.code AND i.active = 1 WHERE k.code = ? AND k.state <> 'hidden' GROUP BY k.code`,
     country,
   );
   if (!state) return bad('not_found', 404);
-  return answer(c, country, { country, ...state }, async (version) => {
-    const rows = await all<{ id: number; data: string }>(db, 'SELECT id, data FROM institutions WHERE country = ? AND active = 1 ORDER BY name COLLATE NOCASE', country);
-    // Joined as they are, as bytes: parsing and writing every document again would double the work.
-    const utf8 = new TextEncoder();
-    return [`{"version":"${version}","universities":[`, ...rows.flatMap((r, i) => [`${i ? ',' : ''}{"id":${r.id},`, utf8.encode(r.data).subarray(1) as Uint8Array<ArrayBuffer>]), ']}'];
+  return answer(c, country, { country, ...state }, async function* (version) {
+    const most = Math.max(AT_ONCE, Math.ceil(parseInt(state.places) / 40));
+    let rows: { id: number; data: string; name: string }[];
+    let last: (typeof rows)[number] | undefined;
+    do {
+      rows = await all(
+        db, `SELECT id, data, name FROM institutions WHERE country = ?1 AND active = 1 ${last ? 'AND name >= ?3 COLLATE NOCASE AND (name > ?3 COLLATE NOCASE OR id > ?4)' : ''} ORDER BY name COLLATE NOCASE, id LIMIT ?2`,
+        country, most, ...(last ? [last.name, last.id] : []),
+      );
+      // Joined as they are: parsing and writing every document again would double the work.
+      const told = rows.map((r) => `{"id":${r.id},${r.data.slice(1)}`).join();
+      if (!last) yield `{"version":"${version}","universities":[${told}`;
+      else if (told) yield `,${told}`;
+      last = rows.at(-1);
+    } while (rows.length === most);
+    yield ']}';
   });
 });
 

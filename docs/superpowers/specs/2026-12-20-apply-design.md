@@ -30,8 +30,8 @@ Bu cheklovlar dizaynni belgilaydi:
    (IELTS, TOPIK, GPA) va umumiy foizlar ochiq. AQShda kafolat va'dasi aldov
    reklamasi hisoblanadi.
 4. Koreya universitetlarining aksariyati onlayn formadan keyin **apostilli asl
-   hujjatlarni pochta orqali** talab qiladi. Uzbek hujjatlari: Davlat test markazi
-   apostili, notarial tarjima.
+   hujjatlarni pochta orqali** talab qiladi. O'zbek hujjatlari: apostil (my.gov.uz
+   yoki Davlat xizmatlari markazi orqali), notarial tarjima.
 5. Natija har universitetning o'z sahifasida, talaba paroli bilan chiqadi.
    Avtomatik kuzatishning halol yo'li — universitetdan keladigan **email xatlari**.
 6. Koreya 2026 yilda agentliklarga standart shartnoma va ro'yxatdan o'tishni

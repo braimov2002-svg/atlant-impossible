@@ -1,0 +1,120 @@
+# Atlant Apply
+
+O‘zbekistonlik abituriyent va talabalar Koreya, Yevropa va Amerika universitetlariga hujjat
+topshiradigan ilova. Telefonda (Android, iPhone), kompyuterda (Windows, macOS) va brauzerda
+ishlaydi. Tillari: o‘zbek, rus, ingliz.
+
+**Sayt: https://apply.braimov2002.workers.dev**
+
+## Kim nima qiladi
+
+| Kim | Nima qila oladi |
+| --- | --- |
+| **Talaba** | O‘zi haqida bir marta yozadi va hujjatlarini bir marta yuklaydi. Ilova qaysi universitetlarga kira olishini talablar bo‘yicha hisoblaydi. Universitet tanlaydi, yetishmayotgan hujjatlarni ko‘radi, «Yuborish»ni bosadi va arizasi qayerdaligini oxirigacha kuzatadi |
+| **Xodim** | Hujjatlarni tekshiradi, arizani universitetga uning o‘z tartibida topshiradi, holatini yangilaydi, talabaga yozadi |
+| **Admin** | Xodim qila oladigan hamma narsa, bundan tashqari: xodimlar, universitetlar ro‘yxati, agentlik ma'lumotlari, qoidalar, ulanishlar |
+
+Arizaning yo‘li: **qoralama** → **yuborildi** → **tekshirilmoqda** → **universitetga topshirildi**
+→ **universitet ko‘rib chiqyapti** → **qabul qilindi** yoki **rad etildi**. Har bir o‘zgarish
+haqida talabaga ilovada, telefonga bildirishnoma bilan va (pochta ulangan bo‘lsa) emailga xabar boradi.
+
+Ilova hech kimga qabulni kafolatlamaydi. «Kira olasiz» degani e'lon qilingan talablarga mos
+kelishini bildiradi, qarorni universitet chiqaradi.
+
+## Birinchi kirish
+
+1. Saytni oching. Hali admin bo‘lmasa, kirish sahifasida **Ilovani sozlash** havolasi turadi.
+2. Sozlash kodini, ismingizni, email va parolingizni kiriting. Kod bir marta ishlaydi. U kalitlar
+   faylida `SETUP_CODE` nomi bilan yozilgan.
+3. **Yana → Agentlik**: nomi, telefoni, Telegrami, manzili va ish vaqti. Talabalar shularni ko‘radi.
+4. **Yana → Xodimlar**: xodim qo‘shing. Ilova har biriga bir martalik havola beradi, uni xodimga o‘zingiz yuborasiz.
+5. **Yana → Universitetlar**: ro‘yxat tayyor keladi. Har bir universitetni rasmiy sahifasi bilan
+   solishtirib, **To‘g‘ri, tekshirdim**ni bosing. Shungacha talabaga «Xodimimiz hali tasdiqlamagan» deb ko‘rinadi.
+
+## Kalitlar
+
+`scripts/keys.mjs` yaratgan fayl (`FILE_KEY`, `SETUP_CODE`, `VAPID_…`) va Android ilovasining imzo
+kaliti repozitoriyda **yo‘q**. Ularni ikki joyda, masalan fleshka va shaxsiy bulutda saqlang.
+
+- `FILE_KEY` yo‘qolsa, talabalarning hujjatlarini hech kim, hatto siz ham ocha olmaysiz. Uni hech qachon almashtirmang.
+- Kalitlar Cloudflare’da **Workers & Pages → apply → Settings → Variables and Secrets** ichida turadi.
+
+## Keyin ulasa bo‘ladigan narsalar
+
+Bularsiz ham ilova ishlaydi. Qaysi biri ulangani **Yana → Agentlik → Ulanishlar**da ko‘rinadi.
+Hamma qiymatlar o‘sha **Variables and Secrets** bo‘limiga **Secret** turi bilan yoziladi.
+
+**Google bilan kirish**
+
+1. [console.cloud.google.com](https://console.cloud.google.com) da loyiha oching, **Google Auth Platform** bo‘limida
+   ilova nomi va emailingizni kiriting, turi **External**.
+2. **Clients → Create client → Web application**. **Authorized redirect URIs**ga
+   `https://apply.braimov2002.workers.dev/api/auth/google/callback` ni yozing.
+3. Chiqqan ikki qiymatni `GOOGLE_CLIENT_ID` va `GOOGLE_CLIENT_SECRET` nomi bilan saqlang.
+4. **Audience → Publish app**. Bosilmasa, faqat o‘zingiz qo‘shgan sinovchilar kira oladi.
+
+**Email xabarlar** (o‘z domeningiz kerak)
+
+1. [resend.com](https://resend.com) da domeningizni qo‘shing va u ko‘rsatgan DNS yozuvlarini domeningizga kiriting.
+2. API kalit yarating: `RESEND_API_KEY`. Jo‘natuvchini ham yozing: `MAIL_FROM`, masalan `Atlant Apply <xabar@domeningiz.uz>`.
+3. **Ulanishlar**da **Sinov xatini yuborish**ni bosib tekshiring.
+
+Pochta ulanmaguncha parolni unutgan talabaga xodim uning sahifasidan yangi parol havolasini beradi.
+
+**Universitet xatlari ilovaga o‘zi tushishi** (domen Cloudflare’da bo‘lishi kerak)
+
+Domenda **Email Routing**ni yoqing, **Catch-all** xatlarni `apply` Worker’iga yo‘naltiring va
+`INBOX_DOMAIN`ga domenni yozing. Shunda har bir talabaning o‘z manzili bo‘ladi, unga kelgan
+javob arizasiga o‘zi ulanadi va xodimga ko‘rinadi.
+
+**Hujjatlar uchun katta joy (R2)**
+
+Hozir hujjatlar shifrlangan holda bazada turadi, chegarasi 500 MB: taxminan 40–60 talaba.
+Ko‘paysa, Cloudflare’da **R2**ni yoqing (karta so‘raydi, 10 GB gacha bepul), `apply-files`
+nomli bucket oching va `wrangler.jsonc`ga qo‘shing:
+
+```jsonc
+"r2_buckets": [{ "binding": "FILES", "bucket_name": "apply-files" }]
+```
+
+Yangi hujjatlar R2’ga tushadi, eskilari joyida ochilaveradi.
+
+## Universitetlar ro‘yxati
+
+Har bir universitet `catalog/<davlat>/<nomi>.json` faylida, qoidalari [catalog/FORMAT.md](catalog/FORMAT.md) da.
+Eng muhimi: taxmin yozilmaydi, manbasi yo‘q narsa bo‘sh qoladi va ilova «aniqlanmagan» deydi.
+Admin ilovaning o‘zida ham tahrirlay oladi; qo‘lda tahrirlangan universitetni keyingi yangilash o‘zgartirmaydi.
+
+## Boshqa qismlar
+
+- `apps/apply-desktop`: Windows va macOS dasturi.
+- `apps/apply-android`: Android ilovasi.
+- O‘rnatish fayllari `apply-setup` relizida, saytdagi `/install` sahifasi o‘shalarga olib boradi.
+
+## Dasturchi uchun
+
+```bash
+npm install
+npm run demo -w @atlant/apply                          # hammasi shu kompyuterda, o‘ylab topilgan odamlar bilan
+npx vitest run apps/apply                              # server va qoidalar testlari
+node apps/apply/test/browser/run.mjs --web 5173        # demo ishlab turganda: brauzerda odamdek bosib chiqadi
+npm run catalog:check -w @atlant/apply                 # universitet fayllari to‘g‘rimi
+```
+
+- `src/shared`: server va ekranlar birga ishlatadigan qoidalar (moslik, holatlar, hujjatlar ro‘yxati).
+- `src/server`: Hono API, Cloudflare Worker, ma'lumotlar D1 (SQLite) bazasida. Har soatlik ish `daily.ts` da.
+- `src/client`: React ekranlari. Matnlar `i18n`, umumiy qismlar `ui` ichida; hammasi bir sahifada: `gallery.html`.
+
+Yangi joyga birinchi marta chiqarish (`apps/apply` ichida):
+
+```bash
+npx wrangler d1 create apply                           # chiqqan database_id ni wrangler.jsonc ga yozing
+node scripts/keys.mjs /xavfsiz/joy/apply-keys.json
+npm run deploy                                         # yoki deploy:embedded, fayl yuklash ishlamaydigan tarmoqda
+npx wrangler secret bulk /xavfsiz/joy/apply-keys.json
+node scripts/seed-catalog.mjs > /tmp/catalog.sql && npx wrangler d1 execute apply --remote --yes --file /tmp/catalog.sql
+```
+
+Keyin `main` tarmog‘ida `apps/apply` o‘zgarsa, sayt o‘zi yangilanadi («Apply deploy», GitHub’da
+`CLOUDFLARE_API_TOKEN` va `CLOUDFLARE_ACCOUNT_ID` sirlari bo‘lsa). Repozitoriy ochiq: unga
+kalit, odamlarning ismi va agentlik ma'lumotlari qo‘yilmaydi.

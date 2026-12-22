@@ -5,6 +5,7 @@ import { useApp, useT } from '../../context';
 import { useGet } from '../../data';
 import { desk } from '../../i18n/desk';
 import { useHead } from '../../matches';
+import { site } from '../../phone';
 import { Link } from '../../router';
 import { Btn, CopyBtn, Section, Show } from '../../ui/kit';
 import { Steps } from '../../ui/line';
@@ -38,7 +39,7 @@ function Begin({ d, otherwise, people, head }: Props & { people: number; head: C
       <section className="panel brand dk-answer">
         <h2 className="answer">{t(`first_${now.key}`)}</h2>
         <p className="lead">{text(now)}</p>
-        {now.to ? <Btn size="l" to={now.to}>{t(`first_${now.key}_btn`)}</Btn> : <CopyBtn text={location.origin} kind="main">{t('first_invite_btn')}</CopyBtn>}
+        {now.to ? <Btn size="l" to={now.to}>{t(`first_${now.key}_btn`)}</Btn> : <CopyBtn text={site()} kind="main">{t('first_invite_btn')}</CopyBtn>}
       </section>
       <div className="dk-first">
         <Section title={t('first')}>
@@ -46,7 +47,7 @@ function Begin({ d, otherwise, people, head }: Props & { people: number; head: C
             label={t('first')}
             steps={steps.map((s) => ({
               title: t(`first_${s.key}`), state: s.done ? 'done' : s === now ? 'now' : 'next',
-              text: s.done ? (s.key === 'data' ? t('first_data_done', { n: seen }) : t('first_done')) : s !== now && <>{text(s)}<span className="dk-first-act">{s.to ? <Link className="link" to={s.to}>{t(`first_${s.key}_btn`)}</Link> : <CopyBtn text={location.origin}>{t('first_invite_btn')}</CopyBtn>}</span></>,
+              text: s.done ? (s.key === 'data' ? t('first_data_done', { n: seen }) : t('first_done')) : s !== now && <>{text(s)}<span className="dk-first-act">{s.to ? <Link className="link" to={s.to}>{t(`first_${s.key}_btn`)}</Link> : <CopyBtn text={site()}>{t('first_invite_btn')}</CopyBtn>}</span></>,
             }))}
           />
         </Section>

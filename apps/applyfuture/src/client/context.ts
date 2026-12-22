@@ -28,6 +28,8 @@ export interface AppCtx {
   /** Reads who is signed in once more (after changing the account). */
   reload: () => Promise<AuthState | undefined>;
   signOut: () => Promise<void>;
+  /** Which versions of the phone app there are; only told to that app. */
+  versions: AuthState['phone'];
 }
 export const Ctx = createContext<AppCtx>(null as never);
 export const useApp = () => useContext(Ctx);

@@ -1,0 +1,66 @@
+import groovy.json.JsonSlurper
+
+plugins {
+    id 'com.android.application'
+}
+
+// One version for both phones: package.json, and PHONE_APP in apps/applyfuture/src/shared/limits.ts.
+def number = new JsonSlurper().parse(file('../../package.json')).version
+def (major, minor, patch) = number.tokenize('.')*.toInteger()
+// The site whose links open in the app; the tests have one of their own (scripts/www.mjs).
+def site = new URI(System.getenv('APPLY_SITE') ?: 'https://applyfuture.braimov2002.workers.dev')
+
+android {
+    namespace = 'com.applyfuture.app'
+    compileSdk = rootProject.ext.compileSdkVersion
+
+    defaultConfig {
+        applicationId = 'com.applyfuture.app'
+        minSdk = rootProject.ext.minSdkVersion
+        targetSdk = rootProject.ext.targetSdkVersion
+        versionCode = major * 10000 + minor * 100 + patch
+        versionName = number
+        manifestPlaceholders = [plain: 'false', scheme: site.scheme, host: site.host]
+    }
+
+    androidResources {
+        localeFilters += ['en', 'uz', 'ru']
+        // The template's own list, so that no file of the pages is left out.
+        ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
+    }
+
+    signingConfigs {
+        // The key is not in the repository. It comes from outside:
+        //   gradlew assembleRelease -Papply.keystore=/path/apply.keystore -Papply.password=...
+        release {
+            if (project.hasProperty('apply.keystore')) {
+                storeFile = file(project.property('apply.keystore'))
+                storePassword = project.property('apply.password')
+                keyAlias = 'apply'
+                keyPassword = project.property('apply.password')
+            }
+        }
+    }
+
+    buildTypes {
+        debug {
+            // For the tests: a server on this computer has no certificate.
+            manifestPlaceholders = [plain: 'true']
+        }
+        release {
+            minifyEnabled = true
+            shrinkResources = true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt')
+            if (project.hasProperty('apply.keystore')) signingConfig = signingConfigs.release
+        }
+    }
+}
+
+dependencies {
+    implementation "androidx.appcompat:appcompat:$rootProject.ext.androidxAppCompatVersion"
+    implementation "androidx.coordinatorlayout:coordinatorlayout:$rootProject.ext.androidxCoordinatorLayoutVersion"
+    implementation "androidx.core:core-splashscreen:$rootProject.ext.coreSplashScreenVersion"
+    implementation project(':capacitor-android')
+}
+
+apply from: 'capacitor.build.gradle'

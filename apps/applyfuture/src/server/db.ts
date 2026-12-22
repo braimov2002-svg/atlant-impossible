@@ -38,8 +38,8 @@ export interface User {
   lang: Lang;
   consent_version: string | null;
 }
-/** size: how large the database was when the person was looked up. */
-export type Env = { Bindings: Bindings; Variables: { user: User; size: number } };
+/** size: how large the database was when the person was looked up. pass: what the phone app is given to keep when somebody signs in there. */
+export type Env = { Bindings: Bindings; Variables: { user: User; size: number; pass?: { key: string; mark?: string } } };
 export type Ctx = Context<Env>;
 
 export type P = string | number | null;

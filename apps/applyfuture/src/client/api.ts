@@ -1,4 +1,5 @@
-// Everything the screens know about the server's address and its errors. Files: files.ts.
+// Everything the screens know about the server's answers and its errors. Files: files.ts.
+import { address, credentials, keepKey, phone } from './phone';
 
 export class ApiError extends Error {
   constructor(
@@ -31,10 +32,11 @@ export function fail(status: number, data: Record<string, any>, path: string): n
 /** Calls /api. Throws ApiError with the server's code; 'network' when there is no answer. */
 export async function api<T = any>(method: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE', path: string, body?: unknown): Promise<T> {
   let res: Response;
+  const who = await credentials(path);
   try {
-    res = await fetch(`/api${path}`, {
+    res = await fetch(address(path), {
       method,
-      headers: body === undefined ? undefined : { 'content-type': 'application/json' },
+      headers: body === undefined ? who : { ...who, 'content-type': 'application/json' },
       body: body === undefined ? undefined : JSON.stringify(body),
       credentials: 'same-origin',
       // The browser may keep the list of universities, but asks each time whether it is still right.
@@ -48,7 +50,11 @@ export async function api<T = any>(method: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'D
     if (res.ok && method === 'GET') throw new ApiError('network', 0);
     return {};
   })) as Record<string, any>;
-  return res.ok ? (data as T) : fail(res.status, data, path);
+  if (!res.ok) return fail(res.status, data, path);
+  // In the phone app the key of a new session is in the answer, where a browser gets a cookie.
+  if (phone && typeof data.key === 'string') await keepKey(data.key, data.mark);
+  if (path === '/auth/logout' || path === '/auth/delete') await keepKey(null);
+  return data as T;
 }
 
 /** '?q=…&page=2', leaving out what is empty. */

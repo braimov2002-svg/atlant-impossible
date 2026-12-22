@@ -5,6 +5,7 @@ import { api, ApiError, NEEDS_CONSENT, offline, SIGNED_OUT } from './api';
 import { Ctx, type AppCtx, type Theme } from './context';
 import { CHANGED, forget, forgetShared, hasNewVersion, mend, outdate } from './data';
 import { desktop } from './desktop';
+import { Renew, tooOld, usePhone } from './phone-app';
 import { moveGuest } from './guest';
 import { common } from './i18n/common';
 import { errorText } from './i18n/errors';
@@ -104,7 +105,8 @@ const write = (key: string, value: string) => {
 const WAS = 'apply_was';
 if (globalThis.location) PAGES.find((p) => match(p.path, location.pathname) && open(p.who, read(WAS) as Role | null))?.load().catch(() => {});
 const firstLang = (): Lang => {
-  const saved = read('apply_lang');
+  // ?lang=: a page the phone app has opened in the browser.
+  const saved = (globalThis.location && new URLSearchParams(location.search).get('lang')) ?? read('apply_lang');
   if (saved === 'uz' || saved === 'ru' || saved === 'en') return saved;
   // The first of the languages of this device that we speak; English for everybody else.
   for (const l of navigator.languages ?? [navigator.language]) if (/^(uz|ru|en)\b/.test(l)) return l.slice(0, 2) as Lang;
@@ -298,6 +300,7 @@ export function App() {
     desktop?.look({ lang, theme });
   }, [lang, theme]);
   useEffect(() => desktop?.onOpen((link) => void go(link)), []);
+  usePhone(lang, theme, back);
   // What was pressed has gone with its page: the keyboard and the screen reader go on at the top of the new one.
   const before = useRef(path);
   useEffect(() => {
@@ -306,7 +309,7 @@ export function App() {
   }, [path]);
 
   const ctx = useMemo<AppCtx | null>(
-    () => auth && { user, features: auth.features, org: auth.org, lang, setLang, theme, setTheme, pulse, online, reload, signOut },
+    () => auth && { user, features: auth.features, org: auth.org, lang, setLang, theme, setTheme, pulse, online, reload, signOut, versions: auth.phone },
     [auth, user, lang, setLang, theme, setTheme, pulse, online, reload, signOut],
   );
 
@@ -319,6 +322,8 @@ export function App() {
       </div>
     );
   }
+
+  if (tooOld(ctx.versions)) return <Renew lang={lang} />;
 
   const role = user?.role ?? null;
   const found = PAGES.flatMap((p) => {

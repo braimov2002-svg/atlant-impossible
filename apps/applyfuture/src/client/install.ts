@@ -1,6 +1,7 @@
 // Chrome, Edge and Samsung's browser offer to install the site, but only once, soon after it was
 // opened and long before anybody asks for it: the offer is kept here for the page /install.
 import { useSyncExternalStore } from 'react';
+import { phone } from './phone';
 
 interface Offer extends Event {
   prompt: () => Promise<void>;
@@ -33,5 +34,5 @@ export async function install() {
   if (now.offer === offer) keep({ offer: null, done });
 }
 
-/** Opened from its icon, without a browser around it: an installed site, or the Android app. */
-export const inApp = () => window.matchMedia('(display-mode: standalone)').matches || (navigator as { standalone?: boolean }).standalone === true;
+/** Opened from its icon, without a browser around it: an installed site, or the app for iPhone and Android. */
+export const inApp = () => !!phone || window.matchMedia('(display-mode: standalone)').matches || (navigator as { standalone?: boolean }).standalone === true;

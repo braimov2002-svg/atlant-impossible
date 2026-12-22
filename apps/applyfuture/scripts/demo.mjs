@@ -8,7 +8,8 @@
 // Ctrl+C stops everything. Every person gets the password below.
 import { spawn, spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { createRequire } from 'node:module';
+import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { demoFiles, enters, manyFiles, opens } from './invent.mjs';
 import { hands, openPlaces, profileOf as profile } from './people.mjs';
@@ -23,12 +24,16 @@ const DIR = resolve(opt('dir', join(root, `.wrangler/demo-${PORT}`)));
 const API = `http://127.0.0.1:${PORT}`;
 const PASSWORD = 'namuna-parol';
 
-const run = (cmd, a, o = {}) => {
-  const r = spawnSync(cmd, a, { cwd: root, encoding: 'utf8', maxBuffer: 1 << 28, env: { ...process.env, WRANGLER_SEND_METRICS: 'false' }, ...o });
-  if (r.status !== 0) throw new Error(`${cmd} ${a.join(' ')}\n${r.stdout}\n${r.stderr}`);
-  return r.stdout;
+/** The program of a package, started with this Node itself: Windows cannot start npx from here. */
+const program = (name) => {
+  const at = createRequire(import.meta.url).resolve(`${name}/package.json`);
+  return join(dirname(at), JSON.parse(readFileSync(at, 'utf8')).bin[name]);
 };
-const wrangler = (...a) => run('npx', ['wrangler', ...a, '--config', join(DIR, 'wrangler.json')]);
+const env = { ...process.env, WRANGLER_SEND_METRICS: 'false' };
+const wrangler = (...a) => {
+  const r = spawnSync(process.execPath, [program('wrangler'), ...a, '--config', join(DIR, 'wrangler.json')], { cwd: root, encoding: 'utf8', maxBuffer: 1 << 28, env });
+  if (r.status !== 0) throw new Error(`wrangler ${a.join(' ')}\n${r.stdout}\n${r.stderr}`);
+};
 
 // --- the server ------------------------------------------------------------
 
@@ -51,10 +56,12 @@ const sql = (text) => {
 };
 wrangler('d1', 'migrations', 'apply', 'applyfuture', '--local', ...state);
 
+const WINDOWS = process.platform === 'win32';
 const children = [];
-const start = (cmd, a, env = {}) => {
-  const p = spawn(cmd, a, { cwd: root, stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, WRANGLER_SEND_METRICS: 'false', CLOUDFLARE_CF_FETCH_ENABLED: 'false', ...env }, detached: true });
-  const log = join(DIR, `${a[0]}.log`);
+const start = (name, a, more = {}) => {
+  // In a group of its own, it can be stopped with everything it has started itself. On Windows that would open another window.
+  const p = spawn(process.execPath, [program(name), ...a], { cwd: root, stdio: ['ignore', 'pipe', 'pipe'], env: { ...env, CLOUDFLARE_CF_FETCH_ENABLED: 'false', ...more }, detached: !WINDOWS });
+  const log = join(DIR, `${name}.log`);
   writeFileSync(log, '');
   for (const s of [p.stdout, p.stderr]) s.on('data', (d) => writeFileSync(log, d, { flag: 'a' }));
   children.push(p);
@@ -63,7 +70,7 @@ const start = (cmd, a, env = {}) => {
 const stop = () => {
   for (const p of children) {
     try {
-      process.kill(-p.pid);
+      WINDOWS ? spawnSync('taskkill', ['/pid', `${p.pid}`, '/T', '/F']) : process.kill(-p.pid);
     } catch {
       // Already gone.
     }
@@ -77,7 +84,7 @@ process.on('uncaughtException', (err) => {
   stop();
 });
 
-const log = start('npx', ['wrangler', 'dev', '--config', join(DIR, 'wrangler.json'), '--port', String(PORT), '--ip', '127.0.0.1', '--inspector-port', String(PORT + 1000), ...state]);
+const log = start('wrangler', ['dev', '--config', join(DIR, 'wrangler.json'), '--port', String(PORT), '--ip', '127.0.0.1', '--inspector-port', String(PORT + 1000), ...state]);
 const ready = async (url) => {
   for (let i = 0; i < 120; i++) {
     if (await fetch(url).then((r) => r.ok, () => false)) return;
@@ -196,7 +203,7 @@ UPDATE applications SET created_at = coalesce((SELECT min(e.created_at) FROM eve
 
 let web = '';
 if (WEB) {
-  start('npx', ['vite', '--port', String(WEB), '--strictPort', '--host', '127.0.0.1'], { API, ...(has('still') ? { STILL: '1' } : {}) });
+  start('vite', ['--port', String(WEB), '--strictPort', '--host', '127.0.0.1'], { API, ...(has('still') ? { STILL: '1' } : {}) });
   web = `http://127.0.0.1:${WEB}`;
   await ready(web);
 }

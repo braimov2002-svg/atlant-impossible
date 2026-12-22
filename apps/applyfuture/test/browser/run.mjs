@@ -1,11 +1,14 @@
 // Walks through the app like a person: a real browser, on a phone and on a computer.
 //   node apps/applyfuture/scripts/demo.mjs --port 8790 --web 5174 --dir <folder> --fresh     (leave it running)
 //   node apps/applyfuture/test/browser/run.mjs --web 5174 [--only papers,account] [--flow "a forgotten password|somebody leaves"] [--size phone,desktop] [--jobs 2] [--shots <folder>]
+// --app http://127.0.0.1:8790  the pages believe they are in the app for iPhone and Android: they speak to this server as to
+//                              another site, with a key instead of cookies, and a stand-in for the phone notes what it is given
 // Every *.flow.mjs here gives { 'what somebody does': async (t) => { … } }. A flow makes the
 // people it needs (t.student()), so it may run again and again, next to others.
 // It also fails when a page throws, writes an error into the console, is refused something
 // by the server that was not announced with t.allow(…), or is wider than the screen.
-import { existsSync, mkdirSync, readdirSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync } from 'node:fs';
+import { createServer, request } from 'node:http';
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -15,7 +18,8 @@ const { chromium } = createRequire(import.meta.url)('playwright');
 const here = fileURLToPath(new URL('.', import.meta.url));
 const args = process.argv.slice(2);
 const opt = (name, other) => (args.includes(`--${name}`) ? args[args.indexOf(`--${name}`) + 1] : other);
-const web = `http://127.0.0.1:${opt('web', '5173')}`;
+const site = opt('app', '');
+const web = `http://${site ? 'localhost' : '127.0.0.1'}:${opt('web', '5173')}`;
 const only = opt('only', '').split(',').filter(Boolean);
 const named = new RegExp(opt('flow', ''));
 const sizes = opt('size', 'phone,desktop').split(',');
@@ -28,6 +32,59 @@ if (shots) mkdirSync(shots, { recursive: true });
 const browser = await chromium.launch(existsSync(CHROME) ? { executablePath: CHROME } : {});
 let last = Date.now() % 1e9;
 
+/**
+ * The way to the server for one person with --app: it adds the address they come from. The browser itself
+ * must not, it would have to ask the server first whether it may.
+ */
+async function doorOf(ip) {
+  const door = createServer((req, res) => {
+    const on = request(site + req.url, { method: req.method, headers: { ...req.headers, 'cf-connecting-ip': ip } }, (r) => {
+      res.writeHead(r.statusCode, r.headers);
+      r.pipe(res);
+    });
+    on.on('error', () => res.destroy());
+    req.pipe(on);
+  });
+  await new Promise((open) => door.listen(0, '127.0.0.1', open));
+  return door;
+}
+
+/** The stand-in for the phone around the pages (src/client/phone.ts). It outlives them, as a real one does. */
+async function phoneAround(ctx, ip) {
+  const door = await doorOf(ip);
+  ctx.on('close', () => (door.close(), door.closeAllConnections()));
+  const it = { site: `http://127.0.0.1:${door.address().port}`, safe: {}, handed: [], browsed: [], themes: [] };
+  const does = {
+    get: (name) => it.safe[name] ?? null,
+    set: (name, value) => void (value === null ? delete it.safe[name] : (it.safe[name] = value)),
+    browse: (url) => void it.browsed.push(url),
+    hand: (name, keep, base64) => (it.handed.push({ name, keep, bytes: Buffer.from(base64, 'base64') }), keep),
+    look: (theme) => void it.themes.push(theme),
+  };
+  await ctx.exposeFunction('phoneDoes', (what, ...rest) => does[what](...rest));
+  await ctx.addInitScript(({ site }) => {
+    const base64 = (file) => new Promise((done) => {
+      const r = new FileReader();
+      r.onload = () => done(r.result.slice(r.result.indexOf(',') + 1));
+      r.readAsDataURL(file);
+    });
+    const does = window.phoneDoes;
+    window.applyFuturePhone = {
+      platform: 'android', version: localStorage.getItem('test_version') ?? '1.0.0', site,
+      get: (name) => does('get', name),
+      set: (name, value) => does('set', name, value),
+      browse: (url) => does('browse', url),
+      hand: async (file, name, keep) => does('hand', name, keep, await base64(file)),
+      look: (theme) => does('look', theme),
+      ready: () => {},
+      onLink: (fn) => void (window.phoneLink = fn),
+      onBack: (fn) => void (window.phoneBack = fn),
+      onShared: (fn) => void (window.phoneShared = fn),
+    };
+  }, { site: it.site });
+  return it;
+}
+
 /** What a flow gets: people with their own browsers. */
 function tools(size, trouble) {
   const [width, height] = SIZES[size];
@@ -38,10 +95,12 @@ function tools(size, trouble) {
   async function browserOf(name, lang = 'uz') {
     // Everyone comes from an address of their own, or the server would count them as one.
     const n = ++last;
+    const ip = `10.${(n >> 16) & 255}.${(n >> 8) & 255}.${n & 255}`;
     const ctx = await browser.newContext({
       viewport: { width, height }, hasTouch: phone, isMobile: phone, permissions: ['clipboard-read', 'clipboard-write'],
-      extraHTTPHeaders: { 'cf-connecting-ip': `10.${(n >> 16) & 255}.${(n >> 8) & 255}.${n & 255}` },
+      ...(!site && { extraHTTPHeaders: { 'cf-connecting-ip': ip } }),
     });
+    const around = site ? await phoneAround(ctx, ip) : undefined;
     // Not in frames without a storage of their own (letters).
     await ctx.addInitScript((l) => { try { localStorage.getItem('apply_lang') ?? localStorage.setItem('apply_lang', l); } catch { /* fine */ } }, lang);
     ctx.setDefaultTimeout(10_000);
@@ -51,20 +110,24 @@ function tools(size, trouble) {
     const say = (what) => !allowed.some((a) => a.test(what)) && trouble.push(`${name}: ${what}`);
     page.on('console', (m) => m.type() === 'error' && !/Failed to load resource/.test(m.text()) && say(m.text()));
     page.on('pageerror', (e) => say(String(e)));
-    page.on('response', (r) => r.status() >= 400 && say(`${r.status()} ${r.request().method()} ${r.url().replace(web, '')}`));
+    page.on('response', (r) => r.status() >= 400 && say(`${r.status()} ${r.request().method()} ${r.url().replace(around?.site ?? web, '')}`));
     const ready = async () => {
-      await page.waitForFunction(() => document.fonts.status === 'loaded' && !document.querySelector('.splash, .skeleton'), null, { timeout: 15_000 });
+      await page.waitForFunction(() => document.fonts.status === 'loaded' && !document.querySelector('.splash:not(.still), .skeleton'), null, { timeout: 15_000 });
       const wide = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
       if (wide > 0) say(`${new URL(page.url()).pathname} is ${wide}px wider than the screen`);
     };
     const p = {
       name, page, ctx, ready,
+      /** Only with --app: what the phone keeps and was given ({ site, safe, handed, browsed, themes }). */
+      around,
       /** Opens an address of the app and waits until everything is there. */
       open: async (path) => (await page.goto(web + path, { waitUntil: 'load' }), await ready()),
       /** The server directly, signed in as this person. */
       api: async (method, path, data, headers) => {
-        const res = await ctx.request.fetch(`${web}/api${path}`, { method, headers: { origin: web, ...headers }, ...(data ? { data } : {}) });
+        const key = around?.safe.key;
+        const res = await ctx.request.fetch(`${around?.site ?? web}/api${path}`, { method, headers: { origin: web, ...(key && { authorization: `Bearer ${key}` }), ...headers }, ...(data ? { data } : {}) });
         const out = await res.json().catch(() => ({}));
+        if (around && out.key) Object.assign(around.safe, { key: out.key, mark: out.mark });
         if (!res.ok()) throw new Error(`${method} ${path} → ${res.status()} ${JSON.stringify(out)}`);
         return out;
       },
@@ -74,6 +137,21 @@ function tools(size, trouble) {
         const all = by.slice(1).reduce((a, b) => a.or(b), by[0]).filter({ visible: true });
         await all.first().click();
       },
+      /** Does what gives the person a file, and says which: a browser saves it, the app hands it to the phone. */
+      file: async (act) => {
+        if (!around) {
+          const [d] = await Promise.all([page.waitForEvent('download'), act()]);
+          return { name: d.suggestedFilename(), bytes: readFileSync(await d.path()) };
+        }
+        const had = around.handed.length;
+        await act();
+        for (let i = 0; i < 100 && around.handed.length === had; i++) await page.waitForTimeout(100);
+        if (around.handed.length === had) throw new Error('no file was handed to the phone');
+        return around.handed.at(-1);
+      },
+      /** Who is signed in here, to be the same person elsewhere: as(await other.session()). */
+      session: async () => around?.safe.key ?? (await ctx.cookies()),
+      as: async (session) => (around ? void (around.safe.key = session) : ctx.addCookies(session)),
       type: (label, value) => page.getByLabel(label).filter({ visible: true }).first().fill(value),
       /** Waits until these words can be seen. */
       sees: (text) => page.getByText(text).filter({ visible: true }).first().waitFor(),
@@ -95,7 +173,7 @@ function tools(size, trouble) {
   }
 
   return {
-    size, phone, people, PASSWORD, hands, openPlaces, catalog, profileOf,
+    size, phone, app: !!site, people, PASSWORD, hands, openPlaces, catalog, profileOf,
     /** A refusal or console error that belongs to the flow: t.allow(/409 POST/). */
     allow: (what) => void allowed.push(what),
     check: (ok, what) => {
@@ -116,9 +194,9 @@ function tools(size, trouble) {
     async member(role = 'staff', lang = 'uz') {
       const p = await browserOf(role, lang);
       p.email = { staff: 'xodim@example.com', other: 'xodim2@example.com', admin: 'admin@example.com' }[role];
-      p.session = free[role] ??= [];
-      const kept = p.session.pop();
-      if (kept) await p.ctx.addCookies(kept);
+      p.free = free[role] ??= [];
+      const kept = p.free.pop();
+      if (kept) await p.as(kept);
       if (!kept || !(await p.api('GET', '/auth/state')).user) await p.api('POST', '/auth/login', { email: p.email, password: PASSWORD });
       await p.api('POST', '/auth/consent', {});
       await p.api('POST', '/auth/me', { lang });
@@ -142,7 +220,8 @@ for (const file of readdirSync(here).filter((f) => f.endsWith('.flow.mjs')).sort
   const area = file.replace('.flow.mjs', '');
   if (only.length && !only.includes(area)) continue;
   const all = (await import(pathToFileURL(join(here, file)))).default;
-  for (const size of sizes) for (const [name, run] of Object.entries(all)) if (named.test(name)) flows.push({ area, name, run, size });
+  // Some walks are only for the app, some only for the browser: run.app = true, false.
+  for (const size of sizes) for (const [name, run] of Object.entries(all)) if (named.test(name) && (run.app ?? !!site) === !!site) flows.push({ area, name, run, size });
 }
 
 let failed = 0;
@@ -164,7 +243,7 @@ const next = async () => {
       if (shots) for (const [i, p] of t.people.entries()) await p.page.screenshot({ path: join(shots, `${f.area}-${f.name.replace(/\W+/g, '-').slice(0, 40)}-${f.size}-${i}.png`) }).catch(() => {});
     }
     console.log(`${trouble.length ? '✗' : '✓'} ${f.area}, ${f.size}: ${f.name} (${((Date.now() - start) / 1000).toFixed(1)} s)${[...new Set(trouble)].slice(0, 6).map((x) => `\n    ${x}`).join('')}`);
-    for (const p of t.people) p.session?.push(await p.ctx.cookies().catch(() => []));
+    for (const p of t.people) if (p.free) await p.session().then((s) => p.free.push(s), () => {});
     await Promise.all(t.people.map((p) => p.ctx.close()));
   }
 };

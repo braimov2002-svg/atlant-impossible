@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { useApp, useT } from '../context';
 import { desktop } from '../desktop';
 import { account } from '../i18n/account';
+import { phone } from '../phone';
+import { throughGoogle } from '../phone-app';
 import { Banner, Btn } from '../ui/kit';
 
 /** Google's own sign in Google's own colours, as they ask for it. */
@@ -26,7 +28,7 @@ export function Google({ next, or, apart }: { next: string; or?: boolean; apart?
   const inside = <><Sign /><span>{t('google')}</span></>;
   // Google refuses to open inside other programs: ours asks the ordinary browser and waits.
   const open = () => {
-    desktop!.google(next);
+    phone ? void throughGoogle(next, lang) : desktop!.google(next);
     setAway(true);
   };
   return (
@@ -35,12 +37,12 @@ export function Google({ next, or, apart }: { next: string; or?: boolean; apart?
         <Banner icon="hourglass" title={t('google_away')} action={<><Btn kind="line" size="s" onClick={open}>{t('google_again')}</Btn><Btn kind="quiet" size="s" onClick={() => setAway(false)}>{t('cancel')}</Btn></>}>
           {t('google_away_text')}
         </Banner>
-      ) : desktop ? (
+      ) : desktop || phone ? (
         <button type="button" className="btn line l full" onClick={open}>{inside}</button>
       ) : (
         <a className="btn line l full" target={apart ? '_blank' : undefined} href={`/api/auth/google/start?${new URLSearchParams({ next, lang })}`}>{inside}</a>
       )}
-      {apart && !desktop && <p className="muted">{t('google_apart')}</p>}
+      {apart && !desktop && !phone && <p className="muted">{t('google_apart')}</p>}
       {or && <p className="ac-or">{t('or')}</p>}
     </>
   );

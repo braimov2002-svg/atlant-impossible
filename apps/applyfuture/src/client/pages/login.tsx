@@ -18,9 +18,14 @@ export default function Login() {
   const enter = useEnter();
   const [email, setEmail] = useKept('email');
   const [password, setPassword] = useState('');
-  // Said once: it must not stand there again after a reload.
-  const [came] = useState(() => NOT_IN.find((x) => x === query.get('error')));
-  useEffect(() => setQuery({ error: null }), []);
+  /** Why it did not work with Google, and how often one has come back so. Said once: it must not stand there again after a reload. */
+  const [{ came, times }, setCame] = useState<{ came?: string; times: number }>({ times: 0 });
+  const error = query.get('error');
+  useEffect(() => {
+    if (!error) return;
+    setCame((x) => ({ came: NOT_IN.find((y) => y === error), times: x.times + 1 }));
+    setQuery({ error: null });
+  }, [error]);
   const f = useForm({ email: wrongEmail(email), password: !password && 'required:password' }, async () => {
     await api('POST', '/auth/login', { email, password });
     await enter();
@@ -30,7 +35,7 @@ export default function Login() {
       <p>{t('in_none')} <Link className="link ac-link" to={to('/register')}>{t('register')}</Link></p>
       {features.setup && <Banner title={t('in_setup')} icon="key" action={<Btn kind="line" size="s" to="/setup">{t('in_setup_btn')}</Btn>}>{t('in_setup_text')}</Banner>}
       {came && (came === 'inactive' || !f.tried) && <Banner tone="bad" title={say(new ApiError(came, 0))}>{came === 'inactive' && <Contacts />}</Banner>}
-      <Google next={next} or />
+      <Google key={times} next={next} or />
       <form {...f.form}>
         <Input name="email" label={t('email')} type="email" autoComplete="username" autoCapitalize="none" spellCheck={false} maxLength={200} value={email} onChange={f.edit(setEmail)} error={f.error('email')} autoFocus={!email && atDesk()} />
         <Password name="password" label={t('password')} maxLength={200} value={password} onChange={f.edit(setPassword)} error={f.error('password')} autoFocus={!!email && atDesk()} />

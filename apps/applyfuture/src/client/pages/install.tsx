@@ -4,6 +4,8 @@ import { useState, type ReactNode } from 'react';
 import { useApp, useFmt, useT } from '../context';
 import { useAction } from '../data';
 import { desktop, NEWEST, outdated } from '../desktop';
+import { phone as app, site } from '../phone';
+import { renewable } from '../phone-app';
 import { installing } from '../i18n/install';
 import { inApp, install, useOffer } from '../install';
 import type { IconName } from '../ui/icons';
@@ -19,12 +21,12 @@ const KINDS: Record<Kind, { icon: IconName; row: Key }> = {
   android: { icon: 'android-logo', row: 'row_android' },
   iphone: { icon: 'device-mobile', row: 'row_iphone' },
 };
-/** Put there by .github/workflows/apply-setup.yml; the sizes are those of version 1.0.0, in megabytes. */
+/** Put there by .github/workflows/applyfuture-setup.yml; the sizes are those of version 1.0.0, in megabytes. */
 const RELEASE = 'https://github.com/braimov2002-svg/atlant-impossible/releases/download/applyfuture-setup/';
 const FILES = {
   windows: { file: 'ApplyFuture-Windows-Setup.exe', system: 'Windows', from: 'Windows 10', mb: 115 },
   mac: { file: 'ApplyFuture-Mac.dmg', system: 'macOS', from: 'macOS 12', mb: 220 },
-  android: { file: 'ApplyFuture-Android.apk', system: 'Android', from: 'Android 6', mb: 0.625 },
+  android: { file: 'ApplyFuture-Android.apk', system: 'Android', from: 'Android 8', mb: 3 },
 };
 const isProgram = (kind?: Kind): kind is 'windows' | 'mac' => kind === 'windows' || kind === 'mac';
 
@@ -154,11 +156,12 @@ export default function Install() {
   );
 }
 
-const address = () => `${window.location.origin}/install`;
-const short = () => `${window.location.host}/install`;
+const address = () => `${site()}/install`;
+const short = () => new URL(address()).host + '/install';
 
 /** The page's answer: what to do on this device. */
 function Here({ kind }: { kind: Kind | undefined }) {
+  const { versions } = useApp();
   const t = useT(installing);
   const { offer, done } = useOffer();
   const { busy, run } = useAction();
@@ -167,6 +170,7 @@ function Here({ kind }: { kind: Kind | undefined }) {
   const copy = <CopyBtn text={address()} kind="main">{t('copy_link')}</CopyBtn>;
   const say = (): [title: string, text: string, button?: ReactNode] => {
     if (desktop) return outdated() ? [t('newer'), t('newer_text', { v: desktop.version, next: NEWEST }), file] : [t('here_program'), t('here_program_text', { v: desktop.version }), home];
+    if (app && renewable(versions)) return [t('newer'), t('newer_text', { v: app.version, next: versions!.newest }), <Btn size="l" href={address()}>{t('newer_get')}</Btn>];
     if (inApp()) return [t('here'), t('here_text'), home];
     if (done) return [t('done'), t('done_text'), <AppIcon />];
     if (isProgram(kind)) return [t(kind), t('program_text'), file];

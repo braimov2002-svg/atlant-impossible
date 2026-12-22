@@ -13,15 +13,9 @@ const out = [
   ['icon-maskable.svg', 'public/apple-touch-icon.png', 180],
   // The small white sign Android shows in its status line.
   ['badge.svg', 'public/badge.png', 96],
-  // The Windows and macOS program (apps/applyfuture-desktop) and the Android app (apps/apply-android).
+  // The Windows and macOS program, and the iPhone's (which rounds the corners itself). Android draws its own: drawable/ic_mark.xml.
   ['icon.svg', '../applyfuture-desktop/build/icon.png', 1024],
-  ...[['mdpi', 48], ['hdpi', 72], ['xhdpi', 96], ['xxhdpi', 144], ['xxxhdpi', 192]].flatMap(([dpi, px]) => [
-    ['icon.svg', `../apply-android/app/src/main/res/mipmap-${dpi}/ic_launcher.png`, px],
-    ['icon-maskable.svg', `../apply-android/app/src/main/res/mipmap-${dpi}/ic_maskable.png`, px * 2.25],
-    ['badge.svg', `../apply-android/app/src/main/res/drawable-${dpi}/ic_notification.png`, px / 2],
-    ['badge.svg', `../apply-android/app/src/main/res/drawable-${dpi}/ic_mono.png`, px],
-    ['icon.svg', `../apply-android/app/src/main/res/drawable-${dpi}/splash.png`, px * 2.5],
-  ]),
+  ['icon-maskable.svg', '../applyfuture-mobile/ios/App/App/Assets.xcassets/AppIcon.appiconset/icon.png', 1024],
 ];
 const browser = await chromium.launch(existsSync(CHROME) ? { executablePath: CHROME } : {});
 const page = await browser.newPage();

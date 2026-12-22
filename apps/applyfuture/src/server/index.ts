@@ -2,7 +2,7 @@ import { Hono } from 'hono';
 import { bodyLimit } from 'hono/body-limit';
 import { HTTPException } from 'hono/http-exception';
 import { FILE_MAX } from '../shared/limits';
-import { agreed, sameOrigin, signedIn } from './auth';
+import { agreed, phoneApp, sameOrigin, signedIn } from './auth';
 import { hourly } from './daily';
 import { bad, type Bindings, type Env } from './db';
 import { SECURITY } from './headers';
@@ -31,7 +31,7 @@ app.use(async (c, next) => {
   // Answers are personal unless a route says otherwise.
   if (!c.res.headers.has('cache-control')) c.res.headers.set('cache-control', 'private, no-store');
 });
-app.use(sameOrigin);
+app.use(phoneApp, sameOrigin);
 // A Worker has 128 MB for everybody it answers at the time, and Cloudflare lets 100 through.
 app.use(bodyLimit({ maxSize: FILE_MAX, onError: () => bad('file_big', 413) }));
 // Only these say whether mail and Google are there, or use them at once; `deliver` asks for itself, in the background.

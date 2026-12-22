@@ -73,6 +73,15 @@ export async function go(path: string, o: { replace?: boolean; force?: boolean }
 /** One page back inside the app, or `otherwise` when the app was opened right here. */
 export const back = (otherwise = '/') => (at > 0 ? history.back() : void go(otherwise, { replace: true }));
 
+/** Android's «back» in the phone app: first what lies over the page, then the page. False on the first one. */
+export function stepBack(): boolean {
+  if (at > 0) history.back();
+  else if (covers.length) covers.at(-1)!.close();
+  else if (here !== '/' && here !== '/staff') void go('/', { replace: true });
+  else return false;
+  return true;
+}
+
 /** Changes ?q=… of the open page without adding to the history. */
 export function setQuery(changes: Record<string, string | null | undefined>) {
   const url = new URL(location.href);

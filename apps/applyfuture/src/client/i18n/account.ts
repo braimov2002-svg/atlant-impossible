@@ -30,7 +30,7 @@ export const account = dict({
   google: ['Google orqali davom etish', 'Продолжить с Google', 'Continue with Google'],
   or: ['yoki email bilan', 'или с почтой и паролем', 'or with your email'],
   google_away: ['Brauzeringizda Google ochildi', 'Google открылся в вашем браузере', 'Google has opened in your browser'],
-  google_away_text: ["Hisobingizni o'sha yerda tanlang. Keyin dasturning o'zi davom etadi.", 'Выберите там свой аккаунт. Дальше программа продолжит сама.', 'Choose your account there. The program then goes on by itself.'],
+  google_away_text: ["Hisobingizni o'sha yerda tanlang. Keyin ApplyFuture o'zi davom etadi.", 'Выберите там свой аккаунт. Дальше ApplyFuture продолжит сам.', 'Choose your account there. ApplyFuture then goes on by itself.'],
   google_again: ['Brauzerni qayta ochish', 'Открыть браузер ещё раз', 'Open the browser again'],
   google_apart: ['Google yangi oynada ochiladi. Kirganingizdan keyin shu oynaga qayting.', 'Google откроется в новом окне. После входа вернитесь в это.', 'Google opens in a new window. Come back to this one when you are in.'],
 
@@ -105,14 +105,14 @@ export const account = dict({
   setup_over_text: ["Administrator hisobi bor bo'lsa, kiring. Hali yo'q bo'lsa, serverda o'rnatish kodi (SETUP_CODE) berilmagan.", 'Если аккаунт администратора есть, войдите. Если его ещё нет, на сервере не задан код установки (SETUP_CODE).', 'If there is an administrator account, sign in. If there is none yet, the server has no set-up code (SETUP_CODE).'],
 
   // back from the browser to the program
-  desk_title: ['Dasturga qayting', 'Вернитесь в программу', 'Go back to the program'],
-  desk_text: ["Google orqali kirdingiz. Brauzer ApplyFuture dasturini ochishga ruxsat so'rasa, rozi bo'ling.", 'Вы вошли через Google. Если браузер спросит, открыть ли ApplyFuture, согласитесь.', 'You are signed in with Google. If the browser asks whether to open ApplyFuture, say yes.'],
+  desk_title: ['ApplyFuture ilovasiga qayting', 'Вернитесь в приложение ApplyFuture', 'Go back to the ApplyFuture app'],
+  desk_text: ["Google orqali kirdingiz. Brauzer ApplyFuture ilovasini ochishga ruxsat so'rasa, rozi bo'ling.", 'Вы вошли через Google. Если браузер спросит, открыть ли ApplyFuture, согласитесь.', 'You are signed in with Google. If the browser asks whether to open ApplyFuture, say yes.'],
   desk_bad: ["Google orqali kirib bo'lmadi", 'Не удалось войти через Google', 'Signing in with Google did not work'],
-  desk_btn: ['Dasturni ochish', 'Открыть программу', 'Open the program'],
-  desk_close: ["Dastur ochilgach, bu sahifani yopsangiz bo'ladi.", 'Когда программа откроется, эту страницу можно закрыть.', 'Once the program is open, you can close this page.'],
-  desk_late: ['Tugma ikki daqiqa ishlaydi. Kechiksangiz, dasturda Google tugmasini yana bosing.', 'Кнопка действует две минуты. Если не успели, нажмите в программе кнопку Google ещё раз.', 'The button works for two minutes. If you are too late, press the Google button in the program again.'],
-  desk_none: ['Kirishni dasturdan boshlang', 'Начните вход в программе', 'Start in the program'],
-  desk_none_text: ["Bu sahifa ApplyFuture dasturiga Google orqali kirganda o'zi ochiladi. Dasturni ochib, Google tugmasini bosing.", 'Эта страница открывается сама, когда вы входите в программу ApplyFuture через Google. Откройте программу и нажмите кнопку Google.', 'This page opens by itself when you sign in to the ApplyFuture program with Google. Open the program and press the Google button.'],
+  desk_btn: ['Ilovani ochish', 'Открыть приложение', 'Open the app'],
+  desk_close: ["Ilova ochilgach, bu sahifani yopsangiz bo'ladi.", 'Когда приложение откроется, эту страницу можно закрыть.', 'Once the app is open, you can close this page.'],
+  desk_late: ['Tugma ikki daqiqa ishlaydi. Kechiksangiz, ilovada Google tugmasini yana bosing.', 'Кнопка действует две минуты. Если не успели, нажмите в приложении кнопку Google ещё раз.', 'The button works for two minutes. If you are too late, press the Google button in the app again.'],
+  desk_none: ['Kirishni ilovadan boshlang', 'Начните вход в приложении', 'Start in the app'],
+  desk_none_text: ["Bu sahifa ApplyFuture ilovasiga Google orqali kirganda o'zi ochiladi. Ilovani ochib, Google tugmasini bosing.", 'Эта страница открывается сама, когда вы входите в приложение ApplyFuture через Google. Откройте приложение и нажмите кнопку Google.', 'This page opens by itself when you sign in to the ApplyFuture app with Google. Open the app and press the Google button.'],
   desk_here: ['Brauzerda davom etish', 'Продолжить в браузере', 'Go on in the browser'],
 
   // before the first use

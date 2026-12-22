@@ -1,14 +1,14 @@
 // Signing in with Google. These addresses are opened by the browser itself, not by our
 // screens, so whatever goes wrong ends on the sign-in page and never as bare JSON.
-// The desktop program sends the person to their usual browser; that browser hands the
-// sign-in back to the program with a code only the program can use.
+// The desktop program and the phone app send the person to their usual browser; that
+// browser hands the sign-in back to them with a code only they can use.
 import { deleteCookie, getCookie, setCookie } from 'hono/cookie';
 import { LANGS, type Lang } from '../shared/names';
 import { CONSENT_VERSION, type Role } from '../shared/types';
 import { makeLink, takeLink } from './accounts';
-import { startSession, validEmail } from './auth';
+import { phoneOrigin, startSession, validEmail, welcome } from './auth';
 import { fromBase64Url, fromHex, randomToken, sha256, toBase64Url } from './crypto';
-import { bad, first, parse, run, stmt, text, type Bindings, type Ctx } from './db';
+import { bad, body, first, parse, run, stmt, text, type Bindings, type Ctx } from './db';
 import { findText } from './people';
 
 const PATH = '/api/auth/google';
@@ -20,7 +20,7 @@ interface Trip {
   nonce: string;
   next: string;
   lang: Lang;
-  /** The desktop program's challenge, or ''. */
+  /** The challenge of the desktop program or the phone app, or ''. */
   desktop: string;
 }
 interface Account {
@@ -170,16 +170,20 @@ export async function googleCallback(c: Ctx) {
   }
 }
 
+/** The account behind a code from the browser, for whoever has the verifier that belongs to it. */
+async function handedOver(db: D1Database, code: unknown, verifier: unknown): Promise<Account | null> {
+  const link = await takeLink(db, 'desktop', code, await challengeOf(text(verifier)));
+  return link && (await first<Account>(db, 'SELECT id, role, active, consent_version FROM users WHERE id = ? AND active = 1', link.user_id));
+}
+
 /** The desktop program's own window comes here with the code from the browser, and the verifier and the page it kept to itself. */
 export async function desktopLogin(c: Ctx) {
   // Anybody can make such an address for their own account and send it around; whoever opened it
   // would put their papers there. Only the program can add a header (apps/applyfuture-desktop/main.cjs).
   if (!c.req.header('x-applyfuture-desktop')) return failed(c, 'google_failed');
   try {
-    const { code, verifier = '', next } = c.req.query();
-    const db = c.env.DB;
-    const link = await takeLink(db, 'desktop', code, await challengeOf(verifier));
-    const u = link && (await first<Account>(db, 'SELECT id, role, active, consent_version FROM users WHERE id = ? AND active = 1', link.user_id));
+    const { code, verifier, next } = c.req.query();
+    const u = await handedOver(c.env.DB, code, verifier);
     if (!u) return failed(c, 'google_failed');
     await startSession(c, u);
     return c.redirect(onwards(u, localPath(next)));
@@ -187,4 +191,14 @@ export async function desktopLogin(c: Ctx) {
     console.error('desktop', err);
     return failed(c, 'google_failed');
   }
+}
+
+/** The phone app asks for the same with a call of its own, and is told which page comes first. */
+export async function phoneLogin(c: Ctx) {
+  // As above: no page may put its visitor into somebody else's account.
+  if (!phoneOrigin(c)) bad('forbidden', 403);
+  const { code, verifier, next } = await body(c);
+  const u = await handedOver(c.env.DB, code, verifier);
+  if (!u || !(await startSession(c, u))) return bad('google_failed');
+  return welcome(c, { next: onwards(u, localPath(next)) });
 }

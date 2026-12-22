@@ -115,7 +115,7 @@
       "majors": [
         "Electrical Engineering and Information Technology",
         "Biochemistry",
-        "Mathematics"
+        "Engineering Science (German and English)"
       ],
       "tuition": {
         "min": 2300,
@@ -380,16 +380,12 @@
       "fields": [
         "it",
         "engineering",
-        "business",
-        "science"
+        "business"
       ],
       "majors": [
         "Informatics",
         "Data Engineering and Analytics",
-        "AI in Biomedicine",
         "Management",
-        "Management and Technology",
-        "Mathematics",
         "Communications and Electronics Engineering",
         "Power Engineering"
       ],

@@ -10,11 +10,14 @@ import applications from './routes/applications';
 import auth from './routes/auth';
 import catalog from './routes/catalog';
 import documents from './routes/documents';
+import favorites from './routes/favorites';
 import letters from './routes/letters';
 import messages from './routes/messages';
 import notifications from './routes/notifications';
 import profile from './routes/profile';
+import requests, { staffRequests } from './routes/requests';
 import staff from './routes/staff';
+import universities from './routes/universities';
 
 export const app = new Hono<Env>().basePath('/api');
 
@@ -35,8 +38,12 @@ app.use(signedIn, agreed);
 app.route('/profile', profile);
 app.route('/documents', documents);
 app.route('/applications', applications);
+app.route('/favorites', favorites);
+app.route('/requests', requests);
 app.route('/messages', messages);
+app.route('/staff/requests', staffRequests);
 app.route('/staff', staff);
+app.route('/admin', universities); // /admin/universities, /admin/catalog
 app.route('/admin', admin);
 app.route('/', letters);
 app.route('/', notifications);

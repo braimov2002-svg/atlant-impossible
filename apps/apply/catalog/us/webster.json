@@ -50,10 +50,11 @@
         {
           "type": "school_transcript",
           "required": true,
+          "translate": ["en"],
           "note": {
-            "uz": "Magistraturada tasdiqlangan inglizcha tarjima so'raladi. Bakalavr uchun tarjima qoidasini Websterdan aniqlashtiring.",
-            "ru": "Для магистратуры нужен заверенный перевод на английский. Правило для бакалавриата уточните в Webster.",
-            "en": "For a master's, a certified English translation is required. Ask Webster about the rule for a bachelor's."
+            "uz": "Maktabdan rasmiy nusxa. Inglizcha tarjimasi tasdiqlangan bo'lishi kerak.",
+            "ru": "Официальный экземпляр от школы. Перевод на английский должен быть заверен.",
+            "en": "An official copy from the school. The English translation must be certified."
           }
         },
         { "type": "language_cert", "required": true },
@@ -81,9 +82,9 @@
         "en": "International Academic Scholarship for international students: based on grades, an application and an essay, for the whole programme. Apply by 1 March."
       },
       "notes": {
-        "uz": "Narx semestriga 13–18 kredit uchun; Konservatoriya yo'nalishlari 38 780 dollar. F-1 vizasi bilan keladiganlar 6 500 dollar depozit to'laydi, u qaytarilmaydi. Ko'pincha o'rtacha bahosi 3.0 (Amerikaning 4 ballik tizimida) bo'lganlar qabul qilinadi, 2.5 dan boshlab ham jiddiy ko'rib chiqiladi. Hisobda ko'rsatiladigan pul: 33 360 o'qish, 13 000 yashash, 1 249 sug'urta.",
-        "ru": "Цена — за 13–18 кредитов в семестр; программы Консерватории стоят 38 780 долларов. Студенты с визой F-1 платят депозит 6 500 долларов, он не возвращается. Чаще всего принимают со средним баллом 3.0 (по американской 4-балльной шкале), от 2.5 тоже серьёзно рассматривают. Сумма на счёте: 33 360 учёба, 13 000 жизнь, 1 249 страховка.",
-        "en": "The price is for 13–18 credits a semester; Conservatory programmes cost $38,780. F-1 students pay a $6,500 deposit that is not refunded. Those most likely to get in have an average of 3.0 (on the US 4-point scale); from 2.5 you are still seriously considered. Money to show: $33,360 tuition, $13,000 living, $1,249 insurance."
+        "uz": "Narx bir o'quv yili uchun, har semestr 13–18 kredit olganda; Konservatoriya yo'nalishlari yiliga 38 780 dollar. F-1 vizasi bilan keladiganlar 6 500 dollar depozit to'laydi, u qaytarilmaydi. Ko'pincha o'rtacha bahosi 3.0 (Amerikaning 4 ballik tizimida) bo'lganlar qabul qilinadi, 2.5 dan boshlab ham jiddiy ko'rib chiqiladi. Hisobda ko'rsatiladigan pul: 33 360 o'qish, 13 000 yashash, 1 249 sug'urta.",
+        "ru": "Цена — за учебный год, если брать 13–18 кредитов в семестр; программы Консерватории — 38 780 долларов в год. Студенты с визой F-1 платят депозит 6 500 долларов, он не возвращается. Чаще всего принимают со средним баллом 3.0 (по американской 4-балльной шкале), от 2.5 тоже серьёзно рассматривают. Сумма на счёте: 33 360 учёба, 13 000 жизнь, 1 249 страховка.",
+        "en": "The price is for an academic year with 13–18 credits each semester; Conservatory programmes cost $38,780 a year. F-1 students pay a $6,500 deposit that is not refunded. Those most likely to get in have an average of 3.0 (on the US 4-point scale); from 2.5 you are still seriously considered. Money to show: $33,360 tuition, $13,000 living, $1,249 insurance."
       },
       "confidence": "official"
     },
@@ -157,9 +158,9 @@
       "interview": "",
       "scholarship": null,
       "notes": {
-        "uz": "Bakalavr bahosi 4.0 dan kamida 2.5; chet el diplomidagi bahoni Webster o'zi hisoblaydi. F-1 vizasi bilan keladiganlar 6 500 dollar depozit to'laydi, u qaytarilmaydi.",
-        "ru": "Средний балл бакалавриата не ниже 2.5 из 4.0; оценки иностранного диплома Webster пересчитывает сам. Студенты с визой F-1 платят депозит 6 500 долларов, он не возвращается.",
-        "en": "Bachelor's average of at least 2.5 of 4.0; Webster converts the grades of a foreign diploma itself. F-1 students pay a $6,500 deposit that is not refunded."
+        "uz": "Bakalavrda o'rtacha baho kamida 2.5 (Amerikaning 4 ballik tizimida); chet el diplomidagi bahoni Webster o'zi hisoblaydi. F-1 vizasi bilan keladiganlar 6 500 dollar depozit to'laydi, u qaytarilmaydi.",
+        "ru": "Средний балл бакалавриата не ниже 2.5 (по американской 4-балльной шкале); оценки иностранного диплома Webster пересчитывает сам. Студенты с визой F-1 платят депозит 6 500 долларов, он не возвращается.",
+        "en": "Bachelor's average of at least 2.5 (on the US 4-point scale); Webster converts the grades of a foreign diploma itself. F-1 students pay a $6,500 deposit that is not refunded."
       },
       "confidence": "official"
     }

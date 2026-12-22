@@ -176,6 +176,7 @@ CREATE TABLE applications (
 -- The same programme and start once, unless the earlier try is closed.
 CREATE UNIQUE INDEX applications_once ON applications(user_id, university_id, program_code, term)
   WHERE status NOT IN ('withdrawn', 'rejected', 'declined');
+CREATE INDEX applications_user ON applications(user_id, updated_at);
 CREATE INDEX applications_status ON applications(status, send_by);
 CREATE INDEX applications_staff ON applications(staff_id, status);
 CREATE INDEX applications_university ON applications(university_id, status);

@@ -63,7 +63,7 @@ app.get('/', async (c) => {
       version, rates, rates_on, rules, places: unis,
       countries: (countries.results as Record<string, string & number & null>[]).map((k): CountryInfo => ({
         code: k.code, name: { uz: k.name_uz, ru: k.name_ru, en: k.name_en }, currency: k.currency as CountryInfo['currency'], zone: k.time_zone, state: k.state as unknown as CountryInfo['state'],
-        list: k.list_url && k.list_count !== null ? { name: k.list_name, url: k.list_url, count: k.list_count, at: k.list_checked_at ?? '' } : null,
+        list: k.list_url && k.list_count !== null && k.list_checked_at ? { name: k.list_name, url: k.list_url, count: k.list_count, at: k.list_checked_at } : null,
         entered: unis.filter((u) => u.country === k.code).length,
         ...compileVisa(
           (visa.results as FactDb[]).filter((r) => r.country === k.code).map((r) => ({ id: r.id, row: fromColumns('country_visa_rules', r), state: r.state, source_id: r.source_id, checked_at: r.checked_at, replaces_id: r.replaces_id })),

@@ -349,19 +349,19 @@
       "code": "bachelor-ko-topik5",
       "level": "bachelor",
       "name": {
-        "uz": "Bakalavr, koreys tilida (TOPIK 5 so'raydigan yo'nalishlar)",
-        "ru": "Бакалавриат на корейском языке (факультеты, где нужен TOPIK 5)",
-        "en": "Bachelor's, Korean track (departments that ask for TOPIK 5)"
+        "uz": "Bakalavr: TOPIK 5 so'raydigan yo'nalishlar (koreys tilida)",
+        "ru": "Бакалавриат: факультеты с TOPIK 5 (на корейском)",
+        "en": "Bachelor's: departments that ask for TOPIK 5 (in Korean)"
       },
       "teach": [
         "ko"
       ],
       "fields": [
         "business",
-        "engineering",
         "health",
+        "media",
         "social",
-        "media"
+        "engineering"
       ],
       "majors": [
         "Business Administration",
@@ -392,9 +392,9 @@
       ],
       "tests_required": true,
       "tests_note": {
-        "uz": "Ayrim yo'nalishlar TOPIK 5 so'raydi: biznes boshqaruvi, hamshiralik, media, psixologiya, ijtimoiy ish, materialshunoslik va boshqalar. Qo'llanmada til talabini keyinroq bajaradiganlar uchun shartli qabul ham tilga olingan, shartlarini so'rang.",
-        "ru": "Некоторые факультеты требуют TOPIK 5: бизнес-администрирование, сестринское дело, медиа, психология, социальная работа, материаловедение и другие. В руководстве упомянуто и условное зачисление для тех, кто выполнит языковое требование позже; условия уточните.",
-        "en": "Some departments ask for TOPIK 5: business administration, nursing, media, psychology, social welfare, materials science and others. The guide also mentions conditional admission for those who meet the language requirement later; ask for the terms."
+        "uz": "TOPIK 3 yoki universitetning til markazida 3-darajani tugatganlik hujjati. Ayrim yo'nalishlar TOPIK 5 so'raydi: biznes boshqaruvi, hamshiralik, media, psixologiya, ijtimoiy ish, materialshunoslik va boshqalar. Qo'llanmada til talabini keyinroq bajaradiganlar uchun shartli qabul ham tilga olingan, shartlarini so'rang.",
+        "ru": "TOPIK 3 или окончание 3-го уровня в языковом центре университета. Некоторые факультеты требуют TOPIK 5: бизнес-администрирование, сестринское дело, медиа, психология, социальная работа, материаловедение и другие. В руководстве упомянуто и условное зачисление для тех, кто выполнит языковое требование позже; условия уточните.",
+        "en": "TOPIK 3, or level 3 completed at the university's language institute. Some departments ask for TOPIK 5: business administration, nursing, media, psychology, social welfare, materials science and others. The guide also mentions conditional admission for those who meet the language requirement later; ask for the terms."
       },
       "funds": {
         "amount": 16000000,
@@ -706,6 +706,7 @@
         "en"
       ],
       "fields": [
+        "business",
         "engineering",
         "humanities",
         "social"
@@ -747,112 +748,6 @@
         "uz": "TOPIK yoki ingliz tili sertifikatidan bittasi yetadi. Ayrim kafedralar ko'proq so'raydi, masalan biznes boshqaruvi TOPIK 5.",
         "ru": "Достаточно одного: TOPIK или сертификат по английскому. Некоторые кафедры требуют больше, например бизнес-администрирование — TOPIK 5.",
         "en": "One is enough: TOPIK or an English certificate. Some departments ask for more, for example business administration asks for TOPIK 5."
-      },
-      "funds": null,
-      "docs": [
-        {
-          "type": "application_form",
-          "required": true
-        },
-        {
-          "type": "uni_diploma",
-          "required": true,
-          "apostille": true,
-          "note": {
-            "uz": "Notarial tarjimasi bilan.",
-            "ru": "С нотариальным переводом.",
-            "en": "With a notarised translation."
-          },
-          "translate": [
-            "ko",
-            "en"
-          ]
-        },
-        {
-          "type": "uni_transcript",
-          "required": true,
-          "apostille": true,
-          "note": {
-            "uz": "Notarial tarjimasi bilan.",
-            "ru": "С нотариальным переводом.",
-            "en": "With a notarised translation."
-          },
-          "translate": [
-            "ko",
-            "en"
-          ]
-        },
-        {
-          "type": "language_cert",
-          "required": true
-        }
-      ],
-      "intakes": [
-        {
-          "term": "2027-03",
-          "open": "2026-10-12",
-          "close": "2026-10-23",
-          "docs_by": "2026-11-06",
-          "result": null,
-          "start": null,
-          "sure": true
-        }
-      ],
-      "result_weeks": null,
-      "method": "portal",
-      "apply_url": "https://go.pusan.ac.kr/graduate/main/grad_main.asp",
-      "interview": "",
-      "scholarship": {
-        "uz": "2026-yil bahorgi qo'llanmaga ko'ra TOPIK 4 va undan yuqori bo'lsa, o'qish haqining yarmi qoplanadi.",
-        "ru": "По руководству на весну 2026 года при TOPIK 4 и выше покрывают половину платы за учёбу.",
-        "en": "According to the spring 2026 guide, TOPIK 4 or higher covers half of the tuition."
-      },
-      "notes": {
-        "uz": "Birinchi semestrda yana 181 000 von kirish to'lovi bor. Narx: gumanitar va ijtimoiy yo'nalishlar 2 652 000 von, muhandislik 3 799 000 von. Boshqa fakultetlar narxini va hujjatlarning to'liq ro'yxatini qo'llanmadan tekshiring. Til talablari 2026-yil bahorgi qo'llanmadan.",
-        "ru": "В первом семестре добавляется вступительный взнос 181 000 вон. Цена: гуманитарные и социальные – 2 652 000 вон, инженерные – 3 799 000 вон. Цену других факультетов и полный список документов смотрите в руководстве. Языковые требования взяты из руководства на весну 2026 года.",
-        "en": "The first semester adds an admission fee of KRW 181,000. Price: humanities and social sciences KRW 2,652,000, engineering KRW 3,799,000. See the guide for the prices of other colleges and the full list of documents. The language requirements are from the spring 2026 guide."
-      },
-      "confidence": "official"
-    },
-    {
-      "code": "master-business",
-      "level": "master",
-      "name": {
-        "uz": "Magistratura: biznes boshqaruvi",
-        "ru": "Магистратура: бизнес-администрирование",
-        "en": "Master's: Business Administration"
-      },
-      "teach": [
-        "ko",
-        "en"
-      ],
-      "fields": [
-        "business"
-      ],
-      "majors": [
-        "Business Administration"
-      ],
-      "tuition": {
-        "min": 2652000,
-        "max": 3799000,
-        "currency": "KRW",
-        "per": "semester",
-        "year": 2026
-      },
-      "months": null,
-      "fee": null,
-      "min_grade": null,
-      "tests": [
-        {
-          "test": "topik",
-          "min": 5
-        }
-      ],
-      "tests_required": true,
-      "tests_note": {
-        "uz": "Ayrim kafedralar ko'proq so'raydi, masalan biznes boshqaruvi TOPIK 5.",
-        "ru": "Некоторые кафедры требуют больше, например бизнес-администрирование — TOPIK 5.",
-        "en": "Some departments ask for more, for example business administration asks for TOPIK 5."
       },
       "funds": null,
       "docs": [

@@ -89,14 +89,7 @@
       },
       "school_years": 12,
       "funds": null,
-      "docs": [
-        {
-          "type": "school_diploma",
-          "required": true,
-          "apostille": true,
-          "original": "after"
-        }
-      ],
+      "docs": [],
       "intakes": [
         {
           "term": "2027-03",
@@ -162,14 +155,7 @@
       "tests_note": null,
       "school_years": 12,
       "funds": null,
-      "docs": [
-        {
-          "type": "school_diploma",
-          "required": true,
-          "apostille": true,
-          "original": "after"
-        }
-      ],
+      "docs": [],
       "intakes": [
         {
           "term": "2027-03",

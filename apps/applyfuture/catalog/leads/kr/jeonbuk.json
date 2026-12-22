@@ -1,0 +1,2125 @@
+{
+  "slug": "jeonbuk",
+  "name": "Jeonbuk National University",
+  "name_local": "전북대학교",
+  "country": "KR",
+  "city": "Jeonju",
+  "kind": "public",
+  "website": "https://www.jbnu.ac.kr",
+  "aliases": [
+    "jeonbuk",
+    "jeonbuk universiteti",
+    "jeonbuk milliy universiteti",
+    "jeonbuk national",
+    "jeonbuk national university",
+    "jbnu",
+    "chonbuk",
+    "chonbuk universiteti",
+    "chonbuk national university",
+    "jonbuk",
+    "cheonbuk",
+    "чонбук",
+    "чонбук университети",
+    "чонбук миллий университети",
+    "жонбук",
+    "джонбук",
+    "чонбукский национальный университет",
+    "университет чонбук",
+    "전북",
+    "전북대",
+    "전북대학교"
+  ],
+  "qs_rank": null,
+  "about": {
+    "uz": "Janubiy Koreyaning janubi-g'arbidagi Jeonju shahridagi davlat (milliy) universiteti. Namwon shahrida ham kampusi bor (Namwon Glocal Campus). Ilgari nomi inglizcha Chonbuk deb yozilgan.",
+    "ru": "Государственный (национальный) университет в городе Чонджу на юго-западе Южной Кореи. Есть кампус и в городе Намвон (Namwon Glocal Campus). Раньше по-английски название писали Chonbuk.",
+    "en": "A national (state) university in Jeonju, in the southwest of South Korea, with a campus in Namwon as well (Namwon Glocal Campus). Its English name used to be written Chonbuk."
+  },
+  "accept": {
+    "high": false
+  },
+  "sources": [
+    {
+      "url": "https://ioffice.jbnu.ac.kr/bbs/ioffice/5310/359972/download.do",
+      "title": "2027학년도 전기 학부 외국인특별전형 모집요강: undergraduate guide for the March 2027 start (Korean PDF, September 2026; this text prevails)",
+      "official": true
+    },
+    {
+      "url": "https://ioffice.jbnu.ac.kr/bbs/ioffice/5310/359969/download.do",
+      "title": "2027 Spring, Undergraduate Admission Guidelines for International Students (English PDF, September 2026)",
+      "official": true
+    },
+    {
+      "url": "https://ioffice.jbnu.ac.kr/bbs/ioffice/5310/401304/artclView.do",
+      "title": "2027 Spring Semester Undergraduate Admission: notice with both rounds and the link to the form",
+      "official": true
+    },
+    {
+      "url": "https://ioffice.jbnu.ac.kr/ioffice/32603/subview.do",
+      "title": "Office of International Affairs: undergraduate admission, English page",
+      "official": true
+    },
+    {
+      "url": "https://ioffice.jbnu.ac.kr/ioffice/31621/subview.do",
+      "title": "Office of International Affairs: announcements (guides, interview days, results)",
+      "official": true
+    },
+    {
+      "url": "https://ioffice.jbnu.ac.kr/ioffice/22306/subview.do",
+      "title": "Scholarships for undergraduates and graduates, with shares of the tuition and the housing support",
+      "official": true
+    },
+    {
+      "url": "https://ioffice.jbnu.ac.kr/bbs/ioffice/5310/346191/download.do",
+      "title": "2026학년도 후기 학부 외국인특별전형 모집요강 (PDF): autumn 2026, the dates we moved to September 2027",
+      "official": true
+    },
+    {
+      "url": "https://ioffice.jbnu.ac.kr/bbs/ioffice/5310/377231/artclView.do",
+      "title": "Notice of 12 December 2025: last year's 3rd round for the Namwon campus",
+      "official": true
+    },
+    {
+      "url": "https://ioffice.jbnu.ac.kr/ioffice/32606/subview.do",
+      "title": "Office of International Affairs: graduate admission, English page with the link to the form",
+      "official": true
+    },
+    {
+      "url": "https://ioffice.jbnu.ac.kr/bbs/ioffice/5310/401183/artclView.do",
+      "title": "2027 Spring Semester Graduate School Admission Guide: notice with the timetable",
+      "official": true
+    },
+    {
+      "url": "https://ioffice.jbnu.ac.kr/bbs/ioffice/5310/362658/download.do",
+      "title": "2027 Spring Semester Graduate School Admission Guide for International Students (English PDF)",
+      "official": true
+    },
+    {
+      "url": "https://ioffice.jbnu.ac.kr/bbs/ioffice/5310/362657/download.do",
+      "title": "2027학년도 전기 대학원 외국인 특별전형 모집요강 (Korean PDF, October 2026; this text prevails)",
+      "official": true
+    },
+    {
+      "url": "https://wz3.jbnu.ac.kr/lec_korean/10898/subview.do",
+      "title": "한국어학당, 교육과정 (Korean language course: terms, levels, price; no year given)",
+      "official": true
+    },
+    {
+      "url": "https://wz3.jbnu.ac.kr/lec_korean/index.do",
+      "title": "한국어학당 (notice of 9 September 2026: the price and application fee go up from spring 2027)",
+      "official": true
+    },
+    {
+      "url": "https://top.jbnu.ac.kr/lec_korean/10899/subview.do",
+      "title": "한국어학당, 입학신청 (Korean language course: how to apply, payment, level test)",
+      "official": true
+    },
+    {
+      "url": "https://ioffice.jbnu.ac.kr/bbs/ioffice/5310/392072/artclView.do",
+      "title": "Master's results for autumn 2026, 1st round: 22 May 2026 (moved to September 2027)",
+      "official": true
+    },
+    {
+      "url": "https://ioffice.jbnu.ac.kr/bbs/ioffice/5310/395623/artclView.do",
+      "title": "Master's results for autumn 2026, 2nd round: 7 July 2026 (moved to September 2027)",
+      "official": true
+    },
+    {
+      "url": "https://ioffice.jbnu.ac.kr/bbs/ioffice/5310/390057/artclView.do",
+      "title": "Master's interviews for autumn 2026, 1st round: 7-8 May 2026",
+      "official": true
+    },
+    {
+      "url": "https://ioffice.jbnu.ac.kr/bbs/ioffice/5310/393708/artclView.do",
+      "title": "Master's interviews for autumn 2026, 2nd round: 16-17 June 2026",
+      "official": true
+    },
+    {
+      "url": "https://ioffice.jbnu.ac.kr/bbs/ioffice/5310/395650/artclView.do",
+      "title": "Bachelor's results for autumn 2026, 2nd round: 7 July 2026 (moved to September 2027)",
+      "official": true
+    }
+  ],
+  "checked_at": "2026-12-22",
+  "programs": [
+    {
+      "code": "bachelor-ko",
+      "level": "bachelor",
+      "name": {
+        "uz": "Bakalavr, koreys tilida (Jeonju kampusi)",
+        "ru": "Бакалавриат на корейском языке (кампус Чонджу)",
+        "en": "Bachelor's, Korean track (Jeonju campus)"
+      },
+      "teach": [
+        "ko"
+      ],
+      "fields": [
+        "engineering",
+        "it",
+        "architecture",
+        "business",
+        "social",
+        "media",
+        "humanities",
+        "languages",
+        "science",
+        "agriculture",
+        "design",
+        "sport"
+      ],
+      "majors": [
+        "Architectural Engineering",
+        "Architecture",
+        "Mechanical Engineering",
+        "Mechanical Design Engineering",
+        "Nano-bio Mechanical System Engineering",
+        "Mechanical System Engineering",
+        "Urban Engineering",
+        "Biomedical Engineering",
+        "Industrial and Information Systems Engineering",
+        "IT Convergence Mechatronics Engineering (years 3-4 at the Saemangeum campus)",
+        "IT Applied System Engineering",
+        "Environmental Engineering",
+        "Software Engineering",
+        "Information Materials Engineering",
+        "Business Administration",
+        "Economics",
+        "International Trade",
+        "Accounting",
+        "Agricultural Economics",
+        "Agri-Food Marketing",
+        "Plant Medicine",
+        "Animal Biotechnology",
+        "Wood Science & Technology",
+        "Forest Environmental Science",
+        "Bioenvironmental Chemistry",
+        "Food Science & Technology",
+        "Horticulture",
+        "Crop Science and Biotechnology",
+        "Landscape Architecture",
+        "Rural Construction Engineering",
+        "Smart Farm",
+        "Social Welfare",
+        "Sociology",
+        "Media and Communication Studies",
+        "Psychology",
+        "Political Science & Diplomacy",
+        "Public Administration",
+        "Child Studies",
+        "Fashion",
+        "Housing Environmental Design",
+        "Dance",
+        "Industrial Design",
+        "Music",
+        "Korean Traditional Music",
+        "Archaeology and Cultural Anthropology",
+        "Korean Language & Literature",
+        "German Studies",
+        "Library and Information Science",
+        "Spanish & Latin American Studies",
+        "English Language and Literature",
+        "Japanese Studies",
+        "Chinese Language & Literature",
+        "Philosophy",
+        "French and African Studies",
+        "Science Studies",
+        "Molecular Biology",
+        "Life Sciences",
+        "Statistics",
+        "Sports Science"
+      ],
+      "tuition": {
+        "min": 2016000,
+        "max": 2779000,
+        "currency": "KRW",
+        "per": "semester",
+        "year": 2026
+      },
+      "months": 48,
+      "fee": {
+        "amount": 80000,
+        "currency": "KRW"
+      },
+      "min_grade": null,
+      "tests": [
+        {
+          "test": "topik",
+          "min": 2
+        }
+      ],
+      "tests_required": false,
+      "tests_note": {
+        "uz": "TOPIK 2 (IBT ham), universitet o'z imtihonining 2-darajasi yoki Koreyadagi til kursining tugatilgan 4-darajasi. 2-daraja bilan kirganlar avval universitetning til kursida 2 semestr o'qiydi. San'at kolleji (musiqa va sanoat dizaynidan tashqari) koreyscha o'qiy oladiganlarni bularsiz ham oladi. TOPIK 4 bo'lmasa, diplom berilmaydi. Natija ariza kunida 2 yildan eski bo'lmasin.",
+        "ru": "TOPIK 2 (можно IBT), 2-й уровень экзамена самого университета или оконченный 4-й уровень курса корейского в Корее. С 2-м уровнем сначала 2 семестра на языковом курсе университета. Колледж искусств, кроме музыки и промдизайна, берёт и без этого, если сможете учиться на корейском. Без TOPIK 4 диплом не дают. Результат не старше 2 лет на день подачи.",
+        "en": "TOPIK 2 (IBT counts), level 2 in the university's own exam, or a finished level 4 of a Korean course in Korea. With level 2 you first spend 2 terms on the university's Korean course. The College of Arts, except Music and Industrial Design, also takes people without these who can study in Korean. No degree without TOPIK 4. Results no older than 2 years on the day you apply."
+      },
+      "school_years": null,
+      "funds": {
+        "amount": 16000000,
+        "currency": "KRW"
+      },
+      "docs": [
+        {
+          "type": "application_form",
+          "required": true,
+          "original": true,
+          "note": {
+            "uz": "UWAY'da to'ldiriladi, chop etib imzolanadi va boshqa hujjatlar bilan yuboriladi. Tavsiyanoma, motivatsion xat va o'quv rejasi kerak emas.",
+            "ru": "Заполняется на UWAY, распечатывается, подписывается и отправляется вместе с остальными бумагами. Мотивационное письмо и план учёбы не нужны.",
+            "en": "Filled in on UWAY, then printed, signed and sent with the other papers. No personal statement or study plan is needed."
+          }
+        },
+        {
+          "type": "sponsor_letter",
+          "required": true,
+          "original": true,
+          "note": {
+            "uz": "O'qish xarajatlarini to'lash majburiyati (유학경비부담서약서): onlayn arizadan keyin chop etiladi va imzolanadi.",
+            "ru": "Обязательство оплатить расходы на учёбу (유학경비부담서약서): распечатывается после онлайн-заявки и подписывается.",
+            "en": "A pledge to cover the cost of your studies (유학경비부담서약서): printed after the online application and signed."
+          }
+        },
+        {
+          "type": "consent_form",
+          "required": true,
+          "original": true,
+          "note": {
+            "uz": "Shaxsiy ma'lumotlardan foydalanishga rozilik: onlayn arizadan keyin chop etiladi va imzolanadi.",
+            "ru": "Согласие на использование личных данных: распечатывается после онлайн-заявки и подписывается.",
+            "en": "Consent to the use of your personal data: printed after the online application and signed."
+          }
+        },
+        {
+          "type": "school_diploma",
+          "required": true,
+          "apostille": true,
+          "translate": [
+            "ko",
+            "en"
+          ],
+          "original": true,
+          "note": {
+            "uz": "Apostil yoki konsullik tasdig'i bilan. Faqat bir marta beriladigan attestatning notarial nusxasi ham bo'ladi; asli o'qish boshlangach qaytariladi. Hali o'qiyotganlar avval ma'lumotnoma beradi, attestatni mart uchun 2027-yil 19-fevralgacha. Tarjima notarial bo'lmasa: 1-shakl va tarjimon diplomi.",
+            "ru": "С апостилем или консульским заверением. Если аттестат выдают один раз, подойдёт нотариальная копия; оригинал вернут после начала учёбы. Кто ещё учится, сначала сдаёт справку, а аттестат на март до 19 февраля 2027. Если перевод не нотариальный, нужны бланк № 1 и копия диплома переводчика.",
+            "en": "Apostille or consular confirmation. A diploma issued only once may go in as a notarised copy; an original is returned once classes begin. Still at school: first a certificate of expected graduation, for March the diploma by 19 February 2027. Translation not notarised: form 1, translator's diploma."
+          }
+        },
+        {
+          "type": "school_transcript",
+          "required": true,
+          "apostille": true,
+          "translate": [
+            "ko",
+            "en"
+          ],
+          "original": true,
+          "note": {
+            "uz": "Hamma yillar baholari. Onlayn arizaga ham yuklanadi. Qo'llanmaning koreyscha matni baholarga ham apostil so'raydi. Hali o'qiyotganlar hozirgi baholarini, bitirgach yakuniysini topshiradi.",
+            "ru": "Оценки за все годы. Загружаются и в онлайн-заявку. Корейский текст правил просит апостиль и на оценки. Кто ещё учится, сдаёт текущие оценки, а после выпуска итоговые.",
+            "en": "Grades for all years. Also uploaded in the online application. The Korean text of the guide asks for an apostille on the transcript too. Still at school: current grades now, the final ones after you finish."
+          }
+        },
+        {
+          "type": "birth_certificate",
+          "required": true,
+          "translate": [
+            "ko",
+            "en"
+          ],
+          "original": true,
+          "note": {
+            "uz": "Yoki oila tarkibi haqida ma'lumotnoma. Siz va ota-onangizning ismi, fuqaroligi va qarindoshligi ko'rinsin. Tarjima bilan asli yoki notarial nusxa. Vafot yoki ajrashish sabab qarindoshlikni isbotlab bo'lmasa, shuning hujjati ham kerak.",
+            "ru": "Или справка о составе семьи. Должны быть видны имена, гражданство и родство ваше и родителей. Оригинал с переводом или нотариальная копия. Если из-за смерти или развода родство не доказать, нужен документ об этом.",
+            "en": "Or a family relation certificate. It must show your and your parents' names, nationality and how you are related. The original with a translation or a notarised copy. If a death or divorce makes that impossible, a document proving it."
+          }
+        },
+        {
+          "type": "parents_passport",
+          "required": true,
+          "note": {
+            "uz": "Ota va onaning pasporti, pasporti bo'lmasa ID kartasi nusxasi. Ulardan biri Koreya fuqarosi bo'lsa, faqat butun maktabni Koreyadan tashqarida o'qiganlar topshira oladi: maktabning hamma bosqichi hujjatlari kerak, Koreyadagi boshqa universitetga ham topshirib bo'lmaydi.",
+            "ru": "Копии паспортов обоих родителей, а если паспорта нет, ID-карты. Если кто-то из родителей гражданин Кореи, подать можно, только если вся школа окончена за пределами Кореи: нужны документы за все ступени школы, и нельзя одновременно подавать в другой вуз Кореи.",
+            "en": "Copies of both parents' passports, or ID cards if they have none. If a parent is a Korean citizen, you can apply only if you did all your schooling outside Korea: papers for every stage of school are needed, and you may not apply to another university in Korea at the same time."
+          }
+        },
+        {
+          "type": "language_cert",
+          "required": true,
+          "original": true,
+          "note": {
+            "uz": "TOPIK, universitet o'z imtihoni yoki Koreyadagi til kursi hujjati, 2 yildan eski bo'lmasin. Imtihonga yozilgan bo'lsangiz, avval ro'yxatdan o'tganlik qog'ozini topshirib, natijani keyin yuborasiz.",
+            "ru": "TOPIK, результат экзамена университета или документ курса корейского в Корее, не старше 2 лет. Если вы записаны на экзамен, сначала сдают подтверждение записи, а результат присылают позже.",
+            "en": "TOPIK, the university's own exam or a paper from a Korean course in Korea, no older than 2 years. If you are registered for a test, hand in the registration slip first and send the score later."
+          }
+        },
+        {
+          "type": "bank_statement",
+          "required": true,
+          "original": true,
+          "later": true,
+          "note": {
+            "uz": "O'zingiz yoki ota-onangiz nomida kamida 16 mln von (taxminan 13 000 dollar), chet eldagi hisob ham bo'ladi. Topshirish kunidan oldingi 30 kun ichida olingan bo'lsin. Ariza bilan yoki qabuldan keyin, viza so'rashdan oldin topshiriladi. Koreyada yashayotganlardan o'z nomidagi Koreya hisobi so'raladi.",
+            "ru": "На ваше имя или имя родителя, не менее 16 млн вон (около 13 000 долларов), подойдёт и счёт за рубежом. Выдана не раньше чем за 30 дней до сдачи. Сдаётся с заявкой или после зачисления, до подачи на визу. Кто живёт в Корее, показывает свой корейский счёт.",
+            "en": "In your own or a parent's name, at least KRW 16 million (about $13,000); an account abroad is fine. Issued within the 30 days before you hand it in. With the application or after admission, before you apply for the visa. If you live in Korea, only a Korean account in your name counts."
+          }
+        },
+        {
+          "type": "passport",
+          "required": true,
+          "note": {
+            "uz": "Muddati o'tmagan pasport nusxasi. Koreya fuqaroligi bo'lganlar bu yo'l bilan topshira olmaydi.",
+            "ru": "Копия действующего паспорта. С корейским гражданством подать заявку этим путём нельзя.",
+            "en": "A copy of a valid passport. Korean citizens cannot apply this way."
+          }
+        },
+        {
+          "type": "photo",
+          "required": true,
+          "note": {
+            "uz": "Onlayn arizaga yuklanadi.",
+            "ru": "Загружается в онлайн-заявку.",
+            "en": "Uploaded in the online application."
+          }
+        },
+        {
+          "type": "portfolio",
+          "required": false,
+          "note": {
+            "uz": "Faqat san'at kollejiga (raqs, dizayn, musiqa, koreys musiqasi) topshirganlardan so'raladi. Topshiriqlar qo'llanmaning 5-betida.",
+            "ru": "Только для колледжа искусств (танец, дизайн, музыка, корейская музыка). Задания на странице 5 правил приёма.",
+            "en": "Only for the College of Arts (dance, design, music, Korean music). The tasks are on page 5 of the guide."
+          }
+        },
+        {
+          "type": "other",
+          "required": false,
+          "note": {
+            "uz": "Xorijliklarni ro'yxatga olish kartasining (ARC) nusxasi. Faqat Koreyada yashayotganlarga kerak.",
+            "ru": "Копия карты регистрации иностранца (ARC). Только для тех, кто уже живёт в Корее.",
+            "en": "A copy of your alien registration card (ARC). Only if you already live in Korea."
+          }
+        }
+      ],
+      "intakes": [
+        {
+          "term": "2027-03",
+          "open": "2026-09-21",
+          "close": "2026-10-02",
+          "docs_by": "2026-10-12",
+          "result": "2026-11-13",
+          "start": "2027-03-02",
+          "sure": true
+        },
+        {
+          "term": "2027-03",
+          "open": "2026-11-09",
+          "close": "2026-11-20",
+          "docs_by": "2026-11-27",
+          "result": "2027-01-06",
+          "start": "2027-03-02",
+          "sure": true
+        },
+        {
+          "term": "2027-09",
+          "open": "2027-04-01",
+          "close": "2027-04-15",
+          "docs_by": "2027-04-22",
+          "result": "2027-05-22",
+          "start": "2027-09-01",
+          "sure": false
+        },
+        {
+          "term": "2027-09",
+          "open": "2027-05-18",
+          "close": "2027-05-29",
+          "docs_by": "2027-06-05",
+          "result": "2027-07-07",
+          "start": "2027-09-01",
+          "sure": false
+        }
+      ],
+      "result_weeks": null,
+      "method": "portal",
+      "apply_url": "https://ipsi1.uwayapply.com/2027/foreign/jbnu/?CHA=2",
+      "interview": "yes",
+      "scholarship": {
+        "uz": "Faqat 1-semestrga: TOPIK 6 yoki IELTS 8 kontraktni to'liq, TOPIK 5 yoki IELTS 7.5 taxminan 40%, boshqa natija 15% kamaytiradi (mablag' yetsa). So'nggi 2 yilda shu universitet til kursida 2 semestr (TOPIK 3 bilan) o'qiganlarga 15%, 4 semestrga 40%. Mart uchun til natijasi 2026-yil 23-dekabrgacha, kurs hujjati 2027-yil 15-fevralgacha. Keyin baholarga qarab 15–100%. Saytda yangi talabalarga 1-yili har semestr turar joy uchun 650 000 von ham va'da qilingan.",
+        "ru": "Только на 1-й семестр: TOPIK 6 или IELTS 8 покрывает всю оплату, TOPIK 5 или IELTS 7.5 около 40%, другой результат около 15%, пока есть деньги. За 2 семестра курса корейского в этом университете за последние 2 года (с TOPIK 3) 15%, за 4 семестра 40%. На март результат сдают до 23 декабря 2026, документ курса до 15 февраля 2027. Дальше 15–100% по оценкам. На сайте обещают и 650 000 вон на жильё в каждом семестре 1-го года.",
+        "en": "For the 1st semester only: TOPIK 6 or IELTS 8 covers all tuition, TOPIK 5 or IELTS 7.5 about 40%, other scores about 15% while money lasts. 2 terms of this university's Korean course in the last 2 years (with TOPIK 3) give 15%, 4 terms 40%. For March: scores in by 23 December 2026, course papers by 15 February 2027. Later 15–100% by grades. The site also promises new students KRW 650,000 a semester for housing in year 1."
+      },
+      "notes": {
+        "uz": "Bir semestr narxi (2026-yil kuzi, 2027-yilda biroz o'zgarishi mumkin): gumanitar, ijtimoiy va biznes 2 016 000 von, tabiiy fanlar, qishloq xo'jaligi va turmush fanlari 2 529 000, muhandislik va dasturlash 2 704 000, san'at 2 779 000. Mart uchun ikkala bosqich yopilgan. Sentabr sanalari 2026-yildan ko'chirilgan. Oxirgi kuni ariza Toshkent vaqti bilan 13:00 da yopiladi. Asl hujjatlar pochta bilan boradi, kechiksa, skanini muddat ichida emailga yuboring. Suhbat onlayn yoki telefonda. O'tish bali 100 dan 60, shundan 40 tasi til uchun. Eksternat, uy va onlayn maktab hisobga olinmaydi.",
+        "ru": "Цена семестра (осень 2026, в 2027 может немного измениться): гуманитарные, социальные науки и бизнес 2 016 000 вон, естественные, аграрные и бытовые науки 2 529 000, инженерия и программирование 2 704 000, искусство 2 779 000. На март оба этапа закрыты. Даты сентября перенесены с 2026 года. В последний день заявки закрываются в 13:00 по Ташкенту. Оригиналы шлют почтой; если опаздывают, скан в срок на email. Собеседование онлайн или по телефону. Проходной балл 60 из 100, из них 40 за язык. Экстернат, домашняя и онлайн-школа не подходят.",
+        "en": "Price per semester (autumn 2026, may change a little in 2027): humanities, social sciences and business KRW 2,016,000; natural sciences, agriculture and human ecology 2,529,000; engineering and software 2,704,000; arts 2,779,000. Both March rounds are closed. The September dates are moved from 2026. On the last day the form closes at 13:00 Tashkent time. Originals go by post; if they are late, email scans in time. Interview online or by phone. You need 60 points of 100; 40 are for language. Exam-only, home or online schooling does not count."
+      },
+      "confidence": "official"
+    },
+    {
+      "code": "bachelor-ko-namwon",
+      "level": "bachelor",
+      "name": {
+        "uz": "Bakalavr, Namwon Glocal Campus, koreys tilida",
+        "ru": "Бакалавриат Namwon Glocal Campus, на корейском языке",
+        "en": "Bachelor's at Namwon Glocal Campus, in Korean"
+      },
+      "teach": [
+        "ko"
+      ],
+      "fields": [
+        "business",
+        "media",
+        "languages"
+      ],
+      "majors": [
+        "Glocal Commerce",
+        "K-Entertainment",
+        "Korean Language"
+      ],
+      "tuition": {
+        "min": 2016000,
+        "max": 2779000,
+        "currency": "KRW",
+        "per": "semester",
+        "year": 2026
+      },
+      "months": 48,
+      "fee": {
+        "amount": 80000,
+        "currency": "KRW"
+      },
+      "min_grade": null,
+      "tests": [
+        {
+          "test": "topik",
+          "min": 2
+        }
+      ],
+      "tests_required": false,
+      "tests_note": {
+        "uz": "Bittasi yetadi: TOPIK 2 (IBT ham), universitet o'z imtihonining 2-darajasi, Koreyadagi til kursining tugatilgan 3-darajasi, JBNU International Center'da 500 soat o'qilgani haqida hujjat yoki Sejong imtihonida (SKA) 311 ball. Jeonjudan farqi: qo'shimcha 2 semestr til kursi shart emas. TOPIK 4 bo'lmasa, diplom berilmaydi. Natija ariza kunida 2 yildan eski bo'lmasin.",
+        "ru": "Достаточно одного: TOPIK 2 (можно IBT), 2-й уровень экзамена университета, оконченный 3-й уровень курса корейского в Корее, документ о 500 часах в JBNU International Center или 311 баллов в тесте Седжон (SKA). В отличие от Чонджу, 2 семестра языкового курса не обязательны. Без TOPIK 4 диплом не дают. Результат не старше 2 лет на день подачи.",
+        "en": "One is enough: TOPIK 2 (IBT counts), level 2 in the university's own exam, a finished level 3 of a Korean course in Korea, a certificate of 500 hours at a JBNU International Center, or 311 points in the Sejong test (SKA). Unlike Jeonju, the 2 extra terms of Korean are not required. No degree without TOPIK 4. Results no older than 2 years on the day you apply."
+      },
+      "school_years": null,
+      "funds": {
+        "amount": 16000000,
+        "currency": "KRW"
+      },
+      "docs": [
+        {
+          "type": "application_form",
+          "required": true,
+          "original": true,
+          "note": {
+            "uz": "UWAY'da to'ldiriladi, chop etib imzolanadi va boshqa hujjatlar bilan yuboriladi. Tavsiyanoma, motivatsion xat va o'quv rejasi kerak emas.",
+            "ru": "Заполняется на UWAY, распечатывается, подписывается и отправляется вместе с остальными бумагами. Мотивационное письмо и план учёбы не нужны.",
+            "en": "Filled in on UWAY, then printed, signed and sent with the other papers. No personal statement or study plan is needed."
+          }
+        },
+        {
+          "type": "sponsor_letter",
+          "required": true,
+          "original": true,
+          "note": {
+            "uz": "O'qish xarajatlarini to'lash majburiyati (유학경비부담서약서): onlayn arizadan keyin chop etiladi va imzolanadi.",
+            "ru": "Обязательство оплатить расходы на учёбу (유학경비부담서약서): распечатывается после онлайн-заявки и подписывается.",
+            "en": "A pledge to cover the cost of your studies (유학경비부담서약서): printed after the online application and signed."
+          }
+        },
+        {
+          "type": "consent_form",
+          "required": true,
+          "original": true,
+          "note": {
+            "uz": "Shaxsiy ma'lumotlardan foydalanishga rozilik: onlayn arizadan keyin chop etiladi va imzolanadi.",
+            "ru": "Согласие на использование личных данных: распечатывается после онлайн-заявки и подписывается.",
+            "en": "Consent to the use of your personal data: printed after the online application and signed."
+          }
+        },
+        {
+          "type": "school_diploma",
+          "required": true,
+          "apostille": true,
+          "translate": [
+            "ko",
+            "en"
+          ],
+          "original": true,
+          "note": {
+            "uz": "Apostil yoki konsullik tasdig'i bilan. Faqat bir marta beriladigan attestatning notarial nusxasi ham bo'ladi; asli o'qish boshlangach qaytariladi. Hali o'qiyotganlar avval ma'lumotnoma beradi, attestatni mart uchun 2027-yil 19-fevralgacha. Tarjima notarial bo'lmasa: 1-shakl va tarjimon diplomi.",
+            "ru": "С апостилем или консульским заверением. Если аттестат выдают один раз, подойдёт нотариальная копия; оригинал вернут после начала учёбы. Кто ещё учится, сначала сдаёт справку, а аттестат на март до 19 февраля 2027. Если перевод не нотариальный, нужны бланк № 1 и копия диплома переводчика.",
+            "en": "Apostille or consular confirmation. A diploma issued only once may go in as a notarised copy; an original is returned once classes begin. Still at school: first a certificate of expected graduation, for March the diploma by 19 February 2027. Translation not notarised: form 1, translator's diploma."
+          }
+        },
+        {
+          "type": "school_transcript",
+          "required": true,
+          "apostille": true,
+          "translate": [
+            "ko",
+            "en"
+          ],
+          "original": true,
+          "note": {
+            "uz": "Hamma yillar baholari. Onlayn arizaga ham yuklanadi. Qo'llanmaning koreyscha matni baholarga ham apostil so'raydi. Hali o'qiyotganlar hozirgi baholarini, bitirgach yakuniysini topshiradi.",
+            "ru": "Оценки за все годы. Загружаются и в онлайн-заявку. Корейский текст правил просит апостиль и на оценки. Кто ещё учится, сдаёт текущие оценки, а после выпуска итоговые.",
+            "en": "Grades for all years. Also uploaded in the online application. The Korean text of the guide asks for an apostille on the transcript too. Still at school: current grades now, the final ones after you finish."
+          }
+        },
+        {
+          "type": "birth_certificate",
+          "required": true,
+          "translate": [
+            "ko",
+            "en"
+          ],
+          "original": true,
+          "note": {
+            "uz": "Yoki oila tarkibi haqida ma'lumotnoma. Siz va ota-onangizning ismi, fuqaroligi va qarindoshligi ko'rinsin. Tarjima bilan asli yoki notarial nusxa. Vafot yoki ajrashish sabab qarindoshlikni isbotlab bo'lmasa, shuning hujjati ham kerak.",
+            "ru": "Или справка о составе семьи. Должны быть видны имена, гражданство и родство ваше и родителей. Оригинал с переводом или нотариальная копия. Если из-за смерти или развода родство не доказать, нужен документ об этом.",
+            "en": "Or a family relation certificate. It must show your and your parents' names, nationality and how you are related. The original with a translation or a notarised copy. If a death or divorce makes that impossible, a document proving it."
+          }
+        },
+        {
+          "type": "parents_passport",
+          "required": true,
+          "note": {
+            "uz": "Ota va onaning pasporti, pasporti bo'lmasa ID kartasi nusxasi. Ulardan biri Koreya fuqarosi bo'lsa, faqat butun maktabni Koreyadan tashqarida o'qiganlar topshira oladi: maktabning hamma bosqichi hujjatlari kerak, Koreyadagi boshqa universitetga ham topshirib bo'lmaydi.",
+            "ru": "Копии паспортов обоих родителей, а если паспорта нет, ID-карты. Если кто-то из родителей гражданин Кореи, подать можно, только если вся школа окончена за пределами Кореи: нужны документы за все ступени школы, и нельзя одновременно подавать в другой вуз Кореи.",
+            "en": "Copies of both parents' passports, or ID cards if they have none. If a parent is a Korean citizen, you can apply only if you did all your schooling outside Korea: papers for every stage of school are needed, and you may not apply to another university in Korea at the same time."
+          }
+        },
+        {
+          "type": "language_cert",
+          "required": true,
+          "original": true,
+          "note": {
+            "uz": "TOPIK, universitet o'z imtihoni yoki Koreyadagi til kursi hujjati, 2 yildan eski bo'lmasin. Imtihonga yozilgan bo'lsangiz, avval ro'yxatdan o'tganlik qog'ozini topshirib, natijani keyin yuborasiz.",
+            "ru": "TOPIK, результат экзамена университета или документ курса корейского в Корее, не старше 2 лет. Если вы записаны на экзамен, сначала сдают подтверждение записи, а результат присылают позже.",
+            "en": "TOPIK, the university's own exam or a paper from a Korean course in Korea, no older than 2 years. If you are registered for a test, hand in the registration slip first and send the score later."
+          }
+        },
+        {
+          "type": "bank_statement",
+          "required": true,
+          "original": true,
+          "later": true,
+          "note": {
+            "uz": "O'zingiz yoki ota-onangiz nomida kamida 16 mln von (taxminan 13 000 dollar), chet eldagi hisob ham bo'ladi. Topshirish kunidan oldingi 30 kun ichida olingan bo'lsin. Ariza bilan yoki qabuldan keyin, viza so'rashdan oldin topshiriladi. Koreyada yashayotganlardan o'z nomidagi Koreya hisobi so'raladi.",
+            "ru": "На ваше имя или имя родителя, не менее 16 млн вон (около 13 000 долларов), подойдёт и счёт за рубежом. Выдана не раньше чем за 30 дней до сдачи. Сдаётся с заявкой или после зачисления, до подачи на визу. Кто живёт в Корее, показывает свой корейский счёт.",
+            "en": "In your own or a parent's name, at least KRW 16 million (about $13,000); an account abroad is fine. Issued within the 30 days before you hand it in. With the application or after admission, before you apply for the visa. If you live in Korea, only a Korean account in your name counts."
+          }
+        },
+        {
+          "type": "passport",
+          "required": true,
+          "note": {
+            "uz": "Muddati o'tmagan pasport nusxasi. Koreya fuqaroligi bo'lganlar bu yo'l bilan topshira olmaydi.",
+            "ru": "Копия действующего паспорта. С корейским гражданством подать заявку этим путём нельзя.",
+            "en": "A copy of a valid passport. Korean citizens cannot apply this way."
+          }
+        },
+        {
+          "type": "photo",
+          "required": true,
+          "note": {
+            "uz": "Onlayn arizaga yuklanadi.",
+            "ru": "Загружается в онлайн-заявку.",
+            "en": "Uploaded in the online application."
+          }
+        },
+        {
+          "type": "other",
+          "required": false,
+          "note": {
+            "uz": "Xorijliklarni ro'yxatga olish kartasining (ARC) nusxasi. Faqat Koreyada yashayotganlarga kerak.",
+            "ru": "Копия карты регистрации иностранца (ARC). Только для тех, кто уже живёт в Корее.",
+            "en": "A copy of your alien registration card (ARC). Only if you already live in Korea."
+          }
+        }
+      ],
+      "intakes": [
+        {
+          "term": "2027-03",
+          "open": "2026-09-21",
+          "close": "2026-10-02",
+          "docs_by": "2026-10-12",
+          "result": "2026-11-13",
+          "start": "2027-03-02",
+          "sure": true
+        },
+        {
+          "term": "2027-03",
+          "open": "2026-11-09",
+          "close": "2026-11-20",
+          "docs_by": "2026-11-27",
+          "result": "2027-01-06",
+          "start": "2027-03-02",
+          "sure": true
+        },
+        {
+          "term": "2027-09",
+          "open": "2027-04-01",
+          "close": "2027-04-15",
+          "docs_by": "2027-04-22",
+          "result": "2027-05-22",
+          "start": "2027-09-01",
+          "sure": false
+        },
+        {
+          "term": "2027-09",
+          "open": "2027-05-18",
+          "close": "2027-05-29",
+          "docs_by": "2027-06-05",
+          "result": "2027-07-07",
+          "start": "2027-09-01",
+          "sure": false
+        }
+      ],
+      "result_weeks": null,
+      "method": "portal",
+      "apply_url": "https://ipsi1.uwayapply.com/2027/foreign/jbnu/?CHA=2",
+      "interview": "yes",
+      "scholarship": {
+        "uz": "Faqat 1-semestrga: TOPIK 6 yoki IELTS 8 kontraktni to'liq, TOPIK 5 yoki IELTS 7.5 taxminan 40%, boshqa natija 15% kamaytiradi (mablag' yetsa). So'nggi 2 yilda shu universitet til kursida 2 semestr (TOPIK 3 bilan) o'qiganlarga 15%, 4 semestrga 40%. Mart uchun til natijasi 2026-yil 23-dekabrgacha, kurs hujjati 2027-yil 15-fevralgacha. Keyin baholarga qarab 15–100%. Saytda yangi talabalarga 1-yili har semestr turar joy uchun 650 000 von ham va'da qilingan.",
+        "ru": "Только на 1-й семестр: TOPIK 6 или IELTS 8 покрывает всю оплату, TOPIK 5 или IELTS 7.5 около 40%, другой результат около 15%, пока есть деньги. За 2 семестра курса корейского в этом университете за последние 2 года (с TOPIK 3) 15%, за 4 семестра 40%. На март результат сдают до 23 декабря 2026, документ курса до 15 февраля 2027. Дальше 15–100% по оценкам. На сайте обещают и 650 000 вон на жильё в каждом семестре 1-го года.",
+        "en": "For the 1st semester only: TOPIK 6 or IELTS 8 covers all tuition, TOPIK 5 or IELTS 7.5 about 40%, other scores about 15% while money lasts. 2 terms of this university's Korean course in the last 2 years (with TOPIK 3) give 15%, 4 terms 40%. For March: scores in by 23 December 2026, course papers by 15 February 2027. Later 15–100% by grades. The site also promises new students KRW 650,000 a semester for housing in year 1."
+      },
+      "notes": {
+        "uz": "Faqat chet elliklar uchun 3 yo'nalish, faqat 1-kursga. Namwondagi kampus ochilguncha darslar Jeonjuda. Bir semestr narxi (2026-yil kuzi): Glocal Commerce va Korean Language 2 016 000 von, K-Entertainment 2 779 000 (uning nomi va narx guruhi o'zgarishi mumkin). Mart uchun ikkala bosqich yopilgan. Qo'llanmaga ko'ra, faqat shu kampusga yana bir bosqich ochilishi mumkin, o'tgan yili dekabr oxirida bo'lgan; 2026-yil 22-dekabrgacha e'lon qilinmagan, saytni har kuni ko'ring. Sentabr sanalari 2026-yildan ko'chirilgan. Oxirgi kuni ariza Toshkent vaqti bilan 13:00 da yopiladi.",
+        "ru": "3 направления только для иностранцев, только на 1-й курс. Пока кампус в Намвоне не открыт, занятия в Чонджу. Цена семестра (осень 2026): Glocal Commerce и Korean Language 2 016 000 вон, K-Entertainment 2 779 000 (название и группа цены могут измениться). На март оба этапа закрыты. По правилам приёма только для этого кампуса могут открыть ещё один этап, в прошлом году он был в конце декабря; до 22 декабря 2026 его не объявили, смотрите сайт каждый день. Даты сентября перенесены с 2026 года. В последний день заявки закрываются в 13:00 по Ташкенту.",
+        "en": "3 majors for international students only, first year only. Until the campus in Namwon opens, classes are in Jeonju. Price per semester (autumn 2026): Glocal Commerce and Korean Language KRW 2,016,000, K-Entertainment 2,779,000 (its name and price group may change). Both March rounds are closed. The guide says one more round may open for this campus only, and last year there was one in late December; by 22 December 2026 none was announced, so check the site daily. The September dates are moved from 2026. On the last day the form closes at 13:00 Tashkent time."
+      },
+      "confidence": "official"
+    },
+    {
+      "code": "bachelor-en",
+      "level": "bachelor",
+      "name": {
+        "uz": "Bakalavr, ingliz tilida",
+        "ru": "Бакалавриат на английском языке",
+        "en": "Bachelor's, English track"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "engineering",
+        "social"
+      ],
+      "majors": [
+        "School of International Engineering and Science (Major of Engineering and Science)",
+        "School of International Studies (International Studies Major)"
+      ],
+      "tuition": {
+        "min": 2016000,
+        "max": 2704000,
+        "currency": "KRW",
+        "per": "semester",
+        "year": 2026
+      },
+      "months": 48,
+      "fee": {
+        "amount": 80000,
+        "currency": "KRW"
+      },
+      "min_grade": null,
+      "tests": [
+        {
+          "test": "ielts",
+          "min": 5.5
+        },
+        {
+          "test": "toefl",
+          "min": 71
+        },
+        {
+          "test": "teps",
+          "min": 330
+        }
+      ],
+      "tests_required": true,
+      "tests_note": {
+        "uz": "Bittasi yetadi. TOEFL iBT: 2026-yil 20-yanvargacha topshirilgan bo'lsa 71, undan keyin yangi shkalada 3.5. TEPS: yangisi 330, eskisi 600. TOPIK bu yo'nalishga o'tmaydi. Kreditlarning yarmidan ko'pi ingliz tilida. Natija ariza kunida 2 yildan eski bo'lmasin.",
+        "ru": "Достаточно одного. TOEFL iBT: сданный до 20 января 2026 года 71, после этого 3.5 по новой шкале. TEPS: новый 330, старый 600. TOPIK сюда не подходит. На английском больше половины кредитов. Результат не старше 2 лет на день подачи.",
+        "en": "One is enough. TOEFL iBT: 71 if taken before 20 January 2026, 3.5 on the new scale after that. TEPS: 330 (new) or 600 (old). TOPIK does not count here. More than half of the credits are in English. Results no older than 2 years on the day you apply."
+      },
+      "school_years": null,
+      "funds": {
+        "amount": 16000000,
+        "currency": "KRW"
+      },
+      "docs": [
+        {
+          "type": "application_form",
+          "required": true,
+          "original": true,
+          "note": {
+            "uz": "UWAY'da to'ldiriladi, chop etib imzolanadi va boshqa hujjatlar bilan yuboriladi. Tavsiyanoma, motivatsion xat va o'quv rejasi kerak emas.",
+            "ru": "Заполняется на UWAY, распечатывается, подписывается и отправляется вместе с остальными бумагами. Мотивационное письмо и план учёбы не нужны.",
+            "en": "Filled in on UWAY, then printed, signed and sent with the other papers. No personal statement or study plan is needed."
+          }
+        },
+        {
+          "type": "sponsor_letter",
+          "required": true,
+          "original": true,
+          "note": {
+            "uz": "O'qish xarajatlarini to'lash majburiyati (유학경비부담서약서): onlayn arizadan keyin chop etiladi va imzolanadi.",
+            "ru": "Обязательство оплатить расходы на учёбу (유학경비부담서약서): распечатывается после онлайн-заявки и подписывается.",
+            "en": "A pledge to cover the cost of your studies (유학경비부담서약서): printed after the online application and signed."
+          }
+        },
+        {
+          "type": "consent_form",
+          "required": true,
+          "original": true,
+          "note": {
+            "uz": "Shaxsiy ma'lumotlardan foydalanishga rozilik: onlayn arizadan keyin chop etiladi va imzolanadi.",
+            "ru": "Согласие на использование личных данных: распечатывается после онлайн-заявки и подписывается.",
+            "en": "Consent to the use of your personal data: printed after the online application and signed."
+          }
+        },
+        {
+          "type": "school_diploma",
+          "required": true,
+          "apostille": true,
+          "translate": [
+            "ko",
+            "en"
+          ],
+          "original": true,
+          "note": {
+            "uz": "Apostil yoki konsullik tasdig'i bilan. Faqat bir marta beriladigan attestatning notarial nusxasi ham bo'ladi; asli o'qish boshlangach qaytariladi. Hali o'qiyotganlar avval ma'lumotnoma beradi, attestatni mart uchun 2027-yil 19-fevralgacha. Tarjima notarial bo'lmasa: 1-shakl va tarjimon diplomi.",
+            "ru": "С апостилем или консульским заверением. Если аттестат выдают один раз, подойдёт нотариальная копия; оригинал вернут после начала учёбы. Кто ещё учится, сначала сдаёт справку, а аттестат на март до 19 февраля 2027. Если перевод не нотариальный, нужны бланк № 1 и копия диплома переводчика.",
+            "en": "Apostille or consular confirmation. A diploma issued only once may go in as a notarised copy; an original is returned once classes begin. Still at school: first a certificate of expected graduation, for March the diploma by 19 February 2027. Translation not notarised: form 1, translator's diploma."
+          }
+        },
+        {
+          "type": "school_transcript",
+          "required": true,
+          "apostille": true,
+          "translate": [
+            "ko",
+            "en"
+          ],
+          "original": true,
+          "note": {
+            "uz": "Hamma yillar baholari. Onlayn arizaga ham yuklanadi. Qo'llanmaning koreyscha matni baholarga ham apostil so'raydi. Hali o'qiyotganlar hozirgi baholarini, bitirgach yakuniysini topshiradi.",
+            "ru": "Оценки за все годы. Загружаются и в онлайн-заявку. Корейский текст правил просит апостиль и на оценки. Кто ещё учится, сдаёт текущие оценки, а после выпуска итоговые.",
+            "en": "Grades for all years. Also uploaded in the online application. The Korean text of the guide asks for an apostille on the transcript too. Still at school: current grades now, the final ones after you finish."
+          }
+        },
+        {
+          "type": "birth_certificate",
+          "required": true,
+          "translate": [
+            "ko",
+            "en"
+          ],
+          "original": true,
+          "note": {
+            "uz": "Yoki oila tarkibi haqida ma'lumotnoma. Siz va ota-onangizning ismi, fuqaroligi va qarindoshligi ko'rinsin. Tarjima bilan asli yoki notarial nusxa. Vafot yoki ajrashish sabab qarindoshlikni isbotlab bo'lmasa, shuning hujjati ham kerak.",
+            "ru": "Или справка о составе семьи. Должны быть видны имена, гражданство и родство ваше и родителей. Оригинал с переводом или нотариальная копия. Если из-за смерти или развода родство не доказать, нужен документ об этом.",
+            "en": "Or a family relation certificate. It must show your and your parents' names, nationality and how you are related. The original with a translation or a notarised copy. If a death or divorce makes that impossible, a document proving it."
+          }
+        },
+        {
+          "type": "parents_passport",
+          "required": true,
+          "note": {
+            "uz": "Ota va onaning pasporti, pasporti bo'lmasa ID kartasi nusxasi. Ulardan biri Koreya fuqarosi bo'lsa, faqat butun maktabni Koreyadan tashqarida o'qiganlar topshira oladi: maktabning hamma bosqichi hujjatlari kerak, Koreyadagi boshqa universitetga ham topshirib bo'lmaydi.",
+            "ru": "Копии паспортов обоих родителей, а если паспорта нет, ID-карты. Если кто-то из родителей гражданин Кореи, подать можно, только если вся школа окончена за пределами Кореи: нужны документы за все ступени школы, и нельзя одновременно подавать в другой вуз Кореи.",
+            "en": "Copies of both parents' passports, or ID cards if they have none. If a parent is a Korean citizen, you can apply only if you did all your schooling outside Korea: papers for every stage of school are needed, and you may not apply to another university in Korea at the same time."
+          }
+        },
+        {
+          "type": "language_cert",
+          "required": true,
+          "original": true,
+          "note": {
+            "uz": "IELTS, TOEFL yoki TEPS, 2 yildan eski bo'lmasin. Imtihonga yozilgan bo'lsangiz, avval ro'yxatdan o'tganlik qog'ozini topshirib, natijani keyin yuborasiz.",
+            "ru": "IELTS, TOEFL или TEPS, не старше 2 лет. Если вы записаны на экзамен, сначала сдают подтверждение записи, а результат присылают позже.",
+            "en": "IELTS, TOEFL or TEPS, no older than 2 years. If you are registered for a test, hand in the registration slip first and send the score later."
+          }
+        },
+        {
+          "type": "bank_statement",
+          "required": true,
+          "original": true,
+          "later": true,
+          "note": {
+            "uz": "O'zingiz yoki ota-onangiz nomida kamida 16 mln von (taxminan 13 000 dollar), chet eldagi hisob ham bo'ladi. Topshirish kunidan oldingi 30 kun ichida olingan bo'lsin. Ariza bilan yoki qabuldan keyin, viza so'rashdan oldin topshiriladi. Koreyada yashayotganlardan o'z nomidagi Koreya hisobi so'raladi.",
+            "ru": "На ваше имя или имя родителя, не менее 16 млн вон (около 13 000 долларов), подойдёт и счёт за рубежом. Выдана не раньше чем за 30 дней до сдачи. Сдаётся с заявкой или после зачисления, до подачи на визу. Кто живёт в Корее, показывает свой корейский счёт.",
+            "en": "In your own or a parent's name, at least KRW 16 million (about $13,000); an account abroad is fine. Issued within the 30 days before you hand it in. With the application or after admission, before you apply for the visa. If you live in Korea, only a Korean account in your name counts."
+          }
+        },
+        {
+          "type": "passport",
+          "required": true,
+          "note": {
+            "uz": "Muddati o'tmagan pasport nusxasi. Koreya fuqaroligi bo'lganlar bu yo'l bilan topshira olmaydi.",
+            "ru": "Копия действующего паспорта. С корейским гражданством подать заявку этим путём нельзя.",
+            "en": "A copy of a valid passport. Korean citizens cannot apply this way."
+          }
+        },
+        {
+          "type": "photo",
+          "required": true,
+          "note": {
+            "uz": "Onlayn arizaga yuklanadi.",
+            "ru": "Загружается в онлайн-заявку.",
+            "en": "Uploaded in the online application."
+          }
+        },
+        {
+          "type": "other",
+          "required": false,
+          "note": {
+            "uz": "Xorijliklarni ro'yxatga olish kartasining (ARC) nusxasi. Faqat Koreyada yashayotganlarga kerak.",
+            "ru": "Копия карты регистрации иностранца (ARC). Только для тех, кто уже живёт в Корее.",
+            "en": "A copy of your alien registration card (ARC). Only if you already live in Korea."
+          }
+        }
+      ],
+      "intakes": [
+        {
+          "term": "2027-03",
+          "open": "2026-09-21",
+          "close": "2026-10-02",
+          "docs_by": "2026-10-12",
+          "result": "2026-11-13",
+          "start": "2027-03-02",
+          "sure": true
+        },
+        {
+          "term": "2027-03",
+          "open": "2026-11-09",
+          "close": "2026-11-20",
+          "docs_by": "2026-11-27",
+          "result": "2027-01-06",
+          "start": "2027-03-02",
+          "sure": true
+        },
+        {
+          "term": "2027-09",
+          "open": "2027-04-01",
+          "close": "2027-04-15",
+          "docs_by": "2027-04-22",
+          "result": "2027-05-22",
+          "start": "2027-09-01",
+          "sure": false
+        },
+        {
+          "term": "2027-09",
+          "open": "2027-05-18",
+          "close": "2027-05-29",
+          "docs_by": "2027-06-05",
+          "result": "2027-07-07",
+          "start": "2027-09-01",
+          "sure": false
+        }
+      ],
+      "result_weeks": null,
+      "method": "portal",
+      "apply_url": "https://ipsi1.uwayapply.com/2027/foreign/jbnu/?CHA=2",
+      "interview": "yes",
+      "scholarship": {
+        "uz": "Faqat 1-semestrga: IELTS 8 yoki TOPIK 6 kontraktni to'liq, IELTS 7.5 yoki TOPIK 5 taxminan 40%, boshqa natija taxminan 15% kamaytiradi (mablag' yetsa). Mart uchun natija 2026-yil 23-dekabrgacha topshiriladi. Keyingi semestrlarda baholarga qarab 15–100%. Saytda yangi talabalarga 1-yili har semestr turar joy uchun 650 000 von ham va'da qilingan.",
+        "ru": "Только на 1-й семестр: IELTS 8 или TOPIK 6 покрывает всю оплату, IELTS 7.5 или TOPIK 5 около 40%, другой результат около 15%, пока есть деньги. На март результат сдают до 23 декабря 2026 года. Дальше 15–100% по оценкам. На сайте обещают новым студентам и 650 000 вон на жильё в каждом семестре первого года.",
+        "en": "For the 1st semester only: IELTS 8 or TOPIK 6 covers all tuition, IELTS 7.5 or TOPIK 5 about 40%, other scores about 15% while money lasts. For March the score must be in by 23 December 2026. Later 15–100% by grades. The site also promises new students KRW 650,000 a semester for housing in year 1."
+      },
+      "notes": {
+        "uz": "Bir semestr narxi (2026-yil kuzi, 2027-yilda biroz o'zgarishi mumkin): International Studies 2 016 000 von, Engineering and Science 2 704 000. Mart uchun ikkala bosqich yopilgan. Sentabr sanalari 2026-yildan ko'chirilgan, o'shanda ingliz tilidagi yo'nalishlar ham ochiq edi. Oxirgi kuni ariza Toshkent vaqti bilan 13:00 da yopiladi. Asl hujjatlar pochta bilan boradi, kechiksa, skanini muddat ichida emailga yuboring. Suhbat onlayn yoki telefonda, koreys yoki ingliz tilida. O'tish bali 100 dan 60, shundan 40 tasi til uchun.",
+        "ru": "Цена семестра (осень 2026, в 2027 может немного измениться): International Studies 2 016 000 вон, Engineering and Science 2 704 000. На март оба этапа закрыты. Даты сентября перенесены с 2026 года, тогда английские программы тоже набирали. В последний день заявки закрываются в 13:00 по Ташкенту. Оригиналы шлют почтой; если опаздывают, скан в срок на email. Собеседование онлайн или по телефону, на корейском или английском. Проходной балл 60 из 100, из них 40 за язык.",
+        "en": "Price per semester (autumn 2026, may change a little in 2027): International Studies KRW 2,016,000, Engineering and Science 2,704,000. Both March rounds are closed. The September dates are moved from 2026, when the English track was open too. On the last day the form closes at 13:00 Tashkent time. Originals go by post; if they are late, email scans in time. Interview online or by phone, in Korean or English. You need 60 points of 100; 40 are for language."
+      },
+      "confidence": "official"
+    },
+    {
+      "code": "language",
+      "level": "language",
+      "name": {
+        "uz": "Koreys tili kursi",
+        "ru": "Курс корейского языка",
+        "en": "Korean language course"
+      },
+      "teach": [
+        "ko"
+      ],
+      "fields": [],
+      "tuition": null,
+      "months": null,
+      "fee": null,
+      "min_grade": null,
+      "tests": [],
+      "tests_required": false,
+      "tests_note": {
+        "uz": "Kurs 1-darajadan 6-darajagacha. Darajangiz test bilan aniqlanadi, bu test majburiy.",
+        "ru": "Курс с 1-го по 6-й уровень. Ваш уровень определяют тестом, он обязателен.",
+        "en": "The course runs from level 1 to level 6. A compulsory placement test sets your level."
+      },
+      "school_years": null,
+      "funds": null,
+      "docs": [],
+      "intakes": [
+        {
+          "term": "2027-03",
+          "open": null,
+          "close": null,
+          "docs_by": null,
+          "result": null,
+          "start": null,
+          "sure": false
+        },
+        {
+          "term": "2027-06",
+          "open": null,
+          "close": null,
+          "docs_by": null,
+          "result": null,
+          "start": null,
+          "sure": false
+        },
+        {
+          "term": "2027-09",
+          "open": null,
+          "close": null,
+          "docs_by": null,
+          "result": null,
+          "start": null,
+          "sure": false
+        },
+        {
+          "term": "2027-12",
+          "open": null,
+          "close": null,
+          "docs_by": null,
+          "result": null,
+          "start": null,
+          "sure": false
+        }
+      ],
+      "result_weeks": null,
+      "method": "",
+      "apply_url": "https://top.jbnu.ac.kr/lec_korean/10899/subview.do",
+      "interview": "",
+      "scholarship": null,
+      "notes": {
+        "uz": "Saytda bir semestr narxi 1 300 000 von deyilgan (yili yozilmagan), lekin 2027-yil bahoridan kurs narxi va ariza to'lovi oshadi, yangi summalar topilmadi. Yiliga 4 semestr, har biri 10 hafta: mart–may, iyun–avgust, sentabr–noyabr, dekabr–fevral. Ariza muddatlari, hujjatlar va hisobdagi pul topilmadi: mart uchun hoziroq so'rang. Pul qabul qilinganingizdan keyin to'lanadi, shundan so'ng viza uchun qabul hujjati beriladi. Bu yerda 2 semestr o'qib, TOPIK 3 olganlar shu universitet bakalavrining 1-semestri uchun taxminan 15% kam to'laydi.",
+        "ru": "На сайте указана цена 1 300 000 вон за семестр (год не назван), но с весны 2027 года цена курса и сбор за заявку вырастут, новые суммы найти не удалось. В году 4 семестра по 10 недель: март–май, июнь–август, сентябрь–ноябрь, декабрь–февраль. Сроки подачи, документы и сумма на счёте не найдены: про март спросите прямо сейчас. Платят после зачисления, затем выдают документ для визы. Кто проучился здесь 2 семестра и сдал TOPIK 3, платит за 1-й семестр бакалавриата примерно на 15% меньше.",
+        "en": "The site gives KRW 1,300,000 a term (no year stated), but from spring 2027 the course price and the application fee go up; the new amounts were not found. There are 4 terms a year, 10 weeks each: March–May, June–August, September–November, December–February. Deadlines, documents and the bank balance were not found: for March, ask right away. You pay once you are admitted, then get the admission paper for the visa. With 2 terms here and TOPIK 3 you pay about 15% less for the 1st semester of a bachelor's at this university."
+      },
+      "confidence": "official"
+    },
+    {
+      "code": "master",
+      "level": "master",
+      "name": {
+        "uz": "Magistratura: TOPIK 3 yoki ingliz tili sertifikati bilan",
+        "ru": "Магистратура: с TOPIK 3 или сертификатом по английскому",
+        "en": "Master's: majors that take TOPIK 3 or an English certificate"
+      },
+      "teach": [
+        "ko",
+        "en"
+      ],
+      "fields": [
+        "business",
+        "social",
+        "humanities",
+        "languages",
+        "education",
+        "health",
+        "science",
+        "agriculture",
+        "engineering",
+        "it",
+        "architecture"
+      ],
+      "majors": [
+        "Economics",
+        "Social Welfare",
+        "French and African Studies (DELF B1 is taken too)",
+        "Nursing",
+        "Dentistry",
+        "Oral Bioscience",
+        "Science Education (Biology Education, Earth Science Education)",
+        "Science Studies",
+        "Biology",
+        "Molecular Biology",
+        "Mathematics",
+        "Agronomy",
+        "Horticulture",
+        "Smart Agriculture AI Convergence",
+        "Climate, Environment and Energy",
+        "Urban Engineering",
+        "Industrial System Engineering",
+        "Mineral Resources and Energy Engineering",
+        "Electrical Engineering",
+        "Electronic Engineering",
+        "Computer Science and Engineering",
+        "Carbon Materials & Fiber Engineering",
+        "Environment Engineering",
+        "Education",
+        "Korean Language Education",
+        "Mathematics Education",
+        "Psychology",
+        "Architecture Engineering",
+        "Software Engineering",
+        "Aerospace Engineering",
+        "Sociology (TOPIK 5 or IELTS 6.0)",
+        "English Language and Literature (TOPIK 3 and IELTS 6.0)",
+        "Spanish & Latin American Studies (TOPIK 3 or IELTS 5.5, and DELE B1 as well)",
+        "Science Education (Physics Education; English certificate only)",
+        "Food Science & Human Nutrition (TOPIK 4 or IELTS 6.0)",
+        "Statistics (TOPIK 3 and IELTS 5.5)",
+        "Metallurgical Engineering (TOPIK 4 or IELTS 6.0)",
+        "Mechatronics Engineering (IELTS 6.0; TOPIK is not taken)",
+        "Materials Science and Engineering (English certificate only)"
+      ],
+      "tuition": {
+        "min": 2962000,
+        "max": 5607000,
+        "currency": "KRW",
+        "per": "semester",
+        "year": 2026
+      },
+      "months": 24,
+      "fee": {
+        "amount": 80000,
+        "currency": "KRW"
+      },
+      "min_grade": null,
+      "tests": [
+        {
+          "test": "topik",
+          "min": 3
+        },
+        {
+          "test": "ielts",
+          "min": 5.5
+        },
+        {
+          "test": "toefl",
+          "min": 71
+        },
+        {
+          "test": "teps",
+          "min": 326
+        }
+      ],
+      "tests_required": true,
+      "tests_note": {
+        "uz": "Bittasi yetadi. Education, Korean Language Education, Mathematics Education, Psychology, Architecture, Software va Aerospace Engineering TOPIK 4 so'raydi (inglizchasi o'sha). TOPIK o'rniga Koreya universitetining til kursi yoki KIIP darajasi ham o'tadi. TOEFL 2026-yil 20-yanvardan keyin: 3.5. Eski TEPS 600. Natija ariza kunida 2 yildan eski bo'lmasin.",
+        "ru": "Достаточно одного. Education, Korean Language Education, Mathematics Education, Psychology, Architecture, Software и Aerospace Engineering просят TOPIK 4 (английский тот же). Вместо TOPIK подойдёт уровень курса при вузе Кореи или KIIP. TOEFL после 20 января 2026: 3.5. Старый TEPS 600. Результат не старше 2 лет на день подачи.",
+        "en": "One is enough. Education, Korean Language Education, Mathematics Education, Psychology, Architecture, Software and Aerospace Engineering ask for TOPIK 4 (same English). The same level of a Korean university's language course or of KIIP replaces TOPIK. TOEFL after 20 January 2026: 3.5. Old TEPS: 600. Results no older than 2 years on the day you apply."
+      },
+      "school_years": null,
+      "funds": {
+        "amount": 16000000,
+        "currency": "KRW"
+      },
+      "docs": [
+        {
+          "type": "application_form",
+          "required": true,
+          "original": true,
+          "note": {
+            "uz": "UWAY'da to'ldiriladi. Ariza va uning qabul qilingani haqidagi varaq chop etilib, boshqa hujjatlar bilan yuboriladi.",
+            "ru": "Заполняется на UWAY. Распечатку заявки и подтверждение её приёма отправляют вместе с остальными бумагами.",
+            "en": "Filled in on UWAY. The printed application and its receipt go with the other papers."
+          }
+        },
+        {
+          "type": "motivation",
+          "required": true,
+          "original": true,
+          "note": {
+            "uz": "O'quv rejasi, UWAY'da yoziladi va chop etiladi. 3 savol: o'zingiz haqingizda va nega topshiryapsiz, batafsil o'quv rejasi, bitirgandan keyingi rejalar.",
+            "ru": "План учёбы: пишется на UWAY и распечатывается. 3 вопроса: о себе и почему подаёте, подробный план учёбы, планы после выпуска.",
+            "en": "The research plan: written on UWAY and printed. 3 questions: about you and why you apply, a detailed study plan, plans after graduation."
+          }
+        },
+        {
+          "type": "consent_form",
+          "required": true,
+          "original": true,
+          "note": {
+            "uz": "Shaxsiy ma'lumotlardan foydalanishga rozilik: onlayn arizadan keyin chop etiladi va imzolanadi.",
+            "ru": "Согласие на использование личных данных: распечатывается после онлайн-заявки и подписывается.",
+            "en": "Consent to the use of your personal data: printed after the online application and signed."
+          }
+        },
+        {
+          "type": "uni_diploma",
+          "required": true,
+          "apostille": true,
+          "translate": [
+            "ko",
+            "en"
+          ],
+          "original": true,
+          "note": {
+            "uz": "Bakalavr diplomi, apostil yoki Koreya elchixonasi tasdig'i bilan. Faqat bir marta berilsa, notarial nusxasi ham bo'ladi. Hali o'qiyotganlar avval ma'lumotnoma, o'qishgacha olingan diplomni mart uchun 2027-yil 19-fevralgacha beradi. Tarjima notarial bo'lmasa: 3-shakl va tarjimon diplomi.",
+            "ru": "Диплом бакалавра с апостилем или заверением посольства Кореи. Если его выдают один раз, подойдёт нотариальная копия. Кто ещё учится, сначала сдаёт справку, а диплом (выданный до начала учёбы) на март до 19 февраля 2027. Если перевод не нотариальный, нужны бланк № 3 и диплом переводчика.",
+            "en": "Bachelor's diploma with an apostille or Korean embassy confirmation. Issued only once: a notarised copy will do. Still studying: first a certificate of expected graduation, for March the diploma (dated before term starts) by 19 February 2027. Translation not notarised: form 3, translator's diploma."
+          }
+        },
+        {
+          "type": "uni_transcript",
+          "required": true,
+          "apostille": true,
+          "translate": [
+            "ko",
+            "en"
+          ],
+          "original": true,
+          "note": {
+            "uz": "Onlayn arizaga ham yuklanadi. Qo'llanmaning koreyscha matni baholarga ham apostil so'raydi. O'rtacha ball va shkala yozilmagan bo'lsa, universitetingiz tasdig'i (2-shakl) yoki foreigncredits.com hisobi qo'shiladi, aks holda baholashda yo'qotasiz.",
+            "ru": "Загружается и в онлайн-заявку. Корейский текст правил просит апостиль и на оценки. Если средний балл и шкала не указаны, приложите подтверждение вуза (бланк № 2) или пересчёт с foreigncredits.com, иначе потеряете при оценке.",
+            "en": "Also uploaded in the online application. The Korean text of the guide asks for an apostille on the transcript too. If it shows no average and scale, add your university's confirmation (form 2) or a foreigncredits.com conversion, or you lose out in the evaluation."
+          }
+        },
+        {
+          "type": "language_cert",
+          "required": true,
+          "original": true,
+          "note": {
+            "uz": "Yo'nalishingiz so'ragan sertifikat, usiz ariza rad etiladi. Imtihonga yozilgan bo'lsangiz, avval ro'yxatdan o'tganlik qog'ozini topshirib, natijani keyin yuborasiz. Lekin til uchun 40 ball faqat muddat ichida topshirilgan hujjatga qarab beriladi.",
+            "ru": "Сертификат, который просит ваше направление, без него заявку отклоняют. Если вы записаны на экзамен, сначала сдают подтверждение записи, а результат позже. Но 40 баллов за язык ставят только по бумагам, сданным в срок.",
+            "en": "The certificate your major asks for; without it you are rejected. If you are registered for a test, hand in the registration slip first and send the score later. But the 40 points for language are given only for papers handed in by the deadline."
+          }
+        },
+        {
+          "type": "birth_certificate",
+          "required": true,
+          "translate": [
+            "ko",
+            "en"
+          ],
+          "original": true,
+          "note": {
+            "uz": "Yoki oila tarkibi haqida ma'lumotnoma. Siz va ota-onangizning ismi, fuqaroligi va qarindoshligi ko'rinsin. Tarjima bilan asli yoki notarial nusxa. Vafot yoki ajrashish sabab qarindoshlikni isbotlab bo'lmasa, shuning hujjati ham kerak.",
+            "ru": "Или справка о составе семьи. Должны быть видны имена, гражданство и родство ваше и родителей. Оригинал с переводом или нотариальная копия. Если из-за смерти или развода родство не доказать, нужен документ об этом.",
+            "en": "Or a family relation certificate. It must show your and your parents' names, nationality and how you are related. The original with a translation or a notarised copy. If a death or divorce makes that impossible, a document proving it."
+          }
+        },
+        {
+          "type": "parents_passport",
+          "required": true,
+          "note": {
+            "uz": "Ota va onaning pasporti, pasporti bo'lmasa ID kartasi nusxasi. Ulardan biri Koreya fuqarosi bo'lsa, faqat maktab va universitetni to'liq Koreyadan tashqarida o'qiganlar topshira oladi. Ular buning o'rniga hamma diplomlari va Koreyaga kirib-chiqish ma'lumotnomasini beradi.",
+            "ru": "Копии паспортов обоих родителей, а если паспорта нет, ID-карты. Если кто-то из родителей гражданин Кореи, подать можно, только если и школу, и вуз вы целиком окончили за пределами Кореи. Тогда вместо этого сдают все дипломы и справку о въездах в Корею.",
+            "en": "Copies of both parents' passports, or ID cards if they have none. If a parent is a Korean citizen, you can apply only if you did all your education, school and university, outside Korea. You then hand in all your diplomas and a record of entries to Korea instead."
+          }
+        },
+        {
+          "type": "bank_statement",
+          "required": true,
+          "original": true,
+          "later": true,
+          "note": {
+            "uz": "O'zingiz yoki ota-onangiz nomida kamida 16 mln von (taxminan 13 000 dollar), 30 kundan eski bo'lmasin. Ariza bilan yoki qabuldan keyin, vizadan oldin. O'rniga homiylik xati (Koreya Adliya vazirligi shakli) yoki universitet stipendiyasi hujjati o'tadi. Koreyada yashovchidan o'z Koreya hisobi kerak.",
+            "ru": "На ваше имя или имя родителя, не менее 16 млн вон (около 13 000 долларов), не старше 30 дней. С заявкой или после зачисления, до визы. Вместо неё подойдёт поручительство по форме Минюста Кореи или справка о стипендии университета. Кто живёт в Корее, показывает свой корейский счёт.",
+            "en": "In your own or a parent's name, at least KRW 16 million (about $13,000), no older than 30 days. With the application or after admission, before the visa. A guarantee on the Korean Justice Ministry form or a JBNU scholarship paper will do instead. In Korea: only a Korean account in your own name."
+          }
+        },
+        {
+          "type": "passport",
+          "required": true,
+          "note": {
+            "uz": "Muddati o'tmagan pasport nusxasi. Koreya fuqaroligi bo'lganlar bu yo'l bilan topshira olmaydi.",
+            "ru": "Копия действующего паспорта. С корейским гражданством подать заявку этим путём нельзя.",
+            "en": "A copy of a valid passport. Korean citizens cannot apply this way."
+          }
+        },
+        {
+          "type": "photo",
+          "required": true,
+          "note": {
+            "uz": "Onlayn arizaga yuklanadi.",
+            "ru": "Загружается в онлайн-заявку.",
+            "en": "Uploaded in the online application."
+          }
+        },
+        {
+          "type": "other",
+          "required": false,
+          "note": {
+            "uz": "Xorijliklarni ro'yxatga olish kartasining (ARC) nusxasi. Faqat Koreyada yashayotganlarga kerak.",
+            "ru": "Копия карты регистрации иностранца (ARC). Только для тех, кто уже живёт в Корее.",
+            "en": "A copy of your alien registration card (ARC). Only if you already live in Korea."
+          }
+        }
+      ],
+      "intakes": [
+        {
+          "term": "2027-03",
+          "open": "2026-09-21",
+          "close": "2026-10-02",
+          "docs_by": "2026-10-12",
+          "result": "2026-11-13",
+          "start": "2027-03-02",
+          "sure": true
+        },
+        {
+          "term": "2027-03",
+          "open": "2026-11-09",
+          "close": "2026-11-20",
+          "docs_by": "2026-11-27",
+          "result": "2027-01-06",
+          "start": "2027-03-02",
+          "sure": true
+        },
+        {
+          "term": "2027-09",
+          "open": null,
+          "close": null,
+          "docs_by": null,
+          "result": "2027-05-22",
+          "start": "2027-09-01",
+          "sure": false
+        },
+        {
+          "term": "2027-09",
+          "open": null,
+          "close": null,
+          "docs_by": null,
+          "result": "2027-07-07",
+          "start": "2027-09-01",
+          "sure": false
+        }
+      ],
+      "result_weeks": null,
+      "method": "portal",
+      "apply_url": "https://ipsi1.uwayapply.com/2027/foreign/jbnugrad/?CHA=2",
+      "interview": "yes",
+      "scholarship": {
+        "uz": "Qo'llanmada hamma kunduzgi yangi talabaga (Koreyada ham, chet elda ham ishi yo'q) 1-semestrda kontraktning 80%igacha chegirma rejalashtirilgan. Yakuniy miqdor va ro'yxat qabuldan keyin e'lon qilinadi. Keyin: baholarga qarab 15–100%, o'qish davrida TOPIK 4 va undan yuqorisini olganlarga 15%, professor tavsiyasi bilan 50%, BK21 loyihasida oyiga 1 000 000 von.",
+        "ru": "Правила приёма обещают каждому новому студенту дневной формы (без работы в Корее и за рубежом) скидку до 80% на 1-й семестр. Точную сумму и список объявляют после зачисления. Дальше: 15–100% по оценкам, 15% за TOPIK 4 и выше, полученный во время учёбы, 50% по рекомендации профессора, в проекте BK21 1 000 000 вон в месяц.",
+        "en": "The guide plans up to 80% off the 1st semester for every new full-time student (no job in Korea or elsewhere). The final amount and list are announced after admission. Later: 15–100% by grades, 15% for TOPIK 4 or higher earned while studying, 50% on a professor's recommendation, KRW 1,000,000 a month in a BK21 project."
+      },
+      "notes": {
+        "uz": "Bir semestr narxi (2026-yil kuzi): gumanitar va ijtimoiy fanlar 2 962 000 von, matematika 2 972 000, tabiiy fanlar 3 776 000, muhandislik 4 048 000, stomatologiya 5 607 000, 1-semestrda yana 178 000. Ro'yxatdagi 9 yo'nalishning til talabi boshqacha, u nomidan keyin qavsda yozilgan. Mart uchun ikkala bosqich yopilgan. Sentabrga ham qabul bor: 2027-yil sanalari hali yo'q, 2026-yilda suhbatlar 7–8-may va 16–17-iyunda bo'lgan. Oxirgi kuni ariza Toshkent vaqti bilan 13:00 da yopiladi. Suhbat onlayn yoki telefonda. O'tish bali 100 dan 60, shundan 40 tasi til uchun.",
+        "ru": "Цена семестра (осень 2026): гуманитарные и социальные науки 2 962 000 вон, математика 2 972 000, естественные 3 776 000, инженерия 4 048 000, стоматология 5 607 000, в 1-м семестре ещё 178 000. У 9 направлений из списка свои требования к языку, они в скобках после названия. На март оба этапа закрыты. Набор есть и на сентябрь: дат на 2027 год пока нет, в 2026 собеседования были 7–8 мая и 16–17 июня. В последний день заявки закрываются в 13:00 по Ташкенту. Собеседование онлайн или по телефону. Проходной балл 60 из 100, из них 40 за язык.",
+        "en": "Price per semester (autumn 2026): humanities and social sciences KRW 2,962,000, mathematics 2,972,000, natural sciences 3,776,000, engineering 4,048,000, dentistry 5,607,000, plus 178,000 in the 1st semester. 9 majors in the list have their own language rule, in brackets after the name. Both March rounds are closed. There is a September intake too: its 2027 dates are not out, in 2026 the interviews were on 7–8 May and 16–17 June. On the last day the form closes at 13:00 Tashkent time. Interview online or by phone. You need 60 points of 100; 40 are for language."
+      },
+      "confidence": "official"
+    },
+    {
+      "code": "master-ko",
+      "level": "master",
+      "name": {
+        "uz": "Magistratura: faqat koreys tili sertifikati bilan (TOPIK 4)",
+        "ru": "Магистратура: только с сертификатом по корейскому (TOPIK 4)",
+        "en": "Master's: majors that take a Korean certificate only (TOPIK 4)"
+      },
+      "teach": [
+        "ko"
+      ],
+      "fields": [
+        "business",
+        "humanities",
+        "languages",
+        "social",
+        "media",
+        "law",
+        "education",
+        "design",
+        "engineering",
+        "agriculture"
+      ],
+      "majors": [
+        "Business Administration",
+        "Accounting",
+        "International Trade",
+        "Public Administration",
+        "Political Science",
+        "Media and Communication Studies",
+        "Korean Language and Literature",
+        "Korean Language as a Second Language Education",
+        "Chinese Language and Literature",
+        "Japanese Studies",
+        "Philosophy",
+        "Archaeology and Cultural Anthropology",
+        "Records, Archives, and Information Science",
+        "Intangible Heritage & Information",
+        "Library and Information Science",
+        "Child & family studies",
+        "Fashion Design",
+        "Housing Environmental Design",
+        "Ecology Landscape Architecture-Design",
+        "Healthcare Engineering",
+        "Law",
+        "Agricultural Economics",
+        "Agricultural Machinery Engineering",
+        "Agriculture Chemistry",
+        "German Studies",
+        "Dance",
+        "Fine Arts",
+        "Music",
+        "History"
+      ],
+      "tuition": {
+        "min": 2962000,
+        "max": 4166000,
+        "currency": "KRW",
+        "per": "semester",
+        "year": 2026
+      },
+      "months": 24,
+      "fee": {
+        "amount": 80000,
+        "currency": "KRW"
+      },
+      "min_grade": null,
+      "tests": [
+        {
+          "test": "topik",
+          "min": 4
+        }
+      ],
+      "tests_required": true,
+      "tests_note": {
+        "uz": "TOPIK 4 yoki Koreya universiteti til kursining yoxud KIIPning 4-darajasi. TOPIK 3 yetadi: Law, Agricultural Economics, Agricultural Machinery Engineering, Agriculture Chemistry, German Studies, Dance, Fine Arts, Music. History TOPIK 5 so'raydi. Japanese Studies'ga JLPT N2, German Studies'ga Zertifikat Deutsch B1 ham o'tadi. Natija ariza kunida 2 yildan eski bo'lmasin (JLPT bundan mustasno).",
+        "ru": "TOPIK 4 либо 4-й уровень курса при вузе Кореи или KIIP. TOPIK 3 хватает для Law, Agricultural Economics, Agricultural Machinery Engineering, Agriculture Chemistry, German Studies, Dance, Fine Arts, Music. History просит TOPIK 5. Для Japanese Studies подойдёт и JLPT N2, для German Studies и Zertifikat Deutsch B1. Результат не старше 2 лет на день подачи (кроме JLPT).",
+        "en": "TOPIK 4, or level 4 of a Korean university's language course or of KIIP. TOPIK 3 is enough for Law, Agricultural Economics, Agricultural Machinery Engineering, Agriculture Chemistry, German Studies, Dance, Fine Arts and Music. History asks for TOPIK 5. Japanese Studies also takes JLPT N2, German Studies Zertifikat Deutsch B1. Results no older than 2 years on the day you apply (except JLPT)."
+      },
+      "school_years": null,
+      "funds": {
+        "amount": 16000000,
+        "currency": "KRW"
+      },
+      "docs": [
+        {
+          "type": "application_form",
+          "required": true,
+          "original": true,
+          "note": {
+            "uz": "UWAY'da to'ldiriladi. Ariza va uning qabul qilingani haqidagi varaq chop etilib, boshqa hujjatlar bilan yuboriladi.",
+            "ru": "Заполняется на UWAY. Распечатку заявки и подтверждение её приёма отправляют вместе с остальными бумагами.",
+            "en": "Filled in on UWAY. The printed application and its receipt go with the other papers."
+          }
+        },
+        {
+          "type": "motivation",
+          "required": true,
+          "original": true,
+          "note": {
+            "uz": "O'quv rejasi, UWAY'da yoziladi va chop etiladi. 3 savol: o'zingiz haqingizda va nega topshiryapsiz, batafsil o'quv rejasi, bitirgandan keyingi rejalar.",
+            "ru": "План учёбы: пишется на UWAY и распечатывается. 3 вопроса: о себе и почему подаёте, подробный план учёбы, планы после выпуска.",
+            "en": "The research plan: written on UWAY and printed. 3 questions: about you and why you apply, a detailed study plan, plans after graduation."
+          }
+        },
+        {
+          "type": "consent_form",
+          "required": true,
+          "original": true,
+          "note": {
+            "uz": "Shaxsiy ma'lumotlardan foydalanishga rozilik: onlayn arizadan keyin chop etiladi va imzolanadi.",
+            "ru": "Согласие на использование личных данных: распечатывается после онлайн-заявки и подписывается.",
+            "en": "Consent to the use of your personal data: printed after the online application and signed."
+          }
+        },
+        {
+          "type": "uni_diploma",
+          "required": true,
+          "apostille": true,
+          "translate": [
+            "ko",
+            "en"
+          ],
+          "original": true,
+          "note": {
+            "uz": "Bakalavr diplomi, apostil yoki Koreya elchixonasi tasdig'i bilan. Faqat bir marta berilsa, notarial nusxasi ham bo'ladi. Hali o'qiyotganlar avval ma'lumotnoma, o'qishgacha olingan diplomni mart uchun 2027-yil 19-fevralgacha beradi. Tarjima notarial bo'lmasa: 3-shakl va tarjimon diplomi.",
+            "ru": "Диплом бакалавра с апостилем или заверением посольства Кореи. Если его выдают один раз, подойдёт нотариальная копия. Кто ещё учится, сначала сдаёт справку, а диплом (выданный до начала учёбы) на март до 19 февраля 2027. Если перевод не нотариальный, нужны бланк № 3 и диплом переводчика.",
+            "en": "Bachelor's diploma with an apostille or Korean embassy confirmation. Issued only once: a notarised copy will do. Still studying: first a certificate of expected graduation, for March the diploma (dated before term starts) by 19 February 2027. Translation not notarised: form 3, translator's diploma."
+          }
+        },
+        {
+          "type": "uni_transcript",
+          "required": true,
+          "apostille": true,
+          "translate": [
+            "ko",
+            "en"
+          ],
+          "original": true,
+          "note": {
+            "uz": "Onlayn arizaga ham yuklanadi. Qo'llanmaning koreyscha matni baholarga ham apostil so'raydi. O'rtacha ball va shkala yozilmagan bo'lsa, universitetingiz tasdig'i (2-shakl) yoki foreigncredits.com hisobi qo'shiladi, aks holda baholashda yo'qotasiz.",
+            "ru": "Загружается и в онлайн-заявку. Корейский текст правил просит апостиль и на оценки. Если средний балл и шкала не указаны, приложите подтверждение вуза (бланк № 2) или пересчёт с foreigncredits.com, иначе потеряете при оценке.",
+            "en": "Also uploaded in the online application. The Korean text of the guide asks for an apostille on the transcript too. If it shows no average and scale, add your university's confirmation (form 2) or a foreigncredits.com conversion, or you lose out in the evaluation."
+          }
+        },
+        {
+          "type": "language_cert",
+          "required": true,
+          "original": true,
+          "note": {
+            "uz": "Koreys tili sertifikati, usiz ariza rad etiladi. Imtihonga yozilgan bo'lsangiz, avval ro'yxatdan o'tganlik qog'ozini topshirib, natijani keyin yuborasiz. Lekin til uchun 40 ball faqat muddat ichida topshirilgan hujjatga qarab beriladi.",
+            "ru": "Сертификат по корейскому, без него заявку отклоняют. Если вы записаны на экзамен, сначала сдают подтверждение записи, а результат позже. Но 40 баллов за язык ставят только по бумагам, сданным в срок.",
+            "en": "A Korean certificate; without it you are rejected. If you are registered for a test, hand in the registration slip first and send the score later. But the 40 points for language are given only for papers handed in by the deadline."
+          }
+        },
+        {
+          "type": "birth_certificate",
+          "required": true,
+          "translate": [
+            "ko",
+            "en"
+          ],
+          "original": true,
+          "note": {
+            "uz": "Yoki oila tarkibi haqida ma'lumotnoma. Siz va ota-onangizning ismi, fuqaroligi va qarindoshligi ko'rinsin. Tarjima bilan asli yoki notarial nusxa. Vafot yoki ajrashish sabab qarindoshlikni isbotlab bo'lmasa, shuning hujjati ham kerak.",
+            "ru": "Или справка о составе семьи. Должны быть видны имена, гражданство и родство ваше и родителей. Оригинал с переводом или нотариальная копия. Если из-за смерти или развода родство не доказать, нужен документ об этом.",
+            "en": "Or a family relation certificate. It must show your and your parents' names, nationality and how you are related. The original with a translation or a notarised copy. If a death or divorce makes that impossible, a document proving it."
+          }
+        },
+        {
+          "type": "parents_passport",
+          "required": true,
+          "note": {
+            "uz": "Ota va onaning pasporti, pasporti bo'lmasa ID kartasi nusxasi. Ulardan biri Koreya fuqarosi bo'lsa, faqat maktab va universitetni to'liq Koreyadan tashqarida o'qiganlar topshira oladi. Ular buning o'rniga hamma diplomlari va Koreyaga kirib-chiqish ma'lumotnomasini beradi.",
+            "ru": "Копии паспортов обоих родителей, а если паспорта нет, ID-карты. Если кто-то из родителей гражданин Кореи, подать можно, только если и школу, и вуз вы целиком окончили за пределами Кореи. Тогда вместо этого сдают все дипломы и справку о въездах в Корею.",
+            "en": "Copies of both parents' passports, or ID cards if they have none. If a parent is a Korean citizen, you can apply only if you did all your education, school and university, outside Korea. You then hand in all your diplomas and a record of entries to Korea instead."
+          }
+        },
+        {
+          "type": "bank_statement",
+          "required": true,
+          "original": true,
+          "later": true,
+          "note": {
+            "uz": "O'zingiz yoki ota-onangiz nomida kamida 16 mln von (taxminan 13 000 dollar), 30 kundan eski bo'lmasin. Ariza bilan yoki qabuldan keyin, vizadan oldin. O'rniga homiylik xati (Koreya Adliya vazirligi shakli) yoki universitet stipendiyasi hujjati o'tadi. Koreyada yashovchidan o'z Koreya hisobi kerak.",
+            "ru": "На ваше имя или имя родителя, не менее 16 млн вон (около 13 000 долларов), не старше 30 дней. С заявкой или после зачисления, до визы. Вместо неё подойдёт поручительство по форме Минюста Кореи или справка о стипендии университета. Кто живёт в Корее, показывает свой корейский счёт.",
+            "en": "In your own or a parent's name, at least KRW 16 million (about $13,000), no older than 30 days. With the application or after admission, before the visa. A guarantee on the Korean Justice Ministry form or a JBNU scholarship paper will do instead. In Korea: only a Korean account in your own name."
+          }
+        },
+        {
+          "type": "passport",
+          "required": true,
+          "note": {
+            "uz": "Muddati o'tmagan pasport nusxasi. Koreya fuqaroligi bo'lganlar bu yo'l bilan topshira olmaydi.",
+            "ru": "Копия действующего паспорта. С корейским гражданством подать заявку этим путём нельзя.",
+            "en": "A copy of a valid passport. Korean citizens cannot apply this way."
+          }
+        },
+        {
+          "type": "photo",
+          "required": true,
+          "note": {
+            "uz": "Onlayn arizaga yuklanadi.",
+            "ru": "Загружается в онлайн-заявку.",
+            "en": "Uploaded in the online application."
+          }
+        },
+        {
+          "type": "portfolio",
+          "required": false,
+          "note": {
+            "uz": "Faqat san'at kolleji va Design and Manufacturing uchun. Music va Korean Music'ga topshirganlar qo'llanmaning 19-betidagi asarlarni USB'da beradi.",
+            "ru": "Только для колледжа искусств и Design and Manufacturing. На Music и Korean Music сдают на USB произведения со страницы 19 правил приёма.",
+            "en": "Only for the College of Arts and Design and Manufacturing. For Music and Korean Music: the pieces listed on page 19 of the guide, on a USB stick."
+          }
+        },
+        {
+          "type": "other",
+          "required": false,
+          "note": {
+            "uz": "Xorijliklarni ro'yxatga olish kartasining (ARC) nusxasi. Faqat Koreyada yashayotganlarga kerak.",
+            "ru": "Копия карты регистрации иностранца (ARC). Только для тех, кто уже живёт в Корее.",
+            "en": "A copy of your alien registration card (ARC). Only if you already live in Korea."
+          }
+        }
+      ],
+      "intakes": [
+        {
+          "term": "2027-03",
+          "open": "2026-09-21",
+          "close": "2026-10-02",
+          "docs_by": "2026-10-12",
+          "result": "2026-11-13",
+          "start": "2027-03-02",
+          "sure": true
+        },
+        {
+          "term": "2027-03",
+          "open": "2026-11-09",
+          "close": "2026-11-20",
+          "docs_by": "2026-11-27",
+          "result": "2027-01-06",
+          "start": "2027-03-02",
+          "sure": true
+        },
+        {
+          "term": "2027-09",
+          "open": null,
+          "close": null,
+          "docs_by": null,
+          "result": "2027-05-22",
+          "start": "2027-09-01",
+          "sure": false
+        },
+        {
+          "term": "2027-09",
+          "open": null,
+          "close": null,
+          "docs_by": null,
+          "result": "2027-07-07",
+          "start": "2027-09-01",
+          "sure": false
+        }
+      ],
+      "result_weeks": null,
+      "method": "portal",
+      "apply_url": "https://ipsi1.uwayapply.com/2027/foreign/jbnugrad/?CHA=2",
+      "interview": "yes",
+      "scholarship": {
+        "uz": "Qo'llanmada hamma kunduzgi yangi talabaga (Koreyada ham, chet elda ham ishi yo'q) 1-semestrda kontraktning 80%igacha chegirma rejalashtirilgan. Yakuniy miqdor va ro'yxat qabuldan keyin e'lon qilinadi. Keyin: baholarga qarab 15–100%, o'qish davrida TOPIK 4 va undan yuqorisini olganlarga 15%, professor tavsiyasi bilan 50%, BK21 loyihasida oyiga 1 000 000 von.",
+        "ru": "Правила приёма обещают каждому новому студенту дневной формы (без работы в Корее и за рубежом) скидку до 80% на 1-й семестр. Точную сумму и список объявляют после зачисления. Дальше: 15–100% по оценкам, 15% за TOPIK 4 и выше, полученный во время учёбы, 50% по рекомендации профессора, в проекте BK21 1 000 000 вон в месяц.",
+        "en": "The guide plans up to 80% off the 1st semester for every new full-time student (no job in Korea or elsewhere). The final amount and list are announced after admission. Later: 15–100% by grades, 15% for TOPIK 4 or higher earned while studying, 50% on a professor's recommendation, KRW 1,000,000 a month in a BK21 project."
+      },
+      "notes": {
+        "uz": "Bir semestr narxi (2026-yil kuzi): gumanitar, ijtimoiy fanlar va biznes 2 962 000 von, tabiiy fanlar 3 776 000, muhandislik 4 048 000, san'at 4 166 000, 1-semestrda yana 178 000. Mart uchun ikkala bosqich yopilgan. Sentabrga ham qabul bor: 2027-yil sanalari hali yo'q, 2026-yilda suhbatlar 7–8-may va 16–17-iyunda bo'lgan. Oxirgi kuni ariza Toshkent vaqti bilan 13:00 da yopiladi. Suhbatni kafedra o'tkazadi, chet eldagilar bilan onlayn yoki telefonda. O'tish bali 100 dan 60: 40 tasi til natijasi, 60 tasi suhbat. San'at yo'nalishlarida ijro ham so'ralishi mumkin.",
+        "ru": "Цена семестра (осень 2026): гуманитарные, социальные науки и бизнес 2 962 000 вон, естественные 3 776 000, инженерия 4 048 000, искусство 4 166 000, в 1-м семестре ещё 178 000. На март оба этапа закрыты. Набор есть и на сентябрь: дат на 2027 год пока нет, в 2026 собеседования были 7–8 мая и 16–17 июня. В последний день заявки закрываются в 13:00 по Ташкенту. Собеседование проводит кафедра, с теми, кто за границей, онлайн или по телефону. Проходной балл 60 из 100: 40 за язык, 60 за собеседование. На искусстве могут попросить исполнить что-то.",
+        "en": "Price per semester (autumn 2026): humanities, social sciences and business KRW 2,962,000, natural sciences 3,776,000, engineering 4,048,000, arts 4,166,000, plus 178,000 in the 1st semester. Both March rounds are closed. There is a September intake too: its 2027 dates are not out, in 2026 the interviews were on 7–8 May and 16–17 June. On the last day the form closes at 13:00 Tashkent time. The department interviews you, online or by phone if you are abroad. You need 60 points of 100: 40 for your language score, 60 for the interview. Arts majors may ask you to perform."
+      },
+      "confidence": "official"
+    },
+    {
+      "code": "master-en",
+      "level": "master",
+      "name": {
+        "uz": "Magistratura, to'liq ingliz tilida",
+        "ru": "Магистратура полностью на английском языке",
+        "en": "Master's taught entirely in English"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "social",
+        "business"
+      ],
+      "majors": [
+        "International Development Studies",
+        "International Cyber Trade and Area Study"
+      ],
+      "tuition": {
+        "min": 2962000,
+        "max": 2962000,
+        "currency": "KRW",
+        "per": "semester",
+        "year": 2026
+      },
+      "months": 24,
+      "fee": {
+        "amount": 80000,
+        "currency": "KRW"
+      },
+      "min_grade": null,
+      "tests": [
+        {
+          "test": "ielts",
+          "min": 6
+        },
+        {
+          "test": "toefl",
+          "min": 85
+        },
+        {
+          "test": "teps",
+          "min": 346
+        }
+      ],
+      "tests_required": true,
+      "tests_note": {
+        "uz": "Bittasi yetadi. TOEFL iBT: 2026-yil 20-yanvargacha topshirilgan bo'lsa 85, undan keyin yangi shkalada 4.0. TEPS: yangisi 346, eskisi 634. TOPIK bu yerga o'tmaydi. Natija ariza kunida 2 yildan eski bo'lmasin.",
+        "ru": "Достаточно одного. TOEFL iBT: сданный до 20 января 2026 года 85, после этого 4.0 по новой шкале. TEPS: новый 346, старый 634. TOPIK сюда не подходит. Результат не старше 2 лет на день подачи.",
+        "en": "One is enough. TOEFL iBT: 85 if taken before 20 January 2026, 4.0 on the new scale after that. TEPS: 346 (new) or 634 (old). TOPIK does not count here. Results no older than 2 years on the day you apply."
+      },
+      "school_years": null,
+      "funds": {
+        "amount": 16000000,
+        "currency": "KRW"
+      },
+      "docs": [
+        {
+          "type": "application_form",
+          "required": true,
+          "original": true,
+          "note": {
+            "uz": "UWAY'da to'ldiriladi. Ariza va uning qabul qilingani haqidagi varaq chop etilib, boshqa hujjatlar bilan yuboriladi.",
+            "ru": "Заполняется на UWAY. Распечатку заявки и подтверждение её приёма отправляют вместе с остальными бумагами.",
+            "en": "Filled in on UWAY. The printed application and its receipt go with the other papers."
+          }
+        },
+        {
+          "type": "motivation",
+          "required": true,
+          "original": true,
+          "note": {
+            "uz": "O'quv rejasi, UWAY'da yoziladi va chop etiladi. 3 savol: o'zingiz haqingizda va nega topshiryapsiz, batafsil o'quv rejasi, bitirgandan keyingi rejalar.",
+            "ru": "План учёбы: пишется на UWAY и распечатывается. 3 вопроса: о себе и почему подаёте, подробный план учёбы, планы после выпуска.",
+            "en": "The research plan: written on UWAY and printed. 3 questions: about you and why you apply, a detailed study plan, plans after graduation."
+          }
+        },
+        {
+          "type": "consent_form",
+          "required": true,
+          "original": true,
+          "note": {
+            "uz": "Shaxsiy ma'lumotlardan foydalanishga rozilik: onlayn arizadan keyin chop etiladi va imzolanadi.",
+            "ru": "Согласие на использование личных данных: распечатывается после онлайн-заявки и подписывается.",
+            "en": "Consent to the use of your personal data: printed after the online application and signed."
+          }
+        },
+        {
+          "type": "uni_diploma",
+          "required": true,
+          "apostille": true,
+          "translate": [
+            "ko",
+            "en"
+          ],
+          "original": true,
+          "note": {
+            "uz": "Bakalavr diplomi, apostil yoki Koreya elchixonasi tasdig'i bilan. Faqat bir marta berilsa, notarial nusxasi ham bo'ladi. Hali o'qiyotganlar avval ma'lumotnoma, o'qishgacha olingan diplomni mart uchun 2027-yil 19-fevralgacha beradi. Tarjima notarial bo'lmasa: 3-shakl va tarjimon diplomi.",
+            "ru": "Диплом бакалавра с апостилем или заверением посольства Кореи. Если его выдают один раз, подойдёт нотариальная копия. Кто ещё учится, сначала сдаёт справку, а диплом (выданный до начала учёбы) на март до 19 февраля 2027. Если перевод не нотариальный, нужны бланк № 3 и диплом переводчика.",
+            "en": "Bachelor's diploma with an apostille or Korean embassy confirmation. Issued only once: a notarised copy will do. Still studying: first a certificate of expected graduation, for March the diploma (dated before term starts) by 19 February 2027. Translation not notarised: form 3, translator's diploma."
+          }
+        },
+        {
+          "type": "uni_transcript",
+          "required": true,
+          "apostille": true,
+          "translate": [
+            "ko",
+            "en"
+          ],
+          "original": true,
+          "note": {
+            "uz": "Onlayn arizaga ham yuklanadi. Qo'llanmaning koreyscha matni baholarga ham apostil so'raydi. O'rtacha ball va shkala yozilmagan bo'lsa, universitetingiz tasdig'i (2-shakl) yoki foreigncredits.com hisobi qo'shiladi, aks holda baholashda yo'qotasiz.",
+            "ru": "Загружается и в онлайн-заявку. Корейский текст правил просит апостиль и на оценки. Если средний балл и шкала не указаны, приложите подтверждение вуза (бланк № 2) или пересчёт с foreigncredits.com, иначе потеряете при оценке.",
+            "en": "Also uploaded in the online application. The Korean text of the guide asks for an apostille on the transcript too. If it shows no average and scale, add your university's confirmation (form 2) or a foreigncredits.com conversion, or you lose out in the evaluation."
+          }
+        },
+        {
+          "type": "language_cert",
+          "required": true,
+          "original": true,
+          "note": {
+            "uz": "Ingliz tili sertifikati, usiz ariza rad etiladi. Imtihonga yozilgan bo'lsangiz, avval ro'yxatdan o'tganlik qog'ozini topshirib, natijani keyin yuborasiz. Lekin til uchun 40 ball faqat muddat ichida topshirilgan hujjatga qarab beriladi.",
+            "ru": "Сертификат по английскому, без него заявку отклоняют. Если вы записаны на экзамен, сначала сдают подтверждение записи, а результат позже. Но 40 баллов за язык ставят только по бумагам, сданным в срок.",
+            "en": "An English certificate; without it you are rejected. If you are registered for a test, hand in the registration slip first and send the score later. But the 40 points for language are given only for papers handed in by the deadline."
+          }
+        },
+        {
+          "type": "birth_certificate",
+          "required": true,
+          "translate": [
+            "ko",
+            "en"
+          ],
+          "original": true,
+          "note": {
+            "uz": "Yoki oila tarkibi haqida ma'lumotnoma. Siz va ota-onangizning ismi, fuqaroligi va qarindoshligi ko'rinsin. Tarjima bilan asli yoki notarial nusxa. Vafot yoki ajrashish sabab qarindoshlikni isbotlab bo'lmasa, shuning hujjati ham kerak.",
+            "ru": "Или справка о составе семьи. Должны быть видны имена, гражданство и родство ваше и родителей. Оригинал с переводом или нотариальная копия. Если из-за смерти или развода родство не доказать, нужен документ об этом.",
+            "en": "Or a family relation certificate. It must show your and your parents' names, nationality and how you are related. The original with a translation or a notarised copy. If a death or divorce makes that impossible, a document proving it."
+          }
+        },
+        {
+          "type": "parents_passport",
+          "required": true,
+          "note": {
+            "uz": "Ota va onaning pasporti, pasporti bo'lmasa ID kartasi nusxasi. Ulardan biri Koreya fuqarosi bo'lsa, faqat maktab va universitetni to'liq Koreyadan tashqarida o'qiganlar topshira oladi. Ular buning o'rniga hamma diplomlari va Koreyaga kirib-chiqish ma'lumotnomasini beradi.",
+            "ru": "Копии паспортов обоих родителей, а если паспорта нет, ID-карты. Если кто-то из родителей гражданин Кореи, подать можно, только если и школу, и вуз вы целиком окончили за пределами Кореи. Тогда вместо этого сдают все дипломы и справку о въездах в Корею.",
+            "en": "Copies of both parents' passports, or ID cards if they have none. If a parent is a Korean citizen, you can apply only if you did all your education, school and university, outside Korea. You then hand in all your diplomas and a record of entries to Korea instead."
+          }
+        },
+        {
+          "type": "bank_statement",
+          "required": true,
+          "original": true,
+          "later": true,
+          "note": {
+            "uz": "O'zingiz yoki ota-onangiz nomida kamida 16 mln von (taxminan 13 000 dollar), 30 kundan eski bo'lmasin. Ariza bilan yoki qabuldan keyin, vizadan oldin. O'rniga homiylik xati (Koreya Adliya vazirligi shakli) yoki universitet stipendiyasi hujjati o'tadi. Koreyada yashovchidan o'z Koreya hisobi kerak.",
+            "ru": "На ваше имя или имя родителя, не менее 16 млн вон (около 13 000 долларов), не старше 30 дней. С заявкой или после зачисления, до визы. Вместо неё подойдёт поручительство по форме Минюста Кореи или справка о стипендии университета. Кто живёт в Корее, показывает свой корейский счёт.",
+            "en": "In your own or a parent's name, at least KRW 16 million (about $13,000), no older than 30 days. With the application or after admission, before the visa. A guarantee on the Korean Justice Ministry form or a JBNU scholarship paper will do instead. In Korea: only a Korean account in your own name."
+          }
+        },
+        {
+          "type": "passport",
+          "required": true,
+          "note": {
+            "uz": "Muddati o'tmagan pasport nusxasi. Koreya fuqaroligi bo'lganlar bu yo'l bilan topshira olmaydi.",
+            "ru": "Копия действующего паспорта. С корейским гражданством подать заявку этим путём нельзя.",
+            "en": "A copy of a valid passport. Korean citizens cannot apply this way."
+          }
+        },
+        {
+          "type": "photo",
+          "required": true,
+          "note": {
+            "uz": "Onlayn arizaga yuklanadi.",
+            "ru": "Загружается в онлайн-заявку.",
+            "en": "Uploaded in the online application."
+          }
+        },
+        {
+          "type": "other",
+          "required": false,
+          "note": {
+            "uz": "Xorijliklarni ro'yxatga olish kartasining (ARC) nusxasi. Faqat Koreyada yashayotganlarga kerak.",
+            "ru": "Копия карты регистрации иностранца (ARC). Только для тех, кто уже живёт в Корее.",
+            "en": "A copy of your alien registration card (ARC). Only if you already live in Korea."
+          }
+        }
+      ],
+      "intakes": [
+        {
+          "term": "2027-03",
+          "open": "2026-09-21",
+          "close": "2026-10-02",
+          "docs_by": "2026-10-12",
+          "result": "2026-11-13",
+          "start": "2027-03-02",
+          "sure": true
+        },
+        {
+          "term": "2027-03",
+          "open": "2026-11-09",
+          "close": "2026-11-20",
+          "docs_by": "2026-11-27",
+          "result": "2027-01-06",
+          "start": "2027-03-02",
+          "sure": true
+        },
+        {
+          "term": "2027-09",
+          "open": null,
+          "close": null,
+          "docs_by": null,
+          "result": "2027-05-22",
+          "start": "2027-09-01",
+          "sure": false
+        },
+        {
+          "term": "2027-09",
+          "open": null,
+          "close": null,
+          "docs_by": null,
+          "result": "2027-07-07",
+          "start": "2027-09-01",
+          "sure": false
+        }
+      ],
+      "result_weeks": null,
+      "method": "portal",
+      "apply_url": "https://ipsi1.uwayapply.com/2027/foreign/jbnugrad/?CHA=2",
+      "interview": "yes",
+      "scholarship": {
+        "uz": "Qo'llanmada hamma kunduzgi yangi talabaga (Koreyada ham, chet elda ham ishi yo'q) 1-semestrda kontraktning 80%igacha chegirma rejalashtirilgan. Yakuniy miqdor va ro'yxat qabuldan keyin e'lon qilinadi. Keyin: baholarga qarab 15–100%, o'qish davrida TOPIK 4 va undan yuqorisini olganlarga 15%, professor tavsiyasi bilan 50%, BK21 loyihasida oyiga 1 000 000 von.",
+        "ru": "Правила приёма обещают каждому новому студенту дневной формы (без работы в Корее и за рубежом) скидку до 80% на 1-й семестр. Точную сумму и список объявляют после зачисления. Дальше: 15–100% по оценкам, 15% за TOPIK 4 и выше, полученный во время учёбы, 50% по рекомендации профессора, в проекте BK21 1 000 000 вон в месяц.",
+        "en": "The guide plans up to 80% off the 1st semester for every new full-time student (no job in Korea or elsewhere). The final amount and list are announced after admission. Later: 15–100% by grades, 15% for TOPIK 4 or higher earned while studying, 50% on a professor's recommendation, KRW 1,000,000 a month in a BK21 project."
+      },
+      "notes": {
+        "uz": "Bir semestr narxi 2026-yil kuziniki, 1-semestrda yana 178 000 von kirish to'lovi olinadi. Mart uchun ikkala bosqich yopilgan. Sentabrga ham qabul bor: 2027-yil sanalari hali yo'q, 2026-yilda suhbatlar 7–8-may va 16–17-iyunda bo'lgan. Oxirgi kuni ariza Toshkent vaqti bilan 13:00 da yopiladi. Suhbatni kafedra o'tkazadi, chet eldagilar bilan onlayn yoki telefonda. O'tish bali 100 dan 60: 40 tasi til natijasi, 60 tasi suhbat.",
+        "ru": "Цена семестра указана на осень 2026 года, в 1-м семестре добавляется вступительный взнос 178 000 вон. На март оба этапа закрыты. Набор есть и на сентябрь: дат на 2027 год пока нет, в 2026 собеседования были 7–8 мая и 16–17 июня. В последний день заявки закрываются в 13:00 по Ташкенту. Собеседование проводит кафедра, с теми, кто за границей, онлайн или по телефону. Проходной балл 60 из 100: 40 за язык, 60 за собеседование.",
+        "en": "The price per semester is that of autumn 2026; an admission fee of KRW 178,000 is added in the 1st semester. Both March rounds are closed. There is a September intake too: its 2027 dates are not out, in 2026 the interviews were on 7–8 May and 16–17 June. On the last day the form closes at 13:00 Tashkent time. The department interviews you, online or by phone if you are abroad. You need 60 points of 100: 40 for your language score, 60 for the interview."
+      },
+      "confidence": "official"
+    },
+    {
+      "code": "master-open",
+      "level": "master",
+      "name": {
+        "uz": "Magistratura: til sertifikati so'ralmaydigan yo'nalishlar",
+        "ru": "Магистратура: направления, где языковой сертификат не обязателен",
+        "en": "Master's: majors that do not ask for a language certificate"
+      },
+      "teach": [
+        "ko",
+        "en"
+      ],
+      "fields": [
+        "engineering",
+        "science",
+        "agriculture",
+        "health",
+        "it",
+        "education",
+        "design",
+        "sport"
+      ],
+      "majors": [
+        "Mechanical Engineering",
+        "Mechanical Design Engineering",
+        "Mechanical System Engineering",
+        "Mechanical-Aerospace-Electric Convergence Engineering",
+        "Civil Engineering",
+        "Energy Engineering",
+        "Energy Storage·Conversion Engineering",
+        "Green Hydrogen·Fuel Cell Engineering",
+        "Semiconductor and Chemical Engineering",
+        "Electronic Information Materials Engineering",
+        "Nano Convergence Engineering",
+        "Bio·nano Convergence Engineering",
+        "Bioprocess Engineering",
+        "Design and Manufacturing",
+        "IT Applied Systems Engineering",
+        "Physical-AI Convergence Engineering",
+        "Applied Plasma & Quantum Beam Engineering",
+        "Convergence Technology Engineering",
+        "JBNU-KIST Industry-Academia Convergence Research",
+        "Physics",
+        "Chemistry",
+        "Earth and Environmental Sciences",
+        "Nanoscience and Technology",
+        "Bioactive Materials",
+        "Science Education (Chemistry Education)",
+        "Agricultural Engineering",
+        "Agricultural Biology",
+        "Agriculture and Convergence Technology",
+        "Wood Science Technology",
+        "Food Science & Technology",
+        "Animal Science",
+        "Landscape Architecture",
+        "Biotechnology",
+        "Environmental Biotechnology",
+        "Bio-convergence Science",
+        "Veterinary and Animal Science",
+        "Veterinary Medicine",
+        "Pharmacy",
+        "Medical Science",
+        "Medicine (only with a bachelor's degree in medicine)",
+        "Mechano Biohealth",
+        "Sports Science",
+        "Physical Education",
+        "Industrial Design",
+        "Korean Music"
+      ],
+      "tuition": {
+        "min": 3776000,
+        "max": 5607000,
+        "currency": "KRW",
+        "per": "semester",
+        "year": 2026
+      },
+      "months": 24,
+      "fee": {
+        "amount": 80000,
+        "currency": "KRW"
+      },
+      "min_grade": null,
+      "tests": [],
+      "tests_required": false,
+      "tests_note": {
+        "uz": "Bu yo'nalishlarga til sertifikatisiz topshirsa bo'ladi. Lekin 100 balldan 40 tasi til natijasi uchun beriladi, o'tish bali esa 60: sertifikat bo'lsa, albatta qo'shing. Suhbat koreys yoki ingliz tilida. Nano Convergence va Electronic Information Materials Engineering faqat ingliz tilida o'qitiladi, boshqalari koreys yoki koreys va ingliz tilida.",
+        "ru": "Сюда можно подать и без языкового сертификата. Но 40 баллов из 100 дают за язык, а проходной балл 60: если сертификат есть, обязательно приложите. Собеседование на корейском или английском. Nano Convergence и Electronic Information Materials Engineering преподают только на английском, остальные на корейском или на корейском и английском.",
+        "en": "You can apply here without a language certificate. But 40 of the 100 points are for your language score and you need 60: if you have a certificate, add it. The interview is in Korean or English. Nano Convergence and Electronic Information Materials Engineering are taught in English only, the others in Korean or in Korean and English."
+      },
+      "school_years": null,
+      "funds": {
+        "amount": 16000000,
+        "currency": "KRW"
+      },
+      "docs": [
+        {
+          "type": "application_form",
+          "required": true,
+          "original": true,
+          "note": {
+            "uz": "UWAY'da to'ldiriladi. Ariza va uning qabul qilingani haqidagi varaq chop etilib, boshqa hujjatlar bilan yuboriladi.",
+            "ru": "Заполняется на UWAY. Распечатку заявки и подтверждение её приёма отправляют вместе с остальными бумагами.",
+            "en": "Filled in on UWAY. The printed application and its receipt go with the other papers."
+          }
+        },
+        {
+          "type": "motivation",
+          "required": true,
+          "original": true,
+          "note": {
+            "uz": "O'quv rejasi, UWAY'da yoziladi va chop etiladi. 3 savol: o'zingiz haqingizda va nega topshiryapsiz, batafsil o'quv rejasi, bitirgandan keyingi rejalar.",
+            "ru": "План учёбы: пишется на UWAY и распечатывается. 3 вопроса: о себе и почему подаёте, подробный план учёбы, планы после выпуска.",
+            "en": "The research plan: written on UWAY and printed. 3 questions: about you and why you apply, a detailed study plan, plans after graduation."
+          }
+        },
+        {
+          "type": "consent_form",
+          "required": true,
+          "original": true,
+          "note": {
+            "uz": "Shaxsiy ma'lumotlardan foydalanishga rozilik: onlayn arizadan keyin chop etiladi va imzolanadi.",
+            "ru": "Согласие на использование личных данных: распечатывается после онлайн-заявки и подписывается.",
+            "en": "Consent to the use of your personal data: printed after the online application and signed."
+          }
+        },
+        {
+          "type": "uni_diploma",
+          "required": true,
+          "apostille": true,
+          "translate": [
+            "ko",
+            "en"
+          ],
+          "original": true,
+          "note": {
+            "uz": "Bakalavr diplomi, apostil yoki Koreya elchixonasi tasdig'i bilan. Faqat bir marta berilsa, notarial nusxasi ham bo'ladi. Hali o'qiyotganlar avval ma'lumotnoma, o'qishgacha olingan diplomni mart uchun 2027-yil 19-fevralgacha beradi. Tarjima notarial bo'lmasa: 3-shakl va tarjimon diplomi.",
+            "ru": "Диплом бакалавра с апостилем или заверением посольства Кореи. Если его выдают один раз, подойдёт нотариальная копия. Кто ещё учится, сначала сдаёт справку, а диплом (выданный до начала учёбы) на март до 19 февраля 2027. Если перевод не нотариальный, нужны бланк № 3 и диплом переводчика.",
+            "en": "Bachelor's diploma with an apostille or Korean embassy confirmation. Issued only once: a notarised copy will do. Still studying: first a certificate of expected graduation, for March the diploma (dated before term starts) by 19 February 2027. Translation not notarised: form 3, translator's diploma."
+          }
+        },
+        {
+          "type": "uni_transcript",
+          "required": true,
+          "apostille": true,
+          "translate": [
+            "ko",
+            "en"
+          ],
+          "original": true,
+          "note": {
+            "uz": "Onlayn arizaga ham yuklanadi. Qo'llanmaning koreyscha matni baholarga ham apostil so'raydi. O'rtacha ball va shkala yozilmagan bo'lsa, universitetingiz tasdig'i (2-shakl) yoki foreigncredits.com hisobi qo'shiladi, aks holda baholashda yo'qotasiz.",
+            "ru": "Загружается и в онлайн-заявку. Корейский текст правил просит апостиль и на оценки. Если средний балл и шкала не указаны, приложите подтверждение вуза (бланк № 2) или пересчёт с foreigncredits.com, иначе потеряете при оценке.",
+            "en": "Also uploaded in the online application. The Korean text of the guide asks for an apostille on the transcript too. If it shows no average and scale, add your university's confirmation (form 2) or a foreigncredits.com conversion, or you lose out in the evaluation."
+          }
+        },
+        {
+          "type": "language_cert",
+          "required": false,
+          "original": true,
+          "note": {
+            "uz": "Bo'lsa, qo'shing: til natijasi 100 balldan 40 tasini beradi, faqat ariza muddatida topshirilgan hujjat hisobga olinadi. 2 yildan eski bo'lmasin.",
+            "ru": "Приложите, если есть: за язык дают 40 баллов из 100, и считают только бумаги, сданные в срок. Не старше 2 лет.",
+            "en": "Add it if you have one: language gives 40 of the 100 points, and only papers handed in by the deadline count. No older than 2 years."
+          }
+        },
+        {
+          "type": "birth_certificate",
+          "required": true,
+          "translate": [
+            "ko",
+            "en"
+          ],
+          "original": true,
+          "note": {
+            "uz": "Yoki oila tarkibi haqida ma'lumotnoma. Siz va ota-onangizning ismi, fuqaroligi va qarindoshligi ko'rinsin. Tarjima bilan asli yoki notarial nusxa. Vafot yoki ajrashish sabab qarindoshlikni isbotlab bo'lmasa, shuning hujjati ham kerak.",
+            "ru": "Или справка о составе семьи. Должны быть видны имена, гражданство и родство ваше и родителей. Оригинал с переводом или нотариальная копия. Если из-за смерти или развода родство не доказать, нужен документ об этом.",
+            "en": "Or a family relation certificate. It must show your and your parents' names, nationality and how you are related. The original with a translation or a notarised copy. If a death or divorce makes that impossible, a document proving it."
+          }
+        },
+        {
+          "type": "parents_passport",
+          "required": true,
+          "note": {
+            "uz": "Ota va onaning pasporti, pasporti bo'lmasa ID kartasi nusxasi. Ulardan biri Koreya fuqarosi bo'lsa, faqat maktab va universitetni to'liq Koreyadan tashqarida o'qiganlar topshira oladi. Ular buning o'rniga hamma diplomlari va Koreyaga kirib-chiqish ma'lumotnomasini beradi.",
+            "ru": "Копии паспортов обоих родителей, а если паспорта нет, ID-карты. Если кто-то из родителей гражданин Кореи, подать можно, только если и школу, и вуз вы целиком окончили за пределами Кореи. Тогда вместо этого сдают все дипломы и справку о въездах в Корею.",
+            "en": "Copies of both parents' passports, or ID cards if they have none. If a parent is a Korean citizen, you can apply only if you did all your education, school and university, outside Korea. You then hand in all your diplomas and a record of entries to Korea instead."
+          }
+        },
+        {
+          "type": "bank_statement",
+          "required": true,
+          "original": true,
+          "later": true,
+          "note": {
+            "uz": "O'zingiz yoki ota-onangiz nomida kamida 16 mln von (taxminan 13 000 dollar), 30 kundan eski bo'lmasin. Ariza bilan yoki qabuldan keyin, vizadan oldin. O'rniga homiylik xati (Koreya Adliya vazirligi shakli) yoki universitet stipendiyasi hujjati o'tadi. Koreyada yashovchidan o'z Koreya hisobi kerak.",
+            "ru": "На ваше имя или имя родителя, не менее 16 млн вон (около 13 000 долларов), не старше 30 дней. С заявкой или после зачисления, до визы. Вместо неё подойдёт поручительство по форме Минюста Кореи или справка о стипендии университета. Кто живёт в Корее, показывает свой корейский счёт.",
+            "en": "In your own or a parent's name, at least KRW 16 million (about $13,000), no older than 30 days. With the application or after admission, before the visa. A guarantee on the Korean Justice Ministry form or a JBNU scholarship paper will do instead. In Korea: only a Korean account in your own name."
+          }
+        },
+        {
+          "type": "passport",
+          "required": true,
+          "note": {
+            "uz": "Muddati o'tmagan pasport nusxasi. Koreya fuqaroligi bo'lganlar bu yo'l bilan topshira olmaydi.",
+            "ru": "Копия действующего паспорта. С корейским гражданством подать заявку этим путём нельзя.",
+            "en": "A copy of a valid passport. Korean citizens cannot apply this way."
+          }
+        },
+        {
+          "type": "photo",
+          "required": true,
+          "note": {
+            "uz": "Onlayn arizaga yuklanadi.",
+            "ru": "Загружается в онлайн-заявку.",
+            "en": "Uploaded in the online application."
+          }
+        },
+        {
+          "type": "portfolio",
+          "required": false,
+          "note": {
+            "uz": "Faqat san'at kolleji va Design and Manufacturing uchun. Music va Korean Music'ga topshirganlar qo'llanmaning 19-betidagi asarlarni USB'da beradi.",
+            "ru": "Только для колледжа искусств и Design and Manufacturing. На Music и Korean Music сдают на USB произведения со страницы 19 правил приёма.",
+            "en": "Only for the College of Arts and Design and Manufacturing. For Music and Korean Music: the pieces listed on page 19 of the guide, on a USB stick."
+          }
+        },
+        {
+          "type": "other",
+          "required": false,
+          "note": {
+            "uz": "Xorijliklarni ro'yxatga olish kartasining (ARC) nusxasi. Faqat Koreyada yashayotganlarga kerak.",
+            "ru": "Копия карты регистрации иностранца (ARC). Только для тех, кто уже живёт в Корее.",
+            "en": "A copy of your alien registration card (ARC). Only if you already live in Korea."
+          }
+        }
+      ],
+      "intakes": [
+        {
+          "term": "2027-03",
+          "open": "2026-09-21",
+          "close": "2026-10-02",
+          "docs_by": "2026-10-12",
+          "result": "2026-11-13",
+          "start": "2027-03-02",
+          "sure": true
+        },
+        {
+          "term": "2027-03",
+          "open": "2026-11-09",
+          "close": "2026-11-20",
+          "docs_by": "2026-11-27",
+          "result": "2027-01-06",
+          "start": "2027-03-02",
+          "sure": true
+        },
+        {
+          "term": "2027-09",
+          "open": null,
+          "close": null,
+          "docs_by": null,
+          "result": "2027-05-22",
+          "start": "2027-09-01",
+          "sure": false
+        },
+        {
+          "term": "2027-09",
+          "open": null,
+          "close": null,
+          "docs_by": null,
+          "result": "2027-07-07",
+          "start": "2027-09-01",
+          "sure": false
+        }
+      ],
+      "result_weeks": null,
+      "method": "portal",
+      "apply_url": "https://ipsi1.uwayapply.com/2027/foreign/jbnugrad/?CHA=2",
+      "interview": "yes",
+      "scholarship": {
+        "uz": "Qo'llanmada hamma kunduzgi yangi talabaga (Koreyada ham, chet elda ham ishi yo'q) 1-semestrda kontraktning 80%igacha chegirma rejalashtirilgan. Yakuniy miqdor va ro'yxat qabuldan keyin e'lon qilinadi. Keyin: baholarga qarab 15–100%, o'qish davrida TOPIK 4 va undan yuqorisini olganlarga 15%, professor tavsiyasi bilan 50%, BK21 loyihasida oyiga 1 000 000 von.",
+        "ru": "Правила приёма обещают каждому новому студенту дневной формы (без работы в Корее и за рубежом) скидку до 80% на 1-й семестр. Точную сумму и список объявляют после зачисления. Дальше: 15–100% по оценкам, 15% за TOPIK 4 и выше, полученный во время учёбы, 50% по рекомендации профессора, в проекте BK21 1 000 000 вон в месяц.",
+        "en": "The guide plans up to 80% off the 1st semester for every new full-time student (no job in Korea or elsewhere). The final amount and list are announced after admission. Later: 15–100% by grades, 15% for TOPIK 4 or higher earned while studying, 50% on a professor's recommendation, KRW 1,000,000 a month in a BK21 project."
+      },
+      "notes": {
+        "uz": "Bir semestr narxi (2026-yil kuzi): tabiiy fanlar, qishloq xo'jaligi va sport 3 776 000 von, muhandislik 4 048 000, san'at 4 166 000, farmatsiya 4 419 000, veterinariya 4 490 000, tibbiyot 5 607 000, 1-semestrda yana 178 000. Mart uchun ikkala bosqich yopilgan. Sentabrga ham qabul bor: 2027-yil sanalari hali yo'q, 2026-yilda suhbatlar 7–8-may va 16–17-iyunda bo'lgan. Oxirgi kuni ariza Toshkent vaqti bilan 13:00 da yopiladi. Suhbatni kafedra o'tkazadi, chet eldagilar bilan onlayn yoki telefonda. Ba'zi yo'nalishlar Iksan, Jeongeup va Saemangeum kampuslarida.",
+        "ru": "Цена семестра (осень 2026): естественные, аграрные науки и спорт 3 776 000 вон, инженерия 4 048 000, искусство 4 166 000, фармация 4 419 000, ветеринария 4 490 000, медицина 5 607 000, в 1-м семестре ещё 178 000. На март оба этапа закрыты. Набор есть и на сентябрь: дат на 2027 год пока нет, в 2026 собеседования были 7–8 мая и 16–17 июня. В последний день заявки закрываются в 13:00 по Ташкенту. Собеседование проводит кафедра, с теми, кто за границей, онлайн или по телефону. Часть направлений в кампусах Иксан, Чонып и Сэмангым.",
+        "en": "Price per semester (autumn 2026): natural sciences, agriculture and sport KRW 3,776,000, engineering 4,048,000, arts 4,166,000, pharmacy 4,419,000, veterinary medicine 4,490,000, medicine 5,607,000, plus 178,000 in the 1st semester. Both March rounds are closed. There is a September intake too: its 2027 dates are not out, in 2026 the interviews were on 7–8 May and 16–17 June. On the last day the form closes at 13:00 Tashkent time. The department interviews you, online or by phone if you are abroad. Some majors are at the Iksan, Jeongeup and Saemangeum campuses."
+      },
+      "confidence": "official"
+    }
+  ]
+}

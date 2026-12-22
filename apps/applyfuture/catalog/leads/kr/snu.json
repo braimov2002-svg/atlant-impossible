@@ -167,6 +167,7 @@
         { "test": "teps", "min": 269 }
       ],
       "tests_required": true,
+      "contest": true,
       "tests_note": {
         "uz": "Shulardan bittasi yetarli. Koreya universiteti qoshidagi til markazida 4-darajani bitirganlik ham o'tadi. 2026-yil 21-yanvardan boshlab topshirilgan TOEFL uchun yangi shkalada 4.0 kerak. TOEFL ITP va IELTS Indicator qabul qilinmaydi.",
         "ru": "Достаточно одного из них. Подходит и оконченный 4-й уровень языкового центра при корейском университете. Для TOEFL, сданного с 21 января 2026 года, нужно 4.0 по новой шкале. TOEFL ITP и IELTS Indicator не принимают.",
@@ -179,7 +180,7 @@
         {
           "type": "recommendation",
           "required": true,
-          "direct": true,
+          "later": true,
           "note": {
             "uz": "Fayl yuklash shart emas: tavsiya beruvchi uni universitetga o'zi onlayn topshiradi (2027-yil mart uchun 10-iyulgacha edi). Uning ismi va emailini xodimimizga yozing.",
             "ru": "Файл загружать не нужно: рекомендатель сам отправляет его в университет онлайн (для марта 2027 года было до 10 июля). Напишите нашему сотруднику его имя и email.",
@@ -270,7 +271,7 @@
         "en": "Master's, international admission"
       },
       "teach": ["ko", "en"],
-      "fields": ["humanities", "social", "engineering", "science", "health", "design", "media"],
+      "fields": ["humanities", "social", "business", "engineering", "science", "health", "design", "media"],
       "tuition": { "min": 3109000, "max": 5962000, "currency": "KRW", "per": "semester", "year": 2026 },
       "fee": { "amount": 90000, "currency": "KRW" },
       "min_grade": null,
@@ -281,117 +282,11 @@
         { "test": "teps", "min": 269 }
       ],
       "tests_required": true,
+      "contest": true,
       "tests_note": {
         "uz": "Shulardan bittasi yetarli. Koreya universiteti qoshidagi til markazida 4-darajani bitirganlik ham o'tadi. Ayrim yo'nalishlar ko'proq so'raydi: masalan, biznes boshqaruvi va san'at menejmenti TOPIK 6.",
         "ru": "Достаточно одного из них. Подходит и оконченный 4-й уровень языкового центра при корейском университете. Некоторые направления требуют больше: например, бизнес-администрирование и арт-менеджмент TOPIK 6.",
         "en": "Any one of these is enough. Finishing level 4 at a Korean university's language institute also counts. Some departments ask for more: for example, business administration and arts management want TOPIK 6."
-      },
-      "funds": { "amount": 20000000, "currency": "KRW" },
-      "docs": [
-        { "type": "application_form", "required": true },
-        { "type": "motivation", "required": true },
-        {
-          "type": "recommendation",
-          "required": true,
-          "direct": true,
-          "note": {
-            "uz": "Fayl yuklash shart emas: tavsiya beruvchi uni universitetga o'zi, faqat onlayn topshiradi. Uning ismi va emailini xodimimizga yozing.",
-            "ru": "Файл загружать не нужно: рекомендатель сам отправляет его в университет, только онлайн. Напишите нашему сотруднику его имя и email.",
-            "en": "Nothing to upload: the recommender sends it to the university, online only. Write their name and email to our staff."
-          }
-        },
-        {
-          "type": "uni_diploma",
-          "required": true,
-          "apostille": "after",
-          "translate": ["ko", "en"],
-          "original": "after",
-          "note": {
-            "uz": "Arizada skaner nusxa yuklanadi. Apostilli asl nusxa dastlabki qabuldan keyin yuboriladi. Tarjima notarial. Mart uchun diplom 28-fevralgacha olingan bo'lishi kerak.",
-            "ru": "При подаче загружают скан. Оригинал с апостилем отправляют после предварительного зачисления. Перевод нотариальный. Для марта диплом нужен до 28 февраля.",
-            "en": "Upload a scan when you apply. The original with an apostille goes after preliminary admission. The translation must be notarised. For March the degree must be finished by 28 February."
-          }
-        },
-        {
-          "type": "uni_transcript",
-          "required": true,
-          "apostille": "after",
-          "translate": ["ko", "en"],
-          "original": "after"
-        },
-        { "type": "language_cert", "required": true },
-        { "type": "passport", "required": true },
-        {
-          "type": "parents_passport",
-          "required": true,
-          "note": {
-            "uz": "Ota-onangiz ham Koreya fuqarosi emasligini ko'rsatadi.",
-            "ru": "Показывает, что родители тоже не граждане Кореи.",
-            "en": "Shows that your parents are not Korean citizens either."
-          }
-        },
-        {
-          "type": "birth_certificate",
-          "required": true,
-          "translate": ["ko", "en"],
-          "note": {
-            "uz": "Yoki oila tarkibi haqida ma'lumotnoma. Tarjima notarial.",
-            "ru": "Или справка о составе семьи. Перевод нотариальный.",
-            "en": "Or a family relation certificate. The translation must be notarised."
-          }
-        },
-        {
-          "type": "bank_statement",
-          "required": true,
-          "later": true,
-          "note": {
-            "uz": "D-2 viza uchun: bir yillik o'qish va yashash puli. Universitetning eski viza sahifasida 20 mln von yozilgan, aniq summani elchixonadan so'rang.",
-            "ru": "Для визы D-2: деньги на год учёбы и жизни. На старой странице университета о визах указано 20 млн вон, точную сумму уточните в посольстве.",
-            "en": "For the D-2 visa: money for a year of study and living. The university's older visa page says KRW 20 million; ask the embassy for the exact amount."
-          }
-        }
-      ],
-      "intakes": [
-        { "term": "2027-03", "open": "2026-07-06", "close": "2026-07-09", "docs_by": "2026-11-03", "result": "2026-11-20", "sure": true },
-        { "term": "2027-09", "open": "2027-03-03", "close": "2027-03-05", "result": "2027-06-26", "sure": false }
-      ],
-      "method": "portal",
-      "apply_url": "https://en.snu.ac.kr/admission/graduate/application",
-      "interview": "maybe",
-      "scholarship": {
-        "uz": "SNU Global Scholarship (faqat magistratura va doktorantura): 1-tur — o'qish bepul, oyiga 1 200 000 von va aviachipta puli; 2-tur — faqat o'qish bepul.",
-        "ru": "SNU Global Scholarship (только магистратура и докторантура): 1-й тип даёт бесплатную учёбу, 1 200 000 вон в месяц и деньги на авиабилет; 2-й тип — только бесплатную учёбу.",
-        "en": "SNU Global Scholarship (graduate students only): type 1 gives free tuition, KRW 1,200,000 a month and airfare support; type 2 gives free tuition only."
-      },
-      "notes": {
-        "uz": "O'zi ham, ota-onasi ham Koreya fuqarosi bo'lmaganlar uchun. Semestr narxi: gumanitar 3 109 000 von, muhandislik 3 828 000 von, klinik tibbiyot 5 962 000 von. Birinchi semestrda qo'shimcha 169 000 von kirish to'lovi. Kunduzgi MBA alohida: 10 782 500 von. Mart uchun dastlabki natija oktabr o'rtasida chiqqan.",
-        "ru": "Для тех, кто сам не гражданин Кореи и чьи родители тоже не граждане Кореи. Цена за семестр: гуманитарные 3 109 000 вон, инженерия 3 828 000 вон, клиническая медицина 5 962 000 вон. В первом семестре ещё вступительный взнос 169 000 вон. Дневная программа MBA — отдельно: 10 782 500 вон. Предварительные результаты на март вышли в середине октября.",
-        "en": "For applicants who are not Korean citizens and whose parents are not either. Price per semester: humanities KRW 3,109,000, engineering KRW 3,828,000, clinical medicine KRW 5,962,000. The first semester adds a KRW 169,000 admission fee. The full-time MBA is separate: KRW 10,782,500. Preliminary results for March came out in mid-October."
-      },
-      "confidence": "official"
-    },
-    {
-      "code": "master-business",
-      "level": "master",
-      "name": {
-        "uz": "Magistratura: biznes boshqaruvi va san'at menejmenti",
-        "ru": "Магистратура: бизнес-администрирование и арт-менеджмент",
-        "en": "Master's: Business Administration and Arts Management"
-      },
-      "teach": ["ko", "en"],
-      "fields": ["business", "design"],
-      "majors": ["Business Administration", "Arts Management"],
-      "tuition": { "min": 3109000, "max": 5962000, "currency": "KRW", "per": "semester", "year": 2026 },
-      "fee": { "amount": 90000, "currency": "KRW" },
-      "min_grade": null,
-      "tests": [
-        { "test": "topik", "min": 6 }
-      ],
-      "tests_required": true,
-      "tests_note": {
-        "uz": "Ayrim yo'nalishlar ko'proq so'raydi: masalan, biznes boshqaruvi va san'at menejmenti TOPIK 6.",
-        "ru": "Некоторые направления требуют больше: например, бизнес-администрирование и арт-менеджмент TOPIK 6.",
-        "en": "Some departments ask for more: for example, business administration and arts management want TOPIK 6."
       },
       "funds": { "amount": 20000000, "currency": "KRW" },
       "docs": [

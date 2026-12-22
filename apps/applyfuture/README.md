@@ -108,9 +108,14 @@ Yangi hujjatlar R2’ga tushadi, eskilari joyida ochilaveradi.
 
 ## Universitetlar ro‘yxati
 
-Har bir universitet `catalog/<davlat>/<nomi>.json` faylida, qoidalari [catalog/FORMAT.md](catalog/FORMAT.md) da.
-Eng muhimi: taxmin yozilmaydi, manbasi yo‘q narsa bo‘sh qoladi va ilova «aniqlanmagan» deydi.
-Admin ilovaning o‘zida ham tahrirlay oladi; qo‘lda tahrirlangan universitetni keyingi yangilash o‘zgartirmaydi.
+Ma'lumot ikki qadamda kiradi:
+
+1. **Qoralama.** `catalog/drafts/<davlat>/<nomi>.json` fayli: har bir raqam yonida rasmiy sahifa havolasi, sahifadan iqtibos va
+   sana. Qoidalari [catalog/FORMAT.md](catalog/FORMAT.md) da. Eng muhimi: taxmin yozilmaydi, sahifada yo‘q narsa «aniqlanmagan» bo‘ladi.
+2. **Tasdiq.** Moderator ilovada (**Catalog** bo‘limi) havolani ochib solishtiradi va tasdiqlaydi. Shundan keyingina talaba ko‘radi.
+
+Qoralamani bazaga `npm run catalog:import` yoki ilovadagi «Import» olib kiradi; odam tasdiqlagan yoki yozgan narsa o‘zgarmaydi.
+`catalog/leads` – eski, tasdiqlanmagan yozuvlar; ilova ularni o‘qimaydi.
 
 ## Boshqa qismlar
 
@@ -125,7 +130,7 @@ npm install
 npm run demo -w @applyfuture/app                          # hammasi shu kompyuterda, o‘ylab topilgan odamlar bilan
 npx vitest run apps/applyfuture                              # server va qoidalar testlari
 node apps/applyfuture/test/browser/run.mjs --web 5173        # demo ishlab turganda: brauzerda odamdek bosib chiqadi
-npm run catalog:check -w @applyfuture/app                 # universitet fayllari to‘g‘rimi
+npm run catalog:check -w @applyfuture/app                 # qoralama fayllar to‘g‘rimi
 ```
 
 - `src/shared`: server va ekranlar birga ishlatadigan qoidalar (moslik, holatlar, hujjatlar ro‘yxati).
@@ -139,7 +144,7 @@ npx wrangler d1 create apply                           # chiqqan database_id ni 
 node scripts/keys.mjs /xavfsiz/joy/apply-keys.json
 npm run deploy                                         # yoki deploy:embedded, fayl yuklash ishlamaydigan tarmoqda
 npx wrangler secret bulk /xavfsiz/joy/apply-keys.json
-node scripts/seed-catalog.mjs > /tmp/catalog.sql && npx wrangler d1 execute applyfuture --remote --yes --file /tmp/catalog.sql
+npm run catalog:import                                 # CLOUDFLARE_ACCOUNT_ID va CLOUDFLARE_API_TOKEN kerak
 ```
 
 Sayt ochilgach GitHub’da **Actions → Apply setup files → Run workflow**ni bosing: Windows, macOS va Android

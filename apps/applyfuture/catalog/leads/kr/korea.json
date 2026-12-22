@@ -84,7 +84,7 @@
       "fee": { "amount": 150000, "currency": "KRW" },
       "min_grade": null,
       "tests": [],
-      "tests_required": true,
+      "tests_required": null,
       "tests_note": {
         "uz": "Qo'llanmada eng past ballni topa olmadik. O'qish boshlanishi koreys tili darajangizga bog'liq: 5–6: cheklov yo'q; 4: bir semestr til kursi va ko'pi bilan 6 kredit mutaxassislik fani; 3 va past: ikki semestr til kursi, mutaxassislik fanlarisiz. Global Open Majorda mutaxassislik 1-kursdan keyin beriladi: o'zingiz tanlaganini olish uchun TOPIK 5, IELTS 7.0 yoki TOEFL iBT 100 (yangi shkalada 5) kerak.",
         "ru": "Минимальный балл в правилах мы не нашли. Уровень корейского решает, как вы начнёте: 5–6: без ограничений; 4: семестр корейского и до 6 кредитов по специальности; 3 и ниже: два семестра корейского без предметов специальности. В Global Open Major специальность дают после 1 курса: чтобы получить выбранную, нужен TOPIK 5, IELTS 7.0 или TOEFL iBT 100 (5 по новой шкале).",
@@ -133,7 +133,7 @@
       "fee": { "amount": 150000, "currency": "KRW" },
       "min_grade": null,
       "tests": [],
-      "tests_required": true,
+      "tests_required": null,
       "tests_note": {
         "uz": "Koreys tili darajangiz qanday bo'lmasin, ingliz tilini isbotlash shart. Eng past ballni topa olmadik.",
         "ru": "Английский нужно подтвердить при любом уровне корейского. Минимальный балл мы не нашли.",

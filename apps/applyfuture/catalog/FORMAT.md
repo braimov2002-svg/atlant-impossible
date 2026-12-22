@@ -1,49 +1,134 @@
-# University catalog: one JSON file per university
+# Draft files: what the official pages say, before anybody has confirmed it
 
-`catalog/<country code in lower case>/<slug>.json`, checked by
-`node scripts/check-catalog.mjs` (run it from `apps/applyfuture`). The exact shape is
-`University` in `src/shared/catalog.ts`; all allowed codes are in `src/shared/names.ts`.
+- `catalog/drafts/<country code in lower case>/<slug>.json` – one institution
+- `catalog/drafts/<country code>/country.json` – the country: its official list of institutions, its visa rules
+- `catalog/leads/` – older notes of ours about 64 universities, partly from other people's pages. They may tell you where to look.
+  Nothing is copied from there without its official page, and the app never reads them.
 
-## The rule above all others
+A file becomes rows in the database (`src/server/drafts.ts`). Every row is a draft: a moderator opens its page, compares, and
+confirms it, corrects it or writes "the page does not say". Students see nothing of it before that.
+Check a file with `node scripts/check-catalog.mjs <file>`; the exact fields are in `src/shared/facts.ts`, all codes in
+`src/shared/names.ts`, an example of the shape is `demo/demo-hangang.json`.
 
-**Never guess.** Students decide where to spend their money and a year of their
-life from these numbers. Write a value only if a source states it. What no
-source states stays `null` (or out of the list) and the app says "not known".
-Leave out a wrong-looking number rather than "fixing" it.
+## The rules above all others
 
-- Prefer the university's own site and its admission guide (PDF). `official: true`
-  marks such sources, and government ones. Agencies, blogs, aggregators and
-  Wikipedia are `official: false`.
-- `confidence: "official"` only if tuition, tests and dates of that program come
-  from official sources. Otherwise `"secondary"`.
-- `checked_at` is the day you checked.
+1. **Never guess.** Students decide about their money and a year of their life with these numbers. Nothing from memory, nothing
+   worked out, nothing "as last year". Every fact names the page it is from (`source`) and gives that page's own words (`quote`).
+2. **Only official pages**: the institution's own site and guides (`official`), the list of a ministry or an accreditation body
+   (`register`), a national portal for students (`portal`). Agencies, blogs, rankings of others and encyclopaedias are no source.
+3. **Read the terms first.** No page whose `robots.txt` or terms of use forbid collecting. No signing in, no forms, no captcha.
+   A few requests, not hundreds; take the facts in short quotes, never whole texts.
+4. **What the page does not say is written down as such**: `"said": false` (see below). It is not the same as "not required".
+5. The newest guide, for the coming intake, for international students. A guide of an older year is a source only for what has no
+   year (then say the year in the `note`), never for dates, prices or minimum scores of the new one.
 
-## Fields people get wrong
+## A file
 
-| Field | How to fill it |
+```json
+{
+  "slug": "example", "name": "Example University", "name_local": "예시대학교", "country": "KR", "city": "Busan",
+  "kind": "private", "type": "university", "website": "https://www.example.ac.kr/", "aliases": ["ekzampl", "экзампл"],
+  "submit": "portal",
+  "about": { "en": "One plain sentence.", "uz": "Bitta sodda gap.", "ru": "Одно простое предложение." },
+  "sources": {
+    "guide": { "url": "https://www.example.ac.kr/guide-2027.pdf", "title": "2027 admission guide for international students", "kind": "official", "language": "en", "seen_at": "2026-12-22" }
+  },
+  "accreditations": [ { "body": "Ministry of Education (Republic of Korea)", "valid_until": "2028-02-29", "source": "register", "quote": "…" } ],
+  "programs": [
+    {
+      "code": "bachelor-en", "level": "bachelor", "name": { "en": "Bachelor's in English", "uz": "Ingliz tilidagi bakalavr", "ru": "Бакалавриат на английском" },
+      "teach": ["en"], "fields": ["business", "it"], "majors": ["Business Administration", "Computer Engineering"], "months": 48,
+      "method": "portal", "apply_url": "https://apply.example.ac.kr/", "source": "guide", "quote": "English track: …",
+      "intakes": [], "admission_requirements": [], "language_routes": [], "tuition_fees": [], "scholarships": [], "required_documents": []
+    }
+  ]
+}
+```
+
+`slug` never changes once it is used. `aliases`: other ways people type the name, also in Uzbek and Russian letters.
+`qs_rank` only together with `qs_url`, the page of the ranking itself; else leave both out.
+`submit` is `portal` unless the institution takes applications from us.
+
+**A programme** is one *way in*, not one major: `bachelor-ko` (taught in Korean), `bachelor-en`, `master`, `language`. Split where
+requirements, prices or dates really differ for a group of majors, and only there. Its own `quote` says that it exists and in which
+language it is taught. Codes: lower-case letters, digits, hyphens; they never change either.
+
+## Every fact
+
+| Field | |
 | --- | --- |
-| `programs` | One entry per *route a student applies through*, not per major: e.g. `bachelor-en` (English track), `bachelor-ko` (Korean track), `master-en`, `language`. Split only when requirements, price or dates differ. Usually 2–5 entries. A major with a closing day, a score or a price of its own is a route of its own, right after the general one (`bachelor-en-nursing`): the app does not look at the major a student picks. |
-| `majors` | Official English names of majors in that route, the main ones (up to about 30). |
-| `fields` | Codes of the fields those majors fall into. Used by the search filter. |
-| `tuition` | For an international student. `min`/`max` across majors, `per` as the university charges it (`semester`, `year`, `term` for language courses, `total`). `year` is the year the price is for. |
-| `fee` | Application fee. |
-| `min_grade` | Percent 0–100, **only if the university publishes a minimum**. Convert linearly from its scale (e.g. 2.5 of 4.0 → 62.5) and say the original in `notes`. Uzbek 5-point marks run from 1 to 5: 4.5 → 87.5, 4.0 → 75, 3.0 → 50. |
-| `min_scale` | The scale the university itself names that minimum on: `"100"` (75% of 100), `"5"` (4.5 of 5), `"4"` (a US GPA of 3.0). A student whose marks are on the same scale is then compared to the letter; between two scales a near miss shows as "hard", not as "no". Leave it out when the page names another scale (4.33) or two of them. |
-| `tests` | Any ONE of them is enough. Codes in `TESTS`. CEFR as numbers: B1=3, B2=4, C1=5. |
-| `tests_required` | `true` a certificate is a must; when no score is published, leave `tests` empty and say in `tests_note` what is known. `false` one can apply without (say how in `tests_note`: own test, interview, condition before graduation): with exams listed, a degree course shows as "hard" to whoever has none. `null` the source does not say. |
-| `tests_to_start` | `true` only when the source says the certificate must still be valid (or no older than two years) on the day studies begin. Leave it out otherwise: then the day of applying counts. |
-| `school_years` | Only when the country or university demands a number of years above 11 (Uzbek school was 11 years), e.g. Italy 12. One year short shows as "hard": our staff ask the university first. |
-| `school_rule` | Bachelor's only. `foundation` when the Uzbek school certificate is not enough by itself (a foundation year, Studienkolleg or time at a university comes first); `lyceum` when a lyceum or college diploma is enough but an ordinary certificate is not. Leave it out when no such rule is published. The app reads this field, not the notes. |
-| `contest` | `true` when meeting the requirements is not enough: the source speaks of a contest, a nomination or a fixed number of places, or everybody admitted studies at the expense of the university or a state. Shows as "hard". Leave it out otherwise. |
-| `funds` | Balance to show in a bank account for the admission or the visa. |
-| `docs` | What the applicant hands in. `required: false` for "if you have it". `apostille` (`true`: the scan must carry it to apply; `"after"`: only admitted students bring it), `translate` (any one of the languages is enough), `original` (`true`: the paper itself goes by post with the application, so our own last day is a week earlier; `"after"`: a scan is enough to apply, the paper follows once the student is admitted), `later` (not needed to submit, asked for afterwards), `earned` (`true` for what nobody can simply fetch: a result of another exam such as SAT or GMAT, years of work; the answer to "can I get in?" then names it, so its `note` is a must). For bachelor's use `school_*`, for master's `uni_*`. |
-| `intakes` | Upcoming intakes only: studies starting in 2027 (and later, if announced). `sure: true` only for dates the university has announced for that very intake. If only last year's dates are known, move them by a year and set `sure: false`. If nothing is known, leave the list empty. A day named in `notes` has to stand here too: the app reads this list, not the notes. `soft: true` when `close` is only the recommended or priority day and later applications are looked at too. |
-| `method` | `portal` the university's own online form (including UWAY / Jinhak), `national` a country-wide system (uni-assist, Studielink, Universitaly, OUAC, UCAS), `email`, `post`. |
-| `accept.high` | `true` only with a source that shows a high admission rate (say it in `accept.note`). Otherwise `false`. |
-| `flags` | Korea: `ieqas_degree` / `ieqas_language` if the school is on the Ministry of Education's current list of certified universities (degree / language course); `visa_restricted` if it is on the current list of schools with visa restrictions. Any country: `women_only` if men cannot apply. |
-| `aliases` | How a student from Uzbekistan may type the name: Uzbek Latin and Cyrillic spellings, abbreviations, the local name without "University". |
-| `about` | One or two plain facts (where it is, what it is known for). No praise, no advertising. |
+| `source` | the short name of one of the file's `sources` |
+| `quote` | the words of the page, copied, in its language: the shortest piece that proves the value (up to about 300 signs). Two places of one page are joined with ` … `. In a table: the head of the column or row and the cell. If the page is not in English, our translation follows in brackets for the moderator: `TOPIK 3급 이상 [English: TOPIK level 3 or higher]`; where the institution has the same guide in English, take that one |
+| `term` | `"2027-03"`: holds for the studies that begin in that month only. Dates always have one; prices and requirements when the guide is of one intake |
+| `citizenship` | `"UZ"`: holds for citizens of this country only. For everybody: leave it out |
+| `note` | what a student has to know besides the value, in three languages, one or two plain sentences: `{ "en": …, "uz": …, "ru": … }`. Not a repetition of the value |
+| `said` | `false`: the page was read and does not say it. Then `kind` (or `type`) stands alone, with `source`, and no `quote` |
 
-Texts are `{ "uz": …, "ru": …, "en": … }`: Uzbek in Latin letters with plain
-apostrophes (`o'qish`), Russian, English. Uzbek is a must; write all three.
-Short and plain: the reader is a school leaver.
+Numbers are numbers (`4300000`, not `"4,300,000"`), days `YYYY-MM-DD`, months `YYYY-MM`. A day is the day in that country; an hour of
+closing goes into the `note`.
+
+### `intakes` – one row for each round of applications
+`term` (start of studies), `opens`, `closes`, `docs_by` (papers have to be there), `result_on`, `starts_on`, `rolling: true` (taken all
+the time), `soft: true` (`closes` is only recommended). Write only days the institution has published for that intake. If none are
+published yet: `{ "term": "2027-09", "said": false, "source": … }`. Rounds that are over are left out.
+
+### `admission_requirements` – by `kind`; `"mandatory": false` when it is only recommended
+| `kind` | besides |
+| --- | --- |
+| `education` | `need`: `school`, `bachelor` or `master`; `expected: true` those who finish before studies begin may apply, `false` they may not, left out: the page does not say; `rule`: `foundation` (the ordinary school certificate is not enough) or `lyceum` |
+| `grade` | `on`: the lowest average on each scale the page names: `{ "100": 70, "4.5": 2.5 }`; scales `5 100 4 4.3 4.5 10 12 20`. The page says that no minimum is asked: `"on": {}`. The page is silent: no row at all |
+| `years` | `min`: years of schooling |
+| `foreign` | not a citizen of that country; `parents: true`: neither may the parents be |
+| `funds` | `amount`, `currency`: money to be shown to the *institution* (what the visa asks for goes into `country.json`) |
+| `age`, `gap`, `work` | `min`/`max`; `max` years since the last studies; `years` |
+| `exam` | `test`, `min`: another exam than the language (SAT …) |
+| `interview`, `contest`, `women` | nothing: there is an interview / places are won in a contest / women only |
+| `other` | `note` says what |
+
+### `language_routes` – one row for every way to show the language; any one of them is enough
+| `kind` | besides |
+| --- | --- |
+| `certificate` | `test`, `min_total`, `sections` (lowest parts: `listening reading writing speaking`), `to_start: true` (must still hold when studies begin). One row for each exam and each minimum |
+| `own_exam` | `language`, `place`: `online` or `onsite` – the institution's own language test |
+| `interview` | `language`, `place` – the language is judged in an interview, no certificate is needed |
+| `moi` | `language` – a letter that earlier studies were in that language |
+| `conditional` | `language`, `course` (code of the language programme here), `test` and `min_total` if a lower certificate is still needed – admitted first, a language course comes before the studies |
+| `none` | the page says that no proof is asked for |
+
+The page says nothing about the language: one row `{ "kind": "certificate", "said": false, "source": … }` – never `none`.
+Another certificate that is accepted but has no code here goes into the `note` of the nearest row.
+TOEFL iBT has two scales: `toefl` (0–120) and `toefl6` (1–6, since 21 January 2026); write a row for each the page names.
+Different minimums for groups of majors: split the programme, or, when only a few majors differ, take the general minimum and name them in the `note`.
+
+### `tuition_fees`
+`kind`: `tuition application admission insurance dormitory other`; `amount_min`, `amount_max` (over all majors of the programme),
+`currency`, `per`: `semester year term total month once` (`term`: the ten weeks of a language course), `year`: the study year the price
+is of. Exactly what the page charges: no conversion, no adding up. No fee at all: `0`.
+
+### `scholarships`
+`name` in three languages, `covers`: `full` or `part` of the tuition (left out: something else), the `note` says how much and for whom.
+
+### `required_documents`
+`type` (codes in `names.ts`), `required`, `apostille`: `yes` or `after` (only once admitted), `translate`: any ONE of these languages, `original`: `yes`
+(the paper goes there by post with the application) or `after`, `later: true` (asked for only after admission), `direct: true` (its
+author sends it). `other` needs a `note`.
+
+### `accreditations`
+Who recognises the institution: `body`, `number`, `valid_from`, `valid_until`. Source: the register of the ministry or the accreditation
+body, where the institution's own name stands in the quote. Without a confirmed one the institution is never shown.
+
+## `country.json`
+
+```json
+{
+  "country": "KR",
+  "list": { "name": "…official name of the list…", "url": "https://…", "count": 123 },
+  "sources": { "visa": { "url": "https://…", "title": "…", "kind": "official", "language": "en", "seen_at": "2026-12-22" } },
+  "country_visa_rules": [
+    { "kind": "funds", "citizenship": "UZ", "levels": ["bachelor"], "amount": 20000000, "currency": "KRW", "note": { "en": "…", "uz": "…", "ru": "…" }, "source": "visa", "quote": "…" }
+  ]
+}
+```
+
+`kind`: `funds language interview document fee work other`; `levels` empty: for all. `list.count`: how many institutions the official
+list has, counted there – the app says "N of them entered" with it.

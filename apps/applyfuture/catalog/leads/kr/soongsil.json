@@ -1,0 +1,676 @@
+{
+  "slug": "soongsil",
+  "name": "Soongsil University",
+  "name_local": "숭실대학교",
+  "country": "KR",
+  "city": "Seoul",
+  "kind": "",
+  "website": "https://ssu.ac.kr/",
+  "aliases": [
+    "soongsil",
+    "sungsil",
+    "songsil",
+    "sunsil",
+    "sungshil",
+    "sunshil",
+    "soongsil universiteti",
+    "soongsil university",
+    "ssu",
+    "сунгсил",
+    "сунгсиль",
+    "сунсил",
+    "сунсиль",
+    "сунгшил",
+    "суншил",
+    "сунгсил университети",
+    "университет сунсиль",
+    "숭실",
+    "숭실대",
+    "숭실대학교"
+  ],
+  "qs_rank": null,
+  "about": {
+    "uz": "Seuldagi xristian universiteti: hamma talaba xristianlik fanlari va chapel (ibodat yig'ini) dan o'tishi shart. O'z koreys tili kursi yilda 4 marta boshlanadi, uning 3-darajasini bitirganlar bu yerda bakalavrning ko'p yo'nalishlariga TOPIKsiz topshira oladi. Soongsil Cyber University alohida universitet, u bilan adashtirmang.",
+    "ru": "Христианский университет в Сеуле: все студенты обязаны пройти христианские предметы и чапел (религиозные собрания). Свой курс корейского языка начинается 4 раза в год, и после его 3-го уровня на большинство направлений бакалавриата здесь можно подать заявку без TOPIK. Не путайте с Soongsil Cyber University: это отдельный университет.",
+    "en": "A Christian university in Seoul: all students must complete Christian courses and chapel (religious assemblies). Its own Korean language course starts 4 times a year, and after level 3 you can apply for most bachelor's majors here without TOPIK. Not to be confused with Soongsil Cyber University, which is a separate university."
+  },
+  "accept": {
+    "high": false
+  },
+  "sources": [
+    {
+      "url": "https://iphak.ssu.ac.kr/upload/SSU(1)_26110615579.pdf",
+      "title": "2027학년도 1학기 순수외국인 특별전형 신·편입학 모집요강: guide for foreign applicants, spring 2027 (Korean PDF, 6 November 2026)",
+      "official": true
+    },
+    {
+      "url": "https://iphak.ssu.ac.kr/upload/SSU(1)_26102292916.pdf",
+      "title": "Admissions Guide for Spring 2027: Special Procedures for New and Transfer (international students, English PDF, October 2026)",
+      "official": true
+    },
+    {
+      "url": "https://iphak.ssu.ac.kr/board/notice_view.asp?flag=7&page=1&number=2364&page_no=10__",
+      "title": "Notice of 18 December 2026: handing in an additional TOPIK result, 21–23 December",
+      "official": true
+    },
+    {
+      "url": "https://iphak.ssu.ac.kr/board/notice_view.asp?flag=7&page=1&number=2343&page_no=10__",
+      "title": "Notice of 17 November 2026: results of round 1 (applications are made on Jinhak Apply)",
+      "official": true
+    },
+    {
+      "url": "https://language.ssu.ac.kr/app/html/dep_02/2100.php",
+      "title": "한국어교육원 (Korean language centre): regular course, terms of 2027, hours and price",
+      "official": true
+    },
+    {
+      "url": "https://language.ssu.ac.kr/app/html/dep_03/3100.php",
+      "title": "한국어교육원: how to apply, invoice, originals by post",
+      "official": true
+    },
+    {
+      "url": "https://language.ssu.ac.kr/univ/?bbs_idx=2702&bbsid=ssu_4100&pageid=bbs_bbs&skin=home&smode=preview",
+      "title": "한국어교육원 (Korean language centre): post on the notice board",
+      "official": true
+    },
+    {
+      "url": "https://language.ssu.ac.kr/univ/?dst_name=YY_YYYYY_YYYKRENJPCH_10.pdf&mode=download&pageid=bbs_bbs&src_name=%5B%EC%96%91%EC%8B%9D%5D+%ED%95%9C%EA%B5%AD%EC%96%B4%EA%B3%BC%EC%A0%95+%EC%8B%A0%EC%B2%AD%EC%84%9C%28KR%2CEN%2CJP%2CCH%29.pdf",
+      "title": "한국어과정 입학 신청서: application form for the Korean course (Korean, English, Japanese, Chinese; PDF)",
+      "official": true
+    },
+    {
+      "url": "https://www.hansung.ac.kr/bbs/korean/1887/22876/artclView.do",
+      "title": "Hansung University: the Korean Ministry of Justice's list of 21 countries, Uzbekistan among them",
+      "official": true
+    },
+    {
+      "url": "https://iphak.ssu.ac.kr/",
+      "title": "숭실대학교 입학처 (admissions office): guides and notices",
+      "official": true
+    }
+  ],
+  "checked_at": "2026-12-22",
+  "programs": [
+    {
+      "code": "language",
+      "level": "language",
+      "name": {
+        "uz": "Koreys tili kursi",
+        "ru": "Курс корейского языка",
+        "en": "Korean language course"
+      },
+      "teach": [
+        "ko"
+      ],
+      "fields": [],
+      "tuition": {
+        "min": 1600000,
+        "max": 1600000,
+        "currency": "KRW",
+        "per": "term"
+      },
+      "months": null,
+      "fee": null,
+      "min_grade": null,
+      "tests": [],
+      "tests_required": false,
+      "tests_note": {
+        "uz": "Darajangiz kurs boshlanishidan oldin onlayn test bilan aniqlanadi. Guruhlar 1-darajadan 6-darajagacha.",
+        "ru": "Ваш уровень определят онлайн-тестом перед началом курса. Есть группы с 1-го по 6-й уровень.",
+        "en": "An online test before the course sets your level. There are groups from level 1 to level 6."
+      },
+      "school_years": null,
+      "funds": null,
+      "docs": [
+        {
+          "type": "application_form",
+          "required": true,
+          "original": "after",
+          "note": {
+            "uz": "Blankasi til markazi saytida, ingliz tilidagisi ham bor. Invoys kelgach, topshirgan hujjatlaringizning asl nusxalari universitetga pochta orqali yuboriladi, ular qaytarilmaydi.",
+            "ru": "Бланк на сайте языкового центра, есть и на английском. Когда придёт счёт (invoice), оригиналы поданных документов отправляют в университет почтой, их не возвращают.",
+            "en": "The form is on the language centre's site, also in English. Once the invoice comes, the originals of your papers go to the university by post; they are not returned."
+          }
+        },
+        {
+          "type": "other",
+          "required": false,
+          "note": {
+            "uz": "Boshqa koreys tili kursidan davomat va baholar haqida ma'lumotnoma. Oldin shunday kursda o'qigan bo'lsangiz kerak. Markaz kafillik xati kabi qo'shimcha hujjat ham so'rashi mumkin.",
+            "ru": "Справка о посещаемости и оценках с другого курса корейского. Нужна, если вы раньше там учились. Центр может попросить и другие бумаги, например письмо поручителя.",
+            "en": "Proof of attendance and grades from another Korean course. Needed if you studied at one before. The centre may ask for more papers, such as a guarantor's letter."
+          }
+        }
+      ],
+      "intakes": [
+        {
+          "term": "2027-03",
+          "open": "2027-01-01",
+          "close": "2027-01-20",
+          "docs_by": null,
+          "result": null,
+          "start": "2027-03-08",
+          "sure": true
+        },
+        {
+          "term": "2027-06",
+          "open": "2027-04-01",
+          "close": "2027-04-20",
+          "docs_by": null,
+          "result": null,
+          "start": "2027-06-07",
+          "sure": true
+        },
+        {
+          "term": "2027-09",
+          "open": "2027-07-01",
+          "close": "2027-07-20",
+          "docs_by": null,
+          "result": null,
+          "start": "2027-09-06",
+          "sure": true
+        },
+        {
+          "term": "2027-12",
+          "open": "2027-10-01",
+          "close": "2027-10-20",
+          "docs_by": null,
+          "result": null,
+          "start": "2027-12-06",
+          "sure": true
+        }
+      ],
+      "result_weeks": null,
+      "method": "",
+      "apply_url": "https://language.ssu.ac.kr/app/html/dep_03/3100.php",
+      "interview": "",
+      "scholarship": null,
+      "notes": {
+        "uz": "Koreya Adliya vazirligi ro'yxatidagi davlatlar fuqarolari birdaniga 4 semestrga yoziladi, 2026-yil qishida bu jami 6 470 000 von edi (4 × 1 600 000 + 70 000). O'zbekiston vazirlikning 21 davlatli ro'yxatida bor, shunga tayyor turing va language@ssu.ac.kr dan aniqlab oling. Kontrakt va bir martalik kirish to'lovi (2026-yilda 70 000 von) hujjatlar ma'qullanib, invoys kelgach to'lanadi. Sug'urta alohida, 2026-yilda taxminan 60 000–70 000 von. Bir semestr 200 soat. Hujjatlarning to'liq ro'yxatini va bankdagi summani topa olmadik.",
+        "ru": "Граждане стран из списка Министерства юстиции Кореи записываются сразу на 4 семестра, зимой 2026 года это стоило 6 470 000 вон (4 × 1 600 000 + 70 000). Узбекистан есть в списке министерства из 21 страны: будьте к этому готовы и уточните на language@ssu.ac.kr. Обучение и разовый вступительный взнос (в 2026 году 70 000 вон) оплачивают, когда документы одобрят и придёт счёт. Страховка отдельно, в 2026 году около 60 000–70 000 вон. Семестр: 200 часов. Полный список документов и сумму на счёте мы не нашли.",
+        "en": "Citizens of countries on a list of the Korean Ministry of Justice sign up for 4 terms at once; in winter 2026 that was KRW 6,470,000 in total (4 × 1,600,000 + 70,000). Uzbekistan is on the ministry's list of 21 countries, so be ready for this and check with language@ssu.ac.kr. Tuition and the one-time admission fee (KRW 70,000 in 2026) are paid once your papers are approved and the invoice comes. Insurance is extra, about KRW 60,000–70,000 in 2026. A term is 200 hours. We did not find the full list of papers or the bank balance."
+      },
+      "confidence": "official"
+    },
+    {
+      "code": "bachelor-ko",
+      "level": "bachelor",
+      "name": {
+        "uz": "Bakalavr, koreys tilida",
+        "ru": "Бакалавриат на корейском языке",
+        "en": "Bachelor's, Korean track"
+      },
+      "teach": [
+        "ko"
+      ],
+      "fields": [
+        "business",
+        "it",
+        "engineering",
+        "science",
+        "humanities",
+        "languages",
+        "social",
+        "law",
+        "education",
+        "media",
+        "architecture",
+        "sport"
+      ],
+      "majors": [
+        "Christian Studies",
+        "Korean Language and Literature",
+        "English Language and Literature",
+        "German Language and Literature",
+        "French Language and Literature",
+        "Chinese Language and Literature",
+        "Japanese Language and Literature",
+        "Philosophy",
+        "History",
+        "Sports",
+        "Law",
+        "International Legal Affairs",
+        "Social Welfare",
+        "Public Administration",
+        "Political Science and Diplomacy",
+        "Information Sociology",
+        "Mass Communication",
+        "Lifelong Education",
+        "Economics",
+        "Global Commerce",
+        "Business Administration",
+        "Accounting",
+        "Entrepreneurship & Small Business",
+        "Finance",
+        "Mathematics",
+        "Physics",
+        "Chemistry",
+        "Statistics and Actuarial Science",
+        "Medical-biosystematics",
+        "Chemical Engineering",
+        "Materials Science and Engineering",
+        "Electrical Engineering",
+        "Mechanical Engineering",
+        "Industrial & Information Systems Engineering",
+        "Architectural Design & Architectural Engineering",
+        "Computer Science and Engineering",
+        "School of Electronic Engineering",
+        "Global School of Media",
+        "AI Software"
+      ],
+      "tuition": {
+        "min": 4892000,
+        "max": 6509000,
+        "currency": "KRW",
+        "per": "semester",
+        "year": 2027
+      },
+      "months": null,
+      "fee": {
+        "amount": 90000,
+        "currency": "KRW"
+      },
+      "min_grade": null,
+      "tests": [
+        {
+          "test": "topik",
+          "min": 3
+        }
+      ],
+      "tests_required": false,
+      "tests_note": {
+        "uz": "TOPIK 3 o'rniga shulardan bittasi yetadi: Soongsil koreys tili kursining 3-darajasi (2 yildan oshmagan), chet eldagi King Sejong institutida Intermediate 1 (onlayn kurs o'tmaydi) yoki universitetning o'z onlayn og'zaki testidan 60/100 ball. Test 40 000 von, 3-bosqich uchun unga yozilish 17-dekabrda tugagan. Bitirish uchun TOPIK 4 kerak.",
+        "ru": "Вместо TOPIK 3 достаточно одного: 3-й уровень курса корейского в Soongsil (не старше 2 лет), Intermediate 1 в зарубежном Институте короля Седжона (онлайн-курс не считается) или 60 из 100 в онлайн-тесте университета (устный). Тест стоит 40 000 вон, запись на него для 3-го этапа закончилась 17 декабря. Для выпуска нужен TOPIK 4.",
+        "en": "One of these can replace TOPIK 3: level 3 of Soongsil's Korean course (within 2 years), Intermediate 1 at a King Sejong Institute abroad (online courses do not count), or 60 out of 100 in the university's own online speaking test. The test costs KRW 40,000; sign-up for round 3 ended on 17 December. TOPIK 4 is needed to graduate."
+      },
+      "school_years": null,
+      "funds": {
+        "amount": 20000,
+        "currency": "USD"
+      },
+      "docs": [
+        {
+          "type": "application_form",
+          "required": true,
+          "original": true,
+          "note": {
+            "uz": "Onlayn arizadan keyin qatnashchi varaqasi (수험표) chiqadi: uni chop etib, hujjatlarga qo'shing.",
+            "ru": "После онлайн-заявки появляется талон участника (수험표): распечатайте его и приложите к бумагам.",
+            "en": "After the online application you get an admission ticket (수험표): print it and enclose it with your papers."
+          }
+        },
+        {
+          "type": "photo",
+          "required": true,
+          "note": {
+            "uz": "Onlayn arizaga yuklanadi. Yaxshisi, pasport uchun olingandek rasm.",
+            "ru": "Загружают в онлайн-заявку. Лучше как на паспорт.",
+            "en": "Uploaded in the online application; a passport-style photo is recommended."
+          }
+        },
+        {
+          "type": "passport",
+          "required": true,
+          "note": {
+            "uz": "Nusxasi. Koreya fuqaroligi bo'lganlar bu yo'l bilan topshira olmaydi.",
+            "ru": "Копия. С корейским гражданством подать заявку этим путём нельзя.",
+            "en": "A copy. Korean citizens cannot apply this way."
+          }
+        },
+        {
+          "type": "school_diploma",
+          "required": true,
+          "apostille": true,
+          "translate": [
+            "ko",
+            "en"
+          ],
+          "original": true,
+          "note": {
+            "uz": "Tasdiqlangan tarjima bilan, 6 oydan eski bo'lmasin. Asl nusxasi so'raladi va qaytarilmaydi: attestat o'rniga nima yuborishni oldindan so'rang. Maktabni bitirmaganlar apostilli attestatni qabul xatigacha topshiradi. Eksternat, uy va onlayn maktab o'tmaydi.",
+            "ru": "С заверенным переводом, не старше 6 месяцев. Нужен оригинал, его не возвращают: заранее спросите, что прислать вместо аттестата. Кто ещё учится, сдаёт аттестат с апостилем до письма о зачислении. Экстернат, домашняя и онлайн-школа не подходят.",
+            "en": "With a notarised translation, not older than 6 months. The original is asked for and not returned: ask first what to send instead of your only certificate. If still at school, bring it with an apostille before the admission letter. Exam-only, home or online schooling is not accepted."
+          }
+        },
+        {
+          "type": "school_transcript",
+          "required": true,
+          "translate": [
+            "ko",
+            "en"
+          ],
+          "original": true,
+          "note": {
+            "uz": "Yuqori sinflarning hamma yillari baholari. Ingliz yoki koreys tilida bo'lmasa, notarial tarjima kerak. 6 oydan eski bo'lmasin.",
+            "ru": "Оценки за все годы старших классов. Если документ не на английском или корейском, нужен нотариальный перевод. Не старше 6 месяцев.",
+            "en": "Grades for all years of high school. If it is not in English or Korean, a notarised translation is needed. Not older than 6 months."
+          }
+        },
+        {
+          "type": "birth_certificate",
+          "required": true,
+          "translate": [
+            "ko",
+            "en"
+          ],
+          "original": true,
+          "note": {
+            "uz": "Siz va ota-onangiz ko'rsatilgan davlat hujjati, notarial tarjimasi bilan, 6 oydan eski bo'lmasin. Ota-ona ajrashgan, vafot etgan yoki qayta turmush qurgan bo'lsa, shuning hujjati ham kerak.",
+            "ru": "Государственный документ, где указаны вы и оба родителя, с нотариальным переводом, не старше 6 месяцев. Если родители в разводе, умерли или вступили в новый брак, нужен и документ об этом.",
+            "en": "A state document naming you and both parents, with a notarised translation, not older than 6 months. If your parents are divorced, deceased or remarried, a document proving it is needed too."
+          }
+        },
+        {
+          "type": "parents_passport",
+          "required": true,
+          "original": true,
+          "note": {
+            "uz": "Ota va onaning pasporti nusxasi yoki ID kartasining notarial tarjimasi. Ikkalasi ham Koreya fuqarosi bo'lmasligi kerak.",
+            "ru": "Копии паспортов отца и матери или нотариальный перевод их ID-карт. Оба не должны быть гражданами Кореи.",
+            "en": "Copies of both parents' passports, or a notarised translation of their ID cards. Neither may be a Korean citizen."
+          }
+        },
+        {
+          "type": "language_cert",
+          "required": false,
+          "original": true,
+          "note": {
+            "uz": "TOPIK yoki uning o'rniga o'tadigan hujjat. Ariza kunlarida amal qilib turgan bo'lsin.",
+            "ru": "TOPIK или документ, который его заменяет. Должен действовать в дни приёма заявок.",
+            "en": "TOPIK or a document accepted instead of it. It must be valid while applications are open."
+          }
+        },
+        {
+          "type": "other",
+          "required": false,
+          "original": true,
+          "note": {
+            "uz": "Koreys tili maktabida o'qigan bo'lsangiz: undan sertifikat va baholar. Koreyada yashayotgan bo'lsangiz: ARC kartasi nusxasi.",
+            "ru": "Если учились на курсах корейского: справка и оценки оттуда. Если живёте в Корее: копия карты ARC.",
+            "en": "If you studied at a Korean language school: its certificate and grades. If you live in Korea: a copy of your ARC card."
+          }
+        },
+        {
+          "type": "bank_statement",
+          "required": true,
+          "later": true,
+          "original": true,
+          "note": {
+            "uz": "Kontrakt to'langach topshiriladi, muddat 22-fevral. O'zbekistondan: KDB Bankda kamida 30 kun turgan kamida 20 000 dollar. O'zingiz yoki ota-onangiz nomida, asl nusxa, 30 kundan eski emas. Koreyada yashasangiz: Koreya banki, o'z nomingizda. Soongsil til kursidan (D-4) o'tayotganlarga 10 mln von.",
+            "ru": "Сдают после оплаты обучения, до 22 февраля. Из Узбекистана: не менее 20 000 долларов в KDB Bank, пролежавших не меньше 30 дней. На ваше имя или имя родителя, оригинал не старше 30 дней. Если живёте в Корее: корейский банк, на своё имя. Кто переходит с курса Soongsil (D-4), тому 10 млн вон.",
+            "en": "Due after you pay tuition, by 22 February. From Uzbekistan: at least $20,000 held at KDB Bank for at least 30 days. In your own or a parent's name, an original no older than 30 days. If you live in Korea: a Korean bank, your own name. KRW 10 million if you move from Soongsil's own course (D-4)."
+          }
+        }
+      ],
+      "intakes": [
+        {
+          "term": "2027-03",
+          "open": "2026-10-12",
+          "close": "2026-10-16",
+          "docs_by": "2026-10-23",
+          "result": "2026-11-17",
+          "start": "2027-03-02",
+          "sure": true
+        },
+        {
+          "term": "2027-03",
+          "open": "2026-11-23",
+          "close": "2026-11-27",
+          "docs_by": "2026-12-04",
+          "result": "2027-01-04",
+          "start": "2027-03-02",
+          "sure": true
+        },
+        {
+          "term": "2027-03",
+          "open": "2026-12-28",
+          "close": "2026-12-30",
+          "docs_by": "2027-01-04",
+          "result": "2027-01-21",
+          "start": "2027-03-02",
+          "sure": true
+        },
+        {
+          "term": "2027-09",
+          "open": null,
+          "close": null,
+          "docs_by": null,
+          "result": null,
+          "start": null,
+          "sure": false
+        }
+      ],
+      "result_weeks": null,
+      "method": "portal",
+      "apply_url": "https://iphak.ssu.ac.kr/",
+      "interview": "no",
+      "scholarship": {
+        "uz": "Birinchi semestr kontraktiga chegirma: TOPIK 3 bilan 40%, TOPIK 4 bilan 60%, TOPIK 5 bilan 80%, TOPIK 6 bilan 100%. Soongsil til kursining 4-darajasini yoki undan yuqorisini bitirganlarga 40%, universitetning o'z testidan yuqori ball olganlarga 30%. Faqat bittasi beriladi. Ikkinchi semestrdan TOPIK 4 va o'rtacha ball 3.0 / 3.5 / 3.8 bilan 20 / 40 / 50%, TOPIK 6 va 4.3 bilan 100%.",
+        "ru": "Скидка на первый семестр: TOPIK 3 даёт 40%, TOPIK 4 даёт 60%, TOPIK 5 даёт 80%, TOPIK 6 даёт 100%. Окончившим 4-й уровень курса Soongsil или выше дают 40%, за высокий балл в собственном тесте университета 30%. Дают только одну. Со второго семестра с TOPIK 4 и средним баллом 3.0 / 3.5 / 3.8 скидка 20 / 40 / 50%, с TOPIK 6 и 4.3 — 100%.",
+        "en": "First-semester discount: 40% with TOPIK 3, 60% with TOPIK 4, 80% with TOPIK 5, 100% with TOPIK 6. Level 4 or higher at the Soongsil Korean course gives 40%, a high score in the university's own test 30%. Only one is given. From the second semester, TOPIK 4 with a GPA of 3.0 / 3.5 / 3.8 gives 20 / 40 / 50%, TOPIK 6 with 4.3 gives 100%."
+      },
+      "notes": {
+        "uz": "Mart uchun 3-bosqich: onlayn ariza 28–30-dekabr, oxirgi kuni Toshkent vaqti bilan 13:00 gacha. Hujjatlarning asl nusxalari Seulga 4-yanvar soat 13:00 gacha yetib borsin, kechiksa rad etiladi. Kontrakt 21–25-yanvarda to'lanadi, sug'urta va talabalar badali alohida. Forma Jinhak Apply'da, havolasi qabul saytida bosqich ochilganda chiqadi. 1-bosqichda o'tgan yoki 2-bosqichda topshirganlar stipendiya uchun yangi TOPIK'ni 23-dekabr 11:00 gacha qo'sha oladi. Sentabr 2027 sanalari hali yo'q. Suhbat yo'q. Kino san'ati alohida yo'nalish sifatida berilgan. Savollar: iphak@ssu.ac.kr.",
+        "ru": "3-й этап на март: онлайн-заявка 28–30 декабря, в последний день до 13:00 по Ташкенту. Оригиналы бумаг должны прийти в Сеул до 13:00 4 января, опоздавших отклоняют. Обучение оплачивают 21–25 января, страховка и студенческий взнос отдельно. Форма на Jinhak Apply, ссылка появляется на сайте приёма, когда этап открыт. Кто прошёл 1-й этап или подал на 2-й, может до 11:00 23 декабря добавить новый TOPIK для стипендии. Дат на сентябрь 2027 года ещё нет. Собеседования нет. Киноискусство дано отдельно. Вопросы: iphak@ssu.ac.kr.",
+        "en": "Round 3 for March: apply online 28–30 December, until 13:00 Tashkent time on the last day. The original papers must reach Seoul by 13:00 on 4 January; late ones are rejected. Tuition is paid 21–25 January; insurance and the student fee are extra. The form is on Jinhak Apply; the admissions site links to it when a round opens. If you passed round 1 or applied in round 2, you can add a new TOPIK result for the scholarship until 11:00 on 23 December. No dates for September 2027 yet. No interview. Film Arts is listed separately. Questions: iphak@ssu.ac.kr."
+      },
+      "confidence": "official"
+    },
+    {
+      "code": "bachelor-ko-film",
+      "level": "bachelor",
+      "name": {
+        "uz": "Bakalavr: kino san'ati (Film Arts) (koreys tilida)",
+        "ru": "Бакалавриат: киноискусство (Film Arts) (на корейском)",
+        "en": "Bachelor's: Film Arts (in Korean)"
+      },
+      "teach": [
+        "ko"
+      ],
+      "fields": [
+        "media",
+        "design"
+      ],
+      "majors": [
+        "Film Arts"
+      ],
+      "tuition": {
+        "min": 7084000,
+        "max": 7084000,
+        "currency": "KRW",
+        "per": "semester",
+        "year": 2027
+      },
+      "months": null,
+      "fee": {
+        "amount": 90000,
+        "currency": "KRW"
+      },
+      "min_grade": null,
+      "tests": [
+        {
+          "test": "topik",
+          "min": 4
+        }
+      ],
+      "tests_required": true,
+      "tests_note": {
+        "uz": "Faqat TOPIK 4 yoki undan yuqorisi o'tadi: til kursi va universitetning o'z testi bu yo'nalish uchun hisoblanmaydi. Natija ariza kunlarida amal qilib turgan bo'lsin.",
+        "ru": "Подходит только TOPIK 4 или выше: языковой курс и собственный тест университета на этом направлении не засчитывают. Результат должен действовать в дни приёма заявок.",
+        "en": "Only TOPIK 4 or higher counts: a language course or the university's own test is not accepted for this major. The result must be valid while applications are open."
+      },
+      "school_years": null,
+      "funds": {
+        "amount": 20000,
+        "currency": "USD"
+      },
+      "docs": [
+        {
+          "type": "application_form",
+          "required": true,
+          "original": true,
+          "note": {
+            "uz": "Onlayn arizadan keyin qatnashchi varaqasi (수험표) chiqadi: uni chop etib, hujjatlarga qo'shing.",
+            "ru": "После онлайн-заявки появляется талон участника (수험표): распечатайте его и приложите к бумагам.",
+            "en": "After the online application you get an admission ticket (수험표): print it and enclose it with your papers."
+          }
+        },
+        {
+          "type": "photo",
+          "required": true,
+          "note": {
+            "uz": "Onlayn arizaga yuklanadi. Yaxshisi, pasport uchun olingandek rasm.",
+            "ru": "Загружают в онлайн-заявку. Лучше как на паспорт.",
+            "en": "Uploaded in the online application; a passport-style photo is recommended."
+          }
+        },
+        {
+          "type": "passport",
+          "required": true,
+          "note": {
+            "uz": "Nusxasi. Koreya fuqaroligi bo'lganlar bu yo'l bilan topshira olmaydi.",
+            "ru": "Копия. С корейским гражданством подать заявку этим путём нельзя.",
+            "en": "A copy. Korean citizens cannot apply this way."
+          }
+        },
+        {
+          "type": "school_diploma",
+          "required": true,
+          "apostille": true,
+          "translate": [
+            "ko",
+            "en"
+          ],
+          "original": true,
+          "note": {
+            "uz": "Tasdiqlangan tarjima bilan, 6 oydan eski bo'lmasin. Asl nusxasi so'raladi va qaytarilmaydi: attestat o'rniga nima yuborishni oldindan so'rang. Maktabni bitirmaganlar apostilli attestatni qabul xatigacha topshiradi. Eksternat, uy va onlayn maktab o'tmaydi.",
+            "ru": "С заверенным переводом, не старше 6 месяцев. Нужен оригинал, его не возвращают: заранее спросите, что прислать вместо аттестата. Кто ещё учится, сдаёт аттестат с апостилем до письма о зачислении. Экстернат, домашняя и онлайн-школа не подходят.",
+            "en": "With a notarised translation, not older than 6 months. The original is asked for and not returned: ask first what to send instead of your only certificate. If still at school, bring it with an apostille before the admission letter. Exam-only, home or online schooling is not accepted."
+          }
+        },
+        {
+          "type": "school_transcript",
+          "required": true,
+          "translate": [
+            "ko",
+            "en"
+          ],
+          "original": true,
+          "note": {
+            "uz": "Yuqori sinflarning hamma yillari baholari. Ingliz yoki koreys tilida bo'lmasa, notarial tarjima kerak. 6 oydan eski bo'lmasin.",
+            "ru": "Оценки за все годы старших классов. Если документ не на английском или корейском, нужен нотариальный перевод. Не старше 6 месяцев.",
+            "en": "Grades for all years of high school. If it is not in English or Korean, a notarised translation is needed. Not older than 6 months."
+          }
+        },
+        {
+          "type": "birth_certificate",
+          "required": true,
+          "translate": [
+            "ko",
+            "en"
+          ],
+          "original": true,
+          "note": {
+            "uz": "Siz va ota-onangiz ko'rsatilgan davlat hujjati, notarial tarjimasi bilan, 6 oydan eski bo'lmasin. Ota-ona ajrashgan, vafot etgan yoki qayta turmush qurgan bo'lsa, shuning hujjati ham kerak.",
+            "ru": "Государственный документ, где указаны вы и оба родителя, с нотариальным переводом, не старше 6 месяцев. Если родители в разводе, умерли или вступили в новый брак, нужен и документ об этом.",
+            "en": "A state document naming you and both parents, with a notarised translation, not older than 6 months. If your parents are divorced, deceased or remarried, a document proving it is needed too."
+          }
+        },
+        {
+          "type": "parents_passport",
+          "required": true,
+          "original": true,
+          "note": {
+            "uz": "Ota va onaning pasporti nusxasi yoki ID kartasining notarial tarjimasi. Ikkalasi ham Koreya fuqarosi bo'lmasligi kerak.",
+            "ru": "Копии паспортов отца и матери или нотариальный перевод их ID-карт. Оба не должны быть гражданами Кореи.",
+            "en": "Copies of both parents' passports, or a notarised translation of their ID cards. Neither may be a Korean citizen."
+          }
+        },
+        {
+          "type": "language_cert",
+          "required": true,
+          "original": true,
+          "note": {
+            "uz": "TOPIK 4 yoki undan yuqori.",
+            "ru": "TOPIK 4 или выше.",
+            "en": "TOPIK 4 or higher."
+          }
+        },
+        {
+          "type": "portfolio",
+          "required": true,
+          "note": {
+            "uz": "O'zingiz haqingizda taxminan 5 daqiqalik video. YouTube yoki Vimeo'ga qo'yib, havolasini onlayn arizada yozasiz.",
+            "ru": "Видео о себе примерно на 5 минут. Загрузите его на YouTube или Vimeo и укажите ссылку в онлайн-заявке.",
+            "en": "A video of about 5 minutes introducing yourself. Put it on YouTube or Vimeo and give the link in the online application."
+          }
+        },
+        {
+          "type": "other",
+          "required": false,
+          "original": true,
+          "note": {
+            "uz": "Koreys tili maktabida o'qigan bo'lsangiz: undan sertifikat va baholar. Koreyada yashayotgan bo'lsangiz: ARC kartasi nusxasi.",
+            "ru": "Если учились на курсах корейского: справка и оценки оттуда. Если живёте в Корее: копия карты ARC.",
+            "en": "If you studied at a Korean language school: its certificate and grades. If you live in Korea: a copy of your ARC card."
+          }
+        },
+        {
+          "type": "bank_statement",
+          "required": true,
+          "later": true,
+          "original": true,
+          "note": {
+            "uz": "Kontrakt to'langach topshiriladi, muddat 22-fevral. O'zbekistondan: KDB Bankda kamida 30 kun turgan kamida 20 000 dollar. O'zingiz yoki ota-onangiz nomida, asl nusxa, 30 kundan eski emas. Koreyada yashasangiz: Koreya banki, o'z nomingizda. Soongsil til kursidan (D-4) o'tayotganlarga 10 mln von.",
+            "ru": "Сдают после оплаты обучения, до 22 февраля. Из Узбекистана: не менее 20 000 долларов в KDB Bank, пролежавших не меньше 30 дней. На ваше имя или имя родителя, оригинал не старше 30 дней. Если живёте в Корее: корейский банк, на своё имя. Кто переходит с курса Soongsil (D-4), тому 10 млн вон.",
+            "en": "Due after you pay tuition, by 22 February. From Uzbekistan: at least $20,000 held at KDB Bank for at least 30 days. In your own or a parent's name, an original no older than 30 days. If you live in Korea: a Korean bank, your own name. KRW 10 million if you move from Soongsil's own course (D-4)."
+          }
+        }
+      ],
+      "intakes": [
+        {
+          "term": "2027-03",
+          "open": "2026-10-12",
+          "close": "2026-10-16",
+          "docs_by": "2026-10-23",
+          "result": "2026-11-17",
+          "start": "2027-03-02",
+          "sure": true
+        },
+        {
+          "term": "2027-03",
+          "open": "2026-11-23",
+          "close": "2026-11-27",
+          "docs_by": "2026-12-04",
+          "result": "2027-01-04",
+          "start": "2027-03-02",
+          "sure": true
+        },
+        {
+          "term": "2027-09",
+          "open": null,
+          "close": null,
+          "docs_by": null,
+          "result": null,
+          "start": null,
+          "sure": false
+        }
+      ],
+      "result_weeks": null,
+      "method": "portal",
+      "apply_url": "https://iphak.ssu.ac.kr/",
+      "interview": "yes",
+      "scholarship": {
+        "uz": "Birinchi semestr kontraktiga chegirma: TOPIK 4 bilan 60%, TOPIK 5 bilan 80%, TOPIK 6 bilan 100%. Ikkinchi semestrdan TOPIK 4 va o'rtacha ball 3.0 / 3.5 / 3.8 bilan 20 / 40 / 50%, TOPIK 6 va 4.3 bilan 100%.",
+        "ru": "Скидка на первый семестр: TOPIK 4 даёт 60%, TOPIK 5 даёт 80%, TOPIK 6 даёт 100%. Со второго семестра с TOPIK 4 и средним баллом 3.0 / 3.5 / 3.8 скидка 20 / 40 / 50%, с TOPIK 6 и 4.3 скидка 100%.",
+        "en": "First-semester discount: 60% with TOPIK 4, 80% with TOPIK 5, 100% with TOPIK 6. From the second semester, TOPIK 4 with a GPA of 3.0 / 3.5 / 3.8 gives 20 / 40 / 50%, TOPIK 6 with 4.3 gives 100%."
+      },
+      "notes": {
+        "uz": "Mart 2027 uchun qabul tugagan: Film Arts faqat 1- va 2-bosqichda bor edi, 3-bosqichda yo'q. Sentabr 2027 sanalari hali e'lon qilinmagan. Tanlov: hujjatlar 40%, suhbat 60% (2-bosqich suhbati 21–23-dekabr). Shu bilan birga boshqa yo'nalishga ham topshirish mumkin, uning to'lovi 40 000 von, ikkalasidan o'tsangiz bittasini tanlaysiz. Sug'urta va talabalar badali alohida. Ariza Jinhak Apply'da to'ldiriladi, havolasi qabul saytida bosqich ochilganda chiqadi. Savollar: iphak@ssu.ac.kr.",
+        "ru": "Приём на март 2027 года закончен: на Film Arts были только 1-й и 2-й этапы, в 3-м этого направления нет. Дат на сентябрь 2027 года ещё нет. Отбор: документы 40%, собеседование 60% (на 2-м этапе 21–23 декабря). Одновременно можно подать заявку и на другое направление, сбор за неё 40 000 вон; если пройдёте на оба, выбираете одно. Страховка и студенческий взнос отдельно. Заявку заполняют на Jinhak Apply, ссылка появляется на сайте приёма, когда этап открыт. Вопросы: iphak@ssu.ac.kr.",
+        "en": "Applications for March 2027 are over: Film Arts was open only in rounds 1 and 2, not in round 3. No dates for September 2027 yet. Selection: papers 40%, interview 60% (21–23 December for round 2). You can apply for another major at the same time for KRW 40,000; if you pass both, you choose one. Insurance and the student fee are extra. The form is on Jinhak Apply; the admissions site links to it when a round opens. Questions: iphak@ssu.ac.kr."
+      },
+      "confidence": "official"
+    }
+  ]
+}

@@ -46,33 +46,63 @@
   ],
   "sources": [
     {
-      "url": "https://global.sunmoon.ac.kr/bbs/content.php?co_id=student_01",
-      "title": "global.sunmoon.ac.kr, Admission page: the guides, a 2027 one is listed (모집요강)",
+      "url": "https://global.sunmoon.ac.kr/pages/admission",
+      "title": "global.sunmoon.ac.kr, Admission page (입학안내): where to apply for each programme, links to the guides",
       "official": true
     },
     {
-      "url": "https://global.sunmoon.ac.kr/bbs/content.php?co_id=student_02",
-      "title": "global.sunmoon.ac.kr, 학사/장학 page: discounts for new students (rules for those admitted since 2015)",
+      "url": "https://global.sunmoon.ac.kr/board/notice-source-1219",
+      "title": "Notice of 29 October 2026: extra days of the first round for March 2027, for foreigners (2027-1학기 외국인 입학 지원 기간 연장)",
+      "official": true
+    },
+    {
+      "url": "https://global.sunmoon.ac.kr/api/files/86eef69f-c011-4d66-9f5b-57428dbdc174",
+      "title": "2026-2 학사업무 안내, guide book for foreign students (PDF): scholarships of new students, English-track departments",
+      "official": true
+    },
+    {
+      "url": "https://global.sunmoon.ac.kr/api/files/5d49eab9-7c82-4be4-8d07-cba5f14e5263",
+      "title": "2026-1 Academic Guide (PDF, English): the same scholarships, names of the English-track departments",
+      "official": true
+    },
+    {
+      "url": "https://global.sunmoon.ac.kr/pages/academicaffairs",
+      "title": "global.sunmoon.ac.kr, 학사/장학 page: what is needed to graduate (TOPIK 4)",
+      "official": true
+    },
+    {
+      "url": "https://global.sunmoon.ac.kr/pages/organization",
+      "title": "global.sunmoon.ac.kr, 조직도 page: who runs bachelor, language and graduate admission, phone numbers and email",
+      "official": true
+    },
+    {
+      "url": "https://global.sunmoon.ac.kr/api/files/05bb6e4f-d23a-4eb9-b5b8-c6d24c0253ec",
+      "title": "Visa papers of admitted graduate students, autumn 2025 (PDF, Korean): bank certificate and birth certificate from abroad",
+      "official": true
+    },
+    {
+      "url": "https://global.sunmoon.ac.kr/api/files/962ea284-a1e3-4456-aad9-b2c4f9f94c4b",
+      "title": "Visa information for newly admitted graduate students, autumn 2025 (PDF, English)",
+      "official": true
+    },
+    {
+      "url": "https://global.sunmoon.ac.kr/api/files/8b2b6df7-21e8-4f22-bf7e-feba00bb6a42",
+      "title": "International Admission Guide 2024 (PDF, Korean): undergraduate papers, interview from abroad",
       "official": true
     },
     {
       "url": "https://global.sunmoon.ac.kr/data/file/student01/guide_kor_admission_2026.pdf",
-      "title": "2026학년도 재외국민과 외국인 특별전형 모집요강: undergraduate guide for foreigners, 2026 (PDF, Korean)",
+      "title": "2026학년도 재외국민과 외국인 특별전형 모집요강: undergraduate guide 2026 (PDF, Korean; does not open since the site was rebuilt)",
       "official": true
     },
     {
       "url": "https://global.sunmoon.ac.kr/data/file/student01/guide_eng_admission_2026_01.pdf",
-      "title": "International Admission Guide 2026: tracks, language scores, scholarships, autumn dates (PDF, English)",
+      "title": "International Admission Guide 2026: tracks, language scores, autumn dates (PDF, English; does not open since the site was rebuilt)",
       "official": true
     },
     {
       "url": "https://global.sunmoon.ac.kr/data/file/student01/guide_eng_admission_2026.pdf",
-      "title": "International Admission Guide 2026, earlier version: TOEFL score on the old scale (PDF, English)",
-      "official": true
-    },
-    {
-      "url": "https://global.sunmoon.ac.kr/data/file/student01/guide_kor_admission_2024.pdf",
-      "title": "International Admission Guide 2024: school transcripts (PDF, Korean)",
+      "title": "International Admission Guide 2026, earlier version: TOEFL on the old scale (PDF, English; does not open since the site was rebuilt)",
       "official": true
     },
     {
@@ -87,7 +117,7 @@
     },
     {
       "url": "https://global.sunmoon.ac.kr/data/file/student01/guide_eng_graduate_2026.pdf",
-      "title": "Graduate School guide for international students 2026 (PDF, English)",
+      "title": "Graduate School guide for international students 2026 (PDF, English; does not open since the site was rebuilt)",
       "official": true
     },
     {
@@ -254,15 +284,15 @@
       ],
       "result_weeks": 1,
       "method": "portal",
-      "apply_url": "https://kli.sunmoon.ac.kr/new/",
+      "apply_url": "https://smukli.uway.com/smukli/apply/intro-main",
       "interview": "",
       "scholarship": null,
       "notes": {
-        "uz": "Narx 2026-yil qoidalaridan, o'zgarishi mumkin. Yangi talaba bir marta yana 100 000 von kirish to'lovi to'laydi. Sug'urta alohida: qo'llanmada 12 oyga 100 000 von, saytda 120 000 von deyilgan. Bir semestr 10 hafta, haftada 5 kun, 200 soat; darsliklar taxminan 50 000 von. 2027-yil sanalarini topmadik: bu yerda 2026-yil sanalari bir yilga surilgan. Viza ishlarini semestrdan kamida 2 oy oldin boshlang.",
-        "ru": "Цена из правил 2026 года, может измениться. Новые студенты один раз платят ещё вступительный взнос, 100 000 вон. Страховка отдельно: в правилах 100 000 вон за 12 месяцев, на сайте 120 000. Семестр: 10 недель, 5 дней в неделю, 200 часов; учебники около 50 000 вон. Дат на 2027 год мы не нашли: здесь даты 2026 года, сдвинутые на год. Оформление визы начинайте минимум за 2 месяца до начала.",
-        "en": "The price is from the 2026 guide and may change. New students also pay a one-time KRW 100,000 admission fee. Insurance is extra: KRW 100,000 for 12 months in the guide, 120,000 on the site. A term is 10 weeks, 5 days a week, 200 hours; textbooks are about KRW 50,000. We did not find the 2027 dates: these are the 2026 ones moved by a year. Start the visa paperwork at least 2 months before the term."
+        "uz": "Narx 2026-yil qoidalaridan, o'zgarishi mumkin. Yangi talaba bir marta yana 100 000 von kirish to'lovi to'laydi. Sug'urta alohida: qo'llanmada 12 oyga 100 000 von, saytda 120 000 von deyilgan. Bir semestr 10 hafta, haftada 5 kun, 200 soat; darsliklar taxminan 50 000 von. 2027-yil sanalarini topmadik: bu yerda 2026-yil sanalari bir yilga surilgan. Viza ishlarini semestrdan kamida 2 oy oldin boshlang. Savollar: okkorean@sunmoon.ac.kr, +82 41 530 2091.",
+        "ru": "Цена из правил 2026 года, может измениться. Новые студенты один раз платят ещё вступительный взнос, 100 000 вон. Страховка отдельно: в правилах 100 000 вон за 12 месяцев, на сайте 120 000. Семестр: 10 недель, 5 дней в неделю, 200 часов; учебники около 50 000 вон. Дат на 2027 год мы не нашли: здесь даты 2026 года, сдвинутые на год. Оформление визы начинайте минимум за 2 месяца до начала. Вопросы: okkorean@sunmoon.ac.kr, +82 41 530 2091.",
+        "en": "The price is from the 2026 guide and may change. New students also pay a one-time KRW 100,000 admission fee. Insurance is extra: KRW 100,000 for 12 months in the guide, 120,000 on the site. A term is 10 weeks, 5 days a week, 200 hours; textbooks are about KRW 50,000. We did not find the 2027 dates: these are the 2026 ones moved by a year. Start the visa paperwork at least 2 months before the term. Questions: okkorean@sunmoon.ac.kr, +82 41 530 2091."
       },
-      "confidence": "official"
+      "confidence": "secondary"
     },
     {
       "code": "bachelor-ko",
@@ -281,8 +311,7 @@
         "science",
         "sport",
         "engineering",
-        "design",
-        "health"
+        "design"
       ],
       "tuition": {
         "min": 3724850,
@@ -305,9 +334,9 @@
       ],
       "tests_required": false,
       "tests_note": {
-        "uz": "TOPIK 3 (TOPIK iBT ham bo'ladi). Sertifikat bo'lmasa, universitetning o'z koreys tili imtihonidan o'tish mumkin (2026-yil sentabr qabuli uchun u suhbat bilan birga 25-iyunda bo'lgan). King Sejong institutining Intermediate 1 sertifikati yoki Koreyadagi ijtimoiy integratsiya dasturini (KIIP) tugatganlik ham qabul qilinadi.",
-        "ru": "TOPIK 3 (подходит и TOPIK iBT). Без сертификата можно сдать экзамен по корейскому в самом университете (для сентября 2026 года он был 25 июня вместе с собеседованием). Принимают также сертификат Института короля Седжона Intermediate 1 или окончание корейской программы социальной интеграции (KIIP).",
-        "en": "TOPIK 3 (TOPIK iBT counts too). Without it you can pass the university's own Korean test (for September 2026 it was on 25 June, with the interview). King Sejong Institute Intermediate 1 or completing Korea's social integration programme (KIIP) is also accepted."
+        "uz": "TOPIK 3 (TOPIK iBT ham bo'ladi). Sertifikat bo'lmasa, universitetning o'z koreys tili imtihonidan o'tish mumkin, u suhbat bilan birga o'tkaziladi. King Sejong institutining Intermediate 1 yoki undan yuqori kursi, KIIP dasturining 3-darajasi yoki uning boshlang'ich testida kamida 61 ball ham o'tadi. Bitirish uchun TOPIK 4 kerak.",
+        "ru": "TOPIK 3 (подходит и TOPIK iBT). Без сертификата можно сдать экзамен по корейскому в самом университете, его проводят вместе с собеседованием. Принимают также курс Intermediate 1 или выше Института короля Седжона, 3-й уровень программы KIIP или от 61 балла на её вступительном тесте. Для выпуска нужен TOPIK 4.",
+        "en": "TOPIK 3 (TOPIK iBT counts too). Without it you can pass the university's own Korean test, held together with the interview. King Sejong Institute Intermediate 1 or higher, level 3 of the KIIP programme, or at least 61 points in its placement test are accepted as well. To graduate you need TOPIK 4."
       },
       "school_years": null,
       "funds": {
@@ -315,6 +344,15 @@
         "currency": "KRW"
       },
       "docs": [
+        {
+          "type": "passport",
+          "required": true,
+          "note": {
+            "uz": "Nusxasi (2024-yil ro'yxatidan).",
+            "ru": "Копия (из списка 2024 года).",
+            "en": "A copy (from the 2024 list)."
+          }
+        },
         {
           "type": "school_diploma",
           "required": true,
@@ -379,13 +417,31 @@
           "required": true,
           "original": "after",
           "note": {
-            "uz": "Kamida 16 mln von (universitetning koreys tili institutini bitirganlarga 8 mln), 30 kundan eski bo'lmasin. Chet eldan ariza bilan birga berish mumkin. Qo'llanmada Koreya bankidagi o'z hisobingiz haqida yozilgan: O'zbekistondan qaysi hisob to'g'ri kelishini so'rang.",
-            "ru": "Не менее 16 млн вон (8 млн для выпускников языкового института университета), справка не старше 30 дней. Из-за границы её можно подать вместе с заявкой. В правилах говорится о своём счёте в корейском банке: спросите, какой счёт подойдёт из Узбекистана.",
-            "en": "At least KRW 16 million (8 million for graduates of the university's Korean Language Institute), no older than 30 days. From abroad you may hand it in with the application. The guide speaks of your own account in a Korean bank: ask what counts from Uzbekistan."
+            "uz": "Kamida 16 mln von (universitet til institutini bitirganlarga 8 mln), 30 kundan eski bo'lmasin. Chet eldan ariza bilan birga berish mumkin. Qo'llanmada Koreya bankidagi o'z hisobingiz deyilgan, magistraturada esa bu faqat Koreyada turganlardan so'raladi: O'zbekistondan nima o'tishini so'rang.",
+            "ru": "Не менее 16 млн вон (8 млн после языкового института университета), справка не старше 30 дней. Из-за границы её можно подать вместе с заявкой. В правилах указан свой счёт в корейском банке, но в магистратуре его просят только у тех, кто уже в Корее: спросите, что подойдёт из Узбекистана.",
+            "en": "At least KRW 16 million (8 million after the university's language institute), no older than 30 days. From abroad you may send it with the application. The guide names your own account in a Korean bank, but the Graduate School asks that only of people in Korea: ask what counts from Uzbekistan."
+          }
+        },
+        {
+          "type": "consent_form",
+          "required": false,
+          "note": {
+            "uz": "Ma'lumotingizni tekshirishga rozilik. 2024-yil ro'yxatida bo'lgan: hozir ham kerakmi, so'rang.",
+            "ru": "Согласие на проверку вашего образования. Было в списке 2024 года: спросите, нужно ли оно сейчас.",
+            "en": "Consent to a check of your education records. It was on the 2024 list: ask if it is still needed."
           }
         }
       ],
       "intakes": [
+        {
+          "term": "2027-03",
+          "open": null,
+          "close": "2026-10-30",
+          "docs_by": null,
+          "result": null,
+          "start": null,
+          "sure": true
+        },
         {
           "term": "2027-03",
           "open": null,
@@ -401,25 +457,25 @@
           "close": "2027-06-12",
           "docs_by": null,
           "result": "2027-07-09",
-          "start": null,
+          "start": "2027-09-01",
           "sure": false
         }
       ],
       "result_weeks": null,
       "method": "portal",
-      "apply_url": "https://global.sunmoon.ac.kr/bbs/content.php?co_id=student_01",
+      "apply_url": "https://global.sunmoon.ac.kr/pages/admission",
       "interview": "yes",
       "scholarship": {
-        "uz": "Birinchi semestr kontraktiga chegirma: TOPIK 3 bilan 50%, TOPIK 4 bilan 55%, TOPIK 5 bilan 80%, TOPIK 6 bilan 100%. Universitetning o'z imtihoni bilan kirganlarga saytda 40% yozilgan.",
-        "ru": "Скидка на первый семестр: TOPIK 3 даёт 50%, TOPIK 4 даёт 55%, TOPIK 5 даёт 80%, TOPIK 6 даёт 100%. Для поступивших по экзамену самого университета на сайте указано 40%.",
-        "en": "First-semester discount: 50% with TOPIK 3, 55% with TOPIK 4, 80% with TOPIK 5, 100% with TOPIK 6. For those admitted through the university's own test the site says 40%."
+        "uz": "Birinchi semestr kontraktiga chegirma: TOPIK 3 bilan 50%, TOPIK 4 bilan 55%, TOPIK 5 bilan 80%, TOPIK 6 bilan 100%; universitetning o'z imtihoni, King Sejong yoki KIIP bilan kirganlarga 40%. Keyin oldingi semestr o'rtacha bahosiga qarab (eng yuqorisi 4.5): 2.5 dan 20%, 3.0 dan 30%, 3.6 dan 40%, 4.0 dan 60%. TOPIK 4 va undan yuqori bilan ko'proq: 2.0 dan 20%, keyin 30, 50, 60 va 70%; TOPIK 6 va 4.0 bilan 100%. Oldingi semestrda kamida 12 kredit, 2–3-kursda 15 kredit olingan bo'lsin.",
+        "ru": "Скидка на первый семестр: 50% с TOPIK 3, 55% с TOPIK 4, 80% с TOPIK 5, 100% с TOPIK 6; 40% для поступивших по экзамену самого университета, курсу Седжона или KIIP. Дальше по среднему баллу прошлого семестра (высший 4.5): 20% от 2.5, 30% от 3.0, 40% от 3.6, 60% от 4.0. С TOPIK 4 и выше больше: 20% от 2.0, дальше 30, 50, 60 и 70%; с TOPIK 6 и 4.0 — 100%. В прошлом семестре нужно набрать не меньше 12 кредитов, на 2–3 курсах 15.",
+        "en": "First-semester discount: 50% with TOPIK 3, 55% with TOPIK 4, 80% with TOPIK 5, 100% with TOPIK 6; 40% for those admitted through the university's own test, King Sejong or KIIP. Later by last semester's average (4.5 is the highest): 20% from 2.5, 30% from 3.0, 40% from 3.6, 60% from 4.0. With TOPIK 4 or higher it is more: 20% from 2.0, then 30, 50, 60 and 70%; 100% with TOPIK 6 and 4.0. That semester must have at least 12 credits, in years 2–3 it must have 15."
       },
       "notes": {
-        "uz": "Narx 2026-yil mart uchun, o'zgarishi mumkin: gumanitar va ijtimoiy fanlar 3 724 850 von, tabiiy fanlar va sport 4 273 225, muhandislik, san'at va sog'liq 4 582 775. 2027-yil mart sanalarini topmadik: universitetning Admission sahifasida 2027-yil qo'llanmasi bor, lekin uni ocha olmadik. Qo'llanmada xorijliklar jadvaldan tashqari yil davomida ham qabul qilinishi yozilgan: universitetdan so'rang. Sentabr sanalari 2026-yilnikidan bir yilga surilgan. Maktab o'rniga GED kabi imtihon guvohnomasi o'tmaydi, ikki fuqaroligi borlar topshira olmaydi. Hujjatlar ro'yxati to'liq emas.",
-        "ru": "Цена на март 2026 года, может измениться: гуманитарные и социальные науки 3 724 850 вон, естественные науки и спорт 4 273 225, инженерия, искусство и здоровье 4 582 775. Дат на март 2027 года мы не нашли: на странице Admission университета есть правила на 2027 год, но открыть их не удалось. По правилам иностранцев принимают и вне графика, весь год: спросите университет. Даты сентября сдвинуты на год с 2026-го. Свидетельства по экзамену вроде GED вместо школы не принимают, люди с двойным гражданством подать заявку не могут. Список документов неполный.",
-        "en": "The price is for March 2026 and may change: humanities and social sciences KRW 3,724,850, science and sport 4,273,225, engineering, arts and health 4,582,775. We did not find the March 2027 dates: the university's Admission page lists a 2027 guide, but we could not open it. The guide says foreigners are also admitted all year round, outside the calendar: ask the university. The September dates are those of 2026 moved by a year. Equivalency exams such as GED are not accepted instead of school, and dual nationals cannot apply. The document list is not complete."
+        "uz": "Mart uchun birinchi bosqich 2026-yil 30-oktabrda yopilgan. Ikkinchisining sanalari topilmadi, 2027-yil qo'llanmasini ocha olmadik: universitetdan so'rang (+82 41 530 2090, global@sunmoon.ac.kr). 2026-yil qoidalarida xorijliklar jadvaldan tashqari ham qabul qilinishi yozilgan. Sentabr sanalari 2026-yildan bir yilga surilgan. Narx 2026-yil mart uchun: gumanitar va ijtimoiy fanlar 3 724 850 von, tabiiy fanlar va sport 4 273 225, muhandislik, san'at va sog'liq 4 582 775. Sog'liq sohasidagi 4 kafedra 2024-yilda xorijliklarni olmagan. GED va ikki fuqarolik o'tmaydi. Hujjatlar ro'yxati to'liq emas.",
+        "ru": "Первый этап на март закрылся 30 октября 2026 года. Дат второго мы не нашли, правила на 2027 год открыть не удалось: спросите университет (+82 41 530 2090, global@sunmoon.ac.kr). В правилах 2026 года сказано, что иностранцев берут и вне графика. Даты сентября сдвинуты на год с 2026-го. Цена на март 2026 года: гуманитарные и социальные науки 3 724 850 вон, естественные науки и спорт 4 273 225, инженерия, искусство и здоровье 4 582 775. Все 4 кафедры здоровья в 2024 году иностранцев не брали. GED и двойное гражданство не подходят. Список документов неполный.",
+        "en": "The first round for March closed on 30 October 2026. We found no dates for a second one and could not open the 2027 guide: ask the university (+82 41 530 2090, global@sunmoon.ac.kr). The 2026 guide says foreigners are admitted outside the calendar too. The September dates are those of 2026 moved by a year. Prices for March 2026: humanities and social sciences KRW 3,724,850, science and sport 4,273,225, engineering, arts and health 4,582,775. In 2024 none of the four health departments took foreigners. GED and dual nationals are not accepted. The document list is not complete."
       },
-      "confidence": "official"
+      "confidence": "secondary"
     },
     {
       "code": "bachelor-en",
@@ -484,6 +540,15 @@
       },
       "docs": [
         {
+          "type": "passport",
+          "required": true,
+          "note": {
+            "uz": "Nusxasi (2024-yil ro'yxatidan).",
+            "ru": "Копия (из списка 2024 года).",
+            "en": "A copy (from the 2024 list)."
+          }
+        },
+        {
           "type": "school_diploma",
           "required": true,
           "apostille": true,
@@ -542,13 +607,31 @@
           "required": true,
           "original": "after",
           "note": {
-            "uz": "Kamida 16 mln von (universitetning koreys tili institutini bitirganlarga 8 mln), 30 kundan eski bo'lmasin. Chet eldan ariza bilan birga berish mumkin. Qo'llanmada Koreya bankidagi o'z hisobingiz haqida yozilgan: O'zbekistondan qaysi hisob to'g'ri kelishini so'rang.",
-            "ru": "Не менее 16 млн вон (8 млн для выпускников языкового института университета), справка не старше 30 дней. Из-за границы её можно подать вместе с заявкой. В правилах говорится о своём счёте в корейском банке: спросите, какой счёт подойдёт из Узбекистана.",
-            "en": "At least KRW 16 million (8 million for graduates of the university's Korean Language Institute), no older than 30 days. From abroad you may hand it in with the application. The guide speaks of your own account in a Korean bank: ask what counts from Uzbekistan."
+            "uz": "Kamida 16 mln von (universitet til institutini bitirganlarga 8 mln), 30 kundan eski bo'lmasin. Chet eldan ariza bilan birga berish mumkin. Qo'llanmada Koreya bankidagi o'z hisobingiz deyilgan, magistraturada esa bu faqat Koreyada turganlardan so'raladi: O'zbekistondan nima o'tishini so'rang.",
+            "ru": "Не менее 16 млн вон (8 млн после языкового института университета), справка не старше 30 дней. Из-за границы её можно подать вместе с заявкой. В правилах указан свой счёт в корейском банке, но в магистратуре его просят только у тех, кто уже в Корее: спросите, что подойдёт из Узбекистана.",
+            "en": "At least KRW 16 million (8 million after the university's language institute), no older than 30 days. From abroad you may send it with the application. The guide names your own account in a Korean bank, but the Graduate School asks that only of people in Korea: ask what counts from Uzbekistan."
+          }
+        },
+        {
+          "type": "consent_form",
+          "required": false,
+          "note": {
+            "uz": "Ma'lumotingizni tekshirishga rozilik. 2024-yil ro'yxatida bo'lgan: hozir ham kerakmi, so'rang.",
+            "ru": "Согласие на проверку вашего образования. Было в списке 2024 года: спросите, нужно ли оно сейчас.",
+            "en": "Consent to a check of your education records. It was on the 2024 list: ask if it is still needed."
           }
         }
       ],
       "intakes": [
+        {
+          "term": "2027-03",
+          "open": null,
+          "close": "2026-10-30",
+          "docs_by": null,
+          "result": null,
+          "start": null,
+          "sure": true
+        },
         {
           "term": "2027-03",
           "open": null,
@@ -564,25 +647,25 @@
           "close": "2027-06-12",
           "docs_by": null,
           "result": "2027-07-09",
-          "start": null,
+          "start": "2027-09-01",
           "sure": false
         }
       ],
       "result_weeks": null,
       "method": "portal",
-      "apply_url": "https://global.sunmoon.ac.kr/bbs/content.php?co_id=student_01",
+      "apply_url": "https://global.sunmoon.ac.kr/pages/admission",
       "interview": "yes",
       "scholarship": {
-        "uz": "Ingliz tili natijasiga qarab birinchi semestr kontraktiga 40% yoki 50% chegirma. Saytda 50% uchun IELTS 5.5 yoki TOEFL 80 yozilgan, lekin jadval eski bo'lishi mumkin: universitetdan so'rang.",
-        "ru": "Скидка 40% или 50% на первый семестр в зависимости от балла по английскому. На сайте для 50% указаны IELTS 5.5 или TOEFL 80, но таблица может быть старой: спросите университет.",
-        "en": "40% or 50% off the first semester, depending on your English score. The site names IELTS 5.5 or TOEFL 80 for 50%, but its table may be old: ask the university."
+        "uz": "IELTS 5.5, TOEFL iBT 59, CEFR B2 yoki New TEPS 202 bilan birinchi semestr kontraktiga 50% chegirma. Keyin oldingi semestr o'rtacha bahosiga qarab (eng yuqorisi 4.5): 2.5 dan 20%, 3.0 dan 30%, 3.6 dan 40%, 4.0 dan 60%. TOPIK 4 va undan yuqori bilan ko'proq: 2.0 dan 20%, keyin 30, 50, 60 va 70%; TOPIK 6 va 4.0 bilan 100%. Oldingi semestrda kamida 12 kredit, 2–3-kursda 15 kredit olingan bo'lsin.",
+        "ru": "Скидка 50% на первый семестр с IELTS 5.5, TOEFL iBT 59, CEFR B2 или New TEPS 202. Дальше по среднему баллу прошлого семестра (высший 4.5): 20% от 2.5, 30% от 3.0, 40% от 3.6, 60% от 4.0. С TOPIK 4 и выше больше: 20% от 2.0, дальше 30, 50, 60 и 70%; с TOPIK 6 и 4.0 — 100%. В прошлом семестре нужно набрать не меньше 12 кредитов, на 2–3 курсах 15.",
+        "en": "50% off the first semester with IELTS 5.5, TOEFL iBT 59, CEFR B2 or New TEPS 202. Later by last semester's average (4.5 is the highest): 20% from 2.5, 30% from 3.0, 40% from 3.6, 60% from 4.0. With TOPIK 4 or higher it is more: 20% from 2.0, then 30, 50, 60 and 70%; 100% with TOPIK 6 and 4.0. That semester must have at least 12 credits, in years 2–3 it must have 15."
       },
       "notes": {
-        "uz": "Narx umumiy jadvaldan, 2026-yil mart uchun; ingliz tilidagi yo'nalishlarga alohida narx topilmadi. Narx o'zgarishi mumkin. 2027-yil mart sanalarini topmadik: universitetning Admission sahifasida 2027-yil qo'llanmasi bor, lekin uni ocha olmadik. Qo'llanmada xorijliklar jadvaldan tashqari yil davomida ham qabul qilinishi yozilgan: universitetdan so'rang. Sentabr sanalari 2026-yilnikidan bir yilga surilgan. Maktab o'rniga GED kabi imtihon guvohnomasi o'tmaydi, ikki fuqaroligi borlar topshira olmaydi. Hujjatlar ro'yxati to'liq emas.",
-        "ru": "Цена из общей таблицы на март 2026 года; отдельной цены для программ на английском мы не нашли. Цена может измениться. Дат на март 2027 года мы не нашли: на странице Admission университета есть правила на 2027 год, но открыть их не удалось. По правилам иностранцев принимают и вне графика, весь год: спросите университет. Даты сентября сдвинуты на год с 2026-го. Свидетельства по экзамену вроде GED вместо школы не принимают, люди с двойным гражданством подать заявку не могут. Список документов неполный.",
-        "en": "The price is from the general table for March 2026 and may change; we found no separate price for the English track. We did not find the March 2027 dates: the university's Admission page lists a 2027 guide, but we could not open it. The guide says foreigners are also admitted all year round, outside the calendar: ask the university. The September dates are those of 2026 moved by a year. Equivalency exams such as GED are not accepted instead of school, and dual nationals cannot apply. The document list is not complete."
+        "uz": "Mart uchun birinchi bosqich 2026-yil 30-oktabrda yopilgan. Ikkinchisining sanalari topilmadi, 2027-yil qo'llanmasini ocha olmadik: universitetdan so'rang (+82 41 530 2090, global@sunmoon.ac.kr). 2026-yil qoidalarida xorijliklar jadvaldan tashqari ham qabul qilinishi yozilgan. Sentabr sanalari 2026-yildan bir yilga surilgan. Narx 2026-yil mart uchun umumiy jadvaldan, o'zgarishi mumkin; ingliz tilidagi yo'nalishlarga alohida narx topilmadi. Maktab o'rniga GED kabi imtihon guvohnomasi o'tmaydi, ikki fuqaroligi borlar topshira olmaydi. Hujjatlar ro'yxati to'liq emas.",
+        "ru": "Первый этап на март закрылся 30 октября 2026 года. Дат второго мы не нашли, правила на 2027 год открыть не удалось: спросите университет (+82 41 530 2090, global@sunmoon.ac.kr). В правилах 2026 года сказано, что иностранцев берут и вне графика. Даты сентября сдвинуты на год с 2026-го. Цена из общей таблицы на март 2026 года, может измениться; отдельной цены для программ на английском мы не нашли. Свидетельства вроде GED вместо школы не принимают, люди с двойным гражданством подать заявку не могут. Список документов неполный.",
+        "en": "The first round for March closed on 30 October 2026. We found no dates for a second one and could not open the 2027 guide: ask the university (+82 41 530 2090, global@sunmoon.ac.kr). The 2026 guide says foreigners are admitted outside the calendar too. The September dates are those of 2026 moved by a year. The price is from the general table for March 2026 and may change; we found no separate price for the English track. Equivalency exams such as GED are not accepted instead of school, and dual nationals cannot apply. The document list is not complete."
       },
-      "confidence": "official"
+      "confidence": "secondary"
     },
     {
       "code": "master",
@@ -679,9 +762,40 @@
           "type": "bank_statement",
           "required": true,
           "note": {
-            "uz": "Viza uchun: kamida 16 mln von. Qo'llanmada Koreya bankidagi o'z hisobingiz haqida yozilgan: O'zbekistondan topshirsangiz, qaysi hisob to'g'ri kelishini so'rang. Shu universitet bitiruvchilariga summa kamroq.",
-            "ru": "Для визы: не менее 16 млн вон. В правилах говорится о своём счёте в корейском банке: спросите, какой счёт подойдёт из Узбекистана. Для выпускников этого университета сумма меньше.",
-            "en": "For the visa: at least KRW 16 million. The guide speaks of your own account in a Korean bank: ask what counts if you apply from Uzbekistan. The amount is lower for graduates of this university."
+            "uz": "Viza uchun: o'zingiz yoki ota-onangiz hisobida kamida 16 mln von (shu universitet bitiruvchilariga 8 mln), 1 oydan eski bo'lmasin. Ota-ona hisobi bo'lsa, uning ID kartasi nusxasi ham kerak. 2025-yil e'lonida Koreya banki faqat Koreyada turganlardan so'ralgan; bankingiz o'tishini baribir so'rang.",
+            "ru": "Для визы: не меньше 16 млн вон (8 млн для выпускников этого университета) на своём счёте или счёте родителя, справка не старше 1 месяца. Для счёта родителя нужна и копия его ID-карты. В объявлении 2025 года корейский банк просят только у тех, кто уже в Корее; всё же уточните про свой банк.",
+            "en": "For the visa: at least KRW 16 million (8 million for graduates of this university) in your own or a parent's account, no older than 1 month. With a parent's account add a copy of their ID card. The 2025 notice asks for a Korean bank only from people already in Korea; still, ask about your bank."
+          }
+        },
+        {
+          "type": "birth_certificate",
+          "required": true,
+          "original": "after",
+          "later": true,
+          "note": {
+            "uz": "Qabul qilingandan keyin, viza uchun: asl nusxa (2025-yil kuzidagi e'lon). Koreys yoki ingliz tilida bo'lmasa, tarjimasi bilan.",
+            "ru": "После зачисления, для визы: оригинал (объявление осени 2025 года). Если он не на корейском или английском, с переводом.",
+            "en": "After admission, for the visa: the original (notice of autumn 2025). If it is not in Korean or English, with a translation."
+          }
+        },
+        {
+          "type": "passport",
+          "required": true,
+          "later": true,
+          "note": {
+            "uz": "Qabul qilingandan keyin, viza uchun: nusxasi PDF, 2 MB gacha (2025-yil kuzidagi e'lon).",
+            "ru": "После зачисления, для визы: копия в PDF до 2 МБ (объявление осени 2025 года).",
+            "en": "After admission, for the visa: a copy as a PDF of up to 2 MB (notice of autumn 2025)."
+          }
+        },
+        {
+          "type": "photo",
+          "required": true,
+          "later": true,
+          "note": {
+            "uz": "Qabul qilingandan keyin, viza uchun: 3,5×4,5 sm, JPG, 150 KB gacha (2025-yil kuzidagi e'lon).",
+            "ru": "После зачисления, для визы: 3,5×4,5 см, JPG до 150 КБ (объявление осени 2025 года).",
+            "en": "After admission, for the visa: 3.5×4.5 cm, a JPG of up to 150 KB (notice of autumn 2025)."
           }
         }
       ],
@@ -703,10 +817,19 @@
           "result": "2027-01-06",
           "start": null,
           "sure": true
+        },
+        {
+          "term": "2027-03",
+          "open": "2027-01-11",
+          "close": "2027-01-14",
+          "docs_by": "2027-01-14",
+          "result": "2027-02-03",
+          "start": null,
+          "sure": true
         }
       ],
       "result_weeks": null,
-      "method": "",
+      "method": "portal",
       "apply_url": "https://graduate.sunmoon.ac.kr/graduate/cm/cntnts/cntntsView.do?mi=46201&cntntsId=240531",
       "interview": "yes",
       "scholarship": {
@@ -715,11 +838,11 @@
         "en": "Master's students get 30–50% off tuition depending on the language score. In later semesters a discount needs a GPA of at least 3.0."
       },
       "notes": {
-        "uz": "Narx topilmadi. Ariza to'loviga onlayn topshirish uchun yana 5 000 von qo'shiladi. Mart sanalari Graduate School umumiy jadvalidan. Unda uchinchi bosqich ham bor: 2027-yil 11–14-yanvar, natija 3-fevral. Xorijliklar uchun 2026-yilgi qo'llanmada esa faqat ikki bosqich yozilgan: uchinchisiga topshirib, vizaga ulgurish mumkinmi, avval universitetdan so'rang. Kafedralar va hujjatlar ro'yxati to'liq emas. Xorijliklar bo'limi: globalgrad@sunmoon.ac.kr",
-        "ru": "Цену найти не удалось. К сбору добавляют 5 000 вон за онлайн-подачу. Даты на март взяты из общего графика Graduate School. В нём есть и третий этап: 11–14 января 2027 года, результат 3 февраля. Но в правилах 2026 года для иностранцев названы только два: сначала спросите университет, можно ли подать заявку на третий и успеть с визой. Списки кафедр и документов неполные. Отдел для иностранцев: globalgrad@sunmoon.ac.kr",
-        "en": "The price was not found. Applying online adds KRW 5,000 to the application fee. The March dates are from the general calendar of the Graduate School. It also has a third round, 11–14 January 2027, with results on 3 February. The 2026 guide for foreigners names only two rounds, so first ask the university if you can use the third and still get a visa in time. The lists of departments and documents are not complete. Office for foreigners: globalgrad@sunmoon.ac.kr"
+        "uz": "Narx topilmadi. Ariza www.uwayapply.com saytida to'ldiriladi, to'lovga yana 5 000 von qo'shiladi. Mart sanalari Graduate School umumiy jadvalidan. Uchinchi bosqichning oxirgi kuni ariza ham, hujjatlar ham Toshkent vaqti bilan 13:00 gacha (Koreyada 17:00) olinadi; qabul erta yopilishi mumkin. Xorijliklar uchun 2026-yilgi qo'llanmada esa faqat ikki bosqich yozilgan: uchinchisiga topshirib, vizaga ulgurish mumkinmi, avval universitetdan so'rang. Kafedralar va hujjatlar ro'yxati to'liq emas. Xorijliklar bo'limi: globalgrad@sunmoon.ac.kr",
+        "ru": "Цену найти не удалось. Заявку заполняют на www.uwayapply.com, к сбору добавляют 5 000 вон. Даты на март взяты из общего графика Graduate School. В последний день третьего этапа и заявку, и документы принимают до 13:00 по Ташкенту (17:00 в Корее); приём могут закрыть раньше. Но в правилах 2026 года для иностранцев названы только два этапа: сначала спросите университет, можно ли подать на третий и успеть с визой. Списки кафедр и документов неполные. Отдел для иностранцев: globalgrad@sunmoon.ac.kr",
+        "en": "The price was not found. You apply at www.uwayapply.com, which adds KRW 5,000 to the fee. The March dates are from the general calendar of the Graduate School. On the last day of the third round both the application and the papers must be in by 13:00 Tashkent time (17:00 in Korea); admission may close early. But the 2026 guide for foreigners names only two rounds, so first ask the university if you can use the third and still get a visa in time. The lists of departments and documents are not complete. Office for foreigners: globalgrad@sunmoon.ac.kr"
       },
-      "confidence": "official"
+      "confidence": "secondary"
     }
   ]
 }

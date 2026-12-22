@@ -1,0 +1,1176 @@
+{
+  "slug": "konkuk",
+  "name": "Konkuk University",
+  "name_local": "건국대학교",
+  "country": "KR",
+  "city": "Seoul",
+  "kind": "private",
+  "website": "https://www.konkuk.ac.kr/",
+  "aliases": [
+    "konkuk",
+    "konguk",
+    "kunkuk",
+    "gonguk",
+    "geonguk",
+    "konkuk universiteti",
+    "konguk universiteti",
+    "konkuk university",
+    "ku",
+    "конкук",
+    "конгук",
+    "кункук",
+    "гонгук",
+    "конкук университети",
+    "конгук университети",
+    "университет конкук",
+    "университет конгук",
+    "건국",
+    "건국대",
+    "건대",
+    "건국대학교"
+  ],
+  "qs_rank": null,
+  "about": {
+    "uz": "Seulning Gwangjin tumanidagi xususiy universitet, yo'nalishlari gumanitar fanlardan muhandislik va dizayngacha. Bu sahifa faqat Seul kampusi haqida, Chungju shahridagi Glocal kampusi bunga kirmaydi.",
+    "ru": "Частный университет в районе Кванджин города Сеул, направления от гуманитарных наук до инженерии и дизайна. Эта страница только о сеульском кампусе, кампус Glocal в городе Чхунджу сюда не входит.",
+    "en": "A private university in Gwangjin-gu, Seoul, teaching everything from humanities to engineering and design. This page is about the Seoul campus only, not the Glocal campus in Chungju."
+  },
+  "accept": {"high": false},
+  "sources": [
+    {
+      "url": "https://www.konkuk.ac.kr/sites/ciss/%EA%B1%B4%EA%B5%AD%EB%8C%80_2027%EC%A0%84%EA%B8%B0%EB%AA%A8%EC%A7%91%EC%9A%94%EA%B0%95_%EC%98%81%EB%AC%B8.pdf",
+      "title": "Spring 2027 Undergraduate Admissions Guidelines for international students (PDF): dates, language, papers, fee, price, scholarships, majors",
+      "official": true
+    },
+    {
+      "url": "https://www.konkuk.ac.kr/sites/ciss/%EA%B1%B4%EA%B5%AD%EB%8C%80_2027%EC%A0%84%EA%B8%B0%EB%AA%A8%EC%A7%91%EC%9A%94%EA%B0%95_%EA%B5%AD%EB%AC%B8.pdf",
+      "title": "2027 전기 외국인특별전형 모집요강 (Spring 2027 guide in Korean, PDF; this version prevails)",
+      "official": true
+    },
+    {
+      "url": "https://www.konkuk.ac.kr/ciss/18303/subview.do",
+      "title": "International Student Center: undergraduate admission, Spring 2027 dates, form and guides",
+      "official": true
+    },
+    {
+      "url": "https://www.konkuk.ac.kr/bbs/ciss/1482/1209636/artclView.do",
+      "title": "Extra notice on papers for Spring 2027: apostille or consular confirmation, either one (Korean)",
+      "official": true
+    },
+    {
+      "url": "https://www.konkuk.ac.kr/sites/ciss/files/260205_Fall_Semester_Admission_Guidelines_pc_en.pdf",
+      "title": "Fall 2026 Undergraduate Admissions Guidelines (PDF): two rounds for September",
+      "official": true
+    },
+    {
+      "url": "https://www.konkuk.ac.kr/sites/ciss/files/260203_Fall_Semester_Admission_Guidelines_pc_kor.pdf",
+      "title": "2026 후기 외국인특별전형 모집요강 (Fall 2026 guide in Korean, PDF)",
+      "official": true
+    },
+    {"url": "https://www.konkuk.ac.kr/ciss/18329/subview.do", "title": "International Student Center: visa and stay", "official": true},
+    {
+      "url": "https://www.konkuk.ac.kr/kli/18967/subview.do",
+      "title": "Konkuk Language Institute: how to apply, papers, price and fee (Korean, the fuller page)",
+      "official": true
+    },
+    {
+      "url": "https://www.konkuk.ac.kr/kli-eng/19105/subview.do",
+      "title": "Konkuk Language Institute: registration, price, fee and papers (English)",
+      "official": true
+    },
+    {
+      "url": "https://www.konkuk.ac.kr/kli/18968/subview.do",
+      "title": "Konkuk Language Institute: academic calendar in Korean, 2027 terms and placement test days",
+      "official": true
+    },
+    {
+      "url": "https://www.konkuk.ac.kr/kli-eng/19106/subview.do",
+      "title": "Konkuk Language Institute: academic calendar, 2027 terms",
+      "official": true
+    },
+    {"url": "https://www.konkuk.ac.kr/kli/18970/subview.do", "title": "Konkuk Language Institute: payment and refunds (Korean)", "official": true},
+    {
+      "url": "https://www.konkuk.ac.kr/bbs/ciss/1483/1227600/download.do",
+      "title": "Spring 2027 Graduate School Admission Guidelines for international students (PDF, English): departments, language, papers, price, scholarships",
+      "official": true
+    },
+    {
+      "url": "https://www.konkuk.ac.kr/bbs/ciss/1483/1232146/download.do",
+      "title": "2027 전기 대학원 외국인 신입학 전형(2차) 모집요강 (graduate guide, second round for Spring 2027, PDF in Korean)",
+      "official": true
+    },
+    {
+      "url": "https://www.konkuk.ac.kr/bbs/ciss/1483/1205997/artclView.do",
+      "title": "Graduate admission for foreigners: schedule of the first round for Spring 2027 (Korean)",
+      "official": true
+    },
+    {
+      "url": "https://www.konkuk.ac.kr/bbs/ciss/1483/1168851/artclView.do",
+      "title": "Graduate admission for foreigners: schedule for Fall 2026 (Korean), the September 2027 dates are moved from it",
+      "official": true
+    }
+  ],
+  "checked_at": "2026-12-22",
+  "programs": [
+    {
+      "code": "language",
+      "level": "language",
+      "name": {"uz": "Koreys tili kursi", "ru": "Курс корейского языка", "en": "Korean language course"},
+      "teach": ["ko"],
+      "fields": [],
+      "tuition": {"min": 1800000, "max": 1800000, "currency": "KRW", "per": "term"},
+      "months": null,
+      "fee": {"amount": 150000, "currency": "KRW"},
+      "min_grade": null,
+      "tests": [],
+      "tests_required": false,
+      "tests_note": {
+        "uz": "Biz ko'rgan talablar orasida til sertifikati yo'q. Daraja test bilan aniqlanadi, u kurs boshlanishidan taxminan 3 hafta oldin o'tadi: bahorgi kurs uchun 2027-yil 10-fevralda.",
+        "ru": "Среди требований, которые мы видели, языкового сертификата нет. Уровень определяют тестом примерно за 3 недели до начала курса: для весеннего курса 10 февраля 2027 года.",
+        "en": "The requirements we saw have no language certificate. A placement test about 3 weeks before the course sets your level: on 10 February 2027 for the spring term."
+      },
+      "school_years": null,
+      "funds": {"amount": 10000, "currency": "USD"},
+      "docs": [
+        {
+          "type": "application_form",
+          "required": true,
+          "original": true,
+          "note": {
+            "uz": "Institut shakli, uning ro'yxatdan o'tish sahifasida bor. Onlayn shaklni ham to'ldirasiz, lekin avval institutga yozing yoki qo'ng'iroq qiling.",
+            "ru": "Бланк института, он есть на его странице регистрации. Заполняют и онлайн-форму, но сначала напишите или позвоните в институт.",
+            "en": "The institute's form, found on its registration page. You also fill in the online form, but write to or call the institute first."
+          }
+        },
+        {"type": "passport", "required": true, "note": {"uz": "Nusxasi.", "ru": "Копия.", "en": "A copy."}},
+        {
+          "type": "photo",
+          "required": true,
+          "original": true,
+          "note": {
+            "uz": "2 ta rangli rasm, 3×4 sm.",
+            "ru": "2 цветные фотографии, 3×4 см.",
+            "en": "2 colour photos, 3×4 cm."
+          }
+        },
+        {
+          "type": "school_diploma",
+          "required": true,
+          "apostille": true,
+          "original": true,
+          "note": {
+            "uz": "Oxirgi bitirgan joyingiz diplomi yoki attestati nusxasi, hali o'qiyotganlar uchun o'qish joyidan ma'lumotnoma. Apostil yoki Koreya elchixonasi yo konsulligi tasdig'ining asl nusxasi bilan. Tarjima haqidagi qoidani topa olmadik, so'rang.",
+            "ru": "Копия диплома или аттестата с последнего места учёбы, а кто ещё учится, отправляет справку оттуда. С оригиналом апостиля или заверения посольства либо консульства Кореи. Правило о переводе мы не нашли, спросите.",
+            "en": "A copy of the diploma from the last place you finished, or a certificate of enrolment if you still study. With the original of an apostille or of a Korean embassy's or consulate's confirmation. We did not find the rule on translation, so ask."
+          }
+        },
+        {
+          "type": "motivation",
+          "required": true,
+          "note": {
+            "uz": "O'zingiz haqingizda xat va o'quv reja.",
+            "ru": "Рассказ о себе и план учёбы.",
+            "en": "Self-introduction and study plan."
+          }
+        },
+        {
+          "type": "bank_statement",
+          "required": true,
+          "original": true,
+          "note": {
+            "uz": "Kamida 10 000 AQSh dollari, faqat o'zingiz yoki ota-onangiz hisobida. Koreyscha sahifada Markaziy Osiyo uchun pul kamida 6 oy omonatda bo'lishi shart, inglizchasida pul 12 oy turishi ko'rinsin deyilgan: bankka borishdan oldin institutdan so'rang.",
+            "ru": "Не меньше 10 000 долларов США, только на вашем счёте или счёте родителей. На корейской странице для Средней Азии условие: деньги лежат на вкладе не меньше 6 месяцев; на английской: видно, что они останутся на 12 месяцев. До похода в банк спросите институт.",
+            "en": "At least $10,000, only in your own or a parent's account. For Central Asia the Korean page accepts only money kept on deposit for at least 6 months; the English page wants to see that it will stay for 12 months. Ask the institute before you go to the bank."
+          }
+        },
+        {
+          "type": "family_certificate",
+          "required": true,
+          "original": true,
+          "note": {
+            "uz": "Markaziy Osiyodan ariza berganlar asl nusxasini topshiradi. Qarindoshlik to'liq ko'rsatilmagan bo'lsa, notarial tasdiqlangan hujjat kerak.",
+            "ru": "Заявители из Средней Азии сдают оригинал. Если родство указано не полностью, нужна нотариально заверенная справка.",
+            "en": "Applicants from Central Asia hand in the original. If it does not show the relationship in full, a notarised paper is needed."
+          }
+        },
+        {
+          "type": "parents_income",
+          "required": true,
+          "original": true,
+          "note": {
+            "uz": "Markaziy Osiyodan ariza berganlardan: ota-onaning ish joyi va daromadi haqida ma'lumotnoma (asl nusxa), uy-joy va avtomobil hujjatlari nusxasi.",
+            "ru": "Для заявителей из Средней Азии: справки о работе и доходе родителей (оригиналы), копии документов на жильё и машину.",
+            "en": "For applicants from Central Asia: proof of your parents' work and income (originals), copies of papers for property and a car."
+          }
+        },
+        {
+          "type": "birth_certificate",
+          "required": false,
+          "note": {
+            "uz": "Inglizcha sahifaga ko'ra, pul ota-onangiz hisobida bo'lsa kerak.",
+            "ru": "По английской странице нужно, если деньги на счёте родителя.",
+            "en": "The English page asks for it if the money is in a parent's account."
+          }
+        }
+      ],
+      "intakes": [
+        {"term": "2027-03", "open": null, "close": null, "docs_by": null, "result": null, "start": "2027-03-03", "sure": true},
+        {"term": "2027-06", "open": null, "close": null, "docs_by": null, "result": null, "start": "2027-06-02", "sure": true},
+        {"term": "2027-09", "open": null, "close": null, "docs_by": null, "result": null, "start": "2027-09-01", "sure": true},
+        {"term": "2027-12", "open": null, "close": null, "docs_by": null, "result": null, "start": "2027-12-01", "sure": true}
+      ],
+      "result_weeks": null,
+      "method": "post",
+      "apply_url": "https://www.eformsign.com/eform/document/external_user_view_service.html?company_id=751721d109f7474c91b23c7b294d8370&template_id=1d2d7c8e16774cf2b1d1f6e022f941c5&recipient=&country_code=kr",
+      "interview": "maybe",
+      "scholarship": {
+        "uz": "Institutda ikki va undan ko'p kurs o'qib, keyin Konkuk bakalavriatiga kirganlarga 500 000 von. Institutning 4-darajasini tugatganlar bakalavriatga TOPIKsiz topshira oladi va birinchi semestr puliga 50% chegirma oladi, 5-daraja 70%, 6-daraja 100%.",
+        "ru": "Кто окончил в институте два и больше курса и поступил в бакалавриат Конкук, получает 500 000 вон. С оконченным 4-м уровнем института в бакалавриат подают без TOPIK, скидка на первый семестр 50%, с 5-м 70%, с 6-м 100%.",
+        "en": "Those who finished two or more terms here and then enter a bachelor's course at Konkuk get KRW 500,000. With level 4 of the institute you can apply for a bachelor's without TOPIK and get 50% off the first semester, with level 5 70%, with level 6 100%."
+      },
+      "notes": {
+        "uz": "Ariza muddati e'lon qilinmagan, vizagacha bir oy va undan ko'p ketadi: mart kursi uchun hoziroq yozing. O'zbekiston uchun: cso1992@konkuk.ac.kr, +82-2-450-4173. Hujjatlar pochta orqali yoki shaxsan topshiriladi. To'lov faqat hujjatlar qabul qilinib, hisob kelgach va o'z nomingizdan. O'quv vizasi (D-4) kamida 6 oylik o'qishga beriladi: bu ikki kurs, 3 600 000 von, undan 800 000 von qaytarilmaydi. 2027-yil kurslari (10 hafta, 200 soat): 3-mart – 12-may, 2-iyun – 11-avgust, 1-sentabr – 18-noyabr, 1-dekabr – 2028-yil 14-fevral. Narx har yili martda o'zgarishi mumkin.",
+        "ru": "Срок подачи не объявлен, а до визы проходит месяц и больше: на март пишите сразу. Для Узбекистана: cso1992@konkuk.ac.kr, +82-2-450-4173. Документы сдают почтой или лично. Платят только после одобрения документов и счёта, от своего имени. Учебную визу (D-4) дают на учёбу от 6 месяцев: это два курса, 3 600 000 вон, из них 800 000 не возвращают. Курсы 2027 года (10 недель, 200 часов): 3 марта – 12 мая, 2 июня – 11 августа, 1 сентября – 18 ноября, 1 декабря – 14 февраля 2028 года. Цена может меняться каждый март.",
+        "en": "No application deadline is published, and it takes a month or more to the visa: for March write at once. For Uzbekistan: cso1992@konkuk.ac.kr, +82-2-450-4173. Papers go by post or in person. Pay only after your papers are approved and an invoice comes, in your own name. A study visa (D-4) is for at least 6 months of study: two terms, KRW 3,600,000, of which 800,000 is not given back. Terms in 2027 (10 weeks, 200 hours): 3 March – 12 May, 2 June – 11 August, 1 September – 18 November, 1 December – 14 February 2028. The price may change every March."
+      },
+      "confidence": "official"
+    },
+    {
+      "code": "bachelor-ko",
+      "level": "bachelor",
+      "name": {"uz": "Bakalavr, koreys tilida", "ru": "Бакалавриат на корейском языке", "en": "Bachelor's, Korean track"},
+      "teach": ["ko"],
+      "fields": ["humanities", "languages", "social", "business", "media", "it", "engineering", "science", "architecture", "agriculture", "design", "education"],
+      "majors": [
+        "Korean Language & Literature",
+        "English Language & Literature",
+        "Chinese Language & Literature",
+        "Philosophy",
+        "History",
+        "Geography",
+        "Media & Communication",
+        "Cultural Contents",
+        "Liberal Studies in Liberal Arts",
+        "Mathematics",
+        "Physics",
+        "Chemistry",
+        "Liberal Studies in Sciences",
+        "Architecture (5-year program)",
+        "Architectural Engineering",
+        "Civil and Environmental Engineering",
+        "Mechanical Engineering",
+        "Electrical and Electronics Engineering",
+        "Chemical, Biomolecular & Energy Engineering",
+        "Artificial Intelligence",
+        "Computer Science & Engineering",
+        "Materials Science & Engineering",
+        "Aerospace & Mobility Engineering",
+        "Biological Engineering",
+        "Industrial Engineering",
+        "Liberal Studies in Engineering",
+        "Political Science",
+        "Economics",
+        "Public Administration",
+        "International Commerce",
+        "Applied Statistics",
+        "Interdisciplinary Studies in Social Science",
+        "Business Administration",
+        "Management of Technology",
+        "Real Estate Studies",
+        "School of Advanced Biotechnology",
+        "Bioscience and Biotechnology",
+        "Food Convergence",
+        "Environmental Ecological Science",
+        "Animal Science and Technology",
+        "Life Science",
+        "Crop Science",
+        "Liberal Studies in Convergence Life Sciences",
+        "Communication Design",
+        "Industrial Design",
+        "Apparel Design",
+        "Living Design",
+        "Contemporary Arts",
+        "Video Design",
+        "Film and Arts",
+        "Japanese Language Education",
+        "Mathematics Education",
+        "Music Education",
+        "Educational Technology",
+        "English Education",
+        "International Commerce & Business (Korean Track)",
+        "Culture & Media",
+        "AI Design"
+      ],
+      "tuition": {"min": 4768000, "max": 7153000, "currency": "KRW", "per": "semester", "year": 2026},
+      "months": null,
+      "fee": {"amount": 150000, "currency": "KRW"},
+      "min_grade": null,
+      "tests": [{"test": "topik", "min": 4}],
+      "tests_required": true,
+      "tests_note": {
+        "uz": "2027-yil martidan TOPIK 4 kerak (2026-yil kuzigacha TOPIK 3 yetardi). Uning o'rniga Konkuk til instituti yoki Koreyadagi IEQAS sertifikatli boshqa markazning tugatilgan 4-darajasi yoxud King Sejong instituti 4B kursi ham bo'ladi. IELTS va TOEFL koreys tilida o'qish uchun o'tmaydi. Hujjatlar muddatidan keyin chiqqan natija olinmaydi.",
+        "ru": "С марта 2027 года нужен TOPIK 4 (до осени 2026 года хватало TOPIK 3). Вместо него подойдёт оконченный 4-й уровень языкового института Конкук или другого центра в Корее с сертификатом IEQAS либо курс 4B Института короля Седжона. IELTS и TOEFL для учёбы на корейском не подходят. Результат, вышедший после срока сдачи документов, не берут.",
+        "en": "From March 2027 you need TOPIK 4 (until autumn 2026 TOPIK 3 was enough). Accepted instead: level 4 finished at Konkuk's language institute or at another centre in Korea with an IEQAS certificate, or King Sejong Institute course 4B. IELTS and TOEFL do not count for majors taught in Korean. A result that comes out after the last day for papers is not taken."
+      },
+      "school_years": null,
+      "funds": {"amount": 20000000, "currency": "KRW"},
+      "docs": [
+        {
+          "type": "application_form",
+          "required": true,
+          "original": true,
+          "note": {
+            "uz": "www.ek-apply.com/ku saytida to'ldirilib, chop etiladi va boshqa hujjatlar bilan pochtada yuboriladi. Ikkinchi tanlov bilan 170 000 von, san'at va musiqa 180 000–200 000. Qo'llanmada ★ borlari (biznes, media, dizayn, ta'lim va b.) faqat birinchi tanlovga. Agentlik orqali bo'lsa, faqat u to'ldiradi.",
+            "ru": "Заполняют на www.ek-apply.com/ku, печатают и отправляют почтой с остальными документами. Со вторым выбором 170 000 вон, искусство и музыка 180 000–200 000. Отмеченные в руководстве ★ (бизнес, медиа, дизайн, педагогика и др.) можно ставить только первыми. Через агентство заполняет только оно.",
+            "en": "Filled in at www.ek-apply.com/ku, printed and posted with the other papers. With a second choice KRW 170,000, art and music 180,000–200,000. Majors marked ★ in the guide (business, media, design, education and others) can only be a first choice. If an agency helps, only the agency fills it in."
+          }
+        },
+        {
+          "type": "passport",
+          "required": true,
+          "note": {
+            "uz": "Pasport nusxasi (yana kamida 9 oy amal qilsin) va ID kartaning ikki tomoni nusxasi.",
+            "ru": "Копия паспорта (срок ещё не меньше 9 месяцев) и копия ID-карты с двух сторон.",
+            "en": "Copies of your passport (at least 9 months left) and of both sides of your ID card."
+          }
+        },
+        {
+          "type": "parents_passport",
+          "required": true,
+          "note": {
+            "uz": "Ota va onaning pasporti nusxasi yoki ID kartasining ikki tomoni, notarial tarjima bilan. Ular ham, siz ham Koreya fuqarosi bo'lmasligi kerak.",
+            "ru": "Копии паспортов отца и матери либо их ID-карт с двух сторон с нотариальным переводом. Ни они, ни вы не должны быть гражданами Кореи.",
+            "en": "Copies of your father's and mother's passports, or of both sides of their ID cards with a notarised translation. Neither they nor you may be Korean citizens."
+          }
+        },
+        {
+          "type": "birth_certificate",
+          "required": true,
+          "translate": ["ko", "en"],
+          "original": true,
+          "note": {
+            "uz": "O'rniga oila tarkibi haqida ma'lumotnoma ham bo'ladi. Unda o'zingiz, ota va onangiz ko'rsatilsin. Notarial tarjima bilan, ariza boshlanishidan oldingi 12 oy ichida berilgan: eskisi o'tadimi, so'rang. Ajrashish (vasiylik kimda ekani bilan), qayta nikoh yoki vafot haqida rasmiy hujjat ham kerak.",
+            "ru": "Подойдёт и справка о составе семьи. В документе должны быть вы, отец и мать. С нотариальным переводом, выдан не раньше чем за 12 месяцев до начала приёма: примут ли старое, спросите. При разводе (с указанием опеки), новом браке или смерти родителя нужен и документ об этом.",
+            "en": "A family relation certificate will do instead. It must show you, your father and mother, with a notarised translation, issued no earlier than 12 months before applications open: ask if an older one counts. If your parents divorced (who has custody), remarried or one died, a state paper on that too."
+          }
+        },
+        {
+          "type": "school_diploma",
+          "required": true,
+          "apostille": true,
+          "translate": ["ko", "en"],
+          "original": true,
+          "note": {
+            "uz": "Nusxa: apostil yoki Koreya konsulligi tasdig'i (bittasi yetadi) va notarial tarjima bilan, ariza boshlanishidan oldingi 24 oy ichida qilingan. Maktabda o'qiyotganlar bitirishi haqida ma'lumotnoma, bitirgach esa attestat yuboradi (mart qabulida 15-yanvargacha).",
+            "ru": "Копия с апостилем или заверением консульства Кореи (достаточно одного) и нотариальным переводом, сделанными не раньше чем за 24 месяца до начала приёма. Кто ещё учится, отправляет справку об ожидаемом окончании, а после выпуска аттестат (при наборе на март до 15 января).",
+            "en": "A copy with an apostille or a Korean consulate's confirmation (one is enough) and a notarised translation, made no earlier than 24 months before applications open. Still at school? Send a certificate of expected graduation, then the certificate itself (for March by 15 January)."
+          }
+        },
+        {
+          "type": "school_transcript",
+          "required": true,
+          "apostille": true,
+          "translate": ["ko", "en"],
+          "original": true,
+          "note": {
+            "uz": "Hamma sinflar uchun baholar, asl nusxa. Tasdiq va tarjima attestatniki bilan bir xil. Hujjatlar qaytarilmaydi.",
+            "ru": "Оценки за все классы, оригинал. Заверение и перевод такие же, как для аттестата. Документы не возвращают.",
+            "en": "Marks for all grades, the original. Confirmed and translated in the same way as the school certificate. Papers are not returned."
+          }
+        },
+        {
+          "type": "other",
+          "required": true,
+          "translate": ["ko", "en"],
+          "note": {
+            "uz": "Eng yuqori baho necha ekanini ko'rsatadigan hujjat (masalan, 5), notarial tarjima bilan. Chet el maktabini bitirganlardan so'raladi: maktabingizdan ma'lumotnoma oling.",
+            "ru": "Документ, из которого видно, какая оценка высшая (например, 5), с нотариальным переводом. Его просят у выпускников зарубежных школ: возьмите справку в своей школе.",
+            "en": "A paper that shows what the highest mark is (for example 5), with a notarised translation. Graduates of schools outside Korea must send it: get a letter from your school."
+          }
+        },
+        {
+          "type": "language_cert",
+          "required": true,
+          "original": true,
+          "note": {
+            "uz": "TOPIK 4 natijasi yoki uning o'rnini bosadigan kurs sertifikati, asl nusxa, natija e'lon qilinadigan kungacha amal qilsin. International College'ga shartli qabul 2027-yildan bekor qilingan.",
+            "ru": "Результат TOPIK 4 или заменяющий его сертификат курса, оригинал, действующий до дня объявления результатов. Условного приёма в International College с 2027 года больше нет.",
+            "en": "Your TOPIK 4 result or a course certificate accepted instead, the original, still valid on the day results are announced. Conditional admission to the International College ended in 2027."
+          }
+        },
+        {
+          "type": "portfolio",
+          "required": false,
+          "note": {
+            "uz": "Faqat dizayn va san'at hamda musiqa ta'limi uchun, usiz ariza ko'rilmaydi. Dizayn: A4 varaqda qo'lda chizilgan 5 ta asl rasm; Film and Arts va musiqa: video. AI Design uchun kerak emas.",
+            "ru": "Только для дизайна и искусства и музыкального образования, без него заявку не рассматривают. Дизайн: 5 оригинальных рисунков от руки на листах A4; Film and Arts и музыка: видео. Для AI Design не нужно.",
+            "en": "Only for Art & Design and Music Education, where an application without it is not considered. Design: 5 original hand drawings on A4; Film and Arts and music: videos. Not needed for AI Design."
+          }
+        },
+        {
+          "type": "other",
+          "required": false,
+          "note": {
+            "uz": "Bo'lsa: bitiruv yoki kirish imtihoni natijalari, mukofotlar, malaka sertifikatlari, amaliyot. Tavsiyanoma va motivatsion xat qabul qilinmaydi.",
+            "ru": "Если есть: результаты выпускных или вступительных экзаменов, награды, квалификации, практика. Рекомендации и мотивационные письма не принимают.",
+            "en": "If you have them: results of final or entrance exams, awards, qualifications, internships. Letters of recommendation and personal statements are not accepted."
+          }
+        },
+        {
+          "type": "bank_statement",
+          "required": true,
+          "original": true,
+          "later": true,
+          "note": {
+            "uz": "Qabul qilinib, to'lov qilgach: mart qabulida 28-dekabrdan 15-yanvargacha, Toshkent vaqti bilan 13:00 gacha. Kamida 20 mln von, o'zingiz yoki ota-onangiz hisobida (ota-ona hisobi bo'lsa, qabul ma'lumotnomasi bilan). 2026-yil 24-dekabrdan keyin berilgan, pulni muzlatish shart emas.",
+            "ru": "После зачисления и оплаты: при наборе на март с 28 декабря по 15 января, до 13:00 по Ташкенту. Не меньше 20 млн вон на вашем счёте или счёте родителя (тогда со справкой о зачислении). Выдана не раньше 24 декабря 2026 года, замораживать деньги не нужно.",
+            "en": "After admission and payment: for March from 28 December to 15 January, 13:00 Tashkent time. At least KRW 20 million in your or a parent's account (for a parent's, add your proof of admission), issued on or after 24 December 2026. The money need not be frozen."
+          }
+        }
+      ],
+      "intakes": [
+        {
+          "term": "2027-03",
+          "open": "2026-10-19",
+          "close": "2026-11-13",
+          "docs_by": "2026-11-20",
+          "result": "2026-12-23",
+          "start": "2027-03-02",
+          "sure": true
+        },
+        {
+          "term": "2027-09",
+          "open": "2027-03-09",
+          "close": "2027-03-20",
+          "docs_by": "2027-03-26",
+          "result": "2027-05-14",
+          "start": "2027-08-31",
+          "sure": false
+        },
+        {
+          "term": "2027-09",
+          "open": "2027-04-27",
+          "close": "2027-05-08",
+          "docs_by": "2027-05-14",
+          "result": "2027-06-26",
+          "start": "2027-08-31",
+          "sure": false
+        }
+      ],
+      "result_weeks": null,
+      "method": "portal",
+      "apply_url": "https://www.ek-apply.com/ku/",
+      "interview": "no",
+      "scholarship": {
+        "uz": "Birinchi semestr puliga chegirma koreys tili sertifikatiga qarab: TOPIK yoki Konkuk til institutining 4-darajasi 50%, 5-darajasi 70%, 6-darajasi 100%; King Sejong instituti 4B 50%, 5B 70%, 6B 100%. Faqat hujjatlar bilan topshirilgani hisoblanadi, ingliz tiliniki emas. Konkuk til institutida kamida ikki kurs o'qiganlarga yana 500 000 von; tabiiy fanlar, muhandislik va International College'dagi eng yaxshi abituriyentlarga 1 000 000. 2-semestrdan bahosi 3,0 dan boshlab eng yaxshilarga 10–100%.",
+        "ru": "Скидка на первый семестр зависит от сертификата по корейскому: 4-й уровень TOPIK или языкового института Конкук даёт 50%, 5-й 70%, 6-й 100%; Институт короля Седжона: 4B 50%, 5B 70%, 6B 100%. Считают только сертификат, сданный с документами, английский не учитывают. За два и больше курса в языковом институте Конкук ещё 500 000 вон; лучшим абитуриентам естественных наук, инженерии и International College 1 000 000. Со 2-го семестра лучшим со средним баллом от 3,0 дают 10–100%.",
+        "en": "The first-semester discount depends on your Korean certificate: level 4 of TOPIK or of Konkuk's language institute gives 50%, level 5 70%, level 6 100%; King Sejong Institute 4B 50%, 5B 70%, 6B 100%. Only a certificate handed in with the papers counts, English scores do not. Two or more terms at Konkuk's language institute add KRW 500,000; the best applicants in sciences, engineering and the International College get 1,000,000. From the second semester the best with a GPA from 3.0 get 10–100%."
+      },
+      "notes": {
+        "uz": "Semestr narxi (2026-yil): gumanitar, ijtimoiy fanlar, biznes, International College 4 768 000 von; tabiiy fanlar, Bioscience, Apparel Design 5 720 000; muhandislik, arxitektura, dizayn, AI Design va boshqa hayot fanlari 6 675 000 (hayot fanlari uchun oldingi qo'llanmada 5 720 000 edi, so'rang). Ta'lim yo'nalishlari: yapon va ingliz tili 5 111 000, matematika va Educational Technology 6 131 000, musiqa 7 153 000. Birinchi semestrda yana 187 000. Mart qabuli yopilgan: natija 23-dekabr, to'lov 28-dekabr – 4-yanvar, Toshkent vaqti bilan 12:00 gacha. Sentabr sanalari 2026-yildan surilgan.",
+        "ru": "Семестр (цены 2026 года): гуманитарные, социальные науки, бизнес, International College 4 768 000 вон; естественные науки, Bioscience, Apparel Design 5 720 000; инженерия, архитектура, дизайн, AI Design и другие науки о жизни 6 675 000 (для наук о жизни в прошлом руководстве было 5 720 000, спросите). Педагогика: японский и английский 5 111 000, математика и Educational Technology 6 131 000, музыка 7 153 000. В первом семестре ещё 187 000. Март закрыт: результат 23 декабря, оплата 28 декабря – 4 января до 12:00 по Ташкенту. Даты на сентябрь сдвинуты с 2026 года.",
+        "en": "One semester (2026 prices): humanities, social sciences, business, International College KRW 4,768,000; sciences, Bioscience, Apparel Design 5,720,000; engineering, architecture, design, AI Design and other life sciences 6,675,000 (for life sciences the guide before said 5,720,000, so ask). Education: Japanese and English 5,111,000, mathematics and Educational Technology 6,131,000, music 7,153,000. The first semester adds 187,000. March is closed: results 23 December, payment 28 December – 4 January until 12:00 Tashkent time. The September dates are moved from 2026."
+      },
+      "confidence": "official"
+    },
+    {
+      "code": "bachelor-en",
+      "level": "bachelor",
+      "name": {
+        "uz": "Bakalavr, ingliz tilida (biznes va dasturlash)",
+        "ru": "Бакалавриат на английском языке (бизнес и программирование)",
+        "en": "Bachelor's, English track (business and software)"
+      },
+      "teach": ["en"],
+      "fields": ["business", "it"],
+      "majors": ["International Commerce & Business", "Computer Software"],
+      "tuition": {"min": 4768000, "max": 6675000, "currency": "KRW", "per": "semester", "year": 2026},
+      "months": null,
+      "fee": {"amount": 150000, "currency": "KRW"},
+      "min_grade": null,
+      "tests": [
+        {"test": "ielts", "min": 5.5},
+        {"test": "toefl", "min": 71},
+        {"test": "teps", "min": 327},
+        {"test": "cefr_en", "min": 4}
+      ],
+      "tests_required": true,
+      "tests_note": {
+        "uz": "Bittasi yetadi. TOEFL iBT: eski shkalada 71, 2026-yil 21-yanvardan topshirilgan testda 4. Computer Software'ga koreys tili sertifikati o'tmaydi. International Commerce & Business'da koreyscha yoki inglizcha yo'nalishning faqat bittasiga topshiriladi: inglizchasiga ingliz tili sertifikati kerak. Hujjatlar muddatidan keyin chiqqan natija olinmaydi.",
+        "ru": "Достаточно одного. TOEFL iBT: 71 по старой шкале или 4 для тестов с 21 января 2026 года. На Computer Software сертификат по корейскому не подходит. На International Commerce & Business подают только на одно отделение, корейское или английское: для английского нужен сертификат по английскому. Результат, вышедший после срока сдачи документов, не берут.",
+        "en": "One is enough. TOEFL iBT: 71 on the old scale, or 4 for tests taken since 21 January 2026. Computer Software does not take a Korean certificate. For International Commerce & Business you apply to one track only, Korean or English: the English one asks for an English certificate. A result that comes out after the last day for papers is not taken."
+      },
+      "school_years": null,
+      "funds": {"amount": 20000000, "currency": "KRW"},
+      "docs": [
+        {
+          "type": "application_form",
+          "required": true,
+          "original": true,
+          "note": {
+            "uz": "www.ek-apply.com/ku saytida to'ldiriladi, chop etilib, boshqa hujjatlar bilan pochta orqali yuboriladi. Agentlik orqali topshirsangiz, shaklni faqat agentlik, universitet tasdiqlagan hisobidan to'ldiradi.",
+            "ru": "Заполняют на www.ek-apply.com/ku, печатают и отправляют почтой вместе с остальными документами. Если подаёте через агентство, заполняет только оно, из аккаунта, одобренного университетом.",
+            "en": "Filled in at www.ek-apply.com/ku, printed and sent by post with the other papers. If you apply through an agency, only the agency may fill it in, from an account approved by the university."
+          }
+        },
+        {
+          "type": "passport",
+          "required": true,
+          "note": {
+            "uz": "Pasport nusxasi (yana kamida 9 oy amal qilsin) va ID kartaning ikki tomoni nusxasi.",
+            "ru": "Копия паспорта (срок ещё не меньше 9 месяцев) и копия ID-карты с двух сторон.",
+            "en": "Copies of your passport (at least 9 months left) and of both sides of your ID card."
+          }
+        },
+        {
+          "type": "parents_passport",
+          "required": true,
+          "note": {
+            "uz": "Ota va onaning pasporti nusxasi yoki ID kartasining ikki tomoni, notarial tarjima bilan. Ular ham, siz ham Koreya fuqarosi bo'lmasligi kerak.",
+            "ru": "Копии паспортов отца и матери либо их ID-карт с двух сторон с нотариальным переводом. Ни они, ни вы не должны быть гражданами Кореи.",
+            "en": "Copies of your father's and mother's passports, or of both sides of their ID cards with a notarised translation. Neither they nor you may be Korean citizens."
+          }
+        },
+        {
+          "type": "birth_certificate",
+          "required": true,
+          "translate": ["ko", "en"],
+          "original": true,
+          "note": {
+            "uz": "O'rniga oila tarkibi haqida ma'lumotnoma ham bo'ladi. Unda o'zingiz, ota va onangiz ko'rsatilsin. Notarial tarjima bilan, ariza boshlanishidan oldingi 12 oy ichida berilgan: eskisi o'tadimi, so'rang. Ajrashish (vasiylik kimda ekani bilan), qayta nikoh yoki vafot haqida rasmiy hujjat ham kerak.",
+            "ru": "Подойдёт и справка о составе семьи. В документе должны быть вы, отец и мать. С нотариальным переводом, выдан не раньше чем за 12 месяцев до начала приёма: примут ли старое, спросите. При разводе (с указанием опеки), новом браке или смерти родителя нужен и документ об этом.",
+            "en": "A family relation certificate will do instead. It must show you, your father and mother, with a notarised translation, issued no earlier than 12 months before applications open: ask if an older one counts. If your parents divorced (who has custody), remarried or one died, a state paper on that too."
+          }
+        },
+        {
+          "type": "school_diploma",
+          "required": true,
+          "apostille": true,
+          "translate": ["ko", "en"],
+          "original": true,
+          "note": {
+            "uz": "Nusxa: apostil yoki Koreya konsulligi tasdig'i (bittasi yetadi) va notarial tarjima bilan, ariza boshlanishidan oldingi 24 oy ichida qilingan. Maktabda o'qiyotganlar bitirishi haqida ma'lumotnoma, bitirgach esa attestat yuboradi (mart qabulida 15-yanvargacha).",
+            "ru": "Копия с апостилем или заверением консульства Кореи (достаточно одного) и нотариальным переводом, сделанными не раньше чем за 24 месяца до начала приёма. Кто ещё учится, отправляет справку об ожидаемом окончании, а после выпуска аттестат (при наборе на март до 15 января).",
+            "en": "A copy with an apostille or a Korean consulate's confirmation (one is enough) and a notarised translation, made no earlier than 24 months before applications open. Still at school? Send a certificate of expected graduation, then the certificate itself (for March by 15 January)."
+          }
+        },
+        {
+          "type": "school_transcript",
+          "required": true,
+          "apostille": true,
+          "translate": ["ko", "en"],
+          "original": true,
+          "note": {
+            "uz": "Hamma sinflar uchun baholar, asl nusxa. Tasdiq va tarjima attestatniki bilan bir xil. Hujjatlar qaytarilmaydi.",
+            "ru": "Оценки за все классы, оригинал. Заверение и перевод такие же, как для аттестата. Документы не возвращают.",
+            "en": "Marks for all grades, the original. Confirmed and translated in the same way as the school certificate. Papers are not returned."
+          }
+        },
+        {
+          "type": "other",
+          "required": true,
+          "translate": ["ko", "en"],
+          "note": {
+            "uz": "Eng yuqori baho necha ekanini ko'rsatadigan hujjat (masalan, 5), notarial tarjima bilan. Chet el maktabini bitirganlardan so'raladi: maktabingizdan ma'lumotnoma oling.",
+            "ru": "Документ, из которого видно, какая оценка высшая (например, 5), с нотариальным переводом. Его просят у выпускников зарубежных школ: возьмите справку в своей школе.",
+            "en": "A paper that shows what the highest mark is (for example 5), with a notarised translation. Graduates of schools outside Korea must send it: get a letter from your school."
+          }
+        },
+        {
+          "type": "language_cert",
+          "required": true,
+          "original": true,
+          "note": {
+            "uz": "IELTS, TOEFL iBT, New TEPS yoki CEFR (B2) natijasining asl nusxasi, natija e'lon qilinadigan kungacha amal qilsin. QR kodi va raqami orqali onlayn tekshirib bo'lsa, nusxasi ham o'tadi. Raqami yoki QR kodi bo'lmasa, chegirma berilmaydi.",
+            "ru": "Оригинал результата IELTS, TOEFL iBT, New TEPS или CEFR (B2), действующий до дня объявления результатов. Если его можно проверить онлайн по QR-коду и номеру, подойдёт и копия. Без номера или QR-кода скидки не дадут.",
+            "en": "The original of your IELTS, TOEFL iBT, New TEPS or CEFR (B2) result, still valid on the day results are announced. A copy will do if it can be checked online by its QR code and number. Without a number or QR code on it there is no discount."
+          }
+        },
+        {
+          "type": "other",
+          "required": false,
+          "note": {
+            "uz": "Bo'lsa: bitiruv yoki kirish imtihoni natijalari, mukofotlar, malaka sertifikatlari, amaliyot. Tavsiyanoma va motivatsion xat qabul qilinmaydi.",
+            "ru": "Если есть: результаты выпускных или вступительных экзаменов, награды, квалификации, практика. Рекомендации и мотивационные письма не принимают.",
+            "en": "If you have them: results of final or entrance exams, awards, qualifications, internships. Letters of recommendation and personal statements are not accepted."
+          }
+        },
+        {
+          "type": "bank_statement",
+          "required": true,
+          "original": true,
+          "later": true,
+          "note": {
+            "uz": "Qabul qilinib, to'lov qilgach: mart qabulida 28-dekabrdan 15-yanvargacha, Toshkent vaqti bilan 13:00 gacha. Kamida 20 mln von, o'zingiz yoki ota-onangiz hisobida (ota-ona hisobi bo'lsa, qabul ma'lumotnomasi bilan). 2026-yil 24-dekabrdan keyin berilgan, pulni muzlatish shart emas.",
+            "ru": "После зачисления и оплаты: при наборе на март с 28 декабря по 15 января, до 13:00 по Ташкенту. Не меньше 20 млн вон на вашем счёте или счёте родителя (тогда со справкой о зачислении). Выдана не раньше 24 декабря 2026 года, замораживать деньги не нужно.",
+            "en": "After admission and payment: for March from 28 December to 15 January, 13:00 Tashkent time. At least KRW 20 million in your or a parent's account (for a parent's, add your proof of admission), issued on or after 24 December 2026. The money need not be frozen."
+          }
+        }
+      ],
+      "intakes": [
+        {
+          "term": "2027-03",
+          "open": "2026-10-19",
+          "close": "2026-11-13",
+          "docs_by": "2026-11-20",
+          "result": "2026-12-23",
+          "start": "2027-03-02",
+          "sure": true
+        },
+        {
+          "term": "2027-09",
+          "open": "2027-03-09",
+          "close": "2027-03-20",
+          "docs_by": "2027-03-26",
+          "result": "2027-05-14",
+          "start": "2027-08-31",
+          "sure": false
+        },
+        {
+          "term": "2027-09",
+          "open": "2027-04-27",
+          "close": "2027-05-08",
+          "docs_by": "2027-05-14",
+          "result": "2027-06-26",
+          "start": "2027-08-31",
+          "sure": false
+        }
+      ],
+      "result_weeks": null,
+      "method": "portal",
+      "apply_url": "https://www.ek-apply.com/ku/",
+      "interview": "no",
+      "scholarship": {
+        "uz": "Birinchi semestr puliga chegirma ingliz tili balliga qarab. IELTS 5.5 bilan 30%, 7.0 bilan 50%, 7.5 bilan 70%, 8.5 bilan 100%. TOEFL iBT 71, 91, 102, 114 yoki New TEPS 327, 387, 453, 526 bilan ham xuddi shunday 30, 50, 70, 100%. CEFR B2 30%, C1 50%, C2 100%. Faqat hujjatlar bilan topshirilgani hisoblanadi, koreys tili hisoblanmaydi. Eng yaxshi abituriyentlarga yana 1 000 000 von. Ikkinchi semestrdan o'rtacha bahosi 3,0 dan past bo'lmagan eng yaxshi talabalarga 10–100%.",
+        "ru": "Скидка на первый семестр зависит от балла по английскому. IELTS 5.5 даёт 30%, 7.0 50%, 7.5 70%, 8.5 100%. Те же 30, 50, 70, 100% дают TOEFL iBT 71, 91, 102, 114 и New TEPS 327, 387, 453, 526. CEFR B2 30%, C1 50%, C2 100%. Считают только сертификат, сданный с документами, корейский не учитывают. Лучшим поступающим ещё 1 000 000 вон. Со второго семестра лучшим студентам со средним баллом от 3,0 дают 10–100%.",
+        "en": "The first-semester discount depends on your English score. IELTS 5.5 gives 30%, 7.0 50%, 7.5 70%, 8.5 100%. TOEFL iBT 71, 91, 102, 114 and New TEPS 327, 387, 453, 526 give the same 30, 50, 70, 100%. CEFR B2 30%, C1 50%, C2 100%. Only a certificate handed in with the papers counts, and a Korean one does not. A few of the best applicants get KRW 1,000,000 more. From the second semester the best students with a GPA of 3.0 or higher get 10–100%."
+      },
+      "notes": {
+        "uz": "Semestr narxi (2026-yil): International Commerce & Business 4 768 000 von, Computer Software 6 675 000. Birinchi semestrda yana 187 000 von ro'yxat to'lovi bor. Ikkinchi yo'nalishni ham tanlasangiz (u ham ingliz tilida o'qitiladigan bo'lishi shart), ariza to'lovi 170 000 von. Hujjatlar faqat pochta orqali. Mart qabuli yopilgan: natija 2026-yil 23-dekabr soat 11:00 da, to'lov 28-dekabr – 4-yanvar, oxirgi kuni 12:00 gacha (Toshkent vaqti), kechikkan to'lov qabul qilinmaydi. Sentabr sanalari 2026-yildan surilgan.",
+        "ru": "Семестр (цены 2026 года): International Commerce & Business 4 768 000 вон, Computer Software 6 675 000. В первом семестре ещё 187 000 вон регистрационного сбора. Со вторым выбором (он тоже должен быть на английском) заявка стоит 170 000 вон. Документы только почтой. Приём на март закрыт: результат 23 декабря 2026 года в 11:00, оплата 28 декабря – 4 января, в последний день до 12:00 (время Ташкента), позже её не принимают. Даты на сентябрь сдвинуты с 2026 года.",
+        "en": "One semester (2026 prices): International Commerce & Business KRW 4,768,000, Computer Software 6,675,000. The first semester adds a KRW 187,000 registration fee. With a second choice of major, which must be taught in English too, applying costs KRW 170,000. Papers by post only. March is closed: results 23 December 2026 at 11:00, payment 28 December – 4 January until 12:00 on the last day (Tashkent time), not later. The September dates are those of 2026 moved by a year."
+      },
+      "confidence": "official"
+    },
+    {
+      "code": "master",
+      "level": "master",
+      "name": {
+        "uz": "Magistratura: TOPIK 3 yoki ingliz tili sertifikati yetadigan yo'nalishlar",
+        "ru": "Магистратура: направления, где достаточно TOPIK 3 или сертификата по английскому",
+        "en": "Master's: departments that take TOPIK 3 or an English certificate"
+      },
+      "teach": ["ko"],
+      "fields": [
+        "humanities",
+        "languages",
+        "social",
+        "media",
+        "education",
+        "law",
+        "business",
+        "it",
+        "science",
+        "engineering",
+        "architecture",
+        "agriculture",
+        "health",
+        "design",
+        "sport"
+      ],
+      "majors": [
+        "English Language & Literature",
+        "Japanese Culture and Language",
+        "Chinese-Korean Comparative Literature and Linguistics",
+        "Philosophy",
+        "Geography",
+        "Education",
+        "Political Science",
+        "Law",
+        "Public Administration",
+        "Business Administration",
+        "Management of Technology",
+        "International Trade",
+        "International Commerce & Business",
+        "Statistics and Data Science",
+        "Food Marketing and Safety",
+        "Real Estate",
+        "Interdisciplinary Industrial Management",
+        "Urban Regeneration",
+        "Biological Sciences",
+        "Chemistry",
+        "Physics",
+        "Mathematics",
+        "Environmental Health Science",
+        "Stem Cell and Regenerative Biotechnology",
+        "Advanced Translational Medicine",
+        "Crop Science",
+        "Biotechnology",
+        "Mathematics Education",
+        "Fashion",
+        "KONKUK-KIST Biomedical Science and Technology",
+        "Forest and Landscape Architecture",
+        "Bio and Healing Convergence",
+        "Animal Science",
+        "Food Science & Biotechnology of Animal Resources",
+        "Chemical, Biomolecular and Energy Engineering",
+        "Industrial Engineering",
+        "Electrical and Electronics Engineering",
+        "Architecture",
+        "Artificial Intelligence",
+        "Computing Information Security",
+        "Biological Engineering",
+        "Mechanical, Robot and Automotive Engineering",
+        "Computer Science and Engineering",
+        "Materials Science and Engineering",
+        "Aerospace and Mobility Engineering",
+        "Civil and Environmental Engineering",
+        "Biomedical Science and Engineering",
+        "Music",
+        "Design",
+        "Living Design",
+        "Contemporary Art",
+        "Sport Convergence Science",
+        "Moving Image",
+        "Sports Medicine and Science",
+        "Medicine",
+        "Veterinary Medicine",
+        "World Heritage",
+        "Humanities for Unification",
+        "National Security and Disaster Management",
+        "Defense Acquisition and Technology Convergence",
+        "Carbon-Neutral and Renewable Energy",
+        "Smart Mobility Convergence Science and Technology",
+        "Media and Entertainment"
+      ],
+      "tuition": {"min": 5982000, "max": 10170000, "currency": "KRW", "per": "semester", "year": 2026},
+      "months": null,
+      "fee": {"amount": 155500, "currency": "KRW"},
+      "min_grade": null,
+      "tests": [
+        {"test": "topik", "min": 3},
+        {"test": "ielts", "min": 5.5},
+        {"test": "toefl", "min": 71},
+        {"test": "teps", "min": 326},
+        {"test": "cefr_en", "min": 4}
+      ],
+      "tests_required": false,
+      "tests_note": {
+        "uz": "Bittasi yetadi, Konkuk til institutining 3-darajasi ham o'tadi. Faqat ingliz tili bilan oldin kafedradan so'rang: professorning yozma roziligi va koreys tilisiz o'qishga arizangiz ham kerak. Bu ikki qog'oz sertifikat o'rnini ham bosadi, lekin diplom uchun TOPIK 4 yoki ingliz tili balli kerak bo'ladi. Architecture va Moving Image faqat koreys tili sertifikatini oladi.",
+        "ru": "Достаточно одного, подойдёт и 3-й уровень языкового института Конкук. Только с английским сначала спросите кафедру: нужны ещё письменное согласие профессора и ваше заявление об учёбе без корейского. Эти две бумаги заменяют и сертификат, но для диплома понадобится TOPIK 4 или балл по английскому. Architecture и Moving Image берут только корейский сертификат.",
+        "en": "One is enough; level 3 of Konkuk's language institute counts too. With English only, ask the department first: a professor's written approval and your statement on studying without Korean are needed as well. Those two papers can also replace the certificate, but then you need TOPIK 4 or an English score to graduate. Architecture and Moving Image take only a Korean certificate."
+      },
+      "school_years": null,
+      "funds": {"amount": 20000000, "currency": "KRW"},
+      "docs": [
+        {
+          "type": "application_form",
+          "required": true,
+          "original": true,
+          "note": {
+            "uz": "ek-apply.com saytida to'ldiriladi, chop etib qo'lda imzolanadi. Hamma hujjat PDF qilib yuklanadi va asl nusxalari pochta orqali Seulga yuboriladi.",
+            "ru": "Заполняется на ek-apply.com, распечатывается и подписывается от руки. Все документы загружают в PDF, а оригиналы отправляют почтой в Сеул.",
+            "en": "Filled in at ek-apply.com, printed and signed by hand. All papers are uploaded as PDFs and the originals go to Seoul by post."
+          }
+        },
+        {
+          "type": "motivation",
+          "required": true,
+          "original": true,
+          "note": {
+            "uz": "O'quv va tadqiqot rejasi universitet shaklida (KUGRD-B1): kompyuterda, koreys yoki ingliz tilida yoziladi, qo'lda imzolanadi.",
+            "ru": "План учёбы и исследования на бланке университета (KUGRD-B1): на компьютере, на корейском или английском, подпись от руки.",
+            "en": "Study and research plan on the university's form (KUGRD-B1): typed, in Korean or English, signed by hand."
+          }
+        },
+        {
+          "type": "recommendation",
+          "required": true,
+          "original": true,
+          "note": {
+            "uz": "O'zingiz bitirgan kafedraning bitta professoridan, koreys yoki ingliz tilida, aloqa ma'lumoti, qo'lda qo'yilgan imzo yoki muhr bilan. Elektron imzo o'tmaydi.",
+            "ru": "От одного преподавателя кафедры, которую вы окончили, на корейском или английском, с контактами и подписью от руки или печатью. Электронная подпись не подходит.",
+            "en": "From one professor of the department you graduated from, in Korean or English, with contact details and a handwritten signature or a seal. Electronic signatures are not accepted."
+          }
+        },
+        {
+          "type": "consent_form",
+          "required": true,
+          "original": true,
+          "note": {
+            "uz": "Universitetning ikkita shakli: shaxsiy ma'lumotlar uchun (KUGRD-A2) va diplomni tekshirish uchun (KUGRD-A1). Qo'lda imzolanadi.",
+            "ru": "Два бланка университета: на личные данные (KUGRD-A2) и на проверку диплома (KUGRD-A1). Подпись от руки.",
+            "en": "Two university forms: for personal data (KUGRD-A2) and for checking your diploma (KUGRD-A1). Signed by hand."
+          }
+        },
+        {
+          "type": "passport",
+          "required": true,
+          "note": {
+            "uz": "Pasport va ID karta nusxasi. Pasport yana kamida 9 oy amal qilsin.",
+            "ru": "Копии паспорта и ID-карты. Паспорт должен действовать ещё не меньше 9 месяцев.",
+            "en": "Copies of your passport and ID card. The passport must be valid for at least 9 more months."
+          }
+        },
+        {
+          "type": "photo",
+          "required": true,
+          "note": {
+            "uz": "3×4 sm, oxirgi 3 oyda olingan, onlayn shaklga yuklanadi. Telefonda olingan rasm o'tmaydi.",
+            "ru": "3×4 см, не старше 3 месяцев, загружается в онлайн-форму. Снимок с телефона не подходит.",
+            "en": "3×4 cm, taken within the last 3 months, uploaded to the online form. A photo taken with a phone is not accepted."
+          }
+        },
+        {
+          "type": "parents_passport",
+          "required": true,
+          "note": {
+            "uz": "Ota va onaning pasporti nusxasi, pasporti bo'lmasa ID kartaning notarial inglizcha tarjimasi. Ulardan biri Koreya fuqarosi bo'lsa, maktabdan universitetgacha Koreyadan tashqarida o'qigan bo'lishingiz shart.",
+            "ru": "Копии паспортов отца и матери; если паспорта нет, нотариальный перевод ID-карты на английский. Если один из них гражданин Кореи, вся ваша учёба от школы до вуза должна быть вне Кореи.",
+            "en": "Copies of your father's and mother's passports; without a passport, a notarised English translation of the ID card. If one of them is a Korean citizen, all your schooling up to university must have been outside Korea."
+          }
+        },
+        {
+          "type": "family_certificate",
+          "required": true,
+          "translate": ["en", "ko"],
+          "original": true,
+          "note": {
+            "uz": "Ota-onangiz kimligini ko'rsatadigan hujjat, notarial tarjima bilan, ariza ochilishidan ko'pi bilan 6 oy oldin berilgan. Bunday hujjat berilmasa, tug'ilganlik guvohnomasi ham o'tadi. Ota-ona ajrashgan yoki biri vafot etgan bo'lsa, bu haqda ham notarial tasdiqlangan hujjat kerak.",
+            "ru": "Документ, из которого видно, кто ваши родители, с нотариальным переводом, выданный не раньше чем за 6 месяцев до начала приёма. Если такой не выдают, подойдёт свидетельство о рождении. Если родители в разводе или один из них умер, нужен и заверенный документ об этом.",
+            "en": "A paper that shows who your parents are, with a notarised translation, issued no more than 6 months before applications open. If it is not issued in your country, a birth certificate will do. If your parents are divorced or one of them has died, a notarised paper on that too."
+          }
+        },
+        {
+          "type": "uni_diploma",
+          "required": true,
+          "apostille": true,
+          "translate": ["en", "ko"],
+          "original": true,
+          "note": {
+            "uz": "Diplom nusxasi va undagi apostil yoki Koreya elchixonasi tasdig'ining asl nusxasi, notarial tarjima bilan. Faqat tarjimasi tasdiqlangan diplom o'tmaydi. Hali o'qiyotganlar bitirishi haqida ma'lumotnoma yuboradi, diplomni keyin.",
+            "ru": "Копия диплома и оригинал апостиля или заверения посольства Кореи, с нотариальным переводом. Диплом, у которого заверен только перевод, не подходит. Кто ещё учится, отправляет справку об ожидаемом окончании, диплом потом.",
+            "en": "A copy of the diploma and the original of its apostille or Korean embassy confirmation, with a notarised translation. A diploma with only the translation notarised is not accepted. Still studying? Send a certificate of expected graduation, the diploma later."
+          }
+        },
+        {
+          "type": "uni_transcript",
+          "required": true,
+          "translate": ["en", "ko"],
+          "original": true,
+          "note": {
+            "uz": "Notarial tarjima yoki universitet bergan inglizcha asl nusxa. O'qishni ko'chirgan bo'lsangiz, oldingi universitetdan ham.",
+            "ru": "Нотариальный перевод или оригинал на английском от вуза. Если вы переводились, нужны и оценки из прежнего вуза.",
+            "en": "A notarised translation or an English original issued by the university. If you changed universities, from the earlier one too."
+          }
+        },
+        {
+          "type": "language_cert",
+          "required": false,
+          "original": true,
+          "note": {
+            "uz": "TOPIK, IELTS, TOEFL, New TEPS yoki CEFR, ariza kunlarida amal qilsin. Chegirma ham shu sertifikatga qarab beriladi.",
+            "ru": "TOPIK, IELTS, TOEFL, New TEPS или CEFR, действующий в дни приёма. От него зависит и скидка.",
+            "en": "TOPIK, IELTS, TOEFL, New TEPS or CEFR, valid while applications are open. The discount depends on it as well."
+          }
+        },
+        {
+          "type": "other",
+          "required": false,
+          "original": true,
+          "note": {
+            "uz": "Koreys tili sertifikati bo'lmasa: bo'lajak ilmiy rahbarning roziligi (KUGRD-P4) va koreys tilisiz o'qish haqida ariza (KUGRD-P5).",
+            "ru": "Если нет сертификата по корейскому: согласие будущего научного руководителя (KUGRD-P4) и заявление об учёбе без корейского (KUGRD-P5).",
+            "en": "Without a Korean certificate: the approval of your future supervisor (KUGRD-P4) and the statement on studying without Korean (KUGRD-P5)."
+          }
+        },
+        {
+          "type": "experience",
+          "required": false,
+          "translate": ["en", "ko"],
+          "note": {
+            "uz": "Universitetdan keyin ishlagan bo'lsangiz, ish joyidan ma'lumotnoma shart. Koreyada til kursida yoki almashinuvda o'qigan bo'lsangiz, u yerdan ham.",
+            "ru": "Если вы работали после вуза, справка с работы обязательна. Если учились на языковых курсах в Корее или по обмену, нужна и справка оттуда.",
+            "en": "If you have worked since graduating, a certificate from the employer is a must. If you attended a Korean language course or an exchange, a paper from there too."
+          }
+        },
+        {
+          "type": "portfolio",
+          "required": false,
+          "note": {
+            "uz": "Dizayn va san'at uchun shart, musiqada ijro videosi va uning haqiqiyligi haqida ariza (KUGRD-A3) kerak.",
+            "ru": "Для дизайна и искусства обязательно, для музыки нужны видео исполнения и заявление о его подлинности (KUGRD-A3).",
+            "en": "A must for design and art; for music, videos of you performing and a statement that they are genuine (KUGRD-A3)."
+          }
+        },
+        {
+          "type": "bank_statement",
+          "required": true,
+          "original": true,
+          "later": true,
+          "note": {
+            "uz": "Qabul qilinganlardan: kamida 20 mln von, o'zingiz yoki ota-onangiz nomidagi muddatli omonat, natija kunidan kamida 6 oy yechilmaydigan, natijadan keyin 30 kun ichida berilgan. Uning o'rniga Konkuk professori kafil bo'lishi mumkin.",
+            "ru": "От принятых: не меньше 20 млн вон на срочном вкладе на ваше имя или имя родителя, который нельзя снять минимум 6 месяцев со дня результата; справка выдана в течение 30 дней после него. Вместо неё может поручиться профессор Конкук.",
+            "en": "From those admitted: at least KRW 20 million on a time deposit in your or a parent's name, frozen for at least 6 months from the day of the results, issued within 30 days after it. A Konkuk professor can be your guarantor instead."
+          }
+        }
+      ],
+      "intakes": [
+        {
+          "term": "2027-03",
+          "open": "2026-09-30",
+          "close": "2026-10-20",
+          "docs_by": "2026-10-21",
+          "result": "2026-12-08",
+          "start": "2027-03-02",
+          "sure": true
+        },
+        {
+          "term": "2027-03",
+          "open": "2026-12-15",
+          "close": "2026-12-22",
+          "docs_by": "2027-01-05",
+          "result": "2027-01-20",
+          "start": "2027-03-02",
+          "sure": true
+        },
+        {
+          "term": "2027-09",
+          "open": "2027-04-01",
+          "close": "2027-04-14",
+          "docs_by": "2027-04-15",
+          "result": "2027-06-09",
+          "start": "2027-08-31",
+          "sure": false
+        }
+      ],
+      "result_weeks": null,
+      "method": "portal",
+      "apply_url": "https://www.ek-apply.com/ku/",
+      "interview": "maybe",
+      "scholarship": {
+        "uz": "Birinchi semestr puliga chegirma. Tabiiy fanlar va muhandislik: TOPIK 3 yoki ingliz tili sertifikati bilan 50%. Boshqalar: TOPIK 3–5 bilan 30%, TOPIK 6 yoki ingliz tili sertifikati bilan 50%. 2–4-semestrlarda oldingi semestr bahosiga qarab: tabiiy fanlar va muhandislikda 3,5 dan 50%, boshqalarda 3,5 dan 30%, 4,25 dan 50%. Sertifikatsiz, professor roziligi bilan kirganlarga berilmaydi; tabiiy fanlar va muhandislikda sertifikatni 30-noyabrgacha (martda boshlaganlar 31-maygacha) keltirsa beriladi.",
+        "ru": "Скидка на первый семестр. Естественные науки и инженерия: TOPIK 3 или сертификат по английскому дают 50%. Остальные: TOPIK 3–5 даёт 30%, TOPIK 6 или сертификат по английскому 50%. Во 2–4 семестрах по среднему баллу за прошлый: в естественных науках и инженерии от 3,5 скидка 50%, в остальных от 3,5 скидка 30%, от 4,25 скидка 50%. Принятым без сертификата, по согласию профессора, скидки нет; в естественных науках и инженерии её дают, если принести его до 30 ноября (при начале в марте до 31 мая).",
+        "en": "Discount on the first semester. Sciences and engineering: TOPIK 3 or an English certificate gives 50%. Other departments: TOPIK 3–5 gives 30%, TOPIK 6 or an English certificate 50%. Semesters 2–4 depend on the GPA of the semester before: 50% from 3.5 in sciences and engineering, elsewhere 30% from 3.5 and 50% from 4.25. Those admitted without a certificate, on a professor's approval, get none; in sciences and engineering they do if they bring one by 30 November (after a March start by 31 May)."
+      },
+      "notes": {
+        "uz": "Semestr narxi (2026-yil): gumanitar va ijtimoiy fanlar 5 982 000 von, tabiiy fanlar, qishloq xo'jaligi, sport, Interdisciplinary Convergence 7 176 000, muhandislik va san'at 8 373 000, veterinariya 9 139 000, tibbiyot 10 170 000; birinchi semestrda yana 1 015 000. Mart yopilgan: ikkinchi bosqich 22-dekabr 13:00 da (Toshkent) tugadi, hujjatlar 23-dekabrgacha jo'natilib, 5-yanvargacha yetib borsin. Natija 20-yanvar 12:00 da, to'lov va bank hujjati 20–22-yanvar. Sentabr sanalari 2026-yildan surilgan, unda bosqich bitta edi. KONKUK-KIST 6 yillik tibbiyot yoki veterinariya bitiruvchilari uchun.",
+        "ru": "Семестр (цены 2026 года): гуманитарные и социальные науки 5 982 000 вон, естественные, сельское хозяйство, спорт, Interdisciplinary Convergence 7 176 000, инженерия и искусство 8 373 000, ветеринария 9 139 000, медицина 10 170 000; в первом семестре ещё 1 015 000. Март закрыт: второй этап закончился 22 декабря в 13:00 (Ташкент), документы отправить до 23 декабря, дойти они должны до 5 января. Результат 20 января в 12:00, оплата и справка из банка 20–22 января. Даты на сентябрь сдвинуты с 2026 года, тогда был один этап. KONKUK-KIST для выпускников 6-летней медицины или ветеринарии.",
+        "en": "One semester (2026 prices): humanities and social sciences KRW 5,982,000, sciences, agriculture, sport, Interdisciplinary Convergence 7,176,000, engineering and arts 8,373,000, veterinary medicine 9,139,000, medicine 10,170,000; the first semester adds 1,015,000. March is closed: the second round ended on 22 December at 13:00 (Tashkent); send its papers by 23 December, to arrive by 5 January. Results 20 January at 12:00, payment and bank paper 20–22 January. September dates are moved from 2026, when there was one round. KONKUK-KIST is for graduates of 6-year medicine or veterinary medicine."
+      },
+      "confidence": "official"
+    },
+    {
+      "code": "master-ko",
+      "level": "master",
+      "name": {
+        "uz": "Magistratura: TOPIK 4 yoki 5 so'raladigan yo'nalishlar",
+        "ru": "Магистратура: направления, где нужен TOPIK 4 или 5",
+        "en": "Master's: departments that ask for TOPIK 4 or 5"
+      },
+      "teach": ["ko"],
+      "fields": ["humanities", "languages", "social", "media", "education", "business"],
+      "majors": [
+        "History",
+        "Humanities and Mobility Studies",
+        "Educational Technology",
+        "Cultural Contents",
+        "Media Communication",
+        "Korean Language & Literature (TOPIK 5)",
+        "Economics (TOPIK 5)",
+        "Counseling Psychology (TOPIK 5)"
+      ],
+      "tuition": {"min": 5982000, "max": 7176000, "currency": "KRW", "per": "semester", "year": 2026},
+      "months": null,
+      "fee": {"amount": 155500, "currency": "KRW"},
+      "min_grade": null,
+      "tests": [{"test": "topik", "min": 4}],
+      "tests_required": true,
+      "tests_note": {
+        "uz": "Korean Language & Literature, Economics va Counseling Psychology uchun TOPIK 5, qolganlari uchun TOPIK 4. Universitetning boshqa kafedralarida professor roziligi sertifikat o'rnini bosishi mumkin, bu yerda ham shundaymi, qo'llanmada aytilmagan: kafedradan so'rang.",
+        "ru": "Для Korean Language & Literature, Economics и Counseling Psychology нужен TOPIK 5, для остальных TOPIK 4. На других кафедрах сертификат может заменить согласие профессора; действует ли это здесь, в руководстве не сказано: спросите кафедру.",
+        "en": "Korean Language & Literature, Economics and Counseling Psychology ask for TOPIK 5, the others for TOPIK 4. In other departments a professor's approval can replace the certificate; the guide does not say whether that works here, so ask the department."
+      },
+      "school_years": null,
+      "funds": {"amount": 20000000, "currency": "KRW"},
+      "docs": [
+        {
+          "type": "application_form",
+          "required": true,
+          "original": true,
+          "note": {
+            "uz": "ek-apply.com saytida to'ldiriladi, chop etib qo'lda imzolanadi. Hamma hujjat PDF qilib yuklanadi va asl nusxalari pochta orqali Seulga yuboriladi.",
+            "ru": "Заполняется на ek-apply.com, распечатывается и подписывается от руки. Все документы загружают в PDF, а оригиналы отправляют почтой в Сеул.",
+            "en": "Filled in at ek-apply.com, printed and signed by hand. All papers are uploaded as PDFs and the originals go to Seoul by post."
+          }
+        },
+        {
+          "type": "motivation",
+          "required": true,
+          "original": true,
+          "note": {
+            "uz": "O'quv va tadqiqot rejasi universitet shaklida (KUGRD-B1): kompyuterda, koreys yoki ingliz tilida yoziladi, qo'lda imzolanadi.",
+            "ru": "План учёбы и исследования на бланке университета (KUGRD-B1): на компьютере, на корейском или английском, подпись от руки.",
+            "en": "Study and research plan on the university's form (KUGRD-B1): typed, in Korean or English, signed by hand."
+          }
+        },
+        {
+          "type": "recommendation",
+          "required": true,
+          "original": true,
+          "note": {
+            "uz": "O'zingiz bitirgan kafedraning bitta professoridan, koreys yoki ingliz tilida, aloqa ma'lumoti, qo'lda qo'yilgan imzo yoki muhr bilan. Elektron imzo o'tmaydi.",
+            "ru": "От одного преподавателя кафедры, которую вы окончили, на корейском или английском, с контактами и подписью от руки или печатью. Электронная подпись не подходит.",
+            "en": "From one professor of the department you graduated from, in Korean or English, with contact details and a handwritten signature or a seal. Electronic signatures are not accepted."
+          }
+        },
+        {
+          "type": "consent_form",
+          "required": true,
+          "original": true,
+          "note": {
+            "uz": "Universitetning ikkita shakli: shaxsiy ma'lumotlar uchun (KUGRD-A2) va diplomni tekshirish uchun (KUGRD-A1). Qo'lda imzolanadi.",
+            "ru": "Два бланка университета: на личные данные (KUGRD-A2) и на проверку диплома (KUGRD-A1). Подпись от руки.",
+            "en": "Two university forms: for personal data (KUGRD-A2) and for checking your diploma (KUGRD-A1). Signed by hand."
+          }
+        },
+        {
+          "type": "passport",
+          "required": true,
+          "note": {
+            "uz": "Pasport va ID karta nusxasi. Pasport yana kamida 9 oy amal qilsin.",
+            "ru": "Копии паспорта и ID-карты. Паспорт должен действовать ещё не меньше 9 месяцев.",
+            "en": "Copies of your passport and ID card. The passport must be valid for at least 9 more months."
+          }
+        },
+        {
+          "type": "photo",
+          "required": true,
+          "note": {
+            "uz": "3×4 sm, oxirgi 3 oyda olingan, onlayn shaklga yuklanadi. Telefonda olingan rasm o'tmaydi.",
+            "ru": "3×4 см, не старше 3 месяцев, загружается в онлайн-форму. Снимок с телефона не подходит.",
+            "en": "3×4 cm, taken within the last 3 months, uploaded to the online form. A photo taken with a phone is not accepted."
+          }
+        },
+        {
+          "type": "parents_passport",
+          "required": true,
+          "note": {
+            "uz": "Ota va onaning pasporti nusxasi, pasporti bo'lmasa ID kartaning notarial inglizcha tarjimasi. Ulardan biri Koreya fuqarosi bo'lsa, maktabdan universitetgacha Koreyadan tashqarida o'qigan bo'lishingiz shart.",
+            "ru": "Копии паспортов отца и матери; если паспорта нет, нотариальный перевод ID-карты на английский. Если один из них гражданин Кореи, вся ваша учёба от школы до вуза должна быть вне Кореи.",
+            "en": "Copies of your father's and mother's passports; without a passport, a notarised English translation of the ID card. If one of them is a Korean citizen, all your schooling up to university must have been outside Korea."
+          }
+        },
+        {
+          "type": "family_certificate",
+          "required": true,
+          "translate": ["en", "ko"],
+          "original": true,
+          "note": {
+            "uz": "Ota-onangiz kimligini ko'rsatadigan hujjat, notarial tarjima bilan, ariza ochilishidan ko'pi bilan 6 oy oldin berilgan. Bunday hujjat berilmasa, tug'ilganlik guvohnomasi ham o'tadi. Ota-ona ajrashgan yoki biri vafot etgan bo'lsa, bu haqda ham notarial tasdiqlangan hujjat kerak.",
+            "ru": "Документ, из которого видно, кто ваши родители, с нотариальным переводом, выданный не раньше чем за 6 месяцев до начала приёма. Если такой не выдают, подойдёт свидетельство о рождении. Если родители в разводе или один из них умер, нужен и заверенный документ об этом.",
+            "en": "A paper that shows who your parents are, with a notarised translation, issued no more than 6 months before applications open. If it is not issued in your country, a birth certificate will do. If your parents are divorced or one of them has died, a notarised paper on that too."
+          }
+        },
+        {
+          "type": "uni_diploma",
+          "required": true,
+          "apostille": true,
+          "translate": ["en", "ko"],
+          "original": true,
+          "note": {
+            "uz": "Diplom nusxasi va undagi apostil yoki Koreya elchixonasi tasdig'ining asl nusxasi, notarial tarjima bilan. Faqat tarjimasi tasdiqlangan diplom o'tmaydi. Hali o'qiyotganlar bitirishi haqida ma'lumotnoma yuboradi, diplomni keyin.",
+            "ru": "Копия диплома и оригинал апостиля или заверения посольства Кореи, с нотариальным переводом. Диплом, у которого заверен только перевод, не подходит. Кто ещё учится, отправляет справку об ожидаемом окончании, диплом потом.",
+            "en": "A copy of the diploma and the original of its apostille or Korean embassy confirmation, with a notarised translation. A diploma with only the translation notarised is not accepted. Still studying? Send a certificate of expected graduation, the diploma later."
+          }
+        },
+        {
+          "type": "uni_transcript",
+          "required": true,
+          "translate": ["en", "ko"],
+          "original": true,
+          "note": {
+            "uz": "Notarial tarjima yoki universitet bergan inglizcha asl nusxa. O'qishni ko'chirgan bo'lsangiz, oldingi universitetdan ham.",
+            "ru": "Нотариальный перевод или оригинал на английском от вуза. Если вы переводились, нужны и оценки из прежнего вуза.",
+            "en": "A notarised translation or an English original issued by the university. If you changed universities, from the earlier one too."
+          }
+        },
+        {
+          "type": "language_cert",
+          "required": true,
+          "original": true,
+          "note": {
+            "uz": "TOPIK, ariza kunlarida amal qilsin. Chegirma ham shunga qarab beriladi.",
+            "ru": "TOPIK, действующий в дни приёма. От него зависит и скидка.",
+            "en": "TOPIK, valid while applications are open. The discount depends on it as well."
+          }
+        },
+        {
+          "type": "experience",
+          "required": false,
+          "translate": ["en", "ko"],
+          "note": {
+            "uz": "Universitetdan keyin ishlagan bo'lsangiz, ish joyidan ma'lumotnoma shart. Koreyada til kursida yoki almashinuvda o'qigan bo'lsangiz, u yerdan ham.",
+            "ru": "Если вы работали после вуза, справка с работы обязательна. Если учились на языковых курсах в Корее или по обмену, нужна и справка оттуда.",
+            "en": "If you have worked since graduating, a certificate from the employer is a must. If you attended a Korean language course or an exchange, a paper from there too."
+          }
+        },
+        {
+          "type": "bank_statement",
+          "required": true,
+          "original": true,
+          "later": true,
+          "note": {
+            "uz": "Qabul qilinganlardan: kamida 20 mln von, o'zingiz yoki ota-onangiz nomidagi muddatli omonat, natija kunidan kamida 6 oy yechilmaydigan, natijadan keyin 30 kun ichida berilgan. Uning o'rniga Konkuk professori kafil bo'lishi mumkin.",
+            "ru": "От принятых: не меньше 20 млн вон на срочном вкладе на ваше имя или имя родителя, который нельзя снять минимум 6 месяцев со дня результата; справка выдана в течение 30 дней после него. Вместо неё может поручиться профессор Конкук.",
+            "en": "From those admitted: at least KRW 20 million on a time deposit in your or a parent's name, frozen for at least 6 months from the day of the results, issued within 30 days after it. A Konkuk professor can be your guarantor instead."
+          }
+        }
+      ],
+      "intakes": [
+        {
+          "term": "2027-03",
+          "open": "2026-09-30",
+          "close": "2026-10-20",
+          "docs_by": "2026-10-21",
+          "result": "2026-12-08",
+          "start": "2027-03-02",
+          "sure": true
+        },
+        {
+          "term": "2027-03",
+          "open": "2026-12-15",
+          "close": "2026-12-22",
+          "docs_by": "2027-01-05",
+          "result": "2027-01-20",
+          "start": "2027-03-02",
+          "sure": true
+        },
+        {
+          "term": "2027-09",
+          "open": "2027-04-01",
+          "close": "2027-04-14",
+          "docs_by": "2027-04-15",
+          "result": "2027-06-09",
+          "start": "2027-08-31",
+          "sure": false
+        }
+      ],
+      "result_weeks": null,
+      "method": "portal",
+      "apply_url": "https://www.ek-apply.com/ku/",
+      "interview": "maybe",
+      "scholarship": {
+        "uz": "Birinchi semestr puliga chegirma: TOPIK 4 yoki 5 bilan 30%, TOPIK 6 bilan 50%. Hujjatlarga ingliz tili sertifikatini ham qo'shganlarga (IELTS 5.5, TOEFL 71, New TEPS 326 yoki CEFR B2) ham 50%. 2–4-semestrlarda oldingi semestrdagi o'rtacha baho 3,5 dan bo'lsa 30%, 4,25 dan bo'lsa 50%, pul yetmasa bahosi yuqorilarga beriladi.",
+        "ru": "Скидка на первый семестр: TOPIK 4 или 5 даёт 30%, TOPIK 6 даёт 50%. Те же 50% даёт сертификат по английскому, приложенный к документам (IELTS 5.5, TOEFL 71, New TEPS 326 или CEFR B2). Во 2–4 семестрах при среднем балле за прошлый семестр от 3,5 скидка 30%, от 4,25 скидка 50%; если денег не хватает, выбирают лучших по оценкам.",
+        "en": "Discount on the first semester: TOPIK 4 or 5 gives 30%, TOPIK 6 gives 50%. An English certificate handed in as well (IELTS 5.5, TOEFL 71, New TEPS 326 or CEFR B2) also gives 50%. In semesters 2–4 a GPA from 3.5 in the semester before gives 30%, from 4.25 50%; if money is short, the highest marks come first."
+      },
+      "notes": {
+        "uz": "Semestr narxi (2026-yil) 5 982 000 von, Educational Technology 7 176 000; birinchi semestrda yana 1 015 000. Martga qabul yopilgan: ikkinchi bosqich 22-dekabr 13:00 da (Toshkent vaqti) tugadi, hujjatlar 23-dekabrgacha jo'natilib, 5-yanvargacha yetib borsin. Natija 20-yanvar 12:00 da, to'lov va bank hujjati 20–22-yanvar. Sentabr sanalari 2026-yildan surilgan, unda bitta bosqich bo'lgan. Humanities and Mobility Studies faqat chet elliklar uchun ochilgan.",
+        "ru": "Семестр (цены 2026 года) 5 982 000 вон, Educational Technology 7 176 000; в первом семестре ещё 1 015 000. Март закрыт: второй этап закончился 22 декабря в 13:00 (время Ташкента), документы отправить до 23 декабря, дойти они должны до 5 января. Результат 20 января в 12:00, оплата и справка из банка 20–22 января. Даты на сентябрь сдвинуты с 2026 года, тогда был один этап. Humanities and Mobility Studies открыта только для иностранцев.",
+        "en": "One semester (2026 prices) KRW 5,982,000, Educational Technology 7,176,000; the first semester adds 1,015,000. March is closed: the second round ended on 22 December at 13:00 (Tashkent time); send its papers by 23 December, they must arrive by 5 January. Results 20 January at 12:00, payment and bank paper 20–22 January. The September dates are moved from 2026, when there was one round. Humanities and Mobility Studies is open to foreign students only."
+      },
+      "confidence": "official"
+    }
+  ]
+}

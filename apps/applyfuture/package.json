@@ -8,7 +8,7 @@
     "build": "vite build",
     "typecheck": "tsc --noEmit",
     "catalog:check": "node scripts/check-catalog.mjs",
-    "catalog:seed": "node scripts/seed-catalog.mjs",
+    "catalog:import": "node scripts/import-drafts.mjs applyfuture",
     "demo": "node scripts/demo.mjs --web 5173",
     "deploy": "vite build && wrangler d1 migrations apply applyfuture --remote && wrangler deploy",
     "deploy:embedded": "vite build && node scripts/embed.mjs && wrangler d1 migrations apply applyfuture --remote --config .embedded/wrangler.json && wrangler deploy --config .embedded/wrangler.json"

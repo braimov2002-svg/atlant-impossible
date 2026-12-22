@@ -30,7 +30,9 @@
     "ru": "Частный университет в городе Тэджон. Известен железнодорожным, гостиничным и кулинарным направлениями и бизнес-школой SolBridge.",
     "en": "A private university in Daejeon, known for railway, hotel and culinary majors and for the SolBridge business school."
   },
-  "accept": {"high": false},
+  "accept": {
+    "high": false
+  },
   "sources": [
     {
       "url": "https://english.wsu.ac.kr/site/main_eng/images/Application%20Guide%20Booklets_ko_2027.pdf",
@@ -42,24 +44,68 @@
       "title": "Application Guide for International Undergraduate Admissions, Fall 2026",
       "official": true
     },
-    {"url": "https://english.wsu.ac.kr/page/index.jsp?code=eng0301", "title": "Admissions Requirements", "official": true},
-    {"url": "https://english.wsu.ac.kr/page/index.jsp?code=eng0302", "title": "Tuition & Fees, 2026", "official": true},
-    {"url": "https://english.wsu.ac.kr/page/index.jsp?code=eng0204", "title": "Undergraduate Programs", "official": true}
+    {
+      "url": "https://english.wsu.ac.kr/page/index.jsp?code=eng0301",
+      "title": "Admissions Requirements",
+      "official": true
+    },
+    {
+      "url": "https://english.wsu.ac.kr/page/index.jsp?code=eng0302",
+      "title": "Tuition & Fees, 2026",
+      "official": true
+    },
+    {
+      "url": "https://english.wsu.ac.kr/page/index.jsp?code=eng0204",
+      "title": "Undergraduate Programs",
+      "official": true
+    }
   ],
   "checked_at": "2026-12-22",
   "programs": [
     {
       "code": "bachelor-ko",
       "level": "bachelor",
-      "name": {"uz": "Bakalavr, koreys tilida", "ru": "Бакалавриат на корейском языке", "en": "Bachelor's, Korean track"},
-      "teach": ["ko"],
-      "fields": ["business", "hospitality", "health", "it"],
-      "majors": ["AI Management", "Software Convergence", "Culinary Arts", "Physical Therapy", "Animal Care Management", "Total Pet Care"],
-      "tuition": {"min": 6792, "max": 8442, "currency": "USD", "per": "year", "year": 2026},
+      "name": {
+        "uz": "Bakalavr, koreys tilida",
+        "ru": "Бакалавриат на корейском языке",
+        "en": "Bachelor's, Korean track"
+      },
+      "teach": [
+        "ko"
+      ],
+      "fields": [
+        "business",
+        "hospitality",
+        "health",
+        "it"
+      ],
+      "majors": [
+        "AI Management",
+        "Software Convergence",
+        "Culinary Arts",
+        "Physical Therapy",
+        "Animal Care Management",
+        "Total Pet Care"
+      ],
+      "tuition": {
+        "min": 6792,
+        "max": 8442,
+        "currency": "USD",
+        "per": "year",
+        "year": 2026
+      },
       "months": 48,
-      "fee": {"amount": 50, "currency": "USD"},
+      "fee": {
+        "amount": 50,
+        "currency": "USD"
+      },
       "min_grade": null,
-      "tests": [{"test": "topik", "min": 3}],
+      "tests": [
+        {
+          "test": "topik",
+          "min": 3
+        }
+      ],
       "tests_required": true,
       "tests_note": {
         "uz": "TOPIK o'rniga shulardan bittasi yetadi: KIIP dasturining 3-darajasi, King Sejong instituti sertifikati (Intermediate 1) yoki Woosong til markazida 1 yil o'qib, uning imtihonidan o'tish. Hamshiralik uchun TOPIK 5 va TOEIC 701 (yoki unga teng ingliz tili natijasi) kerak.",
@@ -67,14 +113,27 @@
         "en": "One of these is enough instead of TOPIK: level 3 of the KIIP programme, a King Sejong Institute certificate (Intermediate 1), or a year at Woosong's language centre and its test. Nursing needs TOPIK 5 and TOEIC 701 (or an equal English result)."
       },
       "school_years": null,
-      "funds": {"amount": 16000000, "currency": "KRW"},
+      "funds": {
+        "amount": 16000000,
+        "currency": "KRW"
+      },
       "docs": [
-        {"type": "application_form", "required": true},
-        {"type": "passport", "required": true},
+        {
+          "type": "application_form",
+          "required": true
+        },
+        {
+          "type": "passport",
+          "required": true
+        },
         {
           "type": "parents_passport",
           "required": true,
-          "note": {"uz": "Pasport yoki ID karta nusxasi.", "ru": "Копия паспорта или ID-карты.", "en": "A copy of the passport or ID card."}
+          "note": {
+            "uz": "Pasport yoki ID karta nusxasi.",
+            "ru": "Копия паспорта или ID-карты.",
+            "en": "A copy of the passport or ID card."
+          }
         },
         {
           "type": "school_diploma",
@@ -87,9 +146,19 @@
             "en": "Hand in the original. If it cannot be issued again, a notarised copy will do. A Korean consulate's confirmation is not accepted from countries that issue apostilles."
           }
         },
-        {"type": "school_transcript", "required": true, "original": true},
-        {"type": "family_certificate", "required": true},
-        {"type": "language_cert", "required": true},
+        {
+          "type": "school_transcript",
+          "required": true,
+          "original": true
+        },
+        {
+          "type": "family_certificate",
+          "required": true
+        },
+        {
+          "type": "language_cert",
+          "required": true
+        },
         {
           "type": "bank_statement",
           "required": true,
@@ -101,8 +170,24 @@
         }
       ],
       "intakes": [
-        {"term": "2027-03", "open": "2026-09-01", "close": "2027-01-15", "docs_by": "2027-02-19", "result": null, "start": null, "sure": true},
-        {"term": "2027-09", "open": "2027-03-03", "close": null, "docs_by": null, "result": "2027-08-07", "start": null, "sure": false}
+        {
+          "term": "2027-03",
+          "open": "2026-09-01",
+          "close": "2027-01-15",
+          "docs_by": "2027-02-19",
+          "result": null,
+          "start": null,
+          "sure": true
+        },
+        {
+          "term": "2027-09",
+          "open": "2027-03-03",
+          "close": null,
+          "docs_by": null,
+          "result": "2027-08-07",
+          "start": null,
+          "sure": false
+        }
       ],
       "result_weeks": null,
       "method": "portal",
@@ -123,30 +208,67 @@
     {
       "code": "bachelor-ko-nursing",
       "level": "bachelor",
-      "name": {"uz": "Bakalavr, koreys tilida (hamshiralik)", "ru": "Бакалавриат на корейском языке (сестринское дело)", "en": "Bachelor's, Korean track (Nursing)"},
-      "teach": ["ko"],
-      "fields": ["health"],
-      "majors": ["Nursing"],
-      "tuition": null,
+      "name": {
+        "uz": "Bakalavr: hamshiralik (koreys tilida)",
+        "ru": "Бакалавриат: сестринское дело (на корейском)",
+        "en": "Bachelor's: nursing (in Korean)"
+      },
+      "teach": [
+        "ko"
+      ],
+      "fields": [
+        "health"
+      ],
+      "majors": [
+        "Nursing"
+      ],
+      "tuition": {
+        "min": 6792,
+        "max": 8442,
+        "currency": "USD",
+        "per": "year",
+        "year": 2026
+      },
       "months": 48,
-      "fee": {"amount": 50, "currency": "USD"},
+      "fee": {
+        "amount": 50,
+        "currency": "USD"
+      },
       "min_grade": null,
-      "tests": [{"test": "topik", "min": 5}],
+      "tests": [
+        {
+          "test": "topik",
+          "min": 5
+        }
+      ],
       "tests_required": true,
       "tests_note": {
-        "uz": "Hamshiralik uchun TOPIK 5 va TOEIC 701 (yoki unga teng ingliz tili natijasi) kerak.",
-        "ru": "Для сестринского дела нужны TOPIK 5 и TOEIC 701 (или равный результат по английскому).",
-        "en": "Nursing needs TOPIK 5 and TOEIC 701 (or an equal English result)."
+        "uz": "TOPIK o'rniga shulardan bittasi yetadi: KIIP dasturining 3-darajasi, King Sejong instituti sertifikati (Intermediate 1) yoki Woosong til markazida 1 yil o'qib, uning imtihonidan o'tish. Hamshiralik uchun TOPIK 5 va TOEIC 701 (yoki unga teng ingliz tili natijasi) kerak.",
+        "ru": "Вместо TOPIK достаточно чего-то одного: 3-й уровень программы KIIP, сертификат Института короля Седжона (Intermediate 1) или год в языковом центре Вусонга и его экзамен. Для сестринского дела нужны TOPIK 5 и TOEIC 701 (или равный результат по английскому).",
+        "en": "One of these is enough instead of TOPIK: level 3 of the KIIP programme, a King Sejong Institute certificate (Intermediate 1), or a year at Woosong's language centre and its test. Nursing needs TOPIK 5 and TOEIC 701 (or an equal English result)."
       },
       "school_years": null,
-      "funds": {"amount": 16000000, "currency": "KRW"},
+      "funds": {
+        "amount": 16000000,
+        "currency": "KRW"
+      },
       "docs": [
-        {"type": "application_form", "required": true},
-        {"type": "passport", "required": true},
+        {
+          "type": "application_form",
+          "required": true
+        },
+        {
+          "type": "passport",
+          "required": true
+        },
         {
           "type": "parents_passport",
           "required": true,
-          "note": {"uz": "Pasport yoki ID karta nusxasi.", "ru": "Копия паспорта или ID-карты.", "en": "A copy of the passport or ID card."}
+          "note": {
+            "uz": "Pasport yoki ID karta nusxasi.",
+            "ru": "Копия паспорта или ID-карты.",
+            "en": "A copy of the passport or ID card."
+          }
         },
         {
           "type": "school_diploma",
@@ -159,9 +281,19 @@
             "en": "Hand in the original. If it cannot be issued again, a notarised copy will do. A Korean consulate's confirmation is not accepted from countries that issue apostilles."
           }
         },
-        {"type": "school_transcript", "required": true, "original": true},
-        {"type": "family_certificate", "required": true},
-        {"type": "language_cert", "required": true},
+        {
+          "type": "school_transcript",
+          "required": true,
+          "original": true
+        },
+        {
+          "type": "family_certificate",
+          "required": true
+        },
+        {
+          "type": "language_cert",
+          "required": true
+        },
         {
           "type": "bank_statement",
           "required": true,
@@ -170,17 +302,27 @@
             "ru": "На счёте спонсора (например, родителей) сумма не меньше 16 млн вон, банк корейский или иностранный. Кто живёт в Корее по визе, показывает свой счёт. Справка не старше 1 месяца на день подачи.",
             "en": "At least the equivalent of KRW 16 million in the sponsor's account (for example the parents'), in a Korean or foreign bank. People living in Korea on a visa show their own account. Issued no more than 1 month before you hand it in."
           }
-        },
-        {
-          "type": "other",
-          "required": true,
-          "earned": true,
-          "note": {"uz": "TOEIC 701 yoki unga teng ingliz tili natijasi.", "ru": "TOEIC 701 или равный результат по английскому.", "en": "TOEIC 701 or an equal English result."}
         }
       ],
       "intakes": [
-        {"term": "2027-03", "open": "2026-09-01", "close": "2027-01-15", "docs_by": "2027-02-19", "result": null, "start": null, "sure": true},
-        {"term": "2027-09", "open": "2027-03-03", "close": null, "docs_by": null, "result": "2027-08-07", "start": null, "sure": false}
+        {
+          "term": "2027-03",
+          "open": "2026-09-01",
+          "close": "2027-01-15",
+          "docs_by": "2027-02-19",
+          "result": null,
+          "start": null,
+          "sure": true
+        },
+        {
+          "term": "2027-09",
+          "open": "2027-03-03",
+          "close": null,
+          "docs_by": null,
+          "result": "2027-08-07",
+          "start": null,
+          "sure": false
+        }
       ],
       "result_weeks": null,
       "method": "portal",
@@ -192,24 +334,59 @@
         "en": "On the Korean track the discount depends on TOPIK and grades: up to 100% with TOPIK 5, 40–60% with TOPIK 4, 30–50% with TOPIK 3. With TOPIK 6 all four years are free if every semester's grade is at least 3.75. Those who finish Woosong's language centre get 50% off the first semester."
       },
       "notes": {
-        "uz": "Chet eldan arizalar 2027-yil 15-yanvar soat 18:00 gacha (Toshkentda 14:00), Koreyada yashayotganlardan 5-fevralgacha. Onlayn suhbat bor: o'rtacha ball 70 dan past bo'lsa, qabul qilinmaydi. Talaba ham, ota-onasi ham Koreya fuqarosi bo'lmasligi shart. Javob emailga keladi. Sentabr uchun 2026-yilda suhbatlar 3-martdan 3-avgustgacha bo'lgan, 2027-yil sanalari hali yo'q. Hamshiralik va fizioterapiya narxini topa olmadik. Yangi talaba bir marta 650–825 dollar kirish to'lovi ham to'laydi.",
-        "ru": "Заявки из-за рубежа принимают до 15 января 2027 года, 18:00 (14:00 по Ташкенту), от живущих в Корее — до 5 февраля. Есть онлайн-собеседование: при среднем балле ниже 70 не принимают. Ни студент, ни родители не должны быть гражданами Кореи. Ответ приходит по email. На сентябрь в 2026 году собеседования шли с 3 марта по 3 августа, дат 2027 года ещё нет. Цену сестринского дела и физиотерапии найти не удалось. Новые студенты один раз платят и вступительный взнос, 650–825 долларов.",
-        "en": "Applications from abroad are taken until 15 January 2027, 18:00 (14:00 in Tashkent), from people living in Korea until 5 February. There is an online interview; an average score below 70 means rejection. Neither the student nor the parents may be Korean citizens. The answer comes by email. For September, interviews in 2026 ran from 3 March to 3 August; there are no 2027 dates yet. We could not find the price of nursing and physical therapy. New students also pay a one-time admission fee of $650–825."
+        "uz": "Chet eldan arizalar 2027-yil 15-yanvar soat 18:00 gacha (Toshkentda 14:00), Koreyada yashayotganlardan 5-fevralgacha. Onlayn suhbat bor: o'rtacha ball 70 dan past bo'lsa, qabul qilinmaydi. Talaba ham, ota-onasi ham Koreya fuqarosi bo'lmasligi shart. Javob emailga keladi. Sentabr uchun 2026-yilda suhbatlar 3-martdan 3-avgustgacha bo'lgan, 2027-yil sanalari hali yo'q. Narx 2026-yil uchun, yo'nalishga bog'liq va 2027-yilda o'zgarishi mumkin. Hamshiralik va fizioterapiya narxini topa olmadik. Yangi talaba bir marta 650–825 dollar kirish to'lovi ham to'laydi.",
+        "ru": "Заявки из-за рубежа принимают до 15 января 2027 года, 18:00 (14:00 по Ташкенту), от живущих в Корее — до 5 февраля. Есть онлайн-собеседование: при среднем балле ниже 70 не принимают. Ни студент, ни родители не должны быть гражданами Кореи. Ответ приходит по email. На сентябрь в 2026 году собеседования шли с 3 марта по 3 августа, дат 2027 года ещё нет. Цена за 2026 год, зависит от направления и в 2027 году может измениться. Цену сестринского дела и физиотерапии найти не удалось. Новые студенты один раз платят и вступительный взнос, 650–825 долларов.",
+        "en": "Applications from abroad are taken until 15 January 2027, 18:00 (14:00 in Tashkent), from people living in Korea until 5 February. There is an online interview; an average score below 70 means rejection. Neither the student nor the parents may be Korean citizens. The answer comes by email. For September, interviews in 2026 ran from 3 March to 3 August; there are no 2027 dates yet. The price is for 2026, depends on the major and may change for 2027. We could not find the price of nursing and physical therapy. New students also pay a one-time admission fee of $650–825."
       },
       "confidence": "official"
     },
     {
       "code": "bachelor-en",
       "level": "bachelor",
-      "name": {"uz": "Bakalavr, ingliz tilida", "ru": "Бакалавриат на английском языке", "en": "Bachelor's, English track"},
-      "teach": ["en"],
-      "fields": ["business", "it", "hospitality", "aviation"],
-      "majors": ["Business Administration (SolBridge)", "AI Management", "AI Big Data", "Global Hospitality", "Global Railroad"],
-      "tuition": {"min": 6792, "max": 12592, "currency": "USD", "per": "year", "year": 2026},
+      "name": {
+        "uz": "Bakalavr, ingliz tilida",
+        "ru": "Бакалавриат на английском языке",
+        "en": "Bachelor's, English track"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "business",
+        "it",
+        "hospitality",
+        "aviation"
+      ],
+      "majors": [
+        "Business Administration (SolBridge)",
+        "AI Management",
+        "AI Big Data",
+        "Global Hospitality",
+        "Global Railroad"
+      ],
+      "tuition": {
+        "min": 6792,
+        "max": 12592,
+        "currency": "USD",
+        "per": "year",
+        "year": 2026
+      },
       "months": 48,
-      "fee": {"amount": 50, "currency": "USD"},
+      "fee": {
+        "amount": 50,
+        "currency": "USD"
+      },
       "min_grade": null,
-      "tests": [{"test": "ielts", "min": 5.5}, {"test": "toefl", "min": 59}],
+      "tests": [
+        {
+          "test": "ielts",
+          "min": 5.5
+        },
+        {
+          "test": "toefl",
+          "min": 59
+        }
+      ],
       "tests_required": true,
       "tests_note": {
         "uz": "Boshqa tan olingan ingliz tili imtihonining shunga teng natijasi ham qabul qilinadi.",
@@ -217,14 +394,27 @@
         "en": "An equivalent result in another recognised English exam is accepted too."
       },
       "school_years": null,
-      "funds": {"amount": 16000000, "currency": "KRW"},
+      "funds": {
+        "amount": 16000000,
+        "currency": "KRW"
+      },
       "docs": [
-        {"type": "application_form", "required": true},
-        {"type": "passport", "required": true},
+        {
+          "type": "application_form",
+          "required": true
+        },
+        {
+          "type": "passport",
+          "required": true
+        },
         {
           "type": "parents_passport",
           "required": true,
-          "note": {"uz": "Pasport yoki ID karta nusxasi.", "ru": "Копия паспорта или ID-карты.", "en": "A copy of the passport or ID card."}
+          "note": {
+            "uz": "Pasport yoki ID karta nusxasi.",
+            "ru": "Копия паспорта или ID-карты.",
+            "en": "A copy of the passport or ID card."
+          }
         },
         {
           "type": "school_diploma",
@@ -237,9 +427,19 @@
             "en": "Hand in the original. If it cannot be issued again, a notarised copy will do. A Korean consulate's confirmation is not accepted from countries that issue apostilles."
           }
         },
-        {"type": "school_transcript", "required": true, "original": true},
-        {"type": "family_certificate", "required": true},
-        {"type": "language_cert", "required": true},
+        {
+          "type": "school_transcript",
+          "required": true,
+          "original": true
+        },
+        {
+          "type": "family_certificate",
+          "required": true
+        },
+        {
+          "type": "language_cert",
+          "required": true
+        },
         {
           "type": "bank_statement",
           "required": true,
@@ -251,8 +451,24 @@
         }
       ],
       "intakes": [
-        {"term": "2027-03", "open": "2026-09-01", "close": "2027-01-15", "docs_by": "2027-02-19", "result": null, "start": null, "sure": true},
-        {"term": "2027-09", "open": "2027-03-03", "close": null, "docs_by": null, "result": "2027-08-07", "start": null, "sure": false}
+        {
+          "term": "2027-03",
+          "open": "2026-09-01",
+          "close": "2027-01-15",
+          "docs_by": "2027-02-19",
+          "result": null,
+          "start": null,
+          "sure": true
+        },
+        {
+          "term": "2027-09",
+          "open": "2027-03-03",
+          "close": null,
+          "docs_by": null,
+          "result": "2027-08-07",
+          "start": null,
+          "sure": false
+        }
       ],
       "result_weeks": null,
       "method": "portal",

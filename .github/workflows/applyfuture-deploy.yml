@@ -67,11 +67,10 @@ jobs:
         if: steps.ready.outputs.ok
         working-directory: apps/applyfuture
         env: *cloudflare
-        # Universities edited by hand in the app are kept as they are.
+        # They come in as drafts; what a moderator has confirmed or written stays as it is.
         run: |
           npx wrangler d1 migrations apply applyfuture --remote
-          node scripts/seed-catalog.mjs > "$RUNNER_TEMP/catalog.sql"
-          npx wrangler d1 execute applyfuture --remote --yes --file "$RUNNER_TEMP/catalog.sql"
+          npm run catalog:import
       - name: Publish
         if: steps.ready.outputs.ok
         working-directory: apps/applyfuture

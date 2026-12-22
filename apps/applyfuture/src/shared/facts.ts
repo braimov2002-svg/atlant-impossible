@@ -316,23 +316,21 @@ export interface DraftFact {
   row: FactRow;
   source: string;
 }
-/**
- * Reads one file of catalog/drafts: what somebody, or a machine, has found on the official pages.
- * Each fact names its source and quotes it; nothing in it counts before a moderator has compared it.
- */
-export function readDraft(raw: unknown): { draft: Draft; problems: string[] } {
+/** What the readers of both kinds of file need: `problems` grows as they go along. */
+function reader(raw: unknown) {
   const problems: string[] = [];
   const input = isObject(raw) ? raw : {};
   if (!isObject(raw)) problems.push('file:invalid');
   const say = (at: string, list: string[]) => problems.push(...list.map((x) => (at ? `${at}.${x}` : x)));
-  const inst = cleanInstitution(input, true);
-  say('', inst.problems);
   const sources: Record<string, FactRow> = {};
-  for (const [k, v] of Object.entries(isObject(input.sources) ? input.sources : {})) {
-    const s = cleanSource(v);
-    say(`sources.${k}`, [...s.problems, ...(s.row.seen_at ? [] : ['seen_at:required'])]);
-    sources[k] = s.row;
-  }
+  const readSources = () => {
+    for (const [k, v] of Object.entries(isObject(input.sources) ? input.sources : {})) {
+      const s = cleanSource(v);
+      say(`sources.${k}`, [...s.problems, ...(s.row.seen_at ? [] : ['seen_at:required'])]);
+      sources[k] = s.row;
+    }
+    return sources;
+  };
   const list = (v: unknown, at: string): unknown[] => {
     if (v === undefined || Array.isArray(v)) return v ?? [];
     problems.push(`${at}:invalid`);
@@ -343,10 +341,21 @@ export function readDraft(raw: unknown): { draft: Draft; problems: string[] } {
     const c = cleanFact(table, x, true);
     say(at, c.problems);
     const source = isObject(v) && typeof v.source === 'string' ? v.source : '';
-    if (!sources[source]) problems.push(`${at}.source:${source ? 'unknown' : 'required'}`);
+    if (!Object.hasOwn(sources, source)) problems.push(`${at}.source:${source ? 'unknown' : 'required'}`);
     if (c.row.said && !c.row.quote) problems.push(`${at}.quote:required`);
     return { row: c.row, source };
   };
+  return { input, problems, say, readSources, list, fact };
+}
+/**
+ * Reads one file of catalog/drafts: what somebody, or a machine, has found on the official pages.
+ * Each fact names its source and quotes it; nothing in it counts before a moderator has compared it.
+ */
+export function readDraft(raw: unknown): { draft: Draft; problems: string[] } {
+  const { input, problems, say, readSources, list, fact } = reader(raw);
+  const inst = cleanInstitution(input, true);
+  say('', inst.problems);
+  const sources = readSources();
   const accreditations = list(input.accreditations, 'accreditations').map((x, n) => fact('accreditations', x, `accreditations.${n}`));
   const seen = new Set<string>();
   const programs = list(input.programs, 'programs').map((x, n) => {
@@ -362,4 +371,24 @@ export function readDraft(raw: unknown): { draft: Draft; problems: string[] } {
   if (!accreditations.length) problems.push('accreditations:required');
   if (!programs.length) problems.push('programs:required');
   return { draft: { institution: inst.row, sources, accreditations, programs }, problems };
+}
+
+/** A country's own file (country.json): its official list of institutions, and what it asks for a visa. */
+export interface CountryDraft {
+  country: string;
+  list: { name: string; url: string; count: number } | null;
+  sources: Record<string, FactRow>;
+  rules: DraftFact[];
+}
+export const isCountryDraft = (raw: unknown) => isObject(raw) && !('programs' in raw) && 'country_visa_rules' in raw;
+const LIST: Record<string, FieldSpec> = { name: { kind: 'text', must: true }, url: { kind: 'link', must: true }, count: { ...number(1, 99_999, true) } };
+export function readCountryDraft(raw: unknown): { draft: CountryDraft; problems: string[] } {
+  const { input, problems, say, readSources, list, fact } = reader(raw);
+  if (!isCountry(input.country)) problems.push('country:invalid');
+  problems.push(...strange(input, { country: 1, list: 1, sources: 1, country_visa_rules: 1 }));
+  const sources = readSources();
+  const l = isEmpty(input.list) ? null : cleanFields(LIST, isObject(input.list) ? input.list : {}, true);
+  if (l) say('list', [...l.problems, ...strange(input.list as Raw, LIST)]);
+  const rules = list(input.country_visa_rules, 'country_visa_rules').map((x, n) => fact('country_visa_rules', x, `country_visa_rules.${n}`));
+  return { draft: { country: isCountry(input.country) ? (input.country as string) : '', list: l && !l.problems.length ? (l.row as unknown as CountryDraft['list']) : null, sources, rules }, problems };
 }

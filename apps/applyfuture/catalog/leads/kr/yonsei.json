@@ -92,7 +92,7 @@
       "fee": { "amount": 200000, "currency": "KRW" },
       "min_grade": null,
       "tests": [],
-      "tests_required": true,
+      "tests_required": null,
       "tests_note": {
         "uz": "Koreys yoki ingliz tilini hujjat bilan isbotlash shart, lekin eng past ballni topa olmadik: qo'llanmadan qarang. Bittasi yetadi: til testi, standart imtihon, koreys tili markazi sertifikati yoki maktabda koreys yoxud ingliz tilida o'qiganingiz haqida hujjat. Mutaxassislikka o'tish uchun TOPIK 3, bitirish uchun TOPIK 4 kerak; tibbiyot, stomatologiya, hamshiralik va farmatsevtikada TOPIK 5.",
         "ru": "Корейский или английский нужно подтвердить документом, но минимальный балл мы не нашли: смотрите в правилах приёма. Хватит одного: языковой тест, стандартный экзамен, сертификат курсов корейского или справка, что школа была на корейском или английском. Для перехода на специальность нужен TOPIK 3, для выпуска TOPIK 4; в медицине, стоматологии, сестринском деле и фармации TOPIK 5.",
@@ -140,7 +140,7 @@
       "fee": { "amount": 150, "currency": "USD" },
       "min_grade": null,
       "tests": [],
-      "tests_required": true,
+      "tests_required": null,
       "tests_note": {
         "uz": "2027-yil qabulidan ingliz tilini hujjat bilan isbotlash shart, lekin kollej eng past ballni yozmagan. TOEFL, IELTS, CEFR sertifikati, IB yoki AP ingliz tili kurslari yoki ingliz tilida so'zlashadigan davlat maktabining diplomi bo'ladi.",
         "ru": "С набора 2027 года английский нужно подтвердить документом, но минимальный балл колледж не указывает. Подойдут TOEFL, IELTS, сертификат CEFR, курсы английского IB или AP либо диплом школы англоязычной страны.",
@@ -149,7 +149,7 @@
       "school_years": null,
       "funds": null,
       "docs": [
-        { "type": "language_cert", "required": true, "original": true, "note": { "uz": "Yoki ingliz tilini tasdiqlovchi boshqa hujjat.", "ru": "Или другое подтверждение английского.", "en": "Or another proof of English." } }
+        { "type": "language_cert", "required": true, "note": { "uz": "Yoki ingliz tilini tasdiqlovchi boshqa hujjat.", "ru": "Или другое подтверждение английского.", "en": "Or another proof of English." } }
       ],
       "intakes": [
         { "term": "2027-03", "open": "2026-08-26", "close": "2026-09-22", "docs_by": null, "result": "2026-12-18", "start": null, "sure": true },
@@ -182,7 +182,7 @@
       "fee": null,
       "min_grade": null,
       "tests": [],
-      "tests_required": true,
+      "tests_required": null,
       "tests_note": {
         "uz": "Koreys yoki ingliz tilini bilish kerak. Eng past ballni har bir yo'nalish o'zi belgilaydi: qo'llanmadan o'z yo'nalishingiznikini qarang.",
         "ru": "Нужен корейский или английский. Минимальный балл каждая специальность устанавливает сама: свой смотрите в правилах приёма.",

@@ -1,0 +1,1433 @@
+{
+  "slug": "dongseo",
+  "name": "Dongseo University",
+  "name_local": "동서대학교",
+  "country": "KR",
+  "city": "Busan",
+  "kind": "private",
+  "website": "https://www.dongseo.ac.kr",
+  "aliases": [
+    "dongseo",
+    "dongseo universiteti",
+    "dongseo university",
+    "dongso",
+    "donseo",
+    "donso",
+    "tongso",
+    "dsu",
+    "донгсо",
+    "донсо",
+    "донгсео",
+    "донсео",
+    "тонсо",
+    "донгсо университети",
+    "университет донсо",
+    "университет донгсо",
+    "동서",
+    "동서대",
+    "동서대학교"
+  ],
+  "qs_rank": null,
+  "about": {
+    "uz": "Pusan (Busan) shahrining Sasang tumanidagi xususiy universitet. Yo'nalishlarning ko'pi koreys tilida. Ingliz tilida bakalavrning birinchi kursiga faqat ikki yo'nalishga qabul qilinadi: kompyuter fanlari hamda kino va vizual effektlar.",
+    "ru": "Частный университет в районе Сасан города Пусан. Большинство направлений на корейском. На английском на первый курс бакалавриата берут только на два направления: информатика, кино и визуальные эффекты.",
+    "en": "A private university in the Sasang district of Busan. Most majors are taught in Korean. In English, first-year bachelor's students are taken for two majors only: Computer Science, and Film and Visual Effects."
+  },
+  "accept": {
+    "high": false
+  },
+  "sources": [
+    {
+      "url": "https://uni.dongseo.ac.kr/iec/index.php?pCode=admission",
+      "title": "International Exchange Center, admission board: all guides, notices and forms (국제교류센터, 모집요강)",
+      "official": true
+    },
+    {
+      "url": "https://uni.dongseo.ac.kr/iec/index.php?pCode=admission&mode=fdn&idx=799&num=1",
+      "title": "Guidelines for Undergraduate and Graduate International Admission, 2027 Spring Semester (PDF, English): dates, majors, papers, prices, scholarships",
+      "official": true
+    },
+    {
+      "url": "https://uni.dongseo.ac.kr/iec/index.php?pCode=admission&mode=fdn&idx=798&num=1",
+      "title": "2027학년도 전기 외국인전형 모집요강, 학부·대학원 (the same guide in Korean, PDF)",
+      "official": true
+    },
+    {
+      "url": "https://uni.dongseo.ac.kr/iec/index.php?pCode=admission&mode=fdn&idx=800&num=1",
+      "title": "2027年东西大学春季国际学生本科ㆍ研究生院招生简章 (the same guide in Chinese, PDF): papers must arrive by the closing day",
+      "official": true
+    },
+    {
+      "url": "https://uni.dongseo.ac.kr/iec/index.php?pCode=admission&mode=fdn&idx=751&num=1",
+      "title": "Guidelines for International Admission, 2026 Fall Semester, 2nd and 3rd rounds (PDF, English): dates moved to September 2027",
+      "official": true
+    },
+    {
+      "url": "https://uni.dongseo.ac.kr/eng/index.php?pCode=HowtoApply",
+      "title": "How to Apply, undergraduate (as of November 20, 2026): general deadlines, documents, forms",
+      "official": true
+    },
+    {
+      "url": "https://uni.dongseo.ac.kr/eng/index.php?pCode=GHowtoApply",
+      "title": "How to Apply, graduate (as of November 20, 2026): general deadlines, documents, forms",
+      "official": true
+    },
+    {
+      "url": "https://uni.dongseo.ac.kr/eng/index.php?pCode=KHowtoApply",
+      "title": "How to Apply, Korean Language Program: order of the papers, self-checklist, address",
+      "official": true
+    },
+    {
+      "url": "https://uni.dongseo.ac.kr/eng/",
+      "title": "Main page of the English site: links to the online application forms at Jinhak Apply",
+      "official": true
+    },
+    {
+      "url": "https://uni.dongseo.ac.kr/iec/index.php?pCode=admission&mode=fdn&idx=819&num=1",
+      "title": "Application Guidelines for a Korean Language Program, 2027 Spring Semester (PDF, English)",
+      "official": true
+    },
+    {
+      "url": "https://uni.dongseo.ac.kr/iec/index.php?pCode=admission&mode=fdn&idx=818&num=1",
+      "title": "2027 봄학기 한국어연수과정 모집요강 (the same guide in Korean, PDF)",
+      "official": true
+    },
+    {
+      "url": "https://uni.dongseo.ac.kr/iec/index.php?pCode=admission&mode=fdn&idx=819&num=2",
+      "title": "Application forms 1, 2, 4 and 6 and the self-checklist for the Korean Language Program, 2027 Spring (ZIP)",
+      "official": true
+    },
+    {
+      "url": "https://uni.dongseo.ac.kr/iec/index.php?pCode=admission&mode=fdn&idx=687&num=1",
+      "title": "Korean Language Program, 2026 Summer Semester (PDF): dates moved to 2027",
+      "official": true
+    },
+    {
+      "url": "https://uni.dongseo.ac.kr/iec/index.php?pCode=admission&mode=fdn&idx=749&num=1",
+      "title": "Korean Language Program, 2026 Fall Semester (PDF): dates moved to 2027",
+      "official": true
+    },
+    {
+      "url": "https://uni.dongseo.ac.kr/iec/index.php?pCode=admission&mode=fdn&idx=793&num=1",
+      "title": "Korean Language Program, 2026 Winter Semester (PDF): dates moved to 2027",
+      "official": true
+    }
+  ],
+  "checked_at": "2026-12-22",
+  "programs": [
+    {
+      "code": "bachelor-ko",
+      "level": "bachelor",
+      "name": {
+        "uz": "Bakalavr, koreys tilida",
+        "ru": "Бакалавриат на корейском языке",
+        "en": "Bachelor's, Korean track"
+      },
+      "teach": [
+        "ko"
+      ],
+      "fields": [
+        "business",
+        "it",
+        "engineering",
+        "architecture",
+        "humanities",
+        "languages",
+        "social",
+        "design",
+        "media",
+        "hospitality",
+        "science",
+        "sport"
+      ],
+      "tuition": {
+        "min": 3120000,
+        "max": 4223000,
+        "currency": "KRW",
+        "per": "semester",
+        "year": 2026
+      },
+      "months": 48,
+      "fee": {
+        "amount": 60000,
+        "currency": "KRW"
+      },
+      "min_grade": null,
+      "tests": [
+        {
+          "test": "topik",
+          "min": 3
+        }
+      ],
+      "tests_required": true,
+      "tests_note": {
+        "uz": "TOPIK 3 o'rniga bulardan biri ham yaraydi: King Sejong institutining Intermediate 1 yoki undan yuqori kursi, KIIP dasturining 3-darajasi yoki uning boshlang'ich testida kamida 61 ball. Hujjat ariza qabulining oxirgi kunida amalda bo'lsin. Natijani keyinroq faqat Koreyada yashayotganlar, oldindan kelishib topshiradi. Bitirish uchun TOPIK 4, san'at va sportda TOPIK 3 kerak.",
+        "ru": "Вместо TOPIK 3 подойдёт что-то одно: курс Intermediate 1 или выше Института короля Седжона, 3-й уровень программы KIIP или от 61 балла на её вступительном тесте. Документ должен действовать в последний день приёма. Сдать результат позже могут только те, кто живёт в Корее, и по договорённости. Для выпуска нужен TOPIK 4, в искусстве и спорте TOPIK 3.",
+        "en": "One of these is enough instead of TOPIK 3: King Sejong Institute Intermediate 1 or higher, level 3 of the KIIP programme, or at least 61 points in its placement test. The paper must be valid on the closing day. Only people living in Korea may hand in the result later, and only by agreement. To graduate you need TOPIK 4, or TOPIK 3 in arts and sport."
+      },
+      "school_years": null,
+      "funds": {
+        "amount": 16000000,
+        "currency": "KRW"
+      },
+      "docs": [
+        {
+          "type": "application_form",
+          "required": true,
+          "original": true,
+          "note": {
+            "uz": "1-shakl. Onlayn arizadan keyin chop etiladi, asl nusxasi pochta orqali yuboriladi. Qolgan shakllar to'lovdan keyin ochiladi. Hujjatlarning ustiga universitet saytidagi Self-Review Checklist to'ldirib qo'yiladi.",
+            "ru": "Форма 1. Её распечатывают после онлайн-заявки, оригинал отправляют по почте. Остальные формы открываются после оплаты сбора. Поверх документов кладут заполненный Self-Review Checklist с сайта университета.",
+            "en": "Form 1. You print it after the online application and send the original by post. The other forms open once the fee is paid. A filled-in Self-Review Checklist from the university's site goes on top of the papers."
+          }
+        },
+        {
+          "type": "motivation",
+          "required": true,
+          "original": true,
+          "note": {
+            "uz": "Universitetning 2- va 5-shakllari: o'zingiz haqingizda va o'quv reja.",
+            "ru": "Формы университета 2 и 5: рассказ о себе и план учёбы.",
+            "en": "The university's Forms 2 and 5: a personal statement and a study plan."
+          }
+        },
+        {
+          "type": "recommendation",
+          "required": true,
+          "original": true,
+          "note": {
+            "uz": "Universitetning 3-shakli: maktabdagi o'qituvchingiz to'ldiradigan baho.",
+            "ru": "Форма 3 университета: отзыв, который заполняет школьный учитель.",
+            "en": "The university's Form 3: an evaluation filled in by your school teacher."
+          }
+        },
+        {
+          "type": "sponsor_letter",
+          "required": true,
+          "original": true,
+          "note": {
+            "uz": "Universitetning 4-shakli (Financial Affidavit): o'qish xarajatlarini kim to'lashi.",
+            "ru": "Форма 4 университета (Financial Affidavit): кто оплачивает учёбу.",
+            "en": "The university's Form 4 (Financial Affidavit): who pays for your studies."
+          }
+        },
+        {
+          "type": "medical",
+          "required": true,
+          "original": true,
+          "note": {
+            "uz": "Universitetning 6-shakli yoki shifoxona muhri yoxud shifokor imzosi bor boshqa hujjat, asl nusxa. Sil tekshiruvi va qizamiqqa qarshi 2 marta emlash shart. Ingliz yoki koreys tilida bo'lmasa, notarial tarjima qo'shing.",
+            "ru": "Форма 6 университета или другой документ с печатью больницы либо подписью врача, оригинал. Обязательны проверка на туберкулёз и 2 прививки от кори. Если он не на английском или корейском, добавьте нотариальный перевод.",
+            "en": "The university's Form 6 or another paper with the hospital's stamp or a doctor's signature, the original. A tuberculosis test and 2 measles vaccinations are a must. If it is not in English or Korean, add a notarised translation."
+          }
+        },
+        {
+          "type": "passport",
+          "required": true,
+          "note": {
+            "uz": "Nusxasi.",
+            "ru": "Копия.",
+            "en": "A copy."
+          }
+        },
+        {
+          "type": "parents_passport",
+          "required": true,
+          "note": {
+            "uz": "Ota va onaning pasport nusxasi. Xorijga chiqish pasporti bo'lmasa, nima topshirishni universitetdan so'rang.",
+            "ru": "Копии паспортов обоих родителей. Если загранпаспорта нет, спросите университет, что сдать вместо него.",
+            "en": "Copies of both parents' passports. If a parent has no passport, ask the university what to hand in instead."
+          }
+        },
+        {
+          "type": "photo",
+          "required": true,
+          "note": {
+            "uz": "Onlayn arizaga yuklanadi.",
+            "ru": "Загружается в онлайн-заявку.",
+            "en": "Uploaded to the online application."
+          }
+        },
+        {
+          "type": "school_diploma",
+          "required": true,
+          "apostille": true,
+          "translate": [
+            "en",
+            "ko"
+          ],
+          "original": true,
+          "note": {
+            "uz": "Apostil yoki Koreya elchixonasi tasdig'i hujjatda yoki notarial tarjimasida; qabul boshlanganda 1 yildan eski bo'lmasin. Hali o'qiyotganlarga: bitirishi kutilgani haqida ma'lumotnoma. Hujjatlar qaytmaydi: yagona asl nusxani yuborishdan oldin tasdiqlangan nusxa o'tadimi, so'rang.",
+            "ru": "Апостиль или заверение посольства Кореи на документе либо на нотариальном переводе, не старше 1 года к началу приёма. Кто ещё учится: справка об ожидаемом окончании. Документы не возвращают: перед отправкой единственного оригинала спросите, подойдёт ли заверенная копия.",
+            "en": "An apostille or Korean embassy confirmation on the paper or on its notarised translation, no older than 1 year when applications open. Still studying: a certificate of expected graduation. Papers are not returned: before sending your only original, ask if a certified copy will do."
+          }
+        },
+        {
+          "type": "school_transcript",
+          "required": true,
+          "apostille": true,
+          "translate": [
+            "en",
+            "ko"
+          ],
+          "original": true,
+          "note": {
+            "uz": "Attestat bilan bir xil talab.",
+            "ru": "Требования те же, что к аттестату.",
+            "en": "The same rules as for the certificate."
+          }
+        },
+        {
+          "type": "birth_certificate",
+          "required": true,
+          "translate": [
+            "en",
+            "ko"
+          ],
+          "original": true,
+          "note": {
+            "uz": "Ota-onangiz bilan qarindoshligingizni ko'rsatadi; oila tarkibi haqida ma'lumotnoma ham bo'ladi. Tarjima notarial bo'lsin. Ota-ona ajrashgan yoki vafot etgan bo'lsa, qo'shimcha hujjat kerak bo'lishi mumkin.",
+            "ru": "Подтверждает родство с родителями; подойдёт и справка о составе семьи. Перевод нотариальный. Если родители в разводе или кого-то нет в живых, могут понадобиться ещё документы.",
+            "en": "Shows that you are your parents' child; a family relation certificate is accepted too. The translation must be notarised. If your parents are divorced or deceased, more papers may be needed."
+          }
+        },
+        {
+          "type": "language_cert",
+          "required": true,
+          "note": {
+            "uz": "TOPIK natijasi yoki uning o'rniga qabul qilinadigan hujjat. Qoidalarning inglizchasida asl nusxa, koreyschasida nusxa deyilgan: so'rab oling.",
+            "ru": "Результат TOPIK или документ, который принимают вместо него. В английской версии правил просят оригинал, в корейской копию: уточните.",
+            "en": "A TOPIK result or a paper accepted instead of it. The English guide asks for the original, the Korean one for a copy: check which."
+          }
+        },
+        {
+          "type": "bank_statement",
+          "required": true,
+          "original": true,
+          "note": {
+            "uz": "O'zbekistondan faqat KDB Bank ma'lumotnomasi qabul qilinadi. O'zingiz yoki ota-onangiz hisobida kamida 16 mln von, von yoki dollarda. Topshirishdan oldingi 30 kunda olinsin; pul hisobda kamida 30 kun turgani ma'qul. Muddati yozilsa, qabulgacha amal qilsin.",
+            "ru": "Из Узбекистана принимают только справку KDB Bank. На вашем счёте или счёте родителей не меньше 16 млн вон, в вонах или долларах. Выдана не раньше чем за 30 дней до подачи; деньги советуют держать на счёте от 30 дней. Срок действия, если указан, должен длиться до зачисления.",
+            "en": "From Uzbekistan only a certificate from KDB Bank is accepted. At least KRW 16 million in your own or your parents' account, in won or dollars. Issued within 30 days before you hand it in; keeping the money there for 30 days or more is advised. A validity period, if named, must last until admission."
+          }
+        },
+        {
+          "type": "parents_income",
+          "required": true,
+          "translate": [
+            "en",
+            "ko"
+          ],
+          "original": true,
+          "note": {
+            "uz": "Ish joyi yoki daromad haqida ma'lumotnoma, asl nusxa. O'qish pulini o'zingiz to'lasangiz, o'zingizniki kerak. Bunday hujjat bo'lmasa, xarajatlar qanday to'lanishi haqida erkin shaklda reja yoziladi.",
+            "ru": "Справка о работе или о доходе, оригинал. Если платите за учёбу сами, нужна ваша собственная. Если такой справки нет, пишут в свободной форме, из чего будут оплачены расходы.",
+            "en": "A certificate of employment or of income, the original. If you pay for your studies yourself, your own. Without such a paper, write a free-form plan of how the costs will be paid."
+          }
+        }
+      ],
+      "intakes": [
+        {
+          "term": "2027-03",
+          "open": "2026-12-21",
+          "close": "2027-01-03",
+          "docs_by": "2027-01-03",
+          "result": "2027-01-18",
+          "start": "2027-03-02",
+          "sure": true
+        },
+        {
+          "term": "2027-09",
+          "open": null,
+          "close": "2027-04-30",
+          "docs_by": "2027-04-30",
+          "result": null,
+          "start": "2027-09-01",
+          "sure": false
+        },
+        {
+          "term": "2027-09",
+          "open": "2027-06-22",
+          "close": "2027-06-28",
+          "docs_by": "2027-06-28",
+          "result": "2027-07-15",
+          "start": "2027-09-01",
+          "sure": false
+        }
+      ],
+      "result_weeks": null,
+      "method": "portal",
+      "apply_url": "https://enter.jinhakapply.com/Notice/1057086/A",
+      "interview": "maybe",
+      "scholarship": {
+        "uz": "Birinchi semestr kontraktiga chegirma: TOPIK 5 yoki 6 bilan 100%, TOPIK 4 bilan 60%, TOPIK 3 bilan 50%, undan past bo'lsa 20%. Yotoqxona o'quv davrida bepul: TOPIK 5–6 bilan 4 semestr, TOPIK 4 bilan 2, TOPIK 3 bilan 1. Ikkinchi semestrdan oldingi baholarga qarab: eng yaxshi 10% talabaga 70%, 25% talabaga 50% (bo'limda kamida 10 chet ellik bo'lsa), o'rtacha bahosi 2.5 dan bo'lsa 20%. Semestrda kamida 15 kredit kerak, alohida ariza kerak emas.",
+        "ru": "Скидка на первый семестр: 100% с TOPIK 5 или 6, 60% с TOPIK 4, 50% с TOPIK 3, 20% с уровнем ниже. Общежитие в учебное время бесплатно: 4 семестра с TOPIK 5–6, 2 с TOPIK 4, 1 с TOPIK 3. Со второго семестра по прошлым оценкам: 70% лучшим 10% студентов, 50% лучшим 25% (если на отделении не меньше 10 иностранцев), 20% при среднем балле от 2.5. Нужно не меньше 15 кредитов за семестр, отдельная заявка не нужна.",
+        "en": "First-semester discount: 100% with TOPIK 5 or 6, 60% with TOPIK 4, 50% with TOPIK 3, 20% below that. Free dormitory during terms: 4 semesters with TOPIK 5–6, 2 with TOPIK 4, 1 with TOPIK 3. From the second semester by last semester's grades: 70% for the top 10% of students, 50% for the top 25% (if the department has at least 10 foreigners), 20% with an average of 2.5 or more. At least 15 credits a semester; no separate application."
+      },
+      "notes": {
+        "uz": "Oxirgi kuni ariza ham, hujjatlar ham Toshkent vaqti bilan 14:00 gacha (Koreyada 18:00) yetib borsin; kechroq faqat oldindan kelishilsa. Uchinchi bosqich faqat Koreyada yashayotganlar va hamkor dasturlar uchun. Sentabr sanalari taxminiy: 30-aprel universitetning umumiy sahifasidan, iyundagilari 2026-yildan. Narx 2026-yil kuzi uchun, birinchi semestr: gumanitar va ijtimoiy fanlar 3 120 000 von, sport 3 719 000, qolganlari 4 223 000; keyin 113 000 arzonroq. Ota-onangiz ham chet el fuqarosi bo'lsin; ikki fuqarolik va GED o'tmaydi. Topshirgandan keyin yo'nalish o'zgarmaydi.",
+        "ru": "В последний день и заявка, и документы должны быть на месте до 14:00 по Ташкенту (18:00 в Корее), позже — только по договорённости. Третий этап лишь для живущих в Корее и партнёрских программ. Даты на сентябрь примерные: 30 апреля с общей страницы университета, июньские из 2026 года. Цена за осень 2026 года, первый семестр: гуманитарные и социальные науки 3 120 000 вон, спорт 3 719 000, остальное 4 223 000; дальше дешевле на 113 000. Родители тоже должны быть иностранцами; двойное гражданство и GED не подходят. После подачи сменить направление нельзя.",
+        "en": "On the closing day both the application and the papers must be in by 14:00 Tashkent time (18:00 in Korea); later only by prior agreement. A third round is only for people living in Korea and partner programmes. September dates are approximate: 30 April is from the university's general page, the June ones from 2026. The price is for autumn 2026, first semester: humanities and social sciences KRW 3,120,000, sport 3,719,000, the rest 4,223,000; later ones 113,000 less. Your parents must be foreigners too; dual nationals and GED are not accepted. The major cannot be changed after applying."
+      },
+      "confidence": "official",
+      "majors": [
+        "Film, Musical, Acting",
+        "Broadcasting and Media, Advertising and PR",
+        "Game, Animation, Webtoon",
+        "Architecture (5 years)",
+        "Design, Fashion",
+        "Software",
+        "Information Security",
+        "Computer Engineering",
+        "Electrical and Electronic Engineering",
+        "Robotics",
+        "Secondary Batteries",
+        "Hydrogen Energy",
+        "Architectural Engineering",
+        "Hotel Management",
+        "Tourism and Convention Management",
+        "English",
+        "Japanese",
+        "Chinese",
+        "Sports and Leisure Studies",
+        "Korean Language and Business",
+        "Exercise Prescription",
+        "Physical Education",
+        "Food Science and Nutrition",
+        "Business Administration",
+        "Accounting and Tax Administration",
+        "International Logistics",
+        "International Trade",
+        "Social Welfare",
+        "Counseling and Psychotherapy",
+        "Open Major"
+      ]
+    },
+    {
+      "code": "bachelor-en",
+      "level": "bachelor",
+      "name": {
+        "uz": "Bakalavr, ingliz tilida",
+        "ru": "Бакалавриат на английском языке",
+        "en": "Bachelor's, English track"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "it",
+        "design",
+        "media"
+      ],
+      "majors": [
+        "Computer Science",
+        "Film and Visual Effects"
+      ],
+      "tuition": {
+        "min": 4223000,
+        "max": 4223000,
+        "currency": "KRW",
+        "per": "semester",
+        "year": 2026
+      },
+      "months": 48,
+      "fee": {
+        "amount": 60000,
+        "currency": "KRW"
+      },
+      "min_grade": null,
+      "tests": [
+        {
+          "test": "ielts",
+          "min": 5.5
+        },
+        {
+          "test": "toefl",
+          "min": 59
+        },
+        {
+          "test": "cefr_en",
+          "min": 4
+        },
+        {
+          "test": "teps",
+          "min": 202
+        }
+      ],
+      "tests_required": true,
+      "tests_note": {
+        "uz": "TOEFL 59 yangi shkalada 3.5 ga teng. CEFR B2 deganda universitet sayti Cambridge B2 First (FCE) imtihonini ko'rsatadi: boshqa CEFR sertifikati o'tadimi, oldindan so'rang. Sertifikat ariza qabulining oxirgi kunida amalda bo'lsin. Undan faqat ingliz tilida so'zlashadigan davlatlar fuqarolari ozod qilinishi mumkin. Bitirish uchun ham shu ballar kerak.",
+        "ru": "TOEFL 59 по новой шкале — это 3.5. Под CEFR B2 сайт университета имеет в виду экзамен Cambridge B2 First (FCE): подойдёт ли другой сертификат CEFR, спросите заранее. Сертификат должен действовать в последний день приёма. Освободить от него могут только граждан англоязычных стран. Для выпуска нужны те же баллы.",
+        "en": "TOEFL 59 is 3.5 on the new scale. By CEFR B2 the university's site means the Cambridge B2 First (FCE) exam: ask beforehand whether another CEFR certificate counts. The certificate must be valid on the closing day. Only citizens of English-speaking countries may be exempt from it. The same scores are needed to graduate."
+      },
+      "school_years": null,
+      "funds": {
+        "amount": 16000000,
+        "currency": "KRW"
+      },
+      "docs": [
+        {
+          "type": "application_form",
+          "required": true,
+          "original": true,
+          "note": {
+            "uz": "1-shakl. Onlayn arizadan keyin chop etiladi, asl nusxasi pochta orqali yuboriladi. Qolgan shakllar to'lovdan keyin ochiladi. Hujjatlarning ustiga universitet saytidagi Self-Review Checklist to'ldirib qo'yiladi.",
+            "ru": "Форма 1. Её распечатывают после онлайн-заявки, оригинал отправляют по почте. Остальные формы открываются после оплаты сбора. Поверх документов кладут заполненный Self-Review Checklist с сайта университета.",
+            "en": "Form 1. You print it after the online application and send the original by post. The other forms open once the fee is paid. A filled-in Self-Review Checklist from the university's site goes on top of the papers."
+          }
+        },
+        {
+          "type": "motivation",
+          "required": true,
+          "original": true,
+          "note": {
+            "uz": "Universitetning 2- va 5-shakllari: o'zingiz haqingizda va o'quv reja.",
+            "ru": "Формы университета 2 и 5: рассказ о себе и план учёбы.",
+            "en": "The university's Forms 2 and 5: a personal statement and a study plan."
+          }
+        },
+        {
+          "type": "recommendation",
+          "required": true,
+          "original": true,
+          "note": {
+            "uz": "Universitetning 3-shakli: maktabdagi o'qituvchingiz to'ldiradigan baho.",
+            "ru": "Форма 3 университета: отзыв, который заполняет школьный учитель.",
+            "en": "The university's Form 3: an evaluation filled in by your school teacher."
+          }
+        },
+        {
+          "type": "sponsor_letter",
+          "required": true,
+          "original": true,
+          "note": {
+            "uz": "Universitetning 4-shakli (Financial Affidavit): o'qish xarajatlarini kim to'lashi.",
+            "ru": "Форма 4 университета (Financial Affidavit): кто оплачивает учёбу.",
+            "en": "The university's Form 4 (Financial Affidavit): who pays for your studies."
+          }
+        },
+        {
+          "type": "medical",
+          "required": true,
+          "original": true,
+          "note": {
+            "uz": "Universitetning 6-shakli yoki shifoxona muhri yoxud shifokor imzosi bor boshqa hujjat, asl nusxa. Sil tekshiruvi va qizamiqqa qarshi 2 marta emlash shart. Ingliz yoki koreys tilida bo'lmasa, notarial tarjima qo'shing.",
+            "ru": "Форма 6 университета или другой документ с печатью больницы либо подписью врача, оригинал. Обязательны проверка на туберкулёз и 2 прививки от кори. Если он не на английском или корейском, добавьте нотариальный перевод.",
+            "en": "The university's Form 6 or another paper with the hospital's stamp or a doctor's signature, the original. A tuberculosis test and 2 measles vaccinations are a must. If it is not in English or Korean, add a notarised translation."
+          }
+        },
+        {
+          "type": "passport",
+          "required": true,
+          "note": {
+            "uz": "Nusxasi.",
+            "ru": "Копия.",
+            "en": "A copy."
+          }
+        },
+        {
+          "type": "parents_passport",
+          "required": true,
+          "note": {
+            "uz": "Ota va onaning pasport nusxasi. Xorijga chiqish pasporti bo'lmasa, nima topshirishni universitetdan so'rang.",
+            "ru": "Копии паспортов обоих родителей. Если загранпаспорта нет, спросите университет, что сдать вместо него.",
+            "en": "Copies of both parents' passports. If a parent has no passport, ask the university what to hand in instead."
+          }
+        },
+        {
+          "type": "photo",
+          "required": true,
+          "note": {
+            "uz": "Onlayn arizaga yuklanadi.",
+            "ru": "Загружается в онлайн-заявку.",
+            "en": "Uploaded to the online application."
+          }
+        },
+        {
+          "type": "school_diploma",
+          "required": true,
+          "apostille": true,
+          "translate": [
+            "en",
+            "ko"
+          ],
+          "original": true,
+          "note": {
+            "uz": "Apostil yoki Koreya elchixonasi tasdig'i hujjatda yoki notarial tarjimasida; qabul boshlanganda 1 yildan eski bo'lmasin. Hali o'qiyotganlarga: bitirishi kutilgani haqida ma'lumotnoma. Hujjatlar qaytmaydi: yagona asl nusxani yuborishdan oldin tasdiqlangan nusxa o'tadimi, so'rang.",
+            "ru": "Апостиль или заверение посольства Кореи на документе либо на нотариальном переводе, не старше 1 года к началу приёма. Кто ещё учится: справка об ожидаемом окончании. Документы не возвращают: перед отправкой единственного оригинала спросите, подойдёт ли заверенная копия.",
+            "en": "An apostille or Korean embassy confirmation on the paper or on its notarised translation, no older than 1 year when applications open. Still studying: a certificate of expected graduation. Papers are not returned: before sending your only original, ask if a certified copy will do."
+          }
+        },
+        {
+          "type": "school_transcript",
+          "required": true,
+          "apostille": true,
+          "translate": [
+            "en",
+            "ko"
+          ],
+          "original": true,
+          "note": {
+            "uz": "Attestat bilan bir xil talab.",
+            "ru": "Требования те же, что к аттестату.",
+            "en": "The same rules as for the certificate."
+          }
+        },
+        {
+          "type": "birth_certificate",
+          "required": true,
+          "translate": [
+            "en",
+            "ko"
+          ],
+          "original": true,
+          "note": {
+            "uz": "Ota-onangiz bilan qarindoshligingizni ko'rsatadi; oila tarkibi haqida ma'lumotnoma ham bo'ladi. Tarjima notarial bo'lsin. Ota-ona ajrashgan yoki vafot etgan bo'lsa, qo'shimcha hujjat kerak bo'lishi mumkin.",
+            "ru": "Подтверждает родство с родителями; подойдёт и справка о составе семьи. Перевод нотариальный. Если родители в разводе или кого-то нет в живых, могут понадобиться ещё документы.",
+            "en": "Shows that you are your parents' child; a family relation certificate is accepted too. The translation must be notarised. If your parents are divorced or deceased, more papers may be needed."
+          }
+        },
+        {
+          "type": "language_cert",
+          "required": true,
+          "note": {
+            "uz": "Qoidalarning inglizchasida asl nusxa, koreyschasida nusxa deyilgan: so'rab oling.",
+            "ru": "В английской версии правил просят оригинал, в корейской копию: уточните.",
+            "en": "The English guide asks for the original, the Korean one for a copy: check which."
+          }
+        },
+        {
+          "type": "bank_statement",
+          "required": true,
+          "original": true,
+          "note": {
+            "uz": "O'zbekistondan faqat KDB Bank ma'lumotnomasi qabul qilinadi. O'zingiz yoki ota-onangiz hisobida kamida 16 mln von, von yoki dollarda. Topshirishdan oldingi 30 kunda olinsin; pul hisobda kamida 30 kun turgani ma'qul. Muddati yozilsa, qabulgacha amal qilsin.",
+            "ru": "Из Узбекистана принимают только справку KDB Bank. На вашем счёте или счёте родителей не меньше 16 млн вон, в вонах или долларах. Выдана не раньше чем за 30 дней до подачи; деньги советуют держать на счёте от 30 дней. Срок действия, если указан, должен длиться до зачисления.",
+            "en": "From Uzbekistan only a certificate from KDB Bank is accepted. At least KRW 16 million in your own or your parents' account, in won or dollars. Issued within 30 days before you hand it in; keeping the money there for 30 days or more is advised. A validity period, if named, must last until admission."
+          }
+        },
+        {
+          "type": "parents_income",
+          "required": true,
+          "translate": [
+            "en",
+            "ko"
+          ],
+          "original": true,
+          "note": {
+            "uz": "Ish joyi yoki daromad haqida ma'lumotnoma, asl nusxa. O'qish pulini o'zingiz to'lasangiz, o'zingizniki kerak. Bunday hujjat bo'lmasa, xarajatlar qanday to'lanishi haqida erkin shaklda reja yoziladi.",
+            "ru": "Справка о работе или о доходе, оригинал. Если платите за учёбу сами, нужна ваша собственная. Если такой справки нет, пишут в свободной форме, из чего будут оплачены расходы.",
+            "en": "A certificate of employment or of income, the original. If you pay for your studies yourself, your own. Without such a paper, write a free-form plan of how the costs will be paid."
+          }
+        }
+      ],
+      "intakes": [
+        {
+          "term": "2027-03",
+          "open": "2026-12-21",
+          "close": "2027-01-03",
+          "docs_by": "2027-01-03",
+          "result": "2027-01-18",
+          "start": "2027-03-02",
+          "sure": true
+        },
+        {
+          "term": "2027-09",
+          "open": null,
+          "close": "2027-04-30",
+          "docs_by": "2027-04-30",
+          "result": null,
+          "start": "2027-09-01",
+          "sure": false
+        },
+        {
+          "term": "2027-09",
+          "open": "2027-06-22",
+          "close": "2027-06-28",
+          "docs_by": "2027-06-28",
+          "result": "2027-07-15",
+          "start": "2027-09-01",
+          "sure": false
+        }
+      ],
+      "result_weeks": null,
+      "method": "portal",
+      "apply_url": "https://enter.jinhakapply.com/Notice/1057086/A",
+      "interview": "maybe",
+      "scholarship": {
+        "uz": "Birinchi semestr kontraktiga chegirma: IELTS 7.5, TOEFL 104 yoki C2 bilan 100%; IELTS 7.0, TOEFL 95 yoki C1 bilan 60%; IELTS 6.5 yoki TOEFL 80 bilan 30%; IELTS 5.5, TOEFL 59 yoki B2 bilan 20%. Yotoqxona o'quv davrida bepul: 100% olganlarga 4 semestr, 60% olganlarga 2, qolganlarga 1. Ikkinchi semestrdan oldingi baholarga qarab: eng yaxshi 10% talabaga 70%, 25% talabaga 50% (bo'limda kamida 10 chet ellik bo'lsa), o'rtacha bahosi 2.5 dan bo'lsa 20%. Semestrda kamida 15 kredit kerak.",
+        "ru": "Скидка на первый семестр: 100% с IELTS 7.5, TOEFL 104 или C2; 60% с IELTS 7.0, TOEFL 95 или C1; 30% с IELTS 6.5 или TOEFL 80; 20% с IELTS 5.5, TOEFL 59 или B2. Общежитие в учебное время бесплатно: 4 семестра при скидке 100%, 2 при 60%, 1 у остальных. Со второго семестра по прошлым оценкам: 70% лучшим 10% студентов, 50% лучшим 25% (если на отделении не меньше 10 иностранцев), 20% при среднем балле от 2.5. Нужно не меньше 15 кредитов за семестр.",
+        "en": "First-semester discount: 100% with IELTS 7.5, TOEFL 104 or C2; 60% with IELTS 7.0, TOEFL 95 or C1; 30% with IELTS 6.5 or TOEFL 80; 20% with IELTS 5.5, TOEFL 59 or B2. Free dormitory during terms: 4 semesters with the 100% discount, 2 with 60%, 1 for the others. From the second semester by last semester's grades: 70% for the top 10% of students, 50% for the top 25% (if the department has at least 10 foreigners), 20% with an average of 2.5 or more. At least 15 credits a semester."
+      },
+      "notes": {
+        "uz": "Oxirgi kuni ariza ham, hujjatlar ham Toshkent vaqti bilan 14:00 gacha (Koreyada 18:00) yetib borsin; kechroq faqat oldindan kelishilsa. Uchinchi bosqich faqat Koreyada yashayotganlar va hamkor dasturlar uchun. Sentabr sanalari taxminiy: 30-aprel universitetning umumiy sahifasidan, iyundagilari 2026-yildan. Global Business Administration, Game Development va Digital Design faqat boshqa universitetdan ko'chayotganlarni oladi. Narx 2026-yil kuzi uchun, birinchi semestr; keyingilari 4 110 000 von. Ota-onangiz ham chet el fuqarosi bo'lsin; ikki fuqarolik va GED o'tmaydi.",
+        "ru": "В последний день и заявка, и документы должны быть на месте до 14:00 по Ташкенту (18:00 в Корее), позже — только по договорённости. Третий этап лишь для живущих в Корее и партнёрских программ. Даты на сентябрь примерные: 30 апреля с общей страницы университета, июньские из 2026 года. Global Business Administration, Game Development и Digital Design берут только переводом из другого вуза. Цена за осень 2026 года, первый семестр; следующие 4 110 000 вон. Родители тоже должны быть иностранцами; двойное гражданство и GED не подходят.",
+        "en": "On the closing day both the application and the papers must be in by 14:00 Tashkent time (18:00 in Korea); later only by prior agreement. A third round is only for people living in Korea and partner programmes. September dates are approximate: 30 April is from the university's general page, the June ones from 2026. Global Business Administration, Game Development and Digital Design take transfer students only. The price is for autumn 2026, first semester; later ones are KRW 4,110,000. Your parents must be foreigners too; dual nationals and GED are not accepted."
+      },
+      "confidence": "official"
+    },
+    {
+      "code": "language",
+      "level": "language",
+      "name": {
+        "uz": "Koreys tili kursi",
+        "ru": "Курс корейского языка",
+        "en": "Korean language course"
+      },
+      "teach": [
+        "ko"
+      ],
+      "fields": [],
+      "tuition": {
+        "min": 1200000,
+        "max": 1200000,
+        "currency": "KRW",
+        "per": "term",
+        "year": 2026
+      },
+      "months": null,
+      "fee": null,
+      "min_grade": null,
+      "tests": [],
+      "tests_required": false,
+      "tests_note": {
+        "uz": "Sertifikat shart emas. TOPIK natijangiz bo'lsa, nusxasini qo'shing.",
+        "ru": "Сертификат не обязателен. Если есть результат TOPIK, приложите копию.",
+        "en": "No certificate is needed. If you have a TOPIK result, add a copy."
+      },
+      "school_years": null,
+      "funds": {
+        "amount": 8000000,
+        "currency": "KRW"
+      },
+      "docs": [
+        {
+          "type": "application_form",
+          "required": true,
+          "original": true,
+          "note": {
+            "uz": "Universitetning 1-shakli, asl nusxa. Qo'llanmada 1–5-shakllar deyilgan, e'longa esa 1, 2, 4 va 6-shakllar biriktirilgan. Hujjatlarning ustiga to'ldirilgan Self-Review Checklist qo'yiladi.",
+            "ru": "Форма 1 университета, оригинал. В правилах названы формы 1–5, а к объявлению приложены 1, 2, 4 и 6. Поверх документов кладут заполненный Self-Review Checklist.",
+            "en": "The university's Form 1, the original. The guide speaks of Forms 1 to 5, but the notice has Forms 1, 2, 4 and 6 attached. A filled-in Self-Review Checklist goes on top of the papers."
+          }
+        },
+        {
+          "type": "motivation",
+          "required": true,
+          "original": true,
+          "note": {
+            "uz": "Universitetning 2-shakli (Personal Statement): o'zingiz haqingizda 250–500 so'zli insho.",
+            "ru": "Форма 2 университета (Personal Statement): рассказ о себе на 250–500 слов.",
+            "en": "The university's Form 2 (Personal Statement): an essay about yourself of 250 to 500 words."
+          }
+        },
+        {
+          "type": "sponsor_letter",
+          "required": true,
+          "original": true,
+          "note": {
+            "uz": "Universitetning 4-shakli (Financial Affidavit): o'qish xarajatlarini kim to'lashi.",
+            "ru": "Форма 4 университета (Financial Affidavit): кто оплачивает учёбу.",
+            "en": "The university's Form 4 (Financial Affidavit): who pays for your studies."
+          }
+        },
+        {
+          "type": "medical",
+          "required": true,
+          "original": true,
+          "note": {
+            "uz": "Universitetning 6-shakli yoki shifoxona muhri yoxud shifokor imzosi bor boshqa hujjat, asl nusxa. Sil tekshiruvi va qizamiqqa qarshi 2 marta emlash shart. Ingliz yoki koreys tilida bo'lmasa, notarial tarjima qo'shing. 6-shaklda ko'krak rentgeni, EKG va TDP (AKDS) emlashi ham bor.",
+            "ru": "Форма 6 университета или другой документ с печатью больницы либо подписью врача, оригинал. Обязательны проверка на туберкулёз и 2 прививки от кори. Если он не на английском или корейском, добавьте нотариальный перевод. В форме 6 есть и рентген грудной клетки, ЭКГ и прививка TDP (АКДС).",
+            "en": "The university's Form 6 or another paper with the hospital's stamp or a doctor's signature, the original. A tuberculosis test and 2 measles vaccinations are a must. If it is not in English or Korean, add a notarised translation. Form 6 also has a chest X-ray, an ECG and the TDP vaccination."
+          }
+        },
+        {
+          "type": "passport",
+          "required": true,
+          "note": {
+            "uz": "Nusxasi.",
+            "ru": "Копия.",
+            "en": "A copy."
+          }
+        },
+        {
+          "type": "photo",
+          "required": true,
+          "note": {
+            "uz": "2 ta, pasport o'lchamida; 1-shaklda 3×4 sm so'ralgan.",
+            "ru": "2 фото паспортного формата; в форме 1 просят 3×4 см.",
+            "en": "2 passport-size photos; Form 1 asks for 3×4 cm."
+          }
+        },
+        {
+          "type": "school_diploma",
+          "required": true,
+          "apostille": true,
+          "translate": [
+            "en",
+            "ko"
+          ],
+          "original": true,
+          "note": {
+            "uz": "Oxirgi bitirgan joyingiz hujjati. Apostil yoki Koreya elchixonasi tasdig'i hujjatda yoki notarial tarjimasida bo'lsin, 1 yildan eski bo'lmasin. Qayta berilmaydigan hujjatning tasdiqlangan nusxasidagi apostil ham o'tadi. Hujjatlar qaytmaydi. Hali o'qiyotganlar uni kurs boshlanguncha topshiradi.",
+            "ru": "О последнем законченном образовании. Апостиль или заверение посольства Кореи на документе либо на нотариальном переводе, не старше 1 года. Если документ нельзя получить повторно, подойдёт апостиль на заверенной копии. Документы не возвращают. Кто ещё учится, сдаёт его до начала курса.",
+            "en": "For your highest completed education. An apostille or Korean embassy confirmation on the paper or on its notarised translation, no older than 1 year. If it cannot be issued again, an apostille on a certified copy will do. Papers are not returned. Still studying: hand it in before the course starts."
+          }
+        },
+        {
+          "type": "school_transcript",
+          "required": true,
+          "apostille": true,
+          "translate": [
+            "en",
+            "ko"
+          ],
+          "original": true,
+          "note": {
+            "uz": "Attestat bilan bir xil talab.",
+            "ru": "Требования те же, что к аттестату.",
+            "en": "The same rules as for the certificate."
+          }
+        },
+        {
+          "type": "family_certificate",
+          "required": true,
+          "translate": [
+            "en",
+            "ko"
+          ],
+          "original": true,
+          "note": {
+            "uz": "Tug'ilganlik guvohnomasi ham bo'ladi. Tarjima notarial bo'lsin. Ota-onadan biri bo'lmasa, qo'shimcha hujjat so'rashlari mumkin.",
+            "ru": "Подойдёт и свидетельство о рождении. Перевод нотариальный. Если кого-то из родителей нет, могут попросить ещё документы.",
+            "en": "A birth certificate is accepted too. The translation must be notarised. If a parent is absent, more papers may be asked for."
+          }
+        },
+        {
+          "type": "parents_income",
+          "required": true,
+          "translate": [
+            "en",
+            "ko"
+          ],
+          "original": true,
+          "note": {
+            "uz": "Ish joyi yoki daromad haqida ma'lumotnoma, asl nusxa. O'qish pulini o'zingiz to'lasangiz, o'zingizniki kerak. Bunday hujjat bo'lmasa, xarajatlar qanday to'lanishi haqida erkin shaklda reja yoziladi.",
+            "ru": "Справка о работе или о доходе, оригинал. Если платите за учёбу сами, нужна ваша собственная. Если такой справки нет, пишут в свободной форме, из чего будут оплачены расходы.",
+            "en": "A certificate of employment or of income, the original. If you pay for your studies yourself, your own. Without such a paper, write a free-form plan of how the costs will be paid."
+          }
+        },
+        {
+          "type": "bank_statement",
+          "required": true,
+          "original": true,
+          "note": {
+            "uz": "O'zbekistondan faqat KDB Bank ma'lumotnomasi qabul qilinadi. O'zingiz yoki ota-onangiz hisobida kamida 8 mln von, von yoki dollarda. Asl nusxa, topshirishdan oldingi 30 kunda olinsin; pul hisobda kamida 30 kun turgani ma'qul.",
+            "ru": "Из Узбекистана принимают только справку KDB Bank. На вашем счёте или счёте родителей не меньше 8 млн вон, в вонах или долларах. Оригинал, выдан не раньше чем за 30 дней до подачи; советуют держать деньги на счёте от 30 дней.",
+            "en": "From Uzbekistan only a certificate from KDB Bank is accepted. At least KRW 8 million in your own or your parents' account, in won or dollars. The original, issued within 30 days before you hand it in; keeping the money there for 30 days or more is advised."
+          }
+        },
+        {
+          "type": "language_cert",
+          "required": false,
+          "note": {
+            "uz": "TOPIK nusxasi, agar bo'lsa.",
+            "ru": "Копия TOPIK, если есть.",
+            "en": "A copy of your TOPIK result, if you have one."
+          }
+        }
+      ],
+      "intakes": [
+        {
+          "term": "2027-03",
+          "open": "2026-12-09",
+          "close": "2027-01-05",
+          "docs_by": "2027-01-05",
+          "result": "2027-01-13",
+          "start": "2027-03-22",
+          "sure": true
+        },
+        {
+          "term": "2027-06",
+          "open": "2027-03-16",
+          "close": "2027-04-10",
+          "docs_by": "2027-04-10",
+          "result": "2027-04-20",
+          "start": "2027-06-08",
+          "sure": false
+        },
+        {
+          "term": "2027-09",
+          "open": "2027-06-15",
+          "close": "2027-07-10",
+          "docs_by": "2027-07-10",
+          "result": "2027-07-20",
+          "start": "2027-09-07",
+          "sure": false
+        },
+        {
+          "term": "2027-12",
+          "open": "2027-09-21",
+          "close": "2027-10-16",
+          "docs_by": "2027-10-16",
+          "result": "2027-10-22",
+          "start": "2027-12-07",
+          "sure": false
+        }
+      ],
+      "result_weeks": null,
+      "method": "post",
+      "apply_url": "https://uni.dongseo.ac.kr/iec/index.php?pCode=admission",
+      "interview": "maybe",
+      "scholarship": null,
+      "notes": {
+        "uz": "Oxirgi kuni hujjatlar Toshkent vaqti bilan 13:00 gacha (Koreyada 17:00) yetib borsin. Qoidalarning bir joyida shu kungi pochta muhri yetadi deyilgan: bunga ishonmay, ertaroq yuboring. Yoz, kuz va qish sanalari 2026-yildan bir yilga surilgan. Semestr 10 hafta, 200 soat, dushanbadan jumagacha; narx 2026-yil qishi uchun, o'zgarishi mumkin. Shakllar universitet saytidagi eng yangi e'longa biriktirilgan. Siz ham, ota-onangiz ham Koreya fuqarosi bo'lmasligi kerak; ikki fuqarolik o'tmaydi. Savollar: shjung@gdsu.dongseo.ac.kr, +82 51 320 2093.",
+        "ru": "В последний день документы должны прийти до 13:00 по Ташкенту (17:00 в Корее). В одном месте правил сказано, что хватит почтового штемпеля этого дня: не рассчитывайте на это, отправляйте раньше. Даты лета, осени и зимы сдвинуты на год с 2026-го. Семестр: 10 недель, 200 часов, с понедельника по пятницу; цена за зиму 2026 года, может измениться. Бланки приложены к новому объявлению на сайте университета. Вы и родители не должны быть гражданами Кореи; двойное гражданство не подходит. Вопросы: shjung@gdsu.dongseo.ac.kr, +82 51 320 2093.",
+        "en": "On the closing day papers must arrive by 13:00 Tashkent time (17:00 in Korea). One place in the guide says a postmark of that day is enough: do not count on it, send them earlier. Summer, autumn and winter dates are those of 2026 moved by a year. A term is 10 weeks, 200 hours, Monday to Friday; the price is for winter 2026 and may change. The forms are attached to the newest notice on the university's site. Neither you nor your parents may be Korean citizens; dual nationals cannot apply. Questions: shjung@gdsu.dongseo.ac.kr, +82 51 320 2093."
+      },
+      "confidence": "official"
+    },
+    {
+      "code": "master",
+      "level": "master",
+      "name": {
+        "uz": "Magistratura, koreys tilida",
+        "ru": "Магистратура на корейском языке",
+        "en": "Master's, Korean track"
+      },
+      "teach": [
+        "ko"
+      ],
+      "fields": [
+        "humanities",
+        "languages",
+        "social",
+        "business",
+        "hospitality",
+        "engineering",
+        "architecture",
+        "it",
+        "health",
+        "design",
+        "media"
+      ],
+      "tuition": {
+        "min": 3247000,
+        "max": 5505000,
+        "currency": "KRW",
+        "per": "semester",
+        "year": 2026
+      },
+      "months": null,
+      "fee": {
+        "amount": 60000,
+        "currency": "KRW"
+      },
+      "min_grade": null,
+      "tests": [
+        {
+          "test": "topik",
+          "min": 3
+        }
+      ],
+      "tests_required": true,
+      "tests_note": {
+        "uz": "TOPIK 3 o'rniga bulardan biri ham yaraydi: King Sejong institutining Intermediate 1 yoki undan yuqori kursi, KIIP dasturining 3-darajasi yoki uning boshlang'ich testida kamida 61 ball. Hujjat ariza qabulining oxirgi kunida amalda bo'lsin. Natijani keyinroq faqat Koreyada yashayotganlar, oldindan kelishib topshiradi.",
+        "ru": "Вместо TOPIK 3 подойдёт что-то одно: курс Intermediate 1 или выше Института короля Седжона, 3-й уровень программы KIIP или от 61 балла на её вступительном тесте. Документ должен действовать в последний день приёма. Сдать результат позже могут только те, кто живёт в Корее, и по договорённости.",
+        "en": "One of these is enough instead of TOPIK 3: King Sejong Institute Intermediate 1 or higher, level 3 of the KIIP programme, or at least 61 points in its placement test. The paper must be valid on the closing day. Only people living in Korea may hand in the result later, and only by agreement."
+      },
+      "school_years": null,
+      "funds": {
+        "amount": 16000000,
+        "currency": "KRW"
+      },
+      "docs": [
+        {
+          "type": "application_form",
+          "required": true,
+          "original": true,
+          "note": {
+            "uz": "1-shakl. Onlayn arizadan keyin chop etiladi, asl nusxasi pochta orqali yuboriladi. Qolgan shakllar to'lovdan keyin ochiladi. Hujjatlarning ustiga universitet saytidagi Self-Review Checklist to'ldirib qo'yiladi.",
+            "ru": "Форма 1. Её распечатывают после онлайн-заявки, оригинал отправляют по почте. Остальные формы открываются после оплаты сбора. Поверх документов кладут заполненный Self-Review Checklist с сайта университета.",
+            "en": "Form 1. You print it after the online application and send the original by post. The other forms open once the fee is paid. A filled-in Self-Review Checklist from the university's site goes on top of the papers."
+          }
+        },
+        {
+          "type": "motivation",
+          "required": true,
+          "original": true,
+          "note": {
+            "uz": "Universitetning 2- va 5-shakllari: o'zingiz haqingizda va o'quv reja.",
+            "ru": "Формы университета 2 и 5: рассказ о себе и план учёбы.",
+            "en": "The university's Forms 2 and 5: a personal statement and a study plan."
+          }
+        },
+        {
+          "type": "recommendation",
+          "required": true,
+          "original": true,
+          "note": {
+            "uz": "Universitetning 3-shakli: sizga dars bergan universitet o'qituvchisi to'ldiradigan baho.",
+            "ru": "Форма 3 университета: отзыв, который заполняет ваш преподаватель в вузе.",
+            "en": "The university's Form 3: an evaluation filled in by your university teacher."
+          }
+        },
+        {
+          "type": "sponsor_letter",
+          "required": true,
+          "original": true,
+          "note": {
+            "uz": "Universitetning 4-shakli (Financial Affidavit): o'qish xarajatlarini kim to'lashi.",
+            "ru": "Форма 4 университета (Financial Affidavit): кто оплачивает учёбу.",
+            "en": "The university's Form 4 (Financial Affidavit): who pays for your studies."
+          }
+        },
+        {
+          "type": "medical",
+          "required": true,
+          "original": true,
+          "note": {
+            "uz": "Universitetning 6-shakli yoki shifoxona muhri yoxud shifokor imzosi bor boshqa hujjat, asl nusxa. Sil tekshiruvi va qizamiqqa qarshi 2 marta emlash shart. Ingliz yoki koreys tilida bo'lmasa, notarial tarjima qo'shing.",
+            "ru": "Форма 6 университета или другой документ с печатью больницы либо подписью врача, оригинал. Обязательны проверка на туберкулёз и 2 прививки от кори. Если он не на английском или корейском, добавьте нотариальный перевод.",
+            "en": "The university's Form 6 or another paper with the hospital's stamp or a doctor's signature, the original. A tuberculosis test and 2 measles vaccinations are a must. If it is not in English or Korean, add a notarised translation."
+          }
+        },
+        {
+          "type": "passport",
+          "required": true,
+          "note": {
+            "uz": "Nusxasi.",
+            "ru": "Копия.",
+            "en": "A copy."
+          }
+        },
+        {
+          "type": "parents_passport",
+          "required": true,
+          "note": {
+            "uz": "Ota va onaning pasport nusxasi. Xorijga chiqish pasporti bo'lmasa, nima topshirishni universitetdan so'rang.",
+            "ru": "Копии паспортов обоих родителей. Если загранпаспорта нет, спросите университет, что сдать вместо него.",
+            "en": "Copies of both parents' passports. If a parent has no passport, ask the university what to hand in instead."
+          }
+        },
+        {
+          "type": "photo",
+          "required": true,
+          "note": {
+            "uz": "Onlayn arizaga yuklanadi.",
+            "ru": "Загружается в онлайн-заявку.",
+            "en": "Uploaded to the online application."
+          }
+        },
+        {
+          "type": "uni_diploma",
+          "required": true,
+          "apostille": true,
+          "translate": [
+            "en",
+            "ko"
+          ],
+          "original": true,
+          "note": {
+            "uz": "Apostil yoki Koreya elchixonasi tasdig'i hujjatda yoki notarial tarjimasida; qabul boshlanganda 1 yildan eski bo'lmasin. Hali o'qiyotganlarga: bitirishi kutilgani haqida ma'lumotnoma. Hujjatlar qaytmaydi: yagona asl nusxani yuborishdan oldin tasdiqlangan nusxa o'tadimi, so'rang.",
+            "ru": "Апостиль или заверение посольства Кореи на документе либо на нотариальном переводе, не старше 1 года к началу приёма. Кто ещё учится: справка об ожидаемом окончании. Документы не возвращают: перед отправкой единственного оригинала спросите, подойдёт ли заверенная копия.",
+            "en": "An apostille or Korean embassy confirmation on the paper or on its notarised translation, no older than 1 year when applications open. Still studying: a certificate of expected graduation. Papers are not returned: before sending your only original, ask if a certified copy will do."
+          }
+        },
+        {
+          "type": "uni_transcript",
+          "required": true,
+          "apostille": true,
+          "translate": [
+            "en",
+            "ko"
+          ],
+          "original": true,
+          "note": {
+            "uz": "Diplom bilan bir xil talab.",
+            "ru": "Требования те же, что к диплому.",
+            "en": "The same rules as for the diploma."
+          }
+        },
+        {
+          "type": "birth_certificate",
+          "required": true,
+          "translate": [
+            "en",
+            "ko"
+          ],
+          "original": true,
+          "note": {
+            "uz": "Ota-onangiz bilan qarindoshligingizni ko'rsatadi; oila tarkibi haqida ma'lumotnoma ham bo'ladi. Tarjima notarial bo'lsin. Ota-ona ajrashgan yoki vafot etgan bo'lsa, qo'shimcha hujjat kerak bo'lishi mumkin.",
+            "ru": "Подтверждает родство с родителями; подойдёт и справка о составе семьи. Перевод нотариальный. Если родители в разводе или кого-то нет в живых, могут понадобиться ещё документы.",
+            "en": "Shows that you are your parents' child; a family relation certificate is accepted too. The translation must be notarised. If your parents are divorced or deceased, more papers may be needed."
+          }
+        },
+        {
+          "type": "language_cert",
+          "required": true,
+          "note": {
+            "uz": "TOPIK natijasi yoki uning o'rniga qabul qilinadigan hujjat. Qoidalarning inglizchasida asl nusxa, koreyschasida nusxa deyilgan: so'rab oling.",
+            "ru": "Результат TOPIK или документ, который принимают вместо него. В английской версии правил просят оригинал, в корейской копию: уточните.",
+            "en": "A TOPIK result or a paper accepted instead of it. The English guide asks for the original, the Korean one for a copy: check which."
+          }
+        },
+        {
+          "type": "bank_statement",
+          "required": true,
+          "original": true,
+          "note": {
+            "uz": "O'zbekistondan faqat KDB Bank ma'lumotnomasi qabul qilinadi. O'zingiz yoki ota-onangiz hisobida kamida 16 mln von, von yoki dollarda. Topshirishdan oldingi 30 kunda olinsin; pul hisobda kamida 30 kun turgani ma'qul. Muddati yozilsa, qabulgacha amal qilsin.",
+            "ru": "Из Узбекистана принимают только справку KDB Bank. На вашем счёте или счёте родителей не меньше 16 млн вон, в вонах или долларах. Выдана не раньше чем за 30 дней до подачи; деньги советуют держать на счёте от 30 дней. Срок действия, если указан, должен длиться до зачисления.",
+            "en": "From Uzbekistan only a certificate from KDB Bank is accepted. At least KRW 16 million in your own or your parents' account, in won or dollars. Issued within 30 days before you hand it in; keeping the money there for 30 days or more is advised. A validity period, if named, must last until admission."
+          }
+        },
+        {
+          "type": "parents_income",
+          "required": true,
+          "translate": [
+            "en",
+            "ko"
+          ],
+          "original": true,
+          "note": {
+            "uz": "Ish joyi yoki daromad haqida ma'lumotnoma, asl nusxa. O'qish pulini o'zingiz to'lasangiz, o'zingizniki kerak. Bunday hujjat bo'lmasa, xarajatlar qanday to'lanishi haqida erkin shaklda reja yoziladi.",
+            "ru": "Справка о работе или о доходе, оригинал. Если платите за учёбу сами, нужна ваша собственная. Если такой справки нет, пишут в свободной форме, из чего будут оплачены расходы.",
+            "en": "A certificate of employment or of income, the original. If you pay for your studies yourself, your own. Without such a paper, write a free-form plan of how the costs will be paid."
+          }
+        }
+      ],
+      "intakes": [
+        {
+          "term": "2027-03",
+          "open": "2026-12-21",
+          "close": "2027-01-03",
+          "docs_by": "2027-01-03",
+          "result": "2027-01-18",
+          "start": "2027-03-02",
+          "sure": true
+        },
+        {
+          "term": "2027-09",
+          "open": null,
+          "close": "2027-04-30",
+          "docs_by": "2027-04-30",
+          "result": null,
+          "start": "2027-09-01",
+          "sure": false
+        },
+        {
+          "term": "2027-09",
+          "open": "2027-06-22",
+          "close": "2027-06-28",
+          "docs_by": "2027-06-28",
+          "result": "2027-07-15",
+          "start": "2027-09-01",
+          "sure": false
+        }
+      ],
+      "result_weeks": null,
+      "method": "portal",
+      "apply_url": "https://enter.jinhakapply.com/Notice/1057085/A",
+      "interview": "maybe",
+      "scholarship": {
+        "uz": "2027-yil mart qoidalarida stipendiya faqat bakalavr va doktorantura uchun yozilgan. Magistratura uchun ham bormi, universitetdan so'rang.",
+        "ru": "В правилах на март 2027 года стипендии указаны только для бакалавриата и докторантуры. Есть ли что-то для магистратуры, спросите университет.",
+        "en": "The guide for March 2027 names scholarships only for bachelor's and doctoral students. Ask the university whether there is anything for a master's."
+      },
+      "notes": {
+        "uz": "Oxirgi kuni ariza ham, hujjatlar ham Toshkent vaqti bilan 14:00 gacha (Koreyada 18:00) yetib borsin; kechroq faqat oldindan kelishilsa. Uchinchi bosqich faqat Koreyada yashayotganlar va hamkor dasturlar uchun. Sentabr sanalari taxminiy: 30-aprel universitetning umumiy sahifasidan, iyundagilari 2026-yildan. Narx 2026-yil kuzi uchun: gumanitar va ijtimoiy fanlar 4 057 000 von, muhandislik va tabiiy fanlar 5 428 000, san'at 5 505 000, kechkilari 3 247 000–4 153 000 (5 semestr); birinchi semestrda yana 600 000 von. Oldin sohangizdagi professorga yozish tavsiya etiladi.",
+        "ru": "В последний день и заявка, и документы должны быть на месте до 14:00 по Ташкенту (18:00 в Корее), позже — только по договорённости. Третий этап лишь для живущих в Корее и партнёрских программ. Даты на сентябрь примерные: 30 апреля с общей страницы университета, июньские из 2026 года. Цена за осень 2026 года: гуманитарные и социальные науки 4 057 000 вон, инженерия и естественные науки 5 428 000, искусство 5 505 000, вечерние 3 247 000–4 153 000 (5 семестров); в первом семестре ещё 600 000. Советуют заранее написать профессору своей области.",
+        "en": "On the closing day both the application and the papers must be in by 14:00 Tashkent time (18:00 in Korea); later only by prior agreement. A third round is only for people living in Korea and partner programmes. September dates are approximate: 30 April is from the university's general page, the June ones from 2026. Autumn 2026 prices: humanities and social sciences KRW 4,057,000, engineering and science 5,428,000, arts 5,505,000, evening courses 3,247,000–4,153,000 (5 semesters); plus 600,000 once. You are advised to write to a professor in your area first."
+      },
+      "confidence": "official",
+      "majors": [
+        "East Asian Studies",
+        "Business Administration",
+        "Korean Language Education",
+        "Global Tourism",
+        "Civil Engineering",
+        "Architecture",
+        "Computer Engineering",
+        "Digital Forensics",
+        "Health & Biomedical Sciences",
+        "Multidisciplinary Radiological Science",
+        "Design",
+        "Visual Contents",
+        "Film & Video (Production)",
+        "Culture Contents Planning and Marketing (online)",
+        "Social Welfare (evening)",
+        "Multicultural Mission Studies (evening)",
+        "Christian Counseling and Psychology (evening)",
+        "Digital Literature Creation (evening)",
+        "Church Music (evening)"
+      ]
+    },
+    {
+      "code": "master-en",
+      "level": "master",
+      "name": {
+        "uz": "Magistratura, ingliz tilida",
+        "ru": "Магистратура на английском языке",
+        "en": "Master's, English track"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "business",
+        "it",
+        "design",
+        "media"
+      ],
+      "majors": [
+        "Business Administration",
+        "Computer Engineering",
+        "Digital Forensics",
+        "Visual Contents (Film, VFX, Animation, Digital Media Art or Game)"
+      ],
+      "tuition": {
+        "min": 4057000,
+        "max": 5505000,
+        "currency": "KRW",
+        "per": "semester",
+        "year": 2026
+      },
+      "months": null,
+      "fee": {
+        "amount": 60000,
+        "currency": "KRW"
+      },
+      "min_grade": null,
+      "tests": [
+        {
+          "test": "ielts",
+          "min": 5.5
+        },
+        {
+          "test": "toefl",
+          "min": 59
+        },
+        {
+          "test": "cefr_en",
+          "min": 4
+        },
+        {
+          "test": "teps",
+          "min": 202
+        }
+      ],
+      "tests_required": true,
+      "tests_note": {
+        "uz": "TOEFL 59 yangi shkalada 3.5 ga teng. CEFR B2 deganda universitet sayti Cambridge B2 First (FCE) imtihonini ko'rsatadi: boshqa CEFR sertifikati o'tadimi, oldindan so'rang. Sertifikat ariza qabulining oxirgi kunida amalda bo'lsin. Undan faqat ingliz tilida so'zlashadigan davlatlar fuqarolari ozod qilinishi mumkin.",
+        "ru": "TOEFL 59 по новой шкале — это 3.5. Под CEFR B2 сайт университета имеет в виду экзамен Cambridge B2 First (FCE): подойдёт ли другой сертификат CEFR, спросите заранее. Сертификат должен действовать в последний день приёма. Освободить от него могут только граждан англоязычных стран.",
+        "en": "TOEFL 59 is 3.5 on the new scale. By CEFR B2 the university's site means the Cambridge B2 First (FCE) exam: ask beforehand whether another CEFR certificate counts. The certificate must be valid on the closing day. Only citizens of English-speaking countries may be exempt from it."
+      },
+      "school_years": null,
+      "funds": {
+        "amount": 16000000,
+        "currency": "KRW"
+      },
+      "docs": [
+        {
+          "type": "application_form",
+          "required": true,
+          "original": true,
+          "note": {
+            "uz": "1-shakl. Onlayn arizadan keyin chop etiladi, asl nusxasi pochta orqali yuboriladi. Qolgan shakllar to'lovdan keyin ochiladi. Hujjatlarning ustiga universitet saytidagi Self-Review Checklist to'ldirib qo'yiladi.",
+            "ru": "Форма 1. Её распечатывают после онлайн-заявки, оригинал отправляют по почте. Остальные формы открываются после оплаты сбора. Поверх документов кладут заполненный Self-Review Checklist с сайта университета.",
+            "en": "Form 1. You print it after the online application and send the original by post. The other forms open once the fee is paid. A filled-in Self-Review Checklist from the university's site goes on top of the papers."
+          }
+        },
+        {
+          "type": "motivation",
+          "required": true,
+          "original": true,
+          "note": {
+            "uz": "Universitetning 2- va 5-shakllari: o'zingiz haqingizda va o'quv reja.",
+            "ru": "Формы университета 2 и 5: рассказ о себе и план учёбы.",
+            "en": "The university's Forms 2 and 5: a personal statement and a study plan."
+          }
+        },
+        {
+          "type": "recommendation",
+          "required": true,
+          "original": true,
+          "note": {
+            "uz": "Universitetning 3-shakli: sizga dars bergan universitet o'qituvchisi to'ldiradigan baho.",
+            "ru": "Форма 3 университета: отзыв, который заполняет ваш преподаватель в вузе.",
+            "en": "The university's Form 3: an evaluation filled in by your university teacher."
+          }
+        },
+        {
+          "type": "sponsor_letter",
+          "required": true,
+          "original": true,
+          "note": {
+            "uz": "Universitetning 4-shakli (Financial Affidavit): o'qish xarajatlarini kim to'lashi.",
+            "ru": "Форма 4 университета (Financial Affidavit): кто оплачивает учёбу.",
+            "en": "The university's Form 4 (Financial Affidavit): who pays for your studies."
+          }
+        },
+        {
+          "type": "medical",
+          "required": true,
+          "original": true,
+          "note": {
+            "uz": "Universitetning 6-shakli yoki shifoxona muhri yoxud shifokor imzosi bor boshqa hujjat, asl nusxa. Sil tekshiruvi va qizamiqqa qarshi 2 marta emlash shart. Ingliz yoki koreys tilida bo'lmasa, notarial tarjima qo'shing.",
+            "ru": "Форма 6 университета или другой документ с печатью больницы либо подписью врача, оригинал. Обязательны проверка на туберкулёз и 2 прививки от кори. Если он не на английском или корейском, добавьте нотариальный перевод.",
+            "en": "The university's Form 6 or another paper with the hospital's stamp or a doctor's signature, the original. A tuberculosis test and 2 measles vaccinations are a must. If it is not in English or Korean, add a notarised translation."
+          }
+        },
+        {
+          "type": "passport",
+          "required": true,
+          "note": {
+            "uz": "Nusxasi.",
+            "ru": "Копия.",
+            "en": "A copy."
+          }
+        },
+        {
+          "type": "parents_passport",
+          "required": true,
+          "note": {
+            "uz": "Ota va onaning pasport nusxasi. Xorijga chiqish pasporti bo'lmasa, nima topshirishni universitetdan so'rang.",
+            "ru": "Копии паспортов обоих родителей. Если загранпаспорта нет, спросите университет, что сдать вместо него.",
+            "en": "Copies of both parents' passports. If a parent has no passport, ask the university what to hand in instead."
+          }
+        },
+        {
+          "type": "photo",
+          "required": true,
+          "note": {
+            "uz": "Onlayn arizaga yuklanadi.",
+            "ru": "Загружается в онлайн-заявку.",
+            "en": "Uploaded to the online application."
+          }
+        },
+        {
+          "type": "uni_diploma",
+          "required": true,
+          "apostille": true,
+          "translate": [
+            "en",
+            "ko"
+          ],
+          "original": true,
+          "note": {
+            "uz": "Apostil yoki Koreya elchixonasi tasdig'i hujjatda yoki notarial tarjimasida; qabul boshlanganda 1 yildan eski bo'lmasin. Hali o'qiyotganlarga: bitirishi kutilgani haqida ma'lumotnoma. Hujjatlar qaytmaydi: yagona asl nusxani yuborishdan oldin tasdiqlangan nusxa o'tadimi, so'rang.",
+            "ru": "Апостиль или заверение посольства Кореи на документе либо на нотариальном переводе, не старше 1 года к началу приёма. Кто ещё учится: справка об ожидаемом окончании. Документы не возвращают: перед отправкой единственного оригинала спросите, подойдёт ли заверенная копия.",
+            "en": "An apostille or Korean embassy confirmation on the paper or on its notarised translation, no older than 1 year when applications open. Still studying: a certificate of expected graduation. Papers are not returned: before sending your only original, ask if a certified copy will do."
+          }
+        },
+        {
+          "type": "uni_transcript",
+          "required": true,
+          "apostille": true,
+          "translate": [
+            "en",
+            "ko"
+          ],
+          "original": true,
+          "note": {
+            "uz": "Diplom bilan bir xil talab.",
+            "ru": "Требования те же, что к диплому.",
+            "en": "The same rules as for the diploma."
+          }
+        },
+        {
+          "type": "birth_certificate",
+          "required": true,
+          "translate": [
+            "en",
+            "ko"
+          ],
+          "original": true,
+          "note": {
+            "uz": "Ota-onangiz bilan qarindoshligingizni ko'rsatadi; oila tarkibi haqida ma'lumotnoma ham bo'ladi. Tarjima notarial bo'lsin. Ota-ona ajrashgan yoki vafot etgan bo'lsa, qo'shimcha hujjat kerak bo'lishi mumkin.",
+            "ru": "Подтверждает родство с родителями; подойдёт и справка о составе семьи. Перевод нотариальный. Если родители в разводе или кого-то нет в живых, могут понадобиться ещё документы.",
+            "en": "Shows that you are your parents' child; a family relation certificate is accepted too. The translation must be notarised. If your parents are divorced or deceased, more papers may be needed."
+          }
+        },
+        {
+          "type": "language_cert",
+          "required": true,
+          "note": {
+            "uz": "Qoidalarning inglizchasida asl nusxa, koreyschasida nusxa deyilgan: so'rab oling.",
+            "ru": "В английской версии правил просят оригинал, в корейской копию: уточните.",
+            "en": "The English guide asks for the original, the Korean one for a copy: check which."
+          }
+        },
+        {
+          "type": "bank_statement",
+          "required": true,
+          "original": true,
+          "note": {
+            "uz": "O'zbekistondan faqat KDB Bank ma'lumotnomasi qabul qilinadi. O'zingiz yoki ota-onangiz hisobida kamida 16 mln von, von yoki dollarda. Topshirishdan oldingi 30 kunda olinsin; pul hisobda kamida 30 kun turgani ma'qul. Muddati yozilsa, qabulgacha amal qilsin.",
+            "ru": "Из Узбекистана принимают только справку KDB Bank. На вашем счёте или счёте родителей не меньше 16 млн вон, в вонах или долларах. Выдана не раньше чем за 30 дней до подачи; деньги советуют держать на счёте от 30 дней. Срок действия, если указан, должен длиться до зачисления.",
+            "en": "From Uzbekistan only a certificate from KDB Bank is accepted. At least KRW 16 million in your own or your parents' account, in won or dollars. Issued within 30 days before you hand it in; keeping the money there for 30 days or more is advised. A validity period, if named, must last until admission."
+          }
+        },
+        {
+          "type": "parents_income",
+          "required": true,
+          "translate": [
+            "en",
+            "ko"
+          ],
+          "original": true,
+          "note": {
+            "uz": "Ish joyi yoki daromad haqida ma'lumotnoma, asl nusxa. O'qish pulini o'zingiz to'lasangiz, o'zingizniki kerak. Bunday hujjat bo'lmasa, xarajatlar qanday to'lanishi haqida erkin shaklda reja yoziladi.",
+            "ru": "Справка о работе или о доходе, оригинал. Если платите за учёбу сами, нужна ваша собственная. Если такой справки нет, пишут в свободной форме, из чего будут оплачены расходы.",
+            "en": "A certificate of employment or of income, the original. If you pay for your studies yourself, your own. Without such a paper, write a free-form plan of how the costs will be paid."
+          }
+        }
+      ],
+      "intakes": [
+        {
+          "term": "2027-03",
+          "open": "2026-12-21",
+          "close": "2027-01-03",
+          "docs_by": "2027-01-03",
+          "result": "2027-01-18",
+          "start": "2027-03-02",
+          "sure": true
+        },
+        {
+          "term": "2027-09",
+          "open": null,
+          "close": "2027-04-30",
+          "docs_by": "2027-04-30",
+          "result": null,
+          "start": "2027-09-01",
+          "sure": false
+        },
+        {
+          "term": "2027-09",
+          "open": "2027-06-22",
+          "close": "2027-06-28",
+          "docs_by": "2027-06-28",
+          "result": "2027-07-15",
+          "start": "2027-09-01",
+          "sure": false
+        }
+      ],
+      "result_weeks": null,
+      "method": "portal",
+      "apply_url": "https://enter.jinhakapply.com/Notice/1057085/A",
+      "interview": "maybe",
+      "scholarship": {
+        "uz": "2027-yil mart qoidalarida stipendiya faqat bakalavr va doktorantura uchun yozilgan. Magistratura uchun ham bormi, universitetdan so'rang.",
+        "ru": "В правилах на март 2027 года стипендии указаны только для бакалавриата и докторантуры. Есть ли что-то для магистратуры, спросите университет.",
+        "en": "The guide for March 2027 names scholarships only for bachelor's and doctoral students. Ask the university whether there is anything for a master's."
+      },
+      "notes": {
+        "uz": "Oxirgi kuni ariza ham, hujjatlar ham Toshkent vaqti bilan 14:00 gacha (Koreyada 18:00) yetib borsin; kechroq faqat oldindan kelishilsa. Uchinchi bosqich faqat Koreyada yashayotganlar va hamkor dasturlar uchun. Sentabr sanalari taxminiy: 30-aprel universitetning umumiy sahifasidan, iyundagilari 2026-yildan. Narx 2026-yil kuzi uchun: Business Administration 4 057 000 von, Computer Engineering va Digital Forensics 5 428 000, Visual Contents 5 505 000; birinchi semestrda yana 600 000 von. Visual Contents ichidagi yo'nalish arizada tanlanadi. Oldin professorga yozish tavsiya etiladi.",
+        "ru": "В последний день и заявка, и документы должны быть на месте до 14:00 по Ташкенту (18:00 в Корее), позже — только по договорённости. Третий этап лишь для живущих в Корее и партнёрских программ. Даты на сентябрь примерные: 30 апреля с общей страницы университета, июньские из 2026 года. Цена за осень 2026 года: Business Administration 4 057 000 вон, Computer Engineering и Digital Forensics 5 428 000, Visual Contents 5 505 000; в первом семестре ещё 600 000. Специализацию в Visual Contents выбирают в заявке. Советуют заранее написать профессору.",
+        "en": "On the closing day both the application and the papers must be in by 14:00 Tashkent time (18:00 in Korea); later only by prior agreement. A third round is only for people living in Korea and partner programmes. September dates are approximate: 30 April is from the university's general page, the June ones from 2026. Autumn 2026 prices: Business Administration KRW 4,057,000, Computer Engineering and Digital Forensics 5,428,000, Visual Contents 5,505,000; plus 600,000 once. The field within Visual Contents is chosen in the application. You are advised to write to a professor first."
+      },
+      "confidence": "official"
+    }
+  ]
+}

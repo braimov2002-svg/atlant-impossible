@@ -1,37 +1,92 @@
-// Checks every university file: node scripts/check-catalog.mjs [file or folder …]
-// Prints what is wrong and ends with an error if anything is.
-import { readdirSync, readFileSync, statSync } from 'node:fs';
+// Checks draft files before anybody imports them (catalog/FORMAT.md says how they are written):
+//   node scripts/check-catalog.mjs [--texts <folder>] [file or folder …]        without a path: catalog/drafts
+// --texts  a folder with the text of the pages, <folder>/<slug or country>/<source>.txt: every quote has to stand there word for word.
+// Prints what is wrong, what a student would still find undetermined, and ends with an error if anything is wrong.
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { basename, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { checkUniversity } from '../src/shared/catalog.ts';
+import { compile } from '../src/shared/publish.ts';
+import { isCountryDraft, PROGRAM_TABLES, readCountryDraft, readDraft } from '../src/shared/facts.ts';
 
-const root = fileURLToPath(new URL('../catalog', import.meta.url));
+const args = process.argv.slice(2);
+const at = args.indexOf('--texts');
+const [, texts] = at < 0 ? [] : args.splice(at, 2);
+const root = fileURLToPath(new URL('../catalog/drafts', import.meta.url));
 const walk = (p) => (statSync(p).isDirectory() ? readdirSync(p).sort().flatMap((n) => walk(join(p, n))) : p.endsWith('.json') ? [p] : []);
+const files = (args.length ? args : [root]).flatMap(walk);
 
-const files = (process.argv.length > 2 ? process.argv.slice(2) : [root]).flatMap(walk);
-const slugs = new Map();
-let bad = 0;
-let programs = 0;
-for (const file of files) {
-  let problems;
-  let u;
-  try {
-    u = JSON.parse(readFileSync(file, 'utf8'));
-    problems = checkUniversity(u);
-    if (u.slug !== basename(file, '.json')) problems.push(`slug "${u.slug}" is not the file's name`);
-    if (u.country?.toLowerCase() !== basename(dirname(file))) problems.push(`country ${u.country} is not the folder's name`);
-    if (slugs.has(u.slug)) problems.push(`the same slug is in ${slugs.get(u.slug)}`);
-    if (!u.programs?.length) problems.push('no programs: nobody can apply there, leave the file out');
-    slugs.set(u.slug, file);
-    programs += u.programs?.length ?? 0;
-  } catch (e) {
-    problems = [String(e.message)];
-  }
-  if (problems.length) {
-    bad++;
-    console.log(`✗ ${file}`);
-    for (const p of problems) console.log(`    ${p}`);
-  }
+/** Line breaks, columns and soft hyphens of a page do not count; its words and figures do. */
+const plain = (s) => s.normalize('NFKC').replace(/[\u00ad\u200b-\u200d\ufeff]/g, '').replace(/[‘’ʼ`´]/g, "'").replace(/[“”„]/g, '"').replace(/[‐-―−]/g, '-').replace(/\s+/g, '').toLowerCase();
+function misquoted(name, facts) {
+  const pages = {};
+  return facts.flatMap(({ where, row, source }) => {
+    if (!row.quote) return [];
+    pages[source] ??= [`${source}.txt`].map((f) => join(texts, name, f)).filter(existsSync).map((f) => plain(readFileSync(f, 'utf8')))[0] ?? null;
+    if (pages[source] === null) return [`${where}: no text of the page "${source}" to compare with`];
+    // " … " joins two places of the same page; what stands in [English: …] is our translation for the moderator.
+    return row.quote.replace(/\[English:[^\]]*\]/g, '').split(/\s*(?:…|\[\.\.\.\])\s*/).filter((x) => x.trim()).every((part) => pages[source].includes(plain(part))) ? [] : [`${where}: the quote is not on the page "${source}": ${row.quote.slice(0, 90)}`];
+  });
 }
-console.log(`${files.length} universities, ${programs} programs, ${bad} with problems`);
-process.exit(bad ? 1 : 0);
+
+/** The document students would read if a moderator confirmed every row of the file today. */
+function document({ institution, sources, accreditations, programs }) {
+  const names = Object.keys(sources);
+  let id = 0;
+  const stored = (x) => ({ id: ++id, row: x.row, state: x.row.said ? 'confirmed' : 'unknown', source_id: names.indexOf(x.source) + 1, checked_at: sources[x.source]?.seen_at ?? '2026-01-01', replaces_id: null });
+  return compile({
+    institution, sources: names.map((n, i) => ({ id: i + 1, ...sources[n] })), accreditations: accreditations.map(stored),
+    programs: programs.map((p) => ({ ...stored(p), facts: Object.fromEntries(PROGRAM_TABLES.map((t) => [t, p.facts[t].map(stored)])) })),
+  });
+}
+
+const seen = new Map();
+const sum = { institutions: 0, programs: 0, facts: 0, unsaid: 0, bad: 0 };
+for (const file of files) {
+  let problems = [];
+  const open = [];
+  try {
+    const raw = JSON.parse(readFileSync(file, 'utf8'));
+    const folder = basename(dirname(file));
+    if (isCountryDraft(raw)) {
+      const { draft, problems: found } = readCountryDraft(raw);
+      problems = found;
+      if (basename(file) !== 'country.json') problems.push('the file of a country is called country.json');
+      if (draft.country.toLowerCase() !== folder) problems.push(`country ${draft.country} is not the folder's name`);
+      if (texts) problems.push(...misquoted(draft.country, draft.rules.map((x, n) => ({ ...x, where: `country_visa_rules.${n}` }))));
+      sum.facts += draft.rules.length;
+    } else {
+      const { draft, problems: found } = readDraft(raw);
+      problems = found;
+      const { slug, country } = draft.institution;
+      if (slug !== basename(file, '.json')) problems.push(`slug "${slug}" is not the file's name`);
+      if (String(country).toLowerCase() !== folder) problems.push(`country ${country} is not the folder's name`);
+      if (seen.has(slug)) problems.push(`the same slug is in ${seen.get(slug)}`);
+      seen.set(slug, file);
+      const facts = [
+        ...draft.accreditations.map((x, n) => ({ ...x, where: `accreditations.${n}` })),
+        ...draft.programs.flatMap((p) => [{ ...p, where: p.row.code }, ...PROGRAM_TABLES.flatMap((t) => p.facts[t].map((x, n) => ({ ...x, where: `${p.row.code}.${t}.${n}` })))]),
+      ];
+      if (texts) problems.push(...misquoted(slug, facts));
+      sum.institutions++;
+      sum.programs += draft.programs.length;
+      sum.facts += facts.length;
+      sum.unsaid += facts.filter((x) => !x.row.said).length;
+      if (!problems.length) {
+        for (const p of document(draft).programs) {
+          const lacks = [
+            !p.intakes.some((i) => i.sure) && 'dates', p.routes.some((r) => r.kind === 'any' || r.proof.state !== 'confirmed') && 'language', !p.needs.some((n) => n.kind === 'education') && 'education',
+            !p.fees.some((f) => f.kind === 'tuition' && f.min !== null) && 'price', !p.fees.some((f) => f.kind === 'application' && f.min !== null) && 'application fee',
+            !p.docs.length && 'papers', !p.apply_url && 'where to apply',
+          ].filter(Boolean);
+          if (lacks.length) open.push(`${p.code}: not determined: ${lacks.join(', ')}`);
+        }
+      }
+    }
+  } catch (e) {
+    problems.push(String(e.message));
+  }
+  if (problems.length) sum.bad++;
+  if (problems.length || open.length) console.log([`${problems.length ? '✗' : '·'} ${file}`, ...problems.map((x) => `✗ ${x}`), ...open].join('\n    '));
+}
+console.log(`${sum.institutions} institutions, ${sum.programs} programmes, ${sum.facts} facts (${sum.unsaid} the pages do not say), ${sum.bad} files with problems`);
+process.exitCode = sum.bad ? 1 : 0;

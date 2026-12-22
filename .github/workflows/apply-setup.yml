@@ -54,11 +54,11 @@ jobs:
         if: runner.os == 'macOS'
         run: |
           set -euo pipefail
-          app="$(ls -d apps/apply-desktop/release/mac*/Atlant\ Apply.app | head -1)"
+          app="apps/apply-desktop/release/mac-universal/Atlant Apply.app"
           codesign --verify --deep --strict "$app"
-          lipo -archs "$app/Contents/MacOS/AtlantApply" | grep x86_64 | grep arm64
+          lipo -archs "$app/Contents/MacOS/Atlant Apply" | grep x86_64 | grep arm64
           plutil -p "$app/Contents/Info.plist" | grep -q atlant-apply
-          "$app/Contents/MacOS/AtlantApply" --check
+          "$app/Contents/MacOS/Atlant Apply" --check
       - uses: actions/upload-artifact@v7
         with:
           name: Atlant-Apply-${{ matrix.name }}

@@ -55,8 +55,9 @@ export default {
     await g.at('/docs');
     t.check(sent === 1, `signed up ${sent} times`);
 
+    // By a link somebody has made up: without the tab in it, it would lead to another site.
     const later = await t.guest();
-    await later.open('/login');
+    await later.open('/login?next=%2F%09%2Fevil.example');
     await later.type('Email', ` ${email.toUpperCase()} `);
     await later.type('Parol', t.PASSWORD);
     await later.press('Kirish');

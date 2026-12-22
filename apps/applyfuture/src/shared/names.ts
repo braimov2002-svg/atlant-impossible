@@ -47,55 +47,74 @@ export const FIELDS = {
 } as const satisfies Record<string, Names>;
 export type Field = keyof typeof FIELDS;
 
-export const REGIONS = {
-  korea: ['Koreya', 'Корея', 'Korea'],
-  europe: ['Yevropa', 'Европа', 'Europe'],
-  america: ['Amerika', 'Америка', 'The Americas'],
-  other: ['Boshqa davlatlar', 'Другие страны', 'Other countries'],
-} as const satisfies Record<string, Names>;
-export type Region = keyof typeof REGIONS;
-
-export const CURRENCIES = ['USD', 'EUR', 'KRW', 'GBP', 'PLN', 'HUF', 'CZK', 'CAD', 'UZS', 'SEK', 'CHF', 'TRY', 'JPY', 'CNY', 'MYR'] as const;
+/** Those a country of the catalog may have: all of which the Central Bank of Uzbekistan publishes a rate. The first are offered first. */
+export const CURRENCIES = [
+  'USD', 'EUR', 'KRW', 'GBP', 'JPY', 'CNY', 'SGD', 'MYR', 'TRY', 'AED', 'CHF', 'SEK', 'PLN', 'CZK', 'HUF', 'CAD', 'AUD', 'NZD', 'UZS', 'RUB', 'KZT',
+  'AFN', 'AMD', 'ARS', 'AZN', 'BDT', 'BHD', 'BND', 'BRL', 'BYN', 'CUP', 'DKK', 'DZD', 'EGP', 'GEL', 'HKD', 'IDR', 'ILS', 'INR', 'IQD', 'IRR', 'ISK', 'JOD',
+  'KGS', 'KHR', 'KWD', 'LAK', 'LBP', 'LYD', 'MAD', 'MDL', 'MMK', 'MNT', 'MXN', 'NOK', 'OMR', 'PHP', 'PKR', 'QAR', 'RON', 'RSD', 'SAR', 'SDG', 'SYP', 'THB',
+  'TJS', 'TMT', 'TND', 'UAH', 'UYU', 'VES', 'VND', 'YER', 'ZAR',
+] as const;
 export type Currency = (typeof CURRENCIES)[number];
 
-/** Countries the catalog may hold. Order here is the order in lists. */
-export const COUNTRIES = {
-  KR: { region: 'korea', names: ['Janubiy Koreya', 'Южная Корея', 'South Korea'] },
-  LV: { region: 'europe', names: ['Latviya', 'Латвия', 'Latvia'] },
-  LT: { region: 'europe', names: ['Litva', 'Литва', 'Lithuania'] },
-  EE: { region: 'europe', names: ['Estoniya', 'Эстония', 'Estonia'] },
-  PL: { region: 'europe', names: ['Polsha', 'Польша', 'Poland'] },
-  HU: { region: 'europe', names: ['Vengriya', 'Венгрия', 'Hungary'] },
-  CZ: { region: 'europe', names: ['Chexiya', 'Чехия', 'Czechia'] },
-  SK: { region: 'europe', names: ['Slovakiya', 'Словакия', 'Slovakia'] },
-  IT: { region: 'europe', names: ['Italiya', 'Италия', 'Italy'] },
-  DE: { region: 'europe', names: ['Germaniya', 'Германия', 'Germany'] },
-  AT: { region: 'europe', names: ['Avstriya', 'Австрия', 'Austria'] },
-  GB: { region: 'europe', names: ['Buyuk Britaniya', 'Великобритания', 'United Kingdom'] },
-  IE: { region: 'europe', names: ['Irlandiya', 'Ирландия', 'Ireland'] },
-  FR: { region: 'europe', names: ['Fransiya', 'Франция', 'France'] },
-  ES: { region: 'europe', names: ['Ispaniya', 'Испания', 'Spain'] },
-  PT: { region: 'europe', names: ['Portugaliya', 'Португалия', 'Portugal'] },
-  NL: { region: 'europe', names: ['Niderlandiya', 'Нидерланды', 'Netherlands'] },
-  BE: { region: 'europe', names: ['Belgiya', 'Бельгия', 'Belgium'] },
-  CH: { region: 'europe', names: ['Shveytsariya', 'Швейцария', 'Switzerland'] },
-  SE: { region: 'europe', names: ['Shvetsiya', 'Швеция', 'Sweden'] },
-  FI: { region: 'europe', names: ['Finlyandiya', 'Финляндия', 'Finland'] },
-  RO: { region: 'europe', names: ['Ruminiya', 'Румыния', 'Romania'] },
-  BG: { region: 'europe', names: ['Bolgariya', 'Болгария', 'Bulgaria'] },
-  CY: { region: 'europe', names: ['Kipr', 'Кипр', 'Cyprus'] },
-  US: { region: 'america', names: ['AQSh', 'США', 'United States'] },
-  CA: { region: 'america', names: ['Kanada', 'Канада', 'Canada'] },
-  MX: { region: 'america', names: ['Meksika', 'Мексика', 'Mexico'] },
-  BR: { region: 'america', names: ['Braziliya', 'Бразилия', 'Brazil'] },
-  AR: { region: 'america', names: ['Argentina', 'Аргентина', 'Argentina'] },
-  TR: { region: 'other', names: ['Turkiya', 'Турция', 'Türkiye'] },
-  JP: { region: 'other', names: ['Yaponiya', 'Япония', 'Japan'] },
-  CN: { region: 'other', names: ['Xitoy', 'Китай', 'China'] },
-  MY: { region: 'other', names: ['Malayziya', 'Малайзия', 'Malaysia'] },
-  AE: { region: 'other', names: ['BAA', 'ОАЭ', 'United Arab Emirates'] },
-} as const satisfies Record<string, { region: Region; names: Names }>;
-export type Country = keyof typeof COUNTRIES;
+/**
+ * A country by its two letters (ISO 3166-1). Which of them the catalog has, and what they are called there, stands in
+ * the database (table `countries`): the admin adds one without new code. The names here serve where the
+ * catalog is not at hand; every other country is named by the system.
+ */
+export type Country = string;
+export const COUNTRIES: Readonly<Record<Country, Names>> = {
+  KR: ['Janubiy Koreya', 'Южная Корея', 'South Korea'],
+  DE: ['Germaniya', 'Германия', 'Germany'],
+  IT: ['Italiya', 'Италия', 'Italy'],
+  CN: ['Xitoy', 'Китай', 'China'],
+  JP: ['Yaponiya', 'Япония', 'Japan'],
+  TR: ['Turkiya', 'Турция', 'Türkiye'],
+  PL: ['Polsha', 'Польша', 'Poland'],
+  HU: ['Vengriya', 'Венгрия', 'Hungary'],
+  US: ['AQSH', 'США', 'United States'],
+  CA: ['Kanada', 'Канада', 'Canada'],
+  GB: ['Buyuk Britaniya', 'Великобритания', 'United Kingdom'],
+  AU: ['Avstraliya', 'Австралия', 'Australia'],
+  FR: ['Fransiya', 'Франция', 'France'],
+  SG: ['Singapur', 'Сингапур', 'Singapore'],
+  MY: ['Malayziya', 'Малайзия', 'Malaysia'],
+  AE: ['BAA', 'ОАЭ', 'United Arab Emirates'],
+  ES: ['Ispaniya', 'Испания', 'Spain'],
+  NL: ['Niderlandiya', 'Нидерланды', 'Netherlands'],
+  AT: ['Avstriya', 'Австрия', 'Austria'],
+  CH: ['Shveytsariya', 'Швейцария', 'Switzerland'],
+  SE: ['Shvetsiya', 'Швеция', 'Sweden'],
+  FI: ['Finlandiya', 'Финляндия', 'Finland'],
+  IE: ['Irlandiya', 'Ирландия', 'Ireland'],
+  CZ: ['Chexiya', 'Чехия', 'Czechia'],
+  NZ: ['Yangi Zelandiya', 'Новая Зеландия', 'New Zealand'],
+  LV: ['Latviya', 'Латвия', 'Latvia'],
+  LT: ['Litva', 'Литва', 'Lithuania'],
+  EE: ['Estoniya', 'Эстония', 'Estonia'],
+  UZ: ["O'zbekiston", 'Узбекистан', 'Uzbekistan'],
+  KZ: ["Qozog'iston", 'Казахстан', 'Kazakhstan'],
+  KG: ["Qirg'iziston", 'Кыргызстан', 'Kyrgyzstan'],
+  TJ: ['Tojikiston', 'Таджикистан', 'Tajikistan'],
+  TM: ['Turkmaniston', 'Туркменистан', 'Turkmenistan'],
+  RU: ['Rossiya', 'Россия', 'Russia'],
+};
+/** Every country a person can be a citizen of. */
+export const CITIZENSHIPS = (
+  'AD AE AF AG AL AM AO AR AT AU AZ BA BB BD BE BF BG BH BI BJ BN BO BR BS BT BW BY BZ CA CD CF CG CH CI CL CM CN CO CR CU CV CY CZ DE DJ DK DM DO DZ EC EE EG ER ES ET FI FJ FM FR ' +
+  'GA GB GD GE GH GM GN GQ GR GT GW GY HN HR HT HU ID IE IL IN IQ IR IS IT JM JO JP KE KG KH KI KM KN KP KR KW KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MG MH MK ML MM MN MR MT MU MV ' +
+  'MW MX MY MZ NA NE NG NI NL NO NP NR NZ OM PA PE PG PH PK PL PS PT PW PY QA RO RS RU RW SA SB SC SD SE SG SI SK SL SM SN SO SR SS ST SV SY SZ TD TG TH TJ TL TM TN TO TR TT TV TW TZ ' +
+  'UA UG US UY UZ VA VC VE VN VU WS XK YE ZA ZM ZW'
+).split(' ');
+export const isCountry = (v: unknown): v is Country => typeof v === 'string' && /^[A-Z]{2}$/.test(v);
+export function countryName(code: Country, lang: Lang): string {
+  const own = COUNTRIES[code];
+  if (own) return nameOf(own, lang);
+  try {
+    return new Intl.DisplayNames([lang, 'en'], { type: 'region' }).of(code) ?? code;
+  } catch {
+    return code;
+  }
+}
 
 export const TEACH_LANGS = {
   en: ['ingliz', 'английский', 'English'],
@@ -117,46 +136,131 @@ export const TEACH_LANGS = {
   ja: ['yapon', 'японский', 'Japanese'],
   zh: ['xitoy', 'китайский', 'Chinese'],
   ru: ['rus', 'русский', 'Russian'],
+  ar: ['arab', 'арабский', 'Arabic'],
+  sv: ['shved', 'шведский', 'Swedish'],
+  fi: ['fin', 'финский', 'Finnish'],
+  da: ['dan', 'датский', 'Danish'],
+  no: ['norveg', 'норвежский', 'Norwegian'],
+  el: ['grek', 'греческий', 'Greek'],
+  ro: ['rumin', 'румынский', 'Romanian'],
+  bg: ['bolgar', 'болгарский', 'Bulgarian'],
+  hr: ['xorvat', 'хорватский', 'Croatian'],
+  sr: ['serb', 'сербский', 'Serbian'],
+  sl: ['sloven', 'словенский', 'Slovenian'],
+  uk: ['ukrain', 'украинский', 'Ukrainian'],
+  he: ['ivrit', 'иврит', 'Hebrew'],
+  fa: ['fors', 'персидский', 'Persian'],
+  hi: ['hind', 'хинди', 'Hindi'],
+  id: ['indonez', 'индонезийский', 'Indonesian'],
+  ms: ['malay', 'малайский', 'Malay'],
+  th: ['tay', 'тайский', 'Thai'],
+  vi: ['vyetnam', 'вьетнамский', 'Vietnamese'],
+  ka: ['gruzin', 'грузинский', 'Georgian'],
+  az: ['ozarbayjon', 'азербайджанский', 'Azerbaijani'],
+  kk: ['qozoq', 'казахский', 'Kazakh'],
+  uz: ["o'zbek", 'узбекский', 'Uzbek'],
 } as const satisfies Record<string, Names>;
 export type TeachLang = keyof typeof TEACH_LANGS;
 
+/** The parts of a language test that a university may set a score of its own for. */
+export const SECTIONS = {
+  listening: ['Tinglab tushunish', 'Аудирование', 'Listening'],
+  reading: ["O'qish", 'Чтение', 'Reading'],
+  writing: ['Yozish', 'Письмо', 'Writing'],
+  speaking: ['Gapirish', 'Говорение', 'Speaking'],
+} as const satisfies Record<string, Names>;
+export type Section = keyof typeof SECTIONS;
+
+interface TestInfo {
+  name: string;
+  /** '' – no language test. */
+  lang: TeachLang | '';
+  min: number;
+  max: number;
+  step: number;
+  /** How far above the minimum counts as "well above". */
+  strong: number;
+  /** For how many years a result holds; 0 – without an end. */
+  years: number;
+  /** The highest score of one section, where the report gives them. */
+  section?: number;
+  /** The certificates commonly handed in at this level. */
+  also?: string;
+}
+const cefr = (lang: TeachLang, also = ''): TestInfo => ({ name: 'CEFR', lang, min: 1, max: 6, step: 1, strong: 1, years: 0, ...(also ? { also } : {}) });
 /**
- * Language certificates (and SAT). `strong` is how far above the minimum counts
- * as "well above". CEFR certificates use numbers: A1=1, A2=2, B1=3, B2=4, C1=5, C2=6.
- * Screens say `testName` and `testLabel`, in the language of the reader.
+ * Certificates. Those at a level of the common European scale use numbers: A1=1, A2=2, B1=3, B2=4, C1=5, C2=6;
+ * so does JLPT (N5=1 … N1=5) and DSH (DSH-1=1 …). Screens say `testName` and `testLabel`, in the language of the reader.
  */
-export const TESTS = {
-  ielts: { name: 'IELTS', lang: 'en', min: 0, max: 9, step: 0.5, strong: 0.5, years: 2 },
-  toefl: { name: 'TOEFL iBT', lang: 'en', min: 0, max: 120, step: 1, strong: 10, years: 2 },
+const TEST_LIST = {
+  ielts: { name: 'IELTS', lang: 'en', min: 0, max: 9, step: 0.5, strong: 0.5, years: 2, section: 9 },
+  toefl: { name: 'TOEFL iBT', lang: 'en', min: 0, max: 120, step: 1, strong: 10, years: 2, section: 30 },
+  toefl6: { name: 'TOEFL iBT (1–6)', lang: 'en', min: 1, max: 6, step: 0.5, strong: 0.5, years: 2, section: 6 },
   duolingo: { name: 'Duolingo', lang: 'en', min: 10, max: 160, step: 5, strong: 10, years: 2 },
-  pte: { name: 'PTE Academic', lang: 'en', min: 10, max: 90, step: 1, strong: 6, years: 2 },
+  pte: { name: 'PTE Academic', lang: 'en', min: 10, max: 90, step: 1, strong: 6, years: 2, section: 90 },
   toeic: { name: 'TOEIC', lang: 'en', min: 10, max: 990, step: 5, strong: 80, years: 2 },
   teps: { name: 'New TEPS', lang: 'en', min: 0, max: 600, step: 1, strong: 40, years: 2 },
-  cefr_en: { name: 'English (CEFR)', lang: 'en', min: 1, max: 6, step: 1, strong: 1, years: 0 },
+  cefr_en: cefr('en', 'Cambridge, LanguageCert'),
   topik: { name: 'TOPIK', lang: 'ko', min: 1, max: 6, step: 1, strong: 1, years: 2 },
-  cefr_de: { name: 'Deutsch (CEFR)', lang: 'de', min: 1, max: 6, step: 1, strong: 1, years: 0 },
-  testdaf: { name: 'TestDaF', lang: 'de', min: 3, max: 5, step: 1, strong: 1, years: 0 },
-  cefr_it: { name: 'Italiano (CEFR)', lang: 'it', min: 1, max: 6, step: 1, strong: 1, years: 0 },
-  cefr_fr: { name: 'Français (CEFR)', lang: 'fr', min: 1, max: 6, step: 1, strong: 1, years: 0 },
-  cefr_es: { name: 'Español (CEFR)', lang: 'es', min: 1, max: 6, step: 1, strong: 1, years: 0 },
-  cefr_pl: { name: 'Polski (CEFR)', lang: 'pl', min: 1, max: 6, step: 1, strong: 1, years: 0 },
-  cefr_cs: { name: 'Čeština (CEFR)', lang: 'cs', min: 1, max: 6, step: 1, strong: 1, years: 0 },
-  cefr_lv: { name: 'Latviešu (CEFR)', lang: 'lv', min: 1, max: 6, step: 1, strong: 1, years: 0 },
-  cefr_lt: { name: 'Lietuvių (CEFR)', lang: 'lt', min: 1, max: 6, step: 1, strong: 1, years: 0 },
+  kiip: { name: 'KIIP', lang: 'ko', min: 1, max: 5, step: 1, strong: 1, years: 0 },
+  jlpt: { name: 'JLPT', lang: 'ja', min: 1, max: 5, step: 1, strong: 1, years: 0 },
+  hsk: { name: 'HSK', lang: 'zh', min: 1, max: 9, step: 1, strong: 1, years: 2 },
+  testdaf: { name: 'TestDaF', lang: 'de', min: 3, max: 5, step: 1, strong: 1, years: 0, section: 5 },
+  dsh: { name: 'DSH', lang: 'de', min: 1, max: 3, step: 1, strong: 1, years: 0 },
+  cefr_de: cefr('de', 'Goethe, telc, ÖSD'),
+  cefr_fr: cefr('fr', 'DELF, DALF, TCF'),
+  cefr_it: cefr('it', 'CILS, CELI, PLIDA'),
+  cefr_es: cefr('es', 'DELE, SIELE'),
+  cefr_pt: cefr('pt', 'CAPLE'),
+  cefr_pl: cefr('pl'),
+  cefr_cs: cefr('cs', 'CCE'),
+  cefr_sk: cefr('sk'),
+  cefr_hu: cefr('hu', 'ECL, Origó'),
+  cefr_lv: cefr('lv'),
+  cefr_lt: cefr('lt'),
+  cefr_et: cefr('et'),
+  cefr_nl: cefr('nl', 'NT2, CNaVT'),
+  cefr_sv: cefr('sv', 'Tisus, Swedex'),
+  cefr_fi: cefr('fi', 'YKI'),
+  cefr_da: cefr('da'),
+  cefr_no: cefr('no'),
+  cefr_el: cefr('el'),
+  cefr_ro: cefr('ro'),
+  cefr_bg: cefr('bg'),
+  cefr_hr: cefr('hr'),
+  cefr_sr: cefr('sr'),
+  cefr_sl: cefr('sl'),
+  cefr_uk: cefr('uk'),
+  cefr_ru: cefr('ru', 'TORFL'),
+  cefr_tr: cefr('tr', 'TÖMER, YDS'),
+  cefr_ar: cefr('ar'),
+  cefr_ko: cefr('ko'),
+  cefr_ja: cefr('ja'),
+  cefr_zh: cefr('zh'),
+  cefr_he: cefr('he'),
+  cefr_ms: cefr('ms'),
   sat: { name: 'SAT', lang: '', min: 400, max: 1600, step: 10, strong: 80, years: 5 },
-} as const;
-export type TestKey = keyof typeof TESTS;
+  act: { name: 'ACT', lang: '', min: 1, max: 36, step: 1, strong: 3, years: 5 },
+  gre: { name: 'GRE', lang: '', min: 260, max: 340, step: 1, strong: 10, years: 5 },
+  gmat: { name: 'GMAT', lang: '', min: 205, max: 805, step: 10, strong: 40, years: 5 },
+} as const satisfies Record<string, TestInfo>;
+export type TestKey = keyof typeof TEST_LIST;
+export const TESTS: Readonly<Record<TestKey, TestInfo>> = TEST_LIST;
 const CEFR = ['', 'A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
+/** 3 → 'B1' */
+export const levelName = (n: number) => CEFR[n] ?? '';
 const isCefr = (test: TestKey) => test.startsWith('cefr_');
 /** 'nemis tili', 'немецкий', 'German' */
 const cefrLang = (test: TestKey, lang: Lang) => `${nameOf(TEACH_LANGS[TESTS[test].lang as TeachLang], lang)}${lang === 'uz' ? ' tili' : ''}`;
 const capital = (s: string) => s[0].toUpperCase() + s.slice(1);
 /** 'IELTS', 'CEFR (nemis tili)' */
 export const testName = (test: TestKey, lang: Lang) => (isCefr(test) ? `CEFR (${cefrLang(test, lang)})` : TESTS[test].name);
-/** '6.5', '4', 'B2' */
-export const scoreText = (test: TestKey, score: number) => (isCefr(test) ? (CEFR[score] ?? String(score)) : TESTS[test].step < 1 ? score.toFixed(1) : String(score));
-/** 'IELTS 6.5', 'TOPIK 4', 'Nemis tili B2' — how a result is written. */
-export const testLabel = (test: TestKey, score: number, lang: Lang) => `${isCefr(test) ? capital(cefrLang(test, lang)) : TESTS[test].name} ${scoreText(test, score)}`;
+/** '6.5', '4', 'B2', 'N3' */
+export const scoreText = (test: TestKey, score: number) =>
+  isCefr(test) ? (CEFR[score] ?? String(score)) : test === 'jlpt' ? `N${6 - score}` : test === 'dsh' ? `DSH-${score}` : TESTS[test].step < 1 ? score.toFixed(1) : String(score);
+/** 'IELTS 6.5', 'TOPIK 4', 'Nemis tili B2', 'DSH-2' — how a result is written. */
+export const testLabel = (test: TestKey, score: number, lang: Lang) =>
+  test === 'dsh' ? scoreText(test, score) : `${isCefr(test) ? capital(cefrLang(test, lang)) : TESTS[test].name} ${scoreText(test, score)}`;
 
 /**
  * Documents a university may ask for. `by: 'staff'` ones are filled in by our staff.
@@ -171,6 +275,7 @@ export const DOC_TYPES = {
   uni_transcript: { by: 'student', parts: true, names: ['Universitet baholari ilovasi', 'Приложение к диплому', 'University transcript'] },
   enrollment: { by: 'student', parts: true, names: ["O'qish joyidan ma'lumotnoma", 'Справка с места учёбы', 'Enrolment certificate'] },
   language_cert: { by: 'student', parts: false, names: ['Til sertifikati', 'Языковой сертификат', 'Language certificate'] },
+  moi: { by: 'student', parts: false, names: ["O'qish qaysi tilda bo'lgani haqida ma'lumotnoma (MOI)", 'Справка о языке обучения (MOI)', 'Medium of instruction letter (MOI)'] },
   motivation: { by: 'student', parts: false, names: ["Motivatsion xat va o'quv reja", 'Мотивационное письмо и план учёбы', 'Personal statement and study plan'] },
   recommendation: { by: 'student', parts: false, names: ['Tavsiyanoma', 'Рекомендательное письмо', 'Recommendation letter'] },
   cv: { by: 'student', parts: false, names: ['Rezyume (CV)', 'Резюме (CV)', 'CV'] },

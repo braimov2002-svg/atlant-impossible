@@ -1,6 +1,6 @@
 // What students tell about themselves. The screens save by themselves while they type.
 import { Hono } from 'hono';
-import { certEnds } from '../../shared/match';
+import { certEnds } from '../../shared/rounds';
 import { cleanProfile, completeness, profileProblems, type Profile } from '../../shared/profile';
 import type { ProfileInfo } from '../../shared/types';
 import { studentOnly } from '../auth';

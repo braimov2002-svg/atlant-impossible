@@ -8,6 +8,7 @@ import type { Dashboard, LogAction, StudentDetail, StudentRow, Thread } from '..
 import { inCare, logAccess, logLook, needStudent, openable, visible } from '../access';
 import { appRows } from '../apps';
 import { staffOnly } from '../auth';
+import { queueStmt } from '../catalog';
 import { all, bad, body, first, paramId, stmt, text, type Ctx, type Env, type P, type User } from '../db';
 import { readProfile } from '../profiles';
 import { docsOf } from './documents';
@@ -82,8 +83,8 @@ app.get('/queue', async (c) => {
   const unis = words.length
     ? await all<{ id: number; names: string }>(
         db,
-        `SELECT id, json_extract(data, '$.name') || ' ' || coalesce(json_extract(data, '$.name_local'), '') || ' ' || coalesce(json_extract(data, '$.aliases'), '') AS names
-           FROM universities WHERE id IN (SELECT university_id FROM applications WHERE status != 'draft')`,
+        `SELECT id, name || ' ' || name_local || ' ' || aliases AS names
+           FROM institutions WHERE id IN (SELECT university_id FROM applications WHERE status != 'draft')`,
       )
     : [];
   const folded = unis.map((n) => ({ id: n.id, names: fold(n.names) }));
@@ -129,7 +130,7 @@ app.get('/dashboard', async (c) => {
   const months = monthsTo(today);
   const [may, open] = [openable(me, true), openable(me)];
   const see = visible(me);
-  const [urgent, [work, rest, stale, closing]] = await Promise.all([
+  const [urgent, [work, rest, data, closing]] = await Promise.all([
     firstRows(c, 'applications a', `${WORK} AND ${may.sql}`, may.params, SOONEST, 10),
     db.batch([
       // All applications in one go, each of them read once. Each counts in the month it was sent and in the month of the answer.
@@ -153,7 +154,7 @@ app.get('/dashboard', async (c) => {
                   WHERE l.handled_at IS NULL AND l.body != '' AND ${see.sql} AND (a.id IS NULL OR ${open.sql})) AS letters`,
         ...see.params, ...see.params, ...open.params,
       ),
-      stmt(db, `SELECT id, json_extract(data, '$.name') AS name, checked_at FROM universities WHERE active = 1 AND checked_at < ? ORDER BY checked_at, id`, addDays(today, -90)),
+      queueStmt(db),
       stmt(
         db,
         `SELECT a.id, json_extract(a.uni, '$.name') AS university, json_extract(a.uni, '$.slug') AS slug, u.name AS student, a.status, a.send_by, a.close_on, a.close_sure
@@ -170,7 +171,7 @@ app.get('/dashboard', async (c) => {
     urgent,
     counts: { waiting, late, fix, at_university, accepted, requests, threads, letters },
     students,
-    stale: stale.results as Dashboard['stale'],
+    data: data.results[0] as Dashboard['data'],
     closing: (closing.results as Dashboard['closing']).map((x) => ({ ...x, close_sure: !!x.close_sure })),
     results: months.map((month) => {
       const [sent, taken, rejected] = JSON.parse(by[month]) as number[];

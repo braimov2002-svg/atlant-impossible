@@ -10,6 +10,7 @@ import admin from './routes/admin';
 import applications from './routes/applications';
 import auth from './routes/auth';
 import catalog from './routes/catalog';
+import data from './routes/data';
 import documents from './routes/documents';
 import favorites from './routes/favorites';
 import files from './routes/files';
@@ -19,7 +20,6 @@ import notifications from './routes/notifications';
 import profile from './routes/profile';
 import requests, { staffRequests } from './routes/requests';
 import staff from './routes/staff';
-import universities, { staffUniversities } from './routes/universities';
 
 export const app = new Hono<Env>().basePath('/api');
 
@@ -41,7 +41,7 @@ app.use('/admin/*', async (c, next) => {
   await next();
 });
 
-// Open to everyone: signing in, and the list of universities (GET /catalog).
+// Open to everyone: signing in, and the catalog (/catalog/notify asks for a student itself).
 app.route('/auth', auth);
 app.route('/catalog', catalog);
 
@@ -55,9 +55,8 @@ app.route('/favorites', favorites);
 app.route('/requests', requests);
 app.route('/messages', messages);
 app.route('/staff/requests', staffRequests);
-app.route('/staff/universities', staffUniversities);
+app.route('/data', data);
 app.route('/staff', staff);
-app.route('/admin', universities); // /admin/universities, /admin/catalog
 app.route('/admin', admin);
 app.route('/', letters);
 app.route('/', notifications);

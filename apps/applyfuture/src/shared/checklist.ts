@@ -1,8 +1,8 @@
 // The documents one application needs, and which of them the student already has.
-import type { DocNeed, Program } from './catalog.ts';
-import { hasBachelor } from './match.ts';
+import { certNeeded, certsFor, type DocNeed, type Program } from './catalog.ts';
 import { DOC_TYPES, isUpper, TESTS, type DocType, type TeachLang, type TestKey, type Text3 } from './names.ts';
 import type { Profile } from './profile.ts';
+import { hasBachelor } from './rounds.ts';
 
 /** A paper has up to three parts, each its own file: the scan, its apostille, its translation. */
 export const PARTS = ['main', 'apostille', 'translation'] as const;
@@ -72,22 +72,28 @@ const BASICS = {
   uni: ['passport', 'uni_diploma', 'uni_transcript'],
 } satisfies Record<string, DocType[]>;
 
-export function needsOf(program: Pick<Program, 'docs' | 'level' | 'tests' | 'tests_required'>, profile: Profile): Need[] {
+/** The papers for one application. `program` is as it is for this person (`programFor`). */
+export function needsOf(program: Pick<Program, 'docs' | 'level' | 'routes'>, profile: Profile): Need[] {
   const upper = isUpper(program.level);
   // Where the published list is short or missing, nobody gets by without the basics; staff will add the rest.
   const basics = BASICS[upper ? 'uni' : 'school'].filter((type) => !program.docs.some((d) => d.type === type));
   const usual = new Set<DocType>([...basics, ...(program.docs.length ? [] : (['photo'] as const))]);
   const docs: DocNeed[] = [...[...usual].map((type) => ({ type, required: true })), ...program.docs];
 
+  const exams = certsFor(program);
+  const must = certNeeded(program);
+  const passed = exams.filter((t) => profile.certs.some((c) => c.test === t.test && c.score >= t.min));
+  const tests = (passed.length ? passed : exams).map((t) => t.test);
   const cert = docs.findIndex((d) => d.type === 'language_cert');
-  if (cert >= 0) docs[cert] = { ...docs[cert], required: docs[cert].required && program.tests_required !== false };
-  // Whoever is refused without a certificate is told to bring it.
-  else if (program.tests_required || (program.tests.length && program.tests_required !== false)) {
+  // Where there are other ways than a certificate, one can do without it.
+  if (cert >= 0) docs[cert] = { ...docs[cert], required: docs[cert].required && must !== false };
+  else if (must) {
     docs.push({ type: 'language_cert', required: true });
-    if (!program.tests_required) usual.add('language_cert');
+    usual.add('language_cert');
   }
-  const passed = program.tests.filter((t) => profile.certs.some((c) => c.test === t.test && c.score >= t.min));
-  const tests = (passed.length ? passed : program.tests).map((t) => t.test);
+  // Whoever goes by the language of their last studies brings the letter that says so.
+  const { studied_in } = profile.extra;
+  if (!passed.length && studied_in && !docs.some((d) => d.type === 'moi') && program.routes.some((r) => r.kind === 'moi' && r.lang === studied_in)) docs.push({ type: 'moi', required: true });
 
   // Someone still studying has no diploma: a certificate from the school now, the diploma after graduation.
   const study = upper ? profile.uni : profile.school;

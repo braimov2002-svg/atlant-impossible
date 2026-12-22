@@ -1,7 +1,7 @@
 // Invented people and their papers, for the demo (demo.mjs) and the browser tests (test/browser).
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { isOpen } from '../src/shared/match.ts';
+import { isOpen } from '../src/shared/rounds.ts';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 
@@ -33,9 +33,10 @@ export const profileOf = (surname, given, over = {}) => ({
     phone: '+998901234567', telegram: 'namuna', region: 'Toshkent shahri', address: 'Tashkent, Chilonzor 5, 12',
   },
   family: { father_name: `${surname.replace(/A$/, '')} ALISHER`, father_job: 'Muhandis', mother_name: `${surname} NODIRA`, mother_job: "O'qituvchi", father_phone: '+998901234568', mother_phone: '', sponsor: 'parents' },
-  school: { name: 'School No. 17', city: 'Tashkent', end_year: 2026, years: 11, finished: true, grade: 4.6, scale: '5' },
+  school: { kind: 'school', name: 'School No. 17', city: 'Tashkent', end_year: 2026, years: 11, finished: true, grade: 4.6, scale: '5' },
   certs: [{ test: 'ielts', score: 6.5, date: '2026-10-10', number: '26UZ001234' }],
   goals: { level: 'bachelor', countries: ['KR'], fields: ['it', 'business'], teach: ['en'], budget: 6000, term: '' },
+  extra: { citizenship: 'UZ', parents: 'same' },
   ...over,
 });
 
@@ -55,11 +56,11 @@ export async function hands(who, id, name) {
     await sends(who, { type: i.type, part: i.part, ...(i.langs ? { lang: i.langs[0] } : {}), file: i.type === 'photo' ? photo() : pdf(`${i.type.replaceAll('_', ' ')}${i.part === 'main' ? '' : ` (${i.part})`}`, name) });
   }
 }
-/** Universities with an open programme of this level, Korean ones first. */
+/** Open programmes of this level, one of each university first, Korean ones before the others. */
 export function openPlaces(universities, level = 'bachelor') {
   const today = new Date().toISOString().slice(0, 10);
   const open = (p) => p.intakes.some((n) => isOpen(n, today));
   return universities
-    .flatMap((u) => u.programs.filter((p) => p.level === level && open(p)).slice(0, 1).map((p) => ({ university_id: u.id, slug: u.slug, name: u.name, program_code: p.code, country: u.country })))
-    .sort((a, b) => (a.country === 'KR' ? 0 : 1) - (b.country === 'KR' ? 0 : 1));
+    .flatMap((u) => u.programs.filter((p) => p.level === level && open(p)).map((p, n) => ({ n, university_id: u.id, slug: u.slug, name: u.name, program_code: p.code, country: u.country })))
+    .sort((a, b) => a.n - b.n || (a.country === 'KR' ? 0 : 1) - (b.country === 'KR' ? 0 : 1));
 }

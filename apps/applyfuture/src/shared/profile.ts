@@ -3,8 +3,8 @@
 import { isDay, tashkentToday } from './dates.ts';
 import { CERTS_MAX } from './limits.ts';
 import {
-  COUNTRIES, FIELDS, isUpper, LEVELS, TEACH_LANGS, TESTS,
-  type Country, type Field, type Level, type Names, type TeachLang, type TestKey,
+  DOC_TYPES, FIELDS, isCountry, isUpper, LEVELS, SECTIONS, TEACH_LANGS, TESTS,
+  type Country, type DocType, type Field, type Level, type Names, type Section, type TeachLang, type TestKey,
 } from './names.ts';
 
 /** Grade scales. Uzbek 5-point marks run 1–5, so 5 → 100 %, 4 → 75 %, 3 → 50 %. */
@@ -12,12 +12,15 @@ export const SCALES = {
   '5': { min: 1, max: 5, names: ['5 ballik', '5-балльная', '5-point'] },
   '100': { min: 0, max: 100, names: ['100 ballik (foiz)', '100-балльная (проценты)', '100-point (percent)'] },
   '4': { min: 0, max: 4, names: ['GPA 4.0', 'GPA 4.0', 'GPA 4.0'] },
+  '4.3': { min: 0, max: 4.3, names: ['GPA 4.3', 'GPA 4.3', 'GPA 4.3'] },
   '4.5': { min: 0, max: 4.5, names: ['GPA 4.5', 'GPA 4.5', 'GPA 4.5'] },
   '10': { min: 0, max: 10, names: ['10 ballik', '10-балльная', '10-point'] },
+  '12': { min: 1, max: 12, names: ['12 ballik', '12-балльная', '12-point'] },
+  '20': { min: 0, max: 20, names: ['20 ballik', '20-балльная', '20-point'] },
 } as const satisfies Record<string, { min: number; max: number; names: Names }>;
 export type Scale = keyof typeof SCALES;
 /** As they are offered: first those of our schools. (An object puts keys that are whole numbers in an order of its own.) */
-export const SCALE_ORDER: Scale[] = ['5', '100', '4', '4.5', '10'];
+export const SCALE_ORDER: Scale[] = ['5', '100', '4', '4.3', '4.5', '10', '12', '20'];
 
 /** Null also for a mark the scale does not have: 87 out of 5 says nothing. */
 export function gradePercent(grade: number | null | undefined, scale: Scale): number | null {
@@ -52,6 +55,8 @@ export interface Family {
   sponsor: '' | 'parents' | 'self' | 'other';
 }
 export interface School {
+  /** What they finished or attend; it matters where the ordinary school certificate is not enough. */
+  kind: '' | 'school' | 'lyceum' | 'college';
   name: string;
   city: string;
   end_year: number | null;
@@ -73,6 +78,8 @@ export interface Uni {
 export interface Cert {
   test: TestKey;
   score: number;
+  /** The scores of its parts, as far as they are told. */
+  sections?: Partial<Record<Section, number>>;
   date: string;
   number: string;
 }
@@ -86,6 +93,33 @@ export interface Goals {
   /** Wanted start, 'YYYY-MM'. */
   term: string;
 }
+/** 0 – not at all, 1 – A1 … 6 – C2. */
+export type SelfLevel = 0 | 1 | 2 | 3 | 4 | 5 | 6;
+/** The questions of the questionnaire that may be answered with «I don't know». */
+export const QUESTIONS = ['citizenship', 'parents', 'education', 'end_year', 'grade', 'level', 'fields', 'countries', 'term', 'certs', 'levels', 'studied_in', 'interview', 'budget', 'grant', 'savings', 'ready', 'work', 'gap', 'birth'] as const;
+export type Question = (typeof QUESTIONS)[number];
+/** What else decides where one can go. Nothing told is not the same as «no»: then it is '' or null. */
+export interface Extra {
+  citizenship: Country | '';
+  /** Are both parents citizens of the same country? Some universities take only those whose parents are foreigners too. */
+  parents: '' | 'same' | 'other';
+  /** What they say of their own languages. Their word: it is never taken for a score. */
+  levels: Partial<Record<TeachLang, SelfLevel>>;
+  /** The languages they would take an interview in; []: in none. */
+  interview: TeachLang[] | null;
+  /** The language their last studies were in. */
+  studied_in: TeachLang | '';
+  /** Dollars they, or their parents, can show in a bank account. */
+  savings: number | null;
+  grant: '' | 'must' | 'nice' | 'no';
+  /** The papers they have already; []: none yet. */
+  ready: DocType[] | null;
+  work_years: number | null;
+  /** Years they have not studied since the last school; null: as the year they finished tells. */
+  gap_years: number | null;
+  /** Answered with «I don't know»: not asked again, and counted as not known. */
+  unsure: Question[];
+}
 export interface Profile {
   person: Person;
   family: Family;
@@ -95,6 +129,7 @@ export interface Profile {
   /** "I have no certificate yet": different from not having answered. */
   no_certs: boolean;
   goals: Goals;
+  extra: Extra;
 }
 
 export const emptyProfile = (): Profile => ({
@@ -103,11 +138,12 @@ export const emptyProfile = (): Profile => ({
     passport_issued: '', passport_expires: '', phone: '', telegram: '', region: '', address: '',
   },
   family: { father_name: '', father_job: '', father_phone: '', mother_name: '', mother_job: '', mother_phone: '', sponsor: '' },
-  school: { name: '', city: '', end_year: null, years: null, finished: null, grade: null, scale: '5' },
+  school: { kind: '', name: '', city: '', end_year: null, years: null, finished: null, grade: null, scale: '5' },
   uni: null,
   certs: [],
   no_certs: false,
   goals: { level: '', countries: [], fields: [], teach: [], budget: null, term: '' },
+  extra: { citizenship: '', parents: '', levels: {}, interview: null, studied_in: '', savings: null, grant: '', ready: null, work_years: null, gap_years: null, unsure: [] },
 });
 
 // --- cleaning ------------------------------------------------------------
@@ -164,6 +200,7 @@ const cleanFamily = (r: Raw): Family => ({
   sponsor: oneOf(r.sponsor, ['', 'parents', 'self', 'other'] as const, ''),
 });
 const cleanSchool = (r: Raw): School => ({
+  kind: oneOf(r.kind, ['', 'school', 'lyceum', 'college'] as const, ''),
   name: txt(r.name, 160),
   city: txt(r.city, 80),
   end_year: int(r.end_year),
@@ -181,19 +218,44 @@ const cleanUni = (r: Raw): Uni => ({
   grade: num(r.grade),
   scale: oneOf(r.scale, SCALE_ORDER, '100'),
 });
+function cleanSections(c: Raw): Pick<Cert, 'sections'> {
+  const max = TESTS[c.test as TestKey].section;
+  const given = obj(c.sections);
+  const list = max ? (Object.keys(SECTIONS) as Section[]).flatMap((k) => { const n = num(given[k]); return n !== null && n >= 0 && n <= max ? [[k, n] as const] : []; }) : [];
+  return list.length ? { sections: Object.fromEntries(list) } : {};
+}
 const cleanCerts = (v: unknown): Cert[] =>
   (Array.isArray(v) ? v : [])
     .map(obj)
     .filter((c) => typeof c.test === 'string' && Object.hasOwn(TESTS, c.test) && num(c.score) !== null)
     .slice(0, CERTS_MAX)
-    .map((c) => ({ test: c.test as TestKey, score: num(c.score)!, date: day(c.date), number: txt(c.number, 40) }));
+    .map((c) => ({ test: c.test as TestKey, score: num(c.score)!, ...cleanSections(c), date: day(c.date), number: txt(c.number, 40) }));
 const cleanGoals = (r: Raw): Goals => ({
   level: oneOf(r.level, ['', ...(Object.keys(LEVELS) as Level[])] as const, ''),
-  countries: some<Country>(r.countries, COUNTRIES),
+  countries: Array.isArray(r.countries) ? [...new Set(r.countries)].filter(isCountry).slice(0, 60) : [],
   fields: some<Field>(r.fields, FIELDS),
   teach: some<TeachLang>(r.teach, TEACH_LANGS),
   budget: num(r.budget) !== null && num(r.budget)! >= 0 ? num(r.budget) : null,
   term: /^20\d\d-(0[1-9]|1[0-2])$/.test(txt(r.term)) ? txt(r.term) : '',
+});
+
+/** 0 or more, with an end to it; null for anything else. */
+const upTo = (v: unknown, max: number) => {
+  const n = num(v);
+  return n !== null && n >= 0 && n <= max ? n : null;
+};
+const cleanExtra = (r: Raw): Extra => ({
+  citizenship: isCountry(r.citizenship) ? r.citizenship : '',
+  parents: oneOf(r.parents, ['', 'same', 'other'] as const, ''),
+  levels: Object.fromEntries(Object.entries(obj(r.levels)).filter(([k, v]) => Object.hasOwn(TEACH_LANGS, k) && Number.isInteger(v) && (v as number) >= 0 && (v as number) <= 6)) as Extra['levels'],
+  interview: Array.isArray(r.interview) ? some<TeachLang>(r.interview, TEACH_LANGS) : null,
+  studied_in: oneOf(r.studied_in, ['', ...(Object.keys(TEACH_LANGS) as TeachLang[])] as const, ''),
+  savings: upTo(r.savings, 1e8),
+  grant: oneOf(r.grant, ['', 'must', 'nice', 'no'] as const, ''),
+  ready: Array.isArray(r.ready) ? some<DocType>(r.ready, DOC_TYPES) : null,
+  work_years: upTo(r.work_years, 60),
+  gap_years: upTo(r.gap_years, 60),
+  unsure: Array.isArray(r.unsure) ? QUESTIONS.filter((q) => (r.unsure as unknown[]).includes(q)) : [],
 });
 
 /** Takes any input, returns a proper profile: `base` with the given sections changed. */
@@ -208,6 +270,7 @@ export function cleanProfile(input: unknown, base: Profile = emptyProfile()): Pr
     certs: r.certs === undefined ? base.certs : cleanCerts(r.certs),
     no_certs: r.certs !== undefined && cleanCerts(r.certs).length > 0 ? false : r.no_certs === undefined ? base.no_certs : r.no_certs === true,
     goals: r.goals === undefined ? base.goals : cleanGoals(over('goals')),
+    extra: r.extra === undefined ? base.extra : cleanExtra(over('extra')),
   };
 }
 
@@ -276,7 +339,7 @@ export function profileProblems(p: Profile, today = tashkentToday()): Record<str
 // --- how full it is ------------------------------------------------------
 
 const BASIC = [
-  'person.surname', 'person.given', 'person.birth_date', 'person.gender', 'person.passport_no', 'person.passport_expires', 'person.phone', 'person.address',
+  'person.surname', 'person.given', 'person.birth_date', 'person.gender', 'extra.citizenship', 'person.passport_no', 'person.passport_expires', 'person.phone', 'person.address',
   'school.name', 'school.end_year', 'school.grade',
 ] as const;
 /** Korean forms and the visa ask for both parents. */

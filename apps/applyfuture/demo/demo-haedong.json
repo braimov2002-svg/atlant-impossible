@@ -1,0 +1,265 @@
+{
+ "slug": "demo-haedong",
+ "name": "DEMO Haedong College",
+ "name_local": "데모해동대학",
+ "country": "KR",
+ "city": "Busan",
+ "kind": "private",
+ "type": "college",
+ "website": "https://demo-haedong.example/",
+ "aliases": [
+  "hedon",
+  "хэдон"
+ ],
+ "submit": "portal",
+ "demo": true,
+ "about": {
+  "en": "An invented college in Busan for trying ApplyFuture out.",
+  "uz": "ApplyFuture’ni sinash uchun o‘ylab topilgan Pusandagi kollej.",
+  "ru": "Вымышленный колледж в Пусане, чтобы опробовать ApplyFuture."
+ },
+ "sources": {
+  "guide": {
+   "url": "https://demo-haedong.example/international/admission",
+   "title": "International admission",
+   "kind": "official",
+   "language": "en",
+   "seen_at": "2026-12-20"
+  },
+  "register": {
+   "url": "https://register-kr.example/list",
+   "title": "DEMO register of recognised universities (Korea)",
+   "kind": "register",
+   "language": "en",
+   "seen_at": "2026-12-20"
+  }
+ },
+ "accreditations": [
+  {
+   "body": "DEMO Ministry of Education",
+   "valid_until": "2028-02-29",
+   "source": "register",
+   "quote": "Listed as recognised."
+  }
+ ],
+ "programs": [
+  {
+   "code": "bachelor-hospitality",
+   "level": "bachelor",
+   "name": {
+    "en": "Global Hospitality",
+    "uz": "Xalqaro mehmondo‘stlik",
+    "ru": "Международное гостеприимство"
+   },
+   "teach": [
+    "en"
+   ],
+   "fields": [
+    "hospitality",
+    "business"
+   ],
+   "months": 48,
+   "method": "email",
+   "apply_url": "https://demo-haedong.example/international/apply",
+   "source": "guide",
+   "quote": "Global Hospitality, taught in English",
+   "intakes": [
+    {
+     "term": "2027-03",
+     "opens": "2026-12-07",
+     "closes": "2027-01-22",
+     "source": "guide",
+     "quote": "Applications 2026-12-07 to 2027-01-22"
+    },
+    {
+     "term": "2027-09",
+     "opens": "2027-04-26",
+     "closes": "2027-06-11",
+     "source": "guide",
+     "quote": "Applications 2027-04-26 to 2027-06-11"
+    }
+   ],
+   "admission_requirements": [
+    {
+     "kind": "education",
+     "need": "school",
+     "expected": true,
+     "source": "guide",
+     "quote": "Education: school"
+    }
+   ],
+   "language_routes": [
+    {
+     "kind": "certificate",
+     "test": "ielts",
+     "min_total": 5,
+     "source": "guide",
+     "quote": "ielts 5 or higher"
+    },
+    {
+     "kind": "interview",
+     "language": "en",
+     "place": "online",
+     "source": "guide",
+     "quote": "or an online interview in English"
+    }
+   ],
+   "tuition_fees": [
+    {
+     "kind": "tuition",
+     "amount_min": 3100000,
+     "currency": "KRW",
+     "per": "semester",
+     "year": 2027,
+     "source": "guide",
+     "quote": "Tuition 3100000 KRW per semester"
+    },
+    {
+     "kind": "application",
+     "amount_min": 0,
+     "currency": "KRW",
+     "per": "once",
+     "source": "guide",
+     "quote": "There is no application fee."
+    }
+   ],
+   "scholarships": [
+    {
+     "name": {
+      "en": "30% off tuition for every international student",
+      "uz": "Har bir xorijiy talabaga kontraktning 30 foizi",
+      "ru": "30% оплаты каждому иностранному студенту"
+     },
+     "covers": "part",
+     "source": "guide",
+     "quote": "30% for all international students"
+    }
+   ],
+   "required_documents": [
+    {
+     "type": "passport",
+     "required": true,
+     "source": "guide",
+     "quote": "Required documents: passport"
+    },
+    {
+     "type": "photo",
+     "required": true,
+     "source": "guide",
+     "quote": "Required documents: photo"
+    },
+    {
+     "type": "school_diploma",
+     "required": true,
+     "source": "guide",
+     "quote": "Required documents: school diploma"
+    },
+    {
+     "type": "school_transcript",
+     "required": true,
+     "source": "guide",
+     "quote": "Required documents: school transcript"
+    }
+   ]
+  },
+  {
+   "code": "college-culinary",
+   "level": "college",
+   "name": {
+    "en": "Culinary Arts",
+    "uz": "Oshpazlik san’ati",
+    "ru": "Кулинарное искусство"
+   },
+   "teach": [
+    "ko"
+   ],
+   "fields": [
+    "hospitality"
+   ],
+   "months": 24,
+   "method": "email",
+   "apply_url": "https://demo-haedong.example/international/apply",
+   "source": "guide",
+   "quote": "Culinary Arts, taught in Korean",
+   "intakes": [
+    {
+     "term": "2027-03",
+     "opens": "2026-12-07",
+     "closes": "2027-01-22",
+     "source": "guide",
+     "quote": "Applications 2026-12-07 to 2027-01-22"
+    }
+   ],
+   "admission_requirements": [
+    {
+     "kind": "education",
+     "need": "school",
+     "expected": true,
+     "source": "guide",
+     "quote": "Education: school"
+    }
+   ],
+   "language_routes": [
+    {
+     "kind": "certificate",
+     "test": "topik",
+     "min_total": 2,
+     "source": "guide",
+     "quote": "topik 2 or higher"
+    },
+    {
+     "kind": "conditional",
+     "language": "ko",
+     "source": "guide",
+     "quote": "or completion of level 2 of our language course; admission is conditional until then"
+    }
+   ],
+   "tuition_fees": [
+    {
+     "kind": "tuition",
+     "amount_min": 2700000,
+     "currency": "KRW",
+     "per": "semester",
+     "year": 2027,
+     "source": "guide",
+     "quote": "Tuition 2700000 KRW per semester"
+    },
+    {
+     "kind": "application",
+     "amount_min": 0,
+     "currency": "KRW",
+     "per": "once",
+     "source": "guide",
+     "quote": "There is no application fee."
+    }
+   ],
+   "scholarships": [],
+   "required_documents": [
+    {
+     "type": "passport",
+     "required": true,
+     "source": "guide",
+     "quote": "Required documents: passport"
+    },
+    {
+     "type": "photo",
+     "required": true,
+     "source": "guide",
+     "quote": "Required documents: photo"
+    },
+    {
+     "type": "school_diploma",
+     "required": true,
+     "source": "guide",
+     "quote": "Required documents: school diploma"
+    },
+    {
+     "type": "school_transcript",
+     "required": true,
+     "source": "guide",
+     "quote": "Required documents: school transcript"
+    }
+   ]
+  }
+ ]
+}

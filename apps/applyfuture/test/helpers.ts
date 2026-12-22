@@ -129,11 +129,22 @@ export async function person(o: Parameters<typeof addUser>[0]): Promise<{ id: nu
   return { id, c: await signIn(id) };
 }
 
-/** Puts a university into the catalog; answers its id. */
+/**
+ * Puts a university students see into the catalog, with the document as it is given here; answers its id. Of the
+ * rows a document is put together from there is only what keeps it visible: tests of those go through /data.
+ */
 export async function addUniversity(over: Partial<University> = {}): Promise<number> {
   const u = university(over);
-  const res = await env.DB.prepare('INSERT INTO universities (slug, country, data, checked_at) VALUES (?, ?, ?, ?)').bind(u.slug, u.country, JSON.stringify(u), u.checked_at).run();
-  return res.meta.last_row_id;
+  const [{ meta }] = await env.DB.batch([
+    env.DB.prepare(
+      `INSERT INTO institutions (slug, country, name, name_local, city, kind, type, website, aliases, data, checked_at, state, active, data_rev)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, date('now', '+5 hours'), 'published', 1, 1)`,
+    ).bind(u.slug, u.country, u.name, u.name_local ?? '', u.city, u.kind, u.type, u.website, JSON.stringify(u.aliases), JSON.stringify(u)),
+    env.DB.prepare(`UPDATE countries SET state = 'open' WHERE code = ?`).bind(u.country),
+    env.DB.prepare(`INSERT INTO accreditations (institution_id, body, state, checked_at) SELECT id, 'Ministry', 'confirmed', date('now', '+5 hours') FROM institutions WHERE slug = ?`).bind(u.slug),
+    env.DB.prepare(`INSERT INTO programs (institution_id, code, state, checked_at) SELECT id, 'only-to-be-seen', 'confirmed', date('now', '+5 hours') FROM institutions WHERE slug = ?`).bind(u.slug),
+  ]);
+  return meta.last_row_id;
 }
 
 /** The smallest file that passes as a PDF, made `size` bytes long. */

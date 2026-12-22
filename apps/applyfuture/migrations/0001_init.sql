@@ -103,20 +103,366 @@ CREATE INDEX documents_file ON documents(file_id);
 CREATE INDEX documents_next ON documents(replaced_by) WHERE replaced_by IS NOT NULL;
 CREATE INDEX documents_expiry ON documents(expires_on) WHERE expires_on IS NOT NULL AND replaced_by IS NULL;
 
-CREATE TABLE universities (
-  id         INTEGER PRIMARY KEY AUTOINCREMENT,
-  slug       TEXT NOT NULL UNIQUE,
-  country    TEXT NOT NULL,
-  active     INTEGER NOT NULL DEFAULT 1,
-  data       TEXT NOT NULL,                            -- the catalog document (src/shared/catalog.ts)
-  checked_at TEXT NOT NULL,
-  edited_by  INTEGER REFERENCES users(id) ON DELETE SET NULL,  -- set: a new catalog file must not overwrite it
-  updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+-- --- the catalog ---------------------------------------------------------------
+-- What the official pages say, one fact in one row, each with its source, the day it was compared
+-- with it and by whom. Students read `institutions.data`, put together from the confirmed rows
+-- (src/shared/publish.ts). The columns are described in src/shared/facts.ts.
+
+-- A country is added, opened or hidden by the admin, without new code.
+CREATE TABLE countries (
+  code            TEXT PRIMARY KEY CHECK (length(code) = 2),
+  name_en         TEXT NOT NULL,
+  name_uz         TEXT NOT NULL,
+  name_ru         TEXT NOT NULL,
+  currency        TEXT NOT NULL,
+  time_zone       TEXT NOT NULL,                       -- of several the easternmost: a closing day ends there first
+  wave            INTEGER NOT NULL DEFAULT 4,
+  state           TEXT NOT NULL DEFAULT 'soon' CHECK (state IN ('soon', 'open', 'hidden')),
+  list_name       TEXT NOT NULL DEFAULT '',            -- the official list of recognised institutions …
+  list_url        TEXT NOT NULL DEFAULT '',
+  list_count      INTEGER,                             -- … and how many are on it: "M of N have been entered"
+  list_checked_at TEXT,
+  list_checked_by INTEGER REFERENCES users(id) ON DELETE SET NULL,
+  updated_at      TEXT NOT NULL DEFAULT (datetime('now'))
 );
+INSERT INTO countries (code, name_en, name_uz, name_ru, currency, time_zone, wave, state) VALUES
+  ('KR', 'South Korea', 'Janubiy Koreya', 'Южная Корея', 'KRW', 'Asia/Seoul', 1, 'open'),
+  ('DE', 'Germany', 'Germaniya', 'Германия', 'EUR', 'Europe/Berlin', 1, 'soon'),
+  ('IT', 'Italy', 'Italiya', 'Италия', 'EUR', 'Europe/Rome', 1, 'soon'),
+  ('CN', 'China', 'Xitoy', 'Китай', 'CNY', 'Asia/Shanghai', 2, 'soon'),
+  ('JP', 'Japan', 'Yaponiya', 'Япония', 'JPY', 'Asia/Tokyo', 2, 'soon'),
+  ('TR', 'Türkiye', 'Turkiya', 'Турция', 'TRY', 'Europe/Istanbul', 2, 'soon'),
+  ('PL', 'Poland', 'Polsha', 'Польша', 'PLN', 'Europe/Warsaw', 2, 'soon'),
+  ('HU', 'Hungary', 'Vengriya', 'Венгрия', 'HUF', 'Europe/Budapest', 2, 'soon'),
+  ('US', 'United States', 'AQSH', 'США', 'USD', 'America/New_York', 3, 'soon'),
+  ('CA', 'Canada', 'Kanada', 'Канада', 'CAD', 'America/St_Johns', 3, 'soon'),
+  ('GB', 'United Kingdom', 'Buyuk Britaniya', 'Великобритания', 'GBP', 'Europe/London', 3, 'soon'),
+  ('AU', 'Australia', 'Avstraliya', 'Австралия', 'AUD', 'Australia/Sydney', 3, 'soon'),
+  ('FR', 'France', 'Fransiya', 'Франция', 'EUR', 'Europe/Paris', 3, 'soon'),
+  ('SG', 'Singapore', 'Singapur', 'Сингапур', 'SGD', 'Asia/Singapore', 4, 'soon'),
+  ('MY', 'Malaysia', 'Malayziya', 'Малайзия', 'MYR', 'Asia/Kuala_Lumpur', 4, 'soon'),
+  ('AE', 'United Arab Emirates', 'BAA', 'ОАЭ', 'AED', 'Asia/Dubai', 4, 'soon'),
+  ('ES', 'Spain', 'Ispaniya', 'Испания', 'EUR', 'Europe/Madrid', 4, 'soon'),
+  ('NL', 'Netherlands', 'Niderlandiya', 'Нидерланды', 'EUR', 'Europe/Amsterdam', 4, 'soon'),
+  ('AT', 'Austria', 'Avstriya', 'Австрия', 'EUR', 'Europe/Vienna', 4, 'soon'),
+  ('CH', 'Switzerland', 'Shveytsariya', 'Швейцария', 'CHF', 'Europe/Zurich', 4, 'soon'),
+  ('SE', 'Sweden', 'Shvetsiya', 'Швеция', 'SEK', 'Europe/Stockholm', 4, 'soon'),
+  ('FI', 'Finland', 'Finlandiya', 'Финляндия', 'EUR', 'Europe/Helsinki', 4, 'soon'),
+  ('IE', 'Ireland', 'Irlandiya', 'Ирландия', 'EUR', 'Europe/Dublin', 4, 'soon'),
+  ('CZ', 'Czechia', 'Chexiya', 'Чехия', 'CZK', 'Europe/Prague', 4, 'soon'),
+  ('NZ', 'New Zealand', 'Yangi Zelandiya', 'Новая Зеландия', 'NZD', 'Pacific/Auckland', 4, 'soon');
+-- Those who asked to be told when a country opens.
+CREATE TABLE country_watch (
+  user_id    INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  country    TEXT NOT NULL REFERENCES countries(code) ON DELETE CASCADE,
+  created_at TEXT NOT NULL DEFAULT (datetime('now')),
+  PRIMARY KEY (user_id, country)
+);
+CREATE INDEX country_watch_country ON country_watch(country);
+
+CREATE TABLE institutions (
+  id           INTEGER PRIMARY KEY AUTOINCREMENT,
+  slug         TEXT NOT NULL UNIQUE,
+  country      TEXT NOT NULL REFERENCES countries(code),
+  name         TEXT NOT NULL,
+  name_local   TEXT NOT NULL DEFAULT '',
+  city         TEXT NOT NULL DEFAULT '',
+  kind         TEXT NOT NULL DEFAULT '' CHECK (kind IN ('', 'public', 'private')),
+  type         TEXT NOT NULL DEFAULT 'university' CHECK (type IN ('university', 'institute', 'college', 'language_school')),
+  website      TEXT NOT NULL DEFAULT '',
+  aliases      TEXT NOT NULL DEFAULT '[]',             -- JSON: other spellings people type
+  qs_rank      INTEGER,
+  qs_url       TEXT,                                   -- the page of the ranking where one can look it up
+  about        TEXT,                                   -- JSON, in three languages
+  submit       TEXT NOT NULL DEFAULT 'portal' CHECK (submit IN ('api', 'cabinet', 'portal')),
+  demo         INTEGER NOT NULL DEFAULT 0,             -- 1: made up for trying things out; every page says so
+  state        TEXT NOT NULL DEFAULT 'draft' CHECK (state IN ('draft', 'published', 'hidden')),
+  active       INTEGER NOT NULL DEFAULT 0,             -- 1: students see it. Published, its country open, its recognition confirmed and not run out
+  data         TEXT NOT NULL DEFAULT '{}',             -- what they see (University in src/shared/catalog.ts)
+  rev          INTEGER NOT NULL DEFAULT 1,             -- grows with every change of a row below …
+  data_rev     INTEGER NOT NULL DEFAULT 0,             -- … and this is the one `data` was put together from. (Growing old is no change: `data` tells the days.)
+  checked_at   TEXT,                                   -- the oldest check among what they see
+  updated_at   TEXT NOT NULL DEFAULT (datetime('now')),
+  published_at TEXT,
+  published_by INTEGER REFERENCES users(id) ON DELETE SET NULL
+);
+CREATE INDEX institutions_country ON institutions(country, state);
+
+-- The pages the facts are taken from. Only an official one can confirm anything.
+CREATE TABLE sources (
+  id             INTEGER PRIMARY KEY AUTOINCREMENT,
+  institution_id INTEGER REFERENCES institutions(id) ON DELETE CASCADE,  -- null: about the country
+  country        TEXT NOT NULL REFERENCES countries(code),
+  url            TEXT NOT NULL,
+  title          TEXT NOT NULL DEFAULT '',
+  kind           TEXT NOT NULL DEFAULT 'official' CHECK (kind IN ('official', 'register', 'portal', 'other')),
+  language       TEXT,
+  seen_at        TEXT,                                 -- the day the draft was taken from it
+  created_at     TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE UNIQUE INDEX sources_once ON sources(coalesce(institution_id, 0), country, url);
+
+CREATE TABLE accreditations (
+  id             INTEGER PRIMARY KEY AUTOINCREMENT,
+  institution_id INTEGER NOT NULL REFERENCES institutions(id) ON DELETE CASCADE,
+  body           TEXT NOT NULL,                        -- who recognises it
+  number         TEXT,
+  valid_from     TEXT,
+  valid_until    TEXT,
+  note           TEXT,                                 -- JSON, in three languages
+  source_id      INTEGER REFERENCES sources(id),
+  quote          TEXT NOT NULL DEFAULT '',             -- the words of the page
+  said           INTEGER NOT NULL DEFAULT 1,           -- 0: the page says nothing about it
+  state          TEXT NOT NULL DEFAULT 'draft' CHECK (state IN ('draft', 'confirmed', 'unknown', 'outdated')),
+  checked_at     TEXT,                                 -- the day a moderator compared it with the source …
+  checked_by     INTEGER REFERENCES users(id) ON DELETE SET NULL,
+  drafted_by     TEXT NOT NULL DEFAULT 'staff' CHECK (drafted_by IN ('ai', 'staff', 'institution')),
+  replaces_id    INTEGER,                              -- the confirmed row this draft would take the place of
+  updated_at     TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE INDEX accreditations_institution ON accreditations(institution_id);
+
+-- Confirming a programme says two things: this row is right, and nothing the page asks for is missing below.
+CREATE TABLE programs (
+  id             INTEGER PRIMARY KEY AUTOINCREMENT,
+  institution_id INTEGER NOT NULL REFERENCES institutions(id) ON DELETE CASCADE,
+  code           TEXT NOT NULL,
+  level          TEXT,
+  name           TEXT,                                 -- JSON, in three languages
+  teach          TEXT,                                 -- JSON: languages
+  fields         TEXT,                                 -- JSON
+  majors         TEXT,                                 -- JSON
+  months         INTEGER,
+  method         TEXT,
+  apply_url      TEXT,
+  note           TEXT,                                 -- JSON, in three languages
+  source_id      INTEGER REFERENCES sources(id),
+  quote          TEXT NOT NULL DEFAULT '',             -- the words of the page
+  said           INTEGER NOT NULL DEFAULT 1,           -- 0: the page says nothing about it
+  state          TEXT NOT NULL DEFAULT 'draft' CHECK (state IN ('draft', 'confirmed', 'unknown', 'outdated')),
+  checked_at     TEXT,                                 -- the day a moderator compared it with the source …
+  checked_by     INTEGER REFERENCES users(id) ON DELETE SET NULL,
+  drafted_by     TEXT NOT NULL DEFAULT 'staff' CHECK (drafted_by IN ('ai', 'staff', 'institution')),
+  replaces_id    INTEGER,                              -- the confirmed row this draft would take the place of
+  updated_at     TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE UNIQUE INDEX programs_code ON programs(institution_id, code) WHERE replaces_id IS NULL;
+
+-- Each hangs on a programme, and where it matters on one start and on one citizenship.
+CREATE TABLE intakes (
+  id             INTEGER PRIMARY KEY AUTOINCREMENT,
+  program_id     INTEGER NOT NULL REFERENCES programs(id) ON DELETE CASCADE,
+  opens          TEXT,
+  closes         TEXT,
+  docs_by        TEXT,                                 -- the papers themselves have to be there
+  result_on      TEXT,
+  starts_on      TEXT,
+  rolling        INTEGER NOT NULL DEFAULT 0,
+  soft           INTEGER NOT NULL DEFAULT 0,           -- the closing day is only recommended
+  term           TEXT NOT NULL DEFAULT '',             -- 'YYYY-MM': for this start only
+  citizenship    TEXT NOT NULL DEFAULT '',             -- for citizens of this country only
+  note           TEXT,                                 -- JSON, in three languages
+  source_id      INTEGER REFERENCES sources(id),
+  quote          TEXT NOT NULL DEFAULT '',             -- the words of the page
+  said           INTEGER NOT NULL DEFAULT 1,           -- 0: the page says nothing about it
+  state          TEXT NOT NULL DEFAULT 'draft' CHECK (state IN ('draft', 'confirmed', 'unknown', 'outdated')),
+  checked_at     TEXT,                                 -- the day a moderator compared it with the source …
+  checked_by     INTEGER REFERENCES users(id) ON DELETE SET NULL,
+  drafted_by     TEXT NOT NULL DEFAULT 'staff' CHECK (drafted_by IN ('ai', 'staff', 'institution')),
+  replaces_id    INTEGER,                              -- the confirmed row this draft would take the place of
+  updated_at     TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE INDEX intakes_program ON intakes(program_id);
+CREATE TABLE admission_requirements (
+  id             INTEGER PRIMARY KEY AUTOINCREMENT,
+  program_id     INTEGER NOT NULL REFERENCES programs(id) ON DELETE CASCADE,
+  kind           TEXT NOT NULL,
+  value          TEXT NOT NULL DEFAULT '{}',           -- JSON, by kind
+  mandatory      INTEGER NOT NULL DEFAULT 1,
+  term           TEXT NOT NULL DEFAULT '',             -- 'YYYY-MM': for this start only
+  citizenship    TEXT NOT NULL DEFAULT '',             -- for citizens of this country only
+  note           TEXT,                                 -- JSON, in three languages
+  source_id      INTEGER REFERENCES sources(id),
+  quote          TEXT NOT NULL DEFAULT '',             -- the words of the page
+  said           INTEGER NOT NULL DEFAULT 1,           -- 0: the page says nothing about it
+  state          TEXT NOT NULL DEFAULT 'draft' CHECK (state IN ('draft', 'confirmed', 'unknown', 'outdated')),
+  checked_at     TEXT,                                 -- the day a moderator compared it with the source …
+  checked_by     INTEGER REFERENCES users(id) ON DELETE SET NULL,
+  drafted_by     TEXT NOT NULL DEFAULT 'staff' CHECK (drafted_by IN ('ai', 'staff', 'institution')),
+  replaces_id    INTEGER,                              -- the confirmed row this draft would take the place of
+  updated_at     TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE INDEX admission_requirements_program ON admission_requirements(program_id);
+-- Any one of them is enough.
+CREATE TABLE language_routes (
+  id             INTEGER PRIMARY KEY AUTOINCREMENT,
+  program_id     INTEGER NOT NULL REFERENCES programs(id) ON DELETE CASCADE,
+  kind           TEXT NOT NULL,
+  test           TEXT,
+  min_total      REAL,
+  sections       TEXT,                                 -- JSON: lowest scores of single parts
+  language       TEXT,
+  value          TEXT NOT NULL DEFAULT '{}',           -- JSON, by kind
+  term           TEXT NOT NULL DEFAULT '',             -- 'YYYY-MM': for this start only
+  citizenship    TEXT NOT NULL DEFAULT '',             -- for citizens of this country only
+  note           TEXT,                                 -- JSON, in three languages
+  source_id      INTEGER REFERENCES sources(id),
+  quote          TEXT NOT NULL DEFAULT '',             -- the words of the page
+  said           INTEGER NOT NULL DEFAULT 1,           -- 0: the page says nothing about it
+  state          TEXT NOT NULL DEFAULT 'draft' CHECK (state IN ('draft', 'confirmed', 'unknown', 'outdated')),
+  checked_at     TEXT,                                 -- the day a moderator compared it with the source …
+  checked_by     INTEGER REFERENCES users(id) ON DELETE SET NULL,
+  drafted_by     TEXT NOT NULL DEFAULT 'staff' CHECK (drafted_by IN ('ai', 'staff', 'institution')),
+  replaces_id    INTEGER,                              -- the confirmed row this draft would take the place of
+  updated_at     TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE INDEX language_routes_program ON language_routes(program_id);
+CREATE TABLE tuition_fees (
+  id             INTEGER PRIMARY KEY AUTOINCREMENT,
+  program_id     INTEGER NOT NULL REFERENCES programs(id) ON DELETE CASCADE,
+  kind           TEXT NOT NULL,
+  amount_min     REAL,
+  amount_max     REAL,
+  currency       TEXT,
+  per            TEXT,
+  year           INTEGER,
+  term           TEXT NOT NULL DEFAULT '',             -- 'YYYY-MM': for this start only
+  citizenship    TEXT NOT NULL DEFAULT '',             -- for citizens of this country only
+  note           TEXT,                                 -- JSON, in three languages
+  source_id      INTEGER REFERENCES sources(id),
+  quote          TEXT NOT NULL DEFAULT '',             -- the words of the page
+  said           INTEGER NOT NULL DEFAULT 1,           -- 0: the page says nothing about it
+  state          TEXT NOT NULL DEFAULT 'draft' CHECK (state IN ('draft', 'confirmed', 'unknown', 'outdated')),
+  checked_at     TEXT,                                 -- the day a moderator compared it with the source …
+  checked_by     INTEGER REFERENCES users(id) ON DELETE SET NULL,
+  drafted_by     TEXT NOT NULL DEFAULT 'staff' CHECK (drafted_by IN ('ai', 'staff', 'institution')),
+  replaces_id    INTEGER,                              -- the confirmed row this draft would take the place of
+  updated_at     TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE INDEX tuition_fees_program ON tuition_fees(program_id);
+CREATE TABLE scholarships (
+  id             INTEGER PRIMARY KEY AUTOINCREMENT,
+  program_id     INTEGER NOT NULL REFERENCES programs(id) ON DELETE CASCADE,
+  name           TEXT,                                 -- JSON, in three languages
+  covers         TEXT,
+  term           TEXT NOT NULL DEFAULT '',             -- 'YYYY-MM': for this start only
+  citizenship    TEXT NOT NULL DEFAULT '',             -- for citizens of this country only
+  note           TEXT,                                 -- JSON, in three languages
+  source_id      INTEGER REFERENCES sources(id),
+  quote          TEXT NOT NULL DEFAULT '',             -- the words of the page
+  said           INTEGER NOT NULL DEFAULT 1,           -- 0: the page says nothing about it
+  state          TEXT NOT NULL DEFAULT 'draft' CHECK (state IN ('draft', 'confirmed', 'unknown', 'outdated')),
+  checked_at     TEXT,                                 -- the day a moderator compared it with the source …
+  checked_by     INTEGER REFERENCES users(id) ON DELETE SET NULL,
+  drafted_by     TEXT NOT NULL DEFAULT 'staff' CHECK (drafted_by IN ('ai', 'staff', 'institution')),
+  replaces_id    INTEGER,                              -- the confirmed row this draft would take the place of
+  updated_at     TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE INDEX scholarships_program ON scholarships(program_id);
+CREATE TABLE required_documents (
+  id             INTEGER PRIMARY KEY AUTOINCREMENT,
+  program_id     INTEGER NOT NULL REFERENCES programs(id) ON DELETE CASCADE,
+  type           TEXT NOT NULL,
+  required       INTEGER NOT NULL DEFAULT 1,
+  apostille      TEXT,                                 -- 'yes', 'after' (once admitted)
+  translate      TEXT,                                 -- JSON: any one of these languages
+  original       TEXT,                                 -- by post: 'yes', 'after'
+  later          INTEGER NOT NULL DEFAULT 0,
+  direct         INTEGER NOT NULL DEFAULT 0,           -- whoever writes it sends it themselves
+  term           TEXT NOT NULL DEFAULT '',             -- 'YYYY-MM': for this start only
+  citizenship    TEXT NOT NULL DEFAULT '',             -- for citizens of this country only
+  note           TEXT,                                 -- JSON, in three languages
+  source_id      INTEGER REFERENCES sources(id),
+  quote          TEXT NOT NULL DEFAULT '',             -- the words of the page
+  said           INTEGER NOT NULL DEFAULT 1,           -- 0: the page says nothing about it
+  state          TEXT NOT NULL DEFAULT 'draft' CHECK (state IN ('draft', 'confirmed', 'unknown', 'outdated')),
+  checked_at     TEXT,                                 -- the day a moderator compared it with the source …
+  checked_by     INTEGER REFERENCES users(id) ON DELETE SET NULL,
+  drafted_by     TEXT NOT NULL DEFAULT 'staff' CHECK (drafted_by IN ('ai', 'staff', 'institution')),
+  replaces_id    INTEGER,                              -- the confirmed row this draft would take the place of
+  updated_at     TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE INDEX required_documents_program ON required_documents(program_id);
+
+-- What the country asks for to let a student in: no requirement of an institution, and shown apart from those.
+CREATE TABLE country_visa_rules (
+  id             INTEGER PRIMARY KEY AUTOINCREMENT,
+  country        TEXT NOT NULL REFERENCES countries(code) ON DELETE CASCADE,
+  kind           TEXT NOT NULL,
+  levels         TEXT,                                 -- JSON; empty: all
+  amount         REAL,
+  currency       TEXT,
+  citizenship    TEXT NOT NULL DEFAULT '',             -- for citizens of this country only
+  note           TEXT,                                 -- JSON, in three languages
+  source_id      INTEGER REFERENCES sources(id),
+  quote          TEXT NOT NULL DEFAULT '',             -- the words of the page
+  said           INTEGER NOT NULL DEFAULT 1,           -- 0: the page says nothing about it
+  state          TEXT NOT NULL DEFAULT 'draft' CHECK (state IN ('draft', 'confirmed', 'unknown', 'outdated')),
+  checked_at     TEXT,                                 -- the day a moderator compared it with the source …
+  checked_by     INTEGER REFERENCES users(id) ON DELETE SET NULL,
+  drafted_by     TEXT NOT NULL DEFAULT 'staff' CHECK (drafted_by IN ('ai', 'staff', 'institution')),
+  replaces_id    INTEGER,                              -- the confirmed row this draft would take the place of
+  updated_at     TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE INDEX country_visa_rules_country ON country_visa_rules(country);
+
+-- What waits for a moderator, or has grown old; and beside each row at most one draft that would take its place.
+CREATE INDEX accreditations_state ON accreditations(state, checked_at);
+CREATE UNIQUE INDEX accreditations_beside ON accreditations(replaces_id) WHERE replaces_id IS NOT NULL;
+CREATE INDEX programs_state ON programs(state, checked_at);
+CREATE UNIQUE INDEX programs_beside ON programs(replaces_id) WHERE replaces_id IS NOT NULL;
+CREATE INDEX intakes_state ON intakes(state, checked_at);
+CREATE UNIQUE INDEX intakes_beside ON intakes(replaces_id) WHERE replaces_id IS NOT NULL;
+CREATE INDEX admission_requirements_state ON admission_requirements(state, checked_at);
+CREATE UNIQUE INDEX admission_requirements_beside ON admission_requirements(replaces_id) WHERE replaces_id IS NOT NULL;
+CREATE INDEX language_routes_state ON language_routes(state, checked_at);
+CREATE UNIQUE INDEX language_routes_beside ON language_routes(replaces_id) WHERE replaces_id IS NOT NULL;
+CREATE INDEX tuition_fees_state ON tuition_fees(state, checked_at);
+CREATE UNIQUE INDEX tuition_fees_beside ON tuition_fees(replaces_id) WHERE replaces_id IS NOT NULL;
+CREATE INDEX scholarships_state ON scholarships(state, checked_at);
+CREATE UNIQUE INDEX scholarships_beside ON scholarships(replaces_id) WHERE replaces_id IS NOT NULL;
+CREATE INDEX required_documents_state ON required_documents(state, checked_at);
+CREATE UNIQUE INDEX required_documents_beside ON required_documents(replaces_id) WHERE replaces_id IS NOT NULL;
+CREATE INDEX country_visa_rules_state ON country_visa_rules(state, checked_at);
+CREATE UNIQUE INDEX country_visa_rules_beside ON country_visa_rules(replaces_id) WHERE replaces_id IS NOT NULL;
+
+-- Everything anybody did to it: who opened which page, what stood there before, what stands there now.
+CREATE TABLE verification_log (
+  id             INTEGER PRIMARY KEY AUTOINCREMENT,
+  at             TEXT NOT NULL DEFAULT (datetime('now')),
+  user_id        INTEGER REFERENCES users(id) ON DELETE SET NULL,
+  country        TEXT,
+  institution_id INTEGER REFERENCES institutions(id) ON DELETE SET NULL,
+  table_name     TEXT NOT NULL,
+  row_id         INTEGER,
+  action         TEXT NOT NULL CHECK (action IN ('open', 'create', 'edit', 'confirm', 'unknown', 'outdate', 'delete', 'publish', 'hide', 'import', 'answer')),
+  source_id      INTEGER REFERENCES sources(id) ON DELETE SET NULL,
+  before         TEXT,                                 -- JSON
+  after          TEXT,                                 -- JSON
+  note           TEXT NOT NULL DEFAULT ''
+);
+CREATE INDEX verification_log_institution ON verification_log(institution_id, id);
+CREATE INDEX verification_log_open ON verification_log(user_id, source_id, at) WHERE action = 'open';
+
+-- "Something is wrong here", from the students.
+CREATE TABLE reports (
+  id             INTEGER PRIMARY KEY AUTOINCREMENT,
+  institution_id INTEGER NOT NULL REFERENCES institutions(id) ON DELETE CASCADE,
+  program_code   TEXT NOT NULL DEFAULT '',
+  part           TEXT NOT NULL DEFAULT 'other',
+  text           TEXT NOT NULL,
+  user_id        INTEGER REFERENCES users(id) ON DELETE SET NULL,
+  state          TEXT NOT NULL DEFAULT 'open' CHECK (state IN ('open', 'fixed', 'right')),
+  answer         TEXT NOT NULL DEFAULT '',
+  answered_by    INTEGER REFERENCES users(id) ON DELETE SET NULL,
+  answered_at    TEXT,
+  created_at     TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE INDEX reports_open ON reports(institution_id) WHERE state = 'open';
 
 CREATE TABLE favorites (
   user_id       INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-  university_id INTEGER NOT NULL REFERENCES universities(id) ON DELETE CASCADE,
+  university_id INTEGER NOT NULL REFERENCES institutions(id) ON DELETE CASCADE,
   created_at    TEXT NOT NULL DEFAULT (datetime('now')),
   PRIMARY KEY (user_id, university_id)
 );
@@ -130,7 +476,7 @@ CREATE TABLE requests (
   note          TEXT NOT NULL DEFAULT '',
   status        TEXT NOT NULL DEFAULT 'open' CHECK (status IN ('open', 'done', 'declined')),
   answer        TEXT NOT NULL DEFAULT '',
-  university_id INTEGER REFERENCES universities(id) ON DELETE SET NULL,
+  university_id INTEGER REFERENCES institutions(id) ON DELETE SET NULL,
   answered_by   INTEGER REFERENCES users(id) ON DELETE SET NULL,
   answered_at   TEXT,
   created_at    TEXT NOT NULL DEFAULT (datetime('now'))
@@ -141,7 +487,7 @@ CREATE INDEX requests_user ON requests(user_id);
 CREATE TABLE applications (
   id              INTEGER PRIMARY KEY AUTOINCREMENT,
   user_id         INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-  university_id   INTEGER NOT NULL REFERENCES universities(id),
+  university_id   INTEGER NOT NULL REFERENCES institutions(id),
   program_code    TEXT NOT NULL,
   term            TEXT NOT NULL DEFAULT '',            -- 'YYYY-MM'
   major           TEXT NOT NULL DEFAULT '',

@@ -1,7 +1,7 @@
 // Finding a university by the way a student in Uzbekistan types its name:
 // "yonsey", "Йонсей", "vusong", "우송", with a letter wrong here and there.
 import type { University } from './catalog.ts';
-import { COUNTRIES, type Country } from './names.ts';
+import { countryName, LANGS, type Country } from './names.ts';
 
 const CYRILLIC: Record<string, string> = {
   а: 'a', б: 'b', в: 'v', г: 'g', д: 'd', е: 'e', ё: 'yo', ж: 'j', з: 'z', и: 'i', й: 'y', к: 'k', л: 'l', м: 'm', н: 'n', о: 'o', п: 'p',
@@ -75,7 +75,7 @@ const wordsOf = (u: Findable) => {
     hit = {
       // Everyone writes "university" in their own language.
       names: [...words([u.name, u.name_local ?? '', u.slug, ...u.aliases].join(' ')), ...words('universitet университет universitеti')],
-      places: words([u.city, CITY_TOO[u.city] ?? '', ...(COUNTRIES[u.country]?.names ?? []), COUNTRY_TOO[u.country] ?? ''].join(' ')),
+      places: words([u.city, CITY_TOO[u.city] ?? '', ...LANGS.map((l) => countryName(u.country, l)), COUNTRY_TOO[u.country] ?? ''].join(' ')),
     };
     index.set(u, hit);
   }

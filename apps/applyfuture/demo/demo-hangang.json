@@ -1,0 +1,560 @@
+{
+ "slug": "demo-hangang",
+ "name": "DEMO Hangang University",
+ "name_local": "데모한강대학교",
+ "country": "KR",
+ "city": "Seoul",
+ "kind": "private",
+ "type": "university",
+ "website": "https://demo-hangang.example/",
+ "aliases": [
+  "hangan",
+  "xangan",
+  "ханган"
+ ],
+ "qs_rank": 420,
+ "qs_url": "https://demo-ranking.example/hangang",
+ "submit": "portal",
+ "demo": true,
+ "about": {
+  "en": "An invented university in Seoul for trying ApplyFuture out.",
+  "uz": "ApplyFuture’ni sinash uchun o‘ylab topilgan Seuldagi universitet.",
+  "ru": "Вымышленный университет в Сеуле, чтобы опробовать ApplyFuture."
+ },
+ "sources": {
+  "guide": {
+   "url": "https://demo-hangang.example/guide-2027",
+   "title": "Admission guide 2027",
+   "kind": "official",
+   "language": "en",
+   "seen_at": "2026-12-20"
+  },
+  "fees": {
+   "url": "https://demo-hangang.example/tuition",
+   "title": "Tuition fees",
+   "kind": "official",
+   "language": "en",
+   "seen_at": "2026-12-20"
+  },
+  "course": {
+   "url": "https://demo-hangang.example/language-course",
+   "title": "Korean language course",
+   "kind": "official",
+   "language": "en",
+   "seen_at": "2026-12-20"
+  },
+  "register": {
+   "url": "https://register-kr.example/list",
+   "title": "DEMO register of recognised universities (Korea)",
+   "kind": "register",
+   "language": "en",
+   "seen_at": "2026-12-20"
+  }
+ },
+ "accreditations": [
+  {
+   "body": "DEMO Ministry of Education",
+   "valid_until": "2028-02-29",
+   "source": "register",
+   "quote": "Listed as recognised."
+  }
+ ],
+ "programs": [
+  {
+   "code": "language-ko",
+   "level": "language",
+   "name": {
+    "en": "Korean language course",
+    "uz": "Koreys tili kursi",
+    "ru": "Курс корейского языка"
+   },
+   "teach": [
+    "ko"
+   ],
+   "fields": [
+    "languages"
+   ],
+   "months": 12,
+   "method": "portal",
+   "apply_url": "https://demo-hangang.example/apply-course",
+   "source": "course",
+   "quote": "Regular Korean language programme",
+   "intakes": [
+    {
+     "term": "2027-03",
+     "opens": "2026-12-01",
+     "closes": "2027-01-29",
+     "source": "course",
+     "quote": "Applications 2026-12-01 to 2027-01-29"
+    },
+    {
+     "term": "2027-06",
+     "opens": "2027-03-01",
+     "closes": "2027-04-23",
+     "source": "course",
+     "quote": "Applications 2027-03-01 to 2027-04-23"
+    }
+   ],
+   "admission_requirements": [
+    {
+     "kind": "education",
+     "need": "school",
+     "expected": true,
+     "source": "course",
+     "quote": "Education: school"
+    }
+   ],
+   "language_routes": [
+    {
+     "kind": "none",
+     "source": "course",
+     "quote": "No knowledge of Korean is required."
+    }
+   ],
+   "tuition_fees": [
+    {
+     "kind": "tuition",
+     "amount_min": 1700000,
+     "currency": "KRW",
+     "per": "term",
+     "year": 2027,
+     "source": "course",
+     "quote": "Tuition 1700000 KRW per term"
+    },
+    {
+     "kind": "application",
+     "amount_min": 60000,
+     "currency": "KRW",
+     "per": "once",
+     "source": "course",
+     "quote": "Application fee 60000 KRW"
+    }
+   ],
+   "scholarships": [],
+   "required_documents": [
+    {
+     "type": "passport",
+     "required": true,
+     "source": "course",
+     "quote": "Required documents: passport"
+    },
+    {
+     "type": "photo",
+     "required": true,
+     "source": "course",
+     "quote": "Required documents: photo"
+    },
+    {
+     "type": "school_diploma",
+     "required": true,
+     "source": "course",
+     "quote": "Required documents: school diploma"
+    },
+    {
+     "type": "school_transcript",
+     "required": true,
+     "source": "course",
+     "quote": "Required documents: school transcript"
+    }
+   ]
+  },
+  {
+   "code": "bachelor-ko",
+   "level": "bachelor",
+   "name": {
+    "en": "Bachelor's in Korean",
+    "uz": "Bakalavr, koreys tilida",
+    "ru": "Бакалавриат на корейском"
+   },
+   "teach": [
+    "ko"
+   ],
+   "fields": [
+    "business",
+    "it",
+    "humanities",
+    "social",
+    "media"
+   ],
+   "majors": [
+    "Business Administration",
+    "Computer Science",
+    "Korean Literature",
+    "Media"
+   ],
+   "months": 48,
+   "method": "portal",
+   "apply_url": "https://demo-hangang.example/apply",
+   "source": "guide",
+   "quote": "Undergraduate admission, Korean track",
+   "intakes": [
+    {
+     "term": "2027-03",
+     "opens": "2026-11-30",
+     "closes": "2027-01-15",
+     "result_on": "2027-02-05",
+     "starts_on": "2027-03-02",
+     "source": "guide",
+     "quote": "Applications 2026-11-30 to 2027-01-15"
+    },
+    {
+     "term": "2027-09",
+     "opens": "2027-04-12",
+     "closes": "2027-05-28",
+     "source": "guide",
+     "quote": "Applications 2027-04-12 to 2027-05-28"
+    }
+   ],
+   "admission_requirements": [
+    {
+     "kind": "education",
+     "need": "school",
+     "expected": true,
+     "source": "guide",
+     "quote": "Education: school"
+    },
+    {
+     "kind": "foreign",
+     "parents": true,
+     "source": "guide",
+     "quote": "Applicants and both of their parents must hold a foreign nationality."
+    },
+    {
+     "kind": "interview",
+     "mandatory": false,
+     "source": "guide",
+     "quote": "Some departments hold an interview."
+    }
+   ],
+   "language_routes": [
+    {
+     "kind": "certificate",
+     "test": "topik",
+     "min_total": 3,
+     "source": "guide",
+     "quote": "topik 3 or higher"
+    },
+    {
+     "kind": "own_exam",
+     "language": "ko",
+     "place": "online",
+     "source": "guide",
+     "quote": "Applicants without TOPIK may take the Korean test of the university."
+    }
+   ],
+   "tuition_fees": [
+    {
+     "kind": "tuition",
+     "amount_min": 3900000,
+     "currency": "KRW",
+     "per": "semester",
+     "year": 2027,
+     "amount_max": 5200000,
+     "source": "fees",
+     "quote": "Tuition 3900000 KRW per semester"
+    },
+    {
+     "kind": "application",
+     "amount_min": 100000,
+     "currency": "KRW",
+     "per": "once",
+     "source": "fees",
+     "quote": "Application fee 100000 KRW"
+    }
+   ],
+   "scholarships": [
+    {
+     "name": {
+      "en": "Half of the first semester for TOPIK 4 and above",
+      "uz": "TOPIK 4 va undan yuqori: birinchi semestrning yarmi",
+      "ru": "TOPIK 4 и выше: половина первого семестра"
+     },
+     "covers": "part",
+     "source": "fees",
+     "quote": "TOPIK 4 and above: 50% of tuition in the first semester"
+    }
+   ],
+   "required_documents": [
+    {
+     "type": "passport",
+     "required": true,
+     "source": "guide",
+     "quote": "Required documents: passport"
+    },
+    {
+     "type": "photo",
+     "required": true,
+     "source": "guide",
+     "quote": "Required documents: photo"
+    },
+    {
+     "type": "school_diploma",
+     "required": true,
+     "apostille": "yes",
+     "translate": [
+      "en",
+      "ko"
+     ],
+     "source": "guide",
+     "quote": "Required documents: school diploma"
+    },
+    {
+     "type": "school_transcript",
+     "required": true,
+     "source": "guide",
+     "quote": "Required documents: school transcript"
+    }
+   ]
+  },
+  {
+   "code": "bachelor-en",
+   "level": "bachelor",
+   "name": {
+    "en": "Bachelor's in English",
+    "uz": "Bakalavr, ingliz tilida",
+    "ru": "Бакалавриат на английском"
+   },
+   "teach": [
+    "en"
+   ],
+   "fields": [
+    "business",
+    "it"
+   ],
+   "majors": [
+    "Global Business",
+    "Software"
+   ],
+   "months": 48,
+   "method": "portal",
+   "apply_url": "https://demo-hangang.example/apply",
+   "source": "guide",
+   "quote": "Undergraduate admission, English track",
+   "intakes": [
+    {
+     "term": "2027-03",
+     "opens": "2026-11-30",
+     "closes": "2027-01-15",
+     "source": "guide",
+     "quote": "Applications 2026-11-30 to 2027-01-15"
+    },
+    {
+     "term": "2027-09",
+     "opens": "2027-04-12",
+     "closes": "2027-05-28",
+     "source": "guide",
+     "quote": "Applications 2027-04-12 to 2027-05-28"
+    }
+   ],
+   "admission_requirements": [
+    {
+     "kind": "education",
+     "need": "school",
+     "expected": true,
+     "source": "guide",
+     "quote": "Education: school"
+    },
+    {
+     "kind": "foreign",
+     "parents": true,
+     "source": "guide",
+     "quote": "Applicants and both of their parents must hold a foreign nationality."
+    },
+    {
+     "kind": "grade",
+     "on": {
+      "100": 70
+     },
+     "source": "guide",
+     "quote": "Average of at least 70 out of 100"
+    }
+   ],
+   "language_routes": [
+    {
+     "kind": "certificate",
+     "test": "ielts",
+     "min_total": 5.5,
+     "source": "guide",
+     "quote": "ielts 5.5 or higher"
+    },
+    {
+     "kind": "certificate",
+     "test": "toefl",
+     "min_total": 71,
+     "source": "guide",
+     "quote": "toefl 71 or higher"
+    }
+   ],
+   "tuition_fees": [
+    {
+     "kind": "tuition",
+     "amount_min": 4600000,
+     "currency": "KRW",
+     "per": "semester",
+     "year": 2027,
+     "source": "fees",
+     "quote": "Tuition 4600000 KRW per semester"
+    },
+    {
+     "kind": "application",
+     "amount_min": 100000,
+     "currency": "KRW",
+     "per": "once",
+     "source": "fees",
+     "quote": "Application fee 100000 KRW"
+    }
+   ],
+   "scholarships": [],
+   "required_documents": [
+    {
+     "type": "passport",
+     "required": true,
+     "source": "guide",
+     "quote": "Required documents: passport"
+    },
+    {
+     "type": "photo",
+     "required": true,
+     "source": "guide",
+     "quote": "Required documents: photo"
+    },
+    {
+     "type": "school_diploma",
+     "required": true,
+     "apostille": "yes",
+     "translate": [
+      "en",
+      "ko"
+     ],
+     "source": "guide",
+     "quote": "Required documents: school diploma"
+    },
+    {
+     "type": "school_transcript",
+     "required": true,
+     "source": "guide",
+     "quote": "Required documents: school transcript"
+    },
+    {
+     "type": "language_cert",
+     "required": true,
+     "source": "guide",
+     "quote": "Required documents: language cert"
+    }
+   ]
+  },
+  {
+   "code": "master-en",
+   "level": "master",
+   "name": {
+    "en": "Master's in English",
+    "uz": "Magistratura, ingliz tilida",
+    "ru": "Магистратура на английском"
+   },
+   "teach": [
+    "en"
+   ],
+   "fields": [
+    "business",
+    "it",
+    "engineering"
+   ],
+   "months": 24,
+   "method": "portal",
+   "apply_url": "https://demo-hangang.example/apply-grad",
+   "source": "guide",
+   "quote": "Graduate admission",
+   "intakes": [
+    {
+     "term": "2027-09",
+     "opens": "2027-04-01",
+     "closes": "2027-05-14",
+     "source": "guide",
+     "quote": "Applications 2027-04-01 to 2027-05-14"
+    }
+   ],
+   "admission_requirements": [
+    {
+     "kind": "education",
+     "need": "bachelor",
+     "expected": true,
+     "source": "guide",
+     "quote": "Education: bachelor"
+    },
+    {
+     "kind": "foreign",
+     "parents": true,
+     "source": "guide",
+     "quote": "Applicants and both of their parents must hold a foreign nationality."
+    }
+   ],
+   "language_routes": [
+    {
+     "kind": "certificate",
+     "test": "ielts",
+     "min_total": 6,
+     "source": "guide",
+     "quote": "ielts 6 or higher"
+    },
+    {
+     "kind": "moi",
+     "language": "en",
+     "source": "guide",
+     "quote": "or a letter that the previous degree was taught in English"
+    }
+   ],
+   "tuition_fees": [
+    {
+     "kind": "tuition",
+     "amount_min": 5400000,
+     "currency": "KRW",
+     "per": "semester",
+     "year": 2027,
+     "source": "fees",
+     "quote": "Tuition 5400000 KRW per semester"
+    },
+    {
+     "kind": "application",
+     "amount_min": 120000,
+     "currency": "KRW",
+     "per": "once",
+     "source": "fees",
+     "quote": "Application fee 120000 KRW"
+    }
+   ],
+   "scholarships": [],
+   "required_documents": [
+    {
+     "type": "passport",
+     "required": true,
+     "source": "guide",
+     "quote": "Required documents: passport"
+    },
+    {
+     "type": "photo",
+     "required": true,
+     "source": "guide",
+     "quote": "Required documents: photo"
+    },
+    {
+     "type": "uni_diploma",
+     "required": true,
+     "source": "guide",
+     "quote": "Required documents: uni diploma"
+    },
+    {
+     "type": "uni_transcript",
+     "required": true,
+     "source": "guide",
+     "quote": "Required documents: uni transcript"
+    },
+    {
+     "type": "motivation",
+     "required": true,
+     "source": "guide",
+     "quote": "Required documents: motivation"
+    }
+   ]
+  }
+ ]
+}

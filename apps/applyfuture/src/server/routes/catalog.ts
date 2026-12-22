@@ -1,38 +1,28 @@
+// The catalog as students read it, open to everybody. The head tells which countries there are, what is
+// searched and what is coming, and names every institution; the institutions themselves come by country.
 import { Hono } from 'hono';
+import type { CountryInfo } from '../../shared/catalog';
+import { fromColumns } from '../../shared/facts';
+import { compileVisa, type StoredSource } from '../../shared/publish';
+import { REPORT_PARTS, type CatalogHead, type NewReport, type Place } from '../../shared/types';
+import { limit } from '../access';
+import { callerKey, currentUser, signedIn, studentOnly } from '../auth';
+import type { FactDb } from '../catalog';
 import { sha256 } from '../crypto';
-import { all, first, type Env } from '../db';
+import { all, bad, body, first, longText, parse, run, stmt, text, type Ctx, type Env } from '../db';
+import { deliver, noticeStmt } from '../notices';
 import { DEFAULTS, getSettings } from '../settings';
 
 const app = new Hono<Env>();
 
 /**
- * All that the answer depends on, without opening a document. updated_at counts whole seconds:
- * as long as the second of the last change is running another one may follow unseen, so until
- * then no two answers get the same version. The numbers of our students are open to everybody: one
- * or two answers would tell how a certain person fared, and the app uses them only from safe_count on.
+ * An answer everybody gets, kept as long as this copy of the Worker lives and for as long as nothing it is made
+ * of changes. `state` is asked each time: one row that says how things stand. Its moments count whole seconds: as
+ * long as the second of the last change is running another one may follow unseen, so until then no two are the same.
  */
-const STATE = `
-  SELECT count(*) AS n, sum(active) AS shown, max(updated_at) AS changed,
-         CASE WHEN max(updated_at) >= datetime('now') THEN random() END AS fresh,
-         (SELECT json_group_object(key, value) FROM settings WHERE key IN ('rates', 'rates_on', 'rules')) AS settings,
-         (SELECT json_group_object(u.id || ':' || d.level, json_object('answers', d.answers, 'accepted', d.accepted)) FROM (
-            SELECT university_id, json_extract(program, '$.level') AS level, count(*) AS answers, sum(status <> 'rejected') AS accepted
-              FROM applications WHERE status IN ('accepted', 'enrolled', 'declined', 'rejected') GROUP BY 1, 2
-             HAVING count(*) >= max(3, coalesce((SELECT json_extract(value, '$.safe_count') FROM settings WHERE key = 'rules'), ${DEFAULTS.rules.safe_count}))) d
-            JOIN universities u ON u.id = d.university_id AND u.active = 1) AS stats
-    FROM universities`;
-
-/**
- * The last full answer, kept as long as this copy of the Worker lives. Reading and joining a
- * megabyte of documents takes about all of the 10 ms a request has; it must not happen for
- * every visitor.
- */
-let last = { version: '', body: new Uint8Array() };
-
-app.get('/', async (c) => {
-  const db = c.env.DB;
-  const state = (await first<{ stats: string }>(db, STATE))!;
-  // The defaults fill what the settings leave out, and a new release may bring other ones.
+const kept = new Map<string, { version: string; body: Uint8Array }>();
+const FRESH = (at: string) => `CASE WHEN ${at} >= datetime('now') THEN random() END`;
+async function answer(c: Ctx, key: string, state: object | null, make: (version: string) => Promise<BlobPart[]>) {
   const version = (await sha256(JSON.stringify([state, DEFAULTS]))).slice(0, 16);
   const etag = `"${version}"`;
   // Handed over with the answer: set on `c` they would go out with an error too, and browsers would keep it.
@@ -40,21 +30,108 @@ app.get('/', async (c) => {
   // A compressed answer comes back with the weak form, W/"…".
   const known = (c.req.header('if-none-match') ?? '').split(',').map((t) => t.trim().replace(/^W\//, ''));
   if (known.includes(etag)) return c.body(null, 304, headers);
+  let have = kept.get(key);
+  if (have?.version !== version) {
+    have = { version, body: new Uint8Array(await new Blob(await make(version)).arrayBuffer()) };
+    kept.delete(key);
+    kept.set(key, have);
+    // A few countries are enough to remember; the longest unused goes first.
+    if (kept.size > 6) kept.delete(kept.keys().next().value!);
+  }
+  return c.body(have.body as Uint8Array<ArrayBuffer>, 200, { ...headers, 'content-type': 'application/json' });
+}
 
-  if (last.version !== version) {
-    const [rows, { rates, rates_on, rules }] = await Promise.all([
-      all<{ id: number; data: string }>(db, `SELECT id, data FROM universities WHERE active = 1 ORDER BY country, json_extract(data, '$.name')`),
+const HEAD = `
+  SELECT (SELECT count(*) || ':' || max(updated_at) FROM countries) AS countries, (SELECT count(*) || ':' || sum(active) || ':' || max(updated_at) FROM institutions) AS places,
+         (SELECT count(*) || ':' || coalesce(max(updated_at), '') FROM country_visa_rules) AS visa, (SELECT ${FRESH(`max(updated_at)`)} FROM institutions) AS f1, (SELECT ${FRESH('max(updated_at)')} FROM countries) AS f2,
+         (SELECT ${FRESH('max(updated_at)')} FROM country_visa_rules) AS f3, (SELECT json_group_object(key, value) FROM settings WHERE key IN ('rates', 'rates_on', 'rules')) AS settings`;
+
+app.get('/', async (c) => {
+  const db = c.env.DB;
+  return answer(c, '', await first<object>(db, HEAD), async (version) => {
+    const [[countries, visa, sources, places], { rates, rates_on, rules }] = await Promise.all([
+      db.batch([
+        stmt(db, `SELECT * FROM countries WHERE state <> 'hidden' ORDER BY state = 'open' DESC, wave, name_en`),
+        stmt(db, `SELECT * FROM country_visa_rules WHERE state <> 'draft' ORDER BY id`),
+        stmt(db, 'SELECT id, country, url, title, kind FROM sources WHERE institution_id IS NULL'),
+        stmt(db, 'SELECT id, slug, name, name_local, aliases, city, country, kind, type FROM institutions WHERE active = 1 ORDER BY country, name COLLATE NOCASE'),
+      ]),
       getSettings(db),
     ]);
-    // Joined as they are: parsing and writing every document again would double the work. And as
-    // bytes: one long text of them all would cost a third more.
-    const rest = JSON.stringify({ version, rates, rates_on, rules }).slice(0, -1);
-    const text = new TextEncoder();
-    const parts = rows.flatMap((r, i) => [text.encode(`${i ? ',' : ''}{"id":${r.id},`), text.encode(r.data).subarray(1)]);
-    const body = new Blob([text.encode(`${rest},"stats":${state.stats},"universities":[`), ...parts, text.encode(']}')]);
-    last = { version, body: new Uint8Array(await body.arrayBuffer()) };
-  }
-  return c.body(last.body, 200, { ...headers, 'content-type': 'application/json' });
+    const unis = (places.results as (Omit<Place, 'aliases'> & { aliases: string })[]).map((p): Place => ({ ...p, aliases: parse<string[]>(p.aliases, []) }));
+    const head: CatalogHead = {
+      version, rates, rates_on, rules, places: unis,
+      countries: (countries.results as Record<string, string & number & null>[]).map((k): CountryInfo => ({
+        code: k.code, name: { uz: k.name_uz, ru: k.name_ru, en: k.name_en }, currency: k.currency as CountryInfo['currency'], zone: k.time_zone, state: k.state as unknown as CountryInfo['state'],
+        list: k.list_url && k.list_count !== null ? { name: k.list_name, url: k.list_url, count: k.list_count, at: k.list_checked_at ?? '' } : null,
+        entered: unis.filter((u) => u.country === k.code).length,
+        ...compileVisa(
+          (visa.results as FactDb[]).filter((r) => r.country === k.code).map((r) => ({ id: r.id, row: fromColumns('country_visa_rules', r), state: r.state, source_id: r.source_id, checked_at: r.checked_at, replaces_id: r.replaces_id })),
+          (sources.results as (StoredSource & { country: string })[]).filter((s) => s.country === k.code),
+        ),
+      })),
+    };
+    return [JSON.stringify(head)];
+  });
+});
+
+// --- "tell me when it opens" -----------------------------------------------------
+
+const watch = new Hono<Env>();
+watch.use(signedIn, studentOnly);
+watch.get('/', async (c) => c.json({ countries: (await all<{ country: string }>(c.env.DB, 'SELECT country FROM country_watch WHERE user_id = ? ORDER BY created_at', c.get('user').id)).map((r) => r.country) }));
+watch.put('/:country', async (c) => {
+  const res = await first(
+    c.env.DB, `INSERT INTO country_watch (user_id, country) SELECT ?, code FROM countries WHERE code = ? AND state = 'soon' ON CONFLICT DO UPDATE SET created_at = created_at RETURNING country`, c.get('user').id, c.req.param('country'),
+  );
+  if (!res) bad('not_found', 404);
+  return c.json({ ok: true });
+});
+watch.delete('/:country', async (c) => {
+  await run(c.env.DB, 'DELETE FROM country_watch WHERE user_id = ? AND country = ?', c.get('user').id, c.req.param('country'));
+  return c.json({ ok: true });
+});
+app.route('/notify', watch);
+
+// --- "something is wrong here" -----------------------------------------------------
+
+app.post('/reports', async (c) => {
+  const db = c.env.DB;
+  const b = (await body(c)) as Partial<Record<keyof NewReport, unknown>>;
+  if (!(REPORT_PARTS as readonly unknown[]).includes(b.part)) bad('invalid:part');
+  const words = longText(b.text, 1000);
+  if (words.length < 3) bad('required:text');
+  await limit(db, await callerKey(c, 'report'), 10, 24 * 60);
+  const place = await first<{ id: number; name: string }>(db, 'SELECT id, name FROM institutions WHERE slug = ? AND active = 1', text(b.university, 60));
+  if (!place) return bad('not_found', 404);
+  const me = await currentUser(c);
+  const staff = await all<{ id: number }>(db, `SELECT id FROM users WHERE active = 1 AND role IN ('staff', 'admin')`);
+  await db.batch([
+    stmt(db, 'INSERT INTO reports (institution_id, program_code, part, text, user_id) VALUES (?, ?, ?, ?, ?)', place.id, text(b.program, 60), b.part as string, words, me?.role === 'student' ? me.id : null),
+    // In the app only: a mail for each would let anybody fill our boxes.
+    ...staff.map((s) => noticeStmt(db, { to: s.id, kind: 'new_report', params: { uni: place.name, text: words.slice(0, 200) }, link: `/staff/data/reports`, mail: false })),
+  ]);
+  await deliver(c, staff.map((s) => s.id));
+  return c.json({ ok: true });
+});
+
+// --- one country -------------------------------------------------------------------
+
+app.get('/:country', async (c) => {
+  const db = c.env.DB;
+  const country = c.req.param('country');
+  const state = await first<{ state: string | null }>(
+    db, `SELECT k.state, count(i.id) || ':' || coalesce(sum(i.rev), 0) || ':' || coalesce(sum(i.data_rev), 0) || ':' || coalesce(max(i.updated_at), '') AS places, ${FRESH('max(i.updated_at)')} AS f1
+           FROM countries k LEFT JOIN institutions i ON i.country = k.code AND i.active = 1 WHERE k.code = ? AND k.state <> 'hidden' GROUP BY k.code`,
+    country,
+  );
+  if (!state) return bad('not_found', 404);
+  return answer(c, country, { country, ...state }, async (version) => {
+    const rows = await all<{ id: number; data: string }>(db, 'SELECT id, data FROM institutions WHERE country = ? AND active = 1 ORDER BY name COLLATE NOCASE', country);
+    // Joined as they are, as bytes: parsing and writing every document again would double the work.
+    const utf8 = new TextEncoder();
+    return [`{"version":"${version}","universities":[`, ...rows.flatMap((r, i) => [`${i ? ',' : ''}{"id":${r.id},`, utf8.encode(r.data).subarray(1) as Uint8Array<ArrayBuffer>]), ']}'];
+  });
 });
 
 export default app;

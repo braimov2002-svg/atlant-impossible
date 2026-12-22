@@ -31,7 +31,7 @@ export async function readStudies(db: D1Database, userIds: number[]): Promise<Ma
   return out;
 }
 
-/** readyFrom() of shared/match.ts in SQL: the first month a student can begin, '' – any. It speaks of `s` (profiles); `level` is the programme's. */
+/** readyFrom() of shared/rounds.ts in SQL: the first month a student can begin, '' – any. It speaks of `s` (profiles); `level` is the programme's. */
 export const readySql = (level: string) => {
   const of = (path: string) => `json_extract(s.study, '$.${path}')`;
   return `coalesce(CASE WHEN ${of('uni.finished')} = 1 OR (${level} = 'master' AND ${of('uni.degree')} = 'master') THEN NULL

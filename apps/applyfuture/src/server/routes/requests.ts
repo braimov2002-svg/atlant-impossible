@@ -16,8 +16,8 @@ const rowsOf = (db: D1Database, seen: string, where: string, order: string, page
   all<Row>(
     db,
     `SELECT r.id, r.name, r.country, r.note, r.status, r.answer, r.created_at, r.answered_at, r.user_id, s.name AS student,
-            u.id AS uni_id, u.slug, json_extract(u.data, '$.name') AS uni
-       FROM requests r JOIN users s ON s.id = r.user_id LEFT JOIN universities u ON u.id = r.university_id AND ${seen}
+            u.id AS uni_id, u.slug, u.name AS uni
+       FROM requests r JOIN users s ON s.id = r.user_id LEFT JOIN institutions u ON u.id = r.university_id AND ${seen}
       WHERE ${where} ORDER BY ${order} LIMIT ${ROWS + 1} OFFSET ${(page - 1) * ROWS}`,
     ...params,
   );
@@ -104,7 +104,7 @@ staffRequests.post('/:id', async (c) => {
   const r = await first<{ user_id: number; name: string; uni_id: number | null; slug: string }>(
     db,
     `SELECT r.user_id, r.name, u.id AS uni_id, u.slug
-       FROM requests r LEFT JOIN universities u ON u.id = ? AND u.active = 1 WHERE r.id = ?`,
+       FROM requests r LEFT JOIN institutions u ON u.id = ? AND u.active = 1 WHERE r.id = ?`,
     link ? Number(b.university_id) || 0 : 0, id,
   );
   if (!r) return bad('not_found', 404);

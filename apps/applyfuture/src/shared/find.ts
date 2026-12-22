@@ -1,0 +1,183 @@
+// The search: every programme of the catalog against one person's answers, then what they want to
+// see of it. Nobody comes back with nothing: where a and b are empty it says which filter keeps how
+// many programmes away, and what one certificate would open.
+import { applicationFee, isSolid, type Program, type RouteKind } from './catalog.ts';
+import { daysBetween, todayIn } from './dates.ts';
+import { effortOf, judgeAll, type Check, type Group, type Judged } from './judge.ts';
+import { TESTS, type Country, type Field, type Level, type TeachLang, type TestKey } from './names.ts';
+import type { Profile, Question } from './profile.ts';
+import { closeOf, inUsd, isOpen, yearlyUsd } from './rounds.ts';
+import { findUniversities } from './search.ts';
+import type { Catalog, CatalogUniversity } from './types.ts';
+
+/** One programme for one person. */
+export interface Found extends Judged {
+  university: CatalogUniversity;
+  /** As the catalog has it, for everybody. */
+  base: Program;
+  /** Dollars a year; null – no confirmed price. */
+  price: { min: number; max: number } | null;
+  /** Dollars to apply; null – not determined. */
+  fee: number | null;
+  /** Applications are taken today, for whichever start. */
+  open: boolean;
+  /** Until that closes, or until the start they aim for does; null – no such day. */
+  days: number | null;
+  effort: number;
+}
+
+export function findAll(c: Pick<Catalog, 'universities' | 'countries' | 'rates' | 'rules'>, profile: Profile, now = new Date()): Found[] {
+  const zones = new Map(c.countries.map((k) => [k.code, todayIn(k.zone, now)]));
+  return c.universities.flatMap((university) => {
+    const today = zones.get(university.country) ?? todayIn('Asia/Tashkent', now);
+    return judgeAll(university, profile, { rates: c.rates, rules: c.rules, today }).map((j, nth): Found => {
+      const fee = applicationFee(j.program);
+      const live = j.program.intakes
+        .filter((i) => isSolid(i.proof, today) && isOpen(i, today) && (i.open ? i.open <= today : !!i.rolling))
+        .sort((a, b) => (closeOf(a, today) ?? '9999').localeCompare(closeOf(b, today) ?? '9999'))[0];
+      const close = closeOf(live ?? j.intake, today);
+      return {
+        ...j, university, base: university.programs[nth], price: yearlyUsd(j.program, c.rates), fee: fee && (fee.amount === 0 ? 0 : inUsd(fee.amount, fee.currency, c.rates)),
+        open: !!live, days: close && close >= today ? daysBetween(today, close) : null, effort: effortOf(j, profile),
+      };
+    });
+  });
+}
+
+// --- what they want to see ---------------------------------------------------
+
+export interface Filter {
+  q: string;
+  countries: Country[];
+  city: string;
+  kind: '' | 'public' | 'private';
+  levels: Level[];
+  fields: Field[];
+  teach: TeachLang[];
+  /** Ways to show the language; any of them. */
+  ways: RouteKind[];
+  /** What an IELTS of this score opens. */
+  ielts: number | null;
+  /** It can be entered without an IELTS or another English certificate. */
+  no_ielts: boolean;
+  interview: boolean;
+  /** Dollars a year, at most. */
+  price: number | null;
+  grant: boolean;
+  /** now – applications are taken today; month – and they close within thirty days. */
+  open: '' | 'now' | 'month';
+  /** The start, 'YYYY-MM'. */
+  term: string;
+  /** Dollars to apply, at most; 0 – nothing. */
+  fee: number | null;
+  /** QS world ranking, at least as good as this. */
+  rank: number | null;
+}
+export type FilterKey = keyof Filter;
+export const NO_FILTER: Filter = {
+  q: '', countries: [], city: '', kind: '', levels: [], fields: [], teach: [], ways: [], ielts: null, no_ielts: false, interview: false, price: null, grant: false, open: '', term: '', fee: null, rank: null,
+};
+const isSet = (v: Filter[FilterKey]) => (Array.isArray(v) ? v.length > 0 : v !== '' && v !== null && v !== false);
+export const activeKeys = (f: Filter) => (Object.keys(NO_FILTER) as FilterKey[]).filter((k) => isSet(f[k]));
+
+/** What somebody has answered, as filters to begin with; they can take each one off. */
+export const wishesOf = (p: Profile): Filter => ({
+  ...NO_FILTER, countries: p.goals.countries, levels: p.goals.level ? [p.goals.level] : [], fields: p.goals.fields, teach: p.goals.teach, price: p.goals.budget, grant: p.extra.grant === 'must',
+});
+
+const ways = (x: Found) => x.program.routes.map((r) => r.kind);
+const english = (test: TestKey | undefined) => !!test && TESTS[test].lang === 'en';
+const RULES: { [K in FilterKey]: (x: Found, v: Filter[K], named: Set<number> | null) => boolean } = {
+  q: (x, _, named) => !named || named.has(x.university.id),
+  countries: (x, v) => v.includes(x.university.country),
+  city: (x, v) => x.university.city === v,
+  kind: (x, v) => x.university.kind === v,
+  levels: (x, v) => v.includes(x.program.level),
+  // What prepares for studies prepares for every subject.
+  fields: (x, v) => x.program.level === 'language' || x.program.level === 'foundation' || x.program.fields.some((f) => v.includes(f)),
+  teach: (x, v) => x.program.teach.some((l) => v.includes(l)),
+  ways: (x, v) => ways(x).some((k) => k !== 'any' && v.includes(k)),
+  ielts: (x, v) => x.program.routes.some((r) => r.kind === 'none' || (r.test === 'ielts' && r.min !== undefined && r.min <= v!)),
+  no_ielts: (x) => x.program.routes.some((r) => r.kind !== 'any' && !english(r.test)),
+  interview: (x) => ways(x).includes('interview'),
+  price: (x, v) => x.price !== null && x.price.min <= v!,
+  grant: (x) => x.program.grants.length > 0,
+  open: (x, v) => x.open && (v === 'now' || (x.days !== null && x.days <= 30)),
+  term: (x, v) => x.program.intakes.some((i) => i.term === v),
+  fee: (x, v) => x.fee !== null && x.fee <= v!,
+  rank: (x, v) => !!x.university.qs_rank && x.university.qs_rank <= v!,
+};
+
+/** Those a filter lets through; `without` leaves one of its conditions aside. */
+function through(all: Found[], f: Filter, without?: FilterKey): Found[] {
+  const on = activeKeys(f).filter((k) => k !== without);
+  const named = on.includes('q') ? new Set(findUniversities(f.q, [...new Map(all.map((x) => [x.university.id, x.university])).values()]).map((u) => u.id)) : null;
+  return all.filter((x) => on.every((k) => (RULES[k] as (x: Found, v: unknown, named: Set<number> | null) => boolean)(x, f[k], named)));
+}
+
+export interface Results {
+  groups: Record<Group, Found[]>;
+  total: number;
+}
+/** a and b: what closes first, then the cheaper. c: the shortest way first. */
+export function results(all: Found[], f: Filter): Results {
+  const list = through(all, f);
+  const soon = (x: Found) => x.days ?? 9999;
+  const cheap = (x: Found) => x.price?.min ?? 1e9;
+  const by = (g: Group) => list.filter((x) => x.group === g).sort((a, b) => (g === 'c' ? a.effort - b.effort : 0) || soon(a) - soon(b) || cheap(a) - cheap(b) || a.university.name.localeCompare(b.university.name));
+  return { groups: { a: by('a'), b: by('b'), c: by('c'), no: by('no') }, total: list.length };
+}
+
+export interface Relaxed {
+  key: FilterKey;
+  /** How many more there would be of each. */
+  a: number;
+  b: number;
+  c: number;
+}
+/** Which filter keeps how many programmes away; the one that helps most comes first. */
+export function relax(all: Found[], f: Filter): Relaxed[] {
+  const have = new Set(through(all, f));
+  return activeKeys(f)
+    .map((key): Relaxed => {
+      const more = through(all, f, key).filter((x) => !have.has(x));
+      const n = (g: Group) => more.filter((x) => x.group === g).length;
+      return { key, a: n('a'), b: n('b'), c: n('c') };
+    })
+    .filter((r) => r.a + r.b + r.c > 0)
+    .sort((x, y) => y.a + y.b - (x.a + x.b) || y.c - x.c);
+}
+
+export interface Unlock {
+  test: TestKey;
+  min: number;
+  /** How many programmes of group c this result alone would bring to a or b. */
+  count: number;
+}
+/** Where nothing but the certificate is missing: what each result would open. */
+export function unlocks(list: Found[]): Unlock[] {
+  const need = new Map<TestKey, number[]>();
+  for (const x of list) {
+    if (x.group !== 'c' || x.steps.length !== 1 || x.steps[0].kind !== 'certificate' || x.steps[0].checks[0].key !== 'language') continue;
+    const lang = x.checks.find((c) => c.key === 'language')!;
+    const own = new Map<TestKey, number>();
+    // Parts have scores of their own there: the total alone would not be enough.
+    for (const w of lang.ways ?? []) if (w.test && w.route === 'certificate' && w.state === 'lack' && !w.doubt && !w.parts) own.set(w.test, Math.min(own.get(w.test) ?? Infinity, w.need!));
+    for (const [test, min] of own) need.set(test, [...(need.get(test) ?? []), min]);
+  }
+  return [...need]
+    .flatMap(([test, mins]) => [...new Set(mins)].map((min) => ({ test, min, count: mins.filter((m) => m <= min).length })))
+    .sort((a, b) => b.count - a.count || a.min - b.min);
+}
+
+/** The answers that are missing, and for how many programmes each one matters. */
+export function openQuestions(list: Found[]): { question: Question; count: number }[] {
+  const n = new Map<Question, number>();
+  for (const x of list) for (const s of x.steps) if (s.question) n.set(s.question, (n.get(s.question) ?? 0) + 1);
+  return [...n].map(([question, count]) => ({ question, count })).sort((a, b) => b.count - a.count);
+}
+
+/** What speaks for it: the requirements that are met, the ones that say most first. */
+export const reasons = (j: Judged): Check[] =>
+  j.checks.filter((c) => !c.soft && (c.state === 'met' || c.state === 'way') && ['language', 'grade', 'education', 'funds', 'exam', 'window'].includes(c.key) && c.why !== 'after_course');
+export const lacking = (j: Judged): Check[] => j.checks.filter((c) => !c.soft && c.state !== 'met' && c.state !== 'way');

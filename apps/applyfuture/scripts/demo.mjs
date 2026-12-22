@@ -1,14 +1,15 @@
 // The whole app on this computer, filled with invented people: for trying things out
 // and for screenshots.
-//   node apps/applyfuture/scripts/demo.mjs [--port 8787] [--web 5173] [--dir <folder>] [--fresh] [--empty]
+//   node apps/applyfuture/scripts/demo.mjs [--port 8787] [--web 5173] [--dir <folder>] [--fresh] [--many] [--empty]
 // --port  the server's port;  --web  also starts the pages with live reload on this port
 // --dir   where the data live (default .wrangler/demo-<port>);  --fresh  starts anew
-// --empty only the admin and the catalog, no students
+// --many  twenty more invented institutions;  --empty  only the admin and the catalog, no students
 // Ctrl+C stops everything. Every person gets the password below.
 import { spawn, spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { demoFiles, enters, manyFiles, opens } from './invent.mjs';
 import { hands, openPlaces, profileOf as profile } from './people.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
@@ -48,7 +49,6 @@ const sql = (text) => {
   wrangler('d1', 'execute', 'applyfuture', '--local', ...state, '--yes', '--file', file);
 };
 wrangler('d1', 'migrations', 'apply', 'applyfuture', '--local', ...state);
-sql(run('node', ['scripts/seed-catalog.mjs', '--skip-bad']));
 
 const children = [];
 const start = (cmd, a, env = {}) => {
@@ -115,6 +115,11 @@ async function fill() {
   await admin('PUT', '/admin/settings', { org: { name: 'Namuna Study', phone: '+998901112233', telegram: 'namuna_study', email: 'info@example.com', address: "Toshkent, Navoiy ko'chasi 1", hours: { days: [1, 2, 3, 4, 5, 6], from: '09:00', to: '18:00' } } });
   const people = { password: PASSWORD, admin: 'admin@example.com' };
   const save = () => (writeFileSync(join(DIR, 'people.json'), JSON.stringify(people)), people);
+  await opens(admin);
+  // Not all of it is confirmed: something is left for whoever tries the data desk.
+  const waits = (f) => f.table === 'language_routes' && f.row.kind === 'interview';
+  for (const f of demoFiles()) await enters(admin, f, { leave: f.slug === 'demo-haedong' ? waits : undefined });
+  if (has('many')) for (const f of manyFiles()) await enters(admin, f);
   if (has('empty')) return save();
 
   const joins = async (email, name, role) => {
@@ -132,7 +137,7 @@ async function fill() {
     await b('POST', '/auth/register', { email, password: PASSWORD, name, lang: 'uz', consent: true });
     return b;
   };
-  const { universities } = await admin('GET', '/catalog');
+  const universities = (await Promise.all(['KR', 'DE', 'IT'].map((k) => admin('GET', `/catalog/${k}`)))).flatMap((x) => x.universities);
   const day = (n) => new Date(Date.now() + n * 86_400_000).toISOString().slice(0, 10);
   const STEPS = {
     submitted: [], preparing: ['preparing'], sent: ['preparing', 'sent'], review: ['preparing', 'sent', 'review'],

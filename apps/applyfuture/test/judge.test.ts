@@ -1,0 +1,434 @@
+// The rules that say who can apply now (a), on a condition (b), after a step (c), or not any more.
+import { describe, expect, it } from 'vitest';
+import type { Intake, Program, Proof, Requirement, Route } from '../src/shared/catalog';
+import { addDays } from '../src/shared/dates';
+import { doubtOf, judge, judgeAll, type Check, type CheckKey, type Setting } from '../src/shared/judge';
+import { cleanProfile, type Profile } from '../src/shared/profile';
+import { certEnds, DEFAULT_RULES } from '../src/shared/rounds';
+import { cert, intake, program, RATES, student, sure, TODAY, university } from './sample';
+
+const NOW = intake({ term: '2027-03', open: '2026-12-01', close: '2027-01-29', result: '2027-02-10', start: '2027-03-02' });
+const ALL = ['passport', 'photo', 'school_diploma', 'school_transcript', 'language_cert', 'uni_diploma', 'uni_transcript'];
+const me = (over: Record<string, unknown> = {}): Profile => {
+  const { extra, ...rest } = over;
+  return student({ goals: { level: 'bachelor' }, extra: { citizenship: 'UZ', parents: 'same', interview: [], ready: ALL, ...(extra as object) }, ...rest });
+};
+const set = (today = TODAY): Setting => ({ rates: RATES, rules: DEFAULT_RULES, today });
+const go = (p: Partial<Program> = {}, who: Profile = me(), today = TODAY) => judge(program({ intakes: [NOW], ...p }), university(), who, set(today));
+const check = (j: { checks: Check[] }, key: CheckKey) => j.checks.find((c) => c.key === key)!;
+const need = (n: Partial<Requirement>): Requirement => ({ proof: sure(), ...n }) as Requirement;
+const EDU = program().needs[0];
+const off = (state: Proof['state'], at = TODAY): Proof => ({ state, src: 0, at });
+
+describe('group a', () => {
+  it('everything confirmed, everything met, the doors open', () => {
+    const j = go();
+    expect(j.group).toBe('a');
+    expect(j.steps).toEqual([{ kind: 'apply', checks: [] }]);
+    expect(j.checks.map((c) => [c.key, c.state])).toEqual([['education', 'met'], ['language', 'met'], ['papers', 'met'], ['window', 'met'], ['complete', 'met'], ['accreditation', 'met']]);
+  });
+
+  it('papers that are still to be got come first, as long as there is time', () => {
+    const j = go({}, me({ extra: { ready: ['passport'] } }));
+    expect(j.group).toBe('a');
+    expect(j.steps.map((s) => s.kind)).toEqual(['papers', 'apply']);
+    expect(j.steps[0].docs).toEqual(['photo', 'school_diploma', 'school_transcript', 'language_cert']);
+    // Ten days before it closes nobody gets an apostille any more.
+    const late = go({}, me({ extra: { ready: ['passport'] } }), '2027-01-19');
+    expect([late.group, check(late, 'papers').why, late.steps[0].kind]).toEqual(['c', 'too_late', 'papers']);
+    expect(go({}, me({ extra: { ready: null } }), '2027-01-19').steps[0]).toMatchObject({ kind: 'tell', question: 'ready' });
+    expect(go({}, me(), '2027-01-19').group).toBe('a');
+  });
+
+  it.each([
+    ['the language', { routes: [cert('ielts', 5.5, { proof: off('outdated') })] }, 'language', 'old'],
+    ['the language, looked at seven months ago', { routes: [cert('ielts', 5.5, { proof: off('confirmed', '2026-05-20') })] }, 'language', 'old'],
+    ['the language, not compared yet', { routes: [{ kind: 'any', proof: off('unknown', '') }] }, 'language', 'unchecked'],
+    ['the language, not on the page', { routes: [{ kind: 'any', proof: off('unknown') }] }, 'language', 'unsaid'],
+    ['no way to show the language entered', { routes: [] }, 'language', 'unchecked'],
+    ['the education', { needs: [{ ...EDU, proof: off('outdated') }] }, 'education', 'old'],
+    ['no education entered', { needs: [] }, 'education', 'unsaid'],
+    ['an average nobody has compared', { needs: [EDU, need({ kind: 'grade', value: null, proof: off('unknown', '') })] }, 'grade', 'unchecked'],
+    ['money the page does not name', { needs: [EDU, need({ kind: 'funds', value: null, proof: off('unknown') })] }, 'funds', 'unsaid'],
+    ['the days', { intakes: [{ ...NOW, proof: off('outdated'), sure: false }] }, 'window', 'old'],
+    ['the list of papers', { docs: [{ type: 'passport', required: true, proof: off('outdated') }] }, 'papers', 'old'],
+    ['the programme as a whole', { checked: off('confirmed', '2026-05-20') }, 'complete', 'old'],
+    ['a programme with rows still waiting', { checked: off('unknown', '') }, 'complete', 'unchecked'],
+  ] as [string, Partial<Program>, CheckKey, string][])('never while something is in doubt: %s', (_, over, key, doubt) => {
+    const j = go(over);
+    expect(j.group).toBe('c');
+    expect(check(j, key)).toMatchObject({ state: 'ask', doubt });
+    expect(j.steps.some((s) => s.kind === 'ask_them' && s.checks.some((c) => c.key === key))).toBe(true);
+  });
+
+  it('six months hold exactly', () => {
+    expect([doubtOf(off('confirmed', '2026-06-22'), TODAY), doubtOf(off('confirmed', '2026-06-21'), TODAY)]).toEqual([null, 'old']);
+  });
+
+  it('nor where the recognition is not sure', () => {
+    const at = (a: object[]) => judge(program({ intakes: [NOW] }), university({ accreditations: a as never }), me(), set());
+    expect(at([{ body: 'M', until: '2028-02-29', proof: sure() }]).group).toBe('a');
+    expect([at([]).group, at([{ body: 'M', until: '2026-12-21', proof: sure() }]).group, at([{ body: 'M', proof: off('confirmed', '2026-01-01') }]).group]).toEqual(['c', 'c', 'c']);
+  });
+
+  it('what is only recommended decides nothing', () => {
+    const j = go({ needs: [EDU, need({ kind: 'grade', value: { on: { '100': 99 } }, soft: true }), need({ kind: 'other', value: null, soft: true, note: { uz: 'x' } })] });
+    expect(j.group).toBe('a');
+    expect(j.checks.filter((c) => c.soft)).toHaveLength(2);
+  });
+});
+
+describe('the calendar', () => {
+  const at = (over: Partial<Intake>, today = TODAY) => { const j = go({ intakes: [{ ...NOW, ...over }] }, me(), today); return [j.group, check(j, 'window').why]; };
+  it('open, not yet open, closed, and what nobody has said', () => {
+    expect(at({})).toEqual(['a', 'open']);
+    expect(at({ open: '2026-12-23' })).toEqual(['c', 'opens']);
+    expect(at({}, '2027-01-30')).toEqual(['c', 'closed']);
+    expect(at({ open: null })).toEqual(['c', 'opens_unknown']);
+    expect(at({ close: null })).toEqual(['c', 'closes_unknown']);
+    expect(at({ open: null, close: null, rolling: true })).toEqual(['a', 'rolling']);
+    expect(at({ soft: true }, '2027-01-30')).toEqual(['c', 'soft_passed']);
+    const none = go({ intakes: [] });
+    expect([none.group, none.steps[0].kind]).toEqual(['c', 'ask_them']);
+  });
+  it('waiting has a day, and the next round is one step, not a refusal', () => {
+    expect(go({ intakes: [{ ...NOW, open: '2027-01-04' }] }).steps).toEqual([expect.objectContaining({ kind: 'wait', day: '2027-01-04' })]);
+    expect(go({}, me(), '2027-01-30').steps.map((s) => s.kind)).toEqual(['next_round']);
+  });
+  it('of several starts it takes the one that is open, unless another is wanted', () => {
+    const two = { intakes: [NOW, intake()] };
+    expect(go(two).intake!.term).toBe('2027-03');
+    const later = go(two, me({ goals: { level: 'bachelor', term: '2027-09' } }));
+    expect([later.intake!.term, later.group, later.steps[0].kind]).toEqual(['2027-09', 'c', 'wait']);
+  });
+  it('what was said for another start is not relied on for this one', () => {
+    const old = go({ routes: [cert('ielts', 5.5, { term: '2026-09' })] });
+    expect([old.group, check(old, 'language').doubt]).toEqual(['c', 'old']);
+    expect(go({ routes: [cert('ielts', 6, { term: '2027-03' }), cert('ielts', 7)] }).group).toBe('a');
+    expect(go({ routes: [cert('ielts', 7, { term: '2027-03' }), cert('ielts', 6)] }).group).toBe('c');
+  });
+});
+
+describe('the language', () => {
+  const lang = (routes: Route[], who: Record<string, unknown> = {}, more: Partial<Program> = {}) => check(go({ routes, ...more }, me(who)), 'language');
+  const ielts = (score: number, date = '2026-10-10', sections?: object) => ({ certs: [{ test: 'ielts', score, date, ...(sections ? { sections } : {}) }] });
+  const on = (kind: Route['kind'], over: Partial<Route> = {}): Route => ({ kind, proof: sure(), ...over });
+
+  it('a certificate: enough, too low, run out, without its day', () => {
+    const r = [cert('ielts', 5.5)];
+    expect(lang(r, ielts(5.5))).toMatchObject({ state: 'met', why: 'cert' });
+    expect(lang(r, ielts(5))).toMatchObject({ state: 'lack', why: 'cert_low', need: 5.5, have: 5 });
+    expect(lang(r, ielts(7, '2024-12-01'))).toMatchObject({ state: 'lack', why: 'cert_ended' });
+    expect(lang(r, ielts(7, ''))).toMatchObject({ state: 'ask', why: 'cert_day_untold', question: 'certs' });
+    // It holds today, but not until the closing day: whether that matters, only they can say.
+    expect(lang(r, ielts(7, '2025-01-10'))).toMatchObject({ state: 'ask', why: 'cert_ends' });
+    expect(lang([cert('ielts', 5.5, { to_start: true })], ielts(7, '2025-02-10'))).toMatchObject({ state: 'lack', why: 'cert_ended' });
+  });
+  it('single parts have scores of their own', () => {
+    const r = [cert('ielts', 6, { sections: { writing: 5.5 } })];
+    expect(lang(r, ielts(6.5, '2026-10-10', { writing: 5.5 })).state).toBe('met');
+    expect(lang(r, ielts(6.5, '2026-10-10', { writing: 5 }))).toMatchObject({ state: 'lack', why: 'cert_part_low' });
+    expect(lang(r, ielts(6.5))).toMatchObject({ state: 'ask', why: 'cert_parts_untold' });
+  });
+  it('an exam that is not on the list is a question; one that is, and too low, is not', () => {
+    expect(lang([cert('toefl', 71)], ielts(6.5))).toMatchObject({ state: 'ask', why: 'cert_other' });
+    expect(lang([cert('toefl', 71), cert('ielts', 7)], ielts(6.5))).toMatchObject({ state: 'lack', why: 'cert_low', test: 'ielts' });
+    expect(lang([cert('topik', 3)], ielts(9))).toMatchObject({ state: 'lack', why: 'cert_none' });
+    // B2 is written there, and an IELTS of 7 is C1: the tables are not the institution's word.
+    expect(lang([cert('cefr_en', 4)], ielts(7))).toMatchObject({ state: 'ask', why: 'cert_other' });
+  });
+  it('their own test, an interview: open to whoever knows something of the language', () => {
+    const own = [on('own_exam', { lang: 'ko' })];
+    const none = { certs: [], no_certs: true };
+    expect(lang(own, { ...none, extra: { levels: { ko: 2 } } })).toMatchObject({ state: 'way', why: 'own_exam' });
+    expect(lang(own, { ...none, extra: { levels: { ko: 0 } } })).toMatchObject({ state: 'lack', why: 'lang_none' });
+    expect(lang(own, { ...none, extra: { levels: { en: 3 } } })).toMatchObject({ state: 'lack', why: 'lang_none' });
+    expect(lang(own, none)).toMatchObject({ state: 'ask', question: 'levels' });
+    const talk = [on('interview', { lang: 'en', place: 'online' })];
+    expect(lang(talk, { ...none, extra: { interview: ['en'] } })).toMatchObject({ state: 'way', why: 'interview', place: 'online' });
+    expect(lang(talk, { ...none, extra: { interview: [], levels: { en: 3 } } })).toMatchObject({ state: 'lack', why: 'interview_no' });
+    expect(lang(talk, { ...none, extra: { interview: null } })).toMatchObject({ state: 'ask', question: 'interview' });
+    // No language is named: then any it is taught in.
+    expect(lang([on('interview')], { ...none, extra: { interview: ['ko'] } }, { teach: ['en', 'ko'] })).toMatchObject({ state: 'way', lang: 'ko' });
+  });
+  it('studies in that language, no proof at all, a course first', () => {
+    const none = { certs: [], no_certs: true };
+    expect(lang([on('moi', { lang: 'en' })], { ...none, extra: { studied_in: 'en' } })).toMatchObject({ state: 'met', why: 'moi' });
+    expect(lang([on('moi', { lang: 'en' })], { ...none, extra: { studied_in: 'uz' } })).toMatchObject({ state: 'lack', why: 'moi_no' });
+    expect(lang([on('moi', { lang: 'en' })], none)).toMatchObject({ state: 'ask', question: 'studied_in' });
+    expect(lang([on('none')], none)).toMatchObject({ state: 'met', why: 'not_asked' });
+    expect(go({ routes: [on('conditional', { lang: 'ko' })] }, me(none))).toMatchObject({ group: 'b', via: 'conditional' });
+    expect(lang([on('conditional', { test: 'ielts', min: 4.5 })], ielts(4.5))).toMatchObject({ state: 'way', why: 'conditional' });
+    expect(lang([on('conditional', { test: 'ielts', min: 4.5 })], ielts(4))).toMatchObject({ state: 'lack', why: 'cert_low', need: 4.5 });
+  });
+  it('the best way counts, and all of them are told, the best first', () => {
+    const c = lang([cert('ielts', 7), on('own_exam', { lang: 'en' }), cert('toefl', 60)], ielts(6));
+    expect(c).toMatchObject({ state: 'way', why: 'own_exam' });
+    expect(c.ways!.map((w) => w.state)).toEqual(['way', 'lack', 'lack']);
+  });
+  it('nothing told is not nothing there', () => {
+    expect(lang([cert('ielts', 5.5)], { certs: [] })).toMatchObject({ state: 'ask', question: 'certs' });
+    expect(lang([cert('ielts', 5.5)], { certs: [], no_certs: true })).toMatchObject({ state: 'lack', why: 'cert_none' });
+  });
+});
+
+describe('school, marks, money and the rest', () => {
+  const at = (n: Partial<Requirement>, who: Record<string, unknown> = {}, more: Partial<Program> = {}) => {
+    const j = go({ needs: n.kind === 'education' ? [need(n)] : [EDU, need(n)], ...more }, me(who));
+    const c = check(j, n.kind === 'education' ? 'education' : (n.kind as CheckKey));
+    return [j.group, c.state, c.why];
+  };
+  const school = (o: object) => ({ school: { kind: 'school', name: 'S', city: 'T', end_year: 2026, years: 11, finished: true, grade: 4.5, scale: '5', ...o } });
+
+  it('those still at school', () => {
+    const last = school({ finished: false, end_year: 2027 });
+    const autumn = { intakes: [{ ...NOW, term: '2027-09', start: null, result: null }] };
+    expect(at({ kind: 'education', value: { need: 'school', expected: true } }, last, autumn)).toEqual(['a', 'met', 'expected']);
+    expect(at({ kind: 'education', value: { need: 'school' } }, last, autumn)).toEqual(['c', 'ask', 'expected']);
+    expect(at({ kind: 'education', value: { need: 'school', expected: false } }, last, autumn)).toEqual(['c', 'lack', 'expected_no']);
+    expect(at({ kind: 'education', value: { need: 'school', expected: true } }, last)).toEqual(['c', 'lack', 'finish_first']);
+  });
+  it('a degree where one is needed', () => {
+    const upper = { level: 'master' as const, docs: [] as Program['docs'] };
+    const bachelor = { kind: 'education' as const, value: { need: 'bachelor' as const, expected: true } };
+    const uni = (o: object) => ({ uni: { name: 'U', degree: 'bachelor', end_year: 2025, finished: true, grade: 80, scale: '100', ...o } });
+    const docs = { ...upper, docs: [{ type: 'passport' as const, required: true }] };
+    expect(at(bachelor, uni({}), docs)).toEqual(['a', 'met', 'fine']);
+    expect(at(bachelor, {}, docs)).toEqual(['no', 'never', 'degree_first']);
+    expect(go({ ...docs, needs: [need(bachelor)] }, me()).steps[0].kind).toBe('finish');
+    expect(at({ kind: 'education', value: { need: 'master' } }, uni({}), { ...docs, level: 'phd' })).toEqual(['no', 'never', 'degree_first']);
+    expect(at(bachelor, uni({ degree: 'master', finished: false, end_year: 2027 }), docs)).toEqual(['a', 'met', 'fine']);
+  });
+  it('where the school certificate alone opens nothing', () => {
+    const rule = (r: 'foundation' | 'lyceum') => ({ kind: 'education' as const, value: { need: 'school' as const, rule: r } });
+    expect(at(rule('foundation'))).toEqual(['c', 'lack', 'foundation']);
+    expect(at(rule('lyceum'))).toEqual(['c', 'lack', 'lyceum']);
+    expect(at(rule('lyceum'), school({ kind: 'lyceum' }))).toEqual(['a', 'met', 'fine']);
+    expect(at(rule('lyceum'), school({ kind: '' }))).toEqual(['c', 'ask', 'untold']);
+  });
+  it('the average: on the same scale a miss is a miss, between two a near one is a question', () => {
+    const on = (o: object) => ({ kind: 'grade' as const, value: { on: o } });
+    expect(at(on({ '5': 4.5 }))).toEqual(['a', 'met', 'fine']);
+    expect(at(on({ '5': 4.6 }))).toEqual(['no', 'never', 'below']);
+    expect(at(on({ '5': 4.6 }), school({ finished: false, end_year: 2027 }), { intakes: [{ ...NOW, term: '2027-09', start: null, result: null }] })).toEqual(['c', 'lack', 'below']);
+    // 4 of 5 is 75 % when marks run from 1, and 80 % when one simply divides.
+    expect(at(on({ '100': 75 }), school({ grade: 4 }))).toEqual(['a', 'met', 'fine']);
+    expect(at(on({ '100': 78 }), school({ grade: 4 }))).toEqual(['c', 'ask', 'near']);
+    expect(at(on({ '100': 81 }), school({ grade: 4 }))).toEqual(['no', 'never', 'below']);
+    expect(at(on({}))).toEqual(['a', 'met', 'fine']);
+    expect(at(on({ '100': 50 }), school({ grade: null }))).toEqual(['c', 'ask', 'untold']);
+  });
+  it('years of school', () => {
+    const years = (min: number) => ({ kind: 'years' as const, value: { min } });
+    expect(at(years(11))).toEqual(['a', 'met', 'fine']);
+    expect(at(years(12))).toEqual(['c', 'ask', 'near']);
+    expect(at(years(13))).toEqual(['c', 'lack', 'below']);
+    expect(at(years(11), school({ years: null }))).toEqual(['a', 'met', 'fine']);
+    expect(at(years(11), { ...school({ years: null, kind: 'college' }) })).toEqual(['c', 'ask', 'untold']);
+  });
+  it('money to show, in dollars at the rate of the day', () => {
+    const funds = { kind: 'funds' as const, value: { amount: 28_000_000, currency: 'KRW' as const } };
+    expect(at(funds)).toEqual(['c', 'ask', 'untold']);
+    expect(at(funds, { extra: { savings: 20000 } })).toEqual(['a', 'met', 'fine']);
+    expect(at(funds, { extra: { savings: 19999 } })).toEqual(['c', 'lack', 'below']);
+    const c = check(go({ needs: [EDU, need(funds)] }, me({ extra: { savings: 5000 } })), 'funds');
+    expect(c).toMatchObject({ need: 28_000_000, currency: 'KRW', usd: 20000, have: 5000 });
+    expect(at({ kind: 'funds', value: { amount: 1, currency: 'GBP' } }, { extra: { savings: 1e6 } })).toEqual(['c', 'ask', 'doubt']);
+  });
+  it('age, years without studies, work, another exam', () => {
+    expect(at({ kind: 'age', value: { max: 17 } })).toEqual(['no', 'never', 'above']);
+    expect(at({ kind: 'age', value: { min: 18, max: 25 } })).toEqual(['a', 'met', 'fine']);
+    expect(at({ kind: 'age', value: { min: 18 } }, { person: { birth_date: '2009-03-02' } })).toEqual(['a', 'met', 'fine']);
+    expect(at({ kind: 'age', value: { min: 18 } }, { person: { birth_date: '2009-03-03' } })).toEqual(['c', 'lack', 'below']);
+    expect(at({ kind: 'gap', value: { max: 2 } })).toEqual(['a', 'met', 'fine']);
+    expect(at({ kind: 'gap', value: { max: 2 } }, { extra: { gap_years: 3 } })).toEqual(['no', 'never', 'above']);
+    expect(at({ kind: 'work', value: { years: 2 } })).toEqual(['c', 'ask', 'untold']);
+    expect(at({ kind: 'work', value: { years: 2 } }, { extra: { work_years: 1 } })).toEqual(['c', 'lack', 'below']);
+    expect(at({ kind: 'exam', value: { test: 'sat', min: 1200 } })).toEqual(['c', 'lack', 'cert_none']);
+    expect(at({ kind: 'exam', value: { test: 'sat', min: 1200 } }, { certs: [{ test: 'ielts', score: 6, date: '2026-10-10' }, { test: 'sat', score: 1200, date: '2026-10-10' }] })).toEqual(['a', 'met', 'cert']);
+  });
+  it('only for foreigners: citizenship picks the official rule and nothing else', () => {
+    const foreign = { kind: 'foreign' as const, value: { parents: true } };
+    expect(at(foreign)).toEqual(['a', 'met', 'parents']);
+    expect(at(foreign, { extra: { citizenship: 'KR' } })).toEqual(['no', 'never', 'citizen']);
+    expect(at(foreign, { extra: { parents: '' } })).toEqual(['c', 'ask', 'untold']);
+    expect(at(foreign, { extra: { parents: 'other' } })).toEqual(['c', 'ask', 'parents']);
+    expect(at({ kind: 'foreign', value: {} }, { extra: { parents: '' } })).toEqual(['a', 'met', 'fine']);
+  });
+  it('a condition in words is read by the person, never taken as met', () => {
+    const j = go({ needs: [EDU, need({ kind: 'other', value: {}, note: { uz: 'x', en: 'No visa was ever refused' } })] });
+    expect([j.group, j.steps[0].kind]).toEqual(['c', 'read']);
+  });
+  it('terms of their own for citizens of one country', () => {
+    const p = { only: { UZ: { routes: [cert('ielts', 7)] }, KZ: { intakes: [] } } };
+    expect(go(p).group).toBe('c');
+    expect(go(p, me({ extra: { citizenship: 'TJ' } })).group).toBe('a');
+    expect(check(go(p, me({ extra: { citizenship: 'KZ' } })), 'window').why).toBe('no_dates');
+  });
+});
+
+describe('steps', () => {
+  it('one letter asks about all that is not clear, one answer settles all it is needed for', () => {
+    const j = go({ needs: [EDU, need({ kind: 'grade', value: null, proof: off('unknown') }), need({ kind: 'gap', value: null, proof: off('unknown') })], routes: [{ kind: 'interview', lang: 'en', proof: sure() }] }, me({ certs: [], no_certs: true, extra: { interview: null } }));
+    expect(j.steps.map((s) => [s.kind, s.checks.length])).toEqual([['tell', 1], ['ask_them', 2]]);
+  });
+  it('what is missing comes before what is not told, the calendar last', () => {
+    const j = go({ intakes: [{ ...NOW, open: '2027-01-04' }], needs: [EDU, need({ kind: 'funds', value: { amount: 1, currency: 'USD' } })], routes: [cert('ielts', 7)] });
+    expect(j.steps.map((s) => s.kind)).toEqual(['certificate', 'tell', 'wait']);
+  });
+});
+
+describe('a course of the same institution is a way', () => {
+  const course = program({ code: 'language-ko', level: 'language', teach: ['ko'], fields: ['languages'], routes: [{ kind: 'none', proof: sure() }], intakes: [NOW] });
+  const year = program({ code: 'foundation-en', level: 'foundation', routes: [cert('ielts', 5)], intakes: [NOW] });
+  const all = (programs: Program[], who = me({ certs: [], no_certs: true })) => judgeAll(university({ programs }), who, set());
+  it('where only the language is missing, and the course teaches it, and can be begun now', () => {
+    const korean = program({ code: 'ko', teach: ['ko'], routes: [cert('topik', 3)], intakes: [NOW] });
+    expect(all([course, korean])[1]).toMatchObject({ group: 'b', via: 'course' });
+    expect(check(all([course, korean])[1], 'language')).toMatchObject({ state: 'way', course: 'language-ko' });
+    expect(all([course, program({ intakes: [NOW] })])[1].group).toBe('c');
+    expect(all([{ ...course, intakes: [{ ...NOW, close: '2026-12-10', start: '2027-01-02', term: '2027-01' }] }, korean])[1].group).toBe('c');
+    // Today's closing day is not theirs: they apply after the course.
+    expect(all([course, { ...korean, intakes: [{ ...NOW, close: '2026-12-10', result: null }] }])[1].group).toBe('b');
+  });
+  it('and a preparatory year where the school certificate is not enough', () => {
+    const degree = program({ intakes: [NOW], needs: [need({ kind: 'education', value: { need: 'school', rule: 'foundation' } })] });
+    expect(all([year, degree], me())[1]).toMatchObject({ group: 'b', via: 'foundation' });
+    expect(all([degree], me())[0].group).toBe('c');
+  });
+  it('but it does not mend what else is missing', () => {
+    const korean = program({ code: 'ko', teach: ['ko'], routes: [cert('topik', 3)], intakes: [NOW], needs: [EDU, need({ kind: 'grade', value: { on: { '5': 5 } } })] });
+    expect(all([course, korean])[1].group).toBe('no');
+  });
+});
+
+/**
+ * Thousands of made-up programmes and people. `veto` is written apart from the rules and the other way
+ * round: it names every reason why somebody could not be told «you can apply now». Group a must be
+ * exactly those without a reason.
+ */
+describe('group a against a second opinion', () => {
+  let seed = 20261222;
+  const rnd = () => ((seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648);
+  const pick = <T,>(list: readonly T[]): T => list[Math.floor(rnd() * list.length)];
+  const maybe = (chance: number) => rnd() < chance;
+  const proof = (): Proof => (maybe(0.98) ? sure(0, pick([TODAY, '2026-10-01', '2026-06-22'])) : pick([off('outdated'), off('unknown'), off('unknown', ''), off('confirmed', '2026-06-21')]));
+
+  const aRoute = (): Route => {
+    const p = proof();
+    if (p.state === 'unknown') return { kind: 'any', proof: p };
+    const kind = pick(['certificate', 'certificate', 'certificate', 'own_exam', 'interview', 'moi', 'none', 'conditional'] as const);
+    if (kind === 'certificate') return { ...pick([cert('ielts', pick([5, 5.5, 6, 6.5])), cert('toefl', 72), cert('topik', pick([2, 3, 4])), cert('ielts', 5.5, { sections: { writing: 5.5 } }), cert('ielts', 5.5, { to_start: true })]), proof: p };
+    return { kind, lang: pick(['en', 'ko'] as const), proof: p };
+  };
+  const aNeed = (): Requirement => {
+    const p = proof();
+    const kind = pick(['grade', 'years', 'funds', 'age', 'gap', 'work', 'foreign', 'other'] as const);
+    const value = p.state === 'unknown' ? null : { grade: { on: pick([{}, { '5': pick([3.5, 4, 4.5]) }, { '100': pick([60, 75, 90]) }]) }, years: { min: pick([11, 12]) }, funds: { amount: pick([5000, 20000]), currency: 'USD' }, age: { min: 17, max: pick([18, 30]) }, gap: { max: pick([1, 3]) }, work: { years: 1 }, foreign: { parents: maybe(0.5) }, other: {} }[kind];
+    return { kind, value, proof: p, ...(maybe(0.15) ? { soft: true } : {}) } as Requirement;
+  };
+  const aProgram = (): Program => program({
+    checked: proof(), routes: Array.from({ length: pick([0, 1, 1, 2, 3]) }, aRoute),
+    needs: [...(maybe(0.95) ? [{ kind: 'education', value: { need: 'school', ...pick([{ expected: true }, { expected: true }, { expected: true }, {}, { expected: false }, { rule: 'foundation' }, { rule: 'lyceum', expected: true }]) }, proof: proof() } as Requirement] : []), ...(maybe(0.5) ? [aNeed()] : [])],
+    intakes: Array.from({ length: pick([0, 1, 1, 1, 2]) }, () => {
+      const open = pick([null, '2026-12-01', '2026-12-01', '2026-12-22', '2026-12-23']);
+      const close = pick([null, '2026-12-21', '2026-12-22', '2027-01-04', '2027-01-05', '2027-01-29', '2027-01-29', '2027-01-29']);
+      const p = proof();
+      return { ...NOW, term: pick(['2027-03', '2027-09']), start: null, result: null, open, close, ...(maybe(0.1) ? { rolling: true as const } : {}), ...(maybe(0.1) ? { soft: true as const } : {}), proof: p, sure: p.state === 'confirmed' };
+    }),
+    docs: [{ type: 'passport', required: true, proof: proof() }, { type: 'school_diploma', required: true, proof: sure() }, { type: 'cv', required: false }],
+  });
+  const aPerson = (): Profile => cleanProfile({
+    person: { birth_date: pick(['2008-04-12', '1995-01-01', '']) },
+    school: { kind: pick(['school', 'lyceum', '']), end_year: pick([2026, 2024, 2027, null]), years: pick([11, null]), finished: pick([true, true, false, null]), grade: pick([3.6, 4, 4.5, null]), scale: '5' },
+    certs: maybe(0.7) ? [{ test: pick(['ielts', 'toefl', 'topik']), score: 0, date: pick(['2026-10-10', '2025-01-05', '2024-06-01', '']), sections: maybe(0.5) ? { writing: pick([5, 6]) } : {} }].map((c) => ({ ...c, score: c.test === 'ielts' ? pick([5, 5.5, 6.5]) : c.test === 'toefl' ? pick([60, 90]) : pick([2, 3, 5]) })) : [],
+    no_certs: maybe(0.5),
+    extra: {
+      citizenship: pick(['UZ', 'UZ', 'KR', '']), parents: pick(['same', 'other', '']), levels: pick([{}, { en: 3 }, { en: 0, ko: 3 }]), interview: pick([null, [], ['en']]), studied_in: pick(['', 'uz', 'en']),
+      savings: pick([null, 1000, 20000]), ready: pick([null, [], ['passport', 'school_diploma']]), work_years: pick([null, 0, 2]), gap_years: pick([null, 0, 5]),
+    },
+  });
+
+  const fresh = (p: Proof) => p.state === 'confirmed' && p.at >= '2026-06-22';
+  function veto(p: Program, who: Profile, i: Intake | null): string[] {
+    const out: string[] = [];
+    const bad = (why: string, on: boolean) => { if (on) out.push(why); };
+    bad('programme not compared', !fresh(p.checked));
+    bad('list of papers not sure', p.docs.some((d) => d.required && !!d.proof && !fresh(d.proof)));
+    // the days
+    if (!i) out.push('no start');
+    else {
+      bad('days not sure', !fresh(i.proof));
+      bad('not open yet, or nobody knows', !(i.open ? i.open <= TODAY : i.rolling));
+      bad('closed, or nobody knows', !(i.close ? i.close >= TODAY : i.rolling));
+      const short = !!i.close && i.close < addDays(TODAY, 14);
+      bad('no time for the papers', short && !(['passport', 'school_diploma'] as const).every((d) => who.extra.ready?.includes(d)));
+    }
+    // the language
+    const c = who.certs[0];
+    const shows = p.routes.some((r) => {
+      if (!fresh(r.proof)) return false;
+      if (r.kind === 'none') return true;
+      if (r.kind === 'moi') return who.extra.studied_in === r.lang;
+      if (r.kind !== 'certificate' || !c || c.test !== r.test || c.score < r.min! || !c.date) return false;
+      const ends = certEnds(c)!;
+      if (ends < TODAY || (r.to_start && ends < `${i?.term ?? '2027-01'}-01`) || (i?.close && i.close >= TODAY && ends < i.close)) return false;
+      return Object.entries(r.sections ?? {}).every(([k, v]) => (c.sections?.[k as 'writing'] ?? 0) >= v);
+    });
+    bad('no way to show the language', !shows);
+    // the school
+    const e = p.needs.find((n) => n.kind === 'education');
+    if (!e || !e.value || !fresh(e.proof)) out.push('education not sure');
+    else {
+      const s = who.school;
+      const rule = (e.value as { rule?: string }).rule;
+      bad('foundation first', rule === 'foundation');
+      bad('lyceum only', rule === 'lyceum' && s.kind !== 'lyceum');
+      if (!s.finished) {
+        bad('end of school not told', s.end_year === null);
+        bad('still at school', !(e.value as { expected?: boolean }).expected || !i || (s.end_year !== null && `${s.end_year}-07` > i.term));
+      }
+    }
+    // the rest
+    for (const n of p.needs) {
+      if (n.kind === 'education' || n.soft) continue;
+      if (!n.value || !fresh(n.proof)) { out.push(`${n.kind} not sure`); continue; }
+      const x = who.extra;
+      if (n.kind === 'grade') {
+        const g = who.school.grade;
+        const on = n.value.on;
+        const [min5, min100] = [on['5'], on['100']];
+        // 5 against 100: both ways to convert have to be enough.
+        if (min5 !== undefined || min100 !== undefined) bad('average', g === null || (min5 !== undefined ? g < min5 : Math.min(((g - 1) / 4) * 100, g * 20) < min100! - 1e-9));
+      }
+      if (n.kind === 'years') bad('years of school', (who.school.years ?? (x.citizenship === 'UZ' && who.school.kind === 'school' ? 11 : 0)) < n.value.min);
+      if (n.kind === 'funds') bad('money', x.savings === null || x.savings < n.value.amount);
+      if (n.kind === 'age') {
+        const born = who.person.birth_date;
+        const start = `${i?.term ?? '2026-12'}-${i ? '01' : '22'}`;
+        const age = born ? Math.floor((Number(start.replaceAll('-', '')) - Number(born.replaceAll('-', ''))) / 10000) : -1;
+        bad('age', age < n.value.min! || age > n.value.max!);
+      }
+      if (n.kind === 'gap') bad('gap', (x.gap_years ?? (who.school.end_year === null ? 99 : Math.max(0, Number((i?.term ?? '2026').slice(0, 4)) - who.school.end_year))) > n.value.max);
+      if (n.kind === 'work') bad('work', (x.work_years ?? 0) < n.value.years);
+      if (n.kind === 'foreign') bad('foreigners only', !x.citizenship || x.citizenship === 'KR' || (!!n.value.parents && x.parents !== 'same'));
+      if (n.kind === 'other') out.push('a condition in words');
+    }
+    return out;
+  }
+
+  it('agrees on 30 000 pairs, and nobody is without a step', () => {
+    const count = { a: 0, b: 0, c: 0, no: 0 };
+    for (let n = 0; n < 30_000; n++) {
+      const [p, who] = [aProgram(), aPerson()];
+      const j = judge(p, university(), who, set());
+      count[j.group]++;
+      const reasons = veto(p, who, j.intake);
+      expect({ group: j.group === 'a', reasons, p: n }).toEqual({ group: reasons.length === 0, reasons, p: n });
+      expect(j.steps.length).toBeGreaterThan(0);
+      if (j.group === 'b') expect(j.via).toBeTruthy();
+    }
+    // The dice have really thrown some of each.
+    for (const g of ['a', 'b', 'c', 'no'] as const) expect(count[g], g).toBeGreaterThan(300);
+  });
+});

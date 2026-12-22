@@ -1,9 +1,11 @@
 // The contract between the server and the screens: every answer of /api, by name.
 // Dates are 'YYYY-MM-DD', moments are UTC 'YYYY-MM-DD HH:MM:SS' as SQLite writes them.
-import type { Program, University } from './catalog.ts';
+import type { CountryInfo, INSTITUTION_TYPES, Program, Source, SUBMITS, University } from './catalog.ts';
 import type { DocLike, DocStatus, Item, Part } from './checklist.ts';
-import type { Rates, Rules, statKey } from './match.ts';
-import type { Country, DocType, Lang, Level, Text3 } from './names.ts';
+import type { FactRow, FactTable } from './facts.ts';
+import type { FactState } from './publish.ts';
+import type { Rates, Rules } from './rounds.ts';
+import type { Country, Currency, DocType, Lang, Level, Text3 } from './names.ts';
 import type { NoticeKind, NoticeParams } from './notify.ts';
 import type { ProblemCode, Profile } from './profile.ts';
 import type { Station, Status, Turn } from './status.ts';
@@ -135,20 +137,234 @@ export interface DocReview {
 export interface CatalogUniversity extends University {
   id: number;
 }
-/** Our own applicants' results: answers received and admissions among them. */
-export interface Stat {
-  answers: number;
-  accepted: number;
-}
-export interface Catalog {
+/** One institution in the list one types a name into. */
+export type Place = Pick<University, 'slug' | 'name' | 'name_local' | 'aliases' | 'city' | 'country' | 'kind' | 'type'> & { id: number };
+/** GET /catalog: what there is. The institutions of one country come with GET /catalog/:country. */
+export interface CatalogHead {
   version: string;
-  universities: CatalogUniversity[];
+  countries: CountryInfo[];
+  places: Place[];
   rates: Rates;
   /** Day the exchange rates are from. */
   rates_on: string;
   rules: Rules;
-  /** By university and level, see `statKey`. */
-  stats: Partial<Record<ReturnType<typeof statKey>, Stat>>;
+}
+/** GET /catalog/:country. */
+export interface CatalogCountry {
+  version: string;
+  universities: CatalogUniversity[];
+}
+/** Both together, as the screens use it. */
+export interface Catalog extends CatalogHead {
+  universities: CatalogUniversity[];
+}
+/** What a report says is wrong. */
+export const REPORT_PARTS = ['language', 'price', 'dates', 'papers', 'requirements', 'link', 'other'] as const;
+export type ReportPart = (typeof REPORT_PARTS)[number];
+/** POST /catalog/reports, for guests too: "something is wrong here". Answers { ok }. */
+export interface NewReport {
+  /** The institution's slug. */
+  university: string;
+  /** The programme's code; '' – about the institution. */
+  program: string;
+  part: ReportPart;
+  text: string;
+}
+/*
+ * GET /catalog/notify → { countries }: those whose opening the student wants to hear of.
+ * PUT and DELETE /catalog/notify/:country.
+ */
+
+// --- the data desk: /data, for our staff ----------------------------------
+//
+// Everybody of our staff is a moderator: they may add, change and confirm facts. Publishing, hiding and
+// deleting an institution and everything about countries is for the admin.
+
+/** GET /data */
+export interface DataDesk {
+  countries: DataCountry[];
+  /** Rows that wait for a first look; that were compared more than five months ago, or are out of date; reports without an answer. */
+  queue: { drafts: number; old: number; reports: number };
+}
+export interface DataCountry {
+  code: Country;
+  name: { uz: string; ru: string; en: string };
+  currency: Currency;
+  zone: string;
+  /** The order in which countries are filled. */
+  wave: number;
+  /** open – students search it; soon – they see that it is coming; hidden – they see nothing of it. */
+  state: 'soon' | 'open' | 'hidden';
+  /** The official list of recognised institutions, and how many are on it. */
+  list: { name: string; url: string; count: number | null; at: string | null };
+  /** Entered here, whatever their state / published / really seen by students. */
+  institutions: number;
+  published: number;
+  active: number;
+  /** Programmes entered, and those whose own row a moderator has confirmed. */
+  programs: number;
+  confirmed: number;
+  /** Rows that wait for a moderator. */
+  drafts: number;
+  /** Students who want to be told when it opens. */
+  watching: number;
+  updated_at: string;
+}
+/** GET /data/institutions?country=KR → { institutions } */
+export interface DataPlace {
+  id: number;
+  slug: string;
+  name: string;
+  name_local: string;
+  country: Country;
+  city: string;
+  kind: 'public' | 'private' | '';
+  type: (typeof INSTITUTION_TYPES)[number];
+  aliases: string[];
+  demo: boolean;
+  state: 'draft' | 'published' | 'hidden';
+  /** Students see it: published, its country open, its recognition confirmed and not run out. */
+  active: boolean;
+  programs: number;
+  confirmed: number;
+  /** Rows of facts: that wait / that are confirmed or known not to be said / that are out of date or will be within a month. */
+  drafts: number;
+  checked: number;
+  old: number;
+  reports: number;
+  /** The day of the oldest check among what students see. */
+  checked_at: string | null;
+}
+export interface DataSource extends Source {
+  id: number;
+  language: string | null;
+  /** The day the drafts were taken from it. */
+  seen_at: string | null;
+  /** When I opened it last, if that was within the last day (a moment, UTC): only then may I confirm facts from it. */
+  opened_at: string | null;
+}
+/** One row of a table of facts. `row` holds its fields (shared/facts.ts). */
+export interface DataFact {
+  table: FactTable;
+  id: number;
+  row: FactRow;
+  source_id: number | null;
+  state: FactState;
+  checked_at: string | null;
+  checked_by: string | null;
+  drafted_by: 'ai' | 'staff' | 'institution';
+  /** The confirmed row this draft would take the place of. */
+  replaces_id: number | null;
+  updated_at: string;
+}
+export interface DataProgram extends DataFact {
+  facts: DataFact[];
+}
+/** GET /data/institutions/:id */
+export interface DataInstitution {
+  place: DataPlace;
+  website: string;
+  qs_rank: number | null;
+  qs_url: string | null;
+  about: Text3 | null;
+  submit: (typeof SUBMITS)[number];
+  published_at: string | null;
+  updated_at: string;
+  /** Applications of students hold on to it: then it can be hidden, not deleted. */
+  applications: number;
+  sources: DataSource[];
+  accreditations: DataFact[];
+  programs: DataProgram[];
+  reports: DataReport[];
+  /** What students see of it now (or would, once it is published): drafts are not in it. */
+  shown: University;
+  /** What keeps it from being published or seen: 'accreditation', 'programs' (none confirmed), 'country' (not open). */
+  blocks: ('accreditation' | 'programs' | 'country')[];
+}
+/** GET /data/countries/:code */
+export interface DataCountryDetail {
+  country: DataCountry;
+  visa: DataFact[];
+  sources: DataSource[];
+}
+/** What a change of facts is about; `was` is `updated_at` as the page showed it. */
+export interface FactRef {
+  table: FactTable;
+  id: number;
+  was: string;
+}
+/**
+ * POST /data/confirm { facts: FactRef[] }, at most fifty of one institution or country: "I have opened the page, and it says so".
+ * POST /data/outdate the same: the page has changed, and nobody has looked yet at what it says now.
+ */
+export interface FactsDone {
+  done: number;
+  /**
+   * changed – somebody was quicker; not_opened – I have not opened its source within the last day; source – none is named, or it is
+   * nobody's official page; wrong – something in the row cannot be as it is; gone – it is not there any more.
+   */
+  refused: { table: FactTable; id: number; why: 'changed' | 'not_opened' | 'source' | 'wrong' | 'gone' }[];
+}
+/** GET /data/queue?kind=drafts|old&country= → { groups }: what waits, by the page it is to be compared with. */
+export interface DataGroup {
+  institution: { id: number; slug: string; name: string; country: Country } | null;
+  country: Country;
+  source: { id: number; url: string; title: string; kind: Source['kind'] } | null;
+  rows: number;
+  /** The oldest check among them; null – never looked at. */
+  checked_at: string | null;
+}
+/** GET /data/reports?state=open|done&page= → { reports, more }; POST /data/reports/:id { state: 'fixed' | 'right', answer }. */
+export interface DataReport {
+  id: number;
+  institution: { id: number; slug: string; name: string };
+  program: string;
+  part: ReportPart;
+  text: string;
+  /** null: a guest. */
+  student: string | null;
+  state: 'open' | 'fixed' | 'right';
+  answer: string;
+  answered_at: string | null;
+  answered_by: string | null;
+  created_at: string;
+}
+export const DATA_ACTIONS = ['open', 'create', 'edit', 'confirm', 'unknown', 'outdate', 'delete', 'publish', 'hide', 'import', 'answer'] as const;
+/** GET /data/log?institution=&country=&before= → { lines, more } */
+export interface DataLine {
+  id: number;
+  at: string;
+  by: string | null;
+  action: (typeof DATA_ACTIONS)[number];
+  table: FactTable | 'institutions' | 'countries' | 'sources' | 'reports';
+  row_id: number | null;
+  source: { url: string; title: string } | null;
+  before: FactRow | null;
+  after: FactRow | null;
+  note: string;
+}
+/*
+ * The rest of the desk:
+ * POST /data/institutions (fields of INSTITUTION_FIELDS) → { id }; PATCH /data/institutions/:id { was, …fields }
+ * POST /data/institutions/:id/state { state: 'published' | 'hidden' } (admin); DELETE /data/institutions/:id (admin)
+ * POST /data/sources { institution | country, url, title, kind, language } → { id }; PATCH /data/sources/:id; DELETE /data/sources/:id
+ * POST /data/sources/:id/open → { opened_at }
+ * POST /data/facts/:table { parent (number of the programme or institution, code of the country), source_id, row } → { id }
+ * PUT /data/facts/:table/:id { was, source_id, row } → { id }: a draft is changed, beside anything else a draft is put that may take its place
+ * DELETE /data/facts/:table/:id { was }
+ * POST /data/countries (admin), PATCH /data/countries/:code { was, state, wave, name_en, name_uz, name_ru, currency, zone, list_name, list_url, list_count } (admin)
+ * POST /data/import { file, by: 'ai' | 'staff' } → DataImport; GET /data/institutions/:id/file → the same kind of file
+ */
+/** What came of a draft file (shared/facts.ts `readDraft`). With `problems` nothing was written. */
+export interface DataImport {
+  id: number | null;
+  slug: string;
+  problems: string[];
+  /** Rows put in as drafts / of those: beside a confirmed one that says something else / that were there already / left alone, because a colleague has begun to change them. */
+  added: number;
+  changed: number;
+  same: number;
+  kept: number;
 }
 export type RequestStatus = 'open' | 'done' | 'declined';
 /** "My university is not in the list." GET/POST /requests, GET/POST /staff/requests (?status=&page= → { requests, more }). */
@@ -354,8 +570,8 @@ export interface Dashboard {
   counts: { waiting: number; late: number; fix: number; at_university: number; accepted: number; requests: number; threads: number; letters: number };
   /** Told to an admin only, who sets everything up. */
   students?: number;
-  /** Universities whose data was checked more than 90 days ago. */
-  stale: { id: number; name: string; checked_at: string }[];
+  /** What waits at the data desk. */
+  data: DataDesk['queue'];
   /** Closing days in the next 30 days of applications not sent yet, drafts included. */
   closing: { id: number; university: string; slug: string; student: string; status: Status; send_by: string | null; close_on: string; close_sure: boolean }[];
   /** Last twelve months. */

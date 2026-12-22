@@ -1,9 +1,8 @@
 // What only the admin does: the team, the settings, what is connected, the log.
-// (The catalog, also under /admin, is in universities.ts.)
 import { Hono } from 'hono';
 import { tashkentToday } from '../../shared/dates';
-import type { Rules } from '../../shared/match';
 import { uzText, type Lang } from '../../shared/names';
+import type { Rules } from '../../shared/rounds';
 import { FINAL } from '../../shared/status';
 import type { Connections, Hours, LogRow, Org, Role, Settings, TeamMember } from '../../shared/types';
 import { logAccess, logStmt, MAILS, needStudent } from '../access';
@@ -176,7 +175,7 @@ function cleanHours(v: unknown): Hours | null {
   if (!Array.isArray(days) || !days.length || days.some((d) => !Number.isInteger(d) || d < 1 || d > 7) || !clock(from) || !clock(to) || from >= to) return bad('invalid:hours');
   return { days: [...new Set(days as number[])].sort(), from, to };
 }
-const RULES: Record<keyof Rules, [min: number, max: number]> = { near_pct: [0, 30], safe_rate: [50, 100], safe_count: [1, 50], check_days: [0, 20], portal_days: [0, 20], post_days: [0, 30] };
+const RULES: Record<keyof Rules, [min: number, max: number]> = { check_days: [0, 20], portal_days: [0, 20], post_days: [0, 30], prep_days: [0, 60] };
 const section = (v: unknown): Body => (v && typeof v === 'object' && !Array.isArray(v) ? (v as Body) : {});
 /** What of `next` is not yet so in `old`: the fields of a section, or the value itself. */
 const difference = (old: unknown, next: unknown) => (typeof next === 'object' ? Object.fromEntries(Object.entries(next as Body).filter(([k, v]) => JSON.stringify(v) !== JSON.stringify((old as Body)[k]))) : next);

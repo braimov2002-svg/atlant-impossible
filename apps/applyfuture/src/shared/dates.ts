@@ -12,6 +12,23 @@ export const isDay = (v: unknown): v is string =>
 
 export const addDays = (day: string, n: number) => iso(ms(day) + n * DAY);
 
+/** The same day `n` months later, or the last day of that month where it has no such day. */
+export function addMonths(day: string, n: number) {
+  const d = new Date(ms(day));
+  const last = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + n + 1, 0));
+  return iso(Date.UTC(last.getUTCFullYear(), last.getUTCMonth(), Math.min(d.getUTCDate(), last.getUTCDate())));
+}
+const zones = new Map<string, Intl.DateTimeFormat>();
+/** Today in a time zone ('Asia/Seoul'): there a closing day ends. A zone nobody knows counts as Tashkent. */
+export function todayIn(zone: string, now = new Date()) {
+  try {
+    if (!zones.has(zone)) zones.set(zone, new Intl.DateTimeFormat('en-CA', { timeZone: zone, year: 'numeric', month: '2-digit', day: '2-digit' }));
+    return zones.get(zone)!.format(now);
+  } catch {
+    return tashkentToday(now);
+  }
+}
+
 /** Whole days from one day to another; negative when `to` is earlier. */
 export const daysBetween = (from: string, to: string) => Math.round((ms(to) - ms(from)) / DAY);
 

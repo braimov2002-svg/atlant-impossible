@@ -1,9 +1,9 @@
 import { Hono } from 'hono';
-import { checkUniversity, type Program, type University } from '../../shared/catalog';
+import type { Program, University } from '../../shared/catalog';
 import { askFor, type Need } from '../../shared/checklist';
-import { addDays, tashkentToday } from '../../shared/dates';
-import { aimFor, openIntakes } from '../../shared/match';
+import { tashkentToday } from '../../shared/dates';
 import { DOC_TYPES, type DocType } from '../../shared/names';
+import { aimFor, openIntakes } from '../../shared/rounds';
 import { canMove, isDecision, STATUSES, type Status } from '../../shared/status';
 import { limit, logAccess, logStmt, needApplication } from '../access';
 import { appDetail, appRows, briefOf, datesOf, dueDay, move, neededBy, programOf, setSql, snapshotOf, useDocs, type Fields } from '../apps';
@@ -31,19 +31,19 @@ app.post('/', studentOnly, async (c) => {
   const b = await body(c);
   await limit(db, `apply:${me.id}`, 60, 60);
   const uid = idOf(b.university_id);
-  const row = await first<{ data: string }>(db, 'SELECT data FROM universities WHERE id = ? AND active = 1', uid);
+  const row = await first<{ data: string }>(db, 'SELECT data FROM institutions WHERE id = ? AND active = 1', uid);
   const u = parse<University | null>(row?.data, null);
-  const program = programOf(u, text(b.program_code, 60));
-  if (!u || !program || checkUniversity(u).length) return bad('not_found', 404);
+  const studies = (await readStudies(db, [me.id])).get(me.id)!;
+  const program = programOf(u, text(b.program_code, 60), studies);
+  if (!u || !program) return bad('not_found', 404);
 
   const today = tashkentToday();
   const wanted = text(b.term, 7);
   const { rules } = await getSettings(db);
   if (wanted && !openIntakes(program, today, rules).some((i) => i.term === wanted)) bad('invalid:term');
-  const studies = (await readStudies(db, [me.id])).get(me.id)!;
   const term = wanted || aimFor(program, studies, today, rules)?.term || '';
   const d = datesOf(program, term, rules);
-  const copy = JSON.stringify(program);
+  const copy = JSON.stringify(programOf(u, program.code, studies, term));
   await share(c, copy);
   try {
     const res = await stmt(
@@ -249,11 +249,7 @@ app.post('/:id/status', staffOnly, async (c) => {
   const { rules } = await getSettings(db);
   const today = tashkentToday();
   const program = parse<Program>(a.program, {} as Program);
-  if (!a.sent_at && AT_UNIVERSITY.includes(to)) {
-    set.sent_at = stamp();
-    // Counted from now on, unless the university has named the day.
-    if (!a.expected_on && set.expected_on === undefined && program.result_weeks && !isDecision(to)) set.expected_on = addDays(today, program.result_weeks * 7);
-  }
+  if (!a.sent_at && AT_UNIVERSITY.includes(to)) set.sent_at = stamp();
   // Taken back from the very step that set the day, while the university is still open: it was not there after all.
   const back = !!a.sent_at && AT_UNIVERSITY.includes(a.status) && (to === 'submitted' || to === 'preparing') && (!a.close_on || a.close_on >= today)
     && (await first<{ n: number }>(

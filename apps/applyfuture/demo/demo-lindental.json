@@ -1,0 +1,346 @@
+{
+ "slug": "demo-lindental",
+ "name": "DEMO Lindental University of Applied Sciences",
+ "name_local": "DEMO Hochschule Lindental",
+ "country": "DE",
+ "city": "Lindental",
+ "kind": "public",
+ "type": "university",
+ "website": "https://demo-lindental.example/",
+ "aliases": [
+  "lindental",
+  "линденталь"
+ ],
+ "submit": "portal",
+ "demo": true,
+ "about": {
+  "en": "An invented public university in Germany for trying ApplyFuture out.",
+  "uz": "ApplyFuture’ni sinash uchun o‘ylab topilgan Germaniyadagi davlat oliygohi.",
+  "ru": "Вымышленный государственный вуз в Германии, чтобы опробовать ApplyFuture."
+ },
+ "sources": {
+  "page": {
+   "url": "https://demo-lindental.example/bewerbung",
+   "title": "Bewerbung international",
+   "kind": "official",
+   "language": "de",
+   "seen_at": "2026-12-20"
+  },
+  "register": {
+   "url": "https://register-de.example/list",
+   "title": "DEMO register of recognised universities (Germany)",
+   "kind": "register",
+   "language": "en",
+   "seen_at": "2026-12-20"
+  }
+ },
+ "accreditations": [
+  {
+   "body": "DEMO Accreditation Council",
+   "valid_until": "2028-02-29",
+   "source": "register",
+   "quote": "Listed as recognised."
+  }
+ ],
+ "programs": [
+  {
+   "code": "foundation-t",
+   "level": "foundation",
+   "name": {
+    "en": "Foundation year, technical",
+    "uz": "Tayyorlov yili, texnik yo‘nalish",
+    "ru": "Подготовительный год, технический"
+   },
+   "teach": [
+    "de"
+   ],
+   "fields": [
+    "engineering",
+    "it"
+   ],
+   "months": 10,
+   "method": "portal",
+   "apply_url": "https://demo-lindental.example/kolleg",
+   "source": "page",
+   "quote": "Studienkolleg, T-Kurs",
+   "intakes": [
+    {
+     "term": "2027-09",
+     "opens": "2026-12-15",
+     "closes": "2027-04-15",
+     "source": "page",
+     "quote": "Applications 2026-12-15 to 2027-04-15"
+    }
+   ],
+   "admission_requirements": [
+    {
+     "kind": "education",
+     "need": "school",
+     "expected": true,
+     "source": "page",
+     "quote": "Education: school"
+    }
+   ],
+   "language_routes": [
+    {
+     "kind": "certificate",
+     "test": "cefr_de",
+     "min_total": 3,
+     "source": "page",
+     "quote": "cefr_de 3 or higher"
+    },
+    {
+     "kind": "own_exam",
+     "language": "de",
+     "place": "onsite",
+     "source": "page",
+     "quote": "Aufnahmetest in Deutsch"
+    }
+   ],
+   "tuition_fees": [
+    {
+     "kind": "tuition",
+     "amount_min": 0,
+     "currency": "EUR",
+     "per": "semester",
+     "year": 2027,
+     "source": "page",
+     "quote": "Tuition 0 EUR per semester"
+    },
+    {
+     "kind": "application",
+     "amount_min": 0,
+     "currency": "EUR",
+     "per": "once",
+     "source": "page",
+     "quote": "There is no application fee."
+    }
+   ],
+   "scholarships": [],
+   "required_documents": [
+    {
+     "type": "passport",
+     "required": true,
+     "source": "page",
+     "quote": "Required documents: passport"
+    },
+    {
+     "type": "photo",
+     "required": true,
+     "source": "page",
+     "quote": "Required documents: photo"
+    },
+    {
+     "type": "school_diploma",
+     "required": true,
+     "source": "page",
+     "quote": "Required documents: school diploma"
+    },
+    {
+     "type": "school_transcript",
+     "required": true,
+     "source": "page",
+     "quote": "Required documents: school transcript"
+    }
+   ]
+  },
+  {
+   "code": "bachelor-maschinenbau",
+   "level": "bachelor",
+   "name": {
+    "en": "Mechanical Engineering",
+    "uz": "Mashinasozlik",
+    "ru": "Машиностроение"
+   },
+   "teach": [
+    "de"
+   ],
+   "fields": [
+    "engineering"
+   ],
+   "months": 42,
+   "method": "national",
+   "apply_url": "https://portal-de.example/",
+   "source": "page",
+   "quote": "Maschinenbau (B.Eng.)",
+   "intakes": [
+    {
+     "term": "2027-09",
+     "opens": "2026-12-15",
+     "closes": "2027-07-15",
+     "source": "page",
+     "quote": "Applications 2026-12-15 to 2027-07-15"
+    }
+   ],
+   "admission_requirements": [
+    {
+     "kind": "education",
+     "need": "school",
+     "rule": "foundation",
+     "expected": true,
+     "source": "page",
+     "quote": "Education: school"
+    }
+   ],
+   "language_routes": [
+    {
+     "kind": "certificate",
+     "test": "testdaf",
+     "min_total": 4,
+     "source": "page",
+     "quote": "testdaf 4 or higher"
+    },
+    {
+     "kind": "certificate",
+     "test": "dsh",
+     "min_total": 2,
+     "source": "page",
+     "quote": "dsh 2 or higher"
+    }
+   ],
+   "tuition_fees": [
+    {
+     "kind": "tuition",
+     "amount_min": 0,
+     "currency": "EUR",
+     "per": "semester",
+     "year": 2027,
+     "source": "page",
+     "quote": "Tuition 0 EUR per semester"
+    },
+    {
+     "kind": "application",
+     "amount_min": 75,
+     "currency": "EUR",
+     "per": "once",
+     "source": "page",
+     "quote": "Application fee 75 EUR"
+    }
+   ],
+   "scholarships": [],
+   "required_documents": [
+    {
+     "type": "passport",
+     "required": true,
+     "source": "page",
+     "quote": "Required documents: passport"
+    },
+    {
+     "type": "photo",
+     "required": true,
+     "source": "page",
+     "quote": "Required documents: photo"
+    },
+    {
+     "type": "school_diploma",
+     "required": true,
+     "source": "page",
+     "quote": "Required documents: school diploma"
+    },
+    {
+     "type": "school_transcript",
+     "required": true,
+     "source": "page",
+     "quote": "Required documents: school transcript"
+    },
+    {
+     "type": "language_cert",
+     "required": true,
+     "source": "page",
+     "quote": "Required documents: language cert"
+    }
+   ]
+  },
+  {
+   "code": "bachelor-business",
+   "level": "bachelor",
+   "name": {
+    "en": "International Business",
+    "uz": "Xalqaro biznes",
+    "ru": "Международный бизнес"
+   },
+   "teach": [
+    "en"
+   ],
+   "fields": [
+    "business"
+   ],
+   "months": 36,
+   "method": "portal",
+   "apply_url": "https://demo-lindental.example/apply",
+   "source": "page",
+   "quote": "International Business (B.A.), taught in English",
+   "intakes": [
+    {
+     "term": "2027-09",
+     "opens": "2026-12-15",
+     "closes": "2027-06-15",
+     "source": "page",
+     "quote": "Applications 2026-12-15 to 2027-06-15"
+    }
+   ],
+   "admission_requirements": [
+    {
+     "kind": "education",
+     "need": "school",
+     "expected": true,
+     "source": "page",
+     "quote": "Education: school"
+    }
+   ],
+   "language_routes": [
+    {
+     "kind": "any",
+     "said": false,
+     "source": "page"
+    }
+   ],
+   "tuition_fees": [
+    {
+     "kind": "tuition",
+     "amount_min": 0,
+     "currency": "EUR",
+     "per": "semester",
+     "year": 2027,
+     "source": "page",
+     "quote": "Tuition 0 EUR per semester"
+    },
+    {
+     "kind": "application",
+     "amount_min": 75,
+     "currency": "EUR",
+     "per": "once",
+     "source": "page",
+     "quote": "Application fee 75 EUR"
+    }
+   ],
+   "scholarships": [],
+   "required_documents": [
+    {
+     "type": "passport",
+     "required": true,
+     "source": "page",
+     "quote": "Required documents: passport"
+    },
+    {
+     "type": "photo",
+     "required": true,
+     "source": "page",
+     "quote": "Required documents: photo"
+    },
+    {
+     "type": "school_diploma",
+     "required": true,
+     "source": "page",
+     "quote": "Required documents: school diploma"
+    },
+    {
+     "type": "school_transcript",
+     "required": true,
+     "source": "page",
+     "quote": "Required documents: school transcript"
+    }
+   ]
+  }
+ ]
+}

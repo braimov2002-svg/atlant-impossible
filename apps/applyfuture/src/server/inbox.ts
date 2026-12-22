@@ -67,7 +67,7 @@ export async function onEmail(message: ForwardableEmailMessage, env: Bindings): 
     db,
     `SELECT a.id, a.staff_id, a.app_number, json_extract(a.uni, '$.name') AS uni, json_extract(n.data, '$.website') AS website,
             (a.status IN ('sent', 'mailed', 'review', 'interview', 'waitlist', 'accepted', 'enrolled') OR (a.status IN ('fix', 'preparing') AND a.sent_at IS NOT NULL)) AS away
-       FROM applications a JOIN universities n ON n.id = a.university_id WHERE a.user_id = ?`,
+       FROM applications a JOIN institutions n ON n.id = a.university_id WHERE a.user_id = ?`,
     student.id,
   );
   const { app: a, sure } = applicationOf(apps, `${subject}\n${words}`, [address, message.from]);

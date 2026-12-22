@@ -1,0 +1,281 @@
+{
+ "slug": "demo-valfiorita",
+ "name": "DEMO University of Valfiorita",
+ "name_local": "DEMO Università di Valfiorita",
+ "country": "IT",
+ "city": "Valfiorita",
+ "kind": "public",
+ "type": "university",
+ "website": "https://demo-valfiorita.example/",
+ "aliases": [
+  "valfiorita",
+  "валфьорита"
+ ],
+ "qs_rank": 610,
+ "qs_url": "https://demo-ranking.example/valfiorita",
+ "submit": "portal",
+ "demo": true,
+ "about": {
+  "en": "An invented public university in Italy for trying ApplyFuture out.",
+  "uz": "ApplyFuture’ni sinash uchun o‘ylab topilgan Italiyadagi davlat universiteti.",
+  "ru": "Вымышленный государственный университет в Италии, чтобы опробовать ApplyFuture."
+ },
+ "sources": {
+  "call": {
+   "url": "https://demo-valfiorita.example/call-2027",
+   "title": "Call for applications 2027/28",
+   "kind": "official",
+   "language": "en",
+   "seen_at": "2026-12-20"
+  },
+  "register": {
+   "url": "https://register-it.example/list",
+   "title": "DEMO register of recognised universities (Italy)",
+   "kind": "register",
+   "language": "en",
+   "seen_at": "2026-12-20"
+  }
+ },
+ "accreditations": [
+  {
+   "body": "DEMO Ministry of Universities",
+   "valid_until": "2028-02-29",
+   "source": "register",
+   "quote": "Listed as recognised."
+  }
+ ],
+ "programs": [
+  {
+   "code": "master-data",
+   "level": "master",
+   "name": {
+    "en": "Data and Management",
+    "uz": "Ma’lumotlar va boshqaruv",
+    "ru": "Данные и управление"
+   },
+   "teach": [
+    "en"
+   ],
+   "fields": [
+    "it",
+    "business"
+   ],
+   "months": 24,
+   "method": "portal",
+   "apply_url": "https://demo-valfiorita.example/apply",
+   "source": "call",
+   "quote": "Master's degree in Data and Management",
+   "intakes": [
+    {
+     "term": "2027-09",
+     "opens": "2026-12-01",
+     "closes": "2027-03-31",
+     "source": "call",
+     "quote": "Applications 2026-12-01 to 2027-03-31"
+    }
+   ],
+   "admission_requirements": [
+    {
+     "kind": "education",
+     "need": "bachelor",
+     "expected": true,
+     "source": "call",
+     "quote": "Education: bachelor"
+    }
+   ],
+   "language_routes": [
+    {
+     "kind": "certificate",
+     "test": "ielts",
+     "min_total": 5.5,
+     "source": "call",
+     "quote": "ielts 5.5 or higher"
+    },
+    {
+     "kind": "moi",
+     "language": "en",
+     "source": "call",
+     "quote": "or a bachelor degree taught in English"
+    },
+    {
+     "kind": "interview",
+     "language": "en",
+     "place": "online",
+     "source": "call",
+     "quote": "or an interview with the commission, in English"
+    }
+   ],
+   "tuition_fees": [
+    {
+     "kind": "tuition",
+     "amount_min": 156,
+     "currency": "EUR",
+     "per": "year",
+     "year": 2027,
+     "amount_max": 2800,
+     "source": "call",
+     "quote": "Tuition 156 EUR per year"
+    },
+    {
+     "kind": "application",
+     "amount_min": 30,
+     "currency": "EUR",
+     "per": "once",
+     "source": "call",
+     "quote": "Application fee 30 EUR"
+    }
+   ],
+   "scholarships": [
+    {
+     "name": {
+      "en": "Regional grant: no fees, a room and an allowance",
+      "uz": "Mintaqaviy grant: kontraktsiz, yotoqxona va stipendiya",
+      "ru": "Региональный грант: без оплаты, общежитие и стипендия"
+     },
+     "covers": "full",
+     "source": "call",
+     "quote": "Regional grant: fee waiver, a room and a yearly allowance"
+    }
+   ],
+   "required_documents": [
+    {
+     "type": "passport",
+     "required": true,
+     "source": "call",
+     "quote": "Required documents: passport"
+    },
+    {
+     "type": "uni_diploma",
+     "required": true,
+     "source": "call",
+     "quote": "Required documents: uni diploma"
+    },
+    {
+     "type": "uni_transcript",
+     "required": true,
+     "source": "call",
+     "quote": "Required documents: uni transcript"
+    },
+    {
+     "type": "cv",
+     "required": true,
+     "source": "call",
+     "quote": "Required documents: cv"
+    },
+    {
+     "type": "motivation",
+     "required": true,
+     "source": "call",
+     "quote": "Required documents: motivation"
+    }
+   ]
+  },
+  {
+   "code": "bachelor-economia",
+   "level": "bachelor",
+   "name": {
+    "en": "Economics",
+    "uz": "Iqtisodiyot",
+    "ru": "Экономика"
+   },
+   "teach": [
+    "it"
+   ],
+   "fields": [
+    "business",
+    "social"
+   ],
+   "months": 36,
+   "method": "national",
+   "apply_url": "https://portal-it.example/",
+   "source": "call",
+   "quote": "Bachelor's degree in Economics, taught in Italian",
+   "intakes": [
+    {
+     "term": "2027-09",
+     "opens": "2027-04-15",
+     "closes": "2027-07-15",
+     "source": "call",
+     "quote": "Applications 2027-04-15 to 2027-07-15"
+    }
+   ],
+   "admission_requirements": [
+    {
+     "kind": "education",
+     "need": "school",
+     "source": "call",
+     "quote": "Education: school"
+    },
+    {
+     "kind": "years",
+     "min": 12,
+     "source": "call",
+     "quote": "At least twelve years of schooling"
+    }
+   ],
+   "language_routes": [
+    {
+     "kind": "certificate",
+     "test": "cefr_it",
+     "min_total": 4,
+     "source": "call",
+     "quote": "cefr_it 4 or higher"
+    },
+    {
+     "kind": "own_exam",
+     "language": "it",
+     "place": "onsite",
+     "source": "call",
+     "quote": "or the Italian test of the university in September"
+    }
+   ],
+   "tuition_fees": [
+    {
+     "kind": "tuition",
+     "amount_min": 156,
+     "currency": "EUR",
+     "per": "year",
+     "year": 2027,
+     "amount_max": 2800,
+     "source": "call",
+     "quote": "Tuition 156 EUR per year"
+    },
+    {
+     "kind": "application",
+     "amount_min": 0,
+     "currency": "EUR",
+     "per": "once",
+     "source": "call",
+     "quote": "There is no application fee."
+    }
+   ],
+   "scholarships": [],
+   "required_documents": [
+    {
+     "type": "passport",
+     "required": true,
+     "source": "call",
+     "quote": "Required documents: passport"
+    },
+    {
+     "type": "photo",
+     "required": true,
+     "source": "call",
+     "quote": "Required documents: photo"
+    },
+    {
+     "type": "school_diploma",
+     "required": true,
+     "source": "call",
+     "quote": "Required documents: school diploma"
+    },
+    {
+     "type": "school_transcript",
+     "required": true,
+     "source": "call",
+     "quote": "Required documents: school transcript"
+    }
+   ]
+  }
+ ]
+}

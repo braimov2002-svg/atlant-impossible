@@ -1,11 +1,12 @@
 // The hourly job (cron in wrangler.jsonc): sends waiting mails, and once a day, from eight
 // in the morning in Tashkent, reminds people, fetches exchange rates and cleans up.
 import { daysBetween, tashkentToday } from '../shared/dates';
-import type { Rates } from '../shared/match';
+import type { Rates } from '../shared/rounds';
 import { CURRENCIES, type Currency } from '../shared/names';
 import type { NoticeKind } from '../shared/notify';
 import { eraseStudent } from './accounts';
 import { refreshDrafts } from './apps';
+import { outdateStmts, renewLate } from './catalog';
 import { all, first, parse, run, stamp, stmt, type Bindings } from './db';
 import { dropFiles, type FileRow } from './files';
 import { flushMail, KEEPER, noticesFor } from './notices';
@@ -55,6 +56,7 @@ export async function hourly(env: Bindings, now: Date): Promise<void> {
       ),
     ));
   const told = mine ? await dailyJobs(env, today, now) : [];
+  await part('documents', () => renewLate(db));
   // One run may make 50 queries and 50 requests; a mail takes two queries, and the day's work needs its share.
   await part('mail', () => deliverAlone(env, told, mine ? 10 : 20));
 }
@@ -62,7 +64,8 @@ export async function hourly(env: Bindings, now: Date): Promise<void> {
 /** The day's work. Answers whose phones to wake, the most urgent first. */
 export async function dailyJobs(env: Bindings, today: string, now: Date): Promise<number[]> {
   const db = env.DB;
-  // First, because the reminders count the days to what it writes.
+  // Who may still be shown comes first, then the drafts that depend on it, then the reminders that count the days to those.
+  await part('catalog', () => db.batch(outdateStmts(db)));
   const moved = await part('drafts', () => refreshDrafts(env));
   // All in one question, because a run has few of them; should one be broken, each on its own.
   let told = await remind(db, REMINDERS, today, stamp(now)).catch(() => null);
@@ -204,7 +207,7 @@ const REMINDERS: Reminder[] = [
   {
     kind: 'gone', params: UNI, link: PAGE, once: 'x.id',
     from: `applications x ${OWNER} WHERE x.status = 'draft' AND NOT EXISTS (
-             SELECT 1 FROM universities n, json_each(n.data, '$.programs') r WHERE n.id = x.university_id AND n.active = 1 AND json_extract(r.value, '$.code') = x.program_code)`,
+             SELECT 1 FROM institutions n, json_each(n.data, '$.programs') r WHERE n.id = x.university_id AND n.active = 1 AND json_extract(r.value, '$.code') = x.program_code)`,
   },
   {
     // A paper, its apostille and its translation run out together: one reminder for all.

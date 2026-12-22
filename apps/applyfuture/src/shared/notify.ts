@@ -235,6 +235,20 @@ const TEXTS = {
     title: t((p) => `So'rovingizga javob: ${p.name}`, (p) => `Ответ на запрос: ${p.name}`, (p) => `About your request: ${p.name}`),
     body: t((p) => p.text, (p) => p.text, (p) => p.text),
   },
+  // To whoever asked to hear of it.
+  country_open: {
+    title: t((p) => `Endi ro'yxatda: ${p.name}`, (p) => `Теперь в списке: ${p.name}`, (p) => `Now open: ${p.name}`),
+    body: t(
+      () => "Bu davlatning birinchi universitetlari tekshirildi. Sizga mosini ko'ring.",
+      () => 'Первые университеты этой страны проверены. Посмотрите, что вам подходит.',
+      () => 'The first universities of this country have been checked. See which ones suit you.',
+    ),
+  },
+  // To whoever reported a mistake in the catalog.
+  report: {
+    title: t((p) => `${p.uni}: xabaringizga javob`, (p) => `${p.uni}: ответ на ваше сообщение`, (p) => `${p.uni}: about your report`),
+    body: t((p) => p.text, (p) => p.text, (p) => p.text),
+  },
   password_set: {
     title: t(() => "Hisobingiz paroli o'zgardi", () => 'Пароль вашего аккаунта изменён', () => 'Your password was changed'),
     body: t(
@@ -275,6 +289,10 @@ const TEXTS = {
   new_request: {
     title: t((p) => `Universitet so'raldi: ${p.name}`, (p) => `Просят университет: ${p.name}`, (p) => `University requested: ${p.name}`),
     body: t((p) => p.student, (p) => p.student, (p) => p.student),
+  },
+  new_report: {
+    title: t((p) => `${p.uni}: xato haqida xabar`, (p) => `${p.uni}: сообщение об ошибке`, (p) => `${p.uni}: a mistake was reported`),
+    body: t((p) => p.text, (p) => p.text, (p) => p.text),
   },
   overdue: {
     title: t((p) => `Muddati o'tgan ishlar: ${p.count}`, (p) => `Просроченные дела: ${p.count}`, (p) => `Overdue work: ${p.count}`),

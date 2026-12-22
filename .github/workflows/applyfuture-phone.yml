@@ -1,0 +1,124 @@
+name: ApplyFuture on phones
+
+# Builds the app for Android and iPhone (apps/applyfuture-mobile) and uses it on simulated phones the way a person does
+# (apps/applyfuture-mobile/test/phone.mjs). The server with invented people stands on the same machine.
+# The pictures of what was on the screens are kept.
+
+on:
+  push:
+    branches: [main, 'claude/**']
+    paths: ['apps/applyfuture-mobile/**', 'apps/applyfuture/src/client/phone*', '.github/workflows/applyfuture-phone.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: applyfuture-phone-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  android:
+    name: Android
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      APPLY_SITE: http://10.0.2.2:8790
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Put the pages into the app
+        run: |
+          mkdir -p apps/applyfuture/dist && touch apps/applyfuture/dist/theme.js
+          printf '<!doctype html>\n<html lang="en">\n  <head>\n    <meta charset="utf-8" />\n    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />\n    <script src="/theme.js"></script>\n  </head>\n  <body><h1>Sign in</h1></body>\n</html>\n' > apps/applyfuture/dist/index.html
+          node apps/applyfuture-mobile/scripts/www.mjs --check
+          cd apps/applyfuture-mobile && npx cap sync android
+      - name: Build the app
+        working-directory: apps/applyfuture-mobile/android
+        run: JAVA_HOME=$JAVA_HOME_21_X64 bash ./gradlew --no-daemon --console=plain assembleDebug
+      - name: Switch a phone on
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          tools=$ANDROID_HOME/cmdline-tools/latest/bin
+          (yes || true) | $tools/sdkmanager --install emulator platform-tools 'system-images;android-36;google_apis;x86_64' > sdk.log 2>&1 || { tail -30 sdk.log; exit 1; }
+          echo no | $tools/avdmanager create avd --name phone --package 'system-images;android-36;google_apis;x86_64' --device pixel_7
+          nohup $ANDROID_HOME/emulator/emulator -avd phone -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 4096 > emulator.log 2>&1 &
+          timeout 400 bash -c 'adb wait-for-device; until [ "$(adb shell getprop sys.boot_completed | tr -d "\r")" = 1 ]; do sleep 3; done' || { tail -40 emulator.log; exit 1; }
+          adb shell settings put global window_animation_scale 0
+          adb shell settings put global transition_animation_scale 0
+          adb shell settings put global animator_duration_scale 0
+          adb shell getprop ro.build.version.release
+          adb shell dumpsys package com.google.android.webview | grep versionName | head -1
+      - name: Use the app
+        run: |
+          export PATH="$PATH:$ANDROID_HOME/platform-tools"
+          adb install -r apps/applyfuture-mobile/android/app/build/outputs/apk/debug/app-debug.apk
+          node apps/applyfuture-mobile/test/phone.mjs android --shots shots
+      - if: always()
+        run: adb logcat -d > logcat.txt || true
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: android
+          path: |
+            shots
+            logcat.txt
+          retention-days: 14
+
+  iphone:
+    name: iPhone
+    # Capacitor 9 wants Xcode 27.
+    runs-on: xcode-27
+    timeout-minutes: 60
+    env:
+      APPLY_SITE: http://127.0.0.1:8790
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Put the pages into the app
+        run: |
+          mkdir -p apps/applyfuture/dist && touch apps/applyfuture/dist/theme.js
+          printf '<!doctype html>\n<html lang="en">\n  <head>\n    <meta charset="utf-8" />\n    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />\n    <script src="/theme.js"></script>\n  </head>\n  <body><h1>Sign in</h1></body>\n</html>\n' > apps/applyfuture/dist/index.html
+          node apps/applyfuture-mobile/scripts/www.mjs --check
+          cd apps/applyfuture-mobile && npx cap sync ios
+      - name: Build the app
+        working-directory: apps/applyfuture-mobile/ios/App
+        run: |
+          set -o pipefail
+          xcodebuild -version
+          xcrun simctl list devices available | grep -i "iphone\|-- ios"
+          # The server on this machine has no certificate. The app people get makes no such exception.
+          /usr/libexec/PlistBuddy -c 'Add :NSAppTransportSecurity dict' -c 'Add :NSAppTransportSecurity:NSAllowsArbitraryLoads bool true' App/Info.plist
+          xcodebuild -project App.xcodeproj -scheme App -configuration Debug -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/app" ARCHS=arm64 CODE_SIGN_IDENTITY=- build > "$RUNNER_TEMP/build.log" 2>&1 || { grep -n "error:\|warning: .*App/App" "$RUNNER_TEMP/build.log" | head -40; tail -40 "$RUNNER_TEMP/build.log"; exit 1; }
+          grep "warning:" "$RUNNER_TEMP/build.log" | grep "App/App" | sort -u | head -20 || true
+      - name: Switch a phone on
+        run: |
+          id=$(xcrun simctl list devices available -j | node -e 'const d = JSON.parse(require("fs").readFileSync(0)).devices; const all = Object.entries(d).filter(([k]) => k.includes("iOS")).sort(([a], [b]) => a.localeCompare(b, "en", { numeric: true })).at(-1)[1].filter((x) => /^iPhone \d+$/.test(x.name)); console.log((all.at(-1) ?? Object.values(d).flat().find((x) => x.name.startsWith("iPhone"))).udid)')
+          echo "PHONE=$id" >> "$GITHUB_ENV"
+          xcrun simctl boot "$id"
+          xcrun simctl bootstatus "$id"
+          xcrun simctl install "$id" "$RUNNER_TEMP/app/Build/Products/Debug-iphonesimulator/App.app"
+      - name: Use the app
+        run: |
+          (xcodebuild test -project apps/applyfuture-mobile/test/ios/Finger.xcodeproj -scheme Finger -destination "id=$PHONE" -derivedDataPath "$RUNNER_TEMP/finger" CODE_SIGN_IDENTITY=- > finger.log 2>&1 &)
+          xcrun simctl spawn "$PHONE" log stream --level debug --predicate 'process == "App"' > app.log 2>&1 &
+          node apps/applyfuture-mobile/test/phone.mjs ios --shots shots || { tail -30 finger.log; exit 1; }
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: iphone
+          path: |
+            shots
+            finger.log
+            app.log
+          retention-days: 14

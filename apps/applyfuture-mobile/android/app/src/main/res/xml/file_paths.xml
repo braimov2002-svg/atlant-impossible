@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <!-- Pictures the camera makes for us, and the files handed to other apps (PhonePlugin). -->
+    <external-files-path name="camera" path="Pictures" />
+    <cache-path name="handed" path="handed" />
+</paths>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The colours of apps/applyfuture/src/client/styles.css. -->
+    <color name="main">#1D4ED8</color>
+    <color name="icon_back">#1D4ED8</color>
+    <color name="paper_light">#F8FAFC</color>
+    <color name="paper_dark">#0F172A</color>
+    <color name="paper">@color/paper_light</color>
+    <color name="mark">#1D4ED8</color>
+</resources>

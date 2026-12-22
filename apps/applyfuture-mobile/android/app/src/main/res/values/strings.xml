@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">ApplyFuture</string>
+    <string name="apps">Applications</string>
+    <string name="docs">Documents</string>
+    <string name="study">Study</string>
+</resources>

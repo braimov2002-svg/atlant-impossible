@@ -1,0 +1,541 @@
+{
+  "slug": "asu",
+  "name": "Arizona State University",
+  "country": "US",
+  "city": "Tempe",
+  "kind": "public",
+  "website": "https://www.asu.edu",
+  "aliases": [
+    "asu",
+    "arizona",
+    "arizona state",
+    "arizona shtat universiteti",
+    "arizona davlat universiteti",
+    "arizona universiteti",
+    "асу",
+    "аризона",
+    "аризона стейт",
+    "аризона штат университети",
+    "аризона давлат университети",
+    "университет штата аризона",
+    "аризонский государственный университет",
+    "tempe",
+    "темпе",
+    "feniks",
+    "финикс"
+  ],
+  "qs_rank": null,
+  "about": {
+    "uz": "Arizona shtatidagi davlat universiteti, asosiy kampusi Finiks yonidagi Tempe shahrida. 2025-yil kuzida bu yerda 14 600 xalqaro talaba o'qigan.",
+    "ru": "Государственный университет в штате Аризона, главный кампус в городе Темпе рядом с Финиксом. Осенью 2025 года здесь учились 14 600 иностранных студентов.",
+    "en": "A public university in Arizona; the main campus is in Tempe, next to Phoenix. In fall 2025 it had 14,600 international students."
+  },
+  "accept": {
+    "high": true,
+    "note": {
+      "uz": "2025-yil kuzida 1-kursga 69 617 ariza kelgan, 61 533 tasi qabul qilingan (88%). Xalqaro abituriyentlardan 8 906 tadan 8 009 tasi (90%).",
+      "ru": "Осенью 2025 года на 1-й курс подали 69 617 заявок, приняли 61 533 (88%). Из иностранных абитуриентов — 8 009 из 8 906 (90%).",
+      "en": "For fall 2025, 61,533 of 69,617 first-year applicants were admitted (88%); of international applicants 8,009 of 8,906 (90%)."
+    }
+  },
+  "sources": [
+    {
+      "url": "https://admission.asu.edu/apply/international/first-year",
+      "title": "International first-year student",
+      "official": true
+    },
+    {
+      "url": "https://admission.asu.edu/apply/international/undergrad/english-proficiency",
+      "title": "English Language Proficiency Admission (undergraduate)",
+      "official": true
+    },
+    {
+      "url": "https://admission.asu.edu/apply/first-year/admission",
+      "title": "First-year admission requirements (grades, fee)",
+      "official": true
+    },
+    {
+      "url": "https://admission.asu.edu/apply/first-year",
+      "title": "First-year student (priority and regular dates)",
+      "official": true
+    },
+    {
+      "url": "https://admission.asu.edu/apply/transcripts",
+      "title": "Transcripts",
+      "official": true
+    },
+    {
+      "url": "https://admission.asu.edu/apply/international/graduate",
+      "title": "International graduate student",
+      "official": true
+    },
+    {
+      "url": "https://admission.asu.edu/apply/international/graduate/english-proficiency",
+      "title": "International graduate student English proficiency",
+      "official": true
+    },
+    {
+      "url": "https://admission.asu.edu/cost-aid/international",
+      "title": "International Student Cost of College 2026-2027",
+      "official": true
+    },
+    {
+      "url": "https://students.asu.edu/yourtuition",
+      "title": "Tuition update 2027-2028: base tuition for international students",
+      "official": true
+    },
+    {
+      "url": "https://issc.asu.edu/f-1j-1-students/financial-guarantee",
+      "title": "Proof of funding",
+      "official": true
+    },
+    {
+      "url": "https://students.asu.edu/sites/g/files/litvpz3166/files/2026-03/3-6-2026%20Financial-Guarantee-Form-AY%2026-27.pdf",
+      "title": "Financial Guarantee Form AY 2026-27 (PDF)",
+      "official": true
+    },
+    {
+      "url": "https://admission.asu.edu/apply/international/student-visa",
+      "title": "How to Get a Student Visa: I-20 and SEVIS (dates for fall 2027)",
+      "official": true
+    },
+    {
+      "url": "https://tuition.asu.edu/new-american-university/international",
+      "title": "International New American University Scholarships 2027-2028",
+      "official": true
+    },
+    {
+      "url": "https://scai.engineering.asu.edu/graduate-admissions/",
+      "title": "School of Computing and Augmented Intelligence: graduate admissions",
+      "official": true
+    },
+    {
+      "url": "https://wpcarey.asu.edu/masters-programs/information-management",
+      "title": "W. P. Carey: MS Information Systems Management, deadlines",
+      "official": true
+    },
+    {
+      "url": "https://globallaunch.asu.edu/campus-immersion-dates-and-deadlines",
+      "title": "Global Launch: Campus Immersion dates and deadlines",
+      "official": true
+    },
+    {
+      "url": "https://globallaunch.asu.edu/campus-immersion-costs",
+      "title": "Global Launch: Campus Immersion costs",
+      "official": true
+    },
+    {
+      "url": "https://globallaunch.asu.edu/campus-immersion-how-apply",
+      "title": "Global Launch: Campus Immersion, how to apply",
+      "official": true
+    },
+    {
+      "url": "https://globallaunch.asu.edu/learn-english/english-language-program/asu-admission",
+      "title": "Global Launch: conditional admission to ASU",
+      "official": true
+    },
+    {
+      "url": "https://uoia.asu.edu/sites/g/files/litvpz1436/files/2026-06/CDS%202025-26%20-%20ASU%20Campus%20Immersion.pdf",
+      "title": "ASU Common Data Set 2025-2026 (PDF)",
+      "official": true
+    },
+    {
+      "url": "https://news.asu.edu/20250813-sun-devil-community-asu-welcomes-14600-international-students-fall",
+      "title": "ASU welcomes 14,600 international students this fall",
+      "official": true
+    }
+  ],
+  "checked_at": "2026-12-22",
+  "programs": [
+    {
+      "code": "bachelor-en",
+      "level": "bachelor",
+      "name": {
+        "uz": "Bakalavr (ingliz tilida)",
+        "ru": "Бакалавриат (на английском)",
+        "en": "Bachelor's (in English)"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "business",
+        "it",
+        "engineering",
+        "health",
+        "media"
+      ],
+      "majors": [
+        "Electrical Engineering",
+        "Software Engineering",
+        "Nursing",
+        "Global Management",
+        "International Trade",
+        "Journalism and Mass Communication"
+      ],
+      "tuition": {
+        "min": 40234,
+        "max": 40234,
+        "currency": "USD",
+        "per": "year",
+        "year": 2027
+      },
+      "months": 48,
+      "fee": {
+        "amount": 90,
+        "currency": "USD"
+      },
+      "min_grade": 75,
+      "tests": [
+        {
+          "test": "ielts",
+          "min": 6
+        },
+        {
+          "test": "toefl",
+          "min": 61
+        },
+        {
+          "test": "duolingo",
+          "min": 95
+        },
+        {
+          "test": "pte",
+          "min": 53
+        }
+      ],
+      "tests_required": false,
+      "tests_note": {
+        "uz": "Muhandislik: IELTS 6.5 / TOEFL 79 / Duolingo 105; hamshiralik: IELTS 6.5; jurnalistika: IELTS 7.0 / TOEFL 100 / Duolingo 120. 2026-yil 21-yanvardan topshirilgan TOEFL yangi shkalada: umumiy va har bir bo'lim 3.5. Ball yetmasa, shartli qabul bo'lishi mumkin: ingliz tili talabini bajarishga 3 semestrgacha vaqt beriladi.",
+        "ru": "Инженерия: IELTS 6.5 / TOEFL 79 / Duolingo 105; сестринское дело: IELTS 6.5; журналистика: IELTS 7.0 / TOEFL 100 / Duolingo 120. TOEFL, сданный с 21 января 2026 года, — по новой шкале: 3.5 в целом и в каждой части. Если баллов не хватает, возможно условное зачисление: до 3 семестров на выполнение требования по английскому.",
+        "en": "Engineering: IELTS 6.5 / TOEFL 79 / Duolingo 105; nursing: IELTS 6.5; journalism: IELTS 7.0 / TOEFL 100 / Duolingo 120. TOEFL taken from 21 January 2026 uses the new scale: 3.5 overall and in every section. Below the minimum, conditional admission is possible: up to 3 semesters to meet the English requirement."
+      },
+      "school_years": null,
+      "funds": {
+        "amount": 70950,
+        "currency": "USD"
+      },
+      "docs": [
+        {
+          "type": "school_transcript",
+          "required": true,
+          "translate": [
+            "en"
+          ],
+          "note": {
+            "uz": "9-sinfdan boshlab baholar: asl nusxa yoki maktab tasdiqlagan nusxa. Notarius tasdiqlagan nusxa va o'zingiz qilgan tarjima qabul qilinmaydi.",
+            "ru": "Оценки начиная с 9 класса: оригинал или копия, заверенная школой. Нотариальная копия и собственный перевод не принимаются.",
+            "en": "Grades from year 9 on: the original or a copy certified by the school. A notary's copy or your own translation is not accepted."
+          }
+        },
+        {
+          "type": "school_diploma",
+          "required": true,
+          "translate": [
+            "en"
+          ]
+        },
+        {
+          "type": "language_cert",
+          "required": false,
+          "note": {
+            "uz": "Sertifikat 2 yildan eski bo'lmasin.",
+            "ru": "Сертификату должно быть не больше 2 лет.",
+            "en": "The certificate must not be older than 2 years."
+          }
+        },
+        {
+          "type": "passport",
+          "required": true,
+          "later": true,
+          "note": {
+            "uz": "I-20 (viza uchun hujjat) olishda kerak bo'ladi.",
+            "ru": "Нужен для получения I-20 (документ для визы).",
+            "en": "Needed for the I-20 (the document for the visa)."
+          }
+        },
+        {
+          "type": "bank_statement",
+          "required": true,
+          "later": true,
+          "note": {
+            "uz": "I-20 uchun: Financial Guarantee shakli va oxirgi 12 oy ichida berilgan bank hujjatlari, bir o'quv yiliga yetadigan pul.",
+            "ru": "Для I-20: форма Financial Guarantee и банковские документы не старше 12 месяцев, сумма на один учебный год.",
+            "en": "For the I-20: the Financial Guarantee form and bank documents not older than 12 months, enough for one academic year."
+          }
+        }
+      ],
+      "intakes": [
+        {
+          "term": "2027-08",
+          "open": null,
+          "close": "2027-01-15",
+          "docs_by": null,
+          "result": null,
+          "start": "2027-08-19",
+          "sure": false
+        }
+      ],
+      "result_weeks": null,
+      "method": "portal",
+      "apply_url": "https://admission.asu.edu/apply/international/first-year",
+      "interview": "",
+      "scholarship": {
+        "uz": "New American University stipendiyasi (2027–2028): baho va ingliz tili baliga qarab yiliga 10 000 dan 17 500 dollargacha, 8 semestrgacha. O'rtacha baho 3.01–3.10: 10 000; 3.11–3.40: 12 000; 3.41–3.80: 13 500; 3.81–3.99: 15 500; 4.0: 17 500 dollar.",
+        "ru": "Стипендия New American University (2027–2028): от 10 000 до 17 500 долларов в год в зависимости от оценок и балла по английскому, до 8 семестров. Средний балл 3.01–3.10: 10 000; 3.11–3.40: 12 000; 3.41–3.80: 13 500; 3.81–3.99: 15 500; 4.0: 17 500 долларов.",
+        "en": "New American University Scholarship (2027–2028): $10,000 to $17,500 a year depending on grades and English score, for up to 8 semesters. GPA 3.01–3.10: $10,000; 3.11–3.40: $12,000; 3.41–3.80: $13,500; 3.81–3.99: $15,500; 4.0: $17,500."
+      },
+      "notes": {
+        "uz": "O'qish narxiga yig'imlar qo'shiladi: 2026–2027 da fakultet yig'imi 2 190 dollargacha, xalqaro talaba yig'imi 400 va boshqa 550 dollar. Baho: asosiy fanlardan 4.00 dan 3.00, yoki sinfning eng yaxshi 25 foizi, yoki SAT/ACT. SAT/ACT majburiy emas. 15-yanvar asosiy sana, undan keyin ham ariza qabul qilinishi mumkin. 2027-yil kuzi uchun I-20 16-iyulgacha beriladi.",
+        "ru": "К цене добавляются сборы: в 2026–2027 факультетский до 2 190 долларов, для иностранных студентов 400 и ещё 550 долларов. Оценки: 3.00 из 4.00 по основным предметам, или лучшие 25% класса, или SAT/ACT. SAT/ACT не обязателен. 15 января — основная дата, заявки могут принимать и позже. I-20 на осень 2027 года выдают до 16 июля.",
+        "en": "Fees come on top of tuition: in 2026–2027 a college fee of up to $2,190, an international student fee of $400 and $550 of other fees. Grades: 3.00 of 4.00 in the core subjects, or top 25% of the class, or SAT/ACT. SAT/ACT is not required. 15 January is the regular date; applications may be accepted later too. The I-20 for fall 2027 is issued until 16 July."
+      },
+      "confidence": "official"
+    },
+    {
+      "code": "master-en",
+      "level": "master",
+      "name": {
+        "uz": "Magistratura (ingliz tilida)",
+        "ru": "Магистратура (на английском)",
+        "en": "Master's (in English)"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "business",
+        "it",
+        "engineering",
+        "law"
+      ],
+      "majors": [
+        "Computer Science",
+        "Data Science, Analytics and Engineering",
+        "Software Engineering",
+        "Information Systems Management",
+        "Global Management",
+        "Legal Studies"
+      ],
+      "tuition": {
+        "min": 43750,
+        "max": 43750,
+        "currency": "USD",
+        "per": "year",
+        "year": 2027
+      },
+      "months": null,
+      "fee": {
+        "amount": 120,
+        "currency": "USD"
+      },
+      "min_grade": 75,
+      "tests": [
+        {
+          "test": "ielts",
+          "min": 6.5
+        },
+        {
+          "test": "toefl",
+          "min": 80
+        },
+        {
+          "test": "duolingo",
+          "min": 105
+        },
+        {
+          "test": "pte",
+          "min": 60
+        }
+      ],
+      "tests_required": true,
+      "tests_note": {
+        "uz": "2026-yil 21-yanvardan topshirilgan TOEFL yangi shkalada kamida 4 bo'lsin. Ayrim yo'nalishlar yuqoriroq ball so'raydi. Sertifikat o'qish boshlanishidan 2 yildan ortiq oldin olingan bo'lmasin.",
+        "ru": "TOEFL, сданный с 21 января 2026 года, — не ниже 4 по новой шкале. Некоторые программы просят больше. Сертификат должен быть получен не раньше чем за 2 года до начала учёбы.",
+        "en": "TOEFL taken from 21 January 2026 must be at least 4 on the new scale. Some programmes ask for more. The certificate must be taken no more than 2 years before studies start."
+      },
+      "school_years": null,
+      "funds": {
+        "amount": 69132,
+        "currency": "USD"
+      },
+      "docs": [
+        {
+          "type": "uni_transcript",
+          "required": true,
+          "translate": [
+            "en"
+          ],
+          "note": {
+            "uz": "Bakalavr yoki undan yuqori daraja olgan har bir universitetdan rasmiy nusxa. Tarjimani o'zingiz qilishingiz mumkin emas.",
+            "ru": "Официальный экземпляр от каждого университета, где получена степень бакалавра или выше. Переводить самому нельзя.",
+            "en": "One official set from every university where you earned a bachelor's or higher degree. You may not translate it yourself."
+          }
+        },
+        {
+          "type": "language_cert",
+          "required": true
+        },
+        {
+          "type": "motivation",
+          "required": false,
+          "note": {
+            "uz": "Yo'nalishga bog'liq.",
+            "ru": "Зависит от программы.",
+            "en": "Depends on the programme."
+          }
+        },
+        {
+          "type": "cv",
+          "required": false,
+          "note": {
+            "uz": "Yo'nalishga bog'liq.",
+            "ru": "Зависит от программы.",
+            "en": "Depends on the programme."
+          }
+        },
+        {
+          "type": "recommendation",
+          "required": false,
+          "note": {
+            "uz": "Yo'nalishga bog'liq.",
+            "ru": "Зависит от программы.",
+            "en": "Depends on the programme."
+          }
+        },
+        {
+          "type": "other",
+          "required": false,
+          "note": {
+            "uz": "GRE yoki GMAT, faqat yo'nalish so'rasa.",
+            "ru": "GRE или GMAT, только если требует программа.",
+            "en": "GRE or GMAT, only if the programme asks for it."
+          }
+        },
+        {
+          "type": "passport",
+          "required": true,
+          "later": true,
+          "note": {
+            "uz": "I-20 uchun. AQShga kirish kunidan keyin yana kamida 6 oy amal qilsin.",
+            "ru": "Для I-20. Должен действовать ещё минимум 6 месяцев после въезда в США.",
+            "en": "For the I-20. Must be valid for at least 6 months after you enter the US."
+          }
+        },
+        {
+          "type": "bank_statement",
+          "required": true,
+          "later": true,
+          "note": {
+            "uz": "I-20 uchun: Financial Guarantee shakli, oxirgi 6 oyda to'ldirilgan va bank imzolagan.",
+            "ru": "Для I-20: форма Financial Guarantee, заполненная за последние 6 месяцев и подписанная банком.",
+            "en": "For the I-20: the Financial Guarantee form, dated within the past 6 months and signed by the bank."
+          }
+        }
+      ],
+      "intakes": [
+        {
+          "term": "2027-08",
+          "open": null,
+          "close": null,
+          "docs_by": null,
+          "result": null,
+          "start": "2027-08-19",
+          "sure": true
+        }
+      ],
+      "result_weeks": null,
+      "method": "portal",
+      "apply_url": "https://admission.asu.edu/apply/international/graduate",
+      "interview": "",
+      "scholarship": null,
+      "notes": {
+        "uz": "Narx to'liq yuklama uchun; 2026–2027 jadvalida semestriga 9 kredit uchun 30 348 dollar ko'rsatilgan. Muddatlar yo'nalishga qarab: Computer Science 1-dekabr, Data Science 31-dekabr, Information Systems Management 1-fevral (xalqaro, asosiy) va 1-aprel 2027 (oxirgi). W. P. Carey biznes maktabi uchun hisobda 84 566 dollar ko'rsatiladi. Baho: bakalavrning oxirgi 60 kreditida 4.00 dan 3.00; pastroq bo'lsa ham ko'rib chiqilishi mumkin.",
+        "ru": "Цена — за полную нагрузку; в таблице 2026–2027 за 9 кредитов в семестр указано 30 348 долларов. Сроки зависят от программы: Computer Science — 1 декабря, Data Science — 31 декабря, Information Systems Management — 1 февраля (основной для иностранцев) и 1 апреля 2027 (последний). Для бизнес-школы W. P. Carey на счёте показывают 84 566 долларов. Оценки: 3.00 из 4.00 за последние 60 кредитов бакалавриата; если ниже, заявку всё равно могут рассмотреть.",
+        "en": "The price is for a full load; the 2026–2027 table shows $30,348 for 9 credits a semester. Deadlines depend on the programme: Computer Science 1 December, Data Science 31 December, Information Systems Management 1 February (international priority) and 1 April 2027 (final). For the W. P. Carey business school you show $84,566. Grades: 3.00 of 4.00 in the last 60 credits of the bachelor's; lower may still be considered."
+      },
+      "confidence": "official"
+    },
+    {
+      "code": "language",
+      "level": "language",
+      "name": {
+        "uz": "Ingliz tili kursi (Global Launch, 8 hafta)",
+        "ru": "Курс английского (Global Launch, 8 недель)",
+        "en": "English course (Global Launch, 8 weeks)"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [],
+      "tuition": {
+        "min": 2950,
+        "max": 2950,
+        "currency": "USD",
+        "per": "term",
+        "year": 2026
+      },
+      "months": 2,
+      "fee": {
+        "amount": 125,
+        "currency": "USD"
+      },
+      "min_grade": null,
+      "tests": [],
+      "tests_required": false,
+      "tests_note": {
+        "uz": "Ingliz tili sertifikati kerak emas.",
+        "ru": "Сертификат по английскому не нужен.",
+        "en": "No English certificate is needed."
+      },
+      "school_years": null,
+      "funds": null,
+      "docs": [
+        {
+          "type": "passport",
+          "required": true
+        },
+        {
+          "type": "bank_statement",
+          "required": true,
+          "note": {
+            "uz": "Moliyaviy kafolat xati, F-1 vizasi uchun.",
+            "ru": "Письмо о финансовой гарантии, для визы F-1.",
+            "en": "Financial guarantee letter, for the F-1 visa."
+          }
+        }
+      ],
+      "intakes": [
+        {
+          "term": "2027-03",
+          "open": null,
+          "close": null,
+          "docs_by": null,
+          "result": null,
+          "start": "2027-03-15",
+          "sure": true
+        },
+        {
+          "term": "2027-05",
+          "open": null,
+          "close": "2027-04-10",
+          "docs_by": null,
+          "result": null,
+          "start": "2027-05-17",
+          "sure": true
+        }
+      ],
+      "result_weeks": null,
+      "method": "portal",
+      "apply_url": "https://globallaunch.asu.edu/campus-immersion-how-apply",
+      "interview": "",
+      "scholarship": null,
+      "notes": {
+        "uz": "Yana 575 dollar yig'im va taxminan 250 dollar kitob uchun. 18 yoshdan; 17 yoshda maktabni bitirganlik hujjati va ota-ona roziligi bilan. Advanced 2 darajasini B- (80%) bilan tugatgan talabaga ASUga kirishda TOEFL kerak bo'lmaydi. ASUga shartli qabul qilinganlar 125 dollar ariza pulini to'lamaydi.",
+        "ru": "Ещё 575 долларов сборов и около 250 долларов на учебники. С 18 лет; в 17 лет — с документом об окончании школы и согласием родителей. Кто закончил уровень Advanced 2 с оценкой B- (80%), тому TOEFL для поступления в ASU не нужен. Условно зачисленные в ASU не платят взнос 125 долларов.",
+        "en": "Another $575 of fees and about $250 for books. From age 18; at 17 with proof of finishing school and the parents' consent. If you finish the Advanced 2 level with B- (80%), ASU does not ask for TOEFL. Those conditionally admitted to ASU do not pay the $125 application fee."
+      },
+      "confidence": "official"
+    }
+  ]
+}

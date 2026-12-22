@@ -1,0 +1,325 @@
+{
+  "slug": "inha",
+  "name": "Inha University",
+  "name_local": "인하대학교",
+  "country": "KR",
+  "city": "Incheon",
+  "kind": "private",
+  "website": "https://www.inha.ac.kr/",
+  "aliases": ["inha", "inha universiteti", "inha university", "инха", "университет инха", "inxa", "инҳа", "인하", "인하대", "인하대학교"],
+  "qs_rank": null,
+  "about": {
+    "uz": "Seulga yaqin Incheon shahridagi xususiy universitet. Muhandislik yo'nalishlari ko'p. Bu Toshkentdagi Inha universiteti emas, Koreyadagi universitetning o'zi.",
+    "ru": "Частный университет в городе Инчхон, рядом с Сеулом. Много инженерных направлений. Это не университет Инха в Ташкенте, а сам университет в Корее.",
+    "en": "Private university in Incheon, next to Seoul, with many engineering majors. This is the university in Korea itself, not Inha University in Tashkent."
+  },
+  "accept": {"high": false},
+  "sources": [
+    {
+      "url": "https://apply.inha.ac.kr/bbs/apply/148681/185116/download.do",
+      "title": "Spring 2027 Undergraduate International Student Admission Application Handbook",
+      "official": true
+    },
+    {
+      "url": "https://internationalcenter.inha.ac.kr/bbs/internationalcenter/2491/181441/download.do",
+      "title": "Fall 2027 Undergraduate International Student Admission Application Handbook",
+      "official": true
+    },
+    {
+      "url": "https://www.inha.ac.kr/bbs/kr/8/39151/download.do",
+      "title": "Undergraduate tuition by field, 2026 (2026학년도 학부 계열별 등록금)",
+      "official": true
+    },
+    {
+      "url": "https://grad.inha.ac.kr/bbs/grad/1252/192866/artclView.do",
+      "title": "Graduate School: Spring 2027 International General Admission",
+      "official": true
+    },
+    {"url": "https://apply.inha.ac.kr/apply/18406/subview.do", "title": "International Admissions: Admission Timeline", "official": true},
+    {"url": "https://apply.inha.ac.kr/apply/18403/subview.do", "title": "International Admissions: Scholarship", "official": true},
+    {"url": "https://ltc.inha.ac.kr/ltc/11120/subview.do", "title": "Language Training Center: Application Guide", "official": true},
+    {"url": "https://ltc.inha.ac.kr/ltc/11118/subview.do", "title": "Language Training Center: Program Information", "official": true}
+  ],
+  "checked_at": "2026-12-22",
+  "programs": [
+    {
+      "code": "bachelor-ko",
+      "level": "bachelor",
+      "name": {"uz": "Bakalavr, koreys tilida", "ru": "Бакалавриат на корейском языке", "en": "Bachelor's, Korean track"},
+      "teach": ["ko"],
+      "fields": ["business", "it", "engineering", "science", "health", "humanities", "languages", "social", "design", "media", "sport"],
+      "majors": [
+        "Mechanical Engineering",
+        "Aerospace Engineering",
+        "Naval Architecture and Ocean Engineering",
+        "Industrial Engineering",
+        "Chemical Engineering",
+        "Civil Engineering",
+        "Electrical and Electronic Engineering",
+        "Semiconductor Systems Engineering",
+        "Computer Engineering",
+        "AI Engineering",
+        "Data Science",
+        "Smart Mobility Engineering",
+        "Design Technology",
+        "Biological Engineering",
+        "Biological Sciences",
+        "Mathematics",
+        "Statistics",
+        "Physics",
+        "Chemistry",
+        "Business Administration",
+        "International Trade",
+        "Asia Pacific School of Logistics",
+        "Public Administration",
+        "Political Science and International Relations",
+        "Media and Communication",
+        "Economics",
+        "Consumer Science",
+        "Child Studies",
+        "Korean Language and Literature",
+        "Cultural Contents and Management",
+        "Nursing"
+      ],
+      "tuition": {"min": 4253000, "max": 5462000, "currency": "KRW", "per": "semester", "year": 2026},
+      "months": 48,
+      "fee": {"amount": 150000, "currency": "KRW"},
+      "min_grade": null,
+      "tests": [{"test": "topik", "min": 3}],
+      "tests_required": false,
+      "tests_note": {
+        "uz": "TOPIK o'rniga koreys tili kursining 4-darajasini bitirgan guvohnoma ham bo'ladi. TOPIK 2 (yoki kursning 3-darajasi) bilan faqat Global Liberal Studies bo'limiga kirish mumkin: u yerda birinchi yili koreys tili uchun alohida to'lanadi (yiliga taxminan 1,5 mln von).",
+        "ru": "Вместо TOPIK подойдёт справка об окончании 4-го уровня курса корейского языка. С TOPIK 2 (или 3-м уровнем курса) берут только на отделение Global Liberal Studies: там в первый год отдельно платят за корейский (около 1,5 млн вон в год).",
+        "en": "Instead of TOPIK, a certificate of finishing level 4 of a Korean language course is accepted. With TOPIK 2 (or level 3 of a course) only the Division of Global Liberal Studies is open; there you pay separately for Korean classes in the first year (about 1.5 million won a year)."
+      },
+      "school_years": null,
+      "funds": {"amount": 16000, "currency": "USD"},
+      "docs": [
+        {"type": "application_form", "required": true, "original": true},
+        {
+          "type": "photo",
+          "required": true,
+          "note": {
+            "uz": "3,5 × 4,5 sm, ariza shakliga yopishtiriladi",
+            "ru": "3,5 × 4,5 см, на бланк заявления",
+            "en": "3.5 × 4.5 cm, on the application form"
+          }
+        },
+        {"type": "passport", "required": true},
+        {"type": "parents_passport", "required": true},
+        {"type": "school_diploma", "required": true, "apostille": true, "translate": ["en", "ko"], "original": true},
+        {"type": "school_transcript", "required": true, "apostille": true, "translate": ["en", "ko"], "original": true},
+        {
+          "type": "birth_certificate",
+          "required": true,
+          "translate": ["en", "ko"],
+          "original": true,
+          "note": {
+            "uz": "Notarial tarjima bilan. Ota-ona ajrashgan yoki vafot etgan bo'lsa, buni tasdiqlovchi hujjat ham kerak.",
+            "ru": "С нотариальным переводом. Если родители в разводе или кто-то умер, нужен и документ об этом.",
+            "en": "With a notarised translation. If the parents are divorced or one has died, a document proving it is needed too."
+          }
+        },
+        {"type": "language_cert", "required": true},
+        {
+          "type": "bank_statement",
+          "required": true,
+          "original": true,
+          "note": {
+            "uz": "O'zbekiston fuqarolari uchun: O'zbekistondagi KDB Bankdan kamida 16 000 dollar (so'm yoki dollar hisobi). Ingliz tilida, ariza ochilgan kundan 30 kun ichida berilgan bo'lsin. Pul o'qishga qabul qilinguncha hisobda tursin.",
+            "ru": "Для граждан Узбекистана: справка KDB Bank в Узбекистане минимум на 16 000 долларов (счёт в сумах или долларах). На английском, выдана в пределах 30 дней от начала приёма. Деньги должны лежать до дня зачисления.",
+            "en": "For citizens of Uzbekistan: from KDB Bank in Uzbekistan, at least USD 16,000 (sum or dollar account). In English, issued within 30 days of the opening of applications. The money must stay until the day of admission."
+          }
+        },
+        {
+          "type": "other",
+          "required": true,
+          "note": {
+            "uz": "Maktab haqida ma'lumot shakli (Overseas school information), universitet blankasi",
+            "ru": "Форма со сведениями о школе (Overseas school information), бланк университета",
+            "en": "Overseas school information form, the university's own form"
+          }
+        }
+      ],
+      "intakes": [
+        {
+          "term": "2027-03",
+          "open": "2026-09-30",
+          "close": "2026-11-05",
+          "docs_by": "2026-11-12",
+          "result": "2026-12-22",
+          "start": "2027-03-02",
+          "sure": true
+        },
+        {"term": "2027-09", "open": "2027-04-14", "close": "2027-05-11", "docs_by": "2027-05-26", "result": "2027-06-29", "start": null, "sure": true}
+      ],
+      "result_weeks": null,
+      "method": "portal",
+      "apply_url": "https://apply.inha.ac.kr/",
+      "interview": "no",
+      "scholarship": {
+        "uz": "Birinchi semestr uchun: TOPIK 4 — kontraktning 30 foizi, TOPIK 5 — yarmi, TOPIK 6 — hammasi. Keyingi semestrlarda baholarga qarab beriladi.",
+        "ru": "За первый семестр: TOPIK 4 — 30 % оплаты, TOPIK 5 — половина, TOPIK 6 — вся сумма. Дальше — по оценкам.",
+        "en": "For the first semester: TOPIK 4 covers 30% of tuition, TOPIK 5 half, TOPIK 6 all of it. Later semesters depend on grades."
+      },
+      "notes": {
+        "uz": "Narx 2026-yil uchun: gumanitar va ijtimoiy yo'nalishlar 4 253 000 von, muhandislik va san'at 5 462 000 von. Hamshiralik va jismoniy tarbiya faqat mart oyida ochiladi. San'at yo'nalishlariga portfolio kerak.",
+        "ru": "Цены за 2026 год: гуманитарные и социальные направления 4 253 000 вон, инженерия и искусство 5 462 000 вон. Сестринское дело и физкультура — только набор на март. Для искусства нужно портфолио.",
+        "en": "Prices are for 2026: humanities and social sciences 4,253,000 won, engineering and arts 5,462,000 won. Nursing and physical education only start in March. Arts majors need a portfolio."
+      },
+      "confidence": "official"
+    },
+    {
+      "code": "bachelor-en",
+      "level": "bachelor",
+      "name": {"uz": "Bakalavr, ingliz tilida", "ru": "Бакалавриат на английском языке", "en": "Bachelor's, English track"},
+      "teach": ["en"],
+      "fields": ["business", "engineering"],
+      "majors": ["International Business and Trade (IBT)", "Integrated System Engineering (ISE)"],
+      "tuition": null,
+      "months": 48,
+      "fee": {"amount": 150000, "currency": "KRW"},
+      "min_grade": null,
+      "tests": [{"test": "ielts", "min": 5.5}, {"test": "toefl", "min": 71}],
+      "tests_required": true,
+      "tests_note": {
+        "uz": "2026-yil 21-yanvardan keyin topshirilgan TOEFL yangi baholashda kamida 4 bo'lishi kerak. Uyda topshiriladigan testlar (TOEFL Home Edition, IELTS Indicator) qabul qilinmaydi.",
+        "ru": "Для TOEFL, сданного после 21 января 2026 года, нужно минимум 4 по новой шкале. Домашние тесты (TOEFL Home Edition, IELTS Indicator) не принимают.",
+        "en": "TOEFL taken after 21 January 2026 needs at least 4 on the new scale. Tests taken at home (TOEFL Home Edition, IELTS Indicator) are not accepted."
+      },
+      "school_years": null,
+      "funds": {"amount": 16000, "currency": "USD"},
+      "docs": [
+        {"type": "application_form", "required": true, "original": true},
+        {
+          "type": "photo",
+          "required": true,
+          "note": {
+            "uz": "3,5 × 4,5 sm, ariza shakliga yopishtiriladi",
+            "ru": "3,5 × 4,5 см, на бланк заявления",
+            "en": "3.5 × 4.5 cm, on the application form"
+          }
+        },
+        {"type": "passport", "required": true},
+        {"type": "parents_passport", "required": true},
+        {"type": "school_diploma", "required": true, "apostille": true, "translate": ["en", "ko"], "original": true},
+        {"type": "school_transcript", "required": true, "apostille": true, "translate": ["en", "ko"], "original": true},
+        {
+          "type": "birth_certificate",
+          "required": true,
+          "translate": ["en", "ko"],
+          "original": true,
+          "note": {
+            "uz": "Notarial tarjima bilan. Ota-ona ajrashgan yoki vafot etgan bo'lsa, buni tasdiqlovchi hujjat ham kerak.",
+            "ru": "С нотариальным переводом. Если родители в разводе или кто-то умер, нужен и документ об этом.",
+            "en": "With a notarised translation. If the parents are divorced or one has died, a document proving it is needed too."
+          }
+        },
+        {"type": "language_cert", "required": true},
+        {
+          "type": "bank_statement",
+          "required": true,
+          "original": true,
+          "note": {
+            "uz": "O'zbekiston fuqarolari uchun: O'zbekistondagi KDB Bankdan kamida 16 000 dollar (so'm yoki dollar hisobi). Ingliz tilida, ariza ochilgan kundan 30 kun ichida berilgan bo'lsin. Pul o'qishga qabul qilinguncha hisobda tursin.",
+            "ru": "Для граждан Узбекистана: справка KDB Bank в Узбекистане минимум на 16 000 долларов (счёт в сумах или долларах). На английском, выдана в пределах 30 дней от начала приёма. Деньги должны лежать до дня зачисления.",
+            "en": "For citizens of Uzbekistan: from KDB Bank in Uzbekistan, at least USD 16,000 (sum or dollar account). In English, issued within 30 days of the opening of applications. The money must stay until the day of admission."
+          }
+        },
+        {
+          "type": "other",
+          "required": true,
+          "note": {
+            "uz": "Maktab haqida ma'lumot shakli (Overseas school information), universitet blankasi",
+            "ru": "Форма со сведениями о школе (Overseas school information), бланк университета",
+            "en": "Overseas school information form, the university's own form"
+          }
+        }
+      ],
+      "intakes": [
+        {
+          "term": "2027-03",
+          "open": "2026-09-30",
+          "close": "2026-11-05",
+          "docs_by": "2026-11-12",
+          "result": "2026-12-22",
+          "start": "2027-03-02",
+          "sure": true
+        },
+        {"term": "2027-09", "open": "2027-04-14", "close": "2027-05-11", "docs_by": "2027-05-26", "result": "2027-06-29", "start": null, "sure": true}
+      ],
+      "result_weeks": null,
+      "method": "portal",
+      "apply_url": "https://apply.inha.ac.kr/",
+      "interview": "no",
+      "scholarship": null,
+      "notes": null,
+      "confidence": "official"
+    },
+    {
+      "code": "master",
+      "level": "master",
+      "name": {"uz": "Magistratura", "ru": "Магистратура", "en": "Master's"},
+      "teach": ["ko", "en"],
+      "fields": ["business", "it", "engineering", "science", "health", "humanities", "social"],
+      "tuition": null,
+      "months": 24,
+      "fee": {"amount": 105000, "currency": "KRW"},
+      "min_grade": null,
+      "tests": [],
+      "tests_required": null,
+      "tests_note": null,
+      "school_years": null,
+      "funds": null,
+      "docs": [],
+      "intakes": [
+        {
+          "term": "2027-03",
+          "open": "2026-10-13",
+          "close": "2026-11-09",
+          "docs_by": "2026-11-16",
+          "result": "2026-12-29",
+          "start": "2027-03-02",
+          "sure": true
+        }
+      ],
+      "result_weeks": null,
+      "method": "portal",
+      "apply_url": "https://apply.inha.ac.kr/",
+      "interview": "yes",
+      "scholarship": null,
+      "notes": null,
+      "confidence": "official"
+    },
+    {
+      "code": "language",
+      "level": "language",
+      "name": {"uz": "Koreys tili kursi", "ru": "Курс корейского языка", "en": "Korean language course"},
+      "teach": ["ko"],
+      "fields": [],
+      "tuition": {"min": 1400000, "max": 1400000, "currency": "KRW", "per": "term"},
+      "months": 2.5,
+      "fee": {"amount": 100000, "currency": "KRW"},
+      "min_grade": null,
+      "tests": [],
+      "tests_required": false,
+      "tests_note": null,
+      "school_years": null,
+      "funds": null,
+      "docs": [],
+      "intakes": [
+        {"term": "2027-03", "open": null, "close": null, "docs_by": null, "result": null, "start": "2027-03-08", "sure": true},
+        {"term": "2027-06", "open": null, "close": null, "docs_by": null, "result": null, "start": "2027-06-14", "sure": true},
+        {"term": "2027-09", "open": null, "close": null, "docs_by": null, "result": null, "start": "2027-09-13", "sure": true},
+        {"term": "2027-12", "open": null, "close": null, "docs_by": null, "result": null, "start": "2027-12-13", "sure": true}
+      ],
+      "result_weeks": null,
+      "method": "",
+      "apply_url": "https://ltc.inha.ac.kr/ltc/11120/subview.do",
+      "interview": "",
+      "scholarship": null,
+      "notes": null,
+      "confidence": "official"
+    }
+  ]
+}

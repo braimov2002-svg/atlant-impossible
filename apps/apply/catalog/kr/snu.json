@@ -1,0 +1,372 @@
+{
+  "slug": "snu",
+  "name": "Seoul National University",
+  "name_local": "서울대학교",
+  "country": "KR",
+  "city": "Seoul",
+  "kind": "public",
+  "website": "https://en.snu.ac.kr",
+  "aliases": [
+    "snu",
+    "сну",
+    "seoul national",
+    "seul milliy universiteti",
+    "seul milliy",
+    "seul davlat universiteti",
+    "seul universiteti",
+    "сеул миллий университети",
+    "сеульский национальный университет",
+    "сеульский университет",
+    "seouldae",
+    "сеульдэ",
+    "서울대",
+    "서울대학교"
+  ],
+  "qs_rank": null,
+  "about": {
+    "uz": "Seuldagi davlat universiteti, asosiy kampusi Gvanak tumanida. Gumanitar fanlardan muhandislik va tibbiyotgacha deyarli barcha sohalarda o'qitadi.",
+    "ru": "Государственный университет в Сеуле, главный кампус в районе Кванак. Обучает почти по всем направлениям: от гуманитарных наук до инженерии и медицины.",
+    "en": "National university in Seoul with its main campus in Gwanak district. It teaches almost every field, from humanities to engineering and medicine."
+  },
+  "accept": { "high": false },
+  "sources": [
+    { "url": "https://lei.snu.ac.kr/mobile/en/klec/regular/regular.jsp", "title": "SNU Language Education Institute: regular Korean program, 2027 schedule", "official": true },
+    { "url": "https://lei.snu.ac.kr/mobile/en/klec/regular/admission.jsp", "title": "SNU Language Education Institute: regular Korean program, tuition", "official": true },
+    { "url": "https://lei.snu.ac.kr/mobile/en/klec/regular/application.jsp", "title": "SNU Language Education Institute: regular Korean program, how to apply", "official": true },
+    { "url": "https://lei.snu.ac.kr/mobile/brochure/2026_EN.pdf", "title": "The Korean Language Program 2026–2027, brochure (PDF)", "official": true },
+    { "url": "https://admission.snu.ac.kr/webdata/admission/files/2027Spring_under.pdf", "title": "2027 Spring undergraduate admission guide for international students (PDF, Korean)", "official": true },
+    { "url": "https://en.snu.ac.kr/admission/overview/notice?md=v&bbsidx=172484", "title": "Online application for 2027 Spring undergraduate international admissions", "official": true },
+    { "url": "https://en.snu.ac.kr/admission/overview/notice?md=v&bbsidx=164704", "title": "2026 Fall undergraduate admissions guide for international students", "official": true },
+    { "url": "https://admission.snu.ac.kr/international/notice?md=v&bbsidx=154593", "title": "2027 undergraduate international admission plan, changed (Korean)", "official": true },
+    { "url": "https://en.snu.ac.kr/admission/overview/faq/admission", "title": "SNU admissions FAQ", "official": true },
+    { "url": "https://admission.snu.ac.kr/webdata/admission/files/2027Spring_graduate.pdf", "title": "2027 Spring graduate admission guide for international students (PDF, Korean)", "official": true },
+    { "url": "https://en.snu.ac.kr/webdata/uploads/eng/file/2026/01/2026Fall_graduate_eng.pdf", "title": "2026 Fall graduate admission guide for international students (PDF)", "official": true },
+    { "url": "https://www.snu.ac.kr/webdata/uploads/kor/file/2026/02/2026_tuition.pdf", "title": "Tuition table, first semester of 2026 (PDF, Korean)", "official": true },
+    { "url": "https://gsb.snu.ac.kr/en/adminssions/overview", "title": "SNU Graduate School of Business: full-time MBA admissions", "official": true },
+    { "url": "https://en.snu.ac.kr/admission/undergraduate/scholarships/before_admission", "title": "SNU undergraduate scholarships before admission", "official": true },
+    { "url": "https://oga.snu.ac.kr/news/general-scholarship/6392", "title": "SNU Global Scholarship for Spring 2026", "official": true },
+    { "url": "https://oldoga.snu.ac.kr/visa", "title": "SNU Office of International Affairs: visa", "official": true }
+  ],
+  "checked_at": "2026-12-22",
+  "programs": [
+    {
+      "code": "language",
+      "level": "language",
+      "name": {
+        "uz": "Koreys tili kursi (D-4 viza)",
+        "ru": "Курс корейского языка (виза D-4)",
+        "en": "Korean language course (D-4 visa)"
+      },
+      "teach": ["ko"],
+      "fields": [],
+      "tuition": { "min": 1450000, "max": 1800000, "currency": "KRW", "per": "term" },
+      "fee": { "amount": 100000, "currency": "KRW" },
+      "min_grade": null,
+      "tests": [],
+      "tests_required": false,
+      "tests_note": {
+        "uz": "Hujjatlar ro'yxatida til sertifikati yo'q. Darajangizni (1–6) kurs oldidan joylashtirish testi aniqlaydi.",
+        "ru": "В списке документов языкового сертификата нет. Уровень (1–6) определяет тест перед началом курса.",
+        "en": "The list of documents has no language certificate. A placement test before the course decides your level (1–6)."
+      },
+      "funds": { "amount": 10000000, "currency": "KRW" },
+      "docs": [
+        {
+          "type": "motivation",
+          "required": true,
+          "note": {
+            "uz": "O'quv reja (1 bet, A4) va rezyume yoki o'zingiz haqingizda xat.",
+            "ru": "План учёбы (1 страница A4) и резюме или рассказ о себе.",
+            "en": "Study plan (one A4 page) and a résumé or personal statement."
+          }
+        },
+        {
+          "type": "school_diploma",
+          "required": true,
+          "apostille": true,
+          "translate": ["ko", "en"],
+          "note": {
+            "uz": "Tarjima notarius tasdig'i bilan bo'lishi kerak.",
+            "ru": "Перевод должен быть заверен нотариусом.",
+            "en": "The translation must be notarised."
+          }
+        },
+        {
+          "type": "school_transcript",
+          "required": true,
+          "apostille": true,
+          "translate": ["ko", "en"],
+          "note": {
+            "uz": "Tarjima notarius tasdig'i bilan bo'lishi kerak.",
+            "ru": "Перевод должен быть заверен нотариусом.",
+            "en": "The translation must be notarised."
+          }
+        },
+        {
+          "type": "passport",
+          "required": true,
+          "note": {
+            "uz": "Ma'lumotlar yozilgan sahifa nusxasi.",
+            "ru": "Копия страницы с данными.",
+            "en": "Copy of the information page."
+          }
+        },
+        {
+          "type": "bank_statement",
+          "required": true,
+          "note": {
+            "uz": "Kamida 10 000 000 von, oxirgi 30 kunda berilgan. O'zingiz yoki ota-onangiz nomida. Faqat D-4 viza kerak bo'lganlar uchun.",
+            "ru": "Не меньше 10 000 000 вон, выдана за последние 30 дней. На ваше имя или на имя родителя. Только для тех, кому нужна виза D-4.",
+            "en": "At least 10,000,000 won, issued within the last 30 days, in your name or a parent's. Only for those who need a D-4 visa."
+          }
+        },
+        {
+          "type": "family_certificate",
+          "required": false,
+          "note": {
+            "uz": "Faqat pul ota-onangiz hisobida bo'lsa kerak.",
+            "ru": "Нужна, только если деньги на счёте родителя.",
+            "en": "Needed only if the money is in a parent's account."
+          }
+        }
+      ],
+      "intakes": [
+        { "term": "2027-03", "open": "2026-11-02", "close": "2026-12-24", "result": "2027-01-11", "start": "2027-03-08", "sure": true },
+        { "term": "2027-06", "open": "2027-02-01", "close": "2027-03-29", "result": "2027-04-12", "start": "2027-06-07", "sure": true },
+        { "term": "2027-09", "open": "2027-05-03", "close": "2027-06-28", "result": "2027-07-12", "start": "2027-09-06", "sure": true },
+        { "term": "2027-12", "open": "2027-08-02", "close": "2027-09-24", "result": "2027-10-12", "start": "2027-12-06", "sure": true }
+      ],
+      "method": "",
+      "apply_url": "https://lei.snu.ac.kr/mobile/en/klec/regular/application.jsp",
+      "interview": "",
+      "scholarship": null,
+      "notes": {
+        "uz": "Bir chorak 10 hafta, yiliga 4 chorak. Chorak narxi: ertalabki guruh 1 800 000 von, tushdan keyingi guruh 1 650 000 von, yuqori akademik guruh 1 450 000 von. Narx har chorakda o'zgarishi mumkin, to'lashdan oldin tekshiring. Ariza to'lovi qaytarilmaydi.",
+        "ru": "Один семестр курса длится 10 недель, в году их 4. Цена: утренняя группа 1 800 000 вон, дневная 1 650 000 вон, продвинутая академическая 1 450 000 вон. Цена может меняться каждый семестр, проверьте её перед оплатой. Сбор за заявление не возвращают.",
+        "en": "One term is 10 weeks, four terms a year. Price per term: morning class 1,800,000 won, afternoon class 1,650,000 won, advanced academic class 1,450,000 won. The price can change every term, so check it before you pay. The application fee is not refunded."
+      },
+      "confidence": "official"
+    },
+    {
+      "code": "bachelor",
+      "level": "bachelor",
+      "name": {
+        "uz": "Bakalavr, xorijliklar uchun qabul",
+        "ru": "Бакалавриат, приём иностранцев",
+        "en": "Bachelor's, international admission"
+      },
+      "teach": ["ko"],
+      "fields": ["humanities", "social", "business", "engineering", "science", "design"],
+      "tuition": { "min": 2442000, "max": 5038000, "currency": "KRW", "per": "semester", "year": 2026 },
+      "fee": { "amount": 70000, "currency": "KRW" },
+      "min_grade": null,
+      "tests": [
+        { "test": "topik", "min": 3 },
+        { "test": "ielts", "min": 6 },
+        { "test": "toefl", "min": 80 },
+        { "test": "teps", "min": 269 }
+      ],
+      "tests_required": true,
+      "tests_note": {
+        "uz": "Shulardan bittasi yetarli. Koreya universiteti qoshidagi til markazida 4-darajani bitirganlik ham o'tadi. 2026-yil 21-yanvardan boshlab topshirilgan TOEFL uchun yangi shkalada 4.0 kerak. TOEFL ITP va IELTS Indicator qabul qilinmaydi.",
+        "ru": "Достаточно одного из них. Подходит и оконченный 4-й уровень языкового центра при корейском университете. Для TOEFL, сданного с 21 января 2026 года, нужно 4.0 по новой шкале. TOEFL ITP и IELTS Indicator не принимают.",
+        "en": "Any one of these is enough. Finishing level 4 at a Korean university's language institute also counts. For a TOEFL taken from 21 January 2026 on, you need 4.0 on the new scale. TOEFL ITP and IELTS Indicator are not accepted."
+      },
+      "funds": { "amount": 20000000, "currency": "KRW" },
+      "docs": [
+        { "type": "application_form", "required": true },
+        { "type": "motivation", "required": true },
+        {
+          "type": "recommendation",
+          "required": true,
+          "note": {
+            "uz": "Tavsiya beruvchi uni onlayn topshiradi (2027-yil mart uchun 10-iyulgacha edi).",
+            "ru": "Рекомендатель отправляет его онлайн (для марта 2027 года было до 10 июля).",
+            "en": "The recommender sends it online (for March 2027 it was due by 10 July)."
+          }
+        },
+        {
+          "type": "school_diploma",
+          "required": true,
+          "apostille": true,
+          "translate": ["ko", "en"],
+          "original": true,
+          "note": {
+            "uz": "Arizada skaner nusxa yuklanadi. Dastlabki qabuldan keyin apostilli asl nusxa pochta orqali yuboriladi. Tarjima notarial.",
+            "ru": "При подаче загружают скан. После предварительного зачисления оригинал с апостилем отправляют почтой. Перевод нотариальный.",
+            "en": "Upload a scan when you apply. After preliminary admission the original with an apostille goes by post. The translation must be notarised."
+          }
+        },
+        {
+          "type": "school_transcript",
+          "required": true,
+          "apostille": true,
+          "translate": ["ko", "en"],
+          "original": true,
+          "note": {
+            "uz": "Arizada skaner nusxa yuklanadi. Dastlabki qabuldan keyin apostilli asl nusxa pochta orqali yuboriladi. Tarjima notarial.",
+            "ru": "При подаче загружают скан. После предварительного зачисления оригинал с апостилем отправляют почтой. Перевод нотариальный.",
+            "en": "Upload a scan when you apply. After preliminary admission the original with an apostille goes by post. The translation must be notarised."
+          }
+        },
+        { "type": "language_cert", "required": true },
+        { "type": "passport", "required": true },
+        {
+          "type": "parents_passport",
+          "required": true,
+          "note": {
+            "uz": "Ota-onangiz ham Koreya fuqarosi emasligini ko'rsatadi.",
+            "ru": "Показывает, что родители тоже не граждане Кореи.",
+            "en": "Shows that your parents are not Korean citizens either."
+          }
+        },
+        {
+          "type": "birth_certificate",
+          "required": true,
+          "translate": ["ko", "en"],
+          "note": {
+            "uz": "Ota-onangiz kimligini tasdiqlaydi. Tarjima notarial.",
+            "ru": "Подтверждает, кто ваши родители. Перевод нотариальный.",
+            "en": "Proves who your parents are. The translation must be notarised."
+          }
+        },
+        {
+          "type": "bank_statement",
+          "required": true,
+          "later": true,
+          "note": {
+            "uz": "D-2 viza uchun: bir yillik o'qish va yashash puli, universitet viza sahifasida 20 000 000 von.",
+            "ru": "Для визы D-2: деньги на год учёбы и жизни, на странице университета о визах указано 20 000 000 вон.",
+            "en": "For the D-2 visa: money for a year of study and living, 20,000,000 won on the university's visa page."
+          }
+        }
+      ],
+      "intakes": [
+        { "term": "2027-03", "open": "2026-07-06", "close": "2026-07-09", "result": "2026-11-20", "sure": true },
+        { "term": "2027-09", "open": "2027-03-03", "close": "2027-03-05", "result": "2027-06-26", "sure": false }
+      ],
+      "method": "portal",
+      "apply_url": "https://en.snu.ac.kr/admission/undergraduate/application",
+      "interview": "maybe",
+      "scholarship": {
+        "uz": "Koreya hukumati granti (GKS) elchixona orqali: 8 semestr o'qish bepul va oyiga 1 200 000 von. Avval koreys tili kursi o'qiladi, bir yilda TOPIK 3 olish shart.",
+        "ru": "Грант правительства Кореи (GKS) через посольство: 8 семестров бесплатно и 1 200 000 вон в месяц. Сначала курс корейского, за год нужно сдать TOPIK 3.",
+        "en": "Korean government scholarship (GKS) through the embassy: 8 semesters free and 1,200,000 won a month. It starts with a Korean course, and you must pass TOPIK 3 within a year."
+      },
+      "notes": {
+        "uz": "O'zi ham, ota-onasi ham Koreya fuqarosi bo'lmaganlar uchun. To'lovdan keyin yo'nalishni almashtirib bo'lmaydi. Suhbat bu yo'lda yo'q, san'at yo'nalishlarida portfolio yoki imtihon bo'lishi mumkin. Ingliz tilida darslar bor-yo'qligini fakultetdan so'rang. Semestr narxi: gumanitar va ijtimoiy 2 442 000 von, muhandislik 2 998 000 von, eng yuqorisi tibbiyot. Xorijliklar uchun 글로벌인재학부 bo'limi faqat kuzgi qabulda ochiladi.",
+        "ru": "Для тех, кто сам и чьи родители не граждане Кореи. После оплаты сменить направление нельзя. Собеседования на этом пути нет, в искусстве бывают портфолио или экзамен. Есть ли занятия на английском, спросите у факультета. Семестр: гуманитарные и социальные 2 442 000 вон, инженерия 2 998 000 вон, выше всего медицина. Отделение 글로벌인재학부 для иностранцев набирает только осенью.",
+        "en": "For applicants who are not Korean citizens and whose parents are not either. The department cannot be changed after you pay. No interview on this route, but arts may ask for a portfolio or a test. Ask the department if it has classes in English. A semester: humanities and social sciences 2,442,000 won, engineering 2,998,000 won, medicine the most. The department for foreigners, 글로벌인재학부, admits only in the autumn round."
+      },
+      "confidence": "official"
+    },
+    {
+      "code": "master",
+      "level": "master",
+      "name": {
+        "uz": "Magistratura, xorijliklar uchun qabul",
+        "ru": "Магистратура, приём иностранцев",
+        "en": "Master's, international admission"
+      },
+      "teach": ["ko", "en"],
+      "fields": ["humanities", "social", "business", "engineering", "science", "health", "design", "media"],
+      "tuition": { "min": 3109000, "max": 5962000, "currency": "KRW", "per": "semester", "year": 2026 },
+      "fee": { "amount": 90000, "currency": "KRW" },
+      "min_grade": null,
+      "tests": [
+        { "test": "topik", "min": 3 },
+        { "test": "ielts", "min": 6 },
+        { "test": "toefl", "min": 80 },
+        { "test": "teps", "min": 269 }
+      ],
+      "tests_required": true,
+      "tests_note": {
+        "uz": "Shulardan bittasi yetarli. Koreya universiteti qoshidagi til markazida 4-darajani bitirganlik ham o'tadi. Ayrim yo'nalishlar ko'proq so'raydi: masalan, biznes boshqaruvi va san'at menejmenti TOPIK 6.",
+        "ru": "Достаточно одного из них. Подходит и оконченный 4-й уровень языкового центра при корейском университете. Некоторые направления требуют больше: например, бизнес-администрирование и арт-менеджмент TOPIK 6.",
+        "en": "Any one of these is enough. Finishing level 4 at a Korean university's language institute also counts. Some departments ask for more: business administration and arts management want TOPIK 6."
+      },
+      "funds": { "amount": 20000000, "currency": "KRW" },
+      "docs": [
+        { "type": "application_form", "required": true },
+        { "type": "motivation", "required": true },
+        {
+          "type": "recommendation",
+          "required": true,
+          "note": {
+            "uz": "Tavsiya beruvchi uni faqat onlayn topshiradi. Pochta, faks va email qabul qilinmaydi.",
+            "ru": "Рекомендатель отправляет его только онлайн. Почту, факс и email не принимают.",
+            "en": "The recommender sends it online only. Post, fax and email are not accepted."
+          }
+        },
+        {
+          "type": "uni_diploma",
+          "required": true,
+          "apostille": true,
+          "translate": ["ko", "en"],
+          "original": true,
+          "note": {
+            "uz": "Arizada skaner nusxa yuklanadi. Apostilli asl nusxa dastlabki qabuldan keyin yuboriladi. Tarjima notarial. Mart uchun diplom 28-fevralgacha olingan bo'lishi kerak.",
+            "ru": "При подаче загружают скан. Оригинал с апостилем отправляют после предварительного зачисления. Перевод нотариальный. Для марта диплом нужен до 28 февраля.",
+            "en": "Upload a scan when you apply. The original with an apostille goes after preliminary admission. The translation must be notarised. For March the degree must be finished by 28 February."
+          }
+        },
+        {
+          "type": "uni_transcript",
+          "required": true,
+          "apostille": true,
+          "translate": ["ko", "en"],
+          "original": true
+        },
+        { "type": "language_cert", "required": true },
+        { "type": "passport", "required": true },
+        {
+          "type": "parents_passport",
+          "required": true,
+          "note": {
+            "uz": "Ota-onangiz ham Koreya fuqarosi emasligini ko'rsatadi.",
+            "ru": "Показывает, что родители тоже не граждане Кореи.",
+            "en": "Shows that your parents are not Korean citizens either."
+          }
+        },
+        {
+          "type": "birth_certificate",
+          "required": true,
+          "translate": ["ko", "en"],
+          "note": {
+            "uz": "Yoki oila tarkibi haqida ma'lumotnoma. Tarjima notarial.",
+            "ru": "Или справка о составе семьи. Перевод нотариальный.",
+            "en": "Or a family relation certificate. The translation must be notarised."
+          }
+        },
+        {
+          "type": "bank_statement",
+          "required": true,
+          "later": true,
+          "note": {
+            "uz": "D-2 viza uchun: bir yillik o'qish va yashash puli, universitet viza sahifasida 20 000 000 von.",
+            "ru": "Для визы D-2: деньги на год учёбы и жизни, на странице университета о визах указано 20 000 000 вон.",
+            "en": "For the D-2 visa: money for a year of study and living, 20,000,000 won on the university's visa page."
+          }
+        }
+      ],
+      "intakes": [
+        { "term": "2027-03", "open": "2026-07-06", "close": "2026-07-09", "docs_by": "2026-11-03", "result": "2026-11-20", "sure": true },
+        { "term": "2027-09", "open": "2027-03-03", "close": "2027-03-05", "result": "2027-06-26", "sure": false }
+      ],
+      "method": "portal",
+      "apply_url": "https://en.snu.ac.kr/admission/graduate/application",
+      "interview": "maybe",
+      "scholarship": {
+        "uz": "SNU Global Scholarship (faqat magistratura va doktorantura): 1-tur o'qish bepul, oyiga 1 200 000 von va aviachipta puli, 2-tur faqat o'qish bepul.",
+        "ru": "SNU Global Scholarship (только магистратура и докторантура): 1-й тип даёт бесплатную учёбу, 1 200 000 вон в месяц и деньги на авиабилет, 2-й тип только бесплатную учёбу.",
+        "en": "SNU Global Scholarship (graduate students only): type 1 gives free tuition, 1,200,000 won a month and airfare support, type 2 gives free tuition only."
+      },
+      "notes": {
+        "uz": "O'zi ham, ota-onasi ham Koreya fuqarosi bo'lmaganlar uchun. Semestr narxi: gumanitar 3 109 000 von, muhandislik 3 828 000 von, klinik tibbiyot 5 962 000 von. Birinchi semestrda qo'shimcha 169 000 von kirish to'lovi. Kunduzgi MBA alohida: 10 782 500 von. Mart uchun dastlabki natija oktabr o'rtasida chiqqan.",
+        "ru": "Для тех, кто сам и чьи родители не граждане Кореи. Семестр: гуманитарные 3 109 000 вон, инженерия 3 828 000 вон, клиническая медицина 5 962 000 вон. В первом семестре ещё вступительный взнос 169 000 вон. Дневная MBA отдельно: 10 782 500 вон. Предварительные результаты на март вышли в середине октября.",
+        "en": "For applicants who are not Korean citizens and whose parents are not either. A semester: humanities 3,109,000 won, engineering 3,828,000 won, clinical medicine 5,962,000 won. The first semester adds a 169,000 won admission fee. The full-time MBA is separate: 10,782,500 won. Preliminary results for March came out in mid-October."
+      },
+      "confidence": "official"
+    }
+  ]
+}

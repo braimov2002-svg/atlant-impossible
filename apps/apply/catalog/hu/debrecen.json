@@ -1,0 +1,788 @@
+{
+  "slug": "debrecen",
+  "name": "University of Debrecen",
+  "name_local": "Debreceni Egyetem",
+  "country": "HU",
+  "city": "Debrecen",
+  "kind": "",
+  "website": "https://edu.unideb.hu/",
+  "aliases": [
+    "debretsen",
+    "debrecen",
+    "debrezen",
+    "debretsen universiteti",
+    "debresen",
+    "дебрецен",
+    "дебрецен университети",
+    "дебреценский университет",
+    "unideb",
+    "ud",
+    "debreceni egyetem"
+  ],
+  "qs_rank": null,
+  "about": {
+    "uz": "Debretsen shahridagi universitet. Ingliz tilida tibbiyot, muhandislik, IT, biznes, tabiiy va qishloq xo'jaligi fanlari o'qitiladi.",
+    "ru": "Университет в городе Дебрецен. На английском преподают медицину, инженерию, IT, бизнес, естественные и сельскохозяйственные науки.",
+    "en": "A university in the city of Debrecen. It teaches medicine, engineering, IT, business, natural sciences and agriculture in English."
+  },
+  "accept": {
+    "high": false,
+    "note": null
+  },
+  "sources": [
+    {
+      "url": "https://edu.unideb.hu/p/application-and-admission",
+      "title": "University of Debrecen: Application and admission (deadlines for 2027)",
+      "official": true
+    },
+    {
+      "url": "https://edu.unideb.hu/p/tuition-fee-application-entrance-fee",
+      "title": "University of Debrecen: Tuition, application and entrance fees 2027/28",
+      "official": true
+    },
+    {
+      "url": "https://edu.unideb.hu/p/application-procedure",
+      "title": "University of Debrecen: Application procedure (documents, language)",
+      "official": true
+    },
+    {
+      "url": "https://edu.unideb.hu/p/dentistry-full-time-graduate-program",
+      "title": "University of Debrecen: Dentistry (fee and deadline for 2027/28)",
+      "official": true
+    },
+    {
+      "url": "https://edu.unideb.hu/p/international-foundation-year",
+      "title": "University of Debrecen: International Foundation Year",
+      "official": true
+    },
+    {
+      "url": "https://edu.unideb.hu/p/intensive-foundation-semester",
+      "title": "University of Debrecen: Intensive Foundation Semester",
+      "official": true
+    },
+    {
+      "url": "https://edu.unideb.hu/p/university-of-debrecen-international-scholarship",
+      "title": "University of Debrecen International Scholarship",
+      "official": true
+    },
+    {
+      "url": "https://edu.unideb.hu/p/stipendium-hungaricum-scholarship-20272028",
+      "title": "University of Debrecen: Stipendium Hungaricum 2027/2028",
+      "official": true
+    },
+    {
+      "url": "https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/BA_MA_OTM_Call_for_Applications_2027_28.pdf",
+      "title": "Stipendium Hungaricum: Call for Applications 2027/2028 (bachelor, master, one-tier master)",
+      "official": true
+    },
+    {
+      "url": "https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/Application_Guide_for_the_Stipendium_Hungaricum_Programme_2027_28.pdf",
+      "title": "Stipendium Hungaricum: Application Guide 2027/2028",
+      "official": true
+    },
+    {
+      "url": "https://stipendiumhungaricum.hu/country/uzbekistan/",
+      "title": "Stipendium Hungaricum: Uzbekistan",
+      "official": true
+    }
+  ],
+  "checked_at": "2026-12-22",
+  "programs": [
+    {
+      "code": "bachelor-en",
+      "level": "bachelor",
+      "name": {
+        "uz": "Bakalavr (ingliz tilida)",
+        "ru": "Бакалавриат (на английском)",
+        "en": "Bachelor's (in English)"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "business",
+        "it",
+        "engineering",
+        "science",
+        "health",
+        "languages",
+        "media",
+        "agriculture"
+      ],
+      "majors": [
+        "Business Administration and Management BSc",
+        "Commerce and Marketing BA",
+        "Business Informatics BSc",
+        "Computer Science BSc",
+        "Civil Engineering BSc",
+        "Mechanical Engineering BSc",
+        "Biology BSc",
+        "Physics BSc",
+        "Earth Sciences BSc",
+        "Agricultural Engineering BSc",
+        "Nursing and Patient Care (Nurse) BSc",
+        "Physiotherapy BSc",
+        "Health Care and Disease Prevention (Public Health) BSc",
+        "English and American Studies BA",
+        "Communication and Media Studies BA"
+      ],
+      "tuition": {
+        "min": 6500,
+        "max": 7500,
+        "currency": "USD",
+        "per": "year",
+        "year": 2027
+      },
+      "months": null,
+      "fee": {
+        "amount": 150,
+        "currency": "USD"
+      },
+      "min_grade": null,
+      "tests": [
+        {
+          "test": "ielts",
+          "min": 5.5
+        },
+        {
+          "test": "cefr_en",
+          "min": 4
+        }
+      ],
+      "tests_required": false,
+      "tests_note": {
+        "uz": "Ingliz tili B2 bo'lishi kerak. Sertifikat shart emas: onlayn suhbatda ham tekshirishadi. Ingliz va amerika filologiyasiga IELTS 6.0 kerak.",
+        "ru": "Нужен английский B2. Сертификат не обязателен: уровень могут проверить на онлайн-собеседовании. Для англистики и американистики нужен IELTS 6.0.",
+        "en": "You need English at B2. A certificate is not compulsory: they can check it in an online interview. English and American Studies asks for IELTS 6.0."
+      },
+      "school_years": null,
+      "funds": null,
+      "docs": [
+        {
+          "type": "passport",
+          "required": true
+        },
+        {
+          "type": "school_diploma",
+          "required": true,
+          "translate": [
+            "en"
+          ],
+          "note": {
+            "uz": "Ingliz tilida bo'lmasa, rasmiy tarjimasi kerak. Aslini ro'yxatdan o'tishda o'zingiz olib borasiz.",
+            "ru": "Если не на английском, нужен официальный перевод. Оригинал показывают лично при регистрации.",
+            "en": "If it is not in English, an official translation is needed. You show the original in person at registration."
+          }
+        },
+        {
+          "type": "school_transcript",
+          "required": true,
+          "translate": [
+            "en"
+          ],
+          "note": {
+            "uz": "Hali maktabda o'qiyotgan bo'lsangiz: oxirgi 2–3 yil baholari va kutilayotgan yakuniy baholar.",
+            "ru": "Если вы ещё учитесь: оценки за последние 2–3 года и ожидаемые итоговые оценки.",
+            "en": "If you are still at school: grades for the last 2–3 years and predicted final grades."
+          }
+        },
+        {
+          "type": "cv",
+          "required": true
+        },
+        {
+          "type": "medical",
+          "required": true,
+          "note": {
+            "uz": "Universitet saytidagi namuna bo'yicha to'ldiriladi.",
+            "ru": "Заполняется по образцу с сайта университета.",
+            "en": "Use the form from the university's site."
+          }
+        },
+        {
+          "type": "language_cert",
+          "required": false,
+          "note": {
+            "uz": "IELTS yoki TOEFL shart emas, lekin bo'lsa, daraja shu bilan isbotlanadi.",
+            "ru": "IELTS или TOEFL не обязателен, но если есть, он подтверждает уровень.",
+            "en": "IELTS or TOEFL is not compulsory, but it proves your level if you have it."
+          }
+        },
+        {
+          "type": "other",
+          "required": true,
+          "note": {
+            "uz": "Ariza to'lovi (150 AQSh dollari) kvitansiyasi. Bu pul qaytarilmaydi.",
+            "ru": "Квитанция об оплате сбора за заявление (150 долларов). Эти деньги не возвращают.",
+            "en": "Bank receipt for the application fee (USD 150). It is not refunded."
+          }
+        }
+      ],
+      "intakes": [
+        {
+          "term": "2027-09",
+          "open": null,
+          "close": "2027-05-15",
+          "docs_by": null,
+          "result": null,
+          "start": null,
+          "sure": true
+        }
+      ],
+      "result_weeks": null,
+      "method": "portal",
+      "apply_url": "https://edu.unideb.hu/p/application-and-admission",
+      "interview": "maybe",
+      "scholarship": {
+        "uz": "2-kursdan boshlab o'qish puliga 20% gacha chegirma bor. Tabiiy fanlar va qishloq xo'jaligi yo'nalishlarida universitet stipendiyasi bo'lgan: 1-yil uchun 30–90% chegirma (yangi shartlarini saytdan tekshiring). Alohida yo'l: Stipendium Hungaricum granti.",
+        "ru": "Со 2 курса есть скидка до 20% на обучение. Для естественных и сельскохозяйственных направлений была стипендия университета: скидка 30–90% на первый год (новые условия смотрите на сайте). Отдельный путь: грант Stipendium Hungaricum.",
+        "en": "From the 2nd year there is up to 20% off tuition. Science and agriculture students had a university scholarship with 30–90% off the first year (check the site for the new terms). A separate route is the Stipendium Hungaricum scholarship."
+      },
+      "notes": {
+        "uz": "Arizadan tashqari kirish imtihoni uchun 350 AQSh dollari to'lanadi. Muhandislikda (masalan, Civil Engineering) matematika va fizikadan imtihon bor. Narx 2027/28 yil uchun; sug'urta va tibbiy ko'rik narxga kiradi. Ba'zi yo'nalishlarning o'z sahifasida boshqa narx yozilgan (masalan, Public Health 6000), topshirishdan oldin so'rang.",
+        "ru": "Кроме сбора за заявление платят 350 долларов за вступительный экзамен. На инженерии (например, Civil Engineering) сдают математику и физику. Цена на 2027/28 год, в неё входят страховка и медосмотр. На страницах некоторых направлений указана другая цена (например, Public Health 6000), уточните перед подачей.",
+        "en": "Besides the application fee you pay USD 350 for the entrance procedure. Engineering (for example Civil Engineering) has exams in mathematics and physics. Prices are for 2027/28 and include health insurance and a medical check-up. Some programme pages show another price (for example Public Health 6,000), so ask before you apply."
+      },
+      "confidence": "official"
+    },
+    {
+      "code": "medicine-en",
+      "level": "bachelor",
+      "name": {
+        "uz": "Tibbiyot, stomatologiya, farmatsevtika (ingliz tilida)",
+        "ru": "Медицина, стоматология, фармация (на английском)",
+        "en": "Medicine, dentistry, pharmacy (in English)"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "health"
+      ],
+      "majors": [
+        "Medicine (MD)",
+        "Dentistry (DMD)",
+        "Pharmacy (PharmD)"
+      ],
+      "tuition": {
+        "min": 8000,
+        "max": 19500,
+        "currency": "USD",
+        "per": "year",
+        "year": 2027
+      },
+      "months": null,
+      "fee": {
+        "amount": 150,
+        "currency": "USD"
+      },
+      "min_grade": null,
+      "tests": [
+        {
+          "test": "cefr_en",
+          "min": 4
+        }
+      ],
+      "tests_required": false,
+      "tests_note": {
+        "uz": "Ingliz tili B2 bo'lishi kerak. Universitetda IELTS yoki TOEFL shart emas, til darajasi suhbatda ham tekshiriladi.",
+        "ru": "Нужен английский B2. IELTS или TOEFL в университете не обязателен, уровень проверяют и на собеседовании.",
+        "en": "You need English at B2. IELTS or TOEFL is not compulsory at this university; the level can also be checked in an interview."
+      },
+      "school_years": null,
+      "funds": null,
+      "docs": [
+        {
+          "type": "passport",
+          "required": true
+        },
+        {
+          "type": "school_diploma",
+          "required": true,
+          "translate": [
+            "en"
+          ],
+          "note": {
+            "uz": "Ingliz tilida bo'lmasa, rasmiy tarjimasi kerak. Aslini ro'yxatdan o'tishda o'zingiz olib borasiz.",
+            "ru": "Если не на английском, нужен официальный перевод. Оригинал показывают лично при регистрации.",
+            "en": "If it is not in English, an official translation is needed. You show the original in person at registration."
+          }
+        },
+        {
+          "type": "school_transcript",
+          "required": true,
+          "translate": [
+            "en"
+          ],
+          "note": {
+            "uz": "Hali maktabda o'qiyotgan bo'lsangiz: oxirgi 2–3 yil baholari va kutilayotgan yakuniy baholar.",
+            "ru": "Если вы ещё учитесь: оценки за последние 2–3 года и ожидаемые итоговые оценки.",
+            "en": "If you are still at school: grades for the last 2–3 years and predicted final grades."
+          }
+        },
+        {
+          "type": "cv",
+          "required": true
+        },
+        {
+          "type": "medical",
+          "required": true,
+          "note": {
+            "uz": "Universitet saytidagi namuna bo'yicha to'ldiriladi.",
+            "ru": "Заполняется по образцу с сайта университета.",
+            "en": "Use the form from the university's site."
+          }
+        },
+        {
+          "type": "language_cert",
+          "required": false,
+          "note": {
+            "uz": "IELTS yoki TOEFL shart emas, lekin bo'lsa, daraja shu bilan isbotlanadi.",
+            "ru": "IELTS или TOEFL не обязателен, но если есть, он подтверждает уровень.",
+            "en": "IELTS or TOEFL is not compulsory, but it proves your level if you have it."
+          }
+        },
+        {
+          "type": "other",
+          "required": true,
+          "note": {
+            "uz": "Ariza to'lovi (150 AQSh dollari) kvitansiyasi. Bu pul qaytarilmaydi.",
+            "ru": "Квитанция об оплате сбора за заявление (150 долларов). Эти деньги не возвращают.",
+            "en": "Bank receipt for the application fee (USD 150). It is not refunded."
+          }
+        }
+      ],
+      "intakes": [
+        {
+          "term": "2027-09",
+          "open": null,
+          "close": "2027-05-15",
+          "docs_by": null,
+          "result": null,
+          "start": null,
+          "sure": true
+        }
+      ],
+      "result_weeks": null,
+      "method": "portal",
+      "apply_url": "https://edu.unideb.hu/p/application-and-admission",
+      "interview": "yes",
+      "scholarship": {
+        "uz": "2-kursdan boshlab yaxshi o'qiganlarga chegirma bor, tibbiyot va stomatologiyada ko'pi bilan yillik to'lovning 30%.",
+        "ru": "Со 2 курса есть скидка для хорошо успевающих, на медицине и стоматологии не больше 30% годовой платы.",
+        "en": "From the 2nd year good students can get a discount, at most 30% of the annual fee in medicine and dentistry."
+      },
+      "notes": {
+        "uz": "Kirish imtihoni majburiy: biologiya va tanlovga ko'ra kimyo yoki fizika, yozma va og'zaki. Imtihon uchun alohida 350 AQSh dollari to'lanadi. Tibbiyot va stomatologiya yiliga 19 500, farmatsevtika 8000 dollar (2027/28).",
+        "ru": "Вступительный экзамен обязателен: биология и на выбор химия или физика, письменно и устно. За экзамен отдельно платят 350 долларов. Медицина и стоматология 19 500 в год, фармация 8000 долларов (2027/28).",
+        "en": "The entrance exam is compulsory: biology plus chemistry or physics, written and oral. The exam costs USD 350 extra. Medicine and dentistry are USD 19,500 a year, pharmacy USD 8,000 (2027/28)."
+      },
+      "confidence": "official"
+    },
+    {
+      "code": "master-en",
+      "level": "master",
+      "name": {
+        "uz": "Magistratura (ingliz tilida)",
+        "ru": "Магистратура (на английском)",
+        "en": "Master's (in English)"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "business",
+        "it",
+        "engineering",
+        "science",
+        "health",
+        "languages",
+        "agriculture"
+      ],
+      "majors": [
+        "International Economy and Business MSc",
+        "Computer Science Engineering MSc",
+        "Engineering Management MSc",
+        "Mechanical Engineering MSc",
+        "Electrical Engineering MSc",
+        "Chemical Engineering MSc",
+        "Urban Systems Engineering MSc",
+        "Environmental Sciences MSc",
+        "Molecular Biology MSc",
+        "Public Health MSc",
+        "Pharmaceutical Research and Development Manager MSc",
+        "Animal Husbandry Engineering MSc",
+        "Plant Protection MSc",
+        "English Studies MA",
+        "Instruction of English as a Foreign Language MA"
+      ],
+      "tuition": {
+        "min": 7500,
+        "max": 10000,
+        "currency": "USD",
+        "per": "year",
+        "year": 2027
+      },
+      "months": null,
+      "fee": {
+        "amount": 150,
+        "currency": "USD"
+      },
+      "min_grade": null,
+      "tests": [],
+      "tests_required": false,
+      "tests_note": {
+        "uz": "Til darajasi yo'nalishga qarab har xil: English Studies uchun C1 (IELTS 7.0), Instruction of English as a Foreign Language uchun IELTS 8.0. Boshqa yo'nalishlarniki o'z sahifasida yozilgan.",
+        "ru": "Уровень зависит от направления: English Studies — C1 (IELTS 7.0), Instruction of English as a Foreign Language — IELTS 8.0. Для остальных смотрите страницу программы.",
+        "en": "The level depends on the programme: English Studies needs C1 (IELTS 7.0), Instruction of English as a Foreign Language IELTS 8.0. For the others see the programme page."
+      },
+      "school_years": null,
+      "funds": null,
+      "docs": [
+        {
+          "type": "passport",
+          "required": true
+        },
+        {
+          "type": "uni_diploma",
+          "required": true,
+          "translate": [
+            "en"
+          ],
+          "note": {
+            "uz": "Ingliz tilida bo'lmasa, rasmiy tarjimasi kerak. Aslini ro'yxatdan o'tishda o'zingiz olib borasiz.",
+            "ru": "Если не на английском, нужен официальный перевод. Оригинал показывают лично при регистрации.",
+            "en": "If it is not in English, an official translation is needed. You show the original in person at registration."
+          }
+        },
+        {
+          "type": "uni_transcript",
+          "required": true,
+          "translate": [
+            "en"
+          ]
+        },
+        {
+          "type": "cv",
+          "required": true
+        },
+        {
+          "type": "medical",
+          "required": true,
+          "note": {
+            "uz": "Universitet saytidagi namuna bo'yicha to'ldiriladi.",
+            "ru": "Заполняется по образцу с сайта университета.",
+            "en": "Use the form from the university's site."
+          }
+        },
+        {
+          "type": "language_cert",
+          "required": false,
+          "note": {
+            "uz": "IELTS yoki TOEFL shart emas, lekin bo'lsa, daraja shu bilan isbotlanadi.",
+            "ru": "IELTS или TOEFL не обязателен, но если есть, он подтверждает уровень.",
+            "en": "IELTS or TOEFL is not compulsory, but it proves your level if you have it."
+          }
+        },
+        {
+          "type": "other",
+          "required": true,
+          "note": {
+            "uz": "Ariza to'lovi (150 AQSh dollari) kvitansiyasi. Bu pul qaytarilmaydi.",
+            "ru": "Квитанция об оплате сбора за заявление (150 долларов). Эти деньги не возвращают.",
+            "en": "Bank receipt for the application fee (USD 150). It is not refunded."
+          }
+        }
+      ],
+      "intakes": [
+        {
+          "term": "2027-09",
+          "open": null,
+          "close": "2027-05-15",
+          "docs_by": null,
+          "result": null,
+          "start": null,
+          "sure": true
+        }
+      ],
+      "result_weeks": null,
+      "method": "portal",
+      "apply_url": "https://edu.unideb.hu/p/application-and-admission",
+      "interview": "maybe",
+      "scholarship": {
+        "uz": "2-yildan boshlab o'qish puliga 20% gacha chegirma bor. Alohida yo'l: Stipendium Hungaricum granti.",
+        "ru": "Со 2 года есть скидка до 20% на обучение. Отдельный путь: грант Stipendium Hungaricum.",
+        "en": "From the 2nd year there is up to 20% off tuition. A separate route is the Stipendium Hungaricum scholarship."
+      },
+      "notes": {
+        "uz": "Arizadan tashqari kirish tartibi uchun 350 AQSh dollari to'lanadi. Narxlar yo'nalishga qarab: masalan, iqtisod va informatika 7500, jamoat salomatligi 8000, molekulyar biologiya 8500 dollar yiliga.",
+        "ru": "Кроме сбора за заявление платят 350 долларов за вступительную процедуру. Цена зависит от направления: например, экономика и информатика 7500, общественное здоровье 8000, молекулярная биология 8500 долларов в год.",
+        "en": "Besides the application fee you pay USD 350 for the entrance procedure. The price depends on the programme: for example economics and computer science 7,500, public health 8,000, molecular biology 8,500 dollars a year."
+      },
+      "confidence": "official"
+    },
+    {
+      "code": "foundation-en",
+      "level": "foundation",
+      "name": {
+        "uz": "Tayyorlov yili (ingliz tilida)",
+        "ru": "Подготовительный год (на английском)",
+        "en": "International Foundation Year (in English)"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [],
+      "tuition": {
+        "min": 7000,
+        "max": 7000,
+        "currency": "USD",
+        "per": "total",
+        "year": 2027
+      },
+      "months": 9,
+      "fee": {
+        "amount": 150,
+        "currency": "USD"
+      },
+      "min_grade": null,
+      "tests": [
+        {
+          "test": "cefr_en",
+          "min": 4
+        }
+      ],
+      "tests_required": null,
+      "tests_note": {
+        "uz": "Dars ingliz tilida, daraja B2 dan past bo'lmasligi kerak.",
+        "ru": "Занятия на английском, нужен уровень не ниже B2.",
+        "en": "Classes are in English; you need at least B2."
+      },
+      "school_years": null,
+      "funds": null,
+      "docs": [
+        {
+          "type": "passport",
+          "required": true
+        },
+        {
+          "type": "school_diploma",
+          "required": true,
+          "translate": [
+            "en"
+          ],
+          "note": {
+            "uz": "Ingliz tilida bo'lmasa, rasmiy tarjimasi kerak. Aslini ro'yxatdan o'tishda o'zingiz olib borasiz.",
+            "ru": "Если не на английском, нужен официальный перевод. Оригинал показывают лично при регистрации.",
+            "en": "If it is not in English, an official translation is needed. You show the original in person at registration."
+          }
+        },
+        {
+          "type": "school_transcript",
+          "required": true,
+          "translate": [
+            "en"
+          ],
+          "note": {
+            "uz": "Hali maktabda o'qiyotgan bo'lsangiz: oxirgi 2–3 yil baholari va kutilayotgan yakuniy baholar.",
+            "ru": "Если вы ещё учитесь: оценки за последние 2–3 года и ожидаемые итоговые оценки.",
+            "en": "If you are still at school: grades for the last 2–3 years and predicted final grades."
+          }
+        },
+        {
+          "type": "cv",
+          "required": true
+        },
+        {
+          "type": "medical",
+          "required": true,
+          "note": {
+            "uz": "Universitet saytidagi namuna bo'yicha to'ldiriladi.",
+            "ru": "Заполняется по образцу с сайта университета.",
+            "en": "Use the form from the university's site."
+          }
+        },
+        {
+          "type": "language_cert",
+          "required": false,
+          "note": {
+            "uz": "IELTS yoki TOEFL shart emas, lekin bo'lsa, daraja shu bilan isbotlanadi.",
+            "ru": "IELTS или TOEFL не обязателен, но если есть, он подтверждает уровень.",
+            "en": "IELTS or TOEFL is not compulsory, but it proves your level if you have it."
+          }
+        },
+        {
+          "type": "other",
+          "required": true,
+          "note": {
+            "uz": "Ariza to'lovi (150 AQSh dollari) kvitansiyasi. Bu pul qaytarilmaydi.",
+            "ru": "Квитанция об оплате сбора за заявление (150 долларов). Эти деньги не возвращают.",
+            "en": "Bank receipt for the application fee (USD 150). It is not refunded."
+          }
+        }
+      ],
+      "intakes": [
+        {
+          "term": "2027-09",
+          "open": null,
+          "close": "2027-05-15",
+          "docs_by": null,
+          "result": null,
+          "start": null,
+          "sure": true
+        }
+      ],
+      "result_weeks": null,
+      "method": "portal",
+      "apply_url": "https://edu.unideb.hu/p/application-and-admission",
+      "interview": "maybe",
+      "scholarship": null,
+      "notes": {
+        "uz": "Sentyabrdan maygacha. Ingliz va venger tili, tabiiy fanlar o'qitiladi. Bir semestrda o'rtacha baho kamida 3.5, ikkinchisida 4.0 bo'lsa, 1-kursga imtihonsiz o'tasiz. Kirish tartibi uchun yana 350 AQSh dollari to'lanadi. Fevral–iyun oylarida 5 oylik qisqa kurs ham bor (5500 dollar), 2027-yil fevral uchun qabul tugagan.",
+        "ru": "С сентября по май. Английский, венгерский и естественные науки. Если средний балл в одном семестре не ниже 3.5, а в другом 4.0, на 1 курс берут без экзамена. За вступительную процедуру платят ещё 350 долларов. Есть и короткий курс на 5 месяцев, с февраля по июнь (5500 долларов); приём на февраль 2027 закрыт.",
+        "en": "September to May: English, Hungarian and science subjects. With an average of at least 3.5 in one semester and 4.0 in the other you enter the 1st year without an exam. The entrance procedure costs USD 350 extra. There is also a 5-month course from February to June (USD 5,500); applications for February 2027 are closed."
+      },
+      "confidence": "official"
+    },
+    {
+      "code": "bachelor-stipendium-hungaricum",
+      "level": "bachelor",
+      "name": {
+        "uz": "Bakalavr: Stipendium Hungaricum granti",
+        "ru": "Бакалавриат: грант Stipendium Hungaricum",
+        "en": "Bachelor's: Stipendium Hungaricum scholarship"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "business",
+        "it",
+        "engineering",
+        "science",
+        "health",
+        "languages",
+        "media",
+        "agriculture"
+      ],
+      "tuition": {
+        "min": 0,
+        "max": 0,
+        "currency": "HUF",
+        "per": "year",
+        "year": 2027
+      },
+      "months": null,
+      "fee": {
+        "amount": 0,
+        "currency": "HUF"
+      },
+      "min_grade": null,
+      "tests": [
+        {
+          "test": "cefr_en",
+          "min": 4
+        },
+        {
+          "test": "ielts",
+          "min": 5.5
+        }
+      ],
+      "tests_required": true,
+      "tests_note": null,
+      "school_years": null,
+      "funds": null,
+      "docs": [
+        {
+          "type": "passport",
+          "required": true,
+          "note": {
+            "uz": "Pasport bo'lmasa, ID karta va ariza bilan topshirsa bo'ladi, lekin grant yutilsa, pasport shart.",
+            "ru": "Без загранпаспорта можно подать ID-карту и заявление, но для получения гранта паспорт обязателен.",
+            "en": "Without a passport you can upload a national ID and a statement, but you need the passport if you win."
+          }
+        },
+        {
+          "type": "school_diploma",
+          "required": true,
+          "translate": [
+            "en",
+            "hu"
+          ],
+          "note": {
+            "uz": "15-yanvargacha tayyor bo'lmasa, 1-avgustgacha topshirish haqida imzolangan ariza yuklanadi. Tarjimasi notarial tasdiqlanadi.",
+            "ru": "Если к 15 января документа нет, загружают подписанное заявление, что он будет до 1 августа. Перевод заверяется нотариально.",
+            "en": "If it is not ready by 15 January, upload a signed statement that you will add it by 1 August. The translation must be notarised."
+          }
+        },
+        {
+          "type": "school_transcript",
+          "required": true,
+          "translate": [
+            "en",
+            "hu"
+          ],
+          "note": {
+            "uz": "15-yanvardan keyin yuklab bo'lmaydi. Tarjimasi notarial tasdiqlanadi.",
+            "ru": "После 15 января загрузить нельзя. Перевод заверяется нотариально.",
+            "en": "Cannot be added after 15 January. The translation must be notarised."
+          }
+        },
+        {
+          "type": "language_cert",
+          "required": true,
+          "note": {
+            "uz": "Kerakli darajani universitet belgilaydi. Tayyor bo'lmasa, 1-avgustgacha topshirish haqida ariza yuklanadi.",
+            "ru": "Нужный уровень определяет университет. Если сертификата ещё нет, загружают заявление, что он будет до 1 августа.",
+            "en": "The university sets the level. If it is not ready, upload a statement that you will add it by 1 August."
+          }
+        },
+        {
+          "type": "motivation",
+          "required": true,
+          "note": {
+            "uz": "Kamida 1 bet, Times New Roman 12, o'qish tilida yoki venger tilida.",
+            "ru": "Не меньше 1 страницы, Times New Roman 12, на языке обучения или на венгерском.",
+            "en": "At least 1 page, Times New Roman 12, in the language of the programme or in Hungarian."
+          }
+        },
+        {
+          "type": "medical",
+          "required": true,
+          "later": true,
+          "note": {
+            "uz": "Faqat grant yutganlardan so'raladi. 2026-yil 1-noyabrdan keyin berilgan bo'lishi kerak.",
+            "ru": "Просят только у тех, кто получил грант. Дата выдачи не раньше 1 ноября 2026 года.",
+            "en": "Only asked from those who win. It must be issued on or after 1 November 2026."
+          }
+        }
+      ],
+      "intakes": [
+        {
+          "term": "2027-09",
+          "open": null,
+          "close": "2027-01-15",
+          "docs_by": "2027-08-01",
+          "result": null,
+          "start": null,
+          "sure": true
+        }
+      ],
+      "result_weeks": null,
+      "method": "national",
+      "apply_url": "https://apply.stipendiumhungaricum.hu/",
+      "interview": "maybe",
+      "scholarship": {
+        "uz": "O'qish bepul. Har oy 43 700 forint stipendiya, bepul yotoqxona yoki oyiga 40 000 forint turar joy puli, tibbiy sug'urta.",
+        "ru": "Обучение бесплатное. Стипендия 43 700 форинтов в месяц, бесплатное общежитие или 40 000 форинтов в месяц на жильё, медицинская страховка.",
+        "en": "No tuition fee. HUF 43,700 a month, a free dormitory place or HUF 40,000 a month towards housing, and medical insurance."
+      },
+      "notes": {
+        "uz": "Universitetga emas, Tempus tizimiga topshiriladi. O'zbekiston tomoni (Oliy ta'lim vazirligi) ham nomzod qilib ko'rsatishi shart: vazirlikning o'z tanlovi va muddati bor, uni tezda bilib oling. Bakalavrda huquq, sport, san'at va san'at pedagogikasi yo'nalishlari yo'q. Bir yilda faqat bitta ariza: ko'p topshirilsa, hammasi rad etiladi.",
+        "ru": "Подаётся не в университет, а в систему Tempus. Кандидата должна выдвинуть и узбекская сторона (Министерство высшего образования): у неё свой отбор и свой срок, узнайте их заранее. В бакалавриате нет права, спорта, искусства и художественной педагогики. Только одна заявка в год: если подать несколько, отклонят все.",
+        "en": "You apply in the Tempus system, not to the university. The Uzbek side (the ministry of higher education) must nominate you too: it has its own selection and deadline, so ask early. Law, sport science, arts and arts education are not open at bachelor level. One application a year only: if you send more, all are rejected."
+      },
+      "confidence": "official"
+    }
+  ]
+}

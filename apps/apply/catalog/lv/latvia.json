@@ -1,0 +1,194 @@
+{
+  "slug": "latvia",
+  "name": "University of Latvia",
+  "name_local": "Latvijas Universitāte",
+  "country": "LV",
+  "city": "Riga",
+  "kind": "public",
+  "website": "https://www.lu.lv/en/",
+  "aliases": [
+    "latviya universiteti",
+    "latviya davlat universiteti",
+    "latvia university",
+    "latvijas universitate",
+    "latviyskiy universitet",
+    "riga universiteti",
+    "латвийский университет",
+    "латвийский государственный университет",
+    "университет латвии",
+    "латвия университети",
+    "латвия давлат университети",
+    "рига университети",
+    "LU",
+    "UL",
+    "ЛУ"
+  ],
+  "qs_rank": null,
+  "about": {
+    "uz": "Riga shahridagi davlat universiteti. Biznes va tillardan tibbiyot va tabiiy fanlargacha ingliz tilida yo'nalishlari bor.",
+    "ru": "Государственный университет в Риге. Есть программы на английском: от бизнеса и языков до медицины и естественных наук.",
+    "en": "A public university in Riga. It has programmes in English from business and languages to medicine and natural sciences."
+  },
+  "accept": { "high": false },
+  "sources": [
+    { "url": "https://www.lu.lv/en/admissions/degree-studies/", "title": "University of Latvia: Degree studies (deadlines for the September 2027 intake)", "official": true },
+    { "url": "https://www.lu.lv/en/studies/study-programmes-1/bachelors-study-programmes/business-administration-en/", "title": "University of Latvia: Business Administration (EN), bachelor's", "official": true },
+    { "url": "https://apply.lu.lv/courses/course/73-bachelor-business-administration", "title": "University of Latvia application portal: Business Administration, bachelor's", "official": true },
+    { "url": "https://apply.lu.lv/courses/course/26-bachelor-international-economics-and-commercial-diplomacy", "title": "University of Latvia application portal: International Economics and Commercial Diplomacy", "official": true },
+    { "url": "https://www.lu.lv/en/studies/study-programmes-1/bachelors-study-programmes/english-european-languages-and-business-studies/", "title": "University of Latvia: English, European Languages and Business Studies (EN)", "official": true },
+    { "url": "https://www.lu.lv/en/studies/study-programmes-1/bachelors-study-programmes/cultural-and-social-anthropology-en/", "title": "University of Latvia: Cultural and Social Anthropology (EN)", "official": true },
+    { "url": "https://www.lu.lv/en/studies/study-programmes-1/bachelors-study-programmes/dentistry-en/", "title": "University of Latvia: Dentistry (EN)", "official": true },
+    { "url": "https://www.lu.lv/en/studies/study-programmes-1/bachelors-study-programmes/medicine-en/", "title": "University of Latvia: Medicine (EN)", "official": true },
+    { "url": "https://www.lu.lv/en/studies/study-programmes-1/masters-study-programmes/international-business-en/", "title": "University of Latvia: International Business (EN), master's", "official": true },
+    { "url": "https://www.lu.lv/en/studies/study-programmes-1/masters-study-programmes/linguistics-literature-and-regional-culture-studies-en/", "title": "University of Latvia: Linguistics, Literature and Regional Culture Studies (EN), master's", "official": true },
+    { "url": "https://www.lu.lv/en/studies/study-programmes-1/masters-study-programmes/physics-en/", "title": "University of Latvia: Physics (EN), master's (interview rule)", "official": true },
+    { "url": "https://apply.lu.lv/courses/course/163-professional-master-international-finance-and-banking", "title": "University of Latvia application portal: International Finance and Banking, master's", "official": true },
+    { "url": "https://apply.lu.lv/courses/course/164-professional-master-business-administration", "title": "University of Latvia application portal: Business Administration, master's", "official": true },
+    { "url": "https://www.lu.lv/en/admission/for-international-students/degree/legalisation-of-documents/", "title": "University of Latvia: Legalisation of documents", "official": true },
+    { "url": "https://www.lu.lv/en/admission/for-international-students/degree/recognition-of-foreign-diplomas/", "title": "University of Latvia: Recognition of foreign diplomas (AIC)", "official": true },
+    { "url": "https://www2.mfa.gov.lv/en/uzbekistan/entry-into-schengen/prior-consultation", "title": "Embassy of Latvia in Uzbekistan: Prior consultation", "official": true }
+  ],
+  "checked_at": "2026-12-22",
+  "programs": [
+    {
+      "code": "bachelor-en",
+      "level": "bachelor",
+      "name": { "uz": "Bakalavr (ingliz tilida)", "ru": "Бакалавриат (на английском)", "en": "Bachelor's (in English)" },
+      "teach": ["en"],
+      "fields": ["business", "languages", "social", "science", "engineering"],
+      "majors": [
+        "Business Administration",
+        "Business Process Management",
+        "International Finance",
+        "International Economics and Commercial Diplomacy",
+        "Industrial Engineering and Management",
+        "Biotechnology and Bioengineering",
+        "English, European Languages and Business Studies",
+        "Cultural and Social Anthropology"
+      ],
+      "tuition": { "min": 3000, "max": 3700, "currency": "EUR", "per": "year", "year": 2026 },
+      "months": null,
+      "fee": { "amount": 170, "currency": "EUR" },
+      "min_grade": null,
+      "tests": [
+        { "test": "ielts", "min": 6 },
+        { "test": "toefl", "min": 80 },
+        { "test": "cefr_en", "min": 4 }
+      ],
+      "tests_required": true,
+      "tests_note": {
+        "uz": "TOEFL iBT 80 ball 2026-yil 21-yanvargacha topshirilgan test uchun, undan keyingisi uchun yangi shkalada 4. Bundan tashqari, maktabni Yevropa Ittifoqidan tashqarida bitirganlardan SAT (kamida 1200) so'raladi; Business Administration yo'nalishida uning o'rniga ACT (22), IB diplomi, A-Level yoki AP ham bo'ladi.",
+        "ru": "TOEFL iBT 80 — для теста, сданного до 21 января 2026 года, для более позднего — 4 по новой шкале. Кроме того, от окончивших школу за пределами ЕС требуют SAT (не ниже 1200); на Business Administration вместо него подходят ACT (22), диплом IB, A-Level или AP.",
+        "en": "TOEFL iBT 80 is for tests taken up to 21 January 2026; later tests need 4 on the new scale. On top of this, those who finished school outside the EU need SAT (1200 or more); for Business Administration ACT (22), an IB diploma, A-Levels or AP also count."
+      },
+      "docs": [
+        { "type": "school_diploma", "required": true, "apostille": true, "translate": ["en"] },
+        { "type": "school_transcript", "required": true, "apostille": true, "translate": ["en"] },
+        { "type": "language_cert", "required": true },
+        {
+          "type": "other",
+          "required": true,
+          "note": {
+            "uz": "SAT natijasi (kamida 1200), oxirgi 5 yilda topshirilgan. Maktabni Yevropa Ittifoqidan tashqarida bitirganlar uchun.",
+            "ru": "Результат SAT (не ниже 1200), сданный за последние 5 лет. Для окончивших школу за пределами ЕС.",
+            "en": "SAT result (1200 or more) from the last 5 years. For those who finished school outside the EU."
+          }
+        }
+      ],
+      "intakes": [
+        { "term": "2027-09", "close": "2027-06-20", "start": "2027-08-30", "sure": true }
+      ],
+      "method": "portal",
+      "apply_url": "https://apply.lu.lv/",
+      "interview": "yes",
+      "scholarship": null,
+      "notes": {
+        "uz": "20-iyun — Latviyaga viza kerak bo'lgan fuqarolar uchun muddat. Qo'shimcha tekshiruv o'tkaziladigan davlatlar fuqarolari uchun (masalan, Tojikiston) muddat 30-aprel. Bir martalik depozit 500 EUR: o'qishni bitirgach, ariza bo'yicha qaytariladi. Hujjatlarni AIC (Akademik axborot markazi) baholaydi, bu xizmat 54,60 EUR.",
+        "ru": "20 июня — срок для граждан, которым нужна виза в Латвию. Для граждан стран с дополнительной проверкой (например, Таджикистана) срок 30 апреля. Разовый депозит 500 EUR: возвращают по заявлению после окончания учёбы. Документы оценивает AIC (Академический информационный центр), это стоит 54,60 EUR.",
+        "en": "20 June is the deadline for citizens who need a visa for Latvia. For citizens of countries with an additional check (for example Tajikistan) it is 30 April. One-time deposit of 500 EUR, returned on request after graduation. Documents are assessed by AIC (Academic Information Centre), which costs 54.60 EUR."
+      },
+      "confidence": "official"
+    },
+    {
+      "code": "medicine-en",
+      "level": "bachelor",
+      "name": { "uz": "Tibbiyot va stomatologiya (ingliz tilida)", "ru": "Медицина и стоматология (на английском)", "en": "Medicine and Dentistry (in English)" },
+      "teach": ["en"],
+      "fields": ["health"],
+      "majors": ["Medicine", "Dentistry"],
+      "tuition": null,
+      "months": null,
+      "fee": null,
+      "min_grade": null,
+      "tests": [],
+      "tests_required": null,
+      "tests_note": {
+        "uz": "Tibbiyot uchun SAT (kamida 1200) hamda biologiya va kimyodan alohida baho talablari bor.",
+        "ru": "Для медицины нужен SAT (не ниже 1200), есть отдельные требования к оценкам по биологии и химии.",
+        "en": "Medicine needs SAT (1200 or more) and has separate grade requirements for biology and chemistry."
+      },
+      "docs": [
+        { "type": "school_diploma", "required": true, "apostille": true, "translate": ["en"] },
+        { "type": "school_transcript", "required": true, "apostille": true, "translate": ["en"] }
+      ],
+      "intakes": [
+        { "term": "2027-09", "close": "2027-06-20", "sure": true }
+      ],
+      "method": "portal",
+      "apply_url": "https://apply.lu.lv/",
+      "interview": "",
+      "scholarship": null,
+      "notes": {
+        "uz": "20-iyun — universitetning viza kerak bo'lgan fuqarolar uchun umumiy muddati. Qo'shimcha tekshiruv o'tkaziladigan davlatlar fuqarolari uchun muddat 30-aprel.",
+        "ru": "20 июня — общий срок университета для граждан, которым нужна виза. Для граждан стран с дополнительной проверкой срок 30 апреля.",
+        "en": "20 June is the university's general deadline for citizens who need a visa. For citizens of countries with an additional check it is 30 April."
+      },
+      "confidence": "official"
+    },
+    {
+      "code": "master-en",
+      "level": "master",
+      "name": { "uz": "Magistratura (ingliz tilida)", "ru": "Магистратура (на английском)", "en": "Master's (in English)" },
+      "teach": ["en"],
+      "fields": ["business", "languages", "humanities", "science", "sport"],
+      "majors": [
+        "Business Administration",
+        "International Business",
+        "International Finance and Banking",
+        "English Studies",
+        "Linguistics, Literature and Regional Culture Studies",
+        "Physics",
+        "Sport Science"
+      ],
+      "tuition": { "min": 3200, "max": 6600, "currency": "EUR", "per": "year", "year": 2026 },
+      "months": null,
+      "fee": { "amount": 170, "currency": "EUR" },
+      "min_grade": null,
+      "tests": [{ "test": "ielts", "min": 6 }],
+      "tests_required": true,
+      "tests_note": {
+        "uz": "IELTS 6.0 — Business Administration talabi. English Studies yo'nalishida IELTS 7.0 yoki TOEFL iBT 100 kerak.",
+        "ru": "IELTS 6.0 — требование Business Administration. На English Studies нужен IELTS 7.0 или TOEFL iBT 100.",
+        "en": "IELTS 6.0 is what Business Administration asks for. English Studies needs IELTS 7.0 or TOEFL iBT 100."
+      },
+      "docs": [
+        { "type": "uni_diploma", "required": true, "apostille": true, "translate": ["en"] },
+        { "type": "uni_transcript", "required": true, "apostille": true, "translate": ["en"] },
+        { "type": "language_cert", "required": true }
+      ],
+      "intakes": [
+        { "term": "2027-09", "close": "2027-06-20", "sure": true }
+      ],
+      "method": "portal",
+      "apply_url": "https://apply.lu.lv/",
+      "interview": "yes",
+      "scholarship": null,
+      "notes": {
+        "uz": "Yevropa Ittifoqidan tashqaridagi fuqarolar onlayn suhbatdan o'tadi. 20-iyun — viza kerak bo'lgan fuqarolar uchun muddat; qo'shimcha tekshiruv o'tkaziladigan davlatlar uchun 30-aprel. Diplomni AIC (Akademik axborot markazi) baholaydi, bu xizmat 54,60 EUR.",
+        "ru": "Граждане стран вне ЕС проходят онлайн-собеседование. 20 июня — срок для граждан, которым нужна виза; для стран с дополнительной проверкой — 30 апреля. Диплом оценивает AIC (Академический информационный центр), это стоит 54,60 EUR.",
+        "en": "Citizens of non-EU countries have an online interview. 20 June is the deadline for citizens who need a visa; for countries with an additional check it is 30 April. The diploma is assessed by AIC (Academic Information Centre), which costs 54.60 EUR."
+      },
+      "confidence": "official"
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+// Where an application is, whose turn it is, and the way to the answer.
+import type { Names } from './names.ts';
+
+export const STATUSES = {
+  draft: ['Tayyorlanmoqda', 'Готовится', 'In preparation'],
+  submitted: ['Tekshiruvda', 'На проверке', 'Being checked'],
+  fix: ['Tuzatish kerak', 'Нужно исправить', 'Needs a fix'],
+  preparing: ['Topshirishga tayyorlanmoqda', 'Готовим к подаче', 'Getting ready to submit'],
+  sent: ['Universitetga topshirildi', 'Подано в университет', 'Submitted to the university'],
+  mailed: ['Asl hujjatlar pochtada', 'Оригиналы в пути', 'Originals in the post'],
+  review: ["Universitet ko'rib chiqmoqda", 'Университет рассматривает', 'Under review'],
+  interview: ['Suhbat', 'Собеседование', 'Interview'],
+  waitlist: ["Kutish ro'yxatida", 'В листе ожидания', 'On the waiting list'],
+  accepted: ['Qabul qilindi', 'Принят', 'Admitted'],
+  enrolled: ["O'rin tasdiqlandi", 'Место подтверждено', 'Place confirmed'],
+  declined: ['Taklif rad etildi', 'Предложение отклонено', 'Offer declined'],
+  rejected: ['Rad etildi', 'Отказ', 'Not admitted'],
+  withdrawn: ['Bekor qilindi', 'Отозвано', 'Withdrawn'],
+} as const satisfies Record<string, Names>;
+export type Status = keyof typeof STATUSES;
+
+const DECISIONS: Status[] = ['accepted', 'rejected', 'waitlist'];
+
+/** The usual moves of our staff. Anything else needs a note and is marked in the history. */
+export const TRANSITIONS: Record<Status, Status[]> = {
+  draft: [],
+  submitted: ['preparing', 'fix', 'sent', 'withdrawn'],
+  fix: ['submitted', 'preparing', 'withdrawn'],
+  preparing: ['sent', 'fix', 'withdrawn'],
+  sent: ['mailed', 'review', 'interview', ...DECISIONS, 'fix', 'withdrawn'],
+  mailed: ['review', 'interview', ...DECISIONS, 'fix', 'withdrawn'],
+  review: ['interview', ...DECISIONS, 'fix', 'withdrawn'],
+  interview: ['review', ...DECISIONS, 'withdrawn'],
+  waitlist: ['accepted', 'rejected', 'withdrawn'],
+  accepted: ['enrolled', 'declined'],
+  enrolled: [],
+  declined: [],
+  rejected: [],
+  withdrawn: [],
+};
+export const canMove = (from: Status, to: Status) => TRANSITIONS[from].includes(to);
+
+/** Closed for good. */
+export const FINAL: Status[] = ['enrolled', 'declined', 'rejected', 'withdrawn'];
+export const isFinal = (s: Status) => FINAL.includes(s);
+
+export type Turn = 'student' | 'staff' | 'university' | 'nobody';
+export function turnOf(s: Status): Turn {
+  if (s === 'draft' || s === 'fix' || s === 'interview' || s === 'accepted') return 'student';
+  if (s === 'submitted' || s === 'preparing') return 'staff';
+  if (isFinal(s)) return 'nobody';
+  return 'university';
+}
+
+// --- the line with its stations ------------------------------------------
+
+export type StationKey = 'draft' | 'submitted' | 'sent' | 'mailed' | 'review' | 'interview' | 'decision' | 'enrolled';
+export interface Station {
+  key: StationKey;
+  /** The status whose name stands at this station. */
+  status: Status | 'decision';
+  state: 'done' | 'now' | 'next';
+  tone: 'plain' | 'ok' | 'bad' | 'warn' | 'off';
+  /** When it was reached (a server timestamp). */
+  at?: string;
+  /** When it is expected: a day, or the hour of the interview. */
+  due?: string;
+}
+
+export interface LineInput {
+  status: Status;
+  /** When each status was last reached. */
+  dates: Partial<Record<Status, string>>;
+  /** Papers go to the university by post. */
+  originals: boolean;
+  interview: 'yes' | 'maybe' | 'no' | '';
+  check_due: string | null;
+  send_due: string | null;
+  /** Expected day of the university's answer. */
+  expected: string | null;
+  interview_at: string | null;
+}
+
+const PLACE: Record<Status, StationKey> = {
+  draft: 'draft', submitted: 'submitted', fix: 'submitted', preparing: 'submitted', sent: 'sent', mailed: 'mailed', review: 'review',
+  interview: 'interview', waitlist: 'decision', accepted: 'decision', rejected: 'decision', withdrawn: 'decision', enrolled: 'enrolled', declined: 'enrolled',
+};
+const TONE: Partial<Record<Status, Station['tone']>> = {
+  fix: 'warn', waitlist: 'warn', accepted: 'ok', enrolled: 'ok', rejected: 'bad', declined: 'off', withdrawn: 'off',
+};
+
+export function stations(a: LineInput): Station[] {
+  const { status, dates } = a;
+  let here = PLACE[status];
+  // The university itself asked for something more.
+  if (status === 'fix' && dates.sent) here = 'review';
+
+  let keys: StationKey[] = ['draft', 'submitted', 'sent'];
+  if (a.originals || dates.mailed || status === 'mailed') keys.push('mailed');
+  keys.push('review');
+  if (a.interview === 'yes' || dates.interview || status === 'interview') keys.push('interview');
+  keys.push('decision');
+  if (['accepted', 'enrolled', 'declined'].includes(status)) keys.push('enrolled');
+  // A withdrawn application shows only the way it really went.
+  if (status === 'withdrawn') keys = keys.filter((k) => k === 'draft' || k === 'decision' || !!dates[k as Status]);
+
+  const now = keys.indexOf(here);
+  return keys.map((key, i): Station => {
+    const state = i < now ? 'done' : i === now ? 'now' : 'next';
+    const st: Station['status'] = state === 'now' ? status : key === 'decision' ? (dates.accepted ? 'accepted' : 'decision') : (key as Status);
+    const at = state === 'next' ? undefined : st === 'decision' ? undefined : (dates[st] ?? (key === 'draft' ? dates.draft : undefined));
+    const due =
+      state === 'done' ? undefined
+      : key === 'submitted' ? (status === 'preparing' ? a.send_due : status === 'fix' ? null : a.check_due)
+      : key === 'sent' ? (state === 'next' ? a.send_due : null)
+      : key === 'interview' ? a.interview_at
+      : key === 'review' ? (state === 'now' && status !== 'fix' ? a.expected : null)
+      : key === 'decision' ? (state === 'next' || status === 'waitlist' ? a.expected : null)
+      : null;
+    return { key, status: st, state, tone: state === 'now' ? (TONE[status] ?? 'plain') : 'plain', ...(at ? { at } : {}), ...(due ? { due } : {}) };
+  });
+}

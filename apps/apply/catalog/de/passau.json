@@ -1,0 +1,80 @@
+{
+  "slug": "passau",
+  "name": "University of Passau",
+  "name_local": "Universität Passau",
+  "country": "DE",
+  "city": "Passau",
+  "kind": "public",
+  "website": "https://www.uni-passau.de/en/",
+  "aliases": [
+    "Uni Passau",
+    "Universität Passau",
+    "Universitaet Passau",
+    "Passau universiteti",
+    "Passau",
+    "Pasau",
+    "Passav",
+    "Пассау университети",
+    "Пассау",
+    "Пасау",
+    "Университет Пассау"
+  ],
+  "qs_rank": null,
+  "about": {
+    "uz": "Bavariyaning Passau shahridagi davlat universiteti. Biznes va iqtisod, huquq, informatika va matematika, gumanitar va ijtimoiy fanlar o'qitiladi.",
+    "ru": "Государственный университет в баварском городе Пассау. Бизнес и экономика, право, информатика и математика, гуманитарные и социальные науки.",
+    "en": "A public university in Passau, Bavaria. It teaches business and economics, law, computer science and mathematics, humanities and social sciences."
+  },
+  "accept": { "high": false, "note": null },
+  "sources": [
+    { "url": "https://www.uni-passau.de/en/academic-calendar", "title": "University of Passau: Academic calendar", "official": true },
+    { "url": "https://www.uni-passau.de/en/bachelors-degrees/mathematics/bsc-mathematics-faq-for-international-applicants", "title": "University of Passau: B.Sc. Mathematics FAQ for international applicants", "official": true },
+    { "url": "https://www.uni-passau.de/en/msc-computer-science/faq-application-msc-computer-science", "title": "University of Passau: FAQ Application M.Sc. Computer Science", "official": true },
+    { "url": "https://www.uni-passau.de/en/msc-busadmin", "title": "University of Passau: M.Sc. Business Administration", "official": true },
+    { "url": "https://www.uni-passau.de/en/study/faqs", "title": "University of Passau: Frequently asked questions", "official": true },
+    { "url": "https://www.uni-assist.de/en/how-to-apply/pay-all-fees/handling-fees/", "title": "uni-assist: Handling fees", "official": true }
+  ],
+  "checked_at": "2026-12-22",
+  "programs": [
+    {
+      "code": "bachelor-en",
+      "level": "bachelor",
+      "name": {
+        "uz": "Bakalavr: matematika (ingliz tilida)",
+        "ru": "Бакалавриат: математика (на английском)",
+        "en": "Bachelor's: Mathematics (taught in English)"
+      },
+      "teach": ["en"],
+      "fields": ["science"],
+      "majors": ["Mathematics"],
+      "tuition": { "min": 0, "max": 0, "currency": "EUR", "per": "semester" },
+      "months": null,
+      "fee": { "amount": 75, "currency": "EUR" },
+      "min_grade": null,
+      "tests": [{ "test": "cefr_en", "min": 4 }],
+      "tests_required": null,
+      "tests_note": {
+        "uz": "Ingliz tili B2 darajasida kerak. Nemis tili sertifikati talab qilinmaydi.",
+        "ru": "Нужен английский на уровне B2. Сертификат по немецкому не требуется.",
+        "en": "English at level B2 is needed. No German certificate is required."
+      },
+      "school_years": null,
+      "funds": { "amount": 11904, "currency": "EUR" },
+      "docs": [
+        { "type": "passport", "required": true },
+        { "type": "school_diploma", "required": true },
+        { "type": "language_cert", "required": true }
+      ],
+      "intakes": [
+        { "term": "2027-10", "open": "2027-04-01", "close": "2027-07-15", "sure": true }
+      ],
+      "result_weeks": null,
+      "method": "national",
+      "apply_url": "https://www.uni-assist.de/en/",
+      "interview": "",
+      "scholarship": null,
+      "notes": null,
+      "confidence": "official"
+    }
+  ]
+}

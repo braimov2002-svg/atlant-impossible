@@ -1,0 +1,67 @@
+{
+  "slug": "pusan",
+  "name": "Pusan National University",
+  "name_local": "부산대학교",
+  "country": "KR",
+  "city": "Busan",
+  "kind": "public",
+  "website": "https://www.pusan.ac.kr",
+  "aliases": ["pusan", "busan", "pnu", "pusan national", "busan national", "pusan milliy universiteti", "busan milliy universiteti", "pusan universiteti", "пусан", "бусан", "пну", "пусанский национальный университет", "пусан миллий университети", "부산대", "부산대학교"],
+  "qs_rank": null,
+  "about": {
+    "uz": "Janubiy Koreyaning Busan shahridagi davlat (milliy) universiteti. Asosiy kampusi Busanning Geumjeong tumanida.",
+    "ru": "Государственный (национальный) университет в городе Пусан, Южная Корея. Главный кампус находится в районе Кымджонгу.",
+    "en": "A national (state) university in Busan, South Korea. The main campus is in the Geumjeong district."
+  },
+  "accept": { "high": false },
+  "flags": [],
+  "sources": [
+    { "url": "https://international.pusan.ac.kr/international/15206/subview.do", "title": "PNU International: Korean Language Course (2027 terms, tuition)", "official": true },
+    { "url": "https://lei.pusan.ac.kr/page?menuCD=000000000000207", "title": "PNU Language Education Institute: Korean regular course", "official": true },
+    { "url": "https://international.pusan.ac.kr/international/15256/subview.do", "title": "PNU International: Admissions for Undergraduate", "official": true },
+    { "url": "https://international.pusan.ac.kr/bbs/international/2089/1524687/download.do", "title": "Admissions Guide for International Students, Undergraduate, 2026 Fall (PDF)", "official": true },
+    { "url": "https://international.pusan.ac.kr/bbs/international/2089/1497377/download.do", "title": "2026학년도 후기 학부 외국인 특별전형 모집요강 (PDF)", "official": true },
+    { "url": "https://go.pusan.ac.kr/graduate/main/grad_main.asp", "title": "PNU graduate admissions: Spring 2027 calendar", "official": true },
+    { "url": "https://his.pusan.ac.kr/bbs/climate/8221/955291/download.do", "title": "2026학년도 전기 일반대학원 외국인 특별전형 모집요강 (PDF)", "official": true }
+  ],
+  "checked_at": "2026-12-22",
+  "programs": [
+    {
+      "code": "language",
+      "level": "language",
+      "name": { "uz": "Koreys tili kursi", "ru": "Курс корейского языка", "en": "Korean language course" },
+      "teach": ["ko"],
+      "fields": [],
+      "tuition": { "min": 1500000, "max": 1500000, "currency": "KRW", "per": "term", "year": 2027 },
+      "months": null,
+      "fee": null,
+      "min_grade": null,
+      "tests": [],
+      "tests_required": false,
+      "tests_note": {
+        "uz": "Sertifikat shart emas: daraja sinovi o'tkaziladi va 1–6-darajali guruhlarga bo'linadi.",
+        "ru": "Сертификат не нужен: перед началом проводят тест на уровень и делят на группы 1–6.",
+        "en": "No certificate needed: a placement test sorts students into levels 1–6."
+      },
+      "funds": null,
+      "docs": [],
+      "intakes": [
+        { "term": "2027-02", "open": "2026-11-30", "close": "2026-12-18", "docs_by": null, "result": null, "start": "2027-02-22", "sure": true },
+        { "term": "2027-05", "open": "2027-03-02", "close": "2027-03-19", "docs_by": null, "result": null, "start": "2027-05-24", "sure": true },
+        { "term": "2027-08", "open": "2027-05-31", "close": null, "docs_by": null, "result": null, "start": "2027-08-23", "sure": true },
+        { "term": "2027-11", "open": "2027-08-30", "close": "2027-09-17", "docs_by": null, "result": null, "start": "2027-11-29", "sure": true }
+      ],
+      "result_weeks": null,
+      "method": "portal",
+      "apply_url": "https://lei.pusan.ac.kr",
+      "interview": "",
+      "scholarship": null,
+      "notes": {
+        "uz": "Bir chorak 10 hafta (200 soat), dushanbadan jumagacha. Narxga darsliklar va madaniy tadbirlar kiradi. O'tish uchun kamida 80% qatnashish va o'rtacha 70 ball kerak.",
+        "ru": "Один семестр курса – 10 недель (200 часов), с понедельника по пятницу. В цену входят учебники и культурные мероприятия. Чтобы пройти уровень, нужны посещаемость от 80% и средний балл от 70.",
+        "en": "One term is 10 weeks (200 hours), Monday to Friday. The price includes textbooks and cultural activities. To pass a level you need 80% attendance and an average of 70 points."
+      },
+      "confidence": "official"
+    }
+  ]
+}

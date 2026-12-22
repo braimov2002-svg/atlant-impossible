@@ -1,0 +1,27 @@
+// Calendar days are 'YYYY-MM-DD' strings. "Today" is the date in Tashkent
+// (UTC+5, no summer time) for everyone, on the server and on the screens.
+
+export const tashkentToday = (now = new Date()) => new Date(now.getTime() + 5 * 3600_000).toISOString().slice(0, 10);
+
+const ms = (day: string) => Date.parse(`${day.slice(0, 10)}T00:00:00Z`);
+const iso = (t: number) => new Date(t).toISOString().slice(0, 10);
+const DAY = 86400_000;
+
+export const isDay = (v: unknown): v is string =>
+  typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) && !Number.isNaN(ms(v)) && iso(ms(v)) === v;
+
+export const addDays = (day: string, n: number) => iso(ms(day) + n * DAY);
+
+/** Whole days from one day to another; negative when `to` is earlier. */
+export const daysBetween = (from: string, to: string) => Math.round((ms(to) - ms(from)) / DAY);
+
+/** `n` working days (Monday to Friday) after `day`; before it when `n` is negative. */
+export function addWorkDays(day: string, n: number) {
+  let t = ms(day);
+  for (let left = Math.abs(n); left > 0; ) {
+    t += n < 0 ? -DAY : DAY;
+    const wd = new Date(t).getUTCDay();
+    if (wd !== 0 && wd !== 6) left--;
+  }
+  return iso(t);
+}

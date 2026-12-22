@@ -1,0 +1,338 @@
+{
+  "slug": "tum",
+  "name": "Technical University of Munich",
+  "name_local": "Technische Universität München",
+  "country": "DE",
+  "city": "Munich",
+  "kind": "public",
+  "website": "https://www.tum.de/en/",
+  "aliases": [
+    "TUM",
+    "TU Munich",
+    "TU München",
+    "TU Muenchen",
+    "Myunxen texnika universiteti",
+    "Myunhen texnika universiteti",
+    "Myunxen",
+    "Myunhen",
+    "Munchen",
+    "Мюнхен техника университети",
+    "Мюнхен",
+    "Мюнхенский технический университет",
+    "ТУМ",
+    "ТУ Мюнхен"
+  ],
+  "qs_rank": null,
+  "about": {
+    "uz": "Myunxendagi davlat texnika universiteti. Muhandislik, IT, tabiiy fanlar, tibbiyot va menejment o'qitiladi; Xaylbronn va Shtraubing shaharlarida ham kampuslari bor.",
+    "ru": "Государственный технический университет в Мюнхене. Инженерия, IT, естественные науки, медицина и менеджмент; есть кампусы в Хайльбронне и Штраубинге.",
+    "en": "A public technical university in Munich. It teaches engineering, IT, natural sciences, medicine and management, and also has campuses in Heilbronn and Straubing."
+  },
+  "accept": { "high": false, "note": null },
+  "sources": [
+    { "url": "https://www.tum.de/en/studies/fees/tuition", "title": "TUM: Tuition Fees for Students from Non-EU Countries", "official": true },
+    { "url": "https://www.tum.de/en/studies/fees/tuition/scholarships-and-waivers", "title": "TUM: Scholarships and waivers for international students", "official": true },
+    { "url": "https://www.tum.de/en/studies/application/application-info-portal/admission-requirements/language-certificates", "title": "TUM: Language Certificates", "official": true },
+    { "url": "https://www.tum.de/en/studies/application/bachelor/application-bachelor", "title": "TUM: Applying for a Bachelor's Degree Program", "official": true },
+    { "url": "https://www.tum.de/en/studies/application/master/application-master", "title": "TUM: Applying for a Master's Degree Program", "official": true },
+    { "url": "https://www.tum.de/en/studies/application/application-info-portal/uni-assist", "title": "TUM: Uni-Assist (VPD)", "official": true },
+    { "url": "https://www.tum.de/en/studies/application/application-info-portal/document-requirements", "title": "TUM: Document requirements for application and enrollment", "official": true },
+    { "url": "https://www.tum.de/en/studies/application/application-info-portal/dates-periods-and-deadlines/", "title": "TUM: Dates, Periods and Deadlines", "official": true },
+    { "url": "https://www.tum.de/en/studies/application/other-forms-of-study/preparatory-study-at-the-studienkolleg", "title": "TUM: Preparatory Study at the Studienkolleg", "official": true },
+    { "url": "https://www.uni-assist.de/en/how-to-apply/pay-all-fees/handling-fees/", "title": "uni-assist: Handling fees", "official": true },
+    { "url": "https://anabin.kmk.org/filter/news/newsdetails/artikel//usbekistan.html", "title": "anabin (KMK): Usbekistan", "official": true }
+  ],
+  "checked_at": "2026-12-22",
+  "programs": [
+    {
+      "code": "bachelor-de",
+      "level": "bachelor",
+      "name": {
+        "uz": "Bakalavr (nemis tilida)",
+        "ru": "Бакалавриат (на немецком)",
+        "en": "Bachelor's (taught in German)"
+      },
+      "teach": ["de"],
+      "fields": ["engineering", "it", "science"],
+      "majors": ["Electrical Engineering and Information Technology", "Biochemistry", "Mathematics"],
+      "tuition": { "min": 2300, "max": 3400, "currency": "EUR", "per": "semester", "year": 2027 },
+      "months": null,
+      "fee": { "amount": 75, "currency": "EUR" },
+      "min_grade": null,
+      "tests": [
+        { "test": "testdaf", "min": 4 },
+        { "test": "cefr_de", "min": 5 }
+      ],
+      "tests_required": true,
+      "tests_note": {
+        "uz": "Qabul qilinadi: TestDaF (4 bo'limning hammasidan 4), DSH-2, telc Deutsch C1 Hochschule, Goethe-Zertifikat C2 yoki DSD II (4 bo'limning hammasidan B2).",
+        "ru": "Принимают: TestDaF (4 во всех частях), DSH-2, telc Deutsch C1 Hochschule, Goethe-Zertifikat C2 или DSD II (B2 во всех частях).",
+        "en": "Accepted: TestDaF (level 4 in all sections), DSH-2, telc Deutsch C1 Hochschule, Goethe-Zertifikat C2 or DSD II (B2 in all four sections)."
+      },
+      "school_years": null,
+      "funds": { "amount": 11904, "currency": "EUR" },
+      "docs": [
+        { "type": "passport", "required": true },
+        {
+          "type": "school_diploma",
+          "required": true,
+          "translate": ["de", "en"],
+          "note": {
+            "uz": "TUMga PDF yuklanadi. uni-assistga notarial tasdiqlangan nusxa va tarjima pochta orqali yuboriladi.",
+            "ru": "В TUM загружают PDF. В uni-assist заверенную копию и перевод отправляют почтой.",
+            "en": "Upload a PDF to TUM. Send a certified copy and the translation to uni-assist by post."
+          }
+        },
+        { "type": "school_transcript", "required": true, "translate": ["de", "en"] },
+        {
+          "type": "uni_transcript",
+          "required": false,
+          "translate": ["de", "en"],
+          "note": {
+            "uz": "O'z yurtingizda universitetda o'qigan bo'lsangiz, albatta qo'shing.",
+            "ru": "Обязательно приложите, если уже учились в вузе у себя в стране.",
+            "en": "Be sure to add it if you have already studied at a university at home."
+          }
+        },
+        { "type": "language_cert", "required": true },
+        {
+          "type": "other",
+          "required": true,
+          "note": {
+            "uz": "VPD: uni-assist bergan dastlabki tekshiruv xulosasi. Uni 15-iyulgacha so'rash kerak.",
+            "ru": "VPD: предварительное заключение uni-assist. Запросить его нужно до 15 июля.",
+            "en": "VPD: the preliminary review by uni-assist. Request it before 15 July."
+          }
+        }
+      ],
+      "intakes": [
+        { "term": "2027-10", "open": "2027-05-15", "close": "2027-07-15", "docs_by": "2027-08-31", "start": "2027-10-18", "sure": false }
+      ],
+      "result_weeks": null,
+      "method": "portal",
+      "apply_url": "https://www.tum.de/en/studies/application/bachelor/application-bachelor",
+      "interview": "maybe",
+      "scholarship": {
+        "uz": "Puli yetmaydigan talaba birinchi semestrdan o'qish haqidan ozod qilinishini so'rashi mumkin (oila daromadi va mulki hisobga olinadi). Bakalavr uchun ariza 15-maydan 15-iyulgacha. Arizalar ko'p bo'lsa, qur'a tashlanadi.",
+        "ru": "Кому не хватает денег, может просить освобождение от платы с первого семестра (учитывают доход и имущество семьи). Заявка для бакалавриата с 15 мая по 15 июля. Если заявок много, места разыгрывают.",
+        "en": "Students who cannot afford it may ask for a tuition waiver from the first semester (family income and assets count). Bachelor's applications run from 15 May to 15 July. If too many qualify, places are drawn by lot."
+      },
+      "notes": {
+        "uz": "O'zbek attestatining o'zi yetmaydi: anabin bo'yicha u faqat Studienkolleg va yakuniy imtihon (Feststellungsprüfung) orqali yo'l ochadi. Universitetda o'qigan yillaringiz bo'lsa, buni uni-assist alohida ko'radi. 75 yevro uni-assistga to'lanadi, har bir keyingi yo'nalish 30 yevro. Semestr yig'imi 97 yevro. Viza uchun yopiq hisobda 11 904 yevro kerak, bu summa 2027 yilda oshishi mumkin.",
+        "ru": "Одного узбекского аттестата мало: по anabin он открывает путь только через Studienkolleg и экзамен Feststellungsprüfung. Если вы уже учились в вузе, uni-assist оценит это отдельно. 75 евро платят в uni-assist, за каждое следующее направление 30 евро. Семестровый сбор 97 евро. Для визы нужно 11 904 евро на блокированном счёте, в 2027 году сумма может вырасти.",
+        "en": "The Uzbek school certificate is not enough by itself: anabin gives access only through a Studienkolleg and the Feststellungsprüfung exam. If you have studied at a university, uni-assist looks at that separately. The 75 euros go to uni-assist, each further course costs 30. The semester fee is 97 euros. The visa needs 11,904 euros in a blocked account; this may rise in 2027."
+      },
+      "confidence": "official"
+    },
+    {
+      "code": "bachelor-en",
+      "level": "bachelor",
+      "name": {
+        "uz": "Bakalavr (ingliz tilida)",
+        "ru": "Бакалавриат (на английском)",
+        "en": "Bachelor's (taught in English)"
+      },
+      "teach": ["en"],
+      "fields": ["engineering", "it", "business", "aviation"],
+      "majors": ["Aerospace", "Information Engineering (Heilbronn)", "Management and Data Science (Heilbronn)", "Management and Technology"],
+      "tuition": { "min": 2300, "max": 3400, "currency": "EUR", "per": "semester", "year": 2027 },
+      "months": null,
+      "fee": { "amount": 75, "currency": "EUR" },
+      "min_grade": null,
+      "tests": [
+        { "test": "ielts", "min": 6.5 },
+        { "test": "toefl", "min": 88 }
+      ],
+      "tests_required": true,
+      "tests_note": {
+        "uz": "IELTS Academic 6.5, TOEFL iBT 88 yoki Cambridge C1 Advanced / C2 Proficiency (A, B yoki C bahosi). TOEFL ITP va MyBest natijasi olinmaydi. Aerospace va Information Engineering uchun nemis tilini DSH-1 yoki TestDaF 3 bilan tasdiqlash ham mumkin.",
+        "ru": "IELTS Academic 6.5, TOEFL iBT 88 или Cambridge C1 Advanced / C2 Proficiency (оценка A, B или C). TOEFL ITP и результат MyBest не принимают. Для Aerospace и Information Engineering немецкий можно подтвердить и DSH-1 или TestDaF 3.",
+        "en": "IELTS Academic 6.5, TOEFL iBT 88 or Cambridge C1 Advanced / C2 Proficiency (grade A, B or C). TOEFL ITP and MyBest scores are not accepted. For Aerospace and Information Engineering, German may also be shown with DSH-1 or TestDaF 3."
+      },
+      "school_years": null,
+      "funds": { "amount": 11904, "currency": "EUR" },
+      "docs": [
+        { "type": "passport", "required": true },
+        {
+          "type": "school_diploma",
+          "required": true,
+          "translate": ["de", "en"],
+          "note": {
+            "uz": "TUMga PDF yuklanadi. uni-assistga notarial tasdiqlangan nusxa va tarjima pochta orqali yuboriladi.",
+            "ru": "В TUM загружают PDF. В uni-assist заверенную копию и перевод отправляют почтой.",
+            "en": "Upload a PDF to TUM. Send a certified copy and the translation to uni-assist by post."
+          }
+        },
+        { "type": "school_transcript", "required": true, "translate": ["de", "en"] },
+        {
+          "type": "uni_transcript",
+          "required": false,
+          "translate": ["de", "en"],
+          "note": {
+            "uz": "O'z yurtingizda universitetda o'qigan bo'lsangiz, albatta qo'shing.",
+            "ru": "Обязательно приложите, если уже учились в вузе у себя в стране.",
+            "en": "Be sure to add it if you have already studied at a university at home."
+          }
+        },
+        { "type": "language_cert", "required": true },
+        {
+          "type": "other",
+          "required": true,
+          "note": {
+            "uz": "VPD: uni-assist bergan dastlabki tekshiruv xulosasi. Uni 15-iyulgacha so'rash kerak.",
+            "ru": "VPD: предварительное заключение uni-assist. Запросить его нужно до 15 июля.",
+            "en": "VPD: the preliminary review by uni-assist. Request it before 15 July."
+          }
+        }
+      ],
+      "intakes": [
+        { "term": "2027-10", "open": "2027-05-15", "close": "2027-07-15", "docs_by": "2027-08-31", "start": "2027-10-18", "sure": false }
+      ],
+      "result_weeks": null,
+      "method": "portal",
+      "apply_url": "https://www.tum.de/en/studies/application/bachelor/application-bachelor",
+      "interview": "maybe",
+      "scholarship": {
+        "uz": "Puli yetmaydigan talaba birinchi semestrdan o'qish haqidan ozod qilinishini so'rashi mumkin (oila daromadi va mulki hisobga olinadi). Bakalavr uchun ariza 15-maydan 15-iyulgacha. Arizalar ko'p bo'lsa, qur'a tashlanadi.",
+        "ru": "Кому не хватает денег, может просить освобождение от платы с первого семестра (учитывают доход и имущество семьи). Заявка для бакалавриата с 15 мая по 15 июля. Если заявок много, места разыгрывают.",
+        "en": "Students who cannot afford it may ask for a tuition waiver from the first semester (family income and assets count). Bachelor's applications run from 15 May to 15 July. If too many qualify, places are drawn by lot."
+      },
+      "notes": {
+        "uz": "O'zbek attestatining o'zi yetmaydi: anabin bo'yicha u faqat Studienkolleg va yakuniy imtihon (Feststellungsprüfung) orqali yo'l ochadi. Universitetda o'qigan yillaringiz bo'lsa, buni uni-assist alohida ko'radi. Saralash ikki bosqichli, suhbat iyul oxiri – sentabr boshida. 75 yevro uni-assistga to'lanadi. Viza uchun yopiq hisobda 11 904 yevro kerak, bu summa 2027 yilda oshishi mumkin.",
+        "ru": "Одного узбекского аттестата мало: по anabin он открывает путь только через Studienkolleg и экзамен Feststellungsprüfung. Если вы уже учились в вузе, uni-assist оценит это отдельно. Отбор в два этапа, собеседования с конца июля до начала сентября. 75 евро платят в uni-assist. Для визы нужно 11 904 евро на блокированном счёте, в 2027 году сумма может вырасти.",
+        "en": "The Uzbek school certificate is not enough by itself: anabin gives access only through a Studienkolleg and the Feststellungsprüfung exam. If you have studied at a university, uni-assist looks at that separately. Selection has two stages, with interviews from late July to early September. The 75 euros go to uni-assist. The visa needs 11,904 euros in a blocked account; this may rise in 2027."
+      },
+      "confidence": "official"
+    },
+    {
+      "code": "master-en",
+      "level": "master",
+      "name": {
+        "uz": "Magistratura (ingliz tilida)",
+        "ru": "Магистратура (на английском)",
+        "en": "Master's (taught in English)"
+      },
+      "teach": ["en"],
+      "fields": ["it", "engineering", "business", "science"],
+      "majors": ["Informatics", "Data Engineering and Analytics", "AI in Biomedicine", "Management", "Management and Technology", "Mathematics", "Communications and Electronics Engineering", "Power Engineering"],
+      "tuition": { "min": 4600, "max": 6800, "currency": "EUR", "per": "semester", "year": 2027 },
+      "months": null,
+      "fee": { "amount": 75, "currency": "EUR" },
+      "min_grade": null,
+      "tests": [
+        { "test": "ielts", "min": 6.5 },
+        { "test": "toefl", "min": 88 }
+      ],
+      "tests_required": true,
+      "tests_note": {
+        "uz": "IELTS Academic 6.5, TOEFL iBT 88 yoki Cambridge C1 Advanced / C2 Proficiency (A, B yoki C bahosi). TOEFL ITP va MyBest natijasi olinmaydi. Oldingi o'qish ingliz tilida bo'lgan bo'lsa, ba'zi yo'nalishlarda shu ham yetadi.",
+        "ru": "IELTS Academic 6.5, TOEFL iBT 88 или Cambridge C1 Advanced / C2 Proficiency (оценка A, B или C). TOEFL ITP и результат MyBest не принимают. На некоторых программах достаточно, что прежняя учёба была на английском.",
+        "en": "IELTS Academic 6.5, TOEFL iBT 88 or Cambridge C1 Advanced / C2 Proficiency (grade A, B or C). TOEFL ITP and MyBest scores are not accepted. For some programs a previous degree taught in English is enough."
+      },
+      "school_years": null,
+      "funds": { "amount": 11904, "currency": "EUR" },
+      "docs": [
+        { "type": "passport", "required": true },
+        {
+          "type": "uni_diploma",
+          "required": true,
+          "translate": ["de", "en"],
+          "note": {
+            "uz": "Hali bitirmagan bo'lsangiz, avval baholar ilovasini yuklaysiz. Qabuldan keyin notarial tasdiqlangan nusxa va tarjima qog'ozda beriladi.",
+            "ru": "Если ещё не окончили, сначала загрузите выписку с оценками. После зачисления сдают заверенную копию и перевод на бумаге.",
+            "en": "If you have not graduated yet, upload your transcript first. After admission a certified copy and the translation are handed in on paper."
+          }
+        },
+        { "type": "uni_transcript", "required": true, "translate": ["de", "en"] },
+        { "type": "language_cert", "required": true },
+        {
+          "type": "other",
+          "required": true,
+          "note": {
+            "uz": "VPD: uni-assist bergan dastlabki tekshiruv xulosasi (diplom Germaniyada olinmagan bo'lsa). 4 haftagacha vaqt oladi.",
+            "ru": "VPD: предварительное заключение uni-assist (если диплом не немецкий). Готовят до 4 недель.",
+            "en": "VPD: the preliminary review by uni-assist (if your degree is not from Germany). It takes up to 4 weeks."
+          }
+        }
+      ],
+      "intakes": [
+        { "term": "2027-10", "open": "2027-02-01", "close": "2027-05-31", "start": "2027-10-18", "sure": false }
+      ],
+      "result_weeks": null,
+      "method": "portal",
+      "apply_url": "https://www.tum.de/en/studies/application/master/application-master",
+      "interview": "maybe",
+      "scholarship": {
+        "uz": "Puli yetmaydigan talaba birinchi semestrdan o'qish haqidan ozod qilinishini so'rashi mumkin; magistratura uchun ariza 1-yanvardan 31-maygacha. Oldingi universitetida eng yaxshi 5 foizga kirganlar uchun alohida chegirma bor.",
+        "ru": "Кому не хватает денег, может просить освобождение от платы с первого семестра; заявка для магистратуры с 1 января по 31 мая. Отдельная льгота есть для тех, кто вошёл в лучшие 5 % выпуска прежнего вуза.",
+        "en": "Students who cannot afford it may ask for a tuition waiver from the first semester; master's applications run from 1 January to 31 May. There is a separate waiver for those in the top 5 percent at their previous university."
+      },
+      "notes": {
+        "uz": "Muddat yo'nalishga qarab farq qiladi: ko'pida 1-fevral – 31-may, ayrimlarida 1-yanvar yoki 1-apreldan. Viza kerak bo'lganlarga informatika yo'nalishi 31-martgacha topshirishni maslahat beradi. 75 yevro uni-assistga to'lanadi. Semestr yig'imi 97 yevro. Viza uchun yopiq hisobda 11 904 yevro kerak, bu summa 2027 yilda oshishi mumkin.",
+        "ru": "Срок зависит от программы: чаще 1 февраля – 31 мая, у некоторых с 1 января или 1 апреля. Тем, кому нужна виза, программа Informatics советует подать до 31 марта. 75 евро платят в uni-assist. Семестровый сбор 97 евро. Для визы нужно 11 904 евро на блокированном счёте, в 2027 году сумма может вырасти.",
+        "en": "Dates depend on the program: often 1 February to 31 May, for some from 1 January or 1 April. Informatics advises applicants who need a visa to apply by 31 March. The 75 euros go to uni-assist. The semester fee is 97 euros. The visa needs 11,904 euros in a blocked account; this may rise in 2027."
+      },
+      "confidence": "official"
+    },
+    {
+      "code": "studienkolleg",
+      "level": "foundation",
+      "name": {
+        "uz": "Studienkolleg: bakalavrdan oldingi tayyorlov (nemis tilida)",
+        "ru": "Studienkolleg: подготовка перед бакалавриатом (на немецком)",
+        "en": "Studienkolleg: preparation before a bachelor's (in German)"
+      },
+      "teach": ["de"],
+      "fields": [],
+      "majors": ["T course (technical, mathematics, natural sciences)", "M course (medicine, biology)", "W course (business, social sciences)", "G course (humanities, arts)"],
+      "tuition": { "min": 0, "max": 0, "currency": "EUR", "per": "semester" },
+      "months": 12,
+      "fee": null,
+      "min_grade": null,
+      "tests": [{ "test": "cefr_de", "min": 4 }],
+      "tests_required": true,
+      "tests_note": {
+        "uz": "Ariza uchun nemis tili B2 sertifikati kerak. Keyin kirish imtihoni bor: nemis tili, T, M va W kurslari uchun matematika ham.",
+        "ru": "Для заявки нужен сертификат по немецкому B2. Затем вступительный экзамен: немецкий, для курсов T, M и W ещё математика.",
+        "en": "You need a German B2 certificate to apply. Then there is an entrance exam: German, plus mathematics for the T, M and W courses."
+      },
+      "school_years": null,
+      "funds": { "amount": 11904, "currency": "EUR" },
+      "docs": [
+        { "type": "passport", "required": true },
+        { "type": "school_diploma", "required": true, "translate": ["de", "en"] },
+        { "type": "school_transcript", "required": true, "translate": ["de", "en"] },
+        {
+          "type": "cv",
+          "required": true,
+          "note": { "uz": "Nemis tilida.", "ru": "На немецком языке.", "en": "In German." }
+        },
+        { "type": "language_cert", "required": true },
+        {
+          "type": "uni_transcript",
+          "required": false,
+          "note": {
+            "uz": "Oldin universitetda o'qigan bo'lsangiz.",
+            "ru": "Если раньше учились в вузе.",
+            "en": "If you have studied at a university before."
+          }
+        }
+      ],
+      "intakes": [
+        { "term": "2027-04", "open": "2026-11-15", "close": "2027-01-15", "sure": false },
+        { "term": "2027-10", "open": "2027-05-15", "close": "2027-07-15", "sure": false }
+      ],
+      "result_weeks": null,
+      "method": "portal",
+      "apply_url": "https://www.tum.de/en/studies/application/other-forms-of-study/preparatory-study-at-the-studienkolleg",
+      "interview": "no",
+      "scholarship": null,
+      "notes": {
+        "uz": "Attestati Germaniyada to'g'ridan-to'g'ri tan olinmaydigan o'zbek abituriyentlari uchun asosiy yo'l. Ariza uni-assist orqali emas, to'g'ridan-to'g'ri TUMga beriladi. Faqat bitta kurs tanlanadi. O'qish bepul, universitet yig'imi to'lanadi. Oxirida Feststellungsprüfung topshiriladi. Viza uchun yopiq hisobda 11 904 yevro kerak, bu summa 2027 yilda oshishi mumkin.",
+        "ru": "Основной путь для выпускников из Узбекистана, чей аттестат не даёт прямого поступления. Заявку подают сразу в TUM, не через uni-assist. Выбрать можно только один курс. Обучение бесплатное, платят лишь сбор университета. В конце сдают Feststellungsprüfung. Для визы нужно 11 904 евро на блокированном счёте, в 2027 году сумма может вырасти.",
+        "en": "The main way in for school leavers from Uzbekistan, whose certificate does not give direct entry. Apply straight to TUM, not through uni-assist. You can choose only one course. Teaching is free, only the university fee is paid. It ends with the Feststellungsprüfung exam. The visa needs 11,904 euros in a blocked account; this may rise in 2027."
+      },
+      "confidence": "official"
+    }
+  ]
+}

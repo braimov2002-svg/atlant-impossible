@@ -64,6 +64,7 @@ export const problems = dict({
   phone: ["Raqam noto'g'ri. U bunday yoziladi: +998 90 123 45 67.", 'Номер указан неверно. Правильно так: +998 90 123 45 67.', 'This number is not right. It should look like +998 90 123 45 67.'],
   grade: ["Bu baho tanlangan tizimga to'g'ri kelmaydi.", 'Такой оценки нет в выбранной системе.', 'This grade is outside the chosen scale.'],
   score: ["Bu testda bunday ball bo'lmaydi.", 'В этом тесте такого балла нет.', 'This test has no such score.'],
+  toefl: ["Bu yangi shkaladagi ball (1–6). Natijangizda uning yonida turgan 120 ballik natijani yozing.", 'Это балл по новой шкале (1–6). Впишите балл из 120: в вашем результате он указан рядом.', 'This is the new scale (1–6). Enter the score out of 120 that stands next to it on your report.'],
   future: ["Sana hali kelmagan.", 'Эта дата ещё не наступила.', 'This date is in the future.'],
   year: ['Yilni tekshiring.', 'Проверьте год.', 'Check the year.'],
   expired: ["Bu pasportning muddati tugagan. Yangisini oling va uning sanasini yozing.", 'Срок этого паспорта истёк. Получите новый и укажите его срок.', 'This passport has expired. Get a new one and enter its date.'],

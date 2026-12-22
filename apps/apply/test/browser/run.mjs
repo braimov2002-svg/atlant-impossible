@@ -1,6 +1,6 @@
 // Walks through the app like a person: a real browser, on a phone and on a computer.
 //   node apps/apply/scripts/demo.mjs --port 8790 --web 5174 --dir <folder> --fresh     (leave it running)
-//   node apps/apply/test/browser/run.mjs --web 5174 [--only papers,account] [--flow "a forgotten password"] [--size phone,desktop] [--jobs 2] [--shots <folder>]
+//   node apps/apply/test/browser/run.mjs --web 5174 [--only papers,account] [--flow "a forgotten password|somebody leaves"] [--size phone,desktop] [--jobs 2] [--shots <folder>]
 // Every *.flow.mjs here gives { 'what somebody does': async (t) => { … } }. A flow makes the
 // people it needs (t.student()), so it may run again and again, next to others.
 // It also fails when a page throws, writes an error into the console, is refused something
@@ -17,7 +17,7 @@ const args = process.argv.slice(2);
 const opt = (name, other) => (args.includes(`--${name}`) ? args[args.indexOf(`--${name}`) + 1] : other);
 const web = `http://127.0.0.1:${opt('web', '5173')}`;
 const only = opt('only', '').split(',').filter(Boolean);
-const named = opt('flow', '');
+const named = new RegExp(opt('flow', ''));
 const sizes = opt('size', 'phone,desktop').split(',');
 const shots = opt('shots', '');
 const SIZES = { phone: [390, 844], small: [360, 640], tablet: [820, 1180], desktop: [1440, 900] };
@@ -136,7 +136,7 @@ for (const file of readdirSync(here).filter((f) => f.endsWith('.flow.mjs')).sort
   const area = file.replace('.flow.mjs', '');
   if (only.length && !only.includes(area)) continue;
   const all = (await import(pathToFileURL(join(here, file)))).default;
-  for (const size of sizes) for (const [name, run] of Object.entries(all)) if (name.includes(named)) flows.push({ area, name, run, size });
+  for (const size of sizes) for (const [name, run] of Object.entries(all)) if (named.test(name)) flows.push({ area, name, run, size });
 }
 
 let failed = 0;

@@ -309,13 +309,113 @@
       "level": "bachelor",
       "name": {"uz": "Bakalavr, ingliz tilida", "ru": "Бакалавриат на английском языке", "en": "Bachelor's, English track"},
       "teach": ["en"],
-      "fields": ["social", "it", "business"],
-      "majors": ["International Studies", "Data Science", "Global Management"],
+      "fields": ["it", "business"],
+      "majors": ["Data Science", "Global Management"],
       "tuition": {"min": 5279000, "max": 5279000, "currency": "KRW", "per": "semester", "year": 2026},
       "months": null,
       "fee": {"amount": 142000, "currency": "KRW"},
       "min_grade": null,
       "tests": [{"test": "ielts", "min": 6}, {"test": "toefl", "min": 80}],
+      "tests_required": true,
+      "tests_note": {
+        "uz": "Data Science va Global Management uchun IELTS 6.0 yoki TOEFL 80, International Studies uchun IELTS 6.5 yoki TOEFL 89 kerak. TOPIK kerak emas. 6.5 va 89 universitetning 2024-yilgi qo'llanmasida bor, 6.0 va 80 norasmiy saytlardan olingan: ariza oldidan yangi qo'llanmani tekshiring.",
+        "ru": "Для Data Science и Global Management нужен IELTS 6.0 или TOEFL 80, для International Studies нужен IELTS 6.5 или TOEFL 89. TOPIK не нужен. Баллы 6.5 и 89 есть в руководстве университета 2024 года, 6.0 и 80 взяты с неофициальных сайтов: перед подачей проверьте новое руководство.",
+        "en": "Data Science and Global Management need IELTS 6.0 or TOEFL 80, International Studies IELTS 6.5 or TOEFL 89. TOPIK is not needed. The 6.5 and 89 are in the university's 2024 guide; the 6.0 and 80 come from unofficial sites, so check the new guide before you apply."
+      },
+      "school_years": null,
+      "funds": {"amount": 20000000, "currency": "KRW"},
+      "docs": [
+        {"type": "application_form", "required": true, "note": {"uz": "Onlayn to'ldiriladi.", "ru": "Заполняется онлайн.", "en": "Filled in online."}},
+        {"type": "passport", "required": true},
+        {
+          "type": "parents_passport",
+          "required": true,
+          "note": {
+            "uz": "Ota-onaning fuqaroligini tasdiqlash uchun.",
+            "ru": "Подтверждает гражданство родителей.",
+            "en": "Proves your parents' nationality."
+          }
+        },
+        {
+          "type": "birth_certificate",
+          "required": true,
+          "translate": ["en", "ko"],
+          "note": {
+            "uz": "Ota-ona bilan qarindoshlikni tasdiqlash uchun. Aynan qaysi hujjat kerakligini universitetdan so'rang.",
+            "ru": "Подтверждает родство с родителями. Какой именно документ нужен, уточните у университета.",
+            "en": "Proves you are your parents' child. Ask the university exactly which paper it wants."
+          }
+        },
+        {
+          "type": "school_diploma",
+          "required": true,
+          "apostille": true,
+          "translate": ["en", "ko"],
+          "original": true,
+          "note": {
+            "uz": "Apostil o'rniga Koreya konsulligi tasdig'i ham bo'ladi. Hujjat ingliz yoki koreys tilida bo'lmasa, notarial tarjimaning asl nusxasi kerak. Maktabni hali bitirmagan bo'lsangiz, yakuniy hujjat qabuldan keyin topshiriladi. 2027-yil mart uchun yetishmagan hujjatlar 22-yanvargacha qabul qilinadi.",
+            "ru": "Вместо апостиля подойдёт подтверждение консульства Кореи. Если документ не на английском или корейском, нужен оригинал нотариального перевода. Кто ещё учится в школе, сдаёт итоговый документ после зачисления. Для марта 2027 года недостающие документы принимают до 22 января.",
+            "en": "Confirmation by a Korean consulate will do instead of an apostille. If the paper is not in English or Korean, the original notarised translation is needed. If you are still at school, the final paper is handed in after admission. For March 2027 missing papers are accepted until 22 January."
+          }
+        },
+        {"type": "school_transcript", "required": true, "apostille": true, "translate": ["en", "ko"], "original": true},
+        {
+          "type": "language_cert",
+          "required": true,
+          "note": {"uz": "IELTS yoki TOEFL natijasi.", "ru": "Результат IELTS или TOEFL.", "en": "IELTS or TOEFL result."}
+        },
+        {
+          "type": "bank_statement",
+          "required": true,
+          "original": true,
+          "later": true,
+          "note": {
+            "uz": "Qabuldan keyin, D-2 viza uchun: kamida 20 mln von yoki 15 000 AQSh dollari. Ma'lumotnoma CoA (viza hujjati) so'rashdan oldingi 20 kun ichida olinadi yoki pul 2027-yil 31-martdan keyingacha muzlatiladi. Asl nusxasi pochta orqali yuboriladi.",
+            "ru": "После зачисления, для визы D-2: не менее 20 млн вон или 15 000 долларов США. Справку берут не раньше чем за 20 дней до запроса CoA (документ для визы) или замораживают деньги на срок после 31 марта 2027 года. Оригинал отправляют почтой.",
+            "en": "After admission, for the D-2 visa: at least KRW 20 million or USD 15,000. Issued within 20 days before you ask for the CoA (the visa paper), or with the money frozen until after 31 March 2027. The original goes by post."
+          }
+        }
+      ],
+      "intakes": [
+        {
+          "term": "2027-03",
+          "open": "2026-09-01",
+          "close": "2026-09-18",
+          "docs_by": "2026-09-30",
+          "result": "2026-12-18",
+          "start": "2027-03-02",
+          "sure": true
+        },
+        {"term": "2027-09", "open": "2027-03-04", "close": "2027-03-27", "docs_by": "2027-04-03", "result": null, "start": null, "sure": false}
+      ],
+      "result_weeks": null,
+      "method": "portal",
+      "apply_url": "https://oia.hanyang.ac.kr/admission",
+      "interview": "",
+      "scholarship": {
+        "uz": "Universitet hujjatlarida HISP stipendiyasi tilga olingan, uning miqdori va shartlarini topa olmadik. IELTS yoki TOEFL uchun chegirma bor-yo'qligini universitetdan so'rang.",
+        "ru": "В документах университета упомянута стипендия HISP; её размер и условия найти не удалось. Есть ли скидка за IELTS или TOEFL, спросите университет.",
+        "en": "The university's papers mention a HISP scholarship; we could not find its size or conditions. Ask the university whether there is a discount for IELTS or TOEFL."
+      },
+      "notes": {
+        "uz": "Narx 2026-yil kuzi uchun, 2027-yilda oshishi mumkin. Norasmiy saytlarda ingliz tilidagi o'qish uchun bitta narx bor: semestriga 5 279 000 von. Bu gumanitar va ijtimoiy yo'nalishlar narxi, Data Science narxini universitetdan so'rang. Ariza to'lovi va muddati ham norasmiy saytlardan (K-Admission, StudyU). Ikkinchi yo'nalishni ham tanlasangiz, ariza to'loviga 27 000 von qo'shiladi. Hujjatlar faqat pochta orqali qabul qilinadi. Mart qabuli yopilgan. 2027-yil sentabr sanalarini topa olmadik: bu yerda 2026-yilgi muddat (4–27-mart) bir yilga surilgan.",
+        "ru": "Цена за осень 2026 года, в 2027 году может вырасти. На неофициальных сайтах для учёбы на английском указана одна цена: 5 279 000 вон за семестр. Это цена гуманитарных и социальных направлений, цену Data Science уточните в университете. Сбор и срок подачи тоже с неофициальных сайтов (K-Admission, StudyU). За вторую специальность к сбору добавляют 27 000 вон. Документы принимают только по почте. Приём на март закрыт. Даты на сентябрь 2027 года найти не удалось: здесь срок 2026 года (4–27 марта), сдвинутый на год.",
+        "en": "The price is for autumn 2026 and may rise in 2027. Unofficial sites name one price for study in English: KRW 5,279,000 a semester. That is the price of humanities and social sciences, so ask the university about Data Science. The fee and the application dates also come from unofficial sites (K-Admission, StudyU). A second choice of major adds KRW 27,000 to the fee. Papers are accepted by post only. March is closed. We could not find dates for September 2027: shown are the 2026 ones (4–27 March) moved by a year."
+      },
+      "confidence": "secondary"
+    },
+    {
+      "code": "bachelor-en-international",
+      "level": "bachelor",
+      "name": {"uz": "Bakalavr, ingliz tilida (International Studies)", "ru": "Бакалавриат на английском языке (International Studies)", "en": "Bachelor's, English track (International Studies)"},
+      "teach": ["en"],
+      "fields": ["social"],
+      "majors": ["International Studies"],
+      "tuition": {"min": 5279000, "max": 5279000, "currency": "KRW", "per": "semester", "year": 2026},
+      "months": null,
+      "fee": {"amount": 142000, "currency": "KRW"},
+      "min_grade": null,
+      "tests": [{"test": "ielts", "min": 6.5}, {"test": "toefl", "min": 89}],
       "tests_required": true,
       "tests_note": {
         "uz": "Data Science va Global Management uchun IELTS 6.0 yoki TOEFL 80, International Studies uchun IELTS 6.5 yoki TOEFL 89 kerak. TOPIK kerak emas. 6.5 va 89 universitetning 2024-yilgi qo'llanmasida bor, 6.0 va 80 norasmiy saytlardan olingan: ariza oldidan yangi qo'llanmani tekshiring.",

@@ -46,10 +46,13 @@ app.get('/', async (c) => {
       all<{ id: number; data: string }>(db, `SELECT id, data FROM universities WHERE active = 1 ORDER BY country, json_extract(data, '$.name')`),
       getSettings(db),
     ]);
-    // Joined as text: parsing and writing every document again would double the work.
-    const universities = rows.map((r) => `{"id":${r.id},${r.data.slice(1)}`).join();
+    // Joined as they are: parsing and writing every document again would double the work. And as
+    // bytes: one long text of them all would cost a third more.
     const rest = JSON.stringify({ version, rates, rates_on, rules }).slice(0, -1);
-    last = { version, body: new TextEncoder().encode(`${rest},"stats":${state.stats},"universities":[${universities}]}`) };
+    const text = new TextEncoder();
+    const parts = rows.flatMap((r, i) => [text.encode(`${i ? ',' : ''}{"id":${r.id},`), text.encode(r.data).subarray(1)]);
+    const body = new Blob([text.encode(`${rest},"stats":${state.stats},"universities":[`), ...parts, text.encode(']}')]);
+    last = { version, body: new Uint8Array(await body.arrayBuffer()) };
   }
   return c.body(last.body, 200, { ...headers, 'content-type': 'application/json' });
 });

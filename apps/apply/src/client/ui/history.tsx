@@ -1,6 +1,6 @@
 // What has happened with an application, and the letters the university has sent.
 import { useState, type ReactNode } from 'react';
-import type { AppEvent, Letter } from '../../shared/types';
+import type { AppDetail, AppEvent, Letter } from '../../shared/types';
 import { STATUSES } from '../../shared/status';
 import { useApp, useFmt, useT } from '../context';
 import { dict } from '../i18n';
@@ -35,6 +35,13 @@ const texts = dict({
   new_letter: ['Yangi', 'Новое', 'New'],
 });
 type Key = keyof typeof texts;
+
+/** The words with which an application came to where it stands. The reason of a refused paper may have been put better since. */
+export function lastWord(a: AppDetail): AppEvent | undefined {
+  const last = a.events.filter((e) => e.kind === 'status' && e.status === a.status).at(-1);
+  const now = last?.doc ? a.items.filter((i) => i.type === last.doc && i.state === 'rejected').map((i) => i.reason) : [];
+  return last && now.length && !now.includes(last.note) ? { ...last, note: now[0] } : last;
+}
 
 /** Newest first. The student sees no private notes: the server leaves them out. */
 export function History({ events, first = 5 }: { events: AppEvent[]; first?: number }) {

@@ -123,6 +123,7 @@ export function Needs({ i }: { i: number }) {
           <div className="cols"><Num path={`${at}.school_years`} whole optional label={t('l_years')} hint={t('h_years')} unit={t('u_years')} value={p.school_years} onChange={(school_years) => put({ school_years })} /></div>
         </div>
       )}
+      <Tick checked={!!p.contest} onChange={(on) => put({ contest: on || undefined })} hint={t('h_contest')}>{t('l_contest')}</Tick>
     </div>
   );
 }

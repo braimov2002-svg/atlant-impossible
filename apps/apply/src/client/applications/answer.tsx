@@ -10,6 +10,7 @@ import { fields, type FieldPath } from '../i18n/fields';
 import { isBroken } from '../papers/plan';
 import { sectionOf } from '../sections';
 import { toast } from '../ui/float';
+import { lastWord } from '../ui/history';
 import { Btn, CopyBtn, ErrorLine, Icon } from '../ui/kit';
 import { useChange } from './change';
 import { fillIn, useWrong } from './fields';
@@ -41,7 +42,7 @@ export function Answer({ just, fixed, acts, ...frame }: Frame & { /** Sent a mom
 }
 
 /** The words with which it came back. */
-export const saidOf = (a: AppDetail): AppEvent | undefined => (a.status === 'fix' ? a.events.filter((e) => e.kind === 'status' && e.status === 'fix').at(-1) : undefined);
+export const saidOf = (a: AppDetail) => (a.status === 'fix' ? lastWord(a) : undefined);
 export function Said({ e }: { e: AppEvent }) {
   const f = useFmt();
   if (!e.note) return null;
@@ -114,7 +115,7 @@ function Stopped({ stop, ...frame }: Frame & { stop: SendBlock }) {
   return (
     <Panel
       {...frame} title={t(early ? 'early_big' : stop === 'closed' ? 'closed_big' : 'no_intake_big')}
-      text={early ? [t('early_text', { term: f.term(a.term) }), more && t('early_pick')].filter(Boolean).join(' ') : t(more ? 'closed_pick' : a.status === 'fix' ? 'closed_wait' : 'closed_text')}
+      text={early ? `${t('early_text', { term: f.term(a.term) })} ${t(more ? 'early_pick' : 'closed_text')}` : t(more ? 'closed_pick' : a.status === 'fix' ? 'closed_wait' : 'closed_text')}
     >
       {said && <Said e={said} />}
       {more && <Starts a={a} />}

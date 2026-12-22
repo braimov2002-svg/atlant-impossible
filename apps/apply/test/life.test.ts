@@ -8,7 +8,8 @@ import { profileStmt } from '../src/server/profiles';
 import type { Intake, Program } from '../src/shared/catalog';
 import { addDays, tashkentToday } from '../src/shared/dates';
 import type { DocType } from '../src/shared/names';
-import type { AppDetail, DocInfo } from '../src/shared/types';
+import { nextStep } from '../src/shared/next';
+import type { AppDetail, AppRow, DocInfo } from '../src/shared/types';
 import { addUniversity, env, many, meanwhile, one, pdf, person, startDb, stopDb, upload, type Client } from './helpers';
 import { program, student as sampleStudent } from './sample';
 
@@ -162,11 +163,70 @@ describe('closing days', () => {
     });
     await w.bring({ type: 'enrollment' });
     expect((await w.row()).term).toBe(good.term);
-    await w.choose(early.term);
-    expect((await w.page(w.c)).blocks).toEqual(['too_early']);
-    expect((await w.submit()).body).toMatchObject({ error: 'blocked', blocks: ['too_early'] });
-    await w.choose(good.term);
+    // The early one is not offered, and nobody gets there.
+    expect((await w.page(w.c)).intakes).toEqual([]);
+    expect((await w.choose(early.term)).status).toBe(400);
     expect((await w.submit()).status).toBe(200);
+  });
+
+  it('a draft for a start before the end of school waits for a later one, and nobody is told to send it', async () => {
+    const next = Number(today.slice(0, 4)) + 1;
+    const early: Intake = { term: `${next}-03`, close: day(20), sure: true };
+    const good: Intake = { term: `${next}-09`, close: day(100), sure: true };
+    const pupil = { school: { name: 'School No. 17', city: 'Tashkent', end_year: next, years: 11, finished: false, grade: 4.5, scale: '5' } };
+    const only = { docs: [{ type: 'passport' as const, required: true }] };
+    // The catalog knows of nothing later yet: the wish stands.
+    const w = await story(live([early], only), pupil);
+    await w.bring({ type: 'enrollment' });
+    expect(await w.page(w.c)).toMatchObject({ term: early.term, shut: 'early', blocks: ['too_early'], intakes: [] });
+    expect((await w.submit()).body).toMatchObject({ error: 'blocked', blocks: ['too_early'] });
+    expect(await refreshDrafts(env, w.uni)).toEqual([]);
+    const { applications } = (await w.c('GET', '/applications')).body as { applications: AppRow[] };
+    expect(nextStep({ apps: applications, percent: 100, today })).toEqual({ kind: 'choose' });
+    // It goes on as soon as there is a start after school, although the first one is still open, and stays there.
+    expect(await w.catalog(live([early, good], only))).toEqual([w.me]);
+    expect(await w.page(w.c)).toMatchObject({ term: good.term, blocks: [], intakes: [] });
+    expect((await w.told('intake')).map((x) => x.params.term)).toEqual([good.term]);
+    expect(await refreshDrafts(env)).toEqual([]);
+    expect((await w.submit()).status).toBe(200);
+    // Whoever has finished already is not moved.
+    const done = await story(live([early, good], only), { goals: { level: 'bachelor', term: early.term } });
+    expect(await refreshDrafts(env, done.uni)).toEqual([]);
+    expect(await done.page(done.c)).toMatchObject({ term: early.term, blocks: [], intakes: [{ term: good.term }] });
+  });
+
+  it('a master\'s begins after the last year at university', async () => {
+    const next = Number(today.slice(0, 4)) + 1;
+    const early: Intake = { term: `${next}-03`, close: day(20), sure: true };
+    const good: Intake = { term: `${next}-09`, close: day(100), sure: true };
+    const uni = (over: object) => ({ goals: { level: 'master' }, uni: { name: 'TSU', degree: 'bachelor', end_year: next, finished: false, grade: 80, scale: '100', ...over } });
+    const master = (...intakes: Intake[]) => live(intakes, { code: 'master-en', level: 'master' });
+    const [last, second] = [await story(master(early), uni({})), await story(master(early), uni({ degree: 'master' }))];
+    expect((await last.page(last.c)).shut).toBe('early');
+    expect((await second.page(second.c)).shut).toBeUndefined();
+    expect(await last.catalog(master(early, good))).toEqual([last.me]);
+    expect(await second.catalog(master(early, good))).toEqual([]);
+  });
+
+  it('a start without a closing day ends when the papers are due or the answers are out, for the page and for the list alike', async () => {
+    const start = (over: Partial<Intake>): Intake => ({ term: month(200), close: null, sure: true, ...over });
+    const next = at(400, 300);
+    for (const over of [{ docs_by: day(10) }, { result: day(10) }, { start: day(38) }]) {
+      const w = await story(live([start(over), next]));
+      expect((await w.page(w.c)).blocks).toEqual([]);
+      await later(10, async () => expect(await refreshDrafts(env, w.uni)).toEqual([]));
+      await later(11, async () => {
+        expect(await w.page(w.c)).toMatchObject({ term: month(200), shut: 'closed', blocks: ['closed'] });
+        expect(await refreshDrafts(env, w.uni)).toEqual([w.me]);
+        expect((await w.row()).term).toBe(next.term);
+      });
+    }
+    // Four weeks before the first of its month when even the day of the first lecture is not known.
+    const w = await story(live([start({}), next]));
+    const [y, m] = month(200).split('-').map(Number);
+    const first = Math.round((Date.UTC(y, m - 1, 1) - Date.parse(today)) / 86_400_000);
+    await later(first - 28, async () => expect((await w.page(w.c)).shut).toBeUndefined());
+    await later(first - 27, async () => expect((await w.page(w.c)).shut).toBe('closed'));
   });
 });
 

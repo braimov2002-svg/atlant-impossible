@@ -541,8 +541,9 @@ describe('one student', () => {
     expect((await students(staff.c, '?q=7654321')).students).toMatchObject([{ id: s.id, name: 'Malika Karimova', phone: '+998907654321' }]);
     expect(await logs()).toEqual([{ user_id: staff.id, student_id: s.id, action: 'profile', ref: 'person,school' }]);
     // What is wrong is told, not refused; the sealed part stays sealed.
-    expect((await staff.c('PATCH', `/staff/students/${s.id}/profile`, { person: { passport_no: 'zz1' } })).body.problems).toEqual({ 'person.passport_no': 'passport' });
-    expect(JSON.stringify(await many('SELECT * FROM profiles'))).not.toMatch(/ZZ1|KARIMOVA/);
+    expect((await staff.c('PATCH', `/staff/students/${s.id}/profile`, { person: { passport_no: 'zz12345' } })).body.problems).toEqual({ 'person.passport_no': 'passport' });
+    // Long enough not to turn up in the sealed text by accident.
+    expect(JSON.stringify(await many('SELECT * FROM profiles'))).not.toMatch(/ZZ12345|KARIMOVA/);
   });
 
   it('a correction that changes nothing writes nothing, but whoever saw the profile is on record', async () => {

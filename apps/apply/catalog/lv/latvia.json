@@ -197,6 +197,7 @@
         {
           "type": "other",
           "required": true,
+          "earned": true,
           "note": {
             "uz": "SAT natijasi. Kamida 1200, oxirgi 5 yilda topshirilgan. Maktabni Yevropa Ittifoqidan tashqarida bitirganlardan ko'p yo'nalishda so'raladi.",
             "ru": "Результат SAT. Не ниже 1200, за последние 5 лет. Его требуют на многих программах от окончивших школу вне ЕС.",
@@ -227,9 +228,9 @@
       "code": "medicine-en",
       "level": "bachelor",
       "name": {
-        "uz": "Tibbiyot va stomatologiya (ingliz tilida)",
-        "ru": "Медицина и стоматология (на английском)",
-        "en": "Medicine and Dentistry (in English)"
+        "uz": "Tibbiyot (ingliz tilida)",
+        "ru": "Медицина (на английском)",
+        "en": "Medicine (in English)"
       },
       "teach": [
         "en"
@@ -238,8 +239,7 @@
         "health"
       ],
       "majors": [
-        "Medicine",
-        "Dentistry"
+        "Medicine"
       ],
       "tuition": null,
       "months": null,
@@ -252,6 +252,76 @@
         "ru": "Для медицины нужен SAT (не ниже 1200), есть отдельные требования к оценкам по биологии и химии.",
         "en": "Medicine needs SAT (1200 or more) and has separate grade requirements for biology and chemistry."
       },
+      "docs": [
+        {
+          "type": "school_diploma",
+          "required": true,
+          "apostille": true,
+          "translate": [
+            "en"
+          ]
+        },
+        {
+          "type": "school_transcript",
+          "required": true,
+          "apostille": true,
+          "translate": [
+            "en"
+          ]
+        },
+        {
+          "type": "other",
+          "required": true,
+          "earned": true,
+          "note": {
+            "uz": "SAT natijasi. Kamida 1200.",
+            "ru": "Результат SAT. Не ниже 1200.",
+            "en": "SAT result. 1200 or more."
+          }
+        }
+      ],
+      "intakes": [
+        {
+          "term": "2027-09",
+          "close": "2027-04-30",
+          "sure": false
+        }
+      ],
+      "method": "portal",
+      "apply_url": "https://apply.lu.lv/",
+      "interview": "",
+      "scholarship": null,
+      "notes": {
+        "uz": "20-iyun — universitetning viza kerak bo'lgan fuqarolar uchun umumiy muddati. Qo'shimcha tekshiruv ro'yxatidagi davlatlar uchun muddat 30-aprel. O'zbekistonning bu ro'yxatda bor-yo'qligi aniqlanmagan, shuning uchun 30-aprelgacha topshiring.",
+        "ru": "20 июня — общий срок университета для граждан, которым нужна виза. Для стран из списка дополнительной проверки срок — 30 апреля. Есть ли в этом списке Узбекистан, не установлено, поэтому подавайте до 30 апреля.",
+        "en": "20 June is the university's general deadline for citizens who need a visa. For countries on the additional-check list it is 30 April. Whether Uzbekistan is on that list has not been established, so apply by 30 April."
+      },
+      "confidence": "secondary"
+    },
+    {
+      "code": "medicine-en-dentistry",
+      "level": "bachelor",
+      "name": {
+        "uz": "Stomatologiya (ingliz tilida)",
+        "ru": "Стоматология (на английском)",
+        "en": "Dentistry (in English)"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "health"
+      ],
+      "majors": [
+        "Dentistry"
+      ],
+      "tuition": null,
+      "months": null,
+      "fee": null,
+      "min_grade": null,
+      "tests": [],
+      "tests_required": null,
+      "tests_note": null,
       "docs": [
         {
           "type": "school_diploma",
@@ -310,7 +380,6 @@
         "Business Administration",
         "International Business",
         "International Finance and Banking",
-        "English Studies",
         "Linguistics, Literature and Regional Culture Studies",
         "Physics",
         "Sport Science"
@@ -339,6 +408,93 @@
         "uz": "IELTS 6.0 — Business Administration talabi. English Studies yo'nalishida IELTS 7.0 yoki TOEFL iBT 100 kerak.",
         "ru": "IELTS 6.0 — требование Business Administration. На English Studies нужен IELTS 7.0 или TOEFL iBT 100.",
         "en": "IELTS 6.0 is what Business Administration asks for. English Studies needs IELTS 7.0 or TOEFL iBT 100."
+      },
+      "docs": [
+        {
+          "type": "uni_diploma",
+          "required": true,
+          "apostille": true,
+          "translate": [
+            "en"
+          ]
+        },
+        {
+          "type": "uni_transcript",
+          "required": true,
+          "apostille": true,
+          "translate": [
+            "en"
+          ]
+        },
+        {
+          "type": "language_cert",
+          "required": true
+        }
+      ],
+      "intakes": [
+        {
+          "term": "2027-09",
+          "close": "2027-04-30",
+          "sure": false
+        }
+      ],
+      "method": "portal",
+      "apply_url": "https://apply.lu.lv/",
+      "interview": "yes",
+      "scholarship": null,
+      "notes": {
+        "uz": "Narx tekshirilgan uch yo'nalish bo'yicha (eng qimmati International Finance and Banking), boshqalarida farq qilishi mumkin. Yevropa Ittifoqidan tashqaridagi fuqarolar onlayn suhbatdan o'tadi. 20-iyun — viza kerak bo'lgan fuqarolar uchun muddat. Qo'shimcha tekshiruv ro'yxatidagi davlatlar uchun muddat 30-aprel. O'zbekistonning bu ro'yxatda bor-yo'qligi aniqlanmagan, shuning uchun 30-aprelgacha topshiring. Diplomni AIC baholaydi: 54,60 yevro.",
+        "ru": "Цена — по трём проверенным программам (самая дорогая — International Finance and Banking), на других может отличаться. Граждане стран вне ЕС проходят онлайн-собеседование. 20 июня — срок для граждан, которым нужна виза. Для стран из списка дополнительной проверки срок — 30 апреля. Есть ли в этом списке Узбекистан, не установлено, поэтому подавайте до 30 апреля. Диплом оценивает AIC: 54,60 евро.",
+        "en": "The price is from three programmes we checked (the most expensive is International Finance and Banking); others may differ. Citizens of non-EU countries have an online interview. 20 June is the deadline for citizens who need a visa. For countries on the additional-check list it is 30 April. Whether Uzbekistan is on that list has not been established, so apply by 30 April. AIC assesses the diploma: 54.60 euros."
+      },
+      "confidence": "official"
+    },
+    {
+      "code": "master-en-english",
+      "level": "master",
+      "name": {
+        "uz": "Magistratura: English Studies (ingliz tilida)",
+        "ru": "Магистратура: English Studies (на английском)",
+        "en": "Master's: English Studies (in English)"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "languages",
+        "humanities"
+      ],
+      "majors": [
+        "English Studies"
+      ],
+      "tuition": {
+        "min": 3200,
+        "max": 6600,
+        "currency": "EUR",
+        "per": "year",
+        "year": 2026
+      },
+      "months": null,
+      "fee": {
+        "amount": 170,
+        "currency": "EUR"
+      },
+      "min_grade": null,
+      "tests": [
+        {
+          "test": "ielts",
+          "min": 7
+        },
+        {
+          "test": "toefl",
+          "min": 100
+        }
+      ],
+      "tests_required": true,
+      "tests_note": {
+        "uz": "English Studies yo'nalishida IELTS 7.0 yoki TOEFL iBT 100 kerak.",
+        "ru": "На English Studies нужен IELTS 7.0 или TOEFL iBT 100.",
+        "en": "English Studies needs IELTS 7.0 or TOEFL iBT 100."
       },
       "docs": [
         {

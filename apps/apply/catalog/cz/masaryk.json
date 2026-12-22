@@ -63,24 +63,88 @@
       "code": "bachelor-en",
       "level": "bachelor",
       "name": {
-        "uz": "Bakalavr (ingliz tilida)",
-        "ru": "Бакалавриат (на английском)",
-        "en": "Bachelor's (in English)"
+        "uz": "Bakalavr: English Language and Literature (ingliz tilida)",
+        "ru": "Бакалавриат: English Language and Literature (на английском)",
+        "en": "Bachelor's: English Language and Literature (in English)"
       },
       "teach": [
         "en"
       ],
       "fields": [
-        "languages",
-        "education"
+        "languages"
       ],
       "majors": [
-        "English Language and Literature",
+        "English Language and Literature"
+      ],
+      "tuition": {
+        "min": 76000,
+        "max": 76000,
+        "currency": "CZK",
+        "per": "year"
+      },
+      "months": null,
+      "fee": null,
+      "min_grade": null,
+      "tests": [],
+      "tests_required": null,
+      "tests_note": null,
+      "school_years": null,
+      "funds": null,
+      "docs": [
+        {
+          "type": "school_diploma",
+          "required": true,
+          "note": {
+            "uz": "Maktabni tugatganlik hujjati Chexiyada tan olinishi kerak.",
+            "ru": "Документ об окончании школы должны признать в Чехии.",
+            "en": "Your school leaving certificate must be recognised in Czechia."
+          }
+        }
+      ],
+      "intakes": [
+        {
+          "term": "2027-09",
+          "open": "2026-12-01",
+          "close": "2027-04-30",
+          "docs_by": null,
+          "result": null,
+          "start": null,
+          "sure": false
+        }
+      ],
+      "result_weeks": null,
+      "method": "portal",
+      "apply_url": "https://www.muni.cz/en/bachelors-and-masters-study-programmes/24424-english-language-and-literature",
+      "interview": "",
+      "scholarship": null,
+      "notes": {
+        "uz": "Narx va muddat faqat shu ikki yo'nalish uchun: English Language for Education yiliga 68 000 krona, 2027-yil 31-martgacha; English Language and Literature 76 000 krona, 1-dekabrdan 30-aprelgacha. Universitetning boshqa yo'nalishlarida narx va muddat boshqacha bo'lishi mumkin.",
+        "ru": "Цена и срок только для этих двух программ: English Language for Education — 68 000 крон в год, до 31 марта 2027 года; English Language and Literature — 76 000 крон, с 1 декабря до 30 апреля. У других программ университета цена и срок могут отличаться.",
+        "en": "Price and dates are for these two programmes only: English Language for Education CZK 68,000 a year, until 31 March 2027; English Language and Literature CZK 76,000, 1 December to 30 April. Other programmes may differ."
+      },
+      "confidence": "secondary"
+    },
+    {
+      "code": "bachelor-en-education",
+      "level": "bachelor",
+      "name": {
+        "uz": "Bakalavr: English Language for Education (ingliz tilida)",
+        "ru": "Бакалавриат: English Language for Education (на английском)",
+        "en": "Bachelor's: English Language for Education (in English)"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "education",
+        "languages"
+      ],
+      "majors": [
         "English Language for Education"
       ],
       "tuition": {
         "min": 68000,
-        "max": 76000,
+        "max": 68000,
         "currency": "CZK",
         "per": "year"
       },
@@ -116,7 +180,7 @@
       ],
       "result_weeks": null,
       "method": "portal",
-      "apply_url": "https://www.muni.cz/en/bachelors-and-masters-study-programmes/24424-english-language-and-literature",
+      "apply_url": "https://www.muni.cz/en/bachelors-and-masters-study-programmes/24665-english-language-for-education",
       "interview": "",
       "scholarship": null,
       "notes": {

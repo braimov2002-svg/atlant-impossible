@@ -110,13 +110,11 @@
       "fields": [
         "business",
         "engineering",
-        "health",
-        "hospitality"
+        "health"
       ],
       "majors": [
         "Business Administration",
-        "Nursing",
-        "Culture and Tourism Management (Yeosu Campus)"
+        "Nursing"
       ],
       "tuition": null,
       "months": null,
@@ -129,6 +127,212 @@
         {
           "test": "topik",
           "min": 3
+        },
+        {
+          "test": "ielts",
+          "min": 5.5
+        },
+        {
+          "test": "toefl",
+          "min": 80
+        },
+        {
+          "test": "toeic",
+          "min": 700
+        }
+      ],
+      "tests_required": true,
+      "tests_note": {
+        "uz": "TOPIK 3 o'rniga Chonnam koreys tili kursining 3-darajasi ham yaraydi; Yeosudagi madaniyat va turizm menejmentiga TOPIK 2 yoki 2-daraja yetadi. Muddatida TOPIK 4 bo'lmasa, Yeosudagi majburiy koreys tili kursiga yuborishlari mumkin. Ingliz tili ballari 2025-yil qo'llanmasidan, 2027-yilniki topilmadi. 2027-yilda bitta sertifikat yetadimi, bu ham aniq emas: ikkalasini universitetdan so'rang.",
+        "ru": "Вместо TOPIK 3 подходит 3-й уровень курса корейского в Чоннам; для менеджмента культуры и туризма в Йосу хватит TOPIK 2 или 2-го уровня. Если к сроку нет TOPIK 4, могут направить на обязательный курс корейского в Йосу. Баллы по английскому из правил 2025 года, за 2027 год их найти не удалось. Неясно и то, хватит ли в 2027 году одного сертификата: уточните в университете и то и другое.",
+        "en": "Level 3 of Chonnam's own Korean course can replace TOPIK 3; Culture and Tourism Management in Yeosu needs only TOPIK 2 or level 2. Without TOPIK 4 by the deadline you may be placed in a compulsory Korean course in Yeosu. The English scores are from the 2025 guide; those for 2027 were not found. It is also unclear whether one certificate is enough in 2027: ask the university about both."
+      },
+      "school_years": null,
+      "funds": {
+        "amount": 16000000,
+        "currency": "KRW"
+      },
+      "docs": [
+        {
+          "type": "application_form",
+          "required": true,
+          "note": {
+            "uz": "Onlayn to'ldiriladi.",
+            "ru": "Заполняется онлайн.",
+            "en": "Filled in online."
+          }
+        },
+        {
+          "type": "passport",
+          "required": true,
+          "note": {
+            "uz": "Nusxasi. Ariza kunidan boshlab kamida 6 oy amal qilsin.",
+            "ru": "Копия. Действителен не менее 6 месяцев со дня подачи.",
+            "en": "A copy. The passport must be valid for at least 6 months from the day you apply."
+          }
+        },
+        {
+          "type": "parents_passport",
+          "required": true,
+          "note": {
+            "uz": "Ota va onaning amaldagi pasporti nusxasi. Pasport bo'lmasa, ID karta notarial tarjimasi bilan.",
+            "ru": "Копии действующих паспортов обоих родителей. Если паспорта нет, ID-карта с нотариальным переводом.",
+            "en": "Copies of both parents' valid passports. Without a passport, an ID card with a notarised translation."
+          }
+        },
+        {
+          "type": "birth_certificate",
+          "required": true,
+          "translate": [
+            "ko",
+            "en"
+          ],
+          "original": true,
+          "note": {
+            "uz": "Notarial tarjima 6 oydan eski bo'lmasin. Ota-onangiz bilan qarindoshlik va hammangizning fuqaroligingiz ko'rinsin. Qo'llanmada oilaviy munosabat hujjati so'ralgan, misollar ichida tug'ilganlik guvohnomasi ham bor.",
+            "ru": "Нотариальный перевод не старше 6 месяцев. Должны быть видны родство с родителями и гражданство всех. В правилах просят документ о родстве, среди примеров есть свидетельство о рождении.",
+            "en": "The notarised translation must be no older than 6 months. It must show that you are your parents' child and everyone's nationality. The guide asks for a family relation document; its examples include a birth certificate."
+          }
+        },
+        {
+          "type": "school_diploma",
+          "required": true,
+          "apostille": true,
+          "translate": [
+            "ko",
+            "en"
+          ],
+          "original": true,
+          "note": {
+            "uz": "Tarjima notarial. Apostil o'rniga konsullik tasdig'i ham bo'ladi. Maktab nomi, muhri va bitirgan sana ko'rinsin. Hali bitirmaganlar bitirishi kutilayotgani haqida ma'lumotnoma topshiradi.",
+            "ru": "Перевод нотариальный. Вместо апостиля подойдёт консульское заверение. Должны быть видны название школы, печать и дата окончания. Кто ещё учится, сдаёт справку об ожидаемом окончании.",
+            "en": "With a notarised translation. Consular confirmation can replace the apostille. The school's name, its seal and the graduation date must be visible. If you are still at school, a certificate of expected graduation."
+          }
+        },
+        {
+          "type": "school_transcript",
+          "required": true,
+          "translate": [
+            "ko",
+            "en"
+          ],
+          "original": true,
+          "note": {
+            "uz": "Tarjima notarial. Nechta sinf va semestr o'qilishi kerakligi hamda nechtasi tugatilgani ko'rinsin.",
+            "ru": "Перевод нотариальный. Должно быть видно, сколько классов и семестров положено и сколько окончено.",
+            "en": "With a notarised translation. It must show which grades and semesters are required and which you have completed."
+          }
+        },
+        {
+          "type": "language_cert",
+          "required": true,
+          "note": {
+            "uz": "TOPIK, Chonnam koreys tili kursi yoki ingliz tili sertifikati.",
+            "ru": "TOPIK, сертификат курса корейского в Чоннам или сертификат по английскому.",
+            "en": "TOPIK, a certificate of Chonnam's Korean course or an English certificate."
+          }
+        },
+        {
+          "type": "bank_statement",
+          "required": true,
+          "note": {
+            "uz": "O'zingiz yoki ota-onangiz nomida kamida 16 mln von, ariza kunida 30 kundan eski bo'lmasin. O'rniga stipendiya olganingiz haqidagi hujjat ham bo'ladi (2025-yil qo'llanmasi).",
+            "ru": "На ваше имя или на имя родителей, не менее 16 млн вон, не старше 30 дней на день подачи. Вместо неё подойдёт документ о стипендии (правила 2025 года).",
+            "en": "In your own or your parents' name, at least KRW 16 million, no older than 30 days on the day you apply. A scholarship certificate can replace it (2025 guide)."
+          }
+        },
+        {
+          "type": "sponsor_letter",
+          "required": true,
+          "note": {
+            "uz": "Universitetning 1-shakli (Financial Guarantee Statement), imzo bilan.",
+            "ru": "Форма 1 университета (Financial Guarantee Statement), с подписью.",
+            "en": "The university's Form 1 (Financial Guarantee Statement), signed."
+          }
+        }
+      ],
+      "intakes": [
+        {
+          "term": "2027-03",
+          "open": "2026-10-01",
+          "close": "2026-10-14",
+          "docs_by": null,
+          "result": "2026-11-16",
+          "start": null,
+          "sure": true
+        },
+        {
+          "term": "2027-03",
+          "open": "2026-10-15",
+          "close": "2026-10-23",
+          "docs_by": null,
+          "result": "2026-12-21",
+          "start": null,
+          "sure": false
+        },
+        {
+          "term": "2027-09",
+          "open": "2027-04-01",
+          "close": "2027-04-16",
+          "docs_by": null,
+          "result": "2027-06-11",
+          "start": null,
+          "sure": true
+        },
+        {
+          "term": "2027-09",
+          "open": null,
+          "close": null,
+          "docs_by": null,
+          "result": "2027-06-30",
+          "start": null,
+          "sure": false
+        }
+      ],
+      "result_weeks": null,
+      "method": "portal",
+      "apply_url": "https://international.jnu.ac.kr/user/indexSub.action?codyMenuSeq=19475&siteId=international&menuUIType=top",
+      "interview": "maybe",
+      "scholarship": {
+        "uz": "TOPIK 4 yoki undan yuqori bo'lsa, stipendiyada ustunlik beriladi. Miqdori va qolgan shartlari topilmadi: universitetdan so'rang.",
+        "ru": "С TOPIK 4 и выше дают преимущество при назначении стипендий. Размер и остальные условия найти не удалось: спросите университет.",
+        "en": "TOPIK 4 or higher gives you priority for scholarships. The amounts and other conditions were not found: ask the university."
+      },
+      "notes": {
+        "uz": "Narxlar jadvali qo'llanmada bor (2026-yil narxlari), lekin summalar topilmadi; 2025-yil qo'llanmasida hamshiralik bir semestrga 2 200 000 von edi. Hujjatlar ro'yxati va hisobdagi pul 2025-yil qo'llanmasidan. Yo'nalishlar ro'yxati to'liq emas, ba'zilari faqat martda qabul qiladi. Mart uchun ikkala bosqich yopilgan. Sentabrning 2-bosqichi aniq emas: koreyscha qo'llanmada 26-aprel – 14-may, inglizchasida 7–10-iyun uchraydi, shuning uchun 1-bosqichda topshiring. Ota-onangizning ikkalasi ham chet el fuqarosi bo'lishi kerak. Savollar uchun: +82 62 530 1268.",
+        "ru": "Таблица цен в правилах есть (за 2026 год), но суммы найти не удалось; в правилах 2025 года сестринское дело стоило 2 200 000 вон за семестр. Список документов и сумма на счёте из правил 2025 года. Список специальностей неполный, некоторые набирают только в марте. Оба этапа на март закрыты. Даты 2-го этапа на сентябрь неясны: в корейской версии встречается 26 апреля – 14 мая, в английской 7–10 июня, поэтому подавайте в 1-й этап. Оба родителя должны быть иностранцами. Для вопросов: +82 62 530 1268.",
+        "en": "The guide has a price table (2026 prices), but the amounts were not found; in the 2025 guide nursing cost KRW 2,200,000 a semester. The document list and bank balance are from the 2025 guide. The list of majors is not complete, and some admit only in March. Both March rounds are closed. The second September round is unclear: the Korean guide shows 26 April – 14 May, the English one 7–10 June, so apply in the first round. Both parents must be foreign nationals. For questions: +82 62 530 1268."
+      },
+      "confidence": "official"
+    },
+    {
+      "code": "bachelor-ko-tourism",
+      "level": "bachelor",
+      "name": {
+        "uz": "Bakalavr, koreys tilida (madaniyat va turizm menejmenti, Yeosu)",
+        "ru": "Бакалавриат на корейском языке (менеджмент культуры и туризма, Йосу)",
+        "en": "Bachelor's, Korean track (Culture and Tourism Management, Yeosu)"
+      },
+      "teach": [
+        "ko"
+      ],
+      "fields": [
+        "hospitality"
+      ],
+      "majors": [
+        "Culture and Tourism Management (Yeosu Campus)"
+      ],
+      "tuition": null,
+      "months": null,
+      "fee": {
+        "amount": 70000,
+        "currency": "KRW"
+      },
+      "min_grade": null,
+      "tests": [
+        {
+          "test": "topik",
+          "min": 2
         },
         {
           "test": "ielts",

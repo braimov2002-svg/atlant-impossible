@@ -450,7 +450,7 @@
       "fee": {"amount": 150000, "currency": "KRW"},
       "min_grade": null,
       "tests": [],
-      "tests_required": null,
+      "tests_required": true,
       "tests_note": {
         "uz": "Ingliz tili sertifikati shart (TOEFL iBT, IELTS, TEPS yoki TOEIC). StudyU saytiga ko'ra, ariza uchun eng past ball belgilanmagan, universitetning bir sahifasida esa ball yo'nalishga bog'liq deyilgan: qo'llanmadan tekshiring. Taqqoslash uchun: Exploratory Studies'dan ingliz tilidagi yo'nalishga o'tishga IELTS 6.5 yoki TOEFL iBT 4.5 (eski shkalada 80) kerak.",
         "ru": "Сертификат по английскому обязателен (TOEFL iBT, IELTS, TEPS или TOEIC). По данным StudyU, минимальный балл для подачи не установлен, а на одной из страниц университета сказано, что он зависит от специальности: проверьте в правилах. Для сравнения: для перехода из Exploratory Studies на специальность на английском нужен IELTS 6.5 или TOEFL iBT 4.5 (80 по старой шкале).",

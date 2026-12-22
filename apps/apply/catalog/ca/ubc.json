@@ -106,7 +106,6 @@
         "it",
         "humanities",
         "social",
-        "health",
         "architecture"
       ],
       "majors": [
@@ -115,7 +114,6 @@
         "Computer Science",
         "Commerce (Sauder School of Business)",
         "Applied Science (Engineering)",
-        "Nursing",
         "Design in Architecture, Landscape Architecture and Urbanism"
       ],
       "tuition": {
@@ -177,6 +175,81 @@
       "confidence": "official"
     },
     {
+      "code": "bachelor-en-nursing",
+      "level": "bachelor",
+      "name": {
+        "uz": "Bakalavr: hamshiralik (ingliz tilida)",
+        "ru": "Бакалавриат: сестринское дело (на английском)",
+        "en": "Bachelor's: Nursing (in English)"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "health"
+      ],
+      "majors": [
+        "Nursing"
+      ],
+      "tuition": {
+        "min": 51530,
+        "max": 66678,
+        "currency": "CAD",
+        "per": "year",
+        "year": 2026
+      },
+      "months": null,
+      "fee": {
+        "amount": 173.25,
+        "currency": "CAD"
+      },
+      "min_grade": null,
+      "tests": [
+        {
+          "test": "ielts",
+          "min": 6.5
+        },
+        {
+          "test": "toefl",
+          "min": 90
+        }
+      ],
+      "tests_required": true,
+      "tests_note": {
+        "uz": "IELTS Academicda hech bir bo'lim 6.0 dan past bo'lmasin. TOEFL: Reading va Listening 22, Writing va Speaking 21; yangi shkalada umumiy 4.5, Speaking 4. 2027/28 o'quv yili uchun test 2025-yil 1-yanvardan boshlab, bitta urinishda topshirilgan bo'lsin.",
+        "ru": "IELTS Academic: ни одна часть не ниже 6.0. TOEFL: Reading и Listening 22, Writing и Speaking 21; по новой шкале 4.5 в целом, Speaking 4. На 2027/28 учебный год тест должен быть сдан не раньше 1 января 2025 года, за одну попытку.",
+        "en": "IELTS Academic: no part below 6.0. TOEFL: Reading and Listening 22, Writing and Speaking 21; on the new scale 4.5 overall, Speaking 4. For 2027/28 the test must be taken on or after 1 January 2025 and in one sitting."
+      },
+      "school_years": null,
+      "funds": {
+        "amount": 23448,
+        "currency": "CAD"
+      },
+      "docs": [],
+      "intakes": [
+        {
+          "term": "2027-09",
+          "open": null,
+          "close": "2026-12-11",
+          "docs_by": null,
+          "result": null,
+          "start": null,
+          "sure": true
+        }
+      ],
+      "result_weeks": null,
+      "method": "",
+      "apply_url": "https://you.ubc.ca",
+      "interview": "",
+      "scholarship": null,
+      "notes": {
+        "uz": "Narx Vankuver kampusida birinchi yil uchun (2026/27): Arts 51 530, Science 53 082, muhandislik 66 200, Commerce 66 678 Kanada dollari. 2026-yilda boshlaganlarga keyingi 4 yilda narx yiliga ko'pi bilan 3% oshishi va'da qilingan. Hamshiralik (Nursing) uchun ariza qabuli 2026-yil 11-dekabrda tugagan. O'qish ruxsatnomasi (study permit) uchun o'qish va yo'l pulidan tashqari yashash uchun 23 448 Kanada dollari ko'rsatiladi. O'zbek attestati haqida alohida qoida topmadik: universitetdan so'rang.",
+        "ru": "Цена за первый год в кампусе Ванкувер (2026/27): Arts 51 530, Science 53 082, инженерия 66 200, Commerce 66 678 канадских долларов. Тем, кто начал в 2026 году, обещают рост не больше 3% в год в следующие 4 года. Приём заявок на Nursing (сестринское дело) закончился 11 декабря 2026 года. Для разрешения на учёбу (study permit) кроме денег на обучение и дорогу показывают 23 448 канадских долларов на жизнь. Отдельного правила для узбекского аттестата мы не нашли: уточните в университете.",
+        "en": "The price is for the first year on the Vancouver campus (2026/27): Arts CAD 51,530, Science 53,082, engineering 66,200, Commerce 66,678. Students who start in 2026 are promised a rise of at most 3% a year for the next 4 years. Applications for Nursing closed on 11 December 2026. For the study permit you show CAD 23,448 for living, on top of the money for tuition and travel. We found no separate rule for the Uzbek certificate: ask the university."
+      },
+      "confidence": "official"
+    },
+    {
       "code": "master-en",
       "level": "master",
       "name": {
@@ -189,16 +262,12 @@
       ],
       "fields": [
         "science",
-        "it",
         "engineering",
-        "humanities",
         "business"
       ],
       "majors": [
-        "Computer Science (MSc)",
         "Mathematics (MSc)",
         "Engineering Physics (MASc)",
-        "English (MA)",
         "Resources, Environment and Sustainability (MSc)",
         "Business Administration in Finance (MSc)"
       ],
@@ -242,6 +311,126 @@
         "uz": "Narx — ilmiy magistratura (MSc, MASc) sahifalarida yozilgan birinchi yil narxi, qaysi o'quv yili uchunligi aniq emas. Kasbiy va biznes magistraturasi narxi boshqacha bo'lishi mumkin. Ariza to'lovi 2026-yil sentabrdan 2027-yil avgustgacha 168,25 Kanada dollari. Muddatlar va hujjatlar yo'nalishga qarab har xil: o'z dasturingiz sahifasini oching. O'qish ruxsatnomasi (study permit) uchun o'qish va yo'l pulidan tashqari yashash uchun 23 448 Kanada dollari ko'rsatiladi.",
         "ru": "Цена за первый год взята со страниц исследовательской магистратуры (MSc, MASc), на какой учебный год — неясно. Профессиональная и бизнес-магистратура могут стоить иначе. Сбор за заявку с сентября 2026 по август 2027 года — 168,25 канадского доллара. Сроки и документы у каждой программы свои: откройте страницу своей программы. Для разрешения на учёбу (study permit) кроме денег на обучение и дорогу показывают 23 448 канадских долларов на жизнь.",
         "en": "The price is the first-year price on the pages of research master's programmes (MSc, MASc); for which academic year is not clear. Professional and business master's may have other prices. The application fee from September 2026 to August 2027 is CAD 168.25. Deadlines and documents differ: open the page of your programme. For the study permit you show CAD 23,448 for living, on top of the money for tuition and travel."
+      },
+      "confidence": "official"
+    },
+    {
+      "code": "master-en-computer",
+      "level": "master",
+      "name": {
+        "uz": "Magistratura: Computer Science (MSc), ingliz tilida",
+        "ru": "Магистратура: Computer Science (MSc), на английском",
+        "en": "Master's: Computer Science (MSc), in English"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "it"
+      ],
+      "majors": [
+        "Computer Science (MSc)"
+      ],
+      "tuition": {
+        "min": 10283,
+        "max": 10283,
+        "currency": "CAD",
+        "per": "year"
+      },
+      "months": null,
+      "fee": {
+        "amount": 168.25,
+        "currency": "CAD"
+      },
+      "min_grade": null,
+      "tests": [
+        {
+          "test": "ielts",
+          "min": 7
+        }
+      ],
+      "tests_required": true,
+      "tests_note": {
+        "uz": "IELTS Academicda har bir bo'lim kamida 6.0; bu eng kam talab. Ba'zi yo'nalishlar ko'proq so'raydi: Computer Science 7.0, English 7.5. TOEFL iBT ham qabul qilinadi, 2026-yil 21-yanvardan uning ballari o'zgargan: sahifadan ko'ring. TOEFL ITP va Essentials olinmaydi.",
+        "ru": "IELTS Academic: каждая часть не ниже 6.0; это минимум. Некоторые программы требуют больше: Computer Science 7.0, English 7.5. TOEFL iBT тоже принимают, с 21 января 2026 года баллы другие: смотрите на странице. TOEFL ITP и Essentials не принимают.",
+        "en": "IELTS Academic with at least 6.0 in each part; this is the lowest limit. Some programmes ask for more: Computer Science 7.0, English 7.5. TOEFL iBT is accepted too, with new scores since 21 January 2026: see the page. TOEFL ITP and Essentials are not accepted."
+      },
+      "school_years": null,
+      "funds": {
+        "amount": 23448,
+        "currency": "CAD"
+      },
+      "docs": [],
+      "intakes": [],
+      "result_weeks": null,
+      "method": "portal",
+      "apply_url": "https://www.grad.ubc.ca/prospective-students/application-admission/online-application-fee",
+      "interview": "",
+      "scholarship": null,
+      "notes": {
+        "uz": "Narx — ilmiy magistratura (MSc, MASc) sahifalarida yozilgan birinchi yil narxi, qaysi o'quv yili uchunligi aniq emas. Ariza to'lovi 2026-yil sentabrdan 2027-yil avgustgacha 168,25 Kanada dollari. Muddatlar va hujjatlar yo'nalishga qarab har xil: o'z dasturingiz sahifasini oching. O'qish ruxsatnomasi (study permit) uchun o'qish va yo'l pulidan tashqari yashash uchun 23 448 Kanada dollari ko'rsatiladi.",
+        "ru": "Цена за первый год взята со страниц исследовательской магистратуры (MSc, MASc), на какой учебный год — неясно. Сбор за заявку с сентября 2026 по август 2027 года — 168,25 канадского доллара. Сроки и документы у каждой программы свои: откройте страницу своей программы. Для разрешения на учёбу (study permit) кроме денег на обучение и дорогу показывают 23 448 канадских долларов на жизнь.",
+        "en": "The price is the first-year price on the pages of research master's programmes (MSc, MASc); for which academic year is not clear. The application fee from September 2026 to August 2027 is CAD 168.25. Deadlines and documents differ: open the page of your programme. For the study permit you show CAD 23,448 for living, on top of the money for tuition and travel."
+      },
+      "confidence": "official"
+    },
+    {
+      "code": "master-en-english",
+      "level": "master",
+      "name": {
+        "uz": "Magistratura: English (MA), ingliz tilida",
+        "ru": "Магистратура: English (MA), на английском",
+        "en": "Master's: English (MA), in English"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "humanities"
+      ],
+      "majors": [
+        "English (MA)"
+      ],
+      "tuition": {
+        "min": 10283,
+        "max": 10283,
+        "currency": "CAD",
+        "per": "year"
+      },
+      "months": null,
+      "fee": {
+        "amount": 168.25,
+        "currency": "CAD"
+      },
+      "min_grade": null,
+      "tests": [
+        {
+          "test": "ielts",
+          "min": 7.5
+        }
+      ],
+      "tests_required": true,
+      "tests_note": {
+        "uz": "IELTS Academicda har bir bo'lim kamida 6.0; bu eng kam talab. Ba'zi yo'nalishlar ko'proq so'raydi: Computer Science 7.0, English 7.5. TOEFL iBT ham qabul qilinadi, 2026-yil 21-yanvardan uning ballari o'zgargan: sahifadan ko'ring. TOEFL ITP va Essentials olinmaydi.",
+        "ru": "IELTS Academic: каждая часть не ниже 6.0; это минимум. Некоторые программы требуют больше: Computer Science 7.0, English 7.5. TOEFL iBT тоже принимают, с 21 января 2026 года баллы другие: смотрите на странице. TOEFL ITP и Essentials не принимают.",
+        "en": "IELTS Academic with at least 6.0 in each part; this is the lowest limit. Some programmes ask for more: Computer Science 7.0, English 7.5. TOEFL iBT is accepted too, with new scores since 21 January 2026: see the page. TOEFL ITP and Essentials are not accepted."
+      },
+      "school_years": null,
+      "funds": {
+        "amount": 23448,
+        "currency": "CAD"
+      },
+      "docs": [],
+      "intakes": [],
+      "result_weeks": null,
+      "method": "portal",
+      "apply_url": "https://www.grad.ubc.ca/prospective-students/application-admission/online-application-fee",
+      "interview": "",
+      "scholarship": null,
+      "notes": {
+        "uz": "Narx — ilmiy magistratura (MSc, MASc) sahifalarida yozilgan birinchi yil narxi, qaysi o'quv yili uchunligi aniq emas. Ariza to'lovi 2026-yil sentabrdan 2027-yil avgustgacha 168,25 Kanada dollari. Muddatlar va hujjatlar yo'nalishga qarab har xil: o'z dasturingiz sahifasini oching. O'qish ruxsatnomasi (study permit) uchun o'qish va yo'l pulidan tashqari yashash uchun 23 448 Kanada dollari ko'rsatiladi.",
+        "ru": "Цена за первый год взята со страниц исследовательской магистратуры (MSc, MASc), на какой учебный год — неясно. Сбор за заявку с сентября 2026 по август 2027 года — 168,25 канадского доллара. Сроки и документы у каждой программы свои: откройте страницу своей программы. Для разрешения на учёбу (study permit) кроме денег на обучение и дорогу показывают 23 448 канадских долларов на жизнь.",
+        "en": "The price is the first-year price on the pages of research master's programmes (MSc, MASc); for which academic year is not clear. The application fee from September 2026 to August 2027 is CAD 168.25. Deadlines and documents differ: open the page of your programme. For the study permit you show CAD 23,448 for living, on top of the money for tuition and travel."
       },
       "confidence": "official"
     }

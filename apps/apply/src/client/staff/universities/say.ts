@@ -56,7 +56,7 @@ function speak(t: Tr<typeof unis & typeof common>, w: Tr<typeof places & typeof 
   const test = (x: TestNeed) => (x.min === null ? f.test(x.test) : f.result(x.test, x.min));
   const paper = (d: DocNeed) =>
     all(
-      t(d.required ? 'is_must' : 'is_if'), d.later && t('is_later'),
+      t(d.required ? 'is_must' : 'is_if'), d.earned && t('is_earned'), d.later && t('is_later'),
       ...(d.direct ? [t('is_direct')] : [
         d.apostille && t(d.apostille === 'after' ? 'is_apostille_after' : 'is_apostille'), d.translate?.length && t('is_translate', { x: or(d.translate.map(f.teach)) }),
         d.original && t(d.original === 'after' ? 'is_original_after' : 'is_original'),
@@ -76,7 +76,7 @@ function speak(t: Tr<typeof unis & typeof common>, w: Tr<typeof places & typeof 
     about: all(p.level && f.level(p.level), p.teach.length > 0 && t('in_lang', { x: langs(p) }), ...p.fields.map((x) => low(f.field(x))), p.months && t('n_months', { n: p.months })),
     needs: all(
       p.min_grade != null && t('grade_from', { x: grade(p) }), p.tests.length > 0 && or(p.tests.map(test)), !p.tests.length && p.tests_required === false && t('no_test'),
-      p.school_rule && low(t(`rule_${p.school_rule}`)), p.school_years && w('need_years', { n: p.school_years }),
+      p.school_rule && low(t(`rule_${p.school_rule}`)), p.school_years && w('need_years', { n: p.school_years }), p.contest && t('is_contest'),
     ),
     costs: all(
       p.tuition && p.tuition.min !== null && p.tuition.per && (p.tuition.max ? f.tuition(p) : w('free')), p.fee && t('fee_is', { x: p.fee.amount ? f.money(p.fee.amount, p.fee.currency) : w('none_free') }),
@@ -93,7 +93,7 @@ function speak(t: Tr<typeof unis & typeof common>, w: Tr<typeof places & typeof 
     accept: t('accept'), 'accept.note': t('l_accept_note'), flags: t('l_flags'), sources: w('sources'), 'sources.url': t('l_url'), 'sources.title': t('l_source_title'), 'sources.official': t('l_official'), checked_at: t('l_checked'), programs: w('ways'),
     'programs.code': t('l_code'), 'programs.level': w('level'), 'programs.name': t('l_pname'), 'programs.teach': w('teach'), 'programs.fields': t('l_fields'), 'programs.majors': t('l_majors'), 'programs.months': t('l_months'),
     'programs.min_grade': t('l_grade'), 'programs.tests': t('l_tests'), 'programs.tests_required': t('l_must'), 'programs.tests_to_start': t('l_to_start'), 'programs.tests_note': t('l_tests_note'),
-    'programs.school_rule': t('l_rule'), 'programs.school_years': t('l_years'), 'programs.tuition': t('l_tuition'), 'programs.fee': w('fee'), 'programs.funds': w('funds'), 'programs.scholarship': w('scholarship'),
+    'programs.school_rule': t('l_rule'), 'programs.school_years': t('l_years'), 'programs.contest': t('l_contest'), 'programs.tuition': t('l_tuition'), 'programs.fee': w('fee'), 'programs.funds': w('funds'), 'programs.scholarship': w('scholarship'),
     'programs.docs': w('papers'), 'programs.docs.note': t('l_note'), 'programs.intakes': w('dates'), 'programs.intakes.term': t('l_term'), 'programs.intakes.open': w('d_open'), 'programs.intakes.close': w('d_close'), 'programs.intakes.docs_by': w('d_docs'),
     'programs.intakes.result': w('d_result'), 'programs.intakes.start': t('l_start'), 'programs.result_weeks': t('l_weeks'), 'programs.method': t('l_method'), 'programs.apply_url': t('l_form'), 'programs.interview': w('interview'),
     'programs.notes': w('notes'), 'programs.confidence': t('l_confidence'),
@@ -120,7 +120,8 @@ function speak(t: Tr<typeof unis & typeof common>, w: Tr<typeof places & typeof 
     words('about', label.about, u.about);
     say('accept>high', label.accept, u.accept.high && t('yes'));
     words('accept>note', label['accept.note'], u.accept.note);
-    say('flags', label.flags, u.flags?.map((x) => t(`flag_${x}`)).join(', '));
+    say('flags', label.flags, u.flags?.filter((x) => x !== 'women_only').map((x) => t(`flag_${x}`)).join(', '));
+    say('women', t('flag_women_only'), u.flags?.includes('women_only') && t('yes'));
     part = label.sources;
     NAMES.sources(u.sources).forEach((url, i) => {
       const s = u.sources[i];
@@ -148,6 +149,7 @@ function speak(t: Tr<typeof unis & typeof common>, w: Tr<typeof places & typeof 
       text('tests_note', p.tests_note);
       own('school_rule', p.school_rule && t(`rule_${p.school_rule}`));
       own('school_years', p.school_years);
+      own('contest', p.contest && t('yes'));
       own('tuition', p.tuition && p.tuition.min !== null && p.tuition.per && [f.tuition(p), p.tuition.year].filter(Boolean).join(', '));
       own('fee', p.fee && f.money(p.fee.amount, p.fee.currency));
       own('funds', p.funds && f.money(p.funds.amount, p.funds.currency));
@@ -236,11 +238,12 @@ function speak(t: Tr<typeof unis & typeof common>, w: Tr<typeof places & typeof 
         path += '.max';
         text = t('e_max');
       }
-    } else if (name === 'programs.docs.direct') {
+    } else if (name === 'programs.docs.direct' || name === 'programs.docs.earned') {
       const [i, j] = path.match(/\d+/g)!.map(Number);
       if (!u.programs[i].docs[j].note) {
-        path = path.replace(/direct$/, 'note.uz');
-        text = t('e_direct');
+        const mark = name.endsWith('direct') ? 'direct' : 'earned';
+        path = path.replace(mark, 'note.uz');
+        text = t(`e_${mark}`);
       }
     } else if (name === 'programs.intakes') {
       // Two days do not go together: the one the text speaks of.

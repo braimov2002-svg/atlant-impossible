@@ -34,7 +34,7 @@ export const profile = dict({
   which_text: ["Savollarga javob bersangiz, shu yerda ko'rinadi.", 'Ответьте на вопросы, и вы увидите это здесь.', 'Answer the questions and you will see it here.'],
   ask_more: ["Yana {n} tasi uchun javoblaringiz yetarli emas.", 'Ещё для {n} пока не хватает ваших ответов.', '{n} more {n:needs|need} your answers.'],
   none_open: ["Hozircha sizga ochiq universitet yo'q", 'Пока нет университетов, открытых для вас', 'No university is open to you yet'],
-  closed: ["Talablariga mos kelgan {n} tasida qabul hozir yopiq.", 'В {n} {n:подходящем|подходящих|подходящих} приём сейчас закрыт.', 'Applications are closed for now at {n} that {n:suits|suit} you.'],
+  closed: ["Talablariga mos kelgan {n} tasida keyingi qabulni kutish kerak.", 'В {n} {n:подходящем|подходящих|подходящих} нужно дождаться следующего набора.', 'At {n} that {n:suits|suit} you, you have to wait for the next intake.'],
   none_here: ["Bu daraja ro'yxatimizda hali yo'q", 'Такого уровня в нашем списке пока нет', 'This level is not on our list yet'],
   none_here_text: ["Boshqasini tanlang yoki kerakli universitetni qo'shishimizni so'rang.", 'Выберите другой или попросите добавить вуз.', 'Choose another one, or ask us to add a university.'],
 

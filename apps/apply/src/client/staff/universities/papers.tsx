@@ -5,6 +5,7 @@ import { useFmt, useT } from '../../context';
 import { places } from '../../i18n/places';
 import { unis } from '../../i18n/universities';
 import { useCatalog } from '../../matches';
+import { Tick } from '../../ui/kit';
 import { useDraft, useProgram } from './draft';
 import { AddBy, At, Item, Langs, One, Words } from './fields';
 import { useSay } from './say';
@@ -42,7 +43,7 @@ export function Papers({ i }: { i: number }) {
                 </div>
                 {(DOC_TYPES[d.type].by === 'student' || d.direct) && (
                   <One
-                    path={`${path}.direct`} label={t('l_direct')} hint={d.direct && t('h_direct')} value={d.direct ? 'yes' : 'no'} onChange={(v) => change({ direct: v === 'yes' || undefined })}
+                    path={`${path}.direct`} label={t('l_direct')} hint={d.direct && t('h_direct')} value={d.direct ? 'yes' : 'no'} onChange={(v) => change({ direct: v === 'yes' || undefined, ...(v === 'yes' && { earned: undefined }) })}
                     options={[{ value: 'no', label: t('by_us') }, { value: 'yes', label: t('by_other') }]}
                   />
                 )}
@@ -63,7 +64,8 @@ export function Papers({ i }: { i: number }) {
                     )}
                   </>
                 )}
-                <Words path={`${path}.note`} label={t('l_note')} optional={!d.direct} hint={t(d.direct ? 'h_note_direct' : 'h_note')} value={d.note} onChange={(note) => change({ note })} />
+                {(MANY.includes(d.type) || d.earned) && !d.direct && <Tick checked={!!d.earned} onChange={(on) => change({ earned: on || undefined })} hint={t('h_earned')}>{t('l_earned')}</Tick>}
+                <Words path={`${path}.note`} label={t('l_note')} optional={!d.direct && !d.earned} hint={t(d.direct ? 'h_note_direct' : 'h_note')} value={d.note} onChange={(note) => change({ note })} />
               </Item>
             );
           })}

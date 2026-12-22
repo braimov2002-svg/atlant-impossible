@@ -199,7 +199,7 @@
       "fee": { "amount": 120000, "currency": "KRW" },
       "min_grade": null,
       "tests": [],
-      "tests_required": null,
+      "tests_required": true,
       "tests_note": {
         "uz": "TOPIK, TOEFL iBT yoki IELTS natijasi topshiriladi, eng past ballni topa olmadik. Qo'shimcha ball: biznes va mediada TOPIK 4 dan, TESOLda IELTS 7.0 yoki TOEFL iBT 5.0 dan (2026-yil 21-yanvargacha topshirilgan testda 100).",
         "ru": "Сдают результат TOPIK, TOEFL iBT или IELTS, минимальный балл мы не нашли. Дополнительные баллы: на бизнесе и медиа от TOPIK 4, на TESOL от IELTS 7.0 или TOEFL iBT 5.0 (100 для тестов до 21 января 2026 года).",

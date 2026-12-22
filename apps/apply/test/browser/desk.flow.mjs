@@ -18,6 +18,13 @@ const told = (p) => sheet(p).locator('.dk-told p').innerText();
 const heading = (p) => p.page.getByRole('heading', { level: 1 }).innerText();
 /** The checking view has gone on from the paper of this name. */
 const goesOn = (p, was) => p.page.waitForFunction((w) => document.querySelector('h1')?.innerText !== w, was);
+/** What has the keyboard now. */
+const inFocus = (p) => p.page.evaluate(() => document.activeElement.textContent);
+/** Says something else to this one browser: what the demo cannot bring about by itself. */
+const pretend = (p, path, change) => p.page.route(path, async (r) => {
+  const res = await r.fetch();
+  await r.fulfill({ response: res, json: change(await res.json()) });
+});
 
 /** Without the browser: what is not what the flow is about. */
 async function check(m, a, but = 0) {
@@ -83,17 +90,27 @@ export default {
     await goesOn(m, first);
     await m.press('Oldingi hujjat');
     t.check((await reason.inputValue()).endsWith('Kunduzi oling.'), 'the reason should still be there');
-    await m.press('Orqaga');
-    await inSheet(m, 'Qolish');
+    for (const leave of [() => m.press('Orqaga'), () => reason.press('Escape')]) {
+      await leave();
+      await inSheet(m, 'Qolish');
+    }
     await m.press('Talabaga qaytarish');
     await goesOn(m, first);
     await m.press('Orqaga');
     await m.sees('Talaba tuzatyapti');
     const back = await read(m, a);
-    t.check(back.status === 'fix' && back.items.filter((i) => i.state === 'rejected').length === 1, 'one paper should be back with the student');
+    const refused = back.items.filter((i) => i.state === 'rejected');
+    t.check(back.status === 'fix' && refused.length === 1, 'one paper should be back with the student');
 
+    // The reason can still be put better; the old one stands there to begin with.
+    await m.open(`${caseOf(a)}?check=${encodeURIComponent(refused[0].key)}`);
+    await m.press('Sababni o‘zgartirish');
+    await reason.fill((await reason.inputValue()).replace('Kunduzi oling.', 'Deraza oldida oling.'));
+    await m.press('Talabaga qaytarish');
+    await goesOn(m, first);
     await s.open(`/apps/${a.id}`);
-    await s.sees(/Kunduzi oling\./);
+    await s.sees(/Deraza oldida oling\./);
+    t.check((await s.page.locator('blockquote').innerText()).includes('Deraza oldida'), 'what counts now should stand at the top, not the first version');
   },
 
   'a photographed paper grows when it is pressed, next to what it is compared with': async (t) => {
@@ -111,6 +128,12 @@ export default {
     await m.sees(surname(name).toUpperCase());
     await m.press(/kichraytirish$/);
     await m.page.waitForFunction((h) => document.querySelector('.dk-check img').clientHeight === h, small);
+
+    // The place that was pressed is in sight afterwards, also for whoever has asked for less motion.
+    await m.page.emulateMedia({ reducedMotion: 'reduce' });
+    const { width } = await m.page.locator('.dk-check img').boundingBox();
+    await m.page.locator('.dk-check img').click({ position: { x: width * 0.8, y: small * 0.6 } });
+    t.check(await m.page.evaluate(() => { const box = document.querySelector('.dk-check img').closest('div'); return box.scrollLeft > 0 && box.scrollTop > 0; }), 'the photo should open at the place that was pressed');
   },
 
   'an application is submitted, and its number and password are kept': async (t) => {
@@ -162,6 +185,20 @@ export default {
     await s.sees(number);
     await s.open('/notifications');
     await s.sees(promised);
+
+    // In the post office the connection drops; what was typed stays, and two presses are one step.
+    await m.open(caseOf(a));
+    await m.press('Jo‘natildi');
+    await field(m, 'Trek raqami').fill('JD 0146 0000 1234');
+    await m.ctx.setOffline(true);
+    await save(m);
+    await sheet(m).getByText(/^Internetga ulanib bo‘lmadi/).waitFor();
+    await m.ctx.setOffline(false);
+    await sheet(m).getByRole('button', { name: 'Saqlash va talabaga aytish' }).dblclick();
+    await m.sees('Universitet javobini kutyapmiz');
+    t.check((await read(m, a)).events.filter((e) => e.status === 'mailed').length === 1, 'two presses should be one step');
+    await s.open(`/apps/${a.id}`);
+    await s.sees('JD 0146 0000 1234');
   },
 
   'a colleague was quicker: nothing typed is lost, and the new state is shown': async (t) => {
@@ -194,10 +231,10 @@ export default {
     await bring(m, a, 'preparing', 'sent', 'review');
     const promised = [];
     const inTwenty = new Date(Date.now() + 20 * 864e5);
-    const day = async () => {
+    const day = async (year = inTwenty.getUTCFullYear()) => {
       await field(m, 'Kun').fill(String(inTwenty.getUTCDate()));
       await sheet(m).getByLabel('Oy', { exact: true }).selectOption(String(inTwenty.getUTCMonth() + 1));
-      await field(m, 'Yil').fill(String(inTwenty.getUTCFullYear()));
+      await field(m, 'Yil').fill(String(year));
     };
     await m.open(caseOf(a));
     await m.press('Universitet javob berdi');
@@ -215,6 +252,9 @@ export default {
 
     await m.press('Universitet javob berdi');
     await inSheet(m, /^Qabul qildi/);
+    await day(inTwenty.getUTCFullYear() - 1);
+    await save(m);
+    await m.sees('Bu kun o‘tib ketgan. Yilini tekshiring.');
     await day();
     promised.push(await told(m));
     await save(m);
@@ -235,9 +275,18 @@ export default {
     const m = await t.member();
     await bring(m, a, 'preparing', 'sent');
     await m.open(caseOf(a));
+    await m.sees('Hujjatlar universitetga yuborilgan.');
+    t.check(!(await m.page.locator('.dk-paper').count()), 'papers that have gone out are nothing to work on');
+    await m.press('Hammasini ko‘rish');
+    await m.page.locator('.dk-paper').first().waitFor();
+
     await m.press('Qo‘lda qo‘shish');
     await save(m);
     await m.sees('Mavzusini yozing.');
+    const buffer = Buffer.from(await photo().arrayBuffer());
+    await sheet(m).locator('input[type=file]').setInputFiles([1, 2, 3, 4, 5, 6].map((n) => ({ name: `sahifa-${n}.png`, mimeType: 'image/png', buffer })));
+    await m.sees('Ko‘pi bilan 5 ta fayl qo‘shiladi, qolganlari olinmadi.');
+    for (const n of [5, 4, 3, 2]) await inSheet(m, `sahifa-${n}.png: olib tashlash`);
     await field(m, 'Mavzusi').fill('Telefonda aytishdi');
     await field(m, 'Matni').fill('Hozircha joy yo‘q, kutish ro‘yxatida.');
     const promised = await told(m);
@@ -255,19 +304,52 @@ export default {
     await s.sees(promised);
   },
 
+  'a letter in the name of the university is compared before it counts': async (t) => {
+    const s = await t.student({ name: named('Madina'), profile: true });
+    const a = await t.application(s, { sent: true });
+    const m = await t.member();
+    await bring(m, a, 'preparing', 'sent');
+    const letter = new FormData();
+    letter.set('subject', 'Notice of admission');
+    letter.set('body', 'We are pleased to admit you. Please pay the deposit.');
+    await m.api('POST', `/applications/${a.id}/letters`, letter);
+    // As if it had come to the mailbox, from an address that only looks like theirs.
+    let handled = false;
+    await m.page.route('**/api/letters/*/handled', (r) => ((handled = true), r.continue()));
+    await pretend(m, `**/api/applications/${a.id}`, (x) => ({ ...x, letters: x.letters.map((l) => ({ ...l, source: 'mail', from: 'admission@university-office.com', suggested: 'accepted', handled })) }));
+    await m.open(caseOf(a));
+    await m.sees('Yangi xat keldi');
+    await m.press('Xatni ochish');
+    await m.sees('Manzil rasmiy saytnikidan boshqa');
+    await inSheet(m, 'Universitet qabul qildi');
+    await save(m);
+    await m.sees('Avval yuboruvchi manzilini rasmiy sayt bilan solishtiring.');
+    t.check((await read(m, a)).status === 'sent', 'nobody has compared the address yet');
+    await sheet(m).getByRole('checkbox', { name: 'Yuboruvchi manzilini rasmiy sayt bilan solishtirdim' }).check();
+    await save(m);
+    await m.sees('Saqlandi, talabaga xabar berildi');
+    t.check(handled && (await read(m, a)).status === 'accepted', 'the letter is dealt with together with the step');
+  },
+
   'an application is taken over and handed to a colleague': async (t) => {
     t.allow(/^404 GET \/api\/(applications|staff\/students)/);
     const name = named('Nodira');
     const s = await t.student({ name, profile: true });
     const a = await t.application(s, { sent: true });
     const [m, other] = [await t.member(), await t.member('other')];
+    // The slower one of two has not heard of it when pressing the same button.
+    const news = await other.api('GET', '/pulse');
+    await pretend(other, '**/api/pulse', () => news);
+    await other.open(caseOf(a));
     await m.open(caseOf(a));
     await m.sees('Hali hech kim olmagan');
-    await m.press('O‘zimga olish');
+    await m.page.getByRole('button', { name: 'O‘zimga olish' }).press('Enter');
     await m.sees('Endi bu ariza sizda');
     await m.sees('Bu siz');
-    await other.open(caseOf(a));
+    t.check(/hujjatni tekshiring$/.test(await inFocus(m)), 'the button is gone: the keyboard should go on at the next step');
+    await other.press('O‘zimga olish');
     await other.sees('Bu arizani ocha olmaysiz');
+    t.check((await read(m, a)).staff.name === 'Jasur Toshmatov', 'it should stay with whoever was quicker');
 
     await m.press('Boshqaga berish');
     await sheet(m).getByLabel('Mas’ul xodim').selectOption({ label: 'Nigora Saidova' });
@@ -307,7 +389,9 @@ export default {
     await row(one).waitFor();
     await row(two).waitFor();
     await m.press(/^Tuzatishda/);
-    await m.sees(`«${family.toLowerCase()}» topilmadi`);
+    await m.sees(`Bu ro‘yxatda «${family.toLowerCase()}» yo‘q`);
+    await m.press('Hammasini ko‘rish (2)');
+    await row(two).waitFor();
     await m.press(/^Navbatda/);
     await row(two).click();
     await m.at(new RegExp(`^${caseOf(b)}\\?.*q=`));
@@ -328,6 +412,10 @@ export default {
       await m.at(new RegExp(`^${caseOf(b)}\\?`));
       await m.page.keyboard.press(there);
       await m.at(new RegExp(`^${caseOf(a)}\\?`));
+      // Enter goes over into the case, past all the other rows.
+      await m.page.keyboard.press('Enter');
+      await m.page.keyboard.press('Tab');
+      t.check(await m.page.evaluate(() => !!document.activeElement.closest('.dk-case')), 'the keyboard should go on in the case');
     }
     await m.page.reload();
     await m.ready();
@@ -341,6 +429,25 @@ export default {
     await m.press('Shu arizani ochish');
     await m.at(caseOf(urgent[0]));
     await m.sees(urgent[0].student.name);
+  },
+
+  'an agency with nothing yet is told what to do first': async (t) => {
+    const nothing = (d) => ({ urgent: [], counts: Object.fromEntries(Object.keys(d.counts).map((k) => [k, 0])), stale: [], closing: [], results: [] });
+    const admin = await t.member('admin');
+    await pretend(admin, '**/api/staff/dashboard', nothing);
+    await pretend(admin, '**/api/admin/team', ({ team, ...rest }) => ({ ...rest, team: team.slice(0, 1) }));
+    await admin.open('/staff');
+    await admin.sees('Birinchi arizagacha');
+    await admin.page.getByRole('heading', { name: 'Hamkasblaringizni qo‘shing', level: 2 }).waitFor();
+    await admin.press('Xodim qo‘shish');
+    await admin.at('/staff/team');
+
+    // Whoever does not set up the agency has something to do as well.
+    const m = await t.member();
+    await pretend(m, '**/api/staff/dashboard', nothing);
+    await m.open('/staff');
+    await m.sees('Hali ariza yo‘q');
+    await m.sees(/Hozircha universitetlar ma’lumotini rasmiy sahifa bilan solishtiring/);
   },
 
   'the data of a university are compared with its own page before submitting': async (t) => {

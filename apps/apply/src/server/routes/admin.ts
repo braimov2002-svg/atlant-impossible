@@ -11,6 +11,7 @@ import { eraseStudent, makeLink } from '../accounts';
 import { refreshDrafts } from '../apps';
 import { adminOnly, validEmail } from '../auth';
 import { canSeal } from '../crypto';
+import { newRates } from '../daily';
 import { all, bad, badWith, body, first, idOf, later, need, paramId, parse, stmt, text, type Bindings, type Body, type Ctx, type Env } from '../db';
 import { googleBack, googleOn, googleRefuses } from '../google';
 import { saveKeys, type Keys } from '../keys';
@@ -221,6 +222,8 @@ app.put('/settings', async (c) => {
   if ((['check_days', 'portal_days', 'post_days'] as const).some((k) => next.rules[k] !== old.rules[k])) {
     await later(c, refreshDrafts(c.env).then((told) => (told.length ? deliver(c, told) : null)));
   }
+  // Not only tomorrow morning. Should the bank not answer now, then it is.
+  if (changed.includes('rates_auto') && next.rates_auto) await newRates(c.env, true).catch(() => {});
   return c.json(await getSettings(db));
 });
 

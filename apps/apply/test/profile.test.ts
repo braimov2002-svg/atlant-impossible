@@ -51,6 +51,15 @@ describe('profile', () => {
     });
   });
 
+  it('a TOEFL on the scale from 1 to 6 is not five points out of 120', () => {
+    const said = (score: number) => profileProblems(student({ certs: [{ test: 'toefl', score, date: '2026-10-10' }] }), '2026-12-22')['certs.0.score'];
+    expect([1, 4.5, 5, 6].map(said)).toEqual(['toefl', 'toefl', 'toefl', 'toefl']);
+    expect([0, 7, 80, 120, 80.5, 121].map(said)).toEqual([undefined, undefined, undefined, undefined, 'score', 'score']);
+    // Only the points are wrong: nothing is sent with it, and no other exam is meant.
+    expect(missingFor(student({ certs: [{ test: 'toefl', score: 5, date: '' }] }), { level: 'bachelor', country: 'IT' }, '2026-12-22')).toEqual(['certs']);
+    expect(profileProblems(student({ certs: [{ test: 'topik', score: 5, date: '' }, { test: 'ielts', score: 5.5, date: '' }] }), '2026-12-22')).toEqual({});
+  });
+
   it('notices a year that contradicts «finished», and parents in Cyrillic', () => {
     const school = { name: 'School No. 17', years: 11, grade: 4.5, scale: '5' };
     const year = (end_year: number, finished: boolean | null) => profileProblems(student({ school: { ...school, end_year, finished } }), '2026-12-22')['school.end_year'];

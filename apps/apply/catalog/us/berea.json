@@ -140,7 +140,81 @@
         "ru": "Документы сдают до 30 ноября, срок не продлевают. Для осени 2027 года эта дата уже прошла: тем, кто не успел, колледж советует подавать на следующий год. Ответ приходит в середине марта, место подтверждают до 1 мая. После зачисления платят депозит 2 200 долларов. Иностранцы начинают только осенью; те, у кого уже есть диплом бакалавра, подать заявку не могут.",
         "en": "Everything has to be in by 30 November, with no extensions. For autumn 2027 that date has passed: those who miss it are told to apply for the next year. The answer comes in mid-March, and you confirm your place by 1 May. After admission you pay a deposit of $2,200. International students start only in the autumn; people who already have a bachelor's degree cannot apply."
       },
-      "confidence": "official"
+      "confidence": "official",
+      "contest": true
+    },
+    {
+      "code": "bachelor-en-nursing",
+      "level": "bachelor",
+      "name": {
+        "uz": "Bakalavr: hamshiralik (ingliz tilida)",
+        "ru": "Бакалавриат: сестринское дело (на английском)",
+        "en": "Bachelor's: Nursing (in English)"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "health"
+      ],
+      "majors": [
+        "Nursing"
+      ],
+      "tuition": {
+        "min": 0,
+        "max": 0,
+        "currency": "USD",
+        "per": "year",
+        "year": 2026
+      },
+      "months": null,
+      "fee": {
+        "amount": 0,
+        "currency": "USD"
+      },
+      "min_grade": null,
+      "tests": [
+        {
+          "test": "toefl",
+          "min": 83
+        }
+      ],
+      "tests_required": true,
+      "tests_note": {
+        "uz": "Test natijasi hammadan so'raladi, istisno yo'q: TOEFL, IELTS, Duolingo, ACT yoki SAT. Ikki yildan eski natija deyarli qabul qilinmaydi. Hamshiralik (Nursing) uchun TOEFL 83, Speaking 26.",
+        "ru": "Результат теста нужен всем без исключений: TOEFL, IELTS, Duolingo, ACT или SAT. Результат старше двух лет почти никогда не принимают. Для Nursing (сестринское дело) TOEFL 83, Speaking 26.",
+        "en": "Everyone needs a test score, no exceptions: TOEFL, IELTS, Duolingo, ACT or SAT. Scores older than two years are almost never accepted. Nursing needs TOEFL 83 with 26 in Speaking."
+      },
+      "school_years": null,
+      "funds": null,
+      "docs": [],
+      "intakes": [
+        {
+          "term": "2027-08",
+          "open": null,
+          "close": "2026-11-30",
+          "docs_by": null,
+          "result": null,
+          "start": null,
+          "sure": false
+        }
+      ],
+      "result_weeks": null,
+      "method": "portal",
+      "apply_url": "https://www.berea.edu/admissions/admission-information/apply/checklist-items/international-faqs",
+      "interview": "",
+      "scholarship": {
+        "uz": "Qabul qilingan har bir chet ellik talabaga yordam va stipendiya beriladi, ular o'qish (yiliga 56 900 dollar), yotoqxona, ovqat va yig'imlarni 100% qoplaydi. Har bir talaba kampusda haftasiga kamida 10 soat ishlaydi.",
+        "ru": "Каждый зачисленный иностранец получает помощь и стипендию, которые на 100% покрывают обучение (56 900 долларов в год), общежитие, питание и сборы. Каждый студент работает на кампусе не меньше 10 часов в неделю.",
+        "en": "Every admitted international student gets aid and scholarships that cover 100% of tuition ($56,900 a year), housing, food and fees. Every student works on campus at least 10 hours a week."
+      },
+      "notes": {
+        "uz": "Hujjatlar 30-noyabrgacha topshiriladi, muddat uzaytirilmaydi. 2027-yil kuzi uchun bu sana o'tib ketgan: ulgurmaganlarga kollej keyingi yilga topshirishni aytadi. Javob mart o'rtasida keladi, o'qishga kelishni 1-maygacha tasdiqlash kerak. Qabuldan keyin 2 200 dollar depozit to'lanadi. Chet ellik talabalar faqat kuzdan boshlaydi, bakalavr diplomi borlar topshira olmaydi.",
+        "ru": "Документы сдают до 30 ноября, срок не продлевают. Для осени 2027 года эта дата уже прошла: тем, кто не успел, колледж советует подавать на следующий год. Ответ приходит в середине марта, место подтверждают до 1 мая. После зачисления платят депозит 2 200 долларов. Иностранцы начинают только осенью; те, у кого уже есть диплом бакалавра, подать заявку не могут.",
+        "en": "Everything has to be in by 30 November, with no extensions. For autumn 2027 that date has passed: those who miss it are told to apply for the next year. The answer comes in mid-March, and you confirm your place by 1 May. After admission you pay a deposit of $2,200. International students start only in the autumn; people who already have a bachelor's degree cannot apply."
+      },
+      "confidence": "official",
+      "contest": true
     }
   ]
 }

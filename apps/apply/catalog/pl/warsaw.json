@@ -1,0 +1,504 @@
+{
+  "slug": "warsaw",
+  "name": "University of Warsaw",
+  "name_local": "Uniwersytet Warszawski",
+  "country": "PL",
+  "city": "Warsaw",
+  "kind": "public",
+  "website": "https://en.uw.edu.pl/",
+  "aliases": [
+    "UW",
+    "varshava",
+    "varshava universiteti",
+    "varshava davlat universiteti",
+    "warsaw university",
+    "warszawa universiteti",
+    "uniwersytet warszawski",
+    "varshavskiy universitet",
+    "варшава",
+    "варшава университети",
+    "варшава давлат университети",
+    "варшавский университет",
+    "варшавский государственный университет",
+    "университет варшавы"
+  ],
+  "qs_rank": null,
+  "about": {
+    "uz": "Varshava shahridagi davlat universiteti. Ingliz tilida bakalavr va magistraturada 30 dan ortiq dasturi bor: iqtisod va siyosatdan ingliz filologiyasi va arxeologiyagacha.",
+    "ru": "Государственный университет в Варшаве. На английском больше 30 программ бакалавриата и магистратуры: от экономики и политики до англистики и археологии.",
+    "en": "A public university in Warsaw. It has more than 30 bachelor's and master's programmes in English, from economics and politics to English studies and archaeology."
+  },
+  "accept": {
+    "high": false,
+    "note": null
+  },
+  "sources": [
+    {
+      "url": "https://rekrutacja.uw.edu.pl/files/pdf/tuition_fees_2026-2027_06.2026.pdf",
+      "title": "University of Warsaw: Tuition fees 2026/2027 (PDF)",
+      "official": true
+    },
+    {
+      "url": "https://en.uw.edu.pl/admissions-for-the-2026-2027-academic-year/",
+      "title": "University of Warsaw: Admissions for the 2026/2027 academic year (dates)",
+      "official": true
+    },
+    {
+      "url": "https://rekrutacja.uw.edu.pl/files/pdf/Documents-knowledge_of_English_EN.pdf",
+      "title": "University of Warsaw: Documents confirming English language proficiency (PDF)",
+      "official": true
+    },
+    {
+      "url": "https://rekrutacja.uw.edu.pl/en/required-documents/",
+      "title": "University of Warsaw: Required documents",
+      "official": true
+    },
+    {
+      "url": "https://rekrutacja.uw.edu.pl/en/language-competence/",
+      "title": "University of Warsaw: Language competence",
+      "official": true
+    },
+    {
+      "url": "https://rekrutacja.uw.edu.pl/en/application-and-tuition-fees/",
+      "title": "University of Warsaw: Application and tuition fees",
+      "official": true
+    },
+    {
+      "url": "https://rekrutacja.uw.edu.pl/files/pdf/Rules_of_recruitment_for_studies_BdR_2026_2027.pdf",
+      "title": "University of Warsaw: Rules of recruitment 2026/2027, first-cycle and long-cycle studies (PDF)",
+      "official": true
+    },
+    {
+      "url": "https://rekrutacja.uw.edu.pl/en/legalisation-of-diploma/",
+      "title": "University of Warsaw: Legalisation of diploma",
+      "official": true
+    },
+    {
+      "url": "https://rekrutacja.uw.edu.pl/en/translation-of-diploma/",
+      "title": "University of Warsaw: Translation of diploma",
+      "official": true
+    },
+    {
+      "url": "https://rekrutacja.uw.edu.pl/en/additional-requirements-for-candidates-with-foreign-documents/",
+      "title": "University of Warsaw: Additional requirements for candidates with foreign documents",
+      "official": true
+    },
+    {
+      "url": "https://rekrutacja.uw.edu.pl/files/pdf/Uchwala_269_rekrutacja_2024-25.pdf",
+      "title": "University of Warsaw: Senate resolution on admission 2024/25, older list of certificates with IELTS (PDF, in Polish)",
+      "official": true
+    },
+    {
+      "url": "https://wnpism.uw.edu.pl/wp-content/uploads/2026/09/BROSZURA-ENG-NOWA-WERSJA.pdf",
+      "title": "University of Warsaw, Faculty of Political Science and International Studies: Brochure, September 2026 (PDF)",
+      "official": true
+    },
+    {
+      "url": "https://irk.uw.edu.pl/en-gb/offer/PELNE2026/programme/S1-FLAJLK/?from=field%3AP_FLA",
+      "title": "University of Warsaw application portal (IRK): English Studies, first cycle",
+      "official": true
+    },
+    {
+      "url": "https://irk.uw.edu.pl/en-gb/offer/PELNE2026/programme/S2-GPTE/?from=field%3AP_GPTE",
+      "title": "University of Warsaw application portal (IRK): Teaching English to Young Learners, second cycle",
+      "official": true
+    },
+    {
+      "url": "https://irk.uw.edu.pl/en-gb/offer/PELNE2026/programme/S2-ELI/?from=field%3AP_ELI",
+      "title": "University of Warsaw application portal (IRK): English Language Instruction, second cycle",
+      "official": true
+    },
+    {
+      "url": "https://en.uw.edu.pl/foundation-year-2026-2027/",
+      "title": "University of Warsaw: Foundation Year 2026/2027",
+      "official": true
+    },
+    {
+      "url": "https://welcome.uw.edu.pl/wp/uw-foundation-year/",
+      "title": "University of Warsaw, Welcome Point: Foundation Year (intakes)",
+      "official": true
+    },
+    {
+      "url": "https://welcome.uw.edu.pl/wp/faq/",
+      "title": "University of Warsaw, Welcome Point: FAQ (fees and scholarships)",
+      "official": true
+    },
+    {
+      "url": "https://nawa.gov.pl/images/OPRACOWANIA-2025/Uzbekistan.pdf",
+      "title": "NAWA (Polish National Agency for Academic Exchange): Uzbekistan, which school papers open studies in Poland (2025, in Polish)",
+      "official": true
+    },
+    {
+      "url": "https://nawa.gov.pl/en/recognition/how-to-obtain-a-recognition-statement/secondary-school-certificate",
+      "title": "NAWA: Recognition statement for a secondary school certificate",
+      "official": true
+    },
+    {
+      "url": "https://nawa.gov.pl/en/recognition/how-to-obtain-a-recognition-statement",
+      "title": "NAWA: How to obtain a recognition statement (SYRENA system)",
+      "official": true
+    },
+    {
+      "url": "https://www.gov.pl/web/uzbekistan/nowe-zasady-wydawania1-wiz-na-studia-od-4-wrzesnia-2024-r--ambasada-rp-w-taszkencie",
+      "title": "Embassy of Poland in Tashkent: Rules for student visas (in Polish)",
+      "official": true
+    },
+    {
+      "url": "https://www.gov.pl/web/uzbekistan/srodki-finansowe-wymagane-od-cudzoziemca-wjezdzajacego-do-polski",
+      "title": "Embassy of Poland in Tashkent: Money a foreigner must have to enter Poland (in Polish)",
+      "official": true
+    }
+  ],
+  "checked_at": "2026-12-22",
+  "programs": [
+    {
+      "code": "bachelor-en",
+      "level": "bachelor",
+      "name": {
+        "uz": "Bakalavr (ingliz tilida)",
+        "ru": "Бакалавриат (на английском)",
+        "en": "Bachelor's (in English)"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "languages",
+        "humanities",
+        "social"
+      ],
+      "majors": [
+        "English Studies",
+        "Archaeology"
+      ],
+      "tuition": {
+        "min": 2200,
+        "max": 4300,
+        "currency": "EUR",
+        "per": "year",
+        "year": 2026
+      },
+      "months": null,
+      "fee": {
+        "amount": 100,
+        "currency": "PLN"
+      },
+      "min_grade": null,
+      "tests": [
+        {
+          "test": "cefr_en",
+          "min": 4
+        },
+        {
+          "test": "toefl",
+          "min": 72
+        }
+      ],
+      "tests_required": true,
+      "tests_note": {
+        "uz": "Sertifikatsiz topshirib bo'lmaydi. B2 ni TOEFL iBT (72 ball) yoki TOEIC (785, gapirish 150, yozish 160) ham tasdiqlaydi, ro'yxatda Cambridge sertifikatlari ham bor. 2026/27 yil uchun IELTS balini tasdiqlay olmadik, so'rang: 2024/25 yilgi qoidada B2 uchun 5.5–6.5 yozilgan. Ayrim yo'nalishlar ko'proq so'rashi mumkin. Daraja yetmasa, tayyorlov yili bor.",
+        "ru": "Без сертификата подать нельзя. B2 подтверждают и TOEFL iBT (72 балла), и TOEIC (785, говорение 150, письмо 160), в списке есть и сертификаты Cambridge. Балл IELTS на 2026/27 год подтвердить не удалось, уточните: в правилах 2024/25 года для B2 указано 5.5–6.5. Некоторые программы могут просить больше. Если уровня не хватает, есть подготовительный год.",
+        "en": "You cannot apply without a certificate. TOEFL iBT (72) and TOEIC (785, speaking 150, writing 160) also prove B2, and Cambridge certificates are on the list too. We could not confirm the IELTS score for 2026/27, so ask: the 2024/25 rules gave 5.5–6.5 for B2. Some programmes may ask for more. If your level is lower, there is a foundation year."
+      },
+      "school_years": null,
+      "funds": null,
+      "docs": [
+        {
+          "type": "passport",
+          "required": true
+        },
+        {
+          "type": "photo",
+          "required": true
+        },
+        {
+          "type": "school_diploma",
+          "required": true,
+          "apostille": "after",
+          "translate": [
+            "pl",
+            "en"
+          ],
+          "original": "after",
+          "note": {
+            "uz": "Tarjimani Polsha, Yevropa Ittifoqi, EFTA yoki OECD davlatida ro'yxatdan o'tgan, qasamyod qilgan tarjimon yoki Polsha konsuli qiladi. Hujjatlarning o'zini qabul qilinganlar topshiradi (2026-yilda iyul oxirida). Chet eldan qanday topshirishni so'rang.",
+            "ru": "Перевод делает присяжный переводчик из Польши, ЕС, ЕАСТ или страны ОЭСР либо консул Польши. Сами документы сдают те, кого приняли (в 2026 году в конце июля). Узнайте, как передать их из-за границы.",
+            "en": "The translation must be by a sworn translator from Poland, the EU, EFTA or an OECD country, or by a Polish consul. Those admitted hand in the papers themselves (late July in 2026). Ask how to do it from abroad."
+          }
+        },
+        {
+          "type": "school_transcript",
+          "required": true,
+          "apostille": "after",
+          "translate": [
+            "pl",
+            "en"
+          ],
+          "original": "after"
+        },
+        {
+          "type": "language_cert",
+          "required": true
+        },
+        {
+          "type": "other",
+          "required": true,
+          "later": true,
+          "note": {
+            "uz": "NAWA (Polshaning akademik almashinuv agentligi) xulosasi: attestatni tan olish uchun. SYRENA tizimida onlayn olinadi, bepul. Aniq muddati yo'q, shuning uchun erta boshlang. Attestat ingliz yoki rus tilida bo'lmasa, tarjimasi kerak.",
+            "ru": "Заключение NAWA (польское агентство академических обменов) о признании аттестата. Его получают онлайн в системе SYRENA, бесплатно. Точного срока нет, поэтому начните раньше. Если аттестат не на английском или русском, нужен перевод.",
+            "en": "A statement from NAWA (the Polish agency for academic exchange) recognising your certificate. You get it online in the SYRENA system, free of charge. There is no fixed time, so start early. If the certificate is not in English or Russian, you need a translation."
+          }
+        },
+        {
+          "type": "other",
+          "required": true,
+          "later": true,
+          "note": {
+            "uz": "Attestat O'zbekistonda universitetga kirish huquqini berishini ko'rsatadigan hujjat, o'qish tiliga tarjimasi bilan.",
+            "ru": "Документ о том, что аттестат даёт право поступать в университет в Узбекистане, с переводом на язык обучения.",
+            "en": "A document showing that the certificate gives the right to enter a university in Uzbekistan, with a translation into the language of teaching."
+          }
+        }
+      ],
+      "intakes": [
+        {
+          "term": "2027-10",
+          "open": "2027-06-09",
+          "close": "2027-07-09",
+          "docs_by": null,
+          "result": "2027-07-22",
+          "start": null,
+          "sure": false
+        }
+      ],
+      "result_weeks": null,
+      "method": "portal",
+      "apply_url": "https://irk.uw.edu.pl/en-gb/",
+      "interview": "",
+      "scholarship": {
+        "uz": "Ingliz tilida o'qish hamma uchun pullik. To'lovdan faqat Polsha vazirligi yoki NAWA agentligi stipendiyasini olganlar ozod qilinadi.",
+        "ru": "Обучение на английском платное для всех. От оплаты освобождают только тех, кто получил стипендию польского министерства или агентства NAWA.",
+        "en": "Everyone pays for studies in English. Only holders of a scholarship from the Polish ministry or the NAWA agency do not pay the fee."
+      },
+      "notes": {
+        "uz": "2026/27 yil uchun yillik narx (Yevropa Ittifoqi va EFTAdan tashqari fuqarolarga): English Studies 2 200, Archaeology 2 300 yoki 2 500, siyosiy fanlar fakulteti 4 300 yevro. Narxlar jadvalida Finance, International Investment and Accounting (4 200) va European Politics and Economics (4 300) ham bor: darajasini so'rang. Sanalar umumiy jadvaldan. Siyosiy fanlar fakulteti arizani fevralda ochadi, boshqa dasturlarnikini IRK portalidan tekshiring. Elchixona viza uchun 3 oylik bank ko'chirmasi, turar joy hujjati va qaytish yo'liga kamida 2 500 zlotiy so'raydi, yig'imi 135 yevro.",
+        "ru": "Цена за год на 2026/27 (для граждан стран вне ЕС и ЕАСТ): English Studies 2 200, Archaeology 2 300 или 2 500, факультет политических наук 4 300 евро. В таблице цен есть и Finance, International Investment and Accounting (4 200), и European Politics and Economics (4 300): уточните их уровень. Даты из общего календаря. Факультет политических наук открывает приём в феврале, сроки других программ проверьте на портале IRK. Для визы посольство просит выписку из банка за 3 месяца, документ о жилье и от 2 500 злотых на обратный путь, сбор 135 евро.",
+        "en": "Yearly prices for 2026/27 (citizens from outside the EU and EFTA): English Studies 2,200, Archaeology 2,300 or 2,500, political science faculty 4,300 euros. The price table also has Finance, International Investment and Accounting (4,200) and European Politics and Economics (4,300): ask about their level. Dates are from the general calendar. The political science faculty opens in February; check other programmes on the IRK portal. For the visa the embassy asks for a 3-month bank statement, proof of housing and at least 2,500 zloty for the way back; its fee is 135 euros."
+      },
+      "confidence": "official"
+    },
+    {
+      "code": "master-en",
+      "level": "master",
+      "name": {
+        "uz": "Magistratura (ingliz tilida)",
+        "ru": "Магистратура (на английском)",
+        "en": "Master's (in English)"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "languages",
+        "education",
+        "humanities",
+        "social",
+        "agriculture"
+      ],
+      "majors": [
+        "English Language Instruction",
+        "Graduate Programme in Teaching English to Young Learners",
+        "Archaeology",
+        "Master in Food Systems"
+      ],
+      "tuition": {
+        "min": 2500,
+        "max": 18000,
+        "currency": "EUR",
+        "per": "year",
+        "year": 2026
+      },
+      "months": null,
+      "fee": null,
+      "min_grade": null,
+      "tests": [
+        {
+          "test": "cefr_en",
+          "min": 4
+        },
+        {
+          "test": "toefl",
+          "min": 72
+        }
+      ],
+      "tests_required": true,
+      "tests_note": {
+        "uz": "Kamida B2 kerak, buni TOEFL iBT (72 ball) ham tasdiqlaydi. To'liq ingliz tilida o'qib olingan diplom ham o'tadi. English Language Instruction sahifasida Polsha diplomi borlarga C1 yozilgan, sizga ham shundaymi, so'rang. 2026/27 yil uchun IELTS balini tasdiqlay olmadik: 2024/25 yilgi qoidada B2 uchun 5.5–6.5 yozilgan.",
+        "ru": "Нужен уровень не ниже B2, его подтверждает и TOEFL iBT (72 балла). Подходит и диплом, если вся учёба была на английском. На странице English Language Instruction для тех, у кого польский диплом, указан C1: уточните, касается ли это вас. Балл IELTS на 2026/27 год подтвердить не удалось: в правилах 2024/25 года для B2 указано 5.5–6.5.",
+        "en": "You need at least B2; TOEFL iBT (72) also proves it. A degree taught entirely in English is accepted too. The English Language Instruction page asks holders of Polish diplomas for C1: ask whether that applies to you. We could not confirm the IELTS score for 2026/27: the 2024/25 rules gave 5.5–6.5 for B2."
+      },
+      "school_years": null,
+      "funds": null,
+      "docs": [
+        {
+          "type": "passport",
+          "required": true
+        },
+        {
+          "type": "photo",
+          "required": true
+        },
+        {
+          "type": "uni_diploma",
+          "required": true,
+          "apostille": "after",
+          "translate": [
+            "pl",
+            "en"
+          ],
+          "original": "after",
+          "note": {
+            "uz": "Tarjimani Polsha, Yevropa Ittifoqi, EFTA yoki OECD davlatida ro'yxatdan o'tgan, qasamyod qilgan tarjimon yoki Polsha konsuli qiladi. Hujjatlarning o'zi qabuldan keyin topshiriladi.",
+            "ru": "Перевод делает присяжный переводчик из Польши, ЕС, ЕАСТ или страны ОЭСР либо консул Польши. Сами документы сдают после зачисления.",
+            "en": "The translation must be by a sworn translator from Poland, the EU, EFTA or an OECD country, or by a Polish consul. The papers themselves are handed in after admission."
+          }
+        },
+        {
+          "type": "uni_transcript",
+          "required": true,
+          "apostille": "after",
+          "translate": [
+            "pl",
+            "en"
+          ],
+          "original": "after"
+        },
+        {
+          "type": "language_cert",
+          "required": true
+        },
+        {
+          "type": "other",
+          "required": true,
+          "later": true,
+          "note": {
+            "uz": "NAWA (Polshaning akademik almashinuv agentligi) ma'lumotnomasi. O'zbekistonda olingan diplom uchun majburiy. SYRENA tizimida onlayn olinadi, bepul. Aniq muddati yo'q, shuning uchun erta boshlang.",
+            "ru": "Справка NAWA (польское агентство академических обменов). Обязательна для диплома, полученного в Узбекистане. Её получают онлайн в системе SYRENA, бесплатно. Точного срока нет, поэтому начните раньше.",
+            "en": "A statement from NAWA (the Polish agency for academic exchange). It is a must for a degree from Uzbekistan. You get it online in the SYRENA system, free of charge. There is no fixed time, so start early."
+          }
+        }
+      ],
+      "intakes": [
+        {
+          "term": "2027-10",
+          "open": null,
+          "close": null,
+          "docs_by": null,
+          "result": null,
+          "start": null,
+          "sure": false
+        }
+      ],
+      "result_weeks": null,
+      "method": "portal",
+      "apply_url": "https://irk.uw.edu.pl/en-gb/",
+      "interview": "",
+      "scholarship": {
+        "uz": "Ingliz tilida o'qish hamma uchun pullik. To'lovdan faqat Polsha vazirligi yoki NAWA agentligi stipendiyasini olganlar ozod qilinadi.",
+        "ru": "Обучение на английском платное для всех. От оплаты освобождают только тех, кто получил стипендию польского министерства или агентства NAWA.",
+        "en": "Everyone pays for studies in English. Only holders of a scholarship from the Polish ministry or the NAWA agency do not pay the fee."
+      },
+      "notes": {
+        "uz": "2026/27 yil uchun yillik narx (Yevropa Ittifoqi va EFTAdan tashqari fuqarolarga): Archaeology 2 500 gacha, Teaching English to Young Learners 3 000, siyosiy fanlar fakulteti 4 300, Master in Food Systems 18 000 yevro. Narxlar jadvalida Data Science and Business Analytics (4 900) va Machine Learning (3 300) ham bor: darajasini so'rang. Magistratura sanalari alohida belgilanadi, IRK portalidan tekshiring; siyosiy fanlar fakulteti arizani fevralda ochadi. Elchixona viza uchun 3 oylik bank ko'chirmasi, turar joy hujjati va qaytish yo'liga kamida 2 500 zlotiy so'raydi, yig'imi 135 yevro.",
+        "ru": "Цена за год на 2026/27 (для граждан стран вне ЕС и ЕАСТ): Archaeology до 2 500, Teaching English to Young Learners 3 000, факультет политических наук 4 300, Master in Food Systems 18 000 евро. В таблице цен есть и Data Science and Business Analytics (4 900), и Machine Learning (3 300): уточните их уровень. Сроки магистратуры назначают отдельно, проверьте на портале IRK; факультет политических наук открывает приём в феврале. Для визы посольство просит выписку из банка за 3 месяца, документ о жилье и от 2 500 злотых на обратный путь, сбор 135 евро.",
+        "en": "Yearly prices for 2026/27 (citizens from outside the EU and EFTA): Archaeology up to 2,500, Teaching English to Young Learners 3,000, political science faculty 4,300, Master in Food Systems 18,000 euros. The price table also has Data Science and Business Analytics (4,900) and Machine Learning (3,300): ask about their level. Dates for master's programmes are set separately, check the IRK portal; the political science faculty opens in February. For the visa the embassy asks for a 3-month bank statement, proof of housing and at least 2,500 zloty for the way back; its fee is 135 euros."
+      },
+      "confidence": "official"
+    },
+    {
+      "code": "foundation-en",
+      "level": "foundation",
+      "name": {
+        "uz": "Tayyorlov yili (Foundation Year)",
+        "ru": "Подготовительный год (Foundation Year)",
+        "en": "Foundation Year"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [],
+      "tuition": {
+        "min": 3500,
+        "max": 3500,
+        "currency": "EUR",
+        "per": "total",
+        "year": 2026
+      },
+      "months": 9,
+      "fee": null,
+      "min_grade": null,
+      "tests": [
+        {
+          "test": "ielts",
+          "min": 4.5
+        },
+        {
+          "test": "cefr_en",
+          "min": 3
+        }
+      ],
+      "tests_required": null,
+      "tests_note": {
+        "uz": "IELTS 4.5 yoki B1 darajasi kerak. Eskiroq sahifada darajani universitetning o'z testi va suhbati bilan tekshirish yozilgan. Sertifikat shartmi, so'rang.",
+        "ru": "Нужен IELTS 4.5 или уровень B1. На более старой странице сказано, что уровень проверяют своим тестом и собеседованием. Уточните, обязателен ли сертификат.",
+        "en": "You need IELTS 4.5 or level B1. An older page says the level is checked with the university's own test and an interview. Ask whether a certificate is a must."
+      },
+      "school_years": null,
+      "funds": null,
+      "docs": [
+        {
+          "type": "school_diploma",
+          "required": true,
+          "apostille": "after",
+          "note": {
+            "uz": "Maktabni tugatganlik haqidagi hujjat. Apostilni viza uchun Polsha elchixonasi so'raydi.",
+            "ru": "Документ об окончании школы. Апостиль просит посольство Польши для визы.",
+            "en": "Your school leaving document. The Polish embassy asks for the apostille for the visa."
+          }
+        }
+      ],
+      "intakes": [
+        {
+          "term": "2027-10",
+          "open": "2027-06-24",
+          "close": "2027-07-08",
+          "docs_by": null,
+          "result": null,
+          "start": "2027-10-01",
+          "sure": false
+        },
+        {
+          "term": "2027-10",
+          "open": "2027-07-22",
+          "close": "2027-08-19",
+          "docs_by": null,
+          "result": null,
+          "start": "2027-10-01",
+          "sure": false
+        }
+      ],
+      "result_weeks": null,
+      "method": "portal",
+      "apply_url": "https://irk.uw.edu.pl/en-gb/",
+      "interview": "",
+      "scholarship": null,
+      "notes": {
+        "uz": "Kurs ingliz tilini B2 darajasiga olib chiqadi. Muvaffaqiyatli tugatganlarga universitet o'zlari tanlagan inglizcha dasturdan joy kafolatlaydi. Kurs davomida talaba maqomi bo'lmaydi, shuning uchun qanday viza kerakligini oldindan so'rang. 2026-yilda ikki qabul bo'lgan: 24-iyun – 8-iyul va 22-iyul – 19-avgust. Vizaga vaqt qolishi uchun birinchisiga ulgurgan ma'qul. Narx 2026/27 yil uchun.",
+        "ru": "Курс доводит английский до уровня B2. Тем, кто его успешно окончит, университет гарантирует место на выбранной программе на английском. Во время курса статуса студента нет, поэтому заранее узнайте, какая нужна виза. В 2026 году было два набора: 24 июня – 8 июля и 22 июля – 19 августа. Чтобы хватило времени на визу, лучше успеть в первый. Цена на 2026/27 год.",
+        "en": "The course takes your English to level B2. Those who pass it are guaranteed a place on the English-taught programme they choose. You do not have student status during the course, so ask early which visa you need. In 2026 there were two rounds: 24 June – 8 July and 22 July – 19 August. Aim for the first to leave time for the visa. The price is for 2026/27."
+      },
+      "confidence": "official"
+    }
+  ]
+}

@@ -58,8 +58,10 @@ export function narrow(c: Catalog, { teach, budget }: Pick<Wish, 'teach' | 'budg
 
 export const CAN = ['safe', 'good', 'hard'];
 export const canApply = (m: Match) => CAN.includes(m.best.ev.verdict);
-/** Closed until the next intake. */
-export const shut = (ev: Evaluation) => ev.checks.some((c) => c.key === 'deadline' && c.state === 'fail');
+/** Studies begin before this student has finished school or university: open to others, but not to them. */
+export const early = (ev: Evaluation) => ev.checks.some((c) => c.key === 'education' && c.early);
+/** Nothing to be sent before the next intake. */
+export const shut = (ev: Evaluation) => early(ev) || ev.checks.some((c) => c.key === 'deadline' && c.state === 'fail');
 
 /** The programmes a certificate would open, counted as unlocks() of shared/suggest.ts does. */
 const opened = (m: Match, u: Unlock) =>

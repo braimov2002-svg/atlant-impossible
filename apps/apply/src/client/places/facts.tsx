@@ -70,9 +70,9 @@ export function Dates({ program: p, ev }: { program: Program; ev: Evaluation }) 
   const t = useT(places);
   const f = useFmt();
   const { intake: i, sendBy } = ev;
-  // Nobody can get on a round that is over: its stations are of no use, only when it was.
-  if (!i || shut(ev)) return <Section title={t('dates')}><p className="prose">{t('no_dates')}{i?.open && i.close && i.sure && ` ${t('last_dates', { from: f.day(i.open), day: f.day(i.close) })}`}</p></Section>;
   const today = tashkentToday();
+  // Nobody can get on a round that is over, or that begins too early for them: its stations are of no use, only when it was.
+  if (!i || shut(ev)) return <Section title={t('dates')}><p className="prose">{t('no_dates')}{i?.open && i.close && i.close < today && i.sure && ` ${t('last_dates', { from: f.day(i.open), day: f.day(i.close) })}`}</p></Section>;
   const say = (d: string | null | undefined) => (d ? (i.sure ? f.day(d) : t('about', { day: f.day(d) })) : t('unknown'));
   const planned: [title: string, day: string | null | undefined, text?: string][] = [
     ...(i.open ? [[t('d_open'), i.open] as [string, string]] : []),

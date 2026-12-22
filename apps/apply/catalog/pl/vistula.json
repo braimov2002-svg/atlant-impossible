@@ -1,0 +1,429 @@
+{
+  "slug": "vistula",
+  "name": "Vistula University",
+  "name_local": "Akademia Finansów i Biznesu Vistula",
+  "country": "PL",
+  "city": "Warsaw",
+  "kind": "private",
+  "website": "https://vistula.edu.pl/en/",
+  "aliases": [
+    "vistula",
+    "vistula universiteti",
+    "vistula varshava",
+    "vistula university warsaw",
+    "akademia vistula",
+    "AFiB Vistula",
+    "AFiBV",
+    "visla universiteti",
+    "вистула",
+    "вистула университети",
+    "университет вистула",
+    "вистула варшава",
+    "висла",
+    "академия финансов и бизнеса вистула"
+  ],
+  "qs_rank": null,
+  "about": {
+    "uz": "Varshava shahridagi xususiy universitet. Ingliz tilida menejment, moliya, logistika, turizm va arxitektura kabi yo'nalishlari bor. Ba'zi dasturlarda o'qish martda ham boshlanadi.",
+    "ru": "Частный университет в Варшаве. На английском есть менеджмент, финансы, логистика, туризм и архитектура. На некоторых программах учёба начинается и в марте.",
+    "en": "A private university in Warsaw. Programmes in English include management, finance, logistics, tourism and architecture. Some programmes also start in March."
+  },
+  "accept": {
+    "high": false,
+    "note": null
+  },
+  "sources": [
+    {
+      "url": "https://apply.vistula.edu.pl/en_GB/courses/course/14-ba-management",
+      "title": "Vistula University application portal: BA Management (price, fees, spring 2027)",
+      "official": true
+    },
+    {
+      "url": "https://apply.vistula.edu.pl/en_GB/courses/course/15-ba-english-studies",
+      "title": "Vistula University application portal: BA English Studies (price, fees, autumn 2027)",
+      "official": true
+    },
+    {
+      "url": "https://vistula.edu.pl/en/candidate/recruitment",
+      "title": "Vistula University: Recruitment (documents)",
+      "official": true
+    },
+    {
+      "url": "https://vistula.edu.pl/en/faq/foreign-student",
+      "title": "Vistula University: FAQ for foreign students (recognition through NAWA)",
+      "official": true
+    },
+    {
+      "url": "https://apply.vistula.edu.pl/en_GB/courses/course/862-ba-finance-and-accounting-acca",
+      "title": "Vistula University application portal: BA Finance and Accounting with ACCA",
+      "official": true
+    },
+    {
+      "url": "https://apply.vistula.edu.pl/en_GB/courses/course/37-beng-architecture",
+      "title": "Vistula University application portal: BEng Architecture",
+      "official": true
+    },
+    {
+      "url": "https://apply.vistula.edu.pl/en_GB/courses/course/25-ma-finance-and-accounting",
+      "title": "Vistula University application portal: MA Finance and Accounting",
+      "official": true
+    },
+    {
+      "url": "https://apply.vistula.edu.pl/en_GB/courses/course/776-ba-english-studies---online-program",
+      "title": "Vistula University application portal: BA English Studies, online programme (IELTS and TOEFL scores)",
+      "official": true
+    },
+    {
+      "url": "https://apply.vistula.edu.pl/en_GB/courses/course/882-ba-tourism-and-hospitality-management",
+      "title": "Vistula University application portal: BA Tourism and Hospitality Management",
+      "official": true
+    },
+    {
+      "url": "https://apply.vistula.edu.pl/en_GB/courses/course/718-logistics",
+      "title": "Vistula University application portal: BA Logistics",
+      "official": true
+    },
+    {
+      "url": "https://apply.vistula.edu.pl/en_GB/courses/course/27-ma-management",
+      "title": "Vistula University application portal: MA Management",
+      "official": true
+    },
+    {
+      "url": "https://apply.vistula.edu.pl/en_GB/courses/course/874-ma-finance-and-accounting-acca",
+      "title": "Vistula University application portal: MA Finance and Accounting with ACCA",
+      "official": true
+    },
+    {
+      "url": "https://apply.vistula.edu.pl/en_GB/courses/course/45-inz-informatyka",
+      "title": "Vistula University application portal: Informatyka (taught in Polish)",
+      "official": true
+    },
+    {
+      "url": "https://apply.vistula.edu.pl/en_GB/news/new/158-spring-semester-202627-promotion---apply-now-and-get-up-100-tuition-fee-discount",
+      "title": "Vistula University application portal: Spring Semester 2026/27 promotion",
+      "official": true
+    },
+    {
+      "url": "https://vistula.edu.pl/en/student/international-student",
+      "title": "Vistula University: International student (visa and stay)",
+      "official": true
+    },
+    {
+      "url": "https://nawa.gov.pl/images/OPRACOWANIA-2025/Uzbekistan.pdf",
+      "title": "NAWA (Polish National Agency for Academic Exchange): Uzbekistan, which school papers open studies in Poland (2025, in Polish)",
+      "official": true
+    },
+    {
+      "url": "https://nawa.gov.pl/en/recognition/how-to-obtain-a-recognition-statement/secondary-school-certificate",
+      "title": "NAWA: Recognition statement for a secondary school certificate",
+      "official": true
+    },
+    {
+      "url": "https://nawa.gov.pl/en/recognition/how-to-obtain-a-recognition-statement",
+      "title": "NAWA: How to obtain a recognition statement (SYRENA system)",
+      "official": true
+    },
+    {
+      "url": "https://www.gov.pl/web/uzbekistan/nowe-zasady-wydawania1-wiz-na-studia-od-4-wrzesnia-2024-r--ambasada-rp-w-taszkencie",
+      "title": "Embassy of Poland in Tashkent: Rules for student visas (in Polish)",
+      "official": true
+    },
+    {
+      "url": "https://www.gov.pl/web/uzbekistan/srodki-finansowe-wymagane-od-cudzoziemca-wjezdzajacego-do-polski",
+      "title": "Embassy of Poland in Tashkent: Money a foreigner must have to enter Poland (in Polish)",
+      "official": true
+    }
+  ],
+  "checked_at": "2026-12-22",
+  "programs": [
+    {
+      "code": "bachelor-en",
+      "level": "bachelor",
+      "name": {
+        "uz": "Bakalavr (ingliz tilida)",
+        "ru": "Бакалавриат (на английском)",
+        "en": "Bachelor's (in English)"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "business",
+        "languages",
+        "hospitality",
+        "architecture"
+      ],
+      "majors": [
+        "Management",
+        "Finance and Accounting with ACCA",
+        "English Studies",
+        "Logistics",
+        "Tourism and Hospitality Management",
+        "Architecture"
+      ],
+      "tuition": {
+        "min": 3800,
+        "max": 5900,
+        "currency": "EUR",
+        "per": "year"
+      },
+      "months": null,
+      "fee": {
+        "amount": 250,
+        "currency": "EUR"
+      },
+      "min_grade": null,
+      "tests": [
+        {
+          "test": "ielts",
+          "min": 5.5
+        },
+        {
+          "test": "toefl",
+          "min": 72
+        },
+        {
+          "test": "cefr_en",
+          "min": 4
+        }
+      ],
+      "tests_required": false,
+      "tests_note": {
+        "uz": "Ingliz tili B2 bo'lishi kerak. IELTS 5.5 va TOEFL iBT 72 English Studies onlayn dasturi sahifasida yozilgan. Sertifikatsiz ham topshirsa bo'ladi: universitet LanguageCert onlayn imtihoniga vaucher beradi, portalda imtihon uchun 178 yevro ko'rsatilgan. Viza uchun elchixona til sertifikatini so'raydi.",
+        "ru": "Нужен английский на уровне B2. IELTS 5.5 и TOEFL iBT 72 указаны на странице онлайн-программы English Studies. Подать можно и без сертификата: университет даёт ваучер на онлайн-экзамен LanguageCert, на портале за экзамен указано 178 евро. Для визы посольство просит языковой сертификат.",
+        "en": "You need English at level B2. IELTS 5.5 and TOEFL iBT 72 are given on the page of the online English Studies programme. You can apply without a certificate: the university gives a voucher for the online LanguageCert exam, and the portal lists 178 euros for the exam. For the visa the embassy asks for a language certificate."
+      },
+      "school_years": null,
+      "funds": null,
+      "docs": [
+        {
+          "type": "passport",
+          "required": true
+        },
+        {
+          "type": "photo",
+          "required": true
+        },
+        {
+          "type": "school_diploma",
+          "required": true,
+          "apostille": "after",
+          "translate": [
+            "pl"
+          ],
+          "original": "after",
+          "note": {
+            "uz": "Polyak tiliga qasamyod qilgan tarjimon tarjima qiladi. Universitetning bir sahifasida ingliz yoki rus tilidagi hujjatga tarjima shart emas deyilgan, so'rang. Hujjatning o'zini Polshaga kelgach, 2 kun ichida qabul bo'limiga topshirasiz. Apostilni viza uchun elchixona so'raydi.",
+            "ru": "На польский переводит присяжный переводчик. На одной из страниц университета сказано, что документам на английском или русском перевод не нужен: уточните. Сам документ сдают в приёмный отдел в течение 2 дней после приезда в Польшу. Апостиль просит посольство для визы.",
+            "en": "A sworn translator must translate it into Polish. One of the university's pages says papers in English or Russian need no translation, so ask. You hand in the paper itself at the admission office within 2 days of arriving in Poland. The embassy asks for the apostille for the visa."
+          }
+        },
+        {
+          "type": "school_transcript",
+          "required": true,
+          "apostille": "after",
+          "translate": [
+            "pl"
+          ],
+          "original": "after"
+        },
+        {
+          "type": "language_cert",
+          "required": false,
+          "note": {
+            "uz": "Bo'lmasa, universitet onlayn LanguageCert imtihoniga vaucher beradi. Viza uchun sertifikat baribir kerak bo'ladi.",
+            "ru": "Если его нет, университет даст ваучер на онлайн-экзамен LanguageCert. Для визы сертификат всё равно понадобится.",
+            "en": "If you have none, the university gives you a voucher for the online LanguageCert exam. You will still need a certificate for the visa."
+          }
+        },
+        {
+          "type": "other",
+          "required": true,
+          "later": true,
+          "note": {
+            "uz": "NAWA (Polshaning akademik almashinuv agentligi) xulosasi: attestatni tan olish uchun. SYRENA tizimida onlayn olinadi, bepul. Aniq muddati yo'q, shuning uchun erta boshlang. Viza uchun qabul hujjatini universitet shundan keyin beradi.",
+            "ru": "Заключение NAWA (польское агентство академических обменов) о признании аттестата. Его получают онлайн в системе SYRENA, бесплатно. Точного срока нет, поэтому начните раньше. Документ о зачислении для визы университет даёт после него.",
+            "en": "A statement from NAWA (the Polish agency for academic exchange) recognising your certificate. You get it online in the SYRENA system, free of charge. There is no fixed time, so start early. The university issues the papers for the visa after it."
+          }
+        }
+      ],
+      "intakes": [
+        {
+          "term": "2027-03",
+          "open": null,
+          "close": "2027-01-31",
+          "docs_by": null,
+          "result": null,
+          "start": "2027-03-08",
+          "sure": true
+        },
+        {
+          "term": "2027-10",
+          "open": null,
+          "close": "2027-08-31",
+          "docs_by": null,
+          "result": null,
+          "start": null,
+          "sure": true
+        }
+      ],
+      "result_weeks": null,
+      "method": "portal",
+      "apply_url": "https://apply.vistula.edu.pl/",
+      "interview": "",
+      "scholarship": {
+        "uz": "Bahorgi qabul aksiyasi (2026/27): to'liq ariza berib, bir yillik o'qish haqini 2027-yil 15-yanvargacha to'lab qo'yganlarga o'qishning oxirgi semestri uchun 100% gacha chegirma. Chegirma dasturga bog'liq, shartlarini so'rang.",
+        "ru": "Акция весеннего набора (2026/27): кто подаст полную заявку и до 15 января 2027 года оплатит год обучения, получит скидку до 100% на последний семестр учёбы. Скидка зависит от программы, уточните условия.",
+        "en": "Spring intake offer (2026/27): if you submit a complete application and pay a full year by 15 January 2027, you get up to 100% off the last semester of your studies. It depends on the programme, so ask for the terms."
+      },
+      "notes": {
+        "uz": "Yillik narx qabul portalidan: English Studies 3 800, Management 4 000, Architecture 5 000, Finance and Accounting with ACCA 5 900 yevro. Boshqa yo'nalishlarniki boshqacha bo'lishi mumkin. Mart qabuli Management va Architecture sahifalarida bor, kuzgi muddat English Studies va ACCA sahifalaridan. NAWA xulosasi va viza vaqt oladi: ancha oldin topshiring. Elchixona o'qish haqi to'langani haqida hujjat, 3 oylik bank ko'chirmasi, turar joy hujjati va qaytish yo'liga kamida 2 500 zlotiyni so'raydi, yig'imi 135 yevro. Polyak tilida arzonroq: Informatyka yiliga 2 300 yevro.",
+        "ru": "Цена за год с портала приёма: English Studies 3 800, Management 4 000, Architecture 5 000, Finance and Accounting with ACCA 5 900 евро. На других программах может отличаться. Мартовский набор есть на страницах Management и Architecture, осенний срок взят со страниц English Studies и ACCA. NAWA и виза занимают время: подавайте заранее. Посольство просит подтвердить оплату учёбы, выписку из банка за 3 месяца, документ о жилье и от 2 500 злотых на обратный путь, сбор 135 евро. На польском дешевле: Informatyka 2 300 евро в год.",
+        "en": "Yearly prices are from the admission portal: English Studies 3,800, Management 4,000, Architecture 5,000, Finance and Accounting with ACCA 5,900 euros. Others may differ. The March intake is on the Management and Architecture pages; the autumn deadline is from the English Studies and ACCA pages. NAWA and the visa take time, so apply well ahead. The embassy asks for proof that tuition is paid, a 3-month bank statement, proof of housing and at least 2,500 zloty for the way back; its fee is 135 euros. Polish-taught studies cost less: Informatyka is 2,300 a year."
+      },
+      "confidence": "official"
+    },
+    {
+      "code": "master-en",
+      "level": "master",
+      "name": {
+        "uz": "Magistratura (ingliz tilida)",
+        "ru": "Магистратура (на английском)",
+        "en": "Master's (in English)"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "business"
+      ],
+      "majors": [
+        "Finance and Accounting",
+        "Finance and Accounting with ACCA",
+        "Management"
+      ],
+      "tuition": {
+        "min": 4000,
+        "max": 4000,
+        "currency": "EUR",
+        "per": "year"
+      },
+      "months": null,
+      "fee": {
+        "amount": 250,
+        "currency": "EUR"
+      },
+      "min_grade": null,
+      "tests": [
+        {
+          "test": "cefr_en",
+          "min": 4
+        }
+      ],
+      "tests_required": null,
+      "tests_note": {
+        "uz": "Polsha qoidasi bo'yicha chet ellik talabaga kamida B2 sertifikati kerak. Magistratura uchun alohida ball topilmadi. English Studies onlayn dasturi sahifasida B2 uchun IELTS 5.5 yoki TOEFL iBT 72 yozilgan.",
+        "ru": "По польским правилам иностранному студенту нужен сертификат не ниже B2. Отдельного балла для магистратуры найти не удалось. На странице онлайн-программы English Studies для B2 указаны IELTS 5.5 или TOEFL iBT 72.",
+        "en": "Polish rules ask foreign students for a certificate at level B2 or higher. We did not find a separate score for the master's. The page of the online English Studies programme gives IELTS 5.5 or TOEFL iBT 72 for B2."
+      },
+      "school_years": null,
+      "funds": null,
+      "docs": [
+        {
+          "type": "passport",
+          "required": true
+        },
+        {
+          "type": "uni_diploma",
+          "required": true,
+          "apostille": true,
+          "translate": [
+            "pl",
+            "en"
+          ],
+          "original": "after",
+          "note": {
+            "uz": "Diplom hali tayyor bo'lmasa, vaqtinchalik ma'lumotnoma ham o'tadi. Tarjimani qasamyod qilgan tarjimon qiladi. Hujjatning o'zini Polshaga kelgach, 2 kun ichida qabul bo'limiga topshirasiz.",
+            "ru": "Если диплом ещё не готов, подойдёт временная справка. Перевод делает присяжный переводчик. Сам документ сдают в приёмный отдел в течение 2 дней после приезда в Польшу.",
+            "en": "If the diploma is not ready, a provisional certificate will do. A sworn translator must translate it. You hand in the paper itself at the admission office within 2 days of arriving in Poland."
+          }
+        },
+        {
+          "type": "uni_transcript",
+          "required": true,
+          "apostille": "after",
+          "translate": [
+            "pl",
+            "en"
+          ],
+          "original": "after"
+        },
+        {
+          "type": "school_diploma",
+          "required": true,
+          "translate": [
+            "pl",
+            "en"
+          ]
+        },
+        {
+          "type": "school_transcript",
+          "required": true,
+          "translate": [
+            "pl",
+            "en"
+          ]
+        },
+        {
+          "type": "language_cert",
+          "required": true
+        },
+        {
+          "type": "other",
+          "required": true,
+          "later": true,
+          "note": {
+            "uz": "NAWA (Polshaning akademik almashinuv agentligi) ma'lumotnomasi. O'zbekistonda olingan diplom uchun majburiy. SYRENA tizimida onlayn olinadi, bepul. Aniq muddati yo'q, shuning uchun erta boshlang.",
+            "ru": "Справка NAWA (польское агентство академических обменов). Обязательна для диплома, полученного в Узбекистане. Её получают онлайн в системе SYRENA, бесплатно. Точного срока нет, поэтому начните раньше.",
+            "en": "A statement from NAWA (the Polish agency for academic exchange). It is a must for a degree from Uzbekistan. You get it online in the SYRENA system, free of charge. There is no fixed time, so start early."
+          }
+        }
+      ],
+      "intakes": [
+        {
+          "term": "2027-03",
+          "open": null,
+          "close": "2027-01-31",
+          "docs_by": null,
+          "result": null,
+          "start": "2027-03-08",
+          "sure": true
+        },
+        {
+          "term": "2027-10",
+          "open": null,
+          "close": "2027-08-31",
+          "docs_by": null,
+          "result": null,
+          "start": null,
+          "sure": true
+        }
+      ],
+      "result_weeks": null,
+      "method": "portal",
+      "apply_url": "https://apply.vistula.edu.pl/",
+      "interview": "",
+      "scholarship": {
+        "uz": "Bahorgi qabul aksiyasi (2026/27): to'liq ariza berib, bir yillik o'qish haqini 2027-yil 15-yanvargacha to'lab qo'yganlarga o'qishning oxirgi semestri uchun 100% gacha chegirma. Chegirma dasturga bog'liq, shartlarini so'rang.",
+        "ru": "Акция весеннего набора (2026/27): кто подаст полную заявку и до 15 января 2027 года оплатит год обучения, получит скидку до 100% на последний семестр учёбы. Скидка зависит от программы, уточните условия.",
+        "en": "Spring intake offer (2026/27): if you submit a complete application and pay a full year by 15 January 2027, you get up to 100% off the last semester of your studies. It depends on the programme, so ask for the terms."
+      },
+      "notes": {
+        "uz": "Narx va muddatlar Finance and Accounting sahifasidan, boshlanish kuni boshqa dasturlarnikidan. Management va Finance and Accounting with ACCA narxi topilmadi, topshirishdan oldin so'rang. Viza uchun qabul hujjati diplom Polshada tan olingach beriladi, shuning uchun ancha oldin topshiring. Elchixona hamma ta'lim hujjatlariga apostil, o'qish haqi to'langani haqida hujjat, oxirgi 3 oylik bank ko'chirmasi, turar joy hujjati va qaytish yo'liga kamida 2 500 zlotiyni so'raydi, yig'imi 135 yevro. Oylik xarajat summasi elchixona sahifalarida har xil yozilgan, so'rang.",
+        "ru": "Цена и сроки со страницы Finance and Accounting, день начала учёбы со страниц других программ. Цену Management и Finance and Accounting with ACCA найти не удалось, уточните перед подачей. Документ о зачислении для визы дают после признания диплома в Польше, поэтому подавайте заранее. Посольство просит апостиль на всех документах об образовании, подтвердить оплату учёбы, выписку из банка за последние 3 месяца, документ о жилье и от 2 500 злотых на обратный путь, сбор 135 евро. Сумма на жизнь в месяц на его страницах разная, уточните.",
+        "en": "The price and deadlines are from the Finance and Accounting page, the first day from other programmes. We did not find the price of Management or of Finance and Accounting with ACCA, so ask before you apply. The papers for the visa are issued once Poland has recognised your diploma, so apply well ahead. The embassy asks for an apostille on all education documents, proof that tuition is paid, a bank statement for the last 3 months, proof of housing and at least 2,500 zloty for the way back; its fee is 135 euros. Its pages differ on the monthly sum for living, so ask."
+      },
+      "confidence": "official"
+    }
+  ]
+}

@@ -56,7 +56,7 @@
       "level": "bachelor",
       "name": {"uz": "Bakalavr, koreys tilida", "ru": "Бакалавриат на корейском языке", "en": "Bachelor's, Korean track"},
       "teach": ["ko"],
-      "fields": ["business", "it", "engineering", "science", "health", "humanities", "languages", "social", "design", "media", "sport"],
+      "fields": ["business", "it", "engineering", "science", "humanities", "languages", "social", "design", "media"],
       "majors": [
         "Mechanical Engineering",
         "Aerospace Engineering",
@@ -87,8 +87,7 @@
         "Consumer Science",
         "Child Studies",
         "Korean Language and Literature",
-        "Cultural Contents and Management",
-        "Nursing"
+        "Cultural Contents and Management"
       ],
       "tuition": {"min": 4253000, "max": 5462000, "currency": "KRW", "per": "semester", "year": 2026},
       "months": 48,
@@ -134,6 +133,7 @@
           }
         },
         {"type": "language_cert", "required": true},
+        {"type": "portfolio", "required": false, "note": {"uz": "San'at yo'nalishlariga.", "ru": "Для направлений искусства.", "en": "For arts majors."}},
         {
           "type": "bank_statement",
           "required": true,
@@ -278,6 +278,107 @@
         "uz": "2027-yil martdan ochilgan yangi bo'lim. Birinchi yili koreys tili darslari uchun alohida to'lanadi (yiliga taxminan 1,5 mln von). Mutaxassislik 2-kursda tanlanadi.",
         "ru": "Новое отделение, набор с марта 2027 года. В первый год отдельно платят за корейский язык (около 1,5 млн вон в год). Специальность выбирают на 2-м курсе.",
         "en": "A new division, open from March 2027. In the first year you pay separately for Korean classes (about KRW 1.5 million a year). You choose your major in the second year."
+      },
+      "confidence": "official"
+    },
+    {
+      "code": "bachelor-ko-nursing",
+      "level": "bachelor",
+      "name": {"uz": "Bakalavr, koreys tilida (hamshiralik va jismoniy tarbiya)", "ru": "Бакалавриат на корейском языке (сестринское дело и физкультура)", "en": "Bachelor's, Korean track (Nursing and Physical Education)"},
+      "teach": ["ko"],
+      "fields": ["health", "sport"],
+      "majors": [
+        "Nursing",
+        "Physical Education"
+      ],
+      "tuition": {"min": 4253000, "max": 5462000, "currency": "KRW", "per": "semester", "year": 2026},
+      "months": 48,
+      "fee": {"amount": 150000, "currency": "KRW"},
+      "min_grade": null,
+      "tests": [{"test": "topik", "min": 3}],
+      "tests_required": true,
+      "tests_note": {
+        "uz": "TOPIK o'rniga koreys tili kursining 4-darajasini bitirganlik haqidagi guvohnoma ham bo'ladi (oxirgi 2 yil ichida olingan).",
+        "ru": "Вместо TOPIK подойдёт справка об окончании 4-го уровня курса корейского языка (не старше 2 лет).",
+        "en": "Instead of TOPIK, a certificate of finishing level 4 of a Korean language course is accepted (not older than 2 years)."
+      },
+      "school_years": null,
+      "funds": {"amount": 16000, "currency": "USD"},
+      "docs": [
+        {"type": "application_form", "required": true, "original": true},
+        {
+          "type": "photo",
+          "required": true,
+          "note": {
+            "uz": "3,5 × 4,5 sm, ariza shakliga yopishtiriladi.",
+            "ru": "3,5 × 4,5 см, наклеивают на бланк заявления.",
+            "en": "3.5 × 4.5 cm, glued to the application form."
+          }
+        },
+        {"type": "passport", "required": true},
+        {
+          "type": "parents_passport",
+          "required": true,
+          "note": {"uz": "Pasport bo'lmasa, ID karta nusxasi ham bo'ladi.", "ru": "Если паспорта нет, подойдёт копия ID-карты.", "en": "A copy of the ID card will do if there is no passport."}
+        },
+        {"type": "school_diploma", "required": true, "apostille": true, "translate": ["en", "ko"], "original": true},
+        {"type": "school_transcript", "required": true, "apostille": true, "translate": ["en", "ko"], "original": true},
+        {
+          "type": "birth_certificate",
+          "required": true,
+          "translate": ["en"],
+          "original": true,
+          "note": {
+            "uz": "Notarial tarjima bilan. Ota-ona ajrashgan yoki vafot etgan bo'lsa, buni tasdiqlovchi hujjat ham kerak.",
+            "ru": "С нотариальным переводом. Если родители в разводе или один из них умер, нужен и документ об этом.",
+            "en": "With a notarised translation. If the parents are divorced or one has died, a document proving it is needed too."
+          }
+        },
+        {"type": "language_cert", "required": true},
+        {
+          "type": "bank_statement",
+          "required": true,
+          "original": true,
+          "note": {
+            "uz": "O'zbekiston fuqarolari uchun: O'zbekistondagi KDB Bankdan kamida 16 000 dollar (so'm yoki dollarda, ota-onaniki ham bo'ladi), ingliz tilida. Pul kamida 1 oydan beri turgani yozilsin. Qabul ochilgan kundan 30 kun ichida olinadi. Pul qabul kunigacha tursin, viza uchun yana tekshirilishi mumkin.",
+            "ru": "Для граждан Узбекистана: справка KDB Bank в Узбекистане, от 16 000 долларов (в сумах или долларах, можно счёт родителей), на английском. В ней указано, что деньги лежат не меньше 1 месяца. Выдана в пределах 30 дней от начала приёма. Деньги лежат до зачисления, для визы их могут проверить снова.",
+            "en": "Citizens of Uzbekistan: KDB Bank in Uzbekistan, at least $16,000 (soums or dollars, a parent's account is fine), in English. It must say the money has been there for at least 1 month. Issued within 30 days of applications opening. Keep the money until admission; it may be rechecked for the visa."
+          }
+        },
+        {
+          "type": "other",
+          "required": true,
+          "note": {
+            "uz": "Maktab haqida ma'lumot shakli (Overseas school information). Universitet blankasida to'ldiriladi.",
+            "ru": "Форма со сведениями о школе (Overseas school information). Заполняют на бланке университета.",
+            "en": "Overseas school information form. It is the university's own form."
+          }
+        }
+      ],
+      "intakes": [
+        {
+          "term": "2027-03",
+          "open": "2026-09-30",
+          "close": "2026-11-05",
+          "docs_by": "2026-11-12",
+          "result": "2026-12-22",
+          "start": "2027-03-02",
+          "sure": true
+        }
+      ],
+      "result_weeks": null,
+      "method": "portal",
+      "apply_url": "https://apply.inha.ac.kr/",
+      "interview": "no",
+      "scholarship": {
+        "uz": "Birinchi semestr uchun: TOPIK 4 — kontraktning 30%i, TOPIK 5 — yarmi, TOPIK 6 — hammasi. Keyingi semestrlarda baholarga qarab beriladi.",
+        "ru": "За первый семестр: TOPIK 4 — 30% оплаты, TOPIK 5 — половина, TOPIK 6 — вся сумма. Дальше — по оценкам.",
+        "en": "For the first semester: TOPIK 4 covers 30% of tuition, TOPIK 5 half, TOPIK 6 all of it. Later semesters depend on grades."
+      },
+      "notes": {
+        "uz": "Narx 2026-yil uchun: gumanitar va ijtimoiy yo'nalishlar 4 253 000 von, muhandislik va san'at 5 462 000 von. Hamshiralik va jismoniy tarbiya yo'nalishlariga qabul faqat martda bo'ladi.",
+        "ru": "Цены за 2026 год: гуманитарные и социальные направления 4 253 000 вон, инженерия и искусство 5 462 000 вон. Сестринское дело и физкультура — только набор на март.",
+        "en": "Prices are for 2026: humanities and social sciences KRW 4,253,000, engineering and arts KRW 5,462,000. Nursing and physical education only start in March."
       },
       "confidence": "official"
     },

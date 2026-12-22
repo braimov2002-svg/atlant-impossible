@@ -185,14 +185,11 @@
       ],
       "fields": [
         "humanities",
-        "languages",
-        "design",
-        "media"
+        "languages"
       ],
       "majors": [
         "Christian Studies",
-        "Korean Language and Literature",
-        "Film Arts"
+        "Korean Language and Literature"
       ],
       "tuition": null,
       "months": null,
@@ -319,7 +316,7 @@
       "result_weeks": null,
       "method": "portal",
       "apply_url": "https://iphak.ssu.ac.kr/",
-      "interview": "maybe",
+      "interview": "no",
       "scholarship": {
         "uz": "Birinchi semestr kontraktiga chegirma: TOPIK 3 bilan 40%, TOPIK 4 bilan 60%, TOPIK 5 bilan 80%, TOPIK 6 bilan 100%. Soongsil til kursining 4-darajasini yoki undan yuqorisini bitirganlarga 40%, universitetning o'z testidan yuqori ball olganlarga 30%. Chegirma faqat birinchi semestr uchun.",
         "ru": "Скидка на первый семестр: TOPIK 3 даёт 40%, TOPIK 4 даёт 60%, TOPIK 5 даёт 80%, TOPIK 6 даёт 100%. Окончившим 4-й уровень курса Soongsil или выше дают 40%, за высокий балл в собственном тесте университета 30%. Скидка только на первый семестр.",
@@ -329,6 +326,162 @@
         "uz": "Mart uchun uchala bosqich tugagan, har birida onlayn ariza faqat 4 kun olingan. Javob kunlari hali o'zgarishi mumkin. 2027-yil sentabr sanalarini topa olmadik. Faqat ikki yo'nalish narxini bilamiz: Christian Studies va Korean Language and Literature bir semestr 4 892 000 von, sug'urta va talabalar uyushmasi badali alohida. Ariza to'lovi qo'llanmada ikki xil: to'lovlar jadvalida 90 000 von (Film Arts ikkinchi tanlov bo'lsa 40 000), sanalar jadvalida 40 000: so'rang. Suhbat faqat Film Arts'da. Ingliz tilidagi yo'nalishni ko'rmadik. Ro'yxatda hamma yo'nalish yo'q, so'rang: iphak@ssu.ac.kr.",
         "ru": "Все три этапа на март закончились, в каждом онлайн-заявки принимали только 4 дня. Дни ответа ещё могут измениться. Дат на сентябрь 2027 года мы не нашли. Знаем цену только двух направлений: Christian Studies и Korean Language and Literature стоят 4 892 000 вон за семестр, страховка и взнос студенческого союза отдельно. Сбор за заявку в правилах указан по-разному: 90 000 вон в таблице сборов (40 000 за Film Arts вторым выбором) и 40 000 в расписании: спросите. Собеседование только на Film Arts. Направлений на английском не увидели. Здесь указаны не все направления, спросите: iphak@ssu.ac.kr.",
         "en": "All three rounds for March are over; each took online applications for only 4 days. The result days may still change. We found no dates for September 2027. We know the price of two majors only: Christian Studies and Korean Language and Literature cost KRW 4,892,000 a semester, insurance and student association fees extra. The guide gives two application fees: KRW 90,000 in the fee table (40,000 for Film Arts as a second choice) and 40,000 in the timetable: ask. Only Film Arts has an interview. We saw no English-taught major. Not all majors are listed here, so ask: iphak@ssu.ac.kr."
+      },
+      "confidence": "official"
+    },
+    {
+      "code": "bachelor-ko-film",
+      "level": "bachelor",
+      "name": {
+        "uz": "Bakalavr, koreys tilida (Film Arts)",
+        "ru": "Бакалавриат на корейском языке (Film Arts)",
+        "en": "Bachelor's, Korean track (Film Arts)"
+      },
+      "teach": [
+        "ko"
+      ],
+      "fields": [
+        "design",
+        "media"
+      ],
+      "majors": [
+        "Film Arts"
+      ],
+      "tuition": null,
+      "months": null,
+      "fee": null,
+      "min_grade": null,
+      "tests": [
+        {
+          "test": "topik",
+          "min": 4
+        }
+      ],
+      "tests_required": null,
+      "tests_note": {
+        "uz": "Ko'p yo'nalishlarga TOPIK 3, Film Arts'ga TOPIK 4 kerak. Bitirish uchun TOPIK 4 kerak.",
+        "ru": "На большинство направлений нужен TOPIK 3, на Film Arts TOPIK 4. Для выпуска нужен TOPIK 4.",
+        "en": "Most majors need TOPIK 3, Film Arts TOPIK 4. TOPIK 4 is needed to graduate."
+      },
+      "school_years": null,
+      "funds": {
+        "amount": 20000000,
+        "currency": "KRW"
+      },
+      "docs": [
+        {
+          "type": "school_diploma",
+          "required": true,
+          "apostille": true,
+          "note": {
+            "uz": "Berilganiga yoki notarial tasdiqlanganiga 6 oydan oshmagan bo'lsin. Maktabni hali bitirmagan bo'lsangiz, apostilli attestat va oxirgi semestr baholarini keyin, qabul xati berilishidan oldin topshirasiz. Tarjima ham kerakmi, so'rang.",
+            "ru": "Выдан или заверен нотариально не больше 6 месяцев назад. Если школа ещё не окончена, аттестат с апостилем и оценки за последний семестр сдают позже, до выдачи письма о зачислении. Нужен ли перевод, спросите.",
+            "en": "Issued or notarised no more than 6 months ago. If you have not finished school yet, you hand in the certificate with the apostille and the last semester's grades later, before the admission letter is issued. Ask if a translation is needed."
+          }
+        },
+        {
+          "type": "school_transcript",
+          "required": true,
+          "translate": [
+            "en",
+            "ko"
+          ],
+          "note": {
+            "uz": "Ingliz yoki koreys tilida bo'lmasa, notarial tarjima kerak. Berilganiga yoki notarial tasdiqlanganiga 6 oydan oshmagan bo'lsin.",
+            "ru": "Если документ не на английском или корейском, нужен нотариальный перевод. Выдан или заверен нотариально не больше 6 месяцев назад.",
+            "en": "If it is not in English or Korean, a notarised translation is needed. Issued or notarised no more than 6 months ago."
+          }
+        },
+        {
+          "type": "birth_certificate",
+          "required": true,
+          "note": {
+            "uz": "O'rniga oila tarkibi haqidagi ma'lumotnoma ham bo'ladi. Berilganiga yoki notarial tasdiqlanganiga 6 oydan oshmagan bo'lsin. Ota-ona ajrashgan, vafot etgan, qayta turmush qurgan yoki nikohda bo'lmagan bo'lsa, buni tasdiqlovchi hujjat ham kerak. Tarjima kerakmi, so'rang.",
+            "ru": "Вместо него подходит справка о составе семьи. Документ выдан или заверен нотариально не больше 6 месяцев назад. Если родители в разводе, умерли, вступили в новый брак или не состояли в браке, нужен и документ об этом. Нужен ли перевод, спросите.",
+            "en": "A family relation certificate can replace it. Issued or notarised no more than 6 months ago. If your parents are divorced, deceased, remarried or unmarried, a document proving it is needed too. Ask if a translation is needed."
+          }
+        },
+        {
+          "type": "parents_passport",
+          "required": true,
+          "note": {
+            "uz": "Pasport yoki ID karta nusxasi, notarial tarjimasi bilan. Notarial tasdiqlanganiga 6 oydan oshmagan bo'lsin.",
+            "ru": "Копия паспорта или ID-карты с нотариальным переводом, заверенным не больше 6 месяцев назад.",
+            "en": "A copy of the passport or ID card with a translation notarised no more than 6 months ago."
+          }
+        },
+        {
+          "type": "language_cert",
+          "required": true,
+          "note": {
+            "uz": "Ariza topshiriladigan kuni amal qilib turgan bo'lsin.",
+            "ru": "Должен действовать в день подачи.",
+            "en": "It must be valid on the day you apply."
+          }
+        },
+        {
+          "type": "bank_statement",
+          "required": true,
+          "later": true,
+          "original": true,
+          "note": {
+            "uz": "Kontrakt to'langandan keyin topshiriladi. O'zingiz yoki ota-onangiz nomida kamida 20 mln von, 30 kun ichida olingan asl nusxa. Soongsil til kursidan (D-4 viza) o'tayotganlarga 10 mln von yetadi.",
+            "ru": "Сдают после оплаты обучения. На ваше имя или имя родителя, не менее 20 млн вон, оригинал не старше 30 дней. Тем, кто переходит с языкового курса Soongsil (виза D-4), хватит 10 млн вон.",
+            "en": "Handed in after you pay tuition. In your own or a parent's name, at least KRW 20 million, an original no older than 30 days. KRW 10 million is enough if you move from the Soongsil language course (D-4 visa)."
+          }
+        }
+      ],
+      "intakes": [
+        {
+          "term": "2027-03",
+          "open": "2026-09-28",
+          "close": "2026-10-01",
+          "docs_by": "2026-10-23",
+          "result": "2026-11-19",
+          "start": "2027-03-02",
+          "sure": true
+        },
+        {
+          "term": "2027-03",
+          "open": "2026-11-09",
+          "close": "2026-11-12",
+          "docs_by": "2026-12-04",
+          "result": "2027-01-04",
+          "start": "2027-03-02",
+          "sure": true
+        },
+        {
+          "term": "2027-03",
+          "open": "2026-12-14",
+          "close": "2026-12-17",
+          "docs_by": null,
+          "result": "2027-01-21",
+          "start": "2027-03-02",
+          "sure": true
+        },
+        {
+          "term": "2027-09",
+          "open": null,
+          "close": null,
+          "docs_by": null,
+          "result": null,
+          "start": null,
+          "sure": false
+        }
+      ],
+      "result_weeks": null,
+      "method": "portal",
+      "apply_url": "https://iphak.ssu.ac.kr/",
+      "interview": "yes",
+      "scholarship": {
+        "uz": "Birinchi semestr kontraktiga chegirma: TOPIK 3 bilan 40%, TOPIK 4 bilan 60%, TOPIK 5 bilan 80%, TOPIK 6 bilan 100%. Soongsil til kursining 4-darajasini yoki undan yuqorisini bitirganlarga 40%, universitetning o'z testidan yuqori ball olganlarga 30%. Chegirma faqat birinchi semestr uchun.",
+        "ru": "Скидка на первый семестр: TOPIK 3 даёт 40%, TOPIK 4 даёт 60%, TOPIK 5 даёт 80%, TOPIK 6 даёт 100%. Окончившим 4-й уровень курса Soongsil или выше дают 40%, за высокий балл в собственном тесте университета 30%. Скидка только на первый семестр.",
+        "en": "First-semester discount: 40% with TOPIK 3, 60% with TOPIK 4, 80% with TOPIK 5, 100% with TOPIK 6. Level 4 or higher at the Soongsil Korean course gives 40%, a high score in the university's own test 30%. The discount is for the first semester only."
+      },
+      "notes": {
+        "uz": "Mart uchun uchala bosqich tugagan, har birida onlayn ariza faqat 4 kun olingan. Javob kunlari hali o'zgarishi mumkin. 2027-yil sentabr sanalarini topa olmadik. Faqat ikki yo'nalish narxini bilamiz: Christian Studies va Korean Language and Literature bir semestr 4 892 000 von, sug'urta va talabalar uyushmasi badali alohida. Ariza to'lovi qo'llanmada ikki xil: to'lovlar jadvalida 90 000 von (Film Arts ikkinchi tanlov bo'lsa 40 000), sanalar jadvalida 40 000: so'rang. Suhbat faqat Film Arts'da.",
+        "ru": "Все три этапа на март закончились, в каждом онлайн-заявки принимали только 4 дня. Дни ответа ещё могут измениться. Дат на сентябрь 2027 года мы не нашли. Знаем цену только двух направлений: Christian Studies и Korean Language and Literature стоят 4 892 000 вон за семестр, страховка и взнос студенческого союза отдельно. Сбор за заявку в правилах указан по-разному: 90 000 вон в таблице сборов (40 000 за Film Arts вторым выбором) и 40 000 в расписании: спросите. Собеседование только на Film Arts.",
+        "en": "All three rounds for March are over; each took online applications for only 4 days. The result days may still change. We found no dates for September 2027. We know the price of two majors only: Christian Studies and Korean Language and Literature cost KRW 4,892,000 a semester, insurance and student association fees extra. The guide gives two application fees: KRW 90,000 in the fee table (40,000 for Film Arts as a second choice) and 40,000 in the timetable: ask. Only Film Arts has an interview."
       },
       "confidence": "official"
     }

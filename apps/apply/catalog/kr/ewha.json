@@ -14,6 +14,7 @@
     "en": "A private women's university in Seodaemun district, Seoul, founded in 1886. Only women can apply. It teaches humanities, social sciences, business, engineering, nursing and arts."
   },
   "accept": { "high": false },
+  "flags": ["women_only"],
   "sources": [
     { "url": "https://isa.ewha.ac.kr/sites/oisa/file/ag_english.pdf", "title": "Spring 2027 Admissions for International Applicants (PDF)", "official": true },
     { "url": "https://isa.ewha.ac.kr/sites/oisa/file/ag_korean.pdf", "title": "2027학년도 전기 외국인특별전형 모집요강 (PDF)", "official": true },

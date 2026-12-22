@@ -7,6 +7,7 @@ import { isOver, msOf, wasSent } from '../../applications/when';
 import { useFmt, useT } from '../../context';
 import { desk } from '../../i18n/desk';
 import { Link } from '../../router';
+import { lastWord } from '../../ui/history';
 import { Banner, Btn, Icon, Section, type BtnProps } from '../../ui/kit';
 import type { Open } from './case';
 import type { Step } from './choose';
@@ -66,8 +67,8 @@ function useSay({ a, who, open }: Props): Say {
     const left = daysBetween(today, day);
     return t(left < 0 ? `${key}_late` : left ? `${key}_by` : `${key}_today`, { day: f.day(day), n: Math.abs(left) });
   };
-  const last = [...a.events].reverse().find((e) => e.kind === 'status' && e.status === a.status);
-  const said = last && <><p>{[f.moment(last.at), last.by?.name].filter(Boolean).join(', ')}</p>{last.note && <p className="dk-quote">{last.note}</p>}</>;
+  const last = lastWord(a);
+  const said = last && <><p>{[f.moment(last.at), last.by?.name].filter(Boolean).join(', ')}</p>{last.note && <p className="dk-quote">{last.doc && <b>{f.doc(last.doc)}: </b>}{last.note}</p>}</>;
 
   // Read in a minute, and it may change everything; only our own work with its day goes first.
   const letter = !isOurs(a) && a.letters.find((l) => !l.handled);

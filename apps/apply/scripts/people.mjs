@@ -1,6 +1,7 @@
 // Invented people and their papers, for the demo (demo.mjs) and the browser tests (test/browser).
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { isOpen } from '../src/shared/match.ts';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 
@@ -57,7 +58,7 @@ export async function hands(who, id, name) {
 /** Universities with an open programme of this level, Korean ones first. */
 export function openPlaces(universities, level = 'bachelor') {
   const today = new Date().toISOString().slice(0, 10);
-  const open = (p) => p.intakes.some((n) => (n.close && !n.soft ? n.close > today : `${n.term}-01` > today));
+  const open = (p) => p.intakes.some((n) => isOpen(n, today));
   return universities
     .flatMap((u) => u.programs.filter((p) => p.level === level && open(p)).slice(0, 1).map((p) => ({ university_id: u.id, slug: u.slug, name: u.name, program_code: p.code, country: u.country })))
     .sort((a, b) => (a.country === 'KR' ? 0 : 1) - (b.country === 'KR' ? 0 : 1));

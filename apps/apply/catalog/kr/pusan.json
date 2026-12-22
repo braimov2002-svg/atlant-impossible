@@ -179,23 +179,14 @@
         "ko"
       ],
       "fields": [
-        "business",
         "engineering",
-        "health",
         "humanities",
         "languages",
         "social",
-        "media",
         "agriculture"
       ],
       "majors": [
-        "Business Administration",
-        "Nursing",
-        "Media and Communication",
-        "Social Welfare",
-        "Psychology",
         "Language and Information",
-        "Materials Science and Engineering",
         "Food and Resource Economics",
         "Public Administration",
         "Political Science and Diplomacy",
@@ -265,7 +256,190 @@
             "uz": "Notarial tarjimasi bilan; tarjima ariza kunidan ko'pi bilan 1 yil oldin qilingan bo'lsin.",
             "ru": "С нотариальным переводом; перевод сделан не раньше чем за год до подачи.",
             "en": "With a notarised translation made no more than a year before applying."
+          },
+          "translate": [
+            "ko",
+            "en"
+          ]
+        },
+        {
+          "type": "school_diploma",
+          "required": true,
+          "apostille": true,
+          "original": true,
+          "note": {
+            "uz": "Apostil asl nusxaga yoki notarial tarjimaga qo'yiladi. Apostil o'rniga konsullik tasdig'i ham bo'ladi.",
+            "ru": "Апостиль ставят на оригинал или на нотариальный перевод. Вместо апостиля подойдёт заверение консульства.",
+            "en": "The apostille goes on the original or on the notarised translation. Consular confirmation is accepted instead."
           }
+        },
+        {
+          "type": "school_transcript",
+          "required": true,
+          "apostille": true,
+          "original": true,
+          "note": {
+            "uz": "Attestat kabi: apostil yoki konsullik tasdig'i.",
+            "ru": "Как и аттестат: апостиль или заверение консульства.",
+            "en": "Same as the certificate: apostille or consular confirmation."
+          }
+        },
+        {
+          "type": "language_cert",
+          "required": true
+        },
+        {
+          "type": "bank_statement",
+          "required": true,
+          "original": true,
+          "note": {
+            "uz": "Kamida 16 mln von, talaba, otasi yoki onasi nomida, topshirishdan oldingi 30 kun ichida olingan. Universitet saytida esa 18 000 AQSh dollari yozilgan, topshirishdan oldin aniqlang.",
+            "ru": "Не меньше 16 млн вон на имя студента, отца или матери, выдана не раньше чем за 30 дней до подачи. На сайте университета указано 18 000 долларов США, уточните сумму до подачи.",
+            "en": "At least KRW 16 million in the name of the applicant, father or mother, issued within 30 days before submission. The university's website says $18,000, so check the amount before you apply."
+          }
+        },
+        {
+          "type": "sponsor_letter",
+          "required": true,
+          "original": true,
+          "note": {
+            "uz": "Universitetning 2-shakli. Bank hisobi egasi o'z qo'li bilan imzolaydi.",
+            "ru": "Форма 2 университета. Подписывает от руки владелец банковского счёта.",
+            "en": "The university's Form 2, signed by hand by the owner of the bank account."
+          }
+        }
+      ],
+      "intakes": [
+        {
+          "term": "2027-03",
+          "open": "2026-10-12",
+          "close": "2026-10-23",
+          "docs_by": null,
+          "result": null,
+          "start": null,
+          "sure": false
+        },
+        {
+          "term": "2027-09",
+          "open": "2027-04-13",
+          "close": "2027-04-24",
+          "docs_by": "2027-05-08",
+          "result": "2027-07-03",
+          "start": null,
+          "sure": false
+        }
+      ],
+      "result_weeks": null,
+      "method": "portal",
+      "apply_url": "https://go.pusan.ac.kr",
+      "interview": "yes",
+      "scholarship": {
+        "uz": "Universitetning stipendiya sahifasida birinchi semestr uchun TOPIK 4–6 egalariga o'qish haqini to'liq qoplaydigan stipendiya ko'rsatilgan. Aniq shartlarini universitetdan so'rang.",
+        "ru": "На странице стипендий указано: в первом семестре поступающим с TOPIK 4–6 дают стипендии, покрывающие всю плату за учёбу. Точные условия уточните в университете.",
+        "en": "The university's scholarship page lists full-tuition awards for the first semester for applicants with TOPIK 4–6. Ask the university for the exact conditions."
+      },
+      "notes": {
+        "uz": "Talablar 2026-yil kuzgi qabul qo'llanmasidan. Narx: gumanitar va ijtimoiy yo'nalishlar 2 069 000 von, muhandislik 2 932 000 von; hamshiralik va san'at narxini qo'llanmadan tekshiring. Chet eldagilar bilan suhbat telefon yoki Zoom orqali. 2027-yil mart sanalari boshqa qabul turi qo'llanmasidan olingan, shuning uchun taxminiy.",
+        "ru": "Требования взяты из руководства на осень 2026 года. Цена: гуманитарные и социальные – 2 069 000 вон, инженерные – 2 932 000 вон; цену сестринского дела и искусства смотрите в руководстве. Собеседование с теми, кто за границей, проводят по телефону или в Zoom. Даты на март 2027 года взяты из руководства другого вида приёма, поэтому примерные.",
+        "en": "Requirements are from the autumn 2026 guide. Price: humanities and social sciences KRW 2,069,000, engineering KRW 2,932,000; check the guide for nursing and arts. Applicants abroad are interviewed by phone or Zoom. The March 2027 dates come from the guide of another admission track, so they are approximate."
+      },
+      "confidence": "official"
+    },
+    {
+      "code": "bachelor-ko-topik5",
+      "level": "bachelor",
+      "name": {
+        "uz": "Bakalavr, koreys tilida (TOPIK 5 so'raydigan yo'nalishlar)",
+        "ru": "Бакалавриат на корейском языке (факультеты, где нужен TOPIK 5)",
+        "en": "Bachelor's, Korean track (departments that ask for TOPIK 5)"
+      },
+      "teach": [
+        "ko"
+      ],
+      "fields": [
+        "business",
+        "engineering",
+        "health",
+        "social",
+        "media"
+      ],
+      "majors": [
+        "Business Administration",
+        "Nursing",
+        "Media and Communication",
+        "Social Welfare",
+        "Psychology",
+        "Materials Science and Engineering"
+      ],
+      "tuition": {
+        "min": 2069000,
+        "max": 2932000,
+        "currency": "KRW",
+        "per": "semester",
+        "year": 2026
+      },
+      "months": null,
+      "fee": {
+        "amount": 144000,
+        "currency": "KRW"
+      },
+      "min_grade": null,
+      "tests": [
+        {
+          "test": "topik",
+          "min": 5
+        }
+      ],
+      "tests_required": true,
+      "tests_note": {
+        "uz": "Ayrim yo'nalishlar TOPIK 5 so'raydi: biznes boshqaruvi, hamshiralik, media, psixologiya, ijtimoiy ish, materialshunoslik va boshqalar. Qo'llanmada til talabini keyinroq bajaradiganlar uchun shartli qabul ham tilga olingan, shartlarini so'rang.",
+        "ru": "Некоторые факультеты требуют TOPIK 5: бизнес-администрирование, сестринское дело, медиа, психология, социальная работа, материаловедение и другие. В руководстве упомянуто и условное зачисление для тех, кто выполнит языковое требование позже; условия уточните.",
+        "en": "Some departments ask for TOPIK 5: business administration, nursing, media, psychology, social welfare, materials science and others. The guide also mentions conditional admission for those who meet the language requirement later; ask for the terms."
+      },
+      "funds": {
+        "amount": 16000000,
+        "currency": "KRW"
+      },
+      "docs": [
+        {
+          "type": "application_form",
+          "required": true,
+          "note": {
+            "uz": "Jinhak Apply saytida to'ldiriladi.",
+            "ru": "Заполняется на сайте Jinhak Apply.",
+            "en": "Filled in online at Jinhak Apply."
+          }
+        },
+        {
+          "type": "motivation",
+          "required": true,
+          "note": {
+            "uz": "O'quv reja ariza shaklining ichida yoziladi.",
+            "ru": "План учёбы пишется внутри бланка заявления.",
+            "en": "The study plan is part of the application form."
+          }
+        },
+        {
+          "type": "passport",
+          "required": true
+        },
+        {
+          "type": "parents_passport",
+          "required": true
+        },
+        {
+          "type": "family_certificate",
+          "required": true,
+          "original": true,
+          "note": {
+            "uz": "Notarial tarjimasi bilan; tarjima ariza kunidan ko'pi bilan 1 yil oldin qilingan bo'lsin.",
+            "ru": "С нотариальным переводом; перевод сделан не раньше чем за год до подачи.",
+            "en": "With a notarised translation made no more than a year before applying."
+          },
+          "translate": [
+            "ko",
+            "en"
+          ]
         },
         {
           "type": "school_diploma",
@@ -434,7 +608,11 @@
             "uz": "Notarial tarjimasi bilan; tarjima ariza kunidan ko'pi bilan 1 yil oldin qilingan bo'lsin.",
             "ru": "С нотариальным переводом; перевод сделан не раньше чем за год до подачи.",
             "en": "With a notarised translation made no more than a year before applying."
-          }
+          },
+          "translate": [
+            "ko",
+            "en"
+          ]
         },
         {
           "type": "school_diploma",
@@ -528,7 +706,6 @@
         "en"
       ],
       "fields": [
-        "business",
         "engineering",
         "humanities",
         "social"
@@ -585,7 +762,11 @@
             "uz": "Notarial tarjimasi bilan.",
             "ru": "С нотариальным переводом.",
             "en": "With a notarised translation."
-          }
+          },
+          "translate": [
+            "ko",
+            "en"
+          ]
         },
         {
           "type": "uni_transcript",
@@ -595,7 +776,117 @@
             "uz": "Notarial tarjimasi bilan.",
             "ru": "С нотариальным переводом.",
             "en": "With a notarised translation."
-          }
+          },
+          "translate": [
+            "ko",
+            "en"
+          ]
+        },
+        {
+          "type": "language_cert",
+          "required": true
+        }
+      ],
+      "intakes": [
+        {
+          "term": "2027-03",
+          "open": "2026-10-12",
+          "close": "2026-10-23",
+          "docs_by": "2026-11-06",
+          "result": null,
+          "start": null,
+          "sure": true
+        }
+      ],
+      "result_weeks": null,
+      "method": "portal",
+      "apply_url": "https://go.pusan.ac.kr/graduate/main/grad_main.asp",
+      "interview": "",
+      "scholarship": {
+        "uz": "2026-yil bahorgi qo'llanmaga ko'ra TOPIK 4 va undan yuqori bo'lsa, o'qish haqining yarmi qoplanadi.",
+        "ru": "По руководству на весну 2026 года при TOPIK 4 и выше покрывают половину платы за учёбу.",
+        "en": "According to the spring 2026 guide, TOPIK 4 or higher covers half of the tuition."
+      },
+      "notes": {
+        "uz": "Birinchi semestrda yana 181 000 von kirish to'lovi bor. Narx: gumanitar va ijtimoiy yo'nalishlar 2 652 000 von, muhandislik 3 799 000 von. Boshqa fakultetlar narxini va hujjatlarning to'liq ro'yxatini qo'llanmadan tekshiring. Til talablari 2026-yil bahorgi qo'llanmadan.",
+        "ru": "В первом семестре добавляется вступительный взнос 181 000 вон. Цена: гуманитарные и социальные – 2 652 000 вон, инженерные – 3 799 000 вон. Цену других факультетов и полный список документов смотрите в руководстве. Языковые требования взяты из руководства на весну 2026 года.",
+        "en": "The first semester adds an admission fee of KRW 181,000. Price: humanities and social sciences KRW 2,652,000, engineering KRW 3,799,000. See the guide for the prices of other colleges and the full list of documents. The language requirements are from the spring 2026 guide."
+      },
+      "confidence": "official"
+    },
+    {
+      "code": "master-business",
+      "level": "master",
+      "name": {
+        "uz": "Magistratura: biznes boshqaruvi",
+        "ru": "Магистратура: бизнес-администрирование",
+        "en": "Master's: Business Administration"
+      },
+      "teach": [
+        "ko",
+        "en"
+      ],
+      "fields": [
+        "business"
+      ],
+      "majors": [
+        "Business Administration"
+      ],
+      "tuition": {
+        "min": 2652000,
+        "max": 3799000,
+        "currency": "KRW",
+        "per": "semester",
+        "year": 2026
+      },
+      "months": null,
+      "fee": null,
+      "min_grade": null,
+      "tests": [
+        {
+          "test": "topik",
+          "min": 5
+        }
+      ],
+      "tests_required": true,
+      "tests_note": {
+        "uz": "Ayrim kafedralar ko'proq so'raydi, masalan biznes boshqaruvi TOPIK 5.",
+        "ru": "Некоторые кафедры требуют больше, например бизнес-администрирование — TOPIK 5.",
+        "en": "Some departments ask for more, for example business administration asks for TOPIK 5."
+      },
+      "funds": null,
+      "docs": [
+        {
+          "type": "application_form",
+          "required": true
+        },
+        {
+          "type": "uni_diploma",
+          "required": true,
+          "apostille": true,
+          "note": {
+            "uz": "Notarial tarjimasi bilan.",
+            "ru": "С нотариальным переводом.",
+            "en": "With a notarised translation."
+          },
+          "translate": [
+            "ko",
+            "en"
+          ]
+        },
+        {
+          "type": "uni_transcript",
+          "required": true,
+          "apostille": true,
+          "note": {
+            "uz": "Notarial tarjimasi bilan.",
+            "ru": "С нотариальным переводом.",
+            "en": "With a notarised translation."
+          },
+          "translate": [
+            "ko",
+            "en"
+          ]
         },
         {
           "type": "language_cert",

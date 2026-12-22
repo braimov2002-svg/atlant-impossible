@@ -14,7 +14,7 @@ import { openText } from './crypto';
 import { all, bad, parse, stmt, type Bindings, type Ctx, type P, type User } from './db';
 import { lettersFor } from './letters';
 import { deliver, KEEPER, noticesFor, noticeStmt, staffFor, type NewNotice } from './notices';
-import { readProfile, readStudies } from './profiles';
+import { readProfile, readStudies, readySql } from './profiles';
 import { getSettings } from './settings';
 
 /** The student still works on it: their current documents count, not the ones once sent. */
@@ -132,6 +132,7 @@ async function load(env: Bindings, me: Pick<User, 'id' | 'role'>, where: string,
       draft && !live ? 'gone' as const
       // Without any start in the catalog our staff find out when the university takes applications.
       : unsent && starts.intakes?.length && (dates.close_on ? dates.close_on < today : !starts.intakes.some((i) => i.term === app.term && isOpen(i, today))) ? 'closed' as const
+      : draft && app.term && app.term < readyFrom(program, studies.get(app.user_id)!) ? 'early' as const
       : null;
     const due =
       app.status === 'submitted' && app.check_due ? { what: 'check' as const, on: app.check_due }
@@ -214,8 +215,7 @@ export async function appDetail(env: Bindings, me: User, id: number): Promise<{ 
   const blocks: SendBlock[] = [];
   if (row.shut === 'gone') blocks.push('program_gone');
   else if (working) {
-    if (row.shut) blocks.push(x.starts.intakes.some((i) => i.term === app.term) ? 'closed' : 'no_intake');
-    else if (app.status === 'draft' && app.term && app.term < readyFrom(program, person!.profile)) blocks.push('too_early');
+    if (row.shut) blocks.push(row.shut === 'early' ? 'too_early' : x.starts.intakes.some((i) => i.term === app.term) ? 'closed' : 'no_intake');
     if (blockers(items).length) blocks.push('documents');
     if (missing.length) blocks.push('profile');
   }
@@ -228,10 +228,10 @@ export async function appDetail(env: Bindings, me: User, id: number): Promise<{ 
     missing,
     changed: sent ? changedFields(cleanProfile(JSON.parse(sent).profile), person!.profile) : [],
     blocks,
-    // One that came back before the university had it may still be moved to another start.
+    // One that came back before the university had it may still be moved to another start the student will be ready for.
     intakes:
       working && !app.sent_at && row.shut !== 'gone'
-        ? openIntakes(x.starts, today, x.rules).filter((i) => i.term !== app.term).map((i) => ({ term: i.term, close: i.close ?? null, sure: i.sure }))
+        ? openIntakes(x.starts, today, x.rules).filter((i) => i.term !== app.term && i.term >= readyFrom(program, person!.profile)).map((i) => ({ term: i.term, close: i.close ?? null, sure: i.sure }))
         : [],
     student_note: app.student_note,
     portal:
@@ -427,7 +427,7 @@ export async function docArrived(c: Ctx, student: number, doc: DocLike, old: num
 /**
  * Brings applications the university has not had yet up to date with the catalog and the
  * calendar (all, or one university's): their closing days, and when our own work on them is due.
- * Drafts whose start has closed go on to the next one there is, and back when it opens again.
+ * Drafts whose start has closed, or comes too early for the student, go on to the next one there is, and back when it opens again.
  * Answers who got a notification about that, for the caller to `deliver` to.
  */
 export async function refreshDrafts(env: Bindings, universityId?: number): Promise<number[]> {
@@ -444,9 +444,10 @@ export async function refreshDrafts(env: Bindings, universityId?: number): Promi
   // What has left the student stays in the round it was sent for, also when its day is moved, until that has closed.
   const round = (now: string, x = '') => `CASE WHEN ${x}status != 'draft' AND ${x}close_on >= ${now} THEN ${x}close_on END`;
   // One line per round of the chosen start; a start no longer in the catalog has one empty line.
-  const lines = await all<{ university_id: number; program_code: string; term: string; round: string | null; ours: number; close: string | null; sure: number | null; soft: number | null; docs_by: string | null; post: number | null }>(
+  const lines = await all<{ university_id: number; program_code: string; term: string; round: string | null; ours: number; close: string | null; sure: number | null; soft: number | null; docs_by: string | null; result: string | null; start: string | null; post: number | null }>(
     db,
     `SELECT a.*, json_extract(i.value, '$.close') AS close, json_extract(i.value, '$.sure') AS sure, json_extract(i.value, '$.soft') AS soft, json_extract(i.value, '$.docs_by') AS docs_by,
+            json_extract(i.value, '$.result') AS result, json_extract(i.value, '$.start') AS start,
             json_extract(p.value, '$.method') = 'post' OR EXISTS (SELECT 1 FROM json_each(p.value, '$.docs') d WHERE json_extract(d.value, '$.original') = 1 AND json_extract(d.value, '$.later') IS NOT 1) AS post
        FROM (SELECT university_id, program_code, term, ${round('?')} AS round, max(status IN ('submitted', 'preparing')) AS ours FROM applications
               WHERE sent_at IS NULL AND (status = 'draft' OR status IN ${OURS}) ${universityId ? 'AND university_id = ?' : ''} GROUP BY 1, 2, 3, 4) a
@@ -462,7 +463,7 @@ export async function refreshDrafts(env: Bindings, universityId?: number): Promi
   }
   await write([...starts.values()].flatMap((rounds) => {
     const [g] = rounds;
-    const program: Rounds = { intakes: rounds.map((r) => ({ term: r.term, close: r.close, sure: !!r.sure, soft: !!r.soft, docs_by: r.docs_by })), method: g.post ? 'post' : '' };
+    const program: Rounds = { intakes: rounds.map((r) => ({ term: r.term, close: r.close, sure: !!r.sure, soft: !!r.soft, docs_by: r.docs_by, result: r.result, start: r.start })), method: g.post ? 'post' : '' };
     const away = (day: string) => Math.abs(daysBetween(g.round!, day));
     const own = g.round ? program.intakes.filter((i) => i.close).sort((a, b) => away(a.close!) - away(b.close!))[0] : undefined;
     const now = own ?? intakeOf(program, g.term, today, rules)!;
@@ -492,18 +493,23 @@ export async function refreshDrafts(env: Bindings, universityId?: number): Promi
     ];
   }));
 
-  // Drafts that stand before a closed door while the same programme has another start open: the one they were moved from, or a later one.
-  const open = (i: string) => `(json_extract(${i}.value, '$.close') >= ?1 OR ((json_extract(${i}.value, '$.close') IS NULL OR json_extract(${i}.value, '$.soft') = 1) AND json_extract(${i}.value, '$.term') || '-01' > ?1))`;
+  // Drafts that stand before a closed door, or at a start too early for the student, while the same programme has another one open: the one they were moved from, or a later one.
+  const at = (key: string) => `json_extract(i.value, '$.${key}')`;
+  const term = at('term');
+  // isOpen() of shared/match.ts.
+  const open = `(${at('close')} >= ?1 OR ((${at('close')} IS NULL OR ${at('soft')} = 1)
+                  AND min(coalesce(${at('docs_by')}, '9'), coalesce(${at('result')}, '9'), date(coalesce(${at('start')}, ${term} || '-01'), '-28 days')) >= ?1))`;
   const has = (what: string) => `EXISTS (SELECT 1 FROM json_each(p.value, '$.intakes') i WHERE ${what})`;
-  const term = `json_extract(i.value, '$.term')`;
+  const ready = readySql(`json_extract(p.value, '$.level')`);
+  const fits = `${open} AND ${term} >= ${ready}`;
   const stuck = await all<{ id: number; user_id: number; term: string; moved_from: string | null; uni: string; program: string }>(
     db,
     `SELECT a.id, a.user_id, a.term, a.moved_from, json_extract(n.data, '$.name') AS uni, p.value AS program
-       FROM applications a JOIN universities n ON n.id = a.university_id AND n.active = 1, json_each(n.data, '$.programs') p
+       FROM applications a JOIN universities n ON n.id = a.university_id AND n.active = 1 LEFT JOIN profiles s ON s.user_id = a.user_id, json_each(n.data, '$.programs') p
       WHERE a.status = 'draft' AND json_extract(p.value, '$.code') = a.program_code ${universityId ? 'AND a.university_id = ?2' : ''}
-        AND (${has(`${term} = a.moved_from AND ${open('i')}`)}
-          OR (NOT ${has(`${term} = a.term AND ${open('i')}`)} AND ${has(`${open('i')} AND ${term} > a.term`)})
-          OR (NOT ${has(`${term} = a.term`)} AND ${has(open('i'))}))
+        AND (${has(`${term} = a.moved_from AND ${fits}`)}
+          OR ((a.term < ${ready} OR NOT ${has(`${term} = a.term AND ${open}`)}) AND ${has(`${fits} AND ${term} > a.term`)})
+          OR (NOT ${has(`${term} = a.term`)} AND ${has(fits)}))
       ORDER BY a.id LIMIT 200`,
     today, ...one,
   );
@@ -512,11 +518,12 @@ export async function refreshDrafts(env: Bindings, universityId?: number): Promi
   await write(stuck.flatMap((a) => {
     const program = parse<Program>(a.program, {} as Program);
     const p = studies.get(a.user_id)!;
-    const back = openIntakes(program, today, rules).find((i) => i.term === a.moved_from);
+    const from = readyFrom(program, p);
+    const back = openIntakes(program, today, rules).find((i) => i.term === a.moved_from && i.term >= from);
     // The wish was for the start that has closed: from here on the nearest one will do.
     const lost = !program.intakes.some((i) => i.term === a.term);
     const next = back ?? aimFor(lost ? program : { ...program, intakes: program.intakes.filter((i) => i.term > a.term) }, { ...p, goals: { ...p.goals, term: lost ? a.term : '' } }, today, rules);
-    if (!next || (!back && !lost && next.term <= a.term)) return [];
+    if (!next || next.term < from || (!back && !lost && next.term <= a.term)) return [];
     const d = datesOf(program, next.term, rules, today);
     // Our own last day may have passed while the university still takes applications.
     const date = d.send_by && d.send_by >= today ? d.send_by : d.close_on;

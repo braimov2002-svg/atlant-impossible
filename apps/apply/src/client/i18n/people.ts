@@ -164,6 +164,7 @@ export const people = dict({
   late_send: ['Topshirish muddati {day} edi', 'Подать нужно было до {day}', 'It was to be submitted by {day}'],
   app_keeper: ['Arizani {name} olib boryapti', 'Заявку ведёт {name}', 'Handled by {name}'],
   shut_gone: ["Bu yo'nalish endi yo'q, qoralama kutmoqda", 'Программы больше нет, черновик ждёт', 'The programme is gone, the draft waits'],
+  shut_early: ["Bu qabul talaba uchun erta, qoralama kutmoqda", 'Этот набор для студента слишком ранний, черновик ждёт', 'Too early for the student, the draft waits'],
   shut_closed: ['Qabul yopilgan, qoralama keyingisini kutmoqda', 'Приём закрыт, черновик ждёт следующего', 'Closed for now, the draft waits for the next intake'],
 
   // papers

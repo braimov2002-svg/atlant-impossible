@@ -31,7 +31,7 @@ export default function Home() {
     <Page title={t('home')} aside={<Side percent={profile.data?.percent} />}>
       <Show q={apps} lines={6}>
         {({ applications }) => {
-          const next = nextStep({ apps: applications, percent, today: tashkentToday() });
+          const next = nextStep({ apps: applications, percent, today: tashkentToday(), profile: profile.data?.profile });
           const active = applications.filter((a) => a.turn !== 'nobody');
           return (
             <>
@@ -125,10 +125,10 @@ function NextPanel({ next, open }: { next: Next; open: ReturnType<typeof tally> 
       title = t('papers', { n: a.docs.total - a.docs.done });
       text = a.send_by ? t(a.send_by < today ? 'send_late' : a.close_sure ? 'papers_text' : 'papers_text_about', { uni, day: f.day(a.send_by) }) : t('papers_text_no_day', { uni });
       icon = 'upload-simple';
-    } else if (kind === 'send') {
-      title = t('send');
+    } else if (kind === 'send' || kind === 'fields') {
+      title = 'fields' in next ? t('fields', { n: next.fields }) : t('send');
       text = a.send_by ? t(a.send_by < today ? 'send_late' : a.close_sure ? 'send_text' : 'send_text_about', { uni, day: f.day(a.send_by) }) : t('send_text_no_day', { uni });
-      icon = 'paper-plane-tilt';
+      icon = kind === 'send' ? 'paper-plane-tilt' : 'note-pencil';
     } else {
       title = t('wait');
       text = a.turn === 'staff' ? t('wait_staff', { uni }) : a.expected_on && a.expected_on >= today ? t('wait_uni', { uni, day: f.day(a.expected_on) }) : t('wait_uni_no_day', { uni });

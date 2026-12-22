@@ -127,7 +127,7 @@ function CertSheet({ old, onClose }: { old: Cert | null; onClose: () => void }) 
           options={Array.from({ length: x.max - x.min + 1 }, (_, i) => ({ value: String(x.min + i), label: scoreText(c.test as TestKey, x.min + i) }))}
         />
       ) : (
-        <NumberField label={t('score')} error={scoreError} hint={t(x.step === 1 ? 'range' : 'range_step', { min: x.min, max: x.max, step: x.step })} whole={x.step >= 1} value={c.score} onChange={(score) => change({ score })} />
+        <NumberField label={t('score')} error={scoreError} hint={t(x.step === 1 ? 'range' : 'range_step', { min: x.min, max: x.max, step: x.step })} value={c.score} onChange={(score) => change({ score })} />
       ))}
       {x && (
         <>

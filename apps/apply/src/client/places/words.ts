@@ -4,6 +4,7 @@ import { tashkentToday } from '../../shared/dates';
 import { yearlyUsd, type Check, type CheckState, type Evaluation, type Rates } from '../../shared/match';
 import { useFmt, useT } from '../context';
 import { places } from '../i18n/places';
+import { early } from './wish';
 
 /** A number and its word, a month and its year: not torn apart at the end of a line. */
 export const whole = (s: string) => s.replaceAll(' ', '\u00a0');
@@ -28,7 +29,8 @@ export function useWords(rates: Rates | undefined) {
   /** The days one may apply, and how long that is from today. */
   const door = (ev: Evaluation): { text: string; left?: string; days?: number } => {
     const c = ev.checks.find((x): x is Extract<Check, { key: 'deadline' }> => x.key === 'deadline')!;
-    if (!c.close) return { text: t(c.state === 'fail' ? 'closed_begun' : 'no_day') };
+    if (c.state !== 'fail' && early(ev)) return { text: t('too_early') };
+    if (!c.close) return { text: t(c.state === 'fail' ? 'closed_no_day' : 'no_day') };
     if (c.state === 'fail') return { text: t('closed', { day: f.day(c.close) }) };
     if (c.state === 'ask') return { text: t('still_open') };
     const day = f.day(c.close);
@@ -44,17 +46,22 @@ export function useWords(rates: Rates | undefined) {
     if (ev.verdict === 'hard') {
       const has = (key: Check['key'], state: CheckState) => ev.checks.some((c) => c.key === key && c.state === state);
       if (has('deadline', 'near')) return t('why_late');
-      if (ev.checks.some((c) => c.state === 'ask' && c.key !== 'deadline')) return t('why_ask');
+      if (has('contest', 'near')) return t('why_contest');
+      if (has('earned', 'ask')) return t('why_earned');
+      // A recommended day that has passed is no question; a closing day nobody knows is one.
+      if (ev.checks.some((c) => c.state === 'ask' && !(c.key === 'deadline' && c.close))) return t('why_ask');
       if (has('language', 'near')) return t('why_cert');
       return t(has('grade', 'near') ? 'why_grade' : has('budget', 'near') ? 'why_budget' : 'why_soft');
     }
     if (ev.fix) return t('need_test', { test: f.result(ev.fix.test, ev.fix.min) });
     // A certificate can be earned in months; what else is missing takes longer and is said first.
     const [c] = ev.checks.filter((x) => x.state === 'fail' && x.key !== 'deadline').sort((x, y) => Number(x.key === 'language') - Number(y.key === 'language'));
+    if (c?.key === 'women') return t('need_women');
     if (c?.key === 'education') return t(c.rule === 'foundation' ? 'need_foundation' : `need_${c.need}`);
     if (c?.key === 'grade') return t('need_grade', { n: f.num(c.need!, 1) });
     if (c?.key === 'years') return t('need_years', { n: c.need });
-    return c?.key === 'language' ? t('need_test', { test: f.result(c.needs[0].test, c.needs[0].min) }) : undefined;
+    if (c?.key !== 'language') return undefined;
+    return c.needs.length ? t('need_test', { test: f.result(c.needs[0].test, c.needs[0].min) }) : t('need_cert');
   };
   return { price, door, why };
 }

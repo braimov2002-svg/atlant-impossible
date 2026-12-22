@@ -168,7 +168,17 @@
         "currency": "EUR"
       },
       "docs": [],
-      "intakes": [],
+      "intakes": [
+        {
+          "term": "2027-02",
+          "open": null,
+          "close": "2026-12-31",
+          "docs_by": null,
+          "result": null,
+          "start": null,
+          "sure": true
+        }
+      ],
       "result_weeks": 4,
       "method": "portal",
       "apply_url": "https://constructor.university/admission-aid/application-information-undergraduate",

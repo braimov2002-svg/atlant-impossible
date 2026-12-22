@@ -183,7 +183,7 @@
       "fee": { "amount": 80000, "currency": "KRW" },
       "min_grade": null,
       "tests": [],
-      "tests_required": null,
+      "tests_required": true,
       "tests_note": {
         "uz": "Qaysi til sertifikati va necha ball kerakligi topilmadi. Hujjatlar ichida til sertifikati bor: aniq talabni qabul qo'llanmasidan qarang yoki admissiong@jbnu.ac.kr orqali so'rang. Ingliz tilida o'qish mumkinligini ham so'rang.",
         "ru": "Какой языковой сертификат и балл нужны, найти не удалось. Среди документов сертификат есть: точное требование смотрите в правилах приёма или спросите по адресу admissiong@jbnu.ac.kr. Уточните и то, можно ли учиться на английском.",

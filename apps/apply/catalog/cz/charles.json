@@ -1,0 +1,647 @@
+{
+  "slug": "charles",
+  "name": "Charles University",
+  "name_local": "Univerzita Karlova",
+  "country": "CZ",
+  "city": "Prague",
+  "kind": "",
+  "website": "https://cuni.cz/UKEN-1.html",
+  "aliases": [
+    "karl universiteti",
+    "karlov universiteti",
+    "karlov",
+    "charlz universiteti",
+    "charles",
+    "praga universiteti",
+    "praga karl universiteti",
+    "карл университети",
+    "карлов университет",
+    "карлов",
+    "карлов университети",
+    "прага университети",
+    "пражский университет",
+    "cuni",
+    "univerzita karlova",
+    "karlova",
+    "charles university in prague",
+    "ujop"
+  ],
+  "qs_rank": null,
+  "about": {
+    "uz": "Praga shahridagi universitet, ayrim fakultetlari Pilsen va Hradets-Kralove shaharlarida. Ingliz tilida tibbiyot, ijtimoiy fanlar, informatika va gumanitar yo'nalishlar bor.",
+    "ru": "Университет в Праге, часть факультетов находится в Пльзене и Градец-Кралове. На английском преподают медицину, социальные науки, информатику и гуманитарные науки.",
+    "en": "A university in Prague, with some faculties in Pilsen and Hradec Králové. It teaches medicine, social sciences, computer science and humanities in English."
+  },
+  "accept": {
+    "high": false,
+    "note": null
+  },
+  "sources": [
+    {
+      "url": "https://www.mff.cuni.cz/en/admissions/admission-requirements-for-bachelor-s-programmes-in-english/2027-2028",
+      "title": "Charles University, Faculty of Mathematics and Physics: Admission Requirements for Bachelor's Programmes in English (2027/2028)",
+      "official": true
+    },
+    {
+      "url": "https://www.mff.cuni.cz/en/admissions/admission-requirements-for-master-s-programmes-in-english/2027-2028",
+      "title": "Charles University, Faculty of Mathematics and Physics: Admission Requirements for Master's Programmes in English (2027/2028)",
+      "official": true
+    },
+    {
+      "url": "https://www.mff.cuni.cz/en/admissions/costs-and-dates",
+      "title": "Charles University, Faculty of Mathematics and Physics: Costs and Dates",
+      "official": true
+    },
+    {
+      "url": "https://fhs.cuni.cz/FHSENG-1659.html",
+      "title": "Charles University, Faculty of Humanities: Liberal Arts and Humanities",
+      "official": true
+    },
+    {
+      "url": "https://natur.cuni.cz/en/news/12534-applications-now-open-for-the-english-taught-science-bachelor-s-programme-combining-biology-chemistry-and-physics",
+      "title": "Charles University, Faculty of Science: Applications for the Science bachelor's programme",
+      "official": true
+    },
+    {
+      "url": "https://is.cuni.cz/studium/eng/prijimacky/index.php?do=info_fakulta&fak=11230",
+      "title": "Charles University admission portal: Faculty of Social Sciences (deadlines, fee, programmes)",
+      "official": true
+    },
+    {
+      "url": "https://ims.fsv.cuni.cz/en/academics/bachelors-degree-programmes/history-and-area-studies-full-time-study-english/tuition-fees",
+      "title": "Charles University, Faculty of Social Sciences: History and Area Studies, tuition fees",
+      "official": true
+    },
+    {
+      "url": "https://ims.fsv.cuni.cz/en/academics/masters-degree-programmes/master-area-studies-full-time-study-english/tuition-fees",
+      "title": "Charles University, Faculty of Social Sciences: Master in Area Studies, tuition fees",
+      "official": true
+    },
+    {
+      "url": "https://ims.fsv.cuni.cz/en/admissions/study-programmes/master-area-studies",
+      "title": "Charles University, Faculty of Social Sciences: Master in Area Studies, admissions",
+      "official": true
+    },
+    {
+      "url": "https://ims.fsv.cuni.cz/en/admissions/study-programmes/balkan-eurasian-and-central-european-studies",
+      "title": "Charles University, Faculty of Social Sciences: Balkan, Eurasian and Central European Studies",
+      "official": true
+    },
+    {
+      "url": "https://is.cuni.cz/studium/eng/prijimacky/index.php?do=info_fakulta&fak=11110",
+      "title": "Charles University admission portal: First Faculty of Medicine (tuition and deadline for 2027/2028)",
+      "official": true
+    },
+    {
+      "url": "https://en.lf1.cuni.cz/admission-20262027",
+      "title": "Charles University, First Faculty of Medicine: Admissions 2027/2028",
+      "official": true
+    },
+    {
+      "url": "https://en.lf1.cuni.cz/terms-of-entrance-interviews-period",
+      "title": "Charles University, First Faculty of Medicine: Terms of entrance interviews 2027/2028",
+      "official": true
+    },
+    {
+      "url": "https://en.lf1.cuni.cz/new-admitted-students",
+      "title": "Charles University, First Faculty of Medicine: Admitted students (assessment fee)",
+      "official": true
+    },
+    {
+      "url": "https://lfp.cuni.cz/en/faculty-of-medicine-in-pilsen/admission-procedure/",
+      "title": "Charles University, Faculty of Medicine in Pilsen: All you need to know to apply",
+      "official": true
+    },
+    {
+      "url": "https://www.lf2.cuni.cz/en/applicants/how-to-apply/partner-agency-information-site",
+      "title": "Charles University, Second Faculty of Medicine: Partner Agency Information Site (fees for 2027/2028)",
+      "official": true
+    },
+    {
+      "url": "https://www.lf2.cuni.cz/en/applicants/how-to-apply",
+      "title": "Charles University, Second Faculty of Medicine: How to apply",
+      "official": true
+    },
+    {
+      "url": "https://www.lf3.cuni.cz/3LFEN-14.html",
+      "title": "Charles University, Third Faculty of Medicine: General Medicine",
+      "official": true
+    },
+    {
+      "url": "https://www.lf3.cuni.cz/3LFEN-13.html",
+      "title": "Charles University, Third Faculty of Medicine: Entrance exam",
+      "official": true
+    },
+    {
+      "url": "https://www.lf3.cuni.cz/3LFEN-818-version1-nostrification_manual_eng.pdf",
+      "title": "Charles University, Third Faculty of Medicine: Assessment of foreign secondary education (PDF)",
+      "official": true
+    },
+    {
+      "url": "https://ujop.cuni.cz/UJOPEN-69.html",
+      "title": "Charles University, ÚJOP: Foundation Programmes in Czech",
+      "official": true
+    },
+    {
+      "url": "https://ujop.cuni.cz/UJOPEN-383.html",
+      "title": "Charles University, ÚJOP: FAQ (payment deadline, certificate)",
+      "official": true
+    },
+    {
+      "url": "https://ujop.cuni.cz/UJOPEN-224.html",
+      "title": "Charles University, ÚJOP: Terms of payment and cancellation",
+      "official": true
+    },
+    {
+      "url": "https://ujop.cuni.cz/UJOPEN-203.html",
+      "title": "Charles University, ÚJOP: Bachelor Degree in Information Technology for Free (in Czech)",
+      "official": true
+    },
+    {
+      "url": "https://ujop.cuni.cz/UJOPEN-202.html",
+      "title": "Charles University, ÚJOP: Bachelor Degree in Mathematics for Free (in Czech)",
+      "official": true
+    }
+  ],
+  "checked_at": "2026-12-22",
+  "programs": [
+    {
+      "code": "bachelor-en",
+      "level": "bachelor",
+      "name": {
+        "uz": "Bakalavr (ingliz tilida)",
+        "ru": "Бакалавриат (на английском)",
+        "en": "Bachelor's (in English)"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "it",
+        "science",
+        "humanities",
+        "social",
+        "business"
+      ],
+      "majors": [
+        "Computer Science",
+        "Science",
+        "Liberal Arts and Humanities",
+        "Social Sciences",
+        "Politics, Philosophy and Economics",
+        "Economics and Finance",
+        "History and Area Studies"
+      ],
+      "tuition": {
+        "min": 5000,
+        "max": 7500,
+        "currency": "EUR",
+        "per": "year",
+        "year": 2027
+      },
+      "months": null,
+      "fee": {
+        "amount": 1500,
+        "currency": "CZK"
+      },
+      "min_grade": null,
+      "tests": [
+        {
+          "test": "ielts",
+          "min": 6.5
+        },
+        {
+          "test": "toefl",
+          "min": 83
+        }
+      ],
+      "tests_required": true,
+      "tests_note": {
+        "uz": "IELTS 6.5 (har bir bo'lim kamida 6.0) yoki TOEFL iBT 83 — Social Sciences talabi, Cambridge B2 First 175 ham bo'ladi; maktabda kamida 2 yil ingliz tilida o'qiganlardan so'ralmaydi. Computer Science uchun IELTS 7.0 yoki Cambridge C1 Advanced kerak, o'rniga SAT yoki ACT ham bo'ladi. Boshqa yo'nalishlarning talabini o'z sahifasidan qarang.",
+        "ru": "IELTS 6.5 (каждая часть не ниже 6.0) или TOEFL iBT 83 — требование Social Sciences, подходит и Cambridge B2 First 175; с тех, кто минимум 2 года учился в школе на английском, его не требуют. На Computer Science нужен IELTS 7.0 или Cambridge C1 Advanced, вместо них подходит SAT или ACT. Для остальных смотрите страницу программы.",
+        "en": "IELTS 6.5 (each part 6.0 or more) or TOEFL iBT 83 is what Social Sciences asks for; Cambridge B2 First 175 also counts, and those who studied in English at school for at least 2 years are exempt. Computer Science needs IELTS 7.0 or Cambridge C1 Advanced; SAT or ACT can replace them. For the others see the programme page."
+      },
+      "school_years": null,
+      "funds": null,
+      "docs": [
+        {
+          "type": "school_diploma",
+          "required": true,
+          "apostille": "after",
+          "translate": [
+            "en",
+            "cs"
+          ],
+          "later": true,
+          "note": {
+            "uz": "Chexiyada tan olinishi kerak: nostrifikatsiya (umrbod amal qiladi) yoki fakultetning o'zi baholashi (faqat shu qabul uchun). Chex yoki ingliz tiliga sud tarjimoni tarjima qiladi. 11 yillik maktab yetarlimi, buni topmadik: fakultetdan so'rang.",
+            "ru": "Аттестат должны признать в Чехии: нострификация (действует бессрочно) или оценка самим факультетом (только для этого приёма). Перевод на чешский или английский делает судебный переводчик. Достаточно ли 11 классов, мы не нашли: спросите факультет.",
+            "en": "It must be recognised in Czechia: nostrification (valid for life) or assessment by the faculty itself (only for this admission). A court (sworn) translator translates it into Czech or English. We did not find whether 11 years of school is enough: ask the faculty."
+          }
+        },
+        {
+          "type": "language_cert",
+          "required": true
+        }
+      ],
+      "intakes": [
+        {
+          "term": "2027-10",
+          "open": null,
+          "close": "2027-02-28",
+          "docs_by": null,
+          "result": null,
+          "start": null,
+          "sure": true
+        },
+        {
+          "term": "2027-10",
+          "open": null,
+          "close": "2027-03-31",
+          "docs_by": null,
+          "result": null,
+          "start": null,
+          "sure": true
+        },
+        {
+          "term": "2027-10",
+          "open": null,
+          "close": "2027-04-30",
+          "docs_by": "2027-06-30",
+          "result": null,
+          "start": null,
+          "sure": true
+        }
+      ],
+      "result_weeks": null,
+      "method": "portal",
+      "apply_url": "https://is.cuni.cz/studium/eng/prijimacky/index.php",
+      "interview": "",
+      "scholarship": null,
+      "notes": {
+        "uz": "Narx va muddat fakultetga bog'liq. Science: faqat 28-fevralgacha, narxini topmadik. Liberal Arts and Humanities: 31-martgacha, yiliga 5 000 yevro, onlayn kirish imtihoni bor. Computer Science: 30-aprelgacha (hujjatlar 30-iyungacha), 7 500 yevro. Social Sciences fakulteti: 30-aprelgacha, lekin viza kerak bo'lganlarga 28-fevral tavsiya etiladi; 5 000–7 000 yevro (2026/27-yil narxi). Ariza to'lovi Computer Science'da 1 500, Social Sciences fakultetida 1 000 krona.",
+        "ru": "Цена и срок зависят от факультета. Science: только до 28 февраля, цену мы не нашли. Liberal Arts and Humanities: до 31 марта, 5 000 евро в год, есть онлайн-экзамен. Computer Science: до 30 апреля (документы до 30 июня), 7 500 евро. Факультет социальных наук: до 30 апреля, но тем, кому нужна виза, советуют 28 февраля; 5 000–7 000 евро (цена 2026/27). Сбор за заявку: Computer Science 1 500, факультет социальных наук 1 000 крон.",
+        "en": "Price and deadline depend on the faculty. Science: only until 28 February, we did not find the price. Liberal Arts and Humanities: until 31 March, 5,000 euros a year, with an online entrance exam. Computer Science: until 30 April (papers by 30 June), 7,500 euros. Faculty of Social Sciences: until 30 April, but 28 February is advised if you need a visa; 5,000–7,000 euros (2026/27 price). Application fee: Computer Science CZK 1,500, Faculty of Social Sciences CZK 1,000."
+      },
+      "confidence": "official"
+    },
+    {
+      "code": "medicine-en",
+      "level": "bachelor",
+      "name": {
+        "uz": "Tibbiyot va stomatologiya: Ikkinchi, Uchinchi va Pilsen fakultetlari (ingliz tilida)",
+        "ru": "Медицина и стоматология: Второй, Третий и Пльзеньский факультеты (на английском)",
+        "en": "Medicine and Dentistry: Second, Third and Pilsen faculties (in English)"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "health"
+      ],
+      "majors": [
+        "General Medicine",
+        "Dentistry"
+      ],
+      "tuition": {
+        "min": 390000,
+        "max": 440000,
+        "currency": "CZK",
+        "per": "year",
+        "year": 2027
+      },
+      "months": null,
+      "fee": {
+        "amount": 2500,
+        "currency": "CZK"
+      },
+      "min_grade": null,
+      "tests": [],
+      "tests_required": null,
+      "tests_note": {
+        "uz": "Ikkinchi tibbiyot fakultetida ingliz tili kirish imtihonida yoki hujjat orqali tekshiriladi. Uchinchi va Pilsen fakultetlarining til talabini topmadik: o'z sahifasidan qarang.",
+        "ru": "На Втором медицинском факультете английский проверяют на вступительном экзамене или по документам. Требований Третьего и Пльзеньского факультетов к языку мы не нашли: смотрите их страницы.",
+        "en": "The Second Faculty of Medicine checks English in the entrance exam or by documents. We did not find the language rules of the Third and Pilsen faculties: see their pages."
+      },
+      "school_years": null,
+      "funds": null,
+      "docs": [
+        {
+          "type": "school_diploma",
+          "required": true,
+          "apostille": "after",
+          "translate": [
+            "en",
+            "cs"
+          ],
+          "later": true,
+          "note": {
+            "uz": "Chexiyada tan olinishi kerak: nostrifikatsiya (umrbod amal qiladi) yoki fakultetning o'zi baholashi (faqat shu qabul uchun). Chex yoki ingliz tiliga sud tarjimoni tarjima qiladi. 11 yillik maktab yetarlimi, buni topmadik: fakultetdan so'rang.",
+            "ru": "Аттестат должны признать в Чехии: нострификация (действует бессрочно) или оценка самим факультетом (только для этого приёма). Перевод на чешский или английский делает судебный переводчик. Достаточно ли 11 классов, мы не нашли: спросите факультет.",
+            "en": "It must be recognised in Czechia: nostrification (valid for life) or assessment by the faculty itself (only for this admission). A court (sworn) translator translates it into Czech or English. We did not find whether 11 years of school is enough: ask the faculty."
+          }
+        }
+      ],
+      "intakes": [
+        {
+          "term": "2027-10",
+          "open": null,
+          "close": "2027-04-30",
+          "docs_by": null,
+          "result": null,
+          "start": null,
+          "sure": true
+        }
+      ],
+      "result_weeks": null,
+      "method": "portal",
+      "apply_url": "https://is.cuni.cz/studium/eng/prijimacky/index.php",
+      "interview": "",
+      "scholarship": null,
+      "notes": {
+        "uz": "Yillik narx (2027/28): Pilsenda tibbiyot 390 000, stomatologiya 410 000 krona; Ikkinchi va Uchinchi fakultetda tibbiyot 440 000 krona. Ariza to'lovi: Pilsen 990, Uchinchi 2 000, Ikkinchi 2 500 krona. Maktab hujjatini baholash Pilsen va Ikkinchi fakultetda 1 050 krona. Imtihon: Pilsen 26-may (zaxira 28-iyun), Uchinchi 28-may (zaxira 1-iyul), Ikkinchi odatda iyunda (biologiya, kimyo, fizika), chet eldagi hamkorlarda ham bo'ladi. Hradets-Kralovedagi fakultetning 2027-yil ma'lumotini topmadik.",
+        "ru": "Цена в год (2027/28): Пльзень — медицина 390 000, стоматология 410 000 крон; Второй и Третий факультеты — медицина 440 000 крон. Сбор за заявку: Пльзень 990, Третий 2 000, Второй 2 500 крон. Оценка школьного документа в Пльзене и на Втором факультете 1 050 крон. Экзамен: Пльзень 26 мая (запасной день 28 июня), Третий 28 мая (запасной 1 июля), Второй обычно в июне (биология, химия, физика), бывает и у партнёров за рубежом. Данных на 2027 год по факультету в Градец-Кралове мы не нашли.",
+        "en": "Price per year (2027/28): Pilsen, medicine CZK 390,000 and dentistry CZK 410,000; Second and Third faculties, medicine CZK 440,000. Application fee: Pilsen CZK 990, Third CZK 2,000, Second CZK 2,500. Assessment of the school certificate costs CZK 1,050 in Pilsen and at the Second Faculty. Exam: Pilsen 26 May (reserve 28 June), Third 28 May (reserve 1 July), Second usually in June (biology, chemistry, physics), also with partners abroad. We found no 2027 data for the faculty in Hradec Králové."
+      },
+      "confidence": "official"
+    },
+    {
+      "code": "medicine-first-faculty-en",
+      "level": "bachelor",
+      "name": {
+        "uz": "Tibbiyot va stomatologiya: Birinchi tibbiyot fakulteti (ingliz tilida)",
+        "ru": "Медицина и стоматология: Первый медицинский факультет (на английском)",
+        "en": "Medicine and Dentistry: First Faculty of Medicine (in English)"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "health"
+      ],
+      "majors": [
+        "General Medicine",
+        "Dentistry"
+      ],
+      "tuition": {
+        "min": 24250,
+        "max": 24250,
+        "currency": "EUR",
+        "per": "year",
+        "year": 2027
+      },
+      "months": null,
+      "fee": null,
+      "min_grade": null,
+      "tests": [],
+      "tests_required": false,
+      "tests_note": {
+        "uz": "Ingliz tili sertifikati shart emas: daraja kirish imtihonida tekshiriladi.",
+        "ru": "Сертификат по английскому не обязателен: уровень проверяют на вступительном экзамене.",
+        "en": "An English certificate is not needed: your level is checked in the entrance exam."
+      },
+      "school_years": null,
+      "funds": null,
+      "docs": [
+        {
+          "type": "school_diploma",
+          "required": true,
+          "apostille": "after",
+          "translate": [
+            "en",
+            "cs"
+          ],
+          "later": true,
+          "note": {
+            "uz": "Chexiyada tan olinishi kerak: nostrifikatsiya (umrbod amal qiladi) yoki fakultetning o'zi baholashi (faqat shu qabul uchun). Chex yoki ingliz tiliga sud tarjimoni tarjima qiladi. 11 yillik maktab yetarlimi, buni topmadik: fakultetdan so'rang.",
+            "ru": "Аттестат должны признать в Чехии: нострификация (действует бессрочно) или оценка самим факультетом (только для этого приёма). Перевод на чешский или английский делает судебный переводчик. Достаточно ли 11 классов, мы не нашли: спросите факультет.",
+            "en": "It must be recognised in Czechia: nostrification (valid for life) or assessment by the faculty itself (only for this admission). A court (sworn) translator translates it into Czech or English. We did not find whether 11 years of school is enough: ask the faculty."
+          }
+        }
+      ],
+      "intakes": [
+        {
+          "term": "2027-10",
+          "open": null,
+          "close": "2027-04-30",
+          "docs_by": null,
+          "result": null,
+          "start": null,
+          "sure": true
+        }
+      ],
+      "result_weeks": null,
+      "method": "portal",
+      "apply_url": "https://is.cuni.cz/studium/eng/prijimacky/index.php?do=info_fakulta&fak=11110",
+      "interview": "yes",
+      "scholarship": null,
+      "notes": {
+        "uz": "Tibbiyot ham, stomatologiya ham yiliga 24 250 yevro (2027/28), har biriga alohida ariza topshiriladi. Imtihon Pragada 2027-yil may oxirida, suhbat 1–18-iyunda, zaxira kunlari 21–25-iyun. Fakultet arizani ochib, pul to'lashdan oldin uning vakiliga yozishni so'raydi: imtihon kuni va joyini vakil tasdiqlaydi. Maktab hujjatini baholash 990 krona. Ariza to'lovi miqdorini topmadik.",
+        "ru": "И медицина, и стоматология стоят 24 250 евро в год (2027/28), на каждую подают отдельную заявку. Экзамен в Праге в конце мая 2027 года, собеседование 1–18 июня, запасные дни 21–25 июня. Факультет просит написать его представителю до создания заявки и оплаты: он подтверждает день и место экзамена. Оценка школьного документа 990 крон. Размер сбора за заявку мы не нашли.",
+        "en": "Medicine and dentistry both cost 24,250 euros a year (2027/28), with a separate application for each. The exam is in Prague at the end of May 2027, interviews on 1–18 June, reserve days 21–25 June. The faculty asks you to write to its representative before you create the application and pay: the representative confirms the day and place of the exam. Assessment of the school certificate costs CZK 990. We did not find the application fee."
+      },
+      "confidence": "official"
+    },
+    {
+      "code": "master-en",
+      "level": "master",
+      "name": {
+        "uz": "Magistratura (ingliz tilida)",
+        "ru": "Магистратура (на английском)",
+        "en": "Master's (in English)"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "it",
+        "social"
+      ],
+      "majors": [
+        "Computer Science",
+        "Area Studies",
+        "Balkan, Eurasian and Central European Studies"
+      ],
+      "tuition": {
+        "min": 7000,
+        "max": 7500,
+        "currency": "EUR",
+        "per": "year"
+      },
+      "months": null,
+      "fee": {
+        "amount": 1500,
+        "currency": "CZK"
+      },
+      "min_grade": null,
+      "tests": [
+        {
+          "test": "ielts",
+          "min": 6.5
+        },
+        {
+          "test": "toefl",
+          "min": 83
+        }
+      ],
+      "tests_required": true,
+      "tests_note": {
+        "uz": "IELTS 6.5 (har bir bo'lim kamida 6.0) yoki TOEFL iBT 83 (har bir bo'lim kamida 20) — Area Studies talabi, Cambridge B2 First 175 ham bo'ladi. Computer Science uchun IELTS 7.0, Duolingo 130 yoki TOEFL iBT 5.5 (yangi 1–6 shkala) kerak, sertifikat 2 yildan eski bo'lmasin.",
+        "ru": "IELTS 6.5 (каждая часть не ниже 6.0) или TOEFL iBT 83 (каждая часть не ниже 20) — требование Area Studies, подходит и Cambridge B2 First 175. На Computer Science нужен IELTS 7.0, Duolingo 130 или TOEFL iBT 5.5 (новая шкала 1–6), сертификат не старше 2 лет.",
+        "en": "IELTS 6.5 (each part 6.0 or more) or TOEFL iBT 83 (each part 20 or more) is what Area Studies asks for; Cambridge B2 First 175 also counts. Computer Science needs IELTS 7.0, Duolingo 130 or TOEFL iBT 5.5 (new 1–6 scale), not older than 2 years."
+      },
+      "school_years": null,
+      "funds": null,
+      "docs": [
+        {
+          "type": "uni_diploma",
+          "required": true,
+          "apostille": "after",
+          "translate": [
+            "en",
+            "cs"
+          ],
+          "original": "after",
+          "note": {
+            "uz": "Hali bitirmagan bo'lsangiz, Area Studies universitetdan ma'lumotnomani ham oladi. Computer Science tasdiqlangan qog'oz nusxani pochta orqali 30-iyungacha, kechi bilan 30-sentabrgacha so'raydi. Diplom Chexiyada tan olinishi kerak.",
+            "ru": "Если вы ещё не закончили, Area Studies принимает справку из университета. Computer Science просит прислать заверенную бумажную копию по почте до 30 июня, крайний срок 30 сентября. Диплом должны признать в Чехии.",
+            "en": "If you have not graduated yet, Area Studies accepts a confirmation from your university. Computer Science wants a certified paper copy by post by 30 June, 30 September at the latest. The diploma must be recognised in Czechia."
+          }
+        },
+        {
+          "type": "uni_transcript",
+          "required": true,
+          "translate": [
+            "en",
+            "cs"
+          ]
+        },
+        {
+          "type": "language_cert",
+          "required": true
+        },
+        {
+          "type": "cv",
+          "required": false,
+          "note": {
+            "uz": "Area Studies uchun shart. Boshqa yo'nalishda kerakmi, sahifasidan qarang.",
+            "ru": "Обязательно для Area Studies. Нужно ли на других программах, смотрите на их страницах.",
+            "en": "Compulsory for Area Studies. For the other programmes, see their pages."
+          }
+        },
+        {
+          "type": "motivation",
+          "required": false,
+          "note": {
+            "uz": "Area Studies uchun shart. Boshqa yo'nalishda kerakmi, sahifasidan qarang.",
+            "ru": "Обязательно для Area Studies. Нужно ли на других программах, смотрите на их страницах.",
+            "en": "Compulsory for Area Studies. For the other programmes, see their pages."
+          }
+        },
+        {
+          "type": "recommendation",
+          "required": false,
+          "note": {
+            "uz": "Area Studies uchun ikkita tavsiyanoma shart: birinchisi.",
+            "ru": "Для Area Studies обязательны две рекомендации: первая.",
+            "en": "Area Studies needs two references: the first one."
+          }
+        },
+        {
+          "type": "recommendation",
+          "required": false,
+          "note": {
+            "uz": "Area Studies uchun ikkita tavsiyanoma shart: ikkinchisi.",
+            "ru": "Для Area Studies обязательны две рекомендации: вторая.",
+            "en": "Area Studies needs two references: the second one."
+          }
+        }
+      ],
+      "intakes": [
+        {
+          "term": "2027-10",
+          "open": null,
+          "close": "2027-02-28",
+          "docs_by": null,
+          "result": null,
+          "start": null,
+          "sure": true
+        },
+        {
+          "term": "2027-10",
+          "open": null,
+          "close": "2027-04-30",
+          "docs_by": "2027-06-30",
+          "result": null,
+          "start": null,
+          "sure": true
+        }
+      ],
+      "result_weeks": null,
+      "method": "portal",
+      "apply_url": "https://is.cuni.cz/studium/eng/prijimacky/index.php",
+      "interview": "",
+      "scholarship": null,
+      "notes": {
+        "uz": "Faqat biz tekshirgan yo'nalishlar, Yevropa Ittifoqidan tashqaridagilar uchun yillik narx: Computer Science 7 500 yevro (2027/28), Area Studies hamda Balkan, Eurasian and Central European Studies 7 000 yevro. Oxirgi muddat hammasida 30-aprel, lekin viza kerak bo'lganlarga erta topshirish tavsiya etiladi, Social Sciences fakultetida 28-fevralgacha. Computer Science uy vazifasi ham beradi: 31-maygacha. Ariza to'lovi Computer Science'da 1 500, Social Sciences fakultetida 1 000 krona.",
+        "ru": "Только программы, которые мы проверили; цена в год для граждан стран вне ЕС: Computer Science 7 500 евро (2027/28), Area Studies и Balkan, Eurasian and Central European Studies 7 000 евро. Последний срок везде 30 апреля, но тем, кому нужна виза, советуют подавать раньше, на факультете социальных наук до 28 февраля. На Computer Science есть ещё домашнее задание: до 31 мая. Сбор за заявку: Computer Science 1 500, факультет социальных наук 1 000 крон.",
+        "en": "Only the programmes we checked; price per year for citizens of non-EU countries: Computer Science 7,500 euros (2027/28), Area Studies and Balkan, Eurasian and Central European Studies 7,000 euros. The last day is 30 April everywhere, but those who need a visa are advised to apply earlier, at the Faculty of Social Sciences by 28 February. Computer Science also sets a take-home assignment, due 31 May. Application fee: Computer Science CZK 1,500, Faculty of Social Sciences CZK 1,000."
+      },
+      "confidence": "official"
+    },
+    {
+      "code": "foundation-cs",
+      "level": "foundation",
+      "name": {
+        "uz": "Tayyorlov dasturi chex tilida (ÚJOP)",
+        "ru": "Подготовительная программа на чешском (ÚJOP)",
+        "en": "Foundation programme in Czech (ÚJOP)"
+      },
+      "teach": [
+        "cs"
+      ],
+      "fields": [],
+      "tuition": {
+        "min": 5350,
+        "max": 7400,
+        "currency": "EUR",
+        "per": "total",
+        "year": 2027
+      },
+      "months": null,
+      "fee": {
+        "amount": 0,
+        "currency": "CZK"
+      },
+      "min_grade": null,
+      "tests": [],
+      "tests_required": null,
+      "tests_note": null,
+      "school_years": null,
+      "funds": null,
+      "docs": [],
+      "intakes": [
+        {
+          "term": "2027-09",
+          "open": null,
+          "close": "2027-05-31",
+          "docs_by": null,
+          "result": null,
+          "start": null,
+          "sure": true
+        }
+      ],
+      "result_weeks": null,
+      "method": "portal",
+      "apply_url": "https://ujop.cuni.cz/UJOPEN-69.html",
+      "interview": "",
+      "scholarship": null,
+      "notes": {
+        "uz": "Uch trimestr. Natural Science COMPLEX (Praga, haftasiga 35 soat) 7 400 yevro, Economics, Business and Management COMPLEX (Podebradi) 7 300, Natural Science PROGRESS (Praga, 25 soat) 5 350 yevro. 31-may — to'lov muddati: joy pul to'langach band bo'ladi, 5% i qaytarilmaydi. Viza hujjatlarida yordam berishadi. Yakuniy sertifikatni Chexiyadagi 80 dan ortiq fakultet chex tili imtihoni o'rniga oladi. Keyin chex tilida bepul o'qish mumkin (masalan, IT yoki matematika). Hujjatlar ro'yxati va boshlang'ich darajani topmadik: so'rang.",
+        "ru": "Три триместра. Natural Science COMPLEX (Прага, 35 часов в неделю) 7 400 евро, Economics, Business and Management COMPLEX (Подебрады) 7 300, Natural Science PROGRESS (Прага, 25 часов) 5 350 евро. 31 мая — срок оплаты: место закрепляют после неё, 5% не возвращают. С документами на визу помогают. Итоговый сертификат более 80 факультетов Чехии принимают вместо экзамена по чешскому. Потом можно учиться на чешском бесплатно (например, IT или математика). Список документов и начальный уровень мы не нашли: уточните.",
+        "en": "Three trimesters. Natural Science COMPLEX (Prague, 35 hours a week) 7,400 euros, Economics, Business and Management COMPLEX (Poděbrady) 7,300, Natural Science PROGRESS (Prague, 25 hours) 5,350 euros. 31 May is the payment deadline: your place is kept once you pay, and 5% is not refunded. They help with visa papers. More than 80 faculties in Czechia accept the final certificate instead of a Czech exam. After that you can study in Czech for free (for example IT or mathematics). We did not find the list of documents or the starting level: ask."
+      },
+      "confidence": "official"
+    }
+  ]
+}

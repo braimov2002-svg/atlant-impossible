@@ -98,23 +98,16 @@
       "fields": [
         "business",
         "it",
-        "engineering",
         "science",
         "humanities",
         "social",
-        "education",
-        "health",
-        "design"
+        "education"
       ],
       "majors": [
         "Arts and Sciences",
         "Commerce",
-        "Schulich School of Business",
         "Computer Science",
-        "Engineering (Lassonde)",
-        "Design",
-        "Education",
-        "Nursing"
+        "Education"
       ],
       "tuition": {
         "min": 41526,
@@ -174,6 +167,330 @@
         "uz": "President's International Scholarship of Excellence: yiliga 45 000 Kanada dollari, 4 yilgacha. Stipendiya arizasi 2027-yil 26-yanvargacha; York universitetga arizani 19-yanvargacha topshirishni maslahat beradi. Ilmiy yo'nalishlar uchun York Science Scholars Award: 10 000 Kanada dollari, ariza 20-fevralgacha.",
         "ru": "President's International Scholarship of Excellence: 45 000 канадских долларов в год, до 4 лет. Заявка на стипендию до 26 января 2027 года; заявку в университет York советует подать до 19 января. Для естественных наук York Science Scholars Award: 10 000 канадских долларов, заявка до 20 февраля.",
         "en": "President's International Scholarship of Excellence: CAD 45,000 a year for up to 4 years. The scholarship application is due by 26 January 2027; York advises applying to the university by 19 January. For science programmes the York Science Scholars Award: CAD 10,000, apply by 20 February."
+      },
+      "notes": {
+        "uz": "Narx ikki semestr uchun, majburiy yig'imlari bilan (2026–27); tibbiy sug'urta (UHIP) alohida. Xorijliklar arizani Yorkning o'z saytida topshiradi, san'at maktabining (AMPD) ba'zi yo'nalishlariga esa faqat OUAC orqali. 24-mart — xorijliklar uchun umumiy oxirgi muddat. Ertaroq: Schulich (BBA) va muhandislik (Lassonde) 15-yanvar, AMPD 5-fevral; ko'p yo'nalishlar qo'shimcha hujjatlarni ham 5-fevralgacha so'raydi. O'qish ruxsatnomasi (study permit) uchun o'qish va yo'l pulidan tashqari yashash uchun 23 448 Kanada dollari ko'rsatiladi. O'zbekistonliklardan o'rta ta'lim attestati so'raladi.",
+        "ru": "Цена за два семестра с обязательными сборами (2026–27); медстраховка (UHIP) отдельно. Иностранцы подают заявку на сайте York, на некоторые программы школы искусств (AMPD) — только через OUAC. 24 марта — общий последний срок для иностранцев. Раньше: Schulich (BBA) и инженерия (Lassonde) — 15 января, AMPD — 5 февраля; многие программы просят к 5 февраля и дополнительные материалы. Для разрешения на учёбу (study permit) кроме денег на обучение и дорогу показывают 23 448 канадских долларов на жизнь. От поступающих из Узбекистана просят аттестат о среднем образовании.",
+        "en": "The price is for two semesters with compulsory fees (2026–27); the health plan (UHIP) is extra. International students apply on York's own site, for some programmes of the arts school (AMPD) only through OUAC. 24 March is the general deadline for international students. Earlier: Schulich (BBA) and engineering (Lassonde) 15 January, AMPD 5 February; many programmes also want extra materials by 5 February. For the study permit you show CAD 23,448 for living, on top of the money for tuition and travel. Applicants from Uzbekistan are asked for the certificate of secondary education."
+      },
+      "confidence": "official"
+    },
+    {
+      "code": "bachelor-en-schulich",
+      "level": "bachelor",
+      "name": {
+        "uz": "Bakalavr: Schulich biznes maktabi (ingliz tilida)",
+        "ru": "Бакалавриат: бизнес-школа Schulich (на английском)",
+        "en": "Bachelor's: Schulich School of Business (in English)"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "business"
+      ],
+      "majors": [
+        "Schulich School of Business"
+      ],
+      "tuition": {
+        "min": 41526,
+        "max": 49727,
+        "currency": "CAD",
+        "per": "year",
+        "year": 2026
+      },
+      "months": null,
+      "fee": {
+        "amount": 140,
+        "currency": "CAD"
+      },
+      "min_grade": null,
+      "tests": [
+        {
+          "test": "ielts",
+          "min": 7
+        },
+        {
+          "test": "duolingo",
+          "min": 130
+        }
+      ],
+      "tests_required": true,
+      "tests_note": {
+        "uz": "Schulich biznes maktabi va hamshiralik (Nursing) uchun IELTS 7.0 yoki Duolingo 130. General IELTS olinmaydi, natija 2 yil amal qiladi.",
+        "ru": "Для бизнес-школы Schulich и Nursing (сестринское дело) нужен IELTS 7.0 или Duolingo 130. General IELTS не принимают, результат действует 2 года.",
+        "en": "The Schulich business school and Nursing need IELTS 7.0 or Duolingo 130. General IELTS is not accepted; scores are valid for 2 years."
+      },
+      "school_years": null,
+      "funds": {
+        "amount": 23448,
+        "currency": "CAD"
+      },
+      "docs": [],
+      "intakes": [
+        {
+          "term": "2027-09",
+          "open": null,
+          "close": "2027-01-15",
+          "docs_by": null,
+          "result": null,
+          "start": null,
+          "sure": true
+        }
+      ],
+      "result_weeks": null,
+      "method": "portal",
+      "apply_url": "https://futurestudents.yorku.ca/requirements/apply",
+      "interview": "",
+      "scholarship": {
+        "uz": "President's International Scholarship of Excellence: yiliga 45 000 Kanada dollari, 4 yilgacha. Stipendiya arizasi 2027-yil 26-yanvargacha; York universitetga arizani 19-yanvargacha topshirishni maslahat beradi.",
+        "ru": "President's International Scholarship of Excellence: 45 000 канадских долларов в год, до 4 лет. Заявка на стипендию до 26 января 2027 года; заявку в университет York советует подать до 19 января.",
+        "en": "President's International Scholarship of Excellence: CAD 45,000 a year for up to 4 years. The scholarship application is due by 26 January 2027; York advises applying to the university by 19 January."
+      },
+      "notes": {
+        "uz": "Narx ikki semestr uchun, majburiy yig'imlari bilan (2026–27); tibbiy sug'urta (UHIP) alohida. Ertaroq: Schulich (BBA) va muhandislik (Lassonde) 15-yanvar, AMPD 5-fevral; ko'p yo'nalishlar qo'shimcha hujjatlarni ham 5-fevralgacha so'raydi. O'qish ruxsatnomasi (study permit) uchun o'qish va yo'l pulidan tashqari yashash uchun 23 448 Kanada dollari ko'rsatiladi. O'zbekistonliklardan o'rta ta'lim attestati so'raladi.",
+        "ru": "Цена за два семестра с обязательными сборами (2026–27); медстраховка (UHIP) отдельно. Раньше: Schulich (BBA) и инженерия (Lassonde) — 15 января, AMPD — 5 февраля; многие программы просят к 5 февраля и дополнительные материалы. Для разрешения на учёбу (study permit) кроме денег на обучение и дорогу показывают 23 448 канадских долларов на жизнь. От поступающих из Узбекистана просят аттестат о среднем образовании.",
+        "en": "The price is for two semesters with compulsory fees (2026–27); the health plan (UHIP) is extra. Earlier: Schulich (BBA) and engineering (Lassonde) 15 January, AMPD 5 February; many programmes also want extra materials by 5 February. For the study permit you show CAD 23,448 for living, on top of the money for tuition and travel. Applicants from Uzbekistan are asked for the certificate of secondary education."
+      },
+      "confidence": "official"
+    },
+    {
+      "code": "bachelor-en-lassonde",
+      "level": "bachelor",
+      "name": {
+        "uz": "Bakalavr: Lassonde muhandislik maktabi (ingliz tilida)",
+        "ru": "Бакалавриат: инженерная школа Lassonde (на английском)",
+        "en": "Bachelor's: Lassonde School of Engineering (in English)"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "engineering"
+      ],
+      "majors": [
+        "Engineering (Lassonde)"
+      ],
+      "tuition": {
+        "min": 41526,
+        "max": 49727,
+        "currency": "CAD",
+        "per": "year",
+        "year": 2026
+      },
+      "months": null,
+      "fee": {
+        "amount": 140,
+        "currency": "CAD"
+      },
+      "min_grade": null,
+      "tests": [
+        {
+          "test": "ielts",
+          "min": 6.5
+        },
+        {
+          "test": "toefl",
+          "min": 88
+        },
+        {
+          "test": "duolingo",
+          "min": 120
+        }
+      ],
+      "tests_required": true,
+      "tests_note": {
+        "uz": "2026-yil yanvaridan boshlab topshirilgan TOEFL yangi shkalada 4.5. Muhandislikda (Lassonde) IELTSning hech bir bo'limi 6.0 dan past bo'lmasin. General IELTS olinmaydi, natija 2 yil amal qiladi.",
+        "ru": "TOEFL, сданный с января 2026 года, по новой шкале 4.5. В инженерии (Lassonde) ни одна часть IELTS не ниже 6.0. General IELTS не принимают, результат действует 2 года.",
+        "en": "TOEFL taken from January 2026: 4.5 on the new scale. For engineering (Lassonde) no IELTS band below 6.0. General IELTS is not accepted; scores are valid for 2 years."
+      },
+      "school_years": null,
+      "funds": {
+        "amount": 23448,
+        "currency": "CAD"
+      },
+      "docs": [],
+      "intakes": [
+        {
+          "term": "2027-09",
+          "open": null,
+          "close": "2027-01-15",
+          "docs_by": null,
+          "result": null,
+          "start": null,
+          "sure": true
+        }
+      ],
+      "result_weeks": null,
+      "method": "portal",
+      "apply_url": "https://futurestudents.yorku.ca/requirements/apply",
+      "interview": "",
+      "scholarship": {
+        "uz": "President's International Scholarship of Excellence: yiliga 45 000 Kanada dollari, 4 yilgacha. Stipendiya arizasi 2027-yil 26-yanvargacha; York universitetga arizani 19-yanvargacha topshirishni maslahat beradi.",
+        "ru": "President's International Scholarship of Excellence: 45 000 канадских долларов в год, до 4 лет. Заявка на стипендию до 26 января 2027 года; заявку в университет York советует подать до 19 января.",
+        "en": "President's International Scholarship of Excellence: CAD 45,000 a year for up to 4 years. The scholarship application is due by 26 January 2027; York advises applying to the university by 19 January."
+      },
+      "notes": {
+        "uz": "Narx ikki semestr uchun, majburiy yig'imlari bilan (2026–27); tibbiy sug'urta (UHIP) alohida. Ertaroq: Schulich (BBA) va muhandislik (Lassonde) 15-yanvar, AMPD 5-fevral; ko'p yo'nalishlar qo'shimcha hujjatlarni ham 5-fevralgacha so'raydi. O'qish ruxsatnomasi (study permit) uchun o'qish va yo'l pulidan tashqari yashash uchun 23 448 Kanada dollari ko'rsatiladi. O'zbekistonliklardan o'rta ta'lim attestati so'raladi.",
+        "ru": "Цена за два семестра с обязательными сборами (2026–27); медстраховка (UHIP) отдельно. Раньше: Schulich (BBA) и инженерия (Lassonde) — 15 января, AMPD — 5 февраля; многие программы просят к 5 февраля и дополнительные материалы. Для разрешения на учёбу (study permit) кроме денег на обучение и дорогу показывают 23 448 канадских долларов на жизнь. От поступающих из Узбекистана просят аттестат о среднем образовании.",
+        "en": "The price is for two semesters with compulsory fees (2026–27); the health plan (UHIP) is extra. Earlier: Schulich (BBA) and engineering (Lassonde) 15 January, AMPD 5 February; many programmes also want extra materials by 5 February. For the study permit you show CAD 23,448 for living, on top of the money for tuition and travel. Applicants from Uzbekistan are asked for the certificate of secondary education."
+      },
+      "confidence": "official"
+    },
+    {
+      "code": "bachelor-en-ampd",
+      "level": "bachelor",
+      "name": {
+        "uz": "Bakalavr: san'at va dizayn, AMPD (ingliz tilida)",
+        "ru": "Бакалавриат: искусство и дизайн, AMPD (на английском)",
+        "en": "Bachelor's: arts and design, AMPD (in English)"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "design"
+      ],
+      "majors": [
+        "Design"
+      ],
+      "tuition": {
+        "min": 41526,
+        "max": 49727,
+        "currency": "CAD",
+        "per": "year",
+        "year": 2026
+      },
+      "months": null,
+      "fee": {
+        "amount": 140,
+        "currency": "CAD"
+      },
+      "min_grade": null,
+      "tests": [
+        {
+          "test": "ielts",
+          "min": 6.5
+        },
+        {
+          "test": "toefl",
+          "min": 88
+        },
+        {
+          "test": "duolingo",
+          "min": 120
+        }
+      ],
+      "tests_required": true,
+      "tests_note": {
+        "uz": "2026-yil yanvaridan boshlab topshirilgan TOEFL yangi shkalada 4.5. General IELTS olinmaydi, natija 2 yil amal qiladi.",
+        "ru": "TOEFL, сданный с января 2026 года, по новой шкале 4.5. General IELTS не принимают, результат действует 2 года.",
+        "en": "TOEFL taken from January 2026: 4.5 on the new scale. General IELTS is not accepted; scores are valid for 2 years."
+      },
+      "school_years": null,
+      "funds": {
+        "amount": 23448,
+        "currency": "CAD"
+      },
+      "docs": [],
+      "intakes": [
+        {
+          "term": "2027-09",
+          "open": null,
+          "close": "2027-02-05",
+          "docs_by": null,
+          "result": null,
+          "start": null,
+          "sure": true
+        }
+      ],
+      "result_weeks": null,
+      "method": "portal",
+      "apply_url": "https://futurestudents.yorku.ca/requirements/apply",
+      "interview": "",
+      "scholarship": {
+        "uz": "President's International Scholarship of Excellence: yiliga 45 000 Kanada dollari, 4 yilgacha. Stipendiya arizasi 2027-yil 26-yanvargacha; York universitetga arizani 19-yanvargacha topshirishni maslahat beradi.",
+        "ru": "President's International Scholarship of Excellence: 45 000 канадских долларов в год, до 4 лет. Заявка на стипендию до 26 января 2027 года; заявку в университет York советует подать до 19 января.",
+        "en": "President's International Scholarship of Excellence: CAD 45,000 a year for up to 4 years. The scholarship application is due by 26 January 2027; York advises applying to the university by 19 January."
+      },
+      "notes": {
+        "uz": "Narx ikki semestr uchun, majburiy yig'imlari bilan (2026–27); tibbiy sug'urta (UHIP) alohida. Xorijliklar arizani Yorkning o'z saytida topshiradi, san'at maktabining (AMPD) ba'zi yo'nalishlariga esa faqat OUAC orqali. Ertaroq: Schulich (BBA) va muhandislik (Lassonde) 15-yanvar, AMPD 5-fevral; ko'p yo'nalishlar qo'shimcha hujjatlarni ham 5-fevralgacha so'raydi. O'qish ruxsatnomasi (study permit) uchun o'qish va yo'l pulidan tashqari yashash uchun 23 448 Kanada dollari ko'rsatiladi. O'zbekistonliklardan o'rta ta'lim attestati so'raladi.",
+        "ru": "Цена за два семестра с обязательными сборами (2026–27); медстраховка (UHIP) отдельно. Иностранцы подают заявку на сайте York, на некоторые программы школы искусств (AMPD) — только через OUAC. Раньше: Schulich (BBA) и инженерия (Lassonde) — 15 января, AMPD — 5 февраля; многие программы просят к 5 февраля и дополнительные материалы. Для разрешения на учёбу (study permit) кроме денег на обучение и дорогу показывают 23 448 канадских долларов на жизнь. От поступающих из Узбекистана просят аттестат о среднем образовании.",
+        "en": "The price is for two semesters with compulsory fees (2026–27); the health plan (UHIP) is extra. International students apply on York's own site, for some programmes of the arts school (AMPD) only through OUAC. Earlier: Schulich (BBA) and engineering (Lassonde) 15 January, AMPD 5 February; many programmes also want extra materials by 5 February. For the study permit you show CAD 23,448 for living, on top of the money for tuition and travel. Applicants from Uzbekistan are asked for the certificate of secondary education."
+      },
+      "confidence": "official"
+    },
+    {
+      "code": "bachelor-en-nursing",
+      "level": "bachelor",
+      "name": {
+        "uz": "Bakalavr: hamshiralik (ingliz tilida)",
+        "ru": "Бакалавриат: сестринское дело (на английском)",
+        "en": "Bachelor's: Nursing (in English)"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "health"
+      ],
+      "majors": [
+        "Nursing"
+      ],
+      "tuition": {
+        "min": 41526,
+        "max": 49727,
+        "currency": "CAD",
+        "per": "year",
+        "year": 2026
+      },
+      "months": null,
+      "fee": {
+        "amount": 140,
+        "currency": "CAD"
+      },
+      "min_grade": null,
+      "tests": [
+        {
+          "test": "ielts",
+          "min": 7
+        },
+        {
+          "test": "duolingo",
+          "min": 130
+        }
+      ],
+      "tests_required": true,
+      "tests_note": {
+        "uz": "Schulich biznes maktabi va hamshiralik (Nursing) uchun IELTS 7.0 yoki Duolingo 130. General IELTS olinmaydi, natija 2 yil amal qiladi.",
+        "ru": "Для бизнес-школы Schulich и Nursing (сестринское дело) нужен IELTS 7.0 или Duolingo 130. General IELTS не принимают, результат действует 2 года.",
+        "en": "The Schulich business school and Nursing need IELTS 7.0 or Duolingo 130. General IELTS is not accepted; scores are valid for 2 years."
+      },
+      "school_years": null,
+      "funds": {
+        "amount": 23448,
+        "currency": "CAD"
+      },
+      "docs": [],
+      "intakes": [
+        {
+          "term": "2027-09",
+          "open": null,
+          "close": "2027-03-24",
+          "docs_by": null,
+          "result": null,
+          "start": null,
+          "sure": true
+        }
+      ],
+      "result_weeks": null,
+      "method": "portal",
+      "apply_url": "https://futurestudents.yorku.ca/requirements/apply",
+      "interview": "",
+      "scholarship": {
+        "uz": "President's International Scholarship of Excellence: yiliga 45 000 Kanada dollari, 4 yilgacha. Stipendiya arizasi 2027-yil 26-yanvargacha; York universitetga arizani 19-yanvargacha topshirishni maslahat beradi.",
+        "ru": "President's International Scholarship of Excellence: 45 000 канадских долларов в год, до 4 лет. Заявка на стипендию до 26 января 2027 года; заявку в университет York советует подать до 19 января.",
+        "en": "President's International Scholarship of Excellence: CAD 45,000 a year for up to 4 years. The scholarship application is due by 26 January 2027; York advises applying to the university by 19 January."
       },
       "notes": {
         "uz": "Narx ikki semestr uchun, majburiy yig'imlari bilan (2026–27); tibbiy sug'urta (UHIP) alohida. Xorijliklar arizani Yorkning o'z saytida topshiradi, san'at maktabining (AMPD) ba'zi yo'nalishlariga esa faqat OUAC orqali. 24-mart — xorijliklar uchun umumiy oxirgi muddat. Ertaroq: Schulich (BBA) va muhandislik (Lassonde) 15-yanvar, AMPD 5-fevral; ko'p yo'nalishlar qo'shimcha hujjatlarni ham 5-fevralgacha so'raydi. O'qish ruxsatnomasi (study permit) uchun o'qish va yo'l pulidan tashqari yashash uchun 23 448 Kanada dollari ko'rsatiladi. O'zbekistonliklardan o'rta ta'lim attestati so'raladi.",

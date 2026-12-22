@@ -5,11 +5,11 @@ export const places = dict({
   // --- the answer over the list; in headlines a number and its «ta» stay on one line
   can: ['{total}\u00a0ta universitetdan {n}\u00a0tasiga topshira olasiz', 'Вы можете подать заявку в\u00a0{n}\u00a0из\u00a0{total} {total:университета|университетов|университетов}', 'You can apply to {n}\u00a0of\u00a0{total} universities'],
   can_saved: ['Saqlagan {total}\u00a0ta universitetingizdan {n}\u00a0tasiga topshira olasiz', 'Вы можете подать заявку в\u00a0{n}\u00a0из\u00a0{total}\u00a0{total:сохранённого университета|сохранённых университетов|сохранённых университетов}', 'You can apply to {n}\u00a0of\u00a0{total}\u00a0saved {total:university|universities}'],
-  can_wait: ['Sizga mos {n}\u00a0ta universitetda qabul hozir yopiq', 'В {n}\u00a0{n:подходящем|подходящих|подходящих} вам {n:университете|университетах|университетах} приём сейчас закрыт', '{n}\u00a0{n:university fits|universities fit} you, but applications are closed now'],
+  can_wait: ['Sizga mos {n}\u00a0ta universitetda keyingi qabulni kutish kerak', 'В {n}\u00a0{n:подходящем|подходящих|подходящих} вам {n:университете|университетах|университетах} нужно дождаться следующего набора', '{n}\u00a0{n:university fits|universities fit} you: you have to wait for the next intake'],
   can_none: ['Hozircha sizga mos universitet topilmadi', 'Пока нет университета, который вам подходит', 'No university fits you yet'],
   can_none_few: ['Bu universitetlarning hech biri hozircha sizga mos emas', 'Ни один из этих университетов вам пока не подходит', 'None of these universities fits you yet'],
   can_none_text: ["Ro'yxatda har biri uchun nima yetishmayotgani yozilgan. Boshqa darajani ham ko'ring.", 'В списке указано, чего не хватает для каждого. Посмотрите и другой уровень обучения.', 'The list says what is missing for each one. Try another level too.'],
-  more_wait: ['Yana {n}\u00a0tasi sizga mos, lekin u yerda qabul hozir yopiq.', 'Ещё\u00a0{n} вам {n:подходит|подходят|подходят}, но приём там сейчас закрыт.', '{n}\u00a0more {n:fits|fit} you, but {n:is|are} closed for now.'],
+  more_wait: ['Yana {n}\u00a0tasi sizga mos, u yerda keyingi qabulni kutish kerak.', 'Ещё\u00a0{n} вам {n:подходит|подходят|подходят}, там нужно дождаться следующего набора.', '{n}\u00a0more {n:fits|fit} you, but you have to wait for the next intake there.'],
   more_info: ["Yana {n}\u00a0tasi haqida aytish uchun ma'lumotingiz yetishmaydi.", 'По {n}\u00a0{n:университету|университетам|университетам} не хватает ваших данных.', 'For {n}\u00a0more we need your details.'],
   ask_both: ["O'rtacha baho va til sertifikatingizni yozing", 'Укажите средний балл и языковой сертификат', 'Add your grades and language certificate'],
   ask_study: ["O'qigan joyingiz va o'rtacha bahoni yozing", 'Укажите, где вы учились, и средний балл', 'Add your school and your grades'],
@@ -101,8 +101,8 @@ export const places = dict({
 
   // --- one more certificate
   unlock: ["{test} bo'lsa, yana {n}\u00a0ta universitet ochiladi", '{test} откроет ещё {n}\u00a0{n:университет|университета|университетов}', '{test} would open {n}\u00a0more {n:university|universities}'],
-  unlock_text: ['Ular uchun faqat shu sertifikat yetishmayapti.', 'Для них не хватает только этого сертификата.', 'It is the only thing missing for them.'],
-  unlock_late: ['Ulardan {n}\u00a0tasida qabul hozir yopiq.', 'В\u00a0{n}\u00a0из\u00a0них приём сейчас закрыт.', '{n}\u00a0of\u00a0them {n:is|are} closed for now.'],
+  unlock_text: ['Ular uchun hozir faqat shu sertifikat yetishmayapti.', 'Сейчас для них не хватает только этого сертификата.', 'It is the only thing missing for them now.'],
+  unlock_late: ['Ulardan {n}\u00a0tasida keyingi qabulni kutish kerak.', 'В\u00a0{n}\u00a0из\u00a0них нужно дождаться следующего набора.', 'At {n}\u00a0of\u00a0them you have to wait for the next intake.'],
   unlock_other: ['Boshqa sertifikatlar', 'Другие сертификаты', 'Other certificates'],
   see_all: ["Hamma universitetlarni ko'rish", 'Показать все университеты', 'Show all universities'],
 
@@ -125,19 +125,25 @@ export const places = dict({
   still_open: ['Qabul hali ochiq', 'Приём ещё открыт', 'Still open'],
   closed: ['Qabul {day} kuni yopilgan', 'Приём закрылся {day}', 'Closed on\u00a0{day}'],
   closed_begun: ["O'qish boshlanib bo'lgan", 'Учёба уже началась', 'Studies have already begun'],
+  closed_no_day: ['Bu qabul yopilgan', 'Этот набор закрыт', 'This intake has closed'],
+  too_early: ['Bu qabul siz uchun erta', 'Этот набор для вас слишком ранний', 'This intake is too early for you'],
   no_day: ['Muddati aniqlanmagan', 'Срок не уточнён', 'Closing day not confirmed yet'],
   why_late: ['Vaqt juda kam qoldi', 'Осталось очень мало времени', 'Very little time left'],
+  why_contest: ["O'rinlar tanlov asosida beriladi", 'Места дают по конкурсу', 'Places are won in a contest'],
+  why_earned: ['Yana bitta shart bor', 'Есть ещё одно условие', 'There is one more condition'],
   why_soft: ["Tavsiya etilgan kun o'tgan", 'Рекомендуемый день прошёл', 'The recommended day has passed'],
   why_ask: ["Avval universitetdan so'rash kerak", 'Сначала нужно уточнить в университете', 'The university has to be asked first'],
   why_cert: ['Sertifikatingizning muddati tugayapti', 'Срок вашего сертификата истекает', 'Your certificate is about to run out'],
   why_grade: ['Baho chegarada', 'Балл на грани', 'Your grade only just fits'],
   why_budget: ['Byudjetingizdan qimmat', 'Дороже вашего бюджета', 'Over your budget'],
   need_test: ['{test} kerak', 'Нужен {test}', '{test} needed'],
+  need_cert: ['Til sertifikati kerak', 'Нужен языковой сертификат', 'A language certificate is needed'],
   need_grade: ["Baho kamida {n}% bo'lishi kerak", 'Нужен балл от\u00a0{n}%', 'Grade of\u00a0{n}% needed'],
   need_foundation: ['Avval tayyorlov yili kerak', 'Сначала подготовительный год', 'A foundation year first'],
   need_school: ['Avval maktabni tugatish kerak', 'Сначала нужно окончить школу', 'School has to be finished first'],
   need_bachelor: ['Bakalavr diplomi kerak', 'Нужен диплом бакалавра', "A bachelor's degree needed"],
   need_master: ['Magistr diplomi kerak', 'Нужен диплом магистра', "A master's degree needed"],
+  need_women: ['Faqat ayollar qabul qilinadi', 'Принимают только женщин', 'Only women are admitted'],
   need_years: ["{n}\u00a0yillik ta'lim kerak", 'Нужно {n}\u00a0{n:год|года|лет} обучения', '{n}\u00a0{n:year|years} of schooling needed'],
 
   // --- one university: what it is
@@ -160,7 +166,7 @@ export const places = dict({
   say_good: ["E'lon qilingan hamma talablarga javob berasiz", 'Вы подходите по всем опубликованным требованиям', 'You meet every published requirement'],
   say_hard: ["Topshirsangiz bo'ladi, lekin qiyinroq", 'Подать можно, но будет сложнее', 'You can apply, but it is a stretch'],
   say_dear: ['Talablarga javob berasiz, lekin byudjetingizdan qimmat', 'Требования выполнены, но дороже вашего бюджета', 'You meet the requirements, but it is over your budget'],
-  say_wait: ['Sizga mos, lekin qabul hozir yopiq', 'Вам подходит, но приём сейчас закрыт', 'It fits you, but applications are closed now'],
+  say_wait: ['Sizga mos, lekin keyingi qabulni kutish kerak', 'Вам подходит, но нужно дождаться следующего набора', 'It fits you, but you have to wait for the next intake'],
   wait_text: ["Arizani hozir boshlab qo'ysangiz, keyingi qabul e'lon qilinganda o'zimiz xabar beramiz.", 'Начните заявку сейчас, и мы сами сообщим, когда объявят следующий набор.', 'Start an application now and we will tell you when the next intake is announced.'],
   fix_now: ['Boshqa talablarga javob berasiz: shu sertifikat bilan topshira olasiz.', 'Остальные требования выполнены: с этим сертификатом вы сможете подать заявку.', 'Everything else fits: with this certificate you can apply.'],
   fix_next: ['Boshqa talablarga javob berasiz: shu sertifikat bilan keyingi qabulda topshira olasiz.', 'Остальные требования выполнены: с этим сертификатом вы сможете подать заявку в следующий набор.', 'Everything else fits: with this certificate you can apply at the next intake.'],
@@ -189,6 +195,7 @@ export const places = dict({
   who_gets_in: ['Qabul haqida', 'О приёме', 'About admission'],
   ieqas_degree: ["Koreya Ta'lim vazirligining sertifikatlangan universitetlari ro'yxatida bor (IEQAS)", 'Входит в список сертифицированных университетов Министерства образования Кореи (IEQAS)', "On the Korean Ministry of Education's list of certified universities (IEQAS)"],
   ieqas_language: ["Koreya Ta'lim vazirligining sertifikatlangan til kurslari ro'yxatida bor (IEQAS)", 'Входит в список сертифицированных языковых курсов Министерства образования Кореи (IEQAS)', "On the Korean Ministry of Education's list of certified language courses (IEQAS)"],
+  women_only: ['Faqat ayollar uchun', 'Только для женщин', 'For women only'],
   visa_restricted: ["Koreya Ta'lim vazirligining viza cheklovi qo'yilgan universitetlari ro'yxatida bor. Topshirishdan oldin biz bilan maslahatlashing.", 'Входит в список университетов с визовыми ограничениями Министерства образования Кореи. Посоветуйтесь с нами перед подачей.', "On the Korean Ministry of Education's list of universities with visa restrictions. Talk to us before you apply."],
 
   // --- one university: money

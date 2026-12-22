@@ -32,6 +32,8 @@ export interface DocNeed {
   later?: boolean;
   /** Whoever writes it sends it to the university themselves: there is nothing to upload, and the note says who and how. */
   direct?: true;
+  /** Nothing one can fetch, but something to have achieved: another exam, years of work. The answer to "can I get in?" names it too, in the words of `note`. */
+  earned?: true;
   note?: Text3;
 }
 
@@ -66,7 +68,7 @@ export interface Program {
   min_scale?: Scale;
   /** Any ONE of these is enough. */
   tests: TestNeed[];
-  /** true: a certificate is a must; false: one can apply without; null: not stated. */
+  /** true: a certificate is a must, also when `tests` is empty because no score is published; false: one can apply without; null: not stated. */
   tests_required: boolean | null;
   /** The certificate must not run out before studies begin. Left out: it is enough on the day of applying. */
   tests_to_start?: boolean;
@@ -79,6 +81,8 @@ export interface Program {
    * enough, an ordinary certificate is not. Left out: no such rule is published.
    */
   school_rule?: 'foundation' | 'lyceum';
+  /** Whoever meets the requirements is not yet in: the source speaks of a contest, a nomination or a few places. */
+  contest?: true;
   /** Money to show in a bank account. */
   funds?: { amount: number; currency: Currency } | null;
   docs: DocNeed[];
@@ -94,7 +98,7 @@ export interface Program {
   confidence: 'official' | 'secondary';
 }
 
-export const FLAGS = ['ieqas_degree', 'ieqas_language', 'visa_restricted'] as const;
+export const FLAGS = ['ieqas_degree', 'ieqas_language', 'visa_restricted', 'women_only'] as const;
 export type Flag = (typeof FLAGS)[number];
 
 export interface University {
@@ -190,7 +194,7 @@ export function checkUniversity(input: unknown): string[] {
     if (!p || typeof p !== 'object') return add(at, 'not an object');
     keys(`${at}.`, p, [
       'code', 'level', 'name', 'teach', 'fields', 'majors', 'tuition', 'months', 'fee', 'min_grade', 'min_scale', 'tests', 'tests_required', 'tests_to_start', 'tests_note',
-      'school_years', 'school_rule', 'funds', 'docs', 'intakes', 'result_weeks', 'method', 'apply_url', 'interview', 'scholarship', 'notes', 'confidence',
+      'school_years', 'school_rule', 'contest', 'funds', 'docs', 'intakes', 'result_weeks', 'method', 'apply_url', 'interview', 'scholarship', 'notes', 'confidence',
     ]);
     if (typeof p.code !== 'string' || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(p.code) || p.code.length > 60) add(`${at}.code`, 'must be like "bachelor-en"');
     else if (codes.has(p.code)) add(`${at}.code`, `"${p.code}" is used twice`);
@@ -221,23 +225,25 @@ export function checkUniversity(input: unknown): string[] {
         if (!isNum(t.min) || t.min < T.min || t.min > T.max) add(`${at}.tests[${j}].min`, `${T.min}–${T.max}`);
       });
     if (![true, false, null].includes(p.tests_required)) add(`${at}.tests_required`, 'true, false or null');
-    if (p.tests_required === true && !p.tests?.length) add(`${at}.tests`, 'a certificate is required, but none is listed');
+    if (p.tests_required === true && !p.tests?.length && !p.tests_note) add(`${at}.tests`, 'a certificate is required: list the exams, or say in tests_note what is known');
     if (p.tests_to_start !== undefined && typeof p.tests_to_start !== 'boolean') add(`${at}.tests_to_start`, 'must be true or false');
     t3(`${at}.tests_note`, p.tests_note, 400, true);
     if (p.school_years != null && (!Number.isInteger(p.school_years) || p.school_years < 9 || p.school_years > 18)) add(`${at}.school_years`, '9–18');
     if (p.school_rule !== undefined && !['foundation', 'lyceum'].includes(p.school_rule)) add(`${at}.school_rule`, 'foundation, lyceum or nothing');
+    if (p.contest !== undefined && p.contest !== true) add(`${at}.contest`, 'true or nothing');
     if (!Array.isArray(p.docs)) add(`${at}.docs`, 'must be a list');
     else {
       const seen = new Set<string>();
       p.docs.forEach((d: any, j: number) => {
         const dp = `${at}.docs[${j}]`;
         if (!has(DOC_TYPES, d?.type)) return add(`${dp}.type`, `unknown document ${d?.type}`);
-        keys(`${dp}.`, d, ['type', 'required', 'apostille', 'translate', 'original', 'later', 'direct', 'note']);
+        keys(`${dp}.`, d, ['type', 'required', 'apostille', 'translate', 'original', 'later', 'direct', 'earned', 'note']);
         if (d.type !== 'other' && d.type !== 'recommendation' && seen.has(d.type)) add(`${dp}.type`, `"${d.type}" is listed twice`);
         seen.add(d.type);
         if (typeof d.required !== 'boolean') add(`${dp}.required`, 'must be true or false');
         for (const k of ['apostille', 'original', 'later']) if (d[k] !== undefined && typeof d[k] !== 'boolean' && !(k !== 'later' && d[k] === 'after')) add(`${dp}.${k}`, k === 'later' ? 'must be true or false' : 'true, false or "after"');
         if (d.direct !== undefined && (d.direct !== true || !d.note || d.apostille || d.translate || d.original)) add(`${dp}.direct`, 'true, with a note that says who sends it, and without an apostille, a translation or an original');
+        if (d.earned !== undefined && (d.earned !== true || !d.note)) add(`${dp}.earned`, 'true or nothing, and the note says what it is');
         if (d.translate !== undefined && (!Array.isArray(d.translate) || !d.translate.length || d.translate.some((l: any) => !has(TEACH_LANGS, l)))) add(`${dp}.translate`, 'list of language codes');
         if ((d.apostille || d.translate) && !DOC_TYPES[d.type as DocType].parts) add(`${dp}`, `${d.type} cannot have an apostille or a translation here; say it in the note`);
         t3(`${dp}.note`, d.note, 300, true);

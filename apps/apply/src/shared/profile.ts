@@ -224,16 +224,18 @@ export function changedFields(was: Profile, now: Profile): string[] {
 
 // --- checking ------------------------------------------------------------
 
-export type ProblemCode = 'latin' | 'passport' | 'birth' | 'phone' | 'grade' | 'score' | 'future' | 'year' | 'order' | 'expired';
+export type ProblemCode = 'latin' | 'passport' | 'birth' | 'phone' | 'grade' | 'score' | 'toefl' | 'future' | 'year' | 'order' | 'expired';
 const LATIN = /^[A-Z][A-Z '`‘’ʻʼ.-]*$/;
 export const hasCyrillic = (s: string) => /[Ѐ-ӿ]/.test(s);
 
 /** A certificate nobody can hold: a score its exam does not give, or a test day still to come. */
-export function certProblems(c: Pick<Cert, 'test' | 'score' | 'date'>, today: string): { score?: 'score'; date?: 'future' } {
+export function certProblems(c: Pick<Cert, 'test' | 'score' | 'date'>, today: string): { score?: 'score' | 'toefl'; date?: 'future' } {
   const t = TESTS[c.test];
   const steps = (c.score - t.min) / t.step;
+  // Since January 2026 TOEFL reports are marked from 1 to 6, with the points out of 120 beside it: universities still ask for the points.
+  const band = c.test === 'toefl' && c.score > 0 && c.score <= 6;
   return {
-    ...(c.score < t.min || c.score > t.max || Math.abs(steps - Math.round(steps)) > 1e-6 ? { score: 'score' as const } : {}),
+    ...(band ? { score: 'toefl' as const } : c.score < t.min || c.score > t.max || Math.abs(steps - Math.round(steps)) > 1e-6 ? { score: 'score' as const } : {}),
     ...(c.date && c.date > today ? { date: 'future' as const } : {}),
   };
 }

@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { tashkentToday } from '../../shared/dates';
 import { isUpper, scoreText, TESTS, type Level, type TestKey } from '../../shared/names';
-import { emptyProfile, SCALE_ORDER, SCALES, type Profile, type Scale, type Uni } from '../../shared/profile';
+import { certProblems, emptyProfile, SCALE_ORDER, SCALES, type Profile, type Scale, type Uni } from '../../shared/profile';
 import { levelOf, tally } from '../../shared/suggest';
 import { useFmt, useT, type Fmt } from '../context';
 import { forgetGuest, tellGuest, useGuest, type Answers as Told } from '../guest';
@@ -55,15 +55,16 @@ export function Answers({ one: single, onClose }: { one?: boolean; onClose: () =
     setGrade(n);
     study({ grade: within(n, SCALES[s]) ? n : null, scale: s });
   };
+  const today = tashkentToday();
+  const wrong = (key: typeof test, n: number | null) => (key && key !== 'none' && n !== null ? certProblems({ test: key, score: n, date: '' }, today).score : undefined);
   const setCert = (key: typeof test, n: number | null) => {
     setTest(key);
     setScore(n);
-    const good = key && key !== 'none' && within(n, TESTS[key]) && Number.isInteger((n! - TESTS[key].min) / TESTS[key].step);
-    tell({ certs: good ? [{ test: key, score: n!, date: '', number: '' }] : [], no_certs: key === 'none' });
+    tell({ certs: key && key !== 'none' && n !== null && !wrong(key, n) ? [{ test: key, score: n, date: '', number: '' }] : [], no_certs: key === 'none' });
   };
+  const off = wrong(test, score);
 
   // School ends in June: after that the next one to finish does so a year later.
-  const today = tashkentToday();
   const year = Number(today.slice(0, 4)) + (today.slice(5) > '06-30' ? 1 : 0);
   const asked = new Set(catalog?.universities.flatMap((u) => u.programs.flatMap((x) => x.tests.map((n) => n.test))));
   const tests = (Object.keys(TESTS) as TestKey[]).filter((k) => asked.has(k) || k === test);
@@ -99,7 +100,7 @@ export function Answers({ one: single, onClose }: { one?: boolean; onClose: () =
           <Select label={t('q_cert')} options={[{ value: 'none', label: t('no_cert') }, ...tests.map((k) => ({ value: k, label: f.test(k) }))]} value={test} onChange={(v) => setCert(v as typeof test, null)} />
           {one && test && test !== 'none' && (few
             ? <Select label={t('q_score')} options={Array.from({ length: (one.max - one.min) / one.step + 1 }, (_, i) => one.min + i * one.step).map((x) => ({ value: String(x), label: scoreText(test, x) }))} value={score === null ? '' : String(score)} onChange={(v) => setCert(test, v ? Number(v) : null)} />
-            : <NumberField label={t('q_score')} value={score} onChange={(x) => setCert(test, x)} hint={`${one.min} – ${one.max}`} error={score !== null && !told.certs.length && p('score')} />)}
+            : <NumberField label={t('q_score')} value={score} onChange={(x) => setCert(test, x)} hint={`${one.min} – ${one.max}`} error={off && p(off)} />)}
         </div>
         <p className="small muted">{t('guest_kept')}</p>
         {kept && <Btn kind="quiet" size="s" icon="trash" className="pl-forget" onClick={() => { forgetGuest(); onClose(); }}>{t('guest_forget')}</Btn>}

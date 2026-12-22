@@ -331,8 +331,16 @@ describe('settings', () => {
     const { body } = await save({ rates: { KRW: 1400, EUR: 0, GBP: 'x', XXX: 5, USD: 7, CZK: true, PLN: 1e308, HUF: [330] } });
     expect(body).toMatchObject({ rates_auto: false, rates_on: today });
     expect(body.rates).toEqual({ ...DEFAULTS.rates, KRW: 1400 });
+    const list = [['USD', '1', '12500'], ['KRW', '10', '95']].map(([Ccy, Nominal, Rate]) => ({ Ccy, Nominal, Rate, Date: '19.01.2027' }));
+    const answer = vi.fn(async () => new Response('', { status: 503 }));
+    vi.stubGlobal('fetch', answer);
     expect((await save({ rates_auto: true })).body).toMatchObject({ rates_auto: true, rates: { KRW: 1400 } });
     expect((await save({ rates: { KRW: 1410 }, rates_auto: true })).body).toMatchObject({ rates_auto: true, rates_on: today, rates: { KRW: 1410 } });
+    expect(answer).toHaveBeenCalledTimes(1);
+    // The bank answers: its rates are there at once, however wrong the ones typed by hand were.
+    answer.mockImplementation(async () => Response.json(list));
+    await save({ rates: { KRW: 14, UZS: 125, EUR: 0.9 } });
+    expect((await save({ rates_auto: true })).body).toMatchObject({ rates_auto: true, rates_on: '2027-01-19', rates: { USD: 1, UZS: 12500, KRW: 1315.79, EUR: 0.9 } });
   });
 
   it('a new number of our working days moves the last day of drafts', async () => {

@@ -10,6 +10,8 @@ const yes = (p, label) => sheet(p).getByRole('button', { name: label, exact: tru
 const line = (p, name) => p.page.getByRole('main').getByRole('button', { name }).filter({ visible: true }).first();
 /** One of the connections: a heading and what belongs to it. */
 const part = (p, title) => p.page.locator('section').filter({ has: p.page.getByRole('heading', { name: title, exact: true }) });
+/** Not only there, but where somebody is looking at this moment. */
+const inSight = (at) => at.evaluate((el) => el.getBoundingClientRect().top >= 0 && el.getBoundingClientRect().bottom <= innerHeight);
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
 /** The admin signs in once for all of these flows: the server counts how often an address does. */
@@ -59,9 +61,13 @@ async function ownSettings(p) {
   });
   return sent;
 }
-/** And connections of its own: no key of a flow ever reaches Google or a mail service. */
+/** And connections of its own, with nothing connected yet: no key of a flow ever reaches Google or a mail service. */
 async function ownLinks(p, change = {}) {
-  const kept = { ...(await p.api('GET', '/admin/connections')), ...change };
+  const { files, google } = await p.api('GET', '/admin/connections');
+  const kept = {
+    files, google: { on: false, own: false, callback: google.callback }, mail: { on: false, own: false, via: '', from: '', queued: 0, failed: 0, full: false },
+    inbox: { on: false, domain: '' }, push: { on: false, devices: 0 }, job_at: hoursAgo(0.2), ...change,
+  };
   const x = { kept, sent: [], refuse: null };
   const answer = (route, json = { ok: true }) => (x.refuse ? route.fulfill({ status: 400, json: x.refuse }) : route.fulfill({ json }));
   await p.page.route('**/api/admin/connections', (route) => route.fulfill({ json: x.kept }));
@@ -365,7 +371,9 @@ export default {
     x.refuse = null;
     await a.press('Sinab ko‘rish va ulash');
     await a.sees('Pochta ulandi');
-    await a.sees('Xatlar namuna.study@gmail.com manzilidan boradi.');
+    const works = mail.getByText('Xatlar namuna.study@gmail.com manzilidan boradi.');
+    await works.waitFor();
+    t.check(await inSight(works), 'the steps close, and the answer above them should be in sight');
     t.check(same(x.sent.at(-1), { user: 'namuna.study@gmail.com', password: 'abcd efgh ijkl mnop' }), `sent: ${Object.keys(x.sent.at(-1))}`);
     await mail.getByText('O‘zgartirish yoki uzish').click();
     t.check((await a.page.getByLabel('Ilova paroli').inputValue()) === '', 'the password should not stay on the page');
@@ -376,14 +384,18 @@ export default {
     await a.sees('Xatlar ketmayapti');
     await a.sees('Qaytadan ulash');
     x.refuse = null;
-    await a.press('Sinov xati yuborish');
+    await a.type('Gmail manzili', 'namuna.study@gmail.com');
+    await a.type('Ilova paroli', 'ponm lkji hgfe dcba');
+    await a.press('Sinab ko‘rish va ulash');
     await a.sees(/^Pochta ishlayapti\. Sinov xati admin@example\.com manziliga ketdi/);
     await a.seesNot('Xatlar ketmayapti');
+    t.check(await inSight(works), 'and after connecting it again');
     await mail.getByText('O‘zgartirish yoki uzish').click();
     await a.press('Pochtani uzish');
     await yes(a, 'Uzish');
     await a.sees('Uzildi');
     await mail.getByText('Ulanmagan').waitFor();
+    t.check(await inSight(mail.getByText('Ulanmagan')), 'here too');
   },
 
   'Google: the address to copy, both values, and off again': async (t) => {
@@ -406,7 +418,9 @@ export default {
     await a.type('Client ID', '1234567890-namuna.apps.googleusercontent.com');
     await google.getByRole('button', { name: 'Sinab ko‘rish va ulash' }).click();
     await a.sees('Google bilan kirish yoqildi');
-    await a.sees('Kirish sahifasida «Google orqali davom etish» tugmasi bor.');
+    const works = google.getByText('Kirish sahifasida «Google orqali davom etish» tugmasi bor.');
+    await works.waitFor();
+    t.check(await inSight(works), 'the steps close, and the answer above them should be in sight');
     t.check(same(x.sent, [{ id: '1234567890-namuna.apps.googleusercontent.com', secret: 'faqat-namuna' }]), 'both values should be sent, once');
     await google.getByText('O‘zgartirish yoki uzish').click();
     await a.press('Google bilan kirishni uzish');

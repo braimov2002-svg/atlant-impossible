@@ -63,7 +63,7 @@ const paper = (d: DocNeed): Whole<DocNeed> => {
   const form: Partial<DocNeed> = d.direct ? {} : d;
   return {
     type: d.type, required: d.required, apostille: form.apostille || undefined, translate: form.translate?.length ? form.translate : undefined, original: form.original || undefined,
-    later: d.later || undefined, direct: d.direct || undefined, note: words(d.note) ?? undefined,
+    later: d.later || undefined, direct: d.direct || undefined, earned: d.earned || undefined, note: words(d.note) ?? undefined,
   };
 };
 const intake = (n: Intake): Whole<Intake> => ({
@@ -75,7 +75,7 @@ const program = (p: Program): Whole<Program> => {
     code: p.code, level: p.level, name: words(p.name) ?? { uz: '' }, teach: p.teach, fields: p.fields, majors: p.majors?.length ? p.majors : undefined,
     tuition: price(p.tuition), months: p.months ?? null, fee: money(p.fee), min_grade: grade, min_scale: grade === null ? undefined : p.min_scale,
     tests: p.tests, tests_required: p.tests_required, tests_to_start: p.tests_to_start || undefined, tests_note: words(p.tests_note),
-    school_years: p.school_years ?? null, school_rule: p.school_rule, funds: money(p.funds),
+    school_years: p.school_years ?? null, school_rule: p.school_rule, contest: p.contest || undefined, funds: money(p.funds),
     docs: p.docs.map(paper), intakes: p.intakes.map(intake), result_weeks: p.result_weeks ?? null, method: p.method, apply_url: p.apply_url?.trim() || null, interview: p.interview,
     scholarship: words(p.scholarship), notes: words(p.notes), confidence: p.confidence,
   };

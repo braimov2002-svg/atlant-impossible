@@ -21,7 +21,8 @@ export function General() {
   const rename = (name: string) => put({ name, ...(fresh && u.slug === slugOf(u.name) && { slug: slugOf(name) }) });
   const list = useUniversities(fresh).data?.universities;
   const near = fresh && list && slugOf(u.name).length > 2 ? findUniversities(u.name, list.map((x) => ({ ...x, aliases: [] }))).slice(0, 3) : [];
-  const korea = u.country === 'KR' || !!u.flags?.length;
+  const flags = u.flags ?? [];
+  const korea = u.country === 'KR' || flags.some((x) => x !== 'women_only');
   return (
     <div className="stack g24">
       <div className="cols">
@@ -50,9 +51,10 @@ export function General() {
         <div className="stack g20">
           {korea && (
             <At path="flags">
-              {(error) => <Choice many label={t('l_flags')} hint={t('h_flags')} error={error} value={u.flags ?? []} onChange={(flags) => put({ flags })} options={FLAGS.map((x) => ({ value: x, label: t(`flag_${x}`) }))} />}
+              {(error) => <Choice many label={t('l_flags')} hint={t('h_flags')} error={error} value={flags} onChange={(x) => put({ flags: x })} options={FLAGS.filter((x) => x !== 'women_only').map((x) => ({ value: x, label: t(`flag_${x}`) }))} />}
             </At>
           )}
+          <Tick checked={flags.includes('women_only')} onChange={(on) => put({ flags: on ? [...flags, 'women_only'] : flags.filter((x) => x !== 'women_only') })}>{t('flag_women_only')}</Tick>
           <Tick checked={u.accept.high} onChange={(high) => put({ accept: { ...u.accept, high } })} hint={t('h_accept')}>{t('accept')}</Tick>
         </div>
       </div>

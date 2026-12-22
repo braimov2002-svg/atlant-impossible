@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { nextStep } from '../src/shared/next';
+import type { Profile } from '../src/shared/profile';
 import { turnOf, type Status } from '../src/shared/status';
 import type { AppRow } from '../src/shared/types';
-import { TODAY } from './sample';
+import { student, TODAY } from './sample';
 
 let id = 0;
 const app = (status: Status, over: Partial<AppRow> = {}) =>
@@ -47,7 +48,19 @@ describe('the next step', () => {
     expect(next([far])).toEqual(['send', far.id]);
     expect(next([app('draft', { close_on: '2026-12-01' })])).toEqual(['choose']);
     // Nothing can be done about these today.
-    for (const shut of ['gone', 'closed'] as const) expect(next([app('draft', { shut, close_on: null }), far])).toEqual(['send', far.id]);
+    for (const shut of ['gone', 'closed', 'early'] as const) expect(next([app('draft', { shut, close_on: null }), far])).toEqual(['send', far.id]);
+  });
+  it('a draft with all its papers is not sent while the profile lacks something', () => {
+    const to = { program: { level: 'master' }, university: { country: 'KR' } } as Partial<AppRow>;
+    const step = (a: AppRow, profile?: Profile) => nextStep({ apps: [a], percent: 100, today: TODAY, profile });
+    const uni = { name: 'TSU', degree: 'bachelor', end_year: 2026, finished: true, grade: 80, scale: '100' };
+    const a = app('draft', to);
+    // For a master's four lines about the university are missing.
+    expect(step(a, student())).toEqual({ kind: 'fields', app: a, fields: 4 });
+    expect(step(a, student({ uni }))).toEqual({ kind: 'send', app: a });
+    // Not loaded yet: the server says what is missing.
+    expect(step(a)).toEqual({ kind: 'send', app: a });
+    expect(step(app('draft', { ...to, docs: { done: 1, total: 5 } }), student()).kind).toBe('papers');
   });
   it('everything in other hands: wait for the nearest answer', () => {
     const a = app('review', { expected_on: '2027-02-20' });

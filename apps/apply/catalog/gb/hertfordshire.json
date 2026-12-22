@@ -184,6 +184,134 @@
       "confidence": "secondary"
     },
     {
+      "code": "bachelor-en-physiotherapy",
+      "level": "bachelor",
+      "name": {
+        "uz": "Bakalavr: fizioterapiya (ingliz tilida)",
+        "ru": "Бакалавриат: физиотерапия (на английском)",
+        "en": "Bachelor's: Physiotherapy (in English)"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "health"
+      ],
+      "majors": [
+        "Physiotherapy"
+      ],
+      "tuition": null,
+      "months": null,
+      "fee": null,
+      "min_grade": 60,
+      "tests": [
+        {
+          "test": "ielts",
+          "min": 7
+        }
+      ],
+      "tests_required": true,
+      "tests_note": {
+        "uz": "Fizioterapiyaga 7.0 yoki undan yuqori, tibbiyotga (MBBS) har bir bo'limdan 7.0 kerak.",
+        "ru": "Для физиотерапии 7.0 или выше, для медицины (MBBS) 7.0 в каждой части.",
+        "en": "Physiotherapy needs 7.0 or higher, medicine (MBBS) 7.0 in every part."
+      },
+      "school_rule": "lyceum",
+      "school_years": null,
+      "funds": {
+        "amount": 10827,
+        "currency": "GBP"
+      },
+      "docs": [],
+      "intakes": [
+        {
+          "term": "2027-09",
+          "open": "2026-09-01",
+          "close": "2027-06-30",
+          "sure": true
+        }
+      ],
+      "result_weeks": null,
+      "method": "national",
+      "apply_url": "https://www.herts.ac.uk/international/apply/application-requirements",
+      "interview": "",
+      "scholarship": {
+        "uz": "Yillik o'qish haqini birdaniga to'laganlarga 1 000 funt chegirma bor (2026-yilgi qo'llanma).",
+        "ru": "Тем, кто платит сразу за весь год, скидка 1 000 фунтов (справочник 2026 года).",
+        "en": "Paying the whole year's tuition at once gives a 1,000-pound discount (2026 guide)."
+      },
+      "notes": {
+        "uz": "1-kursga akademik litsey diplomi (o'rtacha 5 dan 4.0) yoki kollej diplomi (4.0 yoki kamida 60%) va maktab matematikasidan ijobiy baho kerak. Oddiy attestat bilan avval foundation o'qiladi. Ro'yxatdan o'tishdan oldin 5 000 funt depozit to'lanadi (ayrim davlatlarga ko'proq bo'lishi mumkin). UCAS: 2027-yil 13-yanvargacha kelgan arizalar teng ko'riladi, oxirgi kun 30-iyun. UCASsiz yo'l bormi, universitetdan so'rang. Viza uchun hisobda oyiga 1 203 funt (Londondan tashqarida, 9 oygacha: 10 827 funt) va to'lanmagan o'qish haqi ketma-ket 28 kun turishi kerak. gov.uk saytida summa har xil, tekshiring.",
+        "ru": "На 1 курс нужен диплом академического лицея (средний балл 4.0 из 5) или колледжа (4.0 или не ниже 60%) и зачёт по школьной математике. С обычным аттестатом сначала идут на foundation. До регистрации платят депозит 5 000 фунтов (для некоторых стран может быть больше). UCAS: заявки до 13 января 2027 года рассматривают на равных, последний день 30 июня. Можно ли подать заявку без UCAS, спросите в вузе. Для визы на счёте 28 дней подряд должны лежать 1 203 фунта в месяц (вне Лондона, до 9 месяцев: 10 827 фунтов) и неоплаченная часть стоимости обучения. На страницах gov.uk суммы разные, проверьте.",
+        "en": "Year 1 needs an academic lyceum diploma (average 4.0 out of 5) or a college diploma (4.0 or at least 60%), plus a pass in school maths. With an ordinary certificate you take the foundation first. A 5,000-pound deposit (may be higher for some countries) is paid before registration. UCAS dates: 13 January 2027 for equal consideration, 30 June is the last day. Ask the university about other ways to apply. For the visa your account must hold 1,203 pounds a month (outside London, up to 9 months: 10,827 pounds) plus unpaid tuition for 28 days in a row. Gov.uk pages give different amounts, so check."
+      },
+      "confidence": "secondary"
+    },
+    {
+      "code": "bachelor-en-medicine",
+      "level": "bachelor",
+      "name": {
+        "uz": "Bakalavr: tibbiyot (MBBS), ingliz tilida",
+        "ru": "Бакалавриат: медицина (MBBS), на английском",
+        "en": "Bachelor's: Medicine (MBBS), in English"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "health"
+      ],
+      "majors": [
+        "Medicine (MBBS)"
+      ],
+      "tuition": null,
+      "months": null,
+      "fee": null,
+      "min_grade": 60,
+      "tests": [
+        {
+          "test": "ielts",
+          "min": 7
+        }
+      ],
+      "tests_required": true,
+      "tests_note": {
+        "uz": "Fizioterapiyaga 7.0 yoki undan yuqori, tibbiyotga (MBBS) har bir bo'limdan 7.0 kerak. Ko'pchilik tibbiyot yo'nalishlariga 2027-yil uchun UCAS orqali ariza topshirish muddati 2026-yil 15-oktabrda tugagan.",
+        "ru": "Для физиотерапии 7.0 или выше, для медицины (MBBS) 7.0 в каждой части. Срок подачи через UCAS на большинство медицинских программ 2027 года закончился 15 октября 2026 года.",
+        "en": "Physiotherapy needs 7.0 or higher, medicine (MBBS) 7.0 in every part. The UCAS deadline for most medicine courses starting in 2027 was 15 October 2026."
+      },
+      "school_rule": "lyceum",
+      "school_years": null,
+      "funds": {
+        "amount": 10827,
+        "currency": "GBP"
+      },
+      "docs": [],
+      "intakes": [
+        {
+          "term": "2027-09",
+          "open": "2026-09-01",
+          "close": "2026-10-15",
+          "sure": false
+        }
+      ],
+      "result_weeks": null,
+      "method": "national",
+      "apply_url": "https://www.herts.ac.uk/international/apply/application-requirements",
+      "interview": "",
+      "scholarship": {
+        "uz": "Yillik o'qish haqini birdaniga to'laganlarga 1 000 funt chegirma bor (2026-yilgi qo'llanma).",
+        "ru": "Тем, кто платит сразу за весь год, скидка 1 000 фунтов (справочник 2026 года).",
+        "en": "Paying the whole year's tuition at once gives a 1,000-pound discount (2026 guide)."
+      },
+      "notes": {
+        "uz": "1-kursga akademik litsey diplomi (o'rtacha 5 dan 4.0) yoki kollej diplomi (4.0 yoki kamida 60%) va maktab matematikasidan ijobiy baho kerak. Oddiy attestat bilan avval foundation o'qiladi. Ro'yxatdan o'tishdan oldin 5 000 funt depozit to'lanadi (ayrim davlatlarga ko'proq bo'lishi mumkin). UCASsiz yo'l bormi, universitetdan so'rang. Viza uchun hisobda oyiga 1 203 funt (Londondan tashqarida, 9 oygacha: 10 827 funt) va to'lanmagan o'qish haqi ketma-ket 28 kun turishi kerak. gov.uk saytida summa har xil, tekshiring.",
+        "ru": "На 1 курс нужен диплом академического лицея (средний балл 4.0 из 5) или колледжа (4.0 или не ниже 60%) и зачёт по школьной математике. С обычным аттестатом сначала идут на foundation. До регистрации платят депозит 5 000 фунтов (для некоторых стран может быть больше). Можно ли подать заявку без UCAS, спросите в вузе. Для визы на счёте 28 дней подряд должны лежать 1 203 фунта в месяц (вне Лондона, до 9 месяцев: 10 827 фунтов) и неоплаченная часть стоимости обучения. На страницах gov.uk суммы разные, проверьте.",
+        "en": "Year 1 needs an academic lyceum diploma (average 4.0 out of 5) or a college diploma (4.0 or at least 60%), plus a pass in school maths. With an ordinary certificate you take the foundation first. A 5,000-pound deposit (may be higher for some countries) is paid before registration. Ask the university about other ways to apply. For the visa your account must hold 1,203 pounds a month (outside London, up to 9 months: 10,827 pounds) plus unpaid tuition for 28 days in a row. Gov.uk pages give different amounts, so check."
+      },
+      "confidence": "secondary"
+    },
+    {
       "code": "master-en",
       "level": "master",
       "name": {
@@ -221,6 +349,62 @@
         "uz": "Yo'nalishga qarab IELTS 6.0 yoki 6.5, har bir bo'lim kamida 5.5. Social Work uchun 7.0 yoki undan yuqori kerak.",
         "ru": "В зависимости от программы IELTS 6.0 или 6.5, не ниже 5.5 в каждой части. Для Social Work нужно 7.0 или выше.",
         "en": "IELTS 6.0 or 6.5 depending on the course, with no band below 5.5. Social Work needs 7.0 or higher."
+      },
+      "school_years": null,
+      "funds": {
+        "amount": 10827,
+        "currency": "GBP"
+      },
+      "docs": [],
+      "intakes": [],
+      "result_weeks": null,
+      "method": "",
+      "apply_url": "https://www.herts.ac.uk/international/apply/application-requirements",
+      "interview": "",
+      "scholarship": {
+        "uz": "Yillik o'qish haqini birdaniga to'laganlarga 1 000 funt chegirma bor (2026-yilgi qo'llanma).",
+        "ru": "Тем, кто платит сразу за весь год, скидка 1 000 фунтов (справочник 2026 года).",
+        "en": "Paying the whole year's tuition at once gives a 1,000-pound discount (2026 guide)."
+      },
+      "notes": {
+        "uz": "Bakalavr, mutaxassis yoki magistr diplomi qabul qilinadi, kerakli foiz yo'nalishga bog'liq. Ro'yxatdan o'tishdan oldin 5 000 funt depozit to'lanadi (ayrim davlatlarga ko'proq bo'lishi mumkin). Viza uchun hisobda oyiga 1 203 funt (Londondan tashqarida, 9 oygacha: 10 827 funt) va to'lanmagan o'qish haqi ketma-ket 28 kun turishi kerak. gov.uk saytida summa har xil, tekshiring.",
+        "ru": "Принимают диплом бакалавра, специалиста или магистра, нужный процент зависит от программы. До регистрации платят депозит 5 000 фунтов (для некоторых стран может быть больше). Для визы на счёте 28 дней подряд должны лежать 1 203 фунта в месяц (вне Лондона, до 9 месяцев: 10 827 фунтов) и неоплаченная часть стоимости обучения. На страницах gov.uk суммы разные, проверьте.",
+        "en": "A bachelor's, specialist or master's diploma is accepted; the percentage needed depends on the course. A 5,000-pound deposit (may be higher for some countries) is paid before registration. For the visa your account must hold 1,203 pounds a month (outside London, up to 9 months: 10,827 pounds) plus unpaid tuition for 28 days in a row. Gov.uk pages give different amounts, so check."
+      },
+      "confidence": "secondary"
+    },
+    {
+      "code": "master-en-social-work",
+      "level": "master",
+      "name": {
+        "uz": "Magistratura: Social Work (ingliz tilida)",
+        "ru": "Магистратура: Social Work (на английском)",
+        "en": "Master's: Social Work (in English)"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "social"
+      ],
+      "majors": [
+        "Social Work"
+      ],
+      "tuition": null,
+      "months": null,
+      "fee": null,
+      "min_grade": null,
+      "tests": [
+        {
+          "test": "ielts",
+          "min": 7
+        }
+      ],
+      "tests_required": true,
+      "tests_note": {
+        "uz": "Social Work uchun 7.0 yoki undan yuqori kerak.",
+        "ru": "Для Social Work нужно 7.0 или выше.",
+        "en": "Social Work needs 7.0 or higher."
       },
       "school_years": null,
       "funds": {

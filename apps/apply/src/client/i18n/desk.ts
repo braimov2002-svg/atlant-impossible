@@ -108,6 +108,7 @@ export const desk = dict({
   draft_late: ['Talaba yubormadi, muddati {day} edi', 'Студент не отправил, срок был {day}', 'Not sent by the student, it was due on {day}'],
   draft_none: ['Talaba hali yubormagan', 'Студент ещё не отправил', 'The student has not sent it yet'],
   draft_gone: ["Dastur endi yo'q, talaba boshqasini tanlashi kerak", 'Программы больше нет, студенту нужно выбрать другую', 'The programme is gone, the student has to choose another'],
+  draft_early: ["Bu qabul talaba uchun erta, keyinrog'ini tanlashi kerak", 'Этот набор для студента слишком ранний, нужно выбрать более поздний', 'Too early for the student, they have to choose a later intake'],
   draft_closed: ['Qabul yopilgan, keyingisini kutmoqda', 'Набор закрыт, ждёт следующего', 'Closed for now, waiting for the next intake'],
   post_now: ["Asl hujjatlarni jo'nating", 'Отправьте оригиналы', 'Send the originals'],
   answer_by: ['Javob taxminan {day}', 'Ответ примерно {day}', 'Answer around {day}'],

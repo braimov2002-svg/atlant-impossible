@@ -174,6 +174,31 @@ describe('reminders', () => {
     expect((await given('deadline')).map((x) => x.link)).toEqual(mine.map((id) => `/apps/${id}`));
   });
 
+  it('nobody is told to send what cannot be sent: a draft for a start before they have finished school or university', async () => {
+    const send_by = addDays(DAY, 3);
+    const who = async (email: string, study: object | null) => {
+      const user_id = await addUser({ email });
+      if (study) await insert('profiles', { user_id, study: JSON.stringify(study) });
+      return user_id;
+    };
+    const school = (finished: boolean | null, end_year: number | null) => ({ school: { finished, end_year }, uni: {} });
+    const uni = (degree: string, finished: boolean | null, end_year: number | null) => ({ school: { finished: true, end_year: 2022 }, uni: { degree, finished, end_year } });
+    const line = async (user_id: number, level: string, over: object = {}) => insertApp({ user_id, program_code: `p${++n}`, program: JSON.stringify({ level }), term: '2027-03', send_by, ...over });
+    const [pupil, leaver, silent, last, second] = [
+      await who('a1@example.com', school(false, 2027)), await who('a2@example.com', school(true, 2026)), await who('a3@example.com', null),
+      await who('a4@example.com', uni('bachelor', false, 2027)), await who('a5@example.com', uni('master', false, 2027)),
+    ];
+    await line(pupil, 'bachelor');
+    await line(last, 'master');
+    const told = [
+      await line(pupil, 'bachelor', { term: '2027-09' }), await line(leaver, 'bachelor'), await line(silent, 'bachelor'), await line(last, 'bachelor'), await line(second, 'master'),
+      // It has been sent once: our staff asked for it to be put right.
+      await line(pupil, 'language', { status: 'fix' }),
+    ];
+    await run();
+    expect((await given('deadline')).map((x) => x.link)).toEqual(told.map((id) => `/apps/${id}`));
+  });
+
   it('an offer has to be answered: 7, 3 and 1 days before its last day', async () => {
     const offer_until = '2027-02-10';
     const id = await addApp({ status: 'accepted', offer_until });

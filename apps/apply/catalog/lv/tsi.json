@@ -1,0 +1,401 @@
+{
+  "slug": "tsi",
+  "name": "Transport and Telecommunication Institute",
+  "name_local": "Transporta un sakaru institūts",
+  "country": "LV",
+  "city": "Riga",
+  "kind": "private",
+  "website": "https://tsi.lv/",
+  "aliases": [
+    "TSI",
+    "ТСИ",
+    "TTI",
+    "transport va telekommunikatsiya instituti",
+    "transport va aloqa instituti",
+    "transport instituti",
+    "riga transport instituti",
+    "institut transporta i svyazi",
+    "transporta un sakaru instituts",
+    "транспорт ва телекоммуникация институти",
+    "транспорт ва алоқа институти",
+    "рига транспорт институти",
+    "институт транспорта и связи",
+    "институт транспорта и телекоммуникаций",
+    "рижский институт транспорта"
+  ],
+  "qs_rank": null,
+  "about": {
+    "uz": "Riga shahridagi xususiy institut. Ingliz tilida IT, aviatsiya, transport, logistika va biznes yo'nalishlari bor.",
+    "ru": "Частный институт в Риге. На английском есть программы по IT, авиации, транспорту, логистике и бизнесу.",
+    "en": "A private institute in Riga. It has programmes in English in IT, aviation, transport, logistics and business."
+  },
+  "accept": {
+    "high": false
+  },
+  "sources": [
+    {
+      "url": "https://tsi.lv/future-students/admission/",
+      "title": "TSI: Admission (deadlines, registration fee, study deposit, English level)",
+      "official": true
+    },
+    {
+      "url": "https://tsi.lv/wp-content/uploads/2025/11/uznemsanas-noteikumi-2026-2027_eng-.pdf",
+      "title": "TSI: Admission Rules 2026/2027",
+      "official": true
+    },
+    {
+      "url": "https://tsi.lv/winter-intake-2027-take-the-next-step-with-tsi/",
+      "title": "TSI: Winter Intake 2027",
+      "official": true
+    },
+    {
+      "url": "https://tsi.lv/future-students/international/",
+      "title": "TSI: International students",
+      "official": true
+    },
+    {
+      "url": "https://tsi.lv/study/faq/",
+      "title": "TSI: FAQ (the study deposit depends on citizenship)",
+      "official": true
+    },
+    {
+      "url": "https://tsi.lv/study_programmes/computer-engineering/",
+      "title": "TSI: Computer Engineering and Electronics, bachelor's",
+      "official": true
+    },
+    {
+      "url": "https://tsi.lv/study_programmes/computer-sciences/",
+      "title": "TSI: Computer Science, bachelor's",
+      "official": true
+    },
+    {
+      "url": "https://tsi.lv/study_programmes/aviation-transport/",
+      "title": "TSI: Aviation Engineering, bachelor's",
+      "official": true
+    },
+    {
+      "url": "https://tsi.lv/study_programmes/computer-sciences-master/",
+      "title": "TSI: Computer Science: Software Engineering, master's",
+      "official": true
+    },
+    {
+      "url": "https://tsi.lv/study_programmes/transport-and-logistics/",
+      "title": "TSI: Intelligent Transport and Smart Logistics, master's",
+      "official": true
+    },
+    {
+      "url": "https://tsi.lv/wp-content/uploads/2026/04/tsi-student-guide.pdf",
+      "title": "TSI: Student Guide (residence permit papers, state scholarship)",
+      "official": true
+    },
+    {
+      "url": "https://tsi.lv/future-students/loyalty-grants/",
+      "title": "TSI: Scholarships and discounts",
+      "official": true
+    },
+    {
+      "url": "https://tsi.lv/wp-content/uploads/2026/03/atlaides_pielikums_03.2026_eng.pdf",
+      "title": "TSI: Tuition fee discounts, order of 18 March 2026",
+      "official": true
+    },
+    {
+      "url": "https://studyinlatvia.eu/faq/the-admissions-and-application-process",
+      "title": "Study in Latvia (state portal): admissions and application process",
+      "official": true
+    },
+    {
+      "url": "https://aic.lv/en/recognition-of-foreign-diplomas/academic-recognition-of-foreign-credentials-in-latvia/",
+      "title": "Academic Information Centre (AIC): recognition of foreign education documents in Latvia",
+      "official": true
+    },
+    {
+      "url": "https://www.pmlp.gov.lv/en/studies-accredited-higher-educational-establishment",
+      "title": "Latvian migration office (PMLP): studies at a higher education institution (620 euros a month)",
+      "official": true
+    },
+    {
+      "url": "https://www.pmlp.gov.lv/en/financial-resources",
+      "title": "Latvian migration office (PMLP): financial resources (500 euros a month)",
+      "official": true
+    }
+  ],
+  "checked_at": "2026-12-22",
+  "programs": [
+    {
+      "code": "bachelor-en",
+      "level": "bachelor",
+      "name": {
+        "uz": "Bakalavr (ingliz tilida)",
+        "ru": "Бакалавриат (на английском)",
+        "en": "Bachelor's (in English)"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "it",
+        "engineering",
+        "aviation",
+        "business"
+      ],
+      "majors": [
+        "Computer Science",
+        "Computer Engineering and Electronics",
+        "Aviation Engineering",
+        "Transport and Logistics",
+        "Business and Management"
+      ],
+      "tuition": {
+        "min": 3900,
+        "max": 3900,
+        "currency": "EUR",
+        "per": "year",
+        "year": 2026
+      },
+      "months": null,
+      "fee": {
+        "amount": 300,
+        "currency": "EUR"
+      },
+      "min_grade": null,
+      "tests": [
+        {
+          "test": "ielts",
+          "min": 5.5
+        },
+        {
+          "test": "cefr_en",
+          "min": 4
+        }
+      ],
+      "tests_required": true,
+      "tests_note": {
+        "uz": "TOEFL, Cambridge va Duolingo ham B2 darajada qabul qilinadi, ballari aytilmagan. Sertifikat oxirgi 5 yilda olingan bo'lsin. Avval ingliz tilida o'qigan bo'lsangiz, u shart emas. Hujjatlardan keyin 5 kun ichida ingliz tilidan, ayrim yo'nalishlarda matematika yoki fizikadan ham onlayn test topshiriladi. Zoom yoki Skype orqali suhbat ham bor.",
+        "ru": "Принимают и TOEFL, Cambridge, Duolingo на уровне B2, баллы не указаны. Сертификат должен быть получен за последние 5 лет. Если вы уже учились на английском, он не нужен. В течение 5 дней после подачи документов сдают онлайн-тест по английскому, на некоторых программах ещё по математике или физике. Есть и собеседование в Zoom или Skype.",
+        "en": "TOEFL, Cambridge and Duolingo at B2 level are accepted too; no scores are given. The certificate must be from the last 5 years. You do not need one if you were taught in English before. Within 5 days of sending your papers you take an online English test and, on some programmes, mathematics or physics too. There is also an interview on Zoom or Skype."
+      },
+      "docs": [
+        {
+          "type": "passport",
+          "required": true
+        },
+        {
+          "type": "photo",
+          "required": true,
+          "note": {
+            "uz": "Bitta, 3x4 sm.",
+            "ru": "Одна, 3x4 см.",
+            "en": "One, 3x4 cm."
+          }
+        },
+        {
+          "type": "school_diploma",
+          "required": true,
+          "apostille": "after",
+          "note": {
+            "uz": "Apostilli asl nusxa qabul qilinganingizdan keyin, yashash ruxsatnomasi uchun kerak bo'ladi. Arizaga tarjima kerakmi, buni topa olmadik: institutdan so'rang.",
+            "ru": "Оригинал с апостилем понадобится после зачисления, для вида на жительство. Нужен ли перевод для заявки, найти не удалось: спросите в институте.",
+            "en": "You need the original with an apostille after admission, for the residence permit. We did not find whether a translation is needed to apply: ask the institute."
+          }
+        },
+        {
+          "type": "school_transcript",
+          "required": true,
+          "apostille": "after",
+          "note": {
+            "uz": "Attestat ilovasi (baholar), attestat bilan birga topshiriladi. Apostil keyin kerak bo'ladi.",
+            "ru": "Приложение с оценками, его подают вместе с аттестатом. Апостиль понадобится потом.",
+            "en": "The annex with your marks, handed in together with the school certificate. The apostille is needed later."
+          }
+        },
+        {
+          "type": "language_cert",
+          "required": true
+        },
+        {
+          "type": "other",
+          "required": false,
+          "note": {
+            "uz": "AIC xulosasi: attestat Latviyadagi qaysi hujjatga teng ekani haqida. O'zingizda bo'lmasa, institut hujjatlarni AICga o'zi yuboradi, bu pullik.",
+            "ru": "Заключение AIC о том, какому латвийскому документу соответствует ваш аттестат. Если его нет, институт сам отправит документы в AIC, это платно.",
+            "en": "A statement from AIC on which Latvian document your school certificate is equal to. If you do not have it, the institute sends your papers to AIC itself, for a fee."
+          }
+        },
+        {
+          "type": "criminal_record",
+          "required": true,
+          "later": true,
+          "apostille": "after",
+          "translate": [
+            "en",
+            "lv",
+            "ru"
+          ],
+          "note": {
+            "uz": "Yashash ruxsatnomasi uchun, qabul qilinganingizdan keyin so'raladi.",
+            "ru": "Для вида на жительство, просят после зачисления.",
+            "en": "For the residence permit, asked for once you are admitted."
+          }
+        }
+      ],
+      "intakes": [
+        {
+          "term": "2027-02",
+          "close": "2026-12-13",
+          "sure": true
+        },
+        {
+          "term": "2027-09",
+          "sure": false
+        }
+      ],
+      "method": "",
+      "apply_url": "https://tsi.lv/future-students/admission/",
+      "interview": "yes",
+      "scholarship": {
+        "uz": "Latviya davlat stipendiyasi: oyiga 500–700 yevro, ariza har yili 1-fevraldan 1-aprelgacha. Bakalavrlar 2-kursdan topshira oladi. O'zbekiston o'sha yilgi ro'yxatda borligini viaa.gov.lv saytidan tekshiring. TSI o'zi ham pulning 50, 75 yoki 100 foizini qoplaydigan grantlar beradi, lekin bir qismi faqat Latviyadan topshirganlarga. O'zbekistonliklarga berilishini so'rang.",
+        "ru": "Государственная стипендия Латвии: 500–700 евро в месяц, заявки каждый год с 1 февраля по 1 апреля. В бакалавриате можно подавать со 2 курса. Есть ли Узбекистан в списке на этот год, проверьте на viaa.gov.lv. У TSI есть и свои гранты на 50, 75 или 100% оплаты, но часть из них только для поступающих из Латвии. Дают ли их гражданам Узбекистана, спросите.",
+        "en": "Latvian state scholarship: 500–700 euros a month; applications run from 1 February to 1 April every year. Bachelor's students can apply from their 2nd year. Check on viaa.gov.lv whether Uzbekistan is on that year's list. TSI also has grants covering 50, 75 or 100% of tuition, but some are only for applicants from Latvia. Ask whether citizens of Uzbekistan can get one."
+      },
+      "notes": {
+        "uz": "Narx Computer Science, Computer Engineering and Electronics va Aviation Engineering sahifalaridan. Yil puli birdaniga to'lanadi. Ayrim davlat fuqarolari depozit ham to'laydi: 500 yevro yoki bir yillik narx, u oxirgi yil puliga o'tadi. O'zbekiston ro'yxatda bormi, topa olmadik: to'lashdan oldin so'rang. MDHdan kelganlarda hamma baho ijobiy bo'lishi, attestatni AIC tan olishi shart. Qishki qabul O'zbekiston uchun 13-dekabrda yopildi. Kuzgi muddat aytilmagan, Latviyada odatda iyun boshi. Yashash ruxsatnomasi uchun migratsiya idorasi talabalar sahifasida oyiga 620, boshqalarida 500 yevro deydi.",
+        "ru": "Цена со страниц Computer Science, Computer Engineering and Electronics и Aviation Engineering. Год оплачивают сразу целиком. Граждане некоторых стран платят и депозит: 500 евро или цену целого года, он идёт в счёт последнего года. Есть ли в списке Узбекистан, мы не нашли: спросите до оплаты. У поступающих из СНГ все оценки должны быть положительными, аттестат должен признать AIC. Зимний набор для Узбекистана закрылся 13 декабря. Осенний срок не назван, в Латвии это обычно начало июня. Для вида на жительство миграционная служба на странице для студентов пишет 620 евро в месяц, на других 500.",
+        "en": "Price: from the Computer Science, Computer Engineering and Electronics, and Aviation Engineering pages. The year is paid in one sum. Some nationalities also pay a deposit of 500 euros or a year's price, counted towards the last year. We did not find out if that includes Uzbekistan: ask before paying. CIS applicants must have no failing marks, and AIC must recognise the certificate. The winter intake closed for Uzbekistan on 13 December. The autumn deadline is not named (in Latvia usually early June). Residence permit: 620 euros a month on the migration office's student page, 500 on others."
+      },
+      "confidence": "official"
+    },
+    {
+      "code": "master-en",
+      "level": "master",
+      "name": {
+        "uz": "Magistratura (ingliz tilida)",
+        "ru": "Магистратура (на английском)",
+        "en": "Master's (in English)"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "it",
+        "aviation"
+      ],
+      "majors": [
+        "Computer Science: Software Engineering",
+        "Intelligent Transport and Smart Logistics"
+      ],
+      "tuition": {
+        "min": 4500,
+        "max": 4500,
+        "currency": "EUR",
+        "per": "year",
+        "year": 2026
+      },
+      "months": null,
+      "fee": {
+        "amount": 300,
+        "currency": "EUR"
+      },
+      "min_grade": null,
+      "tests": [
+        {
+          "test": "ielts",
+          "min": 6
+        },
+        {
+          "test": "cefr_en",
+          "min": 4
+        }
+      ],
+      "tests_required": true,
+      "tests_note": {
+        "uz": "TOEFL, Cambridge va Duolingo ham B2 darajada qabul qilinadi, ballari aytilmagan. Sertifikat oxirgi 5 yilda olingan bo'lsin. Avval ingliz tilida o'qigan bo'lsangiz, u shart emas. Hujjatlardan keyin 5 kun ichida ingliz tilidan, ayrim yo'nalishlarda matematika yoki fizikadan ham onlayn test topshiriladi. Zoom yoki Skype orqali suhbat ham bor.",
+        "ru": "Принимают и TOEFL, Cambridge, Duolingo на уровне B2, баллы не указаны. Сертификат должен быть получен за последние 5 лет. Если вы уже учились на английском, он не нужен. В течение 5 дней после подачи документов сдают онлайн-тест по английскому, на некоторых программах ещё по математике или физике. Есть и собеседование в Zoom или Skype.",
+        "en": "TOEFL, Cambridge and Duolingo at B2 level are accepted too; no scores are given. The certificate must be from the last 5 years. You do not need one if you were taught in English before. Within 5 days of sending your papers you take an online English test and, on some programmes, mathematics or physics too. There is also an interview on Zoom or Skype."
+      },
+      "docs": [
+        {
+          "type": "passport",
+          "required": true
+        },
+        {
+          "type": "photo",
+          "required": true,
+          "note": {
+            "uz": "Bitta, 3x4 sm.",
+            "ru": "Одна, 3x4 см.",
+            "en": "One, 3x4 cm."
+          }
+        },
+        {
+          "type": "uni_diploma",
+          "required": true,
+          "apostille": "after",
+          "note": {
+            "uz": "Apostilli asl nusxa qabul qilinganingizdan keyin, yashash ruxsatnomasi uchun kerak bo'ladi. Arizaga tarjima kerakmi, buni topa olmadik: institutdan so'rang.",
+            "ru": "Оригинал с апостилем понадобится после зачисления, для вида на жительство. Нужен ли перевод для заявки, найти не удалось: спросите в институте.",
+            "en": "You need the original with an apostille after admission, for the residence permit. We did not find whether a translation is needed to apply: ask the institute."
+          }
+        },
+        {
+          "type": "uni_transcript",
+          "required": true,
+          "apostille": "after",
+          "note": {
+            "uz": "Diplom ilovasi (baholar), diplom bilan birga topshiriladi. Apostil keyin kerak bo'ladi.",
+            "ru": "Приложение с оценками, его подают вместе с дипломом. Апостиль понадобится потом.",
+            "en": "The annex with your marks, handed in together with the diploma. The apostille is needed later."
+          }
+        },
+        {
+          "type": "language_cert",
+          "required": true
+        },
+        {
+          "type": "other",
+          "required": false,
+          "note": {
+            "uz": "AIC xulosasi: diplom Latviyadagi qaysi hujjatga teng ekani haqida. O'zingizda bo'lmasa, institut hujjatlarni AICga o'zi yuboradi, bu pullik.",
+            "ru": "Заключение AIC о том, какому латвийскому документу соответствует ваш диплом. Если его нет, институт сам отправит документы в AIC, это платно.",
+            "en": "A statement from AIC on which Latvian document your diploma is equal to. If you do not have it, the institute sends your papers to AIC itself, for a fee."
+          }
+        },
+        {
+          "type": "criminal_record",
+          "required": true,
+          "later": true,
+          "apostille": "after",
+          "translate": [
+            "en",
+            "lv",
+            "ru"
+          ],
+          "note": {
+            "uz": "Yashash ruxsatnomasi uchun, qabul qilinganingizdan keyin so'raladi.",
+            "ru": "Для вида на жительство, просят после зачисления.",
+            "en": "For the residence permit, asked for once you are admitted."
+          }
+        }
+      ],
+      "intakes": [
+        {
+          "term": "2027-09",
+          "sure": false
+        }
+      ],
+      "method": "",
+      "apply_url": "https://tsi.lv/future-students/admission/",
+      "interview": "yes",
+      "scholarship": {
+        "uz": "Latviya davlat stipendiyasi: oyiga 500–700 yevro, ariza har yili 1-fevraldan 1-aprelgacha, magistrlar 1-kursdan topshira oladi. O'zbekiston o'sha yilgi ro'yxatda borligini viaa.gov.lv saytidan tekshiring. TSI chegirmalari (2026-yil mart): butun magistratura puli birdaniga to'lansa 30%, yaxshi o'qiganlarga 10%. Chet elliklarga berilishini so'rang.",
+        "ru": "Государственная стипендия Латвии: 500–700 евро в месяц, заявки каждый год с 1 февраля по 1 апреля, в магистратуре можно подавать с 1 курса. Есть ли Узбекистан в списке на этот год, проверьте на viaa.gov.lv. Скидки TSI (март 2026): 30%, если сразу оплатить всю магистратуру, и 10% за хорошую учёбу. Дают ли их иностранцам, спросите.",
+        "en": "Latvian state scholarship: 500–700 euros a month; applications run from 1 February to 1 April every year, and master's students can apply from their 1st year. Check on viaa.gov.lv whether Uzbekistan is on that year's list. TSI discounts (March 2026): 30% if you pay for the whole master's at once, 10% for good marks. Ask whether foreign students get them."
+      },
+      "notes": {
+        "uz": "Narx Software Engineering va Intelligent Transport and Smart Logistics sahifalaridan. Ayrim davlat fuqarolari depozit ham to'laydi: 500 yevro yoki bir yillik narx, u oxirgi yil puliga o'tadi. O'zbekiston ro'yxatda bormi, topa olmadik: to'lashdan oldin so'rang. Diplomni AIC tan olishi shart. Hujjatlarni tekshirish, shartnoma va viza taklifi bir oy yoki undan ko'p vaqt oladi. Kuzgi muddat hali aytilmagan, Latviyada odatda iyun boshi. Yashash ruxsatnomasi uchun migratsiya idorasi talabalar sahifasida oyiga 620 yevro, boshqa sahifalarida 500 yevro deydi: aniqlab oling.",
+        "ru": "Цена со страниц Software Engineering и Intelligent Transport and Smart Logistics. Граждане некоторых стран платят и депозит: 500 евро или цену целого года, он идёт в счёт последнего года. Есть ли в списке Узбекистан, мы не нашли: спросите до оплаты. Диплом должен признать AIC. Проверка документов, договор и приглашение для визы занимают месяц или больше. Осенний срок ещё не назван, в Латвии это обычно начало июня. Для вида на жительство миграционная служба на странице для студентов пишет 620 евро в месяц, на других 500: уточните.",
+        "en": "The price is from the pages of Software Engineering and of Intelligent Transport and Smart Logistics. Citizens of some countries also pay a deposit of 500 euros or a year's price, counted towards the last year. We did not find out if that includes Uzbekistan: ask before paying. AIC must recognise the diploma. Checking the papers, the contract and the visa invitation take a month or more. The autumn deadline is not named yet; in Latvia it is usually early June. For the residence permit the migration office names 620 euros a month on its page for students, 500 on others: check which applies."
+      },
+      "confidence": "official"
+    }
+  ]
+}

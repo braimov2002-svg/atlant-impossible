@@ -1,6 +1,6 @@
 // The hourly job (cron in wrangler.jsonc): sends waiting mails, and once a day, from eight
 // in the morning in Tashkent, reminds people, fetches exchange rates and cleans up.
-import { tashkentToday } from '../shared/dates';
+import { daysBetween, tashkentToday } from '../shared/dates';
 import type { Rates } from '../shared/match';
 import { CURRENCIES, type Currency } from '../shared/names';
 import type { NoticeKind } from '../shared/notify';
@@ -9,6 +9,7 @@ import { refreshDrafts } from './apps';
 import { all, first, parse, run, stamp, stmt, type Bindings } from './db';
 import { dropFiles, type FileRow } from './files';
 import { flushMail, KEEPER, noticesFor } from './notices';
+import { readySql } from './profiles';
 import { wake, wakeWaiting } from './push';
 import { cleanRates, getSettings, putSetting } from './settings';
 
@@ -184,7 +185,9 @@ const REMINDERS: Reminder[] = [
   },
   {
     kind: 'deadline', params: `${UNI}, 'days', ${toSend.left}, 'date', ${LAST}, 'late', CASE WHEN x.send_by < p.today THEN 1 END, ${ABOUT}`, link: PAGE, once: `x.id || ':' || ${toSend.step}`,
-    from: `applications x ${OWNER} WHERE x.status IN ('draft', 'fix') AND (x.status = 'draft' OR x.sent_at IS NULL) AND ${toSend.soon} ORDER BY ${LAST}`,
+    // Not for a draft that cannot be sent: its start comes before the student has finished school or university.
+    from: `applications x ${OWNER} LEFT JOIN profiles s ON s.user_id = x.user_id
+            WHERE ((x.status = 'draft' AND x.term >= ${readySql(`json_extract(x.program, '$.level')`)}) OR (x.status = 'fix' AND x.sent_at IS NULL)) AND ${toSend.soon} ORDER BY ${LAST}`,
   },
   {
     // What was asked for and has not come. Close to the last day the reminder above says it.
@@ -218,8 +221,9 @@ const REMINDERS: Reminder[] = [
 // --- exchange rates ------------------------------------------------------
 
 const BANK = 'https://cbu.uz/uz/arkhiv-kursov-valyut/json/';
-/** A bigger change than this is a mistake in the list and not the market. */
+/** A bigger change than this is a mistake in the list and not the market, unless it lasts longer than a week. */
 const JUMP = 0.3;
+const WEEK = 7;
 
 /**
  * The Central Bank's list (soums per so many units) as units per dollar; null when the
@@ -240,11 +244,13 @@ export function ratesFrom(list: unknown, old: Rates): { rates: Rates; on: string
   return { rates: cleanRates(rates), on: `${y}-${m}-${d}` };
 }
 
-async function newRates({ DB: db }: Bindings) {
-  const { rates, rates_auto } = await getSettings(db);
+/** `first`: what stands there was typed by hand, perhaps wrongly, and says nothing about the bank's list. */
+export async function newRates({ DB: db }: Bindings, first = false) {
+  const { rates, rates_on, rates_auto } = await getSettings(db);
   if (!rates_auto) return;
+  const old: Rates = first || daysBetween(rates_on, tashkentToday()) > WEEK ? {} : rates;
   const res = await fetch(BANK, { signal: AbortSignal.timeout(10_000) });
-  const fresh = res.ok ? ratesFrom(await res.json(), rates) : null;
+  const fresh = res.ok ? ratesFrom(await res.json(), old) : null;
   if (!fresh) throw new Error(`no usable rates (${res.status}); the old ones stay`);
   await run(
     db,
@@ -252,6 +258,6 @@ async function newRates({ DB: db }: Bindings) {
     `INSERT INTO settings (key, value)
      SELECT r.key, r.value FROM (SELECT 'rates' AS key, ? AS value UNION ALL SELECT 'rates_on', ?) r WHERE NOT EXISTS (SELECT 1 FROM settings WHERE key = 'rates_auto' AND value = 'false')
      ON CONFLICT (key) DO UPDATE SET value = excluded.value, updated_at = datetime('now')`,
-    JSON.stringify(fresh.rates), JSON.stringify(fresh.on),
+    JSON.stringify({ ...rates, ...fresh.rates }), JSON.stringify(fresh.on),
   );
 }

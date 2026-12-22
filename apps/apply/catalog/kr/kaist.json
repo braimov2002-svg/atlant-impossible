@@ -36,12 +36,12 @@
       "months": null,
       "fee": { "amount": 80, "currency": "USD" },
       "min_grade": null,
-      "tests": [{ "test": "ielts", "min": 6.5 }, { "test": "toefl", "min": 83 }, { "test": "toeic", "min": 720 }, { "test": "teps", "min": 326 }],
+      "tests": [],
       "tests_required": true,
       "tests_note": {
-        "uz": "Sertifikat shart, lekin bu ballar KAIST tavsiyasi, qat'iy chegara emas. 2026-yil 21-yanvardan boshlab topshirilgan TOEFL uchun yangi shkalada 4.5. 2027-yil 14-yanvargacha bo'lgan qabulga 2025-yil 4-fevraldan oldin topshirilgan imtihon o'tmaydi.",
-        "ru": "Сертификат обязателен, но эти баллы KAIST рекомендует, это не строгий минимум. Для TOEFL, сданного с 21 января 2026 года, 4.5 по новой шкале. В наборе до 14 января 2027 года не подойдёт экзамен, сданный раньше 4 февраля 2025 года.",
-        "en": "A certificate is a must, but KAIST calls these scores recommended, not a strict minimum. For a TOEFL taken from 21 January 2026 on it is 4.5 on the new scale. In the round that closes on 14 January 2027, a test taken before 4 February 2025 does not count."
+        "uz": "Sertifikat shart, lekin qat'iy eng past ball yo'q. KAIST tavsiyasi: IELTS 6.5, TOEFL iBT 83 (2026-yil 21-yanvardan topshirilganiga yangi shkalada 4.5), TOEIC 720 yoki New TEPS 326. 2027-yil 14-yanvargacha bo'lgan qabulga 2025-yil 4-fevraldan oldin topshirilgan imtihon o'tmaydi.",
+        "ru": "Сертификат обязателен, но строгого минимума нет. KAIST рекомендует IELTS 6.5, TOEFL iBT 83 (для сданного с 21 января 2026 года 4.5 по новой шкале), TOEIC 720 или New TEPS 326. В наборе до 14 января 2027 года не подойдёт экзамен, сданный раньше 4 февраля 2025 года.",
+        "en": "A certificate is a must, but there is no strict minimum. KAIST recommends IELTS 6.5, TOEFL iBT 83 (4.5 on the new scale if taken from 21 January 2026 on), TOEIC 720 or New TEPS 326. In the round that closes on 14 January 2027, a test taken before 4 February 2025 does not count."
       },
       "school_years": null,
       "funds": null,
@@ -50,7 +50,7 @@
         { "type": "motivation", "required": true, "note": { "uz": "Onlayn arizadagi insho savollariga javoblar. Savollar 2027-yil qo'llanmasining 18-betida.", "ru": "Ответы на вопросы для эссе в онлайн-заявке. Вопросы на странице 18 руководства на 2027 год.", "en": "Answers to the essay questions in the online form. The questions are on page 18 of the 2027 guide." } },
         { "type": "school_transcript", "required": true, "translate": ["en"], "note": { "uz": "O'qigan barcha maktab, litsey yoki kollejlaringizdan, oxirgi 2–3 yil uchun, hali tugamagan fanlar bilan birga. Tarjimada tarjima byurosi yoki notarius muhri bo'lsin. Universitetda o'qigan bo'lsangiz, u yerdagi baholar ham kerak.", "ru": "Из всех школ, лицеев или колледжей, где вы учились, за последние 2–3 года, вместе с ещё не законченными предметами. На переводе нужна печать бюро переводов или нотариуса. Если учились в вузе, нужны оценки и оттуда.", "en": "From every school, lyceum or college you attended, for the last 2–3 years, including subjects still in progress. The translation needs the seal of a translation office or a notary. If you have studied at a university, its grades too." } },
         { "type": "language_cert", "required": true, "note": { "uz": "Ingliz tili: IELTS, TOEFL iBT, TOEIC yoki New TEPS, bittasi yetadi.", "ru": "Английский: IELTS, TOEFL iBT, TOEIC или New TEPS, достаточно одного.", "en": "English: IELTS, TOEFL iBT, TOEIC or New TEPS; one is enough." } },
-        { "type": "other", "required": true, "note": { "uz": "Rasmiy imtihon natijasi. Kamida bittasi kerak: SAT, ACT, AP, IB, A-Level yoki mamlakatingizdagi bitiruv yoxud universitetga kirish imtihoni. Matematika va tabiiy fanlardan kuchli natija tavsiya etiladi. O'zbekistondagi kirish imtihoni o'tadimi, KAISTdan so'rang.", "ru": "Результат официального экзамена. Нужен хотя бы один: SAT, ACT, AP, IB, A-Level либо выпускной или вступительный экзамен вашей страны. Советуют показать сильные результаты по математике и естественным наукам. Подойдёт ли вступительный экзамен Узбекистана, спросите KAIST.", "en": "The result of an official exam. At least one is needed: SAT, ACT, AP, IB, A-Level or your country's national school-leaving or university entrance exam. Strong maths and science are encouraged. Ask KAIST whether the Uzbek entrance exam will do." } },
+        { "type": "other", "required": true, "earned": true, "note": { "uz": "Rasmiy imtihon natijasi. Kamida bittasi kerak: SAT, ACT, AP, IB, A-Level yoki mamlakatingizdagi bitiruv yoxud universitetga kirish imtihoni. Matematika va tabiiy fanlardan kuchli natija tavsiya etiladi. O'zbekistondagi kirish imtihoni o'tadimi, KAISTdan so'rang.", "ru": "Результат официального экзамена. Нужен хотя бы один: SAT, ACT, AP, IB, A-Level либо выпускной или вступительный экзамен вашей страны. Советуют показать сильные результаты по математике и естественным наукам. Подойдёт ли вступительный экзамен Узбекистана, спросите KAIST.", "en": "The result of an official exam. At least one is needed: SAT, ACT, AP, IB, A-Level or your country's national school-leaving or university entrance exam. Strong maths and science are encouraged. Ask KAIST whether the Uzbek entrance exam will do." } },
         { "type": "passport", "required": true, "note": { "uz": "Pasport yoki ID karta nusxasi.", "ru": "Копия паспорта или ID-карты.", "en": "A copy of your passport or ID card." } },
         { "type": "recommendation", "required": false, "note": { "uz": "2027-yil qabulidan boshlab ixtiyoriy, ko'pi bilan 2 ta.", "ru": "С набора 2027 года по желанию, не больше 2.", "en": "Optional from the 2027 admission on, up to 2." } },
         { "type": "other", "required": false, "note": { "uz": "Maktab ma'lumotnomasi (school report) va mukofotlar. Ixtiyoriy. Ma'lumotnoma maktabning baholash tizimi va natijalaringiz haqida bo'ladi.", "ru": "Справка школы (school report) и награды. По желанию. В справке пишут о системе оценок школы и ваших результатах.", "en": "School report and any awards. Optional. The report is about your school's grading system and your results." } }
@@ -74,7 +74,8 @@
         "ru": "На март 2027 года был только ранний этап, он закрыт. На сентябрь 2027 года в основном этапе всё нужно загрузить до 14 января, 14:00 по Ташкенту. Школу нужно окончить до 28 февраля для марта и до 31 августа для сентября. У вас не должно быть гражданства Кореи; если оно есть у кого-то из родителей, сначала спросите KAIST. Можно попросить освободить вас от сбора за заявку. Место в общей комнате общежития около 166 000 вон в месяц (даты на странице нет). Список специальностей, сумму в банке для визы и правило об апостиле мы не нашли.",
         "en": "For March 2027 there was only the Early round, which has closed. For September 2027, in the Regular round, everything must be uploaded by 14 January, 14:00 Tashkent time. You must finish school by 28 February for March and by 31 August for September. You may not hold Korean citizenship; if one of your parents does, ask KAIST first. You can ask for the application fee to be waived. A place in a shared dormitory room is about KRW 166,000 a month (the page has no date). We did not find the list of majors, the bank balance for the visa or the apostille rule."
       },
-      "confidence": "official"
+      "confidence": "official",
+      "contest": true
     },
     {
       "code": "master",
@@ -87,7 +88,7 @@
       "fee": null,
       "min_grade": null,
       "tests": [],
-      "tests_required": null,
+      "tests_required": true,
       "tests_note": {
         "uz": "Ingliz tili sertifikati so'raladi: 2027-yil mart qabuli uchun imtihon 2024-yil 1-sentabrdan oldin topshirilgan bo'lmasligi kerak edi. Eng past ballni topa olmadik. Bakalavrda KAIST IELTS 6.5 yoki TOEFL 83 ni tavsiya qiladi.",
         "ru": "Сертификат по английскому просят: для марта 2027 года экзамен нужно было сдать не раньше 1 сентября 2024 года. Минимальный балл мы не нашли. Для бакалавриата KAIST рекомендует IELTS 6.5 или TOEFL 83.",

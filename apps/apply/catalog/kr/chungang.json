@@ -140,6 +140,59 @@
       "confidence": "secondary"
     },
     {
+      "code": "bachelor-ko-medicine",
+      "level": "bachelor",
+      "name": { "uz": "Bakalavr, koreys tilida (tibbiyot)", "ru": "Бакалавриат на корейском языке (медицина)", "en": "Bachelor's, Korean track (Medicine)" },
+      "teach": ["ko"],
+      "fields": ["health"],
+      "majors": ["Medicine"],
+      "tuition": { "min": 5320000, "max": 8470000, "currency": "KRW", "per": "semester", "year": 2026 },
+      "months": 48,
+      "fee": { "amount": 150000, "currency": "KRW" },
+      "min_grade": null,
+      "tests": [{ "test": "topik", "min": 6 }],
+      "tests_required": true,
+      "tests_note": {
+        "uz": "O'qishni boshlash uchun TOPIK 4 (dizayn, Applied Music, o'yin va animatsiyada TOPIK 3) yoki CAU til kursining 4-darajasi kerak, tibbiyotga TOPIK 6.",
+        "ru": "Чтобы начать учёбу, нужен TOPIK 4 (дизайн, Applied Music, игры и анимация: TOPIK 3) или 4-й уровень языкового курса CAU, на медицину TOPIK 6.",
+        "en": "To start classes you need TOPIK 4 (TOPIK 3 for design, Applied Music, games and animation) or level 4 of CAU's Korean course; medicine asks for TOPIK 6."
+      },
+      "school_years": null,
+      "funds": { "amount": 20000000, "currency": "KRW" },
+      "docs": [
+        { "type": "application_form", "required": true, "note": { "uz": "Onlayn to'ldiriladi.", "ru": "Заполняют онлайн.", "en": "Filled in online." } },
+        { "type": "motivation", "required": true, "note": { "uz": "StudyU saytidagi ro'yxatda bor.", "ru": "Есть в списке на сайте StudyU.", "en": "On the list of the StudyU site." } },
+        { "type": "photo", "required": true, "note": { "uz": "Universitetning 2025-yil qo'llanmasida so'ralgan.", "ru": "Просили в правилах университета 2025 года.", "en": "Asked for in the university's 2025 guide." } },
+        { "type": "passport", "required": true },
+        { "type": "parents_passport", "required": true, "note": { "uz": "Bu yo'l ota-onasi ham xorijlik bo'lganlar uchun.", "ru": "Этот путь для тех, у кого и родители иностранцы.", "en": "This route is for those whose parents are foreign citizens too." } },
+        { "type": "family_certificate", "required": true, "note": { "uz": "Ota-onangiz bilan qarindoshlikni tasdiqlaydi. O'rniga tug'ilganlik guvohnomasi bo'ladimi, so'rang.", "ru": "Подтверждает родство с родителями. Подойдёт ли вместо неё свидетельство о рождении, спросите.", "en": "Proves you are your parents' child. Ask whether a birth certificate will do instead." } },
+        { "type": "school_diploma", "required": true, "apostille": true, "translate": ["en", "ko"], "note": { "uz": "Apostil yoki Koreya konsulligi tasdig'i bilan. Koreys yoki ingliz tilida bo'lmasa, notarial tarjima ham kerak. Asl nusxasini pochta orqali yuborish kerakmi, topa olmadik: so'rang.", "ru": "С апостилем или заверением консульства Кореи. Если документ не на корейском и не на английском, нужен и нотариальный перевод. Нужно ли отправлять оригинал почтой, мы не нашли: спросите.", "en": "With an apostille or a Korean consulate's confirmation. If it is not in Korean or English, a notarised translation is needed too. We did not find whether the original must be posted: ask." } },
+        { "type": "school_transcript", "required": true, "apostille": true, "translate": ["en", "ko"], "note": { "uz": "Attestat bilan bir xil talab.", "ru": "Требования те же, что к аттестату.", "en": "The same rules as for the school certificate." } },
+        { "type": "language_cert", "required": true },
+        { "type": "bank_statement", "required": true, "note": { "uz": "Viza uchun 20 mln von (StudyU ma'lumoti). Ma'lumotnoma qaysi bankdan va qachon olinishini universitetning yangi qo'llanmasidan qarang.", "ru": "Для визы 20 млн вон (данные StudyU). Из какого банка и когда брать справку, смотрите в новых правилах университета.", "en": "KRW 20 million for the visa (StudyU). See the university's new guide for which bank it must come from and when." } }
+      ],
+      "intakes": [
+        { "term": "2027-03", "open": "2026-08-31", "close": "2026-09-18", "docs_by": null, "result": null, "start": null, "sure": true },
+        { "term": "2027-03", "open": "2026-11-16", "close": "2026-11-27", "docs_by": null, "result": "2026-12-18", "start": null, "sure": false },
+        { "term": "2027-09", "open": "2027-03-23", "close": "2027-04-17", "docs_by": null, "result": null, "start": null, "sure": false }
+      ],
+      "result_weeks": null,
+      "method": "portal",
+      "apply_url": "https://oia.cau.ac.kr/cauoie/under/recruitment-guidelines.do",
+      "interview": "",
+      "scholarship": {
+        "uz": "Universitetning 2025-yil qo'llanmasi va K-Admission saytiga ko'ra, birinchi semestr kontraktiga chegirma: TOPIK 6 bilan 100%, TOPIK 5 yoki CAU til kursining 5-darajasi bilan 50%, CAU til kursining 4-darajasi bilan 30%. TOPIK 4 ning o'zi uchun chegirma ko'rmadik. Ikkinchi semestrdan stipendiya baholarga bog'liq. 2025-yil qo'llanmasida tibbiyot fakultetiga bu chegirma berilmasligi yozilgan. Yangi shartlarni universitetdan so'rang.",
+        "ru": "По правилам университета 2025 года и сайту K-Admission, скидка на первый семестр: TOPIK 6 даёт 100%, TOPIK 5 или 5-й уровень языкового курса CAU даёт 50%, 4-й уровень курса CAU даёт 30%. Скидки за сам TOPIK 4 мы не увидели. Со второго семестра стипендия зависит от оценок. В правилах 2025 года сказано, что на медицинский факультет эта скидка не распространяется. Новые условия спросите в университете.",
+        "en": "By the university's 2025 guide and the K-Admission site, the first-semester discount is 100% with TOPIK 6, 50% with TOPIK 5 or level 5 of CAU's Korean course, 30% with level 4 of CAU's course. We saw no discount for TOPIK 4 itself. From the second semester the scholarship depends on your grades. The 2025 guide says the School of Medicine is left out of this discount. Ask the university for the new terms."
+      },
+      "notes": {
+        "uz": "Narx va ariza to'lovi StudyU saytidan. 2026-yilda bir semestr: gumanitar fanlar 5 320 000 von, muhandislik 6 993 000, eng qimmati taxminan 8,47 mln. Mart qabuli yopilgan. Ikkinchi bosqich kunlari (16–27-noyabr, natija 18-dekabr) StudyU va K-Admission'dan, universitet sahifasida faqat oylari bor. Sentabr sanalari 2026-yil birinchi bosqichidan olingan (23-mart – 17-aprel), keyingisini topa olmadik. Hujjatlar ro'yxati qisman shu saytlardan: uni yangi qo'llanma bilan solishtiring.",
+        "ru": "Цена и сбор за заявку с сайта StudyU. Семестр в 2026 году: гуманитарные науки 5 320 000 вон, инженерия 6 993 000, самая высокая цена около 8,47 млн. Приём на март закрыт. Дни второго этапа (16–27 ноября, ответ 18 декабря) взяты с сайтов StudyU и K-Admission, на странице университета только месяцы. Даты на сентябрь взяты из первого этапа 2026 года (23 марта – 17 апреля), даты следующего мы не нашли. Список документов частично с этих же сайтов: сверьте его с новыми правилами университета.",
+        "en": "Price and application fee are from StudyU. One semester in 2026: humanities KRW 5,320,000, engineering 6,993,000, the highest about 8.47 million. March is closed. The days of the second round (16–27 November, results 18 December) are from StudyU and K-Admission; the university's page gives only the months. The September dates come from the first round of 2026 (23 March – 17 April); we did not find the next one. The document list is partly from the same sites: compare it with the university's new guide."
+      },
+      "confidence": "secondary"
+    },
+    {
       "code": "bachelor-en",
       "level": "bachelor",
       "name": { "uz": "Bakalavr, ingliz tilida", "ru": "Бакалавриат на английском языке", "en": "Bachelor's, English track" },
@@ -203,7 +256,7 @@
       "fee": null,
       "min_grade": null,
       "tests": [],
-      "tests_required": null,
+      "tests_required": true,
       "tests_note": {
         "uz": "Asosiy talab koreys tili, ingliz tili bali faqat uni qabul qiladigan yo'nalishlarda o'tadi. Eng past darajani ko'ra olmadik: qo'llanmadan qarang. Sertifikat ariza kunida qo'lingizda bo'lishi shart, kutilayotgan natija o'tmaydi. Dissertatsiyadan oldingi semestrgacha TOPIK 4 olish kerak (tabiiy fanlar, muhandislik va tibbiyotdan tashqari).",
         "ru": "Главное требование: корейский язык; балл по английскому подходит только там, где специальность его принимает. Минимальный уровень мы не увидели: смотрите в правилах. Сертификат должен быть на руках в день подачи, ожидаемый результат не подойдёт. К семестру перед диссертацией нужен TOPIK 4 (кроме естественных наук, инженерии и медицины).",

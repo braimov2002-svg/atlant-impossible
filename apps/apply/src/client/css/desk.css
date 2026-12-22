@@ -75,6 +75,7 @@
 .dk-now { display: grid; gap: 6px; }
 .dk-now > .banner { margin-top: 8px; }
 .dk-next { display: grid; gap: 14px; padding: clamp(20px, 4cqi, 32px); }
+.dk-next:last-child { margin-bottom: 14px; }
 .dk-next .cluster { margin-top: 6px; }
 @container (max-width: 519px) { .dk-next .cluster { display: grid; } }
 .dk-next p { max-width: 65ch; overflow-wrap: anywhere; }
@@ -189,6 +190,9 @@
 .dk-judge { display: grid; gap: 12px; }
 .dk-judged { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
 .dk-choice { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+/* The key stands beside the words, also when they take two lines. */
+.dk-choice > .btn { padding-inline: 12px; text-wrap: balance; }
+.dk-choice > .btn > span:last-child { display: flex; align-items: center; }
 .dk-reason { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 6px 13px; border: 1.5px solid var(--edge); border-radius: var(--r); font-size: 0.9375rem; font-weight: 600; line-height: 1.2; }
 .dk-reason[aria-pressed='true'] { border-color: var(--main); background: var(--main); color: var(--on-main); }
 .dk-key { display: inline-grid; place-items: center; min-width: 22px; height: 22px; margin-left: 10px; vertical-align: 1px; border: 1.5px solid currentcolor; border-radius: 5px; font: 700 0.8125rem/1 var(--text); opacity: 0.7; }

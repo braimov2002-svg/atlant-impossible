@@ -164,7 +164,18 @@
         "amount": 23448,
         "currency": "CAD"
       },
-      "docs": [],
+      "docs": [
+        {
+          "type": "other",
+          "required": true,
+          "earned": true,
+          "note": {
+            "uz": "GMAT yoki GRE, kasbiy malaka yoki ish tajribasi. Shulardan bittasi kerak: oxirgi 5 yilda topshirilgan GMAT yoki GRE natijasi, kasbiy malaka guvohnomasi yoki mutaxassis yoxud rahbar sifatida kamida 3 yillik ish tajribasi haqida hujjat.",
+            "ru": "GMAT или GRE, профессиональная квалификация или опыт работы. Нужно что-то одно: результат GMAT или GRE за последние 5 лет, документ о профессиональной квалификации или подтверждение не менее 3 лет работы специалистом или руководителем.",
+            "en": "GMAT or GRE, a professional qualification or work experience. One of these is needed: a GMAT or GRE result from the last 5 years, a professional qualification, or proof of at least 3 years of professional or management work."
+          }
+        }
+      ],
       "intakes": [
         {
           "term": "2027-04",

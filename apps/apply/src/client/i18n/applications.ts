@@ -9,7 +9,7 @@ export const applications = dict({
   nothing_now_text: ["Biror narsa o'zgarishi bilan xabar beramiz.", 'Как только что-то изменится, мы сообщим.', 'We will tell you as soon as something changes.'],
   none_open: ["Ochiq arizangiz yo'q", 'Открытых заявок нет', 'You have no open applications'],
   won: ["O'rningiz tasdiqlangan", 'Ваше место подтверждено', 'Your place is confirmed'],
-  shut: ['Qabul yopilgan', 'Набор закрыт', 'Intake closed'],
+  shut: ["Hozir yuborib bo'lmaydi", 'Сейчас отправить нельзя', 'Cannot be sent now'],
   over: ['Yakunlangan arizalar: {n} ta', 'Завершённые заявки: {n}', 'Finished applications: {n}'],
   empty: ["Hali arizangiz yo'q", 'У вас пока нет заявок', 'You have no applications yet'],
   empty_text: ["Universitet tanlang: kerakli hujjatlar va oxirgi muddat shu yerda ko'rinadi.", 'Выберите университет, и здесь появятся нужные документы и срок отправки.', 'Choose a university, and this page will show which documents it needs and by when.'],

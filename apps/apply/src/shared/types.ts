@@ -205,8 +205,11 @@ export interface AppRow {
   created_at: string;
   submitted_at: string | null;
   updated_at: string;
-  /** It cannot be sent as it is: its programme has left the catalog, or its start no longer takes applications. */
-  shut?: 'gone' | 'closed';
+  /**
+   * It cannot be sent as it is: its programme has left the catalog, its start no longer takes
+   * applications, or it is a draft for a start before the student finishes school (for a master's: university).
+   */
+  shut?: 'gone' | 'closed' | 'early';
   /** Staff only. */
   student?: Person;
   /** Staff only: what must be done by when, and whether that day has passed. */

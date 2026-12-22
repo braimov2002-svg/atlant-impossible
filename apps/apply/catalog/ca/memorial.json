@@ -76,19 +76,10 @@
         "en"
       ],
       "fields": [
-        "business",
-        "engineering",
         "health",
-        "education",
-        "design",
         "science"
       ],
       "majors": [
-        "Commerce (co-op)",
-        "Engineering",
-        "Nursing (BScN)",
-        "Education",
-        "Music",
         "Dietetics"
       ],
       "tuition": {
@@ -151,6 +142,324 @@
         "uz": "Narx 2026–27-yil uchun (ikki semestr, 10 fan); ustiga yig'im va tibbiy sug'urta taxminan 945 Kanada dollari. 1-mart — universitet tavsiya qilgan sana, keyin kelgan arizalar imkon bo'lsa ko'riladi. Ba'zi yo'nalishlarning o'z muddati bor: hamshiralik (Nursing) 2027-yil 20-yanvar, hujjatlar 3-fevral; Education va Music 15-yanvar; Commerce 15-may; muhandislik 1-iyun. Ariza to'lovi 2025–26-yilgi jadvaldan. O'qish ruxsatnomasi (study permit) uchun o'qish va yo'l pulidan tashqari yashash uchun 23 448 Kanada dollari ko'rsatiladi. O'zbek attestati haqida alohida qoida topmadik: universitetdan so'rang.",
         "ru": "Цена за 2026–27 год (два семестра, 10 курсов); сверху сборы и медстраховка, около 945 канадских долларов. 1 марта — рекомендуемая дата, поздние заявки рассматривают по возможности. У некоторых программ свой срок: Nursing (сестринское дело) — 20 января 2027 года, документы 3 февраля; Education и Music — 15 января; Commerce — 15 мая; инженерия — 1 июня. Сбор за заявку — из таблицы 2025–26 года. Для разрешения на учёбу (study permit) кроме денег на обучение и дорогу показывают 23 448 канадских долларов на жизнь. Отдельного правила для узбекского аттестата мы не нашли: уточните в университете.",
         "en": "The price is for 2026–27 (two semesters, 10 courses); fees and health insurance add about CAD 945. 1 March is the priority date; later applications are handled as time permits. Some programmes have their own deadline: Nursing 20 January 2027, documents 3 February; Education and Music 15 January; Commerce 15 May; engineering 1 June. The application fee comes from the 2025–26 table. For the study permit you show CAD 23,448 for living, on top of the money for tuition and travel. We found no separate rule for the Uzbek certificate: ask the university."
+      },
+      "confidence": "official"
+    },
+    {
+      "code": "bachelor-en-nursing",
+      "level": "bachelor",
+      "name": {
+        "uz": "Bakalavr: hamshiralik (BScN), ingliz tilida",
+        "ru": "Бакалавриат: сестринское дело (BScN), на английском",
+        "en": "Bachelor's: Nursing (BScN), in English"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "health"
+      ],
+      "majors": [
+        "Nursing (BScN)"
+      ],
+      "tuition": {
+        "min": 22500,
+        "max": 22500,
+        "currency": "CAD",
+        "per": "year",
+        "year": 2026
+      },
+      "months": null,
+      "fee": {
+        "amount": 300,
+        "currency": "CAD"
+      },
+      "min_grade": null,
+      "tests": [
+        {
+          "test": "ielts",
+          "min": 6.5
+        },
+        {
+          "test": "toefl",
+          "min": 83
+        },
+        {
+          "test": "duolingo",
+          "min": 115
+        }
+      ],
+      "tests_required": true,
+      "tests_note": {
+        "uz": "IELTSda Reading va Writing kamida 6. TOEFL 2026-yil yanvarigacha topshirilgan bo'lsa 83, Reading va Writing 20 dan; yangi shkalada umumiy 4.5, Reading va Writing 4.0 dan. Cambridge C1 yoki C2 (176) va CAEL (60) ham bo'ladi. Test arizadan ko'pi bilan 2 yil oldin topshirilgan bo'lsin.",
+        "ru": "IELTS: Reading и Writing не ниже 6. TOEFL, сданный до января 2026 года: 83, Reading и Writing по 20; по новой шкале 4.5 в целом, Reading и Writing по 4.0. Подходят и Cambridge C1 или C2 (176), CAEL (60). Тест должен быть сдан не раньше чем за 2 года до подачи заявки.",
+        "en": "IELTS: Reading and Writing at least 6. TOEFL taken up to January 2026: 83 with 20 in Reading and in Writing; on the new scale 4.5 overall, 4.0 in Reading and in Writing. Cambridge C1 or C2 (176) and CAEL (60) also count. The test may be at most 2 years old when you apply."
+      },
+      "school_years": null,
+      "funds": {
+        "amount": 23448,
+        "currency": "CAD"
+      },
+      "docs": [],
+      "intakes": [
+        {
+          "term": "2027-09",
+          "open": "2026-09-10",
+          "close": "2027-01-20",
+          "docs_by": "2027-02-03",
+          "result": null,
+          "start": null,
+          "sure": true
+        }
+      ],
+      "result_weeks": null,
+      "method": "",
+      "apply_url": "https://www.mun.ca/undergrad/admissions/admission-deadlines/",
+      "interview": "",
+      "scholarship": null,
+      "notes": {
+        "uz": "Narx 2026–27-yil uchun (ikki semestr, 10 fan); ustiga yig'im va tibbiy sug'urta taxminan 945 Kanada dollari. Ba'zi yo'nalishlarning o'z muddati bor: hamshiralik (Nursing) 2027-yil 20-yanvar, hujjatlar 3-fevral; Education va Music 15-yanvar; Commerce 15-may; muhandislik 1-iyun. Ariza to'lovi 2025–26-yilgi jadvaldan. O'qish ruxsatnomasi (study permit) uchun o'qish va yo'l pulidan tashqari yashash uchun 23 448 Kanada dollari ko'rsatiladi. O'zbek attestati haqida alohida qoida topmadik: universitetdan so'rang.",
+        "ru": "Цена за 2026–27 год (два семестра, 10 курсов); сверху сборы и медстраховка, около 945 канадских долларов. У некоторых программ свой срок: Nursing (сестринское дело) — 20 января 2027 года, документы 3 февраля; Education и Music — 15 января; Commerce — 15 мая; инженерия — 1 июня. Сбор за заявку — из таблицы 2025–26 года. Для разрешения на учёбу (study permit) кроме денег на обучение и дорогу показывают 23 448 канадских долларов на жизнь. Отдельного правила для узбекского аттестата мы не нашли: уточните в университете.",
+        "en": "The price is for 2026–27 (two semesters, 10 courses); fees and health insurance add about CAD 945. Some programmes have their own deadline: Nursing 20 January 2027, documents 3 February; Education and Music 15 January; Commerce 15 May; engineering 1 June. The application fee comes from the 2025–26 table. For the study permit you show CAD 23,448 for living, on top of the money for tuition and travel. We found no separate rule for the Uzbek certificate: ask the university."
+      },
+      "confidence": "official"
+    },
+    {
+      "code": "bachelor-en-education-music",
+      "level": "bachelor",
+      "name": {
+        "uz": "Bakalavr: o'qituvchilik va musiqa (ingliz tilida)",
+        "ru": "Бакалавриат: педагогика и музыка (на английском)",
+        "en": "Bachelor's: education and music (in English)"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "education",
+        "design"
+      ],
+      "majors": [
+        "Education",
+        "Music"
+      ],
+      "tuition": {
+        "min": 22500,
+        "max": 22500,
+        "currency": "CAD",
+        "per": "year",
+        "year": 2026
+      },
+      "months": null,
+      "fee": {
+        "amount": 300,
+        "currency": "CAD"
+      },
+      "min_grade": null,
+      "tests": [
+        {
+          "test": "ielts",
+          "min": 6.5
+        },
+        {
+          "test": "toefl",
+          "min": 83
+        },
+        {
+          "test": "duolingo",
+          "min": 115
+        }
+      ],
+      "tests_required": true,
+      "tests_note": {
+        "uz": "IELTSda Reading va Writing kamida 6. TOEFL 2026-yil yanvarigacha topshirilgan bo'lsa 83, Reading va Writing 20 dan; yangi shkalada umumiy 4.5, Reading va Writing 4.0 dan. Cambridge C1 yoki C2 (176) va CAEL (60) ham bo'ladi. Test arizadan ko'pi bilan 2 yil oldin topshirilgan bo'lsin.",
+        "ru": "IELTS: Reading и Writing не ниже 6. TOEFL, сданный до января 2026 года: 83, Reading и Writing по 20; по новой шкале 4.5 в целом, Reading и Writing по 4.0. Подходят и Cambridge C1 или C2 (176), CAEL (60). Тест должен быть сдан не раньше чем за 2 года до подачи заявки.",
+        "en": "IELTS: Reading and Writing at least 6. TOEFL taken up to January 2026: 83 with 20 in Reading and in Writing; on the new scale 4.5 overall, 4.0 in Reading and in Writing. Cambridge C1 or C2 (176) and CAEL (60) also count. The test may be at most 2 years old when you apply."
+      },
+      "school_years": null,
+      "funds": {
+        "amount": 23448,
+        "currency": "CAD"
+      },
+      "docs": [],
+      "intakes": [
+        {
+          "term": "2027-09",
+          "open": "2026-09-10",
+          "close": "2027-01-15",
+          "docs_by": null,
+          "result": null,
+          "start": null,
+          "sure": false
+        }
+      ],
+      "result_weeks": null,
+      "method": "",
+      "apply_url": "https://www.mun.ca/undergrad/admissions/admission-deadlines/",
+      "interview": "",
+      "scholarship": null,
+      "notes": {
+        "uz": "Narx 2026–27-yil uchun (ikki semestr, 10 fan); ustiga yig'im va tibbiy sug'urta taxminan 945 Kanada dollari. Ba'zi yo'nalishlarning o'z muddati bor: hamshiralik (Nursing) 2027-yil 20-yanvar, hujjatlar 3-fevral; Education va Music 15-yanvar; Commerce 15-may; muhandislik 1-iyun. Ariza to'lovi 2025–26-yilgi jadvaldan. O'qish ruxsatnomasi (study permit) uchun o'qish va yo'l pulidan tashqari yashash uchun 23 448 Kanada dollari ko'rsatiladi. O'zbek attestati haqida alohida qoida topmadik: universitetdan so'rang.",
+        "ru": "Цена за 2026–27 год (два семестра, 10 курсов); сверху сборы и медстраховка, около 945 канадских долларов. У некоторых программ свой срок: Nursing (сестринское дело) — 20 января 2027 года, документы 3 февраля; Education и Music — 15 января; Commerce — 15 мая; инженерия — 1 июня. Сбор за заявку — из таблицы 2025–26 года. Для разрешения на учёбу (study permit) кроме денег на обучение и дорогу показывают 23 448 канадских долларов на жизнь. Отдельного правила для узбекского аттестата мы не нашли: уточните в университете.",
+        "en": "The price is for 2026–27 (two semesters, 10 courses); fees and health insurance add about CAD 945. Some programmes have their own deadline: Nursing 20 January 2027, documents 3 February; Education and Music 15 January; Commerce 15 May; engineering 1 June. The application fee comes from the 2025–26 table. For the study permit you show CAD 23,448 for living, on top of the money for tuition and travel. We found no separate rule for the Uzbek certificate: ask the university."
+      },
+      "confidence": "official"
+    },
+    {
+      "code": "bachelor-en-commerce",
+      "level": "bachelor",
+      "name": {
+        "uz": "Bakalavr: Commerce (co-op), ingliz tilida",
+        "ru": "Бакалавриат: Commerce (co-op), на английском",
+        "en": "Bachelor's: Commerce (co-op), in English"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "business"
+      ],
+      "majors": [
+        "Commerce (co-op)"
+      ],
+      "tuition": {
+        "min": 22500,
+        "max": 22500,
+        "currency": "CAD",
+        "per": "year",
+        "year": 2026
+      },
+      "months": null,
+      "fee": {
+        "amount": 300,
+        "currency": "CAD"
+      },
+      "min_grade": null,
+      "tests": [
+        {
+          "test": "ielts",
+          "min": 6.5
+        },
+        {
+          "test": "toefl",
+          "min": 83
+        },
+        {
+          "test": "duolingo",
+          "min": 115
+        }
+      ],
+      "tests_required": true,
+      "tests_note": {
+        "uz": "IELTSda Reading va Writing kamida 6. TOEFL 2026-yil yanvarigacha topshirilgan bo'lsa 83, Reading va Writing 20 dan; yangi shkalada umumiy 4.5, Reading va Writing 4.0 dan. Cambridge C1 yoki C2 (176) va CAEL (60) ham bo'ladi. Test arizadan ko'pi bilan 2 yil oldin topshirilgan bo'lsin.",
+        "ru": "IELTS: Reading и Writing не ниже 6. TOEFL, сданный до января 2026 года: 83, Reading и Writing по 20; по новой шкале 4.5 в целом, Reading и Writing по 4.0. Подходят и Cambridge C1 или C2 (176), CAEL (60). Тест должен быть сдан не раньше чем за 2 года до подачи заявки.",
+        "en": "IELTS: Reading and Writing at least 6. TOEFL taken up to January 2026: 83 with 20 in Reading and in Writing; on the new scale 4.5 overall, 4.0 in Reading and in Writing. Cambridge C1 or C2 (176) and CAEL (60) also count. The test may be at most 2 years old when you apply."
+      },
+      "school_years": null,
+      "funds": {
+        "amount": 23448,
+        "currency": "CAD"
+      },
+      "docs": [],
+      "intakes": [
+        {
+          "term": "2027-09",
+          "open": "2026-09-10",
+          "close": "2027-05-15",
+          "docs_by": null,
+          "result": null,
+          "start": null,
+          "sure": false
+        }
+      ],
+      "result_weeks": null,
+      "method": "",
+      "apply_url": "https://www.mun.ca/undergrad/admissions/admission-deadlines/",
+      "interview": "",
+      "scholarship": null,
+      "notes": {
+        "uz": "Narx 2026–27-yil uchun (ikki semestr, 10 fan); ustiga yig'im va tibbiy sug'urta taxminan 945 Kanada dollari. Ba'zi yo'nalishlarning o'z muddati bor: hamshiralik (Nursing) 2027-yil 20-yanvar, hujjatlar 3-fevral; Education va Music 15-yanvar; Commerce 15-may; muhandislik 1-iyun. Ariza to'lovi 2025–26-yilgi jadvaldan. O'qish ruxsatnomasi (study permit) uchun o'qish va yo'l pulidan tashqari yashash uchun 23 448 Kanada dollari ko'rsatiladi. O'zbek attestati haqida alohida qoida topmadik: universitetdan so'rang.",
+        "ru": "Цена за 2026–27 год (два семестра, 10 курсов); сверху сборы и медстраховка, около 945 канадских долларов. У некоторых программ свой срок: Nursing (сестринское дело) — 20 января 2027 года, документы 3 февраля; Education и Music — 15 января; Commerce — 15 мая; инженерия — 1 июня. Сбор за заявку — из таблицы 2025–26 года. Для разрешения на учёбу (study permit) кроме денег на обучение и дорогу показывают 23 448 канадских долларов на жизнь. Отдельного правила для узбекского аттестата мы не нашли: уточните в университете.",
+        "en": "The price is for 2026–27 (two semesters, 10 courses); fees and health insurance add about CAD 945. Some programmes have their own deadline: Nursing 20 January 2027, documents 3 February; Education and Music 15 January; Commerce 15 May; engineering 1 June. The application fee comes from the 2025–26 table. For the study permit you show CAD 23,448 for living, on top of the money for tuition and travel. We found no separate rule for the Uzbek certificate: ask the university."
+      },
+      "confidence": "official"
+    },
+    {
+      "code": "bachelor-en-engineering",
+      "level": "bachelor",
+      "name": {
+        "uz": "Bakalavr: muhandislik (ingliz tilida)",
+        "ru": "Бакалавриат: инженерия (на английском)",
+        "en": "Bachelor's: Engineering (in English)"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "engineering"
+      ],
+      "majors": [
+        "Engineering"
+      ],
+      "tuition": {
+        "min": 22500,
+        "max": 22500,
+        "currency": "CAD",
+        "per": "year",
+        "year": 2026
+      },
+      "months": null,
+      "fee": {
+        "amount": 300,
+        "currency": "CAD"
+      },
+      "min_grade": null,
+      "tests": [
+        {
+          "test": "ielts",
+          "min": 6.5
+        },
+        {
+          "test": "toefl",
+          "min": 83
+        },
+        {
+          "test": "duolingo",
+          "min": 115
+        }
+      ],
+      "tests_required": true,
+      "tests_note": {
+        "uz": "IELTSda Reading va Writing kamida 6. TOEFL 2026-yil yanvarigacha topshirilgan bo'lsa 83, Reading va Writing 20 dan; yangi shkalada umumiy 4.5, Reading va Writing 4.0 dan. Cambridge C1 yoki C2 (176) va CAEL (60) ham bo'ladi. Test arizadan ko'pi bilan 2 yil oldin topshirilgan bo'lsin. Muhandislikda ingliz tili bo'yicha qo'shimcha talablar bor.",
+        "ru": "IELTS: Reading и Writing не ниже 6. TOEFL, сданный до января 2026 года: 83, Reading и Writing по 20; по новой шкале 4.5 в целом, Reading и Writing по 4.0. Подходят и Cambridge C1 или C2 (176), CAEL (60). Тест должен быть сдан не раньше чем за 2 года до подачи заявки. Для инженерии есть дополнительные требования по английскому.",
+        "en": "IELTS: Reading and Writing at least 6. TOEFL taken up to January 2026: 83 with 20 in Reading and in Writing; on the new scale 4.5 overall, 4.0 in Reading and in Writing. Cambridge C1 or C2 (176) and CAEL (60) also count. The test may be at most 2 years old when you apply. Engineering has additional English requirements."
+      },
+      "school_years": null,
+      "funds": {
+        "amount": 23448,
+        "currency": "CAD"
+      },
+      "docs": [],
+      "intakes": [
+        {
+          "term": "2027-09",
+          "open": "2026-09-10",
+          "close": "2027-06-01",
+          "docs_by": null,
+          "result": null,
+          "start": null,
+          "sure": false
+        }
+      ],
+      "result_weeks": null,
+      "method": "",
+      "apply_url": "https://www.mun.ca/undergrad/admissions/admission-deadlines/",
+      "interview": "",
+      "scholarship": null,
+      "notes": {
+        "uz": "Narx 2026–27-yil uchun (ikki semestr, 10 fan); ustiga yig'im va tibbiy sug'urta taxminan 945 Kanada dollari. Ba'zi yo'nalishlarning o'z muddati bor: hamshiralik (Nursing) 2027-yil 20-yanvar, hujjatlar 3-fevral; Education va Music 15-yanvar; Commerce 15-may; muhandislik 1-iyun. Ariza to'lovi 2025–26-yilgi jadvaldan. O'qish ruxsatnomasi (study permit) uchun o'qish va yo'l pulidan tashqari yashash uchun 23 448 Kanada dollari ko'rsatiladi. O'zbek attestati haqida alohida qoida topmadik: universitetdan so'rang.",
+        "ru": "Цена за 2026–27 год (два семестра, 10 курсов); сверху сборы и медстраховка, около 945 канадских долларов. У некоторых программ свой срок: Nursing (сестринское дело) — 20 января 2027 года, документы 3 февраля; Education и Music — 15 января; Commerce — 15 мая; инженерия — 1 июня. Сбор за заявку — из таблицы 2025–26 года. Для разрешения на учёбу (study permit) кроме денег на обучение и дорогу показывают 23 448 канадских долларов на жизнь. Отдельного правила для узбекского аттестата мы не нашли: уточните в университете.",
+        "en": "The price is for 2026–27 (two semesters, 10 courses); fees and health insurance add about CAD 945. Some programmes have their own deadline: Nursing 20 January 2027, documents 3 February; Education and Music 15 January; Commerce 15 May; engineering 1 June. The application fee comes from the 2025–26 table. For the study permit you show CAD 23,448 for living, on top of the money for tuition and travel. We found no separate rule for the Uzbek certificate: ask the university."
       },
       "confidence": "official"
     }

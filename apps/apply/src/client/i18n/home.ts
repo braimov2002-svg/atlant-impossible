@@ -37,6 +37,9 @@ export const home = dict({
     '{uni}: it was due to us on {day}. Send it today: we will try to make it, but we may not.',
   ],
   send_btn: ['Arizani ochish', 'Открыть заявку', 'Open the application'],
+  // The same sentence stands under it: the documents are complete.
+  fields: ["Profilda yana {n} ta ma'lumot kerak", 'Осталось заполнить {n} {n:поле|поля|полей} профиля', '{n} more {n:detail|details} needed in your profile'],
+  fields_btn: ["Nima yetishmayotganini ko'rish", 'Посмотреть, чего не хватает', 'See what is missing'],
   wait: ['Hammasi joyida', 'Всё идёт по плану', 'Everything is on track'],
   wait_staff: ['{uni} arizasi bizda, u ustida ishlayapmiz. Sizdan hozir hech narsa kerak emas.', 'Заявка в {uni} у нас, мы над ней работаем. От вас сейчас ничего не нужно.', 'We are working on your {uni} application. You do not need to do anything now.'],
   wait_uni: ['{uni} javobini taxminan {day}gacha kutamiz.', 'Ответ {uni} ждём примерно до {day}.', 'We expect an answer from {uni} around {day}.'],

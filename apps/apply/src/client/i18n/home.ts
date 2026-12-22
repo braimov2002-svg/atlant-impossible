@@ -38,6 +38,21 @@ export const home = dict({
   choose_none_text: ["Har birida nima yetishmayotgani va nima qilsa ochilishi yozilgan.", 'Для каждого указано, чего не хватает и что сделать, чтобы поступить.', 'Each one shows what is missing and what would open the door.'],
   choose_btn: ["Universitetlarni ko'rish", 'Смотреть университеты', 'See the universities'],
 
+  // before the first application
+  steps: ['Ish qanday boradi', 'Как всё происходит', 'How it goes'],
+  step_profile: ["O'zingiz haqingizda yozasiz", 'Вы рассказываете о себе', 'You tell us about yourself'],
+  step_profile_text: ["Ta'lim, sertifikat, maqsad: besh daqiqa", 'Образование, сертификат, цель: пять минут', 'Education, certificate, goal: five minutes'],
+  step_choose: ['Universitet tanlaysiz', 'Выбираете университет', 'You choose a university'],
+  step_choose_text: ["Har birida kira olishingiz ko'rinib turadi", 'У каждого видно, сможете ли вы поступить', 'Each one shows whether you can get in'],
+  step_docs: ['Hujjatlarni yuklaysiz', 'Загружаете документы', 'You upload your documents'],
+  step_docs_text: ['Bir marta yuklaysiz, hamma arizalarga ishlatiladi', 'Один раз: они подойдут для всех заявок', 'Once: they serve all your applications'],
+  step_send: ['Arizani yuborasiz', 'Отправляете заявку', 'You send the application'],
+  step_send_text: ['Xodimimiz tekshirib, universitetga topshiradi', 'Наш сотрудник проверит её и подаст в университет', 'Our staff check it and submit it to the university'],
+  step_answer: ["Javobni shu yerda ko'rasiz", 'Ответ увидите здесь', 'You see the answer here'],
+  step_answer_text: ['Har bir qadam haqida xabar keladi', 'О каждом шаге придёт уведомление', 'You are told about every step'],
+  wall: ['{n} ta universitet', '{n} {n:университет|университета|университетов}', '{n} {n:university|universities}'],
+  wall_text: ['{n} ta davlatda', 'В {n} {n:стране|странах|странах}', 'In {n} {n:country|countries}'],
+
   // lists
   my_apps: ['Arizalaringiz', 'Ваши заявки', 'Your applications'],
   for_you: ['Sizga mos universitetlar', 'Подходящие вам университеты', 'Universities that fit you'],

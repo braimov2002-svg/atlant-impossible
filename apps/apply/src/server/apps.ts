@@ -94,7 +94,8 @@ async function load(env: Bindings, me: Pick<User, 'id' | 'role'>, where: string,
     const draft = app.status === 'draft';
     const program = (draft && live) || parse<Program>(app.program, {} as Program);
     const university = draft && u ? briefOf(app.university_id, u) : { ...parse<UniBrief>(app.uni, {} as UniBrief), id: app.university_id };
-    const needs = parse<Need[] | null>(app.needs, null) ?? needsOf(program, studies.get(app.user_id)!);
+    // Of an erased student only the numbers are left: no needs, no profile.
+    const needs = parse<Need[] | null>(app.needs, null) ?? (draft ? needsOf(program, studies.get(app.user_id)!) : []);
     const docs = OPEN.includes(app.status) ? current.filter((d) => d.user_id === app.user_id) : used.filter((d) => d.application_id === app.id);
     const items = matchNeeds(needs, docs, today);
     // Back with the student while its round closed: the next round for the same start, if there is one.

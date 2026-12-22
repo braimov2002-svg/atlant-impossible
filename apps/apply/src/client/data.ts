@@ -84,9 +84,8 @@ export interface Query<T> {
   reload: () => Promise<void>;
 }
 
-const FRESH = 15_000;
-/** `path` may be null: nothing is read then. */
-export function useGet<T>(path: string | null): Query<T> {
+/** `path` may be null: nothing is read then. An answer younger than `fresh` milliseconds is not asked for again. */
+export function useGet<T>(path: string | null, fresh = 15_000): Query<T> {
   const snap = useSyncExternalStore(
     useCallback(
       (fn: () => void) => {
@@ -100,8 +99,8 @@ export function useGet<T>(path: string | null): Query<T> {
     () => (path ? entry(path).snap : undefined),
   );
   useEffect(() => {
-    if (path && Date.now() - entry(path).at > FRESH) void read(path);
-  }, [path]);
+    if (path && Date.now() - entry(path).at > fresh) void read(path);
+  }, [path, fresh]);
   const reload = useCallback(async () => {
     if (path) await read(path);
   }, [path]);

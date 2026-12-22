@@ -98,7 +98,10 @@ export interface University {
   accept: { high: boolean; note?: Text3 | null };
   flags?: Flag[];
   sources: Source[];
+  /** The day the numbers were last compared with the sources … */
   checked_at: string;
+  /** … by one of our staff; without it they were only collected from the official pages. */
+  checked_by?: 'staff';
   programs: Program[];
 }
 
@@ -136,7 +139,7 @@ export function checkUniversity(input: unknown): string[] {
     if (!CURRENCIES.includes(v.currency)) add(`${path}.currency`, `unknown currency ${v.currency}`);
   };
 
-  keys('', u, ['slug', 'name', 'name_local', 'country', 'city', 'kind', 'website', 'aliases', 'qs_rank', 'about', 'accept', 'flags', 'sources', 'checked_at', 'programs']);
+  keys('', u, ['slug', 'name', 'name_local', 'country', 'city', 'kind', 'website', 'aliases', 'qs_rank', 'about', 'accept', 'flags', 'sources', 'checked_at', 'checked_by', 'programs']);
   if (typeof u.slug !== 'string' || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(u.slug) || u.slug.length > 60) add('slug', 'must be like "woosong"');
   str('name', u.name, 120);
   str('name_local', u.name_local, 120, true);
@@ -158,6 +161,7 @@ export function checkUniversity(input: unknown): string[] {
       if (typeof s?.official !== 'boolean') add(`sources[${i}].official`, 'must be true or false');
     });
   if (!isDate(u.checked_at)) add('checked_at', 'must be YYYY-MM-DD');
+  if (u.checked_by !== undefined && u.checked_by !== 'staff') add('checked_by', '"staff" or nothing');
 
   if (!Array.isArray(u.programs)) {
     add('programs', 'must be a list');

@@ -1,4 +1,5 @@
 // The way of an application drawn as a line with stations.
+import type { ReactNode } from 'react';
 import type { Names } from '../../shared/names';
 import { STATUSES, type Station, type StationKey } from '../../shared/status';
 import { useApp, useFmt, useT } from '../context';
@@ -52,5 +53,19 @@ export function Route({ line, shape }: { line: Station[]; /** mini: without word
         ))}
       </ol>
     </div>
+  );
+}
+
+/** Any other things that happen one after another, drawn as the same line. */
+export function Steps({ label, steps }: { label: string; steps: { title: ReactNode; text?: ReactNode; state?: 'done' | 'now' | 'next' }[] }) {
+  return (
+    <ol className="route col" aria-label={label}>
+      {steps.map((s, i) => (
+        <li key={i} className={s.state ?? 'done'} aria-current={s.state === 'now' ? 'step' : undefined}>
+          <span className="st-dot" aria-hidden="true" />
+          <span className="st-text"><span className="st-name">{s.title}</span>{s.text && <span className="st-when">{s.text}</span>}</span>
+        </li>
+      ))}
+    </ol>
   );
 }

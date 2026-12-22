@@ -30,7 +30,7 @@ Leave out a wrong-looking number rather than "fixing" it.
 | `min_grade` | Percent 0–100, **only if the university publishes a minimum**. Convert linearly from its scale (e.g. 2.5 of 4.0 → 62.5) and say the original in `notes`. |
 | `tests` | Any ONE of them is enough. Codes in `TESTS`. CEFR as numbers: B1=3, B2=4, C1=5. |
 | `tests_required` | `true` a certificate is a must; `false` one can apply without (say how in `tests_note`: own test, interview, condition before graduation); `null` the source does not say. |
-| `school_years` | Only when the country or university demands a number of years above 11 (Uzbek school is 11 years), e.g. Italy 12. |
+| `school_years` | Only when the country or university demands a number of years above 11 (Uzbek school was 11 years), e.g. Italy 12. One year short shows as "hard": our staff ask the university first. |
 | `funds` | Balance to show in a bank account for the admission or the visa. |
 | `docs` | What the applicant hands in. `required: false` for "if you have it". `apostille`, `translate` (any one of the languages is enough), `original` (paper goes by post), `later` (not needed to submit, asked for afterwards). For bachelor's use `school_*`, for master's `uni_*`. |
 | `intakes` | Upcoming intakes only: studies starting in 2027 (and later, if announced). `sure: true` only for dates the university has announced for that very intake. If only last year's dates are known, move them by a year and set `sure: false`. If nothing is known, leave the list empty. |

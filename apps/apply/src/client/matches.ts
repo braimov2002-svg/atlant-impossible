@@ -7,7 +7,8 @@ import type { Catalog, ProfileInfo } from '../shared/types';
 import { useApp } from './context';
 import { useGet, type Query } from './data';
 
-export const useCatalog = () => useGet<Catalog>('/catalog');
+/** Large and seldom changed: asked again after ten minutes, or by `reload()` when a university is not found in it. */
+export const useCatalog = () => useGet<Catalog>('/catalog', 600_000);
 /** The student's profile; for staff and guests nothing is asked and `data` stays undefined. */
 export function useProfile(): Query<ProfileInfo> {
   const { user } = useApp();

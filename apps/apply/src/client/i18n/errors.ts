@@ -2,17 +2,74 @@ import type { Lang } from '../../shared/names';
 import { ApiError } from '../api';
 import { dict, translator } from './index';
 
-/** What the server's error codes mean for the person, and what to do about it. */
+/** What the server's error codes mean for the person, and what to do about it (test/errors.test.ts checks that none is forgotten). */
 export const errors = dict({
   network: ["Internetga ulanib bo'lmadi. Aloqani tekshirib, qayta urinib ko'ring.", 'Нет связи с интернетом. Проверьте соединение и повторите.', 'No connection. Check your internet and try again.'],
   server_error: ["Serverda xatolik yuz berdi. Bir ozdan keyin qayta urinib ko'ring.", 'На сервере произошла ошибка. Повторите чуть позже.', 'Something went wrong on the server. Try again in a moment.'],
+  quota: ["Bugungi yuklama chegaraga yetdi. Ertalab soat 5 dan keyin yana ishlaydi.", 'Дневной лимит нагрузки исчерпан. Сервис снова заработает после 5 утра.', "Today's limit has been reached. It works again after 5 in the morning."],
   too_many: ["Juda ko'p urinish bo'ldi. Bir necha daqiqadan keyin qayta urinib ko'ring.", 'Слишком много попыток. Повторите через несколько минут.', 'Too many attempts. Try again in a few minutes.'],
   not_found: ["Topilmadi: o'chirilgan yoki sizga ochiq emas.", 'Не найдено: удалено или недоступно вам.', 'Not found: it was removed or is not open to you.'],
   forbidden: ["Bu amal uchun huquqingiz yo'q.", 'У вас нет права на это действие.', 'You are not allowed to do this.'],
   unauthorized: ['Seans tugadi. Qaytadan kiring.', 'Сеанс завершён. Войдите снова.', 'Your session has ended. Sign in again.'],
+  consent: ["Davom etish uchun maxfiylik shartlariga rozilik bering.", 'Чтобы продолжить, примите условия конфиденциальности.', 'Agree to the privacy terms to go on.'],
   required: ["Bu joyni to'ldiring.", 'Заполните это поле.', 'Fill this in.'],
   invalid: ["Noto'g'ri yozilgan. Tekshirib, qayta kiriting.", 'Указано неверно. Проверьте и введите снова.', 'This is not right. Check it and try again.'],
   changed: ["Bu orada holat o'zgardi. Sahifa yangilandi, qaytadan ko'rib chiqing.", 'Тем временем всё изменилось. Страница обновлена, проверьте ещё раз.', 'Things changed in the meantime. The page is refreshed, please look again.'],
+  bad_json: ["Yuborilgan ma'lumot o'qilmadi. Sahifani yangilab, qayta urinib ko'ring.", 'Данные не прочитались. Обновите страницу и повторите.', 'The data could not be read. Refresh the page and try again.'],
+  bad_form: ["Fayl to'liq yetib kelmadi. Qayta yuklang.", 'Файл дошёл не полностью. Загрузите его снова.', 'The file did not arrive whole. Upload it again.'],
+
+  // signing in
+  'required:email': ['Email manzilingizni yozing.', 'Укажите адрес почты.', 'Enter your email address.'],
+  'invalid:email': ["Email manzili noto'g'ri, masalan ism@gmail.com.", 'Адрес почты указан неверно, пример: name@gmail.com.', 'This is not an email address, for example name@gmail.com.'],
+  'required:name': ['Ismni yozing.', 'Укажите имя.', 'Enter the name.'],
+  password_short: ["Parol kamida 8 belgidan iborat bo'lsin.", 'Пароль должен быть не короче 8 символов.', 'The password needs at least 8 characters.'],
+  email_taken: ["Bu email bilan hisob bor. Kirish sahifasidan kiring yoki parolni tiklang.", 'С этой почтой уже есть аккаунт. Войдите или восстановите пароль.', 'There is already an account with this email. Sign in or reset the password.'],
+  bad_login: ["Email yoki parol noto'g'ri.", 'Неверная почта или пароль.', 'The email or the password is wrong.'],
+  locked: ["Parol besh marta noto'g'ri kiritildi. 5 daqiqadan keyin qayta urinib ko'ring.", 'Пароль пять раз введён неверно. Повторите через 5 минут.', 'Five wrong passwords. Try again in 5 minutes.'],
+  bad_current: ["Hozirgi parol noto'g'ri.", 'Текущий пароль неверен.', 'The current password is wrong.'],
+  bad_confirm: ["Yozilgan manzil hisobingizdagi email bilan bir xil emas.", 'Введённый адрес не совпадает с почтой аккаунта.', 'This is not the email address of your account.'],
+  link_expired: ["Bu havola eskirgan yoki ishlatib bo'lingan. Yangisini so'rang.", 'Ссылка устарела или уже использована. Запросите новую.', 'This link is too old or already used. Ask for a new one.'],
+  google_denied: ["Google orqali kirish bekor qilindi. Qayta urinib ko'ring yoki parol bilan kiring.", 'Вход через Google отменён. Повторите или войдите с паролем.', 'Signing in with Google was cancelled. Try again or use a password.'],
+  google_failed: ["Google orqali kirib bo'lmadi. Qayta urinib ko'ring yoki parol bilan kiring.", 'Не удалось войти через Google. Повторите или войдите с паролем.', 'Signing in with Google did not work. Try again or use a password.'],
+  inactive: ["Bu hisob o'chirib qo'yilgan. Biz bilan bog'laning.", 'Этот аккаунт отключён. Свяжитесь с нами.', 'This account is switched off. Contact us.'],
+  bad_code: ["O'rnatish kodi noto'g'ri.", 'Неверный код установки.', 'The set-up code is wrong.'],
+  already_setup: ["Administrator allaqachon bor. Kirish sahifasidan kiring.", 'Администратор уже есть. Войдите на странице входа.', 'There is already an administrator. Sign in instead.'],
+  setup_off: ["Serverda o'rnatish kodi berilmagan (SETUP_CODE).", 'На сервере не задан код установки (SETUP_CODE).', 'The server has no set-up code (SETUP_CODE).'],
+
+  // papers
+  file_big: ["Fayl juda katta: 10 MB gacha bo'lishi mumkin.", 'Файл слишком большой: можно до 10 МБ.', 'The file is too large: 10 MB at most.'],
+  file_type: ['Faqat PDF, JPG, PNG yoki WEBP fayl yuklanadi.', 'Можно загрузить только PDF, JPG, PNG или WEBP.', 'Only PDF, JPG, PNG and WEBP files can be uploaded.'],
+  file_empty: ["Fayl bo'sh ekan. Boshqasini tanlang.", 'Файл пустой. Выберите другой.', 'The file is empty. Choose another one.'],
+  'required:file': ['Faylni tanlang.', 'Выберите файл.', 'Choose a file.'],
+  'required:lang': ['Tarjima tilini tanlang.', 'Выберите язык перевода.', 'Choose the language of the translation.'],
+  storage_full: ["Hujjatlar uchun joy tugadi. Keraksizlarini o'chirib, qayta yuklang.", 'Место для документов закончилось. Удалите лишние и загрузите снова.', 'There is no more room for documents. Delete the ones you do not need and try again.'],
+  storage_off: ["Hujjat saqlash hali yoqilmagan. Biz bilan bog'laning.", 'Хранение документов ещё не включено. Свяжитесь с нами.', 'Storing documents is not switched on yet. Contact us.'],
+  storage_key: ["Fayl kaliti serverda noto'g'ri. Biz bilan bog'laning.", 'На сервере неверный ключ файлов. Свяжитесь с нами.', 'The file key on the server is wrong. Contact us.'],
+  too_many_files: ["Bir xatga ko'pi bilan 5 ta fayl biriktiriladi.", 'К письму можно приложить не более 5 файлов.', 'A letter can have 5 files at most.'],
+  doc_used: ["Bu hujjat ariza bilan yuborilgan, uni o'chirib bo'lmaydi. Yangisiga almashtirish mumkin.", 'Документ отправлен с заявкой, удалить его нельзя. Можно заменить новым.', 'This document was sent with an application and cannot be deleted. You can replace it with a new one.'],
+  doc_replaced: ["Bu hujjat o'rniga yangisi yuklangan. Yangisini oching.", 'Вместо этого документа загружен новый. Откройте его.', 'A newer version of this document was uploaded. Open that one.'],
+
+  // applications
+  blocked: ["Ariza hali tayyor emas: nima yetishmayotgani sahifada ko'rsatilgan.", 'Заявка ещё не готова: на странице указано, чего не хватает.', 'The application is not ready yet: the page shows what is missing.'],
+  duplicate: ['Bu dasturga arizangiz bor.', 'У вас уже есть заявка на эту программу.', 'You already have an application for this programme.'],
+  too_many_drafts: ["Boshlangan arizalar juda ko'p. Keraksizlarini o'chiring.", 'Слишком много начатых заявок. Удалите лишние.', 'You have too many unfinished applications. Delete the ones you do not need.'],
+  'invalid:term': ['Bu mavsumga qabul yopilgan. Boshqasini tanlang.', 'Приём на этот срок закрыт. Выберите другой.', 'Applications for this start are closed. Choose another one.'],
+  too_many_requests: ["Javob kutayotgan so'rovlaringiz 10 taga yetdi. Javobini kuting yoki keraksizini olib tashlang.", 'У вас уже 10 запросов без ответа. Дождитесь ответа или отзовите лишние.', 'You have 10 requests waiting for an answer. Wait for them or take one back.'],
+
+  // our staff
+  'required:note': ["Izoh yozing: talaba sababini bilishi kerak.", 'Напишите комментарий: студент должен знать причину.', 'Write a note: the student has to know why.'],
+  'required:reason': ["Sababini yozing: talaba nimani tuzatishni bilishi kerak.", 'Напишите причину: студент должен знать, что исправить.', 'Write the reason: the student has to know what to fix.'],
+  'required:interview_at': ['Suhbat kuni va vaqtini kiriting.', 'Укажите день и время собеседования.', 'Enter the day and time of the interview.'],
+  'required:answer': ['Javob yozing.', 'Напишите ответ.', 'Write an answer.'],
+  'required:body': ['Xabar matnini yozing.', 'Напишите текст сообщения.', 'Write the message.'],
+  has_manager: ['Bu talabaga boshqa xodim biriktirilgan.', 'Этого студента уже ведёт другой сотрудник.', 'Another member of the team already looks after this student.'],
+  has_data: ["Bu odamning o'z arizasi yoki hujjatlari bor: u talaba bo'lib qoladi. Jamoa uchun boshqa email yozing.", 'У этого человека есть свои заявки или документы: он остаётся студентом. Для команды укажите другую почту.', 'This person has applications or documents of their own and stays a student. Use another email for the team.'],
+  last_admin: ["Bu yagona administrator. Avval boshqasini tayinlang.", 'Это единственный администратор. Сначала назначьте другого.', 'This is the only administrator. Appoint another one first.'],
+  mail_off: ["Email yuborish hali yoqilmagan. Avval domen ulash kerak.", 'Отправка почты ещё не включена. Сначала нужно подключить домен.', 'Sending email is not switched on yet. A domain has to be connected first.'],
+  mail_failed: ["Xat yuborilmadi. Bir ozdan keyin qayta urinib ko'ring.", 'Письмо не отправилось. Повторите чуть позже.', 'The email could not be sent. Try again in a moment.'],
+  slug_taken: ['Bu qisqa nom boshqa universitetda bor. Boshqasini tanlang.', 'Такое короткое имя уже занято другим университетом. Выберите другое.', 'Another university has this short name. Choose another one.'],
+  in_use: ["Bu universitetga arizalar bor, uni o'chirib bo'lmaydi. Ro'yxatdan yashirish mumkin.", 'По этому университету есть заявки, удалить его нельзя. Можно скрыть его из списка.', 'There are applications to this university, so it cannot be deleted. You can hide it.'],
+  invalid_university: ["Universitet ma'lumotida xato bor. Ko'rsatilgan joylarni tuzating.", 'В данных университета есть ошибки. Исправьте указанные места.', 'There are mistakes in the university data. Fix the places shown.'],
 });
 
 const table: Record<string, readonly [string, string, string]> = errors;

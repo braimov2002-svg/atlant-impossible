@@ -158,7 +158,10 @@ describe('can this student get in?', () => {
 
   it('12 years of schooling', () => {
     const it12 = program({ school_years: 12 });
-    expect(state(run({ program: it12 }), 'years').state).toBe('fail');
+    // Eleven, as in Uzbekistan: hard, not impossible.
+    expect(state(run({ program: it12 }), 'years').state).toBe('near');
+    const nine = student();
+    expect(state(run({ program: it12, profile: { ...nine, school: { ...nine.school, years: 9 } } }), 'years').state).toBe('fail');
     const uni = { name: 'TSU', degree: 'bachelor', end_year: 2026, finished: true, grade: 80, scale: '100' };
     expect(state(run({ program: it12, profile: student({ uni }) }), 'years').state).toBe('ok');
   });

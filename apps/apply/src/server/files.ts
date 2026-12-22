@@ -127,12 +127,13 @@ export async function fileResponse(env: Bindings, f: FileRow, download = false):
 
 /** Removes files with their contents. */
 export async function dropFiles(env: Bindings, files: Pick<FileRow, 'id' | 'parts' | 'store'>[]) {
-  for (const f of files) {
-    if (f.store === 'r2') await env.FILES?.delete(Array.from({ length: f.parts }, (_, seq) => r2Key(f.id, seq)));
-    await env.DB.batch([
-      env.DB.prepare('DELETE FROM file_parts WHERE file_id = ?').bind(f.id),
-      env.DB.prepare('DELETE FROM files WHERE id = ?').bind(f.id),
-    ]);
+  // One request may ask the database 50 times at most, so many files go in one question.
+  for (let i = 0; i < files.length; i += 300) {
+    const some = files.slice(i, i + 300);
+    const keys = some.flatMap((f) => (f.store === 'r2' ? Array.from({ length: f.parts }, (_, seq) => r2Key(f.id, seq)) : []));
+    for (let k = 0; k < keys.length; k += 1000) await env.FILES?.delete(keys.slice(k, k + 1000));
+    // Their parts go with them (ON DELETE CASCADE).
+    await run(env.DB, 'DELETE FROM files WHERE id IN (SELECT value FROM json_each(?))', JSON.stringify(some.map((f) => f.id)));
   }
 }
 

@@ -244,7 +244,8 @@ function comeBack(link) {
     // Not a link of ours.
   }
   if (!code || !secret || Date.now() > secret.until) return;
-  void win?.loadURL(`${SITE}/api/auth/desktop?${new URLSearchParams({ code, verifier: secret.verifier })}`);
+  // The header tells the server that the program itself asks: a link in a chat cannot send one.
+  void win?.loadURL(`${SITE}/api/auth/desktop?${new URLSearchParams({ code, verifier: secret.verifier })}`, { extraHeaders: 'x-atlant-desktop: 1' });
 }
 const linkIn = (args) => args.find((a) => a.startsWith(`${SCHEME}://`));
 

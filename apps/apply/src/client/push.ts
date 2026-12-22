@@ -21,11 +21,20 @@ export async function pushStart(key: string): Promise<PushState> {
   await api('POST', '/push', { endpoint: sub.endpoint });
   return 'on';
 }
+/** After signing in: a device somebody else left without signing out now belongs to this person. */
+export async function pushAgain(userId: number) {
+  if (!can() || Notification.permission !== 'granted' || localStorage.getItem('apply_push') === String(userId)) return;
+  const sub = await (await navigator.serviceWorker.getRegistration())?.pushManager.getSubscription();
+  if (!sub) return;
+  await api('POST', '/push', { endpoint: sub.endpoint });
+  localStorage.setItem('apply_push', String(userId));
+}
 /** Also before signing out: the next person on this device must not get these. */
 export async function pushStop() {
   if (!can()) return;
   const sub = await (await navigator.serviceWorker.getRegistration())?.pushManager.getSubscription();
   if (!sub) return;
   await api('DELETE', '/push', { endpoint: sub.endpoint }).catch(() => {});
+  localStorage.removeItem('apply_push');
   await sub.unsubscribe();
 }

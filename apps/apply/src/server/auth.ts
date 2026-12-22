@@ -60,11 +60,12 @@ export async function endSession(c: Ctx) {
   deleteCookie(c, COOKIE, { path: '/' });
 }
 
-/** Signs the person out everywhere else: the session making this request stays. */
-export async function endOtherSessions(c: Ctx, userId: number) {
+/** Signs the person out everywhere else: the session making this request stays. For a batch. */
+export async function otherSessions(c: Ctx, userId: number): Promise<D1PreparedStatement> {
   const token = getCookie(c, COOKIE);
-  await run(c.env.DB, 'DELETE FROM sessions WHERE user_id = ? AND token_hash != ?', userId, token ? await sha256(token) : '');
+  return stmt(c.env.DB, 'DELETE FROM sessions WHERE user_id = ? AND token_hash != ?', userId, token ? await sha256(token) : '');
 }
+export const endOtherSessions = async (c: Ctx, userId: number) => void (await (await otherSessions(c, userId)).run());
 
 export async function currentUser(c: Ctx): Promise<User | null> {
   const token = getCookie(c, COOKIE);
@@ -125,5 +126,13 @@ export const sameOrigin: MiddlewareHandler<Env> = async (c, next) => {
   await next();
 };
 
+/** One home has one IPv4 address but endless IPv6 ones: of those only the first half counts. */
+export function placeOf(ip: string) {
+  if (!ip.includes(':')) return ip;
+  if (ip.includes('.')) return ip.slice(ip.lastIndexOf(':') + 1);
+  const [head, tail] = ip.toLowerCase().split('::').map((s) => (s ? s.split(':') : []));
+  const all = tail ? [...head, ...Array<string>(Math.max(0, 8 - head.length - tail.length)).fill('0'), ...tail] : head;
+  return all.slice(0, 4).map((x) => x.replace(/^0+(?=.)/, '')).join(':');
+}
 /** Who is asking, for counting tries: never stored in readable form. */
-export const callerKey = async (c: Ctx, what: string) => `${what}:${(await sha256(c.req.header('cf-connecting-ip') ?? 'local')).slice(0, 32)}`;
+export const callerKey = async (c: Ctx, what: string) => `${what}:${(await sha256(placeOf(c.req.header('cf-connecting-ip') ?? 'local'))).slice(0, 32)}`;

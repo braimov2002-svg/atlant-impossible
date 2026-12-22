@@ -8,7 +8,7 @@ import { desktop } from './desktop';
 import { common } from './i18n/common';
 import { errorText } from './i18n/errors';
 import { translator } from './i18n';
-import { pushStop } from './push';
+import { pushAgain, pushStop } from './push';
 import { go, match, useRoute } from './router';
 import { Floats } from './ui/float';
 import { Btn, Empty, Page, Skeleton } from './ui/kit';
@@ -174,6 +174,7 @@ export function App() {
     if (uid === null) return;
     stamp.current = '';
     void ask();
+    pushAgain(uid).catch(() => {});
     const tick = () => (desktop || !document.hidden) && void ask();
     const timer = setInterval(tick, 30_000);
     const seen = () => {

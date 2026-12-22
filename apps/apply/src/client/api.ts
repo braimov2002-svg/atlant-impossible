@@ -32,6 +32,8 @@ export async function api<T = any>(method: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'D
       headers: body === undefined ? undefined : { 'content-type': 'application/json' },
       body: body === undefined ? undefined : JSON.stringify(body),
       credentials: 'same-origin',
+      // The browser may keep the list of universities, but asks each time whether it is still right.
+      cache: 'no-cache',
     });
   } catch {
     throw new ApiError('network', 0);

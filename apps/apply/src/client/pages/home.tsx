@@ -2,7 +2,7 @@ import { tashkentToday } from '../../shared/dates';
 import { TESTS, testLabel } from '../../shared/names';
 import { nextStep, type Next } from '../../shared/next';
 import { tally, unlocks } from '../../shared/suggest';
-import type { AppRow, DocInfo } from '../../shared/types';
+import type { AppRow, Catalog, DocInfo } from '../../shared/types';
 import { useApp, useFmt, useT } from '../context';
 import { useGet } from '../data';
 import { home } from '../i18n/home';
@@ -10,19 +10,22 @@ import { useMatches, useProfile } from '../matches';
 import { Link } from '../router';
 import type { IconName } from '../ui/icons';
 import { Btn, Estimate, Flag, Icon, Meter, Page, Row, Rows, Section, Show, Signal, Skeleton, StatusMark } from '../ui/kit';
-import { Route } from '../ui/line';
+import { Route, Steps } from '../ui/line';
 import { Tile, TileRow } from '../ui/tile';
 import '../css/home.css';
 
 export default function Home() {
   const apps = useGet<{ applications: AppRow[] }>('/applications');
   const profile = useProfile();
-  const { list } = useMatches();
+  const { list, catalog } = useMatches();
   const t = useT(home);
   const f = useFmt();
   const percent = profile.data?.percent ?? 0;
-  const open = list?.filter((m) => ['safe', 'good', 'hard'].includes(m.best.ev.verdict)) ?? [];
-  const best = (open.length ? open : (list ?? [])).slice(0, 4);
+  // Where an application is already under way there is nothing left to suggest.
+  const taken = new Set(apps.data?.applications.filter((a) => a.turn !== 'nobody').map((a) => a.university.id));
+  const free = list?.filter((m) => !taken.has(m.university.id)) ?? [];
+  const open = free.filter((m) => ['safe', 'good', 'hard'].includes(m.best.ev.verdict));
+  const best = (open.length ? open : free).slice(0, 4);
   const unlock = list && unlocks(list)[0];
   const top = unlock && testLabel(unlock.test, unlock.min);
 
@@ -40,6 +43,7 @@ export default function Home() {
                   <Rows>{active.slice(0, 5).map((a) => <AppLine key={a.id} a={a} />)}</Rows>
                 </Section>
               )}
+              {next.kind === 'profile' && profile.data && <Start catalog={catalog} />}
             </>
           );
         }}
@@ -63,6 +67,28 @@ export default function Home() {
         </Section>
       )}
     </Page>
+  );
+}
+
+/** For somebody who has just arrived: what will happen, and what there is to choose from. */
+function Start({ catalog }: { catalog: Catalog | undefined }) {
+  const t = useT(home);
+  const steps = ['profile', 'choose', 'docs', 'send', 'answer'] as const;
+  const list = catalog?.universities ?? [];
+  return (
+    <div className="home-start">
+      <Section title={t('steps')}>
+        <Steps label={t('steps')} steps={steps.map((k, i) => ({ title: t(`step_${k}`), text: t(`step_${k}_text`), state: i ? 'next' : 'now' }))} />
+      </Section>
+      {list.length > 0 && (
+        <Section title={t('wall', { n: list.length })} action={<Link className="link" to="/universities">{t('show_all')}</Link>}>
+          <Link className="home-wall" to="/universities">
+            <span className="home-few">{list.slice(0, 20).map((u) => <Tile key={u.id} word={u.slug} size={64} />)}</span>
+            <p className="muted">{t('wall_text', { n: new Set(list.map((u) => u.country)).size })}</p>
+          </Link>
+        </Section>
+      )}
+    </div>
   );
 }
 
@@ -115,8 +141,8 @@ function NextPanel({ next, open }: { next: Next; open: ReturnType<typeof tally> 
     [title, text, btn, to] = n ? [t('choose', { n }), t('choose_text'), t('choose_btn'), '/universities'] : [t('choose_none'), t('choose_none_text'), t('choose_btn'), '/universities'];
   }
   return (
-    <section className={`panel cobalt next next-${next.kind}`}>
-      {next.kind === 'offer' && <TileRow words={Array.from({ length: 14 }, (_, i) => `${next.app.university.slug}${i || ''}`)} size={56} className="next-tiles" />}
+    <section className={`panel cobalt home-next ${next.kind === 'offer' ? 'home-offer' : ''}`}>
+      {next.kind === 'offer' && <TileRow words={Array.from({ length: 14 }, (_, i) => `${next.app.university.slug}${i || ''}`)} size={56} className="home-tiles" />}
       <h2 className="answer">{title}</h2>
       <p className="lead">{text}</p>
       <Btn size="l" to={to} icon={icon}>{btn}</Btn>

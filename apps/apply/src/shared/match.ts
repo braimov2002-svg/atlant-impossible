@@ -149,7 +149,9 @@ export function evaluate(o: {
   if (program.school_years) {
     const extra = p.uni?.finished ? (p.uni.degree === 'master' ? 6 : 4) : 0;
     const years = p.school.years === null ? null : p.school.years + extra;
-    checks.push({ key: 'years', need: program.school_years, have: years, state: years === null ? 'info' : years >= program.school_years ? 'ok' : 'fail' });
+    // School lasted 11 years in Uzbekistan. Whether 12 are meant literally only the university can say: our staff ask.
+    const short = years === null ? 0 : program.school_years - years;
+    checks.push({ key: 'years', need: program.school_years, have: years, state: years === null ? 'info' : short <= 0 ? 'ok' : short <= 1 ? 'near' : 'fail' });
   }
 
   const close = intake?.close ?? null;

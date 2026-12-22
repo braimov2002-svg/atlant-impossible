@@ -21,6 +21,8 @@ export interface Need {
   original: boolean;
   /** Our staff fill this one in. */
   staff: boolean;
+  /** Not on the list we have from the university, but everybody asks for it; our staff will make sure. */
+  usual?: boolean;
   note?: Text3;
 }
 
@@ -42,13 +44,17 @@ export interface Item extends Need {
   reason: string;
 }
 
-const SCHOOL: DocNeed[] = [{ type: 'school_diploma', required: true }, { type: 'school_transcript', required: true }];
-const UNI: DocNeed[] = [{ type: 'uni_diploma', required: true }, { type: 'uni_transcript', required: true }];
+const BASICS = {
+  school: ['passport', 'school_diploma', 'school_transcript'],
+  uni: ['passport', 'uni_diploma', 'uni_transcript'],
+} satisfies Record<string, DocType[]>;
 
 export function needsOf(program: Pick<Program, 'docs' | 'level' | 'tests' | 'tests_required'>, profile: Profile): Need[] {
   const upper = program.level === 'master' || program.level === 'phd';
-  // A university whose list we do not know yet still needs the basics; staff will add the rest.
-  const docs: DocNeed[] = program.docs.length ? [...program.docs] : [{ type: 'passport', required: true }, { type: 'photo', required: true }, ...(upper ? UNI : SCHOOL)];
+  // Where the published list is short or missing, nobody gets by without the basics; staff will add the rest.
+  const basics = BASICS[upper ? 'uni' : 'school'].filter((type) => !program.docs.some((d) => d.type === type));
+  const usual = new Set<DocType>([...basics, ...(program.docs.length ? [] : (['photo'] as const))]);
+  const docs: DocNeed[] = [...[...usual].map((type) => ({ type, required: true })), ...program.docs];
 
   const cert = docs.findIndex((d) => d.type === 'language_cert');
   if (cert >= 0) docs[cert] = { ...docs[cert], required: docs[cert].required && program.tests_required !== false };
@@ -67,7 +73,7 @@ export function needsOf(program: Pick<Program, 'docs' | 'level' | 'tests' | 'tes
     const twin = docs.slice(0, i).filter((x) => x.type === d.type).length;
     const base = {
       type: d.type, required: d.required, later: !!d.later || pending.includes(d.type),
-      original: !!d.original, staff: DOC_TYPES[d.type].by === 'staff', note: d.note,
+      original: !!d.original, staff: DOC_TYPES[d.type].by === 'staff', note: d.note, ...(usual.has(d.type) ? { usual: true } : {}),
     };
     const need = (part: Part, langs?: TeachLang[]): Need => ({
       ...base, key: `${d.type}${twin ? twin + 1 : ''}:${part}`, part, ...(langs ? { langs } : {}), ...(part === 'main' ? {} : { note: undefined, original: false }),

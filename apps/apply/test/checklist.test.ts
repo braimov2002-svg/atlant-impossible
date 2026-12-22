@@ -66,8 +66,16 @@ describe('documents of one application', () => {
     expect(keys(needs).filter((k) => k.startsWith('other'))).toEqual(['other:main', 'other2:main']);
   });
 
-  it('an unknown list falls back to the basics', () => {
-    expect(keys(needsOf(program({ docs: [] }), student()))).toEqual(['passport:main', 'photo:main', 'school_diploma:main', 'school_transcript:main', 'language_cert:main']);
+  it('nobody gets by without the basics, whatever the published list says', () => {
+    const empty = needsOf(program({ docs: [] }), student());
+    expect(keys(empty)).toEqual(['passport:main', 'school_diploma:main', 'school_transcript:main', 'photo:main', 'language_cert:main']);
+    expect(empty.filter((n) => n.usual).map((n) => n.type)).toEqual(['passport', 'school_diploma', 'school_transcript', 'photo']);
     expect(keys(needsOf(program({ docs: [], level: 'master' }), student()))).toContain('uni_diploma:main');
+
+    const short = needsOf(program({ docs: [{ type: 'school_diploma', required: true, apostille: true }, { type: 'bank_statement', required: true }], tests: [], tests_required: null }), student());
+    expect(keys(short)).toEqual(['passport:main', 'school_transcript:main', 'school_diploma:main', 'school_diploma:apostille', 'bank_statement:main']);
+    expect(short.filter((n) => n.usual).map((n) => n.type)).toEqual(['passport', 'school_transcript']);
+    // A complete list stays exactly as the university has it.
+    expect(needsOf(program(), student()).some((n) => n.usual)).toBe(false);
   });
 });

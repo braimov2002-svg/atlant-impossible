@@ -42,7 +42,7 @@ export async function needStudent(c: Ctx, id: number): Promise<StudentRowDb> {
   const me = c.get('user');
   const row = await first<StudentRowDb>(
     c.env.DB,
-    `SELECT id, name, email, lang, email_verified, manager_id, inbox, created_at, seen_at FROM users WHERE id = ? AND role = 'student'`,
+    `SELECT id, name, email, lang, email_verified, manager_id, inbox, created_at, seen_at FROM users WHERE id = ? AND role = 'student' AND erased_at IS NULL`,
     id,
   );
   if (!row || !(await canSee(c.env.DB, me, id))) return bad('not_found', 404);

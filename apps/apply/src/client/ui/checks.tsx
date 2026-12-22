@@ -39,6 +39,7 @@ const texts = dict({
 
   years: ["Kamida {n} yil o'qigan bo'lish", 'Не менее {n} {n:года|лет|лет} обучения', 'At least {n} years of schooling'],
   years_n: ['{n} yil', '{n} {n:год|года|лет}', '{n} {n:year|years}'],
+  years_ask: ['{have}. Qabul qilinishini universitetdan oldindan so\'rab bilamiz', '{have}. Мы заранее уточним в университете, примут ли', '{have}. We will ask the university first whether it accepts that'],
   tell_years: ["Maktabda necha yil o'qiganingizni yozing", 'Укажите, сколько лет вы учились в школе', 'Tell us how many years you went to school'],
 
   close: ['Ariza {day}gacha qabul qilinadi', 'Приём заявок до {day}', 'Applications close on {day}'],
@@ -79,7 +80,10 @@ export function Checks({ ev, who = 'you' }: { ev: Evaluation; who?: 'you' | 'the
       return { need, have, tell: t('tell_cert'), to: '/profile/certs' };
     }
     if (c.key === 'grade') return { need: c.need === null ? t('grade_unknown') : t('grade', { n: num(c.need, 1) }), have: c.have !== null && c.need !== null ? t(they ? 'have_they' : 'have', { x: `${num(c.have, 1)}%` }) : undefined, tell: t('tell_grade'), to: '/profile/study' };
-    if (c.key === 'years') return { need: t('years', { n: c.need }), have: c.have === null ? undefined : t(they ? 'have_they' : 'have', { x: t('years_n', { n: c.have }) }), tell: t('tell_years'), to: '/profile/study' };
+    if (c.key === 'years') {
+      const have = c.have === null ? undefined : t(they ? 'have_they' : 'have', { x: t('years_n', { n: c.have }) });
+      return { need: t('years', { n: c.need }), have: c.state === 'near' && !they ? t('years_ask', { have: have! }) : have, tell: t('tell_years'), to: '/profile/study' };
+    }
     if (c.key === 'deadline') {
       if (!c.close) return { need: t('close_unknown') };
       const day = f.day(c.close);

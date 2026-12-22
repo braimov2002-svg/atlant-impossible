@@ -10,7 +10,7 @@ hujjat yuborish.
 - Tayyor fayl: `setup/Atlant-Apply-Android.apk` (imzolangan). «Apply setup files» ish
   jarayoni uni Windows va macOS o‘rnatuvchilari bilan birga `apply-setup` reliziga qo‘yadi.
 - Sayt bu ilovani `/.well-known/assetlinks.json` orqali tasdiqlaydi
-  (`apps/apply/public/.well-known/assetlinks.json`). Imzo kaliti o‘zgarsa, u yerdagi
+  (`apps/applyfuture/public/.well-known/assetlinks.json`). Imzo kaliti o‘zgarsa, u yerdagi
   barmoq izini ham yangilash kerak, aks holda ilovada manzil qatori ko‘rinadi.
 - Sayt manzili o‘zgarsa: `app/src/main/res/values/strings.xml` va `res/xml/shortcuts.xml`.
 

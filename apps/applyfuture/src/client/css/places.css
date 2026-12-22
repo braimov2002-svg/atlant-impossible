@@ -1,0 +1,190 @@
+/* Universities: the list, one of them, wishes for missing ones. */
+
+/* A line of text is lower than a finger: such a link answers above and below it too. */
+.pl-tap { position: relative; }
+.pl-tap::after { content: ''; position: absolute; inset: 50% -10px auto; height: 44px; translate: 0 -50%; }
+
+/* --- the list ----------------------------------------------------------- */
+.pl-find { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; }
+.pl-answer { display: grid; justify-items: start; gap: 12px; }
+.pl-answer > .answer { max-width: 16em; }
+/* On a phone and on a small laptop the first of the list is to be seen below the answer. */
+@media (max-width: 599px) { .pl-answer > .answer { font-size: 2.5rem; } }
+@media (min-width: 1200px) and (max-width: 1399px) { .pl-answer > .answer { font-size: 3.75rem; } }
+@media (min-width: 1024px) { .pl-find { gap: 32px; } .pl-answer { gap: 14px; } }
+.pl-n { font-weight: 400; font-variant-numeric: tabular-nums; }
+
+.pl-tools { position: relative; display: flex; align-items: center; gap: 8px; margin-inline: calc(var(--gap) * -1); padding: 4px var(--gap); overflow-x: auto; scrollbar-width: none; }
+/* A finger pushes the row aside, a mouse cannot. */
+@media (hover: hover) { .pl-tools { flex-wrap: wrap; margin-inline: 0; padding-inline: 0; overflow: visible; } }
+.pl-chip { flex: none; display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 6px 14px; border: 1.5px solid var(--edge); border-radius: var(--r); font-weight: 600; line-height: 1.2; white-space: nowrap; touch-action: manipulation; }
+@media (hover: hover) { .pl-chip:hover { background: var(--tint); } }
+.pl-chip > .pl-n { display: grid; place-items: center; min-width: 22px; height: 22px; border-radius: 11px; background: var(--main); color: var(--on-main); font-size: 0.8125rem; font-weight: 700; }
+.pl-chip[aria-pressed='true'], .pl-chip.on { border-color: var(--path); background: var(--path-2); }
+/* Beside the menu and the filters a small laptop has just room for the row: the order gives way first. */
+.pl-tools > .pl-sort { flex: 1 1 0; min-width: 180px; max-width: max-content; min-height: 44px; padding: 6px 34px 6px 12px; background-position: right 10px center; font-weight: 600; line-height: 1.2; }
+.pl-order { position: relative; }
+.pl-order > select { position: absolute; inset: -1.5px; width: calc(100% + 3px); height: calc(100% + 3px); opacity: 0; font-size: 1rem; cursor: pointer; }
+.pl-order:has(:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+/* Read aloud and with the keyboard the column comes before the long text it stands beside; the search box before both. */
+.pl-ahead > :not(.aside) { grid-column: 1; }
+.pl-ahead > .aside { grid-column: 2; grid-row: 1; }
+.with-aside.pl-around { grid-template-rows: auto 1fr; row-gap: 32px; }
+.pl-around > .aside { grid-row: 1 / span 2; }
+/* The column can be taller than the screen: it scrolls by itself then, and after its end the page goes on. */
+.pl-column { max-height: calc(100dvh - 48px); margin: -6px; padding: 6px; overflow-y: auto; scrollbar-width: thin; }
+
+.pl-list { container-type: inline-size; }
+.pl-row { position: relative; display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; column-gap: 14px; row-gap: 8px; padding: 16px 0; }
+.pl-row > .tile { grid-row: 1 / span 3; width: 56px; height: 56px; }
+/* A web address may have been typed for a name: it has no place to break. */
+.pl-who, .pl-missing { overflow-wrap: anywhere; }
+.pl-who { display: grid; gap: 2px; align-content: start; }
+.pl-where { display: flex; align-items: center; gap: 7px; }
+.pl-open { color: inherit; text-decoration: none; font-size: 1.0625rem; }
+.pl-open::after { content: ''; position: absolute; inset: 0; border-radius: 6px; }
+.pl-open:focus-visible { outline: 0; }
+.pl-open:focus-visible::after { outline: 3px solid var(--focus); outline-offset: 2px; }
+.pl-chance { grid-column: 2 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; }
+.pl-facts { grid-column: 2 / -1; display: grid; gap: 3px; font-size: 0.9375rem; line-height: 1.4; }
+.pl-facts > span { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 8px; }
+.pl-facts small { color: var(--muted); font-size: 0.875rem; }
+.pl-soon, .pl-soon small { color: var(--warn); font-weight: 600; }
+.pl-soon .icon { display: inline-block; margin: -3px 6px 0 0; vertical-align: middle; }
+.pl-star { grid-column: 3; grid-row: 1; z-index: 1; margin: -9px -10px -6px 0; color: var(--muted); }
+.pl-star.on { color: var(--warn-mark); }
+@container (min-width: 600px) {
+  .pl-row { grid-template-columns: 64px minmax(0, 1fr) auto auto; column-gap: 18px; row-gap: 12px; padding: 20px 0; }
+  .pl-row > .tile { grid-row: 1 / span 2; width: 64px; height: 64px; }
+  .pl-chance { grid-column: 3; grid-row: 1; display: grid; justify-items: end; align-content: start; }
+  .pl-star { grid-column: 4; }
+  .pl-facts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .pl-facts > span, .pl-facts small { display: block; }
+}
+
+.pl-key { display: flex; align-items: center; gap: 14px; margin: 4px 0 8px; padding: 16px 18px; border-radius: 12px; background: var(--ok-soft); color: var(--ink); text-decoration: none; line-height: 1.35; }
+.pl-key > b { flex: 1; }
+.pl-key > .icon:first-child { color: var(--ok); }
+
+.pl-ask { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 12px 16px; padding-top: 24px; border-top: 1px solid var(--line); }
+.pl-ask > .icon { color: var(--path); }
+.pl-ask > p { display: grid; gap: 2px; }
+.pl-ask > .btn { grid-column: 2; justify-self: start; }
+.pl-missing { display: grid; justify-items: start; gap: 14px; }
+
+.pl-foot { display: grid; gap: 10px; width: 100%; }
+.pl-foot > p { font-weight: 700; }
+.pl-foot > p:empty { display: none; }
+.pl-forget { justify-self: start; margin: -12px 0 0 -15px; }
+@media (min-width: 600px) {
+  .pl-foot { display: flex; align-items: center; justify-content: flex-end; }
+  .pl-foot > p { flex: 1; }
+  .pl-ask { grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; }
+  .pl-ask > .btn { grid-column: auto; }
+}
+
+/* --- one university ------------------------------------------------------ */
+.pl-head { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 16px; align-items: center; }
+.pl-head > .tile { width: 72px; height: 72px; }
+@media (min-width: 600px) {
+  .pl-head { grid-template-columns: 128px minmax(0, 1fr); gap: 24px; }
+  .pl-head > .tile { width: 128px; height: 128px; }
+}
+
+.pl-panel, .pl-tally, .pl-say { display: grid; align-content: start; gap: 14px; }
+.pl-panel .btn { margin-top: 6px; }
+.pl-score { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 14px; font-weight: 600; }
+.pl-score > .answer { font-variant-numeric: tabular-nums; }
+/* Here the start is the last of a list, and may well stand by itself. */
+.pl-panel-what { color: var(--muted); text-wrap: wrap; }
+.pl-panel-what > b { color: var(--on-brand); }
+.pl-tally > .route { max-width: 320px; }
+.pl-say > h2 { text-wrap: balance; }
+/* Between a phone and a screen with an aside the panel is broad: the score stands beside the words. */
+@media (min-width: 700px) and (max-width: 1199px) {
+  .pl-panel:has(.pl-tally) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr); gap: 40px; }
+}
+
+.pl-ways > legend { margin-bottom: 6px; }
+.pl-way-row { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 6px 14px; padding: 16px 0; border-top: 1px solid var(--line); cursor: pointer; }
+.pl-ways > .pl-way-row:first-of-type, .pl-way-row.one { border-top: 0; }
+.pl-way-row.one { grid-template-columns: minmax(0, 1fr); padding: 4px 0; cursor: auto; }
+.pl-way-row > input { appearance: none; width: 24px; height: 24px; margin: 0; border: 2px solid var(--edge); border-radius: 50%; background: var(--paper); cursor: pointer; }
+.pl-way-row > input:checked { border: 7px solid var(--main); }
+.pl-way-row > * { grid-column: -2; }
+.pl-way-row > input { grid-column: 1; }
+.pl-way-name { display: grid; gap: 2px; line-height: 1.35; }
+@container (min-width: 600px) {
+  .pl-ways > .pl-way-row { grid-template-columns: 24px minmax(0, 1fr) auto; }
+  .pl-ways > .pl-way-row > .pl-way-name { grid-column: 2; }
+  .pl-way-row > .signal { grid-column: 3; grid-row: 1; align-self: start; }
+  .pl-way-row > .pl-facts { grid-column: 2 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pl-way-row.one > .pl-facts { grid-column: 1; }
+}
+.pl-start { display: grid; }
+.pl-start > small { font-size: 0.875rem; font-weight: 400; }
+.pl-major { display: grid; gap: 8px; }
+.pl-majors { columns: 240px; column-gap: 28px; }
+.pl-majors > li { break-inside: avoid; }
+.pl-majors button { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-height: 44px; padding: 6px 0; text-align: left; line-height: 1.3; }
+.pl-majors button[aria-pressed='true'] { color: var(--link); font-weight: 700; }
+
+.pl-have { display: grid; gap: 8px; font-weight: 600; }
+.pl-papers > li { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 14px; padding: 12px 0; border-top: 1px solid var(--line); }
+.pl-papers > li:first-child { border-top: 0; }
+.pl-papers > li > .icon { color: var(--muted); }
+.pl-paper { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px 16px; line-height: 1.35; }
+.pl-paper > b { font-weight: 600; }
+@media (min-width: 600px) {
+  .pl-paper { grid-template-columns: minmax(0, 1fr) 200px; }
+  .pl-paper > * { grid-column: 1; }
+  .pl-paper > .pl-paper-state { grid-column: 2; }
+  .pl-paper > .pl-across { grid-column: 1 / -1; max-width: 62ch; }
+}
+
+.pl-two { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: 32px 48px; }
+@container (min-width: 600px) { .pl-two { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.pl-flag { display: flex; gap: 12px; }
+.pl-flag > .icon { color: var(--ok); }
+.pl-sources > li { position: relative; display: flex; gap: 10px; padding: 11px 0; line-height: 1.4; overflow-wrap: anywhere; }
+.pl-sources > li > .icon { margin-top: 2px; color: var(--muted); }
+.pl-sources .link::after { content: ''; position: absolute; inset: 0; }
+@media (min-width: 1024px) { .pl-sources > li { padding: 7px 0; } }
+
+/* The next step stays under the thumb: over the menu of a phone, or at the edge of the window. */
+.pl-dock { position: sticky; z-index: 10; bottom: calc(var(--bar) + env(safe-area-inset-bottom)); margin: 28px calc(var(--gap) * -1) 0; padding: 12px var(--gap) 18px; border-top: 1px solid var(--line); background: var(--paper); }
+.pl-dock.guest { bottom: 0; padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
+.pl-dock > div { display: grid; gap: 8px; }
+.pl-dock > p { display: none; }
+@media (min-width: 600px) {
+  .pl-dock { display: flex; align-items: center; gap: 24px; }
+  .pl-dock > p { flex: 1; display: grid; line-height: 1.35; }
+}
+
+/* --- wishes for missing ones --------------------------------------------- */
+.pl-first { max-width: 560px; }
+.pl-wish { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 8px 14px; padding: 16px 0; }
+.pl-wish > .tile { width: 56px; height: 56px; grid-row: 1 / span 3; }
+.pl-wish > :not(.tile) { grid-column: 2; }
+.pl-wish-text { display: grid; justify-items: start; gap: 6px; }
+.pl-wish-text > p, .pl-note { max-width: 62ch; overflow-wrap: anywhere; white-space: pre-line; }
+.pl-note { margin-top: 4px; }
+.pl-wish-text > .btn { margin-top: 6px; }
+.pl-wish-end { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 12px; }
+/* Only its words take room: the gaps between the lines stay even, and both fit on one line of a small phone. */
+.pl-wish-end > .btn { margin: -10px -15px; }
+.pl-wish-state { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; line-height: 1.2; }
+.pl-wish-state > .icon { color: var(--muted); }
+.pl-wish-state.done > .icon { color: var(--ok); }
+@media (min-width: 600px) {
+  .pl-wish { grid-template-columns: 64px minmax(0, 1fr) auto; column-gap: 18px; padding: 20px 0; }
+  .pl-wish > .tile { width: 64px; height: 64px; grid-row: 1 / span 2; }
+  .pl-wish > .pl-wish-end { grid-column: 3; grid-row: 1 / span 2; display: grid; justify-items: end; align-content: start; }
+  .pl-wish-end > .btn { margin-top: -5px; }
+}
+
+/* Under the mouse. On a touch screen the last thing pressed would stay marked. */
+@media (hover: hover) {
+  .pl-row:hover .pl-open, .pl-key:hover > b, .pl-ways > .pl-way-row:hover .pl-way-name > b, .pl-majors button:hover { text-decoration: underline; text-decoration-thickness: 0.08em; text-underline-offset: 0.18em; }
+}

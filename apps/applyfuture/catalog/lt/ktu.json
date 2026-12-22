@@ -1,0 +1,431 @@
+{
+  "slug": "ktu",
+  "name": "Kaunas University of Technology",
+  "name_local": "Kauno technologijos universitetas",
+  "country": "LT",
+  "city": "Kaunas",
+  "kind": "public",
+  "website": "https://en.ktu.edu/",
+  "aliases": [
+    "kaunas texnologiya universiteti",
+    "kaunas texnologiyalar universiteti",
+    "kaunas texnika universiteti",
+    "kaunas politexnika universiteti",
+    "kaunas universiteti",
+    "kaunas",
+    "kauno technologijos universitetas",
+    "kaunasskiy texnologicheskiy universitet",
+    "каунасский технологический университет",
+    "каунасский технический университет",
+    "каунасский университет",
+    "каунас технология университети",
+    "каунас техника университети",
+    "каунас университети",
+    "каунас",
+    "KTU",
+    "КТУ"
+  ],
+  "qs_rank": null,
+  "about": {
+    "uz": "Litvaning Kaunas shahridagi davlat texnika universiteti. Ingliz tilida muhandislik, IT, arxitektura, kimyo texnologiyasi va media yo'nalishlari bor.",
+    "ru": "Государственный технический университет в Каунасе, Литва. На английском учат инженерии, IT, архитектуре, химической технологии и медиа.",
+    "en": "A public technical university in Kaunas, Lithuania. Programmes in English include engineering, IT, architecture, chemical technology and media."
+  },
+  "accept": {
+    "high": false
+  },
+  "sources": [
+    {
+      "url": "https://admissions.ktu.edu/bachelor/",
+      "title": "KTU Admissions: Bachelor's studies (entry requirements, tuition fees)",
+      "official": true
+    },
+    {
+      "url": "https://admissions.ktu.edu/master/",
+      "title": "KTU Admissions: Master's studies",
+      "official": true
+    },
+    {
+      "url": "https://apply.ktu.edu/",
+      "title": "KTU application portal (September 2027: apply by 31 May)",
+      "official": true
+    },
+    {
+      "url": "https://apply.ktu.edu/courses",
+      "title": "KTU application portal: programmes, tuition fees and deadlines, Fall 2027/28",
+      "official": true
+    },
+    {
+      "url": "https://apply.ktu.edu/courses/course/18-bsc-informatics",
+      "title": "KTU application portal: Informatics, bachelor's (references, mathematics test)",
+      "official": true
+    },
+    {
+      "url": "https://apply.ktu.edu/courses/course/57-bsc-robotics",
+      "title": "KTU application portal: Robotics, bachelor's",
+      "official": true
+    },
+    {
+      "url": "https://apply.ktu.edu/courses/course/16-bsc-new-media-language",
+      "title": "KTU application portal: New Media Language, bachelor's",
+      "official": true
+    },
+    {
+      "url": "https://admissions.ktu.edu/programme/b-communication-studies-and-information-management-technologies/",
+      "title": "KTU Admissions: Communication Studies and Information Management Technologies, bachelor's (languages, tuition fee)",
+      "official": true
+    },
+    {
+      "url": "https://apply.ktu.edu/courses/course/80-msc-chemical-engineering",
+      "title": "KTU application portal: Chemical Engineering, master's (application fee)",
+      "official": true
+    },
+    {
+      "url": "https://apply.ktu.edu/courses/course/26-msc-international-business",
+      "title": "KTU application portal: International Business, master's (language, average grade, motivation)",
+      "official": true
+    },
+    {
+      "url": "https://apply.ktu.edu/courses/course/19-msc-artificial-intelligence-computer-science",
+      "title": "KTU application portal: Artificial Intelligence in Computer Science, master's",
+      "official": true
+    },
+    {
+      "url": "https://apply.ktu.edu/courses/course/17-msc-innovation-management-and-entrepreneurship",
+      "title": "KTU application portal: Innovation Management and Entrepreneurship, master's",
+      "official": true
+    },
+    {
+      "url": "https://admissions.ktu.edu/academic-recognition/",
+      "title": "KTU Admissions: Academic recognition (translation, country specific requirements)",
+      "official": true
+    },
+    {
+      "url": "https://admissions.ktu.edu/wp-content/uploads/sites/299/2025/12/STUDENTU-PRIEMIMO-2026-M.-TAISYKLES_EN.pdf",
+      "title": "KTU: Regulations for Student Admission 2026 (PDF)",
+      "official": true
+    },
+    {
+      "url": "https://admissions.ktu.edu/wp-content/uploads/sites/299/2026/01/STUDENTU-PRIEMIMO-2026-M.-TAISYKLIU-PRIEDAI_EN.pdf",
+      "title": "KTU: Appendices to the 2026 Regulations (PDF)",
+      "official": true
+    },
+    {
+      "url": "https://admissions.ktu.edu/wp-content/uploads/sites/299/2024/01/Admission-rules-2024-2025.pdf",
+      "title": "KTU: Admission rules 2024-2025, documents of the online application (PDF)",
+      "official": true
+    },
+    {
+      "url": "https://admissions.ktu.edu/news/study-masters-at-ktu-with-a-state-scholarship/",
+      "title": "KTU Admissions: Study Master's at KTU with a State Scholarship",
+      "official": true
+    },
+    {
+      "url": "https://studyin.lt/scholarships/full-time-master-degree-studies/",
+      "title": "Study in Lithuania: state scholarships for full-time master's studies (2026 call)",
+      "official": true
+    },
+    {
+      "url": "https://admissions.ktu.edu/relocation-to-kaunas/",
+      "title": "KTU Admissions: Relocation to Kaunas (visa, bank statement)",
+      "official": true
+    },
+    {
+      "url": "https://www.migracija.lt/en/esu-studentas1",
+      "title": "Migration Department of Lithuania: I'm a student (money to show)",
+      "official": true
+    },
+    {
+      "url": "https://www.vu.lt/en/admissions/visa-and-residence-permit",
+      "title": "Vilnius University: Visa and residence permit (the national sums from 1 January 2027)",
+      "official": true
+    },
+    {
+      "url": "https://skvc.lrv.lt/en/qualification-recognition/apply-for-recognition/country-specific-requirements/",
+      "title": "SKVC, the Lithuanian recognition centre: Country specific requirements (Uzbekistan)",
+      "official": true
+    }
+  ],
+  "checked_at": "2026-12-22",
+  "programs": [
+    {
+      "code": "bachelor-en",
+      "level": "bachelor",
+      "name": {
+        "uz": "Bakalavr (ingliz tilida)",
+        "ru": "Бакалавриат (на английском)",
+        "en": "Bachelor's (in English)"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "engineering",
+        "it",
+        "science",
+        "architecture",
+        "languages",
+        "media"
+      ],
+      "majors": [
+        "Informatics",
+        "Artificial Intelligence",
+        "Robotics",
+        "Electronics and Electrical Engineering",
+        "Electrical Engineering",
+        "Chemical Technology and Engineering",
+        "Architecture",
+        "New Media Language",
+        "Communication Studies and Information Management Technologies"
+      ],
+      "tuition": {
+        "min": 3250,
+        "max": 5676,
+        "currency": "EUR",
+        "per": "year",
+        "year": 2027
+      },
+      "months": null,
+      "fee": {
+        "amount": 100,
+        "currency": "EUR"
+      },
+      "min_grade": 60,
+      "min_scale": "100",
+      "tests": [
+        {
+          "test": "ielts",
+          "min": 5.5
+        },
+        {
+          "test": "toefl",
+          "min": 75
+        },
+        {
+          "test": "cefr_en",
+          "min": 4
+        }
+      ],
+      "tests_required": false,
+      "tests_note": {
+        "uz": "Sertifikat bo'lmasa, KTU onlayn ingliz tili imtihonini tashkil qilishi mumkin, lekin bu va'da emas: oldindan so'rang. IELTSning har bir bo'limi kamida 5.5 bo'lsin. Test oxirgi 2 yilda topshirilgan bo'lishi kerak. Shunga teng boshqa testlar ham bo'ladi. Oldin to'liq ingliz tilida o'qiganlardan sertifikat so'ralmasligi mumkin. TOEFL 75 eski, 120 ballik shkalada: yangisidagi ballni so'rang.",
+        "ru": "Если сертификата нет, KTU может провести онлайн-экзамен по английскому, но не обещает этого: спросите заранее. В IELTS каждая часть не ниже 5.5. Тест должен быть сдан за последние 2 года. Подходят и другие равноценные тесты. У тех, кто раньше учился полностью на английском, его могут не попросить. TOEFL 75 указан по старой шкале в 120 баллов: балл по новой уточните.",
+        "en": "If you have no certificate, KTU may hold an online English exam, but it does not promise one: ask in advance. Every part of IELTS must be at least 5.5. The test must be from the last 2 years. Other equivalent tests are accepted too. Those who studied fully in English before may not need one. TOEFL 75 is on the old 120-point scale: ask for the score on the new one."
+      },
+      "funds": {
+        "amount": 8721,
+        "currency": "EUR"
+      },
+      "docs": [
+        {
+          "type": "passport",
+          "required": true
+        },
+        {
+          "type": "photo",
+          "required": true
+        },
+        {
+          "type": "school_diploma",
+          "required": true,
+          "translate": [
+            "en",
+            "lt"
+          ],
+          "note": {
+            "uz": "Ba'zi yo'nalishlarda apostil shart: portalda o'z yo'nalishingiz sahifasini tekshiring yoki oldindan qo'ydiring. Tarjima qonunda belgilangan tartibda tasdiqlanadi. Attestat muddatgacha berilmagan bo'lsa, baholar ko'chirmasi bilan topshirsa bo'ladi. KTU shubha qilsa, asl nusxani so'rashi mumkin.",
+            "ru": "На некоторых программах апостиль обязателен: проверьте страницу своей программы на портале или поставьте его заранее. Перевод заверяют в порядке, установленном законом. Если аттестат к сроку ещё не выдан, можно подать выписку с оценками. При сомнениях KTU может запросить оригинал.",
+            "en": "Some programmes require an apostille: check your programme's page in the portal, or get it in advance. The translation must be certified as the law requires. If the certificate has not been issued by the deadline, you can apply with a transcript of grades. KTU may ask for the original if in doubt."
+          }
+        },
+        {
+          "type": "school_transcript",
+          "required": true,
+          "translate": [
+            "en",
+            "lt"
+          ]
+        },
+        {
+          "type": "other",
+          "required": false,
+          "note": {
+            "uz": "Davlat kirish testining rasmiy natijasi (DTM, hozirgi BMBA). Litvaning hujjatlarni tan olish markazi (SKVC) uni O'zbekiston uchun ro'yxatga kiritgan. Natija bo'lmasa, KTUning o'z kirish imtihoni bor.",
+            "ru": "Официальный результат государственного вступительного теста (ГЦТ, DTM). Литовский центр признания документов (SKVC) включил его в список для Узбекистана. Если результата нет, у KTU есть свой вступительный экзамен.",
+            "en": "Official result of the state university entrance test (DTM). SKVC, the Lithuanian recognition centre, has it on its list for Uzbekistan. If you have no result, KTU has its own entrance exam."
+          }
+        },
+        {
+          "type": "language_cert",
+          "required": false
+        },
+        {
+          "type": "recommendation",
+          "required": false,
+          "note": {
+            "uz": "Ba'zi yo'nalishlarda kamida 2 ta tavsiyanoma so'raladi.",
+            "ru": "На некоторых программах просят не меньше 2 рекомендаций.",
+            "en": "Some programmes ask for at least 2 references."
+          }
+        }
+      ],
+      "intakes": [
+        {
+          "term": "2027-09",
+          "close": "2027-05-31",
+          "sure": true,
+          "start": "2027-09-01"
+        }
+      ],
+      "result_weeks": null,
+      "method": "portal",
+      "apply_url": "https://apply.ktu.edu/",
+      "interview": "",
+      "scholarship": {
+        "uz": "Natijalari juda yuqori nomzodlarni KTU o'qish pulidan to'liq yoki qisman ozod qiladi. Bu hamma xorijliklarga ochiq. Muddati topilmadi: universitetdan so'rang.",
+        "ru": "Кандидатов с выдающимися результатами KTU полностью или частично освобождает от оплаты. Это открыто для всех иностранцев, срок не найден: спросите университет.",
+        "en": "KTU waives all or part of the tuition fee for candidates with outstanding results. This is open to all international applicants. No closing day was found: ask the university."
+      },
+      "notes": {
+        "uz": "Har bir kirish fanidan o'rtacha baho 60% dan yuqori bo'lishi va davlat imtihoni natijasi yoki KTU kirish imtihoni kerak. O'zbek attestati uchun alohida shart bormi, so'rang. Maktab yoki oxirgi o'qishdan keyin 3 yildan oshmagan bo'lsin. Ariza puli 2 hafta ichida to'lanadi. 2027/28 narxi: media va til 3 250, muhandislik va IT 4 201, arxitektura (5 yil) 5 676 yevro. New Media Language talaba yetarli bo'lsagina ochiladi, Communication Studies ingliz va litva tillarida. Informaticsda onlayn matematika testi bor. Viza uchun: 12 oyga 623 yevrodan va qaytishga 1 245, KTU sahifasidagi 7 300 yetmaydi.",
+        "ru": "По каждому вступительному предмету нужен средний балл выше 60% и результат госэкзамена или вступительный экзамен KTU. Спросите про отдельные условия для узбекского аттестата. После школы или последней учёбы не больше 3 лет. Сбор за заявку платят в течение 2 недель. Цены 2027/28: медиа и языки 3 250, инженерия и IT 4 201, архитектура (5 лет) 5 676 евро. New Media Language откроют, только если наберётся группа, Communication Studies идёт на английском и литовском. На Informatics онлайн-тест по математике. Для визы: по 623 евро на 12 месяцев и 1 245 на обратный путь, 7 300 со страницы KTU мало.",
+        "en": "You need an average above 60% in each entry subject, plus a state exam result or the KTU entrance exam. Ask about separate rules for the Uzbek certificate. No more than 3 years since school or later studies. Pay the application fee within 2 weeks. 2027/28 prices: media and languages 3,250, engineering and IT 4,201, architecture (5 years) 5,676 euros. New Media Language opens only if enough students join; Communication Studies is in English and Lithuanian. Informatics has an online maths test. For the visa: 623 euros a month for 12 months and 1,245 for the way back; KTU's 7,300 is not enough."
+      },
+      "confidence": "official"
+    },
+    {
+      "code": "master-en",
+      "level": "master",
+      "name": {
+        "uz": "Magistratura (ingliz tilida)",
+        "ru": "Магистратура (на английском)",
+        "en": "Master's (in English)"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "engineering",
+        "it",
+        "science",
+        "business",
+        "design"
+      ],
+      "majors": [
+        "Artificial Intelligence in Computer Science",
+        "Data Science and Artificial Intelligence",
+        "Industrial Engineering and Management",
+        "Electrical Power Engineering",
+        "Control Technologies",
+        "Vehicle Engineering",
+        "Chemical Engineering",
+        "Industrial Biotechnology",
+        "Food Science and Nutrition",
+        "Medicinal Chemistry",
+        "Materials Physics",
+        "Sustainable Intelligent Habitats",
+        "International Business",
+        "Innovation Management and Entrepreneurship",
+        "Design for Sustainable Future"
+      ],
+      "tuition": {
+        "min": 4690,
+        "max": 7116,
+        "currency": "EUR",
+        "per": "year",
+        "year": 2027
+      },
+      "months": null,
+      "fee": {
+        "amount": 100,
+        "currency": "EUR"
+      },
+      "min_grade": null,
+      "tests": [
+        {
+          "test": "ielts",
+          "min": 6
+        },
+        {
+          "test": "toefl",
+          "min": 85
+        },
+        {
+          "test": "cefr_en",
+          "min": 5
+        }
+      ],
+      "tests_required": true,
+      "tests_note": {
+        "uz": "Bitta yo'nalishda IELTS 6.5 yoki TOEFL 90 so'raladi. PTE va GRE ham qabul qilinadi, balini universitetdan so'rang. TOEFL ballari eski, 120 ballik shkalada. Oldin to'liq ingliz tilida o'qigan bo'lsangiz va bu diplomda yoki ilovasida yozilgan bo'lsa, sertifikat so'ralmasligi mumkin.",
+        "ru": "На отдельной программе просят IELTS 6.5 или TOEFL 90. Принимают и PTE, GRE, балл уточните в университете. Баллы TOEFL указаны по старой шкале в 120 баллов. Если вы учились полностью на английском и это написано в дипломе или приложении, сертификат могут не попросить.",
+        "en": "One programme asks for IELTS 6.5 or TOEFL 90. PTE and GRE are accepted too: ask the university for the score. The TOEFL scores are on the old 120-point scale. If you studied fully in English and your diploma or transcript says so, you may not need a certificate."
+      },
+      "funds": {
+        "amount": 8721,
+        "currency": "EUR"
+      },
+      "docs": [
+        {
+          "type": "passport",
+          "required": true
+        },
+        {
+          "type": "photo",
+          "required": true
+        },
+        {
+          "type": "uni_diploma",
+          "required": true,
+          "translate": [
+            "en",
+            "lt"
+          ],
+          "note": {
+            "uz": "Ba'zi yo'nalishlarda apostil shart: portalda o'z yo'nalishingiz sahifasini tekshiring yoki oldindan qo'ydiring. Tarjima qonunda belgilangan tartibda tasdiqlanadi. Diplom hali berilmagan bo'lsa, universitetning vaqtinchalik ma'lumotnomasi ham bo'ladi. KTU shubha qilsa, asl nusxani so'rashi mumkin.",
+            "ru": "На некоторых программах апостиль обязателен: проверьте страницу своей программы на портале или поставьте его заранее. Перевод заверяют в порядке, установленном законом. Если диплом ещё не выдан, можно подать временную справку из вуза. При сомнениях KTU может запросить оригинал.",
+            "en": "Some programmes require an apostille: check your programme's page in the portal, or get it in advance. The translation must be certified as the law requires. If the diploma has not been issued yet, a provisional certificate from your university will do. KTU may ask for the original if in doubt."
+          }
+        },
+        {
+          "type": "uni_transcript",
+          "required": true,
+          "translate": [
+            "en",
+            "lt"
+          ]
+        },
+        {
+          "type": "language_cert",
+          "required": true
+        },
+        {
+          "type": "experience",
+          "required": false
+        }
+      ],
+      "intakes": [
+        {
+          "term": "2027-09",
+          "close": "2027-05-31",
+          "sure": true
+        }
+      ],
+      "result_weeks": null,
+      "method": "portal",
+      "apply_url": "https://apply.ktu.edu/",
+      "interview": "maybe",
+      "scholarship": {
+        "uz": "Litva davlat stipendiyasi: 2026-yilgi tanlovda O'zbekiston ham bor edi, oyiga 592 yevro va o'qish puli (davlat me'yorigacha), hamma davlatga 70 ta o'rin, muddati 17-aprel edi. 2027-yilgi tanlov sanasi topilmadi. Natijalari juda yuqori nomzodlarni KTU ham o'qish pulidan to'liq yoki qisman ozod qiladi, muddatini so'rang.",
+        "ru": "Государственная стипендия Литвы: в конкурсе 2026 года был и Узбекистан, 592 евро в месяц и оплата учёбы (в пределах государственной нормы), 70 мест на все страны, срок был 17 апреля. Дата конкурса 2027 года не найдена. Кандидатов с выдающимися результатами и сам KTU полностью или частично освобождает от оплаты, о сроке спросите.",
+        "en": "Lithuanian state scholarship: Uzbekistan was in the 2026 call, with 592 euros a month and tuition up to the state norm, 70 places for all countries, closing on 17 April. No date for the 2027 call was found. KTU itself also waives all or part of the fee for candidates with outstanding results: ask about the closing day."
+      },
+      "notes": {
+        "uz": "Narx 2027/28 uchun: iqtisod va ijtimoiy fanlar 4 690, muhandislik va tabiiy fanlarning ko'pi 5 641, Design for Sustainable Future 7 116 yevro. International Business o'rtacha baho 60% dan yuqori bo'lishini so'raydi va motivatsiyani onlayn tekshiradi; boshqa yo'nalishlarning shartini o'z sahifasidan ko'ring. Ariza puli bir marta to'lanadi va qaytarilmaydi. Viza uchun hisobda 8 721 yevro: 12 oyga 623 dan va qaytishga 1 245, oxirgi 6 oylik aylanma bilan. KTU sahifasida hali 7 300 yozilgan, 2027-yilda bu yetmaydi.",
+        "ru": "Цена за 2027/28: экономика и социальные науки 4 690, большинство инженерных и естественнонаучных программ 5 641, Design for Sustainable Future 7 116 евро. International Business требует средний балл выше 60% и проверяет мотивацию онлайн; условия других программ смотрите на их страницах. Сбор за заявку платят один раз, его не возвращают. На счёте для визы 8 721 евро: по 623 на 12 месяцев и 1 245 на обратный путь, с движением за последние 6 месяцев. На странице KTU пока указано 7 300, в 2027 году этого мало.",
+        "en": "Prices for 2027/28: economics and social sciences 4,690, most engineering and science programmes 5,641, Design for Sustainable Future 7,116 euros. International Business wants an average above 60% and checks motivation online; see the other programmes' own pages for their rules. The application fee is paid once and not returned. For the visa, show 8,721 euros: 623 a month for 12 months and 1,245 for the way back, with the last 6 months of transactions. The KTU page still says 7,300, which is not enough in 2027."
+      },
+      "confidence": "official"
+    }
+  ]
+}

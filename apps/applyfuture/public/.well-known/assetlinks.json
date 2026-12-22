@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.applyfuture.app",
+      "sha256_cert_fingerprints": ["72:87:69:DC:06:13:5C:5E:9C:B7:C2:D3:06:8D:F6:4B:7C:B3:CB:37:92:88:04:D7:21:FD:4A:E1:C5:43:38:2A"]
+    }
+  }
+]

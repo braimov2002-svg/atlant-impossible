@@ -1,0 +1,549 @@
+{
+  "slug": "vilnius",
+  "name": "Vilnius University",
+  "name_local": "Vilniaus universitetas",
+  "country": "LT",
+  "city": "Vilnius",
+  "kind": "public",
+  "website": "https://www.vu.lt/en/",
+  "aliases": [
+    "vilnyus universiteti",
+    "vilnus universiteti",
+    "vilnius universiteti",
+    "vilnyus davlat universiteti",
+    "vilnyus",
+    "vilnus",
+    "vilniaus universitetas",
+    "vilnyusskiy universitet",
+    "вильнюсский университет",
+    "вильнюсский государственный университет",
+    "университет вильнюса",
+    "вильнюс университети",
+    "вильнюс давлат университети",
+    "вилнюс университети",
+    "вильнюс",
+    "вилнюс",
+    "VU",
+    "ВУ"
+  ],
+  "qs_rank": null,
+  "about": {
+    "uz": "Litva poytaxti Vilnyusdagi davlat universiteti. Ingliz tilida biznes, iqtisod, ingliz filologiyasi, tibbiyot va stomatologiya yo'nalishlari bor.",
+    "ru": "Государственный университет в Вильнюсе, столице Литвы. На английском учат бизнесу, экономике, английской филологии, медицине и стоматологии.",
+    "en": "A public university in Vilnius, the capital of Lithuania. Programmes in English include business, economics, English philology, medicine and dentistry."
+  },
+  "accept": {
+    "high": false
+  },
+  "sources": [
+    {
+      "url": "https://www.vu.lt/en/admissions/admissions-to-bachelor-studies",
+      "title": "Vilnius University: Apply to Bachelor's Studies (dates for 2027/2028)",
+      "official": true
+    },
+    {
+      "url": "https://www.vu.lt/en/studies/bachelor-and-integrated-studies/requirements-for-the-documents",
+      "title": "Vilnius University: Required application documents (list for Uzbekistan)",
+      "official": true
+    },
+    {
+      "url": "https://apply.vu.lt/courses/find",
+      "title": "Vilnius University application portal: programmes and tuition fees, Fall 2027/28",
+      "official": true
+    },
+    {
+      "url": "https://apply.vu.lt/courses/course/139-english-philology",
+      "title": "Vilnius University application portal: English Philology, bachelor's",
+      "official": true
+    },
+    {
+      "url": "https://www.vu.lt/en/studies/bachelor-studies/economics-and-finance",
+      "title": "Vilnius University: Economics and Finance, bachelor's (English scores, tuition fee)",
+      "official": true
+    },
+    {
+      "url": "https://www.vu.lt/en/admissions/admissions-to-master-studies",
+      "title": "Vilnius University: Apply to Master's Studies",
+      "official": true
+    },
+    {
+      "url": "https://www.vu.lt/en/admissions",
+      "title": "Vilnius University: International Admissions",
+      "official": true
+    },
+    {
+      "url": "https://www.vu.lt/en/language-skills",
+      "title": "Vilnius University: Proving your language skills",
+      "official": true
+    },
+    {
+      "url": "https://apply.vu.lt/courses/course/57-international-business",
+      "title": "Vilnius University application portal: International Business, bachelor's",
+      "official": true
+    },
+    {
+      "url": "https://www.vu.lt/en/studies/integrated-studies/medicine-1",
+      "title": "Vilnius University: Medicine (entrance examination)",
+      "official": true
+    },
+    {
+      "url": "https://apply.vu.lt/courses/course/8-medicine",
+      "title": "Vilnius University application portal: Medicine",
+      "official": true
+    },
+    {
+      "url": "https://apply.vu.lt/courses/course/30-dentistry",
+      "title": "Vilnius University application portal: Dentistry",
+      "official": true
+    },
+    {
+      "url": "https://www.vu.lt/en/studies/master-studies/english-studies-linguistic-5",
+      "title": "Vilnius University: English Studies (Linguistics), master's",
+      "official": true
+    },
+    {
+      "url": "https://hcai.tf.vu.lt/studies/master-studies/international-project-management-1",
+      "title": "Vilnius University: International Project Management, master's",
+      "official": true
+    },
+    {
+      "url": "https://www.tspmi.vu.lt/en/master-studies/eastern-european-and-russian-studies/",
+      "title": "Vilnius University, TSPMI: Eastern European and Russian Studies, master's",
+      "official": true
+    },
+    {
+      "url": "https://www.tf.vu.lt/studies/master-in-international-and-european-law/",
+      "title": "Vilnius University, Faculty of Law: International and European Law, master's (1 May for those who need a visa)",
+      "official": true
+    },
+    {
+      "url": "https://www.vu.lt/en/students/services-for-students/finance/tuition-fee-waiver-for-full-time-master-degree-studies",
+      "title": "Vilnius University: Tuition fee waiver for full-time master's studies",
+      "official": true
+    },
+    {
+      "url": "https://studyin.lt/scholarships/",
+      "title": "Study in Lithuania: Scholarships (Vilnius University waivers, closing 1 April 2027)",
+      "official": true
+    },
+    {
+      "url": "https://studyin.lt/scholarships/full-time-master-degree-studies/",
+      "title": "Study in Lithuania: state scholarships for full-time master's studies (2026 call)",
+      "official": true
+    },
+    {
+      "url": "https://www.vu.lt/en/admissions/visa-and-residence-permit",
+      "title": "Vilnius University: Visa and residence permit (money to show from 1 January 2027)",
+      "official": true
+    },
+    {
+      "url": "https://www.vu.lt/site_files/TRP_Checklist_2026-27_2.pdf",
+      "title": "Vilnius University: Residence permit checklist 2026-27",
+      "official": true
+    },
+    {
+      "url": "https://www.migracija.lt/en/esu-studentas1",
+      "title": "Migration Department of Lithuania: I'm a student (money to show)",
+      "official": true
+    },
+    {
+      "url": "https://skvc.lrv.lt/en/qualification-recognition/apply-for-recognition/country-specific-requirements/",
+      "title": "SKVC, the Lithuanian recognition centre: Country specific requirements (Uzbekistan)",
+      "official": true
+    }
+  ],
+  "checked_at": "2026-12-22",
+  "programs": [
+    {
+      "code": "bachelor-en",
+      "level": "bachelor",
+      "name": {
+        "uz": "Bakalavr (ingliz tilida)",
+        "ru": "Бакалавриат (на английском)",
+        "en": "Bachelor's (in English)"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "business",
+        "languages",
+        "it"
+      ],
+      "majors": [
+        "International Business",
+        "Business and Finance",
+        "Economics and Finance",
+        "English Philology",
+        "English Philology and Public Relations",
+        "Information Systems and Cyber Security"
+      ],
+      "tuition": {
+        "min": 3660,
+        "max": 5200,
+        "currency": "EUR",
+        "per": "year",
+        "year": 2027
+      },
+      "months": null,
+      "fee": {
+        "amount": 100,
+        "currency": "EUR"
+      },
+      "min_grade": 60,
+      "min_scale": "100",
+      "tests": [
+        {
+          "test": "ielts",
+          "min": 6
+        },
+        {
+          "test": "duolingo",
+          "min": 105
+        },
+        {
+          "test": "pte",
+          "min": 52
+        },
+        {
+          "test": "cefr_en",
+          "min": 4
+        }
+      ],
+      "tests_required": true,
+      "tests_note": {
+        "uz": "TOEFL iBT: yangi shkalada 4.0. Cambridge 169 va LanguageCert Academic 61 ham bo'ladi. Har bir bo'limning kerakli bali bitta sertifikatda bo'lishi shart. Oldin ingliz tilida o'qiganlardan sertifikat so'ralmaydi. Economics and Finance uchun Duolingo 110 kerak. International Business sahifalaridan birida IELTS 6.5 yozilgan: topshirishdan oldin aniqlang.",
+        "ru": "TOEFL iBT: 4.0 по новой шкале. Подходят и Cambridge 169, LanguageCert Academic 61. Нужные баллы по каждой части должны быть в одном сертификате. У тех, кто раньше учился на английском, сертификат не просят. Для Economics and Finance нужен Duolingo 110. На одной из страниц International Business указан IELTS 6.5: уточните перед подачей.",
+        "en": "TOEFL iBT: 4.0 on the new scale. Cambridge 169 and LanguageCert Academic 61 are also accepted. The required score in every part must be in one certificate. Those who studied in English before do not need one. Economics and Finance needs Duolingo 110. One International Business page says IELTS 6.5: check before you apply."
+      },
+      "funds": {
+        "amount": 8721,
+        "currency": "EUR"
+      },
+      "docs": [
+        {
+          "type": "passport",
+          "required": true
+        },
+        {
+          "type": "school_diploma",
+          "required": true,
+          "translate": [
+            "en",
+            "lt"
+          ],
+          "original": "after",
+          "note": {
+            "uz": "Umumiy o'rta ta'lim shahodatnomasi yoki akademik litsey diplomi. Nusxani maktab yoki notarius tasdiqlaydi, apostil ham bo'ladi; rasmiy tarjima shu nusxaga tikiladi. Hali o'qiyotganlar joriy baholari va maktabning bitirish sanasi yozilgan xati bilan topshiradi, shahodatnomani 20-avgustgacha beradi.",
+            "ru": "Аттестат об общем среднем образовании или диплом академического лицея. Копию заверяет школа или нотариус, подойдёт и апостиль; к ней подшивают официальный перевод. Кто ещё учится, подаёт с текущими оценками и письмом школы с датой выпуска, а аттестат сдаёт до 20 августа.",
+            "en": "General secondary education certificate or academic lyceum diploma. The copy is certified by the school, a notary or an apostille; the official translation is bound to it. Still at school? Apply with current grades and a school letter with your graduation date; the certificate is due by 20 August."
+          }
+        },
+        {
+          "type": "school_transcript",
+          "required": true,
+          "translate": [
+            "en",
+            "lt"
+          ],
+          "original": "after"
+        },
+        {
+          "type": "other",
+          "required": false,
+          "note": {
+            "uz": "Davlat kirish testining rasmiy natijasi (DTM, hozirgi BMBA) yoki universitetda kamida 1 yil o'qiganlik hujjati. Ikkalasi ham bo'lmasa, VU o'zining bilim va qobiliyat testini o'tkazadi.",
+            "ru": "Официальный результат государственного вступительного теста (ГЦТ, DTM) или документ об учёбе в вузе не меньше 1 года. Если нет ни того, ни другого, VU проводит свой тест знаний и способностей.",
+            "en": "Official result of the state university entrance test (DTM), or proof of at least 1 year at a university. If you have neither, VU gives its own knowledge and ability test."
+          }
+        },
+        {
+          "type": "language_cert",
+          "required": true
+        }
+      ],
+      "intakes": [
+        {
+          "term": "2027-09",
+          "open": "2026-12-01",
+          "close": "2027-05-01",
+          "sure": true
+        }
+      ],
+      "result_weeks": null,
+      "method": "portal",
+      "apply_url": "https://apply.vu.lt/",
+      "interview": "",
+      "scholarship": null,
+      "notes": {
+        "uz": "Attestatning o'zi yetmaydi: davlat kirish testi natijasi yoki universitetda 1 yil o'qiganlik kerak, bo'lmasa VU o'zi test oladi. 1-may — viza kerak bo'lganlar uchun muddat, portaldagi 1-iyul Yevropa Ittifoqi uchun. Maktabni bitirganingizga 5 yildan oshmagan bo'lsin. Ba'zi yo'nalishlarda o'rtacha baho 70% so'raladi. Eng arzoni Economics and Finance, eng qimmati Information Systems and Cyber Security: ikkalasi va Business and Finance qaysi tilda o'qitilishini aniqlang. Qabuldan keyin bir yillik pul 15 kun ichida to'lanadi. Viza uchun hisobda 8 721 yevro: 12 oyga 623 dan va qaytishga 1 245.",
+        "ru": "Одного аттестата мало: нужен результат государственного вступительного теста или 1 год в вузе, иначе VU проводит свой тест. 1 мая — срок для тех, кому нужна виза, 1 июля на портале — для граждан ЕС. После школы не больше 5 лет. На части программ нужен средний балл 70%. Дешевле всего Economics and Finance, дороже всего Information Systems and Cyber Security: уточните, на каком языке учат на них и на Business and Finance. После зачисления плату за год вносят в течение 15 дней. На счёте для визы 8 721 евро: по 623 на 12 месяцев и 1 245 на обратный путь.",
+        "en": "The school certificate alone is not enough: you need the state entrance test result or 1 year at a university, otherwise VU tests you itself. 1 May is for those who need a visa; the 1 July on the portal is for EU citizens. No more than 5 years since school. Some programmes ask for a 70% average. Economics and Finance is the cheapest, Information Systems and Cyber Security the dearest: check the teaching language of both and of Business and Finance. Once admitted, you pay for the year within 15 days. For the visa, show 8,721 euros: 623 a month for 12 months and 1,245 for the way back."
+      },
+      "confidence": "official"
+    },
+    {
+      "code": "medicine-en",
+      "level": "bachelor",
+      "name": {
+        "uz": "Tibbiyot va stomatologiya (ingliz tilida)",
+        "ru": "Медицина и стоматология (на английском)",
+        "en": "Medicine and Dentistry (in English)"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "health"
+      ],
+      "majors": [
+        "Medicine",
+        "Dentistry"
+      ],
+      "tuition": {
+        "min": 14100,
+        "max": 15000,
+        "currency": "EUR",
+        "per": "year",
+        "year": 2027
+      },
+      "months": null,
+      "fee": {
+        "amount": 100,
+        "currency": "EUR"
+      },
+      "min_grade": null,
+      "tests": [
+        {
+          "test": "ielts",
+          "min": 6
+        },
+        {
+          "test": "duolingo",
+          "min": 105
+        },
+        {
+          "test": "pte",
+          "min": 52
+        },
+        {
+          "test": "cefr_en",
+          "min": 4
+        }
+      ],
+      "tests_required": true,
+      "tests_note": {
+        "uz": "TOEFL iBT: yangi shkalada 4.0. Cambridge 169 va LanguageCert Academic 61 ham bo'ladi. Har bir bo'limning kerakli bali bitta sertifikatda bo'lishi shart. Oldin ingliz tilida o'qiganlardan sertifikat so'ralmaydi.",
+        "ru": "TOEFL iBT: 4.0 по новой шкале. Подходят и Cambridge 169, LanguageCert Academic 61. Нужные баллы по каждой части должны быть в одном сертификате. У тех, кто раньше учился на английском, сертификат не просят.",
+        "en": "TOEFL iBT: 4.0 on the new scale. Cambridge 169 and LanguageCert Academic 61 are also accepted. The required score in every part must be in one certificate. Those who studied in English before do not need one."
+      },
+      "funds": {
+        "amount": 8721,
+        "currency": "EUR"
+      },
+      "docs": [
+        {
+          "type": "passport",
+          "required": true
+        },
+        {
+          "type": "school_diploma",
+          "required": true,
+          "translate": [
+            "en",
+            "lt"
+          ],
+          "original": "after",
+          "note": {
+            "uz": "Umumiy o'rta ta'lim shahodatnomasi yoki akademik litsey diplomi. Nusxani maktab yoki notarius tasdiqlaydi, apostil ham bo'ladi; rasmiy tarjima shu nusxaga tikiladi. Hali o'qiyotganlar joriy baholari va maktabning bitirish sanasi yozilgan xati bilan topshiradi, shahodatnomani 20-avgustgacha beradi.",
+            "ru": "Аттестат об общем среднем образовании или диплом академического лицея. Копию заверяет школа или нотариус, подойдёт и апостиль; к ней подшивают официальный перевод. Кто ещё учится, подаёт с текущими оценками и письмом школы с датой выпуска, а аттестат сдаёт до 20 августа.",
+            "en": "General secondary education certificate or academic lyceum diploma. The copy is certified by the school, a notary or an apostille; the official translation is bound to it. Still at school? Apply with current grades and a school letter with your graduation date; the certificate is due by 20 August."
+          }
+        },
+        {
+          "type": "school_transcript",
+          "required": true,
+          "translate": [
+            "en",
+            "lt"
+          ],
+          "original": "after"
+        },
+        {
+          "type": "other",
+          "required": false,
+          "note": {
+            "uz": "Davlat kirish testining rasmiy natijasi (DTM, hozirgi BMBA) yoki universitetda kamida 1 yil o'qiganlik hujjati. Ikkalasi ham bo'lmasa, VU o'zining bilim va qobiliyat testini o'tkazadi.",
+            "ru": "Официальный результат государственного вступительного теста (ГЦТ, DTM) или документ об учёбе в вузе не меньше 1 года. Если нет ни того, ни другого, VU проводит свой тест знаний и способностей.",
+            "en": "Official result of the state university entrance test (DTM), or proof of at least 1 year at a university. If you have neither, VU gives its own knowledge and ability test."
+          }
+        },
+        {
+          "type": "language_cert",
+          "required": true
+        },
+        {
+          "type": "other",
+          "required": false,
+          "note": {
+            "uz": "MCAT, IMAT (kamida 50) yoki NEET natijasi bo'lsa, tibbiyotga kirish imtihoni o'rniga o'tadi. Qabuldan oldingi ikkinchi yildan eski bo'lmasin.",
+            "ru": "Результат MCAT, IMAT (не ниже 50) или NEET, если есть: он заменяет вступительный экзамен на медицину. Не старше второго года до поступления.",
+            "en": "An MCAT, IMAT (50 or more) or NEET result, if you have one: it replaces the entrance exam for Medicine. It must not be older than the second year before admission."
+          }
+        }
+      ],
+      "intakes": [
+        {
+          "term": "2027-09",
+          "open": "2026-12-01",
+          "close": "2027-05-01",
+          "sure": true
+        }
+      ],
+      "result_weeks": null,
+      "method": "portal",
+      "apply_url": "https://apply.vu.lt/",
+      "interview": "",
+      "scholarship": null,
+      "notes": {
+        "uz": "Tibbiyotga VU kirish imtihoni majburiy: 200 yevro, imtihondan kamida 48 soat oldin to'lanadi va qaytarilmaydi. Maktabda biologiya o'qigan bo'lish shart, kimyo, fizika yoki matematika ustunlik beradi. Stomatologiya imtihonini alohida so'rang. Tibbiyot 6 yil, yiliga 14 100 yevro; stomatologiya 5 yil, yiliga 15 000. Qabuldan keyin bir yillik pul 15 kun ichida to'lanadi. 1-may — viza kerak bo'lganlar uchun muddat, portaldagi 1-iyul Yevropa Ittifoqi uchun. Maktabni bitirganingizga 5 yildan oshmagan bo'lsin. Viza uchun hisobda 8 721 yevro: 12 oyga 623 dan va qaytishga 1 245.",
+        "ru": "На медицину обязателен вступительный экзамен VU: 200 евро, платят не позже чем за 48 часов, деньги не возвращают. В школе должна была быть биология; химия, физика или математика дают преимущество. Про экзамен на стоматологию спросите отдельно. Медицина: 6 лет, 14 100 евро в год; стоматология: 5 лет, 15 000. После зачисления плату за год вносят в течение 15 дней. 1 мая — срок для тех, кому нужна виза, 1 июля на портале — для граждан ЕС. После школы не больше 5 лет. На счёте для визы 8 721 евро: по 623 на 12 месяцев и 1 245 на обратный путь.",
+        "en": "Medicine has a compulsory VU entrance exam: 200 euros, paid at least 48 hours before it and not returned. You must have had biology at school; chemistry, physics or maths is an advantage. Ask separately about the exam for Dentistry. Medicine: 6 years, 14,100 euros a year; Dentistry: 5 years, 15,000. Once admitted, you pay for the year within 15 days. 1 May is for those who need a visa; the 1 July on the portal is for EU citizens. No more than 5 years since school. For the visa, show 8,721 euros: 623 a month for 12 months and 1,245 for the way back."
+      },
+      "confidence": "official"
+    },
+    {
+      "code": "master-en",
+      "level": "master",
+      "name": {
+        "uz": "Magistratura (ingliz tilida)",
+        "ru": "Магистратура (на английском)",
+        "en": "Master's (in English)"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "business",
+        "law",
+        "social",
+        "languages",
+        "media",
+        "it",
+        "science"
+      ],
+      "majors": [
+        "International Business Management",
+        "International Project Management",
+        "Global Business and Economics",
+        "Finance and Banking",
+        "International and European Law",
+        "International Communication",
+        "Eastern European and Russian Studies",
+        "European Studies (Arqus Joint Master's Programme)",
+        "English Studies",
+        "Languages and Cultures of the Nordic and Baltic Sea Region",
+        "Computer Modelling",
+        "Mathematics",
+        "Theoretical Physics and Astrophysics"
+      ],
+      "tuition": {
+        "min": 5460,
+        "max": 6000,
+        "currency": "EUR",
+        "per": "year",
+        "year": 2027
+      },
+      "months": null,
+      "fee": {
+        "amount": 100,
+        "currency": "EUR"
+      },
+      "min_grade": null,
+      "tests": [
+        {
+          "test": "ielts",
+          "min": 6.5
+        },
+        {
+          "test": "duolingo",
+          "min": 120
+        },
+        {
+          "test": "pte",
+          "min": 59
+        },
+        {
+          "test": "cefr_en",
+          "min": 4
+        }
+      ],
+      "tests_required": true,
+      "tests_note": {
+        "uz": "TOEFL iBT: yangi shkalada 4.5 (ba'zi fakultetlar sahifasida eski shkalada 81). Cambridge 176 yoki B2 ni tasdiqlovchi unga teng sertifikat ham bo'ladi. English Studies uchun C1 (IELTS 7.0) kerak. Har bir bo'limning kerakli bali bitta sertifikatda bo'lishi shart. Oldingi diplomini ingliz tilida o'qib olganlardan sertifikat so'ralmaydi.",
+        "ru": "TOEFL iBT: 4.5 по новой шкале (на страницах некоторых факультетов 81 по старой). Подходит и Cambridge 176 или равноценный сертификат B2. На English Studies нужен C1 (IELTS 7.0). Нужные баллы по каждой части должны быть в одном сертификате. У тех, кто получил прежний диплом на английском, сертификат не просят.",
+        "en": "TOEFL iBT: 4.5 on the new scale (some faculty pages say 81 on the old one). Cambridge 176 or an equivalent B2 certificate is also accepted. English Studies needs C1 (IELTS 7.0). The required score in every part must be in one certificate. Those whose earlier degree was taught in English do not need one."
+      },
+      "funds": {
+        "amount": 8721,
+        "currency": "EUR"
+      },
+      "docs": [
+        {
+          "type": "passport",
+          "required": true
+        },
+        {
+          "type": "uni_diploma",
+          "required": true,
+          "translate": [
+            "en",
+            "lt"
+          ],
+          "original": "after",
+          "note": {
+            "uz": "Rasmiy tarjima tasdiqlangan nusxaga tikiladi va uni tarjimon imzolaydi. Bakalavriatda VU o'quv yurti, notarius yoki apostil bilan tasdiqlangan nusxani oladi: magistraturada ham shundaymi, so'rang.",
+            "ru": "Официальный перевод подшивают к заверенной копии, его подписывает переводчик. На бакалавриат VU принимает копии, заверенные учебным заведением, нотариусом или апостилем: спросите, так ли это в магистратуре.",
+            "en": "The official translation is bound to a certified copy and signed by the translator. For the bachelor's, VU accepts copies certified by the institution, a notary or an apostille: ask if the same goes for the master's."
+          }
+        },
+        {
+          "type": "uni_transcript",
+          "required": true,
+          "translate": [
+            "en",
+            "lt"
+          ],
+          "original": "after"
+        },
+        {
+          "type": "language_cert",
+          "required": true
+        }
+      ],
+      "intakes": [
+        {
+          "term": "2027-09",
+          "open": "2026-12-01",
+          "close": "2027-05-01",
+          "sure": true
+        }
+      ],
+      "result_weeks": null,
+      "method": "portal",
+      "apply_url": "https://apply.vu.lt/",
+      "interview": "",
+      "scholarship": {
+        "uz": "VU Yevropa Ittifoqidan tashqaridan kelgan, motivatsiyasi eng kuchli 5 magistrantni o'qish pulidan to'liq ozod qiladi: ariza 2027-yil 1-aprelgacha, keyin onlayn suhbat. Litva davlat stipendiyasi: 2026-yilgi tanlovda O'zbekiston ham bor edi, oyiga 592 yevro va o'qish puli (davlat me'yorigacha), hamma davlatga 70 ta o'rin, muddati 17-aprel edi. 2027-yilgi tanlov sanasi topilmadi.",
+        "ru": "VU полностью освобождает от оплаты 5 самых мотивированных магистрантов из стран вне ЕС: заявка до 1 апреля 2027 года, затем онлайн-собеседование. Государственная стипендия Литвы: в конкурсе 2026 года был и Узбекистан, 592 евро в месяц и оплата учёбы (в пределах государственной нормы), 70 мест на все страны, срок был 17 апреля. Дата конкурса 2027 года не найдена.",
+        "en": "VU waives the whole tuition fee for the 5 most motivated master's students from outside the EU: apply by 1 April 2027, an online interview follows. Lithuanian state scholarship: Uzbekistan was in the 2026 call, with 592 euros a month and tuition up to the state norm, 70 places for all countries, closing on 17 April. No date for the 2027 call was found."
+      },
+      "notes": {
+        "uz": "Bakalavr diplomi kerak, oxirgi diplomdan keyin 5 yildan oshmagan bo'lsin. Bitta arizada 3 tagacha yo'nalish tanlanadi. 1-may — viza kerak bo'lganlar uchun muddat, portaldagi 1-iyul Yevropa Ittifoqi uchun. 2027/28 narxi to'rt yo'nalishda tekshirilgan: Finance and Banking va Global Business and Economics 5 460, International Business Management 5 500, Computer Modelling 6 000 yevro. Boshqa sahifalarda 4 384 dan 6 550 gacha, yili yozilmagan. Qabuldan keyin bir yillik pul 15 kun ichida to'lanadi. Viza uchun hisobda 8 721 yevro: 12 oyga 623 dan va qaytishga 1 245.",
+        "ru": "Нужен диплом бакалавра, после последнего диплома не больше 5 лет. В одной заявке до 3 программ. 1 мая — срок для тех, кому нужна виза, 1 июля на портале — для граждан ЕС. Цена 2027/28 проверена по четырём программам: Finance and Banking и Global Business and Economics 5 460, International Business Management 5 500, Computer Modelling 6 000 евро. На других страницах от 4 384 до 6 550, год не указан. После зачисления плату за год вносят в течение 15 дней. На счёте для визы 8 721 евро: по 623 на 12 месяцев и 1 245 на обратный путь.",
+        "en": "You need a bachelor's degree, no more than 5 years after your last diploma. One application holds up to 3 programmes. 1 May is for those who need a visa; the 1 July on the portal is for EU citizens. The 2027/28 price was checked for four programmes: Finance and Banking and Global Business and Economics 5,460, International Business Management 5,500, Computer Modelling 6,000 euros. Other pages say 4,384 to 6,550 without a year. Once admitted, you pay for the year within 15 days. For the visa, show 8,721 euros: 623 a month for 12 months and 1,245 for the way back."
+      },
+      "confidence": "official"
+    }
+  ]
+}

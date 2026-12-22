@@ -1,0 +1,129 @@
+name: ApplyFuture setup files
+
+# Tests the ApplyFuture program (apps/applyfuture-desktop), builds its Windows and macOS
+# installers, starts each once to see that it works, and puts them in the "applyfuture-setup"
+# release next to the Android file. The site's /install page links there.
+
+on:
+  push:
+    branches: [main, 'claude/**']
+    paths: ['apps/applyfuture-desktop/**', 'apps/apply-android/setup/**', '.github/workflows/applyfuture-setup.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: applyfuture-setup
+  cancel-in-progress: false
+
+jobs:
+  test:
+    name: The program's own test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: xvfb-run -a -s "-screen 0 1440x900x24" npm run smoke -w @applyfuture/desktop
+
+  build:
+    name: ${{ matrix.name }} installer
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: Windows, os: windows-2025, args: --win }
+          # The Intel machines: the ARM ones were so busy that jobs were given up after 15 minutes.
+          - { name: macOS, os: macos-15-intel, args: --mac }
+    env:
+      # No Apple certificate: build.mac.identity "-" signs ad-hoc.
+      CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Build the installer
+        run: npm run dist -w @applyfuture/desktop -- ${{ matrix.args }}
+      - name: Install it and start the installed program
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          Start-Process -Wait "$PWD\apps\applyfuture-desktop\release\ApplyFuture-Windows-Setup.exe" -ArgumentList '/S'
+          $exe = Get-ChildItem "$env:LOCALAPPDATA\Programs" -Recurse -Filter ApplyFuture.exe | Select-Object -First 1
+          if (-not $exe) { Write-Error 'The installer put no program in place.'; exit 1 }
+          Get-Process ApplyFuture -ErrorAction SilentlyContinue | Stop-Process -Force
+          $run = Start-Process -Wait -PassThru $exe.FullName -ArgumentList '--check'
+          if ($run.ExitCode -ne 0) { Write-Error "The program stopped with code $($run.ExitCode)."; exit 1 }
+      - name: Start the program
+        if: runner.os == 'macOS'
+        run: |
+          set -euo pipefail
+          app="apps/applyfuture-desktop/release/mac-universal/ApplyFuture.app"
+          codesign --verify --deep --strict "$app"
+          lipo -archs "$app/Contents/MacOS/ApplyFuture" | grep x86_64 | grep arm64
+          plutil -p "$app/Contents/Info.plist" | grep -q applyfuture
+          "$app/Contents/MacOS/ApplyFuture" --check
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ApplyFuture-${{ matrix.name }}
+          path: |
+            apps/applyfuture-desktop/release/*.exe
+            apps/applyfuture-desktop/release/*.dmg
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
+
+  release:
+    name: Put the installers in the applyfuture-setup release
+    needs: [test, build]
+    # Students install these files: not from any working branch, only from main and the one the app is made on.
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/claude/happy-cori-av6vdh'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - name: Is the site up?
+        id: site
+        # Nobody should be offered a program that opens nothing.
+        run: |
+          if curl -fsS --retry 3 https://applyfuture.braimov2002.workers.dev/api/auth/state > /dev/null; then
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::The site does not answer yet; the installers stay in this run's artifacts. Run this workflow again once it does."
+          fi
+      # The Android file is built and signed by hand (the signing key is not
+      # in the repository) and kept in apps/apply-android/setup.
+      - uses: actions/checkout@v7
+        if: steps.site.outputs.ok
+        with:
+          sparse-checkout: apps/apply-android/setup
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v8
+        if: steps.site.outputs.ok
+        with:
+          path: out
+          merge-multiple: true
+      - run: cp apps/apply-android/setup/*.apk out/
+        if: steps.site.outputs.ok
+      - if: steps.site.outputs.ok
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Not marked "latest": that stays with the OvozYoz releases, whose
+          # download links point at releases/latest.
+          if ! gh release view applyfuture-setup --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+            gh release create applyfuture-setup --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest=false \
+              --title "ApplyFuture: o‘rnatish fayllari" \
+              --notes "Windows, macOS va Android uchun o‘rnatish fayllari. Sayt: https://applyfuture.braimov2002.workers.dev"
+          fi
+          gh release upload applyfuture-setup out/* --repo "$GITHUB_REPOSITORY" --clobber

@@ -1,0 +1,98 @@
+{
+  "name": "@applyfuture/desktop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ApplyFuture",
+  "author": "ApplyFuture",
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "smoke": "node test/smoke.mjs",
+    "dist": "electron-builder --publish never"
+  },
+  "devDependencies": {
+    "electron": "44.7.0",
+    "electron-builder": "26.17.0"
+  },
+  "build": {
+    "appId": "com.applyfuture.app",
+    "productName": "ApplyFuture",
+    "copyright": "Copyright © 2026 ApplyFuture",
+    "electronVersion": "44.7.0",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.cjs",
+      "preload.cjs",
+      "words.cjs",
+      "offline.html",
+      "package.json"
+    ],
+    "asar": true,
+    "npmRebuild": false,
+    "publish": null,
+    "protocols": [
+      {
+        "name": "ApplyFuture",
+        "schemes": [
+          "applyfuture"
+        ]
+      }
+    ],
+    "electronFuses": {
+      "runAsNode": false,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "enableEmbeddedAsarIntegrityValidation": true,
+      "onlyLoadAppFromAsar": true
+    },
+    "win": {
+      "executableName": "ApplyFuture",
+      "icon": "build/icon.png",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "ApplyFuture",
+      "runAfterFinish": true,
+      "include": "build/installer.nsh",
+      "artifactName": "ApplyFuture-Windows-Setup.${ext}"
+    },
+    "mac": {
+      "category": "public.app-category.education",
+      "icon": "build/icon.png",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "universal"
+          ]
+        }
+      ],
+      "artifactName": "ApplyFuture-Mac.${ext}",
+      "extendInfo": {
+        "NSCameraUsageDescription": "Hujjatlarni kamera bilan skanerlash uchun."
+      },
+      "identity": "-",
+      "hardenedRuntime": false,
+      "gatekeeperAssess": false,
+      "notarize": false,
+      "minimumSystemVersion": "12.0"
+    },
+    "linux": {
+      "executableName": "ApplyFuture"
+    }
+  }
+}

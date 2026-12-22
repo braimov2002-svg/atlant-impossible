@@ -1,0 +1,29 @@
+{
+  "name": "ApplyFuture",
+  "short_name": "ApplyFuture",
+  "description": "Apply once. Shape your future.",
+  "lang": "en",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#f8fafc",
+  "categories": ["education"],
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Applications", "url": "/apps", "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Documents", "url": "/docs", "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Study", "url": "/study", "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }] }
+  ],
+  "share_target": {
+    "action": "/share",
+    "method": "POST",
+    "enctype": "multipart/form-data",
+    "params": { "files": [{ "name": "files", "accept": ["application/pdf", "image/jpeg", "image/png", "image/webp", ".pdf", ".jpg", ".jpeg", ".png"] }] }
+  }
+}

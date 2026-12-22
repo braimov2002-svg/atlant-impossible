@@ -1,0 +1,36 @@
+// The catalog and the student's own chances in it.
+import { useMemo } from 'react';
+import { tashkentToday } from '../shared/dates';
+import { emptyProfile, type Profile } from '../shared/profile';
+import { matchAll, type Match, type Want } from '../shared/suggest';
+import type { Catalog, ProfileInfo } from '../shared/types';
+import { useApp } from './context';
+import { useGet, type Query } from './data';
+
+export const useCatalog = () => useGet<Catalog>('/catalog');
+/** The student's profile; for staff and guests nothing is asked and `data` stays undefined. */
+export function useProfile(): Query<ProfileInfo> {
+  const { user } = useApp();
+  return useGet<ProfileInfo>(user?.role === 'student' ? '/profile' : null);
+}
+
+const nobody = emptyProfile();
+/**
+ * Every university with its best programme for this student (shared/suggest.ts).
+ * `profile` lets a guest try with a few answers. `known` is false while we know
+ * nothing about the person: then the verdicts say only "we need your details".
+ */
+export function useMatches(want: Want = {}, profile?: Profile): { list: Match[] | undefined; catalog: Catalog | undefined; profile: Profile; error: unknown; reload: () => Promise<void> } {
+  const cat = useCatalog();
+  const mine = useProfile();
+  const { user } = useApp();
+  const p = profile ?? mine.data?.profile ?? nobody;
+  // Pages write the wish anew on every render; what it says decides, not which object it is.
+  const wish = JSON.stringify(want);
+  const wait = !profile && user?.role === 'student' && !mine.data && !mine.error;
+  const list = useMemo(() => (cat.data && !wait ? matchAll(cat.data, p, tashkentToday(), JSON.parse(wish) as Want) : undefined), [cat.data, p, wish, wait]);
+  return {
+    list, catalog: cat.data, profile: p, error: cat.data ? null : cat.error,
+    reload: async () => void (await Promise.all([cat.reload(), mine.reload()])),
+  };
+}

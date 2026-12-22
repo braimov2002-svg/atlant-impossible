@@ -28,10 +28,14 @@ describe('texts', () => {
     }
   });
   it('writes days the way people do', () => {
-    expect(dayText('2027-05-21', 'uz')).toBe('21-may 2027');
-    expect(dayText('2027-05-21', 'ru', 2027)).toBe('21 мая');
+    expect(dayText('2027-05-21', 'uz')).toBe('2027-yil 21-may');
+    expect(dayText('2027-05-21', 'ru')).toBe('21 мая 2027');
+    expect(dayText('2027-05-21', 'ru', '2026-12-22')).toBe('21 мая');
+    expect(dayText('2027-12-21', 'uz', '2026-12-22')).toBe('2027-yil 21-dekabr');
+    expect(dayText('2026-05-21', 'en', '2026-12-22')).toBe('21 May 2026');
+    expect(dayText('2027-03', 'uz')).toBe('2027-yil mart');
     expect(noticeText('deadline', { uni: 'Sejong', days: 3, date: '2027-05-21' }, 'ru').title).toBe('Sejong: на отправку 3 дня');
-    expect(noticeText('interview', { uni: 'Sejong', at: '2027-01-10 09:00:00' }, 'uz').body).toBe('10-yanvar 2027, 14:00 (Toshkent vaqti).');
+    expect(noticeText('interview', { uni: 'Sejong', at: '2027-01-10 09:00:00' }, 'uz').body).toBe('2027-yil 10-yanvar, 14:00 (Toshkent vaqti).');
   });
 });
 

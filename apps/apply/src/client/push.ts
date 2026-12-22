@@ -1,0 +1,31 @@
+// Notifications on the lock screen of this device (Web Push).
+import { api } from './api';
+
+export type PushState = 'off' | 'on' | 'denied' | 'none';
+const can = () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+
+/** none: this browser cannot; denied: the person said no in the browser's own question. */
+export async function pushState(): Promise<PushState> {
+  if (!can()) return 'none';
+  if (Notification.permission === 'denied') return 'denied';
+  const reg = await navigator.serviceWorker.getRegistration();
+  return (await reg?.pushManager.getSubscription()) ? 'on' : 'off';
+}
+const bytes = (b64: string) => Uint8Array.from(atob(b64.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0));
+
+export async function pushStart(key: string): Promise<PushState> {
+  if (!can()) return 'none';
+  if ((await Notification.requestPermission()) !== 'granted') return Notification.permission === 'denied' ? 'denied' : 'off';
+  const reg = await navigator.serviceWorker.ready;
+  const sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: bytes(key) });
+  await api('POST', '/push', { endpoint: sub.endpoint });
+  return 'on';
+}
+/** Also before signing out: the next person on this device must not get these. */
+export async function pushStop() {
+  if (!can()) return;
+  const sub = await (await navigator.serviceWorker.getRegistration())?.pushManager.getSubscription();
+  if (!sub) return;
+  await api('DELETE', '/push', { endpoint: sub.endpoint }).catch(() => {});
+  await sub.unsubscribe();
+}

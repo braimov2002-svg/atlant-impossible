@@ -1,0 +1,11 @@
+/*
+  content-security-policy: default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; frame-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
+  x-content-type-options: nosniff
+  x-frame-options: DENY
+  referrer-policy: strict-origin-when-cross-origin
+  permissions-policy: camera=(self), geolocation=(), microphone=(), payment=()
+  strict-transport-security: max-age=31536000; includeSubDomains
+  cache-control: no-cache
+/assets/*
+  ! cache-control
+  cache-control: public, max-age=31536000, immutable

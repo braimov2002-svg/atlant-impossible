@@ -1,0 +1,151 @@
+// Reading from the server. useGet('/applications') shows what is already known at
+// once and brings it up to date: when the page opens, when something changed on the
+// server (the app asks every half minute), and after invalidate('/applications').
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { api } from './api';
+
+interface Snap {
+  data?: any;
+  error?: unknown;
+}
+interface Entry {
+  snap: Snap;
+  /** When it was last read; 0 – out of date. */
+  at: number;
+  /** Counts the changes made here, so that an answer already on its way does not undo them. */
+  version: number;
+  busy: Promise<void> | null;
+  watchers: Set<() => void>;
+}
+const store = new Map<string, Entry>();
+/** Grows when somebody signs out: answers meant for the last person are thrown away. */
+let person = 0;
+
+const entry = (path: string) => {
+  let e = store.get(path);
+  if (!e) store.set(path, (e = { snap: {}, at: 0, version: 0, busy: null, watchers: new Set() }));
+  return e;
+};
+const show = (e: Entry, snap: Snap) => {
+  e.snap = snap;
+  e.watchers.forEach((fn) => fn());
+};
+
+function read(path: string): Promise<void> {
+  const e = entry(path);
+  if (e.busy) return e.busy;
+  const { version } = e;
+  const me = person;
+  const started = Date.now();
+  e.busy = (async () => {
+    let snap: Snap;
+    try {
+      snap = { data: await api('GET', path) };
+    } catch (error) {
+      snap = { data: e.snap.data, error };
+    }
+    e.busy = null;
+    if (me !== person) return;
+    if (version !== e.version) return void (e.at = 0);
+    e.at = started;
+    show(e, snap);
+  })();
+  return e.busy;
+}
+
+/** Marks answers as out of date; open pages read them again right away. */
+export function invalidate(...prefixes: string[]) {
+  for (const [path, e] of store) {
+    if (prefixes.length && !prefixes.some((p) => path === p || path.startsWith(`${p}/`) || path.startsWith(`${p}?`))) continue;
+    e.at = 0;
+    if (e.watchers.size) void (e.busy ?? Promise.resolve()).then(() => read(path));
+  }
+}
+/** Puts an answer in place without asking the server (after a change we made ourselves). */
+export function put<T>(path: string, change: T | ((old: T | undefined) => T | undefined)) {
+  const e = entry(path);
+  e.version++;
+  show(e, { data: typeof change === 'function' ? (change as (o: T | undefined) => T | undefined)(e.snap.data) : change });
+}
+/** On signing out: nothing of the last person stays in memory. */
+export function forget() {
+  person++;
+  for (const e of store.values()) {
+    e.at = 0;
+    show(e, {});
+  }
+}
+
+export interface Query<T> {
+  data: T | undefined;
+  error: unknown;
+  /** True while there is nothing to show yet. */
+  loading: boolean;
+  reload: () => Promise<void>;
+}
+
+const FRESH = 15_000;
+/** `path` may be null: nothing is read then. */
+export function useGet<T>(path: string | null): Query<T> {
+  const snap = useSyncExternalStore(
+    useCallback(
+      (fn: () => void) => {
+        if (!path) return () => {};
+        const e = entry(path);
+        e.watchers.add(fn);
+        return () => void e.watchers.delete(fn);
+      },
+      [path],
+    ),
+    () => (path ? entry(path).snap : undefined),
+  );
+  useEffect(() => {
+    if (path && Date.now() - entry(path).at > FRESH) void read(path);
+  }, [path]);
+  const reload = useCallback(async () => {
+    if (path) await read(path);
+  }, [path]);
+  return { data: snap?.data as T | undefined, error: snap?.error, loading: !!path && snap?.data === undefined && !snap?.error, reload };
+}
+
+/** Runs a change: `busy` while it goes on, `error` when it failed. Answers what `fn` answered. */
+export function useAction() {
+  const [state, set] = useState<{ busy: boolean; error: unknown }>({ busy: false, error: null });
+  const live = useRef(true);
+  useEffect(() => {
+    live.current = true;
+    return () => void (live.current = false);
+  }, []);
+  const running = useRef(false);
+  const run = useCallback(async <T>(fn: () => Promise<T>): Promise<T | undefined> => {
+    // A second tap while the first is on its way does nothing.
+    if (running.current) return undefined;
+    running.current = true;
+    set({ busy: true, error: null });
+    try {
+      const out = await fn();
+      if (live.current) set({ busy: false, error: null });
+      return out;
+    } catch (error) {
+      if (live.current) set({ busy: false, error });
+      return undefined;
+    } finally {
+      running.current = false;
+    }
+  }, []);
+  return { ...state, run, clear: () => set({ busy: false, error: null }) };
+}
+
+/** The address of the app's script, which changes with every new version. */
+const scriptOf = (html: string) => /src="(\/assets\/index-[^"]+\.js)"/.exec(html)?.[1] ?? null;
+/** True when the site has a newer version than the one that is open. */
+export async function hasNewVersion() {
+  const mine = document.querySelector<HTMLScriptElement>('script[src^="/assets/index-"]')?.getAttribute('src');
+  if (!mine) return false; // not a built version (development)
+  try {
+    const theirs = scriptOf(await (await fetch('/', { cache: 'no-store' })).text());
+    return theirs !== null && theirs !== mine;
+  } catch {
+    return false;
+  }
+}

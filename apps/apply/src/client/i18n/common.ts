@@ -1,0 +1,137 @@
+import { dict } from './index';
+
+/** Words every page may use: t('save') works with any dictionary. */
+export const common = dict({
+  app: ['Atlant Apply', 'Atlant Apply', 'Atlant Apply'],
+  app_about: ["Chet elda o'qishga ariza", 'Заявки в зарубежные университеты', 'Applications to universities abroad'],
+
+  // the menu
+  home: ['Asosiy', 'Главная', 'Home'],
+  universities: ['Universitetlar', 'Университеты', 'Universities'],
+  universities_short: ['Universitet', 'Вузы', 'Universities'],
+  apps: ['Arizalar', 'Заявки', 'Applications'],
+  docs: ['Hujjatlar', 'Документы', 'Documents'],
+  profile: ['Profil', 'Профиль', 'Profile'],
+  messages: ['Xabarlar', 'Сообщения', 'Messages'],
+  notifications: ['Bildirishnomalar', 'Уведомления', 'Notifications'],
+  settings: ['Sozlamalar', 'Настройки', 'Settings'],
+  queue: ['Navbat', 'Очередь', 'Queue'],
+  students: ['Talabalar', 'Студенты', 'Students'],
+  catalog: ['Katalog', 'Каталог', 'Catalog'],
+  requests: ["So'rovlar", 'Запросы', 'Requests'],
+  team: ['Xodimlar', 'Сотрудники', 'Team'],
+  log: ['Jurnal', 'Журнал', 'Log'],
+  more: ['Yana', 'Ещё', 'More'],
+  menu: ['Menyu', 'Меню', 'Menu'],
+  skip_nav: ["Asosiy qismga o'tish", 'Перейти к содержанию', 'Skip to content'],
+  sign_in: ['Kirish', 'Войти', 'Sign in'],
+  sign_out: ['Chiqish', 'Выйти', 'Sign out'],
+  register: ["Ro'yxatdan o'tish", 'Зарегистрироваться', 'Create an account'],
+  install: ["Ilovani o'rnatish", 'Установить приложение', 'Get the app'],
+
+  // buttons
+  save: ['Saqlash', 'Сохранить', 'Save'],
+  saved: ['Saqlandi', 'Сохранено', 'Saved'],
+  saving: ['Saqlanmoqda', 'Сохраняем', 'Saving'],
+  cancel: ['Bekor qilish', 'Отмена', 'Cancel'],
+  close: ['Yopish', 'Закрыть', 'Close'],
+  back: ['Orqaga', 'Назад', 'Back'],
+  next: ['Davom etish', 'Продолжить', 'Continue'],
+  done: ['Tayyor', 'Готово', 'Done'],
+  add: ["Qo'shish", 'Добавить', 'Add'],
+  edit: ['Tahrirlash', 'Изменить', 'Edit'],
+  remove: ["O'chirish", 'Удалить', 'Delete'],
+  open: ['Ochish', 'Открыть', 'Open'],
+  download: ['Yuklab olish', 'Скачать', 'Download'],
+  upload: ['Yuklash', 'Загрузить', 'Upload'],
+  replace: ['Almashtirish', 'Заменить', 'Replace'],
+  send: ['Yuborish', 'Отправить', 'Send'],
+  copy: ['Nusxa olish', 'Скопировать', 'Copy'],
+  copied: ['Nusxa olindi', 'Скопировано', 'Copied'],
+  retry: ['Qayta urinish', 'Повторить', 'Try again'],
+  search: ['Qidirish', 'Поиск', 'Search'],
+  clear: ['Tozalash', 'Очистить', 'Clear'],
+  show_all: ["Hammasini ko'rish", 'Показать все', 'Show all'],
+  show_more: ["Yana ko'rsatish", 'Показать ещё', 'Show more'],
+  show_less: ['Yopish', 'Свернуть', 'Show less'],
+  yes: ['Ha', 'Да', 'Yes'],
+  no: ["Yo'q", 'Нет', 'No'],
+  choose: ['Tanlang', 'Выберите', 'Choose'],
+  optional: ['ixtiyoriy', 'необязательно', 'optional'],
+  required: ['majburiy', 'обязательно', 'required'],
+
+  // states
+  loading: ['Yuklanmoqda', 'Загрузка', 'Loading'],
+  offline: ["Internet yo'q. Oxirgi yuklangan ma'lumot ko'rsatilyapti.", 'Нет интернета. Показаны последние загруженные данные.', 'You are offline. This is the last loaded data.'],
+  new_version: ['Ilovaning yangi versiyasi chiqdi', 'Вышла новая версия приложения', 'A new version is ready'],
+  update_now: ['Yangilash', 'Обновить', 'Update'],
+  page_missing: ['Bunday sahifa topilmadi', 'Страница не найдена', 'There is no such page'],
+  page_missing_hint: ["Manzil o'zgargan yoki xato yozilgan bo'lishi mumkin.", 'Адрес изменился или набран с ошибкой.', 'The address has changed or was mistyped.'],
+  go_home: ["Asosiy sahifaga o'tish", 'На главную', 'Go to the home page'],
+  unsaved: ["Saqlanmagan o'zgarishlar bor", 'Есть несохранённые изменения', 'You have unsaved changes'],
+  unsaved_hint: ["Chiqib ketsangiz, ular yo'qoladi.", 'Если уйти, они пропадут.', 'They will be lost if you leave.'],
+  leave: ['Chiqib ketish', 'Уйти', 'Leave'],
+  stay: ['Qolish', 'Остаться', 'Stay'],
+
+  // unknown values
+  unknown: ['aniqlanmagan', 'не уточнено', 'not confirmed yet'],
+  about_date: ['taxminan', 'примерно', 'approximately'],
+  estimate: [
+    'Bu baho — taxmin. Yakuniy qaror universitetniki.',
+    'Это оценка. Окончательное решение за университетом.',
+    'This is an estimate. The final decision is the university\'s.',
+  ],
+
+  // the five answers to «can I get in?»
+  v_safe: ['Ishonchli', 'Надёжно', 'Strong match'],
+  v_good: ['Mos', 'Подходит', 'Good match'],
+  v_hard: ['Qiyinroq', 'Сложнее', 'A stretch'],
+  v_info: ["Ma'lumot kerak", 'Нужны данные', 'Needs your details'],
+  v_no: ['Hozircha mos emas', 'Пока не подходит', 'Not yet'],
+  v_met: ['Talablar: {met} / {total}', 'Требования: {met} / {total}', 'Requirements: {met} / {total}'],
+
+  // whose turn it is
+  turn_student: ['Navbat sizda', 'Сейчас ваш ход', 'It is your turn'],
+  turn_staff: ['Navbat bizda', 'Сейчас наш ход', 'We are on it'],
+  turn_university: ['Navbat universitetda', 'Сейчас ход университета', 'The university is on it'],
+  turn_nobody: ['Yakunlangan', 'Завершено', 'Finished'],
+
+  // dates
+  today: ['bugun', 'сегодня', 'today'],
+  tomorrow: ['ertaga', 'завтра', 'tomorrow'],
+  yesterday: ['kecha', 'вчера', 'yesterday'],
+  days_left: ['{n} kun qoldi', 'осталось {n} {n:день|дня|дней}', '{n} {n:day|days} left'],
+  days_ago: ['{n} kun oldin', '{n} {n:день|дня|дней} назад', '{n} {n:day|days} ago'],
+  hours_ago: ['{n} soat oldin', '{n} {n:час|часа|часов} назад', '{n} {n:hour|hours} ago'],
+  minutes_ago: ['{n} daqiqa oldin', '{n} {n:минуту|минуты|минут} назад', '{n} {n:minute|minutes} ago'],
+  just_now: ['hozirgina', 'только что', 'just now'],
+  day: ['Kun', 'День', 'Day'],
+  month: ['Oy', 'Месяц', 'Month'],
+  year: ['Yil', 'Год', 'Year'],
+  time: ['Vaqt', 'Время', 'Time'],
+  tashkent_time: ['Toshkent vaqti', 'время ташкентское', 'Tashkent time'],
+
+  per_year: ['yiliga', 'в год', 'a year'],
+  per_semester: ['semestriga', 'за семестр', 'a semester'],
+  per_term: ['har 10 haftalik kursga', 'за 10-недельный курс', 'per 10-week term'],
+  per_total: ['butun kursga', 'за весь курс', 'for the whole course'],
+
+  // files
+  file_kinds: ['PDF, JPG yoki PNG, 10 MB gacha', 'PDF, JPG или PNG, до 10 МБ', 'PDF, JPG or PNG, up to 10 MB'],
+  pdf_file: ['PDF hujjat', 'PDF-документ', 'PDF document'],
+
+  language: ['Til', 'Язык', 'Language'],
+  theme: ["Ko'rinish", 'Оформление', 'Appearance'],
+  theme_auto: ['Qurilmadagidek', 'Как в системе', 'Same as device'],
+  theme_light: ["Yorug'", 'Светлое', 'Light'],
+  theme_dark: ["Qorong'i", 'Тёмное', 'Dark'],
+
+  part_main: ['Hujjatning o\'zi', 'Сам документ', 'The document itself'],
+  part_apostille: ['Apostil', 'Апостиль', 'Apostille'],
+  part_translation: ['Tarjima', 'Перевод', 'Translation'],
+  translation_to: ['{lang} tiliga tarjima', 'Перевод на {lang}', '{lang} translation'],
+
+  role_student: ['Talaba', 'Студент', 'Student'],
+  role_staff: ['Xodim', 'Сотрудник', 'Staff'],
+  role_admin: ['Administrator', 'Администратор', 'Administrator'],
+});

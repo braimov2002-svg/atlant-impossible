@@ -1,0 +1,57 @@
+import { dict } from './index';
+
+export const home = dict({
+  // the large panel
+  offer: ['Siz qabul qilindingiz!', 'Вы приняты!', 'You are in!'],
+  offer_text: ['{uni} sizga joy berdi. {day}gacha javob bering.', '{uni} предлагает вам место. Ответьте до {day}.', '{uni} has offered you a place. Answer by {day}.'],
+  offer_text_no_day: ["{uni} sizga joy berdi. O'rningizni tasdiqlang.", '{uni} предлагает вам место. Подтвердите его.', '{uni} has offered you a place. Confirm it.'],
+  offer_btn: ["Taklifni ko'rish", 'Посмотреть предложение', 'See the offer'],
+  fix: ['Arizani tuzating', 'Исправьте заявку', 'Fix your application'],
+  fix_text: ["{uni} arizasida o'zgartirish kerak bo'lgan joy bor.", 'В заявке в {uni} нужно кое-что изменить.', 'Something in the {uni} application has to change.'],
+  fix_btn: ["Nimani tuzatishni ko'rish", 'Посмотреть, что исправить', 'See what to fix'],
+  interview: ['Suhbatga tayyorlaning', 'Готовьтесь к собеседованию', 'Get ready for the interview'],
+  interview_text: ['{uni}: {when}, Toshkent vaqti.', '{uni}: {when}, время ташкентское.', '{uni}: {when}, Tashkent time.'],
+  interview_btn: ["Tafsilotlarni ko'rish", 'Подробности', 'See the details'],
+  papers: ['{n} ta hujjat qoldi', '{n:Остался|Осталось|Осталось} {n} {n:документ|документа|документов}', '{n} {n:document|documents} to go'],
+  papers_text: ['{uni} arizasi uchun. Uni bizga {day}gacha yuboring.', 'Для заявки в {uni}. Отправьте её нам до {day}.', 'For the {uni} application. Send it to us by {day}.'],
+  papers_text_no_day: ['{uni} arizasi uchun.', 'Для заявки в {uni}.', 'For the {uni} application.'],
+  papers_btn: ['Hujjatlarni yuklash', 'Загрузить документы', 'Upload the documents'],
+  send: ['Arizani yuboring', 'Отправьте заявку', 'Send your application'],
+  send_text: ["{uni} uchun hujjatlar to'liq. Bizga {day}gacha yuborsangiz, vaqtida topshiramiz.", 'Документы для {uni} готовы. Отправьте заявку до {day}, и мы подадим её вовремя.', 'Your documents for {uni} are complete. Send it by {day} and we will submit in time.'],
+  send_text_no_day: ["{uni} uchun hujjatlar to'liq.", 'Документы для {uni} готовы.', 'Your documents for {uni} are complete.'],
+  send_btn: ['Arizani ochish', 'Открыть заявку', 'Open the application'],
+  wait: ['Hammasi joyida', 'Всё идёт по плану', 'Everything is on track'],
+  wait_staff: ['{uni} arizasi bizda, tekshiryapmiz. Sizdan hozir hech narsa kerak emas.', 'Заявка в {uni} у нас, мы её проверяем. От вас сейчас ничего не нужно.', 'We are checking your {uni} application. You do not need to do anything now.'],
+  wait_uni: ['{uni} javobini taxminan {day}gacha kutamiz.', 'Ответ {uni} ждём примерно до {day}.', 'We expect the answer of {uni} around {day}.'],
+  wait_uni_no_day: ["{uni} arizangizni ko'rib chiqyapti.", '{uni} рассматривает вашу заявку.', '{uni} is reviewing your application.'],
+  wait_btn: ["Arizani ko'rish", 'Посмотреть заявку', 'See the application'],
+  profile_big: ["O'zingiz haqingizda yozing", 'Расскажите о себе', 'Tell us about yourself'],
+  profile_text: [
+    'Bir marta to\'ldirasiz. Shundan keyin qaysi universitetga kira olishingiz darhol ko\'rinadi.',
+    'Заполнить нужно один раз. Сразу станет видно, в какие университеты вы можете поступить.',
+    'You fill it in once. Then you see at once which universities you can enter.',
+  ],
+  profile_btn: ["Profilni to'ldirish", 'Заполнить профиль', 'Fill in the profile'],
+  choose: ['{n} ta universitet sizga ochiq', '{n:Вам открыт|Вам открыты|Вам открыты} {n} {n:университет|университета|университетов}', '{n} {n:university is|universities are} open to you'],
+  choose_text: ["Ma'lumotlaringiz ularning rasmiy talablariga to'g'ri keladi. Birini tanlab, ariza boshlang.", 'Ваши данные подходят под их официальные требования. Выберите один и начните заявку.', 'Your details meet their official requirements. Pick one and start an application.'],
+  choose_none: ['Universitet tanlang', 'Выберите университет', 'Choose a university'],
+  choose_none_text: ["Har birida nima yetishmayotgani va nima qilsa ochilishi yozilgan.", 'Для каждого указано, чего не хватает и что сделать, чтобы поступить.', 'Each one shows what is missing and what would open the door.'],
+  choose_btn: ["Universitetlarni ko'rish", 'Смотреть университеты', 'See the universities'],
+
+  // lists
+  my_apps: ['Arizalaringiz', 'Ваши заявки', 'Your applications'],
+  for_you: ['Sizga mos universitetlar', 'Подходящие вам университеты', 'Universities that fit you'],
+  closest: ['Eng yaqin universitetlar', 'Ближе всего к вам', 'Closest to you'],
+  until: ['{day}gacha', 'до {day}', 'by {day}'],
+  unlock: ['{test} olsangiz, yana {n} ta universitet ochiladi', 'С {test} {n:откроется|откроются|откроются} ещё {n} {n:университет|университета|университетов}', '{test} would open {n} more {n:university|universities}'],
+
+  // at the side
+  ready: ['Tayyorgarlik', 'Готовность', 'How ready you are'],
+  profile_done: ["Profil to'liq", 'Профиль заполнен', 'Your profile is complete'],
+  profile_part: ["Profil {n}% to'ldirilgan", 'Профиль заполнен на {n}%', 'Your profile is {n}% complete'],
+  docs_n: ['{n} ta hujjat yuklangan', '{n:Загружен|Загружено|Загружено} {n} {n:документ|документа|документов}', '{n} {n:document|documents} uploaded'],
+  docs_bad: ['{n} tasini almashtirish kerak', '{n} нужно заменить', '{n} {n:needs|need} replacing'],
+  help: ['Savolingiz bormi?', 'Есть вопрос?', 'Any questions?'],
+  help_text: ["Shu yerda yozing, xodimimiz javob beradi.", 'Напишите здесь, наш сотрудник ответит.', 'Write here and our staff will answer.'],
+  help_btn: ['Yozish', 'Написать', 'Write to us'],
+});

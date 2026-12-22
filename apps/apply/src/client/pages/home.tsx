@@ -1,0 +1,165 @@
+import { tashkentToday } from '../../shared/dates';
+import { TESTS, testLabel } from '../../shared/names';
+import { nextStep, type Next } from '../../shared/next';
+import { tally, unlocks } from '../../shared/suggest';
+import type { AppRow, DocInfo } from '../../shared/types';
+import { useApp, useFmt, useT } from '../context';
+import { useGet } from '../data';
+import { home } from '../i18n/home';
+import { useMatches, useProfile } from '../matches';
+import { Link } from '../router';
+import type { IconName } from '../ui/icons';
+import { Btn, Estimate, Flag, Icon, Meter, Page, Row, Rows, Section, Show, Signal, Skeleton, StatusMark } from '../ui/kit';
+import { Route } from '../ui/line';
+import { Tile, TileRow } from '../ui/tile';
+import '../css/home.css';
+
+export default function Home() {
+  const apps = useGet<{ applications: AppRow[] }>('/applications');
+  const profile = useProfile();
+  const { list } = useMatches();
+  const t = useT(home);
+  const f = useFmt();
+  const percent = profile.data?.percent ?? 0;
+  const open = list?.filter((m) => ['safe', 'good', 'hard'].includes(m.best.ev.verdict)) ?? [];
+  const best = (open.length ? open : (list ?? [])).slice(0, 4);
+  const unlock = list && unlocks(list)[0];
+  const top = unlock && testLabel(unlock.test, unlock.min);
+
+  return (
+    <Page title={t('home')} aside={<Side percent={profile.data?.percent} />}>
+      <Show q={apps} lines={6}>
+        {({ applications }) => {
+          const next = nextStep({ apps: applications, percent, today: tashkentToday() });
+          const active = applications.filter((a) => a.turn !== 'nobody');
+          return (
+            <>
+              {profile.data || next.kind !== 'profile' ? <NextPanel next={next} open={list ? tally(list) : null} /> : <Skeleton lines={5} />}
+              {active.length > 0 && (
+                <Section title={t('my_apps')} action={<Link className="link" to="/apps">{t('show_all')}</Link>}>
+                  <Rows>{active.slice(0, 5).map((a) => <AppLine key={a.id} a={a} />)}</Rows>
+                </Section>
+              )}
+            </>
+          );
+        }}
+      </Show>
+      {best.length > 0 && percent >= 60 && (
+        <Section title={t(open.length ? 'for_you' : 'closest')} action={<Link className="link" to="/universities">{t('show_all')}</Link>}>
+          <Rows>
+            {best.map(({ university: u, best: b }) => (
+              <Row
+                key={u.id} to={`/u/${u.slug}`} lead={<Tile word={u.slug} size={56} />} title={u.name} end={<Signal verdict={b.ev.verdict} />}
+                sub={<><Flag country={u.country} /> {u.city}{b.ev.intake?.close ? `, ${t('until', { day: f.day(b.ev.intake.close) })}` : ''}</>}
+              />
+            ))}
+          </Rows>
+          <Estimate />
+          {unlock && unlock.count > 1 && (
+            <Link className="unlock" to={`/universities?unlock=${unlock.test}`}>
+              <Icon name="key" size={26} /><b>{t('unlock', { test: top || TESTS[unlock.test].name, n: unlock.count })}</b><Icon name="caret-right" size={18} />
+            </Link>
+          )}
+        </Section>
+      )}
+    </Page>
+  );
+}
+
+function AppLine({ a }: { a: AppRow }) {
+  const f = useFmt();
+  return (
+    <Row to={`/apps/${a.id}`} lead={<Tile word={a.university.slug} size={56} />} title={a.university.name} sub={`${f.text(a.program.name)}, ${f.term(a.term)}`} end={<span className="app-state"><StatusMark status={a.status} /><Route line={a.line} shape="mini" /></span>} />
+  );
+}
+
+/** The page's answer: the one thing to do now. */
+function NextPanel({ next, open }: { next: Next; open: ReturnType<typeof tally> | null }) {
+  const t = useT(home);
+  const f = useFmt();
+  let title: string = '';
+  let text = '';
+  let btn: string = '';
+  let to = '/';
+  let icon: IconName | undefined;
+  if ('app' in next) {
+    const { app: a, kind } = next;
+    const uni = a.university.name;
+    to = `/apps/${a.id}`;
+    btn = t(`${kind}_btn`);
+    if (kind === 'offer') {
+      title = t('offer');
+      text = a.offer_until ? t('offer_text', { uni, day: f.day(a.offer_until) }) : t('offer_text_no_day', { uni });
+    } else if (kind === 'fix') {
+      title = t('fix');
+      text = t('fix_text', { uni });
+    } else if (kind === 'interview') {
+      title = t('interview');
+      text = t('interview_text', { uni, when: f.moment(a.interview_at) });
+    } else if (kind === 'papers') {
+      title = t('papers', { n: a.docs.total - a.docs.done });
+      text = a.send_by ? t('papers_text', { uni, day: f.day(a.send_by) }) : t('papers_text_no_day', { uni });
+      icon = 'upload-simple';
+    } else if (kind === 'send') {
+      title = t('send');
+      text = a.send_by ? t('send_text', { uni, day: f.day(a.send_by) }) : t('send_text_no_day', { uni });
+      icon = 'paper-plane-tilt';
+    } else {
+      title = t('wait');
+      text = a.turn === 'staff' ? t('wait_staff', { uni }) : a.expected_on ? t('wait_uni', { uni, day: f.day(a.expected_on) }) : t('wait_uni_no_day', { uni });
+    }
+  } else if (next.kind === 'profile') {
+    [title, text, btn, to] = [t('profile_big'), t('profile_text'), t('profile_btn'), '/profile'];
+  } else {
+    const n = open ? open.safe + open.good + open.hard : 0;
+    [title, text, btn, to] = n ? [t('choose', { n }), t('choose_text'), t('choose_btn'), '/universities'] : [t('choose_none'), t('choose_none_text'), t('choose_btn'), '/universities'];
+  }
+  return (
+    <section className={`panel cobalt next next-${next.kind}`}>
+      {next.kind === 'offer' && <TileRow words={Array.from({ length: 14 }, (_, i) => `${next.app.university.slug}${i || ''}`)} size={56} className="next-tiles" />}
+      <h2 className="answer">{title}</h2>
+      <p className="lead">{text}</p>
+      <Btn size="l" to={to} icon={icon}>{btn}</Btn>
+    </section>
+  );
+}
+
+function Side({ percent }: { percent: number | undefined }) {
+  const { org } = useApp();
+  const t = useT(home);
+  const f = useFmt();
+  const docs = useGet<{ documents: DocInfo[] }>('/documents');
+  const main = docs.data?.documents.filter((d) => d.part === 'main') ?? [];
+  const bad = docs.data?.documents.filter((d) => d.status === 'rejected').length ?? 0;
+  const tel = org.phone.replace(/[^\d+]/g, '');
+  return (
+    <>
+      <Section title={t('ready')}>
+        <div className="stack g12">
+          {percent !== undefined && (
+            <Link className="ready" to="/profile">
+              <span>{percent >= 100 ? t('profile_done') : t('profile_part', { n: percent })}</span>
+              <Meter value={percent} label={t('profile')} />
+            </Link>
+          )}
+          {docs.data && (
+            <Link className="ready" to="/docs">
+              <span>{t('docs_n', { n: main.length })}</span>
+              {bad > 0 && <span className="ready-bad"><Icon name="warning-circle/fill" size={18} />{t('docs_bad', { n: bad })}</span>}
+            </Link>
+          )}
+        </div>
+      </Section>
+      <Section title={t('help')}>
+        <div className="stack g12">
+          <p className="muted">{t('help_text')}</p>
+          <div className="cluster">
+            <Btn kind="soft" icon="chat-circle-text" to="/messages">{t('help_btn')}</Btn>
+            {tel && <a className="link" href={`tel:${tel}`}>{f.phone(org.phone)}</a>}
+          </div>
+          {org.hours && <p className="small muted">{org.hours}</p>}
+        </div>
+      </Section>
+    </>
+  );
+}

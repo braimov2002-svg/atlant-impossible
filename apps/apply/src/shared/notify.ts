@@ -1,5 +1,6 @@
 // The words of every notification: the same in the app, in the mail and on the
 // phone's lock screen. Uzbek is typed with plain apostrophes and set by uzText.
+import { daysBetween } from './dates.ts';
 import { DOC_TYPES, LANGS, nameOf, uzText, type DocType, type Lang, type Names } from './names.ts';
 import { STATUSES, type Status } from './status.ts';
 
@@ -26,14 +27,25 @@ const MONTHS: Record<Lang, string[]> = {
   ru: ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'],
   en: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
 };
-/** 2027-05-21 → "21-may 2027" / "21 мая 2027" / "21 May 2027"; the year only when it is not `year`. */
-export function dayText(day: string | null | undefined, lang: Lang, year = 0): string {
+/** 'yanvar' … 'dekabr' */
+export const monthNames = (lang: Lang) => MONTHS_ALONE[lang];
+const MONTHS_ALONE: Record<Lang, string[]> = {
+  ...MONTHS,
+  // Russian months stand in another form next to a day.
+  ru: ['январь', 'февраль', 'март', 'апрель', 'май', 'июнь', 'июль', 'август', 'сентябрь', 'октябрь', 'ноябрь', 'декабрь'],
+};
+/**
+ * 2027-05-21 → "2027-yil 21-may" / "21 мая 2027" / "21 May 2027". Given `today`, a day
+ * nobody can mistake (up to ten months ahead, four behind) is written without its year.
+ */
+export function dayText(day: string | null | undefined, lang: Lang, today = ''): string {
   if (!day || !/^\d{4}-\d{2}/.test(day)) return '';
   const [y, m, d] = day.slice(0, 10).split('-').map(Number);
-  const month = MONTHS[lang][m - 1];
-  const tail = y === year ? '' : ` ${y}`;
-  if (!d) return lang === 'uz' ? `${month}${tail}` : `${month}${tail}`;
-  return lang === 'uz' ? `${d}-${month}${tail}` : `${d} ${month}${tail}`;
+  const away = today && d ? daysBetween(today, day.slice(0, 10)) : Infinity;
+  const near = away > -120 && away < 300;
+  const month = (d ? MONTHS : MONTHS_ALONE)[lang][m - 1];
+  if (lang === 'uz') return `${near ? '' : `${y}-yil `}${d ? `${d}-` : ''}${month}`;
+  return `${d ? `${d} ` : ''}${month}${near ? '' : ` ${y}`}`;
 }
 
 /** Russian counting: 1 день, 2 дня, 5 дней. */
@@ -161,13 +173,13 @@ const TEXTS = {
 export type NoticeKind = keyof typeof TEXTS;
 export const NOTICE_KINDS = Object.keys(TEXTS) as NoticeKind[];
 
-/** "10-yanvar 2027, 14:00" in Tashkent time. */
-export function momentText(at: string | null | undefined, lang: Lang, year = 0) {
+/** "2027-yil 10-yanvar, 14:00" in Tashkent time. */
+export function momentText(at: string | null | undefined, lang: Lang, today = '') {
   if (!at) return '';
   const ms = Date.parse(at.includes('T') ? at : `${at.replace(' ', 'T')}Z`);
   if (Number.isNaN(ms)) return '';
   const local = new Date(ms + 5 * 3600_000).toISOString();
-  return `${dayText(local, lang, year)}, ${local.slice(11, 16)}`;
+  return `${dayText(local, lang, today)}, ${local.slice(11, 16)}`;
 }
 
 export function noticeText(kind: NoticeKind, params: NoticeParams, lang: Lang): { title: string; body: string } {

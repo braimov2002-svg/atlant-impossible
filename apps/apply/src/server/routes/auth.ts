@@ -1,6 +1,304 @@
 import { Hono } from 'hono';
-import type { Env } from '../db';
+import { HTTPException } from 'hono/http-exception';
+import { LANGS, type Lang } from '../../shared/names';
+import { CONSENT_VERSION, type AuthState, type Role } from '../../shared/types';
+import { limit } from '../access';
+import { eraseStudent, findLink, mailCheck, mailReset } from '../accounts';
+import { callerKey, checkPassword, currentUser, endSession, hashPassword, otherSessions, signedIn, startSession, studentOnly, validEmail, validPassword } from '../auth';
+import { canSeal, same } from '../crypto';
+import { bad, body, first, later, need, parse, run, stmt, text, type Bindings, type Body, type Ctx, type Env } from '../db';
+import { desktopLogin, googleCallback, googleOn, googleStart } from '../google';
+import { mailOn } from '../mail';
+import { findText, inboxName } from '../people';
+import { pushOn } from '../push';
+import { getSettings, putSetting } from '../settings';
+
+const MAX_FAILS = 5;
+const LOCK_MINUTES = 5;
 
 const app = new Hono<Env>();
+
+const originOf = (c: Ctx) => new URL(c.req.url).origin;
+/** '' when it is not set: a secret of nothing but spaces must not let anybody in. */
+const setupCode = (env: Bindings) => text(env.SETUP_CODE);
+const langOf = <T>(v: unknown, other: T) => (LANGS.includes(v as Lang) ? (v as Lang) : other);
+const nameOf = (v: unknown) => need(v, 'name', 80);
+const ADMIN = `SELECT 1 FROM users WHERE role = 'admin' AND active = 1`;
+const hasAdmin = async (db: D1Database) => !!(await first(db, `${ADMIN} LIMIT 1`));
+
+app.get('/state', async (c) => {
+  const { env } = c;
+  const db = env.DB;
+  const me = await currentUser(c);
+  const [{ org }, more, setup] = await Promise.all([
+    getSettings(db),
+    me &&
+      first<{ pass: number; google: number; mail_on: number; origin: string | null }>(
+        db,
+        `SELECT pass_hash IS NOT NULL AS pass, google_sub IS NOT NULL AS google, mail_on, (SELECT value FROM settings WHERE key = 'origin') AS origin FROM users WHERE id = ?`,
+        me.id,
+      ),
+    !!setupCode(env) && me?.role !== 'admin' && hasAdmin(db).then((yes) => !yes),
+  ]);
+  // The hourly job has no request to take the address for its mails from.
+  if (me?.role === 'admin' && parse(more!.origin, '') !== originOf(c)) await putSetting(db, 'origin', originOf(c));
+  return c.json({
+    user: me && {
+      id: me.id, email: me.email, email_verified: !!me.email_verified, name: me.name, role: me.role, lang: me.lang,
+      has_password: !!more!.pass, has_google: !!more!.google, consent: me.consent_version === CONSENT_VERSION, mail_on: !!more!.mail_on,
+    },
+    features: { google: googleOn(env), mail: mailOn(env), push: pushOn(env) ? env.VAPID_PUBLIC! : null, files: canSeal(env), setup },
+    org,
+  } satisfies AuthState);
+});
+
+app.post('/register', async (c) => {
+  const db = c.env.DB;
+  const b = await body(c);
+  if (b.consent !== true) bad('consent');
+  const name = nameOf(b.name);
+  const email = validEmail(b.email);
+  const password = validPassword(b.password);
+  const lang = langOf(b.lang, 'uz');
+  await limit(db, await callerKey(c, 'register'), 10, 60);
+  const { hash, salt } = await hashPassword(password);
+  const made = await first<{ id: number }>(
+    db,
+    `INSERT INTO users (email, name, find, lang, pass_hash, pass_salt, consent_at, consent_version, inbox) VALUES (?, ?, ?, ?, ?, ?, datetime('now'), ?, ?)
+     ON CONFLICT (email) DO NOTHING RETURNING id`,
+    email, name, findText(name, email), lang, hash, salt, CONSENT_VERSION, inboxName(name),
+  );
+  if (!made) return bad('email_taken', 409);
+  await startSession(c, { id: made.id, role: 'student' });
+  if (mailOn(c.env)) await later(c, mailCheck(c.env, originOf(c), { id: made.id, email, lang }));
+  return c.json({ ok: true });
+});
+
+app.post('/login', async (c) => {
+  const db = c.env.DB;
+  const b = await body(c);
+  const email = validEmail(b.email);
+  await limit(db, await callerKey(c, 'login'), 30, 15);
+  const locked = `coalesce(locked_until > datetime('now'), 0)`;
+  // A try counts before the password is looked at: guessing in many places at once gets no more of them.
+  const [found] = await db.batch<{ id: number; role: Role; active: number; pass_hash: string | null; pass_salt: string | null; locked: number }>([
+    stmt(db, `SELECT id, role, active, pass_hash, pass_salt, ${locked} AS locked FROM users WHERE email = ?`, email),
+    stmt(
+      db,
+      `UPDATE users SET fails = fails + 1, locked_until = CASE WHEN fails + 1 >= ${MAX_FAILS} THEN datetime('now', '+${LOCK_MINUTES} minutes') ELSE locked_until END
+        WHERE email = ? AND NOT ${locked}`,
+      email,
+    ),
+  ]);
+  const u = found.results.at(0);
+  if (u?.locked) bad('locked', 429);
+  const right = await checkPassword(b.password, u?.pass_hash, u?.pass_salt);
+  if (!u?.active || !right) {
+    if (u && u.role !== 'student') await later(c, run(db, `INSERT INTO access_log (user_id, action) VALUES (?, 'login_failed')`, u.id));
+    return bad('bad_login', 401);
+  }
+  // Changed since it was read, perhaps to keep this very person out: the old password opens nothing any more.
+  const still = await run(db, 'UPDATE users SET fails = 0, locked_until = NULL WHERE id = ? AND active = 1 AND pass_hash = ?', u.id, u.pass_hash);
+  if (!still.meta.changes) return bad('bad_login', 401);
+  await startSession(c, u);
+  return c.json({ ok: true });
+});
+
+app.post('/logout', async (c) => {
+  await endSession(c);
+  return c.json({ ok: true });
+});
+
+/** The owner of a new installation makes the first admin with the code that only they know. */
+app.post('/setup', async (c) => {
+  const db = c.env.DB;
+  const code = setupCode(c.env);
+  if (!code) bad('setup_off', 403);
+  if (await hasAdmin(db)) bad('already_setup', 409);
+  const b = await body(c);
+  const name = nameOf(b.name);
+  const email = validEmail(b.email);
+  const password = validPassword(b.password);
+  await limit(db, await callerKey(c, 'setup'), 5, 60);
+  if (!(await same(text(b.code), code))) bad('bad_code', 403);
+
+  const { hash, salt } = await hashPassword(password);
+  const [made] = await db.batch<{ id: number }>([
+    // One statement decides, so that two at the same moment do not make two admins.
+    stmt(
+      db,
+      `INSERT INTO users (email, name, find, role, lang, pass_hash, pass_salt, email_verified, consent_at, consent_version)
+       SELECT ?, ?, ?, 'admin', ?, ?, ?, 1, datetime('now'), ? WHERE NOT EXISTS (${ADMIN})
+       ON CONFLICT (email) DO UPDATE SET name = excluded.name, find = excluded.find, role = 'admin', lang = excluded.lang, pass_hash = excluded.pass_hash, pass_salt = excluded.pass_salt,
+         email_verified = 1, consent_at = excluded.consent_at, consent_version = excluded.consent_version, active = 1, fails = 0, locked_until = NULL
+       RETURNING id`,
+      email, name, findText(name, email), langOf(b.lang, 'uz'), hash, salt, CONSENT_VERSION,
+    ),
+    // Only when it was this call that won: the hash is new and nobody else's.
+    ...['sessions', 'one_time', 'push_subs'].map((t) => stmt(db, `DELETE FROM ${t} WHERE user_id = (SELECT id FROM users WHERE email = ? AND pass_hash = ?)`, email, hash)),
+  ]);
+  const admin = made.results.at(0);
+  if (!admin) return bad('already_setup', 409);
+  await putSetting(db, 'origin', originOf(c));
+  await startSession(c, { id: admin.id, role: 'admin' });
+  return c.json({ ok: true });
+});
+
+// --- one's own account ---------------------------------------------------
+
+/** ?1 the new name or NULL, ?2 its search text; the phone digits behind the address stay. */
+const SET_NAME = `name = coalesce(?1, name), find = coalesce(?2 || substr(find, instr(find, email) + length(email)), find)`;
+const named = (v: unknown, email: string): [string | null, string | null] => {
+  if (v === undefined) return [null, null];
+  const name = nameOf(v);
+  return [name, findText(name, email)];
+};
+
+app.post('/consent', signedIn, async (c) => {
+  const me = c.get('user');
+  const b = (await c.req.json().catch(() => null)) as Body | null;
+  const [name, find] = named(b?.name, me.email);
+  await run(
+    c.env.DB,
+    // Whoever came through Google gets the mail address for letters here, once the name is confirmed.
+    `UPDATE users SET ${SET_NAME}, consent_at = datetime('now'), consent_version = ?3, inbox = coalesce(inbox, CASE role WHEN 'student' THEN ?4 END) WHERE id = ?5 AND active = 1`,
+    name, find, CONSENT_VERSION, inboxName(name ?? me.name), me.id,
+  );
+  return c.json({ ok: true });
+});
+
+/** The hash of the account's password, which must have been typed right; null when it has none. */
+async function confirmPassword(c: Ctx, typed: unknown): Promise<string | null> {
+  const db = c.env.DB;
+  const { id } = c.get('user');
+  const u = await first<{ pass_hash: string | null; pass_salt: string | null }>(db, 'SELECT pass_hash, pass_salt FROM users WHERE id = ?', id);
+  if (!u?.pass_hash) return null;
+  // Somebody else's open session is no place to guess the password.
+  await limit(db, `pass:${id}`, 10, 15);
+  if (!(await checkPassword(typed, u.pass_hash, u.pass_salt))) bad('bad_current');
+  return u.pass_hash;
+}
+
+app.post('/me', signedIn, async (c) => {
+  const db = c.env.DB;
+  const me = c.get('user');
+  const b = await body(c);
+  const [name, find] = named(b.name, me.email);
+  let fresh: { hash: string; salt: string; old: string | null } | null = null;
+  if (b.password !== undefined) {
+    const password = validPassword(b.password);
+    const old = await confirmPassword(c, b.current);
+    fresh = { ...(await hashPassword(password)), old };
+  }
+  try {
+    await db.batch([
+      stmt(
+        db,
+        // Somebody else changed the password meanwhile: lang becomes NULL, which the table refuses, and the whole batch is undone.
+        `UPDATE users SET ${SET_NAME}, lang = CASE WHEN ?5 IS NULL OR pass_hash IS ?7 THEN coalesce(?3, lang) END, mail_on = coalesce(?4, mail_on),
+           pass_hash = coalesce(?5, pass_hash), pass_salt = coalesce(?6, pass_salt) WHERE id = ?8 AND active = 1`,
+        name, find, langOf(b.lang, null), typeof b.mail_on === 'boolean' ? Number(b.mail_on) : null, fresh?.hash ?? null, fresh?.salt ?? null, fresh?.old ?? null, me.id,
+      ),
+      // Everybody else is out; a link for a new password that is still on its way would undo this one.
+      ...(fresh ? [await otherSessions(c, me.id), stmt(db, `DELETE FROM one_time WHERE user_id = ? AND kind = 'reset'`, me.id)] : []),
+    ]);
+  } catch (err) {
+    if (/NOT NULL constraint failed: users\.lang/.test(String(err))) bad('bad_current');
+    throw err;
+  }
+  return c.json({ ok: true });
+});
+
+app.post('/delete', signedIn, studentOnly, async (c) => {
+  const me = c.get('user');
+  const b = await body(c);
+  if (!(await confirmPassword(c, b.password)) && text(b.confirm).toLowerCase() !== me.email) bad('bad_confirm');
+  await eraseStudent(c.env, me.id);
+  await endSession(c);
+  return c.json({ ok: true });
+});
+
+// --- a forgotten password, and proving the address -----------------------
+
+async function sendReset(env: Bindings, origin: string, email: string) {
+  const u = await first<{ id: number; email: string; lang: Lang }>(env.DB, 'SELECT id, email, lang FROM users WHERE email = ? AND active = 1', email);
+  if (!u) return;
+  try {
+    await limit(env.DB, `reset-mail:${u.id}`, 3, 60);
+  } catch (err) {
+    // Enough of them for this hour; the person asking is not told.
+    if (err instanceof HTTPException) return;
+    throw err;
+  }
+  await mailReset(env, origin, u);
+}
+
+app.post('/forgot', async (c) => {
+  if (!mailOn(c.env)) bad('mail_off', 409);
+  const email = validEmail((await body(c)).email);
+  await limit(c.env.DB, await callerKey(c, 'forgot'), 5, 60);
+  // Only after the answer: neither its words nor its time tell whether there is such an account.
+  await later(c, sendReset(c.env, originOf(c), email));
+  return c.json({ ok: true });
+});
+
+app.post('/reset', async (c) => {
+  const db = c.env.DB;
+  const b = await body(c);
+  const password = validPassword(b.password);
+  const link = await findLink(db, 'reset', b.token);
+  if (!link) return bad('link_expired');
+  const { hash, salt } = await hashPassword(password);
+  const proves = link.data === 'mail' ? 1 : 0;
+  const [, , done] = await db.batch<{ id: number; role: Role }>([
+    // An address that was never proven: the account may have been made by a stranger, whose phone is not to be woken any more.
+    stmt(db, 'DELETE FROM push_subs WHERE user_id = (SELECT id FROM users WHERE id = ? AND email_verified < ?)', link.user_id, proves),
+    // Of two at once only one still finds the link.
+    stmt(db, 'DELETE FROM one_time WHERE token_hash = ?', link.token_hash),
+    stmt(
+      db,
+      `UPDATE users SET pass_hash = ?, pass_salt = ?, fails = 0, locked_until = NULL, email_verified = max(email_verified, ?)
+        WHERE id = ? AND active = 1 AND changes() = 1 RETURNING id, role`,
+      hash, salt, proves, link.user_id,
+    ),
+    stmt(db, 'DELETE FROM sessions WHERE user_id = ? AND changes() = 1', link.user_id),
+  ]);
+  const u = done.results.at(0);
+  if (!u) return bad('link_expired');
+  await startSession(c, u);
+  return c.json({ ok: true });
+});
+
+app.post('/verify/send', signedIn, async (c) => {
+  if (!mailOn(c.env)) bad('mail_off', 409);
+  const me = c.get('user');
+  if (me.email_verified) return c.json({ ok: true });
+  await limit(c.env.DB, `verify:${me.id}`, 5, 60);
+  try {
+    await mailCheck(c.env, originOf(c), me);
+  } catch (err) {
+    // The person is waiting for this mail: better the truth than silence.
+    console.error('mail', err);
+    bad('mail_failed', 503);
+  }
+  return c.json({ ok: true });
+});
+
+app.post('/verify', async (c) => {
+  const db = c.env.DB;
+  const link = await findLink(db, 'verify', (await body(c)).token);
+  if (!link) return bad('link_expired');
+  const [done] = await db.batch([
+    // The address it was sent to must still be the one of the account.
+    stmt(db, 'UPDATE users SET email_verified = 1 WHERE id = ? AND email = ? AND active = 1', link.user_id, link.data),
+    stmt(db, 'DELETE FROM one_time WHERE token_hash = ?', link.token_hash),
+  ]);
+  if (!done.meta.changes) bad('link_expired');
+  return c.json({ ok: true });
+});
+
+app.get('/google/start', googleStart);
+app.get('/google/callback', googleCallback);
+app.get('/desktop', desktopLogin);
 
 export default app;

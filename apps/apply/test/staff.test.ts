@@ -1,0 +1,488 @@
+import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
+import { eraseStudent } from '../src/server/accounts';
+import { saveFile } from '../src/server/files';
+import { addLetter } from '../src/server/letters';
+import { findText } from '../src/server/people';
+import { profileStmt } from '../src/server/profiles';
+import { addDays, tashkentToday } from '../src/shared/dates';
+import type { DocType } from '../src/shared/names';
+import { STATUSES, type Status } from '../src/shared/status';
+import type { AppRow, Dashboard, Person, ProfileInfo, StudentDetail, StudentRow, Thread } from '../src/shared/types';
+import { addUniversity, env, many, one, person, startDb, stopDb, type Client } from './helpers';
+import { program, student as sampleStudent } from './sample';
+
+beforeAll(() => startDb({ INBOX_DOMAIN: 'xat.example.org' }), 60_000);
+afterAll(() => stopDb());
+
+const today = tashkentToday();
+const sql = (q: string, ...p: (string | number | null)[]) => env.DB.prepare(q).bind(...p).run();
+const ids = (list: { id: number }[]) => list.map((x) => x.id);
+let n = 0;
+
+type Who = { id: number; c: Client };
+let admin: Who;
+let staff: Who;
+/** A colleague who has nothing to do with anybody here. */
+let other: Who;
+beforeEach(async () => {
+  await env.DB.batch(['access_log', 'applications', 'users', 'universities'].map((t) => env.DB.prepare(`DELETE FROM ${t}`)));
+  admin = await person({ email: 'admin@example.com', role: 'admin', name: 'Admin' });
+  staff = await person({ email: 'staff@example.com', role: 'staff', name: 'Xodim' });
+  other = await person({ email: 'other@example.com', role: 'staff', name: 'Begona' });
+});
+
+async function learner(name = 'Malika Karimova', o: { manager?: number; phone?: string; email?: string } = {}) {
+  const email = o.email ?? `s${++n}@example.com`;
+  const s = await person({ email, name, manager: o.manager });
+  await sql('UPDATE users SET find = ? WHERE id = ?', findText(name, email, o.phone), s.id);
+  return { ...s, email };
+}
+const uni = async (name = `University ${++n}`, over = {}) => ({ id: await addUniversity({ slug: `u${++n}`, name, ...over }), name });
+
+/** An application in any state, written straight into the database. */
+async function put(student: number, status: Status, set: Record<string, string | number | null> = {}, at?: { id: number; name: string }) {
+  const u = at ?? (await uni());
+  const row = {
+    user_id: student, university_id: u.id, program_code: 'bachelor-en', term: '2027-09', status, needs: '[]', program: JSON.stringify(program()),
+    uni: JSON.stringify({ id: u.id, slug: `u${u.id}`, name: u.name, name_local: '', country: 'KR', city: 'Seoul' }), ...set,
+  };
+  const keys = Object.keys(row);
+  return (await sql(`INSERT INTO applications (${keys.join()}) VALUES (${keys.map(() => '?').join()})`, ...Object.values(row))).meta.last_row_id;
+}
+async function doc(student: number, type: DocType, set: Record<string, string | number | null> = {}) {
+  const file = await saveFile(env, { studentId: student, by: student, name: `${type}.pdf`, bytes: new TextEncoder().encode('%PDF-1.4 sinov') });
+  const row = { user_id: student, type, file_id: file, ...set };
+  return (await sql(`INSERT INTO documents (${Object.keys(row).join()}) VALUES (${Object.keys(row).map(() => '?').join()})`, ...Object.values(row))).meta.last_row_id;
+}
+const say = (student: number, body: string, o: { staff?: number; read?: boolean } = {}) =>
+  sql(`INSERT INTO messages (student_id, author_id, staff, body, read_at) VALUES (?, ?, ?, ?, ${o.read ? `datetime('now')` : 'NULL'})`, student, o.staff ?? student, o.staff ? 1 : 0, body);
+const letter = (student: number, application: number | null = null) =>
+  addLetter(env, { studentId: student, applicationId: application, source: 'mail', from: 'admission@uni.example', subject: 'Admission', body: 'Dear applicant', files: [] });
+const logs = () => many<{ user_id: number; student_id: number; action: string; ref: string }>('SELECT user_id, student_id, action, ref FROM access_log ORDER BY id');
+
+const queue = async (c: Client, query = '') => (await c('GET', `/staff/queue${query}`)).body as { applications: AppRow[]; counts: Record<string, number> };
+const students = async (c: Client, query = '') => (await c('GET', `/staff/students${query}`)).body as { students: StudentRow[]; total: number; page_size: number };
+const board = async (c: Client) => (await c('GET', '/staff/dashboard')).body as Dashboard;
+const NONE = { work: 0, mine: 0, fix: 0, university: 0, done: 0, all: 0 };
+
+it('only our staff may enter', async () => {
+  const s = await learner();
+  for (const path of ['/staff/queue', '/staff/dashboard', '/staff/students', `/staff/students/${s.id}`, '/staff/people', '/staff/threads']) {
+    expect(await s.c('GET', path), path).toEqual({ status: 403, body: { error: 'forbidden' } });
+  }
+  expect((await s.c('PATCH', `/staff/students/${s.id}`, { manager_id: s.id })).status).toBe(403);
+  expect((await s.c('PATCH', `/staff/students/${s.id}/profile`, { school: { grade: 5 } })).status).toBe(403);
+});
+
+describe('the queue', () => {
+  it('the queue sorts by the nearest closing day and marks overdue', async () => {
+    const s = await learner('Malika Karimova', { manager: staff.id });
+    const open = await put(s.id, 'preparing', { send_due: addDays(today, 2) });
+    const later = await put(s.id, 'submitted', { check_due: addDays(today, 2), send_by: addDays(today, 20) });
+    const closer = await put(s.id, 'preparing', { send_due: addDays(today, 2), send_by: addDays(today, 10) });
+    const now = await put(s.id, 'submitted', { check_due: today, send_by: addDays(today, 30) });
+    // The day for the check has passed, but it is past that station.
+    const late = await put(s.id, 'preparing', { check_due: addDays(today, -4), send_due: addDays(today, -1), send_by: addDays(today, 40) });
+    const { applications } = await queue(staff.c);
+    expect(ids(applications)).toEqual([late, now, closer, later, open]);
+    expect(applications[0]).toMatchObject({ due: { what: 'send', on: addDays(today, -1), late: true }, student: { id: s.id, name: 'Malika Karimova' } });
+    expect(applications.slice(1).map((a) => a.due?.late)).toEqual([false, false, false, false]);
+  });
+
+  it('every status stands under its own filter, and drafts never appear', async () => {
+    const s = await learner('Malika Karimova', { manager: staff.id });
+    const kept: Status[] = ['preparing', 'review', 'enrolled'];
+    for (const status of Object.keys(STATUSES) as Status[]) await put(s.id, status, { staff_id: kept.includes(status) ? staff.id : null });
+    const want: Record<string, Status[]> = {
+      work: ['submitted', 'preparing'],
+      mine: ['preparing', 'review'],
+      fix: ['fix'],
+      university: ['sent', 'mailed', 'review', 'interview', 'waitlist', 'accepted'],
+      done: ['enrolled', 'declined', 'rejected', 'withdrawn'],
+      all: (Object.keys(STATUSES) as Status[]).filter((x) => x !== 'draft'),
+    };
+    for (const [filter, statuses] of Object.entries(want)) {
+      const { applications, counts } = await queue(staff.c, `?filter=${filter}`);
+      expect(applications.map((a) => a.status).sort(), filter).toEqual([...statuses].sort());
+      expect(counts, filter).toEqual({ work: 2, mine: 2, fix: 1, university: 6, done: 4, all: 13 });
+    }
+    for (const filter of ['', '?filter=nope', '?filter=constructor']) expect((await queue(staff.c, filter)).applications).toHaveLength(2);
+  });
+
+  it('finished ones come last, the newest of them first', async () => {
+    const s = await learner('Malika Karimova', { manager: staff.id });
+    const old = await put(s.id, 'rejected', { updated_at: '2026-01-01 10:00:00', send_by: '2025-12-01' });
+    const fresh = await put(s.id, 'enrolled', { updated_at: '2026-06-01 10:00:00', send_by: '2026-02-01' });
+    const open = await put(s.id, 'review', { send_by: addDays(today, 5) });
+    expect(ids((await queue(staff.c, '?filter=done')).applications)).toEqual([fresh, old]);
+    expect(ids((await queue(staff.c, '?filter=all')).applications)[0]).toBe(open);
+  });
+
+  it('taking an application makes me its keeper', async () => {
+    const s = await learner();
+    const id = await put(s.id, 'submitted', { check_due: today });
+    // Nobody has taken it: everyone sees it.
+    for (const who of [staff, other]) expect(ids((await queue(who.c)).applications)).toEqual([id]);
+    expect((await staff.c('PATCH', `/applications/${id}/work`, { staff_id: staff.id })).status).toBe(200);
+    expect((await queue(staff.c, '?filter=mine')).applications).toMatchObject([{ id, staff: { id: staff.id, name: 'Xodim' } }]);
+    expect(await queue(other.c, '?filter=all')).toEqual({ applications: [], counts: NONE });
+    expect((await queue(admin.c, '?filter=all')).counts).toMatchObject({ work: 1, mine: 0, all: 1 });
+  });
+
+  it('an erased student is gone from the lists, the results stay in the numbers', async () => {
+    const s = await learner('Malika Karimova', { manager: staff.id });
+    await put(s.id, 'rejected', { staff_id: staff.id, sent_at: `${today} 01:00:00`, decided_at: `${today} 01:00:00` });
+    await eraseStudent(env, s.id);
+    for (const who of [staff, admin]) {
+      expect(await queue(who.c, '?filter=all')).toEqual({ applications: [], counts: NONE });
+      expect(await students(who.c)).toMatchObject({ students: [], total: 0 });
+    }
+    expect((await board(admin.c)).results.at(-1)).toMatchObject({ sent: 1, rejected: 1 });
+  });
+
+  it('shows only what the same person may also open', async () => {
+    const s = await learner();
+    const mine = await put(s.id, 'review', { staff_id: staff.id });
+    // The same student's other application is a colleague's, a draft is the student's own, and one was withdrawn before anyone took it.
+    const theirs = await put(s.id, 'preparing', { staff_id: other.id });
+    await put(s.id, 'draft');
+    await put(s.id, 'withdrawn');
+    expect(ids((await queue(staff.c, '?filter=all')).applications)).toEqual([mine]);
+    expect((await queue(staff.c)).counts).toEqual({ ...NONE, mine: 1, university: 1, all: 1 });
+    expect((await staff.c('GET', `/applications/${theirs}`)).status).toBe(404);
+    // Whoever manages the student sees all of it.
+    await sql('UPDATE users SET manager_id = ? WHERE id = ?', staff.id, s.id);
+    expect((await queue(staff.c)).counts).toEqual({ work: 1, mine: 1, fix: 0, university: 1, done: 1, all: 3 });
+  });
+
+  it('finds a student in any spelling, by address and by phone, and a university by its other names', async () => {
+    const a = await learner('Malika Karimova', { manager: staff.id, phone: '+998901234567', email: 'cyndi.fox@example.com' });
+    const b = await learner("Shuhrat G'aniyev", { manager: staff.id, phone: '+998935550011' });
+    const hidden = await learner('Malika Karimova', { manager: other.id, phone: '+998901234567' });
+    const yonsei = await uni('Yonsei University', { aliases: ['Yonsey', 'Йонсей'] });
+    const inha = await uni('Inha University', { aliases: ['Inxa'] });
+    const [x, y] = [await put(a.id, 'submitted', {}, yonsei), await put(b.id, 'fix', {}, inha)];
+    await put(hidden.id, 'submitted', { staff_id: other.id }, yonsei);
+    const found = async (q: string) => ids((await queue(staff.c, `?filter=all&q=${encodeURIComponent(q)}`)).applications);
+    for (const q of ['karimova', 'Каримова Малика', 'cyndi.fox@example.com', '90 123-45-67', '+998 90 123', 'yonsey', 'ЙОНСЕЙ', 'yonsei malika']) expect(await found(q), q).toEqual([x]);
+    for (const q of ['ғаниев', 'ganiev', 'G‘aniyev Shuxrat', 'inxa', '5550011']) expect(await found(q), q).toEqual([y]);
+    for (const q of ['yonsei shuhrat', 'nobody', '%', '_', '000000']) expect(await found(q), q).toEqual([]);
+    // The numbers on the filters are about what was searched for.
+    expect((await queue(staff.c, '?q=karimova')).counts).toEqual({ ...NONE, work: 1, all: 1 });
+    // Longer than the database allows for a pattern.
+    expect((await staff.c('GET', `/staff/queue?q=${'karimova'.repeat(40)}`)).status).toBe(200);
+  });
+});
+
+describe('the dashboard', () => {
+  it('counts what waits, and only what I may see', async () => {
+    const s = await learner('Malika Karimova', { manager: staff.id });
+    const urgent = await put(s.id, 'submitted', { check_due: addDays(today, -1) });
+    const next = await put(s.id, 'preparing', { send_due: addDays(today, 1), staff_id: staff.id });
+    for (const status of ['fix', 'sent', 'waitlist', 'accepted', 'enrolled', 'draft'] as Status[]) await put(s.id, status);
+    await sql(`INSERT INTO requests (user_id, name) VALUES (?, 'Boshqa universitet')`, s.id);
+    await sql(`INSERT INTO requests (user_id, name, status) VALUES (?, 'Eski', 'done')`, s.id);
+    await say(s.id, 'Salom');
+    await say(s.id, 'Javob bormi?');
+    await letter(s.id);
+    await sql(`UPDATE letters SET handled_at = datetime('now') WHERE id = ?`, await letter(s.id));
+    const d = await board(staff.c);
+    expect(ids(d.urgent)).toEqual([urgent, next]);
+    expect(d.counts).toEqual({ waiting: 2, late: 1, mine: 1, fix: 1, at_university: 2, accepted: 1, students: 1, requests: 1, threads: 1, letters: 1 });
+    expect((await board(admin.c)).counts).toEqual({ ...d.counts, mine: 0 });
+
+    await sql('UPDATE applications SET staff_id = ? WHERE user_id = ?', staff.id, s.id);
+    const nothing = await board(other.c);
+    // Only the requests are for all of us: they say nothing about a student but the name.
+    expect(nothing.counts).toEqual({ waiting: 0, late: 0, mine: 0, fix: 0, at_university: 0, accepted: 0, students: 0, requests: 1, threads: 0, letters: 0 });
+    expect([nothing.urgent, nothing.closing]).toEqual([[], []]);
+    expect(nothing.results.every((r) => !r.sent && !r.accepted && !r.rejected)).toBe(true);
+  });
+
+  it('its numbers are those of the lists behind them', async () => {
+    const [s, t] = [await learner('Aziz', { manager: staff.id }), await learner('Bahor')];
+    const [mine, theirs] = [await put(t.id, 'review', { staff_id: staff.id }), await put(t.id, 'review', { staff_id: other.id })];
+    for (const application of [mine, theirs, null]) await letter(t.id, application);
+    await letter(s.id);
+    // One that is still being stored.
+    await sql(`INSERT INTO letters (user_id, source) VALUES (?, 'mail')`, s.id);
+    for (const x of [s, t]) await sql(`INSERT INTO requests (user_id, name) VALUES (?, 'Boshqa universitet')`, x.id);
+    await say(s.id, 'Salom');
+    await say(t.id, 'Salom', { read: true });
+    for (const [who, letters] of [[staff, 3], [other, 2], [admin, 4]] as const) {
+      const { counts } = await board(who.c);
+      const get = async (path: string) => (await who.c('GET', path)).body;
+      expect(counts).toMatchObject({
+        letters: (await get('/letters')).letters.length,
+        requests: (await get('/staff/requests')).requests.length,
+        threads: ((await get('/staff/threads')).threads as Thread[]).filter((x) => x.unread).length,
+        students: (await students(who.c)).total,
+        mine: (await queue(who.c, '?filter=mine')).applications.length,
+      });
+      expect(counts.letters).toBe(letters);
+    }
+  });
+
+  it('names old catalog data and the closing days of the next 30 days', async () => {
+    const old = await uni('Old University', { checked_at: addDays(today, -91) });
+    const older = await uni('Older University', { checked_at: addDays(today, -200) });
+    await uni('Fresh University', { checked_at: addDays(today, -90) });
+    const gone = await uni('Hidden University', { checked_at: addDays(today, -300) });
+    await sql('UPDATE universities SET active = 0 WHERE id = ?', gone.id);
+    const s = await learner('Malika Karimova', { manager: staff.id });
+    const soon = await put(s.id, 'draft', { close_on: addDays(today, 30), send_by: addDays(today, 23) }, old);
+    const last = await put(s.id, 'preparing', { close_on: today });
+    await put(s.id, 'draft', { close_on: addDays(today, 31) });
+    await put(s.id, 'draft', { close_on: addDays(today, -1) });
+    await put(s.id, 'sent', { close_on: addDays(today, 3), sent_at: '2026-12-01 10:00:00' });
+    // The university itself asked for a paper: this one has been there already.
+    await put(s.id, 'fix', { close_on: addDays(today, 3), sent_at: '2026-12-01 10:00:00' });
+    const d = await board(staff.c);
+    expect(d.stale).toEqual([{ id: older.id, name: 'Older University', checked_at: addDays(today, -200) }, { id: old.id, name: 'Old University', checked_at: addDays(today, -91) }]);
+    expect(ids(d.closing)).toEqual([last, soon]);
+    expect(d.closing[1]).toEqual({ id: soon, university: 'Old University', student: 'Malika Karimova', status: 'draft', send_by: addDays(today, 23), close_on: addDays(today, 30) });
+    // What nobody has taken is everyone's; a draft is only the student's and the manager's.
+    expect(ids((await board(other.c)).closing)).toEqual([last]);
+  });
+
+  it('gives the results of twelve months, in Tashkent time', async () => {
+    const s = await learner('Malika Karimova', { manager: staff.id });
+    const month = today.slice(0, 7);
+    const first = `${month}-01`;
+    // 20:00 UTC on the last day of a month is already the next month in Tashkent.
+    const eve = `${addDays(first, -1)} 20:00:00`;
+    await put(s.id, 'review', { sent_at: eve });
+    await put(s.id, 'enrolled', { sent_at: `${addDays(first, -1)} 10:00:00`, decided_at: eve });
+    await put(s.id, 'rejected', { sent_at: '2020-01-01 10:00:00', decided_at: eve });
+    await put(s.id, 'waitlist', { sent_at: '2020-01-01 10:00:00', decided_at: eve });
+    const { results } = await board(staff.c);
+    expect(results).toHaveLength(12);
+    expect(results.at(-1)).toEqual({ month, sent: 1, accepted: 1, rejected: 1 });
+    expect(results.at(-2)).toEqual({ month: addDays(first, -1).slice(0, 7), sent: 1, accepted: 0, rejected: 0 });
+    expect(results.slice(0, 10).every((r) => !r.sent && !r.accepted && !r.rejected)).toBe(true);
+    expect(results.map((r) => r.month)).toEqual([...results.map((r) => r.month)].sort());
+  });
+});
+
+describe('students', () => {
+  it('are listed with the phone, who manages them and what needs attention soonest', async () => {
+    const s = await learner('Malika Karimova', { manager: staff.id, phone: '+998901234567' });
+    await (await profileStmt(env, s.id, sampleStudent())).run();
+    await put(s.id, 'draft');
+    await put(s.id, 'review', { expected_on: today });
+    await put(s.id, 'preparing', { send_due: addDays(today, 3) });
+    const plain = await learner('Aziz Aliyev', { manager: staff.id });
+    const { students: list, total, page_size } = await students(staff.c);
+    expect([total, page_size]).toEqual([2, 50]);
+    // The newest first.
+    expect(ids(list)).toEqual([plain.id, s.id]);
+    expect(list[1]).toEqual({
+      id: s.id, name: 'Malika Karimova', email: s.email, phone: '+998901234567', percent: 100, manager: { id: staff.id, name: 'Xodim' },
+      applications: 3, status: 'preparing', created_at: expect.any(String), seen_at: null,
+    });
+    expect(list[0]).toMatchObject({ phone: '', percent: 0, applications: 0, status: null });
+  });
+
+  it('come fifty a page', async () => {
+    const add = env.DB.prepare('INSERT INTO users (email, name, find, manager_id) VALUES (?, ?, ?, ?)');
+    await env.DB.batch(Array.from({ length: 52 }, (_, i) => add.bind(`p${i}@example.com`, `Talaba ${i}`, `talaba ${i} p${i}@example.com`, staff.id)));
+    const [a, b, c] = [await students(staff.c), await students(staff.c, '?page=2'), await students(staff.c, '?page=9')];
+    expect([a.students.length, b.students.length, c.students.length]).toEqual([50, 2, 0]);
+    expect([a.total, b.total, c.total]).toEqual([52, 52, 52]);
+    expect(new Set([...ids(a.students), ...ids(b.students)]).size).toBe(52);
+    for (const page of ['0', '-1', 'x', '1e999', '1.5']) expect((await staff.c('GET', `/staff/students?page=${page}`)).status, page).toBe(200);
+  });
+
+  it('are found by name in any spelling, by address and by phone', async () => {
+    const a = await learner('Malika Karimova', { manager: staff.id, phone: '+998901234567', email: 'cyndi.fox@example.com' });
+    await learner('Aziz Aliyev', { manager: staff.id, phone: '+998935550011' });
+    for (const q of ['Каримова', 'karimova malika', 'cyndi.fox', '90 123 45 67', '1234567']) {
+      const r = await students(staff.c, `?q=${encodeURIComponent(q)}`);
+      expect([ids(r.students), r.total], q).toEqual([[a.id], 1]);
+    }
+    expect((await students(staff.c, '?q=%25')).total).toBe(0);
+  });
+
+  it('of a colleague are in no list and no count', async () => {
+    const theirs = await learner('Malika Karimova', { manager: other.id, phone: '+998901234567' });
+    await put(theirs.id, 'preparing', { staff_id: other.id });
+    // Without a manager and without a sent application a student is only the admin's business.
+    const free = await learner('Aziz Aliyev');
+    await put(free.id, 'draft');
+    expect(await students(staff.c)).toEqual({ students: [], total: 0, page_size: 50 });
+    expect((await students(staff.c, '?q=karimova')).total).toBe(0);
+    expect((await students(admin.c)).total).toBe(2);
+    // Sent, and nobody has taken it yet: now they are everyone's, but only with that application.
+    await put(free.id, 'submitted');
+    expect((await students(staff.c)).students).toMatchObject([{ id: free.id, applications: 1, status: 'submitted' }]);
+    expect((await students(admin.c, '?q=aziz')).students).toMatchObject([{ id: free.id, applications: 2, status: 'submitted' }]);
+  });
+
+  it('who had their data removed are not listed any more', async () => {
+    const s = await learner('Malika Karimova', { manager: staff.id });
+    await sql(`UPDATE users SET erased_at = datetime('now') WHERE id = ?`, s.id);
+    expect((await students(admin.c)).total).toBe(0);
+    expect((await board(admin.c)).counts.students).toBe(0);
+  });
+});
+
+describe('one student', () => {
+  it('is shown whole, and the look is logged', async () => {
+    const s = await learner('Malika Karimova', { manager: staff.id, phone: '+998901234567' });
+    await (await profileStmt(env, s.id, sampleStudent({ goals: { level: 'bachelor', countries: [] } }))).run();
+    await sql('UPDATE users SET inbox = ? WHERE id = ?', 'malika-karimova-abcde', s.id);
+    const [id, draft] = [await put(s.id, 'review'), await put(s.id, 'draft')];
+    const photo = await doc(s.id, 'photo', { title: 'Rasm' });
+    const now = await doc(s.id, 'passport', { status: 'verified', reviewed_at: '2026-12-01 10:00:00', expires_on: '2034-01-31' });
+    await doc(s.id, 'passport', { replaced_by: now });
+    await sql(`INSERT INTO application_docs (application_id, key, document_id) VALUES (?, 'passport:main', ?), (?, 'photo:main', ?)`, id, now, draft, photo);
+
+    const { status, body } = await staff.c('GET', `/staff/students/${s.id}`);
+    expect(status).toBe(200);
+    const d = body as StudentDetail;
+    expect(d).toMatchObject({
+      id: s.id, name: 'Malika Karimova', email: s.email, phone: '+998901234567', lang: 'uz', email_verified: true, manager: { id: staff.id, name: 'Xodim' },
+      applications: 2, status: 'review', missing: ['goals.countries'], problems: {}, inbox: 'malika-karimova-abcde@xat.example.org',
+    });
+    expect(d.percent).toBeLessThan(100);
+    expect(d.profile.person.passport_no).toBe('FA1234567');
+    expect(ids(d.apps).sort()).toEqual([id, draft].sort());
+    expect(ids(d.documents)).toEqual([now, photo]);
+    expect(d.documents.find((x) => x.id === now)).toEqual({
+      id: now, type: 'passport', part: 'main', lang: '', status: 'verified', reason: '', expires_on: '2034-01-31', title: '', name: 'passport.pdf',
+      mime: 'application/pdf', size: 14, created_at: expect.any(String), reviewed_at: '2026-12-01 10:00:00', used: 1,
+    });
+    expect(d.documents.find((x) => x.id === photo)).toMatchObject({ title: 'Rasm', used: 0 });
+    expect(d.documents).toEqual((await staff.c('GET', `/documents?student=${s.id}`)).body.documents);
+    expect(await logs()).toEqual([{ user_id: staff.id, student_id: s.id, action: 'profile', ref: '' }]);
+  });
+
+  it('of somebody else does not exist: nothing is shown, changed or logged', async () => {
+    const s = await learner('Malika Karimova', { manager: staff.id });
+    await put(s.id, 'preparing', { staff_id: staff.id });
+    const free = await learner('Aziz Aliyev');
+    for (const id of [s.id, free.id, staff.id, 999_999, 'x', '0', '1.5']) {
+      const gone = { status: 404, body: { error: 'not_found' } };
+      expect(await other.c('GET', `/staff/students/${id}`)).toEqual(gone);
+      expect(await other.c('PATCH', `/staff/students/${id}`, { manager_id: other.id })).toEqual(gone);
+      expect(await other.c('PATCH', `/staff/students/${id}/profile`, { school: { name: 'Boshqa' } })).toEqual(gone);
+    }
+    expect(await logs()).toEqual([]);
+    expect(await one('SELECT manager_id FROM users WHERE id = ?', s.id)).toEqual({ manager_id: staff.id });
+    expect(await many('SELECT 1 FROM profiles')).toEqual([]);
+  });
+
+  it('shows only the applications the same person may open', async () => {
+    const s = await learner();
+    const mine = await put(s.id, 'review', { staff_id: staff.id });
+    await put(s.id, 'fix', { staff_id: other.id });
+    await put(s.id, 'draft');
+    const d = (await staff.c('GET', `/staff/students/${s.id}`)).body as StudentDetail;
+    expect([ids(d.apps), d.applications, d.status]).toEqual([[mine], 1, 'review']);
+    expect(((await admin.c('GET', `/staff/students/${s.id}`)).body as StudentDetail).apps).toHaveLength(3);
+  });
+
+  it('is taken by staff while nobody manages them, and given up again', async () => {
+    const s = await learner();
+    await put(s.id, 'submitted');
+    const give = (who: Who, manager_id: unknown) => who.c('PATCH', `/staff/students/${s.id}`, { manager_id });
+    const keeper = () => one('SELECT manager_id FROM users WHERE id = ?', s.id);
+    // Only for oneself.
+    expect(await give(staff, other.id)).toEqual({ status: 409, body: { error: 'has_manager' } });
+    expect((await give(staff, staff.id)).status).toBe(200);
+    expect(await keeper()).toEqual({ manager_id: staff.id });
+    // The application nobody has taken still shows the student to a colleague, who cannot take them away.
+    expect(await give(other, other.id)).toEqual({ status: 409, body: { error: 'has_manager' } });
+    expect(await give(other, null)).toEqual({ status: 409, body: { error: 'has_manager' } });
+    expect(await keeper()).toEqual({ manager_id: staff.id });
+    expect((await give(staff, staff.id)).status).toBe(200);
+    expect((await give(staff, null)).status).toBe(200);
+    expect(await keeper()).toEqual({ manager_id: null });
+    expect((await staff.c('PATCH', `/staff/students/${s.id}`, {})).body).toEqual({ error: 'required:manager_id' });
+    // Asking for what is already so changes nothing and leaves no line.
+    expect((await logs()).map((l) => [l.action, l.student_id, l.ref])).toEqual([['take', s.id, 'Xodim'], ['take', s.id, '']]);
+  });
+
+  it('is given by the admin to any active member of staff', async () => {
+    const s = await learner('Malika Karimova', { manager: staff.id });
+    const gone = await person({ email: 'gone@example.com', role: 'staff', name: 'Ketgan' });
+    await sql('UPDATE users SET active = 0 WHERE id = ?', gone.id);
+    const give = (manager_id: unknown) => admin.c('PATCH', `/staff/students/${s.id}`, { manager_id });
+    for (const bad of [gone.id, s.id, 999_999, 'x', 0, 1.5, true]) expect(await give(bad), String(bad)).toEqual({ status: 400, body: { error: 'invalid:manager_id' } });
+    expect(await one('SELECT manager_id FROM users WHERE id = ?', s.id)).toEqual({ manager_id: staff.id });
+    for (const to of [other.id, admin.id, null]) {
+      expect((await give(to)).status).toBe(200);
+      expect(await one('SELECT manager_id FROM users WHERE id = ?', s.id)).toEqual({ manager_id: to });
+    }
+    expect((await logs()).map((l) => [l.user_id, l.ref])).toEqual([[admin.id, 'Begona'], [admin.id, 'Admin'], [admin.id, '']]);
+  });
+
+  it('has their profile corrected by staff: name and search follow, the log names the sections', async () => {
+    const s = await learner('malika', { manager: staff.id });
+    await (await profileStmt(env, s.id, sampleStudent())).run();
+    const res = await staff.c('PATCH', `/staff/students/${s.id}/profile`, { person: { surname: 'Karimova', given: 'Malika', phone: '90 765 43 21' }, school: { grade: 4.8 } });
+    expect(res.status).toBe(200);
+    const info = res.body as ProfileInfo;
+    expect(info).toMatchObject({ percent: 100, missing: [], problems: {}, updated_at: expect.any(String) });
+    // Only what was sent changes.
+    expect(info.profile.person).toMatchObject({ phone: '+998907654321', passport_no: 'FA1234567' });
+    expect(info.profile.school).toMatchObject({ grade: 4.8, name: 'School No. 17' });
+    expect(await one('SELECT name, find FROM users WHERE id = ?', s.id)).toEqual({ name: 'Malika Karimova', find: findText('Malika Karimova', s.email, '+998907654321') });
+    expect((await students(staff.c, '?q=7654321')).students).toMatchObject([{ id: s.id, name: 'Malika Karimova', phone: '+998907654321' }]);
+    expect(await logs()).toEqual([{ user_id: staff.id, student_id: s.id, action: 'profile', ref: 'person,school' }]);
+    // What is wrong is told, not refused; the sealed part stays sealed.
+    expect((await staff.c('PATCH', `/staff/students/${s.id}/profile`, { person: { passport_no: 'zz1' } })).body.problems).toEqual({ 'person.passport_no': 'passport' });
+    expect(JSON.stringify(await many('SELECT * FROM profiles'))).not.toMatch(/ZZ1|KARIMOVA/);
+  });
+
+  it('a correction that changes nothing writes nothing, but whoever saw the profile is on record', async () => {
+    const s = await learner('Malika Karimova', { manager: staff.id });
+    await (await profileStmt(env, s.id, sampleStudent())).run();
+    await sql(`UPDATE profiles SET updated_at = '2026-01-01 10:00:00'`);
+    const res = await staff.c('PATCH', `/staff/students/${s.id}/profile`, { person: { given: 'malika' } });
+    expect(res.body).toMatchObject({ updated_at: '2026-01-01 10:00:00', profile: { person: { passport_no: 'FA1234567' } } });
+    expect(await logs()).toMatchObject([{ action: 'profile', ref: '' }]);
+    expect((await staff.c('PATCH', `/staff/students/${s.id}/profile`, [])).body).toEqual({ error: 'bad_json' });
+  });
+
+  it('a correction does not undo what the student is typing meanwhile', async () => {
+    const s = await learner('Malika Karimova', { manager: staff.id });
+    await (await profileStmt(env, s.id, sampleStudent())).run();
+    for (let round = 0; round < 3; round++) {
+      const address = `Samarqand, ${round}-uy`;
+      const both = await Promise.all([s.c('PATCH', '/profile', { person: { address } }), staff.c('PATCH', `/staff/students/${s.id}/profile`, { school: { name: `${round}-maktab` } })]);
+      expect(both.map((r) => r.status)).toEqual([200, 200]);
+      expect((await s.c('GET', '/profile')).body.profile).toMatchObject({ person: { address }, school: { name: `${round}-maktab` } });
+    }
+  });
+});
+
+it('people to choose a keeper from are active staff', async () => {
+  await learner();
+  const gone = await person({ email: 'gone@example.com', role: 'staff', name: 'Ketgan' });
+  await sql('UPDATE users SET active = 0 WHERE id = ?', gone.id);
+  expect((await staff.c('GET', '/staff/people')).body as { people: Person[] }).toEqual({
+    people: [{ id: admin.id, name: 'Admin' }, { id: other.id, name: 'Begona' }, { id: staff.id, name: 'Xodim' }],
+  });
+});
+
+it('conversations: unread first, then the newest, and only of students I may see', async () => {
+  const [a, b, c] = [await learner('Aziz', { manager: staff.id }), await learner('Bahor', { manager: staff.id }), await learner('Charos', { manager: staff.id })];
+  await learner('Jim', { manager: staff.id });
+  const theirs = await learner('Dilshod', { manager: other.id });
+  await say(a.id, 'Birinchi savol');
+  await say(a.id, 'Ikkinchi savol');
+  await say(b.id, "O'qilgan savol", { read: true });
+  await say(theirs.id, 'Maxfiy savol');
+  await say(c.id, 'Rahmat', { read: true });
+  await say(c.id, 'Marhamat', { staff: staff.id });
+  const { threads } = (await staff.c('GET', '/staff/threads')).body as { threads: Thread[] };
+  expect(threads.map((t) => [t.student.id, t.last.body, t.last.staff, t.unread])).toEqual([
+    [a.id, 'Ikkinchi savol', false, 2],
+    [c.id, 'Marhamat', true, 0],
+    [b.id, "O'qilgan savol", false, 0],
+  ]);
+  expect(threads[0]).toEqual({ student: { id: a.id, name: 'Aziz' }, last: { body: 'Ikkinchi savol', at: expect.any(String), staff: false }, unread: 2 });
+  expect(((await other.c('GET', '/staff/threads')).body as { threads: Thread[] }).threads.map((t) => t.student.id)).toEqual([theirs.id]);
+  expect((await admin.c('GET', '/staff/threads')).body.threads).toHaveLength(4);
+});

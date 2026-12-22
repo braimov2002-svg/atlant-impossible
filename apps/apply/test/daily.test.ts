@@ -1,0 +1,408 @@
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import { refreshDrafts } from '../src/server/apps';
+import { toBase64Url } from '../src/server/crypto';
+import { dailyJobs, hourly, ratesFrom } from '../src/server/daily';
+import type { Bindings } from '../src/server/db';
+import { getSettings, putSetting } from '../src/server/settings';
+import { addDays } from '../src/shared/dates';
+import type { Rates } from '../src/shared/match';
+import { noticeText } from '../src/shared/notify';
+import { addUniversity, addUser, env, many, one, startDb, stopDb } from './helpers';
+
+// Tested with the applications; here it only matters that it is asked, and what happens when it fails.
+vi.mock('../src/server/apps', async (original) => ({ ...(await original<typeof import('../src/server/apps')>()), refreshDrafts: vi.fn(async () => []) }));
+
+let uni: number, admin: number, keeper: number, other: number, student: number;
+const sql = (q: string, ...p: (string | number | null)[]) => env.DB.prepare(q).bind(...p).run();
+
+beforeAll(async () => {
+  await startDb();
+  uni = await addUniversity();
+  admin = await addUser({ email: 'admin@example.com', role: 'admin' });
+  keeper = await addUser({ email: 'keeper@example.com', role: 'staff' });
+  other = await addUser({ email: 'other@example.com', role: 'staff' });
+  student = await addUser({ email: 's1@example.com' });
+}, 60_000);
+afterAll(() => stopDb());
+beforeEach(async () => {
+  for (const t of ['applications', 'files', 'notifications', 'settings', 'push_subs']) await sql(`DELETE FROM ${t}`);
+  await putSetting(env.DB, 'rates_auto', false);
+  vi.mocked(refreshDrafts).mockClear().mockResolvedValue([]);
+});
+afterEach(() => {
+  vi.unstubAllGlobals();
+  vi.restoreAllMocks();
+});
+
+const DAY = '2027-01-20';
+/** 08:07 in Tashkent, unless another UTC time is given. */
+const at = (day: string, time = '03:07') => new Date(`${day}T${time}:00Z`);
+const run = (day = DAY, time?: string) => dailyJobs(env, day, at(day, time));
+
+async function insert(table: string, row: Record<string, string | number | null>) {
+  const res = await sql(`INSERT INTO ${table} (${Object.keys(row).join()}) VALUES (${Object.keys(row).map(() => '?').join()})`, ...Object.values(row));
+  return res.meta.last_row_id;
+}
+let n = 0;
+const addApp = (row: Record<string, string | number | null>) =>
+  insert('applications', { user_id: student, university_id: uni, program_code: `p${++n}`, uni: '{"name":"Sejong University"}', program: '{}', ...row });
+async function addDoc(row: Record<string, string | number | null>) {
+  const file_id = await insert('files', { user_id: row.user_id ?? student, name: 'a.pdf', mime: 'application/pdf', size: 1, parts: 1 });
+  return insert('documents', { user_id: student, type: 'passport', file_id, ...row });
+}
+const given = async (kind: string) =>
+  (await many('SELECT user_id, params, link, mail FROM notifications WHERE kind = ? ORDER BY id', kind)).map((x) => ({ ...x, params: JSON.parse(x.params) }));
+const days = async (kind: string) => (await given(kind)).map((x) => x.params.days);
+/** Notices the errors that would only fill the log, and lets the test look at them. */
+const quiet = () => vi.spyOn(console, 'error').mockImplementation(() => {});
+
+/** The database with every call to it counted; a batch is one, as Cloudflare counts. */
+function counted(db: D1Database) {
+  const calls = { n: 0 };
+  const inside = new Map<D1PreparedStatement, D1PreparedStatement>();
+  const wrap = (s: D1PreparedStatement): D1PreparedStatement => {
+    const w = new Proxy(s, { get: (x, k) => (...a: unknown[]) => (k === 'bind' ? wrap(x.bind(...a)) : (calls.n++, (x[k as 'all'] as Function).apply(x, a))) });
+    inside.set(w, s);
+    return w;
+  };
+  const DB = new Proxy(db, {
+    get: (x, k) => (k === 'prepare' ? (q: string) => wrap(x.prepare(q)) : (list: D1PreparedStatement[]) => (calls.n++, x.batch(list.map((s) => inside.get(s)!)))),
+  });
+  return { DB, calls };
+}
+
+describe('reminders', () => {
+  it('reminders at 14, 7, 3 and 1 days, once each', async () => {
+    const id = await addApp({ send_by: '2027-02-10' });
+    for (let left = 16; left >= -1; left--) {
+      await run(addDays('2027-02-10', -left));
+      await run(addDays('2027-02-10', -left), '09:07');
+    }
+    expect(await given('deadline')).toEqual([14, 7, 3, 1].map((left) => ({ user_id: student, params: { uni: 'Sejong University', days: left, date: '2027-02-10' }, link: `/apps/${id}`, mail: 1 })));
+    expect(noticeText('deadline', (await given('deadline'))[1].params, 'en')).toEqual({ title: 'Sejong University: 7 days left to send', body: 'Send us the application by 10 February 2027 so that we can submit it in time.' });
+  });
+
+  it('a missed day does not lose the reminder, and only the nearest one is given', async () => {
+    await addApp({ send_by: addDays(DAY, 5) });
+    await run();
+    expect(await days('deadline')).toEqual([5]);
+    await run(addDays(DAY, 1));
+    expect(await days('deadline')).toEqual([5]);
+    await run(addDays(DAY, 3));
+    expect(await days('deadline')).toEqual([5, 2]);
+    await run(addDays(DAY, 5));
+    expect(await days('deadline')).toEqual([5, 2, 0]);
+  });
+
+  it('another last day is told of again', async () => {
+    const id = await addApp({ send_by: addDays(DAY, 7) });
+    await run();
+    await sql('UPDATE applications SET send_by = ? WHERE id = ?', addDays(DAY, 8), id);
+    await run(addDays(DAY, 1));
+    expect((await given('deadline')).map((x) => [x.params.days, x.params.date])).toEqual([[7, addDays(DAY, 7)], [7, addDays(DAY, 8)]]);
+  });
+
+  it('only what still has to be sent to us: drafts, and what came back before it was at the university', async () => {
+    const send_by = addDays(DAY, 3);
+    const mine = [await addApp({ send_by }), await addApp({ send_by, status: 'fix' })];
+    await addApp({ send_by, status: 'fix', sent_at: '2027-01-02 08:00:00' });
+    await addApp({ send_by: null });
+    for (const status of ['submitted', 'preparing', 'sent', 'accepted', 'withdrawn']) await addApp({ send_by, status });
+    const gone = await addUser({ email: 'gone@example.com' });
+    await sql('UPDATE users SET active = 0 WHERE id = ?', gone);
+    await addApp({ send_by, user_id: gone });
+    await run();
+    expect((await given('deadline')).map((x) => x.link)).toEqual(mine.map((id) => `/apps/${id}`));
+  });
+
+  it('an offer has to be answered: 7, 3 and 1 days before its last day', async () => {
+    const offer_until = '2027-02-10';
+    const id = await addApp({ status: 'accepted', offer_until });
+    for (const status of ['enrolled', 'declined', 'waitlist']) await addApp({ status, offer_until });
+    for (let left = 9; left >= -1; left--) await run(addDays(offer_until, -left));
+    expect(await given('offer')).toEqual([7, 3, 1].map((left) => ({ user_id: student, params: { uni: 'Sejong University', days: left, date: offer_until }, link: `/apps/${id}`, mail: 1 })));
+  });
+
+  it('an interview today or tomorrow, by the clock of Tashkent', async () => {
+    const when = (interview_at: string, more = {}) => addApp({ status: 'interview', interview_at, interview_place: 'Zoom 123', ...more });
+    await when('2027-01-20 02:30:00'); // this morning, over
+    const today = await when('2027-01-20 05:00:00');
+    const late = await when('2027-01-21 18:59:00'); // tomorrow, 23:59
+    await when('2027-01-21 19:00:00'); // the day after, 00:00
+    // The university has decided without it, or looks at the papers again.
+    for (const status of ['accepted', 'review', 'withdrawn']) await when('2027-01-21 05:00:00', { status });
+    await run();
+    await run(DAY, '04:07');
+    expect(await given('interview')).toEqual([
+      { user_id: student, params: { uni: 'Sejong University', at: '2027-01-20 05:00:00', place: 'Zoom 123' }, link: `/apps/${today}`, mail: 1 },
+      { user_id: student, params: { uni: 'Sejong University', at: '2027-01-21 18:59:00', place: 'Zoom 123' }, link: `/apps/${late}`, mail: 1 },
+    ]);
+    await sql(`UPDATE applications SET interview_at = '2027-01-21 09:00:00' WHERE id = ?`, late);
+    await run(addDays(DAY, 1));
+    expect((await given('interview')).map((x) => x.params.at).slice(2).sort()).toEqual(['2027-01-21 09:00:00', '2027-01-21 19:00:00']);
+  });
+
+  it('papers that run out: 90, 30 and 7 days before, one word for all parts of a paper', async () => {
+    const expires_on = '2027-06-01';
+    const old = await addDoc({ expires_on });
+    const now = await addDoc({ expires_on });
+    await sql('UPDATE documents SET replaced_by = ? WHERE id = ?', now, old);
+    await addDoc({ expires_on, part: 'translation' });
+    await addDoc({ type: 'photo', expires_on: null });
+    const stale = await addDoc({ type: 'medical', expires_on });
+    await sql('UPDATE documents SET replaced_by = ? WHERE id = ?', await addDoc({ type: 'medical', expires_on: '2028-06-01' }), stale);
+    for (const left of [91, 90, 89, 31, 30, 29, 8, 7, 6, 1, 0, -1]) await run(addDays(expires_on, -left));
+    expect(await given('doc_expiring')).toEqual([1, 2, 3].map(() => ({ user_id: student, params: { doc: 'passport', date: expires_on }, link: '/docs', mail: 1 })));
+  });
+
+  it('overdue work reaches the admin once a day', async () => {
+    const yesterday = addDays(DAY, -1);
+    await addApp({ status: 'submitted', check_due: yesterday });
+    await addApp({ status: 'submitted', check_due: yesterday, staff_id: keeper });
+    await addApp({ status: 'preparing', send_due: yesterday, check_due: yesterday, staff_id: keeper });
+    // Not late: the last day itself, and what waits for somebody else.
+    await addApp({ status: 'submitted', check_due: DAY, staff_id: keeper });
+    await addApp({ status: 'preparing', send_due: DAY, check_due: yesterday, staff_id: other });
+    await addApp({ status: 'fix', check_due: yesterday, send_due: yesterday, staff_id: other });
+    await run();
+    await run(DAY, '09:07');
+    const told = (await given('overdue')).sort((a, b) => a.user_id - b.user_id);
+    expect(told).toEqual([
+      { user_id: admin, params: { count: 3 }, link: '/staff/queue', mail: 1 },
+      { user_id: keeper, params: { count: 2 }, link: '/staff/queue', mail: 1 },
+    ]);
+    await run(addDays(DAY, 1));
+    expect((await given('overdue')).filter((x) => x.user_id === admin).map((x) => x.params.count)).toEqual([3, 5]);
+  });
+
+  it('an admin who works on applications hears of all late ones, once', async () => {
+    await addApp({ status: 'submitted', check_due: '2027-01-01', staff_id: admin });
+    await addApp({ status: 'submitted', check_due: '2027-01-01', staff_id: keeper });
+    await run();
+    expect((await given('overdue')).filter((x) => x.user_id === admin)).toEqual([{ user_id: admin, params: { count: 2 }, link: '/staff/queue', mail: 1 }]);
+  });
+
+  it('a mail goes only to a proven address of somebody who wants mails', async () => {
+    const [off, unproven] = [await addUser({ email: 'off@example.com' }), await addUser({ email: 'unproven@example.com', verified: false })];
+    await sql('UPDATE users SET mail_on = 0 WHERE id = ?', off);
+    for (const user_id of [off, unproven]) {
+      await addApp({ user_id, send_by: DAY });
+      await addApp({ user_id, status: 'accepted', offer_until: DAY });
+      await addApp({ user_id, status: 'interview', interview_at: `${DAY} 12:00:00` });
+      await addDoc({ user_id, expires_on: DAY });
+    }
+    await run();
+    expect(await many('SELECT kind, mail FROM notifications WHERE user_id IN (?, ?) AND mail <> 0', off, unproven)).toEqual([]);
+    expect(await one('SELECT count(*) AS n, count(mail_next) AS next FROM notifications')).toEqual({ n: 8, next: 8 });
+  });
+
+  it('answers whom to wake, the most urgent first and last those whose drafts moved to a later start', async () => {
+    const [busy, moved] = [await addUser({ email: 'busy@example.com' }), await addUser({ email: 'moved@example.com' })];
+    vi.mocked(refreshDrafts).mockResolvedValue([moved, student]);
+    await addDoc({ expires_on: addDays(DAY, 30) });
+    await addApp({ user_id: busy, status: 'interview', interview_at: `${DAY} 12:00:00` });
+    await addApp({ send_by: DAY });
+    expect(await run()).toEqual([busy, student, moved]);
+    vi.mocked(refreshDrafts).mockResolvedValue([]);
+    expect(await run()).toEqual([]);
+  });
+});
+
+/** The Central Bank's list as it is published: everything is text. */
+const bank = (soums: Record<string, [nominal: string, rate: string]>, Date = '19.01.2027') =>
+  Object.entries(soums).map(([Ccy, [Nominal, Rate]], i) => ({ id: i, Code: '000', Ccy, CcyNm_EN: Ccy, Nominal, Rate, Diff: '-1.5', Date }));
+const LIST = { USD: ['1', '12500.00'], EUR: ['1', '14500.00'], KRW: ['1', '8.75'], JPY: ['10', '800.00'], RUB: ['1', '150.00'] } satisfies Record<string, [string, string]>;
+const OLD: Rates = { USD: 1, EUR: 0.86, KRW: 1450, JPY: 155, UZS: 12000, GBP: 0.75 };
+
+describe('exchange rates', () => {
+  it('units per dollar, from soums per so many units', () => {
+    expect(ratesFrom(bank(LIST), OLD)).toEqual({ on: '2027-01-19', rates: { USD: 1, UZS: 12500, EUR: 0.862069, KRW: 1428.57, JPY: 156.25, GBP: 0.75 } });
+  });
+
+  it('refuses what cannot be right', () => {
+    const { USD: _, ...noDollar } = LIST;
+    for (const [why, list] of Object.entries({
+      'no dollar': bank(noDollar), 'the dollar jumps up': bank({ ...LIST, USD: ['1', '15700'] }), 'the dollar falls': bank({ ...LIST, USD: ['1', '8300'] }),
+      'no number': bank({ ...LIST, USD: ['1', 'n/a'] }), 'no nominal': bank({ ...LIST, USD: ['0', '12500'] }), 'no day': bank(LIST, ''), 'no list': { error: 'x' }, 'empty': [], 'nothing': null, 'odd rows': [null, 1, 'USD'],
+    })) {
+      expect(ratesFrom(list, OLD), why).toBeNull();
+    }
+    for (const usd of [8500, 15500]) expect(ratesFrom(bank({ ...LIST, USD: ['1', String(usd)], EUR: ['1', String(usd * 1.16)] }), OLD)?.rates).toMatchObject({ UZS: usd, EUR: 0.862069 });
+  });
+
+  it('one wrong currency keeps its old rate and does not hold up the others', () => {
+    for (const KRW of [['1', '875'], ['1', '0'], ['1', '-8.75'], ['', '8.75'], ['1', '']] as [string, string][]) {
+      expect(ratesFrom(bank({ ...LIST, KRW }), OLD)?.rates, String(KRW)).toMatchObject({ KRW: 1450, EUR: 0.862069 });
+    }
+  });
+
+  it('come from the Central Bank, unless our admin sets them by hand', async () => {
+    const fetched = vi.fn(async (_url: string, _init?: RequestInit) => Response.json(bank(LIST)));
+    vi.stubGlobal('fetch', fetched);
+    await run();
+    expect(fetched).not.toHaveBeenCalled();
+    await putSetting(env.DB, 'rates_auto', true);
+    await run();
+    expect(fetched.mock.calls.map((x) => x[0])).toEqual(['https://cbu.uz/uz/arkhiv-kursov-valyut/json/']);
+    const s = await getSettings(env.DB);
+    expect(s.rates).toMatchObject({ USD: 1, UZS: 12500, EUR: 0.862069, KRW: 1428.57 });
+    expect(s.rates).not.toHaveProperty('RUB');
+    expect(s.rates_on).toBe('2027-01-19');
+  });
+
+  it('stay as they are when the bank does not answer or answers nonsense', async () => {
+    const log = quiet();
+    await putSetting(env.DB, 'rates_auto', true);
+    await putSetting(env.DB, 'rates', { UZS: 12100 });
+    await putSetting(env.DB, 'rates_on', '2027-01-18');
+    const answers = [() => Response.json([]), () => new Response('<html>', { status: 200 }), () => Response.json(bank(LIST), { status: 503 }), () => Promise.reject(new Error('no route'))];
+    for (const answer of answers) {
+      vi.stubGlobal('fetch', async () => answer());
+      await run();
+    }
+    const s = await getSettings(env.DB);
+    expect([s.rates.UZS, s.rates_on]).toEqual([12100, '2027-01-18']);
+    expect(log).toHaveBeenCalledTimes(answers.length);
+  });
+});
+
+it('cleans up what has run out, and read notifications after 180 days', async () => {
+  for (const t of ['sessions', 'one_time', 'attempts']) await sql(`DELETE FROM ${t}`);
+  for (const [key, end] of [['old', `${DAY} 03:07:00`], ['live', `${DAY} 03:07:01`]]) {
+    await insert('sessions', { token_hash: key, user_id: student, expires_at: end });
+    await insert('one_time', { token_hash: key, kind: 'reset', user_id: student, expires_at: end });
+    await insert('attempts', { key, n: 1, until: end });
+  }
+  const notice = (link: string, age: number, read: boolean) =>
+    insert('notifications', { user_id: student, kind: 'note', link, created_at: `${addDays(DAY, -age)} 12:00:00`, read_at: read ? `${DAY} 01:00:00` : null });
+  await notice('read long ago', 181, true);
+  await notice('never read', 400, false);
+  await notice('read', 179, true);
+  await run();
+  for (const [t, key] of [['sessions', 'token_hash'], ['one_time', 'token_hash'], ['attempts', 'key']]) expect(await many(`SELECT ${key} AS k FROM ${t}`), t).toEqual([{ k: 'live' }]);
+  expect((await many('SELECT link FROM notifications ORDER BY id')).map((x) => x.link)).toEqual(['never read', 'read']);
+});
+
+it('one part failing does not stop the others', async () => {
+  const log = quiet();
+  /** Something to do for every part. */
+  const work = async () => {
+    await sql('DELETE FROM notifications');
+    await sql('DELETE FROM attempts');
+    await insert('attempts', { key: 'old', n: 1, until: '2027-01-01 00:00:00' });
+  };
+  await addApp({ send_by: DAY });
+  await addApp({ status: 'accepted', offer_until: DAY });
+  await addApp({ status: 'interview', interview_at: `${DAY} 12:00:00` });
+  await addApp({ status: 'submitted', check_due: '2027-01-01' });
+  await addDoc({ expires_on: DAY });
+  await putSetting(env.DB, 'rates_auto', true);
+  vi.stubGlobal('fetch', async () => Response.json(bank(LIST)));
+  const done = async () => ({
+    ...Object.fromEntries((await many('SELECT DISTINCT kind FROM notifications')).map((x) => [x.kind, true])),
+    ...((await getSettings(env.DB)).rates.UZS === 12500 ? { rates: true } : {}),
+    ...((await many('SELECT 1 FROM attempts')).length ? {} : { cleaned: true }),
+  });
+  const everything = { interview: true, offer: true, deadline: true, doc_expiring: true, overdue: true, rates: true, cleaned: true };
+
+  await work();
+  vi.mocked(refreshDrafts).mockRejectedValue(new Error('down'));
+  await run();
+  expect(await done()).toEqual(everything);
+  expect(log).toHaveBeenCalledTimes(1);
+
+  // Each statement in turn is the one that fails.
+  const hit = { interview: 'interview_at', offer: 'offer_until', deadline: 'x.send_by', doc_expiring: 'expires_on', overdue: 'check_due', rates: `'rates_on'`, cleaned: 'attempts' };
+  for (const [part, words] of Object.entries(hit)) {
+    await work();
+    await sql(`DELETE FROM settings WHERE key = 'rates'`);
+    log.mockClear();
+    vi.mocked(refreshDrafts).mockResolvedValue([]);
+    const broken = new Proxy(env.DB, {
+      get: (t, k) => (k === 'prepare' ? (q: string) => { if (q.includes(words)) throw new Error('down'); return t.prepare(q); } : (t[k as 'batch'] as Function).bind(t)),
+    });
+    await dailyJobs({ ...env, DB: broken }, DAY, at(DAY));
+    const { [part as keyof typeof everything]: _, ...rest } = everything;
+    expect(await done(), part).toEqual(rest);
+    expect(log, part).toHaveBeenCalledTimes(1);
+  }
+});
+
+describe('every hour', () => {
+  it("the day's work is done once per Tashkent day, from eight in the morning", async () => {
+    const hour = async (day: string, time: string) => {
+      vi.mocked(refreshDrafts).mockClear();
+      await hourly(env, at(day, time));
+      return vi.mocked(refreshDrafts).mock.calls.length;
+    };
+    expect(await hour(DAY, '02:07')).toBe(0); // 07:07
+    expect(await hour(DAY, '03:00')).toBe(1);
+    expect(await hour(DAY, '04:07')).toBe(0);
+    expect(await hour(DAY, '19:07')).toBe(0); // 00:07 of the next day
+    expect(await hour('2027-01-21', '02:07')).toBe(0);
+    // Two hours were missed.
+    expect(await hour('2027-01-21', '05:07')).toBe(1);
+    // An old run that comes late does not turn the clock back.
+    expect(await hour(DAY, '05:07')).toBe(0);
+    expect(await hour('2027-01-21', '06:07')).toBe(0);
+  });
+
+  it('two runs at the same moment do it once', async () => {
+    await Promise.all([1, 2, 3].map(() => hourly(env, at(DAY))));
+    expect(refreshDrafts).toHaveBeenCalledTimes(1);
+  });
+
+  it('writes down when it ran', async () => {
+    await hourly(env, at(DAY, '01:07'));
+    expect(JSON.parse((await one(`SELECT value FROM settings WHERE key = 'job_at'`)).value)).toBe('2027-01-20 01:07:00');
+  });
+
+  it('sends waiting mails, 20 at a time, when the address of the site is known', async () => {
+    const mails: { to: string[]; html: string }[] = [];
+    vi.stubGlobal('fetch', async (_url: string, init: RequestInit) => (mails.push(JSON.parse(String(init.body))), Response.json({ id: '1' })));
+    const e: Bindings = { ...env, RESEND_API_KEY: 'test', MAIL_FROM: 'Atlant Apply <xabar@example.org>' };
+    for (let i = 0; i < 45; i++) await insert('notifications', { user_id: student, kind: 'note', params: '{"uni":"Inha University","note":"x"}', link: '/apps/1', mail: 1, mail_next: '2026-01-01 00:00:00' });
+    await hourly(e, at(DAY, '01:07'));
+    expect(mails).toHaveLength(0);
+    await putSetting(env.DB, 'origin', 'https://apply.example');
+    await hourly(e, at(DAY, '02:07'));
+    expect(mails).toHaveLength(20);
+    expect(mails[0].html).toContain('https://apply.example/apps/1');
+    // The day's work needs a part of the 50 queries that one run may make.
+    await hourly(e, at(DAY, '03:07'));
+    expect(mails).toHaveLength(30);
+    await hourly(e, at(DAY, '04:07'));
+    expect(mails).toHaveLength(45);
+  });
+
+  it('wakes the phones of those who got a reminder', async () => {
+    const pair = (await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign', 'verify'])) as CryptoKeyPair;
+    const e: Bindings = { ...env, VAPID_PUBLIC: toBase64Url(new Uint8Array(await crypto.subtle.exportKey('raw', pair.publicKey))), VAPID_PRIVATE: (await crypto.subtle.exportKey('jwk', pair.privateKey)).d! };
+    const woken: string[] = [];
+    vi.stubGlobal('fetch', async (url: string) => (woken.push(url), new Response(null, { status: 201 })));
+    await insert('push_subs', { endpoint: 'https://fcm.googleapis.com/fcm/send/student', user_id: student });
+    await insert('push_subs', { endpoint: 'https://fcm.googleapis.com/fcm/send/keeper', user_id: keeper });
+    await addApp({ send_by: DAY });
+    await hourly(e, at(DAY));
+    await hourly(e, at(DAY, '04:07'));
+    expect(woken).toEqual(['https://fcm.googleapis.com/fcm/send/student']);
+  });
+
+  it('stays below the 50 queries that one run may make, even on a busy morning', async () => {
+    const { DB, calls } = counted(env.DB);
+    const e: Bindings = { ...env, DB, RESEND_API_KEY: 'test', MAIL_FROM: 'Atlant Apply <xabar@example.org>' };
+    vi.stubGlobal('fetch', async (url: string) => (url.includes('cbu.uz') ? Response.json(bank(LIST)) : Response.json({ id: '1' })));
+    await putSetting(env.DB, 'origin', 'https://apply.example');
+    await putSetting(env.DB, 'rates_auto', true);
+    for (let i = 0; i < 40; i++) await addApp({ send_by: addDays(DAY, i % 10) });
+    const sent = async () => (await one('SELECT count(*) AS n FROM notifications WHERE mail = 2')).n;
+    await hourly(e, at(DAY));
+    expect(await sent()).toBe(10);
+    // Some are left for refreshDrafts, which is not at work here, and for devices that are gone.
+    expect(calls.n).toBeLessThan(36);
+    calls.n = 0;
+    await hourly(e, at(DAY, '04:07'));
+    expect(await sent()).toBe(30);
+    expect(calls.n).toBeLessThanOrEqual(50);
+  });
+});

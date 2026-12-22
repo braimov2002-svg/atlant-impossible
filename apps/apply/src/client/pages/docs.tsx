@@ -1,26 +1,26 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import type { Part } from '../../shared/checklist';
+import { SEVERAL, type Part } from '../../shared/checklist';
 import { tashkentToday } from '../../shared/dates';
-import type { DocType, TeachLang } from '../../shared/names';
+import type { DocType, TeachLang, TestKey } from '../../shared/names';
 import type { AppRow, DocInfo, Needed } from '../../shared/types';
 import { useFmt, useT } from '../context';
 import { useGet } from '../data';
 import { papers } from '../i18n/papers';
 import { useProfile } from '../matches';
-import { SEVERAL, Which } from '../papers/add';
+import { Which } from '../papers/add';
 import { Answer } from '../papers/answer';
 import { useDrop } from '../papers/drop';
 import { Mine } from '../papers/mine';
 import { Asked, NeededList } from '../papers/needed';
 import { canReplace, Opened } from '../papers/opened';
-import { isBroken, isOpen, keyOf, lineOf, planOf, stateOf, titleOf, type Known, type Place } from '../papers/plan';
+import { isBroken, isOpen, isWanted, keyOf, lineOf, needFor, ownAbout, planOf, stateOf, titleOf, type Known, type Place } from '../papers/plan';
 import { Arrived, forgetShared, readShared, type Came } from '../papers/shared';
 import { go, setQuery, useRoute } from '../router';
 import { useDocName, useNeeded } from '../ui/docs';
 import { Sheet } from '../ui/float';
 import { Banner, Btn, Icon, Page, Section, Show, Tabs } from '../ui/kit';
+import { useMedia } from '../ui/media';
 import { UploadSheet, type UploadWhat } from '../ui/upload';
-import { useMedia } from '../ui/viewer';
 import '../css/papers.css';
 
 export default function Docs() {
@@ -88,35 +88,46 @@ function Papers({ needed, apps, docs, profile, reload }: Known & { reload: () =>
 
   /** Files that came by themselves and wait to be named. */
   const [came, setCame] = useState<Came[] | null>(null);
-  const begin = (paper: { type: DocType; part?: Part; langs?: TeachLang[]; title?: string }, old: DocInfo | undefined, more: Omit<Up, 'what'>) => {
+  const begin = (paper: Pick<UploadWhat, 'type' | 'part' | 'langs' | 'title' | 'about' | 'tests'>, old: DocInfo | undefined, more: Omit<Up, 'what'>) => {
     const ended = (old && stateOf(old, today) === 'expired' && old.expires_on) || undefined;
+    // With one certificate in the profile it is most likely that one.
+    const here = docs.filter((d) => d.type === 'language_cert' && d !== old).map((d) => d.about!);
+    const [exam, second] = paper.type === 'language_cert' && !paper.tests ? profile.certs.map((c) => c.test).filter((x) => !here.includes(x)) : [];
     setUp({
       ...more,
       what: {
-        ...paper, replaces: old?.id,
+        ...paper, here, about: paper.about || (second ? undefined : exam), replaces: old?.id,
         reason: ended ? t('ended', { day: f.day(ended) }) : old?.status === 'rejected' ? old.reason : undefined,
         expires: (paper.type === 'passport' && profile.person.passport_expires) || ended,
       },
     });
   };
   const start = (i: Needed, files?: Came[]) => {
-    const old = isBroken(i) ? docs.find((d) => d.id === i.doc_id) : undefined;
+    const old = docs.find((d) => d.id === i.doc_id);
+    if (old && !isWanted(i)) return swap(old, files);
     const place = old ? 'fix' : plan.later.includes(i) ? 'later' : plan.extra.includes(i) ? 'extra' : 'line';
-    begin({ type: i.type, part: i.part, langs: i.langs, title: old?.title || (i.type === 'other' ? titleOf(f.text(i.note)) : '') }, old, { item: i, place, files, about: <Asked i={i} /> });
+    begin(
+      { type: i.type, part: i.part, langs: i.langs, about: i.about ?? old?.about, tests: i.tests, title: old?.title || (i.type === 'other' ? titleOf(f.text(i.note)) : '') },
+      old, { item: i, place, files, about: <Asked i={i} /> },
+    );
   };
-  const needFor = (d: DocInfo) => plan.items.find((i) => i.doc_id === d.id);
   const swap = (d: DocInfo, files?: Came[]) => {
-    const need = needFor(d);
+    const need = needFor(d, plan.items);
     const hints = [t('takes_place'), d.status === 'verified' && t('swap_checked'), d.used > 0 && t('swap_used')].filter(Boolean).join(' ');
-    begin({ type: d.type, part: d.part, langs: d.lang ? [d.lang as TeachLang] : undefined, title: d.title }, d, { files, about: <><p className="muted">{hints}</p>{need && <Asked i={need} />}</> });
+    const tests = d.type === 'language_cert' && d.about ? [d.about as TestKey] : need?.tests;
+    begin({ type: d.type, part: d.part, langs: d.lang ? [d.lang as TeachLang] : undefined, about: d.about, tests, title: d.title }, d, { files, about: <><p className="muted">{hints}</p>{need && <Asked i={need} />}</> });
   };
   /** Any paper, whether somebody asks for it or not. */
   const choose = (type: DocType, part: Part, files?: Came[]) => {
-    // Into which language, and which «other» one, only the person knows.
-    if (part === 'translation' || type === 'other') return begin({ type, part }, undefined, { files });
-    const need = plan.items.find((i) => i.type === type && i.part === part && (i.state === 'missing' || i.state === 'optional' || (isBroken(i) && !SEVERAL.includes(type))));
-    if (need) return start(need, files);
-    const old = SEVERAL.includes(type) ? undefined : docs.find((d) => d.type === type && d.part === part);
+    if (type === 'other') return begin({ type, part, about: ownAbout() }, undefined, { files });
+    // Into which language only the person knows.
+    if (part === 'translation') return begin({ type, part }, undefined, { files });
+    const more = SEVERAL.includes(type) || type === 'language_cert';
+    const needs = plan.items.filter((i) => i.type === type && i.part === part && isWanted(i) && !(more && isBroken(i)));
+    // Several lines for certificates want different exams: the sheet asks which one this is.
+    if (needs.length && !(type === 'language_cert' && needs.length > 1)) return start(needs[0], files);
+    // A letter written for one university stays.
+    const old = more ? undefined : docs.find((d) => d.type === type && d.part === part && !d.about);
     old ? swap(old, files) : begin({ type, part }, undefined, { files });
   };
 
@@ -171,7 +182,7 @@ function Papers({ needed, apps, docs, profile, reload }: Known & { reload: () =>
 
   const add = () => setAdding(true);
   const list = <NeededList plan={plan} bare={!wide} apps={apps} today={today} next={next} onUpload={(i) => start(i)} />;
-  const mine = <Mine docs={docs} today={today} openId={wide ? openId : 0} beside={wide} onAdd={add} />;
+  const mine = <Mine docs={docs} items={plan.items} apps={apps} today={today} openId={wide ? openId : 0} beside={wide} onAdd={add} />;
   const tab = query.get('tab') === 'mine' ? 'mine' : 'need';
   const others = plan.open.filter((i) => !up?.item || keyOf(i) !== keyOf(up.item));
   const replace = opened && canReplace(opened) && <Btn kind={isBroken({ state: stateOf(opened, today) }) ? 'main' : 'line'} icon="swap" onClick={() => swap(opened)}>{t('replace')}</Btn>;
@@ -184,7 +195,7 @@ function Papers({ needed, apps, docs, profile, reload }: Known & { reload: () =>
       aside={wide && <Section title={t('mine')} action={docs.length > 0 && <Btn kind="soft" size="s" icon="plus" aria-label={t('add_other')} onClick={add}>{t('add')}</Btn>}>{mine}</Section>}
     >
       {openId > 0 && !opened && <Banner title={t('gone')}>{t('gone_text')}</Banner>}
-      {beside ? <Opened key={beside.id} d={beside} need={needFor(beside)} today={today} replace={replace && <div>{replace}</div>} onGone={removed} /> : (
+      {beside ? <Opened key={beside.id} d={beside} need={needFor(beside, plan.items)} today={today} replace={replace && <div>{replace}</div>} onGone={removed} /> : (
         <>
           <Answer plan={plan} apps={apps} today={today} next={next} onNext={() => latest.current()} />
           {wide ? list : line.length > 0 ? (
@@ -195,12 +206,17 @@ function Papers({ needed, apps, docs, profile, reload }: Known & { reload: () =>
           ) : <>{list}<Section title={t('mine')}>{mine}</Section></>}
         </>
       )}
-      {!wide && opened && <Sheet title={name(opened)} onClose={close} foot={replace} wide tall><Opened key={opened.id} d={opened} need={needFor(opened)} today={today} onGone={removed} /></Sheet>}
-      {adding && <Which title={t('which')} docs={docs} today={today} onClose={() => setAdding(false)} onPick={(type, part) => { setAdding(false); choose(type, part); }} />}
+      {!wide && opened && <Sheet title={name(opened)} onClose={close} foot={replace} wide tall><Opened key={opened.id} d={opened} need={needFor(opened, plan.items)} today={today} onGone={removed} /></Sheet>}
+      {adding && (
+        <Which
+          title={t('which')} docs={docs} items={plan.items} today={today} onClose={() => setAdding(false)}
+          onPick={(type, part) => { setAdding(false); choose(type, part); }} onNeed={(i) => { setAdding(false); start(i); }}
+        />
+      )}
       {over && <div className="pa-drop"><p><Icon name="upload-simple" size={48} /><b className="h2">{t('drop_here')}</b></p></div>}
       {came && !up && !adding && (
         <Arrived
-          key={came.length} came={came} docs={docs} open={plan.open} today={today} onClose={forget} onAdd={() => { forget(); add(); }}
+          key={came.length} came={came} docs={docs} items={plan.items} open={plan.open} today={today} onClose={forget} onAdd={() => { forget(); add(); }}
           onNeed={start} onPick={choose}
         />
       )}

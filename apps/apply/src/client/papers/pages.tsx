@@ -20,6 +20,8 @@ const texts = dict({
 export interface PageShot {
   id: number;
   blob: Blob;
+  width: number;
+  height: number;
   /** A small picture of it, as an address. */
   thumb: string;
   /** Quarter turns to the right. */
@@ -41,6 +43,12 @@ export function Pages({ pages, onChange, off, children }: { pages: PageShot[]; o
   const i = Math.max(0, pages.findIndex((p) => p.id === at));
   const page = pages[i];
   const many = pages.length > 1;
+  const strip = useRef<HTMLOListElement>(null);
+  // It may stand far to the side.
+  useEffect(() => {
+    const now = strip.current?.querySelector<HTMLElement>('[aria-current]');
+    if (now) strip.current!.scrollLeft = now.offsetLeft - (strip.current!.clientWidth - now.clientWidth) / 2;
+  }, [i, pages.length]);
   const move = (by: number) => {
     const list = pages.filter((p) => p !== page);
     list.splice(i + by, 0, page);
@@ -54,7 +62,7 @@ export function Pages({ pages, onChange, off, children }: { pages: PageShot[]; o
     <div className="stack g12">
       <Zoom key={page.id} name={t('page_n', { n: i + 1 })}><Look shot={page} /></Zoom>
       {many && (
-        <ol className="pa-strip" aria-label={t('pages')}>
+        <ol ref={strip} className="pa-strip" aria-label={t('pages')}>
           {pages.map((p, n) => (
             <li key={p.id}>
               <button type="button" aria-label={t(p.small ? 'page_small' : 'page_n', { n: n + 1 })} aria-current={n === i || undefined} onClick={() => setAt(p.id)}>
@@ -78,6 +86,8 @@ export function Pages({ pages, onChange, off, children }: { pages: PageShot[]; o
 
 function Look({ shot }: { shot: PageShot }) {
   const box = useRef<HTMLCanvasElement>(null);
+  // Takes its room before it is drawn, so that nothing below it jumps.
+  const [room] = useState(shot.turns % 2 ? { width: shot.height, height: shot.width } : { width: shot.width, height: shot.height });
   useEffect(() => {
     let live = true;
     void openPicture(shot.blob).then((img) => {
@@ -91,5 +101,5 @@ function Look({ shot }: { shot: PageShot }) {
     });
     return () => void (live = false);
   }, [shot]);
-  return <canvas className="pa-look" ref={box} />;
+  return <canvas className="pa-look" ref={box} {...room} />;
 }

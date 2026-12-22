@@ -478,6 +478,7 @@ describe('the university editor', () => {
   it('a bad document is refused with its problems', async () => {
     const u = doc();
     const id = await addUniversity(u);
+    expect((await admin.c('POST', '/admin/universities', { data: doc({ programs: [] }) })).body).toEqual({ error: 'invalid_university', problems: ['programs: at least one'] });
     const bad = { ...u, city: '', tuition: 5, programs: [program({ fields: [] })] };
     const problems = ['tuition: unknown field', 'city: missing', 'programs[0].fields: at least one'];
     expect(await admin.c('PUT', `/admin/universities/${id}`, { data: bad })).toEqual({ status: 400, body: { error: 'invalid_university', problems } });

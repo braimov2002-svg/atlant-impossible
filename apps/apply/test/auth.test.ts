@@ -148,7 +148,7 @@ describe('signing in', () => {
     await addUser({ email: 'bor@example.com' });
     for (const [email, password] of [
       ['bor@example.com', 'boshqa-parol'], ['bor@example.com', null], ['bor@example.com', { length: 9 }],
-      ['yoq@example.com', PASSWORD], ['faqat-google@example.com', PASSWORD], ['faqat-google@example.com', ''], ['ochiq-emas@example.com', PASSWORD],
+      ['yoq@example.com', PASSWORD], ['faqat-google@example.com', PASSWORD], ['faqat-google@example.com', ''], ['ochiq-emas@example.com', 'boshqa-parol'],
     ] as const) {
       const c = client();
       expect(await login(email, password, c), email).toEqual(no(401, 'bad_login'));
@@ -157,6 +157,16 @@ describe('signing in', () => {
     const c = client();
     expect(await login('BOR@example.com', PASSWORD, c)).toEqual(OK);
     expect((await state(c)).user.email).toBe('bor@example.com');
+  });
+
+  it('a switched-off account is told so, but only to whoever knows its password', async () => {
+    const id = await addUser({ email: 'uzilgan@example.com' });
+    await sql('UPDATE users SET active = 0 WHERE id = ?', id);
+    const c = client();
+    expect(await login('uzilgan@example.com', 'xato-parol', c)).toEqual(no(401, 'bad_login'));
+    expect(await login('uzilgan@example.com', PASSWORD, c)).toEqual(no(403, 'inactive'));
+    expect(c.jar.size).toBe(0);
+    expect(await many('SELECT 1 FROM sessions WHERE user_id = ?', id)).toEqual([]);
   });
 
   it('five wrong passwords close the door for five minutes, but only in that place', async () => {
@@ -722,6 +732,20 @@ describe('a forgotten password', () => {
     expect((await state(c)).user).toMatchObject({ id, email_verified: true, consent: true });
     // Whoever has just opened the mailbox needs no mail about it.
     expect(await passwordNews(id)).toEqual([]);
+  });
+
+  it('says before a password is typed whose it is, or that the link is too old', async () => {
+    const id = await addUser({ email: 'kimniki@example.com' });
+    const check = (token: unknown) => client()('POST', '/auth/reset/check', { token });
+    const token = await makeLink(env, id, 'reset', 60);
+    // Looking does not use it up.
+    for (let i = 0; i < 2; i++) expect(await check(token)).toEqual({ status: 200, body: { email: 'kimniki@example.com' } });
+    for (const wrong of [await makeLink(env, id, 'verify', 60, 'kimniki@example.com'), 'yoq', '', undefined, null, {}]) expect(await check(wrong)).toEqual(no(400, 'link_expired'));
+    expect(await reset(token)).toEqual(OK);
+    expect(await check(token)).toEqual(no(400, 'link_expired'));
+    const off = await makeLink(env, id, 'reset', 60);
+    await sql('UPDATE users SET active = 0 WHERE id = ?', id);
+    expect(await check(off)).toEqual(no(400, 'link_expired'));
   });
 
   it('a link from the admin does not prove the address', async () => {

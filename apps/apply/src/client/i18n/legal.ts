@@ -45,13 +45,13 @@ export const legal = dict({
 - Ulanish: internet manzilingizdan (IP) olingan kod. U orqali haddan ko'p urinishlarni to'xtatamiz, masalan begonalar parolingizni terib topa olmaydi. Kod ko'pi bilan ikki kun turadi.
 
 Ota-onangiz haqidagi ma'lumotni ularning roziligi bilan kiriting.`,
-    `То, что вы сами написали или загрузили, ответы университетов и заметки наших сотрудников:
+    `То, что вы сами написали или загрузили, ответы университетов и комментарии наших сотрудников:
 
 - Аккаунт: имя, почта, язык приложения, время последнего входа и устройства, на которых включены уведомления. Сам пароль мы не храним, только полученный из него код, по которому пароль не восстановить.
 - Профиль: цель учёбы и бюджет, образование, языковые сертификаты, паспортные данные, телефон, Telegram, адрес, имена, работа и телефоны родителей.
 - Документы: паспорт, аттестат, сертификат и другие файлы, нужные для заявки. Некоторые университеты просят и медицинскую справку или справку о несудимости.
 - Заявки: университеты, которые вы сохранили или просили добавить, куда и когда подана заявка, на каком она сейчас этапе, логин и пароль вашего аккаунта на сайте университета.
-- Заметки: их делают наши сотрудники, пока ведут вашу заявку. Некоторые видят только они.
+- Комментарии: их пишут наши сотрудники, пока ведут вашу заявку. Некоторые видят только они.
 - Переписка: ваши сообщения с нами и письма университетов.
 - Подключение: код, полученный из вашего интернет-адреса (IP). С его помощью мы останавливаем слишком частые попытки, например подбор пароля. Он хранится не дольше двух дней.
 
@@ -113,7 +113,7 @@ Other students cannot see you. We give your data to nobody else, unless the law 
   p_safe_text: [
     `Ma'lumotlar Cloudflare serverlarida, O'zbekistondan tashqarida saqlanadi.
 
-- Yuklangan fayllar, pasport, tug'ilgan kun, manzil va oila haqidagi ma'lumotlar, universitet xatlarining matni va universitet saytlarining parollari shifrlangan. Shifr kaliti bazadan alohida turadi.
+- Yuklangan fayllar, pasport, tug'ilgan sana, manzil va oila haqidagi ma'lumotlar, universitet xatlarining matni va universitet saytlarining parollari shifrlangan. Shifr kaliti bazadan alohida turadi.
 - Xodim profilingizni yoki hujjatingizni ochsa, kim va qachon ochgani jurnalga yoziladi. Jurnalni administrator ko'radi.
 - Ilovaga kirish parolingizni hech kim, hatto xodimlarimiz ham ko'ra olmaydi.
 
@@ -124,7 +124,7 @@ Qolganini, masalan ism, email, telefon raqami, ta'lim, yozishmalar va izohlarni 
 - Когда сотрудник открывает ваш профиль или документ, в журнал записывается, кто и когда это сделал. Журнал видит администратор.
 - Ваш пароль от приложения не видит никто, даже наши сотрудники.
 
-Остальное, например имя, почту, номер телефона, образование, переписку и заметки, мы отдельно не шифруем. Поэтому не пишите в сообщениях пароли и номера карт.`,
+Остальное, например имя, почту, номер телефона, образование, переписку и комментарии, мы отдельно не шифруем. Поэтому не пишите в сообщениях пароли и номера карт.`,
     `Your data is stored on Cloudflare servers outside Uzbekistan.
 
 - Uploaded files, passport details, date of birth, address, family details, the text of letters from universities and the passwords for their sites are encrypted. The key is kept apart from the database.
@@ -160,7 +160,7 @@ Erased data may remain in technical copies of the database for up to 30 days. We
 - Tuzatish: ma'lumotlarni profil va hujjatlar sahifasida o'zingiz o'zgartirasiz.
 - O'chirish: sozlamalarda butun hisobni o'chirasiz yoki bizdan shuni so'raysiz.
 - Rozilikni qaytarib olish: hisobni o'chiring yoki bizga yozing, ma'lumotlaringiz bilan ishlashni to'xtatamiz. Unda arizalaringizni davom ettira olmaymiz.`,
-    `- Посмотреть: профиль, документы, заявки и переписка всегда открыты вам в приложении, файлы можно скачать. О заметках, которые видят только сотрудники, спросите нас.
+    `- Посмотреть: профиль, документы, заявки и переписка всегда открыты вам в приложении, файлы можно скачать. О комментариях, которые видят только сотрудники, спросите нас.
 - Исправить: данные вы меняете сами на страницах профиля и документов.
 - Удалить: удалите весь аккаунт в настройках или попросите об этом нас.
 - Отозвать согласие: удалите аккаунт или напишите нам, и мы прекратим работу с вашими данными. Продолжить ваши заявки мы тогда не сможем.`,

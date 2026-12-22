@@ -1,7 +1,7 @@
 import { Component, lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, type ComponentType, type ReactNode } from 'react';
 import type { Lang } from '../shared/names';
 import type { AuthState, Pulse, Role } from '../shared/types';
-import { api, NEEDS_CONSENT, SIGNED_OUT } from './api';
+import { api, NEEDS_CONSENT, offline, SIGNED_OUT } from './api';
 import { Ctx, type AppCtx, type Theme } from './context';
 import { forget, hasNewVersion, invalidate } from './data';
 import { desktop } from './desktop';
@@ -11,7 +11,7 @@ import { errorText } from './i18n/errors';
 import { translator } from './i18n';
 import { pushAgain, pushForget, pushStop } from './push';
 import { go, match, useRoute } from './router';
-import { Floats } from './ui/float';
+import { Floats, toast } from './ui/float';
 import { Btn, Empty, Page, Skeleton } from './ui/kit';
 import { Logo } from './ui/logo';
 import { PublicShell, Shell } from './ui/shell';
@@ -216,19 +216,34 @@ export function App() {
     else document.documentElement.dataset.theme = x;
   }, []);
   const signOut = useCallback(async () => {
-    await pushStop().catch(() => {});
-    await api('POST', '/auth/logout').catch(() => {});
+    try {
+      await pushStop().catch((e) => {
+        if (offline(e)) throw e;
+      });
+      await api('POST', '/auth/logout');
+    } catch (e) {
+      // The session is kept by the server: without it one would only look signed out.
+      return toast(errorText(e, lang), { tone: 'bad' });
+    }
     forget();
     setPulse(null);
-    await go('/', { replace: true });
+    // Both in one step: no page may see itself without its person, or ask them whether to leave.
+    setAuth((s) => (s ? { ...s, user: null } : s));
+    void go('/', { replace: true, force: true });
     await reload();
-  }, [reload]);
+  }, [reload, lang]);
 
   useEffect(() => {
     document.documentElement.lang = lang;
     desktop?.look({ lang, theme });
   }, [lang, theme]);
   useEffect(() => desktop?.onOpen((link) => void go(link)), []);
+  // What was pressed has gone with its page: the keyboard and the screen reader go on at the top of the new one.
+  const before = useRef(path);
+  useEffect(() => {
+    if (before.current !== path && document.activeElement === document.body) document.getElementById('main')?.focus({ preventScroll: true });
+    before.current = path;
+  }, [path]);
 
   const ctx = useMemo<AppCtx | null>(
     () => auth && { user, features: auth.features, org: auth.org, lang, setLang, theme, setTheme, pulse, online, reload, signOut },

@@ -22,6 +22,8 @@ export const LEVELS = {
   phd: ['Doktorantura (PhD)', 'Докторантура (PhD)', 'PhD'],
 } as const satisfies Record<string, Names>;
 export type Level = keyof typeof LEVELS;
+/** Studies that build on a university. */
+export const isUpper = (level: Level | '') => level === 'master' || level === 'phd';
 
 export const FIELDS = {
   business: ["Biznes va iqtisod", 'Бизнес и экономика', 'Business and economics'],
@@ -121,6 +123,7 @@ export type TeachLang = keyof typeof TEACH_LANGS;
 /**
  * Language certificates (and SAT). `strong` is how far above the minimum counts
  * as "well above". CEFR certificates use numbers: A1=1, A2=2, B1=3, B2=4, C1=5, C2=6.
+ * Screens say `testName` and `testLabel`, in the language of the reader.
  */
 export const TESTS = {
   ielts: { name: 'IELTS', lang: 'en', min: 0, max: 9, step: 0.5, strong: 0.5, years: 2 },
@@ -144,9 +147,16 @@ export const TESTS = {
 } as const;
 export type TestKey = keyof typeof TESTS;
 const CEFR = ['', 'A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
-/** 'IELTS 6.5', 'TOPIK 4', 'Deutsch B2' — how a score is written. */
-export const testLabel = (test: TestKey, score: number) =>
-  test.startsWith('cefr_') ? `${TESTS[test].name.replace(' (CEFR)', '')} ${CEFR[score] ?? score}` : `${TESTS[test].name} ${TESTS[test].step < 1 ? score.toFixed(1) : score}`;
+const isCefr = (test: TestKey) => test.startsWith('cefr_');
+/** 'nemis tili', 'немецкий', 'German' */
+const cefrLang = (test: TestKey, lang: Lang) => `${nameOf(TEACH_LANGS[TESTS[test].lang as TeachLang], lang)}${lang === 'uz' ? ' tili' : ''}`;
+const capital = (s: string) => s[0].toUpperCase() + s.slice(1);
+/** 'IELTS', 'CEFR (nemis tili)' */
+export const testName = (test: TestKey, lang: Lang) => (isCefr(test) ? `CEFR (${cefrLang(test, lang)})` : TESTS[test].name);
+/** '6.5', '4', 'B2' */
+export const scoreText = (test: TestKey, score: number) => (isCefr(test) ? (CEFR[score] ?? String(score)) : TESTS[test].step < 1 ? score.toFixed(1) : String(score));
+/** 'IELTS 6.5', 'TOPIK 4', 'Nemis tili B2' — how a result is written. */
+export const testLabel = (test: TestKey, score: number, lang: Lang) => `${isCefr(test) ? capital(cefrLang(test, lang)) : TESTS[test].name} ${scoreText(test, score)}`;
 
 /**
  * Documents a university may ask for. `by: 'staff'` ones are filled in by our staff.

@@ -112,17 +112,16 @@ function One({ u, catalog, profile, known }: { u: CatalogUniversity; catalog: Ca
         <Ways options={options} value={program.code} words={words} plain={!student || !known} />
         {student && <Wishes program={program} starts={starts} ev={ev} major={choice.major} words={words} />}
       </div>
-      <Section title={t('needs')} action={!user && known && <button type="button" className="link" onClick={choice.onTell}>{t('tell_again')}</button>}>
+      <Section title={t('needs')} action={!user && known && <button type="button" className="link pl-tap" onClick={choice.onTell}>{t('tell_again')}</button>}>
         <div className="stack" onClickCapture={ask}>
-          {/* «From 0 USD a year, your budget is …» says nothing. */}
-          <Checks ev={program.tuition?.max === 0 ? { ...ev, checks: ev.checks.filter((c) => c.key !== 'budget') } : ev} who={student && known ? 'you' : 'nobody'} />
+          <Checks ev={ev} who={student && known ? 'you' : 'nobody'} />
           {program.tests_note && <p className="prose muted">{f.text(program.tests_note)}</p>}
         </div>
       </Section>
       {!wide && costs}
       {program.scholarship && <Section title={t('scholarship')}><p className="prose">{f.text(program.scholarship)}</p></Section>}
       <Papers program={program} profile={profile} ev={ev} place={placeOf(u.id, program.code)} />
-      <div className="cols pl-two"><How program={program} profile={profile} /><Dates program={program} ev={ev} /></div>
+      <div className="pl-list"><div className="pl-two"><How program={program} profile={profile} /><Dates program={program} ev={ev} /></div></div>
       <Notes u={u} text={program.notes ? f.text(program.notes) : ''} />
       <Sources u={u} program={program} />
       {telling && <Answers one onClose={() => setTelling(false)} />}
@@ -180,7 +179,7 @@ function About({ u }: { u: CatalogUniversity }) {
   return (
     <div className="prose">
       <p>{f.text(u.about)}</p>
-      <p><a className="link" href={u.website} target="_blank" rel="noreferrer">{t('site')}</a></p>
+      <p><a className="link pl-tap" href={u.website} target="_blank" rel="noreferrer">{t('site')}</a></p>
       {user?.role === 'admin' && <Btn kind="line" size="s" icon="pencil-simple" to={`/staff/catalog/${u.id}`}>{t('edit')}</Btn>}
     </div>
   );

@@ -240,6 +240,8 @@ export interface AppDetail extends AppRow {
   items: Item[];
   /** Profile fields still empty, like 'person.passport_no'. */
   missing: string[];
+  /** For our staff: fields the student has changed since they pressed «Yuborish». The university may have the old ones. */
+  changed: string[];
   /** Empty: the student may press «Yuborish». Only for draft and fix. */
   blocks: SendBlock[];
   /** Other intakes this draft could move to. */
@@ -397,7 +399,8 @@ export interface Settings {
 export interface Connections {
   files: { on: boolean; store: 'd1' | 'r2'; used_mb: number; limit_mb: number };
   google: { on: boolean; callback: string };
-  mail: { on: boolean; via: 'resend' | 'cloudflare' | ''; from: string; queued: number; failed: number };
+  /** `full`: the mails a day that people ask for themselves (to prove an address, for a new password) are used up; others go on. */
+  mail: { on: boolean; via: 'resend' | 'cloudflare' | ''; from: string; queued: number; failed: number; full: boolean };
   inbox: { on: boolean; domain: string };
   push: { on: boolean; devices: number };
   /** When the hourly job last ran. */

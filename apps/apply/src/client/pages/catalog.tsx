@@ -1,7 +1,6 @@
 // «Which universities can I get into?» – the answer, then the list it comes from.
-import { useMemo, useState, type FormEvent, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { tashkentToday } from '../../shared/dates';
-import { testLabel } from '../../shared/names';
 import type { Profile } from '../../shared/profile';
 import { findUniversities } from '../../shared/search';
 import { levelOf, matchAll, tally, unlocks, type Match, type Unlock } from '../../shared/suggest';
@@ -15,7 +14,7 @@ import { Chosen, Filters, type FiltersProps } from '../places/filters';
 import { Place } from '../places/row';
 import { Star, useSaved } from '../places/saved';
 import { useWide } from '../places/wide';
-import { canApply, narrow, NO_FILTER, opens, opensLater, PART, sorted, wishOf, type Wish } from '../places/wish';
+import { CAN, canApply, narrow, NO_FILTER, opens, opensLater, PART, sorted, wishOf, type Wish } from '../places/wish';
 import { useWords } from '../places/words';
 import { Link, setQuery, useRoute } from '../router';
 import { Sheet } from '../ui/float';
@@ -23,6 +22,8 @@ import { Btn, Choice, Empty, Estimate, Icon, Page, Rows, SearchBox, Section, Sho
 import '../css/places.css';
 
 const SORTS = { '': 'sort_chance', price: 'sort_price', date: 'sort_date' } as const;
+/** The order of matchAll: open doors, closed ones, too little known, not yet. */
+const GROUPS: string[][] = [CAN, ['wait'], ['info'], ['no']];
 
 export default function Universities() {
   const { user } = useApp();
@@ -59,11 +60,10 @@ export default function Universities() {
   const filters: FiltersProps = { wish, catalog, level: levelOf(profile), budget: profile.goals.budget };
   const failed = error ?? waits?.error;
 
-  /** The search key puts a phone's keyboard away; on a computer Enter goes on to the first one found. */
-  const onSearch = (e: FormEvent<HTMLFormElement>) => {
+  /** On a computer Enter goes on to the first one found; a phone only puts its keyboard away (SearchBox). */
+  const onSearch = (e: FormEvent) => {
     e.preventDefault();
-    if (!matchMedia('(hover: hover)').matches) e.currentTarget.querySelector('input')?.blur();
-    else if (wish.q.trim()) document.querySelector<HTMLElement>('.pl-open')?.focus();
+    if (wish.q.trim()) document.querySelector<HTMLElement>('.pl-open')?.focus();
   };
 
   const clear = <Btn kind={wide ? 'line' : 'quiet'} onClick={() => setQuery(NO_FILTER)}>{t('clear_filter')}</Btn>;
@@ -101,18 +101,24 @@ interface ListProps { wish: Wish; list: Match[]; profile: Profile; few: boolean;
 function List({ wish, list, profile, few, blank, wide, unpriced, onFilter, onTell }: ListProps) {
   const { user } = useApp();
   const t = useT(places);
-  const keys = blank ? [] : unlocks(list).slice(0, 5);
+  const f = useFmt();
+  const keys = blank ? [] : unlocks(list);
   const key = keys.find((u) => u.test === wish.unlock);
   const shown = sorted(key ? list.filter((m) => opens(m, key)) : wish.open && !blank ? list.filter(canApply) : list, wish.sort);
   const part = shown.slice(0, wish.shown);
   const mixed = !!wish.sort || blank || !!key;
-  // The headline has just said what the first ones are; the others are told apart below.
-  const first = mixed ? part : part.filter(canApply);
-  const lines = (some: Match[]) => <Lines list={some} blank={blank} code={few} />;
-  const group = (verdict: 'wait' | 'info' | 'no', head?: ReactNode) => {
-    const some = mixed ? [] : part.filter((m) => m.best.ev.verdict === verdict);
-    return some.length > 0 && <Section title={t(`g_${verdict}`)}>{head}{lines(some)}</Section>;
-  };
+  // The answer above is the heading of the first ones; the others are told apart by their own.
+  const [first, ...others] = mixed ? [part] : GROUPS.map((is) => part.filter((m) => is.includes(m.best.ev.verdict))).filter((some) => some.length);
+  const lines = (some: Match[]) => (
+    <>
+      {!mixed && some[0]?.best.ev.verdict === 'no' && keys[0] && (
+        <Link className="pl-key" to={`/universities?unlock=${keys[0].test}`} onClick={(e) => { e.preventDefault(); setQuery({ unlock: keys[0].test, open: null, n: null }); window.scrollTo(0, 0); }}>
+          <Icon name="key" size={26} /><b>{t('unlock', { test: f.result(keys[0].test, keys[0].min), n: keys[0].count })}</b><Icon name="caret-right" size={18} />
+        </Link>
+      )}
+      <Lines list={some} blank={blank} code={few} kept={wish.saved} />
+    </>
+  );
   const more = () => {
     setQuery({ n: String(wish.shown + PART) });
     // The button moves away from under the keyboard: it goes on at the first new one.
@@ -121,26 +127,22 @@ function List({ wish, list, profile, few, blank, wide, unpriced, onFilter, onTel
   return (
     <>
       <Answer {...{ wish, few, list, profile, blank, onTell, keys }} unlock={key} />
-      <div className="stack g8">
-        <Tools {...{ wish, wide, onFilter, blank }} none={!shown.length} can={!blank && list.some(canApply)} />
-        {first.length > 0 && lines(first)}
-      </div>
-      {group('wait')}
-      {group('info')}
-      {group('no', keys[0] && (
-        <Link className="pl-key" to={`/universities?unlock=${keys[0].test}`} onClick={(e) => { e.preventDefault(); setQuery({ unlock: keys[0].test, open: null, n: null }); window.scrollTo(0, 0); }}>
-          <Icon name="key" size={26} /><b>{t('unlock', { test: testLabel(keys[0].test, keys[0].min), n: keys[0].count })}</b><Icon name="caret-right" size={18} />
-        </Link>
-      ))}
+      {(!wide || shown.length > 0 || wish.open || wish.saved) && (
+        <div className="stack g8">
+          <Tools {...{ wish, wide, onFilter, blank }} none={!shown.length} can={!blank && list.some(canApply)} />
+          {!!first?.length && lines(first)}
+        </div>
+      )}
+      {others.map((some) => <Section key={some[0].university.id} title={t(`g_${some[0].best.ev.verdict as 'wait' | 'info' | 'no'}`)}>{lines(some)}</Section>)}
       {shown.length > part.length && <Btn kind="line" full onClick={more}>{t('show_more')}</Btn>}
       {unpriced > 0 && !wish.saved && <p className="small muted">{t('unpriced', { n: unpriced })}</p>}
-      {wish.saved && !few && !list.length && <Empty icon="star" title={t('no_saved')}>{t('no_saved_text')}</Empty>}
+      {wish.saved && !few && !list.length && <Empty icon="star" title={t('no_saved')} action={<Btn kind="line" onClick={() => setQuery({ saved: null })}>{t('see_all')}</Btn>}>{t('no_saved_text')}</Empty>}
       {(!user || user.role === 'student') && !wish.saved && <NotHere />}
     </>
   );
 }
 
-function Lines({ list, blank, code }: { list: Match[]; blank: boolean; code: boolean }) {
+function Lines({ list, blank, code, kept }: { list: Match[]; blank: boolean; code: boolean; kept?: boolean }) {
   const t = useT(places);
   const { data: catalog } = useCatalog();
   const words = useWords(catalog?.rates);
@@ -151,7 +153,7 @@ function Lines({ list, blank, code }: { list: Match[]; blank: boolean; code: boo
         {list.map((m) => (
           <Place
             key={m.university.id} m={m} words={words} plain={blank} query={code ? `?p=${m.best.program.code}` : ''}
-            star={saved && <Star id={m.university.id} name={m.university.name} saved={saved} />}
+            star={saved && <Star id={m.university.id} name={m.university.name} saved={saved} leaves={kept} />}
           />
         ))}
       </Rows>
@@ -169,12 +171,13 @@ function Answer({ wish, few, list, profile, blank, unlock, keys, onTell }: Pick<
   if (user && user.role !== 'student') return <Part title={t('in_list', { n: list.length, k: new Set(list.map((m) => m.university.country)).size })} />;
   if (unlock) {
     const late = list.filter((m) => opensLater(m, unlock)).length;
+    const some = keys.filter((u, i) => i < 4 || u === unlock);
     return (
       <Part
-        title={t('unlock', { test: testLabel(unlock.test, unlock.min), n: unlock.count })} text={`${t('unlock_text')}${late ? ` ${t('unlock_late', { n: late })}` : ''}`} estimate
+        title={t('unlock', { test: f.result(unlock.test, unlock.min), n: unlock.count })} text={`${t('unlock_text')}${late ? ` ${t('unlock_late', { n: late })}` : ''}`} estimate
         actions={(
           <>
-            {keys.length > 1 && <Choice label={t('unlock_other')} hideLabel options={keys.map((u) => ({ value: u.test, label: <>{testLabel(u.test, u.min)} <span className="pl-n">+{u.count}</span></> }))} value={unlock.test} onChange={(test) => setQuery({ unlock: test, n: null })} />}
+            {some.length > 1 && <Choice label={t('unlock_other')} hideLabel options={some.map((u) => ({ value: u.test, label: <>{f.result(u.test, u.min)} <span className="pl-n">+{u.count}</span></> }))} value={unlock.test} onChange={(test) => setQuery({ unlock: test, n: null })} />}
             <Btn kind="line" onClick={() => setQuery({ unlock: null, n: null })}>{t('see_all')}</Btn>
           </>
         )}
@@ -204,13 +207,13 @@ function Answer({ wish, few, list, profile, blank, unlock, keys, onTell }: Pick<
   }
   // «I can apply» is pressed, and there is nothing of the kind: no list stands below.
   const bare = wish.open && !can;
-  const title = can ? t('can', { total, n: can }) : n.wait ? t('can_wait', { n: n.wait }) : t(few || wish.saved ? 'can_none_few' : 'can_none');
+  const title = can ? t(wish.saved ? 'can_saved' : 'can', { total, n: can }) : n.wait ? t('can_wait', { n: n.wait }) : t(few || wish.saved ? 'can_none_few' : 'can_none');
   const text = [can > 0 && n.wait > 0 && t('more_wait', { n: n.wait }), n.info > 0 && t('more_info', { n: n.info }), !can && !n.wait && !bare && t('can_none_text')].filter(Boolean).join(' ');
   return (
     <Part title={title} text={text} estimate actions={bare && <Btn kind="line" onClick={() => setQuery({ open: null, n: null })}>{t('see_all')}</Btn>}>
       <p className="small muted">
-        {toldBy(profile, t, f)}{'. '}
-        {user ? <Link className="link" to="/profile">{t('change')}</Link> : <button type="button" className="link" onClick={onTell}>{t('change')}</button>}
+        {toldBy(profile, wish.level || levelOf(profile), t, f)}{'. '}
+        {user ? <Link className="link pl-tap" to="/profile">{t('change')}</Link> : <button type="button" className="link pl-tap" onClick={onTell}>{t('change')}</button>}
       </p>
     </Part>
   );
@@ -228,6 +231,12 @@ const Part = ({ title, text, actions, estimate, children }: { title: string; tex
 function Tools({ wish, blank, wide, none, can, onFilter }: Pick<ListProps, 'wish' | 'blank' | 'wide' | 'onFilter'> & { /** Nothing is listed. */ none: boolean; /** Some doors are open. */ can: boolean }) {
   const t = useT(places);
   const saved = useSaved();
+  const row = useRef<HTMLDivElement>(null);
+  // Come back to by a link or a reload: the switch that is on must not lie beyond the edge of a phone.
+  useEffect(() => {
+    const on = [...(row.current?.querySelectorAll<HTMLElement>('[aria-pressed="true"]') ?? [])].at(-1);
+    if (on) row.current!.scrollLeft = on.offsetLeft + on.offsetWidth + 16 - row.current!.clientWidth;
+  }, []);
   const n = wish.countries.length + [wish.level, wish.budget, wish.teach, wish.field].filter(Boolean).length;
   const flip = (key: 'open' | 'saved') => (
     <button type="button" className="pl-chip" aria-pressed={wish[key]} onClick={() => setQuery({ [key]: wish[key] ? null : '1', unlock: null, n: null })}>
@@ -240,7 +249,7 @@ function Tools({ wish, blank, wide, none, can, onFilter }: Pick<ListProps, 'wish
     </select>
   );
   return (
-    <div className={`pl-tools ${wide ? 'wide' : ''}`}>
+    <div ref={row} className="pl-tools">
       {!wide && <button type="button" className="pl-chip" onClick={onFilter}><Icon name="sliders-horizontal" size={18} />{t('filter')}{n > 0 && <span className="pl-n">{n}</span>}</button>}
       {/* A phone has no room for the words of the usual order: there it is only a sign. */}
       {wide ? sort : sort && <span className={`pl-chip pl-order ${wish.sort ? 'on' : ''}`}><Icon name="sort-ascending" size={20} />{wish.sort && t(SORTS[wish.sort])}{sort}</span>}

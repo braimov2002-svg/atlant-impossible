@@ -1,14 +1,14 @@
 import { useState } from 'react';
+import { ApiError } from '../api';
 import { useApp, useMe, useT, type Theme } from '../context';
 import { useAction } from '../data';
 import { desktop, NEWEST, outdated } from '../desktop';
 import { settings } from '../i18n/settings';
 import { DeleteSheet, NameSheet, PasswordSheet } from '../profile/account';
 import { Group } from '../profile/group';
-import { langOf } from '../profile/latin';
 import { Address, Tell } from '../profile/tell';
-import { Btn, Choice, Icon, Page, Row, Rows } from '../ui/kit';
-import { useMedia } from '../ui/viewer';
+import { Btn, Choice, ErrorLine, Icon, Page, Row, Rows } from '../ui/kit';
+import { useMedia } from '../ui/media';
 import '../css/profile.css';
 
 /** Everybody finds their own language by its own name, written in its own letters. */
@@ -16,7 +16,7 @@ const LANGS = ([['uz', 'O‘zbekcha'], ['ru', 'Русский'], ['en', 'English
 const THEMES: Theme[] = ['auto', 'light', 'dark'];
 
 export default function Settings() {
-  const { lang, setLang, theme, setTheme, signOut } = useApp();
+  const { lang, setLang, theme, setTheme, online, signOut } = useApp();
   const me = useMe();
   const t = useT(settings);
   const slim = useMedia('(max-width: 899px)');
@@ -24,10 +24,16 @@ export default function Settings() {
   const out = useAction();
   const student = me.role === 'student';
   const close = () => setSheet(null);
+  const leave = () =>
+    out.run(async () => {
+      // Only the server ends a session: without it they would stay signed in on this device and not know.
+      if (!online) throw new ApiError('network', 0);
+      await signOut();
+    });
   return (
     <Page title={t('settings')} back={slim ? (student ? '/profile' : '/staff/more') : undefined}>
       <div className="stack g12">
-        <p className="answer" lang={langOf(me.name)}>{me.name}</p>
+        <p className="answer">{me.name}</p>
         <Address />
       </div>
       <div>
@@ -54,9 +60,10 @@ export default function Settings() {
         </Group>
         <Group title={t('leaving')}>
           <div className="cluster">
-            <Btn kind="line" icon="sign-out" busy={out.busy} onClick={() => void out.run(signOut)}>{t('sign_out')}</Btn>
+            <Btn kind="line" icon="sign-out" busy={out.busy} onClick={() => void leave()}>{t('sign_out')}</Btn>
             {student && <Btn kind="quiet" onClick={() => setSheet('delete')}>{t('delete')}</Btn>}
           </div>
+          <ErrorLine error={out.error} />
         </Group>
       </div>
       {sheet === 'name' && <NameSheet onClose={close} />}

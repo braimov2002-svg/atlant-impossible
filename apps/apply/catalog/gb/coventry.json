@@ -127,7 +127,14 @@
       ],
       "fields": [
         "engineering",
-        "business"
+        "business",
+        "it",
+        "health",
+        "design",
+        "law",
+        "social",
+        "media",
+        "sport"
       ],
       "majors": [
         "Civil Engineering BSc (Hons)",
@@ -136,7 +143,8 @@
       "tuition": null,
       "months": null,
       "fee": null,
-      "min_grade": 87.5, "min_scale": "5",
+      "min_grade": 87.5,
+      "min_scale": "5",
       "tests": [],
       "tests_required": null,
       "tests_note": null,
@@ -162,7 +170,7 @@
       "scholarship": null,
       "notes": {
         "uz": "1-kursga o'rta maxsus ta'lim diplomi (shahodatnoma: o'rtacha 5 balldan 4.5, asosiy fanlardan kamida 4) va tan olingan foundation kerak. Universitetda 2–3 yil o'qiganlarni 2-kursga yoki oxirgi kursga (top-up) olishlari mumkin. Ro'yxatdan o'tishdan oldin kamida 8 000 funt to'lanadi. UCAS: 2027-yil 13-yanvargacha kelgan arizalar teng ko'riladi, oxirgi kun 30-iyun. UCASsiz yo'l bormi, universitetdan so'rang. Viza uchun hisobda oyiga 1 203 funt (Londondan tashqarida, 9 oygacha: 10 827 funt) va to'lanmagan o'qish haqi ketma-ket 28 kun turishi kerak. gov.uk saytida summa har xil, tekshiring.",
-        "ru": "На 1 курс нужен диплом о среднем специальном образовании (шаходатнома), средний балл 4.5 из 5, не ниже 4 по профильным предметам, и признанный foundation. После 2–3 лет вуза могут взять на 2 курс или на последний (top-up). До зачисления платят не менее 8 000 фунтов. UCAS: заявки до 13 января 2027 года рассматривают на равных, последний день 30 июня. Можно ли подать без UCAS, спросите в вузе. Для визы на счёте 28 дней подряд должны лежать 1 203 фунта в месяц (вне Лондона, до 9 месяцев: 10 827 фунтов) и неоплаченная часть стоимости обучения. На страницах gov.uk суммы разные, проверьте.",
+        "ru": "На 1 курс нужен диплом о среднем специальном образовании (шаходатнома), средний балл 4.5 из 5, не ниже 4 по профильным предметам, и признанный foundation. После 2–3 лет вуза могут взять на 2 курс или на последний (top-up). До зачисления платят не менее 8 000 фунтов. UCAS: заявки до 13 января 2027 года рассматривают на равных, последний день 30 июня. Можно ли подать заявку без UCAS, спросите в вузе. Для визы на счёте 28 дней подряд должны лежать 1 203 фунта в месяц (вне Лондона, до 9 месяцев: 10 827 фунтов) и неоплаченная часть стоимости обучения. На страницах gov.uk суммы разные, проверьте.",
         "en": "Year 1 needs the specialised secondary diploma (shahodatnoma) with an average of 4.5 out of 5, at least 4 in key subjects, and a recognised foundation. After 2–3 years of university you may enter year 2 or the final year (top-up). At least 8,000 pounds is paid before enrolment. UCAS dates: 13 January 2027 for equal consideration, 30 June is the last day. Ask the university about other ways to apply. For the visa your account must hold 1,203 pounds a month (outside London, up to 9 months: 10,827 pounds) plus unpaid tuition for 28 days in a row. Gov.uk pages give different amounts, so check."
       },
       "confidence": "secondary"
@@ -180,7 +188,10 @@
       ],
       "fields": [
         "engineering",
-        "it"
+        "it",
+        "business",
+        "health",
+        "design"
       ],
       "majors": [
         "Artificial Intelligence and Human Factors MSc",
@@ -189,7 +200,8 @@
       "tuition": null,
       "months": null,
       "fee": null,
-      "min_grade": 75, "min_scale": "100",
+      "min_grade": 75,
+      "min_scale": "100",
       "tests": [
         {
           "test": "ielts",

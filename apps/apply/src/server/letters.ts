@@ -1,11 +1,12 @@
 // Letters from universities: those that came by mail (inbox.ts) and those our staff put
 // in (routes/letters.ts). The text is sealed like the documents. Who may read a letter
 // is decided by the caller.
+import { FILE_MAX } from '../shared/limits';
 import type { Status } from '../shared/status';
 import type { Letter, Person } from '../shared/types';
 import { openText, sealText } from './crypto';
 import { all, bad, parse, run, stmt, type Bindings, type P } from './db';
-import { dropFiles, MAX_BYTES, saveFile, type FileRow } from './files';
+import { dropFiles, saveFile, type FileRow } from './files';
 import { noticeStmt, type NewNotice } from './notices';
 
 export const MAX_FILES = 5;
@@ -13,7 +14,7 @@ export const MAX_FILES = 5;
  * All files of one letter together. On the free plan a request may ask the database 50
  * times, and a file takes one of them for every half megabyte.
  */
-export const MAX_TOGETHER = MAX_BYTES;
+export const MAX_TOGETHER = FILE_MAX;
 
 const about = (id: number) => `letter:${id}`;
 

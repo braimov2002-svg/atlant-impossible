@@ -1,0 +1,217 @@
+import { readFile } from 'node:fs/promises';
+import { pdf } from '../../scripts/people.mjs';
+
+const pdfFile = async (title, name = 'MALIKA KARIMOVA') => {
+  const f = pdf(title, name);
+  return { name: f.name, mimeType: f.type, buffer: Buffer.from(await f.arrayBuffer()) };
+};
+const day = (n) => new Date(Date.now() + n * 864e5 + 5 * 36e5).toISOString().slice(0, 10);
+const one = (p, id) => p.api('GET', `/applications/${id}`);
+const dialog = (p, title) => p.page.getByRole('dialog', { name: title });
+const inside = (p, title, button) => dialog(p, title).getByRole('button', { name: button, exact: true }).click();
+/** What the page answers. */
+const says = async (p, text) => {
+  await p.page.locator('.answer', { hasText: text }).waitFor();
+};
+const uploads = async (p, title, file) => {
+  await dialog(p, title).waitFor();
+  await p.page.locator('input[type=file]').first().setInputFiles(file);
+  await inside(p, title, 'Yuklash');
+  await p.sees('Hujjat yuklandi');
+};
+/** Our staff move an application on, step by step. */
+const moves = async (staff, id, ...steps) => {
+  for (const [status, more] of steps) await staff.api('POST', `/applications/${id}/status`, { status, ...more });
+};
+const atUni = [['preparing'], ['sent', { number: 'HS-27-0091', portal_url: 'https://example.edu/apply', portal_login: 'malika', portal_password: 'maxfiy-parol' }]];
+
+export default {
+  'the first application begins with a university': async (t) => {
+    const s = await t.student({ profile: true });
+    await s.open('/apps');
+    await s.sees('Hali ariza yo‘q');
+    await s.press('Universitet tanlash');
+    await s.at('/universities');
+  },
+
+  'a draft is filled paper by paper and sent with one press': async (t) => {
+    const s = await t.student({ profile: true });
+    const a = await t.application(s);
+    const { docs } = await one(s, a.id);
+    await s.open('/apps');
+    await says(s, '1 ta ariza sizni kutmoqda');
+    await s.press(new RegExp(a.name));
+    await s.at(`/apps/${a.id}`);
+    await says(s, new RegExp(`Yana ${docs.total}\\sta hujjat kerak`));
+    // The panel's button opens the first missing paper, and after it the next one is a press away.
+    await s.press(/^Yuklash Xorijga chiqish pasporti$/);
+    await uploads(s, 'Xorijga chiqish pasporti', await pdfFile('Passport'));
+    await says(s, new RegExp(`Yana ${docs.total - 1}\\sta hujjat kerak`));
+    await s.press('Keyingisi');
+    await s.page.getByRole('dialog').waitFor();
+    await s.page.keyboard.press('Escape');
+
+    await t.hands(s.api, a.id, s.person);
+    await s.open(`/apps/${a.id}`);
+    await says(s, 'Hammasi tayyor');
+    await s.press('Arizani yuborish');
+    await dialog(s, 'Arizani yuborasizmi?').getByText('KARIMOVA MALIKA').waitFor();
+    await inside(s, 'Arizani yuborasizmi?', 'Arizani yuborish');
+    await says(s, 'Arizangiz yuborildi');
+    t.check((await one(s, a.id)).status === 'submitted', 'it did not reach our staff');
+    // Coming back later.
+    await s.open(`/apps/${a.id}`);
+    await says(s, 'Arizangizni tekshiryapmiz');
+    await s.open('/apps');
+    await says(s, 'Hozir sizdan hech narsa kerak emas');
+    await s.page.getByRole('heading', { name: 'Navbat bizda' }).waitFor();
+  },
+
+  'when something has gone missing in the meantime, nothing is sent and the page says what': async (t) => {
+    t.allow(/409 POST/);
+    const s = await t.student({ profile: true });
+    const a = await t.application(s, { papers: true });
+    await s.open(`/apps/${a.id}`);
+    await s.press('Arizani yuborish');
+    await dialog(s, 'Arizani yuborasizmi?').waitFor();
+    const { documents } = await s.api('GET', '/documents');
+    await s.api('DELETE', `/documents/${documents.find((d) => d.type === 'passport').id}`);
+    await inside(s, 'Arizani yuborasizmi?', 'Arizani yuborish');
+    await s.sees('Ariza yuborilmadi');
+    await says(s, /Yana 1\sta hujjat kerak/);
+    t.check((await one(s, a.id)).status === 'draft', 'it was sent all the same');
+  },
+
+  'an application that came back is corrected and sent again': async (t) => {
+    const [s, staff] = [await t.student({ profile: true }), await t.member()];
+    const a = await t.application(s, { sent: true });
+    const { documents } = await s.api('GET', '/documents');
+    await staff.api('POST', `/documents/${documents.find((d) => d.type === 'passport').id}/review`, { status: 'rejected', reason: 'Pastki qatori ko‘rinmayapti' });
+    await s.open(`/apps/${a.id}`);
+    await says(s, /1\sta hujjatni almashtiring/);
+    await s.sees(/Pastki qatori ko‘rinmayapti/);
+    await s.press(/^Almashtirish Xorijga chiqish pasporti$/);
+    await uploads(s, 'Xorijga chiqish pasporti', await pdfFile('Passport 2'));
+    await says(s, 'Endi qayta yuboring');
+    await s.press('Qayta yuborish');
+    await inside(s, 'Arizani qayta yuborasizmi?', 'Qayta yuborish');
+    await says(s, 'Arizangiz yuborildi');
+  },
+
+  'a place is offered and accepted': async (t) => {
+    const [s, staff] = [await t.student({ profile: true }), await t.member()];
+    const a = await t.application(s, { sent: true });
+    await moves(staff, a.id, ...atUni, ['accepted', { offer_until: day(9) }]);
+    await s.open('/apps');
+    await s.sees('Taklifga javob bering');
+    await s.press(new RegExp(a.name));
+    await says(s, 'Qabul qilindingiz!');
+    await s.sees('9 kun qoldi');
+    await s.press('O‘rinni qabul qilaman');
+    await inside(s, 'O‘rinni qabul qilasizmi?', 'Hali o‘ylayman');
+    t.check((await one(s, a.id)).status === 'accepted', 'answered without a yes');
+    await s.press('O‘rinni qabul qilaman');
+    await inside(s, 'O‘rinni qabul qilasizmi?', 'Ha, qabul qilaman');
+    await says(s, 'O‘rin sizniki');
+    await s.sees('Universitet yo‘riqnomasini kuting');
+    await s.open('/apps');
+    await s.page.getByRole('heading', { name: 'O‘rningiz tasdiqlangan' }).waitFor();
+  },
+
+  'a place is turned down': async (t) => {
+    const [s, staff] = [await t.student({ profile: true }), await t.member()];
+    const a = await t.application(s, { sent: true });
+    await moves(staff, a.id, ...atUni, ['accepted', {}]);
+    await s.open(`/apps/${a.id}`);
+    await s.press('Voz kechaman');
+    await inside(s, 'Bu o‘rindan voz kechasizmi?', 'Ha, voz kechaman');
+    await says(s, 'Siz bu taklifdan voz kechgansiz');
+    await s.press('Yangi ariza boshlash');
+    await s.at(`/u/${a.slug}`);
+  },
+
+  'an interview goes into the calendar, and the portal shows its password only on a press': async (t) => {
+    const [s, staff] = [await t.student({ profile: true }), await t.member()];
+    const a = await t.application(s, { sent: true });
+    await moves(staff, a.id, ...atUni, ['interview', { interview_at: `${day(4)} 05:00:00`, interview_place: 'https://example.com/zoom' }]);
+    await s.open(`/apps/${a.id}`);
+    await says(s, /^Suhbat .*10:00$/);
+    await s.sees('Suhbatga kirish');
+    const [file] = await Promise.all([s.page.waitForEvent('download'), s.press('Taqvimga qo‘shish')]);
+    const text = await readFile(await file.path(), 'utf8');
+    t.check(file.suggestedFilename().endsWith('.ics') && text.includes(`DTSTART:${day(4).replaceAll('-', '')}T050000Z\r\n`) && text.includes('LOCATION:https://example.com/zoom'), `the calendar file is ${file.suggestedFilename()}:\n${text}`);
+    await s.seesNot('maxfiy-parol');
+    await s.press('Parol: Ko‘rsatish');
+    await s.sees('maxfiy-parol');
+    await s.press('Yashirish');
+    await s.seesNot('maxfiy-parol');
+  },
+
+  'a draft is changed, kept and at last deleted': async (t) => {
+    const s = await t.student({ profile: true });
+    const a = await t.application(s);
+    await s.open(`/apps/${a.id}`);
+    await s.press('Tahrirlash');
+    await s.type(/^Yo‘nalish/, 'Computer Science');
+    await s.type(/^Xodimimizga izoh/, 'Yotoqxona ham kerak');
+    await inside(s, 'Arizani o‘zgartirish', 'Saqlash');
+    await dialog(s, 'Arizani o‘zgartirish').waitFor({ state: 'detached' });
+    await s.open(`/apps/${a.id}`);
+    await s.sees('Yotoqxona ham kerak');
+    await s.sees('Computer Science');
+    await s.press('Yana');
+    await s.press('Qoralamani o‘chirish');
+    await inside(s, 'Qoralamani o‘chirasizmi?', 'Qolsin');
+    await s.press('Yana');
+    await s.press('Qoralamani o‘chirish');
+    await inside(s, 'Qoralamani o‘chirasizmi?', 'O‘chirish');
+    await s.at('/apps');
+    await s.sees('Hali ariza yo‘q');
+  },
+
+  'an application that was sent is withdrawn': async (t) => {
+    const s = await t.student({ profile: true });
+    const a = await t.application(s, { sent: true });
+    await s.open(`/apps/${a.id}`);
+    await s.press('Yana');
+    await s.press('Arizani bekor qilish');
+    await inside(s, 'Arizani bekor qilasizmi?', 'Ha, bekor qilinsin');
+    await says(s, 'Bu ariza bekor qilingan');
+    await s.open('/apps');
+    await says(s, 'Ochiq arizangiz yo‘q');
+    await s.sees('Yakunlangan arizalar: 1 ta');
+    await s.press(new RegExp(a.name));
+    await s.at(`/apps/${a.id}`);
+  },
+
+  'a question about an application is answered in the messages': async (t) => {
+    const [s, staff] = [await t.student({ profile: true }), await t.member('admin')];
+    const a = await t.application(s);
+    await s.open(`/apps/${a.id}`);
+    await s.press('Savol berish');
+    await dialog(s, 'Savol berish').getByLabel('Xabar yozing').fill('Apostil shart-mi?');
+    await inside(s, 'Savol berish', 'Yuborish');
+    await dialog(s, 'Savol berish').getByText('Apostil shart-mi?').waitFor();
+    await s.page.locator('.chat-msg.going').waitFor({ state: 'detached' });
+    const { student } = await s.api('GET', '/messages');
+    const { messages } = await staff.api('GET', `/messages?student=${student.id}`);
+    t.check(messages.at(-1).application_id === a.id, 'our staff do not see which application it is about');
+    await staff.api('POST', '/messages', { student_id: student.id, body: 'Ha, attestat uchun shart.' });
+    await s.open('/messages');
+    await s.sees('Ha, attestat uchun shart.');
+    await s.type('Xabar yozing', 'Rahmat!');
+    await s.press('Yuborish');
+    await s.sees('Rahmat!');
+    await s.press('Ariza haqida');
+    await s.at(`/apps/${a.id}`);
+  },
+
+  'an application that is not there leads back to the list': async (t) => {
+    t.allow(/404 GET/);
+    const s = await t.student({ profile: true });
+    await s.open('/apps/999999');
+    await s.sees('Bu ariza topilmadi');
+    await s.press('Arizalarni ko‘rish');
+    await s.at('/apps');
+  },
+};

@@ -1,9 +1,9 @@
 // Files: checked by their first bytes, encrypted part by part, kept in the database
 // until R2 is switched on.
+import { FILE_MAX } from '../shared/limits';
 import { bad, first, run, text, type Bindings } from './db';
 import { canSeal, fromHex, open, seal, toHex } from './crypto';
 
-export const MAX_BYTES = 10 * 1024 * 1024;
 const PART = 512 * 1024;
 /** The free database holds 500 MB. Files leave the last part of it to everything else: signing in, messages, sending. */
 const FULL = 420 * 1024 * 1024;
@@ -39,7 +39,7 @@ const r2Key = (id: number, seq: number) => `files/${id}/${seq}`;
 export async function saveFile(env: Bindings, o: { studentId: number; by: number | null; name: string; bytes: Bytes }): Promise<number> {
   if (!canSeal(env)) bad('storage_off', 503);
   if (!o.bytes.length) bad('file_empty');
-  if (o.bytes.length > MAX_BYTES) bad('file_big', 413);
+  if (o.bytes.length > FILE_MAX) bad('file_big', 413);
   const mime = sniff(o.bytes);
   if (!mime) return bad('file_type');
   // The name always ends with what the file really is.
@@ -151,6 +151,6 @@ export async function formFile(form: FormData, field = 'file'): Promise<{ name: 
   const f = form.get(field) as unknown;
   if (!(f instanceof File)) return bad(`required:${field}`);
   // Refuse before reading it into memory.
-  if (f.size > MAX_BYTES) bad('file_big', 413);
+  if (f.size > FILE_MAX) bad('file_big', 413);
   return { name: f.name, bytes: new Uint8Array(await f.arrayBuffer()) };
 }

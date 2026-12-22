@@ -57,7 +57,7 @@ export const settings = dict({
   delete_final: ["Buni ortga qaytarib bo'lmaydi.", 'Отменить это будет нельзя.', 'This cannot be undone.'],
   delete_apps: ["Tugallanmagan {n} ta arizangiz ustida ishlashni to'xtatamiz.", 'Мы прекратим работу над {n} {n:незавершённой заявкой|незавершёнными заявками|незавершёнными заявками}.', 'We stop working on your {n} unfinished {n:application|applications}.'],
   goes: ["Darhol o'chadi", 'Удаляется сразу', 'Erased at once'],
-  goes_text: ['Profil, hujjatlar, xatlar, yozishmalar va hisobning o\'zi.', 'Профиль, документы, письма, переписка и сам аккаунт.', 'Your profile, documents, letters, messages and the account itself.'],
+  goes_text: ["Profil, hujjatlar, xatlar, yozishmalar va hisobning o'zi.", 'Профиль, документы, письма, переписка и сам аккаунт.', 'Your profile, documents, letters, messages and the account itself.'],
   stays: ['Qoladi', 'Остаётся', 'What stays'],
   stays_text: ["Bizda statistika: qaysi universitet, qachon va natijasi. Unda siz haqingizda hech narsa yo'q. Universitetga yuborilgan hujjatlarni qaytarib ololmaymiz.", 'У нас статистика: какой университет, когда и чем закончилось. О вас в ней ничего нет. Документы, уже отправленные в университет, мы вернуть не можем.', 'Our statistics: which university, when and how it ended, with nothing about you. We cannot take back papers already sent to a university.'],
   type_password: ['Tasdiqlash uchun parolingizni yozing', 'Для подтверждения введите пароль', 'Type your password to confirm'],

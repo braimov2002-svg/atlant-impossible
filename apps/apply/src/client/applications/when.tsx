@@ -1,0 +1,82 @@
+// The day that matters to an application now, in the same words in the list and on its own page.
+import { daysBetween, tashkentToday } from '../../shared/dates';
+import type { AppDetail, AppRow } from '../../shared/types';
+import { useFmt, useT } from '../context';
+import { applications } from '../i18n/applications';
+import { Icon } from '../ui/kit';
+
+type Key = keyof typeof applications;
+export interface When {
+  /** Null while nobody knows it. */
+  day: string | null;
+  /** «31-dekabrgacha»; once the day has passed, what it was: «Yuborish muddati 31-dekabr edi» */
+  text: string;
+  /** The same where the words around it say what has passed: «31-dekabr edi» */
+  short: string;
+  /** «9 kun qoldi», «bugun», «3 soat qoldi»; empty without a day. */
+  left: string;
+  /** soon: little time is left; late: the student's day has passed; slow: somebody else's has. */
+  tone: '' | 'soon' | 'late' | 'slow';
+}
+
+const HOUR = 3600_000;
+/** A server moment in milliseconds. */
+export const msOf = (at: string) => Date.parse(`${at.replace(' ', 'T')}Z`);
+/** Nobody knows how long an interview takes: for three hours after its start it may still be going on. */
+export const isOver = (a: Pick<AppRow, 'interview_at'>) => !!a.interview_at && msOf(a.interview_at) + 3 * HOUR < Date.now();
+/** The university had it before it came back: our own last day means nothing any more. */
+export const wasSent = (a: Pick<AppRow, 'line'>) => a.line.some((s) => s.key === 'sent' && s.state === 'done');
+/** The day by which we do our part. */
+export const dueOf = (a: Pick<AppRow, 'line'>) => a.line.find((s) => s.state === 'now')?.due?.slice(0, 10) ?? null;
+/** Whom everybody waits for: after an interview the university's word, after a closed intake its next one. */
+export const turnOf = (a: AppRow & Partial<Pick<AppDetail, 'intakes'>>) => ((a.status === 'interview' && isOver(a)) || (a.shut === 'closed' && a.intakes && !a.intakes.length) ? 'university' : a.turn);
+
+export function useWhen() {
+  const t = useT(applications);
+  const f = useFmt();
+  const today = tashkentToday();
+  return (a: AppRow): When | null => {
+    const mine = turnOf(a) === 'student';
+    const say = (day: string | null, late: Key, none: Key = 'd_none', ahead: Key = 'until'): When => {
+      const past = !!day && day < today;
+      const [text, short] = [late, 'was' as const].map((k) => t(!day ? none : past ? k : ahead, { day: f.day(day) }));
+      return { day, text, short, left: day ? f.until(day) : '', tone: past ? (mine ? 'late' : 'slow') : day && mine && daysBetween(today, day) <= 7 ? 'soon' : '' };
+    };
+    switch (a.status) {
+      case 'draft':
+      case 'fix':
+        if (a.shut) return null;
+        if (wasSent(a)) return { day: null, text: t('d_soon'), short: t('d_soon'), left: '', tone: 'soon' };
+        return say(a.send_by, 'd_send_late', 'd_none', a.close_sure ? 'until' : 'until_about');
+      case 'submitted': return say(dueOf(a), 'd_check_late');
+      case 'preparing': return say(dueOf(a), 'd_submit_late');
+      case 'interview': {
+        if (!a.interview_at) return say(null, 'd_interview_was', 'd_interview_none');
+        const at = msOf(a.interview_at);
+        const day = tashkentToday(new Date(at));
+        const min = Math.ceil((at - Date.now()) / 60_000);
+        const short = f.moment(a.interview_at);
+        if (isOver(a)) return { day, text: t('d_interview_was', { day: short }), short, left: f.until(day), tone: '' };
+        const left = min <= 0 ? t('now') : day > today ? f.until(day) : min < 60 ? t('minutes_left', { n: min }) : t('hours_left', { n: Math.floor(min / 60) });
+        return { day, text: short, short, left, tone: daysBetween(today, day) <= 7 ? 'soon' : '' };
+      }
+      case 'accepted': return say(a.offer_until, 'd_offer_late');
+      case 'sent':
+      case 'mailed':
+      case 'review':
+      case 'waitlist': return say(a.expected_on, 'd_answer_late', 'd_answer_none', 'around');
+      default: return null;
+    }
+  };
+}
+
+const ICON = { soon: 'clock-countdown', late: 'warning-circle/fill', slow: 'hourglass-medium' } as const;
+/** «31-dekabrgacha, 9 kun qoldi» */
+export function Day({ when }: { when: When }) {
+  return (
+    <span className={`ap-day ${when.tone}`}>
+      {when.tone && <Icon name={ICON[when.tone]} size={18} />}
+      <span>{when.text}{when.left && <>, <span className="nowrap">{when.left}</span></>}</span>
+    </span>
+  );
+}

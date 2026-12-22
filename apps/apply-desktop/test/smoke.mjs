@@ -80,20 +80,24 @@ try {
   await page.waitForURL(`${SITE}/two`);
   step('other sites open in the browser, our pages in the window');
 
-  await app.evaluate(({ app: a }) => a.emit('second-instance', {}, ['x', 'atlant-apply://login?code=stranger']));
+  const link = (l) => app.evaluate(({ app: a }, x) => a.emit('second-instance', {}, ['x', x]), l);
+  for (const l of ['atlant-apply://login?code=stranger', 'atlant-apply://login?error=google_failed']) await link(l);
   await page.waitForTimeout(300);
   assert.equal(page.url(), `${SITE}/two`);
   await page.evaluate(() => window.atlantApply.google('/apps'));
   await until('the browser for Google', async () => (await opened(app)).length === 3);
   const google = new URL((await opened(app))[2]);
   assert.equal(google.origin + google.pathname, `${SITE}/api/auth/google/start`);
-  assert.equal(google.searchParams.get('next'), '/apps');
-  await app.evaluate(({ app: a }) => a.emit('second-instance', {}, ['x', 'atlant-apply://login?code=c0de']));
+  assert.deepEqual([...google.searchParams.keys()], ['desktop', 'lang']);
+  await link('atlant-apply://login?error=google_denied');
+  await page.waitForURL(`${SITE}/login?error=google_denied&next=%2Fapps`);
+  await link('atlant-apply://login?code=c0de');
   await page.waitForURL(`${SITE}/signed-in`);
   const back = new URL(asked.find((u) => u.startsWith('/api/auth/desktop')), SITE).searchParams;
   assert.equal(back.get('code'), 'c0de');
+  assert.equal(back.get('next'), '/apps');
   assert.equal(createHash('sha256').update(back.get('verifier')).digest('base64url'), google.searchParams.get('desktop'));
-  step('Google sign-in: the secret stays here, a stranger’s link does nothing');
+  step('Google sign-in: the secret stays here, a refusal is told, a stranger’s link does nothing');
 
   const menu = () => app.evaluate(({ Menu, nativeTheme }) => [nativeTheme.themeSource, ...Menu.getApplicationMenu().items.map((i) => i.label)]);
   await page.evaluate(() => window.atlantApply.look({ lang: 'ru', theme: 'dark' }));

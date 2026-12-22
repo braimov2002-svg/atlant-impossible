@@ -31,9 +31,10 @@ export async function forgetShared(keys?: string[]) {
 
 const isPicture = (x: Came) => x.file.type.startsWith('image/');
 
-export function Arrived({ came, docs, open, today, onNeed, onPick, onAdd, onClose }: {
+export function Arrived({ came, docs, items, open, today, onNeed, onPick, onAdd, onClose }: {
   came: Came[];
   docs: DocInfo[];
+  items: Needed[];
   open: Needed[];
   today: string;
   onNeed: (i: Needed, files: Came[]) => void;
@@ -53,12 +54,12 @@ export function Arrived({ came, docs, open, today, onNeed, onPick, onAdd, onClos
   const words = (x: Came) => <><Thumb file={x.file} /><span className="row-main"><span className="row-title">{x.file.name}</span><span className="row-sub">{f.size(x.file.size)}</span></span></>;
   return (
     <Which
-      title={t('arrived')} docs={docs} open={open} today={today} wait={!chosen.length} onClose={onClose}
+      title={t('arrived')} docs={docs} items={items} open={open} today={today} wait={!chosen.length} onClose={onClose}
       onPick={(type, part) => onPick(type, part, chosen)} onNeed={(i) => onNeed(i, chosen)}
       head={came.length === 1 ? <div className="row pa-came">{words(came[0])}</div> : (
         <section className="stack g8">
           <p>{t('arrived_pages')}</p>
-          <div className="rows">{came.map((x) => <label key={x.key} className="row pa-came"><input type="checkbox" checked={on.includes(x.key)} onChange={() => flip(x)} />{words(x)}</label>)}</div>
+          <div className="rows">{came.map((x) => <label key={x.key} className="row tick pa-came"><input type="checkbox" checked={on.includes(x.key)} onChange={() => flip(x)} />{words(x)}</label>)}</div>
           {!chosen.length && <p className="field-error" role="alert"><Icon name="warning-circle/fill" size={18} />{t('arrived_tick')}</p>}
         </section>
       )}

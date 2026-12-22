@@ -4,10 +4,10 @@ import type { AppRow, Needed } from '../../shared/types';
 import { useFmt, useT } from '../context';
 import { papers } from '../i18n/papers';
 import { Link, useRoute } from '../router';
-import { DOC_ICON, DocState, useDocName } from '../ui/docs';
+import { DOC_ICON, DocState, useDocName, useExams } from '../ui/docs';
 import { Btn, Fold, Icon, Row, Rows, Section } from '../ui/kit';
 import { Tile } from '../ui/tile';
-import { isBroken, isMust, isOpen, keyOf, lineOf, soonest, split, type Plan, type Stop } from './plan';
+import { isBroken, isMust, isWanted, keyOf, lineOf, soonest, split, type Plan, type Stop } from './plan';
 
 interface Acts {
   apps: AppRow[];
@@ -66,7 +66,7 @@ export function NeededList({ plan, bare, ...acts }: { plan: Plan; bare?: boolean
           ) : <Stops fix={fix} stops={stops} {...acts} />}
         </Section>
       ) : stops.length > 1 && <Section title={t('ready_apps')}><Apps stops={stops} all={stops} {...acts} /></Section>}
-      {later.length > 0 && <Section title={t('later')}><p className="muted">{t('later_text')}</p><Lines items={later} {...acts} /></Section>}
+      {later.length > 0 && <Section title={t('later')}>{stops.length > 0 && <p className="muted">{t('later_text')}</p>}<Lines items={later} {...acts} /></Section>}
       {(extra.length > 0 || staff.length > 0) && (
         <div>
           {extra.length > 0 && <Fold title={t('extra', { n: extra.length })}><p className="muted">{t('extra_text')}</p><Lines items={extra} {...acts} /></Fold>}
@@ -173,6 +173,7 @@ function Line({ i, part, stop, apps, today, next, onUpload }: { i: Needed; part:
   const t = useT(papers);
   const f = useFmt();
   const name = useNeedName();
+  const exams = useExams();
   const due = useDue(apps, today);
   const doc = useDocLink();
   const here = i.for.find((x) => x.from.id === stop);
@@ -180,10 +181,10 @@ function Line({ i, part, stop, apps, today, next, onUpload }: { i: Needed; part:
   const others = unisOf(i.for).filter((u) => u.id !== from?.university.id);
   // Several universities may say different things: all of it stands in the upload sheet.
   const said = f.text((here ?? (i.type === 'other' || i.for.length === 1 ? i.for[0] : undefined))?.note);
-  const note = i.type === 'other' ? split(said)[1] : said;
+  const note = i.type === 'other' ? split(said)[1] : said || (i.tests && i.tests.length > 1 && exams(i.tests));
   const first = next && keyOf(next) === keyOf(i);
   const broken = isBroken(i);
-  const wanted = isOpen(i) || i.state === 'optional';
+  const wanted = isWanted(i);
   const also = t('also', { list: others.map((u) => u.name).join(', ') });
   return (
     <div role="listitem" className={`row pa-row ${part ? 'pa-part' : ''}`}>
@@ -239,7 +240,7 @@ export function Asked({ i }: { i: Needed }) {
         {silent.length > 0 && <li>{silent.map((x) => x.uni.name).join(', ')}</li>}
       </ul>
       {i.usual && <p className="muted">{t('usual')}</p>}
-      {i.original && <p className="pa-original"><Icon name="envelope-simple" /><span>{t('original')}</span></p>}
+      {(i.original || i.after) && <p className="pa-original"><Icon name="envelope-simple" /><span>{t(i.original ? 'original' : 'after')}</span></p>}
     </section>
   );
 }

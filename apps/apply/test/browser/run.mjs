@@ -1,6 +1,6 @@
 // Walks through the app like a person: a real browser, on a phone and on a computer.
 //   node apps/apply/scripts/demo.mjs --port 8790 --web 5174 --dir <folder> --fresh     (leave it running)
-//   node apps/apply/test/browser/run.mjs --web 5174 [--only docs,login] [--size phone,desktop] [--jobs 2] [--shots <folder>]
+//   node apps/apply/test/browser/run.mjs --web 5174 [--only papers,account] [--flow "a forgotten password"] [--size phone,desktop] [--jobs 2] [--shots <folder>]
 // Every *.flow.mjs here gives { 'what somebody does': async (t) => { … } }. A flow makes the
 // people it needs (t.student()), so it may run again and again, next to others.
 // It also fails when a page throws, writes an error into the console, is refused something
@@ -17,6 +17,7 @@ const args = process.argv.slice(2);
 const opt = (name, other) => (args.includes(`--${name}`) ? args[args.indexOf(`--${name}`) + 1] : other);
 const web = `http://127.0.0.1:${opt('web', '5173')}`;
 const only = opt('only', '').split(',').filter(Boolean);
+const named = opt('flow', '');
 const sizes = opt('size', 'phone,desktop').split(',');
 const shots = opt('shots', '');
 const SIZES = { phone: [390, 844], small: [360, 640], tablet: [820, 1180], desktop: [1440, 900] };
@@ -41,7 +42,8 @@ function tools(size, trouble) {
       viewport: { width, height }, hasTouch: phone, isMobile: phone, permissions: ['clipboard-read', 'clipboard-write'],
       extraHTTPHeaders: { 'cf-connecting-ip': `10.${(n >> 16) & 255}.${(n >> 8) & 255}.${n & 255}` },
     });
-    await ctx.addInitScript((l) => localStorage.getItem('apply_lang') ?? localStorage.setItem('apply_lang', l), lang);
+    // Not in frames without a storage of their own (letters).
+    await ctx.addInitScript((l) => { try { localStorage.getItem('apply_lang') ?? localStorage.setItem('apply_lang', l); } catch { /* fine */ } }, lang);
     ctx.setDefaultTimeout(10_000);
     const page = await ctx.newPage();
     const say = (what) => !allowed.some((a) => a.test(what)) && trouble.push(`${name}: ${what}`);
@@ -104,11 +106,13 @@ function tools(size, trouble) {
       if (profile) await p.api('PATCH', '/profile', profileOf(surname, given, profile === true ? {} : profile));
       return p;
     },
-    /** One of the demo's own staff. */
+    /** One of the demo's own staff, who has agreed to the terms. */
     async member(role = 'staff', lang = 'uz') {
       const p = await browserOf(role, lang);
       p.email = { staff: 'xodim@example.com', other: 'xodim2@example.com', admin: 'admin@example.com' }[role];
       await p.api('POST', '/auth/login', { email: p.email, password: PASSWORD });
+      await p.api('POST', '/auth/consent', {});
+      await p.api('POST', '/auth/me', { lang });
       return p;
     },
     /** An application of this student at the first open university; `sent`: with all papers, handed in. */
@@ -128,7 +132,7 @@ for (const file of readdirSync(here).filter((f) => f.endsWith('.flow.mjs')).sort
   const area = file.replace('.flow.mjs', '');
   if (only.length && !only.includes(area)) continue;
   const all = (await import(pathToFileURL(join(here, file)))).default;
-  for (const size of sizes) for (const [name, run] of Object.entries(all)) flows.push({ area, name, run, size });
+  for (const size of sizes) for (const [name, run] of Object.entries(all)) if (name.includes(named)) flows.push({ area, name, run, size });
 }
 
 let failed = 0;

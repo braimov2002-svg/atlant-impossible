@@ -1,5 +1,6 @@
 // «What became of the universities I asked for?» – and a place to ask for another one.
 import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { REQUESTS_MAX } from '../../shared/limits';
 import { COUNTRIES, type Country } from '../../shared/names';
 import { findUniversities, fold } from '../../shared/search';
 import type { CatalogUniversity, UniRequest } from '../../shared/types';
@@ -16,8 +17,6 @@ import { Banner, Btn, ErrorLine, Icon, Input, Page, Rows, Select, Show, TextArea
 import { Tile } from '../ui/tile';
 import '../css/places.css';
 
-/** As many may wait at a time as the server takes. */
-const MAX_OPEN = 10;
 const BLANK = { name: '', country: '', note: '' };
 
 export default function Requests() {
@@ -30,8 +29,8 @@ export default function Requests() {
   const [wish, setWish] = useState({ ...BLANK, name: asked ?? '' });
   const [writing, setWriting] = useState(asked !== null);
   const waiting = q.data?.requests.filter((r) => r.status === 'open') ?? [];
-  const full = waiting.length >= MAX_OPEN;
-  const beside = wide && !full && !!q.data?.requests.length;
+  const full = waiting.length >= REQUESTS_MAX;
+  const beside = wide && !!q.data?.requests.length;
 
   const close = () => {
     setWriting(false);
@@ -47,14 +46,14 @@ export default function Requests() {
     />
   );
   return (
-    <Page title={t('my_requests')} back="/universities" aside={beside && <section className="panel stack"><h2 className="h2">{t('end_btn')}</h2>{form}</section>}>
+    <Page title={t('my_requests')} back="/universities" aside={beside && <section className="panel stack"><h2 className="h2">{t('end_btn')}</h2>{full ? <p>{t('r_full', { n: REQUESTS_MAX })}</p> : form}</section>}>
       <Show q={q} lines={6}>
         {({ requests }) => (
           <>
             <section className="pl-answer">
               <h2 className="answer">{waiting.length ? t('r_waiting', { n: waiting.length }) : t(requests.length ? 'r_answered' : 'r_none')}</h2>
               {(waiting.length > 0 || !requests.length) && <p className="lead">{t(waiting.length ? 'r_waiting_text' : 'r_none_text')}</p>}
-              {full ? <Banner>{t('r_full', { n: MAX_OPEN })}</Banner> : requests.length > 0 && !beside && <Btn size="l" onClick={() => setWriting(true)}>{t('end_btn')}</Btn>}
+              {!beside && (full ? <Banner>{t('r_full', { n: REQUESTS_MAX })}</Banner> : requests.length > 0 && <Btn size="l" onClick={() => setWriting(true)}>{t('end_btn')}</Btn>)}
             </section>
             {requests.length ? <Rows label={t('my_requests')}>{requests.map((r) => <Request key={r.id} r={r} />)}</Rows> : <div className="pl-first">{form}</div>}
             {writing && !full && !beside && requests.length > 0 && <Sheet title={t('end_btn')} onClose={close}>{form}</Sheet>}
@@ -66,7 +65,7 @@ export default function Requests() {
 }
 
 const Links = ({ say, list }: { say: string; list: CatalogUniversity[] }) => (
-  <p>{say} {list.map((u, i) => <span key={u.id}>{i > 0 && ', '}<Link className="link" to={`/u/${u.slug}`}>{u.name}</Link></span>)}</p>
+  <p>{say} {list.map((u, i) => <span key={u.id}>{i > 0 && ', '}<Link className="link pl-tap" to={`/u/${u.slug}`}>{u.name}</Link></span>)}</p>
 );
 
 function Request({ r }: { r: UniRequest }) {
@@ -101,14 +100,14 @@ function Request({ r }: { r: UniRequest }) {
       <div className="pl-who">
         <b className="row-title">{r.name}</b>
         <span className="row-sub">{line([where, t('r_asked_on', { day: f.day(r.created_at) })])}</span>
+        {r.note && <p className="small pl-note">{r.note}</p>}
       </div>
       <div className="pl-wish-end">
         <span className={`pl-wish-state ${r.status}`}><Icon name={icon[r.status]} size={20} />{t(state[r.status])}</span>
         {r.status === 'open' && <Btn kind="quiet" size="s" busy={act.busy} onClick={takeBack}>{t('r_back')}</Btn>}
       </div>
-      {(r.note || r.answer || here.length > 0) && (
+      {(r.answer || here.length > 0) && (
         <div className="pl-wish-text">
-          {r.note && <p className="small muted">{r.note}</p>}
           {here.length > 0 && <Links say={t('r_here')} list={here} />}
           {r.answer && <p><b>{t('r_answer')}:</b> {r.answer}</p>}
           {u && <Btn kind="line" size="s" to={`/u/${u.slug}`}>{t('r_see')}</Btn>}
@@ -151,7 +150,7 @@ function Ask({ wish, onChange, waiting, focus, onSent }: { wish: typeof BLANK; o
   return (
     <form ref={ref} className="stack" onSubmit={send} noValidate>
       <div className="stack g8">
-        <Input label={t('r_name')} hint={t('r_name_hint')} error={wrong && t(wrong)} value={wish.name} onChange={(v) => set({ name: v })} maxLength={120} autoComplete="off" />
+        <Input label={t('r_name')} hint={t('r_name_hint')} error={wrong && t(wrong)} value={wish.name} onChange={(v) => set({ name: v })} maxLength={120} autoComplete="off" data-first />
         {near.length > 0 && <div role="status"><Links say={t('r_near')} list={near} /></div>}
       </div>
       <Select label={t('country')} optional empty={t('r_no_country')} options={Object.keys(COUNTRIES).map((c) => ({ value: c, label: f.country(c as Country) }))} value={wish.country} onChange={(country) => set({ country })} />

@@ -123,7 +123,18 @@
         "en"
       ],
       "fields": [
-        "health"
+        "business",
+        "it",
+        "engineering",
+        "science",
+        "health",
+        "humanities",
+        "social",
+        "law",
+        "education",
+        "design",
+        "media",
+        "sport"
       ],
       "tuition": null,
       "months": null,
@@ -167,13 +178,10 @@
       },
       "notes": {
         "uz": "1-kursga akademik litsey diplomi (o'rtacha 5 dan 4.0) yoki kollej diplomi (4.0 yoki kamida 60%) va maktab matematikasidan ijobiy baho kerak. Oddiy attestat bilan avval foundation o'qiladi. Ro'yxatdan o'tishdan oldin 5 000 funt depozit to'lanadi (ayrim davlatlarga ko'proq bo'lishi mumkin). UCAS: 2027-yil 13-yanvargacha kelgan arizalar teng ko'riladi, oxirgi kun 30-iyun. UCASsiz yo'l bormi, universitetdan so'rang. Viza uchun hisobda oyiga 1 203 funt (Londondan tashqarida, 9 oygacha: 10 827 funt) va to'lanmagan o'qish haqi ketma-ket 28 kun turishi kerak. gov.uk saytida summa har xil, tekshiring.",
-        "ru": "На 1 курс нужен диплом академического лицея (средний балл 4.0 из 5) или колледжа (4.0 или не ниже 60%) и зачёт по школьной математике. С обычным аттестатом сначала идут на foundation. До регистрации платят депозит 5 000 фунтов (для некоторых стран может быть больше). UCAS: заявки до 13 января 2027 года рассматривают на равных, последний день 30 июня. Можно ли подать без UCAS, спросите в вузе. Для визы на счёте 28 дней подряд должны лежать 1 203 фунта в месяц (вне Лондона, до 9 месяцев: 10 827 фунтов) и неоплаченная часть стоимости обучения. На страницах gov.uk суммы разные, проверьте.",
+        "ru": "На 1 курс нужен диплом академического лицея (средний балл 4.0 из 5) или колледжа (4.0 или не ниже 60%) и зачёт по школьной математике. С обычным аттестатом сначала идут на foundation. До регистрации платят депозит 5 000 фунтов (для некоторых стран может быть больше). UCAS: заявки до 13 января 2027 года рассматривают на равных, последний день 30 июня. Можно ли подать заявку без UCAS, спросите в вузе. Для визы на счёте 28 дней подряд должны лежать 1 203 фунта в месяц (вне Лондона, до 9 месяцев: 10 827 фунтов) и неоплаченная часть стоимости обучения. На страницах gov.uk суммы разные, проверьте.",
         "en": "Year 1 needs an academic lyceum diploma (average 4.0 out of 5) or a college diploma (4.0 or at least 60%), plus a pass in school maths. With an ordinary certificate you take the foundation first. A 5,000-pound deposit (may be higher for some countries) is paid before registration. UCAS dates: 13 January 2027 for equal consideration, 30 June is the last day. Ask the university about other ways to apply. For the visa your account must hold 1,203 pounds a month (outside London, up to 9 months: 10,827 pounds) plus unpaid tuition for 28 days in a row. Gov.uk pages give different amounts, so check."
       },
-      "confidence": "secondary",
-      "majors": [
-        "Physiotherapy BSc (Hons)"
-      ]
+      "confidence": "secondary"
     },
     {
       "code": "master-en",
@@ -187,7 +195,16 @@
         "en"
       ],
       "fields": [
-        "social"
+        "business",
+        "it",
+        "engineering",
+        "science",
+        "health",
+        "social",
+        "law",
+        "education",
+        "design",
+        "media"
       ],
       "tuition": null,
       "months": null,
@@ -226,10 +243,7 @@
         "ru": "Принимают диплом бакалавра, специалиста или магистра, нужный процент зависит от программы. До регистрации платят депозит 5 000 фунтов (для некоторых стран может быть больше). Для визы на счёте 28 дней подряд должны лежать 1 203 фунта в месяц (вне Лондона, до 9 месяцев: 10 827 фунтов) и неоплаченная часть стоимости обучения. На страницах gov.uk суммы разные, проверьте.",
         "en": "A bachelor's, specialist or master's diploma is accepted; the percentage needed depends on the course. A 5,000-pound deposit (may be higher for some countries) is paid before registration. For the visa your account must hold 1,203 pounds a month (outside London, up to 9 months: 10,827 pounds) plus unpaid tuition for 28 days in a row. Gov.uk pages give different amounts, so check."
       },
-      "confidence": "secondary",
-      "majors": [
-        "Social Work MSc"
-      ]
+      "confidence": "secondary"
     }
   ]
 }

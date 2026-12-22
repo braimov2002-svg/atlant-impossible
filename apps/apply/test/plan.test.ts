@@ -1,23 +1,29 @@
 import { describe, expect, it } from 'vitest';
-import { keyOf, lineOf, planOf, type Known } from '../src/client/papers/plan';
+import { appOf, keyOf, lineOf, ownAbout, planOf, type Known } from '../src/client/papers/plan';
 import type { DocNeed } from '../src/shared/catalog';
-import { matchNeeds, mergeItems, needsOf } from '../src/shared/checklist';
-import type { DocType } from '../src/shared/names';
+import { matchNeeds, mergeItems, needsOf, placeOf } from '../src/shared/checklist';
+import type { DocType, TestKey } from '../src/shared/names';
 import { emptyProfile } from '../src/shared/profile';
 import type { AppRow, DocInfo } from '../src/shared/types';
 
 const TODAY = '2026-12-22';
-interface Asks { uni: string; by?: string | null; closes?: string; docs: DocNeed[] }
-const doc = (id: number, type: DocType, more: Partial<DocInfo> = {}) => ({ id, type, part: 'main', lang: '', title: '', status: 'uploaded', reason: '', expires_on: null, ...more }) as DocInfo;
+interface Asks { uni: string; by?: string | null; closes?: string; docs: DocNeed[]; tests?: TestKey[] }
+const doc = (id: number, type: DocType, more: Partial<DocInfo> = {}) => ({ id, type, part: 'main', lang: '', about: '', title: '', status: 'uploaded', reason: '', expires_on: null, ...more }) as DocInfo;
+
+const idOf = (uni: string) => [...uni].reduce((n, c) => n * 31 + c.charCodeAt(0), 7);
+const about = (uni: string, type: DocType) => `${placeOf(idOf(uni), 'x')}:${type}:main`;
 
 /** The page's plan for applications that ask for exactly these papers, as the server would merge them. */
 function plan(asks: Asks[], docs: DocInfo[] = []) {
   const profile = emptyProfile();
-  const from = asks.map((a, i) => ({ id: i + 1, university: { id: [...a.uni].reduce((n, c) => n * 31 + c.charCodeAt(0), 7), name: a.uni, slug: a.uni.toLowerCase() }, send_by: a.by ?? null }) as unknown as Known['needed'][number]['for'][number]['from']);
+  const from = asks.map((a, i) => ({ id: i + 1, university: { id: idOf(a.uni), name: a.uni, slug: a.uni.toLowerCase() }, send_by: a.by ?? null }) as unknown as Known['needed'][number]['for'][number]['from']);
   const basics: DocNeed[] = (['passport', 'school_diploma', 'school_transcript'] as const).map((type) => ({ type, required: false }));
   const needed = mergeItems(asks.map((a, i) => ({
     from: from[i],
-    items: matchNeeds(needsOf({ docs: [...a.docs, ...basics], level: 'bachelor', tests: [], tests_required: false }, profile), docs, TODAY),
+    items: matchNeeds(
+      needsOf({ docs: [...a.docs, ...basics], level: 'bachelor', tests: (a.tests ?? []).map((test) => ({ test, min: 1 })), tests_required: !!a.tests }, profile),
+      docs, TODAY, { place: placeOf(idOf(a.uni), 'x') },
+    ),
   })));
   // The server says whether a draft can still go anywhere.
   const apps = asks.map((a, i) => ({ ...from[i], status: 'draft', turn: 'student', close_on: a.closes ?? null, close_sure: true, ...(a.closes && a.closes < TODAY ? { shut: 'closed' } : {}) }) as unknown as AppRow);
@@ -52,18 +58,31 @@ describe('the order in which papers are asked for', () => {
   });
 
   it('never waits now for a paper that every application still asking for it can do without', () => {
-    const other = (uz: string, required: boolean): DocNeed => ({ type: 'other', required, note: { uz } });
-    // One must have its own form; the other one only takes a licence if there is one.
-    const p = plan([{ uni: 'Must', by: '2027-01-08', docs: [other('Forma.', true)] }, { uni: 'May', by: '2027-02-08', docs: [other('Litsenziya.', false)] }], [doc(1, 'other', { title: 'Forma' })]);
+    // The one that insists on it has closed its doors.
+    const p = plan([{ uni: 'Must', closes: '2026-12-10', docs: [{ type: 'cv', required: true }] }, { uni: 'May', by: '2027-02-08', docs: [{ type: 'cv', required: false }] }]);
     expect(p.open).toEqual([]);
-    expect(p.stops.map((s) => s.left)).toEqual([0, 0]);
-    expect(p.later.map((i) => i.note?.uz)).toEqual(['Litsenziya.']);
+    expect(p.stops.map((s) => [s.university.name, s.left])).toEqual([['May', 0]]);
+    expect(p.later.map((i) => i.type)).toEqual(['cv']);
   });
 
-  it('keeps two «other» papers apart, each with its own file', () => {
-    const other = (uz: string): DocNeed => ({ type: 'other', required: true, note: { uz } });
-    const p = plan([{ uni: 'A', by: '2027-01-08', docs: [other('Forma. Imzolang.')] }, { uni: 'B', by: '2027-02-08', docs: [other('Litsenziya.')] }], [doc(1, 'other', { title: 'Litsenziya' })]);
-    expect(p.open.map((i) => i.note?.uz)).toEqual(['Forma. Imzolang.']);
+  it('keeps letters, «other» papers and exams apart, each with its own file', () => {
+    const own: DocNeed[] = [{ type: 'other', required: true }, { type: 'motivation', required: true }];
+    const asks: Asks[] = [{ uni: 'A', by: '2027-01-08', docs: own, tests: ['topik'] }, { uni: 'B', by: '2027-02-08', docs: own, tests: ['ielts', 'toefl'] }];
+    const p = plan(asks, [doc(1, 'motivation', { about: about('A', 'motivation') }), doc(2, 'other', { about: about('B', 'other') }), doc(3, 'language_cert', { about: 'toefl' })]);
+    expect(p.stops.map((s) => s.items.map((i) => i.type))).toEqual([['language_cert', 'other'], ['motivation']]);
     expect(new Set(p.items.map(keyOf)).size).toBe(p.items.length);
+  });
+
+  it('does not take a paper nobody has asked for for the one a university wants', () => {
+    const p = plan([{ uni: 'A', by: '2027-01-08', docs: [{ type: 'other', required: true }] }], [doc(1, 'other', { about: ownAbout() })]);
+    expect(names(p)).toEqual(['other']);
+    // As the server wants it to look (routes/documents.ts).
+    expect(ownAbout()).toMatch(/^\d+:[a-z0-9-]+:[a-z_]+\d*:[a-z]+$/);
+  });
+
+  it('knows whom a letter was written for', () => {
+    const apps = [{ id: 1, university: { id: 7, name: 'A' }, program: { code: 'ba' } }, { id: 2, university: { id: 7, name: 'A' }, program: { code: 'ba-en' } }] as unknown as AppRow[];
+    expect(appOf(doc(1, 'motivation', { about: '7:ba-en:motivation:main' }), apps)?.id).toBe(2);
+    for (const d of [doc(1, 'motivation'), doc(1, 'language_cert', { about: 'ielts' }), doc(1, 'other', { about: ownAbout() })]) expect(appOf(d, apps)).toBeUndefined();
   });
 });

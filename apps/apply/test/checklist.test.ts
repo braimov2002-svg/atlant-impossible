@@ -129,6 +129,14 @@ describe('documents of one application', () => {
     expect(line('other:main', ...has, doc('other', { id: 13 })).doc_id).toBe(13);
   });
 
+  it('one more letter is asked for beside the one there is already', () => {
+    const has = [{ ...doc('recommendation', { id: 20 }), key: 'recommendation:main' }];
+    const needs = askFor(needsOf(program(), student()), [{ type: 'recommendation' }], has);
+    expect(needs.filter((n) => n.type === 'recommendation').map((n) => [n.key, n.required])).toEqual([['recommendation:main', false], ['recommendation2:main', true]]);
+    const items = matchNeeds(needs, [doc('recommendation', { id: 20 }), doc('recommendation', { id: 21 })], TODAY);
+    expect([at(items, 'recommendation:main').doc_id, at(items, 'recommendation2:main').doc_id]).toEqual([20, 21]);
+  });
+
   it('a passport that runs out before studies begin is good and says so', () => {
     const needs = needsOf(program(), student());
     const line = (expires_on: string) => at(matchNeeds(needs, [doc('passport', { expires_on })], TODAY, { term: '2027-09' }), 'passport:main');

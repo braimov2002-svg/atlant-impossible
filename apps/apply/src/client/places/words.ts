@@ -2,7 +2,6 @@
 import type { Program } from '../../shared/catalog';
 import { tashkentToday } from '../../shared/dates';
 import { yearlyUsd, type Check, type CheckState, type Evaluation, type Rates } from '../../shared/match';
-import { testLabel } from '../../shared/names';
 import { useFmt, useT } from '../context';
 import { places } from '../i18n/places';
 
@@ -47,13 +46,13 @@ export function useWords(rates: Rates | undefined) {
       if (has('language', 'near')) return t('why_cert');
       return t(has('grade', 'near') ? 'why_grade' : has('budget', 'near') ? 'why_budget' : 'why_soft');
     }
-    if (ev.fix) return t('need_test', { test: testLabel(ev.fix.test, ev.fix.min) });
+    if (ev.fix) return t('need_test', { test: f.result(ev.fix.test, ev.fix.min) });
     // A certificate can be earned in months; what else is missing takes longer and is said first.
     const [c] = ev.checks.filter((x) => x.state === 'fail' && x.key !== 'deadline').sort((x, y) => Number(x.key === 'language') - Number(y.key === 'language'));
     if (c?.key === 'education') return t(c.rule === 'foundation' ? 'need_foundation' : `need_${c.need}`);
     if (c?.key === 'grade') return t('need_grade', { n: f.num(c.need!, 1) });
     if (c?.key === 'years') return t('need_years', { n: c.need });
-    return c?.key === 'language' ? t('need_test', { test: testLabel(c.needs[0].test, c.needs[0].min) }) : undefined;
+    return c?.key === 'language' ? t('need_test', { test: f.result(c.needs[0].test, c.needs[0].min) }) : undefined;
   };
   return { price, door, why };
 }

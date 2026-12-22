@@ -13,7 +13,7 @@ export const profile = dict({
   look: ['Tekshiring:', 'Проверьте:', 'Check:'],
   to_wrong: ['Javobni tuzatish', 'Исправить ответ', 'Correct the answer'],
   not_yet: ['Javobsiz qoldi:', 'Осталось ответить:', 'Still to answer:'],
-  to_left: ["Qolgan savolga o'tish", 'К оставшемуся вопросу', 'Go to what is left'],
+  to_left: ['Javob berish', 'Ответить', 'Answer'],
   next_part: ['Keyingisi: {name}', 'Дальше: {name}', 'Next: {name}'],
   full: ["Profil to'liq", 'Профиль заполнен', 'Your profile is complete'],
   full_text: [
@@ -45,8 +45,7 @@ export const profile = dict({
   ],
   write_latin: ['{name} deb yozish', 'Написать {name}', 'Write {name}'],
   check_latin: ['Pasportdagi yozuv bilan solishtiring.', 'Сверьте с написанием в паспорте.', 'Compare it with the spelling in the passport.'],
-  whole_date: ["Kun, oy va yilni to'liq yozing.", 'Укажите день, месяц и год полностью.', 'Write the day, month and year in full.'],
-  percent: ["Foizda bu {n}%. Universitet o'zicha hisoblashi mumkin.", 'В процентах это {n}%. Университет может посчитать по-своему.', 'As a percentage this is {n}%. A university may count it its own way.'],
+  percent: ["Foizda bu {n}%. Universitet o'zicha hisoblashi mumkin.", 'В процентах это {n}%. Университет может посчитать иначе.', 'As a percentage this is {n}%. A university may count it its own way.'],
 
   // goals
   goals_text: ["Shu javoblarga qarab universitetlarni saralaymiz.", 'По этим ответам мы подберём университеты.', 'We sort the universities by these answers.'],
@@ -135,7 +134,6 @@ export const profile = dict({
     'На этот номер выписывают приглашение и визу. Если паспорта ещё нет, добавите позже.',
     'The admission letter and the visa are made out to this number. If you have no passport yet, add it later.',
   ],
-  passport_over: ['Pasport muddati tugagan. Ariza va viza uchun yangisi kerak.', 'Срок паспорта истёк. Для заявки и визы нужен новый.', 'Your passport has expired. You need a new one for the application and the visa.'],
   passport_soon: [
     "Bir yildan kam qoldi. Viza olguningizcha tugab qolmasligi uchun almashtirishni o'ylab ko'ring.",
     'Осталось меньше года. Подумайте о замене, чтобы срока хватило на визу.',
@@ -171,7 +169,7 @@ export const profile = dict({
   sponsor_parents: ['Ota-onam', 'Родители', 'My parents'],
   sponsor_self: ["O'zim", 'Я, из своих средств', 'I do'],
   sponsor_other: ['Boshqa odam yoki tashkilot', 'Другой человек или организация', 'Another person or an organisation'],
-  cannot: ["Javob berib bo'lmaydigan savol bo'lsa, xodimimizga yozing.", 'Если на какой-то вопрос ответить нельзя, напишите нашему сотруднику.', 'If there is a question you cannot answer, write to our staff.'],
+  cannot: ["Javob berib bo'lmaydigan savol bo'lsa, xodimimizga yozing.", 'Если на вопрос нельзя ответить, напишите нашему сотруднику.', 'If there is a question you cannot answer, write to our staff.'],
   write_us: ['Xabar yozish', 'Написать сообщение', 'Write a message'],
 });
 

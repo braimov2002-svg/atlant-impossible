@@ -8,7 +8,6 @@ import { useApp, useFmt, useMe, useT } from '../context';
 import { put, useAction, useGet } from '../data';
 import { settings } from '../i18n/settings';
 import { Group } from '../profile/group';
-import { langOf } from '../profile/latin';
 import { Link } from '../router';
 import type { IconName } from '../ui/icons';
 import { Btn, Empty, ErrorLine, Icon, IconBtn, Page, Show } from '../ui/kit';
@@ -88,7 +87,7 @@ export default function Notifications() {
                           <li key={n.id}>
                             <Link className={`row pf-note ${n.read ? '' : 'new'}`} to={n.link} onClick={() => void (n.read || read([n.id]).catch(() => {}))}>
                               <Icon name={iconOf(n)} size={24} />
-                              <span className="row-main" lang={langOf(title + body)}>
+                              <span className="row-main">
                                 <span className="row-title">{!n.read && <span className="sr">{t('new')}: </span>}{title}</span>
                                 {body && <span className="row-sub">{body}</span>}
                               </span>

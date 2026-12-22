@@ -155,6 +155,11 @@ describe('back from Google', () => {
     expect((await user(c)).role).toBe('staff');
   });
 
+  it('a new student agrees to the terms first and then gets the page they wanted', async () => {
+    expect(await through(client(), { sub: 'g-wish', email: 'istak@example.com' }, '?next=/apps/12%3Ftab%3Ddocs')).toEqual({ status: 302, to: '/welcome?next=%2Fapps%2F12%3Ftab%3Ddocs' });
+    expect(await through(client(), { sub: 'g-plain', email: 'oddiy@example.com' })).toEqual({ status: 302, to: '/welcome' });
+  });
+
   it('leads only to pages of this site', async () => {
     await addUser({ email: 'keyin@example.com' });
     for (const [next, to] of [
@@ -241,8 +246,8 @@ describe('the desktop program', () => {
   const VERIFIER = 'faqat-dastur-biladigan-uzun-tasodifiy-satr-0123456789';
   /** The way the program's own window asks (apps/apply-desktop/main.cjs). */
   const PROGRAM = { 'x-atlant-desktop': '1' };
-  const open = async (code: string | null, verifier: string, c = client(), headers: Record<string, string> = PROGRAM) =>
-    where(await c.raw('GET', `/auth/desktop?${new URLSearchParams({ code: code ?? '', verifier })}`, undefined, headers));
+  const open = async (code: string | null, verifier: string, c = client(), headers: Record<string, string> = PROGRAM, more: Record<string, string> = {}) =>
+    where(await c.raw('GET', `/auth/desktop?${new URLSearchParams({ code: code ?? '', verifier, ...more })}`, undefined, headers));
   /** Google opens in the usual browser; answers the code it hands to the program. */
   async function codeFor(claims: Record<string, unknown>, browser = client()) {
     const { to } = await through(browser, claims, `?desktop=${await s256(VERIFIER)}`);
@@ -277,8 +282,33 @@ describe('the desktop program', () => {
 
   it('a new student agrees first', async () => {
     const c = client();
-    expect(await open(await codeFor({ sub: 'g-pc-new', email: 'dastur-yangi@example.com' }), VERIFIER, c)).toEqual({ status: 302, to: '/welcome' });
+    const claims = { sub: 'g-pc-new', email: 'dastur-yangi@example.com' };
+    expect(await open(await codeFor(claims), VERIFIER, c)).toEqual({ status: 302, to: '/welcome' });
     expect((await user(c)).consent).toBe(false);
+    expect(await open(await codeFor(claims), VERIFIER, c, PROGRAM, { next: '/apps/12' })).toEqual({ status: 302, to: '/welcome?next=%2Fapps%2F12' });
+  });
+
+  it('opens the page that was asked for in the program, if it is one of ours', async () => {
+    await addUser({ email: 'dastur-sahifa@example.com' });
+    for (const [next, to] of [['/apps/12?tab=docs', '/apps/12?tab=docs'], ['//yomon.example', '/'], ['https://yomon.example', '/'], ['', '/']]) {
+      expect(await open(await codeFor({ sub: 'g-pc-next', email: 'dastur-sahifa@example.com' }), VERIFIER, client(), PROGRAM, { next }), next).toEqual({ status: 302, to });
+    }
+  });
+
+  it('the program hears it as well when it did not work out in the browser', async () => {
+    const start = `?desktop=${await s256(VERIFIER)}`;
+    const back = async (query: (q: Record<string, string>) => string) => {
+      const c = client();
+      const { q } = await leave(c, start);
+      return where(await c.raw('GET', `/auth/google/callback?${query(q)}`));
+    };
+    expect(await back((q) => `error=access_denied&state=${q.state}`)).toEqual({ status: 302, to: '/desktop-login?error=google_denied' });
+    expect(await back(() => 'code=kod&state=boshqa')).toEqual({ status: 302, to: '/desktop-login?error=google_failed' });
+    vi.stubGlobal('fetch', async () => Response.json({ error: 'invalid_grant' }, { status: 400 }));
+    expect(await back((q) => `code=kod&state=${q.state}`)).toEqual({ status: 302, to: '/desktop-login?error=google_failed' });
+    const id = await addUser({ email: 'dastur-uzilgan@example.com' });
+    await sql('UPDATE users SET active = 0 WHERE id = ?', id);
+    expect(await through(client(), { sub: 'g-pc-gone', email: 'dastur-uzilgan@example.com' }, start)).toEqual({ status: 302, to: '/desktop-login?error=inactive' });
   });
 
   it('a link that somebody sends signs nobody in', async () => {

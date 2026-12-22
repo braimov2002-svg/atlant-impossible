@@ -1,6 +1,7 @@
 // Passwords, sessions and the guards in front of the routes.
 import type { MiddlewareHandler } from 'hono';
 import { deleteCookie, getCookie, setCookie } from 'hono/cookie';
+import { passwordProblem } from '../shared/limits';
 import { CONSENT_VERSION, type Role } from '../shared/types';
 import { fromHex, randomToken, sha256, toHex } from './crypto';
 import { bad, first, run, stmt, type Ctx, type Env, type User } from './db';
@@ -29,7 +30,7 @@ export async function checkPassword(password: unknown, hash: string | null | und
   return diff === 0 && !!hash && !!salt;
 }
 
-/** What people who guess try first, besides digits only and the same thing repeated. */
+/** What people who guess try first, besides what `passwordProblem` finds. */
 const COMMON = new Set(
   `password password1 password12 password123 passw0rd p@ssw0rd qwertyui qwerty12 qwerty123 qwerty1234 qwertyuiop 1q2w3e4r 1q2w3e4r5t 1qaz2wsx q1w2e3r4 q1w2e3r4t5 zaq12wsx
    abcd1234 abc12345 abcdefgh a1234567 a12345678 a123456789 asdfghjk asdfghjkl zxcvbnm1 iloveyou sunshine princess princess1 football baseball superman starwars trustno1
@@ -38,9 +39,9 @@ const COMMON = new Set(
    muhammad muhammad1 mustafo1 student1 student123 talaba123 korea123 atlant123 atlantapply`.split(/\s+/),
 );
 export function validPassword(p: unknown): string {
-  if (typeof p !== 'string' || p.length < 8 || p.length > 200) return bad('password_short');
-  if (/^\d+$/.test(p) || /^(.+)\1+$/.test(p) || COMMON.has(p.toLowerCase())) bad('password_common');
-  return p;
+  if (typeof p !== 'string') return bad('password_short');
+  const wrong = passwordProblem(p) ?? (COMMON.has(p.toLowerCase()) ? 'password_common' : null);
+  return wrong ? bad(wrong) : p;
 }
 
 /** Lower case, trimmed; refuses what cannot be an address. */

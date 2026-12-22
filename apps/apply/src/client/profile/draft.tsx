@@ -3,7 +3,6 @@
 // windows do not undo each other. What has not arrived yet lives in memory only: a passport
 // number has no place on the device.
 import { createContext, useContext, useEffect, useMemo, useRef, useSyncExternalStore, type ReactNode } from 'react';
-import { tashkentToday } from '../../shared/dates';
 import { cleanProfile, completeness, profileProblems, type Family, type Goals, type Person, type ProblemCode, type Profile, type School, type Uni } from '../../shared/profile';
 import type { ProfileInfo } from '../../shared/types';
 import { api, ApiError } from '../api';
@@ -13,7 +12,6 @@ import { common } from '../i18n/common';
 import { useGuard, useRoute } from '../router';
 import { sectionOf, SECTIONS, type Section } from '../sections';
 import { confirm } from '../ui/float';
-import { hasCyrillic } from './latin';
 
 export interface Changes {
   person?: Partial<Person>;
@@ -25,6 +23,7 @@ export interface Changes {
   no_certs?: boolean;
 }
 interface State {
+  /** The student who writes; for our staff the student they write for, as a negative number. */
   who: number;
   /** Not sent yet, and on its way. */
   waiting: Changes;
@@ -60,6 +59,8 @@ let work: Promise<boolean> | null = null;
 let tries = 0;
 /** The name of the account follows the passport: the app reads it again. */
 let renamed = () => {};
+/** Where a profile is read from and sent to: one's own, or that of a student whose page our staff have open. */
+export const pathsOf = (student?: number) => (student ? { from: `/staff/students/${student}`, to: `/staff/students/${student}/profile` } : { from: '/profile', to: '/profile' });
 
 /** Sends what is waiting; answers whether everything has arrived. */
 export function save(): Promise<boolean> {
@@ -67,13 +68,14 @@ export function save(): Promise<boolean> {
   if (work) return work.then((fine) => fine && save());
   if (!any(state.waiting)) return Promise.resolve(true);
   const { who, waiting } = state;
+  const { from, to } = pathsOf(who < 0 ? -who : undefined);
   set({ waiting: {}, going: waiting });
   work = (async () => {
     try {
-      const info = await api<ProfileInfo>('PATCH', '/profile', waiting);
+      const info = await api<ProfileInfo>('PATCH', to, waiting);
       tries = 0;
       if (state.who !== who) return true;
-      put('/profile', info);
+      put<ProfileInfo>(from, (old) => ({ ...old, ...info }));
       set({ going: {}, error: null, kept: true });
       invalidate('/applications');
       if (waiting.person) renamed();
@@ -96,7 +98,7 @@ export function tell(change: Changes) {
   clearTimeout(timer);
   timer = setTimeout(save, 800);
 }
-const drop = () => {
+export const drop = () => {
   clearTimeout(timer);
   set(fresh(state.who));
 };
@@ -136,42 +138,21 @@ export interface Draft {
   left: Record<Section, { open: string[]; wrong: string[] }>;
   state: 'calm' | 'saving' | 'saved' | 'failed';
   error: unknown;
+  /** Whose profile it is when one of our staff fills it in. */
+  student?: number;
 }
 const Ctx = createContext<Draft>(null as never);
 export const useDraft = () => useContext(Ctx);
 
-/** A master's or a PhD builds on a university. */
-export const needsUni = (g: Goals) => g.level === 'master' || g.level === 'phd';
-/** What the server counts as missing, and what the wish for Korea or a master's adds to it; in the order of the forms. */
-function missing(p: Profile) {
-  const { goals, family, uni } = p;
-  const out = completeness(p).missing;
-  const at = out.findIndex((path) => path.startsWith('uni.') && path !== 'uni.name');
-  if (needsUni(goals) && !uni?.degree) out.splice(at < 0 ? out.length : at, 0, 'uni.degree');
-  if (goals.countries.includes('KR')) out.push(...(['father_name', 'mother_name'] as const).filter((k) => !family[k]).map((k) => `family.${k}`));
-  return out;
-}
-function problemsOf(p: Profile) {
-  const out = profileProblems(p);
-  const year = Number(tashkentToday().slice(0, 4));
-  for (const k of ['school', 'uni'] as const) {
-    const s = p[k];
-    // Finished in a year that has not come yet, or still studying after the last one.
-    if (s?.end_year && ((s.finished && s.end_year > year) || (s.finished === false && s.end_year < year))) out[`${k}.end_year`] ??= 'year';
-  }
-  // Parents stand in the forms as in their passports too.
-  for (const k of ['father_name', 'mother_name'] as const) if (hasCyrillic(p.family[k])) out[`family.${k}`] = 'latin';
-  return out;
-}
-
-export function DraftBox({ info, children }: { info: ProfileInfo; children: ReactNode }) {
-  const { id } = useMe();
+export function DraftBox({ info, student, children }: { info: Pick<ProfileInfo, 'profile'>; /** Only for our staff. */ student?: number; children: ReactNode }) {
+  const me = useMe();
+  const id = student ? -student : me.id;
   const { reload } = useApp();
   const now = useSyncExternalStore(watch, () => state);
   const mine = useMemo(() => (now.who === id ? now : fresh(id)), [now, id]);
   useEffect(() => {
     set(state.who === id ? { kept: false } : fresh(id));
-    renamed = () => void reload();
+    renamed = student ? () => invalidate('/staff/students') : () => void reload();
     void save();
     const away = () => document.hidden && void save();
     const back = () => void save();
@@ -181,24 +162,24 @@ export function DraftBox({ info, children }: { info: ProfileInfo; children: Reac
       document.removeEventListener('visibilitychange', away);
       window.removeEventListener('online', back);
     };
-  }, [id, reload]);
+  }, [id, student, reload]);
 
   const { waiting, going, error, kept, typing: open, sheet } = mine;
   const p = useMemo(() => cleanProfile(merge(going, waiting), info.profile), [going, waiting, info.profile]);
   const sure = useMemo(() => {
-    if (!open || !problemsOf(p)[open.at]) return p;
+    if (!open || !profileProblems(p)[open.at]) return p;
     const [part, key] = open.at.split('.') as ['person', 'surname'];
     return { ...p, [part]: { ...p[part], [key]: open.was } } as Profile;
   }, [p, open]);
   const busy = any(waiting) || any(going);
   useLeaving(busy, sheet);
   const draft = useMemo<Draft>(() => {
-    const problems = problemsOf(sure);
-    const paths = missing(sure);
+    const problems = profileProblems(sure);
+    const { missing } = completeness(sure);
     const of = (list: string[], s: Section) => list.filter((path) => sectionOf(path) === s);
-    const left = Object.fromEntries(SECTIONS.map((s) => [s, { open: of(paths, s), wrong: of(Object.keys(problems), s) }])) as Draft['left'];
-    return { p, sure, problems, left, state: error ? 'failed' : busy ? 'saving' : kept ? 'saved' : 'calm', error };
-  }, [p, sure, error, busy, kept]);
+    const left = Object.fromEntries(SECTIONS.map((s) => [s, { open: of(missing, s), wrong: of(Object.keys(problems), s) }])) as Draft['left'];
+    return { p, sure, problems, left, state: error ? 'failed' : busy ? 'saving' : kept ? 'saved' : 'calm', error, student };
+  }, [p, sure, error, busy, kept, student]);
   return <Ctx.Provider value={draft}>{children}</Ctx.Provider>;
 }
 

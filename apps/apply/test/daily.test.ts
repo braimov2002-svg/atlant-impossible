@@ -116,6 +116,18 @@ describe('reminders', () => {
     expect(await days('deadline')).toEqual([5, 2, 0]);
   });
 
+  it('after our own last day the one of the university counts, and nothing is promised any more', async () => {
+    await addApp({ send_by: DAY, close_on: addDays(DAY, 7), status: 'fix' });
+    for (let i = 0; i <= 8; i++) await run(addDays(DAY, i));
+    expect((await given('deadline')).map((x) => [x.params.days, x.params.date, x.params.late])).toEqual([
+      [0, DAY, undefined], [6, addDays(DAY, 7), 1], [3, addDays(DAY, 7), 1], [1, addDays(DAY, 7), 1],
+    ]);
+    expect(noticeText('deadline', (await given('deadline'))[1].params, 'en')).toEqual({
+      title: 'Sejong University: send it today',
+      body: 'It was due to us already, but the university takes applications until 27 January 2027. We will try to make it, but we may not.',
+    });
+  });
+
   it('another last day is told of again', async () => {
     const id = await addApp({ send_by: addDays(DAY, 7) });
     await run();
@@ -227,15 +239,15 @@ describe('reminders', () => {
 
   it('papers that run out: 90, 30 and 7 days before, one word for all parts of a paper', async () => {
     const expires_on = '2027-06-01';
+    await addDoc({ expires_on, part: 'translation' });
     const old = await addDoc({ expires_on });
     const now = await addDoc({ expires_on });
     await sql('UPDATE documents SET replaced_by = ? WHERE id = ?', now, old);
-    await addDoc({ expires_on, part: 'translation' });
     await addDoc({ type: 'photo', expires_on: null });
     const stale = await addDoc({ type: 'medical', expires_on });
     await sql('UPDATE documents SET replaced_by = ? WHERE id = ?', await addDoc({ type: 'medical', expires_on: '2028-06-01' }), stale);
     for (const left of [91, 90, 89, 31, 30, 29, 8, 7, 6, 1, 0, -1]) await run(addDays(expires_on, -left));
-    expect(await given('doc_expiring')).toEqual([1, 2, 3].map(() => ({ user_id: student, params: { doc: 'passport', date: expires_on }, link: '/docs', mail: 1 })));
+    expect(await given('doc_expiring')).toEqual([1, 2, 3].map(() => ({ user_id: student, params: { doc: 'passport', date: expires_on }, link: `/docs?doc=${now}`, mail: 1 })));
     // Another paper with the same last day is another reminder.
     await addDoc({ type: 'medical', expires_on });
     await run(addDays(expires_on, -5));
@@ -594,6 +606,28 @@ describe('every hour', () => {
     expect(new Set(woken).size).toBe(25);
     await hourly(e, at(DAY, '05:07'));
     expect(woken).toHaveLength(25);
+  });
+
+  it('a phone and a computer each: nobody is left out, nobody is woken twice, whoever has read it already is left alone', async () => {
+    const e: Bindings = { ...env, ...(await pushKeys()) };
+    const woken: string[] = [];
+    vi.stubGlobal('fetch', async (url: string) => (woken.push(url), new Response(null, { status: 201 })));
+    const ids: number[] = [];
+    for (let i = 0; i < 18; i++) {
+      const user_id = await addUser({ email: `two${i}@example.com` });
+      ids.push(user_id);
+      for (const on of ['phone', 'computer']) await insert('push_subs', { endpoint: `https://fcm.googleapis.com/fcm/send/${user_id}-${on}`, user_id });
+      await addApp({ user_id, send_by: DAY });
+    }
+    await hourly(e, at(DAY));
+    expect(woken).toHaveLength(30);
+    const left = ids.filter((id) => !woken.some((x) => x.includes(`/${id}-`)));
+    expect(left).toHaveLength(3);
+    await sql(`UPDATE notifications SET read_at = datetime('now') WHERE user_id = ?`, left[0]);
+    await hourly(e, at(DAY, '04:07'));
+    expect(new Set(woken).size).toBe(34);
+    expect(woken).toHaveLength(34);
+    expect(woken.some((x) => x.includes(`/${left[0]}-`))).toBe(false);
   });
 
   it('stays below the 50 queries that one run may make, even on a busy morning', async () => {

@@ -1,5 +1,5 @@
 // Notifications on the lock screen of this device (Web Push).
-import { api } from './api';
+import { api, offline } from './api';
 
 export type PushState = 'off' | 'on' | 'denied' | 'none';
 const can = () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
@@ -37,12 +37,14 @@ export async function pushAgain(userId: number) {
   await api('POST', '/push', { endpoint: sub.endpoint });
   localStorage.setItem('apply_push', String(userId));
 }
-/** Also before signing out: the next person on this device must not get these. */
+/** Also before signing out: the next person on this device must not get these. Fails only when the server cannot be reached. */
 export async function pushStop() {
   if (!can()) return;
   const sub = await (await navigator.serviceWorker.getRegistration())?.pushManager.getSubscription();
   if (!sub) return;
-  await api('DELETE', '/push', { endpoint: sub.endpoint }).catch(() => {});
+  await api('DELETE', '/push', { endpoint: sub.endpoint }).catch((e) => {
+    if (offline(e)) throw e;
+  });
   pushForget();
   await sub.unsubscribe();
 }

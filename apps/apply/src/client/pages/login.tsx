@@ -2,15 +2,12 @@ import { useEffect, useState } from 'react';
 import { Contacts } from '../account/contacts';
 import { atDesk, useEnter, useForm, useKept, useWay, wrongEmail } from '../account/form';
 import { Frame } from '../account/frame';
-import { Google } from '../account/google';
+import { Google, NOT_IN } from '../account/google';
 import { api, ApiError } from '../api';
 import { useApp, useErrorText, useT } from '../context';
 import { account } from '../i18n/account';
 import { Link, setQuery, useRoute } from '../router';
 import { Banner, Btn, ErrorLine, Input, Password } from '../ui/kit';
-
-/** Google sends people back here when it did not work out (src/server/google.ts). */
-const RETURNED = ['google_denied', 'google_failed', 'inactive'];
 
 export default function Login() {
   const { features } = useApp();
@@ -22,7 +19,7 @@ export default function Login() {
   const [email, setEmail] = useKept('email');
   const [password, setPassword] = useState('');
   // Said once: it must not stand there again after a reload.
-  const [came] = useState(() => RETURNED.find((x) => x === query.get('error')));
+  const [came] = useState(() => NOT_IN.find((x) => x === query.get('error')));
   useEffect(() => setQuery({ error: null }), []);
   const f = useForm({ email: wrongEmail(email), password: !password && 'required:password' }, async () => {
     await api('POST', '/auth/login', { email, password });
@@ -39,6 +36,7 @@ export default function Login() {
         <Password name="password" label={t('password')} maxLength={200} value={password} onChange={f.edit(setPassword)} error={f.error('password')} autoFocus={!!email && atDesk()} />
         <Link className="link ac-link" to={to('/forgot')}>{t('in_forgot')}</Link>
         <ErrorLine error={f.rest} />
+        {f.code === 'inactive' && <Contacts />}
         <Btn type="submit" size="l" full busy={f.busy}>{t('sign_in')}</Btn>
       </form>
     </Frame>

@@ -149,7 +149,7 @@ function Gallery() {
         <div className="cols">
           <Input label="Familiya" value={text} onChange={setText} placeholder="KARIMOVA" hint="Pasportdagidek, lotin harflari bilan" />
           <Input label="Pasport raqami" value="AA123" onChange={() => {}} error="Ikki harf va yetti raqam bo‘ladi: AA1234567" />
-          <DateField label="Tug‘ilgan kun" value={date} onChange={setDate} />
+          <DateField label="Tug‘ilgan sana" value={date} onChange={setDate} />
           <Select label="Baholash tizimi" value="5" onChange={() => {}} options={[{ value: '5', label: '5 ballik' }, { value: '100', label: '100 ballik' }]} />
           <Input label="Byudjet" optional unit="USD" value="4000" onChange={() => {}} inputMode="numeric" />
           <Password label="Parol" value={text} onChange={setText} />

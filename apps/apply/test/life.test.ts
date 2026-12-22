@@ -101,6 +101,37 @@ describe('closing days', () => {
     expect((await w.row()).close_on).toBe(day(20));
   });
 
+  it('what lies with us stays in the round it was sent for, also while our staff are submitting it', async () => {
+    const w = await story(live([at(200, 8), at(200, 90)]));
+    await w.submit();
+    await w.step('preparing');
+    // The day by which a student has to hand it in has passed; a new draft would aim at the second round.
+    await later(5, async () => {
+      expect(await refreshDrafts(env, w.uni)).toEqual([]);
+      expect((await w.row()).close_on).toBe(day(8));
+      // The first round is put right: it is not taken for the second.
+      expect(await w.catalog(live([at(200, 7), at(200, 90)]))).toEqual([staff.id]);
+      expect((await w.row()).close_on).toBe(day(7));
+      expect((await w.told('closing', staff.id)).map((x) => x.params.date)).toEqual([day(7)]);
+    });
+    // The round is over and it has not been submitted: there is another one, and whoever keeps it has to know.
+    await later(9, async () => {
+      expect(await refreshDrafts(env, w.uni)).toEqual([staff.id]);
+      expect((await w.row()).close_on).toBe(day(90));
+      expect((await w.told('closing', staff.id)).map((x) => x.params.date)).toEqual([day(7), day(90)]);
+    });
+  });
+
+  it('a slip that said «closed» is taken back', async () => {
+    const w = await story(live([at(200, 30)]));
+    await w.submit();
+    await w.step('preparing');
+    await w.catalog(live([at(200, -1)]));
+    expect(await w.told('closed', staff.id)).toHaveLength(1);
+    expect(await w.catalog(live([at(200, 30)]))).toEqual([staff.id]);
+    expect((await w.told('closing', staff.id)).map((x) => x.params.date)).toEqual([day(30)]);
+  });
+
   it('one that has passed already is told as what it is', async () => {
     const w = await story(live([at(200, 30)]));
     await w.submit();
@@ -175,6 +206,46 @@ describe('papers after the first sending', () => {
     const id = await w.bring({ type: 'passport' });
     expect(await w.line('passport:main')).toMatchObject({ state: 'uploaded', doc_id: id });
     expect((await w.told('new_paper', staff.id)).map((x) => x.params.doc)).toEqual(['passport']);
+  });
+
+  it('one that was to follow may be replaced until our staff have looked at it', async () => {
+    const w = await story();
+    await w.submit();
+    await w.step('sent');
+    const line = async () => (await w.line('bank_statement:main'))?.doc_id;
+    await w.bring({ type: 'bank_statement' });
+    const clear = await w.bring({ type: 'bank_statement' });
+    expect(await line()).toBe(clear);
+    expect(await w.told('new_paper', staff.id)).toHaveLength(2);
+    expect((await staff.c('POST', `/documents/${clear}/review`, { status: 'verified' })).status).toBe(200);
+    await w.bring({ type: 'bank_statement' });
+    expect(await line()).toBe(clear);
+  });
+
+  it('what the university has already takes no paper it could do without: that one was brought for another', async () => {
+    const w = await story();
+    await w.submit();
+    await w.step('sent');
+    await w.bring({ type: 'recommendation' });
+    expect(await w.line('recommendation:main')).toMatchObject({ state: 'optional', doc_id: null });
+    expect(await w.told('new_paper', staff.id)).toEqual([]);
+  });
+
+  it('a refused paper one could do without does not hold anything up', async () => {
+    const w = await story();
+    await w.bring({ type: 'recommendation' });
+    const refuse = async () => {
+      const { id } = await one(`SELECT id FROM documents WHERE user_id = ? AND type = 'recommendation' AND replaced_by IS NULL`, w.me);
+      return (await staff.c('POST', `/documents/${id}/review`, { status: 'rejected', reason: 'Imzo yo‘q' })).status;
+    };
+    await w.submit();
+    expect(await refuse()).toBe(200);
+    // It came back for that. The student may send it again without a new one, or our staff move it on.
+    expect((await w.row()).status).toBe('fix');
+    expect((await w.page(w.c)).blocks).toEqual([]);
+    expect((await w.submit()).status).toBe(200);
+    expect(await w.step('preparing')).toBe(200);
+    expect(await w.step('sent')).toBe(200);
   });
 
   it('an asked paper stays when our staff move the application on by hand', async () => {
@@ -268,6 +339,29 @@ describe('steps of our staff', () => {
     await later(12, async () => expect((await w.submit()).body).toMatchObject({ error: 'blocked', blocks: ['closed'] }));
   });
 
+  it('a wrong step past «sent» can be taken back as well', async () => {
+    const w = await story(live([at(200, 10)]));
+    await w.submit();
+    await w.step('preparing');
+    await w.step('review', { note: 'adashib' });
+    expect((await w.row()).sent_at).toBeTruthy();
+    await w.step('preparing', { note: 'adashib bosildi' });
+    expect((await w.row()).sent_at).toBeNull();
+  });
+
+  it('what the university had long before is not taken back with a later «sent»', async () => {
+    const w = await story(live([at(200, 10)]));
+    await w.submit();
+    await w.step('sent');
+    await w.step('fix', { note: 'Rasm' });
+    await w.submit();
+    await w.step('sent');
+    await w.step('preparing', { note: 'adashib bosildi' });
+    expect((await w.row()).sent_at).toBeTruthy();
+    await w.step('fix', { note: 'Rasm' });
+    await later(12, async () => expect((await w.submit()).status).toBe(200));
+  });
+
   it('with «sent» left out, a fix the university asks for is still not stopped by the closing day', async () => {
     const w = await story(live([at(200, 10)]));
     await w.submit();
@@ -285,6 +379,10 @@ describe('steps of our staff', () => {
     await w.step('fix', { note: 'Rasm' });
     expect((await w.page(w.c)).intakes).toEqual([]);
     expect(await w.choose(month(400))).toEqual({ status: 409, body: { error: 'changed' } });
+    // Nor to another major; what stood there may come along.
+    const major = (x: string) => w.c('PATCH', `/applications/${w.id}`, { major: x });
+    expect((await major((await w.row()).major)).status).toBe(200);
+    expect(await major('Law')).toEqual({ status: 409, body: { error: 'changed' } });
   });
 
   it('a new link for an interview reaches the student', async () => {
@@ -293,6 +391,8 @@ describe('steps of our staff', () => {
     await w.step('interview', { note: 'x', interview_at: `${day(5)}T06:00:00Z`, interview_place: 'https://zoom.us/j/1' });
     await staff.c('PATCH', `/applications/${w.id}/work`, { interview_place: 'https://zoom.us/j/2' });
     expect((await w.told('interview')).map((x) => x.params.place)).toEqual(['https://zoom.us/j/2']);
+    // The time that was announced cannot simply vanish.
+    for (const interview_at of [null, '']) expect(await staff.c('PATCH', `/applications/${w.id}/work`, { interview_at })).toEqual({ status: 400, body: { error: 'required:interview_at' } });
   });
 
   it('an offer whose last day has passed is not accepted without a word; our staff may still write it down', async () => {
@@ -330,6 +430,14 @@ describe('drafts that move', () => {
     await w.catalog(live(missed));
     await w.catalog(live(twice));
     expect((await w.row()).term).toBe(month(400));
+  });
+
+  it('an earlier start without a day does not hide the next one that is open', async () => {
+    const unknown: Intake = { term: month(100), close: null, sure: false };
+    const w = await story(live([unknown, at(200, 10), at(400, 200)]));
+    await w.choose(month(200));
+    await w.catalog(live([unknown, at(200, -1), at(400, 200)]));
+    expect(await w.row()).toMatchObject({ term: month(400), close_on: day(200) });
   });
 
   it('the month of a start put right: the draft follows', async () => {

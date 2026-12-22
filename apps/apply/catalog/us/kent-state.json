@@ -82,7 +82,17 @@
       ],
       "fields": [
         "humanities",
-        "design"
+        "design",
+        "business",
+        "it",
+        "science",
+        "health",
+        "social",
+        "education",
+        "media",
+        "architecture",
+        "aviation",
+        "hospitality"
       ],
       "majors": [
         "English (B.A.)",
@@ -100,7 +110,8 @@
         "amount": 70,
         "currency": "USD"
       },
-      "min_grade": 62.5, "min_scale": "4",
+      "min_grade": 62.5,
+      "min_scale": "4",
       "tests": [
         {
           "test": "ielts",

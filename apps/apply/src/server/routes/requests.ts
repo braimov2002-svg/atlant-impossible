@@ -1,11 +1,10 @@
 import { Hono } from 'hono';
+import { REQUESTS_MAX } from '../../shared/limits';
 import type { RequestStatus, UniRequest } from '../../shared/types';
 import { limit } from '../access';
 import { staffOnly, studentOnly } from '../auth';
 import { all, bad, body, first, longText, need, paramId, run, stmt, text, type Env, type P } from '../db';
 import { deliver, noticeStmt, staffFor } from '../notices';
-
-const MAX_OPEN = 10;
 
 type Row = Omit<UniRequest, 'university' | 'student'> & { uni_id: number | null; slug: string; uni: string; user_id: number; student: string };
 
@@ -47,7 +46,7 @@ app.post('/', async (c) => {
       stmt(
         db,
         `INSERT INTO requests (user_id, name, country, note)
-         SELECT ?1, CASE WHEN count(*) < ${MAX_OPEN} THEN ?2 END, ?3, ?4 FROM requests WHERE user_id = ?1 AND status = 'open'`,
+         SELECT ?1, CASE WHEN count(*) < ${REQUESTS_MAX} THEN ?2 END, ?3, ?4 FROM requests WHERE user_id = ?1 AND status = 'open'`,
         me.id, name, text(b.country, 60), longText(b.note, 1000),
       ),
       ...staff.map((to) => noticeStmt(db, { to, kind: 'new_request', params: { name, student: me.name }, link: '/staff/requests' })),

@@ -2,7 +2,7 @@ import { Hono } from 'hono';
 import { HTTPException } from 'hono/http-exception';
 import { LANGS, type Lang } from '../../shared/names';
 import { CONSENT_VERSION, type AuthState, type Role } from '../../shared/types';
-import { limit } from '../access';
+import { limit, MAILS } from '../access';
 import { eraseStudent, findLink, mailCheck, mailReset } from '../accounts';
 import { callerKey, checkPassword, currentUser, endSession, hashPassword, justSignedIn, otherSessions, signedIn, startSession, studentOnly, validEmail, validPassword } from '../auth';
 import { canSeal, same, sha256 } from '../crypto';
@@ -25,11 +25,10 @@ const langOf = <T>(v: unknown, other: T) => (LANGS.includes(v as Lang) ? (v as L
 const nameOf = (v: unknown) => need(v, 'name', 80);
 const ADMIN = `SELECT 1 FROM users WHERE role = 'admin' AND active = 1`;
 const hasAdmin = async (db: D1Database) => !!(await first(db, `${ADMIN} LIMIT 1`));
-/** The mail service sends a hundred a day for free: whatever anybody asks for here, news about applications find room. */
 async function roomForMail(c: Ctx, proven = false) {
-  await limit(c.env.DB, await callerKey(c, 'mails'), 40, DAY);
-  // Made-up accounts cost nothing: they must not use up what somebody who has lost the password needs.
-  await limit(c.env.DB, proven ? 'mails:proven' : 'mails', proven ? 20 : 40, DAY);
+  await limit(c.env.DB, await callerKey(c, 'mails'), MAILS.mails, DAY);
+  const key = proven ? 'mails:proven' : 'mails';
+  await limit(c.env.DB, key, MAILS[key], DAY);
 }
 /** Whoever did it, the owner of the account hears of it. */
 const passwordSet = (db: D1Database, id: number) => noticeStmt(db, { to: id, kind: 'password_set', params: {}, link: '/settings' });
@@ -98,10 +97,12 @@ app.post('/login', async (c) => {
     db, 'SELECT id, role, active, pass_hash, pass_salt FROM users WHERE email = ?', email,
   );
   const right = await checkPassword(b.password, u?.pass_hash, u?.pass_salt);
-  if (!u?.active || !right) {
+  if (!u || !right) {
     if (u && u.role !== 'student') await later(c, run(db, `INSERT INTO access_log (user_id, action) VALUES (?, 'login_failed')`, u.id));
     return bad('bad_login', 401);
   }
+  // Told only to whoever knows the password: they would look for a mistake in it otherwise.
+  if (!u.active) return bad('inactive', 403);
   // Changed since it was read, perhaps to keep this very person out: the old password opens nothing any more.
   if (!(await startSession(c, u, u.pass_hash!))) return bad('bad_login', 401);
   await run(db, 'DELETE FROM attempts WHERE key = ?', here);
@@ -251,6 +252,13 @@ app.post('/forgot', async (c) => {
   // Only after the answer: neither its words nor its time tell whether there is such an account.
   await later(c, sendReset(c, email));
   return c.json({ ok: true });
+});
+
+/** Before a password is thought up: is the link still good, and whose account is it? */
+app.post('/reset/check', async (c) => {
+  const link = await findLink(c.env.DB, 'reset', (await body(c)).token);
+  const u = link && (await first<{ email: string }>(c.env.DB, 'SELECT email FROM users WHERE id = ? AND active = 1', link.user_id));
+  return u ? c.json({ email: u.email }) : bad('link_expired');
 });
 
 app.post('/reset', async (c) => {

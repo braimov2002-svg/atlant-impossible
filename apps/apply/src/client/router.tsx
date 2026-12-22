@@ -34,9 +34,10 @@ function scrollTo(y: number) {
   requestAnimationFrame(step);
 }
 
-export async function go(path: string, o: { replace?: boolean } = {}) {
+/** `force`: without asking, at once (signing out). */
+export async function go(path: string, o: { replace?: boolean; force?: boolean } = {}) {
   if (path === here) return void window.scrollTo({ top: 0 });
-  if (guard && !(await guard())) return;
+  if (guard && !o.force && !(await guard())) return;
   guard = null;
   spots.set(at, window.scrollY);
   if (!o.replace) at++;

@@ -29,7 +29,7 @@
   "about": {
     "uz": "Seuldagi universitet. Xorijliklar biznes, koreys tili va madaniyati, sun'iy intellekt, xavfsizlik, aqlli transport va san'at yo'nalishlariga qabul qilinadi.",
     "ru": "Университет в Сеуле. Иностранцев принимают на бизнес, корейский язык и культуру, искусственный интеллект, безопасность, умный транспорт и искусство.",
-    "en": "University in Seoul. International students are admitted to business, Korean language and culture, artificial intelligence, security, smart mobility and arts majors."
+    "en": "A university in Seoul. International students are admitted to business, Korean language and culture, artificial intelligence, security, smart mobility and arts majors."
   },
   "accept": {"high": false},
   "sources": [
@@ -210,7 +210,7 @@
           "required": true,
           "note": {
             "uz": "Nusxasi. Koreya fuqaroligi bo'lganlar bu yo'l bilan topshira olmaydi.",
-            "ru": "Копия. С корейским гражданством этим путём подать нельзя.",
+            "ru": "Копия. С корейским гражданством подать заявку этим путём нельзя.",
             "en": "A copy. Korean citizens cannot apply this way."
           }
         },
@@ -236,9 +236,9 @@
           "type": "other",
           "required": false,
           "note": {
-            "uz": "Faqat Koreyada yashayotganlarga: chet ellikning ro'yxat kartasi (ARC) nusxasi va chegaradan kirish-chiqish ma'lumotnomasi.",
-            "ru": "Только для живущих в Корее: копия карты иностранца (ARC) и справка о въездах и выездах.",
-            "en": "Only if you already live in Korea: a copy of your alien registration card (ARC) and a certificate of entry and exit."
+            "uz": "Xorijliklarni ro'yxatga olish kartasi (ARC) nusxasi va chegaradan kirish-chiqish ma'lumotnomasi. Faqat Koreyada yashayotganlarga kerak.",
+            "ru": "Копия карты регистрации иностранца (ARC) и справка о въездах и выездах. Только для тех, кто уже живёт в Корее.",
+            "en": "A copy of your alien registration card (ARC) and a certificate of entry and exit. Only if you already live in Korea."
           }
         }
       ],
@@ -251,14 +251,14 @@
       "apply_url": "https://www.hansung.ac.kr/global_en/885/subview.do",
       "interview": "maybe",
       "scholarship": {
-        "uz": "Birinchi semestr kontraktiga chegirma (2026-yilgi qo'llanma): TOPIK 3 bilan 30%, TOPIK 4 bilan 50%, TOPIK 5 bilan 80%, TOPIK 6 bilan 100%, san'at yo'nalishlarida TOPIK 2 bilan 20%. Hansung til kursida 3 semestr o'qiganlarga yana 20%, 4 va undan ko'p semestr o'qiganlarga yana 30%. Kontrakt avval to'liq to'lanadi, chegirma qabuldan keyin rasmiylashtiriladi. Keyingi semestrlarda xorijliklar uchun kontraktning 10–100 foizini qoplaydigan alohida stipendiya bor.",
-        "ru": "Скидка на первый семестр (правила 2026 года): TOPIK 3 даёт 30%, TOPIK 4 даёт 50%, TOPIK 5 даёт 80%, TOPIK 6 даёт 100%, на направлениях искусства TOPIK 2 даёт 20%. Кто проучился на курсе Hansung 3 семестра, получает ещё 20%, 4 и больше: ещё 30%. Сначала платят полную сумму, скидку оформляют после зачисления. В следующих семестрах для иностранцев есть отдельная стипендия, 10–100% оплаты.",
+        "uz": "Birinchi semestr kontraktiga chegirma (2026-yilgi qo'llanma): TOPIK 3 bilan 30%, TOPIK 4 bilan 50%, TOPIK 5 bilan 80%, TOPIK 6 bilan 100%, san'at yo'nalishlarida TOPIK 2 bilan 20%. Hansung til kursida 3 semestr o'qiganlarga yana 20%, 4 va undan ko'p semestr o'qiganlarga yana 30%. Kontrakt avval to'liq to'lanadi, chegirma qabuldan keyin rasmiylashtiriladi. Keyingi semestrlarda xorijliklar uchun kontraktning 10–100%ini qoplaydigan alohida stipendiya bor.",
+        "ru": "Скидка на первый семестр (правила 2026 года): TOPIK 3 даёт 30%, TOPIK 4 даёт 50%, TOPIK 5 даёт 80%, TOPIK 6 даёт 100%, на направлениях искусства TOPIK 2 даёт 20%. Кто проучился на курсе Hansung 3 семестра, получает ещё 20%, а кто 4 и больше — ещё 30%. Сначала платят полную сумму, скидку оформляют после зачисления. В следующих семестрах для иностранцев есть отдельная стипендия, 10–100% оплаты.",
         "en": "First-semester discount (2026 guide): 30% with TOPIK 3, 50% with TOPIK 4, 80% with TOPIK 5, 100% with TOPIK 6, and 20% with TOPIK 2 in arts majors. 3 terms at Hansung's Korean course add 20%, 4 or more add 30%. You first pay the full tuition; the discount is arranged after admission. In later semesters there is a separate scholarship for international students, 10–100% of tuition."
       },
       "notes": {
-        "uz": "Bir sahifada mart uchun qabul oktabr va dekabrda, sentabr uchun aprel va iyunda deyilgan, boshqasida may va noyabrda. 2027-yil mart sanalarini topa olmadik: ulgurish mumkinmi, hoziroq so'rang. Ariza UWAY saytida o'z nomingizdan beriladi, hujjatlar pochta orqali yoki shaxsan. 2026-yilda hujjatlar taxminan 6–24-aprelda olingan, ariza ertaroq yopilishi mumkin. Hozirgi narx topilmadi: Study in Korea'da bir semestr 2700–3667 dollar, yili yozilmagan. Bankda qancha pul kerak, attestatga apostil kerakmi, so'rang. Ro'yxatda hamma yo'nalish yo'q. Eksternat, uyda yoki onlayn o'qiganlar qabul qilinmaydi.",
-        "ru": "На одной странице сказано: приём на март в октябре и декабре, на сентябрь в апреле и июне; на другой: в мае и ноябре. Дат на март 2027 мы не нашли: спросите сейчас, можно ли успеть. Заявку подают от своего имени на сайте UWAY, документы почтой или лично. В 2026 году документы брали примерно 6–24 апреля, онлайн-заявка может закрыться раньше. Нынешней цены не нашли: на Study in Korea 2700–3667 долларов за семестр, год не указан. Спросите, какая нужна сумма на счёте и нужен ли апостиль на аттестат. Здесь указаны не все направления. Экстернат, домашнее и онлайн-обучение не принимают.",
-        "en": "Applications for March are taken in October and December, for September in April and June; another page says May and November. We found no dates for March 2027: ask now if you can still make it. You apply on the UWAY site in your own name; papers go by post or in person. In 2026 papers were taken about 6–24 April; the form may close earlier. We found no current price: Study in Korea gives USD 2,700–3,667 a semester, with no year. Ask about the bank balance and if the school certificate needs an apostille. Not all majors are listed here. Exam-only, home or online schooling is not accepted."
+        "uz": "Bir sahifada mart uchun qabul oktabr va dekabrda, sentabr uchun aprel va iyunda deyilgan, boshqasida may va noyabrda. 2027-yil mart sanalarini topa olmadik: ulgurish mumkinmi, hoziroq so'rang. Ariza UWAY saytida o'z nomingizdan beriladi, hujjatlar pochta orqali yoki shaxsan. 2026-yilda hujjatlar taxminan 6–24-aprelda olingan, ariza ertaroq yopilishi mumkin. Hozirgi narx topilmadi: Study in Korea'da bir semestr 2 700–3 667 dollar, yili yozilmagan. Bankdagi summa va attestatga apostil haqida so'rang. Ro'yxatda hamma yo'nalish yo'q. Eksternat, uyda yoki onlayn o'qiganlar qabul qilinmaydi.",
+        "ru": "На одной странице сказано: приём на март в октябре и декабре, на сентябрь в апреле и июне; на другой — в мае и ноябре. Дат на март 2027 года мы не нашли: спросите сейчас, можно ли успеть. Заявку подают от своего имени на сайте UWAY, документы почтой или лично. В 2026 году документы брали примерно 6–24 апреля, онлайн-заявка может закрыться раньше. Нынешней цены не нашли: на Study in Korea 2 700–3 667 долларов за семестр, год не указан. Спросите, какая нужна сумма на счёте и нужен ли апостиль на аттестат. Здесь указаны не все направления. Экстернат, домашнее и онлайн-обучение не принимают.",
+        "en": "Applications for March are taken in October and December, for September in April and June; another page says May and November. We found no dates for March 2027: ask now if you can still make it. You apply on the UWAY site in your own name; papers go by post or in person. In 2026 papers were taken about 6–24 April; the form may close earlier. We found no current price: Study in Korea gives $2,700–3,667 a semester, with no year. Ask about the bank balance and if the school certificate needs an apostille. Not all majors are listed here. Exam-only, home or online schooling is not accepted."
       },
       "confidence": "official"
     },
@@ -276,7 +276,7 @@
       "tests": [{"test": "ielts", "min": 5.5}, {"test": "toefl", "min": 59}],
       "tests_required": true,
       "tests_note": {
-        "uz": "Bittasi yetadi. TOEFL PBT'da 530 ball ham o'tadi. Qo'llanmada 2026-yil 21-yanvardan boshlab topshirilgan testlar uchun 3.5 ball ham yozilgan: bu TOEFL'ning yangi shkalasiga o'xshaydi, universitetdan aniqlang. Ballar 2026-yilgi qo'llanmadan: 2027-yil uchun o'zgarmaganini so'rang.",
+        "uz": "Bittasi yetadi. TOEFL PBT'da 530 ball ham o'tadi. Qo'llanmada 2026-yil 21-yanvardan boshlab topshirilgan testlar uchun 3.5 ball ham yozilgan: bu TOEFL'ning yangi shkalasiga o'xshaydi, universitetdan aniqlang. Ballar 2026-yilgi qo'llanmadan: 2027-yil uchun o'zgarmaganmi, so'rang.",
         "ru": "Достаточно одного. Подходит и TOEFL PBT 530. В правилах есть и балл 3.5 для тестов, сданных с 21 января 2026 года: похоже, это новая шкала TOEFL, уточните в университете. Баллы из правил 2026 года: спросите, не изменились ли они на 2027 год.",
         "en": "One of them is enough. TOEFL PBT 530 also counts. The guide also gives a score of 3.5 for tests taken from 21 January 2026: this looks like the new TOEFL scale, so check with the university. The scores are from the 2026 guide: ask if they are the same for 2027."
       },
@@ -288,7 +288,7 @@
           "required": true,
           "note": {
             "uz": "Nusxasi. Koreya fuqaroligi bo'lganlar bu yo'l bilan topshira olmaydi.",
-            "ru": "Копия. С корейским гражданством этим путём подать нельзя.",
+            "ru": "Копия. С корейским гражданством подать заявку этим путём нельзя.",
             "en": "A copy. Korean citizens cannot apply this way."
           }
         },
@@ -314,9 +314,9 @@
           "type": "other",
           "required": false,
           "note": {
-            "uz": "Faqat Koreyada yashayotganlarga: chet ellikning ro'yxat kartasi (ARC) nusxasi va chegaradan kirish-chiqish ma'lumotnomasi.",
-            "ru": "Только для живущих в Корее: копия карты иностранца (ARC) и справка о въездах и выездах.",
-            "en": "Only if you already live in Korea: a copy of your alien registration card (ARC) and a certificate of entry and exit."
+            "uz": "Xorijliklarni ro'yxatga olish kartasi (ARC) nusxasi va chegaradan kirish-chiqish ma'lumotnomasi. Faqat Koreyada yashayotganlarga kerak.",
+            "ru": "Копия карты регистрации иностранца (ARC) и справка о въездах и выездах. Только для тех, кто уже живёт в Корее.",
+            "en": "A copy of your alien registration card (ARC) and a certificate of entry and exit. Only if you already live in Korea."
           }
         }
       ],
@@ -330,9 +330,9 @@
       "interview": "maybe",
       "scholarship": null,
       "notes": {
-        "uz": "2026-yilgi qo'llanmada ingliz tilidagi yo'nalish bitta: Global K-Business. Hozirgi narx topilmadi: Study in Korea'da gumanitar va ijtimoiy fanlar bir semestr 2700 dollar, yili yozilmagan. Stipendiya, bankdagi summa va attestatga apostil haqida so'rang. Bir sahifada mart uchun qabul oktabr va dekabrda, sentabr uchun aprel va iyunda deyilgan, boshqasida may va noyabrda: martga ulgurish mumkinmi, hoziroq so'rang. Ariza UWAY saytida o'z nomingizdan beriladi. 2026-yilda hujjatlar taxminan 6–24-aprelda olingan, ariza ertaroq yopilishi mumkin. Eksternat, uyda yoki onlayn o'qiganlar qabul qilinmaydi.",
-        "ru": "В правилах 2026 года одно направление на английском: Global K-Business. Нынешней цены не нашли: на Study in Korea гуманитарные и социальные науки стоят 2700 долларов за семестр, год не указан. Спросите о стипендии, сумме на счёте и апостиле на аттестат. На одной странице сказано: приём на март в октябре и декабре, на сентябрь в апреле и июне; на другой: в мае и ноябре. Спросите сейчас, можно ли успеть на март. Заявку подают от своего имени на сайте UWAY. В 2026 году документы брали примерно 6–24 апреля, онлайн-заявка может закрыться раньше. Экстернат, домашнее и онлайн-обучение не принимают.",
-        "en": "The 2026 guide has one major in English: Global K-Business. We found no current price: Study in Korea gives USD 2,700 a semester for humanities and social sciences, with no year. Ask about a scholarship, the bank balance and an apostille on the school certificate. Applications for March are taken in October and December, for September in April and June; another page says May and November: ask now if you can still make March. You apply on the UWAY site in your own name. In 2026 papers were taken about 6–24 April; the form may close earlier. Exam-only, home or online schooling is not accepted."
+        "uz": "2026-yilgi qo'llanmada ingliz tilidagi yo'nalish bitta: Global K-Business. Hozirgi narx topilmadi: Study in Korea'da gumanitar va ijtimoiy fanlar bir semestr 2 700 dollar, yili yozilmagan. Stipendiya, bankdagi summa va attestatga apostil haqida so'rang. Bir sahifada mart uchun qabul oktabr va dekabrda, sentabr uchun aprel va iyunda deyilgan, boshqasida may va noyabrda: martga ulgurish mumkinmi, hoziroq so'rang. Ariza UWAY saytida o'z nomingizdan beriladi. 2026-yilda hujjatlar taxminan 6–24-aprelda olingan, ariza ertaroq yopilishi mumkin. Eksternat, uyda yoki onlayn o'qiganlar qabul qilinmaydi.",
+        "ru": "В правилах 2026 года одно направление на английском: Global K-Business. Нынешней цены не нашли: на Study in Korea гуманитарные и социальные науки стоят 2 700 долларов за семестр, год не указан. Спросите о стипендии, сумме на счёте и апостиле на аттестат. На одной странице сказано: приём на март в октябре и декабре, на сентябрь в апреле и июне; на другой — в мае и ноябре. Спросите сейчас, можно ли успеть на март. Заявку подают от своего имени на сайте UWAY. В 2026 году документы брали примерно 6–24 апреля, онлайн-заявка может закрыться раньше. Экстернат, домашнее и онлайн-обучение не принимают.",
+        "en": "The 2026 guide has one major in English: Global K-Business. We found no current price: Study in Korea gives $2,700 a semester for humanities and social sciences, with no year. Ask about a scholarship, the bank balance and an apostille on the school certificate. Applications for March are taken in October and December, for September in April and June; another page says May and November: ask now if you can still make March. You apply on the UWAY site in your own name. In 2026 papers were taken about 6–24 April; the form may close earlier. Exam-only, home or online schooling is not accepted."
       },
       "confidence": "official"
     }

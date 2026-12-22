@@ -3,7 +3,7 @@
 // university's, and every screen that shows a verdict says so.
 import type { Intake, Program, TestNeed, University } from './catalog.ts';
 import { addDays, addWorkDays, daysBetween } from './dates.ts';
-import { TESTS, type Currency, type Level, type TestKey } from './names.ts';
+import { isUpper, TESTS, type Currency, type Level, type TestKey } from './names.ts';
 import { certProblems, gradePercent, type Cert, type Profile, type School } from './profile.ts';
 
 export interface Rules {
@@ -132,15 +132,15 @@ export function pickIntake(program: Rounds, today: string, rules: Rules, wanted 
   return list.find((i) => (sendByOf(program, i, today, rules) ?? today) >= today) ?? list[0];
 }
 type Studies = Pick<Profile, 'goals' | 'school' | 'uni'>;
-const isUpper = (program: Pick<Program, 'level'>) => program.level === 'master' || program.level === 'phd';
 /** Schools and universities in Uzbekistan finish in June: the first month one can begin elsewhere. */
 const doneBy = (year: number) => `${year}-07`;
 /** Whoever studies for a master's has the bachelor's behind them. */
 export const hasBachelor = (p: Pick<Profile, 'uni'>) => !!p.uni && (p.uni.degree === 'master' || (p.uni.degree === 'bachelor' && !!p.uni.finished));
 /** The first month this student can begin: not before finishing what the programme builds on. '' – any. */
 export function readyFrom(program: Pick<Program, 'level'>, p: Pick<Profile, 'school' | 'uni'>): string {
-  const has = program.level === 'master' ? hasBachelor(p) : !isUpper(program) && p.uni?.finished;
-  const src = has ? null : isUpper(program) ? p.uni : p.school;
+  const upper = isUpper(program.level);
+  const has = program.level === 'master' ? hasBachelor(p) : !upper && p.uni?.finished;
+  const src = has ? null : upper ? p.uni : p.school;
   return src && !src.finished && src.end_year ? doneBy(src.end_year) : '';
 }
 /** The start this student should aim for. */
@@ -222,7 +222,8 @@ function education(program: Program, p: Profile, intake: Intake | null, today: s
   // Some time at a university may replace the preparatory year; without it the certificate does not open this door.
   const told = p.school.end_year !== null || p.school.finished !== null;
   if (rule === 'foundation' && (told || p.uni)) return out(p.uni ? 'ask' : 'fail');
-  if (!src) return out(told ? 'fail' : 'info');
+  // Whoever is heading for a master's has not told us of their university yet; whoever wants a bachelor's has none.
+  if (!src) return out(told && p.goals.level && !isUpper(p.goals.level) ? 'fail' : 'info');
   if (need !== 'school' && p.uni!.degree !== 'master' && p.uni!.degree !== need) return out(p.uni!.degree ? 'fail' : 'info');
   if (need === 'bachelor' && hasBachelor(p)) return out('ok');
   const fine = rule === 'lyceum' ? 'ask' : 'ok';
@@ -260,7 +261,7 @@ export function evaluate(o: {
 }): Evaluation {
   const { profile: p, program, rules, today } = o;
   const intake = aimFor(program, p, today, rules);
-  const upper = isUpper(program);
+  const upper = isUpper(program.level);
   const school = education(program, p, intake, today);
   const lang = language(program, p, intake, today, rules);
   const checks: Check[] = [school, lang];

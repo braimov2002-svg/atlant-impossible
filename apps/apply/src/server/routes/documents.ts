@@ -1,6 +1,8 @@
 // The student's papers: uploaded once, used in every application.
 import { Hono } from 'hono';
 import { ABOUT, PARTS, SEVERAL, type Part } from '../../shared/checklist';
+import { tashkentToday } from '../../shared/dates';
+import { FILE_MAX } from '../../shared/limits';
 import { certEnds } from '../../shared/match';
 import { DOC_TYPES, TEACH_LANGS, TESTS, type DocType } from '../../shared/names';
 import type { DocInfo, DocReview } from '../../shared/types';
@@ -8,7 +10,7 @@ import { canSee, limit, logAccess, logStmt, needStudent } from '../access';
 import { docArrived, docRejected, docReplaced } from '../apps';
 import { callerKey, staffOnly } from '../auth';
 import { all, bad, body, day, first, idOf, later, need, paramId, stamp, stmt, text, type Bindings, type Ctx, type Env } from '../db';
-import { dropFiles, fileResponse, formFile, MAX_BYTES, saveFile, type FileRow } from '../files';
+import { dropFiles, fileResponse, formFile, saveFile, type FileRow } from '../files';
 import { deliver, noticeStmt } from '../notices';
 import { readProfile } from '../profiles';
 import { again } from './profile';
@@ -92,7 +94,7 @@ app.post('/', async (c) => {
   const db = c.env.DB;
   const me = c.get('user');
   // Far too big: not even read.
-  if (Number(c.req.header('content-length')) > MAX_BYTES + 100_000) bad('file_big', 413);
+  if (Number(c.req.header('content-length')) > FILE_MAX + 100_000) bad('file_big', 413);
   const form = await c.req.formData().catch(() => bad('bad_form'));
   const student = await studentOf(c, form.get('student'));
 
@@ -107,11 +109,14 @@ app.post('/', async (c) => {
   if (about && !(type === 'language_cert' ? Object.hasOwn(TESTS, about) : /^\d+:[a-z0-9-]+:[a-z_]+\d*:[a-z]+$/.test(about))) bad('invalid:about');
   const replaces = form.get('replaces') ? idOf(form.get('replaces')) : 0;
   let expires = day(form.get('expires_on'), 'expires_on');
+  const today = tashkentToday();
+  if (expires && expires < today) bad('doc_over');
   const file = await formFile(form);
-  // Typed in the profile already: not asked for again.
+  // Typed in the profile already: not asked for again, unless what stands there is the end of the old one.
   if (!expires && (type === 'passport' || type === 'language_cert')) {
     const { person, certs } = (await readProfile(c.env, student)).profile;
     expires = type === 'passport' ? person.passport_expires || null : certs.filter((x) => x.test === about).map(certEnds).sort().at(-1) ?? null;
+    if (expires && expires < today) bad('required:expires_on');
   }
 
   await limit(db, `upload:${student}`, 60, 60);

@@ -1,5 +1,4 @@
 import { tashkentToday } from '../../shared/dates';
-import { TESTS, testLabel } from '../../shared/names';
 import { nextStep, type Next } from '../../shared/next';
 import { tally, unlocks } from '../../shared/suggest';
 import type { AppRow, Catalog, DocInfo } from '../../shared/types';
@@ -27,7 +26,6 @@ export default function Home() {
   const open = free.filter((m) => ['safe', 'good', 'hard'].includes(m.best.ev.verdict));
   const best = (open.length ? open : free).slice(0, 4);
   const unlock = list && unlocks(list)[0];
-  const top = unlock && testLabel(unlock.test, unlock.min);
 
   return (
     <Page title={t('home')} aside={<Side percent={profile.data?.percent} />}>
@@ -61,7 +59,7 @@ export default function Home() {
           <Estimate />
           {unlock && unlock.count > 1 && (
             <Link className="unlock" to={`/universities?unlock=${unlock.test}`}>
-              <Icon name="key" size={26} /><b>{t('unlock', { test: top || TESTS[unlock.test].name, n: unlock.count })}</b><Icon name="caret-right" size={18} />
+              <Icon name="key" size={26} /><b>{t('unlock', { test: f.result(unlock.test, unlock.min), n: unlock.count })}</b><Icon name="caret-right" size={18} />
             </Link>
           )}
         </Section>

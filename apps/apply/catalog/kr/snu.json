@@ -179,10 +179,11 @@
         {
           "type": "recommendation",
           "required": true,
+          "later": true,
           "note": {
-            "uz": "Tavsiya beruvchi uni onlayn topshiradi (2027-yil mart uchun 10-iyulgacha edi).",
-            "ru": "Рекомендатель отправляет его онлайн (для марта 2027 года было до 10 июля).",
-            "en": "The recommender sends it online (for March 2027 it was due by 10 July)."
+            "uz": "Fayl yuklash shart emas: tavsiya beruvchi uni universitetga o'zi onlayn topshiradi (2027-yil mart uchun 10-iyulgacha edi). Uning ismi va emailini xodimimizga yozing.",
+            "ru": "Файл загружать не нужно: рекомендатель сам отправляет его в университет онлайн (для марта 2027 года было до 10 июля). Напишите нашему сотруднику его имя и email.",
+            "en": "Nothing to upload: the recommender sends it to the university online (for March 2027 it was due by 10 July). Write their name and email to our staff."
           }
         },
         {
@@ -292,10 +293,11 @@
         {
           "type": "recommendation",
           "required": true,
+          "later": true,
           "note": {
-            "uz": "Tavsiya beruvchi uni faqat onlayn topshiradi. Pochta, faks va email qabul qilinmaydi.",
-            "ru": "Рекомендатель отправляет его только онлайн. Почту, факс и email не принимают.",
-            "en": "The recommender sends it online only. Post, fax and email are not accepted."
+            "uz": "Fayl yuklash shart emas: tavsiya beruvchi uni universitetga o'zi, faqat onlayn topshiradi. Uning ismi va emailini xodimimizga yozing.",
+            "ru": "Файл загружать не нужно: рекомендатель сам отправляет его в университет, только онлайн. Напишите нашему сотруднику его имя и email.",
+            "en": "Nothing to upload: the recommender sends it to the university, online only. Write their name and email to our staff."
           }
         },
         {

@@ -1,0 +1,14 @@
+// What the server refuses and the screens warn of before it does: in one place, so that both say the same.
+
+export const PASSWORD_MIN = 8;
+export const PASSWORD_MAX = 200;
+/** Why a password will not do. The most common ones only the server knows (server/auth.ts). */
+export const passwordProblem = (v: string): 'password_short' | 'password_common' | null =>
+  v.length < PASSWORD_MIN || v.length > PASSWORD_MAX ? 'password_short' : /^\d+$/.test(v) || /^(.+)\1+$/.test(v) ? 'password_common' : null;
+
+/** One file. */
+export const FILE_MAX = 10 * 1024 * 1024;
+/** Certificates in one profile. */
+export const CERTS_MAX = 12;
+/** Requests for a university that wait for an answer at the same time. */
+export const REQUESTS_MAX = 10;

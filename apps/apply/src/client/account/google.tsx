@@ -14,6 +14,9 @@ const Sign = () => (
   </svg>
 );
 
+/** Why the server sends people back without having signed them in (src/server/google.ts). */
+export const NOT_IN = ['google_denied', 'google_failed', 'inactive'];
+
 /** Nothing where Google is not switched on. `or`: a form for the same follows below. */
 export function Google({ next, or }: { next: string; or?: boolean }) {
   const { features, lang } = useApp();

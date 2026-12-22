@@ -33,8 +33,18 @@ export function useSaved(): Saved | null {
   return mine ? { ids: data?.ids, error, reload, set } : null;
 }
 
-export function Star({ id, name, saved: { ids, set } }: { id: number; name: string; saved: Saved }) {
+/** `leaves`: the list is that of the saved ones, the line goes away together with its star. */
+export function Star({ id, name, leaves, saved: { ids, set } }: { id: number; name: string; leaves?: boolean; saved: Saved }) {
   const t = useT(places);
   const on = !!ids?.includes(id);
-  return <IconBtn className={`pl-star ${on ? 'on' : ''}`} icon={on ? 'star/fill' : 'star'} label={t('save', { name })} aria-pressed={on} disabled={!ids} onClick={() => set(id, !on)} />;
+  const press = () => {
+    set(id, !on);
+    if (!leaves) return;
+    toast(t('star_off', { name }), { action: { label: t('star_back'), run: () => set(id, true) } });
+    // The keyboard goes on at the star that has moved up.
+    const stars = () => [...document.querySelectorAll<HTMLElement>('.pl-star')];
+    const i = stars().indexOf(document.activeElement as HTMLElement);
+    if (i >= 0) setTimeout(() => (stars()[i] ?? stars().at(-1))?.focus({ preventScroll: true }));
+  };
+  return <IconBtn className={`pl-star ${on ? 'on' : ''}`} icon={on ? 'star/fill' : 'star'} label={t('save', { name })} aria-pressed={on} disabled={!ids} onClick={press} />;
 }

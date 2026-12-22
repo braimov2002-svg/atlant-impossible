@@ -147,7 +147,9 @@ function countdown(day: string, steps: number[]) {
     step: `${day} || ':' || CASE ${steps.map((s) => `WHEN ${left} <= ${s} THEN ${s}`).join(' ')} END`,
   };
 }
-const toSend = countdown('x.send_by', [1, 3, 7, 14]);
+/** Our own last day, and after it the one of the university. */
+const LAST = `CASE WHEN x.send_by < p.today THEN x.close_on ELSE x.send_by END`;
+const toSend = countdown(`(${LAST})`, [1, 3, 7, 14]);
 const toAnswer = countdown('x.offer_until', [1, 3, 7]);
 const valid = countdown('x.expires_on', [7, 30, 90]);
 
@@ -180,8 +182,8 @@ const REMINDERS: Reminder[] = [
     keeper: keeper(`${UNI}, 'days', ${toAnswer.left}, 'date', x.offer_until`, toAnswer.step, `x.status = 'accepted' AND ${toAnswer.soon} ORDER BY x.offer_until`),
   },
   {
-    kind: 'deadline', params: `${UNI}, 'days', ${toSend.left}, 'date', x.send_by`, link: PAGE, once: `x.id || ':' || ${toSend.step}`,
-    from: `applications x ${OWNER} WHERE x.status IN ('draft', 'fix') AND (x.status = 'draft' OR x.sent_at IS NULL) AND ${toSend.soon} ORDER BY x.send_by`,
+    kind: 'deadline', params: `${UNI}, 'days', ${toSend.left}, 'date', ${LAST}, 'late', CASE WHEN x.send_by < p.today THEN 1 END`, link: PAGE, once: `x.id || ':' || ${toSend.step}`,
+    from: `applications x ${OWNER} WHERE x.status IN ('draft', 'fix') AND (x.status = 'draft' OR x.sent_at IS NULL) AND ${toSend.soon} ORDER BY ${LAST}`,
   },
   {
     // What was asked for and has not come. Close to the last day the reminder above says it.
@@ -202,8 +204,8 @@ const REMINDERS: Reminder[] = [
   },
   {
     // A paper, its apostille and its translation run out together: one reminder for all.
-    kind: 'doc_expiring', params: `'doc', x.type, 'date', x.expires_on`, link: `'/docs'`, once: `u.id || ':' || x.type || ':' || ${valid.step}`,
-    from: `documents x ${OWNER} WHERE x.replaced_by IS NULL AND ${valid.soon} ORDER BY x.expires_on`,
+    kind: 'doc_expiring', params: `'doc', x.type, 'date', x.expires_on`, link: `'/docs?doc=' || x.id`, once: `u.id || ':' || x.type || ':' || ${valid.step}`,
+    from: `documents x ${OWNER} WHERE x.replaced_by IS NULL AND ${valid.soon} ORDER BY x.expires_on, x.part != 'main', x.id`,
   },
   {
     kind: 'overdue', params: `'count', count(*)`, link: `'/staff/queue'`, once: `u.id || ':' || p.today`,

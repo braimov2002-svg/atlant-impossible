@@ -53,7 +53,8 @@ export function Wishes({ program, starts, ev, major, words }: { program: Program
   const t = useT(places);
   const f = useFmt();
   const majors = program.majors ?? [];
-  const free = majors.length > 1 || (!majors.length && program.fields.length > 1);
+  // Few lists of ours are complete: a subject may be typed, unless the programme is that one subject.
+  const free = program.level !== 'language' && !(majors.length === 1 && (program.name.en ?? '').includes(majors[0]));
   if (starts.length < 2 && !free) return null;
   return (
     <div className="stack g24">

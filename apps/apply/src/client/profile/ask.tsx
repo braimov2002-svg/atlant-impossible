@@ -1,14 +1,14 @@
 // The questions of the profile. A field shows exactly what is typed while it is in use, and
 // afterwards what was kept of it; what is wrong is said once the field is left.
 import { useEffect, useRef, useState, type ComponentProps, type KeyboardEvent, type ReactNode } from 'react';
-import { gradePercent, SCALES, type Scale, type Uni } from '../../shared/profile';
+import { gradePercent, hasCyrillic, SCALE_ORDER, SCALES, type Scale, type Uni } from '../../shared/profile';
 import { useFmt, useT } from '../context';
 import { fields, problems, type FieldPath } from '../i18n/fields';
 import { profile } from '../i18n/profile';
 import { NumberField } from '../ui/fields';
 import { Btn, DateField, Input, Select } from '../ui/kit';
 import { save, tell, typing, useDraft, type Changes } from './draft';
-import { hasCyrillic, langOf, toLatin } from './latin';
+import { toLatin } from './latin';
 
 type Path = Exclude<FieldPath, 'certs' | 'no_certs' | `goals.${string}`>;
 interface Ask { at: Path; label?: ReactNode; hint?: ReactNode; optional?: boolean }
@@ -25,7 +25,7 @@ function useAsk(at: Path) {
 }
 
 /** Knows when a question is entered and left. A complaint already made stays until it is put right. */
-function Hold({ at, value, wrong, onLeave, children }: { at: Path; value: unknown; wrong: string | undefined; onLeave?: () => void; children: ReactNode }) {
+function Hold({ at, value, wrong, children }: { at: Path; value: unknown; wrong: string | undefined; children: ReactNode }) {
   useEffect(() => () => typing(null), []);
   return (
     <div
@@ -34,7 +34,6 @@ function Hold({ at, value, wrong, onLeave, children }: { at: Path; value: unknow
       onBlur={(e) => {
         if (e.currentTarget.contains(e.relatedTarget)) return;
         typing(null);
-        onLeave?.();
         void save();
       }}
     >
@@ -59,7 +58,7 @@ export function Words({ at, label, hint, optional, show = (v) => v, read = (v) =
   return (
     <Hold at={at} value={value} wrong={wrong}>
       <Input
-        {...rest} lang={langOf(now)} {...(latin && { className: 'input pf-caps', autoCapitalize: 'characters', spellCheck: false })} enterKeyHint="next"
+        {...rest} {...(latin && { className: 'input pf-caps', autoCapitalize: 'characters', spellCheck: false })} enterKeyHint="next"
         label={label ?? name} optional={optional} error={wrong} value={now} onChange={write} onFocus={() => setTyped(kept)} onBlur={() => setTyped(null)}
         hint={offer ? (
           // The press must not take the field's place away under the finger: focus stays in it.
@@ -84,33 +83,15 @@ export function Phone(ask: Ask & Pick<InputProps, 'autoComplete' | 'placeholder'
 /** Four digits without the space that a sum of money gets. */
 export const Year = (ask: Ask) => <Words {...ask} inputMode="numeric" autoComplete="off" show={(v) => String(v ?? '')} read={(v) => Number(v.replace(/\D/g, '')) || null} />;
 
-/** A day without its year is nothing yet: the field keeps silent about it, the page does not. */
-export function useHalf(value: string) {
-  const t = useT(profile);
-  const box = useRef<HTMLDivElement>(null);
-  const [half, setHalf] = useState(false);
-  const look = () => {
-    const now = !value && [...box.current?.querySelectorAll<HTMLInputElement>('input, select') ?? []].some((x) => x.value !== '');
-    setHalf(now);
-    return now;
-  };
-  return { box, look, half: half && !value ? t('whole_date') : undefined };
-}
 export function Day({ at, label, hint, optional, autoComplete }: Ask & { autoComplete?: string }) {
   const { name, value, wrong, change } = useAsk(at);
-  const { box, look, half } = useHalf(value as string);
-  const error = wrong || half;
   return (
-    <div ref={box}>
-      <Hold at={at} value={value} wrong={error} onLeave={look}>
-        <DateField label={label ?? name} hint={hint} optional={optional} error={error} autoComplete={autoComplete} value={value as string} onChange={change} />
-      </Hold>
-    </div>
+    <Hold at={at} value={value} wrong={wrong}>
+      <DateField label={label ?? name} hint={hint} optional={optional} error={wrong} autoComplete={autoComplete} value={value as string} onChange={change} />
+    </Hold>
   );
 }
 
-/** The likely ones first: left to itself an object puts keys that look like numbers in their order. */
-const ORDER: Scale[] = ['5', '100', '4', '4.5', '10'];
 /** A mark and the scale it is on, and what universities will make of it. */
 export function Grade({ part, optional }: { part: 'school' | 'uni'; optional?: boolean }) {
   const { p, sure } = useDraft();
@@ -126,7 +107,7 @@ export function Grade({ part, optional }: { part: 'school' | 'uni'; optional?: b
       <Hold at={`${part}.grade`} value={value} wrong={wrong}>
         <NumberField label={name(`${part}.grade`)} hint={pct !== null && t('percent', { n: f.num(pct, 1) })} optional={optional} error={wrong} value={value as number | null} onChange={change} />
       </Hold>
-      <Select label={name(`${part}.scale`)} empty={false} options={ORDER.map((value) => ({ value, label: f.name(SCALES[value].names) }))} value={scale} onChange={(v) => tell({ [part]: { scale: v as Scale } })} />
+      <Select label={name(`${part}.scale`)} empty={false} options={SCALE_ORDER.map((value) => ({ value, label: f.name(SCALES[value].names) }))} value={scale} onChange={(v) => tell({ [part]: { scale: v as Scale } })} />
     </div>
   );
 }

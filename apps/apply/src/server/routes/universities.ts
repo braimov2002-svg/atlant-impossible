@@ -43,14 +43,14 @@ async function save(c: Ctx, ref: string, change: D1PreparedStatement) {
 const refresh = (c: Ctx, id?: number) => later(c, refreshDrafts(c.env, id).then((told) => (told.length ? deliver(c, told) : null)));
 
 app.get('/universities', async (c) => {
-  const rows = await all<{ id: number; slug: string; name: string; country: string; city: string; active: number; checked_at: string; edited: number; programs: number; applications: number }>(
+  const rows = await all<{ id: number; slug: string; name: string; country: string; city: string; active: number; checked_at: string; checked_by: 'staff' | null; edited: number; programs: number; applications: number }>(
     c.env.DB,
     `SELECT u.id, u.slug, json_extract(u.data, '$.name') AS name, u.country, json_extract(u.data, '$.city') AS city, u.active, u.checked_at,
-            u.edited_by IS NOT NULL AS edited, json_array_length(u.data, '$.programs') AS programs,
+            json_extract(u.data, '$.checked_by') AS checked_by, u.edited_by IS NOT NULL AS edited, json_array_length(u.data, '$.programs') AS programs,
             (SELECT count(*) FROM applications a WHERE a.university_id = u.id) AS applications
        FROM universities u ORDER BY u.country, name`,
   );
-  return c.json({ universities: rows.map((r) => ({ ...r, active: !!r.active, edited: !!r.edited })) });
+  return c.json({ universities: rows.map((r) => ({ ...r, active: !!r.active, edited: !!r.edited, checked_by: r.checked_by ?? undefined })) });
 });
 
 app.get('/universities/:id', async (c) => {

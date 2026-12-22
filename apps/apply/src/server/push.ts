@@ -51,10 +51,13 @@ async function vapid(env: Bindings, endpoint: string, now: number) {
 export async function wake(env: Bindings, userIds: number[], now = Date.now()) {
   if (!pushOn(env) || !userIds.length) return;
   const ids = [...new Set(userIds)].slice(0, 20);
-  await run(env.DB, `UPDATE notifications SET push = 0 WHERE push = 1 AND user_id IN (${ids.map(() => '?').join()})`, ...ids);
-  const subs = await all<{ endpoint: string }>(
-    env.DB, `SELECT endpoint FROM push_subs WHERE user_id IN (${ids.map(() => '?').join()}) ORDER BY created_at DESC LIMIT 30`, ...ids,
+  const list = await all<{ endpoint: string; user_id: number }>(
+    env.DB, 'SELECT s.endpoint, s.user_id FROM json_each(?) j JOIN push_subs s ON s.user_id = j.value ORDER BY j.key, s.created_at DESC', JSON.stringify(ids),
   );
+  // 30 devices in one run (nobody has more than 10); whoever does not fit in keeps the mark too.
+  const wait = new Set(list.slice(30).map((s) => s.user_id));
+  const subs = list.filter((s) => !wait.has(s.user_id));
+  await run(env.DB, 'UPDATE notifications SET push = 0 WHERE push = 1 AND user_id IN (SELECT value FROM json_each(?))', JSON.stringify(ids.filter((id) => !wait.has(id))));
   await Promise.all(
     subs.map(async ({ endpoint }) => {
       try {
@@ -71,7 +74,7 @@ export async function wake(env: Bindings, userIds: number[], now = Date.now()) {
 /** The next people whose devices have not been woken yet, whoever has waited longest first. After a day it is no news any more. */
 export async function wakeWaiting(env: Bindings) {
   const rows = await all<{ user_id: number }>(
-    env.DB, `SELECT user_id FROM notifications WHERE push = 1 AND created_at > datetime('now', '-1 day') GROUP BY user_id ORDER BY min(id) LIMIT 20`,
+    env.DB, `SELECT user_id FROM notifications WHERE push = 1 AND read_at IS NULL AND created_at > datetime('now', '-1 day') GROUP BY user_id ORDER BY min(id) LIMIT 20`,
   );
   await wake(env, rows.map((r) => r.user_id));
 }

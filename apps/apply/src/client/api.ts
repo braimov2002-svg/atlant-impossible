@@ -11,6 +11,9 @@ export class ApiError extends Error {
   }
 }
 
+/** The server was not reached: nothing has happened there. */
+export const offline = (e: unknown) => e instanceof ApiError && e.code === 'network';
+
 /** Fired when the server says the session is over; the app then shows the sign-in page. */
 export const SIGNED_OUT = 'apply:signed-out';
 /** Fired when the person has to agree to a new privacy text first. */

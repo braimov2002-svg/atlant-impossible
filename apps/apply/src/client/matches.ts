@@ -28,10 +28,11 @@ export function useMatches(want: Want = {}, profile?: Profile): { list: Match[] 
   const p = profile ?? mine.data?.profile ?? nobody;
   // Pages write the wish anew on every render; what it says decides, not which object it is.
   const wish = JSON.stringify(want);
-  const wait = !profile && user?.role === 'student' && !mine.data && !mine.error;
+  // A student whose answers have not come is no stranger: better nothing than chances counted without them.
+  const wait = !profile && user?.role === 'student' && !mine.data;
   const list = useMemo(() => (cat.data && !wait ? matchAll(cat.data, p, tashkentToday(), JSON.parse(wish) as Want) : undefined), [cat.data, p, wish, wait]);
   return {
-    list, catalog: cat.data, profile: p, error: cat.data ? null : cat.error,
+    list, catalog: cat.data, profile: p, error: cat.data ? (wait ? mine.error : null) : cat.error,
     reload: async () => void (await Promise.all([cat.reload(), mine.reload()])),
   };
 }

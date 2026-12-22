@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { addWorkDays, daysBetween, tashkentToday } from '../src/shared/dates';
+import { passwordProblem } from '../src/shared/limits';
+import { LANGS, testLabel, testName } from '../src/shared/names';
 import { cleanProfile, completeness, gradePercent, missingFor, profileProblems } from '../src/shared/profile';
 import { student } from './sample';
 
@@ -49,6 +51,19 @@ describe('profile', () => {
     });
   });
 
+  it('notices a year that contradicts «finished», and parents in Cyrillic', () => {
+    const school = { name: 'School No. 17', years: 11, grade: 4.5, scale: '5' };
+    const year = (end_year: number, finished: boolean | null) => profileProblems(student({ school: { ...school, end_year, finished } }), '2026-12-22')['school.end_year'];
+    expect([year(2026, true), year(2027, false), year(2026, false), year(2030, null)]).toEqual([undefined, undefined, undefined, undefined]);
+    expect([year(2027, true), year(2025, false), year(1960, true), year(2040, null)]).toEqual(['year', 'year', 'year', 'year']);
+
+    const parents = student({ family: { father_name: 'Каримов Алишер', mother_name: '-' } });
+    expect(profileProblems(parents, '2026-12-22')).toEqual({ 'family.father_name': 'latin' });
+    expect(missingFor(parents, { level: 'bachelor', country: 'KR' }, '2026-12-22')).toEqual(['family.father_name']);
+    // Where nobody asks for the parents, their names hold nothing up.
+    expect(missingFor(parents, { level: 'bachelor', country: 'IT' }, '2026-12-22')).toEqual([]);
+  });
+
   it('counts how full it is', () => {
     expect(completeness(cleanProfile({})).percent).toBe(0);
     const full = completeness(student());
@@ -58,11 +73,34 @@ describe('profile', () => {
     expect(completeness(student({ certs: [] })).missing).toEqual(['certs']);
   });
 
+  it('counts what the wish itself makes necessary', () => {
+    // Korea asks for both parents, a master's for the university before it.
+    expect(completeness(student({ family: {} })).missing).toEqual(['family.father_name', 'family.mother_name']);
+    expect(completeness(student({ family: {}, goals: { level: 'bachelor', countries: ['IT'] } })).percent).toBe(100);
+    expect(completeness(student({ goals: { level: 'master', countries: ['IT'] } })).missing).toEqual(['uni.name', 'uni.degree', 'uni.end_year', 'uni.grade']);
+  });
+
   it('knows what one application needs', () => {
     expect(missingFor(student(), { level: 'bachelor', country: 'KR' })).toEqual([]);
     expect(missingFor(student({ family: {} }), { level: 'bachelor', country: 'KR' })).toEqual(['family.father_name', 'family.mother_name']);
     expect(missingFor(student({ family: {} }), { level: 'bachelor', country: 'IT' })).toEqual([]);
-    expect(missingFor(student(), { level: 'master', country: 'IT' })).toEqual(['uni.name', 'uni.end_year', 'uni.grade']);
+    expect(missingFor(student(), { level: 'master', country: 'IT' })).toEqual(['uni.name', 'uni.degree', 'uni.end_year', 'uni.grade']);
+  });
+});
+
+describe('exams', () => {
+  it('are named in the language of the reader', () => {
+    expect(LANGS.map((l) => testLabel('cefr_de', 4, l))).toEqual(['Nemis tili B2', 'Немецкий B2', 'German B2']);
+    expect(LANGS.map((l) => testName('cefr_en', l))).toEqual(['CEFR (ingliz tili)', 'CEFR (английский)', 'CEFR (English)']);
+    expect([testLabel('ielts', 6, 'uz'), testLabel('topik', 4, 'ru'), testLabel('toefl', 71, 'en'), testName('sat', 'uz')]).toEqual(['IELTS 6.0', 'TOPIK 4', 'TOEFL iBT 71', 'SAT']);
+  });
+});
+
+describe('a password', () => {
+  it('has to be long enough and more than digits or one thing repeated', () => {
+    expect(['1234567', 'x'.repeat(201)].map(passwordProblem)).toEqual(['password_short', 'password_short']);
+    expect(['12345678', 'aaaaaaaa', 'abcabcabc'].map(passwordProblem)).toEqual(['password_common', 'password_common', 'password_common']);
+    expect(passwordProblem('olma-daraxt')).toBeNull();
   });
 });
 

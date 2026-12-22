@@ -1,7 +1,6 @@
 // "Can I get in?", point by point: what the university officially asks and what there is.
 import { tashkentToday } from '../../shared/dates';
 import type { Check, CheckState, Evaluation } from '../../shared/match';
-import { testLabel } from '../../shared/names';
 import { useFmt, useT } from '../context';
 import { dict } from '../i18n';
 import { Link } from '../router';
@@ -135,9 +134,9 @@ export function Checks({ ev, who = 'you' }: { ev: Evaluation; who?: 'you' | 'the
       return { need: t(c.need), have, tell: t('tell_edu'), to: '/profile/study' };
     }
     if (c.key === 'language') {
-      const tests = c.needs.map((n) => testLabel(n.test, n.min)).join(t('or'));
+      const tests = c.needs.map((n) => f.result(n.test, n.min)).join(t('or'));
       const need = c.free ? (tests ? t('no_test_but', { tests }) : t('no_test')) : tests || t('lang_unknown');
-      const x = c.have ? testLabel(c.have.test, c.have.score) : '';
+      const x = c.have ? f.result(c.have.test, c.have.score) : '';
       const key =
         !c.have ? (c.state === 'fail' ? 'no_cert' : c.state === 'ask' ? 'lang_ask' : null)
         : c.state === 'ask' ? 'other_cert'
@@ -162,8 +161,8 @@ export function Checks({ ev, who = 'you' }: { ev: Evaluation; who?: 'you' | 'the
     const sum = (n: number) => f.money(n, 'USD');
     return { need: t('budget', { sum: sum(c.need!) }), have: t(they ? 'their_budget' : 'your_budget', { sum: sum(c.have!) }) };
   };
-  // Our own remark about the budget is worth a line only when both numbers are known.
-  const list = ev.checks.filter((c) => c.key !== 'budget' || c.state !== 'none');
+  // Our own remark about the budget is worth a line only when both numbers are known, and there is something to pay.
+  const list = ev.checks.filter((c) => c.key !== 'budget' || (c.state !== 'none' && c.need));
   return (
     <ul className="checks" aria-label={t('list')}>
       {list.map((c) => {

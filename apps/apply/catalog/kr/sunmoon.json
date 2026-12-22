@@ -37,8 +37,13 @@
     "ru": "Частный университет в городе Асан, к югу от Сеула. Есть гуманитарные и социальные науки, инженерия, искусство, здоровье и спорт, а также свой институт корейского языка.",
     "en": "A private university in Asan, a city south of Seoul. It teaches humanities, social sciences, engineering, arts, health and sport, and has its own Korean Language Institute."
   },
-  "accept": {"high": false},
-  "flags": ["ieqas_degree", "ieqas_language"],
+  "accept": {
+    "high": false
+  },
+  "flags": [
+    "ieqas_degree",
+    "ieqas_language"
+  ],
   "sources": [
     {
       "url": "https://global.sunmoon.ac.kr/bbs/content.php?co_id=student_01",
@@ -75,7 +80,11 @@
       "title": "선문대학교 한국어교육원 2026학년도 모집요강: Korean Language Institute guide 2026 (PDF)",
       "official": true
     },
-    {"url": "https://kli.sunmoon.ac.kr/new/", "title": "Korean Language Institute: calendar, bank balance and admission pages", "official": true},
+    {
+      "url": "https://kli.sunmoon.ac.kr/new/",
+      "title": "Korean Language Institute: calendar, bank balance and admission pages",
+      "official": true
+    },
     {
       "url": "https://global.sunmoon.ac.kr/data/file/student01/guide_eng_graduate_2026.pdf",
       "title": "Graduate School guide for international students 2026 (PDF, English)",
@@ -102,12 +111,27 @@
     {
       "code": "language",
       "level": "language",
-      "name": {"uz": "Koreys tili kursi", "ru": "Курс корейского языка", "en": "Korean language course"},
-      "teach": ["ko"],
+      "name": {
+        "uz": "Koreys tili kursi",
+        "ru": "Курс корейского языка",
+        "en": "Korean language course"
+      },
+      "teach": [
+        "ko"
+      ],
       "fields": [],
-      "tuition": {"min": 1400000, "max": 1400000, "currency": "KRW", "per": "term", "year": 2026},
+      "tuition": {
+        "min": 1400000,
+        "max": 1400000,
+        "currency": "KRW",
+        "per": "term",
+        "year": 2026
+      },
       "months": null,
-      "fee": {"amount": 50000, "currency": "KRW"},
+      "fee": {
+        "amount": 50000,
+        "currency": "KRW"
+      },
       "min_grade": null,
       "tests": [],
       "tests_required": false,
@@ -117,20 +141,41 @@
         "en": "A language certificate is not on the list of documents. Having finished school is enough."
       },
       "school_years": null,
-      "funds": {"amount": 8000000, "currency": "KRW"},
+      "funds": {
+        "amount": 8000000,
+        "currency": "KRW"
+      },
       "docs": [
         {
           "type": "application_form",
           "required": true,
-          "note": {"uz": "Uway tizimida onlayn to'ldiriladi.", "ru": "Заполняют онлайн в системе Uway.", "en": "Filled in online through Uway."}
+          "note": {
+            "uz": "Uway tizimida onlayn to'ldiriladi.",
+            "ru": "Заполняют онлайн в системе Uway.",
+            "en": "Filled in online through Uway."
+          }
         },
-        {"type": "passport", "required": true, "note": {"uz": "Nusxasi.", "ru": "Копия.", "en": "A copy."}},
-        {"type": "photo", "required": true},
+        {
+          "type": "passport",
+          "required": true,
+          "note": {
+            "uz": "Nusxasi.",
+            "ru": "Копия.",
+            "en": "A copy."
+          }
+        },
+        {
+          "type": "photo",
+          "required": true
+        },
         {
           "type": "school_diploma",
           "required": true,
           "apostille": true,
-          "translate": ["ko", "en"],
+          "translate": [
+            "ko",
+            "en"
+          ],
           "original": true,
           "note": {
             "uz": "Maktab yoki undan yuqori o'quv yurti hujjati: asl nusxa va oddiy nusxa, Asandagi kampusga pochta orqali yuboriladi. Apostil o'rniga konsullik tasdig'i ham bo'ladi, tarjima notarial. Hujjatlar qaytarilmaydi.",
@@ -138,7 +183,14 @@
             "en": "From school or higher: the original and a copy, by post to the Asan campus. Consular confirmation can replace the apostille; the translation must be notarised. Papers are not returned."
           }
         },
-        {"type": "school_transcript", "required": true, "translate": ["ko", "en"]},
+        {
+          "type": "school_transcript",
+          "required": true,
+          "translate": [
+            "ko",
+            "en"
+          ]
+        },
         {
           "type": "bank_statement",
           "required": true,
@@ -151,7 +203,10 @@
         {
           "type": "family_certificate",
           "required": false,
-          "translate": ["ko", "en"],
+          "translate": [
+            "ko",
+            "en"
+          ],
           "note": {
             "uz": "Faqat pul ota-onangiz hisobida bo'lsa.",
             "ru": "Только если деньги на счёте родителей.",
@@ -160,10 +215,42 @@
         }
       ],
       "intakes": [
-        {"term": "2027-03", "open": null, "close": null, "docs_by": null, "result": null, "start": "2027-03-02", "sure": false},
-        {"term": "2027-06", "open": null, "close": null, "docs_by": null, "result": null, "start": "2027-06-01", "sure": false},
-        {"term": "2027-09", "open": null, "close": null, "docs_by": null, "result": null, "start": "2027-09-01", "sure": false},
-        {"term": "2027-11", "open": null, "close": null, "docs_by": null, "result": null, "start": "2027-11-30", "sure": false}
+        {
+          "term": "2027-03",
+          "open": null,
+          "close": null,
+          "docs_by": null,
+          "result": null,
+          "start": "2027-03-02",
+          "sure": false
+        },
+        {
+          "term": "2027-06",
+          "open": null,
+          "close": null,
+          "docs_by": null,
+          "result": null,
+          "start": "2027-06-01",
+          "sure": false
+        },
+        {
+          "term": "2027-09",
+          "open": null,
+          "close": null,
+          "docs_by": null,
+          "result": null,
+          "start": "2027-09-01",
+          "sure": false
+        },
+        {
+          "term": "2027-11",
+          "open": null,
+          "close": null,
+          "docs_by": null,
+          "result": null,
+          "start": "2027-11-30",
+          "sure": false
+        }
       ],
       "result_weeks": 1,
       "method": "portal",
@@ -180,14 +267,42 @@
     {
       "code": "bachelor-ko",
       "level": "bachelor",
-      "name": {"uz": "Bakalavr, koreys tilida", "ru": "Бакалавриат на корейском языке", "en": "Bachelor's, Korean track"},
-      "teach": ["ko"],
-      "fields": ["humanities", "social", "science", "sport", "engineering", "design", "health"],
-      "tuition": {"min": 3724850, "max": 4582775, "currency": "KRW", "per": "semester", "year": 2026},
+      "name": {
+        "uz": "Bakalavr, koreys tilida",
+        "ru": "Бакалавриат на корейском языке",
+        "en": "Bachelor's, Korean track"
+      },
+      "teach": [
+        "ko"
+      ],
+      "fields": [
+        "humanities",
+        "social",
+        "science",
+        "sport",
+        "engineering",
+        "design",
+        "health"
+      ],
+      "tuition": {
+        "min": 3724850,
+        "max": 4582775,
+        "currency": "KRW",
+        "per": "semester",
+        "year": 2026
+      },
       "months": 48,
-      "fee": {"amount": 80000, "currency": "KRW"},
+      "fee": {
+        "amount": 80000,
+        "currency": "KRW"
+      },
       "min_grade": null,
-      "tests": [{"test": "topik", "min": 3}],
+      "tests": [
+        {
+          "test": "topik",
+          "min": 3
+        }
+      ],
       "tests_required": false,
       "tests_note": {
         "uz": "TOPIK 3 (TOPIK iBT ham bo'ladi). Sertifikat bo'lmasa, universitetning o'z koreys tili imtihonidan o'tish mumkin (2026-yil sentabr qabuli uchun u suhbat bilan birga 25-iyunda bo'lgan). King Sejong institutining Intermediate 1 sertifikati yoki Koreyadagi ijtimoiy integratsiya dasturini (KIIP) tugatganlik ham qabul qilinadi.",
@@ -195,13 +310,19 @@
         "en": "TOPIK 3 (TOPIK iBT counts too). Without it you can pass the university's own Korean test (for September 2026 it was on 25 June, with the interview). King Sejong Institute Intermediate 1 or completing Korea's social integration programme (KIIP) is also accepted."
       },
       "school_years": null,
-      "funds": {"amount": 16000000, "currency": "KRW"},
+      "funds": {
+        "amount": 16000000,
+        "currency": "KRW"
+      },
       "docs": [
         {
           "type": "school_diploma",
           "required": true,
           "apostille": true,
-          "translate": ["ko", "en"],
+          "translate": [
+            "ko",
+            "en"
+          ],
           "original": "after",
           "note": {
             "uz": "Ariza onlayn topshiriladi, asl hujjatlarni faqat qabul qilinganlar pochta orqali yoki shaxsan beradi. Apostil o'rniga konsullik tasdig'i ham bo'ladi, tarjima notarial. Muddatida berilmasa, qabul bekor qilinishi mumkin. Hujjatlar qaytarilmaydi.",
@@ -212,7 +333,10 @@
         {
           "type": "school_transcript",
           "required": false,
-          "translate": ["ko", "en"],
+          "translate": [
+            "ko",
+            "en"
+          ],
           "note": {
             "uz": "2024-yil qoidalarida barcha sinflar baholari so'ralgan. 2026-yil qoidalarida ham kerakmi, aniqlay olmadik: tayyorlab qo'ying.",
             "ru": "В правилах 2024 года просили оценки за все классы. Нужны ли они по правилам 2026 года, выяснить не удалось: подготовьте заранее.",
@@ -222,7 +346,10 @@
         {
           "type": "birth_certificate",
           "required": true,
-          "translate": ["ko", "en"],
+          "translate": [
+            "ko",
+            "en"
+          ],
           "note": {
             "uz": "Unda siz va ota-onangizning fuqaroligi hamda qarindoshligingiz ko'rinishi kerak. O'rniga oila tarkibi haqida ma'lumotnoma ham bo'ladi. Tarjima notarial.",
             "ru": "В нём должны быть видны ваше гражданство, гражданство родителей и родство. Вместо него подходит справка о составе семьи. Перевод нотариальный.",
@@ -259,8 +386,24 @@
         }
       ],
       "intakes": [
-        {"term": "2027-03", "open": null, "close": null, "docs_by": null, "result": null, "start": null, "sure": false},
-        {"term": "2027-09", "open": "2027-06-08", "close": "2027-06-12", "docs_by": null, "result": "2027-07-09", "start": null, "sure": false}
+        {
+          "term": "2027-03",
+          "open": null,
+          "close": null,
+          "docs_by": null,
+          "result": null,
+          "start": null,
+          "sure": false
+        },
+        {
+          "term": "2027-09",
+          "open": "2027-06-08",
+          "close": "2027-06-12",
+          "docs_by": null,
+          "result": "2027-07-09",
+          "start": null,
+          "sure": false
+        }
       ],
       "result_weeks": null,
       "method": "portal",
@@ -281,19 +424,52 @@
     {
       "code": "bachelor-en",
       "level": "bachelor",
-      "name": {"uz": "Bakalavr, ingliz tilida", "ru": "Бакалавриат на английском языке", "en": "Bachelor's, English track"},
-      "teach": ["en"],
-      "fields": ["it", "business"],
-      "majors": ["Computer Science and Engineering", "International Business and Trade"],
-      "tuition": {"min": 3724850, "max": 4582775, "currency": "KRW", "per": "semester", "year": 2026},
+      "name": {
+        "uz": "Bakalavr, ingliz tilida",
+        "ru": "Бакалавриат на английском языке",
+        "en": "Bachelor's, English track"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "it",
+        "business"
+      ],
+      "majors": [
+        "Computer Science and Engineering",
+        "International Business and Trade"
+      ],
+      "tuition": {
+        "min": 3724850,
+        "max": 4582775,
+        "currency": "KRW",
+        "per": "semester",
+        "year": 2026
+      },
       "months": 48,
-      "fee": {"amount": 80000, "currency": "KRW"},
+      "fee": {
+        "amount": 80000,
+        "currency": "KRW"
+      },
       "min_grade": null,
       "tests": [
-        {"test": "ielts", "min": 5.5},
-        {"test": "toefl", "min": 59},
-        {"test": "cefr_en", "min": 4},
-        {"test": "teps", "min": 202}
+        {
+          "test": "ielts",
+          "min": 5.5
+        },
+        {
+          "test": "toefl",
+          "min": 59
+        },
+        {
+          "test": "cefr_en",
+          "min": 4
+        },
+        {
+          "test": "teps",
+          "min": 202
+        }
       ],
       "tests_required": true,
       "tests_note": {
@@ -302,13 +478,19 @@
         "en": "TOEFL iBT: 3.5 on the new 1–6 scale or 59 on the old 120-point one. A CEFR certificate must be at B2."
       },
       "school_years": null,
-      "funds": {"amount": 16000000, "currency": "KRW"},
+      "funds": {
+        "amount": 16000000,
+        "currency": "KRW"
+      },
       "docs": [
         {
           "type": "school_diploma",
           "required": true,
           "apostille": true,
-          "translate": ["ko", "en"],
+          "translate": [
+            "ko",
+            "en"
+          ],
           "original": "after",
           "note": {
             "uz": "Ariza onlayn topshiriladi, asl hujjatlarni faqat qabul qilinganlar pochta orqali yoki shaxsan beradi. Apostil o'rniga konsullik tasdig'i ham bo'ladi, tarjima notarial. Muddatida berilmasa, qabul bekor qilinishi mumkin. Hujjatlar qaytarilmaydi.",
@@ -319,7 +501,10 @@
         {
           "type": "school_transcript",
           "required": false,
-          "translate": ["ko", "en"],
+          "translate": [
+            "ko",
+            "en"
+          ],
           "note": {
             "uz": "2024-yil qoidalarida barcha sinflar baholari so'ralgan. 2026-yil qoidalarida ham kerakmi, aniqlay olmadik: tayyorlab qo'ying.",
             "ru": "В правилах 2024 года просили оценки за все классы. Нужны ли они по правилам 2026 года, выяснить не удалось: подготовьте заранее.",
@@ -329,7 +514,10 @@
         {
           "type": "birth_certificate",
           "required": true,
-          "translate": ["ko", "en"],
+          "translate": [
+            "ko",
+            "en"
+          ],
           "note": {
             "uz": "Unda siz va ota-onangizning fuqaroligi hamda qarindoshligingiz ko'rinishi kerak. O'rniga oila tarkibi haqida ma'lumotnoma ham bo'ladi. Tarjima notarial.",
             "ru": "В нём должны быть видны ваше гражданство, гражданство родителей и родство. Вместо него подходит справка о составе семьи. Перевод нотариальный.",
@@ -345,7 +533,10 @@
             "en": "Without a passport, a copy of the ID card."
           }
         },
-        {"type": "language_cert", "required": true},
+        {
+          "type": "language_cert",
+          "required": true
+        },
         {
           "type": "bank_statement",
           "required": true,
@@ -358,8 +549,24 @@
         }
       ],
       "intakes": [
-        {"term": "2027-03", "open": null, "close": null, "docs_by": null, "result": null, "start": null, "sure": false},
-        {"term": "2027-09", "open": "2027-06-08", "close": "2027-06-12", "docs_by": null, "result": "2027-07-09", "start": null, "sure": false}
+        {
+          "term": "2027-03",
+          "open": null,
+          "close": null,
+          "docs_by": null,
+          "result": null,
+          "start": null,
+          "sure": false
+        },
+        {
+          "term": "2027-09",
+          "open": "2027-06-08",
+          "close": "2027-06-12",
+          "docs_by": null,
+          "result": "2027-07-09",
+          "start": null,
+          "sure": false
+        }
       ],
       "result_weeks": null,
       "method": "portal",
@@ -385,18 +592,44 @@
         "ru": "Магистратура (General Graduate School)",
         "en": "Master's (General Graduate School)"
       },
-      "teach": ["ko", "en"],
-      "fields": ["humanities"],
-      "majors": ["Korean Language and Literature"],
+      "teach": [
+        "ko",
+        "en"
+      ],
+      "fields": [
+        "humanities",
+        "social",
+        "science",
+        "engineering",
+        "health"
+      ],
+      "majors": [
+        "Korean Language and Literature"
+      ],
       "tuition": null,
       "months": 24,
-      "fee": {"amount": 50000, "currency": "KRW"},
+      "fee": {
+        "amount": 50000,
+        "currency": "KRW"
+      },
       "min_grade": null,
       "tests": [
-        {"test": "topik", "min": 4},
-        {"test": "ielts", "min": 5.5},
-        {"test": "toefl", "min": 71},
-        {"test": "teps", "min": 326}
+        {
+          "test": "topik",
+          "min": 4
+        },
+        {
+          "test": "ielts",
+          "min": 5.5
+        },
+        {
+          "test": "toefl",
+          "min": 71
+        },
+        {
+          "test": "teps",
+          "min": 326
+        }
       ],
       "tests_required": null,
       "tests_note": {
@@ -405,20 +638,34 @@
         "en": "English-taught programmes need IELTS 5.5, TOEFL 71 or New TEPS 326, and no TOPIK. TOPIK 4 is stated for Korean Language and Literature; we did not find the level for other departments, so ask the university."
       },
       "school_years": null,
-      "funds": {"amount": 16000000, "currency": "KRW"},
+      "funds": {
+        "amount": 16000000,
+        "currency": "KRW"
+      },
       "docs": [
         {
           "type": "uni_diploma",
           "required": true,
           "apostille": true,
-          "translate": ["ko", "en"],
+          "translate": [
+            "ko",
+            "en"
+          ],
           "note": {
             "uz": "Apostil o'rniga elchixona tasdig'i ham bo'ladi, tarjima notarial. Hali bitirmaganlar avval bitirishi kutilayotgani haqida ma'lumotnoma, keyin diplom topshiradi.",
             "ru": "Вместо апостиля подходит заверение посольства, перевод нотариальный. Кто ещё не окончил, сначала сдаёт справку об ожидаемом окончании, потом диплом.",
             "en": "Embassy legalisation can replace the apostille; the translation must be notarised. If you have not graduated yet, first a certificate of expected graduation, then the diploma."
           }
         },
-        {"type": "uni_transcript", "required": true, "apostille": true, "translate": ["ko", "en"]},
+        {
+          "type": "uni_transcript",
+          "required": true,
+          "apostille": true,
+          "translate": [
+            "ko",
+            "en"
+          ]
+        },
         {
           "type": "language_cert",
           "required": true,
@@ -439,8 +686,24 @@
         }
       ],
       "intakes": [
-        {"term": "2027-03", "open": "2026-10-14", "close": "2026-10-30", "docs_by": null, "result": "2026-12-03", "start": null, "sure": true},
-        {"term": "2027-03", "open": "2026-11-23", "close": "2026-12-04", "docs_by": null, "result": "2027-01-06", "start": null, "sure": true}
+        {
+          "term": "2027-03",
+          "open": "2026-10-14",
+          "close": "2026-10-30",
+          "docs_by": null,
+          "result": "2026-12-03",
+          "start": null,
+          "sure": true
+        },
+        {
+          "term": "2027-03",
+          "open": "2026-11-23",
+          "close": "2026-12-04",
+          "docs_by": null,
+          "result": "2027-01-06",
+          "start": null,
+          "sure": true
+        }
       ],
       "result_weeks": null,
       "method": "",
@@ -453,7 +716,7 @@
       },
       "notes": {
         "uz": "Narx topilmadi. Ariza to'loviga onlayn topshirish uchun yana 5 000 von qo'shiladi. Mart sanalari Graduate School umumiy jadvalidan. Unda uchinchi bosqich ham bor: 2027-yil 11–14-yanvar, natija 3-fevral. Xorijliklar uchun 2026-yilgi qo'llanmada esa faqat ikki bosqich yozilgan: uchinchisiga topshirib, vizaga ulgurish mumkinmi, avval universitetdan so'rang. Kafedralar va hujjatlar ro'yxati to'liq emas. Xorijliklar bo'limi: globalgrad@sunmoon.ac.kr",
-        "ru": "Цену найти не удалось. К сбору добавляют 5 000 вон за онлайн-подачу. Даты на март взяты из общего графика Graduate School. В нём есть и третий этап: 11–14 января 2027 года, результат 3 февраля. Но в правилах 2026 года для иностранцев названы только два: сначала спросите университет, можно ли подать на третий и успеть с визой. Списки кафедр и документов неполные. Отдел для иностранцев: globalgrad@sunmoon.ac.kr",
+        "ru": "Цену найти не удалось. К сбору добавляют 5 000 вон за онлайн-подачу. Даты на март взяты из общего графика Graduate School. В нём есть и третий этап: 11–14 января 2027 года, результат 3 февраля. Но в правилах 2026 года для иностранцев названы только два: сначала спросите университет, можно ли подать заявку на третий и успеть с визой. Списки кафедр и документов неполные. Отдел для иностранцев: globalgrad@sunmoon.ac.kr",
         "en": "The price was not found. Applying online adds KRW 5,000 to the application fee. The March dates are from the general calendar of the Graduate School. It also has a third round, 11–14 January 2027, with results on 3 February. The 2026 guide for foreigners names only two rounds, so first ask the university if you can use the third and still get a visa in time. The lists of departments and documents are not complete. Office for foreigners: globalgrad@sunmoon.ac.kr"
       },
       "confidence": "official"

@@ -751,7 +751,7 @@
           "required": true,
           "later": true,
           "note": {
-            "uz": "Faqat grant yutganlardan so'raladi. 2026-yil 1-noyabrdan keyin berilgan bo'lishi kerak.",
+            "uz": "Faqat grant yutganlardan so'raladi. 2026-yil 1-noyabrda yoki undan keyin berilgan bo'lishi kerak.",
             "ru": "Просят только у тех, кто получил грант. Дата выдачи не раньше 1 ноября 2026 года.",
             "en": "Only asked from those who win. It must be issued on or after 1 November 2026."
           }
@@ -885,7 +885,7 @@
           "required": true,
           "later": true,
           "note": {
-            "uz": "Faqat grant yutganlardan so'raladi. 2026-yil 1-noyabrdan keyin berilgan bo'lishi kerak.",
+            "uz": "Faqat grant yutganlardan so'raladi. 2026-yil 1-noyabrda yoki undan keyin berilgan bo'lishi kerak.",
             "ru": "Просят только у тех, кто получил грант. Дата выдачи не раньше 1 ноября 2026 года.",
             "en": "Only asked from those who win. It must be issued on or after 1 November 2026."
           }

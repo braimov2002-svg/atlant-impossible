@@ -16,7 +16,7 @@ import { go, Link } from '../router';
 import { SECTIONS, type Section as Part } from '../sections';
 import { Btn, Estimate, Flag, IconBtn, Page, Row, Rows, Section, Show, Signal } from '../ui/kit';
 import { Tile } from '../ui/tile';
-import { useMedia } from '../ui/viewer';
+import { useMedia } from '../ui/media';
 import '../css/profile.css';
 
 export default function Profile({ params }: PageProps) {
@@ -100,9 +100,9 @@ function Form({ part, head }: { part: Part; head?: boolean }) {
   const first = wrong[0] ?? open[0];
   const label = (path: string) => (path === 'goals.level' ? t('level') : field(path as keyof typeof fields));
   const link = (path: string, words: string) => <button type="button" className="link" onClick={() => jump(path)}>{words}</button>;
-  /** A few by their names; of many the number says more. */
+  /** A few by their names; of many the number says more, and it is a link only if the button leads elsewhere. */
   const named = (title: string, many: string, paths: string[]) => paths.length > 0 && (
-    <p>{paths.length > 3 ? link(paths[0], many) : <>{title}{paths.map((path, i) => <Fragment key={path}> <span className="pf-name">{link(path, label(path))}{i < paths.length - 1 && ','}</span></Fragment>)}</>}</p>
+    <p>{paths.length > 3 ? (next || first !== paths[0] ? link(paths[0], many) : many) : <>{title}{paths.map((path, i) => <Fragment key={path}> <span className="pf-name">{link(path, label(path))}{i < paths.length - 1 && ','}</span></Fragment>)}</>}</p>
   );
   const top = useHead<HTMLDivElement>();
   return (

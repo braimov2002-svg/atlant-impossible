@@ -1,9 +1,10 @@
 // The sign of the profile: its five parts as stations of one line. Beside it what the answers
 // bring – how many universities are open now – and whether they have arrived.
 import { useMemo, type ReactNode } from 'react';
+import { isUpper } from '../../shared/names';
 import type { Goals } from '../../shared/profile';
 import { tally, type Match } from '../../shared/suggest';
-import { useErrorText, useT } from '../context';
+import { useApp, useErrorText, useT } from '../context';
 import type { ApiError } from '../api';
 import { sections } from '../i18n/fields';
 import { home } from '../i18n/home';
@@ -12,7 +13,7 @@ import { useMatches } from '../matches';
 import { Link } from '../router';
 import { SECTIONS, type Section } from '../sections';
 import { Banner, Btn, Estimate, Icon, Spinner } from '../ui/kit';
-import { needsUni, save, stay, useDraft, type Draft } from './draft';
+import { save, stay, useDraft, type Draft } from './draft';
 
 const leftIn = (left: Draft['left'], s: Section) => left[s].open.length + left[s].wrong.length;
 /** The next part with something to answer, going round from the one that is open. */
@@ -96,7 +97,7 @@ export function useFit() {
     if (!list.length) return say(t('none_here'), t('none_here_text'), false);
     if (open.length) return say(t('open_now', { n: open.length }), !wished.length ? t('wished_none') : wished.length < open.length ? t('wished', { n: wished.length }) : n.info ? t('ask_more', { n: n.info }) : '');
     // Whether a master's is open nobody can say before the questions about the university are answered.
-    if (n.info || (needsUni(p.goals) && !p.uni?.degree)) return say(t('which', { n: list.length }), t('which_text'), false);
+    if (n.info || (isUpper(p.goals.level) && !p.uni?.degree)) return say(t('which', { n: list.length }), t('which_text'), false);
     return say(t('none_open'), n.wait ? t('closed', { n: n.wait }) : h('choose_none_text'));
   }, [list, p.goals, p.uni, t, h]);
 }
@@ -130,13 +131,14 @@ export function Saved({ calm }: { calm: ReactNode }) {
 }
 export function Trouble() {
   const { error } = useDraft();
+  const { online } = useApp();
   const t = useT(profile);
   const text = useErrorText();
   if (!error) return null;
   return (
-    <Banner tone="bad" title={t('not_saved')} action={<Btn kind="line" size="s" icon="arrow-clockwise" onClick={() => void save()}>{t('retry')}</Btn>}>
-      {/* Somebody saving in another window at the same moment is nothing to look into: the next try settles it. */}
-      {(error as ApiError).code !== 'changed' && `${text(error)} `}{t('not_saved_text')}
+    <Banner tone="bad" title={t('not_saved')} action={online && <Btn kind="line" size="s" icon="arrow-clockwise" onClick={() => void save()}>{t('retry')}</Btn>}>
+      {/* That there is no internet the page says already. Somebody saving in another window at the same moment is nothing to look into: the next try settles it. */}
+      {online && (error as ApiError).code !== 'changed' && `${text(error)} `}{t('not_saved_text')}
     </Banner>
   );
 }

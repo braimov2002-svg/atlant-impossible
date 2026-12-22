@@ -71,7 +71,7 @@ export const account = dict({
 
   // a link from a mail or from our staff
   reset_title: ["Yangi parol qo'ying", 'Задайте новый пароль', 'Choose a new password'],
-  reset_text: ['Saqlangach, shu yerda hisobingiz ochiladi. Boshqa qurilmalarda qaytadan kirasiz.', 'После сохранения вы сразу войдёте здесь. На других устройствах нужно будет войти заново.', 'Once it is saved, you are signed in here. On other devices you will have to sign in again.'],
+  reset_text: ['{email} hisobi uchun. Saqlangach, u shu yerda ochiladi. Boshqa qurilmalarda qaytadan kirasiz.', 'Для аккаунта {email}. После сохранения вы сразу войдёте здесь. На других устройствах нужно будет войти заново.', 'For the account {email}. Once it is saved, you are signed in here. On other devices you will have to sign in again.'],
   reset_btn: ['Saqlash va kirish', 'Сохранить и войти', 'Save and sign in'],
   old_title: ['Havola endi ishlamaydi', 'Ссылка больше не работает', 'This link no longer works'],
   old_text: ["Bunday havola bir marta va faqat ma'lum vaqt ishlaydi. Yangisini so'rang.", 'Такая ссылка срабатывает один раз и действует недолго. Запросите новую.', 'A link like this works once and only for a short time. Ask for a new one.'],
@@ -105,6 +105,7 @@ export const account = dict({
   // back from the browser to the program
   desk_title: ['Dasturga qayting', 'Вернитесь в программу', 'Go back to the program'],
   desk_text: ["Google orqali kirdingiz. Brauzer Atlant Apply dasturini ochishga ruxsat so'rasa, rozi bo'ling.", 'Вы вошли через Google. Если браузер спросит, открыть ли Atlant Apply, согласитесь.', 'You are signed in with Google. If the browser asks whether to open Atlant Apply, say yes.'],
+  desk_bad: ["Google orqali kirib bo'lmadi", 'Не удалось войти через Google', 'Signing in with Google did not work'],
   desk_btn: ['Dasturni ochish', 'Открыть программу', 'Open the program'],
   desk_close: ["Dastur ochilgach, bu sahifani yopsangiz bo'ladi.", 'Когда программа откроется, эту страницу можно закрыть.', 'Once the program is open, you can close this page.'],
   desk_late: ['Tugma ikki daqiqa ishlaydi. Kechiksangiz, dasturda Google tugmasini yana bosing.', 'Кнопка действует две минуты. Если не успели, нажмите в программе кнопку Google ещё раз.', 'The button works for two minutes. If you are too late, press the Google button in the program again.'],

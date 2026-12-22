@@ -3,6 +3,7 @@ import {
   useEffect, useId, useRef, useState,
   type ChangeEvent, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes,
 } from 'react';
+import { flushSync } from 'react-dom';
 import { isDay } from '../../shared/dates';
 import type { Country } from '../../shared/names';
 import { monthNames } from '../../shared/notify';
@@ -21,6 +22,7 @@ const kit = dict({
   hide_password: ['Parolni yashirish', 'Скрыть пароль', 'Hide the password'],
   dd: ['kun', 'день', 'day'],
   yyyy: ['yil', 'год', 'year'],
+  whole_day: ["Kun, oy va yilni to'liq yozing.", 'Укажите день, месяц и год полностью.', 'Enter the day, the month and the year.'],
   no_such_day: ["Bunday sana yo'q. Kun va oyni tekshiring.", 'Такой даты нет. Проверьте день и месяц.', 'There is no such date. Check the day and month.'],
 });
 
@@ -271,10 +273,27 @@ export function SearchBox({ value, onChange, label, placeholder, autoFocus }: { 
   return (
     <div className="with-icon" role="search">
       <Icon name="magnifying-glass" />
-      <input className="input" type="text" inputMode="search" enterKeyHint="search" aria-label={label} placeholder={placeholder ?? label} value={value} onChange={(e) => onChange(e.target.value)} autoFocus={autoFocus} autoComplete="off" spellCheck={false} />
+      <input
+        className="input" type="text" inputMode="search" enterKeyHint="search" aria-label={label} placeholder={placeholder ?? label} value={value} onChange={(e) => onChange(e.target.value)} autoFocus={autoFocus} autoComplete="off" spellCheck={false}
+        // What was found is there already, behind the keyboard of the phone.
+        onKeyDown={(e) => e.key === 'Enter' && window.matchMedia('(pointer: coarse)').matches && e.currentTarget.blur()}
+      />
       {value && <IconBtn icon="x" size={18} label={t('clear')} onClick={() => onChange('')} />}
     </div>
   );
+}
+
+/**
+ * Before a form is sent, after its mistakes were made visible: true when a field says that it is
+ * wrong. The first of them gets the cursor. A half-typed date says so only once it is left.
+ */
+export function stopAtWrong(form: HTMLElement) {
+  const here = document.activeElement;
+  if (here instanceof HTMLElement && here.matches('input') && form.contains(here)) flushSync(() => here.blur());
+  const field = form.querySelector<HTMLElement>('[aria-invalid="true"], .field:has(> .field-error) input');
+  field?.focus({ preventScroll: true });
+  field?.scrollIntoView({ block: 'center' }); // with its label above and what is wrong below
+  return !!field;
 }
 
 /**
@@ -288,6 +307,7 @@ export function DateField({ label, hint, error, optional, value, onChange, autoC
   const id = useId();
   const split = (v: string) => (isDay(v) ? { d: String(Number(v.slice(8))), m: String(Number(v.slice(5, 7))), y: v.slice(0, 4) } : { d: '', m: '', y: '' });
   const [parts, setParts] = useState(() => split(value));
+  const [left, setLeft] = useState(false);
   const sent = useRef(value);
   useEffect(() => {
     // Changed from outside (loaded, cleared) – not by our own typing.
@@ -299,7 +319,10 @@ export function DateField({ label, hint, error, optional, value, onChange, autoC
   const whole = !!(parts.d && parts.m && parts.y.length === 4);
   const day = `${parts.y}-${parts.m.padStart(2, '0')}-${parts.d.padStart(2, '0')}`;
   const wrong = whole && !isDay(day);
+  // Left with a part of it missing, the date is nothing yet: nobody should think it was kept.
+  const half = left && !whole && !!(parts.d || parts.m || parts.y);
   const change = (next: typeof parts) => {
+    setLeft(false);
     setParts(next);
     const v = `${next.y}-${next.m.padStart(2, '0')}-${next.d.padStart(2, '0')}`;
     const out = isDay(v) ? v : '';
@@ -309,10 +332,10 @@ export function DateField({ label, hint, error, optional, value, onChange, autoC
     }
   };
   const digits = (v: string, max: number) => v.replace(/\D/g, '').slice(0, max);
-  const say = wrong ? k('no_such_day') : error;
+  const say = wrong ? k('no_such_day') : half ? k('whole_day') : error;
   const aria = { 'aria-describedby': cx(!!hint && `${id}h`, !!say && `${id}e`) || undefined, 'aria-invalid': !!say || undefined };
   return (
-    <fieldset className="field">
+    <fieldset className="field" onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setLeft(true)} onKeyDown={(e) => e.key === 'Enter' && setLeft(true)}>
       <legend className="field-label">{label}{optional && <small> ({t('optional')})</small>}</legend>
       <div className="date-parts">
         <input className="input" inputMode="numeric" aria-label={t('day')} placeholder={k('dd')} autoComplete={autoComplete && `${autoComplete}-day`} value={parts.d} onChange={(e) => change({ ...parts, d: digits(e.target.value, 2) })} {...aria} />
@@ -353,8 +376,17 @@ export function Choice<V extends string>(p: { label: ReactNode; hideLabel?: bool
     </fieldset>
   );
 }
-export function Tick({ checked, onChange, children, hint }: { checked: boolean; onChange: (v: boolean) => void; children: ReactNode; hint?: ReactNode }) {
-  return <label className="tick"><input type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} /><span className="tick-body"><span>{children}</span>{hint && <span className="field-hint">{hint}</span>}</span></label>;
+export function Tick({ checked, onChange, children, hint, error }: { checked: boolean; onChange: (v: boolean) => void; children: ReactNode; hint?: ReactNode; error?: ReactNode }) {
+  const id = useId();
+  return (
+    <div>
+      <label className="tick">
+        <input type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} aria-invalid={!!error || undefined} aria-describedby={error ? id : undefined} />
+        <span className="tick-body"><span>{children}</span>{hint && <span className="field-hint">{hint}</span>}</span>
+      </label>
+      {error ? <p className="field-error" id={id}><Icon name="warning-circle/fill" size={18} />{error}</p> : null}
+    </div>
+  );
 }
 export function Switch({ checked, onChange, label, hint, disabled }: { checked: boolean; onChange: (v: boolean) => void; label: ReactNode; hint?: ReactNode; disabled?: boolean }) {
   return <label className="switch"><span className="stack g4"><b>{label}</b>{hint && <span className="field-hint">{hint}</span>}</span><input type="checkbox" role="switch" checked={checked} disabled={disabled} onChange={(e) => onChange(e.target.checked)} /></label>;

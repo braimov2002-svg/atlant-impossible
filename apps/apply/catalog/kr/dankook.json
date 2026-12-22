@@ -27,29 +27,60 @@
     "ru": "Частный университет с двумя кампусами: в Ёнине рядом с Сеулом (Чукчон) и в Чхонане.",
     "en": "A private university with two campuses: Jukjeon in Yongin, next to Seoul, and Cheonan."
   },
-  "accept": {"high": false},
+  "accept": {
+    "high": false
+  },
   "sources": [
     {
       "url": "https://www.dankook.ac.kr/ko/-329",
       "title": "Undergraduate admission for international students, March 2027 (학부 외국인유학생 입학)",
       "official": true
     },
-    {"url": "https://www.dankook.ac.kr/web/international/38", "title": "DKU International: Undergraduate", "official": true},
-    {"url": "https://www-t.dankook.ac.kr/web/international/167", "title": "DKU International: Application", "official": true}
+    {
+      "url": "https://www.dankook.ac.kr/web/international/38",
+      "title": "DKU International: Undergraduate",
+      "official": true
+    },
+    {
+      "url": "https://www-t.dankook.ac.kr/web/international/167",
+      "title": "DKU International: Application",
+      "official": true
+    }
   ],
   "checked_at": "2026-12-22",
   "programs": [
     {
       "code": "bachelor-ko",
       "level": "bachelor",
-      "name": {"uz": "Bakalavr, koreys tilida", "ru": "Бакалавриат на корейском языке", "en": "Bachelor's, Korean track"},
-      "teach": ["ko"],
-      "fields": ["business", "it", "engineering", "science", "humanities", "languages", "social", "design", "sport"],
+      "name": {
+        "uz": "Bakalavr, koreys tilida",
+        "ru": "Бакалавриат на корейском языке",
+        "en": "Bachelor's, Korean track"
+      },
+      "teach": [
+        "ko"
+      ],
+      "fields": [
+        "business",
+        "it",
+        "engineering",
+        "science",
+        "humanities",
+        "languages",
+        "social",
+        "design",
+        "sport"
+      ],
       "tuition": null,
       "months": 48,
       "fee": null,
       "min_grade": null,
-      "tests": [{"test": "topik", "min": 3}],
+      "tests": [
+        {
+          "test": "topik",
+          "min": 3
+        }
+      ],
       "tests_required": false,
       "tests_note": {
         "uz": "TOPIK 3 bo'lmasa, faqat universitetning o'zida yozma imtihon topshira oladiganlar ariza bera oladi.",
@@ -60,10 +91,26 @@
       "funds": null,
       "docs": [],
       "intakes": [
-        {"term": "2027-03", "open": "2026-10-08", "close": "2026-10-23", "docs_by": null, "result": null, "start": null, "sure": true},
-        {"term": "2027-03", "open": "2026-12-02", "close": "2026-12-18", "docs_by": null, "result": null, "start": null, "sure": true}
+        {
+          "term": "2027-03",
+          "open": "2026-10-08",
+          "close": "2026-10-23",
+          "docs_by": null,
+          "result": "2026-11-06",
+          "start": null,
+          "sure": true
+        },
+        {
+          "term": "2027-03",
+          "open": "2026-12-02",
+          "close": "2026-12-18",
+          "docs_by": null,
+          "result": "2027-01-01",
+          "start": null,
+          "sure": true
+        }
       ],
-      "result_weeks": 2,
+      "result_weeks": null,
       "method": "",
       "apply_url": "https://www.dankook.ac.kr/ko/-329",
       "interview": "",
@@ -78,24 +125,58 @@
     {
       "code": "bachelor-en",
       "level": "bachelor",
-      "name": {"uz": "Bakalavr, ingliz tilida", "ru": "Бакалавриат на английском языке", "en": "Bachelor's, English track"},
-      "teach": ["en"],
-      "fields": ["business", "it"],
+      "name": {
+        "uz": "Bakalavr, ingliz tilida",
+        "ru": "Бакалавриат на английском языке",
+        "en": "Bachelor's, English track"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "business",
+        "it"
+      ],
       "tuition": null,
       "months": 48,
       "fee": null,
       "min_grade": null,
-      "tests": [{"test": "ielts", "min": 5.5}, {"test": "toefl", "min": 71}],
+      "tests": [
+        {
+          "test": "ielts",
+          "min": 5.5
+        },
+        {
+          "test": "toefl",
+          "min": 71
+        }
+      ],
       "tests_required": true,
       "tests_note": null,
       "school_years": 12,
       "funds": null,
       "docs": [],
       "intakes": [
-        {"term": "2027-03", "open": "2026-10-08", "close": "2026-10-23", "docs_by": null, "result": null, "start": null, "sure": true},
-        {"term": "2027-03", "open": "2026-12-02", "close": "2026-12-18", "docs_by": null, "result": null, "start": null, "sure": true}
+        {
+          "term": "2027-03",
+          "open": "2026-10-08",
+          "close": "2026-10-23",
+          "docs_by": null,
+          "result": "2026-11-06",
+          "start": null,
+          "sure": true
+        },
+        {
+          "term": "2027-03",
+          "open": "2026-12-02",
+          "close": "2026-12-18",
+          "docs_by": null,
+          "result": "2027-01-01",
+          "start": null,
+          "sure": true
+        }
       ],
-      "result_weeks": 2,
+      "result_weeks": null,
       "method": "",
       "apply_url": "https://www.dankook.ac.kr/ko/-329",
       "interview": "",

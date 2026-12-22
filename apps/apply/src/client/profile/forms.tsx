@@ -2,7 +2,7 @@
 import { useState, type ReactNode } from 'react';
 import type { Program } from '../../shared/catalog';
 import { addDays, tashkentToday } from '../../shared/dates';
-import { COUNTRIES, FIELDS, LEVELS, TEACH_LANGS, type Country, type Field, type Level, type TeachLang } from '../../shared/names';
+import { COUNTRIES, FIELDS, isUpper, LEVELS, TEACH_LANGS, type Country, type Field, type Level, type TeachLang } from '../../shared/names';
 import type { Family, Goals as Wishes } from '../../shared/profile';
 import { useFmt, useT } from '../context';
 import { fields } from '../i18n/fields';
@@ -15,7 +15,7 @@ import { confirm } from '../ui/float';
 import { Btn, Choice, Flag, Fold, Icon, Select, Skeleton } from '../ui/kit';
 import { BLANK_UNI, Day, Grade, Phone, Words, Year } from './ask';
 import { Certs } from './certs';
-import { needsUni, tell, useDraft } from './draft';
+import { tell, useDraft } from './draft';
 
 export const FORMS: Record<Section, () => ReactNode> = { goals: Goals, study: Study, certs: Certs, person: PersonForm, family: FamilyForm };
 
@@ -40,7 +40,7 @@ function frequent<K extends string>(all: K[], found: readonly K[]) {
 }
 
 function Goals() {
-  const { p: { goals: g } } = useDraft();
+  const { p: { goals: g }, student } = useDraft();
   const { data, error } = useCatalog();
   const t = useT(profile);
   const f = useFmt();
@@ -53,7 +53,7 @@ function Goals() {
   const branches = Object.keys(FIELDS) as Field[];
   const langs = Object.keys(TEACH_LANGS) as TeachLang[];
   const rate = data?.rates.UZS;
-  const ask = <Link className="link" to="/requests">{t('ask_uni')}</Link>;
+  const ask = !student && <Link className="link" to="/requests">{t('ask_uni')}</Link>;
   const bare = data && g.level && !programs.some((x) => x.level === g.level);
   return (
     <>
@@ -106,7 +106,7 @@ function Study() {
   const t = useT(profile);
   const name = useT(fields);
   const f = useFmt();
-  const needed = needsUni(goals);
+  const needed = isUpper(goals.level);
   const has = async (yes: boolean) => {
     if (yes) tell({ uni: BLANK_UNI });
     else if (JSON.stringify(uni) === JSON.stringify(BLANK_UNI) || (await confirm({ title: t('uni_drop'), yes: t('remove'), danger: true }))) tell({ uni: null });
@@ -142,13 +142,13 @@ function Study() {
 }
 
 function PersonForm() {
-  const { p: { person: a } } = useDraft();
+  const { p: { person: a }, student } = useDraft();
   const t = useT(profile);
   const place = useT(places);
   const name = useT(fields);
   const today = tashkentToday();
   const end = a.passport_expires;
-  const late = end && (end <= today ? 'passport_over' : end < addDays(today, 365) ? 'passport_soon' : '');
+  const late = end >= today && end < addDays(today, 365);
   const regions = [...Object.entries(places).map(([k, [uz]]) => ({ value: uz as string, label: place(k as keyof typeof places) })), { value: profile.abroad[0] as string, label: t('abroad') }];
   return (
     <>
@@ -158,7 +158,7 @@ function PersonForm() {
       <Day at="person.birth_date" autoComplete="bday" />
       <div data-at="person.gender"><Choice label={name('person.gender')} options={[{ value: 'm', label: t('male') }, { value: 'f', label: t('female') }]} value={a.gender} onChange={(gender) => tell({ person: { gender } })} /></div>
       <Words latin at="person.passport_no" placeholder="AA1234567" autoComplete="off" hint={t('passport_hint')} />
-      <Day at="person.passport_expires" hint={late && <span className="pf-warn"><Icon name="warning/fill" size={18} />{t(late)}</span>} />
+      <Day at="person.passport_expires" hint={late && <span className="pf-warn"><Icon name="warning/fill" size={18} />{t('passport_soon')}</span>} />
       <div className="pf-whole">
         <Fold title={t('extra')} open={!!(a.passport_issued || a.birth_place || a.native_name)}>
           <div className="pf-form">
@@ -173,13 +173,13 @@ function PersonForm() {
       <Words optional at="person.telegram" placeholder="@" autoCapitalize="none" spellCheck={false} show={(v) => (v ? `@${v}` : '')} />
       <Select optional label={name('person.region')} options={regions.some((r) => r.value === a.region) || !a.region ? regions : [{ value: a.region, label: a.region }, ...regions]} value={a.region} onChange={(region) => tell({ person: { region } })} />
       <Words at="person.address" autoComplete="street-address" placeholder={t('address_eg')} hint={t('address_hint')} />
-      <p className="pf-whole pf-text small muted">{t('private')} <Link className="link" to="/privacy">{t('private_more')}</Link></p>
+      {!student && <p className="pf-whole pf-text small muted">{t('private')} <Link className="link" to="/privacy">{t('private_more')}</Link></p>}
     </>
   );
 }
 
 function FamilyForm() {
-  const { p: { family, goals } } = useDraft();
+  const { p: { family, goals }, student } = useDraft();
   const t = useT(profile);
   const korea = goals.countries.includes('KR');
   return (
@@ -197,7 +197,7 @@ function FamilyForm() {
           onChange={(sponsor: Family['sponsor']) => tell({ family: { sponsor } })}
         />
       </div>
-      <p className="pf-whole muted">{t('cannot')} <Link className="link" to="/messages">{t('write_us')}</Link></p>
+      {!student && <p className="pf-whole muted">{t('cannot')} <Link className="link" to="/messages">{t('write_us')}</Link></p>}
     </>
   );
 }

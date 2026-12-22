@@ -212,6 +212,24 @@ describe('sending', () => {
     expect((await get(s.c, id)).docs).toEqual({ done: 7, total: 7 });
   });
 
+  it('our staff see what the student has changed since', async () => {
+    const s = await ready();
+    const id = await apply(s.c, await uni());
+    await s.c('POST', `/applications/${id}/submit`);
+    expect((await get(staff.c, id)).changed).toEqual([]);
+    const { profile } = (await s.c('GET', '/profile')).body;
+    // A wish is nothing the university has on its form.
+    await s.c('PATCH', '/profile', { goals: { ...profile.goals, budget: 1234 } });
+    expect((await get(staff.c, id)).changed).toEqual([]);
+    await s.c('PATCH', '/profile', { person: { passport_no: 'AC7654321', phone: '+998 90 765 43 21' }, certs: [] });
+    expect((await get(staff.c, id)).changed).toEqual(['person.passport_no', 'person.phone', 'certs']);
+    expect((await get(s.c, id)).changed).toEqual([]);
+    // Over: nobody has to tell the university any more.
+    expect((await get(admin.c, id)).changed).toHaveLength(3);
+    await s.c('POST', `/applications/${id}/withdraw`, {});
+    expect((await get(admin.c, id)).changed).toEqual([]);
+  });
+
   it('cannot send after the closing day', async () => {
     const s = await ready();
     const u = await uni({ programs: [live({ intakes: [{ term: month(200), close: today, sure: true }, { term: month(400), close: addDays(today, 200), sure: false }] })] });

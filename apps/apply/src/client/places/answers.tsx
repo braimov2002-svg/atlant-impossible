@@ -1,10 +1,10 @@
 // What a visitor tells about themselves in place of a profile. It stays on this device.
 import { useState } from 'react';
 import { tashkentToday } from '../../shared/dates';
-import { TESTS, testLabel, type Level, type TestKey } from '../../shared/names';
-import { emptyProfile, SCALES, type Profile, type Scale, type Uni } from '../../shared/profile';
+import { isUpper, scoreText, TESTS, type Level, type TestKey } from '../../shared/names';
+import { emptyProfile, SCALE_ORDER, SCALES, type Profile, type Scale, type Uni } from '../../shared/profile';
 import { levelOf, tally } from '../../shared/suggest';
-import { num, useFmt, useT, type Fmt } from '../context';
+import { useFmt, useT, type Fmt } from '../context';
 import { forgetGuest, tellGuest, useGuest, type Answers as Told } from '../guest';
 import { problems } from '../i18n/fields';
 import { places } from '../i18n/places';
@@ -15,18 +15,17 @@ import { Btn, Choice, Select } from '../ui/kit';
 import { levelsIn } from './wish';
 import { whole } from './words';
 
-const upper = (l: Level) => l === 'master' || l === 'phd';
 /** What the wanted studies build on: school, or for a master's the university. */
-const base = (p: Profile) => (upper(levelOf(p)) ? p.uni : p.school);
+const base = (p: Profile) => (isUpper(levelOf(p)) ? p.uni : p.school);
 const nobody = emptyProfile();
 const within = (n: number | null, { min, max }: { min: number; max: number }) => n !== null && n >= min && n <= max;
 
-/** «Bakalavr, maktabni tugatgan, IELTS 6.5» – the answers in one line. */
-export function toldBy(p: Profile, t: ReturnType<typeof useT<typeof places>>, f: Fmt): string {
-  const b = base(p);
-  const done = b?.finished ? t(upper(levelOf(p)) ? 'told_uni' : 'told_school') : b?.end_year ? t('told_year', { year: b.end_year }) : '';
-  const cert = p.certs[0] ? whole(testLabel(p.certs[0].test, p.certs[0].score)) : p.no_certs ? t('told_no_cert') : '';
-  return [f.level(levelOf(p)), done, b?.grade ? t('told_grade', { x: whole(`${num(b.grade, 2)} / ${num(SCALES[b.scale].max, 1)}`) }) : '', cert].filter(Boolean).join(', ');
+/** «Bakalavr, maktabni tugatgan, IELTS 6.5» – what the list below is counted for, in one line. */
+export function toldBy(p: Profile, level: Level, t: ReturnType<typeof useT<typeof places>>, f: Fmt): string {
+  const b = (isUpper(level) && p.uni) || p.school;
+  const done = b?.finished ? t(b === p.uni ? 'told_uni' : 'told_school') : b?.end_year ? t('told_year', { year: b.end_year }) : '';
+  const cert = p.certs[0] ? whole(f.result(p.certs[0].test, p.certs[0].score)) : p.no_certs ? t('told_no_cert') : '';
+  return [f.level(level), done, b?.grade ? t('told_grade', { x: whole(`${f.num(b.grade, 2)} / ${f.num(SCALES[b.scale].max, 1)}`) }) : '', cert].filter(Boolean).join(', ');
 }
 
 /** `one`: asked on the page of a single university, where the list is of no interest. */
@@ -47,10 +46,10 @@ export function Answers({ one: single, onClose }: { one?: boolean; onClose: () =
 
   const tell = (a: Told) => tellGuest({ goals: { level }, ...a });
   const study = (some: Partial<Pick<Uni, 'finished' | 'end_year' | 'grade' | 'scale'>>) =>
-    tell(upper(level) ? { uni: { degree: level === 'phd' ? 'master' : 'bachelor', ...some } } : { school: some });
+    tell(isUpper(level) ? { uni: { degree: level === 'phd' ? 'master' : 'bachelor', ...some } } : { school: some });
   const setLevel = (l: Level) => {
-    if (upper(l) !== upper(level)) setGrade(null);
-    tellGuest({ goals: { level: l }, uni: upper(l) ? { degree: l === 'phd' ? 'master' : 'bachelor' } : null });
+    if (isUpper(l) !== isUpper(level)) setGrade(null);
+    tellGuest({ goals: { level: l }, uni: isUpper(l) ? { degree: l === 'phd' ? 'master' : 'bachelor' } : null });
   };
   const setMark = (n: number | null, s: Scale) => {
     setGrade(n);
@@ -87,19 +86,19 @@ export function Answers({ one: single, onClose }: { one?: boolean; onClose: () =
       <div className="stack g24">
         <Choice label={t('q_level')} options={levelsIn(catalog).map((l) => ({ value: l, label: f.level(l) }))} value={level} onChange={setLevel} />
         <Choice
-          label={t(level === 'phd' ? 'q_master' : upper(level) ? 'q_bachelor' : 'q_school')}
+          label={t(level === 'phd' ? 'q_master' : isUpper(level) ? 'q_bachelor' : 'q_school')}
           options={[{ value: 'yes', label: t('finished') }, ...[year, year + 1].map((y) => ({ value: String(y), label: t('finish_in', { year: y }) }))]}
           value={from?.finished ? 'yes' : from?.end_year ? String(from.end_year) : ''}
           onChange={(v) => study(v === 'yes' ? { finished: true, end_year: null } : { finished: false, end_year: Number(v) })}
         />
         <div className="cols">
           <NumberField label={t('q_grade')} value={grade} onChange={(g) => setMark(g, scale)} error={grade !== null && !within(grade, SCALES[scale]) && p('grade')} />
-          <Select label={t('q_scale')} empty={false} options={Object.entries(SCALES).map(([value, s]) => ({ value, label: f.name(s.names) }))} value={scale} onChange={(s) => setMark(grade, s as Scale)} />
+          <Select label={t('q_scale')} empty={false} options={SCALE_ORDER.map((value) => ({ value, label: f.name(SCALES[value].names) }))} value={scale} onChange={(s) => setMark(grade, s as Scale)} />
         </div>
         <div className="cols">
-          <Select label={t('q_cert')} options={[{ value: 'none', label: t('no_cert') }, ...tests.map((k) => ({ value: k, label: TESTS[k].name }))]} value={test} onChange={(v) => setCert(v as typeof test, null)} />
+          <Select label={t('q_cert')} options={[{ value: 'none', label: t('no_cert') }, ...tests.map((k) => ({ value: k, label: f.test(k) }))]} value={test} onChange={(v) => setCert(v as typeof test, null)} />
           {one && test && test !== 'none' && (few
-            ? <Select label={t('q_score')} options={Array.from({ length: (one.max - one.min) / one.step + 1 }, (_, i) => one.min + i * one.step).map((x) => ({ value: String(x), label: testLabel(test, x).replace(/^.* /, '') }))} value={score === null ? '' : String(score)} onChange={(v) => setCert(test, v ? Number(v) : null)} />
+            ? <Select label={t('q_score')} options={Array.from({ length: (one.max - one.min) / one.step + 1 }, (_, i) => one.min + i * one.step).map((x) => ({ value: String(x), label: scoreText(test, x) }))} value={score === null ? '' : String(score)} onChange={(v) => setCert(test, v ? Number(v) : null)} />
             : <NumberField label={t('q_score')} value={score} onChange={(x) => setCert(test, x)} hint={`${one.min} – ${one.max}`} error={score !== null && !told.certs.length && p('score')} />)}
         </div>
         <p className="small muted">{t('guest_kept')}</p>

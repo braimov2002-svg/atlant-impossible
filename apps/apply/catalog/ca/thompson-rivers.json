@@ -150,7 +150,7 @@
           "min": 58
         }
       ],
-      "tests_required": null,
+      "tests_required": false,
       "tests_note": {
         "uz": "Eng past bo'lim: IELTSda 6.0, TOEFLda 20, PTEda 55. TOEFL 88 eski shkalada, yangi shkala bo'yicha ball topilmadi. Duolingo uchun 2024/25-yilgi broshyurada 125 va undan yuqori ball yozilgan. Sertifikat bo'lmasa, TRUning o'z testi (English Placement Test) va ingliz tili kursi (EAP) bor.",
         "ru": "Минимум за каждую часть: IELTS 6.0, TOEFL 20, PTE 55. TOEFL 88 — по старой шкале, балл по новой мы не нашли. Для Duolingo в брошюре 2024/25 указано от 125. Если сертификата нет, у TRU есть свой тест (English Placement Test) и курс английского (EAP).",

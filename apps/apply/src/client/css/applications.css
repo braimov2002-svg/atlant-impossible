@@ -1,0 +1,134 @@
+/* the list: on a phone a block under the name, where there is room two columns beside it */
+.ap-top { display: grid; justify-items: start; gap: 14px; }
+.ap-list { container: ap-list / inline-size; }
+.row:has(> .ap-row) { flex-wrap: wrap; }
+.row:has(> .ap-row) > .icon:last-child { display: none; }
+.ap-row { flex: 0 0 100%; display: grid; gap: 12px; padding-left: 70px; }
+.ap-what { display: grid; gap: 2px; line-height: 1.35; }
+.ap-day { display: flex; align-items: flex-start; gap: 6px; color: var(--muted); font-size: 0.9375rem; }
+.ap-day > .icon { flex: none; margin-top: 1px; }
+.ap-day > span::first-letter { text-transform: uppercase; }
+.ap-day.soon, .ap-day.slow { color: var(--warn); font-weight: 600; } .ap-day.late { color: var(--bad); font-weight: 600; }
+.ap-state { display: grid; gap: 8px; }
+.ap-mark { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 12px; font-size: 0.9375rem; }
+@container ap-list (min-width: 560px) {
+  .ap-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; }
+  .ap-row > .ap-state:only-child { grid-column: 2; }
+}
+@container ap-list (min-width: 780px) {
+  .row:has(> .ap-row) { flex-wrap: nowrap; }
+  .row:has(> .ap-row) > .icon:last-child { display: block; }
+  .ap-row { flex: 0 0 58%; align-items: center; padding: 0; }
+}
+.ap-none { display: grid; gap: 28px; }
+@media (min-width: 900px) { .ap-none { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; } }
+
+/* the page's one answer */
+.ap-head { display: flex; align-items: center; gap: 14px; color: inherit; text-decoration: none; line-height: 1.35; }
+.ap-head > span { display: grid; gap: 2px; min-width: 0; }
+.ap-head > span > span { color: var(--muted); }
+a.ap-head:hover b { text-decoration: underline; text-underline-offset: 0.18em; }
+.ap-now { position: relative; padding: 0; overflow: hidden; --bad: var(--on-cobalt); }
+.ap-ended { --bad: inherit; }
+.ap-in { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; gap: 14px; padding: clamp(22px, 5vw, 44px); }
+.ap-in > .answer { outline: 0; }
+.ap-in > .route { width: 100%; margin-bottom: 6px; }
+.ap-now.cobalt .route li.next { --c: var(--on-cobalt-2); }
+.ap-now.cobalt .route li.next .st-dot { border-width: 2px; background: var(--cobalt); }
+.ap-now.cobalt .route li.now { --c: #ffffff; }
+.ap-now.cobalt .route li.now .st-dot { background: var(--cobalt); }
+.ap-do { display: flex; flex-wrap: wrap; gap: 10px; width: 100%; margin-top: 8px; }
+.ap-do:empty { display: none; }
+/* Everything is ready: the biggest button of the app. */
+.btn.ap-send { min-height: 68px; padding-inline: 44px; font-size: 1.375rem; font-weight: 700; }
+.ap-starts { display: grid; gap: 8px; width: 100%; }
+.ap-two { display: grid; text-align: left; line-height: 1.25; }
+.ap-two > small { font-weight: 500; font-size: 0.9375rem; }
+.ap-said { width: 100%; margin: 0; padding: 14px 18px; border-radius: 12px; background: var(--tint-2); }
+.ap-now.cobalt .ap-said { background: var(--cobalt-2); }
+.ap-now.ap-ended .ap-said, .sheet .ap-said { background: var(--tint-2); }
+.ap-said > p { white-space: pre-wrap; overflow-wrap: anywhere; max-width: 65ch; font-size: 1.0625rem; }
+.ap-said > footer { margin-top: 4px; color: var(--muted); font-size: 0.9375rem; }
+.ap-place { display: flex; align-items: center; gap: 10px; font-weight: 600; overflow-wrap: anywhere; }
+.ap-strip { display: flex; flex-wrap: wrap; gap: 14px 36px; width: 100%; margin-top: 10px; padding-top: 18px; border-top: 2px solid var(--line); line-height: 1.35; }
+.ap-strip > li { display: grid; gap: 1px; align-content: start; }
+.ap-strip b { font-size: 1.125rem; }
+.ap-strip b::first-letter { text-transform: uppercase; }
+.ap-strip > li > span { color: var(--muted); }
+/* On a phone whose turn it is and the time stand side by side, the number below them. */
+@media (max-width: 639px) { .ap-strip { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px 28px; } .ap-strip > li:nth-child(3) { grid-column: 1 / -1; } }
+.ap-number { display: flex; align-items: center; gap: 2px; }
+.ap-number > .icon-btn { margin-block: -12px; }
+@media (max-width: 639px) {
+  .ap-do > .btn { width: 100%; }
+  .ap-do > .ap-send { padding-inline: 12px; }
+}
+
+/* papers */
+.ap-papers > * + *:not(.ap-part) { border-top: 1px solid var(--line); }
+.ap-paper { --press: 44px; position: relative; align-items: flex-start; gap: 12px; min-height: 0; }
+.ap-paper > .icon:first-child { margin-top: calc((var(--press) - 26px) / 2); color: var(--link); }
+.ap-paper > .doc-state { align-self: center; }
+.ap-paper > .row-main { align-content: center; min-height: var(--press); }
+.ap-part { padding-top: 0; }
+.ap-part > .icon:first-child { visibility: hidden; }
+.ap-part .row-title { font-weight: 600; }
+.ap-why { align-items: flex-start; font-size: 1rem; }
+.ap-why > .icon { flex: none; margin-top: 2px; }
+.ap-hint { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+.ap-whole::after { content: ''; position: absolute; inset: 0; }
+button.ap-whole:not(.btn) { font: inherit; text-align: left; }
+.btn.ap-whole:active { transform: none; /* it would pull the pressed area back to the button */ }
+@media (hover: hover) { .ap-paper:has(.ap-whole):hover .row-title { text-decoration: underline; text-decoration-thickness: 0.08em; text-underline-offset: 0.18em; } }
+.ap-more { margin-top: 24px; }
+@media (max-width: 639px) {
+  .btn.ap-press { width: 44px; padding: 0; }
+  .ap-press > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+@media (min-width: 640px) { .ap-press { min-width: 118px; } }
+@media (min-width: 900px) { .ap-paper { --press: 38px; } }
+.ap-check { display: block; margin-top: 2px; line-height: 1.4; }
+.ap-goes > li { display: flex; gap: 8px; padding-bottom: 6px; line-height: 1.35; break-inside: avoid; }
+.ap-goes .icon { flex: none; margin-top: 2px; color: var(--ok); }
+@media (min-width: 640px) { .ap-goes { columns: 2; column-gap: 20px; } }
+
+/* facts and people */
+.ap-links { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 12px; }
+.ap-note { white-space: pre-wrap; overflow-wrap: anywhere; font-weight: 400; }
+/* A price is not torn apart at its dash. */
+@media (min-width: 640px) { .ap-price { white-space: nowrap; } }
+.ap-start { margin-left: 8px; font-weight: 500; }
+.ap-copy { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0 4px; min-width: 0; overflow-wrap: anywhere; }
+.ap-copy > .icon-btn { margin-block: -10px; }
+.ap-secret { font-family: ui-monospace, monospace; font-weight: 500; overflow-wrap: anywhere; }
+.ap-person { display: flex; align-items: flex-start; gap: 12px; line-height: 1.35; }
+.ap-person > span:last-child { display: grid; min-width: 0; }
+.ap-list-plain { display: grid; gap: 12px; max-width: 65ch; }
+.ap-list-plain > li { position: relative; padding-left: 26px; line-height: 1.45; }
+.ap-list-plain > li::before { content: ''; position: absolute; left: 0; top: 0.36em; width: 12px; height: 12px; border: 3px solid var(--glaze); border-radius: 50%; }
+.ap-ask { --head: 150px; --bar: 0px; }
+.ap-reach { overflow-wrap: anywhere; }
+
+/* the conversation fills the window and leaves the page nothing to scroll */
+.ap-talk { margin-bottom: -22px; }
+.ap-talk:has(> p) { --head: 86px; }
+.ap-talk > p { margin-bottom: 6px; line-height: 22px; }
+.ap-hush { max-width: 46ch; margin-inline: auto; padding: 20px; color: var(--muted); text-align: center; }
+@media (min-width: 900px) { .ap-talk { --head: 104px; margin-bottom: -44px; } .ap-talk:has(> p) { --head: 132px; } }
+
+/* sent: the ring moves on one station */
+.ap-moved .route .now .st-dot { animation: ap-on 0.7s 0.25s ease-in-out backwards; }
+.ap-moved .route.mini .now .st-dot { animation-name: ap-along; }
+@keyframes ap-on { from { top: -62px; } }
+@keyframes ap-along { from { left: calc(-100% - 3px); } }
+
+/* admitted: tiles run over the panel once and leave the news behind them */
+.ap-won > .ap-in { padding-top: 84px; }
+.ap-tiles { position: absolute; left: 0; right: 0; top: 0; }
+.ap-tiles > .tile { flex: none; }
+.ap-band { position: absolute; inset: 0 auto 0 0; display: grid; grid-template-columns: repeat(2, 72px); align-content: start; width: 144px; translate: -144px 0; }
+.ap-band > .tile { border-radius: 0; }
+.ap-first > .ap-in { animation: ap-reveal 1.5s 0.3s cubic-bezier(0.45, 0, 0.35, 1) backwards; }
+.ap-first > .ap-band { animation: ap-run 1.5s 0.3s cubic-bezier(0.45, 0, 0.35, 1) backwards; }
+@keyframes ap-reveal { from { clip-path: inset(0 calc(100% + 72px) 0 0); } to { clip-path: inset(0 -72px 0 0); } }
+@keyframes ap-run { from { left: 0; } to { left: calc(100% + 144px); } }

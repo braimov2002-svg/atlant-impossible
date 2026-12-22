@@ -52,6 +52,7 @@ export const papers = dict({
   stops_rest: ['Yana {n} ta arizaga shu hujjatlar yetadi', 'Ещё {n} {n:заявке|заявкам|заявкам} хватит этих же документов', 'The same documents are enough for {n} more {n:application|applications}'],
   usual: ["Odatda so'raladi, xodimimiz aniqlaydi", 'Обычно его просят, наш сотрудник уточнит', 'Usually asked for; our staff will confirm it'],
   original: ['Aslini ham tayyor saqlang: u pochta orqali yuboriladi.', 'Держите наготове и оригинал: его отправляют почтой.', 'Keep the original at hand too: it is sent by post.'],
+  after: ["Asl nusxasi qabul qilinganingizdan keyin kerak bo'ladi.", 'Оригинал понадобится, когда вас примут.', 'The original is needed once you are admitted.'],
   for_one: ['{uni} uchun', 'Для {uni}', 'For {uni}'],
   for_more: ['{uni} va yana {n} ta universitet uchun', 'Для {uni} и ещё {n} {n:университета|университетов|университетов}', 'For {uni} and {n} more {n:university|universities}'],
   also: ["Buni {list} ham so'raydi", 'Его просят и {list}', 'Also asked for by {list}'],
@@ -77,10 +78,11 @@ export const papers = dict({
   g_school: ["Ta'lim", 'Образование', 'Education'],
   g_language: ['Til', 'Язык', 'Language'],
   g_money: ['Moliya va oila', 'Финансы и семья', 'Money and family'],
-  g_letters: ['Xatlar va boshqalar', 'Письма и другое', 'Letters and other'],
+  g_letters: ['Xatlar va boshqalar', 'Письма и другое', 'Letters and other papers'],
   valid: ['{day}gacha amal qiladi', 'Действует до {day}', 'Valid until {day}'],
-  ends: ['Muddati yaqinda tugaydi: {day}', 'Срок скоро закончится: {day}', 'Expires soon: {day}'],
-  ended: ['Muddati tugagan: {day}', 'Срок закончился: {day}', 'Expired on {day}'],
+  ends: ['Muddati yaqinda tugaydi: {day}', 'Срок скоро истечёт: {day}', 'Expires soon: {day}'],
+  ends_early: ["Muddati {day} kuni, o'qish boshlanmasdan tugaydi", 'Срок истечёт {day}, до начала учёбы', 'Expires on {day}, before studies begin'],
+  ended: ["Muddati {day} kuni o'tgan", 'Срок истёк {day}', 'Expired on {day}'],
 
   // one paper
   gone: ["Bu hujjat endi yo'q", 'Этого документа больше нет', 'This document is no longer here'],
@@ -104,9 +106,11 @@ export const papers = dict({
 
   // adding one that nobody asked for
   which: ['Qaysi hujjat?', 'Какой это документ?', 'Which document?'],
-  which_part: ['Nimasini yuklaysiz?', 'Что именно загрузите?', 'What will you upload?'],
+  which_part: ['Nimasini yuklaysiz?', 'Что именно вы загружаете?', 'What will you upload?'],
+  which_uni: ['Qaysi universitet uchun?', 'Для какого университета?', 'Which university is it for?'],
   takes_place: ["Avval yuklanganining o'rniga qo'yiladi.", 'Заменит загруженный ранее.', 'It replaces the one you uploaded before.'],
   missing_now: ['Hozir kerak', 'Нужны сейчас', 'Needed now'],
+  none_of_these: ['Bularning hech biri emas', 'Ничего из этого', 'None of these'],
 
   // files that came from another app or were dropped on the page
   drop_here: ['Faylni tashlang', 'Отпустите файл', 'Drop the file'],

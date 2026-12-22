@@ -1,12 +1,13 @@
 // What the forms of signing up and in share: their fields, their mistakes and the way onwards.
 import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { PASSWORD_MAX, PASSWORD_MIN, passwordProblem } from '../../shared/limits';
 import { nextOf } from '../app';
 import { ApiError } from '../api';
 import { useApp, useErrorText, useT } from '../context';
 import { useAction } from '../data';
 import { account } from '../i18n/account';
 import { useRoute } from '../router';
-import { ErrorLine, Icon, Password, Tick } from '../ui/kit';
+import { Icon, Password, Tick } from '../ui/kit';
 
 const kept = (key: 'name' | 'email') => {
   try {
@@ -52,10 +53,7 @@ export function useEnter() {
 export const atDesk = () => window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
 export const wrongEmail = (v: string) => (!v.trim() ? 'required:email' : !/^\S+@\S+\.\S{2,}$/.test(v.trim()) && 'invalid:email');
-export const PASSWORD_MIN = 8;
-/** As the server sees it (validPassword); its list of the most common ones it keeps to itself. */
-const easy = (v: string) => /^\d+$/.test(v) || /^(.+)\1+$/.test(v);
-export const wrongPassword = (v: string) => (v.length < PASSWORD_MIN ? 'password_short' : easy(v) && 'password_common');
+export const wrongPassword = (v: string) => passwordProblem(v) ?? false;
 
 /** Codes of the server that do not name their field themselves, as 'required:email' does. */
 const FIELD: Record<string, string> = { password_short: 'password', password_common: 'password', bad_login: 'password', locked: 'password', email_taken: 'email', has_data: 'email', bad_code: 'code', consent: 'consent' };
@@ -73,7 +71,7 @@ export function useForm(wrong: Record<string, string | false>, send: () => Promi
   const ref = useRef<HTMLFormElement>(null);
   const at = fieldOf(error);
   useEffect(() => {
-    const el = tries ? ref.current?.querySelector<HTMLElement>('[aria-invalid="true"], .ac-wrong input') : null;
+    const el = tries ? ref.current?.querySelector<HTMLElement>('[aria-invalid="true"]') : null;
     el?.focus({ preventScroll: true });
     // With its label and what is wrong with it, not half under the head of the page.
     el?.closest('.ac-form > *')?.scrollIntoView({ block: 'nearest' });
@@ -109,8 +107,8 @@ export function NewPassword({ label, value, onChange, error, autoFocus }: { labe
   const left = PASSWORD_MIN - value.length;
   return (
     <Password
-      name="password" label={label} value={value} onChange={onChange} error={error} autoComplete="new-password" maxLength={200} autoFocus={autoFocus}
-      hint={error ? undefined : left > 0 ? t(value ? 'pass_left' : 'pass_rule', { n: left }) : easy(value) ? t('pass_easy') : <span className="ac-ok"><Icon name="check-circle/fill" size={18} />{t('pass_ok')}</span>}
+      name="password" label={label} value={value} onChange={onChange} error={error} autoComplete="new-password" maxLength={PASSWORD_MAX} autoFocus={autoFocus}
+      hint={error ? undefined : left > 0 ? t(value ? 'pass_left' : 'pass_rule', { n: left }) : passwordProblem(value) ? t('pass_easy') : <span className="ac-ok"><Icon name="check-circle/fill" size={18} />{t('pass_ok')}</span>}
     />
   );
 }
@@ -119,13 +117,13 @@ export function NewPassword({ label, value, onChange, error, autoFocus }: { labe
 export function Consent({ checked, onChange, wrong }: { checked: boolean; onChange: (v: boolean) => void; wrong: boolean }) {
   const { user } = useApp();
   const t = useT(account);
+  const say = useErrorText();
   return (
-    <div className={wrong ? 'ac-wrong' : undefined}>
-      <Tick checked={checked} onChange={onChange} hint={(!user || user.role === 'student') && t('minor')}>{t('consent')}</Tick>
+    <div>
+      <Tick checked={checked} onChange={onChange} hint={(!user || user.role === 'student') && t('minor')} error={wrong && say(new ApiError('required:consent', 400))}>{t('consent')}</Tick>
       <p className="ac-texts">
         {(['terms', 'privacy'] as const).map((x) => <a key={x} className="link" href={`/${x}`} target="_blank" rel="noreferrer">{t(`consent_${x}`)}<span className="sr"> ({t('new_window')})</span></a>)}
       </p>
-      <ErrorLine error={wrong && new ApiError('required:consent', 400)} />
     </div>
   );
 }

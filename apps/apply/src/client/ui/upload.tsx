@@ -3,19 +3,23 @@ import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from 
 import { flushSync } from 'react-dom';
 import type { Part } from '../../shared/checklist';
 import { tashkentToday } from '../../shared/dates';
-import { TEACH_LANGS, type DocType, type TeachLang, type Text3 } from '../../shared/names';
+import { FILE_MAX } from '../../shared/limits';
+import { certEnds } from '../../shared/match';
+import { TEACH_LANGS, TESTS, type DocType, type TeachLang, type TestKey, type Text3 } from '../../shared/names';
 import { ApiError, upload } from '../api';
 import { useFmt, useT } from '../context';
 import { invalidate, useAction } from '../data';
 import { dict } from '../i18n';
+import { useProfile } from '../matches';
 import { useDrop } from '../papers/drop';
 import { Pages, type PageShot } from '../papers/pages';
+import { ownAbout } from '../papers/plan';
 import { useGuard } from '../router';
 import { draw, openPicture, pdfOf, toJpeg, type Picture } from '../scan';
-import { Guide, useDocName, useGuide } from './docs';
-import { confirm, Sheet, toast } from './float';
-import { Banner, Btn, DateField, ErrorLine, Fold, Icon, Input, Meter, Select, Spinner } from './kit';
-import { useMedia } from './viewer';
+import { Guide, useDocName, useExams, useGuide } from './docs';
+import { confirm, Sheet, toast, unask } from './float';
+import { Banner, Btn, DateField, ErrorLine, Fold, Icon, Input, Meter, Select, Spinner, stopAtWrong } from './kit';
+import { useMedia } from './media';
 import '../css/papers.css';
 
 const texts = dict({
@@ -36,6 +40,10 @@ const texts = dict({
   add_page: ["Rasm qo'shish", 'Добавить фото', 'Add a picture'],
   other_picture: ['Boshqa rasm tanlash', 'Выбрать другое фото', 'Choose another picture'],
   other_file: ['Boshqa fayl tanlash', 'Выбрать другой файл', 'Choose another file'],
+  exam: ['Imtihon', 'Экзамен', 'Exam'],
+  exam_asked: ['Bu yerga kerak: {list}', 'Здесь нужен: {list}', 'Needed here: {list}'],
+  exam_here: ["Avval yuklangan shunday sertifikat o'rniga qo'yiladi.", 'Заменит такой же сертификат, загруженный ранее.', 'It replaces the certificate of this exam you uploaded before.'],
+  exam_other: ['Boshqa sertifikat', 'Другой сертификат', 'Another certificate'],
   language: ['Qaysi tilga tarjima qilingan', 'На какой язык переведено', 'Translated into'],
   expires: ['Amal qilish muddati', 'Действителен до', 'Valid until'],
   expires_hint: ["Hujjatda yozilgan bo'lsa", 'Если указано в документе', 'If it is written on the document'],
@@ -49,15 +57,22 @@ const texts = dict({
   go_on: ['Davom etsin', 'Продолжать', 'Keep uploading'],
   lose_q: ['{n} ta rasm hali yuklanmagan', '{n} фото ещё не {n:загружено|загружены|загружены}', '{n} {n:picture is|pictures are} not uploaded yet'],
   lose_text: ["Chiqib ketsangiz, qaytadan suratga olish yoki tanlash kerak bo'ladi.", 'Если выйти, придётся снимать или выбирать заново.', 'If you leave, you will have to do it all again.'],
-  unreadable: ['{names} ochilmadi. Uni JPG yoki PDF qilib saqlab, qaytadan tanlang.', '{names} не открывается. Сохраните его как JPG или PDF и выберите снова.', '{names} could not be opened. Save it as JPG or PDF and choose it again.'],
-  wrong_kind: ["{names} to'g'ri kelmaydi: PDF, JPG yoki PNG kerak. Word faylini avval PDF qilib saqlang.", '{names} не подойдёт: нужен PDF, JPG или PNG. Файл Word сначала сохраните как PDF.', '{names} will not do: it has to be a PDF, JPG or PNG. Save a Word file as PDF first.'],
+  // one file or several
+  unreadable: ['Ochilmadi: {names}. JPG yoki PDF qilib saqlab, qaytadan tanlang.', 'Не открывается: {names}. Сохраните в JPG или PDF и выберите снова.', 'Could not be opened: {names}. Save as JPG or PDF and choose again.'],
+  wrong_kind: ["To'g'ri kelmaydi: {names}. PDF, JPG yoki PNG kerak. Word faylini avval PDF qilib saqlang.", 'Не подойдёт: {names}. Нужен PDF, JPG или PNG. Файл Word сначала сохраните как PDF.', 'This will not do: {names}. It has to be a PDF, JPG or PNG. Save a Word file as PDF first.'],
   picture_only: ['Bu yerga PDF emas, JPG yoki PNG rasm kerak.', 'Здесь нужен не PDF, а фото JPG или PNG.', 'This has to be a JPG or PNG picture, not a PDF.'],
   one_file: ['Bir martada yo bitta PDF, yo bir nechta rasm yuklanadi.', 'За один раз загружается либо один PDF, либо несколько фото.', 'Upload either one PDF or several pictures at a time.'],
+  not_pdf: [
+    "{names} bo'sh yoki buzilgan PDF. Uni qaytadan saqlang yoki sahifalarining rasmini tanlang.",
+    '{names}: этот PDF пустой или повреждён. Сохраните его заново или выберите фото страниц.',
+    '{names} is an empty or damaged PDF. Save it again, or choose pictures of its pages.',
+  ],
   too_big: [
     'Fayl 10 MB dan katta. Uni kichikroq qilib saqlang yoki sahifalarining rasmini tanlang: ilova ulardan ixcham PDF qiladi.',
     'Файл больше 10 МБ. Сохраните его в меньшем размере или выберите фото страниц: приложение соберёт из них небольшой PDF.',
     'The file is larger than 10 MB. Save a smaller copy, or choose pictures of its pages: the app turns them into a small PDF.',
   ],
+  need_exam: ['Imtihonni tanlang.', 'Выберите экзамен.', 'Choose the exam.'],
   need_lang: ['Tarjima tilini tanlang.', 'Выберите язык перевода.', 'Choose the language of the translation.'],
   need_day: ['Yangi hujjatda yozilgan muddatni kiriting.', 'Укажите срок, который написан в новом документе.', 'Enter the date written on the new document.'],
   past_day: ["Bu kun o'tib ketgan. Amaldagi hujjatni yuklang.", 'Этот срок уже прошёл. Загрузите действующий документ.', 'That day has passed. Upload a document that is still valid.'],
@@ -69,6 +84,12 @@ export interface UploadWhat {
   part?: Part;
   /** For a translation: what the university takes; any language when left out. */
   langs?: TeachLang[];
+  /** What it is for: `Item.about`; of a certificate the exam, if that is known. */
+  about?: string;
+  /** Of a certificate: the exams that count. */
+  tests?: TestKey[];
+  /** Of a certificate: the exams that have one already; a new one takes its place. */
+  here?: string[];
   /** The university's or our staff's remark. */
   note?: Text3;
   /** The document it takes the place of. */
@@ -80,7 +101,6 @@ export interface UploadWhat {
   /** For papers with a name of their own (NAMED): what to call it. */
   title?: string;
 }
-const MAX = 10 * 1024 * 1024;
 const EXPIRES: DocType[] = ['passport', 'language_cert', 'medical', 'criminal_record'];
 const NAMED: DocType[] = ['other', 'recommendation', 'portfolio', 'experience'];
 /** Below this the letters of an A4 sheet are hard to read. */
@@ -88,6 +108,8 @@ const SMALL = 900;
 
 // Windows does not know what a HEIC is and tells no type: then the name decides.
 const isPdf = (x: File) => x.type === 'application/pdf' || /\.pdf$/i.test(x.name);
+/** As the server looks at it: an empty file or a web page saved as «.pdf» is none. */
+const isRealPdf = async (x: File) => new TextDecoder('latin1').decode(await x.slice(0, 1024).arrayBuffer()).includes('%PDF-');
 const isPicture = (x: File) => (x.type ? x.type.startsWith('image/') : /\.(jpe?g|png|webp|heic|heif|avif|gif|bmp|tiff?)$/i.test(x.name));
 let lastId = 0;
 
@@ -104,7 +126,7 @@ async function build(pages: PageShot[], type: DocType): Promise<File> {
     }
     const single = type === 'photo';
     const blob = single ? new Blob([list[0].jpeg], { type: 'image/jpeg' }) : pdfOf(list);
-    if (blob.size <= MAX) return new File([blob], single ? 'foto.jpg' : `${type}.pdf`, { type: blob.type });
+    if (blob.size <= FILE_MAX) return new File([blob], single ? 'foto.jpg' : `${type}.pdf`, { type: blob.type });
   }
   throw new ApiError('file_big', 413);
 }
@@ -125,9 +147,11 @@ export function UploadSheet({ what, student, files, about, next, onClose, onDone
   const t = useT(texts);
   const f = useFmt();
   const name = useDocName();
+  const exams = useExams();
   const form = useId();
   const touch = useMedia('(pointer: coarse)');
   const { busy, error, run, clear } = useAction();
+  const cert = what.type === 'language_cert';
   const [pdf, setPdf] = useState<File | null>(null);
   const [pages, setPages] = useState<PageShot[]>([]);
   const [opening, setOpening] = useState(false);
@@ -135,35 +159,48 @@ export function UploadSheet({ what, student, files, about, next, onClose, onDone
   /** «Yuklash» was pressed before everything was filled in. */
   const [early, setEarly] = useState(false);
   const [lang, setLang] = useState<string>(what.langs?.length === 1 ? what.langs[0] : '');
+  /** 'none': not one of those we know. It becomes an «other» paper, or it would count for the exam that is asked for. */
+  const [exam, setExam] = useState<string>(what.about || (what.tests?.length === 1 ? what.tests[0] : ''));
   const today = tashkentToday();
-  const ended = !!what.expires && what.expires < today;
-  const [expires, setExpires] = useState(ended ? '' : (what.expires ?? ''));
+  // The day of the test stands in the profile already.
+  const certs = useProfile().data?.profile.certs.filter((c) => cert && c.test === exam) ?? [];
+  const known = certs.map(certEnds).sort().at(-1) || what.expires || '';
+  const ended = !!known && known < today;
+  /** null: nobody has touched the date yet. */
+  const [typed, setTyped] = useState<string | null>(null);
+  const expires = typed ?? (ended ? '' : known);
   const [title, setTitle] = useState(what.title ?? '');
   /** How much has gone, 0 to 1; null while the file is being made. */
   const [sent, setSent] = useState<number | null>(null);
   const body = useRef<HTMLFormElement>(null);
   const stop = useRef<AbortController>(null);
+  const began = useRef(0);
   const live = useRef(true);
+  // A new version of a certificate is one of the same exam.
+  const asksExam = cert && !(what.replaces && what.tests?.length === 1);
+  const strange = cert && exam === 'none';
+  const paper = strange ? { type: 'other' as const, about: ownAbout() } : cert ? { type: what.type, about: exam } : what;
   const picture = what.type === 'photo';
   const main = (what.part ?? 'main') === 'main';
   const asksLang = what.part === 'translation' && what.langs?.length !== 1;
-  const asksDay = main && EXPIRES.includes(what.type);
+  const asksDay = main && EXPIRES.includes(paper.type);
   const chosen = !!pdf || pages.length > 0;
   const noLang = asksLang && !lang && t('need_lang');
+  const noExam = asksExam && !exam && t('need_exam');
   const noDay = asksDay && (expires ? expires < today && t('past_day') : ended && t('need_day'));
 
   const take = useCallback(async (list: File[]) => {
     if (!list.length || busy) return;
     clear();
     setTrouble('');
-    const names = (some: File[]) => some.map((x) => x.name).join(', ');
+    const names = (some: File[]) => some.slice(0, 3).map((x) => x.name).join(', ') + (some.length > 3 ? ` +${some.length - 3}` : '');
     if (list.some(isPdf)) {
       if (picture) return setTrouble(t('picture_only'));
       if (list.length > 1 || pages.length) return setTrouble(t('one_file'));
-      if (list[0].size > MAX) return setTrouble(t('too_big'));
-      return setPdf(list[0]);
+      if (list[0].size > FILE_MAX) return setTrouble(t('too_big'));
+      return (await isRealPdf(list[0])) ? setPdf(list[0]) : setTrouble(t('not_pdf', { names: names(list) }));
     }
-    const strange = list.filter((x) => !isPicture(x));
+    const others = list.filter((x) => !isPicture(x));
     const shots: PageShot[] = [];
     const closed: File[] = [];
     setOpening(true);
@@ -171,14 +208,15 @@ export function UploadSheet({ what, student, files, about, next, onClose, onDone
       try {
         const img = await openPicture(x);
         const { jpeg } = await toJpeg(draw(img, 0, 2400), 0.92);
-        shots.push({ id: ++lastId, blob: new Blob([jpeg], { type: 'image/jpeg' }), thumb: draw(img, 0, 160).toDataURL('image/jpeg', 0.7), turns: 0, small: !picture && Math.max(img.width, img.height) < SMALL });
+        const { width, height } = img;
+        shots.push({ id: ++lastId, blob: new Blob([jpeg], { type: 'image/jpeg' }), width, height, thumb: draw(img, 0, 160).toDataURL('image/jpeg', 0.7), turns: 0, small: !picture && Math.max(width, height) < SMALL });
         img.close();
       } catch {
         closed.push(x);
       }
     }
     setOpening(false);
-    setTrouble([strange.length && t('wrong_kind', { names: names(strange) }), closed.length && t('unreadable', { names: names(closed) })].filter(Boolean).join(' '));
+    setTrouble([others.length && t('wrong_kind', { names: names(others) }), closed.length && t('unreadable', { names: names(closed) })].filter(Boolean).join(' '));
     if (!shots.length) return;
     setPdf(null);
     setPages((old) => (picture ? shots : [...old, ...shots]));
@@ -198,37 +236,46 @@ export function UploadSheet({ what, student, files, about, next, onClose, onDone
     given.current = [];
     return () => void (live.current = false);
   }, []); // once, with what was there when the sheet opened
-  // The next thing to press, for those who work with the keyboard.
+  // The button of the moment, for those who work with the keyboard.
+  const now = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    if (chosen) document.querySelector<HTMLElement>(`button[form="${form}"]`)?.focus({ preventScroll: true });
-  }, [chosen, form]);
+    if (chosen) now.current?.querySelector('button')?.focus({ preventScroll: true });
+  }, [chosen, busy]);
 
   const send = async () => {
-    if (noLang || noDay) {
-      flushSync(() => setEarly(true));
-      const field = body.current!.querySelector<HTMLElement>('[aria-invalid]')!;
-      field.focus({ preventScroll: true });
-      return field.scrollIntoView({ block: 'center' }); // with the message below it
-    }
+    flushSync(() => setEarly(true));
+    if (stopAtWrong(body.current!)) return;
     await run(async () => {
       const { signal } = (stop.current = new AbortController());
+      began.current = Date.now();
       setSent(null);
-      const file = pdf ?? (await build(pages, what.type));
-      signal.throwIfAborted();
-      const { id } = await upload<{ id: number }>('/documents', { file, type: what.type, part: what.part ?? 'main', lang: lang || undefined, title: title || undefined, expires_on: expires || undefined, replaces: what.replaces, student }, setSent, signal);
-      invalidate();
-      toast(t('uploaded'), { action: next });
-      if (!live.current) return;
-      leaving.current = async () => true;
-      onDone?.(id);
-      onClose();
+      try {
+        const file = pdf ?? (await build(pages, what.type));
+        signal.throwIfAborted();
+        const { id } = await upload<{ id: number }>('/documents', {
+          file, type: paper.type, part: what.part ?? 'main', lang: lang || undefined, about: paper.about || undefined, title: title || undefined,
+          expires_on: (asksDay && expires) || undefined, replaces: strange ? undefined : what.replaces, student,
+        }, setSent, signal);
+        invalidate();
+        toast(t('uploaded'), { action: next });
+        if (!live.current) return;
+        leaving.current = async () => true;
+        onDone?.(id);
+        onClose();
+      } catch (e) {
+        if (!signal.aborted) throw e; // to stop it was their own wish
+      } finally {
+        unask();
+      }
     });
   };
+  /** What was chosen stays. The second press of a double one on «Yuklash» lands here too. */
+  const halt = () => Date.now() - began.current > 800 && stop.current!.abort();
   /** Whether the sheet may go: asks first where something would be lost. */
   const leave = async () => {
     if (busy) {
-      if (!(await confirm({ title: t('stop_q'), yes: t('stop'), no: t('go_on'), danger: true })) || !live.current) return false;
-      stop.current?.abort();
+      if (!(await confirm({ title: t('stop_q'), text: pages.length > 0 ? t('lose_text') : undefined, yes: t('stop'), no: t('go_on'), danger: true }))) return false;
+      stop.current!.abort();
     } else if (pages.length) return confirm({ title: t('lose_q', { n: pages.length }), text: t('lose_text'), yes: t('leave'), no: t('stay'), danger: true });
     return true;
   };
@@ -238,23 +285,24 @@ export function UploadSheet({ what, student, files, about, next, onClose, onDone
 
   const kinds = t(picture ? 'picture_kinds' : 'file_kinds');
   const camera = <Pick camera icon="camera" kind={picture ? 'line' : 'main'} onPick={take}>{t('photo')}</Pick>;
-  const folder = <Pick icon="folder-simple" kind={touch && !picture ? 'line' : 'main'} many={!picture} pdf={!picture} onPick={take}>{t('file')}</Pick>;
+  const folder = <Pick first icon="folder-simple" kind={touch && !picture ? 'line' : 'main'} many={!picture} pdf={!picture} onPick={take}>{t('file')}</Pick>;
+  // Each with a key: a «stop» that turns into the «upload» button under the finger would send everything again.
   const foot = busy ? (
-    <div className="pa-going" role="status">
+    <div key="going" ref={now} className="pa-going" role="status">
       <span>{sent === null ? t('making') : sent < 1 ? t('uploading', { n: Math.round(sent * 100) }) : t('saving')}</span>
-      <Btn kind="quiet" size="s" onClick={() => void close()}>{t('stop')}</Btn>
+      {sent !== 1 && <Btn kind="quiet" size="s" onClick={halt}>{t('stop')}</Btn>}
       <Meter value={Math.round((sent ?? 0) * 100)} label={t('upload')} />
     </div>
   ) : opening ? (
     <p className="pa-wait" role="status"><Spinner />{t('opening')}</p>
   ) : chosen ? (
-    <div className="pa-foot"><ErrorLine error={error} /><Btn icon="upload-simple" type="submit" form={form}>{t(error ? 'retry' : 'upload')}</Btn></div>
+    <div key="send" ref={now} className="pa-foot"><ErrorLine error={error} /><Btn icon="upload-simple" type="submit" form={form}>{t(error ? 'retry' : 'upload')}</Btn></div>
   ) : touch ? (
     <div className="pa-foot">{picture ? <>{camera}{folder}</> : <>{folder}{camera}</>}<p className="small muted">{kinds}</p></div>
   ) : null;
 
   return (
-    <Sheet title={name(what)} onClose={() => void close()} foot={foot}>
+    <Sheet title={name(paper)} onClose={() => void close()} foot={foot}>
       {(busy || pages.length > 0) && <Keep ask={leaving} />}
       <form id={form} ref={body} className="stack g20" onSubmit={(e) => { e.preventDefault(); void send(); }}>
         {what.reason && <Banner tone="bad" title={t('why')}>{what.reason}</Banner>}
@@ -288,8 +336,15 @@ export function UploadSheet({ what, student, files, about, next, onClose, onDone
         {chosen && asksLang && (
           <Select label={t('language')} value={lang} onChange={setLang} error={early && noLang} options={(what.langs ?? (Object.keys(TEACH_LANGS) as TeachLang[])).map((l) => ({ value: l, label: f.teach(l) }))} />
         )}
-        {chosen && main && NAMED.includes(what.type) && <Input label={t(what.type === 'recommendation' ? 'name_from' : 'name')} optional value={title} onChange={setTitle} maxLength={120} />}
-        {chosen && asksDay && <DateField label={t('expires')} optional={!ended} hint={!ended && t('expires_hint')} error={early && noDay} value={expires} onChange={setExpires} />}
+        {chosen && asksExam && (
+          <Select
+            label={t('exam')} value={exam} onChange={setExam} error={early && noExam}
+            hint={what.tests && !what.tests.includes(exam as TestKey) ? t('exam_asked', { list: exams(what.tests) }) : what.here?.includes(exam) && t('exam_here')}
+            options={[...[...new Set([...(what.tests ?? []), ...(Object.keys(TESTS) as TestKey[])])].map((x) => ({ value: x, label: f.test(x) })), { value: 'none', label: t('exam_other') }]}
+          />
+        )}
+        {chosen && main && NAMED.includes(paper.type) && <Input label={t(paper.type === 'recommendation' ? 'name_from' : 'name')} optional value={title} onChange={setTitle} maxLength={120} />}
+        {chosen && asksDay && <DateField label={t('expires')} optional={!ended} hint={!ended && t('expires_hint')} error={early && noDay} value={expires} onChange={setTyped} />}
         {about}
         {!chosen && <div><Guide type={what.type} part={what.part} />{touch && !picture && <HowTo />}</div>}
       </form>
@@ -310,14 +365,12 @@ function HowTo() {
   return g && <Fold title={t('how')}><div className="stack g12"><p>{f.text(g.where)}</p><p>{f.text(g.tips)}</p></div></Fold>;
 }
 
-/** A button that opens the camera or the list of files. */
-function Pick({ children, icon, camera, many, pdf, kind, onPick }: { children: string; icon: 'camera' | 'folder-simple' | 'plus' | 'swap'; camera?: boolean; many?: boolean; pdf?: boolean; kind: 'main' | 'line' | 'soft' | 'quiet'; onPick: (files: File[]) => void }) {
+/** A button that opens the camera or the list of files; `first`: what the sheet is there for. */
+function Pick({ children, icon, first, camera, many, pdf, kind, onPick }: { children: string; icon: 'camera' | 'folder-simple' | 'plus' | 'swap'; first?: boolean; camera?: boolean; many?: boolean; pdf?: boolean; kind: 'main' | 'line' | 'soft' | 'quiet'; onPick: (files: File[]) => void }) {
   const input = useRef<HTMLInputElement>(null);
-  // Nothing chosen: the sheet would take this «cancel» for its own and close.
-  useEffect(() => input.current!.addEventListener('cancel', (e) => e.stopPropagation()), []);
   return (
     <>
-      <Btn kind={kind} size={kind === 'soft' || kind === 'quiet' ? 's' : 'm'} icon={icon} onClick={() => input.current!.click()}>{children}</Btn>
+      <Btn kind={kind} size={kind === 'soft' || kind === 'quiet' ? 's' : 'm'} icon={icon} data-first={first} onClick={() => input.current!.click()}>{children}</Btn>
       <input
         ref={input} type="file" hidden multiple={many} accept={pdf ? 'application/pdf,image/*' : 'image/*'} {...(camera ? { capture: 'environment' as const } : {})}
         onChange={(e) => { const files = [...(e.target.files ?? [])]; e.target.value = ''; onPick(files); }}

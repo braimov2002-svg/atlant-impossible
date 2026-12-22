@@ -223,6 +223,10 @@ describe('can this student get in?', () => {
   it("a master's needs a bachelor's degree", () => {
     const master = program({ level: 'master' });
     expect(state(run({ program: master }), 'education').state).toBe('fail');
+    // Whoever wants a master's and has not said where they studied gets a question, no refusal.
+    const heading = run({ program: master, profile: student({ goals: { level: 'master', countries: ['KR'] } }) });
+    expect(state(heading, 'education').state).toBe('info');
+    expect(heading.verdict).toBe('info');
     const uni = { name: 'TSU', degree: 'bachelor', end_year: 2026, finished: true, grade: 80, scale: '100' };
     expect(state(run({ program: master, profile: student({ uni }) }), 'education').state).toBe('ok');
     expect(run({ program: { ...master, min_grade: 85, min_scale: '100' }, profile: student({ uni }) }).verdict).toBe('no'); // the university grade counts, not the school one

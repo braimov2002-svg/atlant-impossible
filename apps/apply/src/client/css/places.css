@@ -1,22 +1,28 @@
 /* Universities: the list, one of them, wishes for missing ones. */
 
+/* A line of text is lower than a finger: such a link answers above and below it too. */
+.pl-tap { position: relative; }
+.pl-tap::after { content: ''; position: absolute; inset: 50% -10px auto; height: 44px; translate: 0 -50%; }
+
 /* --- the list ----------------------------------------------------------- */
 .pl-find { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; }
 .pl-answer { display: grid; justify-items: start; gap: 12px; }
 .pl-answer > .answer { max-width: 16em; }
-/* On a phone the first of the list is to be seen below the answer. */
+/* On a phone and on a small laptop the first of the list is to be seen below the answer. */
 @media (max-width: 639px) { .pl-answer > .answer { font-size: 2.5rem; } }
+@media (min-width: 1200px) and (max-width: 1399px) { .pl-answer > .answer { font-size: 3.75rem; } }
 @media (min-width: 900px) { .pl-find { gap: 32px; } .pl-answer { gap: 14px; } }
 .pl-n { font-weight: 400; font-variant-numeric: tabular-nums; }
 
-.pl-tools { display: flex; align-items: center; gap: 8px; margin-inline: calc(var(--gap) * -1); padding: 4px var(--gap); overflow-x: auto; scrollbar-width: none; }
-.pl-tools.wide { flex-wrap: wrap; margin-inline: 0; padding-inline: 0; overflow: visible; }
+.pl-tools { position: relative; display: flex; align-items: center; gap: 8px; margin-inline: calc(var(--gap) * -1); padding: 4px var(--gap); overflow-x: auto; scrollbar-width: none; }
+/* A finger pushes the row aside, a mouse cannot. */
+@media (hover: hover) { .pl-tools { flex-wrap: wrap; margin-inline: 0; padding-inline: 0; overflow: visible; } }
 .pl-chip { flex: none; display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 6px 14px; border: 1.5px solid var(--edge); border-radius: var(--r); font-weight: 600; line-height: 1.2; white-space: nowrap; touch-action: manipulation; }
-.pl-chip:hover { background: var(--tint); }
+@media (hover: hover) { .pl-chip:hover { background: var(--tint); } }
 .pl-chip > .pl-n { display: grid; place-items: center; min-width: 22px; height: 22px; border-radius: 11px; background: var(--main); color: var(--on-main); font-size: 0.8125rem; font-weight: 700; }
 .pl-chip[aria-pressed='true'], .pl-chip.on { border-color: var(--glaze); background: var(--glaze-2); }
-.pl-tools > .pl-sort { flex: none; width: auto; min-height: 44px; padding-block: 6px; font-weight: 600; line-height: 1.2; }
-.pl-tools.wide > .pl-sort { order: 1; margin-left: auto; }
+/* Beside the menu and the filters a small laptop has just room for the row: the order gives way first. */
+.pl-tools > .pl-sort { flex: 1 1 0; min-width: 180px; max-width: max-content; min-height: 44px; padding: 6px 34px 6px 12px; background-position: right 10px center; font-weight: 600; line-height: 1.2; }
 .pl-order { position: relative; }
 .pl-order > select { position: absolute; inset: -1.5px; width: calc(100% + 3px); height: calc(100% + 3px); opacity: 0; font-size: 1rem; cursor: pointer; }
 .pl-order:has(:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
@@ -27,13 +33,14 @@
 .pl-list { container-type: inline-size; }
 .pl-row { position: relative; display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; column-gap: 14px; row-gap: 8px; padding: 16px 0; }
 .pl-row > .tile { grid-row: 1 / span 3; width: 56px; height: 56px; }
+/* A web address may have been typed for a name: it has no place to break. */
+.pl-who, .pl-missing { overflow-wrap: anywhere; }
 .pl-who { display: grid; gap: 2px; align-content: start; }
 .pl-where { display: flex; align-items: center; gap: 7px; }
 .pl-open { color: inherit; text-decoration: none; font-size: 1.0625rem; }
 .pl-open::after { content: ''; position: absolute; inset: 0; border-radius: 6px; }
 .pl-open:focus-visible { outline: 0; }
 .pl-open:focus-visible::after { outline: 3px solid var(--focus); outline-offset: 2px; }
-.pl-row:hover .pl-open { text-decoration: underline; text-decoration-thickness: 0.08em; text-underline-offset: 0.18em; }
 .pl-chance { grid-column: 2 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; }
 .pl-facts { grid-column: 2 / -1; display: grid; gap: 3px; font-size: 0.9375rem; line-height: 1.4; }
 .pl-facts > span { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 8px; }
@@ -54,7 +61,6 @@
 .pl-key { display: flex; align-items: center; gap: 14px; margin: 4px 0 8px; padding: 16px 18px; border-radius: 12px; background: var(--ok-soft); color: var(--ink); text-decoration: none; line-height: 1.35; }
 .pl-key > b { flex: 1; }
 .pl-key > .icon:first-child { color: var(--ok); }
-.pl-key:hover > b { text-decoration: underline; text-underline-offset: 0.18em; }
 
 .pl-ask { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 12px 16px; padding-top: 24px; border-top: 1px solid var(--line); }
 .pl-ask > .icon { color: var(--glaze); }
@@ -64,7 +70,8 @@
 
 .pl-foot { display: grid; gap: 10px; width: 100%; }
 .pl-foot > p { font-weight: 700; }
-.pl-forget { justify-self: start; margin: -12px 0 0 -12px; }
+.pl-foot > p:empty { display: none; }
+.pl-forget { justify-self: start; margin: -12px 0 0 -15px; }
 @media (min-width: 640px) {
   .pl-foot { display: flex; align-items: center; justify-content: flex-end; }
   .pl-foot > p { flex: 1; }
@@ -89,6 +96,7 @@
 .pl-panel-what { color: var(--muted); }
 .pl-panel-what > b { color: var(--on-cobalt); }
 .pl-tally > .route { max-width: 320px; }
+.pl-say > h2 { text-wrap: balance; }
 /* Between a phone and a screen with an aside the panel is broad: the score stands beside the words. */
 @media (min-width: 700px) and (max-width: 1199px) {
   .pl-panel:has(.pl-tally) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr); gap: 40px; }
@@ -103,7 +111,6 @@
 .pl-way-row > * { grid-column: -2; }
 .pl-way-row > input { grid-column: 1; }
 .pl-way-name { display: grid; gap: 2px; line-height: 1.35; }
-.pl-ways > .pl-way-row:hover .pl-way-name > b { text-decoration: underline; text-underline-offset: 0.18em; }
 @container (min-width: 600px) {
   .pl-ways > .pl-way-row { grid-template-columns: 24px minmax(0, 1fr) auto; }
   .pl-ways > .pl-way-row > .pl-way-name { grid-column: 2; }
@@ -117,7 +124,6 @@
 .pl-majors { columns: 240px; column-gap: 28px; }
 .pl-majors > li { break-inside: avoid; }
 .pl-majors button { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-height: 44px; padding: 6px 0; text-align: left; line-height: 1.3; }
-.pl-majors button:hover { text-decoration: underline; text-underline-offset: 0.18em; }
 .pl-majors button[aria-pressed='true'] { color: var(--link); font-weight: 700; }
 
 .pl-have { display: grid; gap: 8px; font-weight: 600; }
@@ -128,14 +134,19 @@
 .pl-paper > b { font-weight: 600; }
 @media (min-width: 640px) {
   .pl-paper { grid-template-columns: minmax(0, 1fr) 200px; }
-  .pl-across { grid-column: 1 / -1; max-width: 62ch; }
+  .pl-paper > * { grid-column: 1; }
+  .pl-paper > .pl-paper-state { grid-column: 2; }
+  .pl-paper > .pl-across { grid-column: 1 / -1; max-width: 62ch; }
 }
 
-.pl-two { align-items: start; gap: 32px 48px; }
+.pl-two { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: 32px 48px; }
+@container (min-width: 640px) { .pl-two { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .pl-flag { display: flex; gap: 12px; }
 .pl-flag > .icon { color: var(--ok); }
-.pl-sources > li { display: flex; gap: 10px; padding: 7px 0; line-height: 1.4; overflow-wrap: anywhere; }
+.pl-sources > li { position: relative; display: flex; gap: 10px; padding: 11px 0; line-height: 1.4; overflow-wrap: anywhere; }
 .pl-sources > li > .icon { margin-top: 2px; color: var(--muted); }
+.pl-sources .link::after { content: ''; position: absolute; inset: 0; }
+@media (min-width: 900px) { .pl-sources > li { padding: 7px 0; } }
 
 /* The next step stays under the thumb: over the menu of a phone, or at the edge of the window. */
 .pl-dock { position: sticky; z-index: 10; bottom: calc(var(--bar) + env(safe-area-inset-bottom)); margin: 28px calc(var(--gap) * -1) 0; padding: 12px var(--gap) 18px; border-top: 1px solid var(--line); background: var(--paper); }
@@ -153,10 +164,12 @@
 .pl-wish > .tile { width: 56px; height: 56px; grid-row: 1 / span 3; }
 .pl-wish > :not(.tile) { grid-column: 2; }
 .pl-wish-text { display: grid; justify-items: start; gap: 6px; }
-.pl-wish-text > p { max-width: 62ch; overflow-wrap: anywhere; white-space: pre-line; }
+.pl-wish-text > p, .pl-note { max-width: 62ch; overflow-wrap: anywhere; white-space: pre-line; }
+.pl-note { margin-top: 4px; }
 .pl-wish-text > .btn { margin-top: 6px; }
 .pl-wish-end { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 12px; }
-.pl-wish-end > .btn { margin-right: -12px; }
+/* The press may miss the words, the gaps between the lines stay even. */
+.pl-wish-end > .btn { margin: -10px -15px -10px 0; }
 .pl-wish-state { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; line-height: 1.2; }
 .pl-wish-state > .icon { color: var(--muted); }
 .pl-wish-state.done > .icon { color: var(--ok); }
@@ -164,4 +177,10 @@
   .pl-wish { grid-template-columns: 64px minmax(0, 1fr) auto; column-gap: 18px; padding: 20px 0; }
   .pl-wish > .tile { width: 64px; height: 64px; grid-row: 1 / span 2; }
   .pl-wish > .pl-wish-end { grid-column: 3; grid-row: 1 / span 2; display: grid; justify-items: end; align-content: start; }
+  .pl-wish-end > .btn { margin-top: -5px; }
+}
+
+/* Under the mouse. On a touch screen the last thing pressed would stay marked. */
+@media (hover: hover) {
+  .pl-row:hover .pl-open, .pl-key:hover > b, .pl-ways > .pl-way-row:hover .pl-way-name > b, .pl-majors button:hover { text-decoration: underline; text-decoration-thickness: 0.08em; text-underline-offset: 0.18em; }
 }

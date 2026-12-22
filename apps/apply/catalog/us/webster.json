@@ -103,7 +103,12 @@
       "fields": [
         "humanities",
         "social",
-        "design"
+        "design",
+        "business",
+        "it",
+        "media",
+        "education",
+        "science"
       ],
       "tuition": {
         "min": 33360,
@@ -212,7 +217,10 @@
       "fields": [
         "humanities",
         "social",
-        "education"
+        "education",
+        "business",
+        "it",
+        "media"
       ],
       "tuition": {
         "min": 14400,
@@ -226,7 +234,8 @@
         "amount": 50,
         "currency": "USD"
       },
-      "min_grade": 62.5, "min_scale": "4",
+      "min_grade": 62.5,
+      "min_scale": "4",
       "tests": [
         {
           "test": "ielts",

@@ -2,11 +2,13 @@
 import { useState } from 'react';
 import { isFinal } from '../../shared/status';
 import type { AppRow } from '../../shared/types';
-import { api, ApiError } from '../api';
+import { api, ApiError, SIGNED_OUT } from '../api';
 import { useApp, useErrorText, useMe, useT } from '../context';
 import { useAction, useGet } from '../data';
 import { errors } from '../i18n/errors';
 import { settings } from '../i18n/settings';
+import { pushStop } from '../push';
+import { go } from '../router';
 import { toast } from '../ui/float';
 import { Banner, ErrorLine, Input, Password } from '../ui/kit';
 import { FormSheet } from './sheet';
@@ -73,7 +75,6 @@ export function PasswordSheet({ onClose }: { onClose: () => void }) {
 }
 
 export function DeleteSheet({ onClose }: { onClose: () => void }) {
-  const { signOut } = useApp();
   const me = useMe();
   const t = useT(settings);
   const e = useT(errors);
@@ -88,8 +89,11 @@ export function DeleteSheet({ onClose }: { onClose: () => void }) {
     if (!typed) return;
     void run(async () => {
       await api('POST', '/auth/delete', me.has_password ? { password: typed } : { confirm: typed.trim() });
-      await signOut();
+      // Its sign-in went with it. The page changes before this device is tidied up, or the sign-in page would open in between.
+      window.dispatchEvent(new Event(SIGNED_OUT));
+      await go('/', { replace: true });
       toast(t('deleted'));
+      await pushStop();
     });
   };
   const wrong = at('bad_current', 'bad_confirm');

@@ -1,7 +1,7 @@
 // Papers in words and pictures: their names, their state, and how to get them.
 import { useEffect, useState } from 'react';
 import type { ItemState, Part } from '../../shared/checklist';
-import type { DocType, TeachLang, Text3 } from '../../shared/names';
+import type { DocType, TeachLang, TestKey, Text3 } from '../../shared/names';
 import type { Needed } from '../../shared/types';
 import { useApp, useFmt, useT, type Fmt } from '../context';
 import { useGet } from '../data';
@@ -17,6 +17,7 @@ export const DOC_ICON: Record<DocType, IconName> = {
 };
 
 const texts = dict({
+  cert: ['{test} sertifikati', 'Сертификат {test}', '{test} certificate'],
   apostille_of: ['{doc}: apostil', '{doc}: апостиль', '{doc}: apostille'],
   translation_of: ['{doc}: tarjimasi', '{doc}: перевод', '{doc}: translation'],
   translation_to: ['{doc}: {langs} tiliga tarjimasi', '{doc}: перевод, {langs}', '{doc}: translation, {langs}'],
@@ -37,10 +38,20 @@ const texts = dict({
   guide_tips: ["Nimaga e'tibor berish kerak", 'На что обратить внимание', 'What to watch for'],
 });
 
-interface Paper { type: DocType; part?: Part; lang?: string; langs?: TeachLang[]; title?: string }
+interface Paper {
+  type: DocType;
+  part?: Part;
+  lang?: string;
+  langs?: TeachLang[];
+  title?: string;
+  /** Of a certificate: its exam, or those that would do. */
+  about?: string;
+  tests?: TestKey[];
+}
 /** `part`: only what sets it apart from the paper itself, for a line right under that one. */
 export function docName(f: Fmt, t: ReturnType<typeof useT<typeof texts>>, p: Paper, part?: boolean) {
-  const doc = p.type === 'other' && p.title ? p.title : f.doc(p.type);
+  const exam = p.type === 'language_cert' && (p.about || (p.tests?.length === 1 && p.tests[0]));
+  const doc = exam ? t('cert', { test: f.test(exam as TestKey) }) : p.type === 'other' && p.title ? p.title : f.doc(p.type);
   if (p.part === 'apostille') return t(part ? 'apostille' : 'apostille_of', { doc });
   if (p.part !== 'translation') return doc;
   const langs = (p.lang ? [p.lang as TeachLang] : (p.langs ?? [])).map((l) => f.teach(l)).join(t('or'));
@@ -52,13 +63,19 @@ export function useDocName() {
   const f = useFmt();
   return (p: Paper, part?: boolean) => docName(f, t, p, part);
 }
+/** «IELTS, TOEFL iBT yoki TOPIK» */
+export function useExams() {
+  const t = useT(texts);
+  const f = useFmt();
+  return (tests: TestKey[]) => tests.map((x) => f.test(x)).join(', ').replace(/, (?=[^,]*$)/, t('or'));
+}
 
 const STATE: Record<ItemState, { icon: IconName; tone: string }> = {
   verified: { icon: 'check-circle/fill', tone: 'ok' },
   uploaded: { icon: 'check-circle', tone: 'ok' },
   missing: { icon: 'upload-simple', tone: 'need' },
   rejected: { icon: 'warning-circle/fill', tone: 'bad' },
-  expired: { icon: 'warning/fill', tone: 'warn' },
+  expired: { icon: 'warning/fill', tone: 'bad' },
   optional: { icon: 'minus', tone: 'off' },
   staff: { icon: 'pencil-simple', tone: 'off' },
 };

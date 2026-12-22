@@ -1,15 +1,15 @@
 // Everything uploaded so far, grouped the way one would keep it in folders.
 import { useEffect, useRef } from 'react';
 import type { DocType } from '../../shared/names';
-import type { DocInfo } from '../../shared/types';
+import type { AppRow, DocInfo, Needed } from '../../shared/types';
 import { useFmt, useT } from '../context';
 import { papers } from '../i18n/papers';
 import { Link } from '../router';
 import { DOC_ICON, DocState, useDocName } from '../ui/docs';
 import { Btn, Empty, Icon } from '../ui/kit';
-import { useMedia } from '../ui/viewer';
+import { useMedia } from '../ui/media';
 import { useDocLink } from './needed';
-import { endsSoon, stateOf } from './plan';
+import { appOf, endsSoon, needFor, stateOf } from './plan';
 
 export const GROUPS = {
   g_identity: ['passport', 'photo'],
@@ -21,8 +21,11 @@ export const GROUPS = {
 export type Group = keyof typeof GROUPS;
 export const groups = Object.keys(GROUPS) as Group[];
 
-export function Mine({ docs, today, openId, beside, onAdd }: {
+export function Mine({ docs, items, apps, today, openId, beside, onAdd }: {
   docs: DocInfo[];
+  /** What is asked for: some lines say more about the paper that stands there. */
+  items: Needed[];
+  apps: AppRow[];
   today: string;
   /** The one shown beside the list. */
   openId?: number;
@@ -54,7 +57,12 @@ export function Mine({ docs, today, openId, beside, onAdd }: {
           <section key={g}>
             <h3 className="h3">{t(g)}</h3>
             <ul className="pa-lines">
-              {list.map((d, n) => <Doc key={d.id} d={d} part={n > 0 && d.part !== 'main' && list[n - 1].type === d.type} today={today} openId={openId} />)}
+              {list.map((d, n) => (
+                <Doc
+                  key={d.id} d={d} part={n > 0 && d.part !== 'main' && list[n - 1].type === d.type} today={today} openId={openId}
+                  uni={appOf(d, apps)?.university.name} early={!!needFor(d, items)?.ends}
+                />
+              ))}
             </ul>
           </section>
         );
@@ -65,7 +73,17 @@ export function Mine({ docs, today, openId, beside, onAdd }: {
   );
 }
 
-function Doc({ d, part, today, openId }: { d: DocInfo; part: boolean; today: string; openId?: number }) {
+function Doc({ d, part, today, openId, uni, early }: {
+  d: DocInfo;
+  part: boolean;
+  today: string;
+  openId?: number;
+  /** The one it was brought for. */
+  uni?: string;
+  /** Good today, but it runs out before studies begin. */
+  early: boolean;
+}) {
+  const t = useT(papers);
   const f = useFmt();
   const name = useDocName();
   const link = useDocLink();
@@ -76,8 +94,9 @@ function Doc({ d, part, today, openId }: { d: DocInfo; part: boolean; today: str
         <span className="row-main">
           <span className="row-title">{name(d, part)}</span>
           {d.title && d.type !== 'other' && <span className="row-sub">{d.title}</span>}
+          {uni && <span className="row-sub">{t('for_one', { uni })}</span>}
           <span className="pa-facts"><DocState state={stateOf(d, today)} quiet /><span className="muted">{f.size(d.size)}</span></span>
-          <Valid d={d} today={today} />
+          <Valid d={d} today={today} early={early} />
         </span>
         <Icon name="caret-right" size={18} />
       </Link>
@@ -86,11 +105,11 @@ function Doc({ d, part, today, openId }: { d: DocInfo; part: boolean; today: str
 }
 
 /** Until when it is good, with a warning while there is still time to get a new one. */
-export function Valid({ d, today }: { d: DocInfo; today: string }) {
+function Valid({ d, today, early }: { d: DocInfo; today: string; early: boolean }) {
   const t = useT(papers);
   const f = useFmt();
   if (!d.expires_on || d.status === 'rejected' || d.expires_on < today) return null;
   const day = f.day(d.expires_on);
-  if (endsSoon(d, today)) return <span className="pa-soon"><Icon name="clock-countdown" size={18} />{t('ends', { day })}</span>;
+  if (early || endsSoon(d, today)) return <span className="pa-soon"><Icon name="clock-countdown" size={18} />{t(early ? 'ends_early' : 'ends', { day })}</span>;
   return <span className="row-sub">{t('valid', { day })}</span>;
 }

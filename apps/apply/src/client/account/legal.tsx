@@ -6,7 +6,7 @@ import { useApp, useT } from '../context';
 import { legal } from '../i18n/legal';
 import { Btn, Page, Row, Rows, Section } from '../ui/kit';
 import { Contacts } from './contacts';
-import { useMedia } from './media';
+import { useMedia } from '../ui/media';
 import '../css/account.css';
 
 export interface Part {

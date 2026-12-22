@@ -10,6 +10,7 @@ import { useApp, useFmt, useT } from '../context';
 import { places } from '../i18n/places';
 import { Facts, Fold, Icon, Section } from '../ui/kit';
 import { Steps } from '../ui/line';
+import { shut } from './wish';
 import { isShort } from './words';
 
 /** Short words stand on the page, long ones open on a press. */
@@ -69,10 +70,11 @@ export function Dates({ program: p, ev }: { program: Program; ev: Evaluation }) 
   const t = useT(places);
   const f = useFmt();
   const { intake: i, sendBy } = ev;
-  if (!i) return <Section title={t('dates')}><p>{t('no_dates')}</p></Section>;
+  // Nobody can get on a round that is over: its stations are of no use, only when it was.
+  if (!i || shut(ev)) return <Section title={t('dates')}><p className="prose">{t('no_dates')}{i?.open && i.close && i.sure && ` ${t('last_dates', { from: f.day(i.open), day: f.day(i.close) })}`}</p></Section>;
   const today = tashkentToday();
   const say = (d: string | null | undefined) => (d ? (i.sure ? f.day(d) : t('about', { day: f.day(d) })) : t('unknown'));
-  const stops: [title: string, day: string | null | undefined, text?: string][] = [
+  const planned: [title: string, day: string | null | undefined, text?: string][] = [
     ...(i.open ? [[t('d_open'), i.open] as [string, string]] : []),
     // Counted back from the closing day, so no more certain than that.
     ...(sendBy ? [[t('d_send'), sendBy] as [string, string]] : []),
@@ -81,11 +83,13 @@ export function Dates({ program: p, ev }: { program: Program; ev: Evaluation }) 
     [t('d_result'), i.result, i.result || !p.result_weeks ? undefined : t('d_weeks', { n: p.result_weeks })],
     [t('d_start'), i.start ?? `${i.term}-01`, i.start ? undefined : f.term(i.term)],
   ];
-  // The line is filled up to today; the next day that is known is where we stand.
-  const next = stops.findIndex(([, day]) => day && day >= today);
+  // Some universities answer before the papers have to arrive. A day nobody has told us stays where it usually is.
+  let at = '';
+  const stops = planned.map(([title, day, text]) => ({ title, text: text ?? say(day), past: !!day && day < today, at: (at = day ?? at) })).sort((a, b) => a.at.localeCompare(b.at));
+  const next = stops.findIndex((s) => !s.past);
   return (
     <Section title={t('dates')}>
-      <Steps label={t('dates')} steps={stops.map(([title, day, text], n) => ({ title, text: text ?? say(day), state: next < 0 || n < next ? 'done' : n === next ? 'now' : 'next' }))} />
+      <Steps label={t('dates')} steps={stops.map(({ title, text, past }, n) => ({ title, text, state: past ? 'done' : n === next ? 'now' : 'next' }))} />
     </Section>
   );
 }

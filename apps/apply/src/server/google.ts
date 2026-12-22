@@ -42,8 +42,10 @@ const challengeOf = async (verifier: string) => toBase64Url(fromHex(await sha256
 /** Only a page of this site. Browsers read '/\evil.example' as '//evil.example' and drop tabs and line breaks. */
 export const localPath = (v: unknown) => (typeof v === 'string' && v.length <= 300 && /^\/[^\s\\]*$/.test(v) && !v.includes('//') ? v : '/');
 
-const failed = (c: Ctx, why: 'google_denied' | 'google_failed' | 'inactive') => c.redirect(`/login?error=${why}`);
-const mustAgree = (u: Account) => u.role === 'student' && u.consent_version !== CONSENT_VERSION;
+/** `desktop`: the program is waiting, and hears of it through the same page that would have brought it the code. */
+const failed = (c: Ctx, why: 'google_denied' | 'google_failed' | 'inactive', desktop = '') => c.redirect(`/${desktop ? 'desktop-login' : 'login'}?error=${why}`);
+/** The page that was asked for; a student agrees to the terms before that. */
+const onwards = (u: Account, next: string) => (u.role === 'student' && u.consent_version !== CONSENT_VERSION ? `/welcome${next === '/' ? '' : `?next=${encodeURIComponent(next)}`}` : next);
 
 export async function googleStart(c: Ctx) {
   if (!googleOn(c.env)) bad('not_found', 404);
@@ -147,34 +149,34 @@ export async function googleCallback(c: Ctx) {
   const trip = parse<Trip | null>(getCookie(c, COOKIE), null);
   deleteCookie(c, COOKIE, { path: PATH });
   const { state, code, error } = c.req.query();
-  if (error === 'access_denied') return failed(c, 'google_denied');
-  if (!googleOn(c.env) || !trip?.state || state !== trip.state || !code) return failed(c, 'google_failed');
+  const desktop = trip?.desktop;
+  if (error === 'access_denied') return failed(c, 'google_denied', desktop);
+  if (!googleOn(c.env) || !trip?.state || state !== trip.state || !code) return failed(c, 'google_failed', desktop);
   try {
     const u = await accountOf(c.env, await claimsOf(c, code, trip), trip.lang);
-    if (!u.active) return failed(c, 'inactive');
-    if (trip.desktop) return c.redirect(`/desktop-login?code=${await makeLink(c.env, u.id, 'desktop', 2, trip.desktop)}`);
+    if (!u.active) return failed(c, 'inactive', desktop);
+    if (desktop) return c.redirect(`/desktop-login?code=${await makeLink(c.env, u.id, 'desktop', 2, desktop)}`);
     await startSession(c, u);
-    const next = localPath(trip.next);
-    return c.redirect(mustAgree(u) ? `/welcome?next=${encodeURIComponent(next)}` : next);
+    return c.redirect(onwards(u, localPath(trip.next)));
   } catch (err) {
     console.error('google', err);
-    return failed(c, 'google_failed');
+    return failed(c, 'google_failed', desktop);
   }
 }
 
-/** The desktop program's own window comes here with the code from the browser and the verifier it kept to itself. */
+/** The desktop program's own window comes here with the code from the browser, and the verifier and the page it kept to itself. */
 export async function desktopLogin(c: Ctx) {
   // Anybody can make such an address for their own account and send it around; whoever opened it
   // would put their papers there. Only the program can add a header (apps/apply-desktop/main.cjs).
   if (!c.req.header('x-atlant-desktop')) return failed(c, 'google_failed');
   try {
-    const { code, verifier = '' } = c.req.query();
+    const { code, verifier = '', next } = c.req.query();
     const db = c.env.DB;
     const link = await takeLink(db, 'desktop', code, await challengeOf(verifier));
     const u = link && (await first<Account>(db, 'SELECT id, role, active, consent_version FROM users WHERE id = ? AND active = 1', link.user_id));
     if (!u) return failed(c, 'google_failed');
     await startSession(c, u);
-    return c.redirect(mustAgree(u) ? '/welcome' : '/');
+    return c.redirect(onwards(u, localPath(next)));
   } catch (err) {
     console.error('desktop', err);
     return failed(c, 'google_failed');

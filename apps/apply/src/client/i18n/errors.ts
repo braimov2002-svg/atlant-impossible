@@ -45,6 +45,8 @@ export const errors = dict({
   file_empty: ["Fayl bo'sh ekan. Boshqasini tanlang.", 'Файл пустой. Выберите другой.', 'The file is empty. Choose another one.'],
   'required:file': ['Faylni tanlang.', 'Выберите файл.', 'Choose a file.'],
   'required:lang': ['Tarjima tilini tanlang.', 'Выберите язык перевода.', 'Choose the language of the translation.'],
+  'required:expires_on': ['Hujjatda yozilgan muddatni kiriting.', 'Укажите срок, который написан в документе.', 'Enter the last day written on the document.'],
+  doc_over: ["Bu hujjatning muddati o'tgan. Amaldagisini yuklang.", 'Срок этого документа прошёл. Загрузите действующий.', 'This document is no longer valid. Upload one that is.'],
   no_room: ["Hujjatlar ombori to'lgan. «Xabarlar» bo'limida bizga yozing, joy ochib beramiz.", 'Хранилище документов заполнено. Напишите нам в разделе «Сообщения», мы освободим место.', 'The document storage is full. Write to us in Messages and we will make room.'],
   storage_full: ["Hujjatlar uchun joy tugadi. Keraksizlarini o'chirib, qayta yuklang.", 'Место для документов закончилось. Удалите лишние и загрузите снова.', 'There is no more room for documents. Delete the ones you do not need and try again.'],
   day_full: ["Bu internet manzilidan bugun juda ko'p fayl yuklandi. Mobil internet orqali urinib ko'ring yoki ertaga davom eting.", 'С этого интернет-адреса сегодня загружено слишком много файлов. Попробуйте через мобильный интернет или продолжите завтра.', 'Too many files were uploaded from this connection today. Try mobile internet or go on tomorrow.'],

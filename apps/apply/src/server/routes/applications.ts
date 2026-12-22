@@ -6,7 +6,7 @@ import { aimFor, openIntakes } from '../../shared/match';
 import { DOC_TYPES, type DocType } from '../../shared/names';
 import { canMove, isDecision, STATUSES, type Status } from '../../shared/status';
 import { limit, logAccess, logStmt, needApplication } from '../access';
-import { appDetail, appRows, briefOf, datesOf, dueDay, move, neededBy, programOf, setSql, useDocs, type Fields } from '../apps';
+import { appDetail, appRows, briefOf, datesOf, dueDay, move, neededBy, programOf, setSql, snapshotOf, useDocs, type Fields } from '../apps';
 import { staffOnly, studentOnly } from '../auth';
 import { openMaybe, sealText } from '../crypto';
 import { all, bad, badWith, body, cut, day, first, idOf, link, longText, paramId, parse, stamp, stmt, text, type Body, type Ctx, type Env } from '../db';
@@ -74,7 +74,10 @@ app.patch('/:id', studentOnly, async (c) => {
   if (a.status !== 'draft' && a.status !== 'fix') bad('changed', 409);
   const set: Fields = {};
   if (b.student_note !== undefined) set.student_note = longText(b.student_note, 1000);
-  if (b.major !== undefined) set.major = text(b.major, 120);
+  if (b.major !== undefined && text(b.major, 120) !== a.major) {
+    if (a.sent_at) bad('changed', 409);
+    set.major = text(b.major, 120);
+  }
   if (b.term !== undefined && b.term !== a.term) {
     // The university has it already, for the start it was sent for.
     if (a.sent_at) bad('changed', 409);
@@ -126,7 +129,7 @@ app.post('/:id/submit', studentOnly, async (c) => {
     uni: JSON.stringify(detail.university),
     program: JSON.stringify(detail.full_program),
     needs: JSON.stringify(needs),
-    snapshot: await sealText(c.env, JSON.stringify({ at: stamp(), profile }), `snapshot:${a.id}`),
+    snapshot: await sealText(c.env, JSON.stringify({ at: stamp(), profile }), snapshotOf(a.id)),
     term: detail.term,
     close_on: detail.close_on,
     close_sure: detail.close_sure ? 1 : 0,
@@ -249,15 +252,18 @@ app.post('/:id/status', staffOnly, async (c) => {
     // Counted from now on, unless the university has named the day.
     if (!a.expected_on && set.expected_on === undefined && program.result_weeks && !isDecision(to)) set.expected_on = addDays(today, program.result_weeks * 7);
   }
-  // Taken back: it was not at the university after all.
-  const back = a.status === 'sent' && (to === 'submitted' || to === 'preparing');
+  // Taken back from the very step that set the day, while the university is still open: it was not there after all.
+  const back = !!a.sent_at && AT_UNIVERSITY.includes(a.status) && (to === 'submitted' || to === 'preparing') && (!a.close_on || a.close_on >= today)
+    && (await first<{ n: number }>(
+      db, `SELECT count(*) AS n FROM events WHERE application_id = ? AND kind = 'status' AND status IN (${AT_UNIVERSITY.map((s) => `'${s}'`).join()}) AND created_at >= datetime(?, '-5 seconds')`, a.id, a.sent_at,
+    ))!.n < 2;
   if (back) Object.assign(set, { sent_at: null, expected_on: datesOf(program, a.term, rules, today).expected_on });
   const open = a.sent_at && !back ? null : { program, term: a.term, close_on: a.close_on };
   if (to === 'submitted') set.check_due = dueDay(rules.check_days, open, rules, today);
   if (to === 'preparing') set.send_due = dueDay(rules.portal_days, open, rules, today);
   if (isDecision(to)) set.decided_at = stamp();
   if (ask.length) {
-    const has = await all<{ id: number; type: DocType }>(db, 'SELECT d.id, d.type FROM application_docs x JOIN documents d ON d.id = x.document_id WHERE x.application_id = ? AND x.replaced_at IS NULL', a.id);
+    const has = await all<{ id: number; type: DocType; key: string }>(db, 'SELECT d.id, d.type, x.key FROM application_docs x JOIN documents d ON d.id = x.document_id WHERE x.application_id = ? AND x.replaced_at IS NULL', a.id);
     set.needs = JSON.stringify(askFor(parse<Need[]>(a.needs, []), ask, has));
   }
   // Moved on by hand: what the student has brought meanwhile comes along.
@@ -296,6 +302,7 @@ app.patch('/:id/work', staffOnly, async (c) => {
   if (!changed.length) return c.json({ ok: true });
   // Another time or place for an interview already announced must not be missed.
   const at = set.interview_at === undefined ? a.interview_at : set.interview_at;
+  if (a.status === 'interview' && a.interview_at && !at) bad('required:interview_at');
   if (a.status === 'interview' && at && (changed.includes('interview_at') || changed.includes('interview_place'))) {
     notices.push({ to: a.user_id, kind: 'interview', params: { uni: uniName(a), at: String(at), place: String(set.interview_place ?? a.interview_place) }, link: `/apps/${a.id}` });
   }

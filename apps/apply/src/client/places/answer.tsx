@@ -93,7 +93,7 @@ export function Answer({ options, words, step, ...c }: Chosen & { options: Optio
     return (
       <Box title={t(study && certs ? 'ask_both' : certs ? 'ask_certs' : 'ask_study')} text={`${t('tell_text')}${certs ? ` ${t('ask_no_cert')}` : ''}`}>
         {step}
-        {user && study && certs && !same && <Btn kind="line" full to="/profile/certs">{t('btn_certs')}</Btn>}
+        {step && user && study && certs && !same && <Btn kind="line" full to="/profile/certs">{t('btn_certs')}</Btn>}
       </Box>
     );
   }
@@ -124,13 +124,13 @@ export function Answer({ options, words, step, ...c }: Chosen & { options: Optio
         {v === 'no' && !same && (
           <>
             {other ? (
-              <p>{t('other_way')} <button type="button" className="link" onClick={() => setQuery({ p: other.program.code, t: null, m: null })}>{f.text(other.program.name)}</button></p>
-            ) : !ev.fix && <p><Link className="link" to="/universities?open=1">{t('other_uni')}</Link></p>}
+              <p>{t('other_way')} <button type="button" className="link pl-tap" onClick={() => setQuery({ p: other.program.code, t: null, m: null })}>{f.text(other.program.name)}</button></p>
+            ) : !ev.fix && <p><Link className="link pl-tap" to="/universities?open=1">{t('other_uni')}</Link></p>}
             <p>{t(ev.fix ? 'start_text' : 'anyway_text')}</p>
             <Begin {...c} kind="line" label={t('start_btn')} />
           </>
         )}
-        {others.map((a) => <p key={a.id} className="small"><Link className="link" to={`/apps/${a.id}`}>{t('more_apps', { x: [f.text(a.program.name), a.term && f.term(a.term)].filter(Boolean).join(', ') })}</Link></p>)}
+        {others.map((a) => <p key={a.id} className="small"><Link className="link pl-tap" to={`/apps/${a.id}`}>{t('more_apps', { x: [f.text(a.program.name), a.term && f.term(a.term)].filter(Boolean).join(', ') })}</Link></p>)}
       </div>
     </section>
   );

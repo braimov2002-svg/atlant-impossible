@@ -58,7 +58,7 @@ Foydalanuvchi 2026-12-20 da tasdiqlagan.
   holati: yuklangan / xodim tekshirdi / rad etildi (sababi bilan).
 - **Universitetlar ro'yxati**: qidiruv va filtr (davlat, yo'nalish, daraja, narx,
   til). Talaba o'zi universitet nomini yozib qidira oladi.
-- **Tavsiya**: har bir universitet uchun «Ishonchli / Mos / Qiyin» belgisi va
+- **Tavsiya**: har bir universitet uchun «Juda mos / Mos / Qiyin» belgisi va
   sababi («IELTS talabi 6.0 — sizda 6.5 ✓», «GPA minimal 3.0 — sizda 2.8 ✗»).
   «Kira olmaydi» degan universitet ham ko'rsatiladi, nima yetishmayotgani bilan.
 - **Universitet sahifasi**: talablar, kerakli hujjatlar ro'yxati (talabada
@@ -66,7 +66,7 @@ Foydalanuvchi 2026-12-20 da tasdiqlagan.
 - **«Yuborish»**: talaba tasdiqlaydi, ariza xodimlar navbatiga tushadi. Hujjat
   yetishmasa tugma o'rniga «Yetishmaydi: …» ro'yxati chiqadi.
 - **Ariza holati** — vaqt chizig'i (har bosqich sanasi bilan):
-  `Tayyorlanmoqda → Yuborildi → Hujjatlar pochtada → Ko'rib chiqilmoqda →
+  `Qoralama → Yuborildi → Hujjatlar pochtada → Ko'rib chiqilmoqda →
   Suhbat → Qabul qilindi / Rad etildi / Kutish ro'yxati → Taklif qabul qilindi`.
 - Har holat o'zgarishida **dasturda bildirishnoma va email**.
 - **Admin panel** (xodimlar uchun): arizalar navbati, hujjat tekshiruvi, ariza
@@ -127,7 +127,7 @@ Duolingo — istalgan biri), yillik kontrakt, yashash xarajati, qabul muddati.
 - **Qiyin**: talablar chegarada (masalan GPA minimaldan 5% dan kam yuqori)
   yoki byudjetdan qimmat.
 - **Mos**: barcha talablar bajarilgan.
-- **Ishonchli**: barcha talablar ancha yuqori bajarilgan (til va GPA
+- **Juda mos**: barcha talablar ancha yuqori bajarilgan (til va GPA
   minimaldan sezilarli yuqori) va katalogda universitet «yuqori qabul foizi»
   deb belgilangan.
 
@@ -235,7 +235,7 @@ ikkalasi ham ikkala o'lchamda ishlaydi. Yorug' va qorong'i ko'rinish bor.
 
 Talaba har universitetda **rasmiy talablarning necha foizi bajarilganini** ko'radi
 (masalan «Talablar: 5 / 5»). Bu fakt, va'da emas; yonida doim «Yakuniy qaror
-universitetniki» turadi. «Ishonchli» belgisi faqat katalogdagi «yuqori qabul foizi»
+universitetniki» turadi. «Juda mos» belgisi faqat katalogdagi «yuqori qabul foizi»
 yoki platformaning o'z natijalari (kamida 5 ta natija, 80% dan ko'pi qabul) bo'lsa chiqadi.
 
 ### Universitet muddati va bizning muddat
@@ -247,7 +247,7 @@ o'tmagan bo'lsa, yuborish mumkin, lekin «ulgurmasligimiz mumkin» ogohlantirish
 
 ### Holatlar
 
-`Tayyorlanmoqda → Tekshiruvda → Universitetga topshirildi → Asl hujjatlar pochtada →
+`Qoralama → Tekshiruvda → Universitetga topshirildi → Asl hujjatlar pochtada →
 Ko'rib chiqilmoqda → Suhbat → Qabul qilindi / Rad etildi / Kutish ro'yxati → Taklif qabul qilindi`.
 
 Birinchi variantdagi «Yuborildi» ikkiga bo'lindi: «Tekshiruvda» (bizga keldi) va

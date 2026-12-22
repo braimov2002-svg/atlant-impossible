@@ -263,7 +263,11 @@
       ],
       "fields": [
         "business",
-        "design"
+        "design",
+        "engineering",
+        "it",
+        "science",
+        "architecture"
       ],
       "tuition": null,
       "months": null,
@@ -271,7 +275,8 @@
         "amount": 100,
         "currency": "USD"
       },
-      "min_grade": 75, "min_scale": "4",
+      "min_grade": 75,
+      "min_scale": "4",
       "tests": [
         {
           "test": "ielts",

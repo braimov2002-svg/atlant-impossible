@@ -1,5 +1,5 @@
 import { createContext, useContext, useMemo } from 'react';
-import { COUNTRIES, CURRENCIES, DOC_TYPES, FIELDS, LEVELS, REGIONS, TEACH_LANGS, nameOf, text3, uzText, type Country, type Currency, type DocType, type Field, type Lang, type Level, type Names, type Region, type TeachLang, type Text3 } from '../shared/names';
+import { COUNTRIES, CURRENCIES, DOC_TYPES, FIELDS, LEVELS, REGIONS, TEACH_LANGS, nameOf, testLabel, testName, text3, uzText, type Country, type Currency, type DocType, type Field, type Lang, type Level, type Names, type Region, type TeachLang, type TestKey, type Text3 } from '../shared/names';
 import { daysBetween, tashkentToday } from '../shared/dates';
 import { dayText, momentText } from '../shared/notify';
 import { STATUSES, type Status } from '../shared/status';
@@ -47,8 +47,8 @@ export const num = (n: number, digits = 0, lang: Lang = 'uz') => {
   return a.replace(/\B(?=(\d{3})+(?!\d))/g, NBSP) + (b && Number(b) ? `${lang === 'en' ? '.' : ','}${b.replace(/0+$/, '')}` : '');
 };
 
-/** «24-dekabr» must not break after its hyphen, nor «24 декабря» after its number. */
-const keep = (s: string) => s.replace(/(\d)-(?=\p{L})/gu, '$1\u2011').replace(/(\d) (?=\p{L})/gu, `$1${NBSP}`);
+/** «24-dekabr» must not break after its hyphen, nor «24 декабря» after its number, nor «14 600» inside. */
+const keep = (s: string) => s.replace(/(\d)-(?=\p{L})/gu, '$1\u2011').replace(/(\d) (?=\p{L}|\d{3}(?!\d))/gu, `$1${NBSP}`);
 
 /** Dates, money and names of things in the chosen language. */
 export function makeFmt(lang: Lang) {
@@ -88,13 +88,17 @@ export function makeFmt(lang: Lang) {
     /** +998901234567 → +998 90 123 45 67 */
     phone: (p: string) => p.replace(/^\+998(\d\d)(\d{3})(\d\d)(\d\d)$/, `+998${NBSP}$1${NBSP}$2${NBSP}$3${NBSP}$4`),
     name,
-    text: (x: Text3 | null | undefined) => (lang === 'uz' || !x?.[lang] ? uzText(text3(x, lang)) : text3(x, lang)),
+    text: (x: Text3 | null | undefined) => keep(lang === 'uz' || !x?.[lang] ? uzText(text3(x, lang)) : text3(x, lang)),
     country: (c: Country) => name(COUNTRIES[c].names),
     region: (r: Region) => name(REGIONS[r]),
     level: (l: Level) => name(LEVELS[l]),
     field: (f: Field) => name(FIELDS[f]),
     teach: (l: TeachLang) => name(TEACH_LANGS[l]),
     doc: (d: DocType) => name(DOC_TYPES[d].names),
+    /** 'IELTS', 'CEFR (nemis tili)' */
+    test: (x: TestKey) => testName(x, lang),
+    /** 'IELTS 6.5', 'Nemis tili B2' */
+    result: (x: TestKey, score: number) => testLabel(x, score, lang),
     status: (s: Status) => name(STATUSES[s]),
   };
 }

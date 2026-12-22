@@ -6,25 +6,28 @@ import { common } from '../i18n/common';
 import { DateField, Field, Input, type FieldProps } from './kit';
 
 /** «6,5» and «6.5» are both understood; null while there is nothing or not a number. */
-export function NumberField({ value, onChange, whole, unit, ...rest }: FieldProps & {
+export function NumberField({ value, onChange, whole, year, unit, ...rest }: FieldProps & {
   value: number | null;
   onChange: (n: number | null) => void;
-  /** No parts: years, money. */
+  /** No parts: people, money. */
   whole?: boolean;
+  /** Four digits without the space that a sum of money gets. */
+  year?: boolean;
   unit?: string;
 } & Pick<InputHTMLAttributes<HTMLInputElement>, 'placeholder' | 'disabled' | 'autoComplete' | 'autoFocus'>) {
   /** What is being typed; null when the field is not in use. */
   const [raw, setRaw] = useState<string | null>(null);
-  const shown = value === null ? '' : value >= 1000 ? num(value, 2) : String(value);
+  const digits = whole || year;
+  const shown = value === null ? '' : value >= 1000 && !year ? num(value, 2) : String(value);
   const type = (typed: string) => {
-    const s = typed.replace(whole ? /[^\d\s]/g : /[^\d\s.,]/g, '');
+    const s = typed.replace(digits ? /[^\d\s]/g : /[^\d\s.,]/g, '');
     setRaw(s);
     const n = Number(s.replace(/\s/g, '').replace(',', '.'));
     onChange(s.trim() === '' || Number.isNaN(n) ? null : n);
   };
   return (
     <Input
-      {...rest} unit={unit} inputMode={whole ? 'numeric' : 'decimal'} autoComplete={rest.autoComplete ?? 'off'} value={raw ?? shown} onChange={type}
+      {...rest} unit={unit} inputMode={digits ? 'numeric' : 'decimal'} autoComplete={rest.autoComplete ?? 'off'} value={raw ?? shown} onChange={type}
       onFocus={() => setRaw(value === null ? '' : String(value))} onBlur={() => setRaw(null)}
     />
   );

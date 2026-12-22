@@ -27,11 +27,6 @@ export default function Welcome() {
   useEffect(() => {
     if (me.consent) void go(next, { replace: true });
   }, [me.consent, next]);
-  const leave = async () => {
-    await signOut();
-    // On the way out the app still sees somebody who has not agreed, and leads them back here.
-    await go('/', { replace: true });
-  };
   return (
     <Frame title={t('wel_title')} lead={t('wel_text')}>
       <form {...f.form}>
@@ -41,7 +36,7 @@ export default function Welcome() {
         <ErrorLine error={f.rest} />
         <Btn type="submit" size="l" full busy={f.busy}>{t('next')}</Btn>
       </form>
-      <p>{t('wel_as', { email: me.email })} <button type="button" className="link ac-link" onClick={() => void leave()}>{t('sign_out')}</button></p>
+      <p>{t('wel_as', { email: me.email })} <button type="button" className="link ac-link" onClick={() => void signOut()}>{t('sign_out')}</button></p>
     </Frame>
   );
 }

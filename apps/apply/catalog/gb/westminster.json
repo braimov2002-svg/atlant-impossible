@@ -72,7 +72,8 @@
       "tuition": null,
       "months": null,
       "fee": null,
-      "min_grade": 56, "min_scale": "100",
+      "min_grade": 56,
+      "min_scale": "100",
       "tests": [],
       "tests_required": null,
       "tests_note": null,
@@ -107,7 +108,15 @@
         "en"
       ],
       "fields": [
-        "business"
+        "business",
+        "it",
+        "architecture",
+        "media",
+        "design",
+        "law",
+        "social",
+        "science",
+        "hospitality"
       ],
       "tuition": null,
       "months": null,
@@ -138,7 +147,7 @@
       "scholarship": null,
       "notes": {
         "uz": "O'zbek attestatining o'zi 1-kursga yetmaydi: Britaniya dasturi bo'yicha xalqaro foundation kursi, A-level yoki IB kerak. Har yo'nalishning o'z shartlari bor. UCAS: 2027-yil 13-yanvargacha kelgan arizalar teng ko'riladi, oxirgi kun 30-iyun. UCASsiz yo'l bormi, universitetdan so'rang. Viza uchun hisobda oyiga 1 570 funt (Londonda, 9 oygacha: 14 130 funt) va to'lanmagan o'qish haqi ketma-ket 28 kun turishi kerak. gov.uk saytida summa har xil, tekshiring.",
-        "ru": "Одного узбекского аттестата для 1 курса мало: нужен международный курс foundation по британской программе, A-level или IB. У каждой программы свои условия. UCAS: заявки до 13 января 2027 года рассматривают на равных, последний день 30 июня. Можно ли подать без UCAS, спросите в вузе. Для визы на счёте 28 дней подряд должны лежать 1 570 фунтов в месяц (в Лондоне, до 9 месяцев: 14 130 фунтов) и неоплаченная часть стоимости обучения. На страницах gov.uk суммы разные, проверьте.",
+        "ru": "Одного узбекского аттестата для 1 курса мало: нужен международный курс foundation по британской программе, A-level или IB. У каждой программы свои условия. UCAS: заявки до 13 января 2027 года рассматривают на равных, последний день 30 июня. Можно ли подать заявку без UCAS, спросите в вузе. Для визы на счёте 28 дней подряд должны лежать 1 570 фунтов в месяц (в Лондоне, до 9 месяцев: 14 130 фунтов) и неоплаченная часть стоимости обучения. На страницах gov.uk суммы разные, проверьте.",
         "en": "The Uzbek school certificate alone is not enough for year 1: you need an international foundation course with a UK syllabus, A levels or the IB. Each course has its own conditions. UCAS dates: 13 January 2027 for equal consideration, 30 June is the last day. Ask the university about other ways to apply. For the visa your account must hold 1,570 pounds a month (in London, up to 9 months: 14,130 pounds) plus unpaid tuition for 28 days in a row. Gov.uk pages give different amounts, so check."
       },
       "confidence": "secondary"
@@ -155,7 +164,12 @@
         "en"
       ],
       "fields": [
-        "architecture"
+        "architecture",
+        "business",
+        "it",
+        "media",
+        "law",
+        "design"
       ],
       "majors": [
         "Master of Architecture (MArch) (RIBA pt II)"
@@ -163,7 +177,8 @@
       "tuition": null,
       "months": null,
       "fee": null,
-      "min_grade": 75, "min_scale": "100",
+      "min_grade": 75,
+      "min_scale": "100",
       "tests": [],
       "tests_required": null,
       "tests_note": null,

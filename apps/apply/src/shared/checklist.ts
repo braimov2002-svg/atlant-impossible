@@ -1,7 +1,7 @@
 // The documents one application needs, and which of them the student already has.
 import type { DocNeed, Program } from './catalog.ts';
 import { hasBachelor } from './match.ts';
-import { DOC_TYPES, TESTS, type DocType, type TeachLang, type TestKey, type Text3 } from './names.ts';
+import { DOC_TYPES, isUpper, TESTS, type DocType, type TeachLang, type TestKey, type Text3 } from './names.ts';
 import type { Profile } from './profile.ts';
 
 /** A paper has up to three parts, each its own file: the scan, its apostille, its translation. */
@@ -71,7 +71,7 @@ const BASICS = {
 } satisfies Record<string, DocType[]>;
 
 export function needsOf(program: Pick<Program, 'docs' | 'level' | 'tests' | 'tests_required'>, profile: Profile): Need[] {
-  const upper = program.level === 'master' || program.level === 'phd';
+  const upper = isUpper(program.level);
   // Where the published list is short or missing, nobody gets by without the basics; staff will add the rest.
   const basics = BASICS[upper ? 'uni' : 'school'].filter((type) => !program.docs.some((d) => d.type === type));
   const usual = new Set<DocType>([...basics, ...(program.docs.length ? [] : (['photo'] as const))]);
@@ -115,14 +115,14 @@ export function needsOf(program: Pick<Program, 'docs' | 'level' | 'tests' | 'tes
  * answer a new wish. A line one could do without becomes a must; a paper of which there is only
  * one is asked for anew at its own line; of the others there will be one more.
  */
-export function askFor(needs: Need[], asks: { type: DocType; note?: string }[], has: { id: number; type: DocType }[] = []): Need[] {
+export function askFor(needs: Need[], asks: { type: DocType; note?: string }[], has: { id: number; type: DocType; key?: string }[] = []): Need[] {
   const out = needs.map((n) => ({ ...n }));
   for (const a of asks) {
     const lines = out.filter((n) => n.type === a.type && n.part === 'main');
     const not = has.filter((d) => d.type === a.type).map((d) => d.id);
     const wish = { required: true, later: false, staff: false, ...(a.note ? { note: { uz: a.note } } : {}), ...(not.length ? { not } : {}) };
     const many = SEVERAL.includes(a.type) || ABOUT.includes(a.type);
-    const known = lines.find((n) => !n.required || n.later) ?? (many ? undefined : lines[0]);
+    const known = lines.find((n) => (!n.required || n.later) && !(many && has.some((d) => d.key === n.key))) ?? (many ? undefined : lines[0]);
     if (known) Object.assign(known, wish);
     else out.push({ key: `${a.type}${lines.length ? lines.length + 1 : ''}:main`, type: a.type, part: 'main', original: false, ...wish });
   }

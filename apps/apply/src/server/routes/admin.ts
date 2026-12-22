@@ -6,7 +6,7 @@ import type { Rules } from '../../shared/match';
 import { uzText, type Lang } from '../../shared/names';
 import { FINAL } from '../../shared/status';
 import type { Connections, LogRow, Org, Role, Settings, TeamMember } from '../../shared/types';
-import { logAccess, logStmt, needStudent } from '../access';
+import { logAccess, logStmt, MAILS, needStudent } from '../access';
 import { eraseStudent, makeLink } from '../accounts';
 import { refreshDrafts } from '../apps';
 import { adminOnly, validEmail } from '../auth';
@@ -232,14 +232,16 @@ app.get('/connections', async (c) => {
     env.DB,
     `SELECT (SELECT coalesce(sum(size), 0) FROM files WHERE store = 'r2') AS r2,
             (SELECT count(*) FROM notifications WHERE mail = 1) AS queued, (SELECT count(*) FROM notifications WHERE mail = 3) AS failed,
-            (SELECT count(*) FROM push_subs) AS devices, (SELECT value FROM settings WHERE key = 'job_at') AS job_at`,
-  ).all<{ r2: number; queued: number; failed: number; devices: number; job_at: string | null }>();
+            (SELECT count(*) FROM push_subs) AS devices, (SELECT value FROM settings WHERE key = 'job_at') AS job_at,
+            EXISTS (SELECT 1 FROM attempts a JOIN json_each(?) m ON m.key = a.key WHERE a.n >= m.value AND a.until >= datetime('now')) AS full`,
+    JSON.stringify(MAILS),
+  ).all<{ r2: number; queued: number; failed: number; devices: number; job_at: string | null; full: number }>();
   const now = res.results[0];
   return c.json({
     // In D1 everything shares the one limit; the database tells its own size.
     files: { on: canSeal(env), store: r2 ? 'r2' : 'd1', used_mb: Math.round(((r2 ? now.r2 : res.meta.size_after) / MB) * 10) / 10, limit_mb: r2 ? 10 * 1024 : 500 },
     google: { on: googleOn(env), callback: googleBack(originOf(c)) },
-    mail: { on: mailOn(env), via: mailVia(env), from: env.MAIL_FROM ?? '', queued: now.queued, failed: now.failed },
+    mail: { on: mailOn(env), via: mailVia(env), from: env.MAIL_FROM ?? '', queued: now.queued, failed: now.failed, full: !!now.full },
     inbox: { on: !!env.INBOX_DOMAIN, domain: env.INBOX_DOMAIN ?? '' },
     push: { on: pushOn(env), devices: now.devices },
     job_at: parse<string | null>(now.job_at, null),

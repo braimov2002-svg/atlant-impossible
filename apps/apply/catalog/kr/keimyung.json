@@ -35,8 +35,13 @@
     "ru": "Частный университет в городе Тэгу. Есть гуманитарные, социальные и естественные науки, инженерия, музыка и изобразительное искусство. Не путайте с университетом Кукмин в Сеуле: его тоже сокращают как KMU.",
     "en": "A private university in Daegu. It teaches humanities, social and natural sciences, engineering, music and fine arts. Not to be confused with Kookmin University in Seoul, which is also shortened to KMU."
   },
-  "accept": {"high": false},
-  "flags": ["ieqas_degree", "ieqas_language"],
+  "accept": {
+    "high": false
+  },
+  "flags": [
+    "ieqas_degree",
+    "ieqas_language"
+  ],
   "sources": [
     {
       "url": "https://inco.kmu.ac.kr/sites/asiacenter/download/2027koreanspring.pdf",
@@ -73,7 +78,11 @@
       "title": "2027 Spring Semester Graduate School Admission Guidelines (PDF, September 2026)",
       "official": true
     },
-    {"url": "https://gs.kmu.ac.kr/gs/8393/subview.do", "title": "Graduate School: admission calendar (일반대학원 입학안내)", "official": true},
+    {
+      "url": "https://gs.kmu.ac.kr/gs/8393/subview.do",
+      "title": "Graduate School: admission calendar (일반대학원 입학안내)",
+      "official": true
+    },
     {
       "url": "https://www.immigration.go.kr/bbs/moj/182/490757/download.do",
       "title": "Ministries of Justice and Education, 12 February 2026: certified universities (IEQAS, 2025 result) and schools under stricter visa checks (교육국제화역량 인증대학)",
@@ -90,10 +99,21 @@
     {
       "code": "language",
       "level": "language",
-      "name": {"uz": "Koreys tili kursi", "ru": "Курс корейского языка", "en": "Korean language course"},
-      "teach": ["ko"],
+      "name": {
+        "uz": "Koreys tili kursi",
+        "ru": "Курс корейского языка",
+        "en": "Korean language course"
+      },
+      "teach": [
+        "ko"
+      ],
       "fields": [],
-      "tuition": {"min": 1300000, "max": 1300000, "currency": "KRW", "per": "term"},
+      "tuition": {
+        "min": 1300000,
+        "max": 1300000,
+        "currency": "KRW",
+        "per": "term"
+      },
       "months": null,
       "fee": null,
       "min_grade": null,
@@ -105,7 +125,10 @@
         "en": "No certificate is needed. If you have TOPIK, you can add it. A placement test before the course sets your level."
       },
       "school_years": null,
-      "funds": {"amount": 8000000, "currency": "KRW"},
+      "funds": {
+        "amount": 8000000,
+        "currency": "KRW"
+      },
       "docs": [
         {
           "type": "application_form",
@@ -125,7 +148,15 @@
             "en": "A study plan, together with the application form."
           }
         },
-        {"type": "passport", "required": true, "note": {"uz": "Nusxasi.", "ru": "Копия.", "en": "A copy."}},
+        {
+          "type": "passport",
+          "required": true,
+          "note": {
+            "uz": "Nusxasi.",
+            "ru": "Копия.",
+            "en": "A copy."
+          }
+        },
         {
           "type": "school_diploma",
           "required": true,
@@ -136,7 +167,11 @@
             "en": "From the last school or university you finished; if you still study, an enrolment certificate. Confirmation by the Korean embassy can replace the apostille."
           }
         },
-        {"type": "school_transcript", "required": true, "apostille": true},
+        {
+          "type": "school_transcript",
+          "required": true,
+          "apostille": true
+        },
         {
           "type": "bank_statement",
           "required": true,
@@ -155,13 +190,53 @@
             "en": "Only if the bank certificate is in a parent's name."
           }
         },
-        {"type": "language_cert", "required": false, "note": {"uz": "TOPIK, agar bo'lsa.", "ru": "TOPIK, если есть.", "en": "TOPIK, if you have it."}}
+        {
+          "type": "language_cert",
+          "required": false,
+          "note": {
+            "uz": "TOPIK, agar bo'lsa.",
+            "ru": "TOPIK, если есть.",
+            "en": "TOPIK, if you have it."
+          }
+        }
       ],
       "intakes": [
-        {"term": "2027-03", "open": "2026-12-01", "close": "2026-12-12", "docs_by": null, "result": null, "start": "2027-03-10", "sure": true},
-        {"term": "2027-06", "open": "2027-03-08", "close": "2027-03-19", "docs_by": null, "result": null, "start": "2027-06-01", "sure": true},
-        {"term": "2027-09", "open": "2027-05-30", "close": "2027-06-11", "docs_by": null, "result": null, "start": "2027-09-10", "sure": true},
-        {"term": "2027-12", "open": "2027-09-06", "close": "2027-09-17", "docs_by": null, "result": null, "start": "2027-12-01", "sure": true}
+        {
+          "term": "2027-03",
+          "open": "2026-12-01",
+          "close": "2026-12-12",
+          "docs_by": null,
+          "result": null,
+          "start": "2027-03-10",
+          "sure": true
+        },
+        {
+          "term": "2027-06",
+          "open": "2027-03-08",
+          "close": "2027-03-19",
+          "docs_by": null,
+          "result": null,
+          "start": "2027-06-01",
+          "sure": true
+        },
+        {
+          "term": "2027-09",
+          "open": "2027-05-30",
+          "close": "2027-06-11",
+          "docs_by": null,
+          "result": null,
+          "start": "2027-09-10",
+          "sure": true
+        },
+        {
+          "term": "2027-12",
+          "open": "2027-09-06",
+          "close": "2027-09-17",
+          "docs_by": null,
+          "result": null,
+          "start": "2027-12-01",
+          "sure": true
+        }
       ],
       "result_weeks": null,
       "method": "email",
@@ -170,7 +245,7 @@
       "scholarship": null,
       "notes": {
         "uz": "Hujjatlar korean@kmu.ac.kr manziliga yuboriladi. Yangi talaba bir marta yana 100 000 von kirish to'lovi to'laydi, u qaytarilmaydi. Bir semestr 10 hafta, haftada 5 kun, 200 soat; 6 ta daraja bor. D-4 viza uchun kamida 2 semestrga yozilish kerak. Shu yerda 3-darajani bitirganlar Keimyung bakalavriga TOPIKsiz topshira oladi.",
-        "ru": "Документы отправляют на korean@kmu.ac.kr. Новые студенты один раз платят ещё 100 000 вон вступительного взноса, его не возвращают. Семестр: 10 недель, 5 дней в неделю, 200 часов; всего 6 уровней. Для визы D-4 записываются минимум на 2 семестра. Окончив здесь 3-й уровень, на бакалавриат Кемён можно подать без TOPIK.",
+        "ru": "Документы отправляют на korean@kmu.ac.kr. Новые студенты один раз платят ещё 100 000 вон вступительного взноса, его не возвращают. Семестр: 10 недель, 5 дней в неделю, 200 часов; всего 6 уровней. Для визы D-4 записываются минимум на 2 семестра. Окончив здесь 3-й уровень, на бакалавриат Кемён можно подать заявку без TOPIK.",
         "en": "Papers are sent to korean@kmu.ac.kr. New students also pay a one-time KRW 100,000 admission fee, which is not refunded. A term is 10 weeks, 5 days a week, 200 hours; there are 6 levels. For a D-4 visa you sign up for at least 2 terms. If you finish level 3 here, you can apply for a Keimyung bachelor's without TOPIK."
       },
       "confidence": "official"
@@ -178,14 +253,42 @@
     {
       "code": "bachelor-ko",
       "level": "bachelor",
-      "name": {"uz": "Bakalavr, koreys tilida", "ru": "Бакалавриат на корейском языке", "en": "Bachelor's, Korean track"},
-      "teach": ["ko"],
-      "fields": ["humanities", "social", "business", "science", "engineering", "design", "sport"],
-      "tuition": {"min": 3320000, "max": 4926000, "currency": "KRW", "per": "semester", "year": 2026},
+      "name": {
+        "uz": "Bakalavr, koreys tilida",
+        "ru": "Бакалавриат на корейском языке",
+        "en": "Bachelor's, Korean track"
+      },
+      "teach": [
+        "ko"
+      ],
+      "fields": [
+        "humanities",
+        "social",
+        "business",
+        "science",
+        "engineering",
+        "design",
+        "sport"
+      ],
+      "tuition": {
+        "min": 3320000,
+        "max": 4926000,
+        "currency": "KRW",
+        "per": "semester",
+        "year": 2026
+      },
       "months": 48,
-      "fee": {"amount": 75000, "currency": "KRW"},
+      "fee": {
+        "amount": 75000,
+        "currency": "KRW"
+      },
       "min_grade": null,
-      "tests": [{"test": "topik", "min": 3}],
+      "tests": [
+        {
+          "test": "topik",
+          "min": 3
+        }
+      ],
       "tests_required": false,
       "tests_note": {
         "uz": "Ko'p yo'nalishlarga TOPIK 3, san'at va sportning ko'pchiligiga TOPIK 2. O'rniga: Keimyungning o'z koreys tili imtihoni (KKPT), uning til markazida 3-daraja yoki koreys tilida o'qitiladigan maktab yoxud universitetni bitirganlik. 2026-yilda KKPTga yozilish hujjatlar qabuli tugashidan taxminan bir hafta oldin yopilgan: oldindan so'rang.",
@@ -193,7 +296,10 @@
         "en": "Most majors need TOPIK 3, most arts and sport majors TOPIK 2. Instead you can pass Keimyung's own Korean test (KKPT), finish level 3 at its Korean Language Center, or have finished a school or university taught in Korean. In 2026 sign-up for KKPT closed about a week before the documents did: ask early."
       },
       "school_years": null,
-      "funds": {"amount": 16000000, "currency": "KRW"},
+      "funds": {
+        "amount": 16000000,
+        "currency": "KRW"
+      },
       "docs": [
         {
           "type": "application_form",
@@ -215,7 +321,15 @@
             "en": "Consent to the collection and use of personal data, on the university's form."
           }
         },
-        {"type": "passport", "required": true, "note": {"uz": "Nusxasi.", "ru": "Копия.", "en": "A copy."}},
+        {
+          "type": "passport",
+          "required": true,
+          "note": {
+            "uz": "Nusxasi.",
+            "ru": "Копия.",
+            "en": "A copy."
+          }
+        },
         {
           "type": "parents_passport",
           "required": true,
@@ -228,7 +342,10 @@
         {
           "type": "birth_certificate",
           "required": true,
-          "translate": ["ko", "en"],
+          "translate": [
+            "ko",
+            "en"
+          ],
           "original": true,
           "note": {
             "uz": "Ota-onangizning farzandi ekaningizni tasdiqlaydigan davlat hujjati, notarial tasdiqlangan. Qo'llanmadagi misollar ichida tug'ilganlik guvohnomasi ham bor.",
@@ -240,7 +357,10 @@
           "type": "school_diploma",
           "required": true,
           "apostille": true,
-          "translate": ["ko", "en"],
+          "translate": [
+            "ko",
+            "en"
+          ],
           "original": true,
           "note": {
             "uz": "Notarial tasdiqlanadi, keyin apostil qo'yiladi; o'rniga konsullik tasdig'i ham bo'ladi. Hali bitirmaganlar bitirishi kutilayotgani haqida ma'lumotnoma, o'qish boshlanguncha esa attestatni topshiradi. Hujjatlar qaytarilmaydi.",
@@ -252,7 +372,10 @@
           "type": "school_transcript",
           "required": true,
           "apostille": true,
-          "translate": ["ko", "en"],
+          "translate": [
+            "ko",
+            "en"
+          ],
           "original": true,
           "note": {
             "uz": "Barcha yillar baholari, xuddi shunday tasdiqlangan.",
@@ -290,8 +413,24 @@
         }
       ],
       "intakes": [
-        {"term": "2027-03", "open": "2026-09-21", "close": "2026-10-23", "docs_by": "2026-10-30", "result": "2026-11-13", "start": null, "sure": true},
-        {"term": "2027-03", "open": "2026-11-30", "close": "2027-01-04", "docs_by": "2027-01-04", "result": "2027-01-21", "start": null, "sure": true},
+        {
+          "term": "2027-03",
+          "open": "2026-09-21",
+          "close": "2026-10-23",
+          "docs_by": "2026-10-30",
+          "result": "2026-11-13",
+          "start": null,
+          "sure": true
+        },
+        {
+          "term": "2027-03",
+          "open": "2026-11-30",
+          "close": "2027-01-04",
+          "docs_by": "2027-01-04",
+          "result": "2027-01-21",
+          "start": null,
+          "sure": true
+        },
         {
           "term": "2027-09",
           "open": "2027-03-23",
@@ -335,14 +474,40 @@
         "ru": "Бакалавриат на английском языке (Keimyung Adams College)",
         "en": "Bachelor's, English track (Keimyung Adams College)"
       },
-      "teach": ["en"],
-      "fields": ["business", "social"],
-      "majors": ["International Business", "International Relations"],
-      "tuition": {"min": 3320000, "max": 3320000, "currency": "KRW", "per": "semester", "year": 2026},
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "business",
+        "social"
+      ],
+      "majors": [
+        "International Business",
+        "International Relations"
+      ],
+      "tuition": {
+        "min": 3320000,
+        "max": 3320000,
+        "currency": "KRW",
+        "per": "semester",
+        "year": 2026
+      },
       "months": 48,
-      "fee": {"amount": 75000, "currency": "KRW"},
+      "fee": {
+        "amount": 75000,
+        "currency": "KRW"
+      },
       "min_grade": null,
-      "tests": [{"test": "ielts", "min": 5.5}, {"test": "toefl", "min": 80}],
+      "tests": [
+        {
+          "test": "ielts",
+          "min": 5.5
+        },
+        {
+          "test": "toefl",
+          "min": 80
+        }
+      ],
       "tests_required": true,
       "tests_note": {
         "uz": "TOEFL yangi shkalada 4.0, eski 120 ballik shkalada 80. Maktab yoki universitetni ingliz tilida o'qib bitirganlarga sertifikat kerak emas. Bu talablar 2026-yil kuzgi qabul qoidalaridan: mart uchun universitetdan aniqlab oling.",
@@ -350,7 +515,10 @@
         "en": "TOEFL: 4.0 on the new scale or 80 on the old 120-point one. If you finished a school or university taught in English, you need no certificate. These are the autumn 2026 rules: for March, check with the university."
       },
       "school_years": null,
-      "funds": {"amount": 16000000, "currency": "KRW"},
+      "funds": {
+        "amount": 16000000,
+        "currency": "KRW"
+      },
       "docs": [
         {
           "type": "application_form",
@@ -372,7 +540,15 @@
             "en": "Consent to the collection and use of personal data, on the university's form."
           }
         },
-        {"type": "passport", "required": true, "note": {"uz": "Nusxasi.", "ru": "Копия.", "en": "A copy."}},
+        {
+          "type": "passport",
+          "required": true,
+          "note": {
+            "uz": "Nusxasi.",
+            "ru": "Копия.",
+            "en": "A copy."
+          }
+        },
         {
           "type": "parents_passport",
           "required": true,
@@ -385,7 +561,10 @@
         {
           "type": "birth_certificate",
           "required": true,
-          "translate": ["ko", "en"],
+          "translate": [
+            "ko",
+            "en"
+          ],
           "original": true,
           "note": {
             "uz": "Ota-onangizning farzandi ekaningizni tasdiqlaydigan davlat hujjati, notarial tasdiqlangan. Qo'llanmadagi misollar ichida tug'ilganlik guvohnomasi ham bor.",
@@ -397,7 +576,10 @@
           "type": "school_diploma",
           "required": true,
           "apostille": true,
-          "translate": ["ko", "en"],
+          "translate": [
+            "ko",
+            "en"
+          ],
           "original": true,
           "note": {
             "uz": "Notarial tasdiqlanadi, keyin apostil qo'yiladi; o'rniga konsullik tasdig'i ham bo'ladi. Hali bitirmaganlar bitirishi kutilayotgani haqida ma'lumotnoma, o'qish boshlanguncha esa attestatni topshiradi. Hujjatlar qaytarilmaydi.",
@@ -409,7 +591,10 @@
           "type": "school_transcript",
           "required": true,
           "apostille": true,
-          "translate": ["ko", "en"],
+          "translate": [
+            "ko",
+            "en"
+          ],
           "original": true,
           "note": {
             "uz": "Barcha yillar baholari, xuddi shunday tasdiqlangan.",
@@ -447,8 +632,24 @@
         }
       ],
       "intakes": [
-        {"term": "2027-03", "open": "2026-09-21", "close": "2026-10-23", "docs_by": "2026-10-30", "result": "2026-11-13", "start": null, "sure": true},
-        {"term": "2027-03", "open": "2026-11-30", "close": "2027-01-04", "docs_by": "2027-01-04", "result": "2027-01-21", "start": null, "sure": true},
+        {
+          "term": "2027-03",
+          "open": "2026-09-21",
+          "close": "2026-10-23",
+          "docs_by": "2026-10-30",
+          "result": "2026-11-13",
+          "start": null,
+          "sure": true
+        },
+        {
+          "term": "2027-03",
+          "open": "2026-11-30",
+          "close": "2027-01-04",
+          "docs_by": "2027-01-04",
+          "result": "2027-01-21",
+          "start": null,
+          "sure": true
+        },
         {
           "term": "2027-09",
           "open": "2027-03-23",
@@ -492,22 +693,43 @@
         "ru": "Разработка игр (DigiPen), на английском языке",
         "en": "DigiPen Game Engineering, English track"
       },
-      "teach": ["en"],
-      "fields": ["it"],
-      "majors": ["DigiPen Game Engineering"],
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "it"
+      ],
+      "majors": [
+        "DigiPen Game Engineering"
+      ],
       "tuition": null,
       "months": 48,
-      "fee": {"amount": 75000, "currency": "KRW"},
+      "fee": {
+        "amount": 75000,
+        "currency": "KRW"
+      },
       "min_grade": null,
       "tests": [
-        {"test": "ielts", "min": 5},
-        {"test": "toefl", "min": 61},
-        {"test": "toeic", "min": 600}
+        {
+          "test": "ielts",
+          "min": 5
+        },
+        {
+          "test": "toefl",
+          "min": 61
+        },
+        {
+          "test": "toeic",
+          "min": 600
+        }
       ],
       "tests_required": true,
       "tests_note": null,
       "school_years": null,
-      "funds": {"amount": 16000000, "currency": "KRW"},
+      "funds": {
+        "amount": 16000000,
+        "currency": "KRW"
+      },
       "docs": [
         {
           "type": "application_form",
@@ -529,7 +751,15 @@
             "en": "Consent to the collection and use of personal data, on the university's form."
           }
         },
-        {"type": "passport", "required": true, "note": {"uz": "Nusxasi.", "ru": "Копия.", "en": "A copy."}},
+        {
+          "type": "passport",
+          "required": true,
+          "note": {
+            "uz": "Nusxasi.",
+            "ru": "Копия.",
+            "en": "A copy."
+          }
+        },
         {
           "type": "parents_passport",
           "required": true,
@@ -542,7 +772,10 @@
         {
           "type": "birth_certificate",
           "required": true,
-          "translate": ["ko", "en"],
+          "translate": [
+            "ko",
+            "en"
+          ],
           "original": true,
           "note": {
             "uz": "Ota-onangizning farzandi ekaningizni tasdiqlaydigan davlat hujjati, notarial tasdiqlangan. Qo'llanmadagi misollar ichida tug'ilganlik guvohnomasi ham bor.",
@@ -554,7 +787,10 @@
           "type": "school_diploma",
           "required": true,
           "apostille": true,
-          "translate": ["ko", "en"],
+          "translate": [
+            "ko",
+            "en"
+          ],
           "original": true,
           "note": {
             "uz": "Notarial tasdiqlanadi, keyin apostil qo'yiladi; o'rniga konsullik tasdig'i ham bo'ladi. Hali bitirmaganlar bitirishi kutilayotgani haqida ma'lumotnoma, o'qish boshlanguncha esa attestatni topshiradi. Hujjatlar qaytarilmaydi.",
@@ -566,7 +802,10 @@
           "type": "school_transcript",
           "required": true,
           "apostille": true,
-          "translate": ["ko", "en"],
+          "translate": [
+            "ko",
+            "en"
+          ],
           "original": true,
           "note": {
             "uz": "Barcha yillar baholari, xuddi shunday tasdiqlangan.",
@@ -647,17 +886,43 @@
         "ru": "Магистратура (General Graduate School)",
         "en": "Master's (General Graduate School)"
       },
-      "teach": ["ko", "en"],
-      "fields": ["design"],
+      "teach": [
+        "ko",
+        "en"
+      ],
+      "fields": [
+        "design",
+        "humanities",
+        "social",
+        "business",
+        "science",
+        "engineering",
+        "health"
+      ],
       "tuition": null,
       "months": 24,
-      "fee": {"amount": 60000, "currency": "KRW"},
+      "fee": {
+        "amount": 60000,
+        "currency": "KRW"
+      },
       "min_grade": null,
       "tests": [
-        {"test": "topik", "min": 3},
-        {"test": "ielts", "min": 5.5},
-        {"test": "toefl", "min": 80},
-        {"test": "teps", "min": 326}
+        {
+          "test": "topik",
+          "min": 3
+        },
+        {
+          "test": "ielts",
+          "min": 5.5
+        },
+        {
+          "test": "toefl",
+          "min": 80
+        },
+        {
+          "test": "teps",
+          "min": 326
+        }
       ],
       "tests_required": false,
       "tests_note": {
@@ -666,7 +931,10 @@
         "en": "Korean track: TOPIK 3, or Keimyung's own test (KKPT), or level 2 at its Korean Language Center. English track: IELTS 5.5, TOEFL 80 or New TEPS 326. The certificate must be no older than 2 years on the closing day."
       },
       "school_years": null,
-      "funds": {"amount": 16000000, "currency": "KRW"},
+      "funds": {
+        "amount": 16000000,
+        "currency": "KRW"
+      },
       "docs": [
         {
           "type": "application_form",
@@ -682,7 +950,10 @@
           "type": "uni_diploma",
           "required": true,
           "apostille": true,
-          "translate": ["ko", "en"],
+          "translate": [
+            "ko",
+            "en"
+          ],
           "original": true,
           "note": {
             "uz": "Tarjima notarial. Apostil o'rniga Koreya elchixonasi yoki davlatingizning Koreyadagi elchixonasi tasdig'i ham bo'ladi. Hujjatlar 1 yildan eski bo'lmasin.",
@@ -690,7 +961,10 @@
             "en": "The translation must be notarised. Confirmation by the Korean embassy, or by your country's embassy in Korea, can replace the apostille. Papers must be no older than 1 year."
           }
         },
-        {"type": "language_cert", "required": false},
+        {
+          "type": "language_cert",
+          "required": false
+        },
         {
           "type": "bank_statement",
           "required": true,
@@ -703,7 +977,15 @@
         }
       ],
       "intakes": [
-        {"term": "2027-03", "open": "2026-10-19", "close": "2026-11-06", "docs_by": "2026-11-13", "result": "2027-01-08", "start": null, "sure": true}
+        {
+          "term": "2027-03",
+          "open": "2026-10-19",
+          "close": "2026-11-06",
+          "docs_by": "2026-11-13",
+          "result": "2027-01-08",
+          "start": null,
+          "sure": true
+        }
       ],
       "result_weeks": null,
       "method": "portal",

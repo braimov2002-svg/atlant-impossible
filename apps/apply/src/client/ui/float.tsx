@@ -1,5 +1,6 @@
 // Everything that lies over the page: sheets, questions, short messages, menus.
 import { useCallback, useEffect, useId, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
 import { useT } from '../context';
 import { common } from '../i18n/common';
 import { useGuard } from '../router';
@@ -10,7 +11,8 @@ import type { IconName } from './icons';
 
 /**
  * A panel over the page: rises from the bottom of a phone, stands in the middle of a
- * computer screen. Esc, «back» on Android and a press beside it close it.
+ * computer screen. Esc, «back» on Android and a press beside it close it. With a keyboard at
+ * hand the cursor goes to what is marked `data-first`; otherwise reading begins at the title.
  */
 export function Sheet({ title, onClose, children, foot, wide, tall }: { title: ReactNode; onClose: () => void; children: ReactNode; foot?: ReactNode; wide?: boolean; tall?: boolean }) {
   const t = useT(common);
@@ -22,10 +24,13 @@ export function Sheet({ title, onClose, children, foot, wide, tall }: { title: R
     const d = ref.current!;
     const from = document.activeElement as HTMLElement | null;
     if (!d.open) d.showModal();
-    const { overflow } = document.body.style;
-    document.body.style.overflow = 'hidden';
+    ((window.matchMedia('(pointer: fine)').matches && d.querySelector<HTMLElement>('[data-first]')) || d.querySelector<HTMLElement>('h2'))?.focus();
+    // The page stands still until the last sheet has gone, whichever goes first.
+    if (!state.sheets.length) document.body.style.overflow = 'hidden';
+    set({ sheets: [...state.sheets, d] });
     return () => {
-      document.body.style.overflow = overflow;
+      set({ sheets: state.sheets.filter((x) => x !== d) });
+      if (!state.sheets.length) document.body.style.overflow = '';
       if (d.open) d.close();
       // The dialog is already off the page: the browser itself no longer gives the focus back.
       from?.focus({ preventScroll: true });
@@ -34,14 +39,24 @@ export function Sheet({ title, onClose, children, foot, wide, tall }: { title: R
   return (
     <dialog
       ref={ref} className={`sheet ${wide ? 'wide' : ''} ${tall ? 'tall' : ''}`} aria-labelledby={id}
-      onCancel={(e) => { e.preventDefault(); close.current(); }}
+      onCancel={(e) => {
+        // A list of files that is left without a choice says «cancel» too.
+        if (e.target !== ref.current) return;
+        e.preventDefault();
+        if (e.cancelable) return close.current();
+        // Esc again and again: Chrome shuts the dialog without waiting for an answer. Open it anew, then ask.
+        setTimeout(() => {
+          if (ref.current && !ref.current.open) ref.current.showModal();
+          close.current();
+        });
+      }}
       onPointerDown={(e) => {
         if (e.target !== ref.current) return;
         const r = ref.current.getBoundingClientRect();
         if (e.clientY < r.top || e.clientY > r.bottom || e.clientX < r.left || e.clientX > r.right) close.current();
       }}
     >
-      <div className="sheet-head"><h2 className="h2" id={id}>{title}</h2><IconBtn icon="x" label={t('close')} onClick={onClose} /></div>
+      <div className="sheet-head"><h2 className="h2" id={id} tabIndex={-1}>{title}</h2><IconBtn icon="x" label={t('close')} onClick={onClose} /></div>
       <div className="sheet-body">{children}</div>
       {foot && <div className="sheet-foot">{foot}</div>}
     </dialog>
@@ -52,7 +67,7 @@ export function Sheet({ title, onClose, children, foot, wide, tall }: { title: R
 
 interface Ask { title: string; text?: string; yes: string; no?: string; danger?: boolean; answer: (yes: boolean) => void }
 interface Told { id: number; text: string; tone: Tone; action?: { label: string; run: () => void } }
-let state: { ask: Ask | null; told: Told[] } = { ask: null, told: [] };
+let state: { ask: Ask | null; told: Told[]; /** The open ones, the last on top. */ sheets: HTMLDialogElement[] } = { ask: null, told: [], sheets: [] };
 const listeners = new Set<() => void>();
 const set = (next: Partial<typeof state>) => {
   state = { ...state, ...next };
@@ -66,18 +81,20 @@ export const confirm = (q: Omit<Ask, 'answer'>) =>
     state.ask?.answer(false);
     set({ ask: { ...q, answer: (yes) => { set({ ask: null }); resolve(yes); } } });
   });
+/** Takes the question back: it has answered itself meanwhile. */
+export const unask = () => state.ask?.answer(false);
 
-/** A short message that leaves by itself. */
+/** A short message that leaves by itself; said again, it stands there once. */
 export function toast(text: string, o: { tone?: Tone; action?: Told['action'] } = {}) {
   const id = ++last;
-  set({ told: [...state.told.slice(-2), { id, text, tone: o.tone ?? 'ok', action: o.action }] });
+  set({ told: [...state.told.filter((x) => x.text !== text).slice(-2), { id, text, tone: o.tone ?? 'ok', action: o.action }] });
   setTimeout(() => set({ told: state.told.filter((x) => x.id !== id) }), o.action ? 8000 : 3500);
 }
 
 /** Stands once at the top of the app and shows what confirm() and toast() ask for. */
 export function Floats() {
   const t = useT(common);
-  const { ask, told } = useSyncExternalStore((fn) => (listeners.add(fn), () => void listeners.delete(fn)), () => state);
+  const { ask, told, sheets } = useSyncExternalStore((fn) => (listeners.add(fn), () => void listeners.delete(fn)), () => state);
   const icon: Record<Tone, IconName> = { ok: 'check-circle/fill', plain: 'info/fill', off: 'info/fill', warn: 'warning/fill', bad: 'warning-circle/fill' };
   return (
     <>
@@ -89,15 +106,19 @@ export function Floats() {
           {ask.text && <p>{ask.text}</p>}
         </Sheet>
       )}
-      <div className="toasts" aria-live="polite">
-        {told.map((x) => (
-          <div key={x.id} className="toast">
-            <Icon name={icon[x.tone]} />
-            <span>{x.text}</span>
-            {x.action && <button type="button" onClick={() => { x.action!.run(); set({ told: state.told.filter((y) => y.id !== x.id) }); }}>{x.action.label}</button>}
-          </div>
-        ))}
-      </div>
+      {/* Outside an open sheet everything lies under its veil and is deaf: there the messages belong inside. */}
+      {createPortal(
+        <div className="toasts" aria-live="polite">
+          {told.map((x) => (
+            <div key={x.id} className="toast">
+              <Icon name={icon[x.tone]} />
+              <span>{x.text}</span>
+              {x.action && <button type="button" onClick={() => { x.action!.run(); set({ told: state.told.filter((y) => y.id !== x.id) }); }}>{x.action.label}</button>}
+            </div>
+          ))}
+        </div>,
+        sheets.at(-1) ?? document.body,
+      )}
     </>
   );
 }

@@ -137,6 +137,7 @@ export default {
     const { user } = await s.api('GET', '/auth/state');
     const { link } = await admin.api('POST', `/admin/reset-link/${user.id}`);
     await g.open(pathOf(link));
+    await g.sees(`${s.email} hisobi uchun.`);
     await g.type('Yangi parol', 'qisqa');
     await g.press('Saqlash va kirish');
     await g.sees('Parol kamida 8 belgidan iborat bo‘lsin.');
@@ -146,10 +147,10 @@ export default {
     t.check((await g.api('GET', '/auth/state')).user.email === s.email, 'the new password should sign in at once');
 
     const late = await t.guest();
+    // Said before anybody thinks of a new password in vain.
     await late.open(pathOf(link));
-    await late.type('Yangi parol', 'yana-bir-parol');
-    await late.press('Saqlash va kirish');
-    await headed(late, 'Havola endi ishlamaydi');
+    await late.sees('Havola endi ishlamaydi');
+    t.check(!(await field(late, 'Yangi parol').count()), 'an old link must not ask for a password');
     await late.sees('+998 90 111 22 33');
     await late.press('Kirish sahifasiga qaytish');
     await late.at('/login');
@@ -349,6 +350,10 @@ export default {
     await g.open('/desktop-login?code=a%2Bb');
     const button = g.page.getByRole('link', { name: 'Dasturni ochish' });
     t.check((await button.getAttribute('href')) === 'atlant-apply://login?code=a%2Bb', 'the code does not reach the program');
+    // Refused at Google: the program is waiting for an answer as well.
+    await g.open('/desktop-login?error=google_denied');
+    await g.sees('Google orqali kirish bekor qilindi.');
+    t.check((await button.getAttribute('href')) === 'atlant-apply://login?error=google_denied', 'the refusal does not reach the program');
     // In a window of its own: the browser's question whether to open the program takes every press in this one.
     const h = await t.guest();
     await h.open('/desktop-login');

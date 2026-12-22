@@ -22,6 +22,8 @@ export interface NoticeParams {
   count?: number;
   /** Start of studies, 'YYYY-MM'. */
   term?: string;
+  /** 1: our own last day has passed, `date` is the one of the university. */
+  late?: number;
 }
 
 const MONTHS: Record<Lang, string[]> = {
@@ -108,14 +110,20 @@ const TEXTS = {
   },
   deadline: {
     title: t(
-      (p) => (p.days ? `${p.uni}: yuborishga ${p.daysText} qoldi` : `${p.uni}: yuborish uchun oxirgi kun bugun`),
-      (p) => (p.days ? `${p.uni}: на отправку ${p.daysText}` : `${p.uni}: сегодня последний день отправки`),
-      (p) => (p.days ? `${p.uni}: ${p.daysText} left to send` : `${p.uni}: today is the last day to send`),
+      (p) => (p.late ? `${p.uni}: bugunoq yuboring` : p.days ? `${p.uni}: yuborishga ${p.daysText} qoldi` : `${p.uni}: yuborish uchun oxirgi kun bugun`),
+      (p) => (p.late ? `${p.uni}: отправьте сегодня же` : p.days ? `${p.uni}: на отправку ${p.daysText}` : `${p.uni}: сегодня последний день отправки`),
+      (p) => (p.late ? `${p.uni}: send it today` : p.days ? `${p.uni}: ${p.daysText} left to send` : `${p.uni}: today is the last day to send`),
     ),
     body: t(
-      (p) => `Arizani bizga ${p.dateText} kunigacha yuboring, shunda universitetga vaqtida topshiramiz.`,
-      (p) => `Отправьте нам заявку до ${p.dateText}, чтобы мы успели подать её в университет.`,
-      (p) => `Send us the application by ${p.dateText} so that we can submit it in time.`,
+      (p) => (p.late
+        ? `Bizga yuborish muddati o'tdi, universitet esa ${p.dateText} kunigacha qabul qiladi. Ulgurishga harakat qilamiz, lekin ulgurmasligimiz ham mumkin.`
+        : `Arizani bizga ${p.dateText} kunigacha yuboring, shunda universitetga vaqtida topshiramiz.`),
+      (p) => (p.late
+        ? `Срок отправки нам прошёл, но университет принимает заявки до ${p.dateText}. Мы постараемся успеть, но можем и не успеть.`
+        : `Отправьте нам заявку до ${p.dateText}, чтобы мы успели подать её в университет.`),
+      (p) => (p.late
+        ? `It was due to us already, but the university takes applications until ${p.dateText}. We will try to make it, but we may not.`
+        : `Send us the application by ${p.dateText} so that we can submit it in time.`),
     ),
   },
   intake: {
@@ -250,19 +258,22 @@ export function momentText(at: string | null | undefined, lang: Lang, today = ''
   return `${dayText(local, lang, today)}, ${local.slice(11, 16)}`;
 }
 
+/** Somebody whose app is older than what the server has learned to say still sees that there is something, and can open it. */
+const UNKNOWN: Texts = { title: t(() => 'Yangi xabar bor', () => 'Есть новое уведомление', () => 'There is something new'), body: t(() => '', () => '', () => '') };
+
 export function noticeText(kind: NoticeKind, params: NoticeParams, lang: Lang): { title: string; body: string } {
   const i = LANGS.indexOf(lang);
   const p = {
-    uni: '', note: '', reason: '', date: '', days: 0, at: '', place: '', subject: '', name: '', student: '', text: '', count: 0, term: '', ...params,
+    uni: '', note: '', reason: '', date: '', days: 0, at: '', place: '', subject: '', name: '', student: '', text: '', count: 0, term: '', late: 0, ...params,
     status: params.status ?? 'draft', doc: params.doc ?? 'other',
-    docName: nameOf(DOC_TYPES[params.doc ?? 'other'].names, lang),
+    docName: nameOf((DOC_TYPES[params.doc!] ?? DOC_TYPES.other).names, lang),
     dateText: dayText(params.date, lang),
     daysText: daysText(params.days ?? 0, lang),
-    statusText: nameOf(STATUSES[params.status ?? 'draft'], lang),
+    statusText: nameOf(STATUSES[params.status!] ?? ['', '', ''], lang),
     atText: momentText(params.at, lang),
     termText: dayText(params.term, lang),
   };
-  const set = TEXTS[kind];
+  const set = (!params.status || STATUSES[params.status]) && TEXTS[kind] || UNKNOWN;
   const out = { title: set.title[i](p), body: set.body[i](p) };
   return lang === 'uz' ? { title: uzText(out.title), body: uzText(out.body) } : out;
 }

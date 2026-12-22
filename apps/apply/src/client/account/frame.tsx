@@ -6,7 +6,7 @@ import { account } from '../i18n/account';
 import { useCatalog } from '../matches';
 import { Flag } from '../ui/kit';
 import { Tile } from '../ui/tile';
-import { useMedia } from './media';
+import { useMedia } from '../ui/media';
 import '../css/account.css';
 
 export function Frame({ title, lead, children }: { title: string; lead?: ReactNode; children?: ReactNode }) {
@@ -15,7 +15,7 @@ export function Frame({ title, lead, children }: { title: string; lead?: ReactNo
   useEffect(() => {
     document.title = `${title} — Atlant Apply`;
     // The page has become its next one and the button pressed is gone: whoever listens or uses the keys goes on from the heading.
-    if (said.current !== title && document.activeElement === document.body) head.current?.focus();
+    if (said.current !== title && document.activeElement?.matches('body, #main')) head.current?.focus();
     said.current = title;
   }, [title]);
   return (

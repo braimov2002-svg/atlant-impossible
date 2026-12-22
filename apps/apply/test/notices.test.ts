@@ -2,8 +2,9 @@ import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest
 import { flushMail, noticeStmt, staffFor } from '../src/server/notices';
 import { pushEndpoint, wake } from '../src/server/push';
 import { toBase64Url } from '../src/server/crypto';
-import { LANGS } from '../src/shared/names';
-import { NOTICE_KINDS, dayText, noticeText } from '../src/shared/notify';
+import { LANGS, type DocType } from '../src/shared/names';
+import { NOTICE_KINDS, dayText, noticeText, type NoticeKind } from '../src/shared/notify';
+import type { Status } from '../src/shared/status';
 import { addUser, env, many, one, startDb, stopDb } from './helpers';
 
 beforeAll(() => startDb({ RESEND_API_KEY: 'test', MAIL_FROM: 'Atlant Apply <xabar@example.org>' }), 60_000);
@@ -25,6 +26,14 @@ describe('texts', () => {
         expect(t.body, `${kind} ${lang}`).toBeTruthy();
         expect(t.title + t.body, `${kind} ${lang}`).not.toMatch(/undefined|null|NaN|'/);
       }
+    }
+  });
+  it('an older app shows what it does not know yet instead of breaking', () => {
+    for (const lang of LANGS) {
+      const unknown = noticeText('from_tomorrow' as NoticeKind, { uni: 'Sejong' }, lang);
+      expect(unknown.title).toBeTruthy();
+      expect(noticeText('status', { uni: 'Sejong', status: 'teleported' as Status }, lang)).toEqual(unknown);
+      expect(noticeText('doc_expiring', { doc: 'moon_visa' as DocType, date: '2027-05-21' }, lang)).toEqual(noticeText('doc_expiring', { doc: 'other', date: '2027-05-21' }, lang));
     }
   });
   it('writes days the way people do', () => {

@@ -43,7 +43,7 @@ export function Opened({ d, need, today, replace, onGone }: {
       {d.title && d.type !== 'other' && <p className="lead">{d.title}</p>}
       {state === 'rejected' ? <Banner tone="bad" title={t('why')}>{d.reason}</Banner>
         : state === 'expired' ? <Banner tone="bad" title={t('ended', { day: f.day(d.expires_on) })}>{t('get_new')}</Banner>
-        : endsSoon(d, today) ? <Banner tone="warn" title={t('ends', { day: f.day(d.expires_on) })}>{t('get_new')}</Banner>
+        : need?.ends || endsSoon(d, today) ? <Banner tone="warn" title={t(need?.ends ? 'ends_early' : 'ends', { day: f.day(d.expires_on) })}>{t('get_new')}</Banner>
         : <div className="stack g4"><DocState state={state} /><p className="muted">{t(state === 'verified' ? 'is_verified' : 'is_uploaded')}</p></div>}
       {replace}
       <FileView url={`/documents/${d.id}/file`} name={d.name} mime={d.mime} size={d.size} />

@@ -4,7 +4,6 @@
 .ac-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; align-content: start; padding: 20px var(--gap) 40px; text-wrap: pretty; }
 .ac-title:focus { outline: none; /* no control: the cursor only rests here when the page has changed */ }
 .ac-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
-.ac-form > * { scroll-margin: calc(var(--ac-head) + 16px) 0 16px; }
 .ac-link { justify-self: start; padding: 10px 0; margin: -10px 0; /* as high as a thumb, without pushing anything away */ }
 .ac-texts { display: flex; flex-wrap: wrap; column-gap: 20px; padding-left: 36px; /* under the words of the tick */ }
 .ac-texts > a { padding: 10px 0; }
@@ -43,12 +42,11 @@
 }
 
 /* The legal texts. */
-.ac-part { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; text-wrap: pretty; scroll-margin-top: calc(80px + env(safe-area-inset-top)); }
+.ac-part { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; text-wrap: pretty; }
 .ac-part:focus { outline: none; }
 .ac-part > .btn { justify-self: start; }
 .ac-list { display: grid; gap: 8px; padding-left: 1.2em; list-style: disc; }
 .ac-list > li::marker { color: var(--glaze); }
-.public .aside:has(.ac-contents) { top: 88px; /* below the head of the public pages */ }
 .ac-contents { display: grid; gap: 6px; }
 .ac-contents button { padding: 6px 0; text-align: left; color: var(--muted); }
 .ac-contents button:hover { color: var(--link); text-decoration: underline; text-underline-offset: 0.18em; }

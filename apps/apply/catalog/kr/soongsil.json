@@ -32,9 +32,11 @@
   "about": {
     "uz": "Seuldagi universitet. O'z koreys tili kursi yilda 4 marta boshlanadi, uning 3-darajasini bitirganlar bu yerda bakalavrning ko'p yo'nalishlariga TOPIKsiz topshira oladi. Soongsil Cyber University alohida universitet, u bilan adashtirmang.",
     "ru": "Университет в Сеуле. Свой курс корейского языка начинается 4 раза в год, и после его 3-го уровня на большинство направлений бакалавриата здесь можно подать заявку без TOPIK. Не путайте с Soongsil Cyber University: это отдельный университет.",
-    "en": "University in Seoul. Its own Korean language course starts 4 times a year, and after level 3 you can apply for most bachelor's majors here without TOPIK. Not to be confused with Soongsil Cyber University, which is a separate university."
+    "en": "A university in Seoul. Its own Korean language course starts 4 times a year, and after level 3 you can apply for most bachelor's majors here without TOPIK. Not to be confused with Soongsil Cyber University, which is a separate university."
   },
-  "accept": {"high": false},
+  "accept": {
+    "high": false
+  },
   "sources": [
     {
       "url": "https://iphak.ssu.ac.kr/upload/SSU(1)_26102292916.pdf",
@@ -46,7 +48,11 @@
       "title": "한국어교육원 (Korean language centre): regular course, terms of 2027, hours and price",
       "official": true
     },
-    {"url": "https://language.ssu.ac.kr/app/html/dep_03/3100.php", "title": "한국어교육원: how to apply, invoice, originals by post", "official": true},
+    {
+      "url": "https://language.ssu.ac.kr/app/html/dep_03/3100.php",
+      "title": "한국어교육원: how to apply, invoice, originals by post",
+      "official": true
+    },
     {
       "url": "https://language.ssu.ac.kr/univ/?bbs_idx=2702&bbsid=ssu_4100&pageid=bbs_bbs&skin=home&smode=preview",
       "title": "한국어교육원 (Korean language centre): post on the notice board",
@@ -57,17 +63,32 @@
       "title": "한국어과정 입학 신청서: application form for the Korean course (Korean, English, Japanese, Chinese; PDF)",
       "official": true
     },
-    {"url": "https://iphak.ssu.ac.kr/", "title": "숭실대학교 입학처 (admissions office): guides and notices", "official": true}
+    {
+      "url": "https://iphak.ssu.ac.kr/",
+      "title": "숭실대학교 입학처 (admissions office): guides and notices",
+      "official": true
+    }
   ],
   "checked_at": "2026-12-22",
   "programs": [
     {
       "code": "language",
       "level": "language",
-      "name": {"uz": "Koreys tili kursi", "ru": "Курс корейского языка", "en": "Korean language course"},
-      "teach": ["ko"],
+      "name": {
+        "uz": "Koreys tili kursi",
+        "ru": "Курс корейского языка",
+        "en": "Korean language course"
+      },
+      "teach": [
+        "ko"
+      ],
       "fields": [],
-      "tuition": {"min": 1600000, "max": 1600000, "currency": "KRW", "per": "term"},
+      "tuition": {
+        "min": 1600000,
+        "max": 1600000,
+        "currency": "KRW",
+        "per": "term"
+      },
       "months": null,
       "fee": null,
       "min_grade": null,
@@ -84,7 +105,7 @@
         {
           "type": "application_form",
           "required": true,
-          "original": true,
+          "original": "after",
           "note": {
             "uz": "Blankasi til markazi saytida, ingliz tilidagisi ham bor. Invoys kelgach, topshirgan hujjatlaringizning asl nusxalari universitetga pochta orqali yuboriladi, ular qaytarilmaydi.",
             "ru": "Бланк на сайте языкового центра, есть и на английском. Когда придёт счёт (invoice), оригиналы поданных документов отправляют в университет почтой, их не возвращают.",
@@ -95,17 +116,49 @@
           "type": "other",
           "required": false,
           "note": {
-            "uz": "Oldin boshqa koreys tili kursida o'qigan bo'lsangiz: davomat va baholar haqida ma'lumotnoma. Markaz kafillik xati kabi qo'shimcha hujjat ham so'rashi mumkin.",
-            "ru": "Если раньше учились на другом курсе корейского: справка о посещаемости и оценках. Центр может попросить и другие бумаги, например письмо поручителя.",
-            "en": "If you studied at another Korean course before: proof of attendance and grades. The centre may ask for more papers, such as a guarantor's letter."
+            "uz": "Boshqa koreys tili kursidan davomat va baholar haqida ma'lumotnoma. Oldin shunday kursda o'qigan bo'lsangiz kerak. Markaz kafillik xati kabi qo'shimcha hujjat ham so'rashi mumkin.",
+            "ru": "Справка о посещаемости и оценках с другого курса корейского. Нужна, если вы раньше там учились. Центр может попросить и другие бумаги, например письмо поручителя.",
+            "en": "Proof of attendance and grades from another Korean course. Needed if you studied at one before. The centre may ask for more papers, such as a guarantor's letter."
           }
         }
       ],
       "intakes": [
-        {"term": "2027-03", "open": "2027-01-01", "close": "2027-01-20", "docs_by": null, "result": null, "start": "2027-03-08", "sure": true},
-        {"term": "2027-06", "open": "2027-04-01", "close": "2027-04-20", "docs_by": null, "result": null, "start": "2027-06-07", "sure": true},
-        {"term": "2027-09", "open": "2027-07-01", "close": "2027-07-20", "docs_by": null, "result": null, "start": "2027-09-06", "sure": true},
-        {"term": "2027-12", "open": "2027-10-01", "close": "2027-10-20", "docs_by": null, "result": null, "start": "2027-12-06", "sure": true}
+        {
+          "term": "2027-03",
+          "open": "2027-01-01",
+          "close": "2027-01-20",
+          "docs_by": null,
+          "result": null,
+          "start": "2027-03-08",
+          "sure": true
+        },
+        {
+          "term": "2027-06",
+          "open": "2027-04-01",
+          "close": "2027-04-20",
+          "docs_by": null,
+          "result": null,
+          "start": "2027-06-07",
+          "sure": true
+        },
+        {
+          "term": "2027-09",
+          "open": "2027-07-01",
+          "close": "2027-07-20",
+          "docs_by": null,
+          "result": null,
+          "start": "2027-09-06",
+          "sure": true
+        },
+        {
+          "term": "2027-12",
+          "open": "2027-10-01",
+          "close": "2027-10-20",
+          "docs_by": null,
+          "result": null,
+          "start": "2027-12-06",
+          "sure": true
+        }
       ],
       "result_weeks": null,
       "method": "",
@@ -114,31 +167,54 @@
       "scholarship": null,
       "notes": {
         "uz": "Koreya Adliya vazirligi ro'yxatidagi davlatlar fuqarolari birdaniga 4 semestrga yoziladi, 2026-yil qishida bu jami 6 470 000 von edi (4 × 1 600 000 + 70 000). O'zbekiston shu ro'yxatdami, so'rang: language@ssu.ac.kr. Kontrakt va bir martalik kirish to'lovi (2026-yilda 70 000 von) hujjatlar ma'qullanib, invoys kelgach to'lanadi. Sug'urta alohida, 2026-yilda taxminan 60 000–70 000 von. Bir semestr 200 soat. 3-darajani bitirganlar Soongsil bakalavrining ko'p yo'nalishlariga TOPIKsiz topshira oladi. Hujjatlarning to'liq ro'yxatini va bankdagi summani topa olmadik.",
-        "ru": "Граждане стран из списка Министерства юстиции Кореи записываются сразу на 4 семестра, зимой 2026 года это стоило 6 470 000 вон (4 × 1 600 000 + 70 000). Есть ли в списке Узбекистан, спросите: language@ssu.ac.kr. Обучение и разовый вступительный взнос (в 2026 году 70 000 вон) платят, когда документы одобрят и придёт счёт. Страховка отдельно, в 2026 году около 60 000–70 000 вон. Семестр: 200 часов. После 3-го уровня на большинство направлений бакалавриата Soongsil можно подать заявку без TOPIK. Полный список документов и сумму на счёте мы не нашли.",
-        "en": "Citizens of countries on a list of the Korean Ministry of Justice sign up for 4 terms at once; in winter 2026 that was KRW 6,470,000 in total (4 × 1,600,000 + 70,000). Ask if Uzbekistan is on the list: language@ssu.ac.kr. Tuition and the one-time entrance fee (KRW 70,000 in 2026) are paid once your papers are approved and the invoice comes. Insurance is extra, about KRW 60,000–70,000 in 2026. A term is 200 hours. After level 3 you can apply for most Soongsil bachelor's majors without TOPIK. We did not find the full list of papers or the bank balance."
+        "ru": "Граждане стран из списка Министерства юстиции Кореи записываются сразу на 4 семестра, зимой 2026 года это стоило 6 470 000 вон (4 × 1 600 000 + 70 000). Есть ли в списке Узбекистан, спросите: language@ssu.ac.kr. Обучение и разовый вступительный взнос (в 2026 году 70 000 вон) оплачивают, когда документы одобрят и придёт счёт. Страховка отдельно, в 2026 году около 60 000–70 000 вон. Семестр: 200 часов. После 3-го уровня на большинство направлений бакалавриата Soongsil можно подать заявку без TOPIK. Полный список документов и сумму на счёте мы не нашли.",
+        "en": "Citizens of countries on a list of the Korean Ministry of Justice sign up for 4 terms at once; in winter 2026 that was KRW 6,470,000 in total (4 × 1,600,000 + 70,000). Ask if Uzbekistan is on the list: language@ssu.ac.kr. Tuition and the one-time admission fee (KRW 70,000 in 2026) are paid once your papers are approved and the invoice comes. Insurance is extra, about KRW 60,000–70,000 in 2026. A term is 200 hours. After level 3 you can apply for most Soongsil bachelor's majors without TOPIK. We did not find the full list of papers or the bank balance."
       },
       "confidence": "official"
     },
     {
       "code": "bachelor-ko",
       "level": "bachelor",
-      "name": {"uz": "Bakalavr, koreys tilida", "ru": "Бакалавриат на корейском языке", "en": "Bachelor's, Korean track"},
-      "teach": ["ko"],
-      "fields": ["humanities", "languages", "design", "media"],
-      "majors": ["Christian Studies", "Korean Language and Literature", "Film Arts"],
+      "name": {
+        "uz": "Bakalavr, koreys tilida",
+        "ru": "Бакалавриат на корейском языке",
+        "en": "Bachelor's, Korean track"
+      },
+      "teach": [
+        "ko"
+      ],
+      "fields": [
+        "humanities",
+        "languages",
+        "design",
+        "media"
+      ],
+      "majors": [
+        "Christian Studies",
+        "Korean Language and Literature",
+        "Film Arts"
+      ],
       "tuition": null,
       "months": null,
       "fee": null,
       "min_grade": null,
-      "tests": [{"test": "topik", "min": 3}],
+      "tests": [
+        {
+          "test": "topik",
+          "min": 3
+        }
+      ],
       "tests_required": false,
       "tests_note": {
-        "uz": "Ko'p yo'nalishlarga TOPIK 3, Film Arts'ga TOPIK 4 kerak. TOPIK 3 o'rniga bittasi yetadi: Soongsil til kursining 3-darajasi, King Sejong institutining Intermediate 1 kursi (yoki yuqorisi) yoki universitetning o'z koreys tili testidan 100 dan 60 ball. Bu test qachon va qayerda o'tishini topa olmadik, so'rang. Bitirish uchun TOPIK 4 kerak.",
+        "uz": "Ko'p yo'nalishlarga TOPIK 3, Film Arts'ga TOPIK 4 kerak. TOPIK 3 o'rniga shulardan bittasi yetadi: Soongsil til kursining 3-darajasi, King Sejong institutining Intermediate 1 kursi (yoki yuqorisi) yoki universitetning o'z koreys tili testidan 100 dan 60 ball. Bu test qachon va qayerda o'tishini topa olmadik, so'rang. Bitirish uchun TOPIK 4 kerak.",
         "ru": "На большинство направлений нужен TOPIK 3, на Film Arts TOPIK 4. Вместо TOPIK 3 достаточно одного: 3-й уровень курса Soongsil, Intermediate 1 (или выше) в Институте короля Седжона либо 60 баллов из 100 в собственном тесте университета. Когда и где проходит этот тест, мы не нашли, спросите. Для выпуска нужен TOPIK 4.",
         "en": "Most majors need TOPIK 3, Film Arts TOPIK 4. One of these can replace TOPIK 3: level 3 of the Soongsil Korean course, Intermediate 1 (or higher) at a King Sejong Institute, or 60 out of 100 in the university's own Korean test. We did not find when and where that test is held, so ask. TOPIK 4 is needed to graduate."
       },
       "school_years": null,
-      "funds": {"amount": 20000000, "currency": "KRW"},
+      "funds": {
+        "amount": 20000000,
+        "currency": "KRW"
+      },
       "docs": [
         {
           "type": "school_diploma",
@@ -153,7 +229,10 @@
         {
           "type": "school_transcript",
           "required": true,
-          "translate": ["en", "ko"],
+          "translate": [
+            "en",
+            "ko"
+          ],
           "note": {
             "uz": "Ingliz yoki koreys tilida bo'lmasa, notarial tarjima kerak. Berilganiga yoki notarial tasdiqlanganiga 6 oydan oshmagan bo'lsin.",
             "ru": "Если документ не на английском или корейском, нужен нотариальный перевод. Выдан или заверен нотариально не больше 6 месяцев назад.",
@@ -184,7 +263,7 @@
           "note": {
             "uz": "TOPIK yoki uning o'rniga o'tadigan hujjat. Ariza topshiriladigan kuni amal qilib turgan bo'lsin.",
             "ru": "TOPIK или документ, который его заменяет. Должен действовать в день подачи.",
-            "en": "TOPIK or what is accepted instead. It must be valid on the day you apply."
+            "en": "TOPIK or a document accepted instead of it. It must be valid on the day you apply."
           }
         },
         {
@@ -218,8 +297,24 @@
           "start": "2027-03-02",
           "sure": true
         },
-        {"term": "2027-03", "open": "2026-12-14", "close": "2026-12-17", "docs_by": null, "result": "2027-01-21", "start": "2027-03-02", "sure": true},
-        {"term": "2027-09", "open": null, "close": null, "docs_by": null, "result": null, "start": null, "sure": false}
+        {
+          "term": "2027-03",
+          "open": "2026-12-14",
+          "close": "2026-12-17",
+          "docs_by": null,
+          "result": "2027-01-21",
+          "start": "2027-03-02",
+          "sure": true
+        },
+        {
+          "term": "2027-09",
+          "open": null,
+          "close": null,
+          "docs_by": null,
+          "result": null,
+          "start": null,
+          "sure": false
+        }
       ],
       "result_weeks": null,
       "method": "portal",
@@ -232,7 +327,7 @@
       },
       "notes": {
         "uz": "Mart uchun uchala bosqich tugagan, har birida onlayn ariza faqat 4 kun olingan. Javob kunlari hali o'zgarishi mumkin. 2027-yil sentabr sanalarini topa olmadik. Faqat ikki yo'nalish narxini bilamiz: Christian Studies va Korean Language and Literature bir semestr 4 892 000 von, sug'urta va talabalar uyushmasi badali alohida. Ariza to'lovi qo'llanmada ikki xil: to'lovlar jadvalida 90 000 von (Film Arts ikkinchi tanlov bo'lsa 40 000), sanalar jadvalida 40 000: so'rang. Suhbat faqat Film Arts'da. Ingliz tilidagi yo'nalishni ko'rmadik. Ro'yxatda hamma yo'nalish yo'q, so'rang: iphak@ssu.ac.kr.",
-        "ru": "Все три этапа на март закончились, в каждом онлайн-заявки принимали только 4 дня. Дни ответа ещё могут измениться. Дат на сентябрь 2027 мы не нашли. Знаем цену только двух направлений: Christian Studies и Korean Language and Literature стоят 4 892 000 вон за семестр, страховка и взнос студенческого союза отдельно. Сбор за заявку в правилах указан по-разному: 90 000 вон в таблице сборов (40 000 за Film Arts вторым выбором) и 40 000 в расписании: спросите. Собеседование только на Film Arts. Направлений на английском не увидели. Здесь указаны не все направления, спросите: iphak@ssu.ac.kr.",
+        "ru": "Все три этапа на март закончились, в каждом онлайн-заявки принимали только 4 дня. Дни ответа ещё могут измениться. Дат на сентябрь 2027 года мы не нашли. Знаем цену только двух направлений: Christian Studies и Korean Language and Literature стоят 4 892 000 вон за семестр, страховка и взнос студенческого союза отдельно. Сбор за заявку в правилах указан по-разному: 90 000 вон в таблице сборов (40 000 за Film Arts вторым выбором) и 40 000 в расписании: спросите. Собеседование только на Film Arts. Направлений на английском не увидели. Здесь указаны не все направления, спросите: iphak@ssu.ac.kr.",
         "en": "All three rounds for March are over; each took online applications for only 4 days. The result days may still change. We found no dates for September 2027. We know the price of two majors only: Christian Studies and Korean Language and Literature cost KRW 4,892,000 a semester, insurance and student association fees extra. The guide gives two application fees: KRW 90,000 in the fee table (40,000 for Film Arts as a second choice) and 40,000 in the timetable: ask. Only Film Arts has an interview. We saw no English-taught major. Not all majors are listed here, so ask: iphak@ssu.ac.kr."
       },
       "confidence": "official"

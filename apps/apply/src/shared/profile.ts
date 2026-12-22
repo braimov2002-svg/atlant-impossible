@@ -1,8 +1,9 @@
 // What a student tells about themselves, once. Cleaning, checking and "how full
 // is it" are the same on the phone and on the server.
 import { isDay, tashkentToday } from './dates.ts';
+import { CERTS_MAX } from './limits.ts';
 import {
-  COUNTRIES, FIELDS, LEVELS, TEACH_LANGS, TESTS,
+  COUNTRIES, FIELDS, isUpper, LEVELS, TEACH_LANGS, TESTS,
   type Country, type Field, type Level, type Names, type TeachLang, type TestKey,
 } from './names.ts';
 
@@ -15,6 +16,8 @@ export const SCALES = {
   '10': { min: 0, max: 10, names: ['10 ballik', '10-балльная', '10-point'] },
 } as const satisfies Record<string, { min: number; max: number; names: Names }>;
 export type Scale = keyof typeof SCALES;
+/** As they are offered: first those of our schools. (An object puts keys that are whole numbers in an order of its own.) */
+export const SCALE_ORDER: Scale[] = ['5', '100', '4', '4.5', '10'];
 
 /** Null also for a mark the scale does not have: 87 out of 5 says nothing. */
 export function gradePercent(grade: number | null | undefined, scale: Scale): number | null {
@@ -136,7 +139,6 @@ export function cleanPhone(v: unknown) {
   return `+${digits}`.slice(0, 20);
 }
 
-const SCALE_KEYS = Object.keys(SCALES) as Scale[];
 const cleanPerson = (r: Raw): Person => ({
   surname: txt(r.surname, 60).toUpperCase(),
   given: txt(r.given, 60).toUpperCase(),
@@ -168,7 +170,7 @@ const cleanSchool = (r: Raw): School => ({
   years: int(r.years),
   finished: flag(r.finished),
   grade: num(r.grade),
-  scale: oneOf(r.scale, SCALE_KEYS, '5'),
+  scale: oneOf(r.scale, SCALE_ORDER, '5'),
 });
 const cleanUni = (r: Raw): Uni => ({
   name: txt(r.name, 160),
@@ -177,13 +179,13 @@ const cleanUni = (r: Raw): Uni => ({
   end_year: int(r.end_year),
   finished: flag(r.finished),
   grade: num(r.grade),
-  scale: oneOf(r.scale, SCALE_KEYS, '100'),
+  scale: oneOf(r.scale, SCALE_ORDER, '100'),
 });
 const cleanCerts = (v: unknown): Cert[] =>
   (Array.isArray(v) ? v : [])
     .map(obj)
     .filter((c) => typeof c.test === 'string' && Object.hasOwn(TESTS, c.test) && num(c.score) !== null)
-    .slice(0, 12)
+    .slice(0, CERTS_MAX)
     .map((c) => ({ test: c.test as TestKey, score: num(c.score)!, date: day(c.date), number: txt(c.number, 40) }));
 const cleanGoals = (r: Raw): Goals => ({
   level: oneOf(r.level, ['', ...(Object.keys(LEVELS) as Level[])] as const, ''),
@@ -209,10 +211,22 @@ export function cleanProfile(input: unknown, base: Profile = emptyProfile()): Pr
   };
 }
 
+/** The facts about a person that stand differently now, by their paths; what they merely wish for is left out. */
+export function changedFields(was: Profile, now: Profile): string[] {
+  const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
+  const parts = (['person', 'family', 'school', 'uni'] as const).flatMap((part) => {
+    const [a, b] = [was[part], now[part]] as (Raw | null)[];
+    if (!a || !b) return same(a, b) ? [] : [`${part}.name`];
+    return Object.keys(b).filter((k) => !same(a[k], b[k])).map((k) => `${part}.${k}`);
+  });
+  return same(was.certs, now.certs) ? parts : [...parts, 'certs'];
+}
+
 // --- checking ------------------------------------------------------------
 
 export type ProblemCode = 'latin' | 'passport' | 'birth' | 'phone' | 'grade' | 'score' | 'future' | 'year' | 'order' | 'expired';
 const LATIN = /^[A-Z][A-Z '`‘’ʻʼ.-]*$/;
+export const hasCyrillic = (s: string) => /[Ѐ-ӿ]/.test(s);
 
 /** A certificate nobody can hold: a score its exam does not give, or a test day still to come. */
 export function certProblems(c: Pick<Cert, 'test' | 'score' | 'date'>, today: string): { score?: 'score'; date?: 'future' } {
@@ -228,10 +242,13 @@ export function certProblems(c: Pick<Cert, 'test' | 'score' | 'date'>, today: st
 export function profileProblems(p: Profile, today = tashkentToday()): Record<string, ProblemCode> {
   const out: Record<string, ProblemCode> = {};
   const { person: a, school, uni } = p;
+  const year = Number(today.slice(0, 4));
   for (const k of ['surname', 'given'] as const) if (a[k] && !LATIN.test(a[k])) out[`person.${k}`] = 'latin';
+  // Parents stand in the forms as in their passports too. A dash for somebody who is not there is fine.
+  for (const k of ['father_name', 'mother_name'] as const) if (hasCyrillic(p.family[k])) out[`family.${k}`] = 'latin';
   if (a.passport_no && !/^[A-Z]{2}\d{7}$/.test(a.passport_no)) out['person.passport_no'] = 'passport';
   if (a.birth_date) {
-    const age = Number(today.slice(0, 4)) - Number(a.birth_date.slice(0, 4));
+    const age = year - Number(a.birth_date.slice(0, 4));
     if (age < 14 || age > 80) out['person.birth_date'] = 'birth';
   }
   if (a.passport_expires && a.passport_expires < today) out['person.passport_expires'] = 'expired';
@@ -242,7 +259,10 @@ export function profileProblems(p: Profile, today = tashkentToday()): Record<str
     if (!e) continue;
     const s = SCALES[e.scale];
     if (e.grade !== null && (e.grade < s.min || e.grade > s.max)) out[`${key}.grade`] = 'grade';
-    if (e.end_year !== null && (e.end_year < 1970 || e.end_year > Number(today.slice(0, 4)) + 8)) out[`${key}.end_year`] = 'year';
+    if (e.end_year === null) continue;
+    // Finished in a year that has not come yet, or still studying after the last one.
+    const no = e.finished ? e.end_year > year : e.finished === false && e.end_year < year;
+    if (no || e.end_year < 1970 || e.end_year > year + 8) out[`${key}.end_year`] = 'year';
   }
   if (school.years !== null && (school.years < 8 || school.years > 14)) out['school.years'] = 'year';
   p.certs.forEach((c, i) => {
@@ -257,6 +277,9 @@ const BASIC = [
   'person.surname', 'person.given', 'person.birth_date', 'person.gender', 'person.passport_no', 'person.passport_expires', 'person.phone', 'person.address',
   'school.name', 'school.end_year', 'school.grade',
 ] as const;
+/** Korean forms and the visa ask for both parents. */
+const PARENTS = ['family.father_name', 'family.mother_name'] as const;
+const UNI = ['uni.name', 'uni.degree', 'uni.end_year', 'uni.grade'] as const;
 
 const filled = (p: Profile, path: string) => {
   const [section, key] = path.split('.');
@@ -267,20 +290,18 @@ const filled = (p: Profile, path: string) => {
 /** Typed so that it cannot be right. The number of a passport or a phone may simply be a foreign one: our staff look at those. */
 const wrongIn = (p: Profile, today: string) =>
   Object.entries(profileProblems(p, today)).filter(([, code]) => code !== 'passport' && code !== 'phone').map(([path]) => (path.startsWith('certs.') ? 'certs' : path));
+const isParent = (path: string) => (PARENTS as readonly string[]).includes(path);
 
 /** What still has to be filled in, or put right, for one application. */
 export function missingFor(p: Profile, to: { level: Level; country: string }, today = tashkentToday()): string[] {
-  const need: string[] = [...BASIC];
-  // Korean forms and the visa ask for both parents.
-  if (to.country === 'KR') need.push('family.father_name', 'family.mother_name');
-  if (to.level === 'master' || to.level === 'phd') need.push('uni.name', 'uni.end_year', 'uni.grade');
-  return [...new Set([...need.filter((path) => !filled(p, path)), ...wrongIn(p, today)])];
+  const need: string[] = [...BASIC, ...(to.country === 'KR' ? PARENTS : []), ...(isUpper(to.level) ? UNI : [])];
+  const wrong = wrongIn(p, today).filter((path) => !isParent(path) || need.includes(path));
+  return [...new Set([...need.filter((path) => !filled(p, path)), ...wrong])];
 }
 
 /** The whole profile, whatever the goal is. */
 export function completeness(p: Profile): { percent: number; missing: string[] } {
-  const need: string[] = [...BASIC, 'goals.level'];
-  if (p.goals.level === 'master' || p.goals.level === 'phd') need.push('uni.name', 'uni.end_year', 'uni.grade');
+  const need: string[] = [...BASIC, ...(p.goals.countries.includes('KR') ? PARENTS : []), 'goals.level', ...(isUpper(p.goals.level) ? UNI : [])];
   const missing = need.filter((path) => !filled(p, path));
   if (!p.certs.length && !p.no_certs) missing.push('certs');
   if (!p.goals.countries.length) missing.push('goals.countries');

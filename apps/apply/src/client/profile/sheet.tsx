@@ -6,7 +6,7 @@ import { Btn } from '../ui/kit';
 
 /** A sheet that asks for something and sends it. */
 export function FormSheet({ title, yes, danger, other, busy, onClose, onSend, children }: {
-  title: string; yes: string; danger?: boolean; /** In the place of «Cancel». */ other?: ReactNode; busy: boolean; onClose: () => void; onSend: () => void; children: ReactNode;
+  title: string; yes: string; danger?: boolean; /** In the place of «Cancel». */ other?: ReactNode; busy: boolean; onClose: () => void; onSend: (form: HTMLFormElement) => void; children: ReactNode;
 }) {
   const t = useT(common);
   const id = useId();
@@ -22,7 +22,7 @@ export function FormSheet({ title, yes, danger, other, busy, onClose, onSend, ch
   }, [sent, busy]);
   return (
     <Sheet title={title} onClose={onClose} foot={<>{other ?? <Btn kind="line" onClick={onClose}>{t('cancel')}</Btn>}<Btn kind={danger ? 'danger' : 'main'} type="submit" form={id} busy={busy}>{yes}</Btn></>}>
-      <form ref={form} id={id} className="stack g20" noValidate onSubmit={(e) => { e.preventDefault(); setSent(sent + 1); onSend(); }}>{children}</form>
+      <form ref={form} id={id} className="stack g20" noValidate onSubmit={(e) => { e.preventDefault(); setSent(sent + 1); onSend(e.currentTarget); }}>{children}</form>
     </Sheet>
   );
 }

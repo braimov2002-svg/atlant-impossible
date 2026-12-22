@@ -68,10 +68,16 @@
         "en"
       ],
       "fields": [
-        "health"
-      ],
-      "majors": [
-        "Nursing"
+        "business",
+        "it",
+        "science",
+        "health",
+        "humanities",
+        "social",
+        "education",
+        "design",
+        "media",
+        "agriculture"
       ],
       "tuition": {
         "min": 0,
@@ -131,7 +137,7 @@
       },
       "notes": {
         "uz": "Hujjatlar 30-noyabrgacha topshiriladi, muddat uzaytirilmaydi. 2027-yil kuzi uchun bu sana o'tib ketgan: ulgurmaganlarga kollej keyingi yilga topshirishni aytadi. Javob mart o'rtasida keladi, o'qishga kelishni 1-maygacha tasdiqlash kerak. Qabuldan keyin 2 200 dollar depozit to'lanadi. Chet ellik talabalar faqat kuzdan boshlaydi, bakalavr diplomi borlar topshira olmaydi.",
-        "ru": "Документы сдают до 30 ноября, срок не продлевают. Для осени 2027 года эта дата уже прошла: тем, кто не успел, колледж советует подавать на следующий год. Ответ приходит в середине марта, место подтверждают до 1 мая. После зачисления платят депозит 2 200 долларов. Иностранцы начинают только осенью; те, у кого уже есть диплом бакалавра, подать не могут.",
+        "ru": "Документы сдают до 30 ноября, срок не продлевают. Для осени 2027 года эта дата уже прошла: тем, кто не успел, колледж советует подавать на следующий год. Ответ приходит в середине марта, место подтверждают до 1 мая. После зачисления платят депозит 2 200 долларов. Иностранцы начинают только осенью; те, у кого уже есть диплом бакалавра, подать заявку не могут.",
         "en": "Everything has to be in by 30 November, with no extensions. For autumn 2027 that date has passed: those who miss it are told to apply for the next year. The answer comes in mid-March, and you confirm your place by 1 May. After admission you pay a deposit of $2,200. International students start only in the autumn; people who already have a bachelor's degree cannot apply."
       },
       "confidence": "official"

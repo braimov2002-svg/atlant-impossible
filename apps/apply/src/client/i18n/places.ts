@@ -3,7 +3,8 @@ import { dict } from './index';
 /** Universities: the list, one of them, wishes for missing ones. */
 export const places = dict({
   // --- the answer over the list; in headlines a number and its «ta» stay on one line
-  can: ['{total}\u00a0ta universitetdan {n}\u00a0tasiga topshira olasiz', 'Вы можете подать заявку в\u00a0{n} из {total} {total:университета|университетов|университетов}', 'You can apply to {n} of {total} universities'],
+  can: ['{total}\u00a0ta universitetdan {n}\u00a0tasiga topshira olasiz', 'Вы можете подать заявку в\u00a0{n}\u00a0из\u00a0{total} {total:университета|университетов|университетов}', 'You can apply to {n}\u00a0of\u00a0{total} universities'],
+  can_saved: ['Saqlagan {total}\u00a0ta universitetingizdan {n}\u00a0tasiga topshira olasiz', 'Вы можете подать заявку в\u00a0{n}\u00a0из\u00a0{total} {total:сохранённого университета|сохранённых университетов|сохранённых университетов}', 'You can apply to {n} of your {total} saved {total:university|universities}'],
   can_wait: ['Sizga mos {n}\u00a0ta universitetda qabul hozir yopiq', 'В {n} {n:подходящем|подходящих|подходящих} вам {n:университете|университетах|университетах} приём сейчас закрыт', '{n} {n:university fits|universities fit} you, but applications are closed now'],
   can_none: ['Hozircha sizga mos universitet topilmadi', 'Пока нет университета, который вам подходит', 'No university fits you yet'],
   can_none_few: ['Bu universitetlarning hech biri hozircha sizga mos emas', 'Ни один из этих университетов вам пока не подходит', 'None of these universities fits you yet'],
@@ -14,7 +15,7 @@ export const places = dict({
   ask_study: ["O'qigan joyingiz va o'rtacha bahoni yozing", 'Укажите, где вы учились, и средний балл', 'Add your school and your grades'],
   ask_certs: ['Til sertifikatingizni yozing', 'Укажите языковой сертификат', 'Add your language certificate'],
   ask_text: ["Shunda {total} ta universitetdan qaysilariga topshira olishingizni ko'rsatamiz.", 'Тогда покажем, в какие из {total} {total:университета|университетов|университетов} вы можете подать заявку.', 'Then we can show which of {total} universities you can apply to.'],
-  ask_no_cert: ["Sertifikat hali bo'lmasa, shuni belgilang.", 'Если сертификата пока нет, отметьте это.', 'If you have none yet, just say so.'],
+  ask_no_cert: ["Sertifikat hali bo'lmasa, shuni belgilang.", 'Если сертификата пока нет, отметьте это.', 'If you have no certificate yet, just say so.'],
   btn_study: ["O'qish joyi va bahoni yozish", 'Указать учёбу и балл', 'Add school and grades'],
   btn_certs: ['Sertifikatni yozish', 'Указать сертификат', 'Add the certificate'],
   in_list: ['{k}\u00a0ta davlatda {n}\u00a0ta universitet', '{n} {n:университет|университета|университетов} в {k} {k:стране|странах|странах}', '{n} {n:university|universities} in {k} {k:country|countries}'],
@@ -86,12 +87,12 @@ export const places = dict({
   sort_chance: ['Avval eng mosi', 'Сначала подходящие', 'Best chance first'],
   sort_open: ['Avval qabuli ochiqlari', 'Сначала с открытым приёмом', 'Open for applications first'],
   sort_price: ['Avval arzoni', 'Сначала дешевле', 'Lowest price first'],
-  sort_date: ['Avval muddati yaqini', 'Сначала ближайший срок', 'Closing soonest first'],
+  sort_date: ['Avval muddati yaqini', 'Сначала срочные', 'Closing soonest first'],
   see_n: ["{n} ta universitetni ko'rish", 'Показать {n} {n:университет|университета|университетов}', 'Show {n} {n:university|universities}'],
   unpriced: ["Yana {n} ta universitet ko'rsatilmagan: narxi aniqlanmagan.", '{n:Не показан|Не показаны|Не показано} ещё {n} {n:университет|университета|университетов}: цена не уточнена.', '{n} more {n:university is|universities are} not shown: the price is not confirmed yet.'],
   nothing: ["Bu filtrga mos universitet yo'q", 'Под этот фильтр ничего не подходит', 'Nothing fits these filters'],
-  nothing_text: ["Filtrlardan birini olib tashlang yoki hammasini tozalang.", 'Уберите один из фильтров или очистите все.', 'Take one of the filters off, or clear them all.'],
-  clear_filter: ['Filtrni tozalash', 'Очистить фильтр', 'Clear the filters'],
+  nothing_text: ["Filtrlardan birini olib tashlang yoki hammasini tozalang.", 'Уберите один из фильтров или сбросьте все.', 'Take one of the filters off, or clear them all.'],
+  clear_filter: ['Filtrni tozalash', 'Сбросить фильтры', 'Clear the filters'],
   no_saved: ['Hali hech narsa saqlamagansiz', 'Вы пока ничего не сохранили', 'Nothing saved yet'],
   no_saved_text: ["Universitet yonidagi yulduzchani bossangiz, u shu yerda turadi.", 'Нажмите на звёздочку рядом с университетом, и он появится здесь.', 'Press the star next to a university and it will be kept here.'],
   g_wait: ['Keyingi qabulda', 'В следующий набор', 'At the next intake'],
@@ -107,6 +108,8 @@ export const places = dict({
 
   // --- a line of the list
   save: ['Saqlab qo\'yish: {name}', 'Сохранить: {name}', 'Save: {name}'],
+  star_off: ['{name} saqlanganlardan olindi', '{name} убран из сохранённых', '{name} is no longer saved'],
+  star_back: ['Qaytarish', 'Вернуть', 'Put back'],
   year: ['Yiliga {x}', '{x} в год', '{x} a year'],
   year_from: ['Yiliga {x} dan', 'От {x} в год', 'From {x} a year'],
   free: ["O'qish bepul", 'Обучение бесплатное', 'No tuition'],
@@ -149,7 +152,7 @@ export const places = dict({
   // --- one university: the answer
   can_i: ['Shu universitetga topshira olasizmi?', 'Можете ли вы подать сюда заявку?', 'Can you apply to this university?'],
   can_i_text: ["To'rtta savolga javob bering, uning talablarini ma'lumotlaringiz bilan solishtiramiz. Ro'yxatdan o'tish shart emas.", 'Ответьте на четыре вопроса, и мы сравним его требования с вашими данными. Регистрация не нужна.', 'Answer four questions and we will compare what it asks for with what you have. No account needed.'],
-  tell_text: ["Shunda bu universitetga topshira olishingizni ko'rsatamiz.", 'Тогда покажем, можете ли вы подать заявку сюда.', 'Then we can show whether you can apply here.'],
+  tell_text: ["Shunda bu universitetga topshira olish-olmasligingizni ko'rsatamiz.", 'Тогда покажем, можете ли вы подать заявку сюда.', 'Then we can show whether you can apply here.'],
   met_of: ['talabga javob berasiz', 'требований выполнено', 'requirements met'],
   say_safe: ["E'lon qilingan hamma talablarga ortig'i bilan javob berasiz", 'Вы подходите по всем опубликованным требованиям, и с запасом', 'You meet every published requirement, with room to spare'],
   say_good: ["E'lon qilingan hamma talablarga javob berasiz", 'Вы подходите по всем опубликованным требованиям', 'You meet every published requirement'],
@@ -176,7 +179,7 @@ export const places = dict({
   start: ["O'qishni qachon boshlaysiz?", 'Когда хотите начать учёбу?', 'When do you want to start?'],
   major: ["Qaysi yo'nalishda o'qimoqchisiz?", 'На какое направление хотите поступить?', 'Which subject do you want to study?'],
   major_hint: ['Masalan, {x}', 'Например, {x}', 'For example, {x}'],
-  majors: ["Yo'nalishlar ro'yxati ({n})", 'Список направлений ({n})', 'List of subjects ({n})'],
+  majors: ["Bizga ma'lum yo'nalishlar ({n})", 'Известные нам направления ({n})', 'Subjects we know of ({n})'],
 
   // --- one university: what it asks for
   needs: ['Talablar', 'Требования', 'Requirements'],
@@ -231,7 +234,8 @@ export const places = dict({
   d_weeks: ['Topshirilgandan keyin {n} hafta ichida', 'В течение {n} {n:недели|недель|недель} после подачи', 'Within {n} {n:week|weeks} of applying'],
   d_start: ["O'qish boshlanishi", 'Начало учёбы', 'Studies begin'],
   about: ['taxminan {day}', 'примерно {day}', 'around {day}'],
-  no_dates: ["Keyingi qabul sanalari hali e'lon qilinmagan.", 'Даты следующего набора ещё не объявлены.', 'The dates of the next intake are not announced yet.'],
+  no_dates: ['Keyingi qabul sanalari hali aniqlanmagan.', 'Даты следующего набора пока не уточнены.', 'The dates of the next intake are not confirmed yet.'],
+  last_dates: ["Oldingi qabul {from}dan {day}gacha bo'lgan.", 'Прошлый набор шёл с {from} до {day}.', 'The last one ran from {from} to {day}.'],
 
   // --- one university: notes and sources
   notes: ["Bilib qo'ying", 'Полезно знать', 'Good to know'],
@@ -260,7 +264,7 @@ export const places = dict({
   r_here: ["Endi ro'yxatda bor:", 'Теперь он есть в списке:', 'It is on the list now:'],
   r_no_country: ['Bilmayman', 'Не знаю', 'Not sure'],
   r_note: ['Nimani bilmoqchisiz?', 'Что хотите узнать?', 'What would you like to know?'],
-  r_note_hint: ["Masalan, qaysi yo'nalish yoki daraja kerak.", 'Например, какое направление или уровень нужны.', 'For example, the subject or the level you need.'],
+  r_note_hint: ["Masalan, qaysi yo'nalish yoki daraja kerak.", 'Например, какое направление или какой уровень вам нужен.', 'For example, the subject or the level you need.'],
   r_send: ["So'rov yuborish", 'Отправить запрос', 'Send the request'],
   r_full: [
     "Bir vaqtda {n} tagacha so'rov javob kutishi mumkin. Javob kelishini kuting yoki keraksizini qaytarib oling.",

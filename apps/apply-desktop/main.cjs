@@ -226,26 +226,32 @@ ipcMain.on('badge', (e, n) => {
 });
 
 // Google: the browser gets only the hash of a secret made here. It comes back with a
-// code through atlant-apply://login?code=…, which is worth nothing without the secret.
-let secret = null;
+// code through atlant-apply://login?code=…, which is worth nothing without the secret,
+// or with …?error=… when it did not work out there.
+let trip = null;
 ipcMain.on('google', (e, next) => {
   if (!fromUs(e)) return;
-  secret = { verifier: randomBytes(32).toString('base64url'), until: Date.now() + 15 * 60_000 };
-  const q = new URLSearchParams({ desktop: createHash('sha256').update(secret.verifier).digest('base64url'), next: text(next, 500) || '/', lang: state.lang });
+  trip = { verifier: randomBytes(32).toString('base64url'), next: text(next, 300) || '/', until: Date.now() + 15 * 60_000 };
+  const q = new URLSearchParams({ desktop: createHash('sha256').update(trip.verifier).digest('base64url'), lang: state.lang });
   void shell.openExternal(`${SITE}/api/auth/google/start?${q}`);
 });
 function comeBack(link) {
   show();
-  let code = null;
+  let q = null;
   try {
     const u = new URL(link);
-    if (u.protocol === `${SCHEME}:` && u.host === 'login') code = u.searchParams.get('code');
+    if (u.protocol === `${SCHEME}:` && u.host === 'login') q = u.searchParams;
   } catch {
     // Not a link of ours.
   }
-  if (!code || !secret || Date.now() > secret.until) return;
+  // Nobody here has asked for it: any page or chat can hold such a link.
+  if (!q || !trip || Date.now() > trip.until) return;
+  const { verifier, next } = trip;
+  const code = q.get('code');
+  const error = text(q.get('error'), 40);
   // The header tells the server that the program itself asks: a link in a chat cannot send one.
-  void win?.loadURL(`${SITE}/api/auth/desktop?${new URLSearchParams({ code, verifier: secret.verifier })}`, { extraHeaders: 'x-atlant-desktop: 1' });
+  if (code) void win?.loadURL(`${SITE}/api/auth/desktop?${new URLSearchParams({ code, verifier, next })}`, { extraHeaders: 'x-atlant-desktop: 1' });
+  else if (error) void win?.loadURL(`${SITE}/login?${new URLSearchParams({ error, next })}`);
 }
 const linkIn = (args) => args.find((a) => a.startsWith(`${SCHEME}://`));
 

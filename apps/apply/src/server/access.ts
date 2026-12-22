@@ -125,4 +125,10 @@ export async function limit(db: D1Database, key: string, max: number, minutes: n
   );
   if (row!.n > max) bad(code, 429);
 }
+/**
+ * Mails a day that people ask for themselves, to prove an address or to get a new password. The mail service
+ * sends a hundred a day for free: whatever anybody asks for here, news about applications find room. Made-up
+ * accounts cost nothing: they must not use up what somebody who has lost the password needs.
+ */
+export const MAILS = { mails: 40, 'mails:proven': 20 };
 export const clearLimit = (db: D1Database, key: string) => run(db, 'DELETE FROM attempts WHERE key = ?', key);

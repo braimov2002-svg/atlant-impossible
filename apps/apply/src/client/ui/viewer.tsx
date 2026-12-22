@@ -1,26 +1,20 @@
 // Shows a document: a picture or a PDF, inside the page where the browser can.
-import { useCallback, useEffect, useState, useSyncExternalStore, type MouseEvent, type ReactNode } from 'react';
+import { useEffect, useState, type MouseEvent, type ReactNode } from 'react';
 import { flushSync } from 'react-dom';
 import { ApiError } from '../api';
 import { useFmt, useT } from '../context';
 import { dict } from '../i18n';
 import { picturesOf } from '../scan';
 import { Btn, ErrorLine, Icon, Spinner } from './kit';
+import { useMedia } from './media';
 import '../css/papers.css';
+
+export { useMedia };
 
 const texts = dict({
   bigger: ['{name}: kattalashtirish', '{name}: увеличить', '{name}: enlarge'],
   smaller: ['{name}: kichraytirish', '{name}: уменьшить', '{name}: make smaller'],
 });
-
-export function useMedia(query: string) {
-  const watch = useCallback((fn: () => void) => {
-    const m = window.matchMedia(query);
-    m.addEventListener('change', fn);
-    return () => m.removeEventListener('change', fn);
-  }, [query]);
-  return useSyncExternalStore(watch, () => window.matchMedia(query).matches);
-}
 
 /** A picture that grows when it is pressed; the place that was pressed stays in the middle. */
 export function Zoom({ name, children }: { name: string; children: ReactNode }) {

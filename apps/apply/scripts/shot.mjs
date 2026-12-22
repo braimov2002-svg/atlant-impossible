@@ -34,6 +34,8 @@ if (flags.as !== 'nobody') {
   const ctx = await browser.newContext();
   const res = await ctx.request.post(`${web}/api/auth/login`, { data: { email: people[flags.as] ?? flags.as, password: people.password }, headers: { origin: web } });
   if (!res.ok()) throw new Error(`sign-in: ${res.status()} ${await res.text()}`);
+  // Our staff have not agreed to the terms yet, and would be asked for it on every page.
+  await ctx.request.post(`${web}/api/auth/consent`, { data: {}, headers: { origin: web } });
   await ctx.request.post(`${web}/api/auth/me`, { data: { lang: flags.lang }, headers: { origin: web } });
   cookies = await ctx.cookies();
   await ctx.close();
@@ -43,7 +45,7 @@ for (const size of flags.size.split(',')) {
     const [width, height] = SIZES[size];
     const ctx = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: Number(flags.scale), hasTouch: width < 900, isMobile: width < 900 });
     await ctx.addCookies(cookies);
-    await ctx.addInitScript(([l, t]) => { localStorage.setItem('apply_lang', l); localStorage.setItem('apply_theme', t); }, [flags.lang, theme]);
+    await ctx.addInitScript(([l, t]) => { try { localStorage.setItem('apply_lang', l); localStorage.setItem('apply_theme', t); } catch { /* a letter's frame has no storage */ } }, [flags.lang, theme]);
     for (const path of paths) {
       const page = await ctx.newPage();
       const bad = [];

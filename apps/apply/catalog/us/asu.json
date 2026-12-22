@@ -538,7 +538,7 @@
         "min": 2950,
         "max": 2950,
         "currency": "USD",
-        "per": "term",
+        "per": "total",
         "year": 2026
       },
       "months": 2,

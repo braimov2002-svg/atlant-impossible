@@ -180,6 +180,8 @@ export function checkUniversity(input: unknown): string[] {
     add('programs', 'must be a list');
     return err;
   }
+  // Nobody could apply there, and its page would be empty.
+  if (!u.programs.length) add('programs', 'at least one');
   const codes = new Set<string>();
   u.programs.forEach((p: any, i: number) => {
     const at = `programs[${i}]`;

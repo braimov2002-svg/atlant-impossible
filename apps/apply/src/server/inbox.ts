@@ -1,13 +1,14 @@
 // Mail from universities to a student's own address, <name>@INBOX_DOMAIN: whose it is,
 // which application it is about, what it seems to say, and the papers that came with it.
 import PostalMime, { type Attachment } from 'postal-mime';
+import { FILE_MAX } from '../shared/limits';
 import type { Lang } from '../shared/names';
 import type { Status } from '../shared/status';
 import { limit } from './access';
 import { canSeal } from './crypto';
 import { deliverAlone } from './daily';
 import { all, cut, first, longText, text, type Bindings } from './db';
-import { MAX_BYTES, sniff } from './files';
+import { sniff } from './files';
 import { addLetter, MAX_FILES, MAX_TOGETHER, type NewLetter } from './letters';
 import { staffFor } from './notices';
 
@@ -166,7 +167,7 @@ function sortOut(list: Attachment[], room: number) {
     .filter((f) => !f.inside || f.bytes.length >= LOGO)
     .sort((x, y) => Number(x.inside) - Number(y.inside));
   for (const { name, type, bytes } of all) {
-    if (files.length < MAX_FILES && bytes.length <= MAX_BYTES && sum + bytes.length <= room && sniff(bytes)) {
+    if (files.length < MAX_FILES && bytes.length <= FILE_MAX && sum + bytes.length <= room && sniff(bytes)) {
       files.push({ name, bytes });
       sum += bytes.length;
     } else if (left.length < 20) left.push(text(name, 100) || type);

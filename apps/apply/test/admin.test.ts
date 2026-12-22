@@ -360,7 +360,7 @@ describe('connections', () => {
     expect(off).toEqual({
       files: { on: true, store: 'd1', used_mb: expect.any(Number), limit_mb: 500 },
       google: { on: false, callback: 'http://test/api/auth/google/callback' },
-      mail: { on: false, via: '', from: '', queued: 0, failed: 0 },
+      mail: { on: false, via: '', from: '', queued: 0, failed: 0, full: false },
       inbox: { on: false, domain: '' },
       push: { on: false, devices: 0 },
       job_at: null,
@@ -378,6 +378,21 @@ describe('connections', () => {
     });
     const text = JSON.stringify(on);
     for (const secret of [...Object.values(SECRETS), env.FILE_KEY!, env.SETUP_CODE!]) expect(text).not.toContain(secret);
+  });
+
+  it("say when the day's mails for new accounts or for lost passwords are used up", async () => {
+    const used = (key: string, n: number, until = '+1 hour') =>
+      sql(`INSERT OR REPLACE INTO attempts (key, n, until) VALUES (?, ?, datetime('now', ?))`, key, n, until);
+    await used('mails', 39);
+    await used('mails:proven', 19);
+    expect((await read()).mail.full).toBe(false);
+    await used('mails:proven', 20);
+    expect((await read()).mail.full).toBe(true);
+    // Yesterday's count is over.
+    await used('mails:proven', 20, '-1 minute');
+    expect((await read()).mail.full).toBe(false);
+    await used('mails', 41);
+    expect((await read()).mail.full).toBe(true);
   });
 
   it('say so when documents cannot be stored, and measure R2 by its files', async () => {

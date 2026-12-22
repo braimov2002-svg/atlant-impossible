@@ -1,6 +1,7 @@
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { app } from '../src/server/index';
 import { profileStmt } from '../src/server/profiles';
+import { addDays, tashkentToday } from '../src/shared/dates';
 import type { Status } from '../src/shared/status';
 import type { DocInfo } from '../src/shared/types';
 import { addUniversity, env, many, one, PASSWORD, pdf, person, startDb, stopDb, upload, withDb, type Client } from './helpers';
@@ -176,17 +177,31 @@ describe('uploading', () => {
     expect(await filesOf(s.id)).toEqual([]);
   });
 
-  it('an expired passport date is taken from the profile', async () => {
+  it('the last day of a passport is taken from the profile', async () => {
     const s = await learner();
     const p = sampleStudent();
-    await (await profileStmt(env, s.id, { ...p, person: { ...p.person, passport_expires: '2025-06-30' } })).run();
+    const until = async (passport_expires: string) => void (await (await profileStmt(env, s.id, { ...p, person: { ...p.person, passport_expires } })).run());
+    await until('2034-06-30');
     const expiry = async (fields = {}, type = 'passport') => (await row(await put(s.c, type, fields))).expires_on;
-    expect(await expiry()).toBe('2025-06-30');
+    expect(await expiry()).toBe('2034-06-30');
     expect(await expiry({ expires_on: '2035-06-30' })).toBe('2035-06-30');
+    // That was the old one: this must be another.
+    await until('2025-06-30');
+    expect(await send(s.c, { type: 'passport' })).toEqual(refused(400, 'required:expires_on'));
+    expect(await expiry({ expires_on: '2036-06-30' })).toBe('2036-06-30');
     expect(await expiry({}, 'medical')).toBeNull();
     expect(await expiry({}, 'parents_passport')).toBeNull();
     // Nothing is known yet.
     expect((await row(await put((await learner()).c, 'passport'))).expires_on).toBeNull();
+  });
+
+  it('takes no paper whose last day has passed', async () => {
+    const s = await learner();
+    const today = tashkentToday();
+    for (const type of ['passport', 'medical', 'language_cert']) expect(await send(s.c, { type, expires_on: addDays(today, -1) }), type).toEqual(refused(400, 'doc_over'));
+    expect(await list(s.c)).toEqual([]);
+    expect(await filesOf(s.id)).toEqual([]);
+    expect((await row(await put(s.c, 'medical', { expires_on: today }))).expires_on).toBe(today);
   });
 
   it('what our staff upload is checked at once', async () => {

@@ -11,6 +11,8 @@ const told = async (p) => (await p.api('GET', '/profile')).profile;
 /** Where the keyboard goes on. */
 const focused = (p, what) => p.page.waitForFunction((css) => document.activeElement?.matches(css), what);
 const BELL = /^Bildirishnomalar/;
+/** Asked just as somebody left, or for their device afterwards: the server has to refuse it. */
+const LEFT = /^401 (GET \/api\/pulse|DELETE \/api\/push)/;
 
 export default {
   'somebody new answers part by part and ends at the universities': async (t) => {
@@ -63,6 +65,8 @@ export default {
 
     await s.at('/profile/family');
     await s.sees('Javobsiz qoldi:');
+    await s.press('Javob berish'); // nothing else is open: the button leads to the question itself
+    await focused(s, "[data-at='family.father_name'] input");
     await s.type('Otangizning ismi', 'Karimov Alisher');
     await s.type('Onangizning ismi', 'Karimova Nodira');
     await s.press('Tayyor');
@@ -92,10 +96,10 @@ export default {
     const phone = field(s, 'Telefon');
     await phone.fill('90 123 45');
     await phone.press('Tab');
-    await s.sees('Raqam to‘liq emas');
+    await s.sees('Raqam noto‘g‘ri.');
     await phone.fill('8 90 123 45 67');
     await phone.press('Tab');
-    await s.seesNot('Raqam to‘liq emas');
+    await s.seesNot('Raqam noto‘g‘ri.');
 
     await s.type('Familiya', 'Шарипова');
     await s.press('SHARIPOVA deb yozish');
@@ -153,9 +157,16 @@ export default {
     await s.press('Qayta urinish');
     await s.sees('Saqlandi');
     await s.seesNot('Yozganlaringiz shu yerda turibdi');
+
+    await s.ctx.setOffline(true);
+    await s.type('Shahar yoki tuman', 'Nukus');
+    await s.sees('Yozganlaringiz shu yerda turibdi');
+    await s.seesNot('Qayta urinish'); // without internet there is nothing to press
+    await s.ctx.setOffline(false);
+    await s.sees('Saqlandi'); // by itself
     await s.press(BELL);
     await s.at('/notifications');
-    t.check((await told(s)).school.city === 'Buxoro', 'the answer should have arrived');
+    t.check((await told(s)).school.city === 'Nukus', 'the answer should have arrived');
   },
 
   'two open windows keep each other’s answers': async (t) => {
@@ -200,16 +211,16 @@ export default {
     await s.press('Qolish');
     await s.press('Saqlash');
     await s.press(/^IELTS 7\.0 ?Imtihon kuni yozilmagan/);
-    const [y, m, d] = new Date(Date.now() - 200 * 864e5).toISOString().slice(0, 10).split('-');
-    await day(s, 'Imtihon topshirilgan kun', `${y}-${m}-${d}`);
+    const [taken, ends] = [-200, 530].map((days) => new Date(Date.now() + days * 864e5).toISOString().slice(0, 10));
+    await day(s, 'Imtihon topshirilgan kun', taken);
     await s.press('Saqlash');
-    await s.press(new RegExp(`^IELTS 7\\.0 ?${Number(y) + 2}.yil ${Number(d)}.\\S+gacha amal qiladi`)); // the same day two years later
+    await s.press(new RegExp(`^IELTS 7\\.0 ?${ends.slice(0, 4)}.yil ${Number(ends.slice(8))}.\\S+gacha amal qiladi`)); // two years, and not a day more
     await s.press('O‘chirish');
     await s.sees('IELTS 7.0 o‘chirilsinmi?');
     await s.page.getByRole('dialog', { name: 'IELTS 7.0 o‘chirilsinmi?' }).getByRole('button', { name: 'O‘chirish' }).click();
     await s.sees(/^Hali sertifikatim yo‘q/);
     t.check(!(await told(s)).certs.length, 'the certificate should be gone');
-    await focused(s, '.pf-box button');
+    await focused(s, '.pf-box button:not(dialog *)');
   },
 
   'half a certificate is not lost on the way back, the same one is not kept twice, and the list has an end': async (t) => {
@@ -228,7 +239,7 @@ export default {
     await s.seesNot('Saqlanmagan o‘zgarishlar bor');
     await s.at('/profile/certs');
     await s.press('Saqlash');
-    await focused(s, '.pf-box button');
+    await focused(s, '.pf-box button:not(dialog *)');
     t.check((await told(s)).certs.length === 11, 'TOPIK 3 was there already');
 
     await s.press('Sertifikat qo‘shish');
@@ -293,10 +304,35 @@ export default {
     t.check((await s.api('GET', '/auth/state')).user.lang === 'ru', 'letters should come in the new language too');
   },
 
+  'signing out leads straight to the page for visitors': async (t) => {
+    t.allow(LEFT);
+    const s = await t.student({ profile: true });
+    await s.open('/settings');
+    await s.ctx.setOffline(true);
+    await s.press('Chiqish');
+    await s.sees(/^Internetga ulanib bo‘lmadi/); // still signed in, and told so
+    await s.at('/settings');
+    await s.ctx.setOffline(false);
+    // A slow connection: home would open meanwhile, and be refused everything it asks for.
+    await s.page.route('**/api/auth/state', async (r) => (await new Promise((ok) => setTimeout(ok, 600)), r.continue()));
+    const asked = [];
+    s.page.on('request', (r) => asked.push(new URL(r.url()).pathname));
+    await s.press('Chiqish');
+    await s.sees('Kirish');
+    t.check(!asked.some((x) => /applications|documents/.test(x)), 'home should not open once more for somebody who has left');
+  },
+
   'somebody deletes the account knowing what goes with it': async (t) => {
     t.allow(/400 POST \/api\/auth\/delete/);
+    t.allow(LEFT);
     const s = await t.student({ profile: true });
     await t.application(s);
+    // This device gets notifications.
+    await s.ctx.addInitScript(() => {
+      let on = true;
+      const sub = { endpoint: 'https://push.example/1', unsubscribe: async () => (on = false, window.off = true) };
+      navigator.serviceWorker.getRegistration = async () => ({ pushManager: { getSubscription: async () => (on ? sub : null) } });
+    });
     await s.open('/settings');
     await s.press('Hisobni o‘chirish');
     await s.sees('Tugallanmagan 1 ta arizangiz ustida ishlashni to‘xtatamiz.');
@@ -306,8 +342,12 @@ export default {
     await s.press('Butunlay o‘chirish');
     await s.sees('Hozirgi parol noto‘g‘ri.');
     await s.type('Tasdiqlash uchun parolingizni yozing', t.PASSWORD);
+    const ways = [];
+    s.page.on('framenavigated', (f) => ways.push(new URL(f.url()).pathname));
     await s.press('Butunlay o‘chirish');
     await s.sees('Hisobingiz o‘chirildi');
+    await s.page.waitForFunction(() => window.off); // the next person on this device gets none of theirs
+    t.check(ways.join() === '/', `straight to the page for visitors, not over ${ways}`);
     const again = await (await t.guest()).api('POST', '/auth/login', { email: s.email, password: t.PASSWORD }).then(() => true, () => false);
     t.check(!again, 'nobody should get into a deleted account');
   },

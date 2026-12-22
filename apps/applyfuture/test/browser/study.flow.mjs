@@ -256,19 +256,19 @@ export default {
   'a name typed with a mistake finds the university, and what lies outside the filters is said': async (t) => {
     const s = await t.student({ profile: true, lang: 'en' });
     await s.open('/study');
-    await s.type('University or programme', 'namhea hangng');
-    await until(s, () => [...document.querySelectorAll('.fr-title')].every((x) => x.textContent === 'Namhae Hangang University') && document.querySelector('.fr'));
+    await s.type('University or programme', 'namhea universty');
+    await until(s, () => [...document.querySelectorAll('.fr-title')].every((x) => x.textContent === 'DEMO Namhae University') && document.querySelector('.fr'));
     // The search key puts a phone's keyboard away; on a computer it goes on to the first one found.
     await s.page.keyboard.press('Enter');
     await s.page.waitForTimeout(100);
     const at = await s.page.evaluate(() => (document.activeElement === document.body ? '' : document.activeElement.textContent));
-    t.check(at === (t.phone ? '' : 'Namhae Hangang University'), `after Enter the focus is on «${at}»`);
-    await (t.phone ? s.press('Namhae Hangang University') : s.page.keyboard.press('Enter'));
+    t.check(at === (t.phone ? '' : 'DEMO Namhae University'), `after Enter the focus is on «${at}»`);
+    await (t.phone ? s.press('DEMO Namhae University') : s.page.keyboard.press('Enter'));
     await s.at(/^\/u\/demo-namhae/);
     await s.page.goBack();
     await s.at(/^\/study\?.*q=/);
     await s.ready();
-    t.check((await s.page.getByLabel('University or programme').inputValue()) === 'namhea hangng', 'what was typed is gone');
+    t.check((await s.page.getByLabel('University or programme').inputValue()) === 'namhea universty', 'what was typed is gone');
 
     // All wishes are for Korea: one in Italy is found only without them.
     await s.type('University or programme', 'montesole');

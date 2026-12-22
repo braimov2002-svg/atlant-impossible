@@ -1,3 +1,4 @@
+import { monthOf, movedTerm } from '../../scripts/calendar.mjs';
 import { pdf, sends } from '../../scripts/people.mjs';
 
 const PLACE = '/u/demo-hangang';
@@ -44,7 +45,7 @@ export default {
     await has(t, g, 'requirements', 'like their parents, are not citizens', 'IELTS 5.5', 'TOEFL iBT 71', /checked on \d+/);
     await has(t, g, 'papers', 'Passport', 'School leaving certificate', 'Its apostille');
     await has(t, g, 'costs', /KRW a semester/, /≈ \$[\d,]+ a year/, 'Application fee', 'Not determined yet:', 'Grants');
-    await has(t, g, 'dates', 'Studies from March 2027', 'Applications close', 'Studies from September 2027', 'Not published yet');
+    await has(t, g, 'dates', `Studies from ${monthOf(movedTerm('2027-03'))}`, 'Applications close', `Studies from ${monthOf(movedTerm('2027-09'))}`, 'Not published yet');
     await has(t, g, 'how', 'You send it yourself', 'External portal', "An online form on the university's site");
     await has(t, g, 'visa', 'asked by the country, not by the university', 'Proof of language', '20,000,000 KRW');
     await has(t, g, 'sources', /oldest fact on this page was checked on/, 'Admission guide');

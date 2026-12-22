@@ -2,6 +2,7 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { isOpen } from '../src/shared/rounds.ts';
+import { LEFT_SCHOOL, moved } from './calendar.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 
@@ -33,8 +34,8 @@ export const profileOf = (surname, given, over = {}) => ({
     phone: '+998901234567', telegram: 'namuna', region: 'Toshkent shahri', address: 'Tashkent, Chilonzor 5, 12',
   },
   family: { father_name: `${surname.replace(/A$/, '')} ALISHER`, father_job: 'Muhandis', mother_name: `${surname} NODIRA`, mother_job: "O'qituvchi", father_phone: '+998901234568', mother_phone: '', sponsor: 'parents' },
-  school: { kind: 'school', name: 'School No. 17', city: 'Tashkent', end_year: 2026, years: 11, finished: true, grade: 4.6, scale: '5' },
-  certs: [{ test: 'ielts', score: 6.5, date: '2026-10-10', number: '26UZ001234' }],
+  school: { kind: 'school', name: 'School No. 17', city: 'Tashkent', end_year: LEFT_SCHOOL, years: 11, finished: true, grade: 4.6, scale: '5' },
+  certs: [{ test: 'ielts', score: 6.5, date: moved('2026-10-10'), number: '26UZ001234' }],
   goals: { level: 'bachelor', countries: ['KR'], fields: ['it', 'business'], teach: ['en'], budget: 6000, term: '' },
   extra: { citizenship: 'UZ', parents: 'same' },
   ...over,

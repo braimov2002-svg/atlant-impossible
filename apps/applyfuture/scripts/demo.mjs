@@ -11,6 +11,7 @@ import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node
 import { createRequire } from 'node:module';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { movedFile } from './calendar.mjs';
 import { demoFiles, enters, manyFiles, opens } from './invent.mjs';
 import { hands, openPlaces, profileOf as profile } from './people.mjs';
 
@@ -126,8 +127,8 @@ async function fill() {
   await opens(admin);
   // Not all of it is confirmed: something is left for whoever tries the data desk.
   const waits = (f) => f.table === 'language_routes' && f.row.kind === 'interview';
-  for (const f of demoFiles()) await enters(admin, f, { leave: f.slug === 'demo-haedong' ? waits : undefined });
-  if (has('many')) for (const f of manyFiles()) await enters(admin, f);
+  for (const f of demoFiles()) await enters(admin, movedFile(f), { leave: f.slug === 'demo-haedong' ? waits : undefined });
+  if (has('many')) for (const f of manyFiles()) await enters(admin, movedFile(f));
   if (has('empty')) return save();
 
   const joins = async (email, name, role) => {

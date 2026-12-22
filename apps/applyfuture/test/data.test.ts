@@ -2,6 +2,8 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type { DataInstitution } from '../src/shared/types';
 // @ts-expect-error a script without types
+import { movedFile } from '../scripts/calendar.mjs';
+// @ts-expect-error a script without types
 import { demoFiles, enters, opens } from '../scripts/invent.mjs';
 import { env, person, startDb, stopDb, type Client } from './helpers';
 
@@ -23,7 +25,7 @@ describe('the whole way', () => {
   it('from a draft file to what students read', async () => {
     const all = does(admin);
     await opens(all);
-    for (const f of demoFiles()) await enters(all, f);
+    for (const f of demoFiles()) await enters(all, movedFile(f));
     const { body } = await admin('GET', '/catalog/KR');
     expect(body.universities.map((u: { slug: string }) => u.slug)).toEqual(['demo-haedong', 'demo-hangang']);
     const d = (await admin('GET', '/data')).body;

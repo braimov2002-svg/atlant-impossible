@@ -1,5 +1,10 @@
 // The pieces of the catalog's desk, with the facts of an institution of their own: /gallery.html?facts=<id>
+import { monthOf, moved, movedFile, movedTerm } from '../../scripts/calendar.mjs';
 import { demoFiles } from '../../scripts/invent.mjs';
+
+const SPRING = `Applications for ${monthOf(movedTerm('2027-03'))}`;
+const AUTUMN = `Applications for ${monthOf(movedTerm('2027-09'))}`;
+const AUTUMN_DAYS = `Applications ${moved('2027-04-26')} to ${moved('2027-06-11')}`;
 
 /** The invented college once more, under a name of its own: everything in it is a draft of the AI. */
 async function college(t, lang = 'en') {
@@ -7,7 +12,7 @@ async function college(t, lang = 'en') {
   const p = await t.member('staff', lang);
   // Its pages do not exist: the new tab opens on an empty one.
   await p.ctx.route(/^https:\/\/[^/]+\.example\//, (r) => r.fulfill({ contentType: 'text/html', body: '<title>.</title>' }));
-  const file = JSON.parse(JSON.stringify(demoFiles().find((f) => f.slug === 'demo-haedong')).replaceAll('demo-haedong', own));
+  const file = JSON.parse(JSON.stringify(movedFile(demoFiles().find((f) => f.slug === 'demo-haedong'))).replaceAll('demo-haedong', own));
   const { id, problems } = await p.api('POST', '/data/import', { file: { ...file, name: `DEMO ${own}`, aliases: [] }, by: 'ai' });
   t.check(!problems.length, `the file is refused: ${problems}`);
   const read = () => p.api('GET', `/data/institutions/${id}`);
@@ -41,20 +46,20 @@ export default {
     const c = await college(t);
     await c.show();
     await c.p.sees('To confirm anything, open the page first and compare');
-    t.check(await c.card('Applications for September 2027').getByRole('button', { name: 'Confirm', exact: true }).isDisabled(), 'one can confirm without having opened the page');
+    t.check(await c.card(AUTUMN).getByRole('button', { name: 'Confirm', exact: true }).isDisabled(), 'one can confirm without having opened the page');
     await c.look();
-    await c.press('Applications for September 2027', 'Confirm');
-    await c.says('Applications for September 2027', /^Confirmed on/);
-    t.check((await c.row('Applications 2027-04-26 to 2027-06-11')).state === 'confirmed', 'the server does not know that it is confirmed');
+    await c.press(AUTUMN, 'Confirm');
+    await c.says(AUTUMN, /^Confirmed on/);
+    t.check((await c.row(AUTUMN_DAYS)).state === 'confirmed', 'the server does not know that it is confirmed');
     // The same row of two programmes is read, and confirmed, once.
-    await c.press('Applications for March 2027', 'Confirm');
+    await c.press(SPRING, 'Confirm');
     await c.p.sees('2 confirmed');
     t.check((await c.all()).filter((x) => x.table === 'intakes' && x.state === 'confirmed').length === 3, 'one of the two programmes was left out');
     for (const words of ['Passport', 'Photo']) await c.card(words).getByRole('checkbox').check();
     await c.p.press('Confirm 4 ticked');
     await c.says('Passport', /^Confirmed on/);
     await c.says('Photo', /^Confirmed on/);
-    t.check((await c.row('Listed as recognised until 2028-02-29.')).state === 'draft', 'something from another page was confirmed with it');
+    t.check((await c.row(`Listed as recognised until ${moved('2028-02-29')}.`)).state === 'draft', 'something from another page was confirmed with it');
     await c.leave();
   },
 
@@ -98,7 +103,7 @@ export default {
     await c.says(fee, '3,200,000 KRW a semester');
     await c.says(fee, /^Confirmed on/);
     const now = await c.row(fee);
-    t.check(now.state === 'confirmed' && now.row.amount_min === 3_200_000 && now.row.year === 2027, `saved as ${JSON.stringify(now.row)}`);
+    t.check(now.state === 'confirmed' && now.row.amount_min === 3_200_000 && `${now.row.year}` === movedTerm('2027-03').slice(0, 4), `saved as ${JSON.stringify(now.row)}`);
 
     await c.press(fee, 'Correct');
     await c.price('3300000');
@@ -188,7 +193,7 @@ export default {
     const c = await college(t);
     await c.show();
     await c.look();
-    const confirm = c.card('Applications for September 2027').getByRole('button', { name: 'Confirm', exact: true });
+    const confirm = c.card(AUTUMN).getByRole('button', { name: 'Confirm', exact: true });
     t.check(await confirm.isEnabled(), 'the page is open and nothing can be confirmed');
     const page = (await c.read()).sources.find((s) => s.title === 'International admission');
     await c.p.press('Edit: International admission');
@@ -205,7 +210,7 @@ export default {
     t.check(await confirm.isEnabled(), 'opening the new address does not count');
     // Once something of it is confirmed, that is the page it was compared with.
     await confirm.click();
-    await c.says('Applications for September 2027', /^Confirmed on/);
+    await c.says(AUTUMN, /^Confirmed on/);
     await c.p.press('Edit: Admission for international students');
     await c.p.sees(/^Facts from this page are confirmed/);
     t.check(await c.p.page.getByLabel('Address').isDisabled(), 'the page of a confirmed fact can be exchanged');
@@ -250,12 +255,12 @@ export default {
     await c.look();
     t.allow(/ERR_|net::/);
     await c.p.ctx.route('**/api/data/confirm', (r) => r.abort());
-    await c.press('Applications for September 2027', 'Confirm');
-    await c.card('Applications for September 2027').locator('[role=alert]').waitFor();
-    t.check((await c.row('Applications 2027-04-26 to 2027-06-11')).state === 'draft', 'it says one thing and does another');
+    await c.press(AUTUMN, 'Confirm');
+    await c.card(AUTUMN).locator('[role=alert]').waitFor();
+    t.check((await c.row(AUTUMN_DAYS)).state === 'draft', 'it says one thing and does another');
     await c.p.ctx.unroute('**/api/data/confirm');
-    await c.press('Applications for September 2027', 'Confirm');
-    await c.says('Applications for September 2027', /^Confirmed on/);
+    await c.press(AUTUMN, 'Confirm');
+    await c.says(AUTUMN, /^Confirmed on/);
     await c.leave();
   },
 };

@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto';
+import { LEFT_SCHOOL, moved } from '../../scripts/calendar.mjs';
 import { pdf, photo, sends } from '../../scripts/people.mjs';
 import { certNeeded, certsFor } from '../../src/shared/catalog.ts';
 
@@ -156,17 +157,19 @@ export default {
     const s = await t.student({ profile: true });
     await t.application(s);
     let sure = false;
+    const by = moved('2027-02-05');
+    const said = `${+by.slice(8)}.${['yanvar', 'fevral', 'mart', 'aprel', 'may', 'iyun', 'iyul', 'avgust', 'sentabr', 'oktabr', 'noyabr', 'dekabr'][by.slice(5, 7) - 1]}gacha`;
     await s.page.route(/\/api\/applications(\/needed)?$/, async (r) => {
       const response = await r.fetch();
-      const body = (await response.text()).replace(/"send_by":("[^"]*"|null)/g, '"send_by":"2027-02-05"').replace(/"close_sure":\w+/g, `"close_sure":${sure}`);
+      const body = (await response.text()).replace(/"send_by":("[^"]*"|null)/g, `"send_by":"${by}"`).replace(/"close_sure":\w+/g, `"close_sure":${sure}`);
       await r.fulfill({ response, body });
     });
     await s.open('/docs');
-    await s.sees(/Arizani bizga taxminan 5.fevralgacha yuboring, aniq kun hali e’lon qilinmagan\./);
-    await s.sees(/^Taxminan 5.fevralgacha/);
+    await s.sees(new RegExp(`Arizani bizga taxminan ${said} yuboring, aniq kun hali e’lon qilinmagan\\.`));
+    await s.sees(new RegExp(`^Taxminan ${said}`));
     sure = true;
     await s.open('/docs');
-    await s.sees(/Arizani bizga 5.fevralgacha yuboring\./);
+    await s.sees(new RegExp(`Arizani bizga ${said} yuboring\\.`));
     await s.seesNot(/taxminan/i);
   },
 
@@ -387,7 +390,7 @@ export default {
 
   'an application already sent asks for nothing, one that the university sent back comes before all others': async (t) => {
     // Whoever still goes to school brings the certificate later.
-    const s = await t.student({ profile: { school: { name: 'School No. 17', city: 'Tashkent', end_year: 2027, years: 11, finished: false, grade: 4.6, scale: '5' } } });
+    const s = await t.student({ profile: { school: { name: 'School No. 17', city: 'Tashkent', end_year: LEFT_SCHOOL + 1, years: 11, finished: false, grade: 4.6, scale: '5' } } });
     const a = await t.application(s, { sent: true });
     await s.open('/docs');
     await s.sees('Hozir hujjat kerak emas');

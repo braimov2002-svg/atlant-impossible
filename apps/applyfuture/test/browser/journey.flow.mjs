@@ -1,5 +1,6 @@
 // The whole way with nothing done behind the scenes: every click of a student and of our
 // staff, from the first page to the place at a university. The other walks go into detail.
+import { LEFT_SCHOOL } from '../../scripts/calendar.mjs';
 import { pdf, photo } from '../../scripts/people.mjs';
 
 const field = (p, label) => p.page.getByLabel(label).filter({ visible: true }).first();
@@ -90,7 +91,7 @@ const journey = async (t) => {
   // What the first page has asked is not asked again.
   t.check((await field(s, 'Attestatdagi o‘rtacha baho').inputValue()).replace(',', '.') === '4.5', 'the grade of the first page is not here');
   await s.type('Maktab, litsey yoki kollej', '17-maktab');
-  await s.type('Tugatgan yil', '2026');
+  await s.type('Tugatgan yil', `${LEFT_SCHOOL}`);
   await s.press('Arizaga qaytish');
   await s.at(at);
   await s.press(/^Profilni to‘ldirish Otangizning ismi$/);

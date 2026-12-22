@@ -1,4 +1,6 @@
 // The questionnaire (/study/answers): five steps, numbers that move with every answer, and the way back to where an answer was missing.
+import { LEFT_SCHOOL } from '../../scripts/calendar.mjs';
+
 const STEPS = ['You and your studies', 'What you want', 'Languages', 'Money', 'Documents and experience'];
 /** Every question, and the step it stands in. */
 const QUESTIONS = {
@@ -79,7 +81,7 @@ export default {
     await g.sees('Saved on this device');
     await answer(g, 'education', 'School');
     await answer(g, 'education', 'Yes, I have finished');
-    await fill(g, 'Which year did you finish?', '2026');
+    await fill(g, 'Which year did you finish?', `${LEFT_SCHOOL}`);
     await fill(g, 'Average grade at school', '4,6');
     await g.sees(/^As a percentage this is 90%/);
 
@@ -140,7 +142,7 @@ export default {
     await g.page.waitForFunction(() => !localStorage.getItem('apply_guest'));
     const { goals, school, certs, extra } = await told(g);
     t.check(goals.level === 'bachelor' && goals.fields.join() === 'it,business' && goals.countries.join() === 'KR' && goals.budget === 6000, `wishes in the profile: ${JSON.stringify(goals)}`);
-    t.check(school.kind === 'school' && school.finished && school.end_year === 2026 && school.grade === 4.6 && certs[0]?.score === 6.5, 'school and certificate in the profile');
+    t.check(school.kind === 'school' && school.finished && school.end_year === LEFT_SCHOOL && school.grade === 4.6 && certs[0]?.score === 6.5, 'school and certificate in the profile');
     t.check(extra.citizenship === 'UZ' && extra.interview.join() === 'en' && extra.studied_in === 'uz' && extra.grant === 'nice' && extra.ready.join() === 'passport,photo' && extra.work_years === 0 && extra.gap_years === 0, `the rest: ${JSON.stringify(extra)}`);
     await g.open('/study/answers?step=money');
     t.check((await g.page.getByLabel('How much can you pay for tuition a year?').inputValue()).replace(/\D/g, '') === '6000', 'the same answers, now in the account');
@@ -235,7 +237,7 @@ export default {
 
   'only what programmes ask is asked, with the reason, and it stays when it is answered': async (t) => {
     const g = await t.guest('en');
-    await said(g, { goals: { level: 'bachelor' }, school: { kind: 'school', finished: true, end_year: 2026, grade: 4.6, scale: '5' }, certs: [{ test: 'ielts', score: 6.5, date: '', number: '' }], extra: { citizenship: 'UZ' } });
+    await said(g, { goals: { level: 'bachelor' }, school: { kind: 'school', finished: true, end_year: LEFT_SCHOOL, grade: 4.6, scale: '5' }, certs: [{ test: 'ielts', score: 6.5, date: '', number: '' }], extra: { citizenship: 'UZ' } });
     await g.open('/study/answers?step=you');
     await numbers(g);
     await question(g, 'parents').getByText(/^For foreign students some universities also look at the citizenship of the parents\. \d+ programmes? asks? for this\.$/).waitFor();
@@ -421,10 +423,10 @@ export default {
 
   'an applicant with a university is asked about it, and pressing the wrong button deletes nothing': async (t) => {
     const g = await t.guest('en');
-    await said(g, { goals: { level: 'master' }, school: { kind: 'school', finished: true }, uni: { degree: 'bachelor', finished: false, end_year: 2027, grade: 3.4, scale: '4' }, extra: { citizenship: 'UZ' } });
+    await said(g, { goals: { level: 'master' }, school: { kind: 'school', finished: true }, uni: { degree: 'bachelor', finished: false, end_year: LEFT_SCHOOL + 1, grade: 3.4, scale: '4' }, extra: { citizenship: 'UZ' } });
     await g.open('/study/answers?step=you');
     await g.sees('Where did you study before university?');
-    t.check((await g.page.getByLabel('Which year will you finish?').inputValue()) === '2027', 'the year of the university');
+    t.check((await g.page.getByLabel('Which year will you finish?').inputValue()) === `${LEFT_SCHOOL + 1}`, 'the year of the university');
     t.check(await g.page.getByLabel('Average grade at university').isVisible(), 'its average');
     t.check(!(await g.page.getByLabel('Average grade at school').count()), 'for a master’s nobody asks for the average at school');
     await question(g, 'education').getByText('Vocational college', { exact: true }).first().click();

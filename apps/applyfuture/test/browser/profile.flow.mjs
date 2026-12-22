@@ -1,3 +1,5 @@
+import { LEFT_SCHOOL } from '../../scripts/calendar.mjs';
+
 const field = (p, label) => p.page.getByLabel(label).filter({ visible: true }).first();
 /** A date is three fields. */
 const day = async (p, label, date) => {
@@ -48,7 +50,7 @@ export default {
     await s.press('Maktab');
     await s.press('Ha, tugatganman');
     await s.type('Maktab, litsey yoki kollej', '17-maktab');
-    await s.type('Tugatgan yil', '2026');
+    await s.type('Tugatgan yil', `${LEFT_SCHOOL}`);
     await s.type('Attestatdagi o‘rtacha baho', '46');
     await s.seesNot('Foizda bu');
     await s.type('Attestatdagi o‘rtacha baho', '4,6');

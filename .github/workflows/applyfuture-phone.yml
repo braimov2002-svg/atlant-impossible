@@ -44,9 +44,18 @@ jobs:
           restore-keys: gradle-
       - name: Build the app
         working-directory: apps/applyfuture-mobile/android
-        # The store of Java packages turns machines away when many ask at once (429): wait, then go on where it stopped.
+        # The store of Java packages turns machines away when many ask at once (429): Google's copy of it is asked first,
+        # and should the store itself still be needed, wait and go on where it stopped.
         run: |
           export JAVA_HOME=$JAVA_HOME_21_X64
+          mkdir -p ~/.gradle/init.d
+          cat > ~/.gradle/init.d/copy.gradle <<'END'
+          def copy = 'https://maven-central.storage-download.googleapis.com/maven2/'
+          allprojects {
+            buildscript { repositories { maven { url = copy } } }
+            repositories { maven { url = copy } }
+          }
+          END
           set -o pipefail
           for wait in 60 120 240 0; do
             if bash ./gradlew --no-daemon --console=plain assembleDebug 2>&1 | tee build.log; then exit 0; fi

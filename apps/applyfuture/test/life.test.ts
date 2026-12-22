@@ -25,7 +25,7 @@ afterAll(() => stopDb());
 const today = tashkentToday();
 const day = (n: number) => addDays(today, n);
 const month = (n: number) => day(n).slice(0, 7);
-const start = (term: string, close: string | null, over: Partial<Intake> = {}): Intake => ({ term, open: null, close, sure: true, proof: sure(), ...over });
+const start = (term: string, close: string | null, over: Partial<Intake> = {}): Intake => ({ term, open: null, close, sure: true, proof: sure(0, today), ...over });
 /** A start `term` days from now whose doors close in `close` days. */
 const at = (term: number, close: number) => start(month(term), day(close));
 const live = (intakes: Intake[] = [at(200, 60)], over: Partial<Program> = {}) => program({ intakes, ...over });

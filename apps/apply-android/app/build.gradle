@@ -1,0 +1,50 @@
+// The phone app is a thin shell: it opens the site full-screen in the phone's own
+// Chrome (a "Trusted Web Activity"). All screens, data and updates come from the
+// site, so this app itself rarely needs rebuilding.
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'uz.atlant.apply'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'uz.atlant.apply'
+        minSdk 23
+        targetSdk 36
+        versionCode 1
+        versionName '1.0.0'
+    }
+
+    signingConfigs {
+        // The signing key is not in the repository. Pass it on the command line:
+        //   gradle assembleRelease -Papply.keystore=/path/apply.keystore -Papply.password=...
+        release {
+            if (project.hasProperty('apply.keystore')) {
+                storeFile file(project.property('apply.keystore'))
+                storePassword project.property('apply.password')
+                keyAlias 'apply'
+                keyPassword project.property('apply.password')
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt')
+            if (project.hasProperty('apply.keystore')) signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.6.2'
+}

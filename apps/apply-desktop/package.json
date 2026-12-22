@@ -1,0 +1,95 @@
+{
+  "name": "@atlant/apply-desktop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Atlant Apply",
+  "author": "Atlant Apply",
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "smoke": "node test/smoke.mjs",
+    "dist": "electron-builder --publish never"
+  },
+  "devDependencies": {
+    "electron": "44.7.0",
+    "electron-builder": "26.17.0"
+  },
+  "build": {
+    "appId": "uz.atlant.apply",
+    "productName": "Atlant Apply",
+    "executableName": "AtlantApply",
+    "copyright": "Copyright © 2026 Atlant Apply",
+    "electronVersion": "44.7.0",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.cjs",
+      "preload.cjs",
+      "words.cjs",
+      "offline.html",
+      "package.json"
+    ],
+    "asar": true,
+    "npmRebuild": false,
+    "publish": null,
+    "protocols": [
+      {
+        "name": "Atlant Apply",
+        "schemes": [
+          "atlant-apply"
+        ]
+      }
+    ],
+    "electronFuses": {
+      "runAsNode": false,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "enableEmbeddedAsarIntegrityValidation": true,
+      "onlyLoadAppFromAsar": true
+    },
+    "win": {
+      "icon": "build/icon.png",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Atlant Apply",
+      "runAfterFinish": true,
+      "include": "build/installer.nsh",
+      "artifactName": "Atlant-Apply-Windows-Setup.${ext}"
+    },
+    "mac": {
+      "category": "public.app-category.education",
+      "icon": "build/icon.png",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "universal"
+          ]
+        }
+      ],
+      "artifactName": "Atlant-Apply-Mac.${ext}",
+      "extendInfo": {
+        "NSCameraUsageDescription": "Hujjatlarni kamera bilan skanerlash uchun."
+      },
+      "identity": "-",
+      "hardenedRuntime": false,
+      "gatekeeperAssess": false,
+      "notarize": false,
+      "minimumSystemVersion": "12.0"
+    }
+  }
+}

@@ -19,6 +19,8 @@ const out = [
     ['icon.svg', `../apply-android/app/src/main/res/mipmap-${dpi}/ic_launcher.png`, px],
     ['icon-maskable.svg', `../apply-android/app/src/main/res/mipmap-${dpi}/ic_maskable.png`, px * 2.25],
     ['badge.svg', `../apply-android/app/src/main/res/drawable-${dpi}/ic_notification.png`, px / 2],
+    ['badge.svg', `../apply-android/app/src/main/res/drawable-${dpi}/ic_mono.png`, px],
+    ['icon.svg', `../apply-android/app/src/main/res/drawable-${dpi}/splash.png`, px * 2.5],
   ]),
 ];
 const browser = await chromium.launch(existsSync(CHROME) ? { executablePath: CHROME } : {});

@@ -217,7 +217,11 @@ export function App() {
     await reload();
   }, [reload]);
 
-  useEffect(() => void (document.documentElement.lang = lang), [lang]);
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    desktop?.look({ lang, theme });
+  }, [lang, theme]);
+  useEffect(() => desktop?.onOpen((link) => void go(link)), []);
 
   const ctx = useMemo<AppCtx | null>(
     () => auth && { user, features: auth.features, org: auth.org, lang, setLang, theme, setTheme, pulse, online, reload, signOut },

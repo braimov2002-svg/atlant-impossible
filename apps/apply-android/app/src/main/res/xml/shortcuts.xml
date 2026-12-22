@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutId="apps"
+        android:shortcutLongLabel="@string/apps"
+        android:shortcutShortLabel="@string/apps">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="https://apply.braimov2002.workers.dev/apps"
+            android:targetClass="com.google.androidbrowserhelper.trusted.LauncherActivity"
+            android:targetPackage="uz.atlant.apply" />
+    </shortcut>
+    <shortcut
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutId="docs"
+        android:shortcutLongLabel="@string/docs"
+        android:shortcutShortLabel="@string/docs">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="https://apply.braimov2002.workers.dev/docs"
+            android:targetClass="com.google.androidbrowserhelper.trusted.LauncherActivity"
+            android:targetPackage="uz.atlant.apply" />
+    </shortcut>
+    <shortcut
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutId="universities"
+        android:shortcutLongLabel="@string/universities"
+        android:shortcutShortLabel="@string/universities">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="https://apply.braimov2002.workers.dev/universities"
+            android:targetClass="com.google.androidbrowserhelper.trusted.LauncherActivity"
+            android:targetPackage="uz.atlant.apply" />
+    </shortcut>
+</shortcuts>

@@ -1,0 +1,151 @@
+// Drives the real program against a small stand-in for the site:
+//   xvfb-run -a node apps/apply-desktop/test/smoke.mjs
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { createServer } from 'node:http';
+import { createRequire } from 'node:module';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const require = createRequire(import.meta.url);
+const { _electron } = require('playwright');
+const root = fileURLToPath(new URL('..', import.meta.url));
+const home = mkdtempSync(join(tmpdir(), 'apply-desktop-'));
+
+const asked = [];
+const site = createServer((req, res) => {
+  asked.push(req.url);
+  if (req.url.startsWith('/api/auth/desktop')) return res.writeHead(302, { location: '/signed-in' }).end();
+  res.writeHead(200, { 'content-type': 'text/html' }).end(`<!doctype html><title>Page ${req.url}</title><a id="out" href="https://example.com/x">out</a><a id="mail" href="mailto:a@example.com">mail</a><a id="in" href="/two">in</a><input>`);
+});
+const listen = (port) => new Promise((r) => site.listen(port, '127.0.0.1', () => r(site.address().port)));
+const port = await listen(0);
+const SITE = `http://127.0.0.1:${port}`;
+
+const start = async () => {
+  const app = await _electron.launch({
+    executablePath: require('electron'),
+    args: [...(process.platform === 'linux' ? ['--no-sandbox'] : []), `--user-data-dir=${home}`, root],
+    env: { ...process.env, APPLY_SITE: SITE },
+  });
+  // Nothing of this test may open a real browser.
+  await app.evaluate(({ shell }) => {
+    globalThis.opened = [];
+    shell.openExternal = async (url) => void globalThis.opened.push(url);
+  });
+  const page = await app.firstWindow();
+  page.setDefaultTimeout(8000);
+  await page.waitForLoadState();
+  return { app, page };
+};
+const opened = (app) => app.evaluate(() => globalThis.opened);
+const until = async (what, test) => {
+  for (let i = 0; i < 80; i++) {
+    if (await test()) return;
+    await new Promise((r) => setTimeout(r, 100));
+  }
+  assert.fail(`never happened: ${what}`);
+};
+const step = (name) => console.log(`ok  ${name}`);
+
+let { app, page } = await start();
+try {
+  assert.equal(await page.title(), 'Page /');
+  assert.equal(await page.evaluate(() => window.atlantApply.version), JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')).version);
+  assert.equal(await page.evaluate(() => typeof window.require + typeof window.process), 'undefinedundefined');
+  step('opens the site; the page gets the program’s few functions and nothing of the computer');
+
+  // page.click() would wait for ever for a navigation that the program stops.
+  const press = (sel) => page.evaluate((s) => document.querySelector(s).click(), sel);
+  await press('#out');
+  await press('#mail');
+  await until('two links outside', async () => (await opened(app)).length === 2);
+  assert.deepEqual(await opened(app), ['https://example.com/x', 'mailto:a@example.com']);
+  assert.equal(page.url(), `${SITE}/`);
+  await page.evaluate(() => void window.open('file:///etc/passwd'));
+  await page.evaluate(() => void (location.href = 'javascript:void 0'));
+  assert.equal((await opened(app)).length, 2);
+  await press('#in');
+  await page.waitForURL(`${SITE}/two`);
+  step('other sites open in the browser, our pages in the window');
+
+  await app.evaluate(({ app: a }) => a.emit('second-instance', {}, ['x', 'atlant-apply://login?code=stranger']));
+  await page.waitForTimeout(300);
+  assert.equal(page.url(), `${SITE}/two`);
+  await page.evaluate(() => window.atlantApply.google('/apps'));
+  await until('the browser for Google', async () => (await opened(app)).length === 3);
+  const google = new URL((await opened(app))[2]);
+  assert.equal(google.origin + google.pathname, `${SITE}/api/auth/google/start`);
+  assert.equal(google.searchParams.get('next'), '/apps');
+  await app.evaluate(({ app: a }) => a.emit('second-instance', {}, ['x', 'atlant-apply://login?code=c0de']));
+  await page.waitForURL(`${SITE}/signed-in`);
+  const back = new URL(asked.find((u) => u.startsWith('/api/auth/desktop')), SITE).searchParams;
+  assert.equal(back.get('code'), 'c0de');
+  assert.equal(createHash('sha256').update(back.get('verifier')).digest('base64url'), google.searchParams.get('desktop'));
+  step('Google sign-in: the secret stays here, a stranger’s link does nothing');
+
+  const menu = () => app.evaluate(({ Menu, nativeTheme }) => [nativeTheme.themeSource, ...Menu.getApplicationMenu().items.map((i) => i.label)]);
+  await page.evaluate(() => window.atlantApply.look({ lang: 'ru', theme: 'dark' }));
+  await until('a Russian menu', async () => (await menu()).includes('Вид'));
+  assert.equal((await menu())[0], 'dark');
+  await page.evaluate(() => window.atlantApply.look({ lang: '__proto__', theme: 'x' }));
+  await page.waitForTimeout(200);
+  assert.equal((await menu())[0], 'dark');
+  step('menu and title bar follow the app’s language and theme');
+
+  await page.evaluate(() => {
+    window.atlantApply.badge(3);
+    window.atlantApply.badge('x');
+    window.atlantApply.notify({ title: 'T', body: 'B', link: '/apps/1' });
+    window.atlantApply.notify(null);
+    window.links = [];
+    window.atlantApply.onOpen((l) => window.links.push(l));
+  });
+  await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0].webContents.send('open', '/apps/1'));
+  await until('the notification’s link', () => page.evaluate(() => window.links.length === 1));
+  step('notifications bring their link back to the page');
+
+  // The site is unreachable: our own page says so, and goes back by itself.
+  site.closeAllConnections();
+  await new Promise((r) => site.close(r));
+  await app.evaluate(({ BrowserWindow }, url) => BrowserWindow.getAllWindows()[0].loadURL(url).catch(() => {}), `${SITE}/later`);
+  await until('the offline page', async () => page.url().startsWith('file:'));
+  await until('its words in Russian', async () => (await page.textContent('h1').catch(() => '')) === 'Нет связи с интернетом');
+  await listen(port);
+  await page.evaluate(() => window.dispatchEvent(new Event('online')));
+  await page.waitForURL(`${SITE}/later`);
+  step('without internet it says so and goes on when it is back');
+
+  await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0].setBounds({ x: 60, y: 50, width: 900, height: 700 }));
+  await page.waitForTimeout(300);
+  await app.close();
+  ({ app, page } = await start());
+  const place = await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0].getBounds());
+  assert.deepEqual([place.width, place.height], [900, 700]);
+  assert.ok((await menu()).includes('Вид'));
+  step('remembers its place and language');
+
+  // Something typed and not saved: the program asks instead of refusing silently.
+  page.on('dialog', () => {}); // the program answers it, not the test
+  await page.fill('input', 'x');
+  await page.evaluate(() => window.addEventListener('beforeunload', (e) => e.preventDefault()));
+  await app.evaluate(({ dialog }) => {
+    globalThis.questions = [];
+    dialog.showMessageBoxSync = (_w, o) => (globalThis.questions.push(o.message), 0);
+  });
+  await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0].close());
+  await until('the question', async () => (await app.evaluate(() => globalThis.questions.length)) === 1);
+  assert.equal(await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows().length), 1);
+  await app.evaluate(({ dialog }) => void (dialog.showMessageBoxSync = () => 1));
+  const gone = app.waitForEvent('close');
+  await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0].close());
+  await gone;
+  step('asks before unsaved words are lost');
+} finally {
+  await app.close().catch(() => {});
+  site.closeAllConnections();
+  site.close();
+  rmSync(home, { recursive: true, force: true });
+}

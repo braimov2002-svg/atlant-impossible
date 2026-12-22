@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="uz">
+  <meta charset="utf-8" />
+  <meta http-equiv="content-security-policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'" />
+  <title>Atlant Apply</title>
+  <style>
+    :root { --ink: #111b4d; --muted: #54608a; --paper: #fff; --off: #d2e1e4; --on: #189e98; --main: #1c2f8f; --on-main: #fff; color-scheme: light dark; }
+    @media (prefers-color-scheme: dark) { :root { --ink: #eef2ff; --muted: #aab6e0; --paper: #0d1540; --off: #2a3678; --on: #3fc6bd; --main: #55d2c9; --on-main: #0d1540; } }
+    body { margin: 0; min-height: 100vh; display: grid; place-content: center; padding: 32px; box-sizing: border-box; background: var(--paper); color: var(--ink); font: 17px/1.5 'Segoe UI', -apple-system, sans-serif; }
+    main { max-width: 460px; display: grid; gap: 16px; justify-items: start; }
+    h1 { margin: 12px 0 0; font-size: 34px; line-height: 1.1; }
+    p { margin: 0; color: var(--muted); }
+    a { margin-top: 10px; padding: 13px 24px; border-radius: 9px; background: var(--main); color: var(--on-main); font-weight: 700; text-decoration: none; }
+    a:focus-visible { outline: 3px solid var(--on); outline-offset: 3px; }
+  </style>
+  <main>
+    <!-- The line of stations, broken between two of them. -->
+    <svg width="220" height="28" viewBox="0 0 220 28" fill="none" stroke-width="6" aria-hidden="true">
+      <path d="M24 14h50" stroke="var(--on)" /><path d="M146 14h50" stroke="var(--off)" stroke-dasharray="6 9" />
+      <circle cx="14" cy="14" r="9" stroke="var(--on)" /><circle cx="84" cy="14" r="9" stroke="var(--on)" /><circle cx="136" cy="14" r="9" stroke="var(--off)" /><circle cx="206" cy="14" r="9" stroke="var(--off)" />
+    </svg>
+    <h1></h1>
+    <p></p>
+    <a></a>
+  </main>
+  <script>
+    const q = new URLSearchParams(location.search);
+    const [title, hint, again] = {
+      uz: ['Internetga ulanib bo‘lmadi', 'Aloqani tekshiring. Internet qaytishi bilan dastur o‘zi davom etadi.', 'Qayta urinish'],
+      ru: ['Нет связи с интернетом', 'Проверьте подключение. Как только связь вернётся, программа продолжит сама.', 'Попробовать ещё раз'],
+      en: ['No internet connection', 'Check your connection. The program goes on by itself as soon as it is back.', 'Try again'],
+    }[q.get('lang')] ?? [];
+    document.documentElement.lang = q.get('lang') ?? 'uz';
+    document.querySelector('h1').textContent = title ?? 'Atlant Apply';
+    document.querySelector('p').textContent = hint ?? '';
+    const link = document.querySelector('a');
+    const to = q.get('to');
+    if (to?.startsWith('http')) {
+      link.href = to;
+      link.textContent = again;
+      window.addEventListener('online', () => link.click());
+      // The network may be there while the site is not: ask again now and then.
+      setTimeout(() => link.click(), 30_000);
+    } else link.remove();
+  </script>
+</html>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="paper_light">#FFFFFF</color>
+    <color name="paper_dark">#0D1540</color>
+    <color name="paper">@color/paper_light</color>
+    <color name="icon_back">#1C2F8F</color>
+</resources>

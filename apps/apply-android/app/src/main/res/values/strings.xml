@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Atlant Apply</string>
+    <string name="site_host" translatable="false">apply.braimov2002.workers.dev</string>
+    <string name="site_url" translatable="false">https://apply.braimov2002.workers.dev/</string>
+    <string name="files_authority" translatable="false">uz.atlant.apply.files</string>
+    <string name="asset_statements" translatable="false">[{\"relation\": [\"delegate_permission/common.handle_all_urls\"], \"target\": {\"namespace\": \"web\", \"site\": \"https://apply.braimov2002.workers.dev\"}}]</string>
+    <string name="share_target" translatable="false">{\"action\": \"https://apply.braimov2002.workers.dev/share\", \"method\": \"POST\", \"enctype\": \"multipart/form-data\", \"params\": {\"files\": [{\"name\": \"files\", \"accept\": [\"application/pdf\", \"image/*\"]}]}}</string>
+    <string name="apps">Arizalar</string>
+    <string name="docs">Hujjatlar</string>
+    <string name="universities">Universitetlar</string>
+</resources>

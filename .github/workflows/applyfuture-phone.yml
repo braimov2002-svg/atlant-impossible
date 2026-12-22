@@ -80,6 +80,7 @@ jobs:
         run: |
           adb install -r apps/applyfuture-mobile/android/app/build/outputs/apk/debug/app-debug.apk
           node apps/applyfuture-mobile/test/phone.mjs android --shots shots
+        timeout-minutes: 32
       - name: What was on the screens
         if: always()
         run: |
@@ -144,6 +145,7 @@ jobs:
           (xcodebuild test -project apps/applyfuture-mobile/test/ios/Finger.xcodeproj -scheme Finger -destination "id=$PHONE" -derivedDataPath "$RUNNER_TEMP/finger" CODE_SIGN_IDENTITY=- > finger.log 2>&1 &)
           xcrun simctl spawn "$PHONE" log stream --level debug --predicate 'process == "App"' > app.log 2>&1 &
           node apps/applyfuture-mobile/test/phone.mjs ios --shots shots || { tail -30 finger.log; exit 1; }
+        timeout-minutes: 32
       - name: What was on the screens
         if: always()
         run: node apps/applyfuture-mobile/test/pictures.mjs shots

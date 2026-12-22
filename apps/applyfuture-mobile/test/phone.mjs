@@ -6,7 +6,7 @@
 // Between the app and the server stands a desk on port 8790. It passes everything on, shows the pages of the site to the phone's
 // browser, and gives out the work: test/inside.js does it on the pages, a finger on what the phone itself puts over them.
 import { execFile } from 'node:child_process';
-import { createReadStream, existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { appendFileSync, createReadStream, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { createServer, request } from 'node:http';
 import { extname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -316,19 +316,24 @@ const steps = {
 let failed = 0;
 const names = Object.keys(steps);
 const end = Date.now() + 25 * 60_000;
+// The log of a machine that is given up is lost; what was seen until then is written down at once.
+const told = (line) => {
+  console.log(line);
+  appendFileSync(join(SHOTS, 'steps.txt'), `${line}\n`);
+};
 for (const [name, step] of Object.entries(steps)) {
   // A machine for this is waited for by others too: where the app does not even open, or everything takes for ever, there is nothing more to learn.
   if ((failed && name === names[1]) || Date.now() > end) {
     failed = names.length - names.indexOf(name) + failed;
-    console.log(`✗ given up before «${name}»`);
+    told(`✗ given up before «${name}»`);
     break;
   }
   try {
     const why = await step();
-    console.log(why ? `– ${name}: ${why}` : `✓ ${name}`);
+    told(why ? `– ${name}: ${why}` : `✓ ${name}`);
   } catch (e) {
     failed++;
-    console.log(`✗ ${name}\n  ${e.stack}`);
+    told(`✗ ${name}\n  ${e.stack}`);
     await shot('failed').catch(() => {});
   }
 }

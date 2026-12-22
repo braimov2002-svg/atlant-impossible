@@ -1,0 +1,49 @@
+name: Apply browser walks
+
+# Starts Atlant Apply with invented people and walks through it in a real browser the way
+# a person does, on phone and on desktop size (apps/apply/test/browser). The rules and the
+# server are tested in CI.
+
+on:
+  push:
+    branches: [main, 'claude/**']
+    paths: ['apps/apply/**', '.github/workflows/apply-check.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: apply-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  walks:
+    name: Walks on ${{ matrix.size }} size
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        size: [phone, desktop]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      - name: Start the app with invented people
+        run: |
+          node apps/apply/scripts/demo.mjs --port 8790 --web 5174 --dir "$RUNNER_TEMP/demo" --fresh > demo.log 2>&1 &
+          timeout 240 bash -c 'until grep -q READY demo.log; do sleep 2; done' || { cat demo.log; exit 1; }
+      - run: node apps/apply/test/browser/run.mjs --web 5174 --size ${{ matrix.size }} --jobs 3 --shots failed
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: failed-${{ matrix.size }}
+          path: |
+            failed
+            demo.log
+          retention-days: 7

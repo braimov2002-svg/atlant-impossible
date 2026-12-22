@@ -1,6 +1,6 @@
 // Institutions students looked for and did not find: the most wanted on top, entered into the catalog from here, answered once for all who asked.
 import { useState, type ReactNode } from 'react';
-import { COUNTRIES } from '../../shared/names';
+import { isCountry } from '../../shared/names';
 import type { DataCountry, DataPlace, UniRequest } from '../../shared/types';
 import { useMe } from '../context';
 import { useGet } from '../data';
@@ -87,7 +87,7 @@ const whereOf = (list: UniRequest[]) => list.find((r) => r.country)?.country ?? 
 function Where({ country }: { country: string }) {
   const { f } = useWords();
   if (!country) return null;
-  return <span className="dl-land">{Object.hasOwn(COUNTRIES, country) ? <><Flag country={country} />{f.country(country)}</> : country}</span>;
+  return <span className="dl-land">{isCountry(country) ? <><Flag country={country} />{f.country(country)}</> : country}</span>;
 }
 
 function Waiting({ wish, land, onAdd, onAnswer }: { wish: Wish; land: DataCountry | undefined; onAdd: (() => void) | undefined; onAnswer: () => void }) {
@@ -109,7 +109,7 @@ function Waiting({ wish, land, onAdd, onAnswer }: { wish: Wish; land: DataCountr
         {here && (here.active
           ? <Mark tone="ok" icon="check-circle"><Link className="link" to={`/u/${here.slug}`}>{t('dl_w_here')}</Link></Mark>
           : <Mark tone="warn" icon="eye-slash">{t('dl_w_entered')}</Mark>)}
-        {nowhere && <p className="muted">{t('dl_w_nowhere')} {admin ? <Link className="link" to={`/staff/data${Object.hasOwn(COUNTRIES, country) ? `?add=${country}` : ''}`}>{t('dl_add_country')}</Link> : t('dl_ask_admin')}</p>}
+        {nowhere && <p className="muted">{t('dl_w_nowhere')} {admin ? <Link className="link nowrap" to={`/staff/data${isCountry(country) ? `?add=${country}` : ''}`}>{t('dl_add_country')}</Link> : t('dl_ask_admin')}</p>}
       </div>
       <ul className="dl-who">
         {some.map((r) => (
@@ -123,7 +123,7 @@ function Waiting({ wish, land, onAdd, onAnswer }: { wish: Wish; land: DataCountr
       <div className="dl-acts">
         {!here ? !nowhere && onAdd && <Btn kind="soft" size="s" icon="plus" aria-label={`${t('dl_w_add')}: ${name}`} onClick={onAdd}>{t('dl_w_add')}</Btn>
           : !here.active && <Btn kind="soft" size="s" to={deskOf(here.id)} aria-label={`${t('dl_w_open')}: ${name}`}>{t('dl_w_open')}</Btn>}
-        <Btn kind={here?.active ? 'soft' : 'line'} size="s" className="dl-reply" aria-label={`${t('dl_w_answer')}: ${name}`} onClick={onAnswer}>{t('dl_w_answer')}</Btn>
+        <Btn kind={here?.active || nowhere ? 'soft' : 'quiet'} size="s" className="dl-reply" aria-label={`${t('dl_w_answer')}: ${name}`} onClick={onAnswer}>{t('dl_w_answer')}</Btn>
       </div>
     </li>
   );

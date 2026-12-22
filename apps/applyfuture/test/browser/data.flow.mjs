@@ -1,0 +1,446 @@
+// One institution on the desk, from its draft file to the visitor who finds it: /staff/data/import and /staff/data/u/:id.
+// Each walk brings in an institution of its own and deletes it at the end.
+import { readFileSync } from 'node:fs';
+import { demoFiles } from '../../scripts/invent.mjs';
+
+const PRICE = 'Tuition 3100000 KRW per semester';
+const copy = (x) => JSON.parse(JSON.stringify(x));
+/** The invented college once more, under a name nobody else has. */
+const college = () => {
+  const word = Math.random().toString(36).replace(/[^a-z]/g, '').slice(0, 7).padEnd(7, 'q');
+  const like = demoFiles().find((f) => f.slug === 'demo-haedong');
+  return { ...JSON.parse(JSON.stringify(like).replaceAll('demo-haedong', `demo-yol-${word}`)), name: `DEMO ${word[0].toUpperCase()}${word.slice(1)}`, aliases: [] };
+};
+/** One of our staff, in English. The official pages do not exist: a new tab opens on an empty one. */
+const member = async (t, role) => {
+  const p = await t.member(role, 'en');
+  await p.ctx.route(/^https:\/\/[^/]+\.example\//, (r) => r.fulfill({ contentType: 'text/html', body: '<title>.</title>' }));
+  return p;
+};
+/** Files put into the page as [name, what is in it]. */
+const chooses = (p, ...files) =>
+  p.page.locator('input[type=file]').setInputFiles(files.map(([name, x]) => ({ name, mimeType: 'application/json', buffer: Buffer.from(typeof x === 'string' ? x : JSON.stringify(x)) })));
+const card = (p, words) => p.page.locator('.da-card').filter({ hasText: words }).first();
+const press = (p, words, label) => card(p, words).getByRole('button', { name: label, exact: true }).click();
+/** Waits until this card says this. */
+const says = (p, words, text) => card(p, words).getByText(text).first().waitFor();
+/** Opens the official page in its own tab, and comes back. */
+const looks = async (p) => {
+  const [tab] = await Promise.all([p.ctx.waitForEvent('page'), p.page.getByRole('link', { name: 'Open the page' }).first().click()]);
+  await tab.close();
+  await p.sees(/^You opened it/);
+};
+/** The answer in a sheet or a question. */
+const answers = (p, label) => p.page.getByRole('dialog').last().getByRole('button', { name: label, exact: true }).click();
+const gone = (p) => p.page.locator('dialog[open]').waitFor({ state: 'detached' });
+/** The number loses its spaces when one comes to it: only then is it replaced. */
+const price = async (p, n) => {
+  const field = p.page.getByLabel('Price, from');
+  await field.focus();
+  await field.fill(n);
+};
+const focused = (p, css) => p.page.waitForFunction((x) => document.activeElement?.matches(x), css);
+const enters = async (p, file) => {
+  const { id, problems } = await p.api('POST', '/data/import', { file, by: 'ai' });
+  if (problems.length) throw new Error(`the file is refused: ${problems}`);
+  return id;
+};
+const read = (p, id) => p.api('GET', `/data/institutions/${id}`);
+const facts = async (p, id) => {
+  const x = await read(p, id);
+  return [...x.accreditations, ...x.programs.flatMap((y) => [y, ...y.facts])];
+};
+/** Confirms everything the way the screen does it, without the screen. */
+const confirms = async (p, id, leave = () => false) => {
+  const all = (await facts(p, id)).filter((x) => x.state === 'draft' && !leave(x));
+  for (const s of new Set(all.map((x) => x.source_id))) await p.api('POST', `/data/sources/${s}/open`);
+  const { refused } = await p.api('POST', '/data/confirm', { facts: all.map((x) => ({ table: x.table, id: x.id, was: x.updated_at })) });
+  if (refused.length) throw new Error(`not confirmed: ${JSON.stringify(refused)}`);
+};
+/** One that students see: compared, but for what is left, and published. `a` deletes it at the end. */
+const stands = async (t, leave) => {
+  const a = await member(t, 'admin');
+  const file = college();
+  const id = await enters(a, file);
+  await confirms(a, id, leave);
+  await a.api('POST', `/data/institutions/${id}/state`, { state: 'published' });
+  return { a, id, file };
+};
+const long = (fn, seconds) => Object.assign(fn, { limit: seconds * 1000 });
+const flat = (s) => s.replace(/\u00a0/g, ' ').replace(/\s+/g, ' ').trim();
+
+export default {
+  'a file comes in, is compared with its pages, published and found; a newer one proposes a change': long(async (t) => {
+    const file = college();
+    const p = await member(t, 'staff');
+    await p.open('/staff/data/import');
+    await chooses(p, ['college.json', file]);
+    await p.sees('Not in the catalog yet');
+    t.check((await p.page.locator('.di-file .facts').innerText()).replace(/\s+/g, ' ').startsWith('Facts 25'), 'the page does not say how much is in the file');
+    await p.press('Import as drafts');
+    await p.sees('Imported, all of it as drafts');
+    await p.press('Compare with the pages');
+    await p.at(/^\/staff\/data\/u\/\d+$/);
+    await p.ready();
+    const id = Number(p.page.url().split('/').at(-1));
+    await p.sees('Students do not see it.');
+    await p.sees('25 facts to compare');
+
+    // Nobody outside finds any of it.
+    t.allow(/^404 GET \/api\/catalog\//);
+    const g = await t.guest('en');
+    const search = `/study?q=${encodeURIComponent(file.name)}`;
+    await g.open(search);
+    await g.sees(/^Nothing found for/);
+    await g.open(`/u/${file.slug}`);
+    t.check(!(await g.page.getByText('Global Hospitality').count()), 'a draft can be read at its address');
+
+    // Before the page was opened nothing can be confirmed, and the head says so.
+    if (t.phone) await p.press(/^International admission/);
+    await p.sees('To confirm anything, open the page first and compare');
+    t.check(await card(p, PRICE).getByRole('button', { name: 'Confirm', exact: true }).isDisabled(), 'one can confirm without having opened the page');
+    await looks(p);
+    // One value is wrong, one the page does not say at all, the others are right.
+    await press(p, PRICE, 'Correct');
+    await price(p, '3,200,000');
+    await answers(p, 'Save and confirm');
+    await gone(p);
+    await says(p, PRICE, '3,200,000 KRW a semester');
+    await says(p, PRICE, /^Confirmed on/);
+    await press(p, 'Application fee', 'The page does not say');
+    await says(p, 'Application fee', /^The page does not say, checked on/);
+    await p.page.getByRole('checkbox', { name: 'Tick all' }).check();
+    await p.press(/^Confirm \d+ ticked$/);
+    await p.sees('This page is done');
+    await p.press('Next page');
+    await p.page.getByRole('heading', { name: /^DEMO register/ }).waitFor();
+    await looks(p);
+    await press(p, 'DEMO Ministry of Education', 'Confirm');
+    await p.sees('All pages are compared');
+    await p.sees('Everything it needs is confirmed. An administrator publishes it.');
+    const states = (await facts(p, id)).map((x) => x.state);
+    t.check(states.filter((x) => x === 'confirmed').length === 23 && states.filter((x) => x === 'unknown').length === 2, `the server has it as ${states}`);
+
+    const a = await member(t, 'admin');
+    await a.open(`/staff/data/u/${id}`);
+    await a.press('Publish');
+    await a.sees(`Publish ${file.name}?`);
+    await a.sees(/^Students find it right away\. 2 programmes still have points that read “not determined”\.$/);
+    await answers(a, 'Publish');
+    await a.sees(/^Students see it\./);
+
+    // A visitor who has answered the questions finds it, with the letter their answers earn.
+    const v = await t.guest('en');
+    await v.open('/login');
+    await v.page.evaluate((x) => localStorage.setItem('apply_guest', JSON.stringify(x)), t.profileOf('KARIMOVA', 'MALIKA'));
+    await v.open(search);
+    const found = v.page.locator('.fr').filter({ hasText: 'Global Hospitality' });
+    await found.getByText('You can apply now').waitFor();
+    t.check(flat(await found.locator('.fr-title').innerText()) === file.name, 'somebody else is found');
+    await found.locator('.fr-title').click();
+    await v.at(`/u/${file.slug}/bachelor-hospitality`);
+    await v.ready();
+    const page = async (who) => flat(await who.page.locator('main').innerText());
+    t.check(/3,200,000/.test(await page(v)) && !/3,100,000/.test(await page(v)), 'the corrected price is not the one that is read');
+
+    // The page says another price now: what is confirmed stays until somebody has compared the new one.
+    const newer = copy(file);
+    Object.assign(newer.programs[0].tuition_fees[0], { amount_min: 3_300_000, quote: 'Tuition 3300000 KRW per semester' });
+    await p.open('/staff/data/import');
+    await chooses(p, ['newer.json', newer]);
+    await p.sees(/^In the catalog already\./);
+    await p.press('Import as drafts');
+    await p.sees('Imported, all of it as drafts');
+    const came = flat(await p.page.locator('.di-file .banner .facts').innerText());
+    t.check(came === 'Added 1 Different from what was there 1 Unchanged 22 Left alone: changed or deleted by a colleague 2', `it came in as: ${came}`);
+    await p.press('Compare with the pages');
+    await p.at(`/staff/data/u/${id}`);
+    await p.ready();
+    if (t.phone) await p.press(/^International admission/);
+    const change = 'Tuition 3300000 KRW per semester';
+    await says(p, change, 'Change not confirmed yet');
+    const [from, to] = [await card(p, change).locator('.da-changes del').first().innerText(), await card(p, change).locator('.da-changes ins').first().innerText()];
+    t.check(from === '3,200,000' && to === '3,300,000', `the card says that ${from} becomes ${to}`);
+    await v.page.reload();
+    await v.ready();
+    t.check(/3,200,000/.test(await page(v)) && !/3,300,000/.test(await page(v)), 'students read what nobody has confirmed');
+
+    // Two moderators have it before them, and one is quicker.
+    const o = await member(t, 'other');
+    await o.open(`/staff/data/u/${id}`);
+    if (t.phone) await o.press(/^International admission/);
+    await looks(o);
+    await press(p, change, 'Confirm');
+    await says(p, change, /^Confirmed on/);
+    await press(o, change, 'Confirm');
+    await o.sees('A colleague has confirmed or deleted it in the meantime.');
+    await says(o, change, /^Confirmed on/);
+    await v.page.reload();
+    await v.ready();
+    t.check(/3,300,000/.test(await page(v)), 'the new price does not reach the students');
+
+    // Away with it, and with it the page a visitor still has open.
+    await a.open(`/staff/data/u/${id}?view=general`);
+    await a.press('Delete the institution');
+    await a.sees(`Delete ${file.name} for good?`);
+    await answers(a, 'Delete the institution');
+    await a.at('/staff/data/KR');
+    await a.sees(`${file.name} is deleted`);
+    await g.open(search);
+    await g.sees(/^Nothing found for/);
+  }, 260),
+
+  'a file with mistakes says in words what to correct, and the corrected one takes its place': async (t) => {
+    const file = college();
+    const wrong = { ...copy(file), colour: 'blue' };
+    delete wrong.programs[0].tuition_fees[0].currency;
+    wrong.programs[1].language_routes = [];
+    const p = await member(t, 'staff');
+    await p.open('/staff/data/import');
+    await chooses(p, ['college.json', wrong], ['cut-off.json', '{"slug": "demo-'], ['list.json', { universities: [] }], ['country.json', { country: 'AQ', sources: {}, country_visa_rules: [] }]);
+    await p.sees('This file cannot be imported yet: 3 problems');
+    await p.sees('Global Hospitality: Fee, row 1');
+    await p.sees('Currency: Choose the currency.');
+    await p.sees(/^Proof of language: At least one is needed\./);
+    await p.sees('colour: There is no such field.');
+    await p.sees('This is not JSON, or the file is cut off. Save it again and choose it anew.');
+    await p.sees('This is not a file of the catalog.');
+    await p.sees(/This country is not in the catalog yet/);
+    t.check(!(await p.page.getByRole('button', { name: /^Import/ }).count()), 'a file with mistakes can be imported');
+    await p.press('Copy the list of problems');
+    const list = await p.page.evaluate(() => navigator.clipboard.readText());
+    t.check(list.split('\n').sort().join() === 'colour:unknown,programs.0.tuition_fees.0.currency:required,programs.1.language_routes:required', `copied: ${list}`);
+
+    await chooses(p, ['college.json', file]);
+    await p.page.getByText('3 problems').waitFor({ state: 'detached' });
+    for (const x of ['cut-off', 'list', 'country']) await p.press(`Leave this file out: ${x}.json`);
+    t.check((await p.page.locator('.di-file').count()) === 1, 'more is left than the corrected file');
+    await p.press('Import as drafts');
+    await p.sees('Imported, all of it as drafts');
+    // The button is gone; whoever hears the page goes on where the result stands.
+    await focused(p, '.di-file');
+    await p.press('Compare with the pages');
+    await p.sees('25 facts to compare');
+    await (await t.member('admin')).api('DELETE', `/data/institutions/${p.page.url().split('/').at(-1)}`);
+  },
+
+  'the visa rules of a country come in the same way': async (t) => {
+    const { slug } = college();
+    const rule = { source: 'visa', kind: 'document', citizenship: 'UZ', levels: ['phd'], note: { uz: `Hujjat ${slug}`, ru: `Документ ${slug}`, en: `A paper ${slug}` }, quote: 'One more paper is needed' };
+    const file = { country: 'KR', sources: { visa: { url: `https://${slug}.example/visa`, title: `Visa ${slug}`, kind: 'official', lang: 'en', seen_at: '2026-12-01' } }, country_visa_rules: [rule, { ...rule, quote: '' }] };
+    const p = await member(t, 'staff');
+    await p.open('/staff/data/import');
+    await chooses(p, ['country.json', file]);
+    await p.sees('South Korea');
+    await p.sees('This file cannot be imported yet: 1 problem');
+    await p.sees('Visa rule, row 2');
+    await chooses(p, ['country.json', { ...file, country_visa_rules: [rule] }]);
+    await p.press('Import as drafts');
+    await p.sees('Imported, all of it as drafts');
+    await p.press('Go to the country');
+    await p.at(/^\/staff\/data\/KR\?part=visa$/);
+    await p.sees(`Visa ${slug}`);
+    // The country is everybody's: it is left as it was.
+    const mine = async () => {
+      const { sources, visa } = await p.api('GET', '/data/countries/KR');
+      const page = sources.find((s) => s.url.includes(slug));
+      return { page, rules: visa.filter((x) => x.source_id === page?.id) };
+    };
+    const { page, rules } = await mine();
+    t.check(rules.length === 1 && rules[0].state === 'draft', `added: ${rules.map((x) => x.state)}`);
+    await p.api('DELETE', `/data/facts/country_visa_rules/${rules[0].id}`, { was: rules[0].updated_at });
+    await p.api('DELETE', `/data/sources/${page.id}`);
+    t.check(!(await mine()).page, 'the page of the walk is still there');
+  },
+
+  'of a programme taken from many pages the first are shown, and no fact is left without its way': async (t) => {
+    const file = college();
+    // Each of these is from a page of its own.
+    ['admission_requirements', 'language_routes', 'required_documents'].flatMap((k) => file.programs[0][k]).forEach((x, n) => {
+      x.source = `part${n}`;
+      file.sources[x.source] = { ...file.sources.guide, url: `${file.sources.guide.url}/${n}`, title: `Part ${n + 1}` };
+    });
+    const p = await member(t, 'staff');
+    const id = await enters(p, file);
+    await p.open(`/staff/data/u/${id}?view=programs`);
+    if (t.phone) await p.press(/^Global Hospitality/);
+    const more = p.page.getByRole('button', { name: /^Show \d+ more pages$/ });
+    await more.waitFor();
+    const shown = () => p.page.locator('.di-open > li:visible').count();
+    t.check((await shown()) === 3, `${await shown()} pages stand above the facts`);
+    const unsaid = () => p.page.locator('.da-card').filter({ hasText: 'Open the page first' }).count();
+    t.check((await unsaid()) > 0, 'a fact whose page is out of sight does not say why it cannot be confirmed');
+    await more.click();
+    t.check((await shown()) > 4 && !(await unsaid()), 'the other pages do not come out');
+    await (await t.member('admin')).api('DELETE', `/data/institutions/${id}`);
+  },
+
+  'by programme one reads what students read, sees what is open, and adds what is missing': async (t) => {
+    const { a, id, file } = await stands(t, (x) => x.row.quote === PRICE);
+    const p = await member(t, 'staff');
+    await p.open(`/staff/data/u/${id}?view=programs`);
+    if (t.phone) await p.press(/^Global Hospitality/);
+    await p.sees('Students read “not determined” for the tuition fee.');
+    await looks(p);
+    await press(p, PRICE, 'Confirm');
+    await p.sees('Students read everything they need about this programme.');
+    // What is added here belongs to this programme.
+    await p.press('Add: Document');
+    const form = p.page.locator('.da-form');
+    await form.getByLabel('Document', { exact: true }).selectOption({ label: 'Recommendation letter' });
+    await p.type(/^Words of the page/, 'A letter of recommendation');
+    await answers(p, 'Save and confirm');
+    await gone(p);
+    await says(p, 'Recommendation letter', /^Confirmed on/);
+    const letters = (await read(p, id)).programs.map((x) => x.facts.filter((y) => y.row.type === 'recommendation').length);
+    t.check(letters.join() === '1,0', `the letter belongs to ${letters}`);
+    await p.press('See the programme as students do');
+    await p.at(`/u/${file.slug}/bachelor-hospitality`);
+    await p.sees('Recommendation letter');
+    await a.api('DELETE', `/data/institutions/${id}`);
+  },
+
+  'the general part is edited by two at once; its file comes back with nothing new; it is hidden and shown again': long(async (t) => {
+    const { a, id, file } = await stands(t);
+    const p = await member(t, 'staff');
+    t.allow(/^409 PATCH/);
+    const theirs = async (some) => a.api('PATCH', `/data/institutions/${id}`, { was: (await read(a, id)).updated_at, ...some });
+    await p.open(`/staff/data/u/${id}?view=general`);
+    t.check(!(await p.page.getByRole('button', { name: /^(Hide from students|Delete the institution)$/ }).count()), 'a moderator is offered to hide or delete it');
+    await p.press('Edit');
+    await p.type('City', '');
+    await answers(p, 'Save');
+    await p.sees('Fill this in.');
+    await p.type('City', 'Ulsan');
+    // Another field changed meanwhile is no reason to ask.
+    await theirs({ website: `https://${file.slug}.example/en` });
+    await answers(p, 'Save');
+    await gone(p);
+    await p.sees('Ulsan');
+    t.check((await read(p, id)).website.endsWith('/en'), 'what the colleague wrote is lost');
+    // The same one is.
+    await p.press('Edit');
+    await p.type('City', 'Daegu');
+    await theirs({ city: 'Gwangju' });
+    await answers(p, 'Save');
+    await p.sees('Somebody changed this while you were writing');
+    await p.press('Keep mine');
+    await answers(p, 'Save');
+    await gone(p);
+    t.check((await read(p, id)).place.city === 'Daegu', 'mine was not saved');
+
+    const [saved] = await Promise.all([p.page.waitForEvent('download'), p.press('Download the file')]);
+    const out = JSON.parse(readFileSync(await saved.path(), 'utf8'));
+    t.check(out.slug === file.slug && out.city === 'Daegu' && out.programs.length === 2, 'the file is about something else');
+    await p.press('Import a newer file');
+    await p.at('/staff/data/import');
+    await chooses(p, [`${file.slug}.json`, out]);
+    await p.press('Import as drafts');
+    await p.sees('Nothing new: everything in the file is in the catalog already');
+    await p.press('Go to the institution');
+    await p.at(`/staff/data/u/${id}`);
+    await p.press('General');
+    await p.press('See the history');
+    await p.at(new RegExp(`^/staff/data/log\\?institution=${id}$`));
+
+    await a.open(`/staff/data/u/${id}`);
+    await a.press('Hide from students');
+    await a.sees(`Hide ${file.name} from students?`);
+    await answers(a, 'Hide from students');
+    await a.sees('Students do not see it.');
+    const g = await t.guest('en');
+    await g.open(`/study?q=${encodeURIComponent(file.name)}`);
+    await g.sees(/^Nothing found for/);
+    await a.press('Show to students again');
+    await answers(a, 'Show to students again');
+    await a.sees(/^Students see it\./);
+    await a.api('DELETE', `/data/institutions/${id}`);
+  }, 150),
+
+  'what a student and a visitor say is wrong is answered beside the facts': async (t) => {
+    const { a, id, file } = await stands(t);
+    const says = (who, part, text) => who.api('POST', '/catalog/reports', { university: file.slug, program: 'bachelor-hospitality', part, text });
+    const s = await t.student({ name: 'Malika Karimova', lang: 'en' });
+    await says(s, 'price', 'The page shows another price now.');
+    await says(await t.guest('en'), 'papers', 'They ask for a copy of the passport only.');
+    const p = await member(t, 'staff');
+    await p.open(`/staff/data/u/${id}`);
+    await p.press(/^Reports/);
+    const about = (words) => p.page.locator('.di-report').filter({ hasText: words });
+    const first = about('The page shows another price now.');
+    // What is written about it stands there too, and can be corrected on the spot.
+    await first.getByText('3,100,000 KRW a semester').first().waitFor();
+    await first.getByRole('button', { name: 'Send the answer' }).click();
+    await first.getByText('Write the answer.').waitFor();
+    await first.getByText('It is right as it stands', { exact: true }).click();
+    await first.getByLabel('Answer').fill('The price is for the autumn, it has not changed.');
+    await first.getByRole('button', { name: 'Send the answer' }).click();
+    await p.sees('The answer is sent');
+    await first.waitFor({ state: 'detached' });
+    // Somebody without an account cannot be answered: what is written stays among us. And a colleague may be quicker.
+    const other = about('They ask for a copy of the passport only.');
+    await other.getByText('A guest cannot be answered, so only our staff read this.').waitFor();
+    await other.getByText('We have corrected it', { exact: true }).click();
+    await other.getByLabel('Note for our staff').fill('Corrected.');
+    const [{ id: report }] = (await read(a, id)).reports;
+    await a.api('POST', `/data/reports/${report}`, { state: 'right', answer: 'It is the page of last year.' });
+    t.allow(/^409 POST \/api\/data\/reports/);
+    await other.getByRole('button', { name: 'Close the report' }).click();
+    await p.sees('A colleague has answered this report already');
+    await p.sees('No report waits for an answer');
+    await a.api('DELETE', `/data/institutions/${id}`);
+  },
+
+  'the keyboard alone leads through a page and on to the next': async (t) => {
+    if (t.phone) return;
+    const p = await member(t, 'staff');
+    const file = college();
+    const id = await enters(p, file);
+    await p.open(`/staff/data/u/${id}`);
+    const key = (k) => p.page.keyboard.press(k);
+    const opens = async () => {
+      const [tab] = await Promise.all([p.ctx.waitForEvent('page'), key('o')]);
+      await tab.close();
+      await p.sees(/^You opened it/);
+    };
+    await p.page.getByRole('link', { name: /^International admission/ }).press('Enter');
+    await focused(p, '.di-one');
+    await opens();
+    await key('ArrowDown');
+    await focused(p, '.da-card');
+    // Row by row, until the button to the next page has the keys.
+    for (let n = 0; n < 30 && !(await p.page.evaluate(() => document.activeElement.matches('.di-after .btn'))); n++) {
+      const before = await p.page.evaluate(() => document.activeElement.dataset.card);
+      await key('c');
+      await p.page.waitForFunction((k) => document.activeElement?.dataset.card !== k, before);
+    }
+    await p.sees('This page is done');
+    await key('Enter');
+    await p.page.getByRole('heading', { name: /^DEMO register/ }).waitFor();
+    await focused(p, '.di-one');
+    await opens();
+    await key('ArrowDown');
+    await key('c');
+    await p.sees('All pages are compared');
+    t.check((await facts(p, id)).every((x) => x.state === 'confirmed'), 'something is left');
+    await (await t.member('admin')).api('DELETE', `/data/institutions/${id}`);
+  },
+
+  'an address of something that is not there, and a server that does not answer': async (t) => {
+    const p = await member(t, 'staff');
+    t.allow(/^404 GET \/api\/data\/institutions\//);
+    await p.open('/staff/data/u/99999999');
+    await p.sees('This institution is not in the catalog');
+    await p.press('To the catalog');
+    await p.at('/staff/data');
+    t.allow(/^503 GET/);
+    const id = await enters(p, college());
+    await p.page.route(`**/api/data/institutions/${id}`, (r) => r.fulfill({ status: 503, contentType: 'application/json', body: '{"error":"unavailable"}' }));
+    await p.page.goto(p.page.url().replace(/\/staff.*/, `/staff/data/u/${id}`));
+    await p.page.getByRole('button', { name: 'Try again' }).waitFor();
+    await p.page.unroute(`**/api/data/institutions/${id}`);
+    await p.press('Try again');
+    await p.sees('25 facts to compare');
+    await (await t.member('admin')).api('DELETE', `/data/institutions/${id}`);
+  },
+};

@@ -319,6 +319,8 @@ export interface DataReport {
   id: number;
   institution: { id: number; slug: string; name: string };
   program: string;
+  /** null: it is about the whole institution, or the programme was deleted later. */
+  program_name: Text3 | null;
   part: ReportPart;
   text: string;
   /** null: a guest. */
@@ -341,6 +343,8 @@ export interface DataLine {
   country: Country | null;
   /** null – it is about the country, or the institution was deleted later. */
   institution: { id: number; name: string } | null;
+  /** The name of the programme a fact is about, while it is there. */
+  program: Text3 | null;
   source: { url: string; title: string } | null;
   before: FactRow | null;
   after: FactRow | null;
@@ -350,7 +354,7 @@ export interface DataLine {
  * The rest of the desk:
  * POST /data/institutions (fields of INSTITUTION_FIELDS) → { id }; PATCH /data/institutions/:id { was, …fields }
  * POST /data/institutions/:id/state { state: 'published' | 'hidden' } (admin); DELETE /data/institutions/:id (admin)
- * POST /data/sources { institution | country, url, title, kind, language } → { id }; PATCH /data/sources/:id; DELETE /data/sources/:id
+ * POST /data/sources { institution | country, url, title, kind, language } → { id }; PATCH /data/sources/:id { was: the DataSource one has seen, …fields }; DELETE /data/sources/:id
  * POST /data/sources/:id/open → { opened_at }
  * POST /data/facts/:table { parent (number of the programme or institution, code of the country), source_id, row } → { id }
  * PUT /data/facts/:table/:id { was, source_id, row } → { id }: a draft is changed, beside anything else a draft is put that may take its place
@@ -363,7 +367,10 @@ export interface DataImport {
   id: number | null;
   slug: string;
   problems: string[];
-  /** Rows put in as drafts / of those: beside a confirmed one that says something else / that were there already / left alone, because a colleague has begun to change them. */
+  /**
+   * Rows put in as drafts / that say something else than what was there: beside it (these are drafts put in, too), or in the
+   * place of what an older file had said / that were there already / left alone, because a colleague has changed or deleted them.
+   */
   added: number;
   changed: number;
   same: number;

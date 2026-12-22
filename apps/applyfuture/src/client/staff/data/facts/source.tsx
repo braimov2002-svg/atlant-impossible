@@ -143,11 +143,13 @@ export function SourceSheet({ source, onClose }: { source?: DataSource; onClose:
       if (!page) return void requestAnimationFrame(() => stopAtWrong(body.current!));
       try {
         if (source) {
-          await api('PATCH', `/data/sources/${source.id}`, page);
+          await api('PATCH', `/data/sources/${source.id}`, { was: source, ...page });
           await renew();
         } else await addSource(page);
       } catch (e) {
         if (state.take(e)) return;
+        // Somebody has corrected it meanwhile: the list behind this sheet shows how it is now.
+        if (e instanceof ApiError && e.code === 'changed') await renew();
         throw e;
       }
       toast(t('saved'), { tone: 'ok' });

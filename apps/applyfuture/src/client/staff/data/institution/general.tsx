@@ -129,7 +129,7 @@ function EditGeneral({ onClose }: { onClose: () => void }) {
   const fixed = !!x.published_at;
   return (
     <Sheet
-      title={t('correct_x', { x: x.place.name })} onClose={() => void free().then((may) => may && onClose())} tall
+      title={t('i_about')} onClose={() => void free().then((may) => may && onClose())} tall
       foot={<Btn type="submit" form="di-general" busy={busy}>{t('save')}</Btn>}
     >
       <form

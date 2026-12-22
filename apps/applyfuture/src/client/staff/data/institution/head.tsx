@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { tashkentToday } from '../../../../shared/dates';
 import { useT } from '../../../context';
 import { program } from '../../../i18n/program';
+import { Link } from '../../../router';
 import { Btn, Flag, Icon, Tag } from '../../../ui/kit';
 import { Tile } from '../../../ui/tile';
 import { AddFact, isOpen, keyOf, useDesk } from '../facts';
@@ -14,7 +15,7 @@ export function Head() {
   const { institution, facts, words: { t, f } } = useDesk();
   const kind = useT(program);
   const { admin, busy, hide } = usePublishing();
-  const { place, blocks } = institution!;
+  const { place, blocks, reports } = institution!;
   const state = stateOf(place, !blocks.includes('country'));
   const waiting = facts.filter(isOpen);
   const old = waiting.filter((x) => x.state !== 'draft').length;
@@ -30,12 +31,14 @@ export function Head() {
         <PlaceMark state={state} />
         {/* One that is published and not seen says so in its mark. */}
         {state !== 'unseen' && <p>{t(place.active ? 'i_seen' : 'i_unseen')}{place.active && place.checked_at && ` ${t('i_oldest', { day: f.day(place.checked_at) })}`}</p>}
-        <p>{!waiting.length ? t('facts_none') : old ? t('i_left_old', { n: waiting.length, m: old }) : t('facts_left', { n: waiting.length })}</p>
+        {facts.length > 0 && <p>{!waiting.length ? t('facts_none') : old ? t('i_left_old', { n: waiting.length, m: old }) : t('facts_left', { n: waiting.length })}</p>}
+        {/* On a phone their tab is out of sight. */}
+        {reports.length > 0 && <Link className="link" to={deskOf(place.id, { view: 'reports' })}>{t('i_reports_wait', { n: reports.length })}</Link>}
         {place.state === 'published' && (
           <div className="cluster">
             {/* Nobody finds anything at this address before that. */}
             {place.active && <Btn kind="line" size="s" icon="eye" to={`/u/${place.slug}`}>{t('i_as_students')}</Btn>}
-            {admin && <Btn kind="quiet" size="s" icon="eye-slash" busy={busy} onClick={() => void hide()}>{t('i_hide')}</Btn>}
+            {admin && <Btn kind="quiet" size="s" icon="eye-slash" busy={busy} onClick={() => void hide()}>{t(place.active ? 'i_hide' : 'i_unpublish')}</Btn>}
           </div>
         )}
       </div>
@@ -52,6 +55,8 @@ export function Steps() {
   const { admin, ready, busy, publish } = usePublishing();
   if (place.active) return null;
   const out = place.state === 'published';
+  /** Something it had is gone. A country that is not open yet is nothing to worry about. */
+  const lost = out && !ready;
   const day = (need: Need, k: 'checked' | 'until') => f.day(k === 'checked' ? need.fact!.checked_at : (need.fact!.row.valid_until as string));
 
   const text = (need: Need) =>
@@ -74,8 +79,8 @@ export function Steps() {
     }]),
   ];
   return (
-    <section className={out ? 'panel di-steps warn' : 'panel di-steps'} aria-labelledby="di-steps">
-      <h2 className="h3" id="di-steps">{out && <Icon name="warning/fill" size={22} />}{t(out ? 'i_lost' : 'i_before')}</h2>
+    <section className={lost ? 'panel di-steps warn' : 'panel di-steps'} aria-labelledby="di-steps">
+      <h2 className="h3" id="di-steps">{lost && <Icon name="warning/fill" size={22} />}{t(out ? 'i_lost' : 'i_before')}</h2>
       <ol className="todo">
         {steps.map((s) => (
           <li key={s.key}><div className="todo-body"><b>{s.title}</b><span className="muted">{s.text}</span>{s.way}</div></li>

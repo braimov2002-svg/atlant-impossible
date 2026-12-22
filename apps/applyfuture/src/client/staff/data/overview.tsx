@@ -76,10 +76,12 @@ function Waiting({ queue, empty }: { queue: DataDesk['queue']; empty: boolean })
 function Progress({ list }: { list: DataCountry[] }) {
   const words = useWords();
   const { t, f } = words;
+  const wide = useMedia('(min-width: 600px)');
   const all = sumOf(list);
   const lacks = allLack(list, words);
+  const copy = <CopyBtn kind={wide ? 'quiet' : 'line'} text={reportOf(list, words)}>{t('dl_copy_report')}</CopyBtn>;
   return (
-    <Section title={t('dl_far')} action={<CopyBtn text={reportOf(list, words)}>{t('dl_copy_report')}</CopyBtn>}>
+    <Section title={t('dl_far')} action={wide && copy}>
       <div className="panel dl-far">
         <div className="dl-far-in">
           <div>
@@ -99,6 +101,7 @@ function Progress({ list }: { list: DataCountry[] }) {
           </div>
         </div>
       </div>
+      {!wide && <p className="dl-copy">{copy}</p>}
     </Section>
   );
 }
@@ -167,7 +170,7 @@ function Lines({ list }: { list: DataCountry[] }) {
           <Rows label={t('dl_wave', { n: wave })}>
             {countries.map((c) => (
               <Row
-                key={c.code} to={`/staff/data/${c.code}`} lead={<Flag country={c.code} />} title={<span className="dl-title"><span>{f.text(c.name)}</span><StateMark state={c.state} /></span>}
+                key={c.code} to={`/staff/data/${c.code}`} title={<span className="dl-title"><span className="dl-name"><Flag country={c.code} />{f.text(c.name)}</span><StateMark state={c.state} /></span>}
                 sub={!isEmpty(c) && line([coverOf(c, words), c.institutions > 0 && t('dl_published_n', { n: c.published })])}
               >
                 {c.programs > 0 && <span className="row-sub">{t('dl_programs_n', { n: c.programs, m: c.confirmed })}</span>}

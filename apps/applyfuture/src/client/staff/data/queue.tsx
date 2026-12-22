@@ -48,7 +48,7 @@ export default function Queue() {
           {({ groups }) => (groups.length ? <Groups groups={groups} kind={kind} /> : (
             <Empty
               icon="check-circle" title={t(`dl_q_${kind}_none`)}
-              action={country ? <Btn kind="line" size="s" onClick={() => setQuery({ country: null })}>{t('show_all')}</Btn> : count?.[kind === 'old' ? 'drafts' : 'old'] ? <Btn kind="line" size="s" onClick={() => setQuery({ kind: kind === 'old' ? 'drafts' : 'old' })}>{t(kind === 'old' ? 'dl_q_drafts' : 'dl_q_old')}</Btn> : <Btn kind="line" size="s" to="/staff/data">{t('catalog')}</Btn>}
+              action={country ? <Btn kind="line" size="s" onClick={() => setQuery({ country: null })}>{t('show_all')}</Btn> : count?.[kind === 'old' ? 'drafts' : 'old'] ? <Btn kind="line" size="s" onClick={() => setQuery({ kind: kind === 'old' ? 'drafts' : 'old' })}>{t(kind === 'old' ? 'dl_q_drafts' : 'dl_q_old')}</Btn> : <Btn kind="line" size="s" to="/staff/data">{t('i_to_catalog')}</Btn>}
             >
               {t(`dl_q_${kind}_none_text`)}
             </Empty>

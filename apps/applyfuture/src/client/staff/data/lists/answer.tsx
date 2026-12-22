@@ -6,6 +6,7 @@ import { LANGS, type Lang } from '../../../../shared/names';
 import { findUniversities } from '../../../../shared/search';
 import type { DataCountry, DataPlace, UniRequest } from '../../../../shared/types';
 import { api, ApiError } from '../../../api';
+import { useApp } from '../../../context';
 import { invalidate, put, useAction } from '../../../data';
 import { data } from '../../../i18n/data';
 import { line } from '../../../places/words';
@@ -19,18 +20,19 @@ import { askers, requestsAt, type Wish } from './wishes';
 
 const WHY_NOT = ['dl_say_soon', 'dl_say_not_listed', 'dl_say_no_foreign', 'dl_say_not_found'] as const;
 type Ready = (typeof WHY_NOT)[number] | 'dl_say_there';
-const NAMES: Record<Lang, string> = { uz: "O'zbekcha", ru: 'Русский', en: 'English' };
+const NAMES: Record<Lang, string> = { uz: 'O‘zbekcha', ru: 'Русский', en: 'English' };
 
-/** The language most of them read the app in. */
-function langOf(requests: UniRequest[]): Lang {
-  const n = (l: Lang) => requests.filter((r) => r.student!.lang === l).length;
-  return [...LANGS].sort((a, b) => n(b) - n(a))[0];
+/** The language most of them read the app in; if no language has more of them, `mine`: that of the one who answers. */
+function langOf(requests: UniRequest[], mine: Lang): Lang {
+  const n = (l: Lang) => askers(requests.filter((r) => r.student!.lang === l));
+  return [...LANGS].sort((a, b) => n(b) - n(a) || Number(b === mine) - Number(a === mine))[0];
 }
 const Wrong = ({ children }: { children: string }) => <p className="field-error"><Icon name="warning-circle/fill" size={18} />{children}</p>;
 
 /** `places`: what is entered, of which students see the active ones. `land`: the country they asked for, if we have it. */
 export function Answer({ wish, places, land, onClose }: { wish: Wish; places: DataPlace[]; land: DataCountry | undefined; onClose: () => void }) {
   const { t, f } = useWords();
+  const { lang: mine } = useApp();
   const act = useAction();
   const [first] = wish.requests;
   const page = pageOf(useRoute().query);
@@ -55,7 +57,7 @@ export function Answer({ wish, places, land, onClose }: { wish: Wish; places: Da
   const kind = what || (found ? 'done' : '');
   const place = picked === null ? undefined : picked ? seen.find((p) => p.id === picked) : found;
   const name = (kind === 'done' && place?.name) || wish.name;
-  const shown = lang ?? langOf(wish.requests);
+  const shown = lang ?? langOf(wish.requests, mine);
   /** In the language of the student, not in that of the one who answers. */
   const sentence = (key: Ready, l = shown) => line([data[key][LANGS.indexOf(l)].replaceAll('{name}', name)]);
   const key = ready ?? (kind === 'done' && place ? 'dl_say_there' : null);

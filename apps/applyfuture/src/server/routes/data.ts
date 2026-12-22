@@ -4,7 +4,7 @@
 import { Hono } from 'hono';
 import { tashkentToday } from '../../shared/dates';
 import { cleanFact, cleanInstitution, cleanSource, columnsOf, INSTITUTION_FIELDS, spec, TABLES, toColumns, type FactRow, type FactTable, type Raw } from '../../shared/facts';
-import { CITIZENSHIPS, CURRENCIES } from '../../shared/names';
+import { CITIZENSHIPS, CURRENCIES, type Text3 } from '../../shared/names';
 import { REPORT_PARTS, type DataCountry, type DataDesk, type DataGroup, type DataLine, type DataReport, type FactRef, type FactsDone } from '../../shared/types';
 import { refreshDrafts } from '../apps';
 import { adminOnly, staffOnly } from '../auth';
@@ -116,15 +116,16 @@ const LINES = 100;
 app.get('/log', async (c) => {
   const q = (k: string) => c.req.query(k) ?? '';
   const where = [q('institution') && 'l.institution_id = ?', q('country') && 'l.country = ?', q('before') && 'l.id < ?'].filter(Boolean).join(' AND ');
-  const rows = await all<Omit<DataLine, 'source' | 'institution' | 'before' | 'after'> & { institution_id: number | null; institution: string | null; url: string | null; title: string | null; before: string | null; after: string | null }>(
+  const rows = await all<Omit<DataLine, 'source' | 'institution' | 'program' | 'before' | 'after'> & { institution_id: number | null; institution: string | null; program: string | null; url: string | null; title: string | null; before: string | null; after: string | null }>(
     c.env.DB,
-    `SELECT l.id, l.at, u.name AS "by", l.action, l.table_name AS "table", l.row_id, l.country, i.id AS institution_id, i.name AS institution, l.note, ${['before', 'after'].map((k) => `CASE WHEN length(l.${k}) < 20000 THEN l.${k} END AS ${k}`).join(', ')}, s.url, s.title
-       FROM verification_log l LEFT JOIN users u ON u.id = l.user_id LEFT JOIN institutions i ON i.id = l.institution_id LEFT JOIN sources s ON s.id = l.source_id ${where && `WHERE ${where}`} ORDER BY l.id DESC LIMIT ${LINES + 1}`,
+    `SELECT l.id, l.at, u.name AS "by", l.action, l.table_name AS "table", l.row_id, l.country, i.id AS institution_id, i.name AS institution, p.name AS program, l.note, ${['before', 'after'].map((k) => `CASE WHEN length(l.${k}) < 20000 THEN l.${k} END AS ${k}`).join(', ')}, s.url, s.title
+       FROM verification_log l LEFT JOIN users u ON u.id = l.user_id LEFT JOIN institutions i ON i.id = l.institution_id LEFT JOIN sources s ON s.id = l.source_id
+         LEFT JOIN programs p ON p.institution_id = l.institution_id AND p.code = l.note AND p.replaces_id IS NULL ${where && `WHERE ${where}`} ORDER BY l.id DESC LIMIT ${LINES + 1}`,
     ...[q('institution') && idOf(q('institution')), q('country'), q('before') && idOf(q('before'))].filter(Boolean) as P[],
   );
   return c.json({
-    lines: rows.slice(0, LINES).map(({ institution_id, institution, url, title, before, after, ...r }): DataLine => ({
-      ...r, institution: institution_id ? { id: institution_id, name: institution ?? '' } : null, source: url ? { url, title: title ?? '' } : null, before: parse<FactRow | null>(before, null), after: parse<FactRow | null>(after, null),
+    lines: rows.slice(0, LINES).map(({ institution_id, institution, program, url, title, before, after, ...r }): DataLine => ({
+      ...r, institution: institution_id ? { id: institution_id, name: institution ?? '' } : null, program: parse<Text3 | null>(program, null), source: url ? { url, title: title ?? '' } : null, before: parse<FactRow | null>(before, null), after: parse<FactRow | null>(after, null),
     })),
     more: rows.length > LINES,
   });
@@ -225,10 +226,12 @@ app.patch('/countries/:code', adminOnly, async (c) => {
 
 app.get('/institutions', async (c) => c.json({ institutions: await placesOf(c.env.DB, c.req.query('country') ?? '') }));
 
-const REPORT = `SELECT r.id, r.institution_id, i.slug, i.name, r.program_code AS program, r.part, r.text, s.name AS student, r.state, r.answer, r.answered_at, a.name AS answered_by, r.created_at
-  FROM reports r JOIN institutions i ON i.id = r.institution_id LEFT JOIN users s ON s.id = r.user_id LEFT JOIN users a ON a.id = r.answered_by`;
+const REPORT = `SELECT r.id, r.institution_id, i.slug, i.name, r.program_code AS program, p.name AS program_name, r.part, r.text, s.name AS student, r.state, r.answer, r.answered_at, a.name AS answered_by, r.created_at
+  FROM reports r JOIN institutions i ON i.id = r.institution_id LEFT JOIN users s ON s.id = r.user_id LEFT JOIN users a ON a.id = r.answered_by LEFT JOIN programs p ON p.institution_id = r.institution_id AND p.code = r.program_code AND p.replaces_id IS NULL`;
 const reportsOf = async (db: D1Database, tail: string, ...p: P[]): Promise<DataReport[]> =>
-  (await all<Omit<DataReport, 'institution'> & { institution_id: number; slug: string; name: string }>(db, `${REPORT} ${tail}`, ...p)).map(({ institution_id, slug, name, ...r }) => ({ ...r, institution: { id: institution_id, slug, name } }));
+  (await all<Omit<DataReport, 'institution' | 'program_name'> & { institution_id: number; slug: string; name: string; program_name: string | null }>(db, `${REPORT} ${tail}`, ...p)).map(
+    ({ institution_id, slug, name, program_name, ...r }) => ({ ...r, program_name: parse<Text3 | null>(program_name, null), institution: { id: institution_id, slug, name } }),
+  );
 
 app.get('/institutions/:id', async (c) => {
   const id = paramId(c);
@@ -360,10 +363,14 @@ app.post('/sources', async (c) => {
   ]);
   return c.json({ id: res.meta.last_row_id });
 });
+/** A page has no moment of its last change: here `was` is the page itself, as one has seen it. */
 app.patch('/sources/:id', async (c) => {
   const db = c.env.DB;
   const s = await needSource(c, paramId(c));
-  const row = sourceRow({ ...s, ...(await body(c)) });
+  const { was, ...b } = await body(c);
+  if (!was || typeof was !== 'object') bad('required:was');
+  if ((['url', 'title', 'kind', 'language'] as const).some((k) => ((was as Raw)[k] ?? null) !== s[k])) bad('changed', 409);
+  const row = sourceRow({ ...s, ...b });
   const other = row.url !== s.url || row.kind !== s.kind;
   // What was confirmed was compared with that very page: another page is another source.
   const used = `EXISTS (SELECT 1 FROM ${s.institution_id ? FACTS : `(SELECT source_id, state FROM country_visa_rules)`} f WHERE f.source_id = ? AND f.state <> 'draft')`;

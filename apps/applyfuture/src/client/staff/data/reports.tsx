@@ -55,11 +55,12 @@ function Open({ list }: { list: DataReport[] }) {
   );
 }
 function OfPlace({ reports }: { reports: DataReport[] }) {
+  const { t } = useWords();
   const { institution } = reports[0];
   const q = useInstitution(institution.id);
   return (
     <section className="stack g12" aria-label={institution.name}>
-      <h2 className="h2"><Link className="dl-page" to={deskOf(institution.id)}>{institution.name}</Link></h2>
+      <div className="split"><h2 className="h2">{institution.name}</h2><Link className="link" to={deskOf(institution.id)}>{t('dl_w_open')}</Link></div>
       <Show q={q} lines={6}>{(x) => <FactsDesk of={x}><div className="stack g20">{reports.map((r) => <OneReport key={r.id} report={r} />)}</div></FactsDesk>}</Show>
     </section>
   );
@@ -75,7 +76,7 @@ function Answered({ list }: { list: DataReport[] }) {
           <div className="dl-title">
             <span className="stack g4">
               <Link className="dl-page" to={deskOf(r.institution.id)}>{r.institution.name}</Link>
-              <span className="row-sub">{line([REPORT_PARTS.includes(r.part) && part(`r_${r.part}`), r.program])}</span>
+              <span className="row-sub">{line([REPORT_PARTS.includes(r.part) && part(`r_${r.part}`), r.program_name ? f.text(r.program_name) : r.program])}</span>
             </span>
             <Mark tone={r.state === 'fixed' ? 'ok' : 'off'} icon={r.state === 'fixed' ? 'check-circle' : 'check'}>{t(r.state === 'fixed' ? 'dl_r_fixed' : 'dl_r_right')}</Mark>
           </div>

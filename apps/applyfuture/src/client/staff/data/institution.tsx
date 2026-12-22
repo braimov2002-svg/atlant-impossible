@@ -5,7 +5,7 @@ import { ApiError } from '../../api';
 import { setQuery, useRoute } from '../../router';
 import { Btn, Empty, Page, Show, Tabs } from '../../ui/kit';
 import { useMedia } from '../../ui/media';
-import { FactsDesk, isOpen, useDesk, useInstitution, useWords } from './facts';
+import { FactsDesk, useDesk, useInstitution, useWords } from './facts';
 import { General } from './institution/general';
 import { Head, Steps } from './institution/head';
 import { Pages } from './institution/pages';
@@ -37,8 +37,8 @@ export default function Institution({ params }: PageProps) {
 }
 
 function Desk({ view, split, inside }: { view: View; split: boolean; inside: boolean }) {
-  const { institution, facts, words: { t } } = useDesk();
-  const { place, programs, reports } = institution!;
+  const { institution, words: { t } } = useDesk();
+  const { place, reports } = institution!;
   const part = view === 'programs' ? <Programs split={split} /> : view === 'general' ? <General /> : view === 'reports' ? <Reports /> : <Pages split={split} />;
   if (inside) return part;
   return (
@@ -48,10 +48,10 @@ function Desk({ view, split, inside }: { view: View; split: boolean; inside: boo
       <Tabs
         label={place.name} value={view} onChange={(k) => setQuery({ view: k === 'pages' ? null : k, source: null, program: null, fact: null })}
         tabs={[
-          { key: 'pages', label: t('i_by_page'), count: facts.filter(isOpen).length },
-          { key: 'programs', label: t('i_by_program'), count: programs.filter((p) => p.replaces_id === null).length },
+          { key: 'pages', label: t('i_by_page') },
+          { key: 'programs', label: t('i_by_program') },
           { key: 'general', label: t('i_general') },
-          { key: 'reports', label: t('i_reports'), count: reports.length },
+          { key: 'reports', label: t('i_reports'), count: reports.length || undefined },
         ]}
       />
       <div className={view === 'general' || view === 'reports' ? 'stack g48 di-narrow' : undefined}>{part}</div>

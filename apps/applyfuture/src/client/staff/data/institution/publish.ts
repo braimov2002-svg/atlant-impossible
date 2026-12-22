@@ -24,7 +24,7 @@ export function usePublishing() {
     run(async () => {
       try {
         await api('POST', `/data/institutions/${place.id}/state`, { state });
-        toast(t(state === 'published' ? 'i_publish_done' : 'i_hide_done'), { tone: 'ok' });
+        toast(t(state === 'published' ? 'i_publish_done' : place.active ? 'i_hide_done' : 'i_unpublish_done'), { tone: 'ok' });
       } catch (e) {
         toast(errorText(e), { tone: 'bad' });
       }
@@ -42,8 +42,14 @@ export function usePublishing() {
     ].filter(Boolean).join(' ');
     if (await confirm({ title: t(place.state === 'hidden' ? 'i_again_ask' : 'i_publish_ask', { name }), text, yes: t(place.state === 'hidden' ? 'i_again' : 'i_publish') })) await turn('published');
   };
+  /** One that is published and not seen would come back by itself: what is taken back then is the publishing. */
   const hide = async () => {
-    if (await confirm({ title: t('i_hide_ask', { name }), text: t(applications ? 'i_hide_used' : 'i_hide_text'), yes: t('i_hide') })) await turn('hidden');
+    const yes = await confirm(
+      place.active
+        ? { title: t('i_hide_ask', { name }), text: t(applications ? 'i_hide_used' : 'i_hide_text'), yes: t('i_hide') }
+        : { title: t('i_unpublish_ask', { name }), text: t('i_unpublish_text'), yes: t('i_unpublish') },
+    );
+    if (yes) await turn('hidden');
   };
   const remove = async () => {
     if (!(await confirm({ title: t('i_delete_ask', { name }), text: t('i_delete_text'), yes: t('i_delete'), danger: true }))) return;

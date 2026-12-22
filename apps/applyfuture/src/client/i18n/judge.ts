@@ -30,7 +30,11 @@ export const judge = dict({
   via_foundation: ['Avval tayyorlov yili', 'Сначала подготовительный год', 'A foundation year first'],
   // what the condition means for them, once they have applied
   then_interview: ["Arizadan keyin universitet {in} suhbat o'tkazadi.", 'После подачи университет проводит собеседование {in}.', 'After you apply, the university holds an interview {in}.'],
-  then_own_exam: ["Arizadan keyin universitet {lang} tilidan o'z imtihonini oladi.", 'После подачи университет проводит свой экзамен ({lang} язык).', 'After you apply, the university holds its own {lang} test.'],
+  then_own_exam: [
+    "Universitet {lang} tilidan o'z imtihonini oladi. Ba'zi universitetlarda u arizadan oldin bo'ladi, shuning uchun avval kunini bilib oling.",
+    'Университет проводит свой экзамен ({lang} язык). У некоторых он бывает до подачи заявки, поэтому сначала узнайте день.',
+    'The university holds its own {lang} test. At some universities it comes before the application, so find out the day first.',
+  ],
   then_conditional: [
     'Universitet shart bilan qabul qiladi: asosiy dasturdan oldin til kursi tugatiladi.',
     'Университет принимает с условием: до основной программы нужно окончить языковой курс.',

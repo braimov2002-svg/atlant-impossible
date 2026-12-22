@@ -146,7 +146,7 @@ export type TestKey = keyof typeof TESTS;
 const CEFR = ['', 'A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
 /** 'IELTS 6.5', 'TOPIK 4', 'Deutsch B2' — how a score is written. */
 export const testLabel = (test: TestKey, score: number) =>
-  test.startsWith('cefr_') ? `${TESTS[test].name.replace(' (CEFR)', '')} ${CEFR[score] ?? score}` : `${TESTS[test].name} ${score}`;
+  test.startsWith('cefr_') ? `${TESTS[test].name.replace(' (CEFR)', '')} ${CEFR[score] ?? score}` : `${TESTS[test].name} ${TESTS[test].step < 1 ? score.toFixed(1) : score}`;
 
 /**
  * Documents a university may ask for. `by: 'staff'` ones are filled in by our staff.

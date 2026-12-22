@@ -175,6 +175,11 @@ export function Facts({ items }: { items: [label: ReactNode, value: ReactNode][]
   return <dl className="facts">{items.filter(([, v]) => v !== null && v !== undefined && v !== '' && v !== false).map(([k, v], i) => <div key={i}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>;
 }
 
+/** Words that open on a press. */
+export function Fold({ title, open, children }: { title: ReactNode; open?: boolean; children: ReactNode }) {
+  return <details className="fold" open={open}><summary><span>{title}</span><Icon name="caret-down" size={18} /></summary><div className="fold-body">{children}</div></details>;
+}
+
 // --- state of things -----------------------------------------------------
 
 export const STATUS_TONE: Record<Status, Tone> = {

@@ -1,0 +1,94 @@
+// Papers in words and pictures: their names, their state, and how to get them.
+import { useEffect, useState } from 'react';
+import type { ItemState, Part } from '../../shared/checklist';
+import type { DocType, TeachLang, Text3 } from '../../shared/names';
+import { useApp, useFmt, useT, type Fmt } from '../context';
+import { dict } from '../i18n';
+import { Fold, Icon } from './kit';
+import type { IconName } from './icons';
+
+export const DOC_ICON: Record<DocType, IconName> = {
+  passport: 'identification-card', photo: 'user-focus', school_diploma: 'certificate', school_transcript: 'exam', uni_diploma: 'graduation-cap', uni_transcript: 'exam', enrollment: 'student',
+  language_cert: 'translate', motivation: 'note-pencil', recommendation: 'signature', cv: 'user', bank_statement: 'bank', sponsor_letter: 'handshake', parents_income: 'coins',
+  birth_certificate: 'baby', family_certificate: 'users-three', parents_passport: 'users', medical: 'heartbeat', criminal_record: 'gavel', portfolio: 'palette', experience: 'suitcase',
+  application_form: 'clipboard-text', consent_form: 'signature', other: 'file-text',
+};
+
+const texts = dict({
+  apostille_of: ['{doc}: apostil', '{doc}: апостиль', '{doc}: apostille'],
+  translation_of: ['{doc}: tarjimasi', '{doc}: перевод', '{doc}: translation'],
+  translation_to: ['{doc}: {langs} tiliga tarjimasi', '{doc}: перевод, {langs}', '{doc}: translation, {langs}'],
+  or: [' yoki ', ' или ', ' or '],
+  s_verified: ['Tasdiqlangan', 'Подтверждён', 'Approved'],
+  s_uploaded: ['Yuklangan', 'Загружен', 'Uploaded'],
+  s_missing: ['Yuklash kerak', 'Нужно загрузить', 'To be uploaded'],
+  s_rejected: ['Almashtirish kerak', 'Нужно заменить', 'Has to be replaced'],
+  s_expired: ["Muddati o'tgan", 'Срок истёк', 'Expired'],
+  s_optional: ['Shart emas', 'Необязательно', 'Optional'],
+  s_staff: ["Xodimimiz to'ldiradi", 'Заполнит наш сотрудник', 'Our staff fill it in'],
+  s_later: ['Keyinroq kerak bo\'ladi', 'Понадобится позже', 'Needed later'],
+  guide: ['Bu qanday hujjat, qayerdan olinadi?', 'Что это за документ и где его взять?', 'What is this and where do I get it?'],
+  guide_where: ['Qayerdan olinadi', 'Где взять', 'Where to get it'],
+  guide_tips: ["Nimaga e'tibor berish kerak", 'На что обратить внимание', 'What to watch for'],
+});
+
+interface Paper { type: DocType; part?: Part; lang?: string; langs?: TeachLang[]; title?: string }
+export function docName(f: Fmt, t: ReturnType<typeof useT<typeof texts>>, p: Paper) {
+  const doc = p.type === 'other' && p.title ? p.title : f.doc(p.type);
+  if (p.part === 'apostille') return t('apostille_of', { doc });
+  if (p.part !== 'translation') return doc;
+  const langs = (p.lang ? [p.lang as TeachLang] : (p.langs ?? [])).map((l) => f.teach(l)).join(t('or'));
+  return langs ? t('translation_to', { doc, langs }) : t('translation_of', { doc });
+}
+/** docs({ type: 'school_diploma', part: 'translation', langs: ['en', 'ko'] }) → «Attestat…: ingliz yoki koreys tiliga tarjimasi» */
+export function useDocName() {
+  const t = useT(texts);
+  const f = useFmt();
+  return (p: Paper) => docName(f, t, p);
+}
+
+const STATE: Record<ItemState, { icon: IconName; tone: string }> = {
+  verified: { icon: 'check-circle/fill', tone: 'ok' },
+  uploaded: { icon: 'check-circle', tone: 'ok' },
+  missing: { icon: 'upload-simple', tone: 'need' },
+  rejected: { icon: 'warning-circle/fill', tone: 'bad' },
+  expired: { icon: 'warning/fill', tone: 'warn' },
+  optional: { icon: 'minus', tone: 'off' },
+  staff: { icon: 'pencil-simple', tone: 'off' },
+};
+/** «Tasdiqlangan», «Almashtirish kerak» … with its own shape. `later`: a required paper that may come after sending. */
+export function DocState({ state, later }: { state: ItemState; later?: boolean }) {
+  const t = useT(texts);
+  const wait = later && state === 'missing';
+  const { icon, tone } = wait ? { icon: 'clock' as IconName, tone: 'off' } : STATE[state];
+  return <span className={`doc-state ${tone}`}><Icon name={icon} size={18} />{t(wait ? 's_later' : `s_${state}`)}</span>;
+}
+
+export interface GuideEntry { what: Text3; where: Text3; tips: Text3; sources: string[] }
+export type GuideKey = DocType | 'apostille' | 'translation' | 'scan';
+let loaded: Record<GuideKey, GuideEntry> | null = null;
+/** How to get each paper in Uzbekistan (shared/doc-guide.json); loaded when first needed. */
+export function useGuide(key: GuideKey): GuideEntry | null {
+  const [guide, set] = useState(loaded);
+  useEffect(() => {
+    if (!loaded) void import('../../shared/doc-guide.json').then((m) => set((loaded = m.default as unknown as Record<GuideKey, GuideEntry>)), () => {});
+  }, []);
+  return guide?.[key] ?? null;
+}
+/** «Bu qanday hujjat, qayerdan olinadi?» – opens on a press. */
+export function Guide({ type, part = 'main', open }: { type: DocType; part?: Part; open?: boolean }) {
+  const t = useT(texts);
+  const f = useFmt();
+  const { lang } = useApp();
+  const g = useGuide(part === 'main' ? type : part);
+  if (!g) return null;
+  return (
+    <Fold title={t('guide')} open={open}>
+      <div className="stack g12" lang={lang}>
+        <p>{f.text(g.what)}</p>
+        <div><b>{t('guide_where')}</b><p>{f.text(g.where)}</p></div>
+        <div><b>{t('guide_tips')}</b><p>{f.text(g.tips)}</p></div>
+      </div>
+    </Fold>
+  );
+}

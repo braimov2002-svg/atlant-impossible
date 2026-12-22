@@ -109,6 +109,7 @@ export const common = dict({
   month: ['Oy', 'Месяц', 'Month'],
   year: ['Yil', 'Год', 'Year'],
   time: ['Vaqt', 'Время', 'Time'],
+  minutes: ['Daqiqa', 'Минуты', 'Minutes'],
   tashkent_time: ['Toshkent vaqti', 'время ташкентское', 'Tashkent time'],
 
   per_year: ['yiliga', 'в год', 'a year'],

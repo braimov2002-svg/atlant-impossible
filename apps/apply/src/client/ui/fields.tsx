@@ -1,0 +1,84 @@
+// Fields for a number and for a moment.
+import { useEffect, useRef, useState, type InputHTMLAttributes } from 'react';
+import { isDay } from '../../shared/dates';
+import { num, useT } from '../context';
+import { common } from '../i18n/common';
+import { DateField, Field, Input, type FieldProps } from './kit';
+
+/** «6,5» and «6.5» are both understood; null while there is nothing or not a number. */
+export function NumberField({ value, onChange, whole, unit, ...rest }: FieldProps & {
+  value: number | null;
+  onChange: (n: number | null) => void;
+  /** No parts: years, money. */
+  whole?: boolean;
+  unit?: string;
+} & Pick<InputHTMLAttributes<HTMLInputElement>, 'placeholder' | 'disabled' | 'autoComplete' | 'autoFocus'>) {
+  /** What is being typed; null when the field is not in use. */
+  const [raw, setRaw] = useState<string | null>(null);
+  const shown = value === null ? '' : value >= 1000 ? num(value, 2) : String(value);
+  const type = (typed: string) => {
+    const s = typed.replace(whole ? /[^\d\s]/g : /[^\d\s.,]/g, '');
+    setRaw(s);
+    const n = Number(s.replace(/\s/g, '').replace(',', '.'));
+    onChange(s.trim() === '' || Number.isNaN(n) ? null : n);
+  };
+  return (
+    <Input
+      {...rest} unit={unit} inputMode={whole ? 'numeric' : 'decimal'} autoComplete={rest.autoComplete ?? 'off'} value={raw ?? shown} onChange={type}
+      onFocus={() => setRaw(value === null ? '' : String(value))} onBlur={() => setRaw(null)}
+    />
+  );
+}
+
+const TASHKENT = 5 * 3600_000;
+const split = (at: string) => {
+  const t = Date.parse(`${at.replace(' ', 'T')}Z`);
+  const s = Number.isNaN(t) ? '' : new Date(t + TASHKENT).toISOString();
+  return { day: s.slice(0, 10), h: s.slice(11, 13), m: s.slice(14, 16) };
+};
+const two = (n: number) => String(n).padStart(2, '0');
+
+/** A day and a time in Tashkent; the value is UTC as the server keeps it, '' until it is whole. */
+export function MomentField({ label, hint, error, optional, value, onChange }: FieldProps & { value: string; onChange: (at: string) => void }) {
+  const t = useT(common);
+  const [parts, setParts] = useState(() => split(value));
+  const sent = useRef(value);
+  useEffect(() => {
+    if (value !== sent.current) {
+      sent.current = value;
+      setParts(split(value));
+    }
+  }, [value]);
+  const change = (some: Partial<typeof parts>) => {
+    const next = { ...parts, ...some };
+    setParts(next);
+    const whole = isDay(next.day) && next.h !== '' && next.m !== '';
+    const out = whole ? new Date(Date.parse(`${next.day}T${next.h}:${next.m}:00Z`) - TASHKENT).toISOString().slice(0, 19).replace('T', ' ') : '';
+    if (out !== sent.current) {
+      sent.current = out;
+      onChange(out);
+    }
+  };
+  // A moment that does not fall on five minutes stays as it is.
+  const minutes = [...new Set([...Array.from({ length: 12 }, (_, i) => two(i * 5)), ...(parts.m ? [parts.m] : [])])].sort();
+  return (
+    <div className="moment">
+      <DateField label={label} optional={optional} value={parts.day} onChange={(day) => change({ day })} error={error} hint={hint} />
+      <Field label={<>{t('time')} <small>({t('tashkent_time')})</small></>}>
+        {(ids) => (
+          <div className="time-parts">
+            <select className="input" {...ids} value={parts.h} onChange={(e) => change({ h: e.target.value, m: parts.m || '00' })}>
+              <option value="">–</option>
+              {Array.from({ length: 24 }, (_, h) => <option key={h} value={two(h)}>{two(h)}</option>)}
+            </select>
+            <span aria-hidden="true">:</span>
+            <select className="input" aria-label={t('minutes')} value={parts.m} onChange={(e) => change({ m: e.target.value })}>
+              <option value="">–</option>
+              {minutes.map((m) => <option key={m} value={m}>{m}</option>)}
+            </select>
+          </div>
+        )}
+      </Field>
+    </div>
+  );
+}

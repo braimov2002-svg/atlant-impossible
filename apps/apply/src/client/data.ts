@@ -133,7 +133,8 @@ export function useAction() {
       running.current = false;
     }
   }, []);
-  return { ...state, run, clear: () => set({ busy: false, error: null }) };
+  const clear = useCallback(() => set({ busy: false, error: null }), []);
+  return { ...state, run, clear };
 }
 
 /** The address of the app's script, which changes with every new version. */

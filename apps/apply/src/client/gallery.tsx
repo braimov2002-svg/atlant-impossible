@@ -4,17 +4,78 @@ import { useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import type { Lang } from '../shared/names';
 import { stations, type LineInput } from '../shared/status';
+import { emptyProfile } from '../shared/profile';
+import { DEFAULT_RULES, evaluate } from '../shared/match';
+import type { Program } from '../shared/catalog';
 import { Ctx, type Theme } from './context';
+import { Chat } from './ui/chat';
+import { Checks } from './ui/checks';
+import { DocState, Guide } from './ui/docs';
+import { MomentField, NumberField } from './ui/fields';
 import { Floats, Menu, Sheet, confirm, toast } from './ui/float';
 import { Avatar, Banner, Btn, Choice, DateField, Empty, Estimate, Facts, Flag, IconBtn, Input, Meter, Page, Password, Row, Rows, SearchBox, Section, Select, Signal, Skeleton, StatusMark, Switch, Tabs, Tag, TextArea, Tick } from './ui/kit';
 import { Route } from './ui/line';
 import { Langs, Shell } from './ui/shell';
 import { Tile, TileRow } from './ui/tile';
+import { UploadSheet, type UploadWhat } from './ui/upload';
 import './styles.css';
 
 const line = (over: Partial<LineInput>) =>
   stations({ status: 'preparing', dates: { draft: '2026-12-01 09:00:00', submitted: '2026-12-10 09:00:00' }, originals: true, interview: 'yes', check_due: '2026-12-12', send_due: '2026-12-28', expected: '2027-02-20', interview_at: null, ...over });
 const SLUGS = ['sejong', 'woosong', 'yonsei', 'inha', 'gachon', 'latvia', 'debrecen', 'masaryk', 'passau', 'tum', 'asu', 'webster', 'coventry', 'snu', 'kyungpook', 'pusan', 'ajou', 'incheon', 'vistula', 'sapienza', 'greenwich', 'ucw', 'gisma', 'constructor'];
+
+const PROGRAM: Program = {
+  code: 'ba', level: 'bachelor', name: { uz: 'Bakalavr' }, teach: ['ko', 'en'], fields: ['business'], tuition: { min: 3400000, max: 4600000, currency: 'KRW', per: 'semester' }, tests: [{ test: 'topik', min: 3 }, { test: 'ielts', min: 5.5 }],
+  tests_required: true, docs: [], intakes: [{ term: '2027-09', open: '2027-04-01', close: '2027-05-21', sure: false }], method: 'portal', interview: 'maybe', confidence: 'official', min_grade: 60, school_years: 11,
+};
+const evaluation = (change: (p: ReturnType<typeof emptyProfile>) => void) => {
+  const profile = emptyProfile();
+  change(profile);
+  return evaluate({ profile, program: PROGRAM, university: { country: 'KR', accept: { high: false } } as never, rates: { USD: 1, KRW: 1380 }, rules: DEFAULT_RULES, today: '2026-12-22' });
+};
+
+function Parts() {
+  const [n, setN] = useState<number | null>(4.6);
+  const [year, setYear] = useState<number | null>(null);
+  const [at, setAt] = useState('2027-01-14 04:30:00');
+  const [up, setUp] = useState<UploadWhat | null>(null);
+  return (
+    <>
+      <Section title="Kira olamanmi?">
+        <div className="cols">
+          <Checks ev={evaluation((p) => { Object.assign(p.school, { name: '12-maktab', end_year: 2026, years: 11, finished: true, grade: 4.6 }); p.certs = [{ test: 'ielts', score: 6, date: '', number: '' }]; p.goals.budget = 5000; })} />
+          <Checks ev={evaluation((p) => { Object.assign(p.school, { name: '12-maktab', end_year: 2026, years: 11, finished: true, grade: 3.2 }); p.no_certs = true; p.goals.budget = 4000; })} />
+          <Checks ev={evaluation(() => {})} />
+          <Checks ev={evaluation(() => {})} who="nobody" />
+        </div>
+      </Section>
+      <Section title="Raqam va vaqt">
+        <div className="cols"><NumberField label="Baho" value={n} onChange={setN} hint={String(n)} /><NumberField label="Yil" whole value={year} onChange={setYear} hint={String(year)} /><div className="whole"><MomentField label="Suhbat" value={at} onChange={setAt} hint={at || '–'} /></div></div>
+      </Section>
+      <Section title="Hujjatlar">
+        <div className="cluster g20">{(['verified', 'uploaded', 'missing', 'rejected', 'expired', 'optional', 'staff'] as const).map((s) => <DocState key={s} state={s} />)}<DocState state="missing" later /></div>
+        <div className="cluster" style={{ marginTop: 12 }}><Btn kind="soft" onClick={() => setUp({ type: 'passport' })}>Pasport</Btn><Btn kind="soft" onClick={() => setUp({ type: 'school_diploma', part: 'translation', langs: ['en', 'ko'], note: { uz: 'Tarjima notarius tasdig‘i bilan bo‘lsin.' } })}>Tarjima</Btn><Btn kind="soft" onClick={() => setUp({ type: 'photo' })}>Foto</Btn></div>
+        <Guide type="passport" />
+      </Section>
+      <Section title="Suhbat"><Chat empty={<p className="muted">Savolingizni yozing.</p>} /></Section>
+      {up && <UploadSheet what={up} onClose={() => setUp(null)} />}
+    </>
+  );
+}
+/** The gallery has no server: a few answers made up here. */
+const said = [
+  { id: 1, staff: true, author: 'Dilnoza', body: 'Assalomu alaykum! Pasportingizning muddati 2027-yil mayda tugaydi. Koreya uchun yangisini olish kerak bo‘ladi.', application_id: null, created_at: '2026-12-21 05:10:00', read: true },
+  { id: 2, staff: false, author: 'Malika Karimova', body: 'Rahmat, ertaga topshiraman.', application_id: null, created_at: '2026-12-21 05:12:00', read: true },
+  { id: 3, staff: true, author: 'Dilnoza', body: 'Navbatga shu yerda yozilasiz: https://my.gov.uz', application_id: 4, created_at: '2026-12-22 04:00:00', read: false },
+];
+window.fetch = async (url, init) => {
+  const path = String(url);
+  const answer = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } });
+  await new Promise((r) => setTimeout(r, 300));
+  if (path.includes('/messages') && init?.method === 'POST') return answer({ error: 'too_many' }, 429);
+  if (path.includes('/messages')) return answer({ student: { id: 1, name: 'Malika Karimova' }, messages: path.includes('after=') ? [] : said });
+  return answer({ error: 'not_found' }, 404);
+};
 
 function Gallery() {
   const [text, setText] = useState('');
@@ -108,7 +169,7 @@ function Root() {
       features: { google: true, mail: true, push: null, files: true, setup: false }, org: { name: 'Atlant Apply', phone: '', telegram: '', email: '', address: '', hours: '' },
       lang, setLang, theme, setTheme, pulse: { notices: 2, messages: 1, queue: 4, requests: 1, stamp: '' }, online: true, reload: none, signOut: async () => {},
     }}>
-      <Shell slim={slim}><Gallery /></Shell>
+      <Shell slim={slim}>{q.has('parts') ? <Page title="Bo‘laklar"><Parts /></Page> : <Gallery />}</Shell>
       <Floats />
     </Ctx.Provider>
   );

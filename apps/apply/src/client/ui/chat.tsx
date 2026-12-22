@@ -1,0 +1,144 @@
+// One conversation: a student and our staff.
+import { Fragment, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { tashkentToday } from '../../shared/dates';
+import type { Message, Person } from '../../shared/types';
+import { api, qs } from '../api';
+import { useApp, useErrorText, useFmt, useT } from '../context';
+import { put, useGet } from '../data';
+import { dict } from '../i18n';
+import { Link } from '../router';
+import { Btn, Icon, IconBtn, Show } from './kit';
+
+const texts = dict({
+  write: ['Xabar yozing', 'Напишите сообщение', 'Write a message'],
+  list: ['Yozishma', 'Переписка', 'The conversation'],
+  read: ["o'qildi", 'прочитано', 'read'],
+  sending: ['yuborilmoqda', 'отправляем', 'sending'],
+  not_sent: ['Yuborilmadi.', 'Не отправлено.', 'Not sent.'],
+  about_app: ['Ariza haqida', 'О заявке', 'About the application'],
+  too_long: ['Xabar juda uzun: {n} belgi ortiqcha.', 'Слишком длинное сообщение: лишних символов {n}.', 'The message is too long by {n} {n:character|characters}.'],
+});
+interface Talk { student: Person; messages: Message[] }
+interface Waiting { key: number; body: string; error: unknown }
+const LONGEST = 4000;
+let last = 0;
+
+/** Addresses in a message can be pressed; everything else stays plain text. */
+const withLinks = (body: string): ReactNode[] =>
+  body.split(/(https?:\/\/[^\s<>"]+[^\s<>".,;:!?)])/g).map((part, i) => (i % 2 ? <a key={i} href={part} target="_blank" rel="noreferrer noopener">{part}</a> : part));
+
+/**
+ * `student`: for staff, whose conversation it is. `application`: messages written here are
+ * about this application. `empty`: what stands here before the first message.
+ */
+export function Chat({ student, application, empty }: { student?: number; application?: number; empty?: ReactNode }) {
+  const t = useT(texts);
+  const f = useFmt();
+  const errorText = useErrorText();
+  const { user } = useApp();
+  const staff = user!.role !== 'student';
+  const path = `/messages${qs({ student })}`;
+  const q = useGet<Talk>(path);
+  const [text, setText] = useState('');
+  const [waiting, setWaiting] = useState<Waiting[]>([]);
+  const box = useRef<HTMLDivElement>(null);
+  const list = q.data?.messages;
+  const newest = list?.at(-1)?.id ?? 0;
+
+  // While somebody looks at it, a conversation is asked more often than the rest of the app.
+  const known = useRef(0);
+  known.current = newest;
+  useEffect(() => {
+    const ask = async () => {
+      if (document.hidden) return;
+      try {
+        const more = await api<Talk>('GET', `/messages${qs({ student, after: known.current || undefined })}`);
+        if (more.messages.length) put<Talk>(path, (old) => (old ? { ...old, messages: [...old.messages, ...more.messages.filter((m) => !old.messages.some((o) => o.id === m.id))] } : old));
+      } catch {
+        // The next try will tell.
+      }
+    };
+    const timer = setInterval(() => void ask(), 7000);
+    return () => clearInterval(timer);
+  }, [path, student]);
+  // Stays at the newest message unless somebody has scrolled up to read.
+  const near = useRef(true);
+  useLayoutEffect(() => {
+    const el = box.current;
+    if (el && near.current) el.scrollTop = el.scrollHeight;
+  }, [newest, waiting.length]);
+
+  const send = async (body: string, key = ++last) => {
+    near.current = true;
+    setWaiting((w) => [...w.filter((x) => x.key !== key), { key, body, error: null }]);
+    try {
+      await api('POST', '/messages', { body, student_id: student, application_id: application });
+      await q.reload();
+      setWaiting((w) => w.filter((x) => x.key !== key));
+    } catch (error) {
+      setWaiting((w) => w.map((x) => (x.key === key ? { ...x, error } : x)));
+    }
+  };
+  const over = text.trim().length - LONGEST;
+  const submit = () => {
+    const body = text.trim();
+    if (!body || over > 0) return;
+    setText('');
+    void send(body);
+  };
+
+  let day = '';
+  return (
+    <div className="chat">
+      <div className="chat-list" ref={box} tabIndex={0} role="log" aria-label={t('list')} onScroll={(e) => { const el = e.currentTarget; near.current = el.scrollHeight - el.scrollTop - el.clientHeight < 80; }}>
+        <Show q={q}>
+          {({ messages }) => (
+            <>
+              {!messages.length && !waiting.length && empty}
+              {messages.map((m) => {
+                const on = tashkentToday(new Date(`${m.created_at.replace(' ', 'T')}Z`));
+                const head = on === day ? null : <p className="chat-day">{f.day(on)}</p>;
+                day = on;
+                const mine = m.staff === staff;
+                return (
+                  <Fragment key={m.id}>
+                    {head}
+                    <div className={`chat-msg ${mine ? 'mine' : ''}`}>
+                      {!mine && <b className="chat-who">{m.author}</b>}
+                      <p>{withLinks(m.body)}</p>
+                      <small>
+                        {m.application_id && m.application_id !== application && <Link to={staff ? `/staff/queue/${m.application_id}` : `/apps/${m.application_id}`}>{t('about_app')}</Link>}
+                        <time>{f.moment(m.created_at).split(', ').at(-1)}</time>
+                        {mine && m.read && <Icon name="checks" size={16} />}
+                        {mine && m.read && <span className="sr">{t('read')}</span>}
+                      </small>
+                    </div>
+                  </Fragment>
+                );
+              })}
+              {waiting.map((w) => (
+                <div key={w.key} className={`chat-msg mine ${w.error ? 'failed' : 'going'}`}>
+                  <p>{w.body}</p>
+                  {w.error ? <small role="alert">{t('not_sent')} {errorText(w.error)} <button type="button" className="link" onClick={() => void send(w.body, w.key)}>{t('retry')}</button></small> : <small>{t('sending')}</small>}
+                </div>
+              ))}
+            </>
+          )}
+        </Show>
+      </div>
+      <form className="chat-form" onSubmit={(e) => { e.preventDefault(); submit(); }}>
+        <textarea
+          className="input" rows={1} aria-label={t('write')} placeholder={t('write')} value={text} onChange={(e) => setText(e.target.value)}
+          onKeyDown={(e) => {
+            // On a computer Enter sends and Shift+Enter begins a new line; a phone's Enter is only a new line.
+            if (e.key !== 'Enter' || e.shiftKey || e.nativeEvent.isComposing || window.matchMedia('(pointer: coarse)').matches) return;
+            e.preventDefault();
+            submit();
+          }}
+        />
+        <IconBtn icon="paper-plane-tilt/fill" label={t('send')} disabled={!text.trim() || over > 0} onClick={submit} className="chat-send" />
+      </form>
+      {over > 0 && <p className="field-error">{t('too_long', { n: over })}</p>}
+    </div>
+  );
+}

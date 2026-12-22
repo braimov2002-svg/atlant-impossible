@@ -404,9 +404,9 @@ export const desk = dict({
   right: ["To'g'ri", 'Всё верно', 'Correct'],
   wrong: ['Rad etish', 'Отклонить', 'Reject'],
   after_all: [
-    "Ariza hozir talabada. Hujjat to'g'ri bo'lsa, uni belgilang va arizani tekshiruvga qaytaring.",
-    'Заявка сейчас у студента. Если документ верный, отметьте его и верните заявку на проверку.',
-    'The student has the application now. If the document is correct, mark it and take the application back for checking.',
+    "Ariza hozir talabada. Hujjat to'g'ri bo'lsa, uni belgilang: boshqa kamchilik bo'lmasa, ariza o'zi bizga qaytadi.",
+    'Заявка сейчас у студента. Если документ верный, отметьте его: если других замечаний нет, заявка сама вернётся к нам.',
+    'The student has the application now. If the document is correct, mark it: if nothing else is wrong, the application comes back to us by itself.',
   ],
   right_after_all: ["To'g'ri ekan", 'Всё-таки верно', 'Correct after all'],
   wrong_again: ["Sababni o'zgartirish", 'Изменить причину', 'Change the reason'],

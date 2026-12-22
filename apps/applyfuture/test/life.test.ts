@@ -302,6 +302,40 @@ describe('papers after the first sending', () => {
     expect((await w.line('passport:main'))?.doc_id).toBe(last);
   });
 
+  it('one that we have asked to renew makes room, and one that has run out for whatever answers its line', async () => {
+    // Studies begin before it ends.
+    const w = await story(live([at(40, 10)]));
+    await w.submit();
+    await w.step('sent');
+    const ends = (id: number, on: string) => env.DB.prepare('UPDATE documents SET expires_on = ? WHERE id = ?').bind(on, id).run();
+    const first = w.docs['passport:main'];
+    await ends(first, day(100));
+    // Three months before the end the student is asked for a new one: this came sooner, and the university keeps the first.
+    const early = await w.bring({ type: 'passport', expires_on: day(3000) });
+    expect((await w.line('passport:main'))?.doc_id).toBe(first);
+    await ends(first, day(-1));
+    expect(await w.line('passport:main')).toMatchObject({ state: 'expired' });
+    const second = await w.bring({ type: 'passport', expires_on: day(3000), replaces: String(first) });
+    expect(second).not.toBe(early);
+    expect(await w.line('passport:main')).toMatchObject({ state: 'uploaded', doc_id: second });
+    await ends(second, day(85));
+    // A clearer scan of the same passport is no news to the university.
+    const scan = await w.bring({ type: 'passport', expires_on: day(85) });
+    expect((await w.line('passport:main'))?.doc_id).toBe(second);
+    await env.DB.prepare('UPDATE documents SET expires_on = ? WHERE id IN (?, ?)').bind(day(80), second, scan).run();
+    const third = await w.bring({ type: 'passport', expires_on: day(3000) });
+    expect((await w.line('passport:main'))?.doc_id).toBe(third);
+
+    // Another exam.
+    const cert = w.docs['language_cert:main'];
+    await ends(cert, day(60));
+    await w.bring({ type: 'language_cert', about: 'toefl', expires_on: day(700) });
+    expect((await w.line('language_cert:main'))?.doc_id).toBe(cert);
+    await ends(cert, day(-1));
+    const other = await w.bring({ type: 'language_cert', about: 'ielts', expires_on: day(700) });
+    expect(await w.line('language_cert:main')).toMatchObject({ state: 'uploaded', doc_id: other });
+  });
+
   it('one that was to follow may be replaced until our staff have looked at it', async () => {
     const w = await story();
     await w.submit();
@@ -340,6 +374,61 @@ describe('papers after the first sending', () => {
     expect((await w.submit()).status).toBe(200);
     expect(await w.step('preparing')).toBe(200);
     expect(await w.step('sent')).toBe(200);
+  });
+
+  it('a paper refused in the very moment in which the student sends it brings the application back as well', async () => {
+    const w = await story();
+    const refuse = () => staff.c('POST', `/documents/${w.docs['passport:main']}/review`, { status: 'rejected', reason: 'Burchagi kesilgan' });
+    expect((await meanwhile(async () => expect((await w.submit()).status).toBe(200), refuse)).status).toBe(200);
+    expect((await w.row()).status).toBe('fix');
+    expect(await w.line('passport:main')).toMatchObject({ state: 'rejected' });
+    expect((await w.page(w.c)).events.at(-1)).toMatchObject({ status: 'fix', doc: 'passport', note: 'Burchagi kesilgan' });
+  });
+
+  it('a paper refused by mistake and put right: every application goes on from where it was, and nobody has to press anything', async () => {
+    const w = await story();
+    await w.submit();
+    await w.step('preparing');
+    const uni = await addUniversity({ slug: `u${++n}`, name: `University ${n}`, programs: [live()] });
+    const other: number = (await w.c('POST', '/applications', { university_id: uni, program_code: live().code })).body.id;
+    expect((await w.c('POST', `/applications/${other}/submit`)).status).toBe(200);
+    await env.DB.prepare('UPDATE applications SET staff_id = ? WHERE id = ?').bind(admin.id, other).run();
+    const states = async () => (await many('SELECT status FROM applications WHERE user_id = ? ORDER BY id', w.me)).map((x) => x.status);
+    const told = async (who: number, link: string) =>
+      (await many(`SELECT params FROM notifications WHERE user_id = ? AND kind IN ('status', 'student_step') AND link = ? ORDER BY id`, who, link)).map((x) => JSON.parse(x.params).status);
+    const review = async (key: string, body: object) => expect((await staff.c('POST', `/documents/${w.docs[key]}/review`, body)).status).toBe(200);
+    const due = (await w.row()).send_due;
+
+    await review('passport:main', { status: 'rejected', reason: 'Boshqa odamniki' });
+    await review('photo:main', { status: 'rejected', reason: 'Rasm xira' });
+    expect(await states()).toEqual(['fix', 'fix']);
+    // A colleague may be in the middle of submitting it.
+    expect(await told(admin.id, `/staff/queue/${other}`)).toEqual(['fix']);
+    const bank = await w.bring({ type: 'bank_statement' });
+    await review('passport:main', { status: 'verified' });
+    expect(await states()).toEqual(['fix', 'fix']);
+    await review('photo:main', { status: 'verified' });
+    expect(await states()).toEqual(['preparing', 'submitted']);
+    expect((await w.row()).send_due).toBe(due);
+    expect(await w.line('passport:main')).toMatchObject({ state: 'verified', doc_id: w.docs['passport:main'] });
+    expect(await w.line('bank_statement:main')).toMatchObject({ state: 'uploaded', doc_id: bank });
+    expect(await told(w.me, `/apps/${w.id}`)).toEqual(['submitted', 'preparing', 'preparing']);
+    expect(await told(w.me, `/apps/${other}`)).toEqual(['submitted', 'submitted']);
+    expect(await told(admin.id, `/staff/queue/${other}`)).toEqual(['fix', 'submitted']);
+  });
+
+  it('it stays with the student when something else was asked for, or when the door has closed meanwhile', async () => {
+    const [w, late] = [await story(), await story(live([at(200, 10)]))];
+    const review = async (x: typeof w, body: object) => expect((await staff.c('POST', `/documents/${x.docs['passport:main']}/review`, body)).status).toBe(200);
+    for (const x of [w, late]) {
+      await x.submit();
+      await review(x, { status: 'rejected', reason: 'Boshqa odamniki' });
+    }
+    expect(await w.step('fix', { from: 'fix', ask: [{ type: 'medical' }] })).toBe(200);
+    await review(w, { status: 'verified' });
+    expect((await w.row()).status).toBe('fix');
+    await later(12, () => review(late, { status: 'verified' }));
+    expect((await late.row()).status).toBe('fix');
   });
 
   it('an asked paper stays when our staff move the application on by hand', async () => {

@@ -2,11 +2,12 @@
 import { Hono } from 'hono';
 import { ABOUT, PARTS, SEVERAL, type Part } from '../../shared/checklist';
 import { tashkentToday } from '../../shared/dates';
+import { FILE_MAX } from '../../shared/limits';
 import { certEnds } from '../../shared/rounds';
 import { DOC_TYPES, TEACH_LANGS, TESTS, type DocType } from '../../shared/names';
 import type { DocInfo, DocReview } from '../../shared/types';
 import { canSee, logLook, logStmt, needStudent } from '../access';
-import { docArrived, docRejected, docReplaced } from '../apps';
+import { docArrived, docRejected, docReplaced, docRestored } from '../apps';
 import { staffOnly } from '../auth';
 import { all, bad, body, day, first, idOf, later, need, paramId, stamp, stmt, text, type Bindings, type Ctx, type Env } from '../db';
 import { dropFiles, fileResponse, FREE, sentFile, type FileRow } from '../files';
@@ -22,8 +23,8 @@ const MAX_DOCS = 80;
 const MAX_STORED = 40 * MB;
 
 const ORDER = Object.keys(DOC_TYPES);
-/** What student ?1 has uploaded for papers. A file without a paper is on its way, or was left by an upload that was given up. */
-const BYTES = 'SELECT coalesce(sum(size), 0) FROM files f WHERE user_id = ?1 AND uploaded_by = ?1 AND EXISTS (SELECT 1 FROM documents WHERE file_id = f.id)';
+/** What student ?1 has uploaded for papers, without what our staff refused. A file without a paper is on its way, or was left by an upload that was given up. */
+const BYTES = `SELECT coalesce(sum(size), 0) FROM files f WHERE user_id = ?1 AND uploaded_by = ?1 AND EXISTS (SELECT 1 FROM documents WHERE file_id = f.id AND status != 'rejected')`;
 /** Applications that hold document ?1, and those of them that were sent. */
 const HELD = 'SELECT 1 FROM application_docs WHERE document_id = ?1';
 const SENT = `SELECT 1 FROM application_docs x JOIN applications a ON a.id = x.application_id WHERE x.document_id = ?1 AND a.status != 'draft'`;
@@ -53,13 +54,14 @@ async function studentOf(c: Ctx, id: unknown): Promise<number> {
 interface Doc extends FileRow {
   file_id: number;
   type: DocType;
+  status: DocReview['status'] | 'uploaded';
   uploaded_by: number | null;
 }
 /** The document with its file, older versions too, if the signed-in person may see it; otherwise 404. */
 async function needDoc(c: Ctx): Promise<Doc> {
   const d = await first<Doc>(
     c.env.DB,
-    `SELECT d.id, d.user_id, d.type, d.file_id, f.name, f.mime, f.size, f.parts, f.store, f.uploaded_by
+    `SELECT d.id, d.user_id, d.type, d.status, d.file_id, f.name, f.mime, f.size, f.parts, f.store, f.uploaded_by
        FROM documents d JOIN files f ON f.id = d.file_id WHERE d.id = ?`,
     paramId(c),
   );
@@ -131,6 +133,7 @@ app.post('/', async (c) => {
         `SELECT (SELECT coalesce(max(id), 0) FROM documents) AS last,
                 (SELECT count(*) FROM documents WHERE user_id = ?1 AND replaced_by IS NULL) AS docs,
                 (${BYTES}) AS bytes,
+                EXISTS (SELECT 1 FROM applications WHERE user_id = ?1 AND status = 'fix') AS asked,
                 (SELECT id FROM documents WHERE file_id = ?2 AND user_id = ?1 AND type = ?3 AND part = ?4 AND lang = ?5 AND about = ?6 AND title = ?7 AND expires_on IS ?8) AS done,
                 EXISTS (SELECT 1 FROM files f WHERE id = ?2 AND ${FREE}) AS free
            FROM users WHERE id = ?1 AND erased_at IS NULL`,
@@ -138,7 +141,7 @@ app.post('/', async (c) => {
       ),
       stmt(
         db,
-        `SELECT d.id, d.file_id, coalesce((SELECT size FROM files WHERE id = d.file_id AND uploaded_by = ?1), 0) AS size,
+        `SELECT d.id, d.file_id, coalesce((SELECT size FROM files WHERE id = d.file_id AND uploaded_by = ?1 AND d.status != 'rejected'), 0) AS size,
                 EXISTS (SELECT 1 FROM application_docs WHERE document_id = d.id) OR (?8 AND (SELECT uploaded_by FROM files WHERE id = d.file_id) = ?1) AS kept
            FROM ${OLD} ORDER BY d.id`,
         // What the student uploaded is not ours to throw away: it comes back when our version is deleted.
@@ -147,26 +150,27 @@ app.post('/', async (c) => {
       // Their own scan under our version has waited only until they bring a better one.
       stmt(
         db,
-        `SELECT v.id, v.file_id, coalesce((SELECT size FROM files WHERE id = v.file_id AND uploaded_by = ?1), 0) AS size FROM documents v
+        `SELECT v.id, v.file_id, coalesce((SELECT size FROM files WHERE id = v.file_id AND uploaded_by = ?1 AND v.status != 'rejected'), 0) AS size FROM documents v
           WHERE v.replaced_by IN (SELECT d.id FROM ${OLD}) AND ?8 = 0 AND NOT EXISTS (SELECT 1 FROM application_docs WHERE document_id = v.id) ORDER BY v.id`,
         ...kind, checker ? 1 : 0,
       ),
     ]);
-    const now = state.results[0] as { last: number; docs: number; bytes: number; done: number | null; free: number } | undefined;
+    const now = state.results[0] as { last: number; docs: number; bytes: number; asked: number; done: number | null; free: number } | undefined;
     if (!now) {
       // Erased while the file was on its way: nothing about them waits for a better form.
       await dropUnused(c.env, file.user_id, [file.id]);
       return bad('not_found', 404);
     }
-    const { last, docs, bytes, done, free } = now;
+    const { last, docs, bytes, asked, done, free } = now;
     // The same form a second time: the answer to the first was lost on the way.
     if (done) return done;
     if (!free) bad('file_gone', 409);
     const old = versions.results as { id: number; file_id: number; size: number; kept: number }[];
     const under = covered.results as typeof old;
-    if (replaces && !old.some((o) => o.id === replaces)) bad('not_found', 404);
+    if (replaces && !old.length) bad('not_found', 404);
     const freed = [...old, ...under].reduce((sum, o) => sum + (o.kept ? 0 : o.size), 0);
-    const room = MAX_STORED + freed - (checker ? 0 : file.size);
+    // What has been handed in cannot be deleted: there is always room for one paper we ask for.
+    const room = MAX_STORED + (asked ? FILE_MAX : 0) + freed - (checker ? 0 : file.size);
     if (docs - old.length >= MAX_DOCS || bytes > room) bad('storage_full', 409);
     // By the clock, so that a number never comes back: staff may still be looking at a document that is gone.
     const next = Math.max(Date.now(), last + 1);
@@ -252,7 +256,8 @@ app.post('/:id/review', staffOnly, async (c) => {
     if (!now?.mine) bad(now ? 'doc_judged' : 'doc_replaced', 409);
     return c.json({ ok: true });
   }
-  if (reason) await deliver(c, [d.user_id, ...back.tell]);
+  const told = reason ? [d.user_id, ...back.tell] : d.status === 'rejected' ? await docRestored(c, d) : [];
+  if (told.length) await deliver(c, told);
   return c.json({ ok: true });
 });
 

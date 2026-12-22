@@ -155,6 +155,22 @@ describe('uploading', () => {
     expect(await filesOf(s.id)).toHaveLength(3);
   });
 
+  it('where there is only one, it makes room, whichever version the page still knows', async () => {
+    const s = await learner();
+    const old = await put(s.c, 'passport');
+    await application(s.id, 'sent', { 'passport:main': old });
+    await put(s.c, 'passport', { replaces: String(old) });
+    // Another file from the same page.
+    const better = await put(s.c, 'passport', { replaces: String(old) });
+    expect(ids(await list(s.c))).toEqual([better]);
+    // Another exam has no place of its own to take.
+    const ielts = await put(s.c, 'language_cert', { about: 'ielts', expires_on: '2031-05-06' });
+    await application(s.id, 'sent', { 'language_cert:main': ielts });
+    const newer = await put(s.c, 'language_cert', { about: 'ielts', expires_on: '2031-05-06' });
+    expect(await send(s.c, { type: 'language_cert', about: 'toefl', expires_on: '2031-05-06', replaces: String(ielts) })).toEqual(NOT_FOUND);
+    expect(ids(await list(s.c))).toEqual([better, newer]);
+  });
+
   it('refuses what does not fit, and keeps nothing of it', async () => {
     const s = await learner();
     const cases: [Record<string, string | File>, number, string][] = [
@@ -515,6 +531,23 @@ describe('limits', () => {
     expect(ids(await list(s.c))).toEqual([passport, photo]);
     await put(s.c, 'photo', { file: pdf(299) });
     expect(await filesOf(s.id)).toHaveLength(2);
+  });
+
+  it('what our staff refused takes no room, and there is always some for what they ask for', async () => {
+    const s = await learner();
+    const full = refused(409, 'storage_full');
+    const grow = (id: number, size: number) => sql('UPDATE files SET size = ? WHERE id = (SELECT file_id FROM documents WHERE id = ?)', size, id);
+    const [passport, photo] = [await put(s.c, 'passport'), await put(s.c, 'photo')];
+    for (const id of [passport, photo]) await grow(id, 20 * MB);
+    // The university has both: they stay for good.
+    const app = await application(s.id, 'sent', { 'passport:main': passport, 'photo:main': photo });
+    expect(await send(s.c, { type: 'photo' })).toEqual(full);
+    expect((await staff.c('POST', `/documents/${photo}/review`, { status: 'rejected', reason: 'Rasm xira' })).status).toBe(200);
+    await grow(await put(s.c, 'photo'), 20 * MB);
+    expect(await send(s.c, { type: 'medical' })).toEqual(full);
+    await sql(`UPDATE applications SET status = 'fix' WHERE id = ?`, app);
+    await grow(await put(s.c, 'medical'), 10 * MB);
+    expect(await send(s.c, { type: 'cv' })).toEqual(full);
   });
 });
 

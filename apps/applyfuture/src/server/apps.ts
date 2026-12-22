@@ -3,7 +3,7 @@
 // document does to it.
 import { programFor, type Program, type University } from '../shared/catalog';
 import { answers, blockers, matchNeeds, mergeItems, needsOf, placeOf, progress, standNeeds, type DocLike, type Item, type Need } from '../shared/checklist';
-import { addWorkDays, daysBetween, tashkentToday } from '../shared/dates';
+import { addDays, addWorkDays, daysBetween, tashkentToday } from '../shared/dates';
 import type { DocType } from '../shared/names';
 import { changedFields, cleanProfile, missingFor, type Profile } from '../shared/profile';
 import { aimFor, closeOf, intakeOf, isOpen, isSure, openIntakes, outBy, readyFrom, sendByOf, type Rounds, type Rules } from '../shared/rounds';
@@ -270,6 +270,9 @@ export type Fields = Partial<Record<keyof ApplicationDb, P>>;
 const OF_US = `(SELECT id FROM users WHERE id = ? AND active = 1 AND role IN ('staff', 'admin'))`;
 export const setSql = (set: Fields) => Object.keys(set).map((k) => `${k} = ${k === 'staff_id' ? OF_US : '?'}`).join(', ');
 
+/** What undoes a batch of `move` or `useDocs`. */
+const FASTER = /NOT NULL constraint failed: (events\.application_id|application_docs\.document_id)/;
+
 /**
  * Moves an application to another status: the change, its line in the history, whatever
  * belongs to it and the notifications happen together or not at all. When somebody else
@@ -295,7 +298,7 @@ export async function move(
     ]);
   } catch (err) {
     const msg = String(err);
-    if (/NOT NULL constraint failed: (events\.application_id|application_docs\.document_id)/.test(msg)) bad('changed', 409);
+    if (FASTER.test(msg)) bad('changed', 409);
     if (/UNIQUE constraint failed: applications\./.test(msg)) bad('duplicate', 409);
     throw err;
   }
@@ -340,19 +343,64 @@ export function useDocs(db: D1Database, applicationId: number, items: Item[]): D
  */
 export async function docRejected(c: Ctx, doc: { id: number; user_id: number; type: string; reason: string }): Promise<{ stmts: D1PreparedStatement[]; tell: number[] }> {
   const db = c.env.DB;
-  const apps = await all<{ id: number }>(
-    db,
-    `SELECT a.id FROM applications a JOIN application_docs d ON d.application_id = a.id AND d.replaced_at IS NULL
-      WHERE d.document_id = ? AND a.user_id = ? AND a.status IN ('submitted', 'preparing') GROUP BY a.id`,
-    doc.id, doc.user_id,
+  const me = c.get('user').id;
+  const uses = `a.user_id = ?1 AND a.status IN ('submitted', 'preparing') AND EXISTS (SELECT 1 FROM application_docs d WHERE d.application_id = a.id AND d.document_id = ?2 AND d.replaced_at IS NULL)`;
+  // A colleague may be in the middle of submitting it.
+  const others = await all<{ id: number; staff_id: number; uni: string; student: string }>(
+    db, `SELECT a.id, a.staff_id, json_extract(a.uni, '$.name') AS uni, u.name AS student FROM applications a JOIN users u ON u.id = a.user_id WHERE ${uses} AND a.staff_id != ?3`, doc.user_id, doc.id, me,
   );
   return {
-    stmts: apps.flatMap((a) => [
-      stmt(db, `UPDATE applications SET status = 'fix', updated_at = datetime('now') WHERE id = ? AND status IN ('submitted', 'preparing')`, a.id),
-      stmt(db, `INSERT INTO events (application_id, user_id, kind, status, doc, note) SELECT ?, ?, 'status', 'fix', ?, ? WHERE changes() = 1`, a.id, c.get('user').id, doc.type, doc.reason),
-    ]),
-    tell: [],
+    stmts: [
+      // Which ones it is looked up here: the student may be sending one, or a colleague moving one on, right now.
+      stmt(db, `INSERT INTO events (application_id, user_id, kind, status, doc, note) SELECT a.id, ?3, 'status', 'fix', ?4, ?5 FROM applications a WHERE ${uses}`, doc.user_id, doc.id, me, doc.type, doc.reason),
+      stmt(db, `UPDATE applications AS a SET status = 'fix', updated_at = datetime('now') WHERE ${uses}`, doc.user_id, doc.id),
+      ...others.map((a) => noticeStmt(db, { to: a.staff_id, kind: 'student_step', params: { uni: a.uni, status: 'fix', student: a.student }, link: `/staff/queue/${a.id}` })),
+    ],
+    tell: others.map((a) => a.staff_id),
   };
+}
+
+/**
+ * Rejected by mistake and put right: an application that came back only because of it goes on from
+ * where it was, with what the student has brought meanwhile. Not when anything else is wrong or was
+ * asked for, nor when its door has closed. Answers whom to `deliver` to.
+ */
+export async function docRestored(c: Ctx, doc: { id: number; user_id: number }): Promise<number[]> {
+  const db = c.env.DB;
+  const me = c.get('user');
+  const today = tashkentToday();
+  const back = await load(
+    c.env, me,
+    `a.user_id = ? AND a.status = 'fix' AND EXISTS (SELECT 1 FROM application_docs d WHERE d.application_id = a.id AND d.document_id = ? AND d.replaced_at IS NULL)
+       AND (SELECT e.status = 'fix' AND e.doc IS NOT NULL FROM events e WHERE e.application_id = a.id AND e.kind != 'note' ORDER BY e.id DESC LIMIT 1)`,
+    [doc.user_id, doc.id], '',
+    `${LISTED}, (SELECT e.status FROM events e WHERE e.application_id = a.id AND e.status IN ('submitted', 'preparing') ORDER BY e.id DESC LIMIT 1) AS was`,
+  );
+  const tell: number[] = [];
+  const stmts = back.filter(({ row, items }) => !row.shut && !blockers(items).length && !items.some((i) => i.state === 'rejected')).flatMap(({ app, row, items, starts, rules }) => {
+    const to = (app as Row & { was: Status | null }).was ?? 'submitted';
+    const open = app.sent_at ? null : { program: starts, term: app.term, close_on: row.close_on };
+    const [due, on] = to === 'preparing' ? ['send_due', sendDay(rules.portal_days, open, rules, today)] : ['check_due', dueDay(rules.check_days, open, rules, today)];
+    const keeper = app.staff_id && app.staff_id !== me.id ? [app.staff_id] : [];
+    tell.push(app.user_id, ...keeper);
+    return [
+      stmt(db, `UPDATE applications SET status = ?, ${due} = ?, updated_at = datetime('now') WHERE id = ? AND status = 'fix' AND needs IS ?`, to, on, app.id, app.needs),
+      // Undoes them all, as in `move`.
+      stmt(db, `INSERT INTO events (application_id, user_id, kind, status) SELECT CASE WHEN changes() = 1 THEN ? END, ?, 'status', ?`, app.id, me.id, to),
+      ...useDocs(db, app.id, items),
+      noticeStmt(db, { to: app.user_id, kind: 'status', params: { uni: row.university.name, status: to }, link: `/apps/${app.id}` }),
+      ...keeper.map((id) => noticeStmt(db, { to: id, kind: 'student_step', params: { uni: row.university.name, status: to, student: app.student }, link: `/staff/queue/${app.id}` })),
+    ];
+  });
+  if (!stmts.length) return [];
+  try {
+    await db.batch(stmts);
+    return tell;
+  } catch (err) {
+    // The student or a colleague was faster: it stays as they have left it.
+    if (FASTER.test(String(err))) return [];
+    throw err;
+  }
 }
 
 /** A new version took the place of a document: applications still in our hands take the new one. */
@@ -377,8 +425,8 @@ export function docReplaced(db: D1Database, oldId: number, newId: number): D1Pre
 
 /**
  * What a new paper means for the applications that have left the student. The university keeps
- * what it was sent, but a line that still waits for such a paper, or whose paper our staff have
- * refused, takes it. Whoever keeps the application hears of it, also when `docReplaced` has just
+ * what it was sent, but a line that still waits for such a paper, or whose paper was refused or
+ * runs out, takes it. Whoever keeps the application hears of it, also when `docReplaced` has just
  * swapped a version (`old`). Answers the statements for the end of the caller's batch and whom
  * to `deliver` to.
  */
@@ -389,9 +437,9 @@ export async function docArrived(c: Ctx, student: number, doc: DocLike, old: num
     all<Pick<ApplicationDb, 'id' | 'status' | 'staff_id' | 'university_id' | 'program_code' | 'term' | 'uni' | 'needs'>>(
       db, `SELECT id, status, staff_id, university_id, program_code, term, uni, needs FROM applications WHERE user_id = ? AND status NOT IN ('draft', 'fix') AND status NOT IN ${OVER}`, student,
     ),
-    all<{ application_id: number; key: string; document_id: number; status: DocLike['status']; expires_on: string | null }>(
+    all<{ application_id: number; key: string; document_id: number; about: string; status: DocLike['status']; expires_on: string | null }>(
       db,
-      `SELECT x.application_id, x.key, x.document_id, d.status, d.expires_on
+      `SELECT x.application_id, x.key, x.document_id, d.about, d.status, d.expires_on
          FROM application_docs x JOIN applications a ON a.id = x.application_id JOIN documents d ON d.id = x.document_id WHERE a.user_id = ? AND x.replaced_at IS NULL`,
       student,
     ),
@@ -406,15 +454,22 @@ export async function docArrived(c: Ctx, student: number, doc: DocLike, old: num
     if (!swapped) {
       const place = placeOf(a.university_id, a.program_code);
       const needs = parse<Need[]>(a.needs, []);
-      // Refused, run out (or it will have by the time studies begin), or to follow and not looked at yet.
-      const lasts = [today, a.term && `${a.term}-01`].sort().at(-1)!;
-      const refused = mine.find((x) => x.status === 'rejected' || (x.expires_on && x.expires_on < lasts) || (x.status === 'uploaded' && needs.some((n) => n.key === x.key && n.later)))?.key;
+      // A paper has to last until studies begin, and three months before its end we ask for a new one (`doc_expiring`).
+      const begin = [today, a.term && `${a.term}-01`].sort().at(-1)!;
+      const soon = [begin, addDays(today, 90)].sort().at(-1)!;
+      /** Refused, or it ends before `by` and before the new one. */
+      const over = (x: (typeof lines)[number], by: string) =>
+        x.status === 'rejected' || (!!x.expires_on && x.expires_on < by && !(doc.expires_on && doc.expires_on <= x.expires_on));
+      // Of those to follow also what nobody has looked at yet.
+      const worn = mine.find((x) => over(x, soon) || (x.status === 'uploaded' && needs.some((n) => n.key === x.key && n.later)))
+        // Not the version that goes now, but one before it, or another exam.
+        ?? lines.find((x) => over(x, x.about === doc.about ? soon : begin) && needs.some((n) => n.key === x.key && answers(n, doc, place)));
       const ours = a.status === 'submitted' || a.status === 'preparing';
       const waits = needs.find((n) => (ours || n.required) && !lines.some((x) => x.key === n.key) && answers(n, doc, place))?.key;
-      const key = refused ?? waits;
+      const key = worn?.key ?? waits;
       if (!key) continue;
       stmts.push(
-        stmt(db, `UPDATE application_docs SET replaced_at = datetime('now') WHERE application_id = ? AND key = ? AND replaced_at IS NULL AND document_id IN (SELECT value FROM json_each(?))`, a.id, key, JSON.stringify(old)),
+        stmt(db, `UPDATE application_docs SET replaced_at = datetime('now') WHERE application_id = ? AND key = ? AND replaced_at IS NULL AND document_id = ?`, a.id, key, worn?.document_id ?? 0),
         // Not when another paper was faster.
         stmt(
           db,

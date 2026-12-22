@@ -20,6 +20,7 @@ import { Avatar, Banner, Btn, Choice, DateField, Empty, Estimate, Facts, Flag, I
 import { Route } from './ui/line';
 import { Langs, Shell } from './ui/shell';
 import { Tile } from './ui/tile';
+import { FoundList, FoundRow } from './study/row';
 import { UploadSheet, type UploadWhat } from './ui/upload';
 import './styles.css';
 
@@ -39,6 +40,8 @@ function Groups() {
     <>
       <Select label="Who" value={who} onChange={setWho} empty="Somebody who has told nothing" options={Object.keys(PEOPLE).map((k) => ({ value: k, label: k }))} />
       <p className="cluster g20">{(['a', 'b', 'c', 'no'] as const).map((g) => <span key={g} className="cluster g8"><GroupLetter group={g} />{all.filter((x) => x.group === g).length}</span>)}</p>
+      <FoundList label="In a list">{first.map((x) => <FoundRow key={x.group} f={x} plain={!who} end={<IconBtn icon="star" label="Save" onClick={() => {}} />} />)}</FoundList>
+      <FoundList label="On the page of its institution">{first.map((x) => <FoundRow key={x.group} f={x} plain={!who} inside />)}</FoundList>
       <div className="cols">
         {first.map((x) => (
           <div key={x.group} className="stack g16">

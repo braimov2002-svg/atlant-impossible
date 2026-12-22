@@ -45,10 +45,10 @@ export function useErrorText() {
 }
 
 const NBSP = '\u00a0';
-/** 4300000 → 4 300 000; 62.5 → 62,5 and in English 62.5 */
+/** 4300000 → 4 300 000 and in English 4,300,000; 62.5 → 62,5 and in English 62.5 */
 export const num = (n: number, digits = 0, lang: Lang = 'uz') => {
   const [a, b] = n.toFixed(digits).split('.');
-  return a.replace(/\B(?=(\d{3})+(?!\d))/g, NBSP) + (b && Number(b) ? `${lang === 'en' ? '.' : ','}${b.replace(/0+$/, '')}` : '');
+  return a.replace(/\B(?=(\d{3})+(?!\d))/g, lang === 'en' ? ',' : NBSP) + (b && Number(b) ? `${lang === 'en' ? '.' : ','}${b.replace(/0+$/, '')}` : '');
 };
 
 /** «24-dekabr» must not break after its hyphen, nor «24 декабря» or «30 %» after the number, nor «14 600» inside; no line begins with a dash. */
@@ -60,9 +60,16 @@ export function makeFmt(lang: Lang) {
   const name = (n: Names) => (lang === 'uz' ? uzText(nameOf(n, lang)) : nameOf(n, lang));
   const inDays = (n: number) => (n === 0 ? t('today') : n === 1 ? t('tomorrow') : n > 1 ? t('days_left', { n }) : n === -1 ? t('yesterday') : t('days_ago', { n: -n }));
   const number = (n: number, digits = 0) => num(n, digits, lang);
-  const money = (n: number, cur: Currency | string) => `${number(n, n < 100 && n % 1 ? 2 : 0)}${NBSP}${cur}`;
+  /** "4 300 000 KRW", "320 USD"; in English "4,300,000 KRW", "$320" */
+  const money = (n: number, cur: Currency | string) => {
+    const x = number(n, n < 100 && n % 1 ? 2 : 0);
+    return lang === 'en' && cur === 'USD' ? `$${x}` : `${x}${NBSP}${cur}`;
+  };
   /** "4 300 000 – 5 100 000 KRW" */
-  const range = (min: number, max: number, cur: string) => (min === max ? money(min, cur) : `${number(min)}${NBSP}– ${money(max, cur)}`);
+  const range = (min: number, max: number, cur: string) =>
+    min === max ? money(min, cur) : lang === 'en' && cur === 'USD' ? `${money(min, cur)}${NBSP}– ${number(max)}` : `${number(min)}${NBSP}– ${money(max, cur)}`;
+  /** Rates move every day: the last figure would only look exact. */
+  const about = (n: number) => (n >= 100 ? Math.round(n / 10) * 10 : Math.round(n));
   return {
     /** '2027-05-21' or a timestamp → "21-may"; with the year when it is far away. */
     day: (d: string | null | undefined) => (d ? keep(dayText(d.length > 10 ? tashkentToday(new Date(`${d.replace(' ', 'T')}Z`)) : d, lang, tashkentToday())) : ''),
@@ -87,8 +94,8 @@ export function makeFmt(lang: Lang) {
     num: number,
     money,
     range,
-    /** What came out of the exchange rates is never exact: "≈ 3 200 USD". */
-    usd: (min: number, max = min) => `≈${NBSP}${range(Math.round(min), Math.round(max), 'USD')}`,
+    /** What came out of the exchange rates is never exact: "≈ 3 200 USD", in English "≈ $3,200". */
+    usd: (min: number, max = min) => `≈${NBSP}${range(about(min), about(max), 'USD')}`,
     /** "4 300 000 – 5 100 000 KRW a semester", "free", "not determined" */
     fee: (x: Pick<Fee, 'min' | 'max' | 'currency' | 'per'> | null | undefined) =>
       !x || x.min === null ? t('unknown') : !x.min && !x.max ? t('free') : `${range(x.min, x.max ?? x.min, x.currency)}${x.per === 'once' ? '' : ` ${t(`per_${x.per}`)}`}`,

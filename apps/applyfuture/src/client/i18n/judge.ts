@@ -28,6 +28,24 @@ export const judge = dict({
   via_conditional: ['Shartli qabul: avval til kursi', 'Условный приём: сначала языковой курс', 'Conditional admission: a language course first'],
   via_course: ['Avval shu yerdagi til kursi', 'Сначала языковой курс здесь же', 'The language course here first'],
   via_foundation: ['Avval tayyorlov yili', 'Сначала подготовительный год', 'A foundation year first'],
+  // what the condition means for them, once they have applied
+  then_interview: ["Arizadan keyin universitet {in} suhbat o'tkazadi.", 'После подачи университет проводит собеседование {in}.', 'After you apply, the university holds an interview {in}.'],
+  then_own_exam: ["Arizadan keyin universitet {lang} tilidan o'z imtihonini oladi.", 'После подачи университет проводит свой экзамен ({lang} язык).', 'After you apply, the university holds its own {lang} test.'],
+  then_conditional: [
+    'Universitet shart bilan qabul qiladi: asosiy dasturdan oldin til kursi tugatiladi.',
+    'Университет принимает с условием: до основной программы нужно окончить языковой курс.',
+    'The university admits you on condition that you finish a language course before the programme.',
+  ],
+  then_course: ['Avval shu universitetning til kursiga topshiriladi, dastur undan keyin boshlanadi.', 'Сначала подают на языковой курс этого университета, программа начинается после него.', 'You start with the language course of this university; the programme comes after it.'],
+  then_foundation: ["Avval tayyorlov yili o'qiladi, dastur undan keyin boshlanadi.", 'Сначала подготовительный год, программа начинается после него.', 'You start with a foundation year; the programme comes after it.'],
+  // in one line of a list
+  why_fits: ['Nega mos', 'Почему подходит', 'Why it fits'],
+  what_lacks: ['Nima yetishmaydi', 'Чего не хватает', 'What is missing'],
+  why_not: ["Nega bo'lmaydi", 'Почему не получится', 'Why not'],
+  next_step: ['Keyingi qadam', 'Следующий шаг', 'Next step'],
+  no_price: ['Narxi aniqlanmagan', 'Цена не определена', 'Price not determined'],
+  no_tuition: ["O'qish bepul", 'Обучение бесплатное', 'No tuition fee'],
+  price_upto: ['Bepuldan {x} gacha', 'От бесплатного до {x}', 'Free to {x}'],
 
   // how one requirement stands
   met: ['bajarilgan', 'выполнено', 'met'],

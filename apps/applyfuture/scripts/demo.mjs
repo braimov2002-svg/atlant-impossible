@@ -3,6 +3,7 @@
 //   node apps/applyfuture/scripts/demo.mjs [--port 8787] [--web 5173] [--dir <folder>] [--fresh] [--many] [--empty]
 // --port  the server's port;  --web  also starts the pages with live reload on this port
 // --dir   where the data live (default .wrangler/demo-<port>);  --fresh  starts anew
+// --still  the pages change only when they are opened anew, not while somebody (or a test) is using them
 // --many  twenty more invented institutions;  --empty  only the admin and the catalog, no students
 // Ctrl+C stops everything. Every person gets the password below.
 import { spawn, spawnSync } from 'node:child_process';
@@ -195,7 +196,7 @@ UPDATE applications SET created_at = coalesce((SELECT min(e.created_at) FROM eve
 
 let web = '';
 if (WEB) {
-  start('npx', ['vite', '--port', String(WEB), '--strictPort', '--host', '127.0.0.1'], { API });
+  start('npx', ['vite', '--port', String(WEB), '--strictPort', '--host', '127.0.0.1'], { API, ...(has('still') ? { STILL: '1' } : {}) });
   web = `http://127.0.0.1:${WEB}`;
   await ready(web);
 }

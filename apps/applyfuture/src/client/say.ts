@@ -221,6 +221,12 @@ export function makeSay(lang: Lang) {
     }
   }
 
+  /** What the condition of group b means once they have applied. */
+  function after(j: Judged): string {
+    const c = j.checks.find((x) => x.state === 'way');
+    return c ? t(`then_${j.via!}`, { in: within(c), lang: c.lang ? f.teach(c.lang) : '' }) : '';
+  }
+
   /** The source of a fact and the day of the last look, as one line. */
   function told(p: Proof | null | undefined, sources: Source[] = [], term?: Fact['term'], today = new Date().toISOString().slice(0, 10)): Told {
     const s = sourceOf(p, sources);
@@ -232,11 +238,14 @@ export function makeSay(lang: Lang) {
 
   return {
     t, f, need, have, way, brief, act, told,
-    /** "Why it fits", a few words each; first what is special about this one. */
-    fits: (j: Judged) => [...reasons(j)].sort((a, b) => TELLING.indexOf(a.key) - TELLING.indexOf(b.key)).map(brief),
+    /** What a year costs, as found (shared/find.ts): "≈ $3,200 a year", "Free to ≈ $3,200 a year", "No tuition fee". */
+    price: (p: { min: number; max: number } | null) =>
+      !p ? t('no_price') : !p.max ? t('no_tuition') : `${p.min ? f.usd(p.min, p.max) : t('price_upto', { x: f.usd(p.max) })} ${t('per_year')}`,
+    /** "Why it fits", a few words each; first what is special about this one. `but`: what already stands beside it. */
+    fits: (j: Judged, but: Check['key'][] = []) => reasons(j).filter((c) => !but.includes(c.key)).sort((a, b) => TELLING.indexOf(a.key) - TELLING.indexOf(b.key)).map(brief),
     /** "What is missing", a few words each. */
     lacks: (j: Judged) => [...new Set(lacking(j).filter((c) => j.group !== 'no' || c.state === 'never').map(brief))],
-    acts: (j: Judged, u?: Where) => j.steps.map((s) => act(s, u)),
+    acts: (j: Judged, u?: Where) => j.steps.map((s) => (s.kind === 'apply' && j.via ? { ...act(s, u), text: after(j) } : act(s, u))),
     /** "You can apply now", "Through an interview", "2 steps left" */
     verdict: (j: Pick<Judged, 'group' | 'via' | 'steps'>) => (j.group === 'b' && j.via ? t(`via_${j.via}`) : j.group === 'c' ? t('c_steps', { n: j.steps.length }) : t(j.group)),
   };

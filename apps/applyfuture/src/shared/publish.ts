@@ -81,7 +81,7 @@ const fee = (x: Stored, proof: Proof): Fee => {
   };
 };
 const intake = (x: Stored, proof: Proof): Intake => {
-  const r = x.row;
+  const r: FactRow = isTold(x) ? x.row : { term: x.row.term, note: x.row.note };
   return {
     term: r.term as string, open: day(r.opens), close: day(r.closes), docs_by: day(r.docs_by), result: day(r.result_on), start: day(r.starts_on),
     ...(r.rolling ? { rolling: true } : {}), ...(r.soft ? { soft: true } : {}), sure: x.state === 'confirmed', proof, ...note(r),

@@ -417,6 +417,15 @@ describe('what is old', () => {
     expect(await group()).toBe('a');
   });
 
+  it('of a start the page says nothing about no day gets out, though a file or a form has written some beside it', async () => {
+    const days = { opens: day(-20), closes: day(60), docs_by: day(61), result_on: day(80), starts_on: `${TERM}-01` };
+    const p = programme('bachelor-en', { intakes: [{ term: TERM, ...days, soft: true, said: false, note: { en: 'Out in spring.' }, source: 'guide', quote: 'To be announced.' }] });
+    await enters(admin, draft('unsaid', { programs: [p] }));
+    const { proof, ...told } = (await seen('unsaid'))!.programs[0].intakes[0];
+    expect(proof.state).toBe('unknown');
+    expect(told).toEqual({ term: TERM, open: null, close: null, docs_by: null, result: null, start: null, sure: false, note: expect.objectContaining({ en: 'Out in spring.' }) });
+  });
+
   it('a recognition nobody has looked at for half a year does not let an institution out', async () => {
     await sql(`UPDATE accreditations SET checked_at = date('now', '+5 hours', '-6 months', '-3 days') WHERE institution_id = ?`, id);
     const was = (await one('SELECT updated_at FROM countries WHERE code = ?', 'KR')).updated_at;

@@ -70,6 +70,10 @@ const stop = () => {
 };
 process.on('SIGINT', stop);
 process.on('SIGTERM', stop);
+process.on('uncaughtException', (err) => {
+  console.error(err);
+  stop();
+});
 
 const log = start('npx', ['wrangler', 'dev', '--config', join(DIR, 'wrangler.json'), '--port', String(PORT), '--ip', '127.0.0.1', '--inspector-port', String(PORT + 1000), ...state]);
 const ready = async (url) => {
@@ -155,7 +159,8 @@ async function fill() {
     return b;
   };
   const { universities } = await admin('GET', '/catalog');
-  const open = (p) => p.intakes.some((n) => !n.close || n.close > new Date().toISOString().slice(0, 10));
+  const today = new Date().toISOString().slice(0, 10);
+  const open = (p) => p.intakes.some((n) => (n.close ? n.close > today : `${n.term}-01` > today));
   /** Universities with an open programme of this level, Korean ones first. */
   const pick = (level) =>
     universities.flatMap((u) => u.programs.filter((p) => p.level === level && open(p)).slice(0, 1).map((p) => ({ university_id: u.id, program_code: p.code, country: u.country }))).sort((a, b) => (a.country === 'KR' ? 0 : 1) - (b.country === 'KR' ? 0 : 1));
@@ -228,8 +233,8 @@ async function fill() {
     if (all.length) await applies(b, name, all[(i * 3 + 1) % all.length], status);
   }
   // Everything has happened in the last minute; spread it over the past weeks.
-  sql(`UPDATE events SET at = datetime(at, '-' || ((SELECT count(*) FROM events e WHERE e.application_id = events.application_id AND e.id > events.id) * 6 + 1) || ' days');
-UPDATE applications SET created_at = coalesce((SELECT min(at) FROM events e WHERE e.application_id = applications.id), created_at);`);
+  sql(`UPDATE events SET created_at = datetime(created_at, '-' || ((SELECT count(*) FROM events e WHERE e.application_id = events.application_id AND e.id > events.id) * 6 + 1) || ' days');
+UPDATE applications SET created_at = coalesce((SELECT min(e.created_at) FROM events e WHERE e.application_id = applications.id), created_at);`);
   return save();
 }
 

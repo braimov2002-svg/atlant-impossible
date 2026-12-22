@@ -145,6 +145,31 @@ describe('sending', () => {
     }
   });
 
+  it('moves on to the next round for the same start', async () => {
+    const s = await ready();
+    const rounds = [addDays(today, 90), addDays(today, 20)].map((close) => ({ term: month(200), close, sure: true }));
+    const u = await uni({ programs: [live({ intakes: rounds })] });
+    const id = await apply(s.c, u);
+    expect((await get(s.c, id)).close_on).toBe(addDays(today, 20));
+    const later = await ready();
+    const waits = await apply(later.c, u);
+    await later.c('POST', `/applications/${waits}/submit`);
+    await staff.c('POST', `/applications/${waits}/status`, { status: 'fix', note: 'Yangi skan kerak' });
+    vi.useFakeTimers({ now: Date.now() + 30 * 86400_000, toFake: ['Date'] });
+    try {
+      const a = await get(s.c, id);
+      expect(a).toMatchObject({ close_on: addDays(today, 90), blocks: [], intakes: [] });
+      await refreshDrafts(env, u);
+      expect(await one('SELECT close_on FROM applications WHERE id = ?', id)).toEqual({ close_on: addDays(today, 90) });
+      // The first round closed while the student was fixing a document: the next one is still open.
+      expect(await get(later.c, waits)).toMatchObject({ status: 'fix', close_on: addDays(today, 90), blocks: [] });
+      expect((await later.c('POST', `/applications/${waits}/submit`)).status).toBe(200);
+      expect(await one('SELECT close_on FROM applications WHERE id = ?', waits)).toEqual({ close_on: addDays(today, 90) });
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it('a double press sends once', async () => {
     const s = await ready();
     const id = await apply(s.c, await uni());

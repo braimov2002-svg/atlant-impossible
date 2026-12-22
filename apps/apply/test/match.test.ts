@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { cleanProfile } from '../src/shared/profile';
-import { DEFAULT_RULES, evaluate, yearlyUsd, type CheckKey } from '../src/shared/match';
+import { DEFAULT_RULES, evaluate, openIntakes, yearlyUsd, type CheckKey } from '../src/shared/match';
 import { program, RATES, student, TODAY, university } from './sample';
 
 const run = (o: Partial<Parameters<typeof evaluate>[0]> = {}) =>
@@ -117,6 +117,23 @@ describe('can this student get in?', () => {
     expect(run({ program: p }).intake?.term).toBe('2027-09');
     expect(run({ program: p, profile: student({ goals: { level: 'bachelor', term: '2028-03' } }) }).intake?.term).toBe('2028-03');
     expect(run({ program: p, profile: student({ goals: { level: 'bachelor', term: '2027-03' } }) }).intake?.term).toBe('2027-09');
+  });
+
+  it('a university may take applications several times for one start', () => {
+    const p = program({
+      intakes: [
+        { term: '2027-03', close: '2027-01-29', sure: true },
+        { term: '2027-03', close: '2026-10-23', sure: true },
+        { term: '2027-03', close: '2026-12-23', sure: true },
+      ],
+    });
+    // The second round closes before our staff could manage it; the third is the one to aim for.
+    expect(run({ program: p, today: '2026-12-20' })).toMatchObject({ intake: { close: '2027-01-29' }, sendBy: '2027-01-22' });
+    expect(run({ program: p, today: '2026-10-10' }).intake?.close).toBe('2026-10-23');
+    // Only the last one is left, and it is late: still better than nothing.
+    expect(state(run({ program: p, today: '2027-01-28' }), 'deadline')).toMatchObject({ close: '2027-01-29', state: 'near' });
+    expect(state(run({ program: p, today: '2027-02-01' }), 'deadline')).toMatchObject({ close: '2027-01-29', state: 'fail' });
+    expect(openIntakes(p, '2026-10-10', DEFAULT_RULES)).toHaveLength(1);
   });
 
   it('unknown dates are neither met nor missed', () => {

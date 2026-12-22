@@ -4,7 +4,7 @@
 import type { Program, University } from '../shared/catalog';
 import { blockers, matchNeeds, needsOf, progress, type DocLike, type Item, type Need } from '../shared/checklist';
 import { addDays, addWorkDays, tashkentToday } from '../shared/dates';
-import { sendByOf, type Rules } from '../shared/match';
+import { intakeOf, openIntakes, sendByOf, type Rules } from '../shared/match';
 import { missingFor } from '../shared/profile';
 import { stations, turnOf, type Status } from '../shared/status';
 import type { AppDetail, AppEvent, AppRow, SendBlock, UniBrief } from '../shared/types';
@@ -24,8 +24,8 @@ export const briefOf = (id: number, u: University): UniBrief => ({ id, slug: u.s
 export const programOf = (u: University | null | undefined, code: string) => u?.programs.find((p) => p.code === code) ?? null;
 
 /** What follows from the chosen start: closing day, our own last day, expected answer. */
-export function datesOf(program: Program, term: string, rules: Rules) {
-  const intake = program.intakes.find((i) => i.term === term) ?? null;
+export function datesOf(program: Program, term: string, rules: Rules, today = tashkentToday()) {
+  const intake = intakeOf(program, term, today, rules);
   const close = intake?.close ?? null;
   return {
     intake,
@@ -45,6 +45,7 @@ interface Loaded {
   items: Item[];
   /** A draft whose programme has left the catalog. */
   gone: boolean;
+  rules: Rules;
 }
 
 const chunks = <T>(list: T[], size = 90) => Array.from({ length: Math.ceil(list.length / size) }, (_, i) => list.slice(i * size, (i + 1) * size));
@@ -96,7 +97,9 @@ async function load(env: Bindings, me: Pick<User, 'id' | 'role'>, where: string,
     const needs = parse<Need[] | null>(app.needs, null) ?? needsOf(program, studies.get(app.user_id)!);
     const docs = OPEN.includes(app.status) ? current.filter((d) => d.user_id === app.user_id) : used.filter((d) => d.application_id === app.id);
     const items = matchNeeds(needs, docs, today);
-    const dates = draft ? datesOf(program, app.term, settings.rules) : app;
+    // Back with the student while its round closed: the next round for the same start, if there is one.
+    const missed = app.status === 'fix' && !app.sent_at && !!app.close_on && app.close_on < today;
+    const dates = draft || missed ? datesOf(program, app.term, settings.rules, today) : app;
     const due =
       app.status === 'submitted' && app.check_due ? { what: 'check' as const, on: app.check_due }
       : app.status === 'preparing' && app.send_due ? { what: 'send' as const, on: app.send_due }
@@ -132,7 +135,7 @@ async function load(env: Bindings, me: Pick<User, 'id' | 'role'>, where: string,
       updated_at: app.updated_at,
       ...(me.role === 'student' ? {} : { student: { id: app.user_id, name: app.student }, due: due && { ...due, late: due.on < today } }),
     };
-    return { app, row, program, needs, items, gone: draft && !live };
+    return { app, row, program, needs, items, gone: draft && !live, rules: settings.rules };
   });
 }
 
@@ -178,7 +181,7 @@ export async function appDetail(env: Bindings, me: User, id: number): Promise<{ 
     blocks,
     intakes:
       app.status === 'draft'
-        ? program.intakes.filter((i) => i.term !== app.term && (i.close ? i.close >= today : `${i.term}-01` > today)).map((i) => ({ term: i.term, close: i.close ?? null, sure: i.sure }))
+        ? openIntakes(program, today, x.rules).filter((i) => i.term !== app.term).map((i) => ({ term: i.term, close: i.close ?? null, sure: i.sure }))
         : [],
     student_note: app.student_note,
     portal:
@@ -296,11 +299,13 @@ export function docReplaced(db: D1Database, oldId: number, newId: number): D1Pre
   ];
 }
 
-/** Brings the closing days of drafts up to date with the catalog (all, or one university's). */
+/** Brings the closing days of drafts up to date with the catalog and the calendar (all, or one university's). */
 export async function refreshDrafts(env: Bindings, universityId?: number): Promise<void> {
   const db = env.DB;
   const { rules } = await getSettings(db);
-  const groups = await all<{ university_id: number; program_code: string; term: string; close_on: string | null; sure: number | null }>(
+  const today = tashkentToday();
+  // One line per round of the chosen start; a start no longer in the catalog has one empty line.
+  const lines = await all<{ university_id: number; program_code: string; term: string; close_on: string | null; sure: number | null }>(
     db,
     `SELECT DISTINCT a.university_id, a.program_code, a.term, json_extract(i.value, '$.close') AS close_on, json_extract(i.value, '$.sure') AS sure
        FROM applications a JOIN universities n ON n.id = a.university_id
@@ -309,13 +314,20 @@ export async function refreshDrafts(env: Bindings, universityId?: number): Promi
       WHERE a.status = 'draft' ${universityId ? 'AND a.university_id = ?' : ''}`,
     ...(universityId ? [universityId] : []),
   );
-  const changes = groups.map((g) => {
-    const send = sendByOf(g.close_on, rules);
+  const starts = new Map<string, typeof lines>();
+  for (const l of lines) {
+    const key = JSON.stringify([l.university_id, l.program_code, l.term]);
+    starts.set(key, [...(starts.get(key) ?? []), l]);
+  }
+  const changes = [...starts.values()].map((rounds) => {
+    const [g] = rounds;
+    const now = intakeOf({ intakes: rounds.map((r) => ({ term: r.term, close: r.close_on, sure: !!r.sure })) }, g.term, today, rules)!;
+    const close = now.close ?? null;
     return stmt(
       db,
       `UPDATE applications SET close_on = ?1, close_sure = ?2, send_by = ?3
         WHERE status = 'draft' AND university_id = ?4 AND program_code = ?5 AND term = ?6 AND (close_on IS NOT ?1 OR close_sure IS NOT ?2 OR send_by IS NOT ?3)`,
-      g.close_on, g.close_on && g.sure ? 1 : 0, send, g.university_id, g.program_code, g.term,
+      close, close && now.sure ? 1 : 0, sendByOf(close, rules), g.university_id, g.program_code, g.term,
     );
   });
   for (const part of chunks(changes, 50)) await db.batch(part);

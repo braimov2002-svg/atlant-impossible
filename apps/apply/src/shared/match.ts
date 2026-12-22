@@ -65,11 +65,29 @@ export function yearlyUsd(t: Program['tuition'], months: number | null | undefin
 
 export const sendByOf = (close: string | null | undefined, rules: Rules) => (close ? addWorkDays(close, -(rules.check_days + rules.portal_days)) : null);
 
-/** The intake to aim for: the wanted one if it is still open, else the nearest open one, else the last. */
-export function pickIntake(program: Pick<Program, 'intakes'>, today: string, wanted = ''): Intake | null {
-  const list = [...program.intakes].sort((a, b) => a.term.localeCompare(b.term));
-  const open = list.filter((n) => (n.close ? n.close >= today : `${n.term}-01` > today));
-  return open.find((n) => n.term === wanted) ?? open[0] ?? list.at(-1) ?? null;
+type Rounds = Pick<Program, 'intakes'>;
+/** May one still apply? Without a closing day: until the studies begin. */
+export const isOpen = (i: Pick<Intake, 'term' | 'close'>, today: string) => (i.close ? i.close >= today : `${i.term}-01` > today);
+
+/**
+ * A start as it stands today. Some universities take applications several times for one
+ * start: then it is the nearest round our staff can still make, else one still open, else the last.
+ */
+export function intakeOf(program: Rounds, term: string, today: string, rules: Rules): Intake | null {
+  const rounds = program.intakes.filter((i) => i.term === term).sort((a, b) => (a.close ?? '9999').localeCompare(b.close ?? '9999'));
+  const open = rounds.filter((i) => isOpen(i, today));
+  return open.find((i) => !i.close || sendByOf(i.close, rules)! >= today) ?? open[0] ?? rounds.at(-1) ?? null;
+}
+const terms = (list: Intake[]) => [...new Set(list.map((i) => i.term))].sort();
+/** The starts one can still apply for, each once, the nearest first. */
+export const openIntakes = (program: Rounds, today: string, rules: Rules): Intake[] =>
+  terms(program.intakes.filter((i) => isOpen(i, today))).map((term) => intakeOf(program, term, today, rules)!);
+
+/** The start to aim for: the wanted one if it is still open, else the nearest open one, else the last there was. */
+export function pickIntake(program: Rounds, today: string, rules: Rules, wanted = ''): Intake | null {
+  const open = openIntakes(program, today, rules);
+  const last = terms(program.intakes).at(-1);
+  return open.find((i) => i.term === wanted) ?? open[0] ?? (last ? intakeOf(program, last, today, rules) : null);
 }
 
 /** Certificates last a set number of years from the test day (IELTS, TOEFL, TOPIK: two). */
@@ -115,7 +133,7 @@ export function evaluate(o: {
   stats?: { answers: number; accepted: number };
 }): Evaluation {
   const { profile: p, program, rules, today } = o;
-  const intake = pickIntake(program, today, p.goals.term);
+  const intake = pickIntake(program, today, rules, p.goals.term);
   const sendBy = sendByOf(intake?.close, rules);
   const upper = program.level === 'master' || program.level === 'phd';
   const checks: Check[] = [education(program, p, intake), language(program, p, today)];

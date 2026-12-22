@@ -2,7 +2,7 @@ import { Hono } from 'hono';
 import { checkUniversity, type University } from '../../shared/catalog';
 import { askFor, type Need } from '../../shared/checklist';
 import { addWorkDays, tashkentToday } from '../../shared/dates';
-import { pickIntake } from '../../shared/match';
+import { openIntakes, pickIntake } from '../../shared/match';
 import { DOC_TYPES, type DocType } from '../../shared/names';
 import { canMove, STATUSES, type Status } from '../../shared/status';
 import { limit, logAccess, logStmt, needApplication } from '../access';
@@ -36,11 +36,10 @@ app.post('/', studentOnly, async (c) => {
 
   const today = tashkentToday();
   const wanted = text(b.term, 7);
-  const open = program.intakes.filter((i) => (i.close ? i.close >= today : `${i.term}-01` > today));
-  if (wanted && !open.some((i) => i.term === wanted)) bad('invalid:term');
-  const goals = (await readStudies(db, [me.id])).get(me.id)!.goals;
-  const term = wanted || pickIntake(program, today, goals.term)?.term || '';
   const { rules } = await getSettings(db);
+  if (wanted && !openIntakes(program, today, rules).some((i) => i.term === wanted)) bad('invalid:term');
+  const goals = (await readStudies(db, [me.id])).get(me.id)!.goals;
+  const term = wanted || pickIntake(program, today, rules, goals.term)?.term || '';
   const d = datesOf(program, term, rules);
   try {
     const res = await stmt(

@@ -31,13 +31,17 @@ self.addEventListener('fetch', (e) => {
     e.respondWith(caches.match(e.request).then((hit) => hit ?? fetch(e.request).then((res) => save(e.request, res))));
     return;
   }
-  // Pages, icons and flags: the network first, so a new version shows at once; the saved copy when offline.
-  const key = e.request.mode === 'navigate' ? '/' : e.request;
-  e.respondWith(
-    fetch(e.request)
-      .then((res) => save(key, res))
-      .catch(() => caches.match(key).then((hit) => hit ?? Response.error())),
-  );
+  const page = e.request.mode === 'navigate';
+  const key = page ? '/' : e.request;
+  const saved = () => caches.match(key);
+  const fresh = fetch(e.request).then((res) => save(key, res));
+  e.waitUntil(fresh.catch(() => {}));
+  // Icons and flags: the saved copy at once, renewed for the next time.
+  if (!page) return void e.respondWith(saved().then((hit) => hit ?? fresh));
+  // Pages: the network first, so a new version shows at once; the saved copy when offline,
+  // or when a bad line has not answered in four seconds.
+  const late = new Promise((go) => setTimeout(go, 4000)).then(saved).then((hit) => hit ?? fresh);
+  e.respondWith(Promise.race([fresh, late]).catch(() => saved().then((hit) => hit ?? Response.error())));
 });
 
 async function takeShared(request) {

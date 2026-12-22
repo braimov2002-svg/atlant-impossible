@@ -135,7 +135,7 @@ describe('back from Google', () => {
   it('Google sign-in takes over an unverified account', async () => {
     const { id, c: stranger } = await person({ email: 'jabrlanuvchi@example.com', verified: false });
     const link = await makeLink(env, id, 'reset', 60);
-    await sql(`INSERT INTO push_subs (endpoint, user_id) VALUES ('https://fcm.googleapis.com/begona', ?)`, id);
+    await env.DB.prepare(`INSERT INTO push_subs (endpoint, user_id) VALUES ('https://fcm.googleapis.com/begona', ?)`).bind(id).run();
 
     const c = client();
     // Agreeing to the privacy text was the stranger's doing too: the owner is asked again.
@@ -143,10 +143,9 @@ describe('back from Google', () => {
     expect(await user(c)).toMatchObject({ id, email_verified: true, has_google: true, has_password: false, consent: false });
     // Nothing the stranger had lets them in any more.
     expect(await user(stranger)).toBeNull();
+    expect(await one('SELECT count(*) AS n FROM push_subs WHERE user_id = ?', id)).toEqual({ n: 0 });
     expect((await client()('POST', '/auth/login', { email: 'jabrlanuvchi@example.com', password: PASSWORD })).status).toBe(401);
     expect((await client()('POST', '/auth/reset', { token: link, password: 'begona-parol' })).body).toEqual({ error: 'link_expired' });
-    // Nor does their phone hear that something happened here.
-    expect(await many('SELECT 1 FROM push_subs WHERE user_id = ?', id)).toEqual([]);
   });
 
   it('our staff go straight in, without the welcome page', async () => {

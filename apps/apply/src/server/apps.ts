@@ -204,7 +204,8 @@ export async function appDetail(env: Bindings, me: User, id: number): Promise<{ 
         id: e.id, at: e.created_at, kind: e.kind, status: e.status, unusual: !!e.unusual, doc: e.doc, note: mine && !e.public ? '' : e.note, public: !!e.public,
         by: e.user_id ? { id: e.user_id, name: e.who ?? '' } : null,
       })),
-    letters,
+    // Our guess at what a letter means is for our staff to confirm.
+    letters: mine ? letters.map((l) => ({ ...l, suggested: null })) : letters,
     inbox: inbox && env.INBOX_DOMAIN ? `${inbox}@${env.INBOX_DOMAIN}` : null,
   };
   return { detail, app, needs: x.needs, profile: person?.profile ?? null };
@@ -212,7 +213,9 @@ export async function appDetail(env: Bindings, me: User, id: number): Promise<{ 
 
 /** Column names and values for an UPDATE. */
 export type Fields = Partial<Record<keyof ApplicationDb, P>>;
-export const setSql = (set: Fields) => Object.keys(set).map((k) => `${k} = ?`).join(', ');
+/** Whoever has left the team in the meantime keeps nothing: such an application is open to all of our staff. */
+const KEEPER = `(SELECT id FROM users WHERE id = ? AND active = 1 AND role IN ('staff', 'admin'))`;
+export const setSql = (set: Fields) => Object.keys(set).map((k) => `${k} = ${k === 'staff_id' ? KEEPER : '?'}`).join(', ');
 
 /**
  * Moves an application to another status: the change, its line in the history, whatever
@@ -238,17 +241,27 @@ export async function move(
     ]);
   } catch (err) {
     const msg = String(err);
-    if (/NOT NULL constraint failed: events\.application_id/.test(msg)) bad('changed', 409);
+    if (/NOT NULL constraint failed: (events\.application_id|application_docs\.document_id)/.test(msg)) bad('changed', 409);
     if (/UNIQUE constraint failed: applications\./.test(msg)) bad('duplicate', 409);
     throw err;
   }
   if (o.notices?.length) await deliver(c, o.notices.map((n) => n.to));
 }
 
-/** Writes which document stands at which line; the ones they replace stay on record. */
+/**
+ * Writes which document stands at which line; the ones they replace stay on record. When one
+ * of them has just been deleted, replaced or rejected, the whole batch is undone (see `move`).
+ */
 export function useDocs(db: D1Database, applicationId: number, items: Item[]): D1PreparedStatement[] {
   const now = JSON.stringify(Object.fromEntries(items.filter((i) => i.doc_id).map((i) => [i.key, i.doc_id])));
   return [
+    // document_id becomes NULL, which the table refuses.
+    stmt(
+      db,
+      `INSERT INTO application_docs (application_id, key, document_id) SELECT ?1, j.key, NULL FROM json_each(?2) j
+        WHERE NOT EXISTS (SELECT 1 FROM documents d WHERE d.id = j.value AND d.replaced_by IS NULL AND d.status != 'rejected')`,
+      applicationId, now,
+    ),
     stmt(
       db,
       `UPDATE application_docs SET replaced_at = datetime('now') WHERE application_id = ? AND replaced_at IS NULL
@@ -341,7 +354,7 @@ export async function refreshDrafts(env: Bindings, universityId?: number): Promi
       close, close && now.sure ? 1 : 0, sendByOf(close, rules), g.university_id, g.program_code, g.term,
     );
   });
-  for (const part of chunks(changes, 50)) await db.batch(part);
+  for (const part of chunks(changes, 200)) await db.batch(part);
 
   // Drafts that stand before a closed door while the same programme has a later start open.
   const open = (i: string) => `(json_extract(${i}.value, '$.close') >= ?1 OR ((json_extract(${i}.value, '$.close') IS NULL OR json_extract(${i}.value, '$.soft') = 1) AND json_extract(${i}.value, '$.term') || '-01' > ?1))`;
@@ -377,7 +390,7 @@ export async function refreshDrafts(env: Bindings, universityId?: number): Promi
       noticeStmt(db, { to: a.user_id, kind: 'intake', params: { uni: a.uni, term: next.term, ...date }, link: `/apps/${a.id}`, once: `intake:${a.id}:${next.term}`, ifChanged: true }),
     ];
   });
-  for (const part of chunks(moves, 50)) await db.batch(part);
+  for (const part of chunks(moves, 200)) await db.batch(part);
   return [...told];
 }
 

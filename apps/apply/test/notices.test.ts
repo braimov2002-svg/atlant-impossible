@@ -35,6 +35,8 @@ describe('texts', () => {
     expect(dayText('2026-05-21', 'en', '2026-12-22')).toBe('21 May 2026');
     expect(dayText('2027-03', 'uz')).toBe('2027-yil mart');
     expect(noticeText('deadline', { uni: 'Sejong', days: 3, date: '2027-05-21' }, 'ru').title).toBe('Sejong: на отправку 3 дня');
+    // The last day itself is no '0 days left'.
+    for (const kind of ['deadline', 'offer'] as const) for (const lang of LANGS) expect(noticeText(kind, { uni: 'Sejong', days: 0, date: '2027-05-21' }, lang).title).not.toContain('0');
     expect(noticeText('interview', { uni: 'Sejong', at: '2027-01-10 09:00:00' }, 'uz').body).toBe('2027-yil 10-yanvar, 14:00 (Toshkent vaqti).');
   });
 });

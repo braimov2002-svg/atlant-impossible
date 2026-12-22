@@ -17,13 +17,13 @@ const given = args.filter((a) => a !== '--skip-bad');
 const files = (given.length ? given : [root]).flatMap(walk);
 
 const quote = (s) => `'${s.replaceAll("'", "''")}'`;
-// The same rule as in src/server/routes/universities.ts (import): the day alone does not count
-// unless it is later, or an older file would take back what the admin has confirmed since.
+// The same rule as in src/server/routes/universities.ts (import): unless the facts differ, what
+// our staff have confirmed stays as it is, and otherwise only a later day counts.
 const insert = (u) =>
   `INSERT INTO universities (slug, country, data, checked_at) VALUES (${[u.slug, u.country, JSON.stringify(u), u.checked_at].map(quote).join(', ')}) ` +
   `ON CONFLICT(slug) DO UPDATE SET country = excluded.country, data = excluded.data, checked_at = excluded.checked_at, updated_at = datetime('now') ` +
-  `WHERE universities.edited_by IS NULL AND (universities.checked_at < excluded.checked_at ` +
-  `OR json_remove(universities.data, '$.checked_at') <> json_remove(excluded.data, '$.checked_at'));`;
+  `WHERE universities.edited_by IS NULL AND (json_remove(universities.data, '$.checked_at', '$.checked_by') <> json_remove(excluded.data, '$.checked_at', '$.checked_by') ` +
+  `OR (universities.checked_at < excluded.checked_at AND json_extract(universities.data, '$.checked_by') IS NULL));`;
 
 const lines = [];
 const slugs = new Map();

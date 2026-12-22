@@ -63,7 +63,7 @@ export default {
 `,
 );
 
-const config = JSON.parse(readFileSync(join(root, 'wrangler.jsonc'), 'utf8'));
+const config = JSON.parse(readFileSync(join(root, 'wrangler.jsonc'), 'utf8').replace(/^\s*\/\/.*$/gm, ''));
 delete config.assets;
 delete config.$schema;
 config.main = 'worker.ts';

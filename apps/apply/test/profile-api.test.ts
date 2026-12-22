@@ -1,7 +1,7 @@
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
 import { emptyProfile } from '../src/shared/profile';
 import type { ProfileInfo } from '../src/shared/types';
-import { client, env, FILE_KEY, many, one, person, startDb, stopDb, type Client } from './helpers';
+import { client, env, FILE_KEY, many, one, PASSWORD, person, startDb, stopDb, type Client } from './helpers';
 import { student as full } from './sample';
 
 beforeAll(() => startDb(), 60_000);
@@ -18,15 +18,22 @@ async function save(c: Client, sections: unknown) {
   expect(res.status, JSON.stringify(res.body)).toBe(200);
   return res.body as ProfileInfo;
 }
-/** Does `first` right before the next batch of the server, as if another request had been faster. */
-function before(first: () => Promise<unknown>) {
+let waiting = false;
+afterEach(() => expect(waiting, 'before() never had its turn').toBe(false));
+/** Does `first` right before the next batch of the server, `times` in a row, as if another request had been faster. */
+function before(first: () => Promise<unknown>, times = 1) {
   const db = env.DB;
-  env.DB = new Proxy(db, {
+  waiting = true;
+  const watched: D1Database = new Proxy(db, {
     get(target, key) {
       if (key === 'batch') {
         return async (list: D1PreparedStatement[]) => {
-          env.DB = db;
-          await first();
+          if (times-- > 0) {
+            env.DB = db;
+            await first();
+            waiting = times > 0;
+            if (waiting) env.DB = watched;
+          }
           return db.batch(list);
         };
       }
@@ -34,6 +41,7 @@ function before(first: () => Promise<unknown>) {
       return typeof v === 'function' ? v.bind(target) : v;
     },
   });
+  env.DB = watched;
 }
 
 describe('the profile', () => {
@@ -65,6 +73,16 @@ describe('the profile', () => {
     expect(info.missing).toContain('person.surname');
     expect(info).toEqual(await get(s.c));
     expect(await one('SELECT percent, updated_at FROM profiles WHERE user_id = ?', s.id)).toEqual({ percent: info.percent, updated_at: info.updated_at });
+  });
+
+  it('the same once more is no change', async () => {
+    const s = await student();
+    const { goals } = full();
+    await save(s.c, { goals });
+    const then = '2026-01-02 03:04:05';
+    await env.DB.prepare('UPDATE profiles SET updated_at = ? WHERE user_id = ?').bind(then, s.id).run();
+    expect((await save(s.c, { goals })).updated_at).toBe(then);
+    expect((await save(s.c, { goals: { level: 'master' } })).updated_at).not.toBe(then);
   });
 
   it('is saved even when something is typed wrong, and says what', async () => {
@@ -128,7 +146,7 @@ describe('the name of the account', () => {
   });
 });
 
-describe('two saves at once', () => {
+describe('at the same moment', () => {
   it('quick saves of different sections do not lose each other', async () => {
     // Also the very first ones, when there is no row yet.
     for (let round = 0; round < 3; round++) {
@@ -150,5 +168,32 @@ describe('two saves at once', () => {
     expect(info.profile.person).toMatchObject({ given: 'MALIKA', surname: 'KARIMOVA' });
     expect(await get(s.c)).toEqual(info);
     expect(await one('SELECT name FROM users WHERE id = ?', s.id)).toEqual({ name: 'Malika Karimova' });
+  });
+
+  it('gives up when others are faster five times', async () => {
+    const s = await student();
+    let i = 0;
+    before(() => save(s.c, { school: { name: `${++i}-maktab` } }), 5);
+    expect(await s.c('PATCH', '/profile', { school: { city: 'Samarqand' } })).toEqual({ status: 409, body: { error: 'changed' } });
+    expect((await get(s.c)).profile.school).toMatchObject({ name: '5-maktab', city: '' });
+  });
+
+  it('a new name for the account is not undone by saving something else', async () => {
+    const s = await student('malika');
+    before(() => s.c('POST', '/auth/me', { name: 'Nodira Umarova' }));
+    await save(s.c, { person: { phone: '90 123 45 67' } });
+    expect(await one('SELECT name, find FROM users WHERE id = ?', s.id)).toEqual({ name: 'Nodira Umarova', find: `nodira umarova ${s.email} 998901234567` });
+  });
+
+  it('nothing is written back into an account that was erased meanwhile', async () => {
+    // Also the very first save, when there is no row yet.
+    for (const filled of [false, true]) {
+      const s = await student();
+      if (filled) await save(s.c, { person: full().person });
+      before(async () => expect((await s.c('POST', '/auth/delete', { password: PASSWORD })).status).toBe(200));
+      expect(await s.c('PATCH', '/profile', { person: { given: 'Nodira', surname: 'Umarova', phone: '90 765 43 21' } })).toEqual({ status: 404, body: { error: 'not_found' } });
+      expect(await one('SELECT name, find FROM users WHERE id = ?', s.id)).toEqual({ name: '', find: '' });
+      expect(await one('SELECT 1 FROM profiles WHERE user_id = ?', s.id)).toBeNull();
+    }
   });
 });

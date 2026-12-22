@@ -5,6 +5,8 @@ import { canSeal, fromHex, open, seal, toHex } from './crypto';
 
 export const MAX_BYTES = 10 * 1024 * 1024;
 const PART = 512 * 1024;
+/** The free database holds 500 MB. Files leave the last part of it to everything else: signing in, messages, sending. */
+const FULL = 420 * 1024 * 1024;
 
 type Bytes = Uint8Array<ArrayBuffer>;
 export interface FileRow {
@@ -50,14 +52,19 @@ export async function saveFile(env: Bindings, o: { studentId: number; by: number
   );
   const file = { id: res.meta.last_row_id, parts };
   try {
+    if (!env.FILES && res.meta.size_after > FULL) bad('no_room', 503);
     for (let seq = 0; seq < parts; seq++) {
       const sealed = await seal(env, o.bytes.slice(seq * PART, (seq + 1) * PART), about(file, seq));
       if (env.FILES) await env.FILES.put(r2Key(file.id, seq), sealed);
       // As text: binding raw bytes would turn every byte into a number on the way.
       else await run(env.DB, 'INSERT INTO file_parts (file_id, seq, data) VALUES (?, ?, unhex(?))', file.id, seq, toHex(sealed));
     }
+    // R2 knows nothing of an account that was erased while the file was on its way.
+    if (env.FILES && !(await fileRow(env.DB, file.id))) bad('not_found', 404);
   } catch (err) {
     await dropFiles(env, [{ ...file, store }]);
+    // The same in the database: a part without its file is refused.
+    if (/FOREIGN KEY constraint failed/.test(String(err))) bad('not_found', 404);
     throw err;
   }
   return file.id;
@@ -110,7 +117,9 @@ export async function fileResponse(env: Bindings, f: FileRow, download = false):
       if (seq === f.parts) ctl.close();
     },
   });
-  return new Response(stream, {
+  // A Worker says how long the file is, so that the browser can show how far it got, only for such a stream.
+  const sized = typeof FixedLengthStream === 'undefined' ? stream : stream.pipeThrough(new FixedLengthStream(f.size));
+  return new Response(sized, {
     headers: {
       'content-type': f.mime,
       'content-length': String(f.size),

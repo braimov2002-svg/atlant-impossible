@@ -1,8 +1,10 @@
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import { makeLink } from '../src/server/accounts';
 import { sha256 } from '../src/server/crypto';
 import { saveFile } from '../src/server/files';
+import { addLetter } from '../src/server/letters';
 import { profileStmt } from '../src/server/profiles';
-import { DEFAULTS, getSettings } from '../src/server/settings';
+import { DEFAULTS, getSettings, putSetting } from '../src/server/settings';
 import { addDays, addWorkDays, tashkentToday } from '../src/shared/dates';
 import type { Status } from '../src/shared/status';
 import type { Connections, LogRow, Settings, TeamMember } from '../src/shared/types';
@@ -76,12 +78,21 @@ describe('the team', () => {
     expect(await logs()).toEqual([]);
     // Their name they may change.
     expect((await change(admin.id, { name: ' Bosh  admin ' })).status).toBe(200);
+    expect(await one('SELECT name, find FROM users WHERE id = ?', admin.id)).toEqual({ name: 'Bosh admin', find: 'bosh admin admin@example.com' });
 
     expect((await change(staff.id, { role: 'admin' })).status).toBe(200);
     expect((await change(admin.id, { role: 'staff' })).status).toBe(200);
     expect(await change(staff.id, { active: false }, staff)).toEqual(last);
     expect((await change(staff.id, { role: 'staff' })).status).toBe(403);
     expect((await logs()).map((l) => [l.action, l.ref])).toEqual([['role', 'Admin: name > Bosh admin'], ['role', 'Xodim: staff > admin'], ['role', 'Bosh admin: admin > staff']]);
+  });
+
+  it('an admin who signs in with Google can take over too', async () => {
+    const google = await addUser({ email: 'google@example.com', role: 'admin', name: 'Yangi' });
+    await sql(`UPDATE users SET pass_hash = NULL, google_sub = 'g-1', active = 0 WHERE id = ?`, google);
+    expect((await change(admin.id, { active: false })).status).toBe(409);
+    await sql('UPDATE users SET active = 1 WHERE id = ?', google);
+    expect((await change(admin.id, { active: false })).status).toBe(200);
   });
 
   it('two admins cannot leave at the same moment', async () => {
@@ -133,11 +144,28 @@ describe('the team', () => {
     expect((await logs()).map((l) => l.ref)).toEqual(['Aziza: student > staff']);
   });
 
+  it('what somebody wrote and got as a student does not wait for ever once they are staff', async () => {
+    const s = await person({ email: 'free@example.com', name: 'Aziza' });
+    await sql(`INSERT INTO messages (student_id, author_id, staff, body) VALUES (?, ?, 0, 'Salom')`, s.id, s.id);
+    await addLetter(env, { studentId: s.id, applicationId: null, source: 'mail', from: 'info@uni.example', subject: 'Hello', body: 'Hello', files: [] });
+    const waiting = async () => {
+      const { threads, letters } = (await admin.c('GET', '/staff/dashboard')).body.counts;
+      return { threads, letters, badge: (await admin.c('GET', '/pulse')).body.messages, list: (await admin.c('GET', '/letters')).body.letters.length };
+    };
+    expect(await waiting()).toEqual({ threads: 1, letters: 1, badge: 1, list: 1 });
+    expect((await change(s.id, { role: 'staff' })).status).toBe(200);
+    // From here on nobody could open them: they belong to no student.
+    expect(await waiting()).toEqual({ threads: 0, letters: 0, badge: 0, list: 0 });
+  });
+
   it('whoever signed up with the address of a colleague does not get in with that password', async () => {
     const stranger = await person({ email: 'nodira@example.com', name: 'Nodira', verified: false });
     await sql(`INSERT INTO push_subs (endpoint, user_id) VALUES ('https://fcm.googleapis.com/x', ?)`, stranger.id);
+    // A code that would open the app on another computer.
+    await makeLink(env, stranger.id, 'desktop', 10);
     const { status, body } = await change(stranger.id, { role: 'staff' });
     expect(status).toBe(200);
+    expect(await many('SELECT kind FROM one_time')).toEqual([{ kind: 'reset' }]);
     expect((await stranger.c('GET', '/staff/people')).status).toBe(401);
     const login = (password: string) => client()('POST', '/auth/login', { email: 'nodira@example.com', password });
     expect((await login(PASSWORD)).status).toBe(401);
@@ -216,7 +244,10 @@ describe('a link for a new password', () => {
   it('is on record, and is for anyone but yourself', async () => {
     const s = await addUser({ email: 's@example.com' });
     expect(await admin.c('POST', `/admin/reset-link/${admin.id}`)).toEqual({ status: 403, body: { error: 'forbidden' } });
-    for (const id of [999_999, 'x']) expect((await admin.c('POST', `/admin/reset-link/${id}`)).status).toBe(404);
+    // No link works for somebody who is switched off.
+    const gone = await addUser({ email: 'gone@example.com', role: 'staff' });
+    await sql('UPDATE users SET active = 0 WHERE id = ?', gone);
+    for (const id of [gone, 999_999, 'x']) expect((await admin.c('POST', `/admin/reset-link/${id}`)).status).toBe(404);
     expect(await many('SELECT 1 FROM one_time')).toEqual([]);
     for (const id of [s, staff.id]) expect((await admin.c('POST', `/admin/reset-link/${id}`)).status).toBe(200);
     expect(await logs()).toEqual([
@@ -244,6 +275,31 @@ describe('settings', () => {
     expect((await logs()).map((l) => [l.action, l.ref])).toEqual([['settings', 'org,rules'], ['settings', 'org']]);
   });
 
+  it('what was not sent is neither changed nor on record', async () => {
+    await sql(`INSERT INTO settings (key, value) VALUES ('org', '{"telegram":"@atlant_apply","phone":"+998 90 123 45 67"}')`);
+    expect((await save({ rules: { near_pct: 7 } })).body.org).toEqual({ ...DEFAULTS.org, telegram: '@atlant_apply', phone: '+998 90 123 45 67' });
+    expect(await logs()).toMatchObject([{ action: 'settings', ref: 'rules' }]);
+  });
+
+  it('the agency always has a name: it is the title of our messages', async () => {
+    for (const name of ['', '  ', null, { uz: 'Atlant' }]) expect(await save({ org: { name, phone: '1' } })).toEqual({ status: 400, body: { error: 'required:name' } });
+    expect(await getSettings(env.DB)).toEqual(DEFAULTS);
+  });
+
+  it('saved at the same moment are all kept', async () => {
+    for (const round of [1, 2]) {
+      const all = await Promise.all([
+        save({ org: { phone: `+998 90 123 45 6${round}` }, rules: { near_pct: 10 + round } }), save({ org: { address: `Toshkent ${round}` }, rules: { safe_count: 10 + round } }),
+        save({ rates: { KRW: 1400 + round } }), save({ rates: { EUR: 0.8 + round / 100 } }),
+      ]);
+      expect(all.map((r) => r.status)).toEqual([200, 200, 200, 200]);
+      const now = await getSettings(env.DB);
+      expect(now.org).toEqual({ ...DEFAULTS.org, phone: `+998 90 123 45 6${round}`, address: `Toshkent ${round}` });
+      expect(now.rules).toEqual({ ...DEFAULTS.rules, near_pct: 10 + round, safe_count: 10 + round });
+      expect(now).toMatchObject({ rates: { ...DEFAULTS.rates, KRW: 1400 + round, EUR: 0.8 + round / 100 }, rates_auto: false, rates_on: today });
+    }
+  });
+
   it('take only whole numbers in sensible ranges as rules', async () => {
     const wrong: [string, unknown[]][] = [
       ['near_pct', [-1, 31, 2.5, '', null, 'x']], ['safe_rate', [49, 101]], ['safe_count', [0, 51]], ['check_days', [-1, 21]], ['portal_days', [-1, 21, true]],
@@ -259,7 +315,7 @@ describe('settings', () => {
     await sql(`INSERT INTO settings (key, value) VALUES ('rates_on', '"2026-01-01"')`);
     // The same numbers sent along with something else are not a change by hand.
     expect((await save({ rates: DEFAULTS.rates, org: { hours: '9' } })).body).toMatchObject({ rates_auto: true, rates_on: '2026-01-01' });
-    const { body } = await save({ rates: { KRW: 1400, EUR: 0, GBP: 'x', XXX: 5, USD: 7 } });
+    const { body } = await save({ rates: { KRW: 1400, EUR: 0, GBP: 'x', XXX: 5, USD: 7, CZK: true, PLN: 1e308, HUF: [330] } });
     expect(body).toMatchObject({ rates_auto: false, rates_on: today });
     expect(body.rates).toEqual({ ...DEFAULTS.rates, KRW: 1400 });
     expect((await save({ rates_auto: true })).body).toMatchObject({ rates_auto: true, rates: { KRW: 1400 } });
@@ -275,6 +331,20 @@ describe('settings', () => {
     expect(await day()).toBe(addWorkDays(close, -5));
     await save({ rules: { check_days: 4 } });
     expect(await day()).toBe(addWorkDays(close, -7));
+  });
+
+  it('a draft that goes on to the next start on that occasion is announced at once', async () => {
+    const s = await person({ email: 's@example.com' });
+    const intakes = [{ term: '2031-03', close: addDays(today, -1), sure: true }, { term: '2031-09', close: addDays(today, 60), sure: true }];
+    const uni = await addUniversity({ slug: `u${++n}`, programs: [program({ intakes })] });
+    const id = await put(s.id, 'draft');
+    await sql(`UPDATE applications SET university_id = ?, term = '2031-03' WHERE id = ?`, uni, id);
+    Object.assign(env, SECRETS, { MAIL_FROM });
+    const mails: any[] = [];
+    vi.stubGlobal('fetch', async (_url: string, init: RequestInit) => (mails.push(JSON.parse(String(init.body))), Response.json({ id: '1' })));
+    await save({ rules: { portal_days: 4 } });
+    expect(await one('SELECT term FROM applications WHERE id = ?', id)).toEqual({ term: '2031-09' });
+    expect(mails).toMatchObject([{ to: ['s@example.com'] }]);
   });
 });
 
@@ -296,8 +366,10 @@ describe('connections', () => {
     Object.assign(env, SECRETS, { MAIL_FROM, INBOX_DOMAIN: 'xat.example.org' });
     await sql(`INSERT INTO notifications (user_id, kind, mail) SELECT ?, 'message', value FROM json_each('[0,1,1,2,3]')`, staff.id);
     await sql(`INSERT INTO push_subs (endpoint, user_id) VALUES ('https://fcm.googleapis.com/x', ?)`, staff.id);
+    await putSetting(env.DB, 'job_at', '2026-12-22 05:00:00');
     const on = await read();
     expect(on).toMatchObject({
+      job_at: '2026-12-22 05:00:00',
       google: { on: true }, mail: { on: true, via: 'resend', from: MAIL_FROM, queued: 2, failed: 1 }, inbox: { on: true, domain: 'xat.example.org' }, push: { on: true, devices: 1 },
     });
     const text = JSON.stringify(on);
@@ -352,6 +424,9 @@ describe('erasing a student', () => {
     const left = await logs();
     expect(left).toMatchObject([{ user_id: admin.id, action: 'erase' }]);
     expect(JSON.stringify(left)).not.toMatch(/malika|erase@/i);
+    // What is left is nobody any more: not even its new address erases it again.
+    expect((await erase({ confirm: `erased-${s.id}@invalid` })).status).toBe(404);
+    expect(await logs()).toHaveLength(1);
   });
 });
 

@@ -14,6 +14,7 @@ import { canSeal } from '../crypto';
 import { all, bad, badWith, body, first, idOf, later, need, paramId, parse, stmt, text, type Body, type Ctx, type Env } from '../db';
 import { googleBack, googleOn } from '../google';
 import { mailOn, mailVia, sendMail } from '../mail';
+import { deliver } from '../notices';
 import { findText } from '../people';
 import { pushOn } from '../push';
 import { cleanRates, getSettings } from '../settings';
@@ -117,7 +118,14 @@ app.patch('/team/:id', async (c) => {
       logOrUndo(c, 'role', { ref: `${old.name}: ${what.join(', ')}` }),
       // A student's session lasts far longer than one of our staff may.
       ...(off || joins ? [stmt(db, 'DELETE FROM sessions WHERE user_id = ?', id)] : []),
-      ...(joins ? [stmt(db, 'UPDATE users SET manager_id = NULL WHERE id = ?', id)] : []),
+      ...(joins
+        ? [
+            stmt(db, 'UPDATE users SET manager_id = NULL WHERE id = ?', id),
+            // Conversations and letters open only for a student: what is still waiting there would wait for ever.
+            stmt(db, `UPDATE messages SET read_at = datetime('now') WHERE student_id = ? AND read_at IS NULL`, id),
+            stmt(db, `UPDATE letters SET handled_by = ?, handled_at = datetime('now') WHERE user_id = ? AND handled_at IS NULL`, c.get('user').id, id),
+          ]
+        : []),
       ...(unproven
         ? [stmt(db, 'UPDATE users SET pass_hash = NULL, pass_salt = NULL WHERE id = ?', id), ...['one_time', 'push_subs'].map((t) => stmt(db, `DELETE FROM ${t} WHERE user_id = ?`, id))]
         : []),
@@ -161,6 +169,8 @@ app.post('/students/:id/erase', async (c) => {
 const ORG: Record<keyof Org, number> = { name: 60, phone: 60, telegram: 60, email: 100, address: 200, hours: 100 };
 const RULES: Record<keyof Rules, [min: number, max: number]> = { near_pct: [0, 30], safe_rate: [50, 100], safe_count: [1, 50], check_days: [0, 20], portal_days: [0, 20] };
 const section = (v: unknown): Body => (v && typeof v === 'object' && !Array.isArray(v) ? (v as Body) : {});
+/** What of `next` is not yet so in `old`: the fields of a section, or the value itself. */
+const difference = (old: unknown, next: unknown) => (typeof next === 'object' ? Object.fromEntries(Object.entries(next as Body).filter(([k, v]) => v !== (old as Body)[k])) : next);
 
 app.get('/settings', async (c) => c.json(await getSettings(c.env.DB)));
 
@@ -171,7 +181,9 @@ app.put('/settings', async (c) => {
   const next: Settings = { ...old, org: { ...old.org }, rules: { ...old.rules }, rates: { ...old.rates, ...cleanNew(b.rates) } };
   const [org, rules] = [section(b.org), section(b.rules)];
   for (const k of Object.keys(ORG) as (keyof Org)[]) if (org[k] !== undefined) next.org[k] = text(org[k], ORG[k]);
-  next.org.telegram = next.org.telegram.replace(/^(https?:\/\/)?(t\.me\/)?@?/i, '');
+  // It is the title of our messages.
+  if (org.name !== undefined && !next.org.name) bad('required:name');
+  if (org.telegram !== undefined) next.org.telegram = next.org.telegram.replace(/^(https?:\/\/)?(t\.me\/)?@?/i, '');
   for (const k of Object.keys(RULES) as (keyof Rules)[]) {
     const v = rules[k];
     if (v === undefined) continue;
@@ -184,20 +196,23 @@ app.put('/settings', async (c) => {
   if (b.rates_auto !== undefined) next.rates_auto = typeof b.rates_auto === 'boolean' ? b.rates_auto : bad('invalid:rates_auto');
 
   const changed = (Object.keys(next) as (keyof Settings)[]).filter(differs);
-  if (changed.length) {
-    await db.batch([
-      ...changed.map((k) =>
-        stmt(
-          db, `INSERT INTO settings (key, value) VALUES (?, ?) ON CONFLICT (key) DO UPDATE SET value = excluded.value, updated_at = datetime('now')`,
-          k, JSON.stringify(next[k]),
-        ),
+  if (!changed.length) return c.json(old);
+  await db.batch([
+    ...changed.map((k) =>
+      stmt(
+        db,
+        // Only what is new goes on top of what is there by now: another field may be being saved at the same moment.
+        `INSERT INTO settings (key, value) VALUES (?, ?) ON CONFLICT (key) DO UPDATE SET value = json_patch(value, ?), updated_at = datetime('now')`,
+        k, JSON.stringify(next[k]), JSON.stringify(difference(old[k], next[k])),
       ),
-      logStmt(c, 'settings', { ref: changed.join() }),
-    ]);
-    // Our own last day for sending follows from how many days we need.
-    if (next.rules.check_days !== old.rules.check_days || next.rules.portal_days !== old.rules.portal_days) await later(c, refreshDrafts(c.env));
+    ),
+    logStmt(c, 'settings', { ref: changed.join() }),
+  ]);
+  // Our own last day for sending follows from how many days we need.
+  if (next.rules.check_days !== old.rules.check_days || next.rules.portal_days !== old.rules.portal_days) {
+    await later(c, refreshDrafts(c.env).then((told) => (told.length ? deliver(c, told) : null)));
   }
-  return c.json(next);
+  return c.json(await getSettings(db));
 });
 
 /** Only the rates that were sent and make sense; the rest stay as they are. */

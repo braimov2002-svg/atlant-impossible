@@ -42,8 +42,9 @@ export function cleanRates(v: unknown): Rates {
   const r = (v && typeof v === 'object' ? v : {}) as Record<string, unknown>;
   const out: Rates = {};
   for (const c of CURRENCIES) {
-    const n = Number(r[c]);
-    if (Number.isFinite(n) && n > 0) out[c as Currency] = n;
+    const v = r[c];
+    const n = typeof v === 'number' || typeof v === 'string' ? Number(v) : NaN;
+    if (n > 0 && n < 1e7) out[c as Currency] = n;
   }
   out.USD = 1;
   return out;

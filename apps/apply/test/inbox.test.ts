@@ -1,5 +1,6 @@
 import { Buffer } from 'node:buffer';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import { toBase64Url } from '../src/server/crypto';
 import type { Bindings } from '../src/server/db';
 import { fileRow, readFile } from '../src/server/files';
 import { htmlText, onEmail, registrable, suggestStatus } from '../src/server/inbox';
@@ -26,7 +27,7 @@ beforeAll(async () => {
 }, 60_000);
 afterAll(() => stopDb());
 beforeEach(async () => {
-  for (const t of ['letters', 'files', 'events', 'notifications']) await sql(`DELETE FROM ${t}`);
+  for (const t of ['letters', 'files', 'events', 'notifications', 'attempts']) await sql(`DELETE FROM ${t}`);
 });
 afterEach(() => vi.unstubAllGlobals());
 
@@ -224,11 +225,71 @@ describe('incoming mail', () => {
     }
   });
 
+  it('wakes the phones of the student and of whoever keeps the application, and nobody else', async () => {
+    const pair = (await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign', 'verify'])) as CryptoKeyPair;
+    const e = { ...env, VAPID_PUBLIC: toBase64Url(new Uint8Array(await crypto.subtle.exportKey('raw', pair.publicKey))), VAPID_PRIVATE: (await crypto.subtle.exportKey('jwk', pair.privateKey)).d! };
+    const woken: string[] = [];
+    vi.stubGlobal('fetch', async (url: string) => (woken.push(url.split('/').pop()!), new Response(null, { status: 201 })));
+    for (const [name, p] of Object.entries({ admin, keeper, student })) await sql('INSERT INTO push_subs (endpoint, user_id) VALUES (?, ?)', `https://fcm.googleapis.com/fcm/send/${name}`, p.id);
+    await send({ text: 'x' }, e);
+    expect(woken.sort()).toEqual(['keeper', 'student']);
+    await sql('DELETE FROM push_subs');
+  });
+
   it('our own mails are refused: an account whose address is its own inbox would write to itself for ever', async () => {
     const e = { ...env, MAIL_FROM: 'Atlant Apply <Xabar@example.org>' };
     expect(await send({ from: 'Atlant Apply <xabar@example.org>', text: 'x' }, e)).toBeTruthy();
     expect(await send({ from: 'bar@example.org', text: 'x' }, e)).toBeUndefined();
     expect(await one('SELECT count(*) AS n FROM letters')).toEqual({ n: 1 });
+  });
+
+  it('a flood to one address is put off, not refused, and does not hold up the others', async () => {
+    const second = await addUser({ email: 's4@example.com' });
+    await sql(`UPDATE users SET inbox = 'second-22222' WHERE id = ?`, second);
+    for (let i = 0; i < 40; i++) expect(await send({ text: 'x' })).toBeUndefined();
+    const real = mail({ id: '<real@example.edu>', text: 'x' });
+    // A letter that matters may be among them: its sender hears "later" and tries again.
+    await expect(onEmail(real.message, env)).rejects.toThrow();
+    expect(real.refused()).toBeUndefined();
+    expect(await one('SELECT count(*) AS n FROM letters')).toEqual({ n: 40 });
+    expect(await send({ to: 'second-22222@xat.example.org', text: 'x' })).toBeUndefined();
+    await sql(`UPDATE attempts SET until = datetime('now', '-1 minute')`);
+    expect(await send({ id: '<real@example.edu>', text: 'x' })).toBeUndefined();
+    expect(await one('SELECT count(*) AS n FROM letters')).toEqual({ n: 42 });
+  });
+
+  it('the largest letter stays within the 50 queries that one run may make', async () => {
+    const pair = (await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign', 'verify'])) as CryptoKeyPair;
+    const PART = 512 * 1024;
+    let queries = 0;
+    // A batch counts as one.
+    const DB = new Proxy(env.DB, {
+      get: (t, k) => (k === 'prepare' ? (q: string) => (queries++, t.prepare(q)) : (list: D1PreparedStatement[]) => ((queries -= list.length - 1), t.batch(list))),
+    });
+    const e = {
+      ...env, DB, RESEND_API_KEY: 'test', MAIL_FROM: 'Atlant Apply <xabar@example.org>',
+      VAPID_PUBLIC: toBase64Url(new Uint8Array(await crypto.subtle.exportKey('raw', pair.publicKey))), VAPID_PRIVATE: (await crypto.subtle.exportKey('jwk', pair.privateKey)).d!,
+    };
+    // Mails wait for others too, and the phone of the student is gone.
+    for (let i = 0; i < 9; i++) await sql(`INSERT INTO notifications (user_id, kind, params, mail, mail_next) VALUES (?, 'note', '{"uni":"x","note":"x"}', 1, '2026-01-01 00:00:00')`, keeper.id);
+    await sql(`INSERT INTO push_subs (endpoint, user_id) VALUES ('https://fcm.googleapis.com/fcm/send/gone', ?)`, student.id);
+    vi.stubGlobal('fetch', async (url: string) => (url.includes('resend') ? Response.json({ id: '1' }) : new Response(null, { status: 410 })));
+    await putSetting(env.DB, 'origin', 'https://apply.example');
+    try {
+      const sizes = [4 * PART + 1000, 4 * PART + 1000, 4 * PART + 1000, 4 * PART + 1000, 4 * PART - 4000];
+      await send({ text: 'x', files: await Promise.all(sizes.map(async (size, i) => ({ name: `${i}.pdf`, bytes: await bytes(size) }))) }, e);
+      expect(await one('SELECT count(*) AS n FROM file_parts')).toEqual({ n: 24 });
+      expect(await one('SELECT count(*) AS n FROM notifications WHERE mail = 2')).toEqual({ n: 5 });
+      expect(await many('SELECT 1 FROM push_subs')).toEqual([]);
+      expect(queries).toBeLessThanOrEqual(50);
+    } finally {
+      await sql(`DELETE FROM settings WHERE key = 'origin'`);
+    }
+  });
+
+  it('the address of the sender cannot be hidden behind a long name', async () => {
+    await send({ from: `"Sejong University ${'.'.repeat(400)}" <someone@example.com>`, text: 'x' });
+    expect((await one('SELECT sender FROM letters')).sender).toMatch(/^Sejong University \.+ <someone@example\.com>$/);
   });
 
   it('a mail without a subject or without words still says something', async () => {
@@ -366,6 +427,18 @@ describe('attachments', () => {
     expect(await body()).toMatch(/: b\.pdf$/);
   });
 
+  it('take at most 40 MB of the place a student has; the words arrive all the same', async () => {
+    const MB = 1024 * 1024;
+    const has = (size: number, by: number | null) => sql(`INSERT INTO files (user_id, name, mime, size, parts, uploaded_by) VALUES (?, 'x.pdf', 'application/pdf', ?, 1, ?)`, student.id, size, by);
+    await has(40 * MB - 1000, null);
+    // What the student or our staff put in is counted elsewhere.
+    await has(70 * MB, student.id);
+    await has(70 * MB, keeper.id);
+    await send({ text: 'Dear Malika', files: [{ name: 'large.pdf', bytes: await bytes(1001) }, { name: 'small.pdf', bytes: await bytes(1000) }] });
+    expect(await names()).toEqual(['small.pdf']);
+    expect(await body()).toMatch(/^Dear Malika\n\n.*40 MB.*: large\.pdf$/);
+  });
+
   it('a small picture inside the text is decoration, a large one may be the letter itself', async () => {
     const files = [{ name: 'logo.png', type: 'image/png', bytes: PNG(5000), inline: true }, { name: 'letter.png', type: 'image/png', bytes: PNG(90_000), inline: true }, { name: 'a.pdf', bytes: await bytes() }];
     await send({ html: '<p>Hello</p><img src="cid:pic">', files });
@@ -411,6 +484,11 @@ describe('html made into plain text', () => {
     expect((await lettersFor(env, sejong))[0].body).toBe('marked words');
   });
 
+  it('a plain part that only asks for another program does not hide the letter', async () => {
+    await send({ text: 'To view this message, please use a mail program that can show HTML.', html: `<p>Dear Malika,</p><p>You have been admitted to our university.</p><p>${'The dormitory opens in February. '.repeat(5)}</p>` });
+    expect(await lettersFor(env, sejong)).toMatchObject([{ body: expect.stringMatching(/^Dear Malika,\n\nYou have been admitted/), suggested: 'accepted' }]);
+  });
+
   it('is at most 20 000 characters and does not choke on nonsense', () => {
     expect(htmlText(`<p>${'word '.repeat(10_000)}</p>`).length).toBeLessThanOrEqual(20_000);
     for (const [bad, out] of [['a < b', 'a < b'], ['<p>x', 'x'], ['x <a href="', 'x'], ['<script>x', ''], ['<!-- x', ''], ['&bogus; &#0; &#x110000;', '&bogus;'], ['<a href="javascript:alert(1)">go</a>', 'go'], ['', '']]) {
@@ -419,6 +497,7 @@ describe('html made into plain text', () => {
     // Made to be slow: each of these would take minutes if every start were followed to the end.
     const started = performance.now();
     for (const piece of ['<a href="', '<', '<!--', '<p ', '&#', '<style>', "<a x='", '<a href="x">', '\n ', '&nbsp;', '<b> ', '<a href="https://x.y">z</a>']) htmlText(piece.repeat(100_000));
+    for (const piece of ['a="b" ', "a='>' ", 'a = ', '" ']) htmlText(`<p ${piece.repeat(400_000)}>`);
     expect(performance.now() - started).toBeLessThan(4000);
   });
 });

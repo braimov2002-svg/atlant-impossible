@@ -1,5 +1,7 @@
 -- Atlant Apply: the whole database.
 -- "sealed" columns hold AES-256-GCM text made with the FILE_KEY secret.
+-- AUTOINCREMENT: the number of a deleted row never comes back, so a page or a download that is
+-- still open cannot end up with somebody else's (documents take theirs from the clock).
 
 CREATE TABLE users (
   id             INTEGER PRIMARY KEY,
@@ -12,8 +14,6 @@ CREATE TABLE users (
   lang           TEXT NOT NULL DEFAULT 'uz' CHECK (lang IN ('uz', 'ru', 'en')),
   pass_hash      TEXT,
   pass_salt      TEXT,
-  fails          INTEGER NOT NULL DEFAULT 0,
-  locked_until   TEXT,
   active         INTEGER NOT NULL DEFAULT 1,
   consent_at     TEXT,
   consent_version TEXT,
@@ -62,7 +62,7 @@ CREATE TABLE profiles (
 
 -- Files are kept encrypted, in parts of 512 KB, here or in R2.
 CREATE TABLE files (
-  id          INTEGER PRIMARY KEY,
+  id          INTEGER PRIMARY KEY AUTOINCREMENT,
   user_id     INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
   name        TEXT NOT NULL,
   mime        TEXT NOT NULL,
@@ -98,10 +98,12 @@ CREATE TABLE documents (
   created_at  TEXT NOT NULL DEFAULT (datetime('now'))
 );
 CREATE INDEX documents_user ON documents(user_id, replaced_by);
+CREATE INDEX documents_file ON documents(file_id);
+CREATE INDEX documents_next ON documents(replaced_by) WHERE replaced_by IS NOT NULL;
 CREATE INDEX documents_expiry ON documents(expires_on) WHERE expires_on IS NOT NULL AND replaced_by IS NULL;
 
 CREATE TABLE universities (
-  id         INTEGER PRIMARY KEY,
+  id         INTEGER PRIMARY KEY AUTOINCREMENT,
   slug       TEXT NOT NULL UNIQUE,
   country    TEXT NOT NULL,
   active     INTEGER NOT NULL DEFAULT 1,
@@ -120,7 +122,7 @@ CREATE TABLE favorites (
 
 -- "My university is not in the list."
 CREATE TABLE requests (
-  id            INTEGER PRIMARY KEY,
+  id            INTEGER PRIMARY KEY AUTOINCREMENT,
   user_id       INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
   name          TEXT NOT NULL,
   country       TEXT NOT NULL DEFAULT '',
@@ -136,7 +138,7 @@ CREATE INDEX requests_status ON requests(status, id);
 CREATE INDEX requests_user ON requests(user_id);
 
 CREATE TABLE applications (
-  id              INTEGER PRIMARY KEY,
+  id              INTEGER PRIMARY KEY AUTOINCREMENT,
   user_id         INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
   university_id   INTEGER NOT NULL REFERENCES universities(id),
   program_code    TEXT NOT NULL,
@@ -207,7 +209,7 @@ CREATE TABLE events (
 CREATE INDEX events_application ON events(application_id, id);
 
 CREATE TABLE letters (
-  id             INTEGER PRIMARY KEY,
+  id             INTEGER PRIMARY KEY AUTOINCREMENT,
   user_id        INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
   application_id INTEGER REFERENCES applications(id) ON DELETE SET NULL,
   source         TEXT NOT NULL CHECK (source IN ('mail', 'staff')),
@@ -222,12 +224,14 @@ CREATE TABLE letters (
 );
 CREATE INDEX letters_user ON letters(user_id, id);
 CREATE INDEX letters_application ON letters(application_id);
+CREATE INDEX letters_open ON letters(user_id) WHERE handled_at IS NULL;
 CREATE UNIQUE INDEX letters_message ON letters(user_id, message_id) WHERE message_id IS NOT NULL;
 CREATE TABLE letter_files (
   letter_id INTEGER NOT NULL REFERENCES letters(id) ON DELETE CASCADE,
   file_id   INTEGER NOT NULL REFERENCES files(id) ON DELETE CASCADE,
   PRIMARY KEY (letter_id, file_id)
 );
+CREATE INDEX letter_files_file ON letter_files(file_id);
 
 -- One conversation per student.
 CREATE TABLE messages (
@@ -257,6 +261,7 @@ CREATE TABLE notifications (
   created_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
 CREATE INDEX notifications_user ON notifications(user_id, id);
+CREATE INDEX notifications_unread ON notifications(user_id) WHERE read_at IS NULL;
 CREATE INDEX notifications_mail ON notifications(mail_next) WHERE mail = 1;
 
 CREATE TABLE push_subs (

@@ -73,6 +73,8 @@ jobs:
   release:
     name: Put the installers in the apply-setup release
     needs: build
+    # Students install these files: not from any working branch, only from main and the one the app is made on.
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/claude/happy-cori-av6vdh'
     runs-on: ubuntu-24.04
     permissions:
       contents: write

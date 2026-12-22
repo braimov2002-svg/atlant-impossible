@@ -91,6 +91,8 @@ export interface DocInfo extends DocLike {
   reviewed_at: string | null;
   /** Applications already sent with it: then it can be replaced but not deleted. */
   used: number;
+  /** Our staff uploaded it, so they may delete it. */
+  by_staff: boolean;
 }
 /** POST /documents: multipart `file` and these fields. Answers { id }. */
 export interface DocUpload {
@@ -252,7 +254,7 @@ export interface AppDetail extends AppRow {
  * those that came back) ask for, each paper once, with the applications it is for.
  */
 export interface Needed extends Item {
-  for: { from: { id: number; university: UniBrief; send_by: string | null }; /** The university's own remark on it. */ note?: Text3 }[];
+  for: { from: { id: number; university: UniBrief; send_by: string | null }; /** The university's own remark on it. */ note?: Text3; /** This one can do without it, or takes it after sending. */ wait?: true }[];
 }
 /** POST /applications → { id } */
 export interface NewApplication {
@@ -373,7 +375,7 @@ export interface LogRow {
   ref: string;
 }
 export const LOG_ACTIONS = [
-  'file', 'profile', 'portal_password', 'review', 'status', 'take', 'reset_link', 'role', 'settings', 'catalog', 'erase', 'login_failed', 'export',
+  'file', 'doc_add', 'doc_delete', 'profile', 'portal_password', 'review', 'status', 'take', 'reset_link', 'role', 'settings', 'catalog', 'erase', 'login_failed', 'export',
 ] as const;
 export type LogAction = (typeof LOG_ACTIONS)[number];
 

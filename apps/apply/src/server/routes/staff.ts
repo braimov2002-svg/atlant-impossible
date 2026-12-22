@@ -49,10 +49,11 @@ export const pageOf = (c: Ctx) => Math.min(10_000, Math.max(1, Math.trunc(Number
 
 // --- searching -----------------------------------------------------------
 
-/** What was typed, word by word; a phone number is one word however it is spaced. */
+const PHONE = /^[\d\s+()-]+$/;
+/** What was typed, word by word; a phone number is one word however it is spaced, and only its digits count. */
 function wordsOf(q: string | undefined) {
   const s = text(q, 100).toLowerCase();
-  const words = /^[\d\s+()-]+$/.test(s) ? [s.replace(/\D/g, '')] : s.split(' ');
+  const words = (PHONE.test(s) ? [s] : s.split(' ')).map((w) => (PHONE.test(w) ? w.replace(/\D/g, '') : w));
   return words.filter((w) => fold(w)).slice(0, 6);
 }
 /** One word in users.find, where names are folded but addresses are not. Not LIKE: D1 refuses patterns over 50 bytes. */
@@ -140,7 +141,8 @@ app.get('/dashboard', async (c) => {
         db,
         `SELECT (SELECT count(*) FROM users u WHERE u.role = 'student' AND u.erased_at IS NULL AND ${see.sql}) AS students,
                 (SELECT count(*) FROM requests WHERE status = 'open') AS requests,
-                (SELECT count(DISTINCT m.student_id) FROM messages m JOIN users u ON u.id = m.student_id WHERE m.staff = 0 AND m.read_at IS NULL AND ${see.sql}) AS threads,
+                (SELECT count(DISTINCT m.student_id) FROM messages m JOIN users u ON u.id = m.student_id
+                  WHERE u.role = 'student' AND m.staff = 0 AND m.read_at IS NULL AND ${see.sql}) AS threads,
                 (SELECT count(*) FROM letters l JOIN users u ON u.id = l.user_id LEFT JOIN applications a ON a.id = l.application_id
                   WHERE l.handled_at IS NULL AND l.body != '' AND ${see.sql} AND (a.id IS NULL OR ${may.sql})) AS letters`,
         ...see.params, ...see.params, ...see.params, ...may.params,
@@ -254,6 +256,9 @@ app.get('/students/:id', async (c) => {
   } satisfies StudentDetail);
 });
 
+/** Of the users table: who may keep a student. */
+const OURS = `active = 1 AND role IN ('staff', 'admin')`;
+
 /** Who manages the student: staff take a free one or give up their own, the admin gives them to anyone. */
 app.patch('/students/:id', async (c) => {
   const db = c.env.DB;
@@ -263,18 +268,22 @@ app.patch('/students/:id', async (c) => {
   if (to === undefined) bad('required:manager_id');
   const own = s.manager_id === null || s.manager_id === me.id;
   if (me.role !== 'admin' && (!own || (to !== null && to !== me.id))) bad('has_manager', 409);
-  const keeper = typeof to === 'number' ? await first<{ name: string }>(db, `SELECT name FROM users WHERE id = ? AND active = 1 AND role IN ('staff', 'admin')`, to) : null;
+  const keeper = typeof to === 'number' ? await first<{ name: string }>(db, `SELECT name FROM users WHERE id = ? AND ${OURS}`, to) : null;
   if (to !== null && !keeper) bad('invalid:manager_id');
   if (to === s.manager_id) return c.json({ ok: true });
   try {
     await db.batch([
-      stmt(db, 'UPDATE users SET manager_id = ? WHERE id = ? AND manager_id IS ?', to as number | null, s.id, s.manager_id),
+      stmt(
+        db, `UPDATE users SET manager_id = ?1 WHERE id = ?2 AND manager_id IS ?3 AND (?1 IS NULL OR EXISTS (SELECT 1 FROM users WHERE id = ?1 AND ${OURS}))`,
+        to as number | null, s.id, s.manager_id,
+      ),
       logOrUndo(c, 'take', { student: s.id, ref: keeper?.name }),
     ]);
   } catch (err) {
-    // Somebody else was faster.
-    if (undone(err)) bad('has_manager', 409);
-    throw err;
+    if (!undone(err)) throw err;
+    // Somebody else was faster, or the keeper has just been switched off.
+    if (me.role === 'admin') bad('changed', 409);
+    bad('has_manager', 409);
   }
   return c.json({ ok: true });
 });
@@ -295,7 +304,7 @@ app.patch('/students/:id/profile', async (c) => {
 // --- colleagues and conversations ----------------------------------------
 
 app.get('/people', async (c) =>
-  c.json({ people: await all(c.env.DB, `SELECT id, name FROM users WHERE active = 1 AND role IN ('staff', 'admin') ORDER BY name COLLATE NOCASE, id`) }),
+  c.json({ people: await all(c.env.DB, `SELECT id, name FROM users WHERE ${OURS} ORDER BY name COLLATE NOCASE, id`) }),
 );
 
 app.get('/threads', async (c) => {

@@ -21,6 +21,14 @@ export async function pushStart(key: string): Promise<PushState> {
   await api('POST', '/push', { endpoint: sub.endpoint });
   return 'on';
 }
+/** Nobody is signed in: the server may have forgotten this device, so it is told again after the next sign-in. */
+export const pushForget = () => {
+  try {
+    localStorage.removeItem('apply_push');
+  } catch {
+    // A browser that keeps nothing has nothing to forget.
+  }
+};
 /** After signing in: a device somebody else left without signing out now belongs to this person. */
 export async function pushAgain(userId: number) {
   if (!can() || Notification.permission !== 'granted' || localStorage.getItem('apply_push') === String(userId)) return;
@@ -35,6 +43,6 @@ export async function pushStop() {
   const sub = await (await navigator.serviceWorker.getRegistration())?.pushManager.getSubscription();
   if (!sub) return;
   await api('DELETE', '/push', { endpoint: sub.endpoint }).catch(() => {});
-  localStorage.removeItem('apply_push');
+  pushForget();
   await sub.unsubscribe();
 }

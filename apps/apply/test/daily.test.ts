@@ -25,7 +25,7 @@ beforeAll(async () => {
 }, 60_000);
 afterAll(() => stopDb());
 beforeEach(async () => {
-  for (const t of ['applications', 'files', 'notifications', 'settings', 'push_subs']) await sql(`DELETE FROM ${t}`);
+  for (const t of ['applications', 'letters', 'files', 'notifications', 'settings', 'push_subs']) await sql(`DELETE FROM ${t}`);
   await putSetting(env.DB, 'rates_auto', false);
   vi.mocked(refreshDrafts).mockClear().mockResolvedValue([]);
 });
@@ -56,20 +56,35 @@ const days = async (kind: string) => (await given(kind)).map((x) => x.params.day
 /** Notices the errors that would only fill the log, and lets the test look at them. */
 const quiet = () => vi.spyOn(console, 'error').mockImplementation(() => {});
 
-/** The database with every call to it counted; a batch is one, as Cloudflare counts. */
-function counted(db: D1Database) {
+/** The database with every call to it counted, and refused after `max`; a batch is one, as Cloudflare counts. */
+function counted(db: D1Database, max = Infinity) {
   const calls = { n: 0 };
+  const ask = async (work: () => unknown) => {
+    if (++calls.n > max) throw new Error('too many queries');
+    return work();
+  };
   const inside = new Map<D1PreparedStatement, D1PreparedStatement>();
   const wrap = (s: D1PreparedStatement): D1PreparedStatement => {
-    const w = new Proxy(s, { get: (x, k) => (...a: unknown[]) => (k === 'bind' ? wrap(x.bind(...a)) : (calls.n++, (x[k as 'all'] as Function).apply(x, a))) });
+    const w = new Proxy(s, { get: (x, k) => (...a: unknown[]) => (k === 'bind' ? wrap(x.bind(...a)) : ask(() => (x[k as 'all'] as Function).apply(x, a))) });
     inside.set(w, s);
     return w;
   };
   const DB = new Proxy(db, {
-    get: (x, k) => (k === 'prepare' ? (q: string) => wrap(x.prepare(q)) : (list: D1PreparedStatement[]) => (calls.n++, x.batch(list.map((s) => inside.get(s)!)))),
+    get: (x, k) => (k === 'prepare' ? (q: string) => wrap(x.prepare(q)) : (list: D1PreparedStatement[]) => ask(() => x.batch(list.map((s) => inside.get(s)!)))),
   });
   return { DB, calls };
 }
+
+/** What the server has when pushes and mails are switched on. */
+const MAILS = { RESEND_API_KEY: 'test', MAIL_FROM: 'Atlant Apply <xabar@example.org>' };
+async function pushKeys() {
+  const pair = (await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign', 'verify'])) as CryptoKeyPair;
+  return { VAPID_PUBLIC: toBase64Url(new Uint8Array(await crypto.subtle.exportKey('raw', pair.publicKey))), VAPID_PRIVATE: (await crypto.subtle.exportKey('jwk', pair.privateKey)).d! };
+}
+const waitingMails = async (count: number) => {
+  for (let i = 0; i < count; i++) await insert('notifications', { user_id: student, kind: 'note', params: '{"uni":"Inha University","note":"x"}', link: '/apps/1', mail: 1, mail_next: '2026-01-01 00:00:00' });
+};
+const sentMails = async () => (await one('SELECT count(*) AS n FROM notifications WHERE mail = 2')).n;
 
 describe('reminders', () => {
   it('reminders at 14, 7, 3 and 1 days, once each', async () => {
@@ -283,6 +298,34 @@ it('cleans up what has run out, and read notifications after 180 days', async ()
   expect((await many('SELECT link FROM notifications ORDER BY id')).map((x) => x.link)).toEqual(['never read', 'read']);
 });
 
+it('what a run that was cut off in the middle has left goes after a day', async () => {
+  const [old, fresh] = [`${addDays(DAY, -2)} 01:00:00`, `${DAY} 01:00:00`];
+  const file = async (created_at: string, store = 'd1') => {
+    const id = await insert('files', { user_id: student, name: 'a.pdf', mime: 'application/pdf', size: 1, parts: 2, store, created_at });
+    if (store === 'd1') await insert('file_parts', { file_id: id, seq: 0, data: 'x' });
+    return id;
+  };
+  const letter = (created_at: string, body: string) => insert('letters', { user_id: student, source: 'mail', body, created_at });
+  const [paper, replaced, scan] = [await file(old), await file(old), await file(old)];
+  const now = await insert('documents', { user_id: student, type: 'passport', file_id: paper });
+  await insert('documents', { user_id: student, type: 'passport', file_id: replaced, replaced_by: now });
+  const whole = await letter(old, 'sealed');
+  await insert('letter_files', { letter_id: whole, file_id: scan });
+  // Somebody may be storing these at this moment.
+  const [begun, half] = [await file(fresh), await letter(fresh, '')];
+  await file(old);
+  const away = await file(old, 'r2');
+  await letter(old, '');
+
+  const gone: string[] = [];
+  const FILES = { delete: async (keys: string[]) => void gone.push(...keys) } as unknown as R2Bucket;
+  await dailyJobs({ ...env, FILES }, DAY, at(DAY));
+  expect((await many('SELECT id FROM files ORDER BY id')).map((x) => x.id)).toEqual([paper, replaced, scan, begun]);
+  expect((await many('SELECT file_id FROM file_parts ORDER BY file_id')).map((x) => x.file_id)).toEqual([paper, replaced, scan, begun]);
+  expect((await many('SELECT id FROM letters ORDER BY id')).map((x) => x.id)).toEqual([whole, half]);
+  expect(gone).toEqual([`files/${away}/0`, `files/${away}/1`]);
+});
+
 it('one part failing does not stop the others', async () => {
   const log = quiet();
   /** Something to do for every part. */
@@ -290,6 +333,7 @@ it('one part failing does not stop the others', async () => {
     await sql('DELETE FROM notifications');
     await sql('DELETE FROM attempts');
     await insert('attempts', { key: 'old', n: 1, until: '2027-01-01 00:00:00' });
+    await insert('files', { user_id: student, name: 'left.pdf', mime: 'application/pdf', size: 1, parts: 1, created_at: '2027-01-01 00:00:00' });
   };
   await addApp({ send_by: DAY });
   await addApp({ status: 'accepted', offer_until: DAY });
@@ -302,8 +346,9 @@ it('one part failing does not stop the others', async () => {
     ...Object.fromEntries((await many('SELECT DISTINCT kind FROM notifications')).map((x) => [x.kind, true])),
     ...((await getSettings(env.DB)).rates.UZS === 12500 ? { rates: true } : {}),
     ...((await many('SELECT 1 FROM attempts')).length ? {} : { cleaned: true }),
+    ...((await many(`SELECT 1 FROM files WHERE name = 'left.pdf'`)).length ? {} : { leftovers: true }),
   });
-  const everything = { interview: true, offer: true, deadline: true, doc_expiring: true, overdue: true, rates: true, cleaned: true };
+  const everything = { interview: true, offer: true, deadline: true, doc_expiring: true, overdue: true, rates: true, cleaned: true, leftovers: true };
 
   await work();
   vi.mocked(refreshDrafts).mockRejectedValue(new Error('down'));
@@ -312,7 +357,7 @@ it('one part failing does not stop the others', async () => {
   expect(log).toHaveBeenCalledTimes(1);
 
   // Each statement in turn is the one that fails.
-  const hit = { interview: 'interview_at', offer: 'offer_until', deadline: 'x.send_by', doc_expiring: 'expires_on', overdue: 'check_due', rates: `'rates_on'`, cleaned: 'attempts' };
+  const hit = { interview: 'interview_at', offer: 'offer_until', deadline: 'x.send_by', doc_expiring: 'expires_on', overdue: 'check_due', rates: `'rates_on'`, cleaned: 'attempts', leftovers: 'letter_files' };
   for (const [part, words] of Object.entries(hit)) {
     await work();
     await sql(`DELETE FROM settings WHERE key = 'rates'`);
@@ -360,8 +405,8 @@ describe('every hour', () => {
   it('sends waiting mails, 20 at a time, when the address of the site is known', async () => {
     const mails: { to: string[]; html: string }[] = [];
     vi.stubGlobal('fetch', async (_url: string, init: RequestInit) => (mails.push(JSON.parse(String(init.body))), Response.json({ id: '1' })));
-    const e: Bindings = { ...env, RESEND_API_KEY: 'test', MAIL_FROM: 'Atlant Apply <xabar@example.org>' };
-    for (let i = 0; i < 45; i++) await insert('notifications', { user_id: student, kind: 'note', params: '{"uni":"Inha University","note":"x"}', link: '/apps/1', mail: 1, mail_next: '2026-01-01 00:00:00' });
+    const e: Bindings = { ...env, ...MAILS };
+    await waitingMails(45);
     await hourly(e, at(DAY, '01:07'));
     expect(mails).toHaveLength(0);
     await putSetting(env.DB, 'origin', 'https://apply.example');
@@ -375,9 +420,24 @@ describe('every hour', () => {
     expect(mails).toHaveLength(45);
   });
 
+  it('a mail that has waited for days is not sent any more: what it says is over, and the new ones wait behind it', async () => {
+    const subjects: string[] = [];
+    vi.stubGlobal('fetch', async (_url: string, init: RequestInit) => (subjects.push(JSON.parse(String(init.body)).subject), Response.json({ id: '1' })));
+    const waiting = (age: string, days: number) =>
+      sql(`INSERT INTO notifications (user_id, kind, params, link, mail, mail_next, created_at) VALUES (?, 'deadline', ?, '/apps/1', 1, '2026-01-01 00:00:00', datetime('now', ?))`,
+        student, JSON.stringify({ uni: 'Inha University', days, date: '2026-12-31' }), age);
+    // Weeks without a mail service, which is connected today.
+    for (let i = 0; i < 25; i++) await waiting('-20 days', 14);
+    await waiting('-1 day', 3);
+    await putSetting(env.DB, 'origin', 'https://apply.example');
+    await hourly({ ...env, ...MAILS }, at(DAY));
+    expect(subjects).toEqual(['Inha University: yuborishga 3 kun qoldi']);
+    // They stay in the app.
+    expect(await one(`SELECT count(*) AS n FROM notifications WHERE kind = 'deadline'`)).toEqual({ n: 26 });
+  });
+
   it('wakes the phones of those who got a reminder', async () => {
-    const pair = (await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign', 'verify'])) as CryptoKeyPair;
-    const e: Bindings = { ...env, VAPID_PUBLIC: toBase64Url(new Uint8Array(await crypto.subtle.exportKey('raw', pair.publicKey))), VAPID_PRIVATE: (await crypto.subtle.exportKey('jwk', pair.privateKey)).d! };
+    const e: Bindings = { ...env, ...(await pushKeys()) };
     const woken: string[] = [];
     vi.stubGlobal('fetch', async (url: string) => (woken.push(url), new Response(null, { status: 201 })));
     await insert('push_subs', { endpoint: 'https://fcm.googleapis.com/fcm/send/student', user_id: student });
@@ -390,19 +450,33 @@ describe('every hour', () => {
 
   it('stays below the 50 queries that one run may make, even on a busy morning', async () => {
     const { DB, calls } = counted(env.DB);
-    const e: Bindings = { ...env, DB, RESEND_API_KEY: 'test', MAIL_FROM: 'Atlant Apply <xabar@example.org>' };
+    const e: Bindings = { ...env, DB, ...MAILS };
     vi.stubGlobal('fetch', async (url: string) => (url.includes('cbu.uz') ? Response.json(bank(LIST)) : Response.json({ id: '1' })));
     await putSetting(env.DB, 'origin', 'https://apply.example');
     await putSetting(env.DB, 'rates_auto', true);
     for (let i = 0; i < 40; i++) await addApp({ send_by: addDays(DAY, i % 10) });
-    const sent = async () => (await one('SELECT count(*) AS n FROM notifications WHERE mail = 2')).n;
     await hourly(e, at(DAY));
-    expect(await sent()).toBe(10);
+    expect(await sentMails()).toBe(10);
     // Some are left for refreshDrafts, which is not at work here, and for devices that are gone.
     expect(calls.n).toBeLessThan(36);
     calls.n = 0;
     await hourly(e, at(DAY, '04:07'));
-    expect(await sent()).toBe(30);
+    expect(await sentMails()).toBe(30);
     expect(calls.n).toBeLessThanOrEqual(50);
+  });
+
+  it('what went out is marked as sent, even when forgetting old devices uses up the queries', async () => {
+    const e: Bindings = { ...env, ...MAILS, ...(await pushKeys()), DB: counted(env.DB, 50).DB };
+    let mails = 0;
+    vi.stubGlobal('fetch', async (url: string) => (url.includes('resend') ? (mails++, Response.json({ id: '1' })) : new Response(null, { status: 410 })));
+    for (let i = 0; i < 30; i++) await insert('push_subs', { endpoint: `https://fcm.googleapis.com/fcm/send/${i}`, user_id: student });
+    await putSetting(env.DB, 'origin', 'https://apply.example');
+    await waitingMails(12);
+    await addApp({ send_by: DAY });
+    const errors = quiet();
+    await hourly(e, at(DAY));
+    expect(errors).toHaveBeenCalled();
+    expect(mails).toBe(10);
+    expect(await sentMails()).toBe(10);
   });
 });

@@ -121,3 +121,26 @@ export function upload(fields: Record<string, string | File>) {
 }
 export const one = <T = any>(sql: string, ...p: (string | number | null)[]) => env.DB.prepare(sql).bind(...p).first<T>();
 export const many = async <T = any>(sql: string, ...p: (string | number | null)[]) => (await env.DB.prepare(sql).bind(...p).all<T>()).results;
+
+/** Does `work` with a database that behaves differently in `over`. */
+export async function withDb<T>(over: (db: D1Database) => object, work: () => Promise<T>) {
+  const db = env.DB;
+  env.DB = { prepare: (sql: string) => db.prepare(sql), batch: (list: D1PreparedStatement[]) => db.batch(list), ...over(db) } as D1Database;
+  try {
+    return await work();
+  } finally {
+    env.DB = db;
+  }
+}
+/** `work`, while somebody else does `other` after it has read and right before it writes. */
+export const meanwhile = <T>(other: () => Promise<unknown>, work: () => Promise<T>) =>
+  withDb(
+    (db) => ({
+      batch: async (list: D1PreparedStatement[]) => {
+        env.DB = db;
+        await other();
+        return db.batch(list);
+      },
+    }),
+    work,
+  );

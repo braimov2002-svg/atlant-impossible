@@ -1,8 +1,9 @@
-import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
+import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
+import { app } from '../src/server/index';
 import { profileStmt } from '../src/server/profiles';
 import type { Status } from '../src/shared/status';
 import type { DocInfo } from '../src/shared/types';
-import { addUniversity, env, many, one, pdf, person, startDb, stopDb, upload, type Client } from './helpers';
+import { addUniversity, env, many, one, PASSWORD, pdf, person, startDb, stopDb, upload, withDb, type Client } from './helpers';
 import { program, student as sampleStudent } from './sample';
 
 type Who = { id: number; c: Client };
@@ -47,15 +48,29 @@ async function application(student: number, status: Status, docs: Record<string,
   for (const [key, doc] of Object.entries(docs)) await sql('INSERT INTO application_docs (application_id, key, document_id) VALUES (?, ?, ?)', res.meta.last_row_id, key, doc);
   return res.meta.last_row_id;
 }
-/** Does `first` right before the next batch of the server, as if another request had been faster. */
-function before(first: () => Promise<unknown>) {
+let waiting = false;
+afterEach(() => expect(waiting, 'before() never had its turn').toBe(false));
+/**
+ * Does `first` right before the next batch of the server, or the one after `skip` others, as if
+ * another request had been faster; `times` in a row. An upload looks with one batch and writes with the next.
+ */
+function before(first: () => Promise<unknown>, skip = 0, times = 1) {
   const db = env.DB;
-  env.DB = new Proxy(db, {
+  let left = skip;
+  waiting = true;
+  const watched: D1Database = new Proxy(db, {
     get(target, key) {
       if (key === 'batch') {
         return async (statements: D1PreparedStatement[]) => {
-          env.DB = db;
-          await first();
+          if (left-- === 0) {
+            env.DB = db;
+            await first();
+            waiting = --times > 0;
+            if (waiting) {
+              left = skip;
+              env.DB = watched;
+            }
+          }
           return db.batch(statements);
         };
       }
@@ -63,6 +78,7 @@ function before(first: () => Promise<unknown>) {
       return typeof v === 'function' ? v.bind(target) : v;
     },
   });
+  env.DB = watched;
 }
 
 describe('uploading', () => {
@@ -77,7 +93,7 @@ describe('uploading', () => {
     expect(ids(docs)).toEqual([passport, paper, stamp, english, extra]);
     expect(docs[0]).toEqual({
       id: passport, type: 'passport', part: 'main', lang: '', status: 'uploaded', reason: '', expires_on: '2031-05-06', title: '',
-      name: 'Mening pasportim.pdf', mime: 'application/pdf', size: 700, created_at: expect.any(String), reviewed_at: null, used: 0,
+      name: 'Mening pasportim.pdf', mime: 'application/pdf', size: 700, created_at: expect.any(String), reviewed_at: null, used: 0, by_staff: false,
     });
     expect(docs[1].title).toHaveLength(120);
     // Only a translation has a language.
@@ -188,6 +204,67 @@ describe('uploading', () => {
     expect(await send(staff.c, { type: 'photo', student: String(admin.id) })).toEqual(NOT_FOUND);
   });
 
+  it('what our staff put in or take out is on record, and only their own may go', async () => {
+    const s = await learner();
+    const own = await put(s.c, 'passport');
+    const form = await put(staff.c, 'application_form', { student: String(s.id) });
+    expect((await list(s.c)).map((d) => [d.id, d.by_staff])).toEqual([[own, false], [form, true]]);
+    expect(await staff.c('DELETE', `/documents/${own}`)).toEqual(refused(403, 'forbidden'));
+    // Pressed twice: gone once.
+    expect((await Promise.all([1, 2].map(() => staff.c('DELETE', `/documents/${form}`)))).map((r) => r.status)).toContain(200);
+    await s.c('DELETE', `/documents/${own}`);
+    expect(await logOf(s.id)).toEqual([
+      { user_id: staff.id, action: 'doc_add', ref: 'application_form' },
+      { user_id: staff.id, action: 'doc_delete', ref: 'application_form' },
+    ]);
+  });
+
+  it('what the student uploaded comes back when our version is deleted', async () => {
+    const s = await learner();
+    const own = await put(s.c, 'passport');
+    const ours = await put(staff.c, 'passport', { student: String(s.id) });
+    expect(ids(await list(s.c))).toEqual([ours]);
+    expect((await staff.c.raw('GET', `/documents/${own}/file`)).status).toBe(200);
+    expect((await staff.c('DELETE', `/documents/${ours}`)).status).toBe(200);
+    expect(await list(s.c)).toMatchObject([{ id: own, status: 'uploaded', by_staff: false }]);
+    // Their own next version takes its place for good.
+    const next = await put(s.c, 'passport');
+    expect(await many('SELECT id FROM documents WHERE user_id = ?', s.id)).toEqual([{ id: next }]);
+    expect(await filesOf(s.id)).toHaveLength(1);
+  });
+
+  it('one place cannot fill the store of everybody: 200 MB a day, without what our staff put in', async () => {
+    const [s, someone] = [await learner(), await learner()];
+    const big = (c: Client, student: number, ip = '192.0.2.77') =>
+      c('POST', '/documents', upload({ file: pdf(1.5 * MB), type: 'other', ...(c === staff.c ? { student: String(student) } : {}) }), { 'cf-connecting-ip': ip });
+    expect((await big(s.c, s.id)).status).toBe(200);
+    expect(await many(`SELECT n FROM attempts WHERE key LIKE 'bytes:%' AND n = 2`)).toHaveLength(1);
+    await sql(`UPDATE attempts SET n = 199 WHERE key LIKE 'bytes:%'`);
+    expect(await big(someone.c, someone.id)).toEqual(refused(429, 'too_many'));
+    expect((await big(staff.c, someone.id)).status).toBe(200);
+    expect((await big(someone.c, someone.id, '192.0.2.78')).status).toBe(200);
+    expect(await filesOf(someone.id)).toHaveLength(2);
+    await sql(`DELETE FROM attempts WHERE key LIKE 'bytes:%'`);
+  });
+
+  it('files leave the last part of the database to everything else', async () => {
+    const s = await learner();
+    const db = env.DB;
+    const full = (size: number) =>
+      withDb(
+        () => ({
+          prepare: (q: string) =>
+            q.startsWith('INSERT INTO files')
+              ? { bind: (...p: unknown[]) => ({ run: async () => db.prepare(q).bind(...p).run().then((r) => ({ ...r, meta: { ...r.meta, size_after: size } })) }) }
+              : db.prepare(q),
+        }),
+        () => send(s.c, { type: 'passport' }),
+      );
+    expect(await full(421 * MB)).toEqual(refused(503, 'no_room'));
+    expect(await filesOf(s.id)).toEqual([]);
+    expect((await full(419 * MB)).status).toBe(200);
+  });
+
   it('nothing is left in files after a failed upload', async () => {
     const s = await learner();
     const id = await put(s.c, 'passport');
@@ -240,11 +317,110 @@ describe('uploading', () => {
   });
 });
 
+describe('uploading while something else happens', () => {
+  it('what two other uploads have left meanwhile is replaced as well', async () => {
+    const s = await learner();
+    before(async () => {
+      await put(s.c, 'passport');
+      await put(s.c, 'passport');
+    }, 1);
+    const now = await put(s.c, 'passport');
+    expect(ids(await list(s.c))).toEqual([now]);
+    expect(await filesOf(s.id)).toHaveLength(1);
+  });
+
+  it('a paper that was deleted and uploaded anew meanwhile leaves no file behind', async () => {
+    const s = await learner();
+    const old = await put(s.c, 'passport');
+    before(async () => {
+      await s.c('DELETE', `/documents/${old}`);
+      await put(s.c, 'passport');
+    }, 1);
+    const now = await put(s.c, 'passport');
+    expect(ids(await list(s.c))).toEqual([now]);
+    expect(await filesOf(s.id)).toHaveLength(1);
+  });
+
+  it('a letter that was replaced meanwhile is not replaced once more', async () => {
+    const s = await learner();
+    const old = await put(s.c, 'recommendation');
+    await application(s.id, 'sent', { 'recommendation:main': old });
+    before(async () => {
+      const next = await put(s.c, 'recommendation', { replaces: String(old) });
+      await put(s.c, 'recommendation', { replaces: String(next) });
+    }, 1);
+    expect(await send(s.c, { type: 'recommendation', replaces: String(old) })).toEqual(NOT_FOUND);
+    expect(await list(s.c)).toHaveLength(1);
+    expect(await filesOf(s.id)).toHaveLength(2);
+  });
+
+  it('other papers and other students are not in the way', async () => {
+    const all = await Promise.all(Array.from({ length: 12 }, learner));
+    const types = ['photo', 'cv', 'motivation', 'medical', 'school_diploma', 'school_transcript', 'bank_statement', 'birth_certificate'];
+    const sent = await Promise.all([...all.map((s) => send(s.c, { type: 'passport' })), ...types.map((type) => send(all[0].c, { type }))]);
+    expect(sent.map((r) => r.status)).toEqual(sent.map(() => 200));
+    expect(await list(all[0].c)).toHaveLength(9);
+  });
+
+  it('two of the same millisecond get different numbers', async () => {
+    const [s, someone] = [await learner(), await learner()];
+    const clock = vi.spyOn(Date, 'now').mockReturnValue(Date.now());
+    try {
+      before(() => put(someone.c, 'passport'), 1);
+      const id = await put(s.c, 'passport');
+      expect(ids(await list(s.c))).toEqual([id]);
+      expect(ids(await list(someone.c))).toEqual([id - 1]);
+    } finally {
+      clock.mockRestore();
+    }
+  });
+
+  it('gives up when others are faster five times, and keeps nothing', async () => {
+    const s = await learner();
+    before(() => put(s.c, 'passport', { file: pdf(300) }), 1, 5);
+    expect(await send(s.c, { type: 'passport' })).toEqual(refused(409, 'changed'));
+    expect(await filesOf(s.id)).toMatchObject([{ size: 300 }]);
+    expect(await list(s.c)).toMatchObject([{ size: 300 }]);
+  });
+
+  it('nothing is kept for an account that was erased meanwhile', async () => {
+    const erase = (s: Who) => async () => expect((await s.c('POST', '/auth/delete', { password: PASSWORD })).status).toBe(200);
+    // While the file was still on its way.
+    const s = await learner();
+    const form = new Response(upload({ type: 'passport', file: pdf() }));
+    const body = form.body!.pipeThrough(new TransformStream({ flush: erase(s) }));
+    const headers = { 'content-type': form.headers.get('content-type')!, cookie: `apply_s=${s.c.jar.get('apply_s')}` };
+    const res = await app.request('http://test/api/documents', { method: 'POST', headers, body, duplex: 'half' } as RequestInit, env);
+    expect({ status: res.status, body: await res.json() }).toEqual(NOT_FOUND);
+    // Between looking and writing.
+    const late = await learner();
+    before(erase(late), 1);
+    expect(await send(late.c, { type: 'passport' })).toEqual(NOT_FOUND);
+    for (const { id } of [s, late]) {
+      expect(await many('SELECT id FROM documents WHERE user_id = ?', id)).toEqual([]);
+      expect(await filesOf(id)).toEqual([]);
+    }
+  });
+
+  it('clearing away for such an account does not touch the files of others', async () => {
+    const [s, someone] = [await learner(), await learner()];
+    before(async () => {
+      const [{ id }] = await filesOf(s.id);
+      expect((await s.c('POST', '/auth/delete', { password: PASSWORD })).status).toBe(200);
+      // Its number goes to an upload that has no document yet.
+      await sql(`INSERT INTO files (id, user_id, name, mime, size, parts) VALUES (?, ?, 'x.pdf', 'application/pdf', 100, 1)`, id, someone.id);
+    }, 1);
+    expect(await send(s.c, { type: 'passport' })).toEqual(NOT_FOUND);
+    expect(await filesOf(someone.id)).toHaveLength(1);
+  });
+});
+
 describe('limits', () => {
   it('60 uploads an hour', async () => {
     const s = await learner();
     await put(s.c, 'passport');
-    expect((await sql('UPDATE attempts SET n = 59 WHERE key LIKE ?', `%:${s.id}`)).meta.changes).toBe(1);
+    const change = async (set: string) => expect((await sql(`UPDATE attempts SET ${set} WHERE key LIKE ?`, `%:${s.id}`)).meta.changes).toBe(1);
+    await change('n = 59');
     await put(s.c, 'photo');
     const files = await filesOf(s.id);
     expect(await send(s.c, { type: 'cv' })).toEqual(refused(429, 'too_many'));
@@ -252,6 +428,11 @@ describe('limits', () => {
     expect(await send(staff.c, { type: 'cv', student: String(s.id) })).toEqual(refused(429, 'too_many'));
     expect(await filesOf(s.id)).toEqual(files);
     await put((await learner()).c, 'cv');
+    // 59 minutes later, and 61.
+    await change(`until = datetime(until, '-59 minutes')`);
+    expect(await send(s.c, { type: 'cv' })).toEqual(refused(429, 'too_many'));
+    await change(`until = datetime(until, '-2 minutes')`);
+    await put(s.c, 'cv');
   });
 
   it('80 documents: then one can only take the place of another', async () => {
@@ -268,12 +449,18 @@ describe('limits', () => {
     expect(await filesOf(s.id)).toHaveLength(80);
     await put(s.c, 'other', { replaces: String(id) });
     expect(await list(s.c)).toHaveLength(80);
+    // The last place is taken while a file is on its way to it.
+    await s.c('DELETE', `/documents/${(await list(s.c))[0].id}`);
+    before(() => put(s.c, 'other'), 1);
+    expect(await send(s.c, { type: 'other' })).toEqual(refused(409, 'storage_full'));
+    expect(await list(s.c)).toHaveLength(80);
+    expect(await filesOf(s.id)).toHaveLength(80);
   });
 
-  it('80 MB, older versions included', async () => {
+  it('40 MB, older versions included', async () => {
     const s = await learner();
     const passport = await put(s.c, 'passport');
-    await sql('UPDATE files SET size = ? WHERE user_id = ?', 80 * MB - 300, s.id);
+    await sql('UPDATE files SET size = ? WHERE user_id = ?', 40 * MB - 300, s.id);
     expect(await send(s.c, { type: 'photo', file: pdf(301) })).toEqual(refused(409, 'storage_full'));
     const photo = await put(s.c, 'photo', { file: pdf(300) });
     // What goes away makes room, what an application keeps does not.
@@ -332,6 +519,33 @@ describe('who sees what', () => {
     expect(await logOf(s.id)).toEqual([{ user_id: staff.id, action: 'file', ref: 'passport' }]);
   });
 
+  it('a slow download does not go on with a file that has come since', async () => {
+    const [s, someone] = [await learner(), await learner()];
+    const scan = (letter: string) => new File(['%PDF-', letter.repeat(3 * 512 * 1024)], 'x.pdf');
+    const id = await put(s.c, 'cv', { file: scan('a') });
+    const reader = (await s.c.raw('GET', `/documents/${id}/file`)).body!.getReader();
+    const got = [(await reader.read()).value!];
+    await s.c('DELETE', `/documents/${id}`);
+    // The database may give this one the number of the file that is gone.
+    await put(someone.c, 'passport', { file: scan('b') });
+    const rest = async () => {
+      for (let part = await reader.read(); !part.done; part = await reader.read()) got.push(part.value);
+    };
+    await expect(rest()).rejects.toThrow();
+    expect(got.map((part) => String.fromCharCode(part.at(-1)!))).not.toContain('b');
+  });
+
+  it('staff do not find another document under the number of one that is gone', async () => {
+    const [s, someone] = [await learner(), await learner()];
+    const gone = await put(s.c, 'passport');
+    await s.c('DELETE', `/documents/${gone}`);
+    const next = await put(someone.c, 'passport');
+    expect(await staff.c('POST', `/documents/${gone}/review`, { status: 'rejected', reason: 'MALIKA KARIMOVA: rasm xira' })).toEqual(NOT_FOUND);
+    expect(await staff.c('GET', `/documents/${gone}/file`)).toEqual(NOT_FOUND);
+    expect(await list(someone.c)).toMatchObject([{ id: next, status: 'uploaded', reason: '' }]);
+    expect(await many('SELECT 1 FROM notifications WHERE user_id = ?', someone.id)).toEqual([]);
+  });
+
   it('an older version used by an application still opens', async () => {
     const s = await learner();
     const old = await put(s.c, 'passport', { file: pdf(300) });
@@ -382,6 +596,22 @@ describe('checking', () => {
 
     await review({ status: 'rejected', reason: 'x'.repeat(900) });
     expect((await row(id)).reason).toHaveLength(500);
+  });
+
+  it('the mail about it goes out at once', async () => {
+    const s = await learner();
+    const id = await put(s.c, 'passport');
+    await sql('UPDATE notifications SET mail = 0');
+    const mails: { to: string[]; html: string }[] = [];
+    vi.stubGlobal('fetch', async (_url: string, init: RequestInit) => (mails.push(JSON.parse(String(init.body))), Response.json({ id: '1' })));
+    Object.assign(env, { RESEND_API_KEY: 'test', MAIL_FROM: 'Atlant Apply <xabar@example.org>' });
+    try {
+      expect((await staff.c('POST', `/documents/${id}/review`, { status: 'rejected', reason: 'Rasm xira' })).status).toBe(200);
+    } finally {
+      vi.unstubAllGlobals();
+      Object.assign(env, { RESEND_API_KEY: undefined, MAIL_FROM: undefined });
+    }
+    expect(mails).toMatchObject([{ to: [`d${n}@example.com`], html: expect.stringContaining(`http://test/docs?doc=${id}"`) }]);
   });
 
   it('a rejected document that is fine after all loses its reason, and nobody is bothered', async () => {
@@ -450,10 +680,23 @@ describe('deleting', () => {
     expect(await s.c('DELETE', `/documents/${passport}`)).toEqual(NOT_FOUND);
   });
 
+  it('pressing twice takes nothing else with it', async () => {
+    const s = await learner();
+    const id = await put(s.c, 'passport');
+    const { file_id } = await row(id);
+    before(async () => {
+      await s.c('DELETE', `/documents/${id}`);
+      // An upload that has stored its file, but no document yet.
+      await sql(`INSERT INTO files (id, user_id, name, mime, size, parts) VALUES (?, ?, 'x.pdf', 'application/pdf', 100, 1)`, file_id, s.id);
+    });
+    expect((await s.c('DELETE', `/documents/${id}`)).status).toBe(200);
+    expect(await filesOf(s.id)).toEqual([{ id: file_id, size: 100 }]);
+  });
+
   it('a document used in a sent application cannot be deleted', async () => {
     const s = await learner();
     const [passport, photo, cv] = [await put(s.c, 'passport'), await put(s.c, 'photo'), await put(s.c, 'cv')];
-    const app = await application(s.id, 'submitted', { 'passport:main': passport, 'photo:main': photo });
+    const app = await application(s.id, 'submitted', { 'passport:main': passport, 'other:main': passport, 'photo:main': photo });
     // It was sent with this one once, and that stays on record.
     await sql(`UPDATE application_docs SET replaced_at = datetime('now') WHERE application_id = ? AND document_id = ?`, app, photo);
     await application(s.id, 'draft', { 'cv:main': cv });
@@ -462,6 +705,15 @@ describe('deleting', () => {
     expect((await s.c('DELETE', `/documents/${cv}`)).status).toBe(200);
     expect(ids(await list(s.c))).toEqual([passport, photo]);
     expect(await filesOf(s.id)).toHaveLength(2);
+  });
+
+  it('one that is refused leaves the versions as they were', async () => {
+    const s = await learner();
+    await application(s.id, 'sent', { 'passport:main': await put(s.c, 'passport') });
+    const now = await put(s.c, 'passport');
+    await application(s.id, 'sent', { 'passport:main': now });
+    expect(await s.c('DELETE', `/documents/${now}`)).toEqual(refused(409, 'doc_used'));
+    expect(ids(await list(s.c))).toEqual([now]);
   });
 
   it('staff delete only what staff have uploaded', async () => {

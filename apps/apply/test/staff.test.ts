@@ -60,6 +60,27 @@ const letter = (student: number, application: number | null = null) =>
   addLetter(env, { studentId: student, applicationId: application, source: 'mail', from: 'admission@uni.example', subject: 'Admission', body: 'Dear applicant', files: [] });
 const logs = () => many<{ user_id: number; student_id: number; action: string; ref: string }>('SELECT user_id, student_id, action, ref FROM access_log ORDER BY id');
 
+/** Lets `faster` finish right before the change that `call` makes: somebody else was that much quicker. */
+async function between<T>(faster: () => Promise<unknown>, call: () => Promise<T>): Promise<T> {
+  const db = env.DB;
+  env.DB = new Proxy(db, {
+    get(t, k) {
+      const v = Reflect.get(t, k);
+      if (k !== 'batch') return typeof v === 'function' ? v.bind(t) : v;
+      return async (list: D1PreparedStatement[]) => {
+        env.DB = db;
+        await faster();
+        return db.batch(list);
+      };
+    },
+  });
+  try {
+    return await call();
+  } finally {
+    env.DB = db;
+  }
+}
+
 const queue = async (c: Client, query = '') => (await c('GET', `/staff/queue${query}`)).body as { applications: AppRow[]; counts: Record<string, number> };
 const students = async (c: Client, query = '') => (await c('GET', `/staff/students${query}`)).body as { students: StudentRow[]; total: number; page_size: number };
 const board = async (c: Client) => (await c('GET', '/staff/dashboard')).body as Dashboard;
@@ -87,6 +108,26 @@ describe('the queue', () => {
     expect(ids(applications)).toEqual([late, now, closer, later, open]);
     expect(applications[0]).toMatchObject({ due: { what: 'send', on: addDays(today, -1), late: true }, student: { id: s.id, name: 'Malika Karimova' } });
     expect(applications.slice(1).map((a) => a.due?.late)).toEqual([false, false, false, false]);
+    // Whoever's turn it is now, our own two days are over: such an application is not late and comes after those that wait for us.
+    const away = await put(s.id, 'mailed', { check_due: addDays(today, -9), send_due: addDays(today, -8) });
+    const back = await put(s.id, 'fix', { check_due: addDays(today, -9), send_by: addDays(today, 1) });
+    expect(ids((await queue(staff.c, '?filter=all')).applications)).toEqual([late, now, closer, later, open, back, away]);
+    expect((await board(staff.c)).counts.late).toBe(1);
+  });
+
+  it('brings a hundred at once and counts them all', async () => {
+    const s = await learner();
+    await put(s.id, 'submitted', { staff_id: staff.id, check_due: today });
+    await sql(
+      `INSERT INTO applications (user_id, university_id, program_code, term, status, needs, uni, program, staff_id)
+       SELECT user_id, university_id, program_code || i.value, term, status, needs, uni, program, staff_id FROM applications, json_each(?) i`,
+      JSON.stringify(Array.from({ length: 100 }, (_, i) => i)),
+    );
+    const { applications, counts } = await queue(staff.c);
+    expect([applications.length, counts.work]).toEqual([100, 101]);
+    const { urgent, counts: numbers } = await board(staff.c);
+    expect([urgent.length, numbers.waiting]).toEqual([10, 101]);
+    expect(urgent[0].id).toBe(applications[0].id);
   });
 
   it('every status stands under its own filter, and drafts never appear', async () => {
@@ -138,6 +179,16 @@ describe('the queue', () => {
       expect(await students(who.c)).toMatchObject({ students: [], total: 0 });
     }
     expect((await board(admin.c)).results.at(-1)).toMatchObject({ sent: 1, rejected: 1 });
+    // Nor does the number lead to them, though the finished application is still in the staff member's name.
+    for (const who of [staff, admin]) {
+      const gone = { status: 404, body: { error: 'not_found' } };
+      expect(await who.c('GET', `/staff/students/${s.id}`)).toEqual(gone);
+      expect(await who.c('PATCH', `/staff/students/${s.id}`, { manager_id: who.id })).toEqual(gone);
+      expect(await who.c('PATCH', `/staff/students/${s.id}/profile`, { person: { surname: 'Karimova', given: 'Malika' } })).toEqual(gone);
+    }
+    expect(await one('SELECT name, manager_id FROM users WHERE id = ?', s.id)).toEqual({ name: '', manager_id: null });
+    expect(await many('SELECT 1 FROM profiles')).toEqual([]);
+    expect(await logs()).toEqual([]);
   });
 
   it('shows only what the same person may also open', async () => {
@@ -159,13 +210,14 @@ describe('the queue', () => {
     const a = await learner('Malika Karimova', { manager: staff.id, phone: '+998901234567', email: 'cyndi.fox@example.com' });
     const b = await learner("Shuhrat G'aniyev", { manager: staff.id, phone: '+998935550011' });
     const hidden = await learner('Malika Karimova', { manager: other.id, phone: '+998901234567' });
-    const yonsei = await uni('Yonsei University', { aliases: ['Yonsey', 'Йонсей'] });
-    const inha = await uni('Inha University', { aliases: ['Inxa'] });
+    const yonsei = await uni('Yonsei University', { aliases: ['Sinchon', 'Ёнсе'] });
+    const inha = await uni('Inha University', { name_local: '인하대학교', aliases: [] });
     const [x, y] = [await put(a.id, 'submitted', {}, yonsei), await put(b.id, 'fix', {}, inha)];
     await put(hidden.id, 'submitted', { staff_id: other.id }, yonsei);
     const found = async (q: string) => ids((await queue(staff.c, `?filter=all&q=${encodeURIComponent(q)}`)).applications);
-    for (const q of ['karimova', 'Каримова Малика', 'cyndi.fox@example.com', '90 123-45-67', '+998 90 123', 'yonsey', 'ЙОНСЕЙ', 'yonsei malika']) expect(await found(q), q).toEqual([x]);
-    for (const q of ['ғаниев', 'ganiev', 'G‘aniyev Shuxrat', 'inxa', '5550011']) expect(await found(q), q).toEqual([y]);
+    for (const q of ['karimova', 'Каримова Малика', 'cyndi.fox@example.com', '90 123-45-67', '+998 90 123']) expect(await found(q), q).toEqual([x]);
+    for (const q of ['yonsey', 'ЙОНСЕЙ', 'yonsei malika', 'sinchon', 'ёнсе']) expect(await found(q), q).toEqual([x]);
+    for (const q of ['ғаниев', 'ganiev', 'G‘aniyev Shuxrat', 'inxa', '인하', '5550011', "G'aniyev 93-555-00-11"]) expect(await found(q), q).toEqual([y]);
     for (const q of ['yonsei shuhrat', 'nobody', '%', '_', '000000']) expect(await found(q), q).toEqual([]);
     // The numbers on the filters are about what was searched for.
     expect((await queue(staff.c, '?q=karimova')).counts).toEqual({ ...NONE, work: 1, all: 1 });
@@ -209,8 +261,15 @@ describe('the dashboard', () => {
     for (const x of [s, t]) await sql(`INSERT INTO requests (user_id, name) VALUES (?, 'Boshqa universitet')`, x.id);
     await say(s.id, 'Salom');
     await say(t.id, 'Salom', { read: true });
+    await say(t.id, 'Marhamat', { staff: staff.id });
+    // The owner tried the app as a student before the set-up made them the admin.
+    await say(admin.id, 'Sinov');
+    for (const status of ['submitted', 'fix', 'mailed', 'accepted', 'declined'] as Status[]) await put(s.id, status, { staff_id: staff.id });
+    await put(s.id, 'draft');
     for (const [who, letters] of [[staff, 3], [other, 2], [admin, 4]] as const) {
       const { counts } = await board(who.c);
+      const filters = (await queue(who.c)).counts;
+      expect([counts.waiting, counts.fix, counts.at_university + counts.accepted, counts.mine]).toEqual([filters.work, filters.fix, filters.university, filters.mine]);
       const get = async (path: string) => (await who.c('GET', path)).body;
       expect(counts).toMatchObject({
         letters: (await get('/letters')).letters.length,
@@ -232,6 +291,7 @@ describe('the dashboard', () => {
     const s = await learner('Malika Karimova', { manager: staff.id });
     const soon = await put(s.id, 'draft', { close_on: addDays(today, 30), send_by: addDays(today, 23) }, old);
     const last = await put(s.id, 'preparing', { close_on: today });
+    const back = await put(s.id, 'fix', { close_on: addDays(today, 3) });
     await put(s.id, 'draft', { close_on: addDays(today, 31) });
     await put(s.id, 'draft', { close_on: addDays(today, -1) });
     await put(s.id, 'sent', { close_on: addDays(today, 3), sent_at: '2026-12-01 10:00:00' });
@@ -239,10 +299,10 @@ describe('the dashboard', () => {
     await put(s.id, 'fix', { close_on: addDays(today, 3), sent_at: '2026-12-01 10:00:00' });
     const d = await board(staff.c);
     expect(d.stale).toEqual([{ id: older.id, name: 'Older University', checked_at: addDays(today, -200) }, { id: old.id, name: 'Old University', checked_at: addDays(today, -91) }]);
-    expect(ids(d.closing)).toEqual([last, soon]);
-    expect(d.closing[1]).toEqual({ id: soon, university: 'Old University', student: 'Malika Karimova', status: 'draft', send_by: addDays(today, 23), close_on: addDays(today, 30) });
+    expect(ids(d.closing)).toEqual([last, back, soon]);
+    expect(d.closing[2]).toEqual({ id: soon, university: 'Old University', student: 'Malika Karimova', status: 'draft', send_by: addDays(today, 23), close_on: addDays(today, 30) });
     // What nobody has taken is everyone's; a draft is only the student's and the manager's.
-    expect(ids((await board(other.c)).closing)).toEqual([last]);
+    expect(ids((await board(other.c)).closing)).toEqual([last, back]);
   });
 
   it('gives the results of twelve months, in Tashkent time', async () => {
@@ -251,16 +311,23 @@ describe('the dashboard', () => {
     const first = `${month}-01`;
     // 20:00 UTC on the last day of a month is already the next month in Tashkent.
     const eve = `${addDays(first, -1)} 20:00:00`;
-    await put(s.id, 'review', { sent_at: eve });
-    await put(s.id, 'enrolled', { sent_at: `${addDays(first, -1)} 10:00:00`, decided_at: eve });
-    await put(s.id, 'rejected', { sent_at: '2020-01-01 10:00:00', decided_at: eve });
-    await put(s.id, 'waitlist', { sent_at: '2020-01-01 10:00:00', decided_at: eve });
+    const [{ month: oldest }] = (await board(staff.c)).results;
+    const decide = (status: Status, sent_at: string, decided_at: string | null = null) => put(s.id, status, { staff_id: staff.id, sent_at, decided_at });
+    await decide('review', eve);
+    await decide('review', `${addDays(`${oldest}-01`, -1)} 20:00:00`);
+    await decide('enrolled', `${addDays(first, -1)} 10:00:00`, eve);
+    // An admission stays one whatever the student decides about it.
+    for (const status of ['accepted', 'declined', 'rejected', 'waitlist'] as Status[]) await decide(status, '2020-01-01 10:00:00', eve);
     const { results } = await board(staff.c);
     expect(results).toHaveLength(12);
-    expect(results.at(-1)).toEqual({ month, sent: 1, accepted: 1, rejected: 1 });
+    expect(results.at(-1)).toEqual({ month, sent: 1, accepted: 3, rejected: 1 });
     expect(results.at(-2)).toEqual({ month: addDays(first, -1).slice(0, 7), sent: 1, accepted: 0, rejected: 0 });
-    expect(results.slice(0, 10).every((r) => !r.sent && !r.accepted && !r.rejected)).toBe(true);
+    expect(results[0]).toEqual({ month: oldest, sent: 1, accepted: 0, rejected: 0 });
+    const none = (list: Dashboard['results']) => list.every((r) => !r.sent && !r.accepted && !r.rejected);
+    expect(none(results.slice(1, 10))).toBe(true);
     expect(results.map((r) => r.month)).toEqual([...results.map((r) => r.month)].sort());
+    expect((await board(admin.c)).results).toEqual(results);
+    expect(none((await board(other.c)).results)).toBe(true);
   });
 });
 
@@ -283,6 +350,20 @@ describe('students', () => {
     expect(list[0]).toMatchObject({ phone: '', percent: 0, applications: 0, status: null });
   });
 
+  it('show our own work before the student\'s step, and that before what the university is thinking about', async () => {
+    const s = await learner('Malika Karimova', { manager: staff.id });
+    // Each one comes before all those above it, however near their days are.
+    const steps: [Status, Record<string, string>][] = [
+      ['rejected', { send_by: today }], ['draft', { send_by: today }], ['review', { expected_on: today }],
+      ['accepted', { offer_until: addDays(today, 9) }], ['interview', { interview_at: `${addDays(today, 8)} 10:00` }], ['fix', { send_by: addDays(today, 7) }],
+      ['preparing', { send_due: addDays(today, 40) }], ['submitted', { check_due: addDays(today, 30) }],
+    ];
+    for (const [status, set] of steps) {
+      await put(s.id, status, set);
+      expect((await students(staff.c)).students[0].status).toBe(status);
+    }
+  });
+
   it('come fifty a page', async () => {
     const add = env.DB.prepare('INSERT INTO users (email, name, find, manager_id) VALUES (?, ?, ?, ?)');
     await env.DB.batch(Array.from({ length: 52 }, (_, i) => add.bind(`p${i}@example.com`, `Talaba ${i}`, `talaba ${i} p${i}@example.com`, staff.id)));
@@ -296,7 +377,7 @@ describe('students', () => {
   it('are found by name in any spelling, by address and by phone', async () => {
     const a = await learner('Malika Karimova', { manager: staff.id, phone: '+998901234567', email: 'cyndi.fox@example.com' });
     await learner('Aziz Aliyev', { manager: staff.id, phone: '+998935550011' });
-    for (const q of ['Каримова', 'karimova malika', 'cyndi.fox', '90 123 45 67', '1234567']) {
+    for (const q of ['Каримова', 'karimova malika', 'cyndi.fox', '90 123 45 67', '1234567', 'Malika +998901234567', 'karimova - (90) 123-45-67']) {
       const r = await students(staff.c, `?q=${encodeURIComponent(q)}`);
       expect([ids(r.students), r.total], q).toEqual([[a.id], 1]);
     }
@@ -350,7 +431,7 @@ describe('one student', () => {
     expect(ids(d.documents)).toEqual([now, photo]);
     expect(d.documents.find((x) => x.id === now)).toEqual({
       id: now, type: 'passport', part: 'main', lang: '', status: 'verified', reason: '', expires_on: '2034-01-31', title: '', name: 'passport.pdf',
-      mime: 'application/pdf', size: 14, created_at: expect.any(String), reviewed_at: '2026-12-01 10:00:00', used: 1,
+      mime: 'application/pdf', size: 14, created_at: expect.any(String), reviewed_at: '2026-12-01 10:00:00', used: 1, by_staff: false,
     });
     expect(d.documents.find((x) => x.id === photo)).toMatchObject({ title: 'Rasm', used: 0 });
     expect(d.documents).toEqual((await staff.c('GET', `/documents?student=${s.id}`)).body.documents);
@@ -401,6 +482,29 @@ describe('one student', () => {
     expect((await staff.c('PATCH', `/staff/students/${s.id}`, {})).body).toEqual({ error: 'required:manager_id' });
     // Asking for what is already so changes nothing and leaves no line.
     expect((await logs()).map((l) => [l.action, l.student_id, l.ref])).toEqual([['take', s.id, 'Xodim'], ['take', s.id, '']]);
+  });
+
+  it('is taken by only one of two who try at the same moment', async () => {
+    const s = await learner();
+    await put(s.id, 'submitted');
+    const both = await Promise.all([staff, other].map((who) => who.c('PATCH', `/staff/students/${s.id}`, { manager_id: who.id })));
+    expect(both.map((r) => r.status).sort()).toEqual([200, 409]);
+    expect(both.find((r) => r.status === 409)!.body).toEqual({ error: 'has_manager' });
+    const winner = [staff, other][both.findIndex((r) => r.status === 200)].id;
+    expect(await one('SELECT manager_id FROM users WHERE id = ?', s.id)).toEqual({ manager_id: winner });
+    expect(await logs()).toMatchObject([{ user_id: winner, action: 'take' }]);
+  });
+
+  it('is not left with somebody who is switched off at that very moment', async () => {
+    const [s, t] = [await learner(), await learner()];
+    await put(t.id, 'submitted');
+    const off = (who: Who) => () => admin.c('PATCH', `/admin/team/${who.id}`, { active: false });
+    const given = await between(off(other), () => admin.c('PATCH', `/staff/students/${s.id}`, { manager_id: other.id }));
+    expect(given).toEqual({ status: 409, body: { error: 'changed' } });
+    const taken = await between(off(staff), () => staff.c('PATCH', `/staff/students/${t.id}`, { manager_id: staff.id }));
+    expect(taken.status).toBe(409);
+    expect(await many('SELECT manager_id FROM users WHERE id IN (?, ?)', s.id, t.id)).toEqual([{ manager_id: null }, { manager_id: null }]);
+    expect((await logs()).map((l) => l.action)).toEqual(['role', 'role']);
   });
 
   it('is given by the admin to any active member of staff', async () => {
@@ -485,4 +589,7 @@ it('conversations: unread first, then the newest, and only of students I may see
   expect(threads[0]).toEqual({ student: { id: a.id, name: 'Aziz' }, last: { body: 'Ikkinchi savol', at: expect.any(String), staff: false }, unread: 2 });
   expect(((await other.c('GET', '/staff/threads')).body as { threads: Thread[] }).threads.map((t) => t.student.id)).toEqual([theirs.id]);
   expect((await admin.c('GET', '/staff/threads')).body.threads).toHaveLength(4);
+  // The list needs only the beginning of a long one.
+  await say(b.id, 'x'.repeat(3000));
+  expect((await staff.c('GET', '/staff/threads')).body.threads[0]).toMatchObject({ student: { id: b.id }, last: { body: 'x'.repeat(200) } });
 });

@@ -1,4 +1,5 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
+import { eraseStudent } from '../src/server/accounts';
 import { addLetter, lettersFor, type NewLetter } from '../src/server/letters';
 import { addUniversity, env, many, one, pdf, person, startDb, stopDb, upload } from './helpers';
 
@@ -79,6 +80,9 @@ describe('a letter our staff write down', () => {
     expect(await send(pdf(10 * 1024 * 1024 + 1))).toEqual({ status: 413, body: { error: 'file_big' } });
     // Together more than one request can write.
     expect(await send(pdf(8 * 1024 * 1024), pdf(8 * 1024 * 1024))).toEqual({ status: 413, body: { error: 'file_big' } });
+    // Far too big: not even read.
+    const huge = await keeper.c('POST', `/applications/${app}/letters`, upload({ subject: 'S', file: pdf() }), { 'content-length': String(11 * 1024 * 1024) });
+    expect(huge).toEqual({ status: 413, body: { error: 'file_big' } });
     expect(await counts()).toEqual(NOTHING);
   });
 
@@ -247,6 +251,19 @@ describe('storing', () => {
     expect(await one('SELECT id FROM letters')).toEqual({ id });
     // Another student may get the same one.
     expect(await arrived({ messageId: '<1@example.edu>', studentId: stranger.id, applicationId: foreign })).toBeTruthy();
+  });
+
+  it('nothing is stored for a student who has been removed', async () => {
+    const gone = await person({ email: 's9@example.com', name: 'Gone Away' });
+    const a = await addApp(gone.id, 'Kookmin University');
+    await eraseStudent(env, gone.id);
+    await env.DB.prepare('DELETE FROM events').run();
+    const bytes = new Uint8Array(await pdf().arrayBuffer());
+    // A mail that was on its way in at that moment.
+    await expect(arrived({ studentId: gone.id, applicationId: a, files: [{ name: 'a.pdf', bytes }], notices: [{ to: keeper.id, kind: 'new_letter', params: { student: 'Gone Away', subject: 'Result' }, link: `/staff/queue/${a}` }] })).rejects.toThrow();
+    // The application itself stays, for the numbers.
+    expect(await keeper.c('POST', `/applications/${a}/letters`, upload({ subject: 'S', body: 'B', file: pdf() }))).toEqual({ status: 404, body: { error: 'not_found' } });
+    expect(await counts()).toEqual(NOTHING);
   });
 
   it('is all or nothing', async () => {

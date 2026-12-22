@@ -5,7 +5,10 @@ import { CONSENT_VERSION, type Role } from '../shared/types';
 import { fromHex, randomToken, sha256, toHex } from './crypto';
 import { bad, first, run, stmt, type Ctx, type Env, type User } from './db';
 
-const COOKIE = 'apply_s';
+const secure = (c: Ctx) => new URL(c.req.url).protocol === 'https:';
+/** __Host-: another site under the same domain cannot plant one of its own. Browsers take such a name only over https. */
+const nameFor = (c: Ctx) => (secure(c) ? '__Host-apply_s' : 'apply_s');
+const tokenOf = (c: Ctx) => getCookie(c, nameFor(c));
 /** Days a session lasts after its last use: students stay signed in, staff see other people's papers. */
 const DAYS = { student: 90, staff: 14, admin: 14 } as const satisfies Record<Role, number>;
 const ROUNDS = 100_000; // the most Workers allow for PBKDF2
@@ -26,9 +29,18 @@ export async function checkPassword(password: unknown, hash: string | null | und
   return diff === 0 && !!hash && !!salt;
 }
 
+/** What people who guess try first, besides digits only and the same thing repeated. */
+const COMMON = new Set(
+  `password password1 password12 password123 passw0rd p@ssw0rd qwertyui qwerty12 qwerty123 qwerty1234 qwertyuiop 1q2w3e4r 1q2w3e4r5t 1qaz2wsx q1w2e3r4 q1w2e3r4t5 zaq12wsx
+   abcd1234 abc12345 abcdefgh a1234567 a12345678 a123456789 asdfghjk asdfghjkl zxcvbnm1 iloveyou sunshine princess princess1 football baseball superman starwars trustno1
+   welcome1 letmein1 dragon123 monkey123 master123 michael1 jennifer computer internet whatever samsung1 changeme admin123 admin1234 administrator
+   parol123 parol1234 parol12345 parol2026 parol2027 salom123 salom1234 uzbekistan uzbekistan1 uzbekiston toshkent toshkent1 tashkent samarqand samarkand andijon1 namangan fargona1 buxoro123
+   muhammad muhammad1 mustafo1 student1 student123 talaba123 korea123 atlant123 atlantapply`.split(/\s+/),
+);
 export function validPassword(p: unknown): string {
-  if (typeof p !== 'string' || p.length < 8 || p.length > 200) bad('password_short');
-  return p as string;
+  if (typeof p !== 'string' || p.length < 8 || p.length > 200) return bad('password_short');
+  if (/^\d+$/.test(p) || /^(.+)\1+$/.test(p) || COMMON.has(p.toLowerCase())) bad('password_common');
+  return p;
 }
 
 /** Lower case, trimmed; refuses what cannot be an address. */
@@ -40,35 +52,47 @@ export function validEmail(v: unknown): string {
 }
 
 const cookie = (c: Ctx, days: number) =>
-  ({ httpOnly: true, sameSite: 'Lax', secure: new URL(c.req.url).protocol === 'https:', path: '/', maxAge: days * 86400 }) as const;
+  ({ httpOnly: true, sameSite: 'Lax', secure: secure(c), path: '/', maxAge: days * 86400 }) as const;
 
-export async function startSession(c: Ctx, user: { id: number; role: Role }) {
+/**
+ * Signs the person in, if the account is still what it was when it was looked at a moment ago
+ * (with `pass`: if that is still its password). Answers whether it was.
+ */
+export async function startSession(c: Ctx, user: { id: number; role: Role }, pass?: string): Promise<boolean> {
   const token = randomToken();
   const days = DAYS[user.role];
   const db = c.env.DB;
-  await db.batch([
-    stmt(db, `INSERT INTO sessions (token_hash, user_id, expires_at) VALUES (?, ?, datetime('now', '+${days} days'))`, await sha256(token), user.id),
-    stmt(db, `DELETE FROM sessions WHERE expires_at < datetime('now')`),
+  const [made] = await db.batch([
+    stmt(
+      db,
+      `INSERT INTO sessions (token_hash, user_id, expires_at) SELECT ?1, id, datetime('now', '+${days} days') FROM users
+        WHERE id = ?2 AND role = ?3 AND active = 1 AND (?4 IS NULL OR pass_hash = ?4)`,
+      await sha256(token), user.id, user.role, pass ?? null,
+    ),
     stmt(db, `UPDATE users SET seen_at = datetime('now') WHERE id = ?`, user.id),
   ]);
-  setCookie(c, COOKIE, token, cookie(c, days));
+  if (!made.meta.changes) return false;
+  setCookie(c, nameFor(c), token, cookie(c, days));
+  return true;
 }
 
 export async function endSession(c: Ctx) {
-  const token = getCookie(c, COOKIE);
+  const token = tokenOf(c);
   if (token) await run(c.env.DB, 'DELETE FROM sessions WHERE token_hash = ?', await sha256(token));
-  deleteCookie(c, COOKIE, { path: '/' });
+  deleteCookie(c, nameFor(c), { path: '/', secure: secure(c) });
 }
 
 /** Signs the person out everywhere else: the session making this request stays. For a batch. */
 export async function otherSessions(c: Ctx, userId: number): Promise<D1PreparedStatement> {
-  const token = getCookie(c, COOKIE);
-  return stmt(c.env.DB, 'DELETE FROM sessions WHERE user_id = ? AND token_hash != ?', userId, token ? await sha256(token) : '');
+  return stmt(c.env.DB, 'DELETE FROM sessions WHERE user_id = ? AND token_hash != ?', userId, await sha256(tokenOf(c) ?? ''));
 }
-export const endOtherSessions = async (c: Ctx, userId: number) => void (await (await otherSessions(c, userId)).run());
+
+/** Signed in within the last quarter of an hour. Whoever only found the phone open has not. */
+export const justSignedIn = async (c: Ctx) =>
+  !!(await first(c.env.DB, `SELECT 1 FROM sessions WHERE token_hash = ? AND created_at > datetime('now', '-15 minutes')`, await sha256(tokenOf(c) ?? '')));
 
 export async function currentUser(c: Ctx): Promise<User | null> {
-  const token = getCookie(c, COOKIE);
+  const token = tokenOf(c);
   if (!token) return null;
   const hash = await sha256(token);
   const row = await first<User & { stale: number }>(
@@ -86,7 +110,7 @@ export async function currentUser(c: Ctx): Promise<User | null> {
       stmt(c.env.DB, `UPDATE sessions SET expires_at = datetime('now', '+${days} days'), renewed_at = datetime('now') WHERE token_hash = ?`, hash),
       stmt(c.env.DB, `UPDATE users SET seen_at = datetime('now') WHERE id = ?`, user.id),
     ]);
-    setCookie(c, COOKIE, token, cookie(c, days));
+    setCookie(c, nameFor(c), token, cookie(c, days));
   }
   return user;
 }
@@ -134,5 +158,5 @@ export function placeOf(ip: string) {
   const all = tail ? [...head, ...Array<string>(Math.max(0, 8 - head.length - tail.length)).fill('0'), ...tail] : head;
   return all.slice(0, 4).map((x) => x.replace(/^0+(?=.)/, '')).join(':');
 }
-/** Who is asking, for counting tries: never stored in readable form. */
-export const callerKey = async (c: Ctx, what: string) => `${what}:${(await sha256(placeOf(c.req.header('cf-connecting-ip') ?? 'local'))).slice(0, 32)}`;
+/** Who is asking (and, with `about`, for what), for counting tries: never stored in readable form. */
+export const callerKey = async (c: Ctx, what: string, about = '') => `${what}:${(await sha256(`${placeOf(c.req.header('cf-connecting-ip') ?? 'local')} ${about}`)).slice(0, 32)}`;

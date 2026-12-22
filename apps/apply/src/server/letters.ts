@@ -4,7 +4,7 @@
 import type { Status } from '../shared/status';
 import type { Letter, Person } from '../shared/types';
 import { openText, sealText } from './crypto';
-import { all, parse, run, stmt, type Bindings, type P } from './db';
+import { all, bad, parse, run, stmt, type Bindings, type P } from './db';
 import { dropFiles, MAX_BYTES, saveFile, type FileRow } from './files';
 import { noticeStmt, type NewNotice } from './notices';
 
@@ -92,9 +92,11 @@ export async function addLetter(env: Bindings, l: NewLetter): Promise<number | n
     const res = await run(
       db,
       `INSERT INTO letters (user_id, application_id, source, sender, subject, suggested, handled_by, handled_at)
-       VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, CASE WHEN ?7 IS NOT NULL THEN datetime('now') END)`,
+       SELECT id, ?2, ?3, ?4, ?5, ?6, ?7, CASE WHEN ?7 IS NOT NULL THEN datetime('now') END FROM users WHERE id = ?1 AND erased_at IS NULL`,
       l.studentId, l.applicationId, l.source, l.from, l.subject, l.suggested ?? null, by,
     );
+    // The student has been removed for good, maybe while this mail was on its way in.
+    if (!res.meta.changes) bad('not_found', 404);
     id = res.meta.last_row_id;
     await db.batch([
       stmt(db, 'UPDATE letters SET body = ?, message_id = ? WHERE id = ?', await sealText(env, l.body, about(id)), l.messageId || null, id),

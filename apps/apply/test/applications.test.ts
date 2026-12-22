@@ -1,11 +1,12 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { appRows, docRejected, docReplaced, refreshDrafts } from '../src/server/apps';
 import { saveFile } from '../src/server/files';
+import { addLetter } from '../src/server/letters';
 import { profileStmt } from '../src/server/profiles';
 import { addDays, addWorkDays, tashkentToday } from '../src/shared/dates';
 import type { DocType } from '../src/shared/names';
 import type { AppDetail, Needed } from '../src/shared/types';
-import { addUniversity, addUser, env, many, one, person, signIn, startDb, stopDb, type Client } from './helpers';
+import { addUniversity, addUser, env, many, meanwhile, one, person, signIn, startDb, stopDb, type Client } from './helpers';
 import { program, student as sampleStudent } from './sample';
 
 beforeAll(() => startDb(), 60_000);
@@ -266,6 +267,31 @@ describe('sending', () => {
     expect((await get(s.c, id)).staff).toMatchObject({ id: staff.id });
   });
 
+  it('a paper that is deleted, replaced or rejected at that very moment stops it, also when it is sent once more', async () => {
+    const CHANGED = { status: 409, body: { error: 'changed' } };
+    const photo = (set: string) => async (id: number) => env.DB.prepare(`UPDATE documents SET ${set} WHERE id = ?`).bind(id).run();
+    const ways: ((id: number, user: number) => Promise<unknown>)[] = [
+      (id) => env.DB.prepare('DELETE FROM documents WHERE id = ?').bind(id).run(),
+      async (id, user) => photo(`replaced_by = ${await doc(user, 'photo')}`)(id),
+      photo(`status = 'rejected'`),
+    ];
+    for (const way of ways) {
+      const s = await ready();
+      const id = await apply(s.c, await uni());
+      const send = () => s.c('POST', `/applications/${id}/submit`);
+      expect(await meanwhile(() => way(s.docs['photo:main'], s.id), send)).toEqual(CHANGED);
+      expect(await get(s.c, id)).toMatchObject({ status: 'draft' });
+      expect(await many('SELECT 1 FROM application_docs WHERE application_id = ?', id)).toEqual([]);
+    }
+    const s = await ready();
+    const id = await apply(s.c, await uni());
+    const send = () => s.c('POST', `/applications/${id}/submit`);
+    expect((await send()).status).toBe(200);
+    await admin.c('POST', `/applications/${id}/status`, { status: 'fix', note: 'Rasmni tekshiring' });
+    expect(await meanwhile(() => ways[2](s.docs['photo:main'], s.id), send)).toEqual(CHANGED);
+    expect(await get(s.c, id)).toMatchObject({ status: 'fix', blocks: ['documents'] });
+  });
+
   it('works for a university whose documents and dates nobody knows yet', async () => {
     const s = await ready();
     const id = await apply(s.c, await uni({ programs: [live({ docs: [], intakes: [], tests: [], tests_required: null })] }));
@@ -399,6 +425,13 @@ describe('our staff', () => {
     expect(told).not.toContain('Ichki');
   });
 
+  it('what a letter seems to say is only for our staff', async () => {
+    const s = await sent();
+    await addLetter(env, { studentId: s.id, applicationId: s.app, source: 'mail', from: 'office@example.edu', subject: 'Result', body: 'Dear Malika', files: [], suggested: 'accepted' });
+    expect((await get(s.c, s.app)).letters).toMatchObject([{ suggested: null }]);
+    expect((await get(staff.c, s.app)).letters).toMatchObject([{ suggested: 'accepted' }]);
+  });
+
   it('portal password is sealed, shown to owner and staff, every look is logged', async () => {
     const s = await sent();
     await step(s.app, { status: 'sent', portal_password: 'maxfiy-parol' });
@@ -407,6 +440,18 @@ describe('our staff', () => {
     expect((await s.c('GET', `/applications/${s.app}/portal`)).body.password).toBe('maxfiy-parol');
     expect((await staff.c('GET', `/applications/${s.app}/portal`)).body.password).toBe('maxfiy-parol');
     expect(await many(`SELECT user_id, ref FROM access_log WHERE student_id = ? AND action = 'portal_password'`, s.id)).toEqual([{ user_id: staff.id, ref: String(s.app) }]);
+  });
+
+  it('the portal password is for whoever keeps the application, and for the admin', async () => {
+    const s = await sent();
+    await step(s.app, { status: 'sent', portal_password: 'maxfiy-parol' });
+    // The keeper has left the team: everybody may see the application and take it.
+    await env.DB.prepare('UPDATE applications SET staff_id = NULL WHERE id = ?').bind(s.app).run();
+    const next = await person({ email: `x${++n}@example.com`, role: 'staff' });
+    expect(await next.c('GET', `/applications/${s.app}/portal`)).toEqual({ status: 403, body: { error: 'take_first' } });
+    expect((await admin.c('GET', `/applications/${s.app}/portal`)).body.password).toBe('maxfiy-parol');
+    expect((await next.c('PATCH', `/applications/${s.app}/work`, { staff_id: next.id })).status).toBe(200);
+    expect((await next.c('GET', `/applications/${s.app}/portal`)).body.password).toBe('maxfiy-parol');
   });
 
   it('fields change without a step, and the keeper changes hands', async () => {
@@ -419,6 +464,24 @@ describe('our staff', () => {
     expect((await staff.c('PATCH', `/applications/${s.app}/work`, { staff_id: other.id })).status).toBe(200);
     expect((await staff.c('GET', `/applications/${s.app}`)).status).toBe(404);
     expect((await admin.c('PATCH', `/applications/${s.app}/work`, { staff_id: s.id })).status).toBe(400);
+  });
+
+  it('whoever is switched off at that very moment keeps nothing: it stays open to all', async () => {
+    const leaver = async () => {
+      const who = await person({ email: `x${++n}@example.com`, role: 'staff' });
+      return { ...who, off: () => env.DB.prepare('UPDATE users SET active = 0 WHERE id = ?').bind(who.id).run() };
+    };
+    const keeper = (id: number) => one('SELECT status, staff_id FROM applications WHERE id = ?', id);
+    const [manager, colleague, next] = [await leaver(), await leaver(), await leaver()];
+
+    const s = await ready({ manager: manager.id });
+    const id = await apply(s.c, await uni());
+    expect((await meanwhile(manager.off, () => s.c('POST', `/applications/${id}/submit`))).status).toBe(200);
+    expect(await keeper(id)).toEqual({ status: 'submitted', staff_id: null });
+    expect((await meanwhile(colleague.off, () => step(id, { status: 'preparing' }, colleague.c))).status).toBe(200);
+    expect(await keeper(id)).toEqual({ status: 'preparing', staff_id: null });
+    expect((await meanwhile(next.off, () => admin.c('PATCH', `/applications/${id}/work`, { staff_id: next.id }))).status).toBe(200);
+    expect(await keeper(id)).toEqual({ status: 'preparing', staff_id: null });
   });
 
   it('two people cannot take the same step twice', async () => {

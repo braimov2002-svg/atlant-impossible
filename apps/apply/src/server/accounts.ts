@@ -159,7 +159,7 @@ export async function eraseStudent(env: Bindings, userId: number): Promise<void>
     stmt(
       db,
       `UPDATE users SET email = 'erased-' || id || '@invalid', email_verified = 0, google_sub = NULL, name = '', find = '', pass_hash = NULL, pass_salt = NULL,
-              fails = 0, locked_until = NULL, active = 0, mail_on = 0, manager_id = NULL, inbox = NULL, erased_at = datetime('now')
+              active = 0, mail_on = 0, manager_id = NULL, inbox = NULL, erased_at = datetime('now')
         WHERE id = ?`,
       userId,
     ),

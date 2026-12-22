@@ -3,9 +3,9 @@ import { Hono } from 'hono';
 import { PARTS, type Part } from '../../shared/checklist';
 import { DOC_TYPES, TEACH_LANGS, type DocType } from '../../shared/names';
 import type { DocInfo, DocReview } from '../../shared/types';
-import { canSee, limit, logAccess, needStudent } from '../access';
+import { canSee, limit, logAccess, logStmt, needStudent } from '../access';
 import { docRejected, docReplaced } from '../apps';
-import { staffOnly } from '../auth';
+import { callerKey, staffOnly } from '../auth';
 import { all, bad, body, day, first, idOf, later, need, paramId, stamp, stmt, text, type Bindings, type Ctx, type Env } from '../db';
 import { dropFiles, fileResponse, formFile, MAX_BYTES, saveFile, type FileRow } from '../files';
 import { deliver, noticeStmt } from '../notices';
@@ -16,26 +16,32 @@ const app = new Hono<Env>();
 
 /** A student may have several of these: a new one takes the place of another only when told to. */
 const SEVERAL: DocType[] = ['recommendation', 'other', 'experience', 'portfolio'];
+const MB = 1024 * 1024;
 /** For one student; the free database holds 500 MB altogether. */
 const MAX_DOCS = 80;
-const MAX_STORED = 80 * 1024 * 1024;
+const MAX_STORED = 40 * MB;
+/** From one place in a day, in MB: accounts cost nothing, and a stranger with many of them would leave no room for the others. */
+const MAX_DAY = 200;
 
 const ORDER = Object.keys(DOC_TYPES);
 /** Applications that hold document ?1, and those of them that were sent. */
 const HELD = 'SELECT 1 FROM application_docs WHERE document_id = ?1';
 const SENT = `SELECT 1 FROM application_docs x JOIN applications a ON a.id = x.application_id WHERE x.document_id = ?1 AND a.status != 'draft'`;
+/** The versions a new file takes the place of: the one it names (?5) and, unless there may be several (?6 = 0), the one of its kind. */
+const OLD = 'documents d WHERE d.user_id = ?1 AND d.type = ?2 AND d.part = ?3 AND d.replaced_by IS NULL AND (d.id = ?5 OR (d.lang = ?4 AND ?6))';
 
 /** The current version of each document. The caller has checked who is asking. */
 export async function docsOf(db: D1Database, student: number): Promise<DocInfo[]> {
-  const docs = await all<DocInfo>(
+  const docs = await all<Omit<DocInfo, 'by_staff'> & { by_staff: number }>(
     db,
     `SELECT d.id, d.type, d.part, d.lang, d.status, d.reason, d.expires_on, d.title, f.name, f.mime, f.size, d.created_at, d.reviewed_at,
-            (SELECT count(DISTINCT a.id) FROM application_docs x JOIN applications a ON a.id = x.application_id WHERE x.document_id = d.id AND a.status != 'draft') AS used
+            (SELECT count(DISTINCT a.id) FROM application_docs x JOIN applications a ON a.id = x.application_id WHERE x.document_id = d.id AND a.status != 'draft') AS used,
+            f.uploaded_by IS NOT d.user_id AS by_staff
        FROM documents d JOIN files f ON f.id = d.file_id
       WHERE d.user_id = ? AND d.replaced_by IS NULL ORDER BY d.id`,
     student,
   );
-  return docs.sort((a, b) => ORDER.indexOf(a.type) - ORDER.indexOf(b.type) || PARTS.indexOf(a.part) - PARTS.indexOf(b.part));
+  return docs.map((d) => ({ ...d, by_staff: !!d.by_staff })).sort((a, b) => ORDER.indexOf(a.type) - ORDER.indexOf(b.type) || PARTS.indexOf(a.part) - PARTS.indexOf(b.part));
 }
 
 /** Students work with their own documents, staff with those of the student they name. */
@@ -67,17 +73,17 @@ async function needDoc(c: Ctx): Promise<Doc> {
  */
 const remove = (db: D1Database, student: number, id: number, held: string) => [
   stmt(db, `UPDATE documents SET replaced_by = (SELECT replaced_by FROM documents WHERE id = ?1) WHERE user_id = ?2 AND replaced_by = ?1 AND NOT EXISTS (${held})`, id, student),
-  stmt(db, `DELETE FROM documents WHERE id = ?1 AND NOT EXISTS (${held})`, id),
+  stmt(db, `DELETE FROM documents WHERE id = ?1 AND NOT EXISTS (${held}) RETURNING file_id`, id),
 ];
 
-/** Removes those of the files that no document has any more. */
-async function dropUnused(env: Bindings, ids: number[]) {
+/** Removes those of the student's files that no document has any more. Others may have got the number of one that is gone. */
+async function dropUnused(env: Bindings, student: number, ids: number[]) {
   if (!ids.length) return;
   await dropFiles(env, await all<FileRow>(
     env.DB,
     `SELECT id, parts, store FROM files f
-      WHERE id IN (SELECT value FROM json_each(?)) AND NOT EXISTS (SELECT 1 FROM documents d WHERE d.user_id = f.user_id AND d.file_id = f.id)`,
-    JSON.stringify(ids),
+      WHERE user_id = ? AND id IN (SELECT value FROM json_each(?)) AND NOT EXISTS (SELECT 1 FROM documents d WHERE d.user_id = f.user_id AND d.file_id = f.id)`,
+    student, JSON.stringify(ids),
   ));
 }
 
@@ -105,52 +111,68 @@ app.post('/', async (c) => {
   if (type === 'passport') expires ??= (await readProfile(c.env, student)).profile.person.passport_expires || null;
 
   await limit(db, `upload:${student}`, 60, 60);
+  if (me.role === 'student') await limit(db, await callerKey(c, 'bytes'), MAX_DAY, 24 * 60, { by: Math.ceil(file.bytes.length / MB) });
   const saved = await saveFile(c.env, { studentId: student, by: me.id, ...file });
   // What our staff upload needs no checking.
   const checker = me.role === 'student' ? null : me.id;
+  const kind = [student, type, part, lang, replaces, SEVERAL.includes(type) ? 0 : 1];
   try {
-    // Two uploads at once want the same number. The second one looks again: the first may be the version it replaces.
-    const id = await again(/UNIQUE constraint failed: documents\.id/, async () => {
+    // What another request changes between looking and writing undoes the writing; then we look again.
+    const id = await again(/UNIQUE constraint failed: documents\.id|NOT NULL constraint failed: documents\.user_id/, async () => {
       const [state, versions] = await db.batch([
         stmt(
           db,
-          `SELECT (SELECT coalesce(max(id), 0) + 1 FROM documents) AS next,
+          `SELECT (SELECT coalesce(max(id), 0) FROM documents) AS last,
                   (SELECT count(*) FROM documents WHERE user_id = ?1 AND replaced_by IS NULL) AS docs,
-                  (SELECT sum(size) FROM files WHERE user_id = ?1) AS bytes`,
+                  (SELECT sum(size) FROM files WHERE user_id = ?1) AS bytes
+             FROM users WHERE id = ?1 AND erased_at IS NULL`,
           student,
         ),
         stmt(
           db,
-          `SELECT d.id, d.file_id, f.size, EXISTS (SELECT 1 FROM application_docs WHERE document_id = d.id) AS held
-             FROM documents d JOIN files f ON f.id = d.file_id
-            WHERE d.user_id = ? AND d.replaced_by IS NULL AND d.type = ? AND d.part = ? AND (d.id = ? OR (d.lang = ? AND ?))`,
-          student, type, part, replaces, lang, SEVERAL.includes(type) ? 0 : 1,
+          `SELECT d.id, d.file_id, (SELECT size FROM files WHERE id = d.file_id) AS size,
+                  EXISTS (SELECT 1 FROM application_docs WHERE document_id = d.id) OR (?7 AND (SELECT uploaded_by FROM files WHERE id = d.file_id) = ?1) AS kept
+             FROM ${OLD} ORDER BY d.id`,
+          // What the student uploaded is not ours to throw away: it comes back when our version is deleted.
+          ...kind, checker ? 1 : 0,
         ),
       ]);
-      const { next, docs, bytes } = state.results[0] as { next: number; docs: number; bytes: number };
-      const old = versions.results as { id: number; file_id: number; size: number; held: number }[];
+      const now = state.results[0] as { last: number; docs: number; bytes: number } | undefined;
+      // Erased while the file was on its way.
+      if (!now) return bad('not_found', 404);
+      const { last, docs, bytes } = now;
+      const old = versions.results as { id: number; file_id: number; size: number; kept: number }[];
       if (replaces && !old.some((o) => o.id === replaces)) bad('not_found', 404);
       // The new file is among the bytes already.
-      const freed = old.reduce((sum, o) => sum + (o.held ? 0 : o.size), 0);
+      const freed = old.reduce((sum, o) => sum + (o.kept ? 0 : o.size), 0);
       if (docs - old.length >= MAX_DOCS || bytes - freed > MAX_STORED) bad('storage_full', 409);
+      // By the clock, so that a number never comes back: staff may still be looking at a document that is gone.
+      const next = Math.max(Date.now(), last + 1);
       await db.batch([
         stmt(
           db,
-          `INSERT INTO documents (id, user_id, type, part, lang, title, file_id, expires_on, status, reviewed_by, reviewed_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-          next, student, type, part, lang, text(form.get('title'), 120), saved, expires, checker ? 'verified' : 'uploaded', checker, checker && stamp(),
+          // Not as it was: user_id becomes NULL, which the table refuses, and the whole batch is undone.
+          `INSERT INTO documents (user_id, type, part, lang, id, title, file_id, expires_on, status, reviewed_by, reviewed_at)
+           SELECT CASE WHEN EXISTS (SELECT 1 FROM users WHERE id = ?1 AND erased_at IS NULL)
+                        AND (SELECT count(*) FROM documents WHERE user_id = ?1 AND replaced_by IS NULL) < ?7
+                        AND (SELECT json_group_array(id) FROM (SELECT d.id FROM ${OLD} ORDER BY d.id)) = ?8 THEN ?1 END,
+                  ?2, ?3, ?4, ?9, ?10, ?11, ?12, ?13, ?14, ?15`,
+          ...kind, MAX_DOCS + old.length, JSON.stringify(old.map((o) => o.id)),
+          next, text(form.get('title'), 120), saved, expires, checker ? 'verified' : 'uploaded', checker, checker && stamp(),
         ),
         ...old.flatMap((o) => [
           stmt(db, 'UPDATE documents SET replaced_by = ? WHERE id = ?', next, o.id),
           ...docReplaced(db, o.id, next),
-          ...remove(db, student, o.id, HELD),
+          ...(o.kept ? [] : remove(db, student, o.id, HELD)),
         ]),
+        ...(checker ? [logStmt(c, 'doc_add', { student, ref: type })] : []),
       ]);
-      await later(c, dropUnused(c.env, old.map((o) => o.file_id)));
+      await later(c, dropUnused(c.env, student, old.map((o) => o.file_id)));
       return next;
     });
     return c.json({ id });
   } catch (err) {
-    await dropUnused(c.env, [saved]);
+    await dropUnused(c.env, student, [saved]);
     throw err;
   }
 });
@@ -167,9 +189,14 @@ app.delete('/:id', async (c) => {
   const d = await needDoc(c);
   // What students have uploaded themselves is not ours to throw away.
   if (c.get('user').role !== 'student' && d.uploaded_by === d.user_id) bad('forbidden', 403);
-  const done = await db.batch([...remove(db, d.user_id, d.id, SENT), stmt(db, 'SELECT 1 FROM documents WHERE id = ?', d.id)]);
-  if (done.at(-1)!.results.length) bad('doc_used', 409);
-  await later(c, dropUnused(c.env, [d.file_id]));
+  const [, gone, , still] = await db.batch<{ file_id: number }>([
+    ...remove(db, d.user_id, d.id, SENT),
+    stmt(db, `INSERT INTO access_log (user_id, student_id, action, ref) SELECT ?1, ?2, 'doc_delete', ?3 WHERE changes() = 1 AND ?1 != ?2`, c.get('user').id, d.user_id, d.type),
+    stmt(db, 'SELECT 1 FROM documents WHERE id = ?', d.id),
+  ]);
+  if (still.results.length) bad('doc_used', 409);
+  // Nothing when it was pressed twice: the number of the file may belong to a new one by now.
+  await later(c, dropUnused(c.env, d.user_id, gone.results.map((x) => x.file_id)));
   return c.json({ ok: true });
 });
 

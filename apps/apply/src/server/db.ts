@@ -84,12 +84,15 @@ export async function body(c: Ctx): Promise<Body> {
   return b as Body;
 }
 
+/** The beginning of a text, never ending in half an emoji. */
+export const cut = (s: string, max: number) => s.slice(0, max).replace(/[\ud800-\udbff]$/, '');
+
 export const text = (v: unknown, max = 300) =>
-  (typeof v === 'string' || typeof v === 'number' ? String(v) : '').trim().replace(/\s+/g, ' ').slice(0, max);
+  cut((typeof v === 'string' || typeof v === 'number' ? String(v) : '').trim().replace(/\s+/g, ' '), max);
 
 /** Text that keeps its line breaks (messages, notes). */
 export const longText = (v: unknown, max = 4000) =>
-  (typeof v === 'string' ? v : '').replace(/\r\n?/g, '\n').replace(/[^\S\n]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim().slice(0, max);
+  cut((typeof v === 'string' ? v : '').replace(/\r\n?/g, '\n').replace(/[^\S\n]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim(), max);
 
 export function need(v: unknown, field: string, max = 300) {
   const s = text(v, max);

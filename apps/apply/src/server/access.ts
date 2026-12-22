@@ -111,17 +111,17 @@ export async function logAccess(c: Ctx, action: LogAction, o: { student?: number
   if (c.get('user').role !== 'student') await logStmt(c, action, o).run();
 }
 
-/** Counts a try; stops with 429 once there were more than `max` in `minutes`. */
-export async function limit(db: D1Database, key: string, max: number, minutes: number) {
+/** Counts a try (or `by` of them); stops with 429 once there were more than `max` in `minutes`. */
+export async function limit(db: D1Database, key: string, max: number, minutes: number, { by = 1, code = 'too_many' } = {}) {
   const row = await first<{ n: number }>(
     db,
-    `INSERT INTO attempts (key, n, until) VALUES (?, 1, datetime('now', '+' || ? || ' minutes'))
+    `INSERT INTO attempts (key, n, until) VALUES (?1, ?3, datetime('now', '+' || ?2 || ' minutes'))
      ON CONFLICT (key) DO UPDATE SET
-       n = CASE WHEN until < datetime('now') THEN 1 ELSE n + 1 END,
+       n = CASE WHEN until < datetime('now') THEN excluded.n ELSE n + excluded.n END,
        until = CASE WHEN until < datetime('now') THEN excluded.until ELSE until END
      RETURNING n`,
-    key, minutes,
+    key, minutes, by,
   );
-  if (row!.n > max) bad('too_many', 429);
+  if (row!.n > max) bad(code, 429);
 }
 export const clearLimit = (db: D1Database, key: string) => run(db, 'DELETE FROM attempts WHERE key = ?', key);

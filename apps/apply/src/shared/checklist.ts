@@ -120,8 +120,9 @@ const STRONG: ItemState[] = ['rejected', 'expired', 'missing', 'uploaded', 'veri
  * The papers of several applications as one list, each paper once. An English translation
  * does for a university that takes English or Korean, so the narrower wish stays.
  */
-export function mergeItems<A>(lists: { from: A; items: Item[] }[]): (Item & { for: { from: A; note?: Text3 }[] })[] {
-  const all = lists.flatMap(({ from, items }) => items.map((item) => ({ ...item, for: [{ from, ...(item.note ? { note: item.note } : {}) }] })));
+export function mergeItems<A>(lists: { from: A; items: Item[] }[]): (Item & { for: { from: A; note?: Text3; wait?: true }[] })[] {
+  const all = lists.flatMap(({ from, items }) =>
+    items.map((item) => ({ ...item, for: [{ from, ...(item.note ? { note: item.note } : {}), ...(item.required && !item.later ? {} : { wait: true as const }) }] })));
   const out: typeof all = [];
   for (const one of [...all].sort((a, b) => (a.langs?.length ?? 0) - (b.langs?.length ?? 0))) {
     const same = out.find((x) => x.key === one.key && (x.state === one.state || x.doc_id === one.doc_id) && (x.langs ?? []).every((l) => one.langs?.includes(l)));

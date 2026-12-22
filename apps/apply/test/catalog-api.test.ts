@@ -4,14 +4,21 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import { toBase64Url } from '../src/server/crypto';
 import { DEFAULTS, putSetting } from '../src/server/settings';
-import type { University } from '../src/shared/catalog';
+import { checkUniversity, type University } from '../src/shared/catalog';
 import { addDays, tashkentToday } from '../src/shared/dates';
 import type { Catalog, UniRequest } from '../src/shared/types';
-import { addUniversity, client, env, many, one, person, startDb, stopDb, type Client } from './helpers';
+import { addUniversity, client, env, many, meanwhile, one, person, startDb, stopDb, withDb, type Client } from './helpers';
 import { program, university } from './sample';
 
-beforeAll(() => startDb(), 60_000);
+beforeAll(async () => {
+  const pair = (await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign', 'verify'])) as CryptoKeyPair;
+  await startDb({
+    VAPID_PUBLIC: toBase64Url(new Uint8Array(await crypto.subtle.exportKey('raw', pair.publicKey))),
+    VAPID_PRIVATE: (await crypto.subtle.exportKey('jwk', pair.privateKey)).d!,
+  });
+}, 60_000);
 afterAll(() => stopDb());
 
 let n = 0;
@@ -33,9 +40,9 @@ const stored = async (key: string | number) => {
   return row && { ...row, data: JSON.parse(row.data) as University };
 };
 /** An application that stands at `status`, however it got there. */
-async function application(user: number, universityId: number, status: string, close: string | null = null) {
-  const r = await env.DB.prepare(`INSERT INTO applications (user_id, university_id, program_code, term, major, status, uni, program, close_on) VALUES (?, ?, 'bachelor-en', '2027-09', ?, ?, '{}', ?, ?)`)
-    .bind(user, universityId, String(++n), status, JSON.stringify(program()), close)
+async function application(user: number, universityId: number, status: string, close: string | null = null, term = '2027-09') {
+  const r = await env.DB.prepare(`INSERT INTO applications (user_id, university_id, program_code, term, major, status, uni, program, close_on) VALUES (?, ?, 'bachelor-en', ?, ?, ?, '{}', ?, ?)`)
+    .bind(user, universityId, term, String(++n), status, JSON.stringify(program()), close)
     .run();
   return r.meta.last_row_id;
 }
@@ -44,36 +51,27 @@ const catalog = async () => (await guest('GET', '/catalog')).body as Catalog;
 const changedAt = (at: string, id?: number) => env.DB.prepare(`UPDATE universities SET updated_at = ? ${id ? 'WHERE id = ?' : ''}`).bind(...(id ? [at, id] : [at])).run();
 const notices = async (to: number, kind: string) =>
   (await many('SELECT params, link FROM notifications WHERE user_id = ? AND kind = ? ORDER BY id', to, kind)).map((r) => ({ params: JSON.parse(r.params), link: r.link }));
-const logged = async (action: string) => (await many('SELECT ref FROM access_log WHERE user_id = ? AND action = ? ORDER BY id', admin.id, action)).map((r) => r.ref);
+const logged = async (action: string, by = admin.id) => (await many('SELECT ref FROM access_log WHERE user_id = ? AND action = ? ORDER BY id', by, action)).map((r) => r.ref);
 
-/** Does `work` with a database that behaves differently in `over`. */
-async function withDb<T>(over: (db: D1Database) => object, work: () => Promise<T>) {
-  const db = env.DB;
-  env.DB = { prepare: (sql: string) => db.prepare(sql), batch: (list: D1PreparedStatement[]) => db.batch(list), ...over(db) } as D1Database;
-  try {
-    return await work();
-  } finally {
-    env.DB = db;
-  }
-}
 /** The SQL that `work` sends to the database. */
 async function sqlOf(work: () => Promise<unknown>) {
   const seen: string[] = [];
   await withDb((db) => ({ prepare: (sql: string) => (seen.push(sql), db.prepare(sql)) }), work);
   return seen;
 }
-/** `work`, while somebody else does `other` after it has read and right before it writes. */
-const meanwhile = <T>(other: () => Promise<unknown>, work: () => Promise<T>) =>
-  withDb(
-    (db) => ({
-      batch: async (list: D1PreparedStatement[]) => {
-        env.DB = db;
-        await other();
-        return db.batch(list);
-      },
-    }),
-    work,
-  );
+/** Whose phone `work` wakes, when everybody has one. */
+async function woken(work: () => Promise<unknown>) {
+  await env.DB.prepare(`INSERT INTO push_subs (endpoint, user_id) SELECT 'https://fcm.googleapis.com/' || id, id FROM users`).run();
+  const ids: number[] = [];
+  vi.stubGlobal('fetch', async (url: string) => (ids.push(Number(url.split('/').pop())), new Response(null, { status: 201 })));
+  try {
+    await work();
+  } finally {
+    vi.unstubAllGlobals();
+    await env.DB.prepare('DELETE FROM push_subs').run();
+  }
+  return ids;
+}
 /** `work` at half past one in the night of 1 February in Tashkent; in UTC it is still 31 January. */
 async function atNight<T>(work: () => Promise<T>) {
   vi.useFakeTimers({ now: new Date('2027-01-31T20:30:00Z'), toFake: ['Date'] });
@@ -270,7 +268,8 @@ describe('requests', () => {
 
   it('a request goes to the student\'s manager, or to the admins', async () => {
     const s = await student({ manager: staff.id });
-    const id = await ask(s.c, { name: '  Riga   Stradins ', country: 'LV', note: 'Tibbiyot\nkerak' });
+    let id = 0;
+    expect(await woken(async () => (id = await ask(s.c, { name: '  Riga   Stradins ', country: 'LV', note: 'Tibbiyot\nkerak' })))).toEqual([staff.id]);
     expect(await mine(s.c)).toEqual([
       { id, name: 'Riga Stradins', country: 'LV', note: 'Tibbiyot\nkerak', status: 'open', answer: '', university: null, created_at: expect.any(String), answered_at: null },
     ]);
@@ -329,7 +328,7 @@ describe('requests', () => {
     const added = await uni({ slug: 'riga-stradins', name: 'Riga Stradins University', country: 'LV' });
     const [first, second] = [await ask(s.c), await ask(s.c, { name: 'Nomalum' })];
     expect(await answer(first, { answer: " Qo'shdik.\nKatalogda bor. ", university_id: added })).toEqual({ status: 200, body: { ok: true } });
-    await answer(second, { status: 'declined', answer: "Litsenziyasi yo'q" });
+    expect(await woken(() => answer(second, { status: 'declined', answer: "Litsenziyasi yo'q" }))).toEqual([s.id]);
 
     const [b, a] = await mine(s.c);
     expect(a).toMatchObject({ id: first, status: 'done', answer: "Qo'shdik.\nKatalogda bor.", university: { id: added, slug: 'riga-stradins', name: 'Riga Stradins University' }, answered_at: expect.any(String) });
@@ -388,7 +387,7 @@ describe('requests', () => {
   it('the same answer given twice at once is told once', async () => {
     const s = await student();
     const id = await ask(s.c);
-    expect(await meanwhile(() => answer(id), () => answer(id))).toEqual({ status: 200, body: { ok: true } });
+    expect(await woken(async () => expect(await meanwhile(() => answer(id), () => answer(id))).toEqual({ status: 200, body: { ok: true } }))).toEqual([s.id]);
     expect(await notices(s.id, 'request')).toHaveLength(1);
   });
 
@@ -430,7 +429,6 @@ describe('the university editor', () => {
       ['GET', `/admin/universities/${id}`],
       ['POST', '/admin/universities', { data: doc() }],
       ['PUT', `/admin/universities/${id}`, { data: { ...u, city: 'Busan' } }],
-      ['POST', `/admin/universities/${id}/checked`],
       ['DELETE', `/admin/universities/${id}`],
       ['POST', '/admin/catalog/import', { universities: [doc()] }],
       ['GET', '/admin/catalog/export'],
@@ -533,16 +531,28 @@ describe('the university editor', () => {
     expect(JSON.parse((await one('SELECT program FROM applications WHERE id = ?', sent)).program)).toEqual(program());
   });
 
-  it('"still right" sets today in both places and nothing else', async () => {
+  it('everybody of our staff may confirm the data, and nobody else', async () => {
+    const id = await addUniversity(doc({ checked_at: '2026-10-01' }));
+    const path = `/staff/universities/${id}/checked`;
+    expect((await (await student()).c('POST', path)).body).toEqual({ error: 'forbidden' });
+    expect((await guest('POST', path)).body).toEqual({ error: 'unauthorized' });
+    expect((await stored(id))!.checked_at).toBe('2026-10-01');
+    for (const who of [staff, admin]) expect((await who.c('POST', path)).status).toBe(200);
+  });
+
+  it('"still right" sets who and today in both places and nothing else', async () => {
     const u = doc({ checked_at: '2026-10-01' });
     const id = await addUniversity(u);
     await changedAt('2026-01-01 00:00:00');
     await catalog();
     const today = '2027-02-01';
-    expect(await atNight(() => admin.c('POST', `/admin/universities/${id}/checked`))).toEqual({ status: 200, body: { ok: true, checked_at: today } });
-    expect(await stored(id)).toMatchObject({ checked_at: today, data: { ...u, checked_at: today }, edited_by: null });
+    expect(await atNight(() => staff.c('POST', `/staff/universities/${id}/checked`))).toEqual({ status: 200, body: { ok: true, checked_at: today } });
+    const now = (await stored(id))!;
+    expect(now).toMatchObject({ checked_at: today, edited_by: null });
+    expect(now.data).toEqual({ ...u, checked_at: today, checked_by: 'staff' });
+    expect(checkUniversity(now.data)).toEqual([]);
     expect((await catalog()).universities.find((x) => x.id === id)!.checked_at).toBe(today);
-    expect(await logged('catalog')).toContain(`${u.slug}: checked`);
+    expect(await logged('catalog', staff.id)).toContain(`${u.slug}: checked`);
   });
 
   it('one that applications point to cannot be deleted', async () => {
@@ -565,8 +575,8 @@ describe('the university editor', () => {
   it('knows nothing of a university that is not there', async () => {
     const before = await logged('catalog');
     for (const id of [999999, 'abc']) {
-      for (const [method, more, body] of [['GET', ''], ['PUT', '', { data: doc() }], ['POST', '/checked'], ['DELETE', '']] as const) {
-        expect(await admin.c(method, `/admin/universities/${id}${more}`, body)).toEqual({ status: 404, body: { error: 'not_found' } });
+      for (const [method, path, body] of [['GET', '/admin/universities/ID'], ['PUT', '/admin/universities/ID', { data: doc() }], ['POST', '/staff/universities/ID/checked'], ['DELETE', '/admin/universities/ID']] as const) {
+        expect(await admin.c(method, path.replace('ID', String(id)), body)).toEqual({ status: 404, body: { error: 'not_found' } });
       }
     }
     expect(await logged('catalog')).toEqual(before);
@@ -574,11 +584,11 @@ describe('the university editor', () => {
 
   it('a change that comes too late is refused and not in the log', async () => {
     const before = await logged('catalog');
-    for (const [method, more] of [['PUT', ''], ['POST', '/checked'], ['DELETE', '']]) {
+    for (const [method, path] of [['PUT', '/admin/universities/ID'], ['POST', '/staff/universities/ID/checked'], ['DELETE', '/admin/universities/ID']]) {
       const u = doc();
       const id = await addUniversity(u);
       const gone = () => env.DB.prepare('DELETE FROM universities WHERE id = ?').bind(id).run();
-      const late = () => admin.c(method, `/admin/universities/${id}${more}`, method === 'PUT' ? { data: { ...u, city: 'Busan' } } : undefined);
+      const late = () => admin.c(method, path.replace('ID', String(id)), method === 'PUT' ? { data: { ...u, city: 'Busan' } } : undefined);
       expect(await meanwhile(gone, late)).toEqual({ status: 404, body: { error: 'not_found' } });
     }
     expect(await logged('catalog')).toEqual(before);
@@ -627,15 +637,36 @@ describe('import and export', () => {
     for (const list of [undefined, {}, [], Array(301).fill(doc())]) expect(await load(list)).toEqual({ status: 400, body: { error: 'invalid:universities' } });
   });
 
-  it('import does not take back a confirmation, but brings a later one', async () => {
+  it('import brings a later day, but does not take back what our staff confirmed', async () => {
     const u = doc({ checked_at: '2026-10-01' });
     const id = await addUniversity(u);
-    await admin.c('POST', `/admin/universities/${id}/checked`);
-    expect((await load([u])).body).toMatchObject({ updated: 0, same: 1 });
-    expect((await stored(id))!.checked_at).toBe(tashkentToday());
+    expect((await load([{ ...u, checked_at: '2026-09-01' }])).body).toMatchObject({ updated: 0, same: 1 });
+    expect((await load([{ ...u, checked_at: '2026-11-01' }])).body).toMatchObject({ updated: 1, same: 0 });
+    expect(await stored(id)).toMatchObject({ checked_at: '2026-11-01', data: { checked_at: '2026-11-01' } });
+
+    await staff.c('POST', `/staff/universities/${id}/checked`);
     const later = addDays(tashkentToday(), 1);
-    expect((await load([{ ...u, checked_at: later }])).body).toMatchObject({ updated: 1, same: 0 });
-    expect(await stored(id)).toMatchObject({ checked_at: later, data: { checked_at: later } });
+    for (const day of ['2026-11-01', later]) expect((await load([{ ...u, checked_at: day }])).body).toMatchObject({ updated: 0, same: 1 });
+    expect(await stored(id)).toMatchObject({ checked_at: tashkentToday(), data: { checked_by: 'staff' } });
+    // Other facts: nobody of ours has looked at these.
+    const other = { ...u, city: 'Busan', checked_at: later };
+    expect((await load([other])).body).toMatchObject({ updated: 1, same: 0 });
+    expect((await stored(id))!.data).toEqual(other);
+  });
+
+  it('a student whose draft goes on to the next start is told right away', async () => {
+    const today = tashkentToday();
+    const shut = { term: addDays(today, 100).slice(0, 7), close: addDays(today, -20), sure: true };
+    const next = { term: addDays(today, 300).slice(0, 7), close: addDays(today, 200), sure: true };
+    const edit = (id: number, data: University) => admin.c('PUT', `/admin/universities/${id}`, { data });
+    for (const bring of [edit, (_: number, data: University) => load([data])]) {
+      const [s, u] = [await student(), doc({ programs: [program({ intakes: [shut] })] })];
+      const id = await addUniversity(u);
+      const draft = await application(s.id, id, 'draft', shut.close, shut.term);
+      expect(await woken(() => bring(id, { ...u, programs: [program({ intakes: [shut, next] })] }))).toEqual([s.id]);
+      expect(await one('SELECT term FROM applications WHERE id = ?', draft)).toEqual({ term: next.term });
+      expect(await notices(s.id, 'intake')).toHaveLength(1);
+    }
   });
 
   it('export is a file with all of them, and import reads it again', async () => {
@@ -694,18 +725,20 @@ describe('the seed script', () => {
     expect((await stored(b.slug))!.data.city).toBe('Busan');
   });
 
-  it('does not take back a confirmation, but brings a later one', async () => {
+  it('brings a later day, but does not take back what our staff confirmed', async () => {
     const u = doc({ checked_at: '2026-10-01' });
-    file(u);
-    const { stdout } = seed();
-    await apply(stdout);
-    await admin.c('POST', `/admin/universities/${(await stored(u.slug))!.id}/checked`);
-    await apply(stdout);
-    expect((await stored(u.slug))!.checked_at).toBe(tashkentToday());
+    const bring = async (more: Partial<University>) => {
+      file({ ...u, ...more });
+      await apply(seed().stdout);
+      return (await stored(u.slug))!;
+    };
+    const { id } = await bring({});
+    expect((await bring({ checked_at: '2026-09-01' })).checked_at).toBe('2026-10-01');
+    expect(await bring({ checked_at: '2026-11-01' })).toMatchObject({ checked_at: '2026-11-01', data: { checked_at: '2026-11-01' } });
+    await staff.c('POST', `/staff/universities/${id}/checked`);
     const later = addDays(tashkentToday(), 1);
-    file({ ...u, checked_at: later });
-    await apply(seed().stdout);
-    expect(await stored(u.slug)).toMatchObject({ checked_at: later, data: { checked_at: later } });
+    for (const day of ['2026-11-01', later]) expect(await bring({ checked_at: day })).toMatchObject({ checked_at: tashkentToday(), data: { checked_by: 'staff' } });
+    expect((await bring({ city: 'Busan', checked_at: later })).data).toEqual({ ...u, city: 'Busan', checked_at: later });
   });
 
   it('stops at files with problems and lists them; --skip-bad goes on without them', () => {

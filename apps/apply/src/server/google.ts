@@ -132,7 +132,7 @@ async function accountOf(env: Bindings, p: Claims, lang: Lang): Promise<Account>
     return u;
   }
   // Nobody ever proved this address, so a stranger may have registered it: whatever lets
-  // them in or wakes their phone goes, and so does the consent, which was not the owner's.
+  // them in goes, and so does the consent, which was not the owner's.
   await db.batch([
     ...['sessions', 'one_time', 'push_subs'].map((t) => stmt(db, `DELETE FROM ${t} WHERE user_id = ?`, u.id)),
     stmt(

@@ -5,7 +5,7 @@ import { sealText } from '../src/server/crypto';
 import type { Bindings } from '../src/server/db';
 import { saveFile } from '../src/server/files';
 import { app } from '../src/server/index';
-import { addUniversity, addUser, client, env, many, one, PASSWORD, pdf, person, signIn, startDb, stopDb } from './helpers';
+import { addUniversity, addUser, client, env, many, meanwhile as rightBefore, one, PASSWORD, pdf, person, signIn, startDb, stopDb } from './helpers';
 
 let mails: any[];
 beforeAll(() => startDb({ RESEND_API_KEY: 'test', MAIL_FROM: 'Atlant Apply <xabar@example.org>' }), 60_000);
@@ -28,8 +28,6 @@ const codeIn = (mail: any, page: 'reset' | 'verify') => (String(mail?.text).matc
 const form = (over: Record<string, unknown> = {}) => ({ email: 'yangi@example.com', password: PASSWORD, name: 'Malika Karimova', lang: 'ru', consent: true, ...over });
 const login = (email: string, password: unknown = PASSWORD, c = client()) => c('POST', '/auth/login', { email, password });
 const state = async (c = client()) => (await c('GET', '/auth/state')).body;
-/** A phone that is woken for this person's news. */
-const device = (id: number) => sql('INSERT INTO push_subs (endpoint, user_id) VALUES (?, ?)', `https://fcm.googleapis.com/telefon-${id}`, id);
 
 /** With other secrets for a moment. */
 async function having(change: Partial<Bindings>, work: () => Promise<void>) {
@@ -116,15 +114,26 @@ describe('registering', () => {
     expect(await client()('POST', '/auth/register', form({ email: 'rad@example.com' }))).toEqual(OK);
   });
 
-  it('ten in an hour from one place', async () => {
+  it('sixty in an hour from one place', async () => {
     const from = (ip: string) => client()('POST', '/auth/register', form({ email: 'band@example.com' }), { 'cf-connecting-ip': ip });
     expect(await from('192.0.2.1')).toEqual(no(409, 'email_taken'));
-    await sql('UPDATE attempts SET n = 9');
+    await sql('UPDATE attempts SET n = 59');
     expect((await from('192.0.2.1')).status).toBe(409);
     expect(await from('192.0.2.1')).toEqual(no(429, 'too_many'));
     expect((await from('192.0.2.2')).status).toBe(409);
     // Nobody's address can be read from the counters.
     expect(JSON.stringify(await many('SELECT key FROM attempts'))).not.toMatch(/192\.0|band/);
+  });
+});
+
+describe('a password', () => {
+  it('that everybody guesses first is refused', async () => {
+    for (const password of ['12345678', '20082008', 'aaaaaaaa', 'salomsalom', 'Password1', 'qwertyui', 'PAROL123']) {
+      expect(await client()('POST', '/auth/register', form({ email: 'oson@example.com', password })), password).toEqual(no(400, 'password_common'));
+    }
+    for (const password of ['salom', 'x'.repeat(201), 12345678, null]) expect(await client()('POST', '/auth/register', form({ email: 'oson@example.com', password }))).toEqual(no(400, 'password_short'));
+    expect(await many('SELECT 1 FROM attempts')).toEqual([]);
+    expect(await client()('POST', '/auth/register', form({ email: 'oson@example.com', password: 'malika2008' }))).toEqual(OK);
   });
 });
 
@@ -148,15 +157,21 @@ describe('signing in', () => {
     expect((await state(c)).user.email).toBe('bor@example.com');
   });
 
-  it('locks after 5 wrong passwords', async () => {
-    const id = await addUser({ email: 'qulf@example.com' });
-    for (let i = 0; i < 5; i++) expect(await login('qulf@example.com', `xato-${i}-parol`)).toEqual(no(401, 'bad_login'));
-    expect(await login('qulf@example.com')).toEqual(no(429, 'locked'));
-    expect(await one(`SELECT locked_until BETWEEN datetime('now', '+4 minutes') AND datetime('now', '+5 minutes') AS five FROM users WHERE id = ?`, id)).toEqual({ five: 1 });
-
-    await sql(`UPDATE users SET locked_until = datetime('now', '-1 second') WHERE id = ?`, id);
-    expect(await login('qulf@example.com')).toEqual(OK);
-    expect(await one('SELECT fails, locked_until FROM users WHERE id = ?', id)).toEqual({ fails: 0, locked_until: null });
+  it('five wrong passwords close the door for five minutes, but only in that place', async () => {
+    await addUser({ email: 'qulf@example.com' });
+    // Nobody can find out who is here: an address without an account is treated the same.
+    for (const email of ['qulf@example.com', 'hech-kim@example.com']) {
+      const from = (ip: string, password = PASSWORD) => client()('POST', '/auth/login', { email, password }, { 'cf-connecting-ip': ip });
+      for (let i = 0; i < 5; i++) expect(await from('192.0.2.1', `xato-${i}-parol`)).toEqual(no(401, 'bad_login'));
+      expect(await from('192.0.2.1')).toEqual(no(429, 'locked'));
+      // The owner is somewhere else.
+      const right = email.startsWith('qulf') ? OK : no(401, 'bad_login');
+      expect(await from('192.0.2.2')).toEqual(right);
+      expect(await many(`SELECT 1 FROM attempts WHERE key LIKE 'try:%' AND until > datetime('now', '+5 minutes')`)).toEqual([]);
+      await sql(`UPDATE attempts SET until = datetime('now', '-1 second')`);
+      expect(await from('192.0.2.1')).toEqual(right);
+    }
+    expect(JSON.stringify(await many('SELECT key FROM attempts'))).not.toMatch(/192\.0|example/);
   });
 
   it('the right password in time starts the count again', async () => {
@@ -171,27 +186,46 @@ describe('signing in', () => {
     const id = await addUser({ email: 'oraliq@example.com' });
     const c = client();
     // The old password has been read; now the owner sets another one, to keep somebody out.
-    await meanwhile(`AFTER UPDATE OF fails ON users WHEN NEW.fails > OLD.fails BEGIN UPDATE users SET pass_hash = 'yangi' WHERE id = NEW.id; END`, async () => {
-      expect(await login('oraliq@example.com', PASSWORD, c)).toEqual(no(401, 'bad_login'));
-    });
+    const change = () => sql(`UPDATE users SET pass_hash = 'yangi' WHERE id = ?`, id);
+    expect(await rightBefore(change, () => login('oraliq@example.com', PASSWORD, c))).toEqual(no(401, 'bad_login'));
     expect(c.jar.size).toBe(0);
     expect(await many('SELECT 1 FROM sessions WHERE user_id = ?', id)).toEqual([]);
   });
 
-  it('guessing in many places at once gets no more tries', async () => {
+  it('guessing from many places at once comes to an end as well', async () => {
     await addUser({ email: 'poyga@example.com' });
-    const got = await Promise.all(Array.from({ length: 12 }, (_, i) => login('poyga@example.com', `xato-${i}-parol`)));
+    const from = (n: number) => client()('POST', '/auth/login', { email: 'poyga@example.com', password: `xato-${n}-parol` }, { 'cf-connecting-ip': `192.0.2.${n}` });
+    expect((await from(1)).status).toBe(401);
+    await sql(`UPDATE attempts SET n = 95 WHERE key LIKE 'tries:%'`);
+    const got = await Promise.all(Array.from({ length: 12 }, (_, i) => from(i + 2)));
     expect(got.filter((r) => r.status === 401)).toHaveLength(5);
     expect(got.filter((r) => r.body.error === 'locked')).toHaveLength(7);
   });
 
-  it('30 tries in 15 minutes from one place, whoever the account belongs to', async () => {
+  it('60 tries in 15 minutes from one place, whoever the account belongs to', async () => {
     await addUser({ email: 'uchta@example.com' });
     await login('yoq@example.com');
-    await sql('UPDATE attempts SET n = 29');
+    await sql(`UPDATE attempts SET n = 59 WHERE key LIKE 'login:%'`);
     expect((await login('yoq2@example.com')).status).toBe(401);
     expect(await login('uchta@example.com')).toEqual(no(429, 'too_many'));
-    expect(await one(`SELECT until <= datetime('now', '+15 minutes') AS soon FROM attempts`)).toEqual({ soon: 1 });
+    expect(await one(`SELECT until <= datetime('now', '+15 minutes') AS soon FROM attempts WHERE key LIKE 'login:%'`)).toEqual({ soon: 1 });
+  });
+
+  it('over https the cookie has a name that no neighbouring site can plant', async () => {
+    await addUser({ email: 'qoshni@example.com' });
+    const send = (url: string, init: RequestInit = {}) => app.request(url, init, env);
+    const res = await send('https://apply.example/api/auth/login', {
+      method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email: 'qoshni@example.com', password: PASSWORD }),
+    });
+    const [line] = res.headers.getSetCookie();
+    expect(line).toMatch(/^__Host-apply_s=[0-9a-f]{64}; Max-Age=7776000; Path=\/; HttpOnly; Secure; SameSite=Lax$/);
+    const token = line.split(/[=;]/)[1];
+    const seen = async (cookie: string) => ((await (await send('https://apply.example/api/auth/state', { headers: { cookie } })).json()) as any).user;
+    expect(await seen(`__Host-apply_s=${token}`)).toMatchObject({ email: 'qoshni@example.com' });
+    expect(await seen(`apply_s=${token}`)).toBeNull();
+    const out = await send('https://apply.example/api/auth/logout', { method: 'POST', headers: { cookie: `__Host-apply_s=${token}` } });
+    expect(out.headers.getSetCookie()[0]).toMatch(/^__Host-apply_s=; Max-Age=0; Path=\/; Secure$/);
+    expect(await seen(`__Host-apply_s=${token}`)).toBeNull();
   });
 
   it('a wrong password for one of our staff is noted in the log, a student’s is not', async () => {
@@ -229,7 +263,7 @@ describe('the first screen', () => {
     const student = await person({ email: 'manzil@example.com' });
     const admin = await person({ email: 'manzil-admin@example.com', role: 'admin' });
     const at = async (origin: string, c = admin.c) => {
-      await app.request(`${origin}/api/auth/state`, { headers: { cookie: `apply_s=${c.jar.get('apply_s')}` } }, env);
+      await app.request(`${origin}/api/auth/state`, { headers: { cookie: `__Host-apply_s=${c.jar.get('apply_s')}` } }, env);
       return (await one(`SELECT value FROM settings WHERE key = 'origin'`))?.value;
     };
     expect(await at('https://apply.example', student.c)).toBeUndefined();
@@ -282,9 +316,8 @@ describe('the first admin', () => {
 
   it('an account with this address becomes the admin with the new password, and its old sessions end', async () => {
     const { id, c: old } = await person({ email: 'avvalgi@example.com', name: 'Eski ism', consent: false, verified: false });
-    await sql(`UPDATE users SET active = 0, fails = 7, locked_until = datetime('now', '+5 minutes') WHERE id = ?`, id);
+    await sql('UPDATE users SET active = 0 WHERE id = ?', id);
     const link = await makeLink(env, id, 'reset', 60);
-    await device(id);
     const c = client();
     expect(await setup({ email: 'avvalgi@example.com' }, c)).toEqual(OK);
     expect((await state(c)).user).toMatchObject({ id, role: 'admin', name: 'Ega', email_verified: true, consent: true });
@@ -292,7 +325,20 @@ describe('the first admin', () => {
     expect((await login('avvalgi@example.com')).status).toBe(401);
     expect(await login('avvalgi@example.com', 'egasining-paroli')).toEqual(OK);
     expect(await client()('POST', '/auth/reset', { token: link, password: 'begona-parol' })).toEqual(no(400, 'link_expired'));
-    // Whoever made that account may have been a stranger: their phone does not hear of our work.
+  });
+
+  it('an address with papers of its own stays with its student; a talk begun as a student does not wait for ever', async () => {
+    const { id, c } = await person({ email: 'sinab-korgan@example.com' });
+    await c('POST', '/messages', { body: 'Salom' });
+    await sql(`INSERT INTO push_subs (endpoint, user_id) VALUES ('https://fcm.googleapis.com/ega', ?)`, id);
+    const app = await sql(`INSERT INTO applications (user_id, university_id, program_code, uni, program) VALUES (?, ?, 'x', '{}', '{}')`, id, await addUniversity({ slug: 'ega-sinovi' }));
+    expect(await setup({ email: 'sinab-korgan@example.com' })).toEqual(no(409, 'has_data'));
+    expect((await state(c)).user).toMatchObject({ id, role: 'student' });
+
+    await sql('DELETE FROM applications WHERE id = ?', app);
+    const now = client();
+    expect(await setup({ email: 'sinab-korgan@example.com' }, now)).toEqual(OK);
+    expect((await now('GET', '/pulse')).body.messages).toBe(0);
     expect(await many('SELECT 1 FROM push_subs WHERE user_id = ?', id)).toEqual([]);
   });
 
@@ -305,7 +351,6 @@ describe('the first admin', () => {
   it('whoever comes second keeps their account as it was', async () => {
     const { id, c } = await person({ email: 'ikkinchi-ega@example.com' });
     const link = await makeLink(env, id, 'reset', 60);
-    await device(id);
     // There was no admin when we looked; the try has just been counted, and now there is one.
     await meanwhile(`AFTER INSERT ON attempts BEGIN INSERT INTO users (email, name, role) VALUES ('tezroq@example.com', 'Tezroq', 'admin'); END`, async () => {
       expect(await setup({ email: 'ikkinchi-ega@example.com' })).toEqual(no(409, 'already_setup'));
@@ -313,7 +358,6 @@ describe('the first admin', () => {
     expect(await admins()).toEqual([{ email: 'tezroq@example.com' }]);
     expect((await state(c)).user).toMatchObject({ role: 'student', name: 'ikkinchi-ega' });
     expect(await login('ikkinchi-ega@example.com')).toEqual(OK);
-    expect(await many('SELECT 1 FROM push_subs WHERE user_id = ?', id)).toHaveLength(1);
     expect(await client()('POST', '/auth/reset', { token: link, password: 'yangi-parol-1' })).toEqual(OK);
   });
 });
@@ -421,6 +465,16 @@ describe('my own account', () => {
     expect(await login('birinchi-parol@example.com', 'yangi-parol-1')).toEqual(OK);
   });
 
+  it('without a password only somebody who has just signed in sets one or removes the account', async () => {
+    const { id, c } = await person({ email: 'topilgan-telefon@example.com' });
+    await sql(`UPDATE users SET pass_hash = NULL, pass_salt = NULL, google_sub = 'topilgan' WHERE id = ?`, id);
+    await sql(`UPDATE sessions SET created_at = datetime('now', '-16 minutes') WHERE user_id = ?`, id);
+    expect(await c('POST', '/auth/me', { password: 'yangi-parol-1' })).toEqual(no(403, 'sign_in_again'));
+    expect(await c('POST', '/auth/delete', { confirm: 'topilgan-telefon@example.com' })).toEqual(no(403, 'sign_in_again'));
+    expect((await state(c)).user).toMatchObject({ id, has_password: false });
+    expect(await c('POST', '/auth/me', { name: 'Malika' })).toEqual(OK);
+  });
+
   it('an open session is no place to guess the password', async () => {
     const { id, c } = await person({ email: 'taxmin@example.com' });
     await c('POST', '/auth/me', { password: 'yangi-parol-1', current: 'xato' });
@@ -440,7 +494,7 @@ describe('deleting the account', () => {
     const c = client();
     await c('POST', '/auth/register', form({ email: o.email, name: o.name }));
     const id: number = (await one('SELECT id FROM users WHERE email = ?', o.email)).id;
-    await sql(`UPDATE users SET find = find || ' 998901234567', google_sub = ?, manager_id = ?, fails = 2 WHERE id = ?`, `google-${o.email}`, staff, id);
+    await sql(`UPDATE users SET find = find || ' 998901234567', google_sub = ?, manager_id = ? WHERE id = ?`, `google-${o.email}`, staff, id);
     await sql('INSERT INTO profiles (user_id, study, private) VALUES (?, ?, ?)', id, JSON.stringify({ school: { name: words } }), sealed);
     const file = await saveFile(env, { studentId: id, by: id, name: `${o.name} ${o.secret}.pdf`, bytes: await bytes() });
     const doc = await sql(`INSERT INTO documents (user_id, type, title, file_id, status, reason, reviewed_by) VALUES (?, 'passport', ?, ?, 'rejected', ?, ?)`, id, words, file, words, staff);
@@ -476,7 +530,7 @@ describe('deleting the account', () => {
   /** The whole database, table by table. */
   async function dump(): Promise<Record<string, any[]>> {
     const out: Record<string, any[]> = {};
-    for (const { name } of await many(`SELECT name FROM sqlite_master WHERE type = 'table'`)) out[name] = await many(`SELECT * FROM ${name}`);
+    for (const { name } of await many(`SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite%'`)) out[name] = await many(`SELECT * FROM ${name}`);
     return out;
   }
   /** Every column where one of the words can be read. */
@@ -562,6 +616,8 @@ describe('deleting the account', () => {
     await sql(`UPDATE requests SET created_at = datetime('now', '-1 day') WHERE user_id = ?`, third.id);
     await sql(`UPDATE notifications SET created_at = datetime('now', '-1 day') WHERE json_extract(params, '$.student') = 'Jasur Rahimov'`);
     await c('POST', '/requests', { name: 'Kyungdong' });
+    // The clock may go on between a request and the word about it.
+    await sql(`UPDATE notifications SET created_at = datetime(created_at, '+1 second') WHERE json_extract(params, '$.name') LIKE '%nomdosh-2%'`);
 
     await eraseStudent(env, id);
     const left = (await many('SELECT kind, params, link FROM notifications WHERE user_id = ?', staff)).map((n) => `${n.kind} ${n.link} ${JSON.parse(n.params).student ?? ''}`.trim());
@@ -637,40 +693,35 @@ describe('a forgotten password', () => {
 
   it('a reset link works once and ends other sessions', async () => {
     const { id, c: old } = await person({ email: 'tikla@example.com', verified: false });
-    await sql(`UPDATE users SET fails = 5, locked_until = datetime('now', '+5 minutes') WHERE id = ?`, id);
+    await sql(`INSERT INTO push_subs (endpoint, user_id) VALUES ('https://fcm.googleapis.com/tikla', ?)`, id);
     await forgot('tikla@example.com');
     const token = codeIn(mails[0], 'reset');
     expect(await many('SELECT 1 FROM one_time WHERE token_hash = ?', token!)).toEqual([]);
 
     const c = client();
     expect(await reset(token, 'yangi-parol-2', c)).toEqual(OK);
-    // Only the owner of the mailbox could open the link.
-    expect((await state(c)).user).toMatchObject({ id, email_verified: true });
+    // Only the owner of the mailbox could open the link. Whoever signed up may have been somebody
+    // else, so the owner is asked for their own consent.
+    expect((await state(c)).user).toMatchObject({ id, email_verified: true, consent: false });
     expect((await state(old)).user).toBeNull();
+    expect(await many('SELECT 1 FROM push_subs WHERE user_id = ?', id)).toEqual([]);
     expect((await login('tikla@example.com')).status).toBe(401);
     expect(await login('tikla@example.com', 'yangi-parol-2')).toEqual(OK);
     expect(await reset(token)).toEqual(no(400, 'link_expired'));
     expect((await state(c)).user.id).toBe(id);
+
+    // The next time the address is proven already.
+    await c('POST', '/auth/consent', {});
+    await forgot('tikla@example.com');
+    expect(await reset(codeIn(mails[1], 'reset'), 'yangi-parol-3', c)).toEqual(OK);
+    expect((await state(c)).user).toMatchObject({ id, email_verified: true, consent: true });
   });
 
   it('a link from the admin does not prove the address', async () => {
     const id = await addUser({ email: 'qolda@example.com', verified: false });
-    await device(id);
     const c = client();
     expect(await reset(await makeLink(env, id, 'reset', 60), 'yangi-parol-2', c)).toEqual(OK);
     expect((await state(c)).user).toMatchObject({ id, email_verified: false });
-    expect(await many('SELECT 1 FROM push_subs WHERE user_id = ?', id)).toHaveLength(1);
-  });
-
-  it('the owner of the mailbox takes over what a stranger made with their address', async () => {
-    const { id, c: stranger } = await person({ email: 'band-qilingan@example.com', verified: false });
-    const proven = await addUser({ email: 'ozimniki@example.com' });
-    for (const x of [id, proven]) await device(x);
-    for (const email of ['band-qilingan@example.com', 'ozimniki@example.com']) await forgot(email);
-    for (const mail of mails) expect(await reset(codeIn(mail, 'reset'))).toEqual(OK);
-    expect((await state(stranger)).user).toBeNull();
-    // The stranger's phone is not woken for the owner's news; a phone of the owner's own account still is.
-    expect(await many('SELECT user_id FROM push_subs WHERE user_id IN (?, ?)', id, proven)).toEqual([{ user_id: proven }]);
   });
 
   it('a new password that cannot be saved does not use the link up', async () => {
@@ -689,6 +740,15 @@ describe('a forgotten password', () => {
     const got = await Promise.all(passwords.map((p) => reset(token, p)));
     expect(got.map((r) => r.status).sort()).toEqual([200, 400, 400]);
     for (const [i, p] of passwords.entries()) expect((await login('ikki-joyda@example.com', p)).status).toBe(got[i].status === 200 ? 200 : 401);
+  });
+
+  it('whoever opens the link a moment too late changes nothing', async () => {
+    const { id, c } = await person({ email: 'kechikdi@example.com' });
+    const token = await makeLink(env, id, 'reset', 60);
+    // Found when looked up, but somebody else has used it by the time it is to be used.
+    await meanwhile('BEFORE DELETE ON one_time BEGIN SELECT RAISE(IGNORE); END', async () => expect(await reset(token)).toEqual(no(400, 'link_expired')));
+    expect((await state(c)).user?.id).toBe(id);
+    expect(await login('kechikdi@example.com')).toEqual(OK);
   });
 
   it('only the newest link, only in time, only for what it is meant', async () => {
@@ -747,6 +807,24 @@ describe('proving the address', () => {
     await sql('UPDATE users SET email = ? WHERE id = ?', 'yangi-manzil@example.com', id);
     expect(await verify(codeIn(mails[0], 'verify'))).toEqual(no(400, 'link_expired'));
     expect(await one('SELECT email_verified FROM users WHERE id = ?', id)).toEqual({ email_verified: 0 });
+  });
+
+  it('all these mails together leave room for the news about applications', async () => {
+    const { c } = await person({ email: 'kop-xat@example.com', verified: false });
+    await addUser({ email: 'kop-xat-2@example.com' });
+    for (const key of ['mails', 'mails:%']) {
+      expect(await c('POST', '/auth/verify/send')).toEqual(OK);
+      const sent = mails.length;
+      await sql('UPDATE attempts SET n = 60 WHERE key LIKE ?', key);
+      expect(await c('POST', '/auth/verify/send')).toEqual(no(429, 'too_many'));
+      // Whoever asks for a new password is not told, and signing up works without the mail.
+      expect(await client()('POST', '/auth/forgot', { email: 'kop-xat-2@example.com' })).toEqual(OK);
+      const quiet = vi.spyOn(console, 'error').mockImplementation(() => {});
+      expect(await client()('POST', '/auth/register', form({ email: `kop-xat-${key.length}@example.org` }))).toEqual(OK);
+      quiet.mockRestore();
+      expect(mails).toHaveLength(sent);
+      await sql('DELETE FROM attempts');
+    }
   });
 
   it('5 mails an hour, and a mail that cannot be sent is said', async () => {

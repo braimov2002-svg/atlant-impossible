@@ -9,7 +9,7 @@ import { limit, logAccess, logStmt, needApplication } from '../access';
 import { appDetail, appRows, briefOf, datesOf, dueDay, move, neededBy, programOf, setSql, useDocs, type Fields } from '../apps';
 import { staffOnly, studentOnly } from '../auth';
 import { openMaybe, sealText } from '../crypto';
-import { bad, badWith, body, day, first, idOf, link, longText, paramId, parse, stamp, stmt, text, type Body, type Ctx, type Env } from '../db';
+import { bad, badWith, body, cut, day, first, idOf, link, longText, paramId, parse, stamp, stmt, text, type Body, type Ctx, type Env } from '../db';
 import { deliver, noticeStmt, staffFor, type NewNotice } from '../notices';
 import { readStudies } from '../profiles';
 import { getSettings } from '../settings';
@@ -170,7 +170,10 @@ app.post('/:id/offer', studentOnly, async (c) => {
 
 /** The password of the university's portal: opened only on request, and staff looks are logged. */
 app.get('/:id/portal', async (c) => {
+  const me = c.get('user');
   const a = await needApplication(c, paramId(c));
+  // With it the application at the university itself can be changed.
+  if (me.role === 'staff' && a.staff_id !== me.id) bad('take_first', 403);
   const password = await openMaybe(c.env, a.portal_secret, secretOf(a.id));
   if (password) await logAccess(c, 'portal_password', { student: a.user_id, ref: String(a.id) });
   return c.json({ url: a.portal_url, login: a.portal_login, number: a.app_number, password });
@@ -241,7 +244,7 @@ app.post('/:id/status', staffOnly, async (c) => {
   await move(c, a, to, {
     set, note, public: open, unusual: !usual,
     more: [logStmt(c, 'status', { student: a.user_id, ref: `${a.id}: ${a.status} > ${to}` })],
-    notices: [{ to: a.user_id, kind: 'status', params: { uni: uniName(a), status: to, ...(at ? { at } : {}), ...(open && note ? { note: note.slice(0, 600) } : {}) }, link: `/apps/${a.id}` }],
+    notices: [{ to: a.user_id, kind: 'status', params: { uni: uniName(a), status: to, ...(at ? { at } : {}), ...(open && note ? { note: cut(note, 600) } : {}) }, link: `/apps/${a.id}` }],
   });
   return c.json({ ok: true });
 });
@@ -287,7 +290,7 @@ app.post('/:id/notes', staffOnly, async (c) => {
   if (!note) bad('required:note');
   // Private unless said otherwise: a slip should stay inside.
   const open = b.public === true;
-  const told: NewNotice[] = open ? [{ to: a.user_id, kind: 'note', params: { uni: uniName(a), note: note.slice(0, 600) }, link: `/apps/${a.id}` }] : [];
+  const told: NewNotice[] = open ? [{ to: a.user_id, kind: 'note', params: { uni: uniName(a), note: cut(note, 600) }, link: `/apps/${a.id}` }] : [];
   await db.batch([
     stmt(db, `INSERT INTO events (application_id, user_id, kind, note, public) VALUES (?, ?, 'note', ?, ?)`, a.id, c.get('user').id, note, open ? 1 : 0),
     stmt(db, `UPDATE applications SET updated_at = datetime('now') WHERE id = ?`, a.id),

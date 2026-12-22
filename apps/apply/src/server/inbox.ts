@@ -3,6 +3,7 @@
 import PostalMime, { type Attachment } from 'postal-mime';
 import type { Lang } from '../shared/names';
 import type { Status } from '../shared/status';
+import { limit } from './access';
 import { canSeal } from './crypto';
 import { deliverAlone } from './daily';
 import { all, first, longText, text, type Bindings } from './db';
@@ -12,10 +13,15 @@ import { staffFor } from './notices';
 
 const MAX_MAIL = 20 * 1024 * 1024;
 const MAX_TEXT = 20_000;
+// Anybody can write to these addresses: one student's mail must not fill the database of all.
+const MAX_A_DAY = 40;
+/** Files from all mails of a student together. Less than a student may store, so that room for documents is left. */
+const MAX_KEPT = 40 * 1024 * 1024;
 
 /**
  * A refusal (setReject) sends the letter back to the university for good, so it is only for
- * what will never work. When the database fails this throws, and the sender tries again later.
+ * what will never work. When the database fails or too much comes at once this throws, and the
+ * sender tries again later.
  */
 export async function onEmail(message: ForwardableEmailMessage, env: Bindings): Promise<void> {
   const db = env.DB;
@@ -23,9 +29,10 @@ export async function onEmail(message: ForwardableEmailMessage, env: Bindings): 
   const messageId = text(message.headers.get('message-id'), 500) || null;
   const student =
     env.INBOX_DOMAIN && domain === env.INBOX_DOMAIN.toLowerCase()
-      ? await first<{ id: number; name: string; lang: Lang; known: number }>(
+      ? await first<{ id: number; name: string; lang: Lang; known: number; kept: number }>(
           db,
-          `SELECT u.id, u.name, u.lang, EXISTS (SELECT 1 FROM letters l WHERE l.user_id = u.id AND l.message_id = ?) AS known
+          `SELECT u.id, u.name, u.lang, EXISTS (SELECT 1 FROM letters l WHERE l.user_id = u.id AND l.message_id = ?) AS known,
+                  (SELECT coalesce(sum(size), 0) FROM files WHERE user_id = u.id AND uploaded_by IS NULL) AS kept
              FROM users u WHERE u.inbox = ? AND u.role = 'student' AND u.active = 1`,
           messageId, name,
         )
@@ -34,6 +41,7 @@ export async function onEmail(message: ForwardableEmailMessage, env: Bindings): 
   if (message.rawSize > MAX_MAIL) return message.setReject('Message too large');
   if (!canSeal(env)) return message.setReject('Mailbox not available');
   if (student.known) return;
+  await limit(db, `inbox:${student.id}`, MAX_A_DAY, 24 * 60);
 
   const raw = await new Response(message.raw).arrayBuffer();
   const mail = await PostalMime.parse(raw).catch(() => null);
@@ -43,10 +51,15 @@ export async function onEmail(message: ForwardableEmailMessage, env: Bindings): 
   // Our own notices: an account whose e-mail is its own inbox would write to itself for ever.
   if (address && address.toLowerCase() === env.MAIL_FROM?.toLowerCase().match(/[^\s<]+@[^\s>]+/)?.[0]) return message.setReject('Unknown address');
 
-  const { files, left } = sortOut(mail.attachments);
+  const { files, left } = sortOut(mail.attachments, Math.min(MAX_TOGETHER, MAX_KEPT - student.kept));
   const note = left.length ? `${LEFT[student.lang]}: ${left.join(', ')}` : '';
-  const words = longText(mail.text?.slice(0, 10 * MAX_TEXT), MAX_TEXT) || htmlText(mail.html ?? '');
-  const from = text(mail.from?.name && address && mail.from.name !== address ? `${mail.from.name} <${address}>` : address || mail.from?.name || message.from, 200);
+  const plain = longText(mail.text?.slice(0, 10 * MAX_TEXT), MAX_TEXT);
+  // A short plain part may only ask for a program that shows html.
+  const marked = plain.length < 200 ? htmlText(mail.html ?? '') : '';
+  const words = marked.length > 2 * plain.length ? marked : plain;
+  // The name is cut by itself: a long one must not push the address out of sight.
+  const who = text(mail.from?.name, 100);
+  const from = text(who && address && who !== address ? `${who} <${address}>` : address || who || message.from, 500);
   const subject = text(mail.subject) || text(words, 80) || from;
 
   const apps = await all<App>(
@@ -118,15 +131,15 @@ function applicationOf(apps: App[], words: string, senders: string[]): App | nul
 // --- what came with it ---------------------------------------------------
 
 const LEFT: Record<Lang, string> = {
-  uz: 'Saqlanmadi (bir xatdan 5 tagacha PDF yoki rasm, jami 10 MB gacha olinadi)',
-  ru: 'Не сохранены (из письма берём до 5 PDF или изображений, вместе до 10 МБ)',
-  en: 'Not kept (up to 5 PDFs or pictures are taken from a letter, 10 MB together)',
+  uz: 'Saqlanmadi (bir xatdan 5 tagacha PDF yoki rasm, jami 10 MB gacha, hamma xatlardan 40 MB gacha olinadi)',
+  ru: 'Не сохранены (из письма берём до 5 PDF или изображений, вместе до 10 МБ, из всех писем до 40 МБ)',
+  en: 'Not kept (up to 5 PDFs or pictures are taken from a letter, 10 MB together, 40 MB from all letters)',
 };
 /** A picture inside the text that is smaller than this is a logo. */
 const LOGO = 30_000;
 
-/** The files that can be kept, and the names of the others. */
-function sortOut(list: Attachment[]) {
+/** The files that can be kept in `room` bytes, and the names of the others. */
+function sortOut(list: Attachment[], room: number) {
   const files: NewLetter['files'] = [];
   const left: string[] = [];
   let sum = 0;
@@ -142,7 +155,7 @@ function sortOut(list: Attachment[]) {
     .filter((f) => !f.inside || f.bytes.length >= LOGO)
     .sort((x, y) => Number(x.inside) - Number(y.inside));
   for (const { name, type, bytes } of all) {
-    if (files.length < MAX_FILES && bytes.length <= MAX_BYTES && sum + bytes.length <= MAX_TOGETHER && sniff(bytes)) {
+    if (files.length < MAX_FILES && bytes.length <= MAX_BYTES && sum + bytes.length <= room && sniff(bytes)) {
       files.push({ name, bytes });
       sum += bytes.length;
     } else if (left.length < 20) left.push(text(name, 100) || type);
@@ -170,8 +183,8 @@ const decode = (s: string) =>
 
 /** Where the tag that starts at `i` ends: a '>' inside a quoted value does not end it. */
 function tagEnd(html: string, i: number): number {
-  for (;;) {
-    const end = html.indexOf('>', i);
+  for (let end = -1; ; ) {
+    if (end < i) end = html.indexOf('>', i);
     if (end < 0) return html.length;
     const open = /=\s*(["'])/.exec(html.slice(i, end));
     const close = open ? html.indexOf(open[1], i + open.index + open[0].length) : -1;
@@ -277,7 +290,7 @@ export function suggestStatus(subject: string, body: string): Status | null {
     .replace(/[^\S\n]+|\n(?=[a-z])/g, ' ');
   const found = new Set<Status>();
   for (const [status, words] of HINTS) said = said.replace(words, () => (found.add(status), ' '));
-  // On its own this is also how portals greet everybody who has pressed "submit".
+  // Portals say this to everybody who has pressed "submit" too: next to another hint it is not clear.
   if (/\bcongratulations\b/i.test(said) && !found.has('accepted')) return found.size ? null : 'accepted';
   // That the application has arrived is often said first and contradicts nothing.
   if (found.size > 1) found.delete('review');

@@ -23,7 +23,8 @@ const PAPER = Buffer.from(await pdf('Passport', 'NAMUNA').arrayBuffer());
 const asked = [];
 const site = createServer((req, res) => {
   asked.push(req.url);
-  if (req.url.startsWith('/api/auth/desktop')) return res.writeHead(302, { location: '/signed-in' }).end();
+  // Like the real server: without the program's own header nobody is signed in.
+  if (req.url.startsWith('/api/auth/desktop')) return res.writeHead(302, { location: req.headers['x-atlant-desktop'] ? '/signed-in' : '/login?error=google_failed' }).end();
   if (req.url === '/paper.pdf') return res.writeHead(200, { ...RULES, 'content-type': 'application/pdf' }).end(PAPER);
   if (req.url === '/paper') return res.writeHead(200, { ...RULES, 'content-type': 'text/html' }).end('<!doctype html><title>Paper</title><body>');
   res.writeHead(200, { 'content-type': 'text/html' }).end(`<!doctype html><title>Page ${req.url}</title><a id="out" href="https://example.com/x">out</a><a id="mail" href="mailto:a@example.com">mail</a><a id="in" href="/two">in</a><input>`);

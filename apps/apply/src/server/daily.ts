@@ -6,6 +6,7 @@ import { CURRENCIES, type Currency } from '../shared/names';
 import type { NoticeKind } from '../shared/notify';
 import { refreshDrafts } from './apps';
 import { all, first, parse, run, stamp, stmt, type Bindings } from './db';
+import { dropFiles, type FileRow } from './files';
 import { flushMail } from './notices';
 import { wake } from './push';
 import { cleanRates, getSettings, putSetting } from './settings';
@@ -24,7 +25,13 @@ async function part<T>(name: string, work: () => Promise<T>): Promise<T | null> 
 export async function deliverAlone(env: Bindings, userIds: number[], mails: number) {
   const row = await first<{ value: string }>(env.DB, `SELECT value FROM settings WHERE key = 'origin'`);
   const origin = parse(row?.value, '');
-  await Promise.all([wake(env, userIds), origin ? flushMail(env, origin, mails) : 0]);
+  try {
+    // First, because forgetting devices that are gone may use up the queries of this run,
+    // and a mail that cannot be marked as sent would go out again.
+    if (origin) await flushMail(env, origin, mails);
+  } finally {
+    await wake(env, userIds);
+  }
 }
 
 export async function hourly(env: Bindings, now: Date): Promise<void> {
@@ -63,9 +70,24 @@ export async function dailyJobs(env: Bindings, today: string, now: Date): Promis
       stmt(db, 'DELETE FROM one_time WHERE expires_at <= ?', stamp(now)),
       stmt(db, 'DELETE FROM attempts WHERE until <= ?', stamp(now)),
       stmt(db, `DELETE FROM notifications WHERE read_at IS NOT NULL AND created_at < datetime(?, '-180 days')`, stamp(now)),
+      // Mails wait here even while no mail service is connected: the first ones after that would be weeks old.
+      stmt(db, `UPDATE notifications SET mail = 0 WHERE mail = 1 AND created_at < datetime('now', '-2 days')`),
+      // A letter whose text never came: see leftovers.
+      stmt(db, `DELETE FROM letters WHERE body = '' AND created_at < datetime(?, '-1 day')`, stamp(now)),
     ]),
   );
+  await part('leftovers', () => leftovers(env, stamp(now)));
   return [...new Set([...told, ...(moved ?? [])])];
+}
+
+/** Files that belong to no paper and no letter: a run that is cut off in the middle cannot tidy up after itself. */
+async function leftovers(env: Bindings, now: string) {
+  await dropFiles(env, await all<Pick<FileRow, 'id' | 'parts' | 'store'>>(
+    env.DB,
+    `SELECT id, parts, store FROM files
+      WHERE created_at < datetime(?, '-1 day') AND id NOT IN (SELECT file_id FROM documents UNION ALL SELECT file_id FROM letter_files) LIMIT 300`,
+    now,
+  ));
 }
 
 // --- reminders -----------------------------------------------------------

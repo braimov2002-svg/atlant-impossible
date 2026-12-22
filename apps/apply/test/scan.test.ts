@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { pdfOf } from '../src/client/scan';
+import { pdfOf, picturesOf } from '../src/client/scan';
 
 describe('a PDF made of photos', () => {
   const jpeg = (n: number) => new Uint8Array([0xff, 0xd8, 0xff, ...Array.from({ length: n }, (_, i) => i % 256), 0xff, 0xd9]);
@@ -17,5 +17,12 @@ describe('a PDF made of photos', () => {
     // The photo itself is inside, untouched.
     const from = s.indexOf('stream\n', s.indexOf('/Length 505')) + 7;
     expect([...bytes.slice(from, from + 505)]).toEqual([...jpeg(500)]);
+  });
+  it('gives its photos back, and takes no other PDF for one of its own', async () => {
+    const photos = [jpeg(500), jpeg(300)];
+    const pdf = pdfOf(photos.map((x) => ({ jpeg: x, width: 1500, height: 2000 })));
+    const back = picturesOf(new Uint8Array(await pdf.arrayBuffer()))!;
+    expect(await Promise.all(back.map(async (x) => [...new Uint8Array(await x.arrayBuffer())]))).toEqual(photos.map((x) => [...x]));
+    expect(picturesOf(new TextEncoder().encode('%PDF-1.4\n1 0 obj\n<< /Type /Pages /Count 1 >>\nendobj'))).toBeNull();
   });
 });

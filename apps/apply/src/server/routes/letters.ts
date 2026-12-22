@@ -47,6 +47,8 @@ app.get('/letters', async (c) => {
 
 app.post('/applications/:id/letters', staffOnly, async (c) => {
   const a = await needApplication(c, paramId(c));
+  // Far too big: not even read.
+  if (Number(c.req.header('content-length')) > MAX_TOGETHER + 200_000) bad('file_big', 413);
   const form = await c.req.formData().catch(() => bad('bad_form'));
   const subject = need(form.get('subject'), 'subject');
   const words = longText(form.get('body'), 20_000);

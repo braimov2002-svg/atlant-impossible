@@ -107,7 +107,11 @@ const TEXTS = {
     ),
   },
   deadline: {
-    title: t((p) => `${p.uni}: yuborishga ${p.daysText} qoldi`, (p) => `${p.uni}: на отправку ${p.daysText}`, (p) => `${p.uni}: ${p.daysText} left to send`),
+    title: t(
+      (p) => (p.days ? `${p.uni}: yuborishga ${p.daysText} qoldi` : `${p.uni}: yuborish uchun oxirgi kun bugun`),
+      (p) => (p.days ? `${p.uni}: на отправку ${p.daysText}` : `${p.uni}: сегодня последний день отправки`),
+      (p) => (p.days ? `${p.uni}: ${p.daysText} left to send` : `${p.uni}: today is the last day to send`),
+    ),
     body: t(
       (p) => `Arizani bizga ${p.dateText} kunigacha yuboring, shunda universitetga vaqtida topshiramiz.`,
       (p) => `Отправьте нам заявку до ${p.dateText}, чтобы мы успели подать её в университет.`,
@@ -131,7 +135,11 @@ const TEXTS = {
     ),
   },
   offer: {
-    title: t((p) => `${p.uni}: javob berishga ${p.daysText} qoldi`, (p) => `${p.uni}: на ответ ${p.daysText}`, (p) => `${p.uni}: ${p.daysText} left to answer`),
+    title: t(
+      (p) => (p.days ? `${p.uni}: javob berishga ${p.daysText} qoldi` : `${p.uni}: javob berish uchun oxirgi kun bugun`),
+      (p) => (p.days ? `${p.uni}: на ответ ${p.daysText}` : `${p.uni}: сегодня последний день для ответа`),
+      (p) => (p.days ? `${p.uni}: ${p.daysText} left to answer` : `${p.uni}: today is the last day to answer`),
+    ),
     body: t(
       (p) => `O'rningizni ${p.dateText} kunigacha tasdiqlang, aks holda u boshqaga berilishi mumkin.`,
       (p) => `Подтвердите место до ${p.dateText}, иначе его могут отдать другому.`,

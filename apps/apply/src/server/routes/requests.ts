@@ -103,24 +103,17 @@ staffRequests.post('/:id', async (c) => {
   );
   if (!r) return bad('not_found', 404);
   if (link && !r.uni_id) bad('invalid:university_id');
-  try {
-    await db.batch([
-      stmt(
-        db,
-        `UPDATE requests SET status = ?1, answer = ?2, university_id = ?3, answered_by = ?4, answered_at = datetime('now')
-          WHERE id = ?5 AND (status <> ?1 OR answer <> ?2 OR university_id IS NOT ?3)`,
-        status, answer, r.uni_id, c.get('user').id, id,
-      ),
-      // Nothing was changed: the table refuses this row, and the student is told nothing.
-      stmt(db, 'INSERT INTO requests (user_id, name) SELECT NULL, NULL WHERE changes() = 0'),
-      noticeStmt(db, { to: r.user_id, kind: 'request', params: { name: r.name, text: answer }, link: r.uni_id ? `/u/${r.slug}` : '/requests' }),
-    ]);
-  } catch (err) {
-    if (!/NOT NULL constraint failed: requests\./.test(String(err))) throw err;
-    // Either this very answer was there already, or the student has taken the request back.
-    if (!(await first(db, 'SELECT 1 FROM requests WHERE id = ?', id))) bad('not_found', 404);
-    return c.json({ ok: true });
-  }
-  await deliver(c, [r.user_id]);
+  const [res] = await db.batch([
+    stmt(
+      db,
+      `UPDATE requests SET status = ?1, answer = ?2, university_id = ?3, answered_by = ?4, answered_at = datetime('now')
+        WHERE id = ?5 AND (status <> ?1 OR answer <> ?2 OR university_id IS NOT ?3)`,
+      status, answer, r.uni_id, c.get('user').id, id,
+    ),
+    noticeStmt(db, { to: r.user_id, kind: 'request', params: { name: r.name, text: answer }, link: r.uni_id ? `/u/${r.slug}` : '/requests', ifChanged: true }),
+  ]);
+  if (res.meta.changes) await deliver(c, [r.user_id]);
+  // Either this very answer was there already, or the student has just taken the request back.
+  else if (!(await first(db, 'SELECT 1 FROM requests WHERE id = ?', id))) bad('not_found', 404);
   return c.json({ ok: true });
 });

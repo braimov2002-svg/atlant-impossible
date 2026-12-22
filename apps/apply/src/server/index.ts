@@ -17,7 +17,7 @@ import notifications from './routes/notifications';
 import profile from './routes/profile';
 import requests, { staffRequests } from './routes/requests';
 import staff from './routes/staff';
-import universities from './routes/universities';
+import universities, { staffUniversities } from './routes/universities';
 
 export const app = new Hono<Env>().basePath('/api');
 
@@ -42,6 +42,7 @@ app.route('/favorites', favorites);
 app.route('/requests', requests);
 app.route('/messages', messages);
 app.route('/staff/requests', staffRequests);
+app.route('/staff/universities', staffUniversities);
 app.route('/staff', staff);
 app.route('/admin', universities); // /admin/universities, /admin/catalog
 app.route('/admin', admin);
@@ -52,6 +53,7 @@ app.notFound((c) => c.json({ error: 'not_found' }, 404));
 app.onError((err, c) => {
   if (err instanceof HTTPException) return err.res ?? c.json({ error: err.message }, err.status);
   const msg = String((err as Error)?.message ?? err);
+  if (/maximum DB size/i.test(msg)) return c.json({ error: 'no_room' }, 503);
   // The database's free daily allowance is used up; it returns at midnight UTC.
   if (/exceeded|limit|quota/i.test(msg) && /D1|daily|row/i.test(msg)) return c.json({ error: 'quota' }, 503);
   console.error(err);

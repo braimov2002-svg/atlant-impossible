@@ -4,8 +4,8 @@ import { LANGS, type Lang } from '../../shared/names';
 import { CONSENT_VERSION, type AuthState, type Role } from '../../shared/types';
 import { limit } from '../access';
 import { eraseStudent, findLink, mailCheck, mailReset } from '../accounts';
-import { callerKey, checkPassword, currentUser, endSession, hashPassword, otherSessions, signedIn, startSession, studentOnly, validEmail, validPassword } from '../auth';
-import { canSeal, same } from '../crypto';
+import { callerKey, checkPassword, currentUser, endSession, hashPassword, justSignedIn, otherSessions, signedIn, startSession, studentOnly, validEmail, validPassword } from '../auth';
+import { canSeal, same, sha256 } from '../crypto';
 import { bad, body, first, later, need, parse, run, stmt, text, type Bindings, type Body, type Ctx, type Env } from '../db';
 import { desktopLogin, googleCallback, googleOn, googleStart } from '../google';
 import { mailOn } from '../mail';
@@ -13,8 +13,7 @@ import { findText, inboxName } from '../people';
 import { pushOn } from '../push';
 import { getSettings, putSetting } from '../settings';
 
-const MAX_FAILS = 5;
-const LOCK_MINUTES = 5;
+const DAY = 24 * 60;
 
 const app = new Hono<Env>();
 
@@ -25,6 +24,11 @@ const langOf = <T>(v: unknown, other: T) => (LANGS.includes(v as Lang) ? (v as L
 const nameOf = (v: unknown) => need(v, 'name', 80);
 const ADMIN = `SELECT 1 FROM users WHERE role = 'admin' AND active = 1`;
 const hasAdmin = async (db: D1Database) => !!(await first(db, `${ADMIN} LIMIT 1`));
+/** The mail service sends a hundred a day for free: whatever anybody asks for here, news about applications find room. */
+async function roomForMail(c: Ctx) {
+  await limit(c.env.DB, await callerKey(c, 'mails'), 40, DAY);
+  await limit(c.env.DB, 'mails', 60, DAY);
+}
 
 app.get('/state', async (c) => {
   const { env } = c;
@@ -60,7 +64,8 @@ app.post('/register', async (c) => {
   const email = validEmail(b.email);
   const password = validPassword(b.password);
   const lang = langOf(b.lang, 'uz');
-  await limit(db, await callerKey(c, 'register'), 10, 60);
+  // A whole class signs up over one connection; a mobile operator has one address for thousands.
+  await limit(db, await callerKey(c, 'register'), 60, 60);
   const { hash, salt } = await hashPassword(password);
   const made = await first<{ id: number }>(
     db,
@@ -70,7 +75,7 @@ app.post('/register', async (c) => {
   );
   if (!made) return bad('email_taken', 409);
   await startSession(c, { id: made.id, role: 'student' });
-  if (mailOn(c.env)) await later(c, mailCheck(c.env, originOf(c), { id: made.id, email, lang }));
+  if (mailOn(c.env)) await later(c, roomForMail(c).then(() => mailCheck(c.env, originOf(c), { id: made.id, email, lang })));
   return c.json({ ok: true });
 });
 
@@ -78,29 +83,24 @@ app.post('/login', async (c) => {
   const db = c.env.DB;
   const b = await body(c);
   const email = validEmail(b.email);
-  await limit(db, await callerKey(c, 'login'), 30, 15);
-  const locked = `coalesce(locked_until > datetime('now'), 0)`;
-  // A try counts before the password is looked at: guessing in many places at once gets no more of them.
-  const [found] = await db.batch<{ id: number; role: Role; active: number; pass_hash: string | null; pass_salt: string | null; locked: number }>([
-    stmt(db, `SELECT id, role, active, pass_hash, pass_salt, ${locked} AS locked FROM users WHERE email = ?`, email),
-    stmt(
-      db,
-      `UPDATE users SET fails = fails + 1, locked_until = CASE WHEN fails + 1 >= ${MAX_FAILS} THEN datetime('now', '+${LOCK_MINUTES} minutes') ELSE locked_until END
-        WHERE email = ? AND NOT ${locked}`,
-      email,
-    ),
-  ]);
-  const u = found.results.at(0);
-  if (u?.locked) bad('locked', 429);
+  await limit(db, await callerKey(c, 'login'), 60, 15);
+  // A try counts before the password is looked at, and whether there is such an account or not. Five
+  // wrong ones close the door only here: the owner, somewhere else, still gets in. Guessing from
+  // many places at once has its end as well.
+  const here = await callerKey(c, 'try', email);
+  await limit(db, here, 5, 5, { code: 'locked' });
+  await limit(db, `tries:${(await sha256(email)).slice(0, 32)}`, 100, 60, { code: 'locked' });
+  const u = await first<{ id: number; role: Role; active: number; pass_hash: string | null; pass_salt: string | null }>(
+    db, 'SELECT id, role, active, pass_hash, pass_salt FROM users WHERE email = ?', email,
+  );
   const right = await checkPassword(b.password, u?.pass_hash, u?.pass_salt);
   if (!u?.active || !right) {
     if (u && u.role !== 'student') await later(c, run(db, `INSERT INTO access_log (user_id, action) VALUES (?, 'login_failed')`, u.id));
     return bad('bad_login', 401);
   }
   // Changed since it was read, perhaps to keep this very person out: the old password opens nothing any more.
-  const still = await run(db, 'UPDATE users SET fails = 0, locked_until = NULL WHERE id = ? AND active = 1 AND pass_hash = ?', u.id, u.pass_hash);
-  if (!still.meta.changes) return bad('bad_login', 401);
-  await startSession(c, u);
+  if (!(await startSession(c, u, u.pass_hash!))) return bad('bad_login', 401);
+  await run(db, 'DELETE FROM attempts WHERE key = ?', here);
   return c.json({ ok: true });
 });
 
@@ -121,6 +121,8 @@ app.post('/setup', async (c) => {
   const password = validPassword(b.password);
   await limit(db, await callerKey(c, 'setup'), 5, 60);
   if (!(await same(text(b.code), code))) bad('bad_code', 403);
+  // Papers and applications belong to a student; under an admin nobody could open them.
+  if (await first(db, 'SELECT 1 FROM users u WHERE u.email = ? AND (EXISTS (SELECT 1 FROM documents WHERE user_id = u.id) OR EXISTS (SELECT 1 FROM applications WHERE user_id = u.id))', email)) bad('has_data', 409);
 
   const { hash, salt } = await hashPassword(password);
   const [made] = await db.batch<{ id: number }>([
@@ -130,12 +132,14 @@ app.post('/setup', async (c) => {
       `INSERT INTO users (email, name, find, role, lang, pass_hash, pass_salt, email_verified, consent_at, consent_version)
        SELECT ?, ?, ?, 'admin', ?, ?, ?, 1, datetime('now'), ? WHERE NOT EXISTS (${ADMIN})
        ON CONFLICT (email) DO UPDATE SET name = excluded.name, find = excluded.find, role = 'admin', lang = excluded.lang, pass_hash = excluded.pass_hash, pass_salt = excluded.pass_salt,
-         email_verified = 1, consent_at = excluded.consent_at, consent_version = excluded.consent_version, active = 1, fails = 0, locked_until = NULL
+         email_verified = 1, consent_at = excluded.consent_at, consent_version = excluded.consent_version, active = 1
        RETURNING id`,
       email, name, findText(name, email), langOf(b.lang, 'uz'), hash, salt, CONSENT_VERSION,
     ),
     // Only when it was this call that won: the hash is new and nobody else's.
-    ...['sessions', 'one_time', 'push_subs'].map((t) => stmt(db, `DELETE FROM ${t} WHERE user_id = (SELECT id FROM users WHERE email = ? AND pass_hash = ?)`, email, hash)),
+    ...['DELETE FROM sessions WHERE user_id', 'DELETE FROM one_time WHERE user_id', 'DELETE FROM push_subs WHERE user_id', `UPDATE messages SET read_at = datetime('now') WHERE read_at IS NULL AND student_id`].map(
+      (sql) => stmt(db, `${sql} = (SELECT id FROM users WHERE email = ? AND pass_hash = ?)`, email, hash),
+    ),
   ]);
   const admin = made.results.at(0);
   if (!admin) return bad('already_setup', 409);
@@ -167,12 +171,12 @@ app.post('/consent', signedIn, async (c) => {
   return c.json({ ok: true });
 });
 
-/** The hash of the account's password, which must have been typed right; null when it has none. */
+/** The hash of the account's password, which must have been typed right; null when it has none and the person has just come through Google. */
 async function confirmPassword(c: Ctx, typed: unknown): Promise<string | null> {
   const db = c.env.DB;
   const { id } = c.get('user');
   const u = await first<{ pass_hash: string | null; pass_salt: string | null }>(db, 'SELECT pass_hash, pass_salt FROM users WHERE id = ?', id);
-  if (!u?.pass_hash) return null;
+  if (!u?.pass_hash) return (await justSignedIn(c)) ? null : bad('sign_in_again', 403);
   // Somebody else's open session is no place to guess the password.
   await limit(db, `pass:${id}`, 10, 15);
   if (!(await checkPassword(typed, u.pass_hash, u.pass_salt))) bad('bad_current');
@@ -220,17 +224,19 @@ app.post('/delete', signedIn, studentOnly, async (c) => {
 
 // --- a forgotten password, and proving the address -----------------------
 
-async function sendReset(env: Bindings, origin: string, email: string) {
+async function sendReset(c: Ctx, email: string) {
+  const { env } = c;
   const u = await first<{ id: number; email: string; lang: Lang }>(env.DB, 'SELECT id, email, lang FROM users WHERE email = ? AND active = 1', email);
   if (!u) return;
   try {
     await limit(env.DB, `reset-mail:${u.id}`, 3, 60);
+    await roomForMail(c);
   } catch (err) {
     // Enough of them for this hour; the person asking is not told.
     if (err instanceof HTTPException) return;
     throw err;
   }
-  await mailReset(env, origin, u);
+  await mailReset(env, originOf(c), u);
 }
 
 app.post('/forgot', async (c) => {
@@ -238,7 +244,7 @@ app.post('/forgot', async (c) => {
   const email = validEmail((await body(c)).email);
   await limit(c.env.DB, await callerKey(c, 'forgot'), 5, 60);
   // Only after the answer: neither its words nor its time tell whether there is such an account.
-  await later(c, sendReset(c.env, originOf(c), email));
+  await later(c, sendReset(c, email));
   return c.json({ ok: true });
 });
 
@@ -249,19 +255,19 @@ app.post('/reset', async (c) => {
   const link = await findLink(db, 'reset', b.token);
   if (!link) return bad('link_expired');
   const { hash, salt } = await hashPassword(password);
-  const proves = link.data === 'mail' ? 1 : 0;
-  const [, , done] = await db.batch<{ id: number; role: Role }>([
-    // An address that was never proven: the account may have been made by a stranger, whose phone is not to be woken any more.
-    stmt(db, 'DELETE FROM push_subs WHERE user_id = (SELECT id FROM users WHERE id = ? AND email_verified < ?)', link.user_id, proves),
+  const [, done] = await db.batch<{ id: number; role: Role }>([
     // Of two at once only one still finds the link.
     stmt(db, 'DELETE FROM one_time WHERE token_hash = ?', link.token_hash),
     stmt(
       db,
-      `UPDATE users SET pass_hash = ?, pass_salt = ?, fails = 0, locked_until = NULL, email_verified = max(email_verified, ?)
-        WHERE id = ? AND active = 1 AND changes() = 1 RETURNING id, role`,
-      hash, salt, proves, link.user_id,
+      // The first proof that the address is theirs: a stranger may have signed up with it, and the consent was not the owner's then.
+      `UPDATE users SET pass_hash = ?1, pass_salt = ?2, email_verified = max(email_verified, ?3),
+         consent_at = CASE WHEN ?3 <= email_verified THEN consent_at END, consent_version = CASE WHEN ?3 <= email_verified THEN consent_version END
+        WHERE id = ?4 AND active = 1 AND changes() = 1 RETURNING id, role`,
+      hash, salt, link.data === 'mail' ? 1 : 0, link.user_id,
     ),
-    stmt(db, 'DELETE FROM sessions WHERE user_id = ? AND changes() = 1', link.user_id),
+    // Every device is out, and none is woken any more until somebody signs in on it again.
+    ...['sessions', 'push_subs'].map((t) => stmt(db, `DELETE FROM ${t} WHERE user_id = ? AND EXISTS (SELECT 1 FROM users WHERE id = ? AND pass_hash = ?)`, link.user_id, link.user_id, hash)),
   ]);
   const u = done.results.at(0);
   if (!u) return bad('link_expired');
@@ -274,6 +280,7 @@ app.post('/verify/send', signedIn, async (c) => {
   const me = c.get('user');
   if (me.email_verified) return c.json({ ok: true });
   await limit(c.env.DB, `verify:${me.id}`, 5, 60);
+  await roomForMail(c);
   try {
     await mailCheck(c.env, originOf(c), me);
   } catch (err) {

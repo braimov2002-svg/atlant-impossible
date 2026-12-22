@@ -171,6 +171,26 @@ describe('who hears of a message', () => {
     expect(mails).toHaveLength(2);
   });
 
+  it('messages written at the same moment also make one notification and one mail', async () => {
+    const texts = ['1', '2', '3', '4', '5'];
+    expect((await Promise.all(texts.map((x) => answer(x)))).map((r) => r.status)).toEqual(texts.map(() => 200));
+    expect(await one('SELECT count(*) AS n FROM messages')).toEqual({ n: 5 });
+    expect(await notices(student.id)).toHaveLength(1);
+    expect(mails).toHaveLength(1);
+  });
+
+  it('whoever wants no mails or has not proven the address gets only the notification', async () => {
+    const quiet = await person({ email: 'quiet@example.com', manager: keeper.id });
+    const unproven = await person({ email: 'unproven@example.com', manager: keeper.id, verified: false });
+    await sql('UPDATE users SET mail_on = 0 WHERE id = ?', quiet.id);
+    for (const s of [quiet, unproven]) {
+      expect((await say(keeper, 'Salom', { student_id: s.id })).status).toBe(200);
+      expect(await notices(s.id)).toMatchObject([{ params: { name: 'Atlant', text: 'Salom' }, link: '/messages' }]);
+    }
+    expect(await many('SELECT mail FROM notifications')).toEqual([{ mail: 0 }, { mail: 0 }]);
+    expect(mails).toEqual([]);
+  });
+
   it('each conversation and each colleague has a notification of its own', async () => {
     const boss = await person({ email: 'boss@example.com', role: 'admin' });
     const [a, b] = [await person({ email: 'a@example.com' }), await person({ email: 'b@example.com' })];

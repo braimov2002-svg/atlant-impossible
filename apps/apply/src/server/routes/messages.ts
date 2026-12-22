@@ -2,8 +2,8 @@
 import { Hono } from 'hono';
 import type { Message } from '../../shared/types';
 import { limit, needApplication, needStudent, type StudentRowDb } from '../access';
-import { all, bad, body, first, idOf, longText, stmt, text, type Env } from '../db';
-import { deliver, noticeStmt, staffFor } from '../notices';
+import { bad, body, first, idOf, longText, stmt, text, type Env } from '../db';
+import { deliver, staffFor } from '../notices';
 import { getSettings } from '../settings';
 
 const app = new Hono<Env>();
@@ -59,15 +59,26 @@ app.post('/', async (c) => {
 
   const to = staff ? [student.id] : await staffFor(db, student.id, a ? a.staff_id : await keeperOf(db, student));
   const link = pageFor(!staff, student.id);
-  const params = { name: staff ? (await getSettings(db)).org.name : student.name, text: [...text(words, 300)].slice(0, 140).join('') };
-  const unread = await all<{ id: number; user_id: number }>(
-    db, `SELECT id, user_id FROM notifications WHERE user_id IN (SELECT value FROM json_each(?)) AND kind = 'message' AND link = ? AND read_at IS NULL`, JSON.stringify(to), link,
-  );
+  const params = JSON.stringify({ name: staff ? (await getSettings(db)).org.name : student.name, text: [...text(words, 300)].slice(0, 140).join('') });
   const [added] = await db.batch([
     stmt(db, 'INSERT INTO messages (student_id, author_id, staff, body, application_id) VALUES (?, ?, ?, ?, ?)', student.id, me.id, staff ? 1 : 0, words, a?.id ?? null),
     // Who has not opened the last one yet gets it renewed: one line and one mail for a whole conversation.
-    ...unread.map((n) => stmt(db, `UPDATE notifications SET params = ?, created_at = datetime('now'), read_at = NULL WHERE id = ?`, JSON.stringify(params), n.id)),
-    ...to.filter((id) => !unread.some((n) => n.user_id === id)).map((id) => noticeStmt(db, { to: id, kind: 'message', params, link })),
+    stmt(
+      db,
+      `UPDATE notifications SET params = ?1, created_at = datetime('now')
+        WHERE user_id IN (SELECT value FROM json_each(?3)) AND kind = 'message' AND link = ?2 AND read_at IS NULL`,
+      params, link, JSON.stringify(to),
+    ),
+    // The rest get a new one, by the mail rule of noticeStmt. Who they are is decided in here,
+    // so that two messages at the same moment do not both find nothing to renew.
+    stmt(
+      db,
+      `INSERT INTO notifications (user_id, kind, params, link, mail, mail_next)
+       SELECT u.id, 'message', ?1, ?2, CASE WHEN u.mail_on = 1 AND u.email_verified = 1 THEN 1 ELSE 0 END, datetime('now')
+         FROM users u WHERE u.id IN (SELECT value FROM json_each(?3)) AND u.active = 1
+          AND NOT EXISTS (SELECT 1 FROM notifications n WHERE n.user_id = u.id AND n.kind = 'message' AND n.link = ?2 AND n.read_at IS NULL)`,
+      params, link, JSON.stringify(to),
+    ),
   ]);
   await deliver(c, to);
   return c.json({ id: added.meta.last_row_id });

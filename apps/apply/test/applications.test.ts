@@ -4,7 +4,7 @@ import { saveFile } from '../src/server/files';
 import { profileStmt } from '../src/server/profiles';
 import { addDays, addWorkDays, tashkentToday } from '../src/shared/dates';
 import type { DocType } from '../src/shared/names';
-import type { AppDetail } from '../src/shared/types';
+import type { AppDetail, Needed } from '../src/shared/types';
 import { addUniversity, addUser, env, many, one, person, signIn, startDb, stopDb, type Client } from './helpers';
 import { program, student as sampleStudent } from './sample';
 
@@ -103,6 +103,86 @@ describe('a draft', () => {
     expect((await get(s.c, id)).blocks).toEqual(['no_intake']);
     await put([live({ code: 'other' })]);
     expect((await get(s.c, id)).blocks).toEqual(['program_gone']);
+  });
+});
+
+describe('a start that has closed', () => {
+  const put = (u: number, programs: unknown) => env.DB.prepare(`UPDATE universities SET data = json_set(data, '$.programs', json(?)) WHERE id = ?`).bind(JSON.stringify(programs), u).run();
+  const notices = (user: number) => many(`SELECT params, link FROM notifications WHERE user_id = ? AND kind = 'intake'`, user);
+
+  it('the draft goes on to the next one as soon as it is known, and the student hears of it once', async () => {
+    const s = await ready();
+    const shut = { term: month(100), close: addDays(today, -20), sure: true };
+    const u = await uni({ programs: [live({ intakes: [shut] })] });
+    const id = await apply(s.c, u);
+    expect(await get(s.c, id)).toMatchObject({ term: shut.term, blocks: ['closed'], intakes: [] });
+    expect(await refreshDrafts(env, u)).toEqual([]);
+
+    const next = { term: month(300), close: addDays(today, 200), sure: true };
+    await put(u, [live({ intakes: [shut, next] })]);
+    expect(await refreshDrafts(env, u)).toEqual([s.id]);
+    const a = await get(s.c, id);
+    expect(a).toMatchObject({ term: next.term, close_on: next.close, close_sure: true, blocks: [] });
+    const [n] = await notices(s.id);
+    expect(n.link).toBe(`/apps/${id}`);
+    expect(JSON.parse(n.params as string)).toEqual({ uni: a.university.name, term: next.term, date: a.send_by });
+    expect(await refreshDrafts(env)).toEqual([]);
+    expect(await notices(s.id)).toHaveLength(1);
+  });
+
+  it('nothing moves while the start is open, was only recommended, or has gone out', async () => {
+    const s = await ready();
+    const next = { term: month(400), close: addDays(today, 300), sure: true };
+    const soft = { term: month(200), close: addDays(today, -5), sure: false, soft: true };
+    const u = await uni({ programs: [live({ intakes: [soft, next] })] });
+    const id = await apply(s.c, u);
+    // The recommended day has passed: no closing day any more, and nothing stops the student.
+    expect(await get(s.c, id)).toMatchObject({ term: soft.term, close_on: null, send_by: null, blocks: [] });
+    expect(await refreshDrafts(env, u)).toEqual([]);
+    expect((await s.c('POST', `/applications/${id}/submit`)).status).toBe(200);
+    await put(u, [live({ intakes: [{ ...soft, soft: false }, next] })]);
+    expect(await refreshDrafts(env, u)).toEqual([]);
+    expect((await get(s.c, id)).term).toBe(soft.term);
+  });
+
+  it('does not make a second application for the same start', async () => {
+    const s = await ready();
+    const shut = { term: month(100), close: addDays(today, 5), sure: true };
+    const next = { term: month(300), close: addDays(today, 200), sure: true };
+    const u = await uni({ programs: [live({ intakes: [shut, next] })] });
+    const start = async (term: string) => (await s.c('POST', '/applications', { university_id: u, program_code: 'bachelor-en', term })).body.id as number;
+    const [a, b] = [await start(shut.term), await start(next.term)];
+    await put(u, [live({ intakes: [{ ...shut, close: addDays(today, -1) }, next] })]);
+    await refreshDrafts(env, u);
+    expect((await get(s.c, a)).term).toBe(shut.term);
+    expect((await get(s.c, b)).term).toBe(next.term);
+    expect(await notices(s.id)).toEqual([]);
+  });
+});
+
+describe('what is still needed', () => {
+  it('names each paper once, with every application that waits for it', async () => {
+    const s = await person({ email: `s${++n}@example.com` });
+    await (await profileStmt(env, s.id, sampleStudent())).run();
+    const both = { docs: [{ type: 'passport', required: true, note: { uz: 'Rangli' } }, { type: 'school_diploma', required: true, translate: ['en', 'ko'] }] };
+    const english = { docs: [{ type: 'passport', required: true }, { type: 'school_diploma', required: true, translate: ['en'] }, { type: 'cv', required: true }] };
+    const a = await apply(s.c, await uni({ programs: [live({ ...both, intakes: [{ term: month(200), close: addDays(today, 60), sure: true }] })] }));
+    const b = await apply(s.c, await uni({ programs: [live({ ...english, intakes: [{ term: month(200), close: addDays(today, 40), sure: true }] })] }));
+    const needed = async () => (await s.c('GET', '/applications/needed')).body.needed as Needed[];
+    const list = await needed();
+    const line = (key: string) => list.filter((n) => n.key === key).map((n) => ({ langs: n.langs, state: n.state, for: n.for.map((x) => x.from.id) }));
+    // The one that closes first comes first.
+    expect(line('passport:main')).toEqual([{ langs: undefined, state: 'missing', for: [b, a] }]);
+    expect(list.find((n) => n.key === 'passport:main')!.for.map((x) => x.note?.uz)).toEqual([undefined, 'Rangli']);
+    // An English translation serves both.
+    expect(line('school_diploma:translation')).toEqual([{ langs: ['en'], state: 'missing', for: [b, a] }]);
+    expect(line('cv:main')).toEqual([{ langs: undefined, state: 'missing', for: [b] }]);
+    expect(list.every((n) => n.for[0].from.university.name)).toBe(true);
+
+    // A Korean one serves only the university that takes it.
+    await doc(s.id, 'school_diploma', 'translation', 'ko');
+    expect((await needed()).filter((n) => n.key === 'school_diploma:translation').map((n) => [n.langs?.join(), n.state, n.for[0].from.id])).toEqual([['en', 'missing', b], ['en,ko', 'uploaded', a]]);
+    expect((await staff.c('GET', '/applications/needed')).status).toBe(403);
   });
 });
 

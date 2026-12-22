@@ -114,6 +114,31 @@ export function matchNeeds(needs: Need[], docs: DocLike[], today: string): Item[
 }
 
 const OPEN: ItemState[] = ['missing', 'rejected', 'expired'];
+const STRONG: ItemState[] = ['rejected', 'expired', 'missing', 'uploaded', 'verified', 'optional', 'staff'];
+
+/**
+ * The papers of several applications as one list, each paper once. An English translation
+ * does for a university that takes English or Korean, so the narrower wish stays.
+ */
+export function mergeItems<A>(lists: { from: A; items: Item[] }[]): (Item & { for: { from: A; note?: Text3 }[] })[] {
+  const all = lists.flatMap(({ from, items }) => items.map((item) => ({ ...item, for: [{ from, ...(item.note ? { note: item.note } : {}) }] })));
+  const out: typeof all = [];
+  for (const one of [...all].sort((a, b) => (a.langs?.length ?? 0) - (b.langs?.length ?? 0))) {
+    const same = out.find((x) => x.key === one.key && (x.state === one.state || x.doc_id === one.doc_id) && (x.langs ?? []).every((l) => one.langs?.includes(l)));
+    if (!same) {
+      out.push(one);
+      continue;
+    }
+    // Who can do without it, or can wait, does not decide for the one who cannot.
+    const musts = [same, one].filter((x) => x.required);
+    Object.assign(same, {
+      required: musts.length > 0, later: (musts.length ? musts : [same, one]).every((x) => x.later),
+      original: same.original || one.original, staff: same.staff && one.staff, usual: same.usual && one.usual,
+      state: STRONG.find((s) => s === same.state || s === one.state)!, reason: same.reason || one.reason, for: [...same.for, ...one.for],
+    });
+  }
+  return out.sort((a, b) => all.indexOf(a) - all.indexOf(b));
+}
 
 /** What stands between the student and the «Yuborish» button. */
 export const blockers = (items: Item[]) => items.filter((i) => i.required && !i.later && !i.staff && OPEN.includes(i.state));

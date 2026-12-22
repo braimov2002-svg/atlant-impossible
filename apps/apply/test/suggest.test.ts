@@ -21,7 +21,7 @@ describe('where can this student go?', () => {
       { slug: 'safe', accept: { high: true } },
     );
     expect(slugs(c)).toEqual(['safe', 'good', 'hard', 'no']);
-    expect(tally(matchAll(c, student(), TODAY))).toEqual({ safe: 1, good: 1, hard: 1, info: 0, no: 1 });
+    expect(tally(matchAll(c, student(), TODAY))).toEqual({ safe: 1, good: 1, hard: 1, wait: 0, info: 0, no: 1 });
   });
 
   it('among equals: the wanted country, then the wanted field, then the price', () => {
@@ -48,6 +48,28 @@ describe('where can this student go?', () => {
     expect(m.best.usd).toBe(Math.round(6_000_000 / 1400));
     expect(matchAll(c, student(), TODAY, { level: 'all' })[0].options).toHaveLength(4);
     expect(matchAll(c, student(), TODAY, { level: 'phd' })).toEqual([]);
+  });
+
+  it('those that have closed for now stand after the open ones, before the impossible', () => {
+    const c = catalog(
+      { slug: 'no', programs: [program({ min_grade: 99 })] },
+      { slug: 'closed', accept: { high: true }, programs: [program({ intakes: [{ term: '2027-03', close: '2026-11-13', sure: true }] })] },
+      { slug: 'hard', programs: [program({ min_grade: 85 })] },
+    );
+    expect(slugs(c)).toEqual(['hard', 'closed', 'no']);
+    expect(tally(matchAll(c, student(), TODAY)).wait).toBe(1);
+  });
+
+  it("a preparatory year stands in where a bachelor's is out of reach", () => {
+    const prep = program({ code: 'prep', level: 'foundation', fields: [], tests: [], tests_required: false });
+    const c = catalog(
+      { slug: 'closed-door', programs: [program({ school_rule: 'foundation' }), prep] },
+      { slug: 'open-door', programs: [program(), prep] },
+      { slug: 'only-prep', programs: [prep] },
+    );
+    const by = Object.fromEntries(matchAll(c, student(), TODAY).map((m) => [m.university.slug, m.options.map((o) => o.program.code)]));
+    expect(by).toEqual({ 'closed-door': ['prep', 'bachelor-en'], 'open-door': ['bachelor-en'], 'only-prep': ['prep'] });
+    expect(matchAll(c, student({ goals: { level: 'master' } }), TODAY)).toEqual([]);
   });
 
   it('narrows by country and field; a course without fields fits any field', () => {

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { cleanProfile } from '../src/shared/profile';
-import { DEFAULT_RULES, evaluate, openIntakes, yearlyUsd, type CheckKey } from '../src/shared/match';
+import type { Program } from '../src/shared/catalog';
+import { closeOf, DEFAULT_RULES, evaluate, openIntakes, yearlyUsd, type CheckKey } from '../src/shared/match';
 import { program, RATES, student, TODAY, university } from './sample';
 
 const run = (o: Partial<Parameters<typeof evaluate>[0]> = {}) =>
@@ -91,10 +92,27 @@ describe('can this student get in?', () => {
     expect(e.verdict).toBe('good');
   });
 
-  it('closing day passed', () => {
+  it('closing day passed: the next intake, unless something else is missing', () => {
     const e = run({ today: '2027-05-29' });
     expect(state(e, 'deadline').state).toBe('fail');
-    expect(e.verdict).toBe('no');
+    expect(e.verdict).toBe('wait');
+    expect([e.met, e.total]).toEqual([2, 3]);
+    const weak = run({ today: '2027-05-29', profile: student({ certs: [{ test: 'ielts', score: 5, date: '2026-10-10' }] }) });
+    expect(weak.verdict).toBe('no');
+    // By the time the certificate is there, the doors are open again: it is still what to work on.
+    expect(weak.fix).toEqual({ test: 'ielts', min: 5.5 });
+    expect(run({ today: '2027-05-29', profile: cleanProfile({}) }).verdict).toBe('info');
+  });
+
+  it('a recommended day is not a closing day', () => {
+    const p = program({ intakes: [{ term: '2027-09', close: '2027-01-15', sure: false, soft: true }] });
+    expect(state(run({ program: p, today: '2026-12-22' }), 'deadline')).toMatchObject({ state: 'ok', soft: true, sendBy: '2027-01-08' });
+    const after = run({ program: p, today: '2027-02-01' });
+    expect(state(after, 'deadline')).toMatchObject({ state: 'ask', close: '2027-01-15' });
+    expect(after).toMatchObject({ verdict: 'hard', sendBy: null });
+    expect(run({ program: p, today: '2027-09-02' }).verdict).toBe('wait');
+    expect(closeOf(p.intakes[0], '2027-01-15')).toBe('2027-01-15');
+    expect(closeOf(p.intakes[0], '2027-01-16')).toBeNull();
   });
 
   it('send-by day passed, closing day not', () => {
@@ -136,6 +154,30 @@ describe('can this student get in?', () => {
     expect(openIntakes(p, '2026-10-10', DEFAULT_RULES)).toHaveLength(1);
   });
 
+  it('aims for a start after school is finished', () => {
+    const p = program({
+      intakes: [
+        { term: '2027-04', close: '2027-02-01', sure: true },
+        { term: '2027-07', close: '2027-05-01', sure: true },
+        { term: '2027-10', close: '2027-08-01', sure: true },
+      ],
+    });
+    const last = { name: 'S', end_year: 2027, finished: false, years: 11, grade: 5, scale: '5' };
+    const goals = { level: 'bachelor', term: '' };
+    expect(run({ program: p, profile: student({ goals }) }).intake?.term).toBe('2027-04');
+    const e = run({ program: p, profile: student({ goals, school: last }) });
+    expect(e.intake?.term).toBe('2027-07');
+    expect(state(e, 'education').state).toBe('ok');
+    // The wished start is not offered: the closest one to it.
+    expect(run({ program: p, profile: student({ goals: { level: 'bachelor', term: '2027-09' } }) }).intake?.term).toBe('2027-10');
+    expect(run({ program: p, profile: student({ goals: { level: 'bachelor', term: '2027-05' } }) }).intake?.term).toBe('2027-04');
+    // … but never one before the school is finished.
+    expect(run({ program: p, profile: student({ school: last, goals: { level: 'bachelor', term: '2027-04' } }) }).intake?.term).toBe('2027-07');
+    // Nothing after school yet: the nearest there is, and it says why not.
+    const early = run({ program: { ...p, intakes: p.intakes.slice(0, 1) }, profile: student({ goals, school: last }) });
+    expect(state(early, 'education').state).toBe('fail');
+  });
+
   it('unknown dates are neither met nor missed', () => {
     expect(state(run({ program: program({ intakes: [] }) }), 'deadline').state).toBe('none');
     expect(state(run({ program: program({ intakes: [{ term: '2027-09', sure: false }] }) }), 'deadline').state).toBe('none');
@@ -158,12 +200,56 @@ describe('can this student get in?', () => {
 
   it('12 years of schooling', () => {
     const it12 = program({ school_years: 12 });
-    // Eleven, as in Uzbekistan: hard, not impossible.
-    expect(state(run({ program: it12 }), 'years').state).toBe('near');
+    // Eleven, as in Uzbekistan: hard, not impossible, and not counted as met.
+    const eleven = run({ program: it12 });
+    expect(state(eleven, 'years').state).toBe('ask');
+    expect(eleven.verdict).toBe('hard');
+    expect([eleven.met, eleven.total]).toEqual([3, 4]);
     const nine = student();
     expect(state(run({ program: it12, profile: { ...nine, school: { ...nine.school, years: 9 } } }), 'years').state).toBe('fail');
     const uni = { name: 'TSU', degree: 'bachelor', end_year: 2026, finished: true, grade: 80, scale: '100' };
     expect(state(run({ program: it12, profile: student({ uni }) }), 'years').state).toBe('ok');
+  });
+
+  it('where the school certificate alone opens nothing', () => {
+    const p = program({ school_rule: 'foundation' });
+    const e = run({ program: p });
+    expect(state(e, 'education')).toMatchObject({ state: 'fail', rule: 'foundation' });
+    expect(e.verdict).toBe('no');
+    expect(e.fix).toBeNull();
+    // Some time at a university may count; a finished degree does.
+    const uni = { name: 'TSU', degree: 'bachelor', end_year: 2028, finished: false, grade: 80, scale: '100' };
+    expect(run({ program: p, profile: student({ uni }) }).verdict).toBe('hard');
+    expect(state(run({ program: p, profile: student({ uni: { ...uni, finished: true, end_year: 2026 } }) }), 'education').state).toBe('ok');
+    // Nobody is refused before saying a word.
+    expect(run({ program: p, profile: cleanProfile({}) }).verdict).toBe('info');
+    // The rule is about the certificate, not about degrees.
+    expect(state(run({ program: { ...p, level: 'master' }, profile: student({ uni: { ...uni, finished: true } }) }), 'education').state).toBe('ok');
+    expect(state(run({ program: program({ school_rule: 'lyceum' }) }), 'education')).toMatchObject({ state: 'ask', rule: 'lyceum' });
+  });
+
+  it('another exam of the same language is a question, not a refusal', () => {
+    const held = (test: string, score: number, tests: Program['tests']) => state(run({ program: program({ tests }), profile: student({ certs: [{ test, score, date: '2026-10-10' }] }) }), 'language');
+    expect(held('toefl', 100, [{ test: 'ielts', min: 6 }])).toMatchObject({ state: 'ask', other: true, have: { test: 'toefl' }, strong: false });
+    expect(held('toefl', 60, [{ test: 'ielts', min: 6 }])).toMatchObject({ state: 'fail', have: null });
+    // A list that says only «English B2»: C1 proves it, B2 in another exam is for the university to say.
+    expect(held('ielts', 7, [{ test: 'cefr_en', min: 4 }]).state).toBe('ok');
+    expect(held('ielts', 6, [{ test: 'cefr_en', min: 4 }]).state).toBe('ask');
+    expect(held('ielts', 5, [{ test: 'cefr_en', min: 4 }]).state).toBe('fail');
+    expect(held('testdaf', 4, [{ test: 'cefr_de', min: 4 }]).state).toBe('ask');
+    // Another language proves nothing, and SAT is not a language.
+    expect(held('topik', 6, [{ test: 'ielts', min: 5.5 }]).state).toBe('fail');
+    expect(held('ielts', 8, [{ test: 'sat', min: 1000 }]).state).toBe('fail');
+    // What the list does name decides, whether it is enough or not.
+    expect(held('ielts', 5, [{ test: 'ielts', min: 5.5 }, { test: 'toefl', min: 71 }])).toMatchObject({ state: 'fail', other: false });
+    expect(held('ielts', 6, [{ test: 'ielts', min: 6 }, { test: 'toefl', min: 80 }])).toMatchObject({ state: 'ok', other: false });
+  });
+
+  it('applying without a certificate does not make a degree course safe', () => {
+    const none = student({ certs: [], no_certs: true });
+    const sure = university({ accept: { high: true } });
+    expect(run({ program: program({ tests_required: false }), profile: none, university: sure }).verdict).toBe('good');
+    expect(run({ program: program({ level: 'language', tests: [], tests_required: false }), profile: none, university: sure }).verdict).toBe('safe');
   });
 
   it('yearly price in dollars', () => {

@@ -2,12 +2,12 @@
 // list and in full, how it moves from one status to the next, and what a changed
 // document does to it.
 import type { Program, University } from '../shared/catalog';
-import { blockers, matchNeeds, needsOf, progress, type DocLike, type Item, type Need } from '../shared/checklist';
+import { blockers, matchNeeds, mergeItems, needsOf, progress, type DocLike, type Item, type Need } from '../shared/checklist';
 import { addDays, addWorkDays, tashkentToday } from '../shared/dates';
-import { intakeOf, openIntakes, sendByOf, type Rules } from '../shared/match';
+import { aimFor, closeOf, intakeOf, openIntakes, sendByOf, type Rules } from '../shared/match';
 import { missingFor } from '../shared/profile';
 import { stations, turnOf, type Status } from '../shared/status';
-import type { AppDetail, AppEvent, AppRow, SendBlock, UniBrief } from '../shared/types';
+import type { AppDetail, AppEvent, AppRow, Needed, SendBlock, UniBrief } from '../shared/types';
 import type { ApplicationDb } from './access';
 import { all, bad, parse, stmt, type Bindings, type Ctx, type P, type User } from './db';
 import { lettersFor } from './letters';
@@ -26,7 +26,7 @@ export const programOf = (u: University | null | undefined, code: string) => u?.
 /** What follows from the chosen start: closing day, our own last day, expected answer. */
 export function datesOf(program: Program, term: string, rules: Rules, today = tashkentToday()) {
   const intake = intakeOf(program, term, today, rules);
-  const close = intake?.close ?? null;
+  const close = closeOf(intake, today);
   return {
     intake,
     close_on: close,
@@ -143,6 +143,12 @@ async function load(env: Bindings, me: Pick<User, 'id' | 'role'>, where: string,
 /** Applications ready for a list. `where` speaks of `a` (applications) and `u` (its student). */
 export const appRows = async (env: Bindings, me: Pick<User, 'id' | 'role'>, where: string, params: P[] = [], tail = 'ORDER BY a.updated_at DESC LIMIT 200'): Promise<AppRow[]> =>
   (await load(env, me, where, params, tail)).map((x) => x.row);
+
+/** The papers all open applications of a student ask for, each once. */
+export async function neededBy(env: Bindings, me: Pick<User, 'id' | 'role'>): Promise<Needed[]> {
+  const open = await load(env, me, `a.user_id = ? AND a.status IN ('draft', 'fix')`, [me.id], 'ORDER BY a.send_by IS NULL, a.send_by, a.id');
+  return mergeItems(open.filter((x) => !x.gone).map(({ row, items }) => ({ from: { id: row.id, university: row.university, send_by: row.send_by }, items })));
+}
 
 /** One application in full, and what the server itself needs to send it. The caller has checked who is asking. */
 export async function appDetail(env: Bindings, me: User, id: number): Promise<{ detail: AppDetail; app: ApplicationDb; needs: Need[]; profile: Awaited<ReturnType<typeof readProfile>>['profile'] | null }> {
@@ -300,15 +306,19 @@ export function docReplaced(db: D1Database, oldId: number, newId: number): D1Pre
   ];
 }
 
-/** Brings the closing days of drafts up to date with the catalog and the calendar (all, or one university's). */
-export async function refreshDrafts(env: Bindings, universityId?: number): Promise<void> {
+/**
+ * Brings drafts up to date with the catalog and the calendar (all, or one university's):
+ * their closing days, and those whose start has closed go on to the next one there is.
+ * Answers who got a notification about that, for the caller to `deliver` to.
+ */
+export async function refreshDrafts(env: Bindings, universityId?: number): Promise<number[]> {
   const db = env.DB;
   const { rules } = await getSettings(db);
   const today = tashkentToday();
   // One line per round of the chosen start; a start no longer in the catalog has one empty line.
-  const lines = await all<{ university_id: number; program_code: string; term: string; close_on: string | null; sure: number | null }>(
+  const lines = await all<{ university_id: number; program_code: string; term: string; close_on: string | null; sure: number | null; soft: number | null }>(
     db,
-    `SELECT DISTINCT a.university_id, a.program_code, a.term, json_extract(i.value, '$.close') AS close_on, json_extract(i.value, '$.sure') AS sure
+    `SELECT DISTINCT a.university_id, a.program_code, a.term, json_extract(i.value, '$.close') AS close_on, json_extract(i.value, '$.sure') AS sure, json_extract(i.value, '$.soft') AS soft
        FROM applications a JOIN universities n ON n.id = a.university_id
        LEFT JOIN json_each(n.data, '$.programs') p ON json_extract(p.value, '$.code') = a.program_code
        LEFT JOIN json_each(p.value, '$.intakes') i ON json_extract(i.value, '$.term') = a.term
@@ -322,8 +332,8 @@ export async function refreshDrafts(env: Bindings, universityId?: number): Promi
   }
   const changes = [...starts.values()].map((rounds) => {
     const [g] = rounds;
-    const now = intakeOf({ intakes: rounds.map((r) => ({ term: r.term, close: r.close_on, sure: !!r.sure })) }, g.term, today, rules)!;
-    const close = now.close ?? null;
+    const now = intakeOf({ intakes: rounds.map((r) => ({ term: r.term, close: r.close_on, sure: !!r.sure, soft: !!r.soft })) }, g.term, today, rules)!;
+    const close = closeOf(now, today);
     return stmt(
       db,
       `UPDATE applications SET close_on = ?1, close_sure = ?2, send_by = ?3
@@ -332,6 +342,43 @@ export async function refreshDrafts(env: Bindings, universityId?: number): Promi
     );
   });
   for (const part of chunks(changes, 50)) await db.batch(part);
+
+  // Drafts that stand before a closed door while the same programme has a later start open.
+  const open = (i: string) => `(json_extract(${i}.value, '$.close') >= ?1 OR ((json_extract(${i}.value, '$.close') IS NULL OR json_extract(${i}.value, '$.soft') = 1) AND json_extract(${i}.value, '$.term') || '-01' > ?1))`;
+  const stuck = await all<{ id: number; user_id: number; term: string; uni: string; program: string }>(
+    db,
+    `SELECT a.id, a.user_id, a.term, json_extract(n.data, '$.name') AS uni, p.value AS program
+       FROM applications a JOIN universities n ON n.id = a.university_id AND n.active = 1, json_each(n.data, '$.programs') p
+      WHERE a.status = 'draft' AND json_extract(p.value, '$.code') = a.program_code ${universityId ? 'AND a.university_id = ?2' : ''}
+        AND NOT EXISTS (SELECT 1 FROM json_each(p.value, '$.intakes') i WHERE json_extract(i.value, '$.term') = a.term AND ${open('i')})
+        AND EXISTS (SELECT 1 FROM json_each(p.value, '$.intakes') i WHERE json_extract(i.value, '$.term') > a.term AND ${open('i')})
+      ORDER BY a.id LIMIT 200`,
+    today, ...(universityId ? [universityId] : []),
+  );
+  if (!stuck.length) return [];
+  const studies = await readStudies(db, stuck.map((a) => a.user_id));
+  const told = new Set<number>();
+  const moves = stuck.flatMap((a) => {
+    const program = parse<Program>(a.program, {} as Program);
+    const p = studies.get(a.user_id)!;
+    // The wish was for the start that has closed: from here on the nearest one will do.
+    const next = aimFor(program, { ...p, goals: { ...p.goals, term: '' } }, today, rules);
+    if (!next || next.term <= a.term) return [];
+    const d = datesOf(program, next.term, rules, today);
+    const date = d.send_by && d.send_by >= today ? { date: d.send_by } : {};
+    told.add(a.user_id);
+    return [
+      stmt(
+        db,
+        `UPDATE OR IGNORE applications SET term = ?, close_on = ?, close_sure = ?, send_by = ?, updated_at = datetime('now') WHERE id = ? AND status = 'draft' AND term = ?`,
+        next.term, d.close_on, d.close_sure ? 1 : 0, d.send_by, a.id, a.term,
+      ),
+      // Nothing moves when the same programme already stands at the new start.
+      noticeStmt(db, { to: a.user_id, kind: 'intake', params: { uni: a.uni, term: next.term, ...date }, link: `/apps/${a.id}`, once: `intake:${a.id}:${next.term}`, ifChanged: true }),
+    ];
+  });
+  for (const part of chunks(moves, 50)) await db.batch(part);
+  return [...told];
 }
 
 /** Our own working days, but never later than the university's closing day. */

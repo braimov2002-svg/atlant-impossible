@@ -5,6 +5,7 @@ import { api, NEEDS_CONSENT, SIGNED_OUT } from './api';
 import { Ctx, type AppCtx, type Theme } from './context';
 import { forget, hasNewVersion, invalidate } from './data';
 import { desktop } from './desktop';
+import { moveGuest } from './guest';
 import { common } from './i18n/common';
 import { errorText } from './i18n/errors';
 import { translator } from './i18n';
@@ -153,6 +154,7 @@ export function App() {
   // "Anything new?" every half minute while somebody looks at the app (in the desktop
   // program always, for its notifications). What changed is read again; nothing else is.
   const uid = user?.consent ? user.id : null;
+  const student = user?.role === 'student';
   const stamp = useRef('');
   const ask = useCallback(async () => {
     try {
@@ -170,6 +172,9 @@ export function App() {
       // Offline or signed out: the pages say so themselves.
     }
   }, []);
+  useEffect(() => {
+    if (uid !== null && student) moveGuest().catch(() => {}); // kept on the device, tried again next time
+  }, [uid, student]);
   useEffect(() => {
     if (uid === null) return;
     stamp.current = '';

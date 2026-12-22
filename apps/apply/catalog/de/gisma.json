@@ -22,9 +22,9 @@
   ],
   "qs_rank": null,
   "about": {
-    "uz": "Potsdamdagi xususiy amaliy fanlar universiteti. Biznes, menejment va IT yo'nalishlari ingliz tilida o'qitiladi.",
-    "ru": "Частный университет прикладных наук в Потсдаме. Бизнес, менеджмент и IT на английском языке.",
-    "en": "A private university of applied sciences in Potsdam. It teaches business, management and IT in English."
+    "uz": "Germaniyadagi amaliy fanlar universiteti. Biznes, menejment va IT o'qitiladi.",
+    "ru": "Университет прикладных наук в Германии. Преподают бизнес, менеджмент и IT.",
+    "en": "A university of applied sciences in Germany. It teaches business, management and IT."
   },
   "accept": {
     "high": false,
@@ -98,20 +98,7 @@
         "amount": 11904,
         "currency": "EUR"
       },
-      "docs": [
-        {
-          "type": "passport",
-          "required": true
-        },
-        {
-          "type": "school_diploma",
-          "required": true
-        },
-        {
-          "type": "language_cert",
-          "required": true
-        }
-      ],
+      "docs": [],
       "intakes": [
         {
           "term": "2027-04",
@@ -184,20 +171,7 @@
         "amount": 11904,
         "currency": "EUR"
       },
-      "docs": [
-        {
-          "type": "passport",
-          "required": true
-        },
-        {
-          "type": "school_diploma",
-          "required": true
-        },
-        {
-          "type": "language_cert",
-          "required": false
-        }
-      ],
+      "docs": [],
       "intakes": [
         {
           "term": "2027-04",

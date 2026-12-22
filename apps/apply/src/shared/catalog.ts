@@ -43,6 +43,8 @@ export interface Intake {
   start?: string | null;
   /** false: worked out from last year's calendar, shown as "approximately". */
   sure: boolean;
+  /** `close` is the day the university recommends (priority date); it looks at later applications too. */
+  soft?: boolean;
 }
 
 export interface Program {
@@ -64,6 +66,12 @@ export interface Program {
   tests_note?: Text3 | null;
   /** Years of schooling the applicant must have behind them (e.g. 12 for Italy). */
   school_years?: number | null;
+  /**
+   * What the Uzbek school certificate opens here. 'foundation' – not enough by itself: a preparatory
+   * year or some time at a university comes first; 'lyceum' – the diploma of a lyceum or college is
+   * enough, an ordinary certificate is not. Left out: no such rule is published.
+   */
+  school_rule?: 'foundation' | 'lyceum';
   /** Money to show in a bank account. */
   funds?: { amount: number; currency: Currency } | null;
   docs: DocNeed[];
@@ -173,7 +181,7 @@ export function checkUniversity(input: unknown): string[] {
     if (!p || typeof p !== 'object') return add(at, 'not an object');
     keys(`${at}.`, p, [
       'code', 'level', 'name', 'teach', 'fields', 'majors', 'tuition', 'months', 'fee', 'min_grade', 'tests', 'tests_required', 'tests_note',
-      'school_years', 'funds', 'docs', 'intakes', 'result_weeks', 'method', 'apply_url', 'interview', 'scholarship', 'notes', 'confidence',
+      'school_years', 'school_rule', 'funds', 'docs', 'intakes', 'result_weeks', 'method', 'apply_url', 'interview', 'scholarship', 'notes', 'confidence',
     ]);
     if (typeof p.code !== 'string' || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(p.code) || p.code.length > 60) add(`${at}.code`, 'must be like "bachelor-en"');
     else if (codes.has(p.code)) add(`${at}.code`, `"${p.code}" is used twice`);
@@ -206,6 +214,7 @@ export function checkUniversity(input: unknown): string[] {
     if (p.tests_required === true && !p.tests?.length) add(`${at}.tests`, 'a certificate is required, but none is listed');
     t3(`${at}.tests_note`, p.tests_note, 400, true);
     if (p.school_years != null && (!Number.isInteger(p.school_years) || p.school_years < 9 || p.school_years > 18)) add(`${at}.school_years`, '9–18');
+    if (p.school_rule !== undefined && !['foundation', 'lyceum'].includes(p.school_rule)) add(`${at}.school_rule`, 'foundation, lyceum or nothing');
     if (!Array.isArray(p.docs)) add(`${at}.docs`, 'must be a list');
     else {
       const seen = new Set<string>();
@@ -226,10 +235,12 @@ export function checkUniversity(input: unknown): string[] {
     else
       p.intakes.forEach((n: any, j: number) => {
         const ip = `${at}.intakes[${j}]`;
-        keys(`${ip}.`, n ?? {}, ['term', 'open', 'close', 'docs_by', 'result', 'start', 'sure']);
+        keys(`${ip}.`, n ?? {}, ['term', 'open', 'close', 'docs_by', 'result', 'start', 'sure', 'soft']);
         if (typeof n?.term !== 'string' || !/^20\d\d-(0[1-9]|1[0-2])$/.test(n.term)) add(`${ip}.term`, 'must be YYYY-MM');
         for (const k of ['open', 'close', 'docs_by', 'result', 'start']) if (n?.[k] != null && !isDate(n[k])) add(`${ip}.${k}`, 'must be YYYY-MM-DD');
         if (typeof n?.sure !== 'boolean') add(`${ip}.sure`, 'must be true or false');
+        if (n?.soft !== undefined && typeof n.soft !== 'boolean') add(`${ip}.soft`, 'must be true or false');
+        if (n?.soft && !n.close) add(`${ip}.soft`, 'needs a closing day');
         if (n?.open && n?.close && n.open > n.close) add(ip, 'opens after it closes');
         if (n?.close && n?.result && n.result < n.close) add(ip, 'result comes before the closing day');
         if (n?.close && n?.start && n.start < n.close) add(ip, 'studies start before the closing day');

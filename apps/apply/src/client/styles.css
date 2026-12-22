@@ -201,6 +201,7 @@ a.row:hover .row-title, button.row:hover .row-title { text-decoration: underline
 .signal.safe .signal-dot { background: var(--ok); color: var(--paper); }
 .signal.good .signal-dot { background: var(--glaze-2); color: var(--ink); }
 .signal.hard .signal-dot { background: var(--warn-mark); color: #111b4d; }
+.signal.wait .signal-dot { background: none; box-shadow: inset 0 0 0 2px var(--glaze); color: var(--ink); }
 .signal.info .signal-dot { background: var(--tint-2); color: var(--ink); }
 .signal.no .signal-dot { background: var(--bad-soft); color: var(--bad); }
 .tag { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border-radius: 6px; background: var(--tint); font-size: 0.875rem; font-weight: 600; line-height: 1.4; }
@@ -219,7 +220,7 @@ a.row:hover .row-title, button.row:hover .row-title { text-decoration: underline
 .check-have { color: var(--muted); font-size: 0.9375rem; }
 .check-body > .link { justify-self: start; font-size: 0.9375rem; }
 .checks > .ok > .check-dot { background: var(--ok); color: var(--paper); }
-.checks > .near > .check-dot { background: var(--warn-mark); color: #111b4d; }
+.checks > .near > .check-dot, .checks > .ask > .check-dot { background: var(--warn-mark); color: #111b4d; }
 .checks > .fail > .check-dot { background: var(--bad-soft); color: var(--bad); }
 .checks > .fail .check-have { color: var(--bad); }
 .checks > .none { color: var(--muted); }
@@ -429,6 +430,17 @@ dialog.sheet::backdrop { background: var(--veil); }
 .shots > li { display: grid; gap: 4px; align-content: start; }
 .shots canvas { width: 100%; height: 170px; object-fit: contain; border-radius: 8px; background: var(--tint); }
 .shot-tools { display: flex; justify-content: center; }
+
+/* what has happened, newest first; letters */
+.history { display: grid; list-style: none; padding: 0; }
+.history > li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 12px; padding: 0 0 16px; position: relative; }
+.history > li:not(:last-child)::before { content: ''; position: absolute; left: 9px; top: 26px; bottom: 2px; width: 2px; background: var(--line); }
+.history > li > .icon { margin-top: 1px; color: var(--main); }
+.history > .off > .icon { color: var(--muted); } .history > .ok > .icon { color: var(--ok); } .history > .warn > .icon { color: var(--warn); } .history > .bad > .icon { color: var(--bad); }
+.history > li > div { display: grid; gap: 2px; justify-items: start; min-width: 0; overflow-wrap: anywhere; }
+.history p, .letter-body { white-space: pre-wrap; max-width: 65ch; }
+.history small { color: var(--muted); font-size: 0.875rem; }
+.letter-body { overflow-wrap: anywhere; }
 
 /* --- a conversation ------------------------------------------------------ */
 .chat { display: flex; flex-direction: column; gap: 10px; height: calc(100dvh - var(--head) - var(--bar) - 28px - env(safe-area-inset-bottom)); min-height: 320px; }

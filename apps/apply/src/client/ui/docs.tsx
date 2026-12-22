@@ -2,7 +2,9 @@
 import { useEffect, useState } from 'react';
 import type { ItemState, Part } from '../../shared/checklist';
 import type { DocType, TeachLang, Text3 } from '../../shared/names';
+import type { Needed } from '../../shared/types';
 import { useApp, useFmt, useT, type Fmt } from '../context';
+import { useGet } from '../data';
 import { dict } from '../i18n';
 import { Fold, Icon } from './kit';
 import type { IconName } from './icons';
@@ -63,6 +65,9 @@ export function DocState({ state, later }: { state: ItemState; later?: boolean }
   const { icon, tone } = wait ? { icon: 'clock' as IconName, tone: 'off' } : STATE[state];
   return <span className={`doc-state ${tone}`}><Icon name={icon} size={18} />{t(wait ? 's_later' : `s_${state}`)}</span>;
 }
+
+/** What all open applications together still ask for, each paper once (shared/checklist.ts, mergeItems). */
+export const useNeeded = () => useGet<{ needed: Needed[] }>('/applications/needed');
 
 export interface GuideEntry { what: Text3; where: Text3; tips: Text3; sources: string[] }
 export type GuideKey = DocType | 'apostille' | 'translation' | 'scan';

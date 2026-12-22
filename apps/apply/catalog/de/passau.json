@@ -21,9 +21,9 @@
   ],
   "qs_rank": null,
   "about": {
-    "uz": "Germaniyaning Passau shahridagi davlat universiteti. Matematika, informatika, sun'iy intellekt va biznes yo'nalishlari ingliz tilida ham o'qitiladi.",
-    "ru": "Государственный университет в немецком городе Пассау. Математику, информатику, искусственный интеллект и бизнес преподают и на английском.",
-    "en": "A public university in Passau, Germany. Mathematics, computer science, artificial intelligence and business are also taught in English."
+    "uz": "Germaniyaning Passau shahridagi universitet. Matematikaga (bakalavr), informatika va biznesga (magistratura) ingliz tili bilan kirsa bo'ladi.",
+    "ru": "Университет в немецком городе Пассау. На математику (бакалавриат), информатику и бизнес (магистратура) можно поступить с английским.",
+    "en": "A university in Passau, Germany. You can enter mathematics (bachelor's), computer science and business (master's) with English."
   },
   "accept": {
     "high": false,
@@ -68,6 +68,11 @@
     {
       "url": "https://anabin.kmk.org/filter/news/newsdetails/artikel//usbekistan.html",
       "title": "anabin (KMK): Usbekistan",
+      "official": true
+    },
+    {
+      "url": "https://www.uni-passau.de/fileadmin/dokumente/internationales/auslandsamt/incomings/Fact_Sheet_Passau_2627.pdf",
+      "title": "University of Passau: Fact Sheet 2026/27 (semester contribution)",
       "official": true
     }
   ],
@@ -114,31 +119,19 @@
         "ru": "Нужен английский на уровне B2. Сертификат по немецкому не требуется.",
         "en": "English at level B2 is needed. No German certificate is required."
       },
+      "school_rule": "foundation",
       "school_years": null,
       "funds": {
         "amount": 11904,
         "currency": "EUR"
       },
-      "docs": [
-        {
-          "type": "passport",
-          "required": true
-        },
-        {
-          "type": "school_diploma",
-          "required": true
-        },
-        {
-          "type": "language_cert",
-          "required": true
-        }
-      ],
+      "docs": [],
       "intakes": [
         {
           "term": "2027-10",
           "open": "2027-04-01",
           "close": "2027-07-15",
-          "sure": true
+          "sure": false
         }
       ],
       "result_weeks": null,
@@ -147,9 +140,9 @@
       "interview": "",
       "scholarship": null,
       "notes": {
-        "uz": "O'qish haqi yo'q, faqat semestr yig'imi bor (taxminan 128 yevro). O'zbek attestatining o'zi yetmaydi: anabin bo'yicha u faqat Studienkolleg va yakuniy imtihon (Feststellungsprüfung) orqali yo'l ochadi. Ariza uni-assist orqali beriladi: birinchi yo'nalish 75 yevro, har keyingisi 30 yevro. Viza uchun yopiq hisobda 11 904 yevro kerak, bu summa 2027 yilda oshishi mumkin.",
-        "ru": "Платы за обучение нет, есть только семестровый взнос (около 128 евро). Одного узбекского аттестата мало: по anabin он открывает путь только через Studienkolleg и экзамен Feststellungsprüfung. Заявку подают через uni-assist: первое направление 75 евро, каждое следующее 30 евро. Для визы нужно 11 904 евро на блокированном счёте, в 2027 году сумма может вырасти.",
-        "en": "There is no tuition fee, only a semester contribution (about 128 euros). The Uzbek school certificate is not enough by itself: anabin gives access only through a Studienkolleg and the Feststellungsprüfung exam. You apply through uni-assist: 75 euros for the first course, 30 for each further one. The visa needs 11,904 euros in a blocked account; this may rise in 2027."
+        "uz": "O'qish haqi yo'q, faqat semestr yig'imi bor (taxminan 128 yevro). O'zbek attestatining o'zi yetmaydi: Germaniyaning anabin bazasi bo'yicha u faqat tayyorlov kursi (Studienkolleg) va uning yakuniy imtihoni (Feststellungsprüfung) orqali yo'l ochadi. Ariza uni-assist orqali beriladi: birinchi yo'nalish 75 yevro, har keyingisi 30 yevro. Viza uchun bloklangan hisobda 11 904 yevro kerak, bu summa 2027 yilda oshishi mumkin.",
+        "ru": "Платы за обучение нет, есть только семестровый взнос (около 128 евро). Одного узбекского аттестата мало: по немецкой базе anabin он открывает путь только через подготовительный курс (Studienkolleg) и его итоговый экзамен (Feststellungsprüfung). Заявку подают через uni-assist: первое направление 75 евро, каждое следующее 30 евро. Для визы нужно 11 904 евро на блокированном счёте, в 2027 году сумма может вырасти.",
+        "en": "There is no tuition fee, only a semester contribution (about 128 euros). The Uzbek school certificate is not enough by itself: Germany's anabin database says it leads to a bachelor's only through a preparatory course (Studienkolleg) and its final exam (Feststellungsprüfung). You apply through uni-assist: 75 euros for the first course, 30 for each further one. The visa needs 11,904 euros in a blocked account; this may rise in 2027."
       },
       "confidence": "official"
     },
@@ -157,21 +150,18 @@
       "code": "master-en-it",
       "level": "master",
       "name": {
-        "uz": "Magistratura: informatika va matematika (ingliz tilida)",
-        "ru": "Магистратура: информатика и математика (на английском)",
-        "en": "Master's: computer science and mathematics (in English)"
+        "uz": "Magistratura: Computer Science (ingliz tilida)",
+        "ru": "Магистратура: Computer Science (на английском)",
+        "en": "Master's: Computer Science (in English)"
       },
       "teach": [
         "en"
       ],
       "fields": [
-        "it",
-        "science"
+        "it"
       ],
       "majors": [
-        "Computer Science",
-        "AI Engineering",
-        "Mathematics"
+        "Computer Science"
       ],
       "tuition": {
         "min": 0,
@@ -188,39 +178,22 @@
       "tests": [],
       "tests_required": null,
       "tests_note": {
-        "uz": "Ingliz tilini ariza paytida tasdiqlash kerak. Computer Science uchun nemis tili A1 ham so'raladi, uni birinchi o'quv yilida topshirsa bo'ladi.",
-        "ru": "Английский подтверждают при подаче заявки. Для Computer Science нужен ещё немецкий A1, его можно сдать в первый год учёбы.",
-        "en": "English is proved when you apply. Computer Science also asks for German A1, which you may hand in during the first year."
+        "uz": "Ingliz tilini ariza paytida tasdiqlash kerak. Nemis tili A1 ham so'raladi, uni birinchi o'quv yilida topshirsa bo'ladi.",
+        "ru": "Английский подтверждают при подаче заявки. Нужен ещё немецкий A1, его можно сдать в первый год учёбы.",
+        "en": "English is proved when you apply. German A1 is also asked for; you may hand it in during the first year."
       },
       "school_years": null,
       "funds": {
         "amount": 11904,
         "currency": "EUR"
       },
-      "docs": [
-        {
-          "type": "passport",
-          "required": true
-        },
-        {
-          "type": "uni_diploma",
-          "required": true
-        },
-        {
-          "type": "uni_transcript",
-          "required": true
-        },
-        {
-          "type": "language_cert",
-          "required": true
-        }
-      ],
+      "docs": [],
       "intakes": [
         {
           "term": "2027-10",
           "open": "2027-04-01",
           "close": "2027-05-31",
-          "sure": true
+          "sure": false
         }
       ],
       "result_weeks": null,
@@ -229,11 +202,11 @@
       "interview": "",
       "scholarship": null,
       "notes": {
-        "uz": "O'qish haqi yo'q, faqat semestr yig'imi bor (taxminan 128 yevro). Diplom Yevropa iqtisodiy hududidan tashqarida olingan bo'lsa, ariza uni-assist orqali beriladi: birinchi yo'nalish 75 yevro, har keyingisi 30 yevro. Viza uchun yopiq hisobda 11 904 yevro kerak, bu summa 2027 yilda oshishi mumkin.",
+        "uz": "O'qish haqi yo'q, faqat semestr yig'imi bor (taxminan 128 yevro). Diplom Yevropa iqtisodiy hududidan tashqarida olingan bo'lsa, ariza uni-assist orqali beriladi: birinchi yo'nalish 75 yevro, har keyingisi 30 yevro. Viza uchun bloklangan hisobda 11 904 yevro kerak, bu summa 2027 yilda oshishi mumkin.",
         "ru": "Платы за обучение нет, есть только семестровый взнос (около 128 евро). Если диплом получен вне Европейской экономической зоны, заявку подают через uni-assist: первое направление 75 евро, каждое следующее 30 евро. Для визы нужно 11 904 евро на блокированном счёте, в 2027 году сумма может вырасти.",
         "en": "There is no tuition fee, only a semester contribution (about 128 euros). With a degree from outside the European Economic Area you apply through uni-assist: 75 euros for the first course, 30 for each further one. The visa needs 11,904 euros in a blocked account; this may rise in 2027."
       },
-      "confidence": "official"
+      "confidence": "secondary"
     },
     {
       "code": "master-en-business",
@@ -281,30 +254,13 @@
         "amount": 11904,
         "currency": "EUR"
       },
-      "docs": [
-        {
-          "type": "passport",
-          "required": true
-        },
-        {
-          "type": "uni_diploma",
-          "required": true
-        },
-        {
-          "type": "uni_transcript",
-          "required": true
-        },
-        {
-          "type": "language_cert",
-          "required": true
-        }
-      ],
+      "docs": [],
       "intakes": [
         {
           "term": "2027-10",
           "open": "2027-04-01",
           "close": "2027-06-30",
-          "sure": true
+          "sure": false
         }
       ],
       "result_weeks": null,
@@ -313,7 +269,7 @@
       "interview": "",
       "scholarship": null,
       "notes": {
-        "uz": "O'qish haqi yo'q, faqat semestr yig'imi bor (taxminan 128 yevro). Diplom Yevropa iqtisodiy hududidan tashqarida olingan bo'lsa, ariza uni-assist orqali beriladi: birinchi yo'nalish 75 yevro, har keyingisi 30 yevro. Viza uchun yopiq hisobda 11 904 yevro kerak, bu summa 2027 yilda oshishi mumkin.",
+        "uz": "O'qish haqi yo'q, faqat semestr yig'imi bor (taxminan 128 yevro). Diplom Yevropa iqtisodiy hududidan tashqarida olingan bo'lsa, ariza uni-assist orqali beriladi: birinchi yo'nalish 75 yevro, har keyingisi 30 yevro. Viza uchun bloklangan hisobda 11 904 yevro kerak, bu summa 2027 yilda oshishi mumkin.",
         "ru": "Платы за обучение нет, есть только семестровый взнос (около 128 евро). Если диплом получен вне Европейской экономической зоны, заявку подают через uni-assist: первое направление 75 евро, каждое следующее 30 евро. Для визы нужно 11 904 евро на блокированном счёте, в 2027 году сумма может вырасти.",
         "en": "There is no tuition fee, only a semester contribution (about 128 euros). With a degree from outside the European Economic Area you apply through uni-assist: 75 euros for the first course, 30 for each further one. The visa needs 11,904 euros in a blocked account; this may rise in 2027."
       },

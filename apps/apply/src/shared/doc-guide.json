@@ -48,9 +48,9 @@
       "en": "The document you got when you finished school, lyceum or college. It shows the university when you finished and how many years you studied."
     },
     "where": {
-      "uz": "Uni maktab, litsey yoki kollej bitirganingizda beradi. Yo'qolgan bo'lsa, dublikatini avval o'sha yerdan so'rang. Hali o'qiyotgan bo'lsangiz, o'qish joyidan ma'lumotnoma yuklang, attestatni olgach qo'shasiz.",
-      "ru": "Его выдаёт школа, лицей или колледж, когда вы заканчиваете. Если документ потерян, про дубликат сначала спросите там. Если вы ещё учитесь, загрузите справку с места учёбы, а аттестат добавите, когда получите.",
-      "en": "Your school, lyceum or college gives it to you when you finish. If it is lost, ask there first about a duplicate. If you are still studying, upload an enrolment certificate and add this document when you get it."
+      "uz": "Uni bitirganingizda maktab, litsey yoki kollejingiz beradi. Attestat yo'qolsa, avval maktabdan so'rang. Litsey yoki kollej diplomi yo'qolsa, dublikatga my.gov.uz orqali ariza berasiz: 396 000 so'm (0,9 BHM), 15 ish kunigacha. Hali o'qiyotgan bo'lsangiz, hozircha o'qish joyidan ma'lumotnoma yuklang.",
+      "ru": "Его выдаёт школа, лицей или колледж при выпуске. Если потерян аттестат, сначала спросите в школе. Если потерян диплом лицея или колледжа, заявление на дубликат подают через my.gov.uz: 396 000 сумов (0,9 БРВ), до 15 рабочих дней. Если вы ещё учитесь, пока загрузите справку с места учёбы.",
+      "en": "Your school, lyceum or college gives it to you when you finish. If a school certificate is lost, ask the school first. If a lyceum or college diploma is lost, apply for a duplicate on my.gov.uz: 396,000 soums (0.9 BHM), up to 15 working days. If you are still studying, upload an enrolment certificate for now."
     },
     "tips": {
       "uz": "Baholar ilovasi alohida hujjat, uni ham yuklang. Asl nusxani ehtiyot qiling: Koreya universitetlari ko'pincha apostilli asl nusxani pochta orqali yuborishni so'raydi. Attestatdagi ismingiz pasportdagidan farq qilsa, bizga oldindan yozing.",
@@ -58,6 +58,7 @@
       "en": "The grade sheet is a separate document, so upload it too. Keep the original safe: Korean universities often want it sent by post with an apostille. If the name differs from your passport, write to us in advance."
     },
     "sources": [
+      "https://my.gov.uz/uz/service/642",
       "https://sos.sejong.ac.kr/pdf/488157/2027%ED%95%99%EB%85%84%20%EC%A0%84%EA%B8%B0%20%ED%95%99%EB%B6%80%20%EC%A0%95%EC%9B%90%EC%99%B8%20%EC%99%B8%EA%B5%AD%EC%9D%B8%20%EB%AA%A8%EC%A7%91%EC%9A%94%EA%B0%95%20(%EC%98%81%EB%AC%B8)_2026.09.03.pdf",
       "https://admission.snu.ac.kr/webdata/admission/files/2027Spring_under.pdf",
       "https://apply.inha.ac.kr/bbs/apply/148681/185116/download.do"
@@ -92,7 +93,7 @@
     },
     "where": {
       "uz": "Diplomni o'zingiz o'qigan universitet beradi. Yo'qolgan bo'lsa, dublikatga my.gov.uz orqali ariza berasiz: 396 000 so'm (0,9 BHM), 15 ish kunigacha. Hali bitirmagan bo'lsangiz, qachon bitirishingiz yozilgan ma'lumotnoma oling, diplomni keyin qo'shasiz.",
-      "ru": "Диплом выдаёт университет, где вы учились. Если он потерян, заявление на дубликат подают через my.gov.uz: 396 000 сумов (0,9 БРВ), до 15 рабочих дней. Если вы ещё учитесь, возьмите справку с датой будущего окончания, а диплом добавите потом.",
+      "ru": "Диплом выдаёт университет, где вы учились. Если он потерян, заявление на дубликат подают через my.gov.uz: 396 000 сумов (0,9 БРВ), до 15 рабочих дней. Если вы ещё учитесь, возьмите справку, где указано, когда вы закончите, а диплом добавите потом.",
       "en": "The university where you studied gives it to you. If it is lost, apply for a duplicate on my.gov.uz: 396,000 soums (0.9 BHM), up to 15 working days. If you are still studying, get a certificate that says when you will graduate and add the diploma later."
     },
     "tips": {
@@ -118,7 +119,7 @@
     },
     "tips": {
       "uz": "Hamma betini yuklang, baholash shkalasi yozilgan betini ham. Ba'zi AQSh universitetlari transkriptni o'qigan joyingiz o'zi yuborishini yoki yopiq konvertda berishini so'raydi (masalan, Webster).",
-      "ru": "Загрузите все страницы, и ту, где указана шкала оценок. Некоторые университеты США просят, чтобы транскрипт отправил сам ваш вуз или выдал его в запечатанном конверте (например, Webster).",
+      "ru": "Загрузите все страницы, включая ту, где указана шкала оценок. Некоторые университеты США просят, чтобы транскрипт отправил сам ваш вуз или выдал его в запечатанном конверте (например, Webster).",
       "en": "Upload every page, including the one with the grading scale. Some US universities want your old university to send the transcript itself or to give it to you in a sealed envelope (Webster, for example)."
     },
     "sources": [
@@ -133,9 +134,9 @@
       "en": "A certificate that says where you study now and in which grade or year. It shows the university when you will finish."
     },
     "where": {
-      "uz": "Maktab, kollej yoki universitetingiz ma'muriyatidan so'rang. Unda ismingiz pasportdagidek, sana, imzo, muhr va qachon bitirishingiz yozilgan bo'lsin.",
-      "ru": "Попросите в администрации школы, колледжа или университета. В справке должны быть имя как в паспорте, дата, подпись, печать и когда вы закончите.",
-      "en": "Ask the office of your school, college or university. It should have your name as in the passport, the date, a signature, a seal and when you will finish."
+      "uz": "Maktab, kollej yoki universitetingiz ma'muriyatidan so'rang. Unda pasportdagidek ismingiz, berilgan sana, imzo, muhr va qachon bitirishingiz yozilgan bo'lsin.",
+      "ru": "Попросите в администрации школы, колледжа или университета. В справке должны быть ваше имя как в паспорте, дата выдачи, подпись, печать и дата окончания учёбы.",
+      "en": "Ask the office of your school, college or university. It should have your name as in the passport, the date of issue, a signature, a seal and the date you will finish."
     },
     "tips": {
       "uz": "Uni topshirishdan sal oldin oling va bitirish sanasi yozilganini tekshiring.",
@@ -191,7 +192,7 @@
     },
     "where": {
       "uz": "O'qituvchingizdan oldindan so'rang va qaysi universitetga topshirayotganingizni ayting. Xatda uning ismi, lavozimi, sizni qachondan beri bilishi, sana, imzo, telefon va email bo'lsin.",
-      "ru": "Попросите учителя заранее и скажите, в какой университет подаёте. В письме должны быть его имя, должность, как давно он вас знает, дата, подпись, телефон и email.",
+      "ru": "Попросите учителя заранее и скажите, в какой университет подаёте документы. В письме должны быть его имя, должность, как давно он вас знает, дата, подпись, телефон и email.",
       "en": "Ask your teacher early and say which university you are applying to. The letter should give their name, position, how long they have known you, the date, a signature, phone and email."
     },
     "tips": {
@@ -229,14 +230,14 @@
       "en": "A bank certificate showing that there is money in the account for studies and living costs. The university and the embassy look at the amount, currency, account holder and date."
     },
     "where": {
-      "uz": "Pul qo'yishdan oldin universitet qaysi bankni qabul qilishini bilib oling. O'zbekistonliklardan Inha faqat O'zbekistondagi KDB Bank ma'lumotnomasini, Sejong til kursi faqat O'zbekistondagi Koreya bankinikini oladi. Ma'lumotnomani ingliz tilida so'rang. Hisob ota-onangiz nomida bo'lsa, qarindoshlik hujjati ham kerak bo'ladi.",
-      "ru": "До того как класть деньги, узнайте, какой банк принимает университет. От граждан Узбекистана Inha берёт справку только из KDB Bank в Узбекистане, языковой курс Sejong только из корейского банка в Узбекистане. Попросите справку на английском. Если счёт на имя родителей, нужен и документ о родстве.",
-      "en": "Before you deposit money, find out which bank the university accepts. From citizens of Uzbekistan, Inha takes only KDB Bank in Uzbekistan, and the Sejong language course only a Korean bank in Uzbekistan. Ask for the certificate in English. If the account is in a parent's name, you also need a paper that shows you are their child."
+      "uz": "Hisobga pul qo'yishdan oldin universitet qaysi bank ma'lumotnomasini olishini bilib oling. O'zbekistonliklardan Inha faqat O'zbekistondagi KDB Bank, Sejong til kursi faqat O'zbekistondagi Koreya banki ma'lumotnomasini oladi. Ma'lumotnomani ingliz tilida so'rang. Hisob ota-onangiz nomida bo'lsa, qarindoshlik hujjati ham kerak bo'ladi.",
+      "ru": "Прежде чем класть деньги на счёт, узнайте, справку какого банка примет университет. От граждан Узбекистана Inha берёт справку только из KDB Bank в Узбекистане, а языковой курс Sejong — только из корейского банка в Узбекистане. Попросите справку на английском. Если счёт на имя родителей, нужен и документ о родстве.",
+      "en": "Before you deposit money, find out which bank's certificate the university takes. From citizens of Uzbekistan, Inha takes only KDB Bank in Uzbekistan, and the Sejong language course only a Korean bank in Uzbekistan. Ask for the certificate in English. If the account is in a parent's name, you also need a paper that shows you are their child."
     },
     "tips": {
-      "uz": "Koreyada ma'lumotnoma odatda 30 kundan eski bo'lmasligi kerak. Pulni erta yechib olmang: Inha uni qabul qilinguningizcha hisobda turishini, Sejong til kursi esa ma'lumotnoma olishdan oldin kamida 3 oy turgan bo'lishini so'raydi. Skrinshot emas, bank bergan ma'lumotnoma kerak.",
-      "ru": "В Корее справка обычно должна быть не старше 30 дней. Не снимайте деньги рано: Inha просит держать их на счёте до зачисления, а языковой курс Sejong просит, чтобы до справки они лежали там не меньше 3 месяцев. Нужна справка от банка, а не скриншот.",
-      "en": "In Korea the certificate usually must not be older than 30 days. Do not take the money out early: Inha wants it to stay in the account until you are admitted, and the Sejong language course wants it there for at least 3 months before the certificate. You need a certificate from the bank, not a screenshot."
+      "uz": "Koreyada ma'lumotnoma odatda 30 kundan eski bo'lmasligi kerak. Pulni oldindan qo'ying va erta yechmang: Sejong til kursi u kamida 3 oydan beri hisobda turganini, Inha esa qabul qilinguningizcha turishini so'raydi. Skrinshot emas, bank bergan ma'lumotnoma kerak.",
+      "ru": "В Корее справка обычно должна быть не старше 30 дней. Положите деньги заранее и не снимайте рано: языковой курс Sejong просит, чтобы они уже лежали на счёте не меньше 3 месяцев, а Inha — чтобы оставались там до зачисления. Нужна справка от банка, а не скриншот.",
+      "en": "In Korea the certificate usually must not be older than 30 days. Put the money in early and leave it there: the Sejong language course wants it to have been in the account for at least 3 months, and Inha wants it to stay until you are admitted. You need a certificate from the bank, not a screenshot."
     },
     "sources": [
       "https://apply.inha.ac.kr/bbs/apply/148681/185116/download.do",
@@ -492,9 +493,9 @@
       "en": "Apply through my.gov.uz (the service \"Rasmiy hujjatlarga apostil qo'yish\") or at a public service centre. Through the portal it costs 79,200 soums (0.18 BHM) and takes 2 working days, sometimes up to 10."
     },
     "tips": {
-      "uz": "Avval universitet apostil so'raganini tekshiring: Germaniya, Avstriya va Gretsiya O'zbekiston apostilini tan olmaydi. Odatda avval apostil, keyin tarjima qilinadi. Uni juda erta qildirmang: Sejong til kursi 6 oydan eskisini olmaydi. Elektron apostilning faylini saqlang.",
-      "ru": "Сначала проверьте, нужен ли университету апостиль: Германия, Австрия и Греция апостиль Узбекистана не признают. Обычно сначала ставят апостиль, потом делают перевод. Не делайте его слишком рано: языковой курс Sejong не берёт старше 6 месяцев. Файл электронного апостиля сохраните.",
-      "en": "First check whether the university wants an apostille: Germany, Austria and Greece do not recognise one from Uzbekistan. Usually the apostille comes first, then the translation. Do not get it too early: the Sejong language course takes none older than 6 months. Keep the file of an electronic apostille."
+      "uz": "Avval universitet apostil so'raganini tekshiring: masalan, Germaniya O'zbekiston apostilini tan olmaydi. Odatda avval apostil, keyin tarjima qilinadi. Uni juda erta qildirmang: Sejong til kursi 6 oydan eskisini olmaydi. Apostil elektron fayl bo'lib kelsa, o'sha faylni saqlang.",
+      "ru": "Сначала проверьте, нужен ли университету апостиль: например, Германия апостиль Узбекистана не признаёт. Обычно сначала ставят апостиль, потом делают перевод. Не делайте его слишком рано: языковой курс Sejong не берёт старше 6 месяцев. Если апостиль придёт электронным файлом, сохраните этот файл.",
+      "en": "First check whether the university wants an apostille: Germany, for example, does not recognise one from Uzbekistan. Usually the apostille comes first, then the translation. Do not get it too early: the Sejong language course takes none older than 6 months. If it comes as an electronic file, keep that file."
     },
     "sources": [
       "https://my.gov.uz/uz/service/543",

@@ -82,10 +82,11 @@ export const common = dict({
     'This is an estimate. The final decision is the university\'s.',
   ],
 
-  // the five answers to «can I get in?»
+  // the answers to «can I get in?»
   v_safe: ['Ishonchli', 'Надёжно', 'Strong match'],
   v_good: ['Mos', 'Подходит', 'Good match'],
   v_hard: ['Qiyinroq', 'Сложнее', 'A stretch'],
+  v_wait: ['Keyingi qabulda', 'В следующий набор', 'Next intake'],
   v_info: ["Ma'lumot kerak", 'Нужны данные', 'Needs your details'],
   v_no: ['Hozircha mos emas', 'Пока не подходит', 'Not yet'],
   v_met: ['Talablar: {met} / {total}', 'Требования: {met} / {total}', 'Requirements: {met} / {total}'],

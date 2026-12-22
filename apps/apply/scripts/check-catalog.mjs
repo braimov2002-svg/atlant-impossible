@@ -21,6 +21,7 @@ for (const file of files) {
     if (u.slug !== basename(file, '.json')) problems.push(`slug "${u.slug}" is not the file's name`);
     if (u.country?.toLowerCase() !== basename(dirname(file))) problems.push(`country ${u.country} is not the folder's name`);
     if (slugs.has(u.slug)) problems.push(`the same slug is in ${slugs.get(u.slug)}`);
+    if (!u.programs?.length) problems.push('no programs: nobody can apply there, leave the file out');
     slugs.set(u.slug, file);
     programs += u.programs?.length ?? 0;
   } catch (e) {

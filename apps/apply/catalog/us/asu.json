@@ -81,7 +81,7 @@
     },
     {
       "url": "https://students.asu.edu/yourtuition",
-      "title": "Tuition update 2027-2028: base tuition for international students",
+      "title": "Your tuition: base tuition for international students",
       "official": true
     },
     {
@@ -115,7 +115,7 @@
       "official": true
     },
     {
-      "url": "https://globallaunch.asu.edu/campus-immersion-dates-and-deadlines",
+      "url": "https://globallaunch.asu.edu/learn-english/english-language-program/deadlines",
       "title": "Global Launch: Campus Immersion dates and deadlines",
       "official": true
     },
@@ -293,7 +293,8 @@
           "docs_by": null,
           "result": null,
           "start": "2027-08-19",
-          "sure": false
+          "sure": false,
+          "soft": true
         }
       ],
       "result_weeks": null,
@@ -573,7 +574,7 @@
         {
           "term": "2027-03",
           "open": null,
-          "close": null,
+          "close": "2027-02-08",
           "docs_by": null,
           "result": null,
           "start": "2027-03-15",

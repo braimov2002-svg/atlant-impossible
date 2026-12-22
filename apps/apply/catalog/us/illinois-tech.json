@@ -1,0 +1,312 @@
+{
+  "slug": "illinois-tech",
+  "name": "Illinois Institute of Technology",
+  "country": "US",
+  "city": "Chicago",
+  "kind": "private",
+  "website": "https://www.iit.edu",
+  "aliases": [
+    "iit",
+    "illinois tech",
+    "illinois",
+    "illinoys",
+    "illinoys tex",
+    "illinoys texnologiya instituti",
+    "иллинойс",
+    "иллинойс тех",
+    "иллинойский технологический институт",
+    "иллинойс технология институти",
+    "иит",
+    "chicago",
+    "chikago",
+    "чикаго"
+  ],
+  "qs_rank": null,
+  "about": {
+    "uz": "Chikagodagi xususiy texnika universiteti: muhandislik, IT, arxitektura, biznes.",
+    "ru": "Частный технический университет в Чикаго: инженерия, IT, архитектура, бизнес.",
+    "en": "A private technical university in Chicago: engineering, computing, architecture, business."
+  },
+  "accept": {
+    "high": false
+  },
+  "sources": [
+    {
+      "url": "https://www.iit.edu/admissions-aid/undergraduate-admission/international-undergraduate-students/english-language-proficiency-requirements",
+      "title": "English Language Proficiency Requirements (undergraduate)",
+      "official": true
+    },
+    {
+      "url": "https://www.iit.edu/admissions-aid/undergraduate-admission/international-undergraduate-students/international-undergraduate-students-how-apply/international-first-year-students-freshmen",
+      "title": "International First-Year Students: how to apply",
+      "official": true
+    },
+    {
+      "url": "https://www.iit.edu/admissions-aid/undergraduate-admission/international-undergraduate-students/international-undergraduate-students-how-apply/conditional-english-students",
+      "title": "Conditional English Students",
+      "official": true
+    },
+    {
+      "url": "https://catalog.iit.edu/undergraduate/undergraduate-admission/",
+      "title": "Undergraduate Catalog: Undergraduate Admission",
+      "official": true
+    },
+    {
+      "url": "https://www.iit.edu/admissions-aid/tuition-and-aid/undergraduate-costs-and-aid",
+      "title": "Undergraduate Costs and Aid 2026-27",
+      "official": true
+    },
+    {
+      "url": "https://www.iit.edu/admissions-aid/undergraduate-admission/application-dates-and-deadlines",
+      "title": "Application Dates and Deadlines (undergraduate)",
+      "official": true
+    },
+    {
+      "url": "https://www.iit.edu/admissions-aid/undergraduate-admission",
+      "title": "Undergraduate Admission",
+      "official": true
+    },
+    {
+      "url": "https://catalog.iit.edu/undergraduate/undergraduate-education/undergraduate-degree-programs/",
+      "title": "Undergraduate Catalog: Undergraduate Degree Programs",
+      "official": true
+    },
+    {
+      "url": "https://www.iit.edu/global-services/student-services/student-requests/financial-document-guidelines",
+      "title": "Financial Document Guidelines (I-20)",
+      "official": true
+    },
+    {
+      "url": "https://www.iit.edu/admissions-aid/tuition-and-aid/scholarships/international-undergraduate-student-scholarships",
+      "title": "International Undergraduate Student Scholarships",
+      "official": true
+    },
+    {
+      "url": "https://www.iit.edu/admissions-aid/graduate-admission/international-students/admission-and-english-language-requirements",
+      "title": "Admission and English Language Requirements (graduate)",
+      "official": true
+    },
+    {
+      "url": "https://www.iit.edu/admissions-aid/graduate-admission/international-students/application-requirements-and-checklist",
+      "title": "Application Requirements and Checklist (graduate)",
+      "official": true
+    },
+    {
+      "url": "https://catalog.iit.edu/graduate/graduate-admission/",
+      "title": "Graduate Catalog: Graduate Admission",
+      "official": true
+    }
+  ],
+  "checked_at": "2026-12-22",
+  "programs": [
+    {
+      "code": "bachelor-en",
+      "level": "bachelor",
+      "name": {
+        "uz": "Bakalavr (ingliz tilida)",
+        "ru": "Бакалавриат (на английском)",
+        "en": "Bachelor's (in English)"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "engineering",
+        "it",
+        "business",
+        "science",
+        "architecture",
+        "design",
+        "social",
+        "humanities"
+      ],
+      "majors": [
+        "Computer Science",
+        "Artificial Intelligence",
+        "Computer Information Systems",
+        "Information Technology and Management",
+        "Applied Cybersecurity and Information Technology",
+        "Data Science",
+        "Mechanical Engineering",
+        "Aerospace Engineering",
+        "Chemical Engineering",
+        "Electrical Engineering",
+        "Computer Engineering",
+        "Computer and Cybersecurity Engineering",
+        "Architecture (B.Arch.)",
+        "Construction Management and Architectural Technology",
+        "Business Administration",
+        "Business Analytics",
+        "Finance",
+        "Marketing Analytics",
+        "Applied Mathematics",
+        "Statistics",
+        "Physics",
+        "Chemistry",
+        "Biology",
+        "Biochemistry",
+        "Psychology",
+        "Humanities",
+        "Game Design and Experiential Media"
+      ],
+      "tuition": {
+        "min": 53198,
+        "max": 53198,
+        "currency": "USD",
+        "per": "year",
+        "year": 2026
+      },
+      "months": null,
+      "fee": null,
+      "min_grade": null,
+      "tests": [
+        {
+          "test": "ielts",
+          "min": 6.5
+        },
+        {
+          "test": "toefl",
+          "min": 80
+        },
+        {
+          "test": "duolingo",
+          "min": 115
+        }
+      ],
+      "tests_required": false,
+      "tests_note": {
+        "uz": "IELTSda har bir bo'lim kamida 6.0, TOEFLda 20. TOEFLning yangi shkalasida 4.5. Natija 2 yil amal qiladi, MyBest olinmaydi. Ball yetmasa, shartli qabul bo'lishi mumkin: avval ingliz tili o'qiladi.",
+        "ru": "В IELTS каждая часть не ниже 6.0, в TOEFL 20. По новой шкале TOEFL 4.5. Результат действует 2 года, MyBest не принимают. Если балла не хватает, могут принять условно: сначала учат английский.",
+        "en": "Each part at least 6.0 in IELTS, 20 in TOEFL. On the new TOEFL scale 4.5. Scores are valid for 2 years; MyBest is not accepted. If the score is too low, admission can be conditional: English lessons come first."
+      },
+      "school_years": null,
+      "funds": null,
+      "docs": [
+        {
+          "type": "school_transcript",
+          "required": true,
+          "translate": [
+            "en"
+          ],
+          "note": {
+            "uz": "Asl tildagi hujjat va tasdiqlangan inglizcha tarjima.",
+            "ru": "Документ на языке оригинала и заверенный перевод на английский.",
+            "en": "The document in the original language with a certified English translation."
+          }
+        },
+        {
+          "type": "language_cert",
+          "required": false
+        },
+        {
+          "type": "passport",
+          "required": true,
+          "note": {
+            "uz": "Pasport nusxasi.",
+            "ru": "Копия паспорта.",
+            "en": "A copy of the passport."
+          }
+        },
+        {
+          "type": "recommendation",
+          "required": false
+        },
+        {
+          "type": "bank_statement",
+          "required": true,
+          "later": true,
+          "note": {
+            "uz": "I-20 uchun: 6 oydan eski bo'lmagan hujjatlar, inglizcha yoki tasdiqlangan tarjima bilan. Yashashga yiliga kamida 16 800 dollar hisoblanadi; aniq summa ariza kabinetidagi I-20 Request Form da ko'rinadi.",
+            "ru": "Для I-20: документы не старше 6 месяцев, на английском или с заверенным переводом. На жизнь считают минимум 16 800 долларов в год; точную сумму показывает I-20 Request Form в кабинете заявки.",
+            "en": "For the I-20: papers not older than 6 months, in English or with a certified translation. Living costs count as at least $16,800 a year; the exact total is shown in the I-20 Request Form in your applicant account."
+          }
+        }
+      ],
+      "intakes": [
+        {
+          "term": "2027-08",
+          "open": null,
+          "close": "2027-05-15",
+          "docs_by": null,
+          "result": null,
+          "start": null,
+          "sure": false,
+          "soft": true
+        }
+      ],
+      "result_weeks": null,
+      "method": "national",
+      "apply_url": "https://www.iit.edu/admissions-aid/undergraduate-admission/international-undergraduate-students/international-undergraduate-students-how-apply/international-first-year-students-freshmen",
+      "interview": "",
+      "scholarship": {
+        "uz": "Xalqaro bakalavr talabalari uchun 4 yilga jami 40 000 dan 100 000 dollargacha stipendiyalar bor. Heald Scholarship va International Tuition Scholarship uchun hamma talaba, qaysi muddatda topshirsa ham, ko'rib chiqiladi.",
+        "ru": "Для иностранцев на бакалавриате есть стипендии от 40 000 до 100 000 долларов на четыре года. На Heald Scholarship и International Tuition Scholarship рассматривают всех, к какому бы сроку они ни подали.",
+        "en": "There are scholarships of $40,000 to $100,000 over four years for international undergraduates. Everyone is considered for the Heald Scholarship and the International Tuition Scholarship, whichever deadline they use."
+      },
+      "notes": {
+        "uz": "Narx 2026–27 yil uchun, yangi talabalarga. Ustiga yig'imlar 1 850, yotoqxona va ovqat 18 548 dollar; universitet hisobida bir yilda jami taxminan 80 688 dollar. Ariza Common App orqali topshiriladi. AQShdan tashqarida yashovchilar uchun muddat 15-may (2027-yil uchun tekshiring); keyin kelgan arizalar alohida ko'rib chiqiladi. Ariza to'lovi bo'yicha universitet sahifalari har xil yozgan: ariza ichida tekshiring.",
+        "ru": "Цена на 2026–27 учебный год для новых студентов. Сверху сборы 1 850, общежитие и питание 18 548 долларов; по расчёту университета всего около 80 688 долларов в год. Заявку подают через Common App. Для тех, кто живёт за пределами США, срок 15 мая (на 2027 год проверьте); более поздние заявки рассматривают отдельно. О сборе за заявку страницы университета пишут по-разному: проверьте в самой заявке.",
+        "en": "The price is for new students in 2026–27. On top come fees of $1,850 and housing and food of $18,548; the university puts the total at about $80,688 a year. You apply through the Common App. For people living outside the US the deadline is 15 May (check it for 2027); later applications are looked at case by case. The university's pages disagree about an application fee: check in the application itself."
+      },
+      "confidence": "official"
+    },
+    {
+      "code": "master-en",
+      "level": "master",
+      "name": {
+        "uz": "Magistratura (ingliz tilida)",
+        "ru": "Магистратура (на английском)",
+        "en": "Master's (in English)"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "business",
+        "design"
+      ],
+      "tuition": null,
+      "months": null,
+      "fee": {
+        "amount": 100,
+        "currency": "USD"
+      },
+      "min_grade": 75,
+      "tests": [
+        {
+          "test": "ielts",
+          "min": 6.5
+        },
+        {
+          "test": "toefl",
+          "min": 80
+        },
+        {
+          "test": "duolingo",
+          "min": 115
+        }
+      ],
+      "tests_required": false,
+      "tests_note": {
+        "uz": "IELTSda har bir bo'lim kamida 6.0. TOEFL shkalasi 2026-yil 21-yanvardan o'zgargan: yangi natija uchun kerakli ballni universitet sahifasidan ko'ring. Natija 2 yil amal qiladi. Ball yetmasa, shartli qabul bo'lishi mumkin.",
+        "ru": "В IELTS каждая часть не ниже 6.0. С 21 января 2026 года у TOEFL новая шкала: нужный балл смотрите на странице университета. Результат действует 2 года. Если балла не хватает, могут принять условно.",
+        "en": "In IELTS at least 6.0 in each part. TOEFL has a new scale since 21 January 2026: see the university page for the score you need. Scores are valid for 2 years. If the score is too low, admission can be conditional."
+      },
+      "school_years": null,
+      "funds": null,
+      "docs": [],
+      "intakes": [],
+      "result_weeks": null,
+      "method": "",
+      "apply_url": "https://www.iit.edu/admissions-aid/graduate-admission/international-students/application-requirements-and-checklist",
+      "interview": "",
+      "scholarship": null,
+      "notes": {
+        "uz": "O'rtacha baho kamida 3.0 (Amerikaning 4 ballik tizimida). Bir yillik o'qish va yashashga yetadigan pul borligini tasdiqlash kerak. Institute of Design va Chicago-Kent (huquq) maktablarida ariza to'lovi boshqacha. Narx va 2027-yil muddatlarini universitet sahifasidan ko'ring.",
+        "ru": "Средний балл не ниже 3.0 (по американской 4-балльной шкале). Нужно подтвердить деньги на год учёбы и жизни. В Institute of Design и Chicago-Kent (право) сбор за заявку другой. Цену и сроки 2027 года смотрите на странице университета.",
+        "en": "An average of at least 3.0 (on the US 4-point scale). You must prove that you have the money for a year of study and living. The Institute of Design and Chicago-Kent (law) have a different application fee. See the university page for the price and the 2027 deadlines."
+      },
+      "confidence": "official"
+    }
+  ]
+}

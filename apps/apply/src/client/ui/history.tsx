@@ -1,0 +1,106 @@
+// What has happened with an application, and the letters the university has sent.
+import { useState, type ReactNode } from 'react';
+import type { AppEvent, Letter } from '../../shared/types';
+import { STATUSES } from '../../shared/status';
+import { useApp, useFmt, useT } from '../context';
+import { dict } from '../i18n';
+import { Sheet } from './float';
+import type { IconName } from './icons';
+import { Btn, Icon, Row, Rows, STATUS_TONE, Tag } from './kit';
+import { FileView } from './viewer';
+
+const texts = dict({
+  letter_came: ['Universitetdan xat keldi', 'Пришло письмо из университета', 'A letter from the university arrived'],
+  changed: ["O'zgartirildi: {what}", 'Изменено: {what}', 'Changed: {what}'],
+  only_staff: ["Faqat xodimlar ko'radi", 'Видят только сотрудники', 'Only staff can see this'],
+  unusual: ['Odatdagi tartibdan tashqari', 'Вне обычного порядка', 'Out of the usual order'],
+  system: ['Tizim', 'Система', 'The system'],
+  earlier: ["Oldingilarini ko'rsatish ({n})", 'Показать более ранние ({n})', 'Show earlier ones ({n})'],
+  f_staff_id: ["mas'ul xodim", 'ответственный', 'who keeps it'],
+  f_app_number: ['ariza raqami', 'номер заявки', 'application number'],
+  f_portal_url: ['kabinet havolasi', 'ссылка на кабинет', 'portal link'],
+  f_portal_login: ['kabinet logini', 'логин кабинета', 'portal login'],
+  f_portal_secret: ['kabinet paroli', 'пароль кабинета', 'portal password'],
+  f_courier: ['pochta', 'служба доставки', 'courier'],
+  f_tracking: ['pochta raqami', 'трек-номер', 'tracking number'],
+  f_expected_on: ['kutilayotgan javob kuni', 'ожидаемый день ответа', 'expected answer day'],
+  f_interview_at: ['suhbat vaqti', 'время собеседования', 'interview time'],
+  f_interview_place: ['suhbat joyi', 'место собеседования', 'interview place'],
+  f_offer_until: ['javob berish muddati', 'срок ответа на предложение', 'offer deadline'],
+  no_subject: ['Mavzusiz xat', 'Письмо без темы', 'A letter without a subject'],
+  files_n: ['{n} ta fayl', '{n} {n:файл|файла|файлов}', '{n} {n:file|files}'],
+  no_text: ["Xatda matn yo'q, faqat fayl bor.", 'В письме нет текста, только файл.', 'The letter has no text, only a file.'],
+  new_letter: ['Yangi', 'Новое', 'New'],
+});
+type Key = keyof typeof texts;
+
+/** Newest first. The student sees no private notes: the server leaves them out. */
+export function History({ events, first = 5 }: { events: AppEvent[]; first?: number }) {
+  const t = useT(texts);
+  const f = useFmt();
+  const { user } = useApp();
+  const staff = user!.role !== 'student';
+  const [all, setAll] = useState(false);
+  const list = [...events].reverse();
+  const look = (e: AppEvent): { icon: IconName; tone: string; title: string } => {
+    if (e.kind === 'letter') return { icon: 'envelope-simple', tone: 'plain', title: t('letter_came') };
+    if (e.kind === 'note') return { icon: 'note-pencil', tone: 'off', title: '' };
+    if (e.kind === 'edit') return { icon: 'pencil-simple', tone: 'off', title: t('changed', { what: e.note.split(',').map((k) => (`f_${k}` in texts ? t(`f_${k}` as Key) : k)).join(', ') }) };
+    const tone = STATUS_TONE[e.status!];
+    return { icon: tone === 'ok' ? 'check-circle/fill' : tone === 'warn' ? 'warning/fill' : tone === 'bad' ? 'x-circle/fill' : 'flag', tone, title: f.name(STATUSES[e.status!]) + (e.doc ? `: ${f.doc(e.doc)}` : '') };
+  };
+  return (
+    <div className="stack g8">
+      <ol className="history">
+        {list.slice(0, all ? undefined : first).map((e) => {
+          const { icon, tone, title } = look(e);
+          const who = e.by?.name ?? (staff ? t('system') : '');
+          return (
+            <li key={e.id} className={tone}>
+              <Icon name={icon} size={20} />
+              <div>
+                {title && <b>{title}</b>}
+                {e.note && e.kind !== 'edit' && <p>{e.note}</p>}
+                <small>{[who, f.moment(e.at)].filter(Boolean).join(', ')}</small>
+                {staff && (!e.public || e.unusual) && (
+                  <span className="cluster g8">{!e.public && e.kind !== 'edit' && <Tag><Icon name="lock-simple" size={14} />{t('only_staff')}</Tag>}{e.unusual && <Tag tone="warn">{t('unusual')}</Tag>}</span>
+                )}
+              </div>
+            </li>
+          );
+        })}
+      </ol>
+      {!all && list.length > first && <div><Btn kind="quiet" size="s" onClick={() => setAll(true)}>{t('earlier', { n: list.length - first })}</Btn></div>}
+    </div>
+  );
+}
+
+/** The university's letters; a press opens one. `foot`: what our staff can do with it. */
+export function Letters({ letters, foot }: { letters: Letter[]; foot?: (letter: Letter, close: () => void) => ReactNode }) {
+  const t = useT(texts);
+  const f = useFmt();
+  const [open, setOpen] = useState<number | null>(null);
+  const letter = letters.find((l) => l.id === open);
+  return (
+    <>
+      <Rows>
+        {letters.map((l) => (
+          <Row
+            key={l.id} onClick={() => setOpen(l.id)} lead={<Icon name="envelope-simple" size={26} />} title={l.subject || t('no_subject')}
+            sub={[l.from, f.moment(l.created_at), l.files.length ? t('files_n', { n: l.files.length }) : ''].filter(Boolean).join(', ')}
+            end={foot && !l.handled ? <Tag tone="warn">{t('new_letter')}</Tag> : undefined}
+          />
+        ))}
+      </Rows>
+      {letter && (
+        <Sheet title={letter.subject || t('no_subject')} wide onClose={() => setOpen(null)} foot={foot?.(letter, () => setOpen(null))}>
+          <div className="stack g20">
+            <p className="small muted">{letter.from}, {f.moment(letter.created_at)}</p>
+            {letter.body ? <p className="letter-body">{letter.body}</p> : <p className="muted">{t('no_text')}</p>}
+            {letter.files.map((x) => <FileView key={x.id} url={`/letters/${letter.id}/files/${x.id}`} name={x.name} mime={x.mime} size={x.size} />)}
+          </div>
+        </Sheet>
+      )}
+    </>
+  );
+}

@@ -1,0 +1,158 @@
+{
+  "slug": "memorial",
+  "name": "Memorial University of Newfoundland",
+  "country": "CA",
+  "city": "St. John's",
+  "kind": "public",
+  "website": "https://www.mun.ca",
+  "aliases": [
+    "memorial",
+    "mun",
+    "memorial universiteti",
+    "newfoundland",
+    "nyufaundlend",
+    "мемориал",
+    "мемориальный университет",
+    "мемориальный университет ньюфаундленда",
+    "мемориал университети",
+    "ньюфаундленд",
+    "мун",
+    "st. john's",
+    "sent-jons",
+    "сент-джонс"
+  ],
+  "qs_rank": null,
+  "about": {
+    "uz": "Nyufaundlend va Labrador provinsiyasining Sent-Jons shahridagi davlat universiteti.",
+    "ru": "Государственный университет в Сент-Джонсе, провинция Ньюфаундленд и Лабрадор.",
+    "en": "A public university in St. John's, Newfoundland and Labrador."
+  },
+  "accept": {
+    "high": false
+  },
+  "sources": [
+    {
+      "url": "https://www.mun.ca/undergrad/admissions/i-want-to-apply/english-proficiency-tests/",
+      "title": "English proficiency tests",
+      "official": true
+    },
+    {
+      "url": "https://www.mun.ca/undergrad/money-matters/",
+      "title": "2026-27 tuition and fees",
+      "official": true
+    },
+    {
+      "url": "https://www.mun.ca/finance/media/production/memorial/administrative/financial-and-administrative-services/media-library/tuition-fees-archive/2025-26%20Academic%20Year%20Tuition%20Archive%20FINAL.pdf",
+      "title": "Tuition Fees and Charges 2025-26 (PDF): application fee",
+      "official": true
+    },
+    {
+      "url": "https://www.mun.ca/undergrad/admissions/admission-deadlines/",
+      "title": "Admission deadlines",
+      "official": true
+    },
+    {
+      "url": "https://www.mun.ca/nursingadmissions/",
+      "title": "Nursing Admissions: deadlines for fall 2027",
+      "official": true
+    },
+    {
+      "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/get-documents/financial-support.html",
+      "title": "Government of Canada: Study permit, proof of financial support",
+      "official": true
+    }
+  ],
+  "checked_at": "2026-12-22",
+  "programs": [
+    {
+      "code": "bachelor-en",
+      "level": "bachelor",
+      "name": {
+        "uz": "Bakalavr (ingliz tilida)",
+        "ru": "Бакалавриат (на английском)",
+        "en": "Bachelor's (in English)"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "business",
+        "engineering",
+        "health",
+        "education",
+        "design",
+        "science"
+      ],
+      "majors": [
+        "Commerce (co-op)",
+        "Engineering",
+        "Nursing (BScN)",
+        "Education",
+        "Music",
+        "Dietetics"
+      ],
+      "tuition": {
+        "min": 22500,
+        "max": 22500,
+        "currency": "CAD",
+        "per": "year",
+        "year": 2026
+      },
+      "months": null,
+      "fee": {
+        "amount": 300,
+        "currency": "CAD"
+      },
+      "min_grade": null,
+      "tests": [
+        {
+          "test": "ielts",
+          "min": 6.5
+        },
+        {
+          "test": "toefl",
+          "min": 83
+        },
+        {
+          "test": "duolingo",
+          "min": 115
+        }
+      ],
+      "tests_required": true,
+      "tests_note": {
+        "uz": "IELTSda Reading va Writing kamida 6. TOEFL 2026-yil yanvarigacha topshirilgan bo'lsa 83, Reading va Writing 20 dan; yangi shkalada umumiy 4.5, Reading va Writing 4.0 dan. Cambridge C1 yoki C2 (176) va CAEL (60) ham bo'ladi. Test arizadan ko'pi bilan 2 yil oldin olingan bo'lsin. Muhandislikda ingliz tili bo'yicha qo'shimcha talablar bor.",
+        "ru": "IELTS: Reading и Writing не ниже 6. TOEFL, сданный до января 2026 года: 83, Reading и Writing по 20; по новой шкале 4.5 в целом, Reading и Writing по 4.0. Подходят и Cambridge C1 или C2 (176), CAEL (60). Тест сдан не больше чем за 2 года до заявки. Для инженерии есть дополнительные требования.",
+        "en": "IELTS: Reading and Writing at least 6. TOEFL taken up to January 2026: 83 with 20 in Reading and in Writing; on the new scale 4.5 overall, 4.0 in Reading and in Writing. Cambridge C1 or C2 (176) and CAEL (60) also count. The test may be at most 2 years old when you apply. Engineering has additional English requirements."
+      },
+      "school_years": null,
+      "funds": {
+        "amount": 23448,
+        "currency": "CAD"
+      },
+      "docs": [],
+      "intakes": [
+        {
+          "term": "2027-09",
+          "open": "2026-09-10",
+          "close": "2027-03-01",
+          "docs_by": "2027-08-20",
+          "result": null,
+          "start": null,
+          "sure": false,
+          "soft": true
+        }
+      ],
+      "result_weeks": null,
+      "method": "",
+      "apply_url": "https://www.mun.ca/undergrad/admissions/admission-deadlines/",
+      "interview": "",
+      "scholarship": null,
+      "notes": {
+        "uz": "Narx 2026–27 yil uchun (ikki semestr, 10 fan); ustiga yig'im va tibbiy sug'urta taxminan 945 Kanada dollari. 1-mart universitet tavsiya qilgan sana, keyin kelgan arizalar imkon bo'lsa ko'riladi. Ba'zi yo'nalishlarning o'z muddati bor: hamshiralik (Nursing) 2027-yil 20-yanvar, hujjatlar 3-fevral; Education va Music 15-yanvar; Commerce 15-may; muhandislik 1-iyun. Ariza to'lovi 2025–26 yil jadvalidan. O'qish ruxsatnomasi (study permit) uchun o'qish va yo'l pulidan tashqari yashashga 23 448 Kanada dollari ko'rsatiladi. O'zbek attestati bo'yicha alohida qoida topilmadi: universitetdan so'rang.",
+        "ru": "Цена за 2026–27 (два семестра, 10 курсов); сверху сборы и медстраховка, около 945 канадских долларов. 1 марта — рекомендуемая дата, более поздние заявки рассматривают по возможности. У некоторых программ свой срок: Nursing (сестринское дело) — 20 января 2027 года, документы 3 февраля; Education и Music — 15 января; Commerce — 15 мая; инженерия — 1 июня. Сбор за заявку — из таблицы 2025–26 года. Для разрешения на учёбу (study permit) кроме денег на обучение и дорогу показывают 23 448 канадских долларов на жизнь. Отдельного правила для узбекского аттестата мы не нашли: уточните в университете.",
+        "en": "The price is for 2026–27 (two semesters, 10 courses); fees and health insurance add about CAD 945. 1 March is the priority date; later applications are handled as time permits. Some programmes have their own deadline: Nursing 20 January 2027, documents 3 February; Education and Music 15 January; Commerce 15 May; engineering 1 June. The application fee comes from the 2025–26 table. For the study permit you show CAD 23,448 for living, on top of the money for tuition and travel. We found no separate rule for the Uzbek certificate: ask the university."
+      },
+      "confidence": "official"
+    }
+  ]
+}

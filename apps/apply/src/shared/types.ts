@@ -247,6 +247,13 @@ export interface AppDetail extends AppRow {
   /** Mailbox for this student's letters, when inbound mail is on. */
   inbox: string | null;
 }
+/**
+ * GET /applications/needed → { needed }: what the student's open applications (drafts and
+ * those that came back) ask for, each paper once, with the applications it is for.
+ */
+export interface Needed extends Item {
+  for: { from: { id: number; university: UniBrief; send_by: string | null }; /** The university's own remark on it. */ note?: Text3 }[];
+}
 /** POST /applications → { id } */
 export interface NewApplication {
   university_id: number;
@@ -346,6 +353,10 @@ export interface StudentDetail extends StudentRow {
   apps: AppRow[];
   inbox: string | null;
 }
+/**
+ * POST /admin/team answers { id, link } and PATCH /admin/team/:id { ok, link? }: with the link
+ * the colleague chooses a password. It is shown to the admin once, to be handed over.
+ */
 export interface TeamMember extends Person {
   email: string;
   role: Role;

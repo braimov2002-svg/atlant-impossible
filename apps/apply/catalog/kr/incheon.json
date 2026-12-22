@@ -1,0 +1,82 @@
+{
+  "slug": "incheon",
+  "name": "Incheon National University",
+  "name_local": "인천대학교",
+  "country": "KR",
+  "city": "Incheon",
+  "kind": "public",
+  "website": "https://www.inu.ac.kr/",
+  "aliases": [
+    "incheon",
+    "incheon national university",
+    "incheon milliy universiteti",
+    "inu",
+    "inchon",
+    "inchxon",
+    "inchon universiteti",
+    "инчхон",
+    "инчон",
+    "инчеон",
+    "университет инчхон",
+    "인천대",
+    "인천대학교",
+    "국립인천대학교"
+  ],
+  "qs_rank": null,
+  "about": {
+    "uz": "Incheon shahridagi davlat universiteti, Songdo tumanida joylashgan.",
+    "ru": "Государственный университет в Инчхоне, находится в районе Сонгдо.",
+    "en": "National university in Incheon, in the Songdo district."
+  },
+  "accept": {"high": false},
+  "sources": [
+    {
+      "url": "https://www.inu.ac.kr/bbs/global/3153/367835/download",
+      "title": "Admissions Guide Book for Spring 2026 International Students",
+      "official": true
+    },
+    {
+      "url": "https://www.inu.ac.kr/bbs/global/3153/363942/download",
+      "title": "Admission guide for foreign undergraduates, September 2025 (2025학년도 후기 외국인 신(편)입학 특별전형 모집요강)",
+      "official": true
+    },
+    {"url": "https://www.inu.ac.kr/ipsi/sub/foreigner/recruit.do", "title": "Admission of foreigners (외국인 특별전형)", "official": true},
+    {"url": "https://admission.inu.ac.kr/main.do", "title": "Admissions office, notices (인천대학교 입시안내)", "official": true}
+  ],
+  "checked_at": "2026-12-22",
+  "programs": [
+    {
+      "code": "bachelor-ko",
+      "level": "bachelor",
+      "name": {"uz": "Bakalavr, koreys tilida", "ru": "Бакалавриат на корейском языке", "en": "Bachelor's, Korean track"},
+      "teach": ["ko"],
+      "fields": ["business", "it", "engineering", "science", "humanities", "social", "design"],
+      "tuition": null,
+      "months": 48,
+      "fee": {"amount": 80000, "currency": "KRW"},
+      "min_grade": null,
+      "tests": [{"test": "topik", "min": 3}],
+      "tests_required": null,
+      "tests_note": {
+        "uz": "TOPIK 3 talabi eski (2023-yilgi) qo'llanmadan olingan, studyinkorea.go.kr saytida esa TOPIK 4 yozilgan. 2027-yil talabini universitetdan so'rang. Diplom olish uchun bitirguncha TOPIK 4 kerak bo'ladi. O'sha saytga ko'ra ingliz tilida ham o'qish mumkin: IELTS 6.0, TOEFL 82 yoki TOEIC 700.",
+        "ru": "Требование TOPIK 3 взято из старого руководства (2023 год), а на сайте studyinkorea.go.kr указан TOPIK 4. Требование на 2027 год уточните в университете. Чтобы получить диплом, до выпуска нужен TOPIK 4. По данным того же сайта, есть и обучение на английском: IELTS 6.0, TOEFL 82 или TOEIC 700.",
+        "en": "The TOPIK 3 requirement is from an older guide (2023), while studyinkorea.go.kr names TOPIK 4. Ask the university about 2027. To get the degree you need TOPIK 4 before you graduate. The same site also lists an English track: IELTS 6.0, TOEFL 82 or TOEIC 700."
+      },
+      "school_years": null,
+      "funds": null,
+      "docs": [],
+      "intakes": [],
+      "result_weeks": null,
+      "method": "portal",
+      "apply_url": "https://admission.inu.ac.kr/main.do",
+      "interview": "",
+      "scholarship": null,
+      "notes": {
+        "uz": "Ma'lumotlar 2023–2026-yilgi qo'llanmalardan. 2027-yil mart qabuli haqidagi e'lon 2026-yil 1-sentabrda chiqqan: muddatlar, narx va hujjatlarni admission.inu.ac.kr saytidan tekshiring. 2026-yil mart qabulida hujjatlar 13-fevralgacha olingan, shuning uchun 2027-yil mart qabuli hali ochiq bo'lishi mumkin: tezroq bilib oling. Ota-onaning hech biri Koreya fuqarosi bo'lmasligi kerak. Onlayn ariza chop etilib, hujjatlar bilan birga pochta orqali yoki shaxsan topshiriladi. Ijro san'ati yo'nalishiga video yuboriladi.",
+        "ru": "Данные из руководств 2023–2026 годов. Объявление о наборе на март 2027 года вышло 1 сентября 2026 года: сроки, цену и документы проверьте на admission.inu.ac.kr. На март 2026 года документы принимали до 13 февраля, поэтому набор на март 2027 года ещё может быть открыт: узнайте поскорее. Никто из родителей не должен быть гражданином Кореи. Онлайн-заявление распечатывают и вместе с документами отправляют почтой или сдают лично. На исполнительские искусства присылают видео.",
+        "en": "Taken from the 2023-2026 guides. The notice for March 2027 came out on 1 September 2026: check the dates, price and documents at admission.inu.ac.kr. For March 2026 papers were taken until 13 February, so March 2027 may still be open: find out soon. Neither parent may be a Korean citizen. The online application is printed and sent by post or handed in with the documents. Performing arts applicants send a video."
+      },
+      "confidence": "secondary"
+    }
+  ]
+}

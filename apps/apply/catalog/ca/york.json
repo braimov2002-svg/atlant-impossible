@@ -1,0 +1,186 @@
+{
+  "slug": "york",
+  "name": "York University",
+  "country": "CA",
+  "city": "Toronto",
+  "kind": "public",
+  "website": "https://www.yorku.ca",
+  "aliases": [
+    "york",
+    "yorku",
+    "york universiteti",
+    "york toronto",
+    "york kanada",
+    "йорк",
+    "йоркский университет",
+    "йорк университети",
+    "университет йорк"
+  ],
+  "qs_rank": null,
+  "about": {
+    "uz": "Toronto shahridagi davlat universiteti. Schulich biznes maktabi shu universitet tarkibida.",
+    "ru": "Государственный университет в Торонто. В его состав входит бизнес-школа Schulich.",
+    "en": "A public university in Toronto. The Schulich School of Business is part of it."
+  },
+  "accept": {
+    "high": false
+  },
+  "sources": [
+    {
+      "url": "https://futurestudents.yorku.ca/requirements/language-tests",
+      "title": "Undergraduate Language Proficiency Requirements",
+      "official": true
+    },
+    {
+      "url": "https://futurestudents.yorku.ca/requirements/hs-international-countries",
+      "title": "Minimum Admission and Application Requirements by Country",
+      "official": true
+    },
+    {
+      "url": "https://futurestudents.yorku.ca/requirements/apply",
+      "title": "Applying to Undergraduate Studies: fee",
+      "official": true
+    },
+    {
+      "url": "https://futurestudents.yorku.ca/requirements/deadlines",
+      "title": "Application Deadlines for Undergraduate Study: fall 2027",
+      "official": true
+    },
+    {
+      "url": "https://futurestudents.yorku.ca/your-application/how-apply/international-student",
+      "title": "How to apply: International Student",
+      "official": true
+    },
+    {
+      "url": "https://futurestudents.yorku.ca/sites/futurestudents/files/viewbooks/YorkU-2026-27-UND-handbook.pdf",
+      "title": "Undergraduate Handbook 2026-2027 (PDF): costs",
+      "official": true
+    },
+    {
+      "url": "https://www.futurestudents.yorku.ca/sites/futurestudents/files/viewbooks/YorkU-2027-28-UND-handbook.pdf",
+      "title": "Undergraduate Viewbook 2027-2028 (PDF): deadlines",
+      "official": true
+    },
+    {
+      "url": "https://ampd.yorku.ca/study/",
+      "title": "School of the Arts, Media, Performance & Design: deadlines",
+      "official": true
+    },
+    {
+      "url": "https://futurestudents.yorku.ca/scholarships-incoming-students",
+      "title": "Scholarships, Awards and Bursaries for Incoming Students",
+      "official": true
+    },
+    {
+      "url": "https://students.yorku.ca/sfs/fees/courses/2026-2027/fall-winter/laps/commerce",
+      "title": "Course and Program Fees 2026-2027: Bachelor of Commerce",
+      "official": true
+    },
+    {
+      "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/get-documents/financial-support.html",
+      "title": "Government of Canada: Study permit, proof of financial support",
+      "official": true
+    }
+  ],
+  "checked_at": "2026-12-22",
+  "programs": [
+    {
+      "code": "bachelor-en",
+      "level": "bachelor",
+      "name": {
+        "uz": "Bakalavr (ingliz tilida)",
+        "ru": "Бакалавриат (на английском)",
+        "en": "Bachelor's (in English)"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "business",
+        "it",
+        "engineering",
+        "science",
+        "humanities",
+        "social",
+        "education",
+        "health",
+        "design"
+      ],
+      "majors": [
+        "Arts and Sciences",
+        "Commerce",
+        "Schulich School of Business",
+        "Computer Science",
+        "Engineering (Lassonde)",
+        "Design",
+        "Education",
+        "Nursing"
+      ],
+      "tuition": {
+        "min": 41526,
+        "max": 49727,
+        "currency": "CAD",
+        "per": "year",
+        "year": 2026
+      },
+      "months": null,
+      "fee": {
+        "amount": 140,
+        "currency": "CAD"
+      },
+      "min_grade": null,
+      "tests": [
+        {
+          "test": "ielts",
+          "min": 6.5
+        },
+        {
+          "test": "toefl",
+          "min": 88
+        },
+        {
+          "test": "duolingo",
+          "min": 120
+        }
+      ],
+      "tests_required": true,
+      "tests_note": {
+        "uz": "2026-yil yanvaridan topshirilgan TOEFL yangi shkalada 4.5. Schulich biznes maktabi va hamshiralik (Nursing) uchun IELTS 7.0 yoki Duolingo 130. Muhandislikda (Lassonde) IELTSning hech bir bo'limi 6.0 dan past bo'lmasin. General IELTS olinmaydi, natija 2 yil amal qiladi.",
+        "ru": "TOEFL, сданный с января 2026 года, по новой шкале 4.5. Для бизнес-школы Schulich и Nursing (сестринское дело) нужно IELTS 7.0 или Duolingo 130. В инженерии (Lassonde) ни одна часть IELTS не ниже 6.0. General IELTS не принимают, результат действует 2 года.",
+        "en": "TOEFL taken from January 2026: 4.5 on the new scale. The Schulich business school and Nursing need IELTS 7.0 or Duolingo 130. For engineering (Lassonde) no IELTS band below 6.0. General IELTS is not accepted; scores are valid for 2 years."
+      },
+      "school_years": null,
+      "funds": {
+        "amount": 23448,
+        "currency": "CAD"
+      },
+      "docs": [],
+      "intakes": [
+        {
+          "term": "2027-09",
+          "open": null,
+          "close": "2027-03-24",
+          "docs_by": null,
+          "result": null,
+          "start": null,
+          "sure": true
+        }
+      ],
+      "result_weeks": null,
+      "method": "portal",
+      "apply_url": "https://futurestudents.yorku.ca/requirements/apply",
+      "interview": "",
+      "scholarship": {
+        "uz": "President's International Scholarship of Excellence: yiliga 45 000 Kanada dollari, 4 yilgacha. Stipendiya arizasi 2027-yil 26-yanvargacha; York universitetga arizani 19-yanvargacha topshirishni maslahat beradi. Ilmiy yo'nalishlar uchun York Science Scholars Award: 10 000 Kanada dollari, ariza 20-fevralgacha.",
+        "ru": "President's International Scholarship of Excellence: 45 000 канадских долларов в год, до 4 лет. Заявка на стипендию до 26 января 2027 года; заявку в университет York советует подать до 19 января. Для естественных наук York Science Scholars Award: 10 000 канадских долларов, заявка до 20 февраля.",
+        "en": "President's International Scholarship of Excellence: CAD 45,000 a year for up to 4 years. The scholarship application is due by 26 January 2027; York advises applying to the university by 19 January. For science programmes the York Science Scholars Award: CAD 10,000, apply by 20 February."
+      },
+      "notes": {
+        "uz": "Narx ikki semestr uchun, majburiy yig'imlari bilan (2026–27); tibbiy sug'urta (UHIP) alohida. Xorijliklar arizani Yorkning o'z saytida topshiradi, san'at maktabining (AMPD) ba'zi yo'nalishlariga esa faqat OUAC orqali. 24-mart — xorijliklar uchun umumiy oxirgi muddat. Ertaroq: Schulich (BBA) va muhandislik (Lassonde) 15-yanvar, AMPD 5-fevral; ko'p yo'nalishlar qo'shimcha hujjatlarni ham 5-fevralgacha so'raydi. O'qish ruxsatnomasi (study permit) uchun o'qish va yo'l pulidan tashqari yashashga 23 448 Kanada dollari ko'rsatiladi. O'zbekiston uchun o'rta ta'lim attestati ko'rsatilgan.",
+        "ru": "Цена за два семестра с обязательными сборами (2026–27); медстраховка (UHIP) отдельно. Иностранцы подают заявку на сайте York, на некоторые программы школы искусств (AMPD) — только через OUAC. 24 марта — общий последний срок для иностранцев. Раньше: Schulich (BBA) и инженерия (Lassonde) — 15 января, AMPD — 5 февраля; многие программы просят к 5 февраля и дополнительные материалы. Для разрешения на учёбу (study permit) кроме денег на обучение и дорогу показывают 23 448 канадских долларов на жизнь. Для Узбекистана указан аттестат о среднем образовании.",
+        "en": "The price is for two semesters with compulsory fees (2026–27); the health plan (UHIP) is extra. International students apply on York's own site, for some programmes of the arts school (AMPD) only through OUAC. 24 March is the general deadline for international students. Earlier: Schulich (BBA) and engineering (Lassonde) 15 January, AMPD 5 February; many programmes also want extra materials by 5 February. For the study permit you show CAD 23,448 for living, on top of the money for tuition and travel. For Uzbekistan York names the certificate of secondary education."
+      },
+      "confidence": "official"
+    }
+  ]
+}

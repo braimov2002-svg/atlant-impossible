@@ -1,0 +1,199 @@
+{
+  "slug": "kent-state",
+  "name": "Kent State University",
+  "country": "US",
+  "city": "Kent",
+  "kind": "public",
+  "website": "https://www.kent.edu",
+  "aliases": [
+    "kent",
+    "kent state",
+    "ksu",
+    "kent steyt",
+    "kent shtat universiteti",
+    "kent davlat universiteti",
+    "кент",
+    "кент стейт",
+    "кентский государственный университет",
+    "кент штат университети",
+    "кент давлат университети",
+    "ohio",
+    "ogayo",
+    "огайо"
+  ],
+  "qs_rank": null,
+  "about": {
+    "uz": "Ogayo shtatining Kent shahridagi davlat universiteti, Klivlend yaqinida.",
+    "ru": "Государственный университет в городе Кент, штат Огайо, недалеко от Кливленда.",
+    "en": "A public university in the town of Kent, Ohio, near Cleveland."
+  },
+  "accept": {
+    "high": false
+  },
+  "sources": [
+    {
+      "url": "https://www.kent.edu/admissions/international-first-year-student-requirements",
+      "title": "International First-Year Student Admissions",
+      "official": true
+    },
+    {
+      "url": "https://www.kent.edu/globaleducation/english-language-proficiency",
+      "title": "English Language Proficiency",
+      "official": true
+    },
+    {
+      "url": "https://www.kent.edu/admissions/international-student-aid-tuition",
+      "title": "International Student Aid & Tuition 2026-2027",
+      "official": true
+    },
+    {
+      "url": "https://www.kent.edu/tuition",
+      "title": "Tuition & Fees",
+      "official": true
+    },
+    {
+      "url": "https://www.kent.edu/admissions/international-undergraduate-non-degree-requirements",
+      "title": "International Undergraduate Non-Degree Requirements: application fee",
+      "official": true
+    },
+    {
+      "url": "https://www.kent.edu/globaleducation/international-recruitment-agent-manual",
+      "title": "International Recruitment Agent Manual: recommended deadlines",
+      "official": true
+    },
+    {
+      "url": "https://catalog.kent.edu/academic-policies/admission-international-pathway-program/admission-international-pathway-program.pdf",
+      "title": "Catalog 2026-2027: Admission, International Pathway Program (PDF)",
+      "official": true
+    }
+  ],
+  "checked_at": "2026-12-22",
+  "programs": [
+    {
+      "code": "bachelor-en",
+      "level": "bachelor",
+      "name": {
+        "uz": "Bakalavr (ingliz tilida)",
+        "ru": "Бакалавриат (на английском)",
+        "en": "Bachelor's (in English)"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "humanities",
+        "design"
+      ],
+      "majors": [
+        "English (B.A.)",
+        "Music (B.A.)"
+      ],
+      "tuition": {
+        "min": 24298,
+        "max": 24298,
+        "currency": "USD",
+        "per": "year",
+        "year": 2026
+      },
+      "months": null,
+      "fee": {
+        "amount": 70,
+        "currency": "USD"
+      },
+      "min_grade": 62.5,
+      "tests": [
+        {
+          "test": "ielts",
+          "min": 6
+        },
+        {
+          "test": "toefl",
+          "min": 71
+        },
+        {
+          "test": "duolingo",
+          "min": 100
+        },
+        {
+          "test": "pte",
+          "min": 48
+        }
+      ],
+      "tests_required": false,
+      "tests_note": {
+        "uz": "Ball yetmasa, shartli qabul bo'lishi mumkin: avval universitetning ESL markazida ingliz tili o'qiladi, keyin asosiy dastur boshlanadi. TOEFL uydan (Home Edition) ham bo'ladi, MyBest natijasi olinmaydi.",
+        "ru": "Если балла не хватает, могут принять условно: сначала английский в центре ESL университета, потом основная программа. TOEFL можно сдать и из дома (Home Edition), результат MyBest не принимают.",
+        "en": "If the score is too low, admission can be conditional: first English at the university's ESL Center, then the programme itself. The TOEFL Home Edition is fine; MyBest scores are not accepted."
+      },
+      "school_years": null,
+      "funds": null,
+      "docs": [],
+      "intakes": [
+        {
+          "term": "2027-08",
+          "open": null,
+          "close": "2027-06-01",
+          "docs_by": null,
+          "result": null,
+          "start": null,
+          "sure": false,
+          "soft": true
+        }
+      ],
+      "result_weeks": null,
+      "method": "",
+      "apply_url": "https://www.kent.edu/admissions/international-first-year-student-requirements",
+      "interview": "",
+      "scholarship": null,
+      "notes": {
+        "uz": "Narx 2026–2027 o'quv yili uchun (ikki semestr, semestriga 12–18 kredit), Kent shahridagi asosiy kampusda. O'rtacha baho kamida 2.5 (Amerikaning 4 ballik tizimida). 1-iyun universitet tavsiya qilgan sana, 2027-yil uchun aniq muddatni sahifadan tekshiring. Ariza to'lovi qaytarilmaydi. Moliyaviy hujjatlar qabuldan keyin so'raladi.",
+        "ru": "Цена за 2026–2027 учебный год (два семестра по 12–18 кредитов) в главном кампусе в Кенте. Средний балл не ниже 2.5 (по американской 4-балльной шкале). 1 июня — дата, которую университет рекомендует; точный срок на 2027 год проверьте на его странице. Сбор за заявку не возвращают. Финансовые документы просят после зачисления.",
+        "en": "The price is for the academic year 2026–2027 (two semesters of 12–18 credits) on the main campus in Kent. An average of at least 2.5 (on the US 4-point scale). 1 June is the date the university recommends; check its page for the exact 2027 deadline. The application fee is not refunded. Financial documents are asked for after admission."
+      },
+      "confidence": "official"
+    },
+    {
+      "code": "pathway",
+      "level": "foundation",
+      "name": {
+        "uz": "International Pathway Program (tayyorlov dasturi)",
+        "ru": "International Pathway Program (подготовительная программа)",
+        "en": "International Pathway Program (preparatory programme)"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [],
+      "tuition": null,
+      "months": null,
+      "fee": null,
+      "min_grade": null,
+      "tests": [
+        {
+          "test": "ielts",
+          "min": 5
+        },
+        {
+          "test": "toefl",
+          "min": 54
+        }
+      ],
+      "tests_required": null,
+      "school_years": null,
+      "funds": null,
+      "docs": [],
+      "intakes": [],
+      "result_weeks": null,
+      "method": "",
+      "apply_url": "https://catalog.kent.edu/academic-policies/admission-international-pathway-program/admission-international-pathway-program.pdf",
+      "interview": "",
+      "scholarship": null,
+      "notes": {
+        "uz": "Ingliz tili balli asosiy dasturga yetmaydiganlar uchun: IELTS 5.0 yoki TOEFL 54 dan (2026–2027 katalogi). Narx va sanalarni universitetdan so'rang.",
+        "ru": "Для тех, кому не хватает балла по английскому для основной программы: IELTS от 5.0 или TOEFL от 54 (каталог 2026–2027). Цену и даты уточните в университете.",
+        "en": "For people whose English score is too low for the main programme: from IELTS 5.0 or TOEFL 54 (2026–2027 catalogue). Ask the university about the price and dates."
+      },
+      "confidence": "official"
+    }
+  ]
+}

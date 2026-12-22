@@ -1,0 +1,255 @@
+{
+  "slug": "usf",
+  "name": "University of South Florida",
+  "country": "US",
+  "city": "Tampa",
+  "kind": "public",
+  "website": "https://www.usf.edu",
+  "aliases": [
+    "usf",
+    "south florida",
+    "saut florida",
+    "janubiy florida",
+    "janubiy florida universiteti",
+    "florida",
+    "усф",
+    "флорида",
+    "южная флорида",
+    "университет южной флориды",
+    "жанубий флорида университети",
+    "tampa",
+    "тампа"
+  ],
+  "qs_rank": null,
+  "about": {
+    "uz": "Florida shtatining Tampa shahridagi davlat universiteti. Sent-Pitersberg va Sarasota shaharlarida ham kampuslari bor.",
+    "ru": "Государственный университет в Тампе, штат Флорида. Есть кампусы в Сент-Питерсберге и Сарасоте.",
+    "en": "A public university in Tampa, Florida, with more campuses in St. Petersburg and Sarasota."
+  },
+  "accept": {
+    "high": false
+  },
+  "sources": [
+    {
+      "url": "https://www.usf.edu/admissions/international/admission-information/undergraduate/freshmen-academic-requirements.aspx",
+      "title": "International Freshman Academic Requirements",
+      "official": true
+    },
+    {
+      "url": "https://www.usf.edu/admissions/international/admission-information/undergraduate/freshman-requirements.aspx",
+      "title": "Freshman Requirements and Deadlines",
+      "official": true
+    },
+    {
+      "url": "https://catalog.usf.edu/mime/media/3/6690/2025-2026+USF+Undergraduate+Catalog.pdf",
+      "title": "Undergraduate Catalog 2025-2026 (PDF)",
+      "official": true
+    },
+    {
+      "url": "https://www.usf.edu/business-finance/controller/documents/student-services/undergraduate_tuition_rates_2026-2027.pdf",
+      "title": "Undergraduate Tuition Rates 2026-2027 (PDF)",
+      "official": true
+    },
+    {
+      "url": "https://www.usf.edu/admissions/international/admission-information/cost-of-attendance/scholarships.aspx",
+      "title": "International Scholarships",
+      "official": true
+    },
+    {
+      "url": "https://www.usf.edu/admissions/international/admission-information/graduate/academic-requirements.aspx",
+      "title": "International Graduate Academic Requirements",
+      "official": true
+    },
+    {
+      "url": "https://www.usf.edu/admissions/international/admission-information/graduate/requirements-and-deadlines.aspx",
+      "title": "International Graduate Requirements and Deadlines",
+      "official": true
+    }
+  ],
+  "checked_at": "2026-12-22",
+  "programs": [
+    {
+      "code": "bachelor-en",
+      "level": "bachelor",
+      "name": {
+        "uz": "Bakalavr (ingliz tilida)",
+        "ru": "Бакалавриат (на английском)",
+        "en": "Bachelor's (in English)"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "engineering",
+        "health",
+        "design",
+        "education"
+      ],
+      "majors": [
+        "Biomedical Engineering",
+        "Nursing",
+        "Graphic Design",
+        "Dance",
+        "Education (teacher certification)"
+      ],
+      "tuition": {
+        "min": 20113,
+        "max": 20113,
+        "currency": "USD",
+        "per": "year",
+        "year": 2026
+      },
+      "months": null,
+      "fee": {
+        "amount": 30,
+        "currency": "USD"
+      },
+      "min_grade": null,
+      "tests": [
+        {
+          "test": "sat",
+          "min": 970
+        }
+      ],
+      "tests_required": true,
+      "tests_note": {
+        "uz": "1-kursga SAT, ACT yoki CLT shart. SAT: Reading and Writing 490 va Math 480. ACT: English 17, Reading 19, Math 19. CLT: Verbal va Writing 38, Quantitative 16. IELTS, TOEFL va Duolingo ularning o'rnini bosmaydi. 2025–2026 katalogida ingliz tili bali ham yozilgan (IELTS 6.5, TOEFL 79, Duolingo 110): u ham kerakmi, universitetdan so'rang.",
+        "ru": "На 1 курс обязателен SAT, ACT или CLT. SAT: Reading and Writing 490 и Math 480. ACT: English 17, Reading 19, Math 19. CLT: Verbal и Writing 38, Quantitative 16. IELTS, TOEFL и Duolingo их не заменяют. В каталоге 2025–2026 указан и балл по английскому (IELTS 6.5, TOEFL 79, Duolingo 110): уточните в университете, нужен ли он тоже.",
+        "en": "First-year students must have the SAT, ACT or CLT. SAT: Reading and Writing 490 and Math 480. ACT: English 17, Reading 19, Math 19. CLT: Verbal and Writing 38, Quantitative 16. IELTS, TOEFL and Duolingo do not replace them. The 2025–2026 catalogue also lists an English score (IELTS 6.5, TOEFL 79, Duolingo 110): ask the university whether you need that as well."
+      },
+      "school_years": null,
+      "funds": null,
+      "docs": [
+        {
+          "type": "school_diploma",
+          "required": true,
+          "translate": [
+            "en"
+          ]
+        },
+        {
+          "type": "school_transcript",
+          "required": true,
+          "translate": [
+            "en"
+          ],
+          "note": {
+            "uz": "Inglizcha tarjima so'zma-so'z va tasdiqlangan bo'lishi kerak.",
+            "ru": "Перевод на английский должен быть дословным и заверенным.",
+            "en": "The English translation must be literal and certified."
+          }
+        },
+        {
+          "type": "language_cert",
+          "required": true,
+          "note": {
+            "uz": "Bu yerda SAT, ACT yoki CLT natijasi kerak.",
+            "ru": "Здесь нужен результат SAT, ACT или CLT.",
+            "en": "Here it means an SAT, ACT or CLT score."
+          }
+        },
+        {
+          "type": "passport",
+          "required": true,
+          "later": true,
+          "note": {
+            "uz": "Viza uchun.",
+            "ru": "Для визы.",
+            "en": "For the visa."
+          }
+        }
+      ],
+      "intakes": [
+        {
+          "term": "2027-08",
+          "open": "2026-08-01",
+          "close": "2027-03-01",
+          "docs_by": null,
+          "result": null,
+          "start": null,
+          "sure": false
+        }
+      ],
+      "result_weeks": null,
+      "method": "",
+      "apply_url": "https://www.usf.edu/admissions/international/admission-information/undergraduate/freshmen-how-to-apply.aspx",
+      "interview": "",
+      "scholarship": {
+        "uz": "Green and Gold Presidential Waiver: yiliga 11 000 dollargacha chegirma. Buning uchun to'liq ariza (to'lov, test natijasi va baholar bilan) 15-yanvargacha topshiriladi.",
+        "ru": "Green and Gold Presidential Waiver: скидка до 11 000 долларов в год. Для неё полную заявку (со сбором, результатом теста и оценками) подают до 15 января.",
+        "en": "Green and Gold Presidential Waiver: up to $11,000 off a year. It needs a complete application (with the fee, test score and transcripts) before 15 January."
+      },
+      "notes": {
+        "uz": "Bir kredit 670.42 dollar (2026–27, yig'imlari bilan), narx yiliga 30 kredit uchun hisoblangan; universitet bu summa o'zgarishi mumkin deydi. Qabuldan keyin 1-maygacha 200 dollar depozit to'lanadi, u qaytarilmaydi, birinchi semestr puliga qo'shiladi. Sanalar 2025–2026 yil katalogidan bir yilga surilgan: tekshiring.",
+        "ru": "Один кредит стоит 670.42 доллара (2026–27, со сборами), цена посчитана за 30 кредитов в год; университет пишет, что сумма может измениться. После зачисления до 1 мая вносят депозит 200 долларов: он не возвращается и идёт в счёт первого семестра. Даты взяты из каталога 2025–2026 и сдвинуты на год: проверьте.",
+        "en": "One credit costs $670.42 (2026–27, fees included) and the price is for 30 credits a year; the university says the amount may change. After admission a deposit of $200 is due by 1 May: it is not refunded and counts towards the first semester. The dates come from the 2025–2026 catalogue, moved by a year: check them."
+      },
+      "confidence": "official"
+    },
+    {
+      "code": "master-en",
+      "level": "master",
+      "name": {
+        "uz": "Magistratura (ingliz tilida)",
+        "ru": "Магистратура (на английском)",
+        "en": "Master's (in English)"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "business",
+        "engineering",
+        "science",
+        "social"
+      ],
+      "majors": [
+        "Economics",
+        "Electrical Engineering",
+        "Molecular Biosciences",
+        "Geosciences",
+        "Public Administration (MPA)",
+        "Urban and Regional Planning (MURP)"
+      ],
+      "tuition": null,
+      "months": null,
+      "fee": null,
+      "min_grade": 75,
+      "tests": [
+        {
+          "test": "ielts",
+          "min": 6.5
+        },
+        {
+          "test": "toefl",
+          "min": 79
+        },
+        {
+          "test": "duolingo",
+          "min": 110
+        }
+      ],
+      "tests_required": true,
+      "tests_note": {
+        "uz": "2026-yil 21-yanvardan keyin topshirilgan TOEFL yangi shkalada 4.5. Natija o'qish boshlanishidan ko'pi bilan 2 yil oldin olingan bo'lsin.",
+        "ru": "TOEFL, сданный после 21 января 2026 года, по новой шкале 4.5. Результат получен не раньше чем за 2 года до начала учёбы.",
+        "en": "TOEFL taken after 21 January 2026: 4.5 on the new scale. The score may be at most 2 years old when studies start."
+      },
+      "school_years": null,
+      "funds": null,
+      "docs": [],
+      "intakes": [],
+      "result_weeks": null,
+      "method": "",
+      "apply_url": "https://www.usf.edu/admissions/international/admission-information/graduate/requirements-and-deadlines.aspx",
+      "interview": "",
+      "scholarship": null,
+      "notes": {
+        "uz": "O'rtacha baho kamida 3.00 (Amerikaning 4 ballik tizimida); ba'zi yo'nalishlar ko'proq so'raydi. Ariza to'lovi, narx va 2027-yil muddatlarini universitet sahifasidan ko'ring.",
+        "ru": "Средний балл не ниже 3.00 (по американской 4-балльной шкале); некоторые программы требуют больше. Сбор за заявку, цену и сроки 2027 года смотрите на странице университета.",
+        "en": "An average of at least 3.00 (on the US 4-point scale); some programmes ask for more. See the university page for the application fee, the price and the 2027 deadlines."
+      },
+      "confidence": "official"
+    }
+  ]
+}

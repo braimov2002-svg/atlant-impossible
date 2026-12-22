@@ -14,6 +14,7 @@
     "en": "Private university in Seongnam, right next to Seoul. Medical majors are taught on a separate campus in Incheon."
   },
   "accept": {"high": false},
+  "flags": ["ieqas_degree", "ieqas_language"],
   "sources": [
     {
       "url": "https://www.gachon.ac.kr/bbs/intl/1948/156236/download.do",
@@ -21,9 +22,24 @@
       "official": true
     },
     {
+      "url": "https://www.gachon.ac.kr/bbs/intl/1948/156237/download.do",
+      "title": "2027 Spring Semester Undergraduate Admission Guideline for International Students",
+      "official": true
+    },
+    {
       "url": "https://www.gachon.ac.kr/bbs/intl/1948/125773/artclView.do",
       "title": "Notice: foreign undergraduate admission, March 2027",
       "official": true
+    },
+    {
+      "url": "https://www.immigration.go.kr/bbs/immigration/214/490761/download.do",
+      "title": "Ministries of Justice and Education, 12 February 2026: lists of certified universities (IEQAS, 2025 result) and of schools under stricter visa checks (교육국제화역량 인증대학)",
+      "official": true
+    },
+    {
+      "url": "https://www.visaforkorea-vt.com/upload/2025%EB%85%84%20%EA%B5%90%EC%9C%A1%EA%B5%AD%EC%A0%9C%ED%99%94%EC%97%AD%EB%9F%89%20%EC%9D%B8%EC%A6%9D%EB%8C%80%ED%95%99%20%EB%B0%8F%20%EB%B9%84%EC%9E%90%EC%8B%AC%EC%82%AC%20%EA%B0%95%ED%99%94%EB%8C%80%ED%95%99%20%EB%AA%85%EB%8B%A8_1.pdf",
+      "title": "The same 2025 lists as a short PDF, Korean visa application centre in Vietnam (2025년 교육국제화역량 인증대학 결과 명단)",
+      "official": false
     }
   ],
   "checked_at": "2026-12-22",
@@ -33,32 +49,32 @@
       "level": "bachelor",
       "name": {"uz": "Bakalavr, koreys tilida", "ru": "Бакалавриат на корейском языке", "en": "Bachelor's, Korean track"},
       "teach": ["ko"],
-      "fields": ["business", "it", "engineering", "health", "humanities", "social", "design"],
+      "fields": ["business", "it", "engineering", "science", "health", "humanities", "social", "hospitality", "design", "sport"],
       "tuition": {"min": 4373800, "max": 5718800, "currency": "KRW", "per": "semester", "year": 2027},
       "months": 48,
       "fee": {"amount": 150000, "currency": "KRW"},
       "min_grade": null,
       "tests": [{"test": "topik", "min": 3}],
-      "tests_required": true,
+      "tests_required": false,
       "tests_note": {
-        "uz": "TOPIK o'rniga: Gachon universitetining o'z koreys tili imtihoni, Sejong instituti sertifikati (Intermediate 1 va yuqori, onlayn kurs emas) yoki KIIP dasturining 3-darajasi. Tish gigiyenasi va tez tibbiy yordam yo'nalishlariga TOPIK 4 kerak.",
-        "ru": "Вместо TOPIK: собственный экзамен Гачона по корейскому, сертификат Института Седжон (Intermediate 1 и выше, не онлайн-курс) или 3-й уровень программы KIIP. Для гигиены полости рта и неотложной помощи нужен TOPIK 4.",
-        "en": "Instead of TOPIK: Gachon's own Korean test, a King Sejong Institute certificate (Intermediate 1 or higher, not an online course) or level 3 of the KIIP programme. Dental hygiene and emergency medical services need TOPIK 4."
+        "uz": "Asosiy talab TOPIK 3, lekin sertifikatsiz ham ariza bersa bo'ladi. TOPIK o'rniga bittasi yetadi: Gachonning o'z koreys tili imtihoni, Sejong instituti sertifikati (Intermediate 1 va yuqori, onlayn kurs emas) yoki Koreyadagi KIIP dasturining 3-darajasi. Biznes boshqaruvi, turizm, tish gigiyenasi, tez tibbiy yordam va yana ayrim yo'nalishlarga TOPIK 4 shart.",
+        "ru": "Основное требование — TOPIK 3, но подать заявление можно и без сертификата. Вместо TOPIK хватит одного: собственный экзамен Гачона по корейскому, сертификат Института Седжон (Intermediate 1 и выше, не онлайн-курс) или 3-й уровень программы KIIP в Корее. Для бизнес-администрирования, туризма, гигиены полости рта, неотложной помощи и ряда других направлений TOPIK 4 обязателен.",
+        "en": "The basic requirement is TOPIK 3, but you can apply without a certificate. One of these is enough instead of TOPIK: Gachon's own Korean test, a King Sejong Institute certificate (Intermediate 1 or higher, not an online course) or level 3 of the KIIP programme in Korea. Business administration, tourism, dental hygiene, emergency medical services and some other majors require TOPIK 4."
       },
       "school_years": null,
       "funds": {"amount": 20000000, "currency": "KRW"},
       "docs": [
-        {
-          "type": "bank_statement",
-          "required": true,
-          "original": true,
-          "later": true,
-          "note": {
-            "uz": "Faqat qabul qilinganlar topshiradi: kamida 20 mln von.",
-            "ru": "Сдают только зачисленные: минимум 20 млн вон.",
-            "en": "Only admitted students hand it in: at least 20 million won."
-          }
-        }
+        {"type": "application_form", "required": true, "original": true},
+        {"type": "motivation", "required": true, "original": true, "note": {"uz": "O'quv reja", "ru": "План учёбы", "en": "Study plan"}},
+        {"type": "consent_form", "required": true, "original": true},
+        {"type": "passport", "required": true},
+        {"type": "parents_passport", "required": true, "note": {"uz": "Pasport bo'lmasa, ID karta ham bo'ladi. U ingliz tilida bo'lmasa, notarial tasdiqlangan inglizcha tarjimasi kerak.", "ru": "Если паспорта нет, подойдёт ID-карта. Если она не на английском, нужен нотариально заверенный перевод на английский.", "en": "An ID card will do if there is no passport. If it is not in English, a notarised English translation is needed."}},
+        {"type": "birth_certificate", "required": true, "translate": ["en"], "note": {"uz": "Notarial tasdiqlangan inglizcha tarjima bilan. O'rniga oila tarkibi haqida ma'lumotnoma ham bo'ladi. Ota-ona ajrashgan, qayta turmush qurgan yoki vafot etgan bo'lsa, buni tasdiqlovchi hujjat ham kerak.", "ru": "С нотариально заверенным переводом на английский. Подойдёт и справка о составе семьи. Если родители в разводе, в новом браке или один из них умер, нужен и документ об этом.", "en": "With a notarised English translation. A family relation certificate will do instead. If the parents are divorced or remarried, or one has died, a document proving it is needed too."}},
+        {"type": "school_diploma", "required": true, "apostille": true, "translate": ["en"], "original": true, "note": {"uz": "Asli va bitta nusxasi, tarjimasi notarial tasdiqlangan. Apostil o'rniga Koreya konsulligi tasdig'i ham bo'ladi. Topshirilgan hujjatlar qaytarilmaydi.", "ru": "Оригинал и одна копия, перевод заверен нотариально. Вместо апостиля подойдёт подтверждение консульства Кореи. Сданные документы не возвращают.", "en": "The original and one copy, with a notarised translation. Confirmation by a Korean consulate will do instead of an apostille. Papers you hand in are not given back."}},
+        {"type": "school_transcript", "required": true, "apostille": true, "translate": ["en"], "original": true, "note": {"uz": "Asli va bitta nusxasi, tarjimasi notarial tasdiqlangan. Apostil o'rniga Koreya konsulligi tasdig'i ham bo'ladi.", "ru": "Оригинал и одна копия, перевод заверен нотариально. Вместо апостиля подойдёт подтверждение консульства Кореи.", "en": "The original and one copy, with a notarised translation. Confirmation by a Korean consulate will do instead of an apostille."}},
+        {"type": "language_cert", "required": false},
+        {"type": "other", "required": true, "note": {"uz": "Maktabingizning ruxsatnomasi (litsenziyasi) nusxasi. Notarial tasdiq kerak emas.", "ru": "Копия лицензии (разрешения) вашей школы. Нотариальное заверение не нужно.", "en": "A copy of your school's licence (permit). It does not need to be notarised."}},
+        {"type": "bank_statement", "required": true, "original": true, "later": true, "note": {"uz": "Faqat qabul qilinganlar topshiradi. Topshirishdan oldingi 30 kun ichida olingan bo'lishi kerak.", "ru": "Сдают только зачисленные. Справка выдана не раньше чем за 30 дней до подачи.", "en": "Only admitted students hand it in. It must be issued within the 30 days before you hand it in."}}
       ],
       "intakes": [
         {"term": "2027-03", "open": "2026-10-12", "close": "2026-10-23", "docs_by": "2026-10-28", "result": "2026-11-20", "start": null, "sure": true},
@@ -67,17 +83,17 @@
       ],
       "result_weeks": null,
       "method": "portal",
-      "apply_url": null,
+      "apply_url": "https://www.gachon.ac.kr/bbs/intl/1948/125773/artclView.do",
       "interview": "no",
       "scholarship": {
-        "uz": "Birinchi semestr uchun chegirma: TOPIK 6 — 90%, TOPIK 5 — 80%, TOPIK 4 — 60%, TOPIK 3 — 40%, TOPIK bo'lmasa 30%. Gachon til markazi yoki hamkor muassasa tavsiyasi bilan yana 10%. Keyin baholar va TOPIK darajasiga qarab.",
-        "ru": "Скидка на первый семестр: TOPIK 6 — 90 %, TOPIK 5 — 80 %, TOPIK 4 — 60 %, TOPIK 3 — 40 %, без TOPIK — 30 %. По рекомендации языкового центра Гачона или партнёра ещё 10 %. Дальше — по оценкам и уровню TOPIK.",
-        "en": "First-semester discount: TOPIK 6 90%, TOPIK 5 80%, TOPIK 4 60%, TOPIK 3 40%, no TOPIK 30%. A recommendation from Gachon's language centre or a partner adds 10%. Later it depends on grades and TOPIK level."
+        "uz": "Birinchi semestr uchun chegirma: TOPIK 6 — 90%, TOPIK 5 — 80%, TOPIK 4 — 60%, TOPIK 3 — 40%, TOPIK 3 dan past yoki yo'q bo'lsa 30%. Gachon til markazi yoki hamkor muassasa tavsiyasi bilan yana 10%. Keyin baholar va TOPIK darajasiga qarab. Kirgandan keyin bir yil ichida TOPIK 4 olganlarga 400 000 von beriladi.",
+        "ru": "Скидка на первый семестр: TOPIK 6 — 90 %, TOPIK 5 — 80 %, TOPIK 4 — 60 %, TOPIK 3 — 40 %, ниже 3 или без TOPIK — 30 %. По рекомендации языкового центра Гачона или партнёра ещё 10 %. Дальше — по оценкам и уровню TOPIK. Кто получит TOPIK 4 в первый год учёбы, получает 400 000 вон.",
+        "en": "First-semester discount: TOPIK 6: 90%, TOPIK 5: 80%, TOPIK 4: 60%, TOPIK 3: 40%, below 3 or no TOPIK 30%. A recommendation from Gachon's language centre or a partner adds 10%. Later it depends on grades and TOPIK level. Reaching TOPIK 4 in the first year brings 400,000 won."
       },
       "notes": {
-        "uz": "Mart uchun qabul uch bosqichda bo'ladi, oxirgisi 2027-yil 4-yanvarda yopiladi. Narx: gumanitar va ijtimoiy yo'nalishlar 4 373 800 von, tabiiy fanlar va sport 5 119 800 von, muhandislik 5 718 800 von.",
-        "ru": "Приём на март идёт в три этапа, последний закрывается 4 января 2027 года. Цена: гуманитарные и социальные направления 4 373 800 вон, естественные науки и спорт 5 119 800 вон, инженерия 5 718 800 вон.",
-        "en": "Admission for March has three rounds; the last one closes on 4 January 2027. Prices: humanities and social sciences 4,373,800 won, science and sports 5,119,800 won, engineering 5,718,800 won."
+        "uz": "Narx: gumanitar va ijtimoiy yo'nalishlar 4 373 800 von, tabiiy fanlar va sport 5 119 800 von, muhandislik 5 718 800 von. San'at va sport yo'nalishlarida ishlaringiz (portfolio) ham baholanadi. Oxirgi bosqich 2027-yil 4-yanvar soat 16:00 da (Toshkentda 12:00) yopiladi, qog'oz hujjatlar 6-yanvar soat 12:00 gacha (Toshkentda 8:00) yetib borishi kerak (pochta orqali yoki shaxsan). Bank ma'lumotnomasining aslini faqat qabul qilinganlar topshiradi: 20 mln von, Gachon til markazida D-4 viza bilan o'qiyotganlarga 10 mln. Talaba ham, ota-onasi ham Koreya fuqarosi bo'lmasligi shart.",
+        "ru": "Цена: гуманитарные и социальные направления 4 373 800 вон, естественные науки и спорт 5 119 800 вон, инженерия 5 718 800 вон. На искусстве и спорте оценивают и ваши работы (портфолио). Последний этап закрывается 4 января 2027 года в 16:00 (12:00 по Ташкенту), бумажные документы должны прийти до 6 января, 12:00 (8:00 по Ташкенту), почтой или лично. Оригинал справки из банка сдают только зачисленные: 20 млн вон, для тех, кто учится в языковом центре Гачона по визе D-4, 10 млн. Ни студент, ни родители не должны быть гражданами Кореи.",
+        "en": "Prices: humanities and social sciences 4,373,800 won, science and sports 5,119,800 won, engineering 5,718,800 won. Arts and sports majors also assess your work (portfolio). The last round closes on 4 January 2027 at 16:00 (12:00 in Tashkent); paper documents must arrive by 12:00 on 6 January (8:00 in Tashkent), by post or in person. Only admitted students hand in the original bank certificate: 20 million won, or 10 million for students of Gachon's language centre on a D-4 visa. Neither the student nor the parents may be Korean citizens."
       },
       "confidence": "official"
     },
@@ -86,28 +102,33 @@
       "level": "bachelor",
       "name": {"uz": "Bakalavr, ingliz tilida", "ru": "Бакалавриат на английском языке", "en": "Bachelor's, English track"},
       "teach": ["en"],
-      "fields": ["business"],
+      "fields": ["business", "it"],
+      "majors": ["Business Administration", "Computer Engineering"],
       "tuition": {"min": 4373800, "max": 5718800, "currency": "KRW", "per": "semester", "year": 2027},
       "months": 48,
       "fee": {"amount": 150000, "currency": "KRW"},
       "min_grade": null,
       "tests": [{"test": "ielts", "min": 5.5}, {"test": "toefl", "min": 59}, {"test": "cefr_en", "min": 4}],
       "tests_required": true,
-      "tests_note": null,
+      "tests_note": {
+        "uz": "Sertifikat shart. TOEFLning Home Edition va MyBest natijalari ham o'tadi. CEFR B2 uchun faqat Cambridge imtihonining rasmiy natijasi qabul qilinadi.",
+        "ru": "Сертификат обязателен. Подойдут и TOEFL Home Edition, и результат MyBest. Для CEFR B2 принимают только официальный результат экзамена Cambridge.",
+        "en": "A certificate is a must. TOEFL Home Edition and MyBest scores are accepted. For CEFR B2 only an official Cambridge exam result counts."
+      },
       "school_years": null,
       "funds": {"amount": 20000000, "currency": "KRW"},
       "docs": [
-        {
-          "type": "bank_statement",
-          "required": true,
-          "original": true,
-          "later": true,
-          "note": {
-            "uz": "Faqat qabul qilinganlar topshiradi: kamida 20 mln von.",
-            "ru": "Сдают только зачисленные: минимум 20 млн вон.",
-            "en": "Only admitted students hand it in: at least 20 million won."
-          }
-        }
+        {"type": "application_form", "required": true, "original": true},
+        {"type": "motivation", "required": true, "original": true, "note": {"uz": "O'quv reja", "ru": "План учёбы", "en": "Study plan"}},
+        {"type": "consent_form", "required": true, "original": true},
+        {"type": "passport", "required": true},
+        {"type": "parents_passport", "required": true, "note": {"uz": "Pasport bo'lmasa, ID karta ham bo'ladi. U ingliz tilida bo'lmasa, notarial tasdiqlangan inglizcha tarjimasi kerak.", "ru": "Если паспорта нет, подойдёт ID-карта. Если она не на английском, нужен нотариально заверенный перевод на английский.", "en": "An ID card will do if there is no passport. If it is not in English, a notarised English translation is needed."}},
+        {"type": "birth_certificate", "required": true, "translate": ["en"], "note": {"uz": "Notarial tasdiqlangan inglizcha tarjima bilan. O'rniga oila tarkibi haqida ma'lumotnoma ham bo'ladi. Ota-ona ajrashgan, qayta turmush qurgan yoki vafot etgan bo'lsa, buni tasdiqlovchi hujjat ham kerak.", "ru": "С нотариально заверенным переводом на английский. Подойдёт и справка о составе семьи. Если родители в разводе, в новом браке или один из них умер, нужен и документ об этом.", "en": "With a notarised English translation. A family relation certificate will do instead. If the parents are divorced or remarried, or one has died, a document proving it is needed too."}},
+        {"type": "school_diploma", "required": true, "apostille": true, "translate": ["en"], "original": true, "note": {"uz": "Asli va bitta nusxasi, tarjimasi notarial tasdiqlangan. Apostil o'rniga Koreya konsulligi tasdig'i ham bo'ladi. Topshirilgan hujjatlar qaytarilmaydi.", "ru": "Оригинал и одна копия, перевод заверен нотариально. Вместо апостиля подойдёт подтверждение консульства Кореи. Сданные документы не возвращают.", "en": "The original and one copy, with a notarised translation. Confirmation by a Korean consulate will do instead of an apostille. Papers you hand in are not given back."}},
+        {"type": "school_transcript", "required": true, "apostille": true, "translate": ["en"], "original": true, "note": {"uz": "Asli va bitta nusxasi, tarjimasi notarial tasdiqlangan. Apostil o'rniga Koreya konsulligi tasdig'i ham bo'ladi.", "ru": "Оригинал и одна копия, перевод заверен нотариально. Вместо апостиля подойдёт подтверждение консульства Кореи.", "en": "The original and one copy, with a notarised translation. Confirmation by a Korean consulate will do instead of an apostille."}},
+        {"type": "language_cert", "required": true},
+        {"type": "other", "required": true, "note": {"uz": "Maktabingizning ruxsatnomasi (litsenziyasi) nusxasi. Notarial tasdiq kerak emas.", "ru": "Копия лицензии (разрешения) вашей школы. Нотариальное заверение не нужно.", "en": "A copy of your school's licence (permit). It does not need to be notarised."}},
+        {"type": "bank_statement", "required": true, "original": true, "later": true, "note": {"uz": "Faqat qabul qilinganlar topshiradi. Topshirishdan oldingi 30 kun ichida olingan bo'lishi kerak.", "ru": "Сдают только зачисленные. Справка выдана не раньше чем за 30 дней до подачи.", "en": "Only admitted students hand it in. It must be issued within the 30 days before you hand it in."}}
       ],
       "intakes": [
         {"term": "2027-03", "open": "2026-10-12", "close": "2026-10-23", "docs_by": "2026-10-28", "result": "2026-11-20", "start": null, "sure": true},
@@ -116,10 +137,18 @@
       ],
       "result_weeks": null,
       "method": "portal",
-      "apply_url": null,
+      "apply_url": "https://www.gachon.ac.kr/bbs/intl/1948/125773/artclView.do",
       "interview": "no",
-      "scholarship": null,
-      "notes": null,
+      "scholarship": {
+        "uz": "Birinchi semestr uchun chegirma IELTS, TOEFL yoki CEFR natijasiga qarab 70, 40 yoki 30%. Gachon til markazi yoki hamkor muassasa tavsiyasi bilan yana 10%.",
+        "ru": "Скидка на первый семестр 70, 40 или 30 % — зависит от результата IELTS, TOEFL или CEFR. По рекомендации языкового центра Гачона или партнёра ещё 10 %.",
+        "en": "First-semester discount of 70, 40 or 30%, depending on the IELTS, TOEFL or CEFR result. A recommendation from Gachon's language centre or a partner adds 10%."
+      },
+      "notes": {
+        "uz": "Ingliz tilida ikki yo'nalish bor: biznes boshqaruvi va kompyuter muhandisligi. Birinchi semestrda koreys tili ham o'qiladi (15 kreditgacha). Narx: ijtimoiy fanlar 4 373 800 von, muhandislik 5 718 800 von. Oxirgi bosqich 2027-yil 4-yanvar soat 16:00 da (Toshkentda 12:00) yopiladi, qog'oz hujjatlar 6-yanvar soat 12:00 gacha (Toshkentda 8:00) yetib borishi kerak (pochta orqali yoki shaxsan). Bank ma'lumotnomasining aslini faqat qabul qilinganlar topshiradi: 20 mln von, Gachon til markazida D-4 viza bilan o'qiyotganlarga 10 mln. Talaba ham, ota-onasi ham Koreya fuqarosi bo'lmasligi shart.",
+        "ru": "На английском два направления: бизнес-администрирование и компьютерная инженерия. В первом семестре изучают и корейский (до 15 кредитов). Цена: социальные направления 4 373 800 вон, инженерия 5 718 800 вон. Последний этап закрывается 4 января 2027 года в 16:00 (12:00 по Ташкенту), бумажные документы должны прийти до 6 января, 12:00 (8:00 по Ташкенту), почтой или лично. Оригинал справки из банка сдают только зачисленные: 20 млн вон, для тех, кто учится в языковом центре Гачона по визе D-4, 10 млн. Ни студент, ни родители не должны быть гражданами Кореи.",
+        "en": "Two majors are taught in English: Business Administration and Computer Engineering. In the first semester you also study Korean (up to 15 credits). Prices: social sciences 4,373,800 won, engineering 5,718,800 won. The last round closes on 4 January 2027 at 16:00 (12:00 in Tashkent); paper documents must arrive by 12:00 on 6 January (8:00 in Tashkent), by post or in person. Only admitted students hand in the original bank certificate: 20 million won, or 10 million for students of Gachon's language centre on a D-4 visa. Neither the student nor the parents may be Korean citizens."
+      },
       "confidence": "official"
     }
   ]

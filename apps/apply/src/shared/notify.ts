@@ -20,6 +20,8 @@ export interface NoticeParams {
   student?: string;
   text?: string;
   count?: number;
+  /** Start of studies, 'YYYY-MM'. */
+  term?: string;
 }
 
 const MONTHS: Record<Lang, string[]> = {
@@ -57,7 +59,7 @@ export const ruCount = (n: number, one: string, few: string, many: string) => {
 export const daysText = (n: number, lang: Lang) =>
   lang === 'uz' ? `${n} kun` : lang === 'ru' ? `${n} ${ruCount(n, 'день', 'дня', 'дней')}` : `${n} ${n === 1 ? 'day' : 'days'}`;
 
-type Line = (p: Required<NoticeParams> & { docName: string; dateText: string; daysText: string; statusText: string; atText: string }) => string;
+type Line = (p: Required<NoticeParams> & { docName: string; dateText: string; daysText: string; statusText: string; atText: string; termText: string }) => string;
 type Texts = { title: readonly [Line, Line, Line]; body: readonly [Line, Line, Line] };
 const t = (uz: Line, ru: Line, en: Line) => [uz, ru, en] as const;
 
@@ -110,6 +112,14 @@ const TEXTS = {
       (p) => `Arizani bizga ${p.dateText} kunigacha yuboring, shunda universitetga vaqtida topshiramiz.`,
       (p) => `Отправьте нам заявку до ${p.dateText}, чтобы мы успели подать её в университет.`,
       (p) => `Send us the application by ${p.dateText} so that we can submit it in time.`,
+    ),
+  },
+  intake: {
+    title: t((p) => `${p.uni}: keyingi qabul`, (p) => `${p.uni}: следующий набор`, (p) => `${p.uni}: the next intake`),
+    body: t(
+      (p) => `Arizangiz ${p.termText} oyida boshlanadigan o'qishga o'tkazildi. ${p.date ? `Uni bizga ${p.dateText} kunigacha yuboring.` : "Qabul muddati hali e'lon qilinmagan, hujjatlarni tayyorlab turing."}`,
+      (p) => `Заявка перенесена на набор с началом учёбы: ${p.termText}. ${p.date ? `Отправьте её нам до ${p.dateText}.` : 'Срок приёма ещё не объявлен, пока готовьте документы.'}`,
+      (p) => `Your application now aims for studies starting in ${p.termText}. ${p.date ? `Send it to us by ${p.dateText}.` : 'The closing day is not announced yet; get your documents ready meanwhile.'}`,
     ),
   },
   interview: {
@@ -185,13 +195,14 @@ export function momentText(at: string | null | undefined, lang: Lang, today = ''
 export function noticeText(kind: NoticeKind, params: NoticeParams, lang: Lang): { title: string; body: string } {
   const i = LANGS.indexOf(lang);
   const p = {
-    uni: '', note: '', reason: '', date: '', days: 0, at: '', place: '', subject: '', name: '', student: '', text: '', count: 0, ...params,
+    uni: '', note: '', reason: '', date: '', days: 0, at: '', place: '', subject: '', name: '', student: '', text: '', count: 0, term: '', ...params,
     status: params.status ?? 'draft', doc: params.doc ?? 'other',
     docName: nameOf(DOC_TYPES[params.doc ?? 'other'].names, lang),
     dateText: dayText(params.date, lang),
     daysText: daysText(params.days ?? 0, lang),
     statusText: nameOf(STATUSES[params.status ?? 'draft'], lang),
     atText: momentText(params.at, lang),
+    termText: dayText(params.term, lang),
   };
   const set = TEXTS[kind];
   const out = { title: set.title[i](p), body: set.body[i](p) };

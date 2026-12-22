@@ -1,0 +1,189 @@
+{
+  "slug": "thompson-rivers",
+  "name": "Thompson Rivers University",
+  "country": "CA",
+  "city": "Kamloops",
+  "kind": "public",
+  "website": "https://www.tru.ca",
+  "aliases": [
+    "tru",
+    "thompson rivers",
+    "tompson rivers",
+    "tompson rivers universiteti",
+    "томпсон риверс",
+    "университет томпсон риверс",
+    "томпсон риверс университети",
+    "тру",
+    "kamloops",
+    "kamlups",
+    "камлупс"
+  ],
+  "qs_rank": null,
+  "about": {
+    "uz": "Britaniya Kolumbiyasi provinsiyasining Kamlups shahridagi davlat universiteti.",
+    "ru": "Государственный университет в Камлупсе, провинция Британская Колумбия.",
+    "en": "A public university in Kamloops, British Columbia."
+  },
+  "accept": {
+    "high": false
+  },
+  "sources": [
+    {
+      "url": "https://www.tru.ca/truworld/future-students/fees.html",
+      "title": "International Student Tuition Fees 2026/27",
+      "official": true
+    },
+    {
+      "url": "https://www.tru.ca/__shared/assets/tru-world-viewbook63990.pdf",
+      "title": "International Viewbook 2026-27 (PDF)",
+      "official": true
+    },
+    {
+      "url": "https://www.tru.ca/__shared/assets/TRU_Viewbook_2026-2735817.pdf",
+      "title": "Viewbook 2026-27 (PDF): English requirement",
+      "official": true
+    },
+    {
+      "url": "https://www.tru.ca/__shared/assets/2026-27_Academic_Calendar__September_66075.pdf",
+      "title": "Academic Calendar 2026-2027 (PDF)",
+      "official": true
+    },
+    {
+      "url": "https://www.tru.ca/future/admissions/international/application-instructions.html",
+      "title": "International Student Application Instructions for Undergraduate Programs",
+      "official": true
+    },
+    {
+      "url": "https://www.tru.ca/future/admissions/international/application-deadlines.html",
+      "title": "International Student Application Deadlines",
+      "official": true
+    },
+    {
+      "url": "https://www.tru.ca/__shared/assets/Academic_Calendar_2026-2027_May65315.pdf",
+      "title": "Academic Calendar 2026-2027, May 2026 (PDF): PTE score",
+      "official": true
+    },
+    {
+      "url": "https://www.tru.ca/__shared/assets/ed01-05673.pdf",
+      "title": "Student Admission Policy ED 01-0 (PDF): TOEFL score",
+      "official": true
+    },
+    {
+      "url": "https://www.tru.ca/__shared/assets/Introduction_to_TRU55704.pdf",
+      "title": "International Recruitment 2024/2025 (PDF): Duolingo bands",
+      "official": true
+    },
+    {
+      "url": "https://www.tru.ca/truworld/future-students/programs.html",
+      "title": "Programs for International Students",
+      "official": true
+    },
+    {
+      "url": "https://www.tru.ca/__shared/assets/TRU_World_Quick_Guide_PA_202560110.pdf",
+      "title": "International Quick Guide 2025 (PDF)",
+      "official": true
+    },
+    {
+      "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/get-documents/financial-support.html",
+      "title": "Government of Canada: Study permit, proof of financial support",
+      "official": true
+    }
+  ],
+  "checked_at": "2026-12-22",
+  "programs": [
+    {
+      "code": "bachelor-en",
+      "level": "bachelor",
+      "name": {
+        "uz": "Bakalavr (ingliz tilida)",
+        "ru": "Бакалавриат (на английском)",
+        "en": "Bachelor's (in English)"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "business",
+        "it",
+        "engineering",
+        "science",
+        "humanities",
+        "social"
+      ],
+      "majors": [
+        "Business Administration (BBA)",
+        "Computing Science",
+        "Data Science",
+        "Software Engineering (B.Eng.)",
+        "Biology",
+        "Chemical Biology",
+        "Chemistry",
+        "Physics",
+        "English",
+        "History",
+        "Psychology"
+      ],
+      "tuition": {
+        "min": 26250,
+        "max": 26250,
+        "currency": "CAD",
+        "per": "year",
+        "year": 2026
+      },
+      "months": null,
+      "fee": {
+        "amount": 100,
+        "currency": "CAD"
+      },
+      "min_grade": null,
+      "tests": [
+        {
+          "test": "ielts",
+          "min": 6.5
+        },
+        {
+          "test": "toefl",
+          "min": 88
+        },
+        {
+          "test": "pte",
+          "min": 58
+        }
+      ],
+      "tests_required": null,
+      "tests_note": {
+        "uz": "Eng past bo'lim: IELTSda 6.0, TOEFLda 20, PTEda 55. TOEFL 88 eski shkalada, yangi shkala bo'yicha ball topilmadi. Duolingo uchun 2024/25 broshyurasida 125 dan deyilgan. Sertifikat bo'lmasa, TRUning o'z testi (English Placement Test) va ingliz tili kursi (EAP) bor.",
+        "ru": "Минимум за каждую часть: IELTS 6.0, TOEFL 20, PTE 55. TOEFL 88 — по старой шкале, балл по новой мы не нашли. Для Duolingo в брошюре 2024/25 указано от 125. Если сертификата нет, у TRU есть свой тест (English Placement Test) и курс английского (EAP).",
+        "en": "Lowest score per part: IELTS 6.0, TOEFL 20, PTE 55. TOEFL 88 is on the old scale; we found no score for the new one. For Duolingo the 2024/25 brochure says 125 or more. Without a certificate there is a test at TRU (English Placement Test) and an English course (EAP)."
+      },
+      "school_years": null,
+      "funds": {
+        "amount": 23448,
+        "currency": "CAD"
+      },
+      "docs": [],
+      "intakes": [
+        {
+          "term": "2027-09",
+          "open": "2026-10-01",
+          "close": "2027-05-01",
+          "docs_by": null,
+          "result": null,
+          "start": null,
+          "sure": false
+        }
+      ],
+      "result_weeks": null,
+      "method": "",
+      "apply_url": "https://www.tru.ca/future/admissions/international.html",
+      "interview": "",
+      "scholarship": null,
+      "notes": {
+        "uz": "Bir kredit 875 Kanada dollari (2026/27), narx yiliga 30 kredit hisobida. Ingliz tili fanidan 12-sinf darajasida 73% yoki unga teng baho kerak. Arts yo'nalishlari sentabr, yanvar va mayda, BBA sentabr va yanvarda, Software Engineering (5 yil, tanlov bilan) faqat sentabrda boshlanadi. Topshirish muddatlari eski sahifadan olingan, ba'zi yo'nalishlarda qabul ertaroq yopiladi: sanani tekshiring. O'qish ruxsatnomasi (study permit) uchun o'qish va yo'l pulidan tashqari yashashga 23 448 Kanada dollari ko'rsatiladi. O'zbek attestati bo'yicha alohida qoida topilmadi: universitetdan so'rang.",
+        "ru": "Один кредит — 875 канадских долларов (2026/27), цена посчитана за 30 кредитов в год. По английскому нужно 73% на уровне 12 класса или равная оценка. Программы Arts начинаются в сентябре, январе и мае, BBA — в сентябре и январе, Software Engineering (5 лет, по конкурсу) — только в сентябре. Сроки подачи взяты со старой страницы, на некоторых программах приём закрывают раньше: проверьте дату. Для разрешения на учёбу (study permit) кроме денег на обучение и дорогу показывают 23 448 канадских долларов на жизнь. Отдельного правила для узбекского аттестата мы не нашли: уточните в университете.",
+        "en": "One credit costs CAD 875 (2026/27); the price is for 30 credits a year. You need 73% in grade 12 English or the equivalent. Arts programmes start in September, January and May, the BBA in September and January, Software Engineering (5 years, competitive entry) only in September. The deadlines come from an old page and some programmes close earlier: check the date. For the study permit you show CAD 23,448 for living, on top of the money for tuition and travel. We found no separate rule for the Uzbek certificate: ask the university."
+      },
+      "confidence": "official"
+    }
+  ]
+}

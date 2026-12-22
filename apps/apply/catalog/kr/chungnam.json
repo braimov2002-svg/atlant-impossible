@@ -1,0 +1,135 @@
+{
+  "slug": "chungnam",
+  "name": "Chungnam National University",
+  "name_local": "충남대학교",
+  "country": "KR",
+  "city": "Daejeon",
+  "kind": "public",
+  "website": "https://www.cnu.ac.kr/",
+  "aliases": [
+    "chungnam",
+    "chungnam national university",
+    "chungnam milliy universiteti",
+    "cnu",
+    "chunnam",
+    "chungnam universiteti",
+    "чхуннам",
+    "чуннам",
+    "чунгнам",
+    "университет чхуннам",
+    "충남",
+    "충남대",
+    "충남대학교"
+  ],
+  "qs_rank": null,
+  "about": {
+    "uz": "Daejeon shahridagi yirik davlat universiteti.",
+    "ru": "Крупный государственный университет в городе Тэджон.",
+    "en": "Large national university in Daejeon."
+  },
+  "accept": {"high": false},
+  "sources": [
+    {
+      "url": "https://plus.cnu.ac.kr/html/en/sub03/sub03_0303.html",
+      "title": "Undergraduate Admission (English site, no year given)",
+      "official": true
+    },
+    {
+      "url": "https://ipsi.cnu.ac.kr/html/uadm/",
+      "title": "Admissions office: 2027 Spring Admission guideline for international students (2027학년도 전기 학부 외국인입학전형)",
+      "official": true
+    },
+    {"url": "https://plus.cnu.ac.kr/html/en/sub01/sub01_010401.html", "title": "About CNU: colleges (English site)", "official": true},
+    {"url": "https://dream.cnu.ac.kr/eng/contents/curriculum.php", "title": "Korean language course: 2027 schedule", "official": true},
+    {"url": "https://dream.cnu.ac.kr/cha/contents/sub201.php", "title": "Korean language course: fees (正规课程, no year given)", "official": true},
+    {"url": "https://dream.cnu.ac.kr/contents/kor_01.php", "title": "Korean language course: how to apply (교육과정)", "official": true}
+  ],
+  "checked_at": "2026-12-22",
+  "programs": [
+    {
+      "code": "bachelor-ko",
+      "level": "bachelor",
+      "name": {"uz": "Bakalavr", "ru": "Бакалавриат", "en": "Bachelor's"},
+      "teach": ["ko"],
+      "fields": ["business", "engineering", "science", "humanities", "social", "agriculture", "design"],
+      "tuition": null,
+      "months": 48,
+      "fee": null,
+      "min_grade": null,
+      "tests": [
+        {"test": "topik", "min": 3},
+        {"test": "ielts", "min": 5.5},
+        {"test": "toefl", "min": 71},
+        {"test": "toeic", "min": 700},
+        {"test": "teps", "min": 327}
+      ],
+      "tests_required": true,
+      "tests_note": null,
+      "school_years": null,
+      "funds": null,
+      "docs": [
+        {"type": "application_form", "required": true},
+        {"type": "passport", "required": true},
+        {"type": "school_diploma", "required": true},
+        {"type": "school_transcript", "required": true},
+        {
+          "type": "motivation",
+          "required": true,
+          "note": {"uz": "O'qishdan maqsadingiz haqida insho", "ru": "Эссе о ваших целях в учёбе", "en": "An essay on your study objective"}
+        },
+        {"type": "family_certificate", "required": true},
+        {
+          "type": "language_cert",
+          "required": true,
+          "note": {"uz": "TOPIK yoki ingliz tili sertifikati", "ru": "TOPIK или сертификат по английскому", "en": "TOPIK or an English certificate"}
+        }
+      ],
+      "intakes": [{"term": "2027-03", "open": null, "close": "2026-11-30", "docs_by": null, "result": null, "start": null, "sure": false}],
+      "result_weeks": null,
+      "method": "portal",
+      "apply_url": "https://plus.cnu.ac.kr/html/en/sub03/sub03_0303.html",
+      "interview": "yes",
+      "scholarship": null,
+      "notes": {
+        "uz": "Ma'lumotlar universitetning inglizcha sahifasidan olingan, unda yil ko'rsatilmagan. 2027-yil mart qabuli qo'llanmasi ipsi.cnu.ac.kr saytida chiqqan: aniq sanalar, narx va hujjatlarni o'sha yerdan yoki okcnu@cnu.ac.kr orqali bilib oling. Odatda mart uchun arizalar noyabr oxirigacha olinadi, suhbat dekabr o'rtasida, javob yanvar boshida bo'ladi.",
+        "ru": "Данные с английской страницы университета, год на ней не указан. Руководство на март 2027 года опубликовано на ipsi.cnu.ac.kr: точные даты, цену и документы узнайте там или по адресу okcnu@cnu.ac.kr. Обычно на март заявления принимают до конца ноября, собеседование проходит в середине декабря, ответ приходит в начале января.",
+        "en": "Taken from the university's English page, which gives no year. The guide for March 2027 is published at ipsi.cnu.ac.kr: find the exact dates, price and documents there or ask at okcnu@cnu.ac.kr. For March, applications are usually taken until the end of November, the interview is in mid-December and the answer comes in early January."
+      },
+      "confidence": "secondary"
+    },
+    {
+      "code": "language",
+      "level": "language",
+      "name": {"uz": "Koreys tili kursi", "ru": "Курс корейского языка", "en": "Korean language course"},
+      "teach": ["ko"],
+      "fields": [],
+      "tuition": {"min": 1400000, "max": 1400000, "currency": "KRW", "per": "term"},
+      "months": 2.5,
+      "fee": {"amount": 70000, "currency": "KRW"},
+      "min_grade": null,
+      "tests": [],
+      "tests_required": false,
+      "tests_note": null,
+      "school_years": null,
+      "funds": null,
+      "docs": [],
+      "intakes": [
+        {"term": "2027-03", "open": "2026-11-16", "close": "2026-12-11", "docs_by": null, "result": null, "start": "2027-03-02", "sure": true},
+        {"term": "2027-05", "open": "2027-02-15", "close": "2027-03-12", "docs_by": null, "result": null, "start": "2027-05-31", "sure": true},
+        {"term": "2027-08", "open": "2027-05-17", "close": "2027-06-11", "docs_by": null, "result": null, "start": "2027-08-30", "sure": true},
+        {"term": "2027-11", "open": "2027-08-17", "close": "2027-09-10", "docs_by": null, "result": null, "start": "2027-11-29", "sure": true}
+      ],
+      "result_weeks": null,
+      "method": "post",
+      "apply_url": "https://dream.cnu.ac.kr/eng/contents/curriculum.php",
+      "interview": "",
+      "scholarship": null,
+      "notes": {
+        "uz": "Yiliga 4 ta kurs bor, har biri 10 hafta. Sanalar xitoy tilida gaplashmaydigan davlatlar uchun, ular o'zgarishi mumkin. Hujjatlar pochta orqali yoki shaxsan topshiriladi, emailda qabul qilinmaydi. Kurs narxi va ariza to'lovi yili ko'rsatilmagan rasmiy sahifadan olingan; ariza to'lovi qaytarilmaydi. Ikki kishilik yotoqxona bir kursga 1 400 000 von, sug'urta 7 oyga 150 000 von.",
+        "ru": "В году 4 курса, каждый по 10 недель. Сроки указаны для стран, где не говорят по-китайски, они могут измениться. Документы отправляют почтой или приносят лично, по email их не принимают. Цена курса и сбор за заявление взяты с официальной страницы, где не указан год; сбор не возвращают. Двухместная комната в общежитии стоит 1 400 000 вон за курс, страховка — 150 000 вон за 7 месяцев.",
+        "en": "There are 4 courses a year, 10 weeks each. The dates are for countries where Chinese is not spoken and may change. Papers are sent by post or handed in, not by email. The course price and the application fee come from an official page that gives no year; the fee is not returned. A double room in the dormitory costs 1,400,000 won per course, insurance 150,000 won for 7 months."
+      },
+      "confidence": "official"
+    }
+  ]
+}

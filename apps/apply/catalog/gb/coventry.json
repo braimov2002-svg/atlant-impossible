@@ -19,9 +19,9 @@
   ],
   "qs_rank": null,
   "about": {
-    "uz": "Angliyaning Coventry shahridagi davlat universiteti. Muhandislik, biznes, IT va sun'iy intellekt yo'nalishlari bor.",
-    "ru": "Государственный университет в английском городе Ковентри. Есть инженерия, бизнес, IT и искусственный интеллект.",
-    "en": "A public university in the city of Coventry, England. It teaches engineering, business, IT and artificial intelligence."
+    "uz": "Angliyaning Coventry shahridagi universitet. Qurilish muhandisligi, buxgalteriya va sun'iy intellekt yo'nalishlari bor.",
+    "ru": "Университет в английском городе Ковентри. Среди программ: гражданское строительство, бухгалтерия и искусственный интеллект.",
+    "en": "A university in the city of Coventry, England. Its courses include civil engineering, accounting and artificial intelligence."
   },
   "accept": {
     "high": false,
@@ -52,6 +52,26 @@
       "url": "https://www.gov.uk/student-visa/money",
       "title": "GOV.UK: Student visa - Money you need",
       "official": true
+    },
+    {
+      "url": "https://www.coventry.ac.uk/course-structure/ug/eec/civil-engineering-bsc/",
+      "title": "Coventry University: Civil Engineering BSc (Hons)",
+      "official": true
+    },
+    {
+      "url": "https://www.coventry.ac.uk/course-structure/ug/top-up/accounting-and-finance-for-international-business-bsc-top-up/",
+      "title": "Coventry University: Accounting and Finance for International Business BSc (top-up)",
+      "official": true
+    },
+    {
+      "url": "https://www.coventry.ac.uk/course-structure/pg/ees/artificial-intelligence-human-factors-msc/",
+      "title": "Coventry University: MSc Artificial Intelligence and Human Factors",
+      "official": true
+    },
+    {
+      "url": "https://www.coventry.ac.uk/course-structure/pg/ees/power-electronics-and-energy-systems-msc/",
+      "title": "Coventry University: Power Electronics and Energy Systems MSc",
+      "official": true
     }
   ],
   "checked_at": "2026-12-22",
@@ -80,20 +100,7 @@
         "amount": 10827,
         "currency": "GBP"
       },
-      "docs": [
-        {
-          "type": "passport",
-          "required": true
-        },
-        {
-          "type": "school_diploma",
-          "required": true
-        },
-        {
-          "type": "school_transcript",
-          "required": true
-        }
-      ],
+      "docs": [],
       "intakes": [],
       "result_weeks": null,
       "method": "",
@@ -101,11 +108,11 @@
       "interview": "",
       "scholarship": null,
       "notes": {
-        "uz": "O'zbek maktab attestati ijobiy baholar bilan yetadi. Baholari yaxshi bo'lganlar uchun International Year One (1-kurs o'rnini bosadigan yil) ham bor. Talaba vizasi uchun Londondan tashqarida oyiga 1 203 funt, 9 oygacha (10 827 funt) va o'qish haqining to'lanmagan qismi hisobda ketma-ket 28 kun turishi kerak.",
-        "ru": "Достаточно узбекского школьного аттестата с положительными оценками. Для тех, у кого хорошие оценки, есть International Year One (заменяет 1 курс). Для студенческой визы вне Лондона на счёте 28 дней подряд должны лежать 1 203 фунтов в месяц, до 9 месяцев (10 827 фунтов), и неоплаченная часть обучения.",
-        "en": "The Uzbek school certificate with pass grades is enough. Applicants with good grades can also take the International Year One, which replaces year 1. For the student visa outside London you must hold 1,203 pounds a month for up to 9 months (10,827 pounds), plus any unpaid tuition, for 28 days in a row."
+        "uz": "O'zbek maktab attestati ijobiy baholar bilan yetadi. Baholari yaxshi bo'lganlar International Year One dasturiga ham kira oladi. Viza uchun Londondan tashqarida oyiga 1 203 funt, 9 oygacha (10 827 funt), va to'lanmagan o'qish haqi hisobda ketma-ket 28 kun turishi kerak. gov.uk sahifalarida summa har xil, tekshiring.",
+        "ru": "Достаточно узбекского школьного аттестата с положительными оценками. С хорошими оценками можно и на International Year One. Для визы вне Лондона 28 дней подряд на счёте должны лежать 1 203 фунта в месяц, до 9 месяцев (10 827 фунтов), и неоплаченная учёба. На страницах gov.uk суммы разные, проверьте.",
+        "en": "The Uzbek school certificate with pass grades is enough. With good grades you can also take the International Year One. For the visa outside London, hold 1,203 pounds a month for up to 9 months (10,827 pounds) plus unpaid tuition for 28 days in a row. Gov.uk pages give different amounts, so check."
       },
-      "confidence": "official"
+      "confidence": "secondary"
     },
     {
       "code": "bachelor-en",
@@ -120,47 +127,26 @@
       ],
       "fields": [
         "engineering",
-        "business",
-        "it"
+        "business"
       ],
       "majors": [
-        "Civil Engineering BSc (Hons)"
+        "Civil Engineering BSc (Hons)",
+        "Accounting and Finance for International Business BSc (top-up)"
       ],
       "tuition": null,
       "months": null,
       "fee": null,
-      "min_grade": 90,
+      "min_grade": 87.5,
       "tests": [],
       "tests_required": null,
       "tests_note": null,
+      "school_rule": "foundation",
       "school_years": null,
       "funds": {
         "amount": 10827,
         "currency": "GBP"
       },
-      "docs": [
-        {
-          "type": "passport",
-          "required": true
-        },
-        {
-          "type": "school_diploma",
-          "required": true
-        },
-        {
-          "type": "school_transcript",
-          "required": true
-        },
-        {
-          "type": "other",
-          "required": true,
-          "note": {
-            "uz": "Tan olingan foundation dasturini tugatganlik hujjati.",
-            "ru": "Документ об окончании признанной программы foundation.",
-            "en": "Proof that you completed a recognised foundation programme."
-          }
-        }
-      ],
+      "docs": [],
       "intakes": [
         {
           "term": "2027-09",
@@ -175,11 +161,11 @@
       "interview": "",
       "scholarship": null,
       "notes": {
-        "uz": "1-kursga o'rta maxsus ta'lim diplomi (shahodatnoma) o'rtacha 5 dan 4.5 (90%), asosiy fanlardan kamida 4 baho va tan olingan foundation dasturi kerak. Universitetda 2–3 yil o'qiganlar 2-kursga yoki so'nggi kursga (top-up) qabul qilinishi mumkin. Depozit 8 000 funt. Ariza UCAS orqali: 2027 yil 13-yanvargacha topshirilganlar teng ko'riladi, oxirgi kun 30-iyun. Talaba vizasi uchun Londondan tashqarida oyiga 1 203 funt, 9 oygacha (10 827 funt) va o'qish haqining to'lanmagan qismi hisobda ketma-ket 28 kun turishi kerak.",
-        "ru": "На 1 курс нужен диплом о среднем специальном образовании (шаходатнома) со средним баллом 4.5 из 5 (90 %), не ниже 4 по профильным предметам и признанная программа foundation. Проучившихся в вузе 2–3 года могут взять на 2 курс или на последний (top-up). Депозит 8 000 фунтов. Заявка через UCAS: поданные до 13 января 2027 года рассматривают на равных, последний день 30 июня. Для студенческой визы вне Лондона на счёте 28 дней подряд должны лежать 1 203 фунтов в месяц, до 9 месяцев (10 827 фунтов), и неоплаченная часть обучения.",
-        "en": "Year 1 needs the diploma of specialised secondary education (shahodatnoma) with an average of 4.5 out of 5 (90%), at least 4 in key subjects, and a recognised foundation programme. With 2 or 3 years of university you may enter year 2 or the final year (top-up). The deposit is 8,000 pounds. Apply through UCAS: those sent by 13 January 2027 are considered equally; the last day is 30 June. For the student visa outside London you must hold 1,203 pounds a month for up to 9 months (10,827 pounds), plus any unpaid tuition, for 28 days in a row."
+        "uz": "1-kursga o'rta maxsus ta'lim diplomi (shahodatnoma) o'rtacha 5 dan 4.5, asosiy fanlardan kamida 4 va tan olingan foundation kerak. Universitetda 2-3 yil o'qiganlarni 2-kursga yoki oxirgi kursga (top-up) olishlari mumkin. Ro'yxatdan o'tishdan oldin kamida 8 000 funt to'lanadi. UCAS sanalari: teng ko'rilishi uchun 2027 yil 13-yanvargacha, oxirgi kun 30-iyun. Boshqa yo'l bormi, universitetdan so'rang. Viza uchun Londondan tashqarida oyiga 1 203 funt, 9 oygacha (10 827 funt), va to'lanmagan o'qish haqi hisobda ketma-ket 28 kun turishi kerak. gov.uk sahifalarida summa har xil, tekshiring.",
+        "ru": "На 1 курс нужен диплом о среднем специальном образовании (шаходатнома), средний балл 4.5 из 5, не ниже 4 по профильным предметам, и признанный foundation. После 2-3 лет вуза могут взять на 2 курс или на последний (top-up). До зачисления платят не менее 8 000 фунтов. Даты UCAS: для равного рассмотрения до 13 января 2027 года, последний день 30 июня. Есть ли другой способ, спросите в вузе. Для визы вне Лондона 28 дней подряд на счёте должны лежать 1 203 фунта в месяц, до 9 месяцев (10 827 фунтов), и неоплаченная учёба. На страницах gov.uk суммы разные, проверьте.",
+        "en": "Year 1 needs the specialised secondary diploma (shahodatnoma) with an average of 4.5 out of 5, at least 4 in key subjects, and a recognised foundation. After 2-3 years of university you may enter year 2 or the final year (top-up). At least 8,000 pounds is paid before enrolment. UCAS dates: 13 January 2027 for equal consideration, 30 June is the last day. Ask the university about other ways to apply. For the visa outside London, hold 1,203 pounds a month for up to 9 months (10,827 pounds) plus unpaid tuition for 28 days in a row. Gov.uk pages give different amounts, so check."
       },
-      "confidence": "official"
+      "confidence": "secondary"
     },
     {
       "code": "master-en",
@@ -194,7 +180,6 @@
       ],
       "fields": [
         "engineering",
-        "business",
         "it"
       ],
       "majors": [
@@ -222,24 +207,7 @@
         "amount": 10827,
         "currency": "GBP"
       },
-      "docs": [
-        {
-          "type": "passport",
-          "required": true
-        },
-        {
-          "type": "uni_diploma",
-          "required": true
-        },
-        {
-          "type": "uni_transcript",
-          "required": true
-        },
-        {
-          "type": "language_cert",
-          "required": true
-        }
-      ],
+      "docs": [],
       "intakes": [],
       "result_weeks": null,
       "method": "",
@@ -247,11 +215,11 @@
       "interview": "",
       "scholarship": null,
       "notes": {
-        "uz": "Mutaxassis (1991 yildan keyingi) yoki magistr diplomi kerak. Bakalavr diplomi bilan ham qabul qilinadi, agar natija 75% va undan yuqori bo'lsa. Depozit 8 000 funt. Talaba vizasi uchun Londondan tashqarida oyiga 1 203 funt, 9 oygacha (10 827 funt) va o'qish haqining to'lanmagan qismi hisobda ketma-ket 28 kun turishi kerak.",
-        "ru": "Нужен диплом специалиста (после 1991 года) или магистра. С дипломом бакалавра тоже берут, если результат 75 % и выше. Депозит 8 000 фунтов. Для студенческой визы вне Лондона на счёте 28 дней подряд должны лежать 1 203 фунтов в месяц, до 9 месяцев (10 827 фунтов), и неоплаченная часть обучения.",
-        "en": "You need a specialist diploma (after 1991) or a master's. A bachelor's diploma can also be accepted if the result is 75% or higher. The deposit is 8,000 pounds. For the student visa outside London you must hold 1,203 pounds a month for up to 9 months (10,827 pounds), plus any unpaid tuition, for 28 days in a row."
+        "uz": "Mutaxassis (1991 yildan keyingi) yoki magistr diplomi kerak. Bakalavr diplomi bilan ham olishlari mumkin, agar natija 75% va undan yuqori bo'lsa. Ro'yxatdan o'tishdan oldin kamida 8 000 funt to'lanadi. Viza uchun Londondan tashqarida oyiga 1 203 funt, 9 oygacha (10 827 funt), va to'lanmagan o'qish haqi hisobda ketma-ket 28 kun turishi kerak. gov.uk sahifalarida summa har xil, tekshiring.",
+        "ru": "Нужен диплом специалиста (после 1991 года) или магистра. С дипломом бакалавра тоже могут взять, если результат 75 % и выше. До зачисления платят не менее 8 000 фунтов. Для визы вне Лондона 28 дней подряд на счёте должны лежать 1 203 фунта в месяц, до 9 месяцев (10 827 фунтов), и неоплаченная учёба. На страницах gov.uk суммы разные, проверьте.",
+        "en": "You need a specialist diploma (after 1991) or a master's. A bachelor's diploma may also be accepted if the result is 75% or higher. At least 8,000 pounds is paid before enrolment. For the visa outside London, hold 1,203 pounds a month for up to 9 months (10,827 pounds) plus unpaid tuition for 28 days in a row. Gov.uk pages give different amounts, so check."
       },
-      "confidence": "official"
+      "confidence": "secondary"
     }
   ]
 }

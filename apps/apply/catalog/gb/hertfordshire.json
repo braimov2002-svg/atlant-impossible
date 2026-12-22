@@ -22,9 +22,9 @@
   ],
   "qs_rank": null,
   "about": {
-    "uz": "Angliyaning Hatfield shahridagi davlat universiteti. Tibbiyot, fizioterapiya, ijtimoiy ish va informatika yo'nalishlari bor.",
-    "ru": "Государственный университет в английском городе Хатфилд. Есть медицина, физиотерапия, социальная работа и информатика.",
-    "en": "A public university in Hatfield, England. Its courses include medicine, physiotherapy, social work and computer science."
+    "uz": "Angliyadagi universitet. Tibbiyot, fizioterapiya va ijtimoiy ish yo'nalishlari bor.",
+    "ru": "Университет в Англии. Есть медицина, физиотерапия и социальная работа.",
+    "en": "A university in England. Its courses include medicine, physiotherapy and social work."
   },
   "accept": {
     "high": false,
@@ -97,20 +97,7 @@
         "amount": 10827,
         "currency": "GBP"
       },
-      "docs": [
-        {
-          "type": "passport",
-          "required": true
-        },
-        {
-          "type": "school_diploma",
-          "required": true
-        },
-        {
-          "type": "language_cert",
-          "required": true
-        }
-      ],
+      "docs": [],
       "intakes": [],
       "result_weeks": null,
       "method": "",
@@ -118,11 +105,11 @@
       "interview": "",
       "scholarship": null,
       "notes": {
-        "uz": "Universitetning O'zbekiston sahifasiga ko'ra, foundationga maktab attestati (o'rta ma'lumot) bilan kirsa bo'ladi. Talaba vizasi uchun Londondan tashqarida oyiga 1 203 funt, 9 oygacha (10 827 funt) va o'qish haqining to'lanmagan qismi hisobda ketma-ket 28 kun turishi kerak.",
-        "ru": "По странице университета для Узбекистана, на foundation берут со школьным аттестатом о среднем образовании. Для студенческой визы вне Лондона на счёте 28 дней подряд должны лежать 1 203 фунтов в месяц, до 9 месяцев (10 827 фунтов), и неоплаченная часть обучения.",
-        "en": "According to the university's page for Uzbekistan, the school leaving certificate is accepted for the foundation year. For the student visa outside London you must hold 1,203 pounds a month for up to 9 months (10,827 pounds), plus any unpaid tuition, for 28 days in a row."
+        "uz": "Universitetning O'zbekiston sahifasiga ko'ra, foundationga maktab attestati (o'rta ma'lumot) bilan kirsa bo'ladi. Viza uchun Londondan tashqarida oyiga 1 203 funt, 9 oygacha (10 827 funt), va to'lanmagan o'qish haqi hisobda ketma-ket 28 kun turishi kerak. gov.uk sahifalarida summa har xil, tekshiring.",
+        "ru": "По странице университета для Узбекистана, на foundation берут со школьным аттестатом о среднем образовании. Для визы вне Лондона 28 дней подряд на счёте должны лежать 1 203 фунта в месяц, до 9 месяцев (10 827 фунтов), и неоплаченная учёба. На страницах gov.uk суммы разные, проверьте.",
+        "en": "According to the university's page for Uzbekistan, the school leaving certificate is accepted for the foundation year. For the visa outside London, hold 1,203 pounds a month for up to 9 months (10,827 pounds) plus unpaid tuition for 28 days in a row. Gov.uk pages give different amounts, so check."
       },
-      "confidence": "official"
+      "confidence": "secondary"
     },
     {
       "code": "bachelor-en",
@@ -141,7 +128,7 @@
       "tuition": null,
       "months": null,
       "fee": null,
-      "min_grade": 80,
+      "min_grade": 75,
       "tests": [
         {
           "test": "ielts",
@@ -150,33 +137,17 @@
       ],
       "tests_required": true,
       "tests_note": {
-        "uz": "IELTS 6.0, har bo'lim kamida 5.5. Tibbiyot (MBBS) uchun har bo'limdan 7.0 kerak.",
-        "ru": "IELTS 6.0, не ниже 5.5 в каждой части. Для медицины (MBBS) нужно 7.0 в каждой части.",
-        "en": "IELTS 6.0 with no band below 5.5. Medicine (MBBS) needs 7.0 in every part."
+        "uz": "IELTS 6.0, har bo'lim kamida 5.5. Fizioterapiyaga 7.0 yoki undan yuqori, tibbiyotga (MBBS) har bo'limdan 7.0 kerak. UCAS 2027 yil uchun tibbiyot arizalarining ko'pini 2026 yil 15-oktyabrgacha qabul qilgan.",
+        "ru": "IELTS 6.0, не ниже 5.5 в каждой части. Для физиотерапии 7.0 или выше, для медицины (MBBS) 7.0 в каждой части. Большинство заявок на медицину на 2027 год UCAS принимал до 15 октября 2026 года.",
+        "en": "IELTS 6.0 with no band below 5.5. Physiotherapy needs 7.0 or higher, medicine (MBBS) 7.0 in every part. For 2027, UCAS took most medicine applications only until 15 October 2026."
       },
+      "school_rule": "lyceum",
       "school_years": null,
       "funds": {
         "amount": 10827,
         "currency": "GBP"
       },
-      "docs": [
-        {
-          "type": "passport",
-          "required": true
-        },
-        {
-          "type": "school_diploma",
-          "required": true
-        },
-        {
-          "type": "school_transcript",
-          "required": true
-        },
-        {
-          "type": "language_cert",
-          "required": true
-        }
-      ],
+      "docs": [],
       "intakes": [
         {
           "term": "2027-09",
@@ -189,15 +160,18 @@
       "method": "national",
       "apply_url": "https://www.herts.ac.uk/international/apply/application-requirements",
       "interview": "",
-      "scholarship": null,
-      "notes": {
-        "uz": "1-kursga akademik litsey diplomi (o'rtacha baho 5 dan 4.0) yoki kasb-hunar kolleji diplomi (4.0 yoki kamida 60%) va maktab matematikasidan ijobiy baho kerak. Oddiy maktab attestati bilan avval foundation o'qiladi. Ro'yxatdan o'tishdan oldin 5 000 funt depozit to'lanadi, u o'qish haqiga kiradi. Ariza UCAS orqali: 2027 yil 13-yanvargacha topshirilganlar teng ko'riladi, oxirgi kun 30-iyun. Talaba vizasi uchun Londondan tashqarida oyiga 1 203 funt, 9 oygacha (10 827 funt) va o'qish haqining to'lanmagan qismi hisobda ketma-ket 28 kun turishi kerak.",
-        "ru": "На 1 курс нужен диплом академического лицея (средний балл 4.0 из 5) или профессионального колледжа (4.0 или не ниже 60 %) и зачёт по школьной математике. С обычным школьным аттестатом сначала идут на foundation. До регистрации платят депозит 5 000 фунтов, он входит в плату за учёбу. Заявка через UCAS: поданные до 13 января 2027 года рассматривают на равных, последний день 30 июня. Для студенческой визы вне Лондона на счёте 28 дней подряд должны лежать 1 203 фунтов в месяц, до 9 месяцев (10 827 фунтов), и неоплаченная часть обучения.",
-        "en": "Year 1 needs an academic lyceum diploma (average 4.0 out of 5) or a professional college diploma (4.0 or at least 60%), plus a pass in school maths. With an ordinary school certificate you take the foundation year first. A 5,000-pound deposit is paid before registration and counts towards tuition. Apply through UCAS: those sent by 13 January 2027 are considered equally; the last day is 30 June. For the student visa outside London you must hold 1,203 pounds a month for up to 9 months (10,827 pounds), plus any unpaid tuition, for 28 days in a row."
+      "scholarship": {
+        "uz": "Yillik o'qish haqini birdaniga to'laganlarga 1 000 funt chegirma bor (2026 yilgi qo'llanma).",
+        "ru": "Тем, кто платит сразу за весь год, скидка 1 000 фунтов (справочник 2026 года).",
+        "en": "Paying the whole year's tuition at once gives a 1,000-pound discount (2026 guide)."
       },
-      "confidence": "official",
+      "notes": {
+        "uz": "1-kursga akademik litsey diplomi (o'rtacha 5 dan 4.0) yoki kollej diplomi (4.0 yoki kamida 60%) va maktab matematikasidan ijobiy baho kerak. Oddiy attestat bilan avval foundation o'qiladi. Ro'yxatdan oldin 5 000 funt depozit to'lanadi (ayrim davlatlarga ko'proq bo'lishi mumkin). UCAS sanalari: teng ko'rilishi uchun 2027 yil 13-yanvargacha, oxirgi kun 30-iyun. Boshqa yo'l bormi, universitetdan so'rang. Viza uchun Londondan tashqarida oyiga 1 203 funt, 9 oygacha (10 827 funt), va to'lanmagan o'qish haqi hisobda ketma-ket 28 kun turishi kerak. gov.uk sahifalarida summa har xil, tekshiring.",
+        "ru": "На 1 курс нужен диплом академического лицея (средний балл 4.0 из 5) или колледжа (4.0 или не ниже 60 %) и зачёт по школьной математике. С обычным аттестатом сначала идут на foundation. До регистрации платят депозит 5 000 фунтов (для некоторых стран может быть больше). Даты UCAS: для равного рассмотрения до 13 января 2027 года, последний день 30 июня. Есть ли другой способ, спросите в вузе. Для визы вне Лондона 28 дней подряд на счёте должны лежать 1 203 фунта в месяц, до 9 месяцев (10 827 фунтов), и неоплаченная учёба. На страницах gov.uk суммы разные, проверьте.",
+        "en": "Year 1 needs an academic lyceum diploma (average 4.0 out of 5) or a college diploma (4.0 or at least 60%), plus a pass in school maths. With an ordinary certificate you take the foundation first. A 5,000-pound deposit (it may be higher for some countries) is paid before registration. UCAS dates: 13 January 2027 for equal consideration, 30 June is the last day. Ask the university about other ways to apply. For the visa outside London, hold 1,203 pounds a month for up to 9 months (10,827 pounds) plus unpaid tuition for 28 days in a row. Gov.uk pages give different amounts, so check."
+      },
+      "confidence": "secondary",
       "majors": [
-        "Medicine MBBS",
         "Physiotherapy BSc (Hons)"
       ]
     },
@@ -213,7 +187,6 @@
         "en"
       ],
       "fields": [
-        "it",
         "social"
       ],
       "tuition": null,
@@ -228,47 +201,33 @@
       ],
       "tests_required": true,
       "tests_note": {
-        "uz": "Yo'nalishga qarab IELTS 6.0 yoki 6.5, har bo'lim kamida 5.5. Ayrim yo'nalishlarda 7.0 so'raladi.",
-        "ru": "В зависимости от программы IELTS 6.0 или 6.5, не ниже 5.5 в каждой части. На некоторых программах нужно 7.0.",
-        "en": "IELTS 6.0 or 6.5 depending on the course, with no band below 5.5. Some courses ask for 7.0."
+        "uz": "Yo'nalishga qarab IELTS 6.0 yoki 6.5, har bo'lim kamida 5.5. Social Work uchun 7.0 yoki undan yuqori kerak.",
+        "ru": "В зависимости от программы IELTS 6.0 или 6.5, не ниже 5.5 в каждой части. Для Social Work нужно 7.0 или выше.",
+        "en": "IELTS 6.0 or 6.5 depending on the course, with no band below 5.5. Social Work needs 7.0 or higher."
       },
       "school_years": null,
       "funds": {
         "amount": 10827,
         "currency": "GBP"
       },
-      "docs": [
-        {
-          "type": "passport",
-          "required": true
-        },
-        {
-          "type": "uni_diploma",
-          "required": true
-        },
-        {
-          "type": "uni_transcript",
-          "required": true
-        },
-        {
-          "type": "language_cert",
-          "required": true
-        }
-      ],
+      "docs": [],
       "intakes": [],
       "result_weeks": null,
       "method": "",
       "apply_url": "https://www.herts.ac.uk/international/apply/application-requirements",
       "interview": "",
-      "scholarship": null,
-      "notes": {
-        "uz": "Bakalavr, mutaxassis yoki magistr diplomi qabul qilinadi, kerakli foiz yo'nalishga bog'liq. Ro'yxatdan o'tishdan oldin 5 000 funt depozit to'lanadi, u o'qish haqiga kiradi. Talaba vizasi uchun Londondan tashqarida oyiga 1 203 funt, 9 oygacha (10 827 funt) va o'qish haqining to'lanmagan qismi hisobda ketma-ket 28 kun turishi kerak.",
-        "ru": "Принимают диплом бакалавра, специалиста или магистра, нужный процент зависит от программы. До регистрации платят депозит 5 000 фунтов, он входит в плату за учёбу. Для студенческой визы вне Лондона на счёте 28 дней подряд должны лежать 1 203 фунтов в месяц, до 9 месяцев (10 827 фунтов), и неоплаченная часть обучения.",
-        "en": "A bachelor's, specialist or master's diploma is accepted; the percentage needed depends on the course. A 5,000-pound deposit is paid before registration and counts towards tuition. For the student visa outside London you must hold 1,203 pounds a month for up to 9 months (10,827 pounds), plus any unpaid tuition, for 28 days in a row."
+      "scholarship": {
+        "uz": "Yillik o'qish haqini birdaniga to'laganlarga 1 000 funt chegirma bor (2026 yilgi qo'llanma).",
+        "ru": "Тем, кто платит сразу за весь год, скидка 1 000 фунтов (справочник 2026 года).",
+        "en": "Paying the whole year's tuition at once gives a 1,000-pound discount (2026 guide)."
       },
-      "confidence": "official",
+      "notes": {
+        "uz": "Bakalavr, mutaxassis yoki magistr diplomi qabul qilinadi, kerakli foiz yo'nalishga bog'liq. Ro'yxatdan o'tishdan oldin 5 000 funt depozit to'lanadi (ayrim davlatlarga ko'proq bo'lishi mumkin). Viza uchun Londondan tashqarida oyiga 1 203 funt, 9 oygacha (10 827 funt), va to'lanmagan o'qish haqi hisobda ketma-ket 28 kun turishi kerak. gov.uk sahifalarida summa har xil, tekshiring.",
+        "ru": "Принимают диплом бакалавра, специалиста или магистра, нужный процент зависит от программы. До регистрации платят депозит 5 000 фунтов (для некоторых стран может быть больше). Для визы вне Лондона 28 дней подряд на счёте должны лежать 1 203 фунта в месяц, до 9 месяцев (10 827 фунтов), и неоплаченная учёба. На страницах gov.uk суммы разные, проверьте.",
+        "en": "A bachelor's, specialist or master's diploma is accepted; the percentage needed depends on the course. A 5,000-pound deposit (it may be higher for some countries) is paid before registration. For the visa outside London, hold 1,203 pounds a month for up to 9 months (10,827 pounds) plus unpaid tuition for 28 days in a row. Gov.uk pages give different amounts, so check."
+      },
+      "confidence": "secondary",
       "majors": [
-        "Computer Science with Artificial Intelligence MSc",
         "Social Work MSc"
       ]
     }

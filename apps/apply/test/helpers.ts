@@ -1,5 +1,6 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { vi } from 'vitest';
 import { getPlatformProxy } from 'wrangler';
 import type { University } from '../src/shared/catalog';
 import { CONSENT_VERSION, type Role } from '../src/shared/types';
@@ -7,6 +8,9 @@ import { hashPassword } from '../src/server/auth';
 import type { Bindings } from '../src/server/db';
 import { app } from '../src/server/index';
 import { university } from './sample';
+
+// A real database and password hashing take their time when all files run at once.
+vi.setConfig({ testTimeout: 30_000, hookTimeout: 60_000 });
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 export let env: Bindings;

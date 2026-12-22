@@ -35,8 +35,17 @@
       "title": "Graduate School: Spring 2027 International General Admission",
       "official": true
     },
-    {"url": "https://apply.inha.ac.kr/apply/18406/subview.do", "title": "International Admissions: Admission Timeline", "official": true},
+    {
+      "url": "https://apply.inha.ac.kr/apply/18406/subview.do",
+      "title": "International Admissions: Graduate School admission timeline",
+      "official": true
+    },
     {"url": "https://apply.inha.ac.kr/apply/18403/subview.do", "title": "International Admissions: Scholarship", "official": true},
+    {
+      "url": "https://internationalcenter.inha.ac.kr/internationalcenter/9993/subview.do",
+      "title": "International Center: Graduate scholarships",
+      "official": true
+    },
     {"url": "https://ltc.inha.ac.kr/ltc/11120/subview.do", "title": "Language Training Center: Application Guide", "official": true},
     {"url": "https://ltc.inha.ac.kr/ltc/11118/subview.do", "title": "Language Training Center: Program Information", "official": true}
   ],
@@ -88,7 +97,7 @@
       "tests": [{"test": "topik", "min": 3}],
       "tests_required": true,
       "tests_note": {
-        "uz": "TOPIK o'rniga koreys tili kursining 4-darajasini bitirgan guvohnoma ham bo'ladi (oxirgi 2 yil ichida olingan).",
+        "uz": "TOPIK o'rniga koreys tili kursining 4-darajasini bitirganlik haqidagi guvohnoma ham bo'ladi (oxirgi 2 yil ichida olingan).",
         "ru": "Вместо TOPIK подойдёт справка об окончании 4-го уровня курса корейского языка (не старше 2 лет).",
         "en": "Instead of TOPIK, a certificate of finishing level 4 of a Korean language course is accepted (not older than 2 years)."
       },
@@ -106,17 +115,21 @@
           }
         },
         {"type": "passport", "required": true},
-        {"type": "parents_passport", "required": true},
+        {
+          "type": "parents_passport",
+          "required": true,
+          "note": {"uz": "Pasport bo'lmasa, ID karta nusxasi ham bo'ladi", "ru": "Если паспорта нет, подойдёт копия ID-карты", "en": "A copy of the ID card will do if there is no passport"}
+        },
         {"type": "school_diploma", "required": true, "apostille": true, "translate": ["en", "ko"], "original": true},
         {"type": "school_transcript", "required": true, "apostille": true, "translate": ["en", "ko"], "original": true},
         {
           "type": "birth_certificate",
           "required": true,
-          "translate": ["en", "ko"],
+          "translate": ["en"],
           "original": true,
           "note": {
             "uz": "Notarial tarjima bilan. Ota-ona ajrashgan yoki vafot etgan bo'lsa, buni tasdiqlovchi hujjat ham kerak.",
-            "ru": "С нотариальным переводом. Если родители в разводе или кто-то умер, нужен и документ об этом.",
+            "ru": "С нотариальным переводом. Если родители в разводе или один из них умер, нужен и документ об этом.",
             "en": "With a notarised translation. If the parents are divorced or one has died, a document proving it is needed too."
           }
         },
@@ -126,9 +139,9 @@
           "required": true,
           "original": true,
           "note": {
-            "uz": "O'zbekiston fuqarolari uchun: O'zbekistondagi KDB Bankdan kamida 16 000 dollar (so'm yoki dollar hisobi). Ingliz tilida, ariza ochilgan kundan 30 kun ichida berilgan bo'lsin. Pul o'qishga qabul qilinguncha hisobda tursin.",
-            "ru": "Для граждан Узбекистана: справка KDB Bank в Узбекистане минимум на 16 000 долларов (счёт в сумах или долларах). На английском, выдана в пределах 30 дней от начала приёма. Деньги должны лежать до дня зачисления.",
-            "en": "For citizens of Uzbekistan: from KDB Bank in Uzbekistan, at least USD 16,000 (sum or dollar account). In English, issued within 30 days of the opening of applications. The money must stay until the day of admission."
+            "uz": "O'zbekiston fuqarolari uchun: O'zbekistondagi KDB Bankdan kamida 16 000 dollar (so'm yoki dollarda, ota-onaniki ham bo'ladi), ingliz tilida. Pul kamida 1 oydan beri turgani yozilsin. Ariza ochilgan kundan 30 kun ichida olinadi. Pul qabul kunigacha tursin, viza uchun yana tekshirilishi mumkin.",
+            "ru": "Для граждан Узбекистана: справка KDB Bank в Узбекистане, от 16 000 долларов (в сумах или долларах, можно счёт родителей), на английском. В ней указано, что деньги лежат не меньше 1 месяца. Выдана в пределах 30 дней от начала приёма. Деньги лежат до зачисления, для визы их могут проверить снова.",
+            "en": "Citizens of Uzbekistan: KDB Bank in Uzbekistan, at least USD 16,000 (soums or dollars, a parent's account is fine), in English. It must say the money has been there for at least 1 month. Issued within 30 days of applications opening. Keep the money until admission; it may be rechecked for the visa."
           }
         },
         {
@@ -163,7 +176,7 @@
         "en": "For the first semester: TOPIK 4 covers 30% of tuition, TOPIK 5 half, TOPIK 6 all of it. Later semesters depend on grades."
       },
       "notes": {
-        "uz": "Narx 2026-yil uchun: gumanitar va ijtimoiy yo'nalishlar 4 253 000 von, muhandislik va san'at 5 462 000 von. Hamshiralik va jismoniy tarbiya faqat mart oyida ochiladi. San'at yo'nalishlariga portfolio kerak.",
+        "uz": "Narx 2026-yil uchun: gumanitar va ijtimoiy yo'nalishlar 4 253 000 von, muhandislik va san'at 5 462 000 von. Hamshiralik va jismoniy tarbiya yo'nalishlariga qabul faqat martda bo'ladi. San'at yo'nalishlariga portfolio kerak.",
         "ru": "Цены за 2026 год: гуманитарные и социальные направления 4 253 000 вон, инженерия и искусство 5 462 000 вон. Сестринское дело и физкультура — только набор на март. Для искусства нужно портфолио.",
         "en": "Prices are for 2026: humanities and social sciences 4,253,000 won, engineering and arts 5,462,000 won. Nursing and physical education only start in March. Arts majors need a portfolio."
       },
@@ -187,7 +200,7 @@
       "tests": [{"test": "topik", "min": 2}],
       "tests_required": true,
       "tests_note": {
-        "uz": "TOPIK o'rniga koreys tili kursining 3-darajasini bitirgan guvohnoma ham bo'ladi.",
+        "uz": "TOPIK o'rniga koreys tili kursining 3-darajasini bitirganlik haqidagi guvohnoma ham bo'ladi.",
         "ru": "Вместо TOPIK подойдёт справка об окончании 3-го уровня курса корейского языка.",
         "en": "Instead of TOPIK, a certificate of finishing level 3 of a Korean language course is accepted."
       },
@@ -205,17 +218,21 @@
           }
         },
         {"type": "passport", "required": true},
-        {"type": "parents_passport", "required": true},
+        {
+          "type": "parents_passport",
+          "required": true,
+          "note": {"uz": "Pasport bo'lmasa, ID karta nusxasi ham bo'ladi", "ru": "Если паспорта нет, подойдёт копия ID-карты", "en": "A copy of the ID card will do if there is no passport"}
+        },
         {"type": "school_diploma", "required": true, "apostille": true, "translate": ["en", "ko"], "original": true},
         {"type": "school_transcript", "required": true, "apostille": true, "translate": ["en", "ko"], "original": true},
         {
           "type": "birth_certificate",
           "required": true,
-          "translate": ["en", "ko"],
+          "translate": ["en"],
           "original": true,
           "note": {
             "uz": "Notarial tarjima bilan. Ota-ona ajrashgan yoki vafot etgan bo'lsa, buni tasdiqlovchi hujjat ham kerak.",
-            "ru": "С нотариальным переводом. Если родители в разводе или кто-то умер, нужен и документ об этом.",
+            "ru": "С нотариальным переводом. Если родители в разводе или один из них умер, нужен и документ об этом.",
             "en": "With a notarised translation. If the parents are divorced or one has died, a document proving it is needed too."
           }
         },
@@ -225,9 +242,9 @@
           "required": true,
           "original": true,
           "note": {
-            "uz": "O'zbekiston fuqarolari uchun: O'zbekistondagi KDB Bankdan kamida 16 000 dollar (so'm yoki dollar hisobi). Ingliz tilida, ariza ochilgan kundan 30 kun ichida berilgan bo'lsin. Pul o'qishga qabul qilinguncha hisobda tursin.",
-            "ru": "Для граждан Узбекистана: справка KDB Bank в Узбекистане минимум на 16 000 долларов (счёт в сумах или долларах). На английском, выдана в пределах 30 дней от начала приёма. Деньги должны лежать до дня зачисления.",
-            "en": "For citizens of Uzbekistan: from KDB Bank in Uzbekistan, at least USD 16,000 (sum or dollar account). In English, issued within 30 days of the opening of applications. The money must stay until the day of admission."
+            "uz": "O'zbekiston fuqarolari uchun: O'zbekistondagi KDB Bankdan kamida 16 000 dollar (so'm yoki dollarda, ota-onaniki ham bo'ladi), ingliz tilida. Pul kamida 1 oydan beri turgani yozilsin. Ariza ochilgan kundan 30 kun ichida olinadi. Pul qabul kunigacha tursin, viza uchun yana tekshirilishi mumkin.",
+            "ru": "Для граждан Узбекистана: справка KDB Bank в Узбекистане, от 16 000 долларов (в сумах или долларах, можно счёт родителей), на английском. В ней указано, что деньги лежат не меньше 1 месяца. Выдана в пределах 30 дней от начала приёма. Деньги лежат до зачисления, для визы их могут проверить снова.",
+            "en": "Citizens of Uzbekistan: KDB Bank in Uzbekistan, at least USD 16,000 (soums or dollars, a parent's account is fine), in English. It must say the money has been there for at least 1 month. Issued within 30 days of applications opening. Keep the money until admission; it may be rechecked for the visa."
           }
         },
         {
@@ -296,17 +313,21 @@
           }
         },
         {"type": "passport", "required": true},
-        {"type": "parents_passport", "required": true},
+        {
+          "type": "parents_passport",
+          "required": true,
+          "note": {"uz": "Pasport bo'lmasa, ID karta nusxasi ham bo'ladi", "ru": "Если паспорта нет, подойдёт копия ID-карты", "en": "A copy of the ID card will do if there is no passport"}
+        },
         {"type": "school_diploma", "required": true, "apostille": true, "translate": ["en", "ko"], "original": true},
         {"type": "school_transcript", "required": true, "apostille": true, "translate": ["en", "ko"], "original": true},
         {
           "type": "birth_certificate",
           "required": true,
-          "translate": ["en", "ko"],
+          "translate": ["en"],
           "original": true,
           "note": {
             "uz": "Notarial tarjima bilan. Ota-ona ajrashgan yoki vafot etgan bo'lsa, buni tasdiqlovchi hujjat ham kerak.",
-            "ru": "С нотариальным переводом. Если родители в разводе или кто-то умер, нужен и документ об этом.",
+            "ru": "С нотариальным переводом. Если родители в разводе или один из них умер, нужен и документ об этом.",
             "en": "With a notarised translation. If the parents are divorced or one has died, a document proving it is needed too."
           }
         },
@@ -316,9 +337,9 @@
           "required": true,
           "original": true,
           "note": {
-            "uz": "O'zbekiston fuqarolari uchun: O'zbekistondagi KDB Bankdan kamida 16 000 dollar (so'm yoki dollar hisobi). Ingliz tilida, ariza ochilgan kundan 30 kun ichida berilgan bo'lsin. Pul o'qishga qabul qilinguncha hisobda tursin.",
-            "ru": "Для граждан Узбекистана: справка KDB Bank в Узбекистане минимум на 16 000 долларов (счёт в сумах или долларах). На английском, выдана в пределах 30 дней от начала приёма. Деньги должны лежать до дня зачисления.",
-            "en": "For citizens of Uzbekistan: from KDB Bank in Uzbekistan, at least USD 16,000 (sum or dollar account). In English, issued within 30 days of the opening of applications. The money must stay until the day of admission."
+            "uz": "O'zbekiston fuqarolari uchun: O'zbekistondagi KDB Bankdan kamida 16 000 dollar (so'm yoki dollarda, ota-onaniki ham bo'ladi), ingliz tilida. Pul kamida 1 oydan beri turgani yozilsin. Ariza ochilgan kundan 30 kun ichida olinadi. Pul qabul kunigacha tursin, viza uchun yana tekshirilishi mumkin.",
+            "ru": "Для граждан Узбекистана: справка KDB Bank в Узбекистане, от 16 000 долларов (в сумах или долларах, можно счёт родителей), на английском. В ней указано, что деньги лежат не меньше 1 месяца. Выдана в пределах 30 дней от начала приёма. Деньги лежат до зачисления, для визы их могут проверить снова.",
+            "en": "Citizens of Uzbekistan: KDB Bank in Uzbekistan, at least USD 16,000 (soums or dollars, a parent's account is fine), in English. It must say the money has been there for at least 1 month. Issued within 30 days of applications opening. Keep the money until admission; it may be rechecked for the visa."
           }
         },
         {
@@ -363,7 +384,11 @@
       "min_grade": null,
       "tests": [],
       "tests_required": null,
-      "tests_note": null,
+      "tests_note": {
+        "uz": "Til talabini har bir kafedra o'zi belgilaydi. Ariza berishdan oldin tanlagan kafedrangiz talabini qo'llanmadan tekshiring.",
+        "ru": "Требование к языку у каждой кафедры своё. Перед подачей проверьте в руководстве требование выбранной кафедры.",
+        "en": "Each department sets its own language requirement. Check your department's requirement in the guidelines before you apply."
+      },
       "school_years": null,
       "funds": null,
       "docs": [],
@@ -376,14 +401,23 @@
           "result": "2026-12-29",
           "start": "2027-03-02",
           "sure": true
-        }
+        },
+        {"term": "2027-09", "open": "2027-04-15", "close": "2027-05-15", "docs_by": null, "result": null, "start": null, "sure": false}
       ],
       "result_weeks": null,
       "method": "portal",
       "apply_url": "https://apply.inha.ac.kr/",
       "interview": "yes",
-      "scholarship": null,
-      "notes": null,
+      "scholarship": {
+        "uz": "Global Vision: bo'lajak ilmiy rahbar tavsiyasi bilan kirish to'lovi va kontraktning hammasi, buning evaziga 2 semestr yordamchi bo'lib ishlanadi. Jeongseok: koreys yoki ingliz tili sertifikati natijasiga qarab beriladi. O'rinlar soni cheklangan. Stipendiya saqlanishi uchun o'rtacha baho 4,5 dan kamida 3,75 bo'lsin.",
+        "ru": "Global Vision: по рекомендации будущего научного руководителя, покрывает вступительный взнос и всю оплату; взамен 2 семестра работы ассистентом. Jeongseok: по результату теста по корейскому или английскому. Число мест ограничено. Чтобы сохранить стипендию, нужен средний балл не ниже 3,75 из 4,5.",
+        "en": "Global Vision: on the recommendation of your future advisor, covers the admission fee and all tuition in return for two semesters as an assistant. Jeongseok: based on your Korean or English test result. Places are limited. To keep a scholarship you need a GPA of at least 3.75 out of 4.5."
+      },
+      "notes": {
+        "uz": "Qabul yiliga ikki marta: mart uchun oktabr o'rtasidan noyabr o'rtasigacha, sentabr uchun aprel o'rtasidan may o'rtasigacha. Aniq kunlar oktabr va aprel boshida e'lon qilinadi. Kafedra suhbati bor.",
+        "ru": "Набор два раза в год: на март с середины октября до середины ноября, на сентябрь с середины апреля до середины мая. Точные даты объявляют в начале октября и апреля. Есть собеседование на кафедре.",
+        "en": "Admission is twice a year: for March from mid-October to mid-November, for September from mid-April to mid-May. Exact dates are announced in early October and early April. There is a department interview."
+      },
       "confidence": "official"
     },
     {
@@ -403,7 +437,7 @@
       "funds": null,
       "docs": [],
       "intakes": [
-        {"term": "2027-03", "open": null, "close": null, "docs_by": null, "result": null, "start": "2027-03-08", "sure": true},
+        {"term": "2027-03", "open": null, "close": "2027-01-15", "docs_by": null, "result": null, "start": "2027-03-08", "sure": false},
         {"term": "2027-06", "open": null, "close": null, "docs_by": null, "result": null, "start": "2027-06-14", "sure": true},
         {"term": "2027-09", "open": null, "close": null, "docs_by": null, "result": null, "start": "2027-09-13", "sure": true},
         {"term": "2027-12", "open": null, "close": null, "docs_by": null, "result": null, "start": "2027-12-13", "sure": true}
@@ -413,7 +447,11 @@
       "apply_url": "https://ltc.inha.ac.kr/ltc/11120/subview.do",
       "interview": "",
       "scholarship": null,
-      "notes": null,
+      "notes": {
+        "uz": "Bir chorak 10 hafta. 8-martda boshlanadigan kurs uchun chet eldan arizalar taxminan yanvar o'rtasigacha, Koreyada turganlardan fevral o'rtasigacha. Maktabni bitirgan bo'lish kerak.",
+        "ru": "Одна четверть длится 10 недель. На курс с 8 марта заявки из-за рубежа принимают примерно до середины января, от живущих в Корее — до середины февраля. Нужен аттестат о среднем образовании.",
+        "en": "One term is 10 weeks. For the course starting on 8 March, applications from abroad are taken until about mid-January, from people in Korea until mid-February. You must have finished school."
+      },
       "confidence": "official"
     }
   ]

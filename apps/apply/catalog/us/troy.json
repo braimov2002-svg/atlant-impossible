@@ -1,0 +1,198 @@
+{
+  "slug": "troy",
+  "name": "Troy University",
+  "country": "US",
+  "city": "Troy",
+  "kind": "public",
+  "website": "https://www.troy.edu",
+  "aliases": [
+    "troy",
+    "troy universiteti",
+    "troya",
+    "трой",
+    "троя",
+    "университет трой",
+    "трой университети",
+    "alabama",
+    "алабама"
+  ],
+  "qs_rank": null,
+  "about": {
+    "uz": "Alabama shtatining Troy shahridagi davlat universiteti.",
+    "ru": "Государственный университет в городе Трой, штат Алабама.",
+    "en": "A public university in the town of Troy, Alabama."
+  },
+  "accept": {
+    "high": false
+  },
+  "sources": [
+    {
+      "url": "https://www.troy.edu/applications-admissions/admissions-process-requirements/international-student/index.html",
+      "title": "International Student: admission requirements",
+      "official": true
+    },
+    {
+      "url": "https://catalog.troy.edu/content.php?catoid=4&navoid=125",
+      "title": "Catalog: Admission Requirements",
+      "official": true
+    },
+    {
+      "url": "https://www.troy.edu/international/tuition-fees.html",
+      "title": "International Students: Tuition & Fees 2026-2027",
+      "official": true
+    },
+    {
+      "url": "https://www.troy.edu/international/",
+      "title": "Center for International Programs",
+      "official": true
+    },
+    {
+      "url": "https://www.troy.edu/scholarships-costs-aid/costs/index.html",
+      "title": "Tuition & Costs, Fall 2026 - Summer 2027",
+      "official": true
+    },
+    {
+      "url": "https://www.troy.edu/_assets/international-programs/_documents/how-to-apply-guide.pdf",
+      "title": "International application guide (PDF, no date)",
+      "official": true
+    }
+  ],
+  "checked_at": "2026-12-22",
+  "programs": [
+    {
+      "code": "bachelor-en",
+      "level": "bachelor",
+      "name": {
+        "uz": "Bakalavr (ingliz tilida)",
+        "ru": "Бакалавриат (на английском)",
+        "en": "Bachelor's (in English)"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "business",
+        "science",
+        "it",
+        "engineering"
+      ],
+      "majors": [
+        "Accounting",
+        "Biomedical Science",
+        "Computer Science",
+        "Economics",
+        "Electronic Engineering Technology",
+        "Global Business"
+      ],
+      "tuition": {
+        "min": 19396,
+        "max": 19396,
+        "currency": "USD",
+        "per": "year",
+        "year": 2026
+      },
+      "months": null,
+      "fee": null,
+      "min_grade": null,
+      "tests": [
+        {
+          "test": "ielts",
+          "min": 5.5
+        },
+        {
+          "test": "toefl",
+          "min": 61
+        },
+        {
+          "test": "duolingo",
+          "min": 95
+        }
+      ],
+      "tests_required": false,
+      "tests_note": {
+        "uz": "TOEFLning yangi shkalasida 3.5. Cambridge, PTE, iTEP, MET va Oxford ELLT ham qabul qilinadi. Natija 2 yil amal qiladi. Ball yetmasa yoki sertifikat bo'lmasa, shartli qabul bor: avval ingliz tili (ESL) o'qiladi.",
+        "ru": "По новой шкале TOEFL 3.5. Принимают также Cambridge, PTE, iTEP, MET и Oxford ELLT. Результат действует 2 года. Если балла не хватает или сертификата нет, принимают условно: сначала учат английский (ESL).",
+        "en": "On the new TOEFL scale 3.5. Cambridge, PTE, iTEP, MET and Oxford ELLT are accepted too. Scores are valid for 2 years. Without the score or a certificate admission can be conditional: English lessons (ESL) come first."
+      },
+      "school_years": null,
+      "funds": {
+        "amount": 24000,
+        "currency": "USD"
+      },
+      "docs": [
+        {
+          "type": "school_diploma",
+          "required": true,
+          "translate": [
+            "en"
+          ]
+        },
+        {
+          "type": "school_transcript",
+          "required": true,
+          "translate": [
+            "en"
+          ],
+          "note": {
+            "uz": "10–12-sinf baholari. Maktab ularni universitetga o'zi ham yuborishi mumkin.",
+            "ru": "Оценки за 10–12 классы. Школа может отправить их в университет и сама.",
+            "en": "Grades of years 10–12. The school may also send them to the university itself."
+          }
+        },
+        {
+          "type": "language_cert",
+          "required": false
+        },
+        {
+          "type": "passport",
+          "required": true,
+          "note": {
+            "uz": "Asosiy sahifasi nusxasi.",
+            "ru": "Копия главной страницы.",
+            "en": "A copy of the main page."
+          }
+        },
+        {
+          "type": "bank_statement",
+          "required": true,
+          "note": {
+            "uz": "Kamida 24 000 dollar: bu summa universitetning sanasi yozilmagan qo'llanmasidan, tekshiring. Oxirgi 6 oy ichida berilgan bo'lsin.",
+            "ru": "Не меньше 24 000 долларов: сумма из руководства университета без даты, проверьте. Выдана не раньше чем 6 месяцев назад.",
+            "en": "At least $24,000: the amount comes from the university's guide, which has no date, so check it. Issued within the last 6 months."
+          }
+        },
+        {
+          "type": "sponsor_letter",
+          "required": false,
+          "note": {
+            "uz": "Pul boshqa odamning hisobida bo'lsa kerak.",
+            "ru": "Нужно, если деньги на счёте другого человека.",
+            "en": "Needed if the money is in someone else's account."
+          }
+        }
+      ],
+      "intakes": [
+        {
+          "term": "2027-08",
+          "open": null,
+          "close": null,
+          "docs_by": null,
+          "result": null,
+          "start": null,
+          "sure": false
+        }
+      ],
+      "result_weeks": null,
+      "method": "",
+      "apply_url": "https://www.troy.edu/applications-admissions/admissions-process-requirements/international-student/index.html",
+      "interview": "",
+      "scholarship": null,
+      "notes": {
+        "uz": "Bir kredit 746 dollar (2026–2027), narx universitet hisobidagidek semestriga 13 kredit bilan, yiliga 26 kredit uchun. Universitetning o'z hisobi bo'yicha jami 21 216 dollar; unga nimalar kirishini so'rab oling. Umumiy narxlar sahifasida boshqa shtatdan kelganlar uchun bir kredit 764, chegirmadan (waiver) keyin 382 dollar deyilgan: bu chet elliklarga ham beriladimi, shuni ham so'rang. Arizani semestr boshlanishidan kamida 3 oy oldin topshirish kerak.",
+        "ru": "Один кредит — 746 долларов (2026–2027); цена посчитана, как у университета, за 13 кредитов в семестр, 26 в год. По расчёту самого университета всего выходит 21 216 долларов; уточните, что туда входит. На общей странице цен для студентов из других штатов указано 764 доллара за кредит, после скидки (waiver) — 382: спросите, дают ли её иностранцам. Заявку подают не позже чем за 3 месяца до начала семестра.",
+        "en": "One credit costs $746 (2026–2027); as in the university's own estimate, the price is for 13 credits a semester, 26 a year. The university's own estimated total is $21,216; ask what it includes. The general price page gives $764 a credit for students from other states and $382 after a waiver: ask whether international students get it too. Apply at least 3 months before the semester starts."
+      },
+      "confidence": "official"
+    }
+  ]
+}

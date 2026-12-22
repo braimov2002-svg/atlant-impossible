@@ -16,6 +16,8 @@ export interface NewNotice {
   mail?: boolean;
   /** Give it only once, ever: 'deadline:12:7'. */
   once?: string;
+  /** Only when the statement before it in the batch changed a row. */
+  ifChanged?: boolean;
 }
 
 /**
@@ -27,7 +29,7 @@ export const noticeStmt = (db: D1Database, n: NewNotice) =>
     db,
     `INSERT INTO notifications (user_id, kind, params, link, once, mail, mail_next)
      SELECT u.id, ?, ?, ?, ?, CASE WHEN ? = 1 AND u.mail_on = 1 AND u.email_verified = 1 THEN 1 ELSE 0 END, datetime('now')
-       FROM users u WHERE u.id = ? AND u.active = 1
+       FROM users u WHERE u.id = ? AND u.active = 1${n.ifChanged ? ' AND changes() = 1' : ''}
      ON CONFLICT (once) DO NOTHING`,
     n.kind, JSON.stringify(n.params), n.link, n.once ?? null, n.mail === false ? 0 : 1, n.to,
   );

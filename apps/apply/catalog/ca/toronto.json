@@ -1,0 +1,159 @@
+{
+  "slug": "toronto",
+  "name": "University of Toronto",
+  "country": "CA",
+  "city": "Toronto",
+  "kind": "public",
+  "website": "https://www.utoronto.ca",
+  "aliases": [
+    "u of t",
+    "uoft",
+    "utoronto",
+    "toronto",
+    "toronto universiteti",
+    "торонто",
+    "университет торонто",
+    "торонтский университет",
+    "торонто университети"
+  ],
+  "qs_rank": null,
+  "about": {
+    "uz": "Toronto shahridagi davlat universiteti. Uchta kampusi bor: St. George (shahar markazida), Mississauga va Scarborough.",
+    "ru": "Государственный университет в Торонто. Три кампуса: St. George (в центре города), Mississauga и Scarborough.",
+    "en": "A public university in Toronto with three campuses: St. George (downtown), Mississauga and Scarborough."
+  },
+  "accept": {
+    "high": false
+  },
+  "sources": [
+    {
+      "url": "https://future.utoronto.ca/media/1081/download",
+      "title": "2027-28 International Undergraduate Admissions Bulletin (PDF)",
+      "official": true
+    },
+    {
+      "url": "https://future.utoronto.ca/english-language-requirements",
+      "title": "English Language Requirements",
+      "official": true
+    },
+    {
+      "url": "https://tuitionexplorer.registrar.utoronto.ca/index.php?academicYear=2026-27&sessionType=1&studyLevel=UG&residency=INT&campus=UTSG&faculty=ARTSC-UG&college=UC&program=207",
+      "title": "Tuition Explorer: 2026-27, international, Arts & Science",
+      "official": true
+    },
+    {
+      "url": "https://www.registrar.utoronto.ca/financial-aid-awards/us-student-aid/",
+      "title": "University Registrar's Office: first-year programme fees by faculty",
+      "official": true
+    },
+    {
+      "url": "https://www.utsc.utoronto.ca/admissions/tuition-and-fees",
+      "title": "U of T Scarborough: Tuition and fees",
+      "official": true
+    },
+    {
+      "url": "https://www.ouac.on.ca/apply/uoftint/en_CA/user/login",
+      "title": "OUAC: U of T international application, September 2027",
+      "official": true
+    },
+    {
+      "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/get-documents/financial-support.html",
+      "title": "Government of Canada: Study permit, proof of financial support",
+      "official": true
+    }
+  ],
+  "checked_at": "2026-12-22",
+  "programs": [
+    {
+      "code": "bachelor-en",
+      "level": "bachelor",
+      "name": {
+        "uz": "Bakalavr (ingliz tilida)",
+        "ru": "Бакалавриат (на английском)",
+        "en": "Bachelor's (in English)"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "business",
+        "it",
+        "engineering",
+        "science",
+        "humanities",
+        "social"
+      ],
+      "majors": [
+        "Commerce",
+        "Computer Science",
+        "Humanities",
+        "Life Sciences",
+        "Mathematical and Physical Sciences",
+        "Social Sciences",
+        "Management",
+        "Applied Science & Engineering"
+      ],
+      "tuition": {
+        "min": 66110,
+        "max": 72860,
+        "currency": "CAD",
+        "per": "year",
+        "year": 2026
+      },
+      "months": null,
+      "fee": {
+        "amount": 194,
+        "currency": "CAD"
+      },
+      "min_grade": null,
+      "tests": [
+        {
+          "test": "ielts",
+          "min": 6.5
+        },
+        {
+          "test": "toefl",
+          "min": 89
+        },
+        {
+          "test": "pte",
+          "min": 65
+        }
+      ],
+      "tests_required": true,
+      "tests_note": {
+        "uz": "IELTS: hech bir bo'lim 6.0 dan past bo'lmasin. PTE: hech bir bo'lim 60 dan past bo'lmasin. 2026-yil 21-yanvardan topshirilgan TOEFL yangi shkalada: umumiy 4.5, Writing 4.5, Speaking 4.0; undan oldingisi 89, Speaking va Writing 22 dan. Balli sal yetmaganlarga ingliz tili tayyorlov dasturi taklif qilinishi mumkin.",
+        "ru": "IELTS: ни одна часть не ниже 6.0. PTE: ни одна часть не ниже 60. TOEFL, сданный с 21 января 2026 года, по новой шкале: 4.5 в целом, Writing 4.5, Speaking 4.0; более ранний — 89, Speaking и Writing по 22. Тем, кому немного не хватает балла, могут предложить подготовительную программу по английскому.",
+        "en": "IELTS: no band below 6.0. PTE: no part below 60. TOEFL taken from 21 January 2026, on the new scale: 4.5 overall, Writing 4.5, Speaking 4.0; an earlier one: 89 with 22 in Speaking and in Writing. Those just below may be offered an English transition programme."
+      },
+      "school_years": null,
+      "funds": {
+        "amount": 23448,
+        "currency": "CAD"
+      },
+      "docs": [],
+      "intakes": [
+        {
+          "term": "2027-09",
+          "open": null,
+          "close": "2027-01-15",
+          "docs_by": null,
+          "result": null,
+          "start": null,
+          "sure": true
+        }
+      ],
+      "result_weeks": null,
+      "method": "national",
+      "apply_url": "https://www.ouac.on.ca/apply/uoftint/en_CA/user/login",
+      "interview": "",
+      "scholarship": null,
+      "notes": {
+        "uz": "Narx birinchi yil uchun: Arts & Science 66 110, muhandislik 72 860 Kanada dollari. Ba'zi yo'nalishlarda 2-yildan qimmatroq (masalan, Scarborough kampusida Management 78 160). Ustiga yig'imlar taxminan 2 100 va tibbiy sug'urta (UHIP) 948 Kanada dollari. Ariza OUAC portalidagi U of T xalqaro formasi orqali topshiriladi, to'lovi qaytarilmaydi. 15-yanvar — oxirgi muddat. O'qish ruxsatnomasi (study permit) uchun o'qish va yo'l pulidan tashqari yashashga 23 448 Kanada dollari ko'rsatiladi. O'zbek attestati bo'yicha alohida qoida topilmadi: universitetdan so'rang.",
+        "ru": "Цена за первый год: Arts & Science 66 110, инженерия 72 860 канадских долларов. На некоторых программах со 2 года дороже (например, Management в Скарборо — 78 160). Сверху сборы около 2 100 и медицинская страховка (UHIP) 948 канадских долларов. Заявку подают через международную форму U of T на портале OUAC, сбор не возвращают. 15 января — последний срок. Для разрешения на учёбу (study permit) кроме денег на обучение и дорогу показывают 23 448 канадских долларов на жизнь. Отдельного правила для узбекского аттестата мы не нашли: уточните в университете.",
+        "en": "The price is for the first year: Arts & Science CAD 66,110, engineering 72,860. Some programmes cost more from year 2 (for example Management in Scarborough, 78,160). On top come fees of about 2,100 and the health plan (UHIP), CAD 948. You apply with the U of T international form on the OUAC portal; the fee is not refunded. 15 January is the final deadline. For the study permit you show CAD 23,448 for living, on top of the money for tuition and travel. We found no separate rule for the Uzbek certificate: ask the university."
+      },
+      "confidence": "official"
+    }
+  ]
+}

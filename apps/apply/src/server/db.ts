@@ -134,8 +134,5 @@ export const parse = <T>(json: string | null | undefined, other: T): T => {
   }
 };
 
-/** A LIKE pattern: use with ESCAPE '\'. */
-export const like = (q: string) => `%${q.replace(/[\\%_]/g, '\\$&')}%`;
-
 /** 'YYYY-MM-DD HH:MM:SS' as SQLite's datetime('now') writes it. */
 export const stamp = (at = new Date()) => at.toISOString().slice(0, 19).replace('T', ' ');

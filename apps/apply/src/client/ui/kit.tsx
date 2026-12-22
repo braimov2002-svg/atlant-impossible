@@ -190,7 +190,7 @@ export function StatusMark({ status }: { status: Status }) {
   const f = useFmt();
   return <span className={cx('mark', STATUS_TONE[status])}>{f.name(STATUSES[status])}</span>;
 }
-const SIGNAL: Record<Verdict, IconName> = { safe: 'checks', good: 'check', hard: 'warning', info: 'question', no: 'x' };
+const SIGNAL: Record<Verdict, IconName> = { safe: 'checks', good: 'check', hard: 'warning', wait: 'clock', info: 'question', no: 'x' };
 /** The answer to "can I get in?" as a word with its own shape (never colour alone). */
 export function Signal({ verdict, children }: { verdict: Verdict; children?: ReactNode }) {
   const t = useT(common);

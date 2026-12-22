@@ -1,0 +1,111 @@
+{
+  "slug": "dankook",
+  "name": "Dankook University",
+  "name_local": "단국대학교",
+  "country": "KR",
+  "city": "Yongin",
+  "kind": "private",
+  "website": "https://www.dankook.ac.kr/",
+  "aliases": [
+    "dankook",
+    "dankook universiteti",
+    "dankook university",
+    "dankuk",
+    "danguk",
+    "dku",
+    "данкук",
+    "дангук",
+    "данкок",
+    "университет данкук",
+    "단국",
+    "단국대",
+    "단국대학교"
+  ],
+  "qs_rank": null,
+  "about": {
+    "uz": "Xususiy universitet. Ikki kampusi bor: Seulga yaqin Yongin shahrida (Jukjeon) va Cheonan shahrida.",
+    "ru": "Частный университет с двумя кампусами: в Ёнине рядом с Сеулом (Чукчон) и в Чхонане.",
+    "en": "Private university with two campuses: Jukjeon in Yongin, next to Seoul, and Cheonan."
+  },
+  "accept": {"high": false},
+  "sources": [
+    {
+      "url": "https://www.dankook.ac.kr/ko/-329",
+      "title": "Undergraduate admission for international students, March 2027 (학부 외국인유학생 입학)",
+      "official": true
+    },
+    {"url": "https://www.dankook.ac.kr/web/international/38", "title": "DKU International: Undergraduate", "official": true},
+    {"url": "https://www-t.dankook.ac.kr/web/international/167", "title": "DKU International: Application", "official": true}
+  ],
+  "checked_at": "2026-12-22",
+  "programs": [
+    {
+      "code": "bachelor-ko",
+      "level": "bachelor",
+      "name": {"uz": "Bakalavr, koreys tilida", "ru": "Бакалавриат на корейском языке", "en": "Bachelor's, Korean track"},
+      "teach": ["ko"],
+      "fields": ["business", "it", "engineering", "science", "humanities", "languages", "social", "design", "sport"],
+      "tuition": null,
+      "months": 48,
+      "fee": null,
+      "min_grade": null,
+      "tests": [{"test": "topik", "min": 3}],
+      "tests_required": false,
+      "tests_note": {
+        "uz": "TOPIK 3 bo'lmasa, faqat universitetning o'zida yozma imtihon topshira oladiganlar ariza bera oladi.",
+        "ru": "Без TOPIK 3 подать заявление могут только те, кто сможет сдать письменный экзамен в самом университете.",
+        "en": "Without TOPIK 3 you can apply only if you can sit the written exam at the university itself."
+      },
+      "school_years": 12,
+      "funds": null,
+      "docs": [],
+      "intakes": [
+        {"term": "2027-03", "open": "2026-10-08", "close": "2026-10-23", "docs_by": null, "result": null, "start": null, "sure": true},
+        {"term": "2027-03", "open": "2026-12-02", "close": "2026-12-18", "docs_by": null, "result": null, "start": null, "sure": true}
+      ],
+      "result_weeks": 2,
+      "method": "",
+      "apply_url": "https://www.dankook.ac.kr/ko/-329",
+      "interview": "",
+      "scholarship": null,
+      "notes": {
+        "uz": "2027-yil mart uchun ikkala qabul ham yopilgan: 2026-yil 8–23-oktabr va 2–18-dekabr. Keyingi qabul sanalari hali e'lon qilinmagan. Javob ariza muddati tugagach 1–2 haftada chiqadi. Attestat apostil yoki Koreya konsulligi tasdig'i bilan kerak; asl nusxalar faqat qabul qilinganlardan so'raladi va qaytarilmaydi. Talaba ham, ota-onasi ham Koreya fuqarosi bo'lmasligi shart. Universitet 12 yillik maktab ta'limini so'raydi: 11 yillik attestat yetadimi, oldindan so'rang (apply@dankook.ac.kr).",
+        "ru": "Оба набора на март 2027 года закрыты: 8–23 октября и 2–18 декабря 2026 года. Даты следующего набора ещё не объявлены. Ответ выходит через 1–2 недели после окончания приёма. Аттестат нужен с апостилем или заверением консульства Кореи; оригиналы просят только у зачисленных и не возвращают. Ни студент, ни родители не должны быть гражданами Кореи. Университет просит 12 лет школы: заранее уточните, хватит ли 11-летнего аттестата (apply@dankook.ac.kr).",
+        "en": "Both rounds for March 2027 are closed: 8–23 October and 2–18 December 2026. The dates of the next intake are not announced yet. Results come out 1–2 weeks after applications close. The school certificate needs an apostille or confirmation by a Korean consulate; originals are asked only from those admitted and are not returned. Neither the student nor the parents may be Korean citizens. The university asks for 12 years of school: check in advance whether an 11-year certificate is enough (apply@dankook.ac.kr)."
+      },
+      "confidence": "official"
+    },
+    {
+      "code": "bachelor-en",
+      "level": "bachelor",
+      "name": {"uz": "Bakalavr, ingliz tilida", "ru": "Бакалавриат на английском языке", "en": "Bachelor's, English track"},
+      "teach": ["en"],
+      "fields": ["business", "it"],
+      "tuition": null,
+      "months": 48,
+      "fee": null,
+      "min_grade": null,
+      "tests": [{"test": "ielts", "min": 5.5}, {"test": "toefl", "min": 71}],
+      "tests_required": true,
+      "tests_note": null,
+      "school_years": 12,
+      "funds": null,
+      "docs": [],
+      "intakes": [
+        {"term": "2027-03", "open": "2026-10-08", "close": "2026-10-23", "docs_by": null, "result": null, "start": null, "sure": true},
+        {"term": "2027-03", "open": "2026-12-02", "close": "2026-12-18", "docs_by": null, "result": null, "start": null, "sure": true}
+      ],
+      "result_weeks": 2,
+      "method": "",
+      "apply_url": "https://www.dankook.ac.kr/ko/-329",
+      "interview": "",
+      "scholarship": null,
+      "notes": {
+        "uz": "2027-yil mart uchun ikkala qabul ham yopilgan: 2026-yil 8–23-oktabr va 2–18-dekabr. Keyingi qabul sanalari hali e'lon qilinmagan. Javob ariza muddati tugagach 1–2 haftada chiqadi. Attestat apostil yoki Koreya konsulligi tasdig'i bilan kerak; asl nusxalar faqat qabul qilinganlardan so'raladi va qaytarilmaydi. Talaba ham, ota-onasi ham Koreya fuqarosi bo'lmasligi shart. Universitet 12 yillik maktab ta'limini so'raydi: 11 yillik attestat yetadimi, oldindan so'rang (apply@dankook.ac.kr).",
+        "ru": "Оба набора на март 2027 года закрыты: 8–23 октября и 2–18 декабря 2026 года. Даты следующего набора ещё не объявлены. Ответ выходит через 1–2 недели после окончания приёма. Аттестат нужен с апостилем или заверением консульства Кореи; оригиналы просят только у зачисленных и не возвращают. Ни студент, ни родители не должны быть гражданами Кореи. Университет просит 12 лет школы: заранее уточните, хватит ли 11-летнего аттестата (apply@dankook.ac.kr).",
+        "en": "Both rounds for March 2027 are closed: 8–23 October and 2–18 December 2026. The dates of the next intake are not announced yet. Results come out 1–2 weeks after applications close. The school certificate needs an apostille or confirmation by a Korean consulate; originals are asked only from those admitted and are not returned. Neither the student nor the parents may be Korean citizens. The university asks for 12 years of school: check in advance whether an 11-year certificate is enough (apply@dankook.ac.kr)."
+      },
+      "confidence": "official"
+    }
+  ]
+}

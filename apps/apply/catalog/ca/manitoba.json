@@ -1,0 +1,169 @@
+{
+  "slug": "manitoba",
+  "name": "University of Manitoba",
+  "country": "CA",
+  "city": "Winnipeg",
+  "kind": "public",
+  "website": "https://umanitoba.ca",
+  "aliases": [
+    "manitoba",
+    "u of m",
+    "umanitoba",
+    "manitoba universiteti",
+    "манитоба",
+    "университет манитобы",
+    "манитобский университет",
+    "манитоба университети",
+    "winnipeg",
+    "vinnipeg",
+    "виннипег"
+  ],
+  "qs_rank": null,
+  "about": {
+    "uz": "Manitoba provinsiyasining Vinnipeg shahridagi davlat universiteti.",
+    "ru": "Государственный университет в Виннипеге, провинция Манитоба.",
+    "en": "A public university in Winnipeg, Manitoba."
+  },
+  "accept": {
+    "high": false
+  },
+  "sources": [
+    {
+      "url": "https://umanitoba.ca/explore/undergraduate-admissions/requirements/direct-entry",
+      "title": "Undergraduate admission requirements: direct entry",
+      "official": true
+    },
+    {
+      "url": "https://umanitoba.ca/explore/undergraduate-admissions/requirements/english-language-proficiency-requirements",
+      "title": "English language proficiency requirements",
+      "official": true
+    },
+    {
+      "url": "https://umanitoba.ca/explore/student-experience/tuition-and-financial-supports/international",
+      "title": "Tuition and financial supports for international students",
+      "official": true
+    },
+    {
+      "url": "https://umanitoba.ca/registrar/tuition-fees/undergraduate",
+      "title": "Undergraduate tuition and fees 2026-2027",
+      "official": true
+    },
+    {
+      "url": "https://umanitoba.ca/explore/sites/explore/files/2026-09/um-viewbook.pdf",
+      "title": "Viewbook 2027 (PDF): University 1 deadline for international applicants",
+      "official": true
+    },
+    {
+      "url": "https://apply.umanitoba.ca/portal/program-info",
+      "title": "Program Information Portal: deadlines for fall 2027",
+      "official": true
+    },
+    {
+      "url": "https://umanitoba.ca/explore/programs-of-study/university-1",
+      "title": "University 1",
+      "official": true
+    },
+    {
+      "url": "https://catalog.umanitoba.ca/undergraduate-studies/admissions/",
+      "title": "Academic Calendar: Undergraduate Admissions",
+      "official": true
+    },
+    {
+      "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/get-documents/financial-support.html",
+      "title": "Government of Canada: Study permit, proof of financial support",
+      "official": true
+    }
+  ],
+  "checked_at": "2026-12-22",
+  "programs": [
+    {
+      "code": "bachelor-en",
+      "level": "bachelor",
+      "name": {
+        "uz": "Bakalavr (ingliz tilida)",
+        "ru": "Бакалавриат (на английском)",
+        "en": "Bachelor's (in English)"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "business",
+        "engineering",
+        "science",
+        "humanities",
+        "social",
+        "architecture",
+        "agriculture"
+      ],
+      "majors": [
+        "Arts",
+        "Business (Asper School of Business)",
+        "Science",
+        "Engineering",
+        "Architecture",
+        "Agriculture"
+      ],
+      "tuition": {
+        "min": 24000,
+        "max": 31400,
+        "currency": "CAD",
+        "per": "year"
+      },
+      "months": null,
+      "fee": {
+        "amount": 130,
+        "currency": "CAD"
+      },
+      "min_grade": 70,
+      "tests": [
+        {
+          "test": "ielts",
+          "min": 6.5
+        },
+        {
+          "test": "toefl",
+          "min": 86
+        },
+        {
+          "test": "duolingo",
+          "min": 120
+        }
+      ],
+      "tests_required": true,
+      "tests_note": {
+        "uz": "IELTSda har bir bo'lim kamida 6.0, Duolingoda 105, TOEFLda 20 bo'lsin. 2026-yil 21-yanvardan topshirilgan TOEFL yangi shkalada: umumiy 4.5, har bir bo'lim 4.0. Sertifikat o'qish boshlanganda ham amal qilsin (2 yil).",
+        "ru": "В IELTS каждая часть не ниже 6.0, в Duolingo 105, в TOEFL 20. TOEFL, сданный с 21 января 2026 года, по новой шкале: 4.5 в целом, каждая часть 4.0. Сертификат должен действовать и на начало учёбы (2 года).",
+        "en": "Each part at least 6.0 in IELTS, 105 in Duolingo, 20 in TOEFL. TOEFL taken from 21 January 2026, on the new scale: 4.5 overall, 4.0 in each part. The certificate must still be valid when studies start (2 years)."
+      },
+      "school_years": null,
+      "funds": {
+        "amount": 23448,
+        "currency": "CAD"
+      },
+      "docs": [],
+      "intakes": [
+        {
+          "term": "2027-09",
+          "open": null,
+          "close": "2027-03-01",
+          "docs_by": "2027-07-07",
+          "result": null,
+          "start": null,
+          "sure": false
+        }
+      ],
+      "result_weeks": null,
+      "method": "portal",
+      "apply_url": "https://umanitoba.ca/explore/undergraduate-admissions/requirements/direct-entry",
+      "interview": "",
+      "scholarship": null,
+      "notes": {
+        "uz": "Narx universitet hisobida bir yilga, yig'imlari bilan (yili aniq emas): Arts 24 000, biznes 26 700, Science 28 000, muhandislik 31 400 Kanada dollari. University 1 (birinchi yil dasturi) uchun ingliz tili, matematika va yana ikki fandan o'rtacha 70% kerak, har biri kamida 60%. Ariza portalida 2027-yil kuzi uchun 1-mart yozilgan, 2027-yil qo'llanmasida xorijliklarga 1-may: 1-martgacha topshiring. O'qish ruxsatnomasi (study permit) uchun o'qish va yo'l pulidan tashqari yashashga 23 448 Kanada dollari ko'rsatiladi. O'zbek attestati bo'yicha alohida qoida topilmadi: universitetdan so'rang.",
+        "ru": "Цена — оценка университета за год со сборами (какой год — неясно): Arts 24 000, бизнес 26 700, Science 28 000, инженерия 31 400 канадских долларов. Для University 1 (программа первого года) нужно в среднем 70% по английскому, математике и ещё двум предметам, каждый не ниже 60%. На портале заявок для осени 2027 указано 1 марта, в справочнике 2027 года для иностранцев — 1 мая: подавайте до 1 марта. Для разрешения на учёбу (study permit) кроме денег на обучение и дорогу показывают 23 448 канадских долларов на жизнь. Отдельного правила для узбекского аттестата мы не нашли: уточните в университете.",
+        "en": "The price is the university's own estimate for a year, fees included (for which year is not clear): Arts CAD 24,000, business 26,700, Science 28,000, engineering 31,400. University 1 (the first-year programme) needs an average of 70% in English, mathematics and two more subjects, each at least 60%. The application portal gives 1 March for autumn 2027, the 2027 viewbook 1 May for international students: apply by 1 March. For the study permit you show CAD 23,448 for living, on top of the money for tuition and travel. We found no separate rule for the Uzbek certificate: ask the university."
+      },
+      "confidence": "official"
+    }
+  ]
+}

@@ -207,9 +207,9 @@
       "intakes": [
         {
           "term": "2027-09",
-          "close": "2027-06-20",
+          "close": "2027-04-30",
           "start": "2027-08-30",
-          "sure": true
+          "sure": false
         }
       ],
       "method": "portal",
@@ -273,8 +273,8 @@
       "intakes": [
         {
           "term": "2027-09",
-          "close": "2027-06-20",
-          "sure": true
+          "close": "2027-04-30",
+          "sure": false
         }
       ],
       "method": "portal",
@@ -365,8 +365,8 @@
       "intakes": [
         {
           "term": "2027-09",
-          "close": "2027-06-20",
-          "sure": true
+          "close": "2027-04-30",
+          "sure": false
         }
       ],
       "method": "portal",

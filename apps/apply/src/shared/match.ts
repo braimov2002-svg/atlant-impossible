@@ -3,7 +3,7 @@
 // university's, and every screen that shows a verdict says so.
 import type { Intake, Program, TestNeed, University } from './catalog.ts';
 import { addDays, addWorkDays, daysBetween } from './dates.ts';
-import { TESTS, type Currency } from './names.ts';
+import { TESTS, type Currency, type TestKey } from './names.ts';
 import { gradePercent, type Cert, type Profile } from './profile.ts';
 
 export interface Rules {
@@ -23,21 +23,25 @@ export const DEFAULT_RULES: Rules = { near_pct: 5, safe_rate: 80, safe_count: 5,
 /** How many units of a currency one US dollar buys. */
 export type Rates = Partial<Record<Currency, number>>;
 
-export type Verdict = 'safe' | 'good' | 'hard' | 'info' | 'no';
-export const VERDICT_ORDER: Verdict[] = ['safe', 'good', 'hard', 'info', 'no'];
+/** `wait` – everything fits, but the doors are closed until the next intake. */
+export type Verdict = 'safe' | 'good' | 'hard' | 'wait' | 'info' | 'no';
+export const VERDICT_ORDER: Verdict[] = ['safe', 'good', 'hard', 'wait', 'info', 'no'];
 
 /**
- * ok – met; near – met, but only just; fail – not met; info – the student has not
- * told us; none – the university has not said.
+ * ok – met; near – met, but only just; ask – not to the letter, the university has to say;
+ * fail – not met; info – the student has not told us; none – the university has not said.
  */
-export type CheckState = 'ok' | 'near' | 'fail' | 'info' | 'none';
+export type CheckState = 'ok' | 'near' | 'ask' | 'fail' | 'info' | 'none';
 export type Check =
-  | { key: 'education'; state: CheckState; need: 'school' | 'bachelor' | 'master' }
-  | { key: 'language'; state: CheckState; needs: TestNeed[]; have: Cert | null; strong: boolean; free: boolean }
+  /** `rule`: the ordinary school certificate is not enough here (Program.school_rule). */
+  | { key: 'education'; state: CheckState; need: 'school' | 'bachelor' | 'master'; rule?: Program['school_rule'] }
+  /** `other`: they hold a certificate of this language that the list does not name. */
+  | { key: 'language'; state: CheckState; needs: TestNeed[]; have: Cert | null; strong: boolean; free: boolean; other: boolean }
   | { key: 'grade'; state: CheckState; need: number | null; have: number | null }
   | { key: 'years'; state: CheckState; need: number; have: number | null }
   | { key: 'budget'; state: CheckState; need: number | null; have: number | null }
-  | { key: 'deadline'; state: CheckState; close: string | null; sendBy: string | null; days: number | null };
+  /** `soft`: the day is what the university recommends, later applications are looked at too. */
+  | { key: 'deadline'; state: CheckState; close: string | null; sendBy: string | null; days: number | null; soft: boolean };
 export type CheckKey = Check['key'];
 
 export interface Evaluation {
@@ -66,8 +70,10 @@ export function yearlyUsd(t: Program['tuition'], months: number | null | undefin
 export const sendByOf = (close: string | null | undefined, rules: Rules) => (close ? addWorkDays(close, -(rules.check_days + rules.portal_days)) : null);
 
 type Rounds = Pick<Program, 'intakes'>;
-/** May one still apply? Without a closing day: until the studies begin. */
-export const isOpen = (i: Pick<Intake, 'term' | 'close'>, today: string) => (i.close ? i.close >= today : `${i.term}-01` > today);
+/** May one still apply? Without a closing day, or with a merely recommended one: until the studies begin. */
+export const isOpen = (i: Pick<Intake, 'term' | 'close' | 'soft'>, today: string) => (!!i.close && i.close >= today) || ((!i.close || !!i.soft) && `${i.term}-01` > today);
+/** The day that really counts now: a recommended one that has passed no longer does. */
+export const closeOf = (i: Pick<Intake, 'close' | 'soft'> | null | undefined, today: string) => (!i?.close || (i.soft && i.close < today) ? null : i.close);
 
 /**
  * A start as it stands today. Some universities take applications several times for one
@@ -83,11 +89,27 @@ const terms = (list: Intake[]) => [...new Set(list.map((i) => i.term))].sort();
 export const openIntakes = (program: Rounds, today: string, rules: Rules): Intake[] =>
   terms(program.intakes.filter((i) => isOpen(i, today))).map((term) => intakeOf(program, term, today, rules)!);
 
-/** The start to aim for: the wanted one if it is still open, else the nearest open one, else the last there was. */
-export function pickIntake(program: Rounds, today: string, rules: Rules, wanted = ''): Intake | null {
+const monthNo = (term: string) => Number(term.slice(0, 4)) * 12 + Number(term.slice(5, 7));
+/**
+ * The start to aim for among the open ones: from the month `from` on, the closest to the
+ * wanted one, or else the first. When all are closed, the last there was.
+ */
+export function pickIntake(program: Rounds, today: string, rules: Rules, wanted = '', from = ''): Intake | null {
   const open = openIntakes(program, today, rules);
   const last = terms(program.intakes).at(-1);
-  return open.find((i) => i.term === wanted) ?? open[0] ?? (last ? intakeOf(program, last, today, rules) : null);
+  if (!open.length) return last ? intakeOf(program, last, today, rules) : null;
+  const later = open.filter((i) => i.term >= from);
+  const list = later.length ? later : open;
+  const away = (i: Intake) => Math.abs(monthNo(i.term) - monthNo(wanted));
+  return wanted ? list.reduce((best, i) => (away(i) < away(best) ? i : best)) : list[0];
+}
+type Studies = Pick<Profile, 'goals' | 'school' | 'uni'>;
+const isUpper = (program: Pick<Program, 'level'>) => program.level === 'master' || program.level === 'phd';
+/** The start this student should aim for: nobody can begin before finishing what the programme builds on. */
+export function aimFor(program: Pick<Program, 'level' | 'intakes'>, p: Studies, today: string, rules: Rules): Intake | null {
+  const src = isUpper(program) ? p.uni : p.uni?.finished ? null : p.school;
+  // Schools and universities in Uzbekistan finish in June.
+  return pickIntake(program, today, rules, p.goals.term, src && !src.finished && src.end_year ? `${src.end_year}-06` : '');
 }
 
 /** Certificates last a set number of years from the test day (IELTS, TOEFL, TOPIK: two). */
@@ -96,14 +118,35 @@ export const certValid = (c: Cert, today: string) => {
   return !years || !c.date || addDays(c.date, Math.round(years * 365.25)) >= today;
 };
 
+/** The lowest scores of each exam at CEFR B1, B2, C1 and C2, as its makers publish them. */
+const CEFR_FROM: Partial<Record<TestKey, readonly [number, number, number, number]>> = {
+  ielts: [4, 5.5, 7, 8.5], toefl: [42, 72, 95, 114], duolingo: [60, 100, 130, 155], pte: [43, 59, 76, 85], toeic: [550, 785, 945, 999], testdaf: [3, 3, 5, 9],
+};
+/** 3 – B1, 4 – B2, 5 – C1, 6 – C2; lower ones as they are; 0 – not to be compared. */
+const cefrOf = (test: TestKey, score: number) => {
+  if (test.startsWith('cefr_')) return score;
+  const from = CEFR_FROM[test];
+  return from ? 2 + from.filter((x) => score >= x).length : 0;
+};
+
 function language(program: Program, p: Profile, today: string): Extract<Check, { key: 'language' }> {
-  const base = { key: 'language' as const, needs: program.tests, have: null, strong: false, free: false };
+  const base = { key: 'language' as const, needs: program.tests, have: null, strong: false, free: false, other: false };
   const valid = p.certs.filter((c) => certValid(c, today));
   const pairs = program.tests.flatMap((need) => valid.filter((c) => c.test === need.test).map((c) => ({ need, c, over: (c.score - need.min) / TESTS[need.test].strong })));
   const best = pairs.sort((a, b) => b.over - a.over)[0];
   if (best && best.over >= 0) return { ...base, state: 'ok', have: best.c, strong: best.over >= 1 };
-  if (program.tests_required === false) return { ...base, state: 'ok', free: true, strong: true };
+  // Free to apply is not free to begin: a degree course then tests the language itself. Only a language course does not mind.
+  if (program.tests_required === false) return { ...base, state: 'ok', free: true, strong: program.level === 'language' };
   if (!program.tests.length) return { ...base, state: 'none' };
+  // Published lists are seldom complete: another exam of the same language and level is a question, not a refusal.
+  const others = valid.filter((c) => !program.tests.some((need) => need.test === c.test)).flatMap((c) =>
+    program.tests
+      .filter((need) => TESTS[need.test].lang && TESTS[need.test].lang === TESTS[c.test].lang)
+      .map((need) => ({ need, c, over: cefrOf(need.test, need.min) && cefrOf(c.test, c.score) ? cefrOf(c.test, c.score) - cefrOf(need.test, need.min) : -1 })),
+  );
+  const other = others.sort((a, b) => b.over - a.over)[0];
+  // C1 in any exam proves the B2 that a list writes as plain «B2».
+  if (other?.over >= 0) return { ...base, state: other.over > 0 && other.need.test.startsWith('cefr_') ? 'ok' : 'ask', have: other.c, other: true };
   if (best) return { ...base, state: 'fail', have: best.c };
   // Certificates of another kind, expired ones or an honest "not yet" are an answer; silence is not.
   return { ...base, state: p.certs.length || p.no_certs ? 'fail' : 'info' };
@@ -112,15 +155,19 @@ function language(program: Program, p: Profile, today: string): Extract<Check, {
 function education(program: Program, p: Profile, intake: Intake | null): Extract<Check, { key: 'education' }> {
   const need = program.level === 'master' ? 'bachelor' : program.level === 'phd' ? 'master' : 'school';
   const src = need === 'school' ? p.school : p.uni;
-  const out = (state: CheckState) => ({ key: 'education' as const, need, state }) as const;
+  const rule = need === 'school' ? program.school_rule : undefined;
+  const out = (state: CheckState) => ({ key: 'education' as const, need, state, ...(rule ? { rule } : {}) }) as const;
   // A degree above school also proves school.
   if (need === 'school' && p.uni?.finished) return out('ok');
-  if (!src) return out(p.school.end_year !== null || p.school.finished !== null ? 'fail' : 'info');
+  // Some time at a university may replace the preparatory year; without it the certificate does not open this door.
+  const told = p.school.end_year !== null || p.school.finished !== null;
+  if (rule === 'foundation' && (told || p.uni)) return out(p.uni ? 'ask' : 'fail');
+  if (!src) return out(told ? 'fail' : 'info');
   if (need !== 'school' && p.uni!.degree !== 'master' && p.uni!.degree !== need) return out(p.uni!.degree ? 'fail' : 'info');
-  if (src.finished) return out('ok');
+  const fine = rule === 'lyceum' ? 'ask' : 'ok';
+  if (src.finished) return out(fine);
   if (src.end_year === null) return out('info');
-  // Schools and universities in Uzbekistan finish in June.
-  return out(!intake || `${src.end_year}-06` <= intake.term ? 'ok' : 'fail');
+  return out(!intake || `${src.end_year}-06` <= intake.term ? fine : 'fail');
 }
 
 export function evaluate(o: {
@@ -133,9 +180,8 @@ export function evaluate(o: {
   stats?: { answers: number; accepted: number };
 }): Evaluation {
   const { profile: p, program, rules, today } = o;
-  const intake = pickIntake(program, today, rules, p.goals.term);
-  const sendBy = sendByOf(intake?.close, rules);
-  const upper = program.level === 'master' || program.level === 'phd';
+  const intake = aimFor(program, p, today, rules);
+  const upper = isUpper(program);
   const checks: Check[] = [education(program, p, intake), language(program, p, today)];
 
   const edu = upper ? p.uni : p.school;
@@ -151,13 +197,16 @@ export function evaluate(o: {
     const years = p.school.years === null ? null : p.school.years + extra;
     // School lasted 11 years in Uzbekistan. Whether 12 are meant literally only the university can say: our staff ask.
     const short = years === null ? 0 : program.school_years - years;
-    checks.push({ key: 'years', need: program.school_years, have: years, state: years === null ? 'info' : short <= 0 ? 'ok' : short <= 1 ? 'near' : 'fail' });
+    checks.push({ key: 'years', need: program.school_years, have: years, state: years === null ? 'info' : short <= 0 ? 'ok' : short <= 1 ? 'ask' : 'fail' });
   }
 
   const close = intake?.close ?? null;
+  const soft = !!intake?.soft;
+  const sendBy = sendByOf(closeOf(intake, today), rules);
+  const closed = !!close && close < today && !(soft && isOpen(intake!, today));
   checks.push({
-    key: 'deadline', close, sendBy, days: close ? daysBetween(today, close) : null,
-    state: !close ? 'none' : close < today ? 'fail' : sendBy! < today ? 'near' : 'ok',
+    key: 'deadline', close, sendBy, soft, days: close ? daysBetween(today, close) : null,
+    state: !close ? 'none' : closed ? 'fail' : close < today ? 'ask' : sendBy! < today ? 'near' : 'ok',
   });
 
   const price = yearlyUsd(program.tuition, program.months, o.rates);
@@ -174,8 +223,10 @@ export function evaluate(o: {
   const rate = o.stats && o.stats.answers >= rules.safe_count && (o.stats.accepted / o.stats.answers) * 100 >= rules.safe_rate;
   const margin = lang.strong && (min === null || (have !== null && have >= min + 2 * rules.near_pct));
 
-  const verdict: Verdict = any('fail') ? 'no' : any('info') ? 'info' : any('near') ? 'hard' : margin && (o.university.accept.high || rate) ? 'safe' : 'good';
-  const fails = checks.filter((c) => c.state === 'fail');
-  const fix = lang.state === 'fail' && fails.length === 1 ? (program.tests.find((t) => t.test === lang.have?.test) ?? program.tests[0] ?? null) : null;
+  // A closed intake is no judgement about the student: there will be another.
+  const lacks = checks.filter((c) => c.state === 'fail' && c.key !== 'deadline');
+  const verdict: Verdict =
+    lacks.length ? 'no' : any('info') ? 'info' : closed ? 'wait' : any('near') || any('ask') ? 'hard' : margin && (o.university.accept.high || rate) ? 'safe' : 'good';
+  const fix = lang.state === 'fail' && lacks.length === 1 ? (program.tests.find((t) => t.test === lang.have?.test) ?? program.tests[0] ?? null) : null;
   return { verdict, met, total: official.length, checks, intake, sendBy, fix };
 }

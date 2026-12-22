@@ -42,7 +42,7 @@ const byAll = (a: number[], b: number[]) => {
 const fits = (x: Program, p: Profile) =>
   (p.goals.fields.length && x.fields.some((f) => p.goals.fields.includes(f)) ? 1 : 0) + (p.goals.teach.length && x.teach.some((l) => p.goals.teach.includes(l)) ? 1 : 0);
 /** Open and announced, open without a date, closing before our staff can manage, closed. */
-const door = (o: Option) => ({ ok: 0, none: 1, info: 1, near: 2, fail: 3 })[o.ev.checks.find((c) => c.key === 'deadline')!.state];
+const door = (o: Option) => ({ ok: 0, none: 1, info: 1, near: 2, ask: 2, fail: 3 })[o.ev.checks.find((c) => c.key === 'deadline')!.state];
 const price = (o: Option) => o.usd ?? 1e9;
 /** Of those not possible yet, the one that lacks a single certificate is the closest. */
 const near = (o: Option) => (o.ev.verdict === 'no' && !o.ev.fix ? 1 : 0);
@@ -52,13 +52,16 @@ export function matchAll(c: Catalog, profile: Profile, today: string, want: Want
   const out: Match[] = [];
   for (const university of c.universities) {
     if (want.countries?.length && !want.countries.includes(university.country)) continue;
-    const options = university.programs
-      .filter((x) => (level === 'all' || x.level === level) && (!want.field || !x.fields.length || x.fields.includes(want.field)))
+    const at = (wanted: Level | 'all') => university.programs
+      .filter((x) => (wanted === 'all' || x.level === wanted) && (!want.field || !x.fields.length || x.fields.includes(want.field)))
       .map((program): Option => ({
         program,
         ev: evaluate({ profile, program, university, rates: c.rates, rules: c.rules, today, stats: c.stats[university.id] }),
         usd: yearlyUsd(program.tuition, program.months, c.rates)?.min ?? null,
-      }))
+      }));
+    const direct = at(level);
+    // Where a bachelor's is out of reach today, the university's own preparatory year may be the way into it.
+    const options = [...direct, ...(level === 'bachelor' && direct.every((o) => o.ev.verdict === 'no') ? at('foundation') : [])]
       .sort((a, b) => byAll([rank(a.ev.verdict), near(a), -fits(a.program, profile), door(a), price(a)], [rank(b.ev.verdict), near(b), -fits(b.program, profile), door(b), price(b)]));
     if (options.length) out.push({ university, options, best: options[0] });
   }
@@ -72,7 +75,7 @@ export function matchAll(c: Catalog, profile: Profile, today: string, want: Want
 
 /** How many universities got each verdict. */
 export function tally(list: Match[]): Record<Verdict, number> {
-  const n = { safe: 0, good: 0, hard: 0, info: 0, no: 0 };
+  const n = { safe: 0, good: 0, hard: 0, wait: 0, info: 0, no: 0 };
   for (const m of list) n[m.best.ev.verdict]++;
   return n;
 }

@@ -54,7 +54,7 @@ export default function Home() {
             {best.map(({ university: u, best: b }) => (
               <Row
                 key={u.id} to={`/u/${u.slug}`} lead={<Tile word={u.slug} size={56} />} title={u.name} end={<Signal verdict={b.ev.verdict} />}
-                sub={<><Flag country={u.country} /> {u.city}{b.ev.intake?.close ? `, ${t('until', { day: f.day(b.ev.intake.close) })}` : ''}</>}
+                sub={<><Flag country={u.country} /> {u.city}{b.program.level === 'foundation' ? `, ${f.level('foundation').toLowerCase()}` : ''}{b.ev.intake?.close && b.ev.verdict !== 'wait' ? `, ${t('until', { day: f.day(b.ev.intake.close) })}` : ''}</>}
               />
             ))}
           </Rows>

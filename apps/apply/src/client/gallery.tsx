@@ -13,6 +13,7 @@ import { Checks } from './ui/checks';
 import { DocState, Guide } from './ui/docs';
 import { MomentField, NumberField } from './ui/fields';
 import { Floats, Menu, Sheet, confirm, toast } from './ui/float';
+import { History, Letters } from './ui/history';
 import { Avatar, Banner, Btn, Choice, DateField, Empty, Estimate, Facts, Flag, IconBtn, Input, Meter, Page, Password, Row, Rows, SearchBox, Section, Select, Signal, Skeleton, StatusMark, Switch, Tabs, Tag, TextArea, Tick } from './ui/kit';
 import { Route } from './ui/line';
 import { Langs, Shell } from './ui/shell';
@@ -56,6 +57,19 @@ function Parts() {
         <div className="cluster g20">{(['verified', 'uploaded', 'missing', 'rejected', 'expired', 'optional', 'staff'] as const).map((s) => <DocState key={s} state={s} />)}<DocState state="missing" later /></div>
         <div className="cluster" style={{ marginTop: 12 }}><Btn kind="soft" onClick={() => setUp({ type: 'passport' })}>Pasport</Btn><Btn kind="soft" onClick={() => setUp({ type: 'school_diploma', part: 'translation', langs: ['en', 'ko'], note: { uz: 'Tarjima notarius tasdig‘i bilan bo‘lsin.' } })}>Tarjima</Btn><Btn kind="soft" onClick={() => setUp({ type: 'photo' })}>Foto</Btn></div>
         <Guide type="passport" />
+      </Section>
+      <Section title="Tarix va xatlar">
+        <div className="cols">
+          <History events={[
+            { id: 1, at: '2026-12-01 09:00:00', kind: 'status', status: 'submitted', unusual: false, doc: null, note: '', public: true, by: { id: 4, name: 'Malika Karimova' } },
+            { id: 2, at: '2026-12-03 09:00:00', kind: 'status', status: 'fix', unusual: false, doc: 'passport', note: 'Rasm xira, pastki qatorni o‘qib bo‘lmayapti.', public: true, by: { id: 2, name: 'Nodira Aliyeva' } },
+            { id: 3, at: '2026-12-04 10:00:00', kind: 'edit', status: null, unusual: false, doc: null, note: 'portal_login,portal_secret', public: false, by: { id: 2, name: 'Nodira Aliyeva' } },
+            { id: 4, at: '2026-12-05 10:00:00', kind: 'note', status: null, unusual: false, doc: null, note: 'Universitetga qo‘ng‘iroq qildim, javob dushanba kuni.', public: false, by: { id: 2, name: 'Nodira Aliyeva' } },
+            { id: 5, at: '2026-12-20 10:00:00', kind: 'letter', status: null, unusual: false, doc: null, note: 'Admission result', public: true, by: null },
+            { id: 6, at: '2026-12-21 10:00:00', kind: 'status', status: 'accepted', unusual: true, doc: null, note: '', public: true, by: { id: 2, name: 'Nodira Aliyeva' } },
+          ]} />
+          <Letters letters={[{ id: 1, application_id: 1, from: 'admission@sejong.example', subject: 'Admission result', body: 'Dear applicant,\n\nWe are pleased to inform you …', source: 'mail', suggested: 'accepted', handled: false, files: [], created_at: '2026-12-20 10:00:00' }]} foot={() => <Btn>Ko‘rib chiqdim</Btn>} />
+        </div>
       </Section>
       <Section title="Suhbat"><Chat empty={<p className="muted">Savolingizni yozing.</p>} /></Section>
       {up && <UploadSheet what={up} onClose={() => setUp(null)} />}
@@ -114,7 +128,7 @@ function Gallery() {
         <Estimate />
       </Section>
       <Section title="Holatlar">
-        <div className="cluster g20">{(['safe', 'good', 'hard', 'info', 'no'] as const).map((v) => <Signal key={v} verdict={v} />)}</div>
+        <div className="cluster g20">{(['safe', 'good', 'hard', 'wait', 'info', 'no'] as const).map((v) => <Signal key={v} verdict={v} />)}</div>
         <div className="cluster g20" style={{ marginTop: 14 }}>{(['draft', 'submitted', 'fix', 'review', 'accepted', 'rejected', 'withdrawn'] as const).map((s) => <StatusMark key={s} status={s} />)}</div>
         <div className="cluster" style={{ marginTop: 14 }}><Tag>Bakalavr</Tag><Tag tone="ok">Tasdiqlandi</Tag><Tag tone="warn">taxminan</Tag><Tag tone="bad">Rad etildi</Tag></div>
         <div style={{ marginTop: 14 }}><Meter value={72} label="Profil" /></div>

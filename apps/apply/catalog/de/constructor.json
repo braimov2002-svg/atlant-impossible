@@ -23,9 +23,9 @@
   ],
   "qs_rank": null,
   "about": {
-    "uz": "Bremendagi xususiy universitet. O'qish ingliz tilida, talabalar kampusdagi yotoqxonada yashashi mumkin.",
-    "ru": "Частный университет в Бремене. Учёба на английском, студенты могут жить в общежитии на кампусе.",
-    "en": "A private university in Bremen. Teaching is in English and students can live in housing on campus."
+    "uz": "Bremendagi universitet. Talabalar kampusdagi yotoqxonada yashashi mumkin.",
+    "ru": "Университет в Бремене. Студенты могут жить в общежитии на кампусе.",
+    "en": "A university in Bremen, Germany. Students can live in housing on campus."
   },
   "accept": {
     "high": false,
@@ -113,24 +113,7 @@
         "amount": 11904,
         "currency": "EUR"
       },
-      "docs": [
-        {
-          "type": "passport",
-          "required": true
-        },
-        {
-          "type": "school_diploma",
-          "required": true
-        },
-        {
-          "type": "school_transcript",
-          "required": true
-        },
-        {
-          "type": "language_cert",
-          "required": true
-        }
-      ],
+      "docs": [],
       "intakes": [
         {
           "term": "2027-09",
@@ -144,12 +127,12 @@
       "apply_url": "https://constructor.university/admission-aid/application-information-undergraduate",
       "interview": "",
       "scholarship": {
-        "uz": "Barcha abituriyentlar maktab baholariga qarab beriladigan stipendiyaga avtomatik ko'rib chiqiladi: 10 000 yevrogacha.",
-        "ru": "Всех поступающих автоматически рассматривают на стипендию по школьным оценкам: до 10 000 евро.",
-        "en": "Every applicant is considered for a scholarship based on school grades: up to 10,000 euros."
+        "uz": "Barcha abituriyentlar maktab baholariga qarab beriladigan stipendiya uchun avtomatik ko'rib chiqiladi: 10 000 yevrogacha. Bu yiligami yoki butun o'qish uchunmi, universitetdan so'rang.",
+        "ru": "Всех поступающих автоматически рассматривают на стипендию по школьным оценкам: до 10 000 евро. За год это или за всё обучение, уточните у университета.",
+        "en": "Every applicant is considered for a scholarship based on school grades: up to 10,000 euros. Ask the university whether this is per year or for the whole degree."
       },
       "notes": {
-        "uz": "Ro'yxatga olish to'lovi Yevropa Ittifoqidan tashqaridan kelganlar uchun 940 yevro. Kampusda ikki kishilik xona sentabrdan maygacha 4 000 yevro. Erta qabul 2027 yil 1-fevralgacha, keyin arizalar 31-iyulgacha navbat bilan ko'riladi. Javob odatda 2–4 haftada. Viza uchun yopiq hisobda 11 904 yevro kerak, bu summa 2027 yilda oshishi mumkin.",
+        "uz": "Ro'yxatga olish to'lovi Yevropa Ittifoqidan tashqaridan kelganlar uchun 940 yevro. Kampusda ikki kishilik xona sentabrdan maygacha 4 000 yevro. Erta qabul 2027 yil 1-fevralgacha, keyin arizalar 31-iyulgacha navbat bilan ko'riladi. Javob odatda 2–4 haftada. Viza uchun bloklangan hisobda 11 904 yevro kerak, bu summa 2027 yilda oshishi mumkin.",
         "ru": "Регистрационный сбор для студентов не из ЕС 940 евро. Место в общей комнате на кампусе с сентября по май 4 000 евро. Ранний приём до 1 февраля 2027 года, дальше заявки рассматривают по очереди до 31 июля. Ответ обычно через 2–4 недели. Для визы нужно 11 904 евро на блокированном счёте, в 2027 году сумма может вырасти.",
         "en": "The enrolment fee for non-EU students is 940 euros. A shared room on campus costs 4,000 euros from September to May. Early admission runs until 1 February 2027; after that applications are reviewed in turn until 31 July. The answer usually comes in 2 to 4 weeks. The visa needs 11,904 euros in a blocked account; this may rise in 2027."
       },
@@ -184,30 +167,8 @@
         "amount": 11904,
         "currency": "EUR"
       },
-      "docs": [
-        {
-          "type": "passport",
-          "required": true
-        },
-        {
-          "type": "school_diploma",
-          "required": true
-        },
-        {
-          "type": "school_transcript",
-          "required": true
-        },
-        {
-          "type": "language_cert",
-          "required": true
-        }
-      ],
-      "intakes": [
-        {
-          "term": "2027-09",
-          "sure": false
-        }
-      ],
+      "docs": [],
+      "intakes": [],
       "result_weeks": 4,
       "method": "portal",
       "apply_url": "https://constructor.university/admission-aid/application-information-undergraduate",
@@ -218,7 +179,7 @@
         "ru": "Для тех, кому пока не хватает английского или школьной подготовки для бакалавриата. Чтобы начать весной 2027 года, заявку подают до 31 декабря 2026 года.",
         "en": "For those whose English or schooling is not yet enough for a bachelor's. To start in spring 2027, apply by 31 December 2026."
       },
-      "confidence": "official"
+      "confidence": "secondary"
     }
   ]
 }

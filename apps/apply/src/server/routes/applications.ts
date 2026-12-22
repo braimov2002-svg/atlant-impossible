@@ -2,11 +2,11 @@ import { Hono } from 'hono';
 import { checkUniversity, type University } from '../../shared/catalog';
 import { askFor, type Need } from '../../shared/checklist';
 import { addWorkDays, tashkentToday } from '../../shared/dates';
-import { openIntakes, pickIntake } from '../../shared/match';
+import { aimFor, openIntakes } from '../../shared/match';
 import { DOC_TYPES, type DocType } from '../../shared/names';
 import { canMove, STATUSES, type Status } from '../../shared/status';
 import { limit, logAccess, logStmt, needApplication } from '../access';
-import { appDetail, appRows, briefOf, datesOf, dueDay, move, programOf, setSql, useDocs, type Fields } from '../apps';
+import { appDetail, appRows, briefOf, datesOf, dueDay, move, neededBy, programOf, setSql, useDocs, type Fields } from '../apps';
 import { staffOnly, studentOnly } from '../auth';
 import { openMaybe, sealText } from '../crypto';
 import { bad, badWith, body, day, first, idOf, link, longText, paramId, parse, stamp, stmt, text, type Body, type Ctx, type Env } from '../db';
@@ -23,6 +23,8 @@ app.get('/', studentOnly, async (c) => {
   return c.json({ applications: await appRows(c.env, me, 'a.user_id = ?', [me.id]) });
 });
 
+app.get('/needed', studentOnly, async (c) => c.json({ needed: await neededBy(c.env, c.get('user')) }));
+
 app.post('/', studentOnly, async (c) => {
   const db = c.env.DB;
   const me = c.get('user');
@@ -38,8 +40,8 @@ app.post('/', studentOnly, async (c) => {
   const wanted = text(b.term, 7);
   const { rules } = await getSettings(db);
   if (wanted && !openIntakes(program, today, rules).some((i) => i.term === wanted)) bad('invalid:term');
-  const goals = (await readStudies(db, [me.id])).get(me.id)!.goals;
-  const term = wanted || pickIntake(program, today, rules, goals.term)?.term || '';
+  const studies = (await readStudies(db, [me.id])).get(me.id)!;
+  const term = wanted || aimFor(program, studies, today, rules)?.term || '';
   const d = datesOf(program, term, rules);
   try {
     const res = await stmt(

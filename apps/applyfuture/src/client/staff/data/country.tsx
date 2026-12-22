@@ -48,7 +48,7 @@ export default function CountryPage({ params }: PageProps) {
       actions={wide || !admin ? (
         <><Btn kind="line" size="s" icon="clipboard-text" to={log}>{t('log')}</Btn>{admin && <Btn kind="line" size="s" icon="pencil-simple" disabled={!country || !all} onClick={() => setEditing(true)}>{t('edit')}</Btn>}</>
       ) : (
-        <Menu label={t('more')} items={[{ label: t('log'), icon: 'clipboard-text', run: () => void go(log) }, { label: t('edit'), icon: 'pencil-simple', run: () => setEditing(true) }]} />
+        <Menu label={t('more')} items={[{ label: t('log'), icon: 'clipboard-text', run: () => void go(log) }, ...(country && all ? [{ label: t('edit'), icon: 'pencil-simple' as const, run: () => setEditing(true) }] : [])]} />
       )}
     >
       <Show q={q} lines={10}>

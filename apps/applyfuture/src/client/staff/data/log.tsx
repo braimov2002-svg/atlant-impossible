@@ -72,7 +72,7 @@ function List({ country, institution }: { country: string; institution: number |
               <h2 className="h2">{f.upper(`${day === today ? `${t('today')}, ` : day === addDays(today, -1) ? `${t('yesterday')}, ` : ''}${f.day(day)}`)}</h2>
               {runs.map(({ key, first, deeds }) => (
                 <div key={key}>
-                  {!institution && <h3 className="h3 dl-wave"><Where line={first} /></h3>}
+                  {!institution && <h3 className="h3 dl-wave"><Where line={first} alone={!!country} /></h3>}
                   <ul className="dl-log">{deeds.map((deed) => <Line key={deed.at(-1)!.id} deed={deed} />)}</ul>
                 </div>
               ))}
@@ -86,15 +86,15 @@ function List({ country, institution }: { country: string; institution: number |
   );
 }
 
-/** Which institution, or which country: it stands once above what was done there. */
-function Where({ line: x }: { line: DataLine }) {
+/** Which institution, or which country: it stands once above what was done there. `alone`: the lines are all of one country. */
+function Where({ line: x, alone }: { line: DataLine; alone: boolean }) {
   const { t, f } = useWords();
   const country = x.country && <><Flag country={x.country} />{f.country(x.country)}</>;
   if (!x.institution && !isGone(x)) return x.country ? <Link className="dl-name" to={`/staff/data/${x.country}`}>{country}</Link> : null;
   return (
     <span className="dl-at">
       {x.institution ? <Link className="dl-name" to={deskOf(x.institution.id)}>{x.institution.name}</Link> : <span className="muted">{f.upper(t('dl_gone'))}</span>}
-      <span className="dl-land">{country}</span>
+      {!alone && <span className="dl-land">{country}</span>}
     </span>
   );
 }

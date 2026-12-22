@@ -2,7 +2,7 @@
 // which rows need what. The server cleans what comes in with it, the data desk draws its forms from
 // it, and draft files (catalog/FORMAT.md) are checked with it.
 import { FEE_KINDS, FEE_PER, INSTITUTION_TYPES, METHODS, ROUTE_KINDS, SOURCE_KINDS, SUBMITS, VISA_KINDS, type RequirementKind, type RouteKind } from './catalog.ts';
-import { isDay } from './dates.ts';
+import { addDays, isDay, tashkentToday } from './dates.ts';
 import { CITIZENSHIPS, CURRENCIES, DOC_TYPES, FIELDS, isCountry, LEVELS, SECTIONS, TEACH_LANGS, TESTS, type Section, type TestKey, type Text3 } from './names.ts';
 import { SCALES, type Scale } from './profile.ts';
 
@@ -343,7 +343,9 @@ function reader(raw: unknown) {
   const readSources = () => {
     for (const [k, v] of Object.entries(isObject(input.sources) ? input.sources : {})) {
       const s = cleanSource(v);
-      say(`sources.${k}`, [...s.problems, ...(s.row.seen_at ? [] : ['seen_at:required'])]);
+      // Today there may be tomorrow here. Nobody has read a page later than that: what our staff correct meanwhile would count as older.
+      const ahead = (s.row.seen_at as string) > addDays(tashkentToday(), 1);
+      say(`sources.${k}`, [...s.problems, ...(!s.row.seen_at ? ['seen_at:required'] : ahead ? ['seen_at:invalid'] : [])]);
       sources[k] = s.row;
     }
     return sources;
@@ -387,9 +389,6 @@ export function readDraft(raw: unknown): { draft: Draft; problems: string[] } {
   });
   // One without a proof of recognition comes in like any other draft: the desk says what it lacks, and nobody can publish it.
   if (!programs.length) problems.push('programs:required');
-  // What students read of an institution is one value of the database, and that takes 2 MB. (The quotes stay at the desk.)
-  const told = JSON.stringify([accreditations, programs], (k, v) => (k === 'quote' || v === null ? undefined : v));
-  if (new TextEncoder().encode(told).length > 1_900_000) problems.push('file:too_long');
   return { draft: { institution: inst.row, sources, accreditations, programs }, problems };
 }
 

@@ -1,4 +1,4 @@
-// The pieces of the catalog's desk, with the facts of an institution of their own: /gallery.html?facts=<id>
+// The pieces of the catalog's desk, with the facts of an institution of their own, on its page /staff/data/u/:id
 import { monthOf, moved, movedFile, movedTerm } from '../../scripts/calendar.mjs';
 import { demoFiles } from '../../scripts/invent.mjs';
 
@@ -22,7 +22,8 @@ async function college(t, lang = 'en') {
   const card = (words) => p.page.locator('.da-card').filter({ hasText: words }).first();
   return {
     p, id, all, row, card, read,
-    show: () => p.open(`/gallery.html?facts=${id}&role=staff&lang=${lang}`),
+    /** The page nearly all of its facts are from. */
+    show: async () => p.open(`/staff/data/u/${id}?source=${(await read()).sources.find((s) => s.title === 'International admission').id}`),
     /** Opens the page the first group is from, and comes back. */
     look: async () => {
       const [tab] = await Promise.all([p.ctx.waitForEvent('page'), p.page.getByRole('link', { name: 'Open the page' }).first().click()]);

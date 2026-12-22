@@ -105,6 +105,31 @@ describe('an institution with 60 programmes and 1,500 facts', () => {
   }, 120_000);
 });
 
+describe('an institution that is told in more than one value of the database can hold', () => {
+  it('whoever brings it to this hears so, and students keep what they had until there is room again', async () => {
+    const long = 'x'.repeat(1400);
+    const papers = Array.from({ length: 100 }, () => ({ type: 'other', note: { uz: long, ru: long, en: long }, source: 'guide', quote: 'Papers' }));
+    const id = await enters(admin, draft('no-room', { programs: [programme('bachelor-ko', { required_documents: papers })] }));
+    const page = (await detailOf(admin, id)).sources.find((s) => s.kind === 'official')!.id;
+    const passport = async (citizenship: string) => ofTable(await detailOf(admin, id), 'required_documents').find((f) => f.row.citizenship === citizenship)!;
+    /** For whoever has a paper of their own, all the others are told once more. */
+    const asks = async (citizenship: string) => {
+      const parent = (await detailOf(admin, id)).programs[0].id;
+      await does(admin)('POST', '/data/facts/required_documents', { parent, source_id: page, row: { type: 'passport', citizenship, quote: 'Passport' } });
+      const f = await passport(citizenship);
+      return admin('POST', '/data/confirm', { facts: [{ table: f.table, id: f.id, was: f.updated_at }] });
+    };
+    const told = async () => Object.keys((await within(3000, () => does(student)<CatalogCountry>('GET', '/catalog/KR'))).universities.find((u) => u.id === id)!.programs[0].only ?? {}).sort();
+    for (const k of ['KG', 'KZ', 'UZ']) expect(await asks(k)).toMatchObject({ status: 200, body: { done: 1 } });
+    expect(await asks('TJ')).toEqual({ status: 503, body: { error: 'full' } });
+    expect(await told()).toEqual(['KG', 'KZ', 'UZ']);
+    const f = await passport('KZ');
+    await does(admin)('DELETE', `/data/facts/required_documents/${f.id}`, { was: f.updated_at });
+    expect(await told()).toEqual(['KG', 'TJ', 'UZ']);
+    await does(admin)('DELETE', `/data/institutions/${id}`);
+  }, 120_000);
+});
+
 /** Copies of an institution with everything it has, until there are `n` of them in all: through the front door it would take an hour. */
 async function copies(id: number, n: number) {
   const cols = async (t: string, ...not: string[]) => (await many<{ name: string }>(`SELECT name FROM pragma_table_info('${t}')`)).map((x) => x.name).filter((k) => !['id', ...not].includes(k));

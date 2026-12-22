@@ -81,7 +81,7 @@ export default function Import() {
       />
       {files.length ? (
         <div className={over ? 'stack g20 di-files over' : 'stack g20 di-files'} ref={list}>
-          {files.map((x) => <OneFile key={x.name} file={x} problems={problemsOf(x)} busy={busy} onLeave={() => setFiles((old) => old.filter((y) => y.name !== x.name))} />)}
+          {files.map((x) => <OneFile key={x.name} file={x} problems={problemsOf(x)} busy={busy} alone={files.length === 1} onLeave={() => setFiles((old) => old.filter((y) => y.name !== x.name))} />)}
           {ready.length > 0 && (
             <Tick checked={by === 'staff'} onChange={(on) => setBy(on ? 'staff' : 'ai')}>{t('im_staff')}</Tick>
           )}
@@ -91,7 +91,7 @@ export default function Import() {
           </div>
         </div>
       ) : (
-        <div className={over ? 'drop over' : 'drop'}>
+        <div className={over ? 'drop di-drop over' : 'drop di-drop'}>
           <div className="di-by-mouse"><Icon name="upload-simple" size={32} /><p>{t('im_drop')}</p></div>
           {choose('im_choose')}
           <p className="small muted">{t('im_format')}</p>
@@ -101,7 +101,7 @@ export default function Import() {
   );
 }
 
-function OneFile({ file: { name, read, done, error }, problems, busy, onLeave }: { file: Chosen; problems: string[]; busy: boolean; onLeave: () => void }) {
+function OneFile({ file: { name, read, done, error }, problems, busy, alone, onLeave }: { file: Chosen; problems: string[]; busy: boolean; alone: boolean; onLeave: () => void }) {
   const { t, f } = useWords();
   const place = read.kind === 'institution' ? read.draft.institution : undefined;
   const country = (read.kind === 'country' ? read.draft.country : place?.country) as string | undefined;
@@ -122,7 +122,7 @@ function OneFile({ file: { name, read, done, error }, problems, busy, onLeave }:
       {read.kind && !done && <Holds read={read} there={there} />}
       {problems.length > 0 && <Problems read={read} problems={problems} />}
       <ErrorLine error={error} />
-      {done && <Result done={done} country={read.kind === 'country' ? country : undefined} />}
+      {done && <Result done={done} country={read.kind === 'country' ? country : undefined} alone={alone} />}
     </section>
   );
 }
@@ -192,13 +192,15 @@ function Problems({ read, problems }: { read: FileRead; problems: string[] }) {
 }
 
 /** What became of it, and where one goes on. */
-function Result({ done, country }: { done: DataImport; country: string | undefined }) {
+function Result({ done, country, alone }: { done: DataImport; country: string | undefined; alone: boolean }) {
   const { t, f } = useWords();
   const some = done.added + done.changed > 0;
+  // Of several files none is the one to go on with.
+  const kind = alone ? 'main' : 'line';
   return (
     <Banner
       tone={some ? 'ok' : 'plain'} title={t(some ? 'im_done' : 'im_nothing')}
-      action={country ? <Btn size="s" to={`/staff/data/${country}?part=visa`}>{t('i_to_country')}</Btn> : <Btn size="s" to={deskOf(done.id!)}>{t(some ? 'im_go' : 'im_to')}</Btn>}
+      action={country ? <Btn kind={kind} size="s" to={`/staff/data/${country}?part=visa`}>{t('i_to_country')}</Btn> : <Btn kind={kind} size="s" to={deskOf(done.id!)}>{t(some ? 'im_go' : 'im_to')}</Btn>}
     >
       <Facts items={(['added', 'changed', 'same', 'kept'] as const).map((k) => [t(`im_${k}`), done[k] > 0 && f.num(done[k])])} />
     </Banner>

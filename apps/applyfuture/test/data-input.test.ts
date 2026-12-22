@@ -4,6 +4,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import {
   cleanFact, cleanInstitution, cleanSource, columnsOf, COMMON_FIELDS, FACT_TABLES, fieldsOf, fromColumns, INSTITUTION_FIELDS, readDraft, SOURCE_FIELDS, toColumns, type FactRow, type FactTable, type Raw,
 } from '../src/shared/facts';
+import { CITIZENSHIPS } from '../src/shared/names';
 import type { CatalogCountry, DataFact } from '../src/shared/types';
 import { brings, checks, day, detailOf, does, draft, enters, programme, ref, rowsOf, TERM, TODAY } from './desk';
 import { client, env, many, one, person, startDb, stopDb, type Client } from './helpers';
@@ -131,13 +132,14 @@ describe('at the door of the desk', () => {
 describe('whatever is sent to a route', () => {
   let id: number, source: number, report: number, fact: DataFact;
   const COUNTRY = { code: 'VN', name_en: 'Viet Nam', name_uz: 'Vyetnam', name_ru: 'Вьетнам', currency: 'USD', zone: 'Asia/Ho_Chi_Minh', wave: 9, state: 'hidden', list_name: 'List', list_url: 'https://list.example/', list_count: 5 };
-  /** Every request that brings something, as it should be; `was` are always the moments of now. */
+  /** Every request that brings something, as it should be; `was` is always how it stands now. */
   const routes = async (): Promise<[string, string, Raw][]> => {
     const [f, i, k] = [await one('SELECT updated_at FROM accreditations WHERE id = ?', fact.id), await one('SELECT updated_at FROM institutions WHERE id = ?', id), await one(`SELECT updated_at FROM countries WHERE code = 'KR'`)].map((x) => x?.updated_at);
     const own = `/data/facts/accreditations/${fact.id}`;
+    const page = await one('SELECT url, title, kind, language FROM sources WHERE id = ?', source);
     return [
       ['POST', '/data/countries', COUNTRY], ['PATCH', '/data/countries/KR', { was: k, wave: 1, list_name: 'List' }], ['PATCH', `/data/institutions/${id}`, { was: i, city: 'Busan' }], ['POST', `/data/institutions/${id}/state`, { state: 'published' }],
-      ['POST', '/data/import', { file: draft('routes'), by: 'ai' }], ['POST', '/data/sources', { institution: id, country: 'KR', ...PAGE }], ['POST', '/data/facts/programs', { parent: id, source_id: source, row: { ...GOOD.programs, code: 'bachelor-en' } }],
+      ['POST', '/data/import', { file: draft('routes'), by: 'ai' }], ['POST', '/data/sources', { institution: id, country: 'KR', ...PAGE }], ['PATCH', `/data/sources/${source}`, { was: page, title: 'Guide' }], ['POST', '/data/facts/programs', { parent: id, source_id: source, row: { ...GOOD.programs, code: 'bachelor-en' } }],
       ['PUT', own, { was: f, source_id: source, row: GOOD.accreditations }], ['POST', '/data/confirm', { facts: [ref({ ...fact, updated_at: f })] }], ['POST', '/data/outdate', { facts: [ref({ ...fact, updated_at: f })] }], ['DELETE', own, { was: f }],
       ['POST', `/data/reports/${report}`, { state: 'right', answer: 'Thank you.' }], ['POST', '/catalog/reports', { university: 'routes', program: 'bachelor-en', part: 'price', text: 'Wrong.' }],
     ];
@@ -247,6 +249,8 @@ describe('a file nobody would write', () => {
     const good = draft('refused');
     for (const file of [
       undefined, null, 5, 'x', [], [good], {}, { programs: 5 }, { ...good, programs: { length: 1 } }, { ...good, programs: [null, 5, 'x', [], {}] }, { ...good, sources: [] }, { ...good, sources: { guide: null } }, { ...good, accreditations: 'x' },
+      // Read the day after tomorrow: whatever our staff correct until then would count as older than the file.
+      { ...good, sources: { ...good.sources, guide: { ...good.sources.guide, seen_at: day(2) } } },
       { ...good, slug: '../../etc' }, { ...good, slug: 'Straße' }, { ...good, slug: '' }, { ...good, country: 'XX' }, { ...good, country: 'kr' }, { ...good, state: 'published' }, { ...good, id: 1 }, JSON.parse(JSON.stringify(good).replace('"guide":{', '"__proto__":{')),
       { ...good, programs: [programme('a'), programme('a')] }, { ...good, programs: [programme('a', { state: 'confirmed', checked_at: TODAY })] }, { ...good, programs: [programme('a', { intakes: [{ term: TERM, opens: day(5), closes: day(4), source: 'guide', quote: 'x' }] })] },
       { country: 'KR', country_visa_rules: [null], sources: null }, { country: 'XX', country_visa_rules: [] }, { country: 'KR', country_visa_rules: 'x', list: 'x' }, { country: 'KR', country_visa_rules: [], sources: {}, list: { name: 'x', url: 'javascript:alert(1)', count: 5 } },
@@ -281,6 +285,12 @@ describe('a file nobody would write', () => {
     const facts = (n: number) => programme(`p-${n}`, { required_documents: Array.from({ length: 12 }, () => ({ type: 'passport', source: 'guide', quote: 'Passport', note })) });
     const r = await load(draft('too-big', { programs: Array.from({ length: 120 }, (_, n) => facts(n)) }));
     expect(r.body).toMatchObject({ id: null, problems: ['file:too_long'] });
+    // A short file can be a long story: for whoever has a paper of their own, all papers are told once more.
+    const passport = { type: 'passport', source: 'guide', quote: 'Passport' };
+    const own = CITIZENSHIPS.map((citizenship) => ({ ...passport, citizenship }));
+    const short = draft('short-file', { programs: [programme('p', { required_documents: [...Array.from({ length: 12 }, () => ({ ...passport, type: 'other', note })), ...own] })] });
+    expect(JSON.stringify(short).length).toBeLessThan(50_000);
+    expect((await load(short)).body).toMatchObject({ id: null, problems: ['file:too_long'] });
     expect(await rows()).toBe(before);
     expect((await load(draft('just-fits', { programs: Array.from({ length: 80 }, (_, n) => facts(n)) }))).body.problems).toEqual([]);
   }, 60_000);

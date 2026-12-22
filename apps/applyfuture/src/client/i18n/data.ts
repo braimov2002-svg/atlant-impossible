@@ -412,7 +412,7 @@ export const data = dict({
   why_source: ["Bu rasmiy sahifa emas. Tasdiqlash uchun rasmiysini toping.", 'Это не официальная страница. Для подтверждения найдите официальную.', 'This is not an official page. Find one to confirm it.'],
   why_wrong: ['Avval xatosini tuzating', 'Сначала исправьте ошибку', 'Correct the mistake first'],
   why_changed: ["Uni bu orada kimdir o'zgartirgan. Yana bir ko'ring.", 'Тем временем кто-то это изменил. Посмотрите ещё раз.', 'Somebody changed it in the meantime. Look at it once more.'],
-  why_gone: ["Uni bu orada kimdir o'chirgan.", 'Тем временем кто-то это удалил.', 'Somebody deleted it in the meantime.'],
+  why_gone: ["Uni bu orada hamkasbingiz tasdiqlagan yoki o'chirgan.", 'Тем временем коллега это подтвердил или удалил.', 'A colleague has confirmed or deleted it in the meantime.'],
 
   // the form
   add_x: ["Qo'shish: {x}", 'Добавить: {x}', 'Add: {x}'],
@@ -500,8 +500,8 @@ export const data = dict({
   i_accreditation_none: ["Uni rasmiy ro'yxatdan kiriting.", 'Внесите её из официального реестра.', 'Enter it from the official register.'],
   i_accreditation_draft: ['Kiritilgan, endi sahifasi bilan solishtirish kerak.', 'Внесена, осталось сверить её со страницей.', 'It is entered and has to be compared with its page.'],
   i_accreditation_old: ["{day}da solishtirilgan, yarim yildan oshdi. Qayta solishtiring.", 'Сверяли {day}, прошло больше полугода. Сверьте ещё раз.', 'It was compared on {day}, more than half a year ago. Compare it again.'],
-  i_accreditation_marked: ['Eskirgan deb belgilangan. Sahifasida hozir nima yozilganini qarang.', 'Отмечена как устаревшая. Посмотрите, что на её странице сейчас.', 'It is marked as out of date. Look what its page says now.'],
-  i_accreditation_over: ['Muddati {day}da tugagan. Yangisini sahifasidan qarang.', 'Срок закончился {day}. Посмотрите на её странице новый.', 'It ended on {day}. Look on its page for the new term.'],
+  i_accreditation_marked: ['Eskirgan deb belgilangan. Sahifasida hozir nima yozilganini qarang.', 'Отмечена как устаревшая. Посмотрите, что на её странице сейчас.', 'It is marked as out of date. Check what its page says now.'],
+  i_accreditation_over: ['Muddati {day}da tugagan. Yangisini sahifasidan qarang.', 'Срок закончился {day}. Новый срок посмотрите на её странице.', 'It ended on {day}. Check its page for the new end date.'],
   i_accreditation_unsaid: ['Sahifasida bu yozilmagan. Boshqa rasmiy sahifa kerak.', 'На её странице этого нет. Нужна другая официальная страница.', 'Its page does not say it. Another official page is needed.'],
   i_need_programs: ['Kamida bitta tasdiqlangan dastur', 'Хотя бы одна подтверждённая программа', 'At least one confirmed programme'],
   i_programs_none: ['Hali birorta dastur kiritilmagan.', 'Пока не внесено ни одной программы.', 'No programme is entered yet.'],
@@ -515,8 +515,8 @@ export const data = dict({
   i_need_again: ["Talabalarga yana ko'rsatish", 'Снова показать студентам', 'Showing it again'],
   i_publish_ready_admin: ['Kerakli hamma narsa tasdiqlangan.', 'Всё необходимое подтверждено.', 'Everything it needs is confirmed.'],
   i_publish_ready_staff: ["Kerakli hamma narsa tasdiqlangan. E'lon qilishni administrator bajaradi.", 'Всё необходимое подтверждено. Публикует администратор.', 'Everything it needs is confirmed. An administrator publishes it.'],
-  i_publish_wait_admin: ["Akkreditatsiya va kamida bitta dastur tasdiqlangach mumkin bo'ladi.", 'Станет возможно, когда подтверждены аккредитация и хотя бы одна программа.', 'Possible once the accreditation and a programme are confirmed.'],
-  i_publish_wait_staff: ['Akkreditatsiya va kamida bitta dastur tasdiqlangach, buni administrator bajaradi.', 'Это сделает администратор, когда подтверждены аккредитация и хотя бы одна программа.', 'An administrator does it once the accreditation and a programme are confirmed.'],
+  i_publish_wait_admin: ["Akkreditatsiya va kamida bitta dastur tasdiqlangach mumkin bo'ladi.", 'Станет возможно, когда будут подтверждены аккредитация и хотя бы одна программа.', 'Possible once the accreditation and a programme are confirmed.'],
+  i_publish_wait_staff: ['Akkreditatsiya va kamida bitta dastur tasdiqlangach, buni administrator bajaradi.', 'Это сделает администратор, когда будут подтверждены аккредитация и хотя бы одна программа.', 'An administrator does it once the accreditation and a programme are confirmed.'],
 
   // publishing, hiding, deleting
   i_publish: ["E'lon qilish", 'Опубликовать', 'Publish'],
@@ -541,6 +541,14 @@ export const data = dict({
     'It leaves the search, and no new application can be started. Those already begun go on. It can be shown again at any time.',
   ],
   i_hide_done: ["Endi talabalarga ko'rinmaydi", 'Теперь студенты его не видят', 'Students no longer see it'],
+  i_unpublish: ["E'londan olish", 'Снять с публикации', 'Unpublish'],
+  i_unpublish_ask: ["{name} e'londan olinsinmi?", 'Снять {name} с публикации?', 'Unpublish {name}?'],
+  i_unpublish_text: [
+    "Yetishmagan narsa joyiga tushganda ham talabalarga o'z-o'zidan ko'rinmaydi. Ma'lumotlari shu yerda qoladi.",
+    'Даже когда всё недостающее появится, само оно студентам не откроется. Данные останутся здесь.',
+    'It does not come back for students by itself, even when nothing is missing any more. Its facts stay here.',
+  ],
+  i_unpublish_done: ["E'londan olindi", 'Снято с публикации', 'Unpublished'],
   i_delete: ["Muassasani o'chirish", 'Удалить заведение', 'Delete the institution'],
   i_delete_ask: ["{name} butunlay o'chirilsinmi?", 'Удалить {name} навсегда?', 'Delete {name} for good?'],
   i_delete_text: [
@@ -560,6 +568,7 @@ export const data = dict({
   i_by_program: ["Dasturlar bo'yicha", 'По программам', 'By programme'],
   i_general: ['Umumiy', 'Общее', 'General'],
   i_reports: ['Xato haqida', 'Об ошибках', 'Reports'],
+  i_reports_wait: ['Xato haqida {n} ta xabar javob kutmoqda', '{n} {n:сообщение|сообщения|сообщений} об ошибке {n:ждёт|ждут|ждут} ответа', '{n} {n:report|reports} of a mistake {n:waits|wait} for an answer'],
   i_pages_list: ['Rasmiy sahifalar', 'Официальные страницы', 'Official pages'],
   i_settled: ["Solishtiradigan narsa yo'q", 'Сверять нечего', 'Nothing to compare'],
   i_no_facts: ["Undan hali ma'lumot olinmagan", 'С неё пока ничего не взято', 'Nothing taken from it yet'],
@@ -586,6 +595,7 @@ export const data = dict({
   ],
   i_n_gaps: ['{n} ta joyi aniqlanmagan', 'Не определено: {n} {n:пункт|пункта|пунктов}', '{n} {n:point|points} not determined'],
   i_gaps: ["Talabalar bularni «aniqlanmagan» deb o'qiydi: {x}.", 'Студенты читают «не определено» по этим пунктам: {x}.', 'Students read “not determined” for {x}.'],
+  i_program_as_students: ["Dasturni talaba ko'zi bilan ko'rish", 'Посмотреть программу глазами студента', 'See the programme as students do'],
   i_no_gaps_text: ["Talabalar bu dastur haqida asosiy narsalarning hammasini o'qiydi.", 'Студенты читают об этой программе всё основное.', 'Students read everything they need about this programme.'],
   i_gap_education: ["qanday ma'lumot kerakligi", 'какое нужно образование', 'the education needed'],
   i_gap_others: ['boshqa talablar', 'другие требования', 'other requirements'],
@@ -596,6 +606,7 @@ export const data = dict({
   i_gap_dates: ['qabul muddatlari', 'сроки приёма', 'the application dates'],
   i_gap_address: ['qayerga topshirish', 'куда подавать', 'where to apply'],
   i_pages_waiting: ['Solishtirish uchun sahifalar', 'Страницы для сверки', 'Pages to compare with'],
+  i_more_pages: ["Yana {n} ta sahifani ko'rsatish", 'Показать ещё {n} {n:страницу|страницы|страниц}', 'Show {n} more {n:page|pages}'],
   i_from_pages: ['Qayerdan olingan', 'Откуда', 'Taken from'],
   i_none: ["Hali kiritilmagan. Talabalar «aniqlanmagan» deb o'qiydi.", 'Пока не внесено. Студенты читают «не определено».', 'Nothing is entered yet. Students read “not determined”.'],
   i_none_scholarships: ['Grantlar kiritilmagan.', 'Стипендии не внесены.', 'No scholarships are entered.'],
@@ -710,11 +721,11 @@ export const data = dict({
   // the overview
   dl_waits: ['Hozir kutayotgan ishlar', 'Что ждёт сейчас', 'Waiting now'],
   dl_wait_drafts: ["{n:ta ma'lumotni} sahifasi bilan solishtirish kerak", '{n:запись|записи|записей} нужно сверить со страницей', '{n:fact|facts} to compare with the page'],
-  dl_wait_drafts_text: ["Tasdiqlanmaguncha talabalarga ko'rinmaydi.", 'До подтверждения студенты этого не видят.', 'Hidden from students until it is confirmed.'],
+  dl_wait_drafts_text: ["Tasdiqlanmaguncha talabalarga ko'rinmaydi.", 'До подтверждения студенты этого не видят.', 'Hidden from students until confirmed.'],
   dl_wait_old: ["{n:ta ma'lumot} eskirgan yoki tez orada eskiradi", '{n:запись устарела|записи устарели|записей устарели} или скоро устареют', '{n:fact is|facts are} out of date or will be soon'],
-  dl_wait_old_text: ['Sahifasi bilan yana bir bor solishtirish kerak.', 'Нужно ещё раз сверить со страницей.', 'Has to be compared with the page once more.'],
+  dl_wait_old_text: ['Sahifasi bilan yana bir bor solishtirish kerak.', 'Нужно ещё раз сверить со страницей.', 'To be compared with the page once more.'],
   dl_wait_reports: ['{n:ta xabar} xato haqida', '{n:сообщение|сообщения|сообщений} об ошибке', '{n:report|reports} of a mistake'],
-  dl_wait_reports_text: ["Talabalar nimadir noto'g'ri deb yozgan.", 'Студенты пишут, что что-то неверно.', 'Students say that something is wrong.'],
+  dl_wait_reports_text: ["Talabalar nimadir noto'g'ri deb yozgan.", 'Студенты пишут, что данные неверны.', 'Students say that something is wrong.'],
   dl_wait_none: [
     "Hech narsa kutmayapti: kiritilgan hamma narsa so'nggi besh oyda solishtirilgan, xato haqidagi xabarlarga javob berilgan.",
     'Ничего не ждёт: всё внесённое сверяли за последние пять месяцев, на сообщения об ошибках ответили.',
@@ -733,7 +744,7 @@ export const data = dict({
   dl_of_lists: [
     "{m} ta davlatning rasmiy ro'yxatidagi {n} tadan {x} tasi kiritilgan",
     'Внесено {x} из {n} в официальных списках {m} {m:страны|стран|стран}',
-    '{x} of the {n} on the official lists of {m} {m:country|countries} are entered',
+    '{x} of the {n} on the official lists of {m} {m:country|countries} entered',
   ],
   dl_no_lists: [
     "Rasmiy ro'yxatlar hali ko'rsatilmagan, shuning uchun qancha qolganini aytib bo'lmaydi",
@@ -763,7 +774,7 @@ export const data = dict({
   dl_not_begun: ['Hali boshlanmagan', 'Ещё не начаты', 'Not begun yet'],
 
   // how far one country has come
-  dl_cover: ["Rasmiy ro'yxatdagi {n} tadan {x} tasi kiritilgan", 'Внесено {x} из {n} в официальном списке', '{x} of the {n} on the official list are entered'],
+  dl_cover: ["Rasmiy ro'yxatdagi {n} tadan {x} tasi kiritilgan", 'Внесено {x} из {n} в официальном списке', '{x} of the {n} on the official list entered'],
   dl_entered_n: ['{n} ta muassasa kiritilgan', 'Внесено {n} {n:заведение|заведения|заведений}', '{n} {n:institution|institutions} entered'],
   dl_published_n: ["{n} tasi e'lon qilingan", 'опубликовано {n}', '{n} published'],
   dl_programs_n: ['{n} ta dastur, {m} tasi tasdiqlangan', '{n} {n:программа|программы|программ}, подтверждено {m}', '{n} {n:programme|programmes}, {m} confirmed'],
@@ -805,8 +816,8 @@ export const data = dict({
     'Список заведений, признанных государством, например на сайте министерства образования. По нему видно, сколько ещё осталось.',
     'The list of institutions the state recognises, for example on the site of its ministry of education. It tells us how many are left.',
   ],
-  dl_of_list: ["tasi ro'yxatdagi {n} tadan kiritilgan", 'из {n} в списке внесено', 'of the {n} on the list are entered'],
-  dl_list_at: ["{day} da tekshirilgan", 'проверено {day}', 'checked on {day}'],
+  dl_of_list: ["tasi ro'yxatdagi {n} tadan kiritilgan", 'из {n} в списке внесено', 'of the {n} on the list entered'],
+  dl_list_at: ['{day}da tekshirilgan', 'проверено {day}', 'checked on {day}'],
   dl_list_none: [
     "Rasmiy ro'yxat hali ko'rsatilmagan. Busiz nechta muassasa qolganini aytib bo'lmaydi.",
     'Официальный список ещё не указан. Без него нельзя сказать, сколько заведений осталось.',
@@ -957,13 +968,13 @@ export const data = dict({
   dl_log_none: ["Hali yozuv yo'q", 'Записей пока нет', 'Nothing here yet'],
   dl_log_none_text: ["Kimdir ma'lumot kiritsa, rasmiy sahifani ochsa yoki tasdiqlasa, shu yerda yoziladi.", 'Запись появится, когда кто-нибудь внесёт данные, откроет официальную страницу или подтвердит запись.', 'A line appears when somebody enters a fact, opens an official page or confirms something.'],
   dl_log_older: ["Oldingilarini ko'rsatish", 'Показать более ранние', 'Show older ones'],
-  dl_gone: ["keyin o'chirilgan muassasa", 'заведение, которое потом удалили', 'an institution deleted later'],
+  dl_gone: ["keyin o'chirilgan muassasalar", 'удалённые потом заведения', 'institutions deleted since'],
   dl_before: ['Oldin', 'Было', 'Before'],
   dl_after: ['Keyin', 'Стало', 'After'],
   dl_l_show: ['Birma-bir', 'По одной', 'One by one'],
   dl_l_changes: ["Nima o'zgargan", 'Что изменилось', 'What changed'],
   dl_l_times: ['{n} marta', '{n} {n:раз|раза|раз}', '{n} times'],
-  dl_l_program: ['{x} dasturi', 'программа {x}', 'programme {x}'],
+  dl_l_program: ['dastur: {x}', 'программа {x}', 'programme {x}'],
   dl_l_open: ["«{x}» sahifasini ochgan", 'Открыта страница «{x}»', 'Opened the page “{x}”'],
   dl_l_create: ["Qo'shgan: «{x}»", 'Добавлено: «{x}»', 'Added “{x}”'],
   dl_l_edit: ['Tuzatgan: «{x}»', 'Исправлено: «{x}»', 'Corrected “{x}”'],
@@ -983,6 +994,7 @@ export const data = dict({
   dl_l_place_publish: ["Muassasani e'lon qilgan", 'Заведение опубликовано', 'Published the institution'],
   dl_l_place_hide: ['Muassasani yashirgan', 'Заведение скрыто', 'Hid the institution'],
   dl_l_place_delete: ["Muassasani o'chirgan: {x}", 'Удалено заведение: {x}', 'Deleted the institution {x}'],
+  dl_l_with: ['{n} ta dasturi bilan', 'вместе с {n} {n:программой|программами|программами}', 'with its {n} {n:programme|programmes}'],
   dl_l_land_create: ["Davlatni qo'shgan", 'Добавлена страна', 'Added the country'],
   dl_l_land_edit: ["Davlat ma'lumotini o'zgartirgan", 'Изменены данные страны', 'Changed the country'],
   dl_l_land_list: ["Rasmiy ro'yxatni tekshirgan", 'Проверен официальный список', 'Checked the official list'],
@@ -996,7 +1008,11 @@ export const data = dict({
   dl_l_answer_right: ["Xato haqidagi xabarga javob bergan: ma'lumot to'g'ri", 'Ответ на сообщение об ошибке: данные верны', 'Answered a report of a mistake: the fact is right'],
 
   // the wishes of students
-  dl_w_text: ["Talabalar qidirib topmagan muassasalar. Eng ko'p so'ralganlari tepada.", 'Учебные заведения, которые студенты искали и не нашли. Самые частые сверху.', 'Institutions students looked for and did not find. The most wanted come first.'],
+  dl_w_text: [
+    "Talabalar qidirib topmagan muassasalar. Ularni katalogga qo'shing yoki nega qo'shib bo'lmasligini yozing.",
+    'Учебные заведения, которые студенты искали и не нашли. Добавьте их в каталог или напишите, почему это невозможно.',
+    'Institutions students looked for and did not find. Add them to the catalog, or write why we cannot.',
+  ],
   dl_w_none: ["Javob kutayotgan so'rov yo'q", 'Нет запросов без ответа', 'No requests are waiting'],
   dl_w_none_text: ["Talaba ro'yxatda yo'q muassasani so'rasa, shu yerda ko'rinadi.", 'Когда студент спросит о заведении, которого нет в списке, запрос появится здесь.', 'When a student asks for an institution that is not on the list, it shows here.'],
   dl_w_none_answered: ["Hali hech bir so'rovga javob berilmagan", 'Пока ни на один запрос не ответили', 'No request has been answered yet'],

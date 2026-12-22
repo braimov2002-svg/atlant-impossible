@@ -271,13 +271,15 @@ describe('confirming', () => {
     const f = of('required_documents');
     await does(staff)('PUT', `/data/facts/required_documents/${f.id}`, { was: f.updated_at, source_id: s.id, row: f.row });
     await looks(staff, s.id);
-    await does(staff)('PATCH', `/data/sources/${s.id}`, { url: 'https://confirming.example/never-opened' });
+    const page = () => d.sources.find((x) => x.id === s.id)!;
     await reload();
-    expect(d.sources.find((x) => x.id === s.id)!.opened_at).toBeNull();
+    await does(staff)('PATCH', `/data/sources/${s.id}`, { was: page(), url: 'https://confirming.example/never-opened' });
+    await reload();
+    expect(page().opened_at).toBeNull();
     expect(await why(staff, of('required_documents'))).toBe('not_opened');
     await looks(staff, s.id);
     // Only its title in other words: that is the page I have looked at.
-    await does(staff)('PATCH', `/data/sources/${s.id}`, { title: 'Papers to send' });
+    await does(staff)('PATCH', `/data/sources/${s.id}`, { was: page(), title: 'Papers to send' });
     expect(await confirm(staff, [of('required_documents')])).toEqual({ done: 1, refused: [] });
     await reload();
   });

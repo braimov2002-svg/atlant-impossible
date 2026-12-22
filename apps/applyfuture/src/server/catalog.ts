@@ -7,7 +7,7 @@ import { tashkentToday } from '../shared/dates';
 import { columnsOf, fromColumns, PROGRAM_TABLES, spec, TABLES, toColumns, type FactRow, type FactTable } from '../shared/facts';
 import { compile, oldestCheck, stateNow, type CatalogRecord, type FactState, type ProgramFacts, type Stored, type StoredSource } from '../shared/publish';
 import type { DataFact, DataInstitution, DataPlace, DataProgram, DataSource } from '../shared/types';
-import { all, parse, stmt, type P } from './db';
+import { all, bad, parse, stmt, type P } from './db';
 
 // --- many at once ---------------------------------------------------------------
 
@@ -158,11 +158,22 @@ export async function whole(db: D1Database, id: number, me = 0): Promise<Whole |
   };
 }
 
+/**
+ * Has a document room in its row? A row takes 2 MB, and its other columns come to 110 KB at most. It is measured piece by
+ * piece: for every citizenship with rows of its own the whole lists are in it once more, so that little can become a lot.
+ */
+export function fits(u: University): boolean {
+  let left = 1_850_000;
+  const takes = (x: unknown) => (left -= new TextEncoder().encode(JSON.stringify(x)).length) >= 0;
+  return takes({ ...u, programs: [] }) && u.programs.every(({ only = {}, ...p }) => takes(p) && Object.values(only).every((x) => takes(x)));
+}
 /** Puts the document of an institution together anew and works out whether it is seen. Answers all of it. */
 export async function renew(db: D1Database, id: number, me = 0): Promise<{ whole: Whole; shown: University } | null> {
   const w = await whole(db, id, me);
   if (!w) return null;
   const shown = compile(w.record);
+  // The rows are changed; students keep what they had until something is taken out again.
+  if (!fits(shown)) bad('full', 503);
   await db.batch([
     // Whoever changed something since then puts it together after us.
     stmt(db, 'UPDATE institutions SET data = ?, checked_at = ?, data_rev = rev WHERE id = ? AND rev = ?', JSON.stringify(shown), oldestCheck(shown), id, w.rev),

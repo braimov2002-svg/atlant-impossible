@@ -246,7 +246,7 @@ describe('versions', () => {
     expect(await after(() => putSetting(env.DB, 'rules', { prep_days: 7 }))).toBe('head');
     expect(await head()).toMatchObject({ rates: { ...DEFAULTS.rates, KRW: 1399 }, rates_on: '2026-12-21', rules: { ...DEFAULTS.rules, prep_days: 7 } });
     expect(await after(() => patch('JP', { name_uz: 'Yaponiya davlati' }))).toBe('head');
-    expect(await after(() => does(admin.c)('PATCH', `/data/sources/${source_id}`, { title: 'Rules of the embassy' }))).toBe('head');
+    expect(await after(() => does(admin.c)('PATCH', `/data/sources/${source_id}`, { was: { url: 'https://visa.example/kr', title: 'Visa rules', kind: 'official' }, title: 'Rules of the embassy' }))).toBe('head');
     expect((await info('KR'))!.sources).toEqual([{ url: 'https://visa.example/kr', title: 'Rules of the embassy', kind: 'official' }]);
     expect(await after(() => hide(other))).toBe('head');
     expect(await after(() => edit(id, { name: 'Another name' }))).toBe('head,KR');

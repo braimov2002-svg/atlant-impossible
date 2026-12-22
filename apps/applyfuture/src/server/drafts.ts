@@ -2,9 +2,12 @@
 // a row that waits for a moderator. Where the catalog has the institution already, only what the file says
 // differently is put beside the rows that are there; nothing confirmed is ever overwritten, and what our
 // staff have corrected or thrown away does not come back with a file from before that day.
-import { columnsOf, FACT_TABLES, isCountryDraft, PROGRAM_TABLES, readCountryDraft, readDraft, toColumns, type DraftFact, type FactRow, type FactTable } from '../shared/facts';
+import type { University } from '../shared/catalog';
+import { tashkentToday } from '../shared/dates';
+import { columnsOf, FACT_TABLES, isCountryDraft, PROGRAM_TABLES, readCountryDraft, readDraft, toColumns, type Draft, type DraftFact, type FactRow, type FactTable } from '../shared/facts';
+import { compile, type CatalogRecord, type ProgramFacts, type Stored, type StoredSource } from '../shared/publish';
 import type { DataFact, DataImport, Role } from '../shared/types';
-import { insertRows, LATER, lift, packs, PAGE_OF, parentOf, renew, stopWhen, touch, unchanged, visaOf, wasStopped, whole, type NewRow } from './catalog';
+import { fits, insertRows, LATER, lift, packs, PAGE_OF, parentOf, renew, stopWhen, touch, unchanged, visaOf, wasStopped, whole, type NewRow } from './catalog';
 import { all, bad, first, parse, stmt, type Ctx, type P } from './db';
 
 type Own = Exclude<FactTable, 'country_visa_rules'>;
@@ -166,6 +169,16 @@ async function importCountry(c: Caller, raw: unknown, by: 'ai' | 'staff'): Promi
   return out;
 }
 
+/** What students would read of a file, were all of it confirmed today. */
+function toldBy({ institution, sources, accreditations, programs }: Draft): University {
+  const names = Object.keys(sources);
+  const stored = ({ row, source }: DraftFact): Stored => ({ id: 0, row, state: row.said ? 'confirmed' : 'unknown', source_id: names.indexOf(source), checked_at: tashkentToday(), replaces_id: null });
+  return compile({
+    institution: institution as unknown as CatalogRecord['institution'], sources: names.map((k, id) => ({ id, ...sources[k] }) as unknown as StoredSource), accreditations: accreditations.map(stored),
+    programs: programs.map((p) => ({ ...stored(p), facts: Object.fromEntries(PROGRAM_TABLES.map((t) => [t, p.facts[t].map(stored)])) as unknown as ProgramFacts })),
+  });
+}
+
 export const importDraft = (c: Caller, raw: unknown, by: 'ai' | 'staff'): Promise<DataImport> => again(() => (isCountryDraft(raw) ? importCountry : importInstitution)(c, raw, by));
 
 async function importInstitution(c: Caller, raw: unknown, by: 'ai' | 'staff'): Promise<DataImport> {
@@ -173,6 +186,8 @@ async function importInstitution(c: Caller, raw: unknown, by: 'ai' | 'staff'): P
   const { draft, problems } = readDraft(raw);
   const i = draft.institution as Record<string, P> & { slug: string; country: string };
   const out: DataImport = { id: null, slug: typeof i.slug === 'string' ? i.slug : '', problems, added: 0, changed: 0, same: 0, kept: 0 };
+  // Said now, not when hundreds of its rows are confirmed.
+  if (!problems.length && !fits(toldBy(draft))) problems.push('file:too_long');
   if (!problems.length && !(await first(db, 'SELECT 1 FROM countries WHERE code = ?', i.country))) problems.push('country:unknown');
   if (problems.length) return out;
 

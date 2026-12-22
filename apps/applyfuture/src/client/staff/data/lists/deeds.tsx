@@ -12,7 +12,10 @@ export type Deed = [DataLine, ...DataLine[]];
 export interface Run { key: string; first: DataLine; deeds: Deed[] }
 
 const placeOf = (x: DataLine) => JSON.stringify([x.institution?.id ?? isGone(x), x.country]);
-const deedOf = (x: DataLine) => (isFact(x.table) || x.action === 'open' ? JSON.stringify([placeOf(x), x.by, x.action, x.source?.url ?? x.note]) : String(x.id));
+/** An institution goes together with its programmes: these are named by its address, not by a row. */
+const isWhole = (x: DataLine) => x.action === 'delete' && (x.table === 'institutions' || (x.table === 'programs' && x.row_id === null));
+const deedOf = (x: DataLine) =>
+  (isWhole(x) ? JSON.stringify([x.by, x.note]) : isFact(x.table) || x.action === 'open' ? JSON.stringify([placeOf(x), x.by, x.action, x.source?.url ?? x.note]) : String(x.id));
 /** It was about an institution that has been deleted since: only those lines have lost theirs. */
 export const isGone = (x: DataLine) => !x.institution && (x.table === 'institutions' || x.table === 'reports' || (isFact(x.table) && x.table !== 'country_visa_rules'));
 
@@ -40,6 +43,9 @@ const pageOf = (x: DataLine) => {
   return typeof title === 'string' && title ? title : x.note;
 };
 
+/** The programme by its name; one that is gone is known by its code only. */
+const programOf = (x: DataLine, w: RowWords) => (x.program ? w.f.text(x.program) : x.note);
+
 /** What a fact says. A line of long ago may lack what the words need: then it is at least named. */
 function factOf(x: DataLine, w: RowWords): string {
   const row = x.after ?? x.before;
@@ -63,10 +69,16 @@ export function tellOf(deed: Deed, w: RowWords): { text: string; notes: string[]
   const { t, f } = w;
   const [x] = deed;
   const n = deed.length;
+  if (isWhole(x)) {
+    const { before, note } = deed.find((l) => l.table === 'institutions') ?? x;
+    return { text: t('dl_l_place_delete', { x: nameOf(before) || note }), notes: n > 1 ? [t('dl_l_with', { n: n - 1 })] : [] };
+  }
   if (x.action === 'open') return { text: t('dl_l_open', { x: pageOf(x) }), notes: n > 1 ? [t('dl_l_times', { n })] : [] };
   if (isFact(x.table)) {
     const act = x.action as 'create' | 'edit' | 'confirm' | 'unknown' | 'outdate' | 'delete';
-    const program = x.table !== 'country_visa_rules' && x.note && deed.every((l) => l.note === x.note) ? t('dl_l_program', { x: x.note }) : '';
+    // A programme itself is named already.
+    const named = x.table === 'country_visa_rules' || (x.table === 'programs' && n === 1) || !deed.every((l) => l.note === x.note);
+    const program = x.note && !named ? t('dl_l_program', { x: programOf(x, w) }) : '';
     return { text: n > 1 ? t(`dl_ln_${act}`, { n }) : t(`dl_l_${act}`, { x: factOf(x, w) }), notes: [x.source?.title ?? '', program] };
   }
   if (x.action === 'import') {
@@ -77,10 +89,8 @@ export function tellOf(deed: Deed, w: RowWords): { text: string; notes: string[]
     return { text: t('dl_l_import', { n: n.added ?? 0, m: n.changed ?? 0 }), notes: n.by ? [w.drafted(n.by)] : [] };
   }
   switch (x.table) {
-    case 'institutions': {
-      const act = x.action as 'create' | 'edit' | 'publish' | 'hide' | 'delete';
-      return { text: act === 'delete' ? t('dl_l_place_delete', { x: nameOf(x.before) || x.note }) : t(`dl_l_place_${act}`), notes: [] };
-    }
+    // What is gone has no heading with its name.
+    case 'institutions': return { text: t(`dl_l_place_${x.action as 'create' | 'edit' | 'publish' | 'hide'}`), notes: isGone(x) ? [nameOf(x.after)] : [] };
     case 'countries': {
       if (x.action === 'create') return { text: t('dl_l_land_create'), notes: [] };
       const keys = Object.keys(x.after ?? {});
@@ -100,18 +110,20 @@ export function Details({ deed }: { deed: Deed }) {
   const w = useWords();
   const { t } = w;
   const [x] = deed;
-  const many = deed.length > 1 && isFact(x.table);
+  const many = deed.length > 1 && isFact(x.table) && !isWhole(x);
   const lines = deed.map((line) => ({ line, changes: changesOf(line, w) }));
   if (!many && !lines[0].changes.length) return null;
   const list = (changes: (typeof lines)[number]['changes']) => changes.length > 0 && <div className="dl-change"><ChangeList changes={changes} heads={[t('dl_before'), t('dl_after')]} /></div>;
   /** The same row of several programmes is said once. */
   const rows = new Map<string, { text: string; of: string[]; changes: (typeof lines)[number]['changes'] }>();
   if (many) {
+    // Of one programme all of them: that stands above.
+    const same = deed.every((l) => l.note === x.note);
     for (const { line, changes } of lines) {
       const text = factOf(line, w);
       const key = JSON.stringify([text, changes]);
       const row = rows.get(key) ?? { text, of: [], changes };
-      if (line.note && line.table !== 'country_visa_rules') row.of.push(line.note);
+      if (line.note && !same && line.table !== 'country_visa_rules') row.of.push(programOf(line, w));
       rows.set(key, row);
     }
   }

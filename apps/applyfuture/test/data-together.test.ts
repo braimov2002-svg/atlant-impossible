@@ -47,9 +47,16 @@ describe('somebody else was quicker', () => {
     // Nobody has touched this one.
     expect((await put(staff, doc, { apostille: 'yes' })).status).toBe(200);
 
+    // Of a page `was` is the page itself: two had its form open, and each has corrected something else.
+    const [page] = uni.sources;
+    await does(admin)('PATCH', `/data/sources/${page.id}`, { was: page, title: 'Guide for foreigners' });
+    const mine = { url: page.url, title: page.title, kind: page.kind, language: 'ko' };
+    expect(said(await staff('PATCH', `/data/sources/${page.id}`, { was: page, ...mine }))).toEqual(CHANGED);
+    expect((await detailOf(staff, id)).sources[0]).toMatchObject({ title: 'Guide for foreigners', language: page.language });
+
     for (const [method, path, body] of [
       ['PUT', `/data/facts/tuition_fees/${fee.id}`, { source_id: fee.source_id, row: fee.row }], ['DELETE', `/data/facts/tuition_fees/${fee.id}`, {}],
-      ['PATCH', `/data/institutions/${id}`, { city: 'Daegu' }], ['PATCH', '/data/countries/CN', { list_count: 20 }],
+      ['PATCH', `/data/institutions/${id}`, { city: 'Daegu' }], ['PATCH', '/data/countries/CN', { list_count: 20 }], ['PATCH', `/data/sources/${page.id}`, mine],
     ] as [string, string, object][]) expect(said(await admin(method, path, body)), `${method} ${path}`).toEqual([400, 'required:was']);
     expect((await confirm(staff, [{ ...fee, updated_at: undefined as unknown as string }])).refused).toMatchObject([{ why: 'changed' }]);
     expect((await detailOf(staff, id)).place.city).toBe('Busan');
@@ -112,9 +119,9 @@ describe('somebody else was quicker', () => {
     ['a draft deleted while it is changed', false, (_, d) => put(admin, row(d, 'intakes'), { note: { en: 'Mine' } }), (_, d) => staff('DELETE', `/data/facts/intakes/${row(d, 'intakes').id}`, { was: row(d, 'intakes').updated_at }), async (id) => (await value('intakes', 'note')(id)).length, 1],
     ['a draft changed while it is deleted', false, (_, d) => admin('DELETE', `/data/facts/intakes/${row(d, 'intakes').id}`, { was: row(d, 'intakes').updated_at }), (_, d) => put(staff, row(d, 'intakes'), { note: { en: 'Mine' } }), async (id) => (await value('intakes', 'note')(id)).length, 0],
     ['confirmed while it is changed', false, (_, d) => put(admin, row(d, 'tuition_fees'), { amount_min: 5 }), (_, d) => staff('POST', '/data/confirm', { facts: [ref(row(d, 'tuition_fees')), ref(row(d, 'intakes'))] }), value('tuition_fees', 'state'), ['draft']],
-    ['confirmed while the address of its page is changed', false, (_, d) => admin('PATCH', `/data/sources/${row(d, 'intakes').source_id}`, { url: 'https://together.example/other' }), (_, d) => staff('POST', '/data/confirm', { facts: [ref(row(d, 'intakes'))] }), value('intakes', 'state'), ['draft']],
-    ['confirmed while its page becomes nobody\'s official one', false, (_, d) => admin('PATCH', `/data/sources/${row(d, 'intakes').source_id}`, { kind: 'other' }), (_, d) => staff('POST', '/data/confirm', { facts: [ref(row(d, 'intakes'))] }), value('intakes', 'state'), ['draft']],
-    ['the address of a page is changed while something is confirmed from it', false, (_, d) => checks(admin, [row(d, 'intakes')]), (_, d) => staff('PATCH', `/data/sources/${row(d, 'intakes').source_id}`, { url: 'https://together.example/other' }), async (id) => (await detailOf(staff, id)).sources.some((s) => s.url.endsWith('/other')), false],
+    ['confirmed while the address of its page is changed', false, (_, d) => admin('PATCH', `/data/sources/${row(d, 'intakes').source_id}`, { was: d.sources.find((s) => s.id === row(d, 'intakes').source_id), url: 'https://together.example/other' }), (_, d) => staff('POST', '/data/confirm', { facts: [ref(row(d, 'intakes'))] }), value('intakes', 'state'), ['draft']],
+    ['confirmed while its page becomes nobody\'s official one', false, (_, d) => admin('PATCH', `/data/sources/${row(d, 'intakes').source_id}`, { was: d.sources.find((s) => s.id === row(d, 'intakes').source_id), kind: 'other' }), (_, d) => staff('POST', '/data/confirm', { facts: [ref(row(d, 'intakes'))] }), value('intakes', 'state'), ['draft']],
+    ['the address of a page is changed while something is confirmed from it', false, (_, d) => checks(admin, [row(d, 'intakes')]), (_, d) => staff('PATCH', `/data/sources/${row(d, 'intakes').source_id}`, { was: d.sources.find((s) => s.id === row(d, 'intakes').source_id), url: 'https://together.example/other' }), async (id) => (await detailOf(staff, id)).sources.some((s) => s.url.endsWith('/other')), false],
     ['marked as old while it is looked at anew', true, (_, d) => checks(admin, [row(d, 'intakes')]), (_, d) => staff('POST', '/data/outdate', { facts: [ref(row(d, 'intakes'))] }), value('intakes', 'state'), ['confirmed']],
     ['the fields of an institution', false, (id, d) => admin('PATCH', `/data/institutions/${id}`, { was: d.updated_at, city: 'Busan' }), (id, d) => staff('PATCH', `/data/institutions/${id}`, { was: d.updated_at, city: 'Daegu', kind: 'public' }), async (id) => (await detailOf(staff, id)).place.city, 'Busan'],
     ['an institution deleted while somebody works on it', false, (_, d) => put(admin, row(d, 'tuition_fees'), { amount_min: 5 }), (id) => admin('DELETE', `/data/institutions/${id}`), value('tuition_fees', 'amount_min'), [5]],

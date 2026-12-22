@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { blockers, matchNeeds, needsOf, progress, type DocLike } from '../src/shared/checklist';
+import { askFor, blockers, matchNeeds, needsOf, progress, type DocLike } from '../src/shared/checklist';
 import { program, student, TODAY } from './sample';
 
 const doc = (type: string, over: Partial<DocLike> = {}): DocLike =>
@@ -57,6 +57,13 @@ describe('documents of one application', () => {
     expect(free.find((n) => n.type === 'language_cert')!.required).toBe(false);
     const silent = needsOf(program({ docs: [{ type: 'passport', required: true }] }), student());
     expect(silent.find((n) => n.type === 'language_cert')!.required).toBe(true);
+  });
+
+  it('staff can ask for more', () => {
+    const needs = askFor(needsOf(program(), student()), [{ type: 'medical', note: 'Forma 086' }, { type: 'recommendation' }, { type: 'other', note: 'A' }, { type: 'other', note: 'B' }]);
+    expect(needs.find((n) => n.type === 'medical')).toMatchObject({ key: 'medical:main', required: true, note: { uz: 'Forma 086' } });
+    expect(needs.filter((n) => n.type === 'recommendation')).toMatchObject([{ required: true }]);
+    expect(keys(needs).filter((k) => k.startsWith('other'))).toEqual(['other:main', 'other2:main']);
   });
 
   it('an unknown list falls back to the basics', () => {

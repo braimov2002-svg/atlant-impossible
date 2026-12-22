@@ -203,6 +203,9 @@ export interface AppEvent {
   status: Status | null;
   /** The step was not one of the usual ones. */
   unusual: boolean;
+  /** The document it is about: rejected, so the application came back. */
+  doc: DocType | null;
+  /** For `edit`: the changed fields, 'tracking,courier'. */
   note: string;
   /** Visible to the student. */
   public: boolean;

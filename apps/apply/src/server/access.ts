@@ -61,7 +61,6 @@ export interface ApplicationDb {
   uni: string;
   program: string;
   needs: string | null;
-  extra: string;
   snapshot: string | null;
   close_on: string | null;
   close_sure: number;

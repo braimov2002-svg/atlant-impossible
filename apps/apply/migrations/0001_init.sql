@@ -149,7 +149,6 @@ CREATE TABLE applications (
   uni             TEXT NOT NULL,                       -- UniBrief as of the last send (or creation)
   program         TEXT NOT NULL,                       -- Program as of the last send (or creation)
   needs           TEXT,                                -- Need[]: the checklist as of the last send
-  extra           TEXT NOT NULL DEFAULT '[]',          -- DocNeed[]: what our staff asked for on top of the programme's list
   snapshot        TEXT,                                -- sealed: the profile as it was sent
   close_on        TEXT,
   close_sure      INTEGER NOT NULL DEFAULT 0,
@@ -200,8 +199,9 @@ CREATE TABLE events (
   kind           TEXT NOT NULL CHECK (kind IN ('status', 'note', 'letter', 'edit')),
   status         TEXT,
   unusual        INTEGER NOT NULL DEFAULT 0,
+  doc            TEXT,                                 -- the type of document it is about
   note           TEXT NOT NULL DEFAULT '',
-  public         INTEGER NOT NULL DEFAULT 1,
+  public         INTEGER NOT NULL DEFAULT 1,           -- whether the student sees the note
   created_at     TEXT NOT NULL DEFAULT (datetime('now'))
 );
 CREATE INDEX events_application ON events(application_id, id);

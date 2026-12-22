@@ -62,9 +62,12 @@ export function client() {
 }
 export type Client = ReturnType<typeof client>;
 
+// Hashing is slow on purpose; once is enough for all the test users.
+let hashed: ReturnType<typeof hashPassword> | undefined;
+
 /** Writes a user straight into the database. Password: PASSWORD. */
 export async function addUser(o: { email: string; name?: string; role?: Role; lang?: string; consent?: boolean; verified?: boolean; manager?: number }): Promise<number> {
-  const { hash, salt } = await hashPassword(PASSWORD);
+  const { hash, salt } = await (hashed ??= hashPassword(PASSWORD));
   const res = await env.DB.prepare(
     `INSERT INTO users (email, name, find, role, lang, pass_hash, pass_salt, consent_at, consent_version, email_verified, manager_id)
      VALUES (?, ?, ?, ?, ?, ?, ?, datetime('now'), ?, ?, ?)`,

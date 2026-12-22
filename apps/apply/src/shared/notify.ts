@@ -71,9 +71,9 @@ const TEXTS = {
   status: {
     title: t((p) => `${p.uni}: ${p.statusText.toLowerCase()}`, (p) => `${p.uni}: ${p.statusText.toLowerCase()}`, (p) => `${p.uni}: ${p.statusText.toLowerCase()}`),
     body: t(
-      (p) => [STATUS_BODY[p.status][0], p.note].filter(Boolean).join(' '),
-      (p) => [STATUS_BODY[p.status][1], p.note].filter(Boolean).join(' '),
-      (p) => [STATUS_BODY[p.status][2], p.note].filter(Boolean).join(' '),
+      (p) => [STATUS_BODY[p.status][0], p.at && `${p.atText} (Toshkent vaqti).`, p.note].filter(Boolean).join(' '),
+      (p) => [STATUS_BODY[p.status][1], p.at && `${p.atText} (по Ташкенту).`, p.note].filter(Boolean).join(' '),
+      (p) => [STATUS_BODY[p.status][2], p.at && `${p.atText} (Tashkent time).`, p.note].filter(Boolean).join(' '),
     ),
   },
   note: {

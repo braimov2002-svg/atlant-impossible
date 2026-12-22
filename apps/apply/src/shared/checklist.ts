@@ -76,6 +76,21 @@ export function needsOf(program: Pick<Program, 'docs' | 'level' | 'tests' | 'tes
   });
 }
 
+/** Our staff ask for more: a new line, or an optional one that is now a must. */
+export function askFor(needs: Need[], asks: { type: DocType; note?: string }[]): Need[] {
+  const out = needs.map((n) => ({ ...n }));
+  for (const a of asks) {
+    const note = a.note ? { uz: a.note } : undefined;
+    const known = out.find((n) => n.type === a.type && n.part === 'main' && (!n.required || n.later));
+    if (known) Object.assign(known, { required: true, later: false, staff: false }, note ? { note } : {});
+    else {
+      const twin = out.filter((n) => n.type === a.type && n.part === 'main').length;
+      out.push({ key: `${a.type}${twin ? twin + 1 : ''}:main`, type: a.type, part: 'main', required: true, later: false, original: false, staff: false, ...(note ? { note } : {}) });
+    }
+  }
+  return out;
+}
+
 /** Puts the student's current documents next to the list. */
 export function matchNeeds(needs: Need[], docs: DocLike[], today: string): Item[] {
   const used = new Set<number>();

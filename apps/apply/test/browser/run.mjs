@@ -1,0 +1,158 @@
+// Walks through the app like a person: a real browser, on a phone and on a computer.
+//   node apps/apply/scripts/demo.mjs --port 8790 --web 5174 --dir <folder> --fresh     (leave it running)
+//   node apps/apply/test/browser/run.mjs --web 5174 [--only docs,login] [--size phone,desktop] [--jobs 2] [--shots <folder>]
+// Every *.flow.mjs here gives { 'what somebody does': async (t) => { … } }. A flow makes the
+// people it needs (t.student()), so it may run again and again, next to others.
+// It also fails when a page throws, writes an error into the console, is refused something
+// by the server that was not announced with t.allow(…), or is wider than the screen.
+import { existsSync, mkdirSync, readdirSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { join } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { hands, openPlaces, profileOf } from '../../scripts/people.mjs';
+
+const { chromium } = createRequire(import.meta.url)('playwright');
+const here = fileURLToPath(new URL('.', import.meta.url));
+const args = process.argv.slice(2);
+const opt = (name, other) => (args.includes(`--${name}`) ? args[args.indexOf(`--${name}`) + 1] : other);
+const web = `http://127.0.0.1:${opt('web', '5173')}`;
+const only = opt('only', '').split(',').filter(Boolean);
+const sizes = opt('size', 'phone,desktop').split(',');
+const shots = opt('shots', '');
+const SIZES = { phone: [390, 844], small: [360, 640], tablet: [820, 1180], desktop: [1440, 900] };
+const PASSWORD = 'namuna-parol';
+const CHROME = process.env.CHROME_PATH ?? '/opt/pw-browsers/chromium';
+if (shots) mkdirSync(shots, { recursive: true });
+
+const browser = await chromium.launch(existsSync(CHROME) ? { executablePath: CHROME } : {});
+let last = Date.now() % 1e9;
+
+/** What a flow gets: people with their own browsers. */
+function tools(size, trouble) {
+  const [width, height] = SIZES[size];
+  const allowed = [];
+  const people = [];
+  const phone = width < 900;
+
+  async function browserOf(name, lang = 'uz') {
+    // Everyone comes from an address of their own, or the server would count them as one.
+    const n = ++last;
+    const ctx = await browser.newContext({
+      viewport: { width, height }, hasTouch: phone, isMobile: phone, permissions: ['clipboard-read', 'clipboard-write'],
+      extraHTTPHeaders: { 'cf-connecting-ip': `10.${(n >> 16) & 255}.${(n >> 8) & 255}.${n & 255}` },
+    });
+    await ctx.addInitScript((l) => localStorage.getItem('apply_lang') ?? localStorage.setItem('apply_lang', l), lang);
+    ctx.setDefaultTimeout(10_000);
+    const page = await ctx.newPage();
+    const say = (what) => !allowed.some((a) => a.test(what)) && trouble.push(`${name}: ${what}`);
+    page.on('console', (m) => m.type() === 'error' && !/Failed to load resource/.test(m.text()) && say(m.text()));
+    page.on('pageerror', (e) => say(String(e)));
+    page.on('response', (r) => r.status() >= 400 && say(`${r.status()} ${r.request().method()} ${r.url().replace(web, '')}`));
+    const ready = async () => {
+      await page.waitForFunction(() => document.fonts.status === 'loaded' && !document.querySelector('.splash, .skeleton'), null, { timeout: 15_000 });
+      const wide = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      if (wide > 0) say(`${new URL(page.url()).pathname} is ${wide}px wider than the screen`);
+    };
+    const p = {
+      name, page, ctx, ready,
+      /** Opens an address of the app and waits until everything is there. */
+      open: async (path) => (await page.goto(web + path, { waitUntil: 'load' }), await ready()),
+      /** The server directly, signed in as this person. */
+      api: async (method, path, data) => {
+        const form = data instanceof FormData;
+        const res = form
+          ? await ctx.request.fetch(`${web}/api${path}`, { method, headers: { origin: web }, multipart: Object.fromEntries(await Promise.all([...data].map(async ([k, v]) => [k, typeof v === 'string' ? v : { name: v.name, mimeType: v.type, buffer: Buffer.from(await v.arrayBuffer()) }]))) })
+          : await ctx.request.fetch(`${web}/api${path}`, { method, headers: { origin: web }, ...(data ? { data } : {}) });
+        const out = await res.json().catch(() => ({}));
+        if (!res.ok()) throw new Error(`${method} ${path} → ${res.status()} ${JSON.stringify(out)}`);
+        return out;
+      },
+      /** Presses the button, link, tab or choice with this name (text or /pattern/). */
+      press: async (label, o = {}) => {
+        const by = ['button', 'link', 'tab', 'radio', 'checkbox', 'menuitem', 'switch', 'option'].map((role) => page.getByRole(role, { name: label, exact: typeof label === 'string', ...o }));
+        const all = by.slice(1).reduce((a, b) => a.or(b), by[0]).filter({ visible: true });
+        await all.first().click();
+      },
+      type: (label, value) => page.getByLabel(label).filter({ visible: true }).first().fill(value),
+      /** Waits until these words can be seen. */
+      sees: (text) => page.getByText(text).filter({ visible: true }).first().waitFor(),
+      seesNot: async (text) => {
+        await page.waitForTimeout(150);
+        if (await page.getByText(text).filter({ visible: true }).count()) throw new Error(`"${text}" should not be there`);
+      },
+      at: (path) => page.waitForURL((u) => (path instanceof RegExp ? path.test(u.pathname + u.search) : u.pathname === path)),
+    };
+    people.push(p);
+    return p;
+  }
+
+  return {
+    size, phone, people, PASSWORD, hands, openPlaces, profileOf,
+    /** A refusal or console error that belongs to the flow: t.allow(/409 POST/). */
+    allow: (what) => void allowed.push(what),
+    check: (ok, what) => {
+      if (!ok) throw new Error(what);
+    },
+    guest: (lang) => browserOf('guest', lang),
+    /** Somebody new. `profile`: true – filled in, or sections to change in it. */
+    async student({ name = 'Malika Karimova', profile, lang = 'uz' } = {}) {
+      const p = await browserOf('student', lang);
+      p.email = `t${++last}-${Math.random().toString(36).slice(2, 7)}@example.com`;
+      p.person = name;
+      await p.api('POST', '/auth/register', { email: p.email, password: PASSWORD, name, lang, consent: true });
+      const [given, surname] = name.toUpperCase().split(' ');
+      if (profile) await p.api('PATCH', '/profile', profileOf(surname, given, profile === true ? {} : profile));
+      return p;
+    },
+    /** One of the demo's own staff. */
+    async member(role = 'staff', lang = 'uz') {
+      const p = await browserOf(role, lang);
+      p.email = { staff: 'xodim@example.com', other: 'xodim2@example.com', admin: 'admin@example.com' }[role];
+      await p.api('POST', '/auth/login', { email: p.email, password: PASSWORD });
+      return p;
+    },
+    /** An application of this student at the first open university; `sent`: with all papers, handed in. */
+    async application(student, { sent = false, papers = sent, nth = 0 } = {}) {
+      const { universities } = await student.api('GET', '/catalog');
+      const place = openPlaces(universities)[nth];
+      const { id } = await student.api('POST', '/applications', { university_id: place.university_id, program_code: place.program_code });
+      if (papers) await hands(student.api, id, student.person);
+      if (sent) await student.api('POST', `/applications/${id}/submit`);
+      return { id, ...place };
+    },
+  };
+}
+
+const flows = [];
+for (const file of readdirSync(here).filter((f) => f.endsWith('.flow.mjs')).sort()) {
+  const area = file.replace('.flow.mjs', '');
+  if (only.length && !only.includes(area)) continue;
+  const all = (await import(pathToFileURL(join(here, file)))).default;
+  for (const size of sizes) for (const [name, run] of Object.entries(all)) flows.push({ area, name, run, size });
+}
+
+let failed = 0;
+const began = Date.now();
+const next = async () => {
+  for (let f = flows.shift(); f; f = flows.shift()) {
+    const trouble = [];
+    const t = tools(f.size, trouble);
+    const start = Date.now();
+    try {
+      await Promise.race([f.run(t), new Promise((_, no) => setTimeout(() => no(new Error('took longer than 90 s')), 90_000))]);
+      for (const p of t.people) if (p.page.url() !== 'about:blank') await p.ready();
+    } catch (e) {
+      trouble.unshift(String(e?.message ?? e).split('\n').slice(0, 6).join('\n      '));
+    }
+    if (trouble.length) {
+      failed++;
+      if (shots) for (const [i, p] of t.people.entries()) await p.page.screenshot({ path: join(shots, `${f.area}-${f.name.replace(/\W+/g, '-').slice(0, 40)}-${f.size}-${i}.png`) }).catch(() => {});
+    }
+    console.log(`${trouble.length ? '✗' : '✓'} ${f.area}, ${f.size}: ${f.name} (${((Date.now() - start) / 1000).toFixed(1)} s)${[...new Set(trouble)].slice(0, 6).map((x) => `\n    ${x}`).join('')}`);
+    await Promise.all(t.people.map((p) => p.ctx.close()));
+  }
+};
+await Promise.all(Array.from({ length: Number(opt('jobs', '2')) }, next));
+await browser.close();
+console.log(`${failed ? `${failed} failed` : 'all passed'} in ${Math.round((Date.now() - began) / 1000)} s`);
+process.exit(failed ? 1 : 0);

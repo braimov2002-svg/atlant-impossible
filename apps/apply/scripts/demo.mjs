@@ -9,6 +9,7 @@ import { spawn, spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { hands, openPlaces, profileOf as profile } from './people.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const args = process.argv.slice(2);
@@ -107,32 +108,6 @@ function browser(name) {
   };
 }
 
-/** A real one-page PDF that says what it is. */
-function pdf(title, name) {
-  const esc = (s) => s.replace(/[^\x20-\x7e]/g, '').replace(/[()\\]/g, '\\$&');
-  const text = `BT /F1 22 Tf 60 760 Td (${esc(title)}) Tj /F1 13 Tf 0 -36 Td (${esc(name)}) Tj 0 -22 Td (Namuna hujjat, haqiqiy emas) Tj ET 60 700 475 2 re f`;
-  const parts = [
-    '<< /Type /Catalog /Pages 2 0 R >>', '<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
-    '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 5 0 R >> >> /Contents 4 0 R >>',
-    `<< /Length ${text.length} >>\nstream\n${text}\nendstream`, '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>',
-  ];
-  let out = '%PDF-1.4\n';
-  const at = parts.map((p, i) => {
-    const pos = out.length;
-    out += `${i + 1} 0 obj\n${p}\nendobj\n`;
-    return pos;
-  });
-  const xref = out.length;
-  out += `xref\n0 6\n0000000000 65535 f \n${at.map((n) => `${String(n).padStart(10, '0')} 00000 n \n`).join('')}trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`;
-  return new File([out], `${title.toLowerCase().replace(/\W+/g, '-')}.pdf`, { type: 'application/pdf' });
-}
-const photo = () => new File([readFileSync(join(root, 'public/icon-512.png'))], 'rasm.png', { type: 'image/png' });
-const send = (who, fields) => {
-  const f = new FormData();
-  for (const [k, v] of Object.entries(fields)) f.append(k, v);
-  return who('POST', '/documents', f);
-};
-
 const made = existsSync(join(DIR, 'people.json')) ? JSON.parse(readFileSync(join(DIR, 'people.json'), 'utf8')) : await fill();
 
 async function fill() {
@@ -159,30 +134,6 @@ async function fill() {
     return b;
   };
   const { universities } = await admin('GET', '/catalog');
-  const today = new Date().toISOString().slice(0, 10);
-  const open = (p) => p.intakes.some((n) => (n.close ? n.close > today : `${n.term}-01` > today));
-  /** Universities with an open programme of this level, Korean ones first. */
-  const pick = (level) =>
-    universities.flatMap((u) => u.programs.filter((p) => p.level === level && open(p)).slice(0, 1).map((p) => ({ university_id: u.id, program_code: p.code, country: u.country }))).sort((a, b) => (a.country === 'KR' ? 0 : 1) - (b.country === 'KR' ? 0 : 1));
-  const profile = (surname, given, over = {}) => ({
-    person: {
-      surname, given, native_name: '', birth_date: '2008-04-12', gender: 'f', birth_place: 'TASHKENT', passport_no: 'FA1234567', passport_issued: '2024-02-01', passport_expires: '2034-01-31',
-      phone: '+998901234567', telegram: 'namuna', region: 'Toshkent shahri', address: 'Tashkent, Chilonzor 5, 12',
-    },
-    family: { father_name: `${surname.replace(/A$/, '')} ALISHER`, father_job: 'Muhandis', mother_name: `${surname} NODIRA`, mother_job: "O'qituvchi", father_phone: '+998901234568', mother_phone: '', sponsor: 'parents' },
-    school: { name: 'School No. 17', city: 'Tashkent', end_year: 2026, years: 11, finished: true, grade: 4.6, scale: '5' },
-    certs: [{ test: 'ielts', score: 6.5, date: '2026-10-10', number: '26UZ001234' }],
-    goals: { level: 'bachelor', countries: ['KR'], fields: ['it', 'business'], teach: ['en'], budget: 6000, term: '' },
-    ...over,
-  });
-  /** Puts in every document the application still lacks. */
-  const hands = async (who, id, name) => {
-    const { items } = await who('GET', `/applications/${id}`);
-    for (const i of items) {
-      if (i.staff || i.later || !i.required || !['missing', 'expired'].includes(i.state)) continue;
-      await send(who, { type: i.type, part: i.part, ...(i.langs ? { lang: i.langs[0] } : {}), file: i.type === 'photo' ? photo() : pdf(`${i.type.replaceAll('_', ' ')}${i.part === 'main' ? '' : ` (${i.part})`}`, name) });
-    }
-  };
   const day = (n) => new Date(Date.now() + n * 86_400_000).toISOString().slice(0, 10);
   const STEPS = {
     submitted: [], preparing: ['preparing'], sent: ['preparing', 'sent'], review: ['preparing', 'sent', 'review'],
@@ -205,7 +156,7 @@ async function fill() {
     return id;
   };
 
-  const all = pick('bachelor');
+  const all = openPlaces(universities);
   // Has everything and is somewhere on every part of the way.
   const malika = await registers('talaba@example.com', 'Malika Karimova');
   people.student = 'talaba@example.com';

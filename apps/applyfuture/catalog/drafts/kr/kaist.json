@@ -187,7 +187,7 @@
       "method": "portal",
       "apply_url": "https://univapply.kaist.ac.kr/interapply/",
       "note": {
-        "en": "You enter without a major and choose any of them when you reach the second year. There is no transfer: whoever has studied elsewhere begins in the first year again.",
+        "en": "You enter without a major and choose any of them when you reach the second year. There is no transfer: if you have studied elsewhere, you begin in the first year again.",
         "uz": "Yo'nalish tanlanmasdan kiriladi, uni ikkinchi kursga o'tganda o'zingiz tanlaysiz. O'qishni ko'chirish yo'q: boshqa joyda o'qigan ham birinchi kursdan boshlaydi.",
         "ru": "Поступают без специальности и выбирают любую при переходе на второй курс. Перевода нет: кто учился в другом вузе, начинает с первого курса."
       },
@@ -200,9 +200,9 @@
           "result_on": "2027-03-25",
           "term": "2027-09",
           "note": {
-            "en": "The form and all papers have to be in by 18:00 in Korea (14:00 in Tashkent). Studies begin at the end of August. For a start in March 2027 there was only the early round, it closed on 22 October 2026.",
+            "en": "The form and all documents have to be in by 18:00 in Korea (14:00 in Tashkent). Studies begin at the end of August. For a start in March 2027 there was only the early round, it closed on 22 October 2026.",
             "uz": "Ariza va hamma hujjat Koreya vaqti bilan soat 18:00 gacha (Toshkentda 14:00) yuborilishi kerak. O'qish avgust oxirida boshlanadi. 2027-yil mart uchun faqat erta qabul bo'lgan, u 2026-yil 22-oktabrda yopilgan.",
-            "ru": "Анкету и все документы нужно отправить до 18:00 по Корее (14:00 по Ташкенту). Учёба начинается в конце августа. На март 2027 был только ранний приём, он закрылся 22 октября 2026."
+            "ru": "Анкету и все документы нужно отправить до 18:00 по Корее (14:00 по Ташкенту). Учёба начинается в конце августа. На март 2027 года был только ранний приём, он закрылся 22 октября 2026 года."
           },
           "source": "dates-ug",
           "quote": "Regular Admissions … Fall Track Only … November 10, 2026 ~ January 14, 2027, 6:00 PM (KST) … March 25, 2027, 10:00 AM (KST) … End of August, 2027 … Submit your completed application and documents including a recommendation letter by 6:00 PM (KST) on the deadline. … Early Admissions … September 22 ~ October 22, 2026, 6:00 PM (KST)"
@@ -217,7 +217,7 @@
           "note": {
             "en": "School must be finished by 31 August 2027.",
             "uz": "Maktab 2027-yil 31-avgustgacha bitirilgan bo'lishi kerak.",
-            "ru": "Школу нужно закончить до 31 августа 2027."
+            "ru": "Школу нужно закончить до 31 августа 2027 года."
           },
           "source": "guide-ug",
           "quote": "Applicants who have graduated or will graduate from high school by August 31, 2027."
@@ -250,7 +250,7 @@
           "parents": true,
           "term": "2027-09",
           "note": {
-            "en": "With a parent who is a Korean citizen you may apply only if you did all your school years outside Korea; an international school in Korea does not count as abroad. Whoever holds Korean citizenship, even as a second one, cannot apply as a foreigner.",
+            "en": "With a parent who is a Korean citizen you may apply only if you did all your school years outside Korea; an international school in Korea does not count as abroad. With Korean citizenship, even as a second one, you cannot apply as a foreigner.",
             "uz": "Ota yoki onangiz Koreya fuqarosi bo'lsa, faqat maktabning hamma yillarini Koreyadan tashqarida o'qigan bo'lsangiz topshira olasiz; Koreyadagi xalqaro maktab chet el hisoblanmaydi. Koreya fuqaroligi bor odam, u ikkinchi fuqarolik bo'lsa ham, chet ellik sifatida topshira olmaydi.",
             "ru": "Если один из родителей гражданин Кореи, подать можно, только если все школьные годы прошли вне Кореи; международная школа в Корее за границей не считается. Тот, у кого есть гражданство Кореи, даже второе, подать как иностранец не может."
           },
@@ -283,7 +283,7 @@
           "kind": "contest",
           "term": "2027-09",
           "note": {
-            "en": "All papers are weighed together, so meeting the conditions alone does not give a place.",
+            "en": "All documents are weighed together, so meeting the conditions alone does not give a place.",
             "uz": "Hamma hujjat birga baholanadi, shuning uchun shartlarga to'g'ri kelishning o'zi joy bermaydi.",
             "ru": "Все документы оценивают вместе, поэтому одного соответствия условиям для места недостаточно."
           },
@@ -297,7 +297,7 @@
           "note": {
             "en": "Online, on 3 March 2027 (the day may change). Not everybody is invited; those who are get an e-mail.",
             "uz": "Onlayn, 2027-yil 3-martda (kun o'zgarishi mumkin). Hamma ham taklif qilinmaydi; taklif qilinganlarga email keladi.",
-            "ru": "Онлайн, 3 марта 2027 (день может измениться). Приглашают не всех; тем, кого приглашают, приходит письмо."
+            "ru": "Онлайн, 3 марта 2027 года (день может измениться). Приглашают не всех; тем, кого приглашают, приходит письмо."
           },
           "source": "dates-ug",
           "quote": "Interview (Online, if required)* … March 3, 2027 … Interviews may be conducted if deemed necessary. Selected applicants will be contacted individually via email with further instructions. The interview date is subject to change. … Interview is NOT required for all applicants."
@@ -325,7 +325,7 @@
           "note": {
             "en": "KAIST sets no lowest score for the bachelor's: 6.5 is what it recommends. The test must be from 4 February 2025 or later. Tests taken at home or online and Duolingo do not count.",
             "uz": "KAIST bakalavr uchun eng past ball belgilamagan: 6.5 faqat tavsiya. Test 2025-yil 4-fevralda yoki undan keyin topshirilgan bo'lishi kerak. Uyda yoki onlayn topshirilgan test va Duolingo o'tmaydi.",
-            "ru": "Минимального балла для бакалавриата KAIST не ставит: 6.5 только рекомендует. Тест должен быть сдан 4 февраля 2025 или позже. Тесты, сданные дома или онлайн, и Duolingo не подходят."
+            "ru": "Минимального балла для бакалавриата KAIST не ставит: 6.5 только рекомендует. Тест должен быть сдан 4 февраля 2025 года или позже. Тесты, сданные дома или онлайн, и Duolingo не подходят."
           },
           "source": "guide-ug",
           "quote": "all applicants must submit at least one of the following English Proficiency test (EPT) scores. … Recommended Score … IELTS 6.5 … The EPT scores must be from tests taken on or after the dates below … Regular February 4, 2025 … Duolingo English Test(DET) and at-home/online test versions are NOT accepted."
@@ -338,7 +338,7 @@
           "note": {
             "en": "No lowest score: 83 is what KAIST recommends. This scale is for tests taken from 4 February 2025 to 20 January 2026. The test at home and TOEFL ITP do not count.",
             "uz": "Eng past ball yo'q: 83 KAIST tavsiyasi. Bu shkala 2025-yil 4-fevraldan 2026-yil 20-yanvargacha topshirilgan testlar uchun. Uyda topshirilgani va TOEFL ITP o'tmaydi.",
-            "ru": "Минимального балла нет: 83 KAIST рекомендует. Эта шкала для тестов, сданных с 4 февраля 2025 по 20 января 2026. Тест, сданный дома, и TOEFL ITP не подходят."
+            "ru": "Минимального балла нет: 83 KAIST рекомендует. Эта шкала для тестов, сданных с 4 февраля 2025 года по 20 января 2026 года. Тест, сданный дома, и TOEFL ITP не подходят."
           },
           "source": "guide-ug",
           "quote": "all applicants must submit at least one of the following English Proficiency test (EPT) scores. … Recommended Score … TOEFL iBT 83 (Taken before Jan 21, 2026) … The EPT scores must be from tests taken on or after the dates below … Regular February 4, 2025 … Scores from Institutional Testing Program(ITP), Duolingo English Test(DET) and at-home/online test versions are NOT accepted."
@@ -351,7 +351,7 @@
           "note": {
             "en": "No lowest score: 4.5 is what KAIST recommends. This scale is for tests taken on or after 21 January 2026. The test at home and TOEFL ITP do not count.",
             "uz": "Eng past ball yo'q: 4.5 KAIST tavsiyasi. Bu shkala 2026-yil 21-yanvarda yoki undan keyin topshirilgan testlar uchun. Uyda topshirilgani va TOEFL ITP o'tmaydi.",
-            "ru": "Минимального балла нет: 4.5 KAIST рекомендует. Эта шкала для тестов, сданных 21 января 2026 или позже. Тест, сданный дома, и TOEFL ITP не подходят."
+            "ru": "Минимального балла нет: 4.5 KAIST рекомендует. Эта шкала для тестов, сданных 21 января 2026 года или позже. Тест, сданный дома, и TOEFL ITP не подходят."
           },
           "source": "guide-ug",
           "quote": "all applicants must submit at least one of the following English Proficiency test (EPT) scores. … Recommended Score … 4.5 (Taken on or after Jan 21, 2026) … The EPT scores must be from tests taken on or after the dates below … Regular February 4, 2025 … Scores from Institutional Testing Program(ITP), Duolingo English Test(DET) and at-home/online test versions are NOT accepted."
@@ -364,7 +364,7 @@
           "note": {
             "en": "No lowest score: 720 is what KAIST recommends. The test must be from 4 February 2025 or later.",
             "uz": "Eng past ball yo'q: 720 KAIST tavsiyasi. Test 2025-yil 4-fevralda yoki undan keyin topshirilgan bo'lishi kerak.",
-            "ru": "Минимального балла нет: 720 KAIST рекомендует. Тест должен быть сдан 4 февраля 2025 или позже."
+            "ru": "Минимального балла нет: 720 KAIST рекомендует. Тест должен быть сдан 4 февраля 2025 года или позже."
           },
           "source": "guide-ug",
           "quote": "all applicants must submit at least one of the following English Proficiency test (EPT) scores. … Recommended Score … TOEIC 720 … The EPT scores must be from tests taken on or after the dates below … Regular February 4, 2025 … Duolingo English Test(DET) and at-home/online test versions are NOT accepted."
@@ -377,7 +377,7 @@
           "note": {
             "en": "No lowest score: 326 is what KAIST recommends. The test must be from 4 February 2025 or later.",
             "uz": "Eng past ball yo'q: 326 KAIST tavsiyasi. Test 2025-yil 4-fevralda yoki undan keyin topshirilgan bo'lishi kerak.",
-            "ru": "Минимального балла нет: 326 KAIST рекомендует. Тест должен быть сдан 4 февраля 2025 или позже."
+            "ru": "Минимального балла нет: 326 KAIST рекомендует. Тест должен быть сдан 4 февраля 2025 года или позже."
           },
           "source": "guide-ug",
           "quote": "all applicants must submit at least one of the following English Proficiency test (EPT) scores. … Recommended Score … TEPS 326 … The EPT scores must be from tests taken on or after the dates below … Regular February 4, 2025 … Duolingo English Test(DET) and at-home/online test versions are NOT accepted."
@@ -416,7 +416,7 @@
           "per": "once",
           "term": "2027-09",
           "note": {
-            "en": "It is not given back. You can pay by card; KAIST advises to start a bank transfer from abroad at least three weeks before the closing day. The fee is waived only for citizens of the least developed countries; Uzbekistan is not on that list.",
+            "en": "It is not given back. You can pay by card; KAIST advises starting a bank transfer from abroad at least three weeks before the closing day. The fee is waived only for citizens of the least developed countries; Uzbekistan is not on that list.",
             "uz": "Qaytarilmaydi. Karta bilan to'lasa bo'ladi; chet eldan bank o'tkazmasini KAIST yopilish kunidan kamida uch hafta oldin boshlashni maslahat beradi. To'lovdan faqat eng kam rivojlangan mamlakatlar fuqarolari ozod qilinadi, O'zbekiston bu ro'yxatda yo'q.",
             "ru": "Сбор не возвращают. Можно заплатить картой; банковский перевод из-за границы KAIST советует начать не позже чем за три недели до конца приёма. От сбора освобождают только граждан наименее развитых стран, Узбекистана в этом списке нет."
           },
@@ -459,8 +459,8 @@
           },
           "covers": "full",
           "note": {
-            "en": "Everybody who is admitted gets it: no tuition for eight semesters, KRW 350,000 a month and health insurance. Nothing else is named, so flights and the room are your own cost. Tick \"KAIST scholarship\" in the form. After the first year the average must stay above 2.7 of 4.3.",
-            "uz": "Qabul qilinganlarning hammasi oladi: sakkiz semestr o'qish bepul, oyiga 350 000 von va tibbiy sug'urta. Boshqa narsa aytilmagan, yo'lkira va xona o'zingizdan. Arizada «KAIST scholarship» ni belgilang. Birinchi kursdan keyin o'rtacha ball 2.7 dan yuqori bo'lishi kerak (eng yuqorisi 4.3).",
+            "en": "Everybody who is admitted gets it: no tuition for eight semesters, KRW 350,000 a month and health insurance. Nothing else is named, so flights and the room are your own cost. Tick “KAIST scholarship” in the form. After the first year the average must stay above 2.7 of 4.3.",
+            "uz": "Qabul qilinganlarning hammasi oladi: sakkiz semestr o'qish bepul, oyiga 350 000 von va tibbiy sug'urta. Boshqa narsa aytilmagan, yo'lkira va xona o'zingizdan. Arizada «KAIST scholarship»ni belgilang. Birinchi kursdan keyin o'rtacha ball 2.7 dan yuqori bo'lishi kerak (eng yuqorisi 4.3).",
             "ru": "Получают все зачисленные: восемь семестров без оплаты, 350 000 вон в месяц и медицинская страховка. Больше ничего не названо, перелёт и комната за ваш счёт. Отметьте в анкете «KAIST scholarship». После первого курса средний балл должен быть выше 2.7 из 4.3."
           },
           "source": "scholarship-ug",
@@ -499,7 +499,7 @@
           "original": "after",
           "term": "2027-09",
           "note": {
-            "en": "From every high school you attended: the marks of the last two or three years, with the subjects of this year. A scan is enough to apply, but the translation needs the seal of a translation office or a notary. The paper with an apostille goes by post after admission.",
+            "en": "From every high school you attended: the marks of the last two or three years, with the subjects of this year. A scan is enough to apply, but the translation needs the seal of a translation office or a notary. The document with an apostille goes by post after admission.",
             "uz": "Yuqori sinflarda o'qigan har bir maktabingizdan: oxirgi ikki-uch yil baholari, shu yilgi fanlar bilan. Topshirish uchun skan yetadi, lekin tarjimada tarjima byurosi yoki notarius muhri bo'lishi kerak. Apostilli qog'oz qabul qilingandan keyin pochta orqali yuboriladi.",
             "ru": "Из каждой школы, где вы учились в старших классах: оценки за последние два-три года с предметами этого года. Для подачи хватает скана, но на переводе нужна печать бюро переводов или нотариуса. Бумагу с апостилем отправляют почтой после зачисления."
           },
@@ -538,8 +538,8 @@
           "type": "other",
           "term": "2027-09",
           "note": {
-            "en": "The result of the exam that KAIST asks for. SAT, AP and ACT are sent by the testing agency (code 4433 for SAT and AP, 7778 for ACT); that takes one or two weeks and has to be there by the closing day. The result of a national exam is uploaded with one page about it (how it is held, how many compete, your result); after admission the paper itself goes by post, with an apostille.",
-            "uz": "KAIST talab qiladigan imtihon natijasi. SAT, AP va ACT ni test tashkilotining o'zi yuboradi (SAT va AP kodi 4433, ACT kodi 7778); bu bir-ikki hafta oladi va yopilish kunigacha yetib borishi kerak. Milliy imtihon natijasi bir betlik izoh bilan yuklanadi (u qanday o'tadi, tanlov qancha, natijangiz qanday); qabul qilingandan keyin hujjatning o'zi apostil bilan pochta orqali yuboriladi.",
+            "en": "The result of the exam that KAIST asks for. SAT, AP and ACT are sent by the testing agency (code 4433 for SAT and AP, 7778 for ACT); that takes one or two weeks and has to be there by the closing day. The result of a national exam is uploaded with one page about it (how it is held, how many compete, your result); after admission the document itself goes by post, with an apostille.",
+            "uz": "KAIST talab qiladigan imtihon natijasi. SAT, AP va ACTni test tashkilotining o'zi yuboradi (SAT va AP kodi 4433, ACT kodi 7778); bu bir-ikki hafta oladi va yopilish kunigacha yetib borishi kerak. Milliy imtihon natijasi bir betlik izoh bilan yuklanadi (u qanday o'tadi, tanlov qancha, natijangiz qanday); qabul qilingandan keyin hujjatning o'zi apostil bilan pochta orqali yuboriladi.",
             "ru": "Результат экзамена, который требует KAIST. SAT, AP и ACT отправляет сама организация (код 4433 для SAT и AP, 7778 для ACT); это одна-две недели, и результат должен прийти до дня закрытия. Результат национального экзамена загружают с одной страницей о нём (как проходит, какой конкурс, ваш результат); после зачисления сам документ отправляют почтой, с апостилем."
           },
           "source": "guide-ug",
@@ -569,9 +569,9 @@
           "direct": true,
           "term": "2027-09",
           "note": {
-            "en": "Up to two, in English, highly recommended by KAIST: from a teacher, best of maths or science. The teacher gets a link by e-mail once the fee is paid and has until 21 January 2027, 18:00 in Korea.",
+            "en": "Up to two, in English, highly recommended by KAIST: from a teacher, ideally of maths or science. The teacher gets a link by e-mail once the fee is paid and has until 21 January 2027, 18:00 in Korea.",
             "uz": "Ikkitagacha, ingliz tilida, KAIST juda tavsiya qiladi: o'qituvchidan, yaxshisi matematika yoki tabiiy fanlardan. To'lovdan keyin o'qituvchiga havola emailda boradi, muddati 2027-yil 21-yanvar, Koreya vaqti bilan 18:00.",
-            "ru": "До двух, на английском, KAIST очень советует: от учителя, лучше математики или естественных наук. После оплаты сбора учителю приходит ссылка по почте, срок до 21 января 2027, 18:00 по Корее."
+            "ru": "До двух, на английском, KAIST очень советует: от учителя, лучше математики или естественных наук. После оплаты сбора учителю приходит ссылка по почте, срок до 21 января 2027 года, 18:00 по Корее."
           },
           "source": "guide-ug",
           "quote": "Applicants may submit up to two recommendation letters; although optional, submission is highly recommended. … homeroom teacher, or a math or science teacher. … Letters must be submitted directly by the recommender and written in English. … Upon completion of the application fee payment, an automated email requesting the recommendation letter will be sent to the recommender. … Jan. 21 … (6:00 PM, KST)"
@@ -599,7 +599,7 @@
           "later": true,
           "term": "2027-09",
           "note": {
-            "en": "Sent by international post after admission. Papers of a private school need a notary before the apostille.",
+            "en": "Sent by international post after admission. Documents of a private school need a notary before the apostille.",
             "uz": "Qabul qilingandan keyin xalqaro pochta orqali yuboriladi. Xususiy maktab hujjatiga apostildan oldin notarius tasdig'i kerak.",
             "ru": "Отправляют международной почтой после зачисления. Документам частной школы до апостиля нужно заверение нотариуса."
           },
@@ -611,7 +611,7 @@
           "later": true,
           "term": "2027-09",
           "note": {
-            "en": "If only one parent has custody (death, divorce), the official paper about that goes with it.",
+            "en": "If only one parent has custody (death, divorce), the official document about that goes with it.",
             "uz": "Vasiylik faqat bittasida bo'lsa (vafot, ajrashish), shu haqdagi rasmiy hujjat ham qo'shiladi.",
             "ru": "Если опека только у одного родителя (смерть, развод), прилагают официальный документ об этом."
           },
@@ -639,7 +639,7 @@
           "required": false,
           "term": "2027-09",
           "note": {
-            "en": "Only for applicants of Korean origin: the record of all your entries to and exits from Korea since birth, issued by the Korean Immigration Office not more than two months before the closing day, and papers such as a family relation certificate or a proof of loss of Korean citizenship. If your family never had that citizenship, ask creative.adm@kaist.ac.kr what to send.",
+            "en": "Only for applicants of Korean origin: the record of all your entries to and exits from Korea since birth, issued by the Korean Immigration Office not more than two months before the closing day, and documents such as a family relation certificate or a proof of loss of Korean citizenship. If your family never had that citizenship, ask creative.adm@kaist.ac.kr what to send.",
             "uz": "Faqat kelib chiqishi koreys bo'lganlar uchun: tug'ilganingizdan beri Koreyaga hamma kirish-chiqishlaringiz haqida Koreya immigratsiya idorasining ma'lumotnomasi (yopilish kunidan ko'pi bilan ikki oy oldin olingan) hamda oilaviy munosabatlar guvohnomasi yoki Koreya fuqaroligi yo'qotilgani haqidagi hujjat kabi qog'ozlar. Oilangizda bu fuqarolik hech qachon bo'lmagan bo'lsa, nima yuborishni creative.adm@kaist.ac.kr dan so'rang.",
             "ru": "Только для поступающих корейского происхождения: справка иммиграционной службы Кореи обо всех ваших въездах и выездах с рождения (получена не раньше чем за два месяца до конца приёма) и бумаги вроде свидетельства о семейных отношениях или подтверждения утраты гражданства Кореи. Если в вашей семье этого гражданства никогда не было, спросите creative.adm@kaist.ac.kr, что прислать."
           },
@@ -731,9 +731,9 @@
           "starts_on": "2027-08-30",
           "term": "2027-09",
           "note": {
-            "en": "The form closes at 17:00 in Korea (13:00 in Tashkent); letters of recommendation may come until 12 February 2027. Physics, Chemistry, Biological Sciences and some others take nobody for a master's alone: there one enters the integrated programme.",
+            "en": "The form closes at 17:00 in Korea (13:00 in Tashkent); letters of recommendation may come until 12 February 2027. Physics, Chemistry, Biological Sciences and some others take nobody for a master's alone: there you enter the integrated programme.",
             "uz": "Ariza Koreya vaqti bilan soat 17:00 da (Toshkentda 13:00) yopiladi; tavsiyanomalar 2027-yil 12-fevralgacha olinadi. Physics, Chemistry, Biological Sciences va yana bir nechta bo'lim faqat magistraturaga olmaydi: u yerga birlashtirilgan dasturga kiriladi.",
-            "ru": "Приём анкет закрывается в 17:00 по Корее (13:00 по Ташкенту); рекомендательные письма принимают до 12 февраля 2027. Physics, Chemistry, Biological Sciences и некоторые другие кафедры не берут только в магистратуру: туда поступают на интегрированную программу."
+            "ru": "Приём анкет закрывается в 17:00 по Корее (13:00 по Ташкенту); рекомендательные письма принимают до 12 февраля 2027 года. Physics, Chemistry, Biological Sciences и некоторые другие кафедры не берут только в магистратуру: туда поступают на интегрированную программу."
           },
           "source": "post-grad",
           "quote": "Online Application Period: January 7, 2027, 10:00 AM – February 5, 2027, 5:00 PM (KST) … Recommendation Letter Deadline: February 12, 2027 … Admission Decision Announcement: May 28, 2027 … Start of Fall Semester: August 30, 2027 … Degrees and Programs Offered for Fall 2027 Admission … M.S. M.S.-Ph.D. Ph.D. Physics — ● ● … Chemistry — ● ● … Biological Sciences — ● ●"
@@ -768,7 +768,7 @@
           "kind": "other",
           "mandatory": false,
           "note": {
-            "en": "Only if your bachelor's took three years: an official paper is needed that it opens the way to a master's in your own country without more study, for example a diploma supplement or a letter from the university or the Ministry of Education.",
+            "en": "Only if your bachelor's took three years: you need an official document which says that it opens the way to a master's in your own country without more study, for example a diploma supplement or a letter from the university or the Ministry of Education.",
             "uz": "Faqat bakalavringiz uch yillik bo'lsa: u o'z mamlakatingizda qo'shimcha o'qishsiz magistraturaga yo'l ochishi haqida rasmiy hujjat kerak, masalan diplom ilovasi yoki universitet yoxud vazirlik xati.",
             "ru": "Только если бакалавриат длился три года: нужен официальный документ, что он даёт право поступать в магистратуру в вашей стране без дополнительной учёбы, например приложение к диплому или письмо вуза либо министерства образования."
           },
@@ -780,7 +780,7 @@
           "parents": true,
           "term": "2027-09",
           "note": {
-            "en": "With a parent who is a Korean citizen, applicants of Korean descent may apply only if they did all school years outside Korea; an international school in Korea does not count as abroad. Whoever holds Korean citizenship, even as a second one, cannot apply as a foreigner.",
+            "en": "With a parent who is a Korean citizen, applicants of Korean descent may apply only if they did all school years outside Korea; an international school in Korea does not count as abroad. With Korean citizenship, even as a second one, you cannot apply as a foreigner.",
             "uz": "Ota yoki onasi Koreya fuqarosi bo'lgan, kelib chiqishi koreys talabgorlar faqat maktabning hamma yillarini Koreyadan tashqarida o'qigan bo'lsa topshira oladi; Koreyadagi xalqaro maktab chet el hisoblanmaydi. Koreya fuqaroligi bor odam, u ikkinchi fuqarolik bo'lsa ham, chet ellik sifatida topshira olmaydi.",
             "ru": "Поступающие корейского происхождения, у которых один из родителей гражданин Кореи, могут подать, только если все школьные годы учились вне Кореи; международная школа в Корее за границей не считается. Тот, у кого есть гражданство Кореи, даже второе, подать как иностранец не может."
           },
@@ -805,7 +805,7 @@
           "note": {
             "en": "If the department asks for one: from 29 March to 27 April 2027.",
             "uz": "Bo'lim xohlasa: 2027-yil 29-martdan 27-aprelgacha.",
-            "ru": "Если кафедра попросит: с 29 марта по 27 апреля 2027."
+            "ru": "Если кафедра попросит: с 29 марта по 27 апреля 2027 года."
           },
           "source": "guide-grad",
           "quote": "Departments will directly contact applicants if an interview is necessary. … Interview (if necessary) March 29 – April 27, 2027"
@@ -839,7 +839,7 @@
           "currency": "USD",
           "term": "2027-09",
           "note": {
-            "en": "For the visa, so only after admission. The guide says it to those who pay for themselves or whose parents pay.",
+            "en": "For the visa, so only after admission. The guide says this to those who pay for themselves or whose parents pay.",
             "uz": "Viza uchun, ya'ni faqat qabul qilingandan keyin. Qo'llanma buni o'zi yoki ota-onasi to'laydiganlarga aytadi.",
             "ru": "Для визы, то есть только после зачисления. Руководство говорит это тем, кто платит сам или за кого платят родители."
           },
@@ -869,7 +869,7 @@
           "note": {
             "en": "Academic only; IELTS Online counts, One Skill Retake does not. The result must be out before the form closes. The test must be from 5 February 2025 or later. No certificate is needed with a degree earned in person in an English-speaking country on the list of KAIST, or in English in India, Pakistan, Singapore and some others, with a letter about it. Uzbekistan is not on the list.",
             "uz": "Faqat Academic; IELTS Online o'tadi, One Skill Retake o'tmaydi. Natija ariza yopilguncha chiqqan bo'lishi kerak. Test 2025-yil 5-fevralda yoki undan keyin topshirilgan bo'lishi kerak. KAIST ro'yxatidagi ingliz tilli mamlakatda yoki Hindiston, Pokiston, Singapur kabi mamlakatlarda ingliz tilida (xat bilan) o'qib diplom olganlardan sertifikat so'ralmaydi. O'zbekiston ro'yxatda yo'q.",
-            "ru": "Только Academic; IELTS Online подходит, One Skill Retake нет. Результат должен выйти до закрытия приёма. Тест должен быть сдан 5 февраля 2025 или позже. Сертификат не нужен тем, кто очно получил диплом в англоязычной стране из списка KAIST или на английском (со справкой) в Индии, Пакистане, Сингапуре и некоторых других. Узбекистана в списке нет."
+            "ru": "Только Academic; IELTS Online подходит, One Skill Retake нет. Результат должен выйти до закрытия приёма. Тест должен быть сдан 5 февраля 2025 года или позже. Сертификат не нужен тем, кто очно получил диплом в англоязычной стране из списка KAIST или на английском (со справкой) в Индии, Пакистане, Сингапуре и некоторых других. Узбекистана в списке нет."
           },
           "source": "guide-grad",
           "quote": "All applicants must provide at least one of the following English proficiency test (EPT) scores: … Recognized English language proficiency tests taken on or after February 5, 2025. … Minimum Score … IELTS … 6.5 band … Academic Type Only … IELTS Online is accepted. … IELTS One Skill Retake is NOT accepted. … all results must be submitted and available prior to the deadline. … Waiver eligibility is determined by the physical location where the degree program was completed. … You do not need to provide an EPT score if you have physically studied and completed a qualification equivalent to a Bachelor’s degree or higher in English as the medium of instruction from an institution located in one of the following countries: … A certificate proving the medium of instruction must be submitted. … India … Pakistan … Singapore"
@@ -882,7 +882,7 @@
           "note": {
             "en": "For tests taken from 5 February 2025 to 20 January 2026. The test at home counts; MyBest scores and TOEFL ITP do not.",
             "uz": "2025-yil 5-fevraldan 2026-yil 20-yanvargacha topshirilgan testlar uchun. Uyda topshirilgani o'tadi, MyBest natijasi va TOEFL ITP o'tmaydi.",
-            "ru": "Для тестов, сданных с 5 февраля 2025 по 20 января 2026. Тест, сданный дома, подходит; результат MyBest и TOEFL ITP не подходят."
+            "ru": "Для тестов, сданных с 5 февраля 2025 года по 20 января 2026 года. Тест, сданный дома, подходит; результат MyBest и TOEFL ITP не подходят."
           },
           "source": "guide-grad",
           "quote": "All applicants must provide at least one of the following English proficiency test (EPT) scores: … Recognized English language proficiency tests taken on or after February 5, 2025. … Minimum Score … 83 … (Taken before Jan 21, 2026) … Home Edition is accepted. … iBT MyBest Scores are NOT accepted. … Test scores from the Institutional Testing Program (ITP) are NOT accepted."
@@ -895,7 +895,7 @@
           "note": {
             "en": "For tests taken on or after 21 January 2026. The test at home counts; MyBest scores and TOEFL ITP do not.",
             "uz": "2026-yil 21-yanvarda yoki undan keyin topshirilgan testlar uchun. Uyda topshirilgani o'tadi, MyBest natijasi va TOEFL ITP o'tmaydi.",
-            "ru": "Для тестов, сданных 21 января 2026 или позже. Тест, сданный дома, подходит; результат MyBest и TOEFL ITP не подходят."
+            "ru": "Для тестов, сданных 21 января 2026 года или позже. Тест, сданный дома, подходит; результат MyBest и TOEFL ITP не подходят."
           },
           "source": "guide-grad",
           "quote": "All applicants must provide at least one of the following English proficiency test (EPT) scores: … Recognized English language proficiency tests taken on or after February 5, 2025. … Minimum Score … 4.5 … (Taken on or after Jan 21, 2026) … Home Edition is accepted. … iBT MyBest Scores are NOT accepted. … Test scores from the Institutional Testing Program (ITP) are NOT accepted."
@@ -908,7 +908,7 @@
           "note": {
             "en": "Listening & Reading; tests held only for one institution (ITP) do not count. The test must be from 5 February 2025 or later.",
             "uz": "Listening & Reading; faqat bitta muassasa uchun o'tkazilgan test (ITP) o'tmaydi. Test 2025-yil 5-fevralda yoki undan keyin topshirilgan bo'lishi kerak.",
-            "ru": "Listening & Reading; тесты, проведённые только для одного учреждения (ITP), не подходят. Тест должен быть сдан 5 февраля 2025 или позже."
+            "ru": "Listening & Reading; тесты, проведённые только для одного учреждения (ITP), не подходят. Тест должен быть сдан 5 февраля 2025 года или позже."
           },
           "source": "guide-grad",
           "quote": "All applicants must provide at least one of the following English proficiency test (EPT) scores: … Recognized English language proficiency tests taken on or after February 5, 2025. … Minimum Score … TOEIC 720 … Listening & Reading … Test scores from the Institutional Testing Program (ITP) are NOT accepted."
@@ -921,7 +921,7 @@
           "note": {
             "en": "The test must be from 5 February 2025 or later.",
             "uz": "Test 2025-yil 5-fevralda yoki undan keyin topshirilgan bo'lishi kerak.",
-            "ru": "Тест должен быть сдан 5 февраля 2025 или позже."
+            "ru": "Тест должен быть сдан 5 февраля 2025 года или позже."
           },
           "source": "guide-grad",
           "quote": "All applicants must provide at least one of the following English proficiency test (EPT) scores: … Recognized English language proficiency tests taken on or after February 5, 2025. … Minimum Score … TEPS 326"
@@ -964,7 +964,7 @@
           "per": "semester",
           "year": 2026,
           "note": {
-            "en": "State health insurance, about so much for six months of 2026. The KAIST Scholarship pays it.",
+            "en": "State health insurance, about this much for six months of 2026. The KAIST Scholarship pays it.",
             "uz": "Davlat tibbiy sug'urtasi, 2026-yilning olti oyi uchun taxminan shuncha. KAIST stipendiyasi uni to'laydi.",
             "ru": "Государственная медицинская страховка, примерно столько за шесть месяцев 2026 года. Её оплачивает стипендия KAIST."
           },
@@ -996,8 +996,8 @@
           "covers": "full",
           "term": "2027-09",
           "note": {
-            "en": "Tuition for four semesters, health insurance and a monthly stipend whose size depends on the department and the professor. Choose \"KAIST Scholarship\" in the form. It is decided apart from admission: one may be admitted without it.",
-            "uz": "To'rt semestr o'qish puli, tibbiy sug'urta va oylik stipendiya, uning miqdori bo'lim va professorga bog'liq. Arizada «KAIST Scholarship» ni tanlang. U qabuldan alohida hal qilinadi: stipendiyasiz ham qabul qilishlari mumkin.",
+            "en": "Tuition for four semesters, health insurance and a monthly stipend whose size depends on the department and the professor. Choose “KAIST Scholarship” in the form. It is decided apart from admission: you can be admitted without it.",
+            "uz": "To'rt semestr o'qish puli, tibbiy sug'urta va oylik stipendiya, uning miqdori bo'lim va professorga bog'liq. Arizada «KAIST Scholarship»ni tanlang. U qabuldan alohida hal qilinadi: stipendiyasiz ham qabul qilishlari mumkin.",
             "ru": "Оплата четырёх семестров, медицинская страховка и ежемесячная стипендия, её размер зависит от кафедры и профессора. Выберите в анкете «KAIST Scholarship». Решают о ней отдельно от зачисления: могут принять и без неё."
           },
           "source": "guide-grad",
@@ -1042,7 +1042,7 @@
           "note": {
             "en": "The days are to be announced in February 2027. There are two ways, KAIST's own (University Track) and the one of the Korean embassy in your country, whose website gives the rules. The scholar first learns Korean for a year and must reach TOPIK 3.",
             "uz": "Muddatlar 2027-yil fevralda e'lon qilinadi. Ikki yo'l bor: KAIST orqali (University Track) va mamlakatingizdagi Koreya elchixonasi orqali, uning qoidalari elchixona saytida. Stipendiat avval bir yil koreys tilini o'rganadi va TOPIK 3 olishi shart.",
-            "ru": "Сроки объявят в феврале 2027. Пути два: через KAIST (University Track) и через посольство Кореи в вашей стране, его правила на сайте посольства. Стипендиат сначала год учит корейский и должен получить TOPIK 3."
+            "ru": "Сроки объявят в феврале 2027 года. Пути два: через KAIST (University Track) и через посольство Кореи в вашей стране, его правила на сайте посольства. Стипендиат сначала год учит корейский и должен получить TOPIK 3."
           },
           "source": "timeline-grad",
           "quote": "2027 Global Korea Scholarship (GKS) … University Track: to be announced in February … Embassy Track*: to be announced in February … refer to the official website of the Korean Embassy in your country of citizenship … GKS scholars are asked to take a Korean language course for one year and must obtain level 3 or above of TOPIK."
@@ -1068,7 +1068,7 @@
           "type": "application_form",
           "term": "2027-09",
           "note": {
-            "en": "After the fee is paid nothing in the form can be changed. One application a term, to one department and one degree: whoever sends two is disqualified. Some departments ask for more papers: look at the page of yours.",
+            "en": "After the fee is paid nothing in the form can be changed. One application a term, to one department and one degree: if you send two, you are disqualified. Some departments ask for more documents: look at the page of yours.",
             "uz": "To'lovdan keyin arizada hech narsani o'zgartirib bo'lmaydi. Bir mavsumda bitta bo'lim va bitta darajaga bitta ariza: ikkita yuborgan odam chetlatiladi. Ba'zi bo'limlar qo'shimcha hujjat so'raydi: o'z bo'limingiz sahifasini ko'ring.",
             "ru": "После оплаты в анкете ничего изменить нельзя. За один набор одна заявка, на одну кафедру и одну степень: кто подаст две, того исключат. Некоторые кафедры просят ещё документы: посмотрите страницу своей."
           },
@@ -1118,7 +1118,7 @@
           "type": "parents_passport",
           "term": "2027-09",
           "note": {
-            "en": "Cover the numbers. If one parent has died or custody is with one after a divorce, add the paper about that.",
+            "en": "Cover the numbers. If one parent has died or custody is with one after a divorce, add the document about that.",
             "uz": "Raqamlarni yopib qo'ying. Ota yoki ona vafot etgan yoki ajrashishdan keyin vasiylik bittasida bo'lsa, shu haqdagi hujjatni qo'shing.",
             "ru": "Номера закройте. Если один из родителей умер или после развода опека у одного, приложите документ об этом."
           },
@@ -1145,7 +1145,7 @@
           "original": "after",
           "term": "2027-09",
           "note": {
-            "en": "If you have not finished yet, a certificate with the expected day of graduation. The apostille is not needed to apply, but KAIST advises to have it on already.",
+            "en": "If you have not finished yet, a certificate with the expected day of graduation. The apostille is not needed to apply, but KAIST advises having it already.",
             "uz": "Hali bitirmagan bo'lsangiz, bitirish kuni yozilgan ma'lumotnoma. Topshirish uchun apostil shart emas, lekin KAIST uni oldindan qo'ydirishni tavsiya qiladi.",
             "ru": "Если ещё не окончили, справка с ожидаемой датой выпуска. Для подачи апостиль не нужен, но KAIST советует поставить его заранее."
           },
@@ -1209,9 +1209,9 @@
           "direct": true,
           "term": "2027-09",
           "note": {
-            "en": "Not a must, but KAIST strongly advises it. The link goes to the work e-mail of the professor or boss once the fee is paid; letters are taken until 12 February 2027.",
+            "en": "Not a must, but KAIST strongly advises it. The link goes to the work e-mail of the professor or employer once the fee is paid; letters are taken until 12 February 2027.",
             "uz": "Shart emas, lekin KAIST juda tavsiya qiladi. To'lovdan keyin havola professor yoki rahbarning ish emailiga boradi; xatlar 2027-yil 12-fevralgacha olinadi.",
-            "ru": "Не обязательно, но KAIST очень советует. После оплаты ссылка приходит на рабочую почту профессора или руководителя; письма принимают до 12 февраля 2027."
+            "ru": "Не обязательно, но KAIST очень советует. После оплаты ссылка приходит на рабочую почту профессора или руководителя; письма принимают до 12 февраля 2027 года."
           },
           "source": "guide-grad",
           "quote": "Applicants may designate up to two recommenders, who will be prompted to submit their letters directly through the KAIST online application portal by the specified deadline. … submission is strongly recommended. … Please provide a professional or institutional email addresses for each recommender … Once payment is confirmed, our system will promptly assign an application number to your submission and automatically send email requests to your recommenders … Recommendation Letter Online Submission by February 12, 2027"
@@ -1225,7 +1225,7 @@
           ],
           "term": "2027-09",
           "note": {
-            "en": "Work you cannot prove with a paper does not count.",
+            "en": "Work you cannot prove with a document does not count.",
             "uz": "Hujjat bilan tasdiqlanmagan ish hisobga olinmaydi.",
             "ru": "Работа без подтверждающего документа не учитывается."
           },
@@ -1262,8 +1262,8 @@
           "later": true,
           "note": {
             "en": "For the certificate of admission: the money and scholarships together have to cover the first year. Not older than 30 days.",
-            "uz": "Qabul sertifikati uchun: pul va stipendiyalar birga birinchi yil xarajatini qoplashi kerak. 30 kundan eski bo'lmasin.",
-            "ru": "Для сертификата о зачислении: деньги вместе со стипендиями должны покрывать первый год. Не старше 30 дней."
+            "uz": "Qabul guvohnomasi uchun: pul va stipendiyalar birga birinchi yil xarajatini qoplashi kerak. 30 kundan eski bo'lmasin.",
+            "ru": "Для свидетельства о приёме: деньги вместе со стипендиями должны покрывать первый год. Не старше 30 дней."
           },
           "source": "coa-grad",
           "quote": "the provided documents must cover the whole cost of studying for one academic year. … This balance may be combined with other grants and scholarships to meet the financial requirement. It must be issued within 30 days from the COA application date … all financial documents must be in English or Korean, and the original copy must be submitted."
@@ -1315,7 +1315,7 @@
           "note": {
             "en": "The form closes at 17:00 in Korea (13:00 in Tashkent); letters of recommendation may come until 12 February 2027.",
             "uz": "Ariza Koreya vaqti bilan soat 17:00 da (Toshkentda 13:00) yopiladi; tavsiyanomalar 2027-yil 12-fevralgacha olinadi.",
-            "ru": "Приём анкет закрывается в 17:00 по Корее (13:00 по Ташкенту); рекомендательные письма принимают до 12 февраля 2027."
+            "ru": "Приём анкет закрывается в 17:00 по Корее (13:00 по Ташкенту); рекомендательные письма принимают до 12 февраля 2027 года."
           },
           "source": "post-grad",
           "quote": "Online Application Period: January 7, 2027, 10:00 AM – February 5, 2027, 5:00 PM (KST) … Recommendation Letter Deadline: February 12, 2027 … Admission Decision Announcement: May 28, 2027 … Start of Fall Semester: August 30, 2027"
@@ -1350,7 +1350,7 @@
           "kind": "other",
           "mandatory": false,
           "note": {
-            "en": "Only if your bachelor's took three years: an official paper is needed that it opens the way to a master's in your own country without more study, for example a diploma supplement or a letter from the university or the Ministry of Education.",
+            "en": "Only if your bachelor's took three years: you need an official document which says that it opens the way to a master's in your own country without more study, for example a diploma supplement or a letter from the university or the Ministry of Education.",
             "uz": "Faqat bakalavringiz uch yillik bo'lsa: u o'z mamlakatingizda qo'shimcha o'qishsiz magistraturaga yo'l ochishi haqida rasmiy hujjat kerak, masalan diplom ilovasi yoki universitet yoxud vazirlik xati.",
             "ru": "Только если бакалавриат длился три года: нужен официальный документ, что он даёт право поступать в магистратуру в вашей стране без дополнительной учёбы, например приложение к диплому или письмо вуза либо министерства образования."
           },
@@ -1362,7 +1362,7 @@
           "parents": true,
           "term": "2027-09",
           "note": {
-            "en": "With a parent who is a Korean citizen, applicants of Korean descent may apply only if they did all school years outside Korea; an international school in Korea does not count as abroad. Whoever holds Korean citizenship, even as a second one, cannot apply as a foreigner.",
+            "en": "With a parent who is a Korean citizen, applicants of Korean descent may apply only if they did all school years outside Korea; an international school in Korea does not count as abroad. With Korean citizenship, even as a second one, you cannot apply as a foreigner.",
             "uz": "Ota yoki onasi Koreya fuqarosi bo'lgan, kelib chiqishi koreys talabgorlar faqat maktabning hamma yillarini Koreyadan tashqarida o'qigan bo'lsa topshira oladi; Koreyadagi xalqaro maktab chet el hisoblanmaydi. Koreya fuqaroligi bor odam, u ikkinchi fuqarolik bo'lsa ham, chet ellik sifatida topshira olmaydi.",
             "ru": "Поступающие корейского происхождения, у которых один из родителей гражданин Кореи, могут подать, только если все школьные годы учились вне Кореи; международная школа в Корее за границей не считается. Тот, у кого есть гражданство Кореи, даже второе, подать как иностранец не может."
           },
@@ -1387,7 +1387,7 @@
           "note": {
             "en": "If the department asks for one: from 29 March to 27 April 2027.",
             "uz": "Bo'lim xohlasa: 2027-yil 29-martdan 27-aprelgacha.",
-            "ru": "Если кафедра попросит: с 29 марта по 27 апреля 2027."
+            "ru": "Если кафедра попросит: с 29 марта по 27 апреля 2027 года."
           },
           "source": "guide-grad",
           "quote": "Departments will directly contact applicants if an interview is necessary. … Interview (if necessary) March 29 – April 27, 2027"
@@ -1421,7 +1421,7 @@
           "currency": "USD",
           "term": "2027-09",
           "note": {
-            "en": "For the visa, so only after admission. The guide says it to those who pay for themselves or whose parents pay.",
+            "en": "For the visa, so only after admission. The guide says this to those who pay for themselves or whose parents pay.",
             "uz": "Viza uchun, ya'ni faqat qabul qilingandan keyin. Qo'llanma buni o'zi yoki ota-onasi to'laydiganlarga aytadi.",
             "ru": "Для визы, то есть только после зачисления. Руководство говорит это тем, кто платит сам или за кого платят родители."
           },
@@ -1451,7 +1451,7 @@
           "note": {
             "en": "Academic only; IELTS Online counts, One Skill Retake does not. The result must be out before the form closes. The test must be from 5 February 2025 or later. No certificate is needed with a degree earned in person in an English-speaking country on the list of KAIST, or in English in India, Pakistan, Singapore and some others, with a letter about it. Uzbekistan is not on the list.",
             "uz": "Faqat Academic; IELTS Online o'tadi, One Skill Retake o'tmaydi. Natija ariza yopilguncha chiqqan bo'lishi kerak. Test 2025-yil 5-fevralda yoki undan keyin topshirilgan bo'lishi kerak. KAIST ro'yxatidagi ingliz tilli mamlakatda yoki Hindiston, Pokiston, Singapur kabi mamlakatlarda ingliz tilida (xat bilan) o'qib diplom olganlardan sertifikat so'ralmaydi. O'zbekiston ro'yxatda yo'q.",
-            "ru": "Только Academic; IELTS Online подходит, One Skill Retake нет. Результат должен выйти до закрытия приёма. Тест должен быть сдан 5 февраля 2025 или позже. Сертификат не нужен тем, кто очно получил диплом в англоязычной стране из списка KAIST или на английском (со справкой) в Индии, Пакистане, Сингапуре и некоторых других. Узбекистана в списке нет."
+            "ru": "Только Academic; IELTS Online подходит, One Skill Retake нет. Результат должен выйти до закрытия приёма. Тест должен быть сдан 5 февраля 2025 года или позже. Сертификат не нужен тем, кто очно получил диплом в англоязычной стране из списка KAIST или на английском (со справкой) в Индии, Пакистане, Сингапуре и некоторых других. Узбекистана в списке нет."
           },
           "source": "guide-grad",
           "quote": "All applicants must provide at least one of the following English proficiency test (EPT) scores: … Recognized English language proficiency tests taken on or after February 5, 2025. … Minimum Score … IELTS … 6.5 band … Academic Type Only … IELTS Online is accepted. … IELTS One Skill Retake is NOT accepted. … all results must be submitted and available prior to the deadline. … Waiver eligibility is determined by the physical location where the degree program was completed. … You do not need to provide an EPT score if you have physically studied and completed a qualification equivalent to a Bachelor’s degree or higher in English as the medium of instruction from an institution located in one of the following countries: … A certificate proving the medium of instruction must be submitted. … India … Pakistan … Singapore"
@@ -1464,7 +1464,7 @@
           "note": {
             "en": "For tests taken from 5 February 2025 to 20 January 2026. The test at home counts; MyBest scores and TOEFL ITP do not.",
             "uz": "2025-yil 5-fevraldan 2026-yil 20-yanvargacha topshirilgan testlar uchun. Uyda topshirilgani o'tadi, MyBest natijasi va TOEFL ITP o'tmaydi.",
-            "ru": "Для тестов, сданных с 5 февраля 2025 по 20 января 2026. Тест, сданный дома, подходит; результат MyBest и TOEFL ITP не подходят."
+            "ru": "Для тестов, сданных с 5 февраля 2025 года по 20 января 2026 года. Тест, сданный дома, подходит; результат MyBest и TOEFL ITP не подходят."
           },
           "source": "guide-grad",
           "quote": "All applicants must provide at least one of the following English proficiency test (EPT) scores: … Recognized English language proficiency tests taken on or after February 5, 2025. … Minimum Score … 83 … (Taken before Jan 21, 2026) … Home Edition is accepted. … iBT MyBest Scores are NOT accepted. … Test scores from the Institutional Testing Program (ITP) are NOT accepted."
@@ -1477,7 +1477,7 @@
           "note": {
             "en": "For tests taken on or after 21 January 2026. The test at home counts; MyBest scores and TOEFL ITP do not.",
             "uz": "2026-yil 21-yanvarda yoki undan keyin topshirilgan testlar uchun. Uyda topshirilgani o'tadi, MyBest natijasi va TOEFL ITP o'tmaydi.",
-            "ru": "Для тестов, сданных 21 января 2026 или позже. Тест, сданный дома, подходит; результат MyBest и TOEFL ITP не подходят."
+            "ru": "Для тестов, сданных 21 января 2026 года или позже. Тест, сданный дома, подходит; результат MyBest и TOEFL ITP не подходят."
           },
           "source": "guide-grad",
           "quote": "All applicants must provide at least one of the following English proficiency test (EPT) scores: … Recognized English language proficiency tests taken on or after February 5, 2025. … Minimum Score … 4.5 … (Taken on or after Jan 21, 2026) … Home Edition is accepted. … iBT MyBest Scores are NOT accepted. … Test scores from the Institutional Testing Program (ITP) are NOT accepted."
@@ -1490,7 +1490,7 @@
           "note": {
             "en": "Listening & Reading; tests held only for one institution (ITP) do not count. The test must be from 5 February 2025 or later.",
             "uz": "Listening & Reading; faqat bitta muassasa uchun o'tkazilgan test (ITP) o'tmaydi. Test 2025-yil 5-fevralda yoki undan keyin topshirilgan bo'lishi kerak.",
-            "ru": "Listening & Reading; тесты, проведённые только для одного учреждения (ITP), не подходят. Тест должен быть сдан 5 февраля 2025 или позже."
+            "ru": "Listening & Reading; тесты, проведённые только для одного учреждения (ITP), не подходят. Тест должен быть сдан 5 февраля 2025 года или позже."
           },
           "source": "guide-grad",
           "quote": "All applicants must provide at least one of the following English proficiency test (EPT) scores: … Recognized English language proficiency tests taken on or after February 5, 2025. … Minimum Score … TOEIC 720 … Listening & Reading … Test scores from the Institutional Testing Program (ITP) are NOT accepted."
@@ -1503,7 +1503,7 @@
           "note": {
             "en": "The test must be from 5 February 2025 or later.",
             "uz": "Test 2025-yil 5-fevralda yoki undan keyin topshirilgan bo'lishi kerak.",
-            "ru": "Тест должен быть сдан 5 февраля 2025 или позже."
+            "ru": "Тест должен быть сдан 5 февраля 2025 года или позже."
           },
           "source": "guide-grad",
           "quote": "All applicants must provide at least one of the following English proficiency test (EPT) scores: … Recognized English language proficiency tests taken on or after February 5, 2025. … Minimum Score … TEPS 326"
@@ -1546,7 +1546,7 @@
           "per": "semester",
           "year": 2026,
           "note": {
-            "en": "State health insurance, about so much for six months of 2026.",
+            "en": "State health insurance, about this much for six months of 2026.",
             "uz": "Davlat tibbiy sug'urtasi, 2026-yilning olti oyi uchun taxminan shuncha.",
             "ru": "Государственная медицинская страховка, примерно столько за шесть месяцев 2026 года."
           },
@@ -1577,7 +1577,7 @@
           },
           "note": {
             "en": "The page says that it is open to all departments except GTIP and does not speak of the MBA by name. Ask the business school what it covers there.",
-            "uz": "Sahifada GTIP dan boshqa hamma bo'limga ochiq deyilgan, MBA alohida aytilmagan. U yerda nimani qoplashini biznes maktabidan so'rang.",
+            "uz": "Sahifada GTIPdan boshqa hamma bo'limga ochiq deyilgan, MBA alohida aytilmagan. U yerda nimani qoplashini biznes maktabidan so'rang.",
             "ru": "На странице сказано, что она открыта для всех кафедр, кроме GTIP, MBA отдельно не назван. Что она покрывает там, спросите бизнес-школу."
           },
           "source": "scholarship-grad",
@@ -1589,7 +1589,7 @@
           "type": "application_form",
           "term": "2027-09",
           "note": {
-            "en": "After the fee is paid nothing in the form can be changed. One application a term, to one department and one degree: whoever sends two is disqualified. Some departments ask for more papers: look at the page of yours.",
+            "en": "After the fee is paid nothing in the form can be changed. One application a term, to one department and one degree: if you send two, you are disqualified. Some departments ask for more documents: look at the page of yours.",
             "uz": "To'lovdan keyin arizada hech narsani o'zgartirib bo'lmaydi. Bir mavsumda bitta bo'lim va bitta darajaga bitta ariza: ikkita yuborgan odam chetlatiladi. Ba'zi bo'limlar qo'shimcha hujjat so'raydi: o'z bo'limingiz sahifasini ko'ring.",
             "ru": "После оплаты в анкете ничего изменить нельзя. За один набор одна заявка, на одну кафедру и одну степень: кто подаст две, того исключат. Некоторые кафедры просят ещё документы: посмотрите страницу своей."
           },
@@ -1639,7 +1639,7 @@
           "type": "parents_passport",
           "term": "2027-09",
           "note": {
-            "en": "Cover the numbers. If one parent has died or custody is with one after a divorce, add the paper about that.",
+            "en": "Cover the numbers. If one parent has died or custody is with one after a divorce, add the document about that.",
             "uz": "Raqamlarni yopib qo'ying. Ota yoki ona vafot etgan yoki ajrashishdan keyin vasiylik bittasida bo'lsa, shu haqdagi hujjatni qo'shing.",
             "ru": "Номера закройте. Если один из родителей умер или после развода опека у одного, приложите документ об этом."
           },
@@ -1666,7 +1666,7 @@
           "original": "after",
           "term": "2027-09",
           "note": {
-            "en": "If you have not finished yet, a certificate with the expected day of graduation. The apostille is not needed to apply, but KAIST advises to have it on already.",
+            "en": "If you have not finished yet, a certificate with the expected day of graduation. The apostille is not needed to apply, but KAIST advises having it already.",
             "uz": "Hali bitirmagan bo'lsangiz, bitirish kuni yozilgan ma'lumotnoma. Topshirish uchun apostil shart emas, lekin KAIST uni oldindan qo'ydirishni tavsiya qiladi.",
             "ru": "Если ещё не окончили, справка с ожидаемой датой выпуска. Для подачи апостиль не нужен, но KAIST советует поставить его заранее."
           },
@@ -1730,9 +1730,9 @@
           "direct": true,
           "term": "2027-09",
           "note": {
-            "en": "Not a must, but KAIST strongly advises it. The link goes to the work e-mail of the professor or boss once the fee is paid; letters are taken until 12 February 2027.",
+            "en": "Not a must, but KAIST strongly advises it. The link goes to the work e-mail of the professor or employer once the fee is paid; letters are taken until 12 February 2027.",
             "uz": "Shart emas, lekin KAIST juda tavsiya qiladi. To'lovdan keyin havola professor yoki rahbarning ish emailiga boradi; xatlar 2027-yil 12-fevralgacha olinadi.",
-            "ru": "Не обязательно, но KAIST очень советует. После оплаты ссылка приходит на рабочую почту профессора или руководителя; письма принимают до 12 февраля 2027."
+            "ru": "Не обязательно, но KAIST очень советует. После оплаты ссылка приходит на рабочую почту профессора или руководителя; письма принимают до 12 февраля 2027 года."
           },
           "source": "guide-grad",
           "quote": "Applicants may designate up to two recommenders, who will be prompted to submit their letters directly through the KAIST online application portal by the specified deadline. … submission is strongly recommended. … Please provide a professional or institutional email addresses for each recommender … Once payment is confirmed, our system will promptly assign an application number to your submission and automatically send email requests to your recommenders … Recommendation Letter Online Submission by February 12, 2027"
@@ -1746,7 +1746,7 @@
           ],
           "term": "2027-09",
           "note": {
-            "en": "Work you cannot prove with a paper does not count.",
+            "en": "Work you cannot prove with a document does not count.",
             "uz": "Hujjat bilan tasdiqlanmagan ish hisobga olinmaydi.",
             "ru": "Работа без подтверждающего документа не учитывается."
           },
@@ -1771,8 +1771,8 @@
           "later": true,
           "note": {
             "en": "For the certificate of admission: the money and scholarships together have to cover the first year. Not older than 30 days.",
-            "uz": "Qabul sertifikati uchun: pul va stipendiyalar birga birinchi yil xarajatini qoplashi kerak. 30 kundan eski bo'lmasin.",
-            "ru": "Для сертификата о зачислении: деньги вместе со стипендиями должны покрывать первый год. Не старше 30 дней."
+            "uz": "Qabul guvohnomasi uchun: pul va stipendiyalar birga birinchi yil xarajatini qoplashi kerak. 30 kundan eski bo'lmasin.",
+            "ru": "Для свидетельства о приёме: деньги вместе со стипендиями должны покрывать первый год. Не старше 30 дней."
           },
           "source": "coa-grad",
           "quote": "the provided documents must cover the whole cost of studying for one academic year. … This balance may be combined with other grants and scholarships to meet the financial requirement. It must be issued within 30 days from the COA application date … all financial documents must be in English or Korean, and the original copy must be submitted."
@@ -1830,7 +1830,7 @@
           "note": {
             "en": "The form closes at 17:00 in Korea (13:00 in Tashkent); letters of recommendation may come until 12 February 2027.",
             "uz": "Ariza Koreya vaqti bilan soat 17:00 da (Toshkentda 13:00) yopiladi; tavsiyanomalar 2027-yil 12-fevralgacha olinadi.",
-            "ru": "Приём анкет закрывается в 17:00 по Корее (13:00 по Ташкенту); рекомендательные письма принимают до 12 февраля 2027."
+            "ru": "Приём анкет закрывается в 17:00 по Корее (13:00 по Ташкенту); рекомендательные письма принимают до 12 февраля 2027 года."
           },
           "source": "post-grad",
           "quote": "Online Application Period: January 7, 2027, 10:00 AM – February 5, 2027, 5:00 PM (KST) … Recommendation Letter Deadline: February 12, 2027 … Admission Decision Announcement: May 28, 2027 … Start of Fall Semester: August 30, 2027"
@@ -1865,7 +1865,7 @@
           "kind": "other",
           "mandatory": false,
           "note": {
-            "en": "Only if your bachelor's took three years: an official paper is needed that it opens the way to a master's in your own country without more study, for example a diploma supplement or a letter from the university or the Ministry of Education.",
+            "en": "Only if your bachelor's took three years: you need an official document which says that it opens the way to a master's in your own country without more study, for example a diploma supplement or a letter from the university or the Ministry of Education.",
             "uz": "Faqat bakalavringiz uch yillik bo'lsa: u o'z mamlakatingizda qo'shimcha o'qishsiz magistraturaga yo'l ochishi haqida rasmiy hujjat kerak, masalan diplom ilovasi yoki universitet yoxud vazirlik xati.",
             "ru": "Только если бакалавриат длился три года: нужен официальный документ, что он даёт право поступать в магистратуру в вашей стране без дополнительной учёбы, например приложение к диплому или письмо вуза либо министерства образования."
           },
@@ -1877,7 +1877,7 @@
           "parents": true,
           "term": "2027-09",
           "note": {
-            "en": "With a parent who is a Korean citizen, applicants of Korean descent may apply only if they did all school years outside Korea; an international school in Korea does not count as abroad. Whoever holds Korean citizenship, even as a second one, cannot apply as a foreigner.",
+            "en": "With a parent who is a Korean citizen, applicants of Korean descent may apply only if they did all school years outside Korea; an international school in Korea does not count as abroad. With Korean citizenship, even as a second one, you cannot apply as a foreigner.",
             "uz": "Ota yoki onasi Koreya fuqarosi bo'lgan, kelib chiqishi koreys talabgorlar faqat maktabning hamma yillarini Koreyadan tashqarida o'qigan bo'lsa topshira oladi; Koreyadagi xalqaro maktab chet el hisoblanmaydi. Koreya fuqaroligi bor odam, u ikkinchi fuqarolik bo'lsa ham, chet ellik sifatida topshira olmaydi.",
             "ru": "Поступающие корейского происхождения, у которых один из родителей гражданин Кореи, могут подать, только если все школьные годы учились вне Кореи; международная школа в Корее за границей не считается. Тот, у кого есть гражданство Кореи, даже второе, подать как иностранец не может."
           },
@@ -1902,7 +1902,7 @@
           "note": {
             "en": "If the department asks for one: from 29 March to 27 April 2027.",
             "uz": "Bo'lim xohlasa: 2027-yil 29-martdan 27-aprelgacha.",
-            "ru": "Если кафедра попросит: с 29 марта по 27 апреля 2027."
+            "ru": "Если кафедра попросит: с 29 марта по 27 апреля 2027 года."
           },
           "source": "guide-grad",
           "quote": "Departments will directly contact applicants if an interview is necessary. … Interview (if necessary) March 29 – April 27, 2027"
@@ -1924,7 +1924,7 @@
           "currency": "USD",
           "term": "2027-09",
           "note": {
-            "en": "For the visa, so only after admission. The guide says it to those who pay for themselves or whose parents pay.",
+            "en": "For the visa, so only after admission. The guide says this to those who pay for themselves or whose parents pay.",
             "uz": "Viza uchun, ya'ni faqat qabul qilingandan keyin. Qo'llanma buni o'zi yoki ota-onasi to'laydiganlarga aytadi.",
             "ru": "Для визы, то есть только после зачисления. Руководство говорит это тем, кто платит сам или за кого платят родители."
           },
@@ -1954,7 +1954,7 @@
           "note": {
             "en": "Academic only; IELTS Online counts, One Skill Retake does not. The result must be out before the form closes. The test must be from 5 February 2025 or later. No certificate is needed with a degree earned in person in an English-speaking country on the list of KAIST, or in English in India, Pakistan, Singapore and some others, with a letter about it. Uzbekistan is not on the list.",
             "uz": "Faqat Academic; IELTS Online o'tadi, One Skill Retake o'tmaydi. Natija ariza yopilguncha chiqqan bo'lishi kerak. Test 2025-yil 5-fevralda yoki undan keyin topshirilgan bo'lishi kerak. KAIST ro'yxatidagi ingliz tilli mamlakatda yoki Hindiston, Pokiston, Singapur kabi mamlakatlarda ingliz tilida (xat bilan) o'qib diplom olganlardan sertifikat so'ralmaydi. O'zbekiston ro'yxatda yo'q.",
-            "ru": "Только Academic; IELTS Online подходит, One Skill Retake нет. Результат должен выйти до закрытия приёма. Тест должен быть сдан 5 февраля 2025 или позже. Сертификат не нужен тем, кто очно получил диплом в англоязычной стране из списка KAIST или на английском (со справкой) в Индии, Пакистане, Сингапуре и некоторых других. Узбекистана в списке нет."
+            "ru": "Только Academic; IELTS Online подходит, One Skill Retake нет. Результат должен выйти до закрытия приёма. Тест должен быть сдан 5 февраля 2025 года или позже. Сертификат не нужен тем, кто очно получил диплом в англоязычной стране из списка KAIST или на английском (со справкой) в Индии, Пакистане, Сингапуре и некоторых других. Узбекистана в списке нет."
           },
           "source": "guide-grad",
           "quote": "All applicants must provide at least one of the following English proficiency test (EPT) scores: … Recognized English language proficiency tests taken on or after February 5, 2025. … Minimum Score … IELTS … 6.5 band … Academic Type Only … IELTS Online is accepted. … IELTS One Skill Retake is NOT accepted. … all results must be submitted and available prior to the deadline. … Waiver eligibility is determined by the physical location where the degree program was completed. … You do not need to provide an EPT score if you have physically studied and completed a qualification equivalent to a Bachelor’s degree or higher in English as the medium of instruction from an institution located in one of the following countries: … A certificate proving the medium of instruction must be submitted. … India … Pakistan … Singapore"
@@ -1967,7 +1967,7 @@
           "note": {
             "en": "For tests taken from 5 February 2025 to 20 January 2026. The test at home counts; MyBest scores and TOEFL ITP do not.",
             "uz": "2025-yil 5-fevraldan 2026-yil 20-yanvargacha topshirilgan testlar uchun. Uyda topshirilgani o'tadi, MyBest natijasi va TOEFL ITP o'tmaydi.",
-            "ru": "Для тестов, сданных с 5 февраля 2025 по 20 января 2026. Тест, сданный дома, подходит; результат MyBest и TOEFL ITP не подходят."
+            "ru": "Для тестов, сданных с 5 февраля 2025 года по 20 января 2026 года. Тест, сданный дома, подходит; результат MyBest и TOEFL ITP не подходят."
           },
           "source": "guide-grad",
           "quote": "All applicants must provide at least one of the following English proficiency test (EPT) scores: … Recognized English language proficiency tests taken on or after February 5, 2025. … Minimum Score … 83 … (Taken before Jan 21, 2026) … Home Edition is accepted. … iBT MyBest Scores are NOT accepted. … Test scores from the Institutional Testing Program (ITP) are NOT accepted."
@@ -1980,7 +1980,7 @@
           "note": {
             "en": "For tests taken on or after 21 January 2026. The test at home counts; MyBest scores and TOEFL ITP do not.",
             "uz": "2026-yil 21-yanvarda yoki undan keyin topshirilgan testlar uchun. Uyda topshirilgani o'tadi, MyBest natijasi va TOEFL ITP o'tmaydi.",
-            "ru": "Для тестов, сданных 21 января 2026 или позже. Тест, сданный дома, подходит; результат MyBest и TOEFL ITP не подходят."
+            "ru": "Для тестов, сданных 21 января 2026 года или позже. Тест, сданный дома, подходит; результат MyBest и TOEFL ITP не подходят."
           },
           "source": "guide-grad",
           "quote": "All applicants must provide at least one of the following English proficiency test (EPT) scores: … Recognized English language proficiency tests taken on or after February 5, 2025. … Minimum Score … 4.5 … (Taken on or after Jan 21, 2026) … Home Edition is accepted. … iBT MyBest Scores are NOT accepted. … Test scores from the Institutional Testing Program (ITP) are NOT accepted."
@@ -1993,7 +1993,7 @@
           "note": {
             "en": "Listening & Reading; tests held only for one institution (ITP) do not count. The test must be from 5 February 2025 or later.",
             "uz": "Listening & Reading; faqat bitta muassasa uchun o'tkazilgan test (ITP) o'tmaydi. Test 2025-yil 5-fevralda yoki undan keyin topshirilgan bo'lishi kerak.",
-            "ru": "Listening & Reading; тесты, проведённые только для одного учреждения (ITP), не подходят. Тест должен быть сдан 5 февраля 2025 или позже."
+            "ru": "Listening & Reading; тесты, проведённые только для одного учреждения (ITP), не подходят. Тест должен быть сдан 5 февраля 2025 года или позже."
           },
           "source": "guide-grad",
           "quote": "All applicants must provide at least one of the following English proficiency test (EPT) scores: … Recognized English language proficiency tests taken on or after February 5, 2025. … Minimum Score … TOEIC 720 … Listening & Reading … Test scores from the Institutional Testing Program (ITP) are NOT accepted."
@@ -2006,7 +2006,7 @@
           "note": {
             "en": "The test must be from 5 February 2025 or later.",
             "uz": "Test 2025-yil 5-fevralda yoki undan keyin topshirilgan bo'lishi kerak.",
-            "ru": "Тест должен быть сдан 5 февраля 2025 или позже."
+            "ru": "Тест должен быть сдан 5 февраля 2025 года или позже."
           },
           "source": "guide-grad",
           "quote": "All applicants must provide at least one of the following English proficiency test (EPT) scores: … Recognized English language proficiency tests taken on or after February 5, 2025. … Minimum Score … TEPS 326"
@@ -2049,7 +2049,7 @@
           "per": "semester",
           "year": 2026,
           "note": {
-            "en": "State health insurance, about so much for six months of 2026.",
+            "en": "State health insurance, about this much for six months of 2026.",
             "uz": "Davlat tibbiy sug'urtasi, 2026-yilning olti oyi uchun taxminan shuncha.",
             "ru": "Государственная медицинская страховка, примерно столько за шесть месяцев 2026 года."
           },
@@ -2094,7 +2094,7 @@
           "type": "application_form",
           "term": "2027-09",
           "note": {
-            "en": "After the fee is paid nothing in the form can be changed. One application a term, to one department and one degree: whoever sends two is disqualified. Some departments ask for more papers: look at the page of yours.",
+            "en": "After the fee is paid nothing in the form can be changed. One application a term, to one department and one degree: if you send two, you are disqualified. Some departments ask for more documents: look at the page of yours.",
             "uz": "To'lovdan keyin arizada hech narsani o'zgartirib bo'lmaydi. Bir mavsumda bitta bo'lim va bitta darajaga bitta ariza: ikkita yuborgan odam chetlatiladi. Ba'zi bo'limlar qo'shimcha hujjat so'raydi: o'z bo'limingiz sahifasini ko'ring.",
             "ru": "После оплаты в анкете ничего изменить нельзя. За один набор одна заявка, на одну кафедру и одну степень: кто подаст две, того исключат. Некоторые кафедры просят ещё документы: посмотрите страницу своей."
           },
@@ -2144,7 +2144,7 @@
           "type": "parents_passport",
           "term": "2027-09",
           "note": {
-            "en": "Cover the numbers. If one parent has died or custody is with one after a divorce, add the paper about that.",
+            "en": "Cover the numbers. If one parent has died or custody is with one after a divorce, add the document about that.",
             "uz": "Raqamlarni yopib qo'ying. Ota yoki ona vafot etgan yoki ajrashishdan keyin vasiylik bittasida bo'lsa, shu haqdagi hujjatni qo'shing.",
             "ru": "Номера закройте. Если один из родителей умер или после развода опека у одного, приложите документ об этом."
           },
@@ -2171,7 +2171,7 @@
           "original": "after",
           "term": "2027-09",
           "note": {
-            "en": "If you have not finished yet, a certificate with the expected day of graduation. The apostille is not needed to apply, but KAIST advises to have it on already.",
+            "en": "If you have not finished yet, a certificate with the expected day of graduation. The apostille is not needed to apply, but KAIST advises having it already.",
             "uz": "Hali bitirmagan bo'lsangiz, bitirish kuni yozilgan ma'lumotnoma. Topshirish uchun apostil shart emas, lekin KAIST uni oldindan qo'ydirishni tavsiya qiladi.",
             "ru": "Если ещё не окончили, справка с ожидаемой датой выпуска. Для подачи апостиль не нужен, но KAIST советует поставить его заранее."
           },
@@ -2235,9 +2235,9 @@
           "direct": true,
           "term": "2027-09",
           "note": {
-            "en": "Not a must, but KAIST strongly advises it. The link goes to the work e-mail of the professor or boss once the fee is paid; letters are taken until 12 February 2027.",
+            "en": "Not a must, but KAIST strongly advises it. The link goes to the work e-mail of the professor or employer once the fee is paid; letters are taken until 12 February 2027.",
             "uz": "Shart emas, lekin KAIST juda tavsiya qiladi. To'lovdan keyin havola professor yoki rahbarning ish emailiga boradi; xatlar 2027-yil 12-fevralgacha olinadi.",
-            "ru": "Не обязательно, но KAIST очень советует. После оплаты ссылка приходит на рабочую почту профессора или руководителя; письма принимают до 12 февраля 2027."
+            "ru": "Не обязательно, но KAIST очень советует. После оплаты ссылка приходит на рабочую почту профессора или руководителя; письма принимают до 12 февраля 2027 года."
           },
           "source": "guide-grad",
           "quote": "Applicants may designate up to two recommenders, who will be prompted to submit their letters directly through the KAIST online application portal by the specified deadline. … submission is strongly recommended. … Please provide a professional or institutional email addresses for each recommender … Once payment is confirmed, our system will promptly assign an application number to your submission and automatically send email requests to your recommenders … Recommendation Letter Online Submission by February 12, 2027"
@@ -2251,7 +2251,7 @@
           ],
           "term": "2027-09",
           "note": {
-            "en": "Work you cannot prove with a paper does not count.",
+            "en": "Work you cannot prove with a document does not count.",
             "uz": "Hujjat bilan tasdiqlanmagan ish hisobga olinmaydi.",
             "ru": "Работа без подтверждающего документа не учитывается."
           },
@@ -2276,8 +2276,8 @@
           "later": true,
           "note": {
             "en": "For the certificate of admission: the money and scholarships together have to cover the first year. Not older than 30 days.",
-            "uz": "Qabul sertifikati uchun: pul va stipendiyalar birga birinchi yil xarajatini qoplashi kerak. 30 kundan eski bo'lmasin.",
-            "ru": "Для сертификата о зачислении: деньги вместе со стипендиями должны покрывать первый год. Не старше 30 дней."
+            "uz": "Qabul guvohnomasi uchun: pul va stipendiyalar birga birinchi yil xarajatini qoplashi kerak. 30 kundan eski bo'lmasin.",
+            "ru": "Для свидетельства о приёме: деньги вместе со стипендиями должны покрывать первый год. Не старше 30 дней."
           },
           "source": "coa-grad",
           "quote": "the provided documents must cover the whole cost of studying for one academic year. … This balance may be combined with other grants and scholarships to meet the financial requirement. It must be issued within 30 days from the COA application date … all financial documents must be in English or Korean, and the original copy must be submitted."
@@ -2376,7 +2376,7 @@
           "note": {
             "en": "The form closes at 17:00 in Korea (13:00 in Tashkent); letters of recommendation may come until 12 February 2027.",
             "uz": "Ariza Koreya vaqti bilan soat 17:00 da (Toshkentda 13:00) yopiladi; tavsiyanomalar 2027-yil 12-fevralgacha olinadi.",
-            "ru": "Приём анкет закрывается в 17:00 по Корее (13:00 по Ташкенту); рекомендательные письма принимают до 12 февраля 2027."
+            "ru": "Приём анкет закрывается в 17:00 по Корее (13:00 по Ташкенту); рекомендательные письма принимают до 12 февраля 2027 года."
           },
           "source": "post-grad",
           "quote": "Online Application Period: January 7, 2027, 10:00 AM – February 5, 2027, 5:00 PM (KST) … Recommendation Letter Deadline: February 12, 2027 … Admission Decision Announcement: May 28, 2027 … Start of Fall Semester: August 30, 2027"
@@ -2411,7 +2411,7 @@
           "kind": "other",
           "mandatory": false,
           "note": {
-            "en": "Only if your bachelor's took three years: an official paper is needed that it opens the way to a master's in your own country without more study, for example a diploma supplement or a letter from the university or the Ministry of Education.",
+            "en": "Only if your bachelor's took three years: you need an official document which says that it opens the way to a master's in your own country without more study, for example a diploma supplement or a letter from the university or the Ministry of Education.",
             "uz": "Faqat bakalavringiz uch yillik bo'lsa: u o'z mamlakatingizda qo'shimcha o'qishsiz magistraturaga yo'l ochishi haqida rasmiy hujjat kerak, masalan diplom ilovasi yoki universitet yoxud vazirlik xati.",
             "ru": "Только если бакалавриат длился три года: нужен официальный документ, что он даёт право поступать в магистратуру в вашей стране без дополнительной учёбы, например приложение к диплому или письмо вуза либо министерства образования."
           },
@@ -2423,7 +2423,7 @@
           "parents": true,
           "term": "2027-09",
           "note": {
-            "en": "With a parent who is a Korean citizen, applicants of Korean descent may apply only if they did all school years outside Korea; an international school in Korea does not count as abroad. Whoever holds Korean citizenship, even as a second one, cannot apply as a foreigner.",
+            "en": "With a parent who is a Korean citizen, applicants of Korean descent may apply only if they did all school years outside Korea; an international school in Korea does not count as abroad. With Korean citizenship, even as a second one, you cannot apply as a foreigner.",
             "uz": "Ota yoki onasi Koreya fuqarosi bo'lgan, kelib chiqishi koreys talabgorlar faqat maktabning hamma yillarini Koreyadan tashqarida o'qigan bo'lsa topshira oladi; Koreyadagi xalqaro maktab chet el hisoblanmaydi. Koreya fuqaroligi bor odam, u ikkinchi fuqarolik bo'lsa ham, chet ellik sifatida topshira olmaydi.",
             "ru": "Поступающие корейского происхождения, у которых один из родителей гражданин Кореи, могут подать, только если все школьные годы учились вне Кореи; международная школа в Корее за границей не считается. Тот, у кого есть гражданство Кореи, даже второе, подать как иностранец не может."
           },
@@ -2448,7 +2448,7 @@
           "note": {
             "en": "If the department asks for one: from 29 March to 27 April 2027.",
             "uz": "Bo'lim xohlasa: 2027-yil 29-martdan 27-aprelgacha.",
-            "ru": "Если кафедра попросит: с 29 марта по 27 апреля 2027."
+            "ru": "Если кафедра попросит: с 29 марта по 27 апреля 2027 года."
           },
           "source": "guide-grad",
           "quote": "Departments will directly contact applicants if an interview is necessary. … Interview (if necessary) March 29 – April 27, 2027"
@@ -2482,7 +2482,7 @@
           "currency": "USD",
           "term": "2027-09",
           "note": {
-            "en": "For the visa, so only after admission. The guide says it to those who pay for themselves or whose parents pay.",
+            "en": "For the visa, so only after admission. The guide says this to those who pay for themselves or whose parents pay.",
             "uz": "Viza uchun, ya'ni faqat qabul qilingandan keyin. Qo'llanma buni o'zi yoki ota-onasi to'laydiganlarga aytadi.",
             "ru": "Для визы, то есть только после зачисления. Руководство говорит это тем, кто платит сам или за кого платят родители."
           },
@@ -2512,7 +2512,7 @@
           "note": {
             "en": "Academic only; IELTS Online counts, One Skill Retake does not. The result must be out before the form closes. The test must be from 5 February 2025 or later. No certificate is needed with a degree earned in person in an English-speaking country on the list of KAIST, or in English in India, Pakistan, Singapore and some others, with a letter about it. Uzbekistan is not on the list.",
             "uz": "Faqat Academic; IELTS Online o'tadi, One Skill Retake o'tmaydi. Natija ariza yopilguncha chiqqan bo'lishi kerak. Test 2025-yil 5-fevralda yoki undan keyin topshirilgan bo'lishi kerak. KAIST ro'yxatidagi ingliz tilli mamlakatda yoki Hindiston, Pokiston, Singapur kabi mamlakatlarda ingliz tilida (xat bilan) o'qib diplom olganlardan sertifikat so'ralmaydi. O'zbekiston ro'yxatda yo'q.",
-            "ru": "Только Academic; IELTS Online подходит, One Skill Retake нет. Результат должен выйти до закрытия приёма. Тест должен быть сдан 5 февраля 2025 или позже. Сертификат не нужен тем, кто очно получил диплом в англоязычной стране из списка KAIST или на английском (со справкой) в Индии, Пакистане, Сингапуре и некоторых других. Узбекистана в списке нет."
+            "ru": "Только Academic; IELTS Online подходит, One Skill Retake нет. Результат должен выйти до закрытия приёма. Тест должен быть сдан 5 февраля 2025 года или позже. Сертификат не нужен тем, кто очно получил диплом в англоязычной стране из списка KAIST или на английском (со справкой) в Индии, Пакистане, Сингапуре и некоторых других. Узбекистана в списке нет."
           },
           "source": "guide-grad",
           "quote": "All applicants must provide at least one of the following English proficiency test (EPT) scores: … Recognized English language proficiency tests taken on or after February 5, 2025. … Minimum Score … IELTS … 6.5 band … Academic Type Only … IELTS Online is accepted. … IELTS One Skill Retake is NOT accepted. … all results must be submitted and available prior to the deadline. … Waiver eligibility is determined by the physical location where the degree program was completed. … You do not need to provide an EPT score if you have physically studied and completed a qualification equivalent to a Bachelor’s degree or higher in English as the medium of instruction from an institution located in one of the following countries: … A certificate proving the medium of instruction must be submitted. … India … Pakistan … Singapore"
@@ -2525,7 +2525,7 @@
           "note": {
             "en": "For tests taken from 5 February 2025 to 20 January 2026. The test at home counts; MyBest scores and TOEFL ITP do not.",
             "uz": "2025-yil 5-fevraldan 2026-yil 20-yanvargacha topshirilgan testlar uchun. Uyda topshirilgani o'tadi, MyBest natijasi va TOEFL ITP o'tmaydi.",
-            "ru": "Для тестов, сданных с 5 февраля 2025 по 20 января 2026. Тест, сданный дома, подходит; результат MyBest и TOEFL ITP не подходят."
+            "ru": "Для тестов, сданных с 5 февраля 2025 года по 20 января 2026 года. Тест, сданный дома, подходит; результат MyBest и TOEFL ITP не подходят."
           },
           "source": "guide-grad",
           "quote": "All applicants must provide at least one of the following English proficiency test (EPT) scores: … Recognized English language proficiency tests taken on or after February 5, 2025. … Minimum Score … 83 … (Taken before Jan 21, 2026) … Home Edition is accepted. … iBT MyBest Scores are NOT accepted. … Test scores from the Institutional Testing Program (ITP) are NOT accepted."
@@ -2538,7 +2538,7 @@
           "note": {
             "en": "For tests taken on or after 21 January 2026. The test at home counts; MyBest scores and TOEFL ITP do not.",
             "uz": "2026-yil 21-yanvarda yoki undan keyin topshirilgan testlar uchun. Uyda topshirilgani o'tadi, MyBest natijasi va TOEFL ITP o'tmaydi.",
-            "ru": "Для тестов, сданных 21 января 2026 или позже. Тест, сданный дома, подходит; результат MyBest и TOEFL ITP не подходят."
+            "ru": "Для тестов, сданных 21 января 2026 года или позже. Тест, сданный дома, подходит; результат MyBest и TOEFL ITP не подходят."
           },
           "source": "guide-grad",
           "quote": "All applicants must provide at least one of the following English proficiency test (EPT) scores: … Recognized English language proficiency tests taken on or after February 5, 2025. … Minimum Score … 4.5 … (Taken on or after Jan 21, 2026) … Home Edition is accepted. … iBT MyBest Scores are NOT accepted. … Test scores from the Institutional Testing Program (ITP) are NOT accepted."
@@ -2551,7 +2551,7 @@
           "note": {
             "en": "Listening & Reading; tests held only for one institution (ITP) do not count. The test must be from 5 February 2025 or later.",
             "uz": "Listening & Reading; faqat bitta muassasa uchun o'tkazilgan test (ITP) o'tmaydi. Test 2025-yil 5-fevralda yoki undan keyin topshirilgan bo'lishi kerak.",
-            "ru": "Listening & Reading; тесты, проведённые только для одного учреждения (ITP), не подходят. Тест должен быть сдан 5 февраля 2025 или позже."
+            "ru": "Listening & Reading; тесты, проведённые только для одного учреждения (ITP), не подходят. Тест должен быть сдан 5 февраля 2025 года или позже."
           },
           "source": "guide-grad",
           "quote": "All applicants must provide at least one of the following English proficiency test (EPT) scores: … Recognized English language proficiency tests taken on or after February 5, 2025. … Minimum Score … TOEIC 720 … Listening & Reading … Test scores from the Institutional Testing Program (ITP) are NOT accepted."
@@ -2564,7 +2564,7 @@
           "note": {
             "en": "The test must be from 5 February 2025 or later.",
             "uz": "Test 2025-yil 5-fevralda yoki undan keyin topshirilgan bo'lishi kerak.",
-            "ru": "Тест должен быть сдан 5 февраля 2025 или позже."
+            "ru": "Тест должен быть сдан 5 февраля 2025 года или позже."
           },
           "source": "guide-grad",
           "quote": "All applicants must provide at least one of the following English proficiency test (EPT) scores: … Recognized English language proficiency tests taken on or after February 5, 2025. … Minimum Score … TEPS 326"
@@ -2607,7 +2607,7 @@
           "per": "semester",
           "year": 2026,
           "note": {
-            "en": "State health insurance, about so much for six months of 2026. The KAIST Scholarship pays it.",
+            "en": "State health insurance, about this much for six months of 2026. The KAIST Scholarship pays it.",
             "uz": "Davlat tibbiy sug'urtasi, 2026-yilning olti oyi uchun taxminan shuncha. KAIST stipendiyasi uni to'laydi.",
             "ru": "Государственная медицинская страховка, примерно столько за шесть месяцев 2026 года. Её оплачивает стипендия KAIST."
           },
@@ -2639,8 +2639,8 @@
           "covers": "full",
           "term": "2027-09",
           "note": {
-            "en": "Tuition for eight semesters, health insurance and a monthly stipend whose size depends on the department and the professor. Choose \"KAIST Scholarship\" in the form. It is decided apart from admission: one may be admitted without it.",
-            "uz": "Sakkiz semestr o'qish puli, tibbiy sug'urta va oylik stipendiya, uning miqdori bo'lim va professorga bog'liq. Arizada «KAIST Scholarship» ni tanlang. U qabuldan alohida hal qilinadi: stipendiyasiz ham qabul qilishlari mumkin.",
+            "en": "Tuition for eight semesters, health insurance and a monthly stipend whose size depends on the department and the professor. Choose “KAIST Scholarship” in the form. It is decided apart from admission: you can be admitted without it.",
+            "uz": "Sakkiz semestr o'qish puli, tibbiy sug'urta va oylik stipendiya, uning miqdori bo'lim va professorga bog'liq. Arizada «KAIST Scholarship»ni tanlang. U qabuldan alohida hal qilinadi: stipendiyasiz ham qabul qilishlari mumkin.",
             "ru": "Оплата восьми семестров, медицинская страховка и ежемесячная стипендия, её размер зависит от кафедры и профессора. Выберите в анкете «KAIST Scholarship». Решают о ней отдельно от зачисления: могут принять и без неё."
           },
           "source": "guide-grad",
@@ -2685,7 +2685,7 @@
           "note": {
             "en": "The days are to be announced in February 2027. There are two ways, KAIST's own (University Track) and the one of the Korean embassy in your country, whose website gives the rules. The scholar first learns Korean for a year and must reach TOPIK 3.",
             "uz": "Muddatlar 2027-yil fevralda e'lon qilinadi. Ikki yo'l bor: KAIST orqali (University Track) va mamlakatingizdagi Koreya elchixonasi orqali, uning qoidalari elchixona saytida. Stipendiat avval bir yil koreys tilini o'rganadi va TOPIK 3 olishi shart.",
-            "ru": "Сроки объявят в феврале 2027. Пути два: через KAIST (University Track) и через посольство Кореи в вашей стране, его правила на сайте посольства. Стипендиат сначала год учит корейский и должен получить TOPIK 3."
+            "ru": "Сроки объявят в феврале 2027 года. Пути два: через KAIST (University Track) и через посольство Кореи в вашей стране, его правила на сайте посольства. Стипендиат сначала год учит корейский и должен получить TOPIK 3."
           },
           "source": "timeline-grad",
           "quote": "2027 Global Korea Scholarship (GKS) … University Track: to be announced in February … Embassy Track*: to be announced in February … refer to the official website of the Korean Embassy in your country of citizenship … GKS scholars are asked to take a Korean language course for one year and must obtain level 3 or above of TOPIK."
@@ -2727,7 +2727,7 @@
           "type": "application_form",
           "term": "2027-09",
           "note": {
-            "en": "After the fee is paid nothing in the form can be changed. One application a term, to one department and one degree: whoever sends two is disqualified. Some departments ask for more papers: look at the page of yours.",
+            "en": "After the fee is paid nothing in the form can be changed. One application a term, to one department and one degree: if you send two, you are disqualified. Some departments ask for more documents: look at the page of yours.",
             "uz": "To'lovdan keyin arizada hech narsani o'zgartirib bo'lmaydi. Bir mavsumda bitta bo'lim va bitta darajaga bitta ariza: ikkita yuborgan odam chetlatiladi. Ba'zi bo'limlar qo'shimcha hujjat so'raydi: o'z bo'limingiz sahifasini ko'ring.",
             "ru": "После оплаты в анкете ничего изменить нельзя. За один набор одна заявка, на одну кафедру и одну степень: кто подаст две, того исключат. Некоторые кафедры просят ещё документы: посмотрите страницу своей."
           },
@@ -2777,7 +2777,7 @@
           "type": "parents_passport",
           "term": "2027-09",
           "note": {
-            "en": "Cover the numbers. If one parent has died or custody is with one after a divorce, add the paper about that.",
+            "en": "Cover the numbers. If one parent has died or custody is with one after a divorce, add the document about that.",
             "uz": "Raqamlarni yopib qo'ying. Ota yoki ona vafot etgan yoki ajrashishdan keyin vasiylik bittasida bo'lsa, shu haqdagi hujjatni qo'shing.",
             "ru": "Номера закройте. Если один из родителей умер или после развода опека у одного, приложите документ об этом."
           },
@@ -2804,7 +2804,7 @@
           "original": "after",
           "term": "2027-09",
           "note": {
-            "en": "Bachelor's and master's diplomas. If you have not finished yet, a certificate with the expected day of graduation. The apostille is not needed to apply, but KAIST advises to have it on already.",
+            "en": "Bachelor's and master's diplomas. If you have not finished yet, a certificate with the expected day of graduation. The apostille is not needed to apply, but KAIST advises having it already.",
             "uz": "Bakalavr va magistr diplomlari. Hali bitirmagan bo'lsangiz, bitirish kuni yozilgan ma'lumotnoma. Topshirish uchun apostil shart emas, lekin KAIST uni oldindan qo'ydirishni tavsiya qiladi.",
             "ru": "Дипломы бакалавра и магистра. Если ещё не окончили, справка с ожидаемой датой выпуска. Для подачи апостиль не нужен, но KAIST советует поставить его заранее."
           },
@@ -2868,9 +2868,9 @@
           "direct": true,
           "term": "2027-09",
           "note": {
-            "en": "Not a must, but KAIST strongly advises it. The link goes to the work e-mail of the professor or boss once the fee is paid; letters are taken until 12 February 2027.",
+            "en": "Not a must, but KAIST strongly advises it. The link goes to the work e-mail of the professor or employer once the fee is paid; letters are taken until 12 February 2027.",
             "uz": "Shart emas, lekin KAIST juda tavsiya qiladi. To'lovdan keyin havola professor yoki rahbarning ish emailiga boradi; xatlar 2027-yil 12-fevralgacha olinadi.",
-            "ru": "Не обязательно, но KAIST очень советует. После оплаты ссылка приходит на рабочую почту профессора или руководителя; письма принимают до 12 февраля 2027."
+            "ru": "Не обязательно, но KAIST очень советует. После оплаты ссылка приходит на рабочую почту профессора или руководителя; письма принимают до 12 февраля 2027 года."
           },
           "source": "guide-grad",
           "quote": "Applicants may designate up to two recommenders, who will be prompted to submit their letters directly through the KAIST online application portal by the specified deadline. … submission is strongly recommended. … Please provide a professional or institutional email addresses for each recommender … Once payment is confirmed, our system will promptly assign an application number to your submission and automatically send email requests to your recommenders … Recommendation Letter Online Submission by February 12, 2027"
@@ -2884,7 +2884,7 @@
           ],
           "term": "2027-09",
           "note": {
-            "en": "Work you cannot prove with a paper does not count.",
+            "en": "Work you cannot prove with a document does not count.",
             "uz": "Hujjat bilan tasdiqlanmagan ish hisobga olinmaydi.",
             "ru": "Работа без подтверждающего документа не учитывается."
           },
@@ -2909,7 +2909,7 @@
           "term": "2027-09",
           "note": {
             "en": "A medical licence, only for the Physician-Scientist track of Medical Science and Engineering; there it is a must.",
-            "uz": "Shifokorlik litsenziyasi, faqat Medical Science and Engineering ning Physician-Scientist yo'nalishi uchun; u yerda shart.",
+            "uz": "Shifokorlik litsenziyasi, faqat Medical Science and Engineering'ning Physician-Scientist yo'nalishi uchun; u yerda shart.",
             "ru": "Медицинская лицензия, только для направления Physician-Scientist в Medical Science and Engineering; там она обязательна."
           },
           "source": "guide-grad",
@@ -2933,8 +2933,8 @@
           "later": true,
           "note": {
             "en": "For the certificate of admission: the money and scholarships together have to cover the first year. Not older than 30 days.",
-            "uz": "Qabul sertifikati uchun: pul va stipendiyalar birga birinchi yil xarajatini qoplashi kerak. 30 kundan eski bo'lmasin.",
-            "ru": "Для сертификата о зачислении: деньги вместе со стипендиями должны покрывать первый год. Не старше 30 дней."
+            "uz": "Qabul guvohnomasi uchun: pul va stipendiyalar birga birinchi yil xarajatini qoplashi kerak. 30 kundan eski bo'lmasin.",
+            "ru": "Для свидетельства о приёме: деньги вместе со стипендиями должны покрывать первый год. Не старше 30 дней."
           },
           "source": "coa-grad",
           "quote": "the provided documents must cover the whole cost of studying for one academic year. … This balance may be combined with other grants and scholarships to meet the financial requirement. It must be issued within 30 days from the COA application date … all financial documents must be in English or Korean, and the original copy must be submitted."
@@ -3001,7 +3001,7 @@
       "method": "portal",
       "apply_url": "https://gradapply.kaist.ac.kr/",
       "note": {
-        "en": "Right after the bachelor's: it begins with the master's courses and leads to the PhD without a master's thesis. The department may offer a place in the ordinary master's instead. Whoever leaves early can get the master's degree if they have done all it asks for.",
+        "en": "Right after the bachelor's: it begins with the master's courses and leads to the PhD without a master's thesis. The department may offer a place in the ordinary master's instead. If you leave early, you can get the master's degree, provided you have done all it asks for.",
         "uz": "Bakalavrdan keyin darrov: magistratura darslaridan boshlanadi va magistrlik dissertatsiyasiz doktoranturaga o'tadi. Bo'lim buning o'rniga oddiy magistraturaga qabul qilishi mumkin. Erta ketgan odam magistratura talablarini bajargan bo'lsa, magistr diplomini olishi mumkin.",
         "ru": "Сразу после бакалавриата: начинается с курсов магистратуры и ведёт к PhD без магистерской диссертации. Кафедра может вместо этого предложить обычную магистратуру. Кто уходит раньше, может получить степень магистра, если выполнил её требования."
       },
@@ -3017,7 +3017,7 @@
           "note": {
             "en": "The form closes at 17:00 in Korea (13:00 in Tashkent); letters of recommendation may come until 12 February 2027.",
             "uz": "Ariza Koreya vaqti bilan soat 17:00 da (Toshkentda 13:00) yopiladi; tavsiyanomalar 2027-yil 12-fevralgacha olinadi.",
-            "ru": "Приём анкет закрывается в 17:00 по Корее (13:00 по Ташкенту); рекомендательные письма принимают до 12 февраля 2027."
+            "ru": "Приём анкет закрывается в 17:00 по Корее (13:00 по Ташкенту); рекомендательные письма принимают до 12 февраля 2027 года."
           },
           "source": "post-grad",
           "quote": "Online Application Period: January 7, 2027, 10:00 AM – February 5, 2027, 5:00 PM (KST) … Recommendation Letter Deadline: February 12, 2027 … Admission Decision Announcement: May 28, 2027 … Start of Fall Semester: August 30, 2027"
@@ -3052,7 +3052,7 @@
           "kind": "other",
           "mandatory": false,
           "note": {
-            "en": "Only if your bachelor's took three years: an official paper is needed that it opens the way to a master's in your own country without more study, for example a diploma supplement or a letter from the university or the Ministry of Education.",
+            "en": "Only if your bachelor's took three years: you need an official document which says that it opens the way to a master's in your own country without more study, for example a diploma supplement or a letter from the university or the Ministry of Education.",
             "uz": "Faqat bakalavringiz uch yillik bo'lsa: u o'z mamlakatingizda qo'shimcha o'qishsiz magistraturaga yo'l ochishi haqida rasmiy hujjat kerak, masalan diplom ilovasi yoki universitet yoxud vazirlik xati.",
             "ru": "Только если бакалавриат длился три года: нужен официальный документ, что он даёт право поступать в магистратуру в вашей стране без дополнительной учёбы, например приложение к диплому или письмо вуза либо министерства образования."
           },
@@ -3064,7 +3064,7 @@
           "parents": true,
           "term": "2027-09",
           "note": {
-            "en": "With a parent who is a Korean citizen, applicants of Korean descent may apply only if they did all school years outside Korea; an international school in Korea does not count as abroad. Whoever holds Korean citizenship, even as a second one, cannot apply as a foreigner.",
+            "en": "With a parent who is a Korean citizen, applicants of Korean descent may apply only if they did all school years outside Korea; an international school in Korea does not count as abroad. With Korean citizenship, even as a second one, you cannot apply as a foreigner.",
             "uz": "Ota yoki onasi Koreya fuqarosi bo'lgan, kelib chiqishi koreys talabgorlar faqat maktabning hamma yillarini Koreyadan tashqarida o'qigan bo'lsa topshira oladi; Koreyadagi xalqaro maktab chet el hisoblanmaydi. Koreya fuqaroligi bor odam, u ikkinchi fuqarolik bo'lsa ham, chet ellik sifatida topshira olmaydi.",
             "ru": "Поступающие корейского происхождения, у которых один из родителей гражданин Кореи, могут подать, только если все школьные годы учились вне Кореи; международная школа в Корее за границей не считается. Тот, у кого есть гражданство Кореи, даже второе, подать как иностранец не может."
           },
@@ -3089,7 +3089,7 @@
           "note": {
             "en": "If the department asks for one: from 29 March to 27 April 2027.",
             "uz": "Bo'lim xohlasa: 2027-yil 29-martdan 27-aprelgacha.",
-            "ru": "Если кафедра попросит: с 29 марта по 27 апреля 2027."
+            "ru": "Если кафедра попросит: с 29 марта по 27 апреля 2027 года."
           },
           "source": "guide-grad",
           "quote": "Departments will directly contact applicants if an interview is necessary. … Interview (if necessary) March 29 – April 27, 2027"
@@ -3123,7 +3123,7 @@
           "currency": "USD",
           "term": "2027-09",
           "note": {
-            "en": "For the visa, so only after admission. The guide says it to those who pay for themselves or whose parents pay.",
+            "en": "For the visa, so only after admission. The guide says this to those who pay for themselves or whose parents pay.",
             "uz": "Viza uchun, ya'ni faqat qabul qilingandan keyin. Qo'llanma buni o'zi yoki ota-onasi to'laydiganlarga aytadi.",
             "ru": "Для визы, то есть только после зачисления. Руководство говорит это тем, кто платит сам или за кого платят родители."
           },
@@ -3153,7 +3153,7 @@
           "note": {
             "en": "Academic only; IELTS Online counts, One Skill Retake does not. The result must be out before the form closes. The test must be from 5 February 2025 or later. No certificate is needed with a degree earned in person in an English-speaking country on the list of KAIST, or in English in India, Pakistan, Singapore and some others, with a letter about it. Uzbekistan is not on the list.",
             "uz": "Faqat Academic; IELTS Online o'tadi, One Skill Retake o'tmaydi. Natija ariza yopilguncha chiqqan bo'lishi kerak. Test 2025-yil 5-fevralda yoki undan keyin topshirilgan bo'lishi kerak. KAIST ro'yxatidagi ingliz tilli mamlakatda yoki Hindiston, Pokiston, Singapur kabi mamlakatlarda ingliz tilida (xat bilan) o'qib diplom olganlardan sertifikat so'ralmaydi. O'zbekiston ro'yxatda yo'q.",
-            "ru": "Только Academic; IELTS Online подходит, One Skill Retake нет. Результат должен выйти до закрытия приёма. Тест должен быть сдан 5 февраля 2025 или позже. Сертификат не нужен тем, кто очно получил диплом в англоязычной стране из списка KAIST или на английском (со справкой) в Индии, Пакистане, Сингапуре и некоторых других. Узбекистана в списке нет."
+            "ru": "Только Academic; IELTS Online подходит, One Skill Retake нет. Результат должен выйти до закрытия приёма. Тест должен быть сдан 5 февраля 2025 года или позже. Сертификат не нужен тем, кто очно получил диплом в англоязычной стране из списка KAIST или на английском (со справкой) в Индии, Пакистане, Сингапуре и некоторых других. Узбекистана в списке нет."
           },
           "source": "guide-grad",
           "quote": "All applicants must provide at least one of the following English proficiency test (EPT) scores: … Recognized English language proficiency tests taken on or after February 5, 2025. … Minimum Score … IELTS … 6.5 band … Academic Type Only … IELTS Online is accepted. … IELTS One Skill Retake is NOT accepted. … all results must be submitted and available prior to the deadline. … Waiver eligibility is determined by the physical location where the degree program was completed. … You do not need to provide an EPT score if you have physically studied and completed a qualification equivalent to a Bachelor’s degree or higher in English as the medium of instruction from an institution located in one of the following countries: … A certificate proving the medium of instruction must be submitted. … India … Pakistan … Singapore"
@@ -3166,7 +3166,7 @@
           "note": {
             "en": "For tests taken from 5 February 2025 to 20 January 2026. The test at home counts; MyBest scores and TOEFL ITP do not.",
             "uz": "2025-yil 5-fevraldan 2026-yil 20-yanvargacha topshirilgan testlar uchun. Uyda topshirilgani o'tadi, MyBest natijasi va TOEFL ITP o'tmaydi.",
-            "ru": "Для тестов, сданных с 5 февраля 2025 по 20 января 2026. Тест, сданный дома, подходит; результат MyBest и TOEFL ITP не подходят."
+            "ru": "Для тестов, сданных с 5 февраля 2025 года по 20 января 2026 года. Тест, сданный дома, подходит; результат MyBest и TOEFL ITP не подходят."
           },
           "source": "guide-grad",
           "quote": "All applicants must provide at least one of the following English proficiency test (EPT) scores: … Recognized English language proficiency tests taken on or after February 5, 2025. … Minimum Score … 83 … (Taken before Jan 21, 2026) … Home Edition is accepted. … iBT MyBest Scores are NOT accepted. … Test scores from the Institutional Testing Program (ITP) are NOT accepted."
@@ -3179,7 +3179,7 @@
           "note": {
             "en": "For tests taken on or after 21 January 2026. The test at home counts; MyBest scores and TOEFL ITP do not.",
             "uz": "2026-yil 21-yanvarda yoki undan keyin topshirilgan testlar uchun. Uyda topshirilgani o'tadi, MyBest natijasi va TOEFL ITP o'tmaydi.",
-            "ru": "Для тестов, сданных 21 января 2026 или позже. Тест, сданный дома, подходит; результат MyBest и TOEFL ITP не подходят."
+            "ru": "Для тестов, сданных 21 января 2026 года или позже. Тест, сданный дома, подходит; результат MyBest и TOEFL ITP не подходят."
           },
           "source": "guide-grad",
           "quote": "All applicants must provide at least one of the following English proficiency test (EPT) scores: … Recognized English language proficiency tests taken on or after February 5, 2025. … Minimum Score … 4.5 … (Taken on or after Jan 21, 2026) … Home Edition is accepted. … iBT MyBest Scores are NOT accepted. … Test scores from the Institutional Testing Program (ITP) are NOT accepted."
@@ -3192,7 +3192,7 @@
           "note": {
             "en": "Listening & Reading; tests held only for one institution (ITP) do not count. The test must be from 5 February 2025 or later.",
             "uz": "Listening & Reading; faqat bitta muassasa uchun o'tkazilgan test (ITP) o'tmaydi. Test 2025-yil 5-fevralda yoki undan keyin topshirilgan bo'lishi kerak.",
-            "ru": "Listening & Reading; тесты, проведённые только для одного учреждения (ITP), не подходят. Тест должен быть сдан 5 февраля 2025 или позже."
+            "ru": "Listening & Reading; тесты, проведённые только для одного учреждения (ITP), не подходят. Тест должен быть сдан 5 февраля 2025 года или позже."
           },
           "source": "guide-grad",
           "quote": "All applicants must provide at least one of the following English proficiency test (EPT) scores: … Recognized English language proficiency tests taken on or after February 5, 2025. … Minimum Score … TOEIC 720 … Listening & Reading … Test scores from the Institutional Testing Program (ITP) are NOT accepted."
@@ -3205,7 +3205,7 @@
           "note": {
             "en": "The test must be from 5 February 2025 or later.",
             "uz": "Test 2025-yil 5-fevralda yoki undan keyin topshirilgan bo'lishi kerak.",
-            "ru": "Тест должен быть сдан 5 февраля 2025 или позже."
+            "ru": "Тест должен быть сдан 5 февраля 2025 года или позже."
           },
           "source": "guide-grad",
           "quote": "All applicants must provide at least one of the following English proficiency test (EPT) scores: … Recognized English language proficiency tests taken on or after February 5, 2025. … Minimum Score … TEPS 326"
@@ -3248,7 +3248,7 @@
           "per": "semester",
           "year": 2026,
           "note": {
-            "en": "State health insurance, about so much for six months of 2026. The KAIST Scholarship pays it.",
+            "en": "State health insurance, about this much for six months of 2026. The KAIST Scholarship pays it.",
             "uz": "Davlat tibbiy sug'urtasi, 2026-yilning olti oyi uchun taxminan shuncha. KAIST stipendiyasi uni to'laydi.",
             "ru": "Государственная медицинская страховка, примерно столько за шесть месяцев 2026 года. Её оплачивает стипендия KAIST."
           },
@@ -3280,8 +3280,8 @@
           "covers": "full",
           "term": "2027-09",
           "note": {
-            "en": "Tuition for ten semesters, health insurance and a monthly stipend whose size depends on the department and the professor. Choose \"KAIST Scholarship\" in the form. It is decided apart from admission: one may be admitted without it.",
-            "uz": "O'n semestr o'qish puli, tibbiy sug'urta va oylik stipendiya, uning miqdori bo'lim va professorga bog'liq. Arizada «KAIST Scholarship» ni tanlang. U qabuldan alohida hal qilinadi: stipendiyasiz ham qabul qilishlari mumkin.",
+            "en": "Tuition for ten semesters, health insurance and a monthly stipend whose size depends on the department and the professor. Choose “KAIST Scholarship” in the form. It is decided apart from admission: you can be admitted without it.",
+            "uz": "O'n semestr o'qish puli, tibbiy sug'urta va oylik stipendiya, uning miqdori bo'lim va professorga bog'liq. Arizada «KAIST Scholarship»ni tanlang. U qabuldan alohida hal qilinadi: stipendiyasiz ham qabul qilishlari mumkin.",
             "ru": "Оплата десяти семестров, медицинская страховка и ежемесячная стипендия, её размер зависит от кафедры и профессора. Выберите в анкете «KAIST Scholarship». Решают о ней отдельно от зачисления: могут принять и без неё."
           },
           "source": "guide-grad",
@@ -3338,7 +3338,7 @@
           "type": "application_form",
           "term": "2027-09",
           "note": {
-            "en": "After the fee is paid nothing in the form can be changed. One application a term, to one department and one degree: whoever sends two is disqualified. Some departments ask for more papers: look at the page of yours.",
+            "en": "After the fee is paid nothing in the form can be changed. One application a term, to one department and one degree: if you send two, you are disqualified. Some departments ask for more documents: look at the page of yours.",
             "uz": "To'lovdan keyin arizada hech narsani o'zgartirib bo'lmaydi. Bir mavsumda bitta bo'lim va bitta darajaga bitta ariza: ikkita yuborgan odam chetlatiladi. Ba'zi bo'limlar qo'shimcha hujjat so'raydi: o'z bo'limingiz sahifasini ko'ring.",
             "ru": "После оплаты в анкете ничего изменить нельзя. За один набор одна заявка, на одну кафедру и одну степень: кто подаст две, того исключат. Некоторые кафедры просят ещё документы: посмотрите страницу своей."
           },
@@ -3388,7 +3388,7 @@
           "type": "parents_passport",
           "term": "2027-09",
           "note": {
-            "en": "Cover the numbers. If one parent has died or custody is with one after a divorce, add the paper about that.",
+            "en": "Cover the numbers. If one parent has died or custody is with one after a divorce, add the document about that.",
             "uz": "Raqamlarni yopib qo'ying. Ota yoki ona vafot etgan yoki ajrashishdan keyin vasiylik bittasida bo'lsa, shu haqdagi hujjatni qo'shing.",
             "ru": "Номера закройте. Если один из родителей умер или после развода опека у одного, приложите документ об этом."
           },
@@ -3415,7 +3415,7 @@
           "original": "after",
           "term": "2027-09",
           "note": {
-            "en": "If you have not finished yet, a certificate with the expected day of graduation. The apostille is not needed to apply, but KAIST advises to have it on already.",
+            "en": "If you have not finished yet, a certificate with the expected day of graduation. The apostille is not needed to apply, but KAIST advises having it already.",
             "uz": "Hali bitirmagan bo'lsangiz, bitirish kuni yozilgan ma'lumotnoma. Topshirish uchun apostil shart emas, lekin KAIST uni oldindan qo'ydirishni tavsiya qiladi.",
             "ru": "Если ещё не окончили, справка с ожидаемой датой выпуска. Для подачи апостиль не нужен, но KAIST советует поставить его заранее."
           },
@@ -3479,9 +3479,9 @@
           "direct": true,
           "term": "2027-09",
           "note": {
-            "en": "Not a must, but KAIST strongly advises it. The link goes to the work e-mail of the professor or boss once the fee is paid; letters are taken until 12 February 2027.",
+            "en": "Not a must, but KAIST strongly advises it. The link goes to the work e-mail of the professor or employer once the fee is paid; letters are taken until 12 February 2027.",
             "uz": "Shart emas, lekin KAIST juda tavsiya qiladi. To'lovdan keyin havola professor yoki rahbarning ish emailiga boradi; xatlar 2027-yil 12-fevralgacha olinadi.",
-            "ru": "Не обязательно, но KAIST очень советует. После оплаты ссылка приходит на рабочую почту профессора или руководителя; письма принимают до 12 февраля 2027."
+            "ru": "Не обязательно, но KAIST очень советует. После оплаты ссылка приходит на рабочую почту профессора или руководителя; письма принимают до 12 февраля 2027 года."
           },
           "source": "guide-grad",
           "quote": "Applicants may designate up to two recommenders, who will be prompted to submit their letters directly through the KAIST online application portal by the specified deadline. … submission is strongly recommended. … Please provide a professional or institutional email addresses for each recommender … Once payment is confirmed, our system will promptly assign an application number to your submission and automatically send email requests to your recommenders … Recommendation Letter Online Submission by February 12, 2027"
@@ -3495,7 +3495,7 @@
           ],
           "term": "2027-09",
           "note": {
-            "en": "Work you cannot prove with a paper does not count.",
+            "en": "Work you cannot prove with a document does not count.",
             "uz": "Hujjat bilan tasdiqlanmagan ish hisobga olinmaydi.",
             "ru": "Работа без подтверждающего документа не учитывается."
           },
@@ -3508,7 +3508,7 @@
           "term": "2027-09",
           "note": {
             "en": "A medical licence, only for the Physician-Scientist track of Medical Science and Engineering; there it is a must.",
-            "uz": "Shifokorlik litsenziyasi, faqat Medical Science and Engineering ning Physician-Scientist yo'nalishi uchun; u yerda shart.",
+            "uz": "Shifokorlik litsenziyasi, faqat Medical Science and Engineering'ning Physician-Scientist yo'nalishi uchun; u yerda shart.",
             "ru": "Медицинская лицензия, только для направления Physician-Scientist в Medical Science and Engineering; там она обязательна."
           },
           "source": "guide-grad",
@@ -3532,8 +3532,8 @@
           "later": true,
           "note": {
             "en": "For the certificate of admission: the money and scholarships together have to cover the first year. Not older than 30 days.",
-            "uz": "Qabul sertifikati uchun: pul va stipendiyalar birga birinchi yil xarajatini qoplashi kerak. 30 kundan eski bo'lmasin.",
-            "ru": "Для сертификата о зачислении: деньги вместе со стипендиями должны покрывать первый год. Не старше 30 дней."
+            "uz": "Qabul guvohnomasi uchun: pul va stipendiyalar birga birinchi yil xarajatini qoplashi kerak. 30 kundan eski bo'lmasin.",
+            "ru": "Для свидетельства о приёме: деньги вместе со стипендиями должны покрывать первый год. Не старше 30 дней."
           },
           "source": "coa-grad",
           "quote": "the provided documents must cover the whole cost of studying for one academic year. … This balance may be combined with other grants and scholarships to meet the financial requirement. It must be issued within 30 days from the COA application date … all financial documents must be in English or Korean, and the original copy must be submitted."

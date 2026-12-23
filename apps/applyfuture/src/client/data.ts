@@ -21,6 +21,8 @@ interface Entry {
 const store = new Map<string, Entry>();
 /** Grows when somebody signs out: answers meant for the last person are thrown away. */
 let person = 0;
+/** Stops asking again; there only while something could not be read for want of a connection. */
+let asking: (() => void) | null = null;
 
 const entry = (path: string) => {
   let e = store.get(path);
@@ -50,29 +52,66 @@ function read(path: string): Promise<void> {
     if (version !== e.version) return void (e.at = 0);
     e.at = started;
     show(e, snap);
+    if (offline(snap.error)) asking ??= keepAsking(mend);
   })();
   return e.busy;
 }
 
+/**
+ * Calls it again and again, in growing pauses, until it is told to stop; at once when the phone finds a connection or somebody
+ * looks at the window again. That only the server was out of reach, and is not any more, no phone says.
+ */
+export function keepAsking(fn: () => unknown): () => void {
+  let pause = 2000;
+  let timer: ReturnType<typeof setTimeout>;
+  const next = () => {
+    clearTimeout(timer);
+    timer = setTimeout(ask, pause);
+    pause = Math.min(30_000, pause * 1.5);
+  };
+  const ask = () => {
+    next();
+    if (!document.hidden) void fn();
+  };
+  next();
+  window.addEventListener('online', ask);
+  document.addEventListener('visibilitychange', ask);
+  return () => {
+    clearTimeout(timer);
+    window.removeEventListener('online', ask);
+    document.removeEventListener('visibilitychange', ask);
+  };
+}
+
 /** Told after every change made here: the numbers in the menu follow it (app.tsx). */
 export const CHANGED = 'apply:changed';
-/** Marks answers as out of date after a change; open pages read them again right away. */
-export function invalidate(...prefixes: string[]) {
-  outdate(...prefixes);
+/**
+ * Marks answers as out of date after a change; open pages read them again right away. Whoever waits for it gets on once the
+ * new ones are there: a button that says what it has seen must not be pressed again before that.
+ */
+export function invalidate(...prefixes: string[]): Promise<void> {
+  const again = outdate(...prefixes);
   window.dispatchEvent(new Event(CHANGED));
+  return again;
 }
 /** The same when something has changed on the server without us. */
-export function outdate(...prefixes: string[]) {
+export async function outdate(...prefixes: string[]): Promise<void> {
+  const again: Promise<void>[] = [];
   for (const [path, e] of store) {
     if (path[0] !== '/') continue; // useKept
     if (prefixes.length && !prefixes.some((p) => path === p || path.startsWith(`${p}/`) || path.startsWith(`${p}?`))) continue;
     e.at = 0;
-    if (e.watchers.size) void (e.busy ?? Promise.resolve()).then(() => read(path));
+    if (e.watchers.size) again.push((e.busy ?? Promise.resolve()).then(() => read(path)));
   }
+  await Promise.all(again);
 }
 /** What could not be read for want of a connection is read as soon as there is one again. */
 export function mend() {
-  for (const [path, e] of store) if (e.watchers.size && offline(e.snap.error)) void read(path);
+  const left = [...store].filter(([, e]) => e.watchers.size && offline(e.snap.error));
+  for (const [path] of left) void read(path);
+  if (left.length) return;
+  asking?.();
+  asking = null;
 }
 /** Puts an answer in place without asking the server (after a change we made ourselves). */
 export function put<T>(path: string, change: T | ((old: T | undefined) => T | undefined)) {

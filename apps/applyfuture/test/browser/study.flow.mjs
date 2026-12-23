@@ -93,6 +93,14 @@ export default {
     await g.press('Clear');
     await rows(g, 30);
     t.check(!param(g, 'q'), g.page.url());
+    // A filter out of an address may be a word without a place to break: the page must not grow wider than the screen for it.
+    const word = 'Seongnam'.repeat(12);
+    await g.open(`/study?city=${word}`);
+    await g.sees(`Without “${word}”`);
+    // Two slashes are a slip in an address: the page is there, and so are its filters.
+    await g.open('//study?q=Baekdu');
+    await g.press('Clear');
+    await rows(g, 30);
   },
 
   'the answers of a visitor put a letter on every programme; a link is opened with other answers': async (t) => {
@@ -128,7 +136,7 @@ export default {
       const said = (await s.page.locator('.fr .verdict').allInnerTexts()).map((x) => flat(x.replace(/\s+/g, ' ').replace(/^[ABC–-] /, '')));
       t.check(said.length === Math.min(30, n[g]) && said.every((x) => words[g].test(x)), `${g}: ${said.join(' | ')}`);
     }
-    t.check((await s.page.locator('.fr-say').allInnerTexts()).every((x) => /Why not:/.test(x)), 'a refusal without a reason');
+    t.check((await s.page.locator('.fr-say').allInnerTexts()).every((x) => /Requirement not met:/.test(x)), 'a refusal without a reason');
     // One stop for the keyboard; the arrows go round.
     const at = () => s.page.evaluate(() => document.activeElement.id);
     await s.page.locator('#results-no').focus();
@@ -420,7 +428,7 @@ export default {
     const { countries } = await t.catalog(s);
     const korea = countries.find((k) => k.code === 'KR');
     await s.open('/study');
-    await s.sees(`${korea.entered} of the ${korea.list.count} institutions on the official list are entered`);
+    await s.sees(`${korea.entered} of the ${korea.list.count} institutions on the official list are here so far`);
     const link = s.page.getByRole('link', { name: korea.list.name });
     t.check((await link.count()) === 1 && (await link.getAttribute('href')) === korea.list.url, 'only the chosen country, with its list');
     await s.sees(/^checked on /);
@@ -445,8 +453,8 @@ export default {
     await empty(g);
     await g.open('/study');
     t.check((await answer(g)) === 'We are checking the first programmes', await answer(g));
-    await g.sees('We are comparing the data with the official pages');
-    await g.sees(/^None of the \d+\sinstitutions on the official list is entered yet$/);
+    await g.sees('We are checking the data against the official pages');
+    await g.sees(/^None of the \d+\sinstitutions on the official list is here yet$/);
     t.check(!(await g.page.getByLabel('University or programme').count()) && !(await g.page.locator('.rs-letters').count()), 'a search in nothing');
     await g.press('South Korea: tell me when it opens');
     await g.sees('Where can we reach you?');

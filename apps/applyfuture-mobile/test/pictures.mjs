@@ -1,4 +1,4 @@
-// The pictures of test/phone.mjs, small and written out as text: node test/pictures.mjs <folder>
+// The pictures of test/phone.mjs and of the Windows program, small and written out as text: node test/pictures.mjs <folder>
 // For whoever can read the log of a run but not fetch its files. Back into pictures:
 //   node test/pictures.mjs --from <log> <folder>
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -13,7 +13,7 @@ if (first === '--from') {
   for (const [name, text] of pieces) writeFileSync(join(third, name), Buffer.from(text, 'base64'));
   console.log([...pieces.keys()].join('\n'));
 } else if (existsSync(first)) {
-  for (const name of readdirSync(first).filter((x) => /^(android|ios)-.*\.png$/.test(x)).sort()) {
+  for (const name of readdirSync(first).filter((x) => /^(android|ios|windows)-.*\.png$/.test(x)).sort()) {
     const small = await sharp(join(first, name)).resize({ width: 480 }).jpeg({ quality: 78 }).toBuffer().catch((e) => console.log(`${name}: ${e.message}`));
     if (!small) continue;
     const text = small.toString('base64');

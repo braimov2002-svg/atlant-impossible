@@ -153,7 +153,7 @@ export const emptyProfile = (): Profile => ({
 type Raw = Record<string, unknown>;
 const obj = (v: unknown): Raw => (v && typeof v === 'object' && !Array.isArray(v) ? (v as Raw) : {});
 /** Signs nobody sees: a name made of them is an empty line in every list, and some turn the words after them round. */
-export const UNSEEN = /[\0-\x08\x0e-\x1f\x7f\u200b\u202a-\u202e\u2060-\u2069\ufeff]/g;
+export const UNSEEN = /[\0-\x08\x0e-\x1f\x7f\u00ad\u200b\u200e\u200f\u202a-\u202e\u2060-\u2069\ufeff]/g;
 const txt = (v: unknown, max = 120) => (typeof v === 'string' || typeof v === 'number' ? String(v) : '').replace(UNSEEN, '').replace(/\s+/g, ' ').trim().slice(0, max);
 const day = (v: unknown) => (isDay(txt(v, 10)) ? txt(v, 10) : '');
 const num = (v: unknown): number | null => {

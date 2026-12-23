@@ -112,10 +112,10 @@ describe('profile', () => {
 
 describe('exams', () => {
   it('are named in the language of the reader', () => {
-    expect(LANGS.map((l) => testLabel('cefr_de', 4, l))).toEqual(['Nemis tili B2', 'Немецкий B2', 'German B2']);
+    expect(LANGS.map((l) => testLabel('cefr_de', 4, l))).toEqual(['CEFR B2 (nemis tili)', 'CEFR B2 (немецкий)', 'CEFR B2 (German)']);
     expect(LANGS.map((l) => testName('cefr_en', l))).toEqual(['CEFR (ingliz tili)', 'CEFR (английский)', 'CEFR (English)']);
-    expect(LANGS.map((l) => testLabel('sejong', 3, l))).toEqual(["Qirol Sejong instituti, o'rta 1", 'Институт короля Седжона, средний 1', 'King Sejong Institute, Intermediate 1']);
-    expect(LANGS.map((l) => testLabel('ko_course', 4, l))).toEqual(['Koreya universitetidagi koreys tili kursi, 4-daraja', 'Курс корейского при корейском университете, уровень 4', 'Korean course at a Korean university, level 4']);
+    expect(LANGS.map((l) => testLabel('sejong', 3, l))).toEqual(['Qirol Sejong instituti (o‘rta 1)', 'Институт короля Седжона (средний 1)', 'King Sejong Institute (Intermediate 1)']);
+    expect(LANGS.map((l) => testLabel('ko_course', 4, l))).toEqual(['Koreya universitetidagi koreys tili kursi (4-daraja)', 'Курс корейского при корейском университете (уровень 4)', 'Korean course at a Korean university (level 4)']);
     expect([testLabel('ielts', 6, 'uz'), testLabel('topik', 4, 'ru'), testLabel('toefl', 71, 'en'), testName('sat', 'uz')]).toEqual(['IELTS 6.0', 'TOPIK 4', 'TOEFL iBT 71', 'SAT']);
   });
 });

@@ -119,6 +119,7 @@ for (const file of files) {
         }
       }
     }
+    if (JSON.stringify(raw).includes('"quote":null')) problems.push('quote null: a draft gives the words of its page, only the catalog itself may leave them out');
   } catch (e) {
     problems.push(String(e.message));
   }

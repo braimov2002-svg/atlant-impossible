@@ -8,7 +8,8 @@ import { useFmt, useT } from '../context';
 import { program as words } from '../i18n/program';
 import { useSay } from '../say';
 import { Origin } from '../ui/checks';
-import { Facts, Section } from '../ui/kit';
+import { Facts } from '../ui/kit';
+import { Part } from './part';
 
 /** Those that are over are left out: nobody can do anything with them any more. */
 export const roundsOf = (intakes: Intake[], today: string) =>
@@ -21,6 +22,7 @@ export function Dates({ x, today }: { x: Found; today: string }) {
   const { university: u, program: p } = x;
   const rounds = roundsOf(p.intakes, today);
   const day = (d: string | null | undefined): ReactNode => (d ? f.day(d) : <span className="pg-open">{t('not_published')}</span>);
+  const now = x.checks.find((c) => c.key === 'window');
   const close = (i: Intake): ReactNode =>
     !i.close ? (i.rolling ? t('no_last_day') : day(null)) : (
       <span className="pg-value">
@@ -30,7 +32,7 @@ export function Dates({ x, today }: { x: Found; today: string }) {
       </span>
     );
   return (
-    <Section id="dates" title={t('dates')}>
+    <Part id="dates" title={t('dates')} brief={!now || now.why === 'no_dates' ? t('not_published') : f.upper(say.brief(now))}>
       {rounds.length > 0 ? (
         <ul className="pg-rounds">
           {rounds.map((i, n) => (
@@ -55,6 +57,6 @@ export function Dates({ x, today }: { x: Found; today: string }) {
       ) : (
         <p className="pg-hint">{p.intakes.length > 0 && `${t('rounds_over')} `}{say.t('h_no_dates')}.</p>
       )}
-    </Section>
+    </Part>
   );
 }

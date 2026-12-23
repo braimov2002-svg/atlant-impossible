@@ -68,7 +68,7 @@ function placesOf(groups: DataGroup[], visa: string): Place[] {
     const key = String(g.institution?.id ?? g.country);
     const place = all.get(key) ?? { key, name: g.institution?.name ?? visa, to: g.institution ? deskOf(g.institution.id) : `/staff/data/${g.country}?part=visa`, country: g.country, pages: [] };
     const source = g.source ? String(g.source.id) : NOWHERE;
-    place.pages.push({ key: source, to: g.institution ? deskOf(g.institution.id, { source }) : place.to, group: g });
+    place.pages.push({ key: source, to: g.institution ? deskOf(g.institution.id, { source }) : `${place.to}&source=${source}`, group: g });
     all.set(key, place);
   }
   return [...all.values()];

@@ -55,7 +55,7 @@ describe('a row in words', () => {
     expect(say('tuition_fees', { kind: 'tuition', amount_min: 4_300_000, amount_max: 5_100_000, currency: 'KRW', per: 'semester', year: 2027 })).toBe('Tuition: 4,300,000 – 5,100,000 KRW a semester (2027)');
     expect(say('accreditations', FULL[0][1])).toBe('Ministry of Education: valid 1 March 2024 – 28 February 2029, number 0451 in the register');
     expect(say('programs', FULL[1][1])).toBe("Business: Bachelor's, in English and in Korean, 48 months");
-    expect(say('admission_requirements', FULL[4][1])).toBe('An average of 70% or GPA 2.5 / 4.5 or more: recommended, not a must');
+    expect(say('admission_requirements', FULL[4][1])).toBe('Average mark of 70% or GPA 2.5 / 4.5 or higher: recommended, not required');
     expect(say('admission_requirements', FULL[6][1], { country: 'KR' })).not.toContain('that country');
     expect(say('scholarships', FULL.find(([t]) => t === 'scholarships')![1])).toBe('New student: covers a part of the tuition');
     expect(say('country_visa_rules', { kind: 'funds', amount: 10_000_000, currency: 'KRW', levels: ['bachelor'] })).toBe('Money for the visa: 10,000,000 KRW, only for these levels: bachelor\'s');
@@ -167,7 +167,7 @@ describe('what changes', () => {
     expect(plain(words.en.line('country_visa_rules', row('country_visa_rules', { kind: 'funds', levels: ['bachelor', 'phd'], amount: 1000, currency: 'USD' })))).toBe("Money for the visa: $1,000, only for these levels: bachelor's, PhD");
   });
   it('another kind, and a page that has fallen silent, as a whole', () => {
-    expect(change('language_routes', { kind: 'moi', language: 'en' }, { kind: 'none' })).toEqual(['Proof of language: A letter that earlier studies were in English (MOI) > No proof of language is asked for']);
+    expect(change('language_routes', { kind: 'moi', language: 'en' }, { kind: 'none' })).toEqual(['Proof of language: A letter confirming that earlier studies were in English (MOI) > No proof of language needed']);
     expect(change('admission_requirements', { kind: 'gap', max: 3 }, { kind: 'gap', said: false })[0]).toMatch(/> The page no longer says it$/);
   });
 });

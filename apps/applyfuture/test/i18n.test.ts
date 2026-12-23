@@ -1,5 +1,7 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { ALL, dict, fill, translator } from '../src/client/i18n';
+import { links } from '../src/client/i18n/office';
 
 // Every file with texts: the dictionaries register themselves when they load.
 import.meta.glob(['../src/client/i18n/*.ts', '../src/client/ui/*.tsx', '../src/client/pages/*.tsx', '../src/client/staff/*.tsx'], { eager: true });
@@ -30,5 +32,11 @@ describe('texts in three languages', () => {
     expect(translator('uz', t)('left', { n: 3 })).toBe('3 kun bo‘sh');
     expect([1, 2, 5, 11, 21, 22].map((n) => fill(t.left[1], { n }, 'ru'))).toEqual(['1 день', '2 дня', '5 дней', '11 дней', '21 день', '22 дня']);
     expect([1, 2].map((n) => fill(t.left[2], { n }, 'en'))).toEqual(['1 day', '2 days']);
+    // Large counts read as in the tables beside them.
+    expect([fill(t.left[1], { n: 2520 }, 'ru'), fill(t.left[2], { n: 2520 }, 'en')]).toEqual(['2\u00a0520 дней', '2,520 days']);
+  });
+  it('the steps at Cloudflare name the app as it is called there', () => {
+    const name = /"name": "([\w-]+)"/.exec(readFileSync(new URL('../wrangler.jsonc', import.meta.url), 'utf8'))![1];
+    for (const text of [...links.in_2, ...links.cf_open, ...links.job_1]) expect(text).toContain(`**${name}**`);
   });
 });

@@ -32,16 +32,26 @@ export const program = dict({
   j_dates: ['Kunlar', 'Сроки', 'Dates'],
   how: ['Qanday topshiriladi', 'Как подаётся заявка', 'How to apply'],
   j_how: ['Topshirish', 'Подача', 'How to apply'],
-  visa: ["Viza talablari: ularni davlat qo'yadi, universitet emas", 'Требования для визы: их ставит страна, а не университет', 'For the visa: asked by the country, not by the university'],
+  visa: ['Viza talablari: ularni davlat belgilaydi, universitet emas', 'Требования для визы: их устанавливает страна, а не университет', 'Visa requirements: set by the country, not by the university'],
   j_visa: ['Viza', 'Виза', 'Visa'],
   sources: ['Manbalar', 'Источники', 'Sources'],
+  // on a phone: what is in a part that is still closed
+  b_needs: ['{n}\u00a0ta talab', '{n}\u00a0{n:требование|требования|требований}', '{n}\u00a0{n:requirement|requirements}'],
+  b_met: ['{n}\u00a0ta talabdan {met}\u00a0tasi bajarilgan', 'Выполнено {met}\u00a0из {n}', '{met}\u00a0of {n}\u00a0are met'],
+  b_papers: ['{n}\u00a0ta hujjat', '{n}\u00a0{n:документ|документа|документов}', '{n}\u00a0{n:document|documents}'],
+  b_grants: ['{n}\u00a0ta grant', '{n}\u00a0{n:грант|гранта|грантов}', '{n}\u00a0{n:grant|grants}'],
+  b_api: ['Shu yerdan yuborasiz', 'Отправляете здесь', 'You send it here'],
+  b_cabinet: ['Arizani biz topshiramiz', 'Заявку передаём мы', 'We hand it over for you'],
+  b_portal: ["O'zingiz topshirasiz, biz yordam beramiz", 'Подаёте сами, мы помогаем', 'You submit it yourself, we help'],
+  b_visa: ['Davlat belgilaydi, universitet emas: {n}\u00a0ta qoida', 'Устанавливает страна, а не университет: {n}\u00a0{n:правило|правила|правил}', 'Set by the country, not by the university: {n}\u00a0{n:rule|rules}'],
+  b_sources: ["{n}\u00a0ta sahifa, eng eski ma'lumot {day}da tekshirilgan", '{n}\u00a0{n:страница|страницы|страниц}, самые старые данные проверены {day}', '{n}\u00a0{n:page|pages}, the oldest fact checked on {day}'],
 
   // the programme
   f_level: ['Daraja', 'Уровень', 'Level'],
   f_teach: ["O'qish tili", 'Язык обучения', 'Taught in'],
   f_length: ['Davomiyligi', 'Длительность', 'Length'],
   f_fields: ['Soha', 'Направление', 'Field'],
-  f_majors: ["Yo'nalishlar", 'Специальности', 'Subjects'],
+  f_majors: ["Yo'nalishlar", 'Специальности', 'Majors'],
   majors_more: ['Yana {n}\u00a0tasi', 'Ещё {n}', '{n}\u00a0more'],
   years: ['{n} yil', '{n} {n:год|года|лет}', '{n} {n:year|years}'],
   years_half: ['{n} yil', '{n} года', '{n} years'],
@@ -73,28 +83,24 @@ export const program = dict({
   contest_yes: [
     "O'rinlar tanlov bilan beriladi: talablarga javob berishning o'zi yetmaydi",
     'Места распределяются по конкурсу: выполнить требования недостаточно',
-    'Places are won in a contest: meeting the requirements is not enough',
+    'There is competition for places: meeting the requirements is not enough',
   ],
-  contest_maybe: ["Tanlov bo'lishi mumkin", 'Возможен конкурс', 'There may be a contest'],
-  contest: ['Tanlov', 'Конкурс', 'Contest'],
+  contest_maybe: ["Tanlov bo'lishi mumkin", 'Возможен конкурс', 'There may be competition for places'],
+  contest: ['Tanlov', 'Конкурс', 'Competition'],
   women_yes: ['Faqat ayollar qabul qilinadi', 'Принимают только женщин', 'Admits women only'],
   women: ['Kimlarni qabul qiladi', 'Кого принимают', 'Who is admitted'],
   before: [
-    "{next} qabuli talablari hali to'liq e'lon qilinmagan. «{term} qabuliniki» deb belgilanganlari o'zgarishi mumkin.",
-    'Требования набора {next} опубликованы ещё не полностью. То, что отмечено «для набора {term}», может измениться.',
-    'The requirements for {next} are not fully published yet. What is marked “for {term}” may change.',
+    "{next} qabuli talablari hali to'liq e'lon qilinmagan. «{term} qabuli» deb belgilanganlari o'zgarishi mumkin.",
+    'Требования набора на {next} опубликованы ещё не полностью. То, что отмечено «для набора на {term}», может измениться.',
+    'The requirements for the {next} intake are not fully published yet. What is marked “for {term}” may change.',
   ],
-  terms_differ: [
-    "{list} fuqarolari uchun shartlar boshqacha. Fuqaroligingizni yozsangiz, o'zingizga tegishlisini ko'rasiz.",
-    'Для граждан этих стран условия другие: {list}. Укажите гражданство, и вы увидите свои.',
-    'Other terms hold for citizens of {list}. Tell us your citizenship to see your own.',
-  ],
+  terms_differ: ['{list} fuqarolari uchun shartlar boshqacha.', 'Для граждан этих стран условия другие: {list}.', 'Different conditions apply to citizens of {list}.'],
 
   // the papers
   papers_unknown: [
     "Bu dasturning ro'yxatini hali aniqlamadik. Quyidagilarni deyarli hamma so'raydi.",
     'Список этой программы мы ещё не определили. Эти документы просят почти везде.',
-    'We have not determined the list of this programme yet. These are asked for nearly everywhere.',
+    "This programme's list of documents is not determined yet. These are asked for nearly everywhere.",
   ],
   papers_rest: ['Qolgan hujjatlar:', 'Остальные документы:', 'The other documents:'],
   papers_have: ['{total}\u00a0ta hujjatdan {done}\u00a0tasi tayyor', 'Готово {done}\u00a0из {total}', '{done}\u00a0of {total}\u00a0are ready'],
@@ -107,7 +113,7 @@ export const program = dict({
   ends: [
     "Muddati {day}da, o'qish boshlanmasdan tugaydi. Yangisini oling.",
     'Действует до\u00a0{day}, а учёба начинается позже. Получите новый.',
-    'It runs out on\u00a0{day}, before studies begin. Get a new one.',
+    'It expires on\u00a0{day}, before studies start. Get a new one.',
   ],
 
   // the costs
@@ -120,7 +126,7 @@ export const program = dict({
   no_fee: ["To'lov yo'q", 'Платить не нужно', 'Nothing to pay'],
   once: ['bir marta', 'один раз', 'once'],
   undetermined: ['Aniqlanmagan', 'Не определено', 'Not determined'],
-  for_year: ["{year}-o'quv yili narxi", 'цена на {year} учебный год', 'price of the {year} study year'],
+  for_year: ["{year}-o'quv yili narxi", 'цена на {year} учебный год', 'price for the {year} academic year'],
   not_set: ['Hali aniqlanmagan: {list}.', 'Ещё не определено: {list}.', 'Not determined yet: {list}.'],
   rate_day: ["Dollarga {day}dagi kurs bo'yicha aylantirilgan.", 'В доллары переведено по курсу на\u00a0{day}.', 'Converted to dollars at the rate of\u00a0{day}.'],
   grants: ['Grantlar', 'Гранты', 'Grants'],
@@ -128,23 +134,23 @@ export const program = dict({
   covers_part: ["O'qish narxining bir qismini qoplaydi", 'Покрывает часть стоимости обучения', 'Covers a part of the tuition'],
   no_grants: [
     "Bu dastur uchun grantlar haqida tasdiqlangan ma'lumotimiz yo'q.",
-    'У нас нет подтверждённых сведений о грантах этой программы.',
+    'У нас нет подтверждённых данных о грантах этой программы.',
     'We have no confirmed information about grants for this programme.',
   ],
 
   // the rounds
-  round: ["O'qish boshlanishi: {term}", 'Начало учёбы: {term}', 'Studies from {term}'],
+  round: ["O'qish boshlanishi: {term}", 'Начало учёбы: {term}', 'Studies start: {term}'],
   d_open: ['Qabul boshlanishi', 'Начало приёма', 'Applications open'],
   d_close: ['Qabul tugashi', 'Конец приёма', 'Applications close'],
   d_soft: ['Universitet tavsiya qilgan oxirgi kun', 'Последний рекомендуемый день', 'Last day the university recommends'],
   d_docs: ['Hujjatlar universitetga yetib borishi kerak', 'Документы должны быть в университете', 'Documents must reach the university'],
   d_result: ['Universitet javobi', 'Ответ университета', "The university's answer"],
-  d_start: ["O'qish boshlanishi", 'Начало учёбы', 'Studies begin'],
+  d_start: ["O'qish boshlanishi", 'Начало учёбы', 'Studies start'],
   round_silent: ["Kunlari hali e'lon qilinmagan.", 'Даты ещё не опубликованы.', 'The dates are not published yet.'],
   not_published: ["Hali e'lon qilinmagan", 'Ещё не опубликовано', 'Not published yet'],
   start_month: ["{term}, kuni hali e'lon qilinmagan", '{term}, день ещё не опубликован', '{term}, the day is not published yet'],
   no_last_day: ["Oxirgi kuni yo'q, joy bo'lsa doim", 'Последнего дня нет, пока есть места', 'No closing day, for as long as there are places'],
-  rounds_over: ['Bizga ma\'lum qabullar tugagan.', 'Известные нам наборы закончились.', 'The rounds we know of are over.'],
+  rounds_over: ['Bizga ma\'lum qabullar tugagan.', 'Известные нам наборы закончились.', 'The intakes we know of are over.'],
 
   // how one applies: what it means for the student, and who does what
   s_api: ["Shu yerdan yuborasiz, u universitet tizimiga o'zi tushadi", 'Отправляете здесь, прямо в систему университета', "You send it here, straight into the university's system"],
@@ -161,7 +167,7 @@ export const program = dict({
   ],
   s_portal: ["O'zingiz topshirasiz, tayyorlashga biz yordam beramiz", 'Подаёте вы сами, а подготовить помогаем мы', 'You submit it yourself, we help you get it ready'],
   s_portal_text: [
-    "Bu universitet arizani o'zi qabul qiladi, ApplyFuture orqali emas. Shuning uchun ish bo'lib olinadi.",
+    "Bu universitet arizani o'zi qabul qiladi, ApplyFuture orqali emas. Shuning uchun ishni bo'lib olamiz.",
     'Этот университет принимает заявки сам, а не через ApplyFuture. Поэтому работу мы делим.',
     'This university takes applications itself, not through ApplyFuture. So we share the work.',
   ],
@@ -218,7 +224,7 @@ export const program = dict({
   visa_text: [
     "Vizani universitet emas, davlat ({country}) beradi. Quyidagilar universitet qabul qilganidan keyin ham alohida so'raladi, A, B va C guruhlari ularni hisobga olmaydi.",
     'Визу выдаёт не университет, а страна ({country}). Об этом спросят отдельно, даже когда университет вас примет. Группы A, B и C это не учитывают.',
-    'The visa comes from the country ({country}), not from the university. This is asked for separately, even once the university has admitted you. Groups A, B and C do not take it into account.',
+    'The visa comes from the country ({country}), not from the university. This is asked for separately, even after the university has admitted you. Groups A, B and C do not take it into account.',
   ],
   visa_language: [
     "Universitet til hujjatini so'ramasligi mumkin, viza uchun esa u kerak.",
@@ -243,7 +249,7 @@ export const program = dict({
   // where it all comes from
   oldest: [
     "Sahifadagi eng eski ma'lumot {day}da tekshirilgan.",
-    'Самые старые сведения на странице проверены {day}.',
+    'Самые старые данные на странице проверены {day}.',
     'The oldest fact on this page was checked on {day}.',
   ],
   open_points: [
@@ -253,13 +259,13 @@ export const program = dict({
   ],
   never_checked: [
     "Bu sahifadagi ma'lumotlarni hali rasmiy sahifa bilan solishtirmadik.",
-    'Сведения на этой странице мы ещё не сверили с официальной.',
+    'Данные на этой странице мы ещё не сверили с официальной.',
     'We have not compared this page with the official one yet.',
   ],
   no_sources: ["Manbalar hali ko'rsatilmagan.", 'Источники ещё не указаны.', 'No sources are named yet.'],
 
   // something is wrong
-  report: ['Xato haqida xabar berish', 'Сообщить об ошибке', 'Something is wrong here'],
+  report: ['Xato haqida xabar berish', 'Сообщить об ошибке', 'Report a mistake'],
   r_part: ['Qaysi joyi xato?', 'Что именно неверно?', 'Which part is wrong?'],
   r_language: ['Til talabi', 'Требование к языку', 'Language requirement'],
   r_price: ['Narxi', 'Цена', 'Price'],
@@ -277,7 +283,7 @@ export const program = dict({
   r_choose: ['Qaysi joyi xato ekanini tanlang.', 'Выберите, что именно неверно.', 'Choose which part is wrong.'],
   r_write: ["Nimasi xatoligini bir-ikki so'z bilan yozing.", 'Напишите в двух словах, что не так.', 'Write in a few words what is wrong.'],
   r_send: ['Xabarni yuborish', 'Отправить сообщение', 'Send the report'],
-  r_thanks: ['Rahmat, xabaringiz yetib keldi', 'Спасибо, сообщение у нас', 'Thank you, we have your report'],
+  r_thanks: ['Rahmat, xabaringiz yuborildi', 'Спасибо, сообщение отправлено', 'Thank you, your report is sent'],
   r_next: [
     "Xodimimiz bu sahifani rasmiysi bilan solishtiradi. Xato bizda bo'lsa, tuzatamiz.",
     'Наш сотрудник сверит эту страницу с официальной. Если ошибка у нас, мы её исправим.',
@@ -286,13 +292,13 @@ export const program = dict({
   r_answer: ["Javobimizni bildirishnomalarda ko'rasiz.", 'Наш ответ придёт в уведомления.', 'You will find our answer in your notifications.'],
 
   // how it stands with whoever reads this
-  yours: ['Sizga mosmi?', 'Подходит ли вам', 'How it stands with you'],
+  yours: ['Sizga mosmi?', 'Подходит ли вам', 'Is it for you?'],
   blank_title: ['Bu dastur sizga mosmi?', 'Подойдёт ли вам эта программа?', 'Is this programme for you?'],
-  blank_title_uni: ['Qaysi biriga qabul qilishadi?', 'На какую из них вас примут?', 'Which of these could you get into?'],
+  blank_title_uni: ['Qaysi biriga topshira olasiz?', 'На какую из них вы можете подать заявку?', 'Which of these can you apply to?'],
   blank_text: [
     "Bir necha savolga javob bering, biz ularni talablar bilan solishtiramiz. Besh daqiqadan oshmaydi, «bilmayman» deyish ham mumkin.",
     'Ответьте на несколько вопросов, и мы сравним ответы с требованиями. Это не дольше пяти минут, ответить «не знаю» тоже можно.',
-    'Answer a few questions and we compare them with the requirements. It takes five minutes at most, and “I don’t know” is an answer too.',
+    "Answer a few questions and we compare them with the requirements. It takes five minutes at most, and “I don't know” is an answer too.",
   ],
   blank_btn: ['Savollarga javob berish', 'Ответить на вопросы', 'Answer the questions'],
   start_btn: ['Ariza boshlash', 'Начать заявку', 'Start an application'],

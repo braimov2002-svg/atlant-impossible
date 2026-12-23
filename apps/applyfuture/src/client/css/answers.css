@@ -71,7 +71,7 @@ html:has(.public) .an-bar { bottom: 0; padding-bottom: calc(8px + env(safe-area-
   /* what the bar covers must be reached by scrolling, also when it says that something was not saved */
   html:has(.an-bar) { --an-bar: calc(65px + env(safe-area-inset-bottom)); scroll-padding-bottom: calc(var(--bar) + var(--an-bar) + 20px); }
   html:has(.an-fail) { --an-bar: calc(165px + env(safe-area-inset-bottom)); }
-  html:has(.an-bar) .toasts { bottom: calc(var(--bar) + var(--an-bar) + 12px); }
+  html:has(.an-bar) :not(dialog) > .toasts { bottom: calc(var(--bar) + var(--an-bar) + 12px); }
   .page:has(.an-bar) { padding-bottom: calc(var(--bar) + var(--an-bar) + 32px); }
   html:has(.an-bar) .public-foot { margin-top: 0; padding-bottom: calc(var(--an-bar) + 24px); }
 }

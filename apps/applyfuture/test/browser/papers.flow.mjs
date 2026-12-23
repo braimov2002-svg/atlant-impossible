@@ -379,8 +379,8 @@ export default {
     await s.open('/docs');
     await s.sees('1 ta hujjatni almashtiring');
     await s.sees('Muhr ko‘rinmayapti.');
-    await s.press('Maktab baholari ilovasi: Almashtirish');
-    await sheet(s, 'Maktab baholari ilovasi');
+    await s.press('Attestat ilovasi (baholar): Almashtirish');
+    await sheet(s, 'Attestat ilovasi (baholar)');
     await s.sees('Nega almashtirish kerak');
     await choose(s, await pdfFile('Transcript'));
     await s.press('Yuklash');
@@ -532,7 +532,7 @@ export default {
     // The other one is still waiting for its name.
     await sheet(s, 'Bu qaysi hujjat?');
     await s.sees("Ilova o'ng tomoni.jpg");
-    await s.press(/^Maktab baholari ilovasi$/);
+    await s.press(/^Attestat ilovasi \(baholar\)$/);
     await s.press('Yuklash');
     await s.sees('Yana 3 ta hujjat kerak');
     await s.at('/docs');

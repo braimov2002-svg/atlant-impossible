@@ -22,9 +22,9 @@
   <script>
     const q = new URLSearchParams(location.search);
     const [title, hint, again] = {
-      uz: ['Internetga ulanib bo‘lmadi', 'Aloqani tekshiring. Internet qaytishi bilan dastur o‘zi davom etadi.', 'Qayta urinish'],
-      ru: ['Нет связи с интернетом', 'Проверьте подключение. Как только связь вернётся, программа продолжит сама.', 'Попробовать ещё раз'],
-      en: ['No internet connection', 'Check your connection. The program goes on by itself as soon as it is back.', 'Try again'],
+      uz: ['Internetga ulanib bo‘lmadi', 'Aloqani tekshiring. Internet qaytishi bilan ilova o‘zi davom etadi.', 'Qayta urinish'],
+      ru: ['Нет связи с интернетом', 'Проверьте подключение. Как только связь вернётся, приложение продолжит само.', 'Попробовать ещё раз'],
+      en: ['No internet connection', 'Check your connection. The app goes on by itself as soon as it is back.', 'Try again'],
     }[q.get('lang') ?? 'en'] ?? [];
     document.documentElement.lang = q.get('lang') ?? 'en';
     document.querySelector('h1').textContent = title ?? 'ApplyFuture';

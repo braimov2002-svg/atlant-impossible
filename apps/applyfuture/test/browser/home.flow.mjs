@@ -55,7 +55,7 @@ export default {
     const before = await letters(s);
     t.check(!before.a && !before.b && before.c > 0, `without a certificate: ${JSON.stringify(before)}`);
     const said = flat(await now(s).locator('.lead').innerText());
-    const count = Number(/^Suhbatga tayyormisiz, yozing: (\d+)\sta dastur shunga bog‘liq\.$/.exec(said)?.[1]);
+    const count = Number(/^Suhbatga tayyor yoki yo‘qligingizni belgilang: (\d+)\sta dastur shunga bog‘liq\.$/.exec(said)?.[1]);
     t.check(count > 0 && count <= before.c, `asked for: ${said}`);
     // It is asked once: not again among the other open questions.
     t.check((await s.page.getByText('Suhbatga tayyorlik').count()) === 0, 'the same question stands on the page twice');

@@ -33,7 +33,7 @@ export function FoundRow({ f, plain, inside, end }: FoundRowProps) {
   const soon = days !== null && days <= 14;
   const first = say.acts(f, u)[0];
   const lines: [string, string][] = plain
-    ? [[t('n_language'), [...new Set(ways.map(say.asks))].join(', ')]]
+    ? [[t('n_language'), say.asks(ways)]]
     : f.group === 'c'
       // Whoever met it all last time has nothing to do but wait: that they did says more than the waiting.
       ? [...(metBefore(f) ? [[t('why_fits'), say.fits(f).join(', ')] as [string, string]] : []), [t('what_lacks'), say.lacks(f).join(', ')], [t('next_step'), metBefore(f) ? '' : first.title]]

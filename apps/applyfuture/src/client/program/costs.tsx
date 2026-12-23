@@ -7,7 +7,8 @@ import { useT } from '../context';
 import { program as words } from '../i18n/program';
 import { useSay } from '../say';
 import { Origin } from '../ui/checks';
-import { Facts, Section } from '../ui/kit';
+import { Facts } from '../ui/kit';
+import { Part } from './part';
 
 /** Nobody decides without these two: when they are not determined, that is said in their place. */
 const ALWAYS: Fee['kind'][] = ['tuition', 'application'];
@@ -42,7 +43,7 @@ export function Costs({ x, rates, on }: { x: Found; rates: Rates; /** The day of
   });
   const open = FEE_KINDS.filter((kind) => kind !== 'other' && !ALWAYS.includes(kind) && !p.fees.some((fee) => fee.kind === kind));
   return (
-    <Section id="costs" title={t('costs')}>
+    <Part id="costs" title={t('costs')} brief={[say.price(x.price), p.grants.length > 0 && t('b_grants', { n: p.grants.length })].filter(Boolean).join(', ')}>
       <div className="stack">
         <Facts items={rows} />
         {open.length > 0 && <p className="pg-hint">{t('not_set', { list: open.map((kind) => t(`fee_${kind}`).toLowerCase()).join(', ') })}</p>}
@@ -63,6 +64,6 @@ export function Costs({ x, rates, on }: { x: Found; rates: Rates; /** The day of
           ) : <p className="muted">{t('no_grants')}</p>}
         </div>
       </div>
-    </Section>
+    </Part>
   );
 }

@@ -3,13 +3,13 @@
 // hiding and deleting an institution, and everything about countries, is for the admin.
 import { Hono } from 'hono';
 import { tashkentToday } from '../../shared/dates';
-import { cleanFact, cleanInstitution, cleanSource, columnsOf, INSTITUTION_FIELDS, spec, TABLES, toColumns, type FactRow, type FactTable, type Raw } from '../../shared/facts';
+import { cleanFact, cleanInstitution, cleanSource, columnsOf, FACT_TABLES, INSTITUTION_FIELDS, lacksProof, spec, TABLES, toColumns, type FactRow, type FactTable, type Raw } from '../../shared/facts';
 import { CITIZENSHIPS, CURRENCIES, type Text3 } from '../../shared/names';
 import { REPORT_PARTS, type DataCountry, type DataDesk, type DataGroup, type DataLine, type DataReport, type FactRef, type FactsDone } from '../../shared/types';
 import { refreshDrafts } from '../apps';
 import { adminOnly, staffOnly } from '../auth';
 import {
-  activeStmt, blocksOf, changeRow, detail, FACTS, factOf, LATER, lift, LOOK, OLD, packs, parentOf, placesOf, queueStmt, renew, stopWhen, touch, unchanged, visaOf, wasStopped, whole, type FactDb,
+  activeStmt, blocksOf, changeRow, detail, FACTS, factOf, LATER, lift, LOOK, OLD, packs, parentOf, placesOf, queueStmt, RECOGNISED, renew, stopWhen, touch, unchanged, visaOf, wasStopped, whole, type FactDb,
 } from '../catalog';
 import { all, bad, badWith, body, first, idOf, later, link, longText, need, paramId, parse, stmt, text, type Ctx, type Env, type P } from '../db';
 import { draftFile, importDraft } from '../drafts';
@@ -64,19 +64,20 @@ async function together(c: Ctx, list: D1PreparedStatement[], held = 'changed') {
 // --- the desk ----------------------------------------------------------------
 
 type CountryDb = Record<'code' | 'name_en' | 'name_uz' | 'name_ru' | 'currency' | 'time_zone' | 'state' | 'list_name' | 'list_url' | 'updated_at', string> & {
-  wave: number; list_count: number | null; list_checked_at: string | null; institutions: number; published: number; active: number; programs: number; confirmed: number; drafts: number; watching: number;
+  wave: number; list_count: number | null; list_checked_at: string | null; institutions: number; published: number; active: number; ready: number; programs: number; confirmed: number; drafts: number; watching: number;
 };
 const countries = async (db: D1Database, where = '1 = 1', ...p: P[]): Promise<DataCountry[]> =>
   (await all<CountryDb>(
     db,
     `SELECT c.*, count(i.id) AS institutions, count(i.id) FILTER (WHERE i.state = 'published') AS published, coalesce(sum(i.active), 0) AS active, coalesce(sum(i.programs), 0) AS programs,
+            count(i.id) FILTER (WHERE i.state = 'draft' AND i.confirmed > 0 AND i.drafts = 0 AND ${RECOGNISED('i')}) AS ready,
             coalesce(sum(i.confirmed), 0) AS confirmed, coalesce(sum(i.drafts), 0) + (SELECT count(*) FROM country_visa_rules v WHERE v.country = c.code AND v.state = 'draft') AS drafts,
             (SELECT count(*) FROM country_watch w WHERE w.country = c.code) AS watching
        FROM countries c LEFT JOIN institutions i ON i.country = c.code WHERE ${where} GROUP BY c.code ORDER BY c.wave, c.name_en`,
     ...p,
   )).map((r) => ({
     code: r.code, name: { uz: r.name_uz, ru: r.name_ru, en: r.name_en }, currency: r.currency as DataCountry['currency'], zone: r.time_zone, wave: r.wave, state: r.state as DataCountry['state'],
-    list: { name: r.list_name, url: r.list_url, count: r.list_count, at: r.list_checked_at }, institutions: r.institutions, published: r.published, active: r.active, programs: r.programs, confirmed: r.confirmed,
+    list: { name: r.list_name, url: r.list_url, count: r.list_count, at: r.list_checked_at }, institutions: r.institutions, published: r.published, active: r.active, ready: r.ready, programs: r.programs, confirmed: r.confirmed,
     drafts: r.drafts, watching: r.watching, updated_at: r.updated_at,
   }));
 
@@ -367,23 +368,23 @@ app.post('/sources', async (c) => {
 app.patch('/sources/:id', async (c) => {
   const db = c.env.DB;
   const s = await needSource(c, paramId(c));
-  const { was, ...b } = await body(c);
+  const { was, moved, ...b } = await body(c);
   if (!was || typeof was !== 'object') bad('required:was');
   if ((['url', 'title', 'kind', 'language'] as const).some((k) => ((was as Raw)[k] ?? null) !== s[k])) bad('changed', 409);
   const row = sourceRow({ ...s, ...b });
   const other = row.url !== s.url || row.kind !== s.kind;
-  // What was confirmed was compared with that very page: another page is another source.
+  // What was confirmed was compared with that very page: another page is another source. The same page at a new address stays one, and is compared again.
+  const again = moved === true && row.kind === s.kind;
   const used = `EXISTS (SELECT 1 FROM ${s.institution_id ? FACTS : `(SELECT source_id, state FROM country_visa_rules)`} f WHERE f.source_id = ? AND f.state <> 'draft')`;
-  if (other && (await first(db, `SELECT 1 WHERE ${used}`, s.id))) bad('source_in_use', 409);
-  await together(c, [
+  if (other && !again && (await first(db, `SELECT 1 WHERE ${used}`, s.id))) bad('source_in_use', 409);
+  await change(c, s.institution_id, [
     stopWhen(db, 'NOT EXISTS (SELECT 1 FROM sources WHERE id = ? AND url = ? AND title = ? AND kind = ? AND language IS ?)', s.id, s.url, s.title, s.kind, s.language),
-    ...(other ? [stopWhen(db, used, s.id)] : []),
+    ...(!other ? [] : !again ? [stopWhen(db, used, s.id)] : FACT_TABLES.map((t) => stmt(db, `UPDATE ${t} SET state = 'outdated' WHERE source_id = ? AND state IN ('confirmed', 'unknown')`, s.id))),
     stmt(db, 'UPDATE sources SET url = ?, title = ?, kind = ?, language = ? WHERE id = ?', row.url, row.title, row.kind, row.language, s.id),
     ...logLines(c, [{ action: 'edit', table: 'sources', row_id: s.id, source: s.id, institution: s.institution_id, country: s.country, before: { url: s.url, title: s.title, kind: s.kind }, after: { url: row.url, title: row.title, kind: row.kind } }]),
-    // Students read its title, of a country's page in the head of the catalog.
-    s.institution_id ? touch(db, s.institution_id) : stmt(db, `UPDATE countries SET updated_at = ${LATER} WHERE code = ?`, s.country),
-  ]);
-  if (s.institution_id) await renew(db, s.institution_id);
+    // Students read its title in the head of the catalog.
+    ...(s.institution_id ? [] : [stmt(db, `UPDATE countries SET updated_at = ${LATER} WHERE code = ?`, s.country)]),
+  ], other && again);
   return c.json({ ok: true });
 });
 app.delete('/sources/:id', async (c) => {
@@ -578,7 +579,8 @@ app.post('/confirm', async (c) => {
   const db = c.env.DB;
   const today = tashkentToday();
   const { good, refused, place, land, tables } = await asked(c, (table, r) => {
-    if (!r.source_kind || r.source_kind === 'other') return 'source';
+    const lacks = lacksProof(table, r.source_kind);
+    if (lacks) return lacks;
     if (cleanFact(table, factOf(table, r, today).row).problems.length) return 'wrong';
     return r.opened ? null : 'not_opened';
   });

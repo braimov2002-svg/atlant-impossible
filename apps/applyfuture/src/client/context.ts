@@ -11,7 +11,7 @@ import type { Fee } from '../shared/catalog';
 import type { AuthState, Features, Hours, Me, Org, Pulse } from '../shared/types';
 import { errorText } from './i18n/errors';
 import { common } from './i18n/common';
-import { translator, type Texts, type Tr } from './i18n';
+import { num, translator, type Texts, type Tr } from './i18n';
 
 export type Theme = 'auto' | 'light' | 'dark';
 export interface AppCtx {
@@ -47,19 +47,14 @@ export function useErrorText() {
 }
 
 const NBSP = '\u00a0';
-/** 4300000 → 4 300 000 and in English 4,300,000; 62.5 → 62,5 and in English 62.5 */
-export const num = (n: number, digits = 0, lang: Lang = 'uz') => {
-  const [a, b] = n.toFixed(digits).split('.');
-  return a.replace(/\B(?=(\d{3})+(?!\d))/g, lang === 'en' ? ',' : NBSP) + (b && Number(b) ? `${lang === 'en' ? '.' : ','}${b.replace(/0+$/, '')}` : '');
-};
-
 /** «24-dekabr» must not break after its hyphen, nor «24 декабря» or «30 %» after the number, nor «14 600» inside; no line begins with a dash. */
 const keep = (s: string) => s.replace(/(\d)-(?=\p{L})/gu, '$1\u2011').replace(/(\d) (?=\p{L}|%|\d{3}(?!\d))/gu, `$1${NBSP}`).replace(/ (?=[–—] )/g, NBSP);
 
 /** Dates, money and names of things in the chosen language. */
 export function makeFmt(lang: Lang) {
   const t = translator<typeof common>(lang, common);
-  const name = (n: Names) => (lang === 'uz' ? uzText(nameOf(n, lang)) : nameOf(n, lang));
+  const set = (s: string) => (lang === 'uz' ? uzText(s) : s);
+  const name = (n: Names) => set(nameOf(n, lang));
   const text = (x: Text3 | null | undefined) => keep(lang === 'uz' || !x?.[lang] ? uzText(text3(x, lang)) : text3(x, lang));
   const inDays = (n: number) => (n === 0 ? t('today') : n === 1 ? t('tomorrow') : n > 1 ? t('days_left', { n }) : n === -1 ? t('yesterday') : t('days_ago', { n: -n }));
   const number = (n: number, digits = 0) => num(n, digits, lang);
@@ -111,7 +106,7 @@ export function makeFmt(lang: Lang) {
     /** For the beginning of a sentence. */
     upper: (s: string) => (s ? s[0].toUpperCase() + s.slice(1) : s),
     text,
-    country: (c: Country) => text(called.get(c)) || (lang === 'uz' ? uzText(countryName(c, lang)) : countryName(c, lang)),
+    country: (c: Country) => text(called.get(c)) || set(countryName(c, lang)),
     level: (l: Level) => name(LEVELS[l]),
     field: (f: Field) => name(FIELDS[f]),
     teach: (l: TeachLang) => name(TEACH_LANGS[l]),
@@ -120,11 +115,11 @@ export function makeFmt(lang: Lang) {
     section: (s: Section) => name(SECTIONS[s]),
     doc: (d: DocType) => name(DOC_TYPES[d].names),
     /** 'IELTS', 'CEFR (nemis tili)' */
-    test: (x: TestKey) => testName(x, lang),
+    test: (x: TestKey) => set(testName(x, lang)),
     /** '6.5', 'B2', "o'rta 1" */
-    score: (x: TestKey, score: number) => scoreText(x, score, lang),
-    /** 'IELTS 6.5', 'Nemis tili B2' */
-    result: (x: TestKey, score: number) => testLabel(x, score, lang),
+    score: (x: TestKey, score: number) => set(scoreText(x, score, lang)),
+    /** 'IELTS 6.5', 'CEFR B2 (nemis tili)' */
+    result: (x: TestKey, score: number) => set(testLabel(x, score, lang)),
     status: (s: Status) => name(STATUSES[s]),
   };
 }

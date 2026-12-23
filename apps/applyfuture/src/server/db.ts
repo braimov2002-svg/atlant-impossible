@@ -92,12 +92,15 @@ export async function body(c: Ctx): Promise<Body> {
 /** The beginning of a text, never ending in half an emoji. */
 export const cut = (s: string, max: number) => s.slice(0, max).replace(/[\ud800-\udbff]$/, '');
 
+/** Only gaps, joiners and signs without a shape: whoever reads it sees an empty line, so it is one. */
+const seen = (s: string) => (/[^\s\p{Default_Ignorable_Code_Point}\u2800]/u.test(s) ? s : '');
+
 export const text = (v: unknown, max = 300) =>
-  cut((typeof v === 'string' || typeof v === 'number' ? String(v) : '').replace(UNSEEN, '').trim().replace(/\s+/g, ' '), max);
+  seen(cut((typeof v === 'string' || typeof v === 'number' ? String(v) : '').replace(UNSEEN, '').trim().replace(/\s+/g, ' '), max));
 
 /** Text that keeps its line breaks (messages, notes). */
 export const longText = (v: unknown, max = 4000) =>
-  cut((typeof v === 'string' ? v : '').replace(UNSEEN, '').replace(/\r\n?/g, '\n').replace(/[^\S\n]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim(), max);
+  seen(cut((typeof v === 'string' ? v : '').replace(UNSEEN, '').replace(/\r\n?/g, '\n').replace(/[^\S\n]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim(), max));
 
 export function need(v: unknown, field: string, max = 300) {
   const s = text(v, max);

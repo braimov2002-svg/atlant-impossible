@@ -48,7 +48,7 @@ const ADMIN: Place[] = [
   { to: '/staff/data', icon: 'database', label: 'catalog', wide: true, also: ['/u', '/study'] },
   { to: '/staff/team', icon: 'users-three', label: 'team', wide: true },
   { to: '/staff/log', icon: 'list-checks', label: 'log', wide: true },
-  { to: '/staff/office', icon: 'gear', label: 'settings', wide: true, also: ['/settings'] },
+  { to: '/staff/office', icon: 'gear', label: 'office', wide: true, also: ['/settings'] },
   STAFF.at(-1)!,
 ];
 const PLACES: Record<Role, Place[]> = { student: STUDENT, staff: STAFF, admin: ADMIN };

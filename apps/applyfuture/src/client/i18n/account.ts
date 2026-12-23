@@ -10,7 +10,7 @@ addErrors(dict({
 export const account = dict({
   // fields
   name: ['Ism va familiya', 'Имя и фамилия', 'First name and surname'],
-  name_hint: ['Pasportdagi kabi, masalan Malika Karimova', 'Как в паспорте, например Malika Karimova', 'As in your passport, for example Malika Karimova'],
+  name_hint: ['Pasportdagidek, masalan Malika Karimova', 'Как в паспорте, например Malika Karimova', 'As in your passport, for example Malika Karimova'],
   name_hint_staff: ["Talabalar sizni shu ism bilan ko'radi", 'Под этим именем вас видят студенты', 'Students see you under this name'],
   email: ['Email', 'Электронная почта', 'Email'],
   password: ['Parol', 'Пароль', 'Password'],
@@ -40,7 +40,7 @@ export const account = dict({
   reg_guest: ["Javoblaringiz yo'qolmaydi, ular profilingizga o'tadi.", 'Ваши ответы не пропадут: они перейдут в профиль.', 'Your answers are not lost: they go into your profile.'],
   reg_have: ['Hisobingiz bormi?', 'Уже есть аккаунт?', 'Already have an account?'],
   reg_taken: ['Shu email bilan kirish', 'Войти с этой почтой', 'Sign in with this email'],
-  reg_mail: ['Emailingizni tasdiqlang: xatdagi tugmani bosing.', 'Подтвердите почту: нажмите кнопку в письме.', 'Confirm your email: press the button in our message.'],
+  reg_mail: ['Emailingizni tasdiqlang: xatdagi tugmani bosing.', 'Подтвердите почту: нажмите кнопку в письме.', 'Confirm your email address: press the button in our email.'],
 
   // signing in
   in_title: ['Hisobingizga kiring', 'Войдите в аккаунт', 'Sign in to your account'],
@@ -64,7 +64,7 @@ export const account = dict({
   forgot_google: ["Google orqali ro'yxatdan o'tgan bo'lsangiz, parol kerak emas.", 'Если вы регистрировались через Google, пароль не нужен.', 'If you signed up with Google, you need no password.'],
   sent_title: ['Pochtangizni oching', 'Проверьте почту', 'Check your email'],
   sent_text: ["{email} bilan ochilgan hisob bo'lsa, xat bir necha daqiqada keladi. Undagi havola bir soat ishlaydi.", 'Если с адресом {email} есть аккаунт, письмо придёт через несколько минут. Ссылка в нём действует один час.', 'If there is an account with {email}, the email arrives in a few minutes. The link in it works for one hour.'],
-  sent_spam: ["Xat ko'rinmasa, «Spam» papkasini ham qarang.", 'Если письма нет, загляните в папку «Спам».', 'If you do not see it, look in the spam folder too.'],
+  sent_spam: ["Xat ko'rinmasa, «Spam» papkasiga ham qarang.", 'Если письма не видно, загляните и в папку «Спам».', 'If you cannot see it, look in the spam folder too.'],
   sent_again: ['Yana yuborish', 'Отправить ещё раз', 'Send it again'],
   sent_done: ["So'rov yana yuborildi", 'Запрос отправлен ещё раз', 'Request sent again'],
   sent_none: ['Xat kelmadimi?', 'Письмо не пришло?', 'No email yet?'],
@@ -121,6 +121,8 @@ export const account = dict({
   wel_lang: ['Ilova tili', 'Язык приложения', 'Language of the app'],
   wel_lang_hint: ['Bildirishnomalar ham shu tilda keladi', 'На нём будут приходить и уведомления', 'Notifications come in it too'],
   wel_as: ['{email} bilan kirdingiz. Bu siz emasmisiz?', 'Вы вошли как {email}. Это не вы?', 'You are signed in as {email}. Not you?'],
+  wel_no: ['Rozi emasmisiz?', 'Не согласны?', 'Do not agree?'],
+  wel_delete: ["Hisobni o'chirish", 'Удалить аккаунт', 'Delete the account'],
 
   // our contacts
   call: ["Qo'ng'iroq qilish", 'Позвонить', 'Call us'],

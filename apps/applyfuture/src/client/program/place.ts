@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Found } from '../../shared/find';
 import type { AppRow, CatalogUniversity, DocInfo, Place } from '../../shared/types';
 import { useApp } from '../context';
-import { useGet } from '../data';
+import { outdate, useGet } from '../data';
 import { useChancesIn, useHead, useWhole, type Chances } from '../matches';
 
 export interface Here extends Omit<Chances, 'all'> {
@@ -31,6 +31,8 @@ export function usePlace(slug: string, code?: string): Here {
   useEffect(() => {
     if (!absent || looked.current) return;
     looked.current = true;
+    // The lists were read as long ago.
+    outdate('/catalog');
     void reload().finally(() => setSure(true));
   }, [absent, reload]);
 

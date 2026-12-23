@@ -1,9 +1,9 @@
 // A fact beside the words of the page it was taken from: what a moderator compares, hundreds of times a day.
-import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
+import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type ReactNode, type Ref } from 'react';
 import { cleanFact, type FactRow, type FactTable } from '../../../../shared/facts';
 import type { DataFact, DataSource } from '../../../../shared/types';
 import { useMe } from '../../../context';
-import { Menu } from '../../../ui/float';
+import { confirm as ask, Menu } from '../../../ui/float';
 import { Btn, Icon, Mark } from '../../../ui/kit';
 import { isOpened, keyOf, useDesk, type Desk } from './desk';
 import { SourceBar } from './source';
@@ -123,9 +123,11 @@ export function FactCard({ facts, quiet, mixed = true, tick, current, onFocus, o
     onDone?.();
     void desk.confirm(facts);
   };
-  const unsaid = () => {
+  const unsaid = async () => {
     if (!silent || busy) return;
     if (blocked) return setNudged(true);
+    // Whatever is written down there goes with it: that takes more than one press.
+    if (x.row.said !== false && !(await ask({ title: t('unsaid_ask', { x: name }), text: t('unsaid_text'), yes: t('unsaid') }))) return;
     hold();
     onDone?.();
     void desk.unsaid(facts);
@@ -142,11 +144,11 @@ export function FactCard({ facts, quiet, mixed = true, tick, current, onFocus, o
     run();
   };
   const again = { label: t(x.row.said === false ? 'confirm_unsaid' : 'confirm_again'), icon: 'check' as const, run: confirm };
-  const say = silent && x.row.said !== false && { label: t('unsaid'), icon: 'question' as const, run: unsaid };
+  const say = silent && x.row.said !== false && trouble !== 'past' && { label: t('unsaid'), icon: 'question' as const, run: unsaid };
   const outdate = !draft && x.state !== 'outdated' && { label: t('outdate'), icon: 'calendar-x' as const, run: () => void desk.outdate(facts) };
   const erase = mayDrop && { label: t(old ? 'drop_change' : 'drop_fact'), icon: 'trash' as const, run: drop, bad: true };
   /** Beside "confirm" and "correct" a waiting row shows the third answer there is: the page does not say it, or it has no place here. */
-  const third = !open ? null : say || (draft ? erase : null);
+  const third = !open ? null : say || (draft || trouble === 'past' ? erase : null);
   const rest = [!open && again, third !== say && say, outdate, third !== erase && erase].filter((i) => !!i);
   return (
     <article
@@ -160,7 +162,7 @@ export function FactCard({ facts, quiet, mixed = true, tick, current, onFocus, o
       )}
       <div className="da-body">
         <FactLine table={x.table} row={x.row} around={around} mixed={mixed} nameId={`${id}n`} />
-        <Quote text={(x.row.quote as string) ?? ''} lang={source?.language} />
+        {!(x.row.said === false && !x.row.quote) && <Quote text={(x.row.quote as string) ?? ''} lang={source?.language} />}
         {changes.length > 0 && <ChangeList changes={changes} />}
         <div className="da-end">
           <div className="da-state" id={`${id}s`}>
@@ -208,7 +210,7 @@ export function byPage(desk: Pick<Desk, 'sources' | 'waiting'>, facts: DataFact[
  * What was taken from one page: its head with the way to it, then every fact, by programme. The ticked ones are confirmed together.
  * `only` 'open': those that wait for somebody; the ones dealt with here stay until the page is left.
  */
-export function FactGroup({ source, facts, only, onSource }: FromPage & { only?: 'open'; /** Correct the page itself. */ onSource?: () => void }) {
+export function FactGroup({ ref, source, facts, only, onSource }: FromPage & { ref?: Ref<HTMLElement>; only?: 'open'; /** Correct the page itself. */ onSource?: () => void }) {
   const desk = useDesk();
   const { words: w } = desk;
   const { t, f } = w;
@@ -236,6 +238,7 @@ export function FactGroup({ source, facts, only, onSource }: FromPage & { only?:
   const left = facts.filter((x) => isOpen(x) && !desk.isBusy(x));
   const ready = left.filter((x) => !desk.trouble(x));
   const chosen = ready.filter((x) => ticked.has(keyOf(x)));
+  const past = !source || isOpened(source) ? left.filter(desk.past) : [];
   const flip = (set: DataFact[], on: boolean) => setTicked((old) => new Set(on ? [...old, ...set.map(keyOf)] : [...old].filter((k) => !set.some((x) => keyOf(x) === k))));
   const first = sets[0] ? keyOf(sets[0][0]) : '';
   const here = sets.some((s) => keyOf(s[0]) === at) ? at : first;
@@ -269,7 +272,7 @@ export function FactGroup({ source, facts, only, onSource }: FromPage & { only?:
   }, []);
 
   return (
-    <section className="da-group" aria-labelledby={`${id}t`}>
+    <section ref={ref} className="da-group" aria-labelledby={`${id}t`}>
       <SourceBar source={source} titleId={`${id}t`} whyId={`${id}w`} onCorrect={source ? onSource : undefined} calm={!left.length} />
       <p className="da-left small">
         {left.length ? <b>{t('facts_left', { n: left.length })}</b> : <span className="muted">{t('facts_none')}</span>}
@@ -300,6 +303,12 @@ export function FactGroup({ source, facts, only, onSource }: FromPage & { only?:
         <div className={`da-foot ${chosen.length ? 'on' : ''}`}>
           <label className="tick"><input type="checkbox" checked={chosen.length === ready.length} onChange={(e) => flip(ready, e.target.checked)} /><span className="tick-body">{t('tick_all')}</span></label>
           <Btn size="s" icon="check" disabled={!chosen.length} onClick={() => (setTicked(new Set()), void desk.confirm(chosen))}>{chosen.length ? t('confirm_ticked', { n: chosen.length }) : t('confirm')}</Btn>
+        </div>
+      )}
+      {past.length > 1 && ready.length < 2 && (
+        <div className="da-foot">
+          <span className="small">{t('past_left')}</span>
+          <Btn size="s" kind="line" icon="trash" onClick={() => void desk.drop(past)}>{t('drop_past', { n: past.length })}</Btn>
         </div>
       )}
     </section>

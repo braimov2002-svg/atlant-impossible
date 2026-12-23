@@ -308,7 +308,7 @@ a.row, button.row { border-radius: 8px; }
 .field-label { font-weight: 600; line-height: 1.35; }
 .field-label small { font-weight: 400; color: var(--muted); font-size: 0.875rem; }
 .field-hint { color: var(--muted); font-size: 0.875rem; line-height: 1.4; }
-.field-error { display: flex; gap: 6px; color: var(--bad); font-size: 0.9375rem; font-weight: 600; line-height: 1.4; }
+.field-error { display: flex; gap: 6px; color: var(--bad); font-size: 0.9375rem; font-weight: 600; line-height: 1.4; scroll-margin: 16px; }
 .field-error .icon { margin-top: 2px; }
 .input {
   width: 100%; min-height: 48px; padding: 10px 14px; border: 1.5px solid var(--edge); border-radius: var(--r); background: var(--card); color: var(--ink); font-size: 1rem; line-height: 1.4; appearance: none;
@@ -387,6 +387,8 @@ dialog.sheet::backdrop { background: var(--veil); }
 }
 .toasts { position: fixed; z-index: 60; left: 50%; bottom: calc(var(--bar) + 16px + env(safe-area-inset-bottom)); translate: -50% 0; display: grid; gap: 8px; width: min(440px, calc(100vw - 32px)); pointer-events: none; }
 dialog.sheet > .toasts { top: calc(12px + env(safe-area-inset-top)); bottom: auto; /* the foot of the sheet has its buttons */ }
+/* Some pages have a bar with buttons at their foot as well: what we say stands above it. */
+@media (max-width: 1199.98px) { html:has(.pg-dock, .of-dock.on, .dk-judge:not(form)) :not(dialog) > .toasts { bottom: calc(var(--bar) + 92px + env(safe-area-inset-bottom)); } }
 .toast { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 4px 16px; border-radius: 12px; background: var(--ink); color: var(--paper); font-weight: 600; box-shadow: var(--lift); pointer-events: auto; animation: rise 0.2s ease-out; }
 .toast > span { padding: 9px 0; }
 .toast button { margin-left: auto; min-height: 48px; padding: 0 6px; font-weight: 700; text-decoration: underline; }
@@ -404,6 +406,8 @@ dialog.sheet > .toasts { top: calc(12px + env(safe-area-inset-top)); bottom: aut
 .page-head { position: sticky; z-index: 20; top: 0; display: flex; align-items: center; gap: 4px; min-height: var(--head); margin-inline: calc(var(--gap) * -1); padding: calc(6px + env(safe-area-inset-top)) calc(var(--gap) - 8px) 6px var(--gap); background: var(--paper); }
 .page-head h1 { flex: 1; min-width: 0; font: 700 1.375rem/1.22 var(--text); letter-spacing: -0.02em; }
 .page-head .back { margin-left: -12px; }
+/* The words of a button beside a title say enough: without its picture “Applications” has room for all its letters. */
+@media (max-width: 389px) { .page-head .btn { padding-inline: 12px; } .page-head .btn .icon { display: none; } }
 /* It stays on top while the page moves: a long name must not take half the phone. */
 @media (max-width: 1023px) { .page-head h1 { display: -webkit-box; margin-block: -2px; padding-block: 2px; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; } }
 .page-lead { color: var(--muted); max-width: 62ch; }

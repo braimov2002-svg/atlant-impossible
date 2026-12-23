@@ -3,7 +3,7 @@ import type { Lang } from '../shared/names';
 import type { AuthState, Pulse, Role } from '../shared/types';
 import { api, ApiError, NEEDS_CONSENT, offline, SIGNED_OUT } from './api';
 import { Ctx, type AppCtx, type Theme } from './context';
-import { CHANGED, forget, forgetShared, hasNewVersion, mend, outdate } from './data';
+import { CHANGED, forget, forgetShared, hasNewVersion, keepAsking, mend, outdate } from './data';
 import { desktop } from './desktop';
 import { Renew, tooOld, usePhone } from './phone-app';
 import { moveGuest } from './guest';
@@ -181,6 +181,10 @@ export function App() {
     };
   }, [reload, leave]);
 
+  // Opened before there is a connection, the app goes on by itself once there is one.
+  const waits = !auth && offline(failed);
+  useEffect(() => (waits ? keepAsking(reload) : undefined), [waits, reload]);
+
   // "Anything new?" every half minute while somebody works here, every other minute in a window that is open beside
   // something else (in the desktop program always, for its notifications). What changed is read again; nothing else is.
   const uid = user?.consent ? user.id : null;
@@ -342,7 +346,7 @@ export function App() {
     body = <Guarded key={mine.path.startsWith('/staff/queue') ? 'queue' : path}><Suspense fallback={<div className="page"><Skeleton lines={5} /></div>}><View params={mine.params} /></Suspense></Guarded>;
   } else if (!user && found.length) body = <Go to={`/login?next=${encodeURIComponent(full)}`} />;
   else if (user && found.length) body = <Go to={path === '/login' || path === '/register' ? nextOf(query, homeOf(user.role)) : homeOf(user.role)} />;
-  else body = <Page title={t('page_missing')}><Empty icon="map-pin" title={t('page_missing')} action={<Btn to={role ? homeOf(role) : '/'}>{t('go_home')}</Btn>}>{t('page_missing_hint')}</Empty></Page>;
+  else body = <Page title={t('page_missing')}><Empty icon="map-pin" title={t('page_missing_hint')} action={<Btn to={role ? homeOf(role) : '/'}>{t('go_home')}</Btn>} /></Page>;
 
   return (
     <Ctx.Provider value={ctx}>

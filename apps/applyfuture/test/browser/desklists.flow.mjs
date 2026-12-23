@@ -19,7 +19,7 @@ const pretend = (p, path, change) =>
     const response = await route.fetch();
     await route.fulfill({ response, json: change(await response.json()) });
   });
-const NOTHING = { institutions: 0, published: 0, active: 0, programs: 0, confirmed: 0, drafts: 0, watching: 0, list: { name: '', url: '', count: null, at: null } };
+const NOTHING = { institutions: 0, published: 0, active: 0, ready: 0, programs: 0, confirmed: 0, drafts: 0, watching: 0, list: { name: '', url: '', count: null, at: null } };
 
 export default {
   'the first page says how far we are in all and country by country, also as a text to send on': async (t) => {
@@ -37,7 +37,7 @@ export default {
 
     // What waits stands on top, each with the way there.
     if (queue.drafts) {
-      await a.page.locator('.dl-wait').first().click();
+      await a.page.locator('.dl-wait[href^="/staff/data/queue"]').first().click();
       await a.at('/staff/data/queue');
       await a.page.goBack();
       await a.at('/staff/data');
@@ -117,7 +117,7 @@ export default {
 
     await a.open(`/staff/data/${code}`);
     await a.sees(own);
-    await a.sees(/^(To do: )?Enter its programmes$|To do: enter its programmes/);
+    await a.sees(/^(To do: )?enter its programmes, confirm its accreditation$/i);
     await a.type('Name or city', 'nothing like it');
     await a.sees('No such institution here');
     await a.type('Name or city', 'demovile'); // as people type
@@ -128,6 +128,11 @@ export default {
     await s.api('PUT', `/catalog/notify/${code}`);
     await a.open(`/staff/data/${code}`);
     await a.sees(/asked to be told when it opens/);
+    // Over a slow line what is read again comes late. Whoever presses on at once must not be told that a colleague was quicker.
+    await a.page.route(`**/api/data/countries/${code}`, async (route) => {
+      if (route.request().method() === 'GET') await new Promise((ok) => setTimeout(ok, 1200));
+      await route.continue().catch(() => {}); // the walk has gone on, and the line is quick again
+    });
     await a.press('Open the country');
     await dialog(a).getByText(`Open ${name}?`).waitFor();
     await dialog(a).getByText(/^None of its institutions is published yet.*who asked/).waitFor();
@@ -136,6 +141,7 @@ export default {
     await a.press('Hide');
     await button(dialog(a), 'Hide').click();
     await a.sees(`${name} is hidden`);
+    await a.page.unroute(`**/api/data/countries/${code}`);
     await a.api('DELETE', `/data/institutions/${id}`);
 
     // Another name for it holds wherever the desk speaks of it.
@@ -149,6 +155,36 @@ export default {
     await a.page.getByRole('main').getByRole('link', { name: full, exact: true }).first().waitFor();
     const { country } = await a.api('GET', `/data/countries/${code}`);
     await a.api('PATCH', `/data/countries/${code}`, { was: country.updated_at, name_en: name });
+  },
+
+  'what our staff have compared waits for an administrator, who publishes it': async (t) => {
+    const a = await t.member('admin', 'en');
+    const file = university();
+    const id = await enters(a.api, file, { publish: false });
+    const m = await t.member('staff', 'en');
+    await m.open('/staff/data');
+    await m.sees('Countries');
+    t.check(!(await m.page.getByText(/ready to be published/).count()), 'staff cannot publish it');
+    // Others may be ready too, in another country.
+    await pretend(a, '/data', (d) => ({ ...d, countries: d.countries.map((c) => (c.code === 'IT' ? c : { ...c, ready: 0 })) }));
+    await a.open('/staff/data');
+    await a.press(/ready to be published/);
+    await a.at(/^\/staff\/data\/IT\?show=ready$/);
+    await a.page.getByRole('main').getByRole('link', { name: file.name }).first().click();
+    await a.at(new RegExp(`^/staff/data/u/${id}`));
+    await a.press('Publish');
+    await button(dialog(a), 'Publish').click();
+    await dialog(a).waitFor({ state: 'detached' });
+    await a.sees('Published');
+    await a.open('/staff/data/IT?show=ready');
+    await a.sees('Italy');
+    t.check(!(await a.page.getByText(file.name).count()), 'it is published and still waits');
+
+    // An official list cannot name fewer than we have.
+    await pretend(a, '/data/countries/IT', (d) => ({ ...d, country: { ...d.country, institutions: 9, list: { name: 'DEMO register', url: 'https://demo-register.example/list', count: 3, at: '2026-01-10' } } }));
+    await a.open('/staff/data/IT');
+    await a.sees('More are entered than the list has. Check the number on the list.');
+    await a.api('DELETE', `/data/institutions/${id}`);
   },
 
   'what is new waits by institution and page, and leads to the page it is compared with': async (t) => {
@@ -195,6 +231,8 @@ export default {
     await place.getByText('Zilola Yusupova').first().waitFor();
     await place.locator('.da-card').filter({ hasText: /156/ }).first().waitFor();
     const one = place.locator('article').filter({ hasText: said });
+    // Who is right only the page itself can tell.
+    await one.getByRole('link', { name: /^Open the page: Call for applications/ }).waitFor();
     await button(one, 'Send the answer').click();
     await one.getByText('Choose one.').waitFor();
     await one.getByText('We have corrected it', { exact: true }).click();
@@ -394,6 +432,10 @@ export default {
     await a.page.keyboard.press('Escape');
     await dialog(a).waitFor({ state: 'detached' });
     await s.api('DELETE', `/requests/${id}`);
+    // No code of a country in the address: nothing to add, and the page is there as ever.
+    await a.open('/staff/data?add=constructor');
+    await a.press('Add a country');
+    await dialog(a).waitFor();
   },
 
   'a catalog with nothing in it says what to do first, and a list that does not load can be asked for again': async (t) => {

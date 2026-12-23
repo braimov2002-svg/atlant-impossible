@@ -20,7 +20,10 @@ const alter = (p, change, slug = 'demo-hangang') =>
 const programOf = (u, path) => u.programs.find((x) => x.code === path.split('/').at(-1));
 
 /** What stands in one part of the page. */
-const part = (p, id) => p.page.locator(`#${id}`).innerText();
+const part = async (p, id) => {
+  await p.unfold(id);
+  return p.page.locator(`#${id}`).innerText();
+};
 const has = async (t, p, id, ...words) => {
   const text = (await part(p, id)).replace(/\u00a0/g, ' ');
   for (const w of words) t.check(w instanceof RegExp ? w.test(text) : text.includes(w), `"${w}" is not in ${id}: ${text.slice(0, 600)}`);
@@ -45,10 +48,12 @@ export default {
     await has(t, g, 'requirements', 'like their parents, are not citizens', 'IELTS 5.5', 'TOEFL iBT 71', /checked on \d+/);
     await has(t, g, 'papers', 'Passport', 'School leaving certificate', 'Its apostille');
     await has(t, g, 'costs', /KRW a semester/, /≈ \$[\d,]+ a year/, 'Application fee', 'Not determined yet:', 'Grants');
-    await has(t, g, 'dates', `Studies from ${monthOf(movedTerm('2027-03'))}`, 'Applications close', `Studies from ${monthOf(movedTerm('2027-09'))}`, 'Not published yet');
+    await has(t, g, 'dates', `Studies start: ${monthOf(movedTerm('2027-03'))}`, 'Applications close', `Studies start: ${monthOf(movedTerm('2027-09'))}`, 'Not published yet');
     await has(t, g, 'how', 'You submit it yourself', 'External portal', "An online form on the university's site");
-    await has(t, g, 'visa', 'asked by the country, not by the university', 'Proof of language', '20,000,000 KRW');
+    await has(t, g, 'visa', /set by the country, not by the university/i, 'Proof of language', '20,000,000 KRW');
     await has(t, g, 'sources', /oldest fact on this page was checked on/, 'Admission guide');
+    // What the country asks for stands on a page of its own, not of the university: the link says which.
+    await has(t, g, 'visa', 'DEMO visa rules');
 
     await g.press('Answer the questions');
     await g.at('/study/answers');
@@ -214,7 +219,7 @@ export default {
     const s = await t.student({ profile: true, lang: 'en' });
     await s.open(MASTER);
     await s.sees('Not possible for now');
-    await s.sees(/Why not:/);
+    await s.sees(/Requirement not met:/);
     await s.sees(/one requirement of the official page cannot be met/);
     await s.press('Start an application anyway');
     await s.at(/^\/apps\/\d+$/);
@@ -225,7 +230,7 @@ export default {
     await s.open(KOREAN);
     t.check((await letter(s)) === 'B', `with a course of its own the verdict is ${await letter(s)}`);
     await s.sees('The language course here first');
-    await s.sees('Applied for later, after the course');
+    await s.sees('For a later intake, after the course');
     await s.sees(/You can prepare that application already/);
     await s.sees('Start an application');
     const main = await s.page.locator(MAIN).locator('visible=true').allInnerTexts();
@@ -314,7 +319,7 @@ export default {
     await s.page.locator('.pg-answer').getByRole('button', { name: 'Answer', exact: true }).click();
     t.check(await line(HOME).evaluate((el) => el.contains(document.activeElement)), 'the step should lead to the first condition');
     await say(HOME, 'Yes, it does');
-    await line(HOME).getByText('Suits, by the answer given').waitFor();
+    await line(HOME).getByText('Suits, according to the answer given').waitFor();
     t.check(await line(HOME).evaluate((el) => el.contains(document.activeElement)), 'whoever answers should stay in the same place');
     await s.sees('Say whether the condition suits you');
     await say(LEAVE, 'Yes, it does');
@@ -326,9 +331,10 @@ export default {
     await s.page.reload();
     await s.ready();
     t.check((await letter(s)) === 'A', `after a reload the verdict is ${await letter(s)}`);
+    await s.unfold('requirements');
     await say(HOME, 'Change the answer');
     await say(HOME, 'No');
-    await s.sees('Does not suit, by the answer given');
+    await s.sees('Does not suit, according to the answer given');
     await s.sees(/whether it makes exceptions/);
     t.check((await letter(s)) === 'C', `one does not suit, and the verdict is ${await letter(s)}`);
   },
@@ -336,7 +342,7 @@ export default {
   'where only an ordinary school counts, an extern is told so, and everybody else is asked nothing': async (t) => {
     const s = await t.student({ profile: true, lang: 'en' });
     const place = programOf((await t.catalog(s)).universities.find((u) => u.slug === 'demo-hangang'), ENGLISH);
-    const RULE = 'Ordinary schools only: not as an extern, at home or online';
+    const RULE = 'Ordinary schools only: external, home and online schooling do not count';
     const finished = (kind) => s.api('PATCH', '/profile', { school: { kind } });
     await s.api('PATCH', '/profile', { extra: { citizenship: 'UZ', parents: 'same', ready: [...new Set(place.docs.map((d) => d.type))] } });
     await alter(s, (u) => {
@@ -344,13 +350,15 @@ export default {
       p.needs = [...p.needs, { kind: 'ordinary', value: {}, proof: p.checked }];
     });
     await s.open(ENGLISH);
+    await s.unfold('requirements');
     await s.sees(RULE);
     t.check((await letter(s)) === 'A', `after a school like others the verdict is ${await letter(s)}`);
 
     await finished('extern');
     await s.page.reload();
     await s.ready();
-    await s.sees('As an extern, at home or online');
+    await s.unfold('requirements');
+    await s.sees('External, home or online schooling');
     await s.sees(/whether it makes exceptions/);
     t.check(!['A', 'B'].includes(await letter(s)), `after an exam for externs the verdict is ${await letter(s)}`);
 
@@ -375,9 +383,10 @@ export default {
     });
     await s.open(ENGLISH);
     t.check((await letter(s)) === 'C', `nothing of the next intake is published, and the verdict is ${await letter(s)}`);
-    await s.sees(`all requirements of ${name(LAST)} are met`);
-    await s.sees('the days and requirements of the next intake (not published yet)');
-    await s.sees(`The requirements for ${name(NEXT)} are not fully published yet. What is marked “for ${name(LAST)}” may change.`);
+    await s.sees(`all requirements of the ${name(LAST)} intake are met`);
+    await s.sees('the dates and requirements of the next intake (not published yet)');
+    await s.unfold('requirements');
+    await s.sees(`The requirements for the ${name(NEXT)} intake are not fully published yet. What is marked “for ${name(LAST)}” may change.`);
     const steps = await s.page.locator('.pg-answer .todo > li').allInnerTexts();
     t.check(steps.length === 1 && steps[0].includes('Wait for the next intake'), `there is more to do than to wait: ${steps.join(' | ')}`);
     // The rule itself is still told, with the intake it is of; nothing of it is called unknown.
@@ -445,9 +454,9 @@ export default {
     await g.open(ENGLISH);
     await has(t, g, 'programme', /Length\s+Not determined/, 'None in force on');
     t.check(!(await part(g, 'programme')).includes('Ranking'), 'a ranking that is not there');
-    await has(t, g, 'papers', 'We have not determined the list of this programme yet');
+    await has(t, g, 'papers', "This programme's list of documents is not determined yet.");
     await has(t, g, 'costs', /Tuition\s+Not determined/, /Application fee\s+Not determined/, 'We have no confirmed information about grants');
-    await has(t, g, 'dates', 'The rounds we know of are over.');
+    await has(t, g, 'dates', 'The intakes we know of are over.');
     t.check(!(await g.page.getByRole('link', { name: 'Start an application' }).count()), 'one can apply to a round that is over');
     // No rule is entered for these studies: that is no promise that there is none.
     await g.page.unroute('**/api/catalog/KR/demo-hangang');
@@ -464,8 +473,8 @@ export default {
   'a mistake is reported in a sheet, and our staff get it': async (t) => {
     const s = await t.student({ profile: true, lang: 'en' });
     await s.open(ENGLISH);
-    await s.press('Something is wrong here');
-    const box = s.page.getByRole('dialog', { name: 'Something is wrong here' });
+    await s.press('Report a mistake');
+    const box = s.page.getByRole('dialog', { name: 'Report a mistake' });
     await box.waitFor();
     await s.press('Send the report');
     await s.sees('Choose which part is wrong.');
@@ -478,7 +487,7 @@ export default {
     await s.sees('You have unsaved changes');
     await s.press('Stay');
     await s.press('Send the report');
-    await s.sees('Thank you, we have your report');
+    await s.sees('Thank you, your report is sent');
     await s.sees(/You will find our answer in your notifications/);
     await s.press('Close');
     await box.waitFor({ state: 'hidden' });
@@ -495,7 +504,7 @@ export default {
     await m.open(ENGLISH);
     await m.sees('The page students see');
     t.check(!(await count(m, '.pg .letter, .pg-dock')), 'a verdict or a button for somebody who does not apply');
-    await m.seesNot('Something is wrong here');
+    await m.seesNot('Report a mistake');
     await m.seesNot('Start an application');
     t.check(!(await m.page.getByRole('button', { name: /^Keep|^Save/ }).count()), 'our staff keep no universities');
     const [{ id }] = (await m.api('GET', '/catalog')).places.filter((x) => x.slug === 'demo-hangang');
@@ -522,9 +531,9 @@ export default {
 
     const g = await t.guest('en');
     await g.open(PLACE);
-    await g.sees('Which of these could you get into?');
+    await g.sees('Which of these can you apply to?');
     t.check(!(await count(g, '.pg .letter')) && (await count(g, '.pg-main .fr')) === 4, 'a guest sees all four, without letters');
-    await g.press('Something is wrong here');
+    await g.press('Report a mistake');
     await g.page.getByRole('dialog').waitFor();
     await g.press('Close');
     await g.press('Answer the questions');
@@ -546,6 +555,28 @@ export default {
     await heading(g, 'DEMO Hangang University');
   },
 
+  'a university hidden while somebody looks at the list is gone from the list too': async (t) => {
+    t.allow(/404 GET \/api\/catalog\/KR\/demo-hangang/);
+    const g = await t.guest('en');
+    let hidden = false;
+    const others = (x) => x.slug !== 'demo-hangang';
+    const answers = (path, change) => g.page.route(path, async (route) => {
+      const response = await route.fetch();
+      const json = await response.json();
+      await route.fulfill({ response, json: hidden ? change(json) : json });
+    });
+    await answers('**/api/catalog', (x) => ({ ...x, places: x.places.filter(others) }));
+    await answers('**/api/catalog/KR', (x) => ({ ...x, universities: x.universities.filter(others) }));
+    await g.page.route(`**/api/catalog/KR${PLACE.slice(2)}`, (route) => (hidden ? route.fulfill({ status: 404, contentType: 'application/json', body: '{"error":"not_found"}' }) : route.continue()));
+    await g.open('/study?q=Hangang');
+    hidden = true;
+    await g.page.locator('.fr-title').first().click();
+    await g.sees('This university is not on the list');
+    await g.page.goBack();
+    await g.at('/study');
+    await g.page.waitForFunction(() => !document.querySelector('.fr'));
+  },
+
   'a catalog that cannot be read is read again': async (t) => {
     t.allow(/503 GET \/api\/catalog/);
     const g = await t.guest('en');
@@ -563,7 +594,74 @@ export default {
     }
   },
 
+  'what went wrong is said above the button at the foot of a phone, not over it': async (t) => {
+    if (!t.phone) return;
+    const s = await t.student({ profile: true, lang: 'en' });
+    await s.open(ENGLISH);
+    await s.page.locator('.pg-dock .btn').first().waitFor();
+    await s.ctx.setOffline(true);
+    await s.page.locator('.rs-star').first().click();
+    const said = s.page.locator('.toast').filter({ hasText: 'No connection' });
+    await said.waitFor();
+    // It rises into its place.
+    await said.evaluate((e) => Promise.all(e.getAnimations().map((a) => a.finished)));
+    const [message, foot] = [await said.boundingBox(), await s.page.locator('.pg-dock').boundingBox()];
+    t.check(message.y + message.height <= foot.y, `the message ends at ${message.y + message.height}, the bar begins at ${foot.y}`);
+    await s.ctx.setOffline(false);
+  },
+
+  'on a phone each part says in one line what is in it, opens by a press and stays open in the next programme': async (t) => {
+    if (!t.phone) return;
+    const g = await t.guest('en');
+    await g.open(ENGLISH);
+    await g.sees('Is this programme for you?');
+    const line = (id) => g.page.locator(`#${id} > summary`);
+    const says = async (id, ...words) => {
+      const text = (await line(id).innerText()).replace(/\u00a0/g, ' ');
+      for (const w of words) t.check(w instanceof RegExp ? w.test(text) : text.includes(w), `the line of ${id} says: ${text}`);
+    };
+    const open = () => g.page.locator('details.pg-fold[open]').evaluateAll((all) => all.map((d) => d.id).join());
+    await says('programme', "Bachelor's, English, 4 years");
+    await says('requirements', /\d+ requirements/);
+    await says('papers', /\d+ documents/);
+    await says('costs', /≈ \$[\d,]+ a year$/);
+    await says('dates', /Open until \d+/);
+    await says('how', 'You submit it yourself, we help');
+    await says('visa', 'Set by the country, not by the university', /\d+ rules/);
+    await says('sources', /\d+ pages?, the oldest fact checked on/);
+    t.check((await open()) === '', `open by themselves: ${await open()}`);
+    // The whole of the page is seen in a few looks, and a mistake can be told without opening anything.
+    const looks = await g.page.evaluate(() => document.documentElement.scrollHeight / innerHeight);
+    t.check(looks < 3, `the closed page is ${looks.toFixed(1)} screens long`);
+    await g.page.getByRole('button', { name: 'Report a mistake' }).waitFor();
+
+    await line('papers').click();
+    await g.sees('School leaving certificate');
+    // Far down in it the line is still there, below the head of the page, and closes it from where one is.
+    await g.page.locator('#papers li').last().scrollIntoViewIfNeeded();
+    const at = async (id) => g.page.evaluate((x) => {
+      const box = document.querySelector(`#${x} > summary`).getBoundingClientRect();
+      return { y: box.y, seen: !!document.elementFromPoint(box.x + 30, box.y + box.height / 2)?.closest(`#${x} > summary`) };
+    }, id);
+    t.check((await at('papers')).seen, `the line of the open part is gone: ${JSON.stringify(await at('papers'))}`);
+    await line('papers').click();
+    await t.until(async () => (await open()) === '', 'the part closes');
+    t.check((await at('papers')).seen, `closed, its line is out of sight: ${JSON.stringify(await at('papers'))}`);
+
+    // Whoever compares prices finds them open in the next one.
+    await line('costs').press('Enter');
+    await g.sees('Application fee');
+    await g.page.locator('.pg').getByRole('link', { name: /Hangang/ }).first().click();
+    await g.at(PLACE);
+    await g.press(/Bachelor's in Korean/);
+    await g.at(KOREAN);
+    await g.sees('Application fee');
+    t.check((await open()) === 'costs', `open in the next programme: ${await open()}`);
+    await says('costs', /≈ \$[\d,]+( – [\d,]+)? a year, 1 grant$/);
+  },
+
   'a long page: one press leads to a part of it, and back leaves the page': async (t) => {
+    if (t.phone) return; // there its parts are lines that open
     const g = await t.guest('en');
     await g.open(PLACE);
     await g.press(/Bachelor's in English/);
@@ -580,7 +678,6 @@ export default {
         return { y: head.y, seen: !!top?.closest(`#${x}`) };
       }, id);
       t.check(at.seen && at.y < 400, `${name}: the heading is at ${Math.round(at.y)}, ${at.seen ? 'seen' : 'covered'}`);
-      if (t.phone) await g.page.evaluate(() => document.querySelector('.pg-jump').scrollIntoView({ block: 'center' }));
     }
     t.check(new URL(g.page.url()).hash === '', 'the address must not change');
     await g.page.goBack();

@@ -52,6 +52,46 @@ jobs:
             demo.log
           retention-days: 7
 
+  program:
+    name: The Windows program, installed and used
+    runs-on: windows-2025
+    timeout-minutes: 35
+    env:
+      CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: The program's own test
+        run: npm run smoke -w @applyfuture/desktop
+      # The program that students get opens the real address. This one is built for the
+      # invented people on this computer, so that nothing here touches the real site.
+      - name: Build the installer for the server of this computer
+        if: '!cancelled()'
+        shell: bash
+        run: |
+          sed -i 's|https://applyfuture.braimov2002.workers.dev|http://127.0.0.1:5173|' apps/applyfuture-desktop/main.cjs
+          grep -q 'http://127.0.0.1:5173' apps/applyfuture-desktop/main.cjs
+          ! grep -q 'workers.dev' apps/applyfuture-desktop/main.cjs
+          npm run dist -w @applyfuture/desktop -- --win
+      - name: Install it, use it, remove it
+        if: '!cancelled()'
+        shell: pwsh
+        run: |
+          $demo = Start-Process npm.cmd -ArgumentList 'run', 'demo', '-w', '@applyfuture/app' -RedirectStandardOutput demo.log -RedirectStandardError demo.err -NoNewWindow -PassThru
+          for ($i = 0; $i -lt 150 -and -not $demo.HasExited -and -not (Select-String -Quiet READY demo.log); $i++) { Start-Sleep 2 }
+          if (-not (Select-String -Quiet READY demo.log)) { Get-Content demo.log, demo.err; Write-Error 'The demo has not started.'; exit 1 }
+          node apps/applyfuture-desktop/test/installed.mjs apps/applyfuture-desktop/release/ApplyFuture-Windows-Setup.exe http://127.0.0.1:5173 windows-shots
+          $code = $LASTEXITCODE
+          taskkill /pid $demo.Id /T /F
+          exit $code
+      - name: Its pictures, for whoever can only read this log
+        if: always()
+        run: node apps/applyfuture-mobile/test/pictures.mjs windows-shots
+
   windows:
     name: Started on a Windows computer
     runs-on: windows-2025

@@ -14,6 +14,7 @@ import { useSay } from '../say';
 import { programPath } from '../study/row';
 import { Steps, Verdict } from '../ui/checks';
 import { Btn, ErrorLine, Estimate, Icon, StatusMark } from '../ui/kit';
+import { unfold } from './part';
 
 /** The questionnaire, and from there back to this page. */
 export const askAll = (path: string) => `/study/answers?next=${encodeURIComponent(path)}`;
@@ -68,6 +69,7 @@ const firstOf = (x: Found) => (x.checks.some((c) => c.key === 'window' && c.why 
 /** To the first condition in words that still waits for an answer, further down on this page. */
 function toCondition() {
   const line = document.querySelector('.check-fit > .btn')?.closest('li');
+  unfold(line);
   line?.scrollIntoView({ block: 'center', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   line?.querySelector<HTMLElement>('.check-fit > .btn')?.focus({ preventScroll: true });
 }

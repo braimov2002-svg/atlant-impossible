@@ -1,10 +1,11 @@
 // The app on a simulated phone, driven from here the way a person uses it.
 //   node test/phone.mjs android|ios [--api http://127.0.0.1:8791] [--shots <folder>]
 // Before: the demo server on --api (apps/applyfuture/scripts/demo.mjs), a phone that is switched on, and on it the app built
-// for this (APPLY_SITE, scripts/www.mjs --check). On the iPhone also test/ios/Finger.swift, started in the background.
+// for this (APPLY_SITE, scripts/www.mjs --check). On the iPhone also the program `axe` (github.com/cameroncooke/AXe), which
+// touches a simulated phone and reads what is on it.
 //
 // Between the app and the server stands a desk on port 8790. It passes everything on, shows the pages of the site to the phone's
-// browser, and gives out the work: test/inside.js does it on the pages, a finger on what the phone itself puts over them.
+// browser, and gives out the work that test/inside.js does on the pages. What the phone itself puts over them is touched from here.
 import { execFile } from 'node:child_process';
 import { appendFileSync, createReadStream, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createServer, request } from 'node:http';
@@ -25,7 +26,8 @@ const PAPER = { name: 'Passport.pdf', type: 'application/pdf', size: 2_100_000 }
 const dist = fileURLToPath(new URL('../../applyfuture/dist', import.meta.url));
 const sleep = (ms) => new Promise((done) => setTimeout(done, ms));
 const exec = promisify(execFile);
-const sh = async (cmd, ...a) => (await exec(cmd, a, { maxBuffer: 1 << 28, encoding: 'buffer' })).stdout;
+/** A phone that no longer answers must not stop the whole walk. */
+const sh = async (cmd, ...a) => (await exec(cmd, a, { maxBuffer: 1 << 28, encoding: 'buffer', timeout: 180_000, killSignal: 'SIGKILL' })).stdout;
 const say = async (cmd, ...a) => (await sh(cmd, ...a)).toString();
 const check = (is, what) => {
   if (!is) throw new Error(typeof what === 'string' ? what : JSON.stringify(what));
@@ -34,22 +36,25 @@ const check = (is, what) => {
 // --- the desk ---------------------------------------------------------------------------------------------------------------
 
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2', '.json': 'application/json' };
-const queues = { inside: [], finger: [] };
+let queue = [];
 /** The pages of the site the phone's browser has asked for: those of the app lie in the app. */
 const browsed = [];
 const waiting = new Map();
 let last = 0;
+/** The app's pages have asked for work already. */
+let there = false;
 createServer((req, res) => {
   const url = new URL(req.url, 'http://desk');
-  const at = url.pathname.match(/^\/check\/(inside|finger)\/(next|done)$/);
+  const at = url.pathname.match(/^\/check\/inside\/(next|done)$/);
   if (at) {
     res.setHeader('access-control-allow-origin', '*');
-    if (at[2] === 'next') return void res.end(JSON.stringify(queues[at[1]].shift() ?? {}));
+    there = true;
+    if (at[1] === 'next') return void res.end(JSON.stringify(queue.shift() ?? {}));
     let body = '';
     req.on('data', (d) => (body += d));
     return void req.on('end', () => {
-      const { id, ...answer } = body ? JSON.parse(body) : Object.fromEntries(url.searchParams);
-      waiting.get(Number(id))?.(answer);
+      const { id, ...answer } = JSON.parse(body);
+      waiting.get(id)?.(answer);
       res.end('{}');
     });
   }
@@ -64,24 +69,24 @@ createServer((req, res) => {
   req.pipe(on);
 }).listen(8790, '127.0.0.1');
 
-const give = (hand, work, seconds) =>
+/** On the pages. */
+const app = (what, details = {}) =>
   new Promise((done, no) => {
+    const work = { do: what, ...details };
     const id = ++last;
     const late = setTimeout(() => {
       waiting.delete(id);
       // Nobody has fetched it: it must not be done in the middle of a later step.
-      queues[hand] = queues[hand].filter((x) => x.id !== id);
-      no(new Error(`${hand}: no answer to ${JSON.stringify(work)}`));
-    }, seconds * 1000);
+      queue = queue.filter((x) => x.id !== id);
+      no(new Error(`no answer to ${JSON.stringify(work)}`));
+    }, 90_000);
     waiting.set(id, (answer) => {
       clearTimeout(late);
       waiting.delete(id);
       'error' in answer ? no(new Error(`${JSON.stringify(work)}: ${answer.error}`)) : done(answer.value);
     });
-    queues[hand].push({ id, ...work });
+    queue.push({ id, ...work });
   });
-/** On the pages. */
-const app = (what, work = {}) => give('inside', { do: what, ...work }, 90);
 const until = async (what, is, seconds = 20) => {
   for (const end = Date.now() + seconds * 1000; ;) {
     const it = await is();
@@ -112,6 +117,14 @@ const android = {
   dark: (on) => adb('shell', 'cmd', 'uimode', 'night', on ? 'yes' : 'no'),
   shot: () => sh('adb', 'exec-out', 'screencap', '-p'),
   back: () => adb('shell', 'input', 'keyevent', 'BACK'),
+  /** Out of another program, back to the app. On a new phone such programs have hints of their own that take the first press. */
+  async returns() {
+    for (let i = 0; i < 3; i++) {
+      await this.back();
+      if (await until('the app again', async () => (await this.front()) === APP, 5).catch(() => false)) return;
+    }
+    throw new Error(`${await this.front()} does not go away`);
+  },
   front: async () => (await adb('shell', 'dumpsys', 'activity', 'activities')).match(/topResumedActivity=.*? ([\w.]+)\//)?.[1] ?? '',
   async waits(names, seconds = 20) {
     let all = [];
@@ -130,24 +143,46 @@ const android = {
   },
 };
 const sim = (...a) => say('xcrun', 'simctl', ...a);
-/** A picture of the screen takes it up to a minute. */
-const finger = async (what, ...names) => {
-  const did = await give('finger', { do: what, names }, 240);
-  if (names.length) told(`  the finger: ${what} ${names.join(' or ')}: ${did}`);
-};
+const screenFile = join(tmpdir(), 'apply-screen.png');
+const axe = (...a) => say('axe', ...a, '--udid', process.env.PHONE);
 const ios = {
   opens: () => sim('launch', 'booted', APP),
   closes: () => sim('terminate', 'booted', APP),
   link: (url) => sim('openurl', 'booted', url),
   dark: (on) => sim('ui', 'booted', 'appearance', on ? 'dark' : 'light'),
   async shot() {
-    const file = join(tmpdir(), 'apply-screen.png');
-    await sim('io', 'booted', 'screenshot', '--type=png', file);
-    return readFileSync(file);
+    await sim('io', 'booted', 'screenshot', '--type=png', screenFile);
+    return readFileSync(screenFile);
   },
-  back: () => finger('back'),
-  waits: (names) => finger('sees', ...names),
-  taps: (...names) => finger('tap', ...names),
+  back: () => axe('swipe', '--start-x', '1', '--start-y', '420', '--end-x', '330', '--end-y', '420', '--duration', '0.4'),
+  /** All that has a name on the screen, whichever program shows it, in points. */
+  async screen() {
+    const all = [];
+    const read = (n) => {
+      if (Array.isArray(n)) return n.forEach(read);
+      if (!n || typeof n !== 'object') return;
+      const { x, y, width, height } = n.frame ?? {};
+      if (width) all.push({ names: [n.AXLabel, n.label, n.title, n.AXValue, n.value].filter((s) => typeof s === 'string' && s), x: x + width / 2, y: y + height / 2, width, height });
+      Object.values(n).forEach(read);
+    };
+    read(JSON.parse(await axe('describe-ui')));
+    return all;
+  },
+  async waits(names, seconds = 30) {
+    let all = [];
+    const seen = async () => (all = await this.screen().catch((e) => told(`  ${e.message.slice(0, 300)}`) ?? [])).findLast((n) => names.some((name) => n.names.some((x) => x.toLowerCase() === name.toLowerCase())));
+    return until(`${names}`, seen, seconds).catch((e) => Promise.reject(new Error(`${e.message}. On the screen: ${JSON.stringify(all.flatMap((n) => n.names)).slice(0, 1500)}`)));
+  },
+  /** Should the button have no name that can be read, it stands in this corner. */
+  async tapsOr([right, down], ...names) {
+    const place = await this.waits(names, 8).catch(async (e) => {
+      told(`  ${e.message}`);
+      const { width = 402, height = 874 } = (await this.screen().catch(() => []))[0] ?? {};
+      return { names: ['the sign in the corner'], x: width * right, y: height * down };
+    });
+    told(`  touches «${place.names[0]}» at ${Math.round(place.x)}, ${Math.round(place.y)}`);
+    await axe('tap', '-x', String(Math.round(place.x)), '-y', String(Math.round(place.y)));
+  },
 };
 const phone = { android, ios }[KIND];
 check(phone, 'Which phone? android or ios');
@@ -156,7 +191,8 @@ check(phone, 'Which phone? android or ios');
 
 mkdirSync(SHOTS, { recursive: true });
 // The log of a machine that is given up is lost; what was seen until then is written down at once.
-const told = (line) => {
+const told = (text) => {
+  const line = `${new Date().toISOString().slice(11, 19)} ${text}`;
   console.log(line);
   appendFileSync(join(SHOTS, 'steps.txt'), `${line}\n`);
 };
@@ -166,6 +202,8 @@ const shot = async (name) => writeFileSync(join(SHOTS, `${KIND}-${String(++pictu
 const steps = {
   async 'the first page opens inside the app, in a safe place'() {
     await phone.opens();
+    // The first time after it has been switched on, a phone is busy with itself.
+    await until('the page in the app', () => there, 300);
     await app('sees', { text: 'Sign in' });
     const is = await app('state');
     console.log(`  ${is.agent}\n  ${is.origin}, version ${is.version}, ${is.wide}×${is.high}`);
@@ -179,20 +217,21 @@ const steps = {
     // One after the other: the second opens only when the first has gone.
     for (const [name, path] of [['Terms of use', '/terms'], ['Personal data', '/privacy']]) {
       await app('press', { name });
-      await until(`the browser of the phone with ${path}`, () => browsed.includes(path));
+      // A new phone's browser first wants to know who uses it.
+      const asked = async () => {
+        if (browsed.includes(path)) return true;
+        if (KIND === 'android') for (const n of await screen()) if (n.names.some((x) => ['Use without an account', 'No thanks', 'Got it'].includes(x))) await adb('shell', 'input', 'tap', `${Math.round(n.x)}`, `${Math.round(n.y)}`);
+      };
+      await until(`the browser of the phone with ${path}`, asked, 60);
       if (KIND === 'android') await until('a browser over the app', async () => (await phone.front()) !== APP);
       await sleep(4000);
       await shot(`beside-the-app${path.replace('/', '-')}`);
       if (KIND === 'android') {
-        await phone.back();
-        await until('the app again', async () => (await phone.front()) === APP);
+        await phone.returns();
         continue;
       }
-      await phone.taps('Done', 'Close').catch(async (e) => {
-        told(`  the button that closes it was not found, so it is pushed away: ${e.message}`);
-        await finger('down');
-      });
-      await sleep(1500);
+      await phone.tapsOr([0.09, 0.09], 'Close', 'Done');
+      await phone.waits(['Create an account']);
     }
     await shot('beside-the-app-closed');
     await app('at', { path: '/register' });
@@ -247,28 +286,30 @@ const steps = {
   async 'the phone opens it in its own reader'() {
     await app('press', { name: 'Open' });
     if (KIND === 'ios') {
-      await phone.waits(['Done', 'Close']);
-      await sleep(1500);
+      const reader = await phone.waits(['Done', 'Close'], 40).catch((e) => told(`  ${e.message}`));
+      await sleep(2500);
       await shot('reader');
-      return void (await phone.taps('Done', 'Close'));
+      if (!reader) await phone.tapsOr([0.09, 0.09], 'Done', 'Close');
+      else await axe('tap', '-x', String(Math.round(reader.x)), '-y', String(Math.round(reader.y)));
+      return void (await phone.waits(['Download']));
     }
     // A phone without a program for such files is told so.
     const what = await Promise.any([
-      until('a reader', async () => (await phone.front()) !== APP).then(() => phone.front()),
+      until('a reader', async () => [await phone.front()].find((x) => x && x !== APP)),
       app('sees', { text: 'There is no app on this phone', ms: 20_000 }).then(() => ''),
     ]);
     await sleep(2500);
     await shot('reader');
     if (!what) return 'this phone has no reader, and the app says so';
-    console.log(`  opened by ${what}`);
-    await phone.back();
-    await until('the app again', async () => (await phone.front()) === APP);
+    told(`  opened by ${what}`);
+    await phone.returns();
   },
   async 'a copy is saved whole in a folder one chooses'() {
     await app('press', { name: 'Download' });
     await sleep(2500);
     await shot('saving');
-    await phone.taps('Save', 'Move', 'Copy', 'Add', 'Open');
+    if (KIND === 'ios') await phone.tapsOr([0.91, 0.09], 'Save', 'Move', 'Copy', 'Add');
+    else await phone.taps('Save', 'Move', 'Copy', 'Add', 'Open');
     await app('sees', { text: 'Saved' });
     const [sizes, where] = KIND === 'ios'
       ? [await say('find', `${process.env.HOME}/Library/Developer/CoreSimulator/Devices`, '-path', '*File Provider Storage*', '-name', 'Passport*.pdf', '-exec', 'stat', '-f', '%z', '{}', ';'), 'on the iPhone']
@@ -344,7 +385,7 @@ const steps = {
 
 let failed = 0;
 const names = Object.keys(steps);
-const end = Date.now() + (KIND === 'ios' ? 40 : 25) * 60_000;
+const end = Date.now() + 25 * 60_000;
 for (const [name, step] of Object.entries(steps)) {
   // A machine for this is waited for by others too: where the app does not even open, or everything takes for ever, there is nothing more to learn.
   if ((failed && name === names[1]) || Date.now() > end) {
@@ -364,6 +405,5 @@ for (const [name, step] of Object.entries(steps)) {
     await phone.opens().catch((why) => told(`  the app does not open again: ${why.message}`));
   }
 }
-if (KIND === 'ios') await finger('end').catch(() => {});
-console.log(failed ? `${failed} of ${names.length} failed` : 'all passed');
+told(failed ? `${failed} of ${names.length} failed` : 'all passed');
 process.exit(failed ? 1 : 0);

@@ -10,7 +10,8 @@ import { program as words } from '../i18n/program';
 import { Origin } from '../ui/checks';
 import { split } from '../papers/plan';
 import { DOC_ICON, DocState, useDocName } from '../ui/docs';
-import { Btn, Icon, Meter, Section } from '../ui/kit';
+import { Btn, Icon, Meter } from '../ui/kit';
+import { Part } from './part';
 
 export function Papers({ x, profile, docs, today }: { x: Found; profile: Profile; docs: DocInfo[]; today: string }) {
   const { user } = useApp();
@@ -43,7 +44,7 @@ export function Papers({ x, profile, docs, today }: { x: Found; profile: Profile
     return i.state === 'optional' || i.state === 'staff' || later ? <DocState state={i.state} direct={i.direct} {...{ later, own }} /> : null;
   };
   return (
-    <Section id="papers" title={t('papers')}>
+    <Part id="papers" title={t('papers')} brief={!p.docs.length ? t('undetermined') : student && total > 0 ? t('papers_have', { done, total }) : t('b_papers', { n: papers.size })}>
       <div className="stack">
         {!p.docs.length && <p className="pg-hint">{t('papers_unknown')}</p>}
         {student && total > 0 && (
@@ -82,6 +83,6 @@ export function Papers({ x, profile, docs, today }: { x: Found; profile: Profile
         {most && <p className="pg-rest">{!p.docs.every((d) => sameProof(d.proof, most)) && <span className="small muted">{t('papers_rest')}</span>}<Origin proof={most} sources={u.sources} /></p>}
         {student && done < total && <div><Btn kind="line" size="s" icon="upload-simple" to="/docs">{t('papers_upload')}</Btn></div>}
       </div>
-    </Section>
+    </Part>
   );
 }

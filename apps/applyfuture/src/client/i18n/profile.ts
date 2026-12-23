@@ -37,7 +37,7 @@ export const profile = dict({
   near: ['Bularga bir qadam qoldi', 'До этих остался один шаг', 'These are a step away'],
 
   // keeping
-  by_itself: ["Javoblar o'zi saqlanadi", 'Ответы сохраняются сами', 'Answers are saved as you type'],
+  by_itself: ["Javoblar o'zi saqlanadi", 'Ответы сохраняются сами', 'Answers are saved as you go'],
   not_saved: ['Saqlanmadi', 'Не сохранено', 'Not saved'],
   not_saved_text: [
     "Yozganlaringiz shu yerda turibdi, o'zi qayta yuboriladi.",
@@ -46,13 +46,13 @@ export const profile = dict({
   ],
   write_latin: ['{name} deb yozish', 'Написать {name}', 'Write {name}'],
   check_latin: ['Pasportdagi yozuv bilan solishtiring.', 'Сверьте с написанием в паспорте.', 'Compare it with the spelling in the passport.'],
-  percent: ["Foizda bu {n}%. Universitet o'zicha hisoblashi mumkin.", 'В процентах это {n}%. Университет может посчитать иначе.', 'As a percentage this is {n}%. A university may count it its own way.'],
+  percent: ['Foizda bu {n}%. Universitet boshqacha hisoblashi mumkin.', 'В процентах это {n}%. Университет может посчитать иначе.', 'That is {n}%. A university may convert it differently.'],
 
   // goals
   goals_text: ['Natijalaringiz shu javoblarga qarab saralanadi.', 'По этим ответам мы отбираем для вас программы.', 'These answers decide which programmes you see first.'],
 
   // study
-  study_text: ["Attestat yoki baholaringizni oldingizga qo'ying.", 'Положите перед собой аттестат или табель с оценками.', 'Have your school certificate or your grades at hand.'],
+  study_text: ["Attestat yoki baholaringizni oldingizga qo'ying.", 'Положите перед собой аттестат или табель с оценками.', 'Have your school certificate or your marks at hand.'],
   school_eg: ['Masalan, 17-maktab', 'Например, школа № 17', 'For example, School No. 17'],
   city_eg: ['Masalan, Samarqand', 'Например, Самарканд', 'For example, Samarkand'],
   will_finish: ['Tugatadigan yilingiz', 'Год, когда окончите', 'Year you will finish'],
@@ -81,15 +81,15 @@ export const profile = dict({
   score: ['Ball', 'Балл', 'Score'],
   range: ['{min} dan {max} gacha', 'От {min} до {max}', 'From {min} to {max}'],
   range_step: ['{min} dan {max} gacha, {step} balldan oshib boradi', 'От {min} до {max} с шагом {step}', 'From {min} to {max} in steps of {step}'],
-  test_day: ['Imtihon topshirilgan kun', 'Дата экзамена', 'Date of the exam'],
-  valid_for: ["Bu sertifikat {n} yil amal qiladi. Kunini yozmasangiz, hali kuchda ekanini bilib bo'lmaydi.", 'Этот сертификат действует {n} {n:год|года|лет}. Без даты нельзя понять, действует ли он ещё.', 'This certificate is valid for {n} {n:year|years}. Without the date nobody can tell whether it still counts.'],
+  test_day: ['Imtihon kuni', 'Дата экзамена', 'Test date'],
+  valid_for: ["Bu sertifikat {n} yil amal qiladi. Imtihon kuni yozilmasa, u hali kuchdami, bilib bo'lmaydi.", 'Этот сертификат действует {n} {n:год|года|лет}. Без даты экзамена нельзя понять, действует ли он ещё.', 'This certificate is valid for {n} {n:year|years}. Without the test date we cannot tell whether it still counts.'],
   ended_on: ["Muddati {day} kuni tugagan, shuning uchun hisobga olinmaydi.", 'Срок истёк {day}, поэтому он не учитывается.', 'It expired on {day}, so it does not count.'],
   no_end: ["Muddati yo'q", 'Бессрочный', 'Does not expire'],
   parts: ["Har bir bo'lim ballari", 'Баллы по частям', 'Scores for each part'],
   parts_n: ["{n} ta dasturda har bir bo'lim uchun eng past ball bor.", 'У {n} {n:программы|программ|программ} есть минимум по каждой части.', '{n} {n:programme has|programmes have} a minimum for each part.'],
   parts_hint: ["Ayrim dasturlar har bir bo'lim balliga ham qaraydi. Ular natijangizda yozilgan.", 'Некоторые программы смотрят и на баллы по частям. Они указаны в вашем результате.', 'Some programmes also look at each part. You find them on your score report.'],
   part_wrong: ["Bu bo'limda bunday ball bo'lmaydi: 0 dan {max} gacha.", 'В этой части такого балла нет: от 0 до {max}.', 'This part has no such score: from 0 to {max}.'],
-  tell_day: ['Imtihon kunini yozing', 'Укажите дату экзамена', 'Add the date of the exam'],
+  tell_day: ['Imtihon kunini yozing', 'Укажите дату экзамена', 'Add the test date'],
   tell_parts: ["Bo'limlar ballini yozing: {n} ta dastur so'raydi", 'Укажите баллы по частям: их {n:просит|просят|просят} {n} {n:программа|программы|программ}', 'Add the scores for each part: {n} {n:programme asks|programmes ask} for them'],
   number: ['Sertifikat raqami', 'Номер сертификата', 'Certificate number'],
   valid_until: ['{day}gacha amal qiladi', 'Действует до {day}', 'Valid until {day}'],

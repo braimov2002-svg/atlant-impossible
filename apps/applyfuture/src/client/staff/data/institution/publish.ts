@@ -29,7 +29,7 @@ export function usePublishing() {
         toast(errorText(e), { tone: 'bad' });
       }
       // Also when it failed: perhaps only the answer did not arrive.
-      settle();
+      await settle();
     });
   const publish = async () => {
     const today = tashkentToday();

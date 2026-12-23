@@ -59,7 +59,7 @@ export default function Settings() {
             {desktop
               ? <Row to={outdated() ? '/install' : undefined} title={t('version')} sub={outdated() ? t('newer', { v: desktop.version, next: NEWEST }) : t('newest', { v: desktop.version })} />
               : phone
-              ? <Row to={renewable(versions) ? '/install' : undefined} title={t('version_app')} sub={renewable(versions) ? t('newer', { v: phone.version, next: versions!.newest }) : t('newest', { v: phone.version })} />
+              ? <Row to={renewable(versions) ? '/install' : undefined} title={t('version')} sub={renewable(versions) ? t('newer', { v: phone.version, next: versions!.newest }) : t('newest', { v: phone.version })} />
               : <Row to="/install" title={t('install')} sub={t('install_sub')} />}
             <Row to="/privacy" title={t('privacy')} sub={t('privacy_sub')} />
             {student && <Row onClick={() => void take.run(() => takeAll((...x) => setAt(x)))} title={t('mine')} sub={take.busy && at ? t('mine_busy', { n: at[0], total: at[1] }) : t('mine_sub')} end={take.busy && <Spinner />} />}

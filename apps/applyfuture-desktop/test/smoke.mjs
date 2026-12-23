@@ -6,14 +6,15 @@ import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { pdf } from '../../applyfuture/scripts/people.mjs';
 import { SECURITY } from '../../applyfuture/src/server/headers.ts';
 
 const require = createRequire(import.meta.url);
 const { _electron } = require('playwright');
-const root = fileURLToPath(new URL('..', import.meta.url));
+// Without a stroke at its end: on Windows "…\" would swallow the quotation mark.
+const root = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const home = mkdtempSync(join(tmpdir(), 'apply-desktop-'));
 
 // The site's real rules for its pages, and a paper to look at.
@@ -203,5 +204,5 @@ try {
   await app.close().catch(() => {});
   site.closeAllConnections();
   site.close();
-  rmSync(home, { recursive: true, force: true });
+  rmSync(home, { recursive: true, force: true, maxRetries: 20, retryDelay: 250 }); // Windows holds the files a little longer
 }

@@ -204,10 +204,11 @@ export interface DataCountry {
   state: 'soon' | 'open' | 'hidden';
   /** The official list of recognised institutions, and how many are on it. */
   list: { name: string; url: string; count: number | null; at: string | null };
-  /** Entered here, whatever their state / published / really seen by students. */
+  /** Entered here, whatever their state / published / really seen by students / with everything compared, only not published yet. */
   institutions: number;
   published: number;
   active: number;
+  ready: number;
   /** Programmes entered, and those whose own row a moderator has confirmed. */
   programs: number;
   confirmed: number;
@@ -232,6 +233,8 @@ export interface DataPlace {
   state: 'draft' | 'published' | 'hidden';
   /** Students see it: published, its country open, its recognition confirmed and not run out. */
   active: boolean;
+  /** Its recognition is confirmed and has not run out: without it nothing can be published. */
+  recognised: boolean;
   programs: number;
   confirmed: number;
   /** Rows of facts: that wait / that are confirmed or known not to be said / that are out of date or will be within a month. */
@@ -308,9 +311,9 @@ export interface FactsDone {
   done: number;
   /**
    * changed – somebody was quicker; not_opened – I have not opened its source within the last day; source – none is named, or it is
-   * nobody's official page; wrong – something in the row cannot be as it is; gone – it is not there any more.
+   * nobody's official page; register – that a place is recognised is only taken from a register; wrong – something in the row cannot be as it is; gone – it is not there any more.
    */
-  refused: { table: FactTable; id: number; why: 'changed' | 'not_opened' | 'source' | 'wrong' | 'gone' }[];
+  refused: { table: FactTable; id: number; why: 'changed' | 'not_opened' | 'source' | 'register' | 'wrong' | 'gone' }[];
 }
 /** GET /data/queue?kind=drafts|old&country= → { groups }: what waits, by the page it is to be compared with; of twenty institutions at a time, those with the oldest checks first. */
 export interface DataGroup {
@@ -525,7 +528,7 @@ export interface AppDetail extends AppRow {
 export interface Export {
   profile: Profile;
   documents: { id: number; name: string }[];
-  applications: { steps: { status: Status | null; note: string }[] }[];
+  applications: { id: number; papers: { key: string; document_id: number; replaced_at: string | null }[]; steps: { status: Status | null; note: string }[] }[];
   letters: Omit<Letter, 'suggested' | 'handled'>[];
   notifications: { title: string; text: string }[];
   [part: string]: unknown;

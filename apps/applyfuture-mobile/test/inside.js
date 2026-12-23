@@ -22,6 +22,28 @@
   const named = (name, kinds) =>
     [...document.querySelectorAll(kinds)].filter((el) => el.getClientRects().length && !el.closest('[inert]') && (words(el) === name || words(el).startsWith(`${name} `))).at(-1);
   const CLICKS = 'a[href], button, [role=button], [role=tab], label, summary';
+  /** A real document of exactly this many bytes: the phone's own reader is to open it. */
+  const paper = (size) => {
+    const page = 'BT /F1 24 Tf 40 110 Td (A document for trying out) Tj ET';
+    const made = (fill) => {
+      let out = '%PDF-1.4\n';
+      const starts = [
+        '<</Type/Catalog/Pages 2 0 R>>', '<</Type/Pages/Kids[3 0 R]/Count 1>>',
+        '<</Type/Page/Parent 2 0 R/MediaBox[0 0 400 240]/Contents 4 0 R/Resources<</Font<</F1 5 0 R>>>>>>',
+        `<</Length ${page.length}>>\nstream\n${page}\nendstream`, '<</Type/Font/Subtype/Type1/BaseFont/Helvetica>>',
+        `<</Length ${fill}>>\nstream\n${'x'.repeat(fill)}\nendstream`,
+      ].map((object, i) => {
+        const at = out.length;
+        out += `${i + 1} 0 obj\n${object}\nendobj\n`;
+        return `${String(at).padStart(10, '0')} 00000 n \n`;
+      });
+      return `${out}xref\n0 7\n0000000000 65535 f \n${starts.join('')}trailer\n<</Size 7/Root 1 0 R>>\nstartxref\n${out.length}\n%%EOF`;
+    };
+    for (let fill = 2 * size - made(size).length; ; fill--) {
+      const all = made(fill);
+      if (all.length <= size) return all.padEnd(size, '\n');
+    }
+  };
 
   const can = {
     async state() {
@@ -69,9 +91,8 @@
     /** What the phone's own list of files would give: lists are not for trying out. */
     async pick({ name, type, size }) {
       const input = await until('A place for files', () => [...document.querySelectorAll('input[type=file]')].at(-1));
-      const head = '%PDF-1.4\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj 2 0 obj<</Type/Pages/Kids[3 0 R]/Count 1>>endobj 3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 300 200]>>endobj\n%';
       const list = new DataTransfer();
-      list.items.add(new File([head, 'x'.repeat(size - head.length - 14), '\n%%EOF trailer'], name, { type }));
+      list.items.add(new File([paper(size)], name, { type }));
       input.files = list.files;
       input.dispatchEvent(new Event('change', { bubbles: true }));
       return true;
@@ -82,7 +103,11 @@
     for (;;) {
       try {
         const job = await (await fetch(`${desk}/next`)).json();
-        if (!job.do) continue;
+        // Asking without a pause keeps a slow phone from doing anything else.
+        if (!job.do) {
+          await sleep(200);
+          continue;
+        }
         const answer = await Promise.resolve().then(() => can[job.do](job)).then((value) => ({ value }), (e) => ({ error: String(e?.message ?? e) }));
         await fetch(`${desk}/done`, { method: 'POST', body: JSON.stringify({ id: job.id, ...answer }) });
       } catch {

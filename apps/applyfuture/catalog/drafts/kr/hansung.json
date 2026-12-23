@@ -229,7 +229,7 @@
         {
           "kind": "interview",
           "note": {
-            "en": "On Zoom, if your papers pass. For June it is between 5 and 19 March, for September between 4 and 18 June, for December between 3 and 24 September.",
+            "en": "On Zoom, if your documents pass. For June it is between 5 and 19 March, for September between 4 and 18 June, for December between 3 and 24 September.",
             "uz": "Hujjatlaringiz o'tsa, Zoom orqali. Iyun uchun 5–19-mart, sentabr uchun 4–18-iyun, dekabr uchun 3–24-sentabr oralig'ida.",
             "ru": "В Zoom, если документы прошли проверку. Для июня – с 5 по 19 марта, для сентября – с 4 по 18 июня, для декабря – с 3 по 24 сентября."
           },
@@ -264,7 +264,7 @@
         {
           "kind": "none",
           "note": {
-            "en": "The course has six levels. A test before you travel decides about your class.",
+            "en": "The course has six levels. A test before you travel decides which class you join.",
             "uz": "Kursda olti daraja bor. Guruhingiz yo'lga chiqishdan oldingi testga qarab belgilanadi.",
             "ru": "В курсе шесть уровней. Группу определяют по тесту ещё до приезда."
           },
@@ -366,7 +366,7 @@
           "type": "application_form",
           "original": "after",
           "note": {
-            "en": "The form is at the end of the guide. Tick four terms and sign it by hand. Scans of all papers go into the online system first.",
+            "en": "The form is at the end of the guide. Tick four terms and sign it by hand. Scans of all documents go into the online system first.",
             "uz": "Shakl qo'llanmaning oxirida. To'rt mavsumni belgilang va o'z qo'lingiz bilan imzolang. Avval hamma hujjatlarning skani onlayn tizimga yuklanadi.",
             "ru": "Форма – в конце руководства. Отметьте четыре семестра и подпишите от руки. Сначала сканы всех документов загружают в онлайн-систему."
           },
@@ -444,7 +444,7 @@
           ],
           "original": "after",
           "note": {
-            "en": "A family relation certificate will do too. If your parents are divorced or one of them has died, add the paper about that.",
+            "en": "A family relation certificate will do too. If your parents are divorced or one of them has died, add the document about that.",
             "uz": "Oila tarkibi haqidagi ma'lumotnoma ham o'tadi. Ota-onangiz ajrashgan yoki biri vafot etgan bo'lsa, shu haqdagi hujjatni ham qo'shing.",
             "ru": "Подойдёт и справка о составе семьи. Если родители в разводе или один из них умер, приложите документ об этом."
           },
@@ -469,7 +469,7 @@
           ],
           "original": "after",
           "note": {
-            "en": "With the post, the time worked there and the monthly pay. Parents who run a business send its registration and photos of the place; a paper the family wrote itself is not accepted.",
+            "en": "With the post, the time worked there and the monthly pay. Parents who run a business send its registration and photos of the place; a document the family wrote itself is not accepted.",
             "uz": "Lavozimi, ish davri va oylik maoshi ko'rsatilgan bo'lsin. O'z biznesi bor ota-onalar uning ro'yxatdan o'tganlik guvohnomasi va ish joyi suratlarini beradi; oilaning o'zi yozgan qog'oz o'tmaydi.",
             "ru": "С должностью, сроком работы и месячной зарплатой. Если у родителей своё дело – его регистрация и фото места; бумаги, написанные самой семьёй, не принимают."
           },
@@ -493,7 +493,7 @@
           "required": false,
           "original": "after",
           "note": {
-            "en": "Only if you have finished a Korean course or studied in Korea before: the papers about it are then a must.",
+            "en": "Only if you have finished a Korean course or studied in Korea before: the documents about it are then a must.",
             "uz": "Faqat ilgari koreys tili kursini tugatgan yoki Koreyada o'qigan bo'lsangiz: shu haqdagi hujjatlar shart.",
             "ru": "Только если вы уже окончили курс корейского или учились в Корее: тогда документы об этом обязательны."
           },
@@ -602,7 +602,7 @@
           "parents": true,
           "term": "2027-03",
           "note": {
-            "en": "Nor can you apply this way if one of your parents is now married to a Korean citizen, or if you have no citizenship at all. Whoever has changed citizenship must have done so, together with the parents, before high school.",
+            "en": "Nor can you apply this way if one of your parents is now married to a Korean citizen, or if you have no citizenship at all. If you have changed citizenship, you must have done so, together with your parents, before high school.",
             "uz": "Ota-onangizdan biri hozir Koreya fuqarosi bilan turmush qurgan bo'lsa yoki sizda umuman fuqarolik bo'lmasa ham, bu yo'l bilan topshirib bo'lmaydi. Fuqaroligini o'zgartirganlar buni ota-onasi bilan birga yuqori sinflarga (high school) o'tishdan oldin qilgan bo'lishi kerak.",
             "ru": "Нельзя подать заявку этим путём и тогда, когда один из родителей сейчас в браке с гражданином Кореи или когда у вас нет никакого гражданства. Кто сменил гражданство, должен был сделать это вместе с родителями до старших классов (high school)."
           },
@@ -638,7 +638,7 @@
           "currency": "KRW",
           "term": "2027-03",
           "note": {
-            "en": "Asked for only after admission. Without the original certificate from the bank you get no papers for the visa.",
+            "en": "Asked for only after admission. Without the original certificate from the bank you get no documents for the visa.",
             "uz": "Faqat qabul qilingandan keyin so'raladi. Bank ma'lumotnomasining asl nusxasisiz viza uchun hujjatlar berilmaydi.",
             "ru": "Просят только после зачисления. Без оригинала справки из банка документы для визы не выдадут."
           },
@@ -734,7 +734,7 @@
           "min_total": 3,
           "term": "2027-03",
           "note": {
-            "en": "Only a course at a four-year university with the IEQAS certificate of the Korean Ministry of Education. You must have finished the level before you apply; the paper shows the level, your attendance and your marks.",
+            "en": "Only a course at a four-year university with the IEQAS certificate of the Korean Ministry of Education. You must have finished the level before you apply; the document shows the level, your attendance and your marks.",
             "uz": "Faqat Koreya Ta'lim vazirligining IEQAS sertifikatiga ega to'rt yillik universitet qoshidagi kurs. Daraja ariza topshirishdan oldin tugatilgan bo'lishi kerak; hujjatda daraja, davomat va baholar ko'rsatiladi.",
             "ru": "Только курс при четырёхлетнем вузе с сертификатом IEQAS Министерства образования Кореи. Уровень нужно окончить до подачи заявки; в документе указывают уровень, посещаемость и оценки."
           },
@@ -849,7 +849,7 @@
           "year": 2026,
           "note": {
             "en": "Only if you take the university's own Korean test instead of TOPIK. It is like TOPIK II and is held in Seoul (price of the first half of 2026).",
-            "uz": "Faqat TOPIK o'rniga universitetning o'z koreys tili imtihonini topshirsangiz. U TOPIK II ga o'xshaydi, Seulda o'tadi (2026-yil birinchi yarmi narxi).",
+            "uz": "Faqat TOPIK o'rniga universitetning o'z koreys tili imtihonini topshirsangiz. U TOPIK IIga o'xshaydi, Seulda o'tadi (2026-yil birinchi yarmi narxi).",
             "ru": "Только если вместо TOPIK вы сдаёте собственный экзамен вуза по корейскому. Он похож на TOPIK II и проходит в Сеуле (цена первой половины 2026 года)."
           },
           "source": "own-test",
@@ -891,7 +891,7 @@
         },
         {
           "name": {
-            "en": "Later, for good grades and TOPIK: 10% to 100% off",
+            "en": "Later, for good marks and TOPIK: 10% to 100% off",
             "uz": "Keyinroq, yaxshi baholar va TOPIK uchun: 10–100% chegirma",
             "ru": "Потом, за хорошие оценки и TOPIK: скидка 10–100%"
           },
@@ -912,7 +912,7 @@
           "original": "yes",
           "term": "2027-03",
           "note": {
-            "en": "Filled in on Uway Apply and printed, together with the university's Form 1. All papers must have arrived by the last day, the postmark does not count: Room 303, Uchon Hall, Hansung University, 116 Samseongyo-ro 16-gil, Seongbuk-gu, Seoul 02876.",
+            "en": "Filled in on Uway Apply and printed, together with the university's Form 1. All documents must have arrived by the last day, the postmark does not count: Room 303, Uchon Hall, Hansung University, 116 Samseongyo-ro 16-gil, Seongbuk-gu, Seoul 02876.",
             "uz": "Uway Applyda to'ldirilib, chop etiladi, universitetning 1-shakli bilan birga. Hamma hujjatlar oxirgi kungacha yetib borishi kerak, pochta muhri sanasi hisobga olinmaydi: Room 303, Uchon Hall, Hansung University, 116 Samseongyo-ro 16-gil, Seongbuk-gu, Seoul 02876.",
             "ru": "Заполняется на Uway Apply и распечатывается, вместе с формой 1 вуза. Все документы должны прийти до последнего дня, дата на штемпеле не считается: Room 303, Uchon Hall, Hansung University, 116 Samseongyo-ro 16-gil, Seongbuk-gu, Seoul 02876."
           },
@@ -929,7 +929,7 @@
           "original": "yes",
           "term": "2027-03",
           "note": {
-            "en": "Not older than three months on the last day for papers, or issued outside Korea when you finished school. If you are still at school, a certificate that you are about to finish; the final one is needed before you get the papers for the visa.",
+            "en": "Not older than three months on the last day for documents, or issued outside Korea when you finished school. If you are still at school, a certificate that you are about to finish; the final one is needed before you get the documents for the visa.",
             "uz": "Hujjat topshirishning oxirgi kunida uch oydan eski bo'lmasin; Koreyadan tashqarida maktabni bitirganda berilgani ham o'tadi. Hali maktabda o'qiyotgan bo'lsangiz, bitirish arafasida ekaningiz haqidagi ma'lumotnoma; viza hujjatlarini olish uchun esa yakuniy attestat kerak.",
             "ru": "На последний день приёма документов не старше трёх месяцев; подойдёт и выданный за пределами Кореи при окончании школы. Если вы ещё учитесь в школе – справка о предстоящем окончании; чтобы получить документы для визы, нужен уже аттестат."
           },
@@ -946,7 +946,7 @@
           "original": "yes",
           "term": "2027-03",
           "note": {
-            "en": "The marks of all years with the average and the grading scale, and the school's address, phone and fax. No paper is given back: one that is issued only once you show at the university yourself and leave a copy.",
+            "en": "The marks of all years with the average and the grading scale, and the school's address, phone and fax. No document is given back: one that is issued only once you show at the university yourself and leave a copy.",
             "uz": "Barcha yillardagi baholar, o'rtacha ball va baholash shkalasi bilan; maktabning manzili, telefoni va faksini ham yozing. Hujjatlar qaytarilmaydi: faqat bir marta beriladigan hujjatning aslini universitetga o'zingiz olib borib ko'rsatasiz, nusxasini esa qoldirasiz.",
             "ru": "Оценки за все годы, со средним баллом и шкалой оценок; укажите и адрес, телефон и факс школы. Документы не возвращают: если документ выдают только один раз, вы сами показываете оригинал в вузе и оставляете копию."
           },
@@ -958,7 +958,7 @@
           "original": "yes",
           "term": "2027-03",
           "note": {
-            "en": "TOPIK or the paper about one of the other ways, for example the university's own test. It must be valid until 31 March 2027.",
+            "en": "TOPIK or the document about one of the other ways, for example the university's own test. It must be valid until 31 March 2027.",
             "uz": "TOPIK yoki boshqa yo'llardan biri haqidagi hujjat, masalan universitetning o'z imtihoni natijasi. 2027-yil 31-martgacha amal qilishi kerak.",
             "ru": "TOPIK или документ об одном из других путей, например результат собственного экзамена вуза. Должен действовать до 31 марта 2027 года."
           },
@@ -971,7 +971,7 @@
           "source": "ug",
           "quote": "Applicant’s Passport O O • Copy of the applicant’s passport. … If different names are used among the submitted documents, proper documents issued by the legal … authorities in the applicant’s home country must also be submitted to prove all the names refer to the same",
           "note": {
-            "en": "If your name is written differently in other papers, add an official paper from your country which says that it is the same person.",
+            "en": "If your name is written differently in other documents, add an official document from your country which says that it is the same person.",
             "uz": "Boshqa hujjatlarda ismingiz boshqacha yozilgan bo'lsa, bu bir odam ekanini tasdiqlaydigan, o'z davlatingiz bergan rasmiy hujjatni ham qo'shing.",
             "ru": "Если в других документах имя написано иначе, приложите официальную бумагу вашей страны о том, что это один и тот же человек."
           }
@@ -980,7 +980,7 @@
           "type": "parents_passport",
           "term": "2027-03",
           "note": {
-            "en": "Of both parents; another official paper that shows their citizenship will do too.",
+            "en": "Of both parents; another official document that shows their citizenship will do too.",
             "uz": "Ikkala ota-onaniki; fuqaroligini ko'rsatadigan boshqa rasmiy hujjat ham o'tadi.",
             "ru": "Обоих родителей; подойдёт и другой официальный документ, где указано их гражданство."
           },
@@ -996,7 +996,7 @@
           "original": "yes",
           "term": "2027-03",
           "note": {
-            "en": "Official papers that show who your parents are, not older than three months on the last day for papers. The guide does not name one for Uzbekistan; for the language course the same office takes the birth certificate.",
+            "en": "Official documents that show who your parents are, not older than three months on the last day for documents. The guide does not name one for Uzbekistan; for the language course the same office takes the birth certificate.",
             "uz": "Ota-onangiz kimligini ko'rsatadigan rasmiy hujjat, topshirishning oxirgi kunida uch oydan eski bo'lmasin. O'zbekiston uchun qaysi biri kerakligi qo'llanmada aytilmagan; til kursi uchun shu bo'lim tug'ilganlik guvohnomasini qabul qiladi.",
             "ru": "Официальный документ, из которого видно, кто ваши родители, на последний день приёма документов не старше трёх месяцев. Какой именно нужен из Узбекистана, руководство не говорит; для языкового курса тот же отдел принимает свидетельство о рождении."
           },
@@ -1008,7 +1008,7 @@
           "original": "yes",
           "term": "2027-03",
           "note": {
-            "en": "Form 2 of the university: you allow it to check your school papers.",
+            "en": "Form 2 of the university: you allow it to check your school documents.",
             "uz": "Universitetning 2-shakli: maktab hujjatlaringizni tekshirishga rozilik.",
             "ru": "Форма 2 вуза: согласие на проверку ваших школьных документов."
           },
@@ -1139,7 +1139,7 @@
           "parents": true,
           "term": "2027-03",
           "note": {
-            "en": "Nor can you apply this way if one of your parents is now married to a Korean citizen, or if you have no citizenship at all. Whoever has changed citizenship must have done so, together with the parents, before high school.",
+            "en": "Nor can you apply this way if one of your parents is now married to a Korean citizen, or if you have no citizenship at all. If you have changed citizenship, you must have done so, together with your parents, before high school.",
             "uz": "Ota-onangizdan biri hozir Koreya fuqarosi bilan turmush qurgan bo'lsa yoki sizda umuman fuqarolik bo'lmasa ham, bu yo'l bilan topshirib bo'lmaydi. Fuqaroligini o'zgartirganlar buni ota-onasi bilan birga yuqori sinflarga (high school) o'tishdan oldin qilgan bo'lishi kerak.",
             "ru": "Нельзя подать заявку этим путём и тогда, когда один из родителей сейчас в браке с гражданином Кореи или когда у вас нет никакого гражданства. Кто сменил гражданство, должен был сделать это вместе с родителями до старших классов (high school)."
           },
@@ -1175,7 +1175,7 @@
           "currency": "KRW",
           "term": "2027-03",
           "note": {
-            "en": "Asked for only after admission. Without the original certificate from the bank you get no papers for the visa.",
+            "en": "Asked for only after admission. Without the original certificate from the bank you get no documents for the visa.",
             "uz": "Faqat qabul qilingandan keyin so'raladi. Bank ma'lumotnomasining asl nusxasisiz viza uchun hujjatlar berilmaydi.",
             "ru": "Просят только после зачисления. Без оригинала справки из банка документы для визы не выдадут."
           },
@@ -1271,7 +1271,7 @@
           "min_total": 3,
           "term": "2027-03",
           "note": {
-            "en": "Only a course at a four-year university with the IEQAS certificate of the Korean Ministry of Education. You must have finished the level before you apply; the paper shows the level, your attendance and your marks.",
+            "en": "Only a course at a four-year university with the IEQAS certificate of the Korean Ministry of Education. You must have finished the level before you apply; the document shows the level, your attendance and your marks.",
             "uz": "Faqat Koreya Ta'lim vazirligining IEQAS sertifikatiga ega to'rt yillik universitet qoshidagi kurs. Daraja ariza topshirishdan oldin tugatilgan bo'lishi kerak; hujjatda daraja, davomat va baholar ko'rsatiladi.",
             "ru": "Только курс при четырёхлетнем вузе с сертификатом IEQAS Министерства образования Кореи. Уровень нужно окончить до подачи заявки; в документе указывают уровень, посещаемость и оценки."
           },
@@ -1386,7 +1386,7 @@
           "year": 2026,
           "note": {
             "en": "Only if you take the university's own Korean test instead of TOPIK. It is like TOPIK II and is held in Seoul (price of the first half of 2026).",
-            "uz": "Faqat TOPIK o'rniga universitetning o'z koreys tili imtihonini topshirsangiz. U TOPIK II ga o'xshaydi, Seulda o'tadi (2026-yil birinchi yarmi narxi).",
+            "uz": "Faqat TOPIK o'rniga universitetning o'z koreys tili imtihonini topshirsangiz. U TOPIK IIga o'xshaydi, Seulda o'tadi (2026-yil birinchi yarmi narxi).",
             "ru": "Только если вместо TOPIK вы сдаёте собственный экзамен вуза по корейскому. Он похож на TOPIK II и проходит в Сеуле (цена первой половины 2026 года)."
           },
           "source": "own-test",
@@ -1428,7 +1428,7 @@
         },
         {
           "name": {
-            "en": "Later, for good grades and TOPIK: 10% to 100% off",
+            "en": "Later, for good marks and TOPIK: 10% to 100% off",
             "uz": "Keyinroq, yaxshi baholar va TOPIK uchun: 10–100% chegirma",
             "ru": "Потом, за хорошие оценки и TOPIK: скидка 10–100%"
           },
@@ -1449,7 +1449,7 @@
           "original": "yes",
           "term": "2027-03",
           "note": {
-            "en": "Filled in on Uway Apply and printed, together with the university's Form 1. All papers must have arrived by the last day, the postmark does not count: Room 303, Uchon Hall, Hansung University, 116 Samseongyo-ro 16-gil, Seongbuk-gu, Seoul 02876.",
+            "en": "Filled in on Uway Apply and printed, together with the university's Form 1. All documents must have arrived by the last day, the postmark does not count: Room 303, Uchon Hall, Hansung University, 116 Samseongyo-ro 16-gil, Seongbuk-gu, Seoul 02876.",
             "uz": "Uway Applyda to'ldirilib, chop etiladi, universitetning 1-shakli bilan birga. Hamma hujjatlar oxirgi kungacha yetib borishi kerak, pochta muhri sanasi hisobga olinmaydi: Room 303, Uchon Hall, Hansung University, 116 Samseongyo-ro 16-gil, Seongbuk-gu, Seoul 02876.",
             "ru": "Заполняется на Uway Apply и распечатывается, вместе с формой 1 вуза. Все документы должны прийти до последнего дня, дата на штемпеле не считается: Room 303, Uchon Hall, Hansung University, 116 Samseongyo-ro 16-gil, Seongbuk-gu, Seoul 02876."
           },
@@ -1466,7 +1466,7 @@
           "original": "yes",
           "term": "2027-03",
           "note": {
-            "en": "Not older than three months on the last day for papers, or issued outside Korea when you finished school. If you are still at school, a certificate that you are about to finish; the final one is needed before you get the papers for the visa.",
+            "en": "Not older than three months on the last day for documents, or issued outside Korea when you finished school. If you are still at school, a certificate that you are about to finish; the final one is needed before you get the documents for the visa.",
             "uz": "Hujjat topshirishning oxirgi kunida uch oydan eski bo'lmasin; Koreyadan tashqarida maktabni bitirganda berilgani ham o'tadi. Hali maktabda o'qiyotgan bo'lsangiz, bitirish arafasida ekaningiz haqidagi ma'lumotnoma; viza hujjatlarini olish uchun esa yakuniy attestat kerak.",
             "ru": "На последний день приёма документов не старше трёх месяцев; подойдёт и выданный за пределами Кореи при окончании школы. Если вы ещё учитесь в школе – справка о предстоящем окончании; чтобы получить документы для визы, нужен уже аттестат."
           },
@@ -1483,7 +1483,7 @@
           "original": "yes",
           "term": "2027-03",
           "note": {
-            "en": "The marks of all years with the average and the grading scale, and the school's address, phone and fax. No paper is given back: one that is issued only once you show at the university yourself and leave a copy.",
+            "en": "The marks of all years with the average and the grading scale, and the school's address, phone and fax. No document is given back: one that is issued only once you show at the university yourself and leave a copy.",
             "uz": "Barcha yillardagi baholar, o'rtacha ball va baholash shkalasi bilan; maktabning manzili, telefoni va faksini ham yozing. Hujjatlar qaytarilmaydi: faqat bir marta beriladigan hujjatning aslini universitetga o'zingiz olib borib ko'rsatasiz, nusxasini esa qoldirasiz.",
             "ru": "Оценки за все годы, со средним баллом и шкалой оценок; укажите и адрес, телефон и факс школы. Документы не возвращают: если документ выдают только один раз, вы сами показываете оригинал в вузе и оставляете копию."
           },
@@ -1495,7 +1495,7 @@
           "original": "yes",
           "term": "2027-03",
           "note": {
-            "en": "TOPIK or the paper about one of the other ways, for example the university's own test. It must be valid until 31 March 2027.",
+            "en": "TOPIK or the document about one of the other ways, for example the university's own test. It must be valid until 31 March 2027.",
             "uz": "TOPIK yoki boshqa yo'llardan biri haqidagi hujjat, masalan universitetning o'z imtihoni natijasi. 2027-yil 31-martgacha amal qilishi kerak.",
             "ru": "TOPIK или документ об одном из других путей, например результат собственного экзамена вуза. Должен действовать до 31 марта 2027 года."
           },
@@ -1508,7 +1508,7 @@
           "source": "ug",
           "quote": "Applicant’s Passport O O • Copy of the applicant’s passport. … If different names are used among the submitted documents, proper documents issued by the legal … authorities in the applicant’s home country must also be submitted to prove all the names refer to the same",
           "note": {
-            "en": "If your name is written differently in other papers, add an official paper from your country which says that it is the same person.",
+            "en": "If your name is written differently in other documents, add an official document from your country which says that it is the same person.",
             "uz": "Boshqa hujjatlarda ismingiz boshqacha yozilgan bo'lsa, bu bir odam ekanini tasdiqlaydigan, o'z davlatingiz bergan rasmiy hujjatni ham qo'shing.",
             "ru": "Если в других документах имя написано иначе, приложите официальную бумагу вашей страны о том, что это один и тот же человек."
           }
@@ -1517,7 +1517,7 @@
           "type": "parents_passport",
           "term": "2027-03",
           "note": {
-            "en": "Of both parents; another official paper that shows their citizenship will do too.",
+            "en": "Of both parents; another official document that shows their citizenship will do too.",
             "uz": "Ikkala ota-onaniki; fuqaroligini ko'rsatadigan boshqa rasmiy hujjat ham o'tadi.",
             "ru": "Обоих родителей; подойдёт и другой официальный документ, где указано их гражданство."
           },
@@ -1533,7 +1533,7 @@
           "original": "yes",
           "term": "2027-03",
           "note": {
-            "en": "Official papers that show who your parents are, not older than three months on the last day for papers. The guide does not name one for Uzbekistan; for the language course the same office takes the birth certificate.",
+            "en": "Official documents that show who your parents are, not older than three months on the last day for documents. The guide does not name one for Uzbekistan; for the language course the same office takes the birth certificate.",
             "uz": "Ota-onangiz kimligini ko'rsatadigan rasmiy hujjat, topshirishning oxirgi kunida uch oydan eski bo'lmasin. O'zbekiston uchun qaysi biri kerakligi qo'llanmada aytilmagan; til kursi uchun shu bo'lim tug'ilganlik guvohnomasini qabul qiladi.",
             "ru": "Официальный документ, из которого видно, кто ваши родители, на последний день приёма документов не старше трёх месяцев. Какой именно нужен из Узбекистана, руководство не говорит; для языкового курса тот же отдел принимает свидетельство о рождении."
           },
@@ -1545,7 +1545,7 @@
           "original": "yes",
           "term": "2027-03",
           "note": {
-            "en": "Form 2 of the university: you allow it to check your school papers.",
+            "en": "Form 2 of the university: you allow it to check your school documents.",
             "uz": "Universitetning 2-shakli: maktab hujjatlaringizni tekshirishga rozilik.",
             "ru": "Форма 2 вуза: согласие на проверку ваших школьных документов."
           },
@@ -1675,7 +1675,7 @@
           "parents": true,
           "term": "2027-03",
           "note": {
-            "en": "Nor can you apply this way if one of your parents is now married to a Korean citizen, or if you have no citizenship at all. Whoever has changed citizenship must have done so, together with the parents, before high school.",
+            "en": "Nor can you apply this way if one of your parents is now married to a Korean citizen, or if you have no citizenship at all. If you have changed citizenship, you must have done so, together with your parents, before high school.",
             "uz": "Ota-onangizdan biri hozir Koreya fuqarosi bilan turmush qurgan bo'lsa yoki sizda umuman fuqarolik bo'lmasa ham, bu yo'l bilan topshirib bo'lmaydi. Fuqaroligini o'zgartirganlar buni ota-onasi bilan birga yuqori sinflarga (high school) o'tishdan oldin qilgan bo'lishi kerak.",
             "ru": "Нельзя подать заявку этим путём и тогда, когда один из родителей сейчас в браке с гражданином Кореи или когда у вас нет никакого гражданства. Кто сменил гражданство, должен был сделать это вместе с родителями до старших классов (high school)."
           },
@@ -1711,7 +1711,7 @@
           "currency": "KRW",
           "term": "2027-03",
           "note": {
-            "en": "Asked for only after admission. Without the original certificate from the bank you get no papers for the visa.",
+            "en": "Asked for only after admission. Without the original certificate from the bank you get no documents for the visa.",
             "uz": "Faqat qabul qilingandan keyin so'raladi. Bank ma'lumotnomasining asl nusxasisiz viza uchun hujjatlar berilmaydi.",
             "ru": "Просят только после зачисления. Без оригинала справки из банка документы для визы не выдадут."
           },
@@ -1859,7 +1859,7 @@
         },
         {
           "name": {
-            "en": "Later, for good grades: 30% to 50% off",
+            "en": "Later, for good marks: 30% to 50% off",
             "uz": "Keyinroq, yaxshi baholar uchun: 30–50% chegirma",
             "ru": "Потом, за хорошие оценки: скидка 30–50%"
           },
@@ -1880,7 +1880,7 @@
           "original": "yes",
           "term": "2027-03",
           "note": {
-            "en": "Filled in on Uway Apply and printed, together with the university's Form 1. All papers must have arrived by the last day, the postmark does not count: Room 303, Uchon Hall, Hansung University, 116 Samseongyo-ro 16-gil, Seongbuk-gu, Seoul 02876.",
+            "en": "Filled in on Uway Apply and printed, together with the university's Form 1. All documents must have arrived by the last day, the postmark does not count: Room 303, Uchon Hall, Hansung University, 116 Samseongyo-ro 16-gil, Seongbuk-gu, Seoul 02876.",
             "uz": "Uway Applyda to'ldirilib, chop etiladi, universitetning 1-shakli bilan birga. Hamma hujjatlar oxirgi kungacha yetib borishi kerak, pochta muhri sanasi hisobga olinmaydi: Room 303, Uchon Hall, Hansung University, 116 Samseongyo-ro 16-gil, Seongbuk-gu, Seoul 02876.",
             "ru": "Заполняется на Uway Apply и распечатывается, вместе с формой 1 вуза. Все документы должны прийти до последнего дня, дата на штемпеле не считается: Room 303, Uchon Hall, Hansung University, 116 Samseongyo-ro 16-gil, Seongbuk-gu, Seoul 02876."
           },
@@ -1897,7 +1897,7 @@
           "original": "yes",
           "term": "2027-03",
           "note": {
-            "en": "Not older than three months on the last day for papers, or issued outside Korea when you finished school. If you are still at school, a certificate that you are about to finish; the final one is needed before you get the papers for the visa.",
+            "en": "Not older than three months on the last day for documents, or issued outside Korea when you finished school. If you are still at school, a certificate that you are about to finish; the final one is needed before you get the documents for the visa.",
             "uz": "Hujjat topshirishning oxirgi kunida uch oydan eski bo'lmasin; Koreyadan tashqarida maktabni bitirganda berilgani ham o'tadi. Hali maktabda o'qiyotgan bo'lsangiz, bitirish arafasida ekaningiz haqidagi ma'lumotnoma; viza hujjatlarini olish uchun esa yakuniy attestat kerak.",
             "ru": "На последний день приёма документов не старше трёх месяцев; подойдёт и выданный за пределами Кореи при окончании школы. Если вы ещё учитесь в школе – справка о предстоящем окончании; чтобы получить документы для визы, нужен уже аттестат."
           },
@@ -1914,7 +1914,7 @@
           "original": "yes",
           "term": "2027-03",
           "note": {
-            "en": "The marks of all years with the average and the grading scale, and the school's address, phone and fax. No paper is given back: one that is issued only once you show at the university yourself and leave a copy.",
+            "en": "The marks of all years with the average and the grading scale, and the school's address, phone and fax. No document is given back: one that is issued only once you show at the university yourself and leave a copy.",
             "uz": "Barcha yillardagi baholar, o'rtacha ball va baholash shkalasi bilan; maktabning manzili, telefoni va faksini ham yozing. Hujjatlar qaytarilmaydi: faqat bir marta beriladigan hujjatning aslini universitetga o'zingiz olib borib ko'rsatasiz, nusxasini esa qoldirasiz.",
             "ru": "Оценки за все годы, со средним баллом и шкалой оценок; укажите и адрес, телефон и факс школы. Документы не возвращают: если документ выдают только один раз, вы сами показываете оригинал в вузе и оставляете копию."
           },
@@ -1939,7 +1939,7 @@
           "source": "ug",
           "quote": "Applicant’s Passport O O • Copy of the applicant’s passport. … If different names are used among the submitted documents, proper documents issued by the legal … authorities in the applicant’s home country must also be submitted to prove all the names refer to the same",
           "note": {
-            "en": "If your name is written differently in other papers, add an official paper from your country which says that it is the same person.",
+            "en": "If your name is written differently in other documents, add an official document from your country which says that it is the same person.",
             "uz": "Boshqa hujjatlarda ismingiz boshqacha yozilgan bo'lsa, bu bir odam ekanini tasdiqlaydigan, o'z davlatingiz bergan rasmiy hujjatni ham qo'shing.",
             "ru": "Если в других документах имя написано иначе, приложите официальную бумагу вашей страны о том, что это один и тот же человек."
           }
@@ -1948,7 +1948,7 @@
           "type": "parents_passport",
           "term": "2027-03",
           "note": {
-            "en": "Of both parents; another official paper that shows their citizenship will do too.",
+            "en": "Of both parents; another official document that shows their citizenship will do too.",
             "uz": "Ikkala ota-onaniki; fuqaroligini ko'rsatadigan boshqa rasmiy hujjat ham o'tadi.",
             "ru": "Обоих родителей; подойдёт и другой официальный документ, где указано их гражданство."
           },
@@ -1964,7 +1964,7 @@
           "original": "yes",
           "term": "2027-03",
           "note": {
-            "en": "Official papers that show who your parents are, not older than three months on the last day for papers. The guide does not name one for Uzbekistan; for the language course the same office takes the birth certificate.",
+            "en": "Official documents that show who your parents are, not older than three months on the last day for documents. The guide does not name one for Uzbekistan; for the language course the same office takes the birth certificate.",
             "uz": "Ota-onangiz kimligini ko'rsatadigan rasmiy hujjat, topshirishning oxirgi kunida uch oydan eski bo'lmasin. O'zbekiston uchun qaysi biri kerakligi qo'llanmada aytilmagan; til kursi uchun shu bo'lim tug'ilganlik guvohnomasini qabul qiladi.",
             "ru": "Официальный документ, из которого видно, кто ваши родители, на последний день приёма документов не старше трёх месяцев. Какой именно нужен из Узбекистана, руководство не говорит; для языкового курса тот же отдел принимает свидетельство о рождении."
           },
@@ -1976,7 +1976,7 @@
           "original": "yes",
           "term": "2027-03",
           "note": {
-            "en": "Form 2 of the university: you allow it to check your school papers.",
+            "en": "Form 2 of the university: you allow it to check your school documents.",
             "uz": "Universitetning 2-shakli: maktab hujjatlaringizni tekshirishga rozilik.",
             "ru": "Форма 2 вуза: согласие на проверку ваших школьных документов."
           },
@@ -2086,7 +2086,7 @@
           "docs_by": "2027-01-06",
           "result_on": "2027-02-02",
           "note": {
-            "en": "Opens at 10:00 and closes at 17:00 Korean time (06:00 and 13:00 in Tashkent). The papers go by registered mail with a postmark of 6 January at the latest, or are handed in by 17:00 that day. You pay between 5 and 11 February.",
+            "en": "Opens at 10:00 and closes at 17:00 Korean time (06:00 and 13:00 in Tashkent). The documents go by registered mail with a postmark of 6 January at the latest, or are handed in by 17:00 that day. You pay between 5 and 11 February.",
             "uz": "Koreya vaqti bilan 10:00 da ochiladi, 17:00 da yopiladi (Toshkentda 06:00 va 13:00). Hujjatlar buyurtma xat bilan, pochta muhri 6-yanvardan kech bo'lmasin, yoki o'sha kuni 17:00 gacha shaxsan topshiriladi. Pul 5–11-fevralda to'lanadi.",
             "ru": "Открывается в 10:00, закрывается в 17:00 по корейскому времени (06:00 и 13:00 в Ташкенте). Документы – заказным письмом со штемпелем не позже 6 января или лично до 17:00 этого дня. Оплата – с 5 по 11 февраля."
           },
@@ -2128,7 +2128,7 @@
           "kind": "interview",
           "term": "2027-03",
           "note": {
-            "en": "On 16 January 2027 from 10:00 Korean time (06:00 in Tashkent), in person or online. Only its score counts, and whoever misses it is refused.",
+            "en": "On 16 January 2027 from 10:00 Korean time (06:00 in Tashkent), in person or online. Only its score counts, and if you miss it, you are refused.",
             "uz": "2027-yil 16-yanvarda, Koreya vaqti bilan soat 10:00 dan (Toshkentda 06:00), yuzma-yuz yoki onlayn. Faqat shuning bali hisobga olinadi, qatnashmagan qabul qilinmaydi.",
             "ru": "16 января 2027 года с 10:00 по корейскому времени (06:00 в Ташкенте), очно или онлайн. Учитывается только его балл, а пропустившим отказывают."
           },
@@ -2167,7 +2167,7 @@
           "source": "vn-notice",
           "quote": "베트남 국적 지원자 위주로 상담이 이루어질 예정 … 상담운영일시: 2026년 12월 23일(수) ~ 2027년 1월 6일(수) 13시-16시 … 주말 및 공휴일 미운영 … 상담문의: 02-760-8098 … 서류제출마감: 2027년 1월 6일(수) 17시 마감 … 상상관 1010호 … 제출 서류가 완벽하다면 반드시 상담하실 필요는 없습니다 [English: the talks are held mainly for applicants with Vietnamese citizenship; 23 December 2026 to 6 January 2027, 13:00 to 16:00, not on weekends and holidays; questions: 02-760-8098; papers by 6 January 2027, 17:00, Sangsang-gwan room 1010; if the papers are complete, a talk is not necessary]",
           "note": {
-            "en": "People from Vietnam are invited to a talk before they hand in their papers. From 23 December to 6 January, on working days from 13:00 to 16:00 Korean time (11:00 to 14:00 in Vietnam): +82-2-760-8098. If your papers are complete, no talk is needed; if you bring them yourself, take them to room 1010 of Sangsang-gwan by 17:00 on 6 January.",
+            "en": "People from Vietnam are invited to a talk before they hand in their documents. From 23 December to 6 January, on working days from 13:00 to 16:00 Korean time (11:00 to 14:00 in Vietnam): +82-2-760-8098. If your documents are complete, no talk is needed; if you bring them yourself, take them to room 1010 of Sangsang-gwan by 17:00 on 6 January.",
             "uz": "Vyetnamdan topshirayotganlar hujjat topshirishdan oldin suhbatga chaqiriladi. 23-dekabrdan 6-yanvargacha, ish kunlari Koreya vaqti bilan 13:00 dan 16:00 gacha (Vyetnamda 11:00–14:00): +82-2-760-8098. Hujjatlaringiz to'liq bo'lsa, suhbat shart emas; ularni o'zingiz olib borsangiz, 6-yanvar soat 17:00 gacha Sangsang-gwan binosining 1010-xonasiga topshiring.",
             "ru": "Поступающих из Вьетнама зовут на беседу до подачи документов. С 23 декабря по 6 января, по рабочим дням с 13:00 до 16:00 по корейскому времени (с 11:00 до 14:00 во Вьетнаме): +82-2-760-8098. Если документы в полном порядке, беседа не нужна; если приносите их сами, сдайте их до 17:00 6 января в кабинет 1010 корпуса Sangsang-gwan."
           }
@@ -2192,8 +2192,8 @@
           "quote": "Short-term stay (B, C series) and D-3/E-9/E-10/G-1 holders are generally restricted from … changing to D-2; ask the Immigration Office about exceptional changes … Immigration Contact Center: 1345",
           "note": {
             "en": "If you already live in Korea, not every visa can be changed to a student visa there. As a rule this cannot be done with D-3, E-9, E-10 and G-1 or with a visa for a short stay (B, C). Ask the immigration office before you apply, telephone 1345.",
-            "uz": "Hozir Koreyada yashayotgan bo'lsangiz, har qanday viza u yerda talaba vizasiga almashtirilmaydi. D-3, E-9, E-10, G-1 va qisqa muddatli (B, C) vizalar odatda almashtirilmaydi. Topshirishdan oldin migratsiya idorasidan so'rang, telefon 1345.",
-            "ru": "Если вы уже живёте в Корее, не всякую визу можно там сменить на студенческую. Как правило, нельзя сменить D-3, E-9, E-10, G-1 и краткосрочные (B, C). До подачи спросите в миграционной службе, телефон 1345."
+            "uz": "Hozir Koreyada yashayotgan bo'lsangiz, har qanday viza u yerda talaba vizasiga almashtirilmaydi. D-3, E-9, E-10, G-1 va qisqa muddatli (B, C) vizalar odatda almashtirilmaydi. Topshirishdan oldin immigratsiya idorasidan so'rang, telefon 1345.",
+            "ru": "Если вы уже живёте в Корее, не всякую визу можно там сменить на студенческую. Как правило, нельзя сменить D-3, E-9, E-10, G-1 и краткосрочные (B, C). До подачи спросите в иммиграционной службе, телефон 1345."
           }
         }
       ],
@@ -2337,7 +2337,7 @@
           "original": "yes",
           "term": "2027-03",
           "note": {
-            "en": "For one department only; printed after the online application and sent with the papers to: Graduate School Academic Affairs Team, Sangsang-gwan 1002, Hansung University, 116 Samseongyo-ro 16-gil, Seongbuk-gu, Seoul 02876.",
+            "en": "For one department only; printed after the online application and sent with the documents to: Graduate School Academic Affairs Team, Sangsang-gwan 1002, Hansung University, 116 Samseongyo-ro 16-gil, Seongbuk-gu, Seoul 02876.",
             "uz": "Faqat bitta yo'nalishga; onlayn arizadan keyin chop etiladi va hujjatlar bilan shu manzilga yuboriladi: Graduate School Academic Affairs Team, Sangsang-gwan 1002, Hansung University, 116 Samseongyo-ro 16-gil, Seongbuk-gu, Seoul 02876.",
             "ru": "Только на одно направление; распечатывается после онлайн-заявки и отправляется с документами по адресу: Graduate School Academic Affairs Team, Sangsang-gwan 1002, Hansung University, 116 Samseongyo-ro 16-gil, Seongbuk-gu, Seoul 02876."
           },
@@ -2420,7 +2420,7 @@
           "source": "grad",
           "quote": "Copies of the applicant's and parents' passports are required … (Proof of Same Person) … If renamed and the name on documents differs from the application form",
           "note": {
-            "en": "If you have changed your name and a paper shows the old one, add an official paper which says that it is the same person.",
+            "en": "If you have changed your name and a document shows the old one, add an official document which says that it is the same person.",
             "uz": "Ismingiz o'zgargan bo'lsa va biror hujjatda eskisi turgan bo'lsa, bu bir odam ekanini tasdiqlaydigan rasmiy hujjatni ham qo'shing.",
             "ru": "Если вы меняли имя и в каком-то документе стоит прежнее, приложите официальную бумагу о том, что это один и тот же человек."
           }
@@ -2445,7 +2445,7 @@
           "original": "yes",
           "term": "2027-03",
           "note": {
-            "en": "An official paper that shows who your parents are and their citizenship, not older than a year. If they are divorced or one of them has died, add the paper about that.",
+            "en": "An official document that shows who your parents are and their citizenship, not older than a year. If they are divorced or one of them has died, add the document about that.",
             "uz": "Ota-onangiz kimligini va ularning fuqaroligini ko'rsatadigan rasmiy hujjat, bir yildan eski bo'lmasin. Ular ajrashgan yoki biri vafot etgan bo'lsa, shu haqdagi hujjatni ham qo'shing.",
             "ru": "Официальный документ, из которого видно, кто ваши родители и какое у них гражданство, не старше года. Если они в разводе или один из них умер, приложите документ об этом."
           },
@@ -2514,7 +2514,7 @@
           "original": "yes",
           "term": "2027-03",
           "note": {
-            "en": "The university's list of papers, with each one ticked.",
+            "en": "The university's list of documents, with each one ticked.",
             "uz": "Universitetning hujjatlar ro'yxati, har biri belgilangan holda.",
             "ru": "Список документов вуза с отметкой у каждого."
           },
@@ -2620,7 +2620,7 @@
           "docs_by": "2027-01-06",
           "result_on": "2027-02-02",
           "note": {
-            "en": "Opens at 10:00 and closes at 17:00 Korean time (06:00 and 13:00 in Tashkent). The papers go by registered mail with a postmark of 6 January at the latest, or are handed in by 17:00 that day. You pay between 5 and 11 February.",
+            "en": "Opens at 10:00 and closes at 17:00 Korean time (06:00 and 13:00 in Tashkent). The documents go by registered mail with a postmark of 6 January at the latest, or are handed in by 17:00 that day. You pay between 5 and 11 February.",
             "uz": "Koreya vaqti bilan 10:00 da ochiladi, 17:00 da yopiladi (Toshkentda 06:00 va 13:00). Hujjatlar buyurtma xat bilan, pochta muhri 6-yanvardan kech bo'lmasin, yoki o'sha kuni 17:00 gacha shaxsan topshiriladi. Pul 5–11-fevralda to'lanadi.",
             "ru": "Открывается в 10:00, закрывается в 17:00 по корейскому времени (06:00 и 13:00 в Ташкенте). Документы – заказным письмом со штемпелем не позже 6 января или лично до 17:00 этого дня. Оплата – с 5 по 11 февраля."
           },
@@ -2662,7 +2662,7 @@
           "kind": "interview",
           "term": "2027-03",
           "note": {
-            "en": "On 16 January 2027 from 10:00 Korean time (06:00 in Tashkent), in person or online. Only its score counts, and whoever misses it is refused.",
+            "en": "On 16 January 2027 from 10:00 Korean time (06:00 in Tashkent), in person or online. Only its score counts, and if you miss it, you are refused.",
             "uz": "2027-yil 16-yanvarda, Koreya vaqti bilan soat 10:00 dan (Toshkentda 06:00), yuzma-yuz yoki onlayn. Faqat shuning bali hisobga olinadi, qatnashmagan qabul qilinmaydi.",
             "ru": "16 января 2027 года с 10:00 по корейскому времени (06:00 в Ташкенте), очно или онлайн. Учитывается только его балл, а пропустившим отказывают."
           },
@@ -2676,8 +2676,8 @@
           "term": "2027-03",
           "note": {
             "en": "On your own or a parent's account, where it has to stay for six months, apart from living costs. Because classes are in the evening, the immigration office looks closer: six months of account statements and proof of the transfers from abroad.",
-            "uz": "O'zingizning yoki ota-onangizdan birining hisobida; yashash xarajatlaridan tashqari pul u yerda olti oy turishi kerak. Darslar kechqurun bo'lgani uchun migratsiya idorasi qattiqroq tekshiradi: olti oylik hisob ko'chirmasi va chet eldan pul o'tkazilgani haqida tasdiq kerak.",
-            "ru": "На вашем счёте или счёте родителя; кроме расходов на жизнь, деньги должны лежать там шесть месяцев. Так как занятия вечером, миграционная служба проверяет строже: выписка за шесть месяцев и подтверждения переводов из-за границы."
+            "uz": "O'zingizning yoki ota-onangizdan birining hisobida; yashash xarajatlaridan tashqari pul u yerda olti oy turishi kerak. Darslar kechqurun bo'lgani uchun immigratsiya idorasi qattiqroq tekshiradi: olti oylik hisob ko'chirmasi va chet eldan pul o'tkazilgani haqida tasdiq kerak.",
+            "ru": "На вашем счёте или счёте родителя; кроме расходов на жизнь, деньги должны лежать там шесть месяцев. Так как занятия вечером, иммиграционная служба проверяет строже: выписка за шесть месяцев и подтверждения переводов из-за границы."
           },
           "source": "grad",
           "quote": "USD equivalent to KRW 20,000,000 or more … Evening degree programs face stricter financial-proof standards: last 6 months' transaction … records, overseas remittance confirmations, etc. … Balances (excluding living costs) must be maintained for 6 months"
@@ -2701,7 +2701,7 @@
           "source": "vn-notice",
           "quote": "베트남 국적 지원자 위주로 상담이 이루어질 예정 … 상담운영일시: 2026년 12월 23일(수) ~ 2027년 1월 6일(수) 13시-16시 … 주말 및 공휴일 미운영 … 상담문의: 02-760-8098 … 서류제출마감: 2027년 1월 6일(수) 17시 마감 … 상상관 1010호 … 제출 서류가 완벽하다면 반드시 상담하실 필요는 없습니다 [English: the talks are held mainly for applicants with Vietnamese citizenship; 23 December 2026 to 6 January 2027, 13:00 to 16:00, not on weekends and holidays; questions: 02-760-8098; papers by 6 January 2027, 17:00, Sangsang-gwan room 1010; if the papers are complete, a talk is not necessary]",
           "note": {
-            "en": "People from Vietnam are invited to a talk before they hand in their papers. From 23 December to 6 January, on working days from 13:00 to 16:00 Korean time (11:00 to 14:00 in Vietnam): +82-2-760-8098. If your papers are complete, no talk is needed; if you bring them yourself, take them to room 1010 of Sangsang-gwan by 17:00 on 6 January.",
+            "en": "People from Vietnam are invited to a talk before they hand in their documents. From 23 December to 6 January, on working days from 13:00 to 16:00 Korean time (11:00 to 14:00 in Vietnam): +82-2-760-8098. If your documents are complete, no talk is needed; if you bring them yourself, take them to room 1010 of Sangsang-gwan by 17:00 on 6 January.",
             "uz": "Vyetnamdan topshirayotganlar hujjat topshirishdan oldin suhbatga chaqiriladi. 23-dekabrdan 6-yanvargacha, ish kunlari Koreya vaqti bilan 13:00 dan 16:00 gacha (Vyetnamda 11:00–14:00): +82-2-760-8098. Hujjatlaringiz to'liq bo'lsa, suhbat shart emas; ularni o'zingiz olib borsangiz, 6-yanvar soat 17:00 gacha Sangsang-gwan binosining 1010-xonasiga topshiring.",
             "ru": "Поступающих из Вьетнама зовут на беседу до подачи документов. С 23 декабря по 6 января, по рабочим дням с 13:00 до 16:00 по корейскому времени (с 11:00 до 14:00 во Вьетнаме): +82-2-760-8098. Если документы в полном порядке, беседа не нужна; если приносите их сами, сдайте их до 17:00 6 января в кабинет 1010 корпуса Sangsang-gwan."
           }
@@ -2726,8 +2726,8 @@
           "quote": "Short-term stay (B, C series) and D-3/E-9/E-10/G-1 holders are generally restricted from … changing to D-2; ask the Immigration Office about exceptional changes … Immigration Contact Center: 1345",
           "note": {
             "en": "If you already live in Korea, not every visa can be changed to a student visa there. As a rule this cannot be done with D-3, E-9, E-10 and G-1 or with a visa for a short stay (B, C). Ask the immigration office before you apply, telephone 1345.",
-            "uz": "Hozir Koreyada yashayotgan bo'lsangiz, har qanday viza u yerda talaba vizasiga almashtirilmaydi. D-3, E-9, E-10, G-1 va qisqa muddatli (B, C) vizalar odatda almashtirilmaydi. Topshirishdan oldin migratsiya idorasidan so'rang, telefon 1345.",
-            "ru": "Если вы уже живёте в Корее, не всякую визу можно там сменить на студенческую. Как правило, нельзя сменить D-3, E-9, E-10, G-1 и краткосрочные (B, C). До подачи спросите в миграционной службе, телефон 1345."
+            "uz": "Hozir Koreyada yashayotgan bo'lsangiz, har qanday viza u yerda talaba vizasiga almashtirilmaydi. D-3, E-9, E-10, G-1 va qisqa muddatli (B, C) vizalar odatda almashtirilmaydi. Topshirishdan oldin immigratsiya idorasidan so'rang, telefon 1345.",
+            "ru": "Если вы уже живёте в Корее, не всякую визу можно там сменить на студенческую. Как правило, нельзя сменить D-3, E-9, E-10, G-1 и краткосрочные (B, C). До подачи спросите в иммиграционной службе, телефон 1345."
           }
         }
       ],
@@ -2851,7 +2851,7 @@
           "original": "yes",
           "term": "2027-03",
           "note": {
-            "en": "For one department only; printed after the online application and sent with the papers to: Graduate School Academic Affairs Team, Sangsang-gwan 1002, Hansung University, 116 Samseongyo-ro 16-gil, Seongbuk-gu, Seoul 02876.",
+            "en": "For one department only; printed after the online application and sent with the documents to: Graduate School Academic Affairs Team, Sangsang-gwan 1002, Hansung University, 116 Samseongyo-ro 16-gil, Seongbuk-gu, Seoul 02876.",
             "uz": "Faqat bitta yo'nalishga; onlayn arizadan keyin chop etiladi va hujjatlar bilan shu manzilga yuboriladi: Graduate School Academic Affairs Team, Sangsang-gwan 1002, Hansung University, 116 Samseongyo-ro 16-gil, Seongbuk-gu, Seoul 02876.",
             "ru": "Только на одно направление; распечатывается после онлайн-заявки и отправляется с документами по адресу: Graduate School Academic Affairs Team, Sangsang-gwan 1002, Hansung University, 116 Samseongyo-ro 16-gil, Seongbuk-gu, Seoul 02876."
           },
@@ -2934,7 +2934,7 @@
           "source": "grad",
           "quote": "Copies of the applicant's and parents' passports are required … (Proof of Same Person) … If renamed and the name on documents differs from the application form",
           "note": {
-            "en": "If you have changed your name and a paper shows the old one, add an official paper which says that it is the same person.",
+            "en": "If you have changed your name and a document shows the old one, add an official document which says that it is the same person.",
             "uz": "Ismingiz o'zgargan bo'lsa va biror hujjatda eskisi turgan bo'lsa, bu bir odam ekanini tasdiqlaydigan rasmiy hujjatni ham qo'shing.",
             "ru": "Если вы меняли имя и в каком-то документе стоит прежнее, приложите официальную бумагу о том, что это один и тот же человек."
           }
@@ -2959,7 +2959,7 @@
           "original": "yes",
           "term": "2027-03",
           "note": {
-            "en": "An official paper that shows who your parents are and their citizenship, not older than a year. If they are divorced or one of them has died, add the paper about that.",
+            "en": "An official document that shows who your parents are and their citizenship, not older than a year. If they are divorced or one of them has died, add the document about that.",
             "uz": "Ota-onangiz kimligini va ularning fuqaroligini ko'rsatadigan rasmiy hujjat, bir yildan eski bo'lmasin. Ular ajrashgan yoki biri vafot etgan bo'lsa, shu haqdagi hujjatni ham qo'shing.",
             "ru": "Официальный документ, из которого видно, кто ваши родители и какое у них гражданство, не старше года. Если они в разводе или один из них умер, приложите документ об этом."
           },
@@ -3028,7 +3028,7 @@
           "original": "yes",
           "term": "2027-03",
           "note": {
-            "en": "The university's list of papers, with each one ticked.",
+            "en": "The university's list of documents, with each one ticked.",
             "uz": "Universitetning hujjatlar ro'yxati, har biri belgilangan holda.",
             "ru": "Список документов вуза с отметкой у каждого."
           },
@@ -3112,7 +3112,7 @@
           "docs_by": "2027-01-06",
           "result_on": "2027-02-02",
           "note": {
-            "en": "Opens at 10:00 and closes at 17:00 Korean time (06:00 and 13:00 in Tashkent). The papers go by registered mail with a postmark of 6 January at the latest, or are handed in by 17:00 that day. You pay between 5 and 11 February.",
+            "en": "Opens at 10:00 and closes at 17:00 Korean time (06:00 and 13:00 in Tashkent). The documents go by registered mail with a postmark of 6 January at the latest, or are handed in by 17:00 that day. You pay between 5 and 11 February.",
             "uz": "Koreya vaqti bilan 10:00 da ochiladi, 17:00 da yopiladi (Toshkentda 06:00 va 13:00). Hujjatlar buyurtma xat bilan, pochta muhri 6-yanvardan kech bo'lmasin, yoki o'sha kuni 17:00 gacha shaxsan topshiriladi. Pul 5–11-fevralda to'lanadi.",
             "ru": "Открывается в 10:00, закрывается в 17:00 по корейскому времени (06:00 и 13:00 в Ташкенте). Документы – заказным письмом со штемпелем не позже 6 января или лично до 17:00 этого дня. Оплата – с 5 по 11 февраля."
           },
@@ -3154,7 +3154,7 @@
           "kind": "interview",
           "term": "2027-03",
           "note": {
-            "en": "On 16 January 2027 from 10:00 Korean time (06:00 in Tashkent), in person or online. Only its score counts, and whoever misses it is refused.",
+            "en": "On 16 January 2027 from 10:00 Korean time (06:00 in Tashkent), in person or online. Only its score counts, and if you miss it, you are refused.",
             "uz": "2027-yil 16-yanvarda, Koreya vaqti bilan soat 10:00 dan (Toshkentda 06:00), yuzma-yuz yoki onlayn. Faqat shuning bali hisobga olinadi, qatnashmagan qabul qilinmaydi.",
             "ru": "16 января 2027 года с 10:00 по корейскому времени (06:00 в Ташкенте), очно или онлайн. Учитывается только его балл, а пропустившим отказывают."
           },
@@ -3168,8 +3168,8 @@
           "term": "2027-03",
           "note": {
             "en": "On your own or a parent's account, where it has to stay for six months, apart from living costs. Because classes are in the evening, the immigration office looks closer: six months of account statements and proof of the transfers from abroad.",
-            "uz": "O'zingizning yoki ota-onangizdan birining hisobida; yashash xarajatlaridan tashqari pul u yerda olti oy turishi kerak. Darslar kechqurun bo'lgani uchun migratsiya idorasi qattiqroq tekshiradi: olti oylik hisob ko'chirmasi va chet eldan pul o'tkazilgani haqida tasdiq kerak.",
-            "ru": "На вашем счёте или счёте родителя; кроме расходов на жизнь, деньги должны лежать там шесть месяцев. Так как занятия вечером, миграционная служба проверяет строже: выписка за шесть месяцев и подтверждения переводов из-за границы."
+            "uz": "O'zingizning yoki ota-onangizdan birining hisobida; yashash xarajatlaridan tashqari pul u yerda olti oy turishi kerak. Darslar kechqurun bo'lgani uchun immigratsiya idorasi qattiqroq tekshiradi: olti oylik hisob ko'chirmasi va chet eldan pul o'tkazilgani haqida tasdiq kerak.",
+            "ru": "На вашем счёте или счёте родителя; кроме расходов на жизнь, деньги должны лежать там шесть месяцев. Так как занятия вечером, иммиграционная служба проверяет строже: выписка за шесть месяцев и подтверждения переводов из-за границы."
           },
           "source": "grad",
           "quote": "USD equivalent to KRW 20,000,000 or more … Evening degree programs face stricter financial-proof standards: last 6 months' transaction … records, overseas remittance confirmations, etc. … Balances (excluding living costs) must be maintained for 6 months"
@@ -3193,7 +3193,7 @@
           "source": "vn-notice",
           "quote": "베트남 국적 지원자 위주로 상담이 이루어질 예정 … 상담운영일시: 2026년 12월 23일(수) ~ 2027년 1월 6일(수) 13시-16시 … 주말 및 공휴일 미운영 … 상담문의: 02-760-8098 … 서류제출마감: 2027년 1월 6일(수) 17시 마감 … 상상관 1010호 … 제출 서류가 완벽하다면 반드시 상담하실 필요는 없습니다 [English: the talks are held mainly for applicants with Vietnamese citizenship; 23 December 2026 to 6 January 2027, 13:00 to 16:00, not on weekends and holidays; questions: 02-760-8098; papers by 6 January 2027, 17:00, Sangsang-gwan room 1010; if the papers are complete, a talk is not necessary]",
           "note": {
-            "en": "People from Vietnam are invited to a talk before they hand in their papers. From 23 December to 6 January, on working days from 13:00 to 16:00 Korean time (11:00 to 14:00 in Vietnam): +82-2-760-8098. If your papers are complete, no talk is needed; if you bring them yourself, take them to room 1010 of Sangsang-gwan by 17:00 on 6 January.",
+            "en": "People from Vietnam are invited to a talk before they hand in their documents. From 23 December to 6 January, on working days from 13:00 to 16:00 Korean time (11:00 to 14:00 in Vietnam): +82-2-760-8098. If your documents are complete, no talk is needed; if you bring them yourself, take them to room 1010 of Sangsang-gwan by 17:00 on 6 January.",
             "uz": "Vyetnamdan topshirayotganlar hujjat topshirishdan oldin suhbatga chaqiriladi. 23-dekabrdan 6-yanvargacha, ish kunlari Koreya vaqti bilan 13:00 dan 16:00 gacha (Vyetnamda 11:00–14:00): +82-2-760-8098. Hujjatlaringiz to'liq bo'lsa, suhbat shart emas; ularni o'zingiz olib borsangiz, 6-yanvar soat 17:00 gacha Sangsang-gwan binosining 1010-xonasiga topshiring.",
             "ru": "Поступающих из Вьетнама зовут на беседу до подачи документов. С 23 декабря по 6 января, по рабочим дням с 13:00 до 16:00 по корейскому времени (с 11:00 до 14:00 во Вьетнаме): +82-2-760-8098. Если документы в полном порядке, беседа не нужна; если приносите их сами, сдайте их до 17:00 6 января в кабинет 1010 корпуса Sangsang-gwan."
           }
@@ -3218,8 +3218,8 @@
           "quote": "Short-term stay (B, C series) and D-3/E-9/E-10/G-1 holders are generally restricted from … changing to D-2; ask the Immigration Office about exceptional changes … Immigration Contact Center: 1345",
           "note": {
             "en": "If you already live in Korea, not every visa can be changed to a student visa there. As a rule this cannot be done with D-3, E-9, E-10 and G-1 or with a visa for a short stay (B, C). Ask the immigration office before you apply, telephone 1345.",
-            "uz": "Hozir Koreyada yashayotgan bo'lsangiz, har qanday viza u yerda talaba vizasiga almashtirilmaydi. D-3, E-9, E-10, G-1 va qisqa muddatli (B, C) vizalar odatda almashtirilmaydi. Topshirishdan oldin migratsiya idorasidan so'rang, telefon 1345.",
-            "ru": "Если вы уже живёте в Корее, не всякую визу можно там сменить на студенческую. Как правило, нельзя сменить D-3, E-9, E-10, G-1 и краткосрочные (B, C). До подачи спросите в миграционной службе, телефон 1345."
+            "uz": "Hozir Koreyada yashayotgan bo'lsangiz, har qanday viza u yerda talaba vizasiga almashtirilmaydi. D-3, E-9, E-10, G-1 va qisqa muddatli (B, C) vizalar odatda almashtirilmaydi. Topshirishdan oldin immigratsiya idorasidan so'rang, telefon 1345.",
+            "ru": "Если вы уже живёте в Корее, не всякую визу можно там сменить на студенческую. Как правило, нельзя сменить D-3, E-9, E-10, G-1 и краткосрочные (B, C). До подачи спросите в иммиграционной службе, телефон 1345."
           }
         }
       ],
@@ -3343,7 +3343,7 @@
           "original": "yes",
           "term": "2027-03",
           "note": {
-            "en": "For one department only; printed after the online application and sent with the papers to: Graduate School Academic Affairs Team, Sangsang-gwan 1002, Hansung University, 116 Samseongyo-ro 16-gil, Seongbuk-gu, Seoul 02876.",
+            "en": "For one department only; printed after the online application and sent with the documents to: Graduate School Academic Affairs Team, Sangsang-gwan 1002, Hansung University, 116 Samseongyo-ro 16-gil, Seongbuk-gu, Seoul 02876.",
             "uz": "Faqat bitta yo'nalishga; onlayn arizadan keyin chop etiladi va hujjatlar bilan shu manzilga yuboriladi: Graduate School Academic Affairs Team, Sangsang-gwan 1002, Hansung University, 116 Samseongyo-ro 16-gil, Seongbuk-gu, Seoul 02876.",
             "ru": "Только на одно направление; распечатывается после онлайн-заявки и отправляется с документами по адресу: Graduate School Academic Affairs Team, Sangsang-gwan 1002, Hansung University, 116 Samseongyo-ro 16-gil, Seongbuk-gu, Seoul 02876."
           },
@@ -3426,7 +3426,7 @@
           "source": "grad",
           "quote": "Copies of the applicant's and parents' passports are required … (Proof of Same Person) … If renamed and the name on documents differs from the application form",
           "note": {
-            "en": "If you have changed your name and a paper shows the old one, add an official paper which says that it is the same person.",
+            "en": "If you have changed your name and a document shows the old one, add an official document which says that it is the same person.",
             "uz": "Ismingiz o'zgargan bo'lsa va biror hujjatda eskisi turgan bo'lsa, bu bir odam ekanini tasdiqlaydigan rasmiy hujjatni ham qo'shing.",
             "ru": "Если вы меняли имя и в каком-то документе стоит прежнее, приложите официальную бумагу о том, что это один и тот же человек."
           }
@@ -3451,7 +3451,7 @@
           "original": "yes",
           "term": "2027-03",
           "note": {
-            "en": "An official paper that shows who your parents are and their citizenship, not older than a year. If they are divorced or one of them has died, add the paper about that.",
+            "en": "An official document that shows who your parents are and their citizenship, not older than a year. If they are divorced or one of them has died, add the document about that.",
             "uz": "Ota-onangiz kimligini va ularning fuqaroligini ko'rsatadigan rasmiy hujjat, bir yildan eski bo'lmasin. Ular ajrashgan yoki biri vafot etgan bo'lsa, shu haqdagi hujjatni ham qo'shing.",
             "ru": "Официальный документ, из которого видно, кто ваши родители и какое у них гражданство, не старше года. Если они в разводе или один из них умер, приложите документ об этом."
           },
@@ -3520,7 +3520,7 @@
           "original": "yes",
           "term": "2027-03",
           "note": {
-            "en": "The university's list of papers, with each one ticked.",
+            "en": "The university's list of documents, with each one ticked.",
             "uz": "Universitetning hujjatlar ro'yxati, har biri belgilangan holda.",
             "ru": "Список документов вуза с отметкой у каждого."
           },
@@ -3646,7 +3646,7 @@
           "kind": "interview",
           "term": "2027-03",
           "note": {
-            "en": "On 16 January 2027, in person, online or by phone. Whoever misses it is refused.",
+            "en": "On 16 January 2027, in person, online or by phone. If you miss it, you are refused.",
             "uz": "2027-yil 16-yanvarda: yuzma-yuz, onlayn yoki telefon orqali. Qatnashmagan qabul qilinmaydi.",
             "ru": "16 января 2027 года: очно, онлайн или по телефону. Пропустившим отказывают."
           },
@@ -3674,8 +3674,8 @@
           "quote": "Short-term stay (B, C series) and D-3/E-9/E-10/G-1 holders are generally restricted from … changing to D-2; ask the Immigration Office about exceptional changes … Immigration Contact Center: 1345",
           "note": {
             "en": "If you already live in Korea, not every visa can be changed to a student visa there. As a rule this cannot be done with D-3, E-9, E-10 and G-1 or with a visa for a short stay (B, C). Ask the immigration office before you apply, telephone 1345.",
-            "uz": "Hozir Koreyada yashayotgan bo'lsangiz, har qanday viza u yerda talaba vizasiga almashtirilmaydi. D-3, E-9, E-10, G-1 va qisqa muddatli (B, C) vizalar odatda almashtirilmaydi. Topshirishdan oldin migratsiya idorasidan so'rang, telefon 1345.",
-            "ru": "Если вы уже живёте в Корее, не всякую визу можно там сменить на студенческую. Как правило, нельзя сменить D-3, E-9, E-10, G-1 и краткосрочные (B, C). До подачи спросите в миграционной службе, телефон 1345."
+            "uz": "Hozir Koreyada yashayotgan bo'lsangiz, har qanday viza u yerda talaba vizasiga almashtirilmaydi. D-3, E-9, E-10, G-1 va qisqa muddatli (B, C) vizalar odatda almashtirilmaydi. Topshirishdan oldin immigratsiya idorasidan so'rang, telefon 1345.",
+            "ru": "Если вы уже живёте в Корее, не всякую визу можно там сменить на студенческую. Как правило, нельзя сменить D-3, E-9, E-10, G-1 и краткосрочные (B, C). До подачи спросите в иммиграционной службе, телефон 1345."
           }
         }
       ],
@@ -3787,15 +3787,15 @@
           "term": "2027-03",
           "note": {
             "en": "The scholarship for foreigners, with the same steps as on entry; besides TOPIK, a stage of the Korean integration programme (KIIP) or of King Sejong Institute counts.",
-            "uz": "Xorijliklar stipendiyasi, foizlari kirishdagidek; TOPIKdan tashqari Koreya integratsiya dasturi (KIIP) yoki King Sejong instituti darajasi ham hisobga olinadi.",
-            "ru": "Стипендия для иностранцев, ступени те же, что при поступлении; кроме TOPIK засчитывают уровень корейской программы интеграции (KIIP) или Института короля Сечжона."
+            "uz": "Xorijliklar stipendiyasi, foizlari kirishdagidek; TOPIKdan tashqari Koreya integratsiya dasturi (KIIP) yoki Qirol Sejong instituti darajasi ham hisobga olinadi.",
+            "ru": "Стипендия для иностранцев, ступени те же, что при поступлении; кроме TOPIK засчитывают уровень корейской программы интеграции (KIIP) или Института короля Седжона."
           },
           "source": "property",
           "quote": "외국인 … A: 수업료 30% 지급 사회통합프로그램(KIIP) 3단계, … B: 수업료 40% 지급 사회통합프로그램(KIIP) 4단계, … C: 수업료 50% 지급 이상(2025. 11. 1.) … 사회통합프로그램(KIIP) 5단계 [English: scholarship for foreigners: A 30% with stage 3 of the integration programme KIIP, B 40% with stage 4, C 50% with stage 5, or the same TOPIK levels]"
         },
         {
           "name": {
-            "en": "Best 20% by grades: up to 50% off",
+            "en": "Best 20% by marks: up to 50% off",
             "uz": "Baholari eng yaxshi 20% uchun: 50% gacha chegirma",
             "ru": "Лучшим 20% по оценкам: скидка до 50%"
           },
@@ -3816,7 +3816,7 @@
           "original": "yes",
           "term": "2027-03",
           "note": {
-            "en": "Printed after the online application and sent with the papers to: Graduate School Academic Affairs Team, Hansung University, 116 Samseongyo-ro 16-gil, Seongbuk-gu, Seoul 02876.",
+            "en": "Printed after the online application and sent with the documents to: Graduate School Academic Affairs Team, Hansung University, 116 Samseongyo-ro 16-gil, Seongbuk-gu, Seoul 02876.",
             "uz": "Onlayn arizadan keyin chop etiladi va hujjatlar bilan shu manzilga yuboriladi: Graduate School Academic Affairs Team, Hansung University, 116 Samseongyo-ro 16-gil, Seongbuk-gu, Seoul 02876.",
             "ru": "Распечатывается после онлайн-заявки и отправляется с документами по адресу: Graduate School Academic Affairs Team, Hansung University, 116 Samseongyo-ro 16-gil, Seongbuk-gu, Seoul 02876."
           },
@@ -3914,7 +3914,7 @@
           "original": "yes",
           "term": "2027-03",
           "note": {
-            "en": "An official paper that shows who your parents are and their citizenship, not older than a year. If they are divorced or one of them has died, add the paper about that.",
+            "en": "An official document that shows who your parents are and their citizenship, not older than a year. If they are divorced or one of them has died, add the document about that.",
             "uz": "Ota-onangiz kimligini va ularning fuqaroligini ko'rsatadigan rasmiy hujjat, bir yildan eski bo'lmasin. Ular ajrashgan yoki biri vafot etgan bo'lsa, shu haqdagi hujjatni ham qo'shing.",
             "ru": "Официальный документ, из которого видно, кто ваши родители и какое у них гражданство, не старше года. Если они в разводе или один из них умер, приложите документ об этом."
           },
@@ -3983,7 +3983,7 @@
           "original": "yes",
           "term": "2027-03",
           "note": {
-            "en": "The university's list of papers, with each one ticked.",
+            "en": "The university's list of documents, with each one ticked.",
             "uz": "Universitetning hujjatlar ro'yxati, har biri belgilangan holda.",
             "ru": "Список документов вуза с отметкой у каждого."
           },
@@ -4083,7 +4083,7 @@
           "kind": "interview",
           "term": "2027-03",
           "note": {
-            "en": "In person, online or by phone. Whoever misses it is refused.",
+            "en": "In person, online or by phone. If you miss it, you are refused.",
             "uz": "Yuzma-yuz, onlayn yoki telefon orqali. Qatnashmagan qabul qilinmaydi.",
             "ru": "Очно, онлайн или по телефону. Пропустившим отказывают."
           },
@@ -4111,8 +4111,8 @@
           "quote": "Short-term stay (B, C series) and D-3/E-9/E-10/G-1 holders are generally restricted from … changing to D-2; ask the Immigration Office about exceptional changes … Immigration Contact Center: 1345",
           "note": {
             "en": "If you already live in Korea, not every visa can be changed to a student visa there. As a rule this cannot be done with D-3, E-9, E-10 and G-1 or with a visa for a short stay (B, C). Ask the immigration office before you apply, telephone 1345.",
-            "uz": "Hozir Koreyada yashayotgan bo'lsangiz, har qanday viza u yerda talaba vizasiga almashtirilmaydi. D-3, E-9, E-10, G-1 va qisqa muddatli (B, C) vizalar odatda almashtirilmaydi. Topshirishdan oldin migratsiya idorasidan so'rang, telefon 1345.",
-            "ru": "Если вы уже живёте в Корее, не всякую визу можно там сменить на студенческую. Как правило, нельзя сменить D-3, E-9, E-10, G-1 и краткосрочные (B, C). До подачи спросите в миграционной службе, телефон 1345."
+            "uz": "Hozir Koreyada yashayotgan bo'lsangiz, har qanday viza u yerda talaba vizasiga almashtirilmaydi. D-3, E-9, E-10, G-1 va qisqa muddatli (B, C) vizalar odatda almashtirilmaydi. Topshirishdan oldin immigratsiya idorasidan so'rang, telefon 1345.",
+            "ru": "Если вы уже живёте в Корее, не всякую визу можно там сменить на студенческую. Как правило, нельзя сменить D-3, E-9, E-10, G-1 и краткосрочные (B, C). До подачи спросите в иммиграционной службе, телефон 1345."
           }
         }
       ],
@@ -4224,7 +4224,7 @@
           "original": "yes",
           "term": "2027-03",
           "note": {
-            "en": "Printed after the online application and sent with the papers to: Graduate School Academic Affairs Team, Hansung University, 116 Samseongyo-ro 16-gil, Seongbuk-gu, Seoul 02876.",
+            "en": "Printed after the online application and sent with the documents to: Graduate School Academic Affairs Team, Hansung University, 116 Samseongyo-ro 16-gil, Seongbuk-gu, Seoul 02876.",
             "uz": "Onlayn arizadan keyin chop etiladi va hujjatlar bilan shu manzilga yuboriladi: Graduate School Academic Affairs Team, Hansung University, 116 Samseongyo-ro 16-gil, Seongbuk-gu, Seoul 02876.",
             "ru": "Распечатывается после онлайн-заявки и отправляется с документами по адресу: Graduate School Academic Affairs Team, Hansung University, 116 Samseongyo-ro 16-gil, Seongbuk-gu, Seoul 02876."
           },
@@ -4322,7 +4322,7 @@
           "original": "yes",
           "term": "2027-03",
           "note": {
-            "en": "An official paper that shows who your parents are and their citizenship, not older than a year. If they are divorced or one of them has died, add the paper about that.",
+            "en": "An official document that shows who your parents are and their citizenship, not older than a year. If they are divorced or one of them has died, add the document about that.",
             "uz": "Ota-onangiz kimligini va ularning fuqaroligini ko'rsatadigan rasmiy hujjat, bir yildan eski bo'lmasin. Ular ajrashgan yoki biri vafot etgan bo'lsa, shu haqdagi hujjatni ham qo'shing.",
             "ru": "Официальный документ, из которого видно, кто ваши родители и какое у них гражданство, не старше года. Если они в разводе или один из них умер, приложите документ об этом."
           },
@@ -4391,7 +4391,7 @@
           "original": "yes",
           "term": "2027-03",
           "note": {
-            "en": "The university's list of papers, with each one ticked.",
+            "en": "The university's list of documents, with each one ticked.",
             "uz": "Universitetning hujjatlar ro'yxati, har biri belgilangan holda.",
             "ru": "Список документов вуза с отметкой у каждого."
           },
@@ -4492,7 +4492,7 @@
           "kind": "interview",
           "term": "2027-03",
           "note": {
-            "en": "In person, online or by phone. Whoever misses it is refused.",
+            "en": "In person, online or by phone. If you miss it, you are refused.",
             "uz": "Yuzma-yuz, onlayn yoki telefon orqali. Qatnashmagan qabul qilinmaydi.",
             "ru": "Очно, онлайн или по телефону. Пропустившим отказывают."
           },
@@ -4520,8 +4520,8 @@
           "quote": "Short-term stay (B, C series) and D-3/E-9/E-10/G-1 holders are generally restricted from … changing to D-2; ask the Immigration Office about exceptional changes … Immigration Contact Center: 1345",
           "note": {
             "en": "If you already live in Korea, not every visa can be changed to a student visa there. As a rule this cannot be done with D-3, E-9, E-10 and G-1 or with a visa for a short stay (B, C). Ask the immigration office before you apply, telephone 1345.",
-            "uz": "Hozir Koreyada yashayotgan bo'lsangiz, har qanday viza u yerda talaba vizasiga almashtirilmaydi. D-3, E-9, E-10, G-1 va qisqa muddatli (B, C) vizalar odatda almashtirilmaydi. Topshirishdan oldin migratsiya idorasidan so'rang, telefon 1345.",
-            "ru": "Если вы уже живёте в Корее, не всякую визу можно там сменить на студенческую. Как правило, нельзя сменить D-3, E-9, E-10, G-1 и краткосрочные (B, C). До подачи спросите в миграционной службе, телефон 1345."
+            "uz": "Hozir Koreyada yashayotgan bo'lsangiz, har qanday viza u yerda talaba vizasiga almashtirilmaydi. D-3, E-9, E-10, G-1 va qisqa muddatli (B, C) vizalar odatda almashtirilmaydi. Topshirishdan oldin immigratsiya idorasidan so'rang, telefon 1345.",
+            "ru": "Если вы уже живёте в Корее, не всякую визу можно там сменить на студенческую. Как правило, нельзя сменить D-3, E-9, E-10, G-1 и краткосрочные (B, C). До подачи спросите в иммиграционной службе, телефон 1345."
           }
         }
       ],
@@ -4688,7 +4688,7 @@
           "original": "yes",
           "term": "2027-03",
           "note": {
-            "en": "Printed after the online application and sent with the papers to: Graduate School Academic Affairs Team, Hansung University, 116 Samseongyo-ro 16-gil, Seongbuk-gu, Seoul 02876.",
+            "en": "Printed after the online application and sent with the documents to: Graduate School Academic Affairs Team, Hansung University, 116 Samseongyo-ro 16-gil, Seongbuk-gu, Seoul 02876.",
             "uz": "Onlayn arizadan keyin chop etiladi va hujjatlar bilan shu manzilga yuboriladi: Graduate School Academic Affairs Team, Hansung University, 116 Samseongyo-ro 16-gil, Seongbuk-gu, Seoul 02876.",
             "ru": "Распечатывается после онлайн-заявки и отправляется с документами по адресу: Graduate School Academic Affairs Team, Hansung University, 116 Samseongyo-ro 16-gil, Seongbuk-gu, Seoul 02876."
           },
@@ -4791,7 +4791,7 @@
           "original": "yes",
           "term": "2027-03",
           "note": {
-            "en": "An official paper that shows who your parents are and their citizenship, not older than a year. If they are divorced or one of them has died, add the paper about that.",
+            "en": "An official document that shows who your parents are and their citizenship, not older than a year. If they are divorced or one of them has died, add the document about that.",
             "uz": "Ota-onangiz kimligini va ularning fuqaroligini ko'rsatadigan rasmiy hujjat, bir yildan eski bo'lmasin. Ular ajrashgan yoki biri vafot etgan bo'lsa, shu haqdagi hujjatni ham qo'shing.",
             "ru": "Официальный документ, из которого видно, кто ваши родители и какое у них гражданство, не старше года. Если они в разводе или один из них умер, приложите документ об этом."
           },
@@ -4860,7 +4860,7 @@
           "original": "yes",
           "term": "2027-03",
           "note": {
-            "en": "The university's list of papers, with each one ticked.",
+            "en": "The university's list of documents, with each one ticked.",
             "uz": "Universitetning hujjatlar ro'yxati, har biri belgilangan holda.",
             "ru": "Список документов вуза с отметкой у каждого."
           },
@@ -4898,7 +4898,7 @@
       "code": "phd",
       "level": "phd",
       "name": {
-        "en": "Doctorate in Korean",
+        "en": "PhD in Korean",
         "uz": "Koreys tilidagi doktorantura",
         "ru": "Докторантура на корейском"
       },
@@ -4952,7 +4952,7 @@
           "docs_by": "2027-01-06",
           "result_on": "2027-02-02",
           "note": {
-            "en": "Opens at 10:00 and closes at 17:00 Korean time (06:00 and 13:00 in Tashkent). The papers go by registered mail with a postmark of 6 January at the latest, or are handed in by 17:00 that day. You pay between 5 and 11 February.",
+            "en": "Opens at 10:00 and closes at 17:00 Korean time (06:00 and 13:00 in Tashkent). The documents go by registered mail with a postmark of 6 January at the latest, or are handed in by 17:00 that day. You pay between 5 and 11 February.",
             "uz": "Koreya vaqti bilan 10:00 da ochiladi, 17:00 da yopiladi (Toshkentda 06:00 va 13:00). Hujjatlar buyurtma xat bilan, pochta muhri 6-yanvardan kech bo'lmasin, yoki o'sha kuni 17:00 gacha shaxsan topshiriladi. Pul 5–11-fevralda to'lanadi.",
             "ru": "Открывается в 10:00, закрывается в 17:00 по корейскому времени (06:00 и 13:00 в Ташкенте). Документы – заказным письмом со штемпелем не позже 6 января или лично до 17:00 этого дня. Оплата – с 5 по 11 февраля."
           },
@@ -4994,7 +4994,7 @@
           "kind": "interview",
           "term": "2027-03",
           "note": {
-            "en": "On 16 January 2027 from 10:00 Korean time (06:00 in Tashkent), in person or online. Only its score counts, and whoever misses it is refused.",
+            "en": "On 16 January 2027 from 10:00 Korean time (06:00 in Tashkent), in person or online. Only its score counts, and if you miss it, you are refused.",
             "uz": "2027-yil 16-yanvarda, Koreya vaqti bilan soat 10:00 dan (Toshkentda 06:00), yuzma-yuz yoki onlayn. Faqat shuning bali hisobga olinadi, qatnashmagan qabul qilinmaydi.",
             "ru": "16 января 2027 года с 10:00 по корейскому времени (06:00 в Ташкенте), очно или онлайн. Учитывается только его балл, а пропустившим отказывают."
           },
@@ -5033,7 +5033,7 @@
           "source": "vn-notice",
           "quote": "베트남 국적 지원자 위주로 상담이 이루어질 예정 … 상담운영일시: 2026년 12월 23일(수) ~ 2027년 1월 6일(수) 13시-16시 … 주말 및 공휴일 미운영 … 상담문의: 02-760-8098 … 서류제출마감: 2027년 1월 6일(수) 17시 마감 … 상상관 1010호 … 제출 서류가 완벽하다면 반드시 상담하실 필요는 없습니다 [English: the talks are held mainly for applicants with Vietnamese citizenship; 23 December 2026 to 6 January 2027, 13:00 to 16:00, not on weekends and holidays; questions: 02-760-8098; papers by 6 January 2027, 17:00, Sangsang-gwan room 1010; if the papers are complete, a talk is not necessary]",
           "note": {
-            "en": "People from Vietnam are invited to a talk before they hand in their papers. From 23 December to 6 January, on working days from 13:00 to 16:00 Korean time (11:00 to 14:00 in Vietnam): +82-2-760-8098. If your papers are complete, no talk is needed; if you bring them yourself, take them to room 1010 of Sangsang-gwan by 17:00 on 6 January.",
+            "en": "People from Vietnam are invited to a talk before they hand in their documents. From 23 December to 6 January, on working days from 13:00 to 16:00 Korean time (11:00 to 14:00 in Vietnam): +82-2-760-8098. If your documents are complete, no talk is needed; if you bring them yourself, take them to room 1010 of Sangsang-gwan by 17:00 on 6 January.",
             "uz": "Vyetnamdan topshirayotganlar hujjat topshirishdan oldin suhbatga chaqiriladi. 23-dekabrdan 6-yanvargacha, ish kunlari Koreya vaqti bilan 13:00 dan 16:00 gacha (Vyetnamda 11:00–14:00): +82-2-760-8098. Hujjatlaringiz to'liq bo'lsa, suhbat shart emas; ularni o'zingiz olib borsangiz, 6-yanvar soat 17:00 gacha Sangsang-gwan binosining 1010-xonasiga topshiring.",
             "ru": "Поступающих из Вьетнама зовут на беседу до подачи документов. С 23 декабря по 6 января, по рабочим дням с 13:00 до 16:00 по корейскому времени (с 11:00 до 14:00 во Вьетнаме): +82-2-760-8098. Если документы в полном порядке, беседа не нужна; если приносите их сами, сдайте их до 17:00 6 января в кабинет 1010 корпуса Sangsang-gwan."
           }
@@ -5058,8 +5058,8 @@
           "quote": "Short-term stay (B, C series) and D-3/E-9/E-10/G-1 holders are generally restricted from … changing to D-2; ask the Immigration Office about exceptional changes … Immigration Contact Center: 1345",
           "note": {
             "en": "If you already live in Korea, not every visa can be changed to a student visa there. As a rule this cannot be done with D-3, E-9, E-10 and G-1 or with a visa for a short stay (B, C). Ask the immigration office before you apply, telephone 1345.",
-            "uz": "Hozir Koreyada yashayotgan bo'lsangiz, har qanday viza u yerda talaba vizasiga almashtirilmaydi. D-3, E-9, E-10, G-1 va qisqa muddatli (B, C) vizalar odatda almashtirilmaydi. Topshirishdan oldin migratsiya idorasidan so'rang, telefon 1345.",
-            "ru": "Если вы уже живёте в Корее, не всякую визу можно там сменить на студенческую. Как правило, нельзя сменить D-3, E-9, E-10, G-1 и краткосрочные (B, C). До подачи спросите в миграционной службе, телефон 1345."
+            "uz": "Hozir Koreyada yashayotgan bo'lsangiz, har qanday viza u yerda talaba vizasiga almashtirilmaydi. D-3, E-9, E-10, G-1 va qisqa muddatli (B, C) vizalar odatda almashtirilmaydi. Topshirishdan oldin immigratsiya idorasidan so'rang, telefon 1345.",
+            "ru": "Если вы уже живёте в Корее, не всякую визу можно там сменить на студенческую. Как правило, нельзя сменить D-3, E-9, E-10, G-1 и краткосрочные (B, C). До подачи спросите в иммиграционной службе, телефон 1345."
           }
         }
       ],
@@ -5173,7 +5173,7 @@
           "original": "yes",
           "term": "2027-03",
           "note": {
-            "en": "For one department only; printed after the online application and sent with the papers to: Graduate School Academic Affairs Team, Sangsang-gwan 1002, Hansung University, 116 Samseongyo-ro 16-gil, Seongbuk-gu, Seoul 02876.",
+            "en": "For one department only; printed after the online application and sent with the documents to: Graduate School Academic Affairs Team, Sangsang-gwan 1002, Hansung University, 116 Samseongyo-ro 16-gil, Seongbuk-gu, Seoul 02876.",
             "uz": "Faqat bitta yo'nalishga; onlayn arizadan keyin chop etiladi va hujjatlar bilan shu manzilga yuboriladi: Graduate School Academic Affairs Team, Sangsang-gwan 1002, Hansung University, 116 Samseongyo-ro 16-gil, Seongbuk-gu, Seoul 02876.",
             "ru": "Только на одно направление; распечатывается после онлайн-заявки и отправляется с документами по адресу: Graduate School Academic Affairs Team, Sangsang-gwan 1002, Hansung University, 116 Samseongyo-ro 16-gil, Seongbuk-gu, Seoul 02876."
           },
@@ -5256,7 +5256,7 @@
           "source": "grad",
           "quote": "Copies of the applicant's and parents' passports are required … (Proof of Same Person) … If renamed and the name on documents differs from the application form",
           "note": {
-            "en": "If you have changed your name and a paper shows the old one, add an official paper which says that it is the same person.",
+            "en": "If you have changed your name and a document shows the old one, add an official document which says that it is the same person.",
             "uz": "Ismingiz o'zgargan bo'lsa va biror hujjatda eskisi turgan bo'lsa, bu bir odam ekanini tasdiqlaydigan rasmiy hujjatni ham qo'shing.",
             "ru": "Если вы меняли имя и в каком-то документе стоит прежнее, приложите официальную бумагу о том, что это один и тот же человек."
           }
@@ -5281,7 +5281,7 @@
           "original": "yes",
           "term": "2027-03",
           "note": {
-            "en": "An official paper that shows who your parents are and their citizenship, not older than a year. If they are divorced or one of them has died, add the paper about that.",
+            "en": "An official document that shows who your parents are and their citizenship, not older than a year. If they are divorced or one of them has died, add the document about that.",
             "uz": "Ota-onangiz kimligini va ularning fuqaroligini ko'rsatadigan rasmiy hujjat, bir yildan eski bo'lmasin. Ular ajrashgan yoki biri vafot etgan bo'lsa, shu haqdagi hujjatni ham qo'shing.",
             "ru": "Официальный документ, из которого видно, кто ваши родители и какое у них гражданство, не старше года. Если они в разводе или один из них умер, приложите документ об этом."
           },
@@ -5350,7 +5350,7 @@
           "original": "yes",
           "term": "2027-03",
           "note": {
-            "en": "The university's list of papers, with each one ticked.",
+            "en": "The university's list of documents, with each one ticked.",
             "uz": "Universitetning hujjatlar ro'yxati, har biri belgilangan holda.",
             "ru": "Список документов вуза с отметкой у каждого."
           },
@@ -5363,7 +5363,7 @@
           "original": "yes",
           "term": "2027-03",
           "note": {
-            "en": "Not a must: up to two letters from your professors on the university's form. If you did your master's at Hansung, a letter takes the place of the papers from your university abroad.",
+            "en": "Not a must: up to two letters from your professors on the university's form. If you did your master's at Hansung, a letter takes the place of the documents from your university abroad.",
             "uz": "Shart emas: professorlaringizdan universitet shaklida ko'pi bilan ikkita xat. Magistraturani Hansungda tugatgan bo'lsangiz, xat chet eldagi universitetingiz hujjatlari o'rniga o'tadi.",
             "ru": "Не обязательно: до двух писем от ваших профессоров на форме вуза. Если магистратуру вы окончили в Хансоне, письмо заменяет документы вашего зарубежного вуза."
           },

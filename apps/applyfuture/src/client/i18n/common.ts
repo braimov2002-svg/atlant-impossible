@@ -5,7 +5,6 @@ export const common = dict({
   app: ['ApplyFuture', 'ApplyFuture', 'ApplyFuture'],
   /** The two lines of the brand. */
   slogan: ['Bitta profil. Butun kelajaging.', 'Один профиль. Всё твоё будущее.', 'Apply once. Shape your future.'],
-  app_about: ["Chet elda o'qishga ariza", 'Поступление за рубеж', 'Study abroad, one application'],
 
   // the menu
   home: ['Asosiy', 'Главная', 'Home'],
@@ -18,6 +17,7 @@ export const common = dict({
   messages: ['Xabarlar', 'Сообщения', 'Messages'],
   notifications: ['Bildirishnomalar', 'Уведомления', 'Notifications'],
   settings: ['Sozlamalar', 'Настройки', 'Settings'],
+  office: ['Ofis sozlamalari', 'Настройки офиса', 'Office settings'],
   queue: ['Navbat', 'Очередь', 'Queue'],
   students: ['Talabalar', 'Студенты', 'Students'],
   catalog: ['Katalog', 'Каталог', 'Catalog'],
@@ -60,7 +60,6 @@ export const common = dict({
   page_prev: ['Oldingilari', 'Предыдущие', 'Previous'],
   page_next: ['Keyingilari', 'Следующие', 'Next'],
   show_more: ["Yana ko'rsatish", 'Показать ещё', 'Show more'],
-  show_less: ['Yopish', 'Свернуть', 'Show less'],
   yes: ['Ha', 'Да', 'Yes'],
   no: ["Yo'q", 'Нет', 'No'],
   choose: ['Tanlang', 'Выберите', 'Choose'],
@@ -69,11 +68,11 @@ export const common = dict({
 
   // states
   loading: ['Yuklanmoqda', 'Загрузка', 'Loading'],
-  offline: ["Internet yo'q. Oxirgi yuklangan ma'lumot ko'rsatilyapti.", 'Нет интернета. Показаны последние загруженные данные.', 'You are offline. This is the last loaded data.'],
+  offline: ["Internet yo'q. Oxirgi yuklangan ma'lumot ko'rsatilyapti.", 'Нет интернета. Показано то, что загрузилось раньше.', 'You are offline. This is what was loaded last.'],
   new_version: ['Ilovaning yangi versiyasi chiqdi', 'Вышла новая версия приложения', 'A new version is ready'],
   update_now: ['Yangilash', 'Обновить', 'Update'],
   page_missing: ['Bunday sahifa topilmadi', 'Страница не найдена', 'There is no such page'],
-  page_missing_hint: ["Manzil o'zgargan yoki xato yozilgan bo'lishi mumkin.", 'Адрес изменился или набран с ошибкой.', 'The address has changed or was mistyped.'],
+  page_missing_hint: ["Manzil o'zgargan yoki xato yozilgan bo'lishi mumkin.", 'Возможно, адрес изменился или набран с ошибкой.', 'The address may have changed or been mistyped.'],
   go_home: ["Asosiy sahifaga o'tish", 'На главную', 'Go to the home page'],
   unsaved: ["Saqlanmagan o'zgarishlar bor", 'Есть несохранённые изменения', 'You have unsaved changes'],
   unsaved_hint: ["Chiqib ketsangiz, ular yo'qoladi.", 'Если уйти, они пропадут.', 'They will be lost if you leave.'],
@@ -81,7 +80,7 @@ export const common = dict({
   stay: ['Qolish', 'Остаться', 'Stay'],
 
   // unknown values
-  unknown: ['aniqlanmagan', 'не уточнено', 'not confirmed yet'],
+  unknown: ['aniqlanmagan', 'не определено', 'not determined'],
   about_date: ['taxminan', 'примерно', 'approximately'],
   estimate: [
     "Biz javoblaringizni rasmiy talablar bilan solishtiramiz. Qabul qilish yoki qilmaslikni universitet hal qiladi.",
@@ -120,7 +119,6 @@ export const common = dict({
 
   // files
   file_kinds: ['PDF, JPG yoki PNG, 10 MB gacha', 'PDF, JPG или PNG, до 10 МБ', 'PDF, JPG or PNG, up to 10 MB'],
-  pdf_file: ['PDF hujjat', 'PDF-документ', 'PDF document'],
 
   language: ['Til', 'Язык', 'Language'],
   theme: ["Ko'rinish", 'Оформление', 'Appearance'],

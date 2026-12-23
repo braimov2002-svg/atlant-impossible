@@ -226,7 +226,11 @@ app.post('/me', signedIn, async (c) => {
   return c.json({ ok: true });
 });
 
-app.get('/export', signedIn, studentOnly, async (c) => c.json(await exportOf(c.env, c.get('user'))));
+app.get('/export', signedIn, studentOnly, async (c) => {
+  const me = c.get('user');
+  await limit(c.env.DB, `export:${me.id}`, 10, 60);
+  return c.json(await exportOf(c.env, me));
+});
 
 app.post('/delete', signedIn, studentOnly, async (c) => {
   const me = c.get('user');
@@ -281,6 +285,7 @@ app.post('/reset', async (c) => {
   const link = await findLink(db, 'reset', b.token);
   if (!link) return bad('link_expired');
   const { hash, salt } = await hashPassword(password);
+  const old = await first(db, 'SELECT 1 FROM users WHERE id = ? AND (pass_hash IS NOT NULL OR google_sub IS NOT NULL)', link.user_id);
   const [, done] = await db.batch<{ id: number; role: Role }>([
     // Of two at once only one still finds the link.
     stmt(db, 'DELETE FROM one_time WHERE token_hash = ?', link.token_hash),
@@ -298,8 +303,8 @@ app.post('/reset', async (c) => {
   const u = done.results.at(0);
   if (!u) return bad('link_expired');
   await startSession(c, u);
-  // The administrator gave this link out: somebody else may have opened it.
-  if (link.data !== 'mail') {
+  // The administrator gave this link out: somebody else may have opened it. A new colleague's first password is no news to them.
+  if (link.data !== 'mail' && old) {
     await passwordSet(db, u.id).run();
     await deliver(c, [u.id]);
   }

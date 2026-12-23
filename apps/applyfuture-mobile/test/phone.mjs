@@ -281,6 +281,8 @@ const steps = {
     await app('go', { path: '/docs' });
     await app('press', { name: 'Start uploading' });
     await app('pick', PAPER);
+    await sleep(1500);
+    await shot('picked');
     await app('press', { name: 'Upload' });
     await app('sees', { text: 'Document uploaded', ms: 80_000 });
     await shot('uploaded');

@@ -396,7 +396,8 @@ dialog.sheet::backdrop { background: var(--veil); }
 @keyframes settle { from, to { pointer-events: none; } }
 .sheet-head { display: flex; align-items: center; gap: 8px; padding: 14px 8px 8px 20px; }
 .sheet-head h2 { flex: 1; min-width: 0; outline: 0; /* only the place where reading begins */ }
-.sheet-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 8px 20px 24px; }
+/* As high as what it holds, then as the screen allows. Not «flex: 1»: Safari takes that for no height at all where the sheet has none of its own. */
+.sheet-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 8px 20px 24px; }
 .sheet-body:empty { padding-block: 0 8px; } /* a question that needs no more words */
 .sheet-foot { display: flex; flex-direction: column-reverse; gap: 10px; padding: 12px 20px calc(16px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); }
 @media (min-width: 600px) {

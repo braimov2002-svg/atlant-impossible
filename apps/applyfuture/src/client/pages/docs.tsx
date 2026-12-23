@@ -69,12 +69,12 @@ function Papers({ needed, apps, docs, profile, reload }: Known & { reload: () =>
   const next = line.slice(line.findIndex((i) => keyOf(i) === last) + 1).find((i) => plan.open.includes(i)) ?? plan.open[0];
 
   const openId = Number(query.get('doc'));
-  /** Its new version is on the way: until then the old one stays in view. */
+  /** Its new version is on the way or has just arrived: until that one can be shown the old one stays in view. */
   const [swapping, setSwapping] = useState(false);
   const kept = useRef<DocInfo>(undefined);
   const found = docs.find((d) => d.id === openId);
   kept.current = found ?? kept.current;
-  const opened = found ?? (swapping ? kept.current : undefined);
+  const opened = found ?? (swapping || up?.what.replaces === openId ? kept.current : undefined);
   /** Opened from this page: then «back» closes it. */
   const [inside, setInside] = useState(false);
   const before = useRef(openId);

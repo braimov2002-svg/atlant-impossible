@@ -179,7 +179,8 @@ export default {
     await s.at(/^\/apps\/\d+$/);
     const { applications: [made] } = await s.api('GET', '/applications');
     t.check(made.program.code === 'bachelor-en' && made.term === round.term, `applied for ${made.program.code}, ${made.term}`);
-    await s.ready();
+    // Its own page would ask for it once more.
+    await s.open(ENGLISH);
     await s.api('DELETE', `/applications/${made.id}`);
     const after = await on(1);
     t.check(!/You can apply now|today|tomorrow/.test(after), `the day after: ${after}`);

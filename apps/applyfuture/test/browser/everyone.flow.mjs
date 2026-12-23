@@ -339,7 +339,7 @@ export default {
   },
 
   'with letters twice as large on a phone all words are there, none on another': long(async (t) => {
-    if (!t.phone) return;
+    if (!t.phone || t.engine !== 'chromium') return; // only there a test can make the letters of the device larger
     for (const [who, p] of [['guest', await t.guest('ru')], ['student', await t.student({ profile: true, lang: 'en' })]]) {
       dead(t);
       await opened(p);

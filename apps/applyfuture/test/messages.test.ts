@@ -80,7 +80,7 @@ describe('the conversation', () => {
     expect(await many('SELECT DISTINCT read_at FROM messages')).toEqual([{ read_at: '2026-01-01 00:00:00' }]);
   });
 
-  it('gives the last 200, oldest first, and with `after` only what is newer', async () => {
+  it('gives the last 200, oldest first, with `after` only what is newer, with `before` what came earlier', async () => {
     await env.DB.batch(Array.from({ length: 205 }, (_, i) => env.DB.prepare('INSERT INTO messages (student_id, author_id, staff, body) VALUES (?, ?, 1, ?)').bind(student.id, keeper.id, `m${i + 1}`)));
     const get = async (q = '') => (await student.c('GET', `/messages${q}`)).body.messages as Message[];
     const list = await get();
@@ -88,6 +88,7 @@ describe('the conversation', () => {
     expect((await get(`?after=${list[197].id}`)).map((m) => m.body)).toEqual(['m204', 'm205']);
     expect(await get(`?after=${list[199].id}`)).toEqual([]);
     expect(await get('?after=x')).toHaveLength(200);
+    expect((await get(`?before=${list[0].id}`)).map((m) => m.body)).toEqual(['m1', 'm2', 'm3', 'm4', 'm5']);
   });
 
   it('needs words, and from our staff also a student', async () => {

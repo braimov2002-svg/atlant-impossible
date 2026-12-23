@@ -290,6 +290,21 @@ export default {
     }
   },
 
+  'the beginning of a long conversation is one press away': async (t) => {
+    const [s, m] = [await t.student({ profile: true }), await t.member('admin')];
+    const student_id = await idOf(s);
+    for (let i = 1; i <= 203; i++) await m.api('POST', '/messages', { student_id, body: `Xabar ${i}.` });
+    await s.open('/messages');
+    await s.sees('Xabar 203.');
+    await s.seesNot('Xabar 3.');
+    await s.press('Yana ko‘rsatish');
+    await s.page.getByText('Xabar 1.', { exact: true }).waitFor();
+    const list = await s.page.getByRole('log').boundingBox();
+    const first = await s.page.getByText('Xabar 4.', { exact: true }).boundingBox();
+    t.check(first.y > list.y && first.y < list.y + list.height, 'what was read before is no longer in sight');
+    await s.seesNot('Yana ko‘rsatish');
+  },
+
   'a reminder goes out in the language of the student, who then gets somebody of their own': async (t) => {
     t.allow(/^404 GET \/api\/(staff\/students\/|messages\?student=)\d+$/);
     const name = named('Kamila');

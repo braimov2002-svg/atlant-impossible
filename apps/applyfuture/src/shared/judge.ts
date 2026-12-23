@@ -205,11 +205,12 @@ function papers(program: Program, i: Intake | null, p: Profile, s: Setting): Che
   const close = i && closeOf(i, s.today);
   // Where the papers themselves have to be there in time, a courier needs a week of it.
   const post = byPost(program);
-  const day = (post && close && i!.docs_by) || close;
+  const by = post && close ? i!.docs_by : null;
+  const day = by || close;
   const late = !!day && missing.length > 0 && daysBetween(s.today, day) < s.rules.prep_days + (post ? s.rules.post_days : 0);
   const check: Check =
     late && p.extra.ready === null ? { ...base, state: 'ask', why: 'untold', question: 'ready', docs: missing, day }
-    : late ? { ...base, state: 'lack', why: 'too_late', docs: missing, day, ...(post ? { post } : {}) }
+    : late ? { ...base, state: 'lack', why: 'too_late', docs: missing, day, ...(by ? { post: true as const } : {}) }
     : missing.length ? { ...base, state: 'met', why: 'to_prepare', docs: missing }
     : { ...base, state: 'met', why: 'fine' };
   return settle(check, doubtful?.proof ? { proof: doubtful.proof } : null, s.today);

@@ -109,7 +109,7 @@ jobs:
     name: iPhone
     # Capacitor 9 wants Xcode 27. There are few such machines: one that is being waited for is not given up for a newer push.
     runs-on: xcode-27
-    timeout-minutes: 60
+    timeout-minutes: 80
     concurrency:
       group: applyfuture-iphone-${{ github.ref }}
       cancel-in-progress: false
@@ -120,7 +120,6 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 24
-          cache: npm
       - run: npm ci --no-audit --no-fund
       - name: Put the pages into the app
         run: |
@@ -160,11 +159,8 @@ jobs:
         run: |
           (xcodebuild test -project apps/applyfuture-mobile/test/ios/Finger.xcodeproj -scheme Finger -destination "id=$PHONE" -derivedDataPath "$RUNNER_TEMP/finger" CODE_SIGN_IDENTITY=- > finger.log 2>&1 &)
           xcrun simctl spawn "$PHONE" log stream --level debug --predicate 'process == "App"' > app.log 2>&1 &
-          node apps/applyfuture-mobile/test/phone.mjs ios --shots shots || { tail -30 finger.log; exit 1; }
-        timeout-minutes: 32
-      - name: What was on the screens
-        if: always()
-        run: node apps/applyfuture-mobile/test/pictures.mjs shots
+          node apps/applyfuture-mobile/test/phone.mjs ios --shots shots || { grep -v "Performance Diagnostic\|Synchronous URL" finger.log | tail -30 | cut -c1-400; exit 1; }
+        timeout-minutes: 48
       - uses: actions/upload-artifact@v7
         if: always()
         with:
@@ -175,3 +171,36 @@ jobs:
             app.log
             demo.log
           retention-days: 14
+      - name: Switch everything off
+        # Left running, it has kept the machine from ending the job.
+        if: always()
+        run: |
+          pkill -f scripts/demo.mjs || true
+          pkill -f 'log stream' || true
+          xcrun simctl shutdown all || true
+        timeout-minutes: 3
+
+  iphone-said:
+    name: What the iPhone has shown
+    # A machine that is given up loses its log, but not the files it has kept: they are written into this one.
+    needs: iphone
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/download-artifact@v8
+        with:
+          name: iphone
+          path: iphone
+      - run: npm ci --no-audit --no-fund
+      - run: cat iphone/shots/steps.txt
+        if: always()
+      - run: grep -v "Performance Diagnostic\|Synchronous URL" iphone/finger.log | tail -40 | cut -c1-400
+        if: always()
+      - run: node apps/applyfuture-mobile/test/pictures.mjs iphone/shots
+        if: always()

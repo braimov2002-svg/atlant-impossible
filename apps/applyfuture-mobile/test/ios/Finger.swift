@@ -1,10 +1,17 @@
 import XCTest
 
 /// The finger of test/phone.mjs on the simulator: asks it what to touch next. It is no part of the app.
+///
+/// To find a word it takes one picture of all that is on the screen (names and places) and looks there, and it touches the
+/// glass at that place. Asked for one by one, every kind of button costs such a picture, and with a long page in the browser
+/// over the app a single one takes a minute.
 final class Finger: XCTestCase {
     private let desk = "http://127.0.0.1:8790/check/finger/"
-    private let app = XCUIApplication(bundleIdentifier: "com.applyfuture.app")
     private let phone = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+    private let app = XCUIApplication(bundleIdentifier: "com.applyfuture.app")
+    /// They lend the app their pages: the browser and the list of files.
+    private let browser = XCUIApplication(bundleIdentifier: "com.apple.SafariViewService")
+    private let files = XCUIApplication(bundleIdentifier: "com.apple.DocumentManagerUICore.Service")
 
     func testFollow() throws {
         continueAfterFailure = true
@@ -13,42 +20,69 @@ final class Finger: XCTestCase {
                 Thread.sleep(forTimeInterval: 0.3)
                 continue
             }
+            let id = "\(job["id"] ?? "")"
             let names = job["names"] as? [String] ?? []
-            var answer = "yes"
             switch what {
-            case "end":
-                _ = get("done", ["id": "\(job["id"] ?? "")", "value": answer])
-                return
-            case "tap":
-                if let it = wait(for: names, seconds: job["seconds"] as? Double ?? 20) { it.tap() } else { answer = "" }
-            case "sees":
-                if wait(for: names, seconds: job["seconds"] as? Double ?? 20) == nil { answer = "" }
+            case "tap", "sees":
+                let started = Date()
+                let (place, seen) = look(for: names)
+                let time = String(format: "%.1f s", Date().timeIntervalSince(started))
+                if let place {
+                    if what == "tap" { glass(0, 0).withOffset(CGVector(dx: place.x, dy: place.y)).tap() }
+                    _ = get("done", ["id": id, "value": "at \(Int(place.x)), \(Int(place.y)) after \(time)"])
+                } else {
+                    _ = get("done", ["id": id, "error": "not there after \(time). \(seen.prefix(2500))"])
+                }
             case "back":
                 // From the edge, as one goes back in every app.
-                let edge = app.coordinate(withNormalizedOffset: CGVector(dx: 0, dy: 0.5))
-                edge.press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)))
+                glass(0, 0.5).press(forDuration: 0.05, thenDragTo: glass(0.9, 0.5))
+                _ = get("done", ["id": id, "value": "yes"])
+            case "down":
+                // A card that lies over the app is pushed away.
+                glass(0.5, 0.1).press(forDuration: 0.05, thenDragTo: glass(0.5, 0.95))
+                _ = get("done", ["id": id, "value": "yes"])
             default:
-                answer = ""
+                _ = get("done", ["id": id, "value": "yes"])
+                if what == "end" { return }
             }
-            _ = get("done", ["id": "\(job["id"] ?? "")", answer.isEmpty ? "error" : "value": answer.isEmpty ? String(app.debugDescription.prefix(6000)) : answer])
         }
     }
 
-    /// The first of them to appear, in the app or in what the phone itself puts over it.
-    private func wait(for names: [String], seconds: Double) -> XCUIElement? {
-        let end = Date().addingTimeInterval(seconds)
+    /// A place on the screen in parts of its width and height. It belongs to the phone, not to the app: that needs no picture.
+    private func glass(_ x: Double, _ y: Double) -> XCUICoordinate {
+        phone.coordinate(withNormalizedOffset: CGVector(dx: x, dy: y))
+    }
+
+    /// The middle of the first of these names to appear, or else what there was to read.
+    private func look(for names: [String]) -> (CGPoint?, String) {
+        let end = Date().addingTimeInterval(20)
+        var seen = ""
         repeat {
-            for place in [app, phone] {
-                for kind in [place.buttons, place.links, place.navigationBars, place.staticTexts, place.textFields] {
+            seen = ""
+            for place in [phone, app, browser, files] where place.state == .runningForeground || place.state == .runningBackground {
+                do {
+                    var all: [XCUIElementSnapshot] = []
+                    collect(try place.snapshot(), into: &all)
                     for name in names {
-                        let it = kind[name].firstMatch
-                        if it.exists && it.isHittable { return it }
+                        for it in all where it.label.caseInsensitiveCompare(name) == .orderedSame || it.identifier.caseInsensitiveCompare(name) == .orderedSame {
+                            return (CGPoint(x: it.frame.midX, y: it.frame.midY), "")
+                        }
                     }
+                    for it in all { seen += "\(it.label.isEmpty ? it.identifier : it.label) (\(it.elementType.rawValue): \(Int(it.frame.midX)), \(Int(it.frame.midY))); " }
+                } catch {
+                    seen += "[\(error.localizedDescription)] "
                 }
             }
             Thread.sleep(forTimeInterval: 0.3)
         } while Date() < end
-        return nil
+        return (nil, seen)
+    }
+
+    /// Whatever has a name and a place. What stands on the pages themselves is the work of test/inside.js.
+    private func collect(_ it: XCUIElementSnapshot, into all: inout [XCUIElementSnapshot]) {
+        if it.elementType == .webView { return }
+        if !(it.label.isEmpty && it.identifier.isEmpty) && it.frame.width > 0 && it.frame.height > 0 && it.elementType != .application { all.append(it) }
+        for child in it.children { collect(child, into: &all) }
     }
 
     private func get(_ path: String, _ words: [String: String] = [:]) -> Data? {

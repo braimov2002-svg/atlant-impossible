@@ -29,6 +29,11 @@ export default function Overview() {
         ) : (
           <>
             <Waiting queue={queue} list={countries} />
+            <Link className="dl-wait pv-way" to="/staff/data/preview">
+              <Icon name="student" size={28} />
+              <span className="stack g4"><span className="row-title">{t('pv_title')}</span><span className="row-sub">{t('pv_sub')}</span></span>
+              <Icon name="caret-right" size={18} />
+            </Link>
             <Progress list={countries} />
             <Section title={t('dl_by_country')} action={admin && <Btn kind="soft" size="s" icon="plus" onClick={() => setAdding(true)}>{t('dl_add_country')}</Btn>}><Countries list={countries} /></Section>
           </>

@@ -286,12 +286,12 @@ export default {
     await s.page.route('**/api/pulse', (r) => r.fulfill({ status: 401, json: { error: 'signed_out' } }));
     await s.page.evaluate(() => window.dispatchEvent(new Event('apply:signed-out')));
     await s.page.getByRole('dialog', { name: 'Qayta kiring' }).waitFor();
-    await s.page.unroute('**/api/pulse');
     await keeps(t, box, 'Maxfiy gap');
     await s.press('Chiqib ketish');
     await s.sees('Saqlanmagan o‘zgarishlar bor');
     await s.page.locator('dialog[open]').last().getByRole('button', { name: 'Chiqib ketish', exact: true }).click();
     await s.at((/^\/login/));
+    await s.page.unroute('**/api/pulse'); // not before: the app asks when its window comes to the front, and would close the question
     await s.type('Email', next.email);
     await s.page.locator('input[type="password"]').first().fill(t.PASSWORD);
     await s.press('Kirish');

@@ -2,25 +2,69 @@ import { dict } from './index';
 
 /** The results, the star, and asking us for a university that is missing. */
 export const study = dict({
-  // --- the answer on top; a number and its word stay on one line
-  can: ['Hozir {n}\u00a0ta dasturga topshira olasiz', 'Сейчас вы можете подать заявку на {n}\u00a0{n:программу|программы|программ}', 'You can apply to {n}\u00a0{n:programme|programmes} now'],
-  can_b: ['{n}\u00a0ta dasturga shart bilan topshira olasiz', 'С условием вам {n:доступна|доступны|доступно} {n}\u00a0{n:программа|программы|программ}', '{n}\u00a0{n:programme is|programmes are} possible with a condition'],
-  can_c: ["Hozir topshirsa bo'ladigan dastur yo'q: eng yaqiniga {n}\u00a0qadam qoldi", 'Подать заявку пока некуда: до ближайшей программы {n}\u00a0{n:шаг|шага|шагов}', 'Nothing to apply to yet: the nearest is {n}\u00a0{n:step|steps} away'],
-  ripe: ['Sizga {n}\u00a0ta dastur mos, faqat qabuli hozir ochiq emas', 'Вам {n:подходит|подходят|подходят} {n}\u00a0{n:программа|программы|программ}, но приём сейчас закрыт', '{n}\u00a0{n:programme fits|programmes fit} you, but applications are not open now'],
-  ripe_day: ["Birinchisi {day}da ochiladi. Arizani hozirdan tayyorlab qo'yish mumkin.", 'Первый откроется {day}. Заявку можно подготовить уже сейчас.', 'The first ones open on {day}. You can already prepare your application.'],
-  can_no: ["Bu dasturlarning hech biriga hozircha topshirib bo'lmaydi", 'Ни на одну из этих программ пока нельзя подать заявку', 'None of these programmes is possible for you now'],
+  // --- the answer on top: how many universities in which countries; a number and its word stay on one line
+  head_field: ["{x} bo'yicha {k}\u00a0ta davlatda {n}\u00a0ta universitet", '{x}: {n}\u00a0{n:университет|университета|университетов} в\u00a0{k}\u00a0{k:стране|странах|странах}', 'For {x}: {n}\u00a0{n:university|universities} in {k}\u00a0{k:country|countries}'],
+  head_fields: ["Tanlagan sohalaringiz bo'yicha {k}\u00a0ta davlatda {n}\u00a0ta universitet", 'По вашим направлениям: {n}\u00a0{n:университет|университета|университетов} в\u00a0{k}\u00a0{k:стране|странах|странах}', 'For the fields you chose: {n}\u00a0{n:university|universities} in {k}\u00a0{k:country|countries}'],
+  head_level: ['{x}: {k}\u00a0ta davlatda {n}\u00a0ta universitet', '{x}: {n}\u00a0{n:университет|университета|университетов} в\u00a0{k}\u00a0{k:стране|странах|странах}', '{x}: {n}\u00a0{n:university|universities} in {k}\u00a0{k:country|countries}'],
+  head_all: ['{k}\u00a0ta davlatda {n}\u00a0ta universitet', '{n}\u00a0{n:университет|университета|университетов} в\u00a0{k}\u00a0{k:стране|странах|странах}', '{n}\u00a0{n:university|universities} in {k}\u00a0{k:country|countries}'],
+  head_country: ['{x}: {n}\u00a0ta universitet', '{x}: {n}\u00a0{n:университет|университета|университетов}', '{x}: {n}\u00a0{n:university|universities}'],
+  // {x} and {y} are numbers; in Uzbek with their ending: "3 tasiga", "bittasiga"
+  sum_a: ['Hozir {x} topshira olasiz.', 'Сейчас вы можете подать заявку в\u00a0{x} из них.', 'You can apply to {x} of them now.'],
+  sum_ab: ['Hozir {x} topshira olasiz, yana {y} shart bilan.', 'Сейчас вы можете подать заявку в\u00a0{x} из них, ещё в\u00a0{y} с условием.', 'You can apply to {x} of them now, and to {y}\u00a0more with a condition.'],
+  sum_b: ['Shart bilan {x} topshira olasiz.', 'В\u00a0{x} из них вы можете подать заявку с условием.', 'You can apply to {x} of them with a condition.'],
+  sum_also: ['Yana {x} sizga mos: faqat qabul ochilishini kutish qoldi.', 'Ещё {x}: всё подходит, осталось дождаться приёма.', '{x}\u00a0more: everything fits, only the intake has to open.'],
+  sum_wait: ["Hozir topshirib bo'lmaydi, lekin {x} talablariga javob berasiz: faqat qabul ochilishini kutish qoldi.", 'Сейчас подать заявку нельзя, но требования {x} из них вы выполняете: осталось дождаться приёма.', 'You cannot apply yet, but you meet the requirements of {x} of them: only the intake has to open.'],
+  sum_day: ['Birinchisi {day}da ochiladi.', 'Первый приём откроется {day}.', 'The first one opens on {day}.'],
+  sum_none: ["Hozircha hech biriga topshirib bo'lmaydi. Har birida nima yetishmasligi yozilgan.", 'Пока ни в один из них нельзя подать заявку. У каждого написано, чего не хватает.', 'You cannot apply to any of them yet. Each one says what is missing.'],
+  sum_no: ["Hozircha hech biri bo'lmaydi. Qaysi talab bajarilmagani har birida yozilgan.", 'Сейчас ни один из них не получится. У каждого написано, какое требование не выполнено.', 'None of them is possible for you now. Each one says which requirement is not met.'],
+  not_counted: ["Ma'lumoti yuklanmagani uchun hisobga kirmadi: {x}.", 'Не учтено, потому что данные не загрузились: {x}.', 'Not counted, because the data did not load: {x}.'],
+  only_courses: ['Faqat tayyorlov kurslari topildi: {n}\u00a0ta universitet', 'Нашлись только подготовительные курсы: {n}\u00a0{n:университет|университета|университетов}', 'Only preparatory courses found: {n}\u00a0{n:university|universities}'],
+  only_courses_text: ["Tanlagan sohangizda dastur topilmadi, faqat til kursi yoki tayyorlov yili bor.", 'Программы по вашему направлению не нашлось, есть только языковой курс или подготовительный год.', 'There is no programme in your field here, only a language course or a foundation year.'],
+  hidden: ["Yana {n}\u00a0ta universitet ko'rsatilmadi, chunki siz tanlagansiz: {x}.", 'Ещё {n}\u00a0{n:университет не показан|университета не показаны|университетов не показаны}, потому что вы выбрали: {x}.', '{n}\u00a0more {n:university is|universities are} not shown, because you chose: {x}.'],
+  hidden_price: ['Shulardan {n}\u00a0tasining narxi hali aniqlanmagan.', 'Из них у\u00a0{n} цена пока не определена.', 'For {n} of them the price is not determined yet.'],
+  show_hidden: ["Ularni ham ko'rsatish", 'Показать и их', 'Show them too'],
+
+  // --- the countries and how their universities stand; the number stands before the words
+  n_uni: ['{n}\u00a0ta universitet', '{n}\u00a0{n:университет|университета|университетов}', '{n}\u00a0{n:university|universities}'],
+  st_waiting: ['Mos, qabul ochilishi kutilmoqda', 'Подходит, ждём начала приёма', 'Fits, waiting for the intake'],
+  st_missing: ["Nimadir yetishmaydi yoki noma'lum", 'Чего\u2011то не хватает или что\u2011то неясно', 'Something missing or unknown'],
+  by_country: ['Davlatlar', 'Страны', 'Countries'],
+  all_countries: ['Hamma davlatlar', 'Все страны', 'All countries'],
+  other_countries: ['Boshqa davlatlar', 'Другие страны', 'Other countries'],
+  land_none: ["Hozircha sizga mos daraja va sohada dastur yo'q", 'Программ вашего уровня и направления пока нет', 'No programme for your level and field yet'],
+  /** Why a country has no number; the first of these that is true. */
+  land_failed: ["Ma'lumoti yuklanmadi. Nechta universitet borligini hozir ayta olmaymiz.", 'Данные не загрузились. Сколько там университетов, сейчас сказать нельзя.', 'Its data did not load, so we cannot say how many universities there are.'],
+  land_hidden: ["{n}\u00a0ta universitet bor, lekin ko'rsatilmadi, chunki siz tanlagansiz: {x}.", 'Есть {n}\u00a0{n:университет, но он не показан|университета, но они не показаны|университетов, но они не показаны}, потому что вы выбрали: {x}.', 'There {n:is|are} {n}\u00a0{n:university, but it is|universities, but they are} not shown, because you chose: {x}.'],
+  land_courses: ["Bu sohada dastur yo'q, {n}\u00a0ta universitetda faqat tayyorlov kursi bor.", 'Программ этого направления нет, только подготовительные курсы: {n}\u00a0{n:университет|университета|университетов}.', 'No programme in this field, only preparatory courses at {n}\u00a0{n:university|universities}.'],
+  land_checking: ['Universitetlari hali tekshirilmoqda', 'Университеты ещё проверяются', 'Its universities are still being checked'],
+  checking_x: ['{x}: universitetlarini hali tekshiryapmiz', '{x}: университеты ещё проверяются', '{x}: its universities are still being checked'],
+  key_question: ['Eng muhim savol', 'Самый важный вопрос', 'The question that matters most'],
+  conditions: ['Universitetlarning shartlariga javob bering', 'Ответьте на условия университетов', "Answer the universities' own conditions"],
+  conditions_text: ["{n}\u00a0ta dasturda javobingizni kutayotgan shart bor. Eng yaqinidan boshlang: {x}.", 'В\u00a0{n}\u00a0{n:программе|программах|программах} есть условие, которое ждёт вашего ответа. Начните с ближайшей: {x}.', '{n}\u00a0{n:programme has|programmes have} a condition that waits for your answer. Start with the nearest: {x}.'],
+  conditions_btn: ["Shartlarni ko'rish", 'Посмотреть условия', 'See the conditions'],
+  list: ['Universitetlar', 'Университеты', 'Universities'],
+  more_here: ['Yana {n}\u00a0ta dastur', 'Ещё {n}\u00a0{n:программа|программы|программ}', '{n}\u00a0more {n:programme|programmes}'],
+  opens_on: ['Qabul {day}da ochiladi', 'Приём откроется {day}', 'Applications open on {day}'],
+  found_u: ['{n}\u00a0ta universitet topildi', '{n:Найден|Найдены|Найдено} {n}\u00a0{n:университет|университета|университетов}', '{n}\u00a0{n:university|universities} found'],
+  courses_u: ['Til kurslari va tayyorlov yili: {n}\u00a0ta universitet', 'Языковые курсы и подготовительный год: {n}\u00a0{n:университет|университета|университетов}', 'Language courses and foundation years: {n}\u00a0{n:university|universities}'],
+  courses_text: ["Ular sohaning o'zini o'rgatmaydi, o'qishga tayyorlaydi.", 'Они готовят к учёбе, но самой специальности не учат.', 'They prepare you for studies, they do not teach the field itself.'],
+  show_u: ["{n}\u00a0ta universitetni ko'rish", 'Показать {n}\u00a0{n:университет|университета|университетов}', 'Show {n}\u00a0{n:university|universities}'],
+
   nothing: ["Bu filtrlarga mos dastur yo'q", 'Под эти фильтры не подходит ни одна программа', 'No programme matches these filters'],
   found: ['{n}\u00a0ta dastur topildi', '{n:Найдена|Найдены|Найдено} {n}\u00a0{n:программа|программы|программ}', '{n}\u00a0{n:programme|programmes} found'],
   not_found: ["«{q}» bo'yicha hech narsa topilmadi", 'По запросу «{q}» ничего не нашлось', 'Nothing found for “{q}”'],
   in_list: ['{k}\u00a0ta davlatda {n}\u00a0ta dastur', '{n}\u00a0{n:программа|программы|программ} в {k}\u00a0{k:стране|странах|странах}', '{n}\u00a0{n:programme|programmes} in {k}\u00a0{k:country|countries}'],
   opens: ["{x} bo'lsa, {n}\u00a0ta dastur ochiladi", '{x} откроет {n}\u00a0{n:программу|программы|программ}', '{x} would open {n}\u00a0{n:programme|programmes}'],
   opens_text: ['Ular uchun sizga faqat shu sertifikat yetishmayapti.', 'Для них вам не хватает только этого сертификата.', 'This certificate is the only thing you are missing for them.'],
+  /** Only for our staff: the results with everything that is entered. */
+  as_student: ["Talaba ko'zi bilan", 'Глазами студента', 'See it as a student'],
   my_answers: ['Javoblarim', 'Мои ответы', 'My answers'],
 
   // --- the letters
-  groups: ['Dasturlar guruhlari', 'Группы программ', 'Groups of programmes'],
+  groups: ['Dasturlar soni', 'Сколько программ', 'How many programmes'],
+  /** C: some of them are several steps away. */
+  c_here: ['Qadamlar qoldi', 'Остались шаги', 'Steps left'],
   none_here: ["Bu guruhda hozircha dastur yo'q.", 'В этой группе пока нет программ.', 'There is no programme in this group yet.'],
-  see_group: ["{x} guruhini ko'rish", 'Показать группу {x}', 'Show group {x}'],
   to_results: ["Natijalarga o'tish", 'Перейти к результатам', 'Go to the results'],
 
   // --- before anything is answered

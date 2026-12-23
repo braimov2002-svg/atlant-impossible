@@ -5,8 +5,8 @@
 import { FRESH_MONTHS, type University } from '../shared/catalog';
 import { tashkentToday } from '../shared/dates';
 import { columnsOf, fromColumns, PROGRAM_TABLES, spec, TABLES, toColumns, type FactRow, type FactTable } from '../shared/facts';
-import { briefOf, compile, oldestCheck, stateNow, type CatalogRecord, type FactState, type ProgramFacts, type Stored, type StoredSource } from '../shared/publish';
-import type { DataFact, DataInstitution, DataPlace, DataProgram, DataSource } from '../shared/types';
+import { briefOf, compile, oldestCheck, recordOf, stateNow, type CatalogRecord, type FactState, type RawRecord, type Stored, type StoredSource } from '../shared/publish';
+import type { DataFact, DataInstitution, DataPlace, DataProgram, DataRows, DataSource } from '../shared/types';
 import { all, bad, parse, stmt, type P } from './db';
 
 // --- many at once ---------------------------------------------------------------
@@ -86,7 +86,7 @@ const countStmt = (db: D1Database, id?: number) => {
   );
 };
 
-const LIST = `i.id, i.slug, i.name, i.name_local, i.country, i.city, i.kind, i.type, i.aliases, i.demo, i.state, i.active, i.checked_at, i.programs, i.confirmed, i.drafts, i.checked, i.old, ${RECOGNISED('i')} AS recognised,
+const LIST = `i.id, i.rev, i.slug, i.name, i.name_local, i.country, i.city, i.kind, i.type, i.aliases, i.demo, i.state, i.active, i.checked_at, i.programs, i.confirmed, i.drafts, i.checked, i.old, ${RECOGNISED('i')} AS recognised,
   (SELECT count(*) FROM reports r WHERE r.institution_id = i.id AND r.state = 'open') AS reports FROM institutions i`;
 type PlaceDb = Omit<DataPlace, 'aliases' | 'demo' | 'active' | 'recognised'> & { aliases: string; demo: number; active: number; recognised: number };
 const place = (r: PlaceDb): DataPlace => ({ ...r, aliases: parse<string[]>(r.aliases, []), demo: !!r.demo, active: !!r.active, recognised: !!r.recognised });
@@ -142,23 +142,35 @@ export async function whole(db: D1Database, id: number, me = 0): Promise<Whole |
   ])).map((r) => r.results as FactDb[]);
   const i = head[0] as unknown as Record<string, never> | undefined;
   if (!i) return null;
-  const raw = (table: FactTable, r: FactDb): Stored => ({ id: r.id, row: fromColumns(table, r), state: r.state, source_id: r.source_id, checked_at: r.checked_at, replaces_id: r.replaces_id });
   const under = (p: FactDb) => PROGRAM_TABLES.map((t, n) => [t, tables[n].filter((r) => r.program_id === p.id)] as const);
   const src = sources as unknown as DataSource[];
   return {
     id, rev: i.rev, published_at: i.published_at, updated_at: i.updated_at, state: i.state, active: !!i.active,
-    record: {
-      institution: {
-        slug: i.slug, name: i.name, name_local: i.name_local, country: i.country, city: i.city, kind: i.kind, type: i.type, website: i.website, aliases: parse(i.aliases, []),
-        qs_rank: i.qs_rank, qs_url: i.qs_url, about: parse(i.about, null), submit: i.submit, demo: !!i.demo,
-      },
-      sources: src.map(({ id: n, url, title, kind }): StoredSource => ({ id: n, url, title, kind })),
-      accreditations: acc.map((r) => raw('accreditations', r)),
-      programs: programs.map((p) => ({ ...raw('programs', p), facts: Object.fromEntries(under(p).map(([t, rows]) => [t, rows.map((r) => raw(t, r))])) as unknown as ProgramFacts })),
-    },
+    record: recordOf({ institution: head[0], sources: src, accreditations: acc, programs, tables: Object.fromEntries(PROGRAM_TABLES.map((t, n) => [t, tables[n]])) as unknown as RawRecord['tables'] }),
     sources: src,
     accreditations: acc.map((r) => factOf('accreditations', r, today)),
     programs: programs.map((p) => ({ ...factOf('programs', p, today), facts: under(p).flatMap(([t, rows]) => rows.map((r) => factOf(t, r, today))) })),
+  };
+}
+
+/** What the preview reads of a row: neither the words of its page nor who has worked on it. */
+const bare = (t: FactTable) => ['id', 'state', 'source_id', 'checked_at', 'replaces_id', ...(spec(t).parent === 'program' ? ['program_id'] : []), ...columnsOf(t).filter((c) => c !== 'quote')].map((c) => `f.${c}`).join(', ');
+/**
+ * The rows of one institution as they lie here, for the preview of our staff: their browser puts them together (shared/publish.ts),
+ * because the largest ones would take more time than a request has.
+ */
+export async function rowsOf(db: D1Database, id: number): Promise<DataRows | null> {
+  const [head, sources, accreditations, programs, ...tables] = (await db.batch([
+    stmt(db, 'SELECT rev, slug, name, name_local, country, city, kind, type, website, aliases, qs_rank, qs_url, submit, demo FROM institutions WHERE id = ?', id),
+    stmt(db, `SELECT s.id, s.url, s.title, s.kind FROM sources s WHERE ${PAGE_OF('?1')} ORDER BY s.id`, id),
+    stmt(db, `SELECT ${bare('accreditations')} FROM accreditations f WHERE f.institution_id = ? ORDER BY f.id`, id),
+    stmt(db, `SELECT ${bare('programs')} FROM programs f WHERE f.institution_id = ? ORDER BY f.id`, id),
+    ...PROGRAM_TABLES.map((t) => stmt(db, `SELECT ${bare(t)} FROM ${t} f JOIN programs p ON p.id = f.program_id WHERE p.institution_id = ? ORDER BY f.id`, id)),
+  ])).map((r) => r.results as Record<string, unknown>[]);
+  if (!head[0]) return null;
+  return {
+    rev: head[0].rev as number, institution: head[0], sources: sources as unknown as StoredSource[], accreditations, programs,
+    tables: Object.fromEntries(PROGRAM_TABLES.map((t, n) => [t, tables[n]])) as DataRows['tables'],
   };
 }
 

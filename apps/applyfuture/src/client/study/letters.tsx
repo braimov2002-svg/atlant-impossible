@@ -1,40 +1,28 @@
-// The three letters, and «not possible for now» as a quieter fourth: how many programmes stand where. They are the
-// tabs of the list below them. Before anything is answered there are no numbers yet, only what each will mean.
-import type { KeyboardEvent } from 'react';
+// The three letters, and «not possible for now» as a quieter fourth: what each of them means, and how many programmes
+// have it. A press leaves only these in the list below, a second one takes it off again.
 import type { Group } from '../../shared/judge';
-import { useSay } from '../say';
 import { useT } from '../context';
 import { study } from '../i18n/study';
+import { useSay } from '../say';
 import { GroupCount, GroupLetter } from '../ui/checks';
 import { GROUPS } from './address';
 
-/** The list the letters open. */
+/** The list of the page. */
 export const LIST = 'results';
-export const tabOf = (g: Group) => `${LIST}-${g}`;
 
-export function Letters({ counts, value, onChange }: { counts: Record<Group, number>; value: Group; onChange: (g: Group) => void }) {
+export function Letters({ counts, value, onChange }: { counts: Record<Group, number>; value: Group | ''; onChange: (g: Group | null) => void }) {
   const t = useT(study);
   const say = useSay();
-  /** Nothing was found at all: they stay where they are, or the page would jump while somebody types. */
-  const still = !GROUPS.some((g) => counts[g]);
-  /** One stop for the keyboard; the arrows go from one to the next. */
-  const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
-    const at = GROUPS.indexOf(value);
-    const to = { ArrowRight: at + 1, ArrowDown: at + 1, ArrowLeft: at - 1, ArrowUp: at - 1, Home: 0, End: -1 }[e.key];
-    if (to === undefined) return;
-    e.preventDefault();
-    const next = GROUPS[(to + GROUPS.length) % GROUPS.length];
-    onChange(next);
-    document.getElementById(tabOf(next))?.focus();
-  };
   return (
     <div className="rs-letters">
-      <div role="tablist" aria-label={t('groups')} onKeyDown={onKeyDown}>
+      <p className="small muted" id="rs-by">{t('groups')}</p>
+      <div role="group" aria-labelledby="rs-by">
         {GROUPS.map((g) => (
-          <button key={g} id={tabOf(g)} type="button" role="tab" className={g} disabled={still} aria-selected={!still && g === value} aria-controls={LIST} tabIndex={g === value ? 0 : -1} onClick={() => onChange(g)}>
-            <GroupLetter group={g} big={g !== 'no'} />
+          // One that has nothing stays in place: it says what the others are not.
+          <button key={g} id={`${LIST}-${g}`} type="button" className={g} disabled={!counts[g] && g !== value} aria-pressed={g === value} onClick={() => onChange(g === value ? null : g)}>
+            <GroupLetter group={g} />
+            <span className="rs-means">{g === 'c' ? t('c_here') : say.t(g)}</span>
             <GroupCount className="rs-count" n={counts[g]} />
-            <span className="rs-means">{say.t(g)}</span>
           </button>
         ))}
       </div>

@@ -44,50 +44,126 @@
 .rs-load-answer { width: min(26em, 90%); height: 3.75rem; }
 /* It repeats what was searched for. */
 .rs-answer { overflow-wrap: anywhere; }
-.rs-load-letters { height: 170px; border-radius: var(--r-panel); background: var(--tint); }
-@media (min-width: 720px) { .rs-load-letters { height: 126px; } }
+.rs-load-lands { display: grid; gap: 14px; }
+.rs-load-lands > .skeleton { height: 178px; border-radius: var(--r-panel); }
+@media (min-width: 720px) { .rs-load-lands { grid-template-columns: repeat(3, minmax(0, 1fr)); } .rs-load-lands > .skeleton { height: 292px; } }
 
-/* The letters are the one bold thing here: one quiet frame around them, no cards. */
-.rs-letters { container-type: inline-size; }
-.rs-letters > div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); overflow: hidden; border: 1px solid var(--line); border-radius: var(--r-panel); background: var(--card); }
-.rs-letters button { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; align-content: start; gap: 10px; padding: 14px 12px 18px; text-align: left; }
-.rs-letters button + button { border-left: 1px solid var(--line); }
-.rs-letters .letter.big { width: 40px; height: 40px; border-radius: 11px; font-size: min(1.375rem, 30px); }
-.rs-count { font-size: 1.625rem; }
-.rs-means { grid-column: 1 / -1; font-size: 0.875rem; font-weight: 600; line-height: 1.3; }
-.rs-letters [aria-selected='true'] { background: var(--tint); }
-.rs-letters [aria-selected='true']::after { content: ''; position: absolute; inset: auto 12px 0; height: 3px; border-radius: 3px 3px 0 0; background: var(--path); }
-.rs-letters .no[aria-selected='true']::after { inset-inline: 20px; }
+.rs-over { color: var(--muted); font-weight: 600; }
+.rs-over + .rs-answer { margin-top: -6px; }
+.rs-answer:focus { outline: none; }
+.rs-all { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; justify-self: start; text-decoration: none; }
+@media (hover: hover) { .rs-all:hover { text-decoration: underline; } }
+
+/* How something stands: a sign in its colour, and the words always beside it. */
+.st-mark { flex: none; display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; }
+.st-mark.now { background: var(--ok); color: var(--card); }
+.st-mark.condition { background: var(--path); color: var(--card); }
+.st-mark.waiting { background: var(--warn-soft); color: var(--warn); }
+.st-mark.missing, .st-mark.no { background: var(--tint); color: var(--muted); }
+/* These two are drawn as a circle already. */
+.st-mark:is(.waiting, .missing) > .icon { width: 24px; height: 24px; }
+
+/* The countries: the answer of the page, in large numbers. */
+.lds { container-type: inline-size; display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 288px), 1fr)); width: 100%; }
+.ld { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 12px; height: 100%; padding: 18px 20px 20px; border: 1px solid var(--line); border-radius: var(--r-panel); background: var(--card); color: inherit; text-decoration: none; box-shadow: 0 1px 2px rgb(15 23 42 / 0.05); }
+a.ld:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.ld-head { display: flex; align-items: center; gap: 12px; }
+.ld-head > .flag { width: 33px; height: 22px; border-radius: 4px; }
+.ld-name { flex: 1; min-width: 0; font-size: 1.125rem; letter-spacing: -0.01em; overflow-wrap: anywhere; }
+.ld-head > .icon { flex: none; color: var(--link); }
+/* With large letters the word goes below its number. */
+.ld-n { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.35em; font-weight: 600; overflow-wrap: anywhere; }
+.ld-n > b { font-size: 3rem; line-height: 1; letter-spacing: -0.045em; font-variant-numeric: tabular-nums; }
+.ld-bar { display: flex; gap: 3px; height: 10px; }
+.ld-bar > span { flex: 1 1 0; min-width: 10px; border-radius: 5px; background: var(--edge); }
+.ld-bar > .now { background: var(--ok); }
+.ld-bar > .condition { background: var(--path); }
+.ld-bar > .waiting { background: var(--warn-mark); }
+.ld-bar > .no { background: transparent; box-shadow: inset 0 0 0 2px var(--edge); }
+.ld-states { display: grid; gap: 8px; margin-top: 2px; }
+.ld-state { display: grid; grid-template-columns: auto minmax(1.4rem, auto) minmax(0, 1fr); align-items: center; gap: 10px; font-size: 0.9375rem; line-height: 1.3; }
+.ld-state > b { font-size: 1.0625rem; font-variant-numeric: tabular-nums; text-align: right; }
+.ld-state.none { color: var(--muted); }
+.ld-state.none > b { font-weight: 500; }
+.ld.empty { background: var(--tint); border-color: transparent; box-shadow: none; }
+.ld.empty > .btn { justify-self: start; margin-top: 4px; }
+@media (hover: hover) { a.ld:hover { border-color: var(--path); background: var(--info-soft); } }
+/* On a phone, and on the home page, what a country has none of is left to the page of the country: all countries are seen sooner. */
+@container (max-width: 599px) {
+  .ld { gap: 10px; padding: 14px 16px 16px; }
+  .ld-n > b { font-size: 2.5rem; }
+  .ld-state.none { display: none; }
+}
+/* In a narrow column a line for each. */
+.lds.brief { gap: 10px; grid-template-columns: minmax(0, 1fr); }
+.lds.brief .ld { gap: 8px; padding: 14px 16px; }
+.lds.brief .ld-n > b { font-size: 1.75rem; }
+
+/* One country: its four numbers side by side. */
+.ld-stand { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.ld-stand > li { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; align-content: start; gap: 6px 10px; padding: 14px; border: 1px solid var(--line); border-radius: var(--r); background: var(--card); }
+.ld-stand b { font-size: 1.875rem; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.ld-stand li > span:last-child { grid-column: 1 / -1; font-size: 0.9375rem; font-weight: 600; line-height: 1.3; }
+.ld-stand > .none { color: var(--muted); }
+.ld-stand > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+@media (min-width: 720px) { .ld-stand > li:last-child:nth-child(odd) { grid-column: auto; } .ld-stand { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; } .ld-stand > li { padding: 18px 20px; } .ld-stand b { font-size: 2.5rem; } }
+
+.ld-hidden { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.ld-hidden > p { flex: 1 1 260px; max-width: 72ch; }
+.ld-hidden > .link { display: inline-flex; align-items: center; min-height: 48px; }
+
+.ld-others { display: grid; gap: 8px; }
+.ld-others > ul { display: flex; flex-wrap: wrap; gap: 8px; }
+.ld-others a { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 8px 16px; border-radius: 24px; background: var(--tint); color: inherit; font-weight: 600; text-decoration: none; }
+.ld-others a > b { color: var(--muted); font-variant-numeric: tabular-nums; }
+@media (hover: hover) { .ld-others a:hover { background: var(--tint-2); } }
+
+/* The question that would settle most. */
+.rs-key { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 12px 16px; padding: 18px 20px; border-radius: var(--r-panel); background: var(--info-soft); }
+.rs-key > .icon { align-self: start; margin-top: 2px; color: var(--path); }
+.rs-key > div { display: grid; gap: 4px; }
+.rs-key .small { color: var(--on-soft); font-weight: 650; }
+.rs-key > .btn { grid-column: 1 / -1; }
+@media (min-width: 600px) { .rs-key { grid-template-columns: auto minmax(0, 1fr) auto; padding: 20px 24px; } .rs-key > .btn { grid-column: auto; } }
+
+/* What the letters mean, and only the ones of one letter: quieter than the countries above. */
+.rs-letters { display: grid; gap: 8px; }
+.rs-letters > div { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.75rem), 1fr)); gap: 8px; }
+.rs-letters button { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px 12px 8px 10px; border-radius: var(--r); background: var(--tint); font-size: 0.9375rem; font-weight: 600; line-height: 1.2; text-align: left; }
+.rs-means { flex: 1; min-width: 0; }
+.rs-count { font-size: 1.0625rem; }
+.rs-letters [aria-pressed='true'] { background: var(--soft); color: var(--on-soft); box-shadow: inset 0 0 0 2px var(--path); }
 .rs-letters button:disabled { color: var(--muted); }
-.rs-letters button:disabled > .letter { opacity: 0.45; }
-.rs-letters button:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; border-radius: var(--r); }
-/* «Not possible» says less, and more quietly: a line of its own below the three. */
-.rs-letters button.no { grid-column: 1 / -1; grid-template-columns: auto auto minmax(0, 1fr); align-items: center; min-height: 52px; padding: 10px 12px; border-left: 0; border-top: 1px solid var(--line); color: var(--muted); }
-.rs-letters button.no > .rs-count { font-size: 1.0625rem; letter-spacing: 0; }
-.rs-letters button.no > .rs-means { grid-column: auto; font-weight: 500; }
-@container (min-width: 680px) {
-  .rs-letters > div { grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(150px, 0.72fr); }
-  .rs-letters button { gap: 12px 16px; padding: 20px 20px 22px; }
-  .rs-letters [aria-selected='true']::after { inset-inline: 20px; }
-  .rs-letters .letter.big { width: 48px; height: 48px; border-radius: 13px; font-size: min(1.625rem, 36px); }
-  .rs-count { font-size: 2.25rem; }
-  .rs-means { font-size: 1rem; }
-  .rs-letters button.no { grid-column: auto; grid-template-columns: auto minmax(0, 1fr); align-content: start; border-top: 0; border-left: 1px solid var(--line); padding: 20px 20px 22px; }
-  .rs-letters button.no > .letter { width: 32px; height: 32px; margin-block: 8px; }
-  .rs-letters button.no > .rs-count { font-size: 1.5rem; }
-  .rs-letters button.no > .rs-means { grid-column: 1 / -1; font-size: 0.9375rem; }
-}
-@media (hover: hover) { .rs-letters button:hover { background: var(--tint); } }
+.rs-letters button:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+@media (hover: hover) { .rs-letters button:not(:disabled, [aria-pressed='true']):hover { background: var(--tint-2); } }
+@media (forced-colors: active) { .rs-letters [aria-pressed='true'] { outline: 3px solid Highlight; } }
+.rs-more { border-block: 1px solid var(--line); }
 
-/* With large letters one below the other: beside each other their words would break. */
-@container (max-width: 17.5em) {
-  .rs-letters > div { grid-template-columns: minmax(0, 1fr); }
-  .rs-letters button { grid-template-columns: auto minmax(1.6rem, auto) minmax(0, 1fr); align-items: center; padding: 12px; }
-  .rs-letters button + button { border-left: 0; border-top: 1px solid var(--line); }
-  .rs-letters [aria-selected='true']::after { inset: 8px auto 8px 0; width: 4px; height: auto; border-radius: 0 4px 4px 0; }
-  .rs-means { grid-column: auto; }
+/* --- one university in the list --- */
+.fr.un { padding: 22px 0; }
+.un .fr-title { font-size: 1.1875rem; }
+.un-state { display: flex; align-items: center; gap: 10px; grid-column: 1 / -1; font-weight: 650; line-height: 1.3; }
+.un-state.now { color: var(--ok); }
+.un-state.condition { color: var(--link); }
+.un-state.waiting { color: var(--warn); }
+.un-state.missing, .un-state.no { color: var(--muted); }
+.un-best { grid-column: 1 / -1; display: grid; gap: 6px; }
+.un-best .fr-program { flex-wrap: nowrap; align-items: start; }
+.un-best .letter { width: 22px; height: 22px; border-radius: 6px; font-size: min(0.8125rem, 17px); }
+.un-terms { display: flex; flex-wrap: wrap; gap: 2px 18px; font-size: 0.9375rem; line-height: 1.4; }
+.un-terms > b { font-weight: 650; }
+.un-terms > .soon { display: inline-flex; align-items: center; gap: 6px; color: var(--warn); font-weight: 600; }
+.un-more { grid-column: 1 / -1; position: relative; z-index: 1; }
+.un-more .fold > summary { justify-content: start; color: var(--link); }
+.un-more .fold > summary > .icon { color: inherit; }
+.un-more li { display: grid; gap: 6px; padding: 14px 0; border-top: 1px solid var(--line); }
+.un-more li > .link { display: flex; align-items: center; min-height: 32px; justify-self: start; }
+.un-more .verdict { font-size: 0.9375rem; }
+@container (min-width: 640px) {
+  .fr.un { grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 18px; }
+  .un-state, .un-best, .un > .fr-say, .un-more { grid-area: auto; grid-column: 2 / -1; }
+  .un > .fr-end { grid-area: 1 / 3; }
 }
-@media (forced-colors: active) { .rs-letters [aria-selected='true']::after { background: Highlight; } }
 
 /* Before the first answer: what the letters will say. */
 .rs-invite { display: grid; justify-items: start; gap: 16px; }
@@ -114,6 +190,9 @@
 .rs-filters .fold { border-block: 1px solid var(--line); }
 .rs-filters .fold-body { padding-bottom: 16px; }
 .rs-filters .choice label { padding-inline: 14px; }
+/* So many of them stand here that a border around each would be all one sees. */
+.rs-filters .choice label:not(:has(:checked)) { border-color: transparent; background: var(--tint); }
+@media (hover: hover) { .rs-filters .choice label:not(:has(:checked)):hover { background: var(--tint-2); } }
 .rs-n { display: inline-grid; place-items: center; min-width: 24px; height: 24px; margin-left: 8px; padding: 0 7px; border-radius: 12px; background: var(--soft); color: var(--on-soft); font-size: min(0.875rem, 19px); font-weight: 650; font-variant-numeric: tabular-nums; }
 
 .rs-tools { container-type: inline-size; display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); align-content: start; }

@@ -87,7 +87,7 @@ export const home = dict({
     'Add another country, or ask us to tell you when something opens there.',
   ],
   settle: ["{ask}: {n}\u00a0ta dastur shunga bog'liq.", '{ask}: от этого {n:зависит|зависят|зависит} {n}\u00a0{n:программа|программы|программ}.', '{ask}: {n}\u00a0{n:programme depends|programmes depend} on it.'],
-  see: ["Dasturlarni ko'rish", 'Посмотреть программы', 'See the programmes'],
+  see: ["Universitetlarni ko'rish", 'Посмотреть университеты', 'See the universities'],
   countries: ["Davlatlarni ko'rish", 'Посмотреть страны', 'See the countries'],
 
   // what else waits

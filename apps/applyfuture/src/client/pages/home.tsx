@@ -1,10 +1,12 @@
 // A student's home page: what matters today comes first. The next step of an application under way, what else waits,
-// where they can apply in three numbers, and the answers that would settle something. Whoever is new gets one beginning.
+// where they can apply by country, and the answers that would settle something. Whoever is new gets one beginning.
 import { useMemo, type ReactNode } from 'react';
 import { tashkentToday } from '../../shared/dates';
-import { results, ripe, wishesOf, type Found, type Results } from '../../shared/find';
+import { NO_FILTER, results, wishesOf, type Found, type Results } from '../../shared/find';
 import { nextStep, type Next } from '../../shared/next';
+import type { Country } from '../../shared/names';
 import type { Question } from '../../shared/profile';
+import { universitiesFor } from '../../shared/standing';
 import type { AppRow, DocInfo } from '../../shared/types';
 import { askedBy, stillOpen } from '../answers/steps';
 import { AppLine } from '../applications/row';
@@ -19,13 +21,15 @@ import { common } from '../i18n/common';
 import { home, homeOwn } from '../i18n/home';
 import { own } from '../i18n/own';
 import { study } from '../i18n/study';
-import { useChances, useProfile, type Chances } from '../matches';
+import { useChances, useProfile, useUnread, type Chances } from '../matches';
 import { useDue, useNeedName } from '../papers/needed';
 import { isBroken, planOf } from '../papers/plan';
 import { useSaved } from '../places/saved';
 import { Link } from '../router';
 import { askFor, small, useSay } from '../say';
-import { awaited } from '../study/countries';
+import { hrefOf } from '../study/address';
+import { awaited, useTelling } from '../study/countries';
+import { Hidden, Lands, useHeadline } from '../study/lands';
 import { useNeeded } from '../ui/docs';
 import type { IconName } from '../ui/icons';
 import { Btn, Estimate, Icon, Page, Row, Rows, Section, Show } from '../ui/kit';
@@ -33,6 +37,7 @@ import { Route, Steps } from '../ui/line';
 import { Summit } from '../ui/logo';
 import '../css/applications.css';
 import '../css/home.css';
+import '../css/study.css';
 
 export default function Home() {
   const t = useT(home);
@@ -161,7 +166,7 @@ function How() {
 
 // --- where one can apply ---------------------------------------------------------
 
-/** The three letters and the way to the results. `first`: no application is under way, so this is the page's answer. */
+/** How many universities in which countries, and the way to each. `first`: no application is under way, so this is the page's answer. */
 function Where({ all, catalog, profile, error, reload, found, ask, first }: Chances & {
   found: Results | undefined;
   /** The answer that would settle most. */
@@ -173,31 +178,36 @@ function Where({ all, catalog, profile, error, reload, found, ask, first }: Chan
   const c = useT(common);
   const say = useSay();
   const errorText = useErrorText();
+  const headline = useHeadline();
+  const unread = useUnread();
+  const telling = useTelling(catalog?.countries ?? []);
   const { countries } = profile.goals;
-  const head = (title: string, text: string) => (first ? <><h2 className="answer">{title}</h2><p className="lead">{text}</p></> : <p>{text}</p>);
+  const wishes = useMemo(() => wishesOf(profile), [profile]);
+  const unis = useMemo(() => (all ? universitiesFor(all, wishes) : []), [all, wishes]);
+  const head = (title: string, text: string) => (first ? <><h2 className="answer">{title}</h2>{text && <p className="lead">{text}</p>}</> : text && <p>{text}</p>);
   const go = (label: string) => first && <Btn size="l" to="/study">{label}</Btn>;
 
   const inside = ((): ReactNode => {
     if (!all || !catalog || !found) {
-      if (!error) return <>{first && <span className="skeleton home-load" role="status" aria-label={c('loading')} />}<Letters found={undefined} /></>;
+      if (!error) return <><span className="skeleton home-load" role="status" aria-label={c('loading')} /><span className="skeleton home-load lands" /></>;
       return <>{first && <h2 className="h2">{t('where')}</h2>}<p className="home-failed" role="alert"><Icon name="warning-circle/fill" size={20} />{errorText(error)}</p><Btn kind="line" icon="arrow-clockwise" onClick={() => void reload()}>{c('retry')}</Btn></>;
     }
     if (!all.length) return <>{head(s('wait_title'), s('wait_told'))}{first && <Letters found={undefined} blank />}{go(t('countries'))}</>;
     const here = catalog.countries.filter((k) => !awaited(k)).map((k) => k.code);
     if (countries.length && !countries.some((k) => here.includes(k))) return <>{head(t('soon', { names: countries.map(say.f.country).join(', ') }), t('soon_text'))}{go(t('countries'))}</>;
-    const { a, b, c: far } = found.groups;
-    if (!a.length && !b.length && !far.length) return <>{head(t('none'), t('none_text'))}{go(t('see'))}</>;
-    const waits = ripe(far);
-    const settle = ask && t('settle', { ask: say.t(`q_${ask.question}`), n: ask.count });
+    const lost = unread.filter((k) => !countries.length || countries.includes(k)).map(say.f.country).join(', ');
+    const { over, title, text } = unis.length ? headline(unis, wishes) : { over: '', title: lost ? s('failed', { x: lost }) : t('none'), text: lost ? '' : t('none_text') };
+    const only = (code?: Country) => hrefOf({ f: { ...NO_FILTER, countries: code ? [code] : countries, levels: wishes.levels, fields: wishes.fields }, saved: false, unlock: null }, wishes);
+    const lands = catalog.countries.filter((k) => k.state === 'open' && (!countries.length || countries.includes(k.code)));
     return (
       <>
-        {first && (a.length ? head(s('can', { n: a.length }), t('pick'))
-          : b.length ? head(s('can_b', { n: b.length }), say.t('b_text'))
-          : waits ? head(s('ripe', { n: waits.n }), settle || (waits.day ? s('ripe_day', { day: say.f.day(waits.day) }) : say.t('t_next_round_text')))
-          : head(s('can_c', { n: Math.min(...far.map((x) => x.steps.length)) }), settle || say.t('c_text')))}
-        <Letters found={found} />
+        <div className="stack g12">{over && first && <p className="muted">{over}</p>}{head(title, [text, unis.length && lost ? s('not_counted', { x: lost }) : ''].filter(Boolean).join(' '))}</div>
+        <Lands all={all} f={wishes} list={unis} countries={lands} bare={only} unread={unread} onRetry={() => void reload()} to={(code) => hrefOf({ f: { ...wishes, countries: [code] }, saved: false, unlock: null }, wishes)} telling={telling} brief={!first} />
+        <Hidden all={all} f={wishes} end={<Link className="link" to={only()}>{s('show_hidden')}</Link>} />
+        {ask && first && <p>{t('settle', { ask: say.t(`q_${ask.question}`), n: ask.count })}</p>}
         {ask ? <div className="cluster g12 home-both"><Btn size="l" to={`${askFor(ask.question)}&next=/`}>{say.t('t_answer')}</Btn><Btn size="l" kind="line" to="/study">{t('see')}</Btn></div> : go(t('see'))}
         <Estimate />
+        {telling.sheet}
       </>
     );
   })();

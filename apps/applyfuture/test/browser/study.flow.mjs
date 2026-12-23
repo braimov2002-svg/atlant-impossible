@@ -7,9 +7,28 @@ const lines = async (p) => (await p.page.locator('.fr-who').allInnerTexts()).map
 const answer = async (p) => flat(await p.page.locator('.answer').innerText());
 const param = (p, key) => new URL(p.page.url()).searchParams.get(key);
 const chips = async (p) => (await p.page.locator('.rs-chip').allInnerTexts()).map(flat);
+/** What the cards of the countries say: { KR: 25, IT: 4 } */
+const lands = async (p) => Object.fromEntries((await p.page.locator('.lds > li').filter({ has: p.page.locator('.ld-n') }).evaluateAll((all) => all.map((x) => [x.dataset.land, Number(x.querySelector('.ld-n > b').textContent.replace(/\D/g, ''))]))));
+const total = (n) => Object.values(n).reduce((a, b) => a + b, 0);
+/** The state of each university in the list, in words. */
+const states = async (p) => (await p.page.locator('.un-state').allInnerTexts()).map(flat);
+/** All programmes of the list, page by page: the one in each line and those folded below it. */
+const listed = async (p) => {
+  for (const more = p.page.getByRole('button', { name: 'Show more' }); await more.count();) {
+    const n = await p.page.locator('.un').count();
+    await more.click();
+    await until(p, (x) => document.querySelectorAll('.un').length > x, n);
+  }
+  return p.page.locator('.un').evaluateAll((all) => all.reduce((n, x) => n + 1 + Number(x.querySelector('.un-more summary')?.textContent.match(/\d+/)[0] ?? 0), 0));
+};
+/** The part above the list with the ways on, where it is still closed. */
+const waysOn = async (p) => {
+  const fold = p.page.locator('.rs-more > details:not([open]) > summary');
+  if (await fold.count()) await fold.click();
+};
 /** What stands beside the letters: { a: 6, b: 0, c: 1, no: 0 } */
-const counts = async (p) => Object.fromEntries((await p.page.locator('.rs-letters [role=tab]').evaluateAll((all) => all.map((x) => [x.id.split('-').at(-1), Number(x.querySelector('.rs-count').textContent.replace(/\D/g, ''))]))));
-const open = (p) => p.page.locator('.rs-letters [aria-selected=true]').getAttribute('id');
+const counts = async (p) => Object.fromEntries((await p.page.locator('.rs-letters button').evaluateAll((all) => all.map((x) => [x.id.split('-').at(-1), Number(x.querySelector('.rs-count').textContent.replace(/\D/g, ''))]))));
+const open = (p) => p.page.locator('.rs-letters [aria-pressed=true]').getAttribute('id');
 const until = (p, fn, arg) => p.page.waitForFunction(fn, arg);
 const rows = (p, n) => until(p, (x) => document.querySelectorAll('.fr').length === x, n);
 const star = (p, name, pressed) => p.page.getByRole('button', { name: `Save: ${name}`, exact: true, pressed }).first();
@@ -22,7 +41,7 @@ const filters = async (t, p, fn) => {
   await p.page.locator('.rs-order .btn').click();
   const sheet = p.page.getByRole('dialog');
   await fn(sheet);
-  await sheet.getByRole('button', { name: /^(Show \d+ programmes?|Nothing matches)$/ }).last().click();
+  await sheet.getByRole('button', { name: /^(Show \d+ universit(y|ies)|Nothing matches)$/ }).last().click();
   await sheet.waitFor({ state: 'detached' });
 };
 const signUp = async (t, p, name = 'Dilnoza Yusupova') => {
@@ -109,10 +128,16 @@ export default {
     await tells(g, t.profileOf('KARIMOVA', 'MALIKA'));
     await g.open('/study');
     const n = await counts(g);
-    t.check(n.a > 0 && (await answer(g)) === `You can apply to ${n.a} programmes now` && (await open(g)) === 'results-a', `${await answer(g)}: ${JSON.stringify(n)}`);
-    const said = (await g.page.locator('.fr .verdict').allInnerTexts()).map(flat);
-    t.check(said.length === Math.min(30, n.a) && said.every((x) => /You can apply now$/.test(x)), said.join(' | '));
+    t.check(n.a > 0 && /^South Korea: \d+ universit(y|ies)$/.test(await answer(g)), `${await answer(g)}: ${JSON.stringify(n)}`);
+    await g.page.locator('#results-a').click();
+    await g.at(/group=a/);
+    const said = await states(g);
+    t.check(said.length > 0 && said.every((x) => x === 'You can apply now'), said.join(' | '));
+    const have = await listed(g);
+    t.check(have === n.a, `${n.a} programmes have the letter, ${have} are in the list`);
     t.check((await g.page.locator('.fr-say').allInnerTexts()).every((x) => /Why it fits:/.test(x)), 'a programme that fits without a reason');
+    // They can apply to as many as the numbers on top have promised.
+    t.check(Number((await g.page.locator('.ld-stand > li > b').first().innerText())) === said.length, 'the number on top is another one');
     await g.press('My answers');
     await g.at('/study/answers');
 
@@ -123,29 +148,149 @@ export default {
     await other.sees(/^\d+\sprogrammes found$/);
   },
 
-  'the letters open their programmes, with the arrows too, and the address remembers which': async (t) => {
+  'the answer comes by country: a card for each, its own list behind it, and the way back': async (t) => {
+    const s = await t.student({ profile: { goals: { level: 'bachelor', countries: [], fields: [], teach: [], budget: null, term: '' } }, lang: 'en' });
+    await s.open('/study');
+    const by = await lands(s);
+    const full = Object.values(by).filter(Boolean).length;
+    t.check((await answer(s)) === `Bachelor's: ${total(by)} universities in ${full} countries`, `${await answer(s)}: ${JSON.stringify(by)}`);
+    t.check(full > 1, `only one country has anything: ${JSON.stringify(by)}`);
+    // They are the first thing one sees, also on a phone: above the search and the filters.
+    const [card, search] = await Promise.all(['.ld', '.rs-tools'].map((x) => s.page.locator(x).first().boundingBox()));
+    t.check(card.y + card.height < s.page.viewportSize().height && card.y < search.y, `the first country stands at ${card.y}`);
+    // The states of a country are all its universities, each once; what is not possible is named only where there is some.
+    for (const li of await s.page.locator('.lds > li').filter({ has: s.page.locator('.ld-states') }).all()) {
+      const parts = (await li.locator('.ld-state > b').allTextContents()).map(Number);
+      t.check((parts.length === 4 || (parts.length === 5 && parts[4] > 0)) && parts.reduce((x, y) => x + y) === Number(await li.locator('.ld-n > b').textContent()), `${parts}`);
+    }
+    // The list has the best first, each university once.
+    const ORDER = [/^You can apply now$/, /^(?!You can apply now|Fits, waiting|Something missing|Not possible)./, /^Fits, waiting for the intake$/, /^(Something missing or unknown|Not possible for now)$/];
+    const at = (await states(s)).map((x) => ORDER.findIndex((o) => o.test(x)));
+    t.check(at.length > 5 && at.every((x, i) => x >= 0 && (!i || at[i - 1] <= x)), String(await states(s)));
+    const names = await titles(s);
+    t.check(new Set(names).size === names.length, `twice: ${names}`);
+
+    await s.page.locator('[data-land=IT] a').press('Enter');
+    await s.at(/countries=IT/);
+    await until(s, () => /^Italy:/.test(document.querySelector('.answer').textContent) && document.activeElement === document.querySelector('.answer'));
+    t.check((await answer(s)) === `Italy: ${by.IT} universit${by.IT === 1 ? 'y' : 'ies'}`, await answer(s));
+    await rows(s, by.IT);
+    t.check((await s.page.locator('.fr-where').allInnerTexts()).every((x) => /Italy/.test(x)), 'another country in the list');
+    // From one country straight to the next, and back to all.
+    await s.page.locator('.ld-others').getByRole('link', { name: /South Korea/ }).click();
+    await until(s, () => /^South Korea:/.test(document.querySelector('.answer').textContent));
+    await s.press('All countries');
+    await until(s, () => document.querySelector('.lds'));
+    t.check(!new URL(s.page.url()).search && JSON.stringify(await lands(s)) === JSON.stringify(by), s.page.url());
+    await s.page.goBack();
+    await until(s, () => /^South Korea:/.test(document.querySelector('.answer').textContent));
+
+    // The other programmes of one place fold out below it, each a link of its own.
+    const more = s.page.locator('.un-more').first();
+    const n = Number((await more.locator('summary').innerText()).match(/\d+/)[0]);
+    t.check(!(await more.locator('li').first().isVisible()), 'open already');
+    await more.locator('summary').click();
+    t.check((await more.locator('li').count()) === n && (await more.locator('li .verdict').count()) === n, `${n} were promised`);
+    await more.locator('li a').first().click();
+    await s.at(/^\/u\/[^/]+\/./);
+  },
+
+  'a country that is open but has nothing confirmed yet says so and offers the bell': async (t) => {
+    const s = await t.student({ profile: { goals: { level: 'bachelor', countries: [], fields: ['it'], teach: [], budget: null, term: '' } }, lang: 'en' });
+    await s.page.route(/\/api\/catalog(\/IT)?$/, async (r) => {
+      const response = await r.fetch();
+      const x = await response.json();
+      await r.fulfill({ response, json: x.countries ? { ...x, countries: x.countries.map((k) => (k.code === 'IT' ? { ...k, entered: 0 } : k)) } : { ...x, universities: [] } });
+    });
+    await s.open('/study');
+    const card = s.page.locator('[data-land=IT]');
+    await card.getByText('Its universities are still being checked').waitFor();
+    t.check(!(await card.getByRole('link').count()) && !(await lands(s)).IT, 'it leads to an empty page');
+    await card.getByRole('button', { name: 'Italy: tell me when it opens' }).waitFor();
+    await s.open('/study?countries=IT');
+    t.check((await answer(s)) === 'Italy: its universities are still being checked', await answer(s));
+    await s.page.locator('.rs-awaited').getByRole('button').waitFor();
+  },
+
+  'a country without a number says why: the budget, a page that did not load, or only a course that prepares': async (t) => {
+    const s = await t.student({ profile: { ...NO_TEST, goals: { level: 'bachelor', countries: [], fields: ['it'], teach: [], budget: null, term: '' } }, lang: 'en' });
+    await s.open('/study');
+    const by = await lands(s);
+    t.check(by.KR > 0 && total(by) > 1, JSON.stringify(by));
+    const card = (code) => s.page.locator(`[data-land=${code}]`);
+
+    // Too dear is not «there is none»: each one is counted, here or as kept away.
+    await s.open('/study?levels=bachelor&fields=it&price=1');
+    const now = await lands(s);
+    for (const [code, n] of Object.entries(by)) {
+      if (now[code]) continue;
+      const said = flat(await card(code).innerText());
+      t.check(new RegExp(`There (is|are) ${n} universit(y, but it is|ies, but they are) not shown, because you chose: Up to \\$1 a year`).test(said), `${code} of ${n}: ${said}`);
+    }
+    const kept = Number(flat(await s.page.locator('.ld-hidden').innerText()).match(/^(\d+) more universit/)[1]);
+    t.check(kept === total(by) - total(now), `${kept} are said to be kept away, of ${JSON.stringify(by)} there are ${JSON.stringify(now)}`);
+    await card('KR').getByRole('link', { name: 'Show them too: South Korea' }).click();
+    await until(s, () => /^South Korea:/.test(document.querySelector('.answer').textContent));
+    t.check((await answer(s)) === `South Korea: ${by.KR} universit${by.KR === 1 ? 'y' : 'ies'}`, await answer(s));
+
+    // The level and the field stay the question when a language course is chosen as well: one that has nothing else stands apart.
+    await s.open('/study?levels=bachelor+language&fields=it');
+    t.check(JSON.stringify(await lands(s)) === JSON.stringify(by), `${JSON.stringify(by)} without the course, ${JSON.stringify(await lands(s))} with it`);
+    // The same for a letter: on top and in the list one university does not stand in two ways.
+    await s.open('/study?fields=it&group=a');
+    const top = (await s.page.locator('.ld-state').filter({ has: s.page.locator('.st-mark.now') }).locator('b').allTextContents()).reduce((n, x) => n + Number(x), 0);
+    const heads = (await s.page.locator('.rs-list h2').allInnerTexts()).map(flat);
+    const inList = Number(heads.map((x) => /^(\d+) universit(y|ies) found$/.exec(x)?.[1]).find(Boolean) ?? 0);
+    t.check(top === inList && heads.some((x) => /^Language courses and foundation years: \d+ universit(y|ies)$/.test(x)), `${top} on top, the list says ${heads}`);
+
+    // What could not be read is not counted as nothing.
+    t.allow(/^500 GET \/api\/catalog\/KR/);
+    await s.page.route(/\/api\/catalog\/KR$/, (r) => r.fulfill({ status: 500, contentType: 'application/json', body: '{"error":"server"}' }));
+    await s.open('/study?levels=bachelor');
+    await card('KR').getByText('Its data did not load, so we cannot say how many universities there are.').waitFor();
+    await s.sees(/Not counted, because the data did not load: South Korea\.$/);
+    await s.open('/study?countries=KR&levels=bachelor&fields=it');
+    t.check((await answer(s)) === 'South Korea' && !(await s.page.getByText('No programme matches').count()), await answer(s));
+    await s.page.unrouteAll();
+    await s.press('Try again');
+    await until(s, () => /^South Korea: \d/.test(document.querySelector('.answer').textContent));
+  },
+
+  'the question that would settle most stands near the top, and its answer moves the numbers': async (t) => {
+    const s = await t.student({ profile: { ...NO_TEST, goals: { level: 'bachelor', countries: [], fields: [], teach: [], budget: null, term: '' } }, lang: 'en' });
+    await s.open('/study');
+    const ask = s.page.locator('.rs-key');
+    const n = Number(flat(await ask.innerText()).match(/(\d+) programmes? depends? on it/)[1]);
+    const words = flat(await ask.locator('h3').innerText());
+    t.check(n > 0 && (await ask.boundingBox()).y < (await s.page.locator('.rs-tools').boundingBox()).y, 'it stands below the list');
+    await waysOn(s);
+    t.check(!(await s.page.locator('.rs-ways').getByText(words, { exact: true }).count()), 'the same question twice');
+    await ask.getByRole('link').click();
+    await s.at(/^\/study\/answers\?q=/);
+  },
+
+  'a letter leaves only its programmes, a second press all of them, and the address remembers which': async (t) => {
     const s = await t.student({ profile: true, lang: 'en' });
     await s.open('/study?all=1');
     const n = await counts(s);
     t.check(n.a && n.b && n.c && n.no, `the demo has no example of each: ${JSON.stringify(n)}`);
-    const words = { b: /^(?!You can apply now|\d steps? left|Not possible)./, c: /^\d steps? left$/, no: /^Not possible for now$/ };
-    for (const [g, name] of [['b', /Possible with a condition/], ['c', /A step away/], ['no', /Not possible for now/]]) {
-      await s.press(name);
-      await until(s, (id) => document.getElementById(id).ariaSelected === 'true', `results-${g}`);
+    const words = { b: /^(?!You can apply now|Fits, waiting|Something missing|Not possible)./, c: /^(Fits, waiting for the intake|Something missing or unknown)$/, no: /^Not possible for now$/ };
+    for (const g of ['b', 'c', 'no']) {
+      await s.page.locator(`#results-${g}`).click();
+      await until(s, (id) => document.getElementById(id).ariaPressed === 'true', `results-${g}`);
       t.check(param(s, 'group') === g, s.page.url());
-      const said = (await s.page.locator('.fr .verdict').allInnerTexts()).map((x) => flat(x.replace(/\s+/g, ' ').replace(/^[ABC–-] /, '')));
-      t.check(said.length === Math.min(30, n[g]) && said.every((x) => words[g].test(x)), `${g}: ${said.join(' | ')}`);
+      const said = await states(s);
+      t.check(said.length > 0 && said.every((x) => words[g].test(x)), `${g}: ${said.join(' | ')}`);
+      const have = await listed(s);
+      t.check(have === n[g], `${g}: ${n[g]} programmes have the letter, ${have} are in the list`);
     }
     t.check((await s.page.locator('.fr-say').allInnerTexts()).every((x) => /Requirement not met:/.test(x)), 'a refusal without a reason');
-    // One stop for the keyboard; the arrows go round.
-    const at = () => s.page.evaluate(() => document.activeElement.id);
-    await s.page.locator('#results-no').focus();
-    await s.page.keyboard.press('ArrowRight');
-    t.check((await at()) === 'results-a' && (await open(s)) === 'results-a', await at());
-    await s.page.keyboard.press('ArrowRight');
-    t.check((await at()) === 'results-b', await at());
+    await s.page.locator('#results-no').click();
+    await until(s, () => !document.querySelector('.rs-letters [aria-pressed=true]'));
+    t.check(!param(s, 'group'), s.page.url());
 
-    await s.press(/A step away/);
+    await s.page.locator('#results-c').click();
+    await s.at(/group=c/);
     const [first] = await titles(s);
     const list = await lines(s);
     await s.page.locator('.fr-title').first().click();
@@ -156,8 +301,8 @@ export default {
     await s.at(/^\/study\?/);
     await s.ready();
     t.check((await open(s)) === 'results-c' && String(await lines(s)) === String(list), 'another list after coming back');
-    // Every line of C says what is missing and what to do.
-    t.check((await s.page.locator('.fr-say').allInnerTexts()).every((x) => /What is missing: ./.test(flat(x)) && /Next step: ./.test(flat(x))), 'a step that nobody names');
+    // Every line of C says what is missing, if it is not only the days, and what to do.
+    t.check((await s.page.locator('.un').filter({ hasText: 'Something missing' }).locator('.fr-say').allInnerTexts()).every((x) => /What is missing: ./.test(flat(x)) && /Next step: ./.test(flat(x))), 'a step that nobody names');
   },
 
   'the wishes from the questions are the first filters; each comes off, all come back': async (t) => {
@@ -232,9 +377,12 @@ export default {
     await s.page.locator('.rs-order .btn').click();
     const sheet = s.page.getByRole('dialog');
     await sheet.getByText('Italy', { exact: true }).click();
-    const n = Number((await sheet.getByRole('button', { name: /^Show \d+ programmes$/ }).innerText()).match(/\d+/)[0]);
-    await sheet.getByRole('button', { name: /^Show \d+ programmes$/ }).click();
-    t.check(n === sum(await counts(s)), `the button said ${n}`);
+    const button = sheet.getByRole('button', { name: /^Show \d+ universit(y|ies)$/ });
+    const n = Number((await button.innerText()).match(/\d+/)[0]);
+    await button.click();
+    await sheet.waitFor({ state: 'detached' });
+    await s.sees(new RegExp(`^${n}\\suniversit(y|ies) found$`));
+    await rows(s, Math.min(30, n));
   },
 
   'the list in another order: by price, by closing day, by ranking': async (t) => {
@@ -243,7 +391,7 @@ export default {
     const rank = Object.fromEntries(universities.map((u) => [u.name, u.qs_rank || 1e9]));
     await s.open('/study?all=1');
     const upwards = (list) => list.every((x, i) => !i || list[i - 1] <= x);
-    const terms = async (i) => (await s.page.locator('.fr-terms').allInnerTexts()).map((x) => flat(x.split('\n')[i] ?? ''));
+    const terms = async (i) => (await s.page.locator('.un-best .un-terms').evaluateAll((all, i) => all.map((x) => x.children[i]?.textContent ?? ''), i)).map(flat);
     await s.page.getByLabel('Order').selectOption('price');
     await s.at(/sort=price/);
     const prices = (await terms(0)).map((x) => (/^No tuition/.test(x) || /^Free/.test(x) ? 0 : Number(x.match(/\$([\d,]+)/)?.[1].replace(',', '') ?? 1e9)));
@@ -291,9 +439,9 @@ export default {
     const s = await t.student({ profile: NO_TEST, lang: 'en' });
     await s.open('/study');
     const n = await counts(s);
-    t.check(!n.a && !n.b && n.c > 0 && (await open(s)) === 'results-c', JSON.stringify(n));
-    t.check(/^Nothing to apply to yet: the nearest is \d steps? away$/.test(await answer(s)), await answer(s));
-    await s.sees('What would open more programmes');
+    t.check(!n.a && !n.b && n.c > 0, JSON.stringify(n));
+    await s.sees(/^You cannot apply to any of them yet\. Each one says what is missing\.$/);
+    await waysOn(s);
     // A filter that keeps something away says how much, and comes off right there.
     const way = s.page.locator('.rs-ways li', { hasText: 'Without any filter' });
     const gain = flat(await way.innerText()).match(/(\d+) more you can apply to now/);
@@ -304,14 +452,15 @@ export default {
 
     await s.press('Restore my filters');
     await s.sees('Filters from your answers');
-    if (await s.page.getByRole('button', { name: 'Show all', exact: true }).first().isVisible()) await s.page.getByRole('button', { name: 'Show all', exact: true }).first().click();
+    await waysOn(s);
     const key = s.page.locator('.rs-ways li', { hasText: /Would open \d+\sprogrammes?/ }).first();
     const said = flat(await key.innerText());
     const [, test, count] = said.match(/^(.+?)\s*Would open (\d+)/s);
     await key.getByRole('button').click();
     await s.at(/unlock=/);
     t.check((await answer(s)) === `${test.trim()} would open ${count} programme${count === '1' ? '' : 's'}`, `${said} → ${await answer(s)}`);
-    await rows(s, Number(count));
+    // The same programmes, by their universities.
+    t.check(total(await counts(s)) === Number(count), `${count} were promised`);
     await s.press(`Remove: Opened by ${test.trim()}`);
     await until(s, () => !new URL(location.href).searchParams.get('unlock'));
     // From the first page and the certificates one comes with the test alone.
@@ -321,19 +470,20 @@ export default {
     // Ready for an interview: an answer that is missing and a filter stand side by side.
     await s.api('PATCH', '/profile', { goals: { fields: [], teach: [], budget: null }, extra: { interview: ['en'], levels: {} } });
     await s.open('/study');
-    for (const text of [/^Tell us which languages you know/, /^Without “Bachelor/]) await s.page.locator('.rs-ways li').filter({ hasText: text }).waitFor();
+    await s.page.locator('.rs-key').getByText('Tell us which languages you know').waitFor();
+    await waysOn(s);
+    for (const text of [/^Without “Bachelor/]) await s.page.locator('.rs-ways li').filter({ hasText: text }).waitFor();
   },
 
   'the start they wish for keeps programmes away: the page says so, and speaks of that start alone': async (t) => {
     const s = await t.student({ profile: true, lang: 'en' });
     await s.api('PATCH', '/profile', { goals: { term: '2027-09' } });
     // They have everything that is asked for, only the days are not there yet: that is not «no programme fits».
-    const fits = /^\d+\sprogrammes fit you, but applications are not open now$/;
+    const fits = /^You cannot apply yet, but you meet the requirements of \d+ of them: only the intake has to open\. The first one opens on \d+\s\w+\.$/;
     await s.open('/');
     await s.sees(fits);
     await s.open('/study');
-    t.check(fits.test(await answer(s)), await answer(s));
-    await s.sees(/^The first ones open on \d+\s\w+\. You can already prepare your application\.$/);
+    await s.sees(fits);
     const n = await counts(s);
     const way = s.page.locator('.rs-ways li', { hasText: 'If you start at another time' });
     const [, more] = flat(await way.innerText()).match(/(\d+) more you can apply to now/);
@@ -354,7 +504,7 @@ export default {
     const s = await t.student({ profile: true, lang: 'en' });
     await s.open('/study?levels=foundation&countries=KR');
     t.check((await answer(s)) === 'No programme matches these filters', await answer(s));
-    t.check(!Object.values(await counts(s)).some(Boolean) && !(await s.page.locator('.rs-letters button:enabled').count()), 'letters that open nothing');
+    t.check(!(await s.page.locator('.rs-letters, .lds').count()), 'letters that open nothing');
     const way = s.page.locator('.rs-ways li', { hasText: 'Without “Foundation year”' });
     const [, more] = flat(await way.innerText()).match(/(\d+) more you can apply to now/);
     await way.getByRole('button').click();
@@ -543,7 +693,7 @@ export default {
     await p.open('/study');
     t.check(/^\d+ programmes in 3 countries$/.test(await answer(p)), await answer(p));
     t.check((await titles(p)).length === 30, `${(await titles(p)).length} lines`);
-    for (const css of ['.rs-invite', '.rs-star', '.rs-letters', '.rs-ask', '.fr .letter', '.rs-soon button[aria-pressed]']) t.check(!(await p.page.locator(css).count()), `${css} is not for our staff`);
+    for (const css of ['.rs-invite', '.rs-star', '.rs-letters', '.rs-ask', '.rs-key', '.fr .letter', '.rs-soon button[aria-pressed]']) t.check(!(await p.page.locator(css).count()), `${css} is not for our staff`);
     await p.type('University or programme', 'montesole');
     await p.sees(/^\d\sprogrammes found$/);
     await p.open('/study?country=JP&saved=1&unlock=ielts');

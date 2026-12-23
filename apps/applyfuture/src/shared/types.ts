@@ -3,7 +3,7 @@
 import type { applicationFee, CountryInfo, INSTITUTION_TYPES, Program, Source, SUBMITS, University } from './catalog.ts';
 import type { DocLike, DocStatus, Item, Part } from './checklist.ts';
 import type { FactRow, FactTable } from './facts.ts';
-import type { FactState } from './publish.ts';
+import type { FactState, RawRecord } from './publish.ts';
 import type { Rates, Rules } from './rounds.ts';
 import type { Country, Currency, DocType, Lang, Level, Text3 } from './names.ts';
 import type { NoticeKind, NoticeParams } from './notify.ts';
@@ -221,6 +221,8 @@ export interface DataCountry {
 /** GET /data/institutions?country=KR → { institutions } */
 export interface DataPlace {
   id: number;
+  /** Grows with every change of any of its rows. */
+  rev: number;
   slug: string;
   name: string;
   name_local: string;
@@ -290,6 +292,10 @@ export interface DataInstitution {
   shown: University;
   /** What keeps it from being published or seen: 'accreditation', 'programs' (none confirmed), 'country' (not open). */
   blocks: ('accreditation' | 'programs' | 'country')[];
+}
+/** GET /data/institutions/:id/rows: the bare rows of the database, for «See it as a student». */
+export interface DataRows extends RawRecord {
+  rev: number;
 }
 /** GET /data/countries/:code */
 export interface DataCountryDetail {

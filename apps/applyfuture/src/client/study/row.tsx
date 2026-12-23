@@ -2,6 +2,7 @@
 // The results, the first page, an institution's page and the pages of our staff all show it this way.
 import { useId, type ReactNode } from 'react';
 import { metBefore, type Found } from '../../shared/find';
+import { useGiven } from '../given';
 import { useSay } from '../say';
 import { Link } from '../router';
 import { Verdict } from '../ui/checks';
@@ -10,6 +11,8 @@ import { Tile } from '../ui/tile';
 import '../css/study.css';
 
 export const programPath = (f: Pick<Found, 'university' | 'base'>) => `/u/${f.university.slug}/${f.base.code}`;
+/** The same where the page that shows the results leads elsewhere. */
+export const useProgramPath = () => useGiven()?.program ?? programPath;
 
 export interface FoundRowProps {
   f: Found;
@@ -25,6 +28,7 @@ export function FoundRow({ f, plain, inside, end }: FoundRowProps) {
   const say = useSay();
   const { t, f: fmt } = say;
   const u = f.university;
+  const pathOf = useProgramPath();
   const name = fmt.text(f.program.name);
   const open = f.checks.find((c) => c.key === 'window');
   const ways = f.checks.find((c) => c.key === 'language')?.ways ?? [];
@@ -46,7 +50,7 @@ export function FoundRow({ f, plain, inside, end }: FoundRowProps) {
       {!inside && <Tile word={u.slug} size={56} plain={!plain && f.group === 'no'} />}
       <div className="fr-who">
         {/* The link covers the whole line; what stands at its end lies above it. */}
-        <Link className="fr-title" to={programPath(f)} aria-describedby={inside ? undefined : id}>{inside ? name : u.name}</Link>
+        <Link className="fr-title" to={pathOf(f)} aria-describedby={inside ? undefined : id}>{inside ? name : u.name}</Link>
         {!inside && <span id={id} className="fr-program">{name}{u.demo && <Tag>DEMO</Tag>}</span>}
         {!inside && <span className="fr-where"><Flag country={u.country} />{u.city}, {fmt.country(u.country)}</span>}
       </div>

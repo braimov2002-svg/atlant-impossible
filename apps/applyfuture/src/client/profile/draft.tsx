@@ -9,6 +9,7 @@ import type { ProfileInfo } from '../../shared/types';
 import { api, ApiError } from '../api';
 import { useApp } from '../context';
 import { invalidate, put } from '../data';
+import { useGiven } from '../given';
 import type { Answers } from '../guest';
 import { usePerson } from '../matches';
 import { useGuard, useRoute } from '../router';
@@ -139,7 +140,7 @@ export interface Draft {
   error: unknown;
   /** Whose profile it is when one of our staff fills it in. */
   student?: number;
-  /** Nobody has signed in: the answers stay on this device. */
+  /** Nobody has signed in, or our staff try the questions out: the answers stay on this device. */
   guest: boolean;
 }
 const Ctx = createContext<Draft>(null as never);
@@ -148,7 +149,9 @@ export const useDraft = () => useContext(Ctx);
 export function DraftBox({ info, student, children }: { info: Pick<ProfileInfo, 'profile'>; /** Only for our staff. */ student?: number; children: ReactNode }) {
   const { user, reload } = useApp();
   const { tell: keep } = usePerson();
-  const id = student ? -student : (user?.id ?? 0);
+  // In the preview our staff answer like a visitor: nothing of it belongs to anybody's profile.
+  const here = !!useGiven();
+  const id = student ? -student : here ? 0 : (user?.id ?? 0);
   const now = useSyncExternalStore(watch, () => state);
   const mine = useMemo(() => (now.who === id ? now : fresh(id)), [now, id]);
   useEffect(() => {

@@ -46,7 +46,7 @@ const counted = async (p) => {
   return { a, b, c, no };
 };
 /** The same numbers in the results. */
-const listed = async (p) => Object.fromEntries(await p.page.locator('.rs-letters [role=tab]').evaluateAll((all) => all.map((x) => [x.id.split('-').at(-1), Number(x.querySelector('.rs-count').textContent.replace(/\D/g, ''))])));
+const listed = async (p) => Object.fromEntries(await p.page.locator('.rs-letters button').evaluateAll((all) => all.map((x) => [x.id.split('-').at(-1), Number(x.querySelector('.rs-count').textContent.replace(/\D/g, ''))])));
 const same = (t, x, y, what) => t.check(['a', 'b', 'c', 'no'].every((k) => x[k] === y[k]), `${what}: ${JSON.stringify(x)} and ${JSON.stringify(y)}`);
 const focused = (p) => p.page.evaluate(() => { const e = document.activeElement; return { text: (e.closest('label') ?? e).textContent, to: e.getAttribute('href') ?? '' }; });
 /** The catalog as it is on the first day: countries, and not one institution. */
@@ -71,6 +71,24 @@ export default {
       await g.page.unroute(what);
     }
   },
+
+  'whoever leaves while the next page is still on its way is not called back': web(async (t) => {
+    const g = await t.guest('en');
+    await g.open('/');
+    // Leaving breaks off what is still loading. Firefox and Safari tell the page so before it is gone; here it is brought about for all.
+    let drop;
+    const asked = new Promise((ok) => void g.page.route('**/pages/install.tsx*', (r) => (drop = () => r.abort().catch(() => {}), ok())));
+    await g.page.route((u) => u.pathname === '/privacy', async (r) => (await new Promise((ok) => setTimeout(ok, 1500)), await r.continue().catch(() => {})));
+    t.allow(/dynamically imported module|Importing a module/);
+    await g.page.evaluate(() => document.querySelector('a[href="/install"]').click());
+    await asked;
+    await g.page.evaluate(() => void location.assign('/privacy'));
+    await g.page.waitForTimeout(200);
+    await drop();
+    await g.at('/privacy');
+    await g.page.waitForTimeout(500);
+    await g.at('/privacy');
+  }),
 
   'the numbers beside the letters move with the answers, and the results count the same': async (t) => {
     const p = await t.guest();
@@ -107,7 +125,7 @@ export default {
     // Each letter opens its own list.
     await p.page.locator('.la-strip').getByRole('link', { name: /Bir qadam qoldi/ }).click();
     await p.at('/study');
-    await p.page.locator('#results-c[aria-selected=true]').waitFor();
+    await p.page.locator('#results-c[aria-pressed=true]').waitFor();
   },
 
   'a programme opens, and the answers are still there on the way back and after a reload; deleted, they leave nothing': async (t) => {

@@ -4,11 +4,13 @@ import { useState, type ReactNode } from 'react';
 import { activeKeys, NO_FILTER, openQuestions, relax, results, unlocks, type Found } from '../../shared/find';
 import type { Group } from '../../shared/judge';
 import type { TestKey } from '../../shared/names';
+import type { Question } from '../../shared/profile';
 import { useFmt, useT } from '../context';
+import { useGiven } from '../given';
 import { study } from '../i18n/study';
 import { askFor, useSay } from '../say';
 import type { IconName } from '../ui/icons';
-import { Btn, Icon, Section } from '../ui/kit';
+import { Btn, Fold, Icon, Section } from '../ui/kit';
 import type { Key, Wanted } from './address';
 import { filterText, without, type Change, type NameOf } from './filters';
 
@@ -22,19 +24,22 @@ function certificates(list: Found[]): (Key & { min: number; count: number; less?
 }
 
 /** What would show more than there is. `pool`: what the filters choose from; `list`: what they have left. */
-export function More({ pool, list, w, plain, steps, start, first, change, nameOf }: {
+export function More({ pool, list, w, plain, steps, start, skip, folded, change, nameOf }: {
   pool: Found[]; list: Found[]; w: Wanted; plain: boolean;
   /** Somebody looks at what is missing: then the certificates come first, not the filters. */
   steps?: boolean;
   /** How many more there would be with another start than the one they chose. */
   start?: { a: number; b: number };
-  /** It stands above the list, which should not have to wait for all of it. */
-  first?: boolean;
+  /** This question stands on the page already. */
+  skip?: Question;
+  /** One line above the list, which opens; without a list it is the page's answer. */
+  folded?: boolean | 'open';
   change: Change; nameOf: NameOf;
 }) {
   const t = useT(study);
   const fmt = useFmt();
   const say = useSay();
+  const ask = useGiven()?.ask ?? askFor;
   const [all, setAll] = useState(false);
   const gain = ({ a, b, c }: Record<'a' | 'b' | 'c', number>) =>
     plain ? t('gain', { n: a + b + c }) : [a && t('gain_a', { n: a }), b && t('gain_b', { n: b }), !a && !b && t('gain_c', { n: c })].filter(Boolean).join(', ');
@@ -58,23 +63,24 @@ export function More({ pool, list, w, plain, steps, start, first, change, nameOf
     text: `${t('key_n', { n: count })}${less ? `, ${t('key_less', { n: less.count, x: fmt.result(test, less.min) })}` : ''}`,
     end: <Btn size="s" kind="line" aria-label={`${t('show')}: ${fmt.result(test, min)}`} onClick={() => change({ unlock: { test, min } })}>{t('show')}</Btn>,
   }));
-  const asked: Way[] = plain ? [] : openQuestions(list).slice(0, 3).map(({ question, count }) => ({
+  const asked: Way[] = plain ? [] : openQuestions(list).filter((x) => x.question !== skip).slice(0, 3).map(({ question, count }) => ({
     id: `q_${question}`, icon: 'question', good: true, title: say.t(`q_${question}`), text: t('open_n', { n: count }),
-    end: <Btn size="s" kind="line" aria-label={`${say.t('t_answer')}: ${say.t(`q_${question}`)}`} to={askFor(question)}>{say.t('t_answer')}</Btn>,
+    end: <Btn size="s" kind="line" aria-label={`${say.t('t_answer')}: ${say.t(`q_${question}`)}`} to={ask(question)}>{say.t('t_answer')}</Btn>,
   }));
   const begin: Way[] = !start || !(start.a + start.b) ? [] : [{
     id: 'start', icon: 'calendar-blank', good: true, title: t('other_start'), text: gain({ ...start, c: 0 }),
-    end: <Btn size="s" kind="line" aria-label={`${t('edit')}: ${t('term')}`} to={askFor('term')}>{t('edit')}</Btn>,
+    end: <Btn size="s" kind="line" aria-label={`${t('edit')}: ${t('term')}`} to={ask('term')}>{t('edit')}</Btn>,
   }];
   const [good, rest] = [filters.filter((x) => x.good), filters.filter((x) => !x.good)];
   const ways = (steps ? [...asked, ...begin, ...certs, ...good] : [...begin, ...asked, ...good, ...certs, ...rest]).slice(0, 5);
   if (!ways.length) return null;
-  const shown = first && !all ? ways.slice(0, 3) : ways;
+  const shown = !folded && !all ? ways.slice(0, 3) : ways;
+  const title = t(steps ? 'steps_title' : 'more_title');
+  const lines = <ul className="rs-ways">{shown.map((x) => <li key={x.id}><Icon name={x.icon} /><div><p><b>{x.title}</b><span>{x.text}</span></p>{x.end}</div></li>)}</ul>;
+  if (folded) return <div className="rs-more"><Fold title={title} open={folded === 'open'}>{lines}</Fold></div>;
   return (
-    <Section title={t(steps ? 'steps_title' : 'more_title')}>
-      <ul className="rs-ways">
-        {shown.map((x) => <li key={x.id}><Icon name={x.icon} /><div><p><b>{x.title}</b><span>{x.text}</span></p>{x.end}</div></li>)}
-      </ul>
+    <Section title={title}>
+      {lines}
       {shown.length < ways.length && <Btn kind="quiet" className="rs-rest" onClick={() => setAll(true)}>{t('show_all')}</Btn>}
     </Section>
   );

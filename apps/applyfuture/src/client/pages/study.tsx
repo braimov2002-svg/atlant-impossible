@@ -1,33 +1,39 @@
-// "Where can I apply?" – every programme under one of three letters, the filters in the address, and a way on for
-// everybody. The rules are in shared/judge.ts and shared/find.ts, what the address says in study/address.ts.
+// "Where can I apply?" – how many universities in which countries, then these universities one by one, each under the
+// best its programmes can offer; the filters in the address, and a way on for everybody. The rules are in shared/judge.ts,
+// shared/find.ts and shared/standing.ts, what the address says in study/address.ts.
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { activeKeys, NO_FILTER, results, ripe, wishesOf, type Found } from '../../shared/find';
+import { activeKeys, conditional, NO_FILTER, openQuestions, results, wishesOf, type Found } from '../../shared/find';
 import type { Catalog } from '../../shared/types';
 import type { Country } from '../../shared/names';
 import type { Profile } from '../../shared/profile';
+import { coursesOf, universitiesFor, universitiesOf, type UniversityFound } from '../../shared/standing';
 import { useApp, useT } from '../context';
+import { useGiven } from '../given';
 import { study } from '../i18n/study';
-import { useCatalog, useChances, useChancesIn } from '../matches';
+import { useCatalog, useChances, useChancesIn, useUnread } from '../matches';
 import { Missing, NotHere } from '../places/ask';
 import { Star, useSaved } from '../places/saved';
-import { setQuery, useRoute } from '../router';
-import { useSay } from '../say';
-import { addressOf, GROUPS, inOrder, opensWith, PART, SORTS, viewOf, type Wanted } from '../study/address';
+import { Link, setQuery, useRoute } from '../router';
+import { askFor, useSay } from '../say';
+import { addressOf, hrefOf, inOrder, isWished, opensWith, PART, SORTS, universitiesIn, viewOf, type Wanted } from '../study/address';
 import { awaited, Awaited, Coverage, Soon, useTelling } from '../study/countries';
 import { Active, Filters, keyText } from '../study/filters';
-import { Legend, Letters, LIST, tabOf } from '../study/letters';
+import { Hidden, Lands, OtherLands, Stand, useHeadline } from '../study/lands';
+import { Legend, Letters, LIST } from '../study/letters';
 import { More } from '../study/more';
-import { FoundList, FoundRow } from '../study/row';
+import { FoundList, FoundRow, programPath } from '../study/row';
+import { UniRow } from '../study/uni';
 import { Sheet } from '../ui/float';
-import { Banner, Btn, Empty, Estimate, Page, SearchBox, Select, Show, Skeleton } from '../ui/kit';
+import { Banner, Btn, Empty, Estimate, Icon, Page, SearchBox, Select, Show, Skeleton } from '../ui/kit';
 import { useMedia } from '../ui/media';
 import '../css/study.css';
 
 export default function Study() {
   const t = useT(study);
+  const { user } = useApp();
   const { all, catalog, profile, told, error, reload } = useChances();
   return (
-    <Page title={t('study')} actions={told && all && <Btn kind="line" size="s" to="/study/answers">{t('my_answers')}</Btn>}>
+    <Page title={t('study')} actions={user && user.role !== 'student' ? <Btn kind="line" size="s" to="/staff/data/preview">{t('as_student')}</Btn> : told && all && <Btn kind="line" size="s" to="/study/answers">{t('my_answers')}</Btn>}>
       {all && catalog ? <Results {...{ all, catalog, profile, told }} /> : error ? <Show q={{ data: undefined, error, loading: false, reload }}>{() => null}</Show> : <Loading />}
     </Page>
   );
@@ -37,7 +43,7 @@ function Loading() {
   const t = useT(study);
   return (
     <>
-      <div className="stack g20" role="status" aria-label={t('loading')}><span className="skeleton rs-load-answer" /><span className="skeleton rs-load-letters" /></div>
+      <div className="stack g20" role="status" aria-label={t('loading')}><span className="skeleton rs-load-answer" /><div className="rs-load-lands"><span className="skeleton" /><span className="skeleton" /><span className="skeleton" /></div></div>
       <div aria-hidden="true"><Skeleton rows={5} /></div>
     </>
   );
@@ -45,14 +51,18 @@ function Loading() {
 
 const flat = (all: Found[], f: Wanted['f']) => Object.values(results(all, f).groups).flat();
 
-function Results({ all, catalog, profile, told }: { all: Found[]; catalog: Catalog; profile: Profile; told: boolean }) {
+/** Also where our staff look at them with rows that are not confirmed yet (staff/data/preview.tsx). */
+export function Results({ all, catalog, profile, told }: { all: Found[]; catalog: Catalog; profile: Profile; told: boolean }) {
   const t = useT(study);
   const say = useSay();
   const { f: fmt } = say;
+  const headline = useHeadline();
   const { user } = useApp();
   const { query } = useRoute();
   const saved = useSaved();
+  const given = useGiven();
   const cat = useCatalog();
+  const unread = useUnread();
   const telling = useTelling(catalog.countries);
   const [sheet, setSheet] = useState(false);
   // Beside the filters the lines of the list still have to have room for their wide form.
@@ -99,6 +109,18 @@ function Results({ all, catalog, profile, told }: { all: Found[]; catalog: Catal
   const coming = <Soon countries={waiting.filter((k) => !chosen.includes(k) && k.state === 'soon')} telling={telling} />;
   const cover = <Coverage countries={open.filter((k) => !f.countries.length || f.countries.includes(k.code))} />;
 
+  const ahead = chosen.length > 0 && chosen.length === f.countries.length;
+  /** One country is open: it is a page of its own. */
+  const place = f.countries.length === 1 && !ahead ? f.countries[0] : null;
+  // Another country is another page: whoever uses the keys goes on from its heading.
+  const top = useRef<HTMLHeadingElement>(null);
+  const moved = useRef(false);
+  const onOpen = () => void (moved.current = true);
+  useEffect(() => {
+    if (moved.current) top.current?.focus({ preventScroll: true });
+    moved.current = false;
+  }, [place]);
+
   if (waiting.length === catalog.countries.length) {
     return (
       <>
@@ -121,59 +143,110 @@ function Results({ all, catalog, profile, told }: { all: Found[]; catalog: Catal
     return <Empty icon="star" title={away ? t('away', { n: away }) : t('no_saved')} action={<Btn kind="line" onClick={() => change({ saved: false })}>{t('show_all')}</Btn>}>{t(away ? 'away_text' : 'no_saved_text')}</Empty>;
   }
 
-  const group = view.group || (GROUPS.find((g) => groups[g].length) ?? 'a');
-  const next = GROUPS.find((g) => groups[g].length);
-  const list = plain ? inOrder(inOrder(found, 'price'), view.sort || 'date') : inOrder(groups[group], view.sort);
-  const part = list.slice(0, view.n);
   const none = !groups.a.length && !groups.b.length;
   const filters = activeKeys(f).filter((k) => k !== 'q').length + Number(view.saved) + Number(!!unlock);
   /** They are no longer the ones from the questionnaire, and there are some to go back to. */
-  const changed = !view.wishes && activeKeys(wishes).length > 0;
+  const changed = !view.wishes && activeKeys(wishes).length > 0 && (!isWished(f, wishes) || view.saved || !!unlock);
   const q = f.q.trim();
   const outside = q && filters ? flat(all, { ...NO_FILTER, q }).length - total : 0;
   const unpriced = f.price === null ? 0 : flat(pool, { ...f, price: null }).filter((x) => !x.price).length;
-  const failed = cat.error ? open.filter((k) => k.entered && !all.some((x) => x.university.country === k.code)) : [];
-
-  const ahead = chosen.length > 0 && chosen.length === f.countries.length;
+  const failed = open.filter((k) => unread.includes(k.code));
   const nothing = q ? t('not_found', { q }) : t('nothing');
-  const [title, text] = ((): [string, string?] => {
-    if (ahead) return chosen.every((k) => k.state === 'soon') ? [t('soon_x', { x: chosen.map((k) => fmt.text(k.name)).join(', ') })] : [t('wait_title')];
-    if (plain) return [t('in_list', { n: all.length, k: new Set(all.map((x) => x.university.country)).size })];
-    if (!total) return [nothing];
-    if (unlock) return [t('opens', { x: keyText(unlock, fmt), n: total }), t('opens_text')];
-    if (groups.a.length) return [t('can', { n: groups.a.length })];
-    if (groups.b.length) return [t('can_b', { n: groups.b.length })];
-    const waits = ripe(groups.c);
-    if (waits) return [t('ripe', { n: waits.n }), waits.day ? t('ripe_day', { day: fmt.day(waits.day) }) : say.t('t_next_round_text')];
-    return groups.c.length ? [t('can_c', { n: Math.min(...groups.c.map((x) => x.steps.length)) })] : [t('can_no')];
-  })();
 
-  /** Without answers the heading stays what it is: the list says itself what was found. */
-  const hits = !plain || ahead || (!q && !filters) ? '' : total ? t('found', { n: total }) : nothing;
+  // The answer on top does not move with what is typed below it, and one country does not empty the others.
+  const everywhere = plain ? [] : universitiesFor(pool, { ...f, q: '', countries: [] });
+  const isHere = (code: Country) => !f.countries.length || f.countries.includes(code);
+  const here = everywhere.filter((u) => isHere(u.university.country));
+  /** Those that are missing in this answer. */
+  const lost = failed.filter((k) => isHere(k.code));
+  const to = (code: Country | null) => hrefOf({ f: { ...f, q: '', countries: code ? [code] : [] }, saved: view.saved, unlock }, wishes, view.sort, given?.page);
+  const bare = (code: Country) => hrefOf({ f: { ...NO_FILTER, countries: [code], levels: f.levels, fields: f.fields }, saved: view.saved, unlock }, wishes, view.sort, given?.page);
+  const has = (code: Country) => everywhere.some((u) => u.university.country === code);
+  const cards = open.filter((k) => isHere(k.code) && (has(k.code) || (!view.saved && !unlock)));
+
+  const { group } = view;
+  const chosenOnes = group ? groups[group] : found;
+  // The same rule as on top, also for one letter or a name: a course that only prepares for the field stands apart, below.
+  const mine = plain ? [] : universitiesIn(universitiesOf(chosenOnes, f), view.sort);
+  const courses = plain ? [] : universitiesIn(coursesOf(chosenOnes, f), view.sort);
+  const unis = [...mine, ...courses];
+  const list = plain ? inOrder(inOrder(found, 'price'), view.sort || 'date') : [];
+  const count = plain ? list.length : unis.length;
+  const shown = Math.min(count, view.n);
+
+  const head = headline(here, f, place ? nameOf(place) : '');
+  const [title, text, over] = ((): [string, string?, string?] => {
+    if (ahead) {
+      const names = (some: typeof chosen) => some.map((k) => fmt.text(k.name)).join(', ');
+      return chosen.every((k) => k.state === 'soon') ? [t('soon_x', { x: names(chosen) })] : [t('checking_x', { x: names(chosen.filter((k) => k.state === 'open')) })];
+    }
+    if (plain) return [t('in_list', { n: all.length, k: new Set(all.map((x) => x.university.country)).size })];
+    if (!here.length) {
+      if (lost.length) return place ? [nameOf(place), t('land_failed')] : [t('failed', { x: lost.map((k) => fmt.text(k.name)).join(', ') }), t('land_failed')];
+      const n = coursesOf(flat(pool, { ...f, q: '' }), f).length;
+      return [n ? t('only_courses', { n }) : t('nothing'), n ? t('only_courses_text') : undefined, place ? nameOf(place) : undefined];
+    }
+    if (unlock) return [t('opens', { x: keyText(unlock, fmt), n: Object.values(results(pool, { ...f, q: '' }).groups).flat().length }), t('opens_text')];
+    return [head.title, lost.length ? `${head.text} ${t('not_counted', { x: lost.map((k) => fmt.text(k.name)).join(', ') })}` : head.text, view.saved ? t('only_saved') : head.over];
+  })();
+  /** What the list below holds; without answers it says so only once something was looked for. */
+  const hits = plain ? (ahead || (!q && !filters) ? '' : total ? t('found', { n: total }) : nothing) : mine.length ? t('found_u', { n: mine.length }) : count ? t('courses_u', { n: count }) : total ? t('none_here') : q ? nothing : '';
+  /** The answer that would settle most; «I do not know» is an answer too. */
+  const answered = plain || ahead ? [] : flat(pool, { ...f, q: '' });
+  const first = openQuestions(answered).find((x) => !profile.extra.unsure.includes(x.question));
+  /** What the institutions ask in words of their own is answered at the programme. Our staff have no such page in their preview. */
+  const own = given ? [] : conditional(answered);
+  const [nearest] = own;
+  const terms = nearest && own.length > (first?.count ?? 0) ? { n: own.length, x: nearest.university.name, to: programPath(nearest) } : null;
+  // One that touches hardly anything is not the question that matters most: it stands among the ways on.
+  const ask = !terms && first && first.count * 10 >= answered.length ? first : undefined;
 
   const more = () => {
     setQuery({ n: String(view.n + PART) });
     // The button moves away from under the keyboard: it goes on at the first new one.
-    setTimeout(() => document.querySelectorAll<HTMLElement>(`#${LIST} .fr-title`)[part.length]?.focus({ preventScroll: true }));
+    setTimeout(() => document.querySelectorAll<HTMLElement>(`#${LIST} .fr-title`)[shown]?.focus({ preventScroll: true }));
   };
+  const line = (u: UniversityFound) => <UniRow key={u.university.id} u={u} end={given ? given.end(u.university) : saved && <Star id={u.university.id} name={u.university.name} saved={saved} leaves={view.saved} />} />;
   const clear = () => change({ f: { ...NO_FILTER, q: f.q }, saved: false, unlock: null });
   const controls = <Filters w={view} all={all} change={change} saved={saved ? (ids?.length ?? 0) + away : null} nameOf={nameOf} />;
-  const steps = !none && group === 'c';
-  /** Nothing to apply to now, and only because of the start they chose. */
-  const elsewhen = !groups.a.length && !!start?.a;
-  const above = none || steps || elsewhen;
-  const ways = <More {...{ pool, list: found, w: view, plain, steps, start, change, nameOf }} first={above} />;
+  /** Nothing to apply to now, and no question that would change it, or only because of the start they chose: then the ways on are open. */
+  const wide = none && ((!ask && !terms) || !!start?.a);
+  const ways = <More {...{ pool, list: found, w: view, plain, start, change, nameOf }} steps={!plain && (none || group === 'c')} skip={ask?.question} folded={!plain && total > 0 && (wide ? 'open' : true)} />;
 
   return (
     <>
       {failed.length > 0 && (
         <Banner tone="warn" title={t('failed', { x: failed.map((k) => fmt.text(k.name)).join(', ') })} action={<Btn kind="line" size="s" icon="arrow-clockwise" onClick={() => void cat.reload()}>{t('retry')}</Btn>}>{t('failed_text')}</Banner>
       )}
-      <div className="stack g20">
-        <div role={plain ? undefined : 'status'}><h2 className="answer rs-answer">{title}</h2></div>
-        {text && <p className="lead">{text}</p>}
-        {chosen.length > 0 && <Awaited countries={chosen} telling={telling} />}
-        {plain ? !staff && <Invite title={t('ask_title')} text={t('ask_text')} /> : !ahead && <Letters counts={{ a: groups.a.length, b: groups.b.length, c: groups.c.length, no: groups.no.length }} value={group} onChange={(g) => setQuery({ group: g, n: null })} />}
+      <div className="stack g24">
+        <div className="stack g12">
+          {place && <Link className="link rs-all" to={to(null)} onClick={onOpen}><Icon name="arrow-left" size={20} />{t('all_countries')}</Link>}
+          {over && <p className="rs-over">{over}</p>}
+          <h2 ref={top} tabIndex={-1} className="answer rs-answer">{title}</h2>
+          {text && <p className="lead">{text}</p>}
+        </div>
+        {chosen.length > 0 && <Awaited countries={ahead ? chosen : chosen.filter((k) => k.state === 'soon')} telling={telling} />}
+        {plain ? !staff && <Invite title={t('ask_title')} text={t('ask_text')} /> : !ahead && (
+          <>
+            {place ? here.length > 0 && <Stand list={here} /> : cards.length > 0 && <Lands all={pool} f={f} list={everywhere} countries={cards} {...{ to, bare, unread, onOpen, telling }} />}
+            {terms && (
+              <section className="rs-key">
+                <Icon name="lightbulb" size={26} />
+                <div><h3 className="h3">{t('conditions')}</h3><p>{t('conditions_text', { n: terms.n, x: terms.x })}</p></div>
+                <Btn to={terms.to}>{t('conditions_btn')}</Btn>
+              </section>
+            )}
+            {ask && (
+              <section className="rs-key">
+                <Icon name="lightbulb" size={26} />
+                <div><p className="small">{t('key_question')}</p><h3 className="h3">{say.t(`q_${ask.question}`)}</h3><p>{t('open_n', { n: ask.count })}</p></div>
+                <Btn to={(given?.ask ?? askFor)(ask.question)} aria-label={`${say.t('t_answer')}: ${say.t(`q_${ask.question}`)}`}>{say.t('t_answer')}</Btn>
+              </section>
+            )}
+          </>
+        )}
+        {!plain && f.countries.length > 0 && <OtherLands list={everywhere} countries={open.filter((k) => !isHere(k.code))} to={to} onOpen={onOpen} />}
+        {!plain && !ahead && !unlock && <Hidden all={pool} f={f} end={<Btn kind="soft" size="s" onClick={() => change({ f: { ...NO_FILTER, countries: f.countries, levels: f.levels, fields: f.fields } })}>{t('show_hidden')}</Btn>} />}
       </div>
       <div className={`rs-body${beside ? ' beside' : ''}`}>
         <div className="rs-tools">
@@ -184,41 +257,48 @@ function Results({ all, catalog, profile, told }: { all: Found[]; catalog: Catal
               {!beside && <Btn kind="line" icon="sliders-horizontal" aria-label={filters ? t('filters_on', { n: filters }) : undefined} onClick={() => setSheet(true)}>{t('filters')}{filters > 0 && <span className="rs-n">{filters}</span>}</Btn>}
             </div>
           </div>
-          <Active w={view} wishes={view.wishes} change={change} nameOf={nameOf}>
+          {/* On a phone what is typed shows its result at once, above the keyboard: the button still says how many filters are on. */}
+          {(beside || !q) && <Active w={view} wishes={view.wishes} change={change} nameOf={nameOf}>
             {(filters > 1 || changed) && (
               <>
                 {changed && <Btn kind="quiet" size="s" onClick={() => change({ f: wishes, saved: false, unlock: null })}>{t('my_wishes')}</Btn>}
                 {filters > 1 && <Btn kind="quiet" size="s" onClick={clear}>{t('clear_all')}</Btn>}
               </>
             )}
-          </Active>
+          </Active>}
           {outside > 0 && <p>{t('outside', { n: outside })} <button type="button" className="link" onClick={() => change({ f: { ...NO_FILTER, q: f.q }, saved: false, unlock: null })}>{t('search_all')}</button></p>}
           {view.saved && away > 0 && <p className="muted">{t('away', { n: away })}. {t('away_text')}</p>}
         </div>
         {beside && (
           <aside className="rs-side" aria-label={t('filters')}>
             {/* Whoever uses the keys need not go through all of them. */}
-            {part.length > 0 && <Btn size="s" className="rs-past" onClick={() => document.querySelector<HTMLElement>(`#${LIST} .fr-title`)?.focus()}>{t('to_results')}</Btn>}
+            {shown > 0 && <Btn size="s" className="rs-past" onClick={() => document.querySelector<HTMLElement>(`#${LIST} .fr-title`)?.focus()}>{t('to_results')}</Btn>}
             {controls}
           </aside>
         )}
-        <div id={LIST} className="rs-list" {...(plain || !total ? {} : { role: 'tabpanel', 'aria-labelledby': tabOf(group) })}>
-          {plain && <div className="rs-hits" role="status">{hits && <h2 className="h2 rs-answer">{hits}</h2>}</div>}
+        <div id={LIST} className="rs-list">
+          {!plain && total > 0 && (!q || group) && <Letters counts={{ a: groups.a.length, b: groups.b.length, c: groups.c.length, no: groups.no.length }} value={group} onChange={(g) => setQuery({ group: g, n: null })} />}
+          {!plain && group && <p className="muted">{say.t(`${group}_text`)}</p>}
+          {!plain && total > 0 && !q && ways}
+          <div className="rs-hits" role="status">{hits && <h2 className="h2 rs-answer">{hits}</h2>}</div>
           {!total ? (q && !outside ? <Missing name={q} /> : ways) : (
             <>
-              {!plain && !unlock && (list.length ? <p className="muted">{say.t(`${group}_text`)}</p> : (
-                <div className="cluster">{t('none_here')}{next && <Btn kind="line" size="s" onClick={() => setQuery({ group: next, n: null })}>{t('see_group', { x: next === 'no' ? `«${say.t('no')}»` : next.toUpperCase() })}</Btn>}</div>
-              ))}
-              {!plain && above && ways}
-              {part.length > 0 && (
-                <FoundList label={plain ? hits || title : say.t(group)}>
-                  {part.map((x) => <FoundRow key={`${x.university.id} ${x.base.code}`} f={x} plain={plain} end={saved && <Star id={x.university.id} name={x.university.name} saved={saved} leaves={view.saved} />} />)}
+              {shown > 0 && (
+                <FoundList label={plain ? hits || title : t('list')}>
+                  {plain
+                    ? list.slice(0, shown).map((x) => <FoundRow key={`${x.university.id} ${x.base.code}`} f={x} plain end={given ? given.end(x.university) : saved && <Star id={x.university.id} name={x.university.name} saved={saved} leaves={view.saved} />} />)
+                    : (mine.length ? mine : courses).slice(0, shown).map(line)}
                 </FoundList>
               )}
-              {list.length > part.length && <Btn kind="line" full onClick={more}>{t('show_more')}</Btn>}
+              {mine.length > 0 && courses.length > 0 && shown > mine.length && (
+                <>
+                  <div className="stack g4"><h2 className="h2">{t('courses_u', { n: courses.length })}</h2><p className="muted">{t('courses_text')}</p></div>
+                  <FoundList label={t('courses_u', { n: courses.length })}>{courses.slice(0, shown - mine.length).map(line)}</FoundList>
+                </>
+              )}
+              {count > shown && <Btn kind="line" full onClick={more}>{t('show_more')}</Btn>}
               {unpriced > 0 && <p className="small muted">{t('unpriced', { n: unpriced })}</p>}
               {!plain && <Estimate />}
-              {!plain && !above && ways}
             </>
           )}
         </div>
@@ -228,8 +308,8 @@ function Results({ all, catalog, profile, told }: { all: Found[]; catalog: Catal
       {coming}
       {telling.sheet}
       {sheet && !beside && (
-        <Sheet tall title={t('filters')} onClose={() => setSheet(false)} foot={<Btn full disabled={!total} onClick={() => setSheet(false)}>{total ? t('show_n', { n: total }) : t('show_none')}</Btn>}>
-          <p className="sr" role="status">{total ? t('found', { n: total }) : t('show_none')}</p>
+        <Sheet tall title={t('filters')} onClose={() => setSheet(false)} foot={<Btn full disabled={!total} onClick={() => setSheet(false)}>{!total ? t('show_none') : plain ? t('show_n', { n: total }) : t('show_u', { n: mine.length || count })}</Btn>}>
+          <p className="sr" role="status">{!total ? t('show_none') : plain ? t('found', { n: total }) : t('found_u', { n: mine.length || count })}</p>
           {controls}
         </Sheet>
       )}

@@ -32,12 +32,10 @@ const journey = async (t) => {
   const open = Number(await s.page.locator('.la-strip .ls-n').first().innerText());
   await s.press('Dasturlarni ko‘rish');
   await s.at('/study');
-  await s.sees(new RegExp(`^Hozir ${open}\\sta dasturga topshira olasiz$`));
+  await s.page.locator('#results-a .rs-count').filter({ hasText: new RegExp(`^${open}$`) }).waitFor();
 
   // --- a programme in Korea, and an account for it
-  if (t.phone) await s.press(/^Filtrlar/);
-  await s.press('Janubiy Koreya');
-  if (t.phone) await inSheet(s, /^\d+\sta dasturni ko‘rish$/);
+  await s.page.locator('[data-land=KR] a').click();
   await s.page.waitForFunction(() => [...document.querySelectorAll('.fr-where')].every((x) => x.textContent.includes('Janubiy Koreya')) && document.querySelector('.fr'));
   const place = await s.page.locator('.fr-title').first().innerText();
   await s.page.locator('.fr-title').first().click();

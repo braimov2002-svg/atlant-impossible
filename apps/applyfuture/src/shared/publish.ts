@@ -1,11 +1,11 @@
 // From the rows of the database to what students read (catalog.ts). A draft never gets out: where
 // one waits, the document says that this is not determined yet, not what the draft says.
 import {
-  FRESH_MONTHS, mergeRows,
+  accredited, FRESH_MONTHS, mergeRows,
   type Accreditation, type DocNeed, type Fee, type Grant, type Intake, type Program, type Proof, type Requirement, type RequirementKind, type Route, type Source, type Terms, type University, type VisaRule,
 } from './catalog.ts';
 import { addMonths } from './dates.ts';
-import type { FactRow, FactTable } from './facts.ts';
+import { fromColumns, PROGRAM_TABLES, type FactRow, type FactTable } from './facts.ts';
 import { TESTS, type Country, type Currency, type DocType, type Field, type Level, type Section, type TeachLang, type TestKey, type Text3 } from './names.ts';
 
 export type FactState = 'draft' | 'confirmed' | 'unknown' | 'outdated';
@@ -30,6 +30,31 @@ export interface CatalogRecord {
   sources: StoredSource[];
   accreditations: Stored[];
   programs: (Stored & { facts: ProgramFacts })[];
+}
+
+/** The rows of an institution as the database has them; `tables`: those of its programmes, table by table. */
+export interface RawRecord {
+  institution: Record<string, unknown>;
+  sources: StoredSource[];
+  accreditations: Record<string, unknown>[];
+  programs: Record<string, unknown>[];
+  tables: Record<(typeof PROGRAM_TABLES)[number], Record<string, unknown>[]>;
+}
+const read = <T>(v: unknown, none: T): T => (typeof v === 'string' && v ? (JSON.parse(v) as T) : none);
+export function recordOf({ institution, sources, accreditations, programs, tables }: RawRecord): CatalogRecord {
+  const i = institution as Record<string, never>;
+  const raw = (table: FactTable, r: Record<string, unknown>): Stored => ({
+    id: r.id as number, row: fromColumns(table, r), state: r.state as FactState, source_id: r.source_id as number | null, checked_at: r.checked_at as string | null, replaces_id: r.replaces_id as number | null,
+  });
+  return {
+    institution: {
+      slug: i.slug, name: i.name, name_local: i.name_local, country: i.country, city: i.city, kind: i.kind, type: i.type, website: i.website, aliases: read(i.aliases, []),
+      qs_rank: i.qs_rank, qs_url: i.qs_url, about: read(i.about, null), submit: i.submit, demo: !!i.demo,
+    },
+    sources: sources.map(({ id, url, title, kind }) => ({ id, url, title, kind })),
+    accreditations: accreditations.map((r) => raw('accreditations', r)),
+    programs: programs.map((p) => ({ ...raw('programs', p), facts: Object.fromEntries(PROGRAM_TABLES.map((t) => [t, tables[t].filter((r) => r.program_id === p.id).map((r) => raw(t, r))])) as unknown as ProgramFacts })),
+  };
 }
 
 /** Collects the sources that are really used, in the order they first are. */
@@ -194,6 +219,45 @@ export function oldestCheck(u: University): string | null {
   const all = [...of(u.accreditations), ...u.programs.flatMap((p) => [...of([{ proof: p.checked }]), ...terms(p), ...Object.values(p.only ?? {}).flatMap((x) => terms(x ?? {}))])];
   return all.sort()[0] ?? null;
 }
+
+// --- the preview for our staff ---------------------------------------------------
+
+/**
+ * The rows as if a moderator had confirmed today whatever still waits, the way the desk does it (routes/data.ts): a draft
+ * takes the place of its row, and what a page does not say is not known. What is out of date is left out. Nothing of this is ever kept.
+ */
+function asConfirmed(rows: Stored[], today: string): Stored[] {
+  const better = new Map(rows.flatMap((x) => (x.replaces_id === null ? [] : [[x.replaces_id, x] as const])));
+  return own(rows).flatMap((x) => {
+    const now = better.get(x.id) ?? x;
+    if (now.state !== 'draft') return stateNow(now, today) === 'outdated' ? [] : [now];
+    const sure: Stored = { ...now, id: x.id, replaces_id: null, state: now.row.said === false ? 'unknown' : 'confirmed', checked_at: today };
+    return stateNow(sure, today) === 'outdated' ? [] : [sure];
+  });
+}
+export interface Preview {
+  /** As the lists need it. */
+  university: University;
+  /** All rows there are, those that wait for a moderator, and those that are out of date and left out. */
+  rows: number;
+  drafts: number;
+  old: number;
+  /** The number of the row of each programme, by its code: the desk is opened there. */
+  programs: Record<string, number>;
+}
+export function previewOf(record: CatalogRecord, today: string): Preview {
+  const all = [...record.accreditations, ...record.programs, ...record.programs.flatMap((p) => Object.values(p.facts).flat())];
+  const count = (state: FactState) => all.filter((x) => stateNow(x, today) === state).length;
+  const facts = new Map(record.programs.map((p) => [p.id, p.facts]));
+  const programs = asConfirmed(record.programs, today).map((p) => ({
+    ...p, facts: Object.fromEntries(Object.entries(facts.get(p.id)!).map(([t, rows]) => [t, asConfirmed(rows, today)])) as ProgramFacts,
+  }));
+  const u = briefOf(compile({ ...record, accreditations: asConfirmed(record.accreditations, today), programs }));
+  // Its recognition is the last thing to be entered: without this every programme would only say that it is not known.
+  if (!accredited(u, today)) u.accreditations = [{ body: '', from: null, until: null, proof: { state: 'confirmed', src: -1, at: today } }];
+  return { university: u, rows: all.length, drafts: count('draft'), old: count('outdated'), programs: Object.fromEntries(programs.map((p) => [p.row.code as string, p.id])) };
+}
+export const previewVisa = (rows: Stored[], sources: StoredSource[], today: string) => compileVisa(asConfirmed(rows, today), sources);
 
 export function compileVisa(rows: Stored[], sources: StoredSource[]): { visa: VisaRule[]; sources: Source[] } {
   const { proof, list } = sourcing(sources);

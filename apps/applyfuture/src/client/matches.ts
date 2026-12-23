@@ -2,20 +2,23 @@
 import { useCallback, useMemo } from 'react';
 import { ABOUT } from '../shared/checklist';
 import { serverNow, tashkentToday } from '../shared/dates';
-import type { DocType } from '../shared/names';
+import type { Country, DocType } from '../shared/names';
 import { cleanProfile, emptyProfile, type Profile } from '../shared/profile';
 import { findAll, type Found } from '../shared/find';
 import type { Catalog, CatalogCountry, CatalogHead, CatalogOne, DocInfo, Place, ProfileInfo } from '../shared/types';
 import { api, ApiError } from './api';
 import { callCountries, useApp } from './context';
 import { invalidate, put, stillHere, useGet, useMany, type Query } from './data';
+import { useGiven } from './given';
 import { tellGuest, useGuest, type Answers } from './guest';
 
 /** Large and seldom changed: asked again after ten minutes, or by `reload()` when an institution is not found in it. */
 const FRESH = 600_000;
 /** Which countries there are, open and coming, and the names of all institutions. */
-export function useHead() {
-  const head = useGet<CatalogHead>('/catalog', FRESH);
+export function useHead(): Query<CatalogHead> {
+  const given = useGiven();
+  const read = useGet<CatalogHead>(given ? null : '/catalog', FRESH);
+  const head = given?.head ?? read;
   callCountries(head.data?.countries);
   return head;
 }
@@ -25,8 +28,9 @@ export function useHead() {
  * soon as every country has answered; one that could not be read is left out, and `error` says why.
  */
 export function useCatalog(): Query<Catalog> {
+  const given = useGiven();
   const head = useHead();
-  const paths = useMemo(() => (head.data?.countries ?? []).filter((k) => k.state === 'open').map((k) => `/catalog/${k.code}`), [head.data]);
+  const paths = useMemo(() => (given ? [] : head.data?.countries ?? []).filter((k) => k.state === 'open').map((k) => `/catalog/${k.code}`), [head.data, !given]); // eslint-disable-line react-hooks/exhaustive-deps
   const parts = useMany<CatalogCountry>(paths, FRESH);
   const come = parts.data.every((d, i) => d || parts.errors[i]);
   const some = !paths.length || parts.data.some(Boolean);
@@ -37,7 +41,16 @@ export function useCatalog(): Query<Catalog> {
   const error = head.data ? parts.errors.find(Boolean) ?? null : head.error;
   const { reload: again } = head;
   const { reload: rest } = parts;
-  return { data, error, loading: !data && !error, reload: useCallback(async () => void (await Promise.all([again(), rest()])), [again, rest]) };
+  const reload = useCallback(async () => void (await Promise.all([again(), rest()])), [again, rest]);
+  return given?.catalog ?? { data, error, loading: !data && !error, reload };
+}
+
+/** The open countries whose institutions could not be read: how many there are is not known then, and nobody may take it for none. */
+export function useUnread(): Country[] {
+  const given = useGiven();
+  const { data, error } = useCatalog();
+  if (given) return given.unread;
+  return error && data ? data.countries.filter((k) => k.state === 'open' && k.entered && !data.universities.some((u) => u.country === k.code)).map((k) => k.code) : [];
 }
 
 /** One institution with everything there is to say about it. Without `place`, and when students do not see it (any more), there is none in `data`. */
@@ -91,17 +104,18 @@ export interface Person {
   /** Keeps answers where they belong, and shows them at once: in the profile of a student, on this device for a guest. */
   tell: (a: Answers) => Promise<void>;
 }
+/** Has anything been answered? */
+export const hasTold = ({ goals, extra, certs, no_certs, school, uni }: Profile) => !!(goals.level || extra.citizenship || certs.length || no_certs || school.finished !== null || uni);
 /** Whoever looks at the app: a student with their profile, a guest with what they told on this device; staff have no answers of their own. */
 export function usePerson(): Person {
+  const given = useGiven();
   const { user } = useApp();
   const mine = useProfile();
   const guest = useGuest();
   const student = user?.role === 'student';
   const profile = (student ? mine.data?.profile : user ? null : guest) ?? nobody;
-  const { goals, extra } = profile;
-  const told = profile !== nobody && !!(goals.level || extra.citizenship || profile.certs.length || profile.no_certs || profile.school.finished !== null || profile.uni);
   const tell = useCallback(async (a: Answers) => (student ? tellServer(a) : tellGuest(a)), [student]);
-  return { profile, told, wait: student && !mine.data, error: student ? mine.error : null, tell };
+  return given?.person ?? { profile, told: hasTold(profile), wait: student && !mine.data, error: student ? mine.error : null, tell };
 }
 
 export interface Chances {

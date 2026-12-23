@@ -593,4 +593,76 @@ export default {
     await p.sees('25 facts to compare');
     await (await t.member('admin')).api('DELETE', `/data/institutions/${id}`);
   },
+
+  'our staff see with the eyes of a student what nobody has checked yet, and nobody else does': long(async (t) => {
+    const a = await member(t, 'admin');
+    const file = college();
+    const id = await enters(a, file);
+    const p = await member(t, 'staff');
+    const writes = [];
+    p.page.on('request', (r) => r.method() !== 'GET' && !/\/api\/(auth|notifications)/.test(r.url()) && writes.push(`${r.method()} ${r.url()}`));
+    await p.open('/staff/data');
+    await p.press(/^See it as a student/);
+    await p.at('/staff/data/preview');
+    await p.sees('For staff only: unchecked data');
+    await p.sees('This is a preview, students see none of it');
+    await p.page.getByText(/facts? entered in all/).waitFor({ timeout: 60_000 });
+    await p.sees('Choose a level first.');
+    const q = (name) => p.page.locator(`[data-q=${name}]`);
+    await q('level').getByText('Bachelor', { exact: false }).first().click();
+    await q('education').getByText('School', { exact: false }).first().click();
+    await q('education').locator('.an-part label').first().click();
+    await p.press('See the results');
+    await p.at('/staff/data/preview');
+    const line = () => p.page.locator('.fr').filter({ hasText: file.name });
+    await p.page.getByLabel('University or programme').fill(file.name);
+    await p.at(/[?&]q=/); // the address follows a moment after the typing
+    await line().waitFor();
+    t.check(/25 of 25 facts not checked/.test(flat(await line().innerText())), `the line says: ${flat(await line().innerText())}`);
+    t.check(!(await p.page.locator('main a[href^="/u/"], main a[href^="/study"]').count()), 'a link leads out of the preview to the pages of students');
+    // The mark stays in sight wherever the page has moved to.
+    await p.page.evaluate(() => scrollTo(0, document.body.scrollHeight));
+    const box = await p.page.locator('.pv-mark').boundingBox();
+    t.check(box.y >= 0 && box.y < 120, `the mark has gone to ${box.y}`);
+    await p.page.evaluate(() => scrollTo(0, 0));
+
+    // A question from the results is answered here as well, and leads back to where it was asked.
+    const ask = p.page.locator('main a[href*="ask="][href*="next="]').first();
+    if (await ask.count()) {
+      const from = new URL(p.page.url()).search;
+      await ask.click();
+      await p.sees('One more question');
+      await p.press('See the results');
+      await line().waitFor();
+      t.check(new URL(p.page.url()).search === from, `back at ${p.page.url()} instead of ${from}`);
+    }
+    await line().getByRole('link', { name: `Open its data: ${file.name}` }).click();
+    await p.at(`/staff/data/u/${id}`);
+    await p.sees('25 facts to compare');
+    t.check(!writes.length, `something was sent: ${writes}`);
+    t.check(!(await p.page.evaluate(() => localStorage.getItem('apply_guest'))), 'the answers were kept as those of a visitor');
+
+    // The results come back with the answers, and say which one could not be read.
+    t.allow(/^503 GET/);
+    await p.page.route(/\/api\/data\/institutions\/\d+\/rows/, (r) => (r.request().url().includes(`/${id}/rows`) ? r.fulfill({ status: 503, contentType: 'application/json', body: '{"error":"unavailable"}' }) : r.continue()));
+    await p.open('/staff/data/preview?ask=all');
+    await p.sees('1 could not be loaded');
+    await p.sees(`The results are shown without them: ${file.name}`);
+    await p.page.unrouteAll();
+    await p.press('Try again');
+    await p.page.getByText('1 could not be loaded').waitFor({ state: 'detached', timeout: 30_000 });
+
+    // A visitor is asked to sign in, a student has no such page, and neither gets the rows.
+    t.allow(/^40[13] GET \/api\/data/);
+    const g = await t.guest('en');
+    await g.open('/staff/data/preview');
+    const s = await t.student({ lang: 'en' });
+    await s.open('/staff/data/preview');
+    for (const who of [g, s]) {
+      t.check(!(await who.page.locator('.pv').count()), 'the preview opens for somebody who is not one of our staff');
+      const status = (await who.ctx.request.get(`${t.web}/api/data/institutions/${id}/rows`)).status();
+      t.check(status === (who === g ? 401 : 403), `the rows answer ${status}`);
+    }
+    await a.api('DELETE', `/data/institutions/${id}`);
+  }, 180),
 };

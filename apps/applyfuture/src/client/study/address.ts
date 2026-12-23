@@ -4,6 +4,7 @@
 import { ROUTE_KINDS, type RouteKind } from '../../shared/catalog';
 import { activeKeys, NO_FILTER, unlocks, type Filter, type FilterKey, type Found } from '../../shared/find';
 import type { Group } from '../../shared/judge';
+import type { UniversityFound } from '../../shared/standing';
 import { FIELDS, LEVELS, TEACH_LANGS, TESTS, type Country, type Field, type Level, type TeachLang, type TestKey } from '../../shared/names';
 
 export const GROUPS = ['a', 'b', 'c', 'no'] as const satisfies readonly Group[];
@@ -88,6 +89,13 @@ export function addressOf({ f, saved, unlock }: Wanted, wishes: Filter): Record<
     country: null, saved: saved ? '1' : null, unlock: unlock && `${unlock.test}${unlock.min === null ? '' : `-${unlock.min}`}`, all: bare && !same ? '1' : null, n: null,
   };
 }
+/** The same as a link, to be pressed or opened in another window: a country is a page of its own, and «back» leaves it. */
+export function hrefOf(w: Wanted, wishes: Filter, sort: Sort | '' = '', page = '/study'): string {
+  const q = String(new URLSearchParams(Object.entries<string | null>({ ...addressOf(w, wishes), sort }).flatMap(([k, v]) => (v ? [[k, v]] : []))));
+  return q ? `${page}?${q}` : page;
+}
+/** Still the wishes from the questionnaire, whichever country is open. */
+export const isWished = (f: Filter, wishes: Filter) => KEYS.every((k) => k === 'countries' || k === 'q' || written(f[k]) === written(wishes[k]));
 
 // --- the list ----------------------------------------------------------------
 
@@ -95,6 +103,10 @@ export function addressOf({ f, saved, unlock }: Wanted, wishes: Filter): Record<
 const BY: Record<Sort, (x: Found) => number> = { date: (x) => x.days ?? 1e9, price: (x) => x.price?.min ?? 1e9, rank: (x) => x.university.qs_rank || 1e9 };
 /** On top of the order they come in, which goes on among equals. */
 export const inOrder = (list: Found[], sort: Sort | '') => (sort ? [...list].sort((a, b) => BY[sort](a) - BY[sort](b)) : list);
+
+/** Institutions go by the programme that stands in their line; one that is not open yet does not close soon. */
+const OWN_BY: typeof BY = { ...BY, date: (x) => (x.checks.some((c) => c.key === 'window' && c.why === 'open') ? x.days ?? 1e6 : 1e9) };
+export const universitiesIn = (list: UniversityFound[], sort: Sort | '') => (sort ? [...list].sort((a, b) => OWN_BY[sort](a.best) - OWN_BY[sort](b.best)) : list);
 
 /** What a result alone would open, counted as `unlocks` counts it. */
 export const opensWith = (list: Found[], key: Key) => list.filter((x) => unlocks([x]).some((u) => u.test === key.test && (key.min === null || u.min <= key.min)));

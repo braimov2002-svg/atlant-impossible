@@ -69,6 +69,7 @@ const PAGES: Entry[] = [
   page('/staff/data/queue', STAFF, () => import('./staff/data/queue')),
   page('/staff/data/reports', STAFF, () => import('./staff/data/reports')),
   page('/staff/data/log', STAFF, () => import('./staff/data/log')),
+  page('/staff/data/preview', STAFF, () => import('./staff/data/preview')),
   page('/staff/data/import', STAFF, () => import('./staff/data/import')),
   page('/staff/data/u/:id', STAFF, () => import('./staff/data/institution')),
   page('/staff/data/:country', STAFF, () => import('./staff/data/country')),
@@ -393,12 +394,17 @@ function Go({ to }: { to: string }) {
 
 /** The file of a page did not come: there is no connection, or an update has replaced it. */
 const isGone = (error: unknown) => /dynamically imported module|Importing a module|Failed to fetch|preload CSS/i.test(String(error));
+/** When somebody last began to leave this page: Firefox and Safari then break off the code still on its way, which looks as if it were gone. */
+let left = 0;
+globalThis.window?.addEventListener('beforeunload', () => (left = Date.now()));
 /** A page that breaks does not take the whole app with it. */
 class Guarded extends Component<{ children: ReactNode }, { error: unknown }> {
   state = { error: null as unknown };
   static getDerivedStateFromError = (error: unknown) => ({ error });
   componentDidCatch(error: unknown) {
     if (!isGone(error)) return;
+    // Loading anew would call them back from where they are going. Should they stay after all, there is the button.
+    if (Date.now() - left < 5000) return;
     // Starting anew without a connection would end in the browser's own page.
     if (!navigator.onLine) window.addEventListener('online', () => location.reload(), { once: true });
     else {

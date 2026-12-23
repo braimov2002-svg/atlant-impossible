@@ -16,7 +16,7 @@ const ROUTES = {
   ],
   staff: [
     '/staff', '/staff/queue', '/staff/queue?mine=1', '/staff/students', '/staff/messages', '/staff/requests', '/staff/more',
-    '/staff/data', '/staff/data/KR', '/staff/data/queue', '/staff/data/reports', '/staff/data/log', '/staff/data/import', '/study', `${UNI}/bachelor-en`, '/settings', '/nowhere',
+    '/staff/data', '/staff/data/KR', '/staff/data/queue', '/staff/data/reports', '/staff/data/log', '/staff/data/import', '/staff/data/preview', '/study', `${UNI}/bachelor-en`, '/settings', '/nowhere',
   ],
   admin: ['/staff', '/staff/data', '/staff/data/KR', '/staff/team', '/staff/log', '/staff/office'],
 };

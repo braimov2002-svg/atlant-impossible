@@ -354,3 +354,20 @@ html:has(.da-group) :not(dialog) > .toasts { top: calc(var(--top) + 12px); botto
 .dl-ready li + li { border-top: 1px solid var(--line); }
 .dl-ready li > button { width: 100%; padding: 12px 0; color: inherit; text-align: left; line-height: 1.45; }
 .dl-ready li > button[aria-pressed='true'] { font-weight: 600; }
+
+/* --- see it as a student ------------------------------------------------------ */
+.dl-wait.pv-way { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; height: auto; border: 1px solid var(--line); border-radius: var(--r-panel); background: var(--card); }
+.pv-way > .icon:first-child { color: var(--link); }
+/* No grid: in one the mark would stay in its own line and move away with the page. */
+.pv { --under: calc(var(--top) + 48px); }
+.pv-mark { position: sticky; z-index: 19; top: var(--top); display: flex; align-items: center; gap: 10px; min-height: 48px; margin: 0 calc(var(--gap) * -1); padding: 8px var(--gap); border-block: 2px solid var(--warn-mark); background: var(--warn-soft); color: var(--warn); font-weight: 650; line-height: 1.3; }
+/* What sticks inside the results stops below the mark. */
+.pv-in { --top: var(--under); display: grid; gap: 28px; grid-template-columns: minmax(0, 1fr); padding-top: 20px; }
+html:has(.pv) { scroll-padding-top: calc(var(--top) + 64px); }
+@media (min-width: 1024px) { .pv-mark { margin: 0; padding-inline: 16px; border-inline: 2px solid var(--warn-mark); border-radius: 0 0 12px 12px; } }
+.pv-read { display: grid; gap: 10px; }
+.pv-end { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 10px 14px; border-radius: 12px; background: var(--tint); }
+.pv-end > span { display: inline-flex; align-items: center; gap: 8px; font-size: 0.9375rem; font-weight: 600; }
+.pv-end > span > .icon { flex: none; color: var(--ok); }
+.pv-end > .warn, .pv-end > .warn > .icon { color: var(--warn); }
+.pv-in .fr > .fr-end { grid-area: auto; grid-column: 1 / -1; margin: 0; }

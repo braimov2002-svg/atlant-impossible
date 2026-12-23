@@ -198,6 +198,10 @@ export function openQuestions(list: Found[]): { question: Question; count: numbe
   return [...n].map(([question, count]) => ({ question, count })).sort((a, b) => b.count - a.count);
 }
 
+/** Where an institution has a condition of its own that only they can answer, on the page of the programme; the shortest way first. */
+export const conditional = (list: Found[]): Found[] =>
+  list.filter((x) => x.group === 'c' && x.steps.some((s) => s.kind === 'read' && s.checks.some((c) => c.why === 'note'))).sort((a, b) => a.steps.length - b.steps.length);
+
 /** What speaks for it: the requirements that are met, the ones that say most first. */
 export const reasons = (j: Judged): Check[] =>
   j.checks.filter((c) => !c.soft && (c.state === 'met' || c.state === 'way') && ['language', 'grade', 'education', 'funds', 'exam', 'ahead', 'window'].includes(c.key) && c.why !== 'after_course');

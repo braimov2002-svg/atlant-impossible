@@ -258,9 +258,15 @@ function tools(size, trouble) {
           if (!ids.length || ids.includes(line)) await page.locator(`#${line} > summary`).click();
         }
       },
-      at: (path) => (engine === 'chromium'
-        ? page.waitForURL((u) => (path instanceof RegExp ? path.test(u.pathname + u.search) : u.pathname === path))
-        : page.waitForFunction(([words, flags]) => (flags === null ? location.pathname === words : new RegExp(words, flags).test(location.pathname + location.search)), path instanceof RegExp ? [path.source, path.flags] : [path, null])),
+      at: async (path) => {
+        const is = (u) => (path instanceof RegExp ? path.test(u.pathname + u.search) : u.pathname === path);
+        if (engine === 'chromium') return page.waitForURL(is);
+        // Asked by the clock, an address that the page itself replaces at once (/login?error=…, /staff/queue) is missed: it is also heard of as it comes.
+        let heard;
+        const comes = new Promise((done) => page.on('framenavigated', (heard = (f) => f === page.mainFrame() && is(new URL(f.url())) && done())));
+        const stands = page.waitForFunction(([words, flags]) => (flags === null ? location.pathname === words : new RegExp(words, flags).test(location.pathname + location.search)), path instanceof RegExp ? [path.source, path.flags] : [path, null]);
+        await Promise.race([stands, comes]).finally(() => page.off('framenavigated', heard));
+      },
     };
     people.push(p);
     return p;

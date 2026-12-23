@@ -259,6 +259,7 @@ const DOORS: Record<string, Line[]> = {
   'GET /data/institutions': [['staff', () => ({ path: '?country=KR' })]],
   'POST /data/institutions': [['staff', () => ({ body: { slug: `made-${++n}`, name: `Made ${n}`, country: 'KR', city: 'Seoul', type: 'university', website: 'https://made.example/' } })]],
   'GET /data/institutions/:id': [['staff', () => ({ path: `/${desk}` })]],
+  'GET /data/institutions/:id/rows': [['staff', () => ({ path: `/${desk}/rows` })]],
   'GET /data/institutions/:id/file': [['staff', () => ({ path: `/${desk}/file` })]],
   'PATCH /data/institutions/:id': [['staff', async () => ({ path: `/${desk}`, body: { was: await wasOf('institutions', 'id', desk), city: `Seoul ${++n}` } })]],
   'POST /data/institutions/:id/state': [['admin', () => ({ path: `/${desk}/state`, body: { state: 'hidden' } })]],

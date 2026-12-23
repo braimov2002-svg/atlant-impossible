@@ -9,7 +9,7 @@ import type { DataCountry, DataDesk, DataGroup, DataLine, DataReport, FactRef, F
 import { refreshDrafts } from '../apps';
 import { adminOnly, staffOnly } from '../auth';
 import {
-  activeStmt, blocksOf, changeRow, detail, FACTS, factOf, LATER, lift, LOOK, OLD, packs, parentOf, placesOf, queueStmt, READY, renew, stopWhen, touch, unchanged, visaOf, wasStopped, whole, type FactDb,
+  activeStmt, blocksOf, changeRow, detail, FACTS, factOf, LATER, lift, LOOK, OLD, packs, parentOf, placesOf, queueStmt, READY, renew, rowsOf, stopWhen, touch, unchanged, visaOf, wasStopped, whole, type FactDb,
 } from '../catalog';
 import { all, bad, badWith, body, first, idOf, later, link, longText, need, paramId, parse, stmt, text, triedSince, type Ctx, type Env, type P } from '../db';
 import { draftFile, importDraft } from '../drafts';
@@ -243,6 +243,7 @@ app.get('/institutions/:id', async (c) => {
   const reports = await reportsOf(c.env.DB, `WHERE r.institution_id = ? AND r.state = 'open' ORDER BY r.id`, id);
   return c.json((await detail(c.env.DB, id, c.get('user').id, reports)) ?? bad('not_found', 404));
 });
+app.get('/institutions/:id/rows', async (c) => c.json((await rowsOf(c.env.DB, paramId(c))) ?? bad('not_found', 404)));
 app.get('/institutions/:id/file', async (c) => {
   const w = await whole(c.env.DB, paramId(c));
   if (!w) return bad('not_found', 404);

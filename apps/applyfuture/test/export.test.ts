@@ -89,3 +89,9 @@ it('a new table that knows a person has to be told to them, or say here why not'
     AND (f."table" = 'users' AND f."from" IN ('user_id', 'student_id') OR f."table" IN ('applications', 'documents', 'files', 'letters')) ORDER BY m.name`);
   expect(know.map((t) => t.name)).toEqual([...told, ...kept].sort());
 });
+
+it('is not read in a loop: whoever writes much makes it large', async () => {
+  const { c } = await person({ email: 'loop@example.com' });
+  for (let n = 0; n < 10; n++) expect((await c('GET', '/auth/export')).status).toBe(200);
+  expect(await c('GET', '/auth/export')).toEqual({ status: 429, body: { error: 'too_many' } });
+});

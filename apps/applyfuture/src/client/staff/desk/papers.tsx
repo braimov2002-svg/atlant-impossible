@@ -94,7 +94,7 @@ export function PapersPart({ a, who }: { a: AppDetail; who: StudentDetail | unde
         {few.map((i) => {
           const title = name(i);
           const more = i.state === 'rejected' ? i.reason : i.ends ? t('p_ends', { day: f.day(i.ends) }) : '';
-          const wanted = [wish(i), i.usual && isListed(a) && t('p_usual')].filter(Boolean).join(' ');
+          const wanted = [wish(i), i.usual && isListed(a) && !done && t('p_usual')].filter(Boolean).join(' ');
           return (
             <li key={i.key} className="row dk-paper">
               <Icon name={DOC_ICON[i.type]} size={26} />

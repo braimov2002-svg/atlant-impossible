@@ -359,6 +359,37 @@ export default {
     await m.sees(/^Talabadan o‘z vaqtida topshirgan-topshirmaganini so‘rang/);
   },
 
+  'the first page calls nothing on track that is late': async (t) => {
+    const s = await t.student({ profile: true });
+    const a = await apply(t, s, { sent: true });
+    const list = (change) => s.page.route('**/api/applications', async (r) => {
+      const response = await r.fetch();
+      const { applications } = await response.json();
+      await r.fulfill({ response, json: { applications: applications.map((x) => ({ ...x, ...change(x) })) } });
+    });
+    await s.open('/');
+    await says(s, 'Hammasi joyida');
+
+    await list((x) => ({ line: x.line.map((l) => (l.state === 'now' ? { ...l, due: day(-1) } : l)) }));
+    await s.open('/');
+    await says(s, 'Biz kechikyapmiz');
+    await s.sees(/bizni kutmay, o‘zingiz topshiring\.$/);
+
+    await giveBack(t, a.id);
+    await mark(s, a.id, 'preparing', 'sent');
+    await list(() => ({ expected_on: day(-3) }));
+    await s.open('/');
+    await says(s, 'Emailingizni tekshiring');
+    await s.sees(/Hali kelmagan bo‘lsa, qabul bo‘limiga yozing\.$/);
+
+    // The interview is over: the university decides, and nobody is sent to look for another programme.
+    await mark(s, a.id, 'sent', 'interview', { interview_at: `${day(-2)}T06:00:00.000Z` });
+    await list(() => ({ expected_on: day(20) }));
+    await s.open('/');
+    await says(s, 'Hammasi joyida');
+    await s.sees(/ javobi taxminan .+da kutiladi\./);
+  },
+
   'by email, by post and on a national portal the steps are others': async (t) => {
     const s = await t.student({ profile: true });
     const mail = await ready(t, s, 'email');

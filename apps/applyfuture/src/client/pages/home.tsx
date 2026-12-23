@@ -8,7 +8,7 @@ import type { Question } from '../../shared/profile';
 import type { AppRow, DocInfo } from '../../shared/types';
 import { askedBy, stillOpen } from '../answers/steps';
 import { AppLine } from '../applications/row';
-import { groupOf, useOrder, wasSent } from '../applications/when';
+import { dueOf, groupOf, useOrder, wasSent } from '../applications/when';
 import { isOwn, useWays, whereOf } from '../applications/words';
 import { useApp, useErrorText, useFmt, useT } from '../context';
 import { useGet } from '../data';
@@ -114,8 +114,13 @@ function NextPanel({ now }: { now: Now }) {
       case 'papers': return [t('papers', { n: app.docs.total - app.docs.done }), by('papers_text'), 'upload-simple'];
       case 'fields': return [t('fields', { n: now.fields }), by('send_text'), 'note-pencil'];
       case 'send': return [t('send'), by('send_text'), 'paper-plane-tilt'];
-      case 'wait':
+      case 'wait': {
+        const ours = app.turn === 'staff' && dueOf(app);
+        if (ours && ours < today) return [t('wait_slow'), t('wait_slow_text', { uni, day: f.day(ours) })];
+        // It comes to the student alone: nobody of us would notice that it has not.
+        if (isOwn(app) && app.turn !== 'staff' && app.expected_on && app.expected_on < today) return [t('wait_late'), t('wait_late_text', { uni, day: f.day(app.expected_on) })];
         return [t('wait'), app.turn === 'staff' ? t('wait_staff', { uni }) : app.expected_on && app.expected_on >= today ? t('wait_uni', { uni, day: f.day(app.expected_on) }) : t('wait_uni_no_day', { uni })];
+      }
     }
   })();
   return (

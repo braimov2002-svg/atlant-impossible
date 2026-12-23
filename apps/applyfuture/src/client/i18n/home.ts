@@ -45,6 +45,8 @@ export const home = dict({
   wait_staff: ['{uni} arizasi bizda, u ustida ishlayapmiz. Sizdan hozir hech narsa kerak emas.', 'Заявка в {uni} у нас, мы над ней работаем. От вас сейчас ничего не нужно.', 'We are working on your {uni} application. You do not need to do anything now.'],
   wait_uni: ['{uni} javobini taxminan {day}gacha kutamiz.', 'Ответ {uni} ждём примерно до {day}.', 'We expect an answer from {uni} around {day}.'],
   wait_uni_no_day: ["{uni} arizangizni ko'rib chiqyapti.", '{uni} рассматривает вашу заявку.', '{uni} is reviewing your application.'],
+  wait_slow: ['Biz kechikyapmiz', 'Мы задерживаемся', 'We are running late'],
+  wait_slow_text: ["{uni} arizasini {day}gacha tayyorlashimiz kerak edi, lekin cho'zildi. Sababini so'rang, javob beramiz.", 'Мы должны были подготовить заявку в {uni} до {day}, но не успели. Спросите нас о причине, мы ответим.', 'We should have finished your {uni} application by {day}, but it is taking longer. Ask us why and we will answer.'],
   wait_btn: ["Arizani ko'rish", 'Посмотреть заявку', 'See the application'],
   won_text: [
     "{uni} sizni o'qishga qabul qildi. Keyingi qadamlar ariza sahifasida.",
@@ -155,4 +157,7 @@ export const homeOwn = dict({
   wait_staff: ["{uni} arizasini tekshiryapmiz. Keyin uni o'zingiz topshirasiz, vaqti kelganda xabar beramiz.", 'Проверяем вашу заявку в {uni}. Потом вы подадите её сами, мы сообщим, когда придёт время.', 'We are checking your {uni} application. Then you submit it yourself, and we will tell you when it is time.'],
   wait_uni: ['{uni} javobi taxminan {day}da kutiladi. U sizga keladi: kelganda arizada belgilang.', 'Ответа {uni} ждут примерно {day}. Он придёт вам: когда получите, отметьте его в заявке.', 'An answer from {uni} is expected around {day}. It comes to you, so mark it in the application when it does.'],
   wait_uni_no_day: ["{uni} arizangizni ko'rib chiqyapti. Javob sizga keladi: kelganda arizada belgilang.", '{uni} рассматривает вашу заявку. Ответ придёт вам: когда получите, отметьте его в заявке.', '{uni} is reviewing your application. The answer comes to you, so mark it in the application when it does.'],
+  wait_slow_text: ["{uni} arizasini {day}gacha tekshirishimiz kerak edi, lekin cho'zildi. Sababini so'rang yoki bizni kutmay, o'zingiz topshiring.", 'Мы должны были проверить заявку в {uni} до {day}, но не успели. Спросите нас о причине или подайте её сами, не дожидаясь нас.', 'We should have checked your {uni} application by {day}, but it is taking longer. Ask us why, or submit it yourself without waiting for us.'],
+  wait_late: ['Emailingizni tekshiring', 'Проверьте почту', 'Check your email'],
+  wait_late_text: ["{uni} javobi taxminan {day}da kutilgan edi. Hali kelmagan bo'lsa, qabul bo'limiga yozing.", 'Ответа {uni} ждали примерно {day}. Если он ещё не пришёл, напишите в приёмную комиссию.', 'The answer of {uni} was expected around {day}. If nothing has come yet, write to its admissions office.'],
 });

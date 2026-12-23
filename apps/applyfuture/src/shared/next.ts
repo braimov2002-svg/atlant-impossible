@@ -46,7 +46,8 @@ export function nextStep(o: { apps: AppRow[]; percent: number; today: string; pr
   // Whether a place is still theirs after its day is between them and the university: they say what came of it.
   const late = soonest(by('accepted').filter(isOwn), (a) => a.offer_until);
   if (late) return { kind: 'offer', app: late };
-  const busy = soonest(apps.filter((a) => (a.turn === 'staff' || a.turn === 'university') && !cannotWait(a, today)), (a) => a.expected_on);
+  // After an interview it is the university that decides.
+  const busy = soonest(apps.filter((a) => (a.turn === 'staff' || a.turn === 'university' || a.status === 'interview') && !cannotWait(a, today)), (a) => a.expected_on);
   if (busy) return { kind: 'wait', app: busy };
   return o.percent < 60 ? { kind: 'profile' } : { kind: 'choose' };
 }

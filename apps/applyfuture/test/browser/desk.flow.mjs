@@ -216,7 +216,7 @@ export default {
     const papers = m.page.locator('#dk-papers');
     await papers.getByText('Xorijga chiqish pasporti', { exact: true }).waitFor();
     const says = await papers.innerText();
-    t.check(!/Yuklash kerak|Tekshirish kerak|Universitetga yuborilgan/.test(says) && !(await papers.getByRole('button', { name: /yuklash$/ }).count()), `the documents say: ${says}`);
+    t.check(!/Yuklash kerak|Tekshirish kerak|Universitetga yuborilgan|aniqlab oling/.test(says) && !(await papers.getByRole('button', { name: /yuklash$/ }).count()), `the documents say: ${says}`);
 
     const b = await t.application(s, { by: 'student', nth: 1 });
     await s.api('POST', `/applications/${b.id}/mark`, { from: 'draft', to: 'sent' });

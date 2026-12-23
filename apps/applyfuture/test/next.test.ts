@@ -37,9 +37,10 @@ describe('the next step', () => {
     const far = app('interview', { interview_at: '2027-01-24 05:00:00' });
     expect(next([fix, near])).toEqual(['interview', near.id]);
     expect(next([fix, far])).toEqual(['fix', fix.id]);
-    // One that has already taken place asks nothing of the student.
+    // One that has already taken place asks nothing of the student: the university decides.
     const past = app('interview', { interview_at: '2026-12-01 05:00:00' });
-    expect(next([past])).toEqual(['choose']);
+    expect(next([past])).toEqual(['wait', past.id]);
+    expect(next([past, app('draft')])[0]).toBe('send');
     // One in the morning in Tashkent is still the evening before in London.
     const night = app('interview', { interview_at: '2026-12-21 20:00:00' });
     expect(next([night])).toEqual(['interview', night.id]);

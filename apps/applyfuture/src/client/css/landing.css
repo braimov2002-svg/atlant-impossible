@@ -77,14 +77,14 @@
 .la-asks .fold > summary { min-height: 60px; font-size: 1.0625rem; }
 .la-asks .fold-body { display: grid; gap: 12px; max-width: 66ch; padding-bottom: 22px; }
 .la-end { display: grid; gap: 28px; justify-items: start; margin-top: clamp(72px, 10vw, 136px); }
-@media (min-width: 720px) {
+@media (min-width: 45em) {
   .la-how > li { grid-template-columns: minmax(0, 14rem) minmax(0, 1fr); gap: 8px 28px; }
   .la-example dl > div { grid-template-columns: minmax(0, 11rem) minmax(0, 1fr); }
   .la-how > li > :not(h3) { grid-column: 2; }
   .la-lands > li { grid-template-columns: auto minmax(0, 13rem) minmax(0, 1fr); }
   .la-lands > li > :nth-child(n + 3) { grid-column: 3; }
 }
-@media (min-width: 1024px) {
+@media (min-width: 64em) {
   .la-part { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 0 48px; }
   /* The heading stays beside its text for as long as that lasts. */
   .la-part > h2 { position: sticky; top: calc(var(--top) + 24px); align-self: start; }

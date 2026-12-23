@@ -15,9 +15,10 @@ import { Sheet, toast, useUnsaved } from '../ui/float';
 import { Letters } from '../ui/history';
 import { Btn, Choice, CopyBtn, ErrorLine, Facts, Input, Section, TextArea } from '../ui/kit';
 import { useChange } from './change';
-import { wasSent } from './when';
+import { isOut, wasSent } from './when';
+import { isOwn } from './words';
 
-const canEdit = (a: AppDetail) => a.status === 'draft' || a.status === 'fix';
+const canEdit = (a: AppDetail) => (a.status === 'draft' || a.status === 'fix') && !isOut(a);
 /** The page of the programme, with every requirement and where it is written; of the institution, once it is no longer offered. */
 export const cardOf = (a: Pick<AppDetail, 'university' | 'program' | 'shut'>) => `/u/${a.university.slug}${a.shut === 'gone' ? '' : `/${a.program.code}`}`;
 
@@ -127,7 +128,8 @@ export function Post({ a }: { a: AppDetail }) {
 /** What the university wrote, and the address it writes to. */
 export function Mail({ a }: { a: AppDetail }) {
   const t = useT(applications);
-  const inbox = a.turn !== 'nobody' && !canEdit(a) && a.inbox;
+  // Where they deal with it themselves, it writes to their own address.
+  const inbox = a.turn !== 'nobody' && !canEdit(a) && !isOwn(a) && a.inbox;
   if (!a.letters.length && !inbox) return null;
   return (
     <Section title={t('letters')}>

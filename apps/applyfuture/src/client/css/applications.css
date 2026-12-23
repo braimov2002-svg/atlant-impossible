@@ -36,6 +36,7 @@
 .ap-now.brand .route li.now .st-dot { background: var(--brand); }
 .ap-do { display: flex; flex-wrap: wrap; gap: 10px; width: 100%; margin-top: 8px; }
 .ap-do:empty { display: none; }
+.ap-do > .btn.quiet { padding-inline: 12px; }
 /* Everything is ready: the biggest button of the app. */
 .btn.ap-send { min-height: 68px; padding-inline: 44px; font-size: 1.375rem; font-weight: 700; }
 .ap-starts { display: grid; gap: 8px; width: 100%; }

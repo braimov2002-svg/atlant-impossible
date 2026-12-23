@@ -116,6 +116,7 @@ export const applications = dict({
   correct: ['Profilda tuzatish', 'Исправить в профиле', 'Correct it in the profile'],
   send_docs: ['{n}\u00a0ta hujjat', '{n}\u00a0{n:документ|документа|документов}', '{n}\u00a0{n:document|documents}'],
   send_later: ["Bularni keyinroq qo'shasiz: {docs}.", 'Это добавите позже: {docs}.', 'You add these later: {docs}.'],
+  send_online: ['Yuborish uchun internetga ulaning.', 'Чтобы отправить, подключитесь к интернету.', 'Connect to the internet to send it.'],
   not_sent: ['Ariza yuborilmadi', 'Заявка не отправлена', 'The application was not sent'],
   not_sent_text: ["Shu orada nimadir o'zgardi. Endi nima kerakligi quyida yozilgan.", 'За это время что-то изменилось. Что нужно теперь, написано ниже.', 'Something changed in the meantime. What is needed now is written below.'],
   sent_big: ['Arizangiz yuborildi', 'Заявка отправлена', 'Your application is sent'],
@@ -128,15 +129,6 @@ export const applications = dict({
   prepare_text: ['Hujjatlaringiz tekshirildi. Arizani universitetga {day}gacha topshiramiz. Sizdan hozir hech narsa kerak emas.', 'Документы проверены. Подадим заявку в университет до {day}. От вас сейчас ничего не нужно.', 'Your documents are checked. We submit the application to the university by {day}. You do not need to do anything now.'],
   again_text: ['Tuzatilgan arizani universitetga {day}gacha yetkazamiz. Sizdan hozir hech narsa kerak emas.', 'Передадим исправленную заявку в университет до {day}. От вас сейчас ничего не нужно.', 'We pass the corrected application on to the university by {day}. You do not need to do anything now.'],
   ours_late: ["Buni {day}gacha tugatishimiz kerak edi, lekin cho'zildi. Sababini so'rang, javob beramiz.", 'Мы должны были закончить до {day}, но не успели. Спросите нас о причине, мы ответим.', 'We should have finished by {day}, but it is taking longer. Ask us why and we will answer.'],
-
-  // --- checked, and theirs to submit
-  own_big: ["Endi arizani o'zingiz topshiring", 'Теперь подайте заявку сами', 'Now submit the application yourself'],
-  own_text: [
-    "Hujjatlaringiz tekshirildi. Bu universitet arizani talabaning o'zidan oladi, shuning uchun oxirgi qadam sizda.",
-    'Документы проверены. Этот университет принимает заявки от самих студентов, поэтому последний шаг за вами.',
-    'Your documents are checked. This university takes applications from the students themselves, so the last step is yours.',
-  ],
-  own_open: ['Rasmiy sahifani ochish', 'Открыть официальную страницу', 'Open the official page'],
 
   // --- the university's turn
   sent_uni_big: ['Universitetga topshirildi', 'Заявка подана в университет', 'Submitted to the university'],
@@ -187,10 +179,11 @@ export const applications = dict({
   accept_q: ["O'rinni qabul qilasizmi?", 'Принять это место?', 'Accept this place?'],
   accept_text: ["Javobingizni xodimimiz universitetga yetkazadi. Boshqa arizalaringiz o'zgarmaydi.", 'Наш сотрудник передаст ваш ответ университету. Другие заявки не изменятся.', 'Our staff will pass your answer on to the university. Your other applications stay as they are.'],
   accept_yes: ['Ha, qabul qilaman', 'Да, принимаю', 'Yes, I accept'],
-  not_yet: ["Hali o'ylayman", 'Ещё подумаю', 'Let me think'],
+  accept_no: ["Hali o'ylayman", 'Ещё подумаю', 'Let me think'],
   decline: ['Voz kechaman', 'Отказаться', 'Turn it down'],
   decline_q: ["Bu o'rindan voz kechasizmi?", 'Отказаться от этого места?', 'Turn this place down?'],
   decline_text: ["Bu o'rinni yo'qotasiz. Javobni ilovada qaytarib bo'lmaydi.", 'Вы потеряете это место. Отменить ответ в приложении нельзя.', 'You will lose this place. The answer cannot be taken back in the app.'],
+  decline_no: ["Hali o'ylayman", 'Ещё подумаю', 'Let me think'],
   decline_yes: ['Ha, voz kechaman', 'Да, отказаться', 'Yes, turn it down'],
   enrolled_big: ["Siz o'rinni qabul qildingiz", 'Вы приняли место', 'You accepted the place'],
   enrolled_text: ["Tabriklaymiz! Keyingi qadamlarni universitet aytadi, xabar kelishi bilan shu yerda ko'rasiz.", 'Поздравляем! Следующие шаги назовёт университет, и вы увидите их здесь.', 'Congratulations! The university sets the next steps, and you will see them here.'],

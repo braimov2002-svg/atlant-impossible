@@ -13,10 +13,9 @@ import { useTicks } from './ticks';
 import { useWords } from './words';
 import '../css/guide.css';
 
-/** `sent` asks for the day and the number, and marks it. */
-type Props = Omit<Frame, 'sure'> & { acts: Pick<PaperActs, 'open'>; sent: () => void };
+type Props = Omit<Frame, 'sure'> & { acts: Pick<PaperActs, 'open'> };
 
-export function SubmitGuide({ acts, sent, ...frame }: Props) {
+export function SubmitGuide({ acts, ...frame }: Props) {
   const { a, ask } = frame;
   const t = useWords()(a);
   const f = useFmt();
@@ -25,7 +24,8 @@ export function SubmitGuide({ acts, sent, ...frame }: Props) {
   const { url } = a.apply;
   const left = a.close_on ? daysBetween(today, a.close_on) : -1;
   const day = f.day(a.close_on);
-  const steps = <Steps a={a} acts={acts} ask={ask} sent={sent} />;
+  const sent = () => frame.tell('sent');
+  const steps = <Steps {...{ a, acts, ask, sent }} />;
 
   if (a.close_on && a.close_sure && left < 0) {
     return (
@@ -60,10 +60,17 @@ export function SubmitGuide({ acts, sent, ...frame }: Props) {
   );
 }
 
-function Steps({ a, acts, ask, sent }: Pick<Props, 'a' | 'acts' | 'ask' | 'sent'>) {
+/** Not checked yet, and little time is left: the same steps for those who will not wait for us. */
+export function Ahead({ a, acts, ask, tell }: Pick<Props, 'a' | 'acts' | 'ask' | 'tell'>) {
+  const t = useWords()(a);
+  return <div className="gd gd-late"><Fold title={t('ahead')}><Steps {...{ a, acts, ask }} sent={() => tell('sent')} narrow /></Fold></div>;
+}
+
+/** `sent` asks for the day and the number, and marks it. `narrow`: there is no room beside the steps. */
+function Steps({ a, acts, ask, sent, narrow }: Pick<Props, 'a' | 'acts' | 'ask'> & { sent: () => void; narrow?: boolean }) {
   const t = useWords()(a);
   const { online } = useApp();
-  const beside = useMedia('(min-width: 1024px)');
+  const beside = useMedia('(min-width: 1024px)') && !narrow;
   const done = useTicks(`steps ${a.id}`);
   /** The step they opened themselves; '' closes them all. */
   const [picked, pick] = useState<StepKey | ''>();
@@ -92,7 +99,7 @@ function Steps({ a, acts, ask, sent }: Pick<Props, 'a' | 'acts' | 'ask' | 'sent'
   };
 
   return (
-    <div className="gd-body">
+    <div className={`gd-body ${beside ? 'gd-two' : ''}`}>
       <div className="gd-steps" ref={column}>
         <ol className="gd-list">
           {steps.map((s, i) => {

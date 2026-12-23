@@ -6,7 +6,6 @@ import type { TeachLang } from '../../shared/names';
 import type { AppDetail, DocInfo, Needed } from '../../shared/types';
 import { useFmt, useT } from '../context';
 import { useGet } from '../data';
-import { applications } from '../i18n/applications';
 import { papers } from '../i18n/papers';
 import { useProfile } from '../matches';
 import { Asked, useNeedName } from '../papers/needed';
@@ -16,6 +15,8 @@ import { DOC_ICON, DocState, useDocName, useExams } from '../ui/docs';
 import { Sheet } from '../ui/float';
 import { Btn, Fold, Icon, Meter, Section } from '../ui/kit';
 import { UploadSheet, type UploadWhat } from '../ui/upload';
+import { isOut } from './when';
+import { isOwn, useWords } from './words';
 
 export function useItemName() {
   const name = useNeedName();
@@ -87,6 +88,12 @@ export function usePapers(a: AppDetail) {
   return { docs, sheets, acts: { upload, open: (i: Item) => setOpen(i.doc_id ?? 0) } as PaperActs };
 }
 
+/** What the student sends to the university by post, its own forms with their signature too, and the day by which it has to be there. */
+export const postOf = (a: Pick<AppDetail, 'items' | 'term' | 'full_program' | 'close_on'>) => ({
+  items: a.items.filter((i) => i.original && !i.direct),
+  until: a.full_program.intakes.find((i) => i.term === a.term)?.docs_by ?? a.close_on,
+});
+
 const twin = (i: Item) => i.key.split(':')[0];
 /** A paper stands together with its apostille and its translation. */
 export function groupsOf(items: Item[]) {
@@ -98,7 +105,7 @@ const isTodo = (i: Item) => (isOpen(i) && i.required && !i.later) || isBroken(i)
 
 /** Before it is sent: what is missing first, the rest folded. */
 export function Papers({ a, acts }: { a: AppDetail; acts: PaperActs }) {
-  const t = useT(applications);
+  const t = useWords()(a);
   const p = useT(papers);
   const name = useItemName();
   const { done, total } = progress(a.items);
@@ -127,23 +134,23 @@ export function Papers({ a, acts }: { a: AppDetail; acts: PaperActs }) {
       {(originals.length > 0 || staff.length > 0) && (
         <div className="ap-more small muted stack g4">
           {originals.length > 0 && <p>{t('originals', { docs: names(originals) })}</p>}
-          {staff.length > 0 && <p>{p('staff_fill', { docs: names(staff) })}</p>}
+          {staff.length > 0 && <p>{p(isOwn(a) ? 'own_fill' : 'staff_fill', { docs: names(staff) })}</p>}
         </div>
       )}
     </Section>
   );
 }
 
-/** After sending: what the university will still want. */
+/** After sending: what the university will still want. What went there by the student's own hand went without us; only what comes later is still ahead. */
 export function OwedPapers({ a, acts }: { a: AppDetail; acts: PaperActs }) {
   const p = useT(papers);
-  const owed = a.items.filter((i) => !i.staff && i.required && isOpen(i));
+  const owed = a.items.filter((i) => !i.staff && i.required && isOpen(i) && (i.later || !isOut(a)));
   if (!owed.length) return null;
   return <Section title={p(owed.every((i) => i.later) ? 'later' : 'needed')}><div role="list" className="ap-papers">{groupsOf(owed).map((g) => <Group key={twin(g[0])} items={g} acts={acts} />)}</div></Section>;
 }
 /** And everything it was sent. */
 export function SentPapers({ a, acts }: { a: AppDetail; acts: PaperActs }) {
-  const t = useT(applications);
+  const t = useWords()(a);
   const sent = a.items.filter((i) => !i.staff && i.doc_id && !isBroken(i));
   if (!sent.length) return null;
   return <Fold title={t('sent_papers', { n: sent.length })}><div role="list" className="ap-papers">{groupsOf(sent).map((g) => <Group key={twin(g[0])} items={g} acts={acts} />)}</div></Fold>;

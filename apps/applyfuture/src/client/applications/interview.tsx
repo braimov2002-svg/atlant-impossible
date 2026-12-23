@@ -6,19 +6,34 @@ import { useFmt, useT } from '../context';
 import { applications } from '../i18n/applications';
 import { Btn, CopyBtn, Icon, Section } from '../ui/kit';
 import { Panel, type Frame } from './panel';
-import { isOver, msOf } from './when';
+import { isOut, isOver, msOf } from './when';
+import { useWords } from './words';
 
 const isLink = (place: string) => /^https?:\/\/\S+$/.test(place);
 
 export function Interview(frame: Frame) {
-  const { a } = frame;
-  const t = useT(applications);
+  const { a, tell } = frame;
+  const t = useWords()(a);
   const f = useFmt();
-  if (!a.interview_at) return <Panel {...frame} title={t('interview_none_big')} text={t('interview_none_text')} />;
+  const out = isOut(a);
+  if (!a.interview_at) {
+    return (
+      <Panel {...frame} title={t('interview_none_big')} text={t('interview_none_text')}>
+        {out && <div className="ap-do"><Btn size="l" icon="calendar-plus" onClick={() => tell('change')}>{t('day_add')}</Btn></div>}
+      </Panel>
+    );
+  }
   if (isOver(a)) {
     return (
       <Panel {...frame} title={t('interview_was_big')} text={t('interview_was_text')}>
-        <div className="ap-do"><Btn size="l" kind="line" icon="chat-circle-text" onClick={frame.ask}>{t('ask')}</Btn></div>
+        <div className="ap-do">
+          {out ? (
+            <>
+              <Btn size="l" onClick={() => tell('answer')}>{t('answered')}</Btn>
+              <Btn size="l" kind="line" icon="pencil-simple" onClick={() => tell('change')}>{t('day_change')}</Btn>
+            </>
+          ) : <Btn size="l" kind="line" icon="chat-circle-text" onClick={frame.ask}>{t('ask')}</Btn>}
+        </div>
       </Panel>
     );
   }
@@ -38,6 +53,7 @@ export function Interview(frame: Frame) {
       <div className="ap-do">
         {link && <Btn size="l" icon="video-camera" href={a.interview_place}>{t('interview_join')}</Btn>}
         {ahead && <Btn size="l" kind={link ? 'line' : 'main'} icon="calendar-check" onClick={add}>{t('interview_add')}</Btn>}
+        {out && <Btn size="l" kind="quiet" icon="pencil-simple" onClick={() => tell('change')}>{t('day_change')}</Btn>}
       </div>
     </Panel>
   );

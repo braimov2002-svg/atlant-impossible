@@ -68,6 +68,8 @@ export const papers = dict({
   extra: ["Shart bo'lmagan hujjatlar: {n} ta", 'Необязательные документы: {n}', 'Optional documents: {n}'],
   extra_text: ["Universitet ularni talab qilmaydi. Bo'lsa, yuklang.", 'Университет их не требует. Если они есть, загрузите.', 'The university does not require them. Upload them if you have them.'],
   staff_fill: ["Xodimimiz to'ldiradi: {docs}.", 'Заполнит наш сотрудник: {docs}.', 'Our staff will fill in: {docs}.'],
+  // Where the student submits it themselves.
+  own_fill: ["Tekshiruvdan keyin o'zingiz to'ldirasiz: {docs}.", 'Это вы заполните сами после проверки: {docs}.', 'You fill these in yourself after our check: {docs}.'],
   next_is: ['Keyingisi', 'Следующий', 'Next one'],
 
   // what is here

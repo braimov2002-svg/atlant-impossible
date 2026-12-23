@@ -26,8 +26,16 @@ export const msOf = (at: string) => Date.parse(`${at.replace(' ', 'T')}Z`);
 export const isOver = (a: Pick<AppRow, 'interview_at'>) => !!a.interview_at && msOf(a.interview_at) + 3 * HOUR < Date.now();
 /** The university had it before it came back: our own last day means nothing any more. */
 export const wasSent = (a: Pick<AppRow, 'line'>) => a.line.some((s) => s.key === 'sent' && s.state === 'done');
+/** They have submitted it themselves: from then on it is between them and the university, and they write down here what comes of it. */
+export const isOut = (a: Pick<AppDetail, 'marks'>) => a.marks.includes('review');
 /** The day by which we do our part. */
 export const dueOf = (a: Pick<AppRow, 'line'>) => a.line.find((s) => s.state === 'now')?.due?.slice(0, 10) ?? null;
+/** They submit it themselves, and may not want to wait for our check: we are late, or the last day is near. */
+export function isPressing(a: AppDetail) {
+  const today = tashkentToday();
+  const ours = a.status === 'submitted' ? dueOf(a) : a.send_by;
+  return a.marks.includes('sent') && !isOut(a) && !a.shut && ((!!ours && ours < today) || (!!a.close_on && daysBetween(today, a.close_on) <= 7));
+}
 /** After an interview everybody waits for the university's word. */
 export const turnOf = (a: AppRow) => (a.status === 'interview' && isOver(a) ? 'university' : a.turn);
 

@@ -10,7 +10,7 @@ import { useHead, useProfile } from '../matches';
 import { Link } from '../router';
 import { DOC_ICON } from '../ui/docs';
 import { Btn, CopyBtn, Icon, IconBtn, Section, Show } from '../ui/kit';
-import { useItemName, type PaperActs } from './papers';
+import { postOf, useItemName, type PaperActs } from './papers';
 import { useTicks } from './ticks';
 import { Lines, TypingPart } from './typing';
 import { useWords } from './words';
@@ -65,8 +65,9 @@ export function useSteps({ a, acts, ask, sent, tick, beside }: {
   const papers = papersOf(a.items);
   const size = papers.reduce((sum, i) => sum + (docs.find((d) => d.id === i.doc_id)?.size ?? 0), 0);
   const blanks = a.items.filter((i) => i.staff && !i.direct);
-  const post = originals ? names(a.items.filter((i) => i.original === true && !i.staff)) : '';
-  const until = a.full_program.intakes.find((i) => i.term === a.term)?.docs_by ?? a.close_on;
+  const parcel = postOf(a);
+  const post = originals ? names(parcel.items) : '';
+  const { until } = parcel;
   const usd = fee && fee.currency !== 'USD' && inUsd(fee.amount, fee.currency, rates);
   const notes = f.text(a.full_program.notes);
 

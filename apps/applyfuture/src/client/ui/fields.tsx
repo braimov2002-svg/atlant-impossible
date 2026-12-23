@@ -55,7 +55,7 @@ const split = (at: string) => {
 const two = (n: number) => String(n).padStart(2, '0');
 
 /** A day and a time in Tashkent; the value is UTC as the server keeps it, '' until it is whole. */
-export function MomentField({ label, hint, error, optional, value, onChange }: FieldProps & { value: string; onChange: (at: string) => void }) {
+export function MomentField({ label, hint, error, optional, value, onChange, onPart }: FieldProps & { value: string; onChange: (at: string) => void; /** Hears whether something stands there that is no moment yet. */ onPart?: (part: boolean) => void }) {
   const t = useT(common);
   const [parts, setParts] = useState(() => split(value));
   const sent = useRef(value);
@@ -70,6 +70,7 @@ export function MomentField({ label, hint, error, optional, value, onChange }: F
     setParts(next);
     const whole = isDay(next.day) && next.h !== '' && next.m !== '';
     const out = whole ? new Date(Date.parse(`${next.day}T${next.h}:${next.m}:00Z`) - TASHKENT).toISOString().slice(0, 19).replace('T', ' ') : '';
+    onPart?.(!whole && !!(next.day || next.h));
     if (out !== sent.current) {
       sent.current = out;
       onChange(out);

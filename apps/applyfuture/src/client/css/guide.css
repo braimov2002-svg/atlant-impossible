@@ -41,8 +41,6 @@ label.gd-dot { cursor: pointer; }
 .gd-letter { display: grid; gap: 14px; }
 .gd-letter > p { padding: 14px 18px; border-radius: 12px; background: var(--tint); white-space: pre-wrap; overflow-wrap: anywhere; }
 
-@media (min-width: 1024px) {
-  .gd-body { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 4vw, 56px); align-items: start; }
-  /* Beside a list much longer than they are. */
-  .gd-steps { position: sticky; top: min(24px, calc(100vh - var(--h, 0px) - 24px)); }
-}
+/* On a computer: the steps stay in view beside a list much longer than they are. */
+.gd-two { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 4vw, 56px); align-items: start; }
+.gd-two > .gd-steps { position: sticky; top: min(24px, calc(100vh - var(--h, 0px) - 24px)); }

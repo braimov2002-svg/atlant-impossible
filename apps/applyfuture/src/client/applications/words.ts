@@ -10,6 +10,8 @@ import { own } from '../i18n/own';
 
 type Of = Pick<AppRow, 'university'>;
 export const isOwn = (a: Of) => senderOf(a.university.submit) === 'student';
+/** Where the student hands it in: «on the university's site», «by email». */
+export const whereOf = (t: Tr<typeof own>, a: Pick<AppRow, 'program'>) => t(`at_${a.program.method || 'open'}`);
 
 /** The words of one application. What `own` has under the same name stands in the place of ours. */
 export function useWords(): (a: Of) => Tr<typeof applications & typeof own & typeof common> {

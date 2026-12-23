@@ -89,10 +89,148 @@ export const own = dict({
   ticks_here: ['Belgilaringiz faqat shu qurilmada saqlanadi.', 'Ваши отметки хранятся только на этом устройстве.', 'Your ticks are kept on this device only.'],
   online_only: ['Belgilash uchun internetga ulaning.', 'Чтобы отметить это, подключитесь к интернету.', 'Connect to the internet to mark this.'],
 
+  // --- before it is submitted. {where}: one of the lines `at_…`. Names that `applications` has too are our partners' words there.
+  at_portal: ['universitet saytida', 'на сайте университета', "on the university's site"],
+  at_national: ['davlatning umumiy qabul portalida', 'на общем государственном портале приёма', 'on the national admissions portal'],
+  at_email: ['email orqali', 'по электронной почте', 'by email'],
+  at_post: ['pochta orqali', 'обычной почтой', 'by post'],
+  at_open: ['universitetga', 'в университет', 'to the university'],
+  w_send: ['Hujjatlar tayyor, tekshiruvga yuboring', 'Документы готовы, отправьте на проверку', 'Documents ready, send them for checking'],
+  ready_text: ["Avval xodimimiz tekshiradi. Keyin arizani {where} o'zingiz topshirasiz: hamma qadamlar shu yerda chiqadi.", 'Сначала заявку проверит наш сотрудник. Потом вы сами подадите её {where}: все шаги появятся здесь.', 'Our staff check it first. Then you submit it {where} yourself, and all the steps will be here.'],
+  send_btn: ['Tekshiruvga yuborish', 'Отправить на проверку', 'Send for checking'],
+  send_late: [
+    "Oxirgi kungacha tekshirib ulgurmasligimiz mumkin. Bugunoq yuboring yoki bizni kutmay, o'zingiz topshiring.",
+    'Мы можем не успеть проверить её до последнего дня. Отправьте её сегодня же или подайте сами, не дожидаясь нас.',
+    'We may not have time to check it before the last day. Send it today, or submit it yourself without waiting for us.',
+  ],
+  send_q: ['Arizani tekshiruvga yuborasizmi?', 'Отправить заявку на проверку?', 'Send the application for checking?'],
+  send_how: [
+    "Bu hali universitetga topshirish emas: avval xodimimiz tekshiradi, keyin {where} o'zingiz topshirasiz.",
+    'Это ещё не подача в университет: сначала заявку проверит наш сотрудник, потом вы сами подадите её {where}.',
+    'This does not submit it to the university yet: our staff check it first, and then you submit it {where} yourself.',
+  ],
+  sent_big: ['Ariza tekshiruvga yuborildi', 'Заявка отправлена на проверку', 'Your application is sent for checking'],
+  sent_text: [
+    "Xodimimiz uni {day}gacha tekshirib bo'ladi. Keyin {where} o'zingiz topshirasiz, vaqti kelganda xabar beramiz. Savol chiqsa, sizga yozamiz.",
+    'Наш сотрудник проверит её до {day}. Потом вы сами подадите её {where}, мы сообщим, когда придёт время. Если появятся вопросы, напишем вам.',
+    'Our staff will finish checking it by {day}. Then you submit it {where} yourself, and we will tell you when it is time. If we have questions, we will write to you.',
+  ],
+  check_text: ["{day}gacha tekshirib bo'lamiz. Keyin arizani {where} o'zingiz topshirasiz: kerakli hamma narsa shu yerda tayyor turadi.", 'Закончим до {day}. Потом вы сами подадите заявку {where}: всё нужное будет готово здесь.', 'We finish by {day}. Then you submit the application {where} yourself, with everything you need ready here.'],
+  ours_late: ["Buni {day}gacha tugatishimiz kerak edi, lekin cho'zildi. Sababini so'rang yoki bizni kutmay, o'zingiz topshiring.", 'Мы должны были закончить до {day}, но не успели. Спросите нас о причине или подайте заявку сами, не дожидаясь нас.', 'We should have finished by {day}, but it is taking longer. Ask us why, or submit it yourself without waiting for us.'],
+  ahead: ['Bizni kutmay topshirish: qadamlar', 'Как подать заявку, не дожидаясь нас', 'How to submit it without waiting for us'],
+
   // --- «I have submitted it»
   already_btn: ['Arizani allaqachon topshirganman', 'Заявка уже подана', 'I have already submitted it'],
   sent_q: ['Arizani qachon topshirdingiz?', 'Когда вы подали заявку?', 'When did you submit it?'],
   sent_day: ['Topshirilgan kun', 'День подачи', 'Day you submitted it'],
   sent_number_hint: ["Saytda yoki universitet xatida bo'ladi. Keyinroq qo'shsangiz ham bo'ladi.", 'Он есть на сайте или в письме университета. Можно добавить и позже.', "It is on the site or in the university's email. You can also add it later."],
   sent_unchecked: ["Shundan keyin bu arizani tekshirmaymiz, chunki u universitetda bo'ladi.", 'После этого мы не проверяем заявку: она уже в университете.', 'After this we do not check the application any more: the university has it.'],
+  number_btn: ["Ariza raqamini o'zgartirish", 'Изменить номер заявки', 'Change the application number'],
+  number_add: ["Ariza raqamini qo'shish", 'Добавить номер заявки', 'Add the application number'],
+  number_q: ['Ariza raqami', 'Номер заявки', 'Application number'],
+  number_hint: ["Universitet saytida yoki xatida bo'ladi. Unga yozganingizda shu raqamni ko'rsating.", 'Он есть на сайте или в письме университета. Указывайте его, когда пишете туда.', "It is on the university's site or in its email. Give it whenever you write to them."],
+  sent_not: ["Aslida hali topshirmagan bo'lsangiz, bizga yozing: belgini olib tashlaymiz.", 'Если на самом деле вы ещё не подали заявку, напишите нам: мы снимем отметку.', 'If you have not submitted it after all, write to us and we will take this mark back.'],
+
+  // --- the originals
+  post_now: ['Endi bularning aslini pochta orqali yuboring: {docs}. Manzil rasmiy sahifada.', 'Теперь отправьте почтой оригиналы: {docs}. Адрес есть на официальной странице.', 'Now post the originals of these: {docs}. The address is on the official page.'],
+  posted_btn: ['Asl hujjatlarni yubordim', 'Оригиналы отправлены', 'I have posted the originals'],
+  posted_q: ['Asl hujjatlarni qanday yubordingiz?', 'Как вы отправили оригиналы?', 'How did you post the originals?'],
+  posted_need: ['Xizmat nomini yoki trek raqamini yozing.', 'Укажите службу доставки или трек-номер.', 'Enter the courier or the tracking number.'],
+  posted_change: ["Trek raqamini o'zgartirish", 'Изменить трек-номер', 'Change the tracking number'],
+  posted_add: ["Trek raqamini qo'shish", 'Добавить трек-номер', 'Add the tracking number'],
+  tracking_hint: ["Kvitansiyada yozilgan: jo'natma qayerdaligi shu raqam bilan bilinadi.", 'Он есть на квитанции: по нему видно, где посылка.', 'It is on the receipt, and shows where the parcel is.'],
+
+  // --- the university's turn: it answers the student, not us
+  answered: ['Universitet javob berdi', 'Университет ответил', 'The university has answered'],
+  answer_text: [
+    "Javob taxminan {day}da kutiladi. U bizga emas, sizga keladi: emailingizni, spam bo'limini ham tekshirib turing. Kelsa, shu yerda belgilang.",
+    'Ответа ждут примерно {day}. Он придёт вам, а не нам: проверяйте почту, и папку «Спам» тоже. Когда придёт, отметьте это здесь.',
+    'The answer is expected around {day}. It comes to you, not to us, so check your email and the spam folder. When it comes, mark it here.',
+  ],
+  answer_late: [
+    "Javob {day}da kutilgan edi. Emailingizni, spam bo'limini va universitet saytini tekshiring. Hech narsa kelmagan bo'lsa, qabul bo'limiga yozing.",
+    'Ответа ждали {day}. Проверьте почту, папку «Спам» и сайт университета. Если ничего нет, напишите в приёмную комиссию.',
+    "The answer was expected on {day}. Check your email, the spam folder and the university's site. If nothing has come, write to its admissions office.",
+  ],
+  answer_none: [
+    "Universitet javob kunini aytmagan. Javob bizga emas, sizga keladi: emailingizni, spam bo'limini ham tekshirib turing. Kelsa, shu yerda belgilang.",
+    'Университет не назвал день ответа. Он придёт вам, а не нам: проверяйте почту, и папку «Спам» тоже. Когда придёт, отметьте это здесь.',
+    'The university has not said when it will answer. The answer comes to you, not to us, so check your email and the spam folder. When it comes, mark it here.',
+  ],
+
+  // --- what it has answered
+  answer_q: ['Universitet nima deb javob berdi?', 'Что ответил университет?', 'What did the university answer?'],
+  choose_one: ['Bittasini tanlang.', 'Выберите один ответ.', 'Choose one.'],
+  a_review: ["Arizani ko'rib chiqyapti", 'Рассматривает заявку', 'It is reviewing the application'],
+  a_fix: ["Yana nimadir so'rayapti", 'Просит что-то ещё', 'It asks for something more'],
+  a_interview: ['Suhbatga taklif qildi', 'Приглашает на собеседование', 'It invites me to an interview'],
+  a_waitlist: ["Kutish ro'yxatiga qo'ydi", 'Поставил в лист ожидания', 'It put me on the waiting list'],
+  a_accepted: ['Qabul qildi', 'Принял меня', 'It admitted me'],
+  a_rejected: ['Qabul qilmadi', 'Не принял меня', 'It did not admit me'],
+  a_sent: ["Hali javob yo'q", 'Ответа ещё нет', 'No answer yet'],
+  asked: ["Aniq nima so'radi?", 'Что именно он просит?', 'What exactly does it ask for?'],
+  asked_hint: ['Masalan: diplomning apostilli tarjimasi, 15-yanvargacha', 'Например: перевод диплома с апостилем до 15 января', 'For example: a translation of the diploma with an apostille, by 15 January'],
+  interview_day: ['Suhbat kuni', 'День собеседования', 'Day of the interview'],
+  interview_day_hint: ["Hali noma'lum bo'lsa, keyinroq qo'shasiz. Bir kun oldin eslatamiz.", 'Если ещё не известен, добавите позже. Мы напомним за день.', 'If it is not known yet, add it later. We will remind you the day before.'],
+  interview_place_hint: ['Manzil yoki havola', 'Адрес или ссылка', 'An address or a link'],
+  confirm_by: ["O'rinni qaysi kungacha tasdiqlash kerak", 'До какого дня нужно подтвердить место', 'Confirm the place by'],
+  confirm_by_hint: ["Qabul xatida yozilgan bo'ladi. Muddat tugashidan oldin eslatamiz.", 'Указано в письме о приёме. Мы напомним заранее.', 'It is in the letter of admission. We will remind you before it comes.'],
+  rejected_why_hint: ["Universitet aytgan bo'lsa", 'Если университет её назвал', 'If the university gave one'],
+  change_btn: ["Javobni o'zgartirish", 'Изменить ответ', 'Change the answer'],
+
+  // --- it asks for something more
+  w_asked: ["Universitet so'raganini yuboring", 'Отправьте то, что просит университет', 'Send what the university asks for'],
+  asked_big: ["Universitet yana nimadir so'radi", 'Университет просит что-то ещё', 'The university asks for something more'],
+  asked_text: ["Buni universitetga u aytgan usulda o'zingiz yuboring, keyin shu yerda belgilang.", 'Отправьте это в университет сами, так, как он просит, а потом отметьте здесь.', 'Send it to the university yourself, the way it asks, and then mark it here.'],
+  asked_btn: ['Yubordim', 'Отправлено', 'I have sent it'],
+
+  // --- the interview
+  interview_none_text: ["Universitet kunini aytishi bilan shu yerga yozib qo'ying: oldindan eslatamiz.", 'Как только университет назовёт день, запишите его здесь: мы напомним заранее.', 'As soon as the university names the day, write it down here, and we will remind you in time.'],
+  interview_was_text: ["Endi universitet qaror qiladi va javobni sizga yozadi. Suhbat bo'lmagan bo'lsa, darhol universitetga yozing.", 'Теперь решает университет, и ответ он напишет вам. Если собеседование не состоялось, сразу напишите в университет.', 'Now the university decides, and it writes to you. If the interview did not take place, write to the university at once.'],
+  day_add: ["Kun va soatni qo'shish", 'Добавить день и время', 'Add the day and time'],
+  day_change: ["Kun yoki joyni o'zgartirish", 'Изменить день или место', 'Change the day or place'],
+
+  // --- the offer: the student confirms it with the university, and here only writes it down
+  w_offer: ["O'rinni tasdiqlang", 'Подтвердите место', 'Confirm the place'],
+  offer_text: [
+    "{uni} sizga o'rin berdi. O'rinni {day}gacha universitetning o'zida tasdiqlang: qabul xatida qanday qilish yozilgan. Keyin shu yerda belgilang.",
+    '{uni} предлагает вам место. Подтвердите его в самом университете до {day}: в письме о приёме написано, как это сделать. Потом отметьте это здесь.',
+    '{uni} has offered you a place. Confirm it with the university itself by {day}: the letter of admission says how. Then mark it here.',
+  ],
+  offer_text_no_day: [
+    "{uni} sizga o'rin berdi. Uni universitetning o'zida tasdiqlang: qabul xatida qanday va qaysi kungacha ekani yozilgan. Keyin shu yerda belgilang.",
+    '{uni} предлагает вам место. Подтвердите его в самом университете: в письме о приёме написано, как и до какого дня. Потом отметьте это здесь.',
+    '{uni} has offered you a place. Confirm it with the university itself: the letter of admission says how and by when. Then mark it here.',
+  ],
+  until_add: ["Oxirgi kunni qo'shish", 'Добавить последний день', 'Add the last day'],
+  offer_late: [
+    "{uni} bergan o'rinni {day}gacha tasdiqlash kerak edi. Ulgurgan bo'lsangiz, shu yerda belgilang. Ulgurmagan bo'lsangiz, darhol universitetga yozing va o'rin saqlanganini so'rang.",
+    'Место в {uni} нужно было подтвердить до {day}. Если вы успели, отметьте это здесь. Если нет, срочно напишите в университет и спросите, сохранилось ли оно.',
+    'The place at {uni} had to be confirmed by {day}. If you did it in time, mark it here. If not, write to the university at once and ask whether it is still yours.',
+  ],
+  accept: ["O'rinni tasdiqladim", 'Место подтверждено', 'I have confirmed the place'],
+  accept_q: ["O'rinni universitetda tasdiqladingizmi?", 'Вы подтвердили место в университете?', 'Have you confirmed the place with the university?'],
+  accept_text: [
+    "Universitetga biz hech narsa aytmaymiz: u faqat siz yuborgan tasdiqni hisobga oladi. Bu belgini ilovada qaytarib bo'lmaydi. Boshqa arizalaringiz o'zgarmaydi.",
+    'Мы ничего не сообщаем университету: для него считается только ваше подтверждение. Отменить эту отметку в приложении нельзя. Другие заявки не изменятся.',
+    'We tell the university nothing: only your own confirmation counts there. This mark cannot be taken back in the app. Your other applications stay as they are.',
+  ],
+  accept_yes: ['Ha, tasdiqladim', 'Да, подтверждено', 'Yes, I have'],
+  accept_no: ["Hali yo'q", 'Ещё нет', 'Not yet'],
+  decline_text: [
+    "Voz kechganingizni universitetga o'zingiz yozing. Bu yerda ariza yopiladi va buni ilovada qaytarib bo'lmaydi.",
+    'Напишите в университет сами, что отказываетесь от места. Здесь заявка закроется, и отменить это в приложении нельзя.',
+    'Write to the university yourself that you are turning the place down. Here the application will be closed, and that cannot be taken back in the app.',
+  ],
+  withdraw_out: [
+    "Ariza bu yerda yopiladi va qayta ochilmaydi. Universitetga biz xabar bermaymiz: fikringiz o'zgargan bo'lsa, unga o'zingiz yozing.",
+    'Заявка здесь закроется, и открыть её снова будет нельзя. Университету мы об этом не сообщаем: если вы передумали, напишите ему сами.',
+    'The application will be closed here and cannot be opened again. We do not tell the university: if you have changed your mind, write to it yourself.',
+  ],
+  enrolled_big: ["O'rningiz tasdiqlandi", 'Ваше место подтверждено', 'Your place is confirmed'],
+  enrolled_text: ["Tabriklaymiz! Keyingi qadamlarni universitet sizga yozadi. Savol chiqsa, bizdan so'rang.", 'Поздравляем! О следующих шагах университет напишет вам. Если появятся вопросы, спросите нас.', 'Congratulations! The university will write to you about the next steps. If you have questions, ask us.'],
+
+  // --- the lists
+  d_send_late: ['Oxirgi kun {day} edi', 'Последний день был {day}', 'The last day was {day}'],
+  sent_papers: ['Arizadagi hujjatlar: {n} ta', 'Документы в заявке: {n}', 'Documents in this application: {n}'],
 });

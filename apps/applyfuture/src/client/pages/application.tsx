@@ -1,20 +1,22 @@
 import { useEffect, useRef, useState } from 'react';
+import { tashkentToday } from '../../shared/dates';
 import type { AppDetail } from '../../shared/types';
 import { ApiError } from '../api';
 import type { PageProps } from '../app';
 import { Answer, saidOf } from '../applications/answer';
 import { About, cardOf, Mail, Post } from '../applications/facts';
 import { Fields } from '../applications/fields';
-import { SubmitGuide } from '../applications/guide';
+import { Ahead, SubmitGuide } from '../applications/guide';
 import { Prepare } from '../applications/interview';
-import { SentSheet } from '../applications/mark';
+import { TellSheet, type Tell } from '../applications/mark';
 import { Afterwards, Others } from '../applications/others';
 import { Programme } from '../applications/panel';
 import { OwedPapers, Papers, SentPapers, usePapers } from '../applications/papers';
 import { Ask, People } from '../applications/people';
 import { SendSheet } from '../applications/send';
 import { Sure, type Step } from '../applications/sure';
-import { msOf } from '../applications/when';
+import { isOut, isPressing, msOf } from '../applications/when';
+import { useWords } from '../applications/words';
 import { useT } from '../context';
 import { invalidate, useGet } from '../data';
 import { applications } from '../i18n/applications';
@@ -42,10 +44,10 @@ export default function Application({ params }: PageProps) {
 
 const CAN_WITHDRAW = ['submitted', 'fix', 'preparing', 'sent', 'mailed', 'review', 'interview', 'waitlist'];
 /** What may lie over the page. */
-type Over = 'send' | 'ask' | 'sent' | Step;
+type Over = 'send' | 'ask' | Tell | Step;
 
 function One({ a, reload }: { a: AppDetail; reload: () => Promise<void> }) {
-  const t = useT(applications);
+  const t = useWords()(a);
   const wide = useMedia('(min-width: 1200px)'); // as .with-aside in styles.css
   const { docs, sheets, acts } = usePapers(a);
   const [over, setOver] = useState<Over | null>(null);
@@ -54,9 +56,13 @@ function One({ a, reload }: { a: AppDetail; reload: () => Promise<void> }) {
   /** The status in which sending was turned down. */
   const [failed, setFailed] = useState('');
   const heading = useRef<HTMLHeadingElement>(null);
-  const open = a.status === 'draft' || a.status === 'fix';
+  const out = isOut(a);
+  const open = (a.status === 'draft' || a.status === 'fix') && !out;
   const offered = a.status === 'accepted';
-  const can: Record<Over, boolean> = { ask: true, send: open, sent: a.marks.includes('sent'), drop: a.status === 'draft', withdraw: CAN_WITHDRAW.includes(a.status), accept: offered, decline: offered };
+  const can: Record<Over, boolean> = {
+    ask: true, send: open, sent: a.marks.includes('sent'), mailed: a.marks.includes('mailed'), answer: out, change: out,
+    drop: a.status === 'draft', withdraw: CAN_WITHDRAW.includes(a.status), accept: offered, decline: offered,
+  };
   const now = over && can[over] ? over : null;
 
   /** Back to the answer: the news stands there, and the button that opened the sheet may be gone. */
@@ -73,6 +79,14 @@ function One({ a, reload }: { a: AppDetail; reload: () => Promise<void> }) {
     invalidate();
     await reload();
     settle();
+  };
+  /** The student has written something down: a new state is news, a number put right is not. */
+  const told = async (status: string) => {
+    if (status !== a.status) return moved(status);
+    invalidate();
+    await reload();
+    setOver(null);
+    toast(t('saved'));
   };
   const refused = async () => {
     invalidate();
@@ -99,8 +113,9 @@ function One({ a, reload }: { a: AppDetail; reload: () => Promise<void> }) {
   const ask = () => setOver('ask');
   const close = () => setOver(null);
 
-  // The guide needs the whole width: what else there is to know stands below it.
-  const guide = a.status === 'preparing' && a.turn === 'student';
+  // The guide needs the whole width: what else there is to know stands below it. It also knows what to do when the last day has passed while we were still checking.
+  const missed = a.status === 'submitted' && a.close_sure && !!a.close_on && a.close_on < tashkentToday();
+  const guide = can.sent && !out && (a.status === 'preparing' || missed);
   const beside = wide && !guide;
   const way = <Section title={t('way')}><div className={just ? 'ap-moved' : ''}><Route line={a.line} shape={guide ? 'auto' : 'col'} /></div></Section>;
   const about = <About a={a} />;
@@ -108,6 +123,9 @@ function One({ a, reload }: { a: AppDetail; reload: () => Promise<void> }) {
   const items = [
     // Without anything beside it the question stands far below.
     !beside && { label: t('ask'), icon: 'chat-circle-text' as const, run: ask },
+    out && { label: t(a.number ? 'number_btn' : 'number_add'), icon: 'pencil-simple' as const, run: () => setOver('sent') },
+    can.mailed && { label: t(!a.post && a.status !== 'mailed' ? 'posted_btn' : a.post?.tracking ? 'posted_change' : 'posted_add'), icon: 'package' as const, run: () => setOver('mailed') },
+    out && a.status !== 'sent' && a.status !== 'mailed' && { label: t('change_btn'), icon: 'envelope-simple' as const, run: () => setOver('change') },
     can.drop && { label: t('drop'), icon: 'trash' as const, bad: true, run: () => setOver('drop') },
     can.withdraw && { label: t('withdraw'), icon: 'x-circle' as const, bad: true, run: () => setOver('withdraw') },
   ];
@@ -116,12 +134,13 @@ function One({ a, reload }: { a: AppDetail; reload: () => Promise<void> }) {
       <div className={`stack g24 ${just ? 'ap-moved' : ''}`}>
         <Link className="ap-head" to={cardOf(a)}><Programme a={a} /></Link>
         {failed === a.status && <Banner tone="bad" title={t('not_sent')}>{t('not_sent_text')}</Banner>}
-        {guide ? <SubmitGuide a={a} heading={heading} line ask={ask} acts={acts} sent={() => setOver('sent')} /> : (
+        {guide ? <SubmitGuide a={a} heading={heading} line ask={ask} tell={setOver} acts={acts} /> : (
           <Answer
-            a={a} heading={heading} line={!wide} just={just} fixed={fixed} ask={ask} sure={setOver}
+            a={a} heading={heading} line={!wide} just={just} fixed={fixed} ask={ask} sure={setOver} tell={setOver} done={moved}
             acts={{ paper: acts.upload, send: () => { setFailed(''); setOver('send'); }, look: () => document.getElementById('ap-papers')?.scrollIntoView({ behavior: smooth() }) }}
           />
         )}
+        {!guide && isPressing(a) && <Ahead a={a} acts={acts} ask={ask} tell={setOver} />}
       </div>
       {open && a.shut !== 'gone' && (
         <>
@@ -144,7 +163,7 @@ function One({ a, reload }: { a: AppDetail; reload: () => Promise<void> }) {
       {sheets}
       {now === 'send' ? <SendSheet a={a} onClose={close} onSent={moved} onRefused={refused} />
         : now === 'ask' ? <Ask a={a} onClose={close} />
-        : now === 'sent' ? <SentSheet a={a} onClose={close} onDone={moved} />
+        : now === 'sent' || now === 'mailed' || now === 'answer' || now === 'change' ? <TellSheet a={a} what={now} onClose={close} onDone={told} />
         : now && <Sure a={a} step={now} onClose={close} onDone={now === 'drop' ? dropped : moved} />}
     </Page>
   );

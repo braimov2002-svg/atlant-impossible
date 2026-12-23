@@ -43,7 +43,7 @@ export const home = dict({
   submit_text: ['{uni} uchun hujjatlaringiz tekshirildi. Ariza universitetning saytida topshiriladi.', 'Документы для {uni} проверены. Заявка подаётся на сайте университета.', "Your documents for {uni} are checked. The application is submitted on the university's site."],
   submit_text_else: ['{uni} uchun hujjatlaringiz tekshirildi.', 'Документы для {uni} проверены.', 'Your documents for {uni} are checked.'],
   submit_by: ['Oxirgi kun: {day}.', 'Последний день: {day}.', 'The last day is {day}.'],
-  submit_by_about: ["Oxirgi kun taxminan {day}: aniq kunni universitet hali e'lon qilmagan.", 'Последний день примерно {day}: точный университет ещё не объявил.', 'The last day is around {day}: the university has not announced the exact day yet.'],
+  submit_by_about: ["Oxirgi kun taxminan {day}: aniq kunni universitet hali e'lon qilmagan.", 'Последний день примерно {day}: точную дату университет ещё не объявил.', 'The last day is around {day}: the university has not announced the exact day yet.'],
   // The same sentence stands under it: the documents are complete.
   fields: ["Profilda yana {n}\u00a0ta ma'lumot kerak", 'Осталось заполнить {n}\u00a0{n:поле|поля|полей} профиля', '{n}\u00a0more {n:detail|details} needed in your profile'],
   fields_btn: ["Nima yetishmayotganini ko'rish", 'Посмотреть, чего не хватает', 'See what is missing'],

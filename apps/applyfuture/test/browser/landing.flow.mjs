@@ -57,6 +57,21 @@ const bare = (p) => p.page.route(/\/api\/catalog(\/[A-Z]+)?$/, async (r) => {
 });
 
 export default {
+  'opened where there is no connection, the app and its pages go on by themselves once the server can be reached': async (t) => {
+    // No phone says that the server can be reached again: "online" was never gone.
+    const g = await t.guest('en');
+    for (const what of [/\/api\/(auth\/state|catalog)/, /\/api\/catalog/]) {
+      let down = true;
+      await g.page.route(what, (route) => (down ? route.abort() : route.fallback()));
+      await g.page.goto(`${t.web}/study?countries=KR`);
+      await g.sees('No connection. Check your internet and try again.');
+      await g.page.getByRole('button', { name: 'Try again' }).first().waitFor();
+      down = false;
+      await g.page.locator('.fr').first().waitFor();
+      await g.page.unroute(what);
+    }
+  },
+
   'the numbers beside the letters move with the answers, and the results count the same': async (t) => {
     const p = await t.guest();
     const all = (await t.catalog(p)).universities.flatMap((u) => u.programs).length;

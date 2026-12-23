@@ -156,9 +156,13 @@ function tools(size, trouble) {
       type: (label, value) => page.getByLabel(label).filter({ visible: true }).first().fill(value),
       /** Waits until these words can be seen. */
       sees: (text) => page.getByText(text).filter({ visible: true }).first().waitFor(),
+      /** What goes away with a change goes a moment later; what may not be there at all is still there after three seconds. */
       seesNot: async (text) => {
         await page.waitForTimeout(150);
-        if (await page.getByText(text).filter({ visible: true }).count()) throw new Error(`"${text}" should not be there`);
+        for (let i = 0; await page.getByText(text).filter({ visible: true }).count(); i++) {
+          if (i === 30) throw new Error(`"${text}" should not be there`);
+          await page.waitForTimeout(100);
+        }
       },
       /** On a phone the parts of a programme's page are lines that open by a press: opens these, or all of them. */
       unfold: async (...ids) => {
@@ -181,7 +185,7 @@ function tools(size, trouble) {
   }
 
   return {
-    size, phone, app: !!site, people, PASSWORD, hands, openPlaces, catalog, profileOf,
+    size, phone, web, app: !!site, people, PASSWORD, hands, openPlaces, catalog, profileOf,
     /** A refusal or console error that belongs to the flow: t.allow(/409 POST/). */
     allow: (what) => void allowed.push(what),
     check: (ok, what) => {

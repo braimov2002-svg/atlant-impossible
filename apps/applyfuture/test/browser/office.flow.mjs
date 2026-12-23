@@ -500,6 +500,7 @@ export default {
     t.check(!(await main.getByRole('link', { name: /^(Xodimlar|Ofis sozlamalari|Jurnal)/ }).count()), 'only an admin has these');
     await main.getByRole('button', { name: 'Русский' }).click();
     await m.sees('Ещё');
+    await t.until(async () => (await m.api('GET', '/auth/state')).user.lang === 'ru', 'the language should be kept with the account');
     await m.page.reload();
     await main.getByRole('button', { name: 'Выйти' }).waitFor();
     await m.ctx.setOffline(true);

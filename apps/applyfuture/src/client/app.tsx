@@ -3,7 +3,7 @@ import type { Lang } from '../shared/names';
 import type { AuthState, Pulse, Role } from '../shared/types';
 import { api, ApiError, NEEDS_CONSENT, offline, SIGNED_OUT } from './api';
 import { Ctx, type AppCtx, type Theme } from './context';
-import { CHANGED, forget, forgetShared, hasNewVersion, mend, outdate } from './data';
+import { CHANGED, forget, forgetShared, hasNewVersion, keepAsking, mend, outdate } from './data';
 import { desktop } from './desktop';
 import { Renew, tooOld, usePhone } from './phone-app';
 import { moveGuest } from './guest';
@@ -180,6 +180,10 @@ export function App() {
       wide.removeEventListener('change', size);
     };
   }, [reload, leave]);
+
+  // Opened before there is a connection, the app goes on by itself once there is one.
+  const waits = !auth && offline(failed);
+  useEffect(() => (waits ? keepAsking(reload) : undefined), [waits, reload]);
 
   // "Anything new?" every half minute while somebody works here, every other minute in a window that is open beside
   // something else (in the desktop program always, for its notifications). What changed is read again; nothing else is.

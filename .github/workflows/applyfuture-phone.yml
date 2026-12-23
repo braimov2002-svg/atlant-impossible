@@ -147,11 +147,15 @@ jobs:
           /usr/libexec/PlistBuddy -c 'Add :NSAppTransportSecurity dict' -c 'Add :NSAppTransportSecurity:NSAllowsArbitraryLoads bool true' App/Info.plist
           xcodebuild -project App.xcodeproj -scheme App -configuration Debug -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/app" ARCHS=arm64 CODE_SIGN_IDENTITY=- build > "$RUNNER_TEMP/build.log" 2>&1 || { grep -n "error:\|warning: .*App/App" "$RUNNER_TEMP/build.log" | head -40; tail -40 "$RUNNER_TEMP/build.log"; exit 1; }
           grep "warning:" "$RUNNER_TEMP/build.log" | grep "App/App" | sort -u | head -20 || true
-      - name: Build the finger and the eye of the walk
-        working-directory: apps/applyfuture-mobile/test/ios
+      - name: What touches the phone and reads its screen
+        # A test program of Xcode's own does it too, but beside server and phone it was too much for this small machine.
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: 1
+          HOMEBREW_NO_INSTALL_CLEANUP: 1
         run: |
-          xcodebuild build-for-testing -project Finger.xcodeproj -scheme Finger -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/finger" ARCHS=arm64 CODE_SIGN_IDENTITY=- > "$RUNNER_TEMP/finger-build.log" 2>&1 || { grep -n "error:" "$RUNNER_TEMP/finger-build.log" | head -20; tail -20 "$RUNNER_TEMP/finger-build.log"; exit 1; }
-          swiftc -O read.swift -o "$RUNNER_TEMP/read"
+          brew install cameroncooke/axe/axe > "$RUNNER_TEMP/brew.log" 2>&1 || tail -20 "$RUNNER_TEMP/brew.log"
+          axe --version
+        timeout-minutes: 10
       - name: Switch a phone on
         run: |
           id=$(xcrun simctl list devices available -j | node -e 'const d = JSON.parse(require("fs").readFileSync(0)).devices; const all = Object.entries(d).filter(([k]) => k.includes("iOS")).sort(([a], [b]) => a.localeCompare(b, "en", { numeric: true })).at(-1)[1].filter((x) => /^iPhone \d+$/.test(x.name)); console.log((all.at(-1) ?? Object.values(d).flat().find((x) => x.name.startsWith("iPhone"))).udid)')
@@ -160,31 +164,72 @@ jobs:
           xcrun simctl bootstatus "$id"
           xcrun simctl install "$id" "$RUNNER_TEMP/app/Build/Products/Debug-iphonesimulator/App.app"
           echo "::notice title=The machine with server and phone::$(memory_pressure -Q | tail -1), load $(sysctl -n vm.loadavg), disk $(df -h / | tail -1 | awk '{print $4}') free"
+      # The walk goes on beside these steps, and each waits for some of it: how far it has come
+      # can be read in the list of steps while the machine is still working.
       - name: Use the app
         run: |
-          (xcodebuild test-without-building -project apps/applyfuture-mobile/test/ios/Finger.xcodeproj -scheme Finger -destination "id=$PHONE" -derivedDataPath "$RUNNER_TEMP/finger" > finger.log 2>&1 &)
+          mkdir -p shots
           xcrun simctl spawn "$PHONE" log stream --predicate 'process == "App"' > app.log 2>&1 &
-          READ="$RUNNER_TEMP/read" node apps/applyfuture-mobile/test/phone.mjs ios --shots shots || { grep -v "Performance Diagnostic\|Synchronous URL" finger.log | tail -30 | cut -c1-400; exit 1; }
-        timeout-minutes: 36
-      - name: Switch everything off
-        # Left running, it has kept the machine from handing over the files and from ending the job.
-        if: always()
-        run: |
-          pkill -f scripts/demo.mjs || true
-          pkill -f 'log stream' || true
-          pkill xcodebuild || true
-          xcrun simctl shutdown all || true
-        timeout-minutes: 3
+          (while true; do date; memory_pressure -Q | tail -1; sysctl -n vm.loadavg vm.swapusage; ps -Aceo pcpu,rss,comm -r | head -8; sleep 30; done) > machine.log 2>&1 &
+          nohup node apps/applyfuture-mobile/test/phone.mjs ios --shots shots > walk.log 2>&1 &
+          echo $! > walk.pid
+      - name: 'The walk: it opens'
+        if: '!cancelled()'
+        run: apps/applyfuture-mobile/test/waits.sh 1 1
+        timeout-minutes: 8
+      - name: 'The walk: the words to read, registering'
+        if: '!cancelled()'
+        run: apps/applyfuture-mobile/test/waits.sh 2 3
+        timeout-minutes: 8
+      # Handed over in between: towards the end this machine has stopped answering more than once.
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: iphone
+          name: iphone-1
           path: |
             shots
-            finger.log
-            app.log
-            demo.log
+            *.log
           retention-days: 14
+        timeout-minutes: 3
+      - name: 'The walk: still there, signed out and in again'
+        if: '!cancelled()'
+        run: apps/applyfuture-mobile/test/waits.sh 4 5
+        timeout-minutes: 8
+      - name: 'The walk: a paper goes up, is read and saved'
+        if: '!cancelled()'
+        run: apps/applyfuture-mobile/test/waits.sh 6 8
+        timeout-minutes: 10
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: iphone-2
+          path: |
+            shots
+            *.log
+          retention-days: 14
+        timeout-minutes: 3
+      - name: 'The walk: the rest'
+        if: '!cancelled()'
+        run: apps/applyfuture-mobile/test/waits.sh 9 13
+        timeout-minutes: 8
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: iphone-3
+          path: |
+            shots
+            *.log
+          retention-days: 14
+        timeout-minutes: 3
+      - name: Switch everything off
+        # Left running, it has kept the job from ending.
+        if: always()
+        run: |
+          pkill -f test/phone.mjs || true
+          pkill -f scripts/demo.mjs || true
+          pkill -f 'log stream' || true
+          xcrun simctl shutdown all || true
+        timeout-minutes: 3
 
   iphone-said:
     name: What the iPhone has shown
@@ -199,14 +244,18 @@ jobs:
         with:
           node-version: 24
           cache: npm
+      # In the order in which they were handed over: what is newer lies on top.
       - uses: actions/download-artifact@v8
         with:
-          name: iphone
-          path: iphone
+          pattern: iphone-*
+          path: parts
+      - run: |
+          mkdir iphone
+          for part in parts/iphone-*; do cp -R "$part"/. iphone/; done
       - run: npm ci --no-audit --no-fund
-      - run: cat iphone/shots/steps.txt
+      - run: cat iphone/shots/steps.txt || cat iphone/walk.log
         if: always()
-      - run: grep -v "Performance Diagnostic\|Synchronous URL" iphone/finger.log | tail -40 | cut -c1-400
+      - run: tail -40 iphone/walk.log | cut -c1-600; tail -60 iphone/machine.log
         if: always()
       - run: node apps/applyfuture-mobile/test/pictures.mjs iphone/shots
         if: always()

@@ -474,6 +474,7 @@ export default {
 
   'only the answer is lost on the way: sent once more it goes on, and no colleague is blamed for it': long(async (t) => {
     t.allow(/net::ERR_FAILED/);
+    t.allow(/404 GET \/api\/data\/institutions\/\d+$/); // its page is still open when the second one is deleted
     const { a, id, file } = await stands(t);
     const loses = (path) => a.page.route(path, async (r) => (await r.fetch(), await r.abort()), { times: 1 });
     const NONE = 'No connection. Check your internet and try again.';

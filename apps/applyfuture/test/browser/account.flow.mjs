@@ -151,6 +151,7 @@ export default {
 
     // What is kept by itself goes by itself, as soon as one is in again.
     await s.open('/profile/family');
+    await s.page.waitForTimeout(800); // what a page asks on opening is answered: signed out before anything is typed, one simply sees the way in
     await s.api('POST', '/auth/logout');
     await s.page.getByRole('main').getByRole('textbox').first().fill('KARIMOV BAXTIYOR');
     await again.getByLabel(/uchun parol$/).fill(t.PASSWORD);

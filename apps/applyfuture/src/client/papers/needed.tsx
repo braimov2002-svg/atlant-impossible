@@ -72,7 +72,7 @@ export function NeededList({ plan, bare, ...acts }: { plan: Plan; bare?: boolean
       <OthersSend items={direct.map((i) => ({ key: keyOf(i), type: i.type, uni: unisOf(i.for).map((u) => u.name).join(', '), note: i.for[0].note }))} />
       {(extra.length > 0 || staff.length > 0) && (
         <div>
-          {extra.length > 0 && <Fold title={t('extra', { n: extra.length })}><p className="muted">{t('extra_text')}</p><Lines items={extra} {...acts} /></Fold>}
+          {extra.length > 0 && <Fold title={t('extra', { n: extra.filter((i, n) => !isPart(i, n, extra)).length })}><p className="muted">{t('extra_text')}</p><Lines items={extra} {...acts} /></Fold>}
           <Blanks items={staff} />
         </div>
       )}
@@ -183,13 +183,13 @@ function Apps({ stops, all, mark, ...acts }: { stops: Stop[]; all: Stop[]; mark?
 }
 
 /** Parts of the same paper stand under it with their short names. */
+const isPart = (i: Needed, n: number, all: Needed[]) => n > 0 && i.part !== 'main' && all[n - 1].key.split(':')[0] === i.key.split(':')[0];
 export function Lines({ items, stop, ...acts }: { items: Needed[]; /** The application they are listed under. */ stop?: number } & Acts) {
-  const twin = (i: Needed) => i.key.split(':')[0];
   const whom = (i: Needed) => i.for.map((x) => x.from.id).join();
   return items.length > 0 && (
     <div role="list" className="pa-lines">
       {items.map((i, n) => {
-        const part = n > 0 && i.part !== 'main' && twin(items[n - 1]) === twin(i);
+        const part = isPart(i, n, items);
         return <Line key={keyOf(i)} i={i} part={part} same={part && whom(items[n - 1]) === whom(i)} stop={stop} {...acts} />;
       })}
     </div>

@@ -653,7 +653,7 @@ export default {
     await g.sees('Is this programme for you?');
     const line = (id) => g.page.locator(`#${id} > summary`);
     const says = async (id, ...words) => {
-      const text = (await line(id).innerText()).replace(/\u00a0/g, ' ');
+      const text = (await line(id).innerText()).replace(/\u00a0/g, ' ').trim();
       for (const w of words) t.check(w instanceof RegExp ? w.test(text) : text.includes(w), `the line of ${id} says: ${text}`);
     };
     const open = () => g.page.locator('details.pg-fold[open]').evaluateAll((all) => all.map((d) => d.id).join());

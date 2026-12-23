@@ -189,9 +189,12 @@ export default {
     for (const name of ['Bakalavr', 'Hali yo‘q', 'Maktabni tugatganman', '4,5', 'O‘zbekiston']) {
       await tell(p, name);
       await counted(p);
+      // As a finger does it: until what was pressed can be seen, and no further.
+      const chip = p.page.locator('.la-ask label', { has: p.page.getByRole('radio', { name, exact: true }).or(p.page.getByRole('checkbox', { name, exact: true })) });
+      await chip.evaluate((e) => e.scrollIntoView({ block: 'nearest' }));
       const board = await strip.boundingBox();
       t.check(board.y >= 0 && board.y + board.height <= p.page.viewportSize().height + 1, `after «${name}» the numbers are at ${board.y}, ${board.height}px high`);
-      const pressed = await p.page.locator('.la-ask label', { has: p.page.getByRole('radio', { name, exact: true }).or(p.page.getByRole('checkbox', { name, exact: true })) }).boundingBox();
+      const pressed = await chip.boundingBox();
       t.check(pressed.x + pressed.width <= board.x || pressed.y + pressed.height <= board.y + 1, `«${name}» lies under the numbers`);
     }
     // At the end they come to rest under the questions, with the way on below them.

@@ -31,7 +31,11 @@ const PASSWORD = 'namuna-parol';
 const CHROME = process.env.CHROME_PATH ?? '/opt/pw-browsers/chromium';
 if (shots) mkdirSync(shots, { recursive: true });
 
-const browser = await playwright[engine].launch(engine === 'chromium' && existsSync(CHROME) ? { executablePath: CHROME } : {});
+// Without a window Firefox thinks that there is no mouse, and the pages take the computer for a phone: 6 is «fine, and can hover».
+const MOUSE = { 'ui.primaryPointerCapabilities': 6, 'ui.allPointerCapabilities': 6 };
+const browser = await playwright[engine].launch(engine === 'firefox' && sizes.includes('desktop') ? { firefoxUserPrefs: MOUSE } : engine === 'chromium' && existsSync(CHROME) ? { executablePath: CHROME } : {});
+/** What an engine remarks by itself although all is well: a key it does not know, a request or a font that ended with its page. */
+const REMARKS = { webkit: /"interactive-widget" not recognized|due to access control checks/, firefox: /downloadable font: download failed/ }[engine];
 let last = Date.now() % 1e9;
 
 /**
@@ -66,6 +70,43 @@ function pressedFlat() {
       console.error(`${location.pathname}: a conversation shows ${list.clientHeight} of ${list.scrollHeight} px`);
     }
   }, 300);
+}
+
+/** Only Chromium writes down which error it was; the others say «%o». */
+function inWords() {
+  const say = console.error.bind(console);
+  console.error = (first, ...rest) => {
+    const words = rest.map((x) => (x instanceof Error ? `${x.name}: ${x.message}` : typeof x === 'object' ? '' : String(x)));
+    say([String(first).replace(/%[osc]/g, () => words.shift() ?? ''), ...words].join(' ').trim());
+  };
+}
+
+/**
+ * Through Playwright the engines of Safari and Firefox do not always tell that a page has loaded, or go back after a reload,
+ * although they do both well in the hands of a person. Here the page itself is asked. What is still loading gives way to a new address.
+ */
+function guided(page) {
+  const loaded = (o) => page.waitForFunction(() => !window.leaving && document.readyState === 'complete', null, o);
+  const [goto, reload] = [page.goto.bind(page), page.reload.bind(page)];
+  const again = async (act, tries = 4) => {
+    try {
+      return await act();
+    } catch (e) {
+      if (!tries || !/interrupted|NS_BINDING_ABORTED|was detached/.test(e.message)) throw e;
+      await page.waitForTimeout(400);
+      return again(act, tries - 1);
+    }
+  };
+  page.goto = async (url, o) => (await again(() => goto(url, { ...o, waitUntil: 'commit' })), await loaded(o?.timeout && { timeout: o.timeout }));
+  page.reload = async (o) => {
+    if (engine === 'webkit') await again(() => reload({ ...o, waitUntil: 'commit' }));
+    else await page.evaluate(() => ((window.leaving = true), location.reload())).catch(() => {});
+    await loaded(o).catch(async (e) => {
+      await page.evaluate(() => (window.leaving = false)).catch(() => {}); // asked before leaving, and stayed
+      throw e;
+    });
+  };
+  if (engine === 'firefox') for (const [name, by] of [['goBack', -1], ['goForward', 1]]) page[name] = async () => (await page.evaluate((n) => history.go(n), by).catch(() => {}), await page.waitForTimeout(150), await loaded());
 }
 
 /** The stand-in for the phone around the pages (src/client/phone.ts). It outlives them, as a real one does. */
@@ -125,6 +166,7 @@ function tools(size, trouble) {
     // Not in frames without a storage of their own (letters).
     await ctx.addInitScript((l) => { try { localStorage.getItem('apply_lang') ?? localStorage.setItem('apply_lang', l); } catch { /* fine */ } }, lang);
     await ctx.addInitScript(pressedFlat);
+    if (engine !== 'chromium') await ctx.addInitScript(inWords);
     // Only Chromium lets a test read what was copied.
     if (engine !== 'chromium') await ctx.addInitScript(() => {
       let copied = '';
@@ -134,7 +176,8 @@ function tools(size, trouble) {
     // A file saved meanwhile must not reload the page under somebody's hands.
     await ctx.routeWebSocket(/./, () => {});
     const page = await ctx.newPage();
-    const say = (what) => !allowed.some((a) => a.test(what)) && trouble.push(`${name}: ${what}`);
+    if (engine !== 'chromium') guided(page);
+    const say = (what) => !allowed.some((a) => a.test(what)) && !REMARKS?.test(what) && trouble.push(`${name}: ${what}`);
     page.on('console', (m) => m.type() === 'error' && !/Failed to load resource/.test(m.text()) && say(m.text()));
     page.on('pageerror', (e) => say(String(e)));
     page.on('response', (r) => r.status() >= 400 && say(`${r.status()} ${r.request().method()} ${r.url().replace(around?.site ?? web, '')}`));
@@ -197,7 +240,9 @@ function tools(size, trouble) {
           if (!ids.length || ids.includes(line)) await page.locator(`#${line} > summary`).click();
         }
       },
-      at: (path) => page.waitForURL((u) => (path instanceof RegExp ? path.test(u.pathname + u.search) : u.pathname === path)),
+      at: (path) => (engine === 'chromium'
+        ? page.waitForURL((u) => (path instanceof RegExp ? path.test(u.pathname + u.search) : u.pathname === path))
+        : page.waitForFunction(([words, flags]) => (flags === null ? location.pathname === words : new RegExp(words, flags).test(location.pathname + location.search)), path instanceof RegExp ? [path.source, path.flags] : [path, null])),
     };
     people.push(p);
     return p;

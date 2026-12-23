@@ -438,7 +438,7 @@ export default {
     await leaves(s);
     await s.press('Butunlay o‘chirish');
     await s.sees('Hisobingiz o‘chirildi');
-    await s.page.waitForFunction(() => window.off); // the next person on this device gets none of theirs
+    if (await s.page.evaluate(() => 'PushManager' in window)) await s.page.waitForFunction(() => window.off); // the next person on this device gets none of theirs
     t.check(!(await waiting(s)), 'a file nobody used should be gone too');
     t.check(ways.join() === '/', `straight to the page for visitors, not over ${ways}`);
     const again = await (await t.guest()).api('POST', '/auth/login', { email: s.email, password: t.PASSWORD }).then(() => true, () => false);

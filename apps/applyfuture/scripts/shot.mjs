@@ -53,7 +53,7 @@ for (const { lang, size, theme } of looks) {
   for (const path of paths) {
     const page = await ctx.newPage();
     const bad = [];
-    page.on('console', (m) => m.type() === 'error' && bad.push(m.text()));
+    page.on('console', (m) => m.type() === 'error' && !/"interactive-widget" not recognized/.test(m.text()) && bad.push(m.text())); // Safari's engine about a key for Android
     page.on('pageerror', (e) => bad.push(String(e)));
     page.on('response', (r) => r.status() >= 400 && bad.push(`${r.status()} ${r.url().replace(web, '')}`));
     await page.goto(web + path, { waitUntil: 'load' });

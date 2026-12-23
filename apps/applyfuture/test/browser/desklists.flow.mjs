@@ -77,6 +77,7 @@ export default {
       await choose(sheet, 'Country', code);
       t.check((await sheet.getByLabel('Name in English').inputValue()) === name, 'the name should be there already');
       await choose(sheet, 'Currency', 'EUR');
+      if (t.engine === 'firefox') await choose(sheet, 'Time zone', 'Europe/Tallinn'); // it does not know the zones of a country
       await button(sheet, 'Add a country').click();
       await a.at(`/staff/data/${code}`);
       await a.sees(`${name} added`);

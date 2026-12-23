@@ -223,10 +223,12 @@ export default {
     await s.open('/');
     await s.press('Hujjatlar');
     await s.press('Attestat yoki kollej diplomi: Yuklash');
-    // Nobody listens, so the browser closes the list by itself, as «Cancel» does.
-    await s.press('Fayl tanlash');
-    await s.page.waitForTimeout(300);
-    await sheet(s, 'Attestat yoki kollej diplomi');
+    // Nobody listens, so the browser closes the list by itself, as «Cancel» does. Firefox leaves it open.
+    if (t.engine !== 'firefox') {
+      await s.press('Fayl tanlash');
+      await s.page.waitForTimeout(300);
+      await sheet(s, 'Attestat yoki kollej diplomi');
+    }
     await choose(s, await shot(s, '1.jpg', 'Birinchi'));
     await s.sees('Burish');
     await s.page.goBack();
@@ -467,6 +469,7 @@ export default {
     await sends(s.api, { type: 'language_cert', about: 'ielts', file: pdf('IELTS', s.person), expires_on: day(-5) });
     // The server would say what day it really is.
     await s.page.route('**/api/**', async (r) => {
+      if (r.request().url().endsWith('/api/files')) return r.continue(); // not every engine lets a file pass through these hands
       const response = await r.fetch();
       const { date: _, ...headers } = response.headers();
       await r.fulfill({ response, headers });
@@ -558,6 +561,7 @@ export default {
   },
 
   'files sent from another app are named here and leave nothing behind': async (t) => {
+    if (t.engine !== 'chromium') return; // only Android's browsers hand files to a page
     const s = await t.student({ profile: true });
     await s.open('/docs');
     const page = await shot(s, '1.jpg', 'Attestat');

@@ -154,7 +154,12 @@ const ios = {
     await sim('io', 'booted', 'screenshot', '--type=png', screenFile);
     return readFileSync(screenFile);
   },
-  back: () => axe('swipe', '--start-x', '1', '--start-y', '420', '--end-x', '330', '--end-y', '420', '--duration', '0.4'),
+  back: () => axe('gesture', 'swipe-from-left-edge').catch(() => axe('swipe', '--start-x', '0', '--start-y', '420', '--end-x', '330', '--end-y', '420', '--duration', '0.4')),
+  /** A real finger on a button of the page, which lies on the whole of the screen. */
+  async presses(name) {
+    const { x, y } = await app('spot', { name });
+    await axe('tap', '-x', String(Math.round(x)), '-y', String(Math.round(y)));
+  },
   /** All that has a name on the screen, whichever program shows it, in points. */
   async screen() {
     const all = [];
@@ -343,11 +348,22 @@ const steps = {
       await phone.back();
       await app('gone', { text: 'Which document is this?' });
     }
-    await app('go', { path: '/' });
-    await app('go', { path: '/docs' });
+    if (KIND === 'android') {
+      await app('go', { path: '/' });
+      await app('go', { path: '/docs' });
+    } else {
+      // On its way back an iPhone passes over every page that opened without somebody's finger.
+      await app('go', { path: '/settings' });
+      for (const [name, path] of [['Home', '/'], ['Documents', '/docs']]) {
+        await phone.presses(name);
+        await app('at', { path });
+        await sleep(800);
+      }
+    }
     await sleep(500);
     await phone.back();
     await app('at', { path: '/' });
+    await shot('back');
     if (KIND !== 'android') return;
     // Everything visited before lies behind the first page of this visit.
     for (let i = 0; i < 12 && (await phone.front()) === APP; i++) {

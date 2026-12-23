@@ -178,6 +178,8 @@ function stumbles({ touch, letters }) {
 function focused() {
   const e = document.activeElement;
   if (!e || e === document.body) return null;
+  // Firefox stops at whatever scrolls, to move it with the arrows.
+  if (!e.matches('a, button, input, select, textarea, summary, [tabindex]')) return { again: !!e.dataset.stopped || !(e.dataset.stopped = 'yes'), ring: true, free: 5 };
   const box = (e.matches('input') && getComputedStyle(e).opacity === '0' && e.closest('label')) || e;
   const r = box.getBoundingClientRect();
   const free = [[0.5, 0.5], [0.1, 0.2], [0.9, 0.2], [0.1, 0.8], [0.9, 0.8]].filter(([x, y]) => {
@@ -361,8 +363,9 @@ export default {
       await through(t, p, (await pagesOf(t, p, who)).filter((x) => !x.includes('login?')), async () => {
         const found = [];
         // Some pages begin at their first field: the round goes on until a stop comes again.
-        for (let n = 0, out = 0; n < 300 && out < 2; n++) {
+        for (let n = 0, out = 0; n < 300 && out < (t.engine === 'firefox' ? 12 : 2); n++) { // Firefox goes through its own buttons too
           await p.page.keyboard.press('Tab');
+          if (t.engine !== 'chromium') await p.page.waitForTimeout(30); // they scroll a moment later
           const at = await p.page.evaluate(focused);
           if (at?.again) break;
           if (!at) out++;

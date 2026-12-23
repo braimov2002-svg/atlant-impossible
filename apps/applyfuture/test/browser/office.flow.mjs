@@ -480,11 +480,13 @@ export default {
     // The parts are one page: one step back leaves it.
     await a.page.goBack();
     await a.at('/staff/team');
+    await a.ready();
     await a.page.goForward();
     await a.at(/^\/staff\/office\?part=rules$/);
   },
 
   '«Yana» leads to what is not in the bar, changes the language and signs out': async (t) => {
+    t.allow(/^401 GET \/api\/pulse/); // asked in the moment of signing out
     const a = await admin(t);
     await a.open('/staff/more');
     for (const place of [/^So‘rovlar/, /^Katalog/, /^Xodimlar/, /^Ofis sozlamalari/, /^Jurnal/, /^Bildirishnomalar\s/]) await a.page.getByRole('main').getByRole('link', { name: place }).waitFor();

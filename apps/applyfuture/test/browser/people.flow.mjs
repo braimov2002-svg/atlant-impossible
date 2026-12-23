@@ -245,8 +245,9 @@ export default {
     await s.sees('Yuborilmadi.');
     await s.press('Qayta urinish');
     await s.page.locator('.chat-msg.going, .chat-msg.failed').waitFor({ state: 'detached' });
-    const { messages } = await s.api('GET', '/messages');
-    t.check(messages.map((m) => m.body).join() === 'Pasportim tayyor,Apostil qachon kerak?', `our staff got: ${JSON.stringify(messages.map((m) => m.body))}`);
+    let got = [];
+    const both = async () => (got = (await s.api('GET', '/messages')).messages.map((m) => m.body)).join() === 'Pasportim tayyor,Apostil qachon kerak?';
+    await t.until(both, 'our staff did not get both of them').catch((e) => t.check(false, `${e.message}, but ${JSON.stringify(got)}`));
   },
 
   'a half-written message is still there on the way back, and one that could not be sent goes later': async (t) => {

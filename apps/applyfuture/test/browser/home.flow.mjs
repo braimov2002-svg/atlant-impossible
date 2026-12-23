@@ -151,7 +151,7 @@ export default {
   },
 
   'a page opened without internet says so, and opens by itself when it is back': async (t) => {
-    t.allow(/dynamically imported module|net::ERR_INTERNET_DISCONNECTED/);
+    t.allow(/dynamically imported module|Importing a module script failed|net::ERR_INTERNET_DISCONNECTED/);
     const s = await t.student();
     await s.open('/');
     await s.ctx.setOffline(true);

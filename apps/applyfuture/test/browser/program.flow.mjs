@@ -361,6 +361,30 @@ export default {
     t.check((await letter(s)) === 'C', `nobody has said, and the verdict is ${await letter(s)}`);
   },
 
+  'between two intakes whoever met the last one is told so, and that the next one is all there is to wait for': async (t) => {
+    const s = await t.student({ profile: true, lang: 'en' });
+    const place = programOf((await t.catalog(s)).universities.find((u) => u.slug === 'demo-hangang'), ENGLISH);
+    await s.api('PATCH', '/profile', { extra: { citizenship: 'UZ', parents: 'same', ready: [...new Set(place.docs.map((d) => d.type))] } });
+    const LAST = place.intakes[0].term;
+    const NEXT = `${Number(LAST.slice(0, 4)) + 1}${LAST.slice(4)}`;
+    const name = (term) => new Date(`${term}-01`).toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+    await alter(s, (u) => {
+      const p = programOf(u, ENGLISH);
+      for (const key of ['needs', 'routes', 'docs', 'fees']) p[key] = p[key].map((x) => ({ ...x, term: LAST }));
+      p.intakes = [{ term: NEXT, open: null, close: null, docs_by: null, result: null, start: null, sure: false, proof: { state: 'unknown', src: 0, at: p.checked.at } }];
+    });
+    await s.open(ENGLISH);
+    t.check((await letter(s)) === 'C', `nothing of the next intake is published, and the verdict is ${await letter(s)}`);
+    await s.sees(`all requirements of ${name(LAST)} are met`);
+    await s.sees('the days and requirements of the next intake (not published yet)');
+    await s.sees(`The requirements for ${name(NEXT)} are not fully published yet. What is marked “for ${name(LAST)}” may change.`);
+    const steps = await s.page.locator('.pg-answer .todo > li').allInnerTexts();
+    t.check(steps.length === 1 && steps[0].includes('Wait for the next intake'), `there is more to do than to wait: ${steps.join(' | ')}`);
+    // The rule itself is still told, with the intake it is of; nothing of it is called unknown.
+    const rules = (await s.page.locator('#requirements').innerText()).replaceAll('\u00a0', ' ');
+    t.check(rules.includes(`for ${name(LAST)}, checked on`) && rules.includes('or higher') && !/Not determined: we have/.test(rules), `the requirements read "${rules}"`);
+  },
+
   'the papers a student has uploaded are ticked off, in the list and in the verdict': async (t) => {
     const s = await t.student({ profile: true, lang: 'en' });
     await sends(s.api, { type: 'passport', part: 'main', file: pdf('Passport', 'MALIKA KARIMOVA') });

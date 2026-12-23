@@ -4,7 +4,7 @@ import { useMemo } from 'react';
 import type { Fact, Proof, Source, University } from '../shared/catalog';
 import { isStale } from '../shared/catalog';
 import { EXAM_SITES } from '../shared/exams';
-import { lacking, reasons } from '../shared/find';
+import { lacking, metBefore, reasons } from '../shared/find';
 import type { Check, Judged, Step } from '../shared/judge';
 import { anyScore, scoreText, TESTS, type DocType, type Lang, type Section, type TestKey } from '../shared/names';
 import type { Cert, Question } from '../shared/profile';
@@ -25,8 +25,8 @@ export interface Act {
 /** Where a fact comes from and how far it can be trusted. */
 export interface Told {
   text: string;
-  /** solid – confirmed lately; old – confirmed, but too long ago; open – not determined. */
-  state: 'solid' | 'old' | 'open';
+  /** solid – confirmed lately; old – confirmed, but too long ago; before – confirmed for another intake; open – not determined. */
+  state: 'solid' | 'old' | 'before' | 'open';
   href: string | null;
   /** 'Official page' */
   link: string;
@@ -89,15 +89,17 @@ export function makeSay(lang: Lang) {
   function need(c: Check, j?: Pick<Judged, 'intake'>, country = ''): string {
     const known = c.need !== undefined;
     const where = country ? f.country(country) : '';
+    // An old rule is still told as what it was.
+    const why = c.was ?? c.why;
     switch (c.key) {
       case 'accreditation': return t('n_accreditation');
       case 'window': return j?.intake ? t('n_window_term', { term: f.term(j.intake.term) }) : t('n_window');
       case 'papers': return t('n_papers');
-      case 'education': return t(c.why === 'foundation' ? 'n_foundation' : c.why === 'lyceum' ? 'n_lyceum' : `n_${c.degree ?? 'school'}`);
+      case 'education': return t(why === 'foundation' ? 'n_foundation' : why === 'lyceum' ? 'n_lyceum' : `n_${c.degree ?? 'school'}`);
       case 'ordinary': return t('n_ordinary');
-      case 'grade': return known ? t('n_grade', { x: f.mark(c.need!, c.scale!) }) : t(c.why === 'fine' ? 'n_grade_none' : 'n_grade_unknown');
+      case 'grade': return known ? t('n_grade', { x: f.mark(c.need!, c.scale!) }) : t(why === 'fine' ? 'n_grade_none' : 'n_grade_unknown');
       case 'years': return known ? t('n_years', { n: c.need! }) : t('n_years_unknown');
-      case 'foreign': return c.why === 'doubt' ? t('n_foreign_unknown') : t(c.why === 'parents' || c.question === 'parents' || c.parents ? 'n_foreign_parents' : 'n_foreign', { country: where });
+      case 'foreign': return why === 'doubt' ? t('n_foreign_unknown') : t(why === 'parents' || c.question === 'parents' || c.parents ? 'n_foreign_parents' : 'n_foreign', { country: where });
       case 'funds': return known ? t('n_funds', { x: money(c) }) : t('n_funds_unknown');
       case 'age':
         return known && c.most !== undefined ? t('n_age', { a: c.need!, b: c.most }) : known ? t('n_age_min', { a: c.need! }) : c.most !== undefined ? t('n_age_max', { b: c.most }) : t('n_age_unknown');
@@ -120,6 +122,7 @@ export function makeSay(lang: Lang) {
     const year = c.year ?? '';
     switch (c.why) {
       case 'doubt': return c.key === 'papers' && !c.doubt ? '' : doubt(c);
+      case 'last': return have({ ...c, state: 'met', why: c.was! }, unsure);
       case 'untold': return t(c.question && unsure.includes(c.question) ? 'h_unsure' : 'h_untold');
       case 'fine': case 'below': case 'above': case 'near':
         if (c.have === undefined) return c.key === 'education' || c.key === 'papers' ? t('h_done') : '';
@@ -162,9 +165,10 @@ export function makeSay(lang: Lang) {
   /** The same in a few words, for a list. */
   function brief(c: Check): string {
     const l = c.lang ? f.teach(c.lang) : '';
-    const topic = small(c.key === 'language' ? t('n_language') : c.key === 'education' ? t('n_education') : c.key === 'ordinary' ? t('s_ordinary') : c.key === 'window' ? t('n_window') : need({ ...c, need: undefined, most: undefined, test: undefined, why: 'doubt' }));
+    const topic = small(c.key === 'language' ? t('n_language') : c.key === 'education' ? t('n_education') : c.key === 'ordinary' ? t('s_ordinary') : c.key === 'window' ? t('n_window') : need({ ...c, need: undefined, most: undefined, test: undefined, why: 'doubt', was: undefined }));
     if (c.key === 'complete') return t('s_not_all');
-    if (c.why === 'doubt') return t('s_unknown', { x: topic });
+    if (c.why === 'last') return t('s_last', { term: f.term(c.proof!.term!) });
+    if (c.why === 'doubt') return t(c.doubt === 'old' ? 's_old' : 's_unknown', { x: topic });
     if (c.why === 'untold') return t('s_untold', { x: topic });
     if (c.why === 'note') return t('s_fit');
     if (c.why === 'refused') return t('s_unfit');
@@ -194,7 +198,7 @@ export function makeSay(lang: Lang) {
 
   /** What one way to show the language asks for, in a few words, whoever reads it: "IELTS 5.5", "an interview in English". */
   function asks(w: Check): string {
-    if (w.why === 'doubt') return brief(w);
+    if (w.why === 'doubt' && w.doubt !== 'old') return brief(w);
     const why = { own_exam: 'own_exam', interview: 'interview', moi: 'moi', conditional: 'conditional', none: 'not_asked', certificate: 'cert_none', any: 'doubt' } as const;
     return brief({ ...w, why: why[w.route ?? 'any'] });
   }
@@ -202,6 +206,7 @@ export function makeSay(lang: Lang) {
   /** One question for the institution, as the end of the sentence "Find out …". */
   function question(c: Check): string {
     if (c.state === 'never' || c.why === 'refused' || c.why === 'extern') return t('a_exception');
+    if (c.why === 'last') return t('a_last', { term: f.term(c.proof!.term!) });
     switch (c.key) {
       case 'window': return t(c.why === 'soft_passed' ? 'a_window_late' : 'a_window');
       case 'education': return t(c.why === 'expected' ? 'a_expected' : c.why === 'foundation' ? 'a_foundation' : 'a_education');
@@ -261,6 +266,7 @@ export function makeSay(lang: Lang) {
     const s = sourceOf(p, sources);
     const base = { href: s?.url ?? null, link: t(s ? (s.kind === 'official' ? 'source' : s.kind === 'other' ? 'other_page' : s.kind) : 'source') };
     if (!p || p.state === 'unknown') return { ...base, state: 'open', text: p?.at ? t('unsaid', { day: f.day(p.at) }) : t('unchecked') };
+    if (p.term) return { ...base, state: 'before', text: t('other_term', { term: f.term(p.term), day: f.day(p.at) }) };
     if (isStale(p, today)) return { ...base, state: 'old', text: term && term <= today.slice(0, 7) ? t('old_term', { term: f.term(term) }) : t('old', { day: f.day(p.at) }) };
     return { ...base, state: 'solid', text: t('checked', { day: f.day(p.at) }) };
   }
@@ -271,9 +277,18 @@ export function makeSay(lang: Lang) {
     price: (p: { min: number; max: number } | null) =>
       !p ? t('no_price') : !p.max ? t('no_tuition') : `${p.min ? f.usd(p.min, p.max) : t('price_upto', { x: f.usd(p.max) })} ${t('per_year')}`,
     /** "Why it fits", a few words each; first what is special about this one. `but`: what already stands beside it. */
-    fits: (j: Judged, but: Check['key'][] = []) => reasons(j).filter((c) => !but.includes(c.key)).sort((a, b) => TELLING.indexOf(a.key) - TELLING.indexOf(b.key)).map(brief),
+    fits: (j: Judged, but: Check['key'][] = []) => {
+      const term = metBefore(j);
+      if (term) return [t('s_all_last', { term: f.term(term) })];
+      return reasons(j).filter((c) => !but.includes(c.key)).sort((a, b) => TELLING.indexOf(a.key) - TELLING.indexOf(b.key)).map(brief);
+    },
     /** "What is missing", a few words each. */
-    lacks: (j: Judged) => [...new Set(lacking(j).filter((c) => j.group !== 'no' || c.state === 'never').map(brief))],
+    lacks: (j: Judged) => {
+      const list = lacking(j).filter((c) => j.group !== 'no' || c.state === 'never');
+      // Neither the days nor the requirements of the next intake are out: that is one thing, not one for each of them.
+      const both = list.some((c) => c.why === 'last') && list.some((c) => c.why === 'no_dates');
+      return [...new Set(list.filter((c) => !both || c.why !== 'last').map((c) => (both && c.why === 'no_dates' ? t('s_no_round') : brief(c))))];
+    },
     acts: (j: Judged, u?: Where) => j.steps.map((s) => (s.kind === 'apply' && j.via ? { ...act(s, u), text: after(j) } : act(s, u))),
     /** "You can apply now", "Through an interview", "2 steps left" */
     verdict: (j: Pick<Judged, 'group' | 'via' | 'steps'>) => (j.group === 'b' && j.via ? t(`via_${j.via}`) : j.group === 'c' ? t('c_steps', { n: j.steps.length }) : t(j.group)),

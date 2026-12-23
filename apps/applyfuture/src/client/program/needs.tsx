@@ -26,6 +26,8 @@ export function Needs({ x, profile, blank, staff }: { x: Found; profile: Profile
   const name = (n: Told) => (!n.value ? t(n.kind) : n.kind === 'women' ? t('women_yes') : t(`${n.kind}_${n.soft ? 'maybe' : 'yes'}`));
   // Whose terms are these? Nobody's yet, as long as nobody has said where they are from.
   const others = profile.extra.citizenship ? [] : (Object.keys(x.base.only ?? {}) as Country[]);
+  // What this intake asks for is not all published: the page says so once, and every line which intake it is of.
+  const before = x.checks.map((c) => c.proof?.term ?? '').sort().at(-1);
   const { tell } = usePerson();
   const [error, setError] = useState<unknown>(null);
   const onFit = (seal: string, fits: boolean | undefined) => {
@@ -35,6 +37,7 @@ export function Needs({ x, profile, blank, staff }: { x: Found; profile: Profile
   return (
     <Section id="requirements" title={say.t('list')}>
       <div className="stack g20">
+        {before && x.intake && <p className="pg-hint">{t('before', { next: f.term(x.intake.term), term: f.term(before) })}</p>}
         <Checks j={x} u={u} unsure={profile.extra.unsure} blank={blank} staff={staff} onFit={staff ? undefined : onFit} />
         <ErrorLine error={error} />
         {told.length > 0 && (

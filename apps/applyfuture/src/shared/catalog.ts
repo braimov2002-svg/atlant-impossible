@@ -27,6 +27,8 @@ export interface Proof {
   src: number;
   /** The day a moderator compared it with that page. */
   at: string;
+  /** Said of another start than the one it is shown for, which has nothing of its own yet (`forTerm`): that other one. */
+  term?: string;
 }
 export interface Fact {
   proof: Proof;
@@ -265,7 +267,7 @@ export function mergeRows<K extends keyof Terms>(key: K, general: Terms[K], spec
 
 /**
  * Of facts that hold for one start only: those of this one. What the page has named only for other
- * starts comes from the last of these; it keeps its `term`, and nobody relies on it for this one.
+ * starts comes from the last of these; its proof names that start, and nobody relies on it for this one.
  */
 function forTerm<K extends 'needs' | 'routes' | 'fees' | 'grants' | 'docs'>(key: K, rows: Terms[K], term: string): Terms[K] {
   const list = rows as (Fact & Terms[K][number])[];
@@ -275,7 +277,7 @@ function forTerm<K extends 'needs' | 'routes' | 'fees' | 'grants' | 'docs'>(key:
   const known = new Set((here as unknown[]).map(of));
   const others = list.filter((x) => x.term && x.term !== term && (of(x) === null || !known.has(of(x))));
   const last = others.map((x) => x.term!).sort().at(-1);
-  return [...here, ...others.filter((x) => x.term === last).map((x) => (x.proof?.state === 'confirmed' ? { ...x, proof: { ...x.proof, state: 'outdated' } } : x))] as Terms[K];
+  return [...here, ...others.filter((x) => x.term === last).map((x) => (x.proof && x.proof.state !== 'unknown' ? { ...x, proof: { ...x.proof, state: 'outdated', term: last } } : x))] as Terms[K];
 }
 
 /** The programme as it is for one person: citizens of some countries have terms of their own, and so has a certain start. */
@@ -288,6 +290,11 @@ export function programFor(p: Program, citizenship: Country = '', term = ''): Pr
     grants: forTerm('grants', x.grants, term), docs: forTerm('docs', x.docs, term),
   };
 }
+
+/** Both name the same page, compared on the same day, for the same intake. */
+export const sameProof = (a?: Proof | null, b?: Proof | null) => !!a && !!b && a.state === b.state && a.src === b.src && a.at === b.at && a.term === b.term;
+/** What more than half of a list rests on: it can be said once for all of them. */
+export const commonProof = (list: (Proof | undefined)[]): Proof | null => list.find((a) => list.filter((b) => sameProof(a, b)).length * 2 > list.length) ?? null;
 
 type Has<K extends keyof Program> = Pick<Program, K>;
 export const needOf = <K extends RequirementKind>(p: Has<'needs'>, kind: K) => p.needs.find((n): n is Extract<Requirement, { kind: K }> => n.kind === kind);

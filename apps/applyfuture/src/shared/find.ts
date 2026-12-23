@@ -193,3 +193,8 @@ export function openQuestions(list: Found[]): { question: Question; count: numbe
 export const reasons = (j: Judged): Check[] =>
   j.checks.filter((c) => !c.soft && (c.state === 'met' || c.state === 'way') && ['language', 'grade', 'education', 'funds', 'exam', 'window'].includes(c.key) && c.why !== 'after_course');
 export const lacking = (j: Judged): Check[] => j.checks.filter((c) => !c.soft && c.state !== 'met' && c.state !== 'way');
+/** The intake before this one, where this person met all it asked for and only the next is still to be published; '' otherwise. */
+export function metBefore(j: Judged): string {
+  const open = lacking(j).filter((c) => c.key !== 'window');
+  return open.every((c) => c.why === 'last') ? (open.map((c) => c.proof!.term!).sort().at(-1) ?? '') : '';
+}

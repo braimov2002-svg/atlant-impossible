@@ -79,6 +79,11 @@ export const program = dict({
   contest: ['Tanlov', 'Конкурс', 'Contest'],
   women_yes: ['Faqat ayollar qabul qilinadi', 'Принимают только женщин', 'Admits women only'],
   women: ['Kimlarni qabul qiladi', 'Кого принимают', 'Who is admitted'],
+  before: [
+    "{next} qabuli talablari hali to'liq e'lon qilinmagan. «{term} qabuliniki» deb belgilanganlari o'zgarishi mumkin.",
+    'Требования набора {next} опубликованы ещё не полностью. То, что отмечено «для набора {term}», может измениться.',
+    'The requirements for {next} are not fully published yet. What is marked “for {term}” may change.',
+  ],
   terms_differ: [
     "{list} fuqarolari uchun shartlar boshqacha. Fuqaroligingizni yozsangiz, o'zingizga tegishlisini ko'rasiz.",
     'Для граждан этих стран условия другие: {list}. Укажите гражданство, и вы увидите свои.',
@@ -91,6 +96,7 @@ export const program = dict({
     'Список этой программы мы ещё не определили. Эти документы просят почти везде.',
     'We have not determined the list of this programme yet. These are asked for nearly everywhere.',
   ],
+  papers_rest: ['Qolgan hujjatlar:', 'Остальные документы:', 'The other documents:'],
   papers_have: ['{total}\u00a0ta hujjatdan {done}\u00a0tasi tayyor', 'Готово {done}\u00a0из {total}', '{done}\u00a0of {total}\u00a0are ready'],
   papers_upload: ['Hujjatlarni yuklash', 'Загрузить документы', 'Upload documents'],
   has: ['Sizda bor', 'У вас есть', 'You have it'],

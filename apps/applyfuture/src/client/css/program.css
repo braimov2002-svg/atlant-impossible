@@ -63,6 +63,7 @@
 .pg-grants li { padding: 12px 0; border-top: 1px solid var(--line); }
 .pg-grants li:last-child { padding-bottom: 0; }
 
+.pg-rest { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; }
 .pg-ready { display: grid; gap: 6px; max-width: 420px; }
 .pg-papers > li { display: flex; gap: 14px; padding: 14px 0; }
 .pg-papers > li + li { border-top: 1px solid var(--line); }

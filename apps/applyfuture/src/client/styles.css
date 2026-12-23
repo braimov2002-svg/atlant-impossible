@@ -47,7 +47,7 @@
   --head: 60px;
   --top: calc(var(--head) + env(safe-area-inset-top)); /* what stands over the page while it moves */
   --side: 264px;
-  --gap: clamp(16px, 4vw, 32px); /* page margins */
+  --gap: max(clamp(16px, 4vw, 32px), env(safe-area-inset-left), env(safe-area-inset-right)); /* page margins, beside the camera of a phone held sideways too */
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
@@ -74,6 +74,7 @@
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background: var(--paper); scroll-padding: calc(var(--top) + 16px) 0 calc(var(--bar) + env(safe-area-inset-bottom) + 16px); }
 /* The pages before signing in: another head and no bar at the bottom. */
 html:has(.public) { --bar: 0px; --top: calc(64px + env(safe-area-inset-top)); }
+@media (max-width: 1023px) { html:has(.public :where(.page-head)) { --top: calc(var(--head) + env(safe-area-inset-top)); } }
 body { margin: 0; font: 400 1rem/1.5 var(--text); color: var(--ink); background: var(--paper); overflow-wrap: break-word; text-wrap: pretty; }
 h1, h2, h3, h4, p, ul, ol, dl, dd, figure, fieldset, legend { margin: 0; padding: 0; border: 0; }
 ul, ol { list-style: none; }
@@ -164,6 +165,7 @@ b, strong { font-weight: 650; }
 /* --- surfaces ----------------------------------------------------------- */
 /* What lies on the page has its own ground; things inside that show "the ground" ask for --paper. */
 .panel { --paper: var(--card); padding: clamp(18px, 4vw, 28px); border: 1px solid var(--line); border-radius: var(--r-panel); background: var(--card); }
+.panel:where(.brand) { padding: clamp(22px, 5vw, 44px); }
 .panel.brand {
   background: var(--brand); color: var(--on-brand); border-color: transparent; --paper: var(--brand); --muted: var(--on-brand-2); --link: var(--on-brand); --focus: #ffffff; --line: var(--brand-2); --tint: var(--brand-2); --tint-2: #5b82e8;
   --path: #ffffff; --path-2: var(--brand-2); --bad: var(--on-brand); /* red words cannot be read here: an error is white, and its sign tells it apart */
@@ -175,7 +177,7 @@ b, strong { font-weight: 650; }
 .panel.warn { background: var(--warn-soft); border-color: transparent; }
 .panel.bad { background: var(--bad-soft); border-color: transparent; }
 .panel.bare { background: none; }
-.banner { display: flex; gap: 12px; padding: 14px 16px; border-radius: 14px; background: var(--info-soft); }
+.banner { display: flex; gap: 12px; padding: 14px 16px; border-radius: var(--r); background: var(--info-soft); }
 .banner > .icon { margin-top: 1px; color: var(--link); }
 .banner.ok { background: var(--ok-soft); } .banner.ok > .icon { color: var(--ok); }
 .banner.warn { background: var(--warn-soft); } .banner.warn > .icon { color: var(--warn); }
@@ -190,16 +192,15 @@ b, strong { font-weight: 650; }
 .row-main { flex: 1; min-width: 0; display: grid; gap: 2px; overflow-wrap: anywhere; }
 .row-title { font-weight: 650; line-height: 1.35; letter-spacing: -0.006em; }
 .row-sub { color: var(--muted); font-size: 0.9375rem; line-height: 1.4; }
-.row-top { align-self: flex-start; color: var(--link); }
+.row-top { align-self: flex-start; }
 a.row, button.row { border-radius: 8px; }
-.row > .icon:last-child { color: var(--muted); }
+.row > .icon, .row-top { color: var(--muted); }
 .facts { display: grid; gap: 0; }
 .facts > div { display: grid; grid-template-columns: minmax(120px, 2fr) 3fr; gap: 4px 16px; padding: 10px 0; }
 .facts > div + div { border-top: 1px solid var(--line); }
 .facts dt { color: var(--muted); }
 .facts dd { font-weight: 600; min-width: 0; }
 .facts dd small { font-weight: 400; color: var(--muted); font-size: 0.875rem; }
-.table-wrap { overflow-x: auto; }
 .table { width: 100%; border-collapse: collapse; font-size: 0.9375rem; }
 .table th { padding: 8px 12px 8px 0; text-align: left; font-weight: 600; color: var(--muted); font-size: 0.875rem; white-space: nowrap; }
 .table td { padding: 10px 12px 10px 0; border-top: 1px solid var(--line); vertical-align: middle; }
@@ -220,7 +221,7 @@ a.row, button.row { border-radius: 8px; }
 .verdict { display: inline-flex; align-items: center; gap: 10px; font-weight: 650; line-height: 1.25; }
 .verdict.big { gap: 14px; font-size: 1.25rem; letter-spacing: -0.01em; }
 /* The three answers to "can I get in?" as letters, the way a bus line has one: the same letter and colour on every screen. */
-.letter { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; font-size: 1rem; font-weight: 750; line-height: 1; background: var(--tint-2); color: var(--ink); }
+.letter { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; font-size: 1rem; font-weight: 700; line-height: 1; background: var(--tint-2); color: var(--ink); }
 .letter.big { width: 48px; height: 48px; border-radius: 13px; font-size: 1.625rem; }
 .letter.a { background: var(--ok); color: var(--paper); }
 .letter.b { background: var(--path); color: var(--paper); }
@@ -230,6 +231,8 @@ a.row, button.row { border-radius: 8px; }
 .meter { height: 8px; border-radius: 4px; background: var(--tint-2); overflow: hidden; }
 .meter > i { display: block; height: 100%; border-radius: 4px; background: var(--path); transition: width 0.3s; }
 .skeleton { height: 1em; border-radius: 6px; background: var(--tint-2); animation: breathe 1.4s ease-in-out infinite alternate; }
+.skeleton.pic { flex: none; width: 48px; height: 48px; border-radius: var(--r-tile); }
+.skeleton.box { display: block; height: 288px; border-radius: var(--r-panel); }
 @keyframes breathe { from { opacity: 0.45; } to { opacity: 1; } }
 
 /* What the official page asks for, point by point, and what to do next (ui/checks.tsx). */
@@ -357,17 +360,22 @@ select.input {
 .switch input:checked::before { translate: 20px 0; }
 
 /* --- tabs --------------------------------------------------------------- */
-.tabs { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid var(--line); margin-inline: calc(var(--gap) * -1); padding-inline: var(--gap); }
+/* The words begin with the column, what can be pressed 12px before it. */
+.tabs { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid var(--line); margin-inline: calc(var(--gap) * -1); padding-inline: calc(var(--gap) - 12px) var(--gap); }
 .tabs > * { position: relative; display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 12px; color: var(--muted); font-weight: 600; white-space: nowrap; text-decoration: none; }
-.tabs > :first-child { padding-left: 0; }
+.tabs > :focus-visible { outline-offset: -3px; }
 .tabs > [aria-current='page'], .tabs > [aria-selected='true'] { color: var(--link); font-weight: 650; }
 .tabs > [aria-current='page']::after, .tabs > [aria-selected='true']::after { content: ''; position: absolute; left: 12px; right: 12px; bottom: 0; height: 3px; border-radius: 3px 3px 0 0; background: var(--path); }
-.tabs > :first-child::after { left: 0 !important; }
 .tabs small { font-size: 0.875rem; font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; }
+/* On a computer all of them are in sight: with a mouse nobody finds out that a row goes on beyond the column. */
+@media (min-width: 1024px) {
+  .tabs { position: relative; flex-wrap: wrap; overflow: visible; margin-inline: -12px 0; padding-inline: 0; border: 0; }
+  .tabs::before { content: ''; position: absolute; inset: auto 0 0 12px; height: 1px; background: var(--line); }
+}
 
 /* --- things that float -------------------------------------------------- */
 dialog.sheet {
-  width: 100%; max-width: 100%; max-height: min(92dvh, 900px); margin: auto 0 0; padding: 0; border: 0; border-radius: 24px 24px 0 0; --paper: var(--card); background: var(--card); color: var(--ink); overflow: hidden;
+  width: 100%; max-width: 100%; max-height: min(92dvh, 900px); margin: auto 0 0; padding: 0; border: 0; border-radius: var(--r-panel) var(--r-panel) 0 0; --paper: var(--card); background: var(--card); color: var(--ink); overflow: hidden;
 }
 dialog.sheet[open] { display: flex; flex-direction: column; animation: rise 0.2s ease-out, settle 0.35s; }
 dialog.sheet::backdrop { background: var(--veil); }
@@ -377,6 +385,7 @@ dialog.sheet::backdrop { background: var(--veil); }
 .sheet-head { display: flex; align-items: center; gap: 8px; padding: 14px 8px 8px 20px; }
 .sheet-head h2 { flex: 1; min-width: 0; outline: 0; /* only the place where reading begins */ }
 .sheet-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 8px 20px 24px; }
+.sheet-body:empty { padding-block: 0 8px; } /* a question that needs no more words */
 .sheet-foot { display: flex; flex-direction: column-reverse; gap: 10px; padding: 12px 20px calc(16px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); }
 @media (min-width: 600px) {
   dialog.sheet { width: min(560px, calc(100vw - 48px)); margin: auto; border-radius: var(--r-panel); box-shadow: var(--lift); }
@@ -389,12 +398,12 @@ dialog.sheet::backdrop { background: var(--veil); }
 dialog.sheet > .toasts { top: calc(12px + env(safe-area-inset-top)); bottom: auto; /* the foot of the sheet has its buttons */ }
 /* Some pages have a bar with buttons at their foot as well: what we say stands above it. */
 @media (max-width: 1199.98px) { html:has(.pg-dock, .of-dock.on, .dk-judge:not(form)) :not(dialog) > .toasts { bottom: calc(var(--bar) + 92px + env(safe-area-inset-bottom)); } }
-.toast { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 4px 16px; border-radius: 12px; background: var(--ink); color: var(--paper); font-weight: 600; box-shadow: var(--lift); pointer-events: auto; animation: rise 0.2s ease-out; }
+.toast { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 4px 16px; border-radius: var(--r); background: var(--ink); color: var(--paper); font-weight: 600; box-shadow: var(--lift); pointer-events: auto; animation: rise 0.2s ease-out; }
 .toast > span { padding: 9px 0; }
-.toast button { margin-left: auto; min-height: 48px; padding: 0 6px; font-weight: 700; text-decoration: underline; }
+.toast button { flex: none; margin-left: auto; min-height: 48px; padding: 0 6px; font-weight: 700; text-decoration: underline; }
 .menu { position: relative; }
-.menu-list { position: absolute; z-index: 40; right: 0; top: calc(100% + 4px); min-width: 232px; padding: 6px; border-radius: 16px; --paper: var(--card); background: var(--card); border: 1px solid var(--line); box-shadow: var(--lift); }
-.menu-list > * { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 48px; padding: 6px 12px; border-radius: 10px; color: var(--ink); font-weight: 600; text-decoration: none; }
+.menu-list { position: absolute; z-index: 40; right: 0; top: calc(100% + 4px); min-width: 232px; padding: 6px; border-radius: var(--r); --paper: var(--card); background: var(--card); border: 1px solid var(--line); box-shadow: var(--lift); }
+.menu-list > * { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 48px; padding: 6px 12px; border-radius: 8px; color: var(--ink); font-weight: 600; text-decoration: none; }
 .menu-list > :focus-visible { background: var(--tint); }
 .menu-list > .bad { color: var(--bad); }
 
@@ -408,8 +417,17 @@ dialog.sheet > .toasts { top: calc(12px + env(safe-area-inset-top)); bottom: aut
 .page-head .back { margin-left: -12px; }
 /* The words of a button beside a title say enough: without its picture “Applications” has room for all its letters. */
 @media (max-width: 389px) { .page-head .btn { padding-inline: 12px; } .page-head .btn .icon { display: none; } }
+/* Only a round button may stand further out: its picture ends where the column does. */
+@media (max-width: 1023px) { .page-head > .btn:last-child { margin-right: 8px; } }
 /* It stays on top while the page moves: a long name must not take half the phone. */
 @media (max-width: 1023px) { .page-head h1 { display: -webkit-box; margin-block: -2px; padding-block: 2px; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; } }
+/* Two lines make the head no higher than one. A long name is all there until the page moves (ui/kit.tsx, folds). */
+@media (min-width: 22.01em) and (max-width: 1023px) {
+  .page-head > h1 { margin-block: -5px; }
+  .page-head.long:not(.low) > h1 { margin-block: 0; -webkit-line-clamp: none; }
+  .page-head.low { margin-bottom: calc(var(--whole) - var(--head) - env(safe-area-inset-top)); }
+}
+@media (max-width: 599px) { .page-head.long > h1 { font-size: min(1.0625rem, 7.5vw); line-height: 1.25; letter-spacing: -0.012em; } }
 .page-lead { color: var(--muted); max-width: 62ch; }
 .page-body { display: grid; gap: 28px; grid-template-columns: minmax(0, 1fr); padding-top: 10px; }
 .with-aside { display: grid; gap: 28px; grid-template-columns: minmax(0, 1fr); align-items: start; }
@@ -418,7 +436,7 @@ dialog.sheet > .toasts { top: calc(12px + env(safe-area-inset-top)); bottom: aut
 
 .nav { position: fixed; z-index: 30; left: 0; right: 0; bottom: 0; display: flex; height: calc(var(--bar) + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom); background: var(--card); border-top: 1px solid var(--line); }
 .nav-ring { position: absolute; z-index: 1; top: -1px; left: calc((100% / var(--n)) * (var(--i) + 0.5) - 16px); width: 32px; height: 3px; border-radius: 0 0 3px 3px; background: var(--path); transition: left 0.22s ease-out; }
-.nav-item { position: relative; flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; padding-top: 4px; color: var(--muted); text-decoration: none; font-size: 0.6875rem; font-weight: 550; line-height: 1.25; }
+.nav-item { position: relative; flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; padding-top: 4px; color: var(--muted); text-decoration: none; font-size: 0.6875rem; font-weight: 500; line-height: 1.25; }
 .nav-item > span:not(.count) { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .nav-item[aria-current='page'] { color: var(--link); font-weight: 650; }
 .nav-item .icon + .count { top: 6px; }
@@ -438,8 +456,8 @@ dialog.sheet > .toasts { top: calc(12px + env(safe-area-inset-top)); bottom: aut
   .page { max-width: 1240px; margin-inline: auto; padding: 0 clamp(28px, 4vw, 56px) 72px; }
   .page.narrow { max-width: 860px; }
   .page.full { max-width: none; }
-  .page-head { position: static; min-height: 0; margin: 0; padding: 32px 0 6px; background: none; }
-  .page-head h1 { font-size: 2rem; line-height: 1.15; letter-spacing: -0.028em; }
+  .page-head { position: static; min-height: 82px; margin: 0; padding: 28px 0 6px; background: none; }
+  .page-head h1 { font-size: 1.625rem; line-height: 1.2; letter-spacing: -0.024em; }
   .page-body { gap: 36px; padding-top: 16px; }
   .toasts { bottom: 24px; }
 }
@@ -448,17 +466,19 @@ dialog.sheet > .toasts { top: calc(12px + env(safe-area-inset-top)); bottom: aut
   .aside { position: sticky; top: calc(var(--top) + 24px); }
 }
 
-/* Before signing in. */
-.public-head { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 12px; min-height: 64px; padding: calc(8px + env(safe-area-inset-top)) var(--gap) 8px; background: var(--paper); }
-/* On a phone the head of the page itself stays on top: this one would lie under it, with «Sign in» out of reach. */
-@media (max-width: 1023px) { .public:has(.page-head) > .public-head { position: static; } }
+/* Before signing in. The head, every page and the foot stand in one column, however wide the window is. */
+.public { --col: max(var(--gap), (100% - 1240px) / 2); }
+@media (min-width: 1024px) { .public .page { max-width: none; padding-inline: var(--col); } }
+.public-head { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 12px; min-height: 64px; padding: calc(8px + env(safe-area-inset-top)) var(--col) 8px; background: var(--paper); }
+/* On a phone the head of the page itself stays on top: this one would lie under it, with «Sign in» out of reach. Both leave room for a camera; together they need it once. */
+@media (max-width: 1023px) { .public:has(.page-head) > .public-head { position: relative; z-index: 21; margin-bottom: calc(env(safe-area-inset-top) * -1); } }
 /* The name goes where there is no room for it: it falls onto a second line that nobody sees. */
 .public-head .logo-link { display: flex; align-items: center; min-height: 48px; }
 .public-head .logo { display: flex; flex-wrap: wrap; height: 36px; overflow: hidden; }
 .public-head .logo > span { line-height: 36px; }
 /* The foot does not stand high up first and jump down once the page has come. */
 .public > main:has(+ .public-foot) { min-height: calc(100vh - 64px); }
-.public-foot { margin-top: 64px; padding: 32px var(--gap) calc(32px + env(safe-area-inset-bottom)); background: var(--card); border-top: 1px solid var(--line); }
+.public-foot { margin-top: 64px; padding: 32px var(--col) calc(32px + env(safe-area-inset-bottom)); background: var(--card); border-top: 1px solid var(--line); }
 @media (max-width: 1023px) { .public-foot .cluster { row-gap: 0; } .public-foot .cluster > * { display: inline-flex; align-items: center; min-height: 48px; } }
 .langs { display: inline-flex; gap: 2px; }
 .langs button { min-width: 48px; min-height: 48px; padding: 0 8px; border-radius: 10px; font-weight: 600; color: var(--muted); text-align: center; }
@@ -483,7 +503,7 @@ dialog.sheet > .toasts { top: calc(12px + env(safe-area-inset-top)); bottom: aut
 /* --- papers ------------------------------------------------------------- */
 .doc-state { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: 0.9375rem; line-height: 1.3; }
 .doc-state.ok { color: var(--ok); } .doc-state.need { color: var(--link); } .doc-state.bad { color: var(--bad); } .doc-state.warn { color: var(--warn); } .doc-state.off { color: var(--muted); font-weight: 500; }
-.drop { display: grid; justify-items: center; gap: 14px; padding: 28px 18px; border: 2px dashed var(--edge); border-radius: 12px; text-align: center; }
+.drop { display: grid; justify-items: center; gap: 14px; padding: 28px 18px; border: 2px dashed var(--edge); border-radius: var(--r); text-align: center; }
 .drop.over { border-color: var(--path); background: var(--info-soft); }
 @media (pointer: coarse) { .drop { border: 0; padding: 4px 0; } }
 
@@ -499,8 +519,8 @@ dialog.sheet > .toasts { top: calc(12px + env(safe-area-inset-top)); bottom: aut
 .letter-body { overflow-wrap: anywhere; }
 
 /* --- a conversation ------------------------------------------------------ */
-.chat { display: flex; flex-direction: column; gap: 10px; height: calc(100dvh - var(--head) - var(--bar) - 28px - env(safe-area-inset-bottom)); min-height: 320px; }
-.chat-list { position: relative; /* holds the .sr words, or the page grows with them */ flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 6px; padding: 4px 2px; }
+.chat { display: flex; flex-direction: column; gap: 10px; height: calc(100dvh - var(--head) - var(--bar) - 28px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); min-height: 320px; }
+.chat-list { position: relative; /* holds the .sr words, or the page grows with them */ flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 6px; padding: 4px 0; }
 .chat-list > :first-child { margin-top: auto; }
 .chat-day { align-self: center; margin: 10px 0 4px; color: var(--muted); font-size: 0.875rem; font-weight: 600; }
 .chat-msg { align-self: flex-start; max-width: min(82%, 60ch); padding: 9px 14px 7px; border-radius: 4px 16px 16px 16px; background: var(--card); box-shadow: inset 0 0 0 1px var(--line); overflow-wrap: anywhere; }
@@ -514,7 +534,7 @@ dialog.sheet > .toasts { top: calc(12px + env(safe-area-inset-top)); bottom: aut
 .chat-send { width: 48px; height: 48px; background: var(--main); color: var(--on-main); }
 
 /* --- looking at a file -------------------------------------------------- */
-.view { display: grid; place-items: center; min-height: 200px; border-radius: 12px; background: var(--tint); overflow: hidden; }
+.view { display: grid; place-items: center; min-height: 200px; border-radius: var(--r); background: var(--tint); overflow: hidden; }
 .view img { max-width: 100%; max-height: 74dvh; object-fit: contain; }
 .view iframe { width: 100%; height: min(74dvh, 900px); border: 0; background: #fff; }
 .view-pdf, .view-wait { display: grid; justify-items: center; gap: 14px; padding: 32px 20px; text-align: center; }

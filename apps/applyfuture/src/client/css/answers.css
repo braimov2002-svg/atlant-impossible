@@ -21,10 +21,12 @@
 .an-main { display: grid; gap: 28px; grid-template-columns: minmax(0, 1fr); container-type: inline-size; }
 .an-form { display: grid; gap: 40px; grid-template-columns: minmax(0, 1fr); padding-top: 4px; }
 .an-form > .h1 { margin-bottom: -12px; }
+.an-form > .page-lead { margin-block: -20px -8px; }
 .an-onward { display: flex; flex-wrap: wrap; gap: 12px; padding-top: 24px; border-top: 1px solid var(--line); }
 .an-rest { display: grid; gap: 10px; }
 .an-rest li { padding-block: 6px; }
 .an-keep { display: grid; gap: 16px; justify-items: start; }
+@media (max-width: 599px) { .an-keep .btn.quiet { margin-left: -12px; } } /* its words begin where the column does */
 .an .pf-saved { font-size: 0.875rem; font-weight: 400; }
 .an-lost { display: flex; gap: 8px; color: var(--warn); font-weight: 600; }
 
@@ -53,8 +55,8 @@
 .an-panel { display: grid; gap: 14px; }
 .an-rows { display: grid; gap: 12px; }
 .an-rows > li { display: grid; grid-template-columns: 28px minmax(1.75rem, auto) minmax(0, 1fr); gap: 10px; align-items: center; line-height: 1.3; }
-.an-n { display: inline-block; font-size: 1.25rem; font-weight: 700; line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; animation: an-new 0.35s ease-out; }
-@keyframes an-new { from { opacity: 0; translate: 0 -5px; } }
+.an-n { display: inline-block; font-size: 1.25rem; font-weight: 700; line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; animation: an-new 0.3s ease-out; }
+@keyframes an-new { from { opacity: 0; translate: 0 0.4em; } } /* as on the first page */
 .an-three { display: flex; align-items: center; gap: clamp(10px, 3.4vw, 20px); }
 .an-three > li { position: relative; display: flex; align-items: center; gap: 6px; }
 

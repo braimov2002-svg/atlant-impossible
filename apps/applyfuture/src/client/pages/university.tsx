@@ -9,7 +9,7 @@ import { useApp, useFmt, useT } from '../context';
 import { program as words } from '../i18n/program';
 import { Star, useSaved } from '../places/saved';
 import { askAll } from '../program/answer';
-import { Identity, Out, proofsOf, Sources, useInstitution } from '../program/facts';
+import { Identity, Out, Outline, proofsOf, Sources, useInstitution } from '../program/facts';
 import { roundsOf } from '../program/dates';
 import { usePlace, type Here } from '../program/place';
 import { Report } from '../program/report';
@@ -32,7 +32,7 @@ function Institution({ slug }: { slug: string }) {
       {here.gone ? (
         <Empty icon="buildings" title={t('gone')} action={<Btn to="/study">{t('see_all')}</Btn>}>{t('gone_text')}</Empty>
       ) : (
-        <Show q={{ data: here.list && u, error: here.error, loading: !here.error, reload: here.reload }} lines={8}>{(one) => <One u={one} here={here} />}</Show>
+        <Show q={{ data: here.list && u, error: here.error, loading: !here.error, reload: here.reload }} wait={<Outline />}>{(one) => <One u={one} here={here} />}</Show>
       )}
     </Page>
   );
@@ -82,7 +82,7 @@ function Programmes({ u, list, blank, staff }: { u: CatalogUniversity; list: Fou
       <div className="stack g20">
         {!staff && (
           <div className="panel pg-invite">
-            <p><b>{t('blank_title_uni')}</b></p>
+            <p className="h3">{t('blank_title_uni')}</p>
             <p className="muted">{t('blank_text')}</p>
             <div><Btn to={askAll(`/u/${u.slug}`)}>{t('blank_btn')}</Btn></div>
           </div>

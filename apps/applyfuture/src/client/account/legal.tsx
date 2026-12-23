@@ -38,7 +38,7 @@ export function Legal({ title, answer, parts }: { title: string; answer: string;
   ];
   return (
     <Page
-      title={title} back={user ? (user.consent ? '/settings' : '/welcome') : undefined}
+      title={title} back={!user ? '/' : user.consent ? '/settings' : '/welcome'}
       aside={roomy && (
         <nav className="ac-contents" aria-label={t('contents')}>
           <h2 className="h3">{t('contents')}</h2>

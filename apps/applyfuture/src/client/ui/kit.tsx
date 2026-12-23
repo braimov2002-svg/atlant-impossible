@@ -137,21 +137,23 @@ export function Empty({ icon, title, children, action }: { icon: IconName; title
     </div>
   );
 }
-export function Skeleton({ lines = 3 }: { lines?: number }) {
+/** The outline of what is coming: lines of words, or `rows` of a list that begin with a picture. */
+export function Skeleton({ lines = 3, rows }: { lines?: number; rows?: number }) {
   const t = useT(common);
+  const words = (n: number, from = 0) => Array.from({ length: n }, (_, i) => [92, 70, 84, 58][(from + i) % 4]).map((w, i) => <span key={i} className="skeleton" style={{ width: `min(${w}%, ${w * (rows ? 4 : 7)}px)` }} />);
   return (
-    <div className="stack g12" role="status" aria-label={t('loading')}>
-      {Array.from({ length: lines }, (_, i) => <span key={i} className="skeleton" style={{ width: `${[92, 70, 84, 58][i % 4]}%` }} />)}
+    <div className={rows ? 'rows' : 'stack g12'} role="status" aria-label={t('loading')}>
+      {rows ? Array.from({ length: rows }, (_, i) => <div key={i} className="row"><span className="skeleton pic" /><span className="stack g8 grow">{words(2, i)}</span></div>) : words(lines)}
     </div>
   );
 }
-/** Loading, trouble or the content of useGet. What was loaded before stays on screen when a refresh fails. */
-export function Show<T>({ q, children, lines }: { q: Query<T>; children: (data: T) => ReactNode; lines?: number }) {
+/** Loading, trouble or the content of useGet. What was loaded before stays on screen when a refresh fails. `wait` is the outline of a page that is more than `lines` of words. */
+export function Show<T>({ q, children, lines, wait }: { q: Query<T>; children: (data: T) => ReactNode; lines?: number; wait?: ReactNode }) {
   const t = useT(common);
   const text = useErrorText();
   if (q.data !== undefined) return <>{children(q.data)}</>;
   if (q.error) return <Banner tone="bad" title={text(q.error)} action={<Btn kind="line" size="s" icon="arrow-clockwise" onClick={() => void q.reload()}>{t('retry')}</Btn>} />;
-  return <Skeleton lines={lines ?? 4} />;
+  return wait || <Skeleton lines={lines ?? 4} />;
 }
 
 // --- lists ---------------------------------------------------------------
@@ -396,6 +398,17 @@ export function Switch({ checked, onChange, label, hint, disabled }: { checked: 
 
 // --- the page ------------------------------------------------------------
 
+/** A long name is all there at the top of its page. While the page moves two lines of it stay, and nothing below jumps. */
+const folds = (head: HTMLElement | null) => {
+  if (!head) return;
+  const look = () => {
+    if (!head.classList.contains('low')) head.style.setProperty('--whole', `${head.getBoundingClientRect().height}px`);
+    head.classList.toggle('low', head.nextElementSibling!.getBoundingClientRect().top < 60);
+  };
+  window.addEventListener('scroll', look, { passive: true });
+  return () => window.removeEventListener('scroll', look);
+};
+
 /**
  * Every page inside the app. `title` is its only h1. On a phone the head stays on top
  * with «back»; on a computer it is a large heading.
@@ -416,9 +429,11 @@ export function Page({ title, back, actions, lead, width, aside, children }: {
   useEffect(() => {
     if (typeof title === 'string') document.title = `${title} — ApplyFuture`;
   }, [title]);
+  // More may not fit on the two lines that a phone has beside the buttons.
+  const long = typeof title === 'string' && title.length > 32;
   return (
     <div className={cx('page', width)}>
-      <header className="page-head">
+      <header ref={long ? folds : null} className={cx('page-head', long && 'long')}>
         {back && <span className="back"><IconBtn icon="arrow-left" label={t('back')} onClick={() => goBack(back)} /></span>}
         <h1>{title}</h1>
         {actions}

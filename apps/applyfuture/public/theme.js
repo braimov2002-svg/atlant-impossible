@@ -2,5 +2,7 @@
 (function () {
   var t = null;
   try { t = localStorage.getItem('apply_theme'); } catch (e) {}
-  if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+  if (t !== 'light' && t !== 'dark') return;
+  document.documentElement.dataset.theme = t;
+  document.querySelectorAll('meta[name=theme-color]').forEach(function (m, i) { m.media = (t === 'dark') === !!i ? 'all' : 'not all'; });
 })();

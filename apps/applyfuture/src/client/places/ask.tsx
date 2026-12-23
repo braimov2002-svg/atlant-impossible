@@ -39,7 +39,7 @@ export function Missing({ name }: { name: string }) {
   if ((sent !== null && same(sent)) || mine.data?.requests.some((r) => r.status === 'open' && same(r.name))) {
     return (
       <div className="rs-missing" role="status">
-        <h2 className="h1">{t('asked')}</h2>
+        <h2 className="h2">{t('asked')}</h2>
         <p className="lead">{t('asked_text', { q: name })}</p>
         <Btn kind="line" to="/requests">{t('my_requests')}</Btn>
       </div>

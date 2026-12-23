@@ -280,6 +280,8 @@ export function App() {
     write('apply_theme', x);
     if (x === 'auto') delete document.documentElement.dataset.theme;
     else document.documentElement.dataset.theme = x;
+    // The bar of the browser, light and dark in this order in index.html, follows the choice as well (public/theme.js).
+    document.querySelectorAll<HTMLMetaElement>('meta[name=theme-color]').forEach((m, i) => (m.media = x === 'auto' ? `(prefers-color-scheme: ${i ? 'dark' : 'light'})` : (x === 'dark') === !!i ? 'all' : 'not all'));
   }, []);
   const signOut = useCallback(async () => {
     try {
@@ -343,7 +345,7 @@ export function App() {
   else if (mine) {
     const View = mine.view;
     // The key makes /apps/1 and /apps/2 two pages, but keeps the queue open while its cases change.
-    body = <Guarded key={mine.path.startsWith('/staff/queue') ? 'queue' : path}><Suspense fallback={<div className="page"><Skeleton lines={5} /></div>}><View params={mine.params} /></Suspense></Guarded>;
+    body = <Guarded key={mine.path.startsWith('/staff/queue') ? 'queue' : path}><Suspense fallback={<div className="page"><div className="page-head" /><div className="page-body"><Skeleton lines={5} /></div></div>}><View params={mine.params} /></Suspense></Guarded>;
   } else if (!user && found.length) body = <Go to={`/login?next=${encodeURIComponent(full)}`} />;
   else if (user && found.length) body = <Go to={path === '/login' || path === '/register' ? nextOf(query, homeOf(user.role)) : homeOf(user.role)} />;
   else body = <Page title={t('page_missing')}><Empty icon="map-pin" title={t('page_missing_hint')} action={<Btn to={role ? homeOf(role) : '/'}>{t('go_home')}</Btn>} /></Page>;
@@ -384,7 +386,7 @@ class Guarded extends Component<{ children: ReactNode }, { error: unknown }> {
     if (!error) return this.props.children;
     return (
       <Ctx.Consumer>
-        {({ lang }) => <div className="page" style={{ paddingTop: 32 }}><Empty icon="warning-circle" title={errorText(isGone(error) ? new ApiError('network', 0) : error, lang)} action={<Btn icon="arrow-clockwise" onClick={() => location.reload()}>{translator<typeof common>(lang, common)('retry')}</Btn>} /></div>}
+        {({ lang }) => <div className="page" style={{ paddingTop: 32 }}><Empty icon={isGone(error) ? 'wifi-slash' : 'warning-circle'} title={errorText(isGone(error) ? new ApiError('network', 0) : error, lang)} action={<Btn icon="arrow-clockwise" onClick={() => location.reload()}>{translator<typeof common>(lang, common)('retry')}</Btn>} /></div>}
       </Ctx.Consumer>
     );
   }

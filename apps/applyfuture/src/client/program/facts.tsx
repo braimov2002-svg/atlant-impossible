@@ -7,7 +7,7 @@ import { program as words } from '../i18n/program';
 import { Link } from '../router';
 import { useSay } from '../say';
 import { Origin } from '../ui/checks';
-import { Facts, Flag, Fold, Icon, Tag } from '../ui/kit';
+import { Facts, Flag, Fold, Icon, Skeleton, Tag } from '../ui/kit';
 import { Tile } from '../ui/tile';
 import { Part, useNarrow } from './part';
 
@@ -30,11 +30,22 @@ export function Identity({ u, link }: { u: CatalogUniversity; link?: boolean }) 
         {link ? <Link className="pg-uni" to={`/u/${u.slug}`}>{u.name}</Link> : local && <p className="h3" lang="und">{local}</p>}
         <p>{kind(u)}</p>
         <p className="pg-where"><Flag country={u.country} />{u.city}, {f.country(u.country)}</p>
-        {u.demo && <p className="pg-demo"><Tag tone="warn">DEMO</Tag> <span className="small">{t('demo')}</span></p>}
+        {u.demo && <p className="pg-demo"><Tag>DEMO</Tag> <span className="small">{t('demo')}</span></p>}
       </div>
     </div>
   );
 }
+
+/** Both pages in outline, while they load. `panel`: the answer of a programme stands in a frame. */
+export const Outline = ({ panel }: { panel?: boolean }) => (
+  <div className="pg">
+    <Skeleton rows={1} />
+    <div className="pg-frame" aria-hidden="true">
+      <div className="pg-side">{panel ? <span className="skeleton box" /> : <Skeleton lines={5} />}</div>
+      <div className="pg-main"><Skeleton lines={9} /></div>
+    </div>
+  </div>
+);
 
 /** Who has recognised it, until when, and where that is written. */
 function Recognition({ u, today }: { u: University; today: string }) {
@@ -100,12 +111,13 @@ export function About({ u, p, today }: { u: CatalogUniversity; p: Program; today
   const institution = useInstitution(u, today);
   const notes = f.text(p.notes);
   const teach = p.teach.map((l) => f.teach(l)).join(', ');
+  const open = <span className="pg-open">{t('undetermined')}</span>;
   return (
     <Part id="programme" title={t('about')} brief={[f.level(p.level), teach, length(p.months)].filter(Boolean).join(', ')}>
       <Facts items={[
         [t('f_level'), f.level(p.level)],
-        [t('f_teach'), f.upper(teach) || t('undetermined')],
-        [t('f_length'), length(p.months) || t('undetermined')],
+        [t('f_teach'), f.upper(teach) || open],
+        [t('f_length'), length(p.months) || open],
         [t('f_fields'), inRow(p.fields.map((x) => f.field(x)))],
         [t('f_majors'), !!p.majors?.length && <Majors list={p.majors} />],
         ...institution,

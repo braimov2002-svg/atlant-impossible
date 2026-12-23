@@ -23,12 +23,12 @@ export function Langs() {
 
 interface Place { to: string; icon: IconName; label: keyof typeof common; count?: 'messages' | 'queue' | 'requests'; /** Not on the phone's bar, where only five fit. */ wide?: boolean; /** Only on the phone's bar. */ slim?: boolean; also?: string[] }
 const STUDENT: Place[] = [
-  { to: '/', icon: 'house', label: 'home' },
+  { to: '/', icon: 'house', label: 'home', also: ['/messages', '/notifications'] },
   // Of the five sections only this one is ready; the others join the menu when they are.
-  { to: '/study', icon: 'graduation-cap', label: 'study', also: ['/u'] },
+  { to: '/study', icon: 'graduation-cap', label: 'study', also: ['/u', '/requests'] },
   { to: '/apps', icon: 'paper-plane-tilt', label: 'apps' },
   { to: '/docs', icon: 'files', label: 'docs' },
-  { to: '/profile', icon: 'user-circle', label: 'profile' },
+  { to: '/profile', icon: 'user-circle', label: 'profile', also: ['/settings'] },
   { to: '/messages', icon: 'chat-circle-text', label: 'messages', count: 'messages', wide: true },
   { to: '/settings', icon: 'gear', label: 'settings', wide: true },
 ];
@@ -53,14 +53,14 @@ const ADMIN: Place[] = [
 ];
 const PLACES: Record<Role, Place[]> = { student: STUDENT, staff: STAFF, admin: ADMIN };
 
-/** Which place of the menu an address belongs to: the longest one that begins it. */
+/** Which place of the menu an address belongs to: the longest one that begins it, and of two alike the later, its own. */
 function here(places: Place[], path: string) {
   let best = -1;
   let long = -1;
   places.forEach((p, i) => {
     for (const x of [p.to, ...(p.also ?? [])]) {
       const fits = path === x || (x !== '/' && x !== '/staff' && path.startsWith(`${x}/`));
-      if (fits && x.length > long) [best, long] = [i, x.length];
+      if (fits && x.length >= long) [best, long] = [i, x.length];
     }
   });
   return best;

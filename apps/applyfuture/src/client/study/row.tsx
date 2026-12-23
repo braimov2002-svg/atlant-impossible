@@ -50,7 +50,7 @@ export function FoundRow({ f, plain, inside, end }: FoundRowProps) {
         {!inside && <span className="fr-where"><Flag country={u.country} />{u.city}, {fmt.country(u.country)}</span>}
       </div>
       <div className="fr-terms">
-        <b className="tab-num">{say.price(f.price)}</b>
+        {f.price ? <b className="tab-num">{say.price(f.price)}</b> : <span className="muted">{say.price(null)}</span>}
         {open && <span className={soon ? 'soon' : undefined}>{soon && <Icon name="clock-countdown" size={18} />}{fmt.upper(say.brief(open))}{days !== null && days <= 60 && `, ${fmt.inDays(days)}`}</span>}
       </div>
       <div className="fr-say">

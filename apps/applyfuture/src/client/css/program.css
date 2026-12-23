@@ -30,7 +30,7 @@
 .pg-quiet { display: grid; gap: 10px; justify-items: start; }
 .pg-next > .pg-quiet { margin-top: 4px; padding-top: 16px; border-top: 1px solid var(--line); }
 .pg-own { display: grid; gap: 8px; justify-items: start; margin-top: 6px; }
-.pg-under { display: grid; gap: 6px; justify-items: start; padding-inline: 2px; }
+.pg-under { display: grid; gap: 6px; justify-items: start; }
 .pg-under > .link { position: relative; }
 .pg-under > .link::after { content: ''; position: absolute; inset: -12px -6px; }
 
@@ -73,7 +73,7 @@
 .pg-usd { font-weight: 500; color: var(--muted); }
 .pg-old { color: var(--warn) !important; }
 .pg-open { color: var(--muted); font-weight: 500; }
-.pg-hint { padding: 12px 16px; border-radius: 14px; background: var(--tint); font-size: 0.9375rem; line-height: 1.5; }
+.pg-hint { padding: 12px 16px; border-radius: var(--r); background: var(--tint); font-size: 0.9375rem; line-height: 1.5; }
 .pg-notes { display: grid; gap: 4px; margin-top: 20px; }
 .pg-after { margin-top: 8px; }
 .pg-grants { display: grid; gap: 10px; margin-top: 8px; }
@@ -84,25 +84,25 @@
 .pg-ready { display: grid; gap: 6px; max-width: 420px; }
 .pg-papers > li { display: flex; gap: 14px; padding: 14px 0; }
 .pg-papers > li + li { border-top: 1px solid var(--line); }
-.pg-papers > li > .icon { flex: none; color: var(--path); }
+.pg-papers > li > .icon { flex: none; color: var(--muted); }
 .pg-paper { flex: 1; min-width: 0; display: grid; gap: 5px; line-height: 1.4; }
-.pg-part { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; }
+.pg-part { display: grid; gap: 2px; }
 .pg-part > .doc-state { min-height: 1.4rem; font-size: 0.875rem; }
 
 .pg-rounds { display: grid; gap: 28px; }
 .pg-rounds > li + li { padding-top: 24px; border-top: 1px solid var(--line); }
 
-.pg-shared { display: grid; border: 1px solid var(--line); border-radius: 16px; background: var(--card); }
+.pg-shared { display: grid; border: 1px solid var(--line); border-radius: var(--r-panel); background: var(--card); }
 .pg-shared > div { display: grid; gap: 10px; align-content: start; padding: 18px 20px; }
 .pg-shared > div + div { border-top: 1px solid var(--line); }
 .pg-shared ul { display: grid; gap: 10px; }
 .pg-shared li { display: flex; gap: 10px; line-height: 1.45; }
-.pg-shared li > .icon { flex: none; margin-top: 1px; color: var(--path); }
+.pg-shared li > .icon { flex: none; margin-top: 1px; color: var(--muted); }
 
 /* Not a requirement of the institution: it stands apart, in a frame of its own. */
 .pg-visa { display: grid; gap: 14px; }
 .pg-visa > h2 { display: flex; gap: 12px; }
-.pg-visa > h2 > .icon { flex: none; margin-top: 1px; color: var(--path); }
+.pg-visa > h2 > .icon { flex: none; margin-top: 1px; color: var(--muted); }
 .pg-visa > p { max-width: 68ch; }
 .pg-visa > .pg-hint { padding: 0; background: none; font-size: 1rem; }
 
@@ -125,6 +125,7 @@
 @container pg (min-width: 600px) {
   .pg-dock { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 20px; }
   .pg-dock > p { display: grid; gap: 1px; line-height: 1.35; }
+  .pg-part { grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 16px; }
   .pg-shared { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .pg-shared > div + div { border-top: 0; border-left: 1px solid var(--line); }
 }
@@ -137,12 +138,13 @@
   .pg-main { grid-area: 1 / 1; gap: 52px; }
   /* Taller than the window it scrolls by itself, and after its end the page goes on. */
   .pg-side { grid-area: 1 / 2; position: sticky; top: calc(var(--top) + 18px); max-height: calc(100dvh - var(--top) - 36px); margin: -6px; padding: 6px; overflow-y: auto; scrollbar-width: thin; }
+  .pg-side > .skeleton.box { height: 486px; }
   .pg-dock { display: none; }
   .pg-jump { position: sticky; z-index: 5; top: var(--top); margin-inline: 0; border-bottom: 1px solid var(--line); background: var(--paper); }
   .pg-jump > ul { gap: 14px; padding: 6px 0 0; }
   .pg-jump a { padding: 8px 0; border-radius: 0; background: none; color: var(--muted); font-size: 0.875rem; }
   .pg-jump a:hover { background: none; color: var(--ink); }
-  .pg-jump a[aria-current] { color: var(--ink); box-shadow: inset 0 -3px var(--path); }
+  .pg-jump a[aria-current] { color: var(--link); box-shadow: inset 0 -3px var(--path); }
   .pg-main > section { scroll-margin-top: 60px; }
 }
 @container pg (min-width: 1000px) {

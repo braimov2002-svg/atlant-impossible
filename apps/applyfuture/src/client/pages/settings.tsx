@@ -22,7 +22,7 @@ export default function Settings() {
   const { lang, setLang, theme, setTheme, online, signOut, versions } = useApp();
   const me = useMe();
   const t = useT(settings);
-  const slim = useMedia('(max-width: 899px)');
+  const slim = useMedia('(max-width: 1023px)');
   const [sheet, setSheet] = useState<'name' | 'password' | 'delete' | null>(null);
   const out = useAction();
   const take = useAction();
@@ -38,7 +38,7 @@ export default function Settings() {
   return (
     <Page title={t('settings')} back={slim ? (student ? '/profile' : '/staff/more') : undefined}>
       <div className="stack g12">
-        <p className="answer">{me.name}</p>
+        <p className="h1">{me.name}</p>
         <Address />
       </div>
       <div>

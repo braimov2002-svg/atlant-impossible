@@ -36,11 +36,10 @@ export default function Study() {
 function Loading() {
   const t = useT(study);
   return (
-    <div className="stack g28" role="status" aria-label={t('loading')}>
-      <span className="skeleton rs-load-answer" />
-      <span className="skeleton rs-load-letters" />
-      <div aria-hidden="true"><Skeleton lines={6} /></div>
-    </div>
+    <>
+      <div className="stack g20" role="status" aria-label={t('loading')}><span className="skeleton rs-load-answer" /><span className="skeleton rs-load-letters" /></div>
+      <div aria-hidden="true"><Skeleton rows={5} /></div>
+    </>
   );
 }
 
@@ -262,7 +261,7 @@ function Invite({ title, text }: { title: string; text: string }) {
   const { user } = useApp();
   return (
     <section className="panel rs-invite">
-      <h2 className="h1">{title}</h2>
+      <h2 className="h2">{title}</h2>
       <p>{text}</p>
       <Legend />
       <div className="cluster rs-start">

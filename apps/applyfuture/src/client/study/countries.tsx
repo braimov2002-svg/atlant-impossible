@@ -108,8 +108,8 @@ export function Soon({ countries, telling: { able, has, flip } }: { countries: C
             ) : <span className="rs-place"><Flag country={k.code} />{name}</span>}
           </li>
         ))}
-        {shown.length < list.length && <li><Btn kind="quiet" onClick={() => setAll(true)}>{t('show_all')}</Btn></li>}
       </ul>
+      {shown.length < list.length && <Btn kind="quiet" className="rs-rest" onClick={() => setAll(true)}>{t('show_all')}</Btn>}
     </Section>
   );
 }

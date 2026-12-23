@@ -1,9 +1,7 @@
 /* Documents: the page /docs, the upload sheet and the file viewer. */
 
 /* --- the answer ---------------------------------------------------------- */
-.pa-answer { container-type: inline-size; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; gap: 14px; padding: clamp(22px, 5vw, 44px); }
-/* Beside the list of a small laptop «17 документов» would be wider than the panel. */
-.pa-answer > .answer { font-size: min(clamp(2.75rem, 1.9rem + 4vw, 4.75rem), 20cqi); }
+.pa-answer { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; gap: 14px; }
 .pa-answer > .btn { margin-top: 10px; }
 .pa-progress { display: grid; gap: 6px; width: min(100%, 440px); font-weight: 600; }
 .pa-progress .st-dot { transition: background-color 0.3s, border-color 0.3s; }
@@ -29,7 +27,7 @@
 
 .pa-lines > * + *:not(.pa-part, :has(> .pa-part)) { border-top: 1px solid var(--line); }
 .pa-row { --press: 44px; position: relative; align-items: flex-start; gap: 12px; min-height: 0; }
-.pa-row > .icon:first-child { margin-top: calc((var(--press) - 26px) / 2); color: var(--link); }
+.pa-row > .icon:first-child { margin-top: calc((var(--press) - 26px) / 2); }
 .pa-row > .icon:last-child, .pa-row > .doc-state { align-self: center; }
 .pa-row > .row-main { align-content: center; min-height: var(--press); }
 .pa-part { padding-top: 0; }
@@ -53,7 +51,7 @@
 /* On a phone the last line touched would stay underlined. */
 @media (hover: hover) { .pa-row:has(.pa-whole):hover .row-title { text-decoration: underline; text-decoration-thickness: 0.08em; text-underline-offset: 0.18em; } }
 @media (max-width: 599px) {
-  .btn.pa-do { width: 44px; padding: 0; }
+  .btn.pa-do { width: 48px; padding: 0; }
   .pa-do > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .route.pa-line > li { padding-left: 36px; }
 }
@@ -66,7 +64,8 @@
 .pa-mine[aria-current] { background: var(--tint); }
 /* Stays beside the list and ends where the window does, over the empty space below the page too. */
 .pa-shelf { max-height: calc(100dvh - 86px); margin: 14px -12px -72px; padding: 0 12px 20px; overflow-y: auto; scrollbar-width: thin; }
-.pa-shelf h3 { margin-bottom: 4px; }
+.section-head + .pa-all { margin-top: 18px; }
+:is(.pa-shelf, .pa-all) h3 { margin-bottom: 4px; }
 
 /* --- who asks for it ------------------------------------------------------ */
 .pa-asked, .pa-original { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; align-items: start; }
@@ -91,7 +90,7 @@
 .pa-tools button { flex: 0 1 112px; display: grid; justify-items: center; align-content: start; gap: 4px; min-height: 56px; padding: 6px 2px; border-radius: 8px; font-size: 0.875rem; font-weight: 600; line-height: 1.2; text-align: center; }
 @media (hover: hover) { .pa-tools button:hover { background: var(--tint); } }
 .pa-tools button:disabled { opacity: 0.4; cursor: not-allowed; }
-.pa-file { flex-wrap: wrap; padding: 12px 14px; border-radius: 12px; background: var(--tint); overflow-wrap: anywhere; }
+.pa-file { flex-wrap: wrap; padding: 12px 14px; border-radius: var(--r); background: var(--tint); overflow-wrap: anywhere; }
 /* A name too long for one line beside the button gets the line to itself. */
 .pa-file > .row-main { flex-basis: 180px; }
 .pa-foot { display: grid; gap: 10px; width: 100%; }

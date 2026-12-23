@@ -146,7 +146,7 @@ export function Answer(p: AnswerProps) {
             </>
           )}
           <ul className="pg-terms">
-            <li><Icon name="coins" size={20} /><b>{say.price(x.price)}</b></li>
+            <li><Icon name="coins" size={20} />{x.price ? <b>{say.price(x.price)}</b> : say.price(null)}</li>
             <li><Icon name="calendar-blank" size={20} /><Until x={x} /></li>
             {x.intake && x.open && !first && <li><Icon name="graduation-cap" size={20} />{t('round', { term: f.term(x.intake.term) })}</li>}
           </ul>
@@ -157,7 +157,7 @@ export function Answer(p: AnswerProps) {
         </div>
         {told && !apps.length && (
           <div className="pg-next">
-            <h3 className="h3">{s('next_step')}</h3>
+            <h3 className="h2">{s('next_step')}</h3>
             <Steps j={x} u={x.university} onRead={toCondition} apply={<><span className="pg-own">{main}<ErrorLine error={start.error} /></span>{!first && note}</>} />
             {course && !first && <div className="pg-quiet"><Btn kind="line" size="s" to={course}>{t('course_btn')}</Btn></div>}
             {(!near || first) && start.can && (

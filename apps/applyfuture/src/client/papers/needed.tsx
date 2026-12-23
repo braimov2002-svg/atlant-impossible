@@ -219,7 +219,7 @@ function Line({ i, part, same, stop, apps, today, next, onUpload }: { i: Needed;
         {broken && i.doc_id && <Link className="link pa-see" to={doc(i.doc_id)}>{t('see_mine')}</Link>}
       </span>
       {wanted
-        ? <Btn kind={first ? 'main' : 'soft'} size="s" icon={broken ? 'swap' : 'upload-simple'} className={`pa-do pa-whole ${first ? 'pa-next' : ''}`} aria-label={`${name(i)}: ${t(broken ? 'replace' : 'upload')}`} onClick={() => onUpload(i)}>{t(broken ? 'replace' : 'upload')}</Btn>
+        ? <Btn kind="soft" size="s" icon={broken ? 'swap' : 'upload-simple'} className={`pa-do pa-whole ${first ? 'pa-next' : ''}`} aria-label={`${name(i)}: ${t(broken ? 'replace' : 'upload')}`} onClick={() => onUpload(i)}>{t(broken ? 'replace' : 'upload')}</Btn>
         : <DocState state={i.state} />}
     </div>
   );

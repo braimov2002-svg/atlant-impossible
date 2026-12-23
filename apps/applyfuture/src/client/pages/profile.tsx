@@ -17,14 +17,14 @@ import { nextPart, Saved, Sign, Strip, Trouble, useLeft } from '../profile/sign'
 import { go, Link, useRoute } from '../router';
 import { SECTIONS, type Section as Part } from '../sections';
 import { FoundList, FoundRow } from '../study/row';
-import { Btn, Estimate, IconBtn, Page, Section, Show } from '../ui/kit';
+import { Btn, Estimate, IconBtn, Page, Section, Show, Skeleton } from '../ui/kit';
 import { useMedia } from '../ui/media';
 import '../css/profile.css';
 
 export default function Profile({ params }: PageProps) {
   const q = useProfile();
   const wide = useMedia('(min-width: 1100px)'); // as in profile.css
-  const slim = useMedia('(max-width: 899px)');
+  const slim = useMedia('(max-width: 1023px)');
   const t = useT(profile);
   const name = useT(sections);
   const part = SECTIONS.find((s) => s === params.section);
@@ -34,7 +34,7 @@ export default function Profile({ params }: PageProps) {
   }, [lost]);
   return (
     <Page title={part && !wide ? name(part) : t('profile')} back={part && !wide ? '/profile' : undefined} actions={!part && slim && <IconBtn icon="gear" label={t('settings')} to="/settings" />}>
-      <Show q={q} lines={8}>{(info) => <DraftBox info={info}><Whole part={part} wide={wide} /></DraftBox>}</Show>
+      <Show q={q} lines={8} wait={(wide || !part) && <div className="pf-desk stack g24"><span className="skeleton box" /><Skeleton lines={8} /></div>}>{(info) => <DraftBox info={info}><Whole part={part} wide={wide} /></DraftBox>}</Show>
     </Page>
   );
 }

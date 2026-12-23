@@ -18,13 +18,14 @@ import { Arrived, readShared, type Came } from '../papers/shared';
 import { go, setQuery, useRoute } from '../router';
 import { useDocName, useNeeded } from '../ui/docs';
 import { Sheet } from '../ui/float';
-import { Banner, Btn, Icon, Page, Section, Show, Tabs } from '../ui/kit';
+import { Banner, Btn, Icon, Page, Section, Show, Skeleton, Tabs } from '../ui/kit';
 import { useMedia } from '../ui/media';
 import { UploadSheet, type UploadWhat } from '../ui/upload';
 import '../css/papers.css';
 
 export default function Docs() {
   const t = useT(papers);
+  const wide = useMedia('(min-width: 1200px)'); // as .with-aside in styles.css
   const needed = useNeeded();
   const apps = useGet<{ applications: AppRow[] }>('/applications');
   const docs = useGet<{ documents: DocInfo[] }>('/documents');
@@ -32,7 +33,11 @@ export default function Docs() {
   const all = [needed, apps, docs, profile];
   if (!needed.data || !apps.data || !docs.data || !profile.data) {
     const error = all.find((q) => q.error)?.error;
-    return <Page title={t('docs')}><Show q={{ data: undefined, error, loading: !error, reload: async () => void (await Promise.all(all.map((q) => q.reload()))) }} lines={8}>{() => null}</Show></Page>;
+    return (
+      <Page title={t('docs')} aside={wide && !error && <Skeleton rows={5} />}>
+        <Show q={{ data: undefined, error, loading: !error, reload: async () => void (await Promise.all(all.map((q) => q.reload()))) }} wait={<><span className="skeleton box" /><Skeleton rows={5} /></>}>{() => null}</Show>
+      </Page>
+    );
   }
   return <Papers needed={needed.data.needed} apps={apps.data.applications} docs={docs.data.documents} profile={profile.data.profile} reload={docs.reload} />;
 }

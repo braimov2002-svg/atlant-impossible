@@ -161,7 +161,7 @@ export const answers = dict({
   // 4. money
   q_budget: ["O'qish uchun yiliga qancha to'lay olasiz?", 'Сколько вы можете платить за учёбу в год?', 'How much can you pay for tuition a year?'],
   budget_hint: ["Yashash xarajati bunga kirmaydi.", 'Расходы на жизнь сюда не входят.', 'Living costs are not part of it.'],
-  budget_uzs: ["{usd} $ {day} kursi bo'yicha {sum} so'm atrofida.", '{usd} $ по курсу на {day} это около {sum} сумов.', '${usd} is about {sum} soums at the rate of {day}.'],
+  budget_uzs: ["{usd}\u00a0$ {day} kursi bo'yicha {sum}\u00a0so'm atrofida.", '{usd}\u00a0$ по курсу на\u00a0{day} это около {sum}\u00a0сумов.', '${usd} is about {sum} soums at the rate of {day}.'],
   q_grant: ['Grant kerakmi?', 'Нужен ли вам грант?', 'Do you need a grant?'],
   grant_must: ["Ha, grantsiz o'qiy olmayman", 'Да, без гранта учиться не смогу', "Yes, I can't study without one"],
   grant_nice: ["Bo'lsa yaxshi, lekin shart emas", 'Желательно, но не обязательно', 'It would help, but I can do without'],

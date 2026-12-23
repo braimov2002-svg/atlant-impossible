@@ -50,7 +50,7 @@ export function Mine({ docs, items, apps, today, openId, beside, onAdd }: {
       : <Empty icon="files" title={t('none')} action={add}>{t('none_text')}</Empty>;
   }
   return (
-    <div ref={box} className={`stack g24 ${beside ? 'pa-shelf' : ''}`}>
+    <div ref={box} className={`stack g24 ${beside ? 'pa-shelf' : 'pa-all'}`}>
       {groups.map((g) => {
         const list = docs.filter((d) => (GROUPS[g] as DocType[]).includes(d.type));
         return list.length > 0 && (

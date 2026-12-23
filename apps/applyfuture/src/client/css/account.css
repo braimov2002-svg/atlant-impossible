@@ -18,8 +18,8 @@
   .ac-main > .btn:not(.full), .ac-form > .btn:not(.full) { justify-self: start; }
 }
 @media (min-width: 1024px) {
-  .ac { grid-template-columns: clamp(440px, 40vw, 640px) minmax(0, 1fr); }
-  .ac-main { padding-inline: var(--gap) clamp(32px, 4vw, 64px); }
+  .ac { grid-template-columns: clamp(408px, 36vw, 528px) minmax(0, 1fr); padding-left: var(--col); }
+  .ac-main { padding-inline: 0 clamp(32px, 4vw, 64px); }
   .ac-brand { position: sticky; top: var(--ac-head); display: block; height: calc(100dvh - var(--ac-head)); overflow: hidden; background: var(--brand); color: var(--on-brand); }
   .ac-brand > p { position: relative; display: grid; padding: clamp(32px, 6vh, 72px) clamp(32px, 4vw, 72px); font-size: clamp(2.25rem, 4vw, 4rem); font-weight: 700; line-height: 1.08; letter-spacing: -0.035em; }
   .ac-brand > .summit { right: -4%; bottom: -9%; width: auto; height: min(82%, 62vw); }

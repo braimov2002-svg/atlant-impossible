@@ -52,6 +52,7 @@
 .pg-value { display: grid; gap: 3px; justify-items: start; }
 .pg-value > .origin, .pg-value .origin { font-weight: 400; }
 .pg-lines { display: grid; gap: 14px; }
+.pg-majors .fold-body { padding-top: 0; }
 .pg-usd { font-weight: 500; color: var(--muted); }
 .pg-old { color: var(--warn) !important; }
 .pg-open { color: var(--muted); font-weight: 500; }

@@ -159,15 +159,15 @@ Erased data may remain in technical copies of the database for up to 30 days. We
   p_rights: ['Sizning huquqlaringiz', 'Ваши права', 'Your rights'],
   p_rights_short: ["Istagan payt ko'rasiz, tuzatasiz yoki hammasini o'chirasiz", 'Вы можете в любой момент всё посмотреть, исправить или удалить', 'You can see, correct or erase everything at any time'],
   p_rights_text: [
-    `- Ko'rish: profil, hujjatlar, arizalar va yozishmalar ilovada doim ochiq, fayllarni yuklab olsa bo'ladi. Faqat xodimlarimiz ko'radigan izohlarni bizdan so'raysiz.
+    `- Ko'rish: profil, hujjatlar, arizalar va yozishmalar ilovada doim ochiq, sozlamalarda hammasini bitta fayl qilib yuklab olasiz. Faqat xodimlarimiz ko'radigan izohlarni bizdan so'raysiz.
 - Tuzatish: ma'lumotlarni profil va hujjatlar sahifasida o'zingiz o'zgartirasiz.
 - O'chirish: sozlamalarda butun hisobni o'chirasiz yoki bizdan shuni so'raysiz.
 - Rozilikni qaytarib olish: hisobni o'chiring yoki bizga yozing, ma'lumotlaringiz bilan ishlashni to'xtatamiz. Unda arizalaringizni davom ettira olmaymiz.`,
-    `- Посмотреть: профиль, документы, заявки и переписка всегда открыты вам в приложении, файлы можно скачать. О комментариях, которые видят только сотрудники, спросите нас.
+    `- Посмотреть: профиль, документы, заявки и переписка всегда открыты вам в приложении, а в настройках всё это можно скачать одним файлом. О комментариях, которые видят только сотрудники, спросите нас.
 - Исправить: данные вы меняете сами на страницах профиля и документов.
 - Удалить: удалите весь аккаунт в настройках или попросите об этом нас.
 - Отозвать согласие: удалите аккаунт или напишите нам, и мы прекратим работу с вашими данными. Продолжить ваши заявки мы тогда не сможем.`,
-    `- See: your profile, documents, applications and messages are always open to you in the app, and you can download the files. For the notes only our staff can see, ask us.
+    `- See: your profile, documents, applications and messages are always open to you in the app, and in the settings you can download all of it as one file. For the notes only our staff can see, ask us.
 - Correct: you change your details yourself on the profile and documents pages.
 - Erase: delete the whole account in the settings, or ask us to do it.
 - Withdraw consent: delete the account or write to us, and we stop working with your data. We cannot continue your applications then.`,

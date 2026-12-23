@@ -9,6 +9,16 @@ describe('typed text', () => {
     expect(text('  ab \n \u{1f600}\u{1f600} ', 4)).toBe('ab ');
     expect(longText('ab\u{1f600}', 3)).toBe('ab');
   });
+  it('has nothing in it that nobody sees, or that turns the words after it round', () => {
+    for (const sign of ['\0', '\x1b', '\x7f', '\u200b', '\u202a', '\u202e', '\u2060', '\u2063', '\u2066', '\u2069', '\ufeff']) {
+      expect(text(`Ali${sign}`), JSON.stringify(sign)).toBe('Ali');
+      expect(longText(`Ali${sign}\nVali`)).toBe('Ali\nVali');
+      // Somebody without a name would stand in our lists as an empty line.
+      expect(text(sign)).toBe('');
+    }
+    // What holds a family together, and Persian letters apart, stays.
+    expect(text('\u{1f468}\u200d\u{1f469}\u200d\u{1f467} می\u200cخواهم')).toBe('\u{1f468}\u200d\u{1f469}\u200d\u{1f467} می\u200cخواهم');
+  });
   it('keeps line breaks only where they mean something', () => {
     expect(text(' bir\n ikki  uch ')).toBe('bir ikki uch');
     expect(longText(' bir \r\n\r\n\r\n\r\n ikki  uch ')).toBe('bir \n\n ikki uch');

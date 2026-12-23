@@ -35,7 +35,7 @@
 
 /* --- a case -------------------------------------------------------------- */
 .dk-case { display: grid; gap: 28px; grid-template-columns: minmax(0, 1fr); container-type: inline-size; }
-.dk-head { display: grid; gap: 20px; }
+.dk-head { display: grid; gap: 20px; overflow-wrap: anywhere; }
 .dk-where { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 16px; align-items: start; }
 .dk-where > div { display: grid; gap: 4px; line-height: 1.35; }
 .dk-where > .mark { grid-column: 2; justify-self: start; }

@@ -42,6 +42,7 @@ export const program = dict({
   f_length: ['Davomiyligi', 'Длительность', 'Length'],
   f_fields: ['Soha', 'Направление', 'Field'],
   f_majors: ["Yo'nalishlar", 'Специальности', 'Subjects'],
+  majors_more: ['Yana {n}\u00a0tasi', 'Ещё {n}', '{n}\u00a0more'],
   years: ['{n} yil', '{n} {n:год|года|лет}', '{n} {n:year|years}'],
   years_half: ['{n} yil', '{n} года', '{n} years'],
   months: ['{n} oy', '{n} {n:месяц|месяца|месяцев}', '{n} {n:month|months}'],
@@ -209,6 +210,7 @@ export const program = dict({
     'Университет может обойтись без подтверждения языка, а для визы оно нужно.',
     'The university may do without proof of language. The visa does not.',
   ],
+  visa_more: ['Yana {n}\u00a0ta qoida', 'Ещё {n} {n:правило|правила|правил}', '{n} more {n:rule|rules}'],
   visa_none: [
     "Bu daraja uchun viza qoidalarini hali kiritmadik. Universitet so'ramasa ham, davlat bankdagi pul, til hujjati yoki suhbat talab qilishi mumkin.",
     'Правила визы для этого уровня мы ещё не внесли. Страна может потребовать деньги на счёте, подтверждение языка или собеседование, даже если университет этого не просит.',

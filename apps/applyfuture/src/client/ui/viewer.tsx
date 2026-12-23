@@ -14,6 +14,7 @@ const texts = dict({
   bigger: ['{name}: kattalashtirish', '{name}: увеличить', '{name}: enlarge'],
   smaller: ['{name}: kichraytirish', '{name}: уменьшить', '{name}: make smaller'],
   opening: ['Ochilmoqda: {n}%', 'Открываем: {n}%', 'Opening: {n}%'],
+  damaged: ["Rasm ochilmadi. Fayl buzilgan bo'lishi mumkin.", 'Изображение не открылось. Возможно, файл повреждён.', 'The picture does not open. The file may be damaged.'],
 });
 
 /** A picture that grows when it is pressed; the place that was pressed stays in the middle. */
@@ -40,6 +41,7 @@ export function FileView({ url, name, mime, size }: { /** '/documents/7/file' */
   /** `file`: all of it, as it came; `pages`: what is to be seen, unless a reader has to show it. */
   const [shown, show] = useState<{ file: string; pages: string[] | null } | null>(null);
   const [error, setError] = useState<unknown>(null);
+  const [damaged, setDamaged] = useState(false);
   const [way, setWay] = useState({ part: 0, waits: false });
   const pdf = mime === 'application/pdf';
   // Phones open a PDF in their own reader; there is no room for one inside the page.
@@ -55,6 +57,7 @@ export function FileView({ url, name, mime, size }: { /** '/documents/7/file' */
     const keep = (x: Blob) => (urls.push(URL.createObjectURL(x)), urls.at(-1)!);
     show(null);
     setError(null);
+    setDamaged(false);
     setWay({ part: 0, waits: false });
     (async () => {
       const whole = await download(url, (part, waits) => off.signal.aborted || setWay({ part, waits }), off.signal);
@@ -72,10 +75,11 @@ export function FileView({ url, name, mime, size }: { /** '/documents/7/file' */
     <div className="stack g12">
       <div className="view">
         {error ? <ErrorLine error={error} />
+          : damaged ? <p className="view-wait" role="alert">{t('damaged')}</p>
           : !read || (shown && !shown.pages && !reader) ? <div className="view-pdf"><Icon name="file-pdf" size={56} /><Btn kind="line" href={address}>{t('open')}</Btn></div>
           : !shown ? <div className="view-wait" role="status"><Spinner size={32} />{way.waits ? t('waiting') : way.part > 0 && way.part < 1 && t('opening', { n: Math.round(way.part * 100) })}</div>
           : !shown.pages ? <iframe src={`${shown.file}#navpanes=0&view=FitH`} title={said} />
-          : <Zoom key={shown.file} name={said}>{shown.pages.map((x) => <img key={x} src={x} alt="" />)}</Zoom>}
+          : <Zoom key={shown.file} name={said}>{shown.pages.map((x) => <img key={x} src={x} alt="" onError={() => setDamaged(true)} />)}</Zoom>}
       </div>
       <div className="split">
         <span className="small muted clip">{said}{size ? `, ${f.size(size)}` : ''}</span>

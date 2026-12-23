@@ -82,7 +82,7 @@ const open = (who: Who[], role: Role | null) => who.includes('all') || (role ? w
 /** A page of this site given in ?next=, never another address. */
 export const nextOf = (query: URLSearchParams, otherwise = '/') => {
   const next = query.get('next') ?? '';
-  return /^\/(?![/\\])/.test(next) ? next : otherwise;
+  return /^\/(?![/\\\s])/.test(next) ? next : otherwise;
 };
 
 // --- the app -------------------------------------------------------------

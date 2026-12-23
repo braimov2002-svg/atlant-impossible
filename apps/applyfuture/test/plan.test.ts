@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { appOf, keyOf, lineOf, planOf, soonest, type Known } from '../src/client/papers/plan';
+import { appOf, keyOf, lineOf, planOf, soonest, split, titleOf, type Known } from '../src/client/papers/plan';
 import type { DocNeed } from '../src/shared/catalog';
 import { matchNeeds, mergeItems, needsOf, placeOf } from '../src/shared/checklist';
 import type { DocType, TestKey } from '../src/shared/names';
@@ -36,6 +36,25 @@ function plan(asks: Asks[], docs: DocInfo[] = []) {
   return planOf({ needed, apps, docs, profile }, TODAY, new Map());
 }
 const names = (p: ReturnType<typeof plan>) => lineOf(p).map((i) => i.type);
+
+describe('what a paper of no usual kind is called', () => {
+  const long = 'Only if your parents are divorced, married again or not married, or if one of them has died or became a citizen: the paper that proves it.';
+  it.each([
+    ['The list of papers, ticked. On the form of the university.', 'The list of papers, ticked', 'On the form of the university.'],
+    ['Form 3', 'Form 3', ''],
+    // A long sentence would be a heading of many lines: what stands before its colon is the name.
+    ['Only for applicants whose family once held the citizenship: the record of all entries to the country since birth, not older than two months. Ask the office.',
+      'Only for applicants whose family once held the citizenship', 'The record of all entries to the country since birth, not older than two months. Ask the office.'],
+    // Neither is short, or what stands before the colon says nothing: then there is no name.
+    [long, '', long],
+    [`If you have them: ${'awards with proof, '.repeat(6)}and a letter.`, '', `If you have them: ${'awards with proof, '.repeat(6)}and a letter.`],
+  ])('%s', (note, name, rest) => expect(split(note)).toEqual([name, rest]));
+
+  it('gives its file a name in any case, no longer than the server keeps', () => {
+    expect(titleOf('Form 3. Signed.')).toBe('Form 3');
+    expect(titleOf(long)).toBe(long.slice(0, 120));
+  });
+});
 
 describe('the order in which papers are asked for', () => {
   it('puts each paper under the application that wants it first', () => {

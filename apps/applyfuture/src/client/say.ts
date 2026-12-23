@@ -38,6 +38,18 @@ export const askFor = (q: Question) => `/study/answers?${new URLSearchParams({ q
 const TELLING: Check['key'][] = ['language', 'grade', 'exam', 'funds', 'window', 'education'];
 const small = (s: string) => s[0].toLowerCase() + s.slice(1);
 
+/**
+ * A remark that has to say by itself what it is about, as its name and the rest: the first sentence names it or, where
+ * that is long, what stands before its colon. Without a name ('') only the whole of it tells.
+ */
+export function named(note: string): [name: string, rest: string] {
+  const text = note.trim();
+  const [, first, rest = ''] = /^(.+?)[.!](?:\s+(.+))?$/s.exec(text) ?? [text, text];
+  if (first.length <= 100) return [first, rest];
+  const [, head, more = ''] = /^([^:;]{34,100})[:;]\s+(.+)$/s.exec(text) ?? [];
+  return head ? [head, more.charAt(0).toUpperCase() + more.slice(1)] : ['', text];
+}
+
 export function makeSay(lang: Lang) {
   const t = translator<typeof judge & typeof common>(lang, judge, common);
   const f = makeFmt(lang);
@@ -90,7 +102,7 @@ export function makeSay(lang: Lang) {
       case 'work': return known ? t('n_work', { n: c.need! }) : t('n_work_unknown');
       case 'exam': return c.test ? t(any(c) ? 'w_any_score' : 'w_certificate', { x: wanted(c) }) : t('n_exam_unknown');
       case 'complete': return t('n_complete');
-      case 'other': return t('n_other');
+      case 'other': return named(f.text(c.note))[0] || t('n_other');
       case 'language': return c.route ? way(c) : t('n_language');
     }
   }

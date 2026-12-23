@@ -5,6 +5,7 @@ import { daysBetween } from '../../shared/dates';
 import { DOC_TYPES, uzText, type DocType } from '../../shared/names';
 import type { Profile } from '../../shared/profile';
 import type { AppRow, DocInfo, Needed, UniBrief } from '../../shared/types';
+import { named } from '../say';
 
 /** Where a paper stood when it was uploaded: it stays there, ticked, until the page is left. */
 export type Place = 'fix' | 'line' | 'later' | 'extra';
@@ -45,13 +46,10 @@ export const isMust = (i: Needed) => i.required && !i.later && !i.staff;
 /** Not here, or not good enough: one that nobody insists on too. */
 export const isWanted = (i: { state: ItemState }) => isOpen(i) || i.state === 'optional';
 
-/** The remark on «another document» says what it is: the first sentence is its name, the rest explains. */
-export function split(note: string): [name: string, rest: string] {
-  const m = /^(.+?)[.!](?:\s+(.+))?$/s.exec(note.trim());
-  return m ? [m[1], m[2] ?? ''] : [note.trim(), ''];
-}
+/** The remark on «another document» says what it is. */
+export const split = named;
 /** What its file is called; the server keeps 120 letters. */
-export const titleOf = (note: string) => uzText(split(note)[0]).slice(0, 120);
+export const titleOf = (note: string) => uzText(split(note)[0] || note.trim()).slice(0, 120);
 /** Tells one line of the list from another: each application has a paper once, but not all of them want the same letter, exam or language. */
 export const keyOf = (i: Needed) => `${i.key} ${i.for[0]?.from.id ?? ''}`;
 

@@ -7,7 +7,7 @@ import { program as words } from '../i18n/program';
 import { Link } from '../router';
 import { useSay } from '../say';
 import { Origin } from '../ui/checks';
-import { Facts, Flag, Icon, Section, Tag } from '../ui/kit';
+import { Facts, Flag, Fold, Icon, Section, Tag } from '../ui/kit';
 import { Tile } from '../ui/tile';
 
 /** "Private college" */
@@ -85,6 +85,13 @@ function useLength() {
 /** Names in one row: only the first begins with a capital, unless it is an abbreviation. */
 const inRow = (names: string[]) => names.map((x, i) => (i && /^\p{Lu}\p{Ll}/u.test(x) ? x[0].toLowerCase() + x.slice(1) : x)).join(', ');
 
+/** Many names are opened by a press. */
+function Majors({ list }: { list: string[] }) {
+  const t = useT(words);
+  if (list.length <= 8) return <>{list.join(', ')}</>;
+  return <span className="pg-majors">{list.slice(0, 5).join(', ')}<Fold title={t('majors_more', { n: list.length - 5 })}>{list.slice(5).join(', ')}</Fold></span>;
+}
+
 export function About({ u, p, today }: { u: CatalogUniversity; p: Program; today: string }) {
   const t = useT(words);
   const f = useFmt();
@@ -98,7 +105,7 @@ export function About({ u, p, today }: { u: CatalogUniversity; p: Program; today
         [t('f_teach'), f.upper(p.teach.map((l) => f.teach(l)).join(', ')) || t('undetermined')],
         [t('f_length'), length(p.months) || t('undetermined')],
         [t('f_fields'), inRow(p.fields.map((x) => f.field(x)))],
-        [t('f_majors'), p.majors?.join(', ')],
+        [t('f_majors'), !!p.majors?.length && <Majors list={p.majors} />],
         ...institution,
       ]} />
       {notes && <div className="pg-notes"><h3 className="h3">{t('notes')}</h3><p className="prose">{notes}</p></div>}

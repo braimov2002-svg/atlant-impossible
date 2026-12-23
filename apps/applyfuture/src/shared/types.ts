@@ -521,6 +521,15 @@ export interface AppDetail extends AppRow {
   /** Mailbox for this student's letters, when inbound mail is on. */
   inbox: string | null;
 }
+/** GET /auth/export: all we have of a student, for themselves (server/export.ts). The files are fetched one by one. */
+export interface Export {
+  profile: Profile;
+  documents: { id: number; name: string }[];
+  applications: { steps: { status: Status | null; note: string }[] }[];
+  letters: Omit<Letter, 'suggested' | 'handled'>[];
+  notifications: { title: string; text: string }[];
+  [part: string]: unknown;
+}
 /**
  * GET /applications/needed → { needed }: what the student's applications still ask for, each
  * paper once, with the applications it is for: all papers of the open ones (drafts and those

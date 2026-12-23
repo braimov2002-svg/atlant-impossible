@@ -19,15 +19,15 @@ app.get('/', async (c) => {
   const asked = c.req.query('student');
   if (staff && !asked) bad('required:student');
   const student = await needStudent(c, asked ? idOf(asked) : me.id);
-  const after = Number(c.req.query('after'));
+  const id = (k: string, other: number) => { const n = Number(c.req.query(k)); return n && Number.isSafeInteger(n) ? n : other; };
   const [list] = await db.batch([
     stmt(
       db,
       `SELECT * FROM (
          SELECT m.id, m.staff, w.name AS author, m.body, m.application_id, m.created_at, m.read_at IS NOT NULL AS read
-           FROM messages m LEFT JOIN users w ON w.id = m.author_id WHERE m.student_id = ? AND m.id > ? ORDER BY m.id DESC LIMIT 200
+           FROM messages m LEFT JOIN users w ON w.id = m.author_id WHERE m.student_id = ? AND m.id > ? AND m.id < ? ORDER BY m.id DESC LIMIT 200
        ) ORDER BY id`,
-      student.id, Number.isSafeInteger(after) ? after : 0,
+      student.id, id('after', 0), id('before', Number.MAX_SAFE_INTEGER),
     ),
     stmt(db, `UPDATE messages SET read_at = datetime('now') WHERE student_id = ? AND read_at IS NULL AND staff = ?`, student.id, staff ? 0 : 1),
     stmt(db, `UPDATE notifications SET read_at = datetime('now') WHERE user_id = ? AND kind = 'message' AND link = ? AND read_at IS NULL`, me.id, pageFor(staff, student.id)),

@@ -624,6 +624,7 @@ export const data = dict({
 
   // its general part
   i_about: ['Muassasa haqida', 'О заведении', 'About the institution'],
+  i_about_now: ["Saqlashingiz bilan talabalar buni ko'radi.", 'Студенты увидят это, как только вы сохраните.', 'Students see this as soon as you save it.'],
   i_published_at: ["Birinchi marta e'lon qilingan", 'Впервые опубликовано', 'First published'],
   i_file: ['Fayl', 'Файл', 'File'],
   i_file_text: [

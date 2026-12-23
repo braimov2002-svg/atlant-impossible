@@ -131,6 +131,10 @@ export const own = dict({
   number_q: ['Ariza raqami', 'Номер заявки', 'Application number'],
   number_hint: ["Universitet saytida yoki xatida bo'ladi. Unga yozganingizda shu raqamni ko'rsating.", 'Он есть на сайте или в письме университета. Указывайте его, когда пишете туда.', "It is on the university's site or in its email. Give it whenever you write to them."],
   sent_not: ["Aslida hali topshirmagan bo'lsangiz, bizga yozing: belgini olib tashlaymiz.", 'Если на самом деле вы ещё не подали заявку, напишите нам: мы снимем отметку.', 'If you have not submitted it after all, write to us and we will take this mark back.'],
+  back_btn: ['Hali topshirmaganman', 'Заявка ещё не подана', 'I have not submitted it yet'],
+  back_q: ['Ariza hali topshirilmaganmi?', 'Заявка ещё не подана?', 'Not submitted yet?'],
+  back_text: ["Belgi olib tashlanadi va ariza avvalgi holatiga qaytadi. Xodimlarimiz bundan xabar topadi, tarixda ham yozib qo'yiladi.", 'Мы снимем отметку, и заявка вернётся в прежнее состояние. Наши сотрудники узнают об этом, и в истории это останется.', 'We take the mark back, and the application returns to where it was. Our staff will be told, and the history keeps it.'],
+  back_yes: ['Belgini olib tashlash', 'Снять отметку', 'Take the mark back'],
 
   // --- the originals
   post_now: ['Endi bularning aslini pochta orqali yuboring: {docs}. Manzil rasmiy sahifada.', 'Теперь отправьте почтой оригиналы: {docs}. Адрес есть на официальной странице.', 'Now post the originals of these: {docs}. The address is on the official page.'],

@@ -670,6 +670,10 @@ it('what comes in for a student while they are being erased goes the next day, w
     ['messages WHERE student_id', (id) => insert('messages', { student_id: id, author_id: id, staff: 0, body: 'x' })],
     ['requests WHERE user_id', (id) => insert('requests', { user_id: id, name: 'x' })],
     ['reports WHERE user_id', (id) => insert('reports', { user_id: id, institution_id: uni, text: 'x' })],
+    [`applications WHERE status = 'draft' AND user_id`, (id) => insert('applications', { user_id: id, university_id: uni, program_code: 'late', uni: '{}', program: '{}' })],
+    ['push_subs WHERE user_id', (id) => insert('push_subs', { user_id: id, endpoint: `https://push.example/${id}` })],
+    ['favorites WHERE user_id', (id) => insert('favorites', { user_id: id, university_id: uni })],
+    ['country_watch WHERE user_id', (id) => insert('country_watch', { user_id: id, country: 'DE' })],
   ];
   for (const [i, [where, comes]] of late.entries()) {
     const id = await addUser({ email: `late${i}@example.com` });

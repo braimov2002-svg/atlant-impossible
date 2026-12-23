@@ -167,6 +167,39 @@ export default {
     await s.seesNot('Ariza raqamini qo‘shish');
   },
 
+  'a wrong «submitted» is taken back by the student alone, who then stands where they stood': async (t) => {
+    const BACK = 'Ariza hali topshirilmaganmi?';
+    const [s, m] = [await t.student({ profile: true }), await t.member()];
+    const a = await ready(t, s);
+    await s.open(`/apps/${a.id}`);
+    await s.press('Arizani topshirdim');
+    await inside(s, SENT, 'Arizani topshirdim');
+    await says(s, 'Universitetga topshirildi');
+    // Where they would add its number; and they may think better of it.
+    await s.press('Ariza raqamini qo‘shish');
+    await inside(s, 'Ariza raqami', 'Hali topshirmaganman');
+    await inside(s, BACK, 'Qolsin');
+    await dialog(s, BACK).waitFor({ state: 'detached' });
+    t.check((await one(s, a.id)).status === 'sent', 'taken back without a yes');
+    await s.press('Yana');
+    await s.press('Hali topshirmaganman');
+    await inside(s, BACK, 'Belgini olib tashlash');
+    await says(s, /^Arizani .+gacha topshiring/);
+    await s.sees('Hali topshirilmagan ekan');
+    // Our staff find it in the history, and nothing of it is theirs to do.
+    await m.open(`/staff/queue/${a.id}`);
+    await m.sees('Hali topshirilmagan ekan');
+    t.check((await one(m, a.id)).due === null, 'our staff have something to do');
+    // Once the university has answered there is no such way any more.
+    await mark(s, a.id, 'preparing', 'sent');
+    await mark(s, a.id, 'sent', 'review');
+    await s.open(`/apps/${a.id}`);
+    await says(s, 'Universitet ko‘rib chiqyapti');
+    await s.press('Yana');
+    await s.sees('Arizani bekor qilish');
+    await s.seesNot('Hali topshirmaganman');
+  },
+
   'on the good news the way up behind the words crosses none of them': async (t) => {
     const s = await t.student({ profile: true });
     const a = await apply(t, s);

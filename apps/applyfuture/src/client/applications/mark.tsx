@@ -42,8 +42,8 @@ export function useMark(a: AppDetail, onDone: (to: Mark) => Promise<void>) {
 }
 
 interface SheetProps { a: AppDetail; onClose: () => void; onDone: (to: Mark) => Promise<void> }
-export function TellSheet({ what, ...p }: SheetProps & { what: Tell }) {
-  if (what === 'sent') return <SentSheet {...p} />;
+export function TellSheet({ what, onBack, ...p }: SheetProps & { what: Tell; onBack: () => void }) {
+  if (what === 'sent') return <SentSheet {...p} onBack={onBack} />;
   if (what === 'mailed') return <PostedSheet {...p} />;
   return <AnswerSheet {...p} again={what === 'change'} />;
 }
@@ -83,7 +83,7 @@ function Form({ a, title, yes, dirty, busy, error, onClose, onSave, children }: 
 }
 
 /** «I have submitted it»: when, and under which number. Later the number can still be added, and the day be put right until something else has come. */
-function SentSheet({ a, onClose, onDone }: SheetProps) {
+function SentSheet({ a, onClose, onDone, onBack }: SheetProps & { onBack: () => void }) {
   const t = useWords()(a);
   const say = useErrorText();
   const { busy, error, mark } = useMark(a, onDone);
@@ -104,7 +104,7 @@ function SentSheet({ a, onClose, onDone }: SheetProps) {
         <>
           {dated && <DateField label={t('sent_day')} value={day} onChange={setDay} error={tried && wrong && say(new ApiError('invalid:day', 400))} />}
           <Input label={t('app_number')} hint={t(first ? 'sent_number_hint' : 'number_hint')} optional value={number} onChange={setNumber} maxLength={80} autoComplete="off" />
-          {first ? a.status !== 'preparing' && <p>{t('sent_unchecked')}</p> : dated && <p className="muted">{t('sent_not')}</p>}
+          {first ? a.status !== 'preparing' && <p>{t('sent_unchecked')}</p> : a.undo ? <div><button type="button" className="link" onClick={onBack}>{t('back_btn')}</button></div> : dated && <p className="muted">{t('sent_not')}</p>}
         </>
       )}
     </Form>

@@ -1,6 +1,7 @@
 // Which step comes next: what the university has said, or any other status.
-import { canMove, STATUSES, type Status } from '../../../shared/status';
+import { canMove, needsWhy, senderOf, STATUSES, type Status } from '../../../shared/status';
 import type { AppDetail } from '../../../shared/types';
+import { wasSent } from '../../applications/when';
 import { useT } from '../../context';
 import { desk } from '../../i18n/desk';
 import { Sheet } from '../../ui/float';
@@ -23,11 +24,11 @@ export function AnswerSheet({ a, onPick, onClose }: Props) {
   );
 }
 
-/** Those out of the usual order need a reason and are marked in the history. */
+/** Those that are not our step, or out of the usual order, need a reason, which stands in the history. */
 export function OtherSheet({ a, onPick, onClose }: Props) {
   const t = useT(desk);
   const all = (Object.keys(STATUSES) as Status[]).filter((s): s is Step => s !== 'draft' && s !== a.status);
-  const usual = all.filter((s) => canMove(a.status, s));
+  const usual = all.filter((s) => !needsWhy(a.status, s, senderOf(a.university.submit) === 'student', wasSent(a)));
   const list = (some: Step[]) => <Rows>{some.map((s) => <Row key={s} onClick={() => onPick(s)} title={<StatusMark status={s} />} />)}</Rows>;
   const now = <p className="cluster g8">{t('other_now')} <StatusMark status={a.status} /></p>;
   // What the student has marked is put right, whatever is right: there is no usual step for that.

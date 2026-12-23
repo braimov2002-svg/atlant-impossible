@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { lastWord } from '../src/client/ui/history';
-import { canMove, MARKS, marksFrom, senderOf, stations, STATUSES, TRANSITIONS, turnOf, type Status } from '../src/shared/status';
+import { beforeSent, canMove, MARKS, marksFrom, needsWhy, senderOf, stations, STATUSES, TRANSITIONS, turnOf, type Status } from '../src/shared/status';
 import type { AppDetail, AppEvent } from '../src/shared/types';
 
 const at = (status: Status, over = {}) =>
@@ -38,6 +38,31 @@ describe('statuses', () => {
     for (const s of ['fix', ...MARKS] as const) expect(marksFrom(s, true)).toEqual(MARKS);
     expect(marksFrom('review', false)).toEqual(MARKS);
     for (const s of ['enrolled', 'declined', 'withdrawn'] as const) expect(marksFrom(s, true)).toEqual([]);
+  });
+
+  it('a first «sent» leads back to where it came from, as long as nothing has happened since', () => {
+    const from = (...steps: (Status | [Status, number])[]) => beforeSent(steps.map((x) => (Array.isArray(x) ? { status: x[0], by: x[1] } : { status: x, by: 7 })), 7);
+    expect(from('sent')).toBe('draft');
+    expect(from('submitted', 'sent')).toBe('submitted');
+    expect(from('submitted', 'preparing', 'sent')).toBe('preparing');
+    expect(from('submitted', 'fix', 'sent')).toBe('fix');
+    expect(from('sent', 'draft', 'sent')).toBe('draft');
+    // Not when our staff have marked it, when it has gone on, or when it was there before.
+    expect(from('submitted', ['sent', 1])).toBeNull();
+    for (const s of ['mailed', 'review', 'fix', 'preparing'] as const) expect(from('submitted', 'sent', s)).toBeNull();
+    for (const s of ['mailed', 'review', 'fix'] as const) expect(from('submitted', 'sent', s, 'sent')).toBeNull();
+    expect(from()).toBeNull();
+  });
+
+  it('our staff say why, where only the student can know', () => {
+    for (const own of [true, false]) {
+      expect(needsWhy('submitted', 'preparing', own, false)).toBe(false);
+      expect(needsWhy('fix', 'preparing', own, false)).toBe(false);
+      expect(needsWhy('sent', 'preparing', own, true)).toBe(true);
+      expect(needsWhy('submitted', 'sent', own, false)).toBe(own);
+      expect(needsWhy('preparing', 'withdrawn', own, false)).toBe(own);
+      for (const to of ['review', 'accepted'] as const) expect(needsWhy('sent', to, own, true)).toBe(own);
+    }
   });
 
   it('shows the way and where we are', () => {
@@ -161,6 +186,15 @@ describe('statuses', () => {
     expect(word(['submitted', ''], ['fix', 'Familiya'], ['fix', ''])).toMatchObject({ id: 2, note: 'Familiya' });
     expect(word(['submitted', ''], ['fix', 'Xira', { doc: 'passport' }], ['fix', 'Rasm foni'])).toMatchObject({ doc: null, note: 'Rasm foni' });
     expect(word(['submitted', ''], ['fix', 'Xira', { doc: 'passport' }])).toMatchObject({ doc: 'passport', note: 'Xira' });
+  });
+
+  it('a «sent» the student has taken back does not hide what was asked for either', () => {
+    const [us, them] = [{ by: { id: 1, name: 'Xodim' } }, { by: { id: 7, name: 'Malika' } }];
+    const word = (...steps: [Status, string, Partial<AppEvent>][]) =>
+      lastWord({ status: 'fix', items: [], events: steps.map(([status, note, over], id) => ({ id, kind: 'status', status, note, doc: null, unusual: false, ...over })) } as unknown as AppDetail);
+    expect(word(['submitted', '', them], ['fix', 'Rasm', us], ['sent', '', them], ['fix', '', { ...them, unusual: true }])).toMatchObject({ id: 1, note: 'Rasm' });
+    // What the university asks for later is another matter.
+    expect(word(['fix', 'Rasm', us], ['sent', '', them], ['fix', 'Bank', them])).toMatchObject({ id: 2, note: 'Bank' });
   });
 
   it('a withdrawn application stops where it was', () => {

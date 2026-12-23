@@ -8,7 +8,7 @@ import type { DocType } from '../shared/names';
 import { ownParams } from '../shared/notify';
 import { changedFields, cleanProfile, missingFor, type Profile } from '../shared/profile';
 import { aimFor, closeOf, intakeOf, isOpen, isSure, openIntakes, outBy, readyFrom, sendByOf, type Rounds, type Rules } from '../shared/rounds';
-import { isFinal, marksFrom, senderOf, stations, turnOf, type Status } from '../shared/status';
+import { beforeSent, isFinal, marksFrom, senderOf, stations, turnOf, type Status } from '../shared/status';
 import type { AppDetail, AppEvent, AppRow, Needed, SendBlock, UniBrief } from '../shared/types';
 import type { ApplicationDb } from './access';
 import { openText, sealText } from './crypto';
@@ -126,7 +126,7 @@ async function load(env: Bindings, me: Pick<User, 'id' | 'role'>, where: string,
       db, apps.filter((a) => !OPEN.includes(a.status)).map((a) => a.id),
       (m) => `SELECT ad.application_id, ad.key, ${DOC} FROM application_docs ad JOIN documents d ON d.id = ad.document_id WHERE ad.replaced_at IS NULL AND ad.application_id IN (${m}) ORDER BY d.id`,
     ),
-    byIds<{ application_id: number; status: Status; at: string }>(db, ids, (m) => `SELECT application_id, status, max(created_at) AS at FROM events WHERE kind = 'status' AND application_id IN (${m}) GROUP BY application_id, status`),
+    byIds<{ application_id: number; status: Status; at: string }>(db, ids, (m) => `SELECT application_id, status, max(created_at) AS at FROM events WHERE kind = 'status' AND (unusual = 0 OR note != '') AND application_id IN (${m}) GROUP BY application_id, status`),
   ]);
 
   const mine = groupBy(current, (d) => d.user_id);
@@ -281,6 +281,7 @@ export async function appDetail(env: Bindings, me: User, id: number): Promise<{ 
     apply: { url: program.apply_url || (x.app.website ?? ''), fee: applicationFee({ fees: program.fees ?? [] }), originals },
     // Without originals to post there is nothing to say about the post.
     marks: own ? marksFrom(app.status, !!app.sent_at).filter((m) => m !== 'mailed' || originals || app.status === m) : [],
+    undo: own ? beforeSent(events.filter((e) => e.kind === 'status').map((e) => ({ status: e.status, by: e.user_id })), app.user_id) : null,
     post: app.courier || app.tracking ? { courier: app.courier, tracking: app.tracking } : null,
     interview_place: app.interview_place,
     events: events
@@ -477,6 +478,19 @@ export function docReplaced(db: D1Database, oldId: number, newId: number): D1Pre
       newId, oldId,
     ),
   ];
+}
+
+/** «Sent» taken back: so are the versions of its papers that have come since, which the university was not to get. */
+export async function caughtUp(db: D1Database, id: number): Promise<D1PreparedStatement[]> {
+  const since = await all<{ old: number; now: number }>(
+    db,
+    `WITH RECURSIVE v(old, id, next) AS (
+       SELECT d.id, d.id, d.replaced_by FROM application_docs x JOIN documents d ON d.id = x.document_id WHERE x.application_id = ? AND x.replaced_at IS NULL
+       UNION ALL SELECT v.old, d.id, d.replaced_by FROM v JOIN documents d ON d.id = v.next)
+     SELECT DISTINCT old, id AS now FROM v WHERE next IS NULL AND id != old`,
+    id,
+  );
+  return since.flatMap((v) => docReplaced(db, v.old, v.now));
 }
 
 /**

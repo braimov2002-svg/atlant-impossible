@@ -71,6 +71,23 @@ export function marksFrom(s: Status, sent: boolean): readonly Mark[] {
   return sent || !['draft', 'submitted', 'fix', 'preparing'].includes(s) ? MARKS : ['sent'];
 }
 
+/**
+ * Where a first «sent» of the student's own came from, while nothing has happened since: a wrong one goes back there. Not
+ * always to «preparing»: what we have never checked would count as checked. `steps`: its statuses, the oldest first.
+ */
+export function beforeSent(steps: { status: Status | null; by: number | null }[], student: number): Status | null {
+  const now = steps.at(-1);
+  if (now?.status !== 'sent' || now.by !== student) return null;
+  const old = steps.slice(0, -1).map((s) => s.status ?? 'draft');
+  // The university asks for something more only once it has been sent.
+  const from = old.filter((s) => s !== 'fix').at(-1) ?? 'draft';
+  return from === 'draft' || from === 'submitted' || from === 'preparing' ? old.at(-1) ?? 'draft' : null;
+}
+
+/** Our staff say why: with a step out of the order, and where only the student can know it, who submits it and gets the answers. */
+export const needsWhy = (from: Status, to: Status, own: boolean, sent: boolean) =>
+  !canMove(from, to) || (own && to !== 'fix' && (sent || from === 'preparing' || (MARKS as readonly Status[]).includes(to)));
+
 // --- the line with its stations ------------------------------------------
 
 /** `preparing` is a station only where the student submits it; a partner gets it from us as part of our work. */

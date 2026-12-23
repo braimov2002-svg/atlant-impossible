@@ -210,7 +210,7 @@ export const phoneApp: MiddlewareHandler<Env> = async (c, next) => {
   }
   await next();
   c.res.headers.set('access-control-allow-origin', origin);
-  c.res.headers.set('access-control-expose-headers', 'content-range, content-disposition');
+  c.res.headers.set('access-control-expose-headers', 'content-range, content-disposition, date');
   c.res.headers.append('vary', 'origin');
 };
 

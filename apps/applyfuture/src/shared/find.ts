@@ -2,7 +2,7 @@
 // see of it. Nobody comes back with nothing: where a and b are empty it says which filter keeps how
 // many programmes away, and what one certificate would open.
 import { applicationFee, isSolid, type Program, type RouteKind } from './catalog.ts';
-import { daysBetween, todayIn } from './dates.ts';
+import { daysBetween, moment, todayIn } from './dates.ts';
 import { effortOf, judgeAll, type Check, type Group, type Judged } from './judge.ts';
 import { FIELDS, TESTS, type Country, type DocType, type Field, type Level, type TeachLang, type TestKey } from './names.ts';
 import type { Profile, Question } from './profile.ts';
@@ -27,7 +27,7 @@ export interface Found extends Judged {
 }
 
 /** `here`: the papers this person has given us already. */
-export function findAll(c: Pick<Catalog, 'universities' | 'countries' | 'rates' | 'rules'>, profile: Profile, now = new Date(), here?: DocType[]): Found[] {
+export function findAll(c: Pick<Catalog, 'universities' | 'countries' | 'rates' | 'rules'>, profile: Profile, now = moment(), here?: DocType[]): Found[] {
   const zones = new Map(c.countries.map((k) => [k.code, todayIn(k.zone, now)]));
   return c.universities.flatMap((university) => {
     const today = zones.get(university.country) ?? todayIn('Asia/Tashkent', now);

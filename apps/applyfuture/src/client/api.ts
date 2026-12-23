@@ -1,4 +1,5 @@
 // Everything the screens know about the server's answers and its errors. Files: files.ts.
+import { setClock } from '../shared/dates';
 import { address, credentials, keepKey, phone } from './phone';
 
 export class ApiError extends Error {
@@ -55,6 +56,8 @@ export async function api<T = any>(method: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'D
     throw new ApiError('network', 0);
   }
   if (res.ok && isPage(res.headers.get('content-type'))) throw new ApiError('network', 0);
+  const at = Date.parse(res.headers.get('date') ?? '');
+  if (at) setClock(at - Date.now());
   const data = (await res.json().catch(() => {
     // Cut off on the way: what was to be read is as good as not there; what was to be done is done.
     if (res.ok && method === 'GET') throw new ApiError('network', 0);

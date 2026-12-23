@@ -70,6 +70,8 @@ const journey = async (t) => {
     await sheet(s).getByRole('button', { name: 'Yuklash', exact: true }).waitFor();
     for (const ask of await sheet(s).locator('select:visible').all()) if (!(await ask.inputValue())) await ask.selectOption({ index: 1 });
     await inSheet(s, 'Yuklash');
+    // The page behind has its new number first, then the sheet goes.
+    await sheet(s).waitFor({ state: 'detached' });
     await s.page.waitForFunction((n) => !new RegExp(`Yana ${n}\\s`).test(document.querySelector('.answer')?.innerText ?? ''), left);
   }
 

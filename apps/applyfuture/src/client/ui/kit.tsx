@@ -396,6 +396,17 @@ export function Switch({ checked, onChange, label, hint, disabled }: { checked: 
 
 // --- the page ------------------------------------------------------------
 
+/** A long name is all there at the top of its page. While the page moves two lines of it stay, and nothing below jumps. */
+const folds = (head: HTMLElement | null) => {
+  if (!head) return;
+  const look = () => {
+    if (!head.classList.contains('low')) head.style.setProperty('--whole', `${head.getBoundingClientRect().height}px`);
+    head.classList.toggle('low', head.nextElementSibling!.getBoundingClientRect().top < 60);
+  };
+  window.addEventListener('scroll', look, { passive: true });
+  return () => window.removeEventListener('scroll', look);
+};
+
 /**
  * Every page inside the app. `title` is its only h1. On a phone the head stays on top
  * with «back»; on a computer it is a large heading.
@@ -416,9 +427,11 @@ export function Page({ title, back, actions, lead, width, aside, children }: {
   useEffect(() => {
     if (typeof title === 'string') document.title = `${title} — ApplyFuture`;
   }, [title]);
+  // More may not fit on the two lines that a phone has beside the buttons.
+  const long = typeof title === 'string' && title.length > 32;
   return (
     <div className={cx('page', width)}>
-      <header className="page-head">
+      <header ref={long ? folds : null} className={cx('page-head', long && 'long')}>
         {back && <span className="back"><IconBtn icon="arrow-left" label={t('back')} onClick={() => goBack(back)} /></span>}
         <h1>{title}</h1>
         {actions}

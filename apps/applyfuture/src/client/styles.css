@@ -74,6 +74,7 @@
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background: var(--paper); scroll-padding: calc(var(--top) + 16px) 0 calc(var(--bar) + env(safe-area-inset-bottom) + 16px); }
 /* The pages before signing in: another head and no bar at the bottom. */
 html:has(.public) { --bar: 0px; --top: calc(64px + env(safe-area-inset-top)); }
+@media (max-width: 1023px) { html:has(.public :where(.page-head)) { --top: calc(var(--head) + env(safe-area-inset-top)); } }
 body { margin: 0; font: 400 1rem/1.5 var(--text); color: var(--ink); background: var(--paper); overflow-wrap: break-word; text-wrap: pretty; }
 h1, h2, h3, h4, p, ul, ol, dl, dd, figure, fieldset, legend { margin: 0; padding: 0; border: 0; }
 ul, ol { list-style: none; }
@@ -420,6 +421,13 @@ dialog.sheet > .toasts { top: calc(12px + env(safe-area-inset-top)); bottom: aut
 @media (max-width: 1023px) { .page-head > .btn:last-child { margin-right: 8px; } }
 /* It stays on top while the page moves: a long name must not take half the phone. */
 @media (max-width: 1023px) { .page-head h1 { display: -webkit-box; margin-block: -2px; padding-block: 2px; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; } }
+/* Two lines make the head no higher than one. A long name is all there until the page moves (ui/kit.tsx, folds). */
+@media (min-width: 22.01em) and (max-width: 1023px) {
+  .page-head > h1 { margin-block: -5px; }
+  .page-head.long:not(.low) > h1 { margin-block: 0; -webkit-line-clamp: none; }
+  .page-head.low { margin-bottom: calc(var(--whole) - var(--head) - env(safe-area-inset-top)); }
+}
+@media (min-width: 22.01em) and (max-width: 599px) { .page-head.long > h1 { font-size: 1.0625rem; line-height: 1.25; letter-spacing: -0.012em; } }
 .page-lead { color: var(--muted); max-width: 62ch; }
 .page-body { display: grid; gap: 28px; grid-template-columns: minmax(0, 1fr); padding-top: 10px; }
 .with-aside { display: grid; gap: 28px; grid-template-columns: minmax(0, 1fr); align-items: start; }

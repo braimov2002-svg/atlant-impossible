@@ -514,6 +514,10 @@ describe('one student', () => {
     // An open page reads itself anew: one look, one line.
     await staff.c('GET', `/staff/students/${s.id}`);
     expect(await logs()).toEqual([{ user_id: staff.id, student_id: s.id, action: 'profile', ref: '' }]);
+    // Their application says as much about them; the student leaves no line.
+    await admin.c('GET', `/applications/${id}`);
+    await s.c('GET', `/applications/${id}`);
+    expect((await logs()).map((l) => [l.user_id, l.action])).toEqual([[staff.id, 'profile'], [admin.id, 'profile']]);
   });
 
   it('of somebody else does not exist: nothing is shown, changed or logged', async () => {

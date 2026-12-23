@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { tashkentToday } from '../../../shared/dates';
 import { DOC_TYPES, type DocType } from '../../../shared/names';
 import { noticeText, ownParams } from '../../../shared/notify';
-import { canMove, senderOf } from '../../../shared/status';
+import { canMove, needsWhy, senderOf } from '../../../shared/status';
 import type { AppDetail, Letter, StatusChange, StudentDetail } from '../../../shared/types';
 import { api, ApiError, unsure } from '../../api';
 import { msOf, wasSent } from '../../applications/when';
@@ -45,7 +45,7 @@ export function StepSheet({ a, who, to, letter, onClose }: { a: AppDetail; who: 
   const told = to === 'fix' || to === 'rejected';
   const theirs = isTheirs(a);
   /** The student marks this themselves. We only put it right, and they should know why. */
-  const right = theirs && (to === 'fix' ? wasSent(a) : to !== 'submitted' && to !== 'withdrawn');
+  const right = (theirs || (to === 'sent' && senderOf(a.university.submit) === 'student')) && (to === 'fix' ? wasSent(a) : to !== 'submitted' && to !== 'withdrawn');
   const [open, setOpen] = useState<'staff' | 'student'>(right ? 'student' : 'staff');
   const [sure, setSure] = useState(false);
   const [began] = useState(a.status);
@@ -66,7 +66,7 @@ export function StepSheet({ a, who, to, letter, onClose }: { a: AppDetail; who: 
   const words = note.trim();
   const isFix = to === 'fix';
   const odd = !canMove(a.status, to);
-  const mustNote = odd || to === 'rejected' || (isFix ? !asks.length : theirs);
+  const mustNote = to === 'rejected' || (isFix && !asks.length) || needsWhy(a.status, to, senderOf(a.university.submit) === 'student', wasSent(a));
   const shown = told || open === 'student';
   const byMail = letter?.source === 'mail';
   const past = usePast()(form, first);

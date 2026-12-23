@@ -263,6 +263,7 @@ const steps = {
     await shot('settings');
   },
   async 'signed out, the safe is empty; signed in again, it is not'() {
+    await app('go', { path: '/settings' });
     await app('press', { name: 'Sign out' });
     await app('left', { path: '/settings' });
     check(!(await app('state')).key, 'the key is still there');

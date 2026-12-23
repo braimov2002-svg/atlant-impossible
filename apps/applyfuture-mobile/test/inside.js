@@ -99,7 +99,14 @@
     },
   };
 
+  // Until the app is drawn a link is nobody's but the browser's: it would load the page anew, and this one with it.
+  const drawn = new Promise((done) => {
+    const { ready } = phone;
+    phone.ready = () => (ready(), setTimeout(done));
+  });
+
   (async () => {
+    await drawn;
     for (;;) {
       try {
         const job = await (await fetch(`${desk}/next`)).json();

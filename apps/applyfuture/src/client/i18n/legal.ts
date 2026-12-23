@@ -40,7 +40,7 @@ export const legal = dict({
 - Profil: o'qish maqsadi va byudjeti, ta'lim, til bilimi va sertifikatlari, fuqarolik, pasport ma'lumotlari, telefon, Telegram, manzil, bank hisobida ko'rsata oladigan pulingiz, ish tajribangiz, ota-onangizning ismi, ishi, telefoni va fuqaroligi siznikidek yoki boshqa ekani.
 - Hujjatlar: pasport, attestat, sertifikat va ariza uchun kerak boshqa fayllar. Ba'zi universitetlar tibbiy ma'lumotnoma yoki sudlanmaganlik haqida ma'lumotnomani ham so'raydi.
 - So'rovlar: qabuli ochilganda xabar berishimizni so'ragan davlatlaringiz, ro'yxatga qo'shishni so'ragan universitetlaringiz va ma'lumotlarimizdagi xatolar haqida yozganlaringiz.
-- Arizalar: saqlab qo'ygan universitetlaringiz, ariza qayerga va qachon topshirilgani, hozir qaysi bosqichda ekani, universitet saytidagi hisobingizning logini va paroli.
+- Arizalar: saqlab qo'ygan universitetlaringiz, ariza qayerga va qachon topshirilgani, hozir qaysi bosqichda ekani va universitet bergan raqami. Universitet saytidagi hisobingizning parolini so'ramaymiz va saqlamaymiz.
 - Izohlar: xodimlarimiz arizangiz ustida ishlaganda yozib boradi. Ba'zilarini faqat xodimlarimiz ko'radi.
 - Yozishmalar: biz bilan yozishmangiz va universitetlardan kelgan xatlar.
 - Ulanish: internet manzilingizdan (IP) olingan kod. U orqali haddan ko'p urinishlarni to'xtatamiz, masalan begonalar parolingizni terib topa olmaydi. Kod ko'pi bilan ikki kun turadi.
@@ -52,7 +52,7 @@ Ota-onangiz haqidagi ma'lumotni ularning roziligi bilan kiriting.`,
 - Профиль: цель учёбы и бюджет, образование, знание языков и сертификаты, гражданство, паспортные данные, телефон, Telegram, адрес, сумма, которую вы можете показать на счёте, опыт работы, имена, работа и телефоны родителей и то, такое же ли у них гражданство, как у вас.
 - Документы: паспорт, аттестат, сертификат и другие файлы, нужные для заявки. Некоторые университеты просят и медицинскую справку или справку о несудимости.
 - Просьбы: страны, об открытии которых вы просили сообщить, университеты, которые вы просили добавить, и то, что вы написали об ошибках в наших данных.
-- Заявки: университеты, которые вы сохранили, куда и когда подана заявка, на каком она сейчас этапе, логин и пароль вашего аккаунта на сайте университета.
+- Заявки: университеты, которые вы сохранили, куда и когда подана заявка, на каком она сейчас этапе и какой номер ей дал университет. Пароль от вашего аккаунта на сайте университета мы не спрашиваем и не храним.
 - Комментарии: их пишут наши сотрудники, пока ведут вашу заявку. Некоторые видят только они.
 - Переписка: ваши сообщения с нами и письма университетов.
 - Подключение: код, полученный из вашего интернет-адреса (IP). С его помощью мы останавливаем слишком частые попытки, например подбор пароля. Он хранится не дольше двух дней.
@@ -64,7 +64,7 @@ Ota-onangiz haqidagi ma'lumotni ularning roziligi bilan kiriting.`,
 - Profile: your goal and budget, education, languages and certificates, citizenship, passport details, phone, Telegram, address, the money you can show in a bank account, your work experience, the names, jobs and phones of your parents, and whether they have the same citizenship as you.
 - Documents: passport, school certificate, language certificate and other files an application needs. Some universities also ask for a medical or police clearance certificate.
 - Requests: the countries you asked us to tell you about, the universities you asked us to add, and what you wrote about mistakes in our data.
-- Applications: the universities you saved, where and when an application was submitted, how far it has got, and the login and password of your account on the university's site.
+- Applications: the universities you saved, where and when an application was submitted, how far it has got, and the number the university gave it. We never ask for the password of your account on a university's site, and we do not keep it.
 - Notes: our staff write them while they work on your application. Some of them only our staff can see.
 - Messages: your conversation with us and letters from universities.
 - Connection: a code made from your internet address (IP). It lets us stop too many attempts, such as somebody guessing your password, and is deleted within two days.
@@ -116,21 +116,21 @@ Other students cannot see you. We give your data to nobody else, unless the law 
   p_safe_text: [
     `Ma'lumotlar Cloudflare serverlarida, O'zbekistondan tashqarida saqlanadi.
 
-- Yuklangan fayllar, pasport, tug'ilgan sana, manzil va oila haqidagi ma'lumotlar, universitet xatlarining matni va universitet saytlarining parollari shifrlangan. Shifr kaliti bazadan alohida turadi.
+- Yuklangan fayllar, pasport, tug'ilgan sana, manzil va oila haqidagi ma'lumotlar va universitet xatlarining matni shifrlangan. Shifr kaliti bazadan alohida turadi.
 - Xodim profilingizni yoki hujjatingizni ochsa, kim va qachon ochgani jurnalga yoziladi. Jurnalni administrator ko'radi.
 - Ilovaga kirish parolingizni hech kim, hatto xodimlarimiz ham ko'ra olmaydi.
 
 Qolganini, masalan ism, email, telefon raqami, fuqarolik, ta'lim, byudjet, yozishmalar va izohlarni alohida shifrlamaymiz. Shuning uchun xabarlarda parol yoki karta raqamini yozmang.`,
     `Данные хранятся на серверах Cloudflare за пределами Узбекистана.
 
-- Загруженные файлы, паспортные данные, дата рождения, адрес, сведения о семье, текст писем университетов и пароли от их сайтов зашифрованы. Ключ хранится отдельно от базы.
+- Загруженные файлы, паспортные данные, дата рождения, адрес, сведения о семье и текст писем университетов зашифрованы. Ключ хранится отдельно от базы.
 - Когда сотрудник открывает ваш профиль или документ, в журнал записывается, кто и когда это сделал. Журнал видит администратор.
 - Ваш пароль от приложения не видит никто, даже наши сотрудники.
 
 Остальное, например имя, почту, номер телефона, гражданство, образование, бюджет, переписку и комментарии, мы отдельно не шифруем. Поэтому не пишите в сообщениях пароли и номера карт.`,
     `Your data is stored on Cloudflare servers outside Uzbekistan.
 
-- Uploaded files, passport details, date of birth, address, family details, the text of letters from universities and the passwords for their sites are encrypted. The key is kept apart from the database.
+- Uploaded files, passport details, date of birth, address, family details and the text of letters from universities are encrypted. The key is kept apart from the database.
 - When a member of our staff opens your profile or a document, a log records who did it and when. The administrator sees the log.
 - Nobody can see your password for the app, not even our staff.
 

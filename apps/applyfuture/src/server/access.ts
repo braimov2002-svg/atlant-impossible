@@ -84,9 +84,6 @@ export interface ApplicationDb {
   interview_place: string;
   offer_until: string | null;
   moved_from: string | null;
-  portal_url: string;
-  portal_login: string;
-  portal_secret: string | null;
   app_number: string;
   courier: string;
   tracking: string;

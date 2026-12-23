@@ -136,8 +136,7 @@ export async function eraseStudent(env: Bindings, userId: number): Promise<void>
     stmt(db, `UPDATE applications SET status = ${closed}, updated_at = datetime('now') WHERE ${open}`, userId),
     stmt(
       db,
-      `UPDATE applications SET major = '', needs = NULL, snapshot = NULL, portal_url = '', portal_login = '', portal_secret = NULL,
-              app_number = '', courier = '', tracking = '', student_note = '', interview_place = ''
+      `UPDATE applications SET major = '', needs = NULL, snapshot = NULL, app_number = '', courier = '', tracking = '', student_note = '', interview_place = ''
         WHERE user_id = ?`,
       userId,
     ),

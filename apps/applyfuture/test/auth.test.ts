@@ -559,8 +559,8 @@ describe('deleting the account', () => {
     for (const [i, status] of ['draft', 'sent', 'accepted', 'enrolled', 'rejected'].entries()) {
       apps.push(
         await sql(
-          `INSERT INTO applications (user_id, university_id, program_code, term, status, staff_id, uni, program, needs, snapshot, major, portal_url, portal_login, portal_secret, app_number, courier, tracking, student_note, interview_place)
-           VALUES (?1, ?2, 'bachelor-en', ?3, ?4, ?5, '{"name":"Sample"}', '{}', ?6, ?7, ?6, ?6, ?6, ?7, ?6, ?6, ?6, ?6, ?6)`,
+          `INSERT INTO applications (user_id, university_id, program_code, term, status, staff_id, uni, program, needs, snapshot, major, app_number, courier, tracking, student_note, interview_place)
+           VALUES (?1, ?2, 'bachelor-en', ?3, ?4, ?5, '{"name":"Sample"}', '{}', ?6, ?7, ?6, ?6, ?6, ?6, ?6, ?6)`,
           id, uni, `2027-0${i + 1}`, status, staff, words, sealed,
         ),
       );
@@ -637,7 +637,7 @@ describe('deleting the account', () => {
     await c('DELETE', `/requests/${(await c('POST', '/requests', { name: 'Hanyang' })).body.id}`);
     const words = ['nargiza', 'toshmatova', 'fa1234567', 'chilonzor'];
     expect(readable(await dump(), words)).toEqual(expect.arrayContaining([
-      'access_log.ref', 'applications.app_number', 'applications.interview_place', 'applications.major', 'applications.needs', 'applications.portal_login', 'applications.student_note',
+      'access_log.ref', 'applications.app_number', 'applications.interview_place', 'applications.major', 'applications.needs', 'applications.student_note',
       'applications.tracking', 'documents.title', 'events.note', 'files.name', 'letters.subject', 'messages.body', 'notifications.params', 'one_time.data', 'profiles.study', 'reports.text', 'requests.note',
       'users.email', 'users.find', 'users.google_sub', 'users.inbox', 'users.name',
     ]));
@@ -648,7 +648,7 @@ describe('deleting the account', () => {
     await eraseStudent(env, id);
     const after = await dump();
     expect(readable(after, words)).toEqual([]);
-    expect(after.applications.filter((a) => a.user_id === id).every((a) => a.snapshot === null && a.portal_secret === null)).toBe(true);
+    expect(after.applications.filter((a) => a.user_id === id).every((a) => a.snapshot === null)).toBe(true);
     for (const [table, rows] of Object.entries(before)) expect(after[table], table).toEqual(expect.arrayContaining(rows));
 
     // Once more does no harm: a deletion that stopped halfway is simply repeated.

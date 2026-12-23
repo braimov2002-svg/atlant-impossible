@@ -280,6 +280,8 @@ export function App() {
     write('apply_theme', x);
     if (x === 'auto') delete document.documentElement.dataset.theme;
     else document.documentElement.dataset.theme = x;
+    // The bar of the browser, light and dark in this order in index.html, follows the choice as well (public/theme.js).
+    document.querySelectorAll<HTMLMetaElement>('meta[name=theme-color]').forEach((m, i) => (m.media = x === 'auto' ? `(prefers-color-scheme: ${i ? 'dark' : 'light'})` : (x === 'dark') === !!i ? 'all' : 'not all'));
   }, []);
   const signOut = useCallback(async () => {
     try {

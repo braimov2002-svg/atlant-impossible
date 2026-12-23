@@ -157,7 +157,7 @@ export function Answer(p: AnswerProps) {
         </div>
         {told && !apps.length && (
           <div className="pg-next">
-            <h3 className="h3">{s('next_step')}</h3>
+            <h3 className="h2">{s('next_step')}</h3>
             <Steps j={x} u={x.university} onRead={toCondition} apply={<><span className="pg-own">{main}<ErrorLine error={start.error} /></span>{!first && note}</>} />
             {course && !first && <div className="pg-quiet"><Btn kind="line" size="s" to={course}>{t('course_btn')}</Btn></div>}
             {(!near || first) && start.can && (

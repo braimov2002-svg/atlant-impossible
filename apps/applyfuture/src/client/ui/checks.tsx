@@ -129,7 +129,7 @@ export function Steps({ j, u, apply, staff, onRead }: { j: Judged; u: University
           <span className="todo-body">
             <b>{a.title}</b>
             {a.text && <span className="check-have">{a.text}</span>}
-            {a.kind === 'apply' ? apply : a.kind === 'read' && onRead ? <Btn kind="soft" size="s" onClick={onRead}>{say.t('t_answer')}</Btn> : staff && a.kind === 'tell' ? null : a.to ? <Btn kind="soft" size="s" to={a.to}>{a.label}</Btn> : a.href ? <Btn kind="line" size="s" icon="arrow-up-right" href={a.href}>{a.label}</Btn> : null}
+            {a.kind === 'apply' ? apply : a.kind === 'read' && onRead ? <Btn kind="soft" size="s" onClick={onRead}>{say.t('t_answer')}</Btn> : staff && a.kind === 'tell' ? null : a.to ? <Btn kind="soft" size="s" to={a.to}>{a.label}</Btn> : a.href ? <Btn kind="line" size="s" href={a.href}>{a.label}</Btn> : null}
           </span>
         </li>
       ))}

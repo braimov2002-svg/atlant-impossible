@@ -164,6 +164,7 @@ b, strong { font-weight: 650; }
 /* --- surfaces ----------------------------------------------------------- */
 /* What lies on the page has its own ground; things inside that show "the ground" ask for --paper. */
 .panel { --paper: var(--card); padding: clamp(18px, 4vw, 28px); border: 1px solid var(--line); border-radius: var(--r-panel); background: var(--card); }
+.panel:where(.brand) { padding: clamp(22px, 5vw, 44px); }
 .panel.brand {
   background: var(--brand); color: var(--on-brand); border-color: transparent; --paper: var(--brand); --muted: var(--on-brand-2); --link: var(--on-brand); --focus: #ffffff; --line: var(--brand-2); --tint: var(--brand-2); --tint-2: #5b82e8;
   --path: #ffffff; --path-2: var(--brand-2); --bad: var(--on-brand); /* red words cannot be read here: an error is white, and its sign tells it apart */
@@ -175,7 +176,7 @@ b, strong { font-weight: 650; }
 .panel.warn { background: var(--warn-soft); border-color: transparent; }
 .panel.bad { background: var(--bad-soft); border-color: transparent; }
 .panel.bare { background: none; }
-.banner { display: flex; gap: 12px; padding: 14px 16px; border-radius: 14px; background: var(--info-soft); }
+.banner { display: flex; gap: 12px; padding: 14px 16px; border-radius: var(--r); background: var(--info-soft); }
 .banner > .icon { margin-top: 1px; color: var(--link); }
 .banner.ok { background: var(--ok-soft); } .banner.ok > .icon { color: var(--ok); }
 .banner.warn { background: var(--warn-soft); } .banner.warn > .icon { color: var(--warn); }
@@ -190,16 +191,15 @@ b, strong { font-weight: 650; }
 .row-main { flex: 1; min-width: 0; display: grid; gap: 2px; overflow-wrap: anywhere; }
 .row-title { font-weight: 650; line-height: 1.35; letter-spacing: -0.006em; }
 .row-sub { color: var(--muted); font-size: 0.9375rem; line-height: 1.4; }
-.row-top { align-self: flex-start; color: var(--link); }
+.row-top { align-self: flex-start; }
 a.row, button.row { border-radius: 8px; }
-.row > .icon:last-child { color: var(--muted); }
+.row > .icon, .row-top { color: var(--muted); }
 .facts { display: grid; gap: 0; }
 .facts > div { display: grid; grid-template-columns: minmax(120px, 2fr) 3fr; gap: 4px 16px; padding: 10px 0; }
 .facts > div + div { border-top: 1px solid var(--line); }
 .facts dt { color: var(--muted); }
 .facts dd { font-weight: 600; min-width: 0; }
 .facts dd small { font-weight: 400; color: var(--muted); font-size: 0.875rem; }
-.table-wrap { overflow-x: auto; }
 .table { width: 100%; border-collapse: collapse; font-size: 0.9375rem; }
 .table th { padding: 8px 12px 8px 0; text-align: left; font-weight: 600; color: var(--muted); font-size: 0.875rem; white-space: nowrap; }
 .table td { padding: 10px 12px 10px 0; border-top: 1px solid var(--line); vertical-align: middle; }
@@ -220,7 +220,7 @@ a.row, button.row { border-radius: 8px; }
 .verdict { display: inline-flex; align-items: center; gap: 10px; font-weight: 650; line-height: 1.25; }
 .verdict.big { gap: 14px; font-size: 1.25rem; letter-spacing: -0.01em; }
 /* The three answers to "can I get in?" as letters, the way a bus line has one: the same letter and colour on every screen. */
-.letter { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; font-size: 1rem; font-weight: 750; line-height: 1; background: var(--tint-2); color: var(--ink); }
+.letter { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; font-size: 1rem; font-weight: 700; line-height: 1; background: var(--tint-2); color: var(--ink); }
 .letter.big { width: 48px; height: 48px; border-radius: 13px; font-size: 1.625rem; }
 .letter.a { background: var(--ok); color: var(--paper); }
 .letter.b { background: var(--path); color: var(--paper); }
@@ -369,7 +369,7 @@ select.input {
 
 /* --- things that float -------------------------------------------------- */
 dialog.sheet {
-  width: 100%; max-width: 100%; max-height: min(92dvh, 900px); margin: auto 0 0; padding: 0; border: 0; border-radius: 24px 24px 0 0; --paper: var(--card); background: var(--card); color: var(--ink); overflow: hidden;
+  width: 100%; max-width: 100%; max-height: min(92dvh, 900px); margin: auto 0 0; padding: 0; border: 0; border-radius: var(--r-panel) var(--r-panel) 0 0; --paper: var(--card); background: var(--card); color: var(--ink); overflow: hidden;
 }
 dialog.sheet[open] { display: flex; flex-direction: column; animation: rise 0.2s ease-out, settle 0.35s; }
 dialog.sheet::backdrop { background: var(--veil); }
@@ -391,12 +391,12 @@ dialog.sheet::backdrop { background: var(--veil); }
 dialog.sheet > .toasts { top: calc(12px + env(safe-area-inset-top)); bottom: auto; /* the foot of the sheet has its buttons */ }
 /* Some pages have a bar with buttons at their foot as well: what we say stands above it. */
 @media (max-width: 1199.98px) { html:has(.pg-dock, .of-dock.on, .dk-judge:not(form)) :not(dialog) > .toasts { bottom: calc(var(--bar) + 92px + env(safe-area-inset-bottom)); } }
-.toast { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 4px 16px; border-radius: 12px; background: var(--ink); color: var(--paper); font-weight: 600; box-shadow: var(--lift); pointer-events: auto; animation: rise 0.2s ease-out; }
+.toast { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 4px 16px; border-radius: var(--r); background: var(--ink); color: var(--paper); font-weight: 600; box-shadow: var(--lift); pointer-events: auto; animation: rise 0.2s ease-out; }
 .toast > span { padding: 9px 0; }
 .toast button { margin-left: auto; min-height: 48px; padding: 0 6px; font-weight: 700; text-decoration: underline; }
 .menu { position: relative; }
-.menu-list { position: absolute; z-index: 40; right: 0; top: calc(100% + 4px); min-width: 232px; padding: 6px; border-radius: 16px; --paper: var(--card); background: var(--card); border: 1px solid var(--line); box-shadow: var(--lift); }
-.menu-list > * { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 48px; padding: 6px 12px; border-radius: 10px; color: var(--ink); font-weight: 600; text-decoration: none; }
+.menu-list { position: absolute; z-index: 40; right: 0; top: calc(100% + 4px); min-width: 232px; padding: 6px; border-radius: var(--r); --paper: var(--card); background: var(--card); border: 1px solid var(--line); box-shadow: var(--lift); }
+.menu-list > * { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 48px; padding: 6px 12px; border-radius: 8px; color: var(--ink); font-weight: 600; text-decoration: none; }
 .menu-list > :focus-visible { background: var(--tint); }
 .menu-list > .bad { color: var(--bad); }
 
@@ -489,7 +489,7 @@ dialog.sheet > .toasts { top: calc(12px + env(safe-area-inset-top)); bottom: aut
 /* --- papers ------------------------------------------------------------- */
 .doc-state { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: 0.9375rem; line-height: 1.3; }
 .doc-state.ok { color: var(--ok); } .doc-state.need { color: var(--link); } .doc-state.bad { color: var(--bad); } .doc-state.warn { color: var(--warn); } .doc-state.off { color: var(--muted); font-weight: 500; }
-.drop { display: grid; justify-items: center; gap: 14px; padding: 28px 18px; border: 2px dashed var(--edge); border-radius: 12px; text-align: center; }
+.drop { display: grid; justify-items: center; gap: 14px; padding: 28px 18px; border: 2px dashed var(--edge); border-radius: var(--r); text-align: center; }
 .drop.over { border-color: var(--path); background: var(--info-soft); }
 @media (pointer: coarse) { .drop { border: 0; padding: 4px 0; } }
 
@@ -506,7 +506,7 @@ dialog.sheet > .toasts { top: calc(12px + env(safe-area-inset-top)); bottom: aut
 
 /* --- a conversation ------------------------------------------------------ */
 .chat { display: flex; flex-direction: column; gap: 10px; height: calc(100dvh - var(--head) - var(--bar) - 28px - env(safe-area-inset-bottom)); min-height: 320px; }
-.chat-list { position: relative; /* holds the .sr words, or the page grows with them */ flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 6px; padding: 4px 2px; }
+.chat-list { position: relative; /* holds the .sr words, or the page grows with them */ flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 6px; padding: 4px 0; }
 .chat-list > :first-child { margin-top: auto; }
 .chat-day { align-self: center; margin: 10px 0 4px; color: var(--muted); font-size: 0.875rem; font-weight: 600; }
 .chat-msg { align-self: flex-start; max-width: min(82%, 60ch); padding: 9px 14px 7px; border-radius: 4px 16px 16px 16px; background: var(--card); box-shadow: inset 0 0 0 1px var(--line); overflow-wrap: anywhere; }
@@ -520,7 +520,7 @@ dialog.sheet > .toasts { top: calc(12px + env(safe-area-inset-top)); bottom: aut
 .chat-send { width: 48px; height: 48px; background: var(--main); color: var(--on-main); }
 
 /* --- looking at a file -------------------------------------------------- */
-.view { display: grid; place-items: center; min-height: 200px; border-radius: 12px; background: var(--tint); overflow: hidden; }
+.view { display: grid; place-items: center; min-height: 200px; border-radius: var(--r); background: var(--tint); overflow: hidden; }
 .view img { max-width: 100%; max-height: 74dvh; object-fit: contain; }
 .view iframe { width: 100%; height: min(74dvh, 900px); border: 0; background: #fff; }
 .view-pdf, .view-wait { display: grid; justify-items: center; gap: 14px; padding: 32px 20px; text-align: center; }

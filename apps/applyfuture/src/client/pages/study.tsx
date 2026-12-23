@@ -261,7 +261,7 @@ function Invite({ title, text }: { title: string; text: string }) {
   const { user } = useApp();
   return (
     <section className="panel rs-invite">
-      <h2 className="h1">{title}</h2>
+      <h2 className="h2">{title}</h2>
       <p>{text}</p>
       <Legend />
       <div className="cluster rs-start">

@@ -82,7 +82,7 @@ function Programmes({ u, list, blank, staff }: { u: CatalogUniversity; list: Fou
       <div className="stack g20">
         {!staff && (
           <div className="panel pg-invite">
-            <p><b>{t('blank_title_uni')}</b></p>
+            <p className="h3">{t('blank_title_uni')}</p>
             <p className="muted">{t('blank_text')}</p>
             <div><Btn to={askAll(`/u/${u.slug}`)}>{t('blank_btn')}</Btn></div>
           </div>

@@ -30,7 +30,7 @@ export function Identity({ u, link }: { u: CatalogUniversity; link?: boolean }) 
         {link ? <Link className="pg-uni" to={`/u/${u.slug}`}>{u.name}</Link> : local && <p className="h3" lang="und">{local}</p>}
         <p>{kind(u)}</p>
         <p className="pg-where"><Flag country={u.country} />{u.city}, {f.country(u.country)}</p>
-        {u.demo && <p className="pg-demo"><Tag tone="warn">DEMO</Tag> <span className="small">{t('demo')}</span></p>}
+        {u.demo && <p className="pg-demo"><Tag>DEMO</Tag> <span className="small">{t('demo')}</span></p>}
       </div>
     </div>
   );

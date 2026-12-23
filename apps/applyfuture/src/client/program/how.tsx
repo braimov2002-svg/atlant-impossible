@@ -41,8 +41,8 @@ export function How({ u, p }: { u: University; p: Program }) {
           [t('f_alone'), partner && !!p.method && <span className="pg-value">{t(`m_${p.method}`)}{p.apply_url && <Out href={p.apply_url}>{t('open_apply')}</Out>}</span>],
         ]} />
         <div className="cluster">
-          {!partner && p.apply_url && <Btn kind="soft" size="s" icon="arrow-up-right" href={p.apply_url}>{t('open_apply')}</Btn>}
-          <Btn kind="line" size="s" icon="arrow-up-right" href={official}>{t('open_official')}</Btn>
+          {!partner && p.apply_url && <Btn kind="soft" size="s" href={p.apply_url}>{t('open_apply')}</Btn>}
+          <Btn kind="line" size="s" href={official}>{t('open_official')}</Btn>
         </div>
       </div>
     </Part>

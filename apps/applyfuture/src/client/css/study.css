@@ -56,7 +56,8 @@
 .rs-count { font: 700 1.625rem/1 var(--text); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
 .rs-means { grid-column: 1 / -1; font-size: 0.875rem; font-weight: 600; line-height: 1.3; }
 .rs-letters [aria-selected='true'] { background: var(--tint); }
-.rs-letters [aria-selected='true']::after { content: ''; position: absolute; inset: auto 12px 0; height: 4px; border-radius: 4px 4px 0 0; background: var(--ink); }
+.rs-letters [aria-selected='true']::after { content: ''; position: absolute; inset: auto 12px 0; height: 3px; border-radius: 3px 3px 0 0; background: var(--path); }
+.rs-letters .no[aria-selected='true']::after { inset-inline: 20px; }
 .rs-letters button:disabled { color: var(--muted); }
 .rs-letters button:disabled > .letter { opacity: 0.45; }
 .rs-letters button:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; border-radius: var(--r); }
@@ -143,7 +144,7 @@
 
 /* --- countries */
 .rs-awaited { display: grid; gap: 12px; }
-.rs-awaited > li { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 10px 14px; padding: 16px; border-radius: 14px; background: var(--info-soft); }
+.rs-awaited > li { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 10px 14px; padding: 16px; border-radius: var(--r); background: var(--info-soft); }
 .rs-awaited p { display: grid; gap: 2px; }
 .rs-awaited p > span { color: var(--muted); font-size: 0.9375rem; line-height: 1.4; }
 .rs-awaited > li > .btn { grid-column: 2; justify-self: start; }
@@ -160,7 +161,7 @@ button.rs-place { border-color: var(--edge); }
 .rs-star { color: var(--muted); }
 .rs-star.on { color: var(--warn-mark); }
 .rs-ask { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 12px 16px; padding-block: 24px; border-block: 1px solid var(--line); }
-.rs-ask > .icon { color: var(--path); }
+.rs-ask > .icon { color: var(--muted); }
 .rs-ask > p { display: grid; gap: 2px; }
 .rs-ask > .btn { grid-column: 2; justify-self: start; }
 @media (min-width: 720px) { .rs-ask { grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; } .rs-ask > .btn { grid-column: auto; } }

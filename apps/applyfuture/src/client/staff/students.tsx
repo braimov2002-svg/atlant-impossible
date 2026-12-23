@@ -90,11 +90,14 @@ export default function Students() {
             </>
           ))}
         </Show>
-        <div className="pp-invite">
-          {me.role !== 'admin' && <p className="muted">{t('whose')}</p>}
-          <p className="muted">{t('invite')} <span className="pp-site">{site}</span></p>
-          {invite('soft')}
-        </div>
+        {/* Not before the list: it would be pushed out of sight again. */}
+        {list && (
+          <div className="pp-invite">
+            {me.role !== 'admin' && <p className="muted">{t('whose')}</p>}
+            <p className="muted">{t('invite')} <span className="pp-site">{site}</span></p>
+            {invite('soft')}
+          </div>
+        )}
       </div>
     </Page>
   );

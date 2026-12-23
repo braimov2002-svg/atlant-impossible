@@ -135,7 +135,7 @@ b, strong { font-weight: 650; }
 .count {
   display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px; background: #b91c1c; color: #fff; font: 700 0.75rem/1 var(--text); font-variant-numeric: tabular-nums;
 }
-.icon-btn .count { position: absolute; top: 2px; right: 2px; box-shadow: 0 0 0 2px var(--paper); } /* «99+» too ends inside the column of the page */
+.icon-btn .count, .nav-item .icon + .count { position: absolute; top: 2px; left: 50%; margin-left: 4px; translate: min(0px, 25px - 100%) 0; box-shadow: 0 0 0 2px var(--paper); } /* «99+» too ends inside the screen */
 
 /* --- icons, tiles, flags ------------------------------------------------ */
 .icon { flex: none; fill: currentColor; }
@@ -426,7 +426,7 @@ dialog.sheet > .toasts { top: calc(12px + env(safe-area-inset-top)); bottom: aut
 .nav-item { position: relative; flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; padding-top: 4px; color: var(--muted); text-decoration: none; font-size: 0.6875rem; font-weight: 500; line-height: 1.25; }
 .nav-item > span:not(.count) { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .nav-item[aria-current='page'] { color: var(--link); font-weight: 650; }
-.nav-item .icon + .count { position: absolute; top: 6px; left: 50%; margin-left: 4px; box-shadow: 0 0 0 2px var(--paper); }
+.nav-item .icon + .count { top: 6px; }
 .side-top, .side-end { display: none; }
 
 @media (min-width: 1024px) {
@@ -439,7 +439,7 @@ dialog.sheet > .toasts { top: calc(12px + env(safe-area-inset-top)); bottom: aut
   .nav-ring { display: none; }
   .nav-item { flex: none; flex-direction: row; justify-content: flex-start; gap: 12px; height: 48px; padding: 0 14px; border-radius: var(--r); color: var(--muted); font-size: 0.9375rem; font-weight: 600; }
   .nav-item[aria-current='page'] { background: var(--soft); color: var(--on-soft); }
-  .nav-item .icon + .count { position: static; order: 3; margin-left: auto; box-shadow: none; }
+  .nav-item .icon + .count { position: static; order: 3; margin-left: auto; translate: none; box-shadow: none; }
   .page { max-width: 1240px; margin-inline: auto; padding: 0 clamp(28px, 4vw, 56px) 72px; }
   .page.narrow { max-width: 860px; }
   .page.full { max-width: none; }

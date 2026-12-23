@@ -5,7 +5,7 @@ import { tashkentToday } from '../../shared/dates';
 import type { Message, Person } from '../../shared/types';
 import { api, qs } from '../api';
 import { useApp, useErrorText, useFmt, useT } from '../context';
-import { put, useAction, useGet, useKept } from '../data';
+import { put, secondsSince, useAction, useGet, useKept } from '../data';
 import { dict } from '../i18n';
 import { Link } from '../router';
 import { toast } from './float';
@@ -22,12 +22,15 @@ const texts = dict({
   too_long: ['Xabar juda uzun: {n} belgi ortiqcha.', 'Слишком длинное сообщение: лишних символов {n}.', 'The message is too long by {n} {n:character|characters}.'],
 });
 interface Talk { student: Person; messages: Message[] }
-interface Waiting { key: number; body: string; error: unknown }
+/** `at`: when it was first sent. `after`: the newest message known then. */
+interface Waiting { key: number; body: string; at: number; after: number; error: unknown }
 const LONGEST = 4000;
 /** As many as the server gives at once: a shorter answer is the last one. */
 const PAGE = 200;
 /** The day it was written, in Tashkent. */
 const dayOf = (m: Message) => tashkentToday(new Date(`${m.created_at.replace(' ', 'T')}Z`));
+/** The server tidies the gaps between the words. */
+const oneLine = (s: string) => s.trim().replace(/\s+/g, ' ');
 let last = 0;
 
 /** Addresses in a message can be pressed; everything else stays plain text. */
@@ -91,11 +94,12 @@ export function Chat({ student, application, empty }: { student?: number; applic
     if (el && near.current) el.scrollTop = el.scrollHeight;
   }, [newest, waiting.length]);
 
-  const send = async (body: string, key = ++last) => {
+  const send = async (body: string, again?: Waiting) => {
     near.current = true;
-    setWaiting((w) => [...w.filter((x) => x.key !== key), { key, body, error: null }]);
+    const { key, at, after } = again ?? { key: ++last, at: Date.now(), after: list ? newest : Infinity };
+    setWaiting((w) => [...w.filter((x) => x.key !== key), { key, body, at, after, error: null }]);
     try {
-      await api('POST', '/messages', { body, student_id: student, application_id: application });
+      await api('POST', '/messages', { body, student_id: student, application_id: application, tried: again && secondsSince(at) });
       await q.reload();
       setWaiting((w) => w.filter((x) => x.key !== key));
     } catch (error) {
@@ -104,6 +108,11 @@ export function Chat({ student, application, empty }: { student?: number; applic
       if (!box.current) toast(t('not_gone'), { tone: 'bad' });
     }
   };
+  // It had arrived all the same, and only the answer was lost.
+  const there = (w: Waiting) => !!w.error && !!list?.some((m) => m.id > w.after && m.staff === staff && oneLine(m.body) === oneLine(w.body));
+  useEffect(() => {
+    if (waiting.some(there)) setWaiting((w) => w.filter((x) => !there(x)));
+  }, [newest, waiting]);
   const over = text.trim().length - LONGEST;
   const submit = () => {
     const body = text.trim();
@@ -141,15 +150,15 @@ export function Chat({ student, application, empty }: { student?: number; applic
                   </Fragment>
                 );
               })}
-              {waiting.map((w) => (
-                <div key={w.key} className={`chat-msg mine ${w.error ? 'failed' : 'going'}`}>
-                  <p>{w.body}</p>
-                  {w.error ? <small role="alert">{t('not_sent')} {errorText(w.error)} <button type="button" className="link" onClick={() => void send(w.body, w.key)}>{t('retry')}</button></small> : <small>{t('sending')}</small>}
-                </div>
-              ))}
             </>
           )}
         </Show>
+        {waiting.map((w) => (
+          <div key={w.key} className={`chat-msg mine ${w.error ? 'failed' : 'going'}`}>
+            <p>{w.body}</p>
+            {w.error ? <small role="alert">{t('not_sent')} {errorText(w.error)} <button type="button" className="link" onClick={() => void send(w.body, w)}>{t('retry')}</button></small> : <small>{t('sending')}</small>}
+          </div>
+        ))}
       </div>
       <form className="chat-form" onSubmit={(e) => { e.preventDefault(); submit(); }}>
         <textarea

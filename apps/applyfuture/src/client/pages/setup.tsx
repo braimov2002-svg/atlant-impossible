@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { atDesk, NewPassword, useEnter, useForm, useKept, wrongEmail, wrongPassword } from '../account/form';
+import { atDesk, NewPassword, orIn, useEnter, useForm, useKept, wrongEmail, wrongPassword } from '../account/form';
 import { Frame } from '../account/frame';
 import { api } from '../api';
 import { useApp, useT } from '../context';
@@ -16,8 +16,8 @@ export default function Setup() {
   const [name, setName] = useKept('name');
   const [email, setEmail] = useKept('email');
   const [password, setPassword] = useState('');
-  const f = useForm({ code: !code.trim() && 'required:code', name: !name.trim() && 'required:name', email: wrongEmail(email), password: wrongPassword(password) }, async () => {
-    await api('POST', '/auth/setup', { code, name, email, password, lang });
+  const f = useForm({ code: !code.trim() && 'required:code', name: !name.trim() && 'required:name', email: wrongEmail(email), password: wrongPassword(password) }, async (tried) => {
+    await api('POST', '/auth/setup', { code, name, email, password, lang }).catch(orIn(tried, 'already_setup', email, password));
     await enter();
     await go('/staff/office', { replace: true });
   });

@@ -2,7 +2,7 @@
 // connection breaks, and also when somebody presses «try again», it goes on where it stopped.
 // The other end: server/routes/files.ts.
 import { FILE_PART } from '../shared/limits';
-import { ApiError, fail, offline } from './api';
+import { ApiError, fail, isPage, offline } from './api';
 import { address, credentials } from './phone';
 
 /** Seconds to wait before another try, longer after each one in a row that came to nothing. */
@@ -45,9 +45,11 @@ async function call(o: Call): Promise<XMLHttpRequest> {
     x.onloadend = async () => {
       clearTimeout(clock);
       o.signal.removeEventListener('abort', stop);
-      if (x.status >= 200 && x.status < 300) return resolve(x);
+      const fine = x.status >= 200 && x.status < 300;
+      const page = fine && isPage(x.getResponseHeader('content-type'));
+      if (fine && !page) return resolve(x);
       try {
-        if (!x.status) throw new ApiError(o.signal.aborted ? 'stopped' : 'network', 0);
+        if (!x.status || page) throw new ApiError(o.signal.aborted ? 'stopped' : 'network', 0);
         fail(x.status, await words(x), o.path);
       } catch (e) {
         reject(e);

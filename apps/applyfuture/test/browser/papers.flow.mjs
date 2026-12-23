@@ -201,9 +201,10 @@ export default {
     await s.page.keyboard.press('Escape');
     await sheet(s, '2 ta rasm hali yuklanmagan');
     await s.press('Qolish');
+    // Told that it is uploaded, one presses it at once: by then the list no longer asks for it, however slow the line is.
+    await s.page.route('**/api/documents', async (r) => (r.request().method() === 'GET' && (await new Promise((go) => setTimeout(go, 1500))), await r.fallback()));
     await s.press('Yuklash');
     await s.sees('Hujjat yuklandi');
-    await mine(t, s);
     await s.press(/^Attestat yoki kollej diplomi/);
     const pages = s.page.locator('.view img');
     await pages.nth(1).waitFor();
@@ -422,6 +423,12 @@ export default {
     const day = (from) => new Date(later + from * 864e5).toISOString().slice(0, 10);
     const s = await t.student({ profile: { certs: [] } });
     await sends(s.api, { type: 'language_cert', about: 'ielts', file: pdf('IELTS', s.person), expires_on: day(-5) });
+    // The server would say what day it really is.
+    await s.page.route('**/api/**', async (r) => {
+      const response = await r.fetch();
+      const { date: _, ...headers } = response.headers();
+      await r.fulfill({ response, headers });
+    });
     await s.page.clock.setSystemTime(later);
     await s.open('/docs');
     await s.press('Til sertifikati: Almashtirish');

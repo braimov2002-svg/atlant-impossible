@@ -3,7 +3,7 @@ import type { Lang } from '../shared/names';
 import type { AuthState, Pulse, Role } from '../shared/types';
 import { api, ApiError, NEEDS_CONSENT, offline, SIGNED_OUT } from './api';
 import { Ctx, type AppCtx, type Theme } from './context';
-import { CHANGED, forget, forgetShared, hasNewVersion, keepAsking, mend, outdate } from './data';
+import { CHANGED, forget, forgetShared, hasNewVersion, keepAsking, mend, outdate, unsent } from './data';
 import { desktop } from './desktop';
 import { Renew, tooOld, usePhone } from './phone-app';
 import { moveGuest } from './guest';
@@ -77,6 +77,11 @@ const PAGES: Entry[] = [
 ];
 
 const homeOf = (role: Role) => (role === 'student' ? '/' : '/staff');
+/** The address of an application, sent by the student to our staff or the other way round: each side has a page of its own for it. */
+const sameOf = (path: string, role: Role) => {
+  const id = /^\/(?:apps|staff\/queue)\/(\d+)$/.exec(path)?.[1];
+  return id ? (role === 'student' ? `/apps/${id}` : `/staff/queue/${id}`) : homeOf(role);
+};
 const open = (who: Who[], role: Role | null) => who.includes('all') || (role ? who.includes('signed') || who.includes(role) : who.includes('guest'));
 
 /** A page of this site given in ?next=, never another address. */
@@ -160,19 +165,22 @@ export function App() {
   }, [reload]);
   useEffect(() => {
     void reload();
-    const out = (e: Event) => ((e as CustomEvent).detail !== 'gone' && unsaved() ? setOver(true) : leave());
+    const out = (e: Event) => ((e as CustomEvent).detail !== 'gone' && (unsaved() || unsent()) ? setOver(true) : leave());
     const consent = () => void reload();
     const net = () => {
       setOnline(navigator.onLine);
       if (navigator.onLine) mend();
     };
     const size = () => setSlim(!wide.matches);
+    const stop = (e: BeforeUnloadEvent) => void (unsent() && e.preventDefault());
+    window.addEventListener('beforeunload', stop);
     window.addEventListener(SIGNED_OUT, out);
     window.addEventListener(NEEDS_CONSENT, consent);
     window.addEventListener('online', net);
     window.addEventListener('offline', net);
     wide.addEventListener('change', size);
     return () => {
+      window.removeEventListener('beforeunload', stop);
       window.removeEventListener(SIGNED_OUT, out);
       window.removeEventListener(NEEDS_CONSENT, consent);
       window.removeEventListener('online', net);
@@ -209,11 +217,14 @@ export function App() {
       desktop?.badge(p.notices + p.messages);
       if (stamp.current && stamp.current !== p.stamp) outdate();
       stamp.current = p.stamp;
+      setOnline(true);
       mend(); // the server answers again: no phone says so when it was only out of reach
-    } catch {
-      // Offline or signed out: the pages say so themselves.
+    } catch (e) {
+      // A phone calls itself online as soon as there is a wifi, whether anything comes through it or not. Signed out: the pages say so.
+      if (offline(e)) setOnline(false);
     }
   }, [uid, leave, reload]);
+  useEffect(() => (uid !== null && !online ? keepAsking(ask) : undefined), [uid, online, ask]);
   useEffect(() => {
     if (uid !== null && student) moveGuest().catch(() => {}); // kept on the device, tried again next time
   }, [uid, student]);
@@ -347,7 +358,7 @@ export function App() {
     // The key makes /apps/1 and /apps/2 two pages, but keeps the queue open while its cases change.
     body = <Guarded key={mine.path.startsWith('/staff/queue') ? 'queue' : path}><Suspense fallback={<div className="page"><div className="page-head" /><div className="page-body"><Skeleton lines={5} /></div></div>}><View params={mine.params} /></Suspense></Guarded>;
   } else if (!user && found.length) body = <Go to={`/login?next=${encodeURIComponent(full)}`} />;
-  else if (user && found.length) body = <Go to={path === '/login' || path === '/register' ? nextOf(query, homeOf(user.role)) : homeOf(user.role)} />;
+  else if (user && found.length) body = <Go to={path === '/login' || path === '/register' ? nextOf(query, homeOf(user.role)) : sameOf(path, user.role)} />;
   else body = <Page title={t('page_missing')}><Empty icon="map-pin" title={t('page_missing_hint')} action={<Btn to={role ? homeOf(role) : '/'}>{t('go_home')}</Btn>} /></Page>;
 
   return (
@@ -375,9 +386,15 @@ class Guarded extends Component<{ children: ReactNode }, { error: unknown }> {
     if (!isGone(error)) return;
     // Starting anew without a connection would end in the browser's own page.
     if (!navigator.onLine) window.addEventListener('online', () => location.reload(), { once: true });
-    // After an update the old page asks for files that are gone: load the new version, once.
-    else if (sessionStorage.getItem('apply_reloaded') !== location.pathname) {
-      sessionStorage.setItem('apply_reloaded', location.pathname);
+    else {
+      // After an update the old page asks for files that are gone: load the new version, once for each version.
+      const now = `${location.pathname} ${import.meta.url}`;
+      try {
+        if (sessionStorage.getItem('apply_reloaded') === now) return;
+        sessionStorage.setItem('apply_reloaded', now);
+      } catch {
+        return; // without a memory it could go round and round: they press the button
+      }
       location.reload();
     }
   }

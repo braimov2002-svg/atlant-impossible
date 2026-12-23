@@ -4,7 +4,7 @@ import type { Lang } from '../../shared/names';
 import type { RequestStatus, UniRequest } from '../../shared/types';
 import { limit } from '../access';
 import { share, staffOnly, studentOnly } from '../auth';
-import { all, bad, body, first, longText, need, paramId, run, stmt, text, type Env, type P } from '../db';
+import { all, bad, body, first, longText, need, paramId, run, stmt, text, triedSince, type Env, type P } from '../db';
 import { deliver, noticeStmt, staffFor } from '../notices';
 import { pageOf } from './staff';
 
@@ -42,6 +42,9 @@ app.post('/', async (c) => {
   const b = await body(c);
   const name = need(b.name, 'name', 120);
   const note = longText(b.note, 1000);
+  const since = triedSince(b);
+  const there = since && (await first<{ id: number }>(db, `SELECT id FROM requests WHERE user_id = ? AND name = ? AND created_at >= datetime('now', ?)`, me.id, name, since));
+  if (there) return c.json({ id: there.id });
   // Every request sends mails to our staff, also one that is taken back right away.
   await limit(db, `request:${me.id}`, 30, 24 * 60);
   await share(c, name + note);

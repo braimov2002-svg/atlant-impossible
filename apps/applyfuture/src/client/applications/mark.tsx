@@ -23,11 +23,20 @@ export function useMark(a: AppDetail, onDone: (to: Mark) => Promise<void>) {
   const { change, ...state } = useChange();
   // What it was when the question was asked: if it has moved on since, they have to look first.
   const [from] = useState(a.status);
-  const mark = (to: Mark, more: Omit<Partial<MarkChange>, 'from' | 'to'> = {}) => change(async () => {
-    await api('POST', `/applications/${a.id}/mark`, { from, to, ...more } satisfies MarkChange);
+  const asked = useRef<Mark>(undefined);
+  const done = (to: Mark) => {
     // Nobody copies its details any more.
     if (to === 'sent') forgetTicks(`steps ${a.id}`, `typed ${a.id}`);
-    await onDone(to);
+    return onDone(to);
+  };
+  // Only the answer was lost on the way: what was asked for is there.
+  useEffect(() => {
+    if (state.error && a.status !== from && a.status === asked.current) void done(asked.current);
+  }, [state.error, a.status]);
+  const mark = (to: Mark, more: Omit<Partial<MarkChange>, 'from' | 'to'> = {}) => change(async () => {
+    asked.current = to;
+    await api('POST', `/applications/${a.id}/mark`, { from, to, ...more } satisfies MarkChange);
+    await done(to);
   });
   return { ...state, mark };
 }

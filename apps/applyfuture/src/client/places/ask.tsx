@@ -25,9 +25,9 @@ export function Missing({ name }: { name: string }) {
   const [sent, setSent] = useState<string | null>(null);
   const same = (other: string) => fold(other) === fold(name);
   const ask = () =>
-    act.run(async () => {
+    act.run(async (tried) => {
       try {
-        await api('POST', '/requests', { name });
+        await api('POST', '/requests', { name, tried });
         setSent(name);
       } finally {
         // Also when no answer came: it may have arrived all the same.

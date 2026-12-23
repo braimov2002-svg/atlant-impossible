@@ -296,6 +296,20 @@ export default {
     t.check(now.status === 'sent' && now.number === 'A-2027' && now.events.at(-1).unusual, 'the step should be saved and marked as unusual');
   },
 
+  'a step whose answer was lost on the way is not taken for a colleague’s, and not asked for twice': async (t) => {
+    t.allow(/net::ERR_FAILED/);
+    const s = await t.student({ name: named('Umida'), profile: true });
+    const a = await t.application(s, { sent: true });
+    const m = await t.member();
+    await m.open(caseOf(a));
+    await m.page.route('**/status', async (r) => (await r.fetch(), await r.abort()));
+    await m.press('Tuzatish so‘rash');
+    await m.page.getByRole('dialog').getByRole('textbox').first().fill('Pasport nusxasi xira');
+    await inSheet(m, 'Talabaga yuborish');
+    await m.sees('Saqlandi, talabaga xabar berildi');
+    t.check((await read(m, a)).events.filter((e) => e.note === 'Pasport nusxasi xira').length === 1, 'the student was asked twice');
+  },
+
   'the university invites, admits, and the student takes the place': async (t) => {
     const s = await t.student({ name: named('Gulnoza'), profile: true });
     const a = await t.application(s, { sent: true });

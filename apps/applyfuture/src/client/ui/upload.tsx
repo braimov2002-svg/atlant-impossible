@@ -258,7 +258,8 @@ export function UploadSheet({ what, student, files, about, next, onClose, onDone
           file: pdf ?? made.current!.file, type: paper.type, part: what.part ?? 'main', lang: lang || undefined, about: paper.about || undefined, title: title || undefined,
           expires_on: (asksDay && expires) || undefined, replaces: strange ? undefined : what.replaces, student,
         }, (part, waits) => setWay({ part, waits }), signal);
-        invalidate();
+        // Until it is read anew the list behind goes on asking for this very paper, and somebody quick would upload it again.
+        await Promise.race([invalidate(), new Promise((ok) => setTimeout(ok, 5000))]);
         toast(t('uploaded'), { action: next });
         if (!live.current) return;
         leaving.current = async () => true;

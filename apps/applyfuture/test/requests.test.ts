@@ -98,6 +98,15 @@ describe('requests', () => {
     expect(await mine(s.c)).toEqual([]);
   });
 
+  it('asked once more because no answer came, it waits once', async () => {
+    const s = await student();
+    const id = await ask(s.c, { name: 'Lodz Film School' });
+    expect(await ask(s.c, { name: 'Lodz  Film School ', tried: 3 })).toBe(id);
+    expect(await ask(s.c, { name: 'Lodz University', tried: 3 })).toBeGreaterThan(id);
+    expect(await mine(s.c)).toHaveLength(2);
+    expect((await notices(admin.id, 'new_request')).filter((x) => x.params.name === 'Lodz Film School')).toHaveLength(1);
+  });
+
   it('at most ten open ones, and staff hear nothing of the eleventh', async () => {
     const s = await student();
     const ids = [];

@@ -222,6 +222,29 @@ export default {
     await m.seesNot('Ota-onasining fuqaroligi'); // never asked, so nothing is claimed
   },
 
+  'a message whose answer was lost stands there once, and the page of a wifi is no answer': async (t) => {
+    t.allow(/net::ERR_FAILED/);
+    const s = await t.student();
+    const box = s.page.getByRole('textbox', { name: 'Xabar yozing' });
+    const once = (answer, left = 1) => s.page.route('**/api/messages', (r) => (r.request().method() === 'POST' && left-- > 0 ? answer(r) : r.fallback()));
+    await s.open('/messages');
+    await once(async (r) => (await r.fetch(), await r.abort()));
+    await box.fill('Pasportim tayyor');
+    await s.press('Yuborish');
+    // What has arrived bears its time, what is on its way does not.
+    await s.page.locator('.chat-msg', { hasText: 'Pasportim tayyor' }).locator('time').waitFor();
+    await s.page.locator('.chat-msg.going, .chat-msg.failed').waitFor({ state: 'detached' });
+    t.check((await s.page.getByText('Pasportim tayyor').count()) === 1, 'it stands there twice');
+    await once((r) => r.fulfill({ contentType: 'text/html', body: '<h1>WiFi</h1>' }));
+    await box.fill('Apostil qachon kerak?');
+    await s.press('Yuborish');
+    await s.sees('Yuborilmadi.');
+    await s.press('Qayta urinish');
+    await s.page.getByText('Yuborilmadi.').waitFor({ state: 'detached' });
+    const { messages } = await s.api('GET', '/messages');
+    t.check(messages.map((m) => m.body).join() === 'Pasportim tayyor,Apostil qachon kerak?', `our staff got: ${JSON.stringify(messages.map((m) => m.body))}`);
+  },
+
   'a half-written message is still there on the way back, and one that could not be sent goes later': async (t) => {
     t.allow(/net::ERR_FAILED/);
     const s = await t.student();
@@ -250,10 +273,15 @@ export default {
     const { messages } = await s.api('GET', '/messages');
     t.check(messages.length === 1 && messages[0].body === 'Pasportim qachon kerak?', `our staff should have the message once, not ${messages.length} times`);
 
-    // Whoever signs in next on this device finds nothing of it.
+    // The session ends: its author can sign in over it and go on. Whoever signs in next instead finds nothing of it.
     await box.fill('Maxfiy gap');
     const next = await t.student();
     await s.page.evaluate(() => window.dispatchEvent(new Event('apply:signed-out')));
+    await s.page.getByRole('dialog', { name: 'Qayta kiring' }).waitFor();
+    await keeps(t, box, 'Maxfiy gap');
+    await s.press('Chiqib ketish');
+    await s.sees('Saqlanmagan o‘zgarishlar bor');
+    await s.page.locator('dialog[open]').last().getByRole('button', { name: 'Chiqib ketish', exact: true }).click();
     await s.at((/^\/login/));
     await s.type('Email', next.email);
     await s.page.locator('input[type="password"]').first().fill(t.PASSWORD);
@@ -306,6 +334,16 @@ export default {
       await a.page.getByRole('dialog').waitFor({ state: 'hidden' });
       await a.at(at);
     }
+  },
+
+  'the address of an application, sent to the other side, opens it there': async (t) => {
+    const s = await t.student({ profile: true });
+    const a = await t.application(s, { sent: true });
+    const m = await t.member();
+    await m.open(`/apps/${a.id}`);
+    await m.at(`/staff/queue/${a.id}`);
+    await s.open(`/staff/queue/${a.id}`);
+    await s.at(`/apps/${a.id}`);
   },
 
   'the beginning of a long conversation is one press away': async (t) => {

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Intake, Program } from '../src/shared/catalog';
-import { addMonths, addWorkDays, todayIn } from '../src/shared/dates';
+import { addDays, addMonths, addWorkDays, setClock, tashkentToday, todayIn } from '../src/shared/dates';
 import { aimFor, certEnds, certValid, closeOf, DEFAULT_RULES, isOpen, openIntakes, outBy, sendByOf, yearlyUsd } from '../src/shared/rounds';
 import { intake, program, RATES, student, sure, TODAY } from './sample';
 
@@ -16,6 +16,16 @@ describe('the calendar of an institution', () => {
     expect(sendByOf(p, i, '2026-12-22', R)).toBe('2027-01-08');
     expect([isOpen(i, '2027-02-01'), sendByOf(p, i, '2027-02-01', R), isOpen(i, '2027-09-02')]).toEqual([true, null, false]);
     expect([closeOf(i, '2027-01-15'), closeOf(i, '2027-01-16')]).toEqual(['2027-01-15', null]);
+  });
+
+  it('on a device a day ahead or behind it is the day of the server', () => {
+    const now = tashkentToday();
+    for (const days of [1, -1]) {
+      setClock(-days * 864e5);
+      expect([tashkentToday(), todayIn('Asia/Tashkent')]).toEqual([addDays(now, -days), addDays(now, -days)]);
+    }
+    setClock(-20_000); // only the way of the answer, no reason to correct anything
+    expect(tashkentToday()).toBe(now);
   });
 
   it('days on which nobody works in Uzbekistan do not count', () => {

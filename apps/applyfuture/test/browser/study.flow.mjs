@@ -543,6 +543,24 @@ export default {
     t.check(requests.length === 1 && requests[0].name === NOWHERE, JSON.stringify(requests.map((r) => r.name)));
   },
 
+  'a wish whose answer was lost on the way is there once': async (t) => {
+    t.allow(/net::ERR_FAILED/);
+    const s = await t.student({ profile: true });
+    let left = 1;
+    await s.page.route('**/api/requests', async (r) => (r.request().method() === 'POST' && left-- > 0 ? (await r.fetch(), await r.abort()) : r.fallback()));
+    await s.open('/requests');
+    await s.type('Universitet nomi', NOWHERE);
+    // A tap on another page does not take what is typed with it.
+    await s.press('Hujjatlar');
+    await s.press('Qolish');
+    await s.press('So‘rov yuborish');
+    await s.sees('1 ta so‘rovingizga javob kutyapsiz');
+    const again = s.page.getByRole('button', { name: 'So‘rov yuborish' }).filter({ visible: true });
+    if (await again.count()) await again.click();
+    await s.page.waitForTimeout(500);
+    t.check((await s.api('GET', '/requests')).requests.length === 1, 'our staff have it twice');
+  },
+
   'when ten wishes wait the page says so instead of taking an eleventh': async (t) => {
     t.allow(/^409 POST \/api\/requests/);
     const s = await t.student();

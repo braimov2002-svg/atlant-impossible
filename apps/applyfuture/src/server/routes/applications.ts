@@ -9,7 +9,7 @@ import { canMove, isDecision, MARKS, marksFrom, senderOf, STATUSES, type Mark, t
 import { limit, logStmt, needApplication } from '../access';
 import { appDetail, appRows, AT_UNIVERSITY, briefOf, datesOf, docReplaced, dueDay, frozen, move, neededBy, programOf, sendDay, setSql, uniOf, useDocs, type Fields } from '../apps';
 import { share, staffOnly, studentOnly } from '../auth';
-import { all, bad, badWith, body, cut, day, first, idOf, longText, paramId, parse, stamp, stmt, text, type Body, type Env } from '../db';
+import { all, bad, badWith, body, cut, day, first, idOf, longText, paramId, parse, stamp, stmt, text, triedSince, type Body, type Env } from '../db';
 import { deliver, noticeStmt, staffFor, type NewNotice } from '../notices';
 import { readStudies } from '../profiles';
 import { getSettings } from '../settings';
@@ -378,6 +378,8 @@ app.post('/:id/notes', staffOnly, async (c) => {
   if (!note) bad('required:note');
   // Private unless said otherwise: a slip should stay inside.
   const open = b.public === true;
+  const since = triedSince(b);
+  if (since && (await first(db, `SELECT 1 FROM events WHERE application_id = ? AND user_id = ? AND kind = 'note' AND note = ? AND public = ? AND created_at >= datetime('now', ?)`, a.id, c.get('user').id, note, open ? 1 : 0, since))) return c.json({ ok: true });
   const told: NewNotice[] = open ? [{ to: a.user_id, kind: 'note', params: { uni: uniName(a), note: cut(note, 600) }, link: `/apps/${a.id}` }] : [];
   await db.batch([
     stmt(db, `INSERT INTO events (application_id, user_id, kind, note, public) VALUES (?, ?, 'note', ?, ?)`, a.id, c.get('user').id, note, open ? 1 : 0),

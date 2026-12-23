@@ -9,7 +9,7 @@ import { invalidate, useAction, useGet } from '../data';
 import { study } from '../i18n/study';
 import { useHead } from '../matches';
 import { Link, setQuery, useRoute } from '../router';
-import { confirm, Sheet, toast } from '../ui/float';
+import { confirm, Sheet, toast, useUnsaved } from '../ui/float';
 import { Banner, Btn, ErrorLine, Icon, Input, Page, Rows, Select, Show, TextArea } from '../ui/kit';
 import { useMedia } from '../ui/media';
 import { Tile } from '../ui/tile';
@@ -24,7 +24,9 @@ export default function Requests() {
   const q = useGet<{ requests: UniRequest[] }>('/requests');
   // The list of universities leads here with the name that was looked for.
   const asked = query.get('name');
-  const [wish, setWish] = useState({ ...BLANK, name: asked ?? '' });
+  const [first] = useState(asked ?? '');
+  const [wish, setWish] = useState({ ...BLANK, name: first });
+  useUnsaved(!!wish.note.trim() || (!!wish.name.trim() && wish.name !== first));
   const [writing, setWriting] = useState(asked !== null);
   const waiting = q.data?.requests.filter((r) => r.status === 'open') ?? [];
   const full = waiting.length >= REQUESTS_MAX;
@@ -136,9 +138,9 @@ function Ask({ wish, onChange, waiting, focus, onSent }: { wish: typeof BLANK; o
     const bad = !name ? 'r_no_name' : waiting.some((r) => fold(r.name) === fold(name)) ? 'r_twice' : null;
     setWrong(bad);
     if (bad) return toName();
-    void act.run(async () => {
-      await api('POST', '/requests', { ...wish, name });
-      invalidate('/requests');
+    void act.run(async (tried) => {
+      // Also when no answer came: it may have arrived all the same.
+      await api('POST', '/requests', { ...wish, name, tried }).finally(() => void invalidate('/requests'));
       toast(t('asked'));
       onSent();
     });

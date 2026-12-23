@@ -65,6 +65,22 @@ export default {
     t.check((await later.api('GET', '/auth/state')).user.email === email, 'somebody else is signed in');
   },
 
+  'whoever has signed up and not heard the answer gets in with the second press': async (t) => {
+    t.allow(/net::ERR_FAILED|409 POST \/api\/auth\/register/);
+    const g = await t.guest();
+    await g.open('/register');
+    await g.type('Ism va familiya', 'Malika Karimova');
+    await g.type('Email', anybody());
+    await g.type('Parol', t.PASSWORD);
+    await g.page.getByRole('checkbox').check();
+    let left = 1;
+    await g.page.route('**/api/auth/register', async (r) => (left-- > 0 ? (await r.fetch(), await r.abort()) : r.fallback()));
+    await g.press('Ro‘yxatdan o‘tish');
+    await g.sees('Internetga ulanib bo‘lmadi.');
+    await g.press('Ro‘yxatdan o‘tish');
+    await g.at('/');
+  },
+
   'an email that has an account already leads to signing in with it': async (t) => {
     t.allow(/^409 POST \/api\/auth\/register/);
     const s = await t.student();
@@ -386,13 +402,15 @@ export default {
   },
 
   'the owner sets the app up': async (t) => {
-    t.allow(/^403 POST \/api\/auth\/setup/);
+    t.allow(/^4(03|09) POST \/api\/auth\/setup|net::ERR_FAILED/);
     const g = await t.guest();
     await pretend(g, { setup: true });
+    let made = false;
     await g.page.route('**/api/auth/setup', async (route) => {
       if (route.request().postDataJSON().code !== 'togri-kod') return route.fulfill({ status: 403, json: { error: 'bad_code' } });
-      await g.api('POST', '/auth/login', { email: 'admin@example.com', password: t.PASSWORD });
-      await route.fulfill({ json: { ok: true } });
+      if (made) return route.fulfill({ status: 409, json: { error: 'already_setup' } });
+      made = true;
+      await route.abort();
     });
     await g.open('/login');
     await g.press('Ilovani sozlash');
@@ -405,6 +423,9 @@ export default {
     await g.press('Administrator hisobini ochish');
     await g.sees('O‘rnatish kodi noto‘g‘ri.');
     await g.type('O‘rnatish kodi', 'togri-kod');
+    await g.press('Administrator hisobini ochish');
+    // The account is there, only the answer was lost: the second press goes in.
+    await g.sees('Internetga ulanib bo‘lmadi.');
     await g.press('Administrator hisobini ochish');
     await g.at('/staff/office');
   },

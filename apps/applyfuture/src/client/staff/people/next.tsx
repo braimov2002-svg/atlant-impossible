@@ -190,8 +190,8 @@ export function Reminder({ s, wants, onClose }: { s: StudentDetail; wants: Want[
   const send = () => {
     setTried(true);
     if (!text.trim()) return;
-    void run(async () => {
-      await api('POST', '/messages', { body: text.trim(), student_id: s.id });
+    void run(async (ago) => {
+      await api('POST', '/messages', { body: text.trim(), student_id: s.id, tried: ago });
       invalidate('/messages', '/staff/threads');
       toast(t('r_sent'));
       onClose();

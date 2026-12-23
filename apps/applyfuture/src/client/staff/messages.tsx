@@ -78,6 +78,8 @@ function Threads({ list, more, top, open }: { list: Thread[]; more: boolean; top
     <nav className="pp-threads" aria-label={t('threads')}>
       {(list.length > LONG || q) && <SearchBox label={t('find_thread')} value={q} onChange={(x) => setQuery({ q: x })} />}
       {!shown.length && list.length > 0 && <p className="muted">{t('nothing', { q: q.trim() })}</p>}
+      {/* Only this page of the list is searched. */}
+      {words && (more || page > 1) && <p><Link className="link" to={`/staff/students${qs({ q: q.trim() })}`}>{t('to_students')}</Link></p>}
       <ul>
         {shown.map(({ student, last, unread }) => {
           const day = dayOf(last.at);

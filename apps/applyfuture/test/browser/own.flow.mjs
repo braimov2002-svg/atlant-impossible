@@ -207,6 +207,18 @@ export default {
     await s.seesNot('Arizani allaqachon topshirganman');
   },
 
+  'a mark whose answer was lost on the way is there, and nobody is asked again': async (t) => {
+    t.allow(/net::ERR_FAILED/);
+    const s = await t.student({ profile: true });
+    const a = await ready(t, s);
+    await s.open(`/apps/${a.id}`);
+    await s.page.route('**/mark', async (r) => (await r.fetch(), await r.abort()));
+    await s.press('Arizani topshirdim');
+    await inside(s, SENT, 'Arizani topshirdim');
+    await says(s, 'Universitetga topshirildi');
+    await s.page.getByRole('dialog').waitFor({ state: 'detached' });
+  },
+
   'a wrong answer is put right, also when it was changed in another window meanwhile': async (t) => {
     t.allow(/409 POST/);
     const s = await t.student({ profile: true });

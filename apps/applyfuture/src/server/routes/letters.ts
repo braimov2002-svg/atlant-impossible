@@ -3,7 +3,7 @@ import { Hono } from 'hono';
 import { logLook, needApplication, needStudent, visible } from '../access';
 import { LETTER_WAITS } from '../apps';
 import { staffOnly } from '../auth';
-import { bad, body, first, idOf, longText, need, paramId, parse, run, stmt, text, type Ctx, type Env, type P, type User } from '../db';
+import { bad, body, first, idOf, longText, need, paramId, parse, run, stmt, text, triedSince, type Ctx, type Env, type P, type User } from '../db';
 import { fileResponse, sentFile, type FileRow } from '../files';
 import { addLetter, MAX_FILES, MAX_TOGETHER, readLetters } from '../letters';
 import { deliver } from '../notices';
@@ -61,8 +61,11 @@ app.post('/applications/:id/letters', staffOnly, async (c) => {
   const uni = parse<{ name: string }>(a.uni, { name: '' }).name;
   const from = text(b.from, 200) || uni;
   // The same form a second time: the answer to the first was lost on the way.
-  const done = files.length > 0 && (await readLetters(c.env, 'l.application_id = ? AND l.id = (SELECT letter_id FROM letter_files WHERE file_id = ?)', [a.id, files[0].id]))[0]?.letter;
-  if (done && done.from === from && done.subject === subject && done.body === words) return c.json({ id: done.id });
+  const since = triedSince(b);
+  const before = files.length ? await readLetters(c.env, 'l.application_id = ? AND l.id = (SELECT letter_id FROM letter_files WHERE file_id = ?)', [a.id, files[0].id])
+    : since ? await readLetters(c.env, `l.application_id = ? AND l.source = 'staff' AND l.created_at >= datetime('now', ?)`, [a.id, since]) : [];
+  const done = before.find(({ letter: l }) => !l.files.length === !files.length && l.from === from && l.subject === subject && l.body === words)?.letter;
+  if (done) return c.json({ id: done.id });
   const id = await addLetter(c.env, {
     studentId: a.user_id, applicationId: a.id, source: 'staff', by: c.get('user').id, from, subject, body: words,
     files: files.map((f) => f.id),

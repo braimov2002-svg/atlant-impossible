@@ -160,6 +160,12 @@ export default {
     // Whoever still has to gather them is told that the time is too short.
     await s.api('PATCH', '/profile', { extra: { citizenship: 'UZ', parents: 'same', ready: [...new Set(place.docs.map((d) => d.type))] } });
     // Only the browser's clock is moved: noon in Tashkent, so many days after the closing day.
+    // The server would say what day it really is.
+    await s.page.route('**/api/**', async (r) => {
+      const response = await r.fetch();
+      const { date: _, ...headers } = response.headers();
+      await r.fulfill({ response, headers });
+    });
     const on = async (days) => {
       await s.page.clock.setFixedTime(new Date(Date.parse(`${round.close}T07:00:00Z`) + days * 864e5));
       await s.open(ENGLISH);
@@ -471,6 +477,7 @@ export default {
   },
 
   'a mistake is reported in a sheet, and our staff get it': async (t) => {
+    t.allow(/net::ERR_FAILED|^429 POST/);
     const s = await t.student({ profile: true, lang: 'en' });
     await s.open(ENGLISH);
     await s.press('Report a mistake');
@@ -486,6 +493,13 @@ export default {
     await s.page.keyboard.press('Escape');
     await s.sees('You have unsaved changes');
     await s.press('Stay');
+    // It arrives, only its answer is lost: pressing again does not make it two, not even after a refusal in between.
+    const first = [async (r) => (await r.fetch(), await r.abort()), (r) => r.fulfill({ status: 429, json: { error: 'too_many' } })];
+    await s.page.route('**/api/catalog/reports', (r) => (first.shift() ?? (() => r.fallback()))(r));
+    await s.press('Send the report');
+    await s.sees(/^No connection/);
+    await s.press('Send the report');
+    await s.sees(/^Too many attempts/);
     await s.press('Send the report');
     await s.sees('Thank you, your report is sent');
     await s.sees(/You will find our answer in your notifications/);
@@ -496,6 +510,7 @@ export default {
     const { reports } = await m.api('GET', '/data/reports');
     const mine = reports.find((r) => r.text === words);
     t.check(mine && mine.part === 'price' && mine.program === 'bachelor-en', `it did not arrive: ${JSON.stringify(mine ?? reports.length)}`);
+    t.check(reports.filter((r) => r.text === words).length === 1, 'it arrived twice');
     await m.api('POST', `/data/reports/${mine.id}`, { state: 'right', answer: 'Compared with the page: the price is right.' });
   },
 

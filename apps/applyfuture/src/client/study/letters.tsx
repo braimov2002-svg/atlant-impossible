@@ -5,7 +5,7 @@ import type { Group } from '../../shared/judge';
 import { useSay } from '../say';
 import { useT } from '../context';
 import { study } from '../i18n/study';
-import { GroupLetter } from '../ui/checks';
+import { GroupCount, GroupLetter } from '../ui/checks';
 import { GROUPS } from './address';
 
 /** The list the letters open. */
@@ -33,7 +33,7 @@ export function Letters({ counts, value, onChange }: { counts: Record<Group, num
         {GROUPS.map((g) => (
           <button key={g} id={tabOf(g)} type="button" role="tab" className={g} disabled={still} aria-selected={!still && g === value} aria-controls={LIST} tabIndex={g === value ? 0 : -1} onClick={() => onChange(g)}>
             <GroupLetter group={g} big={g !== 'no'} />
-            <span className="rs-count">{say.f.num(counts[g])}</span>
+            <GroupCount className="rs-count" n={counts[g]} />
             <span className="rs-means">{say.t(g)}</span>
           </button>
         ))}

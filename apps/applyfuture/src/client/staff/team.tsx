@@ -78,7 +78,7 @@ function Table({ list, see }: { list: TeamMember[]; see: One['see'] }) {
   const f = useFmt();
   const me = useMe();
   return (
-    <table className="table of-table">
+    <table className="table of-table" aria-label={t('team')}>
       <thead><tr><th>{t('person')}</th><th>{t('role')}</th><th>{t('open_apps')}</th><th>{t('seen')}</th></tr></thead>
       <tbody>
         {list.map((m) => (

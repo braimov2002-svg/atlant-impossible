@@ -9,7 +9,7 @@ import { useProfile } from '../matches';
 import { Row, StatusMark } from '../ui/kit';
 import { Route } from '../ui/line';
 import { Tile } from '../ui/tile';
-import { Day, turnOf, useWhen, wasSent } from './when';
+import { Day, isLastDay, turnOf, useWhen, wasSent } from './when';
 import { isOwn, useWords } from './words';
 
 const WHAT: Partial<Record<Status, keyof typeof applications>> = { fix: 'w_fix', submitted: 'w_own', preparing: 'w_own', interview: 'w_interview', accepted: 'w_offer' };
@@ -26,7 +26,7 @@ export function AppLine({ a }: { a: AppRow }) {
   // Where somebody else is at work, its state and the day say enough.
   const what = a.shut ? t(a.shut === 'gone' ? 'w_gone' : a.shut === 'hidden' ? 'w_hidden' : a.status === 'fix' ? 'closed_big' : 'w_closed')
     : early ? t('early_big')
-    : a.status === 'draft' ? t(left ? 'w_papers' : lacks ? 'fields_big' : 'w_send', { n: left || lacks })
+    : a.status === 'draft' ? t(left ? 'w_papers' : lacks ? 'fields_big' : isLastDay(a) ? 'w_last' : 'w_send', { n: left || lacks })
     : turnOf(a) === 'student' && t(late && a.status === 'accepted' ? 'offer_late_big' : late && a.status !== 'fix' ? 'w_missed' : isOwn(a) && a.status === 'fix' && wasSent(a) ? 'w_asked' : WHAT[a.status]!);
   return (
     <Row

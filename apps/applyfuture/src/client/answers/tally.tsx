@@ -10,7 +10,7 @@ import { judge } from '../i18n/judge';
 import { useChances } from '../matches';
 import { useDraft } from '../profile/draft';
 import { awaited } from '../study/countries';
-import { GroupLetter } from '../ui/checks';
+import { GroupCount, GroupLetter } from '../ui/checks';
 import { Btn, IconBtn, useCalm } from '../ui/kit';
 import { answered, askedBy, NOTHING, type Asked } from './steps';
 import '../css/answers.css';
@@ -50,12 +50,8 @@ function Spoken({ tally: { is, groups: g, soon } }: { tally: Tally }) {
   const text = is === 'there' ? t('tally_sr', { a: g.a.length, b: g.b.length, c: g.c.length }) : is === 'empty' ? t('empty') : is === 'soon' ? `${t('none_there')}. ${t('none_there_text', { names: soon })}` : is === 'failed' ? `${t('tally_failed')}. ${t('tally_failed_text')}` : '';
   return <p className="sr" role="status">{useCalm(text)}</p>;
 }
-/** The number of one letter. A new one comes in anew: the eye finds what has changed. */
-function N({ tally: { is, groups }, g }: { tally: Tally; g: Group }) {
-  const f = useFmt();
-  const n = is === 'loading' ? '–' : f.num(groups[g].length);
-  return <b key={n} className="an-n">{n}</b>;
-}
+/** While the numbers are on their way a dash: the questions beside them can be answered already. */
+const N = ({ tally: { is, groups }, g }: { tally: Tally; g: Group }) => (is === 'loading' ? <span className="letter-n an-n">–</span> : <GroupCount className="an-n" n={groups[g].length} />);
 
 /** The three numbers alone, in one line; nothing where there is nothing to count. */
 export function Three({ tally }: { tally: Tally }) {

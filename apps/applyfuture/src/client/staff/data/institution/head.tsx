@@ -5,6 +5,7 @@ import { useT } from '../../../context';
 import { program } from '../../../i18n/program';
 import { Link } from '../../../router';
 import { Btn, Flag, Icon, Tag } from '../../../ui/kit';
+import { spoken } from '../../../ui/spoken';
 import { Tile } from '../../../ui/tile';
 import { AddFact, isOpen, keyOf, useDesk } from '../facts';
 import { PlaceMark, stateOf } from '../lists/place';
@@ -23,8 +24,8 @@ export function Head() {
     <div className="di-head">
       <Tile word={place.slug} size={64} plain={!place.active} />
       <div className="di-who">
-        {place.name_local && <p className="h3" lang="und">{place.name_local}</p>}
-        <p>{kind(place.kind ? `i_${place.kind}_${place.type}` : `i_${place.type}`)}{place.demo && <> <Tag tone="warn">DEMO</Tag></>}</p>
+        {place.name_local && <p className="h3" lang={spoken(place.country)}>{place.name_local}</p>}
+        <p>{kind(place.kind ? `i_${place.kind}_${place.type}` : `i_${place.type}`)}{place.demo && <> <Tag>DEMO</Tag></>}</p>
         <p className="di-where"><Flag country={place.country} />{place.city}, {f.country(place.country)}</p>
       </div>
       <div className="di-stand">

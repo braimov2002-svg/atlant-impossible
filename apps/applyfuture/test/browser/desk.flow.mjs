@@ -59,7 +59,12 @@ export default {
     await m.sees(/^Yana 2 ta hujjat qoldi/);
     await m.press('Tekshirishni davom ettirish');
     if (t.phone) await m.press('To‘g‘ri');
-    else await m.page.keyboard.press('1');
+    else {
+      // The digit goes to the button and judges nothing; Enter does.
+      await m.page.keyboard.press('1');
+      t.check((await heading(m)) === second, 'a digit alone accepted a paper');
+      await m.page.keyboard.press('Enter');
+    }
     await goesOn(m, second);
     await m.press('To‘g‘ri');
     await m.at(caseOf(a));

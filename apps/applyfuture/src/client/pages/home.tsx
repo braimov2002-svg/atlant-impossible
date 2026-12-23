@@ -8,7 +8,7 @@ import type { Question } from '../../shared/profile';
 import type { AppRow, DocInfo } from '../../shared/types';
 import { askedBy, stillOpen } from '../answers/steps';
 import { AppLine } from '../applications/row';
-import { dueOf, groupOf, useOrder, wasSent } from '../applications/when';
+import { dueOf, groupOf, isLastDay, useOrder, wasSent } from '../applications/when';
 import { isOwn, useWays, whereOf } from '../applications/words';
 import { useApp, useErrorText, useFmt, useT } from '../context';
 import { useGet } from '../data';
@@ -112,7 +112,7 @@ function NextPanel({ now }: { now: Now }) {
       }
       case 'papers': return [t('papers', { n: app.docs.total - app.docs.done }), by('papers_text'), 'upload-simple'];
       case 'fields': return [t('fields', { n: now.fields }), by('send_text'), 'note-pencil'];
-      case 'send': return [t('send'), by('send_text'), 'paper-plane-tilt'];
+      case 'send': return isLastDay(app) ? [t('submit_today'), t('submit_last', { uni, where })] : [t('send'), by('send_text'), 'paper-plane-tilt'];
       case 'wait': {
         if (app.status === 'waitlist') return [a('waitlist_big'), t('waitlist_text', { uni })];
         const ours = app.turn === 'staff' && dueOf(app);

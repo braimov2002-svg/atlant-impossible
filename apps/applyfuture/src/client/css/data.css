@@ -103,7 +103,7 @@ html:has(.da-group) :not(dialog) > .toasts { top: calc(var(--top) + 12px); botto
 /* Buttons that are only words begin where the fields above them do. */
 .da-pane .btn.quiet { margin-left: -16px; }
 /* Two dates in a row: the longest month still has to fit. */
-.da-fields .date-parts { grid-template-columns: 48px minmax(0, 1fr) 64px; gap: 4px; }
+.da-fields .date-parts { grid-template-columns: 3rem minmax(0, 1fr) 4rem; gap: 4px; }
 .da-fields .date-parts > select { padding-left: 10px; padding-right: 26px; background-position: right 6px center; }
 @container da-fields (min-width: 400px) {
   .da-fields-in { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -167,6 +167,7 @@ html:has(.da-group) :not(dialog) > .toasts { top: calc(var(--top) + 12px); botto
 .di-read { container: da-group / inline-size; gap: 28px; }
 .di-read-head { display: grid; gap: 12px; justify-items: start; }
 .di-gaps { display: flex; gap: 10px; }
+.di-from { display: inline-block; padding-block: 3px; }
 .di-gaps > .icon { flex: none; margin-top: 2px; color: var(--link); }
 .di-gaps.ok > .icon { color: var(--ok); }
 .di-open { border-block: 1px solid var(--line); }
@@ -201,6 +202,7 @@ html:has(.da-group) :not(dialog) > .toasts { top: calc(var(--top) + 12px); botto
 
 /* --- files --------------------------------------------------------------------------- */
 .di-drop { margin-top: 10px; }
+.di-drop, .di-files { max-width: 860px; }
 .di-files.over { outline: 2px dashed var(--path); outline-offset: 10px; border-radius: var(--r-panel); }
 .di-file { display: grid; gap: 14px; }
 .di-file:focus { outline: none; border-radius: var(--r-panel); }
@@ -213,7 +215,7 @@ html:has(.da-group) :not(dialog) > .toasts { top: calc(var(--top) + 12px); botto
 .di-wrongs { display: grid; gap: 10px; padding-block: 8px; }
 .di-wrongs > li { overflow-wrap: anywhere; }
 .di-by-mouse { display: grid; justify-items: center; gap: 12px; }
-@media (pointer: coarse) { .di-by-mouse { display: none; } }
+@media (pointer: coarse) { .di-by-mouse { display: none; } .di-drop { justify-items: start; text-align: left; } }
 
 /* === the lists of the desk (dl-) =========================================== */
 
@@ -260,7 +262,7 @@ html:has(.da-group) :not(dialog) > .toasts { top: calc(var(--top) + 12px); botto
 @media (hover: hover) { .dl-table tbody > tr:not(.dl-head):hover { background: var(--tint); } }
 .dl-table .dl-head th { padding-top: 22px; color: var(--ink); font-size: 1rem; font-weight: 650; }
 .dl-table .dl-head:hover { background: none; }
-.dl-name { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); font-weight: 650; text-decoration: none; }
+.dl-name { display: inline-flex; align-items: center; gap: 10px; min-height: 24px; color: var(--ink); font-weight: 650; text-decoration: none; }
 .dl-table tr:hover .dl-name { text-decoration: underline; text-underline-offset: 0.18em; }
 .dl-cover { display: grid; gap: 6px; max-width: 150px; }
 .dl-cover .meter { height: 5px; }

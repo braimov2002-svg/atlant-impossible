@@ -37,15 +37,15 @@ function List({ list }: { list: AppRow[] }) {
   const away = [...at('staff'), ...at('university')];
   /** What the university says about these it says to the student. */
   const theirs = at('university').filter(isOwn);
-  const says = mine ? 'waiting' : away.length ? 'nothing_now' : at('won').length ? 'won' : 'none_open';
+  const says = mine ? 'waiting' : away.length ? 'nothing_now' : at('won').length ? 'won' : at('shut').length ? 'shut_big' : 'none_open';
   return (
     <>
       <div className="ap-top">
-        <h2 className="answer">{t(says, { n: mine })}</h2>
+        <h2 className="answer">{t(says, { n: mine || at('shut').length })}</h2>
         {says === 'nothing_now' && <p className="lead muted">{[theirs.length < away.length && t('nothing_now_text'), theirs.length > 0 && t('nothing_now_own')].filter(Boolean).join(' ')}</p>}
-        {says === 'none_open' && <Btn size="l" to="/study">{t('choose_uni')}</Btn>}
+        {(says === 'none_open' || says === 'shut_big') && <Btn size="l" to="/study">{t('choose_uni')}</Btn>}
       </div>
-      {GROUPS.map(([g, name]) => at(g).length > 0 && <Section key={g} title={name !== says && t(name)}>{rows(at(g))}</Section>)}
+      {GROUPS.map(([g, name]) => at(g).length > 0 && <Section key={g} title={name !== says && !(g === 'shut' && says === 'shut_big') && t(name)}>{rows(at(g))}</Section>)}
       {over.length > 0 && (
         // The address remembers it: whoever comes back from one of them finds the list as it was left.
         <div onToggle={ended ? undefined : (e) => setQuery({ over: (e.target as HTMLDetailsElement).open ? '1' : null })}>

@@ -102,7 +102,7 @@ export function History({ events, student, first = 5 }: { events: AppEvent[]; st
           );
         })}
       </ol>
-      {!all && list.length > first && <div><Btn kind="quiet" size="s" onClick={() => setAll(true)}>{t('earlier', { n: list.length - first })}</Btn></div>}
+      {!all && list.length > first && <div className="history-more"><Btn kind="quiet" size="s" onClick={() => setAll(true)}>{t('earlier', { n: list.length - first })}</Btn></div>}
     </div>
   );
 }

@@ -38,7 +38,6 @@
 .ap-do:empty { display: none; }
 .ap-do > .btn.quiet { padding-inline: 12px; }
 /* Everything is ready: the biggest button of the app. */
-.btn.ap-send { min-height: 68px; padding-inline: 44px; font-size: 1.375rem; font-weight: 700; }
 .ap-starts { display: grid; gap: 8px; width: 100%; }
 .ap-two { display: grid; text-align: left; line-height: 1.25; }
 .ap-two > small { font-weight: 500; font-size: 0.9375rem; }
@@ -58,14 +57,13 @@
 .ap-number { display: flex; align-items: center; gap: 2px; }
 .ap-number > .icon-btn { margin-block: -12px; }
 @media (max-width: 599px) {
-  .ap-do > .btn { width: 100%; }
-  .ap-do > .ap-send { padding-inline: 12px; }
+  .ap-do > .btn { width: 100%; padding-inline: 12px; }
 }
 
 /* papers */
 .ap-papers > * + *:not(.ap-part) { border-top: 1px solid var(--line); }
 .ap-paper { --press: 44px; position: relative; align-items: flex-start; gap: 12px; min-height: 0; }
-.ap-paper > .icon:first-child { margin-top: calc((var(--press) - 26px) / 2); color: var(--link); }
+.ap-paper > .icon:first-child { margin-top: calc((var(--press) - 26px) / 2); color: var(--muted); }
 .ap-paper > .doc-state { align-self: center; }
 .ap-paper > .row-main { align-content: center; min-height: var(--press); }
 .ap-part { padding-top: 0; }
@@ -93,6 +91,7 @@ button.ap-whole:not(.btn) { font: inherit; text-align: left; }
 @media (min-width: 600px) { .ap-goes { columns: 2; column-gap: 20px; } }
 
 /* facts and people */
+.ap-unknown { color: var(--muted); font-weight: 400; }
 .ap-links { display: flex; flex-wrap: wrap; gap: 20px; margin-top: 12px; }
 .ap-links > .link { position: relative; }
 .ap-links > .link::after { content: ''; position: absolute; inset: -13px -6px; }
@@ -113,7 +112,7 @@ button.ap-whole:not(.btn) { font: inherit; text-align: left; }
 
 /* the conversation fills the window and leaves the page nothing to scroll */
 .ap-talk { margin-bottom: -22px; }
-.ap-talk:has(> p) { --head: 86px; }
+.ap-talk:has(> p) { --head: 88px; }
 .ap-talk > p { margin-bottom: 6px; line-height: 22px; }
 .ap-hush { max-width: 46ch; margin-inline: auto; padding: 20px; color: var(--muted); text-align: center; }
 @media (min-width: 600px) { .ap-ask { --head: max(190px, calc(100dvh - 520px)); } }
@@ -129,4 +128,10 @@ button.ap-whole:not(.btn) { font: inherit; text-align: left; }
 
 /* admitted: the sign with the way up stands behind the words, and the way crosses none of them */
 .ap-won > .ap-in { position: relative; z-index: 1; }
-@media (min-width: 600px) { .ap-won :is(.ap-do, .ap-strip) { max-width: calc(100% - 100px); } }
+@media (min-width: 600px) {
+  .ap-won > .summit { right: -36px; bottom: -40px; width: 190px; }
+  .ap-won .ap-strip { max-width: calc(100% - 120px); }
+}
+
+/* The way stands below in words, and this one is drawn in white. */
+@media print { .ap-in > .route { display: none; } }

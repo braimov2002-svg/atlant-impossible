@@ -40,7 +40,7 @@ export function mailHtml(m: Mail) {
     ? `<p style="margin:24px 0 8px"><a href="${esc(m.button.url)}" style="display:inline-block;background:#1d4ed8;color:#ffffff;text-decoration:none;font-size:16px;line-height:20px;font-weight:600;padding:14px 24px;border-radius:12px">${esc(m.button.label)}</a></p>`
     : '';
   // The hidden words are what a phone shows under the subject: the news, not the subject once more.
-  return `<!doctype html><html lang="${m.lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"></head>
+  return `<!doctype html><html lang="${m.lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${esc(m.subject)}</title></head>
 <body style="margin:0;background:#f8fafc;font-family:Inter,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">
 <div style="display:none;max-height:0;overflow:hidden">${esc(lines[0] ?? '')}</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:28px 14px">

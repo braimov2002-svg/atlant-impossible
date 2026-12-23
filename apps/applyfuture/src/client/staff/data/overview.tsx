@@ -129,7 +129,7 @@ function Table({ list }: { list: DataCountry[] }) {
   const n = (x: number) => (x ? f.num(x) : <None />);
   return (
     <div className="dl-table">
-      <table className="table">
+      <table className="table" aria-label={t('countries')}>
         <thead>
           <tr>
             <th>{t('countries')}</th><th className="dl-room">{t('f_state')}</th><th>{t('dl_h_list')}</th><th className="right dl-room">{t('dl_h_published')}</th><th className="right">{t('all_programs')}</th><th className="right">{t('s_confirmed')}</th>

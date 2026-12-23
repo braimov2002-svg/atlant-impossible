@@ -210,9 +210,14 @@ export default {
       await s.open(`/apps/${a.id}`);
       await says(s, 'Qabul qilindingiz!');
       const crossed = await s.page.locator('.ap-won').evaluate((panel) => {
-        const way = panel.querySelector('.summit-way').getBoundingClientRect();
-        const lies = (r) => r.right > way.left && r.left < way.right && r.bottom > way.top;
-        return [...panel.querySelectorAll('.btn, .ap-strip b, .ap-strip span')].filter((x) => lies(x.getBoundingClientRect())).map((x) => x.textContent);
+        // The way must not cross a button, and the mountain itself must not lie behind small words.
+        const on = (x, of) => {
+          const words = document.createRange();
+          words.selectNodeContents(x);
+          const [r, box] = [x.matches('.btn') ? x.getBoundingClientRect() : words.getBoundingClientRect(), panel.querySelector(of).getBoundingClientRect()];
+          return r.right > box.left && r.left < box.right && r.bottom > box.top;
+        };
+        return [...panel.querySelectorAll('.btn, .ap-strip b:not(:has(.tab-num)), .ap-strip span')].filter((x) => on(x, x.matches('.btn') ? '.summit-way' : '.summit')).map((x) => x.textContent);
       });
       t.check(!crossed.length, `at ${width} it crosses: ${crossed.join(', ')}`);
     }
@@ -424,6 +429,24 @@ export default {
     await s.page.unrouteAll();
     await inside(s, SENT, 'Arizani topshirdim');
     await says(s, 'Universitetga topshirildi');
+  },
+
+  'on the very last day a draft leads to the steps, and an answer that comes before the interview can be marked': async (t) => {
+    const s = await t.student({ profile: true });
+    const a = await apply(t, s);
+    await stands(s, a.id, (x) => ({ close_on: day(0), close_sure: true, blocks: [], shut: null, missing: [], items: x.items.map((i) => ({ ...i, state: 'verified', reason: '' })) }));
+    await s.open(`/apps/${a.id}`);
+    await s.sees(/Bugun oxirgi kun/);
+    await s.page.locator('.ap-do .btn').first().filter({ hasText: 'Qadamlarni ko‘rish' }).click();
+    await s.page.locator('#ap-ahead > details[open]').waitFor();
+    t.check(await s.page.evaluate(() => document.activeElement.matches('#ap-ahead summary')), 'the keyboard stays behind at the button');
+    await s.page.unrouteAll();
+
+    await mark(s, a.id, 'draft', 'sent');
+    await mark(s, a.id, 'sent', 'interview', { interview_at: `${day(4)}T06:00:00.000Z` });
+    await s.open(`/apps/${a.id}`);
+    await answers(s, 'Qabul qildi', null, 'Universitet allaqachon javob berdi');
+    await says(s, 'Qabul qilindingiz!');
   },
 
   'the university closes while we are still checking: nobody has to wait for us, and afterwards our staff ask': async (t) => {

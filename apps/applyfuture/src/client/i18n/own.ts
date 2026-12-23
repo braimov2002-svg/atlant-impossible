@@ -104,6 +104,13 @@ export const own = dict({
     'Мы можем не успеть проверить её до последнего дня. Отправьте её сегодня же или подайте сами, не дожидаясь нас.',
     'We may not have time to check it before the last day. Send it today, or submit it yourself without waiting for us.',
   ],
+  last_day: [
+    "Bugun oxirgi kun, tekshirib ulgurmasligimiz mumkin. Bizni kutmay, arizani {where} o'zingiz topshiring.",
+    'Сегодня последний день, и проверить заявку мы можем не успеть. Подайте её {where} сами, не дожидаясь нас.',
+    'Today is the last day, and we may not have time to check the application. Submit it {where} yourself, without waiting for us.',
+  ],
+  steps_btn: ["Qadamlarni ko'rish", 'Посмотреть шаги', 'See the steps'],
+  w_last: ["Bugun o'zingiz topshiring", 'Подайте её сегодня сами', 'Submit it yourself today'],
   send_q: ['Arizani tekshiruvga yuborasizmi?', 'Отправить заявку на проверку?', 'Send the application for checking?'],
   send_how: [
     "Bu hali universitetga topshirish emas: avval xodimimiz tekshiradi, keyin {where} o'zingiz topshirasiz.",
@@ -146,6 +153,7 @@ export const own = dict({
   tracking_hint: ["Kvitansiyada yozilgan: jo'natma qayerdaligi shu raqam bilan bilinadi.", 'Он есть на квитанции: по нему видно, где посылка.', 'It is on the receipt, and shows where the parcel is.'],
 
   // --- the university's turn: it answers the student, not us
+  answered_early: ['Universitet allaqachon javob berdi', 'Университет уже ответил', 'The university has already answered'],
   answered: ['Universitet javob berdi', 'Университет ответил', 'The university has answered'],
   answer_text: [
     "Javob taxminan {day}da kutiladi. U bizga emas, sizga keladi: emailingizni, spam bo'limini ham tekshirib turing. Kelsa, shu yerda belgilang.",

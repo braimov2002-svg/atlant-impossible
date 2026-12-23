@@ -86,7 +86,7 @@ function Groups({ groups, kind }: { groups: DataGroup[]; kind: Kind }) {
     <>
       {table ? (
         <div className="dl-table dl-narrow">
-          <table className="table">
+          <table className="table" aria-label={t('sources')}>
             <thead><tr><th>{t('sources')}</th><th className="right">{t('dl_h_facts')}</th>{kind === 'old' && <th className="dl-lack">{t('dl_h_oldest')}</th>}</tr></thead>
             {places.map((p) => (
               <tbody key={p.key}>

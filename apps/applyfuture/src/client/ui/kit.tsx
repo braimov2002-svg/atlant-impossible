@@ -102,7 +102,8 @@ export function CopyBtn({ text, label, kind = 'quiet', children }: { text: strin
       document.execCommand('copy');
       el.remove();
     }
-    toast(t('copied'));
+    // What fits into a line is named: many of these stand below one another.
+    toast(text.length > 60 || text.includes('\n') ? t('copied') : `${t('copied')}: ${text}`);
   };
   return children ? <Btn kind={kind} size="s" icon="copy" onClick={copy}>{children}</Btn> : <IconBtn icon="copy" size={20} label={label ?? t('copy')} onClick={copy} />;
 }

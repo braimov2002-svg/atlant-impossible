@@ -42,7 +42,8 @@ function Desk({ view, split, inside }: { view: View; split: boolean; inside: boo
   const { institution, words: { t } } = useDesk();
   const { place, reports } = institution!;
   const part = view === 'programs' ? <Programs split={split} /> : view === 'general' ? <General /> : view === 'reports' ? <Reports /> : <Pages split={split} />;
-  if (inside) return part;
+  const whole = (view === 'programs' || view === 'pages') && <h2 className="sr">{t(view === 'pages' ? 'i_by_page' : 'i_by_program')}</h2>;
+  if (inside) return <>{whole}{part}</>;
   return (
     <>
       <Head />
@@ -56,7 +57,7 @@ function Desk({ view, split, inside }: { view: View; split: boolean; inside: boo
           { key: 'reports', label: t('i_reports'), count: reports.length || undefined },
         ]}
       />
-      <div className={view === 'general' || view === 'reports' ? 'stack g48 di-narrow' : undefined}>{part}</div>
+      <div className={view === 'general' || view === 'reports' ? 'stack g48 di-narrow' : undefined}>{whole}{part}</div>
     </>
   );
 }

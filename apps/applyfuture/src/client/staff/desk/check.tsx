@@ -115,9 +115,13 @@ function Paper({ a, i, who: { data: who, error: lost }, draft, setDraft, onNext,
   // The keyboard and a screen reader go on at the new paper, not at the button of the last one.
   const head = useRef<HTMLHeadingElement>(null);
   useEffect(() => head.current?.focus({ preventScroll: true }), []);
+  const all = useRef<HTMLDivElement>(null);
   const box = useRef<HTMLFormElement>(null);
+  const began = useRef(false);
   useEffect(() => {
-    if (!refusing) return;
+    // Given up: the keys go on working here.
+    if (!refusing) return void (began.current && head.current?.focus({ preventScroll: true }));
+    began.current = true;
     box.current?.scrollIntoView({ block: 'nearest' });
     // On a phone the keyboard would cover the ready-made reasons.
     if (mouse) box.current?.querySelector('textarea')?.focus({ preventScroll: true });
@@ -147,10 +151,12 @@ function Paper({ a, i, who: { data: who, error: lost }, draft, setDraft, onNext,
     void judge('rejected', why);
   };
 
+  // Letters and digits work only while one is at the paper, and none of them judges it by itself: 1 goes to the button, Enter presses it.
   useEffect(() => {
     const press = (e: KeyboardEvent) => {
       if (e.repeat || e.altKey || e.ctrlKey || e.metaKey || !(e.target instanceof HTMLElement) || e.target.closest('input, textarea, select') || document.querySelector('dialog[open]')) return;
-      const act = { '1': !refusing && doc && right, '2': !refusing && doc && wrong, ArrowLeft: () => onStep(-1), ArrowRight: () => onStep(1), Escape: () => void (refusing ? drop() : go(back)) }[e.key];
+      const here = !refusing && doc && all.current?.contains(e.target);
+      const act = { '1': here && (() => all.current!.querySelector<HTMLElement>('.dk-yes')?.focus()), '2': here && wrong, ArrowLeft: () => onStep(-1), ArrowRight: () => onStep(1), Escape: () => void (refusing ? drop() : go(back)) }[e.key];
       if (!act || busy) return;
       e.preventDefault();
       act();
@@ -175,7 +181,7 @@ function Paper({ a, i, who: { data: who, error: lost }, draft, setDraft, onNext,
     if (!own || (await confirm({ title: t('unsaved'), text: t('unsaved_hint'), yes: t('leave'), no: t('stay'), danger: true }))) setDraft(undefined);
   };
   return (
-    <div className="dk-check">
+    <div className="dk-check" ref={all} tabIndex={-1}>
       <div>
         {doc ? <FileView url={`/documents/${doc.id}/file`} name={doc.name} mime={doc.mime} size={doc.size} />
           : lost ? <ErrorLine error={lost} />
@@ -212,7 +218,7 @@ function Paper({ a, i, who: { data: who, error: lost }, draft, setDraft, onNext,
             <ErrorLine error={error} />
             <div className="dk-choice">
               <Btn kind="line" icon={was ? undefined : 'x'} disabled={busy || !doc} onClick={wrong}>{t(was ? 'wrong_again' : 'wrong')}{key('2')}</Btn>
-              <Btn icon={open || i.state === 'rejected' ? 'check' : undefined} busy={busy} disabled={!doc} onClick={right}>{t(open ? 'right' : i.state === 'rejected' ? 'right_after_all' : 'paper_next')}{key('1')}</Btn>
+              <Btn className="dk-yes" icon={open || i.state === 'rejected' ? 'check' : undefined} busy={busy} disabled={!doc} onClick={right}>{t(open ? 'right' : i.state === 'rejected' ? 'right_after_all' : 'paper_next')}{key('1')}</Btn>
             </div>
           </div>
         )}

@@ -108,7 +108,7 @@ function OneProgram({ box, program, fact }: { box: RefObject<HTMLDivElement | nu
     const list = byPage(desk, some).flatMap((g) => (g.source ? [{ ...g.source, first: g.facts[0] }] : []));
     return list.length > 0 && (
       <p className="small muted">
-        {t('i_from_pages')}: {list.map((s, n) => <span key={s.id}>{n > 0 && ', '}<Link className="link" to={deskOf(place.id, { source: String(s.id), fact: keyOf(s.first) })}>{s.title}</Link></span>)}
+        {t('i_from_pages')}: {list.map((s, n) => <span key={s.id}>{n > 0 && ', '}<Link className="link di-from" to={deskOf(place.id, { source: String(s.id), fact: keyOf(s.first) })}>{s.title}</Link></span>)}
       </p>
     );
   };

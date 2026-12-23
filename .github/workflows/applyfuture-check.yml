@@ -1,8 +1,9 @@
 name: ApplyFuture browser walks
 
 # Starts ApplyFuture with invented people and walks through it in a real browser the way
-# a person does, on phone and on desktop size (apps/applyfuture/test/browser). The rules and the
-# server are tested in CI. On a Windows computer it starts it with the command of the README.
+# a person does, on phone and on desktop size and as inside the app for iPhone and Android
+# (apps/applyfuture/test/browser). The rules and the server are tested in CI. On a Windows
+# computer it starts it with the command of the README.
 
 on:
   push:
@@ -19,13 +20,16 @@ concurrency:
 
 jobs:
   walks:
-    name: Walks on ${{ matrix.size }} size
+    name: Walks ${{ matrix.where }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
-        size: [phone, desktop]
+        include:
+          - { where: on phone size, how: --size phone }
+          - { where: on desktop size, how: --size desktop }
+          - { where: inside the phone app, how: '--size phone --app http://127.0.0.1:8790' }
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -38,11 +42,11 @@ jobs:
         run: |
           node apps/applyfuture/scripts/demo.mjs --port 8790 --web 5174 --dir "$RUNNER_TEMP/demo" --fresh --many > demo.log 2>&1 &
           timeout 240 bash -c 'until grep -q READY demo.log; do sleep 2; done' || { cat demo.log; exit 1; }
-      - run: node apps/applyfuture/test/browser/run.mjs --web 5174 --size ${{ matrix.size }} --jobs 3 --shots failed
+      - run: node apps/applyfuture/test/browser/run.mjs --web 5174 ${{ matrix.how }} --jobs 3 --shots failed
       - uses: actions/upload-artifact@v7
         if: failure()
         with:
-          name: failed-${{ matrix.size }}
+          name: failed ${{ matrix.where }}
           path: |
             failed
             demo.log

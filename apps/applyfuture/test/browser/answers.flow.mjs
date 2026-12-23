@@ -318,7 +318,7 @@ export default {
     await s.at('/study/answers');
     down = false;
     await s.press('Try again');
-    await s.sees('Saved');
+    await s.sees(/^Saved/); // "Not saved" ends with it too
     await s.seesNot('Not saved');
     const { goals, extra } = await told(s);
     t.check(goals.budget === 7500 && extra.work_years === 2, `kept: ${goals.budget}, ${extra.work_years}`);

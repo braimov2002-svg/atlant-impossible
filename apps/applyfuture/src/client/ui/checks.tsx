@@ -5,7 +5,7 @@ import type { ReactNode } from 'react';
 import type { Fact, Proof, Source, University } from '../../shared/catalog';
 import type { Check, Group, Judged, State } from '../../shared/judge';
 import type { Question } from '../../shared/profile';
-import { askFor, useSay } from '../say';
+import { askFor, named, useSay } from '../say';
 import { Link } from '../router';
 import type { IconName } from './icons';
 import { Btn, Icon } from './kit';
@@ -50,6 +50,8 @@ export function Checks({ j, u, unsure, blank, staff }: ChecksProps) {
     // The calendar and what nobody has determined are the same for everybody.
     const plain = blank && c.key !== 'window' && c.why !== 'doubt';
     const have = plain ? '' : say.have(c, unsure);
+    // A condition of no usual kind has taken its name from the note.
+    const note = c.key === 'other' ? named(say.f.text(c.note))[1] : say.f.text(c.note);
     // There is time enough for these papers, but they are not there: nothing to put a tick at.
     const prepare = c.why === 'to_prepare';
     return (
@@ -58,7 +60,7 @@ export function Checks({ j, u, unsure, blank, staff }: ChecksProps) {
         <span className="check-body">
           <b>{name}{!plain && !prepare && <span className="sr">, {t(c.state)}</span>}</b>
           {c.soft && <span className="check-have">{say.f.upper(t('soft'))}</span>}
-          {c.note && <span className="check-note">{say.f.text(c.note)}</span>}
+          {note && <span className="check-note">{note}</span>}
           {have && <span className="check-have">{have}</span>}
           {!plain && !staff && c.question && <Link className="link" to={askFor(c.question)}>{t(`q_${c.question}`)}</Link>}
           {more}

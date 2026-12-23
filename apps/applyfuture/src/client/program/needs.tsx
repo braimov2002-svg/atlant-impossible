@@ -7,9 +7,9 @@ import { inUsd, type Rates } from '../../shared/rounds';
 import { useFmt, useT } from '../context';
 import { program as words } from '../i18n/program';
 import { Link } from '../router';
-import { askFor, useSay } from '../say';
+import { askFor, named, useSay } from '../say';
 import { Checks, Origin } from '../ui/checks';
-import { Icon, Section } from '../ui/kit';
+import { Fold, Icon, Section } from '../ui/kit';
 
 /** They decide nothing by themselves, so the rules do not weigh them: they are told. */
 const TOLD = ['interview', 'contest', 'women'] as const;
@@ -64,29 +64,34 @@ export function Visa({ p, country, citizenship, rates }: { p: Program; country: 
   const rules = visaRules(country.visa, p.level, citizenship);
   const free = p.routes.some((r) => r.kind === 'none') && rules.some((r) => r.kind === 'language');
   const usd = (r: VisaRule) => (r.amount && r.currency && r.currency !== 'USD' ? inUsd(r.amount, r.currency, rates) : null);
+  const rule = (r: VisaRule, i: number) => {
+    const about = usd(r);
+    const [name, note] = r.kind === 'document' || r.kind === 'other' ? named(f.text(r.note)) : ['', f.text(r.note)];
+    return (
+      <li key={i} className="plain">
+        <span className="check-dot" />
+        <span className="check-body">
+          <b>{name || t(`v_${r.kind}`)}{r.amount && r.currency ? `: ${f.money(r.amount, r.currency)}` : ''}</b>
+          {about && <span className="check-have">{f.usd(about)}</span>}
+          {note && <span className="check-note">{note}</span>}
+          {r.citizenship && <span className="check-have">{t('v_for', { country: f.country(r.citizenship) })}</span>}
+          <Origin proof={r.proof} sources={country.sources} term={r.term} />
+        </span>
+      </li>
+    );
+  };
+  // Many of them are opened by a press: the money and the language come first.
+  const first = rules.length > 7 ? 5 : rules.length;
   return (
     <section id="visa" className="panel pg-visa">
       <h2 className="h2"><Icon name="airplane-tilt" size={26} />{t('visa')}</h2>
       <p>{t('visa_text', { country: f.country(country.code) })}</p>
       {free && <p><b>{t('visa_language')}</b></p>}
       {rules.length > 0 ? (
-        <ul className="checks">
-          {rules.map((r, i) => {
-            const about = usd(r);
-            return (
-              <li key={i} className="plain">
-                <span className="check-dot" />
-                <span className="check-body">
-                  <b>{t(`v_${r.kind}`)}{r.amount && r.currency ? `: ${f.money(r.amount, r.currency)}` : ''}</b>
-                  {about && <span className="check-have">{f.usd(about)}</span>}
-                  {r.note && <span className="check-note">{f.text(r.note)}</span>}
-                  {r.citizenship && <span className="check-have">{t('v_for', { country: f.country(r.citizenship) })}</span>}
-                  <Origin proof={r.proof} sources={country.sources} term={r.term} />
-                </span>
-              </li>
-            );
-          })}
-        </ul>
+        <>
+          <ul className="checks">{rules.slice(0, first).map(rule)}</ul>
+          {rules.length > first && <Fold title={t('visa_more', { n: rules.length - first })}><ul className="checks">{rules.slice(first).map(rule)}</ul></Fold>}
+        </>
       ) : <p className="pg-hint">{t('visa_none')}</p>}
     </section>
   );

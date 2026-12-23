@@ -168,6 +168,7 @@ export default {
     await s.at(/^\/apps\/\d+$/);
     const { applications: [made] } = await s.api('GET', '/applications');
     t.check(made.program.code === 'bachelor-en' && made.term === round.term, `applied for ${made.program.code}, ${made.term}`);
+    await s.ready();
     await s.api('DELETE', `/applications/${made.id}`);
     const after = await on(1);
     t.check(!/You can apply now|today|tomorrow/.test(after), `the day after: ${after}`);
@@ -263,6 +264,34 @@ export default {
     await s.open(KOREAN);
     await s.sees('Conditional admission: a language course first');
     t.check(!(await count(s, 'text=See that course')), 'a course that is not there is led to');
+  },
+
+  'what is of no usual kind bears a name of its own, and long lists are opened by a press': async (t) => {
+    const g = await t.guest('en');
+    const text = (en) => ({ en, uz: en, ru: en });
+    await alter(g, (u) => {
+      const p = programOf(u, ENGLISH);
+      p.majors = Array.from({ length: 12 }, (_, i) => `Subject ${String.fromCharCode(65 + i)}`);
+      p.needs = [...p.needs, { kind: 'other', note: text('One official exam result is a must: SAT, ACT or AP, whichever you have, and it must be at hand when you apply. Ask us.'), proof: p.checked }];
+    });
+    await g.page.route('**/api/catalog', async (route) => {
+      const response = await route.fetch();
+      const json = await response.json();
+      const korea = json.countries.find((c) => c.code === 'KR');
+      const [rule] = korea.visa;
+      korea.visa = [rule, ...Array.from({ length: 8 }, (_, i) => ({ ...rule, kind: 'other', amount: null, citizenship: '', levels: [], note: text(`Rule number ${i + 1}. And what it means.`) }))];
+      await route.fulfill({ response, json });
+    });
+    await g.open(ENGLISH);
+    await has(t, g, 'requirements', 'One official exam result is a must\n', 'SAT, ACT or AP, whichever you have');
+    await has(t, g, 'visa', 'Rule number 4\n', 'And what it means.', '4 more rules');
+    await g.seesNot('Rule number 5');
+    await g.page.getByText('4 more rules').click();
+    await g.sees('Rule number 8');
+    await has(t, g, 'programme', 'Subject A, Subject B, Subject C, Subject D, Subject E\n', '7 more');
+    await g.seesNot(/Subject F/);
+    await g.page.getByText('7 more', { exact: true }).click();
+    await g.sees('Subject F, Subject G, Subject H, Subject I, Subject J, Subject K, Subject L');
   },
 
   'the papers a student has uploaded are ticked off, in the list and in the verdict': async (t) => {

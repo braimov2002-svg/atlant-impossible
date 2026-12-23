@@ -91,8 +91,24 @@ function guided(page) {
   const loaded = async ({ timeout = 10_000 } = {}) => {
     const ask = () => Promise.race([page.evaluate(() => !window.leaving && document.readyState === 'complete').catch(() => false), new Promise((done) => setTimeout(done, 1000, false))]);
     for (const till = Date.now() + timeout; !(await ask()); await new Promise((done) => setTimeout(done, 100))) {
-      if (Date.now() > till) throw new Error(`the page did not load in ${timeout / 1000} s: ${page.url()}`);
+      if (Date.now() > till) throw new Error(`the page did not load in ${timeout / 1000} s: ${page.url()} (${await stood()})`);
     }
+  };
+  // What the browser told of its way there, for the message: did it ask the server at all, was it answered, and does the page still speak?
+  const told = [];
+  const tell = (what) => (told.push([Date.now(), what]), told.length > 12 && told.shift());
+  const main = (r) => { try { return r.isNavigationRequest() && r.frame() === page.mainFrame(); } catch { return false; } };
+  page.on('request', (r) => main(r) && tell('asked'));
+  page.on('response', (r) => main(r.request()) && tell(`answered ${r.status()}`));
+  page.on('requestfailed', (r) => main(r) && tell(`failed: ${r.failure()?.errorText}`));
+  page.on('framenavigated', (f) => f === page.mainFrame() && tell('arrived'));
+  page.on('domcontentloaded', () => tell('read'));
+  page.on('load', () => tell('loaded'));
+  page.on('crash', () => tell('crashed'));
+  const stood = async () => {
+    const now = Date.now();
+    const says = await Promise.race([page.evaluate(() => `${document.readyState}, leaving ${window.leaving}, ${location.pathname}`).catch((e) => e.message.split('\n')[0]), new Promise((done) => setTimeout(done, 2000, 'no word from the page'))]);
+    return `${told.map(([at, what]) => `${what} ${((now - at) / 1000).toFixed(1)} s ago`).join(', ') || 'nothing was told'}; now: ${says}`;
   };
   const goto = page.goto.bind(page);
   const again = async (act, tries = 4) => {

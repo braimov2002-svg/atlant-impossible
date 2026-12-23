@@ -660,7 +660,8 @@ export default {
     await s.open('/staff/data/preview');
     for (const who of [g, s]) {
       t.check(!(await who.page.locator('.pv').count()), 'the preview opens for somebody who is not one of our staff');
-      const status = (await who.ctx.request.get(`${t.web}/api/data/institutions/${id}/rows`)).status();
+      // As this person, who has a key instead of cookies in the phone app.
+      const status = await who.api('GET', `/data/institutions/${id}/rows`).then(() => 200, (e) => Number(/→ (\d+)/.exec(e.message)?.[1]));
       t.check(status === (who === g ? 401 : 403), `the rows answer ${status}`);
     }
     await a.api('DELETE', `/data/institutions/${id}`);

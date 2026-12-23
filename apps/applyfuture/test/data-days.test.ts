@@ -116,6 +116,12 @@ describe('once a day', () => {
 
     await checks(staff, ofTable(await detailOf(staff, id), 'intakes'));
     expect(await stored(app)).toEqual({ term: TERM, close_on: day(15), close_sure: 1 });
+
+    // Its page has moved: until it is read there again the day is not sure, and that is said at once.
+    const now = await detailOf(staff, id);
+    const page = now.sources.find((s) => s.id === ofTable(now, 'intakes')[0].source_id)!;
+    await does(staff)('PATCH', `/data/sources/${page.id}`, { was: page, url: 'https://days.example/moved', moved: true });
+    expect(await stored(app)).toEqual({ term: TERM, close_on: day(15), close_sure: 0 });
   });
 
   it('whoever has a draft at an institution that is no longer shown hears of it, once; nobody else does', async () => {

@@ -377,15 +377,14 @@ app.patch('/sources/:id', async (c) => {
   const again = moved === true && row.kind === s.kind;
   const used = `EXISTS (SELECT 1 FROM ${s.institution_id ? FACTS : `(SELECT source_id, state FROM country_visa_rules)`} f WHERE f.source_id = ? AND f.state <> 'draft')`;
   if (other && !again && (await first(db, `SELECT 1 WHERE ${used}`, s.id))) bad('source_in_use', 409);
-  await together(c, [
+  await change(c, s.institution_id, [
     stopWhen(db, 'NOT EXISTS (SELECT 1 FROM sources WHERE id = ? AND url = ? AND title = ? AND kind = ? AND language IS ?)', s.id, s.url, s.title, s.kind, s.language),
     ...(!other ? [] : !again ? [stopWhen(db, used, s.id)] : FACT_TABLES.map((t) => stmt(db, `UPDATE ${t} SET state = 'outdated' WHERE source_id = ? AND state IN ('confirmed', 'unknown')`, s.id))),
     stmt(db, 'UPDATE sources SET url = ?, title = ?, kind = ?, language = ? WHERE id = ?', row.url, row.title, row.kind, row.language, s.id),
     ...logLines(c, [{ action: 'edit', table: 'sources', row_id: s.id, source: s.id, institution: s.institution_id, country: s.country, before: { url: s.url, title: s.title, kind: s.kind }, after: { url: row.url, title: row.title, kind: row.kind } }]),
-    // Students read its title, of a country's page in the head of the catalog.
-    s.institution_id ? touch(db, s.institution_id) : stmt(db, `UPDATE countries SET updated_at = ${LATER} WHERE code = ?`, s.country),
-  ]);
-  if (s.institution_id) await renew(db, s.institution_id);
+    // Students read its title in the head of the catalog.
+    ...(s.institution_id ? [] : [stmt(db, `UPDATE countries SET updated_at = ${LATER} WHERE code = ?`, s.country)]),
+  ], other && again);
   return c.json({ ok: true });
 });
 app.delete('/sources/:id', async (c) => {

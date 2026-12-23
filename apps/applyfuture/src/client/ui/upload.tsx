@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { flushSync } from 'react-dom';
 import type { Part } from '../../shared/checklist';
-import { tashkentToday } from '../../shared/dates';
+import { addDays, tashkentToday } from '../../shared/dates';
 import { FILE_MAX } from '../../shared/limits';
 import { certEnds } from '../../shared/rounds';
 import { TEACH_LANGS, TESTS, type DocType, type TeachLang, type TestKey, type Text3 } from '../../shared/names';
@@ -14,7 +14,7 @@ import { dict } from '../i18n';
 import { useProfile } from '../matches';
 import { useDrop } from '../papers/drop';
 import { Pages, type PageShot } from '../papers/pages';
-import { useGuard } from '../router';
+import { go, useGuard } from '../router';
 import { draw, openPicture, pdfOf, toJpeg, type Picture } from '../scan';
 import { Guide, useDocName, useExams, useGuide } from './docs';
 import { confirm, Sheet, toast, unask } from './float';
@@ -47,6 +47,12 @@ const texts = dict({
   language: ['Qaysi tilga tarjima qilingan', 'На какой язык переведено', 'Translated into'],
   expires: ['Amal qilish muddati', 'Действителен до', 'Valid until'],
   expires_hint: ["Hujjatda yozilgan bo'lsa", 'Если указано в документе', 'If it is written on the document'],
+  renewed: [
+    "Pasport yangi bo'lsa, raqami va sanalarini profilda ham almashtiring: universitet formasi uchun ma'lumotlar o'sha yerdan olinadi.",
+    'Если паспорт новый, замените его номер и даты и в профиле: данные для анкеты университета берутся оттуда.',
+    "If the passport is new, change its number and dates in your profile too: the details for the university's form come from there.",
+  ],
+  profile: ['Profilni ochish', 'Открыть профиль', 'Open the profile'],
   name: ['Bu qanday hujjat', 'Что это за документ', 'What it is'],
   name_from: ['Kimdan', 'От кого', 'From whom'],
   making: ['Fayl tayyorlanmoqda', 'Готовим файл', 'Preparing the file'],
@@ -165,7 +171,9 @@ export function UploadSheet({ what, student, files, about, next, onClose, onDone
   // The day of the test stands in the profile already.
   const certs = useProfile().data?.profile.certs.filter((c) => cert && c.test === exam) ?? [];
   const known = certs.map(certEnds).sort().at(-1) || what.expires || '';
-  const ended = !!known && known < today;
+  const renewed = what.type === 'passport' && (what.part ?? 'main') === 'main' && !!what.replaces;
+  // A passport that ends soon gives way to a new one: the day of the old one is not offered for it.
+  const ended = !!known && known < (renewed ? addDays(today, 183) : today);
   /** null: nobody has touched the date yet. */
   const [typed, setTyped] = useState<string | null>(null);
   const expires = typed ?? (ended ? '' : known);
@@ -259,7 +267,7 @@ export function UploadSheet({ what, student, files, about, next, onClose, onDone
           expires_on: (asksDay && expires) || undefined, replaces: strange ? undefined : what.replaces, student,
         }, (part, waits) => setWay({ part, waits }), signal);
         invalidate();
-        toast(t('uploaded'), { action: next });
+        toast(t('uploaded'), { action: renewed && !student ? { label: t('profile'), run: () => void go('/profile/person') } : next });
         if (!live.current) return;
         leaving.current = async () => true;
         onDone?.(id);
@@ -349,6 +357,7 @@ export function UploadSheet({ what, student, files, about, next, onClose, onDone
         )}
         {chosen && main && NAMED.includes(paper.type) && <Input label={t(paper.type === 'recommendation' ? 'name_from' : 'name')} optional value={title} onChange={setTitle} maxLength={120} />}
         {chosen && asksDay && <DateField label={t('expires')} optional={!ended} hint={!ended && t('expires_hint')} error={early && noDay} value={expires} onChange={setTyped} />}
+        {chosen && renewed && !student && <Banner>{t('renewed')}</Banner>}
         {about}
         {!chosen && <div><Guide type={what.type} part={what.part} />{touch && !picture && <HowTo />}</div>}
       </form>

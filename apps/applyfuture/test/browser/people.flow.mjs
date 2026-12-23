@@ -359,7 +359,7 @@ export default {
   },
 
   'whatever a stranger sends us stays text and fits the page, and a picture that does not open says so': async (t) => {
-    const s = await t.student({ name: named('Alisher') });
+    const s = await t.student({ name: `${'A'.repeat(60)} Z`, profile: true });
     const tag = '"><img src=x onerror="document.title=1"><svg/onload="document.title=2">';
     const broken = Buffer.concat([Buffer.from([0xff, 0xd8, 0xff, 0xe0]), Buffer.alloc(300, 7)]);
     const send = async (title) => {
@@ -370,12 +370,16 @@ export default {
     await send(tag);
     await s.api('POST', '/messages', { body: `${tag} javascript:alert(1) ${'A'.repeat(300)}` });
     await s.api('POST', '/requests', { name: `${tag} ${'A'.repeat(100)}`, note: tag });
+    const { id: sent } = await t.application(s, { sent: true });
+    await s.open('/docs');
     const a = await t.member('admin');
-    for (const page of ['/staff/requests', '/staff/messages', `/staff/messages?student=${await idOf(s)}`, await pageOf(s)]) {
+    for (const page of ['/staff/students', `/staff/queue/${sent}`]) await a.open(page);
+    for (const page of ['/staff/requests', '/notifications', '/staff/messages', `/staff/messages?student=${await idOf(s)}`, await pageOf(s)]) {
       await a.open(page);
       await a.page.locator('main').getByText('onerror=').filter({ visible: true }).first().waitFor();
       t.check(!(await a.page.locator('img[src="x"], a[href^="javascript"]').count()), `${page}: what was sent has become a part of the page`);
     }
+    await a.open(`/staff/log?student=${await idOf(s)}`);
     // A link pasted into the search is as long.
     await a.open(`/staff/messages?q=${'A'.repeat(80)}`);
     await a.open(await pageOf(s));

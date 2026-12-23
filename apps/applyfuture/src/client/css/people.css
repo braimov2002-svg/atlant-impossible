@@ -90,7 +90,7 @@
 .pp-part-head { display: flex; align-items: center; justify-content: space-between; gap: 4px 12px; }
 .pp-part-head > .btn { margin-right: -16px; }
 .pp-todo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 10px 10px 10px 16px; border-radius: 12px; background: var(--tint); font-weight: 600; }
-.pp-docs .row { min-height: 48px; padding-block: 8px; overflow-wrap: anywhere; }
+.pp-docs .row { min-height: 48px; padding-block: 8px; }
 .pp-docs .row > .icon:first-child { color: var(--link); }
 .pp-docs .row-title { font-weight: 600; }
 @container pp-page (min-width: 560px) {
@@ -169,7 +169,7 @@
 }
 
 /* the log */
-.pp-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.pp-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; overflow-wrap: anywhere; }
 .pp-filter .link { display: inline-block; padding-block: 10px; }
 .pp-day { padding-bottom: 8px; }
 .pp-log > li { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 1px 12px; padding-block: 11px; border-top: 1px solid var(--line); line-height: 1.4; }

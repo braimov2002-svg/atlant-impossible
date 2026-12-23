@@ -33,7 +33,7 @@ export function FoundRow({ f, plain, inside, end }: FoundRowProps) {
   const soon = days !== null && days <= 14;
   const first = say.acts(f, u)[0];
   const lines: [string, string][] = plain
-    ? [[t('n_language'), [...new Set(ways.map(say.asks))].join(', ')]]
+    ? [[t('n_language'), ways.every((w) => w.why === 'doubt') ? t('unknown') : [...new Set(ways.map(say.asks))].join(', ')]]
     : f.group === 'c'
       ? [[t('what_lacks'), say.lacks(f).join(', ')], [t('next_step'), first.title]]
       : f.group === 'no'

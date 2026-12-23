@@ -132,7 +132,7 @@ function One({ a, reload }: { a: AppDetail; reload: () => Promise<void> }) {
   return (
     <Page title={a.university.name} back="/apps" actions={items.some(Boolean) && <Menu label={t('more')} items={items} />} aside={beside && <>{way}{about}{people}</>}>
       <div className={`stack g24 ${just ? 'ap-moved' : ''}`}>
-        <Link className="ap-head" to={cardOf(a)}><Programme a={a} /></Link>
+        {a.listed ? <Link className="ap-head" to={cardOf(a)}><Programme a={a} /></Link> : <div className="ap-head"><Programme a={a} /></div>}
         {failed === a.status && <Banner tone="bad" title={t('not_sent')}>{t('not_sent_text')}</Banner>}
         {guide ? <SubmitGuide a={a} heading={heading} line ask={ask} tell={setOver} acts={acts} /> : (
           <Answer
@@ -152,7 +152,7 @@ function One({ a, reload }: { a: AppDetail; reload: () => Promise<void> }) {
       {!open && a.turn !== 'nobody' && <OwedPapers a={a} acts={acts} />}
       {a.turn !== 'nobody' && a.shut !== 'gone' && <OthersSend items={a.items.filter((i) => i.direct)} ask={ask} />}
       {a.status === 'enrolled' && <Afterwards a={a} />}
-      {(a.status === 'rejected' || a.status === 'waitlist' || a.shut === 'gone' || (a.shut === 'closed' && !a.intakes.length)) && <Others />}
+      {(a.status === 'rejected' || a.status === 'waitlist' || a.shut === 'gone' || a.shut === 'hidden' || (a.shut === 'closed' && !a.intakes.length)) && <Others />}
       {!beside && way}
       <Mail a={a} />
       {a.status !== 'mailed' && <Post a={a} />}

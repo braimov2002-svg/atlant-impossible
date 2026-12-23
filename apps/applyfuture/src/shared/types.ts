@@ -444,10 +444,10 @@ export interface AppRow {
   submitted_at: string | null;
   updated_at: string;
   /**
-   * It cannot be sent as it is: its programme has left the catalog, its start no longer takes
-   * applications, or it is a draft for a start before the student finishes school (for a master's: university).
+   * It cannot be sent as it is: its programme has left the catalog, its university is not shown for a while, its start no
+   * longer takes applications, or it is a draft for a start before the student finishes school (for a master's: university).
    */
-  shut?: 'gone' | 'closed' | 'early';
+  shut?: 'gone' | 'hidden' | 'closed' | 'early';
   /** Staff only. */
   student?: Person;
   /** Staff only: what we have to do by when, and whether that day has passed. Null where nothing is left to us. */
@@ -459,7 +459,7 @@ export interface AppRow {
  * `too_early`: it begins before the student finishes school (for a master's: university).
  * Our own last day (send_by) only warns; the university's closing day stops.
  */
-export type SendBlock = 'documents' | 'profile' | 'closed' | 'program_gone' | 'no_intake' | 'too_early';
+export type SendBlock = 'documents' | 'profile' | 'closed' | 'program_gone' | 'hidden' | 'no_intake' | 'too_early';
 export interface AppEvent {
   id: number;
   at: string;
@@ -493,6 +493,8 @@ export interface Letter {
 export interface AppDetail extends AppRow {
   /** The whole programme: as it was on the day of sending, live while it is a draft. */
   full_program: Program;
+  /** Students see its university today: only then is there a page about it. */
+  listed: boolean;
   website: string;
   items: Item[];
   /** Profile fields still empty, like 'person.passport_no'. */

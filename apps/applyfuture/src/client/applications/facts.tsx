@@ -57,7 +57,7 @@ export function About({ a }: { a: AppDetail }) {
         [t('f_note'), a.student_note && <span className="ap-note">{a.student_note}</span>],
       ]} />
       <p className="ap-links">
-        <Link className="link" to={cardOf(a)}>{t('sources')}</Link>
+        {a.listed && <Link className="link" to={cardOf(a)}>{t('sources')}</Link>}
         {a.website && <a className="link" href={a.website} target="_blank" rel="noreferrer">{t('website')}</a>}
       </p>
       {editing && <Edit a={a} onClose={() => setEditing(false)} />}

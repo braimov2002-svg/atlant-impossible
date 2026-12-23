@@ -46,6 +46,9 @@ export const programOf = (u: University | null | undefined, code: string, of: Pi
   return p ? programFor(p, of.extra.citizenship, term) : null;
 };
 
+/** In SQL: the institution `n` has the programme of the application `a`, whether students see it at the moment or not. */
+export const hasProgram = (n: string, a: string) => `EXISTS (SELECT 1 FROM json_each(${n}.data, '$.programs') p WHERE json_extract(p.value, '$.code') = ${a}.program_code)`;
+
 /** What follows from the chosen start: the closing day, our own last day and, where the university has named it, the day of the answer. */
 export function datesOf(program: Program, term: string, rules: Rules, today = tashkentToday()) {
   const intake = intakeOf(program, term, today, rules);
@@ -62,7 +65,7 @@ const UNSENT = `a.sent_at IS NULL AND a.status IN ('draft', 'fix')`;
 const LISTED = `${['id', 'user_id', 'university_id', 'program_code', 'term', 'major', 'status', 'staff_id', 'uni', 'needs', 'close_on', 'close_sure', 'send_by', 'check_due', 'send_due',
   'expected_on', 'interview_at', 'offer_until', 'created_at', 'submitted_at', 'sent_at', 'updated_at'].map((name) => `a.${name}`).join()},
   CASE WHEN ${UNSENT} THEN a.program ELSE json_object('level', a.program -> '$.level', 'name', a.program -> '$.name', 'method', a.program -> '$.method', 'interview', a.program -> '$.interview') END AS program`;
-type Row = ApplicationDb & { student: string; keeper: string | null; live: string | null; live_uni: string | null; website: string | null };
+type Row = ApplicationDb & { student: string; keeper: string | null; live: string | null; live_uni: string | null; website: string | null; listed: number; waits: number | null };
 interface Loaded {
   app: Row;
   row: AppRow;
@@ -101,7 +104,8 @@ async function load(env: Bindings, me: Pick<User, 'id' | 'role'>, where: string,
   const apps = await all<Row>(
     db,
     // A draft follows the catalog; what was sent keeps its own copy of the programme.
-    `SELECT ${columns}, u.name AS student, s.name AS keeper, n.website,
+    `SELECT ${columns}, u.name AS student, s.name AS keeper, n.website, n.active AS listed,
+            CASE WHEN a.status = 'draft' AND n.active = 0 THEN ${hasProgram('n', 'a')} END AS waits,
             CASE WHEN ${UNSENT} AND n.active = 1 THEN (SELECT p.value FROM json_each(n.data, '$.programs') p WHERE json_extract(p.value, '$.code') = a.program_code) END AS live,
             CASE WHEN a.status = 'draft' AND n.active = 1 THEN json_object('slug', n.slug, 'name', n.name, 'name_local', n.name_local, 'country', n.country, 'city', n.city, 'submit', n.submit) END AS live_uni
        FROM applications a
@@ -155,7 +159,7 @@ async function load(env: Bindings, me: Pick<User, 'id' | 'role'>, where: string,
     const missed = unsent && !!app.close_on && app.close_on < today;
     const dates = draft || missed ? datesOf(starts, app.term, settings.rules, today) : app;
     const shut =
-      draft && !live ? 'gone' as const
+      draft && !live ? (app.waits ? 'hidden' as const : 'gone' as const)
       // Without any start in the catalog our staff find out when the university takes applications.
       : unsent && starts.intakes?.length && (dates.close_on ? dates.close_on < today : !starts.intakes.some((i) => i.term === app.term && isOpen(i, today))) ? 'closed' as const
       : draft && app.term && app.term < readyFrom(program, study!) ? 'early' as const
@@ -250,6 +254,7 @@ export async function appDetail(env: Bindings, me: User, id: number): Promise<{ 
 
   const blocks: SendBlock[] = [];
   if (row.shut === 'gone') blocks.push('program_gone');
+  else if (row.shut === 'hidden') blocks.push('hidden');
   // What the university asks for it gets from the student: nothing of it goes through us.
   else if (working && !(own && app.sent_at)) {
     if (row.shut) blocks.push(row.shut === 'early' ? 'too_early' : x.starts.intakes.some((i) => i.term === app.term) ? 'closed' : 'no_intake');
@@ -260,6 +265,7 @@ export async function appDetail(env: Bindings, me: User, id: number): Promise<{ 
   const detail: AppDetail = {
     ...row,
     full_program: program,
+    listed: !!x.app.listed,
     website: x.app.website ?? '',
     items,
     missing,
@@ -267,7 +273,7 @@ export async function appDetail(env: Bindings, me: User, id: number): Promise<{ 
     blocks,
     // One that came back before the university had it may still be moved to another start the student will be ready for.
     intakes:
-      working && !app.sent_at && row.shut !== 'gone'
+      working && !app.sent_at && row.shut !== 'gone' && row.shut !== 'hidden'
         ? openIntakes(x.starts, today, x.rules).filter((i) => i.term !== app.term && i.term >= readyFrom(program, person!.profile)).map((i) => ({ term: i.term, close: i.close ?? null, sure: isSure(i, today) }))
         : [],
     student_note: app.student_note,

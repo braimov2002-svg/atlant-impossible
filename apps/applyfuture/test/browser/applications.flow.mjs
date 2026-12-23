@@ -223,8 +223,7 @@ export default {
     await s.sees('Boshqa universitetlarni ko‘rish');
     await s.sees('Shu universitetning dasturlari');
     await s.page.unrouteAll();
-    const { university } = await s.api('GET', `/applications/${a.id}`);
-    await stands(s, a.id, { ...gone, university: { ...university, id: 0 } });
+    await stands(s, a.id, { ...gone, listed: false });
     await s.open(`/apps/${a.id}`);
     await says(s, 'Bu dastur endi yo‘q');
     // The programmes that can be had stand below as soon as the catalog has come.
@@ -232,6 +231,23 @@ export default {
     await s.seesNot('Shu universitetning dasturlari');
     await s.press('Boshqa universitetlarni ko‘rish');
     await s.at('/study');
+  },
+
+  'a university that is not shown for a while keeps the draft waiting': async (t) => {
+    const s = await t.student({ profile: true });
+    const a = await t.application(s);
+    const list = await s.api('GET', '/applications');
+    await stands(s, a.id, { shut: 'hidden', blocks: ['hidden'], listed: false, intakes: [] });
+    await s.page.route('**/api/applications', (r) => r.fulfill({ json: { ...list, applications: list.applications.map((x) => (x.id === a.id ? { ...x, shut: 'hidden' } : x)) } }));
+    await s.open('/apps');
+    await s.sees('Hozir yuborib bo‘lmaydi');
+    await s.press(new RegExp(a.name));
+    await says(s, 'Universitet hozircha ko‘rsatilmayapti');
+    await s.sees(/hujjatlaringiz saqlangan/);
+    // Its own page would only say that it is not on the list.
+    await s.seesNot('Talablar va manbalar');
+    t.check(!(await s.page.locator('a.ap-head').count()), 'the head leads to a page that is not there');
+    await s.seesNot('Bu dastur endi yo‘q');
   },
 
   'a place is offered and accepted': async (t) => {

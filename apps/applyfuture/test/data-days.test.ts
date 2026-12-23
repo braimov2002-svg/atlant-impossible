@@ -138,8 +138,8 @@ describe('once a day', () => {
     await night();
     expect(await told('gone')).toEqual([]);
     for (let i = 0; i < 3; i++) await morning();
-    expect(await told('gone')).toEqual([{ user_id: drafts.id, params: { uni: 'DEMO Leaves' }, link: `/apps/${app[drafts.id]}` }]);
-    expect((await does(drafts.c)('GET', `/applications/${app[drafts.id]}`)).shut).toBe('gone');
+    expect(await told('gone')).toEqual([{ user_id: drafts.id, params: { uni: 'DEMO Leaves', hidden: 1 }, link: `/apps/${app[drafts.id]}` }]);
+    expect((await does(drafts.c)('GET', `/applications/${app[drafts.id]}`)).shut).toBe('hidden');
     const stored = () => one('SELECT close_on, close_sure FROM applications WHERE id = ?', app[drafts.id]);
     expect(await stored()).toEqual({ close_on: null, close_sure: 0 });
 

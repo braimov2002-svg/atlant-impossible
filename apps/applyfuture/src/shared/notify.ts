@@ -30,6 +30,8 @@ export interface NoticeParams {
   about?: number;
   /** Set where the student submits the application themselves (`senderOf`); 2: on the university's own site. */
   own?: number;
+  /** 1: the programme is still there, only its university is not shown for a while. */
+  hidden?: number;
 }
 /** `own` for an application that has reached `to`; once we have checked it, also by when the student has to submit it. */
 export function ownParams(submit: University['submit'] | undefined, method: Program['method'], to: Status, close?: { on: string | null; sure: boolean } | null): NoticeParams {
@@ -245,11 +247,15 @@ const TEXTS = {
     ),
   },
   gone: {
-    title: t((p) => `${p.uni}: dastur ro'yxatdan olindi`, (p) => `${p.uni}: программа снята со списка`, (p) => `${p.uni}: the programme was taken off the list`),
+    title: t(
+      (p) => (p.hidden ? `${p.uni}: universitet hozircha ko'rsatilmayapti` : `${p.uni}: dastur ro'yxatdan olindi`),
+      (p) => (p.hidden ? `${p.uni}: университет сейчас не показывается` : `${p.uni}: программа снята со списка`),
+      (p) => (p.hidden ? `${p.uni}: the university is not shown at the moment` : `${p.uni}: the programme was taken off the list`),
+    ),
     body: t(
-      () => "Hozircha bu dasturga ariza topshirib bo'lmaydi. Hujjatlaringiz saqlangan, boshqa dastur yoki universitetni tanlang.",
-      () => 'Сейчас подать на неё заявку нельзя. Ваши документы сохранены, выберите другую программу или университет.',
-      () => 'You cannot apply for it at the moment. Your documents are kept; choose another programme or university.',
+      (p) => (p.hidden ? "Hozircha ariza yuborib bo'lmaydi. Ariza va hujjatlaringiz saqlangan: universitet qaytishi bilan to'xtagan joyingizdan davom etasiz." : "Hozircha bu dasturga ariza topshirib bo'lmaydi. Hujjatlaringiz saqlangan, boshqa dastur yoki universitetni tanlang."),
+      (p) => (p.hidden ? 'Отправить заявку сейчас нельзя. Она и документы сохранены: когда университет вернётся, вы продолжите с того же места.' : 'Сейчас подать на неё заявку нельзя. Ваши документы сохранены, выберите другую программу или университет.'),
+      (p) => (p.hidden ? 'The application cannot be sent right now. It is kept together with your documents: when the university is back, you go on where you stopped.' : 'You cannot apply for it at the moment. Your documents are kept; choose another programme or university.'),
     ),
   },
   waiting: {
@@ -417,7 +423,7 @@ export function noticeText(kind: NoticeKind, params: NoticeParams, lang: Lang): 
   const i = LANGS.indexOf(lang);
   const about = params.about ? ['taxminan ', 'примерно ', 'about '][i] : '';
   const p = {
-    uni: '', note: '', reason: '', date: '', days: 0, at: '', place: '', subject: '', name: '', student: '', text: '', count: 0, term: '', late: 0, about: 0, own: 0, ...params,
+    uni: '', note: '', reason: '', date: '', days: 0, at: '', place: '', subject: '', name: '', student: '', text: '', count: 0, term: '', late: 0, about: 0, own: 0, hidden: 0, ...params,
     status: params.status ?? 'draft', doc: params.doc ?? 'other',
     docName: nameOf((DOC_TYPES[params.doc!] ?? DOC_TYPES.other).names, lang),
     dateText: about + dayText(params.date, lang),

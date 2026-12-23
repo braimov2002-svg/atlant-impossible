@@ -105,6 +105,7 @@ export const desk = dict({
   draft_late: ['Talaba yubormadi, muddati {day} edi', 'Студент не отправил, срок был {day}', 'Not sent by the student, it was due on {day}'],
   draft_none: ['Talaba hali yubormagan', 'Студент ещё не отправил', 'The student has not sent it yet'],
   draft_gone: ["Dastur endi yo'q, talaba boshqasini tanlashi kerak", 'Программы больше нет, студенту нужно выбрать другую', 'The programme is gone, the student has to choose another'],
+  draft_hidden: ["Universitet hozircha ko'rsatilmayapti, qoralama kutmoqda", 'Университет сейчас не показывается, черновик ждёт', 'The university is not shown at the moment, the draft waits'],
   draft_early: ["Bu qabul talaba uchun erta, keyinrog'ini tanlashi kerak", 'Этот набор для студента слишком ранний, нужно выбрать более поздний', 'Too early for the student, they have to choose a later intake'],
   draft_closed: ['Qabul yopilgan, keyingisini kutmoqda', 'Набор закрыт, ждёт следующего', 'Closed for now, waiting for the next intake'],
   own_by: ["Talaba {day}gacha o'zi topshiradi", 'Студент подаёт сам до {day}', 'The student submits it by {day}'],
@@ -150,6 +151,11 @@ export const desk = dict({
   seems: ["Xatda shunday deyilganga o'xshaydi: {status}", 'Похоже, в письме сказано: {status}', 'It seems to say: {status}'],
   n_draft: ['Talaba arizani hali yubormagan', 'Студент ещё не отправил заявку', 'The student has not sent the application yet'],
   n_draft_gone: ['Universitet yoki dastur endi taklif qilinmaydi. Talaba boshqasini tanlashi kerak.', 'Университет или программа больше не предлагаются. Студенту нужно выбрать другую.', 'The university or the programme is no longer offered. The student has to choose another one.'],
+  n_draft_hidden: [
+    "Universitet hozircha talabalarga ko'rsatilmayapti. U katalogga qaytishi bilan talaba shu qoralamani yubora oladi.",
+    'Университет сейчас не показывается студентам. Когда он вернётся в каталог, студент сможет отправить этот черновик.',
+    'Students do not see the university at the moment. Once it is back in the catalog, the student can send this draft.',
+  ],
   n_draft_closed: ["Bu mavsumga qabul yopilgan. Keyingisi e'lon qilinsa, qoralama o'zi o'shanga o'tadi.", 'Набор на этот срок закрыт. Когда объявят следующий, черновик сам перейдёт на него.', 'This intake is closed. When the next one is announced, the draft moves to it by itself.'],
   n_draft_early: [
     "Profiliga ko'ra, {term} kelganda talaba hali o'qiyotgan bo'ladi. U keyinroq boshlanadiganini tanlashi yoki profilidagi o'qish yillarini to'g'rilashi kerak.",

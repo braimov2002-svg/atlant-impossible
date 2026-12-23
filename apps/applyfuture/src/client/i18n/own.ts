@@ -230,7 +230,13 @@ export const own = dict({
   enrolled_big: ["O'rningiz tasdiqlandi", 'Ваше место подтверждено', 'Your place is confirmed'],
   enrolled_text: ["Tabriklaymiz! Keyingi qadamlarni universitet sizga yozadi. Savol chiqsa, bizdan so'rang.", 'Поздравляем! О следующих шагах университет напишет вам. Если появятся вопросы, спросите нас.', 'Congratulations! The university will write to you about the next steps. If you have questions, ask us.'],
 
+  // --- who helps
+  keeper: ['Arizangizga yordam beradi', 'Помогает вам с заявкой', 'Helps you with this application'],
+
   // --- the lists
+  w_missed: ['Arizani topshirdingizmi?', 'Вы подали заявку?', 'Have you submitted it?'],
+  d_close: ['Universitet {day}gacha qabul qiladi', 'Университет принимает до {day}', 'The university takes it until {day}'],
+  d_close_about: ['Universitet taxminan {day}gacha qabul qiladi', 'Университет принимает примерно до {day}', 'The university takes it until about {day}'],
   d_send_late: ['Oxirgi kun {day} edi', 'Последний день был {day}', 'The last day was {day}'],
   sent_papers: ['Arizadagi hujjatlar: {n} ta', 'Документы в заявке: {n}', 'Documents in this application: {n}'],
 });

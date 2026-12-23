@@ -1,6 +1,7 @@
 // The one thing a student should do now: what the home page says in large letters.
 import { dayOf, daysBetween } from './dates.ts';
 import { missingFor, type Profile } from './profile.ts';
+import { senderOf } from './status.ts';
 import type { AppRow } from './types.ts';
 
 export type Next =
@@ -12,16 +13,20 @@ export type Next =
   | { kind: 'profile' }
   | { kind: 'choose' };
 
+const isOwn = (a: AppRow) => senderOf(a.university.submit) === 'student';
+/** Still with us when the university closed: only the student can say whether they have submitted it all the same. */
+export const isMissed = (a: AppRow, today: string) => a.status === 'submitted' && isOwn(a) && a.close_sure && !!a.close_on && a.close_on < today;
+
 const soonest = (list: AppRow[], day: (a: AppRow) => string | null) => [...list].sort((a, b) => (day(a) ?? '9').localeCompare(day(b) ?? '9'))[0];
 
 export function nextStep(o: { apps: AppRow[]; percent: number; today: string; profile?: Profile }): Next {
   const { apps, today } = o;
   const by = (...s: AppRow['status'][]) => apps.filter((a) => s.includes(a.status));
-  // One whose day has passed is no longer the student's to accept.
+  // One whose day has passed stands in nobody's way.
   const offer = soonest(by('accepted').filter((a) => !a.offer_until || a.offer_until >= today), (a) => a.offer_until);
   const fix = soonest(by('fix'), (a) => a.send_by ?? a.close_on);
-  // What stops an application, and what only the student can hand in: the nearer day first.
-  const submit = soonest(by('preparing').filter((a) => a.turn === 'student' && (!a.close_on || a.close_on >= today)), (a) => a.close_on);
+  // What stops an application, and what only the student can hand in: the nearer day first. One that is only expected closes no door.
+  const submit = soonest(by('preparing').filter((a) => a.turn === 'student' && (!a.close_on || !a.close_sure || a.close_on >= today)), (a) => a.close_on);
   // Its day may not be known yet.
   const interview = soonest(by('interview').filter((a) => !a.interview_at || dayOf(a.interview_at) >= today), (a) => a.interview_at);
   // Drafts whose door has closed, whose start comes too early or whose programme is no longer offered are nobody's next step.
@@ -38,7 +43,10 @@ export function nextStep(o: { apps: AppRow[]; percent: number; today: string; pr
     return fields ? { kind: 'fields', app: draft, fields } : { kind: 'send', app: draft };
   }
   if (interview) return { kind: 'interview', app: interview };
-  const busy = soonest(apps.filter((a) => a.turn === 'staff' || a.turn === 'university'), (a) => a.expected_on);
+  // Whether a place is still theirs after its day is between them and the university: they say what came of it.
+  const late = soonest(by('accepted').filter(isOwn), (a) => a.offer_until);
+  if (late) return { kind: 'offer', app: late };
+  const busy = soonest(apps.filter((a) => (a.turn === 'staff' || a.turn === 'university') && !isMissed(a, today)), (a) => a.expected_on);
   if (busy) return { kind: 'wait', app: busy };
   return o.percent < 60 ? { kind: 'profile' } : { kind: 'choose' };
 }

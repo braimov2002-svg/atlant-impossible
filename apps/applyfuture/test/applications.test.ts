@@ -695,6 +695,21 @@ describe('to a university the student applies to themselves', () => {
     expect((await get(staff.c, id)).changed).toEqual(['certs']);
   });
 
+  it('asks for no paper any more once it has been submitted, but for one that everybody brings later', async () => {
+    const s = await person({ email: `s${++n}@example.com` });
+    await (await profileStmt(env, s.id, sampleStudent())).run();
+    const asks = { programs: [live({ docs: [{ type: 'passport', required: true }, { type: 'cv', required: true, later: true }] })] };
+    const needed = async () => ((await s.c('GET', '/applications/needed')).body.needed as Needed[]).filter((x) => x.required).map((x) => [x.key, x.for[0].from.send_by]);
+    const id = await apply(s.c, await own(asks));
+    const by = (await get(s.c, id)).send_by;
+    expect(await needed()).toEqual(expect.arrayContaining([['passport:main', by], ['cv:main', by]]));
+    // The university has the passport, or asks the student for it.
+    await mark(s.c, id, 'draft', 'sent');
+    expect(await needed()).toEqual([['cv:main', null]]);
+    await mark(s.c, id, 'sent', 'fix', { note: 'Pasport nusxasi' });
+    expect(await needed()).toEqual([['cv:main', null]]);
+  });
+
   it('belongs to the start and the round that were open on the day it was sent, also when that is marked later', async () => {
     const round = (term: string, close: number) => ({ term, open: null, close: addDays(today, close), result: addDays(today, close + 30), sure: true });
     const [spring, autumn] = [month(100), month(300)];

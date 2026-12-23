@@ -8,14 +8,16 @@ import type { Question } from '../../shared/profile';
 import type { AppRow, DocInfo } from '../../shared/types';
 import { askedBy, stillOpen } from '../answers/steps';
 import { AppLine } from '../applications/row';
-import { groupOf, useOrder } from '../applications/when';
+import { groupOf, useOrder, wasSent } from '../applications/when';
+import { isOwn, useWays, whereOf } from '../applications/words';
 import { useApp, useErrorText, useFmt, useT } from '../context';
 import { useGet } from '../data';
 import { Letters } from '../home/letters';
 import { answers, asked } from '../i18n/answers';
 import { applications } from '../i18n/applications';
 import { common } from '../i18n/common';
-import { home } from '../i18n/home';
+import { home, homeOwn } from '../i18n/home';
+import { own } from '../i18n/own';
 import { study } from '../i18n/study';
 import { useChances, useProfile, type Chances } from '../matches';
 import { useDue } from '../papers/needed';
@@ -60,6 +62,14 @@ function Today({ list }: { list: AppRow[] }) {
   // Nothing fits yet, and one answer might change that: then it is asked for before everything else.
   const ask = !now && found && !found.groups.a.length && !found.groups.b.length ? open[0] : undefined;
   const where = <Where {...chances} {...{ found, ask }} first={!now} />;
+  /** Too late for a next step, but an application still waits for a word: whether it was submitted in time, for one. */
+  const asks = !now && mine > 0;
+  const also = <Also {...{ list, chances, found, now }} />;
+  const rows = others.length > 0 && (
+    <Section title={t(now ? 'others' : 'my_apps')} action={<Link className="link nowrap" to="/apps">{t('show_all')}</Link>}>
+      <div className="ap-list"><Rows>{others.slice(0, Math.min(5, Math.max(3, mine))).map((a) => <AppLine key={a.id} a={a} />)}</Rows></div>
+    </Section>
+  );
 
   return (
     <Page
@@ -67,12 +77,7 @@ function Today({ list }: { list: AppRow[] }) {
       aside={<>{now && (told ? where : <Begin plain />)}<Questions open={open.filter((x) => x !== ask).slice(0, 3)} /><Help /></>}
     >
       {now ? <NextPanel now={now} /> : told ? where : <Begin />}
-      <Also {...{ list, chances, found, now }} />
-      {others.length > 0 && (
-        <Section title={t(now ? 'others' : 'my_apps')} action={<Link className="link nowrap" to="/apps">{t('show_all')}</Link>}>
-          <div className="ap-list"><Rows>{others.slice(0, Math.min(5, Math.max(3, mine))).map((a) => <AppLine key={a.id} a={a} />)}</Rows></div>
-        </Section>
-      )}
+      {asks ? <>{rows}{also}</> : <>{also}{rows}</>}
       {!now && !told && <How />}
     </Page>
   );
@@ -82,24 +87,30 @@ function Today({ list }: { list: AppRow[] }) {
 
 type Now = Extract<Next, { app: AppRow }> | { kind: 'won'; app: AppRow };
 function NextPanel({ now }: { now: Now }) {
-  const t = useT(home);
+  const { app, kind } = now;
+  const t = useWays(home, homeOwn)(app);
   const a = useT(applications);
+  const where = whereOf(useT(own), app);
   const f = useFmt();
   const today = tashkentToday();
-  const { app, kind } = now;
   const uni = app.university.name;
+  /** The university wants something more of an application that has been submitted. */
+  const asked = kind === 'fix' && isOwn(app) && wasSent(app);
+  const late = kind === 'offer' && !!app.offer_until && app.offer_until < today;
   /** There is no way left to draw: this is the top. */
-  const top = kind === 'offer' || kind === 'won';
+  const top = kind === 'won' || (kind === 'offer' && !late);
   const by = (sure: 'papers_text' | 'send_text') =>
     app.send_by ? t(app.send_by < today ? 'send_late' : app.close_sure ? sure : `${sure}_about`, { uni, day: f.day(app.send_by) }) : t(`${sure}_no_day`, { uni });
   const [title, text, icon] = ((): [string, string, IconName?] => {
     switch (kind) {
-      case 'offer': return [t('offer'), app.offer_until ? t(app.offer_until < today ? 'offer_late' : 'offer_text', { uni, day: f.day(app.offer_until) }) : t('offer_text_no_day', { uni })];
+      case 'offer': return [late ? a('offer_late_big') : t('offer'), t(late ? 'offer_late' : app.offer_until ? 'offer_text' : 'offer_text_no_day', { uni, day: f.day(app.offer_until) })];
       case 'won': return [a('won'), t('won_text', { uni })];
-      case 'fix': return [t('fix'), t('fix_text', { uni })];
+      case 'fix': return [t(asked ? 'asked' : 'fix'), t(asked ? 'asked_text' : 'fix_text', { uni })];
       case 'interview': return [t('interview'), app.interview_at ? t('interview_text', { uni, when: f.moment(app.interview_at) }) : t('interview_text_no_day', { uni })];
-      case 'submit':
-        return [t('submit'), [t(app.program.method === 'portal' ? 'submit_text' : 'submit_text_else', { uni }), app.close_on && t(app.close_sure ? 'submit_by' : 'submit_by_about', { day: f.day(app.close_on) })].filter(Boolean).join(' ')];
+      case 'submit': {
+        const { close_on: day, close_sure: sure } = app;
+        return [t(!day || day < today ? 'submit_soon' : !sure ? 'submit_about' : day === today ? 'submit_today' : 'submit', { day: f.day(day) }), t('submit_text', { uni, where })];
+      }
       case 'papers': return [t('papers', { n: app.docs.total - app.docs.done }), by('papers_text'), 'upload-simple'];
       case 'fields': return [t('fields', { n: now.fields }), by('send_text'), 'note-pencil'];
       case 'send': return [t('send'), by('send_text'), 'paper-plane-tilt'];
@@ -113,7 +124,7 @@ function NextPanel({ now }: { now: Now }) {
       <h2 className="answer">{title}</h2>
       <p className="lead">{text}</p>
       {!top && <Route line={app.line} shape="mini" />}
-      <Btn size="l" to={`/apps/${app.id}`} icon={icon}>{t(kind === 'won' || kind === 'submit' ? 'send_btn' : `${kind}_btn`)}</Btn>
+      <Btn size="l" to={`/apps/${app.id}`} icon={icon}>{t(kind === 'won' ? 'send_btn' : asked ? 'asked_btn' : `${kind}_btn`)}</Btn>
     </section>
   );
 }
@@ -132,8 +143,12 @@ function Begin({ plain }: { plain?: boolean }) {
 }
 function How() {
   const t = useT(home);
-  const steps = ['answer', 'choose', 'docs', 'send', 'end'] as const;
-  return <Section title={t('steps')}><Steps label={t('steps')} steps={steps.map((k, i) => ({ title: t(`step_${k}`), text: t(`step_${k}_text`), state: i ? 'next' : 'now' }))} /></Section>;
+  const a = useT(applications);
+  const steps = [
+    ...(['answer', 'choose'] as const).map((k) => [t(`step_${k}`), t(`step_${k}_text`)]),
+    ...(['docs', 'check', 'submit', 'answer'] as const).map((k) => [a(`how_${k}`), a(`how_${k}_text`)]),
+  ];
+  return <Section title={t('steps')}><Steps label={t('steps')} steps={steps.map(([title, text], i) => ({ title, text, state: i ? 'next' : 'now' }))} /></Section>;
 }
 
 // --- where one can apply ---------------------------------------------------------

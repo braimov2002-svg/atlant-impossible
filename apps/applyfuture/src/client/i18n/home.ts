@@ -38,12 +38,6 @@ export const home = dict({
     '{uni}: it was due to us on {day}. Send it today: we will try to make it, but we may not.',
   ],
   send_btn: ['Arizani ochish', 'Открыть заявку', 'Open the application'],
-  // Checked by us, and the university takes it only from the students themselves.
-  submit: ["Endi arizani o'zingiz topshiring", 'Теперь подайте заявку сами', 'Now submit the application yourself'],
-  submit_text: ['{uni} uchun hujjatlaringiz tekshirildi. Ariza universitetning saytida topshiriladi.', 'Документы для {uni} проверены. Заявка подаётся на сайте университета.', "Your documents for {uni} are checked. The application is submitted on the university's site."],
-  submit_text_else: ['{uni} uchun hujjatlaringiz tekshirildi.', 'Документы для {uni} проверены.', 'Your documents for {uni} are checked.'],
-  submit_by: ['Oxirgi kun: {day}.', 'Последний день: {day}.', 'The last day is {day}.'],
-  submit_by_about: ["Oxirgi kun taxminan {day}: aniq kunni universitet hali e'lon qilmagan.", 'Последний день примерно {day}: точную дату университет ещё не объявил.', 'The last day is around {day}: the university has not announced the exact day yet.'],
   // The same sentence stands under it: the documents are complete.
   fields: ["Profilda yana {n}\u00a0ta ma'lumot kerak", 'Осталось заполнить {n}\u00a0{n:поле|поля|полей} профиля', '{n}\u00a0more {n:detail|details} needed in your profile'],
   fields_btn: ["Nima yetishmayotganini ko'rish", 'Посмотреть, чего не хватает', 'See what is missing'],
@@ -71,12 +65,7 @@ export const home = dict({
   step_answer_text: ["Javoblar profilingizda qoladi, istalgan payt o'zgartirasiz", 'Ответы остаются в профиле, их можно изменить в любой момент', 'The answers stay in your profile, and you can change them at any time'],
   step_choose: ['Dastur tanlaysiz', 'Выбираете программу', 'You choose a programme'],
   step_choose_text: ["A, B yoki C harfi unga topshira olish-olmasligingizni ko'rsatadi", 'Буква A, B или C показывает, можете ли вы подать на неё заявку', 'The letter A, B or C shows whether you can apply to it'],
-  step_docs: ['Hujjatlarni yuklaysiz', 'Загружаете документы', 'You upload your documents'],
-  step_docs_text: ['Bir marta yuklaysiz, hamma arizaga yaraydi', 'Один раз: они подойдут для всех заявок', 'Once is enough for all your applications'],
-  step_send: ['Arizani yuborasiz', 'Отправляете заявку', 'You send the application'],
-  step_send_text: ['Xodimimiz tekshirib, universitetga topshiradi', 'Наш сотрудник проверит её и подаст в университет', 'Our staff check it and submit it to the university'],
-  step_end: ["Javobni shu yerda ko'rasiz", 'Ответ увидите здесь', 'You see the answer here'],
-  step_end_text: ['Har bir qadam haqida xabar keladi', 'О каждом шаге придёт уведомление', 'We let you know about every step'],
+  // What follows is in applications.ts: `how_docs` and so on.
 
   // where one can apply; the sentences over the numbers are those of the results page
   where: ['Qayerga topshira olasiz', 'Куда подать заявку', 'Where you can apply'],
@@ -117,4 +106,48 @@ export const home = dict({
   help: ['Savolingiz bormi?', 'Есть вопрос?', 'Any questions?'],
   help_text: ["Shu yerda yozing, xodimimiz javob beradi.", 'Напишите здесь, наш сотрудник ответит.', 'Write here and our staff will answer.'],
   help_btn: ['Yozish', 'Написать', 'Write to us'],
+});
+
+/** What the large panel says of an application that the student submits themselves: under the same names, in the place of the words above. `{where}`: `at_…` in own.ts. */
+export const homeOwn = dict({
+  submit: ['Arizani {day}gacha topshiring', 'Подайте заявку до {day}', 'Submit your application by {day}'],
+  submit_about: ['Arizani taxminan {day}gacha topshiring', 'Подайте заявку примерно до {day}', 'Submit your application by about {day}'],
+  submit_today: ['Arizani bugun topshiring', 'Подайте заявку сегодня', 'Submit your application today'],
+  submit_soon: ['Arizani imkon qadar tezroq topshiring', 'Подайте заявку как можно скорее', 'Submit your application as soon as you can'],
+  submit_text: ["{uni} uchun hujjatlaringiz tekshirildi. Endi arizani {where} o'zingiz topshiring.", 'Документы для {uni} проверены. Теперь сами подайте заявку {where}.', 'Your documents for {uni} are checked. Now submit the application yourself {where}.'],
+  submit_btn: ["Qanday topshirishni ko'rish", 'Посмотреть, как подать', 'See how to submit it'],
+  send: ['Arizani tekshiruvga yuboring', 'Отправьте заявку на проверку', 'Send your application for checking'],
+  send_text: [
+    "{uni} uchun hujjatlar to'liq. Bizga {day}gacha yuboring: avval biz tekshiramiz, keyin arizani o'zingiz topshirasiz.",
+    'Документы для {uni} готовы. Отправьте заявку нам до {day}: сначала мы её проверим, потом вы подадите её сами.',
+    'Your documents for {uni} are complete. Send the application to us by {day}: we check it first, then you submit it yourself.',
+  ],
+  send_late: [
+    "{uni}: oxirgi kungacha tekshirib ulgurmasligimiz mumkin. Bugunoq yuboring yoki bizni kutmay, o'zingiz topshiring.",
+    '{uni}: мы можем не успеть проверить заявку до последнего дня. Отправьте её сегодня же или подайте сами, не дожидаясь нас.',
+    '{uni}: we may not have time to check the application before the last day. Send it today, or submit it yourself without waiting for us.',
+  ],
+  // It has been submitted, and the university wants something more.
+  asked: ["Universitet yana nimadir so'radi", 'Университет просит что-то ещё', 'The university asks for something more'],
+  asked_text: ["{uni} so'raganini o'zingiz yuboring, keyin buni arizada belgilang.", 'Отправьте в {uni} то, что там просят, и отметьте это в заявке.', 'Send {uni} what it asks for, then mark it in the application.'],
+  asked_btn: ["Nima so'ralganini ko'rish", 'Посмотреть, что просят', 'See what it asks for'],
+  interview_text_no_day: ["{uni}: universitet kun va soatni aytsa, arizaga yozib qo'ying.", '{uni}: когда университет назовёт день и время, запишите их в заявке.', '{uni}: when the university names the day and time, write them down in the application.'],
+  offer_text: [
+    "{uni} sizga o'rin berdi. Uni {day}gacha universitetning o'zida tasdiqlang, keyin arizada belgilang.",
+    '{uni} предлагает вам место. Подтвердите его в самом университете до {day}, потом отметьте это в заявке.',
+    '{uni} has offered you a place. Confirm it with the university itself by {day}, then mark it in the application.',
+  ],
+  offer_text_no_day: [
+    "{uni} sizga o'rin berdi. Uni universitetning o'zida tasdiqlang, keyin arizada belgilang.",
+    '{uni} предлагает вам место. Подтвердите его в самом университете, потом отметьте это в заявке.',
+    '{uni} has offered you a place. Confirm it with the university itself, then mark it in the application.',
+  ],
+  offer_late: [
+    "{uni} bergan o'rinni {day}gacha tasdiqlash kerak edi. Tasdiqlagan bo'lsangiz, arizada belgilang. Bo'lmasa, darhol universitetga yozing.",
+    'Место в {uni} нужно было подтвердить до {day}. Если вы это сделали, отметьте в заявке. Если нет, срочно напишите в университет.',
+    'The place at {uni} had to be confirmed by {day}. If you did it, mark it in the application. If not, write to the university at once.',
+  ],
+  wait_staff: ["{uni} arizasini tekshiryapmiz. Keyin uni o'zingiz topshirasiz, vaqti kelganda xabar beramiz.", 'Проверяем вашу заявку в {uni}. Потом вы подадите её сами, мы сообщим, когда придёт время.', 'We are checking your {uni} application. Then you submit it yourself, and we will tell you when it is time.'],
+  wait_uni: ['{uni} javobi taxminan {day}da kutiladi. U sizga keladi: kelganda arizada belgilang.', 'Ответа {uni} ждут примерно {day}. Он придёт вам: когда получите, отметьте его в заявке.', 'An answer from {uni} is expected around {day}. It comes to you, so mark it in the application when it does.'],
+  wait_uni_no_day: ["{uni} arizangizni ko'rib chiqyapti. Javob sizga keladi: kelganda arizada belgilang.", '{uni} рассматривает вашу заявку. Ответ придёт вам: когда получите, отметьте его в заявке.', '{uni} is reviewing your application. The answer comes to you, so mark it in the application when it does.'],
 });

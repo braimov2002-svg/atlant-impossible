@@ -7,7 +7,7 @@ import { student, TODAY } from './sample';
 
 let id = 0;
 const app = (status: Status, over: Partial<AppRow> = {}, sender: Sender = 'student') =>
-  ({ id: ++id, status, turn: turnOf(status, sender), close_on: '2027-05-28', send_by: '2027-05-21', offer_until: null, interview_at: null, expected_on: null, docs: { done: 5, total: 5 }, ...over }) as AppRow;
+  ({ id: ++id, status, turn: turnOf(status, sender), university: { submit: sender === 'us' ? 'cabinet' : 'portal' }, close_on: '2027-05-28', close_sure: true, send_by: '2027-05-21', offer_until: null, interview_at: null, expected_on: null, docs: { done: 5, total: 5 }, ...over }) as AppRow;
 const next = (apps: AppRow[], percent = 100) => {
   const n = nextStep({ apps, percent, today: TODAY });
   return 'app' in n ? [n.kind, n.app.id] : [n.kind];
@@ -27,6 +27,9 @@ describe('the next step', () => {
     // It does not stand in the way of a draft that has to be sent.
     const draft = app('draft');
     expect(next([over, draft])).toEqual(['send', draft.id]);
+    // Whoever deals with the university themselves says what came of it; at a partner it is up to us.
+    expect(next([over, app('review')])).toEqual(['offer', over.id]);
+    expect(next([app('accepted', { offer_until: '2026-12-01' }, 'us')])).toEqual(['choose']);
   });
   it('an interview in three days goes before a fix, a later one after it', () => {
     const fix = app('fix');
@@ -55,8 +58,12 @@ describe('the next step', () => {
     expect(next([app('fix', { send_by: '2027-02-03', close_on: '2027-02-10' }), sooner])).toEqual(['submit', sooner.id]);
     expect(next([app('accepted', { offer_until: '2027-03-01' }), ready])[0]).toBe('offer');
     expect(next([app('preparing', { close_on: null })])[0]).toBe('submit');
-    // Nothing can be handed in any more once the door is shut.
+    // Nothing can be handed in any more once the door is shut, and our check is of no use then either.
     expect(next([app('preparing', { close_on: '2026-12-01' })])).toEqual(['choose']);
+    expect(next([app('submitted', { close_on: '2026-12-01' })])).toEqual(['choose']);
+    expect(next([app('submitted', { close_on: '2026-12-01' }, 'us')])[0]).toBe('wait');
+    // A day that was only expected shuts nothing.
+    expect(next([app('preparing', { close_on: '2026-12-01', close_sure: false })])[0]).toBe('submit');
     // To a partner we hand it in ourselves.
     expect(next([app('preparing', {}, 'us')])[0]).toBe('wait');
   });

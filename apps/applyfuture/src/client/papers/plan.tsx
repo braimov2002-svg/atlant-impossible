@@ -4,6 +4,7 @@ import { ABOUT, matchNeeds, needsOf, PARTS, placeOf, SEVERAL, type ItemState } f
 import { daysBetween } from '../../shared/dates';
 import { DOC_TYPES, uzText, type DocType } from '../../shared/names';
 import type { Profile } from '../../shared/profile';
+import { senderOf } from '../../shared/status';
 import type { AppRow, DocInfo, Needed, UniBrief } from '../../shared/types';
 import { named } from '../say';
 
@@ -28,7 +29,7 @@ export interface Plan {
   loose: Needed[];
   later: Needed[];
   extra: Needed[];
-  /** Our staff fill them in. */
+  /** The university's own forms: our staff fill them in for our partners, the student everywhere else. */
   staff: Needed[];
   /** Somebody else sends them to the university. */
   direct: Needed[];
@@ -69,10 +70,11 @@ export const soonest = (i: Needed) => (i.for.find((x) => !x.wait) ?? i.for[0]).f
 
 /** A draft whose university has closed its doors needs nothing any more. */
 export const isShut = (a: AppRow) => !!a.shut;
-/** Still with the student. */
-export const isUnsent = (a: AppRow) => a.status === 'draft' || a.status === 'fix';
+const wasSent = (a: AppRow) => a.line.some((s) => s.key === 'sent' && s.state === 'done');
+/** Still with the student, to be sent to us. */
+export const isUnsent = (a: AppRow) => a.status === 'draft' || (a.status === 'fix' && !(wasSent(a) && senderOf(a.university.submit) === 'student'));
 /** Sent already, or back from the university: our own last day means nothing any more, what is missing is missing now. */
-export const isRush = (a: AppRow) => !isUnsent(a) || a.line.some((s) => s.key === 'sent' && s.state === 'done');
+export const isRush = (a: AppRow) => !isUnsent(a) || wasSent(a);
 
 /** An uploaded paper in the same words as one on a list. */
 export const stateOf = (d: DocInfo, today: string): ItemState => (d.status !== 'rejected' && d.expires_on && d.expires_on < today ? 'expired' : d.status);

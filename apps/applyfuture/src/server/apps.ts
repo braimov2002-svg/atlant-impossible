@@ -207,12 +207,17 @@ async function load(env: Bindings, me: Pick<User, 'id' | 'role'>, where: string,
 export const appRows = async (env: Bindings, me: Pick<User, 'id' | 'role'>, where: string, params: P[] = [], tail = 'ORDER BY a.updated_at DESC LIMIT 200'): Promise<AppRow[]> =>
   (await load(env, me, where, params, tail)).map((x) => x.row);
 
-/** The papers all applications of a student still ask for, each once: all of the open ones, and what those already sent are waiting for. Where the doors are closed nothing is needed. */
+/**
+ * The papers all applications of a student still ask for, each once: all of the open ones, and what those already sent
+ * are waiting for. Where the doors are closed nothing is needed, and what the student has handed in themselves is no
+ * longer ours to ask for, but for a paper that everybody brings later.
+ */
 export async function neededBy(env: Bindings, me: Pick<User, 'id' | 'role'>): Promise<Needed[]> {
   const list = await load(env, me, `a.user_id = ? AND a.status NOT IN ${OVER}`, [me.id], `ORDER BY a.status NOT IN ('draft', 'fix'), a.send_by IS NULL, a.send_by, a.id`);
-  return mergeItems(list.filter((x) => !x.row.shut).map(({ row, items }) => {
-    const open = OPEN.includes(row.status);
-    const owed = items.filter((i) => open || (i.required && ['missing', 'rejected', 'expired'].includes(i.state)));
+  return mergeItems(list.filter((x) => !x.row.shut).map(({ app, row, items }) => {
+    const out = !!app.sent_at && senderOf(row.university.submit) === 'student';
+    const open = OPEN.includes(row.status) && !out;
+    const owed = items.filter((i) => open || (i.required && (i.later || !out) && ['missing', 'rejected', 'expired'].includes(i.state)));
     return { from: { id: row.id, university: row.university, send_by: open ? row.send_by : null }, items: owed };
   }));
 }

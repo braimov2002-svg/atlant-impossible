@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { tashkentToday } from '../../shared/dates';
+import { isMissed } from '../../shared/next';
 import type { AppDetail } from '../../shared/types';
 import { ApiError } from '../api';
 import type { PageProps } from '../app';
@@ -114,8 +115,7 @@ function One({ a, reload }: { a: AppDetail; reload: () => Promise<void> }) {
   const close = () => setOver(null);
 
   // The guide needs the whole width: what else there is to know stands below it. It also knows what to do when the last day has passed while we were still checking.
-  const missed = a.status === 'submitted' && a.close_sure && !!a.close_on && a.close_on < tashkentToday();
-  const guide = can.sent && !out && (a.status === 'preparing' || missed);
+  const guide = can.sent && !out && (a.status === 'preparing' || isMissed(a, tashkentToday()));
   const beside = wide && !guide;
   const way = <Section title={t('way')}><div className={just ? 'ap-moved' : ''}><Route line={a.line} shape={guide ? 'auto' : 'col'} /></div></Section>;
   const about = <About a={a} />;

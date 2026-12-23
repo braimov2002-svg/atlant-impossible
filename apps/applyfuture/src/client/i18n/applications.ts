@@ -7,6 +7,8 @@ export const applications = dict({
   waiting: ['{n}\u00a0ta ariza sizni kutmoqda', '{n}\u00a0{n:заявка ждёт|заявки ждут|заявок ждут} вас', '{n}\u00a0{n:application is|applications are} waiting for you'],
   nothing_now: ['Hozir sizdan hech narsa kerak emas', 'Сейчас от вас ничего не нужно', 'You have nothing to do now'],
   nothing_now_text: ["Biror narsa o'zgarishi bilan xabar beramiz.", 'Как только что-то изменится, мы сообщим.', 'We will tell you as soon as something changes.'],
+  // Where the student deals with the university themselves.
+  nothing_now_own: ["O'zingiz topshirgan arizalarga universitet emailingizga javob beradi: kelsa, arizada belgilang.", 'На заявки, которые вы подали сами, университет ответит вам на почту: отметьте ответ в заявке.', 'Where you applied yourself, the university answers by email: mark its answer in the application.'],
   none_open: ["Ochiq arizangiz yo'q", 'Открытых заявок нет', 'You have no open applications'],
   won: ["O'rningiz tasdiqlangan", 'Ваше место подтверждено', 'Your place is confirmed'],
   shut: ["Hozir yuborib bo'lmaydi", 'Сейчас отправить нельзя', 'Cannot be sent now'],
@@ -19,10 +21,12 @@ export const applications = dict({
   how_choose_text: ["Qaysi biriga topshira olishingiz ko'rinib turadi", 'Сразу видно, куда вы можете подать заявку', 'You see at once where you can apply'],
   how_docs: ['Hujjatlarni yuklaysiz', 'Загружаете документы', 'You upload the documents'],
   how_docs_text: ['Bitta hujjatni ikki marta yuklash kerak emas', 'Один документ не нужно загружать дважды', 'No document has to be uploaded twice'],
-  how_send: ['Bir bosishda yuborasiz', 'Отправляете одним нажатием', 'You send it with one press'],
-  how_send_text: ['Xodimimiz tekshirib, universitetga topshiradi', 'Наш сотрудник проверит заявку и подаст её в университет', 'Our staff check it and submit it to the university'],
-  how_answer: ["Javobni shu yerda ko'rasiz", 'Ответ увидите здесь', 'You see the answer here'],
-  how_answer_text: ['Har bir qadam haqida xabar keladi', 'О каждом шаге придёт уведомление', 'We let you know about every step'],
+  how_check: ['Biz tekshiramiz', 'Мы проверяем', 'We check them'],
+  how_check_text: ["Hammasini bir bosishda yuborasiz. Xatosi bo'lsa, nimani tuzatishni yozamiz", 'Вы отправляете всё одним нажатием. Если что-то не так, напишем, что исправить', 'You send us everything with one press. If something is wrong, we tell you what to fix'],
+  how_submit: ["Arizani o'zingiz topshirasiz", 'Подаёте заявку сами', 'You submit the application yourself'],
+  how_submit_text: ['Universitet saytida, qadamlarimiz yordamida. Hamkor universitetlarga esa biz topshiramiz', 'На сайте университета, по нашим шагам. В партнёрские университеты её передаём мы', "On the university's site, with our steps to guide you. To partner universities we hand it over"],
+  how_answer: ['Universitet javob beradi', 'Университет отвечает', 'The university answers'],
+  how_answer_text: ['Javobni shu yerda belgilaysiz, muhim kunlarni eslatamiz', 'Вы отмечаете ответ здесь, а мы напоминаем о важных днях', 'You mark its answer here, and we remind you of the days that matter'],
 
   // --- what is waited for
   w_papers: ['Yana {n}\u00a0ta hujjat kerak', '{n:Нужен|Нужны|Нужно} ещё {n}\u00a0{n:документ|документа|документов}', '{n}\u00a0more {n:document|documents} needed'],
@@ -41,8 +45,8 @@ export const applications = dict({
   d_offer_late: ['Javob muddati {day} edi', 'Ответить нужно было до {day}', 'Your answer was due on {day}'],
   d_check: ['{day}gacha tekshiramiz', 'Проверим до {day}', 'We check it by {day}'],
   d_check_late: ["Tekshiruv cho'zildi, muddat {day} edi", 'Проверка затянулась, срок был до {day}', 'The check is late, it was due on {day}'],
-  d_submit: ['{day}gacha topshiramiz', 'Подадим до {day}', 'We submit it by {day}'],
-  d_submit_late: ["Topshirish cho'zildi, muddat {day} edi", 'Подача затянулась, срок был до {day}', 'Submission is late, it was due on {day}'],
+  d_submit: ['{day}gacha topshiramiz', 'Передадим до {day}', 'We hand it over by {day}'],
+  d_submit_late: ["Topshirish cho'zildi, muddat {day} edi", 'Передача затянулась, срок был до {day}', 'We are late handing it over, it was due on {day}'],
   d_answer: ['Javob taxminan {day}da', 'Ответ примерно {day}', 'Answer around {day}'],
   d_answer_late: ['Javob taxminan {day}da kutilgan edi', 'Ответа ждали примерно {day}', 'The answer was expected around {day}'],
   d_answer_none: ['Javob kuni aniqlanmagan', 'День ответа не уточнён', 'Answer day not confirmed yet'],
@@ -62,7 +66,7 @@ export const applications = dict({
   fields_big: ["Yana {n}\u00a0ta ma'lumot kerak", 'Осталось заполнить {n}\u00a0{n:поле|поля|полей}', '{n}\u00a0more {n:detail|details} needed'],
   correct_big: ["Profilda {n}\u00a0ta ma'lumotni tuzating", 'Исправьте {n}\u00a0{n:поле|поля|полей} в\u00a0профиле', 'Correct {n}\u00a0{n:detail|details} in your profile'],
   ready_big: ['Hammasi tayyor', 'Всё готово', 'Everything is ready'],
-  ready_text: ['Yuborsangiz, xodimimiz arizani tekshirib, universitetga topshiradi.', 'Отправьте заявку: наш сотрудник проверит её и подаст в университет.', 'Send it, and our staff will check the application and submit it to the university.'],
+  ready_text: ['Yuborsangiz, xodimimiz arizani tekshirib, universitetga topshiradi.', 'Отправьте заявку: наш сотрудник проверит её и передаст в университет.', 'Send it, and our staff will check the application and hand it over to the university.'],
   also_fields: ["Profilda ham {n}\u00a0ta ma'lumot yetishmaydi.", 'И в профиле осталось заполнить {n}\u00a0{n:поле|поля|полей}.', 'Your profile lacks {n}\u00a0{n:detail|details} too.'],
   also_wrong: ["Profilda ham {n}\u00a0ta ma'lumotni tuzating.", 'И в профиле исправьте {n}\u00a0{n:поле|поля|полей}.', 'Also correct {n}\u00a0{n:detail|details} in your profile.'],
   send_by: [
@@ -110,7 +114,7 @@ export const applications = dict({
   // --- sending
   send_q: ['Arizani yuborasizmi?', 'Отправить заявку?', 'Send the application?'],
   resend_q: ['Arizani qayta yuborasizmi?', 'Отправить заявку снова?', 'Send the application again?'],
-  send_how: ['Ariza avval bizga keladi: xodimimiz tekshirib, universitetga topshiradi.', 'Сначала заявка придёт к нам: наш сотрудник проверит её и подаст в университет.', 'It comes to us first: our staff check it and submit it to the university.'],
+  send_how: ["Bu universitet hamkorimiz: xodimimiz arizani tekshirib, unga o'zi topshiradi.", 'Этот университет наш партнёр: сотрудник проверит заявку и сам передаст её туда.', 'This university is our partner: our staff check the application and hand it over themselves.'],
   send_name: ['Familiya, ism', 'Фамилия и имя', 'Full name'],
   send_check: ['Pasport bilan solishtiring.', 'Сверьте с паспортом.', 'Compare it with your passport.'],
   correct: ['Profilda tuzatish', 'Исправить в профиле', 'Correct it in the profile'],
@@ -120,13 +124,13 @@ export const applications = dict({
   not_sent: ['Ariza yuborilmadi', 'Заявка не отправлена', 'The application was not sent'],
   not_sent_text: ["Shu orada nimadir o'zgardi. Endi nima kerakligi quyida yozilgan.", 'За это время что-то изменилось. Что нужно теперь, написано ниже.', 'Something changed in the meantime. What is needed now is written below.'],
   sent_big: ['Arizangiz yuborildi', 'Заявка отправлена', 'Your application is sent'],
-  sent_text: ["Xodimimiz uni {day}gacha tekshirib bo'ladi, keyin universitetga topshiramiz. Savol chiqsa, sizga yozamiz.", 'Наш сотрудник проверит её до {day}, потом мы подадим её в университет. Если появятся вопросы, напишем вам.', 'Our staff will finish checking it by {day}, then we submit it to the university. If we have questions, we will write to you.'],
+  sent_text: ["Xodimimiz uni {day}gacha tekshirib bo'ladi, keyin universitetga topshiramiz. Savol chiqsa, sizga yozamiz.", 'Наш сотрудник проверит её до {day}, потом мы передадим её в университет. Если появятся вопросы, напишем вам.', 'Our staff will finish checking it by {day}, then we hand it over to the university. If we have questions, we will write to you.'],
 
   // --- our turn
   check_big: ['Arizangizni tekshiryapmiz', 'Проверяем вашу заявку', 'We are checking your application'],
-  check_text: ["{day}gacha tekshirib bo'lamiz, keyin universitetga topshiramiz. Sizdan hozir hech narsa kerak emas.", 'Закончим до {day}, потом подадим в университет. От вас сейчас ничего не нужно.', 'We finish by {day}, then submit it to the university. You do not need to do anything now.'],
-  prepare_big: ['Topshirishga tayyorlayapmiz', 'Готовим заявку к подаче', 'We are getting it ready to submit'],
-  prepare_text: ['Hujjatlaringiz tekshirildi. Arizani universitetga {day}gacha topshiramiz. Sizdan hozir hech narsa kerak emas.', 'Документы проверены. Подадим заявку в университет до {day}. От вас сейчас ничего не нужно.', 'Your documents are checked. We submit the application to the university by {day}. You do not need to do anything now.'],
+  check_text: ["{day}gacha tekshirib bo'lamiz, keyin universitetga topshiramiz. Sizdan hozir hech narsa kerak emas.", 'Закончим до {day}, потом передадим в университет. От вас сейчас ничего не нужно.', 'We finish by {day}, then hand it over to the university. You do not need to do anything now.'],
+  prepare_big: ['Topshirishga tayyorlayapmiz', 'Готовим заявку к передаче', 'We are getting it ready to hand over'],
+  prepare_text: ['Hujjatlaringiz tekshirildi. Arizani universitetga {day}gacha topshiramiz. Sizdan hozir hech narsa kerak emas.', 'Документы проверены. Передадим заявку в университет до {day}. От вас сейчас ничего не нужно.', 'Your documents are checked. We hand the application over to the university by {day}. You do not need to do anything now.'],
   again_text: ['Tuzatilgan arizani universitetga {day}gacha yetkazamiz. Sizdan hozir hech narsa kerak emas.', 'Передадим исправленную заявку в университет до {day}. От вас сейчас ничего не нужно.', 'We pass the corrected application on to the university by {day}. You do not need to do anything now.'],
   ours_late: ["Buni {day}gacha tugatishimiz kerak edi, lekin cho'zildi. Sababini so'rang, javob beramiz.", 'Мы должны были закончить до {day}, но не успели. Спросите нас о причине, мы ответим.', 'We should have finished by {day}, but it is taking longer. Ask us why and we will answer.'],
 

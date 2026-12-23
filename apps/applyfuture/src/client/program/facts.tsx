@@ -111,12 +111,13 @@ export function About({ u, p, today }: { u: CatalogUniversity; p: Program; today
   const institution = useInstitution(u, today);
   const notes = f.text(p.notes);
   const teach = p.teach.map((l) => f.teach(l)).join(', ');
+  const open = <span className="pg-open">{t('undetermined')}</span>;
   return (
     <Part id="programme" title={t('about')} brief={[f.level(p.level), teach, length(p.months)].filter(Boolean).join(', ')}>
       <Facts items={[
         [t('f_level'), f.level(p.level)],
-        [t('f_teach'), f.upper(teach) || t('undetermined')],
-        [t('f_length'), length(p.months) || t('undetermined')],
+        [t('f_teach'), f.upper(teach) || open],
+        [t('f_length'), length(p.months) || open],
         [t('f_fields'), inRow(p.fields.map((x) => f.field(x)))],
         [t('f_majors'), !!p.majors?.length && <Majors list={p.majors} />],
         ...institution,

@@ -146,7 +146,7 @@ export function Answer(p: AnswerProps) {
             </>
           )}
           <ul className="pg-terms">
-            <li><Icon name="coins" size={20} /><b>{say.price(x.price)}</b></li>
+            <li><Icon name="coins" size={20} />{x.price ? <b>{say.price(x.price)}</b> : say.price(null)}</li>
             <li><Icon name="calendar-blank" size={20} /><Until x={x} /></li>
             {x.intake && x.open && !first && <li><Icon name="graduation-cap" size={20} />{t('round', { term: f.term(x.intake.term) })}</li>}
           </ul>

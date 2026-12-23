@@ -15,6 +15,7 @@ export function How({ u, p }: { u: University; p: Program }) {
   const official = say.told(p.checked, u.sources).href ?? u.sources.find((s) => s.kind === 'official')?.url ?? u.website;
   const fee = applicationFee(p);
   const partner = u.submit !== 'portal';
+  const open = <span className="pg-open">{t('undetermined')}</span>;
   return (
     <Part id="how" title={t('how')} brief={t(`b_${u.submit}`)}>
       <div className="stack g20">
@@ -35,8 +36,8 @@ export function How({ u, p }: { u: University; p: Program }) {
         )}
         <Facts items={[
           [t('f_submit'), t(!partner && p.method !== 'portal' && p.method !== 'national' ? 't_outside' : `t_${u.submit}`)],
-          [t('f_method'), !partner && (p.method ? t(`m_${p.method}`) : t('undetermined'))],
-          [t('f_interview'), p.interview ? t(`i_${p.interview}`) : t('undetermined')],
+          [t('f_method'), !partner && (p.method ? t(`m_${p.method}`) : open)],
+          [t('f_interview'), p.interview ? t(`i_${p.interview}`) : open],
           // A partner's own door is open too. It is told, but no button leads past the one here.
           [t('f_alone'), partner && !!p.method && <span className="pg-value">{t(`m_${p.method}`)}{p.apply_url && <Out href={p.apply_url}>{t('open_apply')}</Out>}</span>],
         ]} />

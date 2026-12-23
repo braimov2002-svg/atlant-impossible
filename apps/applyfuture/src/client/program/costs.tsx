@@ -30,7 +30,7 @@ export function Costs({ x, rates, on }: { x: Found; rates: Rates; /** The day of
   const row = (fee: Fee): [ReactNode, ReactNode] => [
     t(`fee_${fee.kind}`),
     <span className="pg-value">
-      <span>{price(fee)}</span>
+      <span className={fee.min === null ? 'pg-open' : undefined}>{price(fee)}</span>
       {dollars(fee) && <span className="pg-usd">{dollars(fee)}</span>}
       {fee.min !== null && fee.year && <small>{f.upper(t('for_year', { year: fee.year }))}</small>}
       {fee.note && <small>{f.text(fee.note)}</small>}
@@ -39,7 +39,7 @@ export function Costs({ x, rates, on }: { x: Found; rates: Rates; /** The day of
   ];
   const rows = FEE_KINDS.flatMap((kind): [ReactNode, ReactNode][] => {
     const here = p.fees.filter((fee) => fee.kind === kind);
-    return here.length ? here.map(row) : ALWAYS.includes(kind) ? [[t(`fee_${kind}`), <span className="pg-value"><span>{t('undetermined')}</span></span>]] : [];
+    return here.length ? here.map(row) : ALWAYS.includes(kind) ? [[t(`fee_${kind}`), <span className="pg-value"><span className="pg-open">{t('undetermined')}</span></span>]] : [];
   });
   const open = FEE_KINDS.filter((kind) => kind !== 'other' && !ALWAYS.includes(kind) && !p.fees.some((fee) => fee.kind === kind));
   return (

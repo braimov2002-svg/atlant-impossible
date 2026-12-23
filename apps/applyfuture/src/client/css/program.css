@@ -86,7 +86,7 @@
 .pg-papers > li + li { border-top: 1px solid var(--line); }
 .pg-papers > li > .icon { flex: none; color: var(--muted); }
 .pg-paper { flex: 1; min-width: 0; display: grid; gap: 5px; line-height: 1.4; }
-.pg-part { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; }
+.pg-part { display: grid; gap: 2px; }
 .pg-part > .doc-state { min-height: 1.4rem; font-size: 0.875rem; }
 
 .pg-rounds { display: grid; gap: 28px; }
@@ -125,6 +125,7 @@
 @container pg (min-width: 600px) {
   .pg-dock { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 20px; }
   .pg-dock > p { display: grid; gap: 1px; line-height: 1.35; }
+  .pg-part { grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 16px; }
   .pg-shared { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .pg-shared > div + div { border-top: 0; border-left: 1px solid var(--line); }
 }

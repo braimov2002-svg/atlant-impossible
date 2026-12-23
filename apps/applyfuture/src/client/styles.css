@@ -111,6 +111,7 @@ b, strong { font-weight: 650; }
 /* --- arranging ---------------------------------------------------------- */
 .stack { --g: 16px; display: grid; gap: var(--g); align-content: start; grid-template-columns: minmax(0, 1fr); }
 .cluster { --g: 12px; display: flex; flex-wrap: wrap; gap: var(--g); align-items: center; }
+.cluster > span { max-width: 100%; }
 .split { --g: 12px; display: flex; gap: var(--g); align-items: center; justify-content: space-between; }
 .split > .btn { flex: none; }
 .grow { flex: 1; min-width: 0; }
@@ -172,6 +173,8 @@ b, strong { font-weight: 650; }
 /* What lies on the page has its own ground; things inside that show "the ground" ask for --paper. */
 .panel { --paper: var(--card); padding: clamp(18px, 4vw, 28px); border: 1px solid var(--line); border-radius: var(--r-panel); background: var(--card); }
 .panel:where(.brand) { padding: clamp(22px, 5vw, 44px); }
+/* A name without a blank does not push the panel wider than the screen. */
+.panel.brand > p { overflow-wrap: anywhere; }
 .panel.brand {
   background: var(--brand); color: var(--on-brand); border-color: transparent; --paper: var(--brand); --muted: var(--on-brand-2); --link: var(--on-brand); --focus: #ffffff; --line: var(--brand-2); --tint: var(--brand-2); --tint-2: #5b82e8;
   --path: #ffffff; --path-2: var(--brand-2); --bad: var(--on-brand); /* red words cannot be read here: an error is white, and its sign tells it apart */

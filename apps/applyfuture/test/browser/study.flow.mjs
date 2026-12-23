@@ -327,7 +327,13 @@ export default {
   'the start they wish for keeps programmes away: the page says so, and speaks of that start alone': async (t) => {
     const s = await t.student({ profile: true, lang: 'en' });
     await s.api('PATCH', '/profile', { goals: { term: '2027-09' } });
+    // They have everything that is asked for, only the days are not there yet: that is not «no programme fits».
+    const fits = /^\d+\sprogrammes fit you, but applications are not open now$/;
+    await s.open('/');
+    await s.sees(fits);
     await s.open('/study');
+    t.check(fits.test(await answer(s)), await answer(s));
+    await s.sees(/^The first ones open on \d+\s\w+\. You can already prepare your application\.$/);
     const n = await counts(s);
     const way = s.page.locator('.rs-ways li', { hasText: 'If you start at another time' });
     const [, more] = flat(await way.innerText()).match(/(\d+) more you can apply to now/);

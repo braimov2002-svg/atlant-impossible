@@ -183,6 +183,12 @@ export function unlocks(list: Found[]): Unlock[] {
     .sort((a, b) => b.count - a.count || a.min - b.min);
 }
 
+/** Nothing but the calendar stands in the way of these: how many they are, and the first day that is known. */
+export function ripe(list: Found[]): { n: number; day?: string } | null {
+  const some = list.filter((x) => x.steps.every((s) => s.kind === 'wait' || s.kind === 'next_round'));
+  return some.length ? { n: some.length, day: some.flatMap((x) => x.steps.flatMap((s) => s.day ?? [])).sort()[0] } : null;
+}
+
 /** The answers that are missing, and for how many programmes each one matters. */
 export function openQuestions(list: Found[]): { question: Question; count: number }[] {
   const n = new Map<Question, number>();

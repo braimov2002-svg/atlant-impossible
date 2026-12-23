@@ -1,7 +1,7 @@
 // "Where can I apply?" – every programme under one of three letters, the filters in the address, and a way on for
 // everybody. The rules are in shared/judge.ts and shared/find.ts, what the address says in study/address.ts.
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { activeKeys, NO_FILTER, results, wishesOf, type Found } from '../../shared/find';
+import { activeKeys, NO_FILTER, results, ripe, wishesOf, type Found } from '../../shared/find';
 import type { Catalog } from '../../shared/types';
 import type { Country } from '../../shared/names';
 import type { Profile } from '../../shared/profile';
@@ -144,6 +144,8 @@ function Results({ all, catalog, profile, told }: { all: Found[]; catalog: Catal
     if (unlock) return [t('opens', { x: keyText(unlock, fmt), n: total }), t('opens_text')];
     if (groups.a.length) return [t('can', { n: groups.a.length })];
     if (groups.b.length) return [t('can_b', { n: groups.b.length })];
+    const waits = ripe(groups.c);
+    if (waits) return [t('ripe', { n: waits.n }), waits.day ? t('ripe_day', { day: fmt.day(waits.day) }) : say.t('t_next_round_text')];
     return groups.c.length ? [t('can_c', { n: Math.min(...groups.c.map((x) => x.steps.length)) })] : [t('can_no')];
   })();
 

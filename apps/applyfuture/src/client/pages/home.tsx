@@ -2,7 +2,7 @@
 // where they can apply in three numbers, and the answers that would settle something. Whoever is new gets one beginning.
 import { useMemo, type ReactNode } from 'react';
 import { tashkentToday } from '../../shared/dates';
-import { results, wishesOf, type Found, type Results } from '../../shared/find';
+import { results, ripe, wishesOf, type Found, type Results } from '../../shared/find';
 import { nextStep, type Next } from '../../shared/next';
 import type { Question } from '../../shared/profile';
 import type { AppRow, DocInfo } from '../../shared/types';
@@ -180,11 +180,14 @@ function Where({ all, catalog, profile, error, reload, found, ask, first }: Chan
     if (countries.length && !countries.some((k) => here.includes(k))) return <>{head(t('soon', { names: countries.map(say.f.country).join(', ') }), t('soon_text'))}{go(t('countries'))}</>;
     const { a, b, c: far } = found.groups;
     if (!a.length && !b.length && !far.length) return <>{head(t('none'), t('none_text'))}{go(t('see'))}</>;
+    const waits = ripe(far);
+    const settle = ask && t('settle', { ask: say.t(`q_${ask.question}`), n: ask.count });
     return (
       <>
         {first && (a.length ? head(s('can', { n: a.length }), t('pick'))
           : b.length ? head(s('can_b', { n: b.length }), say.t('b_text'))
-          : head(s('can_c', { n: Math.min(...far.map((x) => x.steps.length)) }), ask ? t('settle', { ask: say.t(`q_${ask.question}`), n: ask.count }) : say.t('c_text')))}
+          : waits ? head(s('ripe', { n: waits.n }), settle || (waits.day ? s('ripe_day', { day: say.f.day(waits.day) }) : say.t('t_next_round_text')))
+          : head(s('can_c', { n: Math.min(...far.map((x) => x.steps.length)) }), settle || say.t('c_text')))}
         <Letters found={found} />
         {ask ? <div className="cluster g12 home-both"><Btn size="l" to={`${askFor(ask.question)}&next=/`}>{say.t('t_answer')}</Btn><Btn size="l" kind="line" to="/study">{t('see')}</Btn></div> : go(t('see'))}
         <Estimate />

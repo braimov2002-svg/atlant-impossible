@@ -21,14 +21,14 @@ import { FileView } from '../../ui/viewer';
 import { standsIn } from './details';
 import { PaperState, useItemName, useWish } from './papers';
 
-type Why = 'blur' | 'edge' | 'pages' | 'other' | 'name' | 'data' | 'old' | 'soon' | 'stale' | 'sign' | 'sum' | 'uni' | 'photo' | 'apostille' | 'seal' | 'lang';
+type Why = 'blur' | 'face' | 'edge' | 'pages' | 'other' | 'name' | 'data' | 'old' | 'soon' | 'stale' | 'sign' | 'sum' | 'uni' | 'photo' | 'apostille' | 'seal' | 'lang';
 const SCAN: Why[] = ['blur', 'edge', 'pages', 'other'];
 const OWN: Partial<Record<DocType, Why[]>> = {
   passport: ['data', 'old', 'soon'], language_cert: ['name', 'data', 'old'], motivation: ['uni'], recommendation: ['uni', 'sign'], bank_statement: ['name', 'sum', 'stale', 'sign'],
   sponsor_letter: ['name', 'sign'], parents_income: ['name', 'stale', 'sign'], enrollment: ['name', 'stale', 'sign'], medical: ['name', 'stale', 'sign'], criminal_record: ['name', 'stale'], family_certificate: ['name', 'stale'], cv: ['data'], portfolio: [],
 };
 const reasonsFor = ({ type, part }: Item): Why[] =>
-  part === 'apostille' ? [...SCAN, 'apostille'] : part === 'translation' ? [...SCAN, 'name', 'seal', 'lang'] : type === 'photo' ? ['blur', 'photo'] : [...SCAN, ...(OWN[type] ?? ['name', 'data'])];
+  part === 'apostille' ? [...SCAN, 'apostille'] : part === 'translation' ? [...SCAN, 'name', 'seal', 'lang'] : type === 'photo' ? ['face', 'photo'] : [...SCAN, ...(OWN[type] ?? ['name', 'data'])];
 
 export function Check({ q, back }: { q: Query<AppDetail>; back: string }) {
   const t = useT(desk);

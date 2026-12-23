@@ -24,4 +24,5 @@
 
 .home-icon { flex: none; color: var(--link); }
 .home-icon.bad { color: var(--bad); }
+.home-tel { padding-block: 12px; }
 @media (max-width: 599px) { .home-both, .home-both > .btn, .home-where > .btn { width: 100%; } }

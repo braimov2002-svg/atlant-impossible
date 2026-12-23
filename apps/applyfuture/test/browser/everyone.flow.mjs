@@ -12,12 +12,14 @@ const ROUTES = {
   ],
   student: [
     '/study', '/study?group=c', '/study/answers', UNI, `${UNI}/bachelor-en`, '/profile', '/profile/goals', '/profile/study', '/profile/certs', '/profile/person', '/profile/family',
-    '/docs', '/docs?tab=mine', '/share', '/requests', '/messages', '/settings', '/verify/nothing', '/welcome',
+    '/docs', '/docs?tab=mine', '/share', '/apps', '/requests', '/messages', '/notifications', '/settings', '/verify/nothing', '/welcome',
   ],
   staff: ['/study', `${UNI}/bachelor-en`, '/settings', '/nowhere'],
 };
-/** What an application needs once it is begun, and the desk of our staff: they are still being rebuilt, and come into the lists above afterwards. */
-const LATER = ['/apps', '/apps/:id', '/notifications', /^\/staff/];
+/** An application looks different in each of its states: a walk of its own goes through them. */
+const STATES = ['/apps/:id', '/staff/queue', '/staff/queue/:id'];
+/** The other pages of our staff are still being rebuilt, and come into the lists above afterwards. */
+const LATER = /^\/staff/;
 /** What opens on top of a page: where, and the button that opens it. */
 const SHEETS = {
   guest: [[`${UNI}/bachelor-en`, '.pg-report'], ['/study/answers?step=languages', '[data-q=certs] .btn'], ['/study', '.rs-order .btn']],
@@ -251,6 +253,14 @@ const sheets = async (t, p, who) => {
   }
   t.check(!found.length, [`${found.length} in all`, ...found].join('\n'));
 };
+/** Every page of theirs; for a student also the one that says how to submit an application oneself. */
+const pagesOf = async (t, p, who) => {
+  if (who !== 'student') return ROUTES[who];
+  const { id } = await t.application(p, { by: 'student', sent: true });
+  await (await t.member()).api('POST', `/applications/${id}/status`, { status: 'preparing' });
+  return [...ROUTES.student, `/apps/${id}`];
+};
+const day = (n) => new Date(Date.now() + n * 864e5 + 5 * 36e5).toISOString().slice(0, 10);
 const long = (run, limit = 240_000) => Object.assign(run, { limit });
 
 export default {
@@ -259,7 +269,7 @@ export default {
     const listed = Object.values(ROUTES).flat().map((x) => x.split('?')[0]);
     const lost = [...table.matchAll(/^ {2}page\('([^']+)'/gm)].map(([, path]) => path).filter((path) => {
       const like = new RegExp(`^${path.replace(/:\w+/g, '[^/]+')}$`);
-      return !LATER.some((x) => (x instanceof RegExp ? x.test(path) : x === path)) && !listed.some((x) => like.test(x));
+      return !STATES.includes(path) && !LATER.test(path) && !listed.some((x) => like.test(x));
     });
     t.check(!lost.length, `not in the lists of this file: ${lost.join(', ')}`);
   },
@@ -270,6 +280,46 @@ export default {
     const { slug, program_code } = await t.application(s);
     await through(t, s, [`/u/${slug}/${program_code}`, '/study', '/docs', '/docs?tab=mine'], () => look(t, s));
   },
+  'an application in every state: the student and our staff can read, hear and press all of it': long(async (t) => {
+    const s = await t.student({ profile: true, lang: 'en' });
+    const m = await t.member('staff', 'ru');
+    const { id } = await t.application(s, { by: 'student' });
+    const step = (body) => m.api('POST', `/applications/${id}/status`, body);
+    let at = 'preparing';
+    const mark = (to, more) => async () => (await s.api('POST', `/applications/${id}/mark`, { from: at, to, ...more }), (at = to));
+    const steps = {
+      draft: () => {},
+      full: () => t.hands(s.api, id, s.person),
+      submitted: () => s.api('POST', `/applications/${id}/submit`),
+      returned: () => step({ status: 'fix', note: 'The scan is cut off on the right' }),
+      again: () => s.api('POST', `/applications/${id}/submit`),
+      preparing: () => step({ status: 'preparing' }),
+      sent: mark('sent', { number: 'A-2027' }),
+      mailed: mark('mailed', { courier: 'DHL', tracking: 'AB 123' }),
+      review: mark('review'),
+      fix: mark('fix', { note: 'A bank statement in English' }),
+      interview: mark('interview', { interview_at: `${day(9)}T06:00:00.000Z`, interview_place: 'Zoom' }),
+      waitlist: mark('waitlist'),
+      rejected: mark('rejected'),
+      accepted: mark('accepted', { offer_until: day(20) }),
+      enrolled: () => s.api('POST', `/applications/${id}/offer`, { accept: true }),
+    };
+    /** What the button of a state asks. */
+    const asks = { draft: 'I have already submitted it', full: 'Send for checking', preparing: 'I have submitted it', sent: 'The university has answered', accepted: 'I have confirmed the place' };
+    await through(t, { page: s.page, open: async (x) => (await steps[x](), s.open(`/apps/${id}`)) }, Object.keys(steps), async (x) => {
+      const found = await look(t, s);
+      if (asks[x]) {
+        await s.press(asks[x]);
+        await s.page.locator('dialog[open]').waitFor();
+        found.push(...(await look(t, s)));
+      }
+      if (x === 'draft' || x === 'full') return found; // not a matter of ours yet
+      await m.open(`/staff/queue/${id}`);
+      return [...found, ...(await look(t, m)).map((y) => `the desk: ${y}`)];
+    });
+    await through(t, s, ['/', '/apps', '/notifications'], () => look(t, s));
+    await through(t, m, ['/staff/queue', '/notifications'], () => look(t, m));
+  }),
   'our staff: every page can be read, heard and pressed': long(async (t) => every(t, await t.member('staff', 'en'), 'staff')),
   'what opens on top of a page takes the focus, gives it back, and can be read, heard and pressed': long(async (t) => {
     await sheets(t, await t.guest('en'), 'guest');
@@ -295,7 +345,7 @@ export default {
       await opened(p);
       const cdp = await p.ctx.newCDPSession(p.page);
       await cdp.send('Page.setFontSizes', { fontSizes: { standard: 32 } });
-      await through(t, p, ROUTES[who], async () => {
+      await through(t, p, await pagesOf(t, p, who), async () => {
         await p.page.evaluate(() => document.querySelectorAll('details').forEach((d) => (d.open = true)));
         return p.page.evaluate(stumbles, { letters: true });
       });
@@ -308,7 +358,7 @@ export default {
       dead(t);
       await opened(p);
       // What opens the program takes the keys from a browser that has no window.
-      await through(t, p, ROUTES[who].filter((x) => !x.includes('login?')), async () => {
+      await through(t, p, (await pagesOf(t, p, who)).filter((x) => !x.includes('login?')), async () => {
         const found = [];
         // Some pages begin at their first field: the round goes on until a stop comes again.
         for (let n = 0, out = 0; n < 300 && out < 2; n++) {

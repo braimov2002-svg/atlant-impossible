@@ -46,7 +46,7 @@ section + section > .dk-kind { padding-top: 30px; }
 .dk-to { font-weight: 700; }
 /* One line of text, yet as high as a button for the finger. */
 .dk-tap { position: relative; z-index: 1; }
-.dk-tap::after { content: ''; position: absolute; inset: 50% 0 auto; height: 44px; translate: 0 -50%; }
+.dk-tap::after { content: ''; position: absolute; inset: 50% 0 auto; height: 48px; translate: 0 -50%; }
 @media (hover: hover) { .dk-to:hover, .dk-paper:hover .dk-open { text-decoration-color: currentcolor; } }
 .dk-days > div { display: grid; grid-template-columns: minmax(96px, 2fr) 3fr; gap: 12px; align-items: baseline; padding: 5px 0; }
 .dk-days dt { color: var(--muted); font-size: 0.9375rem; }

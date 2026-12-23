@@ -88,6 +88,8 @@ html:has(.pf-strip) { scroll-padding-block: calc(var(--top) + 84px) calc(var(--b
 .pf-note > .icon { color: var(--muted); }
 .pf-note .row-title { font-weight: 500; }
 .pf-note .row-sub { display: -webkit-box; overflow: hidden; max-width: 68ch; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
+/* In large letters three lines hold too little of it. */
+@media (max-width: 22em) { .pf-note .row-sub { display: block; } }
 .pf-at { display: grid; gap: 8px; justify-items: end; color: var(--muted); font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
 .pf-note.new > .icon { color: var(--link); }
 .pf-note.new .row-title { font-weight: 700; }

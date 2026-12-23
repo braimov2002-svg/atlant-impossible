@@ -118,7 +118,7 @@ export function useSteps({ a, acts, ask, sent, tick, beside }: {
           {(p) => (
             <div className="stack g8">
               <TypingPart a={a} who={{ email: me.email, phone: '', profile: p.profile }} ticks={typed} bare={!beside} />
-              <p className="small"><Link className="link" to="/profile">{t('s_profile')}</Link></p>
+              <p className="ap-links small"><Link className="link" to="/profile">{t('s_profile')}</Link></p>
             </div>
           )}
         </Show>

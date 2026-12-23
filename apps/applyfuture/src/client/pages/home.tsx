@@ -266,7 +266,7 @@ function Help() {
         <p className="muted">{t('help_text')}</p>
         <div className="cluster">
           <Btn kind="soft" icon="chat-circle-text" to="/messages">{t('help_btn')}</Btn>
-          {tel && <a className="link" href={`tel:${tel}`}>{f.phone(org.phone)}</a>}
+          {tel && <a className="link home-tel" href={`tel:${tel}`}>{f.phone(org.phone)}</a>}
         </div>
         {org.hours && <p className="small muted">{f.hours(org.hours)}</p>}
       </div>

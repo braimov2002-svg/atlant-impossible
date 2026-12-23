@@ -551,8 +551,8 @@ dialog.sheet > .toasts { top: calc(12px + env(safe-area-inset-top)); bottom: aut
 .chat-msg.mine { align-self: flex-end; border-radius: 16px 4px 16px 16px; background: var(--soft); }
 .chat-msg > p { white-space: pre-wrap; line-height: 1.4; }
 .chat-msg > small { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 4px 10px; color: var(--muted); font-size: 0.8125rem; }
-.chat-msg > small > :is(a, button) { min-height: 24px; margin-block: -2px; align-content: center; }
-@media (pointer: coarse) { .chat-msg > small > :is(a, button) { min-height: 44px; margin-block: -12px; } }
+.chat-msg > small > :is(a, button) { padding-block: 3px; margin-block: -3px; }
+@media (pointer: coarse) { .chat-msg > small > :is(a, button) { min-height: 44px; padding-block: 12px; margin-block: -12px; } }
 .chat-msg.going > p { opacity: 0.65; } .chat-msg.failed { background: var(--bad-soft); } .chat-msg.failed > small { color: var(--bad); }
 .chat-who { font-size: 0.875rem; }
 .chat-form { display: flex; align-items: flex-end; gap: 8px; }

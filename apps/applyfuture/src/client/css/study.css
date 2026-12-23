@@ -172,6 +172,7 @@ button.rs-place { border-color: var(--edge); }
 /* --- the star, and a university that is missing */
 .rs-star { color: var(--muted); }
 .rs-star.on { color: var(--warn-mark); }
+@media (hover: hover) { .rs-star.on:hover { color: var(--warn); } }
 .rs-ask { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 12px 16px; padding-block: 24px; border-block: 1px solid var(--line); }
 .rs-ask > .icon { color: var(--path); }
 .rs-ask > p { display: grid; gap: 2px; }

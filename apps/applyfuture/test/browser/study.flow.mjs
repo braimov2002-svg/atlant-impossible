@@ -388,6 +388,8 @@ export default {
     const s = await t.student({ profile: true, lang: 'en' });
     await s.open('/study');
     const [name] = await titles(s);
+    // Which ones are kept already is asked apart from the list.
+    await until(s, () => !document.querySelector('.rs-star').disabled);
     await s.ctx.setOffline(true);
     await star(s, name).click();
     await s.page.locator('.toast').filter({ hasText: 'No connection' }).waitFor();

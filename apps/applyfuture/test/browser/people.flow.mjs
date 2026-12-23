@@ -240,7 +240,7 @@ export default {
     await s.press('Yuborish');
     await s.sees('Yuborilmadi.');
     await s.press('Qayta urinish');
-    await s.page.getByText('Yuborilmadi.').waitFor({ state: 'detached' });
+    await s.page.locator('.chat-msg.going, .chat-msg.failed').waitFor({ state: 'detached' });
     const { messages } = await s.api('GET', '/messages');
     t.check(messages.map((m) => m.body).join() === 'Pasportim tayyor,Apostil qachon kerak?', `our staff got: ${JSON.stringify(messages.map((m) => m.body))}`);
   },
@@ -276,8 +276,12 @@ export default {
     // The session ends: its author can sign in over it and go on. Whoever signs in next instead finds nothing of it.
     await box.fill('Maxfiy gap');
     const next = await t.student();
+    // As long as the server says who this is, the app takes them for signed in again.
+    t.allow(/401 GET \/api\/pulse/);
+    await s.page.route('**/api/pulse', (r) => r.fulfill({ status: 401, json: { error: 'signed_out' } }));
     await s.page.evaluate(() => window.dispatchEvent(new Event('apply:signed-out')));
     await s.page.getByRole('dialog', { name: 'Qayta kiring' }).waitFor();
+    await s.page.unroute('**/api/pulse');
     await keeps(t, box, 'Maxfiy gap');
     await s.press('Chiqib ketish');
     await s.sees('Saqlanmagan o‘zgarishlar bor');

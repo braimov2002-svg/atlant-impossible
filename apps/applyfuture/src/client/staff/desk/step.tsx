@@ -5,7 +5,7 @@ import { DOC_TYPES, type DocType } from '../../../shared/names';
 import { noticeText, ownParams } from '../../../shared/notify';
 import { canMove, senderOf } from '../../../shared/status';
 import type { AppDetail, Letter, StatusChange, StudentDetail } from '../../../shared/types';
-import { api, ApiError } from '../../api';
+import { api, ApiError, unsure } from '../../api';
 import { msOf, wasSent } from '../../applications/when';
 import { useFmt, useT } from '../../context';
 import { invalidate, useAction } from '../../data';
@@ -101,9 +101,9 @@ export function StepSheet({ a, who, to, letter, onClose }: { a: AppDetail; who: 
   };
 
   const clock = useTheirClock()(a, form.interview_at);
-  // Something more can still be asked for.
-  if (moved && a.status === to && !isFix) {
-    return <Sheet title={t(`t_${to}`)} onClose={onClose} foot={<Btn onClick={onClose}>{t('close')}</Btn>}><Banner tone="ok" title={t('done_already')}>{t('done_already_text', { status: f.status(to) })}</Banner></Sheet>;
+  // Something more can still be asked for, unless it was our own request and only its answer was lost.
+  if (moved && a.status === to && (!isFix || unsure(error))) {
+    return <Sheet title={t(`t_${to}`)} onClose={onClose} foot={<Btn onClick={onClose}>{t('close')}</Btn>}><Banner tone="ok" title={t(unsure(error) ? 'step_done' : 'done_already')}>{t('done_already_text', { status: f.status(to) })}</Banner></Sheet>;
   }
   const lang = who?.lang ?? 'uz';
   /** Checked, and theirs to submit. */

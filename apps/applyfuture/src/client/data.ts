@@ -238,6 +238,7 @@ export function useAction() {
       return out;
     } catch (error) {
       lost.current = unsure(error) ? lost.current || now : 0;
+      if (unsure(error)) void invalidate(); // the page shows whether it has arrived
       if (live.current) set({ busy: false, error });
       return undefined;
     } finally {

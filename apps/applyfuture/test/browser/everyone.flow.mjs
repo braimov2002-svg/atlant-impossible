@@ -28,6 +28,7 @@ const ONE = ['/staff/students/:id', '/staff/data/u/:id'];
 const SHEETS = {
   guest: [[`${UNI}/bachelor-en`, '.pg-report'], ['/study/answers?step=languages', '[data-q=certs] .btn'], ['/study', '.rs-order .btn']],
   student: [['/docs', '.pa-next'], ['/settings', 'button.row >> nth=0'], ['/settings', '.btn.quiet'], ['/messages', '.page-head button.icon-btn']],
+  admin: [['/staff/data/KR', '.dl-box .btn.quiet'], ['/staff/data/KR', '.dl-tools button.btn'], ['/staff/team', '.page button.btn']],
 };
 
 /** Runs inside the page: what somebody would stumble over, a line for each. */
@@ -200,9 +201,9 @@ function focused() {
   return { again, ring, free, words: `${e.tagName.toLowerCase()}.${e.className} "${(e.getAttribute('aria-label') || e.labels?.[0]?.textContent || e.textContent).replace(/\s+/g, ' ').trim().slice(0, 40)}"` };
 }
 
-/** Runs inside the page, after the keys have gone through it: what can be pressed, and they have not come to. */
+/** Runs inside the page, after the keys have gone through it: what can be pressed, and they have not come to. Of cards one is a stop, the last whose buttons they came to. */
 const missed = () => [...([...document.querySelectorAll('dialog[open]')].at(-1) ?? document).querySelectorAll('a[href], button, input, select, textarea, summary, [tabindex="0"]')]
-  .filter((e) => e.tabIndex >= 0 && !e.disabled && !e.dataset.stopped && e.checkVisibility({ visibilityProperty: true }) && !(e.type === 'radio' && document.querySelector(`[name="${e.name}"][data-stopped]`)))
+  .filter((e) => e.tabIndex >= 0 && !e.disabled && !e.dataset.stopped && !(e.matches('article') && e.querySelector('[data-stopped]')) && e.checkVisibility({ visibilityProperty: true }) && !(e.type === 'radio' && document.querySelector(`[name="${e.name}"][data-stopped]`)))
   .map((e) => `the keys do not come to it: ${e.tagName.toLowerCase()}.${e.className} "${(e.getAttribute('aria-label') || e.textContent).trim().slice(0, 40)}"`);
 
 /** Opens one page after the other and gathers what `look` finds there; the same thing on several pages is said once. */
@@ -337,6 +338,7 @@ export default {
   'what opens on top of a page takes the focus, gives it back, and can be read, heard and pressed': long(async (t) => {
     await sheets(t, await t.guest('en'), 'guest');
     await sheets(t, await t.student({ profile: true, lang: 'ru' }), 'student');
+    await sheets(t, await t.member('admin', 'en'), 'admin');
   }),
 
   'an empty form names what is missing, and the first of it has the focus': async (t) => {
@@ -353,7 +355,7 @@ export default {
 
   'with letters twice as large on a phone all words are there, none on another': long(async (t) => {
     if (!t.phone || t.engine !== 'chromium') return; // only there a test can make the letters of the device larger
-    for (const [who, p] of [['guest', await t.guest('ru')], ['student', await t.student({ profile: true, lang: 'en' })]]) {
+    for (const [who, p] of [['guest', await t.guest('ru')], ['student', await t.student({ profile: true, lang: 'en' })], ['staff', await t.member('staff', 'ru')], ['admin', await t.member('admin', 'ru')]]) {
       dead(t);
       await opened(p);
       const cdp = await p.ctx.newCDPSession(p.page);
@@ -367,7 +369,7 @@ export default {
 
   'with the keys alone every stop can be seen, and nothing holds them': long(async (t) => {
     if (t.phone) return;
-    for (const [who, p] of [['guest', await t.guest()], ['student', await t.student({ profile: true })]]) {
+    for (const [who, p] of [['guest', await t.guest()], ['student', await t.student({ profile: true })], ['staff', await t.member()], ['admin', await t.member('admin')]]) {
       dead(t);
       await opened(p);
       // What opens the program takes the keys from a browser that has no window.

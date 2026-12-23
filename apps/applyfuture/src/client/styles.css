@@ -536,7 +536,7 @@ dialog.sheet > .toasts { top: calc(12px + env(safe-area-inset-top)); bottom: aut
 /* On paper every part is open, and what can only be pressed is left out. */
 @media print {
   :root { --brand: #fff; --brand-2: var(--edge); --on-brand: var(--ink); --on-brand-2: var(--muted); }
-  .nav, .side, .toasts, .skip, .btn, .icon-btn, .back, .update, .an-bar, .public-foot nav { display: none !important; }
+  .summit, .nav, .side, .toasts, .skip, .btn, .icon-btn, .back, .update, .an-bar, .public-foot nav { display: none !important; }
   * { animation: none !important; }
   .page { padding: 0; }
   .page-head { position: static; margin-inline: 0; padding-inline: 0; }

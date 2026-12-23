@@ -52,7 +52,6 @@ export function useDue(apps: AppRow[], today: string) {
 /** `bare`: a tab above it bears its name already. */
 export function NeededList({ plan, bare, ...acts }: { plan: Plan; bare?: boolean } & Acts) {
   const t = useT(papers);
-  const name = useNeedName();
   const { fix, loose, stops, later, extra, staff, direct } = plan;
   const canWait = later.some((i) => i.for.some(({ from }) => acts.apps.some((a) => a.id === from.id && isUnsent(a))));
   return (

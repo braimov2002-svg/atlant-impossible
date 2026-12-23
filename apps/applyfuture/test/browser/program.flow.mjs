@@ -46,7 +46,7 @@ export default {
     await has(t, g, 'papers', 'Passport', 'School leaving certificate', 'Its apostille');
     await has(t, g, 'costs', /KRW a semester/, /≈ \$[\d,]+ a year/, 'Application fee', 'Not determined yet:', 'Grants');
     await has(t, g, 'dates', `Studies from ${monthOf(movedTerm('2027-03'))}`, 'Applications close', `Studies from ${monthOf(movedTerm('2027-09'))}`, 'Not published yet');
-    await has(t, g, 'how', 'You send it yourself', 'External portal', "An online form on the university's site");
+    await has(t, g, 'how', 'You submit it yourself', 'External portal', "An online form on the university's site");
     await has(t, g, 'visa', 'asked by the country, not by the university', 'Proof of language', '20,000,000 KRW');
     await has(t, g, 'sources', /oldest fact on this page was checked on/, 'Admission guide');
 
@@ -415,7 +415,7 @@ export default {
     await has(t, s, 'requirements', 'IELTS 5.5', 'Now IELTS 4.5');
   },
 
-  'three ways to apply: into the system, through the cabinet, by yourself': async (t) => {
+  'three ways to apply: into the system, handed over by us, by yourself': async (t) => {
     const s = await t.student({ profile: true, lang: 'en' });
     let change;
     await alter(s, (u) => change(u, programOf(u, ENGLISH)));
@@ -427,9 +427,9 @@ export default {
     await look((u) => (u.submit = 'api'), "straight into the university's system", 'Partner, straight into its system', /If you apply without us\s+An online form/);
     // There who does what is no question: all of it happens here, and nothing loud leads past it.
     t.check(!(await count(s, '.pg-shared, #how .btn.soft')), 'a partner looks like a stranger');
-    await look((u) => (u.submit = 'cabinet'), 'the university reads it here', 'through its cabinet on ApplyFuture');
-    await look((u, p) => ((p.method = 'national'), (p.interview = 'yes')), 'fill in the application on the national portal and send it', 'The national admissions portal', /Interview\s+Yes/);
-    await look((u, p) => ((p.method = 'email'), (p.fees = p.fees.map((f) => (f.kind === 'application' ? { ...f, min: 0, max: 0 } : f)))), 'send the application to the university', 'Outside ApplyFuture', 'By email');
+    await look((u) => (u.submit = 'cabinet'), 'You send it here, and we hand it over to the university', 'Partner, we hand the application over');
+    await look((u, p) => ((p.method = 'national'), (p.interview = 'yes')), 'fill in the application on the national portal and submit it', 'mark here that it is submitted', 'The national admissions portal', /Interview\s+Yes/);
+    await look((u, p) => ((p.method = 'email'), (p.fees = p.fees.map((f) => (f.kind === 'application' ? { ...f, min: 0, max: 0 } : f)))), 'submit the application to the university', 'Outside ApplyFuture', 'By email');
     t.check(!(await part(s, 'how')).includes('pay the application fee'), 'there is nothing to pay');
     await look((u, p) => ((p.method = ''), (p.interview = '')), /Interview\s+Not determined/, /How applications are taken\s+Not determined/);
   },

@@ -115,10 +115,11 @@ export default {
     const b = await t.application(s, { papers: true, by: 'student' });
     await s.page.route('**/submit', async (r) => (await r.fetch(), await r.abort()));
     await s.open(`/apps/${b.id}`);
-    await s.press('Arizani yuborish');
-    await inside(s, 'Arizani yuborasizmi?', 'Arizani yuborish');
+    // Only for a check: at this university they submit it themselves.
+    await s.press('Tekshiruvga yuborish');
+    await inside(s, 'Arizani tekshiruvga yuborasizmi?', 'Tekshiruvga yuborish');
     await says(s, 'Arizangizni tekshiryapmiz');
-    await dialog(s, 'Arizani yuborasizmi?').waitFor({ state: 'detached' });
+    await dialog(s, 'Arizani tekshiruvga yuborasizmi?').waitFor({ state: 'detached' });
   },
 
   'without a connection nothing is lost, and the second press sends it': async (t) => {
@@ -126,10 +127,16 @@ export default {
     const a = await t.application(s, { papers: true });
     await s.open(`/apps/${a.id}`);
     await s.press('Arizani yuborish');
+    const sheet = dialog(s, 'Arizani yuborasizmi?');
     await s.ctx.setOffline(true);
-    await inside(s, 'Arizani yuborasizmi?', 'Arizani yuborish');
-    await dialog(s, 'Arizani yuborasizmi?').getByText(/Internetga ulanib bo‘lmadi/).waitFor();
+    await sheet.getByText('Yuborish uchun internetga ulaning.').waitFor();
+    t.check(await sheet.getByRole('button', { name: 'Arizani yuborish' }).isDisabled(), 'it can be sent without the internet');
     await s.ctx.setOffline(false);
+    // The line is dead, and the device does not know it.
+    await s.page.route('**/submit', (r) => r.abort());
+    await inside(s, 'Arizani yuborasizmi?', 'Arizani yuborish');
+    await sheet.getByText(/Internetga ulanib bo‘lmadi/).waitFor();
+    await s.page.unroute('**/submit');
     await inside(s, 'Arizani yuborasizmi?', 'Arizani yuborish');
     await says(s, 'Arizangiz yuborildi');
   },

@@ -136,6 +136,9 @@ export default {
     await s.press('Tahrirlash');
     const [edit, again] = ['Arizani o‘zgartirish', 'Qayta kiring'].map((name) => s.page.getByRole('dialog', { name }));
     await edit.getByLabel(/^Xodimimizga izoh/).fill('Yotoqxona ham kerak');
+    // A moment after opening, the app asks by itself whether anything is new, and would hear of it before «Save» is pressed.
+    let held = true;
+    await s.page.route(/\/api\/pulse$/, (route) => (held ? undefined : route.fallback()));
     await s.api('POST', '/auth/logout');
     await edit.getByRole('button', { name: 'Saqlash' }).click();
     await again.getByLabel(/uchun parol$/).fill('boshqa-parol');
@@ -144,6 +147,7 @@ export default {
     await again.getByLabel(/uchun parol$/).fill(t.PASSWORD);
     await again.getByRole('button', { name: 'Kirish', exact: true }).click();
     await again.waitFor({ state: 'detached' });
+    held = false;
     t.check((await edit.getByLabel(/^Xodimimizga izoh/).inputValue()) === 'Yotoqxona ham kerak', 'what was typed is lost');
     await edit.getByRole('button', { name: 'Saqlash' }).click();
     await edit.waitFor({ state: 'detached' });

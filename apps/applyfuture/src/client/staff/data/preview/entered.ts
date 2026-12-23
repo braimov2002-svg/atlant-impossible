@@ -5,7 +5,7 @@ import type { CountryInfo } from '../../../../shared/catalog';
 import { tashkentToday } from '../../../../shared/dates';
 import { previewOf, previewVisa, recordOf, stateNow, type CatalogRecord, type Preview } from '../../../../shared/publish';
 import type { Catalog, CatalogHead, DataCountry, DataCountryDetail, DataPlace, DataRows } from '../../../../shared/types';
-import { api, offline } from '../../../api';
+import { api, ApiError, offline } from '../../../api';
 import { stillHere, useMany, type Query } from '../../../data';
 import { useHead } from '../../../matches';
 import { useDataDesk } from '../lists/country';
@@ -18,6 +18,8 @@ interface Kept { rev: number; day: string; made: Made }
 const autoIn = (r: CatalogRecord, day: string) =>
   [...r.accreditations, ...r.programs, ...r.programs.flatMap((p) => Object.values(p.facts).flat())].filter((x) => x.auto && ['confirmed', 'unknown'].includes(stateNow(x, day))).length;
 const kept = new Map<number, Kept>();
+/** Deleted by a colleague while the lists here still had them: nothing that could not be read, there is just no more to read. */
+const gone = new Set<number>();
 /** Whoever has signed in since finds nothing of it. */
 let here = stillHere();
 
@@ -37,6 +39,7 @@ export interface Entered {
 export function useEntered(): Entered {
   if (!here()) {
     kept.clear();
+    gone.clear();
     here = stillHere();
   }
   const day = tashkentToday();
@@ -50,16 +53,18 @@ export function useEntered(): Entered {
 
   /** What an administrator has hidden is not meant to be seen. */
   const listed = !!lands && paths.every((_, i) => lists.data[i] || lists.errors[i]);
-  const places = useMemo(() => (listed ? lists.data.flatMap((x) => x?.institutions ?? []).filter((x) => x.state !== 'hidden') : undefined), [listed, lists.data]);
+  const known = useMemo(() => (listed ? lists.data.flatMap((x) => x?.institutions ?? []).filter((x) => x.state !== 'hidden') : undefined), [listed, lists.data]);
   const [turn, setTurn] = useState(0);
+  const places = useMemo(() => (known?.some((x) => gone.has(x.id)) ? known.filter((x) => !gone.has(x.id)) : known), [known, turn]); // eslint-disable-line react-hooks/exhaustive-deps
   const [tries, setTries] = useState(0);
   const errors = useRef(new Map<number, unknown>());
 
   useEffect(() => {
-    if (!places) return;
+    if (!known) return;
     const mine = stillHere();
     let open = true;
-    const left = places.filter((x) => {
+    const left = known.filter((x) => {
+      if (gone.has(x.id)) return false;
       const old = kept.get(x.id);
       return !old || old.rev < x.rev || old.day !== day;
     });
@@ -75,15 +80,16 @@ export function useEntered(): Entered {
           const record = recordOf(rows);
           kept.set(x.id, { rev: rows.rev, day, made: { ...previewOf(record, day), auto: autoIn(record, day) } });
         } catch (e) {
+          if (e instanceof ApiError && e.status === 404) gone.add(x.id);
           // Without a connection the others need not be tried one after the other.
-          for (const y of offline(e) ? [x, ...left.splice(0)] : [x]) errors.current.set(y.id, e);
+          else for (const y of offline(e) ? [x, ...left.splice(0)] : [x]) errors.current.set(y.id, e);
         }
         if (open && !again) setTurn((n) => n + 1);
       }
     };
     void Promise.all(Array.from({ length: AT_ONCE }, one)).then(() => open && setTurn((n) => n + 1));
     return () => void (open = false);
-  }, [places, day, tries]);
+  }, [known, day, tries]);
 
   const [again, listsAgain, rulesAgain, realAgain] = [desk.reload, lists.reload, rules.reload, real.reload];
   const retry = useCallback(() => {

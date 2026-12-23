@@ -51,6 +51,7 @@ async function doorOf(ip) {
     on.on('error', () => res.destroy());
     req.pipe(on);
   });
+  door.keepAliveTimeout = 0; // closed after five idle seconds, a connection could end just as the walk asks again on it: ECONNRESET
   await new Promise((open) => door.listen(0, '127.0.0.1', open));
   return door;
 }
@@ -85,6 +86,7 @@ function inWords() {
 /**
  * Through Playwright the engines of Safari and Firefox do not always tell that a page has loaded, or go back after a reload,
  * although they do both well in the hands of a person. Here the page itself is asked. What is still loading gives way to a new address.
+ * (The WebKit of Playwright 1.56 besides lost for good whatever was opened after pushState and then «back» or a reload, two bare pages as well. That of 1.66 does not.)
  */
 function guided(page) {
   // Asked anew each time: a question that was put before the page changed may be left without an answer for good.

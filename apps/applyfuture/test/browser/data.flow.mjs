@@ -559,10 +559,14 @@ export default {
     await key('ArrowDown');
     await focused(p, '.da-card');
     // Row by row, until the button to the next page has the keys.
+    let [asked, told] = [0, 0];
+    const is = (r) => r.url().endsWith('/api/data/confirm');
+    p.page.on('request', (r) => is(r) && asked++);
+    p.page.on('response', (r) => is(r.request()) && told++);
     for (let n = 0; n < 30 && !(await p.page.evaluate(() => document.activeElement.matches('.di-after .btn'))); n++) {
       const before = await p.page.evaluate(() => document.activeElement.dataset.card);
       await key('c');
-      await p.page.waitForFunction((k) => document.activeElement?.dataset.card !== k, before);
+      await p.page.waitForFunction((k) => document.activeElement?.dataset.card !== k, before).catch(() => t.check(false, `the keys stay at row ${n + 1}, ${before}: ${asked} sent, ${told} answered`));
     }
     await p.sees('This page is done');
     await key('Enter');
@@ -636,6 +640,8 @@ export default {
     const file = college();
     const id = await enters(a, file);
     const p = await member(t, 'staff');
+    // Others walk through the catalog too, and take away what they brought while it is read here.
+    t.allow(new RegExp(`^404 GET /api/data/institutions/(?!${id}/)\\d+/rows$`));
     const writes = [];
     p.page.on('request', (r) => r.method() !== 'GET' && !/\/api\/(auth|notifications)/.test(r.url()) && writes.push(`${r.method()} ${r.url()}`));
     await p.open('/staff/data');
@@ -683,6 +689,7 @@ export default {
     t.allow(/^503 GET/);
     await p.page.route(/\/api\/data\/institutions\/\d+\/rows/, (r) => (r.request().url().includes(`/${id}/rows`) ? r.fulfill({ status: 503, contentType: 'application/json', body: '{"error":"unavailable"}' }) : r.continue()));
     await p.open('/staff/data/preview?ask=all');
+    await p.page.getByText(/facts? entered in all/).waitFor({ timeout: 60_000 }); // all of them are read anew
     await p.sees('1 could not be loaded');
     await p.sees(`The results are shown without them: ${file.name}`);
     await p.page.unrouteAll();

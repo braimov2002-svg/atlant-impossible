@@ -121,6 +121,8 @@ export const account = dict({
   wel_lang: ['Ilova tili', 'Язык приложения', 'Language of the app'],
   wel_lang_hint: ['Bildirishnomalar ham shu tilda keladi', 'На нём будут приходить и уведомления', 'Notifications come in it too'],
   wel_as: ['{email} bilan kirdingiz. Bu siz emasmisiz?', 'Вы вошли как {email}. Это не вы?', 'You are signed in as {email}. Not you?'],
+  wel_no: ['Rozi emasmisiz?', 'Не согласны?', 'Do not agree?'],
+  wel_delete: ["Hisobni o'chirish", 'Удалить аккаунт', 'Delete the account'],
 
   // our contacts
   call: ["Qo'ng'iroq qilish", 'Позвонить', 'Call us'],

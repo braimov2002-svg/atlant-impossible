@@ -174,7 +174,7 @@ export interface Program extends Terms {
 }
 
 export const INSTITUTION_TYPES = ['university', 'institute', 'college', 'language_school'] as const;
-/** api – a partner takes applications by programme; cabinet – in its own cabinet here; portal – at its own site, where the student sends them. */
+/** Who submits: portal – the student, on the institution's site; cabinet – our team hands it over to a partner; api – straight into a partner's system, which comes later and is refused until then. */
 export const SUBMITS = ['api', 'cabinet', 'portal'] as const;
 export interface Accreditation extends Fact {
   body: string;

@@ -291,6 +291,7 @@ export const cleanInstitution = (raw: unknown, strict = false): Cleaned => {
   // Like every number that decides something, a rank comes with the page it stands on.
   if (row.qs_rank && !row.qs_url) problems.push('qs_url:required');
   row.submit ??= 'portal';
+  if (row.submit === 'api') problems.push('submit:later');
   row.name_local ??= '';
   row.kind ??= '';
   row.aliases ??= [];

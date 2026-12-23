@@ -309,10 +309,10 @@ export const data = dict({
   f_qs_rank: ["QS reytingidagi o'rni", 'Место в рейтинге QS', 'Place in the QS ranking'],
   f_qs_url: ['Reyting sahifasi', 'Страница рейтинга', 'Page of the ranking'],
   f_about: ['Qisqacha', 'Коротко', 'In short'],
-  f_submit: ['Arizani qanday yuboramiz', 'Как мы отправляем заявку', 'How we send applications'],
-  'v_submit.api': ['Hamkorlik ulanishi orqali', 'Через партнёрское подключение', 'Through the partner connection'],
-  'v_submit.cabinet': ['Ular uchun ochilgan kabinet orqali', 'Через кабинет, открытый для них', 'Through their cabinet here'],
-  'v_submit.portal': ["O'z portali orqali", 'Через их собственный портал', 'Through their own portal'],
+  f_submit: ['Arizani kim topshiradi', 'Кто подаёт заявку', 'Who submits the application'],
+  'v_submit.api': ["Jamoamiz, to'g'ridan-to'g'ri uning tizimiga", 'Наша команда, прямо в его систему', 'Our team, straight into its system'],
+  'v_submit.cabinet': ['Jamoamiz, chunki u hamkorimiz', 'Наша команда, потому что это партнёр', 'Our team, because it is a partner'],
+  'v_submit.portal': ["Talabaning o'zi, muassasa saytida", 'Сам студент, на сайте заведения', "The student, on the institution's site"],
   f_demo: ['Namuna', 'Пример', 'Demo'],
   f_state: ['Holati', 'Состояние', 'State'],
   'v_state.soon': ['Tez orada', 'Скоро', 'Coming soon'],
@@ -640,6 +640,7 @@ export const data = dict({
   'h_institutions.slug': ["Talabalar uchun sahifasining havolasida turadi. E'lon qilingandan keyin o'zgarmaydi.", 'Стоит в ссылке на страницу для студентов. После публикации не меняется.', 'Part of the link to its page for students. It cannot be changed once it is published.'],
   'x_slug:invalid': ['Faqat kichik lotin harflari, raqam va chiziqcha.', 'Только маленькие латинские буквы, цифры и дефис.', 'Small Latin letters, digits and hyphens only.'],
   'x_slug:taken': ['Bu manzil boshqa muassasada band.', 'Этот адрес уже занят другим заведением.', 'Another institution has this address.'],
+  'x_submit:later': ["Buni hali qila olmaymiz, keyinroq qo'shiladi. Qolgan ikkitasidan birini tanlang.", 'Так мы пока не умеем, это появится позже. Выберите один из двух других вариантов.', 'We cannot do that yet, it comes later. Choose one of the other two.'],
   'x_qs_url:required': ["O'rin yozilgan sahifani ham ko'rsating.", 'Укажите и страницу, где это место указано.', 'Give the page that shows this place too.'],
 
   // what students say is wrong

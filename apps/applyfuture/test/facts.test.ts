@@ -42,7 +42,12 @@ describe('one fact', () => {
     expect(problems('tuition_fees', { said: false })).toEqual(['kind:required']);
   });
   it('an institution', () => {
-    expect(cleanInstitution({ slug: 'A b', name: 'X', country: 'KR', city: 'Seoul', type: 'university', website: 'example.edu' }).problems.sort()).toEqual(['slug:invalid', 'website:invalid']);
+    const good = { slug: 'x', name: 'X', country: 'KR', city: 'Seoul', type: 'university', website: 'https://example.edu/' };
+    expect(cleanInstitution({ ...good, slug: 'A b', website: 'example.edu' }).problems.sort()).toEqual(['slug:invalid', 'website:invalid']);
+    // Who hands an application over: the student, unless it is a partner. Nothing goes straight into the system of a university yet.
+    for (const submit of [undefined, 'portal', 'cabinet']) expect(cleanInstitution({ ...good, submit })).toMatchObject({ row: { submit: submit ?? 'portal' }, problems: [] });
+    expect(cleanInstitution({ ...good, submit: 'api' }).problems).toEqual(['submit:later']);
+    expect(cleanInstitution({ ...good, submit: 'post' }).problems).toEqual(['submit:invalid']);
   });
 });
 

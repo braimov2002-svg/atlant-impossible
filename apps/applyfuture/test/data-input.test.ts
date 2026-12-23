@@ -93,6 +93,19 @@ describe('each field, whatever comes in it', () => {
   });
 });
 
+it('nobody can say that applications go straight into the system of a university: that comes later', async () => {
+  const later = { status: 400, body: { error: 'invalid_fact', problems: ['submit:later'] } };
+  const file = draft('straight', { submit: 'api' });
+  expect((await staff('POST', '/data/import', { file, by: 'staff' })).body).toMatchObject({ id: null, problems: ['submit:later'], added: 0 });
+  expect(await admin('POST', '/data/institutions', { ...PLACE, slug: 'straight', submit: 'api' })).toEqual(later);
+  expect(await one('SELECT count(*) AS n FROM institutions WHERE slug = ?', 'straight')).toEqual({ n: 0 });
+  const { id } = await does(admin)('POST', '/data/institutions', { ...PLACE, slug: 'partner', submit: 'cabinet' });
+  const now = async () => { const { updated_at, submit } = await detailOf(admin, id); return { was: updated_at, submit }; };
+  const { was } = await now();
+  expect(await admin('PATCH', `/data/institutions/${id}`, { was, submit: 'api' })).toEqual(later);
+  expect(await now()).toEqual({ was, submit: 'cabinet' });
+});
+
 describe('at the door of the desk', () => {
   let id: number, guide: number, program: number;
   beforeAll(async () => {

@@ -619,13 +619,14 @@ export interface Notice {
 export interface Dashboard {
   /** Applications waiting for our hands, the most urgent first. */
   urgent: AppRow[];
-  counts: { waiting: number; late: number; fix: number; at_university: number; accepted: number; requests: number; threads: number; letters: number };
+  /** `waiting`, `student` and `at_university` are the lists of the queue. */
+  counts: { waiting: number; late: number; student: number; at_university: number; requests: number; threads: number; letters: number };
   /** Told to an admin only, who sets everything up. */
   students?: number;
   /** What waits at the data desk. */
   data: DataDesk['queue'];
-  /** Closing days in the next 30 days of applications not sent yet, drafts included. */
-  closing: { id: number; university: string; slug: string; student: string; status: Status; send_by: string | null; close_on: string; close_sure: boolean }[];
+  /** Closing days in the next 30 days of applications not sent yet, drafts included. `ours`: it is our turn, not the student's. */
+  closing: { id: number; university: string; slug: string; student: string; status: Status; ours: boolean; send_by: string | null; close_on: string; close_sure: boolean }[];
   /** Last twelve months. */
   results: { month: string; sent: number; accepted: number; rejected: number }[];
 }

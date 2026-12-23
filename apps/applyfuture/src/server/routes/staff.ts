@@ -21,11 +21,15 @@ app.use(staffOnly);
 // through all applications is written with them in mind: NOT IN a list counts every row twice, IN a list does not.
 const among = (list: readonly Status[]) => `a.status IN (${list.map((s) => `'${s}'`).join(', ')})`;
 const WORK = withUs('a');
+/** The student has to put something right, to submit it themselves or to answer an offer. */
+const THEIRS = `(${among(['fix', 'preparing', 'accepted'])} AND NOT ${WORK})`;
 const AWAY = among(['sent', 'mailed', 'review', 'interview', 'waitlist']);
 const DONE = among(FINAL);
 const BUSY = among((Object.keys(STATUSES) as Status[]).filter((s) => s !== 'draft' && !FINAL.includes(s)));
 /** The day our own work must be done by. */
 const DUE = `CASE a.status WHEN 'submitted' THEN a.check_due WHEN 'preparing' THEN a.send_due END`;
+/** The day that counts now, whoever has to keep it. */
+const DAY = `coalesce(${DUE}, CASE a.status WHEN 'fix' THEN a.send_by WHEN 'preparing' THEN a.close_on WHEN 'interview' THEN a.interview_at WHEN 'accepted' THEN a.offer_until ELSE a.expected_on END)`;
 
 /**
  * The log line of a change that is decided inside its UPDATE: when the statement before it
@@ -60,12 +64,13 @@ const NUMBER = `instr(replace(replace(lower(a.app_number), '-', ''), ' ', ''), ?
 const FILTERS: Record<string, string> = {
   work: WORK,
   mine: `a.staff_id = ? AND ${BUSY}`,
-  fix: `a.status = 'fix'`,
-  university: `(${AWAY} OR a.status = 'accepted')`,
+  student: THEIRS,
+  university: AWAY,
   done: DONE,
   all: '1 = 1',
 };
-const SOONEST = `ORDER BY ${DONE}, ${DUE} NULLS LAST, a.send_by NULLS LAST, a.id`;
+/** What waits for us, then for the student, then for the university: the long lists have a heading for each. */
+const SOONEST = `ORDER BY CASE WHEN ${WORK} THEN 0 WHEN ${THEIRS} THEN 1 WHEN ${DONE} THEN 3 ELSE 2 END, ${DAY} NULLS LAST, a.send_by NULLS LAST, a.id`;
 /** Rows at once: 200 already take most of the 10 ms a request has. The counts tell how many there really are. */
 const ROWS = 100;
 /** The first `n` applications of a long list. They are chosen before anything else is read: each one shown costs a handful of rows more. */
@@ -136,8 +141,8 @@ app.get('/dashboard', async (c) => {
       // All applications in one go, each of them read once. Each counts in the month it was sent and in the month of the answer.
       stmt(
         db,
-        `SELECT count(*) FILTER (WHERE ${WORK}) AS waiting, count(*) FILTER (WHERE ${DUE} < ?) AS late, count(*) FILTER (WHERE a.status = 'fix') AS fix,
-                count(*) FILTER (WHERE ${AWAY}) AS at_university, count(*) FILTER (WHERE a.status = 'accepted') AS accepted,
+        `SELECT count(*) FILTER (WHERE ${WORK}) AS waiting, count(*) FILTER (WHERE ${DUE} < ?) AS late, count(*) FILTER (WHERE ${THEIRS}) AS student,
+                count(*) FILTER (WHERE ${AWAY}) AS at_university,
                 ${months.map((m) => `json_array(count(*) FILTER (WHERE ${during('a.sent_at', m)}), count(*) FILTER (WHERE ${among(['accepted', 'enrolled', 'declined'])} AND ${during('a.decided_at', m)}),
                   count(*) FILTER (WHERE a.status = 'rejected' AND ${during('a.decided_at', m)})) AS "${m}"`).join(', ')}
            FROM applications a NOT INDEXED WHERE ${may.sql}`,
@@ -157,7 +162,7 @@ app.get('/dashboard', async (c) => {
       queueStmt(db),
       stmt(
         db,
-        `SELECT a.id, json_extract(a.uni, '$.name') AS university, json_extract(a.uni, '$.slug') AS slug, u.name AS student, a.status, a.send_by, a.close_on, a.close_sure
+        `SELECT a.id, json_extract(a.uni, '$.name') AS university, json_extract(a.uni, '$.slug') AS slug, u.name AS student, a.status, ${WORK} AS ours, a.send_by, a.close_on, a.close_sure
            FROM applications a INDEXED BY applications_close JOIN users u ON u.id = a.user_id
           WHERE ${among(['draft', 'fix', 'submitted', 'preparing'])} AND a.sent_at IS NULL AND a.close_on BETWEEN ? AND ? AND ${open.sql}
           ORDER BY a.close_on, a.id LIMIT 50`,
@@ -165,14 +170,14 @@ app.get('/dashboard', async (c) => {
       ),
     ]),
   ]);
-  const { waiting, late, fix, at_university, accepted, ...by } = work.results[0] as Dashboard['counts'] & Record<string, string>;
+  const { waiting, late, student, at_university, ...by } = work.results[0] as Dashboard['counts'] & Record<string, string>;
   const { requests, threads, letters, students } = rest.results[0] as Dashboard['counts'] & { students?: number };
   return c.json({
     urgent,
-    counts: { waiting, late, fix, at_university, accepted, requests, threads, letters },
+    counts: { waiting, late, student, at_university, requests, threads, letters },
     students,
     data: data.results[0] as Dashboard['data'],
-    closing: (closing.results as Dashboard['closing']).map((x) => ({ ...x, close_sure: !!x.close_sure })),
+    closing: (closing.results as Dashboard['closing']).map((x) => ({ ...x, ours: !!x.ours, close_sure: !!x.close_sure })),
     results: months.map((month) => {
       const [sent, taken, rejected] = JSON.parse(by[month]) as number[];
       return { month, sent, accepted: taken, rejected };
@@ -185,8 +190,7 @@ app.get('/dashboard', async (c) => {
 const PAGE = 50;
 
 /** Our own work first, then the student's step, then the university; drafts and finished ones last. */
-const ATTENTION = `CASE WHEN ${WORK} THEN 0 WHEN ${among(['fix', 'preparing', 'interview', 'accepted'])} THEN 1 WHEN a.status = 'draft' THEN 3 WHEN ${DONE} THEN 4 ELSE 2 END,
-  coalesce(${DUE}, CASE a.status WHEN 'fix' THEN a.send_by WHEN 'preparing' THEN a.close_on WHEN 'interview' THEN a.interview_at WHEN 'accepted' THEN a.offer_until ELSE a.expected_on END) NULLS LAST, a.id`;
+const ATTENTION = `CASE WHEN ${WORK} THEN 0 WHEN ${among(['fix', 'preparing', 'interview', 'accepted'])} THEN 1 WHEN a.status = 'draft' THEN 3 WHEN ${DONE} THEN 4 ELSE 2 END, ${DAY} NULLS LAST, a.id`;
 
 interface Row {
   id: number;

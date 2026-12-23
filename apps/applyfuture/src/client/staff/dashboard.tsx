@@ -20,7 +20,7 @@ import '../css/desk.css';
 const pressing = (list: Dashboard['urgent']) => list.filter((a) => !a.due || daysBetween(tashkentToday(), a.due.on) <= 7);
 /** Nothing has been sent yet and nobody waits for anything: still the time of setting things up. */
 const isQuiet = ({ counts: n, urgent, closing, results }: Dashboard) =>
-  !urgent.length && !closing.length && !results.some((r) => r.sent) && !(n.fix + n.at_university + n.accepted + n.letters + n.threads + n.requests);
+  !urgent.length && !closing.length && !results.some((r) => r.sent) && !(n.student + n.at_university + n.letters + n.threads + n.requests);
 
 export default function DashboardPage() {
   const t = useT(desk);
@@ -68,7 +68,7 @@ function Now({ d }: { d: Dashboard }) {
       </section>
     );
   }
-  const rest = [n.fix && t('rest_fix', { n: n.fix }), n.at_university && t('rest_uni', { n: n.at_university }), n.accepted && t('rest_accepted', { n: n.accepted })].filter(Boolean).join(' ');
+  const rest = [n.student && t('rest_student', { n: n.student }), n.at_university && t('rest_uni', { n: n.at_university })].filter(Boolean).join(' ');
   return (
     <section className="dk-answer dk-calm">
       <h2 className="answer">{t('now_none')}</h2>

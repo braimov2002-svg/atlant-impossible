@@ -435,7 +435,7 @@ export default {
     // There who does what is no question: all of it happens here, and nothing loud leads past it.
     t.check(!(await count(s, '.pg-shared, #how .btn.soft')), 'a partner looks like a stranger');
     await look((u) => (u.submit = 'cabinet'), 'You send it here, and we hand it over to the university', 'Partner, we hand the application over');
-    await look((u, p) => ((p.method = 'national'), (p.interview = 'yes')), 'fill in the application on the national portal and submit it', 'The national admissions portal', /Interview\s+Yes/);
+    await look((u, p) => ((p.method = 'national'), (p.interview = 'yes')), 'fill in the application on the national portal and submit it', 'mark here that it is submitted', 'The national admissions portal', /Interview\s+Yes/);
     await look((u, p) => ((p.method = 'email'), (p.fees = p.fees.map((f) => (f.kind === 'application' ? { ...f, min: 0, max: 0 } : f)))), 'submit the application to the university', 'Outside ApplyFuture', 'By email');
     t.check(!(await part(s, 'how')).includes('pay the application fee'), 'there is nothing to pay');
     await look((u, p) => ((p.method = ''), (p.interview = '')), /Interview\s+Not determined/, /How applications are taken\s+Not determined/);

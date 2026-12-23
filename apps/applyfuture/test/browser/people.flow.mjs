@@ -127,10 +127,10 @@ export default {
     const moves = (status, more) => m.api('POST', `/applications/${id}/status`, { status, ...more });
     await moves('preparing');
     await m.open(at);
-    await m.sees('Arizani universitetga topshiring');
+    await m.sees('Arizani hamkor universitetga topshiring');
     await a.open(at);
     await a.sees(`${name} arizasini Jasur Toshmatov olib boryapti.`);
-    await a.seesNot('Arizani universitetga topshiring');
+    await a.seesNot('Arizani hamkor universitetga topshiring');
 
     // A place that is lost in nine days goes before papers nobody has looked through.
     await moves('sent', { number: 'HS-27-0091' });

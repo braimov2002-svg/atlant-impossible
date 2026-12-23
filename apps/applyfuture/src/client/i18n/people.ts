@@ -92,7 +92,7 @@ export const people = dict({
 
   // one student: the next step
   do_check: ['Arizani tekshiring', 'Проверьте заявку', 'Check the application'],
-  do_send: ['Arizani universitetga topshiring', 'Подайте заявку в университет', 'Submit the application'],
+  do_send: ['Arizani hamkor universitetga topshiring', 'Подайте заявку в университет-партнёр', 'Submit the application to our partner university'],
   do_go_on: ['Arizani davom ettiring', 'Продолжите работу с заявкой', 'Go on with the application'],
   do_day: ['{uni}. {day}gacha ulgurish kerak.', '{uni}. Нужно успеть до {day}.', '{uni}. It has to be done by {day}.'],
   do_late: ['{uni}. Muddati {day} edi, kechikyapmiz.', '{uni}. Срок был {day}, мы опаздываем.', '{uni}. It was due on {day}, we are late.'],

@@ -6,6 +6,7 @@ import { desk } from '../../i18n/desk';
 import { Sheet } from '../../ui/float';
 import type { IconName } from '../../ui/icons';
 import { Icon, Row, Rows, StatusMark } from '../../ui/kit';
+import { isTheirs } from './words';
 
 /** Nothing goes back to being a draft. */
 export type Step = Exclude<Status, 'draft'>;
@@ -28,10 +29,13 @@ export function OtherSheet({ a, onPick, onClose }: Props) {
   const all = (Object.keys(STATUSES) as Status[]).filter((s): s is Step => s !== 'draft' && s !== a.status);
   const usual = all.filter((s) => canMove(a.status, s));
   const list = (some: Step[]) => <Rows>{some.map((s) => <Row key={s} onClick={() => onPick(s)} title={<StatusMark status={s} />} />)}</Rows>;
+  const now = <p className="cluster g8">{t('other_now')} <StatusMark status={a.status} /></p>;
+  // What the student has marked is put right, whatever is right: there is no usual step for that.
+  if (isTheirs(a)) return <Sheet title={t('own_correct')} onClose={onClose}><div className="stack g20"><p>{t('own_text')}</p>{now}{list(all)}</div></Sheet>;
   return (
     <Sheet title={t('other')} onClose={onClose}>
       <div className="stack g24">
-        <p className="cluster g8">{t('other_now')} <StatusMark status={a.status} /></p>
+        {now}
         {usual.length > 0 && <section><h3 className="h3">{t('other_usual')}</h3>{list(usual)}</section>}
         <section><h3 className="h3">{t('other_odd')}</h3><p className="muted">{t('other_odd_text')}</p>{list(all.filter((s) => !usual.includes(s)))}</section>
       </div>

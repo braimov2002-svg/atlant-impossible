@@ -288,16 +288,18 @@ app.post('/:id/status', staffOnly, async (c) => {
   const today = tashkentToday();
   const program = parse<Program>(a.program, {} as Program);
   const { submit } = uniOf(a);
+  const own = senderOf(submit) === 'student';
   if (!a.sent_at && AT_UNIVERSITY.includes(to)) set.sent_at = stamp();
   // Taken back from the very step that set the day, while the university is still open: it was not there after all.
-  const back = !!a.sent_at && AT_UNIVERSITY.includes(a.status) && (to === 'submitted' || to === 'preparing') && (!a.close_on || a.close_on >= today)
+  // What the student submits and we hand back to them was never there either, however much they have marked.
+  const back = !!a.sent_at && (to === 'submitted' || to === 'preparing') && (own || (AT_UNIVERSITY.includes(a.status) && (!a.close_on || a.close_on >= today)
     && (await first<{ n: number }>(
       db, `SELECT count(*) AS n FROM events WHERE application_id = ? AND kind = 'status' AND status IN (${AT_UNIVERSITY.map((s) => `'${s}'`).join()}) AND created_at >= datetime(?, '-5 seconds')`, a.id, a.sent_at,
-    ))!.n < 2;
+    ))!.n < 2));
   if (back) Object.assign(set, { sent_at: null, expected_on: datesOf(program, a.term, rules, today).expected_on });
   const open = a.sent_at && !back ? null : { program, term: a.term, close_on: a.close_on };
   if (to === 'submitted') set.check_due = dueDay(rules.check_days, open, rules, today);
-  if (to === 'preparing') set.send_due = senderOf(submit) === 'student' ? null : sendDay(rules.portal_days, open, rules, today);
+  if (to === 'preparing') set.send_due = own ? null : sendDay(rules.portal_days, open, rules, today);
   if (isDecision(to)) set.decided_at = stamp();
   const items = a.status === 'fix' && to !== 'withdrawn' ? (await appDetail(c.env, me, a.id)).detail.items : null;
   if (ask.length) {

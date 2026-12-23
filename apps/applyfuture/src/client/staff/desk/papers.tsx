@@ -13,7 +13,7 @@ import { Link, useRoute } from '../../router';
 import { DOC_ICON, DocState } from '../../ui/docs';
 import { Btn, ErrorLine, Icon, IconBtn, Section } from '../../ui/kit';
 import { UploadSheet, type UploadWhat } from '../../ui/upload';
-import { isOurs } from './words';
+import { isOurs, isTheirs } from './words';
 import { zipOf } from './zip';
 
 /** Each paper once, in the order of the list: one may stand at two lines. */
@@ -48,12 +48,12 @@ const went = (a: AppDetail, i: Item, docs: DocInfo[] | undefined) => {
   return !!sent && !i.later && !(came && came > sent);
 };
 
-export function PaperState({ i, gone }: { i: Item; gone?: boolean }) {
+export function PaperState({ i, gone, theirs }: { i: Item; gone?: boolean; /** The student submits it: no paper waits for us any more. */ theirs?: boolean }) {
   const t = useT(desk);
   if (i.state === 'uploaded' && gone) return <span className="doc-state off"><Icon name="paper-plane-tilt" size={18} />{t('p_gone')}</span>;
   // «Uploaded» is good news for the student; for us it is work.
-  if (i.state === 'uploaded') return <span className="doc-state need"><Icon name="magnifying-glass" size={18} />{t('to_check')}</span>;
-  return i.state === 'staff' && !i.direct ? <span className="doc-state off"><Icon name="pencil-simple" size={18} />{t('we_fill')}</span> : <DocState state={i.state} later={i.later} direct={i.direct} />;
+  if (i.state === 'uploaded' && !theirs) return <span className="doc-state need"><Icon name="magnifying-glass" size={18} />{t('to_check')}</span>;
+  return i.state === 'staff' && !i.direct ? <span className="doc-state off"><Icon name="pencil-simple" size={18} />{t(theirs ? 'they_fill' : 'we_fill')}</span> : <DocState state={i.state} later={i.later} direct={i.direct} quiet={theirs} />;
 }
 
 /** When and how the university wants it: a scan or the paper itself, now or later. */
@@ -76,7 +76,7 @@ export function PapersPart({ a, who }: { a: AppDetail; who: StudentDetail | unde
   const [adding, setAdding] = useState<Item | null>(null);
   const here = papersOf(a.items);
   const [all, setAll] = useState(false);
-  const state = (i: Item) => ({ i, gone: went(a, i, who?.documents) });
+  const state = (i: Item) => ({ i, gone: went(a, i, who?.documents), theirs: isTheirs(a) });
   // Once the application is out, only what is still to come, or came later, asks for anything.
   const few = isOurs(a) || a.status === 'fix' || all ? a.items : a.items.filter((i) => takes(a, i) || (i.state === 'uploaded' && !state(i).gone));
   const zip = () => who && run(() => zipOf(a, who, here, setN));

@@ -36,7 +36,7 @@ export function NotesPart({ a }: { a: AppDetail }) {
           )}
           <ErrorLine error={error} />
         </form>
-        <History events={a.events} />
+        <History events={a.events} student={a.student!.id} />
       </div>
     </Section>
   );

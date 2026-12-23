@@ -671,6 +671,20 @@ describe('to a university the student applies to themselves', () => {
     expect(await told(s.id)).toEqual({ uni: expect.any(String), status: 'preparing' });
   });
 
+  it('handed back to them, nothing counts as submitted, however much was marked by mistake', async () => {
+    const s = await sent();
+    await mark(s.c, s.app, 'sent', 'review');
+    await mark(s.c, s.app, 'review', 'fix', { note: 'Rasm' });
+    expect((await step(s.app, { status: 'preparing', note: 'Boshqasi bilan adashtirgan' })).status).toBe(200);
+    // So they are reminded of the last day again, and have nothing to mark but that it is submitted.
+    const a = await get(s.c, s.app);
+    expect(a).toMatchObject({ status: 'preparing', turn: 'student', marks: ['sent'] });
+    expect(a.line.filter((x) => x.state !== 'done').map((x) => x.key)).toEqual(['preparing', 'sent', 'review', 'decision']);
+    expect(await row(s.app)).toMatchObject({ sent_at: null, send_due: null, expected_on: addDays(today, 90) });
+    const told = await one(`SELECT params FROM notifications WHERE user_id = ? AND kind = 'status' ORDER BY id DESC`, s.id);
+    expect(JSON.parse(told.params)).toMatchObject({ status: 'preparing', date: addDays(today, 60), note: 'Boshqasi bilan adashtirgan' });
+  });
+
   it('may have been submitted without us and without all the papers: what stood here then is kept', async () => {
     const s = await person({ email: `s${++n}@example.com`, name: 'Malika Karimova', manager: staff.id });
     await (await profileStmt(env, s.id, sampleStudent())).run();

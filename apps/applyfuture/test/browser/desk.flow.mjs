@@ -66,7 +66,7 @@ export default {
     await m.sees('Hamma hujjatlar tekshirildi');
     await m.press('Topshirishga tayyorlash');
     await save(m);
-    await m.sees('Arizani universitetga topshiring');
+    await m.sees('Arizani hamkor universitetga topshiring');
     const now = await read(m, a);
     t.check(now.status === 'preparing' && now.staff.name === 'Jasur Toshmatov', 'it should be prepared by whoever checked it');
   },
@@ -146,15 +146,64 @@ export default {
     await m.press('Tekshirildi: talabaga qaytarish');
     const promised = await told(m);
     await save(m);
-    await m.sees('Arizani talabaning o‘zi topshiradi va universitet javobini shu yerda belgilaydi.');
-    await m.seesNot('Arizani universitetga topshiring');
-    await m.seesNot('Topshirildi');
+    await m.sees('Endi arizani talabaning o‘zi topshiradi');
+    await m.sees(/^Talabaga qaytarildi: Jasur Toshmatov, /);
+    await m.sees('Hali topshirildi deb belgilanmagan.');
+    t.check(!(await m.page.getByRole('button', { name: 'Topshirildi', exact: true }).count()) && !(await m.page.locator('.dk-next.brand').count()), 'nothing should be left for us to press');
     const now = await read(m, a);
     t.check(now.status === 'preparing' && now.turn === 'student' && !now.due && !now.send_due, `it stands as ${now.status}, turn ${now.turn}, due ${JSON.stringify(now.due)}`);
     const has = async (filter) => (await m.api('GET', `/staff/queue?filter=${filter}&q=${encodeURIComponent(name)}`)).applications.some((x) => x.id === a.id);
-    t.check(!(await has('work')) && (await has('mine')) && (await has('all')), 'it should not be a task of ours, and still be found');
+    t.check(!(await has('work')) && (await has('student')) && (await has('mine')) && (await has('all')), 'it should not be a task of ours, and stand with the student');
     await s.open('/notifications');
     await s.sees(promised);
+
+    // The list tells the same at one look: whose turn it is, and until when.
+    await m.open(`/staff/queue?q=${encodeURIComponent(name)}`);
+    await m.sees(`Bu ro‘yxatda «${name}» yo‘q`);
+    await m.press(/^Talabada/);
+    const line = m.page.getByRole('link', { name }).filter({ visible: true });
+    t.check(/o‘zi topshiradi/.test(await line.innerText()) && !(await line.locator('.dk-due.soon, .dk-due.late').count()), 'its day should be the student’s, and not mark it as urgent');
+  },
+
+  'what the student has marked says so, and is put right by hand with a reason': async (t) => {
+    const s = await t.student({ name: named('Sevara'), profile: true });
+    const a = await t.application(s, { sent: true, by: 'student' });
+    const m = await t.member();
+    await bring(m, a, 'preparing');
+    const number = `KR-${letters()}`;
+    await s.api('POST', `/applications/${a.id}/mark`, { from: 'preparing', to: 'sent', number });
+    await m.open(caseOf(a));
+    await m.sees(/^Universitet talabaga javob beradi/);
+    await m.sees(number);
+    const marked = m.page.locator('.history li').first();
+    t.check(/^Universitetga topshirildi\s+Talaba belgilagan, /.test(await marked.innerText()), `the history says: ${await marked.innerText()}`);
+
+    // Marked by mistake: it is over now, and only we can put it right.
+    await s.api('POST', `/applications/${a.id}/mark`, { from: 'sent', to: 'rejected' });
+    await m.page.reload();
+    await m.ready();
+    await m.press('Holatni tuzatish');
+    await inSheet(m, 'Universitet ko‘rib chiqmoqda');
+    await save(m);
+    await m.sees('Bu qadam nega kerakligini yozing.');
+    await field(m, 'Bu qadam nega kerak?').fill('Adashib belgilangan ekan');
+    const promised = await told(m);
+    await save(m);
+    await m.sees('Saqlandi, talabaga xabar berildi');
+    const now = await read(s, a);
+    t.check(now.status === 'review' && now.events.at(-1).note === 'Adashib belgilangan ekan', 'the student should see the right status and why');
+    t.check(now.line.some((x) => x.key === 'sent' && x.state === 'done') && now.number === number, 'what the student has written down should stay');
+
+    // It has never been submitted at all: they still have to, and are told until when.
+    await m.press('Holatni tuzatish');
+    await inSheet(m, 'Topshirishga tayyor');
+    await field(m, 'Bu qadam nega kerak?').fill('Hali topshirmagan ekan');
+    const again = await told(m);
+    await save(m);
+    await m.sees('Hali topshirildi deb belgilanmagan.');
+    t.check((await read(s, a)).marks.join() === 'sent', 'only submitting it should be left to mark');
+    await s.open('/notifications');
+    for (const words of [promised, again]) await s.sees(words);
   },
 
   'an application is submitted to a partner, and its number is kept': async (t) => {
@@ -389,7 +438,7 @@ export default {
     const row = (name) => m.page.getByRole('link', { name }).filter({ visible: true }).first();
     await row(one).waitFor();
     await row(two).waitFor();
-    await m.press(/^Tuzatishda/);
+    await m.press(/^Talabada/);
     await m.sees(`Bu ro‘yxatda «${family.toLowerCase()}» yo‘q`);
     await m.press('Hammasini ko‘rish (2)');
     await row(two).waitFor();

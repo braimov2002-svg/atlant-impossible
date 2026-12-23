@@ -23,7 +23,7 @@ export const mustPost = (a: AppRow) => a.status === 'sent' && senderOf(a.univers
 /** Up to here everything depends on us and the student. */
 export const isOurs = (a: AppRow) => ['draft', 'submitted', 'fix', 'preparing'].includes(a.status) && !wasSent(a);
 /** Checked by us, and the rest is the student's: they submit it, the university answers them, and nothing of it is a task of ours. */
-export const isTheirs = (a: AppRow) => senderOf(a.university.submit) === 'student' && (a.status === 'preparing' || !isOurs(a));
+export const isTheirs = (a: AppRow) => senderOf(a.university.submit) === 'student' && a.turn !== 'staff' && (a.status === 'preparing' || !isOurs(a));
 /** The list of the queue it stands in, as the server's FILTERS have it. */
 export const listOf = (a: AppRow) => (a.turn === 'staff' ? 'work' : a.turn === 'nobody' ? 'done' : a.turn === 'student' && a.status !== 'interview' ? 'student' : 'university');
 

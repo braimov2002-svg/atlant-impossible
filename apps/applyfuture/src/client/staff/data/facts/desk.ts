@@ -1,10 +1,11 @@
 // The desk of one institution, or of one country: its facts, the pages they were taken from, and everything
 // one does with them. <FactsDesk> (index.tsx) stands around a page; useDesk() gives its pieces what they need.
 import { createContext, useContext, useMemo, useRef, useState } from 'react';
+import { serverNow } from '../../../../shared/dates';
 import { cleanFact, lacksProof, PROGRAM_TABLES, TABLES, type FactRow, type FactTable } from '../../../../shared/facts';
 import type { Currency, Text3 } from '../../../../shared/names';
 import type { DataCountryDetail, DataFact, DataInstitution, DataProgram, DataSource, FactRef, FactsDone } from '../../../../shared/types';
-import { api, ApiError } from '../../../api';
+import { api, ApiError, unsure } from '../../../api';
 import { useErrorText } from '../../../context';
 import { invalidate, put, stillHere, useGet } from '../../../data';
 import { confirm as ask, toast } from '../../../ui/float';
@@ -25,7 +26,7 @@ export const factsOf = (x: Place): DataFact[] =>
 
 const DAY = 24 * 3600_000;
 /** Whether I have opened the page within the last day: a tab may have been open for longer than that. */
-export const isOpened = (s: Pick<DataSource, 'opened_at'>) => !!s.opened_at && Date.parse(`${s.opened_at.replace(' ', 'T')}Z`) > Date.now() - DAY;
+export const isOpened = (s: Pick<DataSource, 'opened_at'>) => !!s.opened_at && Date.parse(`${s.opened_at.replace(' ', 'T')}Z`) > +serverNow() - DAY;
 /** At most this many rows go to the server in one call. */
 const MOST = 50;
 
@@ -45,6 +46,8 @@ export interface Saving {
   source_id: number | null;
   row: FactRow;
   confirm: boolean;
+  /** As `run` tells it (client/data.ts). */
+  tried?: number;
 }
 /** Some rows were saved, then something stopped it: what is left to do. */
 export class Stopped extends Error {
@@ -91,7 +94,7 @@ export interface Desk {
   drop: (facts: DataFact[]) => Promise<boolean>;
   /** Throws `Stopped`. */
   save: (x: Saving) => Promise<void>;
-  addSource: (x: NewSource) => Promise<number>;
+  addSource: (x: NewSource, tried?: number) => Promise<number>;
   /** Reads everything again. */
   renew: () => Promise<Place>;
   edit: (facts: DataFact[]) => void;
@@ -113,6 +116,11 @@ type Trouble = { why?: Refusal; error?: unknown };
 /** The reasons a single change is refused for that belong to the row, not to the connection. */
 const reasonOf = (e: unknown): Trouble =>
   e instanceof ApiError && e.code === 'changed' ? { why: 'changed' } : e instanceof ApiError && e.code === 'not_opened' ? { why: 'not_opened' } : e instanceof ApiError && e.status === 404 ? { why: 'gone' } : { error: e };
+
+/** What should go has gone already: a moment ago, only the answer did not arrive, or by a colleague. */
+export const unlessGone = (e: unknown) => {
+  if (!(e instanceof ApiError && e.status === 404)) throw e;
+};
 
 export function useDeskOf(of: Place): Desk {
   const words = useWords();
@@ -158,6 +166,13 @@ export function useDeskOf(of: Place): Desk {
     if (same()) put(path, next);
     return next;
   };
+  /** With which of them it was done although the answer was lost on the way: that is seen at the rows, if they can be read. */
+  const arrived = async (rows: FactRef[]) => {
+    const now = await renew().then(factsOf, () => null);
+    // It is not as before, and no draft waits for the second half, in its place or beside it.
+    const open = (x: FactRef, y: DataFact) => (keyOf(y) === keyOf(x) ? y.updated_at === x.was || y.state === 'draft' : y.table === x.table && y.replaces_id === x.id);
+    return now ? rows.filter((x) => !now.some((y) => open(x, y))).map(keyOf) : [];
+  };
   /** Everything that counts or shows facts is out of date after a change, this page too: it is waited for. */
   const settle = () => {
     invalidate('/data', '/staff/dashboard', '/catalog');
@@ -174,20 +189,24 @@ export function useDeskOf(of: Place): Desk {
     if (!mine.length) return null;
     const keys = mine.map(keyOf);
     mark(keys, true);
-    setTroubles((old) => Object.fromEntries(Object.entries(old).filter(([k]) => !keys.includes(k))));
+    // A change takes the place of its row, and with it what was said there.
+    const about = mine.flatMap((x) => [x, known.old(x) ?? x]).map(keyOf);
+    const others = (old: Record<string, Trouble>) => Object.fromEntries(Object.entries(old).filter(([k]) => !about.includes(k)));
+    setTroubles(others);
     line.current.left++;
     const turn = line.current.last.then(async (): Promise<Record<string, Trouble>> => {
       try {
         return Object.fromEntries((await fn(mine)).map((r) => [keyOf(r), { why: r.why }]));
       } catch (e) {
-        return Object.fromEntries(keys.map((k) => [k, reasonOf(e)]));
+        const done = unsure(e) ? await arrived(mine.map(refOf)) : [];
+        return Object.fromEntries(keys.filter((k) => !done.includes(k)).map((k) => [k, reasonOf(e)]));
       }
     });
     line.current.last = turn;
     const wrong = await turn;
     if (!--line.current.left) await settle();
     mark(keys, false);
-    if (Object.keys(wrong).length) setTroubles((old) => ({ ...old, ...wrong }));
+    setTroubles((old) => ({ ...others(old), ...wrong }));
     // It is no longer on the page, so nothing beside it can say so.
     if (Object.values(wrong).some((x) => x.why === 'gone')) toast(words.refusal('gone'), { tone: 'warn' });
     return mine.filter((x) => !wrong[keyOf(x)]);
@@ -251,20 +270,20 @@ export function useDeskOf(of: Place): Desk {
     });
     if (!sure) return false;
     const done = await act(facts, async (mine) => {
-      for (const x of mine) await api('DELETE', `/data/facts/${x.table}/${x.id}`, { was: x.updated_at });
+      for (const x of mine) await api('DELETE', `/data/facts/${x.table}/${x.id}`, { was: x.updated_at }).catch(unlessGone);
       return [];
     });
     if (done?.length) toast(words.t('done_drop'), { tone: 'ok' });
     return !!done?.length;
   }
 
-  async function save({ table, facts, parents, source_id, row, confirm: now }: Saving) {
+  async function save({ table, facts, parents, source_id, row, confirm: now, tried }: Saving) {
     const saved: { table: FactTable; id: number }[] = [];
     const left = { facts: [...facts], parents: [...parents] };
     try {
       while (left.facts.length) {
         const [x] = left.facts;
-        saved.push({ table, id: (await api<{ id: number }>('PUT', `/data/facts/${table}/${x.id}`, { was: x.updated_at, source_id, row })).id });
+        saved.push({ table, id: (await api<{ id: number }>('PUT', `/data/facts/${table}/${x.id}`, { was: x.updated_at, source_id, row, tried })).id });
         left.facts.shift();
       }
       while (!facts.length && left.parents.length) {
@@ -278,22 +297,26 @@ export function useDeskOf(of: Place): Desk {
     // From here on everything is saved: what does not work any more is said at the rows.
     const refused: FactsDone['refused'] = [];
     let failed: unknown;
+    let open: string[] = [];
     if (now) {
+      let refs: FactRef[] = [];
       try {
-        const refs = await refsOf(saved);
+        refs = await refsOf(saved);
         for (let n = 0; n < refs.length; n += MOST) refused.push(...(await api<FactsDone>('POST', '/data/confirm', { facts: refs.slice(n, n + MOST) })).refused);
       } catch (e) {
         failed = e;
+        const done = unsure(e) ? await arrived(refs) : [];
+        open = saved.map(keyOf).filter((k) => !done.includes(k));
       }
     }
     await settle();
     setTroubles((old) => ({
       ...Object.fromEntries(Object.entries(old).filter(([k]) => !facts.some((x) => keyOf(x) === k))),
       ...Object.fromEntries(refused.map((r) => [keyOf(r), { why: r.why }])),
-      ...(failed ? Object.fromEntries(saved.map((x) => [keyOf(x), reasonOf(failed)])) : {}),
+      ...Object.fromEntries(open.map((k) => [k, reasonOf(failed)])),
     }));
     if (!now) toast(words.t('done_draft'), { tone: 'ok' });
-    else if (refused.length || failed) toast(words.t('done_refused', { n: refused.length || saved.length }), { tone: 'warn' });
+    else if (refused.length || open.length) toast(words.t('done_refused', { n: refused.length || open.length }), { tone: 'warn' });
     else toast(words.t('done_confirm', { n: saved.length }), { tone: 'ok' });
   }
 
@@ -310,8 +333,8 @@ export function useDeskOf(of: Place): Desk {
     }
   }
 
-  async function addSource(x: NewSource) {
-    const { id } = await api<{ id: number }>('POST', '/data/sources', { ...(known.institution ? { institution: known.institution.place.id } : { country: known.country }), ...x });
+  async function addSource(x: NewSource, tried?: number) {
+    const { id } = await api<{ id: number }>('POST', '/data/sources', { ...(known.institution ? { institution: known.institution.place.id } : { country: known.country }), ...x, tried });
     await renew();
     return id;
   }

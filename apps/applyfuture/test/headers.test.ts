@@ -33,7 +33,7 @@ it('a file sent here before the app was ever opened leads to the documents page'
 describe('the app as it is kept on the phone (public/sw.js)', () => {
   /** A phone right after its first visit, and the site: `version` is published, `ready` says whether its script is there yet. */
   async function phone() {
-    const site = { version: 'a', ready: true, online: true, status: 200 };
+    const site = { version: 'a', ready: true, online: true, status: 200, wifi: false };
     const kept = new Map<string, Response>();
     const path = (x: string | { url: string }) => new URL(typeof x === 'string' ? x : x.url, 'https://example.com').pathname;
     const box = {
@@ -47,6 +47,7 @@ describe('the app as it is kept on the phone (public/sw.js)', () => {
       const at = path(x);
       const html = (body: string, status = 200) => new Response(body, { status, headers: { 'content-type': 'text/html; charset=utf-8' } });
       if (site.status !== 200) return html('<h1>Error 1027</h1>', site.status);
+      if (site.wifi) return html('<h1>Welcome to our hotel</h1>');
       if (at === '/theme.js' || (site.ready && at === `/assets/index-${site.version}.js`)) return new Response(site.version, { headers: { 'content-type': 'text/javascript' } });
       // As Cloudflare does it: an address without a file is answered with the page.
       return html(`<script src="/theme.js"></script><script src="/assets/index-${site.version}.js"></script>`);
@@ -107,6 +108,14 @@ describe('the app as it is kept on the phone (public/sw.js)', () => {
     expect(await open()).toBe('a');
     Object.assign(site, { ready: true, online: true });
     expect(await open()).toBe('b');
+  });
+
+  it('is not pushed out by the page of a wifi that wants something first', async () => {
+    const { site, get, open } = await phone();
+    site.wifi = true;
+    expect(await (await get('/', { mode: 'navigate' })).text()).toContain('hotel');
+    Object.assign(site, { wifi: false, online: false });
+    expect(await open()).toBe('a');
   });
 
   it('opens although the server is ill or has no requests left for today', async () => {

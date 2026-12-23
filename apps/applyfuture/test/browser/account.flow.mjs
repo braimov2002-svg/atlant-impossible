@@ -148,6 +148,16 @@ export default {
     await edit.getByRole('button', { name: 'Saqlash' }).click();
     await edit.waitFor({ state: 'detached' });
     await s.sees('Yotoqxona ham kerak');
+
+    // What is kept by itself goes by itself, as soon as one is in again.
+    await s.open('/profile/family');
+    await s.api('POST', '/auth/logout');
+    await s.page.getByRole('main').getByRole('textbox').first().fill('KARIMOV BAXTIYOR');
+    await again.getByLabel(/uchun parol$/).fill(t.PASSWORD);
+    await again.getByRole('button', { name: 'Kirish', exact: true }).click();
+    await again.waitFor({ state: 'detached' });
+    await s.sees('Saqlandi');
+    t.check((await s.api('GET', '/profile')).profile.family.father_name === 'KARIMOV BAXTIYOR', 'the answer has not arrived');
   },
 
   // The app for a phone has one window.

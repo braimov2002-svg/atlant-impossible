@@ -1,7 +1,7 @@
 // The catalog, the person, and what each programme says to them.
 import { useCallback, useMemo } from 'react';
 import { ABOUT } from '../shared/checklist';
-import { tashkentToday } from '../shared/dates';
+import { serverNow, tashkentToday } from '../shared/dates';
 import type { DocType } from '../shared/names';
 import { cleanProfile, emptyProfile, type Profile } from '../shared/profile';
 import { findAll, type Found } from '../shared/find';
@@ -130,6 +130,8 @@ export function useChancesIn(cat: Query<Catalog>, about?: Profile): Chances {
   const docs = useGet<{ documents: DocInfo[] }>(user?.role === 'student' ? '/documents' : null);
   const profile = about ?? me.profile;
   const wait = (!about && me.wait) || docs.loading;
-  const all = useMemo(() => (cat.data && !wait ? findAll(cat.data, profile, undefined, papersHere(docs.data?.documents)) : undefined), [cat.data, profile, docs.data, wait]);
+  // A page left open: by now it may be another day in one of the countries.
+  const hour = Math.floor(+serverNow() / 3_600_000);
+  const all = useMemo(() => (cat.data && !wait ? findAll(cat.data, profile, undefined, papersHere(docs.data?.documents)) : undefined), [cat.data, profile, docs.data, wait, hour]); // eslint-disable-line react-hooks/exhaustive-deps
   return { all, catalog: cat.data, profile, told: !!about || me.told, error: all ? null : (cat.error ?? me.error), reload: cat.reload };
 }

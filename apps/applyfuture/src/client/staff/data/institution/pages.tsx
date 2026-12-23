@@ -48,7 +48,7 @@ export function Pages({ split }: { split: boolean }) {
   useEffect(() => {
     const fresh = sources.find((s) => !known.current.some((k) => k.id === s.id));
     known.current = sources;
-    if (fresh && sheet === 'new') choose(deskOf(id, { source: String(fresh.id) }));
+    if (fresh && sheet === 'new') choose(deskOf(id, { source: String(fresh.id) }), true);
   }, [sources]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const item = (g: Group) => ({

@@ -175,6 +175,11 @@ export function DraftBox({ info, student, children }: { info: Pick<ProfileInfo, 
     };
   }, [id, student, keep, reload]);
 
+  // Signed in again over the page: what had no session to go with goes now.
+  useEffect(() => {
+    if (state.who === id && state.error) void save();
+  }, [user, id]);
+
   const { waiting, going, error, kept, typing: open } = mine;
   const p = useMemo(() => cleanProfile(merge(going, waiting), info.profile), [going, waiting, info.profile]);
   const sure = useMemo(() => {

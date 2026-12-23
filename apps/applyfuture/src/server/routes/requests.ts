@@ -41,9 +41,11 @@ app.post('/', async (c) => {
   const me = c.get('user');
   const b = await body(c);
   const name = need(b.name, 'name', 120);
+  const country = text(b.country, 60);
   const note = longText(b.note, 1000);
   const since = triedSince(b);
-  const there = since && (await first<{ id: number }>(db, `SELECT id FROM requests WHERE user_id = ? AND name = ? AND created_at >= datetime('now', ?)`, me.id, name, since));
+  // It is there, and says from now on what was written before the second try.
+  const there = since && (await first<{ id: number }>(db, `UPDATE requests SET country = ?, note = ? WHERE user_id = ? AND name = ? AND created_at >= datetime('now', ?) RETURNING id`, country, note, me.id, name, since));
   if (there) return c.json({ id: there.id });
   // Every request sends mails to our staff, also one that is taken back right away.
   await limit(db, `request:${me.id}`, 30, 24 * 60);
@@ -56,7 +58,7 @@ app.post('/', async (c) => {
         db,
         `INSERT INTO requests (user_id, name, country, note)
          SELECT ?1, CASE WHEN count(*) < ${REQUESTS_MAX} THEN ?2 END, ?3, ?4 FROM requests WHERE user_id = ?1 AND status = 'open'`,
-        me.id, name, text(b.country, 60), note,
+        me.id, name, country, note,
       ),
       ...staff.map((to) => noticeStmt(db, { to, kind: 'new_request', params: { name, student: me.name }, link: '/staff/requests' })),
     ]);

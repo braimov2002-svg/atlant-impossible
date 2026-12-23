@@ -27,10 +27,10 @@ export const SIGNED_OUT = 'apply:signed-out';
 export const NEEDS_CONSENT = 'apply:consent';
 
 /** What an answer that is no «yes» means: throws the ApiError, and tells the app when the session is over. */
-export function fail(status: number, data: Record<string, any>, path: string): never {
+export function fail(status: number, data: Record<string, any>): never {
   // Whoever asks too often gets a code of ours; without one it is Cloudflare, whose limit for the whole day is reached.
   const code = typeof data?.error === 'string' ? data.error : status === 401 ? 'unauthorized' : status === 429 ? 'quota' : 'server_error';
-  if (status === 401 && !path.startsWith('/auth/')) window.dispatchEvent(new Event(SIGNED_OUT));
+  if (code === 'unauthorized') window.dispatchEvent(new Event(SIGNED_OUT)); // a wrong password has a code of its own
   if (status === 403 && code === 'consent') window.dispatchEvent(new Event(NEEDS_CONSENT));
   throw new ApiError(code, status, data);
 }
@@ -64,7 +64,7 @@ export async function api<T = any>(method: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'D
     if (res.ok && method === 'GET') throw new ApiError('network', 0);
     return {};
   })) as Record<string, any>;
-  if (!res.ok) return fail(res.status, data, path);
+  if (!res.ok) return fail(res.status, data);
   // In the phone app the key of a new session is in the answer, where a browser gets a cookie.
   if (phone && typeof data.key === 'string') await keepKey(data.key, data.mark);
   if (path === '/auth/logout' || path === '/auth/delete') await keepKey(null);

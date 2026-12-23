@@ -472,6 +472,73 @@ export default {
     await a.api('DELETE', `/data/institutions/${id}`);
   },
 
+  'only the answer is lost on the way: sent once more it goes on, and no colleague is blamed for it': long(async (t) => {
+    t.allow(/net::ERR_FAILED/);
+    const { a, id, file } = await stands(t);
+    const loses = (path) => a.page.route(path, async (r) => (await r.fetch(), await r.abort()), { times: 1 });
+    const NONE = 'No connection. Check your internet and try again.';
+    await a.open('/staff/data/KR');
+    await a.press('Add an institution');
+    const other = `${file.name} Two`;
+    for (const [label, value] of [['Name', other], ['City', 'Demoville'], ['Website', 'https://demo-ikki.example/']]) await a.page.getByRole('dialog').getByLabel(label, { exact: true }).fill(value);
+    await loses('**/api/data/institutions');
+    await answers(a, 'Add an institution');
+    await a.sees(NONE);
+    await answers(a, 'Add an institution');
+    await a.at(/^\/staff\/data\/u\/\d+$/);
+    await a.page.getByRole('heading', { name: other }).first().waitFor();
+    await a.api('DELETE', `/data/institutions/${a.page.url().split('/').at(-1)}`);
+
+    // A page that is saved leads to itself, and nobody is asked whether to leave something unsaved.
+    await a.open(`/staff/data/u/${id}?view=pages`);
+    await a.press('Add a page');
+    await a.type('Address', 'https://demo-boshqa.example/rules');
+    await a.type('Title', 'Rules of admission');
+    await answers(a, 'Add the page');
+    await a.sees('Saved');
+    await gone(a);
+    await a.at(/source=\d+/);
+    await a.sees('demo-boshqa.example');
+
+    // The fact, then the word that it is confirmed.
+    const { sources } = await read(a, id);
+    await a.open(`/staff/data/u/${id}?source=${sources.find((s) => s.title === 'International admission').id}`);
+    await looks(a);
+    await press(a, PRICE, 'Correct');
+    await price(a, '3300000');
+    await loses('**/api/data/facts/**');
+    await answers(a, 'Save and confirm');
+    await a.sees(NONE);
+    await loses('**/api/data/confirm');
+    await answers(a, 'Save and confirm');
+    await gone(a);
+    await says(a, PRICE, '3,300,000 KRW a semester');
+    await says(a, PRICE, /^Confirmed on/);
+    t.check(!(await a.page.getByText(NONE).count()), 'it is confirmed, and “no connection” stands beside it');
+
+    // Only its first half has arrived: the change waits, and nobody reads that it is done.
+    await loses('**/api/data/facts/**');
+    await card(a, 'Application fee').getByRole('button', { name: /^More actions/ }).click();
+    await a.press('The page does not say');
+    await answers(a, 'The page does not say');
+    await says(a, 'Application fee', 'The page no longer says it');
+    t.check(!(await a.page.getByText(/^Noted: /).count()), 'it is told as done and waits to be confirmed');
+    await press(a, 'Application fee', 'Confirm');
+    await says(a, 'Application fee', /^The page does not say, checked on/);
+    t.check(!(await a.page.locator('.da-card').filter({ hasText: 'The page does not say, checked on' }).filter({ hasText: NONE }).count()), 'it is settled, and “no connection” stands beside it');
+
+    const s = await t.student({ lang: 'en' });
+    await s.api('POST', '/catalog/reports', { university: file.slug, program: 'bachelor-hospitality', part: 'price', text: 'It is another price.' });
+    await a.open(`/staff/data/u/${id}?view=reports`);
+    await a.page.getByText('We have corrected it', { exact: true }).click();
+    await a.type('Answer', 'Thank you, it is right now.');
+    await loses('**/api/data/reports/*');
+    await a.press('Send the answer');
+    await a.sees('The answer is sent');
+    await a.sees('No report waits for an answer');
+    await a.api('DELETE', `/data/institutions/${id}`);
+  }, 120),
+
   'the keyboard alone leads through a page and on to the next': async (t) => {
     if (t.phone) return;
     const p = await member(t, 'staff');

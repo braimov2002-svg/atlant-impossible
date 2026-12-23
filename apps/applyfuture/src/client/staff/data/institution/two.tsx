@@ -14,9 +14,9 @@ export interface Item {
 export function useTwo(split: boolean) {
   /** What is open puts this on its outermost element, which takes the focus (tabIndex -1): its keys work at once. */
   const pane = useRef<HTMLDivElement>(null);
-  /** Opens another one; the keyboard goes on in it. */
-  const choose = (to: string) => {
-    if (!split) return void go(to, { replace: true });
+  /** Opens another one; the keyboard goes on in it. `force`: what is typed over it has just been saved. */
+  const choose = (to: string, force?: boolean) => {
+    if (!split) return void go(to, { replace: true, force });
     const asked = new URLSearchParams(to.split('?')[1]);
     setQuery(Object.fromEntries(['view', 'source', 'program', 'fact'].map((k) => [k, asked.get(k)])));
     requestAnimationFrame(() => {

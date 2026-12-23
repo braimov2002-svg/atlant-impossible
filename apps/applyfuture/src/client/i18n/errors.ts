@@ -11,7 +11,8 @@ export const errors = dict({
   other_account: ["Bu havola boshqa hisobniki. Hisobdan chiqing, xat kelgan email bilan kiring va havolani qayta oching.", 'Эта ссылка для другого аккаунта. Выйдите, войдите с той почтой, на которую пришло письмо, и откройте ссылку снова.', 'This link belongs to another account. Sign out, sign in with the email the letter came to and open the link again.'],
   not_found: ["Topilmadi: o'chirilgan yoki sizga ochiq emas.", 'Не найдено: удалено или недоступно вам.', 'Not found: it was removed or is not open to you.'],
   forbidden: ["Bu amal uchun huquqingiz yo'q.", 'У вас нет права на это действие.', 'You are not allowed to do this.'],
-  unauthorized: ['Seans tugadi. Qaytadan kiring.', 'Сеанс завершён. Войдите снова.', 'Your session has ended. Sign in again.'],
+  // read after signing in again, which lies over the page or takes its place
+  unauthorized: ["Seans tugagan edi. Qayta urinib ko'ring.", 'Сеанс был завершён. Попробуйте ещё раз.', 'Your session had ended. Try again.'],
   consent: ["Davom etish uchun foydalanish shartlariga va shaxsiy ma'lumotlaringiz ishlatilishiga rozilik bering.", 'Чтобы продолжить, примите условия использования и согласитесь на обработку персональных данных.', 'To go on, accept the terms of use and agree to the use of your personal data.'],
   required: ["Bu joyni to'ldiring.", 'Заполните это поле.', 'Fill this in.'],
   invalid: ["Noto'g'ri yozilgan. Tekshirib, qayta kiriting.", 'Указано неверно. Проверьте и введите снова.', 'This is not right. Check it and try again.'],

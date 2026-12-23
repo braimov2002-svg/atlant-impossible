@@ -8,12 +8,12 @@
     "where": {
       "uz": "Arizani my.gov.uz saytida berasiz: «Xorijga chiqish pasportini rasmiylashtirishga ariza berish» xizmati. Narxi va muddati shu sahifada yozilgan. Pasport tayyor bo'lishiga vaqt ketadi, shuning uchun undan boshlang.",
       "ru": "Заявление подают на my.gov.uz: услуга «Xorijga chiqish pasportini rasmiylashtirishga ariza berish» (оформление загранпаспорта). Цена и срок указаны на этой странице. Паспорт делают не сразу, поэтому начните с него.",
-      "en": "You apply on my.gov.uz: the service \"Xorijga chiqish pasportini rasmiylashtirishga ariza berish\" (travel passport). The price and the time are on that page. A passport is not ready at once, so start with it."
+      "en": "You apply on my.gov.uz: the service “Xorijga chiqish pasportini rasmiylashtirishga ariza berish” (travel passport). The price and the time are on that page. A passport is not ready at once, so start with it."
     },
     "tips": {
-      "uz": "Muddatini tekshiring: pasport o'qish boshlangandan keyin ham amal qilsin. Masalan, ASU (AQSh) pasport mamlakatga kirganingizdan keyin yana kamida 6 oy amal qilishini so'raydi. ID-karta odatda o'tmaydi. Boshqa hujjatlarda ham ismingiz pasportdagidek yozilsin.",
+      "uz": "Muddatini tekshiring: pasport o'qish boshlangandan keyin ham amal qilsin. Masalan, ASU (AQSH) pasport mamlakatga kirganingizdan keyin yana kamida 6 oy amal qilishini so'raydi. ID-karta odatda o'tmaydi. Boshqa hujjatlarda ham ismingiz pasportdagidek yozilsin.",
       "ru": "Проверьте срок: паспорт должен действовать и после начала учёбы. Например, ASU (США) просит, чтобы паспорт действовал ещё минимум 6 месяцев после въезда в страну. ID-карта обычно не подходит. В других документах имя должно быть написано так же, как в паспорте.",
-      "en": "Check the expiry date: the passport must still be valid after studies begin. ASU (US), for example, wants it valid for at least 6 months after you enter the country. An ID card usually will not do. Other documents must spell your name as the passport does."
+      "en": "Check the expiry date: the passport must still be valid after studies start. ASU (US), for example, wants it valid for at least 6 months after you enter the country. An ID card usually will not do. Other documents must spell your name as the passport does."
     },
     "sources": [
       "https://my.gov.uz/uz/service/418",
@@ -55,7 +55,7 @@
     "tips": {
       "uz": "Baholar ilovasi alohida hujjat, uni ham yuklang. Asl nusxani ehtiyot qiling: Koreya universitetlari ko'pincha apostilli asl nusxani pochta orqali yuborishni so'raydi. Attestatdagi ismingiz pasportdagidan farq qilsa, bizga oldindan yozing.",
       "ru": "Приложение с оценками — отдельный документ, загрузите и его. Берегите оригинал: корейские университеты часто просят прислать его почтой с апостилем. Если имя в аттестате не такое, как в паспорте, напишите нам заранее.",
-      "en": "The transcript with your grades is a separate document, so upload it too. Keep the original safe: Korean universities often want it sent by post with an apostille. If the name differs from your passport, write to us in advance."
+      "en": "The transcript with your marks is a separate document, so upload it too. Keep the original safe: Korean universities often want it sent by post with an apostille. If the name differs from your passport, write to us in advance."
     },
     "sources": [
       "https://my.gov.uz/uz/service/642",
@@ -68,12 +68,12 @@
     "what": {
       "uz": "Attestat yoki kollej diplomining ilovasi: fanlar va baholar ro'yxati. Universitet o'rtacha bahoyingizni shundan hisoblaydi.",
       "ru": "Приложение к аттестату или диплому колледжа: список предметов и оценок. По нему университет считает ваш средний балл.",
-      "en": "The annex to your school certificate or college diploma: a list of subjects and grades. The university works out your average from it."
+      "en": "The annex to your school certificate or college diploma: a list of subjects and marks. The university works out your average from it."
     },
     "where": {
       "uz": "Ilova attestat yoki diplom bilan birga beriladi. Hali o'qiyotgan bo'lsangiz yoki universitet oxirgi yillar bahosini alohida so'rasa, maktabdan imzo va muhrli baholar varaqasini oling.",
       "ru": "Приложение выдают вместе с аттестатом или дипломом. Если вы ещё учитесь или университет просит оценки за последние годы отдельно, возьмите в школе ведомость оценок с подписью и печатью.",
-      "en": "It comes with the certificate or diploma. If you are still studying, or the university wants the grades of the last years separately, ask your school for a grade sheet with a signature and a seal."
+      "en": "It comes with the certificate or diploma. If you are still studying, or the university wants the marks of the last years separately, ask your school for a list of marks with a signature and a seal."
     },
     "tips": {
       "uz": "Hamma betini va orqa tomonini yuklang. Imzo va muhr aniq ko'rinsin. O'zingiz tarjima qilmang: masalan, ASU bunday tarjimani qabul qilmaydi.",
@@ -110,7 +110,7 @@
     "what": {
       "uz": "Diplom ilovasi yoki transkript: fanlar, kreditlar (yoki soatlar) va baholar. Universitet o'rtacha ballingizni (GPA) shundan hisoblaydi.",
       "ru": "Приложение к диплому или транскрипт: предметы, кредиты (или часы) и оценки. По нему университет считает ваш средний балл (GPA).",
-      "en": "The diploma annex or transcript: subjects, credits (or hours) and grades. The university works out your average (GPA) from it."
+      "en": "The diploma annex or transcript: subjects, credits (or hours) and marks. The university works out your average (GPA) from it."
     },
     "where": {
       "uz": "Ilova diplom bilan birga beriladi. Hali o'qiyotgan bo'lsangiz, dekanat yoki registrator ofisidan imzo va muhrli transkript so'rang.",
@@ -118,9 +118,9 @@
       "en": "The annex comes with the diploma. If you are still studying, ask the dean's or registrar's office for a transcript with a signature and a seal."
     },
     "tips": {
-      "uz": "Hamma betini yuklang, baholash shkalasi yozilgan betini ham. Ba'zi AQSh universitetlari transkriptni o'qigan joyingiz o'zi yuborishini yoki yopiq konvertda berishini so'raydi (masalan, Webster).",
+      "uz": "Hamma betini yuklang, baholash shkalasi yozilgan betini ham. Ba'zi AQSH universitetlari transkriptni o'qigan joyingiz o'zi yuborishini yoki yopiq konvertda berishini so'raydi (masalan, Webster).",
       "ru": "Загрузите все страницы, включая ту, где указана шкала оценок. Некоторые университеты США просят, чтобы транскрипт отправил сам ваш вуз или выдал его в запечатанном конверте (например, Webster).",
-      "en": "Upload every page, including the one with the grading scale. Some US universities want your old university to send the transcript itself or to give it to you in a sealed envelope (Webster, for example)."
+      "en": "Upload every page, including the one that explains the marking scale. Some US universities want your old university to send the transcript itself or to give it to you in a sealed envelope (Webster, for example)."
     },
     "sources": [
       "https://www.webster.edu/catalog/current/graduate-catalog/admission.html",
@@ -232,7 +232,7 @@
     "where": {
       "uz": "Hisobga pul qo'yishdan oldin universitet qaysi bank ma'lumotnomasini olishini bilib oling. O'zbekistonliklardan Inha faqat O'zbekistondagi KDB Bank, Sejong til kursi faqat O'zbekistondagi Koreya banki ma'lumotnomasini oladi. Ma'lumotnomani ingliz tilida so'rang. Hisob ota-onangiz nomida bo'lsa, qarindoshlik hujjati ham kerak bo'ladi.",
       "ru": "Прежде чем класть деньги на счёт, узнайте, справку какого банка примет университет. От граждан Узбекистана Inha берёт справку только из KDB Bank в Узбекистане, а языковой курс Sejong — только из корейского банка в Узбекистане. Попросите справку на английском. Если счёт на имя родителей, нужен и документ о родстве.",
-      "en": "Before you deposit money, find out which bank's certificate the university takes. From citizens of Uzbekistan, Inha takes only KDB Bank in Uzbekistan, and the Sejong language course only a Korean bank in Uzbekistan. Ask for the certificate in English. If the account is in a parent's name, you also need a paper that shows you are their child."
+      "en": "Before you deposit money, find out which bank's certificate the university takes. From citizens of Uzbekistan, Inha takes only KDB Bank in Uzbekistan, and the Sejong language course only a Korean bank in Uzbekistan. Ask for the certificate in English. If the account is in a parent's name, you also need a document that shows you are their child."
     },
     "tips": {
       "uz": "Koreyada ma'lumotnoma odatda 30 kundan eski bo'lmasligi kerak. Pulni oldindan qo'ying va erta yechmang: Sejong til kursi u kamida 3 oydan beri hisobda turganini, Inha esa qabul qilinguningizcha turishini so'raydi. Skrinshot emas, bank bergan ma'lumotnoma kerak.",
@@ -315,7 +315,7 @@
       "en": "A certificate that lists your family members and how they are related to you. If your parents pay for your studies, the university checks the relation from it."
     },
     "where": {
-      "uz": "Avval universitetdan tug'ilganlik guvohnomasi yetadimi, deb aniqlang: unda ota-onangiz yozilgan. Yetmasa, ma'lumotnoma olishdan oldin bizga yozing.",
+      "uz": "Avval universitetdan tug'ilganlik haqidagi guvohnoma yetadimi, deb aniqlang: unda ota-onangiz yozilgan. Yetmasa, ma'lumotnoma olishdan oldin bizga yozing.",
       "ru": "Сначала уточните, не хватит ли университету свидетельства о рождении: в нём записаны родители. Если не хватит, напишите нам до того, как брать справку.",
       "en": "First find out whether your birth certificate is enough for the university: it names your parents. If it is not, write to us before you get this certificate."
     },
@@ -331,7 +331,7 @@
   },
   "parents_passport": {
     "what": {
-      "uz": "Ota-onangiz pasporti yoki ID-kartasining nusxasi. Universitet undagi ismlarni tug'ilganlik guvohnomasi va homiylik xati bilan solishtiradi.",
+      "uz": "Ota-onangiz pasporti yoki ID-kartasining nusxasi. Universitet undagi ismlarni tug'ilganlik haqidagi guvohnoma va homiylik xati bilan solishtiradi.",
       "ru": "Копия паспорта или ID-карты родителей. Университет сверяет имена со свидетельством о рождении и спонсорским письмом.",
       "en": "A copy of your parents' passport or ID card. The university compares the names with your birth certificate and the letter of financial support."
     },
@@ -434,14 +434,14 @@
       "en": "The university's own application form: your personal details, education and chosen major."
     },
     "where": {
-      "uz": "Uni xodimlarimiz profilingizdagi ma'lumotlar bilan to'ldiradi. Imzoyingiz kerak bo'lsa, sizga yozamiz: shaklni tekshirasiz, imzolaysiz va qayta yuklaysiz.",
-      "ru": "Его заполняют наши сотрудники по данным вашего профиля. Если нужна ваша подпись, мы напишем: вы проверите бланк, подпишете и загрузите обратно.",
-      "en": "Our staff fill it in from your profile. If your signature is needed, we will write to you: check the form, sign it and upload it again."
+      "uz": "Arizani o'zingiz topshirsangiz, shaklni universitetning rasmiy sahifasidan olib, to'ldirasiz va imzolaysiz. Universitet hamkorimiz bo'lsa, uni xodimlarimiz profilingiz bo'yicha to'ldiradi va imzo kerak bo'lsa, sizga yozadi.",
+      "ru": "Если вы подаёте заявку сами, возьмите бланк на официальной странице университета, заполните и подпишите. Если это наш партнёр, бланк заполнят наши сотрудники по вашему профилю, а если нужна подпись, напишут вам.",
+      "en": "If you submit the application yourself, take the form from the university's official page, fill it in and sign it. If the university is our partner, our staff fill it in from your profile and write to you if it needs your signature."
     },
     "tips": {
-      "uz": "Profilingizdagi ism, sana va manzilni pasport bilan solishtiring: shakl aynan shu ma'lumotlardan to'ldiriladi.",
-      "ru": "Сверьте имя, даты и адрес в профиле с паспортом: бланк заполняется именно по этим данным.",
-      "en": "Compare the name, dates and address in your profile with your passport: the form is filled in from them."
+      "uz": "Profilingizdagi ism, sana va manzilni pasport bilan solishtiring: shaklga aynan shu ma'lumotlar yoziladi.",
+      "ru": "Сверьте имя, даты и адрес в профиле с паспортом: именно они пойдут в бланк.",
+      "en": "Compare the name, dates and address in your profile with your passport: these are what goes into the form."
     },
     "sources": []
   },
@@ -452,9 +452,9 @@
       "en": "By signing this form you allow the university to check your school certificate or diploma: it asks the place where you studied whether the document is genuine."
     },
     "where": {
-      "uz": "Shaklni xodimlarimiz tayyorlaydi. Sizdan maktab yoki universitetingizning to'liq nomi, manzili, telefoni, emaili va o'z imzoyingiz kerak bo'ladi.",
-      "ru": "Бланк готовят наши сотрудники. От вас нужны полное название, адрес, телефон и email вашей школы или университета и ваша подпись.",
-      "en": "Our staff prepare the form. From you we need the full name, address, phone and email of your school or university, and your signature."
+      "uz": "Arizani o'zingiz topshirsangiz, shaklni universitetning rasmiy sahifasidan olasiz. Universitet hamkorimiz bo'lsa, uni xodimlarimiz tayyorlaydi. Unga maktab yoki universitetingizning to'liq nomi, manzili, telefoni, emaili va sizning imzoyingiz kerak.",
+      "ru": "Если вы подаёте заявку сами, возьмите бланк на официальной странице университета. Если это наш партнёр, бланк подготовят наши сотрудники. В нём нужны полное название, адрес, телефон и email вашей школы или университета и ваша подпись.",
+      "en": "If you submit the application yourself, take the form from the university's official page. If the university is our partner, our staff prepare it. It needs the full name, address, phone and email of your school or university, and your signature."
     },
     "tips": {
       "uz": "Maktabingizning telefoni va emaili ishlashini tekshiring: universitet u yerga yozishi yoki qo'ng'iroq qilishi mumkin.",
@@ -472,12 +472,12 @@
     "where": {
       "uz": "Aynan nima kerakligi ariza sahifasidagi izohda yozilgan. Izoh bo'lmasa yoki tushunarsiz bo'lsa, hujjat yig'ishdan oldin bizga yozing.",
       "ru": "Что именно нужно, написано в комментарии на странице заявки. Если комментария нет или он непонятен, напишите нам до того, как собирать документ.",
-      "en": "The note on the application page says what exactly is needed. If there is no note or it is not clear, write to us before you start collecting papers."
+      "en": "The note on the application page says what exactly is needed. If there is no note or it is not clear, write to us before you start collecting documents."
     },
     "tips": {
       "uz": "Har hujjatni alohida fayl qilib yuklang va faylga tushunarli nom bering: «rasm1» nomidan ichida nima borligi bilinmaydi.",
       "ru": "Загружайте каждый документ отдельным файлом и давайте файлу понятное имя: по названию «фото1» не видно, что внутри.",
-      "en": "Upload each document as a separate file and give the file a clear name: \"photo1\" tells nobody what is inside."
+      "en": "Upload each document as a separate file and give the file a clear name: “photo1” tells nobody what is inside."
     },
     "sources": []
   },
@@ -485,12 +485,12 @@
     "what": {
       "uz": "Davlat idorasi qo'yadigan belgi. U hujjatdagi imzo va muhr haqiqiyligini chet el uchun tasdiqlaydi, hujjat mazmuni va baholarni esa tasdiqlamaydi.",
       "ru": "Отметка государственного органа. Она подтверждает для других стран, что подпись и печать на документе настоящие, но не подтверждает содержание и оценки.",
-      "en": "A mark from a state body. It tells other countries that the signature and seal on your document are genuine, but it does not confirm the contents or the grades."
+      "en": "A mark from a state body. It tells other countries that the signature and seal on your document are genuine, but it does not confirm the contents or the marks."
     },
     "where": {
       "uz": "Arizani my.gov.uz orqali («Rasmiy hujjatlarga apostil qo'yish» xizmati) yoki davlat xizmatlari markazida berasiz. Portal orqali 79 200 so'm (0,18 BHM), muddati 2 ish kuni, ba'zan 10 ish kunigacha.",
       "ru": "Заявление подают через my.gov.uz (услуга «Rasmiy hujjatlarga apostil qo'yish», проставление апостиля) или в центре госуслуг. Через портал 79 200 сумов (0,18 БРВ), срок 2 рабочих дня, иногда до 10.",
-      "en": "Apply through my.gov.uz (the service \"Rasmiy hujjatlarga apostil qo'yish\") or at a public service centre. Through the portal it costs 79,200 soums (0.18 BHM) and takes 2 working days, sometimes up to 10."
+      "en": "Apply through my.gov.uz (the service “Rasmiy hujjatlarga apostil qo'yish”) or at a public service centre. Through the portal it costs 79,200 soums (0.18 BHM) and takes 2 working days, sometimes up to 10."
     },
     "tips": {
       "uz": "Avval universitet apostil so'raganini tekshiring: masalan, Germaniya O'zbekiston apostilini tan olmaydi. Odatda avval apostil, keyin tarjima qilinadi. Uni juda erta qildirmang: Sejong til kursi 6 oydan eskisini olmaydi. Apostil elektron fayl bo'lib kelsa, o'sha faylni saqlang.",

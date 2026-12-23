@@ -371,8 +371,8 @@ export default {
     await day();
     promised.push(await told(m));
     await save(m);
-    await m.sees('Talaba bu o‘rinni oladimi?');
-    await m.press('O‘rinni oldi');
+    await m.sees('Talaba o‘rinni tasdiqlaydimi?');
+    await m.press('Tasdiqlaydi');
     promised.push(await told(m));
     await save(m);
     await m.sees('Saqlandi, talabaga xabar berildi');

@@ -92,6 +92,22 @@ export default {
     await s.at(`/apps/${a.id}`);
   },
 
+  'a document that was sent back is named, whatever else has to change is not': async (t) => {
+    const [s, staff] = [await t.student({ profile: true }), await t.member()];
+    const a = await t.application(s, { sent: true });
+    const { documents } = await s.api('GET', '/documents');
+    await staff.api('POST', `/documents/${documents.find((d) => d.type === 'passport').id}/review`, { status: 'rejected', reason: 'Pastki qatori ko‘rinmayapti' });
+    await s.open('/');
+    await now(s).getByText(`${a.name} arizasi uchun hujjatni almashtiring: xorijga chiqish pasporti.`, { exact: true }).waitFor();
+    await s.press('Nimani tuzatishni ko‘rish');
+    await s.at(`/apps/${a.id}`);
+    const other = await t.student({ profile: true });
+    const b = await t.application(other, { sent: true });
+    await staff.api('POST', `/applications/${b.id}/status`, { status: 'fix', note: 'Ismingizni pasportdagidek yozing' });
+    await other.open('/');
+    await now(other).getByText(`${b.name} arizasida o‘zgartirish kerak bo‘lgan joy bor.`, { exact: true }).waitFor();
+  },
+
   'on a waiting list nobody is told that everything is on track': async (t) => {
     const [s, staff] = [await t.student({ profile: true }), await t.member()];
     const a = await t.application(s, { sent: true, by: 'student' });
@@ -144,7 +160,7 @@ export default {
     let broken = true;
     await s.page.route(/\/api\/catalog/, (r) => (broken ? r.fulfill({ status: 503, json: {} }) : r.continue()));
     await s.open('/');
-    await s.page.locator('.home-failed').getByText(/^Serverda xatolik yuz berdi/).waitFor();
+    await s.page.locator('.home-failed').getByText(/^Bizda nosozlik chiqdi/).waitFor();
     broken = false;
     await s.page.locator('.home-where').getByRole('button', { name: 'Qayta urinish' }).click();
     t.check((await letters(s)).a > 0, 'nothing was counted after the second try');

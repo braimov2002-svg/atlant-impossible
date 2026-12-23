@@ -169,7 +169,7 @@ export default {
     await mark('sent', 'accepted', { offer_until: day(9) });
     await m.page.reload();
     await m.sees(/^Talaba o‘rinni .*gacha tasdiqlashi kerak$/);
-    await m.seesNot(/: talaba o‘rinni .*gacha tasdiqlashi yoki rad etishi kerak/);
+    await m.seesNot(/: talaba o‘rinni .*gacha tasdiqlashi yoki undan voz kechishi kerak/);
   },
 
   'staff put a profile right, and the student finds it so': async (t) => {

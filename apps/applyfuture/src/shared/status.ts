@@ -14,7 +14,7 @@ export const STATUSES = {
   waitlist: ["Kutish ro'yxatida", 'В листе ожидания', 'On the waiting list'],
   accepted: ['Qabul qilindi', 'Место предложено', 'Admitted'],
   enrolled: ["O'rin tasdiqlandi", 'Место подтверждено', 'Place confirmed'],
-  declined: ['Taklif rad etildi', 'Предложение отклонено', 'Offer declined'],
+  declined: ['Taklifdan voz kechildi', 'Предложение отклонено', 'Offer declined'],
   rejected: ['Rad etildi', 'Отказ', 'Not admitted'],
   withdrawn: ['Bekor qilindi', 'Отозвано', 'Withdrawn'],
 } as const satisfies Record<string, Names>;

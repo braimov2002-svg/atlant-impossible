@@ -50,7 +50,7 @@ const BROKEN = /undefined|null|NaN|\{|\}|\[object|, ,|\s,|: *$|^[^\p{L}\d]*$/u;
 
 describe('a row in words', () => {
   it('says what the page says, in one line', () => {
-    expect(say('intakes', { term: '2027-03', opens: '2026-10-01', closes: '2026-11-15', docs_by: '2026-11-20' })).toBe('Applications for March 2027: 1 October – 15 November 2026, papers by 20 November');
+    expect(say('intakes', { term: '2027-03', opens: '2026-10-01', closes: '2026-11-15', docs_by: '2026-11-20' })).toBe('Applications for March 2027: 1 October – 15 November 2026, documents by 20 November');
     expect(say('language_routes', { kind: 'certificate', test: 'ielts', min_total: 5.5, sections: { listening: 5, reading: 5, writing: 5, speaking: 5 } })).toBe('IELTS 5.5 or higher (each part at least 5.0)');
     expect(say('tuition_fees', { kind: 'tuition', amount_min: 4_300_000, amount_max: 5_100_000, currency: 'KRW', per: 'semester', year: 2027 })).toBe('Tuition: 4,300,000 – 5,100,000 KRW a semester (2027)');
     expect(say('accreditations', FULL[0][1])).toBe('Ministry of Education: valid 1 March 2024 – 28 February 2029, number 0451 in the register');
@@ -215,10 +215,10 @@ describe('how a fact stands', () => {
     expect(text(fact('draft', { checked_at: null, replaces_id: 4 }))).toBe('Change not confirmed yet, students still see what was there before');
     expect(text(fact('confirmed'))).toBe(`Confirmed, on ${july} by Aziza`);
     expect(text(fact('unknown'))).toBe(`The page does not say, checked on ${july} by Aziza`);
-    expect(text(fact('confirmed'), '2026-12-22')).toBe(`Soon out of date, last compared on ${july}`);
-    expect(text(fact('outdated'))).toBe('Out of date, somebody marked it so');
-    expect(text(fact('outdated', { checked_at: '2026-01-10' }))).toBe(`Out of date, last compared on ${january}`);
-    expect(text(fact('outdated', { row: { term: '2026-08' } }))).toBe(`Out of date, the intake of ${words.en.f.term('2026-08')} is over`);
+    expect(text(fact('confirmed'), '2026-12-22')).toBe(`Soon outdated, last compared on ${july}`);
+    expect(text(fact('outdated'))).toBe('Outdated, somebody marked it so');
+    expect(text(fact('outdated', { checked_at: '2026-01-10' }))).toBe(`Outdated, last compared on ${january}`);
+    expect(text(fact('outdated', { row: { term: '2026-08' } }))).toBe(`Outdated, the intake of ${words.en.f.term('2026-08')} is over`);
   });
   it('counts as old when the server counts it so', () => {
     expect(isOld(fact('confirmed'), '2026-12-21')).toBe(false);

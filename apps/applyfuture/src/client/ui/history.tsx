@@ -29,7 +29,7 @@ const texts = dict({
   f_expected_on: ['kutilayotgan javob kuni', 'ожидаемый день ответа', 'expected answer day'],
   f_interview_at: ['suhbat vaqti', 'время собеседования', 'interview time'],
   f_interview_place: ['suhbat joyi', 'место собеседования', 'interview place'],
-  f_offer_until: ['javob berish muddati', 'срок ответа на предложение', 'offer deadline'],
+  f_offer_until: ['javob berishning oxirgi kuni', 'последний день ответа на предложение', 'last day to answer the offer'],
   no_subject: ['Mavzusiz xat', 'Письмо без темы', 'A letter without a subject'],
   files_n: ['{n} ta fayl', '{n} {n:файл|файла|файлов}', '{n} {n:file|files}'],
   no_text: ["Xatda matn yo'q, faqat fayl bor.", 'В письме нет текста, только файл.', 'The letter has no text, only a file.'],

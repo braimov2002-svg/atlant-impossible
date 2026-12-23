@@ -90,8 +90,8 @@ export default {
     await c.says('Culinary Arts', /^Confirmed on/);
     // What is settled keeps the rest in its menu.
     await c.card('Culinary Arts, taught in Korean').getByRole('button', { name: /^More actions/ }).click();
-    await c.p.press('Mark as out of date');
-    await c.says('Culinary Arts, taught in Korean', 'Out of date');
+    await c.p.press('Mark as outdated');
+    await c.says('Culinary Arts, taught in Korean', 'Outdated');
     await c.press('Culinary Arts, taught in Korean', 'Still right');
     await c.says('Culinary Arts, taught in Korean', /^Confirmed on/);
     // Of a season that is over nothing is "still right": only the next one helps.
@@ -100,7 +100,7 @@ export default {
     await c.p.api('PUT', `/data/facts/tuition_fees/${x.id}`, { was: x.updated_at, source_id: x.source_id, row: { ...x.row, term: '2026-03' } });
     await c.show();
     await c.press(fee, 'Confirm');
-    await c.says(fee, 'Press Correct and enter what the page says of the next intake');
+    await c.says(fee, 'Press “Correct” and enter what the page says of the next intake');
     t.check(await c.card(fee).getByRole('button', { name: 'Still right', exact: true }).isDisabled(), 'what was said of a start that is over can be confirmed anew');
     // A way beside others cannot be "not said": it goes.
     await c.press('ielts 5 or higher', 'Delete');
@@ -247,7 +247,7 @@ export default {
     await c.p.press('This page has a new address');
     await c.p.type('Address', `${page.url}/2028`);
     await c.p.press('Save');
-    await c.says(AUTUMN, 'Out of date');
+    await c.says(AUTUMN, 'Outdated');
     await c.look();
     await c.press(AUTUMN, 'Still right');
     await c.says(AUTUMN, /^Confirmed on/);

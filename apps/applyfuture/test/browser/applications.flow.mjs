@@ -234,7 +234,7 @@ export default {
     await stands(s, a.id, { offer_until: day(-2) });
     await s.open(`/apps/${a.id}`);
     await says(s, 'Javob muddati o‘tgan');
-    await s.seesNot('O‘rinni qabul qilaman');
+    await s.page.locator('.answer').getByRole('button', { name: 'O‘rinni tasdiqlash' }).waitFor({ state: 'detached' });
     await s.press('Savol berish');
     await dialog(s, 'Savol berish').waitFor();
   },
@@ -245,13 +245,13 @@ export default {
     const gone = { shut: 'gone', blocks: ['program_gone'] };
     await stands(s, a.id, gone);
     await s.open(`/apps/${a.id}`);
-    await says(s, 'Bu dastur endi yo‘q');
+    await says(s, 'Bu dastur endi ro‘yxatimizda yo‘q');
     await s.sees('Boshqa universitetlarni ko‘rish');
     await s.sees('Shu universitetning dasturlari');
     await s.page.unrouteAll();
     await stands(s, a.id, { ...gone, listed: false });
     await s.open(`/apps/${a.id}`);
-    await says(s, 'Bu dastur endi yo‘q');
+    await says(s, 'Bu dastur endi ro‘yxatimizda yo‘q');
     // The programmes that can be had stand below as soon as the catalog has come.
     await s.page.getByRole('link', { name: 'Hammasini ko‘rish' }).waitFor();
     await s.seesNot('Shu universitetning dasturlari');
@@ -273,7 +273,7 @@ export default {
     // Its own page would only say that it is not on the list.
     await s.seesNot('Talablar va manbalar');
     t.check(!(await s.page.locator('a.ap-head').count()), 'the head leads to a page that is not there');
-    await s.seesNot('Bu dastur endi yo‘q');
+    await s.seesNot('Bu dastur endi ro‘yxatimizda yo‘q');
   },
 
   'when the answers have changed, the draft says what they do not meet any more, before it is sent': async (t) => {
@@ -299,25 +299,25 @@ export default {
     await s.open('/apps');
     await s.sees('Taklifga javob bering');
     await s.press(new RegExp(a.name));
-    await says(s, 'Qabul qilindingiz!');
+    await says(s, 'Siz qabul qilindingiz');
     await s.sees('9 kun qoldi');
-    await s.press('O‘rinni qabul qilaman');
-    await inside(s, 'O‘rinni qabul qilasizmi?', 'Hali o‘ylayman');
+    await s.press('O‘rinni tasdiqlash');
+    await inside(s, 'O‘rinni tasdiqlaysizmi?', 'Hali o‘ylayman');
     t.check((await one(s, a.id)).status === 'accepted', 'answered without a yes');
-    await s.press('O‘rinni qabul qilaman');
-    await inside(s, 'O‘rinni qabul qilasizmi?', 'Ha, qabul qilaman');
-    await says(s, 'Siz o‘rinni qabul qildingiz');
+    await s.press('O‘rinni tasdiqlash');
+    await inside(s, 'O‘rinni tasdiqlaysizmi?', 'Ha, tasdiqlayman');
+    await says(s, 'O‘rningiz tasdiqlandi');
     await s.sees('Universitet yo‘riqnomasini kuting');
     await s.open('/apps');
     await says(s, 'O‘rningiz tasdiqlangan');
   },
 
-  'a place is turned down': async (t) => {
+  'a place is declined': async (t) => {
     const [s, staff] = [await t.student({ profile: true }), await t.member()];
     const a = await t.application(s, { sent: true });
     await moves(staff, a.id, ...atUni, ['accepted', {}]);
     await s.open(`/apps/${a.id}`);
-    await s.press('Voz kechaman');
+    await s.press('Voz kechish');
     await inside(s, 'Bu o‘rindan voz kechasizmi?', 'Ha, voz kechaman');
     await says(s, 'Siz bu taklifdan voz kechgansiz');
     await s.press('Yangi ariza boshlash');

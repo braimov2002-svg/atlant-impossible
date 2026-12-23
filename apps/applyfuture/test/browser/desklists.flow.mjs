@@ -454,7 +454,7 @@ export default {
     await a.sees('0 institutions entered');
     await a.sees('No programme is entered yet');
     for (const [path, words] of [
-      ['/staff/data/queue', 'Nothing new to compare'], ['/staff/data/queue?kind=old', 'Nothing is out of date'], ['/staff/data/reports', 'Every report is answered'], ['/staff/data/reports?show=done', 'No report has been answered yet'],
+      ['/staff/data/queue', 'Nothing new to compare'], ['/staff/data/queue?kind=old', 'Nothing is outdated'], ['/staff/data/reports', 'Every report is answered'], ['/staff/data/reports?show=done', 'No report has been answered yet'],
       ['/staff/data/log', 'Nothing here yet'], ['/staff/requests', 'No requests are waiting'], ['/staff/requests?show=answered', 'No request has been answered yet'],
     ]) {
       await a.open(path);

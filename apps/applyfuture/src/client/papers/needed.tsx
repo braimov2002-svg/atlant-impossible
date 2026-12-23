@@ -1,4 +1,5 @@
 // What is still needed: every open application is a station with the papers nobody before it asks for.
+import type { Item } from '../../shared/checklist';
 import { daysBetween } from '../../shared/dates';
 import { senderOf, type Sender } from '../../shared/status';
 import type { AppRow, Needed } from '../../shared/types';
@@ -30,7 +31,7 @@ export function useDocLink() {
 export function useNeedName() {
   const f = useFmt();
   const name = useDocName();
-  return (i: Needed, part?: boolean) => name({ ...i, title: i.type === 'other' && i.note ? split(f.text(i.note))[0] : undefined }, part);
+  return (i: Item | Needed, part?: boolean) => name({ ...i, title: i.type === 'other' && i.note ? split(f.text(i.note))[0] : undefined }, part);
 }
 
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);

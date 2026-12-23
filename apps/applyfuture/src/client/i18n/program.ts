@@ -67,7 +67,7 @@ export const program = dict({
   f_rank: ['Reyting', 'Рейтинг', 'Ranking'],
   rank: ["QS reytingida {n}-o'rin", '{n}-е место в рейтинге QS', 'No.\u00a0{n} in the QS ranking'],
   rank_open: ['QS reytingi sahifasi', 'Страница рейтинга QS', 'Page of the QS ranking'],
-  f_site: ['Rasmiy sayt', 'Официальный сайт', 'Official website'],
+  f_site: ['Rasmiy sayt', 'Официальный сайт', 'Official site'],
   programs: ['Dasturlar', 'Программы', 'Programmes'],
   no_programs: ['Dasturlari hali kiritilmagan', 'Программы ещё не внесены', 'Its programmes are not listed yet'],
   no_programs_text: [
@@ -317,7 +317,7 @@ export const program = dict({
   anyway_c: [
     "Topshirishni hech kim taqiqlamaydi. Lekin rasmiy sahifa yuqoridagilarni so'raydi, universitet arizani rad etishi mumkin.",
     'Подать заявку никто не запрещает. Но официальная страница требует того, что указано выше, и университет может отказать.',
-    'Nobody stops you from applying. But the official page asks for the points above, and the university may turn the application down.',
+    'Nobody stops you from applying. But the official page asks for the points above, and the university may reject the application.',
   ],
   anyway_ask: [
     "Topshirishni hech kim taqiqlamaydi. Lekin hali aniq bo'lmagan joylari bor, avval ularni aniqlab olgan ma'qul.",
@@ -357,13 +357,13 @@ export const program = dict({
   gone_text: [
     "Havola eskirgan bo'lishi yoki biz uni hozircha ko'rsatmayotgan bo'lishimiz mumkin.",
     'Возможно, ссылка устарела или мы пока не показываем этот университет.',
-    'The link may be out of date, or we do not show this university at the moment.',
+    'The link may be outdated, or we do not show this university at the moment.',
   ],
   code_gone: ["Bu dastur ro'yxatda yo'q", 'Этой программы нет в списке', 'This programme is not on the list'],
   code_gone_text: [
     "Havola eskirgan yoki universitet dasturni yopgan bo'lishi mumkin.",
     'Возможно, ссылка устарела или университет закрыл эту программу.',
-    'The link may be out of date, or the university may have closed the programme.',
+    'The link may be outdated, or the university may have closed the programme.',
   ],
   see_programs: ['{name} dasturlari', 'Программы: {name}', 'Programmes at {name}'],
 });

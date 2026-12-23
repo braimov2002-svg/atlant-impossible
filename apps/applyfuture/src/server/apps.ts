@@ -168,6 +168,7 @@ async function load(env: Bindings, me: Pick<User, 'id' | 'role'>, where: string,
       app.status === 'submitted' && app.check_due ? { what: 'check' as const, on: app.check_due }
       : app.status === 'preparing' && app.send_due ? { what: 'send' as const, on: app.send_due }
       : null;
+    const back = app.status === 'fix' && items.find((i) => i.state === 'rejected');
     const row: AppRow = {
       id: app.id,
       status: app.status,
@@ -183,6 +184,7 @@ async function load(env: Bindings, me: Pick<User, 'id' | 'role'>, where: string,
       interview_at: app.interview_at,
       offer_until: app.offer_until,
       docs: progress(items),
+      ...(back ? { back } : {}),
       line: stations({
         status: app.status,
         sender,

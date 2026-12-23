@@ -402,11 +402,15 @@ describe('documents and applications', () => {
     expect(a).toMatchObject({ status: 'fix', turn: 'student', blocks: ['documents'] });
     expect(a.items.find((i) => i.key === 'photo:main')).toMatchObject({ state: 'rejected', reason: 'Yuz ko‘rinmayapti' });
     expect((await s.c('POST', `/applications/${id}/submit`)).status).toBe(409);
+    // The list names it, so that the home page can say what to replace.
+    const back = async () => (await s.c('GET', '/applications')).body.applications[0].back;
+    expect(await back()).toMatchObject({ key: 'photo:main', type: 'photo', state: 'rejected' });
 
     const fresh = await doc(s.id, 'photo');
     await env.DB.batch([env.DB.prepare('UPDATE documents SET replaced_by = ? WHERE id = ?').bind(fresh, old), ...docReplaced(env.DB, old, fresh)]);
     a = await get(s.c, id);
     expect(a.items.find((i) => i.key === 'photo:main')).toMatchObject({ state: 'uploaded', doc_id: fresh });
+    expect(await back()).toBeUndefined();
     expect((await s.c('POST', `/applications/${id}/submit`)).status).toBe(200);
     a = await get(s.c, id);
     expect(a.status).toBe('submitted');

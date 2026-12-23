@@ -5,19 +5,19 @@ import { dict, translator } from './index';
 /** What the server's error codes mean for the person, and what to do about it (test/errors.test.ts checks that none is forgotten). */
 export const errors = dict({
   network: ["Internetga ulanib bo'lmadi. Aloqani tekshirib, qayta urinib ko'ring.", 'Нет связи с интернетом. Проверьте соединение и повторите.', 'No connection. Check your internet and try again.'],
-  server_error: ["Serverda xatolik yuz berdi. Birozdan keyin qayta urinib ko'ring.", 'На сервере произошла ошибка. Повторите чуть позже.', 'Something went wrong on the server. Try again in a moment.'],
-  quota: ["Bugungi yuklama chegaraga yetdi. Ertalab soat 5 dan keyin yana ishlaydi.", 'Дневной лимит нагрузки исчерпан. Сервис снова заработает после 5 утра.', "Today's limit has been reached. It works again after 5 in the morning."],
+  server_error: ["Bizda nosozlik chiqdi. Birozdan keyin qayta urinib ko'ring.", 'У нас что-то сломалось. Повторите чуть позже.', 'Something went wrong on our side. Try again in a moment.'],
+  quota: ["Bugun ilovadan juda ko'p foydalanildi. U ertalab soat 5 dan keyin yana ishlaydi.", 'Сегодня приложением пользовались слишком много. Оно снова заработает после 5 утра.', 'The app has been used more than it can take today. It works again after 5 in the morning.'],
   too_many: ["Juda ko'p urinish bo'ldi. Keyinroq qayta urinib ko'ring.", 'Слишком много попыток. Повторите позже.', 'Too many attempts. Try again later.'],
   other_account: ["Bu havola boshqa hisobniki. Hisobdan chiqing, xat kelgan email bilan kiring va havolani qayta oching.", 'Эта ссылка для другого аккаунта. Выйдите, войдите с той почтой, на которую пришло письмо, и откройте ссылку снова.', 'This link belongs to another account. Sign out, sign in with the email the letter came to and open the link again.'],
   not_found: ["Topilmadi: o'chirilgan yoki sizga ochiq emas.", 'Не найдено: удалено или недоступно вам.', 'Not found: it was removed or is not open to you.'],
-  forbidden: ["Bu amal uchun huquqingiz yo'q.", 'У вас нет права на это действие.', 'You are not allowed to do this.'],
+  forbidden: ['Bu amal sizning hisobingizga ochiq emas.', 'Это действие недоступно вашему аккаунту.', 'Your account cannot do this.'],
   // read after signing in again, which lies over the page or takes its place
-  unauthorized: ["Seans tugagan edi. Qayta urinib ko'ring.", 'Сеанс был завершён. Попробуйте ещё раз.', 'Your session had ended. Try again.'],
+  unauthorized: ["Siz hisobdan chiqarilgan edingiz. Endi qayta urinib ko'ring.", 'Вход в аккаунт был прерван. Теперь попробуйте ещё раз.', 'You had been signed out. Now try again.'],
   consent: ["Davom etish uchun foydalanish shartlariga va shaxsiy ma'lumotlaringiz ishlatilishiga rozilik bering.", 'Чтобы продолжить, примите условия использования и согласитесь на обработку персональных данных.', 'To go on, accept the terms of use and agree to the use of your personal data.'],
   required: ["Bu joyni to'ldiring.", 'Заполните это поле.', 'Fill this in.'],
   invalid: ["Noto'g'ri yozilgan. Tekshirib, qayta kiriting.", 'Указано неверно. Проверьте и введите снова.', 'This is not right. Check it and try again.'],
   changed: ["Bu orada holat o'zgardi. Sahifa yangilandi, qaytadan ko'rib chiqing.", 'Тем временем всё изменилось. Страница обновлена, проверьте ещё раз.', 'Things changed in the meantime. The page is refreshed, please look again.'],
-  bad_json: ["Yuborilgan ma'lumot o'qilmadi. Sahifani yangilab, qayta urinib ko'ring.", 'Данные не прочитались. Обновите страницу и повторите.', 'The data could not be read. Refresh the page and try again.'],
+  bad_json: ["Yuborganingiz yetib kelmadi. Sahifani yangilab, qayta urinib ko'ring.", 'То, что вы отправили, не дошло. Обновите страницу и повторите.', 'What you sent did not arrive. Refresh the page and try again.'],
   bad_form: ["Fayl to'liq yetib kelmadi. Qayta yuklang.", 'Файл дошёл не полностью. Загрузите его снова.', 'The file did not arrive whole. Upload it again.'],
   file_gone: ["Fayl to'liq yetib kelmadi. Qayta yuklang.", 'Файл дошёл не полностью. Загрузите его снова.', 'The file did not arrive whole. Upload it again.'],
 
@@ -55,10 +55,10 @@ export const errors = dict({
   storage_full: ["Hujjatlar uchun joy tugadi. Keraksizlarini o'chirib, qayta yuklang.", 'Место для документов закончилось. Удалите лишние и загрузите снова.', 'There is no more room for documents. Delete the ones you do not need and try again.'],
   day_full: ["Bu internet manzilidan bugun juda ko'p ma'lumot yuborildi. Mobil internet orqali urinib ko'ring yoki ertaga davom eting.", 'С этого интернет-адреса сегодня отправлено слишком много данных. Попробуйте через мобильный интернет или продолжите завтра.', 'Too much was sent from this connection today. Try mobile internet or go on tomorrow.'],
   storage_off: ["Hujjat saqlash hali yoqilmagan. Biz bilan bog'laning.", 'Хранение документов ещё не включено. Свяжитесь с нами.', 'Storing documents is not switched on yet. Contact us.'],
-  storage_key: ["Fayl kaliti serverda noto'g'ri. Biz bilan bog'laning.", 'На сервере неверный ключ файлов. Свяжитесь с нами.', 'The file key on the server is wrong. Contact us.'],
+  storage_key: ["Faylni ochib bo'lmadi: sozlamamizda xato bor. Biz bilan bog'laning.", 'Файл не открывается из-за ошибки в наших настройках. Свяжитесь с нами.', 'The file cannot be opened because of a mistake in our settings. Contact us.'],
   too_many_files: ["Bir xatga ko'pi bilan 5 ta fayl biriktiriladi.", 'К письму можно приложить не более 5 файлов.', 'A letter can have 5 files at most.'],
   doc_used: ["Bu hujjat ariza bilan yuborilgan, uni o'chirib bo'lmaydi. Yangisiga almashtirish mumkin.", 'Документ отправлен с заявкой, удалить его нельзя. Можно заменить новым.', 'This document was sent with an application and cannot be deleted. You can replace it with a new one.'],
-  doc_judged: ["Bu hujjatni hamkasbingiz hozirgina baholadi. Yangi holatini ko'ring.", 'Коллега только что проверил этот документ. Посмотрите его новое состояние.', 'A colleague has just judged this document. Look at how it stands now.'],
+  doc_judged: ["Bu hujjatni hamkasbingiz hozirgina tekshirdi. Yangi holatini ko'ring.", 'Коллега только что проверил этот документ. Посмотрите его новое состояние.', 'A colleague has just checked this document. Look at how it stands now.'],
   doc_replaced: ["Bu hujjat o'rniga yangisi yuklangan. Yangisini oching.", 'Вместо этого документа загружен новый. Откройте его.', 'A newer version of this document was uploaded. Open that one.'],
 
   // applications
@@ -72,7 +72,7 @@ export const errors = dict({
   app_over: ["Bu ariza yopilgan, unga yangi holat belgilab bo'lmaydi.", 'Эта заявка закрыта, новый статус ей не поставить.', 'This application is closed and cannot be marked any more.'],
   'required:asked': ["Universitet nima so'raganini yozing.", 'Напишите, что попросил университет.', 'Write what the university has asked for.'],
   'invalid:day': ["Arizani topshirgan kuningizni tanlang: bugun yoki undan oldin, ko'pi bilan bir yil avval.", 'Укажите день, когда вы подали заявку: сегодня или раньше, но не больше года назад.', 'Choose the day you submitted it: today or earlier, but not more than a year ago.'],
-  'invalid:term': ['Bu mavsumga qabul yopilgan. Boshqasini tanlang.', 'Приём на этот срок закрыт. Выберите другой.', 'Applications for this start are closed. Choose another one.'],
+  'invalid:term': ['Bu qabul yopilgan. Boshqasini tanlang.', 'Этот набор закрыт. Выберите другой.', 'This intake is closed. Choose another one.'],
   too_many_requests: ["Javob kutayotgan so'rovlaringiz 10 taga yetdi. Javobini kuting yoki keraksizini olib tashlang.", 'У вас уже 10 запросов без ответа. Дождитесь ответа или отзовите лишние.', 'You have 10 requests waiting for an answer. Wait for them or take one back.'],
 
   // our staff
@@ -81,8 +81,8 @@ export const errors = dict({
   'required:interview_at': ['Suhbat kuni va vaqtini kiriting.', 'Укажите день и время собеседования.', 'Enter the day and time of the interview.'],
   'required:answer': ['Javob yozing.', 'Напишите ответ.', 'Write an answer.'],
   'required:body': ['Xabar matnini yozing.', 'Напишите текст сообщения.', 'Write the message.'],
-  has_manager: ['Bu talabaga boshqa xodim biriktirilgan.', 'Этого студента уже ведёт другой сотрудник.', 'Another member of the team already looks after this student.'],
-  has_data: ["Bu odamning o'z arizasi yoki hujjatlari bor: u talaba bo'lib qoladi. Jamoa uchun boshqa email yozing.", 'У этого человека есть свои заявки или документы: он остаётся студентом. Для команды укажите другую почту.', 'This person has applications or documents of their own and stays a student. Use another email for the team.'],
+  has_manager: ['Bu talabaga boshqa xodim biriktirilgan.', 'Этого студента уже ведёт другой сотрудник.', 'Another colleague already looks after this student.'],
+  has_data: ["Bu odamning o'z arizasi yoki hujjatlari bor: u talaba bo'lib qoladi. Xodim hisobi uchun boshqa email yozing.", 'У этого человека есть свои заявки или документы: он остаётся студентом. Для аккаунта сотрудника укажите другую почту.', 'This person has applications or documents of their own and stays a student. Use another email for their staff account.'],
   last_admin: ["Bu yagona administrator. Avval boshqasini tayinlang.", 'Это единственный администратор. Сначала назначьте другого.', 'This is the only administrator. Appoint another one first.'],
   mail_off: ["Email yuborish hali yoqilmagan. Avval pochtani ulang.", 'Отправка почты ещё не включена. Сначала подключите почту.', 'Sending email is not switched on yet. Connect the mail first.'],
   mail_failed: ["Xat yuborilmadi. Birozdan keyin qayta urinib ko'ring.", 'Письмо не отправилось. Повторите чуть позже.', 'The email could not be sent. Try again in a moment.'],
@@ -111,7 +111,7 @@ export const errors = dict({
   'invalid:code': ["Davlat kodi ikki katta harfdan iborat, masalan KR.", 'Код страны состоит из двух заглавных букв, например KR.', 'A country code is two capital letters, such as KR.'],
   'invalid:zone': ["Vaqt mintaqasi bunday yoziladi: Asia/Seoul.", 'Часовой пояс пишется так: Asia/Seoul.', 'A time zone is written like this: Asia/Seoul.'],
   'invalid:currency': ['Valyutani tanlang.', 'Выберите валюту.', 'Choose a currency.'],
-  'invalid:list_count': ["Rasmiy ro'yxatdagi muassasalar sonini butun son bilan yozing.", 'Укажите число учреждений в реестре целым числом.', 'Enter the number of institutions on the official list as a whole number.'],
+  'invalid:list_count': ["Rasmiy ro'yxatdagi muassasalar sonini butun son bilan yozing.", 'Укажите число заведений в реестре целым числом.', 'Enter the number of institutions on the official list as a whole number.'],
   'invalid:list_url': ["Rasmiy ro'yxat havolasi https:// bilan boshlanadi.", 'Ссылка на официальный реестр начинается с https://.', 'The link to the official list begins with https://.'],
   'required:text': ['Nima xato ekanini yozing.', 'Напишите, что неверно.', 'Write what is wrong.'],
 });

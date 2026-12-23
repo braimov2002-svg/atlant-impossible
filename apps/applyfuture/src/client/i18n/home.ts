@@ -2,17 +2,18 @@ import { dict } from './index';
 
 export const home = dict({
   // the large panel: the next step of an application that is under way
-  offer: ['Siz qabul qilindingiz!', 'Вы приняты!', 'You are in!'],
-  offer_text: ["{uni} sizga o'rin berdi. {day}gacha javob bering.", '{uni} предлагает вам место. Ответьте до {day}.', '{uni} has offered you a place. Answer by {day}.'],
+  offer: ['Siz qabul qilindingiz', 'Вы приняты', 'You have been admitted'],
+  offer_text: ["{uni} sizga o'rin berdi. {day}gacha uni tasdiqlang yoki undan voz keching.", '{uni} предлагает вам место. До {day} подтвердите его или откажитесь.', '{uni} has offered you a place. Confirm or decline it by {day}.'],
   offer_late: ['{uni}: javob berish muddati {day} edi. Darhol bizga yozing.', '{uni}: срок ответа был {day}. Срочно напишите нам.', '{uni}: your answer was due on {day}. Write to us at once.'],
-  offer_text_no_day: ["{uni} sizga o'rin berdi. O'rningizni tasdiqlang.", '{uni} предлагает вам место. Подтвердите его.', '{uni} has offered you a place. Confirm it.'],
+  offer_text_no_day: ["{uni} sizga o'rin berdi. Uni tasdiqlang yoki undan voz keching.", '{uni} предлагает вам место. Подтвердите его или откажитесь.', '{uni} has offered you a place. Confirm or decline it.'],
   offer_btn: ["Taklifni ko'rish", 'Посмотреть предложение', 'See the offer'],
   fix: ['Arizani tuzating', 'Исправьте заявку', 'Fix your application'],
   fix_text: ["{uni} arizasida o'zgartirish kerak bo'lgan joy bor.", 'В заявке в {uni} нужно кое-что изменить.', 'Something in the {uni} application has to change.'],
+  fix_doc: ['{uni} arizasi uchun hujjatni almashtiring: {doc}.', 'Замените документ для заявки в {uni}: {doc}.', 'Replace this document for the {uni} application: {doc}.'],
   fix_btn: ["Nimani tuzatishni ko'rish", 'Посмотреть, что исправить', 'See what to fix'],
   interview: ['Suhbatga tayyorlaning', 'Готовьтесь к собеседованию', 'Get ready for the interview'],
   interview_text: ['{uni}: {when}, Toshkent vaqti.', '{uni}: {when}, время ташкентское.', '{uni}: {when}, Tashkent time.'],
-  interview_text_no_day: ['{uni}: kuni va soati hali aniqlanmagan.', '{uni}: день и время ещё не уточнены.', '{uni}: the day and time are not confirmed yet.'],
+  interview_text_no_day: ['{uni}: kuni va soati hali aniqlanmagan.', '{uni}: день и время ещё не определены.', '{uni}: the day and time are not determined yet.'],
   interview_btn: ["Tafsilotlarni ko'rish", 'Подробности', 'See the details'],
   papers: ['{n}\u00a0ta hujjat qoldi', '{n:Остался|Осталось|Осталось} {n}\u00a0{n:документ|документа|документов}', '{n}\u00a0{n:document|documents} to go'],
   papers_text: ['{uni} arizasi uchun. Uni bizga {day}gacha yuboring.', 'Для заявки в {uni}. Отправьте её нам до {day}.', 'For the {uni} application. Send it to us by {day}.'],
@@ -43,7 +44,7 @@ export const home = dict({
   fields_btn: ["Nima yetishmayotganini ko'rish", 'Посмотреть, чего не хватает', 'See what is missing'],
   wait: ['Hammasi joyida', 'Всё идёт по плану', 'Everything is on track'],
   wait_staff: ['{uni} arizasi bizda, u ustida ishlayapmiz. Sizdan hozir hech narsa kerak emas.', 'Заявка в {uni} у нас, мы над ней работаем. От вас сейчас ничего не нужно.', 'We are working on your {uni} application. You do not need to do anything now.'],
-  wait_uni: ['{uni} javobini taxminan {day}gacha kutamiz.', 'Ответ {uni} ждём примерно до {day}.', 'We expect an answer from {uni} around {day}.'],
+  wait_uni: ['{uni} javobini taxminan {day}da kutamiz.', 'Ждём ответа от {uni} примерно {day}.', 'We expect an answer from {uni} around {day}.'],
   wait_uni_no_day: ["{uni} arizangizni ko'rib chiqyapti.", '{uni} рассматривает вашу заявку.', '{uni} is reviewing your application.'],
   wait_slow: ['Biz kechikyapmiz', 'Мы задерживаемся', 'We are running late'],
   wait_slow_text: ["{uni} arizasini {day}gacha tayyorlashimiz kerak edi, lekin cho'zildi. Sababini so'rang, javob beramiz.", 'Мы должны были подготовить заявку в {uni} до {day}, но не успели. Спросите нас о причине, мы ответим.', 'We should have finished your {uni} application by {day}, but it is taking longer. Ask us why and we will answer.'],
@@ -55,7 +56,7 @@ export const home = dict({
   wait_btn: ["Arizani ko'rish", 'Посмотреть заявку', 'See the application'],
   won_text: [
     "{uni} sizni o'qishga qabul qildi. Keyingi qadamlar ariza sahifasida.",
-    '{uni} ждёт вас на учёбу. Дальнейшие шаги на странице заявки.',
+    'Место в {uni} за вами. Дальнейшие шаги на странице заявки.',
     'You have a place at {uni}. The next steps are on the page of the application.',
   ],
 
@@ -77,8 +78,8 @@ export const home = dict({
   // where one can apply; the sentences over the numbers are those of the results page
   where: ['Qayerga topshira olasiz', 'Куда подать заявку', 'Where you can apply'],
   pick: ['Birini tanlab, ariza boshlang.', 'Выберите одну из них и начните заявку.', 'Pick one of them and start an application.'],
-  none: ["Hamma xohishingizga birdan mos dastur yo'q", 'Нет программы, которая отвечает всем пожеланиям сразу', 'No programme fits all your wishes at once'],
-  none_text: ["Natijalarda qaysi xohish nimani yopib qo'yayotgani ko'rinadi.", 'В результатах видно, какое пожелание что закрывает.', 'The results show which wish rules out what.'],
+  none: ["Hamma xohishingizga birdan mos keladigan dastur yo'q", 'Нет программы, которая отвечала бы сразу всем пожеланиям', 'No programme matches all your wishes at once'],
+  none_text: ['Natijalar sahifasida qaysi biri xalaqit berayotgani yozilgan.', 'На странице результатов видно, какое из них мешает.', 'The results page shows which one stands in the way.'],
   soon: ["{names}: tekshirilgan universitet hali yo'q", '{names}: проверенных университетов пока нет', '{names}: no checked universities yet'],
   soon_text: [
     "Boshqa davlatni ham qo'shing yoki u yer ochilganda xabar berishimizni so'rang.",
@@ -94,7 +95,7 @@ export const home = dict({
   news: ['{n}\u00a0ta yangi xabar', '{n}\u00a0{n:новое сообщение|новых сообщения|новых сообщений}', '{n}\u00a0new {n:message|messages}'],
   news_text: ['Xodimimiz sizga yozdi', 'Вам написал наш сотрудник', 'Our staff wrote to you'],
   bad: ['{n}\u00a0ta hujjatni almashtiring', 'Замените {n}\u00a0{n:документ|документа|документов}', 'Replace {n}\u00a0{n:document|documents}'],
-  bad_text: ["Qaytarilgan yoki muddati o'tgan", 'Их вернули, или у них вышел срок', 'Sent back to you or out of date'],
+  bad_text: ["Qaytarilgan yoki muddati o'tgan", 'Их вернули, или у них вышел срок', 'Sent back to you or expired'],
   lack: ['{n}\u00a0ta hujjatni yuklash kerak', 'Нужно загрузить {n}\u00a0{n:документ|документа|документов}', '{n}\u00a0{n:document|documents} to upload'],
   lack_for: ['{uni} uchun.', 'Для {uni}.', 'For {uni}.'],
   lack_first: ['Avval {uni} uchun.', 'Сначала для {uni}.', 'First for {uni}.'],

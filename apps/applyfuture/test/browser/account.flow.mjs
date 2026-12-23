@@ -402,13 +402,15 @@ export default {
   },
 
   'the owner sets the app up': async (t) => {
-    t.allow(/^403 POST \/api\/auth\/setup/);
+    t.allow(/^4(03|09) POST \/api\/auth\/setup|net::ERR_FAILED/);
     const g = await t.guest();
     await pretend(g, { setup: true });
+    let made = false;
     await g.page.route('**/api/auth/setup', async (route) => {
       if (route.request().postDataJSON().code !== 'togri-kod') return route.fulfill({ status: 403, json: { error: 'bad_code' } });
-      await g.api('POST', '/auth/login', { email: 'admin@example.com', password: t.PASSWORD });
-      await route.fulfill({ json: { ok: true } });
+      if (made) return route.fulfill({ status: 409, json: { error: 'already_setup' } });
+      made = true;
+      await route.abort();
     });
     await g.open('/login');
     await g.press('Ilovani sozlash');
@@ -421,6 +423,9 @@ export default {
     await g.press('Administrator hisobini ochish');
     await g.sees('O‘rnatish kodi noto‘g‘ri.');
     await g.type('O‘rnatish kodi', 'togri-kod');
+    await g.press('Administrator hisobini ochish');
+    // The account is there, only the answer was lost: the second press goes in.
+    await g.sees('Internetga ulanib bo‘lmadi.');
     await g.press('Administrator hisobini ochish');
     await g.at('/staff/office');
   },

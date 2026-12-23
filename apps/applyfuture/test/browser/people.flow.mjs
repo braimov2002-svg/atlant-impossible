@@ -273,10 +273,15 @@ export default {
     const { messages } = await s.api('GET', '/messages');
     t.check(messages.length === 1 && messages[0].body === 'Pasportim qachon kerak?', `our staff should have the message once, not ${messages.length} times`);
 
-    // Whoever signs in next on this device finds nothing of it.
+    // The session ends: its author can sign in over it and go on. Whoever signs in next instead finds nothing of it.
     await box.fill('Maxfiy gap');
     const next = await t.student();
     await s.page.evaluate(() => window.dispatchEvent(new Event('apply:signed-out')));
+    await s.page.getByRole('dialog', { name: 'Qayta kiring' }).waitFor();
+    await keeps(t, box, 'Maxfiy gap');
+    await s.press('Chiqib ketish');
+    await s.sees('Saqlanmagan o‘zgarishlar bor');
+    await s.page.locator('dialog[open]').last().getByRole('button', { name: 'Chiqib ketish', exact: true }).click();
     await s.at((/^\/login/));
     await s.type('Email', next.email);
     await s.page.locator('input[type="password"]').first().fill(t.PASSWORD);

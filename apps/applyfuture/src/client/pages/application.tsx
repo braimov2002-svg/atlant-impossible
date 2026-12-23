@@ -21,7 +21,7 @@ import { useWords } from '../applications/words';
 import { useT } from '../context';
 import { invalidate, useGet } from '../data';
 import { applications } from '../i18n/applications';
-import { go, Link } from '../router';
+import { go, Link, setQuery, useRoute } from '../router';
 import { OthersSend } from '../ui/docs';
 import { Menu, toast } from '../ui/float';
 import { History } from '../ui/history';
@@ -51,7 +51,8 @@ function One({ a, reload }: { a: AppDetail; reload: () => Promise<void> }) {
   const t = useWords()(a);
   const wide = useMedia('(min-width: 1200px)'); // as .with-aside in styles.css
   const { docs, sheets, acts } = usePapers(a);
-  const [over, setOver] = useState<Over | null>(null);
+  const asked = useRoute().query.has('sent');
+  const [over, setOver] = useState<Over | null>(asked ? 'sent' : null);
   /** The status to which the student's own press has brought it: the line shows that step once. */
   const [to, setTo] = useState('');
   /** The status in which sending was turned down. */
@@ -65,6 +66,10 @@ function One({ a, reload }: { a: AppDetail; reload: () => Promise<void> }) {
     drop: a.status === 'draft', withdraw: CAN_WITHDRAW.includes(a.status), accept: offered, decline: offered,
   };
   const now = over && can[over] ? over : null;
+  // From the card of the programme they come with this one question; whoever comes back later does not.
+  useEffect(() => {
+    if (asked) setQuery({ sent: null });
+  }, [asked]);
 
   /** Back to the answer: the news stands there, and the button that opened the sheet may be gone. */
   const settle = () => {

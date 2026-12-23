@@ -185,6 +185,28 @@ export default {
     }
   },
 
+  'who submitted it before the round closed can still keep track of it here': async (t) => {
+    const s = await t.student({ profile: true });
+    // To this browser the only round is over.
+    await s.page.route('**/api/catalog/KR/demo-hangang', async (r) => {
+      const response = await r.fetch();
+      const x = await response.json();
+      for (const p of x.university.programs) p.intakes = p.intakes.slice(0, 1).map((i) => ({ ...i, open: day(-90), close: day(-1) }));
+      await r.fulfill({ response, json: x });
+    });
+    await s.open('/u/demo-hangang/bachelor-en');
+    await s.sees('Keyingi qabulni kuting');
+    await s.press('Arizani allaqachon topshirganman');
+    await dated(dialog(s, SENT), day(-2));
+    await inside(s, SENT, 'Arizani topshirdim');
+    await says(s, 'Universitetga topshirildi');
+    // Whoever comes back to this address is not asked again.
+    await s.at(/^\/apps\/\d+$/);
+    await s.open('/u/demo-hangang/bachelor-en');
+    await s.sees('Bu dasturga arizangiz bor');
+    await s.seesNot('Arizani allaqachon topshirganman');
+  },
+
   'a wrong answer is put right, also when it was changed in another window meanwhile': async (t) => {
     t.allow(/409 POST/);
     const s = await t.student({ profile: true });

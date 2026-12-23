@@ -741,6 +741,8 @@ describe('to a university the student applies to themselves', () => {
     expect(await late(-30)).toMatchObject({ term: spring, close_on: addDays(today, -20), expected_on: addDays(today, 10) });
     expect(await late(-4)).toMatchObject({ term: autumn, close_on: addDays(today, 200) });
     expect(await late(-8, [round(spring, -5), round(spring, 40)], null)).toMatchObject({ term: spring, close_on: addDays(today, -5), expected_on: addDays(today, 25) });
+    // No round is left: they had submitted it before they came here.
+    expect(await late(-30, [round(spring, -20)], null)).toMatchObject({ term: spring, close_on: addDays(today, -20), expected_on: addDays(today, 10) });
     // Too late for our check, and in time for the university.
     expect(await late(0, [round(spring, 1), round(spring, 40)], null)).toMatchObject({ term: spring, close_on: addDays(today, 1), expected_on: addDays(today, 31) });
   });

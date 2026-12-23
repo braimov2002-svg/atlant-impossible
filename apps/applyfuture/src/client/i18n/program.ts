@@ -312,6 +312,7 @@ export const program = dict({
     'Сначала регистрация, потом вы вернётесь сюда. Ваши ответы сохранятся.',
     'You create an account first and come back to this page. Your answers are kept.',
   ],
+  already_btn: ['Arizani allaqachon topshirganman', 'Заявка уже подана', 'I have already submitted my application'],
   anyway: ['Baribir ariza boshlash', 'Всё равно начать заявку', 'Start an application anyway'],
   anyway_c: [
     "Topshirishni hech kim taqiqlamaydi. Lekin rasmiy sahifa yuqoridagilarni so'raydi, universitet arizani rad etishi mumkin.",

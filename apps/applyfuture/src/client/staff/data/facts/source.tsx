@@ -83,16 +83,18 @@ const KINDS = SOURCE_FIELDS.kind.of as readonly DataSource['kind'][];
 export const EMPTY: NewSource = { url: '', title: '', kind: 'official', language: null };
 /** The state of the four fields of a page; `check` answers the clean page, or null and shows what is wrong. */
 export function useSourceFields(first: NewSource = EMPTY) {
-  const [value, setValue] = useState(first);
+  // Only what is typed is kept: what one begins with may arrive later.
+  const [typed, setTyped] = useState<Partial<NewSource>>({});
+  const value: NewSource = { ...first, ...typed };
   const [problems, setProblems] = useState<string[]>([]);
   return {
     value, problems,
     dirty: JSON.stringify(value) !== JSON.stringify(first),
     set: (some: Partial<NewSource>) => {
-      setValue((old) => ({ ...old, ...some }));
+      setTyped((old) => ({ ...old, ...some }));
       setProblems((old) => old.filter((p) => !Object.keys(some).includes(p.split(':')[0])));
     },
-    reset: () => (setValue(first), setProblems([])),
+    reset: () => (setTyped({}), setProblems([])),
     check: (): NewSource | null => {
       const { row, problems: found } = cleanSource({ ...value });
       setProblems(found);

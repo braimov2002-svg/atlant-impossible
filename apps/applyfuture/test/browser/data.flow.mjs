@@ -277,8 +277,11 @@ export default {
     const save = p.page.getByRole('button', { name: 'Save and confirm' });
     await opens();
     await save.waitFor();
-    // What a college says of itself is no proof.
+    // The official list of the country stands there already.
     await p.press('Add another page');
+    const { list } = (await p.api('GET', '/data/countries/KR')).country;
+    await form.locator(`input[value="${list.url}"]`).waitFor();
+    // What a college says of itself is no proof.
     await form.getByText('The institution itself', { exact: true }).click();
     await form.getByLabel('Address', { exact: true }).fill('https://demo-own.example/about');
     await form.getByLabel('Title of the page').fill('About us');

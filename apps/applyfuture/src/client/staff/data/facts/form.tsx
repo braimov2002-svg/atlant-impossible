@@ -48,7 +48,9 @@ export function FactForm({ editing }: { editing: Editing }) {
   const [source, setSource] = useState<number | null>(first ? first.source_id : 'facts' in editing ? null : (editing.source ?? (pages.length === 1 ? pages[0].id : null)));
   const page = desk.source({ source_id: source });
   const [adding, setAdding] = useState(!pages.length);
-  const fresh = useSourceFields(register ? { ...EMPTY, kind: 'register' } : undefined);
+  // The country has named its official list already: nobody types the address anew for each institution.
+  const list = useCountry(register ? desk.country : null).data?.country.list;
+  const fresh = useSourceFields(register ? { ...EMPTY, kind: 'register', ...(list?.url && !desk.sources.some((s) => s.url === list.url) && { url: list.url, title: list.name }) } : undefined);
 
   const [tried, setTried] = useState(false);
   const [left, setLeft] = useState<ReadonlySet<string>>(new Set());

@@ -4,9 +4,9 @@
 /** How far the clock of this device is from the server's: told by every answer (client/api.ts). A phone set a day wrong must not count the days left wrong. */
 let off = 0;
 export const setClock = (ms: number) => void (off = Math.abs(ms) > 60_000 ? ms : 0);
-export const moment = () => new Date(Date.now() + off);
+export const serverNow = () => new Date(Date.now() + off);
 
-export const tashkentToday = (now = moment()) => new Date(now.getTime() + 5 * 3600_000).toISOString().slice(0, 10);
+export const tashkentToday = (now = serverNow()) => new Date(now.getTime() + 5 * 3600_000).toISOString().slice(0, 10);
 /** The day in Tashkent of a server timestamp. */
 export const dayOf = (at: string) => tashkentToday(new Date(`${at.replace(' ', 'T')}Z`));
 
@@ -27,7 +27,7 @@ export function addMonths(day: string, n: number) {
 }
 const zones = new Map<string, Intl.DateTimeFormat>();
 /** Today in a time zone ('Asia/Seoul'): there a closing day ends. A zone nobody knows counts as Tashkent. */
-export function todayIn(zone: string, now = moment()) {
+export function todayIn(zone: string, now = serverNow()) {
   try {
     if (!zones.has(zone)) zones.set(zone, new Intl.DateTimeFormat('en-CA', { timeZone: zone, year: 'numeric', month: '2-digit', day: '2-digit' }));
     return zones.get(zone)!.format(now);

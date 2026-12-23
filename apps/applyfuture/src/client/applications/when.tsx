@@ -1,5 +1,5 @@
 // The day that matters to an application now, in the same words in the list and on its own page.
-import { daysBetween, tashkentToday } from '../../shared/dates';
+import { daysBetween, serverNow, tashkentToday } from '../../shared/dates';
 import { isMissed } from '../../shared/next';
 import type { AppDetail, AppRow } from '../../shared/types';
 import { useFmt } from '../context';
@@ -26,7 +26,7 @@ const HOUR = 3600_000;
 /** A server moment in milliseconds. */
 export const msOf = (at: string) => Date.parse(`${at.replace(' ', 'T')}Z`);
 /** Nobody knows how long an interview takes: for three hours after its start it may still be going on. */
-export const isOver = (a: Pick<AppRow, 'interview_at'>) => !!a.interview_at && msOf(a.interview_at) + 3 * HOUR < Date.now();
+export const isOver = (a: Pick<AppRow, 'interview_at'>) => !!a.interview_at && msOf(a.interview_at) + 3 * HOUR < +serverNow();
 /** The university had it before it came back: our own last day means nothing any more. */
 export const wasSent = (a: Pick<AppRow, 'line'>) => a.line.some((s) => s.key === 'sent' && s.state === 'done');
 /** They have submitted it themselves: from then on it is between them and the university, and they write down here what comes of it. */
@@ -72,7 +72,7 @@ export function useWhen() {
         if (!a.interview_at) return say(null, 'd_interview_was', { none: 'd_interview_none' });
         const at = msOf(a.interview_at);
         const day = tashkentToday(new Date(at));
-        const min = Math.ceil((at - Date.now()) / 60_000);
+        const min = Math.ceil((at - +serverNow()) / 60_000);
         const short = f.moment(a.interview_at);
         if (isOver(a)) return { day, text: t('d_interview_was', { day: short }), short, left: f.until(day), tone: '' };
         const left = min <= 0 ? t('now') : day > today ? f.until(day) : min < 60 ? t('minutes_left', { n: min }) : t('hours_left', { n: Math.floor(min / 60) });

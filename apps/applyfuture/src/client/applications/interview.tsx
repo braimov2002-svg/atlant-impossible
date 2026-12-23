@@ -1,5 +1,5 @@
 // The interview: when, where, how to get there and how to prepare.
-import { daysBetween, tashkentToday } from '../../shared/dates';
+import { daysBetween, serverNow, tashkentToday } from '../../shared/dates';
 import { give } from '../files';
 import type { AppDetail } from '../../shared/types';
 import { useFmt, useT } from '../context';
@@ -47,7 +47,7 @@ export function Interview(frame: Frame) {
   const moment = f.moment(a.interview_at);
   // «bugun, 10:00» and «ertaga, 10:00» are nearer than any date.
   const when = daysBetween(tashkentToday(), day) > 1 ? moment : `${f.until(day)}, ${moment.split(', ').at(-1)}`;
-  const ahead = at > Date.now();
+  const ahead = at > +serverNow();
   const link = isLink(a.interview_place);
   const add = () => give(new Blob([calendarOf(a, t('interview_event', { uni: a.university.name }))], { type: 'text/calendar;charset=utf-8' }), `${a.university.slug}.ics`);
   return (

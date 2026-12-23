@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { tashkentToday } from '../../shared/dates';
+import { serverNow, tashkentToday } from '../../shared/dates';
 import { isMissed } from '../../shared/next';
 import type { AppDetail } from '../../shared/types';
 import { ApiError } from '../api';
@@ -148,7 +148,7 @@ function One({ a, reload }: { a: AppDetail; reload: () => Promise<void> }) {
           <Papers a={a} acts={acts} />
         </>
       )}
-      {a.status === 'interview' && a.interview_at && msOf(a.interview_at) > Date.now() && <Prepare a={a} />}
+      {a.status === 'interview' && a.interview_at && msOf(a.interview_at) > +serverNow() && <Prepare a={a} />}
       {!open && a.turn !== 'nobody' && <OwedPapers a={a} acts={acts} />}
       {a.turn !== 'nobody' && a.shut !== 'gone' && <OthersSend items={a.items.filter((i) => i.direct)} ask={ask} />}
       {a.status === 'enrolled' && <Afterwards a={a} />}

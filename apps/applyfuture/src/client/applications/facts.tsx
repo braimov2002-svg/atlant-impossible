@@ -28,12 +28,13 @@ export function About({ a }: { a: AppDetail }) {
   const say = useSay();
   const rates = useHead().data?.rates ?? {};
   const [editing, setEditing] = useState(false);
+  const unknown = <span className="ap-unknown">{t('unknown')}</span>;
   const { fees } = a.full_program;
   const year = yearlyUsd(a.full_program, rates);
   /** As the page of the university has it, then in dollars, and the day somebody last looked. */
   const price = (kind: Fee['kind'], usd: string | false | null) => {
     const x = fees.find((y) => y.kind === kind);
-    if (!x) return t('unknown');
+    if (!x) return unknown;
     const known = x.min !== null;
     return (
       <span className="ap-price">
@@ -50,8 +51,8 @@ export function About({ a }: { a: AppDetail }) {
       <Facts items={[
         [t('f_program'), f.text(a.program.name)],
         [t('f_major'), a.major],
-        [t('f_start'), f.term(a.term) || t('unknown')],
-        [t('f_close'), (canEdit(a) || a.marks.includes('sent')) && !wasSent(a) && !a.shut && (a.close_on ? t(a.close_sure ? 'until' : 'until_about', { day: f.day(a.close_on) }) : t('unknown'))],
+        [t('f_start'), f.term(a.term) || unknown],
+        [t('f_close'), (canEdit(a) || a.marks.includes('sent')) && !wasSent(a) && !a.shut && (a.close_on ? t(a.close_sure ? 'until' : 'until_about', { day: f.day(a.close_on) }) : unknown)],
         [t('f_tuition'), price('tuition', year && year.max > 0 && say.price(year))],
         [t('f_fee'), price('application', !!once && f.usd(once))],
         [t('f_note'), a.student_note && <span className="ap-note">{a.student_note}</span>],

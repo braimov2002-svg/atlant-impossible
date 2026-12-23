@@ -116,7 +116,7 @@ function Table({ list }: { list: StudentRow[] }) {
   const f = useFmt();
   const keeper = useKeeper();
   return (
-    <table className="table pp-table">
+    <table className="table pp-table" aria-label={t('students')}>
       <thead>
         <tr>
           <th>{t('student')}</th><th className="pp-room">{t('phone')}</th><th>{t('profile')}</th><th>{t('apps')}</th><th>{t('keeper')}</th><th className="pp-room">{t('seen')}</th>

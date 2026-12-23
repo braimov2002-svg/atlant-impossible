@@ -19,7 +19,7 @@ export function Results({ months }: { months: Dashboard['results'] }) {
   const name = ({ month }: { month: string }) => `${monthNames(lang)[Number(month.slice(5)) - 1]}${month.startsWith(year) ? '' : ` ${month.slice(0, 4)}`}`;
   return (
     <Section title={t('results')}>
-      <table className="table dk-results">
+      <table className="table dk-results" aria-label={t('results')}>
         <thead><tr><th scope="col">{t('month')}</th>{KEYS.map((k) => <th key={k} scope="col">{t(`res_${k}`)}</th>)}</tr></thead>
         <tbody>
           {rows.map((m) => (

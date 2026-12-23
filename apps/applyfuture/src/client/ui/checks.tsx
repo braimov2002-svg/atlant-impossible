@@ -5,12 +5,18 @@ import type { ReactNode } from 'react';
 import type { Fact, Proof, Source, University } from '../../shared/catalog';
 import type { Check, Group, Judged, State } from '../../shared/judge';
 import type { Question } from '../../shared/profile';
+import { useFmt } from '../context';
 import { askFor, named, useSay } from '../say';
 import { Link } from '../router';
 import type { IconName } from './icons';
 import { Btn, Fold, Icon } from './kit';
 
 const LETTER: Record<Group, ReactNode> = { a: 'A', b: 'B', c: 'C', no: <Icon name="minus" size={16} /> };
+/** How many programmes stand at a letter. A new number comes in from below: that is how one sees which of them an answer has moved. */
+export function GroupCount({ n, className }: { /** Left out while it is being counted. */ n: number | undefined; className: string }) {
+  const f = useFmt();
+  return <span className={`letter-n ${className}`}>{n === undefined ? <span className="skeleton" /> : <span key={n}>{f.num(n)}</span>}</span>;
+}
 /** The letter of the group on its colour. The words always stand beside it. */
 export const GroupLetter = ({ group, big }: { group: Group; big?: boolean }) => <span className={`letter ${group}${big ? ' big' : ''}`} aria-hidden="true">{LETTER[group]}</span>;
 /** "A You can apply now", "B Through an interview", "C 2 steps left" */

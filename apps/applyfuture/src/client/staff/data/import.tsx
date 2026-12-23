@@ -8,6 +8,7 @@ import { useAction, useGet } from '../../data';
 import { useDrop } from '../../papers/drop';
 import { Link } from '../../router';
 import { Banner, Btn, CopyBtn, ErrorLine, Facts, Flag, Fold, Icon, IconBtn, Page, Tag, Tick } from '../../ui/kit';
+import { spoken } from '../../ui/spoken';
 import { Tile } from '../../ui/tile';
 import { hostOf, useWords } from './facts';
 import { readFile, sizeOf, wrongOf, type FileRead, type Wrong } from './institution/file';
@@ -71,7 +72,7 @@ export default function Import() {
     <Btn kind={label === 'im_choose' ? 'main' : 'line'} icon="folder-simple" disabled={busy} onClick={() => input.current!.click()}>{t(label)}</Btn>
   );
   return (
-    <Page title={t('im_title')} back="/staff/data" lead={t('im_lead')} width="narrow">
+    <Page title={t('im_title')} back="/staff/data" lead={t('im_lead')}>
       <input
         ref={input} type="file" accept=".json,application/json" multiple hidden
         onChange={(e) => {
@@ -114,8 +115,8 @@ function OneFile({ file: { name, read, done, error }, problems, busy, alone, onL
         {read.kind === 'institution' ? <Tile word={String(place!.slug ?? name)} size={48} /> : <Icon name={read.kind ? 'globe' : 'file-text'} size={32} />}
         <div className="stack g4">
           <h2 className="h3">{title || name}</h2>
-          {place?.name_local && <p lang="und">{place.name_local as string}</p>}
-          {place && country && <p className="di-where"><Flag country={country} />{[place.city, f.country(country)].filter(Boolean).join(', ')}{!!place.demo && <Tag tone="warn">DEMO</Tag>}</p>}
+          {place?.name_local && <p lang={spoken(place.country as string)}>{place.name_local as string}</p>}
+          {place && country && <p className="di-where"><Flag country={country} />{[place.city, f.country(country)].filter(Boolean).join(', ')}{!!place.demo && <Tag>DEMO</Tag>}</p>}
           {title && <p className="small muted">{name}</p>}
         </div>
         {!busy && !done && <IconBtn icon="x" label={t('im_leave_out', { x: name })} onClick={onLeave} />}

@@ -79,3 +79,4 @@ html:has(.of-dock.on) { scroll-padding-bottom: calc(var(--bar) + env(safe-area-i
 .of-how p > b { padding: 1px 4px; margin-inline: -1px; border-radius: 4px; background: var(--tint); font-weight: 600; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 .of-value { display: flex; align-items: center; gap: 4px; max-width: 100%; padding-left: 12px; border-radius: var(--r); background: var(--tint); }
 .of-value > code { min-width: 0; padding-block: 8px; font: 500 0.9375rem/1.4 ui-monospace, 'SF Mono', Menlo, Consolas, monospace; overflow-wrap: anywhere; user-select: all; }
+@media (pointer: coarse) { .of-foot { row-gap: 0; padding-block: 6px; } .of-foot a { display: inline-block; padding-block: 11px; } }

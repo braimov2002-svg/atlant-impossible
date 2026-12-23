@@ -46,7 +46,7 @@ export default function CountryPage({ params }: PageProps) {
     <Page
       title={country ? f.text(country.name) : f.country(code)} back="/staff/data"
       lead={country && <span className="dl-about"><Flag country={code} />{t('dl_wave', { n: country.wave })}, {country.currency}, {country.zone.replaceAll('_', ' ')}</span>}
-      actions={wide || !admin ? (
+      actions={wide ? (
         <><Btn kind="line" size="s" icon="clipboard-text" to={log}>{t('dl_log')}</Btn>{admin && <Btn kind="line" size="s" icon="pencil-simple" disabled={!country || !all} onClick={() => setEditing(true)}>{t('edit')}</Btn>}</>
       ) : (
         <Menu label={t('more_actions')} items={[{ label: t('dl_log'), icon: 'clipboard-text', run: () => void go(log) }, ...(country && all ? [{ label: t('edit'), icon: 'pencil-simple' as const, run: () => setEditing(true) }] : [])]} />
@@ -221,12 +221,12 @@ function Places({ list, country }: { list: DataPlace[]; country: DataCountry }) 
         <Empty icon="magnifying-glass" title={t('dl_not_found')} action={<Btn kind="line" size="s" onClick={() => setQuery({ q: null, show: null })}>{t('show_all')}</Btn>} />
       ) : table ? (
         <div className="dl-table">
-          <table className="table">
+          <table className="table" aria-label={t('dl_places')}>
             <thead><tr><th>{t('institutions')}</th><th>{t('f_state')}</th><th className="right">{t('all_programs')}</th><th className="right">{t('s_confirmed')}</th><th className="dl-lack dl-room">{t('dl_h_oldest')}</th><th className="dl-lack">{t('dl_h_todo')}</th></tr></thead>
             <tbody>
               {part.map((x) => (
                 <tr key={x.id} onClick={press(`/staff/data/u/${x.id}`)}>
-                  <td><Link className="dl-name" to={`/staff/data/u/${x.id}`}>{x.name}</Link><span className="dl-under">{x.city}{x.demo && <> <Tag tone="warn">DEMO</Tag></>}</span></td>
+                  <td><Link className="dl-name" to={`/staff/data/u/${x.id}`}>{x.name}</Link><span className="dl-under">{x.city}{x.demo && <> <Tag>DEMO</Tag></>}</span></td>
                   <td><PlaceMark state={stateOf(x, open)} /></td>
                   <td className="right">{f.num(x.programs)}</td>
                   <td className="right">{f.num(x.confirmed)}</td>
@@ -242,7 +242,7 @@ function Places({ list, country }: { list: DataPlace[]; country: DataCountry }) 
           {part.map((x) => (
             <Row
               key={x.id} to={`/staff/data/u/${x.id}`} title={<span className="dl-title"><span>{x.name}</span><PlaceMark state={stateOf(x, open)} /></span>}
-              sub={<>{line([x.city, x.programs > 0 && t('dl_programs_n', { n: x.programs, m: x.confirmed })])}{x.demo && <> <Tag tone="warn">DEMO</Tag></>}</>}
+              sub={<>{line([x.city, x.programs > 0 && t('dl_programs_n', { n: x.programs, m: x.confirmed })])}{x.demo && <> <Tag>DEMO</Tag></>}</>}
             >
               {todoOf(x, open, words).length > 0 && <span className="row-sub">{t('dl_h_todo')}: {todoOf(x, open, words).join(', ')}</span>}
             </Row>
@@ -273,6 +273,7 @@ function Visa() {
     <div className="stack g24">
       {groups.length ? (
         <>
+          <h2 className="sr">{t('all_country_visa_rules')}</h2>
           <p className="muted">{t('dl_visa_text')}</p>
           {add}
           {groups.map((g) => {

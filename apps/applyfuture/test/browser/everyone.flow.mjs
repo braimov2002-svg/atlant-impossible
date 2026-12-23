@@ -54,7 +54,9 @@ function stumbles({ touch, letters }) {
     const range = document.createRange();
     range.selectNodeContents(n);
     const at = home(e);
-    return [...range.getClientRects()].filter((r) => r.width > 1).map((r) => {
+    // A line that ends in dots ends where its box does.
+    const dots = style(e).textOverflow === 'ellipsis' ? e.getBoundingClientRect() : null;
+    return [...range.getClientRects()].filter((r) => r.width > 1).map((r) => (dots ? new DOMRect(r.left, r.top, Math.min(r.right, dots.right) - r.left, r.height) : r)).map((r) => {
       if (!scrolls(at) && (r.left < -1 || r.right > innerWidth + 1)) say('outside the screen', e, n.data);
       for (let x = e; x !== at; x = x.parentElement) {
         const s = style(x);

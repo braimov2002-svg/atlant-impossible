@@ -166,6 +166,7 @@ section + section > .dk-kind { padding-top: 30px; }
 .dk-whose > .dk-walk { margin-right: -12px; }
 .dk-whose > .route { flex: 1 0 100%; }
 .dk-whose .route li.bad { --c: var(--bad-mark); }
+.dk-check:focus { outline: 0; }
 .dk-check { display: flex; flex-direction: column; gap: 18px; }
 .dk-against { display: grid; gap: 18px; grid-template-columns: minmax(0, 1fr); align-content: start; }
 .dk-against > h2 { outline: 0; }
@@ -206,7 +207,7 @@ section + section > .dk-kind { padding-top: 30px; }
 
 /* --- the dashboard --------------------------------------------------------- */
 .dk-today { display: grid; gap: 40px; grid-template-columns: minmax(0, 1fr); }
-.dk-answer { display: grid; justify-items: start; gap: 14px; padding: clamp(22px, 5vw, 44px); }
+.dk-answer { display: grid; justify-items: start; gap: 14px; }
 .dk-answer .btn { margin-top: 10px; }
 .dk-more { margin-left: -16px; }
 li.dk-more { margin-left: 0; padding-left: 23px; }

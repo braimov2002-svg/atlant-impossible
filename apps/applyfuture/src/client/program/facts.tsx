@@ -8,13 +8,9 @@ import { Link } from '../router';
 import { useSay } from '../say';
 import { Origin } from '../ui/checks';
 import { Facts, Flag, Fold, Icon, Skeleton, Tag } from '../ui/kit';
+import { spoken, Spoken } from '../ui/spoken';
 import { Tile } from '../ui/tile';
 import { Part, useNarrow } from './part';
-
-/** The language of a country, in which its own words are read aloud. */
-const spoken = (country: string) => new Intl.Locale(`und-${country}`).maximize().language;
-/** Every second piece of a title split by it is in letters of another kind than ours: "tuition (등록금 및 장학금)". */
-const OTHER_LETTERS = /((?:[^\p{sc=Latin}\p{sc=Cyrillic}\p{sc=Common}]\p{sc=Common}*)*[^\p{sc=Latin}\p{sc=Cyrillic}\p{sc=Common}])/u;
 
 /** "Private college" */
 function useKind() {
@@ -164,7 +160,7 @@ export function Sources({ u, proofs, today, children }: { u: University; proofs:
             <ul className="pg-sources">
               {used.map((s) => (
                 <li key={s.url}>
-                  <a className="link" href={s.url} target="_blank" rel="noreferrer">{(s.title || new URL(s.url).hostname).split(OTHER_LETTERS).map((x, i) => (i % 2 ? <span key={i} lang={spoken(u.country)}>{x}</span> : x))}{'\u2060'}<Icon name="arrow-up-right" size={16} /></a>
+                  <a className="link" href={s.url} target="_blank" rel="noreferrer">{<Spoken text={s.title || new URL(s.url).hostname} country={u.country} />}{'\u2060'}<Icon name="arrow-up-right" size={16} /></a>
                   <span className="small muted">{f.upper([say.t(s.kind === 'official' ? 'source' : s.kind === 'other' ? 'other_page' : s.kind), s.at && say.t('checked', { day: f.day(s.at) })].filter(Boolean).join(', '))}</span>
                 </li>
               ))}

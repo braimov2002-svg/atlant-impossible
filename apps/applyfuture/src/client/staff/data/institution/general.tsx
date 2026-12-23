@@ -1,6 +1,6 @@
 // What an institution is: its names, its place, a few plain facts. And what is done with all of it at once:
 // its file, its log, deleting it. (Publishing and hiding stand at the top of the page, in head.tsx.)
-import { useRef, useState, type ReactNode } from 'react';
+import { Fragment, useRef, useState, type ReactNode } from 'react';
 import { flushSync } from 'react-dom';
 import { cleanInstitution, type FactRow, type Raw } from '../../../../shared/facts';
 import type { DataInstitution } from '../../../../shared/types';
@@ -8,6 +8,7 @@ import { api, ApiError } from '../../../api';
 import { useAction } from '../../../data';
 import { Sheet, toast, useUnsaved } from '../../../ui/float';
 import { Banner, Btn, ErrorLine, Facts, Input, Section, stopAtWrong } from '../../../ui/kit';
+import { spoken } from '../../../ui/spoken';
 import { Cell, ChangeList, fieldsFor, hostOf, useDesk, type Control } from '../facts';
 import { settle, usePublishing } from './publish';
 
@@ -24,10 +25,10 @@ export function General() {
       <Section title={t('i_about')} action={<Btn kind="line" size="s" icon="pencil-simple" onClick={() => setEditing(true)}>{t('edit')}</Btn>}>
         <Facts
           items={[
-            line('name', place.name), line('name_local', place.name_local && <span lang="und">{place.name_local}</span>), line('city', place.city),
+            line('name', place.name), line('name_local', place.name_local && <span lang={spoken(place.country)}>{place.name_local}</span>), line('city', place.city),
             line('type', option('institutions', 'type', place.type)), line('kind', place.kind ? option('institutions', 'kind', place.kind) : t('unknown')),
             line('website', link(x.website)), line('qs_rank', x.qs_rank && (x.qs_url ? link(x.qs_url, f.num(x.qs_rank)) : f.num(x.qs_rank))),
-            line('aliases', place.aliases.join(', ')), line('about', x.about && f.text(x.about)), line('submit', option('institutions', 'submit', x.submit)),
+            line('aliases', place.aliases.map((x, i) => <Fragment key={x}>{i > 0 && ', '}<span lang={/\p{sc=Cyrillic}/u.test(x) ? 'ru' : /\p{sc=Latin}/u.test(x) ? undefined : spoken(place.country)}>{x}</span></Fragment>)), line('about', x.about && f.text(x.about)), line('submit', option('institutions', 'submit', x.submit)),
             line('slug', `/u/${place.slug}`), [t('i_published_at'), x.published_at && f.day(x.published_at)],
           ]}
         />

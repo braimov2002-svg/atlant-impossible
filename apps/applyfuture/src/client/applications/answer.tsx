@@ -131,7 +131,7 @@ function Working({ fixed, acts, ...frame }: Frame & { fixed: boolean; acts: Acts
             <Btn size="l" onClick={acts.look}>{t('see_papers')}</Btn>
             <Btn size="l" kind="line" icon="paper-plane-tilt" onClick={acts.send}>{t('resend')}</Btn>
           </>
-        ) : <Btn size="l" className="ap-send" icon="paper-plane-tilt" onClick={acts.send}>{t(back ? 'resend' : 'send_btn')}</Btn>}
+        ) : <Btn size="l" icon="paper-plane-tilt" onClick={acts.send}>{t(back ? 'resend' : 'send_btn')}</Btn>}
         <Already {...frame} />
       </div>
     </Panel>

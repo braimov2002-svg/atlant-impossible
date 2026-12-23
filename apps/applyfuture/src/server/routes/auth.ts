@@ -226,7 +226,11 @@ app.post('/me', signedIn, async (c) => {
   return c.json({ ok: true });
 });
 
-app.get('/export', signedIn, studentOnly, async (c) => c.json(await exportOf(c.env, c.get('user'))));
+app.get('/export', signedIn, studentOnly, async (c) => {
+  const me = c.get('user');
+  await limit(c.env.DB, `export:${me.id}`, 10, 60);
+  return c.json(await exportOf(c.env, me));
+});
 
 app.post('/delete', signedIn, studentOnly, async (c) => {
   const me = c.get('user');

@@ -93,6 +93,14 @@ describe('each field, whatever comes in it', () => {
   });
 });
 
+it('signs nobody sees, that come along when something is copied from a page, are left behind: the name is found and the link leads there', () => {
+  for (const sign of ['\u200b', '\ufeff', '\u00ad', '\u200e', '\u202e']) {
+    const { name, website, city } = cleanInstitution({ ...PLACE, name: `Sang${sign}myung${sign}`, website: `https://nasty.example/${sign}`, city: `${sign}Seoul` }).row;
+    expect({ name, website, city }, JSON.stringify(sign)).toEqual({ name: 'Sangmyung', website: 'https://nasty.example/', city: 'Seoul' });
+    expect(cleanFact('tuition_fees', { ...GOOD.tuition_fees, quote: `3,100,000${sign}\nKRW` }).row.quote).toBe('3,100,000\nKRW');
+  }
+});
+
 describe('at the door of the desk', () => {
   let id: number, guide: number, program: number;
   beforeAll(async () => {

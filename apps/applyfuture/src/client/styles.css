@@ -404,6 +404,8 @@ dialog.sheet > .toasts { top: calc(12px + env(safe-area-inset-top)); bottom: aut
 .page-head { position: sticky; z-index: 20; top: 0; display: flex; align-items: center; gap: 4px; min-height: var(--head); margin-inline: calc(var(--gap) * -1); padding: calc(6px + env(safe-area-inset-top)) calc(var(--gap) - 8px) 6px var(--gap); background: var(--paper); }
 .page-head h1 { flex: 1; min-width: 0; font: 700 1.375rem/1.22 var(--text); letter-spacing: -0.02em; }
 .page-head .back { margin-left: -12px; }
+/* The words of a button beside a title say enough: without its picture “Applications” has room for all its letters. */
+@media (max-width: 389px) { .page-head .btn { padding-inline: 12px; } .page-head .btn .icon { display: none; } }
 /* It stays on top while the page moves: a long name must not take half the phone. */
 @media (max-width: 1023px) { .page-head h1 { display: -webkit-box; margin-block: -2px; padding-block: 2px; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; } }
 .page-lead { color: var(--muted); max-width: 62ch; }

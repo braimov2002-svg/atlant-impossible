@@ -93,6 +93,14 @@ export default {
     await g.press('Clear');
     await rows(g, 30);
     t.check(!param(g, 'q'), g.page.url());
+    // A filter out of an address may be a word without a place to break: the page must not grow wider than the screen for it.
+    const word = 'Seongnam'.repeat(12);
+    await g.open(`/study?city=${word}`);
+    await g.sees(`Without “${word}”`);
+    // Two slashes are a slip in an address: the page is there, and so are its filters.
+    await g.open('//study?q=Baekdu');
+    await g.press('Clear');
+    await rows(g, 30);
   },
 
   'the answers of a visitor put a letter on every programme; a link is opened with other answers': async (t) => {

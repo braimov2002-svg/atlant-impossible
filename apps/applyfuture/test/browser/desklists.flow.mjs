@@ -400,6 +400,10 @@ export default {
     await a.page.keyboard.press('Escape');
     await dialog(a).waitFor({ state: 'detached' });
     await s.api('DELETE', `/requests/${id}`);
+    // No code of a country in the address: nothing to add, and the page is there as ever.
+    await a.open('/staff/data?add=constructor');
+    await a.press('Add a country');
+    await dialog(a).waitFor();
   },
 
   'a catalog with nothing in it says what to do first, and a list that does not load can be asked for again': async (t) => {

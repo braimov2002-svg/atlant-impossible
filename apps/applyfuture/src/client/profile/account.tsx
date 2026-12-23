@@ -78,7 +78,8 @@ export function DeleteSheet({ onClose }: { onClose: () => void }) {
   const me = useMe();
   const t = useT(settings);
   const e = useT(errors);
-  const apps = useGet<{ applications: AppRow[] }>('/applications');
+  // Whoever has not agreed to the terms (pages/welcome.tsx) is told nothing of them any more.
+  const apps = useGet<{ applications: AppRow[] }>(me.consent ? '/applications' : null);
   const [typed, setTyped] = useState('');
   const [looked, setLooked] = useState(false);
   const { busy, error, run } = useAction();

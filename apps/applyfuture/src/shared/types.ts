@@ -512,7 +512,7 @@ export interface AppDetail extends AppRow {
 export interface Export {
   profile: Profile;
   documents: { id: number; name: string }[];
-  applications: { steps: { status: Status | null; note: string }[] }[];
+  applications: { id: number; papers: { key: string; document_id: number; replaced_at: string | null }[]; steps: { status: Status | null; note: string }[] }[];
   letters: Omit<Letter, 'suggested' | 'handled'>[];
   notifications: { title: string; text: string }[];
   [part: string]: unknown;

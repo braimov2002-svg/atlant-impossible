@@ -680,7 +680,8 @@ describe('deleting the account', () => {
   });
 
   it('without a password the address is typed instead', async () => {
-    const { id, c } = await person({ email: 'googledan@example.com' });
+    // Through Google for the first time, and does not agree to the terms: they can leave all the same.
+    const { id, c } = await person({ email: 'googledan@example.com', consent: false });
     await sql('UPDATE users SET pass_hash = NULL, pass_salt = NULL WHERE id = ?', id);
     for (const b of [{}, { confirm: 'boshqa@example.com' }, { password: PASSWORD }]) expect(await c('POST', '/auth/delete', b)).toEqual(no(400, 'bad_confirm'));
     expect(await c('POST', '/auth/delete', { confirm: ' Googledan@example.com' })).toEqual(OK);

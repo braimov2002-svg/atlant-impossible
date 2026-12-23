@@ -228,6 +228,29 @@ export default {
     t.check(user.consent && user.lang === 'ru' && user.name === 'Nodira Rahimova-Aliyeva', `not kept: ${JSON.stringify(user)}`);
   },
 
+  'whoever does not agree to the terms can delete the account instead': async (t) => {
+    t.allow(/^400 POST \/api\/auth\/delete/);
+    const s = await t.student({ profile: true });
+    // The texts have changed since they signed up.
+    await s.page.route('**/api/auth/state', async (route) => {
+      const res = await route.fetch();
+      const { user, ...state } = await res.json();
+      await route.fulfill({ response: res, json: { ...state, user: user && { ...user, consent: false } } });
+    });
+    await s.open('/docs');
+    await s.at(/^\/welcome/);
+    await s.sees('Rozi emasmisiz?');
+    await s.press('Hisobni o‘chirish');
+    await s.type('Tasdiqlash uchun parolingizni yozing', 'boshqa-parol');
+    await s.press('Butunlay o‘chirish');
+    await s.sees('Hozirgi parol noto‘g‘ri.');
+    await s.type('Tasdiqlash uchun parolingizni yozing', t.PASSWORD);
+    await s.press('Butunlay o‘chirish');
+    await s.sees('Hisobingiz o‘chirildi');
+    await s.at('/');
+    t.check(!(await s.api('POST', '/auth/login', { email: s.email, password: t.PASSWORD }).then(() => true, () => false)), 'the account is still there');
+  },
+
   'answers given before signing up go into the profile': async (t) => {
     const g = await t.guest();
     await g.open('/login');

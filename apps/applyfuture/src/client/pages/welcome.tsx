@@ -5,6 +5,7 @@ import { api } from '../api';
 import { nextOf } from '../app';
 import { useApp, useMe, useT } from '../context';
 import { account } from '../i18n/account';
+import { DeleteSheet } from '../profile/account';
 import { go, useRoute } from '../router';
 import { Btn, Choice, ErrorLine, Input } from '../ui/kit';
 
@@ -18,6 +19,7 @@ export default function Welcome() {
   const next = nextOf(query);
   const [name, setName] = useState(me.name);
   const [consent, setConsent] = useState(false);
+  const [leaves, setLeaves] = useState(false);
   const f = useForm({ name: !name.trim() && 'required:name', consent: !consent && 'consent' }, async () => {
     // The app keeps the language of people who have not agreed to itself.
     await api('POST', '/auth/me', { lang });
@@ -37,6 +39,9 @@ export default function Welcome() {
         <Btn type="submit" size="l" full busy={f.busy}>{t('next')}</Btn>
       </form>
       <p>{t('wel_as', { email: me.email })} <button type="button" className="link ac-link" onClick={() => void signOut()}>{t('sign_out')}</button></p>
+      {/* The settings are closed to them, and our text says that they can erase everything at any time. */}
+      {me.role === 'student' && <p>{t('wel_no')} <button type="button" className="link ac-link" onClick={() => setLeaves(true)}>{t('wel_delete')}</button></p>}
+      {leaves && <DeleteSheet onClose={() => setLeaves(false)} />}
     </Frame>
   );
 }

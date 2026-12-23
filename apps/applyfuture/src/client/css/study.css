@@ -118,7 +118,7 @@
 .rs-active > .split { min-height: 44px; }
 .rs-active > .split > span { white-space: nowrap; }
 .rs-active > .split > .cluster { --g: 0px; margin: 0 -12px 0 auto; justify-content: flex-end; }
-.rs-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.rs-chips { display: flex; flex-wrap: wrap; gap: 8px; overflow-wrap: anywhere; }
 .rs-chip { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 12px 6px 14px; border: 1px solid var(--edge); border-radius: 22px; background: var(--card); font-size: 0.9375rem; font-weight: 600; line-height: 1.25; text-align: left; }
 .rs-chip > .icon { flex: none; color: var(--muted); }
 /* On a phone they stand in one line that runs off the edge: the list below matters more. */
@@ -130,7 +130,7 @@
 @media (hover: hover) { .rs-chip:hover { background: var(--tint); } .rs-chip:hover > .icon { color: var(--ink); } }
 
 /* --- what would open more */
-.rs-ways > li { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 14px; min-height: 64px; padding: 12px 0; }
+.rs-ways > li { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 14px; min-height: 64px; padding: 12px 0; overflow-wrap: anywhere; }
 /* A long button goes below its text on a small phone. */
 .rs-ways > li > div { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
 .rs-ways > li + li { border-top: 1px solid var(--line); }

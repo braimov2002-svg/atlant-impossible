@@ -346,7 +346,7 @@ export function App() {
     body = <Guarded key={mine.path.startsWith('/staff/queue') ? 'queue' : path}><Suspense fallback={<div className="page"><Skeleton lines={5} /></div>}><View params={mine.params} /></Suspense></Guarded>;
   } else if (!user && found.length) body = <Go to={`/login?next=${encodeURIComponent(full)}`} />;
   else if (user && found.length) body = <Go to={path === '/login' || path === '/register' ? nextOf(query, homeOf(user.role)) : homeOf(user.role)} />;
-  else body = <Page title={t('page_missing')}><Empty icon="map-pin" title={t('page_missing')} action={<Btn to={role ? homeOf(role) : '/'}>{t('go_home')}</Btn>}>{t('page_missing_hint')}</Empty></Page>;
+  else body = <Page title={t('page_missing')}><Empty icon="map-pin" title={t('page_missing_hint')} action={<Btn to={role ? homeOf(role) : '/'}>{t('go_home')}</Btn>} /></Page>;
 
   return (
     <Ctx.Provider value={ctx}>

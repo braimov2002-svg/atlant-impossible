@@ -82,8 +82,8 @@ export default {
     await answer(g, 'education', 'School');
     await answer(g, 'education', 'Yes, I have finished');
     await fill(g, 'Which year did you finish?', `${LEFT_SCHOOL}`);
-    await fill(g, 'Average grade at school', '4,6');
-    await g.sees(/^As a percentage this is 90%/);
+    await fill(g, 'Average mark at school', '4,6');
+    await g.sees(/^That is 90%/);
 
     await onward(g, 1);
     await focused(g, '.an-form > h2');
@@ -98,7 +98,7 @@ export default {
     await g.press('Add a certificate');
     await g.page.getByLabel('Exam').selectOption('ielts');
     await fill(g, 'Score', '6.5');
-    await day(g, 'Date of the exam', new Date(Date.now() - 60 * 864e5).toISOString().slice(0, 10));
+    await day(g, 'Test date', new Date(Date.now() - 60 * 864e5).toISOString().slice(0, 10));
     await g.sees(/^Valid until /);
     await g.press('Save');
     await g.page.getByRole('dialog').waitFor({ state: 'detached' });
@@ -251,8 +251,8 @@ export default {
     // The certificate says itself what is still missing about it.
     await catalog(g, strict);
     await g.open('/study/answers?step=languages');
-    await g.press(/^IELTS 6\.5 ?Add the date of the exam/);
-    await day(g, 'Date of the exam', new Date(Date.now() - 60 * 864e5).toISOString().slice(0, 10));
+    await g.press(/^IELTS 6\.5 ?Add the test date/);
+    await day(g, 'Test date', new Date(Date.now() - 60 * 864e5).toISOString().slice(0, 10));
     await g.press('Save');
     await g.press(/^IELTS 6\.5 ?Add the scores for each part: \d+ programmes? asks? for them/);
     const sheet = g.page.getByRole('dialog');
@@ -289,10 +289,10 @@ export default {
     await focused(g, "[data-at='school.grade'] input"); // it does not stand in the way
     await keyboard.type('87');
     await keyboard.press('Enter');
-    await g.sees('This grade is outside the chosen scale.');
+    await g.sees('This mark is outside the chosen scale.');
     await focused(g, "[data-q='grade'] select");
     await keyboard.press('ArrowDown');
-    await g.sees(/^As a percentage this is 87%/);
+    await g.sees(/^That is 87%/);
     await keyboard.press('Enter');
     await focused(g, '.pf-next');
     await keyboard.press('Enter');
@@ -427,10 +427,10 @@ export default {
     await g.open('/study/answers?step=you');
     await g.sees('Where did you study before university?');
     t.check((await g.page.getByLabel('Which year will you finish?').inputValue()) === `${LEFT_SCHOOL + 1}`, 'the year of the university');
-    t.check(await g.page.getByLabel('Average grade at university').isVisible(), 'its average');
-    t.check(!(await g.page.getByLabel('Average grade at school').count()), 'for a master’s nobody asks for the average at school');
+    t.check(await g.page.getByLabel('Average mark at university').isVisible(), 'its average');
+    t.check(!(await g.page.getByLabel('Average mark at school').count()), 'for a master’s nobody asks for the average at school');
     // How they finished school is asked under it, and takes nothing away.
-    await question(g, 'education').getByText('As an extern, at home or online', { exact: true }).last().click();
+    await question(g, 'education').getByText('External, home or online schooling', { exact: true }).last().click();
     await g.sees('Saved on this device');
     const both = await guestSays(g);
     t.check(both.school.kind === 'extern' && both.uni.degree === 'bachelor', 'the school before the university');
@@ -440,7 +440,7 @@ export default {
     t.check((await guestSays(g)).uni.grade === 3.4, 'nothing should be gone');
     await question(g, 'education').getByText('Vocational college', { exact: true }).first().click();
     await g.page.getByRole('dialog').getByRole('button', { name: 'Delete' }).click();
-    await g.page.getByLabel('Average grade at school').waitFor();
+    await g.page.getByLabel('Average mark at school').waitFor();
     const { uni, school } = await guestSays(g);
     t.check(uni === null && school.kind === 'college' && school.finished === null, 'the last school is another one now, and nobody has said whether it is over');
   },

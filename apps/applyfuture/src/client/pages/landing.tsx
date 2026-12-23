@@ -256,7 +256,7 @@ function Way() {
   const t = useT(landing);
   return (
     <Part title={t('way')}>
-      <Steps label={t('way')} steps={(['papers', 'check', 'send', 'review', 'answer', 'place'] as const).map((k) => ({ title: t(`way_${k}`), text: t(`way_${k}_text`) }))} />
+      <Steps label={t('way')} steps={(['papers', 'check', 'submit', 'review', 'answer', 'place'] as const).map((k) => ({ title: t(`way_${k}`), text: t(`way_${k}_text`) }))} />
     </Part>
   );
 }

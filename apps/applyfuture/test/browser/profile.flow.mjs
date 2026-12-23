@@ -64,7 +64,7 @@ export default {
     await s.type('Ball', '6.5');
     await field(s, 'Ball').press('Enter');
     await s.press(/^IELTS 6\.5 ?Imtihon kunini yozing/);
-    await day(s, 'Imtihon topshirilgan kun', ago(60));
+    await day(s, 'Imtihon kuni', ago(60));
     await s.press('Saqlash');
     await s.press(/^IELTS 6\.5 ?\d{4}.yil \S+gacha amal qiladi/);
     await s.press('Yopish');
@@ -219,7 +219,7 @@ export default {
     await s.seesNot('Bu joyni to‘ldiring.'); // what has only just appeared is no mistake yet
     await s.type('Ball', '12');
     await s.press('Saqlash');
-    await s.sees('Bu testda bunday ball bo‘lmaydi.');
+    await s.sees('Bu imtihonda bunday ball bo‘lmaydi.');
     await s.type('Ball', '6');
     await field(s, 'Kun').fill('10');
     await s.press('Saqlash');
@@ -234,7 +234,7 @@ export default {
     await s.press('Saqlash');
     await s.press(/^IELTS 7\.0 ?Imtihon kunini yozing/);
     const [taken, ends] = [-200, 530].map((days) => new Date(Date.now() + days * 864e5).toISOString().slice(0, 10));
-    await day(s, 'Imtihon topshirilgan kun', taken);
+    await day(s, 'Imtihon kuni', taken);
     await s.press('Saqlash');
     await s.press(new RegExp(`^IELTS 7\\.0 ?${ends.slice(0, 4)}.yil ${Number(ends.slice(8))}.\\S+gacha amal qiladi`)); // two years, and not a day more
     await s.press('O‘chirish');

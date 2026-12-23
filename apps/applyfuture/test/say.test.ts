@@ -98,7 +98,7 @@ const WHYS: Record<Why, true> = {
 const KINDS: Record<StepKind, true> = {
   apply: true, papers: true, tell: true, certificate: true, learn: true, practise: true, letter: true, finish: true, foundation: true, grade: true, funds: true, work: true, ask_them: true, read: true, wait: true, next_round: true,
 };
-const broken = /[{}]|undefined|null|NaN|\bobject\b|Infinity|\.\.|(^|\s),|\s\s|^\s|\s$|: *\.$|\(\)|\b[a-z]_[a-z]+/;
+const broken = /[{}]|undefined|null|NaN|\bobject\b|Infinity|\.\.|(^|\s),|\s\s|^\s|\s$|: *\.$|\(\)|\s\)|\b[a-z]_[a-z]+/;
 
 describe('what the screens say', () => {
   it('has met every finding and every kind of step there is', () => {
@@ -114,8 +114,8 @@ describe('what the screens say', () => {
     const say = Object.fromEntries(Object.entries(makeSay('en')).map(([k, f]) => [k, typeof f === 'function' ? (...x: unknown[]) => plain((f as (...x: unknown[]) => unknown)(...x)) : f])) as Say;
     const of = (j: Judged, key: string) => j.checks.find((c) => c.key === key)!;
     it('whoever met it all is told so, and that the next one is to be waited for', () => {
-      expect(say.fits(BEFORE.all)).toEqual(['all requirements of September 2026 are met']);
-      expect(say.lacks(BEFORE.all)).toEqual(['the days and requirements of the next intake (not published yet)']);
+      expect(say.fits(BEFORE.all)).toEqual(['all requirements of the September 2026 intake are met']);
+      expect(say.lacks(BEFORE.all)).toEqual(['the dates and requirements of the next intake (not published yet)']);
       expect(say.acts(BEFORE.all, university()).map((a) => a.title)).toEqual(['Wait for the next intake']);
     });
     it('the rule itself is still told, with the intake it was for', () => {
@@ -128,11 +128,11 @@ describe('what the screens say', () => {
     });
     it('what was not enough then is named, and nobody is told that they met everything', () => {
       expect(say.fits(BEFORE.low)).toEqual([]);
-      expect(say.lacks(BEFORE.low)).toEqual(['IELTS 8.0', 'the days and requirements of the next intake (not published yet)']);
+      expect(say.lacks(BEFORE.low)).toEqual(['IELTS 8.0', 'the dates and requirements of the next intake (not published yet)']);
     });
     it('where the days are known already, one question to the university is enough', () => {
       expect(say.lacks(BEFORE.open)).toEqual(['the requirements (only known for September 2026)']);
-      expect(say.acts(BEFORE.open, university())[0].text).toBe('Find out whether the requirements of September 2026 still hold.');
+      expect(say.acts(BEFORE.open, university())[0].text).toBe('Find out whether the requirements of the September 2026 intake still hold.');
     });
     it('a fact of this intake that is merely old is called old, and not «not determined»', () => {
       expect(say.lacks(BEFORE.stale)).toEqual(['proof of language (out of date)']);

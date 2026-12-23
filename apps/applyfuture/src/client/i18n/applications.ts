@@ -66,7 +66,7 @@ export const applications = dict({
   replace_big: ['{n}\u00a0ta hujjatni almashtiring', 'Замените {n}\u00a0{n:документ|документа|документов}', 'Replace {n}\u00a0{n:document|documents}'],
   fields_big: ["Yana {n}\u00a0ta ma'lumot kerak", 'Осталось заполнить {n}\u00a0{n:поле|поля|полей}', '{n}\u00a0more {n:detail|details} needed'],
   correct_big: ["Profilda {n}\u00a0ta ma'lumotni tuzating", 'Исправьте {n}\u00a0{n:поле|поля|полей} в\u00a0профиле', 'Correct {n}\u00a0{n:detail|details} in your profile'],
-  ready_big: ['Hammasi tayyor', 'Всё готово', 'Everything is ready'],
+  ready_big: ['Hujjatlaringizning hammasi tayyor', 'Все документы готовы', 'Your documents are ready'],
   ready_text: ['Yuborsangiz, xodimimiz arizani tekshirib, universitetga topshiradi.', 'Отправьте заявку: наш сотрудник проверит её и передаст в университет.', 'Send it, and our staff will check the application and hand it over to the university.'],
   also_fields: ["Profilda ham {n}\u00a0ta ma'lumot yetishmaydi.", 'И в профиле осталось заполнить {n}\u00a0{n:поле|поля|полей}.', 'Your profile lacks {n}\u00a0{n:detail|details} too.'],
   also_wrong: ["Profilda ham {n}\u00a0ta ma'lumotni tuzating.", 'И в профиле исправьте {n}\u00a0{n:поле|поля|полей}.', 'Also correct {n}\u00a0{n:detail|details} in your profile.'],

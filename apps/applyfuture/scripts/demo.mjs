@@ -165,6 +165,10 @@ async function fill() {
     const { blocks } = await who('GET', `/applications/${id}`);
     if (blocks.length) return console.log(`  ${name}: ${where.program_code} stays a draft (${blocks})`), id;
     await who('POST', `/applications/${id}/submit`);
+    if (STEPS[status][0] === 'preparing') {
+      const { items } = await staff('GET', `/applications/${id}`);
+      for (const doc of new Set(items.filter((i) => i.state === 'uploaded').map((i) => i.doc_id))) await staff('POST', `/documents/${doc}/review`, { status: 'verified' });
+    }
     let from = 'submitted';
     for (const to of STEPS[status]) {
       if (where.by === 'student' && from !== 'submitted') await who('POST', `/applications/${id}/mark`, { from, to, ...MORE[to] });

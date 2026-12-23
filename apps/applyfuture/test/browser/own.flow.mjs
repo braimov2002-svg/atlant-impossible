@@ -91,6 +91,7 @@ const alone = async (t) => {
   await s.press('Qanday topshirishni ko‘rish');
   await s.at(`/apps/${a.id}`);
   await says(s, /^Arizani .+gacha topshiring .+ qoldi$/);
+  await s.sees('Arizangizga yordam beradi');
   const { apply: way } = await one(s, a.id);
   await step(s, 'Rasmiy sahifani oching');
   t.check((await opens(s, 'Sahifani ochish')) === way.url, 'another page was opened');
@@ -377,6 +378,7 @@ export default {
       await m.api('POST', `/applications/${a.id}/status`, { status });
       await s.open(`/apps/${a.id}`);
       await says(s, text);
+      await s.sees('Arizangizni yuritadi');
       await nothing();
     }
   },

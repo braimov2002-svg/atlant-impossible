@@ -24,7 +24,7 @@ export const home = dict({
   papers_text_no_day: ['{uni} arizasi uchun.', 'Для заявки в {uni}.', 'For the {uni} application.'],
   papers_btn: ['Hujjatlarni yuklash', 'Загрузить документы', 'Upload the documents'],
   send: ['Arizani yuboring', 'Отправьте заявку', 'Send your application'],
-  send_text: ["{uni} uchun hujjatlar to'liq. Bizga {day}gacha yuborsangiz, vaqtida topshiramiz.", 'Документы для {uni} готовы. Отправьте заявку до {day}, и мы подадим её вовремя.', 'Your documents for {uni} are complete. Send the application by {day}, and we will submit it in time.'],
+  send_text: ["{uni} uchun hujjatlar to'liq. Bizga {day}gacha yuborsangiz, vaqtida topshiramiz.", 'Документы для {uni} готовы. Отправьте заявку до {day}, и мы передадим её вовремя.', 'Your documents for {uni} are complete. Send the application by {day}, and we will hand it over in time.'],
   send_text_about: [
     "{uni} uchun hujjatlar to'liq. Bizga taxminan {day}gacha yuboring: aniq kunni universitet hali e'lon qilmagan.",
     'Документы для {uni} готовы. Отправьте заявку примерно до {day}: точный день университет ещё не объявил.',

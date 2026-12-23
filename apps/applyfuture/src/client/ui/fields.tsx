@@ -28,10 +28,11 @@ export function NumberField({ value, onChange, whole, year, money, unit, ...rest
     const n = Number((money ? s.replace(/[.,](?=\d{3}(?!\d))/g, '') : s).replace(/\s/g, '').replace(',', '.'));
     onChange(s.trim() === '' || Number.isNaN(n) ? null : n);
   };
-  /** Reached with Tab, all of it is marked and typing replaces it. That outlives the text losing its spaces. */
+  /** Reached with Tab, all of it is marked and typing replaces it. That outlives the text losing its spaces. Marked here, Safari no longer brings it into sight by itself. */
   const marked = useRef<HTMLInputElement>(null);
   useLayoutEffect(() => {
     marked.current?.select();
+    marked.current?.scrollIntoView({ block: 'nearest' });
     marked.current = null;
   }, [raw]);
   const enter = ({ target: el }: FocusEvent<HTMLInputElement>) => {

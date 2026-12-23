@@ -277,6 +277,39 @@ const pagesOf = async (t, p, who) => {
 };
 const day = (n) => new Date(Date.now() + n * 864e5 + 5 * 36e5).toISOString().slice(0, 10);
 const long = (run, limit = 240_000) => Object.assign(run, { limit });
+/** From stop to stop through every page of these people, with the keys alone. */
+const stops = (people) => async (t) => {
+  if (t.phone) return;
+  for (const [who, p] of await people(t)) {
+    dead(t);
+    await opened(p);
+    // What opens the program takes the keys from a browser that has no window.
+    await through(t, p, (await pagesOf(t, p, who)).filter((x) => !x.includes('login?')), async () => {
+      const found = [];
+      // Some pages begin at their first field: the round goes on until a stop comes again.
+      for (let n = 0, out = 0; n < 300 && out < (t.engine === 'firefox' ? 12 : 2); n++) { // Firefox goes through its own buttons too
+        await p.page.keyboard.press('Tab');
+        if (t.engine !== 'chromium') await p.page.waitForTimeout(30); // they scroll a moment later
+        let at = await p.page.evaluate(focused);
+        if (at?.again) break;
+        // The more there is to do, the later: only what stays out of sight is hidden.
+        for (let i = 0; at?.free < 3 && t.engine !== 'chromium' && i < 10; i++) {
+          await p.page.waitForTimeout(100);
+          at = await p.page.evaluate(focused);
+        }
+        // Of these two the keys leave the page at its end; a person comes back in at the top.
+        if (!at && !out && t.engine !== 'chromium') {
+          await p.page.evaluate(() => [...document.querySelectorAll('a[href], button')].find((e) => e.checkVisibility())?.focus());
+          if ((await p.page.evaluate(focused))?.again) break;
+        }
+        if (!at) out++;
+        else if (!at.ring) found.push(`no ring: ${at.words}`);
+        else if (at.free < 3) found.push(`the focus is hidden: ${at.words}`);
+      }
+      return [...found, ...(await p.page.evaluate(missed))];
+    });
+  }
+};
 
 export default {
   'every route of the app is gone through here': async (t) => {
@@ -369,33 +402,8 @@ export default {
     }
   }),
 
-  'with the keys alone every stop can be seen, and nothing holds them': long(async (t) => {
-    if (t.phone) return;
-    for (const [who, p] of [['guest', await t.guest()], ['student', await t.student({ profile: true })], ['staff', await t.member()], ['admin', await t.member('admin')]]) {
-      dead(t);
-      await opened(p);
-      // What opens the program takes the keys from a browser that has no window.
-      await through(t, p, (await pagesOf(t, p, who)).filter((x) => !x.includes('login?')), async () => {
-        const found = [];
-        // Some pages begin at their first field: the round goes on until a stop comes again.
-        for (let n = 0, out = 0; n < 300 && out < (t.engine === 'firefox' ? 12 : 2); n++) { // Firefox goes through its own buttons too
-          await p.page.keyboard.press('Tab');
-          if (t.engine !== 'chromium') await p.page.waitForTimeout(30); // they scroll a moment later
-          const at = await p.page.evaluate(focused);
-          if (at?.again) break;
-          // Of these two the keys leave the page at its end; a person comes back in at the top.
-          if (!at && !out && t.engine !== 'chromium') {
-            await p.page.evaluate(() => [...document.querySelectorAll('a[href], button')].find((e) => e.checkVisibility())?.focus());
-            if ((await p.page.evaluate(focused))?.again) break;
-          }
-          if (!at) out++;
-          else if (!at.ring) found.push(`no ring: ${at.words}`);
-          else if (at.free < 3) found.push(`the focus is hidden: ${at.words}`);
-        }
-        return [...found, ...(await p.page.evaluate(missed))];
-      });
-    }
-  }),
+  'with the keys alone every stop can be seen, and nothing holds them': long(stops(async (t) => [['guest', await t.guest()], ['student', await t.student({ profile: true })]])),
+  'our staff: with the keys alone every stop can be seen, and nothing holds them': long(stops(async (t) => [['staff', await t.member()], ['admin', await t.member('admin')]])),
 
   'the keys go on where the eye is: on a new page, on the way back, and when a line has gone': async (t) => {
     const s = await t.student({ profile: true });

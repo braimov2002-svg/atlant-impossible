@@ -440,7 +440,8 @@ export default {
     await s.sees('Hisobingiz o‘chirildi');
     if (await s.page.evaluate(() => 'PushManager' in window)) await s.page.waitForFunction(() => window.off); // the next person on this device gets none of theirs
     t.check(!(await waiting(s)), 'a file nobody used should be gone too');
-    t.check(ways.join() === '/', `straight to the page for visitors, not over ${ways}`);
+    // Safari's engine tells of one replaceState twice, with a bare page as well.
+    t.check(ways.filter((x, i) => x !== ways[i - 1]).join() === '/', `straight to the page for visitors, not over ${ways}`);
     const again = await (await t.guest()).api('POST', '/auth/login', { email: s.email, password: t.PASSWORD }).then(() => true, () => false);
     t.check(!again, 'nobody should get into a deleted account');
 

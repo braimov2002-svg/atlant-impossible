@@ -1,0 +1,339 @@
+{
+  "country": "IT",
+  "list": {
+    "name": "Ministero dell'Università e della Ricerca: Le Università",
+    "url": "https://www.mur.gov.it/it/aree-tematiche/universita/le-universita",
+    "count": 99
+  },
+  "sources": {
+    "y-foreign": {
+      "url": "https://www.universitaly.it/en/studenti-stranieri",
+      "title": "Universitaly, portal of the Ministry of University and Research: information for international students, 2026/27 and 2027/28",
+      "kind": "portal",
+      "language": "it",
+      "seen_at": "2026-12-23"
+    },
+    "y-first": {
+      "url": "https://www.universitaly.it/en/first-steps",
+      "title": "Universitaly, portal of the Ministry of University and Research: first steps for international students",
+      "kind": "portal",
+      "language": "it",
+      "seen_at": "2026-12-23"
+    },
+    "chk-enrol": {
+      "url": "https://ambtashkent.esteri.it/wp-content/uploads/2026/05/6.-Studio-immatricolazione-e-corsi-propedeutici-ITALIANO.rev_.pdf",
+      "title": "Embassy of Italy in Tashkent: papers for the national study visa, enrolment at a university and foundation courses, 2026/27 (PDF)",
+      "kind": "official",
+      "language": "it",
+      "seen_at": "2026-12-23"
+    },
+    "chk-post": {
+      "url": "https://ambtashkent.esteri.it/wp-content/uploads/2026/05/7.-Studio-post-laurea-ITALIANO.rev_.pdf",
+      "title": "Embassy of Italy in Tashkent: papers for the national study visa, postgraduate studies, 2026/27 (PDF)",
+      "kind": "official",
+      "language": "it",
+      "seen_at": "2026-12-23"
+    },
+    "amb-dov": {
+      "url": "https://ambtashkent.esteri.it/it/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/traduzione-e-legalizzazione-dei-documenti/",
+      "title": "Embassy of Italy in Tashkent: Declaration of Value and recognition of Uzbek certificates, 2026/27",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
+    },
+    "amb-price": {
+      "url": "https://ambtashkent.esteri.it/it/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/visti/quanto-costa-un-visto-e-come-pagare/",
+      "title": "Embassy of Italy in Tashkent: what a visa costs and how it is paid",
+      "kind": "official",
+      "language": "it",
+      "seen_at": "2026-12-23"
+    },
+    "amb-student": {
+      "url": "https://ambtashkent.esteri.it/it/news/dall_ambasciata/2026/09/avviso-agli-studenti-sulle-procedure-per-i-visti-di-studio-notice-to-students-on-study-visa-procedures/",
+      "title": "Embassy of Italy in Tashkent: notice to students on study visa procedures (8 September 2026)",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
+    },
+    "amb-delays": {
+      "url": "https://ambtashkent.esteri.it/it/news/dall_ambasciata/2026/11/rallentamenti-nelle-attivita-dellufficio-visti-delays-in-visa-office-operations/",
+      "title": "Embassy of Italy in Tashkent: delays in visa office operations (November 2026)",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
+    },
+    "padua-permit": {
+      "url": "https://www.unipd.it/en/soggiorni-superiori-90-giorni-studenti",
+      "title": "University of Padua: residence permit for stays of more than 90 days, fees and work",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
+    },
+    "amb-legal": {
+      "url": "https://ambtashkent.esteri.it/it/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/legalizzazione-e-traduzione-dei-documenti/",
+      "title": "Embassy of Italy in Tashkent: legalisation and translation of documents",
+      "kind": "official",
+      "language": "it",
+      "seen_at": "2026-12-23"
+    }
+  },
+  "country_visa_rules": [
+    {
+      "kind": "document",
+      "note": {
+        "en": "Pre-enrolment on universitaly.it: this free portal of the ministry is the only way to ask for a study visa. The university checks the request and confirms it; that alone does not promise a visa.",
+        "uz": "universitaly.it'da oldindan ro'yxatdan o'tish: vazirlikning bu bepul portali o'qish vizasini so'rashning yagona yo'li. Universitet so'rovni tekshirib tasdiqlaydi; buning o'zi vizaga kafolat bermaydi.",
+        "ru": "Предварительная запись на universitaly.it: этот бесплатный портал министерства – единственный путь к учебной визе. Вуз проверяет заявку и подтверждает её; само по себе это визу не гарантирует."
+      },
+      "source": "y-foreign",
+      "quote": "La domanda di preiscrizione per il rilascio del visto per i candidati ai corsi di studio presso le Istituzioni della formazione superiore italiane dovrà essere presentata esclusivamente per il tramite del portale UNIVERSITALY, unico portale di accesso gratuito e ufficiale [English: pre-enrolment for the visa goes only through the portal UNIVERSITALY, which is free and official]"
+    },
+    {
+      "kind": "other",
+      "levels": [
+        "bachelor",
+        "master"
+      ],
+      "note": {
+        "en": "Last day to apply for the visa for 2027/28: 31 October 2027. It holds for bachelor's and master's degree courses; doctoral and foundation courses have no fixed day, but the request must come before classes begin.",
+        "uz": "2027/28 yil uchun viza so'rashning oxirgi kuni: 2027-yil 31-oktabr. Bu bakalavr va magistratura uchun; doktorantura va tayyorlov kurslarida aniq kun yo'q, lekin ariza darslar boshlanishidan oldin berilishi kerak.",
+        "ru": "Последний день подачи на визу на 2027/28 год: 31 октября 2027. Это для бакалавриата и магистратуры; для докторантуры и подготовительных курсов дня нет, но подать надо до начала занятий."
+      },
+      "source": "y-foreign",
+      "quote": "Per l’anno accademico 2027/2028, invece, il termine ultimo per la presentazione delle domande di visto è fissato al 31 ottobre 2027. [English: for 2027/28 the last day to apply for the visa is 31 October 2027]"
+    },
+    {
+      "kind": "other",
+      "note": {
+        "en": "The embassy decides, not the university: it looks at your family's income, your earlier studies and whether the chosen course fits them, to see that you do not plan to stay on illegally.",
+        "uz": "Qarorni universitet emas, elchixona qabul qiladi: oilangiz daromadi, oldingi o'qishingiz va tanlangan yo'nalish unga mosligiga qarab, noqonuniy qolib ketish xavfi yo'qligini tekshiradi.",
+        "ru": "Решает посольство, а не вуз: оно смотрит на доход семьи, прежнюю учёбу и на то, подходит ли к ней выбранный курс, чтобы убедиться, что вы не собираетесь остаться нелегально."
+      },
+      "source": "y-foreign",
+      "quote": "hanno altresì l’obbligo di valutare l’assenza del rischio migratorio dello studente … la condizione socio-economica dello studente e del suo nucleo familiare, la tipologia e la qualità degli studi pregressi e la coerenza del percorso formativo prescelto [English: they must judge that there is no migration risk: social and economic condition, quality of earlier studies, coherence of the chosen course]"
+    },
+    {
+      "kind": "document",
+      "citizenship": "UZ",
+      "note": {
+        "en": "When to apply at the embassy: not earlier than six months and not later than 15 days before the journey. The answer may take 90 days, and the passport stays there until then. The list of the embassy is still that of 2026/27.",
+        "uz": "Elchixonaga qachon murojaat qilish: safardan ko'pi bilan olti oy va kamida 15 kun oldin. Javob 90 kungacha cho'zilishi mumkin, pasport shu vaqtgacha elchixonada qoladi. Elchixona ro'yxati hali 2026/27 yilniki.",
+        "ru": "Когда подавать в посольство: не раньше чем за шесть месяцев и не позже чем за 15 дней до поездки. Ответа ждут до 90 дней, и паспорт всё это время остаётся там. Список посольства пока за 2026/27 год."
+      },
+      "source": "chk-enrol",
+      "quote": "non prima di sei mesi ed al più tardi 15 giorni di calendario prima … Termine di conclusione del procedimento: 90 giorni … Il passaporto non verrà restituito fino all’adozione della decisione definitiva sul visto [English: not earlier than six months and not later than 15 calendar days before the journey; the procedure ends within 90 days; the passport is kept until the decision]"
+    },
+    {
+      "kind": "fee",
+      "citizenship": "UZ",
+      "amount": 58,
+      "currency": "USD",
+      "note": {
+        "en": "Fee for the study visa (type D), paid in cash in US dollars and not returned if the visa is refused. The sum changes a little every quarter. This is the table of 27 April 2026: check it before you go.",
+        "uz": "O'qish vizasi (D turi) uchun to'lov: AQSH dollarida naqd to'lanadi va viza berilmasa qaytarilmaydi. Summa har chorakda biroz o'zgaradi. Bu 2026-yil 27-apreldagi jadval: borishdan oldin tekshiring.",
+        "ru": "Сбор за учебную визу (тип D): платят наличными в долларах США, при отказе не возвращают. Сумма немного меняется каждый квартал. Это таблица от 27 апреля 2026: проверьте её перед походом."
+      },
+      "source": "amb-price",
+      "quote": "Visti nazionali per studio (Tipo “D”): 58 USD … il pagamento viene effettuato in contanti, in Dollari Americani (USD), indipendentemente dal rilascio del visto … Tabella aggiornata al 27.04.2026 [English: national study visas, type D: 58 USD, paid in cash in US dollars whether or not the visa is granted; table updated on 27 April 2026]"
+    },
+    {
+      "kind": "funds",
+      "citizenship": "UZ",
+      "note": {
+        "en": "Money: the embassy's list names no sum. It asks for a bank statement of the last three months, yours or that of the relative who pays, from a bank in Uzbekistan with its ink stamp and not older than 10 working days.",
+        "uz": "Pul: elchixona ro'yxatida aniq summa yo'q. O'zingizning yoki to'laydigan qarindoshingizning oxirgi uch oylik bank ko'chirmasi so'raladi: O'zbekistondagi bankdan, siyohli muhr bilan va 10 ish kunidan eski bo'lmasligi kerak.",
+        "ru": "Деньги: суммы в списке посольства нет. Нужна выписка из банка за последние три месяца, ваша или родственника, который платит: от банка в Узбекистане, с живой печатью и не старше 10 рабочих дней."
+      },
+      "source": "chk-enrol",
+      "quote": "Documenti probatori del possesso di adeguati mezzi di sussistenza in Uzbekistan/Tagikistan … estratto conto bancario aggiornato agli ultimi tre mesi … gli estratti conto bancari non devono essere antecedenti a 10 giorni lavorativi [English: proof of sufficient means in Uzbekistan; bank statement of the last three months, not older than 10 working days]"
+    },
+    {
+      "kind": "language",
+      "citizenship": "UZ",
+      "levels": [
+        "foundation",
+        "bachelor",
+        "master"
+      ],
+      "note": {
+        "en": "Language certificate: the embassy wants one for the language of your course, English or Italian. Its list does not name a level.",
+        "uz": "Til sertifikati: elchixona o'qish tili bo'yicha sertifikat so'raydi, ingliz yoki italyan tilidan. Daraja ro'yxatda aytilmagan.",
+        "ru": "Языковой сертификат: посольство требует его по языку обучения, английскому или итальянскому. Уровень в списке не назван."
+      },
+      "source": "chk-enrol",
+      "quote": "Certificazione di conoscenza della lingua in cui verrà erogato il corso. [English: certificate of the language in which the course is taught]"
+    },
+    {
+      "kind": "language",
+      "citizenship": "UZ",
+      "levels": [
+        "phd"
+      ],
+      "note": {
+        "en": "Language certificate: for postgraduate studies too the embassy wants one for the language of the course. Its list does not name a level.",
+        "uz": "Til sertifikati: diplomdan keyingi o'qish uchun ham elchixona o'qish tili bo'yicha sertifikat so'raydi. Daraja ro'yxatda aytilmagan.",
+        "ru": "Языковой сертификат: и для послевузовской учёбы посольство требует его по языку курса. Уровень в списке не назван."
+      },
+      "source": "chk-post",
+      "quote": "Certificazione di conoscenza della lingua in cui verrà erogato il corso. [English: certificate of the language in which the course is taught]"
+    },
+    {
+      "kind": "document",
+      "citizenship": "UZ",
+      "note": {
+        "en": "Recognition of your diploma: two papers of CIMEA, on comparability and on authenticity, or the Declaration of Value of the embassy, for which appointments are few. Ask the university to state on Universitaly that it accepts the CIMEA papers: without that the embassy does not take the one on authenticity.",
+        "uz": "Diplomni tan olish: CIMEA'ning ikki hujjati (qiyoslash va haqiqiylik) yoki elchixonaning Dichiarazione di Valore hujjati; elchixonada qabul joylari kam. Universitet Universitaly'da CIMEA hujjatlarini qabul qilishini yozib qo'ysin: busiz elchixona haqiqiylik hujjatini olmaydi.",
+        "ru": "Признание диплома: два документа CIMEA, о сопоставимости и о подлинности, или Dichiarazione di Valore посольства, но мест на приём там мало. Попросите вуз указать на Universitaly, что он принимает документы CIMEA: без этого посольство не берёт документ о подлинности."
+      },
+      "source": "amb-dov",
+      "quote": "students are invited to contact CIMEA … to obtain the Statement of Comparability and the Statement of Verification of Authenticity … equivalent to the Declaration of Value (DOV). … Alternatively, and subject to availability, applicants may book a DOV appointment through the PRENOT@MI portal."
+    },
+    {
+      "kind": "document",
+      "citizenship": "UZ",
+      "levels": [
+        "foundation",
+        "bachelor",
+        "master"
+      ],
+      "note": {
+        "en": "Years of study the embassy asks for: 11 for a foundation course, 12 for a bachelor's degree (school and one year of university, or the like), 15 for a master's degree.",
+        "uz": "Elchixona so'raydigan o'qish yillari: tayyorlov kursi uchun 11, bakalavr uchun 12 (maktab va universitetda bir yil yoki shunga teng), magistratura uchun 15.",
+        "ru": "Сколько лет учёбы требует посольство: 11 для подготовительного курса, 12 для бакалавриата (школа и год вуза или равное этому), 15 для магистратуры."
+      },
+      "source": "amb-dov",
+      "quote": "For foundation courses: 11 years of schooling (general high school diploma or equivalent); … For bachelor degrees: 12 years of schooling (general high school diploma + 1 year of university or equivalent); … For master degrees: 15 years of schooling (general high school diploma + 4-year bachelor’s degree)"
+    },
+    {
+      "kind": "document",
+      "citizenship": "UZ",
+      "note": {
+        "en": "For the Declaration of Value: original certificates of state schools and universities with an apostille, colour copies and an Italian translation. The embassy takes no certificates of private ones.",
+        "uz": "Dichiarazione di Valore uchun: davlat maktabi yoki universiteti hujjatining asli apostil bilan, rangli nusxalari va italyancha tarjimasi. Xususiy muassasa hujjatlarini elchixona olmaydi.",
+        "ru": "Для Dichiarazione di Valore: оригиналы документов государственных школ и вузов с апостилем, цветные копии и перевод на итальянский. Документы частных посольство не берёт."
+      },
+      "source": "amb-dov",
+      "quote": "All academic qualifications, issued by state institutions (not private ones), necessary to access the type of course … in original plus color photocopies; … accompanied by an Italian translation; … bearing an Apostille stamp."
+    },
+    {
+      "kind": "document",
+      "citizenship": "UZ",
+      "note": {
+        "en": "Your diploma and marks for the visa: the original and a copy, with an apostille, and an Italian translation by a translator the embassy trusts. The originals are given back.",
+        "uz": "Viza uchun diplom va baholar: asli va nusxasi, apostil bilan, hamda elchixona ishonadigan tarjimonning italyancha tarjimasi. Asllari qaytariladi.",
+        "ru": "Диплом и оценки для визы: оригинал и копия, с апостилем, и перевод на итальянский у переводчика, которому доверяет посольство. Оригиналы возвращают."
+      },
+      "source": "chk-enrol",
+      "quote": "Titolo di studio (fotocopia e originale), sia pergamena che pagella/certificato degli esami sostenuti … debitamente apostillato … Traduzione in lingua italiana del titolo di studio (fotocopia e originale) [English: diploma and marks, copy and original, with an apostille; Italian translation of the diploma]"
+    },
+    {
+      "kind": "document",
+      "citizenship": "UZ",
+      "note": {
+        "en": "Admission letter in Italian, and the receipt of the first instalment: the letter says what course it is, how long it lasts and whether you must attend.",
+        "uz": "Italyan tilidagi qabul xati va birinchi to'lov kvitansiyasi: xatda kurs turi, davomiyligi va qatnashish majburiyligi yoziladi.",
+        "ru": "Письмо о зачислении на итальянском и квитанция о первом взносе: в письме указаны вид курса, его длительность и обязательно ли посещение."
+      },
+      "source": "chk-enrol",
+      "quote": "Lettera di ammissione al corso di studi emesso dall’Istituzione accademica, redatto in lingua italiana. … Ricevuta di avvenuto pagamento almeno della prima rata di iscrizione. [English: admission letter of the institution, written in Italian; receipt of at least the first instalment]"
+    },
+    {
+      "kind": "document",
+      "citizenship": "UZ",
+      "note": {
+        "en": "Letter of consent for the visa: from your employer or, if your family keeps you, from the relative who pays. He or she also declares to bear all costs, unless a scholarship covers them.",
+        "uz": "Viza uchun rozilik xati: ish beruvchingizdan yoki, oila ta'minotida bo'lsangiz, to'laydigan qarindoshingizdan. U barcha xarajatlarni ko'tarishini ham yozadi, grant hammasini qoplasa, bu kerak emas.",
+        "ru": "Письмо о согласии на визу: от работодателя или, если вас содержит семья, от родственника, который платит. Он же обязуется нести все расходы, если их не покрывает стипендия."
+      },
+      "source": "chk-enrol",
+      "quote": "Lettera di nulla osta al rilascio del visto di studio a firma del datore di lavoro o del familiare. [English: letter of no objection to the study visa signed by the employer or by a family member]"
+    },
+    {
+      "kind": "document",
+      "citizenship": "UZ",
+      "note": {
+        "en": "Health insurance: the policy covers at least 30,000 euro in the whole Schengen area. This is what the insurance pays, not what it costs you.",
+        "uz": "Tibbiy sug'urta: polis butun Shengen hududida kamida 30 000 yevroni qoplashi kerak. Bu sug'urta to'laydigan summa, sizning xarajatingiz emas.",
+        "ru": "Медицинская страховка: полис покрывает не меньше 30 000 евро во всём Шенгене. Это сумма покрытия, а не цена для вас."
+      },
+      "source": "chk-enrol",
+      "quote": "La polizza assicurativa deve prevedere una copertura minima di 30.000,00 euro, valida in tutta l'Area Schengen [English: the policy must cover at least 30,000 euro in the whole Schengen area]"
+    },
+    {
+      "kind": "document",
+      "citizenship": "UZ",
+      "note": {
+        "en": "A place to live for at least the first month, and a flight booking there and back: a hotel booking or an invitation from somebody who lives in Italy legally.",
+        "uz": "Kamida birinchi oy uchun yashash joyi va borish-qaytish chiptasi broni: mehmonxona broni yoki Italiyada qonuniy yashovchi odamning taklifi.",
+        "ru": "Жильё хотя бы на первый месяц и бронь билета туда и обратно: бронь гостиницы или приглашение от того, кто законно живёт в Италии."
+      },
+      "source": "chk-enrol",
+      "quote": "Prova di alloggio, almeno per il primo mese di soggiorno. … Prenotazione di volo A/R. [English: proof of accommodation for at least the first month; booking of a return flight]"
+    },
+    {
+      "kind": "document",
+      "citizenship": "UZ",
+      "note": {
+        "en": "Appointments at the embassy are free and only on Prenot@Mi: nobody may sell them, and they cannot be passed on. A complete request for the Declaration of Value takes 7 to 10 working days.",
+        "uz": "Elchixona qabuliga yozilish bepul va faqat Prenot@Mi orqali: uni hech kim sotishga haqli emas, boshqaga o'tkazib ham bo'lmaydi. To'liq topshirilgan Dichiarazione di Valore so'rovi 7–10 ish kunida ko'riladi.",
+        "ru": "Запись в посольство бесплатна и только на Prenot@Mi: продавать её никто не вправе, передать другому нельзя. Полный запрос на Dichiarazione di Valore рассматривают 7–10 рабочих дней."
+      },
+      "source": "amb-student",
+      "quote": "appointments made available through the system are entirely free of charge … Declarations of Value … complete applications submitted to the Embassy are normally processed within 7–10 working days"
+    },
+    {
+      "kind": "other",
+      "citizenship": "UZ",
+      "note": {
+        "en": "The visa office in Tashkent has worked more slowly since 18 November 2026: it is short of staff, for several weeks as the notice says. Leave yourself more time.",
+        "uz": "Toshkentdagi viza bo'limi 2026-yil 18-noyabrdan beri sekinroq ishlayapti: xodim kam, e'londa bir necha hafta deyilgan. O'zingizga ko'proq vaqt qoldiring.",
+        "ru": "Визовый отдел в Ташкенте с 18 ноября 2026 работает медленнее: не хватает сотрудников, в объявлении сказано – несколько недель. Берите запас времени."
+      },
+      "source": "amb-delays",
+      "quote": "starting from Wednesday 18 November, the Visa Office will experience a slowdown in its operations due to a reduction in staff posted from Italy, which will last for several weeks"
+    },
+    {
+      "kind": "document",
+      "citizenship": "UZ",
+      "note": {
+        "en": "Where a university asks for a legalised paper, an apostille is enough for papers from Uzbekistan. The embassy itself no longer legalises them.",
+        "uz": "Universitet legalizatsiya qilingan hujjat so'rasa, O'zbekiston hujjatlari uchun apostil yetarli. Elchixonaning o'zi ularni endi legalizatsiya qilmaydi.",
+        "ru": "Если вуз просит легализованный документ, для бумаг из Узбекистана достаточно апостиля. Само посольство их больше не легализует."
+      },
+      "source": "amb-legal",
+      "quote": "la legalizzazione di atti e documenti rilasciati dalle Autorità uzbeke e italiane che rientrano nell’ambito della Convenzione è sostituita dall’ apposizione dell’Apostilla [English: for papers of the Uzbek and Italian authorities the apostille takes the place of legalisation]"
+    },
+    {
+      "kind": "document",
+      "note": {
+        "en": "Residence permit in Italy: ask for it at the police (Questura) within 8 working days after arrival.",
+        "uz": "Italiyada yashash ruxsatnomasi: kelganingizdan keyin 8 ish kuni ichida politsiyadan (Questura) so'raysiz.",
+        "ru": "Вид на жительство в Италии: запросите его в полиции (Questura) в течение 8 рабочих дней после приезда."
+      },
+      "source": "y-first",
+      "quote": "Within 8 (eight) working days from your arrival in Italy on a type D “national” visa for study (university enrolment), you must make an appointment to apply for a permit of stay"
+    },
+    {
+      "kind": "work",
+      "note": {
+        "en": "Work beside your studies: at most 20 hours a week and 1,040 hours a year, with a residence permit for study.",
+        "uz": "O'qish bilan birga ishlash: o'qish uchun yashash ruxsatnomasi bilan haftasiga ko'pi bilan 20 soat, yiliga 1 040 soat.",
+        "ru": "Работа во время учёбы: с видом на жительство для учёбы не больше 20 часов в неделю и 1 040 часов в год."
+      },
+      "source": "padua-permit",
+      "quote": "The holder of a residence permit for study or training purposes may carry out work activities for no more than 20 hours per week, which may also be accumulated, over fifty-two weeks, without prejudice to the annual limit of 1040 hours."
+    },
+    {
+      "kind": "fee",
+      "amount": 70.46,
+      "currency": "EUR",
+      "note": {
+        "en": "Residence permit for one year: 70.46 euro for the card; besides it 16 euro for a stamp and 30 euro for the service, all paid in Italy.",
+        "uz": "Bir yillik yashash ruxsatnomasi: karta uchun 70,46 yevro; bundan tashqari 16 yevro gerb markasi va 30 yevro xizmat haqi, hammasi Italiyada to'lanadi.",
+        "ru": "Вид на жительство на год: 70,46 евро за карту; кроме того 16 евро за гербовую марку и 30 евро за услугу, всё платят в Италии."
+      },
+      "source": "padua-permit",
+      "quote": "€ 16.00 for 1 revenue stamp (which can be purchased from a tobacconist's) … € 30.00 for service costs … € 70.46 for the issue of the electronic residence permit valid for 1 year"
+    }
+  ]
+}

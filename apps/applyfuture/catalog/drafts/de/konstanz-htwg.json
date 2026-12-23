@@ -1,0 +1,1990 @@
+{
+  "slug": "konstanz-htwg",
+  "name": "HTWG Konstanz – University of Applied Sciences",
+  "name_local": "Hochschule Konstanz Technik, Wirtschaft und Gestaltung",
+  "country": "DE",
+  "city": "Konstanz",
+  "kind": "public",
+  "type": "university",
+  "website": "https://www.htwg-konstanz.de/en/",
+  "aliases": [
+    "htwg",
+    "htwg konstanz",
+    "hochschule konstanz",
+    "konstanz university of applied sciences",
+    "konstanz",
+    "konstants",
+    "konstanz amaliy fanlar universiteti",
+    "konstans universiteti",
+    "studienkolleg konstanz",
+    "shtudienkolleg konstanz",
+    "констанц",
+    "хтвг",
+    "хтвг констанц",
+    "высшая школа констанц",
+    "штудиенколлег констанц",
+    "университет прикладных наук констанц"
+  ],
+  "submit": "portal",
+  "about": {
+    "en": "A state university of applied sciences on Lake Constance: engineering, computer science, business, architecture and design. It runs its own Studienkolleg, which takes applicants with German at level B1.",
+    "uz": "Konstanz ko'li bo'yidagi davlat amaliy fanlar universiteti: muhandislik, informatika, biznes, arxitektura va dizayn. O'z Studienkollegi bor, u nemis tili B1 darajasidagilarni qabul qiladi.",
+    "ru": "Государственный вуз прикладных наук на Боденском озере: инженерия, информатика, бизнес, архитектура и дизайн. Есть свой Studienkolleg, куда принимают с немецким B1."
+  },
+  "sources": {
+    "intl": {
+      "url": "https://www.htwg-konstanz.de/en/academics/admissions/international-applicants-1",
+      "title": "International applicants: admission, language proof, closing of the portal",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
+    },
+    "intl-degree": {
+      "url": "https://www.htwg-konstanz.de/en/information-for/international-degree-seeking-students",
+      "title": "International degree-seeking students: programmes in English, fees, visa, questions and answers",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
+    },
+    "trial": {
+      "url": "https://www.htwg-konstanz.de/en/academics/admissions/international-applicants/trial-study-program",
+      "title": "International Pathway Program (Trial Study)",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
+    },
+    "apply-hss": {
+      "url": "https://www.htwg-konstanz.de/en/academics/admissions/bachelor-application/application-via-hochschulstartde",
+      "title": "Online application for bachelor's programmes through hochschulstart.de",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
+    },
+    "apply-direct": {
+      "url": "https://www.htwg-konstanz.de/en/academics/admissions/bachelor-application/direct-application-without-hochschulstart",
+      "title": "Online application for bachelor's programmes without hochschulstart.de",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
+    },
+    "apply-master": {
+      "url": "https://www.htwg-konstanz.de/en/academics/admissions/master/application",
+      "title": "Online application for master's programmes",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
+    },
+    "costs": {
+      "url": "https://www.htwg-konstanz.de/en/academics/during-your-studies/costs",
+      "title": "Tuition costs and semester fees",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
+    },
+    "recognition": {
+      "url": "https://www.htwg-konstanz.de/en/academics/center-for-international-students-konstanz/recognition-of-certificates/procedure",
+      "title": "Center for International Students: recognition of certificates, procedure",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
+    },
+    "recog-form": {
+      "url": "https://www.htwg-konstanz.de/en/academics/center-for-international-students-konstanz/recognition-of-certificates/application-form",
+      "title": "Application form for the recognition of certificates and the Studienkolleg",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
+    },
+    "stk-finance": {
+      "url": "https://www.htwg-konstanz.de/en/academics/center-for-international-students-konstanz/recognition-of-certificates/financing-your-studies",
+      "title": "Center for International Students: financing your studies",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
+    },
+    "stk-courses": {
+      "url": "https://www.htwg-konstanz.de/en/academics/center-for-international-students-konstanz/center-for-international-students/courses",
+      "title": "Center for International Students (Studienkolleg): courses, deadlines, fee",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
+    },
+    "entrance": {
+      "url": "https://www.htwg-konstanz.de/en/academics/center-for-international-students-konstanz/center-for-international-students/entrance-exam",
+      "title": "Center for International Students (Studienkolleg): entrance exam",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
+    },
+    "stk-faq": {
+      "url": "https://www.htwg-konstanz.de/en/academics/center-for-international-students-konstanz/faq",
+      "title": "Center for International Students (Studienkolleg): questions and answers",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
+    },
+    "set-req": {
+      "url": "https://www.htwg-konstanz.de/bachelor/sustainable-engineering-and-future-technologies/international-applicants-en/application-requirements",
+      "title": "Sustainable Engineering and Future Technologies: application and requirements for international applicants",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
+    },
+    "zul-ba": {
+      "url": "https://www.htwg-konstanz.de/fileadmin/pub/studium/studabt/Pruefungsamt/153_ZuSBaoVor_Lesefassung_komplett_Senat_14072026.pdf",
+      "title": "Zulassungssatzung Bachelor (admission statutes for bachelor's programmes, 14 July 2026) (PDF)",
+      "kind": "official",
+      "language": "de",
+      "seen_at": "2026-12-23"
+    },
+    "zul-ma": {
+      "url": "https://www.htwg-konstanz.de/fileadmin/pub/studium/studabt/Pruefungsamt/153_ZuSMa_Senat_14072026.pdf",
+      "title": "Zulassungssatzung Master (admission statutes for master's programmes, 14 July 2026) (PDF)",
+      "kind": "official",
+      "language": "de",
+      "seen_at": "2026-12-23"
+    },
+    "mai": {
+      "url": "https://www.htwg-konstanz.de/en/master/applied-ai-transformation-management/overview",
+      "title": "Applied AI Transformation Management (master): overview",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
+    },
+    "mim": {
+      "url": "https://www.htwg-konstanz.de/en/master/master/international-management-asia-europe/overview",
+      "title": "International Management Asia-Europe (master): overview",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
+    },
+    "mim-req": {
+      "url": "https://www.htwg-konstanz.de/en/master/international-management-asia-europe/application/requirements-and-deadlines",
+      "title": "International Management Asia-Europe: requirements and deadlines",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
+    },
+    "phd-de": {
+      "url": "https://www.htwg-konstanz.de/forschung-und-transfer/promotion/promotionsinteressierte",
+      "title": "Informationen für Promotionsinteressierte (information for future doctoral candidates)",
+      "kind": "official",
+      "language": "de",
+      "seen_at": "2026-12-23"
+    }
+  },
+  "accreditations": [],
+  "programs": [
+    {
+      "code": "studienkolleg",
+      "level": "foundation",
+      "name": {
+        "en": "Studienkolleg (foundation year), T and W course",
+        "uz": "Studienkolleg (tayyorlov yili), T va W kurslari",
+        "ru": "Studienkolleg (подготовительный год), курсы T и W"
+      },
+      "teach": [
+        "de"
+      ],
+      "fields": [
+        "engineering",
+        "business"
+      ],
+      "majors": [
+        "T course (engineering)",
+        "W course (business and social sciences)"
+      ],
+      "months": 12,
+      "method": "portal",
+      "apply_url": "https://www.htwg-konstanz.de/en/academics/center-for-international-students-konstanz/recognition-of-certificates/application-form",
+      "note": {
+        "en": "For people whose school certificate is not enough for a German university. After the final exam you can study at universities of applied sciences in Germany and at all universities in Baden-Württemberg. A second T course is held in Bad Mergentheim and starts only in winter.",
+        "uz": "Attestati Germaniya universitetiga yetmaydiganlar uchun. Yakuniy imtihondan so'ng Germaniyaning amaliy fanlar universitetlarida va Baden-Württembergdagi barcha universitetlarda o'qish mumkin. Yana bir T kursi Bad Mergentheimda bor, u faqat qishda boshlanadi.",
+        "ru": "Для тех, чьего аттестата мало для вуза Германии. После выпускного экзамена можно учиться в вузах прикладных наук Германии и во всех университетах Баден-Вюртемберга. Ещё один курс T идёт в Бад-Мергентхайме, он начинается только зимой."
+      },
+      "source": "stk-courses",
+      "quote": "T course: Preparation for technical and engineering degree programmes … The language of instruction is German. At the beginning of the course, German language skills at level B1 are required.",
+      "intakes": [
+        {
+          "term": "2027-09",
+          "closes": "2027-05-01",
+          "source": "stk-courses",
+          "quote": "Winter semester 2027/2028: May 1, 2027",
+          "note": {
+            "en": "The day of the entrance test is not published yet; it is usually in June. Applications for summer 2027 closed on 1 November 2026.",
+            "uz": "Kirish testi kuni hali e'lon qilinmagan, odatda iyunda bo'ladi. 2027-yil yozgi semestrga ariza 2026-yil 1-noyabrda yopilgan.",
+            "ru": "День вступительного теста ещё не объявлен, обычно он в июне. Приём на летний семестр 2027 года закрылся 1 ноября 2026 года."
+          }
+        }
+      ],
+      "admission_requirements": [
+        {
+          "kind": "education",
+          "need": "school",
+          "expected": false,
+          "source": "stk-faq",
+          "quote": "You can only submit your application after you have received your school-leaving certificate; it is not possible to submit it before then. Only the language certificate can be submitted later."
+        },
+        {
+          "kind": "contest",
+          "source": "entrance",
+          "quote": "The 25 places per course are allocated according to performance in the entrance exam.",
+          "note": {
+            "en": "Entrance test online: German and mathematics, plus physics (T course) or business studies (W course). It can be repeated once.",
+            "uz": "Onlayn kirish testi: nemis tili va matematika, T kursi uchun yana fizika, W kursi uchun iqtisod. Bir marta qayta topshirish mumkin.",
+            "ru": "Вступительный тест онлайн: немецкий и математика, плюс физика (курс T) или экономика (курс W). Пересдать можно один раз."
+          }
+        },
+        {
+          "kind": "other",
+          "source": "entrance",
+          "quote": "The Studienkolleg is intended for prospective students who live abroad or have been in Germany for no more than one year.",
+          "note": {
+            "en": "You live outside Germany or have been there for no more than one year.",
+            "uz": "Germaniyadan tashqarida yashaysiz yoki u yerda bir yildan ko'p bo'lmagansiz.",
+            "ru": "Вы живёте вне Германии или находитесь там не больше года."
+          }
+        },
+        {
+          "kind": "other",
+          "mandatory": false,
+          "source": "stk-faq",
+          "quote": "Please only apply to the Studienkolleg at Konstanz University of Applied Sciences if you would also like to study in Baden-Württemberg and are able to pay tuition fees.",
+          "note": {
+            "en": "Studies after the course are planned in Baden-Württemberg: tuition there is 1,500 euros per semester for citizens of Uzbekistan.",
+            "uz": "Kursdan keyingi o'qish Baden-Württembergda rejalashtiriladi: u yerda O'zbekiston fuqarolari uchun kontrakt semestriga 1 500 yevro.",
+            "ru": "После курса учёба планируется в Баден-Вюртемберге: там граждане Узбекистана платят 1 500 евро за семестр."
+          }
+        }
+      ],
+      "language_routes": [
+        {
+          "kind": "certificate",
+          "test": "cefr_de",
+          "min_total": 3,
+          "source": "stk-courses",
+          "quote": "At the beginning of the course, German language skills at level B1 are required.",
+          "note": {
+            "en": "Accepted: Goethe-Zertifikat B1 taken abroad, ÖSD Zertifikat B1, German Language Diploma of the KMK, first level. It may follow after the application, but you need it to take the entrance test.",
+            "uz": "Qabul qilinadi: chet elda topshirilgan Goethe-Zertifikat B1, ÖSD Zertifikat B1, KMK nemis tili diplomi (birinchi daraja). Uni arizadan keyin topshirish mumkin, lekin kirish testiga kirish uchun kerak.",
+            "ru": "Принимаются: Goethe-Zertifikat B1, сданный за границей, ÖSD Zertifikat B1, языковой диплом KMK первой ступени. Его можно донести после подачи, но без него не допустят к вступительному тесту."
+          }
+        }
+      ],
+      "tuition_fees": [
+        {
+          "kind": "tuition",
+          "amount_min": 0,
+          "amount_max": 0,
+          "currency": "EUR",
+          "per": "semester",
+          "source": "stk-courses",
+          "quote": "There are no tuition fees during the Foundation Year Programme."
+        },
+        {
+          "kind": "other",
+          "amount_min": 192.5,
+          "amount_max": 192.5,
+          "currency": "EUR",
+          "per": "semester",
+          "source": "stk-courses",
+          "quote": "You only pay an administrative fee of EUR 192.50 per semester.",
+          "note": {
+            "en": "Administrative fee. Two other pages of the same university name 207.50 and 167.50 euros: ask before you pay.",
+            "uz": "Ma'muriy to'lov. Shu universitetning boshqa ikki sahifasida 207,50 va 167,50 yevro yozilgan: to'lashdan oldin so'rang.",
+            "ru": "Административный сбор. На двух других страницах вуза названы 207,50 и 167,50 евро: уточните до оплаты."
+          }
+        },
+        {
+          "kind": "application",
+          "amount_min": 0,
+          "amount_max": 0,
+          "currency": "EUR",
+          "per": "once",
+          "source": "stk-faq",
+          "quote": "There are no fees for having your certificates recognized. It is free of charge.",
+          "note": {
+            "en": "The application goes through the recognition of your certificate, which is free.",
+            "uz": "Ariza attestatni tan olish orqali beriladi, u bepul.",
+            "ru": "Заявление подаётся через признание аттестата, оно бесплатно."
+          }
+        },
+        {
+          "kind": "insurance",
+          "amount_min": 110,
+          "amount_max": 110,
+          "currency": "EUR",
+          "per": "month",
+          "source": "stk-finance",
+          "quote": "The costs are currently approx. 110.00 EUR per month.",
+          "note": {
+            "en": "Health insurance, an approximate figure.",
+            "uz": "Tibbiy sug'urta, taxminiy summa.",
+            "ru": "Медицинская страховка, примерная сумма."
+          }
+        }
+      ],
+      "scholarships": [
+        {
+          "name": {
+            "en": "Scholarship of the university",
+            "uz": "Universitet stipendiyasi",
+            "ru": "Стипендия вуза"
+          },
+          "source": "stk-finance",
+          "said": false,
+          "note": {
+            "en": "The page says that the universities of the state do not award scholarships themselves and points to the DAAD and other organisations.",
+            "uz": "Sahifada yozilishicha, bu yerdagi universitetlarning o'zi stipendiya bermaydi, DAAD va boshqa tashkilotlarga murojaat qilish tavsiya etiladi.",
+            "ru": "На странице сказано, что вузы земли сами стипендий не дают, и названы DAAD и другие организации."
+          }
+        }
+      ],
+      "required_documents": [
+        {
+          "type": "passport",
+          "source": "recog-form",
+          "quote": "Pass- oder Ausweiskopie (PDF) / Copy of passport or identity card (pdf) *"
+        },
+        {
+          "type": "school_diploma",
+          "source": "recog-form",
+          "quote": "Secondary school leaving certificate (in original language) including transcript of subjects and grades as well as grading system, with translation (pdf) *",
+          "note": {
+            "en": "Certificates in English or French need no translation.",
+            "uz": "Ingliz yoki fransuz tilidagi hujjatlarga tarjima kerak emas.",
+            "ru": "Документы на английском и французском переводить не нужно."
+          }
+        },
+        {
+          "type": "school_transcript",
+          "source": "recog-form",
+          "quote": "Secondary school leaving certificate (in original language) including transcript of subjects and grades as well as grading system, with translation (pdf) *"
+        },
+        {
+          "type": "cv",
+          "source": "recog-form",
+          "quote": "Educational CV (pdf) *"
+        },
+        {
+          "type": "language_cert",
+          "source": "stk-faq",
+          "quote": "Only the language certificate can be submitted later."
+        },
+        {
+          "type": "uni_diploma",
+          "required": false,
+          "source": "recog-form",
+          "quote": "If applicable: University degree certificate in original language with translation (pdf)"
+        }
+      ]
+    },
+    {
+      "code": "trial-study",
+      "level": "bachelor",
+      "name": {
+        "en": "Trial study in English (International Pathway Program)",
+        "uz": "Ingliz tilida sinov o'qishi (International Pathway Program)",
+        "ru": "Пробная учёба на английском (International Pathway Program)"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "engineering"
+      ],
+      "majors": [
+        "Sustainable Engineering and Future Technologies"
+      ],
+      "method": "portal",
+      "apply_url": "https://www.htwg-konstanz.de/en/academics/admissions/international-applicants/trial-study-program",
+      "note": {
+        "en": "For people whose school certificate allows university studies at home but not in Germany; it replaces the Studienkolleg. You must earn 40 credit points in two semesters, otherwise studies in Konstanz end.",
+        "uz": "Attestati o'z yurtida universitetga yetadigan, lekin Germaniyada yetmaydiganlar uchun; Studienkolleg o'rnini bosadi. Ikki semestrda 40 kredit to'plash shart, aks holda Konstanzdagi o'qish tugaydi.",
+        "ru": "Для тех, чей аттестат даёт право учиться в вузе дома, но не в Германии; заменяет Studienkolleg. За два семестра нужно набрать 40 кредитов, иначе учёба в Констанце заканчивается."
+      },
+      "source": "trial",
+      "quote": "You can start the program after completing the aptitude test, and then have two semesters to show that you fulfil the study requirements.",
+      "intakes": [
+        {
+          "term": "2027-03",
+          "closes": "2027-01-15",
+          "source": "apply-direct",
+          "quote": "January 15, 2027, 11:59 p.m. (CET/German local time) … This also applies to admission into a higher semester, provided the relevant requirements are met, as well as to the trial study program for international applicants.",
+          "note": {
+            "en": "The day ends at 23:59 German time, which is 03:59 on 16 January in Tashkent. The application portal is switched off from noon on 22 December 2026 until noon on 4 January 2027 (16:00 in Tashkent). Before you apply the Studienkolleg has to check your certificate, which can take three to four weeks: ask for it at once.",
+            "uz": "Kun Germaniya vaqti bilan 23:59 da tugaydi, bu Toshkentda 16-yanvar 03:59. Ariza portali 2026-yil 22-dekabr kunduzi soat 12:00 dan 2027-yil 4-yanvar soat 12:00 gacha (Toshkentda 16:00) o'chirilgan. Ariza berishdan oldin Studienkolleg hujjatingizni tekshirishi kerak, bu uch-to'rt hafta olishi mumkin: darhol so'rang.",
+            "ru": "День заканчивается в 23:59 по Германии, это 03:59 16 января в Ташкенте. Портал подачи отключён с полудня 22 декабря 2026 года до полудня 4 января 2027 года (16:00 в Ташкенте). До подачи Studienkolleg должен проверить ваш документ, это может занять три–четыре недели: подайте запрос сразу."
+          }
+        },
+        {
+          "term": "2027-09",
+          "closes": "2027-06-01",
+          "source": "set-req",
+          "quote": "You can either start your studies in the winter semester (Deadline of Application: June 01) or in the summer semester",
+          "note": {
+            "en": "The page gives this day for every year, without naming 2027. The portal opens around 1 May.",
+            "uz": "Sahifa bu kunni har yil uchun beradi, 2027-yil alohida yozilmagan. Portal taxminan 1-mayda ochiladi.",
+            "ru": "Страница называет этот день для каждого года, 2027 год отдельно не указан. Портал откроется примерно 1 мая."
+          }
+        }
+      ],
+      "admission_requirements": [
+        {
+          "kind": "education",
+          "need": "school",
+          "source": "trial",
+          "quote": "You have a diploma from a foreign secondary school which allows you to study in your home country"
+        },
+        {
+          "kind": "other",
+          "source": "trial",
+          "quote": "Documents are not recognized, but admission to the prepratory year program > you can apply for the Trial Study program",
+          "note": {
+            "en": "The Studienkolleg Konstanz has checked your certificate and admits you to the preparatory year. If it recognises the certificate fully, you apply for the regular bachelor's programme instead.",
+            "uz": "Studienkolleg Konstanz attestatingizni tekshirib, tayyorlov yiliga ruxsat bergan. Attestat to'liq tan olinsa, oddiy bakalavrga ariza beriladi.",
+            "ru": "Studienkolleg Konstanz проверил ваш аттестат и допускает к подготовительному году. Если аттестат признан полностью, подают на обычный бакалавриат."
+          }
+        },
+        {
+          "kind": "other",
+          "source": "trial",
+          "quote": "You need to show proof that you have taken and passed one of the following tests:",
+          "note": {
+            "en": "One aptitude test is passed: the online test of the university in English (free, next on 15 January 2027, interviews on 19 January), its online test in German (free, 22 January 2027), TestAS above 50 in each module, or SAT above 1200.",
+            "uz": "Bitta qobiliyat testi topshirilgan: universitetning ingliz tilidagi onlayn testi (bepul, keyingisi 2027-yil 15-yanvar, suhbat 19-yanvar), nemis tilidagi onlayn testi (bepul, 2027-yil 22-yanvar), har bir modulda 50 dan yuqori TestAS yoki 1200 dan yuqori SAT.",
+            "ru": "Сдан один тест способностей: онлайн-тест вуза на английском (бесплатно, ближайший 15 января 2027 года, собеседования 19 января), его онлайн-тест на немецком (бесплатно, 22 января 2027 года), TestAS выше 50 в каждом модуле или SAT выше 1200."
+          }
+        },
+        {
+          "kind": "other",
+          "source": "trial",
+          "quote": "The deans in the degree program will set up a 15-minute online advising session to discuss the format and requirements of the Trial Study.",
+          "note": {
+            "en": "An online talk of 15 minutes with the programme is held before enrolment.",
+            "uz": "O'qishga yozilishdan oldin dastur bilan 15 daqiqalik onlayn suhbat o'tkaziladi.",
+            "ru": "До зачисления проходит 15-минутная онлайн-беседа с программой."
+          }
+        }
+      ],
+      "language_routes": [
+        {
+          "kind": "certificate",
+          "test": "cefr_en",
+          "min_total": 4,
+          "source": "trial",
+          "quote": "Proof of language proficiency (at least B2 English)",
+          "note": {
+            "en": "The programme accepts IELTS, TOEFL and others at level B2 and does not accept Duolingo.",
+            "uz": "Dastur B2 darajasidagi IELTS, TOEFL va boshqalarni qabul qiladi, Duolingo qabul qilinmaydi.",
+            "ru": "Программа принимает IELTS, TOEFL и другие уровня B2, Duolingo не принимает."
+          }
+        }
+      ],
+      "tuition_fees": [
+        {
+          "kind": "tuition",
+          "amount_min": 1500,
+          "amount_max": 1500,
+          "currency": "EUR",
+          "per": "semester",
+          "source": "intl-degree",
+          "quote": "Tuition fees for non-EU/EEA students: €1,500 per semester (€3,000 per year)."
+        },
+        {
+          "kind": "other",
+          "amount_min": 207.5,
+          "amount_max": 207.5,
+          "currency": "EUR",
+          "per": "semester",
+          "source": "costs",
+          "quote": "All HTWG Konstanz students are required to pay semester fees of € 207,50.",
+          "note": {
+            "en": "Semester fee, paid by every student besides the tuition.",
+            "uz": "Semestr badali: har bir talaba kontraktdan tashqari to'laydi.",
+            "ru": "Семестровый взнос: его платит каждый студент сверх платы за обучение."
+          }
+        },
+        {
+          "kind": "application",
+          "currency": "EUR",
+          "per": "once",
+          "source": "trial",
+          "said": false
+        }
+      ],
+      "scholarships": [
+        {
+          "name": {
+            "en": "Scholarship of the university",
+            "uz": "Universitet stipendiyasi",
+            "ru": "Стипендия вуза"
+          },
+          "source": "stk-finance",
+          "said": false,
+          "note": {
+            "en": "The page says that the universities of the state do not award scholarships themselves and points to the DAAD and other organisations.",
+            "uz": "Sahifada yozilishicha, bu yerdagi universitetlarning o'zi stipendiya bermaydi, DAAD va boshqa tashkilotlarga murojaat qilish tavsiya etiladi.",
+            "ru": "На странице сказано, что вузы земли сами стипендий не дают, и названы DAAD и другие организации."
+          }
+        }
+      ],
+      "required_documents": [
+        {
+          "type": "other",
+          "source": "trial",
+          "quote": "Diploma recognition (from the Studienkolleg)",
+          "note": {
+            "en": "Result of the check of your certificate by the Studienkolleg Konstanz.",
+            "uz": "Studienkolleg Konstanzning attestatni tekshirish natijasi.",
+            "ru": "Результат проверки аттестата в Studienkolleg Konstanz."
+          }
+        },
+        {
+          "type": "other",
+          "source": "trial",
+          "quote": "Result from one of the aptitude tests",
+          "note": {
+            "en": "Result of one of the aptitude tests named above.",
+            "uz": "Yuqorida aytilgan qobiliyat testlaridan birining natijasi.",
+            "ru": "Результат одного из названных тестов способностей."
+          }
+        },
+        {
+          "type": "language_cert",
+          "source": "trial",
+          "quote": "Proof of language proficiency (at least B2 English)"
+        },
+        {
+          "type": "cv",
+          "source": "trial",
+          "quote": "Complete chronological CV in English or German"
+        },
+        {
+          "type": "other",
+          "source": "trial",
+          "quote": "Statement and proof: Have you already taken part in a similar Trial Study or similar degree program in Baden-Württemberg?",
+          "note": {
+            "en": "Statement whether you have been in a trial study in Baden-Württemberg before.",
+            "uz": "Baden-Württembergda ilgari sinov o'qishida qatnashganingiz haqida bayonot.",
+            "ru": "Заявление о том, проходили ли вы раньше пробную учёбу в Баден-Вюртемберге."
+          }
+        }
+      ]
+    },
+    {
+      "code": "bachelor-set",
+      "level": "bachelor",
+      "name": {
+        "en": "Bachelor: Sustainable Engineering and Future Technologies (English)",
+        "uz": "Bakalavr: Barqaror muhandislik va kelajak texnologiyalari (ingliz tilida)",
+        "ru": "Бакалавриат: устойчивая инженерия и технологии будущего (на английском)"
+      },
+      "teach": [
+        "en",
+        "de"
+      ],
+      "fields": [
+        "engineering"
+      ],
+      "months": 42,
+      "method": "portal",
+      "apply_url": "https://www.htwg-konstanz.de/en/academics/admissions/bachelor-application/direct-application-without-hochschulstart",
+      "note": {
+        "en": "You apply directly in the portal of the university; there is no selection, whoever meets the conditions gets a place. Some lectures from the third semester on are held in German.",
+        "uz": "Ariza to'g'ridan-to'g'ri universitet portalida beriladi; tanlov yo'q, shartlarga to'g'ri kelgan har kim joy oladi. Uchinchi semestrdan ayrim ma'ruzalar nemis tilida o'tiladi.",
+        "ru": "Заявление подаётся прямо на портале вуза; отбора нет, место получает каждый, кто подходит по условиям. С третьего семестра часть лекций идёт на немецком."
+      },
+      "source": "intl-degree",
+      "quote": "Language of Instruction: English (and some German held lectures from 3rd semester onwards) … Length of studies: 7 semesters (including Integrated Internship Semester)",
+      "intakes": [
+        {
+          "term": "2027-03",
+          "closes": "2027-01-15",
+          "source": "set-req",
+          "quote": "Extended deadline for summer semester 2027: January 15, 2027, 11:59 p.m. (CET/German local time)",
+          "note": {
+            "en": "The day ends at 23:59 German time, which is 03:59 on 16 January in Tashkent. The application portal is switched off from noon on 22 December 2026 until noon on 4 January 2027 (16:00 in Tashkent). Before you apply the Studienkolleg has to check your certificate, which can take three to four weeks: ask for it at once.",
+            "uz": "Kun Germaniya vaqti bilan 23:59 da tugaydi, bu Toshkentda 16-yanvar 03:59. Ariza portali 2026-yil 22-dekabr kunduzi soat 12:00 dan 2027-yil 4-yanvar soat 12:00 gacha (Toshkentda 16:00) o'chirilgan. Ariza berishdan oldin Studienkolleg hujjatingizni tekshirishi kerak, bu uch-to'rt hafta olishi mumkin: darhol so'rang.",
+            "ru": "День заканчивается в 23:59 по Германии, это 03:59 16 января в Ташкенте. Портал подачи отключён с полудня 22 декабря 2026 года до полудня 4 января 2027 года (16:00 в Ташкенте). До подачи Studienkolleg должен проверить ваш документ, это может занять три–четыре недели: подайте запрос сразу."
+          }
+        },
+        {
+          "term": "2027-09",
+          "closes": "2027-06-01",
+          "source": "intl-degree",
+          "quote": "Application Deadlines: January 15 for SS 2027, June 1 for WS 2027",
+          "note": {
+            "en": "The portal opens around 1 May.",
+            "uz": "Portal taxminan 1-mayda ochiladi.",
+            "ru": "Портал откроется примерно 1 мая."
+          }
+        }
+      ],
+      "admission_requirements": [
+        {
+          "kind": "education",
+          "need": "school",
+          "source": "apply-direct",
+          "quote": "Proof of a higher education entrance qualification (school-leaving certificate / diploma)"
+        },
+        {
+          "kind": "other",
+          "source": "apply-direct",
+          "quote": "If you do not have a German higher education entrance qualification, the Studienkolleg at HTWG Konstanz must first assess your diplomas and certificates.",
+          "note": {
+            "en": "Your school certificate is recognised for direct entry: the Studienkolleg in Konstanz checks this free of charge before you apply. If it is not enough, the way leads through the Studienkolleg.",
+            "uz": "Attestatingiz to'g'ridan-to'g'ri qabul uchun tan olingan: buni ariza berishdan oldin Konstanzdagi Studienkolleg bepul tekshiradi. Yetarli bo'lmasa, yo'l Studienkolleg orqali o'tadi.",
+            "ru": "Ваш аттестат признан достаточным для прямого поступления: до подачи это бесплатно проверяет Studienkolleg в Констанце. Если его мало, путь идёт через Studienkolleg."
+          }
+        },
+        {
+          "kind": "other",
+          "mandatory": false,
+          "source": "set-req",
+          "quote": "It is highly recommended, to have A2 German skills when they start their studies.",
+          "note": {
+            "en": "German at level A2 is recommended at the start.",
+            "uz": "O'qish boshida nemis tili A2 darajasi tavsiya etiladi.",
+            "ru": "К началу рекомендуется немецкий уровня A2."
+          }
+        }
+      ],
+      "language_routes": [
+        {
+          "kind": "certificate",
+          "test": "cefr_en",
+          "min_total": 4,
+          "source": "set-req",
+          "quote": "All applicants to the SET program must have B2 level English skills or higher. In addition, they are required to provide evidence of this proficiency through official certification, such as IELTS or TOEFL, among others.",
+          "note": {
+            "en": "Duolingo is not accepted. The page names no points.",
+            "uz": "Duolingo qabul qilinmaydi. Sahifada ball ko'rsatilmagan.",
+            "ru": "Duolingo не принимается. Баллы на странице не названы."
+          }
+        }
+      ],
+      "tuition_fees": [
+        {
+          "kind": "tuition",
+          "amount_min": 1500,
+          "amount_max": 1500,
+          "currency": "EUR",
+          "per": "semester",
+          "source": "intl-degree",
+          "quote": "Tuition fees for non-EU/EEA students: €1,500 per semester (€3,000 per year)."
+        },
+        {
+          "kind": "other",
+          "amount_min": 207.5,
+          "amount_max": 207.5,
+          "currency": "EUR",
+          "per": "semester",
+          "source": "costs",
+          "quote": "All HTWG Konstanz students are required to pay semester fees of € 207,50.",
+          "note": {
+            "en": "Semester fee, paid by every student besides the tuition.",
+            "uz": "Semestr badali: har bir talaba kontraktdan tashqari to'laydi.",
+            "ru": "Семестровый взнос: его платит каждый студент сверх платы за обучение."
+          }
+        },
+        {
+          "kind": "application",
+          "currency": "EUR",
+          "per": "once",
+          "source": "set-req",
+          "said": false
+        }
+      ],
+      "scholarships": [
+        {
+          "name": {
+            "en": "Scholarship of the university",
+            "uz": "Universitet stipendiyasi",
+            "ru": "Стипендия вуза"
+          },
+          "source": "stk-finance",
+          "said": false,
+          "note": {
+            "en": "The page says that the universities of the state do not award scholarships themselves and points to the DAAD and other organisations.",
+            "uz": "Sahifada yozilishicha, bu yerdagi universitetlarning o'zi stipendiya bermaydi, DAAD va boshqa tashkilotlarga murojaat qilish tavsiya etiladi.",
+            "ru": "На странице сказано, что вузы земли сами стипендий не дают, и названы DAAD и другие организации."
+          }
+        }
+      ],
+      "required_documents": [
+        {
+          "type": "passport",
+          "source": "recog-form",
+          "quote": "Pass- oder Ausweiskopie (PDF) / Copy of passport or identity card (pdf) *"
+        },
+        {
+          "type": "school_diploma",
+          "source": "apply-direct",
+          "quote": "Proof of a higher education entrance qualification (school-leaving certificate / diploma)",
+          "note": {
+            "en": "Certificates in English or French need no translation, all others do.",
+            "uz": "Ingliz yoki fransuz tilidagi hujjatlarga tarjima kerak emas, qolganlariga kerak.",
+            "ru": "Документы на английском и французском переводить не нужно, остальные нужно."
+          }
+        },
+        {
+          "type": "school_transcript",
+          "source": "recog-form",
+          "quote": "Secondary school leaving certificate (in original language) including transcript of subjects and grades as well as grading system, with translation (pdf) *"
+        },
+        {
+          "type": "other",
+          "source": "apply-direct",
+          "quote": "Proof of a (preliminary) certificate of recognition from Studienkolleg Konstanz",
+          "note": {
+            "en": "Recognition of your certificate by the Studienkolleg Konstanz: you ask for it online and free of charge before you apply.",
+            "uz": "Attestatning Studienkolleg Konstanz tomonidan tan olinishi: ariza berishdan oldin onlayn va bepul so'raladi.",
+            "ru": "Признание аттестата в Studienkolleg Konstanz: запрашивается онлайн и бесплатно до подачи."
+          }
+        },
+        {
+          "type": "other",
+          "source": "apply-direct",
+          "quote": "Proof of participation in a study orientation procedure, e.g., was-studiere-ich.de (only available in German)",
+          "note": {
+            "en": "Certificate of the orientation test: for example from was-studiere-ich.de; the result does not matter, only taking part.",
+            "uz": "Yo'nalish tanlash testi sertifikati: masalan, was-studiere-ich.de; natija emas, qatnashish muhim.",
+            "ru": "Сертификат теста профориентации: например, was-studiere-ich.de; важен не результат, а участие."
+          }
+        },
+        {
+          "type": "cv",
+          "source": "apply-direct",
+          "quote": "Tabular résumé /CV"
+        },
+        {
+          "type": "language_cert",
+          "source": "set-req",
+          "quote": "Evidence of English proficiency, at least B2 level"
+        }
+      ]
+    },
+    {
+      "code": "bachelor-en-open",
+      "level": "bachelor",
+      "name": {
+        "en": "Bachelor in English without selection (engineering)",
+        "uz": "Ingliz tilidagi bakalavr, tanlovsiz (muhandislik)",
+        "ru": "Бакалавриат на английском без отбора (инженерия)"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "engineering",
+        "it"
+      ],
+      "majors": [
+        "Electrical Engineering and Information Technology",
+        "Smart Mobility Systems"
+      ],
+      "months": 42,
+      "method": "portal",
+      "apply_url": "https://www.htwg-konstanz.de/en/academics/admissions/bachelor-application/direct-application-without-hochschulstart",
+      "note": {
+        "en": "You apply directly in the portal of the university. Smart Mobility Systems starts only in winter.",
+        "uz": "Ariza to'g'ridan-to'g'ri universitet portalida beriladi. Smart Mobility Systems faqat qishda boshlanadi.",
+        "ru": "Заявление подаётся прямо на портале вуза. Smart Mobility Systems начинается только зимой."
+      },
+      "source": "intl-degree",
+      "quote": "Smart Mobility Systems Degree: Bachelor of Engineering Language of Instruction: English Length of studies: 7 semesters (including Integrated Internship Semester)",
+      "intakes": [
+        {
+          "term": "2027-03",
+          "closes": "2027-01-15",
+          "starts_on": "2027-03-01",
+          "source": "apply-direct",
+          "quote": "January 15 for the summer semester … (March 1 – August 31), applications accepted from around the end of October",
+          "note": {
+            "en": "Only Electrical Engineering and Information Technology starts in March. The page gives this day for every year, without naming 2027. The application portal is switched off from noon on 22 December 2026 until noon on 4 January 2027 (16:00 in Tashkent). Before you apply the Studienkolleg has to check your certificate, which can take three to four weeks: ask for it at once.",
+            "uz": "Martda faqat Elektrotexnika va axborot texnologiyalari boshlanadi. Sahifa bu kunni har yil uchun beradi, 2027-yil alohida yozilmagan. Ariza portali 2026-yil 22-dekabr kunduzi soat 12:00 dan 2027-yil 4-yanvar soat 12:00 gacha (Toshkentda 16:00) o'chirilgan. Ariza berishdan oldin Studienkolleg hujjatingizni tekshirishi kerak, bu uch-to'rt hafta olishi mumkin: darhol so'rang.",
+            "ru": "В марте начинается только электротехника и информационные технологии. Страница называет этот день для каждого года, 2027 год отдельно не указан. Портал подачи отключён с полудня 22 декабря 2026 года до полудня 4 января 2027 года (16:00 в Ташкенте). До подачи Studienkolleg должен проверить ваш документ, это может занять три–четыре недели: подайте запрос сразу."
+          }
+        },
+        {
+          "term": "2027-09",
+          "closes": "2027-07-15",
+          "starts_on": "2027-09-01",
+          "source": "apply-direct",
+          "quote": "July 15 for the winter semester (September 1 – February 28/29), applications accepted from May",
+          "note": {
+            "en": "The page gives this day for every year, without naming 2027.",
+            "uz": "Sahifa bu kunni har yil uchun beradi, 2027-yil alohida yozilmagan.",
+            "ru": "Страница называет этот день для каждого года, 2027 год отдельно не указан."
+          }
+        }
+      ],
+      "admission_requirements": [
+        {
+          "kind": "education",
+          "need": "school",
+          "source": "apply-direct",
+          "quote": "Proof of a higher education entrance qualification (school-leaving certificate / diploma)"
+        },
+        {
+          "kind": "other",
+          "source": "apply-direct",
+          "quote": "If you do not have a German higher education entrance qualification, the Studienkolleg at HTWG Konstanz must first assess your diplomas and certificates.",
+          "note": {
+            "en": "Your school certificate is recognised for direct entry: the Studienkolleg in Konstanz checks this free of charge before you apply. If it is not enough, the way leads through the Studienkolleg.",
+            "uz": "Attestatingiz to'g'ridan-to'g'ri qabul uchun tan olingan: buni ariza berishdan oldin Konstanzdagi Studienkolleg bepul tekshiradi. Yetarli bo'lmasa, yo'l Studienkolleg orqali o'tadi.",
+            "ru": "Ваш аттестат признан достаточным для прямого поступления: до подачи это бесплатно проверяет Studienkolleg в Констанце. Если его мало, путь идёт через Studienkolleg."
+          }
+        }
+      ],
+      "language_routes": [
+        {
+          "kind": "certificate",
+          "test": "cefr_en",
+          "min_total": 4,
+          "to_start": true,
+          "source": "zul-ba",
+          "quote": "3Ferner kann der erforderliche Sprachnachweis für die englische Sprache mit dem Mindestsprachniveau B2 durch die Vorlage eines der folgenden Dokumente erbracht werden [English: The proof of English, at least level B2, can also be given by one of the following documents]",
+          "note": {
+            "en": "TOEFL, TOEIC, IELTS or Cambridge at level B2; the statutes name no points. The certificate may follow until lectures begin.",
+            "uz": "TOEFL, TOEIC, IELTS yoki Cambridge, B2 darajasida; nizomda ball ko'rsatilmagan. Sertifikatni darslar boshlangunicha topshirish mumkin.",
+            "ru": "TOEFL, TOEIC, IELTS или Cambridge уровня B2; баллы в уставе не названы. Сертификат можно донести до начала лекций."
+          }
+        }
+      ],
+      "tuition_fees": [
+        {
+          "kind": "tuition",
+          "amount_min": 1500,
+          "amount_max": 1500,
+          "currency": "EUR",
+          "per": "semester",
+          "source": "intl-degree",
+          "quote": "Tuition fees for non-EU/EEA students: €1,500 per semester (€3,000 per year)."
+        },
+        {
+          "kind": "other",
+          "amount_min": 207.5,
+          "amount_max": 207.5,
+          "currency": "EUR",
+          "per": "semester",
+          "source": "costs",
+          "quote": "All HTWG Konstanz students are required to pay semester fees of € 207,50.",
+          "note": {
+            "en": "Semester fee, paid by every student besides the tuition.",
+            "uz": "Semestr badali: har bir talaba kontraktdan tashqari to'laydi.",
+            "ru": "Семестровый взнос: его платит каждый студент сверх платы за обучение."
+          }
+        },
+        {
+          "kind": "application",
+          "currency": "EUR",
+          "per": "once",
+          "source": "apply-direct",
+          "said": false
+        }
+      ],
+      "scholarships": [
+        {
+          "name": {
+            "en": "Scholarship of the university",
+            "uz": "Universitet stipendiyasi",
+            "ru": "Стипендия вуза"
+          },
+          "source": "stk-finance",
+          "said": false,
+          "note": {
+            "en": "The page says that the universities of the state do not award scholarships themselves and points to the DAAD and other organisations.",
+            "uz": "Sahifada yozilishicha, bu yerdagi universitetlarning o'zi stipendiya bermaydi, DAAD va boshqa tashkilotlarga murojaat qilish tavsiya etiladi.",
+            "ru": "На странице сказано, что вузы земли сами стипендий не дают, и названы DAAD и другие организации."
+          }
+        }
+      ],
+      "required_documents": [
+        {
+          "type": "passport",
+          "source": "recog-form",
+          "quote": "Pass- oder Ausweiskopie (PDF) / Copy of passport or identity card (pdf) *"
+        },
+        {
+          "type": "school_diploma",
+          "source": "apply-direct",
+          "quote": "Proof of a higher education entrance qualification (school-leaving certificate / diploma)",
+          "note": {
+            "en": "Certificates in English or French need no translation, all others do.",
+            "uz": "Ingliz yoki fransuz tilidagi hujjatlarga tarjima kerak emas, qolganlariga kerak.",
+            "ru": "Документы на английском и французском переводить не нужно, остальные нужно."
+          }
+        },
+        {
+          "type": "school_transcript",
+          "source": "recog-form",
+          "quote": "Secondary school leaving certificate (in original language) including transcript of subjects and grades as well as grading system, with translation (pdf) *"
+        },
+        {
+          "type": "other",
+          "source": "apply-direct",
+          "quote": "Proof of a (preliminary) certificate of recognition from Studienkolleg Konstanz",
+          "note": {
+            "en": "Recognition of your certificate by the Studienkolleg Konstanz: you ask for it online and free of charge before you apply.",
+            "uz": "Attestatning Studienkolleg Konstanz tomonidan tan olinishi: ariza berishdan oldin onlayn va bepul so'raladi.",
+            "ru": "Признание аттестата в Studienkolleg Konstanz: запрашивается онлайн и бесплатно до подачи."
+          }
+        },
+        {
+          "type": "other",
+          "source": "apply-direct",
+          "quote": "Proof of participation in a study orientation procedure, e.g., was-studiere-ich.de (only available in German)",
+          "note": {
+            "en": "Certificate of the orientation test: for example from was-studiere-ich.de; the result does not matter, only taking part.",
+            "uz": "Yo'nalish tanlash testi sertifikati: masalan, was-studiere-ich.de; natija emas, qatnashish muhim.",
+            "ru": "Сертификат теста профориентации: например, was-studiere-ich.de; важен не результат, а участие."
+          }
+        },
+        {
+          "type": "cv",
+          "source": "apply-direct",
+          "quote": "Tabular résumé /CV"
+        },
+        {
+          "type": "language_cert",
+          "source": "zul-ba",
+          "quote": "Können Nachweise gemäß Absatz 3 über die englischen Sprachkenntnisse für den gewählten Studiengang durch den/die Bewerber/in bis zum Bewerbungsschluss nicht vorgelegt werden, so können sie bis zum Vorlesungsbeginn [English: If the proof of English cannot be handed in by the closing day, it can follow until lectures begin]"
+        }
+      ]
+    },
+    {
+      "code": "bachelor-en-selective",
+      "level": "bachelor",
+      "name": {
+        "en": "Bachelor in English with selection (engineering and management)",
+        "uz": "Ingliz tilidagi bakalavr, tanlov asosida (muhandislik va menejment)",
+        "ru": "Бакалавриат на английском с отбором (инженерия и менеджмент)"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "engineering",
+        "business"
+      ],
+      "majors": [
+        "Electrical Engineering and Management",
+        "International Engineering and Management"
+      ],
+      "months": 42,
+      "method": "portal",
+      "apply_url": "https://www.htwg-konstanz.de/en/academics/admissions/bachelor-application/application-via-hochschulstartde",
+      "note": {
+        "en": "You need two accounts: first at hochschulstart.de, then in the portal of the university.",
+        "uz": "Ikki hisob kerak: avval hochschulstart.de, keyin universitet portali.",
+        "ru": "Нужны две регистрации: сначала на hochschulstart.de, затем на портале вуза."
+      },
+      "source": "intl-degree",
+      "quote": "International Engineering and Management Degree: Bachelor of Engineering Language of Instruction: English … Admission: Restricted Admission (see Statutes on Admission for Selection Criteria)",
+      "intakes": [
+        {
+          "term": "2027-03",
+          "closes": "2027-01-15",
+          "starts_on": "2027-03-01",
+          "source": "apply-hss",
+          "quote": "January 15 for the summer semester … (March 1 – August 31), applications accepted from around the end of October",
+          "note": {
+            "en": "The page gives this day for every year, without naming 2027. The application portal is switched off from noon on 22 December 2026 until noon on 4 January 2027 (16:00 in Tashkent). Before you apply the Studienkolleg has to check your certificate, which can take three to four weeks: ask for it at once.",
+            "uz": "Sahifa bu kunni har yil uchun beradi, 2027-yil alohida yozilmagan. Ariza portali 2026-yil 22-dekabr kunduzi soat 12:00 dan 2027-yil 4-yanvar soat 12:00 gacha (Toshkentda 16:00) o'chirilgan. Ariza berishdan oldin Studienkolleg hujjatingizni tekshirishi kerak, bu uch-to'rt hafta olishi mumkin: darhol so'rang.",
+            "ru": "Страница называет этот день для каждого года, 2027 год отдельно не указан. Портал подачи отключён с полудня 22 декабря 2026 года до полудня 4 января 2027 года (16:00 в Ташкенте). До подачи Studienkolleg должен проверить ваш документ, это может занять три–четыре недели: подайте запрос сразу."
+          }
+        },
+        {
+          "term": "2027-09",
+          "closes": "2027-07-15",
+          "starts_on": "2027-09-01",
+          "source": "apply-hss",
+          "quote": "July 15 for the winter semester (September 1 – February 28/29), applications accepted from May",
+          "note": {
+            "en": "The page gives this day for every year, without naming 2027.",
+            "uz": "Sahifa bu kunni har yil uchun beradi, 2027-yil alohida yozilmagan.",
+            "ru": "Страница называет этот день для каждого года, 2027 год отдельно не указан."
+          }
+        }
+      ],
+      "admission_requirements": [
+        {
+          "kind": "education",
+          "need": "school",
+          "source": "apply-hss",
+          "quote": "Proof of a higher education entrance qualification (school-leaving certificate / diploma)"
+        },
+        {
+          "kind": "other",
+          "source": "apply-hss",
+          "quote": "If you do not have a German higher education entrance qualification, the Studienkolleg at HTWG Konstanz must first assess your diplomas and certificates.",
+          "note": {
+            "en": "Your school certificate is recognised for direct entry: the Studienkolleg in Konstanz checks this free of charge before you apply. If it is not enough, the way leads through the Studienkolleg.",
+            "uz": "Attestatingiz to'g'ridan-to'g'ri qabul uchun tan olingan: buni ariza berishdan oldin Konstanzdagi Studienkolleg bepul tekshiradi. Yetarli bo'lmasa, yo'l Studienkolleg orqali o'tadi.",
+            "ru": "Ваш аттестат признан достаточным для прямого поступления: до подачи это бесплатно проверяет Studienkolleg в Констанце. Если его мало, путь идёт через Studienkolleg."
+          }
+        },
+        {
+          "kind": "contest",
+          "source": "intl-degree",
+          "quote": "Admission: Restricted Admission (see Statutes on Admission for Selection Criteria)"
+        }
+      ],
+      "language_routes": [
+        {
+          "kind": "certificate",
+          "test": "cefr_en",
+          "min_total": 4,
+          "to_start": true,
+          "source": "zul-ba",
+          "quote": "3Ferner kann der erforderliche Sprachnachweis für die englische Sprache mit dem Mindestsprachniveau B2 durch die Vorlage eines der folgenden Dokumente erbracht werden [English: The proof of English, at least level B2, can also be given by one of the following documents]",
+          "note": {
+            "en": "TOEFL, TOEIC, IELTS or Cambridge at level B2; the statutes name no points. The certificate may follow until lectures begin.",
+            "uz": "TOEFL, TOEIC, IELTS yoki Cambridge, B2 darajasida; nizomda ball ko'rsatilmagan. Sertifikatni darslar boshlangunicha topshirish mumkin.",
+            "ru": "TOEFL, TOEIC, IELTS или Cambridge уровня B2; баллы в уставе не названы. Сертификат можно донести до начала лекций."
+          }
+        }
+      ],
+      "tuition_fees": [
+        {
+          "kind": "tuition",
+          "amount_min": 1500,
+          "amount_max": 1500,
+          "currency": "EUR",
+          "per": "semester",
+          "source": "intl-degree",
+          "quote": "Tuition fees for non-EU/EEA students: €1,500 per semester (€3,000 per year)."
+        },
+        {
+          "kind": "other",
+          "amount_min": 207.5,
+          "amount_max": 207.5,
+          "currency": "EUR",
+          "per": "semester",
+          "source": "costs",
+          "quote": "All HTWG Konstanz students are required to pay semester fees of € 207,50.",
+          "note": {
+            "en": "Semester fee, paid by every student besides the tuition.",
+            "uz": "Semestr badali: har bir talaba kontraktdan tashqari to'laydi.",
+            "ru": "Семестровый взнос: его платит каждый студент сверх платы за обучение."
+          }
+        },
+        {
+          "kind": "application",
+          "currency": "EUR",
+          "per": "once",
+          "source": "apply-hss",
+          "said": false
+        }
+      ],
+      "scholarships": [
+        {
+          "name": {
+            "en": "Scholarship of the university",
+            "uz": "Universitet stipendiyasi",
+            "ru": "Стипендия вуза"
+          },
+          "source": "stk-finance",
+          "said": false,
+          "note": {
+            "en": "The page says that the universities of the state do not award scholarships themselves and points to the DAAD and other organisations.",
+            "uz": "Sahifada yozilishicha, bu yerdagi universitetlarning o'zi stipendiya bermaydi, DAAD va boshqa tashkilotlarga murojaat qilish tavsiya etiladi.",
+            "ru": "На странице сказано, что вузы земли сами стипендий не дают, и названы DAAD и другие организации."
+          }
+        }
+      ],
+      "required_documents": [
+        {
+          "type": "passport",
+          "source": "recog-form",
+          "quote": "Pass- oder Ausweiskopie (PDF) / Copy of passport or identity card (pdf) *"
+        },
+        {
+          "type": "school_diploma",
+          "source": "apply-hss",
+          "quote": "Proof of a higher education entrance qualification (school-leaving certificate / diploma)",
+          "note": {
+            "en": "Certificates in English or French need no translation, all others do.",
+            "uz": "Ingliz yoki fransuz tilidagi hujjatlarga tarjima kerak emas, qolganlariga kerak.",
+            "ru": "Документы на английском и французском переводить не нужно, остальные нужно."
+          }
+        },
+        {
+          "type": "school_transcript",
+          "source": "recog-form",
+          "quote": "Secondary school leaving certificate (in original language) including transcript of subjects and grades as well as grading system, with translation (pdf) *"
+        },
+        {
+          "type": "other",
+          "source": "apply-hss",
+          "quote": "Proof of a (preliminary) certificate of recognition from Studienkolleg Konstanz",
+          "note": {
+            "en": "Recognition of your certificate by the Studienkolleg Konstanz: you ask for it online and free of charge before you apply.",
+            "uz": "Attestatning Studienkolleg Konstanz tomonidan tan olinishi: ariza berishdan oldin onlayn va bepul so'raladi.",
+            "ru": "Признание аттестата в Studienkolleg Konstanz: запрашивается онлайн и бесплатно до подачи."
+          }
+        },
+        {
+          "type": "other",
+          "source": "apply-hss",
+          "quote": "Proof of participation in a study orientation procedure, e.g., was-studiere-ich.de (only available in German)",
+          "note": {
+            "en": "Certificate of the orientation test: for example from was-studiere-ich.de; the result does not matter, only taking part.",
+            "uz": "Yo'nalish tanlash testi sertifikati: masalan, was-studiere-ich.de; natija emas, qatnashish muhim.",
+            "ru": "Сертификат теста профориентации: например, was-studiere-ich.de; важен не результат, а участие."
+          }
+        },
+        {
+          "type": "cv",
+          "source": "apply-hss",
+          "quote": "Tabular résumé /CV"
+        },
+        {
+          "type": "language_cert",
+          "source": "zul-ba",
+          "quote": "Können Nachweise gemäß Absatz 3 über die englischen Sprachkenntnisse für den gewählten Studiengang durch den/die Bewerber/in bis zum Bewerbungsschluss nicht vorgelegt werden, so können sie bis zum Vorlesungsbeginn [English: If the proof of English cannot be handed in by the closing day, it can follow until lectures begin]"
+        }
+      ]
+    },
+    {
+      "code": "bachelor-de",
+      "level": "bachelor",
+      "name": {
+        "en": "Bachelor in German",
+        "uz": "Nemis tilidagi bakalavr",
+        "ru": "Бакалавриат на немецком"
+      },
+      "teach": [
+        "de"
+      ],
+      "fields": [
+        "engineering",
+        "business",
+        "it",
+        "architecture",
+        "design",
+        "health"
+      ],
+      "method": "portal",
+      "apply_url": "https://www.htwg-konstanz.de/en/academics/admissions/bachelor-application/application-via-hochschulstartde",
+      "note": {
+        "en": "Most programmes go through hochschulstart.de and the portal of the university. Some start only in winter: Applied Artificial Intelligence, Environmental Engineering, Health Informatics, Process Engineering.",
+        "uz": "Ko'p dasturlarga hochschulstart.de va universitet portali orqali ariza beriladi. Ayrimlari faqat qishda boshlanadi: amaliy sun'iy intellekt, atrof-muhit muhandisligi, tibbiy informatika, texnologik jarayonlar muhandisligi.",
+        "ru": "На большинство программ подают через hochschulstart.de и портал вуза. Некоторые начинаются только зимой: прикладной искусственный интеллект, экологическая инженерия, медицинская информатика, технологические процессы."
+      },
+      "source": "recognition",
+      "quote": "German universities of applied sciences offer degree programs primarily in German (most) as well as English.",
+      "intakes": [
+        {
+          "term": "2027-03",
+          "closes": "2027-01-15",
+          "starts_on": "2027-03-01",
+          "source": "apply-hss",
+          "quote": "January 15 for the summer semester … (March 1 – August 31), applications accepted from around the end of October",
+          "note": {
+            "en": "The page gives this day for every year, without naming 2027. The application portal is switched off from noon on 22 December 2026 until noon on 4 January 2027 (16:00 in Tashkent). Before you apply the Studienkolleg has to check your certificate, which can take three to four weeks: ask for it at once.",
+            "uz": "Sahifa bu kunni har yil uchun beradi, 2027-yil alohida yozilmagan. Ariza portali 2026-yil 22-dekabr kunduzi soat 12:00 dan 2027-yil 4-yanvar soat 12:00 gacha (Toshkentda 16:00) o'chirilgan. Ariza berishdan oldin Studienkolleg hujjatingizni tekshirishi kerak, bu uch-to'rt hafta olishi mumkin: darhol so'rang.",
+            "ru": "Страница называет этот день для каждого года, 2027 год отдельно не указан. Портал подачи отключён с полудня 22 декабря 2026 года до полудня 4 января 2027 года (16:00 в Ташкенте). До подачи Studienkolleg должен проверить ваш документ, это может занять три–четыре недели: подайте запрос сразу."
+          }
+        },
+        {
+          "term": "2027-09",
+          "closes": "2027-07-15",
+          "starts_on": "2027-09-01",
+          "source": "apply-hss",
+          "quote": "July 15 for the winter semester (September 1 – February 28/29), applications accepted from May",
+          "note": {
+            "en": "The page gives this day for every year, without naming 2027.",
+            "uz": "Sahifa bu kunni har yil uchun beradi, 2027-yil alohida yozilmagan.",
+            "ru": "Страница называет этот день для каждого года, 2027 год отдельно не указан."
+          }
+        }
+      ],
+      "admission_requirements": [
+        {
+          "kind": "education",
+          "need": "school",
+          "source": "apply-hss",
+          "quote": "Proof of a higher education entrance qualification (school-leaving certificate / diploma)"
+        },
+        {
+          "kind": "other",
+          "source": "apply-hss",
+          "quote": "If you do not have a German higher education entrance qualification, the Studienkolleg at HTWG Konstanz must first assess your diplomas and certificates.",
+          "note": {
+            "en": "Your school certificate is recognised for direct entry: the Studienkolleg in Konstanz checks this free of charge before you apply. If it is not enough, the way leads through the Studienkolleg.",
+            "uz": "Attestatingiz to'g'ridan-to'g'ri qabul uchun tan olingan: buni ariza berishdan oldin Konstanzdagi Studienkolleg bepul tekshiradi. Yetarli bo'lmasa, yo'l Studienkolleg orqali o'tadi.",
+            "ru": "Ваш аттестат признан достаточным для прямого поступления: до подачи это бесплатно проверяет Studienkolleg в Констанце. Если его мало, путь идёт через Studienkolleg."
+          }
+        },
+        {
+          "kind": "contest",
+          "mandatory": false,
+          "source": "apply-hss",
+          "quote": "For degree programs with restricted admission, the selection criteria for each program (e.g., grades of the higher education entrance qualification, assessment of program-specific achievements, completed vocational training) are set out in the statutes on admission",
+          "note": {
+            "en": "Some programmes have limited places and choose mainly by the grades of the school certificate.",
+            "uz": "Ayrim dasturlarda joylar cheklangan, tanlov asosan attestat baholariga qarab bo'ladi.",
+            "ru": "На некоторых программах места ограничены, отбор идёт в основном по оценкам аттестата."
+          }
+        }
+      ],
+      "language_routes": [
+        {
+          "kind": "certificate",
+          "test": "dsh",
+          "min_total": 2,
+          "to_start": true,
+          "source": "intl",
+          "quote": "the DSH (minimum of DSH-2) or a comparable test (TestDaF: 4.0, telc: German C1 University)",
+          "note": {
+            "en": "Also accepted: telc Deutsch C1 Hochschule and the final exam of the Studienkolleg. You may apply before the exam if you are registered for it; it has to be passed before studies start.",
+            "uz": "Yana qabul qilinadi: telc Deutsch C1 Hochschule va Studienkolleg yakuniy imtihoni. Imtihonga yozilgan bo'lsangiz, undan oldin ham ariza berish mumkin; o'qish boshlanguncha topshirish shart.",
+            "ru": "Также принимаются telc Deutsch C1 Hochschule и выпускной экзамен Studienkolleg. Можно подать заявление до экзамена, если вы на него записаны; сдать его надо до начала учёбы."
+          }
+        },
+        {
+          "kind": "certificate",
+          "test": "testdaf",
+          "min_total": 4,
+          "to_start": true,
+          "source": "intl",
+          "quote": "a comparable test (TestDaF: 4.0, telc: German C1 University)",
+          "note": {
+            "en": "The admission statutes ask for level 4 on average; another page of the university asks for level 4 in all four parts.",
+            "uz": "Qabul nizomida o'rtacha 4-daraja so'ralgan; universitetning boshqa sahifasida to'rt qismning har birida 4 so'raladi.",
+            "ru": "По уставу приёма нужен в среднем уровень 4; на другой странице вуза требуется 4 в каждой из четырёх частей."
+          }
+        }
+      ],
+      "tuition_fees": [
+        {
+          "kind": "tuition",
+          "amount_min": 1500,
+          "amount_max": 1500,
+          "currency": "EUR",
+          "per": "semester",
+          "source": "intl-degree",
+          "quote": "Tuition fees for non-EU/EEA students: €1,500 per semester (€3,000 per year)."
+        },
+        {
+          "kind": "other",
+          "amount_min": 207.5,
+          "amount_max": 207.5,
+          "currency": "EUR",
+          "per": "semester",
+          "source": "costs",
+          "quote": "All HTWG Konstanz students are required to pay semester fees of € 207,50.",
+          "note": {
+            "en": "Semester fee, paid by every student besides the tuition.",
+            "uz": "Semestr badali: har bir talaba kontraktdan tashqari to'laydi.",
+            "ru": "Семестровый взнос: его платит каждый студент сверх платы за обучение."
+          }
+        },
+        {
+          "kind": "application",
+          "currency": "EUR",
+          "per": "once",
+          "source": "apply-hss",
+          "said": false
+        }
+      ],
+      "scholarships": [
+        {
+          "name": {
+            "en": "Scholarship of the university",
+            "uz": "Universitet stipendiyasi",
+            "ru": "Стипендия вуза"
+          },
+          "source": "stk-finance",
+          "said": false,
+          "note": {
+            "en": "The page says that the universities of the state do not award scholarships themselves and points to the DAAD and other organisations.",
+            "uz": "Sahifada yozilishicha, bu yerdagi universitetlarning o'zi stipendiya bermaydi, DAAD va boshqa tashkilotlarga murojaat qilish tavsiya etiladi.",
+            "ru": "На странице сказано, что вузы земли сами стипендий не дают, и названы DAAD и другие организации."
+          }
+        }
+      ],
+      "required_documents": [
+        {
+          "type": "passport",
+          "source": "recog-form",
+          "quote": "Pass- oder Ausweiskopie (PDF) / Copy of passport or identity card (pdf) *"
+        },
+        {
+          "type": "school_diploma",
+          "source": "apply-hss",
+          "quote": "Proof of a higher education entrance qualification (school-leaving certificate / diploma)",
+          "note": {
+            "en": "Certificates in English or French need no translation, all others do.",
+            "uz": "Ingliz yoki fransuz tilidagi hujjatlarga tarjima kerak emas, qolganlariga kerak.",
+            "ru": "Документы на английском и французском переводить не нужно, остальные нужно."
+          }
+        },
+        {
+          "type": "school_transcript",
+          "source": "recog-form",
+          "quote": "Secondary school leaving certificate (in original language) including transcript of subjects and grades as well as grading system, with translation (pdf) *"
+        },
+        {
+          "type": "other",
+          "source": "apply-hss",
+          "quote": "Proof of a (preliminary) certificate of recognition from Studienkolleg Konstanz",
+          "note": {
+            "en": "Recognition of your certificate by the Studienkolleg Konstanz: you ask for it online and free of charge before you apply.",
+            "uz": "Attestatning Studienkolleg Konstanz tomonidan tan olinishi: ariza berishdan oldin onlayn va bepul so'raladi.",
+            "ru": "Признание аттестата в Studienkolleg Konstanz: запрашивается онлайн и бесплатно до подачи."
+          }
+        },
+        {
+          "type": "other",
+          "source": "apply-hss",
+          "quote": "Proof of participation in a study orientation procedure, e.g., was-studiere-ich.de (only available in German)",
+          "note": {
+            "en": "Certificate of the orientation test: for example from was-studiere-ich.de; the result does not matter, only taking part.",
+            "uz": "Yo'nalish tanlash testi sertifikati: masalan, was-studiere-ich.de; natija emas, qatnashish muhim.",
+            "ru": "Сертификат теста профориентации: например, was-studiere-ich.de; важен не результат, а участие."
+          }
+        },
+        {
+          "type": "cv",
+          "source": "apply-hss",
+          "quote": "Tabular résumé /CV"
+        },
+        {
+          "type": "language_cert",
+          "source": "intl",
+          "quote": "Simply include a document stating that you have registered for such an exam with your application. The exam must take place before the start of your studies."
+        }
+      ]
+    },
+    {
+      "code": "master-mai",
+      "level": "master",
+      "name": {
+        "en": "Master: Applied AI Transformation Management (English)",
+        "uz": "Magistratura: Applied AI Transformation Management (ingliz tilida)",
+        "ru": "Магистратура: Applied AI Transformation Management (на английском)"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "it",
+        "business",
+        "engineering"
+      ],
+      "months": 18,
+      "method": "portal",
+      "apply_url": "https://www.htwg-konstanz.de/en/academics/admissions/master/application",
+      "note": {
+        "en": "A new programme: the first group starts in summer 2027, and its accreditation is still under way.",
+        "uz": "Yangi dastur: birinchi guruh 2027-yil yozgi semestrda boshlaydi, akkreditatsiyasi hali tugamagan.",
+        "ru": "Новая программа: первая группа начинает летом 2027 года, аккредитация ещё идёт."
+      },
+      "source": "mai",
+      "quote": "The programme can be completed entirely in English, and you do not need to provide proof of German language skills.",
+      "intakes": [
+        {
+          "term": "2027-03",
+          "closes": "2027-01-15",
+          "source": "mai",
+          "quote": "The application deadline for the 2027 summer semester has been extended to January 15, 2027.",
+          "note": {
+            "en": "The page for master's applications gives the hour: 23:59 German time, which is 03:59 on 16 January in Tashkent. The application portal is switched off from noon on 22 December 2026 until noon on 4 January 2027 (16:00 in Tashkent). Before you apply the Studienkolleg has to check your certificate, which can take three to four weeks: ask for it at once.",
+            "uz": "Magistratura arizalari sahifasida soat ham bor: Germaniya vaqti bilan 23:59, bu Toshkentda 16-yanvar 03:59. Ariza portali 2026-yil 22-dekabr kunduzi soat 12:00 dan 2027-yil 4-yanvar soat 12:00 gacha (Toshkentda 16:00) o'chirilgan. Ariza berishdan oldin Studienkolleg hujjatingizni tekshirishi kerak, bu uch-to'rt hafta olishi mumkin: darhol so'rang.",
+            "ru": "На странице приёма в магистратуру указан час: 23:59 по Германии, это 03:59 16 января в Ташкенте. Портал подачи отключён с полудня 22 декабря 2026 года до полудня 4 января 2027 года (16:00 в Ташкенте). До подачи Studienkolleg должен проверить ваш документ, это может занять три–четыре недели: подайте запрос сразу."
+          }
+        },
+        {
+          "term": "2027-09",
+          "closes": "2027-06-01",
+          "source": "intl-degree",
+          "quote": "Application Deadlines: January 15 for SS 2027, June 1 for WS 2027"
+        }
+      ],
+      "admission_requirements": [
+        {
+          "kind": "education",
+          "need": "bachelor",
+          "source": "mai",
+          "quote": "Admission requirement: bachelor's degree with 210 ECTS (with 180 ECTS, admission subject to earning 30 additional ECTS)"
+        },
+        {
+          "kind": "other",
+          "source": "mai",
+          "quote": "completed with a final grade of 2.5 or better (German scale)",
+          "note": {
+            "en": "Your final grade is 2.5 or better on the German scale, where 1.0 is the best grade.",
+            "uz": "Diplom bahoingiz nemis shkalasida 2,5 yoki undan yaxshi (1,0 – eng yuqori baho).",
+            "ru": "Итоговая оценка 2,5 или лучше по немецкой шкале, где 1,0 – высший балл."
+          }
+        },
+        {
+          "kind": "other",
+          "source": "mai",
+          "quote": "at least 20 ECTS credits in mathematics, computer science and/or statistics and at least 20 ECTS credits in business, management and law are required",
+          "note": {
+            "en": "Your transcript shows 20 credits in mathematics, computer science or statistics and 20 in business, management or law.",
+            "uz": "Diplom ilovasida matematika, informatika yoki statistikadan 20 kredit va biznes, menejment yoki huquqdan 20 kredit bor.",
+            "ru": "В приложении к диплому есть 20 кредитов по математике, информатике или статистике и 20 по бизнесу, менеджменту или праву."
+          }
+        },
+        {
+          "kind": "contest",
+          "source": "mai",
+          "quote": "Places are allocated by ranking",
+          "note": {
+            "en": "15 places in each group; relevant work of nine months or more improves the ranking. There is no interview.",
+            "uz": "Har guruhda 15 joy; sohada to'qqiz oy yoki undan ko'p ishlash reytingni yaxshilaydi. Suhbat yo'q.",
+            "ru": "15 мест в группе; работа по теме от девяти месяцев улучшает место в рейтинге. Собеседования нет."
+          }
+        }
+      ],
+      "language_routes": [
+        {
+          "kind": "certificate",
+          "test": "toefl",
+          "min_total": 95,
+          "source": "zul-ma",
+          "quote": "TOEFL iBT mit mindestens 95 Punkten [English: TOEFL iBT with at least 95 points]"
+        },
+        {
+          "kind": "certificate",
+          "test": "ielts",
+          "min_total": 7,
+          "source": "zul-ma",
+          "quote": "IELTS Academic mit mindestens 7,0 Punkten [English: IELTS Academic with at least 7.0]",
+          "note": {
+            "en": "Cambridge B2 First or higher is accepted too.",
+            "uz": "Cambridge B2 First yoki undan yuqorisi ham qabul qilinadi.",
+            "ru": "Принимается и Cambridge B2 First или выше."
+          }
+        },
+        {
+          "kind": "moi",
+          "language": "en",
+          "source": "zul-ma",
+          "quote": "ein erfolgreich abgeschlossenes englischsprachiges grundständiges Hochschulstudium [English: a first degree completed in English]",
+          "note": {
+            "en": "Courses in English worth 15 credits in your first degree are enough as well.",
+            "uz": "Bakalavrda ingliz tilida o'tilgan 15 kreditlik fanlar ham yetarli.",
+            "ru": "Достаточно и 15 кредитов предметов на английском в первом дипломе."
+          }
+        }
+      ],
+      "tuition_fees": [
+        {
+          "kind": "tuition",
+          "amount_min": 1500,
+          "amount_max": 1500,
+          "currency": "EUR",
+          "per": "semester",
+          "source": "intl-degree",
+          "quote": "Tuition fees for non-EU/EEA students: €1,500 per semester (€3,000 per year)."
+        },
+        {
+          "kind": "other",
+          "amount_min": 207.5,
+          "amount_max": 207.5,
+          "currency": "EUR",
+          "per": "semester",
+          "source": "costs",
+          "quote": "All HTWG Konstanz students are required to pay semester fees of € 207,50.",
+          "note": {
+            "en": "Semester fee, paid by every student besides the tuition.",
+            "uz": "Semestr badali: har bir talaba kontraktdan tashqari to'laydi.",
+            "ru": "Семестровый взнос: его платит каждый студент сверх платы за обучение."
+          }
+        },
+        {
+          "kind": "application",
+          "currency": "EUR",
+          "per": "once",
+          "source": "apply-master",
+          "said": false
+        }
+      ],
+      "scholarships": [
+        {
+          "name": {
+            "en": "Scholarship of the university",
+            "uz": "Universitet stipendiyasi",
+            "ru": "Стипендия вуза"
+          },
+          "source": "stk-finance",
+          "said": false,
+          "note": {
+            "en": "The page says that the universities of the state do not award scholarships themselves and points to the DAAD and other organisations.",
+            "uz": "Sahifada yozilishicha, bu yerdagi universitetlarning o'zi stipendiya bermaydi, DAAD va boshqa tashkilotlarga murojaat qilish tavsiya etiladi.",
+            "ru": "На странице сказано, что вузы земли сами стипендий не дают, и названы DAAD и другие организации."
+          }
+        }
+      ],
+      "required_documents": [
+        {
+          "type": "passport",
+          "source": "recog-form",
+          "quote": "Pass- oder Ausweiskopie (PDF) / Copy of passport or identity card (pdf) *"
+        },
+        {
+          "type": "uni_diploma",
+          "source": "apply-master",
+          "quote": "Bachelor's certificate"
+        },
+        {
+          "type": "uni_transcript",
+          "source": "recog-form",
+          "quote": "Official university transcript with grading system and minimum passing grade for the award of the degree in the original language, incl. translation (pdf)"
+        },
+        {
+          "type": "school_diploma",
+          "source": "apply-master",
+          "quote": "Proof of a higher education entrance qualification (school-leaving certificate / diploma)"
+        },
+        {
+          "type": "other",
+          "source": "apply-master",
+          "quote": "Proof of a (preliminary) certificate of recognition from Studienkolleg Konstanz",
+          "note": {
+            "en": "Recognition of your diploma by the Studienkolleg Konstanz: you ask for it online and free of charge before you apply.",
+            "uz": "Diplomning Studienkolleg Konstanz tomonidan tan olinishi: ariza berishdan oldin onlayn va bepul so'raladi.",
+            "ru": "Признание диплома в Studienkolleg Konstanz: запрашивается онлайн и бесплатно до подачи."
+          }
+        },
+        {
+          "type": "cv",
+          "source": "apply-master",
+          "quote": "Tabular résumé /CV"
+        }
+      ]
+    },
+    {
+      "code": "master-mim",
+      "level": "master",
+      "name": {
+        "en": "Master: International Management Asia-Europe (English)",
+        "uz": "Magistratura: International Management Asia-Europe (ingliz tilida)",
+        "ru": "Магистратура: International Management Asia-Europe (на английском)"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "business"
+      ],
+      "months": 18,
+      "method": "portal",
+      "apply_url": "https://www.htwg-konstanz.de/en/academics/admissions/master/application",
+      "source": "mim",
+      "quote": "Language of Instruction: English Length of Studies: 3 semesters",
+      "intakes": [
+        {
+          "term": "2027-09",
+          "closes": "2027-06-01",
+          "source": "mim-req",
+          "quote": "The application deadline for the MIM program is June 1. The program starts exclusively in the winter semester.",
+          "note": {
+            "en": "The page gives this day for every year, without naming 2027. Interviews are in mid-June in Konstanz, decisions in mid to late July, classes begin in early October.",
+            "uz": "Sahifa bu kunni har yil uchun beradi, 2027-yil alohida yozilmagan. Suhbat iyun o'rtasida Konstanzda, qarorlar iyulning ikkinchi yarmida, darslar oktabr boshida boshlanadi.",
+            "ru": "Страница называет этот день для каждого года, 2027 год отдельно не указан. Собеседования в середине июня в Констанце, решения во второй половине июля, занятия с начала октября."
+          }
+        }
+      ],
+      "admission_requirements": [
+        {
+          "kind": "education",
+          "need": "bachelor",
+          "source": "mim-req",
+          "quote": "A completed three- or four-year undergraduate university degree",
+          "note": {
+            "en": "210 credits are required; with 180 you are admitted on condition that you earn the other 30.",
+            "uz": "210 kredit kerak; 180 kredit bilan qolgan 30 tasini to'plash sharti bilan qabul qilinadi.",
+            "ru": "Нужно 210 кредитов; со 180 принимают при условии, что вы доберёте ещё 30."
+          }
+        },
+        {
+          "kind": "other",
+          "source": "mim-req",
+          "quote": "A minimum grade point average of 2.5 (according to the German grading system, where grades range from 1.0 = highest grade to 5.0 = lowest grade)",
+          "note": {
+            "en": "Your average is 2.5 or better on the German scale, where 1.0 is the best grade.",
+            "uz": "O'rtacha bahoingiz nemis shkalasida 2,5 yoki undan yaxshi (1,0 – eng yuqori baho).",
+            "ru": "Средний балл 2,5 или лучше по немецкой шкале, где 1,0 – высший балл."
+          }
+        },
+        {
+          "kind": "interview",
+          "source": "mim-req",
+          "quote": "Shortlisted candidates will be invited to an interview, which will take place at HTWG Konstanz – University of Applied Sciences in mid-June.",
+          "note": {
+            "en": "The general page for master's applicants says that an interview can be held online if you tell them you are abroad at that time.",
+            "uz": "Magistratura arizalari umumiy sahifasida: o'sha paytda chet elda ekaningizni aytsangiz, suhbat onlayn o'tishi mumkin.",
+            "ru": "На общей странице приёма в магистратуру сказано: собеседование можно пройти онлайн, если сообщить, что вы в это время за границей."
+          }
+        }
+      ],
+      "language_routes": [
+        {
+          "kind": "certificate",
+          "test": "cefr_en",
+          "min_total": 4,
+          "source": "mim-req",
+          "quote": "Proof of advanced English language proficiency (at least level B2 according to the Common European Framework of Reference for Languages – CEFR)"
+        }
+      ],
+      "tuition_fees": [
+        {
+          "kind": "tuition",
+          "amount_min": 1500,
+          "amount_max": 1500,
+          "currency": "EUR",
+          "per": "semester",
+          "source": "intl-degree",
+          "quote": "Tuition fees for non-EU/EEA students: €1,500 per semester (€3,000 per year)."
+        },
+        {
+          "kind": "other",
+          "amount_min": 207.5,
+          "amount_max": 207.5,
+          "currency": "EUR",
+          "per": "semester",
+          "source": "costs",
+          "quote": "All HTWG Konstanz students are required to pay semester fees of € 207,50.",
+          "note": {
+            "en": "Semester fee, paid by every student besides the tuition.",
+            "uz": "Semestr badali: har bir talaba kontraktdan tashqari to'laydi.",
+            "ru": "Семестровый взнос: его платит каждый студент сверх платы за обучение."
+          }
+        },
+        {
+          "kind": "application",
+          "currency": "EUR",
+          "per": "once",
+          "source": "apply-master",
+          "said": false
+        }
+      ],
+      "scholarships": [
+        {
+          "name": {
+            "en": "Scholarship of the university",
+            "uz": "Universitet stipendiyasi",
+            "ru": "Стипендия вуза"
+          },
+          "source": "stk-finance",
+          "said": false,
+          "note": {
+            "en": "The page says that the universities of the state do not award scholarships themselves and points to the DAAD and other organisations.",
+            "uz": "Sahifada yozilishicha, bu yerdagi universitetlarning o'zi stipendiya bermaydi, DAAD va boshqa tashkilotlarga murojaat qilish tavsiya etiladi.",
+            "ru": "На странице сказано, что вузы земли сами стипендий не дают, и названы DAAD и другие организации."
+          }
+        }
+      ],
+      "required_documents": [
+        {
+          "type": "passport",
+          "source": "recog-form",
+          "quote": "Pass- oder Ausweiskopie (PDF) / Copy of passport or identity card (pdf) *"
+        },
+        {
+          "type": "uni_diploma",
+          "source": "apply-master",
+          "quote": "Bachelor's certificate"
+        },
+        {
+          "type": "uni_transcript",
+          "source": "recog-form",
+          "quote": "Official university transcript with grading system and minimum passing grade for the award of the degree in the original language, incl. translation (pdf)"
+        },
+        {
+          "type": "school_diploma",
+          "source": "apply-master",
+          "quote": "Proof of a higher education entrance qualification (school-leaving certificate / diploma)"
+        },
+        {
+          "type": "other",
+          "source": "apply-master",
+          "quote": "Proof of a (preliminary) certificate of recognition from Studienkolleg Konstanz",
+          "note": {
+            "en": "Recognition of your diploma by the Studienkolleg Konstanz: you ask for it online and free of charge before you apply.",
+            "uz": "Diplomning Studienkolleg Konstanz tomonidan tan olinishi: ariza berishdan oldin onlayn va bepul so'raladi.",
+            "ru": "Признание диплома в Studienkolleg Konstanz: запрашивается онлайн и бесплатно до подачи."
+          }
+        },
+        {
+          "type": "cv",
+          "source": "apply-master",
+          "quote": "Tabular résumé /CV"
+        }
+      ]
+    },
+    {
+      "code": "master-de",
+      "level": "master",
+      "name": {
+        "en": "Master in German",
+        "uz": "Nemis tilidagi magistratura",
+        "ru": "Магистратура на немецком"
+      },
+      "teach": [
+        "de"
+      ],
+      "fields": [
+        "engineering",
+        "business",
+        "it",
+        "architecture",
+        "design"
+      ],
+      "method": "portal",
+      "apply_url": "https://www.htwg-konstanz.de/en/academics/admissions/master/application",
+      "note": {
+        "en": "Each programme sets its own subjects and lowest grade; they stand in the admission statutes, in German. Some programmes start only in winter.",
+        "uz": "Har bir dastur o'z fanlari va eng past bahosini belgilaydi; ular nemis tilidagi qabul nizomida yozilgan. Ayrim dasturlar faqat qishda boshlanadi.",
+        "ru": "Каждая программа сама устанавливает предметы и низшую оценку; они указаны в уставе приёма на немецком. Некоторые программы начинаются только зимой."
+      },
+      "source": "recognition",
+      "quote": "German universities of applied sciences offer degree programs primarily in German (most) as well as English.",
+      "intakes": [
+        {
+          "term": "2027-03",
+          "closes": "2027-01-15",
+          "source": "apply-master",
+          "quote": "The application deadline for the 2027 summer semester has been extended to January 15, 2027, 11:59 p.m. (CET / German time).",
+          "note": {
+            "en": "The day ends at 23:59 German time, which is 03:59 on 16 January in Tashkent. The application portal is switched off from noon on 22 December 2026 until noon on 4 January 2027 (16:00 in Tashkent). Before you apply the Studienkolleg has to check your certificate, which can take three to four weeks: ask for it at once.",
+            "uz": "Kun Germaniya vaqti bilan 23:59 da tugaydi, bu Toshkentda 16-yanvar 03:59. Ariza portali 2026-yil 22-dekabr kunduzi soat 12:00 dan 2027-yil 4-yanvar soat 12:00 gacha (Toshkentda 16:00) o'chirilgan. Ariza berishdan oldin Studienkolleg hujjatingizni tekshirishi kerak, bu uch-to'rt hafta olishi mumkin: darhol so'rang.",
+            "ru": "День заканчивается в 23:59 по Германии, это 03:59 16 января в Ташкенте. Портал подачи отключён с полудня 22 декабря 2026 года до полудня 4 января 2027 года (16:00 в Ташкенте). До подачи Studienkolleg должен проверить ваш документ, это может занять три–четыре недели: подайте запрос сразу."
+          }
+        },
+        {
+          "term": "2027-09",
+          "closes": "2027-06-01",
+          "starts_on": "2027-09-01",
+          "source": "apply-master",
+          "quote": "June 1 for the winter semester (September 1 – February 28/29), applications accepted from May",
+          "note": {
+            "en": "The page gives this day for every year, without naming 2027.",
+            "uz": "Sahifa bu kunni har yil uchun beradi, 2027-yil alohida yozilmagan.",
+            "ru": "Страница называет этот день для каждого года, 2027 год отдельно не указан."
+          }
+        }
+      ],
+      "admission_requirements": [
+        {
+          "kind": "education",
+          "need": "bachelor",
+          "source": "zul-ma",
+          "quote": "Für den Abschluss des grundständigen Hochschulstudiums muss ein Umfang von 210 ECTS-Punkten nachgewiesen werden. [English: The first degree must comprise 210 ECTS credits.]",
+          "note": {
+            "en": "With 180 credits admission to a three-semester master's is possible on condition that you earn the other 30.",
+            "uz": "180 kredit bilan uch semestrlik magistraturaga qolgan 30 tasini to'plash sharti bilan qabul qilinish mumkin.",
+            "ru": "Со 180 кредитами на трёхсеместровую магистратуру принимают при условии, что вы доберёте ещё 30."
+          }
+        },
+        {
+          "kind": "other",
+          "source": "zul-ma",
+          "quote": "Ein mit überdurchschnittlichem Erfolg abgeschlossenes grundständiges Hochschulstudium [English: A first degree completed with above-average success]",
+          "note": {
+            "en": "Your first degree is above average and in a subject the programme names.",
+            "uz": "Birinchi diplomingiz o'rtachadan yuqori va dastur ko'rsatgan yo'nalishda.",
+            "ru": "Первый диплом выше среднего и по направлению, которое называет программа."
+          }
+        },
+        {
+          "kind": "interview",
+          "mandatory": false,
+          "source": "apply-master",
+          "quote": "Not all of our Master's programmes require this interview.",
+          "note": {
+            "en": "Some programmes invite you to an interview in Konstanz; it can be held online if you are abroad.",
+            "uz": "Ayrim dasturlar Konstanzda suhbatga chaqiradi; chet elda bo'lsangiz, onlayn o'tishi mumkin.",
+            "ru": "Некоторые программы приглашают на собеседование в Констанц; если вы за границей, его можно пройти онлайн."
+          }
+        }
+      ],
+      "language_routes": [
+        {
+          "kind": "certificate",
+          "test": "dsh",
+          "min_total": 2,
+          "to_start": true,
+          "source": "intl",
+          "quote": "the DSH (minimum of DSH-2) or a comparable test (TestDaF: 4.0, telc: German C1 University)",
+          "note": {
+            "en": "Also accepted: telc Deutsch C1 Hochschule and the final exam of the Studienkolleg. You may apply before the exam if you are registered for it; it has to be passed before studies start.",
+            "uz": "Yana qabul qilinadi: telc Deutsch C1 Hochschule va Studienkolleg yakuniy imtihoni. Imtihonga yozilgan bo'lsangiz, undan oldin ham ariza berish mumkin; o'qish boshlanguncha topshirish shart.",
+            "ru": "Также принимаются telc Deutsch C1 Hochschule и выпускной экзамен Studienkolleg. Можно подать заявление до экзамена, если вы на него записаны; сдать его надо до начала учёбы."
+          }
+        },
+        {
+          "kind": "certificate",
+          "test": "testdaf",
+          "min_total": 4,
+          "to_start": true,
+          "source": "intl",
+          "quote": "a comparable test (TestDaF: 4.0, telc: German C1 University)",
+          "note": {
+            "en": "The admission statutes ask for level 4 on average; another page of the university asks for level 4 in all four parts.",
+            "uz": "Qabul nizomida o'rtacha 4-daraja so'ralgan; universitetning boshqa sahifasida to'rt qismning har birida 4 so'raladi.",
+            "ru": "По уставу приёма нужен в среднем уровень 4; на другой странице вуза требуется 4 в каждой из четырёх частей."
+          }
+        }
+      ],
+      "tuition_fees": [
+        {
+          "kind": "tuition",
+          "amount_min": 1500,
+          "amount_max": 1500,
+          "currency": "EUR",
+          "per": "semester",
+          "source": "intl-degree",
+          "quote": "Tuition fees for non-EU/EEA students: €1,500 per semester (€3,000 per year)."
+        },
+        {
+          "kind": "other",
+          "amount_min": 207.5,
+          "amount_max": 207.5,
+          "currency": "EUR",
+          "per": "semester",
+          "source": "costs",
+          "quote": "All HTWG Konstanz students are required to pay semester fees of € 207,50.",
+          "note": {
+            "en": "Semester fee, paid by every student besides the tuition.",
+            "uz": "Semestr badali: har bir talaba kontraktdan tashqari to'laydi.",
+            "ru": "Семестровый взнос: его платит каждый студент сверх платы за обучение."
+          }
+        },
+        {
+          "kind": "application",
+          "currency": "EUR",
+          "per": "once",
+          "source": "apply-master",
+          "said": false
+        }
+      ],
+      "scholarships": [
+        {
+          "name": {
+            "en": "Scholarship of the university",
+            "uz": "Universitet stipendiyasi",
+            "ru": "Стипендия вуза"
+          },
+          "source": "stk-finance",
+          "said": false,
+          "note": {
+            "en": "The page says that the universities of the state do not award scholarships themselves and points to the DAAD and other organisations.",
+            "uz": "Sahifada yozilishicha, bu yerdagi universitetlarning o'zi stipendiya bermaydi, DAAD va boshqa tashkilotlarga murojaat qilish tavsiya etiladi.",
+            "ru": "На странице сказано, что вузы земли сами стипендий не дают, и названы DAAD и другие организации."
+          }
+        }
+      ],
+      "required_documents": [
+        {
+          "type": "passport",
+          "source": "recog-form",
+          "quote": "Pass- oder Ausweiskopie (PDF) / Copy of passport or identity card (pdf) *"
+        },
+        {
+          "type": "uni_diploma",
+          "source": "apply-master",
+          "quote": "Bachelor's certificate"
+        },
+        {
+          "type": "uni_transcript",
+          "source": "recog-form",
+          "quote": "Official university transcript with grading system and minimum passing grade for the award of the degree in the original language, incl. translation (pdf)"
+        },
+        {
+          "type": "school_diploma",
+          "source": "apply-master",
+          "quote": "Proof of a higher education entrance qualification (school-leaving certificate / diploma)"
+        },
+        {
+          "type": "other",
+          "source": "apply-master",
+          "quote": "Proof of a (preliminary) certificate of recognition from Studienkolleg Konstanz",
+          "note": {
+            "en": "Recognition of your diploma by the Studienkolleg Konstanz: you ask for it online and free of charge before you apply.",
+            "uz": "Diplomning Studienkolleg Konstanz tomonidan tan olinishi: ariza berishdan oldin onlayn va bepul so'raladi.",
+            "ru": "Признание диплома в Studienkolleg Konstanz: запрашивается онлайн и бесплатно до подачи."
+          }
+        },
+        {
+          "type": "cv",
+          "source": "apply-master",
+          "quote": "Tabular résumé /CV"
+        }
+      ]
+    },
+    {
+      "code": "phd",
+      "level": "phd",
+      "name": {
+        "en": "Doctorate with a professor of HTWG",
+        "uz": "HTWG professori rahbarligida doktorantura",
+        "ru": "Докторантура под руководством профессора HTWG"
+      },
+      "teach": [
+        "de"
+      ],
+      "fields": [
+        "engineering",
+        "it",
+        "business",
+        "architecture"
+      ],
+      "method": "portal",
+      "apply_url": "https://www.htwg-konstanz.de/forschung-und-transfer/promotion/promotionsinteressierte",
+      "note": {
+        "en": "Two ways: the joint doctoral centre of the state, applied for in its own portal PROMAS BW, or a cooperative doctorate with a university whose professor is the first supervisor. The page is in German and does not name the language of the thesis.",
+        "uz": "Ikki yo'l: shtatning umumiy doktorantura markazi (PROMAS BW portali orqali) yoki birinchi rahbari universitet professori bo'lgan hamkorlikdagi doktorantura. Sahifa nemis tilida, dissertatsiya tili ko'rsatilmagan.",
+        "ru": "Два пути: общий докторский центр земли (портал PROMAS BW) или совместная докторантура с университетом, профессор которого – первый руководитель. Страница на немецком, язык диссертации не назван."
+      },
+      "source": "phd-de",
+      "quote": "Es gibt dabei zwei Möglichkeiten: die Betreuung und Promotion im Promotionszentrum der Hochschulen für Angewandte Wissenschaften Baden-Württemberg [English: There are two ways: supervision and doctorate at the doctoral centre of the universities of applied sciences of Baden-Württemberg]",
+      "intakes": [
+        {
+          "term": "2027-09",
+          "source": "phd-de",
+          "said": false,
+          "note": {
+            "en": "The page names no closing days.",
+            "uz": "Sahifada muddatlar yo'q.",
+            "ru": "Сроки на странице не названы."
+          }
+        }
+      ],
+      "admission_requirements": [
+        {
+          "kind": "education",
+          "need": "master",
+          "source": "phd-de",
+          "quote": "Wer nach seinem zur Promotion berechtigenden Masterabschluss eine Promotion anstrebt [English: Whoever wants a doctorate after a master's degree that entitles to it]"
+        }
+      ],
+      "language_routes": [
+        {
+          "kind": "certificate",
+          "source": "phd-de",
+          "said": false
+        }
+      ],
+      "tuition_fees": [
+        {
+          "kind": "tuition",
+          "currency": "EUR",
+          "per": "semester",
+          "source": "phd-de",
+          "said": false
+        }
+      ],
+      "scholarships": [],
+      "required_documents": []
+    }
+  ]
+}

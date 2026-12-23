@@ -1,0 +1,2616 @@
+{
+  "slug": "kassel",
+  "name": "University of Kassel",
+  "name_local": "Universität Kassel",
+  "country": "DE",
+  "city": "Kassel",
+  "kind": "public",
+  "type": "university",
+  "website": "https://www.uni-kassel.de/uni/en/",
+  "aliases": [
+    "kassel",
+    "university of kassel",
+    "universität kassel",
+    "uni kassel",
+    "kassel universiteti",
+    "kasel",
+    "kasel universiteti",
+    "witzenhausen",
+    "кассель",
+    "кассельский университет",
+    "университет касселя",
+    "касель"
+  ],
+  "submit": "portal",
+  "about": {
+    "en": "A state university in the middle of Germany without tuition fees. Bachelor's programmes are taught in German, several master's programmes in English. It has no Studienkolleg, but German courses from level B1.",
+    "uz": "Germaniya markazidagi kontraktsiz davlat universiteti. Bakalavr nemis tilida, bir nechta magistratura ingliz tilida. Studienkollegi yo'q, lekin B1 dan boshlanadigan nemis tili kurslari bor.",
+    "ru": "Государственный университет в центре Германии без платы за обучение. Бакалавриат на немецком, ряд магистратур на английском. Studienkolleg нет, но есть курсы немецкого с уровня B1."
+  },
+  "sources": {
+    "guide-de": {
+      "url": "https://www.uni-kassel.de/uni/studium/vor-der-bewerbung/internationale-studierende/bewerbungsguide-fuer-internationale-studierende.html",
+      "title": "Bewerbungsguide für internationale Studierende (application guide for international students)",
+      "kind": "official",
+      "language": "de",
+      "seen_at": "2026-12-23"
+    },
+    "deutsch": {
+      "url": "https://www.uni-kassel.de/uni/studium/vor-der-bewerbung/internationale-studierende/bewerbungsguide-fuer-internationale-studierende/nachweis-der-deutschkenntnisse.html",
+      "title": "Nachweis der Deutschkenntnisse (proof of German)",
+      "kind": "official",
+      "language": "de",
+      "seen_at": "2026-12-23"
+    },
+    "fremd": {
+      "url": "https://www.uni-kassel.de/uni/studium/vor-der-bewerbung/internationale-studierende/bewerbungsguide-fuer-internationale-studierende/sprachnachweise-fuer-eine-fremdsprache.html",
+      "title": "Sprachnachweise für eine Fremdsprache (proof of a foreign language)",
+      "kind": "official",
+      "language": "de",
+      "seen_at": "2026-12-23"
+    },
+    "nachweis-pdf": {
+      "url": "https://www.uni-kassel.de/uni/files/International/Nach_Kassel/Studieren_in_Kassel/SprachnachweiseNeu_Sept._2026.pdf",
+      "title": "Sprachnachweise (accepted proofs of German, September 2026) (PDF)",
+      "kind": "official",
+      "language": "de",
+      "seen_at": "2026-12-23"
+    },
+    "kurse": {
+      "url": "https://www.uni-kassel.de/einrichtung/internationales-studienzentrum-sprachenzentrum/studienvorbereitung-dsh/deutsch-vorbereitungskurse.html",
+      "title": "Deutsch-Vorbereitungskurse (preparatory German courses)",
+      "kind": "official",
+      "language": "de",
+      "seen_at": "2026-12-23"
+    },
+    "dsh-ex": {
+      "url": "https://www.uni-kassel.de/einrichtung/internationales-studienzentrum-sprachenzentrum/studienvorbereitung-dsh/dsh-pruefung-und-pruefungstraining.html",
+      "title": "DSH-Prüfung und Prüfungstraining (DSH exam and training)",
+      "kind": "official",
+      "language": "de",
+      "seen_at": "2026-12-23"
+    },
+    "b1b2": {
+      "url": "https://www.uni-kassel.de/einrichtung/internationales-studienzentrum-sprachenzentrum/studienvorbereitung-dsh/termin/2027/01/25/vorbereitungskurs-von-niveau-b1-zum-zielniveau-b2.html?cHash=3ff47712db4480e93e6be125e78193e0",
+      "title": "Preparatory course from B1 to B2, 25 January to 9 April 2027",
+      "kind": "official",
+      "language": "de",
+      "seen_at": "2026-12-23"
+    },
+    "b2c1": {
+      "url": "https://www.uni-kassel.de/einrichtung/internationales-studienzentrum-sprachenzentrum/studienvorbereitung-dsh/termin/2027/04/19/studien-und-dsh-vorbereitende-deutschkurse-niveau-c1-1.html?cHash=15459db3415d4b9c45c845d9a66ecab4",
+      "title": "Preparatory course from B2 to C1, 19 April to 23 July 2027",
+      "kind": "official",
+      "language": "de",
+      "seen_at": "2026-12-23"
+    },
+    "c1test": {
+      "url": "https://www.uni-kassel.de/einrichtung/internationales-studienzentrum-sprachenzentrum/studienvorbereitung-dsh/termin/2027/04/8/aufnahmetest-kurs-c1-dsh-1.html?cHash=fe8fadf98c90bedceff402244bace76c",
+      "title": "Admission test for the course from B2 to C1, 8 April 2027",
+      "kind": "official",
+      "language": "de",
+      "seen_at": "2026-12-23"
+    },
+    "train": {
+      "url": "https://www.uni-kassel.de/einrichtung/internationales-studienzentrum-sprachenzentrum/studienvorbereitung-dsh/termin/2027/02/15/ergaenzendes-dsh-pruefungstraining.html?cHash=f271463aad5f6125192909e5f524342a",
+      "title": "DSH training, 15 February to 5 March 2027",
+      "kind": "official",
+      "language": "de",
+      "seen_at": "2026-12-23"
+    },
+    "semfee": {
+      "url": "https://www.uni-kassel.de/uni/studium/im-studium/semesterbeitrag",
+      "title": "Semesterbeitrag (semester fee), summer semester 2027",
+      "kind": "official",
+      "language": "de",
+      "seen_at": "2026-12-23"
+    },
+    "after": {
+      "url": "https://www.uni-kassel.de/uni/en/study/after-the-application/international-students-after-the-application.html",
+      "title": "International students after the application: costs, semester fees",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
+    },
+    "finance": {
+      "url": "https://www.uni-kassel.de/uni/en/study/after-the-application/student-financing.html",
+      "title": "Student financing: scholarships",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
+    },
+    "ug-guide": {
+      "url": "https://www.uni-kassel.de/uni/en/study/computer-science-bachelor/application-and-admission/application-and-study-guide-for-international-students.html",
+      "title": "Application and study guide for international students (computer science, bachelor)",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
+    },
+    "b-inf": {
+      "url": "https://www.uni-kassel.de/uni/en/studium/informatik-bachelor.html",
+      "title": "Computer Science (bachelor)",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
+    },
+    "b-psy-a": {
+      "url": "https://www.uni-kassel.de/uni/en/studium/psychologie-bachelor/bewerbung-und-zulassung.html",
+      "title": "Psychology (bachelor): application and admission",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
+    },
+    "m-ece": {
+      "url": "https://www.uni-kassel.de/uni/en/study/electrical-communication-engineering-master.html",
+      "title": "Electrical Communication Engineering (master)",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
+    },
+    "a-ece": {
+      "url": "https://www.uni-kassel.de/uni/en/study/application-and-admission/application-with-foreign-certificates.html",
+      "title": "Electrical Communication Engineering: application with foreign certificates",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
+    },
+    "m-ebgo": {
+      "url": "https://www.uni-kassel.de/uni/en/study/economic-behavior-and-governance-master.html",
+      "title": "Economic Behavior and Governance (master)",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
+    },
+    "a-ebgo": {
+      "url": "https://www.uni-kassel.de/uni/en/study/economic-behavior-and-governance-master/application-and-admission/application-with-foreign-certificates.html",
+      "title": "Economic Behavior and Governance: application with foreign certificates",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
+    },
+    "m-nano": {
+      "url": "https://www.uni-kassel.de/uni/en/study/nanoscience-master.html",
+      "title": "Nanoscience (master)",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
+    },
+    "a-nano": {
+      "url": "https://www.uni-kassel.de/uni/en/studium/nanoscience-master/application-and-admission/application-with-foreign-certificates.html",
+      "title": "Nanoscience: application with foreign certificates",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
+    },
+    "m-ages": {
+      "url": "https://www.uni-kassel.de/uni/en/study/agriculture-ecology-and-societies-master.html",
+      "title": "Agriculture, Ecology and Societies (master)",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
+    },
+    "a-ages": {
+      "url": "https://www.uni-kassel.de/uni/en/study/agriculture-ecology-and-societies-master/application-and-admission/application-with-foreign-certificates.html",
+      "title": "Agriculture, Ecology and Societies: application with foreign certificates",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
+    },
+    "m-ifbc": {
+      "url": "https://www.uni-kassel.de/uni/en/study/international-food-business-and-consumer-studies-master.html",
+      "title": "International Food Business and Consumer Studies (master)",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
+    },
+    "m-gped": {
+      "url": "https://www.uni-kassel.de/uni/en/study/global-political-economy-and-development-master.html",
+      "title": "Global Political Economy and Development (master)",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
+    },
+    "a-gped": {
+      "url": "https://www.uni-kassel.de/uni/en/study/global-political-economy-and-development-master/application-and-admission/application-with-foreign-certificates.html",
+      "title": "Global Political Economy and Development: application with foreign certificates",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
+    },
+    "m-lpg": {
+      "url": "https://www.uni-kassel.de/uni/en/study/labour-policies-and-globalisation-master.html",
+      "title": "Labour Policies and Globalisation (master)",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
+    },
+    "lpg-f": {
+      "url": "https://www.uni-kassel.de/uni/en/study/labour-policies-and-globalisation-master/application-and-admission/application-with-foreign-certificates.html",
+      "title": "Labour Policies and Globalisation: application with foreign certificates",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
+    },
+    "m-sps": {
+      "url": "https://www.uni-kassel.de/uni/en/study/sustainability-and-postcolonial-studies-master.html",
+      "title": "Sustainability and Postcolonial Studies (master)",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
+    },
+    "sps-a": {
+      "url": "https://www.uni-kassel.de/uni/en/study/sustainability-and-postcolonial-studies-master/application-and-admission.html",
+      "title": "Sustainability and Postcolonial Studies: application and admission",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
+    },
+    "phd-foreign": {
+      "url": "https://www.uni-kassel.de/uni/en/forschung/nachwuchsfoerderung/promotion/vor-der-promotion/bewerbung-mit-auslaendischen-zeugnissen.html",
+      "title": "Before the doctorate: acceptance and enrolment with international certificates",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
+    },
+    "bachelors": {
+      "url": "https://www.uni-kassel.de/uni/en/study/all-degree-programmes/bachelor-degree-programmes.html",
+      "title": "Bachelor degree programmes (list)",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
+    },
+    "b-et": {
+      "url": "https://www.uni-kassel.de/uni/en/studium/elektrotechnik-bachelor.html",
+      "title": "Electrical Engineering (Bachelor)",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
+    }
+  },
+  "accreditations": [],
+  "programs": [
+    {
+      "code": "german-b1-b2",
+      "level": "language",
+      "name": {
+        "en": "Preparatory German course from B1 to B2",
+        "uz": "B1 dan B2 gacha tayyorlov nemis tili kursi",
+        "ru": "Подготовительный курс немецкого с B1 до B2"
+      },
+      "teach": [
+        "de"
+      ],
+      "fields": [
+        "languages"
+      ],
+      "months": 3,
+      "method": "portal",
+      "apply_url": "https://www.uni-kassel.de/einrichtung/internationales-studienzentrum-sprachenzentrum/dsh-vorbereitungskurs-intensivtraining-oder-dsh-pruefung.html",
+      "note": {
+        "en": "10 weeks, 200 lessons, in Kassel, no English needed. It is held twice a year, also between July and October; those days are not published yet. The university has no Studienkolleg of its own.",
+        "uz": "10 hafta, 200 dars, Kasselda, ingliz tili kerak emas. Yiliga ikki marta, iyul–oktabr oralig'ida ham bo'ladi; u kunlar hali e'lon qilinmagan. Universitetning o'z Studienkollegi yo'q.",
+        "ru": "10 недель, 200 уроков, в Касселе, английский не нужен. Проходит дважды в год, также между июлем и октябрём; те даты ещё не объявлены. Своего Studienkolleg у университета нет."
+      },
+      "source": "kurse",
+      "quote": "Ein intensiver 10-wöchiger Sprachkurs, mit dem Sie das Niveau B2 erreichen. [English: An intensive language course of 10 weeks that brings you to level B2.]",
+      "intakes": [
+        {
+          "term": "2027-01",
+          "closes": "2027-01-11",
+          "starts_on": "2027-01-25",
+          "source": "b1b2",
+          "quote": "Bewerbungsfrist: bis 11. Januar 2027 Kurszeitraum: Voraussichtlich 25. Januar 2027 – 09. April 2027 [English: Apply by 11 January 2027. Course expected from 25 January to 9 April 2027]",
+          "note": {
+            "en": "Places are limited, and registration may close earlier. A student visa for a start on 25 January can hardly be got in this time from Uzbekistan.",
+            "uz": "Joylar cheklangan, ro'yxat ertaroq yopilishi mumkin. 25-yanvardagi boshlanishga O'zbekistondan talabalik vizasini ulgurish qiyin.",
+            "ru": "Места ограничены, запись может закрыться раньше. Получить из Узбекистана учебную визу к 25 января почти невозможно."
+          }
+        },
+        {
+          "term": "2027-07",
+          "source": "kurse",
+          "said": false,
+          "note": {
+            "en": "The course is held again between July and October; the days are not published.",
+            "uz": "Kurs iyul–oktabr oralig'ida yana bo'ladi; kunlari e'lon qilinmagan.",
+            "ru": "Курс пройдёт снова между июлем и октябрём; даты не объявлены."
+          }
+        }
+      ],
+      "admission_requirements": [
+        {
+          "kind": "other",
+          "source": "kurse",
+          "quote": "Für die Teilnahme an einem der beiden Kurse benötigen Sie eine aktuelle bedingte Zulassung der Universität Kassel sowie den entsprechenden Sprachnachweis. [English: To take part in either course you need a current conditional admission of the University of Kassel and the matching proof of language.]",
+          "note": {
+            "en": "You already hold a conditional admission of the University of Kassel. It is given for a degree programme through uni-assist, which takes weeks, and your school certificate or diploma must be enough for that programme.",
+            "uz": "Sizda Kassel universitetining shartli qabuli (bedingte Zulassung) bor. U uni-assist orqali ma'lum dastur uchun beriladi, bu bir necha hafta oladi, attestat yoki diplom shu dasturga yetarli bo'lishi kerak.",
+            "ru": "У вас уже есть условное зачисление (bedingte Zulassung) Кассельского университета. Его дают на конкретную программу через uni-assist, это занимает недели, и аттестата или диплома должно хватать для этой программы."
+          }
+        }
+      ],
+      "language_routes": [
+        {
+          "kind": "certificate",
+          "test": "cefr_de",
+          "min_total": 3,
+          "source": "nachweis-pdf",
+          "quote": "3. Mindestvoraussetzung für eine Bewerbung für einen Deutschkurs … Goethe-Zertifikat B1 (www.goethe.de) … telc Zertifikat Deutsch B1 (www.telc.net) [English: Minimum for applying to a German course]",
+          "note": {
+            "en": "Goethe, telc or ÖSD B1 with grades, DSD I, or a graded B1 course certificate together with 600 lessons. One page asks for the 600 lessons in every case: have proof of your lessons ready.",
+            "uz": "Baholi Goethe, telc yoki ÖSD B1, DSD I yoki 600 darslik baholi B1 kurs sertifikati. Bir sahifada 600 dars hamma uchun so'ralgan: darslar haqidagi hujjatni tayyorlab qo'ying.",
+            "ru": "Goethe, telc или ÖSD B1 с оценками, DSD I или справка о курсе B1 с оценкой и 600 уроками. На одной странице 600 уроков требуют от всех: подготовьте справку об уроках."
+          }
+        },
+        {
+          "kind": "certificate",
+          "test": "testdaf",
+          "min_total": 3,
+          "sections": {
+            "listening": 3,
+            "reading": 3,
+            "writing": 3,
+            "speaking": 3
+          },
+          "source": "nachweis-pdf",
+          "quote": "TestDaF mit mindestens 4 x TDN 3 [English: TestDaF with at least 4 times TDN 3]"
+        }
+      ],
+      "tuition_fees": [
+        {
+          "kind": "tuition",
+          "amount_min": 450,
+          "amount_max": 450,
+          "currency": "EUR",
+          "per": "total",
+          "year": 2027,
+          "source": "b1b2",
+          "quote": "Teilnahmegebühr: 450,00 € Zahlungsart: per PayPal [English: Course fee 450.00 euros, paid by PayPal]",
+          "note": {
+            "en": "Paid at once by PayPal, no instalments.",
+            "uz": "Bir yo'la PayPal orqali to'lanadi, bo'lib to'lash yo'q.",
+            "ru": "Оплата сразу через PayPal, без рассрочки."
+          }
+        },
+        {
+          "kind": "application",
+          "currency": "EUR",
+          "per": "once",
+          "source": "b1b2",
+          "said": false
+        }
+      ],
+      "scholarships": [],
+      "required_documents": [
+        {
+          "type": "other",
+          "source": "kurse",
+          "quote": "Ein Scan Ihrer aktuellen bedingten Zulassung der Universität Kassel. [English: A scan of your current conditional admission of the University of Kassel.]",
+          "note": {
+            "en": "Conditional admission of the University of Kassel, as a scan.",
+            "uz": "Kassel universitetining shartli qabuli, skaner nusxasi.",
+            "ru": "Условное зачисление Кассельского университета, скан."
+          }
+        },
+        {
+          "type": "language_cert",
+          "source": "kurse",
+          "quote": "Ein Sprachnachweis wird nur anerkannt, wenn das Zertifikat eine Notenangabe enthält. [English: A proof of language counts only if the certificate shows grades.]",
+          "note": {
+            "en": "A certificate of German at level B1 that shows your grades.",
+            "uz": "Baholar ko'rsatilgan nemis tili B1 sertifikati.",
+            "ru": "Сертификат по немецкому уровня B1, где указаны оценки."
+          }
+        }
+      ]
+    },
+    {
+      "code": "german-b2-c1",
+      "level": "language",
+      "name": {
+        "en": "Preparatory German course from B2 to C1",
+        "uz": "B2 dan C1 gacha tayyorlov nemis tili kursi",
+        "ru": "Подготовительный курс немецкого с B2 до C1"
+      },
+      "teach": [
+        "de"
+      ],
+      "fields": [
+        "languages"
+      ],
+      "months": 3,
+      "method": "portal",
+      "apply_url": "https://www.uni-kassel.de/einrichtung/internationales-studienzentrum-sprachenzentrum/dsh-vorbereitungskurs-intensivtraining-oder-dsh-pruefung.html",
+      "note": {
+        "en": "13 weeks, 260 lessons, in Kassel. Whoever passes the final test can register for the DSH exam.",
+        "uz": "13 hafta, 260 dars, Kasselda. Yakuniy testdan o'tganlar DSH imtihoniga yozilishi mumkin.",
+        "ru": "13 недель, 260 уроков, в Касселе. Сдавшие итоговый тест могут записаться на экзамен DSH."
+      },
+      "source": "kurse",
+      "quote": "Ein intensiver 13-wöchiger Sprachkurs, mit dem Sie das Niveau C1 erreichen. [English: An intensive language course of 13 weeks that brings you to level C1.]",
+      "intakes": [
+        {
+          "term": "2027-04",
+          "closes": "2027-03-31",
+          "starts_on": "2027-04-19",
+          "source": "b2c1",
+          "quote": "Bewerbungsfrist: Siehe Frist des Aufnahmetests (31. März 2027) Kurszeitraum: Voraussichtlich 19. April 2027 – 23. Juli 2027 [English: Closing day: that of the admission test (31 March 2027). Course expected from 19 April to 23 July 2027]",
+          "note": {
+            "en": "You apply for the admission test, which is held in Kassel on 8 April 2027. The page of the course gives 19 April for the test, the page of the test 8 April: ask which one holds.",
+            "uz": "Ariza 2027-yil 8-aprelda Kasselda o'tadigan kirish testiga beriladi. Kurs sahifasida test kuni 19-aprel, test sahifasida 8-aprel: qaysi biri to'g'riligini so'rang.",
+            "ru": "Заявление подают на вступительный тест, он проходит в Касселе 8 апреля 2027 года. На странице курса днём теста названо 19 апреля, на странице теста 8 апреля: уточните."
+          }
+        }
+      ],
+      "admission_requirements": [
+        {
+          "kind": "other",
+          "source": "kurse",
+          "quote": "Für die Teilnahme an einem der beiden Kurse benötigen Sie eine aktuelle bedingte Zulassung der Universität Kassel sowie den entsprechenden Sprachnachweis. [English: To take part in either course you need a current conditional admission of the University of Kassel and the matching proof of language.]",
+          "note": {
+            "en": "You already hold a conditional admission of the University of Kassel. It is given for a degree programme through uni-assist, which takes weeks, and your school certificate or diploma must be enough for that programme.",
+            "uz": "Sizda Kassel universitetining shartli qabuli (bedingte Zulassung) bor. U uni-assist orqali ma'lum dastur uchun beriladi, bu bir necha hafta oladi, attestat yoki diplom shu dasturga yetarli bo'lishi kerak.",
+            "ru": "У вас уже есть условное зачисление (bedingte Zulassung) Кассельского университета. Его дают на конкретную программу через uni-assist, это занимает недели, и аттестата или диплома должно хватать для этой программы."
+          }
+        },
+        {
+          "kind": "contest",
+          "source": "kurse",
+          "quote": "Das Sprachniveau wird vorab in einer Aufnahmeprüfung überprüft. [English: The level of language is checked beforehand in an admission test.]",
+          "note": {
+            "en": "Admission test on site in Kassel: listening, reading, grammar and writing a text at level B2.",
+            "uz": "Kasselda joyida kirish testi: B2 darajasida tinglash, o'qish, grammatika va matn yozish.",
+            "ru": "Вступительный тест на месте в Касселе: аудирование, чтение, грамматика и письмо на уровне B2."
+          }
+        }
+      ],
+      "language_routes": [
+        {
+          "kind": "certificate",
+          "test": "cefr_de",
+          "min_total": 4,
+          "source": "kurse",
+          "quote": "Für die Teilnahme wird ein B2-Zertifikat (telc, Goethe, ÖSD) oder eine qualifizierte Teilnahmebescheinigung B2 mit Noten und 800 Stunden Deutschunterricht vorausgesetzt. [English: A B2 certificate (telc, Goethe, ÖSD) or a graded B2 course certificate with 800 lessons of German is required.]",
+          "note": {
+            "en": "Instead of the certificate: a graded B2 course certificate with 800 lessons.",
+            "uz": "Sertifikat o'rniga: 800 darslik baholi B2 kurs guvohnomasi.",
+            "ru": "Вместо сертификата: справка о курсе B2 с оценкой и 800 уроками."
+          }
+        }
+      ],
+      "tuition_fees": [
+        {
+          "kind": "tuition",
+          "amount_min": 580,
+          "amount_max": 580,
+          "currency": "EUR",
+          "per": "total",
+          "year": 2027,
+          "source": "b2c1",
+          "quote": "Entgelt: 580,00 € [English: Fee 580.00 euros]",
+          "note": {
+            "en": "Paid at once by PayPal, no instalments.",
+            "uz": "Bir yo'la PayPal orqali to'lanadi, bo'lib to'lash yo'q.",
+            "ru": "Оплата сразу через PayPal, без рассрочки."
+          }
+        },
+        {
+          "kind": "application",
+          "amount_min": 30,
+          "amount_max": 30,
+          "currency": "EUR",
+          "per": "once",
+          "source": "c1test",
+          "quote": "Entgelt: 30,00 € [English: Fee 30.00 euros]",
+          "note": {
+            "en": "Fee for the admission test.",
+            "uz": "Kirish testi uchun to'lov.",
+            "ru": "Плата за вступительный тест."
+          }
+        }
+      ],
+      "scholarships": [],
+      "required_documents": [
+        {
+          "type": "other",
+          "source": "kurse",
+          "quote": "Ein Scan Ihrer aktuellen bedingten Zulassung der Universität Kassel. [English: A scan of your current conditional admission of the University of Kassel.]",
+          "note": {
+            "en": "Conditional admission of the University of Kassel, as a scan.",
+            "uz": "Kassel universitetining shartli qabuli, skaner nusxasi.",
+            "ru": "Условное зачисление Кассельского университета, скан."
+          }
+        },
+        {
+          "type": "language_cert",
+          "source": "kurse",
+          "quote": "Ein Sprachnachweis wird nur anerkannt, wenn das Zertifikat eine Notenangabe enthält. [English: A proof of language counts only if the certificate shows grades.]",
+          "note": {
+            "en": "A certificate of German at level B2 that shows your grades.",
+            "uz": "Baholar ko'rsatilgan nemis tili B2 sertifikati.",
+            "ru": "Сертификат по немецкому уровня B2, где указаны оценки."
+          }
+        }
+      ]
+    },
+    {
+      "code": "dsh-training",
+      "level": "language",
+      "name": {
+        "en": "Training for the DSH exam, with the exam",
+        "uz": "DSH imtihoniga tayyorgarlik, imtihon bilan birga",
+        "ru": "Подготовка к экзамену DSH вместе с экзаменом"
+      },
+      "teach": [
+        "de"
+      ],
+      "fields": [
+        "languages"
+      ],
+      "months": 1,
+      "method": "portal",
+      "apply_url": "https://www.uni-kassel.de/einrichtung/internationales-studienzentrum-sprachenzentrum/dsh-vorbereitungskurs-intensivtraining-oder-dsh-pruefung.html",
+      "note": {
+        "en": "The written DSH exam is on 10 March 2027, the oral one on 17–19 March. The exam alone costs 150 euros; apply for it by 1 March 2027.",
+        "uz": "DSH yozma imtihoni 2027-yil 10-mart, og'zaki qismi 17–19-mart. Faqat imtihon 150 yevro; unga ariza 2027-yil 1-martgacha.",
+        "ru": "Письменный экзамен DSH 10 марта 2027 года, устный 17–19 марта. Только экзамен стоит 150 евро; заявление до 1 марта 2027 года."
+      },
+      "source": "dsh-ex",
+      "quote": "Der Kurs dauert drei Wochen und findet in der vorlesungsfreien Zeit statt [English: The course takes three weeks and is held between the semesters]",
+      "intakes": [
+        {
+          "term": "2027-02",
+          "closes": "2027-02-03",
+          "starts_on": "2027-02-15",
+          "source": "train",
+          "quote": "Bewerbungsfrist: 03. Februar 2027 Kurszeitraum: 15.02. - 05.03.2027 [English: Apply by 3 February 2027. Course from 15 February to 5 March 2027]",
+          "note": {
+            "en": "Lower on the same page an old closing day of August 2026 is still named.",
+            "uz": "Shu sahifaning pastida hali 2026-yil avgustdagi eski muddat turibdi.",
+            "ru": "Ниже на той же странице ещё указан старый срок, август 2026 года."
+          }
+        }
+      ],
+      "admission_requirements": [
+        {
+          "kind": "other",
+          "source": "train",
+          "quote": "Sie benötigen eine aktuelle bedingte Zulassung der Universität Kassel. [English: You need a current conditional admission of the University of Kassel.]",
+          "note": {
+            "en": "You already hold a conditional admission of the University of Kassel. It is given for a degree programme through uni-assist, which takes weeks, and your school certificate or diploma must be enough for that programme.",
+            "uz": "Sizda Kassel universitetining shartli qabuli (bedingte Zulassung) bor. U uni-assist orqali ma'lum dastur uchun beriladi, bu bir necha hafta oladi, attestat yoki diplom shu dasturga yetarli bo'lishi kerak.",
+            "ru": "У вас уже есть условное зачисление (bedingte Zulassung) Кассельского университета. Его дают на конкретную программу через uni-assist, это занимает недели, и аттестата или диплома должно хватать для этой программы."
+          }
+        }
+      ],
+      "language_routes": [
+        {
+          "kind": "certificate",
+          "test": "cefr_de",
+          "min_total": 5,
+          "source": "train",
+          "quote": "Sie müssen Deutschkenntnisse auf dem Niveau C1 nachweisen. [English: You must prove German at level C1.]",
+          "note": {
+            "en": "The paper must show grades; one page also asks for 1,000 lessons of German. For the school of art B2 is enough.",
+            "uz": "Hujjatda baholar bo'lishi shart; bir sahifada 1 000 soat nemis tili darsi ham so'ralgan. San'at maktabiga topshirayotganlarga B2 yetadi.",
+            "ru": "В документе должны быть оценки; на одной странице требуют ещё 1000 уроков немецкого. Для художественной школы достаточно B2."
+          }
+        }
+      ],
+      "tuition_fees": [
+        {
+          "kind": "tuition",
+          "amount_min": 320,
+          "amount_max": 320,
+          "currency": "EUR",
+          "per": "total",
+          "year": 2027,
+          "source": "train",
+          "quote": "Entgelt: 320,00 € (inkl. DSH-Prüfung) [English: Fee 320.00 euros, DSH exam included]",
+          "note": {
+            "en": "Paid at once by PayPal, no instalments.",
+            "uz": "Bir yo'la PayPal orqali to'lanadi, bo'lib to'lash yo'q.",
+            "ru": "Оплата сразу через PayPal, без рассрочки."
+          }
+        },
+        {
+          "kind": "application",
+          "currency": "EUR",
+          "per": "once",
+          "source": "train",
+          "said": false
+        }
+      ],
+      "scholarships": [],
+      "required_documents": [
+        {
+          "type": "other",
+          "source": "dsh-ex",
+          "quote": "Ein Scan Ihrer aktuellen bedingten Zulassung der Universität Kassel. [English: A scan of your current conditional admission of the University of Kassel.]",
+          "note": {
+            "en": "Conditional admission of the University of Kassel, as a scan.",
+            "uz": "Kassel universitetining shartli qabuli, skaner nusxasi.",
+            "ru": "Условное зачисление Кассельского университета, скан."
+          }
+        },
+        {
+          "type": "language_cert",
+          "source": "train",
+          "quote": "Das Dokument muss zwingend Noten enthalten. [English: The document must show grades.]"
+        }
+      ]
+    },
+    {
+      "code": "bachelor-de",
+      "level": "bachelor",
+      "name": {
+        "en": "Bachelor in German",
+        "uz": "Nemis tilidagi bakalavr",
+        "ru": "Бакалавриат на немецком"
+      },
+      "teach": [
+        "de"
+      ],
+      "fields": [
+        "it",
+        "engineering",
+        "business",
+        "social",
+        "science",
+        "humanities",
+        "education",
+        "agriculture"
+      ],
+      "method": "portal",
+      "apply_url": "https://www.uni-assist.de/en/how-to-apply/apply-online/",
+      "note": {
+        "en": "If your school certificate is not enough for Germany, go first to a Studienkolleg of another university: Kassel has none, but takes its final exam. Architecture, urban planning and psychology have limited places; the school of art has rules of its own.",
+        "uz": "Attestatingiz Germaniya uchun yetmasa, avval boshqa universitetning Studienkollegiga boring: Kasselda bunday kollej yo'q, lekin uning yakuniy imtihoni qabul qilinadi. Arxitektura, shaharsozlik va psixologiyada joylar cheklangan; san'at maktabining qoidalari alohida.",
+        "ru": "Если аттестата для Германии мало, сначала поступайте в Studienkolleg другого вуза: в Касселе его нет, но выпускной экзамен засчитывают. В архитектуре, градостроительстве и психологии места ограничены; у художественной школы свои правила."
+      },
+      "source": "b-inf",
+      "quote": "Duration/scope: 6 semesters Language of instruction: German",
+      "intakes": [
+        {
+          "term": "2027-04",
+          "opens": "2026-09-01",
+          "closes": "2027-01-15",
+          "source": "b-et",
+          "quote": "Start: Summer and winter semester … Application and enrollment procedure for the summer semester … with foreign certificates: annually 01.09. - 15.01.",
+          "note": {
+            "en": "Only Electrical Engineering, Organic Agriculture, Fine Arts and vocational education in electrical engineering start in summer too; Organic Agriculture asks for 13 weeks of practical work before. The page gives these days for every year, without naming 2027, and uni-assist takes four to six weeks.",
+            "uz": "Yozgi semestrda faqat Elektrotexnika, Organik qishloq xo'jaligi, Tasviriy san'at va elektrotexnika bo'yicha kasb pedagogikasi ham boshlanadi; Organik qishloq xo'jaligi oldindan 13 hafta amaliyot so'raydi. Sahifa bu kunlarni har yil uchun beradi, 2027-yil alohida yozilmagan; uni-assist tekshiruvi to'rt-olti hafta oladi.",
+            "ru": "Летом начинаются также только электротехника, органическое сельское хозяйство, изобразительное искусство и профессиональная педагогика по электротехнике; для органического сельского хозяйства заранее нужны 13 недель практики. Страница называет эти дни для каждого года, 2027 год отдельно не указан; проверка в uni-assist занимает четыре–шесть недель."
+          }
+        },
+        {
+          "term": "2027-10",
+          "opens": "2027-03-01",
+          "closes": "2027-07-15",
+          "source": "b-inf",
+          "quote": "with foreign certificates: annually 01.03. - 15.07.",
+          "note": {
+            "en": "Nearly all bachelor's programmes start in winter. The page gives these days for every year, without naming 2027. Send the application to uni-assist about eight weeks earlier: checking takes four to six weeks.",
+            "uz": "Bakalavr dasturlarining deyarli hammasi qishda boshlanadi. Sahifa bu kunlarni har yil uchun beradi, 2027-yil alohida yozilmagan. Arizani uni-assistga taxminan sakkiz hafta oldin yuboring: tekshiruv to'rt-olti hafta oladi.",
+            "ru": "Почти весь бакалавриат начинается зимой. Страница называет эти дни для каждого года, 2027 год отдельно не указан. Отправьте заявление в uni-assist недель за восемь: проверка занимает четыре–шесть недель."
+          }
+        }
+      ],
+      "admission_requirements": [
+        {
+          "kind": "education",
+          "need": "school",
+          "source": "ug-guide",
+          "quote": "As a prospective student (including Germans and EU citizens) with a school-leaving qualification from abroad, you must always apply via uni-assist."
+        },
+        {
+          "kind": "other",
+          "source": "guide-de",
+          "quote": "Wenn Ihr Schulabschluss nicht für ein Bachelorstudium in Deutschland ausreicht, kann ein Studienkolleg der richtige Weg sein. [English: If your school certificate is not enough for a bachelor's programme in Germany, a Studienkolleg can be the right way.]",
+          "note": {
+            "en": "Your school certificate gives direct entry to a German university, or you have passed the final exam of a Studienkolleg. If it does not, the Studienkolleg comes first.",
+            "uz": "Attestatingiz Germaniya universitetiga to'g'ridan-to'g'ri kirish huquqini beradi yoki Studienkolleg yakuniy imtihonini topshirgansiz. Bermasa, avval Studienkolleg o'qiladi.",
+            "ru": "Ваш аттестат даёт прямой доступ в вуз Германии, или вы сдали выпускной экзамен Studienkolleg. Если не даёт, сначала идёт Studienkolleg."
+          }
+        }
+      ],
+      "language_routes": [
+        {
+          "kind": "certificate",
+          "test": "dsh",
+          "min_total": 2,
+          "source": "deutsch",
+          "quote": "Für die Aufnahme des Studiums ist die DSH-2 erforderlich. [English: DSH-2 is required to begin studies.]",
+          "note": {
+            "en": "Also accepted: telc Deutsch C1 Hochschule, Goethe-Zertifikat C2, DSD II with three times C1 and once B2. The university holds the DSH itself in March and September.",
+            "uz": "Yana qabul qilinadi: telc Deutsch C1 Hochschule, Goethe-Zertifikat C2, uchta C1 va bitta B2 bilan DSD II. DSH imtihonini universitet mart va sentabrda o'zi o'tkazadi.",
+            "ru": "Принимаются также telc Deutsch C1 Hochschule, Goethe-Zertifikat C2, DSD II с тремя C1 и одним B2. Вуз сам проводит DSH в марте и сентябре."
+          }
+        },
+        {
+          "kind": "certificate",
+          "test": "testdaf",
+          "min_total": 4,
+          "sections": {
+            "listening": 4,
+            "reading": 4,
+            "writing": 4,
+            "speaking": 4
+          },
+          "source": "nachweis-pdf",
+          "quote": "TestDaF mit mindestens der Niveaustufe 4 in allen Teilprüfungen - 4 x4 oder besser [English: TestDaF with at least level 4 in all parts]"
+        },
+        {
+          "kind": "conditional",
+          "language": "de",
+          "course": "german-b1-b2",
+          "test": "cefr_de",
+          "min_total": 3,
+          "source": "nachweis-pdf",
+          "quote": "3. Mindestvoraussetzung für eine Bewerbung für einen Deutschkurs … Goethe-Zertifikat B1 (www.goethe.de) [English: Minimum for applying to a German course]",
+          "note": {
+            "en": "With B1 and proof of 600 lessons you can be admitted conditionally, learn German in the courses of the university first and begin once you have passed the DSH-2.",
+            "uz": "B1 va 600 dars haqidagi hujjat bilan shartli qabul olish, avval universitet kurslarida nemis tilini o'rganish va DSH-2 ni topshirgach o'qishni boshlash mumkin.",
+            "ru": "С B1 и подтверждением 600 уроков можно получить условное зачисление, сначала учить немецкий на курсах вуза и начать учёбу после DSH-2."
+          }
+        }
+      ],
+      "tuition_fees": [
+        {
+          "kind": "tuition",
+          "amount_min": 0,
+          "amount_max": 0,
+          "currency": "EUR",
+          "per": "semester",
+          "source": "after",
+          "quote": "There are no tuition fees in Kassel."
+        },
+        {
+          "kind": "other",
+          "amount_min": 423.27,
+          "amount_max": 423.27,
+          "currency": "EUR",
+          "per": "semester",
+          "year": 2027,
+          "source": "semfee",
+          "quote": "Sommersemester 2027 … Gesamt | | 423,27 € [English: Summer semester 2027, total]",
+          "note": {
+            "en": "Semester fee, paid by every student; the ticket for regional trains and buses is included. The sum is for summer 2027; later semesters are not named yet.",
+            "uz": "Semestr badali, har bir talaba to'laydi; mintaqa poyezd va avtobuslari chiptasi ichida. Bu 2027-yil yozgi semestr summasi; keyingi semestrlar hali e'lon qilinmagan.",
+            "ru": "Семестровый взнос, его платит каждый студент; в него входит проездной на региональный транспорт. Это сумма на летний семестр 2027 года; следующие семестры пока не указаны."
+          }
+        },
+        {
+          "kind": "application",
+          "said": false,
+          "source": "b-inf",
+          "note": {
+            "en": "The papers are checked by uni-assist, which takes a fee of its own. See the sum on www.uni-assist.de before you pay.",
+            "uz": "Hujjatlarni uni-assist tekshiradi va buning uchun alohida haq oladi. To'lashdan oldin summani www.uni-assist.de saytidan ko'ring.",
+            "ru": "Документы проверяет uni-assist и берёт за это отдельную плату. Сумму смотрите на www.uni-assist.de до оплаты."
+          }
+        }
+      ],
+      "scholarships": [
+        {
+          "name": {
+            "en": "Deutschlandstipendium",
+            "uz": "Deutschlandstipendium",
+            "ru": "Deutschlandstipendium"
+          },
+          "source": "finance",
+          "quote": "The sponsored students receive a scholarship of 300 euros per month.",
+          "note": {
+            "en": "300 euros a month for talented students, awarded each winter semester after you have enrolled. Another page of the university says that it offers no scholarships except a small grant for finishing studies: do not count on it.",
+            "uz": "Iqtidorli talabalarga oyiga 300 yevro, har qishki semestrda, o'qishga kirgandan keyin. Universitetning boshqa sahifasida diplom bosqichidagi kichik yordamdan tashqari stipendiya yo'q deyilgan: bunga umid bog'lamang.",
+            "ru": "300 евро в месяц талантливым студентам, присуждается каждый зимний семестр уже зачисленным. На другой странице сказано, что стипендий, кроме небольшой помощи на завершение учёбы, нет: не рассчитывайте на неё."
+          }
+        }
+      ],
+      "required_documents": [
+        {
+          "type": "other",
+          "said": false,
+          "source": "b-inf",
+          "note": {
+            "en": "uni-assist has rules of its own for certificates and translations from Uzbekistan. Read them on www.uni-assist.de before you order translations.",
+            "uz": "O'zbekistonda berilgan hujjat va tarjimalar uchun uni-assistning o'z qoidalari bor. Tarjima buyurtma qilishdan oldin ularni www.uni-assist.de saytida o'qing.",
+            "ru": "У uni-assist свои правила для документов и переводов из Узбекистана. Прочитайте их на www.uni-assist.de до заказа переводов."
+          }
+        }
+      ]
+    },
+    {
+      "code": "bachelor-psychology",
+      "level": "bachelor",
+      "name": {
+        "en": "Bachelor: Psychology (German, with selection)",
+        "uz": "Bakalavr: psixologiya (nemis tilida, tanlov asosida)",
+        "ru": "Бакалавриат: психология (на немецком, с отбором)"
+      },
+      "teach": [
+        "de"
+      ],
+      "fields": [
+        "social"
+      ],
+      "method": "portal",
+      "apply_url": "https://www.uni-assist.de/en/how-to-apply/apply-online/",
+      "source": "b-psy-a",
+      "quote": "Admission to the bachelor’s program in psychology is restricted (NC). Only a limited number of spots are available.",
+      "intakes": [
+        {
+          "term": "2027-10",
+          "opens": "2027-03-01",
+          "closes": "2027-07-15",
+          "source": "b-psy-a",
+          "quote": "with foreign certificates: annually 01.03. - 15.07.",
+          "note": {
+            "en": "The page gives these days for every year, without naming 2027. Send the application to uni-assist about eight weeks earlier: checking takes four to six weeks.",
+            "uz": "Sahifa bu kunlarni har yil uchun beradi, 2027-yil alohida yozilmagan. Arizani uni-assistga taxminan sakkiz hafta oldin yuboring: tekshiruv to'rt-olti hafta oladi.",
+            "ru": "Страница называет эти дни для каждого года, 2027 год отдельно не указан. Отправьте заявление в uni-assist недель за восемь: проверка занимает четыре–шесть недель."
+          }
+        }
+      ],
+      "admission_requirements": [
+        {
+          "kind": "education",
+          "need": "school",
+          "source": "ug-guide",
+          "quote": "As a prospective student (including Germans and EU citizens) with a school-leaving qualification from abroad, you must always apply via uni-assist."
+        },
+        {
+          "kind": "contest",
+          "source": "b-psy-a",
+          "quote": "Admission to the bachelor’s program in psychology is restricted (NC)."
+        },
+        {
+          "kind": "other",
+          "source": "b-psy-a",
+          "quote": "The admission requirement for this degree program is proof of language proficiency at level B1 (CEFR) in English.",
+          "note": {
+            "en": "You can prove English at level B1, besides German.",
+            "uz": "Nemis tilidan tashqari ingliz tili B1 darajasini ham isbotlay olasiz.",
+            "ru": "Кроме немецкого, вы можете подтвердить английский уровня B1."
+          }
+        },
+        {
+          "kind": "other",
+          "mandatory": false,
+          "source": "b-psy-a",
+          "quote": "49% – Score on the Psychology Aptitude Test (BaPsy-DGPs) … Participation is voluntary but recommended.",
+          "note": {
+            "en": "The aptitude test BaPsy-DGPs is recommended, as it makes up 49% of the selection: without it the selection counts the worst grade for this part.",
+            "uz": "BaPsy-DGPs qobiliyat testi tavsiya etiladi, u tanlovning 49 foizini tashkil qiladi: usiz tanlovda bu qism uchun eng past baho qo'yiladi.",
+            "ru": "Рекомендуется тест BaPsy-DGPs, это 49% отбора: без него при отборе за эту часть ставят низшую оценку."
+          }
+        }
+      ],
+      "language_routes": [
+        {
+          "kind": "certificate",
+          "test": "dsh",
+          "min_total": 2,
+          "source": "deutsch",
+          "quote": "Für die Aufnahme des Studiums ist die DSH-2 erforderlich. [English: DSH-2 is required to begin studies.]",
+          "note": {
+            "en": "Also accepted: telc Deutsch C1 Hochschule, Goethe-Zertifikat C2, DSD II with three times C1 and once B2. The university holds the DSH itself in March and September.",
+            "uz": "Yana qabul qilinadi: telc Deutsch C1 Hochschule, Goethe-Zertifikat C2, uchta C1 va bitta B2 bilan DSD II. DSH imtihonini universitet mart va sentabrda o'zi o'tkazadi.",
+            "ru": "Принимаются также telc Deutsch C1 Hochschule, Goethe-Zertifikat C2, DSD II с тремя C1 и одним B2. Вуз сам проводит DSH в марте и сентябре."
+          }
+        },
+        {
+          "kind": "certificate",
+          "test": "testdaf",
+          "min_total": 4,
+          "sections": {
+            "listening": 4,
+            "reading": 4,
+            "writing": 4,
+            "speaking": 4
+          },
+          "source": "nachweis-pdf",
+          "quote": "TestDaF mit mindestens der Niveaustufe 4 in allen Teilprüfungen - 4 x4 oder besser [English: TestDaF with at least level 4 in all parts]"
+        }
+      ],
+      "tuition_fees": [
+        {
+          "kind": "tuition",
+          "amount_min": 0,
+          "amount_max": 0,
+          "currency": "EUR",
+          "per": "semester",
+          "source": "after",
+          "quote": "There are no tuition fees in Kassel."
+        },
+        {
+          "kind": "other",
+          "amount_min": 423.27,
+          "amount_max": 423.27,
+          "currency": "EUR",
+          "per": "semester",
+          "year": 2027,
+          "source": "semfee",
+          "quote": "Sommersemester 2027 … Gesamt | | 423,27 € [English: Summer semester 2027, total]",
+          "note": {
+            "en": "Semester fee, paid by every student; the ticket for regional trains and buses is included. The sum is for summer 2027; later semesters are not named yet.",
+            "uz": "Semestr badali, har bir talaba to'laydi; mintaqa poyezd va avtobuslari chiptasi ichida. Bu 2027-yil yozgi semestr summasi; keyingi semestrlar hali e'lon qilinmagan.",
+            "ru": "Семестровый взнос, его платит каждый студент; в него входит проездной на региональный транспорт. Это сумма на летний семестр 2027 года; следующие семестры пока не указаны."
+          }
+        },
+        {
+          "kind": "application",
+          "said": false,
+          "source": "b-psy-a",
+          "note": {
+            "en": "The papers are checked by uni-assist, which takes a fee of its own. See the sum on www.uni-assist.de before you pay.",
+            "uz": "Hujjatlarni uni-assist tekshiradi va buning uchun alohida haq oladi. To'lashdan oldin summani www.uni-assist.de saytidan ko'ring.",
+            "ru": "Документы проверяет uni-assist и берёт за это отдельную плату. Сумму смотрите на www.uni-assist.de до оплаты."
+          }
+        }
+      ],
+      "scholarships": [
+        {
+          "name": {
+            "en": "Deutschlandstipendium",
+            "uz": "Deutschlandstipendium",
+            "ru": "Deutschlandstipendium"
+          },
+          "source": "finance",
+          "quote": "The sponsored students receive a scholarship of 300 euros per month.",
+          "note": {
+            "en": "300 euros a month for talented students, awarded each winter semester after you have enrolled. Another page of the university says that it offers no scholarships except a small grant for finishing studies: do not count on it.",
+            "uz": "Iqtidorli talabalarga oyiga 300 yevro, har qishki semestrda, o'qishga kirgandan keyin. Universitetning boshqa sahifasida diplom bosqichidagi kichik yordamdan tashqari stipendiya yo'q deyilgan: bunga umid bog'lamang.",
+            "ru": "300 евро в месяц талантливым студентам, присуждается каждый зимний семестр уже зачисленным. На другой странице сказано, что стипендий, кроме небольшой помощи на завершение учёбы, нет: не рассчитывайте на неё."
+          }
+        }
+      ],
+      "required_documents": [
+        {
+          "type": "other",
+          "said": false,
+          "source": "b-psy-a",
+          "note": {
+            "en": "uni-assist has rules of its own for certificates and translations from Uzbekistan. Read them on www.uni-assist.de before you order translations.",
+            "uz": "O'zbekistonda berilgan hujjat va tarjimalar uchun uni-assistning o'z qoidalari bor. Tarjima buyurtma qilishdan oldin ularni www.uni-assist.de saytida o'qing.",
+            "ru": "У uni-assist свои правила для документов и переводов из Узбекистана. Прочитайте их на www.uni-assist.de до заказа переводов."
+          }
+        }
+      ]
+    },
+    {
+      "code": "master-ece",
+      "level": "master",
+      "name": {
+        "en": "Master: Electrical Communication Engineering (English)",
+        "uz": "Magistratura: Electrical Communication Engineering (ingliz tilida)",
+        "ru": "Магистратура: Electrical Communication Engineering (на английском)"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "engineering",
+        "it"
+      ],
+      "months": 24,
+      "method": "portal",
+      "apply_url": "https://www.uni-assist.de/en/how-to-apply/apply-online/",
+      "source": "m-ece",
+      "quote": "Beginning of study: Summer and Winter semester Period of study: 4 semesters Language of instruction: English",
+      "intakes": [
+        {
+          "term": "2027-04",
+          "opens": "2026-09-01",
+          "closes": "2027-01-15",
+          "source": "m-ece",
+          "quote": "Application procedure for the summer semester … Application with a degree earned outside Germany Application period annual 01.09. - 15.01.",
+          "note": {
+            "en": "The page gives these days for every year, without naming 2027. uni-assist gives no quick answer: it usually takes four to six weeks, so papers that are missing can hardly be added now.",
+            "uz": "Sahifa bu kunlarni har yil uchun beradi, 2027-yil alohida yozilmagan. uni-assist tez javob bermaydi: odatda to'rt-olti hafta ketadi, yetishmagan hujjatni endi qo'shish qiyin.",
+            "ru": "Страница называет эти дни для каждого года, 2027 год отдельно не указан. uni-assist отвечает небыстро, обычно четыре–шесть недель: недостающие бумаги сейчас уже трудно добавить."
+          }
+        },
+        {
+          "term": "2027-10",
+          "opens": "2027-03-01",
+          "closes": "2027-07-15",
+          "source": "m-ece",
+          "quote": "Application procedure for the winter semester … Application with a degree earned outside Germany Application period annual 01.03. - 15.07.",
+          "note": {
+            "en": "The page gives these days for every year, without naming 2027. Send the application to uni-assist about eight weeks earlier: checking takes four to six weeks.",
+            "uz": "Sahifa bu kunlarni har yil uchun beradi, 2027-yil alohida yozilmagan. Arizani uni-assistga taxminan sakkiz hafta oldin yuboring: tekshiruv to'rt-olti hafta oladi.",
+            "ru": "Страница называет эти дни для каждого года, 2027 год отдельно не указан. Отправьте заявление в uni-assist недель за восемь: проверка занимает четыре–шесть недель."
+          }
+        }
+      ],
+      "admission_requirements": [
+        {
+          "kind": "education",
+          "need": "bachelor",
+          "source": "a-ece",
+          "quote": "Bachelor of Science (B.Sc.) degree in Electrical Engineering, Communications, or a related field with a final grade of 2.5 or higher."
+        },
+        {
+          "kind": "other",
+          "source": "a-ece",
+          "quote": "with a final grade of 2.5 or higher",
+          "note": {
+            "en": "Your final grade is 2.5 or better on the German scale, where 1.0 is the best grade.",
+            "uz": "Diplom bahoingiz nemis shkalasida 2,5 yoki undan yaxshi (1,0 – eng yuqori baho).",
+            "ru": "Итоговая оценка 2,5 или лучше по немецкой шкале, где 1,0 – высший балл."
+          }
+        }
+      ],
+      "language_routes": [
+        {
+          "kind": "certificate",
+          "test": "ielts",
+          "min_total": 5.5,
+          "source": "fremd",
+          "quote": "International English Language Testing System (IELTS) Min. Band score 5.5 - 6.5",
+          "note": {
+            "en": "Telc English B2 and Cambridge B2 First are accepted too.",
+            "uz": "Telc English B2 va Cambridge B2 First ham qabul qilinadi.",
+            "ru": "Принимаются также Telc English B2 и Cambridge B2 First."
+          }
+        },
+        {
+          "kind": "certificate",
+          "test": "toefl",
+          "min_total": 72,
+          "source": "fremd",
+          "quote": "IbT 72-94 Punkte oder Note 4-4,5 [English: iBT 72-94 points or grade 4-4.5]"
+        },
+        {
+          "kind": "certificate",
+          "test": "toefl6",
+          "min_total": 4,
+          "source": "fremd",
+          "quote": "IbT 72-94 Punkte oder Note 4-4,5 [English: iBT 72-94 points or grade 4-4.5]"
+        },
+        {
+          "kind": "certificate",
+          "test": "pte",
+          "min_total": 59,
+          "source": "fremd",
+          "quote": "Sprachniveau B2: 75 – 59 Punkte [English: level B2: 75 – 59 points]"
+        },
+        {
+          "kind": "moi",
+          "language": "en",
+          "source": "a-ece",
+          "quote": "Previous studies conducted entirely in English",
+          "note": {
+            "en": "Your earlier studies were completely in English.",
+            "uz": "Ilgarigi o'qishingiz to'liq ingliz tilida bo'lgan.",
+            "ru": "Ваша прежняя учёба полностью шла на английском."
+          }
+        }
+      ],
+      "tuition_fees": [
+        {
+          "kind": "tuition",
+          "amount_min": 0,
+          "amount_max": 0,
+          "currency": "EUR",
+          "per": "semester",
+          "source": "after",
+          "quote": "There are no tuition fees in Kassel."
+        },
+        {
+          "kind": "other",
+          "amount_min": 423.27,
+          "amount_max": 423.27,
+          "currency": "EUR",
+          "per": "semester",
+          "year": 2027,
+          "source": "semfee",
+          "quote": "Sommersemester 2027 … Gesamt | | 423,27 € [English: Summer semester 2027, total]",
+          "note": {
+            "en": "Semester fee, paid by every student; the ticket for regional trains and buses is included. The sum is for summer 2027; later semesters are not named yet.",
+            "uz": "Semestr badali, har bir talaba to'laydi; mintaqa poyezd va avtobuslari chiptasi ichida. Bu 2027-yil yozgi semestr summasi; keyingi semestrlar hali e'lon qilinmagan.",
+            "ru": "Семестровый взнос, его платит каждый студент; в него входит проездной на региональный транспорт. Это сумма на летний семестр 2027 года; следующие семестры пока не указаны."
+          }
+        },
+        {
+          "kind": "application",
+          "said": false,
+          "source": "m-ece",
+          "note": {
+            "en": "The papers are checked by uni-assist, which takes a fee of its own. See the sum on www.uni-assist.de before you pay.",
+            "uz": "Hujjatlarni uni-assist tekshiradi va buning uchun alohida haq oladi. To'lashdan oldin summani www.uni-assist.de saytidan ko'ring.",
+            "ru": "Документы проверяет uni-assist и берёт за это отдельную плату. Сумму смотрите на www.uni-assist.de до оплаты."
+          }
+        }
+      ],
+      "scholarships": [
+        {
+          "name": {
+            "en": "Deutschlandstipendium",
+            "uz": "Deutschlandstipendium",
+            "ru": "Deutschlandstipendium"
+          },
+          "source": "finance",
+          "quote": "The sponsored students receive a scholarship of 300 euros per month.",
+          "note": {
+            "en": "300 euros a month for talented students, awarded each winter semester after you have enrolled. Another page of the university says that it offers no scholarships except a small grant for finishing studies: do not count on it.",
+            "uz": "Iqtidorli talabalarga oyiga 300 yevro, har qishki semestrda, o'qishga kirgandan keyin. Universitetning boshqa sahifasida diplom bosqichidagi kichik yordamdan tashqari stipendiya yo'q deyilgan: bunga umid bog'lamang.",
+            "ru": "300 евро в месяц талантливым студентам, присуждается каждый зимний семестр уже зачисленным. На другой странице сказано, что стипендий, кроме небольшой помощи на завершение учёбы, нет: не рассчитывайте на неё."
+          }
+        }
+      ],
+      "required_documents": [
+        {
+          "type": "cv",
+          "source": "a-ece",
+          "quote": "The following documents must be included in your application: Resume"
+        },
+        {
+          "type": "motivation",
+          "source": "a-ece",
+          "quote": "Letter of motivation"
+        },
+        {
+          "type": "recommendation",
+          "source": "a-ece",
+          "quote": "2 references",
+          "note": {
+            "en": "Two letters, from professors or employers.",
+            "uz": "Ikkita xat, professor yoki ish beruvchidan.",
+            "ru": "Два письма, от преподавателей или работодателей."
+          }
+        },
+        {
+          "type": "other",
+          "said": false,
+          "source": "m-ece",
+          "note": {
+            "en": "uni-assist has rules of its own for certificates and translations from Uzbekistan. Read them on www.uni-assist.de before you order translations.",
+            "uz": "O'zbekistonda berilgan hujjat va tarjimalar uchun uni-assistning o'z qoidalari bor. Tarjima buyurtma qilishdan oldin ularni www.uni-assist.de saytida o'qing.",
+            "ru": "У uni-assist свои правила для документов и переводов из Узбекистана. Прочитайте их на www.uni-assist.de до заказа переводов."
+          }
+        }
+      ]
+    },
+    {
+      "code": "master-economic-behavior",
+      "level": "master",
+      "name": {
+        "en": "Master: Economic Behavior and Governance (English)",
+        "uz": "Magistratura: Economic Behavior and Governance (ingliz tilida)",
+        "ru": "Магистратура: Economic Behavior and Governance (на английском)"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "business"
+      ],
+      "months": 24,
+      "method": "portal",
+      "apply_url": "https://www.uni-assist.de/en/how-to-apply/apply-online/",
+      "source": "m-ebgo",
+      "quote": "Beginning of study: Summer and Winter semester Period of study: 4 semesters Language of instruction: English",
+      "intakes": [
+        {
+          "term": "2027-04",
+          "opens": "2026-09-01",
+          "closes": "2027-01-15",
+          "source": "m-ebgo",
+          "quote": "Application procedure for the summer semester … Application with a degree earned outside Germany Application period annual 01.09. - 15.01.",
+          "note": {
+            "en": "The page gives these days for every year, without naming 2027. uni-assist gives no quick answer: it usually takes four to six weeks, so papers that are missing can hardly be added now.",
+            "uz": "Sahifa bu kunlarni har yil uchun beradi, 2027-yil alohida yozilmagan. uni-assist tez javob bermaydi: odatda to'rt-olti hafta ketadi, yetishmagan hujjatni endi qo'shish qiyin.",
+            "ru": "Страница называет эти дни для каждого года, 2027 год отдельно не указан. uni-assist отвечает небыстро, обычно четыре–шесть недель: недостающие бумаги сейчас уже трудно добавить."
+          }
+        },
+        {
+          "term": "2027-10",
+          "opens": "2027-03-01",
+          "closes": "2027-07-15",
+          "source": "m-ebgo",
+          "quote": "Application procedure for the winter semester … Application with a degree earned outside Germany Application period annual 01.03. - 15.07.",
+          "note": {
+            "en": "The page gives these days for every year, without naming 2027. Send the application to uni-assist about eight weeks earlier: checking takes four to six weeks.",
+            "uz": "Sahifa bu kunlarni har yil uchun beradi, 2027-yil alohida yozilmagan. Arizani uni-assistga taxminan sakkiz hafta oldin yuboring: tekshiruv to'rt-olti hafta oladi.",
+            "ru": "Страница называет эти дни для каждого года, 2027 год отдельно не указан. Отправьте заявление в uni-assist недель за восемь: проверка занимает четыре–шесть недель."
+          }
+        }
+      ],
+      "admission_requirements": [
+        {
+          "kind": "education",
+          "need": "bachelor",
+          "source": "a-ebgo",
+          "quote": "Bachelor degree in Economics, Business Studies or a similar field of study.",
+          "note": {
+            "en": "The bachelor's degree must comprise at least 180 credits.",
+            "uz": "Bakalavr kamida 180 kredit bo'lishi kerak.",
+            "ru": "Бакалавриат должен быть не меньше 180 кредитов."
+          }
+        },
+        {
+          "kind": "other",
+          "source": "a-ebgo",
+          "quote": "54 ECTS-credits in Economics, Business Ethics or Economic Psychology - 18 ECTS-credits in Mathematics, Statistics or Econometrics.",
+          "note": {
+            "en": "Your transcript shows 54 credits in economics and 18 in mathematics or statistics; up to 12 may be missing and are made up later.",
+            "uz": "Diplom ilovasida iqtisoddan 54 va matematika yoki statistikadan 18 kredit bor; 12 tagacha yetishmasa, keyin to'ldiriladi.",
+            "ru": "В приложении к диплому 54 кредита по экономике и 18 по математике или статистике; до 12 можно добрать позже."
+          }
+        },
+        {
+          "kind": "interview",
+          "source": "a-ebgo",
+          "quote": "Students who pass requirements 1 to 3 but hold a degree from outside the EU are invited to an online interview.",
+          "note": {
+            "en": "An online interview about economics and methods.",
+            "uz": "Iqtisod va usullar bo'yicha onlayn suhbat.",
+            "ru": "Онлайн-собеседование по экономике и методам."
+          }
+        }
+      ],
+      "language_routes": [
+        {
+          "kind": "certificate",
+          "test": "ielts",
+          "min_total": 5.5,
+          "source": "fremd",
+          "quote": "International English Language Testing System (IELTS) Min. Band score 5.5 - 6.5",
+          "note": {
+            "en": "Telc English B2 and Cambridge B2 First are accepted too.",
+            "uz": "Telc English B2 va Cambridge B2 First ham qabul qilinadi.",
+            "ru": "Принимаются также Telc English B2 и Cambridge B2 First."
+          }
+        },
+        {
+          "kind": "certificate",
+          "test": "toefl",
+          "min_total": 72,
+          "source": "fremd",
+          "quote": "IbT 72-94 Punkte oder Note 4-4,5 [English: iBT 72-94 points or grade 4-4.5]"
+        },
+        {
+          "kind": "certificate",
+          "test": "toefl6",
+          "min_total": 4,
+          "source": "fremd",
+          "quote": "IbT 72-94 Punkte oder Note 4-4,5 [English: iBT 72-94 points or grade 4-4.5]"
+        },
+        {
+          "kind": "certificate",
+          "test": "pte",
+          "min_total": 59,
+          "source": "fremd",
+          "quote": "Sprachniveau B2: 75 – 59 Punkte [English: level B2: 75 – 59 points]"
+        },
+        {
+          "kind": "moi",
+          "language": "en",
+          "source": "fremd",
+          "quote": "Nachweis eines mindestens einjährigen Unterrichts an einer weiterführenden Bildungseinrichtung in der die nachzuweisende Sprache die primäre Unterrichtssprache ist, z.B. Medium of Instruction certificate [English: Proof of at least one year of classes at an institution of further education where the language is the main language of teaching]",
+          "note": {
+            "en": "At least one year of studies taught mainly in English.",
+            "uz": "Kamida bir yil asosan ingliz tilida o'qigan bo'lish.",
+            "ru": "Не менее года учёбы преимущественно на английском."
+          }
+        }
+      ],
+      "tuition_fees": [
+        {
+          "kind": "tuition",
+          "amount_min": 0,
+          "amount_max": 0,
+          "currency": "EUR",
+          "per": "semester",
+          "source": "after",
+          "quote": "There are no tuition fees in Kassel."
+        },
+        {
+          "kind": "other",
+          "amount_min": 423.27,
+          "amount_max": 423.27,
+          "currency": "EUR",
+          "per": "semester",
+          "year": 2027,
+          "source": "semfee",
+          "quote": "Sommersemester 2027 … Gesamt | | 423,27 € [English: Summer semester 2027, total]",
+          "note": {
+            "en": "Semester fee, paid by every student; the ticket for regional trains and buses is included. The sum is for summer 2027; later semesters are not named yet.",
+            "uz": "Semestr badali, har bir talaba to'laydi; mintaqa poyezd va avtobuslari chiptasi ichida. Bu 2027-yil yozgi semestr summasi; keyingi semestrlar hali e'lon qilinmagan.",
+            "ru": "Семестровый взнос, его платит каждый студент; в него входит проездной на региональный транспорт. Это сумма на летний семестр 2027 года; следующие семестры пока не указаны."
+          }
+        },
+        {
+          "kind": "application",
+          "said": false,
+          "source": "m-ebgo",
+          "note": {
+            "en": "The papers are checked by uni-assist, which takes a fee of its own. See the sum on www.uni-assist.de before you pay.",
+            "uz": "Hujjatlarni uni-assist tekshiradi va buning uchun alohida haq oladi. To'lashdan oldin summani www.uni-assist.de saytidan ko'ring.",
+            "ru": "Документы проверяет uni-assist и берёт за это отдельную плату. Сумму смотрите на www.uni-assist.de до оплаты."
+          }
+        }
+      ],
+      "scholarships": [
+        {
+          "name": {
+            "en": "Deutschlandstipendium",
+            "uz": "Deutschlandstipendium",
+            "ru": "Deutschlandstipendium"
+          },
+          "source": "finance",
+          "quote": "The sponsored students receive a scholarship of 300 euros per month.",
+          "note": {
+            "en": "300 euros a month for talented students, awarded each winter semester after you have enrolled. Another page of the university says that it offers no scholarships except a small grant for finishing studies: do not count on it.",
+            "uz": "Iqtidorli talabalarga oyiga 300 yevro, har qishki semestrda, o'qishga kirgandan keyin. Universitetning boshqa sahifasida diplom bosqichidagi kichik yordamdan tashqari stipendiya yo'q deyilgan: bunga umid bog'lamang.",
+            "ru": "300 евро в месяц талантливым студентам, присуждается каждый зимний семестр уже зачисленным. На другой странице сказано, что стипендий, кроме небольшой помощи на завершение учёбы, нет: не рассчитывайте на неё."
+          }
+        }
+      ],
+      "required_documents": [
+        {
+          "type": "other",
+          "said": false,
+          "source": "m-ebgo",
+          "note": {
+            "en": "uni-assist has rules of its own for certificates and translations from Uzbekistan. Read them on www.uni-assist.de before you order translations.",
+            "uz": "O'zbekistonda berilgan hujjat va tarjimalar uchun uni-assistning o'z qoidalari bor. Tarjima buyurtma qilishdan oldin ularni www.uni-assist.de saytida o'qing.",
+            "ru": "У uni-assist свои правила для документов и переводов из Узбекистана. Прочитайте их на www.uni-assist.de до заказа переводов."
+          }
+        }
+      ]
+    },
+    {
+      "code": "master-nanoscience",
+      "level": "master",
+      "name": {
+        "en": "Master: Nanoscience (mainly English)",
+        "uz": "Magistratura: Nanoscience (asosan ingliz tilida)",
+        "ru": "Магистратура: Nanoscience (в основном на английском)"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "science"
+      ],
+      "months": 24,
+      "method": "portal",
+      "apply_url": "https://www.uni-assist.de/en/how-to-apply/apply-online/",
+      "note": {
+        "en": "Basic German is helpful but not required.",
+        "uz": "Boshlang'ich nemis tili foydali, lekin shart emas.",
+        "ru": "Начальный немецкий полезен, но не обязателен."
+      },
+      "source": "m-nano",
+      "quote": "Beginning of study: Summer and Winter semester Language of instruction: mainly English Period of study: 4 semesters",
+      "intakes": [
+        {
+          "term": "2027-04",
+          "opens": "2026-09-01",
+          "closes": "2027-01-15",
+          "source": "m-nano",
+          "quote": "Application procedure for the summer semester … Application with a degree earned outside Germany Application period annual 01.09. - 15.01.",
+          "note": {
+            "en": "The page gives these days for every year, without naming 2027. uni-assist gives no quick answer: it usually takes four to six weeks, so papers that are missing can hardly be added now.",
+            "uz": "Sahifa bu kunlarni har yil uchun beradi, 2027-yil alohida yozilmagan. uni-assist tez javob bermaydi: odatda to'rt-olti hafta ketadi, yetishmagan hujjatni endi qo'shish qiyin.",
+            "ru": "Страница называет эти дни для каждого года, 2027 год отдельно не указан. uni-assist отвечает небыстро, обычно четыре–шесть недель: недостающие бумаги сейчас уже трудно добавить."
+          }
+        },
+        {
+          "term": "2027-10",
+          "opens": "2027-03-01",
+          "closes": "2027-07-15",
+          "source": "m-nano",
+          "quote": "Application procedure for the winter semester … Application with a degree earned outside Germany Application period annual 01.03. - 15.07.",
+          "note": {
+            "en": "The page gives these days for every year, without naming 2027. Send the application to uni-assist about eight weeks earlier: checking takes four to six weeks.",
+            "uz": "Sahifa bu kunlarni har yil uchun beradi, 2027-yil alohida yozilmagan. Arizani uni-assistga taxminan sakkiz hafta oldin yuboring: tekshiruv to'rt-olti hafta oladi.",
+            "ru": "Страница называет эти дни для каждого года, 2027 год отдельно не указан. Отправьте заявление в uni-assist недель за восемь: проверка занимает четыре–шесть недель."
+          }
+        }
+      ],
+      "admission_requirements": [
+        {
+          "kind": "education",
+          "need": "bachelor",
+          "source": "a-nano",
+          "quote": "A bachelor's degree of at least 180 credits (ECTS) in nanoscience or a related field."
+        },
+        {
+          "kind": "other",
+          "source": "a-nano",
+          "quote": "Fundamental knowledge of physics, chemistry, and biology.",
+          "note": {
+            "en": "You studied physics, chemistry and biology, and one of them in depth with laboratory work.",
+            "uz": "Fizika, kimyo va biologiyani o'qigansiz, bittasini laboratoriya ishlari bilan chuqur.",
+            "ru": "Вы изучали физику, химию и биологию, одну из них углублённо, с лабораторными."
+          }
+        },
+        {
+          "kind": "interview",
+          "mandatory": false,
+          "source": "a-nano",
+          "quote": "The admissions committee may require an interview to assess whether the admission requirements have been met",
+          "note": {
+            "en": "The committee may invite you to an interview.",
+            "uz": "Komissiya suhbatga chaqirishi mumkin.",
+            "ru": "Комиссия может пригласить на собеседование."
+          }
+        }
+      ],
+      "language_routes": [
+        {
+          "kind": "certificate",
+          "test": "ielts",
+          "min_total": 5.5,
+          "source": "fremd",
+          "quote": "International English Language Testing System (IELTS) Min. Band score 5.5 - 6.5",
+          "note": {
+            "en": "Telc English B2 and Cambridge B2 First are accepted too.",
+            "uz": "Telc English B2 va Cambridge B2 First ham qabul qilinadi.",
+            "ru": "Принимаются также Telc English B2 и Cambridge B2 First."
+          }
+        },
+        {
+          "kind": "certificate",
+          "test": "toefl",
+          "min_total": 72,
+          "source": "fremd",
+          "quote": "IbT 72-94 Punkte oder Note 4-4,5 [English: iBT 72-94 points or grade 4-4.5]"
+        },
+        {
+          "kind": "certificate",
+          "test": "toefl6",
+          "min_total": 4,
+          "source": "fremd",
+          "quote": "IbT 72-94 Punkte oder Note 4-4,5 [English: iBT 72-94 points or grade 4-4.5]"
+        },
+        {
+          "kind": "certificate",
+          "test": "pte",
+          "min_total": 59,
+          "source": "fremd",
+          "quote": "Sprachniveau B2: 75 – 59 Punkte [English: level B2: 75 – 59 points]"
+        },
+        {
+          "kind": "moi",
+          "language": "en",
+          "source": "fremd",
+          "quote": "Nachweis eines mindestens einjährigen Unterrichts an einer weiterführenden Bildungseinrichtung in der die nachzuweisende Sprache die primäre Unterrichtssprache ist, z.B. Medium of Instruction certificate [English: Proof of at least one year of classes at an institution of further education where the language is the main language of teaching]",
+          "note": {
+            "en": "At least one year of studies taught mainly in English.",
+            "uz": "Kamida bir yil asosan ingliz tilida o'qigan bo'lish.",
+            "ru": "Не менее года учёбы преимущественно на английском."
+          }
+        }
+      ],
+      "tuition_fees": [
+        {
+          "kind": "tuition",
+          "amount_min": 0,
+          "amount_max": 0,
+          "currency": "EUR",
+          "per": "semester",
+          "source": "after",
+          "quote": "There are no tuition fees in Kassel."
+        },
+        {
+          "kind": "other",
+          "amount_min": 423.27,
+          "amount_max": 423.27,
+          "currency": "EUR",
+          "per": "semester",
+          "year": 2027,
+          "source": "semfee",
+          "quote": "Sommersemester 2027 … Gesamt | | 423,27 € [English: Summer semester 2027, total]",
+          "note": {
+            "en": "Semester fee, paid by every student; the ticket for regional trains and buses is included. The sum is for summer 2027; later semesters are not named yet.",
+            "uz": "Semestr badali, har bir talaba to'laydi; mintaqa poyezd va avtobuslari chiptasi ichida. Bu 2027-yil yozgi semestr summasi; keyingi semestrlar hali e'lon qilinmagan.",
+            "ru": "Семестровый взнос, его платит каждый студент; в него входит проездной на региональный транспорт. Это сумма на летний семестр 2027 года; следующие семестры пока не указаны."
+          }
+        },
+        {
+          "kind": "application",
+          "said": false,
+          "source": "m-nano",
+          "note": {
+            "en": "The papers are checked by uni-assist, which takes a fee of its own. See the sum on www.uni-assist.de before you pay.",
+            "uz": "Hujjatlarni uni-assist tekshiradi va buning uchun alohida haq oladi. To'lashdan oldin summani www.uni-assist.de saytidan ko'ring.",
+            "ru": "Документы проверяет uni-assist и берёт за это отдельную плату. Сумму смотрите на www.uni-assist.de до оплаты."
+          }
+        }
+      ],
+      "scholarships": [
+        {
+          "name": {
+            "en": "Deutschlandstipendium",
+            "uz": "Deutschlandstipendium",
+            "ru": "Deutschlandstipendium"
+          },
+          "source": "finance",
+          "quote": "The sponsored students receive a scholarship of 300 euros per month.",
+          "note": {
+            "en": "300 euros a month for talented students, awarded each winter semester after you have enrolled. Another page of the university says that it offers no scholarships except a small grant for finishing studies: do not count on it.",
+            "uz": "Iqtidorli talabalarga oyiga 300 yevro, har qishki semestrda, o'qishga kirgandan keyin. Universitetning boshqa sahifasida diplom bosqichidagi kichik yordamdan tashqari stipendiya yo'q deyilgan: bunga umid bog'lamang.",
+            "ru": "300 евро в месяц талантливым студентам, присуждается каждый зимний семестр уже зачисленным. На другой странице сказано, что стипендий, кроме небольшой помощи на завершение учёбы, нет: не рассчитывайте на неё."
+          }
+        }
+      ],
+      "required_documents": [
+        {
+          "type": "other",
+          "said": false,
+          "source": "m-nano",
+          "note": {
+            "en": "uni-assist has rules of its own for certificates and translations from Uzbekistan. Read them on www.uni-assist.de before you order translations.",
+            "uz": "O'zbekistonda berilgan hujjat va tarjimalar uchun uni-assistning o'z qoidalari bor. Tarjima buyurtma qilishdan oldin ularni www.uni-assist.de saytida o'qing.",
+            "ru": "У uni-assist свои правила для документов и переводов из Узбекистана. Прочитайте их на www.uni-assist.de до заказа переводов."
+          }
+        }
+      ]
+    },
+    {
+      "code": "master-agriculture",
+      "level": "master",
+      "name": {
+        "en": "Master: Agriculture, Ecology and Societies (English)",
+        "uz": "Magistratura: Agriculture, Ecology and Societies (ingliz tilida)",
+        "ru": "Магистратура: Agriculture, Ecology and Societies (на английском)"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "agriculture",
+        "social"
+      ],
+      "months": 24,
+      "method": "portal",
+      "apply_url": "https://www.uni-assist.de/en/how-to-apply/apply-online/",
+      "note": {
+        "en": "Lectures are held in Witzenhausen, a small town near Kassel, and on the main campus in Kassel.",
+        "uz": "Darslar Kassel yaqinidagi Witzenhausen shaharchasida va Kasseldagi asosiy kampusda o'tadi.",
+        "ru": "Лекции идут в Витценхаузене, небольшом городе рядом с Касселем, и в главном кампусе в Касселе."
+      },
+      "source": "m-ages",
+      "quote": "Beginning of study: Winter semester Period of study: 4 semester Language of instruction: English",
+      "intakes": [
+        {
+          "term": "2027-10",
+          "opens": "2026-12-01",
+          "closes": "2027-03-01",
+          "source": "m-ages",
+          "quote": "Application with a degree earned outside Germany Application period annual 01.12. - 01.03.",
+          "note": {
+            "en": "The page gives these days for every year, without naming 2027. Send the application to uni-assist about eight weeks earlier: checking takes four to six weeks.",
+            "uz": "Sahifa bu kunlarni har yil uchun beradi, 2027-yil alohida yozilmagan. Arizani uni-assistga taxminan sakkiz hafta oldin yuboring: tekshiruv to'rt-olti hafta oladi.",
+            "ru": "Страница называет эти дни для каждого года, 2027 год отдельно не указан. Отправьте заявление в uni-assist недель за восемь: проверка занимает четыре–шесть недель."
+          }
+        }
+      ],
+      "admission_requirements": [
+        {
+          "kind": "education",
+          "need": "bachelor",
+          "source": "a-ages",
+          "quote": "Bachelor degree in Agricultural Sciences, Economics, Social Sciences, Humanities or a similar field of study and with a minimum of 180 ECTS-credit or equivalent"
+        },
+        {
+          "kind": "other",
+          "source": "a-ages",
+          "quote": "Grade B (2.4 according to the German grading system) or better",
+          "note": {
+            "en": "Your final grade is 2.4 or better on the German scale, where 1.0 is the best grade.",
+            "uz": "Diplom bahoingiz nemis shkalasida 2,4 yoki undan yaxshi (1,0 – eng yuqori baho).",
+            "ru": "Итоговая оценка 2,4 или лучше по немецкой шкале, где 1,0 – высший балл."
+          }
+        },
+        {
+          "kind": "other",
+          "mandatory": false,
+          "source": "a-ages",
+          "quote": "Students with a Bachelor degree in a related field must have passed professional and methodological courses worth (at least) 60 ECTS-credits in Agricultural Sciences, Economics, Social Sciences or Humanities.",
+          "note": {
+            "en": "60 credits in agriculture, economics, social sciences or humanities; what is missing may be made up in extra courses.",
+            "uz": "Qishloq xo'jaligi, iqtisod, ijtimoiy yoki gumanitar fanlardan 60 kredit; yetishmagani qo'shimcha kurslarda to'ldirilishi mumkin.",
+            "ru": "60 кредитов по сельскому хозяйству, экономике, социальным или гуманитарным наукам; недостающее можно добрать на доп. курсах."
+          }
+        }
+      ],
+      "language_routes": [
+        {
+          "kind": "certificate",
+          "test": "ielts",
+          "min_total": 5.5,
+          "source": "fremd",
+          "quote": "International English Language Testing System (IELTS) Min. Band score 5.5 - 6.5",
+          "note": {
+            "en": "Telc English B2 and Cambridge B2 First are accepted too.",
+            "uz": "Telc English B2 va Cambridge B2 First ham qabul qilinadi.",
+            "ru": "Принимаются также Telc English B2 и Cambridge B2 First."
+          }
+        },
+        {
+          "kind": "certificate",
+          "test": "toefl",
+          "min_total": 72,
+          "source": "fremd",
+          "quote": "IbT 72-94 Punkte oder Note 4-4,5 [English: iBT 72-94 points or grade 4-4.5]"
+        },
+        {
+          "kind": "certificate",
+          "test": "toefl6",
+          "min_total": 4,
+          "source": "fremd",
+          "quote": "IbT 72-94 Punkte oder Note 4-4,5 [English: iBT 72-94 points or grade 4-4.5]"
+        },
+        {
+          "kind": "certificate",
+          "test": "pte",
+          "min_total": 59,
+          "source": "fremd",
+          "quote": "Sprachniveau B2: 75 – 59 Punkte [English: level B2: 75 – 59 points]"
+        },
+        {
+          "kind": "moi",
+          "language": "en",
+          "source": "a-ages",
+          "quote": "previous studies conducted entirely in English",
+          "note": {
+            "en": "Your earlier studies were completely in English.",
+            "uz": "Ilgarigi o'qishingiz to'liq ingliz tilida bo'lgan.",
+            "ru": "Ваша прежняя учёба полностью шла на английском."
+          }
+        }
+      ],
+      "tuition_fees": [
+        {
+          "kind": "tuition",
+          "amount_min": 0,
+          "amount_max": 0,
+          "currency": "EUR",
+          "per": "semester",
+          "source": "after",
+          "quote": "There are no tuition fees in Kassel."
+        },
+        {
+          "kind": "other",
+          "amount_min": 423.27,
+          "amount_max": 423.27,
+          "currency": "EUR",
+          "per": "semester",
+          "year": 2027,
+          "source": "semfee",
+          "quote": "Sommersemester 2027 … Gesamt | | 423,27 € [English: Summer semester 2027, total]",
+          "note": {
+            "en": "Semester fee, paid by every student; the ticket for regional trains and buses is included. The sum is for summer 2027; later semesters are not named yet.",
+            "uz": "Semestr badali, har bir talaba to'laydi; mintaqa poyezd va avtobuslari chiptasi ichida. Bu 2027-yil yozgi semestr summasi; keyingi semestrlar hali e'lon qilinmagan.",
+            "ru": "Семестровый взнос, его платит каждый студент; в него входит проездной на региональный транспорт. Это сумма на летний семестр 2027 года; следующие семестры пока не указаны."
+          }
+        },
+        {
+          "kind": "application",
+          "said": false,
+          "source": "m-ages",
+          "note": {
+            "en": "The papers are checked by uni-assist, which takes a fee of its own. See the sum on www.uni-assist.de before you pay.",
+            "uz": "Hujjatlarni uni-assist tekshiradi va buning uchun alohida haq oladi. To'lashdan oldin summani www.uni-assist.de saytidan ko'ring.",
+            "ru": "Документы проверяет uni-assist и берёт за это отдельную плату. Сумму смотрите на www.uni-assist.de до оплаты."
+          }
+        }
+      ],
+      "scholarships": [
+        {
+          "name": {
+            "en": "Deutschlandstipendium",
+            "uz": "Deutschlandstipendium",
+            "ru": "Deutschlandstipendium"
+          },
+          "source": "finance",
+          "quote": "The sponsored students receive a scholarship of 300 euros per month.",
+          "note": {
+            "en": "300 euros a month for talented students, awarded each winter semester after you have enrolled. Another page of the university says that it offers no scholarships except a small grant for finishing studies: do not count on it.",
+            "uz": "Iqtidorli talabalarga oyiga 300 yevro, har qishki semestrda, o'qishga kirgandan keyin. Universitetning boshqa sahifasida diplom bosqichidagi kichik yordamdan tashqari stipendiya yo'q deyilgan: bunga umid bog'lamang.",
+            "ru": "300 евро в месяц талантливым студентам, присуждается каждый зимний семестр уже зачисленным. На другой странице сказано, что стипендий, кроме небольшой помощи на завершение учёбы, нет: не рассчитывайте на неё."
+          }
+        }
+      ],
+      "required_documents": [
+        {
+          "type": "motivation",
+          "source": "a-ages",
+          "quote": "A one-page letter in English that outlines the applicants' motivation to study in this program",
+          "note": {
+            "en": "One page, in English.",
+            "uz": "Bir bet, ingliz tilida.",
+            "ru": "Одна страница, на английском."
+          }
+        },
+        {
+          "type": "other",
+          "said": false,
+          "source": "m-ages",
+          "note": {
+            "en": "uni-assist has rules of its own for certificates and translations from Uzbekistan. Read them on www.uni-assist.de before you order translations.",
+            "uz": "O'zbekistonda berilgan hujjat va tarjimalar uchun uni-assistning o'z qoidalari bor. Tarjima buyurtma qilishdan oldin ularni www.uni-assist.de saytida o'qing.",
+            "ru": "У uni-assist свои правила для документов и переводов из Узбекистана. Прочитайте их на www.uni-assist.de до заказа переводов."
+          }
+        }
+      ]
+    },
+    {
+      "code": "master-food-business",
+      "level": "master",
+      "name": {
+        "en": "Master: International Food Business and Consumer Studies (English)",
+        "uz": "Magistratura: International Food Business and Consumer Studies (ingliz tilida)",
+        "ru": "Магистратура: International Food Business and Consumer Studies (на английском)"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "business",
+        "agriculture"
+      ],
+      "months": 24,
+      "method": "portal",
+      "apply_url": "https://www.uni-assist.de/en/how-to-apply/apply-online/",
+      "note": {
+        "en": "A joint degree with Fulda University of Applied Sciences; lectures are in Witzenhausen and Fulda. The page of its conditions did not open.",
+        "uz": "Fulda amaliy fanlar universiteti bilan qo'shma diplom; darslar Witzenhausen va Fuldada. Shartlar sahifasi ochilmadi.",
+        "ru": "Совместный диплом с Высшей школой Фульды; занятия в Витценхаузене и Фульде. Страница с условиями не открылась."
+      },
+      "source": "m-ifbc",
+      "quote": "Beginning of study: Winter semester Period of study: 4 semester Language of instruction: English",
+      "intakes": [
+        {
+          "term": "2027-10",
+          "opens": "2026-12-01",
+          "closes": "2027-03-01",
+          "source": "m-ifbc",
+          "quote": "annually 01.12. - 01.03.",
+          "note": {
+            "en": "The page gives these days for every year, without naming 2027. Send the application to uni-assist about eight weeks earlier: checking takes four to six weeks.",
+            "uz": "Sahifa bu kunlarni har yil uchun beradi, 2027-yil alohida yozilmagan. Arizani uni-assistga taxminan sakkiz hafta oldin yuboring: tekshiruv to'rt-olti hafta oladi.",
+            "ru": "Страница называет эти дни для каждого года, 2027 год отдельно не указан. Отправьте заявление в uni-assist недель за восемь: проверка занимает четыре–шесть недель."
+          }
+        }
+      ],
+      "admission_requirements": [
+        {
+          "kind": "education",
+          "source": "m-ifbc",
+          "said": false
+        }
+      ],
+      "language_routes": [
+        {
+          "kind": "certificate",
+          "source": "m-ifbc",
+          "said": false
+        }
+      ],
+      "tuition_fees": [
+        {
+          "kind": "tuition",
+          "amount_min": 0,
+          "amount_max": 0,
+          "currency": "EUR",
+          "per": "semester",
+          "source": "after",
+          "quote": "There are no tuition fees in Kassel."
+        },
+        {
+          "kind": "other",
+          "amount_min": 423.27,
+          "amount_max": 423.27,
+          "currency": "EUR",
+          "per": "semester",
+          "year": 2027,
+          "source": "semfee",
+          "quote": "Sommersemester 2027 … Gesamt | | 423,27 € [English: Summer semester 2027, total]",
+          "note": {
+            "en": "Semester fee, paid by every student; the ticket for regional trains and buses is included. The sum is for summer 2027; later semesters are not named yet.",
+            "uz": "Semestr badali, har bir talaba to'laydi; mintaqa poyezd va avtobuslari chiptasi ichida. Bu 2027-yil yozgi semestr summasi; keyingi semestrlar hali e'lon qilinmagan.",
+            "ru": "Семестровый взнос, его платит каждый студент; в него входит проездной на региональный транспорт. Это сумма на летний семестр 2027 года; следующие семестры пока не указаны."
+          }
+        },
+        {
+          "kind": "application",
+          "said": false,
+          "source": "m-ifbc",
+          "note": {
+            "en": "The papers are checked by uni-assist, which takes a fee of its own. See the sum on www.uni-assist.de before you pay.",
+            "uz": "Hujjatlarni uni-assist tekshiradi va buning uchun alohida haq oladi. To'lashdan oldin summani www.uni-assist.de saytidan ko'ring.",
+            "ru": "Документы проверяет uni-assist и берёт за это отдельную плату. Сумму смотрите на www.uni-assist.de до оплаты."
+          }
+        }
+      ],
+      "scholarships": [
+        {
+          "name": {
+            "en": "Deutschlandstipendium",
+            "uz": "Deutschlandstipendium",
+            "ru": "Deutschlandstipendium"
+          },
+          "source": "finance",
+          "quote": "The sponsored students receive a scholarship of 300 euros per month.",
+          "note": {
+            "en": "300 euros a month for talented students, awarded each winter semester after you have enrolled. Another page of the university says that it offers no scholarships except a small grant for finishing studies: do not count on it.",
+            "uz": "Iqtidorli talabalarga oyiga 300 yevro, har qishki semestrda, o'qishga kirgandan keyin. Universitetning boshqa sahifasida diplom bosqichidagi kichik yordamdan tashqari stipendiya yo'q deyilgan: bunga umid bog'lamang.",
+            "ru": "300 евро в месяц талантливым студентам, присуждается каждый зимний семестр уже зачисленным. На другой странице сказано, что стипендий, кроме небольшой помощи на завершение учёбы, нет: не рассчитывайте на неё."
+          }
+        }
+      ],
+      "required_documents": [
+        {
+          "type": "other",
+          "said": false,
+          "source": "m-ifbc",
+          "note": {
+            "en": "uni-assist has rules of its own for certificates and translations from Uzbekistan. Read them on www.uni-assist.de before you order translations.",
+            "uz": "O'zbekistonda berilgan hujjat va tarjimalar uchun uni-assistning o'z qoidalari bor. Tarjima buyurtma qilishdan oldin ularni www.uni-assist.de saytida o'qing.",
+            "ru": "У uni-assist свои правила для документов и переводов из Узбекистана. Прочитайте их на www.uni-assist.de до заказа переводов."
+          }
+        }
+      ]
+    },
+    {
+      "code": "master-global-political-economy",
+      "level": "master",
+      "name": {
+        "en": "Master: Global Political Economy and Development (English)",
+        "uz": "Magistratura: Global Political Economy and Development (ingliz tilida)",
+        "ru": "Магистратура: Global Political Economy and Development (на английском)"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "social",
+        "business"
+      ],
+      "months": 24,
+      "method": "portal",
+      "apply_url": "https://www.uni-assist.de/en/how-to-apply/apply-online/",
+      "source": "m-gped",
+      "quote": "Beginning of study: Winter semester Period of study: 4 semesters Language of instruction: English",
+      "intakes": [
+        {
+          "term": "2027-10",
+          "opens": "2026-12-01",
+          "closes": "2027-07-15",
+          "source": "m-gped",
+          "quote": "annual 01.12. - 15.07.",
+          "note": {
+            "en": "The page gives these days for every year, without naming 2027. Send the application to uni-assist about eight weeks earlier: checking takes four to six weeks.",
+            "uz": "Sahifa bu kunlarni har yil uchun beradi, 2027-yil alohida yozilmagan. Arizani uni-assistga taxminan sakkiz hafta oldin yuboring: tekshiruv to'rt-olti hafta oladi.",
+            "ru": "Страница называет эти дни для каждого года, 2027 год отдельно не указан. Отправьте заявление в uni-assist недель за восемь: проверка занимает четыре–шесть недель."
+          }
+        }
+      ],
+      "admission_requirements": [
+        {
+          "kind": "education",
+          "need": "bachelor",
+          "source": "a-gped",
+          "quote": "A bachelor's degree in social sciences, political science, economics, law, or a related field with a program duration of at least 6 semesters;"
+        },
+        {
+          "kind": "other",
+          "source": "a-gped",
+          "quote": "The bachelor’s degree program must demonstrate a solid foundation in political science, sociology, or economics.",
+          "note": {
+            "en": "Your bachelor's studies gave you a solid basis in political science, sociology or economics.",
+            "uz": "Bakalavrda siyosatshunoslik, sotsiologiya yoki iqtisodiyotdan mustahkam asos olgansiz.",
+            "ru": "В бакалавриате вы получили прочную базу по политологии, социологии или экономике."
+          }
+        },
+        {
+          "kind": "other",
+          "source": "a-gped",
+          "quote": "A minimum cumulative grade of 2.5 according to the German grading system or an “upper second”;",
+          "note": {
+            "en": "Your final grade is 2.5 or better on the German scale, where 1.0 is the best grade.",
+            "uz": "Diplom bahoingiz nemis shkalasida 2,5 yoki undan yaxshi (1,0 – eng yuqori baho).",
+            "ru": "Итоговая оценка 2,5 или лучше по немецкой шкале, где 1,0 – высший балл."
+          }
+        },
+        {
+          "kind": "work",
+          "years": 1,
+          "source": "a-gped",
+          "quote": "At least a combined total of one year of volunteer and/or work experience in the social sciences",
+          "note": {
+            "en": "Volunteer work counts too: politics, university administration, organisations of civil society.",
+            "uz": "Ko'ngilli ish ham hisobga olinadi: siyosat, universitet boshqaruvi, jamoat tashkilotlari.",
+            "ru": "Засчитывается и волонтёрство: политика, администрация вуза, общественные организации."
+          }
+        }
+      ],
+      "language_routes": [
+        {
+          "kind": "certificate",
+          "test": "ielts",
+          "min_total": 7,
+          "source": "fremd",
+          "quote": "International English Language testing System (IELTS) Min. band score 7.0 - 8.0",
+          "note": {
+            "en": "Telc English C1 and Cambridge C1 Advanced are accepted too.",
+            "uz": "Telc English C1 va Cambridge C1 Advanced ham qabul qilinadi.",
+            "ru": "Принимаются также Telc English C1 и Cambridge C1 Advanced."
+          }
+        },
+        {
+          "kind": "certificate",
+          "test": "toefl",
+          "min_total": 95,
+          "source": "fremd",
+          "quote": "IbT Total 95+ oder mind. Note 5 [English: iBT total 95+ or at least grade 5]"
+        },
+        {
+          "kind": "certificate",
+          "test": "toefl6",
+          "min_total": 5,
+          "source": "fremd",
+          "quote": "IbT Total 95+ oder mind. Note 5 [English: iBT total 95+ or at least grade 5]"
+        },
+        {
+          "kind": "certificate",
+          "test": "pte",
+          "min_total": 76,
+          "source": "fremd",
+          "quote": "Sprachniveau C1: 84 – 76 Punkte [English: level C1: 84 – 76 points]"
+        },
+        {
+          "kind": "moi",
+          "language": "en",
+          "source": "fremd",
+          "quote": "Einen mindestens zweijährigen Unterricht an einer weiterführenden Bildungseinrichtung bis zum Abschluss, in der die nachzuweisende Sprache die primäre Unterrichtssprache ist [English: At least two years of classes up to the degree at an institution of further education where the language is the main language of teaching]",
+          "note": {
+            "en": "At least two years of studies, up to the degree, taught mainly in English.",
+            "uz": "Diplomgacha kamida ikki yil asosan ingliz tilida o'qigan bo'lish.",
+            "ru": "Не менее двух лет учёбы до диплома преимущественно на английском."
+          }
+        }
+      ],
+      "tuition_fees": [
+        {
+          "kind": "tuition",
+          "amount_min": 0,
+          "amount_max": 0,
+          "currency": "EUR",
+          "per": "semester",
+          "source": "after",
+          "quote": "There are no tuition fees in Kassel."
+        },
+        {
+          "kind": "other",
+          "amount_min": 423.27,
+          "amount_max": 423.27,
+          "currency": "EUR",
+          "per": "semester",
+          "year": 2027,
+          "source": "semfee",
+          "quote": "Sommersemester 2027 … Gesamt | | 423,27 € [English: Summer semester 2027, total]",
+          "note": {
+            "en": "Semester fee, paid by every student; the ticket for regional trains and buses is included. The sum is for summer 2027; later semesters are not named yet.",
+            "uz": "Semestr badali, har bir talaba to'laydi; mintaqa poyezd va avtobuslari chiptasi ichida. Bu 2027-yil yozgi semestr summasi; keyingi semestrlar hali e'lon qilinmagan.",
+            "ru": "Семестровый взнос, его платит каждый студент; в него входит проездной на региональный транспорт. Это сумма на летний семестр 2027 года; следующие семестры пока не указаны."
+          }
+        },
+        {
+          "kind": "application",
+          "said": false,
+          "source": "m-gped",
+          "note": {
+            "en": "The papers are checked by uni-assist, which takes a fee of its own. See the sum on www.uni-assist.de before you pay.",
+            "uz": "Hujjatlarni uni-assist tekshiradi va buning uchun alohida haq oladi. To'lashdan oldin summani www.uni-assist.de saytidan ko'ring.",
+            "ru": "Документы проверяет uni-assist и берёт за это отдельную плату. Сумму смотрите на www.uni-assist.de до оплаты."
+          }
+        }
+      ],
+      "scholarships": [
+        {
+          "name": {
+            "en": "Deutschlandstipendium",
+            "uz": "Deutschlandstipendium",
+            "ru": "Deutschlandstipendium"
+          },
+          "source": "finance",
+          "quote": "The sponsored students receive a scholarship of 300 euros per month.",
+          "note": {
+            "en": "300 euros a month for talented students, awarded each winter semester after you have enrolled. Another page of the university says that it offers no scholarships except a small grant for finishing studies: do not count on it.",
+            "uz": "Iqtidorli talabalarga oyiga 300 yevro, har qishki semestrda, o'qishga kirgandan keyin. Universitetning boshqa sahifasida diplom bosqichidagi kichik yordamdan tashqari stipendiya yo'q deyilgan: bunga umid bog'lamang.",
+            "ru": "300 евро в месяц талантливым студентам, присуждается каждый зимний семестр уже зачисленным. На другой странице сказано, что стипендий, кроме небольшой помощи на завершение учёбы, нет: не рассчитывайте на неё."
+          }
+        }
+      ],
+      "required_documents": [
+        {
+          "type": "motivation",
+          "source": "a-gped",
+          "quote": "A letter of motivation written in English (maximum 3 pages)",
+          "note": {
+            "en": "In English, no more than 3 pages.",
+            "uz": "Ingliz tilida, ko'pi bilan 3 bet.",
+            "ru": "На английском, не больше 3 страниц."
+          }
+        },
+        {
+          "type": "other",
+          "said": false,
+          "source": "m-gped",
+          "note": {
+            "en": "uni-assist has rules of its own for certificates and translations from Uzbekistan. Read them on www.uni-assist.de before you order translations.",
+            "uz": "O'zbekistonda berilgan hujjat va tarjimalar uchun uni-assistning o'z qoidalari bor. Tarjima buyurtma qilishdan oldin ularni www.uni-assist.de saytida o'qing.",
+            "ru": "У uni-assist свои правила для документов и переводов из Узбекистана. Прочитайте их на www.uni-assist.de до заказа переводов."
+          }
+        }
+      ]
+    },
+    {
+      "code": "master-labour-policies",
+      "level": "master",
+      "name": {
+        "en": "Master: Labour Policies and Globalisation (English, one year)",
+        "uz": "Magistratura: Labour Policies and Globalisation (ingliz tilida, bir yil)",
+        "ru": "Магистратура: Labour Policies and Globalisation (на английском, один год)"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "social"
+      ],
+      "months": 12,
+      "method": "portal",
+      "apply_url": "https://www.uni-assist.de/en/how-to-apply/apply-online/",
+      "note": {
+        "en": "Meant for people who work in trade unions and labour movements.",
+        "uz": "Kasaba uyushmalari va mehnat harakatida ishlaydiganlar uchun.",
+        "ru": "Для тех, кто работает в профсоюзах и рабочем движении."
+      },
+      "source": "m-lpg",
+      "quote": "Beginning of study: Winter semester Language of instruction: English Period of study: 2 semesters",
+      "intakes": [
+        {
+          "term": "2027-10",
+          "opens": "2026-12-01",
+          "closes": "2027-03-31",
+          "source": "m-lpg",
+          "quote": "annual 01.12. - 31.03.",
+          "note": {
+            "en": "The page gives these days for every year, without naming 2027. Send the application to uni-assist about eight weeks earlier: checking takes four to six weeks.",
+            "uz": "Sahifa bu kunlarni har yil uchun beradi, 2027-yil alohida yozilmagan. Arizani uni-assistga taxminan sakkiz hafta oldin yuboring: tekshiruv to'rt-olti hafta oladi.",
+            "ru": "Страница называет эти дни для каждого года, 2027 год отдельно не указан. Отправьте заявление в uni-assist недель за восемь: проверка занимает четыре–шесть недель."
+          }
+        }
+      ],
+      "admission_requirements": [
+        {
+          "kind": "education",
+          "need": "bachelor",
+          "source": "lpg-f",
+          "quote": "Bachelor degree or equivalent in economics, law, pedagogy or social sciences;",
+          "note": {
+            "en": "240 credits are asked for; with fewer you are admitted on condition that you earn the rest.",
+            "uz": "240 kredit so'raladi; kam bo'lsa, qolganini to'plash sharti bilan qabul qilinadi.",
+            "ru": "Нужно 240 кредитов; с меньшим числом принимают при условии добрать остальное."
+          }
+        },
+        {
+          "kind": "work",
+          "years": 1,
+          "source": "lpg-f",
+          "quote": "at least one year of practical experience in the representation of workers' interests",
+          "note": {
+            "en": "The experience must be in representing workers.",
+            "uz": "Tajriba xodimlar manfaatini himoya qilishda bo'lishi kerak.",
+            "ru": "Опыт должен быть в защите интересов работников."
+          }
+        }
+      ],
+      "language_routes": [
+        {
+          "kind": "certificate",
+          "test": "ielts",
+          "min_total": 5.5,
+          "source": "fremd",
+          "quote": "International English Language Testing System (IELTS) Min. Band score 5.5 - 6.5",
+          "note": {
+            "en": "Telc English B2 and Cambridge B2 First are accepted too.",
+            "uz": "Telc English B2 va Cambridge B2 First ham qabul qilinadi.",
+            "ru": "Принимаются также Telc English B2 и Cambridge B2 First."
+          }
+        },
+        {
+          "kind": "certificate",
+          "test": "toefl",
+          "min_total": 72,
+          "source": "fremd",
+          "quote": "IbT 72-94 Punkte oder Note 4-4,5 [English: iBT 72-94 points or grade 4-4.5]"
+        },
+        {
+          "kind": "certificate",
+          "test": "toefl6",
+          "min_total": 4,
+          "source": "fremd",
+          "quote": "IbT 72-94 Punkte oder Note 4-4,5 [English: iBT 72-94 points or grade 4-4.5]"
+        },
+        {
+          "kind": "certificate",
+          "test": "pte",
+          "min_total": 59,
+          "source": "fremd",
+          "quote": "Sprachniveau B2: 75 – 59 Punkte [English: level B2: 75 – 59 points]"
+        },
+        {
+          "kind": "moi",
+          "language": "en",
+          "source": "fremd",
+          "quote": "Nachweis eines mindestens einjährigen Unterrichts an einer weiterführenden Bildungseinrichtung in der die nachzuweisende Sprache die primäre Unterrichtssprache ist, z.B. Medium of Instruction certificate [English: Proof of at least one year of classes at an institution of further education where the language is the main language of teaching]",
+          "note": {
+            "en": "At least one year of studies taught mainly in English.",
+            "uz": "Kamida bir yil asosan ingliz tilida o'qigan bo'lish.",
+            "ru": "Не менее года учёбы преимущественно на английском."
+          }
+        }
+      ],
+      "tuition_fees": [
+        {
+          "kind": "tuition",
+          "amount_min": 1500,
+          "amount_max": 1500,
+          "currency": "EUR",
+          "per": "total",
+          "source": "m-lpg",
+          "quote": "The participation in the program requires an own contribution of 1500,-€.",
+          "note": {
+            "en": "Own contribution of each participant, unlike the other programmes in Kassel, which are free.",
+            "uz": "Har bir qatnashchining o'z ulushi; Kasseldagi boshqa dasturlar bepul.",
+            "ru": "Собственный взнос участника, в отличие от других программ Касселя, которые бесплатны."
+          }
+        },
+        {
+          "kind": "other",
+          "amount_min": 423.27,
+          "amount_max": 423.27,
+          "currency": "EUR",
+          "per": "semester",
+          "year": 2027,
+          "source": "semfee",
+          "quote": "Sommersemester 2027 … Gesamt | | 423,27 € [English: Summer semester 2027, total]",
+          "note": {
+            "en": "Semester fee, paid by every student; the ticket for regional trains and buses is included. The sum is for summer 2027; later semesters are not named yet.",
+            "uz": "Semestr badali, har bir talaba to'laydi; mintaqa poyezd va avtobuslari chiptasi ichida. Bu 2027-yil yozgi semestr summasi; keyingi semestrlar hali e'lon qilinmagan.",
+            "ru": "Семестровый взнос, его платит каждый студент; в него входит проездной на региональный транспорт. Это сумма на летний семестр 2027 года; следующие семестры пока не указаны."
+          }
+        },
+        {
+          "kind": "application",
+          "said": false,
+          "source": "m-lpg",
+          "note": {
+            "en": "The papers are checked by uni-assist, which takes a fee of its own. See the sum on www.uni-assist.de before you pay.",
+            "uz": "Hujjatlarni uni-assist tekshiradi va buning uchun alohida haq oladi. To'lashdan oldin summani www.uni-assist.de saytidan ko'ring.",
+            "ru": "Документы проверяет uni-assist и берёт за это отдельную плату. Сумму смотрите на www.uni-assist.de до оплаты."
+          }
+        }
+      ],
+      "scholarships": [
+        {
+          "name": {
+            "en": "Deutschlandstipendium",
+            "uz": "Deutschlandstipendium",
+            "ru": "Deutschlandstipendium"
+          },
+          "source": "finance",
+          "quote": "The sponsored students receive a scholarship of 300 euros per month.",
+          "note": {
+            "en": "300 euros a month for talented students, awarded each winter semester after you have enrolled. Another page of the university says that it offers no scholarships except a small grant for finishing studies: do not count on it.",
+            "uz": "Iqtidorli talabalarga oyiga 300 yevro, har qishki semestrda, o'qishga kirgandan keyin. Universitetning boshqa sahifasida diplom bosqichidagi kichik yordamdan tashqari stipendiya yo'q deyilgan: bunga umid bog'lamang.",
+            "ru": "300 евро в месяц талантливым студентам, присуждается каждый зимний семестр уже зачисленным. На другой странице сказано, что стипендий, кроме небольшой помощи на завершение учёбы, нет: не рассчитывайте на неё."
+          }
+        }
+      ],
+      "required_documents": [
+        {
+          "type": "motivation",
+          "source": "lpg-f",
+          "quote": "A motivation letter (maximum 3 pages long)",
+          "note": {
+            "en": "No more than 3 pages, with a short research proposal.",
+            "uz": "Ko'pi bilan 3 bet, qisqa tadqiqot taklifi bilan.",
+            "ru": "Не больше 3 страниц, с кратким исследовательским предложением."
+          }
+        },
+        {
+          "type": "other",
+          "said": false,
+          "source": "m-lpg",
+          "note": {
+            "en": "uni-assist has rules of its own for certificates and translations from Uzbekistan. Read them on www.uni-assist.de before you order translations.",
+            "uz": "O'zbekistonda berilgan hujjat va tarjimalar uchun uni-assistning o'z qoidalari bor. Tarjima buyurtma qilishdan oldin ularni www.uni-assist.de saytida o'qing.",
+            "ru": "У uni-assist свои правила для документов и переводов из Узбекистана. Прочитайте их на www.uni-assist.de до заказа переводов."
+          }
+        }
+      ]
+    },
+    {
+      "code": "master-sustainability-postcolonial",
+      "level": "master",
+      "name": {
+        "en": "Master: Sustainability and Postcolonial Studies (English)",
+        "uz": "Magistratura: Sustainability and Postcolonial Studies (ingliz tilida)",
+        "ru": "Магистратура: Sustainability and Postcolonial Studies (на английском)"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "social",
+        "humanities"
+      ],
+      "months": 24,
+      "method": "portal",
+      "apply_url": "https://www.uni-assist.de/en/how-to-apply/apply-online/",
+      "note": {
+        "en": "The page says that the programme was still being accredited, to be finished in October 2026: ask about the result.",
+        "uz": "Sahifada dastur hali akkreditatsiyada, 2026-yil oktabrda tugashi kerak deyilgan: natijasini so'rang.",
+        "ru": "На странице сказано, что программа ещё проходит аккредитацию, завершение – октябрь 2026 года: уточните результат."
+      },
+      "source": "m-sps",
+      "quote": "Start: Winter semester Duration/scope: 4 semesters Language of instruction: English",
+      "intakes": [
+        {
+          "term": "2027-10",
+          "opens": "2027-03-01",
+          "closes": "2027-07-15",
+          "source": "sps-a",
+          "quote": "with foreign transcripts: annually from March 1 to July 15.",
+          "note": {
+            "en": "The page gives these days for every year, without naming 2027. Send the application to uni-assist about eight weeks earlier: checking takes four to six weeks.",
+            "uz": "Sahifa bu kunlarni har yil uchun beradi, 2027-yil alohida yozilmagan. Arizani uni-assistga taxminan sakkiz hafta oldin yuboring: tekshiruv to'rt-olti hafta oladi.",
+            "ru": "Страница называет эти дни для каждого года, 2027 год отдельно не указан. Отправьте заявление в uni-assist недель за восемь: проверка занимает четыре–шесть недель."
+          }
+        }
+      ],
+      "admission_requirements": [
+        {
+          "kind": "education",
+          "need": "bachelor",
+          "source": "sps-a",
+          "quote": "Passed Bachelor's examination in Sustainability Studies or in a social, socio-cultural or humanities degree program",
+          "note": {
+            "en": "At least 6 semesters and 180 credits.",
+            "uz": "Kamida 6 semestr va 180 kredit.",
+            "ru": "Не меньше 6 семестров и 180 кредитов."
+          }
+        }
+      ],
+      "language_routes": [
+        {
+          "kind": "certificate",
+          "test": "ielts",
+          "min_total": 7,
+          "source": "fremd",
+          "quote": "International English Language testing System (IELTS) Min. band score 7.0 - 8.0",
+          "note": {
+            "en": "Telc English C1 and Cambridge C1 Advanced are accepted too.",
+            "uz": "Telc English C1 va Cambridge C1 Advanced ham qabul qilinadi.",
+            "ru": "Принимаются также Telc English C1 и Cambridge C1 Advanced."
+          }
+        },
+        {
+          "kind": "certificate",
+          "test": "toefl",
+          "min_total": 95,
+          "source": "fremd",
+          "quote": "IbT Total 95+ oder mind. Note 5 [English: iBT total 95+ or at least grade 5]"
+        },
+        {
+          "kind": "certificate",
+          "test": "toefl6",
+          "min_total": 5,
+          "source": "fremd",
+          "quote": "IbT Total 95+ oder mind. Note 5 [English: iBT total 95+ or at least grade 5]"
+        },
+        {
+          "kind": "certificate",
+          "test": "pte",
+          "min_total": 76,
+          "source": "fremd",
+          "quote": "Sprachniveau C1: 84 – 76 Punkte [English: level C1: 84 – 76 points]"
+        },
+        {
+          "kind": "moi",
+          "language": "en",
+          "source": "fremd",
+          "quote": "Einen mindestens zweijährigen Unterricht an einer weiterführenden Bildungseinrichtung bis zum Abschluss, in der die nachzuweisende Sprache die primäre Unterrichtssprache ist [English: At least two years of classes up to the degree at an institution of further education where the language is the main language of teaching]",
+          "note": {
+            "en": "At least two years of studies, up to the degree, taught mainly in English.",
+            "uz": "Diplomgacha kamida ikki yil asosan ingliz tilida o'qigan bo'lish.",
+            "ru": "Не менее двух лет учёбы до диплома преимущественно на английском."
+          }
+        }
+      ],
+      "tuition_fees": [
+        {
+          "kind": "tuition",
+          "amount_min": 0,
+          "amount_max": 0,
+          "currency": "EUR",
+          "per": "semester",
+          "source": "after",
+          "quote": "There are no tuition fees in Kassel."
+        },
+        {
+          "kind": "other",
+          "amount_min": 423.27,
+          "amount_max": 423.27,
+          "currency": "EUR",
+          "per": "semester",
+          "year": 2027,
+          "source": "semfee",
+          "quote": "Sommersemester 2027 … Gesamt | | 423,27 € [English: Summer semester 2027, total]",
+          "note": {
+            "en": "Semester fee, paid by every student; the ticket for regional trains and buses is included. The sum is for summer 2027; later semesters are not named yet.",
+            "uz": "Semestr badali, har bir talaba to'laydi; mintaqa poyezd va avtobuslari chiptasi ichida. Bu 2027-yil yozgi semestr summasi; keyingi semestrlar hali e'lon qilinmagan.",
+            "ru": "Семестровый взнос, его платит каждый студент; в него входит проездной на региональный транспорт. Это сумма на летний семестр 2027 года; следующие семестры пока не указаны."
+          }
+        },
+        {
+          "kind": "application",
+          "said": false,
+          "source": "m-sps",
+          "note": {
+            "en": "The papers are checked by uni-assist, which takes a fee of its own. See the sum on www.uni-assist.de before you pay.",
+            "uz": "Hujjatlarni uni-assist tekshiradi va buning uchun alohida haq oladi. To'lashdan oldin summani www.uni-assist.de saytidan ko'ring.",
+            "ru": "Документы проверяет uni-assist и берёт за это отдельную плату. Сумму смотрите на www.uni-assist.de до оплаты."
+          }
+        }
+      ],
+      "scholarships": [
+        {
+          "name": {
+            "en": "Deutschlandstipendium",
+            "uz": "Deutschlandstipendium",
+            "ru": "Deutschlandstipendium"
+          },
+          "source": "finance",
+          "quote": "The sponsored students receive a scholarship of 300 euros per month.",
+          "note": {
+            "en": "300 euros a month for talented students, awarded each winter semester after you have enrolled. Another page of the university says that it offers no scholarships except a small grant for finishing studies: do not count on it.",
+            "uz": "Iqtidorli talabalarga oyiga 300 yevro, har qishki semestrda, o'qishga kirgandan keyin. Universitetning boshqa sahifasida diplom bosqichidagi kichik yordamdan tashqari stipendiya yo'q deyilgan: bunga umid bog'lamang.",
+            "ru": "300 евро в месяц талантливым студентам, присуждается каждый зимний семестр уже зачисленным. На другой странице сказано, что стипендий, кроме небольшой помощи на завершение учёбы, нет: не рассчитывайте на неё."
+          }
+        }
+      ],
+      "required_documents": [
+        {
+          "type": "other",
+          "said": false,
+          "source": "m-sps",
+          "note": {
+            "en": "uni-assist has rules of its own for certificates and translations from Uzbekistan. Read them on www.uni-assist.de before you order translations.",
+            "uz": "O'zbekistonda berilgan hujjat va tarjimalar uchun uni-assistning o'z qoidalari bor. Tarjima buyurtma qilishdan oldin ularni www.uni-assist.de saytida o'qing.",
+            "ru": "У uni-assist свои правила для документов и переводов из Узбекистана. Прочитайте их на www.uni-assist.de до заказа переводов."
+          }
+        }
+      ]
+    },
+    {
+      "code": "phd",
+      "level": "phd",
+      "name": {
+        "en": "Doctorate",
+        "uz": "Doktorantura",
+        "ru": "Докторантура"
+      },
+      "teach": [
+        "de",
+        "en"
+      ],
+      "fields": [
+        "science",
+        "engineering",
+        "social",
+        "humanities",
+        "business",
+        "it",
+        "agriculture"
+      ],
+      "method": "portal",
+      "apply_url": "https://www.uni-assist.de/en/how-to-apply/apply-online/",
+      "note": {
+        "en": "First find a professor who agrees to supervise you and sign the supervision agenda; only then apply. The formal check takes about four weeks. The page names no closing day and no language of the thesis.",
+        "uz": "Avval rahbarlikka rozi professorni toping va rahbarlik kelishuvini imzolang, ariza shundan keyin. Rasmiy tekshiruv taxminan to'rt hafta. Sahifada muddat va dissertatsiya tili ko'rsatilmagan.",
+        "ru": "Сначала найдите профессора, согласного руководить, и подпишите с ним соглашение; только потом подавайте. Формальная проверка занимает около четырёх недель. Срок и язык диссертации на странице не названы."
+      },
+      "source": "phd-foreign",
+      "quote": "From May 2025, prospective doctoral candidates with international certificates must apply via the employment and service center for international applications, uni-assist.",
+      "intakes": [
+        {
+          "term": "2027-04",
+          "source": "phd-foreign",
+          "said": false,
+          "note": {
+            "en": "No closing day for the application. Enrolment, which is voluntary, is possible until 10 May.",
+            "uz": "Ariza muddati ko'rsatilmagan. Ixtiyoriy ro'yxatdan o'tish 10-maygacha mumkin.",
+            "ru": "Срока подачи нет. Добровольное зачисление возможно до 10 мая."
+          }
+        },
+        {
+          "term": "2027-10",
+          "source": "phd-foreign",
+          "said": false,
+          "note": {
+            "en": "No closing day for the application. Enrolment, which is voluntary, is possible until 10 November.",
+            "uz": "Ariza muddati ko'rsatilmagan. Ixtiyoriy ro'yxatdan o'tish 10-noyabrgacha mumkin.",
+            "ru": "Срока подачи нет. Добровольное зачисление возможно до 10 ноября."
+          }
+        }
+      ],
+      "admission_requirements": [
+        {
+          "kind": "education",
+          "need": "master",
+          "source": "phd-foreign",
+          "quote": "A copy of my completed higher education degree (e.g. Magister, Diplom, Bachelor’s or Master’s degree)",
+          "note": {
+            "en": "The page also names a bachelor's degree among the diplomas; the doctoral committee decides and may set extra conditions.",
+            "uz": "Sahifada diplomlar qatorida bakalavr ham aytilgan; qarorni doktorlik komissiyasi qiladi va qo'shimcha shart qo'yishi mumkin.",
+            "ru": "Среди дипломов назван и бакалаврский; решает докторская комиссия и может поставить дополнительные условия."
+          }
+        },
+        {
+          "kind": "other",
+          "source": "phd-foreign",
+          "quote": "All doctoral candidates at the University of Kassel must sign an agreement with their supervisor, what is known as the supervision agenda.",
+          "note": {
+            "en": "A professor in Kassel has agreed to supervise you, or you are ready to look for one first.",
+            "uz": "Kasseldagi professor rahbarlikka rozi bo'lgan yoki avval izlashga tayyorsiz.",
+            "ru": "Профессор в Касселе согласился руководить вами, или вы готовы сначала его искать."
+          }
+        }
+      ],
+      "language_routes": [
+        {
+          "kind": "certificate",
+          "source": "phd-foreign",
+          "said": false
+        }
+      ],
+      "tuition_fees": [
+        {
+          "kind": "tuition",
+          "amount_min": 0,
+          "amount_max": 0,
+          "currency": "EUR",
+          "per": "semester",
+          "source": "after",
+          "quote": "There are no tuition fees in Kassel."
+        },
+        {
+          "kind": "application",
+          "amount_min": 0,
+          "amount_max": 0,
+          "currency": "EUR",
+          "per": "once",
+          "source": "phd-foreign",
+          "quote": "There are no processing costs for doctoral applications via uni-assist."
+        },
+        {
+          "kind": "other",
+          "amount_min": 423.27,
+          "amount_max": 423.27,
+          "currency": "EUR",
+          "per": "semester",
+          "year": 2027,
+          "source": "semfee",
+          "quote": "Sommersemester 2027 … Gesamt | | 423,27 € [English: Summer semester 2027, total]",
+          "note": {
+            "en": "Semester fee, paid by every student; the ticket for regional trains and buses is included. The sum is for summer 2027; later semesters are not named yet.",
+            "uz": "Semestr badali, har bir talaba to'laydi; mintaqa poyezd va avtobuslari chiptasi ichida. Bu 2027-yil yozgi semestr summasi; keyingi semestrlar hali e'lon qilinmagan.",
+            "ru": "Семестровый взнос, его платит каждый студент; в него входит проездной на региональный транспорт. Это сумма на летний семестр 2027 года; следующие семестры пока не указаны."
+          }
+        }
+      ],
+      "scholarships": [
+        {
+          "name": {
+            "en": "Doctoral scholarship",
+            "uz": "Doktorantura stipendiyasi",
+            "ru": "Докторская стипендия"
+          },
+          "source": "finance",
+          "said": false
+        }
+      ],
+      "required_documents": [
+        {
+          "type": "uni_diploma",
+          "translate": [
+            "de",
+            "en"
+          ],
+          "source": "phd-foreign",
+          "quote": "A copy of my completed higher education degree"
+        },
+        {
+          "type": "uni_transcript",
+          "translate": [
+            "de",
+            "en"
+          ],
+          "source": "phd-foreign",
+          "quote": "Transcripts of Records for my university qualifications"
+        },
+        {
+          "type": "other",
+          "source": "phd-foreign",
+          "quote": "A copy of the grading system used by my former university",
+          "note": {
+            "en": "Grading system of your former university.",
+            "uz": "Avvalgi universitetingizning baholash tizimi haqidagi hujjat.",
+            "ru": "Документ о системе оценок вашего прежнего вуза."
+          }
+        },
+        {
+          "type": "school_diploma",
+          "translate": [
+            "de",
+            "en"
+          ],
+          "source": "phd-foreign",
+          "quote": "A copy of my university entrance qualification (including high school diploma)"
+        },
+        {
+          "type": "other",
+          "source": "phd-foreign",
+          "quote": "Proposal: Working title and written outline of the planned doctoral thesis, including a tabular timetable",
+          "note": {
+            "en": "Research proposal of the thesis with a timetable, at least 5 to 10 pages.",
+            "uz": "Dissertatsiya bo'yicha tadqiqot taklifi va jadvali, kamida 5–10 bet.",
+            "ru": "Исследовательский проект диссертации с планом-графиком, не меньше 5–10 страниц."
+          }
+        },
+        {
+          "type": "other",
+          "source": "phd-foreign",
+          "quote": "The signed fifth page of the supervision agenda",
+          "note": {
+            "en": "Supervision agenda: the fifth page signed by you and the professor.",
+            "uz": "Rahbarlik kelishuvi: siz va professor imzolagan beshinchi bet.",
+            "ru": "Соглашение о руководстве: пятая страница с подписями вашей и профессора."
+          }
+        },
+        {
+          "type": "cv",
+          "source": "phd-foreign",
+          "quote": "Tabular CV"
+        },
+        {
+          "type": "passport",
+          "source": "phd-foreign",
+          "quote": "Copy of identity card or passport"
+        },
+        {
+          "type": "other",
+          "said": false,
+          "source": "phd-foreign",
+          "note": {
+            "en": "uni-assist has rules of its own for certificates and translations from Uzbekistan. Read them on www.uni-assist.de before you order translations.",
+            "uz": "O'zbekistonda berilgan hujjat va tarjimalar uchun uni-assistning o'z qoidalari bor. Tarjima buyurtma qilishdan oldin ularni www.uni-assist.de saytida o'qing.",
+            "ru": "У uni-assist свои правила для документов и переводов из Узбекистана. Прочитайте их на www.uni-assist.de до заказа переводов."
+          }
+        }
+      ]
+    }
+  ]
+}

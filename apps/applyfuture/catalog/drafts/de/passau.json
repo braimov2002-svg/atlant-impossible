@@ -1,0 +1,3956 @@
+{
+  "slug": "passau",
+  "name": "University of Passau",
+  "name_local": "Universität Passau",
+  "country": "DE",
+  "city": "Passau",
+  "kind": "public",
+  "type": "university",
+  "website": "https://www.uni-passau.de/en/",
+  "aliases": [
+    "Uni Passau",
+    "Passau universiteti",
+    "Университет Пассау",
+    "Пассауский университет"
+  ],
+  "submit": "portal",
+  "about": {
+    "en": "A public university in the south-east of Bavaria, on the border with Austria. It charges no tuition; two bachelor's and several master's programmes are in English. Applicants with foreign papers apply through uni-assist.",
+    "uz": "Bavariyaning janubi-sharqida, Avstriya chegarasidagi davlat universiteti. O'qish to'lovi yo'q; ikki bakalavr va bir necha magistratura dasturi ingliz tilida. Chet el hujjati borlar uni-assist orqali ariza beradi.",
+    "ru": "Государственный университет на юго-востоке Баварии, у границы с Австрией. Платы за обучение нет; две программы бакалавриата и несколько магистратур на английском. С иностранными документами подают через uni-assist."
+  },
+  "sources": {
+    "bachelors": {
+      "url": "https://www.uni-passau.de/en/bachelors-degrees",
+      "title": "Bachelor's degrees - University of Passau",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
+    },
+    "calendar": {
+      "url": "https://www.uni-passau.de/en/academic-calendar",
+      "title": "Academic calendar - University of Passau",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
+    },
+    "intlapply": {
+      "url": "https://www.uni-passau.de/en/apply/apply-with-intl-qualifications",
+      "title": "How to apply with international qualifications - University of Passau",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
+    },
+    "ai-faq": {
+      "url": "https://www.uni-passau.de/en/bsc-artificial-intelligence/faq",
+      "title": "B.Sc. Artificial Intelligence FAQ for international applicants - University of Passau",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
+    },
+    "english": {
+      "url": "https://www.uni-passau.de/en/apply/requirements-for-study/english",
+      "title": "English as an admission requirement for degree programmes at the University of Passau - University of Passau",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
+    },
+    "fee": {
+      "url": "https://www.uni-passau.de/en/costs-funding/enrolment-fee",
+      "title": "Semester fee - University of Passau",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
+    },
+    "schol": {
+      "url": "https://www.uni-passau.de/en/costs-and-funding/scholarship-opportunities",
+      "title": "Scholarship opportunities for international students - University of Passau",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
+    },
+    "german": {
+      "url": "https://www.uni-passau.de/en/german-language-requirements",
+      "title": "German language requirements - University of Passau",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
+    },
+    "aieng": {
+      "url": "https://www.uni-passau.de/en/msc-ai-eng",
+      "title": "M.Sc. Artificial Intelligence Engineering • English-taught master's • University of Passau - University of Passau",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
+    },
+    "mcs": {
+      "url": "https://www.uni-passau.de/en/msc-computer-science",
+      "title": "M.Sc. Computer Science - University of Passau",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
+    },
+    "mmath": {
+      "url": "https://www.uni-passau.de/en/msc-mathematics",
+      "title": "M.Sc. Mathematics • University of Passau - University of Passau",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
+    },
+    "busadmin": {
+      "url": "https://www.uni-passau.de/en/msc-busadmin",
+      "title": "M.Sc. Business Administration - University of Passau",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
+    },
+    "infosys": {
+      "url": "https://www.uni-passau.de/en/msc-infosys",
+      "title": "M.Sc. Information Systems - University of Passau",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
+    },
+    "ieb": {
+      "url": "https://www.uni-passau.de/en/msc-ieb",
+      "title": "M.Sc. International Economics and Business - University of Passau",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
+    },
+    "govern": {
+      "url": "https://www.uni-passau.de/en/ma-govern",
+      "title": "M.A. Governance and Public Policy - University of Passau",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
+    },
+    "devstudies": {
+      "url": "https://www.uni-passau.de/en/ma-devstudies",
+      "title": "M.A. Development Studies • Scholarships available • University of Passau - University of Passau",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
+    },
+    "iegl": {
+      "url": "https://www.uni-passau.de/en/masters/intl-education-global-learning",
+      "title": "M.A. International Education & Global Learning • teacher education • Passau, Germany - University of Passau",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
+    },
+    "enrolment": {
+      "url": "https://www.uni-passau.de/en/apply/enrolment",
+      "title": "Enrolment - University of Passau",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
+    },
+    "math-faq": {
+      "url": "https://www.uni-passau.de/en/bachelors-degrees/mathematics/bsc-mathematics-faq-for-international-applicants",
+      "title": "B.Sc. Mathematics FAQ for international applicants - University of Passau",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
+    }
+  },
+  "accreditations": [],
+  "programs": [
+    {
+      "code": "bachelor-en",
+      "level": "bachelor",
+      "name": {
+        "en": "Bachelor's in Artificial Intelligence or Mathematics, in English",
+        "uz": "Sun'iy intellekt yoki matematika bakalavri, ingliz tilida",
+        "ru": "Бакалавриат «Искусственный интеллект» или «Математика» на английском"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "it",
+        "science"
+      ],
+      "majors": [
+        "Artificial Intelligence",
+        "Mathematics"
+      ],
+      "months": 36,
+      "method": "national",
+      "apply_url": "https://www.uni-passau.de/en/apply/apply-with-intl-qualifications",
+      "note": {
+        "en": "Both programmes begin in October only. The university charges no tuition.",
+        "uz": "Ikkala dastur faqat oktabrda boshlanadi. Universitet o'qish to'lovini olmaydi.",
+        "ru": "Обе программы начинаются только в октябре. Платы за обучение нет."
+      },
+      "source": "bachelors",
+      "quote": "B.Sc. Artificial Intelligence (taught in English) … October … B.Sc. Mathematics (taught in English) … October",
+      "intakes": [
+        {
+          "term": "2027-10",
+          "opens": "2027-04-01",
+          "closes": "2027-07-15",
+          "docs_by": "2027-07-15",
+          "note": {
+            "en": "The application goes to uni-assist, not to the university. Your complete papers and the fee must be there by the closing day; no hour is named.",
+            "uz": "Ariza universitetga emas, uni-assistga beriladi. To'liq hujjatlar va to'lov yopilish kunigacha yetib borishi kerak; soati aytilmagan.",
+            "ru": "Заявку подают в uni-assist, а не в университет. Полный комплект и оплата должны быть там ко дню закрытия; час не назван."
+          },
+          "source": "calendar",
+          "quote": "For programmes starting in winter semester 2027-28 … 1 April 2027 … Application round begins for applications with international qualifications for the winter semester via uni-assist … 15 July 2027 … Application deadline for undergraduate programmes via uni-assist."
+        }
+      ],
+      "admission_requirements": [
+        {
+          "kind": "education",
+          "need": "school",
+          "expected": false,
+          "note": {
+            "en": "You need the finished school certificate by the closing day.",
+            "uz": "Yopilish kunigacha tayyor maktab attestati kerak.",
+            "ru": "К дню закрытия нужен уже готовый школьный аттестат."
+          },
+          "source": "intlapply",
+          "quote": "we only accept complete school leaving certificates. The certificate must be submitted by the application deadline. Applications with predicted grades will not be accepted."
+        },
+        {
+          "kind": "other",
+          "note": {
+            "en": "Your school papers count as equal to a German university entrance qualification. If they do not, there is only the way through a Studienkolleg elsewhere, in German at B2 and with an entrance exam. The page does not say how it is for Uzbekistan: uni-assist decides when it checks your papers.",
+            "uz": "Maktab hujjatingiz nemis oliy ta'limga kirish hujjatiga teng deb tan olinadi. Teng bo'lmasa, faqat boshqa joydagi Studienkolleg orqali yo'l bor: nemis tili B2 va kirish imtihoni bilan. O'zbekiston uchun qandayligi aytilmagan: buni uni-assist hujjatlarni tekshirganda hal qiladi.",
+            "ru": "Ваш школьный документ признаётся равным немецкому праву на поступление. Если нет, есть лишь путь через Studienkolleg в другом месте, с немецким B2 и вступительным экзаменом. Как с Узбекистаном, не сказано: это решает uni-assist при проверке документов."
+          },
+          "source": "ai-faq",
+          "quote": "To be admitted to a Studienkolleg, you need to have German language skills at level B2 CEFR and pass an entrance exam. … The University of Passau does not offer a foundation year."
+        },
+        {
+          "kind": "exam",
+          "test": "sat",
+          "min": 1240,
+          "note": {
+            "en": "One of these tests is enough: SAT 1240, ACT 25, TestAS with a percentile rank of 80, the Indian JEE or the Korean CSAT. The score is a hard line. A finished bachelor's from the EEA frees you from it.",
+            "uz": "Shu testlardan bittasi yetadi: SAT 1240, ACT 25, TestAS (80-percentil), Hindistonning JEE yoki Koreyaning CSAT imtihoni. Ball qat'iy chegara. Yevropa iqtisodiy hududida olingan bakalavr diplomi bundan ozod qiladi.",
+            "ru": "Достаточно одного из тестов: SAT 1240, ACT 25, TestAS с процентилем 80, индийский JEE или корейский CSAT. Балл – жёсткая граница. Законченный бакалавриат в ЕЭЗ освобождает от теста."
+          },
+          "source": "ai-faq",
+          "quote": "Applicants whose school certificates were attained outside the school systems of European Economic Area (EEA) member countries have to include evidence of having attained the specified results in one of the following Higher Education Aptitude Tests: … Scholastic Assessment Test (SAT) with a score of 1240 or higher"
+        },
+        {
+          "kind": "exam",
+          "test": "act",
+          "min": 25,
+          "note": {
+            "en": "One of these tests is enough: SAT 1240, ACT 25, TestAS with a percentile rank of 80, the Indian JEE or the Korean CSAT. The score is a hard line. A finished bachelor's from the EEA frees you from it.",
+            "uz": "Shu testlardan bittasi yetadi: SAT 1240, ACT 25, TestAS (80-percentil), Hindistonning JEE yoki Koreyaning CSAT imtihoni. Ball qat'iy chegara. Yevropa iqtisodiy hududida olingan bakalavr diplomi bundan ozod qiladi.",
+            "ru": "Достаточно одного из тестов: SAT 1240, ACT 25, TestAS с процентилем 80, индийский JEE или корейский CSAT. Балл – жёсткая граница. Законченный бакалавриат в ЕЭЗ освобождает от теста."
+          },
+          "source": "ai-faq",
+          "quote": "Applicants whose school certificates were attained outside the school systems of European Economic Area (EEA) member countries have to include evidence of having attained the specified results in one of the following Higher Education Aptitude Tests: … American College Testing Program (ACT) with a score of 25 or higher"
+        },
+        {
+          "kind": "other",
+          "mandatory": false,
+          "note": {
+            "en": "TestAS instead of SAT or ACT: a percentile rank of 80 or more in the core or the subject module.",
+            "uz": "SAT yoki ACT o'rniga TestAS: asosiy yoki fan modulida 80 yoki undan yuqori percentil.",
+            "ru": "TestAS вместо SAT или ACT: процентиль 80 и выше в основном или предметном модуле."
+          },
+          "source": "ai-faq",
+          "quote": "Test for Academic Studies (TestAS) showing a percentile rank of 80 or above in the Core Module or the Subject Module Maths, Computer Science or Science."
+        },
+        {
+          "kind": "other",
+          "mandatory": false,
+          "note": {
+            "en": "German classes are part of the studies. None is needed when you apply; the courses are free and count towards the degree. Mathematics expects B1 while you study.",
+            "uz": "Nemis tili darslari o'qishning bir qismi. Ariza paytida kerak emas; kurslar bepul va diplomga hisoblanadi. Mathematics o'qish davomida B1 ni kutadi.",
+            "ru": "Занятия немецким входят в учёбу. При подаче он не нужен; курсы бесплатные и идут в зачёт. Mathematics ждёт уровень B1 за время учёбы."
+          },
+          "source": "math-faq",
+          "quote": "should acquire German language skills for everyday life and professional competence (at least at level B1 CEFR) while studying the degree programme."
+        }
+      ],
+      "language_routes": [
+        {
+          "kind": "certificate",
+          "test": "ielts",
+          "min_total": 6,
+          "note": {
+            "en": "The certificate may be at most two years old when you apply.",
+            "uz": "Sertifikat ariza paytida ikki yildan eski bo'lmasligi kerak.",
+            "ru": "При подаче сертификату должно быть не больше двух лет."
+          },
+          "source": "english",
+          "quote": "IELTS … 6,0 - 6,5"
+        },
+        {
+          "kind": "certificate",
+          "test": "toefl",
+          "min_total": 72,
+          "note": {
+            "en": "The certificate may be at most two years old when you apply.",
+            "uz": "Sertifikat ariza paytida ikki yildan eski bo'lmasligi kerak.",
+            "ru": "При подаче сертификату должно быть не больше двух лет."
+          },
+          "source": "english",
+          "quote": "TOEFL iBT … 72-94 points"
+        },
+        {
+          "kind": "certificate",
+          "test": "toefl6",
+          "min_total": 4,
+          "note": {
+            "en": "The certificate may be at most two years old when you apply.",
+            "uz": "Sertifikat ariza paytida ikki yildan eski bo'lmasligi kerak.",
+            "ru": "При подаче сертификату должно быть не больше двух лет."
+          },
+          "source": "english",
+          "quote": "TOEFL iBT … 4,0 - 4,5 points"
+        },
+        {
+          "kind": "certificate",
+          "test": "pte",
+          "min_total": 59,
+          "note": {
+            "en": "The certificate may be at most two years old when you apply.",
+            "uz": "Sertifikat ariza paytida ikki yildan eski bo'lmasligi kerak.",
+            "ru": "При подаче сертификату должно быть не больше двух лет."
+          },
+          "source": "english",
+          "quote": "Pearson PTE Academic … 59-75 points"
+        },
+        {
+          "kind": "certificate",
+          "test": "cefr_en",
+          "min_total": 4,
+          "note": {
+            "en": "Cambridge First (FCE) with grade A, B or C, at most two years old.",
+            "uz": "Cambridge First (FCE), A, B yoki C bahosi bilan, ikki yildan eski emas.",
+            "ru": "Cambridge First (FCE) с оценкой A, B или C, не старше двух лет."
+          },
+          "source": "english",
+          "quote": "Cambridge ESOL … FCE (A-C) … B2"
+        },
+        {
+          "kind": "moi",
+          "language": "en",
+          "source": "english",
+          "quote": "You have completed your first higher education degree entirely in English. This is recognised as proof of English proficiency if it is explicitly noted in your transcripts by your higher education institution or officially confirmed."
+        }
+      ],
+      "tuition_fees": [
+        {
+          "kind": "tuition",
+          "amount_min": 0,
+          "currency": "EUR",
+          "per": "semester",
+          "source": "ai-faq",
+          "quote": "The University of Passau does not charge tuition fees."
+        },
+        {
+          "kind": "other",
+          "amount_min": 134,
+          "currency": "EUR",
+          "per": "semester",
+          "year": 2027,
+          "note": {
+            "en": "Semester fee, paid by everybody, with the bus pass in it. The one for winter 2027/28 is not published yet.",
+            "uz": "Semestr badali, hamma to'laydi, avtobus chiptasi ichida. 2027/28 qishki semestrniki hali e'lon qilinmagan.",
+            "ru": "Семестровый взнос, его платят все, проездной на автобус включён. На зиму 2027/28 пока не опубликован."
+          },
+          "source": "fee",
+          "quote": "For summer semester 2027, the fee is € 134. Of this, € 87 go to the Student Services Association … The remaining € 47 pay for the semester bus pass"
+        },
+        {
+          "kind": "application",
+          "amount_min": 75,
+          "currency": "EUR",
+          "per": "once",
+          "note": {
+            "en": "Paid to uni-assist. The money, too, has to arrive before the closing day.",
+            "uz": "uni-assistga to'lanadi. Pul ham yopilish kunigacha yetib borishi kerak.",
+            "ru": "Платится в uni-assist. Деньги тоже должны прийти до дня закрытия."
+          },
+          "source": "intlapply",
+          "quote": "Uni-assist charges 75 euros to process your application to one university, and 30 euros for each additional university you apply to."
+        }
+      ],
+      "scholarships": [
+        {
+          "name": {
+            "en": "Deutschlandstipendium",
+            "uz": "Deutschlandstipendium",
+            "ru": "Deutschlandstipendium"
+          },
+          "covers": "part",
+          "note": {
+            "en": "Not for the first semester: scholarships of the university are given only after the studies have begun. The sum is not named here.",
+            "uz": "Birinchi semestrga emas: universitet stipendiyalari faqat o'qish boshlangandan keyin beriladi. Miqdori bu yerda aytilmagan.",
+            "ru": "Не на первый семестр: стипендии вуза дают только после начала учёбы. Сумма здесь не названа."
+          },
+          "source": "schol",
+          "quote": "scholarships (particularly scholarships which are granted by the University of Passau) are not awarded before the start of the period of study. … International students who are socially engaged and have excellent grades can also apply for the Deutschlandstipendium."
+        },
+        {
+          "name": {
+            "en": "One-off grant for international students in need",
+            "uz": "Muhtoj xalqaro talabalarga bir martalik yordam",
+            "ru": "Разовая помощь нуждающимся иностранным студентам"
+          },
+          "covers": "part",
+          "note": {
+            "en": "A single payment for students in need, after two full semesters in Passau.",
+            "uz": "Muhtoj talabalarga bir martalik yordam, Passauda ikki to'liq semestrdan keyin.",
+            "ru": "Разовая помощь нуждающимся студентам после двух полных семестров в Пассау."
+          },
+          "source": "schol",
+          "quote": "may apply for a one-off grant under the 'Promotion of Internationalisation' programme. You must have studied at the University of Passau for at least two full semesters"
+        }
+      ],
+      "required_documents": [
+        {
+          "type": "school_diploma",
+          "translate": [
+            "en",
+            "de"
+          ],
+          "note": {
+            "en": "The finished certificate only; expected grades are not accepted.",
+            "uz": "Faqat tayyor attestat; kutilayotgan baholar qabul qilinmaydi.",
+            "ru": "Только готовый аттестат; ожидаемые оценки не принимают."
+          },
+          "source": "intlapply",
+          "quote": "your university entrance qualification, together with a certified English or German translation, if needed"
+        },
+        {
+          "type": "uni_transcript",
+          "translate": [
+            "en",
+            "de"
+          ],
+          "required": false,
+          "note": {
+            "en": "If you have studied at a university, even without finishing it.",
+            "uz": "Universitetda o'qigan bo'lsangiz, tugatmagan bo'lsangiz ham.",
+            "ru": "Если вы учились в вузе, даже если не закончили."
+          },
+          "source": "intlapply",
+          "quote": "transcripts of your studies and any certificates acquired showing your marks/grades/results, if you have perviously been enrolled on any degree programme (even if you did not complete it)"
+        },
+        {
+          "type": "passport",
+          "note": {
+            "en": "Black out the passport number; name, nationality and birth date must stay readable.",
+            "uz": "Pasport raqamini yopib qo'ying; ism, fuqarolik va tug'ilgan sana o'qilishi kerak.",
+            "ru": "Закройте номер паспорта; имя, гражданство и дата рождения должны читаться."
+          },
+          "source": "intlapply",
+          "quote": "A scan of the identity page of your passport."
+        },
+        {
+          "type": "cv",
+          "source": "intlapply",
+          "quote": "A chronological curriculum vitae"
+        },
+        {
+          "type": "language_cert",
+          "note": {
+            "en": "English at level B2.",
+            "uz": "Ingliz tili B2 darajasida.",
+            "ru": "Английский на уровне B2."
+          },
+          "source": "english",
+          "quote": "an official language certificate that is no more than two years old at the time of application"
+        },
+        {
+          "type": "other",
+          "note": {
+            "en": "The result of the aptitude test: SAT, ACT or TestAS. Without it the application is not accepted.",
+            "uz": "Qobiliyat testi natijasi: SAT, ACT yoki TestAS. Usiz ariza qabul qilinmaydi.",
+            "ru": "Результат теста: SAT, ACT или TestAS. Без него заявку не принимают."
+          },
+          "source": "ai-faq",
+          "quote": "Submitting a Higher Education aptitude test certificate is a rigid requirement if your academic certificates were attained outside the EEA / European system."
+        },
+        {
+          "type": "other",
+          "said": false,
+          "source": "bachelors",
+          "note": {
+            "en": "uni-assist has rules of its own for certificates and translations from Uzbekistan. Read them on www.uni-assist.de before you order translations.",
+            "uz": "O'zbekistonda berilgan hujjat va tarjimalar uchun uni-assistning o'z qoidalari bor. Tarjima buyurtma qilishdan oldin ularni www.uni-assist.de saytida o'qing.",
+            "ru": "У uni-assist свои правила для документов и переводов из Узбекистана. Прочитайте их на www.uni-assist.de до заказа переводов."
+          }
+        }
+      ]
+    },
+    {
+      "code": "bachelor-de-c1",
+      "level": "bachelor",
+      "name": {
+        "en": "Bachelor's in German, with German at C1",
+        "uz": "Nemis tilidagi bakalavr, nemis tili C1 bilan",
+        "ru": "Бакалавриат на немецком, с немецким C1"
+      },
+      "teach": [
+        "de"
+      ],
+      "fields": [
+        "it",
+        "social",
+        "business",
+        "media",
+        "law",
+        "languages"
+      ],
+      "majors": [
+        "Computer Science",
+        "European Studies",
+        "European Studies Major",
+        "Digital Transformation in Business and Society",
+        "Governance and Public Policy",
+        "International Cultural and Business Studies",
+        "Journalism and Strategic Communication",
+        "Legal Tech",
+        "Media and Communication"
+      ],
+      "months": 36,
+      "method": "national",
+      "apply_url": "https://www.uni-passau.de/en/apply/apply-with-intl-qualifications",
+      "note": {
+        "en": "Six semesters; European Studies Major takes eight, with a year abroad.",
+        "uz": "Olti semestr; European Studies Major sakkiz semestr, bir yili chet elda.",
+        "ru": "Шесть семестров; European Studies Major – восемь, с годом за границей."
+      },
+      "source": "bachelors",
+      "quote": "All bachelor's programmes except Artificial Intelligence and Mathematics are taught in German.",
+      "intakes": [
+        {
+          "term": "2027-04",
+          "opens": "2026-11-01",
+          "closes": "2027-01-15",
+          "docs_by": "2027-01-15",
+          "note": {
+            "en": "The application goes to uni-assist, not to the university. Your complete papers and the fee must be there by the closing day; no hour is named. Only Computer Science, European Studies and European Studies Major begin in April.",
+            "uz": "Ariza universitetga emas, uni-assistga beriladi. To'liq hujjatlar va to'lov yopilish kunigacha yetib borishi kerak; soati aytilmagan. Aprelda faqat Computer Science, European Studies va European Studies Major boshlanadi.",
+            "ru": "Заявку подают в uni-assist, а не в университет. Полный комплект и оплата должны быть там ко дню закрытия; час не назван. В апреле начинаются только Computer Science, European Studies и European Studies Major."
+          },
+          "source": "calendar",
+          "quote": "For programmes starting in summer semester 2027 … 1 November 2026 … Application round begins for applications with international qualifications for the summer semester via uni-assist. … 15 January 2027 … Application deadline for all undergraduate programmes (via uni-assist)."
+        },
+        {
+          "term": "2027-10",
+          "opens": "2027-04-01",
+          "closes": "2027-07-15",
+          "docs_by": "2027-07-15",
+          "note": {
+            "en": "The application goes to uni-assist, not to the university. Your complete papers and the fee must be there by the closing day; no hour is named.",
+            "uz": "Ariza universitetga emas, uni-assistga beriladi. To'liq hujjatlar va to'lov yopilish kunigacha yetib borishi kerak; soati aytilmagan.",
+            "ru": "Заявку подают в uni-assist, а не в университет. Полный комплект и оплата должны быть там ко дню закрытия; час не назван."
+          },
+          "source": "calendar",
+          "quote": "For programmes starting in winter semester 2027-28 … 1 April 2027 … Application round begins for applications with international qualifications for the winter semester via uni-assist … 15 July 2027 … Application deadline for undergraduate programmes via uni-assist."
+        }
+      ],
+      "admission_requirements": [
+        {
+          "kind": "education",
+          "need": "school",
+          "expected": false,
+          "note": {
+            "en": "You need the finished school certificate by the closing day.",
+            "uz": "Yopilish kunigacha tayyor maktab attestati kerak.",
+            "ru": "К дню закрытия нужен уже готовый школьный аттестат."
+          },
+          "source": "intlapply",
+          "quote": "we only accept complete school leaving certificates. The certificate must be submitted by the application deadline. Applications with predicted grades will not be accepted."
+        },
+        {
+          "kind": "other",
+          "note": {
+            "en": "Your school papers count as equal to a German university entrance qualification. If they do not, there is only the way through a Studienkolleg elsewhere, in German at B2 and with an entrance exam. The page does not say how it is for Uzbekistan: uni-assist decides when it checks your papers.",
+            "uz": "Maktab hujjatingiz nemis oliy ta'limga kirish hujjatiga teng deb tan olinadi. Teng bo'lmasa, faqat boshqa joydagi Studienkolleg orqali yo'l bor: nemis tili B2 va kirish imtihoni bilan. O'zbekiston uchun qandayligi aytilmagan: buni uni-assist hujjatlarni tekshirganda hal qiladi.",
+            "ru": "Ваш школьный документ признаётся равным немецкому праву на поступление. Если нет, есть лишь путь через Studienkolleg в другом месте, с немецким B2 и вступительным экзаменом. Как с Узбекистаном, не сказано: это решает uni-assist при проверке документов."
+          },
+          "source": "ai-faq",
+          "quote": "To be admitted to a Studienkolleg, you need to have German language skills at level B2 CEFR and pass an entrance exam. … The University of Passau does not offer a foundation year."
+        },
+        {
+          "kind": "other",
+          "mandatory": false,
+          "note": {
+            "en": "Many programmes also ask for English at level B2. The page does not say which; look at the page of yours before you apply.",
+            "uz": "Ko'p dasturlar ingliz tilini ham B2 darajada so'raydi. Qaysilari ekani sahifada aytilmagan; ariza berishdan oldin o'z dasturingiz sahifasini ko'ring.",
+            "ru": "Многие программы просят и английский на уровне B2. Какие именно, на странице не сказано; перед подачей посмотрите страницу своей."
+          },
+          "source": "english",
+          "quote": "English language proficiency at level B2 CEFR is an admission requirement for numerous degree programmes at the University of Passau."
+        }
+      ],
+      "language_routes": [
+        {
+          "kind": "certificate",
+          "test": "testdaf",
+          "min_total": 4,
+          "sections": {
+            "listening": 4,
+            "reading": 4,
+            "writing": 4,
+            "speaking": 4
+          },
+          "note": {
+            "en": "C1 is needed to be enrolled. When you apply, B2 is enough. At most two years old.",
+            "uz": "C1 o'qishga yozilish uchun kerak. Ariza paytida B2 yetadi. Ikki yildan eski bo'lmasin.",
+            "ru": "C1 нужен для зачисления. При подаче достаточно B2. Не старше двух лет."
+          },
+          "source": "german",
+          "quote": "TestDaF TDN 4 in all four categories ('4×4')"
+        },
+        {
+          "kind": "certificate",
+          "test": "dsh",
+          "min_total": 2,
+          "note": {
+            "en": "C1 is needed to be enrolled. When you apply, B2 is enough. At most two years old.",
+            "uz": "C1 o'qishga yozilish uchun kerak. Ariza paytida B2 yetadi. Ikki yildan eski bo'lmasin.",
+            "ru": "C1 нужен для зачисления. При подаче достаточно B2. Не старше двух лет."
+          },
+          "source": "german",
+          "quote": "DSH certificate at level DSH-2 or DSH-3"
+        },
+        {
+          "kind": "certificate",
+          "test": "cefr_de",
+          "min_total": 5,
+          "note": {
+            "en": "C1 is needed to be enrolled. When you apply, B2 is enough. At most two years old. Goethe C1, telc C1 Hochschule or DSD II.",
+            "uz": "C1 o'qishga yozilish uchun kerak. Ariza paytida B2 yetadi. Ikki yildan eski bo'lmasin. Goethe C1, telc C1 Hochschule yoki DSD II.",
+            "ru": "C1 нужен для зачисления. При подаче достаточно B2. Не старше двух лет. Goethe C1, telc C1 Hochschule или DSD II."
+          },
+          "source": "german",
+          "quote": "Level C1 CEFR … DSD II (Deutsches Sprachdiplom der Kultusministerkonferenz – Stufe II) … Goethe-Zertifikat C1 of the Goethe Institute … telc Deutsch C1 Hochschule"
+        }
+      ],
+      "tuition_fees": [
+        {
+          "kind": "tuition",
+          "amount_min": 0,
+          "currency": "EUR",
+          "per": "semester",
+          "source": "ai-faq",
+          "quote": "The University of Passau does not charge tuition fees."
+        },
+        {
+          "kind": "other",
+          "amount_min": 134,
+          "currency": "EUR",
+          "per": "semester",
+          "year": 2027,
+          "note": {
+            "en": "Semester fee, paid by everybody, with the bus pass in it. The one for winter 2027/28 is not published yet.",
+            "uz": "Semestr badali, hamma to'laydi, avtobus chiptasi ichida. 2027/28 qishki semestrniki hali e'lon qilinmagan.",
+            "ru": "Семестровый взнос, его платят все, проездной на автобус включён. На зиму 2027/28 пока не опубликован."
+          },
+          "source": "fee",
+          "quote": "For summer semester 2027, the fee is € 134. Of this, € 87 go to the Student Services Association … The remaining € 47 pay for the semester bus pass"
+        },
+        {
+          "kind": "application",
+          "amount_min": 75,
+          "currency": "EUR",
+          "per": "once",
+          "note": {
+            "en": "Paid to uni-assist. The money, too, has to arrive before the closing day.",
+            "uz": "uni-assistga to'lanadi. Pul ham yopilish kunigacha yetib borishi kerak.",
+            "ru": "Платится в uni-assist. Деньги тоже должны прийти до дня закрытия."
+          },
+          "source": "intlapply",
+          "quote": "Uni-assist charges 75 euros to process your application to one university, and 30 euros for each additional university you apply to."
+        }
+      ],
+      "scholarships": [
+        {
+          "name": {
+            "en": "Deutschlandstipendium",
+            "uz": "Deutschlandstipendium",
+            "ru": "Deutschlandstipendium"
+          },
+          "covers": "part",
+          "note": {
+            "en": "Not for the first semester: scholarships of the university are given only after the studies have begun. The sum is not named here.",
+            "uz": "Birinchi semestrga emas: universitet stipendiyalari faqat o'qish boshlangandan keyin beriladi. Miqdori bu yerda aytilmagan.",
+            "ru": "Не на первый семестр: стипендии вуза дают только после начала учёбы. Сумма здесь не названа."
+          },
+          "source": "schol",
+          "quote": "scholarships (particularly scholarships which are granted by the University of Passau) are not awarded before the start of the period of study. … International students who are socially engaged and have excellent grades can also apply for the Deutschlandstipendium."
+        },
+        {
+          "name": {
+            "en": "One-off grant for international students in need",
+            "uz": "Muhtoj xalqaro talabalarga bir martalik yordam",
+            "ru": "Разовая помощь нуждающимся иностранным студентам"
+          },
+          "covers": "part",
+          "note": {
+            "en": "A single payment for students in need, after two full semesters in Passau.",
+            "uz": "Muhtoj talabalarga bir martalik yordam, Passauda ikki to'liq semestrdan keyin.",
+            "ru": "Разовая помощь нуждающимся студентам после двух полных семестров в Пассау."
+          },
+          "source": "schol",
+          "quote": "may apply for a one-off grant under the 'Promotion of Internationalisation' programme. You must have studied at the University of Passau for at least two full semesters"
+        }
+      ],
+      "required_documents": [
+        {
+          "type": "school_diploma",
+          "translate": [
+            "en",
+            "de"
+          ],
+          "note": {
+            "en": "The finished certificate only; expected grades are not accepted.",
+            "uz": "Faqat tayyor attestat; kutilayotgan baholar qabul qilinmaydi.",
+            "ru": "Только готовый аттестат; ожидаемые оценки не принимают."
+          },
+          "source": "intlapply",
+          "quote": "your university entrance qualification, together with a certified English or German translation, if needed"
+        },
+        {
+          "type": "uni_transcript",
+          "translate": [
+            "en",
+            "de"
+          ],
+          "required": false,
+          "note": {
+            "en": "If you have studied at a university, even without finishing it.",
+            "uz": "Universitetda o'qigan bo'lsangiz, tugatmagan bo'lsangiz ham.",
+            "ru": "Если вы учились в вузе, даже если не закончили."
+          },
+          "source": "intlapply",
+          "quote": "transcripts of your studies and any certificates acquired showing your marks/grades/results, if you have perviously been enrolled on any degree programme (even if you did not complete it)"
+        },
+        {
+          "type": "passport",
+          "note": {
+            "en": "Black out the passport number; name, nationality and birth date must stay readable.",
+            "uz": "Pasport raqamini yopib qo'ying; ism, fuqarolik va tug'ilgan sana o'qilishi kerak.",
+            "ru": "Закройте номер паспорта; имя, гражданство и дата рождения должны читаться."
+          },
+          "source": "intlapply",
+          "quote": "A scan of the identity page of your passport."
+        },
+        {
+          "type": "cv",
+          "source": "intlapply",
+          "quote": "A chronological curriculum vitae"
+        },
+        {
+          "type": "language_cert",
+          "source": "intlapply",
+          "quote": "your German language certificate at the required level for your programme"
+        },
+        {
+          "type": "other",
+          "said": false,
+          "source": "bachelors",
+          "note": {
+            "en": "uni-assist has rules of its own for certificates and translations from Uzbekistan. Read them on www.uni-assist.de before you order translations.",
+            "uz": "O'zbekistonda berilgan hujjat va tarjimalar uchun uni-assistning o'z qoidalari bor. Tarjima buyurtma qilishdan oldin ularni www.uni-assist.de saytida o'qing.",
+            "ru": "У uni-assist свои правила для документов и переводов из Узбекистана. Прочитайте их на www.uni-assist.de до заказа переводов."
+          }
+        }
+      ]
+    },
+    {
+      "code": "bachelor-de-b2",
+      "level": "bachelor",
+      "name": {
+        "en": "Bachelor's in German, with German at B2",
+        "uz": "Nemis tilidagi bakalavr, nemis tili B2 bilan",
+        "ru": "Бакалавриат на немецком, с немецким B2"
+      },
+      "teach": [
+        "de"
+      ],
+      "fields": [
+        "business",
+        "it",
+        "humanities"
+      ],
+      "majors": [
+        "Business Administration and Economics",
+        "Information Systems",
+        "Historical Sciences"
+      ],
+      "months": 36,
+      "method": "national",
+      "apply_url": "https://www.uni-passau.de/en/apply/apply-with-intl-qualifications",
+      "source": "bachelors",
+      "quote": "All bachelor's programmes except Artificial Intelligence and Mathematics are taught in German.",
+      "intakes": [
+        {
+          "term": "2027-04",
+          "opens": "2026-11-01",
+          "closes": "2027-01-15",
+          "docs_by": "2027-01-15",
+          "note": {
+            "en": "The application goes to uni-assist, not to the university. Your complete papers and the fee must be there by the closing day; no hour is named. Only Historical Sciences begins in April.",
+            "uz": "Ariza universitetga emas, uni-assistga beriladi. To'liq hujjatlar va to'lov yopilish kunigacha yetib borishi kerak; soati aytilmagan. Aprelda faqat Historical Sciences boshlanadi.",
+            "ru": "Заявку подают в uni-assist, а не в университет. Полный комплект и оплата должны быть там ко дню закрытия; час не назван. В апреле начинается только Historical Sciences."
+          },
+          "source": "calendar",
+          "quote": "For programmes starting in summer semester 2027 … 1 November 2026 … Application round begins for applications with international qualifications for the summer semester via uni-assist. … 15 January 2027 … Application deadline for all undergraduate programmes (via uni-assist)."
+        },
+        {
+          "term": "2027-10",
+          "opens": "2027-04-01",
+          "closes": "2027-07-15",
+          "docs_by": "2027-07-15",
+          "note": {
+            "en": "The application goes to uni-assist, not to the university. Your complete papers and the fee must be there by the closing day; no hour is named.",
+            "uz": "Ariza universitetga emas, uni-assistga beriladi. To'liq hujjatlar va to'lov yopilish kunigacha yetib borishi kerak; soati aytilmagan.",
+            "ru": "Заявку подают в uni-assist, а не в университет. Полный комплект и оплата должны быть там ко дню закрытия; час не назван."
+          },
+          "source": "calendar",
+          "quote": "For programmes starting in winter semester 2027-28 … 1 April 2027 … Application round begins for applications with international qualifications for the winter semester via uni-assist … 15 July 2027 … Application deadline for undergraduate programmes via uni-assist."
+        }
+      ],
+      "admission_requirements": [
+        {
+          "kind": "education",
+          "need": "school",
+          "expected": false,
+          "note": {
+            "en": "You need the finished school certificate by the closing day.",
+            "uz": "Yopilish kunigacha tayyor maktab attestati kerak.",
+            "ru": "К дню закрытия нужен уже готовый школьный аттестат."
+          },
+          "source": "intlapply",
+          "quote": "we only accept complete school leaving certificates. The certificate must be submitted by the application deadline. Applications with predicted grades will not be accepted."
+        },
+        {
+          "kind": "other",
+          "note": {
+            "en": "Your school papers count as equal to a German university entrance qualification. If they do not, there is only the way through a Studienkolleg elsewhere, in German at B2 and with an entrance exam. The page does not say how it is for Uzbekistan: uni-assist decides when it checks your papers.",
+            "uz": "Maktab hujjatingiz nemis oliy ta'limga kirish hujjatiga teng deb tan olinadi. Teng bo'lmasa, faqat boshqa joydagi Studienkolleg orqali yo'l bor: nemis tili B2 va kirish imtihoni bilan. O'zbekiston uchun qandayligi aytilmagan: buni uni-assist hujjatlarni tekshirganda hal qiladi.",
+            "ru": "Ваш школьный документ признаётся равным немецкому праву на поступление. Если нет, есть лишь путь через Studienkolleg в другом месте, с немецким B2 и вступительным экзаменом. Как с Узбекистаном, не сказано: это решает uni-assist при проверке документов."
+          },
+          "source": "ai-faq",
+          "quote": "To be admitted to a Studienkolleg, you need to have German language skills at level B2 CEFR and pass an entrance exam. … The University of Passau does not offer a foundation year."
+        },
+        {
+          "kind": "other",
+          "mandatory": false,
+          "note": {
+            "en": "Many programmes also ask for English at level B2. The page does not say which; look at the page of yours before you apply.",
+            "uz": "Ko'p dasturlar ingliz tilini ham B2 darajada so'raydi. Qaysilari ekani sahifada aytilmagan; ariza berishdan oldin o'z dasturingiz sahifasini ko'ring.",
+            "ru": "Многие программы просят и английский на уровне B2. Какие именно, на странице не сказано; перед подачей посмотрите страницу своей."
+          },
+          "source": "english",
+          "quote": "English language proficiency at level B2 CEFR is an admission requirement for numerous degree programmes at the University of Passau."
+        }
+      ],
+      "language_routes": [
+        {
+          "kind": "certificate",
+          "test": "testdaf",
+          "min_total": 3,
+          "sections": {
+            "listening": 3,
+            "reading": 3,
+            "writing": 3,
+            "speaking": 3
+          },
+          "note": {
+            "en": "B2 is needed to be enrolled. When you apply, B1 is enough. At most two years old.",
+            "uz": "B2 o'qishga yozilish uchun kerak. Ariza paytida B1 yetadi. Ikki yildan eski bo'lmasin.",
+            "ru": "B2 нужен для зачисления. При подаче достаточно B1. Не старше двух лет."
+          },
+          "source": "german",
+          "quote": "TestDaF TDN 3 in all four categories ('4×3')"
+        },
+        {
+          "kind": "certificate",
+          "test": "dsh",
+          "min_total": 1,
+          "note": {
+            "en": "B2 is needed to be enrolled. When you apply, B1 is enough. At most two years old.",
+            "uz": "B2 o'qishga yozilish uchun kerak. Ariza paytida B1 yetadi. Ikki yildan eski bo'lmasin.",
+            "ru": "B2 нужен для зачисления. При подаче достаточно B1. Не старше двух лет."
+          },
+          "source": "german",
+          "quote": "DSH certificate at level DSH-1"
+        },
+        {
+          "kind": "certificate",
+          "test": "cefr_de",
+          "min_total": 4,
+          "note": {
+            "en": "B2 is needed to be enrolled. When you apply, B1 is enough. At most two years old. Goethe B2 counts, telc B2 does not.",
+            "uz": "B2 o'qishga yozilish uchun kerak. Ariza paytida B1 yetadi. Ikki yildan eski bo'lmasin. Goethe B2 olinadi, telc B2 olinmaydi.",
+            "ru": "B2 нужен для зачисления. При подаче достаточно B1. Не старше двух лет. Goethe B2 подходит, telc B2 нет."
+          },
+          "source": "german",
+          "quote": "Goethe-Zertifikat B2 … We do not recognise telc Deutsch B2."
+        }
+      ],
+      "tuition_fees": [
+        {
+          "kind": "tuition",
+          "amount_min": 0,
+          "currency": "EUR",
+          "per": "semester",
+          "source": "ai-faq",
+          "quote": "The University of Passau does not charge tuition fees."
+        },
+        {
+          "kind": "other",
+          "amount_min": 134,
+          "currency": "EUR",
+          "per": "semester",
+          "year": 2027,
+          "note": {
+            "en": "Semester fee, paid by everybody, with the bus pass in it. The one for winter 2027/28 is not published yet.",
+            "uz": "Semestr badali, hamma to'laydi, avtobus chiptasi ichida. 2027/28 qishki semestrniki hali e'lon qilinmagan.",
+            "ru": "Семестровый взнос, его платят все, проездной на автобус включён. На зиму 2027/28 пока не опубликован."
+          },
+          "source": "fee",
+          "quote": "For summer semester 2027, the fee is € 134. Of this, € 87 go to the Student Services Association … The remaining € 47 pay for the semester bus pass"
+        },
+        {
+          "kind": "application",
+          "amount_min": 75,
+          "currency": "EUR",
+          "per": "once",
+          "note": {
+            "en": "Paid to uni-assist. The money, too, has to arrive before the closing day.",
+            "uz": "uni-assistga to'lanadi. Pul ham yopilish kunigacha yetib borishi kerak.",
+            "ru": "Платится в uni-assist. Деньги тоже должны прийти до дня закрытия."
+          },
+          "source": "intlapply",
+          "quote": "Uni-assist charges 75 euros to process your application to one university, and 30 euros for each additional university you apply to."
+        }
+      ],
+      "scholarships": [
+        {
+          "name": {
+            "en": "Deutschlandstipendium",
+            "uz": "Deutschlandstipendium",
+            "ru": "Deutschlandstipendium"
+          },
+          "covers": "part",
+          "note": {
+            "en": "Not for the first semester: scholarships of the university are given only after the studies have begun. The sum is not named here.",
+            "uz": "Birinchi semestrga emas: universitet stipendiyalari faqat o'qish boshlangandan keyin beriladi. Miqdori bu yerda aytilmagan.",
+            "ru": "Не на первый семестр: стипендии вуза дают только после начала учёбы. Сумма здесь не названа."
+          },
+          "source": "schol",
+          "quote": "scholarships (particularly scholarships which are granted by the University of Passau) are not awarded before the start of the period of study. … International students who are socially engaged and have excellent grades can also apply for the Deutschlandstipendium."
+        },
+        {
+          "name": {
+            "en": "One-off grant for international students in need",
+            "uz": "Muhtoj xalqaro talabalarga bir martalik yordam",
+            "ru": "Разовая помощь нуждающимся иностранным студентам"
+          },
+          "covers": "part",
+          "note": {
+            "en": "A single payment for students in need, after two full semesters in Passau.",
+            "uz": "Muhtoj talabalarga bir martalik yordam, Passauda ikki to'liq semestrdan keyin.",
+            "ru": "Разовая помощь нуждающимся студентам после двух полных семестров в Пассау."
+          },
+          "source": "schol",
+          "quote": "may apply for a one-off grant under the 'Promotion of Internationalisation' programme. You must have studied at the University of Passau for at least two full semesters"
+        }
+      ],
+      "required_documents": [
+        {
+          "type": "school_diploma",
+          "translate": [
+            "en",
+            "de"
+          ],
+          "note": {
+            "en": "The finished certificate only; expected grades are not accepted.",
+            "uz": "Faqat tayyor attestat; kutilayotgan baholar qabul qilinmaydi.",
+            "ru": "Только готовый аттестат; ожидаемые оценки не принимают."
+          },
+          "source": "intlapply",
+          "quote": "your university entrance qualification, together with a certified English or German translation, if needed"
+        },
+        {
+          "type": "uni_transcript",
+          "translate": [
+            "en",
+            "de"
+          ],
+          "required": false,
+          "note": {
+            "en": "If you have studied at a university, even without finishing it.",
+            "uz": "Universitetda o'qigan bo'lsangiz, tugatmagan bo'lsangiz ham.",
+            "ru": "Если вы учились в вузе, даже если не закончили."
+          },
+          "source": "intlapply",
+          "quote": "transcripts of your studies and any certificates acquired showing your marks/grades/results, if you have perviously been enrolled on any degree programme (even if you did not complete it)"
+        },
+        {
+          "type": "passport",
+          "note": {
+            "en": "Black out the passport number; name, nationality and birth date must stay readable.",
+            "uz": "Pasport raqamini yopib qo'ying; ism, fuqarolik va tug'ilgan sana o'qilishi kerak.",
+            "ru": "Закройте номер паспорта; имя, гражданство и дата рождения должны читаться."
+          },
+          "source": "intlapply",
+          "quote": "A scan of the identity page of your passport."
+        },
+        {
+          "type": "cv",
+          "source": "intlapply",
+          "quote": "A chronological curriculum vitae"
+        },
+        {
+          "type": "language_cert",
+          "source": "intlapply",
+          "quote": "your German language certificate at the required level for your programme"
+        },
+        {
+          "type": "other",
+          "said": false,
+          "source": "bachelors",
+          "note": {
+            "en": "uni-assist has rules of its own for certificates and translations from Uzbekistan. Read them on www.uni-assist.de before you order translations.",
+            "uz": "O'zbekistonda berilgan hujjat va tarjimalar uchun uni-assistning o'z qoidalari bor. Tarjima buyurtma qilishdan oldin ularni www.uni-assist.de saytida o'qing.",
+            "ru": "У uni-assist свои правила для документов и переводов из Узбекистана. Прочитайте их на www.uni-assist.de до заказа переводов."
+          }
+        }
+      ]
+    },
+    {
+      "code": "master-ai-engineering",
+      "level": "master",
+      "name": {
+        "en": "Master's in Artificial Intelligence Engineering, in English",
+        "uz": "Sun'iy intellekt muhandisligi magistraturasi, ingliz tilida",
+        "ru": "Магистратура «Инженерия ИИ» на английском"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "it"
+      ],
+      "majors": [
+        "Artificial Intelligence Engineering"
+      ],
+      "months": 24,
+      "method": "national",
+      "apply_url": "https://www.uni-passau.de/en/apply/apply-with-intl-qualifications",
+      "source": "aieng",
+      "quote": "The whole programme is taught in English",
+      "intakes": [
+        {
+          "term": "2027-10",
+          "opens": "2027-04-01",
+          "closes": "2027-05-31",
+          "docs_by": "2027-05-31",
+          "note": {
+            "en": "The application goes to uni-assist, not to the university. Your complete papers and the fee must be there by the closing day; no hour is named.",
+            "uz": "Ariza universitetga emas, uni-assistga beriladi. To'liq hujjatlar va to'lov yopilish kunigacha yetib borishi kerak; soati aytilmagan.",
+            "ru": "Заявку подают в uni-assist, а не в университет. Полный комплект и оплата должны быть там ко дню закрытия; час не назван."
+          },
+          "source": "aieng",
+          "quote": "1 April - 31 May (applications via uni-assist e.V.)"
+        }
+      ],
+      "admission_requirements": [
+        {
+          "kind": "education",
+          "need": "bachelor",
+          "expected": true,
+          "source": "aieng",
+          "quote": "you need to have an undergraduate university degree in computer science or mathematics or a related discipline … you may apply using your Transcript of Records or other preliminary transcript. … The final Bachelor’s degree certificate must be submitted no later than the 10th week of lectures.",
+          "note": {
+            "en": "Without the diploma you can apply with your marks so far. All marks must be in by the start of lectures, the diploma by the tenth week.",
+            "uz": "Diplomsiz hozirgacha olgan baholaringiz bilan ariza bersa bo'ladi. Barcha baholar ma'ruzalar boshlanguncha, diplom o'ninchi haftagacha topshiriladi.",
+            "ru": "Без диплома можно подать с оценками на сегодня. Все оценки нужны к началу лекций, диплом – к десятой неделе."
+          }
+        },
+        {
+          "kind": "years",
+          "min": 3,
+          "source": "aieng",
+          "quote": "Your degree must have been earned over a course of study of a standard length of three years or more."
+        },
+        {
+          "kind": "other",
+          "note": {
+            "en": "At least 120 ECTS of computer science and mathematics in your bachelor's, of them 35 in mathematics and 40 in computer science. For a four-year degree without ECTS about two thirds of the courses.",
+            "uz": "Bakalavrda informatika va matematikadan kamida 120 ECTS, shundan 35 matematika, 40 informatika. ECTSsiz to'rt yillik diplomda fanlarning taxminan uchdan ikki qismi.",
+            "ru": "Не меньше 120 ECTS по информатике и математике, из них 35 по математике и 40 по информатике. Для четырёхлетнего диплома без ECTS – около двух третей предметов."
+          },
+          "source": "aieng",
+          "quote": "a computer science/mathematics component of at least 120 ECTS credits. … at least 35 ECTS credits must have been earned in mathematics modules/courses, including theoretical computer science … at least 40 ECTS credits must have been earned in computer science modules/courses"
+        },
+        {
+          "kind": "other",
+          "note": {
+            "en": "A final grade of 2.7 or better on the German scale (1 is the best), or a place among the best 70% of your year. The university converts your grade.",
+            "uz": "Nemis shkalasida 2.7 yoki undan yaxshi yakuniy baho (1 eng yaxshisi) yoki kursingizning eng yaxshi 70 foizi ichida bo'lish. Bahoni universitet o'girib hisoblaydi.",
+            "ru": "Итоговая оценка 2.7 или лучше по немецкой шкале (1 – лучшая) или место среди лучших 70% выпуска. Оценку пересчитывает университет."
+          },
+          "source": "aieng",
+          "quote": "You should have been ranked among the best 70% of graduates within your cohort, or the final grade for your first degree"
+        },
+        {
+          "kind": "other",
+          "note": {
+            "en": "Your university has the status H+ in the German database anabin. Look it up there, or ask the faculty by e-mail.",
+            "uz": "Universitetingiz Germaniyaning anabin bazasida H+ maqomiga ega. O'sha yerdan qarang yoki fakultetdan so'rang.",
+            "ru": "Ваш вуз имеет статус H+ в немецкой базе anabin. Проверьте там или спросите факультет."
+          },
+          "source": "aieng",
+          "quote": "we only recognise degrees awarded by universities with 'H+' status in the Anabin database"
+        },
+        {
+          "kind": "other",
+          "mandatory": false,
+          "note": {
+            "en": "German at level A1 by the end of the first year. It is not needed when you apply; the university gives a free course.",
+            "uz": "Birinchi yil oxirigacha nemis tili A1. Ariza paytida kerak emas; universitetda bepul kurs bor.",
+            "ru": "Немецкий A1 к концу первого года. При подаче не нужен; в университете есть бесплатный курс."
+          },
+          "source": "aieng",
+          "quote": "by the end of the first year, you have to be able to present a German language certificate at level A1 CEFR (beginner's level)."
+        }
+      ],
+      "language_routes": [
+        {
+          "kind": "certificate",
+          "test": "ielts",
+          "min_total": 6,
+          "note": {
+            "en": "The certificate may be at most two years old when you apply.",
+            "uz": "Sertifikat ariza paytida ikki yildan eski bo'lmasligi kerak.",
+            "ru": "При подаче сертификату должно быть не больше двух лет."
+          },
+          "source": "english",
+          "quote": "IELTS … 6,0 - 6,5"
+        },
+        {
+          "kind": "certificate",
+          "test": "toefl",
+          "min_total": 72,
+          "note": {
+            "en": "The certificate may be at most two years old when you apply.",
+            "uz": "Sertifikat ariza paytida ikki yildan eski bo'lmasligi kerak.",
+            "ru": "При подаче сертификату должно быть не больше двух лет."
+          },
+          "source": "english",
+          "quote": "TOEFL iBT … 72-94 points"
+        },
+        {
+          "kind": "certificate",
+          "test": "toefl6",
+          "min_total": 4,
+          "note": {
+            "en": "The certificate may be at most two years old when you apply.",
+            "uz": "Sertifikat ariza paytida ikki yildan eski bo'lmasligi kerak.",
+            "ru": "При подаче сертификату должно быть не больше двух лет."
+          },
+          "source": "english",
+          "quote": "TOEFL iBT … 4,0 - 4,5 points"
+        },
+        {
+          "kind": "certificate",
+          "test": "pte",
+          "min_total": 59,
+          "note": {
+            "en": "The certificate may be at most two years old when you apply.",
+            "uz": "Sertifikat ariza paytida ikki yildan eski bo'lmasligi kerak.",
+            "ru": "При подаче сертификату должно быть не больше двух лет."
+          },
+          "source": "english",
+          "quote": "Pearson PTE Academic … 59-75 points"
+        },
+        {
+          "kind": "certificate",
+          "test": "cefr_en",
+          "min_total": 4,
+          "note": {
+            "en": "Cambridge First (FCE) with grade A, B or C, at most two years old.",
+            "uz": "Cambridge First (FCE), A, B yoki C bahosi bilan, ikki yildan eski emas.",
+            "ru": "Cambridge First (FCE) с оценкой A, B или C, не старше двух лет."
+          },
+          "source": "english",
+          "quote": "Cambridge ESOL … FCE (A-C) … B2"
+        },
+        {
+          "kind": "moi",
+          "language": "en",
+          "source": "english",
+          "quote": "You have completed your first higher education degree entirely in English. This is recognised as proof of English proficiency if it is explicitly noted in your transcripts by your higher education institution or officially confirmed."
+        }
+      ],
+      "tuition_fees": [
+        {
+          "kind": "tuition",
+          "amount_min": 0,
+          "currency": "EUR",
+          "per": "semester",
+          "source": "ai-faq",
+          "quote": "The University of Passau does not charge tuition fees."
+        },
+        {
+          "kind": "other",
+          "amount_min": 134,
+          "currency": "EUR",
+          "per": "semester",
+          "year": 2027,
+          "note": {
+            "en": "Semester fee, paid by everybody, with the bus pass in it. The one for winter 2027/28 is not published yet.",
+            "uz": "Semestr badali, hamma to'laydi, avtobus chiptasi ichida. 2027/28 qishki semestrniki hali e'lon qilinmagan.",
+            "ru": "Семестровый взнос, его платят все, проездной на автобус включён. На зиму 2027/28 пока не опубликован."
+          },
+          "source": "fee",
+          "quote": "For summer semester 2027, the fee is € 134. Of this, € 87 go to the Student Services Association … The remaining € 47 pay for the semester bus pass"
+        },
+        {
+          "kind": "application",
+          "amount_min": 75,
+          "currency": "EUR",
+          "per": "once",
+          "note": {
+            "en": "Paid to uni-assist. The money, too, has to arrive before the closing day.",
+            "uz": "uni-assistga to'lanadi. Pul ham yopilish kunigacha yetib borishi kerak.",
+            "ru": "Платится в uni-assist. Деньги тоже должны прийти до дня закрытия."
+          },
+          "source": "intlapply",
+          "quote": "Uni-assist charges 75 euros to process your application to one university, and 30 euros for each additional university you apply to."
+        }
+      ],
+      "scholarships": [
+        {
+          "name": {
+            "en": "Deutschlandstipendium",
+            "uz": "Deutschlandstipendium",
+            "ru": "Deutschlandstipendium"
+          },
+          "covers": "part",
+          "note": {
+            "en": "Not for the first semester: scholarships of the university are given only after the studies have begun. The sum is not named here.",
+            "uz": "Birinchi semestrga emas: universitet stipendiyalari faqat o'qish boshlangandan keyin beriladi. Miqdori bu yerda aytilmagan.",
+            "ru": "Не на первый семестр: стипендии вуза дают только после начала учёбы. Сумма здесь не названа."
+          },
+          "source": "schol",
+          "quote": "scholarships (particularly scholarships which are granted by the University of Passau) are not awarded before the start of the period of study. … International students who are socially engaged and have excellent grades can also apply for the Deutschlandstipendium."
+        },
+        {
+          "name": {
+            "en": "One-off grant for international students in need",
+            "uz": "Muhtoj xalqaro talabalarga bir martalik yordam",
+            "ru": "Разовая помощь нуждающимся иностранным студентам"
+          },
+          "covers": "part",
+          "note": {
+            "en": "A single payment for students in need, after two full semesters in Passau.",
+            "uz": "Muhtoj talabalarga bir martalik yordam, Passauda ikki to'liq semestrdan keyin.",
+            "ru": "Разовая помощь нуждающимся студентам после двух полных семестров в Пассау."
+          },
+          "source": "schol",
+          "quote": "may apply for a one-off grant under the 'Promotion of Internationalisation' programme. You must have studied at the University of Passau for at least two full semesters"
+        }
+      ],
+      "required_documents": [
+        {
+          "type": "school_diploma",
+          "translate": [
+            "en",
+            "de"
+          ],
+          "note": {
+            "en": "The school certificate. It is asked for a master's too.",
+            "uz": "Maktab attestati. Magistraturaga ham so'raladi.",
+            "ru": "Школьный аттестат. Его просят и для магистратуры."
+          },
+          "source": "intlapply",
+          "quote": "your university entrance qualification, together with a certified English or German translation, if needed"
+        },
+        {
+          "type": "uni_transcript",
+          "translate": [
+            "en",
+            "de"
+          ],
+          "note": {
+            "en": "The marks of your university studies, with the diploma if you have it.",
+            "uz": "Universitetdagi baholaringiz, diplom bo'lsa u bilan birga.",
+            "ru": "Оценки за учёбу в вузе, вместе с дипломом, если он есть."
+          },
+          "source": "intlapply",
+          "quote": "transcripts of your studies and any certificates acquired showing your marks/grades/results, if you have perviously been enrolled on any degree programme (even if you did not complete it)"
+        },
+        {
+          "type": "passport",
+          "note": {
+            "en": "Black out the passport number; name, nationality and birth date must stay readable.",
+            "uz": "Pasport raqamini yopib qo'ying; ism, fuqarolik va tug'ilgan sana o'qilishi kerak.",
+            "ru": "Закройте номер паспорта; имя, гражданство и дата рождения должны читаться."
+          },
+          "source": "intlapply",
+          "quote": "A scan of the identity page of your passport."
+        },
+        {
+          "type": "cv",
+          "source": "intlapply",
+          "quote": "A chronological curriculum vitae"
+        },
+        {
+          "type": "language_cert",
+          "note": {
+            "en": "English at level B2.",
+            "uz": "Ingliz tili B2 darajasida.",
+            "ru": "Английский на уровне B2."
+          },
+          "source": "english",
+          "quote": "an official language certificate that is no more than two years old at the time of application"
+        },
+        {
+          "type": "other",
+          "note": {
+            "en": "The self-indication form of the university, in which you list your courses and credits.",
+            "uz": "Universitetning o'z shakli: unda fanlaringiz va kreditlaringizni yozasiz.",
+            "ru": "Форма университета, куда вы вносите свои предметы и кредиты."
+          },
+          "source": "aieng",
+          "quote": "You have to upload a self-indication form when applying."
+        },
+        {
+          "type": "other",
+          "note": {
+            "en": "A summary of your bachelor's thesis, in English or German, with a link to the whole work.",
+            "uz": "Bitiruv ishingizning ingliz yoki nemis tilidagi qisqacha mazmuni, to'liq ishga havola bilan.",
+            "ru": "Краткое изложение дипломной работы на английском или немецком, со ссылкой на полный текст."
+          },
+          "source": "aieng",
+          "quote": "As part of the application you must submit an English or German-language abstract/summary (should include a link to the full paper) of your undergraduate dissertation/bachelor's thesis/final year project."
+        },
+        {
+          "type": "other",
+          "said": false,
+          "source": "aieng",
+          "note": {
+            "en": "uni-assist has rules of its own for certificates and translations from Uzbekistan. Read them on www.uni-assist.de before you order translations.",
+            "uz": "O'zbekistonda berilgan hujjat va tarjimalar uchun uni-assistning o'z qoidalari bor. Tarjima buyurtma qilishdan oldin ularni www.uni-assist.de saytida o'qing.",
+            "ru": "У uni-assist свои правила для документов и переводов из Узбекистана. Прочитайте их на www.uni-assist.de до заказа переводов."
+          }
+        }
+      ]
+    },
+    {
+      "code": "master-computer-science",
+      "level": "master",
+      "name": {
+        "en": "Master's in Computer Science, in English or German",
+        "uz": "Informatika magistraturasi, ingliz yoki nemis tilida",
+        "ru": "Магистратура «Информатика» на английском или немецком"
+      },
+      "teach": [
+        "en",
+        "de"
+      ],
+      "fields": [
+        "it"
+      ],
+      "majors": [
+        "Computer Science"
+      ],
+      "months": 24,
+      "method": "national",
+      "apply_url": "https://www.uni-passau.de/en/apply/apply-with-intl-qualifications",
+      "source": "mcs",
+      "quote": "Even if you plan to choose only modules taught in English, you also need German language skills at level A1 CEFR",
+      "intakes": [
+        {
+          "term": "2027-10",
+          "opens": "2027-04-01",
+          "closes": "2027-05-31",
+          "docs_by": "2027-05-31",
+          "note": {
+            "en": "The application goes to uni-assist, not to the university. Your complete papers and the fee must be there by the closing day; no hour is named.",
+            "uz": "Ariza universitetga emas, uni-assistga beriladi. To'liq hujjatlar va to'lov yopilish kunigacha yetib borishi kerak; soati aytilmagan.",
+            "ru": "Заявку подают в uni-assist, а не в университет. Полный комплект и оплата должны быть там ко дню закрытия; час не назван."
+          },
+          "source": "mcs",
+          "quote": "1 April - 31 May (applications via uni-assist e.V.)"
+        }
+      ],
+      "admission_requirements": [
+        {
+          "kind": "education",
+          "need": "bachelor",
+          "expected": true,
+          "source": "mcs",
+          "quote": "you need to have an undergraduate university degree in computer science or a related discipline … you may apply using your Transcript of Records or other preliminary transcript. … The final Bachelor’s degree certificate must be submitted no later than the 10th week of lectures.",
+          "note": {
+            "en": "Without the diploma you can apply with your marks so far. All marks must be in by the start of lectures, the diploma by the tenth week.",
+            "uz": "Diplomsiz hozirgacha olgan baholaringiz bilan ariza bersa bo'ladi. Barcha baholar ma'ruzalar boshlanguncha, diplom o'ninchi haftagacha topshiriladi.",
+            "ru": "Без диплома можно подать с оценками на сегодня. Все оценки нужны к началу лекций, диплом – к десятой неделе."
+          }
+        },
+        {
+          "kind": "years",
+          "min": 3,
+          "source": "mcs",
+          "quote": "Your degree must have been earned over a course of study of a standard length of three years or more."
+        },
+        {
+          "kind": "other",
+          "note": {
+            "en": "At least 110 ECTS of computer science in your bachelor's. For a four-year degree without ECTS about two thirds of the courses.",
+            "uz": "Bakalavrda informatikadan kamida 110 ECTS. ECTSsiz to'rt yillik diplomda fanlarning taxminan uchdan ikki qismi.",
+            "ru": "Не меньше 110 ECTS по информатике. Для четырёхлетнего диплома без ECTS – около двух третей предметов."
+          },
+          "source": "mcs",
+          "quote": "a computer science component of at least 110 ECTS credits."
+        },
+        {
+          "kind": "other",
+          "note": {
+            "en": "A final grade of 2.7 or better on the German scale (1 is the best), or a place among the best 70% of your year. The university converts your grade.",
+            "uz": "Nemis shkalasida 2.7 yoki undan yaxshi yakuniy baho (1 eng yaxshisi) yoki kursingizning eng yaxshi 70 foizi ichida bo'lish. Bahoni universitet o'girib hisoblaydi.",
+            "ru": "Итоговая оценка 2.7 или лучше по немецкой шкале (1 – лучшая) или место среди лучших 70% выпуска. Оценку пересчитывает университет."
+          },
+          "source": "mcs",
+          "quote": "You must be ranked among the best 70% of graduates within your cohort or the final grade for your first degree was 2.7 or better"
+        },
+        {
+          "kind": "other",
+          "note": {
+            "en": "Your university has the status H+ in the German database anabin. Look it up there, or ask the faculty by e-mail.",
+            "uz": "Universitetingiz Germaniyaning anabin bazasida H+ maqomiga ega. O'sha yerdan qarang yoki fakultetdan so'rang.",
+            "ru": "Ваш вуз имеет статус H+ в немецкой базе anabin. Проверьте там или спросите факультет."
+          },
+          "source": "mcs",
+          "quote": "we only recognise degrees awarded by universities with 'H+' status in the Anabin database"
+        },
+        {
+          "kind": "other",
+          "mandatory": false,
+          "note": {
+            "en": "German at level A1 by the end of the first year. It is not needed when you apply; the university gives a free course.",
+            "uz": "Birinchi yil oxirigacha nemis tili A1. Ariza paytida kerak emas; universitetda bepul kurs bor.",
+            "ru": "Немецкий A1 к концу первого года. При подаче не нужен; в университете есть бесплатный курс."
+          },
+          "source": "mcs",
+          "quote": "you also need German language skills at level A1 CEFR (beginner's level) or higher. If you do not meet this requirement at the time of application, you will have to complete a beginner's German course and provide a certificate by the end of your first year of study."
+        }
+      ],
+      "language_routes": [
+        {
+          "kind": "certificate",
+          "test": "ielts",
+          "min_total": 6,
+          "note": {
+            "en": "The certificate may be at most two years old when you apply.",
+            "uz": "Sertifikat ariza paytida ikki yildan eski bo'lmasligi kerak.",
+            "ru": "При подаче сертификату должно быть не больше двух лет."
+          },
+          "source": "english",
+          "quote": "IELTS … 6,0 - 6,5"
+        },
+        {
+          "kind": "certificate",
+          "test": "toefl",
+          "min_total": 72,
+          "note": {
+            "en": "The certificate may be at most two years old when you apply.",
+            "uz": "Sertifikat ariza paytida ikki yildan eski bo'lmasligi kerak.",
+            "ru": "При подаче сертификату должно быть не больше двух лет."
+          },
+          "source": "english",
+          "quote": "TOEFL iBT … 72-94 points"
+        },
+        {
+          "kind": "certificate",
+          "test": "toefl6",
+          "min_total": 4,
+          "note": {
+            "en": "The certificate may be at most two years old when you apply.",
+            "uz": "Sertifikat ariza paytida ikki yildan eski bo'lmasligi kerak.",
+            "ru": "При подаче сертификату должно быть не больше двух лет."
+          },
+          "source": "english",
+          "quote": "TOEFL iBT … 4,0 - 4,5 points"
+        },
+        {
+          "kind": "certificate",
+          "test": "pte",
+          "min_total": 59,
+          "note": {
+            "en": "The certificate may be at most two years old when you apply.",
+            "uz": "Sertifikat ariza paytida ikki yildan eski bo'lmasligi kerak.",
+            "ru": "При подаче сертификату должно быть не больше двух лет."
+          },
+          "source": "english",
+          "quote": "Pearson PTE Academic … 59-75 points"
+        },
+        {
+          "kind": "certificate",
+          "test": "cefr_en",
+          "min_total": 4,
+          "note": {
+            "en": "Cambridge First (FCE) with grade A, B or C, at most two years old.",
+            "uz": "Cambridge First (FCE), A, B yoki C bahosi bilan, ikki yildan eski emas.",
+            "ru": "Cambridge First (FCE) с оценкой A, B или C, не старше двух лет."
+          },
+          "source": "english",
+          "quote": "Cambridge ESOL … FCE (A-C) … B2"
+        },
+        {
+          "kind": "moi",
+          "language": "en",
+          "source": "english",
+          "quote": "You have completed your first higher education degree entirely in English. This is recognised as proof of English proficiency if it is explicitly noted in your transcripts by your higher education institution or officially confirmed."
+        },
+        {
+          "kind": "certificate",
+          "test": "testdaf",
+          "min_total": 3,
+          "sections": {
+            "listening": 3,
+            "reading": 3,
+            "writing": 3,
+            "speaking": 3
+          },
+          "note": {
+            "en": "If you study in German: B2 to be enrolled, B1 is enough when you apply. At most two years old.",
+            "uz": "Nemis tilida o'qisangiz: yozilish uchun B2, ariza paytida B1 yetadi. Ikki yildan eski bo'lmasin.",
+            "ru": "Если учитесь на немецком: B2 для зачисления, при подаче достаточно B1. Не старше двух лет."
+          },
+          "source": "german",
+          "quote": "TestDaF TDN 3 in all four categories ('4×3')"
+        },
+        {
+          "kind": "certificate",
+          "test": "dsh",
+          "min_total": 1,
+          "note": {
+            "en": "If you study in German: B2 to be enrolled, B1 is enough when you apply. At most two years old.",
+            "uz": "Nemis tilida o'qisangiz: yozilish uchun B2, ariza paytida B1 yetadi. Ikki yildan eski bo'lmasin.",
+            "ru": "Если учитесь на немецком: B2 для зачисления, при подаче достаточно B1. Не старше двух лет."
+          },
+          "source": "german",
+          "quote": "DSH certificate at level DSH-1"
+        },
+        {
+          "kind": "certificate",
+          "test": "cefr_de",
+          "min_total": 4,
+          "note": {
+            "en": "If you study in German: B2 to be enrolled, B1 is enough when you apply. At most two years old.",
+            "uz": "Nemis tilida o'qisangiz: yozilish uchun B2, ariza paytida B1 yetadi. Ikki yildan eski bo'lmasin.",
+            "ru": "Если учитесь на немецком: B2 для зачисления, при подаче достаточно B1. Не старше двух лет."
+          },
+          "source": "german",
+          "quote": "Goethe-Zertifikat B2 … We do not recognise telc Deutsch B2."
+        }
+      ],
+      "tuition_fees": [
+        {
+          "kind": "tuition",
+          "amount_min": 0,
+          "currency": "EUR",
+          "per": "semester",
+          "source": "ai-faq",
+          "quote": "The University of Passau does not charge tuition fees."
+        },
+        {
+          "kind": "other",
+          "amount_min": 134,
+          "currency": "EUR",
+          "per": "semester",
+          "year": 2027,
+          "note": {
+            "en": "Semester fee, paid by everybody, with the bus pass in it. The one for winter 2027/28 is not published yet.",
+            "uz": "Semestr badali, hamma to'laydi, avtobus chiptasi ichida. 2027/28 qishki semestrniki hali e'lon qilinmagan.",
+            "ru": "Семестровый взнос, его платят все, проездной на автобус включён. На зиму 2027/28 пока не опубликован."
+          },
+          "source": "fee",
+          "quote": "For summer semester 2027, the fee is € 134. Of this, € 87 go to the Student Services Association … The remaining € 47 pay for the semester bus pass"
+        },
+        {
+          "kind": "application",
+          "amount_min": 75,
+          "currency": "EUR",
+          "per": "once",
+          "note": {
+            "en": "Paid to uni-assist. The money, too, has to arrive before the closing day.",
+            "uz": "uni-assistga to'lanadi. Pul ham yopilish kunigacha yetib borishi kerak.",
+            "ru": "Платится в uni-assist. Деньги тоже должны прийти до дня закрытия."
+          },
+          "source": "intlapply",
+          "quote": "Uni-assist charges 75 euros to process your application to one university, and 30 euros for each additional university you apply to."
+        }
+      ],
+      "scholarships": [
+        {
+          "name": {
+            "en": "Deutschlandstipendium",
+            "uz": "Deutschlandstipendium",
+            "ru": "Deutschlandstipendium"
+          },
+          "covers": "part",
+          "note": {
+            "en": "Not for the first semester: scholarships of the university are given only after the studies have begun. The sum is not named here.",
+            "uz": "Birinchi semestrga emas: universitet stipendiyalari faqat o'qish boshlangandan keyin beriladi. Miqdori bu yerda aytilmagan.",
+            "ru": "Не на первый семестр: стипендии вуза дают только после начала учёбы. Сумма здесь не названа."
+          },
+          "source": "schol",
+          "quote": "scholarships (particularly scholarships which are granted by the University of Passau) are not awarded before the start of the period of study. … International students who are socially engaged and have excellent grades can also apply for the Deutschlandstipendium."
+        },
+        {
+          "name": {
+            "en": "One-off grant for international students in need",
+            "uz": "Muhtoj xalqaro talabalarga bir martalik yordam",
+            "ru": "Разовая помощь нуждающимся иностранным студентам"
+          },
+          "covers": "part",
+          "note": {
+            "en": "A single payment for students in need, after two full semesters in Passau.",
+            "uz": "Muhtoj talabalarga bir martalik yordam, Passauda ikki to'liq semestrdan keyin.",
+            "ru": "Разовая помощь нуждающимся студентам после двух полных семестров в Пассау."
+          },
+          "source": "schol",
+          "quote": "may apply for a one-off grant under the 'Promotion of Internationalisation' programme. You must have studied at the University of Passau for at least two full semesters"
+        }
+      ],
+      "required_documents": [
+        {
+          "type": "school_diploma",
+          "translate": [
+            "en",
+            "de"
+          ],
+          "note": {
+            "en": "The school certificate. It is asked for a master's too.",
+            "uz": "Maktab attestati. Magistraturaga ham so'raladi.",
+            "ru": "Школьный аттестат. Его просят и для магистратуры."
+          },
+          "source": "intlapply",
+          "quote": "your university entrance qualification, together with a certified English or German translation, if needed"
+        },
+        {
+          "type": "uni_transcript",
+          "translate": [
+            "en",
+            "de"
+          ],
+          "note": {
+            "en": "The marks of your university studies, with the diploma if you have it.",
+            "uz": "Universitetdagi baholaringiz, diplom bo'lsa u bilan birga.",
+            "ru": "Оценки за учёбу в вузе, вместе с дипломом, если он есть."
+          },
+          "source": "intlapply",
+          "quote": "transcripts of your studies and any certificates acquired showing your marks/grades/results, if you have perviously been enrolled on any degree programme (even if you did not complete it)"
+        },
+        {
+          "type": "passport",
+          "note": {
+            "en": "Black out the passport number; name, nationality and birth date must stay readable.",
+            "uz": "Pasport raqamini yopib qo'ying; ism, fuqarolik va tug'ilgan sana o'qilishi kerak.",
+            "ru": "Закройте номер паспорта; имя, гражданство и дата рождения должны читаться."
+          },
+          "source": "intlapply",
+          "quote": "A scan of the identity page of your passport."
+        },
+        {
+          "type": "cv",
+          "source": "intlapply",
+          "quote": "A chronological curriculum vitae"
+        },
+        {
+          "type": "language_cert",
+          "note": {
+            "en": "English at level B2.",
+            "uz": "Ingliz tili B2 darajasida.",
+            "ru": "Английский на уровне B2."
+          },
+          "source": "english",
+          "quote": "an official language certificate that is no more than two years old at the time of application"
+        },
+        {
+          "type": "other",
+          "note": {
+            "en": "The self-indication form of the university, in which you list your courses and credits.",
+            "uz": "Universitetning o'z shakli: unda fanlaringiz va kreditlaringizni yozasiz.",
+            "ru": "Форма университета, куда вы вносите свои предметы и кредиты."
+          },
+          "source": "mcs",
+          "quote": "You have to upload a self-indication form when applying."
+        },
+        {
+          "type": "other",
+          "note": {
+            "en": "A summary of your bachelor's thesis, in English or German, with a link to the whole work.",
+            "uz": "Bitiruv ishingizning ingliz yoki nemis tilidagi qisqacha mazmuni, to'liq ishga havola bilan.",
+            "ru": "Краткое изложение дипломной работы на английском или немецком, со ссылкой на полный текст."
+          },
+          "source": "mcs",
+          "quote": "As part of the application you must submit an English or German-language abstract/summary (should include a link to the full paper) of your undergraduate dissertation/bachelor's thesis/final year project."
+        },
+        {
+          "type": "other",
+          "said": false,
+          "source": "mcs",
+          "note": {
+            "en": "uni-assist has rules of its own for certificates and translations from Uzbekistan. Read them on www.uni-assist.de before you order translations.",
+            "uz": "O'zbekistonda berilgan hujjat va tarjimalar uchun uni-assistning o'z qoidalari bor. Tarjima buyurtma qilishdan oldin ularni www.uni-assist.de saytida o'qing.",
+            "ru": "У uni-assist свои правила для документов и переводов из Узбекистана. Прочитайте их на www.uni-assist.de до заказа переводов."
+          }
+        }
+      ]
+    },
+    {
+      "code": "master-mathematics",
+      "level": "master",
+      "name": {
+        "en": "Master's in Mathematics, in English",
+        "uz": "Matematika magistraturasi, ingliz tilida",
+        "ru": "Магистратура «Математика» на английском"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "science"
+      ],
+      "majors": [
+        "Mathematics"
+      ],
+      "months": 24,
+      "method": "national",
+      "apply_url": "https://www.uni-passau.de/en/apply/apply-with-intl-qualifications",
+      "source": "mmath",
+      "quote": "Fully English-taught degree programme",
+      "intakes": [
+        {
+          "term": "2027-10",
+          "opens": "2027-04-01",
+          "closes": "2027-05-31",
+          "docs_by": "2027-05-31",
+          "note": {
+            "en": "The application goes to uni-assist, not to the university. Your complete papers and the fee must be there by the closing day; no hour is named.",
+            "uz": "Ariza universitetga emas, uni-assistga beriladi. To'liq hujjatlar va to'lov yopilish kunigacha yetib borishi kerak; soati aytilmagan.",
+            "ru": "Заявку подают в uni-assist, а не в университет. Полный комплект и оплата должны быть там ко дню закрытия; час не назван."
+          },
+          "source": "mmath",
+          "quote": "1 April - 31 May (applications via uni-assist e.V.)"
+        }
+      ],
+      "admission_requirements": [
+        {
+          "kind": "education",
+          "need": "bachelor",
+          "expected": true,
+          "source": "mmath",
+          "quote": "you need to have an undergraduate university degree in mathematics or a related discipline … you may apply using your Transcript of Records or other preliminary transcript. … The final Bachelor’s degree certificate must be submitted no later than the 10th week of lectures.",
+          "note": {
+            "en": "Without the diploma you can apply with your marks so far. All marks must be in by the start of lectures, the diploma by the tenth week.",
+            "uz": "Diplomsiz hozirgacha olgan baholaringiz bilan ariza bersa bo'ladi. Barcha baholar ma'ruzalar boshlanguncha, diplom o'ninchi haftagacha topshiriladi.",
+            "ru": "Без диплома можно подать с оценками на сегодня. Все оценки нужны к началу лекций, диплом – к десятой неделе."
+          }
+        },
+        {
+          "kind": "years",
+          "min": 3,
+          "source": "mmath",
+          "quote": "Your degree must have been earned over a course of study of a standard length of three years or more."
+        },
+        {
+          "kind": "other",
+          "note": {
+            "en": "At least 90 ECTS of mathematics in your bachelor's. For a four-year degree without ECTS about half of the courses.",
+            "uz": "Bakalavrda matematikadan kamida 90 ECTS. ECTSsiz to'rt yillik diplomda fanlarning taxminan yarmi.",
+            "ru": "Не меньше 90 ECTS по математике. Для четырёхлетнего диплома без ECTS – около половины предметов."
+          },
+          "source": "mmath",
+          "quote": "a mathematics component of at least 90 ECTS credits."
+        },
+        {
+          "kind": "other",
+          "note": {
+            "en": "A final grade of 2.7 or better on the German scale (1 is the best), or a place among the best 70% of your year. The university converts your grade.",
+            "uz": "Nemis shkalasida 2.7 yoki undan yaxshi yakuniy baho (1 eng yaxshisi) yoki kursingizning eng yaxshi 70 foizi ichida bo'lish. Bahoni universitet o'girib hisoblaydi.",
+            "ru": "Итоговая оценка 2.7 или лучше по немецкой шкале (1 – лучшая) или место среди лучших 70% выпуска. Оценку пересчитывает университет."
+          },
+          "source": "mmath",
+          "quote": "You were ranked among the best 70% of graduates within your cohort or the final grade for your first degree should be (equivalent to) 2.7 or better"
+        },
+        {
+          "kind": "other",
+          "note": {
+            "en": "Your university has the status H+ in the German database anabin. Look it up there, or ask the faculty by e-mail.",
+            "uz": "Universitetingiz Germaniyaning anabin bazasida H+ maqomiga ega. O'sha yerdan qarang yoki fakultetdan so'rang.",
+            "ru": "Ваш вуз имеет статус H+ в немецкой базе anabin. Проверьте там или спросите факультет."
+          },
+          "source": "mmath",
+          "quote": "we only recognise degrees awarded by universities with 'H+' status in the Anabin database"
+        },
+        {
+          "kind": "other",
+          "mandatory": false,
+          "note": {
+            "en": "German at level A1 by the end of the first year. It is not needed when you apply; the university gives a free course.",
+            "uz": "Birinchi yil oxirigacha nemis tili A1. Ariza paytida kerak emas; universitetda bepul kurs bor.",
+            "ru": "Немецкий A1 к концу первого года. При подаче не нужен; в университете есть бесплатный курс."
+          },
+          "source": "mmath",
+          "quote": "by the end of the first year, you have to be able to present a German language certificate at level A1 CEFR (beginner's level)."
+        }
+      ],
+      "language_routes": [
+        {
+          "kind": "certificate",
+          "test": "ielts",
+          "min_total": 6,
+          "note": {
+            "en": "The certificate may be at most two years old when you apply.",
+            "uz": "Sertifikat ariza paytida ikki yildan eski bo'lmasligi kerak.",
+            "ru": "При подаче сертификату должно быть не больше двух лет."
+          },
+          "source": "english",
+          "quote": "IELTS … 6,0 - 6,5"
+        },
+        {
+          "kind": "certificate",
+          "test": "toefl",
+          "min_total": 72,
+          "note": {
+            "en": "The certificate may be at most two years old when you apply.",
+            "uz": "Sertifikat ariza paytida ikki yildan eski bo'lmasligi kerak.",
+            "ru": "При подаче сертификату должно быть не больше двух лет."
+          },
+          "source": "english",
+          "quote": "TOEFL iBT … 72-94 points"
+        },
+        {
+          "kind": "certificate",
+          "test": "toefl6",
+          "min_total": 4,
+          "note": {
+            "en": "The certificate may be at most two years old when you apply.",
+            "uz": "Sertifikat ariza paytida ikki yildan eski bo'lmasligi kerak.",
+            "ru": "При подаче сертификату должно быть не больше двух лет."
+          },
+          "source": "english",
+          "quote": "TOEFL iBT … 4,0 - 4,5 points"
+        },
+        {
+          "kind": "certificate",
+          "test": "pte",
+          "min_total": 59,
+          "note": {
+            "en": "The certificate may be at most two years old when you apply.",
+            "uz": "Sertifikat ariza paytida ikki yildan eski bo'lmasligi kerak.",
+            "ru": "При подаче сертификату должно быть не больше двух лет."
+          },
+          "source": "english",
+          "quote": "Pearson PTE Academic … 59-75 points"
+        },
+        {
+          "kind": "certificate",
+          "test": "cefr_en",
+          "min_total": 4,
+          "note": {
+            "en": "Cambridge First (FCE) with grade A, B or C, at most two years old.",
+            "uz": "Cambridge First (FCE), A, B yoki C bahosi bilan, ikki yildan eski emas.",
+            "ru": "Cambridge First (FCE) с оценкой A, B или C, не старше двух лет."
+          },
+          "source": "english",
+          "quote": "Cambridge ESOL … FCE (A-C) … B2"
+        },
+        {
+          "kind": "moi",
+          "language": "en",
+          "source": "english",
+          "quote": "You have completed your first higher education degree entirely in English. This is recognised as proof of English proficiency if it is explicitly noted in your transcripts by your higher education institution or officially confirmed."
+        }
+      ],
+      "tuition_fees": [
+        {
+          "kind": "tuition",
+          "amount_min": 0,
+          "currency": "EUR",
+          "per": "semester",
+          "source": "ai-faq",
+          "quote": "The University of Passau does not charge tuition fees."
+        },
+        {
+          "kind": "other",
+          "amount_min": 134,
+          "currency": "EUR",
+          "per": "semester",
+          "year": 2027,
+          "note": {
+            "en": "Semester fee, paid by everybody, with the bus pass in it. The one for winter 2027/28 is not published yet.",
+            "uz": "Semestr badali, hamma to'laydi, avtobus chiptasi ichida. 2027/28 qishki semestrniki hali e'lon qilinmagan.",
+            "ru": "Семестровый взнос, его платят все, проездной на автобус включён. На зиму 2027/28 пока не опубликован."
+          },
+          "source": "fee",
+          "quote": "For summer semester 2027, the fee is € 134. Of this, € 87 go to the Student Services Association … The remaining € 47 pay for the semester bus pass"
+        },
+        {
+          "kind": "application",
+          "amount_min": 75,
+          "currency": "EUR",
+          "per": "once",
+          "note": {
+            "en": "Paid to uni-assist. The money, too, has to arrive before the closing day.",
+            "uz": "uni-assistga to'lanadi. Pul ham yopilish kunigacha yetib borishi kerak.",
+            "ru": "Платится в uni-assist. Деньги тоже должны прийти до дня закрытия."
+          },
+          "source": "intlapply",
+          "quote": "Uni-assist charges 75 euros to process your application to one university, and 30 euros for each additional university you apply to."
+        }
+      ],
+      "scholarships": [
+        {
+          "name": {
+            "en": "Deutschlandstipendium",
+            "uz": "Deutschlandstipendium",
+            "ru": "Deutschlandstipendium"
+          },
+          "covers": "part",
+          "note": {
+            "en": "Not for the first semester: scholarships of the university are given only after the studies have begun. The sum is not named here.",
+            "uz": "Birinchi semestrga emas: universitet stipendiyalari faqat o'qish boshlangandan keyin beriladi. Miqdori bu yerda aytilmagan.",
+            "ru": "Не на первый семестр: стипендии вуза дают только после начала учёбы. Сумма здесь не названа."
+          },
+          "source": "schol",
+          "quote": "scholarships (particularly scholarships which are granted by the University of Passau) are not awarded before the start of the period of study. … International students who are socially engaged and have excellent grades can also apply for the Deutschlandstipendium."
+        },
+        {
+          "name": {
+            "en": "One-off grant for international students in need",
+            "uz": "Muhtoj xalqaro talabalarga bir martalik yordam",
+            "ru": "Разовая помощь нуждающимся иностранным студентам"
+          },
+          "covers": "part",
+          "note": {
+            "en": "A single payment for students in need, after two full semesters in Passau.",
+            "uz": "Muhtoj talabalarga bir martalik yordam, Passauda ikki to'liq semestrdan keyin.",
+            "ru": "Разовая помощь нуждающимся студентам после двух полных семестров в Пассау."
+          },
+          "source": "schol",
+          "quote": "may apply for a one-off grant under the 'Promotion of Internationalisation' programme. You must have studied at the University of Passau for at least two full semesters"
+        }
+      ],
+      "required_documents": [
+        {
+          "type": "school_diploma",
+          "translate": [
+            "en",
+            "de"
+          ],
+          "note": {
+            "en": "The school certificate. It is asked for a master's too.",
+            "uz": "Maktab attestati. Magistraturaga ham so'raladi.",
+            "ru": "Школьный аттестат. Его просят и для магистратуры."
+          },
+          "source": "intlapply",
+          "quote": "your university entrance qualification, together with a certified English or German translation, if needed"
+        },
+        {
+          "type": "uni_transcript",
+          "translate": [
+            "en",
+            "de"
+          ],
+          "note": {
+            "en": "The marks of your university studies, with the diploma if you have it.",
+            "uz": "Universitetdagi baholaringiz, diplom bo'lsa u bilan birga.",
+            "ru": "Оценки за учёбу в вузе, вместе с дипломом, если он есть."
+          },
+          "source": "intlapply",
+          "quote": "transcripts of your studies and any certificates acquired showing your marks/grades/results, if you have perviously been enrolled on any degree programme (even if you did not complete it)"
+        },
+        {
+          "type": "passport",
+          "note": {
+            "en": "Black out the passport number; name, nationality and birth date must stay readable.",
+            "uz": "Pasport raqamini yopib qo'ying; ism, fuqarolik va tug'ilgan sana o'qilishi kerak.",
+            "ru": "Закройте номер паспорта; имя, гражданство и дата рождения должны читаться."
+          },
+          "source": "intlapply",
+          "quote": "A scan of the identity page of your passport."
+        },
+        {
+          "type": "cv",
+          "source": "intlapply",
+          "quote": "A chronological curriculum vitae"
+        },
+        {
+          "type": "language_cert",
+          "note": {
+            "en": "English at level B2.",
+            "uz": "Ingliz tili B2 darajasida.",
+            "ru": "Английский на уровне B2."
+          },
+          "source": "english",
+          "quote": "an official language certificate that is no more than two years old at the time of application"
+        },
+        {
+          "type": "other",
+          "said": false,
+          "source": "mmath",
+          "note": {
+            "en": "uni-assist has rules of its own for certificates and translations from Uzbekistan. Read them on www.uni-assist.de before you order translations.",
+            "uz": "O'zbekistonda berilgan hujjat va tarjimalar uchun uni-assistning o'z qoidalari bor. Tarjima buyurtma qilishdan oldin ularni www.uni-assist.de saytida o'qing.",
+            "ru": "У uni-assist свои правила для документов и переводов из Узбекистана. Прочитайте их на www.uni-assist.de до заказа переводов."
+          }
+        }
+      ]
+    },
+    {
+      "code": "master-business",
+      "level": "master",
+      "name": {
+        "en": "Master's in Business Administration, in English",
+        "uz": "Biznes boshqaruvi magistraturasi, ingliz tilida",
+        "ru": "Магистратура «Бизнес-администрирование» на английском"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "business"
+      ],
+      "majors": [
+        "Business Administration"
+      ],
+      "months": 24,
+      "method": "national",
+      "apply_url": "https://www.uni-passau.de/en/apply/apply-with-intl-qualifications",
+      "source": "busadmin",
+      "quote": "A fully English-taught degree programme without tuition fees",
+      "intakes": [
+        {
+          "term": "2027-04",
+          "opens": "2026-11-01",
+          "closes": "2027-01-15",
+          "docs_by": "2027-01-15",
+          "note": {
+            "en": "The application goes to uni-assist, not to the university. Your complete papers and the fee must be there by the closing day; no hour is named. Other pages of the university, the calendar among them, say 15 February; the earlier day is given to be safe.",
+            "uz": "Ariza universitetga emas, uni-assistga beriladi. To'liq hujjatlar va to'lov yopilish kunigacha yetib borishi kerak; soati aytilmagan. Universitetning boshqa sahifalarida, jumladan taqvimda, 15-fevral yozilgan; ehtiyot uchun ertaroq kun berilgan.",
+            "ru": "Заявку подают в uni-assist, а не в университет. Полный комплект и оплата должны быть там ко дню закрытия; час не назван. На других страницах вуза, в том числе в календаре, стоит 15 февраля; для надёжности указан более ранний день."
+          },
+          "source": "intlapply",
+          "quote": "Business Adminstration (M.Sc.) … 1 April - 30 June … 1 November - 15 January"
+        },
+        {
+          "term": "2027-10",
+          "opens": "2027-04-01",
+          "closes": "2027-06-30",
+          "docs_by": "2027-06-30",
+          "note": {
+            "en": "The application goes to uni-assist, not to the university. Your complete papers and the fee must be there by the closing day; no hour is named.",
+            "uz": "Ariza universitetga emas, uni-assistga beriladi. To'liq hujjatlar va to'lov yopilish kunigacha yetib borishi kerak; soati aytilmagan.",
+            "ru": "Заявку подают в uni-assist, а не в университет. Полный комплект и оплата должны быть там ко дню закрытия; час не назван."
+          },
+          "source": "busadmin",
+          "quote": "1 April to 30 June (applications via uni-assist e.V.)"
+        }
+      ],
+      "admission_requirements": [
+        {
+          "kind": "education",
+          "need": "bachelor",
+          "expected": true,
+          "source": "busadmin",
+          "quote": "If you do not yet have your university degree certificate, please upload a current transcript of records. … you have earned at least 140 ECTS credits with a provisional average grade of 2.7 or better",
+          "note": {
+            "en": "Without the diploma you can apply with your marks so far. By the start of the first semester you need 140 ECTS with 2.7 or better; the diploma follows within the first year.",
+            "uz": "Diplomsiz hozirgacha olgan baholaringiz bilan ariza bersa bo'ladi. Birinchi semestr boshigacha 140 ECTS va 2,7 yoki undan yaxshi baho kerak; diplom birinchi yil ichida topshiriladi.",
+            "ru": "Без диплома можно подать с оценками на сегодня. К началу первого семестра нужно 140 ECTS и оценка 2,7 или лучше; диплом сдают в течение первого года."
+          }
+        },
+        {
+          "kind": "years",
+          "min": 3,
+          "source": "busadmin",
+          "quote": "after a programme of study with a standard period of three years’ full-time study"
+        },
+        {
+          "kind": "other",
+          "note": {
+            "en": "At least 60 ECTS of business or economics, of them 10 in methods such as statistics or mathematics.",
+            "uz": "Biznes yoki iqtisodiyotdan kamida 60 ECTS, shundan 10 tasi statistika yoki matematika kabi usullardan.",
+            "ru": "Не меньше 60 ECTS по бизнесу или экономике, из них 10 по методам, например статистике или математике."
+          },
+          "source": "busadmin",
+          "quote": "The business or economics content of your degree must amount to at least 60 ECTS credits, including at least 10 ECTS credits in economic/business research methods"
+        },
+        {
+          "kind": "other",
+          "note": {
+            "en": "A final grade of 2.7 or better on the German scale (1 is the best), or a place among the best 50% of your year. The university converts your grade.",
+            "uz": "Nemis shkalasida 2.7 yoki undan yaxshi yakuniy baho (1 eng yaxshisi) yoki kursingizning eng yaxshi 50 foizi ichida bo'lish. Bahoni universitet o'girib hisoblaydi.",
+            "ru": "Итоговая оценка 2.7 или лучше по немецкой шкале (1 – лучшая) или место среди лучших 50% выпуска. Оценку пересчитывает университет."
+          },
+          "source": "busadmin",
+          "quote": "a final grade of 2.7 or better according to the German grading scale (or the relevant foreign equivalent) … or be ranked among the best 50% of your cohort"
+        },
+        {
+          "kind": "other",
+          "note": {
+            "en": "GMAT 600, or 565 in the Focus Edition, for a degree from outside the Lisbon Convention. The page does not list the countries and names no exceptions. Ask before you apply; the result must be in by the closing day.",
+            "uz": "Lissabon konvensiyasidan tashqaridagi diplom uchun GMAT 600, Focus Editionda 565 ball. Sahifada davlatlar sanalmagan, istisno yo'q. Ariza berishdan oldin so'rang; natija yopilish kunigacha topshirilishi kerak.",
+            "ru": "GMAT 600, в Focus Edition 565, если диплом из страны вне Лиссабонской конвенции. Страны на странице не названы, исключений нет. Спросите до подачи; результат нужен ко дню закрытия."
+          },
+          "source": "busadmin",
+          "quote": "Applicants who have not obtained their university degree in a signatory state to the Lisbon Convention must additionally prove their suitability … by passing the Graduate Management Admission Test (GMAT) with a score of at least 600 points (10th Edition) or 565 points (Focus Edition). … The GMAT requirement cannot be waived."
+        },
+        {
+          "kind": "other",
+          "mandatory": false,
+          "note": {
+            "en": "German at level A1 by the end of the first year. It is not needed when you apply; the university gives a free course.",
+            "uz": "Birinchi yil oxirigacha nemis tili A1. Ariza paytida kerak emas; universitetda bepul kurs bor.",
+            "ru": "Немецкий A1 к концу первого года. При подаче не нужен; в университете есть бесплатный курс."
+          },
+          "source": "busadmin",
+          "quote": "by the end of the first year, you have to be able to present a German language certificate at level A1 CEFR (beginner's level)."
+        }
+      ],
+      "language_routes": [
+        {
+          "kind": "certificate",
+          "test": "ielts",
+          "min_total": 6,
+          "note": {
+            "en": "The certificate may be at most two years old when you apply.",
+            "uz": "Sertifikat ariza paytida ikki yildan eski bo'lmasligi kerak.",
+            "ru": "При подаче сертификату должно быть не больше двух лет."
+          },
+          "source": "english",
+          "quote": "IELTS … 6,0 - 6,5"
+        },
+        {
+          "kind": "certificate",
+          "test": "toefl",
+          "min_total": 72,
+          "note": {
+            "en": "The certificate may be at most two years old when you apply.",
+            "uz": "Sertifikat ariza paytida ikki yildan eski bo'lmasligi kerak.",
+            "ru": "При подаче сертификату должно быть не больше двух лет."
+          },
+          "source": "english",
+          "quote": "TOEFL iBT … 72-94 points"
+        },
+        {
+          "kind": "certificate",
+          "test": "toefl6",
+          "min_total": 4,
+          "note": {
+            "en": "The certificate may be at most two years old when you apply.",
+            "uz": "Sertifikat ariza paytida ikki yildan eski bo'lmasligi kerak.",
+            "ru": "При подаче сертификату должно быть не больше двух лет."
+          },
+          "source": "english",
+          "quote": "TOEFL iBT … 4,0 - 4,5 points"
+        },
+        {
+          "kind": "certificate",
+          "test": "pte",
+          "min_total": 59,
+          "note": {
+            "en": "The certificate may be at most two years old when you apply.",
+            "uz": "Sertifikat ariza paytida ikki yildan eski bo'lmasligi kerak.",
+            "ru": "При подаче сертификату должно быть не больше двух лет."
+          },
+          "source": "english",
+          "quote": "Pearson PTE Academic … 59-75 points"
+        },
+        {
+          "kind": "certificate",
+          "test": "cefr_en",
+          "min_total": 4,
+          "note": {
+            "en": "Cambridge First (FCE) with grade A, B or C, at most two years old.",
+            "uz": "Cambridge First (FCE), A, B yoki C bahosi bilan, ikki yildan eski emas.",
+            "ru": "Cambridge First (FCE) с оценкой A, B или C, не старше двух лет."
+          },
+          "source": "english",
+          "quote": "Cambridge ESOL … FCE (A-C) … B2"
+        },
+        {
+          "kind": "moi",
+          "language": "en",
+          "source": "english",
+          "quote": "You have completed your first higher education degree entirely in English. This is recognised as proof of English proficiency if it is explicitly noted in your transcripts by your higher education institution or officially confirmed."
+        }
+      ],
+      "tuition_fees": [
+        {
+          "kind": "tuition",
+          "amount_min": 0,
+          "currency": "EUR",
+          "per": "semester",
+          "source": "ai-faq",
+          "quote": "The University of Passau does not charge tuition fees."
+        },
+        {
+          "kind": "other",
+          "amount_min": 134,
+          "currency": "EUR",
+          "per": "semester",
+          "year": 2027,
+          "note": {
+            "en": "Semester fee, paid by everybody, with the bus pass in it. The one for winter 2027/28 is not published yet.",
+            "uz": "Semestr badali, hamma to'laydi, avtobus chiptasi ichida. 2027/28 qishki semestrniki hali e'lon qilinmagan.",
+            "ru": "Семестровый взнос, его платят все, проездной на автобус включён. На зиму 2027/28 пока не опубликован."
+          },
+          "source": "fee",
+          "quote": "For summer semester 2027, the fee is € 134. Of this, € 87 go to the Student Services Association … The remaining € 47 pay for the semester bus pass"
+        },
+        {
+          "kind": "application",
+          "amount_min": 75,
+          "currency": "EUR",
+          "per": "once",
+          "note": {
+            "en": "Paid to uni-assist. The money, too, has to arrive before the closing day.",
+            "uz": "uni-assistga to'lanadi. Pul ham yopilish kunigacha yetib borishi kerak.",
+            "ru": "Платится в uni-assist. Деньги тоже должны прийти до дня закрытия."
+          },
+          "source": "intlapply",
+          "quote": "Uni-assist charges 75 euros to process your application to one university, and 30 euros for each additional university you apply to."
+        }
+      ],
+      "scholarships": [
+        {
+          "name": {
+            "en": "Deutschlandstipendium",
+            "uz": "Deutschlandstipendium",
+            "ru": "Deutschlandstipendium"
+          },
+          "covers": "part",
+          "note": {
+            "en": "Not for the first semester: scholarships of the university are given only after the studies have begun. The sum is not named here.",
+            "uz": "Birinchi semestrga emas: universitet stipendiyalari faqat o'qish boshlangandan keyin beriladi. Miqdori bu yerda aytilmagan.",
+            "ru": "Не на первый семестр: стипендии вуза дают только после начала учёбы. Сумма здесь не названа."
+          },
+          "source": "schol",
+          "quote": "scholarships (particularly scholarships which are granted by the University of Passau) are not awarded before the start of the period of study. … International students who are socially engaged and have excellent grades can also apply for the Deutschlandstipendium."
+        },
+        {
+          "name": {
+            "en": "One-off grant for international students in need",
+            "uz": "Muhtoj xalqaro talabalarga bir martalik yordam",
+            "ru": "Разовая помощь нуждающимся иностранным студентам"
+          },
+          "covers": "part",
+          "note": {
+            "en": "A single payment for students in need, after two full semesters in Passau.",
+            "uz": "Muhtoj talabalarga bir martalik yordam, Passauda ikki to'liq semestrdan keyin.",
+            "ru": "Разовая помощь нуждающимся студентам после двух полных семестров в Пассау."
+          },
+          "source": "schol",
+          "quote": "may apply for a one-off grant under the 'Promotion of Internationalisation' programme. You must have studied at the University of Passau for at least two full semesters"
+        }
+      ],
+      "required_documents": [
+        {
+          "type": "school_diploma",
+          "translate": [
+            "en",
+            "de"
+          ],
+          "note": {
+            "en": "The school certificate. It is asked for a master's too.",
+            "uz": "Maktab attestati. Magistraturaga ham so'raladi.",
+            "ru": "Школьный аттестат. Его просят и для магистратуры."
+          },
+          "source": "intlapply",
+          "quote": "your university entrance qualification, together with a certified English or German translation, if needed"
+        },
+        {
+          "type": "uni_transcript",
+          "translate": [
+            "en",
+            "de"
+          ],
+          "note": {
+            "en": "The marks of your university studies, with the diploma if you have it.",
+            "uz": "Universitetdagi baholaringiz, diplom bo'lsa u bilan birga.",
+            "ru": "Оценки за учёбу в вузе, вместе с дипломом, если он есть."
+          },
+          "source": "intlapply",
+          "quote": "transcripts of your studies and any certificates acquired showing your marks/grades/results, if you have perviously been enrolled on any degree programme (even if you did not complete it)"
+        },
+        {
+          "type": "passport",
+          "note": {
+            "en": "Black out the passport number; name, nationality and birth date must stay readable.",
+            "uz": "Pasport raqamini yopib qo'ying; ism, fuqarolik va tug'ilgan sana o'qilishi kerak.",
+            "ru": "Закройте номер паспорта; имя, гражданство и дата рождения должны читаться."
+          },
+          "source": "intlapply",
+          "quote": "A scan of the identity page of your passport."
+        },
+        {
+          "type": "cv",
+          "source": "intlapply",
+          "quote": "A chronological curriculum vitae"
+        },
+        {
+          "type": "language_cert",
+          "note": {
+            "en": "English at level B2.",
+            "uz": "Ingliz tili B2 darajasida.",
+            "ru": "Английский на уровне B2."
+          },
+          "source": "english",
+          "quote": "an official language certificate that is no more than two years old at the time of application"
+        },
+        {
+          "type": "other",
+          "said": false,
+          "source": "busadmin",
+          "note": {
+            "en": "uni-assist has rules of its own for certificates and translations from Uzbekistan. Read them on www.uni-assist.de before you order translations.",
+            "uz": "O'zbekistonda berilgan hujjat va tarjimalar uchun uni-assistning o'z qoidalari bor. Tarjima buyurtma qilishdan oldin ularni www.uni-assist.de saytida o'qing.",
+            "ru": "У uni-assist свои правила для документов и переводов из Узбекистана. Прочитайте их на www.uni-assist.de до заказа переводов."
+          }
+        }
+      ]
+    },
+    {
+      "code": "master-information-systems",
+      "level": "master",
+      "name": {
+        "en": "Master's in Information Systems, in English",
+        "uz": "Axborot tizimlari magistraturasi, ingliz tilida",
+        "ru": "Магистратура «Информационные системы» на английском"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "it",
+        "business"
+      ],
+      "majors": [
+        "Information Systems"
+      ],
+      "months": 24,
+      "method": "national",
+      "apply_url": "https://www.uni-passau.de/en/apply/apply-with-intl-qualifications",
+      "source": "infosys",
+      "quote": "Internationality and double degree options: You can complete the Master’s programme entirely through English-taught classes if you wish, and there are two double degree options available, in Turku, Finland and Chennai, India",
+      "intakes": [
+        {
+          "term": "2027-04",
+          "opens": "2026-11-01",
+          "closes": "2027-01-15",
+          "docs_by": "2027-01-15",
+          "note": {
+            "en": "The application goes to uni-assist, not to the university. Your complete papers and the fee must be there by the closing day; no hour is named. Other pages of the university, the calendar among them, say 15 February; the earlier day is given to be safe.",
+            "uz": "Ariza universitetga emas, uni-assistga beriladi. To'liq hujjatlar va to'lov yopilish kunigacha yetib borishi kerak; soati aytilmagan. Universitetning boshqa sahifalarida, jumladan taqvimda, 15-fevral yozilgan; ehtiyot uchun ertaroq kun berilgan.",
+            "ru": "Заявку подают в uni-assist, а не в университет. Полный комплект и оплата должны быть там ко дню закрытия; час не назван. На других страницах вуза, в том числе в календаре, стоит 15 февраля; для надёжности указан более ранний день."
+          },
+          "source": "intlapply",
+          "quote": "Information Systems (M.Sc.) … 1 April - 30 June … 1 November - 15 January"
+        },
+        {
+          "term": "2027-10",
+          "opens": "2027-04-01",
+          "closes": "2027-06-30",
+          "docs_by": "2027-06-30",
+          "note": {
+            "en": "The application goes to uni-assist, not to the university. Your complete papers and the fee must be there by the closing day; no hour is named.",
+            "uz": "Ariza universitetga emas, uni-assistga beriladi. To'liq hujjatlar va to'lov yopilish kunigacha yetib borishi kerak; soati aytilmagan.",
+            "ru": "Заявку подают в uni-assist, а не в университет. Полный комплект и оплата должны быть там ко дню закрытия; час не назван."
+          },
+          "source": "infosys",
+          "quote": "1 April to 30 June (applications via uni-assist e.V.)"
+        }
+      ],
+      "admission_requirements": [
+        {
+          "kind": "education",
+          "need": "bachelor",
+          "expected": true,
+          "source": "infosys",
+          "quote": "You can begin your studies before obtaining your first university degree if you have earned at least 140 ECTS credits in your first degree programme by the start of the first semester of your master's degree programme in Passau.",
+          "note": {
+            "en": "Without the diploma you can apply with your marks so far. By the start of the first semester you need 140 ECTS with 2.7 or better; the diploma follows within the first year.",
+            "uz": "Diplomsiz hozirgacha olgan baholaringiz bilan ariza bersa bo'ladi. Birinchi semestr boshigacha 140 ECTS va 2,7 yoki undan yaxshi baho kerak; diplom birinchi yil ichida topshiriladi.",
+            "ru": "Без диплома можно подать с оценками на сегодня. К началу первого семестра нужно 140 ECTS и оценка 2,7 или лучше; диплом сдают в течение первого года."
+          }
+        },
+        {
+          "kind": "years",
+          "min": 3,
+          "source": "infosys",
+          "quote": "based on at least three years of study in information systems or a related field"
+        },
+        {
+          "kind": "other",
+          "note": {
+            "en": "At least 60 ECTS of information systems subjects in your bachelor's. Business and economics count for at most 40 of them, computer science for at most 40 too.",
+            "uz": "Bakalavrda axborot tizimlari fanlaridan kamida 60 ECTS. Shundan iqtisod va biznes ko'pi bilan 40, informatika ham ko'pi bilan 40 hisoblanadi.",
+            "ru": "Не меньше 60 ECTS по предметам информационных систем. Из них экономика и бизнес дают не больше 40, информатика тоже не больше 40."
+          },
+          "source": "infosys",
+          "quote": "The degree must include at least 60 ECTS credits (or equivalent) in information systems subjects. Of these 60 ECTS credits, up to 40 ECTS credits may be in subjects on management, economics or business administration and up to 40 ECTS credits may be in subjects on computer science."
+        },
+        {
+          "kind": "other",
+          "note": {
+            "en": "A final grade of 2.7 or better on the German scale (1 is the best), or a place among the best 50% of your year. The university converts your grade.",
+            "uz": "Nemis shkalasida 2.7 yoki undan yaxshi yakuniy baho (1 eng yaxshisi) yoki kursingizning eng yaxshi 50 foizi ichida bo'lish. Bahoni universitet o'girib hisoblaydi.",
+            "ru": "Итоговая оценка 2.7 или лучше по немецкой шкале (1 – лучшая) или место среди лучших 50% выпуска. Оценку пересчитывает университет."
+          },
+          "source": "infosys",
+          "quote": "a minimum overall grade of 2.7 (or equivalent) or be among the top 50% of graduates"
+        },
+        {
+          "kind": "other",
+          "note": {
+            "en": "GMAT 600, or 565 in the Focus Edition, for a degree from outside the Lisbon Convention. The page gives examples of countries, and Uzbekistan is not among them. Ask before you apply: without a GMAT that is due the application is not looked at.",
+            "uz": "Lissabon konvensiyasidan tashqaridagi diplom uchun GMAT 600, Focus Editionda 565 ball. Sahifada misol davlatlar bor, O'zbekiston ular orasida yo'q. Ariza berishdan oldin so'rang: kerak bo'lgan GMAT bo'lmasa, ariza ko'rilmaydi.",
+            "ru": "GMAT 600, в Focus Edition 565, если диплом из страны вне Лиссабонской конвенции. На странице есть примеры стран, Узбекистана среди них нет. Спросите до подачи: без нужного GMAT заявку не рассматривают."
+          },
+          "source": "infosys",
+          "quote": "Applicants who have not obtained their university degree in a signatory state* of the Lisbon Convention must additionally prove their suitability … by passing the Graduate Management Admission Test (GMAT) with a score of 600 points (10th Edition) or 565 points (Focus Edition)."
+        },
+        {
+          "kind": "other",
+          "mandatory": false,
+          "note": {
+            "en": "German at level A1 by the end of the first year. It is not needed when you apply; the university gives a free course.",
+            "uz": "Birinchi yil oxirigacha nemis tili A1. Ariza paytida kerak emas; universitetda bepul kurs bor.",
+            "ru": "Немецкий A1 к концу первого года. При подаче не нужен; в университете есть бесплатный курс."
+          },
+          "source": "infosys",
+          "quote": "by the end of the first year, you have to be able to present a German language certificate at level A1 CEFR (beginner's level)."
+        }
+      ],
+      "language_routes": [
+        {
+          "kind": "certificate",
+          "test": "ielts",
+          "min_total": 6,
+          "note": {
+            "en": "The certificate may be at most two years old when you apply.",
+            "uz": "Sertifikat ariza paytida ikki yildan eski bo'lmasligi kerak.",
+            "ru": "При подаче сертификату должно быть не больше двух лет."
+          },
+          "source": "english",
+          "quote": "IELTS … 6,0 - 6,5"
+        },
+        {
+          "kind": "certificate",
+          "test": "toefl",
+          "min_total": 72,
+          "note": {
+            "en": "The certificate may be at most two years old when you apply.",
+            "uz": "Sertifikat ariza paytida ikki yildan eski bo'lmasligi kerak.",
+            "ru": "При подаче сертификату должно быть не больше двух лет."
+          },
+          "source": "english",
+          "quote": "TOEFL iBT … 72-94 points"
+        },
+        {
+          "kind": "certificate",
+          "test": "toefl6",
+          "min_total": 4,
+          "note": {
+            "en": "The certificate may be at most two years old when you apply.",
+            "uz": "Sertifikat ariza paytida ikki yildan eski bo'lmasligi kerak.",
+            "ru": "При подаче сертификату должно быть не больше двух лет."
+          },
+          "source": "english",
+          "quote": "TOEFL iBT … 4,0 - 4,5 points"
+        },
+        {
+          "kind": "certificate",
+          "test": "pte",
+          "min_total": 59,
+          "note": {
+            "en": "The certificate may be at most two years old when you apply.",
+            "uz": "Sertifikat ariza paytida ikki yildan eski bo'lmasligi kerak.",
+            "ru": "При подаче сертификату должно быть не больше двух лет."
+          },
+          "source": "english",
+          "quote": "Pearson PTE Academic … 59-75 points"
+        },
+        {
+          "kind": "certificate",
+          "test": "cefr_en",
+          "min_total": 4,
+          "note": {
+            "en": "Cambridge First (FCE) with grade A, B or C, at most two years old.",
+            "uz": "Cambridge First (FCE), A, B yoki C bahosi bilan, ikki yildan eski emas.",
+            "ru": "Cambridge First (FCE) с оценкой A, B или C, не старше двух лет."
+          },
+          "source": "english",
+          "quote": "Cambridge ESOL … FCE (A-C) … B2"
+        },
+        {
+          "kind": "moi",
+          "language": "en",
+          "source": "english",
+          "quote": "You have completed your first higher education degree entirely in English. This is recognised as proof of English proficiency if it is explicitly noted in your transcripts by your higher education institution or officially confirmed."
+        }
+      ],
+      "tuition_fees": [
+        {
+          "kind": "tuition",
+          "amount_min": 0,
+          "currency": "EUR",
+          "per": "semester",
+          "source": "ai-faq",
+          "quote": "The University of Passau does not charge tuition fees."
+        },
+        {
+          "kind": "other",
+          "amount_min": 134,
+          "currency": "EUR",
+          "per": "semester",
+          "year": 2027,
+          "note": {
+            "en": "Semester fee, paid by everybody, with the bus pass in it. The one for winter 2027/28 is not published yet.",
+            "uz": "Semestr badali, hamma to'laydi, avtobus chiptasi ichida. 2027/28 qishki semestrniki hali e'lon qilinmagan.",
+            "ru": "Семестровый взнос, его платят все, проездной на автобус включён. На зиму 2027/28 пока не опубликован."
+          },
+          "source": "fee",
+          "quote": "For summer semester 2027, the fee is € 134. Of this, € 87 go to the Student Services Association … The remaining € 47 pay for the semester bus pass"
+        },
+        {
+          "kind": "application",
+          "amount_min": 75,
+          "currency": "EUR",
+          "per": "once",
+          "note": {
+            "en": "Paid to uni-assist. The money, too, has to arrive before the closing day.",
+            "uz": "uni-assistga to'lanadi. Pul ham yopilish kunigacha yetib borishi kerak.",
+            "ru": "Платится в uni-assist. Деньги тоже должны прийти до дня закрытия."
+          },
+          "source": "intlapply",
+          "quote": "Uni-assist charges 75 euros to process your application to one university, and 30 euros for each additional university you apply to."
+        }
+      ],
+      "scholarships": [
+        {
+          "name": {
+            "en": "Deutschlandstipendium",
+            "uz": "Deutschlandstipendium",
+            "ru": "Deutschlandstipendium"
+          },
+          "covers": "part",
+          "note": {
+            "en": "Not for the first semester: scholarships of the university are given only after the studies have begun. The sum is not named here.",
+            "uz": "Birinchi semestrga emas: universitet stipendiyalari faqat o'qish boshlangandan keyin beriladi. Miqdori bu yerda aytilmagan.",
+            "ru": "Не на первый семестр: стипендии вуза дают только после начала учёбы. Сумма здесь не названа."
+          },
+          "source": "schol",
+          "quote": "scholarships (particularly scholarships which are granted by the University of Passau) are not awarded before the start of the period of study. … International students who are socially engaged and have excellent grades can also apply for the Deutschlandstipendium."
+        },
+        {
+          "name": {
+            "en": "One-off grant for international students in need",
+            "uz": "Muhtoj xalqaro talabalarga bir martalik yordam",
+            "ru": "Разовая помощь нуждающимся иностранным студентам"
+          },
+          "covers": "part",
+          "note": {
+            "en": "A single payment for students in need, after two full semesters in Passau.",
+            "uz": "Muhtoj talabalarga bir martalik yordam, Passauda ikki to'liq semestrdan keyin.",
+            "ru": "Разовая помощь нуждающимся студентам после двух полных семестров в Пассау."
+          },
+          "source": "schol",
+          "quote": "may apply for a one-off grant under the 'Promotion of Internationalisation' programme. You must have studied at the University of Passau for at least two full semesters"
+        }
+      ],
+      "required_documents": [
+        {
+          "type": "school_diploma",
+          "translate": [
+            "en",
+            "de"
+          ],
+          "note": {
+            "en": "The school certificate. It is asked for a master's too.",
+            "uz": "Maktab attestati. Magistraturaga ham so'raladi.",
+            "ru": "Школьный аттестат. Его просят и для магистратуры."
+          },
+          "source": "intlapply",
+          "quote": "your university entrance qualification, together with a certified English or German translation, if needed"
+        },
+        {
+          "type": "uni_transcript",
+          "translate": [
+            "en",
+            "de"
+          ],
+          "note": {
+            "en": "The marks of your university studies, with the diploma if you have it.",
+            "uz": "Universitetdagi baholaringiz, diplom bo'lsa u bilan birga.",
+            "ru": "Оценки за учёбу в вузе, вместе с дипломом, если он есть."
+          },
+          "source": "intlapply",
+          "quote": "transcripts of your studies and any certificates acquired showing your marks/grades/results, if you have perviously been enrolled on any degree programme (even if you did not complete it)"
+        },
+        {
+          "type": "passport",
+          "note": {
+            "en": "Black out the passport number; name, nationality and birth date must stay readable.",
+            "uz": "Pasport raqamini yopib qo'ying; ism, fuqarolik va tug'ilgan sana o'qilishi kerak.",
+            "ru": "Закройте номер паспорта; имя, гражданство и дата рождения должны читаться."
+          },
+          "source": "intlapply",
+          "quote": "A scan of the identity page of your passport."
+        },
+        {
+          "type": "cv",
+          "source": "intlapply",
+          "quote": "A chronological curriculum vitae"
+        },
+        {
+          "type": "language_cert",
+          "note": {
+            "en": "English at level B2.",
+            "uz": "Ingliz tili B2 darajasida.",
+            "ru": "Английский на уровне B2."
+          },
+          "source": "english",
+          "quote": "an official language certificate that is no more than two years old at the time of application"
+        },
+        {
+          "type": "other",
+          "note": {
+            "en": "The self-assessment form of the university, in which you list your courses and credits.",
+            "uz": "Universitetning o'zini baholash shakli, unda fanlaringiz va kreditlaringizni yozasiz.",
+            "ru": "Форма самооценки университета, куда вы вписываете свои предметы и кредиты."
+          },
+          "source": "infosys",
+          "quote": "You have to upload a self-assessment form when applying."
+        },
+        {
+          "type": "other",
+          "said": false,
+          "source": "infosys",
+          "note": {
+            "en": "uni-assist has rules of its own for certificates and translations from Uzbekistan. Read them on www.uni-assist.de before you order translations.",
+            "uz": "O'zbekistonda berilgan hujjat va tarjimalar uchun uni-assistning o'z qoidalari bor. Tarjima buyurtma qilishdan oldin ularni www.uni-assist.de saytida o'qing.",
+            "ru": "У uni-assist свои правила для документов и переводов из Узбекистана. Прочитайте их на www.uni-assist.de до заказа переводов."
+          }
+        }
+      ]
+    },
+    {
+      "code": "master-economics",
+      "level": "master",
+      "name": {
+        "en": "Master's in International Economics and Business, in English",
+        "uz": "Xalqaro iqtisodiyot va biznes magistraturasi, ingliz tilida",
+        "ru": "Магистратура «Международная экономика и бизнес» на английском"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "business"
+      ],
+      "majors": [
+        "International Economics and Business"
+      ],
+      "months": 24,
+      "method": "national",
+      "apply_url": "https://www.uni-passau.de/en/apply/apply-with-intl-qualifications",
+      "source": "ieb",
+      "quote": "This degree programme is taught entirely in English",
+      "intakes": [
+        {
+          "term": "2027-10",
+          "opens": "2027-04-01",
+          "closes": "2027-06-30",
+          "docs_by": "2027-06-30",
+          "note": {
+            "en": "The application goes to uni-assist, not to the university. Your complete papers and the fee must be there by the closing day; no hour is named.",
+            "uz": "Ariza universitetga emas, uni-assistga beriladi. To'liq hujjatlar va to'lov yopilish kunigacha yetib borishi kerak; soati aytilmagan.",
+            "ru": "Заявку подают в uni-assist, а не в университет. Полный комплект и оплата должны быть там ко дню закрытия; час не назван."
+          },
+          "source": "intlapply",
+          "quote": "International Economics and Business (M.Sc.) … 1 April - 30 June"
+        }
+      ],
+      "admission_requirements": [
+        {
+          "kind": "education",
+          "need": "bachelor",
+          "expected": true,
+          "source": "ieb",
+          "quote": "If you have not yet received your final results and certificates at the time of application, you may apply using your Transcript of Records or other preliminary transcript. … a transcript of records of at least 140 ECTS credits by the start of the first semester. You can then complete your undergraduate degree in parallel with the Master's programme by the end of the 2nd semester.",
+          "note": {
+            "en": "Without the diploma you can apply with your marks so far. By the start of the first semester you need 140 ECTS; the diploma follows by the end of the second semester.",
+            "uz": "Diplomsiz hozirgacha olgan baholaringiz bilan ariza bersa bo'ladi. Birinchi semestr boshigacha 140 ECTS kerak; diplom ikkinchi semestr oxirigacha topshiriladi.",
+            "ru": "Без диплома можно подать с оценками на сегодня. К началу первого семестра нужно 140 ECTS; диплом сдают до конца второго семестра."
+          }
+        },
+        {
+          "kind": "other",
+          "note": {
+            "en": "At least 35 ECTS of economics and 15 ECTS of mathematics or statistics in your bachelor's.",
+            "uz": "Bakalavrda iqtisodiyotdan kamida 35 ECTS va matematika yoki statistikadan 15 ECTS.",
+            "ru": "Не меньше 35 ECTS по экономике и 15 ECTS по математике или статистике."
+          },
+          "source": "ieb",
+          "quote": "your degree should include at least 35 ECTS credits in economics … and at least 15 ECTS credits in mathematics"
+        },
+        {
+          "kind": "interview",
+          "note": {
+            "en": "An aptitude test: a written exam and an interview. You are invited if your papers are judged well; it can be done by video.",
+            "uz": "Layoqat sinovi: yozma imtihon va suhbat. Hujjatlaringiz ijobiy baholansa, chaqirilasiz; video orqali topshirsa bo'ladi.",
+            "ru": "Проверка пригодности: письменный экзамен и собеседование. Зовут, если документы оценили хорошо; можно по видео."
+          },
+          "source": "ieb",
+          "quote": "you will be invited for an aptitude test consisting of a written exam and an interview. The test can be taken in person or via a video conference."
+        },
+        {
+          "kind": "other",
+          "mandatory": false,
+          "note": {
+            "en": "German at level A1 by the end of the first year. It is not needed when you apply; the university gives a free course.",
+            "uz": "Birinchi yil oxirigacha nemis tili A1. Ariza paytida kerak emas; universitetda bepul kurs bor.",
+            "ru": "Немецкий A1 к концу первого года. При подаче не нужен; в университете есть бесплатный курс."
+          },
+          "source": "ieb",
+          "quote": "by the end of the first year, you have to be able to present a German language certificate at level A1 CEFR (beginner's level)."
+        }
+      ],
+      "language_routes": [
+        {
+          "kind": "certificate",
+          "test": "ielts",
+          "min_total": 6,
+          "note": {
+            "en": "The certificate may be at most two years old when you apply.",
+            "uz": "Sertifikat ariza paytida ikki yildan eski bo'lmasligi kerak.",
+            "ru": "При подаче сертификату должно быть не больше двух лет."
+          },
+          "source": "english",
+          "quote": "IELTS … 6,0 - 6,5"
+        },
+        {
+          "kind": "certificate",
+          "test": "toefl",
+          "min_total": 72,
+          "note": {
+            "en": "The certificate may be at most two years old when you apply.",
+            "uz": "Sertifikat ariza paytida ikki yildan eski bo'lmasligi kerak.",
+            "ru": "При подаче сертификату должно быть не больше двух лет."
+          },
+          "source": "english",
+          "quote": "TOEFL iBT … 72-94 points"
+        },
+        {
+          "kind": "certificate",
+          "test": "toefl6",
+          "min_total": 4,
+          "note": {
+            "en": "The certificate may be at most two years old when you apply.",
+            "uz": "Sertifikat ariza paytida ikki yildan eski bo'lmasligi kerak.",
+            "ru": "При подаче сертификату должно быть не больше двух лет."
+          },
+          "source": "english",
+          "quote": "TOEFL iBT … 4,0 - 4,5 points"
+        },
+        {
+          "kind": "certificate",
+          "test": "pte",
+          "min_total": 59,
+          "note": {
+            "en": "The certificate may be at most two years old when you apply.",
+            "uz": "Sertifikat ariza paytida ikki yildan eski bo'lmasligi kerak.",
+            "ru": "При подаче сертификату должно быть не больше двух лет."
+          },
+          "source": "english",
+          "quote": "Pearson PTE Academic … 59-75 points"
+        },
+        {
+          "kind": "certificate",
+          "test": "cefr_en",
+          "min_total": 4,
+          "note": {
+            "en": "Cambridge First (FCE) with grade A, B or C, at most two years old.",
+            "uz": "Cambridge First (FCE), A, B yoki C bahosi bilan, ikki yildan eski emas.",
+            "ru": "Cambridge First (FCE) с оценкой A, B или C, не старше двух лет."
+          },
+          "source": "english",
+          "quote": "Cambridge ESOL … FCE (A-C) … B2"
+        },
+        {
+          "kind": "moi",
+          "language": "en",
+          "source": "english",
+          "quote": "You have completed your first higher education degree entirely in English. This is recognised as proof of English proficiency if it is explicitly noted in your transcripts by your higher education institution or officially confirmed."
+        }
+      ],
+      "tuition_fees": [
+        {
+          "kind": "tuition",
+          "amount_min": 0,
+          "currency": "EUR",
+          "per": "semester",
+          "source": "ai-faq",
+          "quote": "The University of Passau does not charge tuition fees."
+        },
+        {
+          "kind": "other",
+          "amount_min": 134,
+          "currency": "EUR",
+          "per": "semester",
+          "year": 2027,
+          "note": {
+            "en": "Semester fee, paid by everybody, with the bus pass in it. The one for winter 2027/28 is not published yet.",
+            "uz": "Semestr badali, hamma to'laydi, avtobus chiptasi ichida. 2027/28 qishki semestrniki hali e'lon qilinmagan.",
+            "ru": "Семестровый взнос, его платят все, проездной на автобус включён. На зиму 2027/28 пока не опубликован."
+          },
+          "source": "fee",
+          "quote": "For summer semester 2027, the fee is € 134. Of this, € 87 go to the Student Services Association … The remaining € 47 pay for the semester bus pass"
+        },
+        {
+          "kind": "application",
+          "amount_min": 75,
+          "currency": "EUR",
+          "per": "once",
+          "note": {
+            "en": "Paid to uni-assist. The money, too, has to arrive before the closing day.",
+            "uz": "uni-assistga to'lanadi. Pul ham yopilish kunigacha yetib borishi kerak.",
+            "ru": "Платится в uni-assist. Деньги тоже должны прийти до дня закрытия."
+          },
+          "source": "intlapply",
+          "quote": "Uni-assist charges 75 euros to process your application to one university, and 30 euros for each additional university you apply to."
+        }
+      ],
+      "scholarships": [
+        {
+          "name": {
+            "en": "Deutschlandstipendium",
+            "uz": "Deutschlandstipendium",
+            "ru": "Deutschlandstipendium"
+          },
+          "covers": "part",
+          "note": {
+            "en": "Not for the first semester: scholarships of the university are given only after the studies have begun. The sum is not named here.",
+            "uz": "Birinchi semestrga emas: universitet stipendiyalari faqat o'qish boshlangandan keyin beriladi. Miqdori bu yerda aytilmagan.",
+            "ru": "Не на первый семестр: стипендии вуза дают только после начала учёбы. Сумма здесь не названа."
+          },
+          "source": "schol",
+          "quote": "scholarships (particularly scholarships which are granted by the University of Passau) are not awarded before the start of the period of study. … International students who are socially engaged and have excellent grades can also apply for the Deutschlandstipendium."
+        },
+        {
+          "name": {
+            "en": "One-off grant for international students in need",
+            "uz": "Muhtoj xalqaro talabalarga bir martalik yordam",
+            "ru": "Разовая помощь нуждающимся иностранным студентам"
+          },
+          "covers": "part",
+          "note": {
+            "en": "A single payment for students in need, after two full semesters in Passau.",
+            "uz": "Muhtoj talabalarga bir martalik yordam, Passauda ikki to'liq semestrdan keyin.",
+            "ru": "Разовая помощь нуждающимся студентам после двух полных семестров в Пассау."
+          },
+          "source": "schol",
+          "quote": "may apply for a one-off grant under the 'Promotion of Internationalisation' programme. You must have studied at the University of Passau for at least two full semesters"
+        }
+      ],
+      "required_documents": [
+        {
+          "type": "school_diploma",
+          "translate": [
+            "en",
+            "de"
+          ],
+          "note": {
+            "en": "The school certificate. It is asked for a master's too.",
+            "uz": "Maktab attestati. Magistraturaga ham so'raladi.",
+            "ru": "Школьный аттестат. Его просят и для магистратуры."
+          },
+          "source": "intlapply",
+          "quote": "your university entrance qualification, together with a certified English or German translation, if needed"
+        },
+        {
+          "type": "uni_transcript",
+          "translate": [
+            "en",
+            "de"
+          ],
+          "note": {
+            "en": "The marks of your university studies, with the diploma if you have it.",
+            "uz": "Universitetdagi baholaringiz, diplom bo'lsa u bilan birga.",
+            "ru": "Оценки за учёбу в вузе, вместе с дипломом, если он есть."
+          },
+          "source": "intlapply",
+          "quote": "transcripts of your studies and any certificates acquired showing your marks/grades/results, if you have perviously been enrolled on any degree programme (even if you did not complete it)"
+        },
+        {
+          "type": "passport",
+          "note": {
+            "en": "Black out the passport number; name, nationality and birth date must stay readable.",
+            "uz": "Pasport raqamini yopib qo'ying; ism, fuqarolik va tug'ilgan sana o'qilishi kerak.",
+            "ru": "Закройте номер паспорта; имя, гражданство и дата рождения должны читаться."
+          },
+          "source": "intlapply",
+          "quote": "A scan of the identity page of your passport."
+        },
+        {
+          "type": "cv",
+          "source": "intlapply",
+          "quote": "A chronological curriculum vitae"
+        },
+        {
+          "type": "language_cert",
+          "note": {
+            "en": "English at level B2.",
+            "uz": "Ingliz tili B2 darajasida.",
+            "ru": "Английский на уровне B2."
+          },
+          "source": "english",
+          "quote": "an official language certificate that is no more than two years old at the time of application"
+        },
+        {
+          "type": "other",
+          "said": false,
+          "source": "ieb",
+          "note": {
+            "en": "uni-assist has rules of its own for certificates and translations from Uzbekistan. Read them on www.uni-assist.de before you order translations.",
+            "uz": "O'zbekistonda berilgan hujjat va tarjimalar uchun uni-assistning o'z qoidalari bor. Tarjima buyurtma qilishdan oldin ularni www.uni-assist.de saytida o'qing.",
+            "ru": "У uni-assist свои правила для документов и переводов из Узбекистана. Прочитайте их на www.uni-assist.de до заказа переводов."
+          }
+        }
+      ]
+    },
+    {
+      "code": "master-governance",
+      "level": "master",
+      "name": {
+        "en": "Master's in Governance and Public Policy, in English",
+        "uz": "Davlat boshqaruvi va siyosat magistraturasi, ingliz tilida",
+        "ru": "Магистратура «Государственное управление и политика» на английском"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "social",
+        "law"
+      ],
+      "majors": [
+        "Governance and Public Policy"
+      ],
+      "months": 24,
+      "method": "national",
+      "apply_url": "https://www.uni-passau.de/en/apply/apply-with-intl-qualifications",
+      "source": "govern",
+      "quote": "This degree programme can be completed entirely in English",
+      "intakes": [
+        {
+          "term": "2027-10",
+          "opens": "2027-04-01",
+          "closes": "2027-06-30",
+          "docs_by": "2027-06-30",
+          "note": {
+            "en": "The application goes to uni-assist, not to the university. Your complete papers and the fee must be there by the closing day; no hour is named.",
+            "uz": "Ariza universitetga emas, uni-assistga beriladi. To'liq hujjatlar va to'lov yopilish kunigacha yetib borishi kerak; soati aytilmagan.",
+            "ru": "Заявку подают в uni-assist, а не в университет. Полный комплект и оплата должны быть там ко дню закрытия; час не назван."
+          },
+          "source": "govern",
+          "quote": "1 April - 30 June (applications via uni-assist e.V.)"
+        }
+      ],
+      "admission_requirements": [
+        {
+          "kind": "education",
+          "need": "bachelor",
+          "expected": true,
+          "source": "govern",
+          "quote": "you need an undergraduate university degree in one or more social sciences or in economics or a law degree. … You can begin your studies before obtaining your first university degree if you have earned at least 140 ECTS credits",
+          "note": {
+            "en": "Without the diploma you can apply with your marks so far. By the start of the first semester you need 140 ECTS with 2.5 or better; the diploma follows within the first year.",
+            "uz": "Diplomsiz hozirgacha olgan baholaringiz bilan ariza bersa bo'ladi. Birinchi semestr boshigacha 140 ECTS va 2,5 yoki undan yaxshi baho kerak; diplom birinchi yil ichida topshiriladi.",
+            "ru": "Без диплома можно подать с оценками на сегодня. К началу первого семестра нужно 140 ECTS и оценка 2,5 или лучше; диплом сдают в течение первого года."
+          }
+        },
+        {
+          "kind": "other",
+          "note": {
+            "en": "60 ECTS of social sciences, economics or law, and 10 ECTS of research methods such as statistics.",
+            "uz": "Ijtimoiy fanlar, iqtisodiyot yoki huquqdan 60 ECTS va statistika kabi tadqiqot usullaridan 10 ECTS.",
+            "ru": "60 ECTS по общественным наукам, экономике или праву и 10 ECTS по методам исследования, например статистике."
+          },
+          "source": "govern",
+          "quote": "60 ECTS credits’ worth of modules in the social sciences and/or economics and/or law … social and/or economic research modules (i.e. mathematics, statistics or empirical social research or similar) in the amount of 10 ECTS credits"
+        },
+        {
+          "kind": "other",
+          "note": {
+            "en": "A final grade of 2.5 or better on the German scale (1 is the best), or a place among the best 70% of your year. The university converts your grade.",
+            "uz": "Nemis shkalasida 2.5 yoki undan yaxshi yakuniy baho (1 eng yaxshisi) yoki kursingizning eng yaxshi 70 foizi ichida bo'lish. Bahoni universitet o'girib hisoblaydi.",
+            "ru": "Итоговая оценка 2.5 или лучше по немецкой шкале (1 – лучшая) или место среди лучших 70% выпуска. Оценку пересчитывает университет."
+          },
+          "source": "govern",
+          "quote": "The final grade for your degree must be 2.5 (or better) according to the German grading system. … stating that you were among the best 70% of your cohort"
+        },
+        {
+          "kind": "other",
+          "mandatory": false,
+          "note": {
+            "en": "German at level A1 by the end of the first year. It is not needed when you apply; the university gives a free course.",
+            "uz": "Birinchi yil oxirigacha nemis tili A1. Ariza paytida kerak emas; universitetda bepul kurs bor.",
+            "ru": "Немецкий A1 к концу первого года. При подаче не нужен; в университете есть бесплатный курс."
+          },
+          "source": "govern",
+          "quote": "by the end of the first year, you have to be able to present a German language certificate at level A1 CEFR (beginner's level)."
+        }
+      ],
+      "language_routes": [
+        {
+          "kind": "certificate",
+          "test": "ielts",
+          "min_total": 6,
+          "note": {
+            "en": "The certificate may be at most two years old when you apply.",
+            "uz": "Sertifikat ariza paytida ikki yildan eski bo'lmasligi kerak.",
+            "ru": "При подаче сертификату должно быть не больше двух лет."
+          },
+          "source": "english",
+          "quote": "IELTS … 6,0 - 6,5"
+        },
+        {
+          "kind": "certificate",
+          "test": "toefl",
+          "min_total": 72,
+          "note": {
+            "en": "The certificate may be at most two years old when you apply.",
+            "uz": "Sertifikat ariza paytida ikki yildan eski bo'lmasligi kerak.",
+            "ru": "При подаче сертификату должно быть не больше двух лет."
+          },
+          "source": "english",
+          "quote": "TOEFL iBT … 72-94 points"
+        },
+        {
+          "kind": "certificate",
+          "test": "toefl6",
+          "min_total": 4,
+          "note": {
+            "en": "The certificate may be at most two years old when you apply.",
+            "uz": "Sertifikat ariza paytida ikki yildan eski bo'lmasligi kerak.",
+            "ru": "При подаче сертификату должно быть не больше двух лет."
+          },
+          "source": "english",
+          "quote": "TOEFL iBT … 4,0 - 4,5 points"
+        },
+        {
+          "kind": "certificate",
+          "test": "pte",
+          "min_total": 59,
+          "note": {
+            "en": "The certificate may be at most two years old when you apply.",
+            "uz": "Sertifikat ariza paytida ikki yildan eski bo'lmasligi kerak.",
+            "ru": "При подаче сертификату должно быть не больше двух лет."
+          },
+          "source": "english",
+          "quote": "Pearson PTE Academic … 59-75 points"
+        },
+        {
+          "kind": "certificate",
+          "test": "cefr_en",
+          "min_total": 4,
+          "note": {
+            "en": "Cambridge First (FCE) with grade A, B or C, at most two years old.",
+            "uz": "Cambridge First (FCE), A, B yoki C bahosi bilan, ikki yildan eski emas.",
+            "ru": "Cambridge First (FCE) с оценкой A, B или C, не старше двух лет."
+          },
+          "source": "english",
+          "quote": "Cambridge ESOL … FCE (A-C) … B2"
+        },
+        {
+          "kind": "moi",
+          "language": "en",
+          "source": "english",
+          "quote": "You have completed your first higher education degree entirely in English. This is recognised as proof of English proficiency if it is explicitly noted in your transcripts by your higher education institution or officially confirmed."
+        }
+      ],
+      "tuition_fees": [
+        {
+          "kind": "tuition",
+          "amount_min": 0,
+          "currency": "EUR",
+          "per": "semester",
+          "source": "ai-faq",
+          "quote": "The University of Passau does not charge tuition fees."
+        },
+        {
+          "kind": "other",
+          "amount_min": 134,
+          "currency": "EUR",
+          "per": "semester",
+          "year": 2027,
+          "note": {
+            "en": "Semester fee, paid by everybody, with the bus pass in it. The one for winter 2027/28 is not published yet.",
+            "uz": "Semestr badali, hamma to'laydi, avtobus chiptasi ichida. 2027/28 qishki semestrniki hali e'lon qilinmagan.",
+            "ru": "Семестровый взнос, его платят все, проездной на автобус включён. На зиму 2027/28 пока не опубликован."
+          },
+          "source": "fee",
+          "quote": "For summer semester 2027, the fee is € 134. Of this, € 87 go to the Student Services Association … The remaining € 47 pay for the semester bus pass"
+        },
+        {
+          "kind": "application",
+          "amount_min": 75,
+          "currency": "EUR",
+          "per": "once",
+          "note": {
+            "en": "Paid to uni-assist. The money, too, has to arrive before the closing day.",
+            "uz": "uni-assistga to'lanadi. Pul ham yopilish kunigacha yetib borishi kerak.",
+            "ru": "Платится в uni-assist. Деньги тоже должны прийти до дня закрытия."
+          },
+          "source": "intlapply",
+          "quote": "Uni-assist charges 75 euros to process your application to one university, and 30 euros for each additional university you apply to."
+        }
+      ],
+      "scholarships": [
+        {
+          "name": {
+            "en": "DAAD scholarship Public Policy and Good Governance",
+            "uz": "DAADning Public Policy and Good Governance stipendiyasi",
+            "ru": "Стипендия DAAD Public Policy and Good Governance"
+          },
+          "note": {
+            "en": "Up to ten full scholarships a year for the whole two years, for graduates from developing and emerging countries. This page does not list the countries, the days or the sum.",
+            "uz": "Yiliga o'ntagacha to'liq stipendiya, butun ikki yilga, rivojlanayotgan davlatlar bitiruvchilari uchun. Davlatlar, muddat va summa bu sahifada aytilmagan.",
+            "ru": "До десяти полных стипендий в год на все два года, для выпускников из развивающихся стран. Стран, сроков и суммы эта страница не называет."
+          },
+          "source": "govern",
+          "quote": "For graduates from developing and emerging countries, the DAAD grants up to ten full Helmut-Schmidt-Programme scholarships per year to cover the whole two-year programme in Passau."
+        },
+        {
+          "name": {
+            "en": "Deutschlandstipendium",
+            "uz": "Deutschlandstipendium",
+            "ru": "Deutschlandstipendium"
+          },
+          "covers": "part",
+          "note": {
+            "en": "Not for the first semester: scholarships of the university are given only after the studies have begun. The sum is not named here.",
+            "uz": "Birinchi semestrga emas: universitet stipendiyalari faqat o'qish boshlangandan keyin beriladi. Miqdori bu yerda aytilmagan.",
+            "ru": "Не на первый семестр: стипендии вуза дают только после начала учёбы. Сумма здесь не названа."
+          },
+          "source": "schol",
+          "quote": "scholarships (particularly scholarships which are granted by the University of Passau) are not awarded before the start of the period of study. … International students who are socially engaged and have excellent grades can also apply for the Deutschlandstipendium."
+        },
+        {
+          "name": {
+            "en": "One-off grant for international students in need",
+            "uz": "Muhtoj xalqaro talabalarga bir martalik yordam",
+            "ru": "Разовая помощь нуждающимся иностранным студентам"
+          },
+          "covers": "part",
+          "note": {
+            "en": "A single payment for students in need, after two full semesters in Passau.",
+            "uz": "Muhtoj talabalarga bir martalik yordam, Passauda ikki to'liq semestrdan keyin.",
+            "ru": "Разовая помощь нуждающимся студентам после двух полных семестров в Пассау."
+          },
+          "source": "schol",
+          "quote": "may apply for a one-off grant under the 'Promotion of Internationalisation' programme. You must have studied at the University of Passau for at least two full semesters"
+        }
+      ],
+      "required_documents": [
+        {
+          "type": "school_diploma",
+          "translate": [
+            "en",
+            "de"
+          ],
+          "note": {
+            "en": "The school certificate. It is asked for a master's too.",
+            "uz": "Maktab attestati. Magistraturaga ham so'raladi.",
+            "ru": "Школьный аттестат. Его просят и для магистратуры."
+          },
+          "source": "intlapply",
+          "quote": "your university entrance qualification, together with a certified English or German translation, if needed"
+        },
+        {
+          "type": "uni_transcript",
+          "translate": [
+            "en",
+            "de"
+          ],
+          "note": {
+            "en": "The marks of your university studies, with the diploma if you have it.",
+            "uz": "Universitetdagi baholaringiz, diplom bo'lsa u bilan birga.",
+            "ru": "Оценки за учёбу в вузе, вместе с дипломом, если он есть."
+          },
+          "source": "intlapply",
+          "quote": "transcripts of your studies and any certificates acquired showing your marks/grades/results, if you have perviously been enrolled on any degree programme (even if you did not complete it)"
+        },
+        {
+          "type": "passport",
+          "note": {
+            "en": "Black out the passport number; name, nationality and birth date must stay readable.",
+            "uz": "Pasport raqamini yopib qo'ying; ism, fuqarolik va tug'ilgan sana o'qilishi kerak.",
+            "ru": "Закройте номер паспорта; имя, гражданство и дата рождения должны читаться."
+          },
+          "source": "intlapply",
+          "quote": "A scan of the identity page of your passport."
+        },
+        {
+          "type": "cv",
+          "source": "intlapply",
+          "quote": "A chronological curriculum vitae"
+        },
+        {
+          "type": "language_cert",
+          "note": {
+            "en": "English at level B2.",
+            "uz": "Ingliz tili B2 darajasida.",
+            "ru": "Английский на уровне B2."
+          },
+          "source": "english",
+          "quote": "an official language certificate that is no more than two years old at the time of application"
+        },
+        {
+          "type": "other",
+          "said": false,
+          "source": "govern",
+          "note": {
+            "en": "uni-assist has rules of its own for certificates and translations from Uzbekistan. Read them on www.uni-assist.de before you order translations.",
+            "uz": "O'zbekistonda berilgan hujjat va tarjimalar uchun uni-assistning o'z qoidalari bor. Tarjima buyurtma qilishdan oldin ularni www.uni-assist.de saytida o'qing.",
+            "ru": "У uni-assist свои правила для документов и переводов из Узбекистана. Прочитайте их на www.uni-assist.de до заказа переводов."
+          }
+        }
+      ]
+    },
+    {
+      "code": "master-development",
+      "level": "master",
+      "name": {
+        "en": "Master's in Development Studies, in English",
+        "uz": "Rivojlanish tadqiqotlari magistraturasi, ingliz tilida",
+        "ru": "Магистратура «Исследования развития» на английском"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "social",
+        "business"
+      ],
+      "majors": [
+        "Development Studies"
+      ],
+      "months": 24,
+      "method": "national",
+      "apply_url": "https://www.uni-passau.de/en/apply/apply-with-intl-qualifications",
+      "source": "devstudies",
+      "quote": "This degree programme can be completed entirely in English.",
+      "intakes": [
+        {
+          "term": "2027-10",
+          "opens": "2027-04-01",
+          "closes": "2027-05-31",
+          "docs_by": "2027-05-31",
+          "note": {
+            "en": "The application goes to uni-assist, not to the university. Your complete papers and the fee must be there by the closing day; no hour is named.",
+            "uz": "Ariza universitetga emas, uni-assistga beriladi. To'liq hujjatlar va to'lov yopilish kunigacha yetib borishi kerak; soati aytilmagan.",
+            "ru": "Заявку подают в uni-assist, а не в университет. Полный комплект и оплата должны быть там ко дню закрытия; час не назван."
+          },
+          "source": "devstudies",
+          "quote": "1 April - 31 May (applications via uni-assist e.V.)"
+        }
+      ],
+      "admission_requirements": [
+        {
+          "kind": "education",
+          "need": "bachelor",
+          "expected": true,
+          "source": "devstudies",
+          "quote": "You must have a first university degree in a social science or economics. … You can begin your studies before obtaining your first university degree if you have earned at least 140 ECTS credits",
+          "note": {
+            "en": "Without the diploma you can apply with your marks so far. By the start of the first semester you need 140 ECTS with 2.5 or better; the diploma follows within the first year.",
+            "uz": "Diplomsiz hozirgacha olgan baholaringiz bilan ariza bersa bo'ladi. Birinchi semestr boshigacha 140 ECTS va 2,5 yoki undan yaxshi baho kerak; diplom birinchi yil ichida topshiriladi.",
+            "ru": "Без диплома можно подать с оценками на сегодня. К началу первого семестра нужно 140 ECTS и оценка 2,5 или лучше; диплом сдают в течение первого года."
+          }
+        },
+        {
+          "kind": "other",
+          "note": {
+            "en": "60 ECTS of social sciences or economics, of them 10 in empirical research methods. A general course on methods does not count.",
+            "uz": "Ijtimoiy fanlar yoki iqtisodiyotdan 60 ECTS, shundan 10 tasi empirik tadqiqot usullaridan. Umumiy usullar kursi hisoblanmaydi.",
+            "ru": "60 ECTS по общественным наукам или экономике, из них 10 по эмпирическим методам. Общий курс методологии не засчитывают."
+          },
+          "source": "devstudies",
+          "quote": "a minimum of 60 ECTS credits were attained in one or several of these disciplines: anthropology, demography, empirical social or human geography, sociology, political science, administrative science or economics. … 10 ECTS credits must come from empirical research methods"
+        },
+        {
+          "kind": "other",
+          "note": {
+            "en": "A final grade of 2.5 or better on the German scale (1 is the best), or a place among the best 50% of your year. The university converts your grade.",
+            "uz": "Nemis shkalasida 2.5 yoki undan yaxshi yakuniy baho (1 eng yaxshisi) yoki kursingizning eng yaxshi 50 foizi ichida bo'lish. Bahoni universitet o'girib hisoblaydi.",
+            "ru": "Итоговая оценка 2.5 или лучше по немецкой шкале (1 – лучшая) или место среди лучших 50% выпуска. Оценку пересчитывает университет."
+          },
+          "source": "devstudies",
+          "quote": "equivalent to 2.5 or better according to the German grading scale or ranked among the best 50% of your cohort"
+        },
+        {
+          "kind": "other",
+          "mandatory": false,
+          "note": {
+            "en": "German at level A1 by the end of the first year. It is not needed when you apply; the university gives a free course.",
+            "uz": "Birinchi yil oxirigacha nemis tili A1. Ariza paytida kerak emas; universitetda bepul kurs bor.",
+            "ru": "Немецкий A1 к концу первого года. При подаче не нужен; в университете есть бесплатный курс."
+          },
+          "source": "devstudies",
+          "quote": "by the end of the first year, you have to be able to present a German language certificate at level A1 CEFR (beginner's level)."
+        }
+      ],
+      "language_routes": [
+        {
+          "kind": "certificate",
+          "test": "ielts",
+          "min_total": 6,
+          "note": {
+            "en": "The certificate may be at most two years old when you apply.",
+            "uz": "Sertifikat ariza paytida ikki yildan eski bo'lmasligi kerak.",
+            "ru": "При подаче сертификату должно быть не больше двух лет."
+          },
+          "source": "english",
+          "quote": "IELTS … 6,0 - 6,5"
+        },
+        {
+          "kind": "certificate",
+          "test": "toefl",
+          "min_total": 72,
+          "note": {
+            "en": "The certificate may be at most two years old when you apply.",
+            "uz": "Sertifikat ariza paytida ikki yildan eski bo'lmasligi kerak.",
+            "ru": "При подаче сертификату должно быть не больше двух лет."
+          },
+          "source": "english",
+          "quote": "TOEFL iBT … 72-94 points"
+        },
+        {
+          "kind": "certificate",
+          "test": "toefl6",
+          "min_total": 4,
+          "note": {
+            "en": "The certificate may be at most two years old when you apply.",
+            "uz": "Sertifikat ariza paytida ikki yildan eski bo'lmasligi kerak.",
+            "ru": "При подаче сертификату должно быть не больше двух лет."
+          },
+          "source": "english",
+          "quote": "TOEFL iBT … 4,0 - 4,5 points"
+        },
+        {
+          "kind": "certificate",
+          "test": "pte",
+          "min_total": 59,
+          "note": {
+            "en": "The certificate may be at most two years old when you apply.",
+            "uz": "Sertifikat ariza paytida ikki yildan eski bo'lmasligi kerak.",
+            "ru": "При подаче сертификату должно быть не больше двух лет."
+          },
+          "source": "english",
+          "quote": "Pearson PTE Academic … 59-75 points"
+        },
+        {
+          "kind": "certificate",
+          "test": "cefr_en",
+          "min_total": 4,
+          "note": {
+            "en": "Cambridge First (FCE) with grade A, B or C, at most two years old.",
+            "uz": "Cambridge First (FCE), A, B yoki C bahosi bilan, ikki yildan eski emas.",
+            "ru": "Cambridge First (FCE) с оценкой A, B или C, не старше двух лет."
+          },
+          "source": "english",
+          "quote": "Cambridge ESOL … FCE (A-C) … B2"
+        },
+        {
+          "kind": "moi",
+          "language": "en",
+          "source": "english",
+          "quote": "You have completed your first higher education degree entirely in English. This is recognised as proof of English proficiency if it is explicitly noted in your transcripts by your higher education institution or officially confirmed."
+        }
+      ],
+      "tuition_fees": [
+        {
+          "kind": "tuition",
+          "amount_min": 0,
+          "currency": "EUR",
+          "per": "semester",
+          "source": "ai-faq",
+          "quote": "The University of Passau does not charge tuition fees."
+        },
+        {
+          "kind": "other",
+          "amount_min": 134,
+          "currency": "EUR",
+          "per": "semester",
+          "year": 2027,
+          "note": {
+            "en": "Semester fee, paid by everybody, with the bus pass in it. The one for winter 2027/28 is not published yet.",
+            "uz": "Semestr badali, hamma to'laydi, avtobus chiptasi ichida. 2027/28 qishki semestrniki hali e'lon qilinmagan.",
+            "ru": "Семестровый взнос, его платят все, проездной на автобус включён. На зиму 2027/28 пока не опубликован."
+          },
+          "source": "fee",
+          "quote": "For summer semester 2027, the fee is € 134. Of this, € 87 go to the Student Services Association … The remaining € 47 pay for the semester bus pass"
+        },
+        {
+          "kind": "application",
+          "amount_min": 75,
+          "currency": "EUR",
+          "per": "once",
+          "note": {
+            "en": "Paid to uni-assist. The money, too, has to arrive before the closing day.",
+            "uz": "uni-assistga to'lanadi. Pul ham yopilish kunigacha yetib borishi kerak.",
+            "ru": "Платится в uni-assist. Деньги тоже должны прийти до дня закрытия."
+          },
+          "source": "intlapply",
+          "quote": "Uni-assist charges 75 euros to process your application to one university, and 30 euros for each additional university you apply to."
+        }
+      ],
+      "scholarships": [
+        {
+          "name": {
+            "en": "DAAD scholarship Public Policy and Good Governance",
+            "uz": "DAADning Public Policy and Good Governance stipendiyasi",
+            "ru": "Стипендия DAAD Public Policy and Good Governance"
+          },
+          "note": {
+            "en": "Up to ten full scholarships a year for the whole two years, for graduates from developing and emerging countries. This page does not list the countries, the days or the sum.",
+            "uz": "Yiliga o'ntagacha to'liq stipendiya, butun ikki yilga, rivojlanayotgan davlatlar bitiruvchilari uchun. Davlatlar, muddat va summa bu sahifada aytilmagan.",
+            "ru": "До десяти полных стипендий в год на все два года, для выпускников из развивающихся стран. Стран, сроков и суммы эта страница не называет."
+          },
+          "source": "devstudies",
+          "quote": "For graduates from developing and emerging countries, the DAAD grants up to ten full scholarships per year to cover the whole two-year programme in Passau."
+        },
+        {
+          "name": {
+            "en": "Deutschlandstipendium",
+            "uz": "Deutschlandstipendium",
+            "ru": "Deutschlandstipendium"
+          },
+          "covers": "part",
+          "note": {
+            "en": "Not for the first semester: scholarships of the university are given only after the studies have begun. The sum is not named here.",
+            "uz": "Birinchi semestrga emas: universitet stipendiyalari faqat o'qish boshlangandan keyin beriladi. Miqdori bu yerda aytilmagan.",
+            "ru": "Не на первый семестр: стипендии вуза дают только после начала учёбы. Сумма здесь не названа."
+          },
+          "source": "schol",
+          "quote": "scholarships (particularly scholarships which are granted by the University of Passau) are not awarded before the start of the period of study. … International students who are socially engaged and have excellent grades can also apply for the Deutschlandstipendium."
+        },
+        {
+          "name": {
+            "en": "One-off grant for international students in need",
+            "uz": "Muhtoj xalqaro talabalarga bir martalik yordam",
+            "ru": "Разовая помощь нуждающимся иностранным студентам"
+          },
+          "covers": "part",
+          "note": {
+            "en": "A single payment for students in need, after two full semesters in Passau.",
+            "uz": "Muhtoj talabalarga bir martalik yordam, Passauda ikki to'liq semestrdan keyin.",
+            "ru": "Разовая помощь нуждающимся студентам после двух полных семестров в Пассау."
+          },
+          "source": "schol",
+          "quote": "may apply for a one-off grant under the 'Promotion of Internationalisation' programme. You must have studied at the University of Passau for at least two full semesters"
+        }
+      ],
+      "required_documents": [
+        {
+          "type": "school_diploma",
+          "translate": [
+            "en",
+            "de"
+          ],
+          "note": {
+            "en": "The school certificate. It is asked for a master's too.",
+            "uz": "Maktab attestati. Magistraturaga ham so'raladi.",
+            "ru": "Школьный аттестат. Его просят и для магистратуры."
+          },
+          "source": "intlapply",
+          "quote": "your university entrance qualification, together with a certified English or German translation, if needed"
+        },
+        {
+          "type": "uni_transcript",
+          "translate": [
+            "en",
+            "de"
+          ],
+          "note": {
+            "en": "The marks of your university studies, with the diploma if you have it.",
+            "uz": "Universitetdagi baholaringiz, diplom bo'lsa u bilan birga.",
+            "ru": "Оценки за учёбу в вузе, вместе с дипломом, если он есть."
+          },
+          "source": "intlapply",
+          "quote": "transcripts of your studies and any certificates acquired showing your marks/grades/results, if you have perviously been enrolled on any degree programme (even if you did not complete it)"
+        },
+        {
+          "type": "passport",
+          "note": {
+            "en": "Black out the passport number; name, nationality and birth date must stay readable.",
+            "uz": "Pasport raqamini yopib qo'ying; ism, fuqarolik va tug'ilgan sana o'qilishi kerak.",
+            "ru": "Закройте номер паспорта; имя, гражданство и дата рождения должны читаться."
+          },
+          "source": "intlapply",
+          "quote": "A scan of the identity page of your passport."
+        },
+        {
+          "type": "cv",
+          "source": "intlapply",
+          "quote": "A chronological curriculum vitae"
+        },
+        {
+          "type": "language_cert",
+          "note": {
+            "en": "English at level B2.",
+            "uz": "Ingliz tili B2 darajasida.",
+            "ru": "Английский на уровне B2."
+          },
+          "source": "english",
+          "quote": "an official language certificate that is no more than two years old at the time of application"
+        },
+        {
+          "type": "other",
+          "note": {
+            "en": "A description of the courses you completed, the module catalogue. No motivation or recommendation letter is needed.",
+            "uz": "O'qigan fanlaringiz tavsifi (modullar katalogi). Motivatsiya yoki tavsiya xati kerak emas.",
+            "ru": "Описание пройденных предметов (каталог модулей). Мотивационное и рекомендательное письма не нужны."
+          },
+          "source": "devstudies",
+          "quote": "you should submit a module catalogue with a description of the courses you completed and a curriculum vitae (CV)"
+        },
+        {
+          "type": "other",
+          "said": false,
+          "source": "devstudies",
+          "note": {
+            "en": "uni-assist has rules of its own for certificates and translations from Uzbekistan. Read them on www.uni-assist.de before you order translations.",
+            "uz": "O'zbekistonda berilgan hujjat va tarjimalar uchun uni-assistning o'z qoidalari bor. Tarjima buyurtma qilishdan oldin ularni www.uni-assist.de saytida o'qing.",
+            "ru": "У uni-assist свои правила для документов и переводов из Узбекистана. Прочитайте их на www.uni-assist.de до заказа переводов."
+          }
+        }
+      ]
+    },
+    {
+      "code": "master-education",
+      "level": "master",
+      "name": {
+        "en": "Master's in International Education and Global Learning, in English",
+        "uz": "Xalqaro ta'lim va global o'qitish magistraturasi, ingliz tilida",
+        "ru": "Магистратура «Международное образование» на английском"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "education",
+        "social"
+      ],
+      "majors": [
+        "International Education and Global Learning"
+      ],
+      "months": 12,
+      "method": "national",
+      "apply_url": "https://www.uni-passau.de/en/apply/apply-with-intl-qualifications",
+      "note": {
+        "en": "No German is needed. Studying part-time takes four semesters.",
+        "uz": "Nemis tili kerak emas. Yarim kunlik o'qish to'rt semestr davom etadi.",
+        "ru": "Немецкий не нужен. Заочно-частичная учёба длится четыре семестра."
+      },
+      "source": "iegl",
+      "quote": "2 semesters (full-time) or 4 semesters (part-time) … 60 ECTS credits",
+      "intakes": [
+        {
+          "term": "2027-04",
+          "opens": "2026-11-01",
+          "closes": "2027-01-15",
+          "docs_by": "2027-01-15",
+          "note": {
+            "en": "The application goes to uni-assist, not to the university. Your complete papers and the fee must be there by the closing day; no hour is named. It begins in April only.",
+            "uz": "Ariza universitetga emas, uni-assistga beriladi. To'liq hujjatlar va to'lov yopilish kunigacha yetib borishi kerak; soati aytilmagan. Faqat aprelda boshlanadi.",
+            "ru": "Заявку подают в uni-assist, а не в университет. Полный комплект и оплата должны быть там ко дню закрытия; час не назван. Начинается только в апреле."
+          },
+          "source": "iegl",
+          "quote": "Application period for the summer semester: … 1 November - 15 January (for all applicants)"
+        }
+      ],
+      "admission_requirements": [
+        {
+          "kind": "education",
+          "need": "bachelor",
+          "source": "iegl",
+          "quote": "A first/undergraduate university degree with a minimum final grade of 2.5"
+        },
+        {
+          "kind": "other",
+          "note": {
+            "en": "A final grade of 2.5 or better on the German scale (1 is the best), or a place among the best 50% of your year. The university converts your grade.",
+            "uz": "Nemis shkalasida 2.5 yoki undan yaxshi yakuniy baho (1 eng yaxshisi) yoki kursingizning eng yaxshi 50 foizi ichida bo'lish. Bahoni universitet o'girib hisoblaydi.",
+            "ru": "Итоговая оценка 2.5 или лучше по немецкой шкале (1 – лучшая) или место среди лучших 50% выпуска. Оценку пересчитывает университет."
+          },
+          "source": "iegl",
+          "quote": "minimum final grade of 2.5 … If your final grade does not meet the above criterion, you are still eligible if you can prove that you were among the best 50% of your cohort"
+        },
+        {
+          "kind": "other",
+          "note": {
+            "en": "30 ECTS of education or social sciences in your studies.",
+            "uz": "Pedagogika yoki ijtimoiy fanlardan 30 ECTS.",
+            "ru": "30 ECTS по педагогике или общественным наукам."
+          },
+          "source": "iegl",
+          "quote": "Proof that you have completed modules/courses amounting to 30 ECTS credits in educational or social science subjects."
+        },
+        {
+          "kind": "other",
+          "note": {
+            "en": "International experience: six weeks of practice, work or travel with a purpose, or courses worth 10 ECTS.",
+            "uz": "Xalqaro tajriba: olti haftalik amaliyot, ish yoki o'quv safari yoxud 10 ECTS hajmdagi kurslar.",
+            "ru": "Международный опыт: шесть недель практики, работы или учебных поездок либо курсы на 10 ECTS."
+          },
+          "source": "iegl",
+          "quote": "a cumulative duration of at least six weeks … at least 10 ECTS credits."
+        },
+        {
+          "kind": "other",
+          "note": {
+            "en": "A degree of 240 ECTS, that is four years. With a shorter one you add courses or work in education or social sciences: for 210 ECTS 30 more or six months, for 180 ECTS 60 more or a year.",
+            "uz": "240 ECTS diplom, ya'ni to'rt yil. Kamroq bo'lsa, fan yoki ta'lim va ijtimoiy sohadagi ish qo'shiladi: 210 ECTSga yana 30 yoki olti oy, 180 ECTSga yana 60 yoki bir yil.",
+            "ru": "Диплом на 240 ECTS, то есть четыре года. Если меньше, добавляют курсы или работу в образовании либо социальных науках: к 210 ECTS ещё 30 или полгода, к 180 ECTS ещё 60 или год."
+          },
+          "source": "iegl",
+          "quote": "Option 1: The degree programme carried a total credit load of 240 ECTS credits (equivalent to four years of study). … Option 3: A total of 180 ECTS credits (three years of study). In this case, you must additionally provide proof of: … an additional 60 ECTS credits … or … at least one year of practical experience"
+        }
+      ],
+      "language_routes": [
+        {
+          "kind": "certificate",
+          "test": "ielts",
+          "min_total": 6,
+          "note": {
+            "en": "The certificate may be at most two years old when you apply.",
+            "uz": "Sertifikat ariza paytida ikki yildan eski bo'lmasligi kerak.",
+            "ru": "При подаче сертификату должно быть не больше двух лет."
+          },
+          "source": "english",
+          "quote": "IELTS … 6,0 - 6,5"
+        },
+        {
+          "kind": "certificate",
+          "test": "toefl",
+          "min_total": 72,
+          "note": {
+            "en": "The certificate may be at most two years old when you apply.",
+            "uz": "Sertifikat ariza paytida ikki yildan eski bo'lmasligi kerak.",
+            "ru": "При подаче сертификату должно быть не больше двух лет."
+          },
+          "source": "english",
+          "quote": "TOEFL iBT … 72-94 points"
+        },
+        {
+          "kind": "certificate",
+          "test": "toefl6",
+          "min_total": 4,
+          "note": {
+            "en": "The certificate may be at most two years old when you apply.",
+            "uz": "Sertifikat ariza paytida ikki yildan eski bo'lmasligi kerak.",
+            "ru": "При подаче сертификату должно быть не больше двух лет."
+          },
+          "source": "english",
+          "quote": "TOEFL iBT … 4,0 - 4,5 points"
+        },
+        {
+          "kind": "certificate",
+          "test": "pte",
+          "min_total": 59,
+          "note": {
+            "en": "The certificate may be at most two years old when you apply.",
+            "uz": "Sertifikat ariza paytida ikki yildan eski bo'lmasligi kerak.",
+            "ru": "При подаче сертификату должно быть не больше двух лет."
+          },
+          "source": "english",
+          "quote": "Pearson PTE Academic … 59-75 points"
+        },
+        {
+          "kind": "certificate",
+          "test": "cefr_en",
+          "min_total": 4,
+          "note": {
+            "en": "Cambridge First (FCE) with grade A, B or C, at most two years old.",
+            "uz": "Cambridge First (FCE), A, B yoki C bahosi bilan, ikki yildan eski emas.",
+            "ru": "Cambridge First (FCE) с оценкой A, B или C, не старше двух лет."
+          },
+          "source": "english",
+          "quote": "Cambridge ESOL … FCE (A-C) … B2"
+        },
+        {
+          "kind": "moi",
+          "language": "en",
+          "source": "english",
+          "quote": "You have completed your first higher education degree entirely in English. This is recognised as proof of English proficiency if it is explicitly noted in your transcripts by your higher education institution or officially confirmed."
+        }
+      ],
+      "tuition_fees": [
+        {
+          "kind": "tuition",
+          "amount_min": 0,
+          "currency": "EUR",
+          "per": "semester",
+          "source": "ai-faq",
+          "quote": "The University of Passau does not charge tuition fees."
+        },
+        {
+          "kind": "other",
+          "amount_min": 134,
+          "currency": "EUR",
+          "per": "semester",
+          "year": 2027,
+          "note": {
+            "en": "Semester fee, paid by everybody, with the bus pass in it. The one for winter 2027/28 is not published yet.",
+            "uz": "Semestr badali, hamma to'laydi, avtobus chiptasi ichida. 2027/28 qishki semestrniki hali e'lon qilinmagan.",
+            "ru": "Семестровый взнос, его платят все, проездной на автобус включён. На зиму 2027/28 пока не опубликован."
+          },
+          "source": "fee",
+          "quote": "For summer semester 2027, the fee is € 134. Of this, € 87 go to the Student Services Association … The remaining € 47 pay for the semester bus pass"
+        },
+        {
+          "kind": "application",
+          "amount_min": 75,
+          "currency": "EUR",
+          "per": "once",
+          "note": {
+            "en": "Paid to uni-assist. The money, too, has to arrive before the closing day.",
+            "uz": "uni-assistga to'lanadi. Pul ham yopilish kunigacha yetib borishi kerak.",
+            "ru": "Платится в uni-assist. Деньги тоже должны прийти до дня закрытия."
+          },
+          "source": "intlapply",
+          "quote": "Uni-assist charges 75 euros to process your application to one university, and 30 euros for each additional university you apply to."
+        }
+      ],
+      "scholarships": [
+        {
+          "name": {
+            "en": "Deutschlandstipendium",
+            "uz": "Deutschlandstipendium",
+            "ru": "Deutschlandstipendium"
+          },
+          "covers": "part",
+          "note": {
+            "en": "Not for the first semester: scholarships of the university are given only after the studies have begun. The sum is not named here.",
+            "uz": "Birinchi semestrga emas: universitet stipendiyalari faqat o'qish boshlangandan keyin beriladi. Miqdori bu yerda aytilmagan.",
+            "ru": "Не на первый семестр: стипендии вуза дают только после начала учёбы. Сумма здесь не названа."
+          },
+          "source": "schol",
+          "quote": "scholarships (particularly scholarships which are granted by the University of Passau) are not awarded before the start of the period of study. … International students who are socially engaged and have excellent grades can also apply for the Deutschlandstipendium."
+        },
+        {
+          "name": {
+            "en": "One-off grant for international students in need",
+            "uz": "Muhtoj xalqaro talabalarga bir martalik yordam",
+            "ru": "Разовая помощь нуждающимся иностранным студентам"
+          },
+          "covers": "part",
+          "note": {
+            "en": "A single payment for students in need, after two full semesters in Passau.",
+            "uz": "Muhtoj talabalarga bir martalik yordam, Passauda ikki to'liq semestrdan keyin.",
+            "ru": "Разовая помощь нуждающимся студентам после двух полных семестров в Пассау."
+          },
+          "source": "schol",
+          "quote": "may apply for a one-off grant under the 'Promotion of Internationalisation' programme. You must have studied at the University of Passau for at least two full semesters"
+        }
+      ],
+      "required_documents": [
+        {
+          "type": "school_diploma",
+          "translate": [
+            "en",
+            "de"
+          ],
+          "note": {
+            "en": "The school certificate. It is asked for a master's too.",
+            "uz": "Maktab attestati. Magistraturaga ham so'raladi.",
+            "ru": "Школьный аттестат. Его просят и для магистратуры."
+          },
+          "source": "intlapply",
+          "quote": "your university entrance qualification, together with a certified English or German translation, if needed"
+        },
+        {
+          "type": "uni_transcript",
+          "translate": [
+            "en",
+            "de"
+          ],
+          "note": {
+            "en": "The marks of your university studies, with the diploma if you have it.",
+            "uz": "Universitetdagi baholaringiz, diplom bo'lsa u bilan birga.",
+            "ru": "Оценки за учёбу в вузе, вместе с дипломом, если он есть."
+          },
+          "source": "intlapply",
+          "quote": "transcripts of your studies and any certificates acquired showing your marks/grades/results, if you have perviously been enrolled on any degree programme (even if you did not complete it)"
+        },
+        {
+          "type": "passport",
+          "note": {
+            "en": "Black out the passport number; name, nationality and birth date must stay readable.",
+            "uz": "Pasport raqamini yopib qo'ying; ism, fuqarolik va tug'ilgan sana o'qilishi kerak.",
+            "ru": "Закройте номер паспорта; имя, гражданство и дата рождения должны читаться."
+          },
+          "source": "intlapply",
+          "quote": "A scan of the identity page of your passport."
+        },
+        {
+          "type": "cv",
+          "source": "intlapply",
+          "quote": "A chronological curriculum vitae"
+        },
+        {
+          "type": "language_cert",
+          "note": {
+            "en": "English at level B2.",
+            "uz": "Ingliz tili B2 darajasida.",
+            "ru": "Английский на уровне B2."
+          },
+          "source": "english",
+          "quote": "an official language certificate that is no more than two years old at the time of application"
+        },
+        {
+          "type": "other",
+          "note": {
+            "en": "Proof of your international experience, such as a letter from the employer or a course certificate.",
+            "uz": "Xalqaro tajribangiz tasdig'i, masalan ish joyidan xat yoki kurs guvohnomasi.",
+            "ru": "Подтверждение международного опыта, например письмо работодателя или справка о курсах."
+          },
+          "source": "iegl",
+          "quote": "which must have had a cumulative duration of at least six weeks"
+        },
+        {
+          "type": "other",
+          "said": false,
+          "source": "iegl",
+          "note": {
+            "en": "uni-assist has rules of its own for certificates and translations from Uzbekistan. Read them on www.uni-assist.de before you order translations.",
+            "uz": "O'zbekistonda berilgan hujjat va tarjimalar uchun uni-assistning o'z qoidalari bor. Tarjima buyurtma qilishdan oldin ularni www.uni-assist.de saytida o'qing.",
+            "ru": "У uni-assist свои правила для документов и переводов из Узбекистана. Прочитайте их на www.uni-assist.de до заказа переводов."
+          }
+        }
+      ]
+    },
+    {
+      "code": "phd",
+      "level": "phd",
+      "name": {
+        "en": "Doctorate",
+        "uz": "Doktorantura",
+        "ru": "Докторантура"
+      },
+      "teach": [
+        "en",
+        "de"
+      ],
+      "fields": [
+        "humanities",
+        "business",
+        "law",
+        "it",
+        "social"
+      ],
+      "method": "",
+      "note": {
+        "en": "The conditions stand on the site of the Graduate Centre, www.graduiertenzentrum.uni-passau.de, which was not read. Languages are not named here either.",
+        "uz": "Shartlar Graduate Centre saytida, www.graduiertenzentrum.uni-passau.de; u o'qilmagan. Tillar ham bu yerda aytilmagan.",
+        "ru": "Условия – на сайте Graduate Centre, www.graduiertenzentrum.uni-passau.de; он не прочитан. Языки здесь тоже не названы."
+      },
+      "source": "enrolment",
+      "quote": "If you are interested in earning a doctorate, please visit the web site of the Graduate Centre.",
+      "intakes": [
+        {
+          "term": "2027-10",
+          "rolling": true,
+          "note": {
+            "en": "First the doctoral committee has to admit you.",
+            "uz": "Avval doktorantura komissiyasi sizni qabul qilishi kerak.",
+            "ru": "Сначала вас должна допустить докторская комиссия."
+          },
+          "source": "enrolment",
+          "quote": "Doctoral students can enrol at any time of the year."
+        }
+      ],
+      "admission_requirements": [
+        {
+          "kind": "other",
+          "note": {
+            "en": "The doctoral committee of a faculty has admitted you. How to get there is not said on this page.",
+            "uz": "Fakultetning doktorantura komissiyasi sizni qabul qilgan. Bunga qanday erishish bu sahifada aytilmagan.",
+            "ru": "Докторская комиссия факультета вас допустила. Как этого добиться, на странице не сказано."
+          },
+          "source": "enrolment",
+          "quote": "Doctoral students have to submit the \" Zulassung des Promotionsausschusses \" (the doctoral studies committee's admission letter)."
+        },
+        {
+          "kind": "education",
+          "source": "enrolment",
+          "said": false
+        }
+      ],
+      "language_routes": [
+        {
+          "kind": "certificate",
+          "source": "enrolment",
+          "said": false
+        }
+      ],
+      "tuition_fees": [
+        {
+          "kind": "tuition",
+          "amount_min": 0,
+          "currency": "EUR",
+          "per": "semester",
+          "source": "ai-faq",
+          "quote": "The University of Passau does not charge tuition fees."
+        },
+        {
+          "kind": "other",
+          "amount_min": 134,
+          "currency": "EUR",
+          "per": "semester",
+          "year": 2027,
+          "note": {
+            "en": "Semester fee, paid by everybody, with the bus pass in it. The one for winter 2027/28 is not published yet.",
+            "uz": "Semestr badali, hamma to'laydi, avtobus chiptasi ichida. 2027/28 qishki semestrniki hali e'lon qilinmagan.",
+            "ru": "Семестровый взнос, его платят все, проездной на автобус включён. На зиму 2027/28 пока не опубликован."
+          },
+          "source": "fee",
+          "quote": "For summer semester 2027, the fee is € 134. Of this, € 87 go to the Student Services Association … The remaining € 47 pay for the semester bus pass"
+        },
+        {
+          "kind": "application",
+          "source": "enrolment",
+          "said": false
+        }
+      ],
+      "scholarships": [],
+      "required_documents": [
+        {
+          "type": "uni_diploma",
+          "source": "enrolment",
+          "said": false
+        }
+      ]
+    }
+  ]
+}

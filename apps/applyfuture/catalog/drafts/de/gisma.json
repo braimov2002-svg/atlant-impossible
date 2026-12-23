@@ -1,0 +1,2521 @@
+{
+  "slug": "gisma",
+  "name": "Gisma University of Applied Sciences",
+  "name_local": "Gisma University of Applied Sciences",
+  "country": "DE",
+  "city": "Potsdam",
+  "kind": "private",
+  "type": "university",
+  "website": "https://www.gisma.com/",
+  "aliases": [
+    "gisma",
+    "gisma universiteti",
+    "gisma business school",
+    "gisma university",
+    "gizma",
+    "gisma berlin",
+    "gisma potsdam",
+    "гисма",
+    "гизма",
+    "гисма университет",
+    "университет гисма",
+    "бизнес-школа gisma"
+  ],
+  "submit": "portal",
+  "about": {
+    "en": "A private university of applied sciences with campuses in Potsdam and Berlin, all in English. Business, computer science, data and project management; studies begin four times a year. Two double degrees with Kingston University London.",
+    "uz": "Potsdam va Berlinda kampuslari bor xususiy amaliy fanlar universiteti, hammasi ingliz tilida. Biznes, informatika, ma'lumotlar tahlili, loyiha boshqaruvi; o'qish yiliga to'rt marta boshlanadi. Kingston University London bilan ikkita qo'sh diplom.",
+    "ru": "Частный университет прикладных наук с кампусами в Потсдаме и Берлине, всё на английском. Бизнес, информатика, данные, управление проектами; учёба начинается четыре раза в год. Два двойных диплома с Kingston University London."
+  },
+  "sources": {
+    "foundation": {
+      "url": "https://www.gisma.com/programmes/undergraduate/foundation-programme",
+      "title": "Foundation Programme",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
+    },
+    "accred": {
+      "url": "https://www.gisma.com/accreditations-and-recognition",
+      "title": "Accreditations and recognition",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
+    },
+    "fees": {
+      "url": "https://www.gisma.com/life-at-gisma/tuition-fees-and-funding",
+      "title": "Tuition fees and funding",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
+    },
+    "terms": {
+      "url": "https://www.gisma.com/uploads/sites/5/2024/07/Gisma_General_Study_Terms_and_Conditions__Data_Privacy_Statement_DOC.pdf",
+      "title": "General study terms and conditions",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
+    },
+    "accom": {
+      "url": "https://www.gisma.com/life-at-gisma/student-experience/accommodation",
+      "title": "Accommodation",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
+    },
+    "u-bsc-business-management": {
+      "url": "https://www.gisma.com/programmes/undergraduate/bsc-business-management",
+      "title": "BSc Business Management",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
+    },
+    "apply": {
+      "url": "https://www.gisma.com/how-to-apply",
+      "title": "How to apply",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
+    },
+    "u-bsc-computer-science": {
+      "url": "https://www.gisma.com/programmes/undergraduate/bsc-computer-science",
+      "title": "BSc Computer Science",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
+    },
+    "reg-ba": {
+      "url": "https://www.gisma.com/uploads/sites/5/2026/07/Study-Regulations-for-Bachelor-Programmes.pdf",
+      "title": "Admission, examination and study regulations for bachelor programmes, 2026 (English column)",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
+    },
+    "u-bsc-international-business-management-double-degree": {
+      "url": "https://www.gisma.com/programmes/undergraduate/bsc-international-business-management-double-degree",
+      "title": "BSc International Business Management Double Degree",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
+    },
+    "p-premasters-programme": {
+      "url": "https://www.gisma.com/programmes/postgraduate/premasters-programme",
+      "title": "Premasters Programme",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
+    },
+    "reg-ma": {
+      "url": "https://www.gisma.com/uploads/sites/5/2026/07/Study-Regulations-for-Master-Programmes.pdf",
+      "title": "Admission, examination and study regulations for master programmes, 2026 (English column)",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
+    },
+    "p-msc-business-management": {
+      "url": "https://www.gisma.com/programmes/postgraduate/msc-business-management",
+      "title": "MSc Business Management",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
+    },
+    "p-meng-computer-science": {
+      "url": "https://www.gisma.com/programmes/postgraduate/meng-computer-science",
+      "title": "MEng Computer Science",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
+    },
+    "p-msc-international-business-management-double-degree": {
+      "url": "https://www.gisma.com/programmes/postgraduate/msc-international-business-management-double-degree",
+      "title": "MSc International Business Management Double Degree",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
+    },
+    "p-global-mba": {
+      "url": "https://www.gisma.com/programmes/postgraduate/global-mba",
+      "title": "Global MBA",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
+    }
+  },
+  "accreditations": [],
+  "programs": [
+    {
+      "code": "foundation",
+      "level": "foundation",
+      "name": {
+        "en": "Foundation Programme",
+        "uz": "Tayyorlov dasturi (Foundation)",
+        "ru": "Подготовительная программа (Foundation)"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "business",
+        "it"
+      ],
+      "majors": [
+        "Business Pathway",
+        "Computer Science Pathway"
+      ],
+      "months": 6,
+      "method": "portal",
+      "apply_url": "https://apply.gisma.com/login",
+      "note": {
+        "en": "Business or computer science, in Berlin. If you pass everything and reach B2, you go on to the bachelor's, without the entrance test.",
+        "uz": "Biznes yoki informatika, Berlinda. Hammasidan o'tib, B2 ga yetsangiz, kirish testisiz bakalavrga o'tasiz.",
+        "ru": "Бизнес или информатика, в Берлине. Если всё сдать и дойти до B2, вы перейдёте на бакалавриат без вступительного теста."
+      },
+      "source": "foundation",
+      "quote": "Duration: 6 months Intakes: Jan, Apr, Jul, Oct",
+      "intakes": [
+        {
+          "term": "2027-04",
+          "note": {
+            "en": "Studies begin in this month, but no closing day is published. If you need a visa, Gisma's terms want your papers at least eight weeks before the start, and the visa itself takes two to three months.",
+            "uz": "O'qish shu oyda boshlanadi, lekin ariza qaysi kuni yopilishi e'lon qilinmagan. Viza kerak bo'lsa, Gisma shartlari hujjatlarni boshlanishdan kamida sakkiz hafta oldin so'raydi, vizaning o'zi esa ikki-uch oy oladi.",
+            "ru": "Учёба начинается в этом месяце, но последний день подачи не опубликован. Если нужна виза, условия Gisma требуют документы минимум за восемь недель до начала, а сама виза занимает два-три месяца."
+          },
+          "source": "foundation",
+          "said": false
+        },
+        {
+          "term": "2027-07",
+          "note": {
+            "en": "Studies begin in this month, but no closing day is published. If you need a visa, Gisma's terms want your papers at least eight weeks before the start, and the visa itself takes two to three months.",
+            "uz": "O'qish shu oyda boshlanadi, lekin ariza qaysi kuni yopilishi e'lon qilinmagan. Viza kerak bo'lsa, Gisma shartlari hujjatlarni boshlanishdan kamida sakkiz hafta oldin so'raydi, vizaning o'zi esa ikki-uch oy oladi.",
+            "ru": "Учёба начинается в этом месяце, но последний день подачи не опубликован. Если нужна виза, условия Gisma требуют документы минимум за восемь недель до начала, а сама виза занимает два-три месяца."
+          },
+          "source": "foundation",
+          "said": false
+        },
+        {
+          "term": "2027-10",
+          "note": {
+            "en": "Studies begin in this month, but no closing day is published. If you need a visa, Gisma's terms want your papers at least eight weeks before the start, and the visa itself takes two to three months.",
+            "uz": "O'qish shu oyda boshlanadi, lekin ariza qaysi kuni yopilishi e'lon qilinmagan. Viza kerak bo'lsa, Gisma shartlari hujjatlarni boshlanishdan kamida sakkiz hafta oldin so'raydi, vizaning o'zi esa ikki-uch oy oladi.",
+            "ru": "Учёба начинается в этом месяце, но последний день подачи не опубликован. Если нужна виза, условия Gisma требуют документы минимум за восемь недель до начала, а сама виза занимает два-три месяца."
+          },
+          "source": "foundation",
+          "said": false
+        }
+      ],
+      "admission_requirements": [
+        {
+          "kind": "education",
+          "need": "school",
+          "note": {
+            "en": "The page also asks for a certificate that opens a university. How the attestat of Uzbekistan is judged is not said: ask before you pay.",
+            "uz": "Sahifa universitetga yo'l ochadigan attestat ham so'raydi. O'zbekiston attestati qanday baholanishi aytilmagan: pul to'lashdan oldin so'rang.",
+            "ru": "Страница требует ещё, чтобы аттестат открывал путь в вуз. Как оценивают аттестат Узбекистана, не сказано: спросите до оплаты."
+          },
+          "source": "foundation",
+          "quote": "Highschool Certificate General University Entrance Qualification"
+        },
+        {
+          "kind": "other",
+          "mandatory": false,
+          "note": {
+            "en": "State recognition of the university runs until 31 March 2027. Ask in writing whether it has been extended before you pay: without it a degree may not count.",
+            "uz": "Universitetning davlat tan olishi 2027-yil 31-martgacha amal qiladi. Pul to'lashdan oldin uzaytirilganini yozma so'rang: busiz diplom tan olinmasligi mumkin.",
+            "ru": "Государственное признание вуза действует до 31 марта 2027 года. До оплаты письменно спросите, продлено ли оно: без него диплом могут не признать."
+          },
+          "source": "accred",
+          "quote": "State recognition has initially been granted until 31 March 2027."
+        }
+      ],
+      "language_routes": [
+        {
+          "kind": "certificate",
+          "test": "ielts",
+          "min_total": 5.5,
+          "note": {
+            "en": "The page names no other exam: ask whether yours counts.",
+            "uz": "Boshqa imtihon nomlanmagan: sizniki o'tadimi, so'rang.",
+            "ru": "Другие экзамены не названы: спросите, подойдёт ли ваш."
+          },
+          "source": "foundation",
+          "quote": "Entry Requirements IELTS 5.5"
+        }
+      ],
+      "tuition_fees": [
+        {
+          "kind": "tuition",
+          "amount_min": 6920,
+          "currency": "EUR",
+          "per": "total",
+          "note": {
+            "en": "For the six months. Half of it is taken off the last semester of the bachelor's here. A deposit is paid ahead.",
+            "uz": "Olti oy uchun. Yarmi shu yerdagi bakalavrning oxirgi semestridan chegiriladi. Garov oldindan to'lanadi.",
+            "ru": "За шесть месяцев. Половину вычтут из последнего семестра здешнего бакалавриата. Депозит платят заранее."
+          },
+          "source": "foundation",
+          "quote": "Duration: 6 months … Tuition Fee: € 6,920"
+        },
+        {
+          "kind": "application",
+          "amount_min": 0,
+          "currency": "EUR",
+          "per": "once",
+          "note": {
+            "en": "It is part of the tuition.",
+            "uz": "U o'qish puliga kiradi.",
+            "ru": "Входит в плату за учёбу."
+          },
+          "source": "fees",
+          "quote": "All-Inclusive Fees: Covers any application/enrollment, examination, and thesis fees."
+        },
+        {
+          "kind": "other",
+          "note": {
+            "en": "Semester ticket for Berlin and Potsdam transport: you must buy it every semester. The terms do not give the price.",
+            "uz": "Berlin va Potsdam transporti uchun semestr chiptasi: har semestr sotib olish shart. Narxi shartlarda yozilmagan.",
+            "ru": "Семестровый билет на транспорт Берлина и Потсдама: его нужно покупать каждый семестр. Цена в условиях не указана."
+          },
+          "source": "terms",
+          "said": false
+        },
+        {
+          "kind": "dormitory",
+          "amount_min": 399,
+          "currency": "EUR",
+          "per": "month",
+          "note": {
+            "en": "From this price, in Zossen, about 45 minutes from Berlin by train; for students of the Berlin campus. Programme pages name 599 for a shared room: ask what is free.",
+            "uz": "Shu narxdan, Zossenda, Berlindan poyezdda 45 daqiqacha; Berlin kampusi talabalariga. Dastur sahifalarida umumiy xona uchun 599 yozilgan: nima bo'shligini so'rang.",
+            "ru": "От этой цены, в Цоссене, около 45 минут от Берлина на поезде; для студентов берлинского кампуса. На страницах программ за место в общей комнате названо 599: спросите, что свободно."
+          },
+          "source": "accom",
+          "quote": "Rooms starting from €399 per month … exclusive access to Edge Student Hub"
+        }
+      ],
+      "scholarships": [
+        {
+          "name": {
+            "en": "35% off for brothers, sisters and spouses",
+            "uz": "Aka-uka, opa-singil va turmush o'rtog'iga 35% chegirma",
+            "ru": "Скидка 35% для братьев, сестёр и супругов"
+          },
+          "covers": "part",
+          "note": {
+            "en": "If your brother, sister, husband or wife studies here. The whole year is then paid before the start. It cannot be joined with other discounts.",
+            "uz": "Aka-uka, opa-singil, eringiz yoki xotiningiz shu yerda o'qisa. Bunda butun yil puli boshlanishdan oldin to'lanadi. Boshqa chegirmalar bilan qo'shilmaydi.",
+            "ru": "Если здесь учится брат, сестра, муж или жена. Тогда весь год оплачивают до начала. С другими скидками не складывается."
+          },
+          "source": "fees",
+          "quote": "Enjoy a 35% discount on all programmes for siblings and spouses of enrolled students. … Full annual fee due before orientation, non-combinable with other offers"
+        }
+      ],
+      "required_documents": [
+        {
+          "type": "school_diploma",
+          "note": {
+            "en": "Papers for this programme are not listed separately. For the bachelor's: passport, certified certificate with a translation, CV, motivation letter, English.",
+            "uz": "Bu dastur hujjatlari alohida sanalmagan. Bakalavr uchun: pasport, tasdiqlangan attestat tarjimasi bilan, CV, motivatsion xat, ingliz tili.",
+            "ru": "Документы для этой программы отдельно не перечислены. Для бакалавриата: паспорт, заверенный аттестат с переводом, CV, мотивационное письмо, английский."
+          },
+          "source": "foundation",
+          "said": false
+        }
+      ]
+    },
+    {
+      "code": "bachelor-en",
+      "level": "bachelor",
+      "name": {
+        "en": "Bachelor's in English",
+        "uz": "Ingliz tilidagi bakalavriat",
+        "ru": "Бакалавриат на английском"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "business",
+        "it",
+        "engineering",
+        "social"
+      ],
+      "majors": [
+        "BSc Business Management",
+        "BSc International Business Management",
+        "BSc Computer Science",
+        "BSc Data Science, AI and Digital Business",
+        "BEng Software Engineering",
+        "BSc International Relations"
+      ],
+      "months": 36,
+      "method": "portal",
+      "apply_url": "https://apply.gisma.com/login",
+      "note": {
+        "en": "In Berlin; the degree is awarded by Gisma. Part of the teaching is online, and you may start online while you wait for the visa. International Relations still waits for its accreditation.",
+        "uz": "Berlinda; diplomni Gisma beradi. Darslarning bir qismi onlayn, vizani kutayotganda onlayn boshlasa bo'ladi. International Relations hali akkreditatsiya kutmoqda.",
+        "ru": "В Берлине; диплом выдаёт Gisma. Часть занятий онлайн, и начать можно онлайн, пока ждёте визу. International Relations ещё ждёт аккредитации."
+      },
+      "source": "u-bsc-business-management",
+      "quote": "Location: Berlin Duration: 36 months Intakes: Jan, Apr, Jul, Oct",
+      "intakes": [
+        {
+          "term": "2027-04",
+          "note": {
+            "en": "Studies begin in this month, but no closing day is published. If you need a visa, Gisma's terms want your papers at least eight weeks before the start, and the visa itself takes two to three months.",
+            "uz": "O'qish shu oyda boshlanadi, lekin ariza qaysi kuni yopilishi e'lon qilinmagan. Viza kerak bo'lsa, Gisma shartlari hujjatlarni boshlanishdan kamida sakkiz hafta oldin so'raydi, vizaning o'zi esa ikki-uch oy oladi.",
+            "ru": "Учёба начинается в этом месяце, но последний день подачи не опубликован. Если нужна виза, условия Gisma требуют документы минимум за восемь недель до начала, а сама виза занимает два-три месяца."
+          },
+          "source": "u-bsc-business-management",
+          "said": false
+        },
+        {
+          "term": "2027-07",
+          "note": {
+            "en": "Studies begin in this month, but no closing day is published. If you need a visa, Gisma's terms want your papers at least eight weeks before the start, and the visa itself takes two to three months.",
+            "uz": "O'qish shu oyda boshlanadi, lekin ariza qaysi kuni yopilishi e'lon qilinmagan. Viza kerak bo'lsa, Gisma shartlari hujjatlarni boshlanishdan kamida sakkiz hafta oldin so'raydi, vizaning o'zi esa ikki-uch oy oladi.",
+            "ru": "Учёба начинается в этом месяце, но последний день подачи не опубликован. Если нужна виза, условия Gisma требуют документы минимум за восемь недель до начала, а сама виза занимает два-три месяца."
+          },
+          "source": "u-bsc-business-management",
+          "said": false
+        },
+        {
+          "term": "2027-10",
+          "note": {
+            "en": "Studies begin in this month, but no closing day is published. If you need a visa, Gisma's terms want your papers at least eight weeks before the start, and the visa itself takes two to three months.",
+            "uz": "O'qish shu oyda boshlanadi, lekin ariza qaysi kuni yopilishi e'lon qilinmagan. Viza kerak bo'lsa, Gisma shartlari hujjatlarni boshlanishdan kamida sakkiz hafta oldin so'raydi, vizaning o'zi esa ikki-uch oy oladi.",
+            "ru": "Учёба начинается в этом месяце, но последний день подачи не опубликован. Если нужна виза, условия Gisma требуют документы минимум за восемь недель до начала, а сама виза занимает два-три месяца."
+          },
+          "source": "u-bsc-business-management",
+          "said": false
+        }
+      ],
+      "admission_requirements": [
+        {
+          "kind": "education",
+          "need": "school",
+          "note": {
+            "en": "You may apply before you finish school and send the certificate later.",
+            "uz": "Maktabni bitirmasdan topshirib, attestatni keyin yuborsa bo'ladi.",
+            "ru": "Можно подать до окончания школы и прислать аттестат позже."
+          },
+          "source": "apply",
+          "quote": "students can apply even if they are missing their proof of English or final certificate and transcript",
+          "expected": true
+        },
+        {
+          "kind": "other",
+          "note": {
+            "en": "Your school certificate lets you enter a university in the country where you got it.",
+            "uz": "Attestatingiz uni olgan mamlakatda universitetga kirish huquqini beradi.",
+            "ru": "Ваш аттестат даёт право поступать в вуз в стране, где он получен."
+          },
+          "source": "u-bsc-computer-science",
+          "quote": "A school leaving certificate that enables the student to apply for a bachelor programme in the country it was issued in."
+        },
+        {
+          "kind": "other",
+          "note": {
+            "en": "Entrance test of Gisma: language, thinking skills and basics of your subject, 45 minutes each, online or on campus. Those who finish the Foundation Programme here do not need it.",
+            "uz": "Gisma kirish testi: til, fikrlash va sohangiz asoslari, har biri 45 daqiqa, onlayn yoki kampusda. Shu yerdagi Foundation Programme'ni bitirganlarga kerak emas.",
+            "ru": "Вступительный тест Gisma: язык, мышление и основы вашего предмета, по 45 минут, онлайн или в кампусе. Окончившим здешнюю Foundation Programme он не нужен."
+          },
+          "source": "u-bsc-business-management",
+          "quote": "International students must conduct an entrance test."
+        },
+        {
+          "kind": "other",
+          "mandatory": false,
+          "note": {
+            "en": "State recognition of the university runs until 31 March 2027. Ask in writing whether it has been extended before you pay: without it a degree may not count.",
+            "uz": "Universitetning davlat tan olishi 2027-yil 31-martgacha amal qiladi. Pul to'lashdan oldin uzaytirilganini yozma so'rang: busiz diplom tan olinmasligi mumkin.",
+            "ru": "Государственное признание вуза действует до 31 марта 2027 года. До оплаты письменно спросите, продлено ли оно: без него диплом могут не признать."
+          },
+          "source": "accred",
+          "quote": "State recognition has initially been granted until 31 March 2027."
+        }
+      ],
+      "language_routes": [
+        {
+          "kind": "certificate",
+          "test": "ielts",
+          "min_total": 6,
+          "sections": {
+            "listening": 5.5,
+            "reading": 5.5,
+            "writing": 5.5,
+            "speaking": 5.5
+          },
+          "note": {
+            "en": "TOEFL iBT, Pearson PTE and Duolingo count too, but their lowest scores are not named.",
+            "uz": "TOEFL iBT, Pearson PTE va Duolingo ham o'tadi, lekin eng past ballari aytilmagan.",
+            "ru": "Подойдут и TOEFL iBT, Pearson PTE, Duolingo, но их минимум не назван."
+          },
+          "source": "u-bsc-business-management",
+          "quote": "English proficiency: B2 (IELTS 6.0 overall, no less than 5.5 in any component) or equivalent scores in TOEFL iBT, Pearson PTE or Duolingo"
+        },
+        {
+          "kind": "own_exam",
+          "language": "en",
+          "note": {
+            "en": "Free. The page does not say how it runs or what mark is needed.",
+            "uz": "Bepul. Qanday o'tishi va qancha ball kerakligi aytilmagan.",
+            "ru": "Бесплатно. Как он проходит и какой балл нужен, не сказано."
+          },
+          "source": "u-bsc-business-management",
+          "quote": "Gisma also offers an English test free of charge."
+        },
+        {
+          "kind": "conditional",
+          "language": "en",
+          "course": "foundation",
+          "test": "ielts",
+          "min_total": 5.5,
+          "note": {
+            "en": "First the six-month Foundation Programme here; by its end you need B2.",
+            "uz": "Avval shu yerdagi olti oylik Foundation Programme; oxiriga kelib B2 kerak.",
+            "ru": "Сначала здешняя шестимесячная Foundation Programme; к её концу нужен B2."
+          },
+          "source": "foundation",
+          "quote": "Entry Requirements IELTS 5.5"
+        }
+      ],
+      "tuition_fees": [
+        {
+          "kind": "tuition",
+          "amount_min": 13825,
+          "currency": "EUR",
+          "per": "year",
+          "note": {
+            "en": "Paid ahead before the letter of acceptance: at least 2,500 euros, 3,000 for some countries, and for some a whole year at once. The countries are not named: ask about Uzbekistan. No visa through no fault of yours: the money comes back less 150 euros (another Gisma paper says 250). After six months or a passed module nothing comes back.",
+            "uz": "Qabul xatidan oldin kamida 2 500 yevro, ayrim mamlakatlarga 3 000, ba'zilariga esa butun yil puli birdan to'lanadi. Mamlakatlar nomlanmagan: O'zbekiston haqida so'rang. Aybingizsiz viza berilmasa, pul 150 yevro ushlab qaytariladi (Gismaning boshqa hujjatida 250). Olti oydan keyin yoki modul topshirilgan bo'lsa, qaytarilmaydi.",
+            "ru": "До письма о зачислении платят минимум 2 500 евро, для некоторых стран 3 000, а для некоторых – сразу весь год. Страны не названы: спросите об Узбекистане. Если визу не дали не по вашей вине, деньги вернут за вычетом 150 евро (в другом документе Gisma – 250). Через полгода или после сданного модуля не вернут."
+          },
+          "source": "fees",
+          "quote": "Bachelor’s Degree (180 ECTS Credits) | 3 | € 13,825 … The standard minimum deposit is €2,500, with a higher minimum deposit of €3,000 for applicants from selected countries. … a full year’s tuition fee is required upfront instead of a deposit"
+        },
+        {
+          "kind": "application",
+          "amount_min": 0,
+          "currency": "EUR",
+          "per": "once",
+          "note": {
+            "en": "It is part of the tuition.",
+            "uz": "U o'qish puliga kiradi.",
+            "ru": "Входит в плату за учёбу."
+          },
+          "source": "fees",
+          "quote": "All-Inclusive Fees: Covers any application/enrollment, examination, and thesis fees."
+        },
+        {
+          "kind": "other",
+          "note": {
+            "en": "Semester ticket for Berlin and Potsdam transport: you must buy it every semester. The terms do not give the price.",
+            "uz": "Berlin va Potsdam transporti uchun semestr chiptasi: har semestr sotib olish shart. Narxi shartlarda yozilmagan.",
+            "ru": "Семестровый билет на транспорт Берлина и Потсдама: его нужно покупать каждый семестр. Цена в условиях не указана."
+          },
+          "source": "terms",
+          "said": false
+        },
+        {
+          "kind": "dormitory",
+          "amount_min": 399,
+          "currency": "EUR",
+          "per": "month",
+          "note": {
+            "en": "From this price, in Zossen, about 45 minutes from Berlin by train; for students of the Berlin campus. Programme pages name 599 for a shared room: ask what is free.",
+            "uz": "Shu narxdan, Zossenda, Berlindan poyezdda 45 daqiqacha; Berlin kampusi talabalariga. Dastur sahifalarida umumiy xona uchun 599 yozilgan: nima bo'shligini so'rang.",
+            "ru": "От этой цены, в Цоссене, около 45 минут от Берлина на поезде; для студентов берлинского кампуса. На страницах программ за место в общей комнате названо 599: спросите, что свободно."
+          },
+          "source": "accom",
+          "quote": "Rooms starting from €399 per month … exclusive access to Edge Student Hub"
+        }
+      ],
+      "scholarships": [
+        {
+          "name": {
+            "en": "35% off for brothers, sisters and spouses",
+            "uz": "Aka-uka, opa-singil va turmush o'rtog'iga 35% chegirma",
+            "ru": "Скидка 35% для братьев, сестёр и супругов"
+          },
+          "covers": "part",
+          "note": {
+            "en": "If your brother, sister, husband or wife studies here. The whole year is then paid before the start. It cannot be joined with other discounts.",
+            "uz": "Aka-uka, opa-singil, eringiz yoki xotiningiz shu yerda o'qisa. Bunda butun yil puli boshlanishdan oldin to'lanadi. Boshqa chegirmalar bilan qo'shilmaydi.",
+            "ru": "Если здесь учится брат, сестра, муж или жена. Тогда весь год оплачивают до начала. С другими скидками не складывается."
+          },
+          "source": "fees",
+          "quote": "Enjoy a 35% discount on all programmes for siblings and spouses of enrolled students. … Full annual fee due before orientation, non-combinable with other offers"
+        }
+      ],
+      "required_documents": [
+        {
+          "type": "passport",
+          "source": "reg-ba",
+          "quote": "Copy of the identity card, for foreign applicants of the passport"
+        },
+        {
+          "type": "school_diploma",
+          "translate": [
+            "en",
+            "de"
+          ],
+          "note": {
+            "en": "A certified copy or the original, with a translation certified by a sworn translator. To apply you may send it later.",
+            "uz": "Tasdiqlangan nusxa yoki asl nusxa, qasamyod qilgan tarjimon tasdiqlagan tarjima bilan. Arizadan keyin yuborsa ham bo'ladi.",
+            "ru": "Заверенная копия или оригинал с переводом, заверенным присяжным переводчиком. При подаче можно прислать позже."
+          },
+          "source": "reg-ba",
+          "quote": "Original or certified photocopy of the university entrance … Foreign language certificates must be accompanied by a German or English translation"
+        },
+        {
+          "type": "school_transcript",
+          "note": {
+            "en": "If you are still at school, send the marks you have.",
+            "uz": "Hali maktabda bo'lsangiz, hozirgi baholaringizni yuboring.",
+            "ru": "Если вы ещё в школе, пришлите оценки, которые есть."
+          },
+          "source": "apply",
+          "quote": "students can apply even if they are missing their proof of English or final certificate and transcript … submit the current transcripts for the years they have studied so far"
+        },
+        {
+          "type": "cv",
+          "source": "reg-ba",
+          "quote": "Curriculum vitae in tabular form"
+        },
+        {
+          "type": "motivation",
+          "source": "reg-ba",
+          "quote": "Letter of motivation"
+        },
+        {
+          "type": "language_cert",
+          "note": {
+            "en": "May follow later.",
+            "uz": "Keyinroq yuborsa bo'ladi.",
+            "ru": "Можно прислать позже."
+          },
+          "source": "reg-ba",
+          "quote": "Proof of required language skills"
+        }
+      ]
+    },
+    {
+      "code": "bachelor-double",
+      "level": "bachelor",
+      "name": {
+        "en": "Bachelor's double degree with Kingston University London",
+        "uz": "Kingston University London bilan qo'sh diplomli bakalavriat",
+        "ru": "Бакалавриат с двойным дипломом Kingston University London"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "business"
+      ],
+      "majors": [
+        "International Business Management"
+      ],
+      "months": 36,
+      "method": "portal",
+      "apply_url": "https://apply.gisma.com/login",
+      "note": {
+        "en": "Two degrees: from Gisma and from Kingston University London. You study in Berlin. If your school certificate is not enough for Kingston, a foundation comes first and it takes four years.",
+        "uz": "Ikki diplom: Gisma va Kingston University London'dan. Berlinda o'qiysiz. Attestatingiz Kingston uchun yetmasa, avval tayyorlov bo'ladi va jami to'rt yil ketadi.",
+        "ru": "Два диплома: Gisma и Kingston University London. Учёба в Берлине. Если аттестата мало для Kingston, сначала подготовка, и всего выходит четыре года."
+      },
+      "source": "u-bsc-international-business-management-double-degree",
+      "quote": "Location: Berlin Duration: 3 Years … The degree awarded upon completion of this programme is a double degree, jointly accredited and awarded by both Kingston University and Gisma University of Applied Sciences.",
+      "intakes": [
+        {
+          "term": "2027-04",
+          "note": {
+            "en": "Studies begin in this month, but no closing day is published. If you need a visa, Gisma's terms want your papers at least eight weeks before the start, and the visa itself takes two to three months.",
+            "uz": "O'qish shu oyda boshlanadi, lekin ariza qaysi kuni yopilishi e'lon qilinmagan. Viza kerak bo'lsa, Gisma shartlari hujjatlarni boshlanishdan kamida sakkiz hafta oldin so'raydi, vizaning o'zi esa ikki-uch oy oladi.",
+            "ru": "Учёба начинается в этом месяце, но последний день подачи не опубликован. Если нужна виза, условия Gisma требуют документы минимум за восемь недель до начала, а сама виза занимает два-три месяца."
+          },
+          "source": "u-bsc-international-business-management-double-degree",
+          "said": false
+        },
+        {
+          "term": "2027-07",
+          "note": {
+            "en": "Studies begin in this month, but no closing day is published. If you need a visa, Gisma's terms want your papers at least eight weeks before the start, and the visa itself takes two to three months.",
+            "uz": "O'qish shu oyda boshlanadi, lekin ariza qaysi kuni yopilishi e'lon qilinmagan. Viza kerak bo'lsa, Gisma shartlari hujjatlarni boshlanishdan kamida sakkiz hafta oldin so'raydi, vizaning o'zi esa ikki-uch oy oladi.",
+            "ru": "Учёба начинается в этом месяце, но последний день подачи не опубликован. Если нужна виза, условия Gisma требуют документы минимум за восемь недель до начала, а сама виза занимает два-три месяца."
+          },
+          "source": "u-bsc-international-business-management-double-degree",
+          "said": false
+        },
+        {
+          "term": "2027-10",
+          "note": {
+            "en": "Studies begin in this month, but no closing day is published. If you need a visa, Gisma's terms want your papers at least eight weeks before the start, and the visa itself takes two to three months.",
+            "uz": "O'qish shu oyda boshlanadi, lekin ariza qaysi kuni yopilishi e'lon qilinmagan. Viza kerak bo'lsa, Gisma shartlari hujjatlarni boshlanishdan kamida sakkiz hafta oldin so'raydi, vizaning o'zi esa ikki-uch oy oladi.",
+            "ru": "Учёба начинается в этом месяце, но последний день подачи не опубликован. Если нужна виза, условия Gisma требуют документы минимум за восемь недель до начала, а сама виза занимает два-три месяца."
+          },
+          "source": "u-bsc-international-business-management-double-degree",
+          "said": false
+        }
+      ],
+      "admission_requirements": [
+        {
+          "kind": "education",
+          "need": "school",
+          "note": {
+            "en": "Good marks; what exactly depends on the country and on Kingston. Nothing is said about Uzbekistan: ask.",
+            "uz": "Yaxshi baholar; aniq talab mamlakatga va Kingstonga bog'liq. O'zbekiston haqida aytilmagan: so'rang.",
+            "ru": "Хорошие оценки; точные требования зависят от страны и от Kingston. Об Узбекистане не сказано: спросите."
+          },
+          "source": "u-bsc-international-business-management-double-degree",
+          "quote": "Applicants should have achieved good high school grades or the equivalent, with specific requirements varying by country in alignment with Kingston University’s admissions policy."
+        },
+        {
+          "kind": "age",
+          "min": 17,
+          "source": "u-bsc-international-business-management-double-degree",
+          "quote": "Age: 17 or above"
+        },
+        {
+          "kind": "other",
+          "note": {
+            "en": "You are not a citizen of the United Kingdom.",
+            "uz": "Siz Buyuk Britaniya fuqarosi emassiz.",
+            "ru": "Вы не гражданин Великобритании."
+          },
+          "source": "u-bsc-international-business-management-double-degree",
+          "quote": "The programme is open to all non-UK nationals."
+        },
+        {
+          "kind": "other",
+          "mandatory": false,
+          "note": {
+            "en": "State recognition of the university runs until 31 March 2027. Ask in writing whether it has been extended before you pay: without it a degree may not count.",
+            "uz": "Universitetning davlat tan olishi 2027-yil 31-martgacha amal qiladi. Pul to'lashdan oldin uzaytirilganini yozma so'rang: busiz diplom tan olinmasligi mumkin.",
+            "ru": "Государственное признание вуза действует до 31 марта 2027 года. До оплаты письменно спросите, продлено ли оно: без него диплом могут не признать."
+          },
+          "source": "accred",
+          "quote": "State recognition has initially been granted until 31 March 2027."
+        }
+      ],
+      "language_routes": [
+        {
+          "kind": "certificate",
+          "test": "ielts",
+          "min_total": 6,
+          "sections": {
+            "listening": 5.5,
+            "reading": 5.5,
+            "writing": 5.5,
+            "speaking": 5.5
+          },
+          "note": {
+            "en": "No other exam is named here: ask whether yours counts.",
+            "uz": "Boshqa imtihon nomlanmagan: sizniki o'tadimi, so'rang.",
+            "ru": "Другие экзамены не названы: спросите, подойдёт ли ваш."
+          },
+          "source": "u-bsc-international-business-management-double-degree",
+          "quote": "All international students must have a minimum IELTS score of 6.0, with no single element scoring below 5.5."
+        }
+      ],
+      "tuition_fees": [
+        {
+          "kind": "tuition",
+          "amount_min": 13825,
+          "currency": "EUR",
+          "per": "year",
+          "note": {
+            "en": "Paid ahead before the letter of acceptance: at least 2,500 euros, 3,000 for some countries, and for some a whole year at once. The countries are not named: ask about Uzbekistan. No visa through no fault of yours: the money comes back less 150 euros (another Gisma paper says 250). After six months or a passed module nothing comes back.",
+            "uz": "Qabul xatidan oldin kamida 2 500 yevro, ayrim mamlakatlarga 3 000, ba'zilariga esa butun yil puli birdan to'lanadi. Mamlakatlar nomlanmagan: O'zbekiston haqida so'rang. Aybingizsiz viza berilmasa, pul 150 yevro ushlab qaytariladi (Gismaning boshqa hujjatida 250). Olti oydan keyin yoki modul topshirilgan bo'lsa, qaytarilmaydi.",
+            "ru": "До письма о зачислении платят минимум 2 500 евро, для некоторых стран 3 000, а для некоторых – сразу весь год. Страны не названы: спросите об Узбекистане. Если визу не дали не по вашей вине, деньги вернут за вычетом 150 евро (в другом документе Gisma – 250). Через полгода или после сданного модуля не вернут."
+          },
+          "source": "u-bsc-international-business-management-double-degree",
+          "quote": "Tuition Fee: € 13,825 per year"
+        },
+        {
+          "kind": "application",
+          "amount_min": 0,
+          "currency": "EUR",
+          "per": "once",
+          "note": {
+            "en": "It is part of the tuition.",
+            "uz": "U o'qish puliga kiradi.",
+            "ru": "Входит в плату за учёбу."
+          },
+          "source": "fees",
+          "quote": "All-Inclusive Fees: Covers any application/enrollment, examination, and thesis fees."
+        },
+        {
+          "kind": "other",
+          "note": {
+            "en": "Semester ticket for Berlin and Potsdam transport: you must buy it every semester. The terms do not give the price.",
+            "uz": "Berlin va Potsdam transporti uchun semestr chiptasi: har semestr sotib olish shart. Narxi shartlarda yozilmagan.",
+            "ru": "Семестровый билет на транспорт Берлина и Потсдама: его нужно покупать каждый семестр. Цена в условиях не указана."
+          },
+          "source": "terms",
+          "said": false
+        },
+        {
+          "kind": "dormitory",
+          "amount_min": 399,
+          "currency": "EUR",
+          "per": "month",
+          "note": {
+            "en": "From this price, in Zossen, about 45 minutes from Berlin by train; for students of the Berlin campus. Programme pages name 599 for a shared room: ask what is free.",
+            "uz": "Shu narxdan, Zossenda, Berlindan poyezdda 45 daqiqacha; Berlin kampusi talabalariga. Dastur sahifalarida umumiy xona uchun 599 yozilgan: nima bo'shligini so'rang.",
+            "ru": "От этой цены, в Цоссене, около 45 минут от Берлина на поезде; для студентов берлинского кампуса. На страницах программ за место в общей комнате названо 599: спросите, что свободно."
+          },
+          "source": "accom",
+          "quote": "Rooms starting from €399 per month … exclusive access to Edge Student Hub"
+        }
+      ],
+      "scholarships": [
+        {
+          "name": {
+            "en": "35% off for brothers, sisters and spouses",
+            "uz": "Aka-uka, opa-singil va turmush o'rtog'iga 35% chegirma",
+            "ru": "Скидка 35% для братьев, сестёр и супругов"
+          },
+          "covers": "part",
+          "note": {
+            "en": "If your brother, sister, husband or wife studies here. The whole year is then paid before the start. It cannot be joined with other discounts.",
+            "uz": "Aka-uka, opa-singil, eringiz yoki xotiningiz shu yerda o'qisa. Bunda butun yil puli boshlanishdan oldin to'lanadi. Boshqa chegirmalar bilan qo'shilmaydi.",
+            "ru": "Если здесь учится брат, сестра, муж или жена. Тогда весь год оплачивают до начала. С другими скидками не складывается."
+          },
+          "source": "fees",
+          "quote": "Enjoy a 35% discount on all programmes for siblings and spouses of enrolled students. … Full annual fee due before orientation, non-combinable with other offers"
+        }
+      ],
+      "required_documents": [
+        {
+          "type": "passport",
+          "source": "reg-ba",
+          "quote": "Copy of the identity card, for foreign applicants of the passport"
+        },
+        {
+          "type": "school_diploma",
+          "translate": [
+            "en",
+            "de"
+          ],
+          "note": {
+            "en": "A certified copy or the original, with a translation certified by a sworn translator. To apply you may send it later.",
+            "uz": "Tasdiqlangan nusxa yoki asl nusxa, qasamyod qilgan tarjimon tasdiqlagan tarjima bilan. Arizadan keyin yuborsa ham bo'ladi.",
+            "ru": "Заверенная копия или оригинал с переводом, заверенным присяжным переводчиком. При подаче можно прислать позже."
+          },
+          "source": "reg-ba",
+          "quote": "Original or certified photocopy of the university entrance … Foreign language certificates must be accompanied by a German or English translation"
+        },
+        {
+          "type": "school_transcript",
+          "note": {
+            "en": "If you are still at school, send the marks you have.",
+            "uz": "Hali maktabda bo'lsangiz, hozirgi baholaringizni yuboring.",
+            "ru": "Если вы ещё в школе, пришлите оценки, которые есть."
+          },
+          "source": "apply",
+          "quote": "students can apply even if they are missing their proof of English or final certificate and transcript … submit the current transcripts for the years they have studied so far"
+        },
+        {
+          "type": "cv",
+          "source": "reg-ba",
+          "quote": "Curriculum vitae in tabular form"
+        },
+        {
+          "type": "motivation",
+          "source": "reg-ba",
+          "quote": "Letter of motivation"
+        },
+        {
+          "type": "language_cert",
+          "note": {
+            "en": "May follow later.",
+            "uz": "Keyinroq yuborsa bo'ladi.",
+            "ru": "Можно прислать позже."
+          },
+          "source": "reg-ba",
+          "quote": "Proof of required language skills"
+        }
+      ]
+    },
+    {
+      "code": "premaster",
+      "level": "foundation",
+      "name": {
+        "en": "Pre-master's semester",
+        "uz": "Premaster: magistraturaga tayyorlov semestri",
+        "ru": "Премастер: подготовка к магистратуре"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "business",
+        "it"
+      ],
+      "majors": [
+        "Business Pathway",
+        "Tech Pathway"
+      ],
+      "months": 6,
+      "method": "portal",
+      "apply_url": "https://apply.gisma.com/login",
+      "note": {
+        "en": "A bridge for those whose bachelor's was in another field: business or technology. It gives no degree of its own, but opens the master's here. Together with the master's of 60 credits it costs 22,450, with 90 credits 24,500.",
+        "uz": "Bakalavri boshqa sohada bo'lganlar uchun ko'prik: biznes yoki texnologiya. Alohida diplom bermaydi, lekin shu yerdagi magistraturaga yo'l ochadi. 60 kreditli magistratura bilan birga 22 450, 90 kreditlisi bilan 24 500.",
+        "ru": "Мост для тех, у кого бакалавриат по другой специальности: бизнес или технологии. Своего диплома не даёт, но открывает здешнюю магистратуру. Вместе с магистратурой на 60 кредитов стоит 22 450, на 90 кредитов – 24 500."
+      },
+      "source": "fees",
+      "quote": "Premaster’s | 0.5 | € 6,920 … Premaster’s + Master’s Degree (60 ECTS) | 1.5 | € 22,450 … Premaster’s + Master’s Degree (90 ECTS) | 2 | € 24,500",
+      "intakes": [
+        {
+          "term": "2027-04",
+          "note": {
+            "en": "Studies begin in this month, but no closing day is published. If you need a visa, Gisma's terms want your papers at least eight weeks before the start, and the visa itself takes two to three months.",
+            "uz": "O'qish shu oyda boshlanadi, lekin ariza qaysi kuni yopilishi e'lon qilinmagan. Viza kerak bo'lsa, Gisma shartlari hujjatlarni boshlanishdan kamida sakkiz hafta oldin so'raydi, vizaning o'zi esa ikki-uch oy oladi.",
+            "ru": "Учёба начинается в этом месяце, но последний день подачи не опубликован. Если нужна виза, условия Gisma требуют документы минимум за восемь недель до начала, а сама виза занимает два-три месяца."
+          },
+          "source": "p-premasters-programme",
+          "said": false
+        },
+        {
+          "term": "2027-07",
+          "note": {
+            "en": "Studies begin in this month, but no closing day is published. If you need a visa, Gisma's terms want your papers at least eight weeks before the start, and the visa itself takes two to three months.",
+            "uz": "O'qish shu oyda boshlanadi, lekin ariza qaysi kuni yopilishi e'lon qilinmagan. Viza kerak bo'lsa, Gisma shartlari hujjatlarni boshlanishdan kamida sakkiz hafta oldin so'raydi, vizaning o'zi esa ikki-uch oy oladi.",
+            "ru": "Учёба начинается в этом месяце, но последний день подачи не опубликован. Если нужна виза, условия Gisma требуют документы минимум за восемь недель до начала, а сама виза занимает два-три месяца."
+          },
+          "source": "p-premasters-programme",
+          "said": false
+        },
+        {
+          "term": "2027-10",
+          "note": {
+            "en": "Studies begin in this month, but no closing day is published. If you need a visa, Gisma's terms want your papers at least eight weeks before the start, and the visa itself takes two to three months.",
+            "uz": "O'qish shu oyda boshlanadi, lekin ariza qaysi kuni yopilishi e'lon qilinmagan. Viza kerak bo'lsa, Gisma shartlari hujjatlarni boshlanishdan kamida sakkiz hafta oldin so'raydi, vizaning o'zi esa ikki-uch oy oladi.",
+            "ru": "Учёба начинается в этом месяце, но последний день подачи не опубликован. Если нужна виза, условия Gisma требуют документы минимум за восемь недель до начала, а сама виза занимает два-три месяца."
+          },
+          "source": "p-premasters-programme",
+          "said": false
+        }
+      ],
+      "admission_requirements": [
+        {
+          "kind": "education",
+          "need": "bachelor",
+          "source": "reg-ma",
+          "quote": "If proof cannot be provided, applicants can complete a bridging semester of 30 ECTS … the applicant can be admitted to the degree programme"
+        },
+        {
+          "kind": "other",
+          "mandatory": false,
+          "note": {
+            "en": "State recognition of the university runs until 31 March 2027. Ask in writing whether it has been extended before you pay: without it a degree may not count.",
+            "uz": "Universitetning davlat tan olishi 2027-yil 31-martgacha amal qiladi. Pul to'lashdan oldin uzaytirilganini yozma so'rang: busiz diplom tan olinmasligi mumkin.",
+            "ru": "Государственное признание вуза действует до 31 марта 2027 года. До оплаты письменно спросите, продлено ли оно: без него диплом могут не признать."
+          },
+          "source": "accred",
+          "quote": "State recognition has initially been granted until 31 March 2027."
+        }
+      ],
+      "language_routes": [
+        {
+          "kind": "certificate",
+          "note": {
+            "en": "Nothing is said here. The master's that follows asks for IELTS 6.0 with no part below 5.5.",
+            "uz": "Bu yerda aytilmagan. Keyingi magistratura IELTS 6.0, har qismi kamida 5.5 so'raydi.",
+            "ru": "Здесь не сказано. Следующая за ним магистратура требует IELTS 6.0, каждая часть не ниже 5.5."
+          },
+          "source": "p-premasters-programme",
+          "said": false
+        }
+      ],
+      "tuition_fees": [
+        {
+          "kind": "tuition",
+          "amount_min": 6920,
+          "currency": "EUR",
+          "per": "total",
+          "note": {
+            "en": "Paid ahead before the letter of acceptance: at least 2,500 euros, 3,000 for some countries. They are not named: ask about Uzbekistan. The rest in up to ten parts. No visa through no fault of yours: the money comes back less 150 euros (another Gisma paper says 250). After six months or a passed module nothing comes back.",
+            "uz": "Qabul xatidan oldin kamida 2 500 yevro oldindan to'lanadi, ayrim mamlakatlarga 3 000. Ular nomlanmagan: O'zbekiston haqida so'rang. Qolgani o'ntagacha bo'lib. Aybingizsiz viza berilmasa, pul 150 yevro ushlab qaytariladi (Gismaning boshqa hujjatida 250). Olti oydan keyin yoki modul topshirilgan bo'lsa, qaytarilmaydi.",
+            "ru": "До письма о зачислении платят минимум 2 500 евро, для некоторых стран 3 000. Они не названы: спросите об Узбекистане. Остальное – до десяти частей. Если визу не дали не по вашей вине, деньги вернут за вычетом 150 евро (в другом документе Gisma – 250). Через полгода или после сданного модуля не вернут."
+          },
+          "source": "fees",
+          "quote": "Premaster’s | 0.5 | € 6,920 … The standard minimum deposit is €2,500, with a higher minimum deposit of €3,000 for applicants from selected countries."
+        },
+        {
+          "kind": "application",
+          "amount_min": 0,
+          "currency": "EUR",
+          "per": "once",
+          "note": {
+            "en": "It is part of the tuition.",
+            "uz": "U o'qish puliga kiradi.",
+            "ru": "Входит в плату за учёбу."
+          },
+          "source": "fees",
+          "quote": "All-Inclusive Fees: Covers any application/enrollment, examination, and thesis fees."
+        },
+        {
+          "kind": "other",
+          "note": {
+            "en": "Semester ticket for Berlin and Potsdam transport: you must buy it every semester. The terms do not give the price.",
+            "uz": "Berlin va Potsdam transporti uchun semestr chiptasi: har semestr sotib olish shart. Narxi shartlarda yozilmagan.",
+            "ru": "Семестровый билет на транспорт Берлина и Потсдама: его нужно покупать каждый семестр. Цена в условиях не указана."
+          },
+          "source": "terms",
+          "said": false
+        },
+        {
+          "kind": "dormitory",
+          "amount_min": 399,
+          "currency": "EUR",
+          "per": "month",
+          "note": {
+            "en": "From this price, in Zossen, about 45 minutes from Berlin by train; for students of the Berlin campus. Programme pages name 599 for a shared room: ask what is free.",
+            "uz": "Shu narxdan, Zossenda, Berlindan poyezdda 45 daqiqacha; Berlin kampusi talabalariga. Dastur sahifalarida umumiy xona uchun 599 yozilgan: nima bo'shligini so'rang.",
+            "ru": "От этой цены, в Цоссене, около 45 минут от Берлина на поезде; для студентов берлинского кампуса. На страницах программ за место в общей комнате названо 599: спросите, что свободно."
+          },
+          "source": "accom",
+          "quote": "Rooms starting from €399 per month … exclusive access to Edge Student Hub"
+        }
+      ],
+      "scholarships": [
+        {
+          "name": {
+            "en": "35% off for brothers, sisters and spouses",
+            "uz": "Aka-uka, opa-singil va turmush o'rtog'iga 35% chegirma",
+            "ru": "Скидка 35% для братьев, сестёр и супругов"
+          },
+          "covers": "part",
+          "note": {
+            "en": "If your brother, sister, husband or wife studies here. The whole year is then paid before the start. It cannot be joined with other discounts.",
+            "uz": "Aka-uka, opa-singil, eringiz yoki xotiningiz shu yerda o'qisa. Bunda butun yil puli boshlanishdan oldin to'lanadi. Boshqa chegirmalar bilan qo'shilmaydi.",
+            "ru": "Если здесь учится брат, сестра, муж или жена. Тогда весь год оплачивают до начала. С другими скидками не складывается."
+          },
+          "source": "fees",
+          "quote": "Enjoy a 35% discount on all programmes for siblings and spouses of enrolled students. … Full annual fee due before orientation, non-combinable with other offers"
+        }
+      ],
+      "required_documents": [
+        {
+          "type": "passport",
+          "source": "reg-ma",
+          "quote": "Copy of the identity card, for foreign applicants of the passport"
+        },
+        {
+          "type": "uni_diploma",
+          "translate": [
+            "en",
+            "de"
+          ],
+          "note": {
+            "en": "With a translation certified by a sworn translator. Gisma checks the degree in the German database of foreign degrees. Not finished yet: show it at the latest two months after enrolment.",
+            "uz": "Qasamyod qilgan tarjimon tasdiqlagan tarjima bilan. Gisma diplomni Germaniyaning xorijiy diplomlar bazasida tekshiradi. Hali bitirmagan bo'lsangiz, ro'yxatdan o'tgach ko'pi bilan ikki oyda ko'rsating.",
+            "ru": "С переводом, заверенным присяжным переводчиком. Gisma проверяет диплом по немецкой базе иностранных дипломов. Если ещё не окончили, покажите его не позже двух месяцев после зачисления."
+          },
+          "source": "reg-ma",
+          "quote": "Proof of having obtained the first professional qualification … Foreign language certificates must be accompanied by a German or English translation"
+        },
+        {
+          "type": "uni_transcript",
+          "note": {
+            "en": "If you are still studying, the marks so far.",
+            "uz": "Hali o'qiyotgan bo'lsangiz, hozirgacha bo'lgan baholar.",
+            "ru": "Если ещё учитесь, оценки на сегодня."
+          },
+          "source": "apply",
+          "quote": "submit the current transcripts for the years they have studied so far"
+        },
+        {
+          "type": "cv",
+          "source": "reg-ma",
+          "quote": "Curriculum vitae in tabular form"
+        },
+        {
+          "type": "motivation",
+          "required": false,
+          "note": {
+            "en": "Only for some programmes, those which are not specialised.",
+            "uz": "Faqat ayrim, ixtisoslashmagan dasturlar uchun.",
+            "ru": "Только для части программ, неспециализированных."
+          },
+          "source": "reg-ma",
+          "quote": "Letter of motivation (only for non-specialised Master programmes)"
+        },
+        {
+          "type": "language_cert",
+          "source": "reg-ma",
+          "quote": "Proof of required language skills"
+        }
+      ]
+    },
+    {
+      "code": "master-en",
+      "level": "master",
+      "name": {
+        "en": "Master's, 120 credits, two years",
+        "uz": "Magistratura, 120 kredit, ikki yil",
+        "ru": "Магистратура, 120 кредитов, два года"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "business",
+        "it",
+        "media"
+      ],
+      "majors": [
+        "MSc Business Management",
+        "MSc Business Management & Marketing",
+        "MSc Business Management & Finance",
+        "MSc Business Management & Human Resources",
+        "MSc Business Management & Cybersecurity",
+        "MSc Project Management",
+        "MSc Data Science, AI, and Digital Business",
+        "MEng Computer Science",
+        "MSc Creative Entrepreneurship",
+        "MSc Social Media and Influencer Marketing"
+      ],
+      "months": 24,
+      "method": "portal",
+      "apply_url": "https://apply.gisma.com/login",
+      "note": {
+        "en": "In Berlin or Potsdam, depending on the programme; the degree is awarded by Gisma. Project Management, Creative Entrepreneurship and Social Media still wait for their accreditation. You may start online while you wait for the visa.",
+        "uz": "Dasturga qarab Berlin yoki Potsdamda; diplomni Gisma beradi. Project Management, Creative Entrepreneurship va Social Media hali akkreditatsiya kutmoqda. Vizani kutayotganda onlayn boshlasa bo'ladi.",
+        "ru": "В Берлине или Потсдаме, смотря по программе; диплом выдаёт Gisma. Project Management, Creative Entrepreneurship и Social Media ещё ждут аккредитации. Начать можно онлайн, пока ждёте визу."
+      },
+      "source": "p-msc-business-management",
+      "quote": "Standard Track: 120 ECTS (24 months)",
+      "intakes": [
+        {
+          "term": "2027-04",
+          "note": {
+            "en": "Studies begin in this month, but no closing day is published. If you need a visa, Gisma's terms want your papers at least eight weeks before the start, and the visa itself takes two to three months.",
+            "uz": "O'qish shu oyda boshlanadi, lekin ariza qaysi kuni yopilishi e'lon qilinmagan. Viza kerak bo'lsa, Gisma shartlari hujjatlarni boshlanishdan kamida sakkiz hafta oldin so'raydi, vizaning o'zi esa ikki-uch oy oladi.",
+            "ru": "Учёба начинается в этом месяце, но последний день подачи не опубликован. Если нужна виза, условия Gisma требуют документы минимум за восемь недель до начала, а сама виза занимает два-три месяца."
+          },
+          "source": "p-msc-business-management",
+          "said": false
+        },
+        {
+          "term": "2027-07",
+          "note": {
+            "en": "Studies begin in this month, but no closing day is published. If you need a visa, Gisma's terms want your papers at least eight weeks before the start, and the visa itself takes two to three months.",
+            "uz": "O'qish shu oyda boshlanadi, lekin ariza qaysi kuni yopilishi e'lon qilinmagan. Viza kerak bo'lsa, Gisma shartlari hujjatlarni boshlanishdan kamida sakkiz hafta oldin so'raydi, vizaning o'zi esa ikki-uch oy oladi.",
+            "ru": "Учёба начинается в этом месяце, но последний день подачи не опубликован. Если нужна виза, условия Gisma требуют документы минимум за восемь недель до начала, а сама виза занимает два-три месяца."
+          },
+          "source": "p-msc-business-management",
+          "said": false
+        },
+        {
+          "term": "2027-10",
+          "note": {
+            "en": "Studies begin in this month, but no closing day is published. If you need a visa, Gisma's terms want your papers at least eight weeks before the start, and the visa itself takes two to three months.",
+            "uz": "O'qish shu oyda boshlanadi, lekin ariza qaysi kuni yopilishi e'lon qilinmagan. Viza kerak bo'lsa, Gisma shartlari hujjatlarni boshlanishdan kamida sakkiz hafta oldin so'raydi, vizaning o'zi esa ikki-uch oy oladi.",
+            "ru": "Учёба начинается в этом месяце, но последний день подачи не опубликован. Если нужна виза, условия Gisma требуют документы минимум за восемь недель до начала, а сама виза занимает два-три месяца."
+          },
+          "source": "p-msc-business-management",
+          "said": false
+        }
+      ],
+      "admission_requirements": [
+        {
+          "kind": "education",
+          "need": "bachelor",
+          "expected": true,
+          "note": {
+            "en": "In business, economics, social sciences, psychology, law, engineering or computer science. With another field you show the basics or take the pre-master's first. In the last year you may already apply. MEng Computer Science wants engineering, computing, science or mathematics.",
+            "uz": "Biznes, iqtisod, ijtimoiy fanlar, psixologiya, huquq, muhandislik yoki informatika bo'yicha. Boshqa soha bo'lsa, asoslarni bilishingizni ko'rsatasiz yoki avval premasterni o'qiysiz. Oxirgi kursda ham topshirsa bo'ladi. MEng Computer Science uchun muhandislik, informatika, tabiiy fanlar yoki matematika kerak.",
+            "ru": "По бизнесу, экономике, общественным наукам, психологии, праву, инженерии или информатике. С другой специальностью нужно показать основы или сначала пройти премастер. На последнем курсе уже можно подавать. Для MEng Computer Science нужны инженерия, информатика, естественные науки или математика."
+          },
+          "source": "reg-ma",
+          "quote": "if the Bachelor's degree has not yet been obtained due to the absence of individual examination results … it can be expected that the Bachelor's degree will be obtained in good time before the start"
+        },
+        {
+          "kind": "other",
+          "note": {
+            "en": "A bachelor's of at least 180 ECTS, which is usually three years.",
+            "uz": "Kamida 180 ECTS kreditli bakalavr (odatda uch yil).",
+            "ru": "Бакалавриат не меньше 180 ECTS (обычно три года)."
+          },
+          "source": "reg-ma",
+          "quote": "must be a university degree with at least 180 ECTS credit points"
+        },
+        {
+          "kind": "other",
+          "mandatory": false,
+          "note": {
+            "en": "For Computer Science only: you can show enough mathematics from your studies.",
+            "uz": "Faqat Computer Science uchun: o'qishingizda matematika yetarli bo'lganini ko'rsata olasiz.",
+            "ru": "Только для Computer Science: вы можете подтвердить достаточную математику."
+          },
+          "source": "p-meng-computer-science",
+          "quote": "Ability to prove required mathematical skills"
+        },
+        {
+          "kind": "other",
+          "mandatory": false,
+          "note": {
+            "en": "State recognition of the university runs until 31 March 2027. Ask in writing whether it has been extended before you pay: without it a degree may not count.",
+            "uz": "Universitetning davlat tan olishi 2027-yil 31-martgacha amal qiladi. Pul to'lashdan oldin uzaytirilganini yozma so'rang: busiz diplom tan olinmasligi mumkin.",
+            "ru": "Государственное признание вуза действует до 31 марта 2027 года. До оплаты письменно спросите, продлено ли оно: без него диплом могут не признать."
+          },
+          "source": "accred",
+          "quote": "State recognition has initially been granted until 31 March 2027."
+        }
+      ],
+      "language_routes": [
+        {
+          "kind": "certificate",
+          "test": "ielts",
+          "min_total": 6,
+          "sections": {
+            "listening": 5.5,
+            "reading": 5.5,
+            "writing": 5.5,
+            "speaking": 5.5
+          },
+          "note": {
+            "en": "TOEFL iBT, Pearson PTE and Duolingo count too, but their lowest scores are not named.",
+            "uz": "TOEFL iBT, Pearson PTE va Duolingo ham o'tadi, lekin eng past ballari aytilmagan.",
+            "ru": "Подойдут и TOEFL iBT, Pearson PTE, Duolingo, но их минимум не назван."
+          },
+          "source": "p-msc-business-management",
+          "quote": "English proficiency: B2 (IELTS 6.0 overall, no less than 5.5 in any component) or equivalent scores in TOEFL iBT, Pearson PTE or Duolingo"
+        },
+        {
+          "kind": "own_exam",
+          "language": "en",
+          "note": {
+            "en": "Free. The page does not say how it runs or what mark is needed.",
+            "uz": "Bepul. Qanday o'tishi va qancha ball kerakligi aytilmagan.",
+            "ru": "Бесплатно. Как он проходит и какой балл нужен, не сказано."
+          },
+          "source": "p-msc-business-management",
+          "quote": "Gisma also offers an English test free of charge."
+        },
+        {
+          "kind": "moi",
+          "language": "en",
+          "note": {
+            "en": "If your bachelor's already asked for English at this level. They decide in each case.",
+            "uz": "Agar bakalavriatingiz shu darajadagi ingliz tilini talab qilgan bo'lsa. Har bir holatda o'zlari hal qiladi.",
+            "ru": "Если ваш бакалавриат уже требовал английский такого уровня. Решают в каждом случае отдельно."
+          },
+          "source": "reg-ma",
+          "quote": "The proof is not required if the student comes from a country in which the language of the degree programme is the usual language of communication and teaching or if the student already has a degree for which the above-mentioned conditions or comparable ones already had to be fulfilled."
+        }
+      ],
+      "tuition_fees": [
+        {
+          "kind": "tuition",
+          "amount_min": 25100,
+          "currency": "EUR",
+          "per": "total",
+          "note": {
+            "en": "Paid ahead before the letter of acceptance: at least 2,500 euros, 3,000 for some countries. They are not named: ask about Uzbekistan. The rest in up to ten parts. No visa through no fault of yours: the money comes back less 150 euros (another Gisma paper says 250). After six months or a passed module nothing comes back.",
+            "uz": "Qabul xatidan oldin kamida 2 500 yevro oldindan to'lanadi, ayrim mamlakatlarga 3 000. Ular nomlanmagan: O'zbekiston haqida so'rang. Qolgani o'ntagacha bo'lib. Aybingizsiz viza berilmasa, pul 150 yevro ushlab qaytariladi (Gismaning boshqa hujjatida 250). Olti oydan keyin yoki modul topshirilgan bo'lsa, qaytarilmaydi.",
+            "ru": "До письма о зачислении платят минимум 2 500 евро, для некоторых стран 3 000. Они не названы: спросите об Узбекистане. Остальное – до десяти частей. Если визу не дали не по вашей вине, деньги вернут за вычетом 150 евро (в другом документе Gisma – 250). Через полгода или после сданного модуля не вернут."
+          },
+          "source": "fees",
+          "quote": "Master’s Degree (120 ECTS Credits) | 2 | € 25,100 … The standard minimum deposit is €2,500, with a higher minimum deposit of €3,000 for applicants from selected countries."
+        },
+        {
+          "kind": "application",
+          "amount_min": 0,
+          "currency": "EUR",
+          "per": "once",
+          "note": {
+            "en": "It is part of the tuition.",
+            "uz": "U o'qish puliga kiradi.",
+            "ru": "Входит в плату за учёбу."
+          },
+          "source": "fees",
+          "quote": "All-Inclusive Fees: Covers any application/enrollment, examination, and thesis fees."
+        },
+        {
+          "kind": "other",
+          "note": {
+            "en": "Semester ticket for Berlin and Potsdam transport: you must buy it every semester. The terms do not give the price.",
+            "uz": "Berlin va Potsdam transporti uchun semestr chiptasi: har semestr sotib olish shart. Narxi shartlarda yozilmagan.",
+            "ru": "Семестровый билет на транспорт Берлина и Потсдама: его нужно покупать каждый семестр. Цена в условиях не указана."
+          },
+          "source": "terms",
+          "said": false
+        },
+        {
+          "kind": "dormitory",
+          "amount_min": 399,
+          "currency": "EUR",
+          "per": "month",
+          "note": {
+            "en": "From this price, in Zossen, about 45 minutes from Berlin by train; for students of the Berlin campus. Programme pages name 599 for a shared room: ask what is free.",
+            "uz": "Shu narxdan, Zossenda, Berlindan poyezdda 45 daqiqacha; Berlin kampusi talabalariga. Dastur sahifalarida umumiy xona uchun 599 yozilgan: nima bo'shligini so'rang.",
+            "ru": "От этой цены, в Цоссене, около 45 минут от Берлина на поезде; для студентов берлинского кампуса. На страницах программ за место в общей комнате названо 599: спросите, что свободно."
+          },
+          "source": "accom",
+          "quote": "Rooms starting from €399 per month … exclusive access to Edge Student Hub"
+        }
+      ],
+      "scholarships": [
+        {
+          "name": {
+            "en": "Women in Tech: four without any tuition",
+            "uz": "Women in Tech: to'rt nafar ayolga butun o'qish puli",
+            "ru": "Women in Tech: четыре места без платы"
+          },
+          "covers": "full",
+          "note": {
+            "en": "Only for Data Science, AI and Digital Business and for Computer Science.",
+            "uz": "Faqat Data Science, AI and Digital Business va Computer Science uchun.",
+            "ru": "Только для Data Science, AI and Digital Business и Computer Science."
+          },
+          "source": "fees",
+          "quote": "the MSc in Data Science, AI and Digital Business, or the MEng Computer Science programmes. Each year, Gisma will award four 100% scholarships and twelve 50% for women pursuing these programmes."
+        },
+        {
+          "name": {
+            "en": "Women in Tech: twelve with half the tuition",
+            "uz": "Women in Tech: o'n ikki nafar ayolga yarim narx",
+            "ru": "Women in Tech: двенадцать мест за полцены"
+          },
+          "covers": "part",
+          "note": {
+            "en": "Only for Data Science, AI and Digital Business and for Computer Science.",
+            "uz": "Faqat Data Science, AI and Digital Business va Computer Science uchun.",
+            "ru": "Только для Data Science, AI and Digital Business и Computer Science."
+          },
+          "source": "fees",
+          "quote": "the MSc in Data Science, AI and Digital Business, or the MEng Computer Science programmes. Each year, Gisma will award four 100% scholarships and twelve 50% for women pursuing these programmes."
+        },
+        {
+          "name": {
+            "en": "Think Digital: 1,000 euros off the first year",
+            "uz": "Think Digital: birinchi yilga 1 000 yevro chegirma",
+            "ru": "Think Digital: скидка 1 000 евро на первый год"
+          },
+          "covers": "part",
+          "note": {
+            "en": "Only at the Potsdam campus: Computer Science, Artificial Intelligence, Data Science, AI-Driven Business Innovation, Digital Transformation Leadership, Software Engineering.",
+            "uz": "Faqat Potsdam kampusida: Computer Science, Artificial Intelligence, Data Science, AI-Driven Business Innovation, Digital Transformation Leadership, Software Engineering.",
+            "ru": "Только в кампусе Потсдама: Computer Science, Artificial Intelligence, Data Science, AI-Driven Business Innovation, Digital Transformation Leadership, Software Engineering."
+          },
+          "source": "fees",
+          "quote": "Tech trailblazers at Gisma Campus Potsdam can benefit from €1000 discount from their first academic year on digital programmes."
+        },
+        {
+          "name": {
+            "en": "35% off for brothers, sisters and spouses",
+            "uz": "Aka-uka, opa-singil va turmush o'rtog'iga 35% chegirma",
+            "ru": "Скидка 35% для братьев, сестёр и супругов"
+          },
+          "covers": "part",
+          "note": {
+            "en": "If your brother, sister, husband or wife studies here. The whole year is then paid before the start. It cannot be joined with other discounts.",
+            "uz": "Aka-uka, opa-singil, eringiz yoki xotiningiz shu yerda o'qisa. Bunda butun yil puli boshlanishdan oldin to'lanadi. Boshqa chegirmalar bilan qo'shilmaydi.",
+            "ru": "Если здесь учится брат, сестра, муж или жена. Тогда весь год оплачивают до начала. С другими скидками не складывается."
+          },
+          "source": "fees",
+          "quote": "Enjoy a 35% discount on all programmes for siblings and spouses of enrolled students. … Full annual fee due before orientation, non-combinable with other offers"
+        }
+      ],
+      "required_documents": [
+        {
+          "type": "passport",
+          "source": "reg-ma",
+          "quote": "Copy of the identity card, for foreign applicants of the passport"
+        },
+        {
+          "type": "uni_diploma",
+          "translate": [
+            "en",
+            "de"
+          ],
+          "note": {
+            "en": "With a translation certified by a sworn translator. Gisma checks the degree in the German database of foreign degrees. Not finished yet: show it at the latest two months after enrolment.",
+            "uz": "Qasamyod qilgan tarjimon tasdiqlagan tarjima bilan. Gisma diplomni Germaniyaning xorijiy diplomlar bazasida tekshiradi. Hali bitirmagan bo'lsangiz, ro'yxatdan o'tgach ko'pi bilan ikki oyda ko'rsating.",
+            "ru": "С переводом, заверенным присяжным переводчиком. Gisma проверяет диплом по немецкой базе иностранных дипломов. Если ещё не окончили, покажите его не позже двух месяцев после зачисления."
+          },
+          "source": "reg-ma",
+          "quote": "Proof of having obtained the first professional qualification … Foreign language certificates must be accompanied by a German or English translation"
+        },
+        {
+          "type": "uni_transcript",
+          "note": {
+            "en": "If you are still studying, the marks so far.",
+            "uz": "Hali o'qiyotgan bo'lsangiz, hozirgacha bo'lgan baholar.",
+            "ru": "Если ещё учитесь, оценки на сегодня."
+          },
+          "source": "apply",
+          "quote": "submit the current transcripts for the years they have studied so far"
+        },
+        {
+          "type": "cv",
+          "source": "reg-ma",
+          "quote": "Curriculum vitae in tabular form"
+        },
+        {
+          "type": "motivation",
+          "required": false,
+          "note": {
+            "en": "Only for some programmes, those which are not specialised.",
+            "uz": "Faqat ayrim, ixtisoslashmagan dasturlar uchun.",
+            "ru": "Только для части программ, неспециализированных."
+          },
+          "source": "reg-ma",
+          "quote": "Letter of motivation (only for non-specialised Master programmes)"
+        },
+        {
+          "type": "language_cert",
+          "source": "reg-ma",
+          "quote": "Proof of required language skills"
+        }
+      ]
+    },
+    {
+      "code": "master-90",
+      "level": "master",
+      "name": {
+        "en": "Master's, 90 credits, a year and a half",
+        "uz": "Magistratura, 90 kredit, bir yarim yil",
+        "ru": "Магистратура, 90 кредитов, полтора года"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "business",
+        "it",
+        "media"
+      ],
+      "majors": [
+        "MSc Business Management",
+        "MSc Business Management & Marketing",
+        "MSc Business Management & Finance",
+        "MSc Business Management & Human Resources",
+        "MSc Business Management & Cybersecurity",
+        "MSc Project Management",
+        "MSc Data Science, AI, and Digital Business",
+        "MEng Computer Science",
+        "MSc Creative Entrepreneurship",
+        "MSc Social Media and Influencer Marketing"
+      ],
+      "months": 18,
+      "method": "portal",
+      "apply_url": "https://apply.gisma.com/login",
+      "note": {
+        "en": "In Berlin or Potsdam, depending on the programme; the degree is awarded by Gisma. Project Management, Creative Entrepreneurship and Social Media still wait for their accreditation. You may start online while you wait for the visa.",
+        "uz": "Dasturga qarab Berlin yoki Potsdamda; diplomni Gisma beradi. Project Management, Creative Entrepreneurship va Social Media hali akkreditatsiya kutmoqda. Vizani kutayotganda onlayn boshlasa bo'ladi.",
+        "ru": "В Берлине или Потсдаме, смотря по программе; диплом выдаёт Gisma. Project Management, Creative Entrepreneurship и Social Media ещё ждут аккредитации. Начать можно онлайн, пока ждёте визу."
+      },
+      "source": "p-msc-business-management",
+      "quote": "Eligibility-Based Track: 60 or 90 ECTS (12 or 18 months)",
+      "intakes": [
+        {
+          "term": "2027-04",
+          "note": {
+            "en": "Studies begin in this month, but no closing day is published. If you need a visa, Gisma's terms want your papers at least eight weeks before the start, and the visa itself takes two to three months.",
+            "uz": "O'qish shu oyda boshlanadi, lekin ariza qaysi kuni yopilishi e'lon qilinmagan. Viza kerak bo'lsa, Gisma shartlari hujjatlarni boshlanishdan kamida sakkiz hafta oldin so'raydi, vizaning o'zi esa ikki-uch oy oladi.",
+            "ru": "Учёба начинается в этом месяце, но последний день подачи не опубликован. Если нужна виза, условия Gisma требуют документы минимум за восемь недель до начала, а сама виза занимает два-три месяца."
+          },
+          "source": "p-msc-business-management",
+          "said": false
+        },
+        {
+          "term": "2027-07",
+          "note": {
+            "en": "Studies begin in this month, but no closing day is published. If you need a visa, Gisma's terms want your papers at least eight weeks before the start, and the visa itself takes two to three months.",
+            "uz": "O'qish shu oyda boshlanadi, lekin ariza qaysi kuni yopilishi e'lon qilinmagan. Viza kerak bo'lsa, Gisma shartlari hujjatlarni boshlanishdan kamida sakkiz hafta oldin so'raydi, vizaning o'zi esa ikki-uch oy oladi.",
+            "ru": "Учёба начинается в этом месяце, но последний день подачи не опубликован. Если нужна виза, условия Gisma требуют документы минимум за восемь недель до начала, а сама виза занимает два-три месяца."
+          },
+          "source": "p-msc-business-management",
+          "said": false
+        },
+        {
+          "term": "2027-10",
+          "note": {
+            "en": "Studies begin in this month, but no closing day is published. If you need a visa, Gisma's terms want your papers at least eight weeks before the start, and the visa itself takes two to three months.",
+            "uz": "O'qish shu oyda boshlanadi, lekin ariza qaysi kuni yopilishi e'lon qilinmagan. Viza kerak bo'lsa, Gisma shartlari hujjatlarni boshlanishdan kamida sakkiz hafta oldin so'raydi, vizaning o'zi esa ikki-uch oy oladi.",
+            "ru": "Учёба начинается в этом месяце, но последний день подачи не опубликован. Если нужна виза, условия Gisma требуют документы минимум за восемь недель до начала, а сама виза занимает два-три месяца."
+          },
+          "source": "p-msc-business-management",
+          "said": false
+        }
+      ],
+      "admission_requirements": [
+        {
+          "kind": "education",
+          "need": "bachelor",
+          "expected": true,
+          "note": {
+            "en": "In business, economics, social sciences, psychology, law, engineering or computer science. With another field you show the basics or take the pre-master's first. In the last year you may already apply. MEng Computer Science wants engineering, computing, science or mathematics.",
+            "uz": "Biznes, iqtisod, ijtimoiy fanlar, psixologiya, huquq, muhandislik yoki informatika bo'yicha. Boshqa soha bo'lsa, asoslarni bilishingizni ko'rsatasiz yoki avval premasterni o'qiysiz. Oxirgi kursda ham topshirsa bo'ladi. MEng Computer Science uchun muhandislik, informatika, tabiiy fanlar yoki matematika kerak.",
+            "ru": "По бизнесу, экономике, общественным наукам, психологии, праву, инженерии или информатике. С другой специальностью нужно показать основы или сначала пройти премастер. На последнем курсе уже можно подавать. Для MEng Computer Science нужны инженерия, информатика, естественные науки или математика."
+          },
+          "source": "reg-ma",
+          "quote": "if the Bachelor's degree has not yet been obtained due to the absence of individual examination results … it can be expected that the Bachelor's degree will be obtained in good time before the start"
+        },
+        {
+          "kind": "other",
+          "note": {
+            "en": "A bachelor's of 210 ECTS. Missing credits can be made up with relevant work after the degree, up to 30 a year.",
+            "uz": "210 ECTS kreditli bakalavr. Yetmagan kreditni diplomdan keyingi soha bo'yicha ish bilan to'ldirsa bo'ladi, yiliga 30 tagacha.",
+            "ru": "Бакалавриат на 210 ECTS. Недостающие кредиты можно набрать работой по специальности после диплома, до 30 за год."
+          },
+          "source": "reg-ma",
+          "quote": "For Master's degree programme variants comprising 90 ECTS credit points, a Bachelor's degree with 210 ECTS credit points"
+        },
+        {
+          "kind": "other",
+          "mandatory": false,
+          "note": {
+            "en": "For Computer Science only: you can show enough mathematics from your studies.",
+            "uz": "Faqat Computer Science uchun: o'qishingizda matematika yetarli bo'lganini ko'rsata olasiz.",
+            "ru": "Только для Computer Science: вы можете подтвердить достаточную математику."
+          },
+          "source": "p-meng-computer-science",
+          "quote": "Ability to prove required mathematical skills"
+        },
+        {
+          "kind": "other",
+          "mandatory": false,
+          "note": {
+            "en": "State recognition of the university runs until 31 March 2027. Ask in writing whether it has been extended before you pay: without it a degree may not count.",
+            "uz": "Universitetning davlat tan olishi 2027-yil 31-martgacha amal qiladi. Pul to'lashdan oldin uzaytirilganini yozma so'rang: busiz diplom tan olinmasligi mumkin.",
+            "ru": "Государственное признание вуза действует до 31 марта 2027 года. До оплаты письменно спросите, продлено ли оно: без него диплом могут не признать."
+          },
+          "source": "accred",
+          "quote": "State recognition has initially been granted until 31 March 2027."
+        }
+      ],
+      "language_routes": [
+        {
+          "kind": "certificate",
+          "test": "ielts",
+          "min_total": 6,
+          "sections": {
+            "listening": 5.5,
+            "reading": 5.5,
+            "writing": 5.5,
+            "speaking": 5.5
+          },
+          "note": {
+            "en": "TOEFL iBT, Pearson PTE and Duolingo count too, but their lowest scores are not named.",
+            "uz": "TOEFL iBT, Pearson PTE va Duolingo ham o'tadi, lekin eng past ballari aytilmagan.",
+            "ru": "Подойдут и TOEFL iBT, Pearson PTE, Duolingo, но их минимум не назван."
+          },
+          "source": "p-msc-business-management",
+          "quote": "English proficiency: B2 (IELTS 6.0 overall, no less than 5.5 in any component) or equivalent scores in TOEFL iBT, Pearson PTE or Duolingo"
+        },
+        {
+          "kind": "own_exam",
+          "language": "en",
+          "note": {
+            "en": "Free. The page does not say how it runs or what mark is needed.",
+            "uz": "Bepul. Qanday o'tishi va qancha ball kerakligi aytilmagan.",
+            "ru": "Бесплатно. Как он проходит и какой балл нужен, не сказано."
+          },
+          "source": "p-msc-business-management",
+          "quote": "Gisma also offers an English test free of charge."
+        },
+        {
+          "kind": "moi",
+          "language": "en",
+          "note": {
+            "en": "If your bachelor's already asked for English at this level. They decide in each case.",
+            "uz": "Agar bakalavriatingiz shu darajadagi ingliz tilini talab qilgan bo'lsa. Har bir holatda o'zlari hal qiladi.",
+            "ru": "Если ваш бакалавриат уже требовал английский такого уровня. Решают в каждом случае отдельно."
+          },
+          "source": "reg-ma",
+          "quote": "The proof is not required if the student comes from a country in which the language of the degree programme is the usual language of communication and teaching or if the student already has a degree for which the above-mentioned conditions or comparable ones already had to be fulfilled."
+        }
+      ],
+      "tuition_fees": [
+        {
+          "kind": "tuition",
+          "amount_min": 19200,
+          "currency": "EUR",
+          "per": "total",
+          "note": {
+            "en": "Paid ahead before the letter of acceptance: at least 2,500 euros, 3,000 for some countries. They are not named: ask about Uzbekistan. The rest in up to ten parts. No visa through no fault of yours: the money comes back less 150 euros (another Gisma paper says 250). After six months or a passed module nothing comes back.",
+            "uz": "Qabul xatidan oldin kamida 2 500 yevro oldindan to'lanadi, ayrim mamlakatlarga 3 000. Ular nomlanmagan: O'zbekiston haqida so'rang. Qolgani o'ntagacha bo'lib. Aybingizsiz viza berilmasa, pul 150 yevro ushlab qaytariladi (Gismaning boshqa hujjatida 250). Olti oydan keyin yoki modul topshirilgan bo'lsa, qaytarilmaydi.",
+            "ru": "До письма о зачислении платят минимум 2 500 евро, для некоторых стран 3 000. Они не названы: спросите об Узбекистане. Остальное – до десяти частей. Если визу не дали не по вашей вине, деньги вернут за вычетом 150 евро (в другом документе Gisma – 250). Через полгода или после сданного модуля не вернут."
+          },
+          "source": "fees",
+          "quote": "Master’s Degree (90 ECTS Credits) | 1.5 | € 19,200 … The standard minimum deposit is €2,500, with a higher minimum deposit of €3,000 for applicants from selected countries."
+        },
+        {
+          "kind": "application",
+          "amount_min": 0,
+          "currency": "EUR",
+          "per": "once",
+          "note": {
+            "en": "It is part of the tuition.",
+            "uz": "U o'qish puliga kiradi.",
+            "ru": "Входит в плату за учёбу."
+          },
+          "source": "fees",
+          "quote": "All-Inclusive Fees: Covers any application/enrollment, examination, and thesis fees."
+        },
+        {
+          "kind": "other",
+          "note": {
+            "en": "Semester ticket for Berlin and Potsdam transport: you must buy it every semester. The terms do not give the price.",
+            "uz": "Berlin va Potsdam transporti uchun semestr chiptasi: har semestr sotib olish shart. Narxi shartlarda yozilmagan.",
+            "ru": "Семестровый билет на транспорт Берлина и Потсдама: его нужно покупать каждый семестр. Цена в условиях не указана."
+          },
+          "source": "terms",
+          "said": false
+        },
+        {
+          "kind": "dormitory",
+          "amount_min": 399,
+          "currency": "EUR",
+          "per": "month",
+          "note": {
+            "en": "From this price, in Zossen, about 45 minutes from Berlin by train; for students of the Berlin campus. Programme pages name 599 for a shared room: ask what is free.",
+            "uz": "Shu narxdan, Zossenda, Berlindan poyezdda 45 daqiqacha; Berlin kampusi talabalariga. Dastur sahifalarida umumiy xona uchun 599 yozilgan: nima bo'shligini so'rang.",
+            "ru": "От этой цены, в Цоссене, около 45 минут от Берлина на поезде; для студентов берлинского кампуса. На страницах программ за место в общей комнате названо 599: спросите, что свободно."
+          },
+          "source": "accom",
+          "quote": "Rooms starting from €399 per month … exclusive access to Edge Student Hub"
+        }
+      ],
+      "scholarships": [
+        {
+          "name": {
+            "en": "Women in Tech: four without any tuition",
+            "uz": "Women in Tech: to'rt nafar ayolga butun o'qish puli",
+            "ru": "Women in Tech: четыре места без платы"
+          },
+          "covers": "full",
+          "note": {
+            "en": "Only for Data Science, AI and Digital Business and for Computer Science.",
+            "uz": "Faqat Data Science, AI and Digital Business va Computer Science uchun.",
+            "ru": "Только для Data Science, AI and Digital Business и Computer Science."
+          },
+          "source": "fees",
+          "quote": "the MSc in Data Science, AI and Digital Business, or the MEng Computer Science programmes. Each year, Gisma will award four 100% scholarships and twelve 50% for women pursuing these programmes."
+        },
+        {
+          "name": {
+            "en": "Women in Tech: twelve with half the tuition",
+            "uz": "Women in Tech: o'n ikki nafar ayolga yarim narx",
+            "ru": "Women in Tech: двенадцать мест за полцены"
+          },
+          "covers": "part",
+          "note": {
+            "en": "Only for Data Science, AI and Digital Business and for Computer Science.",
+            "uz": "Faqat Data Science, AI and Digital Business va Computer Science uchun.",
+            "ru": "Только для Data Science, AI and Digital Business и Computer Science."
+          },
+          "source": "fees",
+          "quote": "the MSc in Data Science, AI and Digital Business, or the MEng Computer Science programmes. Each year, Gisma will award four 100% scholarships and twelve 50% for women pursuing these programmes."
+        },
+        {
+          "name": {
+            "en": "Think Digital: 1,000 euros off the first year",
+            "uz": "Think Digital: birinchi yilga 1 000 yevro chegirma",
+            "ru": "Think Digital: скидка 1 000 евро на первый год"
+          },
+          "covers": "part",
+          "note": {
+            "en": "Only at the Potsdam campus: Computer Science, Artificial Intelligence, Data Science, AI-Driven Business Innovation, Digital Transformation Leadership, Software Engineering.",
+            "uz": "Faqat Potsdam kampusida: Computer Science, Artificial Intelligence, Data Science, AI-Driven Business Innovation, Digital Transformation Leadership, Software Engineering.",
+            "ru": "Только в кампусе Потсдама: Computer Science, Artificial Intelligence, Data Science, AI-Driven Business Innovation, Digital Transformation Leadership, Software Engineering."
+          },
+          "source": "fees",
+          "quote": "Tech trailblazers at Gisma Campus Potsdam can benefit from €1000 discount from their first academic year on digital programmes."
+        },
+        {
+          "name": {
+            "en": "35% off for brothers, sisters and spouses",
+            "uz": "Aka-uka, opa-singil va turmush o'rtog'iga 35% chegirma",
+            "ru": "Скидка 35% для братьев, сестёр и супругов"
+          },
+          "covers": "part",
+          "note": {
+            "en": "If your brother, sister, husband or wife studies here. The whole year is then paid before the start. It cannot be joined with other discounts.",
+            "uz": "Aka-uka, opa-singil, eringiz yoki xotiningiz shu yerda o'qisa. Bunda butun yil puli boshlanishdan oldin to'lanadi. Boshqa chegirmalar bilan qo'shilmaydi.",
+            "ru": "Если здесь учится брат, сестра, муж или жена. Тогда весь год оплачивают до начала. С другими скидками не складывается."
+          },
+          "source": "fees",
+          "quote": "Enjoy a 35% discount on all programmes for siblings and spouses of enrolled students. … Full annual fee due before orientation, non-combinable with other offers"
+        }
+      ],
+      "required_documents": [
+        {
+          "type": "passport",
+          "source": "reg-ma",
+          "quote": "Copy of the identity card, for foreign applicants of the passport"
+        },
+        {
+          "type": "uni_diploma",
+          "translate": [
+            "en",
+            "de"
+          ],
+          "note": {
+            "en": "With a translation certified by a sworn translator. Gisma checks the degree in the German database of foreign degrees. Not finished yet: show it at the latest two months after enrolment.",
+            "uz": "Qasamyod qilgan tarjimon tasdiqlagan tarjima bilan. Gisma diplomni Germaniyaning xorijiy diplomlar bazasida tekshiradi. Hali bitirmagan bo'lsangiz, ro'yxatdan o'tgach ko'pi bilan ikki oyda ko'rsating.",
+            "ru": "С переводом, заверенным присяжным переводчиком. Gisma проверяет диплом по немецкой базе иностранных дипломов. Если ещё не окончили, покажите его не позже двух месяцев после зачисления."
+          },
+          "source": "reg-ma",
+          "quote": "Proof of having obtained the first professional qualification … Foreign language certificates must be accompanied by a German or English translation"
+        },
+        {
+          "type": "uni_transcript",
+          "note": {
+            "en": "If you are still studying, the marks so far.",
+            "uz": "Hali o'qiyotgan bo'lsangiz, hozirgacha bo'lgan baholar.",
+            "ru": "Если ещё учитесь, оценки на сегодня."
+          },
+          "source": "apply",
+          "quote": "submit the current transcripts for the years they have studied so far"
+        },
+        {
+          "type": "cv",
+          "source": "reg-ma",
+          "quote": "Curriculum vitae in tabular form"
+        },
+        {
+          "type": "motivation",
+          "required": false,
+          "note": {
+            "en": "Only for some programmes, those which are not specialised.",
+            "uz": "Faqat ayrim, ixtisoslashmagan dasturlar uchun.",
+            "ru": "Только для части программ, неспециализированных."
+          },
+          "source": "reg-ma",
+          "quote": "Letter of motivation (only for non-specialised Master programmes)"
+        },
+        {
+          "type": "language_cert",
+          "source": "reg-ma",
+          "quote": "Proof of required language skills"
+        }
+      ]
+    },
+    {
+      "code": "master-60",
+      "level": "master",
+      "name": {
+        "en": "Master's, 60 credits, one year",
+        "uz": "Magistratura, 60 kredit, bir yil",
+        "ru": "Магистратура, 60 кредитов, один год"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "business",
+        "it",
+        "media"
+      ],
+      "majors": [
+        "MSc Business Management",
+        "MSc Business Management & Marketing",
+        "MSc Business Management & Finance",
+        "MSc Business Management & Human Resources",
+        "MSc Business Management & Cybersecurity",
+        "MSc Project Management",
+        "MSc Data Science, AI, and Digital Business",
+        "MEng Computer Science",
+        "MSc Creative Entrepreneurship",
+        "MSc Social Media and Influencer Marketing"
+      ],
+      "months": 12,
+      "method": "portal",
+      "apply_url": "https://apply.gisma.com/login",
+      "note": {
+        "en": "In Berlin or Potsdam, depending on the programme; the degree is awarded by Gisma. Project Management, Creative Entrepreneurship and Social Media still wait for their accreditation. You may start online while you wait for the visa.",
+        "uz": "Dasturga qarab Berlin yoki Potsdamda; diplomni Gisma beradi. Project Management, Creative Entrepreneurship va Social Media hali akkreditatsiya kutmoqda. Vizani kutayotganda onlayn boshlasa bo'ladi.",
+        "ru": "В Берлине или Потсдаме, смотря по программе; диплом выдаёт Gisma. Project Management, Creative Entrepreneurship и Social Media ещё ждут аккредитации. Начать можно онлайн, пока ждёте визу."
+      },
+      "source": "p-msc-business-management",
+      "quote": "Eligibility-Based Track: 60 or 90 ECTS (12 or 18 months)",
+      "intakes": [
+        {
+          "term": "2027-04",
+          "note": {
+            "en": "Studies begin in this month, but no closing day is published. If you need a visa, Gisma's terms want your papers at least eight weeks before the start, and the visa itself takes two to three months.",
+            "uz": "O'qish shu oyda boshlanadi, lekin ariza qaysi kuni yopilishi e'lon qilinmagan. Viza kerak bo'lsa, Gisma shartlari hujjatlarni boshlanishdan kamida sakkiz hafta oldin so'raydi, vizaning o'zi esa ikki-uch oy oladi.",
+            "ru": "Учёба начинается в этом месяце, но последний день подачи не опубликован. Если нужна виза, условия Gisma требуют документы минимум за восемь недель до начала, а сама виза занимает два-три месяца."
+          },
+          "source": "p-msc-business-management",
+          "said": false
+        },
+        {
+          "term": "2027-07",
+          "note": {
+            "en": "Studies begin in this month, but no closing day is published. If you need a visa, Gisma's terms want your papers at least eight weeks before the start, and the visa itself takes two to three months.",
+            "uz": "O'qish shu oyda boshlanadi, lekin ariza qaysi kuni yopilishi e'lon qilinmagan. Viza kerak bo'lsa, Gisma shartlari hujjatlarni boshlanishdan kamida sakkiz hafta oldin so'raydi, vizaning o'zi esa ikki-uch oy oladi.",
+            "ru": "Учёба начинается в этом месяце, но последний день подачи не опубликован. Если нужна виза, условия Gisma требуют документы минимум за восемь недель до начала, а сама виза занимает два-три месяца."
+          },
+          "source": "p-msc-business-management",
+          "said": false
+        },
+        {
+          "term": "2027-10",
+          "note": {
+            "en": "Studies begin in this month, but no closing day is published. If you need a visa, Gisma's terms want your papers at least eight weeks before the start, and the visa itself takes two to three months.",
+            "uz": "O'qish shu oyda boshlanadi, lekin ariza qaysi kuni yopilishi e'lon qilinmagan. Viza kerak bo'lsa, Gisma shartlari hujjatlarni boshlanishdan kamida sakkiz hafta oldin so'raydi, vizaning o'zi esa ikki-uch oy oladi.",
+            "ru": "Учёба начинается в этом месяце, но последний день подачи не опубликован. Если нужна виза, условия Gisma требуют документы минимум за восемь недель до начала, а сама виза занимает два-три месяца."
+          },
+          "source": "p-msc-business-management",
+          "said": false
+        }
+      ],
+      "admission_requirements": [
+        {
+          "kind": "education",
+          "need": "bachelor",
+          "expected": true,
+          "note": {
+            "en": "In business, economics, social sciences, psychology, law, engineering or computer science. With another field you show the basics or take the pre-master's first. In the last year you may already apply. MEng Computer Science wants engineering, computing, science or mathematics.",
+            "uz": "Biznes, iqtisod, ijtimoiy fanlar, psixologiya, huquq, muhandislik yoki informatika bo'yicha. Boshqa soha bo'lsa, asoslarni bilishingizni ko'rsatasiz yoki avval premasterni o'qiysiz. Oxirgi kursda ham topshirsa bo'ladi. MEng Computer Science uchun muhandislik, informatika, tabiiy fanlar yoki matematika kerak.",
+            "ru": "По бизнесу, экономике, общественным наукам, психологии, праву, инженерии или информатике. С другой специальностью нужно показать основы или сначала пройти премастер. На последнем курсе уже можно подавать. Для MEng Computer Science нужны инженерия, информатика, естественные науки или математика."
+          },
+          "source": "reg-ma",
+          "quote": "if the Bachelor's degree has not yet been obtained due to the absence of individual examination results … it can be expected that the Bachelor's degree will be obtained in good time before the start"
+        },
+        {
+          "kind": "other",
+          "note": {
+            "en": "A bachelor's of 240 ECTS. Missing credits can be made up with relevant work after the degree, up to 30 a year.",
+            "uz": "240 ECTS kreditli bakalavr. Yetmagan kreditni diplomdan keyingi soha bo'yicha ish bilan to'ldirsa bo'ladi, yiliga 30 tagacha.",
+            "ru": "Бакалавриат на 240 ECTS. Недостающие кредиты можно набрать работой по специальности после диплома, до 30 за год."
+          },
+          "source": "reg-ma",
+          "quote": "in the case of Master's degree programmes with 60 ECTS credit points, a Bachelor's degree with 240 ECTS credit points must be proven"
+        },
+        {
+          "kind": "other",
+          "mandatory": false,
+          "note": {
+            "en": "For Computer Science only: you can show enough mathematics from your studies.",
+            "uz": "Faqat Computer Science uchun: o'qishingizda matematika yetarli bo'lganini ko'rsata olasiz.",
+            "ru": "Только для Computer Science: вы можете подтвердить достаточную математику."
+          },
+          "source": "p-meng-computer-science",
+          "quote": "Ability to prove required mathematical skills"
+        },
+        {
+          "kind": "other",
+          "mandatory": false,
+          "note": {
+            "en": "State recognition of the university runs until 31 March 2027. Ask in writing whether it has been extended before you pay: without it a degree may not count.",
+            "uz": "Universitetning davlat tan olishi 2027-yil 31-martgacha amal qiladi. Pul to'lashdan oldin uzaytirilganini yozma so'rang: busiz diplom tan olinmasligi mumkin.",
+            "ru": "Государственное признание вуза действует до 31 марта 2027 года. До оплаты письменно спросите, продлено ли оно: без него диплом могут не признать."
+          },
+          "source": "accred",
+          "quote": "State recognition has initially been granted until 31 March 2027."
+        }
+      ],
+      "language_routes": [
+        {
+          "kind": "certificate",
+          "test": "ielts",
+          "min_total": 6,
+          "sections": {
+            "listening": 5.5,
+            "reading": 5.5,
+            "writing": 5.5,
+            "speaking": 5.5
+          },
+          "note": {
+            "en": "TOEFL iBT, Pearson PTE and Duolingo count too, but their lowest scores are not named.",
+            "uz": "TOEFL iBT, Pearson PTE va Duolingo ham o'tadi, lekin eng past ballari aytilmagan.",
+            "ru": "Подойдут и TOEFL iBT, Pearson PTE, Duolingo, но их минимум не назван."
+          },
+          "source": "p-msc-business-management",
+          "quote": "English proficiency: B2 (IELTS 6.0 overall, no less than 5.5 in any component) or equivalent scores in TOEFL iBT, Pearson PTE or Duolingo"
+        },
+        {
+          "kind": "own_exam",
+          "language": "en",
+          "note": {
+            "en": "Free. The page does not say how it runs or what mark is needed.",
+            "uz": "Bepul. Qanday o'tishi va qancha ball kerakligi aytilmagan.",
+            "ru": "Бесплатно. Как он проходит и какой балл нужен, не сказано."
+          },
+          "source": "p-msc-business-management",
+          "quote": "Gisma also offers an English test free of charge."
+        },
+        {
+          "kind": "moi",
+          "language": "en",
+          "note": {
+            "en": "If your bachelor's already asked for English at this level. They decide in each case.",
+            "uz": "Agar bakalavriatingiz shu darajadagi ingliz tilini talab qilgan bo'lsa. Har bir holatda o'zlari hal qiladi.",
+            "ru": "Если ваш бакалавриат уже требовал английский такого уровня. Решают в каждом случае отдельно."
+          },
+          "source": "reg-ma",
+          "quote": "The proof is not required if the student comes from a country in which the language of the degree programme is the usual language of communication and teaching or if the student already has a degree for which the above-mentioned conditions or comparable ones already had to be fulfilled."
+        }
+      ],
+      "tuition_fees": [
+        {
+          "kind": "tuition",
+          "amount_min": 16250,
+          "currency": "EUR",
+          "per": "total",
+          "note": {
+            "en": "Paid ahead before the letter of acceptance: at least 2,500 euros, 3,000 for some countries. They are not named: ask about Uzbekistan. The rest in up to ten parts. No visa through no fault of yours: the money comes back less 150 euros (another Gisma paper says 250). After six months or a passed module nothing comes back.",
+            "uz": "Qabul xatidan oldin kamida 2 500 yevro oldindan to'lanadi, ayrim mamlakatlarga 3 000. Ular nomlanmagan: O'zbekiston haqida so'rang. Qolgani o'ntagacha bo'lib. Aybingizsiz viza berilmasa, pul 150 yevro ushlab qaytariladi (Gismaning boshqa hujjatida 250). Olti oydan keyin yoki modul topshirilgan bo'lsa, qaytarilmaydi.",
+            "ru": "До письма о зачислении платят минимум 2 500 евро, для некоторых стран 3 000. Они не названы: спросите об Узбекистане. Остальное – до десяти частей. Если визу не дали не по вашей вине, деньги вернут за вычетом 150 евро (в другом документе Gisma – 250). Через полгода или после сданного модуля не вернут."
+          },
+          "source": "fees",
+          "quote": "Master’s Degree (60 ECTS Credits) | 1 | € 16,250 … The standard minimum deposit is €2,500, with a higher minimum deposit of €3,000 for applicants from selected countries."
+        },
+        {
+          "kind": "application",
+          "amount_min": 0,
+          "currency": "EUR",
+          "per": "once",
+          "note": {
+            "en": "It is part of the tuition.",
+            "uz": "U o'qish puliga kiradi.",
+            "ru": "Входит в плату за учёбу."
+          },
+          "source": "fees",
+          "quote": "All-Inclusive Fees: Covers any application/enrollment, examination, and thesis fees."
+        },
+        {
+          "kind": "other",
+          "note": {
+            "en": "Semester ticket for Berlin and Potsdam transport: you must buy it every semester. The terms do not give the price.",
+            "uz": "Berlin va Potsdam transporti uchun semestr chiptasi: har semestr sotib olish shart. Narxi shartlarda yozilmagan.",
+            "ru": "Семестровый билет на транспорт Берлина и Потсдама: его нужно покупать каждый семестр. Цена в условиях не указана."
+          },
+          "source": "terms",
+          "said": false
+        },
+        {
+          "kind": "dormitory",
+          "amount_min": 399,
+          "currency": "EUR",
+          "per": "month",
+          "note": {
+            "en": "From this price, in Zossen, about 45 minutes from Berlin by train; for students of the Berlin campus. Programme pages name 599 for a shared room: ask what is free.",
+            "uz": "Shu narxdan, Zossenda, Berlindan poyezdda 45 daqiqacha; Berlin kampusi talabalariga. Dastur sahifalarida umumiy xona uchun 599 yozilgan: nima bo'shligini so'rang.",
+            "ru": "От этой цены, в Цоссене, около 45 минут от Берлина на поезде; для студентов берлинского кампуса. На страницах программ за место в общей комнате названо 599: спросите, что свободно."
+          },
+          "source": "accom",
+          "quote": "Rooms starting from €399 per month … exclusive access to Edge Student Hub"
+        }
+      ],
+      "scholarships": [
+        {
+          "name": {
+            "en": "Women in Tech: four without any tuition",
+            "uz": "Women in Tech: to'rt nafar ayolga butun o'qish puli",
+            "ru": "Women in Tech: четыре места без платы"
+          },
+          "covers": "full",
+          "note": {
+            "en": "Only for Data Science, AI and Digital Business and for Computer Science.",
+            "uz": "Faqat Data Science, AI and Digital Business va Computer Science uchun.",
+            "ru": "Только для Data Science, AI and Digital Business и Computer Science."
+          },
+          "source": "fees",
+          "quote": "the MSc in Data Science, AI and Digital Business, or the MEng Computer Science programmes. Each year, Gisma will award four 100% scholarships and twelve 50% for women pursuing these programmes."
+        },
+        {
+          "name": {
+            "en": "Women in Tech: twelve with half the tuition",
+            "uz": "Women in Tech: o'n ikki nafar ayolga yarim narx",
+            "ru": "Women in Tech: двенадцать мест за полцены"
+          },
+          "covers": "part",
+          "note": {
+            "en": "Only for Data Science, AI and Digital Business and for Computer Science.",
+            "uz": "Faqat Data Science, AI and Digital Business va Computer Science uchun.",
+            "ru": "Только для Data Science, AI and Digital Business и Computer Science."
+          },
+          "source": "fees",
+          "quote": "the MSc in Data Science, AI and Digital Business, or the MEng Computer Science programmes. Each year, Gisma will award four 100% scholarships and twelve 50% for women pursuing these programmes."
+        },
+        {
+          "name": {
+            "en": "Think Digital: 1,000 euros off the first year",
+            "uz": "Think Digital: birinchi yilga 1 000 yevro chegirma",
+            "ru": "Think Digital: скидка 1 000 евро на первый год"
+          },
+          "covers": "part",
+          "note": {
+            "en": "Only at the Potsdam campus: Computer Science, Artificial Intelligence, Data Science, AI-Driven Business Innovation, Digital Transformation Leadership, Software Engineering.",
+            "uz": "Faqat Potsdam kampusida: Computer Science, Artificial Intelligence, Data Science, AI-Driven Business Innovation, Digital Transformation Leadership, Software Engineering.",
+            "ru": "Только в кампусе Потсдама: Computer Science, Artificial Intelligence, Data Science, AI-Driven Business Innovation, Digital Transformation Leadership, Software Engineering."
+          },
+          "source": "fees",
+          "quote": "Tech trailblazers at Gisma Campus Potsdam can benefit from €1000 discount from their first academic year on digital programmes."
+        },
+        {
+          "name": {
+            "en": "35% off for brothers, sisters and spouses",
+            "uz": "Aka-uka, opa-singil va turmush o'rtog'iga 35% chegirma",
+            "ru": "Скидка 35% для братьев, сестёр и супругов"
+          },
+          "covers": "part",
+          "note": {
+            "en": "If your brother, sister, husband or wife studies here. The whole year is then paid before the start. It cannot be joined with other discounts.",
+            "uz": "Aka-uka, opa-singil, eringiz yoki xotiningiz shu yerda o'qisa. Bunda butun yil puli boshlanishdan oldin to'lanadi. Boshqa chegirmalar bilan qo'shilmaydi.",
+            "ru": "Если здесь учится брат, сестра, муж или жена. Тогда весь год оплачивают до начала. С другими скидками не складывается."
+          },
+          "source": "fees",
+          "quote": "Enjoy a 35% discount on all programmes for siblings and spouses of enrolled students. … Full annual fee due before orientation, non-combinable with other offers"
+        }
+      ],
+      "required_documents": [
+        {
+          "type": "passport",
+          "source": "reg-ma",
+          "quote": "Copy of the identity card, for foreign applicants of the passport"
+        },
+        {
+          "type": "uni_diploma",
+          "translate": [
+            "en",
+            "de"
+          ],
+          "note": {
+            "en": "With a translation certified by a sworn translator. Gisma checks the degree in the German database of foreign degrees. Not finished yet: show it at the latest two months after enrolment.",
+            "uz": "Qasamyod qilgan tarjimon tasdiqlagan tarjima bilan. Gisma diplomni Germaniyaning xorijiy diplomlar bazasida tekshiradi. Hali bitirmagan bo'lsangiz, ro'yxatdan o'tgach ko'pi bilan ikki oyda ko'rsating.",
+            "ru": "С переводом, заверенным присяжным переводчиком. Gisma проверяет диплом по немецкой базе иностранных дипломов. Если ещё не окончили, покажите его не позже двух месяцев после зачисления."
+          },
+          "source": "reg-ma",
+          "quote": "Proof of having obtained the first professional qualification … Foreign language certificates must be accompanied by a German or English translation"
+        },
+        {
+          "type": "uni_transcript",
+          "note": {
+            "en": "If you are still studying, the marks so far.",
+            "uz": "Hali o'qiyotgan bo'lsangiz, hozirgacha bo'lgan baholar.",
+            "ru": "Если ещё учитесь, оценки на сегодня."
+          },
+          "source": "apply",
+          "quote": "submit the current transcripts for the years they have studied so far"
+        },
+        {
+          "type": "cv",
+          "source": "reg-ma",
+          "quote": "Curriculum vitae in tabular form"
+        },
+        {
+          "type": "motivation",
+          "required": false,
+          "note": {
+            "en": "Only for some programmes, those which are not specialised.",
+            "uz": "Faqat ayrim, ixtisoslashmagan dasturlar uchun.",
+            "ru": "Только для части программ, неспециализированных."
+          },
+          "source": "reg-ma",
+          "quote": "Letter of motivation (only for non-specialised Master programmes)"
+        },
+        {
+          "type": "language_cert",
+          "source": "reg-ma",
+          "quote": "Proof of required language skills"
+        }
+      ]
+    },
+    {
+      "code": "master-double",
+      "level": "master",
+      "name": {
+        "en": "Master's double degree with Kingston University London",
+        "uz": "Kingston University London bilan qo'sh diplomli magistratura",
+        "ru": "Магистратура с двойным дипломом Kingston University London"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "business",
+        "it"
+      ],
+      "majors": [
+        "International Business Management with one of six Gisma masters"
+      ],
+      "months": 24,
+      "method": "portal",
+      "apply_url": "https://apply.gisma.com/login",
+      "note": {
+        "en": "Two degrees: International Business Management from Kingston University London and one of six masters of Gisma. You study in Berlin.",
+        "uz": "Ikki diplom: Kingston University London'dan International Business Management va Gismaning oltita magistraturasidan biri. Berlinda o'qiysiz.",
+        "ru": "Два диплома: International Business Management от Kingston University London и одна из шести магистратур Gisma. Учёба в Берлине."
+      },
+      "source": "p-msc-international-business-management-double-degree",
+      "quote": "Location: Berlin Duration: 2 Years … The degree awarded upon completion of this programme is a double degree, jointly accredited and awarded by both Kingston University and Gisma University of Applied Sciences.",
+      "intakes": [
+        {
+          "term": "2027-04",
+          "note": {
+            "en": "Studies begin in this month, but no closing day is published. If you need a visa, Gisma's terms want your papers at least eight weeks before the start, and the visa itself takes two to three months.",
+            "uz": "O'qish shu oyda boshlanadi, lekin ariza qaysi kuni yopilishi e'lon qilinmagan. Viza kerak bo'lsa, Gisma shartlari hujjatlarni boshlanishdan kamida sakkiz hafta oldin so'raydi, vizaning o'zi esa ikki-uch oy oladi.",
+            "ru": "Учёба начинается в этом месяце, но последний день подачи не опубликован. Если нужна виза, условия Gisma требуют документы минимум за восемь недель до начала, а сама виза занимает два-три месяца."
+          },
+          "source": "p-msc-international-business-management-double-degree",
+          "said": false
+        },
+        {
+          "term": "2027-07",
+          "note": {
+            "en": "Studies begin in this month, but no closing day is published. If you need a visa, Gisma's terms want your papers at least eight weeks before the start, and the visa itself takes two to three months.",
+            "uz": "O'qish shu oyda boshlanadi, lekin ariza qaysi kuni yopilishi e'lon qilinmagan. Viza kerak bo'lsa, Gisma shartlari hujjatlarni boshlanishdan kamida sakkiz hafta oldin so'raydi, vizaning o'zi esa ikki-uch oy oladi.",
+            "ru": "Учёба начинается в этом месяце, но последний день подачи не опубликован. Если нужна виза, условия Gisma требуют документы минимум за восемь недель до начала, а сама виза занимает два-три месяца."
+          },
+          "source": "p-msc-international-business-management-double-degree",
+          "said": false
+        },
+        {
+          "term": "2027-10",
+          "note": {
+            "en": "Studies begin in this month, but no closing day is published. If you need a visa, Gisma's terms want your papers at least eight weeks before the start, and the visa itself takes two to three months.",
+            "uz": "O'qish shu oyda boshlanadi, lekin ariza qaysi kuni yopilishi e'lon qilinmagan. Viza kerak bo'lsa, Gisma shartlari hujjatlarni boshlanishdan kamida sakkiz hafta oldin so'raydi, vizaning o'zi esa ikki-uch oy oladi.",
+            "ru": "Учёба начинается в этом месяце, но последний день подачи не опубликован. Если нужна виза, условия Gisma требуют документы минимум за восемь недель до начала, а сама виза занимает два-три месяца."
+          },
+          "source": "p-msc-international-business-management-double-degree",
+          "said": false
+        }
+      ],
+      "admission_requirements": [
+        {
+          "kind": "education",
+          "need": "bachelor",
+          "note": {
+            "en": "With good marks. No average is named, nor how a diploma of Uzbekistan is judged: ask.",
+            "uz": "Yaxshi baholar bilan. O'rtacha ball ham, O'zbekiston diplomi qanday baholanishi ham aytilmagan: so'rang.",
+            "ru": "С хорошими оценками. Ни средний балл, ни оценка дипломов Узбекистана не указаны: спросите."
+          },
+          "source": "p-msc-international-business-management-double-degree",
+          "quote": "A strong honours degree or its equivalent from a recognised institution."
+        },
+        {
+          "kind": "other",
+          "mandatory": false,
+          "note": {
+            "en": "State recognition of the university runs until 31 March 2027. Ask in writing whether it has been extended before you pay: without it a degree may not count.",
+            "uz": "Universitetning davlat tan olishi 2027-yil 31-martgacha amal qiladi. Pul to'lashdan oldin uzaytirilganini yozma so'rang: busiz diplom tan olinmasligi mumkin.",
+            "ru": "Государственное признание вуза действует до 31 марта 2027 года. До оплаты письменно спросите, продлено ли оно: без него диплом могут не признать."
+          },
+          "source": "accred",
+          "quote": "State recognition has initially been granted until 31 March 2027."
+        }
+      ],
+      "language_routes": [
+        {
+          "kind": "certificate",
+          "test": "ielts",
+          "min_total": 6.5,
+          "sections": {
+            "listening": 6,
+            "reading": 6,
+            "writing": 6,
+            "speaking": 6
+          },
+          "note": {
+            "en": "An equal result of another exam counts too; which and how much is not said.",
+            "uz": "Boshqa imtihonning teng natijasi ham o'tadi; qaysi va qancha ekani aytilmagan.",
+            "ru": "Подойдёт и равный результат другого экзамена; какой и сколько, не сказано."
+          },
+          "source": "p-msc-international-business-management-double-degree",
+          "quote": "International students are required to achieve an IELTS score of 6.5 or its equivalent, ensuring no component falls below 6.0."
+        }
+      ],
+      "tuition_fees": [
+        {
+          "kind": "tuition",
+          "amount_min": 25100,
+          "currency": "EUR",
+          "per": "total",
+          "note": {
+            "en": "Paid ahead before the letter of acceptance: at least 2,500 euros, 3,000 for some countries. They are not named: ask about Uzbekistan. The rest in up to ten parts. No visa through no fault of yours: the money comes back less 150 euros (another Gisma paper says 250). After six months or a passed module nothing comes back.",
+            "uz": "Qabul xatidan oldin kamida 2 500 yevro oldindan to'lanadi, ayrim mamlakatlarga 3 000. Ular nomlanmagan: O'zbekiston haqida so'rang. Qolgani o'ntagacha bo'lib. Aybingizsiz viza berilmasa, pul 150 yevro ushlab qaytariladi (Gismaning boshqa hujjatida 250). Olti oydan keyin yoki modul topshirilgan bo'lsa, qaytarilmaydi.",
+            "ru": "До письма о зачислении платят минимум 2 500 евро, для некоторых стран 3 000. Они не названы: спросите об Узбекистане. Остальное – до десяти частей. Если визу не дали не по вашей вине, деньги вернут за вычетом 150 евро (в другом документе Gisma – 250). Через полгода или после сданного модуля не вернут."
+          },
+          "source": "p-msc-international-business-management-double-degree",
+          "quote": "Total Tuition Fee: € 25,100"
+        },
+        {
+          "kind": "application",
+          "amount_min": 0,
+          "currency": "EUR",
+          "per": "once",
+          "note": {
+            "en": "It is part of the tuition.",
+            "uz": "U o'qish puliga kiradi.",
+            "ru": "Входит в плату за учёбу."
+          },
+          "source": "fees",
+          "quote": "All-Inclusive Fees: Covers any application/enrollment, examination, and thesis fees."
+        },
+        {
+          "kind": "other",
+          "note": {
+            "en": "Semester ticket for Berlin and Potsdam transport: you must buy it every semester. The terms do not give the price.",
+            "uz": "Berlin va Potsdam transporti uchun semestr chiptasi: har semestr sotib olish shart. Narxi shartlarda yozilmagan.",
+            "ru": "Семестровый билет на транспорт Берлина и Потсдама: его нужно покупать каждый семестр. Цена в условиях не указана."
+          },
+          "source": "terms",
+          "said": false
+        },
+        {
+          "kind": "dormitory",
+          "amount_min": 399,
+          "currency": "EUR",
+          "per": "month",
+          "note": {
+            "en": "From this price, in Zossen, about 45 minutes from Berlin by train; for students of the Berlin campus. Programme pages name 599 for a shared room: ask what is free.",
+            "uz": "Shu narxdan, Zossenda, Berlindan poyezdda 45 daqiqacha; Berlin kampusi talabalariga. Dastur sahifalarida umumiy xona uchun 599 yozilgan: nima bo'shligini so'rang.",
+            "ru": "От этой цены, в Цоссене, около 45 минут от Берлина на поезде; для студентов берлинского кампуса. На страницах программ за место в общей комнате названо 599: спросите, что свободно."
+          },
+          "source": "accom",
+          "quote": "Rooms starting from €399 per month … exclusive access to Edge Student Hub"
+        }
+      ],
+      "scholarships": [
+        {
+          "name": {
+            "en": "35% off for brothers, sisters and spouses",
+            "uz": "Aka-uka, opa-singil va turmush o'rtog'iga 35% chegirma",
+            "ru": "Скидка 35% для братьев, сестёр и супругов"
+          },
+          "covers": "part",
+          "note": {
+            "en": "If your brother, sister, husband or wife studies here. The whole year is then paid before the start. It cannot be joined with other discounts.",
+            "uz": "Aka-uka, opa-singil, eringiz yoki xotiningiz shu yerda o'qisa. Bunda butun yil puli boshlanishdan oldin to'lanadi. Boshqa chegirmalar bilan qo'shilmaydi.",
+            "ru": "Если здесь учится брат, сестра, муж или жена. Тогда весь год оплачивают до начала. С другими скидками не складывается."
+          },
+          "source": "fees",
+          "quote": "Enjoy a 35% discount on all programmes for siblings and spouses of enrolled students. … Full annual fee due before orientation, non-combinable with other offers"
+        }
+      ],
+      "required_documents": [
+        {
+          "type": "passport",
+          "source": "reg-ma",
+          "quote": "Copy of the identity card, for foreign applicants of the passport"
+        },
+        {
+          "type": "uni_diploma",
+          "translate": [
+            "en",
+            "de"
+          ],
+          "note": {
+            "en": "With a translation certified by a sworn translator. Gisma checks the degree in the German database of foreign degrees. Not finished yet: show it at the latest two months after enrolment.",
+            "uz": "Qasamyod qilgan tarjimon tasdiqlagan tarjima bilan. Gisma diplomni Germaniyaning xorijiy diplomlar bazasida tekshiradi. Hali bitirmagan bo'lsangiz, ro'yxatdan o'tgach ko'pi bilan ikki oyda ko'rsating.",
+            "ru": "С переводом, заверенным присяжным переводчиком. Gisma проверяет диплом по немецкой базе иностранных дипломов. Если ещё не окончили, покажите его не позже двух месяцев после зачисления."
+          },
+          "source": "reg-ma",
+          "quote": "Proof of having obtained the first professional qualification … Foreign language certificates must be accompanied by a German or English translation"
+        },
+        {
+          "type": "uni_transcript",
+          "note": {
+            "en": "If you are still studying, the marks so far.",
+            "uz": "Hali o'qiyotgan bo'lsangiz, hozirgacha bo'lgan baholar.",
+            "ru": "Если ещё учитесь, оценки на сегодня."
+          },
+          "source": "apply",
+          "quote": "submit the current transcripts for the years they have studied so far"
+        },
+        {
+          "type": "cv",
+          "source": "reg-ma",
+          "quote": "Curriculum vitae in tabular form"
+        },
+        {
+          "type": "language_cert",
+          "source": "reg-ma",
+          "quote": "Proof of required language skills"
+        },
+        {
+          "type": "motivation",
+          "note": {
+            "en": "Your interest in business and why you go beyond your first field.",
+            "uz": "Biznesga qiziqishingiz va nega birinchi sohangizdan tashqariga chiqayotganingiz.",
+            "ru": "Ваш интерес к бизнесу и почему вы выходите за рамки первой специальности."
+          },
+          "source": "p-msc-international-business-management-double-degree",
+          "quote": "A compelling personal statement that showcases"
+        }
+      ]
+    },
+    {
+      "code": "global-mba",
+      "level": "master",
+      "name": {
+        "en": "Global MBA",
+        "uz": "Global MBA",
+        "ru": "Global MBA"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "business"
+      ],
+      "majors": [
+        "Business Administration"
+      ],
+      "months": 12,
+      "method": "portal",
+      "apply_url": "https://apply.gisma.com/login",
+      "note": {
+        "en": "In Potsdam, some classes may be in Berlin; the degree is awarded by Gisma. The price list says 60 credits, the programme page 65: ask which is right.",
+        "uz": "Potsdamda, ayrim darslar Berlinda bo'lishi mumkin; diplomni Gisma beradi. Narxlar ro'yxatida 60 kredit, dastur sahifasida 65: qaysi biri to'g'riligini so'rang.",
+        "ru": "В Потсдаме, часть занятий может быть в Берлине; диплом выдаёт Gisma. В прайсе 60 кредитов, на странице программы 65: спросите, что верно."
+      },
+      "source": "p-global-mba",
+      "quote": "Location: Potsdam, near Berlin Duration: 12 months (full-time) Intakes: Jan, Apr, Jul, Oct",
+      "intakes": [
+        {
+          "term": "2027-04",
+          "note": {
+            "en": "Studies begin in this month, but no closing day is published. If you need a visa, Gisma's terms want your papers at least eight weeks before the start, and the visa itself takes two to three months.",
+            "uz": "O'qish shu oyda boshlanadi, lekin ariza qaysi kuni yopilishi e'lon qilinmagan. Viza kerak bo'lsa, Gisma shartlari hujjatlarni boshlanishdan kamida sakkiz hafta oldin so'raydi, vizaning o'zi esa ikki-uch oy oladi.",
+            "ru": "Учёба начинается в этом месяце, но последний день подачи не опубликован. Если нужна виза, условия Gisma требуют документы минимум за восемь недель до начала, а сама виза занимает два-три месяца."
+          },
+          "source": "p-global-mba",
+          "said": false
+        },
+        {
+          "term": "2027-07",
+          "note": {
+            "en": "Studies begin in this month, but no closing day is published. If you need a visa, Gisma's terms want your papers at least eight weeks before the start, and the visa itself takes two to three months.",
+            "uz": "O'qish shu oyda boshlanadi, lekin ariza qaysi kuni yopilishi e'lon qilinmagan. Viza kerak bo'lsa, Gisma shartlari hujjatlarni boshlanishdan kamida sakkiz hafta oldin so'raydi, vizaning o'zi esa ikki-uch oy oladi.",
+            "ru": "Учёба начинается в этом месяце, но последний день подачи не опубликован. Если нужна виза, условия Gisma требуют документы минимум за восемь недель до начала, а сама виза занимает два-три месяца."
+          },
+          "source": "p-global-mba",
+          "said": false
+        },
+        {
+          "term": "2027-10",
+          "note": {
+            "en": "Studies begin in this month, but no closing day is published. If you need a visa, Gisma's terms want your papers at least eight weeks before the start, and the visa itself takes two to three months.",
+            "uz": "O'qish shu oyda boshlanadi, lekin ariza qaysi kuni yopilishi e'lon qilinmagan. Viza kerak bo'lsa, Gisma shartlari hujjatlarni boshlanishdan kamida sakkiz hafta oldin so'raydi, vizaning o'zi esa ikki-uch oy oladi.",
+            "ru": "Учёба начинается в этом месяце, но последний день подачи не опубликован. Если нужна виза, условия Gisma требуют документы минимум за восемь недель до начала, а сама виза занимает два-три месяца."
+          },
+          "source": "p-global-mba",
+          "said": false
+        }
+      ],
+      "admission_requirements": [
+        {
+          "kind": "education",
+          "need": "bachelor",
+          "note": {
+            "en": "Without a degree there is only the aptitude test, for people with at least eight years of relevant work.",
+            "uz": "Diplomsiz faqat maxsus sinov bor, sohada kamida sakkiz yil ishlaganlar uchun.",
+            "ru": "Без диплома есть только проверка пригодности, для тех, кто отработал по специальности не менее восьми лет."
+          },
+          "source": "p-global-mba",
+          "quote": "Bachelor’s degree in relevant discipline or equivalent work experience"
+        },
+        {
+          "kind": "work",
+          "years": 3,
+          "source": "reg-ma",
+          "quote": "a professional activity of at least three years after obtaining the first university degree is required"
+        },
+        {
+          "kind": "other",
+          "note": {
+            "en": "A bachelor's of 240 ECTS. Missing credits can be made up with relevant work after the degree, up to 30 a year.",
+            "uz": "240 ECTS kreditli bakalavr. Yetmagan kreditni diplomdan keyingi soha bo'yicha ish bilan to'ldirsa bo'ladi, yiliga 30 tagacha.",
+            "ru": "Бакалавриат на 240 ECTS. Недостающие кредиты можно набрать работой по специальности после диплома, до 30 за год."
+          },
+          "source": "reg-ma",
+          "quote": "in the case of Master's degree programmes with 60 ECTS credit points, a Bachelor's degree with 240 ECTS credit points must be proven"
+        },
+        {
+          "kind": "interview",
+          "note": {
+            "en": "With a lecturer of Gisma, about your English, your work and why you fit.",
+            "uz": "Gisma o'qituvchisi bilan: ingliz tilingiz, ishingiz va mosligingiz haqida.",
+            "ru": "С преподавателем Gisma: об английском, работе и о том, подходите ли вы."
+          },
+          "source": "p-global-mba",
+          "quote": "Personal Interview"
+        },
+        {
+          "kind": "other",
+          "mandatory": false,
+          "note": {
+            "en": "State recognition of the university runs until 31 March 2027. Ask in writing whether it has been extended before you pay: without it a degree may not count.",
+            "uz": "Universitetning davlat tan olishi 2027-yil 31-martgacha amal qiladi. Pul to'lashdan oldin uzaytirilganini yozma so'rang: busiz diplom tan olinmasligi mumkin.",
+            "ru": "Государственное признание вуза действует до 31 марта 2027 года. До оплаты письменно спросите, продлено ли оно: без него диплом могут не признать."
+          },
+          "source": "accred",
+          "quote": "State recognition has initially been granted until 31 March 2027."
+        }
+      ],
+      "language_routes": [
+        {
+          "kind": "certificate",
+          "test": "ielts",
+          "min_total": 6.5,
+          "sections": {
+            "listening": 6,
+            "reading": 6,
+            "writing": 6,
+            "speaking": 6
+          },
+          "note": {
+            "en": "TOEFL iBT, Pearson PTE and Duolingo count too, but their lowest scores are not named.",
+            "uz": "TOEFL iBT, Pearson PTE va Duolingo ham o'tadi, lekin eng past ballari aytilmagan.",
+            "ru": "Подойдут и TOEFL iBT, Pearson PTE, Duolingo, но их минимум не назван."
+          },
+          "source": "p-global-mba",
+          "quote": "English proficiency: B2 (IELTS 6.5 overall, no less than 6.0 in any component) or equivalent scores in TOEFL iBT, Pearson PTE or Duolingo"
+        },
+        {
+          "kind": "own_exam",
+          "language": "en",
+          "note": {
+            "en": "Free. The page does not say how it runs or what mark is needed.",
+            "uz": "Bepul. Qanday o'tishi va qancha ball kerakligi aytilmagan.",
+            "ru": "Бесплатно. Как он проходит и какой балл нужен, не сказано."
+          },
+          "source": "p-global-mba",
+          "quote": "Gisma also offers an English test free of charge."
+        },
+        {
+          "kind": "moi",
+          "language": "en",
+          "note": {
+            "en": "If your bachelor's already asked for English at this level. They decide in each case.",
+            "uz": "Agar bakalavriatingiz shu darajadagi ingliz tilini talab qilgan bo'lsa. Har bir holatda o'zlari hal qiladi.",
+            "ru": "Если ваш бакалавриат уже требовал английский такого уровня. Решают в каждом случае отдельно."
+          },
+          "source": "reg-ma",
+          "quote": "The proof is not required if the student comes from a country in which the language of the degree programme is the usual language of communication and teaching or if the student already has a degree for which the above-mentioned conditions or comparable ones already had to be fulfilled."
+        }
+      ],
+      "tuition_fees": [
+        {
+          "kind": "tuition",
+          "amount_min": 22500,
+          "currency": "EUR",
+          "per": "total",
+          "note": {
+            "en": "Paid ahead before the letter of acceptance: at least 2,500 euros, 3,000 for some countries. They are not named: ask about Uzbekistan. The rest in up to ten parts. No visa through no fault of yours: the money comes back less 150 euros (another Gisma paper says 250). After six months or a passed module nothing comes back.",
+            "uz": "Qabul xatidan oldin kamida 2 500 yevro oldindan to'lanadi, ayrim mamlakatlarga 3 000. Ular nomlanmagan: O'zbekiston haqida so'rang. Qolgani o'ntagacha bo'lib. Aybingizsiz viza berilmasa, pul 150 yevro ushlab qaytariladi (Gismaning boshqa hujjatida 250). Olti oydan keyin yoki modul topshirilgan bo'lsa, qaytarilmaydi.",
+            "ru": "До письма о зачислении платят минимум 2 500 евро, для некоторых стран 3 000. Они не названы: спросите об Узбекистане. Остальное – до десяти частей. Если визу не дали не по вашей вине, деньги вернут за вычетом 150 евро (в другом документе Gisma – 250). Через полгода или после сданного модуля не вернут."
+          },
+          "source": "fees",
+          "quote": "Global MBA (60 ECTS Credits) | 1 | € 22,500 … The standard minimum deposit is €2,500, with a higher minimum deposit of €3,000 for applicants from selected countries."
+        },
+        {
+          "kind": "application",
+          "amount_min": 0,
+          "currency": "EUR",
+          "per": "once",
+          "note": {
+            "en": "It is part of the tuition.",
+            "uz": "U o'qish puliga kiradi.",
+            "ru": "Входит в плату за учёбу."
+          },
+          "source": "fees",
+          "quote": "All-Inclusive Fees: Covers any application/enrollment, examination, and thesis fees."
+        },
+        {
+          "kind": "other",
+          "note": {
+            "en": "Semester ticket for Berlin and Potsdam transport: you must buy it every semester. The terms do not give the price.",
+            "uz": "Berlin va Potsdam transporti uchun semestr chiptasi: har semestr sotib olish shart. Narxi shartlarda yozilmagan.",
+            "ru": "Семестровый билет на транспорт Берлина и Потсдама: его нужно покупать каждый семестр. Цена в условиях не указана."
+          },
+          "source": "terms",
+          "said": false
+        }
+      ],
+      "scholarships": [
+        {
+          "name": {
+            "en": "35% off for brothers, sisters and spouses",
+            "uz": "Aka-uka, opa-singil va turmush o'rtog'iga 35% chegirma",
+            "ru": "Скидка 35% для братьев, сестёр и супругов"
+          },
+          "covers": "part",
+          "note": {
+            "en": "If your brother, sister, husband or wife studies here. The whole year is then paid before the start. It cannot be joined with other discounts.",
+            "uz": "Aka-uka, opa-singil, eringiz yoki xotiningiz shu yerda o'qisa. Bunda butun yil puli boshlanishdan oldin to'lanadi. Boshqa chegirmalar bilan qo'shilmaydi.",
+            "ru": "Если здесь учится брат, сестра, муж или жена. Тогда весь год оплачивают до начала. С другими скидками не складывается."
+          },
+          "source": "fees",
+          "quote": "Enjoy a 35% discount on all programmes for siblings and spouses of enrolled students. … Full annual fee due before orientation, non-combinable with other offers"
+        }
+      ],
+      "required_documents": [
+        {
+          "type": "passport",
+          "source": "reg-ma",
+          "quote": "Copy of the identity card, for foreign applicants of the passport"
+        },
+        {
+          "type": "uni_diploma",
+          "translate": [
+            "en",
+            "de"
+          ],
+          "note": {
+            "en": "With a translation certified by a sworn translator. Gisma checks the degree in the German database of foreign degrees. Not finished yet: show it at the latest two months after enrolment.",
+            "uz": "Qasamyod qilgan tarjimon tasdiqlagan tarjima bilan. Gisma diplomni Germaniyaning xorijiy diplomlar bazasida tekshiradi. Hali bitirmagan bo'lsangiz, ro'yxatdan o'tgach ko'pi bilan ikki oyda ko'rsating.",
+            "ru": "С переводом, заверенным присяжным переводчиком. Gisma проверяет диплом по немецкой базе иностранных дипломов. Если ещё не окончили, покажите его не позже двух месяцев после зачисления."
+          },
+          "source": "reg-ma",
+          "quote": "Proof of having obtained the first professional qualification … Foreign language certificates must be accompanied by a German or English translation"
+        },
+        {
+          "type": "uni_transcript",
+          "note": {
+            "en": "If you are still studying, the marks so far.",
+            "uz": "Hali o'qiyotgan bo'lsangiz, hozirgacha bo'lgan baholar.",
+            "ru": "Если ещё учитесь, оценки на сегодня."
+          },
+          "source": "apply",
+          "quote": "submit the current transcripts for the years they have studied so far"
+        },
+        {
+          "type": "cv",
+          "source": "reg-ma",
+          "quote": "Curriculum vitae in tabular form"
+        },
+        {
+          "type": "motivation",
+          "required": false,
+          "note": {
+            "en": "Only for some programmes, those which are not specialised.",
+            "uz": "Faqat ayrim, ixtisoslashmagan dasturlar uchun.",
+            "ru": "Только для части программ, неспециализированных."
+          },
+          "source": "reg-ma",
+          "quote": "Letter of motivation (only for non-specialised Master programmes)"
+        },
+        {
+          "type": "language_cert",
+          "source": "reg-ma",
+          "quote": "Proof of required language skills"
+        },
+        {
+          "type": "experience",
+          "note": {
+            "en": "A reference from your work; Gisma has a form for it.",
+            "uz": "Ish joyingizdan tavsifnoma; Gismaning shakli bor.",
+            "ru": "Характеристика с работы; у Gisma есть для неё форма."
+          },
+          "source": "p-global-mba",
+          "quote": "Job reference"
+        }
+      ]
+    }
+  ]
+}

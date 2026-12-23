@@ -1,0 +1,3818 @@
+{
+  "slug": "constructor",
+  "name": "Constructor University",
+  "name_local": "Constructor University Bremen",
+  "country": "DE",
+  "city": "Bremen",
+  "kind": "private",
+  "type": "university",
+  "website": "https://constructor.university/",
+  "aliases": [
+    "konstruktor",
+    "konstruktor universiteti",
+    "konstruktor yunivers",
+    "constructor university bremen",
+    "jacobs university",
+    "jacobs university bremen",
+    "yakobs universiteti",
+    "international university bremen",
+    "cub",
+    "конструктор",
+    "конструктор университет",
+    "университет конструктор",
+    "якобс",
+    "якобс университет",
+    "университет якобса бремен"
+  ],
+  "submit": "portal",
+  "about": {
+    "en": "A private university in Bremen, all in English, on a green campus with students from about 120 countries. Until 2022 it was called Jacobs University. Computer science, natural sciences, engineering, business and social sciences.",
+    "uz": "Bremendagi xususiy universitet, hammasi ingliz tilida, yashil kampusda 120 ga yaqin mamlakatdan talabalar. 2022-yilgacha Jacobs University deb atalgan. Informatika, tabiiy fanlar, muhandislik, biznes va ijtimoiy fanlar.",
+    "ru": "Частный университет в Бремене, всё на английском, зелёный кампус и студенты примерно из 120 стран. До 2022 года назывался Jacobs University. Информатика, естественные науки, инженерия, бизнес и социальные науки."
+  },
+  "sources": {
+    "pbs-faq": {
+      "url": "https://constructor.university/programs/pre-degree-programs/pre-bachelor-semester/faq",
+      "title": "Pre-Bachelor Semester: FAQ",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
+    },
+    "pbs-apply": {
+      "url": "https://constructor.university/programs/pre-degree-programs/pre-bachelor-semester/apply",
+      "title": "Pre-Bachelor Semester: application and fees",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
+    },
+    "pbs-book": {
+      "url": "https://constructor.university/sites/default/files/2026-09/PBS%20Handbook%202027.pdf",
+      "title": "Pre-Bachelor Semester handbook 2027",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
+    },
+    "presem-sheet": {
+      "url": "https://constructor.university/sites/default/files/2026-11/CU%20Fact%20Sheet_PreDegreeSemester_Cost%20of%20Attendance.pdf",
+      "title": "Cost of attendance 2027, pre-degree semester program",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
+    },
+    "efy": {
+      "url": "https://constructor.university/programs/pre-degree-programs/english-foundation-year",
+      "title": "English Foundation Year",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
+    },
+    "efy-apply": {
+      "url": "https://constructor.university/programs/pre-degree-programs/english-foundation-year/apply",
+      "title": "English Foundation Year: application and fees",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
+    },
+    "efy-faq": {
+      "url": "https://constructor.university/programs/pre-degree-programs/english-foundation-year/faq",
+      "title": "English Foundation Year: FAQ",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
+    },
+    "efy-book": {
+      "url": "https://constructor.university/sites/default/files/2026-08/EFY%20Handbook%202026-27.pdf",
+      "title": "English Foundation Year handbook 2026/27",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
+    },
+    "preyear-sheet": {
+      "url": "https://constructor.university/sites/default/files/2026-11/CU%20Fact%20Sheet_PreDegreeYear_Cost%20of%20Attendance.pdf",
+      "title": "Cost of attendance 2027-2028, pre-degree year programs",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
+    },
+    "ify": {
+      "url": "https://constructor.university/programs/pre-degree-programs/international-foundation-year",
+      "title": "International Foundation Year",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
+    },
+    "ify-apply": {
+      "url": "https://constructor.university/programs/pre-degree-programs/international-foundation-year/apply",
+      "title": "International Foundation Year: application and fees",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
+    },
+    "ify-faq": {
+      "url": "https://constructor.university/programs/pre-degree-programs/international-foundation-year/faq",
+      "title": "International Foundation Year: FAQ",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
+    },
+    "ify-book": {
+      "url": "https://constructor.university/sites/default/files/2026-08/IFY%20Handbook%202026-27.pdf",
+      "title": "International Foundation Year handbook 2026/27",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
+    },
+    "gateway-faq": {
+      "url": "https://constructor.university/programs/pre-degree-programs/gateway-year/faq",
+      "title": "Gateway Year: FAQ",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
+    },
+    "gateway-apply": {
+      "url": "https://constructor.university/programs/pre-degree-programs/gateway-year/apply",
+      "title": "Gateway Year: application and fees",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
+    },
+    "gy-book": {
+      "url": "https://constructor.university/sites/default/files/2026-08/GY%20Handbook%202026-27.pdf",
+      "title": "Gateway Year handbook 2026/27",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
+    },
+    "ugfaq": {
+      "url": "https://constructor.university/programs/undergraduate-education/faq-undergraduate-study",
+      "title": "FAQ undergraduate study",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
+    },
+    "ug-info": {
+      "url": "https://constructor.university/admission-aid/application-information-undergraduate",
+      "title": "Application information for undergraduates",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
+    },
+    "bach-sheet": {
+      "url": "https://constructor.university/sites/default/files/2026-11/2027-CU_Fact_Sheet_Bachelor_Cost_of_Attendance.pdf",
+      "title": "Cost of attendance 2027-2028, bachelor programs",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
+    },
+    "schol": {
+      "url": "https://constructor.university/scholarships",
+      "title": "Scholarships at Constructor University for Fall 2027",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
+    },
+    "ug-fin": {
+      "url": "https://constructor.university/admission-aid/financing-undergraduate",
+      "title": "Financing for undergraduates 2027/2028",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
+    },
+    "b-applied-computer-science": {
+      "url": "https://constructor.university/programs/undergraduate-education/applied-computer-science",
+      "title": "BSc Applied Computer Science (online)",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
+    },
+    "g-computer-science": {
+      "url": "https://constructor.university/programs/graduate-education/computer-science-software-engineering",
+      "title": "MSc Computer Science and Software Engineering",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
+    },
+    "grad-info": {
+      "url": "https://constructor.university/admission-aid/application-information-graduate",
+      "title": "Application information for graduates",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
+    },
+    "master-sheet": {
+      "url": "https://constructor.university/sites/default/files/2026-11/2027-CU_Fact_Sheet_Master_Cost_of_Attendance.pdf",
+      "title": "Cost of attendance 2027-2028, master programs",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
+    },
+    "gradfaq": {
+      "url": "https://constructor.university/programs/graduate-education/faq-graduate-study",
+      "title": "FAQ graduate study",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
+    },
+    "grad-fin": {
+      "url": "https://constructor.university/admission-aid/financing-graduate",
+      "title": "Financing for graduates 2027/2028",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
+    },
+    "mba": {
+      "url": "https://constructor.university/programs/mba-programs/mba-master-business-administration",
+      "title": "MBA - Master of Business Administration",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
+    },
+    "mba-book": {
+      "url": "https://constructor.university/sites/default/files/2026-08/MBA_Handbook_2026_v1_0.pdf",
+      "title": "MBA handbook 2026",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
+    },
+    "mba1": {
+      "url": "https://constructor.university/programs/mba-programs/one-year-mba",
+      "title": "One-Year MBA",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
+    },
+    "mba1-book": {
+      "url": "https://constructor.university/sites/default/files/2026-08/MBA_One-Year_Handbook_2026_v1_0.pdf",
+      "title": "One-Year MBA handbook 2026",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
+    },
+    "phd-info": {
+      "url": "https://constructor.university/admission-aid/application-information-phd",
+      "title": "Application information PhD",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
+    }
+  },
+  "accreditations": [],
+  "programs": [
+    {
+      "code": "pre-bachelor-semester",
+      "level": "foundation",
+      "name": {
+        "en": "Pre-Bachelor Semester",
+        "uz": "Bakalavr oldi semestri",
+        "ru": "Семестр перед бакалавриатом"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "business",
+        "it",
+        "engineering",
+        "science",
+        "health",
+        "social",
+        "humanities"
+      ],
+      "months": 5,
+      "method": "portal",
+      "apply_url": "https://apply.constructor.university/",
+      "note": {
+        "en": "One semester before the bachelor's that begins in autumn; some credits count there.",
+        "uz": "Kuzda boshlanadigan bakalavrdan oldingi bir semestr; kreditlarning bir qismi u yerda hisoblanadi.",
+        "ru": "Один семестр перед бакалавриатом, который начинается осенью; часть кредитов там засчитают."
+      },
+      "source": "pbs-faq",
+      "quote": "The Pre-Bachelor Semester (PBS) is a pre-degree program … Spring semester begins in February and ends in June.",
+      "intakes": [
+        {
+          "term": "2027-02",
+          "opens": "2026-10-01",
+          "closes": "2026-12-31",
+          "rolling": true,
+          "note": {
+            "en": "The handbook advised those who need a visa to apply by 15 October, because it can take three months. From Uzbekistan it is now hardly in time: ask first, or choose the autumn.",
+            "uz": "Qo'llanma viza kerak bo'lganlarga 15-oktabrgacha topshirishni maslahat bergan, chunki viza uch oygacha cho'ziladi. O'zbekistondan endi ulgurish qiyin: avval so'rang yoki kuzni tanlang.",
+            "ru": "Справочник советовал тем, кому нужна виза, подать до 15 октября: она может занять три месяца. Из Узбекистана уже трудно успеть: сначала спросите или выберите осень."
+          },
+          "source": "pbs-apply",
+          "quote": "Rolling Admissions (Visa and No Visa): October 1, 2026 – December 31, 2026"
+        }
+      ],
+      "admission_requirements": [
+        {
+          "kind": "education",
+          "need": "school",
+          "expected": true,
+          "note": {
+            "en": "The school must be finished before the semester begins.",
+            "uz": "Maktab semestr boshlanguncha bitirilgan bo'lishi kerak.",
+            "ru": "Школу нужно окончить до начала семестра."
+          },
+          "source": "pbs-book",
+          "quote": "All students who obtain a high school diploma or local equivalent prior to the start of the program"
+        },
+        {
+          "kind": "grade",
+          "on": {},
+          "source": "pbs-faq",
+          "quote": "We do not have grade or score minimums (except for the English language proficiency exams)."
+        },
+        {
+          "kind": "other",
+          "note": {
+            "en": "Your certificate gives direct entry to a university in Germany, or you will take SAT or ACT. The page does not say how certificates of Uzbekistan are judged: ask pre-degree@constructor.university before you pay.",
+            "uz": "Attestatingiz Germaniya universitetiga to'g'ridan-to'g'ri yo'l ochadi yoki SAT yo ACT topshirasiz. O'zbekiston attestati qanday baholanishi aytilmagan: pul to'lashdan oldin pre-degree@constructor.university dan so'rang.",
+            "ru": "Аттестат даёт прямое поступление в вуз Германии, или вы сдадите SAT либо ACT. Как оценивают аттестаты Узбекистана, не сказано: спросите pre-degree@constructor.university до оплаты."
+          },
+          "source": "pbs-faq",
+          "quote": "SAT or ACT may be required for enrollment, if your high school diploma does not grant you direct admission to a university in Germany."
+        },
+        {
+          "kind": "age",
+          "min": 16,
+          "source": "pbs-book",
+          "quote": "All students must be at least 16 years old when entering the program."
+        }
+      ],
+      "language_routes": [
+        {
+          "kind": "certificate",
+          "test": "ielts",
+          "min_total": 4.5,
+          "source": "pbs-apply",
+          "quote": "4.5 on the IELTS",
+          "note": {
+            "en": "This is for the English pathway. The preparation pathway asks for IELTS 6.5, TOEFL iBT 90, PTE 59 or Duolingo 110. Also accepted: Cambridge 140 (C).",
+            "uz": "Bu ingliz tili yo'nalishi uchun. Tayyorlov yo'nalishi IELTS 6.5, TOEFL iBT 90, PTE 59 yoki Duolingo 110 so'raydi. Cambridge 140 (C) ham o'tadi.",
+            "ru": "Это для языкового направления. Подготовительное требует IELTS 6.5, TOEFL iBT 90, PTE 59 или Duolingo 110. Подойдёт и Cambridge 140 (C)."
+          }
+        },
+        {
+          "kind": "certificate",
+          "test": "toefl",
+          "min_total": 45,
+          "source": "pbs-apply",
+          "quote": "minimum score of 45 on the TOEFL iBT"
+        },
+        {
+          "kind": "certificate",
+          "test": "pte",
+          "min_total": 43,
+          "source": "pbs-apply",
+          "quote": "43 on the Pearson PTE Academic"
+        },
+        {
+          "kind": "certificate",
+          "test": "duolingo",
+          "min_total": 65,
+          "source": "pbs-apply",
+          "quote": "65 on the Duolingo English test"
+        }
+      ],
+      "tuition_fees": [
+        {
+          "kind": "tuition",
+          "amount_min": 6000,
+          "currency": "EUR",
+          "per": "semester",
+          "year": 2027,
+          "note": {
+            "en": "Paid in advance: first a deposit of 1,000 euros, the rest before your visa appointment. The deposit comes back only if you get no visa although you did everything right.",
+            "uz": "Oldindan to'lanadi: avval 1 000 yevro garov, qolgani viza qabulidan oldin. Garov faqat hammasini to'g'ri qilib ham viza olmasangiz qaytariladi.",
+            "ru": "Платят заранее: сначала депозит 1 000 евро, остальное – до визита за визой. Депозит вернут, только если визу не дали не по вашей вине."
+          },
+          "source": "presem-sheet",
+          "quote": "Tuition … € 6,000"
+        },
+        {
+          "kind": "application",
+          "amount_min": 0,
+          "currency": "EUR",
+          "per": "once",
+          "source": "pbs-faq",
+          "quote": "No, Constructor University does not charge any application fee."
+        },
+        {
+          "kind": "other",
+          "amount_min": 940,
+          "currency": "EUR",
+          "per": "once",
+          "year": 2027,
+          "note": {
+            "en": "Enrolment fee, paid once and not again when you go on to the bachelor's here. 940 is for students from outside the EU; EU citizens pay 640.",
+            "uz": "Ro'yxatga olish to'lovi, bir marta; shu yerda bakalavrga o'tsangiz qayta olinmaydi. 940 – Yevropa Ittifoqidan tashqaridagilarga; EI fuqarolari 640 to'laydi.",
+            "ru": "Сбор за зачисление, один раз; при переходе здесь на бакалавриат его не берут снова. 940 – для студентов не из ЕС; граждане ЕС платят 640."
+          },
+          "source": "presem-sheet",
+          "quote": "€640 / €940 One-time enrollment fee (EU / non-EU)"
+        },
+        {
+          "kind": "other",
+          "amount_min": 95,
+          "currency": "EUR",
+          "per": "semester",
+          "year": 2027,
+          "note": {
+            "en": "University fee: student council, graduation and the like.",
+            "uz": "Universitet yig'imi: talabalar kengashi, bitiruv va hokazo.",
+            "ru": "Университетский сбор: студсовет, выпускной и прочее."
+          },
+          "source": "presem-sheet",
+          "quote": "University Fee … € 95"
+        },
+        {
+          "kind": "other",
+          "amount_min": 240,
+          "currency": "EUR",
+          "per": "semester",
+          "year": 2027,
+          "note": {
+            "en": "Semester ticket: local transport in all of Germany.",
+            "uz": "Semestr chiptasi: butun Germaniyada mahalliy transport.",
+            "ru": "Семестровый билет: местный транспорт по всей Германии."
+          },
+          "source": "presem-sheet",
+          "quote": "Semester Ticket … € 240"
+        },
+        {
+          "kind": "other",
+          "amount_min": 28,
+          "currency": "EUR",
+          "per": "semester",
+          "year": 2027,
+          "note": {
+            "en": "Radio and television fee, a duty for everybody who lives in Germany.",
+            "uz": "Radio va televideniye yig'imi, Germaniyada yashovchi hamma to'laydi.",
+            "ru": "Сбор за радио и телевидение, его платят все жители Германии."
+          },
+          "source": "presem-sheet",
+          "quote": "Broadcasting Fee … € 28"
+        },
+        {
+          "kind": "dormitory",
+          "amount_min": 2100,
+          "currency": "EUR",
+          "per": "semester",
+          "year": 2027,
+          "note": {
+            "en": "From this price, for a bed in a room for two. First-year and preparatory students live on campus.",
+            "uz": "Shu narxdan boshlab, ikki kishilik xonadagi joy. Birinchi kurs va tayyorlov talabalari kampusda yashaydi.",
+            "ru": "От этой цены, место в комнате на двоих. Первокурсники и слушатели подготовки живут в кампусе."
+          },
+          "source": "presem-sheet",
+          "quote": "Room (starting at) … € 2,100"
+        },
+        {
+          "kind": "other",
+          "amount_min": 2625,
+          "currency": "EUR",
+          "per": "semester",
+          "year": 2027,
+          "note": {
+            "en": "Meal plan: money to spend in the places to eat on campus.",
+            "uz": "Ovqat puli: kampusdagi oshxonalarda ishlatiladi.",
+            "ru": "Питание: деньги, которые тратят в столовых кампуса."
+          },
+          "source": "presem-sheet",
+          "quote": "Board/Meal Plan … € 2,625"
+        },
+        {
+          "kind": "other",
+          "amount_min": 1000,
+          "currency": "EUR",
+          "per": "once",
+          "year": 2027,
+          "note": {
+            "en": "Deposit for the room. You get it back if nothing is damaged.",
+            "uz": "Xona uchun garov. Hech narsa buzilmasa, qaytariladi.",
+            "ru": "Залог за комнату. Его вернут, если ничего не испорчено."
+          },
+          "source": "presem-sheet",
+          "quote": "Housing Security Deposit … € 1,000 … The security deposit is a refundable"
+        }
+      ],
+      "scholarships": [],
+      "required_documents": [
+        {
+          "type": "school_diploma",
+          "translate": [
+            "en",
+            "de"
+          ],
+          "note": {
+            "en": "A certified copy. If it is not in English or German, add an official translation with the translator's seal.",
+            "uz": "Tasdiqlangan nusxa. Ingliz yoki nemis tilida bo'lmasa, tarjimon muhri bosilgan rasmiy tarjima qo'shiladi.",
+            "ru": "Заверенная копия. Если документ не на английском или немецком, нужен официальный перевод с печатью переводчика."
+          },
+          "source": "pbs-apply",
+          "quote": "Certified copies of school transcripts of the last 2-3 years and a certified copy of the High School Certificate"
+        },
+        {
+          "type": "school_transcript",
+          "translate": [
+            "en",
+            "de"
+          ],
+          "note": {
+            "en": "Certified copies, of the last 2–3 years of school. If it is not in English or German, add an official translation with the translator's seal.",
+            "uz": "Tasdiqlangan nusxalar, maktabning oxirgi 2–3 yili uchun. Ingliz yoki nemis tilida bo'lmasa, tarjimon muhri bosilgan rasmiy tarjima qo'shiladi.",
+            "ru": "Заверенные копии за последние 2–3 года школы. Если документ не на английском или немецком, нужен официальный перевод с печатью переводчика."
+          },
+          "source": "pbs-apply",
+          "quote": "Certified copies of school transcripts of the last 2-3 years"
+        },
+        {
+          "type": "motivation",
+          "source": "pbs-apply",
+          "quote": "Online Application Form including a Personal Motivation Statement"
+        },
+        {
+          "type": "recommendation",
+          "source": "pbs-apply",
+          "quote": "Recommendation Letter from a counsellor or teacher"
+        },
+        {
+          "type": "language_cert",
+          "source": "pbs-apply",
+          "quote": "Proof of English-language proficiency at minimum B1 level"
+        },
+        {
+          "type": "other",
+          "note": {
+            "en": "Educational History Form: a form of the university about where you studied.",
+            "uz": "Educational History Form: qayerda o'qiganingiz haqidagi universitet shakli.",
+            "ru": "Educational History Form: форма вуза о том, где вы учились."
+          },
+          "source": "pbs-book",
+          "quote": "Educational History Form"
+        }
+      ]
+    },
+    {
+      "code": "foundation-efy",
+      "level": "foundation",
+      "name": {
+        "en": "English Foundation Year",
+        "uz": "Ingliz tili tayyorlov yili",
+        "ru": "Подготовительный год с английским"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "business",
+        "it",
+        "engineering",
+        "science",
+        "health",
+        "social",
+        "humanities"
+      ],
+      "months": 12,
+      "method": "portal",
+      "apply_url": "https://apply.constructor.university/",
+      "note": {
+        "en": "For weak English. If your school certificate does not open German universities directly, you also pass TestAS (190 points) and an entrance exam during the year; it opens Constructor University; other universities decide for themselves. SAT does not replace TestAS.",
+        "uz": "Ingliz tili kuchsizlar uchun. Attestatingiz nemis universitetiga to'g'ridan-to'g'ri yo'l ochmasa, yil davomida TestAS (190 ball) va kirish imtihonini ham topshirasiz; bu Constructor University'ga yo'l ochadi; boshqa universitetlar o'zlari hal qiladi. SAT TestAS o'rnini bosmaydi.",
+        "ru": "Для тех, у кого слабый английский. Если аттестат не открывает немецкие вузы напрямую, в течение года сдают ещё TestAS (190 баллов) и вступительный экзамен; это открывает Constructor University; другие вузы решают сами. SAT не заменяет TestAS."
+      },
+      "source": "efy",
+      "quote": "This one-year academic preparatory program is designed for students starting at A2 English proficiency level",
+      "intakes": [
+        {
+          "term": "2027-09",
+          "opens": "2026-10-01",
+          "closes": "2027-02-01",
+          "starts_on": "2027-09-01",
+          "note": {
+            "en": "Apply early: the visa takes time, and at some embassies long.",
+            "uz": "Ertaroq topshiring: viza vaqt oladi, ba'zi elchixonalarda uzoq.",
+            "ru": "Подавайте раньше: виза требует времени, в некоторых посольствах много."
+          },
+          "source": "efy-apply",
+          "quote": "Early Action: October 1, 2026 – February 1, 2027 … Please note that the next academic year starts on September 1, 2027."
+        },
+        {
+          "term": "2027-09",
+          "opens": "2027-02-02",
+          "closes": "2027-07-31",
+          "rolling": true,
+          "starts_on": "2027-09-01",
+          "note": {
+            "en": "Applications are read as they come in. If you need a visa, do not wait for July.",
+            "uz": "Arizalar kelishi bilan ko'riladi. Viza kerak bo'lsa, iyulni kutmang.",
+            "ru": "Заявки рассматривают по мере поступления. Если нужна виза, не ждите июля."
+          },
+          "source": "efy-apply",
+          "quote": "Rolling Admissions (Visa and No Visa): February 2, 2027 – July 31, 2027 … Please note that the next academic year starts on September 1, 2027."
+        }
+      ],
+      "admission_requirements": [
+        {
+          "kind": "education",
+          "need": "school",
+          "expected": true,
+          "note": {
+            "en": "While still at school you may send expected marks. O-Levels and AS-Levels are not enough.",
+            "uz": "Maktabda o'qiyotganda kutilayotgan baholarni yuborsa bo'ladi. O-Level va AS-Level yetarli emas.",
+            "ru": "Пока учитесь в школе, можно прислать ожидаемые оценки. O-Level и AS-Level недостаточно."
+          },
+          "source": "efy-apply",
+          "quote": "High school diploma or local equivalent … predicted grades are accepted at the time of application … We cannot accept O-Levels or AS-Levels as an entrance qualification."
+        },
+        {
+          "kind": "grade",
+          "on": {},
+          "source": "efy-faq",
+          "quote": "We do not have grade or score minimums (except for the English language proficiency exams)."
+        },
+        {
+          "kind": "other",
+          "note": {
+            "en": "Your certificate opens higher education in Germany, or you are ready to take TestAS this year. The page does not say how certificates of Uzbekistan are judged: ask pre-degree@constructor.university before you pay.",
+            "uz": "Attestatingiz Germaniyada oliy ta'limga yo'l ochadi yoki shu yili TestAS topshirishga tayyorsiz. O'zbekiston attestati qanday baholanishi aytilmagan: pul to'lashdan oldin pre-degree@constructor.university dan so'rang.",
+            "ru": "Аттестат открывает вузы Германии, или вы готовы сдать TestAS в этом году. Как оценивают аттестаты Узбекистана, не сказано: спросите pre-degree@constructor.university до оплаты."
+          },
+          "source": "efy-book",
+          "quote": "Minimum academic requirement is a High School Diploma/Cer- tificate recognized as a higher education entrance qualification in Germany. … entrance exam is taken during the English Foundation Year if needed"
+        },
+        {
+          "kind": "age",
+          "min": 16,
+          "source": "efy-book",
+          "quote": "All students must be at least 16 years old when entering the program."
+        }
+      ],
+      "language_routes": [
+        {
+          "kind": "certificate",
+          "test": "ielts",
+          "min_total": 3,
+          "note": {
+            "en": "The handbook for 2026/27 asks for more: IELTS 3.5, new TOEFL 2.5, Duolingo 40. Also accepted: Cambridge A2 Key 70.",
+            "uz": "2026/27 qo'llanmasi ko'proq so'raydi: IELTS 3.5, yangi TOEFL 2.5, Duolingo 40. Cambridge A2 Key 70 ham o'tadi.",
+            "ru": "Справочник 2026/27 требует больше: IELTS 3.5, новый TOEFL 2.5, Duolingo 40. Подойдёт и Cambridge A2 Key 70."
+          },
+          "source": "efy-apply",
+          "quote": "3.0 on the IELTS"
+        },
+        {
+          "kind": "certificate",
+          "test": "toefl",
+          "min_total": 14,
+          "source": "efy-apply",
+          "quote": "minimum score of 14 points on the TOEFL iBT"
+        },
+        {
+          "kind": "certificate",
+          "test": "pte",
+          "min_total": 30,
+          "source": "efy-apply",
+          "quote": "30 on the Pearson PTE Academic"
+        },
+        {
+          "kind": "certificate",
+          "test": "duolingo",
+          "min_total": 35,
+          "note": {
+            "en": "The handbook for 2026/27 asks for 40.",
+            "uz": "2026/27 qo'llanmasida 40 so'ralgan.",
+            "ru": "В справочнике 2026/27 – 40."
+          },
+          "source": "efy-apply",
+          "quote": "35 on the Duolingo English test"
+        },
+        {
+          "kind": "moi",
+          "language": "en",
+          "note": {
+            "en": "They decide in each case.",
+            "uz": "Har bir holatda o'zlari hal qiladi.",
+            "ru": "Решают в каждом случае отдельно."
+          },
+          "source": "efy-faq",
+          "quote": "If English is your native language or if you had English as a language of instruction for a minimum of 6 years, the test requirements may be waived."
+        }
+      ],
+      "tuition_fees": [
+        {
+          "kind": "tuition",
+          "amount_min": 13000,
+          "currency": "EUR",
+          "per": "year",
+          "year": 2027,
+          "note": {
+            "en": "Paid in advance: first a deposit of 1,000 euros, the rest before your visa appointment. The deposit comes back only if you get no visa although you did everything right.",
+            "uz": "Oldindan to'lanadi: avval 1 000 yevro garov, qolgani viza qabulidan oldin. Garov faqat hammasini to'g'ri qilib ham viza olmasangiz qaytariladi.",
+            "ru": "Платят заранее: сначала депозит 1 000 евро, остальное – до визита за визой. Депозит вернут, только если визу не дали не по вашей вине."
+          },
+          "source": "preyear-sheet",
+          "quote": "Tuition … € 13,000 … For one year"
+        },
+        {
+          "kind": "application",
+          "amount_min": 0,
+          "currency": "EUR",
+          "per": "once",
+          "source": "efy-faq",
+          "quote": "No, Constructor University does not charge any application fee."
+        },
+        {
+          "kind": "other",
+          "amount_min": 940,
+          "currency": "EUR",
+          "per": "once",
+          "year": 2027,
+          "note": {
+            "en": "Enrolment fee, paid once and not again when you go on to the bachelor's here. 940 is for students from outside the EU; EU citizens pay 640.",
+            "uz": "Ro'yxatga olish to'lovi, bir marta; shu yerda bakalavrga o'tsangiz qayta olinmaydi. 940 – Yevropa Ittifoqidan tashqaridagilarga; EI fuqarolari 640 to'laydi.",
+            "ru": "Сбор за зачисление, один раз; при переходе здесь на бакалавриат его не берут снова. 940 – для студентов не из ЕС; граждане ЕС платят 640."
+          },
+          "source": "preyear-sheet",
+          "quote": "€640 / €940 One-time enrollment fee (EU / non-EU) … The fee is paid once, at first enrollment."
+        },
+        {
+          "kind": "other",
+          "amount_min": 190,
+          "currency": "EUR",
+          "per": "year",
+          "year": 2027,
+          "note": {
+            "en": "University fee: student council, graduation and the like.",
+            "uz": "Universitet yig'imi: talabalar kengashi, bitiruv va hokazo.",
+            "ru": "Университетский сбор: студсовет, выпускной и прочее."
+          },
+          "source": "preyear-sheet",
+          "quote": "University Fee … € 190"
+        },
+        {
+          "kind": "other",
+          "amount_min": 480.96,
+          "currency": "EUR",
+          "per": "year",
+          "year": 2027,
+          "note": {
+            "en": "Semester ticket: local transport in all of Germany.",
+            "uz": "Semestr chiptasi: butun Germaniyada mahalliy transport.",
+            "ru": "Семестровый билет: местный транспорт по всей Германии."
+          },
+          "source": "preyear-sheet",
+          "quote": "Semester Ticket … € 480.96"
+        },
+        {
+          "kind": "other",
+          "amount_min": 56,
+          "currency": "EUR",
+          "per": "year",
+          "year": 2027,
+          "note": {
+            "en": "Radio and television fee, a duty for everybody who lives in Germany.",
+            "uz": "Radio va televideniye yig'imi, Germaniyada yashovchi hamma to'laydi.",
+            "ru": "Сбор за радио и телевидение, его платят все жители Германии."
+          },
+          "source": "preyear-sheet",
+          "quote": "Broadcasting Fee … € 56"
+        },
+        {
+          "kind": "dormitory",
+          "amount_min": 3780,
+          "currency": "EUR",
+          "per": "year",
+          "year": 2027,
+          "note": {
+            "en": "From this price, for a bed in a room for two. First-year and preparatory students live on campus.",
+            "uz": "Shu narxdan boshlab, ikki kishilik xonadagi joy. Birinchi kurs va tayyorlov talabalari kampusda yashaydi.",
+            "ru": "От этой цены, место в комнате на двоих. Первокурсники и слушатели подготовки живут в кампусе."
+          },
+          "source": "preyear-sheet",
+          "quote": "Room (starting at) … € 3,780"
+        },
+        {
+          "kind": "other",
+          "amount_min": 5250,
+          "currency": "EUR",
+          "per": "year",
+          "year": 2027,
+          "note": {
+            "en": "Meal plan: money to spend in the places to eat on campus.",
+            "uz": "Ovqat puli: kampusdagi oshxonalarda ishlatiladi.",
+            "ru": "Питание: деньги, которые тратят в столовых кампуса."
+          },
+          "source": "preyear-sheet",
+          "quote": "Board/Meal Plan … € 5,250"
+        },
+        {
+          "kind": "other",
+          "amount_min": 1000,
+          "currency": "EUR",
+          "per": "once",
+          "year": 2027,
+          "note": {
+            "en": "Deposit for the room. You get it back if nothing is damaged.",
+            "uz": "Xona uchun garov. Hech narsa buzilmasa, qaytariladi.",
+            "ru": "Залог за комнату. Его вернут, если ничего не испорчено."
+          },
+          "source": "preyear-sheet",
+          "quote": "Housing Security Deposit … € 1,000 … The security deposit is a refundable"
+        }
+      ],
+      "scholarships": [],
+      "required_documents": [
+        {
+          "type": "school_diploma",
+          "translate": [
+            "en",
+            "de"
+          ],
+          "note": {
+            "en": "A copy is enough to apply; if you are still at school, send the expected marks. Not in English or German: with an official translation. The handbook asks for certified copies.",
+            "uz": "Ariza uchun nusxa yetadi; hali maktabda bo'lsangiz, kutilayotgan baholarni yuboring. Ingliz yoki nemis tilida bo'lmasa, rasmiy tarjima bilan. Qo'llanmada tasdiqlangan nusxa so'raladi.",
+            "ru": "Для заявки хватит копии; если вы ещё в школе, пришлите ожидаемые оценки. Если не на английском и не на немецком – с официальным переводом. В справочнике просят заверенные копии."
+          },
+          "source": "efy-apply",
+          "quote": "Copy of your original high school certificate and transcripts of the last 2-3 years (predicted grades are accepted at the time of application)"
+        },
+        {
+          "type": "school_transcript",
+          "translate": [
+            "en",
+            "de"
+          ],
+          "note": {
+            "en": "Of the last 2–3 years of school.",
+            "uz": "Maktabning oxirgi 2–3 yili uchun.",
+            "ru": "За последние 2–3 года школы."
+          },
+          "source": "efy-apply",
+          "quote": "transcripts of the last 2-3 years (predicted grades are accepted at the time of application)"
+        },
+        {
+          "type": "motivation",
+          "source": "efy-apply",
+          "quote": "A personal motivation statement"
+        },
+        {
+          "type": "language_cert",
+          "source": "efy-apply",
+          "quote": "Proof of English language proficiency"
+        },
+        {
+          "type": "recommendation",
+          "required": false,
+          "note": {
+            "en": "Only if they ask; the handbook counts it as part of the application.",
+            "uz": "Faqat so'ralsa; qo'llanmada esa ariza tarkibida sanalgan.",
+            "ru": "Только если попросят; в справочнике оно названо частью заявки."
+          },
+          "source": "efy-apply",
+          "quote": "Official recommendation letter from a high school counsellor or a teacher on letterheaded paper (optional/upon request)"
+        },
+        {
+          "type": "other",
+          "note": {
+            "en": "Educational History Form: a form of the university about where you studied.",
+            "uz": "Educational History Form: qayerda o'qiganingiz haqidagi universitet shakli.",
+            "ru": "Educational History Form: форма вуза о том, где вы учились."
+          },
+          "source": "efy-book",
+          "quote": "Educational History Form"
+        }
+      ]
+    },
+    {
+      "code": "foundation-ify",
+      "level": "foundation",
+      "name": {
+        "en": "International Foundation Year",
+        "uz": "Xalqaro tayyorlov yili",
+        "ru": "Международный подготовительный год"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "business",
+        "it",
+        "engineering",
+        "science",
+        "health",
+        "social",
+        "humanities"
+      ],
+      "months": 12,
+      "method": "portal",
+      "apply_url": "https://apply.constructor.university/",
+      "note": {
+        "en": "Choose technology, science or society. If your school certificate does not open German universities directly, you also pass TestAS (190 points) and an entrance exam during the year; it opens Constructor University; other universities decide for themselves. SAT does not replace TestAS.",
+        "uz": "Texnologiya, tabiiy fanlar yoki jamiyat yo'nalishini tanlaysiz. Attestatingiz nemis universitetiga to'g'ridan-to'g'ri yo'l ochmasa, yil davomida TestAS (190 ball) va kirish imtihonini ham topshirasiz; bu Constructor University'ga yo'l ochadi; boshqa universitetlar o'zlari hal qiladi. SAT TestAS o'rnini bosmaydi.",
+        "ru": "На выбор: технологии, естественные науки или общество. Если аттестат не открывает немецкие вузы напрямую, в течение года сдают ещё TestAS (190 баллов) и вступительный экзамен; это открывает Constructor University; другие вузы решают сами. SAT не заменяет TestAS."
+      },
+      "source": "ify",
+      "quote": "This one-year academic preparatory program allows you to explore different fields of study",
+      "intakes": [
+        {
+          "term": "2027-09",
+          "opens": "2026-10-01",
+          "closes": "2027-02-01",
+          "starts_on": "2027-09-01",
+          "note": {
+            "en": "Apply early: the visa takes time, and at some embassies long.",
+            "uz": "Ertaroq topshiring: viza vaqt oladi, ba'zi elchixonalarda uzoq.",
+            "ru": "Подавайте раньше: виза требует времени, в некоторых посольствах много."
+          },
+          "source": "ify-apply",
+          "quote": "Early Action: October 1, 2026 – February 1, 2027 … Please note that the next academic year starts on September 1, 2027."
+        },
+        {
+          "term": "2027-09",
+          "opens": "2027-02-02",
+          "closes": "2027-07-31",
+          "rolling": true,
+          "starts_on": "2027-09-01",
+          "note": {
+            "en": "Applications are read as they come in. If you need a visa, do not wait for July.",
+            "uz": "Arizalar kelishi bilan ko'riladi. Viza kerak bo'lsa, iyulni kutmang.",
+            "ru": "Заявки рассматривают по мере поступления. Если нужна виза, не ждите июля."
+          },
+          "source": "ify-apply",
+          "quote": "Rolling Admissions (Visa and No Visa): February 2, 2027 – July 31, 2027 … Please note that the next academic year starts on September 1, 2027."
+        }
+      ],
+      "admission_requirements": [
+        {
+          "kind": "education",
+          "need": "school",
+          "expected": true,
+          "note": {
+            "en": "While still at school you may send expected marks. O-Levels and AS-Levels are not enough.",
+            "uz": "Maktabda o'qiyotganda kutilayotgan baholarni yuborsa bo'ladi. O-Level va AS-Level yetarli emas.",
+            "ru": "Пока учитесь в школе, можно прислать ожидаемые оценки. O-Level и AS-Level недостаточно."
+          },
+          "source": "ify-apply",
+          "quote": "High school diploma or local equivalent … predicted grades are accepted at the time of application … We cannot accept O-Levels or AS-Levels as an entrance qualification."
+        },
+        {
+          "kind": "grade",
+          "on": {},
+          "source": "ify-faq",
+          "quote": "We do not have grade or score minimums (except for the English language proficiency exams)."
+        },
+        {
+          "kind": "other",
+          "note": {
+            "en": "Your certificate opens higher education in Germany, or you are ready to take TestAS this year. The page does not say how certificates of Uzbekistan are judged: ask pre-degree@constructor.university before you pay.",
+            "uz": "Attestatingiz Germaniyada oliy ta'limga yo'l ochadi yoki shu yili TestAS topshirishga tayyorsiz. O'zbekiston attestati qanday baholanishi aytilmagan: pul to'lashdan oldin pre-degree@constructor.university dan so'rang.",
+            "ru": "Аттестат открывает вузы Германии, или вы готовы сдать TestAS в этом году. Как оценивают аттестаты Узбекистана, не сказано: спросите pre-degree@constructor.university до оплаты."
+          },
+          "source": "ify-book",
+          "quote": "Minimum academic requirement is a High School Diploma/Cer- tificate recognized as a higher education entrance qualification in Germany. … entrance exam is taken during the International Foundation Year if needed"
+        },
+        {
+          "kind": "age",
+          "min": 16,
+          "source": "ify-book",
+          "quote": "All students must be at least 16 years old when entering the program."
+        }
+      ],
+      "language_routes": [
+        {
+          "kind": "certificate",
+          "test": "ielts",
+          "min_total": 4.5,
+          "note": {
+            "en": "Also accepted: Cambridge 140 (C).",
+            "uz": "Cambridge 140 (C) ham o'tadi.",
+            "ru": "Подойдёт и Cambridge 140 (C)."
+          },
+          "source": "ify-apply",
+          "quote": "4.5 on the IELTS"
+        },
+        {
+          "kind": "certificate",
+          "test": "toefl",
+          "min_total": 45,
+          "source": "ify-apply",
+          "quote": "minimum score of 45 on the TOEFL iBT"
+        },
+        {
+          "kind": "certificate",
+          "test": "pte",
+          "min_total": 43,
+          "source": "ify-apply",
+          "quote": "43 on the Pearson PTE Academic"
+        },
+        {
+          "kind": "certificate",
+          "test": "duolingo",
+          "min_total": 65,
+          "source": "ify-apply",
+          "quote": "65 on the Duolingo English test"
+        },
+        {
+          "kind": "certificate",
+          "test": "toefl6",
+          "min_total": 3.5,
+          "source": "ify-book",
+          "quote": "minimum score of 3.5 on the new TOEFL"
+        },
+        {
+          "kind": "moi",
+          "language": "en",
+          "note": {
+            "en": "They decide in each case.",
+            "uz": "Har bir holatda o'zlari hal qiladi.",
+            "ru": "Решают в каждом случае отдельно."
+          },
+          "source": "ify-faq",
+          "quote": "If English is your native language or if you had English as a language of instruction for a minimum of 6 years, the test requirements may be waived."
+        }
+      ],
+      "tuition_fees": [
+        {
+          "kind": "tuition",
+          "amount_min": 13000,
+          "currency": "EUR",
+          "per": "year",
+          "year": 2027,
+          "note": {
+            "en": "Paid in advance: first a deposit of 1,000 euros, the rest before your visa appointment. The deposit comes back only if you get no visa although you did everything right.",
+            "uz": "Oldindan to'lanadi: avval 1 000 yevro garov, qolgani viza qabulidan oldin. Garov faqat hammasini to'g'ri qilib ham viza olmasangiz qaytariladi.",
+            "ru": "Платят заранее: сначала депозит 1 000 евро, остальное – до визита за визой. Депозит вернут, только если визу не дали не по вашей вине."
+          },
+          "source": "preyear-sheet",
+          "quote": "Tuition … € 13,000 … For one year"
+        },
+        {
+          "kind": "application",
+          "amount_min": 0,
+          "currency": "EUR",
+          "per": "once",
+          "source": "ify-faq",
+          "quote": "No, Constructor University does not charge any application fee."
+        },
+        {
+          "kind": "other",
+          "amount_min": 940,
+          "currency": "EUR",
+          "per": "once",
+          "year": 2027,
+          "note": {
+            "en": "Enrolment fee, paid once and not again when you go on to the bachelor's here. 940 is for students from outside the EU; EU citizens pay 640.",
+            "uz": "Ro'yxatga olish to'lovi, bir marta; shu yerda bakalavrga o'tsangiz qayta olinmaydi. 940 – Yevropa Ittifoqidan tashqaridagilarga; EI fuqarolari 640 to'laydi.",
+            "ru": "Сбор за зачисление, один раз; при переходе здесь на бакалавриат его не берут снова. 940 – для студентов не из ЕС; граждане ЕС платят 640."
+          },
+          "source": "preyear-sheet",
+          "quote": "€640 / €940 One-time enrollment fee (EU / non-EU) … The fee is paid once, at first enrollment."
+        },
+        {
+          "kind": "other",
+          "amount_min": 190,
+          "currency": "EUR",
+          "per": "year",
+          "year": 2027,
+          "note": {
+            "en": "University fee: student council, graduation and the like.",
+            "uz": "Universitet yig'imi: talabalar kengashi, bitiruv va hokazo.",
+            "ru": "Университетский сбор: студсовет, выпускной и прочее."
+          },
+          "source": "preyear-sheet",
+          "quote": "University Fee … € 190"
+        },
+        {
+          "kind": "other",
+          "amount_min": 480.96,
+          "currency": "EUR",
+          "per": "year",
+          "year": 2027,
+          "note": {
+            "en": "Semester ticket: local transport in all of Germany.",
+            "uz": "Semestr chiptasi: butun Germaniyada mahalliy transport.",
+            "ru": "Семестровый билет: местный транспорт по всей Германии."
+          },
+          "source": "preyear-sheet",
+          "quote": "Semester Ticket … € 480.96"
+        },
+        {
+          "kind": "other",
+          "amount_min": 56,
+          "currency": "EUR",
+          "per": "year",
+          "year": 2027,
+          "note": {
+            "en": "Radio and television fee, a duty for everybody who lives in Germany.",
+            "uz": "Radio va televideniye yig'imi, Germaniyada yashovchi hamma to'laydi.",
+            "ru": "Сбор за радио и телевидение, его платят все жители Германии."
+          },
+          "source": "preyear-sheet",
+          "quote": "Broadcasting Fee … € 56"
+        },
+        {
+          "kind": "dormitory",
+          "amount_min": 3780,
+          "currency": "EUR",
+          "per": "year",
+          "year": 2027,
+          "note": {
+            "en": "From this price, for a bed in a room for two. First-year and preparatory students live on campus.",
+            "uz": "Shu narxdan boshlab, ikki kishilik xonadagi joy. Birinchi kurs va tayyorlov talabalari kampusda yashaydi.",
+            "ru": "От этой цены, место в комнате на двоих. Первокурсники и слушатели подготовки живут в кампусе."
+          },
+          "source": "preyear-sheet",
+          "quote": "Room (starting at) … € 3,780"
+        },
+        {
+          "kind": "other",
+          "amount_min": 5250,
+          "currency": "EUR",
+          "per": "year",
+          "year": 2027,
+          "note": {
+            "en": "Meal plan: money to spend in the places to eat on campus.",
+            "uz": "Ovqat puli: kampusdagi oshxonalarda ishlatiladi.",
+            "ru": "Питание: деньги, которые тратят в столовых кампуса."
+          },
+          "source": "preyear-sheet",
+          "quote": "Board/Meal Plan … € 5,250"
+        },
+        {
+          "kind": "other",
+          "amount_min": 1000,
+          "currency": "EUR",
+          "per": "once",
+          "year": 2027,
+          "note": {
+            "en": "Deposit for the room. You get it back if nothing is damaged.",
+            "uz": "Xona uchun garov. Hech narsa buzilmasa, qaytariladi.",
+            "ru": "Залог за комнату. Его вернут, если ничего не испорчено."
+          },
+          "source": "preyear-sheet",
+          "quote": "Housing Security Deposit … € 1,000 … The security deposit is a refundable"
+        }
+      ],
+      "scholarships": [],
+      "required_documents": [
+        {
+          "type": "school_diploma",
+          "translate": [
+            "en",
+            "de"
+          ],
+          "note": {
+            "en": "A copy is enough to apply; if you are still at school, send the expected marks. Not in English or German: with an official translation. The handbook asks for certified copies.",
+            "uz": "Ariza uchun nusxa yetadi; hali maktabda bo'lsangiz, kutilayotgan baholarni yuboring. Ingliz yoki nemis tilida bo'lmasa, rasmiy tarjima bilan. Qo'llanmada tasdiqlangan nusxa so'raladi.",
+            "ru": "Для заявки хватит копии; если вы ещё в школе, пришлите ожидаемые оценки. Если не на английском и не на немецком – с официальным переводом. В справочнике просят заверенные копии."
+          },
+          "source": "ify-apply",
+          "quote": "Copy of your original high school certificate and transcripts of the last 2-3 years (predicted grades are accepted at the time of application)"
+        },
+        {
+          "type": "school_transcript",
+          "translate": [
+            "en",
+            "de"
+          ],
+          "note": {
+            "en": "Of the last 2–3 years of school.",
+            "uz": "Maktabning oxirgi 2–3 yili uchun.",
+            "ru": "За последние 2–3 года школы."
+          },
+          "source": "ify-apply",
+          "quote": "transcripts of the last 2-3 years (predicted grades are accepted at the time of application)"
+        },
+        {
+          "type": "motivation",
+          "source": "ify-apply",
+          "quote": "A personal motivation statement"
+        },
+        {
+          "type": "language_cert",
+          "source": "ify-apply",
+          "quote": "Proof of English language proficiency"
+        },
+        {
+          "type": "recommendation",
+          "required": false,
+          "note": {
+            "en": "Only if they ask; the handbook counts it as part of the application.",
+            "uz": "Faqat so'ralsa; qo'llanmada esa ariza tarkibida sanalgan.",
+            "ru": "Только если попросят; в справочнике оно названо частью заявки."
+          },
+          "source": "ify-apply",
+          "quote": "Official recommendation letter from a high school counsellor or a teacher on letterheaded paper (optional/upon request)"
+        },
+        {
+          "type": "other",
+          "note": {
+            "en": "Educational History Form: a form of the university about where you studied.",
+            "uz": "Educational History Form: qayerda o'qiganingiz haqidagi universitet shakli.",
+            "ru": "Educational History Form: форма вуза о том, где вы учились."
+          },
+          "source": "ify-book",
+          "quote": "Educational History Form"
+        }
+      ]
+    },
+    {
+      "code": "gateway-year",
+      "level": "foundation",
+      "name": {
+        "en": "Gateway Year",
+        "uz": "Gateway Year: bakalavrga o'tish yili",
+        "ru": "Gateway Year: переходный год"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "business",
+        "it",
+        "engineering",
+        "science",
+        "health",
+        "social",
+        "humanities"
+      ],
+      "months": 12,
+      "method": "portal",
+      "apply_url": "https://apply.constructor.university/",
+      "note": {
+        "en": "You already take courses of the bachelor's here, and they count later. Two ways: to raise your English, or to win the right to study with TestAS (190 points) and an entrance exam. SAT does not replace TestAS.",
+        "uz": "Shu yerdagi bakalavr fanlarini o'qiy boshlaysiz, ular keyin hisoblanadi. Ikki yo'l bor: ingliz tilini oshirish yoki TestAS (190 ball) va kirish imtihoni bilan o'qish huquqini olish. SAT TestAS o'rnini bosmaydi.",
+        "ru": "Вы уже проходите курсы здешнего бакалавриата, их потом засчитают. Два пути: подтянуть английский или получить право на учёбу через TestAS (190 баллов) и вступительный экзамен. SAT не заменяет TestAS."
+      },
+      "source": "gateway-faq",
+      "quote": "The Gateway Year is a one-year program consisting of two semesters.",
+      "intakes": [
+        {
+          "term": "2027-09",
+          "opens": "2026-10-01",
+          "closes": "2027-02-01",
+          "starts_on": "2027-09-01",
+          "note": {
+            "en": "Apply early: the visa takes time, and at some embassies long.",
+            "uz": "Ertaroq topshiring: viza vaqt oladi, ba'zi elchixonalarda uzoq.",
+            "ru": "Подавайте раньше: виза требует времени, в некоторых посольствах много."
+          },
+          "source": "gateway-apply",
+          "quote": "Early Action: October 1, 2026 – February 1, 2027 … Please note that the next academic year starts on September 1, 2027."
+        },
+        {
+          "term": "2027-09",
+          "opens": "2027-02-02",
+          "closes": "2027-07-31",
+          "rolling": true,
+          "starts_on": "2027-09-01",
+          "note": {
+            "en": "Applications are read as they come in. If you need a visa, do not wait for July.",
+            "uz": "Arizalar kelishi bilan ko'riladi. Viza kerak bo'lsa, iyulni kutmang.",
+            "ru": "Заявки рассматривают по мере поступления. Если нужна виза, не ждите июля."
+          },
+          "source": "gateway-apply",
+          "quote": "Rolling Admissions (Visa and No Visa): February 2, 2027 – July 31, 2027 … Please note that the next academic year starts on September 1, 2027."
+        }
+      ],
+      "admission_requirements": [
+        {
+          "kind": "education",
+          "need": "school",
+          "expected": true,
+          "note": {
+            "en": "O-Levels and AS-Levels are not enough. You must finish school before the year begins.",
+            "uz": "O-Level va AS-Level yetarli emas. Maktab o'quv yili boshlanguncha bitirilishi kerak.",
+            "ru": "O-Level и AS-Level недостаточно. Школу нужно окончить до начала учебного года."
+          },
+          "source": "gy-book",
+          "quote": "All students who obtain a high school diploma or local equivalent prior to the start of the aca- demic year may apply to the GY program"
+        },
+        {
+          "kind": "other",
+          "note": {
+            "en": "Your certificate opens higher education in Germany, or you are ready to take TestAS this year. The page does not say how certificates of Uzbekistan are judged: ask pre-degree@constructor.university before you pay.",
+            "uz": "Attestatingiz Germaniyada oliy ta'limga yo'l ochadi yoki shu yili TestAS topshirishga tayyorsiz. O'zbekiston attestati qanday baholanishi aytilmagan: pul to'lashdan oldin pre-degree@constructor.university dan so'rang.",
+            "ru": "Аттестат открывает вузы Германии, или вы готовы сдать TestAS в этом году. Как оценивают аттестаты Узбекистана, не сказано: спросите pre-degree@constructor.university до оплаты."
+          },
+          "source": "gy-book",
+          "quote": "Students within the Academic Qualification pathway are also required to pass the TestAS exam … Minimum academic requirement is a High School Diploma/Cer- tificate recognized as a higher education entrance qualification in Germany."
+        },
+        {
+          "kind": "age",
+          "min": 16,
+          "source": "gy-book",
+          "quote": "All students must be at least 16 years old when entering the program."
+        }
+      ],
+      "language_routes": [
+        {
+          "kind": "certificate",
+          "test": "ielts",
+          "min_total": 4.5,
+          "source": "gateway-apply",
+          "quote": "4.5 on the IELTS",
+          "note": {
+            "en": "This is for the English pathway, for those whose certificate already opens German universities. The academic pathway (TestAS) asks for IELTS 6.5, new TOEFL 4.5, PTE 59 or Duolingo 110. Also accepted: Cambridge 140 (C).",
+            "uz": "Bu ingliz tili yo'nalishi uchun: attestati nemis universitetlariga allaqachon yo'l ochadiganlarga. Akademik yo'nalish (TestAS) IELTS 6.5, yangi TOEFL 4.5, PTE 59 yoki Duolingo 110 so'raydi. Cambridge 140 (C) ham o'tadi.",
+            "ru": "Это для языкового направления – для тех, чей аттестат уже открывает немецкие вузы. Академическое (TestAS) требует IELTS 6.5, новый TOEFL 4.5, PTE 59 или Duolingo 110. Подойдёт и Cambridge 140 (C)."
+          }
+        },
+        {
+          "kind": "certificate",
+          "test": "toefl",
+          "min_total": 45,
+          "source": "gateway-apply",
+          "quote": "minimum score of 45 on the TOEFL iBT"
+        },
+        {
+          "kind": "certificate",
+          "test": "pte",
+          "min_total": 43,
+          "source": "gateway-apply",
+          "quote": "43 on the Pearson PTE Academic"
+        },
+        {
+          "kind": "certificate",
+          "test": "duolingo",
+          "min_total": 65,
+          "source": "gateway-apply",
+          "quote": "65 on the Duolingo English test"
+        },
+        {
+          "kind": "certificate",
+          "test": "toefl6",
+          "min_total": 3.5,
+          "note": {
+            "en": "For the English pathway; the academic one asks for 4.5.",
+            "uz": "Ingliz tili yo'nalishi uchun; akademik yo'nalish 4.5 so'raydi.",
+            "ru": "Для языкового направления; академическое требует 4.5."
+          },
+          "source": "gy-book",
+          "quote": "minimum score of 3.5 on the new TOEFL"
+        }
+      ],
+      "tuition_fees": [
+        {
+          "kind": "tuition",
+          "amount_min": 13000,
+          "currency": "EUR",
+          "per": "year",
+          "year": 2027,
+          "note": {
+            "en": "Paid in advance: first a deposit, whose sum stands in the offer, the rest before your visa appointment.",
+            "uz": "Oldindan to'lanadi: avval garov, miqdori taklifda yoziladi, qolgani viza qabulidan oldin.",
+            "ru": "Платят заранее: сначала депозит, сумма указана в приглашении, остальное – до визита за визой."
+          },
+          "source": "preyear-sheet",
+          "quote": "Tuition … € 13,000 … For one year"
+        },
+        {
+          "kind": "application",
+          "amount_min": 0,
+          "currency": "EUR",
+          "per": "once",
+          "source": "efy-faq",
+          "quote": "No, Constructor University does not charge any application fee."
+        },
+        {
+          "kind": "other",
+          "amount_min": 940,
+          "currency": "EUR",
+          "per": "once",
+          "year": 2027,
+          "note": {
+            "en": "Enrolment fee, paid once and not again when you go on to the bachelor's here. 940 is for students from outside the EU; EU citizens pay 640.",
+            "uz": "Ro'yxatga olish to'lovi, bir marta; shu yerda bakalavrga o'tsangiz qayta olinmaydi. 940 – Yevropa Ittifoqidan tashqaridagilarga; EI fuqarolari 640 to'laydi.",
+            "ru": "Сбор за зачисление, один раз; при переходе здесь на бакалавриат его не берут снова. 940 – для студентов не из ЕС; граждане ЕС платят 640."
+          },
+          "source": "preyear-sheet",
+          "quote": "€640 / €940 One-time enrollment fee (EU / non-EU) … The fee is paid once, at first enrollment."
+        },
+        {
+          "kind": "other",
+          "amount_min": 190,
+          "currency": "EUR",
+          "per": "year",
+          "year": 2027,
+          "note": {
+            "en": "University fee: student council, graduation and the like.",
+            "uz": "Universitet yig'imi: talabalar kengashi, bitiruv va hokazo.",
+            "ru": "Университетский сбор: студсовет, выпускной и прочее."
+          },
+          "source": "preyear-sheet",
+          "quote": "University Fee … € 190"
+        },
+        {
+          "kind": "other",
+          "amount_min": 480.96,
+          "currency": "EUR",
+          "per": "year",
+          "year": 2027,
+          "note": {
+            "en": "Semester ticket: local transport in all of Germany.",
+            "uz": "Semestr chiptasi: butun Germaniyada mahalliy transport.",
+            "ru": "Семестровый билет: местный транспорт по всей Германии."
+          },
+          "source": "preyear-sheet",
+          "quote": "Semester Ticket … € 480.96"
+        },
+        {
+          "kind": "other",
+          "amount_min": 56,
+          "currency": "EUR",
+          "per": "year",
+          "year": 2027,
+          "note": {
+            "en": "Radio and television fee, a duty for everybody who lives in Germany.",
+            "uz": "Radio va televideniye yig'imi, Germaniyada yashovchi hamma to'laydi.",
+            "ru": "Сбор за радио и телевидение, его платят все жители Германии."
+          },
+          "source": "preyear-sheet",
+          "quote": "Broadcasting Fee … € 56"
+        },
+        {
+          "kind": "dormitory",
+          "amount_min": 3780,
+          "currency": "EUR",
+          "per": "year",
+          "year": 2027,
+          "note": {
+            "en": "From this price, for a bed in a room for two. First-year and preparatory students live on campus.",
+            "uz": "Shu narxdan boshlab, ikki kishilik xonadagi joy. Birinchi kurs va tayyorlov talabalari kampusda yashaydi.",
+            "ru": "От этой цены, место в комнате на двоих. Первокурсники и слушатели подготовки живут в кампусе."
+          },
+          "source": "preyear-sheet",
+          "quote": "Room (starting at) … € 3,780"
+        },
+        {
+          "kind": "other",
+          "amount_min": 5250,
+          "currency": "EUR",
+          "per": "year",
+          "year": 2027,
+          "note": {
+            "en": "Meal plan: money to spend in the places to eat on campus.",
+            "uz": "Ovqat puli: kampusdagi oshxonalarda ishlatiladi.",
+            "ru": "Питание: деньги, которые тратят в столовых кампуса."
+          },
+          "source": "preyear-sheet",
+          "quote": "Board/Meal Plan … € 5,250"
+        },
+        {
+          "kind": "other",
+          "amount_min": 1000,
+          "currency": "EUR",
+          "per": "once",
+          "year": 2027,
+          "note": {
+            "en": "Deposit for the room. You get it back if nothing is damaged.",
+            "uz": "Xona uchun garov. Hech narsa buzilmasa, qaytariladi.",
+            "ru": "Залог за комнату. Его вернут, если ничего не испорчено."
+          },
+          "source": "preyear-sheet",
+          "quote": "Housing Security Deposit … € 1,000 … The security deposit is a refundable"
+        }
+      ],
+      "scholarships": [],
+      "required_documents": [
+        {
+          "type": "school_diploma",
+          "note": {
+            "en": "A certified copy.",
+            "uz": "Tasdiqlangan nusxa.",
+            "ru": "Заверенная копия."
+          },
+          "source": "gateway-apply",
+          "quote": "Certified copies of school transcripts of the last 2-3 years and a certified copy of the High School Certificate"
+        },
+        {
+          "type": "school_transcript",
+          "note": {
+            "en": "Certified copies, of the last 2–3 years of school.",
+            "uz": "Tasdiqlangan nusxalar, maktabning oxirgi 2–3 yili uchun.",
+            "ru": "Заверенные копии за последние 2–3 года школы."
+          },
+          "source": "gateway-apply",
+          "quote": "Certified copies of school transcripts of the last 2-3 years"
+        },
+        {
+          "type": "motivation",
+          "source": "gateway-apply",
+          "quote": "Online Application Form including a Personal Motivation Statement"
+        },
+        {
+          "type": "recommendation",
+          "source": "gateway-apply",
+          "quote": "Recommendation Letter from a counsellor or teacher"
+        },
+        {
+          "type": "language_cert",
+          "source": "gateway-apply",
+          "quote": "Proof of English-language proficiency at minimum B1 level"
+        },
+        {
+          "type": "other",
+          "note": {
+            "en": "Educational History Form: a form of the university about where you studied.",
+            "uz": "Educational History Form: qayerda o'qiganingiz haqidagi universitet shakli.",
+            "ru": "Educational History Form: форма вуза о том, где вы учились."
+          },
+          "source": "gy-book",
+          "quote": "Educational History Form"
+        }
+      ]
+    },
+    {
+      "code": "bachelor-en",
+      "level": "bachelor",
+      "name": {
+        "en": "Bachelor's in English",
+        "uz": "Ingliz tilidagi bakalavriat",
+        "ru": "Бакалавриат на английском"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "business",
+        "it",
+        "engineering",
+        "science",
+        "health",
+        "social",
+        "humanities"
+      ],
+      "majors": [
+        "Biochemistry and Cell Biology",
+        "Chemistry and Biotechnology",
+        "Earth Sciences and Sustainability",
+        "Mathematics, Modeling and Data Analytics",
+        "Medicinal Chemistry and Chemical Biology",
+        "Physics and Data Science",
+        "Artificial Intelligence",
+        "Computer Science",
+        "Computer Science – Cyber Security Specialization",
+        "Computer and Information Technology",
+        "Software, Data, and Technology",
+        "Electrical and Computer Engineering",
+        "Robotics and Intelligent Systems",
+        "Global Economics and Management",
+        "Industrial Engineering & Management",
+        "Integrated Social and Cognitive Psychology",
+        "International Business Administration",
+        "International Relations: Politics and History",
+        "Management, Decisions and Data Analytics",
+        "Management Information Systems"
+      ],
+      "months": 36,
+      "method": "portal",
+      "apply_url": "https://apply.constructor.university/",
+      "note": {
+        "en": "Private and recognised by the state; the degree comes from Constructor University. You may change the major during the first year. In the first year everybody lives on campus.",
+        "uz": "Xususiy va davlat tan olgan universitet; diplomni Constructor University beradi. Birinchi kursda yo'nalishni almashtirsa bo'ladi. Birinchi yil hamma kampusda yashaydi.",
+        "ru": "Частный вуз, признанный государством; диплом выдаёт Constructor University. На первом курсе специальность можно сменить. Первый год все живут в кампусе."
+      },
+      "source": "ugfaq",
+      "quote": "Every undergraduate program lasts six semesters (three years).",
+      "intakes": [
+        {
+          "term": "2027-09",
+          "opens": "2026-10-01",
+          "closes": "2027-02-01",
+          "note": {
+            "en": "Apply early: the visa takes time, and at some embassies long. The answer comes in 2 to 4 weeks.",
+            "uz": "Ertaroq topshiring: viza vaqt oladi, ba'zi elchixonalarda uzoq. Javob 2–4 haftada keladi.",
+            "ru": "Подавайте раньше: виза требует времени, в некоторых посольствах много. Ответ приходит через 2–4 недели."
+          },
+          "source": "ug-info",
+          "quote": "Early Action: October 1, 2026 – February 1, 2027"
+        },
+        {
+          "term": "2027-09",
+          "opens": "2027-02-02",
+          "closes": "2027-07-31",
+          "rolling": true,
+          "note": {
+            "en": "Applications are read as they come in. If you need a visa, do not wait for July.",
+            "uz": "Arizalar kelishi bilan ko'riladi. Viza kerak bo'lsa, iyulni kutmang.",
+            "ru": "Заявки рассматривают по мере поступления. Если нужна виза, не ждите июля."
+          },
+          "source": "ug-info",
+          "quote": "Rolling Admissions (Visa and No Visa): February 2, 2027 – July 31, 2027"
+        }
+      ],
+      "admission_requirements": [
+        {
+          "kind": "education",
+          "need": "school",
+          "expected": true,
+          "note": {
+            "en": "Before you finish school you get a conditional offer; it holds if the final marks are like those you sent.",
+            "uz": "Maktabni bitirmasdan shartli taklif beriladi; yakuniy baholar yuborganingizdek bo'lsa, u kuchda qoladi.",
+            "ru": "До окончания школы дают условное приглашение; оно действует, если итоговые оценки будут такими же, как присланные."
+          },
+          "source": "ugfaq",
+          "quote": "Yes, you can apply before receiving your high school certificate/diploma … this will be conditional on your achieving final grades"
+        },
+        {
+          "kind": "grade",
+          "on": {},
+          "note": {
+            "en": "Good marks still count: they decide about the place and the discount.",
+            "uz": "Yaxshi baholar baribir muhim: joy ham, chegirma ham shunga bog'liq.",
+            "ru": "Хорошие оценки всё равно важны: от них зависят и место, и скидка."
+          },
+          "source": "ugfaq",
+          "quote": "we do not have any particular minimum grade requirement"
+        },
+        {
+          "kind": "other",
+          "note": {
+            "en": "SAT or ACT before enrolment, if your school certificate alone does not open German universities. It is not needed to be admitted. You can also sit it on campus in October or December of the first semester. The page names no lowest score and does not say how certificates of Uzbekistan are judged: ask the admissions office.",
+            "uz": "Yozilishdan oldin SAT yoki ACT, agar attestatingizning o'zi nemis universitetiga yo'l ochmasa. Qabul uchun u kerak emas. Uni kampusda, birinchi semestrning oktabr yoki dekabrida ham topshirsa bo'ladi. Eng past ball va O'zbekiston attestati qanday baholanishi aytilmagan: qabul bo'limidan so'rang.",
+            "ru": "SAT или ACT до зачисления, если ваш аттестат сам по себе не открывает немецкие вузы. Для допуска он не нужен. Его можно сдать и в кампусе, в октябре или декабре первого семестра. Минимальный балл и оценка аттестатов Узбекистана не указаны: спросите приёмный отдел."
+          },
+          "source": "ug-info",
+          "quote": "if admitted, enrollment may require standardized testing if the high school diploma does not grant direct admission to a German university"
+        }
+      ],
+      "language_routes": [
+        {
+          "kind": "certificate",
+          "test": "ielts",
+          "min_total": 6.5,
+          "note": {
+            "en": "Also accepted: MET 58, Cambridge Proficiency (A, B, C, C1 pass), Advanced (A, B, C) or First (A), GCSE English A or B, SAT Reading and Writing 600, ACT Writing 9. No screenshots.",
+            "uz": "Bular ham o'tadi: MET 58, Cambridge Proficiency (A, B, C, C1 pass), Advanced (A, B, C) yoki First (A), GCSE ingliz tili A yoki B, SAT Reading and Writing 600, ACT Writing 9. Skrinshot olinmaydi.",
+            "ru": "Подойдут и MET 58, Cambridge Proficiency (A, B, C, C1 pass), Advanced (A, B, C) или First (A), GCSE по английскому A или B, SAT Reading and Writing 600, ACT Writing 9. Скриншоты не принимают."
+          },
+          "source": "ug-info",
+          "quote": "British Council IELTS (Int'l. English Language Testing System) | 6.5"
+        },
+        {
+          "kind": "certificate",
+          "test": "toefl6",
+          "min_total": 4.5,
+          "source": "ug-info",
+          "quote": "TOEFL iBT (New scoring system) | 4.5"
+        },
+        {
+          "kind": "certificate",
+          "test": "toefl",
+          "min_total": 90,
+          "source": "ug-info",
+          "quote": "TOEFL (Test of English as a Foreign Language) Internet based | 90"
+        },
+        {
+          "kind": "certificate",
+          "test": "duolingo",
+          "min_total": 110,
+          "source": "ug-info",
+          "quote": "Duolingo English Test | 110"
+        },
+        {
+          "kind": "certificate",
+          "test": "pte",
+          "min_total": 58,
+          "source": "ug-info",
+          "quote": "Pearson PTE Academic | 58"
+        },
+        {
+          "kind": "moi",
+          "language": "en",
+          "note": {
+            "en": "All lessons only in English for at least 6 years; native speakers need no test either.",
+            "uz": "Kamida 6 yil faqat ingliz tilida o'qigan bo'lsangiz; ona tili ingliz tili bo'lganlarga ham test kerak emas.",
+            "ru": "Если не менее 6 лет учились только на английском; носителям языка тест тоже не нужен."
+          },
+          "source": "ug-info",
+          "quote": "You will qualify for an English proficiency waiver if you … have been instructed exclusively in English for a minimum of 6 years"
+        },
+        {
+          "kind": "conditional",
+          "language": "en",
+          "course": "gateway-year",
+          "test": "ielts",
+          "min_total": 4.5,
+          "note": {
+            "en": "First the Gateway Year here: you study part of the first bachelor year and bring your English up to B2.",
+            "uz": "Avval shu yerdagi Gateway Year: bakalavr birinchi kursining bir qismini o'qiysiz va ingliz tilini B2 ga yetkazasiz.",
+            "ru": "Сначала здешний Gateway Year: часть первого курса бакалавриата и английский до B2."
+          },
+          "source": "gateway-apply",
+          "quote": "Proof of English-language proficiency at minimum B1 level (minimum score of 45 on the TOEFL iBT / 4.5 on the IELTS"
+        },
+        {
+          "kind": "conditional",
+          "language": "en",
+          "course": "foundation-efy",
+          "test": "ielts",
+          "min_total": 3,
+          "note": {
+            "en": "First the English Foundation Year here.",
+            "uz": "Avval shu yerdagi ingliz tili tayyorlov yili.",
+            "ru": "Сначала здешний подготовительный год английского."
+          },
+          "source": "efy-apply",
+          "quote": "minimum score of 14 points on the TOEFL iBT / 3.0 on the IELTS"
+        }
+      ],
+      "tuition_fees": [
+        {
+          "kind": "tuition",
+          "amount_min": 11925,
+          "currency": "EUR",
+          "per": "semester",
+          "year": 2027,
+          "note": {
+            "en": "1,000 of it is paid in advance to keep your place and is taken off the first bill. It is not paid back.",
+            "uz": "Shundan 1 000 joyingizni saqlab qolish uchun oldindan to'lanadi va birinchi hisobdan chegiriladi. U qaytarilmaydi.",
+            "ru": "1 000 из них платят заранее, чтобы закрепить место; их вычитают из первого счёта. Они не возвращаются."
+          },
+          "source": "bach-sheet",
+          "quote": "Tuition*** … € 11,925 … A one-time 1,000 EUR Enrollment Acceptance - Down Payment will need to be paid … will be automatically"
+        },
+        {
+          "kind": "application",
+          "amount_min": 0,
+          "currency": "EUR",
+          "per": "once",
+          "source": "ugfaq",
+          "quote": "No, Constructor University does not charge an application fee."
+        },
+        {
+          "kind": "other",
+          "amount_min": 940,
+          "currency": "EUR",
+          "per": "once",
+          "year": 2027,
+          "note": {
+            "en": "Enrolment fee, paid once. 940 is for students from outside the EU; EU citizens pay 640.",
+            "uz": "Ro'yxatga olish to'lovi, bir marta. 940 – Yevropa Ittifoqidan tashqaridagilarga; EI fuqarolari 640 to'laydi.",
+            "ru": "Сбор за зачисление, один раз. 940 – для студентов не из ЕС; граждане ЕС платят 640."
+          },
+          "source": "bach-sheet",
+          "quote": "€640 / €940 One-time enrollment fee (EU / non-EU)"
+        },
+        {
+          "kind": "other",
+          "amount_min": 95,
+          "currency": "EUR",
+          "per": "semester",
+          "year": 2027,
+          "note": {
+            "en": "University fee: student council, graduation and the like.",
+            "uz": "Universitet yig'imi: talabalar kengashi, bitiruv va hokazo.",
+            "ru": "Университетский сбор: студсовет, выпускной и прочее."
+          },
+          "source": "bach-sheet",
+          "quote": "University Fee … € 95"
+        },
+        {
+          "kind": "other",
+          "amount_min": 240,
+          "currency": "EUR",
+          "per": "semester",
+          "year": 2027,
+          "note": {
+            "en": "Semester ticket: local transport in all of Germany.",
+            "uz": "Semestr chiptasi: butun Germaniyada mahalliy transport.",
+            "ru": "Семестровый билет: местный транспорт по всей Германии."
+          },
+          "source": "bach-sheet",
+          "quote": "Semester Ticket … € 240"
+        },
+        {
+          "kind": "other",
+          "amount_min": 28,
+          "currency": "EUR",
+          "per": "semester",
+          "year": 2027,
+          "note": {
+            "en": "Radio and television fee, a duty for everybody who lives in Germany.",
+            "uz": "Radio va televideniye yig'imi, Germaniyada yashovchi hamma to'laydi.",
+            "ru": "Сбор за радио и телевидение, его платят все жители Германии."
+          },
+          "source": "bach-sheet",
+          "quote": "Broadcasting Fee … € 28"
+        },
+        {
+          "kind": "dormitory",
+          "amount_min": 1890,
+          "currency": "EUR",
+          "per": "semester",
+          "year": 2027,
+          "note": {
+            "en": "From this price, for a bed in a room for two. First-year and preparatory students live on campus.",
+            "uz": "Shu narxdan boshlab, ikki kishilik xonadagi joy. Birinchi kurs va tayyorlov talabalari kampusda yashaydi.",
+            "ru": "От этой цены, место в комнате на двоих. Первокурсники и слушатели подготовки живут в кампусе."
+          },
+          "source": "bach-sheet",
+          "quote": "Room (starting at) … € 1,890"
+        },
+        {
+          "kind": "other",
+          "amount_min": 2625,
+          "currency": "EUR",
+          "per": "semester",
+          "year": 2027,
+          "note": {
+            "en": "Meal plan: money to spend in the places to eat on campus.",
+            "uz": "Ovqat puli: kampusdagi oshxonalarda ishlatiladi.",
+            "ru": "Питание: деньги, которые тратят в столовых кампуса."
+          },
+          "source": "bach-sheet",
+          "quote": "Board/Meal Plan … € 2,625"
+        },
+        {
+          "kind": "other",
+          "amount_min": 1000,
+          "currency": "EUR",
+          "per": "once",
+          "year": 2027,
+          "note": {
+            "en": "Deposit for the room. You get it back if nothing is damaged.",
+            "uz": "Xona uchun garov. Hech narsa buzilmasa, qaytariladi.",
+            "ru": "Залог за комнату. Его вернут, если ничего не испорчено."
+          },
+          "source": "bach-sheet",
+          "quote": "Housing Security Deposit … € 1,000 … The security deposit is a refundable"
+        }
+      ],
+      "scholarships": [
+        {
+          "name": {
+            "en": "Academic achievement: up to 11,000 euros a year off",
+            "uz": "Yaxshi baholar uchun: yiliga 11 000 yevrogacha chegirma",
+            "ru": "За успехи в учёбе: скидка до 11 000 евро в год"
+          },
+          "covers": "part",
+          "note": {
+            "en": "Everybody who applies is considered, by the marks. You learn the sum right after admission. Other pages of the university name lower limits (10,000 and 7,000 euros): ask which holds.",
+            "uz": "Ariza bergan hamma ko'rib chiqiladi, baholariga qarab. Miqdorni qabuldan keyin darrov aytishadi. Universitetning boshqa sahifalarida chegara pastroq (10 000 va 7 000 yevro): qaysi biri to'g'riligini so'rang.",
+            "ru": "Рассматривают всех, кто подал заявку, по оценкам. Сумму сообщают сразу после зачисления. На других страницах вуза предел ниже (10 000 и 7 000 евро): спросите, что верно."
+          },
+          "source": "schol",
+          "quote": "Partial tuition coverage – up to €11,000 per academic year … No separate application is required."
+        },
+        {
+          "name": {
+            "en": "Tuition deferral: study now, pay part later",
+            "uz": "To'lovni kechiktirish: hozir o'qib, bir qismini keyin to'lash",
+            "ru": "Отсрочка платы: учёба сейчас, часть оплаты потом"
+          },
+          "note": {
+            "en": "Not a gift: you put off part of the fee and later pay back a share of your income for some years, once you earn above a set minimum.",
+            "uz": "Bu sovg'a emas: to'lovning bir qismi keyinga suriladi, keyin daromadingiz belgilangan miqdordan oshgach, bir necha yil uning bir ulushini to'laysiz.",
+            "ru": "Это не подарок: часть платы откладывают, а потом, когда доход превысит установленный минимум, вы несколько лет отдаёте его долю."
+          },
+          "source": "ug-fin",
+          "quote": "They consist of one or more types of financial support in the form of scholarships and tuition deferrals. You only start repaying the deferred tuition fees once you have successfully entered the job market."
+        },
+        {
+          "name": {
+            "en": "Stiftung Metall Unterweser: up to the whole tuition",
+            "uz": "Stiftung Metall Unterweser: butun o'qish puligacha",
+            "ru": "Stiftung Metall Unterweser: до всей платы"
+          },
+          "covers": "part",
+          "note": {
+            "en": "Together with the discount for marks. Won in the same scholarship selection, whose exam was in October 2026: ask whether anything is left.",
+            "uz": "Baholar uchun chegirma bilan birga. Xuddi shu stipendiya tanlovida beriladi, uning imtihoni 2026-yil oktabrda bo'lgan: joy qolgan-qolmaganini so'rang.",
+            "ru": "Вместе со скидкой за оценки. Даётся в том же отборе, экзамен был в октябре 2026 года: спросите, осталось ли что-нибудь."
+          },
+          "source": "schol",
+          "quote": "Stiftung Metall Unterweser (SMU) Scholarship | Up to full tuition (combined with academic achievement scholarship) | Not covered | All bachelor’s programs | Scholarship selection"
+        },
+        {
+          "name": {
+            "en": "Sparkasse: up to 5,250 euros a year",
+            "uz": "Sparkasse: yiliga 5 250 yevrogacha",
+            "ru": "Sparkasse: до 5 250 евро в год"
+          },
+          "covers": "part",
+          "note": {
+            "en": "Only for Mathematics, Modeling and Data Analytics. Won in the scholarship selection whose exam was in October 2026: ask whether anything is left.",
+            "uz": "Faqat Mathematics, Modeling and Data Analytics yo'nalishi uchun. Imtihoni 2026-yil oktabrda bo'lgan stipendiya tanlovida beriladi: joy qolgan-qolmaganini so'rang.",
+            "ru": "Только для Mathematics, Modeling and Data Analytics. Даётся в отборе, экзамен которого был в октябре 2026 года: спросите, осталось ли что-нибудь."
+          },
+          "source": "schol",
+          "quote": "Sparkasse Scholarship | Up to €5,250 / year | Not covered | BSc Mathematics, Modeling and Data Analytics | Scholarship selection"
+        },
+        {
+          "name": {
+            "en": "Beyond the Pond alumni: two of 3,000 euros a year",
+            "uz": "Beyond the Pond bitiruvchilari: yiliga 3 000 yevrodan ikkita",
+            "ru": "Выпускники Beyond the Pond: две по 3 000 евро в год"
+          },
+          "covers": "part",
+          "note": {
+            "en": "For good marks and activities outside school. They write to those who fit.",
+            "uz": "Yaxshi baho va maktabdan tashqari faollik uchun. Mos kelganlarga o'zlari yozadi.",
+            "ru": "За хорошие оценки и активность вне школы. Подходящим напишут сами."
+          },
+          "source": "schol",
+          "quote": "Two scholarships of €3,000 per academic year for the standard duration of studies. … No separate scholarship application is required"
+        },
+        {
+          "name": {
+            "en": "Talent for World Robot Olympiad participants",
+            "uz": "Robototexnika olimpiadasi ishtirokchilariga Talent",
+            "ru": "Talent для участников олимпиады роботов"
+          },
+          "covers": "part",
+          "note": {
+            "en": "For those who took part in the World Robot Olympiad. It has its own selection.",
+            "uz": "Butunjahon robototexnika olimpiadasida qatnashganlarga. Tanlovi alohida.",
+            "ru": "Для участников Всемирной олимпиады роботов. Отбор отдельный."
+          },
+          "source": "schol",
+          "quote": "Talent Scholarship for World Robot Olympiad (WRO) participants | Full tuition through extended academic achievement scholarship + tuition deferral | Not covered | All bachelor’s programs | Separate selection"
+        },
+        {
+          "name": {
+            "en": "Full Tuition Talent (closed for autumn 2027)",
+            "uz": "Full Tuition Talent (2027-yil kuzi uchun yopilgan)",
+            "ru": "Full Tuition Talent (на осень 2027 года закрыта)"
+          },
+          "note": {
+            "en": "It paid the whole tuition. Exam, then an interview. The exam for it ended on 29 October 2026, so it is closed for autumn 2027.",
+            "uz": "Butun o'qish pulini qoplardi. Imtihon, keyin suhbat. Buning imtihoni 2026-yil 29-oktabrda tugagan, 2027-yil kuzi uchun yopilgan.",
+            "ru": "Покрывала всю плату за учёбу. Экзамен, потом собеседование. Экзамен для неё закончился 29 октября 2026 года, на осень 2027 года она закрыта."
+          },
+          "source": "schol",
+          "quote": "Full Tuition Talent Scholarship | 100% tuition | Not covered | All bachelor’s & master’s programs … Register for and complete the scholarship examination by 29.10.2026, 14:00 UTC."
+        },
+        {
+          "name": {
+            "en": "Talent (closed for autumn 2027)",
+            "uz": "Talent (2027-yil kuzi uchun yopilgan)",
+            "ru": "Talent (на осень 2027 года закрыта)"
+          },
+          "note": {
+            "en": "A larger discount; up to 10,000 euros of the rest can be put off and paid back later. The exam for it ended on 29 October 2026, so it is closed for autumn 2027.",
+            "uz": "Kattaroq chegirma; qolganining 10 000 yevrogachasini keyinga surib, keyin to'lash mumkin. Buning imtihoni 2026-yil 29-oktabrda tugagan, 2027-yil kuzi uchun yopilgan.",
+            "ru": "Увеличенная скидка; из остатка до 10 000 евро можно отложить и вернуть позже. Экзамен для неё закончился 29 октября 2026 года, на осень 2027 года она закрыта."
+          },
+          "source": "schol",
+          "quote": "Talent Scholarship | Full tuition through extended academic achievement scholarship + tuition deferral | Not covered | All bachelor’s & master’s programs … The Tuition Deferral of up to €10,000 is an option … Register for and complete the scholarship examination by 29.10.2026, 14:00 UTC."
+        }
+      ],
+      "required_documents": [
+        {
+          "type": "passport",
+          "source": "ug-info",
+          "quote": "a passport – for EU and non-EU citizens"
+        },
+        {
+          "type": "school_diploma",
+          "translate": [
+            "en",
+            "de"
+          ],
+          "note": {
+            "en": "If you are still at school, you send it after you finish. The translation is made by a sworn translator.",
+            "uz": "Hali maktabda o'qiyotgan bo'lsangiz, bitirgach yuborasiz. Tarjimani qasamyod qilgan tarjimon qiladi.",
+            "ru": "Если вы ещё учитесь, пришлёте после окончания. Перевод делает присяжный переводчик."
+          },
+          "source": "ug-info",
+          "quote": "Applicants who have already completed high school need to provide their high school diploma, final grades … If any of the documents are not issued in English or German, they must be accompanied by a translated copy in English or German, completed by a sworn translator."
+        },
+        {
+          "type": "school_transcript",
+          "translate": [
+            "en",
+            "de"
+          ],
+          "note": {
+            "en": "Marks of the last 2–3 years of school.",
+            "uz": "Maktabning oxirgi 2–3 yilidagi baholar.",
+            "ru": "Оценки за последние 2–3 года школы."
+          },
+          "source": "ug-info",
+          "quote": "submit transcripts or report cards covering the last 2-3 years of their high school education, including grades 9, 10, 11 … If any of the documents are not issued in English or German, they must be accompanied by a translated copy in English or German, completed by a sworn translator."
+        },
+        {
+          "type": "language_cert",
+          "source": "ug-info",
+          "quote": "Please upload the proof of English proficiency as a PDF document."
+        },
+        {
+          "type": "motivation",
+          "note": {
+            "en": "An essay in English about your interests and why this programme.",
+            "uz": "Qiziqishlaringiz va nega aynan shu dastur haqida ingliz tilida insho.",
+            "ru": "Эссе на английском о ваших интересах и о том, почему эта программа."
+          },
+          "source": "ug-info",
+          "quote": "through a comprehensive essay. The essay should delve into your interests and motivation for choosing our university program"
+        },
+        {
+          "type": "cv",
+          "note": {
+            "en": "Name clubs, competitions and volunteering too.",
+            "uz": "To'garak, tanlov va ko'ngillilik ishlarini ham yozing.",
+            "ru": "Укажите и кружки, конкурсы, волонтёрство."
+          },
+          "source": "ug-info",
+          "quote": "Please submit the CV as one PDF file."
+        },
+        {
+          "type": "recommendation",
+          "required": false,
+          "note": {
+            "en": "Only if you have one or they ask for it. Without it, name your school counsellor or teacher on the form.",
+            "uz": "Bo'lsa yoki so'ralsa. Bo'lmasa, arizada maktabdagi maslahatchi yoki o'qituvchini yozing.",
+            "ru": "Только если оно есть или его попросят. Если нет, укажите в заявке школьного консультанта или учителя."
+          },
+          "source": "ug-info",
+          "quote": "A recommendation letter is optional/upon request."
+        },
+        {
+          "type": "other",
+          "required": false,
+          "note": {
+            "en": "SAT or ACT result, if you have taken the test.",
+            "uz": "SAT yoki ACT natijasi, agar topshirgan bo'lsangiz.",
+            "ru": "Результат SAT или ACT, если вы его сдавали."
+          },
+          "source": "ug-info",
+          "quote": "Students who have sat for SAT/ACT should submit their test as a PDF."
+        }
+      ]
+    },
+    {
+      "code": "bachelor-transfer",
+      "level": "bachelor",
+      "name": {
+        "en": "Bachelor's: transfer from another university",
+        "uz": "Bakalavriat: boshqa universitetdan ko'chirish",
+        "ru": "Бакалавриат: перевод из другого вуза"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "business",
+        "it",
+        "engineering",
+        "science",
+        "health",
+        "social",
+        "humanities"
+      ],
+      "majors": [
+        "Biochemistry and Cell Biology",
+        "Chemistry and Biotechnology",
+        "Earth Sciences and Sustainability",
+        "Mathematics, Modeling and Data Analytics",
+        "Medicinal Chemistry and Chemical Biology",
+        "Physics and Data Science",
+        "Artificial Intelligence",
+        "Computer Science",
+        "Computer Science – Cyber Security Specialization",
+        "Computer and Information Technology",
+        "Software, Data, and Technology",
+        "Electrical and Computer Engineering",
+        "Robotics and Intelligent Systems",
+        "Global Economics and Management",
+        "Industrial Engineering & Management",
+        "Integrated Social and Cognitive Psychology",
+        "International Business Administration",
+        "International Relations: Politics and History",
+        "Management, Decisions and Data Analytics",
+        "Management Information Systems"
+      ],
+      "method": "portal",
+      "apply_url": "https://apply.constructor.university/",
+      "note": {
+        "en": "Four to six weeks after admission you learn how many of your credits count and in which semester you begin.",
+        "uz": "Qabuldan 4–6 hafta o'tgach nechta kreditingiz hisoblanishi va qaysi semestrdan boshlashingiz aytiladi.",
+        "ru": "Через 4–6 недель после зачисления вы узнаете, сколько кредитов зачтут и с какого семестра начнёте."
+      },
+      "source": "ug-info",
+      "quote": "You are considered a transfer applicant if you have previously been enrolled at a university and received university-level credit for two or more semesters.",
+      "intakes": [
+        {
+          "term": "2027-02",
+          "opens": "2026-10-01",
+          "closes": "2026-12-31",
+          "note": {
+            "en": "Little time is left for a visa: ask before you apply.",
+            "uz": "Vizaga vaqt juda kam qolgan: topshirishdan oldin so'rang.",
+            "ru": "На визу остаётся мало времени: спросите до подачи."
+          },
+          "source": "ug-info",
+          "quote": "Spring Semester 2027: October 1, 2026 - December 31, 2026"
+        },
+        {
+          "term": "2027-09",
+          "opens": "2026-10-01",
+          "closes": "2027-02-01",
+          "note": {
+            "en": "Not later: the long period until July is for first-year students only.",
+            "uz": "Bundan kech emas: iyulgacha bo'lgan uzoq muddat faqat birinchi kurs uchun.",
+            "ru": "Не позже: длинный срок до июля только для первокурсников."
+          },
+          "source": "ug-info",
+          "quote": "Fall Semester 2027: October 1, 2026 - February 1, 2027"
+        }
+      ],
+      "admission_requirements": [
+        {
+          "kind": "education",
+          "need": "school",
+          "source": "ug-info",
+          "quote": "transcripts of their last two years of high school including the high school diploma or school-leaving certificate"
+        },
+        {
+          "kind": "other",
+          "note": {
+            "en": "Two or more semesters at a university are already behind you. With less you apply as a first-year student.",
+            "uz": "Universitetda ikki yoki undan ko'p semestr o'qib bo'lgansiz. Kam bo'lsa, birinchi kursga topshirasiz.",
+            "ru": "За плечами два семестра в вузе или больше. Если меньше, подают на первый курс."
+          },
+          "source": "ug-info",
+          "quote": "You are considered a transfer applicant if you have previously been enrolled at a university and received university-level credit for two or more semesters."
+        },
+        {
+          "kind": "other",
+          "note": {
+            "en": "SAT or ACT before enrolment, if your school certificate alone does not open German universities. It is not needed to be admitted. You can also sit it on campus in October or December of the first semester. The page names no lowest score and does not say how certificates of Uzbekistan are judged: ask the admissions office.",
+            "uz": "Yozilishdan oldin SAT yoki ACT, agar attestatingizning o'zi nemis universitetiga yo'l ochmasa. Qabul uchun u kerak emas. Uni kampusda, birinchi semestrning oktabr yoki dekabrida ham topshirsa bo'ladi. Eng past ball va O'zbekiston attestati qanday baholanishi aytilmagan: qabul bo'limidan so'rang.",
+            "ru": "SAT или ACT до зачисления, если ваш аттестат сам по себе не открывает немецкие вузы. Для допуска он не нужен. Его можно сдать и в кампусе, в октябре или декабре первого семестра. Минимальный балл и оценка аттестатов Узбекистана не указаны: спросите приёмный отдел."
+          },
+          "source": "ug-info",
+          "quote": "if admitted, enrollment may require standardized testing if the high school diploma does not grant direct admission to a German university"
+        }
+      ],
+      "language_routes": [
+        {
+          "kind": "certificate",
+          "test": "ielts",
+          "min_total": 6.5,
+          "note": {
+            "en": "Also accepted: MET 58, Cambridge Proficiency (A, B, C, C1 pass), Advanced (A, B, C) or First (A), GCSE English A or B, SAT Reading and Writing 600, ACT Writing 9. No screenshots.",
+            "uz": "Bular ham o'tadi: MET 58, Cambridge Proficiency (A, B, C, C1 pass), Advanced (A, B, C) yoki First (A), GCSE ingliz tili A yoki B, SAT Reading and Writing 600, ACT Writing 9. Skrinshot olinmaydi.",
+            "ru": "Подойдут и MET 58, Cambridge Proficiency (A, B, C, C1 pass), Advanced (A, B, C) или First (A), GCSE по английскому A или B, SAT Reading and Writing 600, ACT Writing 9. Скриншоты не принимают."
+          },
+          "source": "ug-info",
+          "quote": "British Council IELTS (Int'l. English Language Testing System) | 6.5"
+        },
+        {
+          "kind": "certificate",
+          "test": "toefl6",
+          "min_total": 4.5,
+          "source": "ug-info",
+          "quote": "TOEFL iBT (New scoring system) | 4.5"
+        },
+        {
+          "kind": "certificate",
+          "test": "toefl",
+          "min_total": 90,
+          "source": "ug-info",
+          "quote": "TOEFL (Test of English as a Foreign Language) Internet based | 90"
+        },
+        {
+          "kind": "certificate",
+          "test": "duolingo",
+          "min_total": 110,
+          "source": "ug-info",
+          "quote": "Duolingo English Test | 110"
+        },
+        {
+          "kind": "moi",
+          "language": "en",
+          "note": {
+            "en": "All lessons only in English for at least 6 years; native speakers need no test either.",
+            "uz": "Kamida 6 yil faqat ingliz tilida o'qigan bo'lsangiz; ona tili ingliz tili bo'lganlarga ham test kerak emas.",
+            "ru": "Если не менее 6 лет учились только на английском; носителям языка тест тоже не нужен."
+          },
+          "source": "ug-info",
+          "quote": "You will qualify for an English proficiency waiver if you … have been instructed exclusively in English for a minimum of 6 years"
+        }
+      ],
+      "tuition_fees": [
+        {
+          "kind": "tuition",
+          "amount_min": 11925,
+          "currency": "EUR",
+          "per": "semester",
+          "year": 2027,
+          "note": {
+            "en": "1,000 of it is paid in advance to keep your place and is taken off the first bill. It is not paid back. This is the price from the 2027 intake; the university's FAQ names 10,000 until then. For a start in February 2027 ask which one holds.",
+            "uz": "Shundan 1 000 joyingizni saqlab qolish uchun oldindan to'lanadi va birinchi hisobdan chegiriladi. U qaytarilmaydi. Bu 2027-yilgi qabuldan boshlab narx; universitetning savol-javob sahifasida ungacha 10 000 deyilgan. 2027-yil fevralda boshlasangiz, qaysi biri amal qilishini so'rang.",
+            "ru": "1 000 из них платят заранее, чтобы закрепить место; их вычитают из первого счёта. Они не возвращаются. Это цена с набора 2027 года; на странице вопросов вуза до него названы 10 000. Если начинаете в феврале 2027 года, спросите, какая действует."
+          },
+          "source": "bach-sheet",
+          "quote": "Tuition*** … € 11,925 … A one-time 1,000 EUR Enrollment Acceptance - Down Payment will need to be paid … will be automatically"
+        },
+        {
+          "kind": "application",
+          "amount_min": 0,
+          "currency": "EUR",
+          "per": "once",
+          "source": "ugfaq",
+          "quote": "No, Constructor University does not charge an application fee."
+        },
+        {
+          "kind": "other",
+          "amount_min": 940,
+          "currency": "EUR",
+          "per": "once",
+          "year": 2027,
+          "note": {
+            "en": "Enrolment fee, paid once. 940 is for students from outside the EU; EU citizens pay 640.",
+            "uz": "Ro'yxatga olish to'lovi, bir marta. 940 – Yevropa Ittifoqidan tashqaridagilarga; EI fuqarolari 640 to'laydi.",
+            "ru": "Сбор за зачисление, один раз. 940 – для студентов не из ЕС; граждане ЕС платят 640."
+          },
+          "source": "bach-sheet",
+          "quote": "€640 / €940 One-time enrollment fee (EU / non-EU)"
+        },
+        {
+          "kind": "other",
+          "amount_min": 95,
+          "currency": "EUR",
+          "per": "semester",
+          "year": 2027,
+          "note": {
+            "en": "University fee: student council, graduation and the like.",
+            "uz": "Universitet yig'imi: talabalar kengashi, bitiruv va hokazo.",
+            "ru": "Университетский сбор: студсовет, выпускной и прочее."
+          },
+          "source": "bach-sheet",
+          "quote": "University Fee … € 95"
+        },
+        {
+          "kind": "other",
+          "amount_min": 240,
+          "currency": "EUR",
+          "per": "semester",
+          "year": 2027,
+          "note": {
+            "en": "Semester ticket: local transport in all of Germany.",
+            "uz": "Semestr chiptasi: butun Germaniyada mahalliy transport.",
+            "ru": "Семестровый билет: местный транспорт по всей Германии."
+          },
+          "source": "bach-sheet",
+          "quote": "Semester Ticket … € 240"
+        },
+        {
+          "kind": "other",
+          "amount_min": 28,
+          "currency": "EUR",
+          "per": "semester",
+          "year": 2027,
+          "note": {
+            "en": "Radio and television fee, a duty for everybody who lives in Germany.",
+            "uz": "Radio va televideniye yig'imi, Germaniyada yashovchi hamma to'laydi.",
+            "ru": "Сбор за радио и телевидение, его платят все жители Германии."
+          },
+          "source": "bach-sheet",
+          "quote": "Broadcasting Fee … € 28"
+        },
+        {
+          "kind": "dormitory",
+          "amount_min": 1890,
+          "currency": "EUR",
+          "per": "semester",
+          "year": 2027,
+          "note": {
+            "en": "From this price, for a bed in a room for two. First-year and preparatory students live on campus.",
+            "uz": "Shu narxdan boshlab, ikki kishilik xonadagi joy. Birinchi kurs va tayyorlov talabalari kampusda yashaydi.",
+            "ru": "От этой цены, место в комнате на двоих. Первокурсники и слушатели подготовки живут в кампусе."
+          },
+          "source": "bach-sheet",
+          "quote": "Room (starting at) … € 1,890"
+        },
+        {
+          "kind": "other",
+          "amount_min": 2625,
+          "currency": "EUR",
+          "per": "semester",
+          "year": 2027,
+          "note": {
+            "en": "Meal plan: money to spend in the places to eat on campus.",
+            "uz": "Ovqat puli: kampusdagi oshxonalarda ishlatiladi.",
+            "ru": "Питание: деньги, которые тратят в столовых кампуса."
+          },
+          "source": "bach-sheet",
+          "quote": "Board/Meal Plan … € 2,625"
+        },
+        {
+          "kind": "other",
+          "amount_min": 1000,
+          "currency": "EUR",
+          "per": "once",
+          "year": 2027,
+          "note": {
+            "en": "Deposit for the room. You get it back if nothing is damaged.",
+            "uz": "Xona uchun garov. Hech narsa buzilmasa, qaytariladi.",
+            "ru": "Залог за комнату. Его вернут, если ничего не испорчено."
+          },
+          "source": "bach-sheet",
+          "quote": "Housing Security Deposit … € 1,000 … The security deposit is a refundable"
+        }
+      ],
+      "scholarships": [
+        {
+          "note": {
+            "en": "The scholarships on the page are for first-year applicants. Ask whether anything holds for a transfer.",
+            "uz": "Sahifadagi stipendiyalar birinchi kursga kiruvchilar uchun. Ko'chirishga nimadir berilishini so'rang.",
+            "ru": "Стипендии на странице – для первокурсников. Спросите, есть ли что-то при переводе."
+          },
+          "source": "schol",
+          "said": false
+        }
+      ],
+      "required_documents": [
+        {
+          "type": "passport",
+          "source": "ug-info",
+          "quote": "a passport – for EU and non-EU citizens"
+        },
+        {
+          "type": "uni_transcript",
+          "translate": [
+            "en",
+            "de"
+          ],
+          "note": {
+            "en": "A certified copy by post, or an electronic one sent by an official service.",
+            "uz": "Tasdiqlangan nusxa pochta orqali yoki rasmiy xizmat yuborgan elektron nusxa.",
+            "ru": "Заверенная копия по почте или электронная от официального сервиса."
+          },
+          "source": "ug-info",
+          "quote": "You send certified copies of your transcripts to us by post … If any of the documents are not issued in English or German, they must be accompanied by a translated copy in English or German, completed by a sworn translator."
+        },
+        {
+          "type": "school_diploma",
+          "translate": [
+            "en",
+            "de"
+          ],
+          "source": "ug-info",
+          "quote": "transcripts of their last two years of high school including the high school diploma or school-leaving certificate … If any of the documents are not issued in English or German, they must be accompanied by a translated copy in English or German, completed by a sworn translator."
+        },
+        {
+          "type": "school_transcript",
+          "translate": [
+            "en",
+            "de"
+          ],
+          "source": "ug-info",
+          "quote": "transcripts of their last two years of high school … If any of the documents are not issued in English or German, they must be accompanied by a translated copy in English or German, completed by a sworn translator."
+        },
+        {
+          "type": "language_cert",
+          "source": "ug-info",
+          "quote": "Proof of the English proficiency test results can be sent via the official agencies."
+        },
+        {
+          "type": "motivation",
+          "source": "ug-info",
+          "quote": "Next to a written essay we ask you to answer College-specific questions"
+        },
+        {
+          "type": "other",
+          "note": {
+            "en": "Form for the transfer of credits, with the course catalogue and syllabi of your university.",
+            "uz": "Kreditlarni o'tkazish shakli, universitetingizning kurslar katalogi va dasturlari bilan.",
+            "ru": "Форма перезачёта кредитов с каталогом курсов и программами вашего вуза."
+          },
+          "source": "ug-info",
+          "quote": "you will need to fill out this transfer credit application form and provide a course catalog from your previous university and syllabi from your previous courses"
+        },
+        {
+          "type": "recommendation",
+          "required": false,
+          "source": "ug-info",
+          "quote": "Recommendation letter (optional/upon request)"
+        }
+      ]
+    },
+    {
+      "code": "bachelor-online",
+      "level": "bachelor",
+      "name": {
+        "en": "Online bachelor's: Applied Computer Science",
+        "uz": "Onlayn bakalavriat: amaliy informatika",
+        "ru": "Онлайн-бакалавриат: прикладная информатика"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "it"
+      ],
+      "majors": [
+        "Applied Computer Science"
+      ],
+      "method": "portal",
+      "apply_url": "https://apply.constructor.university/",
+      "note": {
+        "en": "You study from home, over the internet. Not a way to live in Germany.",
+        "uz": "Uydan turib, internet orqali o'qiysiz. Germaniyada yashash yo'li emas.",
+        "ru": "Учёба из дома, через интернет. Это не способ жить в Германии."
+      },
+      "source": "b-applied-computer-science",
+      "quote": "Online program … € 5,000 Tuition per academic year … Application Period 2027: October 1, 2026 – August 15, 2027",
+      "intakes": [
+        {
+          "term": "2027-09",
+          "opens": "2026-10-01",
+          "closes": "2027-08-15",
+          "source": "b-applied-computer-science",
+          "quote": "October 1, 2026 – August 15, 2027 … Classes start the first week of September"
+        }
+      ],
+      "admission_requirements": [
+        {
+          "kind": "education",
+          "need": "school",
+          "expected": true,
+          "note": {
+            "en": "Before you finish school you get a conditional offer; it holds if the final marks are like those you sent.",
+            "uz": "Maktabni bitirmasdan shartli taklif beriladi; yakuniy baholar yuborganingizdek bo'lsa, u kuchda qoladi.",
+            "ru": "До окончания школы дают условное приглашение; оно действует, если итоговые оценки будут такими же, как присланные."
+          },
+          "source": "ugfaq",
+          "quote": "Yes, you can apply before receiving your high school certificate/diploma … this will be conditional on your achieving final grades"
+        },
+        {
+          "kind": "grade",
+          "on": {},
+          "note": {
+            "en": "Good marks still count: they decide about the place and the discount.",
+            "uz": "Yaxshi baholar baribir muhim: joy ham, chegirma ham shunga bog'liq.",
+            "ru": "Хорошие оценки всё равно важны: от них зависят и место, и скидка."
+          },
+          "source": "ugfaq",
+          "quote": "we do not have any particular minimum grade requirement"
+        },
+        {
+          "kind": "other",
+          "note": {
+            "en": "SAT or ACT before enrolment, if your school certificate alone does not open German universities. It is not needed to be admitted. You can also sit it on campus in October or December of the first semester. The page names no lowest score and does not say how certificates of Uzbekistan are judged: ask the admissions office.",
+            "uz": "Yozilishdan oldin SAT yoki ACT, agar attestatingizning o'zi nemis universitetiga yo'l ochmasa. Qabul uchun u kerak emas. Uni kampusda, birinchi semestrning oktabr yoki dekabrida ham topshirsa bo'ladi. Eng past ball va O'zbekiston attestati qanday baholanishi aytilmagan: qabul bo'limidan so'rang.",
+            "ru": "SAT или ACT до зачисления, если ваш аттестат сам по себе не открывает немецкие вузы. Для допуска он не нужен. Его можно сдать и в кампусе, в октябре или декабре первого семестра. Минимальный балл и оценка аттестатов Узбекистана не указаны: спросите приёмный отдел."
+          },
+          "source": "ug-info",
+          "quote": "if admitted, enrollment may require standardized testing if the high school diploma does not grant direct admission to a German university"
+        }
+      ],
+      "language_routes": [
+        {
+          "kind": "certificate",
+          "test": "ielts",
+          "min_total": 6.5,
+          "note": {
+            "en": "Also accepted: MET 58, Cambridge Proficiency (A, B, C, C1 pass), Advanced (A, B, C) or First (A), GCSE English A or B, SAT Reading and Writing 600, ACT Writing 9. No screenshots.",
+            "uz": "Bular ham o'tadi: MET 58, Cambridge Proficiency (A, B, C, C1 pass), Advanced (A, B, C) yoki First (A), GCSE ingliz tili A yoki B, SAT Reading and Writing 600, ACT Writing 9. Skrinshot olinmaydi.",
+            "ru": "Подойдут и MET 58, Cambridge Proficiency (A, B, C, C1 pass), Advanced (A, B, C) или First (A), GCSE по английскому A или B, SAT Reading and Writing 600, ACT Writing 9. Скриншоты не принимают."
+          },
+          "source": "ug-info",
+          "quote": "British Council IELTS (Int'l. English Language Testing System) | 6.5"
+        },
+        {
+          "kind": "certificate",
+          "test": "toefl6",
+          "min_total": 4.5,
+          "source": "ug-info",
+          "quote": "TOEFL iBT (New scoring system) | 4.5"
+        },
+        {
+          "kind": "certificate",
+          "test": "toefl",
+          "min_total": 90,
+          "source": "ug-info",
+          "quote": "TOEFL (Test of English as a Foreign Language) Internet based | 90"
+        },
+        {
+          "kind": "certificate",
+          "test": "duolingo",
+          "min_total": 110,
+          "source": "ug-info",
+          "quote": "Duolingo English Test | 110"
+        },
+        {
+          "kind": "certificate",
+          "test": "pte",
+          "min_total": 58,
+          "source": "ug-info",
+          "quote": "Pearson PTE Academic | 58"
+        },
+        {
+          "kind": "moi",
+          "language": "en",
+          "note": {
+            "en": "All lessons only in English for at least 6 years; native speakers need no test either.",
+            "uz": "Kamida 6 yil faqat ingliz tilida o'qigan bo'lsangiz; ona tili ingliz tili bo'lganlarga ham test kerak emas.",
+            "ru": "Если не менее 6 лет учились только на английском; носителям языка тест тоже не нужен."
+          },
+          "source": "ug-info",
+          "quote": "You will qualify for an English proficiency waiver if you … have been instructed exclusively in English for a minimum of 6 years"
+        }
+      ],
+      "tuition_fees": [
+        {
+          "kind": "tuition",
+          "amount_min": 5000,
+          "currency": "EUR",
+          "per": "year",
+          "note": {
+            "en": "This programme has no scholarships, no deferral of the fee and no other help with paying.",
+            "uz": "Bu dasturda stipendiya, to'lovni kechiktirish va boshqa moliyaviy yordam yo'q.",
+            "ru": "На этой программе нет ни стипендий, ни отсрочки платы, ни другой помощи с оплатой."
+          },
+          "source": "b-applied-computer-science",
+          "quote": "€ 5,000 Tuition per academic year … There is no financing option for this program (scholarships, tuition deferral program and need-based aid are not applicable to this online program)."
+        },
+        {
+          "kind": "application",
+          "amount_min": 0,
+          "currency": "EUR",
+          "per": "once",
+          "source": "ugfaq",
+          "quote": "No, Constructor University does not charge an application fee."
+        }
+      ],
+      "scholarships": [],
+      "required_documents": [
+        {
+          "type": "passport",
+          "source": "ug-info",
+          "quote": "a passport – for EU and non-EU citizens"
+        },
+        {
+          "type": "school_diploma",
+          "translate": [
+            "en",
+            "de"
+          ],
+          "note": {
+            "en": "If you are still at school, you send it after you finish. The translation is made by a sworn translator.",
+            "uz": "Hali maktabda o'qiyotgan bo'lsangiz, bitirgach yuborasiz. Tarjimani qasamyod qilgan tarjimon qiladi.",
+            "ru": "Если вы ещё учитесь, пришлёте после окончания. Перевод делает присяжный переводчик."
+          },
+          "source": "ug-info",
+          "quote": "Applicants who have already completed high school need to provide their high school diploma, final grades … If any of the documents are not issued in English or German, they must be accompanied by a translated copy in English or German, completed by a sworn translator."
+        },
+        {
+          "type": "school_transcript",
+          "translate": [
+            "en",
+            "de"
+          ],
+          "note": {
+            "en": "Marks of the last 2–3 years of school.",
+            "uz": "Maktabning oxirgi 2–3 yilidagi baholar.",
+            "ru": "Оценки за последние 2–3 года школы."
+          },
+          "source": "ug-info",
+          "quote": "submit transcripts or report cards covering the last 2-3 years of their high school education, including grades 9, 10, 11 … If any of the documents are not issued in English or German, they must be accompanied by a translated copy in English or German, completed by a sworn translator."
+        },
+        {
+          "type": "language_cert",
+          "source": "ug-info",
+          "quote": "Please upload the proof of English proficiency as a PDF document."
+        },
+        {
+          "type": "motivation",
+          "note": {
+            "en": "An essay in English about your interests and why this programme.",
+            "uz": "Qiziqishlaringiz va nega aynan shu dastur haqida ingliz tilida insho.",
+            "ru": "Эссе на английском о ваших интересах и о том, почему эта программа."
+          },
+          "source": "ug-info",
+          "quote": "through a comprehensive essay. The essay should delve into your interests and motivation for choosing our university program"
+        },
+        {
+          "type": "cv",
+          "note": {
+            "en": "Name clubs, competitions and volunteering too.",
+            "uz": "To'garak, tanlov va ko'ngillilik ishlarini ham yozing.",
+            "ru": "Укажите и кружки, конкурсы, волонтёрство."
+          },
+          "source": "ug-info",
+          "quote": "Please submit the CV as one PDF file."
+        },
+        {
+          "type": "recommendation",
+          "required": false,
+          "note": {
+            "en": "Only if you have one or they ask for it. Without it, name your school counsellor or teacher on the form.",
+            "uz": "Bo'lsa yoki so'ralsa. Bo'lmasa, arizada maktabdagi maslahatchi yoki o'qituvchini yozing.",
+            "ru": "Только если оно есть или его попросят. Если нет, укажите в заявке школьного консультанта или учителя."
+          },
+          "source": "ug-info",
+          "quote": "A recommendation letter is optional/upon request."
+        },
+        {
+          "type": "other",
+          "required": false,
+          "note": {
+            "en": "SAT or ACT result, if you have taken the test.",
+            "uz": "SAT yoki ACT natijasi, agar topshirgan bo'lsangiz.",
+            "ru": "Результат SAT или ACT, если вы его сдавали."
+          },
+          "source": "ug-info",
+          "quote": "Students who have sat for SAT/ACT should submit their test as a PDF."
+        }
+      ]
+    },
+    {
+      "code": "master-en",
+      "level": "master",
+      "name": {
+        "en": "Master's in English",
+        "uz": "Ingliz tilidagi magistratura",
+        "ru": "Магистратура на английском"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "it",
+        "engineering",
+        "science",
+        "business",
+        "health",
+        "social"
+      ],
+      "majors": [
+        "Data Science for Society and Business",
+        "Supply Chain Management",
+        "Advanced Software Technology",
+        "Computer Science and Engineering",
+        "Computer Science and Software Engineering",
+        "Data Engineering",
+        "Advanced Materials",
+        "Quantitative Life Science",
+        "Quantum Science and Information"
+      ],
+      "months": 24,
+      "method": "portal",
+      "apply_url": "https://apply.constructor.university/",
+      "note": {
+        "en": "Which bachelor fits is written in the handbook of each programme; professors look at it after you apply. The degree comes from Constructor University.",
+        "uz": "Qaysi bakalavr mosligi har bir dastur qo'llanmasida yozilgan; professorlar ariza berilgach ko'radi. Diplomni Constructor University beradi.",
+        "ru": "Какой бакалавриат подходит, сказано в справочнике каждой программы; профессора смотрят это после подачи. Диплом выдаёт Constructor University."
+      },
+      "source": "g-computer-science",
+      "quote": "Duration: 2 years full-time",
+      "intakes": [
+        {
+          "term": "2027-09",
+          "opens": "2026-10-01",
+          "closes": "2027-02-01",
+          "note": {
+            "en": "Apply early: the visa takes time, and at some embassies long. The answer comes in 3 to 4 weeks.",
+            "uz": "Ertaroq topshiring: viza vaqt oladi, ba'zi elchixonalarda uzoq. Javob 3–4 haftada keladi.",
+            "ru": "Подавайте раньше: виза требует времени, в некоторых посольствах много. Ответ приходит через 3–4 недели."
+          },
+          "source": "grad-info",
+          "quote": "Early Action: October 1, 2026 – February 1, 2027"
+        },
+        {
+          "term": "2027-09",
+          "opens": "2027-02-02",
+          "closes": "2027-07-31",
+          "rolling": true,
+          "note": {
+            "en": "Applications are read as they come in. If you need a visa, do not wait for July.",
+            "uz": "Arizalar kelishi bilan ko'riladi. Viza kerak bo'lsa, iyulni kutmang.",
+            "ru": "Заявки рассматривают по мере поступления. Если нужна виза, не ждите июля."
+          },
+          "source": "grad-info",
+          "quote": "Rolling Admissions (Visa and No Visa): February 2, 2027 – July 31, 2027"
+        }
+      ],
+      "admission_requirements": [
+        {
+          "kind": "education",
+          "need": "bachelor",
+          "expected": true,
+          "note": {
+            "en": "In the last year you may already apply: send the latest marks and a paper that you are enrolled.",
+            "uz": "Oxirgi kursda ham topshirsa bo'ladi: so'nggi baholar va o'qiyotganingiz haqidagi hujjatni yuboring.",
+            "ru": "На последнем курсе уже можно подавать: пришлите последние оценки и справку об учёбе."
+          },
+          "source": "grad-info",
+          "quote": "Submit your degree certificate/provisional degree confirmation (if you have not graduated yet)"
+        }
+      ],
+      "language_routes": [
+        {
+          "kind": "certificate",
+          "test": "ielts",
+          "min_total": 6.5,
+          "note": {
+            "en": "Also accepted: Cambridge Proficiency (A, B, C, C1 pass), Advanced (A, B, C) or First (A), TOEFL on paper 575, GRE Verbal 145. No screenshots.",
+            "uz": "Bular ham o'tadi: Cambridge Proficiency (A, B, C, C1 pass), Advanced (A, B, C) yoki First (A), qog'ozdagi TOEFL 575, GRE Verbal 145. Skrinshot olinmaydi.",
+            "ru": "Подойдут и Cambridge Proficiency (A, B, C, C1 pass), Advanced (A, B, C) или First (A), бумажный TOEFL 575, GRE Verbal 145. Скриншоты не принимают."
+          },
+          "source": "grad-info",
+          "quote": "British Council IELTS (Int'l. English Language Testing System) | 6.5"
+        },
+        {
+          "kind": "certificate",
+          "test": "toefl",
+          "min_total": 90,
+          "note": {
+            "en": "The page gives no minimum on the new scale from 1 to 6.",
+            "uz": "Yangi 1–6 shkala bo'yicha eng past ball aytilmagan.",
+            "ru": "Минимум по новой шкале 1–6 не указан."
+          },
+          "source": "grad-info",
+          "quote": "TOEFL (Test of English as a Foreign Language) Internet based | 90"
+        },
+        {
+          "kind": "certificate",
+          "test": "pte",
+          "min_total": 61,
+          "source": "grad-info",
+          "quote": "PTE Academic | 61"
+        },
+        {
+          "kind": "certificate",
+          "test": "duolingo",
+          "min_total": 110,
+          "source": "grad-info",
+          "quote": "Duolingo English Test | 110"
+        },
+        {
+          "kind": "moi",
+          "language": "en",
+          "note": {
+            "en": "A paper of your university that the whole bachelor's was in English only.",
+            "uz": "Bakalavriat to'liq faqat ingliz tilida bo'lgani haqida universitetingiz hujjati.",
+            "ru": "Справка вашего вуза, что весь бакалавриат был только на английском."
+          },
+          "source": "grad-info",
+          "quote": "you may provide a Proof of English Language Proficiency Certificate issued by your university registrar, clearly stating that your undergraduate program was taught exclusively in English"
+        }
+      ],
+      "tuition_fees": [
+        {
+          "kind": "tuition",
+          "amount_min": 11925,
+          "currency": "EUR",
+          "per": "semester",
+          "year": 2027,
+          "note": {
+            "en": "1,000 of it is paid in advance to keep your place and is taken off the first bill.",
+            "uz": "Shundan 1 000 joyingizni saqlab qolish uchun oldindan to'lanadi va birinchi hisobdan chegiriladi.",
+            "ru": "1 000 из них платят заранее, чтобы закрепить место; их вычитают из первого счёта."
+          },
+          "source": "master-sheet",
+          "quote": "Tuition*** … € 11,925 … A one-time 1,000 EUR Enrollment Acceptance - Down Payment will need to be paid to … It is not an additional payment"
+        },
+        {
+          "kind": "application",
+          "amount_min": 0,
+          "currency": "EUR",
+          "per": "once",
+          "source": "gradfaq",
+          "quote": "There is no application fee."
+        },
+        {
+          "kind": "other",
+          "amount_min": 940,
+          "currency": "EUR",
+          "per": "once",
+          "year": 2027,
+          "note": {
+            "en": "Enrolment fee, paid once. 940 is for students from outside the EU; EU citizens pay 640.",
+            "uz": "Ro'yxatga olish to'lovi, bir marta. 940 – Yevropa Ittifoqidan tashqaridagilarga; EI fuqarolari 640 to'laydi.",
+            "ru": "Сбор за зачисление, один раз. 940 – для студентов не из ЕС; граждане ЕС платят 640."
+          },
+          "source": "master-sheet",
+          "quote": "€640 / €940 One-time enrollment fee (EU / non-EU)"
+        },
+        {
+          "kind": "other",
+          "amount_min": 95,
+          "currency": "EUR",
+          "per": "semester",
+          "year": 2027,
+          "note": {
+            "en": "University fee: student council, graduation and the like.",
+            "uz": "Universitet yig'imi: talabalar kengashi, bitiruv va hokazo.",
+            "ru": "Университетский сбор: студсовет, выпускной и прочее."
+          },
+          "source": "master-sheet",
+          "quote": "University Fee … €95"
+        },
+        {
+          "kind": "other",
+          "amount_min": 240,
+          "currency": "EUR",
+          "per": "semester",
+          "year": 2027,
+          "note": {
+            "en": "Semester ticket: local transport in all of Germany.",
+            "uz": "Semestr chiptasi: butun Germaniyada mahalliy transport.",
+            "ru": "Семестровый билет: местный транспорт по всей Германии."
+          },
+          "source": "master-sheet",
+          "quote": "Semester Ticket … €240"
+        },
+        {
+          "kind": "dormitory",
+          "note": {
+            "en": "Flats off campus are offered to master students while there are any; you ask for one when you apply. The sheet gives no price.",
+            "uz": "Magistrlarga kampusdan tashqarida turar joy bor bo'lsa taklif qilinadi; ariza berayotganda so'raysiz. Narxi yozilmagan.",
+            "ru": "Магистрантам предлагают жильё вне кампуса, пока оно есть; его просят при подаче. Цена не указана."
+          },
+          "source": "master-sheet",
+          "said": false
+        }
+      ],
+      "scholarships": [
+        {
+          "name": {
+            "en": "Academic achievement: up to 11,000 euros a year off",
+            "uz": "Yaxshi baholar uchun: yiliga 11 000 yevrogacha chegirma",
+            "ru": "За успехи в учёбе: скидка до 11 000 евро в год"
+          },
+          "covers": "part",
+          "note": {
+            "en": "Everybody who applies is considered, by the marks. You learn the sum right after admission. Other pages of the university name lower limits (10,000 and 7,000 euros): ask which holds.",
+            "uz": "Ariza bergan hamma ko'rib chiqiladi, baholariga qarab. Miqdorni qabuldan keyin darrov aytishadi. Universitetning boshqa sahifalarida chegara pastroq (10 000 va 7 000 yevro): qaysi biri to'g'riligini so'rang.",
+            "ru": "Рассматривают всех, кто подал заявку, по оценкам. Сумму сообщают сразу после зачисления. На других страницах вуза предел ниже (10 000 и 7 000 евро): спросите, что верно."
+          },
+          "source": "schol",
+          "quote": "Partial tuition coverage – up to €11,000 per academic year … No separate application is required."
+        },
+        {
+          "name": {
+            "en": "Tuition deferral: study now, pay part later",
+            "uz": "To'lovni kechiktirish: hozir o'qib, bir qismini keyin to'lash",
+            "ru": "Отсрочка платы: учёба сейчас, часть оплаты потом"
+          },
+          "note": {
+            "en": "Not a gift: you put off part of the fee and later pay back a share of your income for some years, once you earn above a set minimum.",
+            "uz": "Bu sovg'a emas: to'lovning bir qismi keyinga suriladi, keyin daromadingiz belgilangan miqdordan oshgach, bir necha yil uning bir ulushini to'laysiz.",
+            "ru": "Это не подарок: часть платы откладывают, а потом, когда доход превысит установленный минимум, вы несколько лет отдаёте его долю."
+          },
+          "source": "grad-fin",
+          "quote": "Tuition Deferral Program"
+        },
+        {
+          "name": {
+            "en": "Full Tuition Talent (closed for autumn 2027)",
+            "uz": "Full Tuition Talent (2027-yil kuzi uchun yopilgan)",
+            "ru": "Full Tuition Talent (на осень 2027 года закрыта)"
+          },
+          "note": {
+            "en": "It paid the whole tuition. Exam, then an interview. The exam for it ended on 29 October 2026, so it is closed for autumn 2027.",
+            "uz": "Butun o'qish pulini qoplardi. Imtihon, keyin suhbat. Buning imtihoni 2026-yil 29-oktabrda tugagan, 2027-yil kuzi uchun yopilgan.",
+            "ru": "Покрывала всю плату за учёбу. Экзамен, потом собеседование. Экзамен для неё закончился 29 октября 2026 года, на осень 2027 года она закрыта."
+          },
+          "source": "schol",
+          "quote": "Full Tuition Talent Scholarship | 100% tuition | Not covered | All bachelor’s & master’s programs … Register for and complete the scholarship examination by 29.10.2026, 14:00 UTC."
+        },
+        {
+          "name": {
+            "en": "Talent (closed for autumn 2027)",
+            "uz": "Talent (2027-yil kuzi uchun yopilgan)",
+            "ru": "Talent (на осень 2027 года закрыта)"
+          },
+          "note": {
+            "en": "A larger discount; up to 10,000 euros of the rest can be put off and paid back later. The exam for it ended on 29 October 2026, so it is closed for autumn 2027.",
+            "uz": "Kattaroq chegirma; qolganining 10 000 yevrogachasini keyinga surib, keyin to'lash mumkin. Buning imtihoni 2026-yil 29-oktabrda tugagan, 2027-yil kuzi uchun yopilgan.",
+            "ru": "Увеличенная скидка; из остатка до 10 000 евро можно отложить и вернуть позже. Экзамен для неё закончился 29 октября 2026 года, на осень 2027 года она закрыта."
+          },
+          "source": "schol",
+          "quote": "Talent Scholarship | Full tuition through extended academic achievement scholarship + tuition deferral | Not covered | All bachelor’s & master’s programs … The Tuition Deferral of up to €10,000 is an option … Register for and complete the scholarship examination by 29.10.2026, 14:00 UTC."
+        }
+      ],
+      "required_documents": [
+        {
+          "type": "passport",
+          "source": "grad-info",
+          "quote": "a passport – for EU and non-EU citizens"
+        },
+        {
+          "type": "uni_diploma",
+          "translate": [
+            "en",
+            "de"
+          ],
+          "note": {
+            "en": "Not finished yet: a provisional confirmation. The translation is made by a sworn translator.",
+            "uz": "Hali bitirmagan bo'lsangiz: vaqtinchalik ma'lumotnoma. Tarjimani qasamyod qilgan tarjimon qiladi.",
+            "ru": "Ещё не окончили: предварительная справка. Перевод делает присяжный переводчик."
+          },
+          "source": "grad-info",
+          "quote": "Submit your degree certificate/provisional degree confirmation (if you have not graduated yet) or your diploma supplement. … If any of the documents are not issued in English or German, they must be accompanied by a translated copy in English or German, completed by a sworn translator."
+        },
+        {
+          "type": "uni_transcript",
+          "translate": [
+            "en",
+            "de"
+          ],
+          "note": {
+            "en": "With the explanation of the marks, if there is one.",
+            "uz": "Baholash tizimi izohi bo'lsa, u bilan.",
+            "ru": "С пояснением системы оценок, если оно есть."
+          },
+          "source": "grad-info",
+          "quote": "Submit your most updated transcripts or official mark sheets of completed semesters. … If any of the documents are not issued in English or German, they must be accompanied by a translated copy in English or German, completed by a sworn translator."
+        },
+        {
+          "type": "enrollment",
+          "required": false,
+          "note": {
+            "en": "Only if you finish your studies after the deadline.",
+            "uz": "Faqat o'qishni ariza muddatidan keyin bitirsangiz.",
+            "ru": "Только если вы оканчиваете учёбу после срока подачи."
+          },
+          "source": "gradfaq",
+          "quote": "include in your application your latest transcript and an enrollment certificate confirming the semester that you are currently studying"
+        },
+        {
+          "type": "language_cert",
+          "source": "grad-info",
+          "quote": "Please upload the proof of English proficiency as a PDF document."
+        },
+        {
+          "type": "motivation",
+          "note": {
+            "en": "One page. Do not write it with ChatGPT: it can cost you the place.",
+            "uz": "Bir bet. ChatGPT bilan yozmang: bu qabulga ta'sir qiladi.",
+            "ru": "Одна страница. Не пишите с ChatGPT: это может повлиять на решение."
+          },
+          "source": "grad-info",
+          "quote": "Write a 1-page letter explaining your choice of Constructor University"
+        },
+        {
+          "type": "cv",
+          "source": "grad-info",
+          "quote": "Your CV should be in English and structured clearly (typically 1-2 pages, maximum)"
+        },
+        {
+          "type": "recommendation",
+          "required": false,
+          "note": {
+            "en": "A must for Advanced Materials and Quantitative Life Science only. Signed; two letters must not be the same.",
+            "uz": "Faqat Advanced Materials va Quantitative Life Science uchun majburiy. Imzolangan bo'lsin; ikki xat bir xil bo'lmasin.",
+            "ru": "Обязательно только для Advanced Materials и Quantitative Life Science. С подписью; два письма не должны совпадать."
+          },
+          "source": "grad-info",
+          "quote": "Recommendation letters are mandatory for the following programs: Advanced Materials MBA 1 Year MBA Quantitative Life Sciences"
+        }
+      ]
+    },
+    {
+      "code": "mba",
+      "level": "master",
+      "name": {
+        "en": "MBA, two years",
+        "uz": "MBA, ikki yil",
+        "ru": "MBA, два года"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "business"
+      ],
+      "majors": [
+        "Business Administration"
+      ],
+      "months": 24,
+      "method": "portal",
+      "apply_url": "https://apply.constructor.university/",
+      "note": {
+        "en": "For those with any bachelor's degree. You can specialise in business analytics or supply chains.",
+        "uz": "Istalgan yo'nalishdagi bakalavrlar uchun. Biznes-tahlil yoki ta'minot zanjiri bo'yicha ixtisoslashsa bo'ladi.",
+        "ru": "Для выпускников любого бакалавриата. Можно выбрать бизнес-аналитику или цепи поставок."
+      },
+      "source": "mba",
+      "quote": "Duration: 2 years full-time",
+      "intakes": [
+        {
+          "term": "2027-09",
+          "opens": "2026-10-01",
+          "closes": "2027-02-01",
+          "note": {
+            "en": "Apply early: the visa takes time, and at some embassies long. The answer comes in 3 to 4 weeks.",
+            "uz": "Ertaroq topshiring: viza vaqt oladi, ba'zi elchixonalarda uzoq. Javob 3–4 haftada keladi.",
+            "ru": "Подавайте раньше: виза требует времени, в некоторых посольствах много. Ответ приходит через 3–4 недели."
+          },
+          "source": "mba",
+          "quote": "Early Action: October 1, 2026 – February 1, 2027"
+        },
+        {
+          "term": "2027-09",
+          "opens": "2027-02-02",
+          "closes": "2027-07-31",
+          "rolling": true,
+          "note": {
+            "en": "Applications are read as they come in. If you need a visa, do not wait for July.",
+            "uz": "Arizalar kelishi bilan ko'riladi. Viza kerak bo'lsa, iyulni kutmang.",
+            "ru": "Заявки рассматривают по мере поступления. Если нужна виза, не ждите июля."
+          },
+          "source": "mba",
+          "quote": "Rolling Admissions (Visa and No Visa): February 2, 2027 – July 31, 2027"
+        }
+      ],
+      "admission_requirements": [
+        {
+          "kind": "education",
+          "need": "bachelor",
+          "expected": false,
+          "source": "mba-book",
+          "quote": "Applicants must possess a bachelor's degree from any field"
+        },
+        {
+          "kind": "work",
+          "years": 1,
+          "note": {
+            "en": "Full time, after the bachelor's. If you had your own business, prove that it was yours.",
+            "uz": "To'liq stavkada, bakalavrdan keyin. O'z biznesingiz bo'lsa, u sizniki ekanini isbotlang.",
+            "ru": "На полную ставку, после бакалавриата. Если был свой бизнес, подтвердите, что он ваш."
+          },
+          "source": "mba-book",
+          "quote": "Applicants must have at least one year of full-time industry experience after obtaining their bachelor's degree"
+        }
+      ],
+      "language_routes": [
+        {
+          "kind": "certificate",
+          "test": "ielts",
+          "min_total": 6.5,
+          "note": {
+            "en": "Also accepted: Cambridge Proficiency (A, B, C, C1 pass), Advanced (A, B, C) or First (A), TOEFL on paper 575, GRE Verbal 145. No screenshots.",
+            "uz": "Bular ham o'tadi: Cambridge Proficiency (A, B, C, C1 pass), Advanced (A, B, C) yoki First (A), qog'ozdagi TOEFL 575, GRE Verbal 145. Skrinshot olinmaydi.",
+            "ru": "Подойдут и Cambridge Proficiency (A, B, C, C1 pass), Advanced (A, B, C) или First (A), бумажный TOEFL 575, GRE Verbal 145. Скриншоты не принимают."
+          },
+          "source": "grad-info",
+          "quote": "British Council IELTS (Int'l. English Language Testing System) | 6.5"
+        },
+        {
+          "kind": "certificate",
+          "test": "toefl",
+          "min_total": 90,
+          "note": {
+            "en": "The page gives no minimum on the new scale from 1 to 6.",
+            "uz": "Yangi 1–6 shkala bo'yicha eng past ball aytilmagan.",
+            "ru": "Минимум по новой шкале 1–6 не указан."
+          },
+          "source": "grad-info",
+          "quote": "TOEFL (Test of English as a Foreign Language) Internet based | 90"
+        },
+        {
+          "kind": "certificate",
+          "test": "pte",
+          "min_total": 61,
+          "source": "grad-info",
+          "quote": "PTE Academic | 61"
+        },
+        {
+          "kind": "certificate",
+          "test": "duolingo",
+          "min_total": 110,
+          "source": "grad-info",
+          "quote": "Duolingo English Test | 110"
+        },
+        {
+          "kind": "moi",
+          "language": "en",
+          "note": {
+            "en": "A paper of your university that the whole bachelor's was in English only.",
+            "uz": "Bakalavriat to'liq faqat ingliz tilida bo'lgani haqida universitetingiz hujjati.",
+            "ru": "Справка вашего вуза, что весь бакалавриат был только на английском."
+          },
+          "source": "grad-info",
+          "quote": "you may provide a Proof of English Language Proficiency Certificate issued by your university registrar, clearly stating that your undergraduate program was taught exclusively in English"
+        }
+      ],
+      "tuition_fees": [
+        {
+          "kind": "tuition",
+          "amount_min": 11925,
+          "currency": "EUR",
+          "per": "semester",
+          "year": 2027,
+          "note": {
+            "en": "1,000 of it is paid in advance to keep your place and is taken off the first bill.",
+            "uz": "Shundan 1 000 joyingizni saqlab qolish uchun oldindan to'lanadi va birinchi hisobdan chegiriladi.",
+            "ru": "1 000 из них платят заранее, чтобы закрепить место; их вычитают из первого счёта."
+          },
+          "source": "master-sheet",
+          "quote": "Tuition*** … € 11,925 … A one-time 1,000 EUR Enrollment Acceptance - Down Payment will need to be paid to … It is not an additional payment"
+        },
+        {
+          "kind": "application",
+          "amount_min": 0,
+          "currency": "EUR",
+          "per": "once",
+          "source": "gradfaq",
+          "quote": "There is no application fee."
+        },
+        {
+          "kind": "other",
+          "amount_min": 940,
+          "currency": "EUR",
+          "per": "once",
+          "year": 2027,
+          "note": {
+            "en": "Enrolment fee, paid once. 940 is for students from outside the EU; EU citizens pay 640.",
+            "uz": "Ro'yxatga olish to'lovi, bir marta. 940 – Yevropa Ittifoqidan tashqaridagilarga; EI fuqarolari 640 to'laydi.",
+            "ru": "Сбор за зачисление, один раз. 940 – для студентов не из ЕС; граждане ЕС платят 640."
+          },
+          "source": "master-sheet",
+          "quote": "€640 / €940 One-time enrollment fee (EU / non-EU)"
+        },
+        {
+          "kind": "other",
+          "amount_min": 95,
+          "currency": "EUR",
+          "per": "semester",
+          "year": 2027,
+          "note": {
+            "en": "University fee: student council, graduation and the like.",
+            "uz": "Universitet yig'imi: talabalar kengashi, bitiruv va hokazo.",
+            "ru": "Университетский сбор: студсовет, выпускной и прочее."
+          },
+          "source": "master-sheet",
+          "quote": "University Fee … €95"
+        },
+        {
+          "kind": "other",
+          "amount_min": 240,
+          "currency": "EUR",
+          "per": "semester",
+          "year": 2027,
+          "note": {
+            "en": "Semester ticket: local transport in all of Germany.",
+            "uz": "Semestr chiptasi: butun Germaniyada mahalliy transport.",
+            "ru": "Семестровый билет: местный транспорт по всей Германии."
+          },
+          "source": "master-sheet",
+          "quote": "Semester Ticket … €240"
+        },
+        {
+          "kind": "dormitory",
+          "note": {
+            "en": "Flats off campus are offered to master students while there are any; you ask for one when you apply. The sheet gives no price.",
+            "uz": "Magistrlarga kampusdan tashqarida turar joy bor bo'lsa taklif qilinadi; ariza berayotganda so'raysiz. Narxi yozilmagan.",
+            "ru": "Магистрантам предлагают жильё вне кампуса, пока оно есть; его просят при подаче. Цена не указана."
+          },
+          "source": "master-sheet",
+          "said": false
+        }
+      ],
+      "scholarships": [
+        {
+          "name": {
+            "en": "Academic achievement: up to 11,000 euros a year off",
+            "uz": "Yaxshi baholar uchun: yiliga 11 000 yevrogacha chegirma",
+            "ru": "За успехи в учёбе: скидка до 11 000 евро в год"
+          },
+          "covers": "part",
+          "note": {
+            "en": "Everybody who applies is considered, by the marks. You learn the sum right after admission. Other pages of the university name lower limits (10,000 and 7,000 euros): ask which holds.",
+            "uz": "Ariza bergan hamma ko'rib chiqiladi, baholariga qarab. Miqdorni qabuldan keyin darrov aytishadi. Universitetning boshqa sahifalarida chegara pastroq (10 000 va 7 000 yevro): qaysi biri to'g'riligini so'rang.",
+            "ru": "Рассматривают всех, кто подал заявку, по оценкам. Сумму сообщают сразу после зачисления. На других страницах вуза предел ниже (10 000 и 7 000 евро): спросите, что верно."
+          },
+          "source": "schol",
+          "quote": "Partial tuition coverage – up to €11,000 per academic year … No separate application is required."
+        },
+        {
+          "name": {
+            "en": "Tuition deferral: study now, pay part later",
+            "uz": "To'lovni kechiktirish: hozir o'qib, bir qismini keyin to'lash",
+            "ru": "Отсрочка платы: учёба сейчас, часть оплаты потом"
+          },
+          "note": {
+            "en": "Not a gift: you put off part of the fee and later pay back a share of your income for some years, once you earn above a set minimum.",
+            "uz": "Bu sovg'a emas: to'lovning bir qismi keyinga suriladi, keyin daromadingiz belgilangan miqdordan oshgach, bir necha yil uning bir ulushini to'laysiz.",
+            "ru": "Это не подарок: часть платы откладывают, а потом, когда доход превысит установленный минимум, вы несколько лет отдаёте его долю."
+          },
+          "source": "grad-fin",
+          "quote": "Tuition Deferral Program"
+        },
+        {
+          "name": {
+            "en": "Full Tuition Talent (closed for autumn 2027)",
+            "uz": "Full Tuition Talent (2027-yil kuzi uchun yopilgan)",
+            "ru": "Full Tuition Talent (на осень 2027 года закрыта)"
+          },
+          "note": {
+            "en": "It paid the whole tuition. Exam, then an interview. The exam for it ended on 29 October 2026, so it is closed for autumn 2027.",
+            "uz": "Butun o'qish pulini qoplardi. Imtihon, keyin suhbat. Buning imtihoni 2026-yil 29-oktabrda tugagan, 2027-yil kuzi uchun yopilgan.",
+            "ru": "Покрывала всю плату за учёбу. Экзамен, потом собеседование. Экзамен для неё закончился 29 октября 2026 года, на осень 2027 года она закрыта."
+          },
+          "source": "schol",
+          "quote": "Full Tuition Talent Scholarship | 100% tuition | Not covered | All bachelor’s & master’s programs … Register for and complete the scholarship examination by 29.10.2026, 14:00 UTC."
+        },
+        {
+          "name": {
+            "en": "Talent (closed for autumn 2027)",
+            "uz": "Talent (2027-yil kuzi uchun yopilgan)",
+            "ru": "Talent (на осень 2027 года закрыта)"
+          },
+          "note": {
+            "en": "A larger discount; up to 10,000 euros of the rest can be put off and paid back later. The exam for it ended on 29 October 2026, so it is closed for autumn 2027.",
+            "uz": "Kattaroq chegirma; qolganining 10 000 yevrogachasini keyinga surib, keyin to'lash mumkin. Buning imtihoni 2026-yil 29-oktabrda tugagan, 2027-yil kuzi uchun yopilgan.",
+            "ru": "Увеличенная скидка; из остатка до 10 000 евро можно отложить и вернуть позже. Экзамен для неё закончился 29 октября 2026 года, на осень 2027 года она закрыта."
+          },
+          "source": "schol",
+          "quote": "Talent Scholarship | Full tuition through extended academic achievement scholarship + tuition deferral | Not covered | All bachelor’s & master’s programs … The Tuition Deferral of up to €10,000 is an option … Register for and complete the scholarship examination by 29.10.2026, 14:00 UTC."
+        }
+      ],
+      "required_documents": [
+        {
+          "type": "passport",
+          "source": "grad-info",
+          "quote": "a passport – for EU and non-EU citizens"
+        },
+        {
+          "type": "uni_diploma",
+          "translate": [
+            "en",
+            "de"
+          ],
+          "note": {
+            "en": "Not finished yet: a provisional confirmation. The translation is made by a sworn translator.",
+            "uz": "Hali bitirmagan bo'lsangiz: vaqtinchalik ma'lumotnoma. Tarjimani qasamyod qilgan tarjimon qiladi.",
+            "ru": "Ещё не окончили: предварительная справка. Перевод делает присяжный переводчик."
+          },
+          "source": "grad-info",
+          "quote": "Submit your degree certificate/provisional degree confirmation (if you have not graduated yet) or your diploma supplement. … If any of the documents are not issued in English or German, they must be accompanied by a translated copy in English or German, completed by a sworn translator."
+        },
+        {
+          "type": "uni_transcript",
+          "translate": [
+            "en",
+            "de"
+          ],
+          "note": {
+            "en": "With the explanation of the marks, if there is one.",
+            "uz": "Baholash tizimi izohi bo'lsa, u bilan.",
+            "ru": "С пояснением системы оценок, если оно есть."
+          },
+          "source": "grad-info",
+          "quote": "Submit your most updated transcripts or official mark sheets of completed semesters. … If any of the documents are not issued in English or German, they must be accompanied by a translated copy in English or German, completed by a sworn translator."
+        },
+        {
+          "type": "language_cert",
+          "source": "grad-info",
+          "quote": "Please upload the proof of English proficiency as a PDF document."
+        },
+        {
+          "type": "motivation",
+          "note": {
+            "en": "One page. Do not write it with ChatGPT: it can cost you the place.",
+            "uz": "Bir bet. ChatGPT bilan yozmang: bu qabulga ta'sir qiladi.",
+            "ru": "Одна страница. Не пишите с ChatGPT: это может повлиять на решение."
+          },
+          "source": "grad-info",
+          "quote": "Write a 1-page letter explaining your choice of Constructor University"
+        },
+        {
+          "type": "cv",
+          "source": "grad-info",
+          "quote": "Your CV should be in English and structured clearly (typically 1-2 pages, maximum)"
+        },
+        {
+          "type": "recommendation",
+          "required": true,
+          "note": {
+            "en": "Signed, from a professor or an employer. Two letters must not be the same.",
+            "uz": "Professor yoki ish beruvchidan, imzolangan. Ikki xat bir xil bo'lmasin.",
+            "ru": "От профессора или работодателя, с подписью. Два письма не должны совпадать."
+          },
+          "source": "grad-info",
+          "quote": "Recommendation letters are mandatory for the following programs: Advanced Materials MBA 1 Year MBA Quantitative Life Sciences"
+        },
+        {
+          "type": "experience",
+          "translate": [
+            "en",
+            "de"
+          ],
+          "note": {
+            "en": "From each employer: how long, full or part time, your tasks, signed. The university has a template.",
+            "uz": "Har bir ish beruvchidan: qancha vaqt, to'liq yoki yarim stavka, vazifalaringiz, imzo bilan. Universitetning namunasi bor.",
+            "ru": "От каждого работодателя: сколько, полная или частичная занятость, задачи, подпись. У вуза есть образец."
+          },
+          "source": "grad-info",
+          "quote": "we require Arbeitszeugnis or Employer Reference / Attestation letter from your recent employer(s) in either English or German"
+        }
+      ]
+    },
+    {
+      "code": "mba-one-year",
+      "level": "master",
+      "name": {
+        "en": "MBA, one year",
+        "uz": "MBA, bir yil",
+        "ru": "MBA, один год"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "business"
+      ],
+      "majors": [
+        "Business Administration"
+      ],
+      "months": 12,
+      "method": "portal",
+      "apply_url": "https://apply.constructor.university/",
+      "note": {
+        "en": "60 credits. The handbook speaks of a four-year bachelor's degree: with a shorter one ask first.",
+        "uz": "60 kredit. Qo'llanmada to'rt yillik bakalavr haqida yozilgan: qisqaroq bo'lsa, avval so'rang.",
+        "ru": "60 кредитов. В справочнике сказано о четырёхлетнем бакалавриате: если он короче, сначала спросите."
+      },
+      "source": "mba1",
+      "quote": "Duration: Two Semesters, full-time",
+      "intakes": [
+        {
+          "term": "2027-09",
+          "opens": "2026-10-01",
+          "closes": "2027-02-01",
+          "note": {
+            "en": "Apply early: the visa takes time, and at some embassies long. The answer comes in 3 to 4 weeks.",
+            "uz": "Ertaroq topshiring: viza vaqt oladi, ba'zi elchixonalarda uzoq. Javob 3–4 haftada keladi.",
+            "ru": "Подавайте раньше: виза требует времени, в некоторых посольствах много. Ответ приходит через 3–4 недели."
+          },
+          "source": "mba1",
+          "quote": "Early Action: October 1, 2026 – February 1, 2027"
+        },
+        {
+          "term": "2027-09",
+          "opens": "2027-02-02",
+          "closes": "2027-07-31",
+          "rolling": true,
+          "note": {
+            "en": "Applications are read as they come in. If you need a visa, do not wait for July.",
+            "uz": "Arizalar kelishi bilan ko'riladi. Viza kerak bo'lsa, iyulni kutmang.",
+            "ru": "Заявки рассматривают по мере поступления. Если нужна виза, не ждите июля."
+          },
+          "source": "mba1",
+          "quote": "Rolling Admissions (Visa and No Visa): February 2, 2027 – July 31, 2027"
+        }
+      ],
+      "admission_requirements": [
+        {
+          "kind": "education",
+          "need": "bachelor",
+          "expected": false,
+          "note": {
+            "en": "In business, management or something close.",
+            "uz": "Biznes, menejment yoki yaqin soha bo'yicha.",
+            "ru": "По бизнесу, менеджменту или близкой области."
+          },
+          "source": "mba1-book",
+          "quote": "Applicants should possess a bachelor's degree in business administration, management or related fields"
+        },
+        {
+          "kind": "work",
+          "years": 2,
+          "note": {
+            "en": "Full time, after the bachelor's. If you had your own business, prove that it was yours.",
+            "uz": "To'liq stavkada, bakalavrdan keyin. O'z biznesingiz bo'lsa, u sizniki ekanini isbotlang.",
+            "ru": "На полную ставку, после бакалавриата. Если был свой бизнес, подтвердите, что он ваш."
+          },
+          "source": "mba1-book",
+          "quote": "Applicants should have at least two years of full-time industry experience after obtaining their bachelor's degree"
+        }
+      ],
+      "language_routes": [
+        {
+          "kind": "certificate",
+          "test": "ielts",
+          "min_total": 6.5,
+          "note": {
+            "en": "Also accepted: Cambridge Proficiency (A, B, C, C1 pass), Advanced (A, B, C) or First (A), TOEFL on paper 575, GRE Verbal 145. No screenshots.",
+            "uz": "Bular ham o'tadi: Cambridge Proficiency (A, B, C, C1 pass), Advanced (A, B, C) yoki First (A), qog'ozdagi TOEFL 575, GRE Verbal 145. Skrinshot olinmaydi.",
+            "ru": "Подойдут и Cambridge Proficiency (A, B, C, C1 pass), Advanced (A, B, C) или First (A), бумажный TOEFL 575, GRE Verbal 145. Скриншоты не принимают."
+          },
+          "source": "grad-info",
+          "quote": "British Council IELTS (Int'l. English Language Testing System) | 6.5"
+        },
+        {
+          "kind": "certificate",
+          "test": "toefl",
+          "min_total": 90,
+          "note": {
+            "en": "The page gives no minimum on the new scale from 1 to 6.",
+            "uz": "Yangi 1–6 shkala bo'yicha eng past ball aytilmagan.",
+            "ru": "Минимум по новой шкале 1–6 не указан."
+          },
+          "source": "grad-info",
+          "quote": "TOEFL (Test of English as a Foreign Language) Internet based | 90"
+        },
+        {
+          "kind": "certificate",
+          "test": "pte",
+          "min_total": 61,
+          "source": "grad-info",
+          "quote": "PTE Academic | 61"
+        },
+        {
+          "kind": "certificate",
+          "test": "duolingo",
+          "min_total": 110,
+          "source": "grad-info",
+          "quote": "Duolingo English Test | 110"
+        },
+        {
+          "kind": "moi",
+          "language": "en",
+          "note": {
+            "en": "A paper of your university that the whole bachelor's was in English only.",
+            "uz": "Bakalavriat to'liq faqat ingliz tilida bo'lgani haqida universitetingiz hujjati.",
+            "ru": "Справка вашего вуза, что весь бакалавриат был только на английском."
+          },
+          "source": "grad-info",
+          "quote": "you may provide a Proof of English Language Proficiency Certificate issued by your university registrar, clearly stating that your undergraduate program was taught exclusively in English"
+        }
+      ],
+      "tuition_fees": [
+        {
+          "kind": "tuition",
+          "amount_min": 11925,
+          "currency": "EUR",
+          "per": "semester",
+          "year": 2027,
+          "note": {
+            "en": "1,000 of it is paid in advance to keep your place and is taken off the first bill.",
+            "uz": "Shundan 1 000 joyingizni saqlab qolish uchun oldindan to'lanadi va birinchi hisobdan chegiriladi.",
+            "ru": "1 000 из них платят заранее, чтобы закрепить место; их вычитают из первого счёта."
+          },
+          "source": "master-sheet",
+          "quote": "Tuition*** … € 11,925 … A one-time 1,000 EUR Enrollment Acceptance - Down Payment will need to be paid to … It is not an additional payment"
+        },
+        {
+          "kind": "application",
+          "amount_min": 0,
+          "currency": "EUR",
+          "per": "once",
+          "source": "gradfaq",
+          "quote": "There is no application fee."
+        },
+        {
+          "kind": "other",
+          "amount_min": 940,
+          "currency": "EUR",
+          "per": "once",
+          "year": 2027,
+          "note": {
+            "en": "Enrolment fee, paid once. 940 is for students from outside the EU; EU citizens pay 640.",
+            "uz": "Ro'yxatga olish to'lovi, bir marta. 940 – Yevropa Ittifoqidan tashqaridagilarga; EI fuqarolari 640 to'laydi.",
+            "ru": "Сбор за зачисление, один раз. 940 – для студентов не из ЕС; граждане ЕС платят 640."
+          },
+          "source": "master-sheet",
+          "quote": "€640 / €940 One-time enrollment fee (EU / non-EU)"
+        },
+        {
+          "kind": "other",
+          "amount_min": 95,
+          "currency": "EUR",
+          "per": "semester",
+          "year": 2027,
+          "note": {
+            "en": "University fee: student council, graduation and the like.",
+            "uz": "Universitet yig'imi: talabalar kengashi, bitiruv va hokazo.",
+            "ru": "Университетский сбор: студсовет, выпускной и прочее."
+          },
+          "source": "master-sheet",
+          "quote": "University Fee … €95"
+        },
+        {
+          "kind": "other",
+          "amount_min": 240,
+          "currency": "EUR",
+          "per": "semester",
+          "year": 2027,
+          "note": {
+            "en": "Semester ticket: local transport in all of Germany.",
+            "uz": "Semestr chiptasi: butun Germaniyada mahalliy transport.",
+            "ru": "Семестровый билет: местный транспорт по всей Германии."
+          },
+          "source": "master-sheet",
+          "quote": "Semester Ticket … €240"
+        },
+        {
+          "kind": "dormitory",
+          "note": {
+            "en": "Flats off campus are offered to master students while there are any; you ask for one when you apply. The sheet gives no price.",
+            "uz": "Magistrlarga kampusdan tashqarida turar joy bor bo'lsa taklif qilinadi; ariza berayotganda so'raysiz. Narxi yozilmagan.",
+            "ru": "Магистрантам предлагают жильё вне кампуса, пока оно есть; его просят при подаче. Цена не указана."
+          },
+          "source": "master-sheet",
+          "said": false
+        }
+      ],
+      "scholarships": [
+        {
+          "name": {
+            "en": "Academic achievement: up to 11,000 euros a year off",
+            "uz": "Yaxshi baholar uchun: yiliga 11 000 yevrogacha chegirma",
+            "ru": "За успехи в учёбе: скидка до 11 000 евро в год"
+          },
+          "covers": "part",
+          "note": {
+            "en": "Everybody who applies is considered, by the marks. You learn the sum right after admission. Other pages of the university name lower limits (10,000 and 7,000 euros): ask which holds.",
+            "uz": "Ariza bergan hamma ko'rib chiqiladi, baholariga qarab. Miqdorni qabuldan keyin darrov aytishadi. Universitetning boshqa sahifalarida chegara pastroq (10 000 va 7 000 yevro): qaysi biri to'g'riligini so'rang.",
+            "ru": "Рассматривают всех, кто подал заявку, по оценкам. Сумму сообщают сразу после зачисления. На других страницах вуза предел ниже (10 000 и 7 000 евро): спросите, что верно."
+          },
+          "source": "schol",
+          "quote": "Partial tuition coverage – up to €11,000 per academic year … No separate application is required."
+        },
+        {
+          "name": {
+            "en": "Tuition deferral: study now, pay part later",
+            "uz": "To'lovni kechiktirish: hozir o'qib, bir qismini keyin to'lash",
+            "ru": "Отсрочка платы: учёба сейчас, часть оплаты потом"
+          },
+          "note": {
+            "en": "Not a gift: you put off part of the fee and later pay back a share of your income for some years, once you earn above a set minimum.",
+            "uz": "Bu sovg'a emas: to'lovning bir qismi keyinga suriladi, keyin daromadingiz belgilangan miqdordan oshgach, bir necha yil uning bir ulushini to'laysiz.",
+            "ru": "Это не подарок: часть платы откладывают, а потом, когда доход превысит установленный минимум, вы несколько лет отдаёте его долю."
+          },
+          "source": "grad-fin",
+          "quote": "Tuition Deferral Program"
+        },
+        {
+          "name": {
+            "en": "Full Tuition Talent (closed for autumn 2027)",
+            "uz": "Full Tuition Talent (2027-yil kuzi uchun yopilgan)",
+            "ru": "Full Tuition Talent (на осень 2027 года закрыта)"
+          },
+          "note": {
+            "en": "It paid the whole tuition. Exam, then an interview. The exam for it ended on 29 October 2026, so it is closed for autumn 2027.",
+            "uz": "Butun o'qish pulini qoplardi. Imtihon, keyin suhbat. Buning imtihoni 2026-yil 29-oktabrda tugagan, 2027-yil kuzi uchun yopilgan.",
+            "ru": "Покрывала всю плату за учёбу. Экзамен, потом собеседование. Экзамен для неё закончился 29 октября 2026 года, на осень 2027 года она закрыта."
+          },
+          "source": "schol",
+          "quote": "Full Tuition Talent Scholarship | 100% tuition | Not covered | All bachelor’s & master’s programs … Register for and complete the scholarship examination by 29.10.2026, 14:00 UTC."
+        },
+        {
+          "name": {
+            "en": "Talent (closed for autumn 2027)",
+            "uz": "Talent (2027-yil kuzi uchun yopilgan)",
+            "ru": "Talent (на осень 2027 года закрыта)"
+          },
+          "note": {
+            "en": "A larger discount; up to 10,000 euros of the rest can be put off and paid back later. The exam for it ended on 29 October 2026, so it is closed for autumn 2027.",
+            "uz": "Kattaroq chegirma; qolganining 10 000 yevrogachasini keyinga surib, keyin to'lash mumkin. Buning imtihoni 2026-yil 29-oktabrda tugagan, 2027-yil kuzi uchun yopilgan.",
+            "ru": "Увеличенная скидка; из остатка до 10 000 евро можно отложить и вернуть позже. Экзамен для неё закончился 29 октября 2026 года, на осень 2027 года она закрыта."
+          },
+          "source": "schol",
+          "quote": "Talent Scholarship | Full tuition through extended academic achievement scholarship + tuition deferral | Not covered | All bachelor’s & master’s programs … The Tuition Deferral of up to €10,000 is an option … Register for and complete the scholarship examination by 29.10.2026, 14:00 UTC."
+        }
+      ],
+      "required_documents": [
+        {
+          "type": "passport",
+          "source": "grad-info",
+          "quote": "a passport – for EU and non-EU citizens"
+        },
+        {
+          "type": "uni_diploma",
+          "translate": [
+            "en",
+            "de"
+          ],
+          "note": {
+            "en": "Not finished yet: a provisional confirmation. The translation is made by a sworn translator.",
+            "uz": "Hali bitirmagan bo'lsangiz: vaqtinchalik ma'lumotnoma. Tarjimani qasamyod qilgan tarjimon qiladi.",
+            "ru": "Ещё не окончили: предварительная справка. Перевод делает присяжный переводчик."
+          },
+          "source": "grad-info",
+          "quote": "Submit your degree certificate/provisional degree confirmation (if you have not graduated yet) or your diploma supplement. … If any of the documents are not issued in English or German, they must be accompanied by a translated copy in English or German, completed by a sworn translator."
+        },
+        {
+          "type": "uni_transcript",
+          "translate": [
+            "en",
+            "de"
+          ],
+          "note": {
+            "en": "With the explanation of the marks, if there is one.",
+            "uz": "Baholash tizimi izohi bo'lsa, u bilan.",
+            "ru": "С пояснением системы оценок, если оно есть."
+          },
+          "source": "grad-info",
+          "quote": "Submit your most updated transcripts or official mark sheets of completed semesters. … If any of the documents are not issued in English or German, they must be accompanied by a translated copy in English or German, completed by a sworn translator."
+        },
+        {
+          "type": "language_cert",
+          "source": "grad-info",
+          "quote": "Please upload the proof of English proficiency as a PDF document."
+        },
+        {
+          "type": "motivation",
+          "note": {
+            "en": "One page. Do not write it with ChatGPT: it can cost you the place.",
+            "uz": "Bir bet. ChatGPT bilan yozmang: bu qabulga ta'sir qiladi.",
+            "ru": "Одна страница. Не пишите с ChatGPT: это может повлиять на решение."
+          },
+          "source": "grad-info",
+          "quote": "Write a 1-page letter explaining your choice of Constructor University"
+        },
+        {
+          "type": "cv",
+          "source": "grad-info",
+          "quote": "Your CV should be in English and structured clearly (typically 1-2 pages, maximum)"
+        },
+        {
+          "type": "recommendation",
+          "required": true,
+          "note": {
+            "en": "Signed, from a professor or an employer. Two letters must not be the same.",
+            "uz": "Professor yoki ish beruvchidan, imzolangan. Ikki xat bir xil bo'lmasin.",
+            "ru": "От профессора или работодателя, с подписью. Два письма не должны совпадать."
+          },
+          "source": "grad-info",
+          "quote": "Recommendation letters are mandatory for the following programs: Advanced Materials MBA 1 Year MBA Quantitative Life Sciences"
+        },
+        {
+          "type": "experience",
+          "translate": [
+            "en",
+            "de"
+          ],
+          "note": {
+            "en": "From each employer: how long, full or part time, your tasks, signed. The university has a template.",
+            "uz": "Har bir ish beruvchidan: qancha vaqt, to'liq yoki yarim stavka, vazifalaringiz, imzo bilan. Universitetning namunasi bor.",
+            "ru": "От каждого работодателя: сколько, полная или частичная занятость, задачи, подпись. У вуза есть образец."
+          },
+          "source": "grad-info",
+          "quote": "we require Arbeitszeugnis or Employer Reference / Attestation letter from your recent employer(s) in either English or German"
+        }
+      ]
+    },
+    {
+      "code": "phd",
+      "level": "phd",
+      "name": {
+        "en": "Doctorate (PhD), individual research",
+        "uz": "Doktorantura (PhD), yakka tadqiqot",
+        "ru": "Докторантура (PhD), индивидуальное исследование"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "science",
+        "engineering",
+        "it",
+        "business",
+        "social"
+      ],
+      "method": "portal",
+      "apply_url": "https://constructoruniversity.my.site.com/apply/s/cub-phd-application-form",
+      "note": {
+        "en": "First find a professor who takes you: write with a proposal of one or two pages and your master's thesis. There is as a rule no money from the university; it points to DAAD.",
+        "uz": "Avval sizni oladigan professorni toping: 1–2 betlik taklif va magistrlik ishingizni yuboring. Universitet odatda pul bermaydi; DAAD ni tavsiya qiladi.",
+        "ru": "Сначала найдите профессора, который вас возьмёт: напишите ему, приложив план на 1–2 страницы и магистерскую работу. Денег вуз, как правило, не даёт и советует DAAD."
+      },
+      "source": "phd-info",
+      "quote": "individual, research-oriented PhD programs at Constructor University … Please complete an application here",
+      "intakes": [
+        {
+          "term": "2027-09",
+          "rolling": true,
+          "note": {
+            "en": "Applications are taken all year, no fixed start is named: agree on it with your professor.",
+            "uz": "Ariza yil bo'yi olinadi, boshlanish kuni aytilmagan: professoringiz bilan kelishing.",
+            "ru": "Заявки принимают весь год, точного начала нет: договоритесь с профессором."
+          },
+          "source": "phd-info",
+          "quote": "prospective students can apply throughout the year for admission"
+        }
+      ],
+      "admission_requirements": [
+        {
+          "kind": "education",
+          "need": "master",
+          "source": "phd-info",
+          "quote": "Please include a research proposal (1-2 pages) as well as your master thesis in the communication."
+        },
+        {
+          "kind": "other",
+          "note": {
+            "en": "A professor of the university has agreed in writing to supervise you.",
+            "uz": "Universitet professori sizga rahbar bo'lishga yozma rozilik bergan.",
+            "ru": "Профессор университета письменно согласился быть вашим руководителем."
+          },
+          "source": "phd-info",
+          "quote": "A prerequisite for the application to an individual research-oriented PhD program is an acceptance letter by a Constructor University faculty member."
+        }
+      ],
+      "language_routes": [
+        {
+          "kind": "certificate",
+          "note": {
+            "en": "An official English test is shown if they ask for it. No lowest score is named.",
+            "uz": "Ingliz tili testi so'ralsa ko'rsatiladi. Eng past ball aytilmagan.",
+            "ru": "Официальный тест по английскому показывают, если попросят. Минимум не назван."
+          },
+          "source": "phd-info",
+          "said": false
+        }
+      ],
+      "tuition_fees": [
+        {
+          "kind": "tuition",
+          "amount_min": 0,
+          "currency": "EUR",
+          "per": "semester",
+          "source": "grad-fin",
+          "quote": "NOTE: PhD students are not charged tuition fees."
+        },
+        {
+          "kind": "application",
+          "source": "phd-info",
+          "said": false
+        }
+      ],
+      "scholarships": [],
+      "required_documents": [
+        {
+          "type": "passport",
+          "source": "phd-info",
+          "quote": "Provide a government-issued national ID or passport for EU and non-EU citizens."
+        },
+        {
+          "type": "uni_diploma",
+          "translate": [
+            "en",
+            "de"
+          ],
+          "source": "phd-info",
+          "quote": "Submit your degree certificate/provisional degree confirmation (if you have not graduated yet) or your diploma supplement. … translated copies of non-English or non-German documents are required"
+        },
+        {
+          "type": "uni_transcript",
+          "translate": [
+            "en",
+            "de"
+          ],
+          "source": "phd-info",
+          "quote": "Submit your most updated transcripts or official mark sheets of completed semesters. … translated copies of non-English or non-German documents are required"
+        },
+        {
+          "type": "cv",
+          "source": "phd-info",
+          "quote": "Please prepare an updated CV"
+        },
+        {
+          "type": "other",
+          "note": {
+            "en": "Research proposal of one or two pages with a topic for the thesis.",
+            "uz": "1–2 betlik tadqiqot taklifi, dissertatsiya mavzusi bilan.",
+            "ru": "План исследования на 1–2 страницы с темой диссертации."
+          },
+          "source": "phd-info",
+          "quote": "Write a 1-2-page research proposal summarizing your research interests"
+        },
+        {
+          "type": "other",
+          "note": {
+            "en": "Acceptance letter of a professor of the university.",
+            "uz": "Universitet professorining rozilik xati.",
+            "ru": "Письмо о согласии профессора университета."
+          },
+          "source": "phd-info",
+          "quote": "the acceptance letter by a faculty member is a mandatory document for the submission of an application"
+        },
+        {
+          "type": "recommendation",
+          "required": false,
+          "note": {
+            "en": "Up to two, only if they ask.",
+            "uz": "Ikkitagacha, faqat so'ralsa.",
+            "ru": "До двух, только если попросят."
+          },
+          "source": "phd-info",
+          "quote": "Please be prepared to submit up to two recommendation letters upon demand."
+        },
+        {
+          "type": "language_cert",
+          "required": false,
+          "note": {
+            "en": "Only if they ask.",
+            "uz": "Faqat so'ralsa.",
+            "ru": "Только если попросят."
+          },
+          "source": "phd-info",
+          "quote": "Please be prepared to submit an official test result upon demand."
+        }
+      ]
+    }
+  ]
+}

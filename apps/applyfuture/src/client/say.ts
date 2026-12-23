@@ -49,6 +49,8 @@ export function named(note: string): [name: string, rest: string] {
   const [, head, more = ''] = /^([^:;]{34,100})[:;]\s+(.+)$/s.exec(text) ?? [];
   return head ? [head, more.charAt(0).toUpperCase() + more.slice(1)] : ['', text];
 }
+/** Its name alone, as a sentence; the whole of it where it has none. */
+const heading = (note: string) => (named(note)[0] ? `${named(note)[0]}.` : note.trim());
 
 export function makeSay(lang: Lang) {
   const t = translator<typeof judge & typeof common>(lang, judge, common);
@@ -151,6 +153,7 @@ export function makeSay(lang: Lang) {
       case 'parents': return c.state === 'ask' ? t('h_parents') : '';
       case 'cert_course': return t('h_cert_course', { x: held(c.cert!) });
       case 'note': return t('h_read');
+      case 'agreed': case 'refused': return t(`h_${c.why}`);
     }
   }
 
@@ -161,6 +164,8 @@ export function makeSay(lang: Lang) {
     if (c.key === 'complete') return t('s_not_all');
     if (c.why === 'doubt') return t('s_unknown', { x: topic });
     if (c.why === 'untold') return t('s_untold', { x: topic });
+    if (c.why === 'note') return t('s_fit');
+    if (c.why === 'refused') return t('s_unfit');
     switch (c.key) {
       case 'window':
         return c.why === 'open' ? t('s_open', { day: f.day(c.day) }) : c.why === 'rolling' ? t('s_rolling') : c.why === 'opens' ? t('s_opens', { day: f.day(c.day) }) : c.why === 'closed' ? t('s_closed') : c.why === 'no_dates' ? t('s_no_dates') : small(have(c));
@@ -193,7 +198,7 @@ export function makeSay(lang: Lang) {
 
   /** One question for the institution, as the end of the sentence "Find out …". */
   function question(c: Check): string {
-    if (c.state === 'never') return t('a_exception');
+    if (c.state === 'never' || c.why === 'refused') return t('a_exception');
     switch (c.key) {
       case 'window': return t(c.why === 'soft_passed' ? 'a_window_late' : 'a_window');
       case 'education': return t(c.why === 'expected' ? 'a_expected' : c.why === 'foundation' ? 'a_foundation' : 'a_education');
@@ -236,7 +241,7 @@ export function makeSay(lang: Lang) {
       case 'funds': return make(t('t_funds', { x: money(c!) }), `${have(c!)}.`);
       case 'work': return make(t('t_work', { n: c!.need! }), `${have(c!)}.`);
       case 'ask_them': return make(t('t_ask'), t('t_ask_text', { list: [...new Set(s.checks.map(question))].join('; ') }), open);
-      case 'read': return make(t('t_read'), s.checks.map((x) => f.text(x.note)).filter(Boolean).join(' '), open);
+      case 'read': return make(s.checks.length > 1 ? t('t_read_n', { n: s.checks.length }) : t('t_read'), s.checks.map((x) => heading(f.text(x.note))).join(' '), open);
       case 'wait': return make(t('t_wait'), `${t('h_opens', { day: f.day(s.day) })}.`);
       case 'next_round': return make(t('t_next_round'), `${have(c!)}. ${t('t_next_round_text')}`, open);
     }

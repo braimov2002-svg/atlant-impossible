@@ -59,14 +59,20 @@ function news<T extends object>(mine: T, told: T, lists = false): Partial<T> {
 /** What of the guest's answers a profile does not say yet. */
 export function answersFor(p: Profile, told: Profile): Answers {
   const some = <T extends object>(x: T) => (Object.keys(x).length ? x : undefined);
-  const { unsure, ...extra } = news(p.extra, told.extra);
+  const { unsure, conditions, ...extra } = news(p.extra, told.extra);
   // «I do not know» counts for as long as nobody knows better.
   const open = told.extra.unsure.filter((q) => !p.extra.unsure.includes(q));
+  // Each condition is a question of its own.
+  const said = Object.entries(told.extra.conditions).filter(([seal]) => !(seal in p.extra.conditions));
   const change: Answers = {
     goals: some(news(p.goals, told.goals, true)),
     school: some(news(p.school, told.school)),
     uni: !p.uni && told.uni ? told.uni : undefined,
-    extra: some({ ...extra, ...(open.length ? { unsure: [...p.extra.unsure, ...open] } : {}) }),
+    extra: some({
+      ...extra,
+      ...(open.length ? { unsure: [...p.extra.unsure, ...open] } : {}),
+      ...(said.length ? { conditions: { ...Object.fromEntries(said), ...p.extra.conditions } } : {}),
+    }),
     person: !p.person.birth_date && told.person.birth_date ? { birth_date: told.person.birth_date } : undefined,
     ...(p.certs.length || p.no_certs ? {} : told.certs.length ? { certs: told.certs } : told.no_certs ? { no_certs: true } : {}),
   };

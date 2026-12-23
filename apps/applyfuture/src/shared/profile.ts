@@ -1,7 +1,7 @@
 // What a student tells about themselves, once. Cleaning, checking and "how full
 // is it" are the same on the phone and on the server.
 import { isDay, tashkentToday } from './dates.ts';
-import { CERTS_MAX } from './limits.ts';
+import { CERTS_MAX, CONDITIONS_MAX } from './limits.ts';
 import {
   DOC_TYPES, FIELDS, isCountry, isUpper, LEVELS, SECTIONS, TEACH_LANGS, TESTS,
   type Country, type DocType, type Field, type Level, type Names, type Section, type TeachLang, type TestKey,
@@ -117,6 +117,8 @@ export interface Extra {
   work_years: number | null;
   /** Years they have not studied since the last school; null: as the year they finished tells. */
   gap_years: number | null;
+  /** Conditions the pages put in words, and whether they suit this person; kept by the seal of the wording (sealOf in judge.ts). */
+  conditions: Record<string, boolean>;
   /** Answered with «I don't know»: not asked again, and counted as not known. */
   unsure: Question[];
 }
@@ -143,7 +145,7 @@ export const emptyProfile = (): Profile => ({
   certs: [],
   no_certs: false,
   goals: { level: '', countries: [], fields: [], teach: [], budget: null, term: '' },
-  extra: { citizenship: '', parents: '', levels: {}, interview: null, studied_in: '', savings: null, grant: '', ready: null, work_years: null, gap_years: null, unsure: [] },
+  extra: { citizenship: '', parents: '', levels: {}, interview: null, studied_in: '', savings: null, grant: '', ready: null, work_years: null, gap_years: null, conditions: {}, unsure: [] },
 });
 
 // --- cleaning ------------------------------------------------------------
@@ -257,6 +259,7 @@ const cleanExtra = (r: Raw): Extra => ({
   ready: Array.isArray(r.ready) ? some<DocType>(r.ready, DOC_TYPES) : null,
   work_years: upTo(r.work_years, 60),
   gap_years: upTo(r.gap_years, 60),
+  conditions: Object.fromEntries(Object.entries(obj(r.conditions)).filter(([k, v]) => /^[0-9a-z]{4,12}$/.test(k) && typeof v === 'boolean').slice(-CONDITIONS_MAX)) as Extra['conditions'],
   unsure: Array.isArray(r.unsure) ? QUESTIONS.filter((q) => (r.unsure as unknown[]).includes(q)) : [],
 });
 

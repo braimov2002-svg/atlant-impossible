@@ -106,7 +106,8 @@ export default {
     await sheet.getByLabel('Name', { exact: true }).fill(own);
     await button(sheet, 'Add an institution').click();
     await sheet.getByText('Fill this in.').first().waitFor();
-    t.check(await sheet.getByLabel('City', { exact: true }).evaluate((el) => el === document.activeElement), 'the first empty field should have the cursor');
+    await a.page.waitForFunction(() => document.activeElement?.closest('.field')?.textContent.startsWith('City'), null, { timeout: 3000 })
+      .catch(() => t.check(false, 'the first empty field should have the cursor'));
     await sheet.getByLabel('City', { exact: true }).fill('Demoville');
     await sheet.getByLabel('Website').fill('https://demo-royxat.example/');
     await button(sheet, 'Add an institution').click();

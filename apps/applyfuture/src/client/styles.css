@@ -241,7 +241,10 @@ a.row, button.row { border-radius: 8px; }
 .check-have { color: var(--muted); font-size: 0.9375rem; }
 .check-note { font-size: 0.9375rem; }
 .check-body > .link { font-size: 0.9375rem; }
-@media (pointer: coarse) { .check-body > .link, .origin > a { padding: 12px 0; margin: -12px 0; } }
+.check-body > .fold { justify-self: stretch; }
+.check-fit { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 6px 0 4px; font-size: 0.9375rem; }
+.check-fit > span { flex-basis: 100%; font-weight: 500; }
+@media (pointer: coarse) { .check-body > .link, .check-fit > .link, .origin > a { padding: 12px 0; margin: -12px 0; } }
 .checks > .met > .check-dot { background: var(--ok); color: var(--paper); }
 .checks > .way > .check-dot { background: var(--path); color: var(--paper); }
 .checks > .prepare > .check-dot { background: var(--info-soft); color: var(--link); }

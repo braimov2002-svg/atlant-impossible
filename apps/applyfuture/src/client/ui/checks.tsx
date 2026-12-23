@@ -8,7 +8,7 @@ import type { Question } from '../../shared/profile';
 import { askFor, named, useSay } from '../say';
 import { Link } from '../router';
 import type { IconName } from './icons';
-import { Btn, Icon } from './kit';
+import { Btn, Fold, Icon } from './kit';
 
 const LETTER: Record<Group, ReactNode> = { a: 'A', b: 'B', c: 'C', no: <Icon name="minus" size={16} /> };
 /** The letter of the group on its colour. The words always stand beside it. */
@@ -41,15 +41,25 @@ export interface ChecksProps {
   blank?: boolean;
   /** Our staff read about a student: nothing here for them to answer. */
   staff?: boolean;
+  /** Takes what the person says of a condition in words; undefined: they take their answer back. */
+  onFit?: (seal: string, fits: boolean | undefined) => void;
 }
 /** Every requirement, met or not. That the list is complete, and the institution recognised, is worth a line only where it is in doubt. */
-export function Checks({ j, u, unsure, blank, staff }: ChecksProps) {
+export function Checks({ j, u, unsure, blank, staff, onFit }: ChecksProps) {
   const say = useSay();
   const { t } = say;
+  /** Whoever answers with the keyboard stays in the same place, although the buttons there are others now. */
+  const fit = (seal: string, fits?: boolean) => {
+    onFit!(seal, fits);
+    requestAnimationFrame(() => document.querySelector<HTMLElement>(`[data-fit="${seal}"] > button`)?.focus({ preventScroll: true }));
+  };
   const point = (c: Check, key: string | number, name: string, more?: ReactNode, origin = true) => {
     // The calendar and what nobody has determined are the same for everybody.
-    const plain = blank && c.key !== 'window' && c.why !== 'doubt';
-    const have = plain ? '' : say.have(c, unsure);
+    // And what is only recommended in words asks for nothing.
+    const plain = (blank && c.key !== 'window' && c.why !== 'doubt') || (c.soft && c.why === 'note');
+    const asks = !plain && !!onFit && !!c.seal && !c.soft;
+    const open = asks && (c.why === 'note' || c.why === 'cert_course');
+    const have = plain || (open && c.why === 'note') ? '' : say.have(c, unsure);
     // A condition of no usual kind has taken its name from the note.
     const note = c.key === 'other' ? named(say.f.text(c.note))[1] : say.f.text(c.note);
     // There is time enough for these papers, but they are not there: nothing to put a tick at.
@@ -63,6 +73,17 @@ export function Checks({ j, u, unsure, blank, staff }: ChecksProps) {
           {note && <span className="check-note">{note}</span>}
           {have && <span className="check-have">{have}</span>}
           {!plain && !staff && c.question && <Link className="link" to={askFor(c.question)}>{t(`q_${c.question}`)}</Link>}
+          {asks && (
+            <span className="check-fit" data-fit={c.seal}>
+              {open ? (
+                <>
+                  <span>{t('fit_ask')}</span>
+                  <Btn kind="soft" size="s" onClick={() => fit(c.seal!, true)}>{t('fit_yes')}</Btn>
+                  <Btn kind="line" size="s" onClick={() => fit(c.seal!, false)}>{t('fit_no')}</Btn>
+                </>
+              ) : <button type="button" className="link" onClick={() => fit(c.seal!)}>{t('fit_change')}</button>}
+            </span>
+          )}
           {more}
           {origin && c.proof && c.why !== 'doubt' && <Origin proof={c.proof} sources={u.sources} />}
           {origin && c.proof && c.why === 'doubt' && c.proof.src >= 0 && u.sources[c.proof.src] && (
@@ -78,11 +99,15 @@ export function Checks({ j, u, unsure, blank, staff }: ChecksProps) {
       {shown.map((c, i) => {
         const ways = c.key === 'language' ? c.ways ?? [] : [];
         if (ways.length < 2) return point(c, i, say.need(c, j, u.country));
-        // Several ways lead in: they stand together, the nearest first, each with its own page.
-        return point({ ...c, why: 'fine', question: undefined, proof: null, note: undefined }, i, t('n_language'), (
+        // Several ways lead in: they stand together, the nearest first, each with its own page. Whoever has one needs no other.
+        const has = blank || c.state !== 'met' ? ways : ways.filter((w) => w.state === 'met');
+        const other = ways.filter((w) => !has.includes(w));
+        const list = (some: Check[]) => <ul className="checks inner">{some.map((w, n) => point(w, n, say.way(w)))}</ul>;
+        return point({ ...c, why: 'fine', question: undefined, proof: null, note: undefined, seal: undefined }, i, t('n_language'), (
           <>
             <span className="check-have">{t('or_ways')}</span>
-            <ul className="checks inner">{ways.map((w, n) => point(w, n, say.way(w)))}</ul>
+            {list(has)}
+            {other.length > 0 && <Fold title={t('more_ways', { n: other.length })}>{list(other)}</Fold>}
           </>
         ));
       })}
@@ -90,8 +115,11 @@ export function Checks({ j, u, unsure, blank, staff }: ChecksProps) {
   );
 }
 
-/** What is left to do, the most useful first. `apply` puts the page's own button in place of that step. */
-export function Steps({ j, u, apply, staff }: { j: Judged; u: University; apply?: ReactNode; staff?: boolean }) {
+/**
+ * What is left to do, the most useful first. `apply` puts the page's own button in place of that step, and `onRead`
+ * leads to the conditions where they stand on the same page.
+ */
+export function Steps({ j, u, apply, staff, onRead }: { j: Judged; u: University; apply?: ReactNode; staff?: boolean; onRead?: () => void }) {
   const say = useSay();
   return (
     <ol className="todo">
@@ -100,7 +128,7 @@ export function Steps({ j, u, apply, staff }: { j: Judged; u: University; apply?
           <span className="todo-body">
             <b>{a.title}</b>
             {a.text && <span className="check-have">{a.text}</span>}
-            {a.kind === 'apply' ? apply : staff && a.kind === 'tell' ? null : a.to ? <Btn kind="soft" size="s" to={a.to}>{a.label}</Btn> : a.href ? <Btn kind="line" size="s" icon="arrow-up-right" href={a.href}>{a.label}</Btn> : null}
+            {a.kind === 'apply' ? apply : a.kind === 'read' && onRead ? <Btn kind="soft" size="s" onClick={onRead}>{say.t('t_answer')}</Btn> : staff && a.kind === 'tell' ? null : a.to ? <Btn kind="soft" size="s" to={a.to}>{a.label}</Btn> : a.href ? <Btn kind="line" size="s" icon="arrow-up-right" href={a.href}>{a.label}</Btn> : null}
           </span>
         </li>
       ))}

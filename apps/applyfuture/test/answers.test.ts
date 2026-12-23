@@ -166,6 +166,12 @@ describe('what a guest answered goes into the profile', () => {
     expect(answersFor(nobody, told({ no_certs: true }))).toEqual({ no_certs: true });
     expect(answersFor(told({ certs: [{ test: 'ielts', score: 6 }] }), told({ no_certs: true }))).toEqual({});
   });
+  it('what was said of each condition is an answer of its own', () => {
+    const [mine, guest] = [{ aaaa1: true, bbbb2: false }, { bbbb2: true, cccc3: true }].map((conditions) => told({ extra: { conditions } }));
+    expect(answersFor(mine, guest)).toEqual({ extra: { conditions: { aaaa1: true, bbbb2: false, cccc3: true } } });
+    expect(after(mine, guest).extra.conditions).toEqual({ aaaa1: true, bbbb2: false, cccc3: true });
+    expect(answersFor(mine, told({ extra: { conditions: { aaaa1: false } } }))).toEqual({});
+  });
   it('a university only where the profile has none', () => {
     const uni = { degree: 'bachelor', finished: true, end_year: 2025, grade: 82, scale: '100' };
     expect(after(nobody, told({ uni })).uni).toMatchObject(uni);

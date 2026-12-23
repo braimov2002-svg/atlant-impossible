@@ -294,6 +294,46 @@ export default {
     await g.sees('Subject F, Subject G, Subject H, Subject I, Subject J, Subject K, Subject L');
   },
 
+  'a condition in words is answered by the person themselves, and the verdict follows': async (t) => {
+    const s = await t.student({ profile: true, lang: 'en' });
+    const place = programOf((await t.catalog(s)).universities.find((u) => u.slug === 'demo-hangang'), ENGLISH);
+    await s.api('PATCH', '/profile', { extra: { citizenship: 'UZ', parents: 'same', ready: [...new Set(place.docs.map((d) => d.type))] } });
+    await alter(s, (u) => {
+      const p = programOf(u, ENGLISH);
+      const words = ['Home schooling is not accepted. Neither are online schools.', 'Whoever studies elsewhere has to leave it first.'];
+      p.needs = [...p.needs, ...words.map((en) => ({ kind: 'other', note: { en, uz: en, ru: en }, proof: p.checked }))];
+    });
+    const line = (words) => s.page.locator('#requirements .checks > li').filter({ hasText: words });
+    const say = (words, name) => line(words).getByRole('button', { name, exact: true }).click();
+    const [HOME, LEAVE] = ['Home schooling is not accepted', 'Whoever studies elsewhere'];
+    await s.open(ENGLISH);
+    t.check((await letter(s)) === 'C', `two conditions nobody has answered, and the verdict is ${await letter(s)}`);
+    await s.sees('Say whether 2 conditions suit you');
+    await s.sees('What is missing: an answer to the conditions');
+    // The step leads to where they stand, and to the first button there.
+    await s.page.locator('.pg-answer').getByRole('button', { name: 'Answer', exact: true }).click();
+    t.check(await line(HOME).evaluate((el) => el.contains(document.activeElement)), 'the step should lead to the first condition');
+    await say(HOME, 'Yes, it does');
+    await line(HOME).getByText('Suits, by the answer given').waitFor();
+    t.check(await line(HOME).evaluate((el) => el.contains(document.activeElement)), 'whoever answers should stay in the same place');
+    await s.sees('Say whether the condition suits you');
+    await say(LEAVE, 'Yes, it does');
+    await s.sees('You can apply now');
+    t.check((await letter(s)) === 'A', `both suit, and the verdict is ${await letter(s)}`);
+
+    // It is kept with the account, and may be taken back.
+    await s.page.waitForLoadState('networkidle');
+    t.check(Object.values((await s.api('GET', '/profile')).profile.extra.conditions).join() === 'true,true', 'the answers should be on the server');
+    await s.page.reload();
+    await s.ready();
+    t.check((await letter(s)) === 'A', `after a reload the verdict is ${await letter(s)}`);
+    await say(HOME, 'Change the answer');
+    await say(HOME, 'No');
+    await s.sees('Does not suit, by the answer given');
+    await s.sees(/whether it makes exceptions/);
+    t.check((await letter(s)) === 'C', `one does not suit, and the verdict is ${await letter(s)}`);
+  },
+
   'the papers a student has uploaded are ticked off, in the list and in the verdict': async (t) => {
     const s = await t.student({ profile: true, lang: 'en' });
     await sends(s.api, { type: 'passport', part: 'main', file: pdf('Passport', 'MALIKA KARIMOVA') });

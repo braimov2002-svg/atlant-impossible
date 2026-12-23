@@ -15,6 +15,8 @@ export const FILE_MAX = 10 * 1024 * 1024;
 export const FILE_PART = 512 * 1024;
 /** Certificates in one profile. */
 export const CERTS_MAX = 12;
+/** Answers to conditions in words a profile keeps; the oldest go first. */
+export const CONDITIONS_MAX = 300;
 /** Requests for a university that wait for an answer at the same time. */
 export const REQUESTS_MAX = 10;
 

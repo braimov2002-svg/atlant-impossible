@@ -65,6 +65,13 @@ function courseOf({ group, checks, university: u }: Found) {
 /** It comes first, and one applies here only afterwards. A conditional admission is the other way round: apply now, the course follows. */
 const firstOf = (x: Found) => (x.checks.some((c) => c.key === 'window' && c.why === 'after_course') ? courseOf(x) : undefined);
 
+/** To the first condition in words that still waits for an answer, further down on this page. */
+function toCondition() {
+  const line = document.querySelector('.check-fit > .btn')?.closest('li');
+  line?.scrollIntoView({ block: 'center', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  line?.querySelector<HTMLElement>('.check-fit > .btn')?.focus({ preventScroll: true });
+}
+
 /** Why the button to apply is a quiet one here; nobody is stopped, and nobody is told something that is not so. */
 function reason(x: Found): 'course' | 'no' | 'wait' | 'ask' | 'c' {
   if (firstOf(x)) return 'course';
@@ -149,7 +156,7 @@ export function Answer(p: AnswerProps) {
         {told && !apps.length && (
           <div className="pg-next">
             <h3 className="h3">{s('next_step')}</h3>
-            <Steps j={x} u={x.university} apply={<><span className="pg-own">{main}<ErrorLine error={start.error} /></span>{!first && note}</>} />
+            <Steps j={x} u={x.university} onRead={toCondition} apply={<><span className="pg-own">{main}<ErrorLine error={start.error} /></span>{!first && note}</>} />
             {course && !first && <div className="pg-quiet"><Btn kind="line" size="s" to={course}>{t('course_btn')}</Btn></div>}
             {(!near || first) && start.can && (
               <div className="pg-quiet">

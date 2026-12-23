@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import type { Program } from '../src/shared/catalog';
 import { findAll } from '../src/shared/find';
 import type { FactState } from '../src/shared/publish';
-import { judge, type Judged, type StepKind, type Why } from '../src/shared/judge';
+import { judge, sealOf, type Judged, type StepKind, type Why } from '../src/shared/judge';
 import { LANGS } from '../src/shared/names';
 import type { Profile } from '../src/shared/profile';
 import { DEFAULT_RULES } from '../src/shared/rounds';
@@ -16,6 +16,10 @@ const setting = { rates: RATES, rules: DEFAULT_RULES, today: TODAY };
 const one = (p: Partial<Program>, who: Profile) => judge(program(p), university(), who, setting);
 const at = (state: FactState, day = '') => ({ state: state === 'draft' ? ('unknown' as const) : state, src: 0, at: day });
 
+const TERMS = [
+  { uz: 'Faqat eshituvchilar uchun', ru: 'Только для слушателей', en: 'For listeners only' },
+  { uz: 'Boshqa universitetdan avval chiqiladi. Aks holda qabul bekor bo‘ladi.', ru: 'Из другого вуза сначала уходят. Иначе приём отменят.', en: 'Any other university has to be left first. Otherwise the place is lost.' },
+].map((note) => ({ kind: 'other' as const, value: null, note, proof: sure() }));
 /** What the invented institutions do not lead to by themselves. */
 const REST: Judged[] = [
   // the calendar
@@ -49,7 +53,9 @@ const REST: Judged[] = [
   ...[3, 4.4, null].flatMap((grade) => [{ '5': 4 }, { '100': 70 }, { '4.5': 3 }, {}].flatMap((on) => [true, false].map((finished) => one({ needs: [{ kind: 'grade', value: { on }, proof: sure() }] }, student({ school: { grade, finished, end_year: finished ? 2026 : 2027 } }))))),
   ...[12, 13].map((min) => one({ needs: [{ kind: 'years', value: { min }, proof: sure() }] }, student())),
   one({ needs: [{ kind: 'exam', value: { test: 'sat', min: 1200 }, proof: sure() }] }, student()),
-  one({ needs: [{ kind: 'other', value: null, note: { uz: 'Faqat eshituvchilar uchun', en: 'For listeners only' }, proof: sure() }] }, student()),
+  // conditions in words: not answered, answered, and several at once
+  ...[undefined, true, false].map((fits) => one({ needs: [TERMS[0]] }, student({ extra: { conditions: fits === undefined ? {} : { [sealOf('sample', TERMS[0].note)]: fits } } }))),
+  one({ needs: TERMS }, student()),
   // schools
   ...(['foundation', 'lyceum'] as const).flatMap((rule) => [null, { degree: 'bachelor', finished: false, end_year: 2028 }].map((uni) => one({ needs: [{ kind: 'education', value: { need: 'school', rule }, proof: sure() }] }, student({ uni })))),
   ...[true, false, undefined].flatMap((expected) => [2027, 2029, null].map((end_year) =>
@@ -73,7 +79,7 @@ const WHYS: Record<Why, true> = {
   fine: true, doubt: true, untold: true, open: true, rolling: true, opens: true, opens_unknown: true, closes_unknown: true, soft_passed: true, closed: true, no_dates: true, after_course: true, to_prepare: true, too_late: true,
   expected: true, expected_no: true, finish_first: true, degree_first: true, foundation: true, lyceum: true, below: true, near: true, above: true,
   cert: true, cert_low: true, cert_part_low: true, cert_parts_untold: true, cert_day_untold: true, cert_ended: true, cert_ends: true, cert_other: true, cert_course: true, cert_none: true,
-  own_exam: true, interview: true, interview_no: true, moi: true, moi_no: true, conditional: true, not_asked: true, lang_none: true, course: true, citizen: true, parents: true, note: true,
+  own_exam: true, interview: true, interview_no: true, moi: true, moi_no: true, conditional: true, not_asked: true, lang_none: true, course: true, citizen: true, parents: true, note: true, agreed: true, refused: true,
 };
 const KINDS: Record<StepKind, true> = {
   apply: true, papers: true, tell: true, certificate: true, learn: true, practise: true, letter: true, finish: true, foundation: true, grade: true, funds: true, work: true, ask_them: true, read: true, wait: true, next_round: true,

@@ -56,7 +56,8 @@ html:has(.pf-strip) { scroll-padding-block: calc(var(--top) + 84px) calc(var(--b
   .pf-form .link, .pf-group .link { padding-block: 14px; }
   .pf-all { padding-block: 10px; margin-block: -10px; }
 }
-@media (min-width: 600px) and (max-width: 1099px) { .pf-sign { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.pf-desk > .skeleton.box { height: 560px; }
+@media (min-width: 600px) and (max-width: 1099px) { .pf-sign { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pf-desk > .skeleton.box { height: 384px; } }
 @media (min-width: 1024px) {
   .pf-strip { top: 0; }
 }
@@ -64,6 +65,7 @@ html:has(.pf-strip) { scroll-padding-block: calc(var(--top) + 84px) calc(var(--b
   .pf-desk { display: grid; gap: 56px; grid-template-columns: 300px minmax(0, 1fr); align-items: start; }
   .pf-side { position: sticky; top: 24px; display: grid; gap: 24px; }
   .pf-sign { gap: 18px; padding: 24px 22px 18px; }
+  .pf-desk > .skeleton.box { height: 453px; }
   .route.pf-parts { --row: 54px; }
 }
 

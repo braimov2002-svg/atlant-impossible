@@ -41,10 +41,11 @@
 }
 
 /* --- the results --------------------------------------------------------- */
-.rs-load-answer { width: min(26em, 90%); height: 3rem; }
+.rs-load-answer { width: min(26em, 90%); height: 3.75rem; }
 /* It repeats what was searched for. */
 .rs-answer { overflow-wrap: anywhere; }
-.rs-load-letters { height: 126px; border-radius: var(--r-panel); background: var(--tint); }
+.rs-load-letters { height: 170px; border-radius: var(--r-panel); background: var(--tint); }
+@media (min-width: 720px) { .rs-load-letters { height: 126px; } }
 
 /* The letters are the one bold thing here: one quiet frame around them, no cards. */
 .rs-letters { container-type: inline-size; }

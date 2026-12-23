@@ -137,6 +137,7 @@
   .pg-main { grid-area: 1 / 1; gap: 52px; }
   /* Taller than the window it scrolls by itself, and after its end the page goes on. */
   .pg-side { grid-area: 1 / 2; position: sticky; top: calc(var(--top) + 18px); max-height: calc(100dvh - var(--top) - 36px); margin: -6px; padding: 6px; overflow-y: auto; scrollbar-width: thin; }
+  .pg-side > .skeleton.box { height: 486px; }
   .pg-dock { display: none; }
   .pg-jump { position: sticky; z-index: 5; top: var(--top); margin-inline: 0; border-bottom: 1px solid var(--line); background: var(--paper); }
   .pg-jump > ul { gap: 14px; padding: 6px 0 0; }

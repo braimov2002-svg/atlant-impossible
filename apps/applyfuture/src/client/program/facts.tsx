@@ -7,7 +7,7 @@ import { program as words } from '../i18n/program';
 import { Link } from '../router';
 import { useSay } from '../say';
 import { Origin } from '../ui/checks';
-import { Facts, Flag, Fold, Icon, Tag } from '../ui/kit';
+import { Facts, Flag, Fold, Icon, Skeleton, Tag } from '../ui/kit';
 import { Tile } from '../ui/tile';
 import { Part, useNarrow } from './part';
 
@@ -35,6 +35,17 @@ export function Identity({ u, link }: { u: CatalogUniversity; link?: boolean }) 
     </div>
   );
 }
+
+/** Both pages in outline, while they load. `panel`: the answer of a programme stands in a frame. */
+export const Outline = ({ panel }: { panel?: boolean }) => (
+  <div className="pg">
+    <Skeleton rows={1} />
+    <div className="pg-frame" aria-hidden="true">
+      <div className="pg-side">{panel ? <span className="skeleton box" /> : <Skeleton lines={5} />}</div>
+      <div className="pg-main"><Skeleton lines={9} /></div>
+    </div>
+  </div>
+);
 
 /** Who has recognised it, until when, and where that is written. */
 function Recognition({ u, today }: { u: University; today: string }) {

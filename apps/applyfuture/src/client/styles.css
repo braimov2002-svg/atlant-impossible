@@ -230,6 +230,8 @@ a.row, button.row { border-radius: 8px; }
 .meter { height: 8px; border-radius: 4px; background: var(--tint-2); overflow: hidden; }
 .meter > i { display: block; height: 100%; border-radius: 4px; background: var(--path); transition: width 0.3s; }
 .skeleton { height: 1em; border-radius: 6px; background: var(--tint-2); animation: breathe 1.4s ease-in-out infinite alternate; }
+.skeleton.pic { flex: none; width: 48px; height: 48px; border-radius: var(--r-tile); }
+.skeleton.box { display: block; height: 288px; border-radius: var(--r-panel); }
 @keyframes breathe { from { opacity: 0.45; } to { opacity: 1; } }
 
 /* What the official page asks for, point by point, and what to do next (ui/checks.tsx). */

@@ -115,6 +115,7 @@ function NextPanel({ now }: { now: Now }) {
       case 'fields': return [t('fields', { n: now.fields }), by('send_text'), 'note-pencil'];
       case 'send': return [t('send'), by('send_text'), 'paper-plane-tilt'];
       case 'wait':
+        if (app.status === 'waitlist') return [a('waitlist_big'), t('waitlist_text', { uni })];
         return [t('wait'), app.turn === 'staff' ? t('wait_staff', { uni }) : app.expected_on && app.expected_on >= today ? t('wait_uni', { uni, day: f.day(app.expected_on) }) : t('wait_uni_no_day', { uni })];
     }
   })();
@@ -223,7 +224,7 @@ function Also({ list, chances: { all, profile, told }, found, now }: { list: App
   const plan = useMemo(() => needed && docs && planOf({ needed, docs, apps: list, profile }, today, new Map()), [needed, docs, list, profile, today]);
   const [kept, closing] = useMemo(() => {
     if (!all || !found) return [[], []];
-    const taken = new Set(list.filter((a) => a.turn !== 'nobody').map((a) => a.university.id));
+    const taken = new Set(list.filter((a) => a.turn !== 'nobody' || a.status === 'rejected').map((a) => a.university.id));
     const near = (some: Found[]) => some.filter((x) => x.days !== null && x.days <= 30 && !taken.has(x.university.id)
       // Not whoever takes a course first and applies for a later start: the closing day of today's is not theirs.
       && x.checks.find((k) => k.key === 'window')?.why === 'open').sort((x, y) => x.days! - y.days!);

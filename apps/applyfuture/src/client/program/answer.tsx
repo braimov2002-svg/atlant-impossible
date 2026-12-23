@@ -56,6 +56,7 @@ interface AnswerProps {
   staff: boolean;
   /** Those the student has here already. */
   apps: AppRow[];
+  refused: AppRow[];
   start: Start;
 }
 /** The language course or preparatory year of the same institution that is a part of their way here. */
@@ -104,7 +105,7 @@ function Until({ x }: { x: Found }) {
 }
 
 export function Answer(p: AnswerProps) {
-  const { x, place, blank, staff, apps, start } = p;
+  const { x, place, blank, staff, apps, refused, start } = p;
   const { user } = useApp();
   const t = useT(words);
   const say = useSay();
@@ -118,6 +119,7 @@ export function Answer(p: AnswerProps) {
   const fits = say.fits(x, ['window']);
   const lines: [string, string[]][] = x.group === 'no' ? [[s('why_not'), say.lacks(x)]] : [[s('why_fits'), fits], [s('what_lacks'), near ? [] : say.lacks(x)]];
   const note = <span className="check-have">{t(user ? 'start_note' : 'start_guest')}</span>;
+  const had = (a: AppRow) => <p key={a.id}><StatusMark status={a.status} />{a.term && <Link className="link" to={`/apps/${a.id}`}>{t('round', { term: f.term(a.term) })}</Link>}</p>;
 
   return (
     <aside className="pg-side" aria-label={t('yours')}>
@@ -126,10 +128,11 @@ export function Answer(p: AnswerProps) {
           {apps.length > 0 && (
             <div className="pg-mine">
               <h2 className="h2">{t('have_app')}</h2>
-              {apps.map((a) => <p key={a.id}><StatusMark status={a.status} />{a.term && <Link className="link" to={`/apps/${a.id}`}>{t('round', { term: f.term(a.term) })}</Link>}</p>)}
+              {apps.map(had)}
               <div className="pg-own">{main}</div>
             </div>
           )}
+          {!apps.length && refused.length > 0 && <div className="pg-mine">{refused.map(had)}</div>}
           {staff && <><h2 className="h2">{t('staff_title')}</h2><p className="muted">{t('staff_text')}</p></>}
           {told && (
             <div className="pg-verdict">

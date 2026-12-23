@@ -92,6 +92,16 @@ export default {
     await s.at(`/apps/${a.id}`);
   },
 
+  'on a waiting list nobody is told that everything is on track': async (t) => {
+    const [s, staff] = [await t.student({ profile: true }), await t.member()];
+    const a = await t.application(s, { sent: true, by: 'student' });
+    await staff.api('POST', `/applications/${a.id}/status`, { status: 'preparing' });
+    for (const [from, to] of [['preparing', 'sent'], ['sent', 'waitlist']]) await s.api('POST', `/applications/${a.id}/mark`, { from, to });
+    await s.open('/');
+    await now(s).getByText('Siz kutish ro‘yxatidasiz').waitFor();
+    await now(s).getByText(new RegExp(`^${a.name}: .+boshqa universitetlarga ham topshiring`)).waitFor();
+  },
+
   'what waits besides it is named once, and each line opens its place': async (t) => {
     const [s, staff] = [await t.student({ profile: true }), await t.member('admin')];
     const a = await t.application(s, { sent: true });

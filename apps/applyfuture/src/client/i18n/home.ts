@@ -45,6 +45,11 @@ export const home = dict({
   wait_staff: ['{uni} arizasi bizda, u ustida ishlayapmiz. Sizdan hozir hech narsa kerak emas.', 'Заявка в {uni} у нас, мы над ней работаем. От вас сейчас ничего не нужно.', 'We are working on your {uni} application. You do not need to do anything now.'],
   wait_uni: ['{uni} javobini taxminan {day}gacha kutamiz.', 'Ответ {uni} ждём примерно до {day}.', 'We expect an answer from {uni} around {day}.'],
   wait_uni_no_day: ["{uni} arizangizni ko'rib chiqyapti.", '{uni} рассматривает вашу заявку.', '{uni} is reviewing your application.'],
+  waitlist_text: [
+    "{uni}: o'rin bo'shasa, uni sizga taklif qilishlari mumkin. Kafolat yo'q, shuning uchun boshqa universitetlarga ham topshiring.",
+    '{uni}: если освободится место, его могут предложить вам. Гарантии нет, поэтому подайте заявку и в другие университеты.',
+    '{uni}: if a place becomes free, it may be offered to you. There is no guarantee, so apply to other universities too.',
+  ],
   wait_btn: ["Arizani ko'rish", 'Посмотреть заявку', 'See the application'],
   won_text: [
     "{uni} sizni o'qishga qabul qildi. Keyingi qadamlar ariza sahifasida.",

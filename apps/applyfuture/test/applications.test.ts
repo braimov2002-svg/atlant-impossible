@@ -825,6 +825,15 @@ describe('to a university the student applies to themselves', () => {
     expect(await mark(p.c, id, 'submitted', 'sent')).toEqual({ status: 409, body: { error: 'we_send' } });
   });
 
+  it('one from before the two ways says nothing of them in its brief, and is the student’s own', async () => {
+    const s = await checked();
+    await env.DB.prepare(`UPDATE applications SET uni = json_remove(uni, '$.submit') WHERE id = ?`).bind(s.app).run();
+    expect(await get(s.c, s.app)).toMatchObject({ university: { submit: 'portal' }, turn: 'student', marks: ['sent'] });
+    const listed = async (filter: string) => (await staff.c('GET', `/staff/queue?filter=${filter}`)).body.applications.some((x: { id: number }) => x.id === s.app);
+    expect([await listed('work'), await listed('student')]).toEqual([false, true]);
+    expect((await mark(s.c, s.app, 'preparing', 'sent')).status).toBe(200);
+  });
+
   it('two marks at the same moment: one of them counts', async () => {
     const s = await sent();
     const res = await meanwhile(() => mark(s.c, s.app, 'sent', 'review'), () => mark(s.c, s.app, 'sent', 'rejected'));

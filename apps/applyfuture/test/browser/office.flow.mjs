@@ -282,6 +282,8 @@ export default {
     const { rules } = await a.api('GET', '/admin/settings');
     const sent = await ownSettings(a);
     await a.open('/staff/office?part=rules');
+    // Who submits is decided by the university: at most of them the student does.
+    await a.sees(/Uni talabaning o‘zi topshiradi, hamkor universitetga esa siz\.$/);
     await a.type('Hujjat to‘plash uchun kerak', '0');
     await a.sees('Hujjatlari tayyor bo‘lmagan odam ham oxirgi kungacha ulguradi deb hisoblaymiz.');
     await a.type('Hujjat to‘plash uchun kerak', '21');

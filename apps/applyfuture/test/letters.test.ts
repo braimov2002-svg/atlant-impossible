@@ -61,6 +61,18 @@ describe('a letter our staff write down', () => {
     expect((await one('SELECT updated_at FROM applications WHERE id = ?', app)).updated_at > '2026-12').toBe(true);
   });
 
+  it('sent once more because its answer was lost, is there once', async () => {
+    const to = `/applications/${app}/letters`;
+    const letter = { subject: 'By phone', body: 'They ask for the original.' };
+    const { body: first } = await keeper.c('POST', to, letter);
+    expect((await keeper.c('POST', to, { ...letter, tried: 4 })).body).toEqual(first);
+    expect(await counts()).toMatchObject({ letters: 1, events: 1, notifications: 1 });
+    // Other words are another letter, and so are the same ones that nobody has tried before.
+    await keeper.c('POST', to, { ...letter, body: 'They have received it.', tried: 4 });
+    await keeper.c('POST', to, letter);
+    expect(await counts()).toMatchObject({ letters: 3 });
+  });
+
   it('needs a subject, and a text or a file', async () => {
     const to = `/applications/${app}/letters`;
     expect(await keeper.c('POST', to, upload({ body: 'text' }))).toEqual({ status: 400, body: { error: 'required:subject' } });

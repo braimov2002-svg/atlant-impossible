@@ -138,8 +138,8 @@ export function AddLetter({ a, who, open, onClose }: { a: AppDetail; who: Studen
   const empty = !form.body.trim() && !files.length;
   const save = () => {
     if (stops()) return;
-    void run(async () => {
-      await upload(`/applications/${a.id}/letters`, { subject, body: form.body.trim() || undefined, from: form.from.trim() || undefined, file: files });
+    void run(async (tried) => {
+      await upload(`/applications/${a.id}/letters`, { subject, body: form.body.trim() || undefined, from: form.from.trim() || undefined, file: files, tried });
       invalidate();
       toast(t('step_done'), isOurs(a) || isTheirs(a) ? {} : { action: { label: t('letter_what'), run: () => open({ do: 'answer' }) } });
       onClose();

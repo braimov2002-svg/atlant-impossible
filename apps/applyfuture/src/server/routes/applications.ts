@@ -227,7 +227,7 @@ async function takeBack(c: Ctx, a: ApplicationDb): Promise<Status> {
   await move(c, a, to, {
     set, unusual: true,
     more: to === 'draft' ? [stmt(db, 'DELETE FROM application_docs WHERE application_id = ?', a.id)] : await caughtUp(db, a.id),
-    notices: (await staffFor(db, me.id, a.staff_id)).map((id): NewNotice => ({ to: id, kind: 'student_step', params: { uni: uniName(a), status: to, student: me.name, own: 1, back: 1 }, link: `/staff/queue/${a.id}`, mail: false })),
+    notices: (await staffFor(db, me.id, a.staff_id)).map((id): NewNotice => ({ to: id, kind: 'student_step', params: { uni: uniName(a), status: to, student: me.name, own: 1, back: 1 }, link: to === 'draft' ? '/staff/queue' : `/staff/queue/${a.id}`, mail: false })),
   });
   return to;
 }

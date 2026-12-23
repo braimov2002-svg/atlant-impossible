@@ -942,7 +942,10 @@ describe('to a university the student applies to themselves', () => {
       const draft = await row(id);
       await mark(s.c, id, 'draft', 'sent');
       expect(await many('SELECT 1 FROM application_docs WHERE application_id = ?', id)).not.toEqual([]);
+      // Whoever of us has taken it meanwhile hears of it, and is not led to a page that is the student's alone again.
+      await staff.c('PATCH', `/applications/${id}/work`, { staff_id: staff.id });
       expect((await back(s.c, id)).body.status).toBe('draft');
+      expect(await one(`SELECT kind, link FROM notifications WHERE user_id = ? ORDER BY id DESC`, staff.id)).toEqual({ kind: 'student_step', link: '/staff/queue' });
       const { updated_at, ...now } = await row(id);
       // What it takes from the catalog it takes anew every time.
       expect(now).toEqual({ ...draft, updated_at: undefined, uni: now.uni, program: now.program, expected_on: now.expected_on });

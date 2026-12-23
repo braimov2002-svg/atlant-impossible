@@ -80,7 +80,13 @@ function useSay({ a, who, open }: Props): Say {
 
   const own = senderOf(a.university.submit) === 'student';
   if (isTheirs(a) && a.turn !== 'nobody') {
-    if (a.status === 'preparing') return { title: t('n_own'), text: <>{when && <p>{t('n_own_back', { who: when })}</p>}{quote}{!wasSent(a) && <p>{t('n_own_yet')}</p>}<p>{t('n_own_help')}</p></>, btns: write('line') };
+    if (a.status === 'preparing') {
+      const shut = !wasSent(a) && a.close_sure && !!a.close_on && a.close_on < today;
+      return {
+        title: shut ? t('n_shut', { day: f.day(a.close_on) }) : t('n_own'), btns: write('line'),
+        text: <>{when && <p>{t('n_own_back', { who: when })}</p>}{quote}{!wasSent(a) && <p>{t('n_own_yet')}</p>}<p>{t(shut ? 'n_shut_text' : 'n_own_help')}</p></>,
+      };
+    }
     const at = a.status === 'interview' ? a.interview_at : null;
     const day = at ? (isOver(a) ? t('n_talk_over_text', { when: f.moment(at) }) : `${t('interview_on', { when: f.moment(at) })}. ${t('n_talk_time', { left: f.until(tashkentToday(new Date(msOf(at)))) })}`)
       : a.status === 'accepted' ? a.offer_until && by(a.offer_until, 'rep')

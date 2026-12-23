@@ -129,6 +129,7 @@ export const desk = dict({
   // the days of a case
   w_send: ['Topshirish', 'Подать до', 'Submit by'],
   w_closes: ['Qabul yopiladi', 'Приём закрывается', 'Admission closes'],
+  w_closed: ['Qabul yopilgan', 'Приём закрылся', 'Admission closed'],
   w_soft: ["Tavsiya etilgan kun", 'Рекомендуемый срок', 'Recommended day'],
   w_sent: ['Topshirilgan', 'Подана', 'Submitted'],
   w_answer: ['Javob kutiladi', 'Ответ ожидается', 'Answer expected'],

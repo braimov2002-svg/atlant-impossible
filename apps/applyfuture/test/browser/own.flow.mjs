@@ -368,7 +368,27 @@ export default {
     await look({ close_on: day(12), close_sure: false }, /^Arizani taxminan .+gacha topshiring/);
     await s.sees(/Aniq kunni universitet hali e’lon qilmagan/);
     await look({ close_on: null, close_sure: false }, 'Arizani imkon qadar tezroq topshiring');
-    await look({ close_on: day(-2), close_sure: true }, /^Qabul .+ yopilgan$/);
+    const closed = { close_on: day(-2), close_sure: true };
+    await look(closed, /^Qabul .+ yopilgan$/);
+    const m = await t.member();
+    await stands(m, a.id, () => closed);
+    await m.open(`/staff/queue/${a.id}`);
+    await m.sees(/^Qabul .+ yopilgan$/);
+    await m.sees(/^Talabadan o‘z vaqtida topshirgan-topshirmaganini so‘rang/);
+    // In the list a day that was only expected closes nothing.
+    let sure = true;
+    await m.page.route('**/api/staff/queue?**', async (r) => {
+      const response = await r.fetch();
+      const x = await response.json();
+      await r.fulfill({ response, json: { ...x, applications: x.applications.map((one) => (one.id === a.id ? { ...one, ...closed, close_sure: sure } : one)) } });
+    });
+    const line = async (text) => {
+      await m.open('/staff/queue?filter=student');
+      await m.page.locator(`a[href^="/staff/queue/${a.id}"]`).filter({ hasText: text, visible: true }).first().waitFor();
+    };
+    await line(/Qabul .+da yopildi, topshirilgani belgilanmagan/);
+    sure = false;
+    await line('Talabaning o‘zi topshiradi');
     // It may have been submitted in time, and only the mark is late.
     await s.press('Arizani topshirdim');
     await dated(dialog(s, SENT), day(-3));
@@ -411,6 +431,7 @@ export default {
     await m.open(`/staff/queue/${a.id}`);
     await m.sees(/^Qabul .+ yopilgan$/);
     await m.sees(/^Talabadan o‘z vaqtida topshirgan-topshirmaganini so‘rang/);
+    await m.sees('Qabul yopilgan');
   },
 
   'the first page calls nothing on track that is late': async (t) => {

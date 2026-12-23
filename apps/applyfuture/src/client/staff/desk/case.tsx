@@ -140,7 +140,9 @@ function useDays() {
     const sent = at('sent')?.at;
     // The next step names the day of the answer, except where something else has to be done first.
     if (sent) return [{ ...day(t('w_sent'), sent), left: '' }, ...(mustPost(a) || a.status === 'fix' ? [day(t('w_answer'), a.expected_on, false, true)] : [])];
-    const closes = day(t(a.full_program.intakes.find((x) => x.term === a.term)?.soft ? 'w_soft' : 'w_closes'), a.close_on, !isTheirs(a), !a.close_sure);
+    const soft = a.full_program.intakes.find((x) => x.term === a.term)?.soft;
+    const over = !!a.close_on && a.close_sure && a.close_on < today;
+    const closes = day(t(soft ? 'w_soft' : over ? 'w_closed' : 'w_closes'), a.close_on, !isTheirs(a), !a.close_sure);
     switch (a.status) {
       case 'draft': return a.shut || a.blocks.includes('too_early') ? [] : [closes];
       case 'submitted': return [...(senderOf(a.university.submit) === 'us' ? [day(t('w_send'), at('sent')?.due)] : []), closes];

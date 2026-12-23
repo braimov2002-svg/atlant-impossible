@@ -47,7 +47,8 @@ export function useTodo() {
     switch (a.status) {
       case 'draft': return a.shut ? { text: t(`draft_${a.shut}`), tone: '', icon: 'hourglass-medium' } : by(a.send_by, 'draft');
       case 'submitted': return by(a.due?.on, 'check');
-      case 'preparing': return theirs ? by(a.close_on, 'own') : by(a.due?.on, 'send');
+      // A day that was only expected and has passed says nothing.
+      case 'preparing': return theirs ? by(a.close_sure || (a.close_on ?? '') >= today ? a.close_on : null, 'own') : by(a.due?.on, 'send');
       case 'fix': return by(wasSent(a) ? null : a.send_by, 'fix');
       case 'interview': {
         if (!a.interview_at) return { text: t('interview_none'), tone: 'soon', icon: 'warning-circle/fill' };

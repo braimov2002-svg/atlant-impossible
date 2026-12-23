@@ -426,6 +426,28 @@ export default {
     await heading(g, 'DEMO Hangang University');
   },
 
+  'a university hidden while somebody looks at the list is gone from the list too': async (t) => {
+    t.allow(/404 GET \/api\/catalog\/KR\/demo-hangang/);
+    const g = await t.guest('en');
+    let hidden = false;
+    const others = (x) => x.slug !== 'demo-hangang';
+    const answers = (path, change) => g.page.route(path, async (route) => {
+      const response = await route.fetch();
+      const json = await response.json();
+      await route.fulfill({ response, json: hidden ? change(json) : json });
+    });
+    await answers('**/api/catalog', (x) => ({ ...x, places: x.places.filter(others) }));
+    await answers('**/api/catalog/KR', (x) => ({ ...x, universities: x.universities.filter(others) }));
+    await g.page.route(`**/api/catalog/KR${PLACE.slice(2)}`, (route) => (hidden ? route.fulfill({ status: 404, contentType: 'application/json', body: '{"error":"not_found"}' }) : route.continue()));
+    await g.open('/study?q=Hangang');
+    hidden = true;
+    await g.page.locator('.fr-title').first().click();
+    await g.sees('This university is not on the list');
+    await g.page.goBack();
+    await g.at('/study');
+    await g.page.waitForFunction(() => !document.querySelector('.fr'));
+  },
+
   'a catalog that cannot be read is read again': async (t) => {
     t.allow(/503 GET \/api\/catalog/);
     const g = await t.guest('en');

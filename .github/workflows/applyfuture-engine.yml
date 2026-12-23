@@ -1,0 +1,135 @@
+# Which way of leaving a page survives in the test browser? Asked with bare pages, without anything of the app.
+name: ApplyFuture engine question
+on:
+  push:
+    paths: ['.github/workflows/applyfuture-engine.yml']
+permissions:
+  contents: read
+jobs:
+  ask:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        version: ['1.56.1', '1.66.1']
+    steps:
+      - uses: actions/setup-node@v7
+        with: { node-version: 24 }
+      - run: |
+          npm init -y > /dev/null
+          npm i --no-audit --no-fund playwright@${{ matrix.version }}
+          npx playwright install --with-deps webkit firefox
+      - run: |
+          cat > ask.mjs <<'JS'
+          import { createServer } from 'node:http';
+          import { webkit } from 'playwright';
+          let asked = {}, alive = {};
+          const page = (u) => `<!doctype html><title>bare</title><p>bare<br><a href="${u.includes('a=') ? u.replace(/a=\d+/, '') : u}">link</a><script>window.fresh = true; fetch('/alive?' + location.search.slice(1))</script>`;
+          const server = createServer((q, r) => {
+            const who = new URL(q.url, 'http://x').searchParams.get('w');
+            if (q.url.startsWith('/alive')) { alive[who] = (alive[who] ?? 0) + 1; return r.end('ok'); }
+            if (q.url.includes('favicon')) return r.end();
+            asked[who] = (asked[who] ?? 0) + 1;
+            r.setHeader('content-type', 'text/html'); r.setHeader('cache-control', 'no-cache'); r.end(page(q.url));
+          }).listen(0);
+          const at = `http://127.0.0.1:${server.address().port}`;
+          const wait = (ms, x) => new Promise((done) => setTimeout(done, ms, x));
+          const push = (to) => async (p, w) => { await p.evaluate((x) => history.pushState({}, '', x), `/${to}?w=${w}`); await wait(150); };
+          const go = (n) => async (p) => { await p.evaluate((x) => history.go(x), n); await wait(300); };
+          const came = async (p, ms = 5000) => { for (const till = Date.now() + ms; Date.now() < till; await wait(150)) if (await Promise.race([p.evaluate(() => !window.leaving && document.readyState === 'complete').catch(() => false), wait(1000, false)])) return true; return false; };
+          const reload = async (p) => { await p.evaluate(() => { window.leaving = true; location.reload(); }).catch(() => {}); if (!(await came(p))) throw new Error('lost in the reload before'); };
+          const nothing = () => {};
+          const seqs = {
+            'load': [],
+            'push push': [push('b'), push('c')],
+            'push push back': [push('b'), push('c'), go(-1)],
+            'push push back forward': [push('b'), push('c'), go(-1), go(1)],
+            'push back forward': [push('b'), go(-1), go(1)],
+            'push reload': [push('b'), reload],
+            'push push reload push': [push('b'), push('c'), reload, push('d')],
+            'push reload push push': [push('b'), reload, push('c'), push('d')],
+            'push, route anew': [push('b'), async (p) => { await p.unroute(/x1/).catch(nothing); await p.route(/x1/, nothing); await p.unroute(/x1/); await p.route(/x2/, nothing); }],
+          };
+          const inPage = (fn) => (p, w) => p.evaluate(fn, `/z?w=${w}`).catch(nothing);
+          const ways = {
+            'location.assign': inPage((u) => { window.leaving = true; location.assign(u); }),
+            'location.assign, later': inPage((u) => { window.leaving = true; setTimeout(() => location.assign(u), 50); }),
+            'location.assign after 2 s': async (p, w) => { await wait(2000); await inPage((u) => { window.leaving = true; location.assign(u); })(p, w); },
+            'location.replace': inPage((u) => { window.leaving = true; location.replace(u); }),
+            'location.reload': inPage(() => { window.leaving = true; location.reload(); }),
+            'history.go(0)': inPage(() => { window.leaving = true; history.go(0); }),
+            'window.open _self': inPage((u) => { window.leaving = true; window.open(u, '_self'); }),
+            'a form': inPage((u) => { window.leaving = true; const f = document.createElement('form'); f.method = 'post'; f.action = u; document.body.append(f); f.submit(); }),
+            'a real click on a link': async (p, w) => { await p.evaluate((u) => { window.leaving = true; document.querySelector('a').href = u; }, `/z?w=${w}`); await p.click('a', { timeout: 3000, noWaitAfter: true }).catch(nothing); },
+            'push first, assign': inPage((u) => { window.leaving = true; history.pushState({}, '', u + '&n'); setTimeout(() => location.assign(u), 100); }),
+            'replaceState first, reload': inPage((u) => { window.leaving = true; history.replaceState({}, '', u); setTimeout(() => location.reload(), 100); }),
+            'about:blank, then assign': async (p, w) => { await p.evaluate(() => { window.leaving = true; location.assign('about:blank'); }).catch(nothing); await came(p); await p.goto(`${at}/z?w=${w}`, { waitUntil: 'commit', timeout: 4000 }).catch(nothing); },
+            'playwright goto': async (p, w) => { await p.evaluate(() => { window.leaving = true; }); await p.goto(`${at}/z?w=${w}`, { waitUntil: 'commit', timeout: 5000 }).catch(nothing); },
+            'playwright reload': async (p) => { await p.evaluate(() => { window.leaving = true; }); await p.reload({ waitUntil: 'commit', timeout: 5000 }).catch(nothing); },
+          };
+          const browser = await webkit.launch();
+          console.log('webkit', browser.version());
+          let n = 0;
+          const all = [];
+          for (const s of Object.keys(seqs)) for (const h of Object.keys(ways)) for (let k = 0; k < 2; k++) all.push([s, h]);
+          const got = {};
+          const worker = async () => {
+            for (let x = all.shift(); x; x = all.shift()) {
+              const [s, h] = x, w = ++n;
+              const ctx = await browser.newContext();
+              const p = await ctx.newPage();
+              let line;
+              try {
+                await p.goto(`${at}/a?w=${w}`);
+                for (const step of seqs[s]) await step(p, w);
+                const [a, b] = [asked[w], alive[w]];
+                await ways[h](p, w);
+                const ok = await came(p);
+                line = ok ? 'arrives' : `LOST asked ${asked[w] - a} alive ${(alive[w] ?? 0) - (b ?? 0)}`;
+                if (!ok) {
+                  await p.goto(`${at}/r?w=${w}`, { waitUntil: 'commit', timeout: 4000 }).catch(nothing);
+                  line += (await came(p, 3000)) ? ', goto saves it' : ', goto does not save it';
+                }
+              } catch (e) { line = `ERROR ${e.message.split('\n')[0]}`; }
+              ((got[s] ??= {})[h] ??= []).push(line);
+              await Promise.race([ctx.close().catch(nothing), wait(3000)]);
+            }
+          };
+          await Promise.all(Array.from({ length: 6 }, worker));
+          for (const [s, by] of Object.entries(got)) for (const [h, lines] of Object.entries(by)) console.log(`${lines.every((l) => l === 'arrives') ? 'ok  ' : 'LOST'} | ${s} | ${h} | ${lines.join(' / ')}`);
+          process.exit(0);
+          JS
+          cat > one.mjs <<'JS'
+          // One lost page, with all that Playwright and the engine say to each other.
+          import { createServer } from 'node:http';
+          import { webkit } from 'playwright';
+          const server = createServer((q, r) => { console.error('SERVER', q.url); r.setHeader('content-type', 'text/html'); r.setHeader('cache-control', 'no-cache'); r.end('<!doctype html><title>bare</title><p>bare<script>fetch("/alive")</script>'); }).listen(0);
+          const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+          const b = await webkit.launch();
+          const p = await (await b.newContext()).newPage();
+          await p.goto(`http://127.0.0.1:${server.address().port}/a`);
+          for (const x of ['/b', '/c']) await p.evaluate((u) => history.pushState({}, '', u), x);
+          for (const d of [-1, 1]) { await p.evaluate((n) => history.go(n), d); await wait(300); }
+          console.error('SERVER now it leaves');
+          await p.evaluate(() => location.assign('/z')).catch(() => {});
+          await wait(3000);
+          console.error('SERVER end');
+          process.exit(0);
+          JS
+          cat > keys.mjs <<'JS'
+          // Where does Firefox stand after the last stop of a page that begins in the middle?
+          import { firefox } from 'playwright';
+          const b = await firefox.launch();
+          for (const begin of [false, true]) {
+            const p = await (await b.newContext()).newPage();
+            await p.route('**/*', (r) => r.fulfill({ contentType: 'text/html', body: '<!doctype html><title>k</title><a id=one href="/1">1</a><button id=two>2</button><input id=three><button id=four>4</button><a id=five href="/5">5</a>' }));
+            await p.goto('http://keys.test/');
+            if (begin) await p.evaluate(() => document.querySelector('#three').focus());
+            const seen = [];
+            for (let i = 0; i < 26; i++) { await p.keyboard.press('Tab'); await p.waitForTimeout(30); seen.push(await p.evaluate(() => `${document.activeElement.id || document.activeElement.tagName}${document.hasFocus() ? '' : '-'}`)); }
+            console.log(begin ? 'begins at three:' : 'begins at the top:', seen.join(' '));
+          }
+          process.exit(0);
+          JS
+          node keys.mjs; node ask.mjs; DEBUG=pw:protocol node one.mjs 2>&1 | grep -A400 "now it leaves" | cut -c1-420 | head -150

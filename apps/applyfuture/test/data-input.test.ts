@@ -7,7 +7,7 @@ import {
 import { CITIZENSHIPS } from '../src/shared/names';
 import type { CatalogCountry, CatalogOne, DataFact } from '../src/shared/types';
 import { brings, checks, day, detailOf, does, draft, enters, programme, ref, rowsOf, TERM, TODAY } from './desk';
-import { client, env, many, one, person, startDb, stopDb, type Client } from './helpers';
+import { client, env, one, person, startDb, stopDb, type Client } from './helpers';
 
 let admin: Client, staff: Client, student: Client;
 beforeAll(async () => {

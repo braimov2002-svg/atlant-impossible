@@ -152,7 +152,7 @@ export function Sources({ u, proofs, today, children }: { u: University; proofs:
   const open = proofs.filter((x) => x.state === 'unknown').length;
   const used = u.sources
     .map((s, i) => ({ ...s, at: proofs.filter((x) => x.src === i && x.at).map((x) => x.at).sort().at(-1) }))
-    .filter((s, i) => proofs.some((x) => x.src === i));
+    .filter((_, i) => proofs.some((x) => x.src === i));
   return (
     <>
       <Part id="sources" title={t('sources')} brief={days.length ? t('b_sources', { n: used.length, day: f.day(days[0]) }) : t('never_checked')}>

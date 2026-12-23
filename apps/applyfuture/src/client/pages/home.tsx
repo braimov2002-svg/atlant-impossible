@@ -52,8 +52,7 @@ function Today({ list }: { list: AppRow[] }) {
   const found = useMemo(() => (all && told ? results(all, wishesOf(profile)) : undefined), [all, profile, told]);
   const open = useMemo(() => (all && told ? stillOpen(profile, askedBy(all, profile)) : []), [all, profile, told]);
 
-  // Whether somebody is new is not a matter of percent here: they are, as long as nothing has been answered.
-  const next = nextStep({ apps: list, percent: 100, today: tashkentToday(), profile });
+  const next = nextStep({ apps: list, today: tashkentToday(), profile });
   const live = order(list.filter((a) => a.turn !== 'nobody' || a.status === 'enrolled'));
   const won = live.find((a) => a.status === 'enrolled');
   const now: Now | null = 'app' in next ? next : won ? { kind: 'won', app: won } : null;

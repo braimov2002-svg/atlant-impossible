@@ -2,7 +2,7 @@
 import { useMemo } from 'react';
 import { fold } from '../../../../shared/search';
 import type { DataCountry, DataPlace, UniRequest } from '../../../../shared/types';
-import { useGet, useMany, type Query } from '../../../data';
+import { useMany, type Query } from '../../../data';
 import { useDataDesk } from './country';
 
 /** Students who want the same institution. `here`: it is entered by now, which does not mean that students see it. */

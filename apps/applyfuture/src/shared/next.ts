@@ -9,8 +9,6 @@ export type Next =
   | { kind: 'offer' | 'fix' | 'interview' | 'submit' | 'send' | 'papers' | 'wait'; app: AppRow }
   /** The papers are there, but the profile lacks this many details: without them nothing can be sent. */
   | { kind: 'fields'; app: AppRow; fields: number }
-  /** Nothing to do yet but to tell about oneself. */
-  | { kind: 'profile' }
   | { kind: 'choose' };
 
 const isOwn = (a: AppRow) => senderOf(a.university.submit) === 'student';
@@ -19,7 +17,7 @@ export const cannotWait = (a: AppRow, today: string) => a.status === 'submitted'
 
 const soonest = (list: AppRow[], day: (a: AppRow) => string | null) => [...list].sort((a, b) => (day(a) ?? '9').localeCompare(day(b) ?? '9'))[0];
 
-export function nextStep(o: { apps: AppRow[]; percent: number; today: string; profile?: Profile }): Next {
+export function nextStep(o: { apps: AppRow[]; today: string; profile?: Profile }): Next {
   const { apps, today } = o;
   const by = (...s: AppRow['status'][]) => apps.filter((a) => s.includes(a.status));
   // One whose day has passed stands in nobody's way.
@@ -49,5 +47,5 @@ export function nextStep(o: { apps: AppRow[]; percent: number; today: string; pr
   // After an interview it is the university that decides.
   const busy = soonest(apps.filter((a) => (a.turn === 'staff' || a.turn === 'university' || a.status === 'interview') && !cannotWait(a, today)), (a) => a.expected_on);
   if (busy) return { kind: 'wait', app: busy };
-  return o.percent < 60 ? { kind: 'profile' } : { kind: 'choose' };
+  return { kind: 'choose' };
 }

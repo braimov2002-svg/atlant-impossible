@@ -6,7 +6,7 @@ import { addMonths, tashkentToday } from '../../../../shared/dates';
 import { COMMON_FIELDS, fieldsOf, INSTITUTION_FIELDS, SOURCE_FIELDS, spec, TABLES, type FactRow, type FactTable, type FieldSpec, type Raw, type Value } from '../../../../shared/facts';
 import type { Check } from '../../../../shared/judge';
 import { CURRENCIES, LANGS, TESTS, type Currency, type DocType, type Field, type Lang, type Level, type Section, type TeachLang, type TestKey, type Text3 } from '../../../../shared/names';
-import { SCALE_ORDER, type Scale } from '../../../../shared/profile';
+import { SCALE_ORDER } from '../../../../shared/profile';
 import type { DataFact, FactsDone } from '../../../../shared/types';
 import { useApp } from '../../../context';
 import { translator, type Params } from '../../../i18n';

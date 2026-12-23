@@ -4,7 +4,7 @@
 // --port  the server's port;  --web  also starts the pages with live reload on this port
 // --dir   where the data live (default .wrangler/demo-<port>);  --fresh  starts anew
 // --still  the pages change only when they are opened anew, not while somebody (or a test) is using them
-// --many  twenty more invented institutions;  --empty  only the admin and the catalog, no students
+// --many  twenty more invented institutions;  --empty  only the admin, as on the first day
 // Ctrl+C stops everything. Every person gets the password below.
 import { spawn, spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -134,11 +134,11 @@ async function fill() {
   const people = { password: PASSWORD, admin: 'admin@example.com' };
   const save = () => (writeFileSync(join(DIR, 'people.json'), JSON.stringify(people)), people);
   await opens(admin);
+  if (has('empty')) return save();
   // Not all of it is confirmed: something is left for whoever tries the data desk.
   const waits = (f) => f.table === 'language_routes' && f.row.kind === 'interview';
   for (const f of demoFiles()) await enters(admin, movedFile(f), { leave: f.slug === 'demo-haedong' ? waits : undefined });
   if (has('many')) for (const f of manyFiles()) await enters(admin, movedFile(f));
-  if (has('empty')) return save();
 
   const joins = async (email, name, role) => {
     const { link } = await admin('POST', '/admin/team', { name, email, role });

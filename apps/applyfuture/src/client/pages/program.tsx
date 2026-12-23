@@ -4,7 +4,6 @@ import { useApp, useFmt, useT } from '../context';
 import type { Found } from '../../shared/find';
 import { todayIn } from '../../shared/dates';
 import { program as words } from '../i18n/program';
-import { useSay } from '../say';
 import { Star, useSaved } from '../places/saved';
 import { Answer, Dock, useStart } from '../program/answer';
 import { Costs } from '../program/costs';
@@ -49,7 +48,6 @@ function Card({ slug, code }: { slug: string; code: string }) {
 function One({ x, here: { catalog, place, profile, told }, mine }: { x: Found; here: Here; mine: Mine }) {
   const { user } = useApp();
   const t = useT(words);
-  const say = useSay();
   const start = useStart(x, catalog!);
   const narrow = useNarrow();
   const { university: u, program: p } = x;

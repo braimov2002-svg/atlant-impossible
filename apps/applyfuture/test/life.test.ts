@@ -194,7 +194,7 @@ describe('closing days', () => {
     expect((await w.submit()).body).toMatchObject({ error: 'blocked', blocks: ['too_early'] });
     expect(await refreshDrafts(env, w.uni)).toEqual([]);
     const { applications } = (await w.c('GET', '/applications')).body as { applications: AppRow[] };
-    expect(nextStep({ apps: applications, percent: 100, today })).toEqual({ kind: 'choose' });
+    expect(nextStep({ apps: applications, today })).toEqual({ kind: 'choose' });
     // It goes on as soon as there is a start after school, although the first one is still open, and stays there.
     expect(await w.catalog(live([early, good], only))).toEqual([w.me]);
     expect(await w.page(w.c)).toMatchObject({ term: good.term, blocks: [], intakes: [] });

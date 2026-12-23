@@ -5,7 +5,7 @@ import { Hono } from 'hono';
 import { tashkentToday } from '../../shared/dates';
 import { cleanFact, cleanInstitution, cleanSource, columnsOf, FACT_TABLES, INSTITUTION_FIELDS, lacksProof, spec, TABLES, toColumns, type FactRow, type FactTable, type Raw } from '../../shared/facts';
 import { CITIZENSHIPS, CURRENCIES, type Text3 } from '../../shared/names';
-import { REPORT_PARTS, type DataCountry, type DataDesk, type DataGroup, type DataLine, type DataReport, type FactRef, type FactsDone } from '../../shared/types';
+import type { DataCountry, DataDesk, DataGroup, DataLine, DataReport, FactRef, FactsDone } from '../../shared/types';
 import { refreshDrafts } from '../apps';
 import { adminOnly, staffOnly } from '../auth';
 import {
@@ -578,7 +578,7 @@ async function asked(c: Ctx, may: (table: FactTable, r: Loaded) => FactsDone['re
 app.post('/confirm', async (c) => {
   const db = c.env.DB;
   const today = tashkentToday();
-  const { good, refused, place, land, tables } = await asked(c, (table, r) => {
+  const { good, refused, place, tables } = await asked(c, (table, r) => {
     const lacks = lacksProof(table, r.source_kind);
     if (lacks) return lacks;
     if (cleanFact(table, factOf(table, r, today).row).problems.length) return 'wrong';
@@ -630,7 +630,7 @@ app.post('/confirm', async (c) => {
 
 app.post('/outdate', async (c) => {
   const db = c.env.DB;
-  const { good, refused, place, land, tables } = await asked(c, (_, r) => (r.state === 'draft' ? 'wrong' : null));
+  const { good, refused, place, tables } = await asked(c, (_, r) => (r.state === 'draft' ? 'wrong' : null));
   if (good.length) {
     await change(c, place, [
       ...tables.flatMap((t) => {

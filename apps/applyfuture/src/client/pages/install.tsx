@@ -233,7 +233,6 @@ function Way({ kind }: { kind: Kind }) {
 }
 /** Another device: its steps, and its file or the address to open on it. */
 function There({ kind, phone }: { kind: Kind; phone: boolean }) {
-  const t = useT(installing);
   if (isProgram(kind)) {
     return (
       <>

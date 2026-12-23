@@ -1,6 +1,6 @@
 // The typed fields of the profile and the questionnaire. A field shows exactly what is typed while
 // it is in use, and afterwards what was kept of it; what is wrong is said once the field is left.
-import { useEffect, useRef, useState, type ComponentProps, type KeyboardEvent, type ReactNode } from 'react';
+import { useEffect, useState, type ComponentProps, type KeyboardEvent, type ReactNode } from 'react';
 import { gradePercent, hasCyrillic, SCALE_ORDER, SCALES, type Scale, type Uni } from '../../shared/profile';
 import { instead, QUESTION_AT } from '../answers/steps';
 import { useFmt, useT } from '../context';

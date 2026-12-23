@@ -8,15 +8,14 @@ import { student, TODAY } from './sample';
 let id = 0;
 const app = (status: Status, over: Partial<AppRow> = {}, sender: Sender = 'student') =>
   ({ id: ++id, status, turn: turnOf(status, sender), university: { submit: sender === 'us' ? 'cabinet' : 'portal' }, close_on: '2027-05-28', close_sure: true, send_by: '2027-05-21', offer_until: null, interview_at: null, expected_on: null, docs: { done: 5, total: 5 }, ...over }) as AppRow;
-const next = (apps: AppRow[], percent = 100) => {
-  const n = nextStep({ apps, percent, today: TODAY });
+const next = (apps: AppRow[]) => {
+  const n = nextStep({ apps, today: TODAY });
   return 'app' in n ? [n.kind, n.app.id] : [n.kind];
 };
 
 describe('the next step', () => {
-  it('a new student fills in the profile, then chooses a university', () => {
-    expect(next([], 0)).toEqual(['profile']);
-    expect(next([], 80)).toEqual(['choose']);
+  it('without an application there is one to be chosen', () => {
+    expect(next([])).toEqual(['choose']);
   });
   it('an offer comes before everything, the one that ends first', () => {
     const late = app('accepted', { offer_until: '2027-02-01' });
@@ -84,7 +83,7 @@ describe('the next step', () => {
   });
   it('a draft with all its papers is not sent while the profile lacks something', () => {
     const to = { program: { level: 'master' }, university: { country: 'KR' } } as Partial<AppRow>;
-    const step = (a: AppRow, profile?: Profile) => nextStep({ apps: [a], percent: 100, today: TODAY, profile });
+    const step = (a: AppRow, profile?: Profile) => nextStep({ apps: [a], today: TODAY, profile });
     const uni = { name: 'TSU', degree: 'bachelor', end_year: 2026, finished: true, grade: 80, scale: '100' };
     const a = app('draft', to);
     // For a master's four lines about the university are missing.

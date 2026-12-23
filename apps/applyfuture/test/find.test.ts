@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { activeKeys, findAll, NO_FILTER, openQuestions, relax, results, ripe, unlocks, wishesOf, type Filter } from '../src/shared/find';
+import { activeKeys, findAll, NO_FILTER, openQuestions, relax, results, ripe, unlocks, wishesOf, type Filter, type Found } from '../src/shared/find';
 import { cleanProfile, emptyProfile } from '../src/shared/profile';
 import { demoCatalog } from './demo';
 
@@ -88,14 +88,15 @@ describe('nobody comes back with nothing', () => {
   it('and how many fit where only their intake is not open, and when the first of them opens', () => {
     const on = (day: string) => findAll(catalog, p, new Date(`${day}T06:00:00Z`));
     const before = on('2027-03-01');
-    const shut = before.filter((x) => x.group === 'c' && !x.open);
+    const takes = (x: Found) => x.checks.some((c) => c.key === 'window' && c.state === 'met');
+    const shut = before.filter((x) => x.group === 'c' && !takes(x));
     const { n, day } = ripe(shut)!;
     const then = on(day!);
     const opened = then.filter((x, i) => (x.group === 'a' || x.group === 'b') && shut.includes(before[i])).length;
     expect(opened).toBeGreaterThan(0);
     expect(opened).toBeLessThanOrEqual(n);
     // Beside one that is open, or where something is still to be done or answered, that comes first.
-    expect(ripe([...shut, before.find((x) => x.open)!])).toBeNull();
+    expect(ripe([...shut, before.find(takes)!])).toBeNull();
     expect(ripe(findAll(catalog, emptyProfile(), NOW))).toBeNull();
   });
   it('and which answers are still missing', () => {

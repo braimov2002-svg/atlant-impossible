@@ -265,9 +265,9 @@
    "scholarships": [
     {
      "name": {
-      "en": "Half of the first semester for TOPIK 4 and above",
-      "uz": "TOPIK 4 va undan yuqori: birinchi semestrning yarmi",
-      "ru": "TOPIK 4 и выше: половина первого семестра"
+      "en": "Half of the first semester's tuition for TOPIK 4 and above",
+      "uz": "TOPIK 4 va undan yuqori: birinchi semestr kontraktining yarmi",
+      "ru": "TOPIK 4 и выше: половина оплаты первого семестра"
      },
      "covers": "part",
      "source": "fees",

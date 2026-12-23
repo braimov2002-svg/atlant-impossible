@@ -376,6 +376,9 @@ export default {
       await a.page.locator('main').getByText('onerror=').filter({ visible: true }).first().waitFor();
       t.check(!(await a.page.locator('img[src="x"], a[href^="javascript"]').count()), `${page}: what was sent has become a part of the page`);
     }
+    // A link pasted into the search is as long.
+    await a.open(`/staff/messages?q=${'A'.repeat(80)}`);
+    await a.open(await pageOf(s));
     await row(a, /^A{80}/).click();
     await a.sees('Rasm ochilmadi. Fayl buzilgan bo‘lishi mumkin.');
     await a.press('Rad etish');

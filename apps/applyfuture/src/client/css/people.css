@@ -143,7 +143,7 @@
 .pp-one { margin-bottom: -22px; /* the window has nothing to scroll besides the messages */ }
 .pp-name { display: inline-block; padding-block: 8px; margin-block: -8px; color: inherit; text-decoration: underline; text-decoration-thickness: 2px; text-decoration-color: var(--edge); text-underline-offset: 0.14em; }
 @media (hover: hover) { .pp-name:hover { text-decoration-color: currentColor; } }
-.pp-threads { display: grid; gap: 12px; align-content: start; }
+.pp-threads { display: grid; gap: 12px; align-content: start; overflow-wrap: anywhere; }
 .pp-thread { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 12px; padding: 11px 12px; margin-inline: -12px; border-radius: 12px; color: inherit; text-decoration: none; }
 .pp-thread > .avatar { grid-row: span 2; align-self: center; }
 @media (hover: hover) { .pp-thread:hover { background: var(--tint); } }

@@ -68,6 +68,7 @@ function None() {
         <h2 className="answer">{t('empty')}</h2>
         <p className="lead muted">{t('empty_text')}</p>
         <Btn size="l" to="/study">{t('choose_uni')}</Btn>
+        <p className="muted">{t('empty_already')}</p>
       </div>
       <Others />
     </Page>

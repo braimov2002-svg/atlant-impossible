@@ -194,6 +194,8 @@ export default {
       for (const p of x.university.programs) p.intakes = p.intakes.slice(0, 1).map((i) => ({ ...i, open: day(-90), close: day(-1) }));
       await r.fulfill({ response, json: x });
     });
+    await s.open('/apps');
+    await s.sees(/^Arizani o‘zingiz topshirib bo‘lgan bo‘lsangiz, dasturni toping va shuni belgilang/);
     await s.open('/u/demo-hangang/bachelor-en');
     await s.sees('Keyingi qabulni kuting');
     await s.press('Arizani allaqachon topshirganman');

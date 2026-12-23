@@ -15,6 +15,11 @@ export const applications = dict({
   over: ['Yakunlangan arizalar: {n} ta', 'Завершённые заявки: {n}', 'Finished applications: {n}'],
   empty: ["Hali arizangiz yo'q", 'У вас пока нет заявок', 'You have no applications yet'],
   empty_text: ["Universitet tanlang: kerakli hujjatlar va oxirgi muddat shu yerda ko'rinadi.", 'Выберите университет, и здесь появятся нужные документы и срок отправки.', 'Choose a university, and this page will show which documents it needs and by when.'],
+  empty_already: [
+    "Arizani o'zingiz topshirib bo'lgan bo'lsangiz, dasturni toping va shuni belgilang: keyingi qadamlar shu sahifada turadi.",
+    'Если вы уже подали заявку сами, найдите программу и отметьте это: следующие шаги будут на этой странице.',
+    'If you have already applied by yourself, find the programme and say so there: the next steps will be on this page.',
+  ],
   choose_uni: ['Universitet tanlash', 'Выбрать университет', 'Choose a university'],
   how: ['Ish qanday boradi', 'Как всё происходит', 'How it works'],
   how_choose: ['Universitet tanlaysiz', 'Выбираете университет', 'You choose a university'],

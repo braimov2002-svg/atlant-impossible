@@ -296,6 +296,11 @@ export default {
     await says(s, 'Siz bu taklifdan voz kechgansiz');
     await s.press('Yangi ariza boshlash');
     await s.at(`/u/${a.slug}`);
+    // Its own page is only there while the university is listed.
+    await stands(s, a.id, { listed: false });
+    await s.open(`/apps/${a.id}`);
+    await s.press('Yangi ariza boshlash');
+    await s.at('/study');
     // Beside an open one it lies folded away, and stays unfolded for whoever comes back from it.
     await t.application(s, { by: 'student' });
     await s.open('/apps');

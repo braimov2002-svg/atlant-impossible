@@ -726,6 +726,19 @@ describe('to a university the student applies to themselves', () => {
     expect((await get(staff.c, id)).changed).toEqual(['certs']);
   });
 
+  it('may be written down also while its university is not shown, or when the programme has left the catalog', async () => {
+    for (const change of ['active = 0', `data = json_set(data, '$.programs', json('[]'))`]) {
+      const s = await ready();
+      const u = await own();
+      const id = await apply(s.c, u);
+      const { close_on, expected_on } = await get(s.c, id);
+      await env.DB.prepare(`UPDATE institutions SET ${change} WHERE id = ?`).bind(u).run();
+      expect(await get(s.c, id)).toMatchObject({ marks: ['sent'], university: { submit: 'portal' } });
+      expect((await mark(s.c, id, 'draft', 'sent', { number: 'H-1' })).status).toBe(200);
+      expect(await get(s.c, id)).toMatchObject({ status: 'sent', turn: 'university', number: 'H-1', blocks: [], close_on, expected_on });
+    }
+  });
+
   it('asks for no paper any more once it has been submitted, but for one that everybody brings later', async () => {
     const s = await person({ email: `s${++n}@example.com` });
     await (await profileStmt(env, s.id, sampleStudent())).run();

@@ -50,7 +50,7 @@ async function call(o: Call): Promise<XMLHttpRequest> {
       if (fine && !page) return resolve(x);
       try {
         if (!x.status || page) throw new ApiError(o.signal.aborted ? 'stopped' : 'network', 0);
-        fail(x.status, await words(x), o.path);
+        fail(x.status, await words(x));
       } catch (e) {
         reject(e);
       }

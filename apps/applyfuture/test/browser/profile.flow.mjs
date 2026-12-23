@@ -331,6 +331,17 @@ export default {
     await s.page.reload();
     await s.ready();
     await s.at('/settings');
+    // Only the answer is lost on the way: the new one holds already, and the second press does not call the old one wrong.
+    t.allow(/net::ERR_FAILED/);
+    await s.page.route('**/api/auth/me', async (r) => (await r.fetch(), await r.abort()), { times: 1 });
+    await s.press(/^Parol/);
+    await s.type('Hozirgi parol', 'yangi-parol');
+    await s.type('Yangi parol', 'uchinchi-parol');
+    await s.press('Parolni almashtirish');
+    await s.sees(/^Internetga ulanib bo‘lmadi/);
+    await s.press('Parolni almashtirish');
+    await s.sees('Parol almashtirildi');
+    await (await t.guest()).api('POST', '/auth/login', { email: s.email, password: 'uchinchi-parol' });
   },
 
   'language and appearance change at once and stay': async (t) => {
@@ -364,6 +375,20 @@ export default {
     await s.sees('Kirish');
     t.check(!(await waiting(s)), 'a file nobody used should be gone too');
     t.check(!asked.some((x) => /applications|documents/.test(x)), 'home should not open once more for somebody who has left');
+
+    // A message that is only half written would be gone for good: that is asked first.
+    const o = await t.student();
+    await o.open('/messages');
+    await o.page.getByRole('main').getByRole('textbox').last().fill('Savolim bor edi');
+    if (t.phone) await o.press('Profil');
+    await o.press('Sozlamalar');
+    await o.press('Chiqish');
+    await o.sees('Saqlanmagan o‘zgarishlar bor');
+    await o.press('Qolish');
+    await o.at('/settings');
+    await o.press('Chiqish');
+    await o.press('Chiqib ketish');
+    await o.sees('Kirish');
   },
 
   'somebody takes along all that we have of them': async (t) => {
@@ -418,6 +443,17 @@ export default {
     t.check(ways.join() === '/', `straight to the page for visitors, not over ${ways}`);
     const again = await (await t.guest()).api('POST', '/auth/login', { email: s.email, password: t.PASSWORD }).then(() => true, () => false);
     t.check(!again, 'nobody should get into a deleted account');
+
+    // The answer is lost on the way: the account is gone all the same, and that is what one reads.
+    const o = await t.student();
+    await o.open('/settings');
+    await o.press('Hisobni o‘chirish');
+    await o.type('Tasdiqlash uchun parolingizni yozing', t.PASSWORD);
+    t.allow(/net::ERR_FAILED/);
+    await o.page.route('**/api/auth/delete', async (r) => (await r.fetch(), await r.abort()), { times: 1 });
+    await o.press('Butunlay o‘chirish');
+    await o.sees('Hisobingiz o‘chirildi');
+    await o.at('/');
   },
 
   'staff have settings of their own': async (t) => {
@@ -441,6 +477,7 @@ export default {
     const s = await t.student({ profile: true });
     await s.open('/notifications');
     await s.sees('Hozircha bildirishnoma yo‘q');
+    await s.seesNot(/universitetdan xat/);
     const a = await t.application(s);
     const { user } = await s.api('GET', '/auth/state');
     const boss = await t.member('admin');

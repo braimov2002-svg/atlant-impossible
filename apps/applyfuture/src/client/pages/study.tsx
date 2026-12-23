@@ -1,7 +1,7 @@
 // "Where can I apply?" – every programme under one of three letters, the filters in the address, and a way on for
 // everybody. The rules are in shared/judge.ts and shared/find.ts, what the address says in study/address.ts.
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { activeKeys, NO_FILTER, results, wishesOf, type Found } from '../../shared/find';
+import { activeKeys, NO_FILTER, results, ripe, wishesOf, type Found } from '../../shared/find';
 import type { Catalog } from '../../shared/types';
 import type { Country } from '../../shared/names';
 import type { Profile } from '../../shared/profile';
@@ -68,7 +68,7 @@ function Results({ all, catalog, profile, told }: { all: Found[]; catalog: Catal
     return { ...v, saved: v.saved && !!saved, unlock: plain ? null : v.unlock };
   }, [query, wishes, !saved, plain]);
   const { f, unlock } = view;
-  const ids = saved?.ids;
+  const { ids, away = 0 } = saved ?? {};
   const poolOf = (w: Wanted, from = all) => {
     const kept = w.saved ? from.filter((x) => ids?.includes(x.university.id)) : from;
     return w.unlock ? opensWith(kept, w.unlock) : kept;
@@ -118,7 +118,7 @@ function Results({ all, catalog, profile, told }: { all: Found[]; catalog: Catal
   }
   if (view.saved && !ids) return saved?.error ? <Show q={{ data: undefined, error: saved.error, loading: false, reload: saved.reload }}>{() => null}</Show> : <Loading />;
   if (view.saved && !ids!.length) {
-    return <Empty icon="star" title={t('no_saved')} action={<Btn kind="line" onClick={() => change({ saved: false })}>{t('show_all')}</Btn>}>{t('no_saved_text')}</Empty>;
+    return <Empty icon="star" title={away ? t('away', { n: away }) : t('no_saved')} action={<Btn kind="line" onClick={() => change({ saved: false })}>{t('show_all')}</Btn>}>{t(away ? 'away_text' : 'no_saved_text')}</Empty>;
   }
 
   const group = view.group || (GROUPS.find((g) => groups[g].length) ?? 'a');
@@ -143,6 +143,8 @@ function Results({ all, catalog, profile, told }: { all: Found[]; catalog: Catal
     if (unlock) return [t('opens', { x: keyText(unlock, fmt), n: total }), t('opens_text')];
     if (groups.a.length) return [t('can', { n: groups.a.length })];
     if (groups.b.length) return [t('can_b', { n: groups.b.length })];
+    const waits = ripe(groups.c);
+    if (waits) return [t('ripe', { n: waits.n }), waits.day ? t('ripe_day', { day: fmt.day(waits.day) }) : say.t('t_next_round_text')];
     return groups.c.length ? [t('can_c', { n: Math.min(...groups.c.map((x) => x.steps.length)) })] : [t('can_no')];
   })();
 
@@ -155,7 +157,7 @@ function Results({ all, catalog, profile, told }: { all: Found[]; catalog: Catal
     setTimeout(() => document.querySelectorAll<HTMLElement>(`#${LIST} .fr-title`)[part.length]?.focus({ preventScroll: true }));
   };
   const clear = () => change({ f: { ...NO_FILTER, q: f.q }, saved: false, unlock: null });
-  const controls = <Filters w={view} all={all} change={change} saved={saved ? ids?.length ?? 0 : null} nameOf={nameOf} />;
+  const controls = <Filters w={view} all={all} change={change} saved={saved ? (ids?.length ?? 0) + away : null} nameOf={nameOf} />;
   const steps = !none && group === 'c';
   /** Nothing to apply to now, and only because of the start they chose. */
   const elsewhen = !groups.a.length && !!start?.a;
@@ -191,6 +193,7 @@ function Results({ all, catalog, profile, told }: { all: Found[]; catalog: Catal
             )}
           </Active>
           {outside > 0 && <p>{t('outside', { n: outside })} <button type="button" className="link" onClick={() => change({ f: { ...NO_FILTER, q: f.q }, saved: false, unlock: null })}>{t('search_all')}</button></p>}
+          {view.saved && away > 0 && <p className="muted">{t('away', { n: away })}. {t('away_text')}</p>}
         </div>
         {beside && (
           <aside className="rs-side" aria-label={t('filters')}>

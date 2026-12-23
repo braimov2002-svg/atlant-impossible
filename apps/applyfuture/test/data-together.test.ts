@@ -321,6 +321,35 @@ describe('the same request twice', () => {
     expect([404, 409]).toContain(gone[1][0]);
   });
 
+  it('is the same deed where only the answer to the first was lost, and still nobody else is overwritten', async () => {
+    const id = await fresh(true);
+    const again = async (c: Client, method: string, path: string, b: object) => {
+      const first = await c(method, path, b);
+      expect(first.status, path).toBe(200);
+      expect(await c(method, path, { ...b, tried: 2 }), path).toEqual(first);
+    };
+    const uni = { slug: 'lost', name: 'Lost', country: 'KR', city: 'Seoul', type: 'university', website: 'https://lost.example/', aliases: ['Gone'] };
+    const page = { institution: id, url: 'https://lost.example/page', title: 'Page', kind: 'official' };
+    await again(staff, 'POST', '/data/institutions', uni);
+    await again(staff, 'POST', '/data/sources', page);
+    const source = (await detailOf(staff, id)).sources.find((s) => s.url === page.url)!;
+    await again(staff, 'PATCH', `/data/sources/${source.id}`, { was: source, title: 'The page' });
+    await again(admin, 'POST', '/data/countries', { code: 'EE', name_en: 'Estonia', name_uz: 'Estoniya', name_ru: 'Эстония', currency: 'EUR', zone: 'Europe/Tallinn' });
+    await again(admin, 'PATCH', '/data/countries/EE', { was: (await country('EE')).updated_at, name_en: 'Republic of Estonia', list_count: 5 });
+    // What students see: the change waits beside it. Then that one, which is a draft.
+    const fee = await fact(id, 'tuition_fees');
+    const price = (f: DataFact, n: number) => ({ was: f.updated_at, source_id: f.source_id, row: { ...f.row, amount_min: n } });
+    await again(staff, 'PUT', `/data/facts/tuition_fees/${fee.id}`, price(fee, 9));
+    const waits = (await detailOf(staff, id)).programs[0].facts.find((f) => f.replaces_id === fee.id)!;
+    await again(staff, 'PUT', `/data/facts/tuition_fees/${waits.id}`, price(waits, 10));
+
+    // Something else is refused as ever.
+    expect(said(await staff('POST', '/data/institutions', { ...uni, city: 'Busan', tried: 2 }))).toEqual([409, 'slug_taken']);
+    expect(said(await staff('POST', '/data/sources', { ...page, title: 'Another', tried: 2 }))).toEqual([409, 'source_twice']);
+    for (const f of [fee, waits]) expect(said(await staff('PUT', `/data/facts/tuition_fees/${f.id}`, { ...price(f, 11), tried: 2 }))).toEqual(CHANGED);
+    expect(await many('SELECT amount_min FROM tuition_fees WHERE replaces_id = ?', fee.id)).toEqual([{ amount_min: 10 }]);
+  });
+
   it('publishing twice is written down once, and a page can be looked at as often as one likes', async () => {
     const id = await fresh(true);
     const publish = () => admin('POST', `/data/institutions/${id}/state`, { state: 'published' });

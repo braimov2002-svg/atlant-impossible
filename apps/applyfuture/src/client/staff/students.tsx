@@ -90,21 +90,25 @@ export default function Students() {
             </>
           ))}
         </Show>
-        <div className="pp-invite">
-          {me.role !== 'admin' && <p className="muted">{t('whose')}</p>}
-          <p className="muted">{t('invite')} <span className="pp-site">{site}</span></p>
-          {invite('soft')}
-        </div>
+        {/* Not before the list: it would be pushed out of sight again. */}
+        {list && (
+          <div className="pp-invite">
+            {me.role !== 'admin' && <p className="muted">{t('whose')}</p>}
+            <p className="muted">{t('invite')} <span className="pp-site">{site}</span></p>
+            {invite('soft')}
+          </div>
+        )}
       </div>
     </Page>
   );
 }
 
-/** Who looks after the student, as the person at the screen would say it. */
+const keepers = (s: StudentRow) => (s.manager ? [s.manager] : s.staff);
+/** Who looks after the student or else their applications, as the person at the screen would say it. */
 function useKeeper() {
   const t = useT(people);
   const { id } = useMe();
-  return (s: StudentRow): ReactNode => (!s.manager ? <span className="muted">{t('keeper_none')}</span> : s.manager.id === id ? t('you') : s.manager.name);
+  return (s: StudentRow): ReactNode => keepers(s).map((x) => (x.id === id ? t('you') : x.name)).join(', ') || <span className="muted">{t('keeper_none')}</span>;
 }
 
 function Table({ list }: { list: StudentRow[] }) {
@@ -147,7 +151,7 @@ function Line({ s }: { s: StudentRow }) {
   const t = useT(people);
   const keeper = useKeeper();
   return (
-    <Row to={`/staff/students/${s.id}`} title={s.name} sub={s.manager && <>{t('keeper')}: {keeper(s)}</>}>
+    <Row to={`/staff/students/${s.id}`} title={s.name} sub={keepers(s).length > 0 && <>{t('keeper')}: {keeper(s)}</>}>
       <span className="pp-line">
         {s.status && <StatusMark status={s.status} />}
         <span className="muted">{s.status ? t('apps_n', { n: s.applications }) : t('filled', { n: s.percent })}</span>

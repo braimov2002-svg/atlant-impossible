@@ -51,7 +51,7 @@ function Begin({ d, otherwise, people, head }: Props & { people: number; head: C
             }))}
           />
         </Section>
-        <DataPart data={d.data} />
+        <DataPart d={d} />
       </div>
     </div>
   );

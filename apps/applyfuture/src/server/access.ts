@@ -96,12 +96,13 @@ export interface ApplicationDb {
 }
 /**
  * The application, if the signed-in person may see it; otherwise 404.
- * Staff see one application when they keep it, manage the student, or nobody has taken it.
+ * Staff see one application when they keep it, manage the student, or nobody has taken it. Of an erased student only
+ * the numbers are left, and nobody writes anything about them any more.
  */
-export async function needApplication(c: Ctx, id: number): Promise<ApplicationDb> {
+export async function needApplication(c: Ctx, id: number, gone = false): Promise<ApplicationDb> {
   const me = c.get('user');
   const row = await first<ApplicationDb & { manager_id: number | null }>(
-    c.env.DB, 'SELECT a.*, u.manager_id FROM applications a JOIN users u ON u.id = a.user_id WHERE a.id = ?', id,
+    c.env.DB, 'SELECT a.*, u.manager_id FROM applications a JOIN users u ON u.id = a.user_id AND (u.erased_at IS NULL OR ?2) WHERE a.id = ?1', id, gone ? 1 : 0,
   );
   const ok =
     !!row &&

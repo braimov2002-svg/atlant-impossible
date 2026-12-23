@@ -55,7 +55,7 @@ describe('favourites', () => {
     const id = await uni();
     await s.c('PUT', `/favorites/${id}`);
     await hide(id);
-    expect((await s.c('GET', '/favorites')).body).toEqual({ ids: [] });
+    expect((await s.c('GET', '/favorites')).body).toEqual({ ids: [], away: 1 });
     for (const path of [id, 999999, 'abc']) expect(await s.c('PUT', `/favorites/${path}`)).toEqual({ status: 404, body: { error: 'not_found' } });
   });
 
@@ -101,7 +101,8 @@ describe('requests', () => {
   it('asked once more because no answer came, it waits once', async () => {
     const s = await student();
     const id = await ask(s.c, { name: 'Lodz Film School' });
-    expect(await ask(s.c, { name: 'Lodz  Film School ', tried: 3 })).toBe(id);
+    expect(await ask(s.c, { name: 'Lodz  Film School ', note: 'Is there a grant?', tried: 3 })).toBe(id);
+    expect(await one('SELECT count(*) n, max(note) note FROM requests WHERE user_id = ?', s.id)).toEqual({ n: 1, note: 'Is there a grant?' });
     expect(await ask(s.c, { name: 'Lodz University', tried: 3 })).toBeGreaterThan(id);
     expect(await mine(s.c)).toHaveLength(2);
     expect((await notices(admin.id, 'new_request')).filter((x) => x.params.name === 'Lodz Film School')).toHaveLength(1);

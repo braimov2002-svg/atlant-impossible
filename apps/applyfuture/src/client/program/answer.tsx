@@ -1,7 +1,7 @@
 // The answer of the card: can they get in, what is left to do, and the one button that does it. On a computer it
 // stays beside the facts; on a phone it comes first, and the button waits above the menu.
 import type { ReactNode } from 'react';
-import type { Found } from '../../shared/find';
+import { onlyDays, type Found } from '../../shared/find';
 import { tashkentToday } from '../../shared/dates';
 import { openIntakes } from '../../shared/rounds';
 import type { AppRow, Catalog, Place } from '../../shared/types';
@@ -58,6 +58,7 @@ interface AnswerProps {
   staff: boolean;
   /** Those the student has here already. */
   apps: AppRow[];
+  refused: AppRow[];
   start: Start;
 }
 /** The language course or preparatory year of the same institution that is a part of their way here. */
@@ -80,9 +81,8 @@ function toCondition() {
 function reason(x: Found): 'course' | 'no' | 'wait' | 'ask' | 'c' {
   if (firstOf(x)) return 'course';
   if (x.group === 'no') return 'no';
-  const open = x.checks.filter((c) => !c.soft && (c.state === 'lack' || c.state === 'ask'));
-  if (open.every((c) => c.key === 'window' && c.state === 'lack')) return 'wait';
-  return open.some((c) => c.key !== 'window' && c.state === 'lack') ? 'c' : 'ask';
+  if (onlyDays(x)) return 'wait';
+  return x.checks.some((c) => !c.soft && c.key !== 'window' && c.state === 'lack') ? 'c' : 'ask';
 }
 
 /** The one thing to press here, in the panel or in the dock; null: nothing yet but the steps. */
@@ -106,7 +106,7 @@ function Until({ x }: { x: Found }) {
 }
 
 export function Answer(p: AnswerProps) {
-  const { x, place, blank, staff, apps, start } = p;
+  const { x, place, blank, staff, apps, refused, start } = p;
   const { user } = useApp();
   const t = useT(words);
   const say = useSay();
@@ -123,6 +123,7 @@ export function Answer(p: AnswerProps) {
   const already = start.already && !staff && !apps.length && (
     <div className="pg-quiet"><Btn kind="line" size="s" onClick={start.already} busy={start.busy}>{t('already_btn')}</Btn><ErrorLine error={start.error} /></div>
   );
+  const had = (a: AppRow) => <p key={a.id}><StatusMark status={a.status} />{a.term && <Link className="link" to={`/apps/${a.id}`}>{t('round', { term: f.term(a.term) })}</Link>}</p>;
 
   return (
     <aside className="pg-side" aria-label={t('yours')}>
@@ -131,10 +132,11 @@ export function Answer(p: AnswerProps) {
           {apps.length > 0 && (
             <div className="pg-mine">
               <h2 className="h2">{t('have_app')}</h2>
-              {apps.map((a) => <p key={a.id}><StatusMark status={a.status} />{a.term && <Link className="link" to={`/apps/${a.id}`}>{t('round', { term: f.term(a.term) })}</Link>}</p>)}
+              {apps.map(had)}
               <div className="pg-own">{main}</div>
             </div>
           )}
+          {!apps.length && refused.length > 0 && <div className="pg-mine">{refused.map(had)}</div>}
           {staff && <><h2 className="h2">{t('staff_title')}</h2><p className="muted">{t('staff_text')}</p></>}
           {told && (
             <div className="pg-verdict">

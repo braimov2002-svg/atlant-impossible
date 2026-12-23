@@ -39,8 +39,8 @@ export function PlaceSheet({ country = '', countries, wish = '', onClose }: {
   const here = useGet<{ institutions: DataPlace[] }>(value.country ? `/data/institutions?country=${value.country}` : null).data?.institutions ?? [];
   const same = value.name.trim().length > 3 ? findUniversities(value.name, here).slice(0, 3) : [];
   const save = () =>
-    send(async () => {
-      const { id } = await api<{ id: number }>('POST', '/data/institutions', rowOf(value));
+    send(async (tried) => {
+      const { id } = await api<{ id: number }>('POST', '/data/institutions', { ...rowOf(value), tried });
       settle();
       onClose();
       toast(t('dl_place_added', { x: value.name.trim() }), { tone: 'ok' });

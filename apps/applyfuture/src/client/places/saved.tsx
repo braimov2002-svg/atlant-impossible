@@ -7,17 +7,17 @@ import { toast } from '../ui/float';
 import { IconBtn } from '../ui/kit';
 import '../css/study.css';
 
-export interface Saved extends Pick<Query<unknown>, 'error' | 'reload'> { /** undefined while loading */ ids: number[] | undefined; set: (id: number, on: boolean) => void }
+export interface Saved extends Pick<Query<unknown>, 'error' | 'reload'> { /** undefined while loading */ ids: number[] | undefined; /** Kept too, but not shown at the moment. */ away: number; set: (id: number, on: boolean) => void }
 const press = presses<number>('/favorites', 'ids');
 
 /** null for staff and visitors, who keep nothing. */
 export function useSaved(): Saved | null {
   const { user } = useApp();
   const mine = user?.role === 'student';
-  const { data, error, reload } = useGet<{ ids: number[] }>(mine ? '/favorites' : null);
+  const { data, error, reload } = useGet<{ ids: number[]; away?: number }>(mine ? '/favorites' : null);
   const text = useErrorText();
   const set = (id: number, on: boolean) => void press(id, on, (e) => toast(text(e), { tone: 'bad' }));
-  return mine ? { ids: data?.ids, error, reload, set } : null;
+  return mine ? { ids: data?.ids, away: data?.away ?? 0, error, reload, set } : null;
 }
 
 /** `leaves`: the list is that of the saved ones, the line goes away together with its star. */

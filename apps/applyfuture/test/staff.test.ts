@@ -204,7 +204,7 @@ describe('the queue', () => {
 
   it('an erased student is gone from the lists, the results stay in the numbers', async () => {
     const s = await learner('Malika Karimova', { manager: staff.id });
-    await put(s.id, 'rejected', { staff_id: staff.id, sent_at: `${today} 01:00:00`, decided_at: `${today} 01:00:00` });
+    const app = await put(s.id, 'rejected', { staff_id: staff.id, sent_at: `${today} 01:00:00`, decided_at: `${today} 01:00:00` });
     await eraseStudent(env, s.id);
     for (const who of [staff, admin]) {
       expect(await queue(who.c, '?filter=all')).toEqual({ applications: [], counts: NONE });
@@ -217,6 +217,12 @@ describe('the queue', () => {
       expect(await who.c('GET', `/staff/students/${s.id}`)).toEqual(gone);
       expect(await who.c('PATCH', `/staff/students/${s.id}`, { manager_id: who.id })).toEqual(gone);
       expect(await who.c('PATCH', `/staff/students/${s.id}/profile`, { person: { surname: 'Karimova', given: 'Malika' } })).toEqual(gone);
+    }
+    // Whoever had it open writes nothing about them any more: nobody would ever erase that.
+    for (const who of [staff, admin]) {
+      for (const [method, path, body] of [['GET', ''], ['POST', '/notes', { note: 'Malika Karimova' }], ['PATCH', '/work', { interview_place: 'Malika' }], ['POST', '/status', { status: 'review', note: 'Malika' }]] as const) {
+        expect(await who.c(method, `/applications/${app}${path}`, body), `${method} ${path}`).toEqual({ status: 404, body: { error: 'not_found' } });
+      }
     }
     expect(await one('SELECT name, manager_id FROM users WHERE id = ?', s.id)).toEqual({ name: '', manager_id: null });
     expect(await many('SELECT 1 FROM profiles')).toEqual([]);
@@ -343,6 +349,19 @@ describe('the dashboard', () => {
     await sql('DELETE FROM country_visa_rules');
   });
 
+  it('tells an administrator, who alone can do it, that a university is ready to be published', async () => {
+    const { id } = await uni();
+    const ready = async (who: Who) => (await board(who.c)).ready;
+    expect(await ready(admin)).toBeUndefined();
+    await sql(`UPDATE institutions SET state = 'draft' WHERE id = ?`, id);
+    await renew(env.DB, id);
+    expect(await ready(admin)).toEqual({ country: 'KR', n: 1 });
+    expect(await ready(staff)).toBeUndefined();
+    await sql(`UPDATE programs SET state = 'draft' WHERE institution_id = ?`, id);
+    await renew(env.DB, id);
+    expect(await ready(admin)).toBeUndefined();
+  });
+
   it('names the closing days of the next 30 days', async () => {
     const place = await uni('Sejong University');
     const s = await learner('Malika Karimova', { manager: staff.id });
@@ -400,10 +419,21 @@ describe('students', () => {
     // The newest first.
     expect(ids(list)).toEqual([plain.id, s.id]);
     expect(list[1]).toEqual({
-      id: s.id, name: 'Malika Karimova', email: s.email, phone: '+998901234567', percent: 100, manager: { id: staff.id, name: 'Xodim' },
+      id: s.id, name: 'Malika Karimova', email: s.email, phone: '+998901234567', percent: 100, manager: { id: staff.id, name: 'Xodim' }, staff: [],
       applications: 3, status: 'preparing', created_at: expect.any(String), seen_at: null,
     });
     expect(list[0]).toMatchObject({ phone: '', percent: 0, applications: 0, status: null });
+  });
+
+  it('name who keeps the applications, as long as those are not over', async () => {
+    const s = await learner();
+    await put(s.id, 'preparing', { staff_id: staff.id });
+    await put(s.id, 'fix', { staff_id: staff.id });
+    await put(s.id, 'rejected', { staff_id: other.id });
+    expect((await students(admin.c)).students).toMatchObject([{ manager: null, staff: [{ id: staff.id, name: 'Xodim' }] }]);
+    // A colleague's work is not told to somebody who cannot open it.
+    await put(s.id, 'submitted');
+    expect((await students(other.c)).students).toMatchObject([{ staff: [] }]);
   });
 
   it('show our own work before the student\'s step, and that before what the university is thinking about', async () => {
@@ -508,6 +538,10 @@ describe('one student', () => {
     // An open page reads itself anew: one look, one line.
     await staff.c('GET', `/staff/students/${s.id}`);
     expect(await logs()).toEqual([{ user_id: staff.id, student_id: s.id, action: 'profile', ref: '' }]);
+    // Their application says as much about them; the student leaves no line.
+    await admin.c('GET', `/applications/${id}`);
+    await s.c('GET', `/applications/${id}`);
+    expect((await logs()).map((l) => [l.user_id, l.action])).toEqual([[staff.id, 'profile'], [admin.id, 'profile']]);
   });
 
   it('of somebody else does not exist: nothing is shown, changed or logged', async () => {

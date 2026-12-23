@@ -110,6 +110,18 @@ export default {
     await s.seesNot('You already have an application here');
   },
 
+  'whoever was refused finds that on the card, and may still begin anew': async (t) => {
+    const s = await t.student({ profile: true, lang: 'en' });
+    const place = (await t.catalog(s)).universities.find((u) => u.slug === 'demo-hangang');
+    const { id } = await s.api('POST', '/applications', { university_id: place.id, program_code: 'bachelor-en' });
+    for (const [from, to] of [['draft', 'sent'], ['sent', 'rejected']]) await s.api('POST', `/applications/${id}/mark`, { from, to });
+    await s.open(ENGLISH);
+    await s.sees('Start an application');
+    await s.page.locator('.pg-answer').getByText('Not admitted').waitFor();
+    await s.page.locator('.pg-answer').getByRole('link', { name: /^Studies start: / }).click();
+    await s.at(`/apps/${id}`);
+  },
+
   'without a connection an application waits; pressed twice, it is begun once': async (t) => {
     const s = await t.student({ profile: true, lang: 'en' });
     await s.open(ENGLISH);
@@ -217,6 +229,14 @@ export default {
     });
     await g.open(ENGLISH);
     await g.sees('Wait until applications open');
+    await g.sees('Applications are not open yet. You can get yours ready here already.');
+    // Nor when the university has not published the days yet: they can find out no more than we do.
+    await alter(g, (u) => {
+      const p = programOf(u, ENGLISH);
+      p.intakes = [{ ...p.intakes[0], open: null, close: null, docs_by: null }];
+    });
+    await g.open(ENGLISH);
+    await g.sees('Wait for the next intake');
     await g.sees('Applications are not open yet. You can get yours ready here already.');
     await g.press('Start an application');
     await g.at(/^\/register\?next=/);

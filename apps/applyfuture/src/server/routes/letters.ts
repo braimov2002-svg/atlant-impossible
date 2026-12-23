@@ -47,7 +47,8 @@ app.get('/letters', async (c) => {
 });
 
 app.post('/applications/:id/letters', staffOnly, async (c) => {
-  const a = await needApplication(c, paramId(c));
+  // `addLetter` finds out that the student has been removed, and drops what came ahead.
+  const a = await needApplication(c, paramId(c), true);
   const b = await body(c);
   const subject = need(b.subject, 'subject');
   const words = longText(b.body, 20_000);

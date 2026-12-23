@@ -292,7 +292,7 @@ export default {
     await s.open('/study');
     const n = await counts(s);
     t.check(!n.a && !n.b && n.c > 0 && (await open(s)) === 'results-c', JSON.stringify(n));
-    t.check(/^No programme fits yet: the nearest is \d steps? away$/.test(await answer(s)), await answer(s));
+    t.check(/^Nothing to apply to yet: the nearest is \d steps? away$/.test(await answer(s)), await answer(s));
     await s.sees('What would open more programmes');
     // A filter that keeps something away says how much, and comes off right there.
     const way = s.page.locator('.rs-ways li', { hasText: 'Without any filter' });
@@ -317,12 +317,23 @@ export default {
     // From the first page and the certificates one comes with the test alone.
     await s.open('/study?unlock=ielts');
     t.check(/^IELTS would open \d+ programmes?$/.test(await answer(s)), await answer(s));
+
+    // Ready for an interview: an answer that is missing and a filter stand side by side.
+    await s.api('PATCH', '/profile', { goals: { fields: [], teach: [], budget: null }, extra: { interview: ['en'], levels: {} } });
+    await s.open('/study');
+    for (const text of [/^Tell us which languages you know/, /^Without “Bachelor/]) await s.page.locator('.rs-ways li').filter({ hasText: text }).waitFor();
   },
 
   'the start they wish for keeps programmes away: the page says so, and speaks of that start alone': async (t) => {
     const s = await t.student({ profile: true, lang: 'en' });
     await s.api('PATCH', '/profile', { goals: { term: '2027-09' } });
+    // They have everything that is asked for, only the days are not there yet: that is not «no programme fits».
+    const fits = /^\d+\sprogrammes fit you, but applications are not open now$/;
+    await s.open('/');
+    await s.sees(fits);
     await s.open('/study');
+    t.check(fits.test(await answer(s)), await answer(s));
+    await s.sees(/^The first ones open on \d+\s\w+\. You can already prepare your application\.$/);
     const n = await counts(s);
     const way = s.page.locator('.rs-ways li', { hasText: 'If you start at another time' });
     const [, more] = flat(await way.innerText()).match(/(\d+) more you can apply to now/);
@@ -382,12 +393,26 @@ export default {
     await s.press('Put back');
     await star(s, before[1], true).waitFor();
     t.check(String(await titles(s)) === String(before), `put back: ${await titles(s)}`);
+
+    // Those whose university is not shown at the moment are kept: that is said, not that there are none.
+    const only = async (body) => {
+      await s.page.unroute(/\/api\/favorites$/).catch(() => {});
+      await s.page.route(/\/api\/favorites$/, (r) => r.fulfill({ json: body }));
+      await s.open('/study?saved=1');
+      await s.sees(/^1.university you saved is not shown at the moment/);
+    };
+    await only({ ids: [], away: 1 });
+    await s.seesNot('Nothing saved yet');
+    await only({ ids: [universities.find((u) => u.country === 'IT').id], away: 1 });
+    t.check((await titles(s)).length > 0, 'the others are gone too');
   },
 
   'without a connection the list can still be filtered, and a star goes back': async (t) => {
     const s = await t.student({ profile: true, lang: 'en' });
     await s.open('/study');
     const [name] = await titles(s);
+    // Which ones are kept already is asked apart from the list.
+    await until(s, () => !document.querySelector('.rs-star').disabled);
     await s.ctx.setOffline(true);
     await star(s, name).click();
     await s.page.locator('.toast').filter({ hasText: 'No connection' }).waitFor();
@@ -561,6 +586,23 @@ export default {
     await s.sees('1 ta so‘rovingizga javob kutyapsiz');
     const { requests } = await s.api('GET', '/requests');
     t.check(requests.length === 1 && requests[0].name === NOWHERE, JSON.stringify(requests.map((r) => r.name)));
+  },
+
+  'left open for two days, the list counts the days anew': async (t) => {
+    const g = await t.guest('en');
+    let days = 0;
+    await g.page.clock.install();
+    await g.page.route('**/api/**', async (r) => {
+      const response = await r.fetch();
+      const date = new Date(Date.parse(response.headers().date) + days * 86_400_000).toUTCString();
+      await r.fulfill({ response, headers: { ...response.headers(), date } });
+    });
+    await g.open('/study');
+    const [, left] = /(\d+) days left/.exec(await g.page.locator('main').innerText());
+    days = 2;
+    await g.page.clock.fastForward(days * 86_400_000);
+    await g.page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+    await g.sees(`${left - days} days left`);
   },
 
   'a wish whose answer was lost on the way is there once': async (t) => {

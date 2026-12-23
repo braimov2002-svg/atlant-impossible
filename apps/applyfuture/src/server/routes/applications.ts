@@ -5,11 +5,11 @@ import { addDays, dayOf, tashkentToday } from '../../shared/dates';
 import { DOC_TYPES, type DocType } from '../../shared/names';
 import { ownParams } from '../../shared/notify';
 import { aimFor, openIntakes, type Rules } from '../../shared/rounds';
-import { canMove, isDecision, MARKS, marksFrom, senderOf, STATUSES, type Mark, type Status } from '../../shared/status';
-import { limit, logStmt, needApplication } from '../access';
-import { appDetail, appRows, AT_UNIVERSITY, briefOf, datesOf, docReplaced, dueDay, frozen, move, neededBy, programOf, sendDay, setSql, uniOf, useDocs, type Fields } from '../apps';
+import { canMove, isDecision, MARKS, marksFrom, needsWhy, senderOf, STATUSES, type Mark, type Status } from '../../shared/status';
+import { limit, logStmt, logLook, needApplication, type ApplicationDb } from '../access';
+import { appDetail, appRows, AT_UNIVERSITY, briefOf, caughtUp, datesOf, dueDay, frozen, move, neededBy, programOf, sendDay, setSql, uniOf, useDocs, type Fields } from '../apps';
 import { share, staffOnly, studentOnly } from '../auth';
-import { all, bad, badWith, body, cut, day, first, idOf, longText, paramId, parse, stamp, stmt, text, triedSince, type Body, type Env } from '../db';
+import { all, bad, badWith, body, cut, day, first, idOf, longText, paramId, parse, stamp, stmt, text, triedSince, type Body, type Ctx, type Env } from '../db';
 import { deliver, noticeStmt, staffFor, type NewNotice } from '../notices';
 import { readStudies } from '../profiles';
 import { getSettings } from '../settings';
@@ -65,6 +65,7 @@ app.post('/', studentOnly, async (c) => {
 
 app.get('/:id', async (c) => {
   const a = await needApplication(c, paramId(c));
+  await logLook(c, 'profile', { student: a.user_id });
   return c.json((await appDetail(c.env, c.get('user'), a.id)).detail);
 });
 
@@ -157,11 +158,12 @@ app.post('/:id/mark', studentOnly, async (c) => {
   const b = await body(c);
   await limit(db, `mark:${me.id}`, 60, 60);
   const to = b.to as Mark;
-  if (!MARKS.includes(to)) bad('invalid:to');
+  if (!MARKS.includes(to) && b.to !== 'back') bad('invalid:to');
   if (b.from !== a.status) bad('changed', 409);
   // As it stands with the student right now; what has left them keeps what it left with.
   let x = a.status === 'draft' || a.status === 'fix' ? await appDetail(c.env, me, a.id) : null;
   if (senderOf((x?.detail.university ?? uniOf(a)).submit) === 'us') bad('we_send', 409);
+  if (b.to === 'back') return c.json({ ok: true, status: await takeBack(c, a) });
   const can = marksFrom(a.status, !!a.sent_at);
   if (!can.includes(to)) bad(can.length ? 'not_sent' : 'app_over', 409);
   const note = longText(b.note, 1000);
@@ -204,6 +206,31 @@ app.post('/:id/mark', studentOnly, async (c) => {
   }
   return c.json({ ok: true, status: to });
 });
+
+/** «I have submitted it» was wrong: it goes back to where that found it, and has never been there. */
+async function takeBack(c: Ctx, a: ApplicationDb): Promise<Status> {
+  const db = c.env.DB;
+  const me = c.get('user');
+  const to = (await appDetail(c.env, me, a.id)).detail.undo;
+  if (!to) return bad('changed', 409);
+  const { rules } = await getSettings(db);
+  const program = parse<Program>(a.program, {} as Program);
+  const set: Fields = { sent_at: null };
+  // Our days for it begin anew.
+  if (to === 'submitted') set.check_due = dueDay(rules.check_days, { program, term: a.term, close_on: a.close_on }, rules, tashkentToday());
+  if (to === 'draft' || to === 'fix') {
+    const { close_on, close_sure, send_by, expected_on } = datesOf(program, a.term, rules);
+    Object.assign(set, { close_on, close_sure: close_sure ? 1 : 0, send_by, expected_on });
+  }
+  // A draft keeps nothing: it follows the catalog, the profile and the papers as they are.
+  if (to === 'draft') Object.assign(set, { needs: null, snapshot: null, staff_id: null });
+  await move(c, a, to, {
+    set, unusual: true,
+    more: to === 'draft' ? [stmt(db, 'DELETE FROM application_docs WHERE application_id = ?', a.id)] : await caughtUp(db, a.id),
+    notices: (await staffFor(db, me.id, a.staff_id)).map((id): NewNotice => ({ to: id, kind: 'student_step', params: { uni: uniName(a), status: to, student: me.name, own: 1, back: 1 }, link: to === 'draft' ? '/staff/queue' : `/staff/queue/${a.id}`, mail: false })),
+  });
+  return to;
+}
 
 /** The student changes their mind about an application already with us or the university. */
 app.post('/:id/withdraw', studentOnly, async (c) => {
@@ -277,9 +304,11 @@ app.post('/:id/status', staffOnly, async (c) => {
   // A draft is the student's own business; a second press or a colleague was faster.
   if (a.status === 'draft' || (a.status === to && !again) || (b.from !== undefined && b.from !== a.status)) bad('changed', 409);
   const usual = canMove(a.status, to);
+  const { submit } = uniOf(a);
+  const own = senderOf(submit) === 'student';
   // The student has to know why, and a note that only we can see does not tell them.
   const silent = !note || b.public === false;
-  if ((!note && !usual) || (silent && (to === 'rejected' || (to === 'fix' && !ask.length)))) bad('required:note');
+  if ((!note && needsWhy(a.status, to, own, !!a.sent_at)) || (silent && (to === 'rejected' || (to === 'fix' && !ask.length)))) bad('required:note');
 
   const set = factsOf(b);
   // A second interview is on another day than the first.
@@ -287,8 +316,6 @@ app.post('/:id/status', staffOnly, async (c) => {
   const { rules } = await getSettings(db);
   const today = tashkentToday();
   const program = parse<Program>(a.program, {} as Program);
-  const { submit } = uniOf(a);
-  const own = senderOf(submit) === 'student';
   if (!a.sent_at && AT_UNIVERSITY.includes(to)) set.sent_at = stamp();
   // Taken back from the very step that set the day, while the university is still open: it was not there after all.
   // What the student submits and we hand back to them was never there either, however much they have marked.
@@ -308,17 +335,6 @@ app.post('/:id/status', staffOnly, async (c) => {
   }
   // Moved on by hand: what the student has brought meanwhile comes along.
   const brought = items && !again ? useDocs(db, a.id, items) : [];
-  // «Sent» taken back: so do the versions that have come since, which the university was not to get.
-  const since = back
-    ? await all<{ old: number; now: number }>(
-        db,
-        `WITH RECURSIVE v(old, id, next) AS (
-           SELECT d.id, d.id, d.replaced_by FROM application_docs x JOIN documents d ON d.id = x.document_id WHERE x.application_id = ? AND x.replaced_at IS NULL
-           UNION ALL SELECT v.old, d.id, d.replaced_by FROM v JOIN documents d ON d.id = v.next)
-         SELECT DISTINCT old, id AS now FROM v WHERE next IS NULL AND id != old`,
-        a.id,
-      )
-    : [];
   // Whoever works on it keeps it.
   if (!a.staff_id) set.staff_id = me.id;
 
@@ -329,7 +345,7 @@ app.post('/:id/status', staffOnly, async (c) => {
   const until = to === 'accepted' ? offer_until : to === 'sent' ? expected_on : null;
   await move(c, a, to, {
     set, note, public: shown, unusual: !usual,
-    more: [...brought, ...since.flatMap((v) => docReplaced(db, v.old, v.now)), logStmt(c, 'status', { student: a.user_id, ref: `${a.id}: ${a.status} > ${to}` })],
+    more: [...brought, ...(back ? await caughtUp(db, a.id) : []), logStmt(c, 'status', { student: a.user_id, ref: `${a.id}: ${a.status} > ${to}` })],
     notices: [{ to: a.user_id, kind: 'status', params: { uni: uniName(a), status: to, ...ownParams(submit, program.method, to, open && { on: a.close_on, sure: !!a.close_sure }), ...(at ? { at } : {}), ...(until && String(until) >= today ? { date: String(until) } : {}), ...(shown && note ? { note: cut(note, 600) } : {}) }, link: `/apps/${a.id}` }],
   });
   return c.json({ ok: true });

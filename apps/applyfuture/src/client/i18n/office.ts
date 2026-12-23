@@ -290,9 +290,9 @@ export const office = dict({
   ],
   r_ask: ["Muddatlar o'zgartirilsinmi?", 'Изменить сроки?', 'Change the deadlines?'],
   r_ask_text: [
-    "Hali yuborilmagan arizalarning oxirgi kuni qaytadan hisoblanadi. Sanasi o'zgargan talabalarga bildirishnoma boradi.",
-    'Последний день всех ещё не отправленных заявок пересчитается. Студенты, у которых дата изменится, получат уведомление.',
-    'The last day of every application not sent yet is worked out anew. Students whose date changes are notified.',
+    "Hali yuborilmagan arizalarning oxirgi kuni qaytadan hisoblanadi. Talaba yangi sanani arizasida ko'radi. Bildirishnoma faqat arizasi keyingi qabulga o'tgan talabaga boradi.",
+    'Последний день всех ещё не отправленных заявок пересчитается. Новую дату студент увидит в своей заявке. Уведомление получит только тот, чья заявка перейдёт на следующий приём.',
+    'The last day of every application not sent yet is worked out anew. Students see the new date in their application. Only those whose application moves on to the next intake are notified.',
   ],
   r_ask_yes: ["O'zgartirish", 'Изменить', 'Change them'],
   r_reset: ["Boshlang'ich sonlarni qo'yish", 'Вернуть исходные числа', 'Put back the original numbers'],

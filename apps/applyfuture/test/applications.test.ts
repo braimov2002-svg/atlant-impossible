@@ -5,6 +5,7 @@ import { addLetter } from '../src/server/letters';
 import { profileStmt } from '../src/server/profiles';
 import { addDays, addWorkDays, tashkentToday } from '../src/shared/dates';
 import type { DocType } from '../src/shared/names';
+import { noticeText } from '../src/shared/notify';
 import type { AppDetail, Needed } from '../src/shared/types';
 import { addUniversity, addUser, env, many, meanwhile, one, person, signIn, startDb, stopDb, type Client } from './helpers';
 import { program, student as sampleStudent, sure } from './sample';
@@ -413,7 +414,8 @@ describe('documents and applications', () => {
     expect(await many('SELECT document_id, replaced_at IS NULL AS now FROM application_docs WHERE application_id = ? AND key = ? ORDER BY id', id, 'photo:main')).toEqual([
       { document_id: old, now: 0 }, { document_id: fresh, now: 1 },
     ]);
-    expect(await one(`SELECT kind FROM notifications WHERE user_id = ? ORDER BY id DESC`, admin.id)).toEqual({ kind: 'fixed' });
+    // Whoever sent it back hears that it has been put right, and not somebody who has never seen it.
+    expect(await many(`SELECT user_id FROM notifications WHERE kind = 'fixed' AND link = ?`, `/staff/queue/${id}`)).toEqual([{ user_id: staff.id }]);
   });
 
   it('a better version uploaded while we check is taken at once; a sent application keeps what was sent', async () => {
@@ -895,9 +897,133 @@ describe('to a university the student applies to themselves', () => {
     expect(await row(s.app)).toMatchObject({ status: 'preparing', sent_at: null, send_due: null });
     expect(await get(s.c, s.app)).toMatchObject({ turn: 'student', marks: ['sent'] });
     await mark(s.c, s.app, 'preparing', 'sent');
-    expect((await step(s.app, { status: 'accepted', offer_until: addDays(today, -2) })).status).toBe(200);
+    expect((await step(s.app, { status: 'accepted', offer_until: addDays(today, -2), note: 'Telefonda aytdi' })).status).toBe(200);
     // The student confirms the place at the university itself: whether it was in time is between the two.
     expect((await s.c('POST', `/applications/${s.app}/offer`, { accept: true })).status).toBe(200);
+  });
+
+  it('our staff mark nothing of it without saying why, as if they had handed it over', async () => {
+    const s = await ready();
+    const id = await apply(s.c, await own());
+    await s.c('POST', `/applications/${id}/submit`);
+    const why = async (body: object) => (await step(id, body)).body.error ?? '';
+    expect(await why({ status: 'sent' })).toBe('required:note');
+    // The check is ours, and so is what it finds.
+    expect(await why({ status: 'fix', ask: [{ type: 'photo' }] })).toBe('');
+    expect(await why({ status: 'preparing' })).toBe('');
+    expect(await why({ status: 'sent' })).toBe('required:note');
+    expect(await why({ status: 'sent', note: 'Telefonda aytdi', public: false })).toBe('');
+    for (const status of ['review', 'waitlist', 'accepted']) expect(await why({ status }), status).toBe('required:note');
+    expect(await why({ status: 'accepted', note: 'Xatini ko‘rsatdi' })).toBe('');
+    expect(await why({ status: 'enrolled' })).toBe('required:note');
+    // To a partner we hand it over ourselves, and hear the answers.
+    const t = await ready();
+    const theirs = await apply(t.c, await uni());
+    await t.c('POST', `/applications/${theirs}/submit`);
+    for (const status of ['preparing', 'sent', 'review', 'accepted']) expect((await step(theirs, { status })).status, status).toBe(200);
+  });
+
+  describe('a wrong first «sent»', () => {
+    const back = (c: Client, id: number, from = 'sent') => mark(c, id, from, 'back');
+    const steps = async (id: number) => (await many('SELECT status FROM events WHERE application_id = ? AND kind = \'status\' ORDER BY id', id)).map((e) => e.status);
+
+    it('is taken back by the student alone: it was never there, the history keeps it and our staff hear of it', async () => {
+      const s = await checked();
+      await env.DB.prepare(`UPDATE events SET created_at = '2026-12-01 08:00:00' WHERE application_id = ?`).bind(s.app).run();
+      const before = await row(s.app);
+      await mark(s.c, s.app, 'preparing', 'sent', { day: addDays(today, -1) });
+      expect(await get(s.c, s.app)).toMatchObject({ status: 'sent', undo: 'preparing' });
+      // The number may be put right in between.
+      await mark(s.c, s.app, 'sent', 'sent', { number: 'A-1' });
+      expect((await back(s.c, s.app)).body).toEqual({ ok: true, status: 'preparing' });
+      const { updated_at, ...now } = await row(s.app);
+      expect(now).toEqual({ ...before, updated_at: undefined, app_number: 'A-1' });
+      const a = await get(s.c, s.app);
+      expect(a).toMatchObject({ status: 'preparing', turn: 'student', marks: ['sent'], undo: null });
+      expect(a.line.filter((x) => x.state !== 'done').map((x) => x.key)).toEqual(['preparing', 'sent', 'review', 'decision']);
+      expect(a.line.find((x) => x.key === 'preparing')!.at).toBe('2026-12-01 08:00:00');
+      expect(await steps(s.app)).toEqual(['submitted', 'preparing', 'sent', 'preparing']);
+      const told = JSON.parse((await one(`SELECT params FROM notifications WHERE user_id = ? AND kind = 'student_step' ORDER BY id DESC`, staff.id)).params);
+      expect(noticeText('student_step', told, 'en')).toEqual({ title: `${told.uni}: not submitted after all`, body: 'Marked by the student: Malika Karimova' });
+      // And the next time it is true.
+      await mark(s.c, s.app, 'preparing', 'sent');
+      expect(await get(s.c, s.app)).toMatchObject({ status: 'sent', undo: 'preparing', number: 'A-1' });
+    });
+
+    it('goes back to where it came from: nobody gets round our check that way', async () => {
+      const s = await ready();
+      const id = await apply(s.c, await own());
+      const draft = await row(id);
+      await mark(s.c, id, 'draft', 'sent');
+      expect(await many('SELECT 1 FROM application_docs WHERE application_id = ?', id)).not.toEqual([]);
+      // Whoever of us has taken it meanwhile hears of it, and is not led to a page that is the student's alone again.
+      await staff.c('PATCH', `/applications/${id}/work`, { staff_id: staff.id });
+      expect((await back(s.c, id)).body.status).toBe('draft');
+      expect(await one(`SELECT kind, link FROM notifications WHERE user_id = ? ORDER BY id DESC`, staff.id)).toEqual({ kind: 'student_step', link: '/staff/queue' });
+      const { updated_at, ...now } = await row(id);
+      // What it takes from the catalog it takes anew every time.
+      expect(now).toEqual({ ...draft, updated_at: undefined, uni: now.uni, program: now.program, expected_on: now.expected_on });
+      expect(await many('SELECT 1 FROM application_docs WHERE application_id = ?', id)).toEqual([]);
+      expect(await get(s.c, id)).toMatchObject({ status: 'draft', blocks: [], undo: null });
+      // With us, and not yet checked: our days for it begin anew.
+      await s.c('POST', `/applications/${id}/submit`);
+      await env.DB.prepare(`UPDATE applications SET check_due = '2026-01-01' WHERE id = ?`).bind(id).run();
+      await mark(s.c, id, 'submitted', 'sent');
+      expect((await back(s.c, id)).body.status).toBe('submitted');
+      expect(await row(id)).toMatchObject({ sent_at: null, check_due: addWorkDays(today, 2) });
+      // Sent back by us: what we have asked for is still asked for.
+      await step(id, { status: 'fix', note: 'Rasm xira', ask: [{ type: 'portfolio' }] });
+      const { needs } = await row(id);
+      await mark(s.c, id, 'fix', 'sent');
+      expect((await back(s.c, id)).body.status).toBe('fix');
+      expect(await row(id)).toMatchObject({ status: 'fix', sent_at: null, needs });
+    });
+
+    it('takes the versions along that have come since', async () => {
+      const s = await sent();
+      const old = (await one(`SELECT document_id AS id FROM application_docs WHERE application_id = ? AND key = 'passport:main' AND replaced_at IS NULL`, s.app)).id;
+      const fresh = await doc(s.id, 'passport');
+      await env.DB.prepare('UPDATE documents SET replaced_by = ? WHERE id = ?').bind(fresh, old).run();
+      await back(s.c, s.app);
+      expect(await many(`SELECT document_id AS id FROM application_docs WHERE application_id = ? AND key = 'passport:main' AND replaced_at IS NULL`, s.app)).toEqual([{ id: fresh }]);
+    });
+
+    it('stays once anything has happened, and where somebody else has marked it', async () => {
+      const no = { status: 409, body: { error: 'changed' } };
+      const s = await sent();
+      expect(await back((await ready()).c, s.app)).toEqual({ status: 404, body: { error: 'not_found' } });
+      expect((await back(staff.c, s.app)).status).toBe(403);
+      expect(await back(s.c, s.app, 'preparing')).toEqual(no);
+      // The university has answered, and that was wrong as well: from there we help.
+      await mark(s.c, s.app, 'sent', 'review');
+      expect(await back(s.c, s.app, 'review')).toEqual(no);
+      await mark(s.c, s.app, 'review', 'sent');
+      expect(await back(s.c, s.app)).toEqual(no);
+      await mark(s.c, s.app, 'sent', 'fix', { note: 'Rasm' });
+      await mark(s.c, s.app, 'fix', 'sent');
+      expect(await back(s.c, s.app)).toEqual(no);
+      expect(await get(s.c, s.app)).toMatchObject({ status: 'sent', undo: null });
+      const t = await checked();
+      await step(t.app, { status: 'sent', note: 'Telefonda aytdi' });
+      expect(await back(t.c, t.app)).toEqual(no);
+      // A partner's is not theirs to mark at all.
+      const p = await ready();
+      const id = await apply(p.c, await uni());
+      await p.c('POST', `/applications/${id}/submit`);
+      await step(id, { status: 'sent' });
+      expect(await back(p.c, id)).toEqual({ status: 409, body: { error: 'we_send' } });
+    });
+
+    it('of twenty at once one counts, and a step of ours in the same moment is not lost', async () => {
+      const s = await sent();
+      const all = await Promise.all(Array.from({ length: 20 }, () => back(s.c, s.app)));
+      expect(all.map((r) => r.status).sort()).toEqual([200, ...Array(19).fill(409)]);
+      expect(await steps(s.app)).toEqual(['submitted', 'preparing', 'sent', 'preparing']);
+      const t = await sent();
+      const r = await meanwhile(() => step(t.app, { status: 'review', note: 'Telefonda aytdi' }), () => back(t.c, t.app));
+      expect(r).toEqual({ status: 409, body: { error: 'changed' } });
+      expect((await row(t.app)).status).toBe('review');
+    });
   });
 });
 

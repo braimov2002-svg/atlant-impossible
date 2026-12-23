@@ -75,7 +75,7 @@ export const settings = dict({
   read_all: ["Hammasini o'qilgan qilish", 'Отметить всё прочитанным', 'Mark all as read'],
   new: ['Yangi', 'Новое', 'New'],
   none: ["Hozircha bildirishnoma yo'q", 'Уведомлений пока нет', 'No notifications yet'],
-  none_student: ["Ariza holati o'zgarsa, muddat yaqinlashsa yoki universitetdan xat kelsa, shu yerda ko'rasiz.", 'Здесь появится новость, если изменится статус заявки, подойдёт срок или придёт письмо из университета.', 'News will appear here when an application moves on, a deadline comes close or a university writes.'],
+  none_student: ["Ariza holati o'zgarsa yoki muddat yaqinlashsa, shu yerda ko'rasiz.", 'Здесь появится новость, если изменится статус заявки или подойдёт срок.', 'News will appear here when an application moves on or a deadline comes close.'],
   none_staff: ["Yangi ariza, universitet xati yoki o'tib ketgan muddat haqida shu yerda bilasiz.", 'Здесь вы узнаете о новых заявках, письмах университетов и просроченных делах.', 'New applications, letters from universities and overdue work will appear here.'],
-  where: ['Qayerga kelishini tanlash', 'Выбрать, куда их присылать', 'Choose where they reach you'],
+  where: ['Bildirishnoma sozlamalari', 'Настройки уведомлений', 'Notification settings'],
 });

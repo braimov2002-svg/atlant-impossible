@@ -762,6 +762,18 @@ describe('checking', () => {
     await staff.c('POST', `/documents/${id}/review`, { status: 'rejected', reason: 'Rasm xira' });
     expect(await one('SELECT status FROM applications WHERE id = ?', app)).toEqual({ status: 'fix' });
   });
+
+  it('whoever sends an application back keeps it, unless a colleague does already', async () => {
+    const s = await learner();
+    const id = await put(s.c, 'passport');
+    const [free, theirs] = [await application(s.id, 'submitted', { 'passport:main': id }), await application(s.id, 'submitted', { 'passport:main': id })];
+    await sql('UPDATE applications SET staff_id = NULL WHERE id = ?', free);
+    await sql('UPDATE applications SET staff_id = ? WHERE id = ?', other.id, theirs);
+    await staff.c('POST', `/documents/${id}/review`, { status: 'rejected', reason: 'Rasm xira' });
+    expect(await many('SELECT id, status, staff_id FROM applications WHERE user_id = ? ORDER BY id', s.id)).toEqual([
+      { id: free, status: 'fix', staff_id: staff.id }, { id: theirs, status: 'fix', staff_id: other.id },
+    ]);
+  });
 });
 
 describe('deleting', () => {

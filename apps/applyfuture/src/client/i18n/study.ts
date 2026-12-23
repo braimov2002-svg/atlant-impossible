@@ -5,7 +5,9 @@ export const study = dict({
   // --- the answer on top; a number and its word stay on one line
   can: ['Hozir {n}\u00a0ta dasturga topshira olasiz', 'Сейчас вы можете подать заявку на {n}\u00a0{n:программу|программы|программ}', 'You can apply to {n}\u00a0{n:programme|programmes} now'],
   can_b: ['{n}\u00a0ta dasturga shart bilan topshira olasiz', 'С условием вам {n:доступна|доступны|доступно} {n}\u00a0{n:программа|программы|программ}', '{n}\u00a0{n:programme is|programmes are} possible with a condition'],
-  can_c: ["Hozircha mos dastur yo'q: eng yaqiniga {n}\u00a0qadam qoldi", 'Пока ничего не подходит: до ближайшей программы {n}\u00a0{n:шаг|шага|шагов}', 'No programme fits yet: the nearest is {n}\u00a0{n:step|steps} away'],
+  can_c: ["Hozir topshirsa bo'ladigan dastur yo'q: eng yaqiniga {n}\u00a0qadam qoldi", 'Подать заявку пока некуда: до ближайшей программы {n}\u00a0{n:шаг|шага|шагов}', 'Nothing to apply to yet: the nearest is {n}\u00a0{n:step|steps} away'],
+  ripe: ['Sizga {n}\u00a0ta dastur mos, faqat qabuli hozir ochiq emas', 'Вам {n:подходит|подходят|подходят} {n}\u00a0{n:программа|программы|программ}, но приём сейчас закрыт', '{n}\u00a0{n:programme fits|programmes fit} you, but applications are not open now'],
+  ripe_day: ["Birinchisi {day}da ochiladi. Arizani hozirdan tayyorlab qo'yish mumkin.", 'Первый откроется {day}. Заявку можно подготовить уже сейчас.', 'The first ones open on {day}. You can already prepare your application.'],
   can_no: ["Bu dasturlarning hech biriga hozircha topshirib bo'lmaydi", 'Ни на одну из этих программ пока нельзя подать заявку', 'None of these programmes is possible for you now'],
   nothing: ["Bu filtrlarga mos dastur yo'q", 'Под эти фильтры не подходит ни одна программа', 'No programme matches these filters'],
   found: ['{n}\u00a0ta dastur topildi', '{n:Найдена|Найдены|Найдено} {n}\u00a0{n:программа|программы|программ}', '{n}\u00a0{n:programme|programmes} found'],
@@ -172,6 +174,16 @@ export const study = dict({
   save: ['Saqlab qo\'yish: {name}', 'Сохранить: {name}', 'Save: {name}'],
   star_off: ['{name} saqlanganlardan olindi', '{name} убран из сохранённых', '{name} is no longer saved'],
   star_back: ['Qaytarish', 'Вернуть', 'Put back'],
+  away: [
+    "Saqlaganlaringizdan {n}\u00a0tasi hozircha ko'rsatilmayapti",
+    '{n}\u00a0{n:сохранённый университет сейчас не показывается|сохранённых университета сейчас не показываются|сохранённых университетов сейчас не показываются}',
+    '{n}\u00a0{n:university you saved is|universities you saved are} not shown at the moment',
+  ],
+  away_text: [
+    "Universitetni ma'lumoti tasdiqlangan paytdagina ko'rsatamiz. U qaytishi bilan yana shu yerda turadi.",
+    'Мы показываем университет, только пока данные о нём подтверждены. Когда он вернётся, он снова будет здесь.',
+    'We show a university only while its details are confirmed. When it is back, you will find it here again.',
+  ],
   no_saved: ['Hali hech narsa saqlamagansiz', 'Вы пока ничего не сохранили', 'Nothing saved yet'],
   no_saved_text: ["Universitet yonidagi yulduzchani bossangiz, u shu yerda turadi.", 'Нажмите на звёздочку рядом с университетом, и он появится здесь.', 'Press the star next to a university and it will be kept here.'],
 

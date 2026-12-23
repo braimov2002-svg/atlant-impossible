@@ -1,4 +1,5 @@
 import { Component, lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, type ComponentType, type ReactNode } from 'react';
+import { tashkentToday } from '../shared/dates';
 import type { Lang } from '../shared/names';
 import type { AuthState, Pulse, Role } from '../shared/types';
 import { api, ApiError, NEEDS_CONSENT, offline, SIGNED_OUT } from './api';
@@ -12,7 +13,7 @@ import { errorText } from './i18n/errors';
 import { translator } from './i18n';
 import { pushAgain, pushForget, pushStop } from './push';
 import { go, match, unsaved, useRoute } from './router';
-import { Floats, toast } from './ui/float';
+import { Floats, mayLose, toast } from './ui/float';
 import { Btn, Empty, Page, Skeleton } from './ui/kit';
 import { Logo } from './ui/logo';
 import { PublicShell, Shell } from './ui/shell';
@@ -172,12 +173,20 @@ export function App() {
       if (navigator.onLine) mend();
     };
     const size = () => setSlim(!wide.matches);
+    // Looked at again on another day: what is open by now, and what is over, is read anew.
+    let day = tashkentToday();
+    const seen = () => {
+      if (document.hidden || day === tashkentToday()) return;
+      day = tashkentToday();
+      outdate();
+    };
     const stop = (e: BeforeUnloadEvent) => void (unsent() && e.preventDefault());
     window.addEventListener('beforeunload', stop);
     window.addEventListener(SIGNED_OUT, out);
     window.addEventListener(NEEDS_CONSENT, consent);
     window.addEventListener('online', net);
     window.addEventListener('offline', net);
+    document.addEventListener('visibilitychange', seen);
     wide.addEventListener('change', size);
     return () => {
       window.removeEventListener('beforeunload', stop);
@@ -185,6 +194,7 @@ export function App() {
       window.removeEventListener(NEEDS_CONSENT, consent);
       window.removeEventListener('online', net);
       window.removeEventListener('offline', net);
+      document.removeEventListener('visibilitychange', seen);
       wide.removeEventListener('change', size);
     };
   }, [reload, leave]);
@@ -295,6 +305,7 @@ export function App() {
     document.querySelectorAll<HTMLMetaElement>('meta[name=theme-color]').forEach((m, i) => (m.media = x === 'auto' ? `(prefers-color-scheme: ${i ? 'dark' : 'light'})` : (x === 'dark') === !!i ? 'all' : 'not all'));
   }, []);
   const signOut = useCallback(async () => {
+    if (unsent() && !(await mayLose())) return;
     try {
       await pushStop().catch((e) => {
         if (offline(e)) throw e;

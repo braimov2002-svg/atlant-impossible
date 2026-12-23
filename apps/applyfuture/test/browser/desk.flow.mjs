@@ -101,6 +101,7 @@ export default {
     const back = await read(m, a);
     const refused = back.items.filter((i) => i.state === 'rejected');
     t.check(back.status === 'fix' && refused.length === 1, 'one paper should be back with the student');
+    t.check(back.staff?.name === 'Jasur Toshmatov', 'whoever refused it should keep it, and hear when it has been put right');
 
     // The reason can still be put better; the old one stands there to begin with.
     await m.open(`${caseOf(a)}?check=${encodeURIComponent(refused[0].key)}`);
@@ -111,6 +112,12 @@ export default {
     await s.open(`/apps/${a.id}`);
     await s.sees(/Deraza oldida oling\./);
     t.check((await s.page.locator('blockquote').innerText()).includes('Deraza oldida'), 'what counts now should stand at the top, not the first version');
+
+    // A photo has no writing that could be blurred.
+    await m.open(`${caseOf(a)}?check=${encodeURIComponent('photo:main')}`);
+    await m.press('Rad etish');
+    await m.press('Xira');
+    t.check(/yuzingiz/.test(await reason.inputValue()), `a blurred photo is about the face, not: "${await reason.inputValue()}"`);
   },
 
   'a photographed paper grows when it is pressed, next to what it is compared with': async (t) => {
@@ -272,6 +279,20 @@ export default {
     await s.sees('JD 0146 0000 1234');
   },
 
+  'a partner is written to the way we agreed on, whatever its page tells everybody else': async (t) => {
+    const s = await t.student({ name: named('Ozoda'), profile: true });
+    const a = await t.application(s, { sent: true });
+    const m = await t.member();
+    await bring(m, a, 'preparing');
+    const form = (x) => ({ ...x, method: 'portal' });
+    await pretend(m, `**/api/applications/${a.id}`, (x) => ({ ...x, full_program: form(x.full_program) }));
+    await pretend(m, '**/api/catalog/*/*', (x) => ({ ...x, university: { ...x.university, programs: x.university.programs.map(form) } }));
+    await m.open(caseOf(a));
+    await m.sees(/kelishilgan yo‘l bilan topshiring/);
+    await m.sees('Ariza to‘lovi');
+    for (const other of ['Topshirish usuli', 'Topshirish sahifasi']) t.check(!(await m.page.getByText(other, { exact: true }).count()), `it names two ways: ${other}`);
+  },
+
   'a colleague was quicker: nothing typed is lost, and the new state is shown': async (t) => {
     t.allow(/^409 POST \/api\/applications\/\d+\/status/);
     const s = await t.student({ name: named('Umida'), profile: true });
@@ -307,6 +328,7 @@ export default {
     await m.page.getByRole('dialog').getByRole('textbox').first().fill('Pasport nusxasi xira');
     await inSheet(m, 'Talabaga yuborish');
     await m.sees('Saqlandi, talabaga xabar berildi');
+    t.check((await sheet(m).innerText()).match(/xabar beril/g).length === 1, 'once is enough to say that the student has been told');
     t.check((await read(m, a)).events.filter((e) => e.note === 'Pasport nusxasi xira').length === 1, 'the student was asked twice');
   },
 

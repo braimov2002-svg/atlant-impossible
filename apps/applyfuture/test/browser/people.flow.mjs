@@ -120,7 +120,8 @@ export default {
   },
 
   'whoever keeps an application is told its next step, a colleague is not': async (t) => {
-    const s = await t.student({ name: named('Farida'), profile: true });
+    const who = named('Farida');
+    const s = await t.student({ name: who, profile: true });
     const { id, name } = await t.application(s, { sent: true });
     const at = await pageOf(s);
     const [m, a] = [await t.member('staff'), await t.member('admin')];
@@ -131,6 +132,9 @@ export default {
     await a.open(at);
     await a.sees(`${name} arizasini Jasur Toshmatov olib boryapti.`);
     await a.seesNot('Arizani hamkor universitetga topshiring');
+    // Nobody looks after the student as a whole, and still the list names whom to ask.
+    await a.open(`/staff/students?q=${encodeURIComponent(surname(who))}`);
+    await a.page.getByRole(t.phone ? 'listitem' : 'row').filter({ hasText: who }).getByText('Jasur Toshmatov').waitFor();
 
     // A place that is lost in nine days goes before papers nobody has looked through.
     await moves('sent', { number: 'HS-27-0091' });
@@ -240,7 +244,7 @@ export default {
     await s.press('Yuborish');
     await s.sees('Yuborilmadi.');
     await s.press('Qayta urinish');
-    await s.page.getByText('Yuborilmadi.').waitFor({ state: 'detached' });
+    await s.page.locator('.chat-msg.going, .chat-msg.failed').waitFor({ state: 'detached' });
     const { messages } = await s.api('GET', '/messages');
     t.check(messages.map((m) => m.body).join() === 'Pasportim tayyor,Apostil qachon kerak?', `our staff got: ${JSON.stringify(messages.map((m) => m.body))}`);
   },
@@ -276,8 +280,12 @@ export default {
     // The session ends: its author can sign in over it and go on. Whoever signs in next instead finds nothing of it.
     await box.fill('Maxfiy gap');
     const next = await t.student();
+    // As long as the server says who this is, the app takes them for signed in again.
+    t.allow(/401 GET \/api\/pulse/);
+    await s.page.route('**/api/pulse', (r) => r.fulfill({ status: 401, json: { error: 'signed_out' } }));
     await s.page.evaluate(() => window.dispatchEvent(new Event('apply:signed-out')));
     await s.page.getByRole('dialog', { name: 'Qayta kiring' }).waitFor();
+    await s.page.unroute('**/api/pulse');
     await keeps(t, box, 'Maxfiy gap');
     await s.press('Chiqib ketish');
     await s.sees('Saqlanmagan o‘zgarishlar bor');
@@ -305,7 +313,9 @@ export default {
     await a.at(new RegExp(`^/staff/messages\\?student=${await idOf(s)}$`));
     const said = (p, text) => p.page.locator('.chat').getByText(text).waitFor();
     await said(a, 'Pasportim qachon kerak?');
-    await a.type('Xabar yozing', 'Hujjat yuborishdan oldin.');
+    // On a computer one opens a conversation and writes.
+    if (t.phone) await a.type('Xabar yozing', 'Hujjat yuborishdan oldin.');
+    else await a.page.keyboard.type('Hujjat yuborishdan oldin.');
     await a.press('Yuborish');
     await said(a, 'Hujjat yuborishdan oldin.');
     await s.api('POST', '/messages', { body: 'Rahmat, tushundim.' });
@@ -320,6 +330,10 @@ export default {
     const still = () => document.documentElement.scrollHeight <= innerHeight && document.querySelector('.chat textarea').getBoundingClientRect().bottom <= innerHeight;
     t.check(await a.page.evaluate(still), 'however long the talk, the window should stand still with the field in it');
     if (t.phone) await a.page.goBack();
+    else {
+      await a.page.reload(); // as from a notice: the conversation stands in the address
+      await a.page.locator('.chat textarea:focus').waitFor();
+    }
     await keeps(t, a.page.getByLabel('Ism bo‘yicha topish').first(), surname(name));
     if (t.phone) await line.click();
     await a.press(name);

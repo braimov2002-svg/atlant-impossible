@@ -38,6 +38,13 @@ describe('group a', () => {
     expect([late.group, check(late, 'papers').why, late.steps[0].kind]).toEqual(['c', 'too_late', 'papers']);
     expect(go({}, me({ extra: { ready: null } }), '2027-01-19').steps[0]).toMatchObject({ kind: 'tell', question: 'ready' });
     expect(go({}, me(), '2027-01-19').group).toBe('a');
+    // A courier needs a week, and what is told is the day of the university, not the one before that week.
+    const posted = go({ docs: program().docs.map((d) => ({ ...d, original: true })), intakes: [{ ...NOW, docs_by: '2027-02-02' }] }, me({ extra: { ready: ['passport'] } }), '2027-01-13');
+    expect(check(posted, 'papers')).toMatchObject({ why: 'too_late', post: true, day: '2027-02-02' });
+    // Where that day is not published, only the closing day is told, and nobody says that the papers have to be there by then.
+    const unsaid = go({ docs: program().docs.map((d) => ({ ...d, original: true })) }, me({ extra: { ready: ['passport'] } }), '2027-01-13');
+    expect(check(unsaid, 'papers')).toMatchObject({ why: 'too_late', day: '2027-01-29' });
+    expect(check(unsaid, 'papers').post).toBeUndefined();
   });
 
   it.each([

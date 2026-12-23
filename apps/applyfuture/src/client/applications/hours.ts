@@ -1,8 +1,8 @@
-import { addDays } from '../../shared/dates';
+import { addDays, serverNow } from '../../shared/dates';
 import type { Hours } from '../../shared/types';
 
 /** By the clock of Tashkent: until when our staff are at work now, or on which day they are next. */
-export function atWork({ days, from, to }: Hours, now = Date.now()): { until: string } | { day: string; from: string } | null {
+export function atWork({ days, from, to }: Hours, now = +serverNow()): { until: string } | { day: string; from: string } | null {
   const [today, time] = new Date(now + 5 * 3600_000).toISOString().split(/T|:\d\d\.\d+Z/);
   const works = (day: string) => days.includes(new Date(day).getUTCDay() || 7);
   const plain = (clock: string) => clock.replace(/^0/, '');

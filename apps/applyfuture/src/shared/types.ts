@@ -519,6 +519,8 @@ export interface AppDetail extends AppRow {
   };
   /** What the student can write down now by POST /applications/:id/mark. Empty: an application to a partner, or an ended one. */
   marks: Mark[];
+  /** Where it goes when the student takes a wrong «sent» back (`to: 'back'`); null: there is nothing to take back, or something has happened since. */
+  undo: Status | null;
   post: { courier: string; tracking: string } | null;
   interview_place: string;
   events: AppEvent[];
@@ -579,8 +581,8 @@ export type WorkChange = Omit<StatusChange, 'status' | 'from' | 'note' | 'public
 export interface MarkChange extends Pick<StatusChange, 'number' | 'courier' | 'tracking' | 'interview_at' | 'interview_place' | 'offer_until'> {
   /** The status the page showed. When it is another one by now, nothing happens: 409 `changed`. */
   from: Status;
-  /** The same as `from`: only what is written with it is added or put right. */
-  to: Mark;
+  /** The same as `from`: only what is written with it is added or put right. 'back': it was not submitted after all, see `undo`. */
+  to: Mark | 'back';
   /** With `sent`: when it was submitted, 'YYYY-MM-DD'. Left out: today, or as it was. */
   day?: string;
   /** Their own words; with `fix` they are needed: what the university asks for. */
@@ -630,6 +632,8 @@ export interface Dashboard {
   students?: number;
   /** What waits at the data desk. */
   data: DataDesk['queue'];
+  /** Told to an admin only, who alone can publish: a country where universities are ready for it. */
+  ready?: { country: Country; n: number };
   /** Closing days in the next 30 days of applications not sent yet, drafts included. `ours`: it is our turn, not the student's. */
   closing: { id: number; university: string; slug: string; student: string; status: Status; ours: boolean; send_by: string | null; close_on: string; close_sure: boolean }[];
   /** Last twelve months. */
@@ -641,6 +645,8 @@ export interface StudentRow extends Person {
   phone: string;
   percent: number;
   manager: Person | null;
+  /** Who of us keeps an application of theirs that is not over yet. */
+  staff: Person[];
   applications: number;
   /** The status that needs attention soonest. */
   status: Status | null;

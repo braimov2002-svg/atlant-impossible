@@ -86,6 +86,32 @@ export default {
     await s.page.getByRole('heading', { name: 'Navbat bizda' }).waitFor();
   },
 
+  'an apostille that is asked for only after admission says so beside its paper': async (t) => {
+    const s = await t.student({ profile: true });
+    const a = await t.application(s);
+    const { items } = await one(s, a.id);
+    const stamp = items.find((i) => i.part === 'apostille' && i.required);
+    await stands(s, a.id, { items: items.map((i) => (i === stamp ? { ...i, later: true } : i)) });
+    await s.open(`/apps/${a.id}`);
+    const said = s.page.locator('#ap-papers').getByRole('listitem').filter({ hasText: 'Keyinroq kerak bo‘ladi' });
+    await said.waitFor();
+    t.check(/apostil/i.test(await said.innerText()), `it stands at ${(await said.innerText()).split('\n')[0]}`);
+    // One that may be left out counts as one paper, with its apostille and translation, here and among the documents.
+    const twin = (i) => i.key.split(':')[0];
+    const free = (i) => (twin(i) === twin(stamp) ? { ...i, required: false, state: 'optional' } : i);
+    await s.page.unrouteAll();
+    await stands(s, a.id, { items: items.map(free) });
+    await s.page.route('**/api/applications/needed', async (r) => {
+      const got = await (await r.fetch()).json();
+      await r.fulfill({ json: { ...got, needed: got.needed.map(free) } });
+    });
+    const count = () => s.page.getByText(/^Shart bo‘lmagan hujjatlar: \d+ ta$/).innerText();
+    await s.open(`/apps/${a.id}`);
+    const here = await count();
+    await s.open('/docs');
+    t.check((await count()) === here, `«${here}» there, «${await count()}» among the documents`);
+  },
+
   'when something has gone missing in the meantime, nothing is sent and the page says what': async (t) => {
     t.allow(/409 POST/);
     const s = await t.student({ profile: true });
@@ -410,6 +436,11 @@ export default {
     await s.sees('Yakunlangan arizalar: 1 ta');
     await s.press(new RegExp(a.name));
     await s.at(`/apps/${a.id}`);
+    // A university that is not shown has no page to begin at.
+    await stands(s, a.id, { listed: false });
+    await s.open(`/apps/${a.id}`);
+    await s.press('Yangi ariza boshlash');
+    await s.at('/study');
   },
 
   'a question about an application is answered in the messages': async (t) => {

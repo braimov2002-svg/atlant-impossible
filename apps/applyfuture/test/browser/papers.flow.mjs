@@ -155,9 +155,9 @@ export default {
 
   'a day the university has not announced is called an estimate': async (t) => {
     const s = await t.student({ profile: true });
-    await t.application(s);
+    await t.application(s, { by: 'student' });
     let sure = false;
-    const by = moved('2027-02-05');
+    let by = moved('2027-02-05');
     const said = `${+by.slice(8)}.${['yanvar', 'fevral', 'mart', 'aprel', 'may', 'iyun', 'iyul', 'avgust', 'sentabr', 'oktabr', 'noyabr', 'dekabr'][by.slice(5, 7) - 1]}gacha`;
     await s.page.route(/\/api\/applications(\/needed)?$/, async (r) => {
       const response = await r.fetch();
@@ -171,6 +171,12 @@ export default {
     await s.open('/docs');
     await s.sees(new RegExp(`Arizani bizga ${said} yuboring\\.`));
     await s.seesNot(/taxminan/i);
+    // Our own day has passed: whoever submits it themselves is told the day of the university, as in the application.
+    by = '2026-01-10';
+    await s.open('/docs');
+    await s.sees(/tekshirib ulgurmasligimiz mumkin\. Arizani bugunoq yuboring yoki bizni kutmay, o‘zingiz topshiring\./);
+    await s.sees(/^Universitet \d+.\S+gacha qabul qiladi/);
+    await s.seesNot(/muddati .* edi/);
   },
 
   'with many applications each one is on the page, two to one university can be told apart': async (t) => {
@@ -316,6 +322,10 @@ export default {
     await s.press('Yuklash');
     await s.sees('Hujjat yuklandi');
     t.check((await papers(s)).length === 1, 'one paper should be there');
+    // A PDF will not do for the portrait: nobody is sent to make one.
+    await s.press('Keyingisi');
+    await choose(s, file('Foto.docx', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', Buffer.from('PK')));
+    await s.sees('Bu yerga PDF emas, JPG yoki PNG rasm kerak.');
   },
 
   'when the connection is lost it goes on by itself; after a refusal the chosen file stays, and a second try sends it once': async (t) => {
@@ -412,6 +422,14 @@ export default {
     await s.press('Profilni ochish');
     await s.at('/profile/person');
     await s.sees('Pasport raqami');
+    // The same passport, only photographed better, changes nothing there: on to the next paper.
+    await s.api('PATCH', '/profile', { person: { passport_expires: day(3600) } });
+    await s.open(`/docs?${t.phone ? 'tab=mine&' : ''}doc=${(await papers(s))[0].id}`);
+    await s.press('Almashtirish');
+    await choose(s, await pdfFile('Passport'));
+    await sent(s);
+    await s.press('Keyingisi');
+    await sheet(s, 'Foto');
   },
 
   'an application already sent asks for nothing, one that the university sent back comes before all others': async (t) => {

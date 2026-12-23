@@ -90,6 +90,8 @@ export interface Check {
   /** The `need` in dollars. */
   usd?: number;
   day?: string;
+  /** By that `day` the papers themselves have to be there, not only the application. */
+  post?: true;
   year?: number;
   docs?: DocType[];
   /** The course or preparatory year of the same institution that comes first, by its code. */
@@ -202,11 +204,13 @@ function papers(program: Program, i: Intake | null, p: Profile, s: Setting): Che
   const missing = docs.filter((d) => !p.extra.ready?.includes(d) && !s.here?.includes(d));
   const close = i && closeOf(i, s.today);
   // Where the papers themselves have to be there in time, a courier needs a week of it.
-  const last = close && byPost(program) ? addDays(i!.docs_by ?? close, -s.rules.post_days) : close;
-  const late = !!last && missing.length > 0 && daysBetween(s.today, last) < s.rules.prep_days;
+  const post = byPost(program);
+  const by = post && close ? i!.docs_by : null;
+  const day = by || close;
+  const late = !!day && missing.length > 0 && daysBetween(s.today, day) < s.rules.prep_days + (post ? s.rules.post_days : 0);
   const check: Check =
-    late && p.extra.ready === null ? { ...base, state: 'ask', why: 'untold', question: 'ready', docs: missing, day: last }
-    : late ? { ...base, state: 'lack', why: 'too_late', docs: missing, day: last }
+    late && p.extra.ready === null ? { ...base, state: 'ask', why: 'untold', question: 'ready', docs: missing, day }
+    : late ? { ...base, state: 'lack', why: 'too_late', docs: missing, day, ...(by ? { post: true as const } : {}) }
     : missing.length ? { ...base, state: 'met', why: 'to_prepare', docs: missing }
     : { ...base, state: 'met', why: 'fine' };
   return settle(check, doubtful?.proof ? { proof: doubtful.proof } : null, s.today);

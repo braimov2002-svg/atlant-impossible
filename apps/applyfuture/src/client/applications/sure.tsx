@@ -1,5 +1,5 @@
 // The question before a step that cannot be taken back. It stands until the server has answered.
-import type { AppDetail } from '../../shared/types';
+import type { AppDetail, MarkChange } from '../../shared/types';
 import { api } from '../api';
 import { useApp } from '../context';
 import { Sheet } from '../ui/float';
@@ -15,6 +15,7 @@ const STEPS = {
   decline: { run: (id: number) => api('POST', `/applications/${id}/offer`, { accept: false }), to: 'declined' },
   withdraw: { run: (id: number) => api('POST', `/applications/${id}/withdraw`), to: 'withdrawn' },
   drop: { run: (id: number) => api('DELETE', `/applications/${id}`), to: '' },
+  back: { run: (id: number) => api('POST', `/applications/${id}/mark`, { from: 'sent', to: 'back' } satisfies MarkChange), to: '' },
 };
 export type Step = keyof typeof STEPS;
 
@@ -29,7 +30,7 @@ export function Sure({ a, step, onClose, onDone }: { a: AppDetail; step: Step; o
   return (
     <Sheet
       title={t(`${step}_q`)} onClose={onClose}
-      foot={<><Btn kind="line" onClick={onClose}>{t(step === 'accept' || step === 'decline' ? `${step}_no` : 'keep')}</Btn><Btn kind={step === 'accept' ? 'main' : 'danger'} busy={busy} disabled={!online} onClick={() => void act()}>{t(`${step}_yes`)}</Btn></>}
+      foot={<><Btn kind="line" onClick={onClose}>{t(step === 'accept' || step === 'decline' ? `${step}_no` : 'keep')}</Btn><Btn kind={step === 'accept' || step === 'back' ? 'main' : 'danger'} busy={busy} disabled={!online} onClick={() => void act()}>{t(`${step}_yes`)}</Btn></>}
     >
       <div className="stack g20">
         <div className="ap-head"><Programme a={a} uni /></div>

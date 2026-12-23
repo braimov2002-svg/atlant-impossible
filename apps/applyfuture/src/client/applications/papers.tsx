@@ -157,11 +157,12 @@ export function SentPapers({ a, acts }: { a: AppDetail; acts: PaperActs }) {
 }
 
 function Group({ items, first, acts }: { items: Item[]; first?: Item; acts: PaperActs }) {
-  return <>{items.map((i, n) => <Line key={i.key} i={i} part={n > 0 && i.part !== 'main'} first={i === first} acts={acts} />)}</>;
+  const now = items.some((i) => !i.later);
+  return <>{items.map((i, n) => <Line key={i.key} i={i} part={n > 0 && i.part !== 'main'} waits={now && i.later} first={i === first} acts={acts} />)}</>;
 }
 
 /** The whole line can be pressed; its button is what the keyboard and the screen reader get. */
-function Line({ i, part, first, acts }: { i: Item; /** Stands under its paper with a short name. */ part: boolean; first: boolean; acts: PaperActs }) {
+function Line({ i, part, waits, first, acts }: { i: Item; /** Stands under its paper with a short name. */ part: boolean; /** Only later, unlike the paper it stands with. */ waits: boolean; first: boolean; acts: PaperActs }) {
   const t = useT(papers);
   const f = useFmt();
   const name = useItemName();
@@ -179,6 +180,7 @@ function Line({ i, part, first, acts }: { i: Item; /** Stands under its paper wi
         {broken && (i.reason ? <span className="doc-state bad ap-why"><Icon name="warning-circle/fill" size={18} />{i.reason}</span> : <DocState state={i.state} />)}
         {wanted && note && <span className="row-sub ap-hint">{note}</span>}
         {wanted && i.usual && <span className="row-sub">{t('usual')}</span>}
+        {wanted && waits && <DocState state="missing" later />}
         {i.ends && !broken && <span className="doc-state warn"><Icon name="warning/fill" size={18} />{t('ends_early', { day: f.day(i.ends) })}</span>}
       </span>
       {wanted

@@ -1,8 +1,8 @@
 // The sheets of the settings: a new name, a password, deleting the account.
 import { useState } from 'react';
 import { isFinal } from '../../shared/status';
-import type { AppRow } from '../../shared/types';
-import { api, ApiError, SIGNED_OUT } from '../api';
+import type { AppRow, AuthState } from '../../shared/types';
+import { api, ApiError, SIGNED_OUT, unsure } from '../api';
 import { useApp, useErrorText, useMe, useT } from '../context';
 import { forgetShared, useAction, useGet } from '../data';
 import { errors } from '../i18n/errors';
@@ -54,8 +54,12 @@ export function PasswordSheet({ onClose }: { onClose: () => void }) {
   const send = () => {
     setLooked(true);
     if (password.length < 8 || (me.has_password && !current)) return;
-    void run(async () => {
-      await api('POST', '/auth/me', { password, ...(me.has_password && { current }) });
+    void run(async (tried) => {
+      await api('POST', '/auth/me', { password, ...(me.has_password && { current }) }).catch((e) => {
+        // Sent once more because no answer came: the first time had arrived after all, and the new one holds already.
+        if (!tried || !(e instanceof ApiError) || e.code !== 'bad_current') throw e;
+        return api('POST', '/auth/me', { password, current: password }).catch(() => { throw e; });
+      });
       await reload();
       toast(t(me.has_password ? 'password_changed' : 'password_ready'));
       onClose();
@@ -88,8 +92,11 @@ export function DeleteSheet({ onClose }: { onClose: () => void }) {
   const send = () => {
     setLooked(true);
     if (!typed) return;
-    void run(async () => {
-      await api('POST', '/auth/delete', me.has_password ? { password: typed } : { confirm: typed.trim() });
+    void run(async (tried) => {
+      await api('POST', '/auth/delete', me.has_password ? { password: typed } : { confirm: typed.trim() }).catch(async (e) => {
+        // Perhaps only the answer did not come: then nobody is signed in here any more.
+        if (!(tried || unsure(e)) || (await api<AuthState>('GET', '/auth/state')).user) throw e;
+      });
       // Its sign-in went with it. The page changes before this device is tidied up, or the sign-in page would open in between.
       window.dispatchEvent(new CustomEvent(SIGNED_OUT, { detail: 'gone' }));
       await go('/', { replace: true });

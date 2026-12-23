@@ -18,6 +18,7 @@ export const common = dict({
   messages: ['Xabarlar', 'Сообщения', 'Messages'],
   notifications: ['Bildirishnomalar', 'Уведомления', 'Notifications'],
   settings: ['Sozlamalar', 'Настройки', 'Settings'],
+  office: ['Ofis sozlamalari', 'Настройки офиса', 'Office settings'],
   queue: ['Navbat', 'Очередь', 'Queue'],
   students: ['Talabalar', 'Студенты', 'Students'],
   catalog: ['Katalog', 'Каталог', 'Catalog'],

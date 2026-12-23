@@ -373,6 +373,8 @@ export default {
     const { id: sent } = await t.application(s, { sent: true });
     await s.open('/docs');
     const a = await t.member('admin');
+    // The narrowest computer: a table has the least room there.
+    if (!t.phone) await a.page.setViewportSize({ width: 1024, height: 768 });
     for (const page of ['/staff/students', `/staff/queue/${sent}`]) await a.open(page);
     for (const page of ['/staff/requests', '/notifications', '/staff/messages', `/staff/messages?student=${await idOf(s)}`, await pageOf(s)]) {
       await a.open(page);

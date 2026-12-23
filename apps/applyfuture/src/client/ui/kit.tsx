@@ -451,6 +451,7 @@ export function Pager({ page, more, at, onTurn }: { page: number; more: boolean;
   );
 }
 export function Tabs<K extends string>({ tabs, value, onChange, label }: { tabs: { key: K; label: ReactNode; count?: number }[]; value: K; onChange: (k: K) => void; label: string }) {
+  const { num } = useFmt();
   const bar = useRef<HTMLDivElement>(null);
   const counted = tabs.some((x) => x.count !== undefined);
   // They may be wider than a phone: the chosen one is moved into sight, also after a reload, and again once the numbers have come.
@@ -472,7 +473,7 @@ export function Tabs<K extends string>({ tabs, value, onChange, label }: { tabs:
   return (
     <div ref={bar} className="tabs" role="tablist" aria-label={label} onKeyDown={onKeyDown}>
       {tabs.map((x) => (
-        <button key={x.key} type="button" role="tab" tabIndex={x.key === value ? 0 : -1} aria-selected={x.key === value} onClick={() => onChange(x.key)}>{x.label}{x.count !== undefined && <small>{x.count}</small>}</button>
+        <button key={x.key} type="button" role="tab" tabIndex={x.key === value ? 0 : -1} aria-selected={x.key === value} onClick={() => onChange(x.key)}>{x.label}{x.count !== undefined && <small>{num(x.count)}</small>}</button>
       ))}
     </div>
   );

@@ -32,6 +32,8 @@ describe('texts in three languages', () => {
     expect(translator('uz', t)('left', { n: 3 })).toBe('3 kun bo‘sh');
     expect([1, 2, 5, 11, 21, 22].map((n) => fill(t.left[1], { n }, 'ru'))).toEqual(['1 день', '2 дня', '5 дней', '11 дней', '21 день', '22 дня']);
     expect([1, 2].map((n) => fill(t.left[2], { n }, 'en'))).toEqual(['1 day', '2 days']);
+    // Large counts read as in the tables beside them.
+    expect([fill(t.left[1], { n: 2520 }, 'ru'), fill(t.left[2], { n: 2520 }, 'en')]).toEqual(['2\u00a0520 дней', '2,520 days']);
   });
   it('the steps at Cloudflare name the app as it is called there', () => {
     const name = /"name": "([\w-]+)"/.exec(readFileSync(new URL('../wrangler.jsonc', import.meta.url), 'utf8'))![1];

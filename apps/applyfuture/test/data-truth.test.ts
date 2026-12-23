@@ -302,6 +302,25 @@ describe('confirming', () => {
     await reload();
   });
 
+  it('a page that has moved keeps its facts, and each is compared with it again', async () => {
+    const f = of('required_documents');
+    const page = () => d.sources.find((x) => x.id === f.source_id)!;
+    const goes = (more: object) => staff('PATCH', `/data/sources/${f.source_id}`, { was: page(), url: 'https://confirming.example/moved', ...more });
+    expect(f.state).toBe('confirmed');
+    for (const more of [{}, { moved: true, kind: 'portal' }]) expect(await goes(more)).toMatchObject({ status: 409, body: { error: 'source_in_use' } });
+    const others = facts.filter((x) => x.source_id !== f.source_id).map((x) => [x.table, x.id, x.state]);
+    expect(await goes({ moved: true })).toMatchObject({ status: 200 });
+    await reload();
+    expect(page()).toMatchObject({ url: 'https://confirming.example/moved', opened_at: null });
+    expect(of('required_documents')).toMatchObject({ id: f.id, state: 'outdated', checked_at: f.checked_at });
+    expect(facts.filter((x) => x.source_id !== f.source_id).map((x) => [x.table, x.id, x.state])).toEqual(others);
+    expect(await why(staff, of('required_documents'))).toBe('not_opened');
+    await looks(staff, page().id);
+    expect(await confirm(staff, [of('required_documents')])).toEqual({ done: 1, refused: [] });
+    await reload();
+    expect(of('required_documents')).toMatchObject({ state: 'confirmed', checked_at: TODAY });
+  });
+
   it('is written down: who, when, from which page, what stood there before and what stands there now', async () => {
     const f = of('language_routes');
     await looks(staff, guide());

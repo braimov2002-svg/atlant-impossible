@@ -108,6 +108,7 @@ export default {
     await says(p, PRICE, '3,200,000 KRW a semester');
     await says(p, PRICE, /^Confirmed on/);
     await press(p, 'Application fee', 'The page does not say');
+    await answers(p, 'The page does not say');
     await says(p, 'Application fee', /^The page does not say, checked on/);
     await p.page.getByRole('checkbox', { name: 'Tick all' }).check();
     await p.press(/^Confirm \d+ ticked$/);

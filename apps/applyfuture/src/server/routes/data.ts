@@ -3,7 +3,7 @@
 // hiding and deleting an institution, and everything about countries, is for the admin.
 import { Hono } from 'hono';
 import { tashkentToday } from '../../shared/dates';
-import { cleanFact, cleanInstitution, cleanSource, columnsOf, INSTITUTION_FIELDS, lacksProof, spec, TABLES, toColumns, type FactRow, type FactTable, type Raw } from '../../shared/facts';
+import { cleanFact, cleanInstitution, cleanSource, columnsOf, FACT_TABLES, INSTITUTION_FIELDS, lacksProof, spec, TABLES, toColumns, type FactRow, type FactTable, type Raw } from '../../shared/facts';
 import { CITIZENSHIPS, CURRENCIES, type Text3 } from '../../shared/names';
 import { REPORT_PARTS, type DataCountry, type DataDesk, type DataGroup, type DataLine, type DataReport, type FactRef, type FactsDone } from '../../shared/types';
 import { refreshDrafts } from '../apps';
@@ -367,17 +367,18 @@ app.post('/sources', async (c) => {
 app.patch('/sources/:id', async (c) => {
   const db = c.env.DB;
   const s = await needSource(c, paramId(c));
-  const { was, ...b } = await body(c);
+  const { was, moved, ...b } = await body(c);
   if (!was || typeof was !== 'object') bad('required:was');
   if ((['url', 'title', 'kind', 'language'] as const).some((k) => ((was as Raw)[k] ?? null) !== s[k])) bad('changed', 409);
   const row = sourceRow({ ...s, ...b });
   const other = row.url !== s.url || row.kind !== s.kind;
-  // What was confirmed was compared with that very page: another page is another source.
+  // What was confirmed was compared with that very page: another page is another source. The same page at a new address stays one, and is compared again.
+  const again = moved === true && row.kind === s.kind;
   const used = `EXISTS (SELECT 1 FROM ${s.institution_id ? FACTS : `(SELECT source_id, state FROM country_visa_rules)`} f WHERE f.source_id = ? AND f.state <> 'draft')`;
-  if (other && (await first(db, `SELECT 1 WHERE ${used}`, s.id))) bad('source_in_use', 409);
+  if (other && !again && (await first(db, `SELECT 1 WHERE ${used}`, s.id))) bad('source_in_use', 409);
   await together(c, [
     stopWhen(db, 'NOT EXISTS (SELECT 1 FROM sources WHERE id = ? AND url = ? AND title = ? AND kind = ? AND language IS ?)', s.id, s.url, s.title, s.kind, s.language),
-    ...(other ? [stopWhen(db, used, s.id)] : []),
+    ...(!other ? [] : !again ? [stopWhen(db, used, s.id)] : FACT_TABLES.map((t) => stmt(db, `UPDATE ${t} SET state = 'outdated' WHERE source_id = ? AND state IN ('confirmed', 'unknown')`, s.id))),
     stmt(db, 'UPDATE sources SET url = ?, title = ?, kind = ?, language = ? WHERE id = ?', row.url, row.title, row.kind, row.language, s.id),
     ...logLines(c, [{ action: 'edit', table: 'sources', row_id: s.id, source: s.id, institution: s.institution_id, country: s.country, before: { url: s.url, title: s.title, kind: s.kind }, after: { url: row.url, title: row.title, kind: row.kind } }]),
     // Students read its title, of a country's page in the head of the catalog.

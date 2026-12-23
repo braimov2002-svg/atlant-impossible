@@ -3,7 +3,7 @@ import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type R
 import { cleanFact, type FactRow, type FactTable } from '../../../../shared/facts';
 import type { DataFact, DataSource } from '../../../../shared/types';
 import { useMe } from '../../../context';
-import { Menu } from '../../../ui/float';
+import { confirm as ask, Menu } from '../../../ui/float';
 import { Btn, Icon, Mark } from '../../../ui/kit';
 import { isOpened, keyOf, useDesk, type Desk } from './desk';
 import { SourceBar } from './source';
@@ -123,9 +123,11 @@ export function FactCard({ facts, quiet, mixed = true, tick, current, onFocus, o
     onDone?.();
     void desk.confirm(facts);
   };
-  const unsaid = () => {
+  const unsaid = async () => {
     if (!silent || busy) return;
     if (blocked) return setNudged(true);
+    // Whatever is written down there goes with it: that takes more than one press.
+    if (x.row.said !== false && !(await ask({ title: t('unsaid_ask', { x: name }), text: t('unsaid_text'), yes: t('unsaid') }))) return;
     hold();
     onDone?.();
     void desk.unsaid(facts);

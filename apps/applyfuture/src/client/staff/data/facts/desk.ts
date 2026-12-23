@@ -8,7 +8,7 @@ import { api, ApiError } from '../../../api';
 import { useErrorText } from '../../../context';
 import { invalidate, put, stillHere, useGet } from '../../../data';
 import { confirm as ask, toast } from '../../../ui/float';
-import { IDENTITY, useWords, type Around, type Refusal, type RowWords } from './words';
+import { IDENTITY, isOver, useWords, type Around, type Refusal, type RowWords } from './words';
 
 export type Place = DataInstitution | DataCountryDetail;
 const isInstitution = (x: Place): x is DataInstitution => 'place' in x;
@@ -185,7 +185,10 @@ export function useDeskOf(of: Place): Desk {
     if (Object.values(wrong).some((x) => x.why === 'gone')) toast(words.refusal('gone'), { tone: 'warn' });
     return mine.filter((x) => !wrong[keyOf(x)]);
   }
-  const tell = (text: string, facts: DataFact[]) => setSaid(`${text}: ${facts.map((x) => words.line(x.table, x.row, known.around)).join('; ')}`);
+  const tell = (text: string, facts: DataFact[]) => {
+    const lines = [...new Set(facts.map((x) => words.line(x.table, x.row, known.around)))];
+    setSaid(lines.length > 3 ? '' : `${text}: ${lines.join('; ')}`); // of many the toast says how many
+  };
 
   async function send(to: '/data/confirm' | '/data/outdate', refs: FactRef[]) {
     const refused: FactsDone['refused'] = [];
@@ -312,6 +315,7 @@ export function useDeskOf(of: Place): Desk {
       if (!s) return 'no_source';
       const lacks = lacksProof(x.table, s.kind);
       if (lacks) return lacks;
+      if (x.state !== 'draft' && isOver(x)) return 'over';
       if (cleanFact(x.table, x.row).problems.length) return 'wrong';
       return isOpened(s) ? null : 'not_opened';
     },

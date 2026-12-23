@@ -3,7 +3,7 @@
 import { useRef, useState } from 'react';
 import { cleanSource, SOURCE_FIELDS } from '../../../../shared/facts';
 import type { TeachLang } from '../../../../shared/names';
-import type { DataSource } from '../../../../shared/types';
+import type { DataFact, DataSource } from '../../../../shared/types';
 import { useErrorText } from '../../../context';
 import { useAction } from '../../../data';
 import { api, ApiError } from '../../../api';
@@ -107,7 +107,9 @@ export function useSourceFields(first: NewSource = EMPTY) {
   };
 }
 export type SourceState = ReturnType<typeof useSourceFields>;
-export function SourceFields({ state: { value, problems, set }, fixed }: { state: SourceState; /** Confirmed facts were compared with this very page: another address is another page. */ fixed?: boolean }) {
+export function SourceFields({ state: { value, problems, set }, held = [] }: { state: SourceState; /** Facts that were compared with this very page: another address is another page, unless it has moved. */ held?: DataFact[] }) {
+  const [moved, setMoved] = useState(false);
+  const fixed = held.length > 0;
   const { words: { t, f, field, hint, problem } } = useDesk();
   const whose = useWhose();
   const wrong = (k: string) => {
@@ -116,7 +118,8 @@ export function SourceFields({ state: { value, problems, set }, fixed }: { state
   };
   return (
     <>
-      <Input label={field('sources', 'url')} hint={fixed ? t('h_url_fixed') : undefined} disabled={fixed} error={wrong('url')} type="url" inputMode="url" autoComplete="off" value={value.url} onChange={(url) => set({ url })} placeholder="https://" data-first={!fixed || undefined} />
+      <Input key={String(moved)} autoFocus={moved} label={field('sources', 'url')} hint={!fixed ? undefined : !moved ? t('h_url_fixed') : `${t('h_url_moved', { n: held.length })}${held.some((x) => x.table === 'accreditations') ? ` ${t('h_url_moved_gone')}` : ''}`} disabled={fixed && !moved} error={wrong('url')} type="url" inputMode="url" autoComplete="off" value={value.url} onChange={(url) => set({ url })} placeholder="https://" data-first={!fixed || undefined} />
+      {fixed && !moved && <div><Btn kind="line" size="s" onClick={() => setMoved(true)}>{t('page_moved')}</Btn></div>}
       <Input label={field('sources', 'title')} hint={hint('sources', 'title')} error={wrong('title')} autoComplete="off" value={value.title} onChange={(title) => set({ title })} data-first={fixed} />
       <Choice label={field('sources', 'kind')} hint={value.kind === 'other' ? t('h_other') : undefined} error={wrong('kind')} options={KINDS.map((v) => ({ value: v, label: whose(v), disabled: fixed && v !== value.kind }))} value={value.kind} onChange={(kind) => set({ kind })} />
       <Select
@@ -137,19 +140,20 @@ export function SourceSheet({ source, onClose }: { source?: DataSource; onClose:
   const free = useUnsaved(state.dirty);
   const leave = async () => (await free()) && onClose();
   const used = source ? facts.filter((x) => x.source_id === source.id) : [];
+  const held = used.filter((x) => x.state !== 'draft');
   const save = () =>
     run(async () => {
       const page = state.check();
       if (!page) return void requestAnimationFrame(() => stopAtWrong(body.current!));
       try {
         if (source) {
-          await api('PATCH', `/data/sources/${source.id}`, { was: source, ...page });
+          await api('PATCH', `/data/sources/${source.id}`, { was: source, ...page, moved: held.length > 0 });
           await renew();
         } else await addSource(page);
       } catch (e) {
         if (state.take(e)) return;
         // Somebody has corrected it meanwhile: the list behind this sheet shows how it is now.
-        if (e instanceof ApiError && e.code === 'changed') await renew();
+        if (e instanceof ApiError && (e.code === 'changed' || e.code === 'source_in_use')) await renew();
         throw e;
       }
       toast(t('saved'), { tone: 'ok' });
@@ -175,7 +179,7 @@ export function SourceSheet({ source, onClose }: { source?: DataSource; onClose:
         </>
       }
     >
-      <div className="stack g20" ref={body}><SourceFields state={state} fixed={used.some((x) => x.state !== 'draft')} /><ErrorLine error={error} /></div>
+      <div className="stack g20" ref={body}><SourceFields state={state} held={held} /><ErrorLine error={error} /></div>
     </Sheet>
   );
 }

@@ -53,7 +53,7 @@ export interface Standing {
 }
 /** Tables with fields of ours that are no facts: they stand in the log and have forms too. */
 export type AnyTable = FactTable | 'institutions' | 'sources' | 'countries';
-export type Refusal = FactsDone['refused'][number]['why'] | 'no_source';
+export type Refusal = FactsDone['refused'][number]['why'] | 'no_source' | 'over';
 /** From then on a fact waits among those that grow old; a start that had no days yet is looked at again sooner (server/catalog.ts). */
 const OLD_MONTHS = 5;
 const NO_DAYS_MONTHS = 1;
@@ -80,6 +80,8 @@ const endOf = (x: Dated, today: string) => {
   const last = x.table === 'accreditations' && x.state === 'confirmed' ? (x.row?.valid_until as string | null | undefined) : null;
   return last && last < addMonths(today, 1) ? last : null;
 };
+/** What it was said for has begun: no page can say again that it still holds. */
+export const isOver = ({ row }: Pick<DataFact, 'row'>, today = tashkentToday()) => !!row.term && (row.term as string) < today.slice(0, 7);
 export const isOld = (x: Dated, today = tashkentToday()) =>
   x.state === 'outdated' || (x.state !== 'draft' && !!x.checked_at && addMonths(x.checked_at, hasNoDays(x) ? NO_DAYS_MONTHS : OLD_MONTHS) < today) || !!endOf(x, today);
 
@@ -292,14 +294,13 @@ export function makeWords(lang: Lang) {
   function standing(x: Dated & Pick<DataFact, 'row' | 'checked_by' | 'replaces_id'>, today = tashkentToday()): Standing {
     const day = x.checked_at ? f.day(x.checked_at) : '';
     const by = (one: 'on_day' | 'checked') => (!day ? '' : x.checked_by ? t(`${one}_by`, { day, name: x.checked_by }) : t(one, { day }));
-    const { term } = x.row;
     switch (x.state) {
       case 'draft':
         return x.replaces_id
           ? { text: t('s_change'), detail: t('s_change_text'), tone: 'warn', icon: 'pencil-simple' }
           : { text: t(x.row.said === false ? 's_unsaid_draft' : 's_draft'), detail: t('s_draft_text'), tone: 'warn', icon: 'pencil-simple' };
       case 'outdated': {
-        const why = term && (term as string) < today.slice(0, 7) ? t('term_over', { term: f.term(term as string) }) : day && isOld({ state: 'confirmed', checked_at: x.checked_at }, today) ? t('compared', { day }) : t('marked_old');
+        const why = isOver(x, today) ? t('term_over', { term: f.term(x.row.term as string) }) : day && isOld({ state: 'confirmed', checked_at: x.checked_at }, today) ? t('compared', { day }) : t('marked_old');
         return { text: t('s_outdated'), detail: why, tone: 'bad', icon: 'calendar-x' };
       }
       default: {

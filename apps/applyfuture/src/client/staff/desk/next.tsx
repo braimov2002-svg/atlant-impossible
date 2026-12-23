@@ -2,6 +2,7 @@
 import type { ReactNode, RefObject } from 'react';
 import { blockers } from '../../../shared/checklist';
 import { daysBetween, tashkentToday } from '../../../shared/dates';
+import { senderOf } from '../../../shared/status';
 import type { AppDetail, StudentDetail } from '../../../shared/types';
 import { isOver, msOf, wasSent } from '../../applications/when';
 import { useFmt, useT } from '../../context';
@@ -71,6 +72,14 @@ function useSay({ a, who, open }: Props): Say {
   const last = lastWord(a);
   const said = last && <><p>{[f.moment(last.at), last.by?.name].filter(Boolean).join(', ')}</p>{last.note && <p className="dk-quote">{last.doc && <b>{f.doc(last.doc)}: </b>}{last.note}</p>}</>;
 
+  const own = senderOf(a.university.submit) === 'student';
+  // Checked by us, and the rest is the student's: they submit it and write down here what the university answers.
+  if (own && a.turn !== 'nobody' && (a.status === 'preparing' || !isOurs(a))) {
+    const answer = a.turn === 'university' && a.expected_on && t(a.expected_on < today ? 'n_ask_text' : 'n_wait_by', { day: f.day(a.expected_on), left: f.until(a.expected_on) });
+    const day = a.status === 'preparing' ? by(a.close_on, 'stu') : a.status === 'accepted' ? a.offer_until && by(a.offer_until, 'rep') : answer;
+    return { title: f.status(a.status), text: <>{said}{day && <p>{day}</p>}<p>{t('n_own')}</p></>, btns: write() };
+  }
+
   // Read in a minute, and it may change everything; only our own work with its day goes first.
   const letter = !isOurs(a) && a.letters.find((l) => !l.handled);
   if (letter) {
@@ -106,8 +115,8 @@ function useSay({ a, who, open }: Props): Say {
       }
       const lacks = blockers(a.items);
       if (lacks.length) return { act: true, title: t('n_lacks', { n: lacks.length }), text: <><p>{lacks.map(name).join(', ')}</p><p>{by(a.due?.on, 'due')}</p></>, btns: step('fix', t('n_lacks_btn')) };
-      const text = <><p>{t('n_right_text')}</p><p>{by(a.due?.on, 'due')}</p></>;
-      return { act: true, title: t('n_right'), text, btns: step('preparing', t('n_right_btn')) };
+      const text = <><p>{t(own ? 'n_right_own' : 'n_right_text')}</p><p>{by(a.due?.on, 'due')}</p></>;
+      return { act: true, title: t('n_right'), text, btns: step('preparing', t(own ? 'n_right_own_btn' : 'n_right_btn')) };
     }
     case 'preparing': {
       const { method, apply_url, intakes } = a.full_program;
@@ -133,10 +142,9 @@ function useSay({ a, who, open }: Props): Say {
         };
       }
       const late = !!a.expected_on && a.expected_on < today;
-      const site = a.portal?.url || a.website;
       return {
         act: late, title: t(late ? 'n_ask' : a.status === 'waitlist' ? 'n_waitlist' : 'n_wait'), text: <p>{a.expected_on ? t(late ? 'n_ask_text' : 'n_wait_by', { day: f.day(a.expected_on), left: f.until(a.expected_on) }) : t('n_wait_none')}</p>,
-        btns: <>{answer()}<Btn kind="line" icon="arrow-up-right" href={site}>{t(a.portal?.url ? 'open_portal' : 'open_site')}</Btn></>,
+        btns: <>{answer()}<Btn kind="line" icon="arrow-up-right" href={a.website}>{t('open_site')}</Btn></>,
       };
     }
     case 'interview': {

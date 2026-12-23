@@ -2,8 +2,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { tashkentToday } from '../../../shared/dates';
 import { DOC_TYPES, type DocType } from '../../../shared/names';
-import { noticeText } from '../../../shared/notify';
-import { canMove } from '../../../shared/status';
+import { noticeText, ownParams } from '../../../shared/notify';
+import { canMove, senderOf } from '../../../shared/status';
 import type { AppDetail, Letter, StatusChange, StudentDetail } from '../../../shared/types';
 import { api, ApiError } from '../../api';
 import { msOf, wasSent } from '../../applications/when';
@@ -13,11 +13,11 @@ import { desk } from '../../i18n/desk';
 import { Sheet, toast } from '../../ui/float';
 import { Banner, Btn, Choice, ErrorLine, Icon, IconBtn, Input, Select, TextArea, Tick } from '../../ui/kit';
 import type { Step } from './choose';
-import { changesOf, Fields, isUrl, known, Told, useForm, usePast, useTheirClock, type FieldKey, type Form } from './form';
+import { changesOf, Fields, known, Told, useForm, usePast, useTheirClock, type FieldKey, type Form } from './form';
 import { Sender, strange } from './letters';
 
 const FIELDS: Partial<Record<Step, FieldKey[]>> = {
-  sent: ['number', 'portal_url', 'portal_login', 'portal_password', 'expected_on'], mailed: ['courier', 'tracking'], review: ['expected_on'], waitlist: ['expected_on'],
+  sent: ['number', 'expected_on'], mailed: ['courier', 'tracking'], review: ['expected_on'], waitlist: ['expected_on'],
   interview: ['interview_at', 'interview_place'], accepted: ['offer_until'],
 };
 interface Ask { type: DocType | ''; note: string }
@@ -65,11 +65,9 @@ export function StepSheet({ a, who, to, letter, onClose }: { a: AppDetail; who: 
   const mustNote = odd || to === 'rejected' || (isFix && !asks.length);
   const shown = told || open === 'student';
   const byMail = letter?.source === 'mail';
-  const url = form.portal_url.trim();
   const past = usePast()(form, first);
   const bad = {
     ...past,
-    portal_url: names.includes('portal_url') && !!url && !isUrl(url) && t('need_url'),
     interview_at: names.includes('interview_at') && !form.interview_at ? t('need_moment') : past.interview_at,
   };
   const noNote = mustNote && !words && t(isFix ? 'need_fix' : to === 'rejected' ? 'need_reason' : 'need_why');
@@ -103,6 +101,8 @@ export function StepSheet({ a, who, to, letter, onClose }: { a: AppDetail; who: 
     return <Sheet title={t(`t_${to}`)} onClose={onClose} foot={<Btn onClick={onClose}>{t('close')}</Btn>}><Banner tone="ok" title={t('done_already')}>{t('done_already_text', { status: f.status(to) })}</Banner></Sheet>;
   }
   const lang = who?.lang ?? 'uz';
+  /** Checked, and theirs to submit. */
+  const handed = to === 'preparing' && senderOf(a.university.submit) === 'student';
   const theirs = useTheirClock()(a, form.interview_at);
   /** The day the university's page names for its answers. */
   const result = a.full_program.intakes.find((i) => i.term === a.term)?.result;
@@ -110,13 +110,13 @@ export function StepSheet({ a, who, to, letter, onClose }: { a: AppDetail; who: 
   const until = to === 'accepted' ? form.offer_until : to === 'sent' ? form.expected_on : '';
   return (
     <Sheet
-      title={t(`t_${to}`)} onClose={() => void close()}
+      title={t(handed ? 'n_right_own_btn' : `t_${to}`)} onClose={() => void close()}
       foot={<><Btn kind="line" onClick={() => void close()}>{t(to === 'withdrawn' ? 'withdraw_no' : 'cancel')}</Btn><Btn type="submit" form={id} busy={busy} kind={to === 'withdrawn' ? 'danger' : 'main'}>{t(to === 'withdrawn' ? 'withdraw_yes' : isFix ? 'fix_yes' : 'step_yes')}</Btn></>}
     >
       <form id={id} className="stack g20" noValidate onSubmit={(e) => { e.preventDefault(); save(); }}>
         {moved && <div ref={news}><Banner tone="warn" title={t('moved', { status: f.status(a.status) })}>{t('moved_text')}</Banner></div>}
         {odd && <Banner tone="warn" title={t('odd')}>{t('odd_text', { from: f.status(a.status), to: f.status(to) })}</Banner>}
-        <p>{t(to === a.status ? 's_fix_more' : `s_${to}`)}{to === 'withdrawn' && wasSent(a) && ` ${t('s_withdrawn_uni')}`}</p>
+        <p>{t(to === a.status ? 's_fix_more' : handed ? 'n_right_own' : `s_${to}`)}{to === 'withdrawn' && wasSent(a) && ` ${t('s_withdrawn_uni')}`}</p>
         {byMail && (
           <div className="dk-sure">
             <Sender a={a} letter={letter} />
@@ -126,12 +126,12 @@ export function StepSheet({ a, who, to, letter, onClose }: { a: AppDetail; who: 
         )}
         <Fields
           names={names} form={form} set={setForm} bad={early ? bad : undefined}
-          hint={{ portal_url: t('h_portal'), expected_on: t(result && form.expected_on === result ? 'h_result' : 'h_expected'), portal_password: t('h_password'), offer_until: t('h_offer'), interview_at: theirs, interview_place: t('h_place') }}
+          hint={{ expected_on: t(result && form.expected_on === result ? 'h_result' : 'h_expected'), offer_until: t('h_offer'), interview_at: theirs, interview_place: t('h_place') }}
         />
         <TextArea label={t(isFix ? 'l_fix' : to === 'rejected' ? 'l_reason' : odd ? 'l_why' : 'l_note')} optional={!mustNote} error={(early && noNote) || undefined} value={note} onChange={setNote} maxLength={2000} rows={3} />
         {isFix && <Asks list={asks} set={setAsks} bad={early ? badAsk : undefined} />}
         {!told && words && <Choice label={t('who_sees')} options={[{ value: 'staff', label: t('see_staff') }, { value: 'student', label: t('see_student') }]} value={open} onChange={setOpen} />}
-        <Told lang={lang} {...noticeText('status', { uni: a.university.name, status: to, note: shown ? words.slice(0, 600) : '', at: to === 'interview' ? form.interview_at : '', date: until >= tashkentToday() ? until : '' }, lang)} />
+        <Told lang={lang} {...noticeText('status', { uni: a.university.name, status: to, ...ownParams(a.university.submit, a.program.method, to, wasSent(a) ? null : { on: a.close_on, sure: a.close_sure }), note: shown ? words.slice(0, 600) : '', at: to === 'interview' ? form.interview_at : '', ...(until >= tashkentToday() && { date: until }) }, lang)} />
         <ErrorLine error={error} />
       </form>
     </Sheet>

@@ -43,7 +43,7 @@ export function Panel({ a, heading, line, title, text, quiet, className = '', co
         <ul className="ap-strip">
           <li><b>{t(a.shut === 'closed' && !a.intakes.length ? 'w_closed' : `turn_${turnOf(a)}`)}</b><span>{f.status(a.status)}</span></li>
           {when && <li><b>{when.left || when.short}</b>{when.left && <span>{when.short}</span>}</li>}
-          {a.portal?.number && <li><b className="ap-number"><span className="tab-num">{a.portal.number}</span><CopyBtn text={a.portal.number} label={`${t('app_number')}: ${t('copy')}`} /></b><span>{t('app_number')}</span></li>}
+          {a.number && <li><b className="ap-number"><span className="tab-num">{a.number}</span><CopyBtn text={a.number} label={`${t('app_number')}: ${t('copy')}`} /></b><span>{t('app_number')}</span></li>}
         </ul>
       </div>
       {cover}

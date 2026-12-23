@@ -24,11 +24,11 @@ beforeEach(async () => {
   for (const t of ['letters', 'files', 'events', 'notifications', 'access_log']) await env.DB.prepare(`DELETE FROM ${t}`).run();
 });
 
-/** An application already with us and kept by `keeper`. */
-async function addApp(user: number, uni: string) {
+/** An application we have handed to a partner, kept by `keeper`; or one the student has made there themselves. */
+async function addApp(user: number, uni: string, submit = 'cabinet') {
   const id = await addUniversity({ slug: uni.split(' ')[0].toLowerCase(), name: uni });
   const res = await env.DB.prepare(`INSERT INTO applications (user_id, university_id, program_code, status, staff_id, uni, program) VALUES (?, ?, 'x', 'sent', ?, ?, '{}')`)
-    .bind(user, id, keeper.id, JSON.stringify({ name: uni })).run();
+    .bind(user, id, keeper.id, JSON.stringify({ name: uni, submit })).run();
   return res.meta.last_row_id;
 }
 const arrived = (over: Partial<NewLetter> = {}) =>
@@ -114,6 +114,16 @@ describe('a letter our staff write down', () => {
 });
 
 describe('the lists', () => {
+  it('what a university writes about an application the student has made there themselves waits for nobody of us', async () => {
+    const own = await addApp(student.id, 'Hanyang University', 'portal');
+    const id = await arrived({ applicationId: own });
+    const list = async (p: Someone) => (await p.c('GET', '/letters')).body.letters.map((l: { id: number }) => l.id);
+    expect([await list(student), await list(keeper), await list(admin)]).toEqual([[id], [], []]);
+    // It is there for whoever wants to help.
+    expect((await keeper.c('GET', `/applications/${own}`)).body.letters).toMatchObject([{ id, handled: false }]);
+    await env.DB.prepare('DELETE FROM applications WHERE id = ?').bind(own).run();
+  });
+
   it('students see all their own, staff the ones nobody has dealt with, each only what is theirs', async () => {
     const [a, b] = [await arrived({ suggested: 'accepted' }), await arrived({ applicationId: null, subject: 'Hello' })];
     const c = await arrived({ studentId: stranger.id, applicationId: foreign });

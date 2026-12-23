@@ -3,7 +3,7 @@ import type { AppDetail } from '../../shared/types';
 import { ApiError } from '../api';
 import type { PageProps } from '../app';
 import { Answer, saidOf } from '../applications/answer';
-import { About, cardOf, Mail, Portal, Post } from '../applications/facts';
+import { About, cardOf, Mail, Post } from '../applications/facts';
 import { Fields } from '../applications/fields';
 import { Prepare } from '../applications/interview';
 import { Afterwards, Others } from '../applications/others';
@@ -130,7 +130,6 @@ function One({ a, reload }: { a: AppDetail; reload: () => Promise<void> }) {
       {(a.status === 'rejected' || a.status === 'waitlist' || a.shut === 'gone' || (a.shut === 'closed' && !a.intakes.length)) && <Others />}
       {!wide && way}
       <Mail a={a} />
-      <Portal a={a} />
       {a.status !== 'mailed' && <Post a={a} />}
       {!wide && about}
       {!open && <SentPapers a={a} acts={acts} />}

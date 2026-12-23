@@ -115,7 +115,7 @@ export function Next({ step, s, wants, thread, today, onAsk, onTalk }: {
           {a ? t('calm_other', { uni: a.university.name, name: a.staff!.name })
             : wants.length ? t('calm_asked', { when: f.ago(thread!.last.at) })
             : at.length ? t('calm_uni', { uni: at.map((x) => x.university.name).join(', ') })
-            : t(!s.apps.length ? 'calm_none' : s.apps.some((x) => x.status === 'draft') ? 'calm_draft' : 'calm_done')}
+            : t(!s.apps.length ? 'calm_none' : s.apps.some((x) => x.status === 'draft') ? 'calm_draft' : s.apps.some((x) => x.turn === 'student') ? 'calm_turn' : 'calm_done')}
         </span>
       </p>
     </div>

@@ -1,11 +1,11 @@
 // What this application is about, how to follow it at the university, and what came from there.
-import { useId, useState, type ReactNode } from 'react';
+import { useId, useState } from 'react';
 import type { Fee } from '../../shared/catalog';
 import { inUsd, yearlyUsd } from '../../shared/rounds';
 import type { AppDetail } from '../../shared/types';
 import { api } from '../api';
 import { useFmt, useT } from '../context';
-import { invalidate, useAction } from '../data';
+import { invalidate } from '../data';
 import { applications } from '../i18n/applications';
 import { useHead } from '../matches';
 import { Link } from '../router';
@@ -13,7 +13,7 @@ import { useSay } from '../say';
 import { Origin } from '../ui/checks';
 import { Sheet, toast, useUnsaved } from '../ui/float';
 import { Letters } from '../ui/history';
-import { Btn, Choice, CopyBtn, ErrorLine, Facts, IconBtn, Input, Section, TextArea } from '../ui/kit';
+import { Btn, Choice, CopyBtn, ErrorLine, Facts, Input, Section, TextArea } from '../ui/kit';
 import { useChange } from './change';
 import { wasSent } from './when';
 
@@ -107,34 +107,9 @@ function Edit({ a, onClose }: { a: AppDetail; onClose: () => void }) {
 }
 
 /** What is copied more often than read. A long address is best broken after its @. */
-function Copied({ text, label, className, children }: { text: string; label?: string; className?: string; children?: ReactNode }) {
+function Copied({ text, label, className }: { text: string; label?: string; className?: string }) {
   const at = text.indexOf('@') + 1;
-  return <span className="ap-copy"><span className={className}>{text.slice(0, at)}{at > 0 && <wbr />}{text.slice(at)}</span><CopyBtn text={text} label={label} />{children}</span>;
-}
-
-/** The account at the university's site. The password is asked of the server only when somebody wants to see it. */
-export function Portal({ a }: { a: AppDetail }) {
-  const t = useT(applications);
-  const { busy, error, run } = useAction();
-  const [password, setPassword] = useState('');
-  const { url, login, has_password } = a.portal ?? { url: '', login: '', has_password: false };
-  if (!url && !login && !has_password) return null;
-  const show = () => run(async () => setPassword((await api<{ password: string }>('GET', `/applications/${a.id}/portal`)).password));
-  return (
-    <Section title={t('portal')}>
-      <div className="stack g12">
-        <Facts items={[
-          [t('login'), login && <Copied text={login} label={`${t('login')}: ${t('copy')}`} />],
-          [t('password'), has_password && (password
-            ? <Copied className="ap-secret" text={password} label={`${t('password')}: ${t('copy')}`}><IconBtn icon="eye-slash" label={t('hide')} onClick={() => setPassword('')} /></Copied>
-            : <Btn kind="soft" size="s" icon="eye" busy={busy} aria-label={`${t('password')}: ${t('show')}`} onClick={() => void show()}>{t('show')}</Btn>)],
-        ]} />
-        <ErrorLine error={error} />
-        <p className="muted">{t('portal_text')}</p>
-        {url && <div><Btn kind="line" icon="globe-simple" href={url}>{t('portal_open')}</Btn></div>}
-      </div>
-    </Section>
-  );
+  return <span className="ap-copy"><span className={className}>{text.slice(0, at)}{at > 0 && <wbr />}{text.slice(at)}</span><CopyBtn text={text} label={label} /></span>;
 }
 
 /** Where the originals are. */

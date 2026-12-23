@@ -117,6 +117,7 @@ export const people = dict({
   calm_other: ['{uni} arizasini {name} olib boryapti.', 'Заявку в {uni} ведёт {name}.', '{name} is handling the application to {uni}.'],
   calm_uni: ['Universitet javobini kutyapmiz: {uni}.', 'Ждём ответа университета: {uni}.', 'We are waiting for the university: {uni}.'],
   calm_draft: ['Talaba qoralamani hali yubormagan.', 'Студент ещё не отправил черновик.', 'The student has not sent the draft yet.'],
+  calm_turn: ['Endi navbat talabada.', 'Теперь очередь студента.', "It is the student's turn now."],
   calm_none: ['Talaba hali ariza boshlamagan.', 'Студент ещё не начал ни одной заявки.', 'The student has not started an application yet.'],
   calm_done: ['Hamma arizalari yakunlangan.', 'Все заявки завершены.', 'All applications are finished.'],
 
@@ -353,7 +354,6 @@ export const deeds = dict({
   rejected: ['Natija: talabaga qaytarilgan', 'Результат: возвращён студенту', 'Result: sent back to the student'],
   profile: ['Talabaning sahifasini ochgan', 'Открыта страница студента', 'Opened the page of the student'],
   profile_edit: ["Profilni o'zgartirgan: {what}", 'Изменён профиль: {what}', 'Changed the profile: {what}'],
-  portal: ["Universitet portalining parolini ko'rgan", 'Показан пароль от портала университета', 'Saw the password of the university portal'],
   status: ['Ariza holati:', 'Новый статус заявки:', 'Application moved to:'],
   was: ['Oldin: {from}', 'Было: {from}', 'Before: {from}'],
   take: ["Mas'ul xodim qilib belgilagan: {name}", 'Назначен ответственный: {name}', 'Handed over to {name}'],

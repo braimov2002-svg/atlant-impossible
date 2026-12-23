@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { nextStep } from '../src/shared/next';
 import type { Profile } from '../src/shared/profile';
-import { turnOf, type Status } from '../src/shared/status';
+import { turnOf, type Sender, type Status } from '../src/shared/status';
 import type { AppRow } from '../src/shared/types';
 import { student, TODAY } from './sample';
 
 let id = 0;
-const app = (status: Status, over: Partial<AppRow> = {}) =>
-  ({ id: ++id, status, turn: turnOf(status), close_on: '2027-05-28', send_by: '2027-05-21', offer_until: null, interview_at: null, expected_on: null, docs: { done: 5, total: 5 }, ...over }) as AppRow;
+const app = (status: Status, over: Partial<AppRow> = {}, sender: Sender = 'student') =>
+  ({ id: ++id, status, turn: turnOf(status, sender), close_on: '2027-05-28', send_by: '2027-05-21', offer_until: null, interview_at: null, expected_on: null, docs: { done: 5, total: 5 }, ...over }) as AppRow;
 const next = (apps: AppRow[], percent = 100) => {
   const n = nextStep({ apps, percent, today: TODAY });
   return 'app' in n ? [n.kind, n.app.id] : [n.kind];
@@ -40,6 +40,25 @@ describe('the next step', () => {
     // One in the morning in Tashkent is still the evening before in London.
     const night = app('interview', { interview_at: '2026-12-21 20:00:00' });
     expect(next([night])).toEqual(['interview', night.id]);
+    // Somebody was invited and does not know the day yet: that waits for them all the same, after what has a day.
+    const some = app('interview');
+    expect(next([some])).toEqual(['interview', some.id]);
+    expect(next([some, far])).toEqual(['interview', far.id]);
+    expect(next([some, fix])).toEqual(['fix', fix.id]);
+  });
+  it('what we have checked the student submits, before anything that is not ready yet', () => {
+    const ready = app('preparing', { close_on: '2027-02-10' });
+    const sooner = app('preparing', { close_on: '2027-01-20' });
+    expect(next([app('draft', { send_by: '2026-12-24' }), ready, sooner])).toEqual(['submit', sooner.id]);
+    // Whichever has less time left; a day of the university's own, not one of ours.
+    expect(next([ready, app('fix', { send_by: '2027-02-03', close_on: '2027-02-10' })])[0]).toBe('fix');
+    expect(next([app('fix', { send_by: '2027-02-03', close_on: '2027-02-10' }), sooner])).toEqual(['submit', sooner.id]);
+    expect(next([app('accepted', { offer_until: '2027-03-01' }), ready])[0]).toBe('offer');
+    expect(next([app('preparing', { close_on: null })])[0]).toBe('submit');
+    // Nothing can be handed in any more once the door is shut.
+    expect(next([app('preparing', { close_on: '2026-12-01' })])).toEqual(['choose']);
+    // To a partner we hand it in ourselves.
+    expect(next([app('preparing', {}, 'us')])[0]).toBe('wait');
   });
   it('drafts: the nearest day first; papers first, then the button', () => {
     const near = app('draft', { send_by: '2027-01-05', docs: { done: 2, total: 5 } });

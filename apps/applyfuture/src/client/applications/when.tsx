@@ -50,7 +50,7 @@ export function useWhen() {
         if (wasSent(a)) return { day: null, text: t('d_soon'), short: t('d_soon'), left: '', tone: 'soon' };
         return say(a.send_by, 'd_send_late', { ahead: a.close_sure ? 'until' : 'until_about' });
       case 'submitted': return say(dueOf(a), 'd_check_late', { ahead: 'd_check', short: 'until' });
-      case 'preparing': return say(dueOf(a), 'd_submit_late', { ahead: 'd_submit', short: 'until' });
+      case 'preparing': return mine ? say(a.close_on, 'd_send_late', { ahead: a.close_sure ? 'until' : 'until_about' }) : say(dueOf(a), 'd_submit_late', { ahead: 'd_submit', short: 'until' });
       case 'interview': {
         if (!a.interview_at) return say(null, 'd_interview_was', { none: 'd_interview_none' });
         const at = msOf(a.interview_at);

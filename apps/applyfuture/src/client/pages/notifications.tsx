@@ -18,7 +18,7 @@ interface Answer { notifications: Notice[]; unread: number }
 const PAGE = 50;
 
 const ICONS: Record<Notice['kind'], IconName> = {
-  status: 'paper-plane-tilt', note: 'note-pencil', doc_rejected: 'warning', doc_expiring: 'clock-countdown', deadline: 'clock-countdown', intake: 'calendar-blank',
+  status: 'paper-plane-tilt', note: 'note-pencil', doc_rejected: 'warning', doc_expiring: 'clock-countdown', deadline: 'clock-countdown', submit: 'clock-countdown', intake: 'calendar-blank',
   interview: 'video-camera', offer: 'clock-countdown', unanswered: 'clock-countdown', no_day: 'clock-countdown', letter: 'envelope-simple', message: 'chat-circle-text', request: 'buildings',
   closed: 'calendar-blank', gone: 'x-circle', waiting: 'clock-countdown', password_set: 'warning', new_paper: 'file-text', closing: 'clock-countdown', no_answer: 'clock-countdown', country_open: 'globe-simple', report: 'check-circle',
   new_application: 'tray', fixed: 'check-circle', student_step: 'paper-plane-tilt', new_letter: 'envelope-simple', new_request: 'buildings', overdue: 'warning', mail_refused: 'warning', new_report: 'flag',

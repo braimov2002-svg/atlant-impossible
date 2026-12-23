@@ -40,12 +40,12 @@ async function learner(name = 'Malika Karimova', o: { manager?: number; phone?: 
 }
 const uni = async (name = `University ${++n}`, over = {}) => ({ id: await addUniversity({ slug: `u${++n}`, name, ...over }), name });
 
-/** An application in any state, written straight into the database. */
-async function put(student: number, status: Status, set: Record<string, string | number | null> = {}, at?: { id: number; name: string }) {
+/** An application in any state, written straight into the database: to a partner, or on the student's own way. */
+async function put(student: number, status: Status, set: Record<string, string | number | null> = {}, at?: { id: number; name: string }, submit = 'cabinet') {
   const u = at ?? (await uni());
   const row = {
     user_id: student, university_id: u.id, program_code: 'bachelor-en', term: '2027-09', status, needs: '[]', program: JSON.stringify(program()),
-    uni: JSON.stringify({ id: u.id, slug: `u${u.id}`, name: u.name, name_local: '', country: 'KR', city: 'Seoul' }), ...set,
+    uni: JSON.stringify({ id: u.id, slug: `u${u.id}`, name: u.name, name_local: '', country: 'KR', city: 'Seoul', submit }), ...set,
   };
   const keys = Object.keys(row);
   return (await sql(`INSERT INTO applications (${keys.join()}) VALUES (${keys.map(() => '?').join()})`, ...Object.values(row))).meta.last_row_id;
@@ -55,6 +55,7 @@ async function doc(student: number, type: DocType, set: Record<string, string | 
   const row = { user_id: student, type, file_id: file, ...set };
   return (await sql(`INSERT INTO documents (${Object.keys(row).join()}) VALUES (${Object.keys(row).map(() => '?').join()})`, ...Object.values(row))).meta.last_row_id;
 }
+const own = (student: number, status: Status, set: Record<string, string | number | null> = {}) => put(student, status, set, undefined, 'portal');
 const say = (student: number, body: string, o: { staff?: number; read?: boolean } = {}) =>
   sql(`INSERT INTO messages (student_id, author_id, staff, body, read_at) VALUES (?, ?, ?, ?, ${o.read ? `datetime('now')` : 'NULL'})`, student, o.staff ?? student, o.staff ? 1 : 0, body);
 const letter = (student: number, application: number | null = null) =>
@@ -149,6 +150,33 @@ describe('the queue', () => {
       expect(counts, filter).toEqual({ work: 2, mine: 2, fix: 1, university: 6, done: 4, all: 13 });
     }
     for (const filter of ['', '?filter=nope', '?filter=constructor']) expect((await queue(staff.c, filter)).applications).toHaveLength(2);
+  });
+
+  it('what the student submits themselves is work of ours only until it is checked', async () => {
+    const s = await learner('Malika Karimova', { manager: staff.id });
+    const check = await own(s.id, 'submitted', { check_due: addDays(today, 1) });
+    const ready = await own(s.id, 'preparing', { check_due: addDays(today, -4), close_on: today, staff_id: staff.id });
+    // From before it was written down who submits it.
+    const old = await put(s.id, 'preparing', { uni: JSON.stringify({ name: 'Eski' }), close_on: today });
+    const ours = await put(s.id, 'preparing', { send_due: addDays(today, 2) });
+    const sent = await own(s.id, 'review', { sent_at: `${today} 01:00:00` });
+    const { applications, counts } = await queue(staff.c);
+    expect(ids(applications)).toEqual([check, ours]);
+    expect(counts).toEqual({ work: 2, mine: 1, fix: 0, university: 1, done: 0, all: 5 });
+    expect(ids((await queue(staff.c, '?filter=mine')).applications)).toEqual([ready]);
+    const all = (await queue(staff.c, '?filter=all')).applications;
+    expect(Object.fromEntries(all.map((a) => [a.id, [a.turn, a.due?.what, a.university.submit]]))).toEqual({
+      [check]: ['staff', 'check', 'portal'], [ready]: ['student', undefined, 'portal'], [old]: ['student', undefined, 'portal'], [ours]: ['staff', 'send', 'cabinet'], [sent]: ['university', undefined, 'portal'],
+    });
+    const d = await board(staff.c);
+    expect([ids(d.urgent), d.counts.waiting, d.counts.late]).toEqual([[check, ours], 2, 0]);
+    // Its closing day is still worth a look: they may need help.
+    expect(ids(d.closing)).toEqual([ready, old]);
+    // The mark in the menu says the same as the list.
+    const mark = async () => (await staff.c('GET', '/pulse')).body.queue;
+    expect(await mark()).toBeTruthy();
+    await sql('DELETE FROM applications WHERE id IN (?, ?)', check, ours);
+    expect(await mark()).toBeFalsy();
   });
 
   it('finished ones come last, the newest of them first', async () => {
@@ -259,6 +287,9 @@ describe('the dashboard', () => {
     const [s, t] = [await learner('Aziz', { manager: staff.id }), await learner('Bahor')];
     const [mine, theirs] = [await put(t.id, 'review', { staff_id: staff.id }), await put(t.id, 'review', { staff_id: other.id })];
     for (const application of [mine, theirs, null]) await letter(t.id, application);
+    // The university answers those who apply there themselves, and not us.
+    const answer = await letter(s.id, await own(s.id, 'review', { staff_id: staff.id, sent_at: `${today} 01:00:00` }));
+    expect((await s.c('GET', '/letters')).body.letters.map((x: { id: number }) => x.id)).toEqual([answer]);
     await letter(s.id);
     // One that is still being stored.
     await sql(`INSERT INTO letters (user_id, source) VALUES (?, 'mail')`, s.id);
@@ -382,6 +413,20 @@ describe('students', () => {
       await put(s.id, status, set);
       expect((await students(staff.c)).students[0].status).toBe(status);
     }
+  });
+
+  it('what is checked and theirs to submit is the student\'s step, by the day the university closes', async () => {
+    const s = await learner('Malika Karimova', { manager: staff.id });
+    const top = async () => (await students(staff.c)).students[0].status;
+    await put(s.id, 'review', { expected_on: today });
+    await own(s.id, 'preparing', { close_on: addDays(today, 5) });
+    expect(await top()).toBe('preparing');
+    await put(s.id, 'fix', { send_by: addDays(today, 6) });
+    expect(await top()).toBe('preparing');
+    await put(s.id, 'accepted', { offer_until: addDays(today, 4) });
+    expect(await top()).toBe('accepted');
+    await put(s.id, 'submitted', { check_due: addDays(today, 30) });
+    expect(await top()).toBe('submitted');
   });
 
   it('come fifty a page', async () => {

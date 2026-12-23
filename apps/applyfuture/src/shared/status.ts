@@ -1,11 +1,12 @@
-// Where an application is, whose turn it is, and the way to the answer.
+// Where an application is, who sends it, whose turn it is, and the way to the answer.
+import type { University } from './catalog.ts';
 import type { Names } from './names.ts';
 
 export const STATUSES = {
   draft: ['Qoralama', 'Черновик', 'Draft'],
   submitted: ['Tekshiruvda', 'На проверке', 'Being checked'],
   fix: ['Tuzatish kerak', 'Нужно исправить', 'Needs a fix'],
-  preparing: ['Topshirishga tayyorlanmoqda', 'Готовим к подаче', 'Getting ready to submit'],
+  preparing: ['Topshirishga tayyor', 'Готово к подаче', 'Ready to submit'],
   sent: ['Universitetga topshirildi', 'Подано в университет', 'Submitted to the university'],
   mailed: ['Asl hujjatlar pochtada', 'Оригиналы в пути', 'Originals in the post'],
   review: ["Universitet ko'rib chiqmoqda", 'Университет рассматривает', 'Under review'],
@@ -45,17 +46,35 @@ export const canMove = (from: Status, to: Status) => TRANSITIONS[from].includes(
 export const FINAL: Status[] = ['enrolled', 'declined', 'rejected', 'withdrawn'];
 export const isFinal = (s: Status) => FINAL.includes(s);
 
+/**
+ * Who hands the application in: we only to a partner; everywhere else the student, on the university's own site,
+ * and they write down here what it answers. An application from before anybody wrote that down has no `submit`.
+ */
+export type Sender = 'student' | 'us';
+export const senderOf = (submit: University['submit'] = 'portal'): Sender => (submit === 'portal' ? 'student' : 'us');
+
 export type Turn = 'student' | 'staff' | 'university' | 'nobody';
-export function turnOf(s: Status): Turn {
+export function turnOf(s: Status, sender: Sender): Turn {
+  if (s === 'preparing') return sender === 'student' ? 'student' : 'staff';
   if (s === 'draft' || s === 'fix' || s === 'interview' || s === 'accepted') return 'student';
-  if (s === 'submitted' || s === 'preparing') return 'staff';
+  if (s === 'submitted') return 'staff';
   if (isFinal(s)) return 'nobody';
   return 'university';
 }
 
+/** What a student can write down about an application of their own hand. */
+export const MARKS = ['sent', 'mailed', 'review', 'fix', 'interview', 'waitlist', 'accepted', 'rejected'] as const satisfies Status[];
+export type Mark = (typeof MARKS)[number];
+/** `sent`: the university has had it, so a `fix` is something it asks for. What has an ending of its own is not marked over. */
+export function marksFrom(s: Status, sent: boolean): readonly Mark[] {
+  if (s === 'enrolled' || s === 'declined' || s === 'withdrawn') return [];
+  return sent || !['draft', 'submitted', 'fix', 'preparing'].includes(s) ? MARKS : ['sent'];
+}
+
 // --- the line with its stations ------------------------------------------
 
-export type StationKey = 'draft' | 'submitted' | 'sent' | 'mailed' | 'review' | 'interview' | 'decision' | 'enrolled';
+/** `preparing` is a station only where the student submits it; a partner gets it from us as part of our work. */
+export type StationKey = 'draft' | 'submitted' | 'preparing' | 'sent' | 'mailed' | 'review' | 'interview' | 'decision' | 'enrolled';
 export interface Station {
   key: StationKey;
   /** The status whose name stands at this station. */
@@ -66,15 +85,21 @@ export interface Station {
   at?: string;
   /** When it is expected: a day, or the hour of the interview. */
   due?: string;
+  /** The university has not announced that day yet. */
+  about?: true;
 }
 
 export interface LineInput {
   status: Status;
+  sender: Sender;
   /** When each status was last reached. */
   dates: Partial<Record<Status, string>>;
   /** Papers go to the university by post. */
   originals: boolean;
   interview: 'yes' | 'maybe' | 'no' | '';
+  /** The university's last day, and whether it is announced. */
+  close_on: string | null;
+  close_sure: boolean;
   check_due: string | null;
   send_due: string | null;
   /** Expected day of the university's answer. */
@@ -92,11 +117,12 @@ const TONE: Partial<Record<Status, Station['tone']>> = {
 
 export function stations(a: LineInput): Station[] {
   const { status, dates } = a;
-  let here = PLACE[status];
-  // The university itself asked for something more, and our staff have not passed it on yet.
-  if (here === 'submitted' && dates.sent) here = 'review';
+  const own = a.sender === 'student';
+  let here = own && status === 'preparing' ? 'preparing' : PLACE[status];
+  // The university itself asked for something more, and nobody has passed it on yet.
+  if ((here === 'submitted' || here === 'preparing') && dates.sent) here = 'review';
 
-  let keys: StationKey[] = ['draft', 'submitted', 'sent'];
+  let keys: StationKey[] = ['draft', 'submitted', ...(own ? (['preparing'] as const) : []), 'sent'];
   if (a.originals || dates.mailed || status === 'mailed') keys.push('mailed');
   keys.push('review');
   if (a.interview === 'yes' || dates.interview || status === 'interview') keys.push('interview');
@@ -105,9 +131,10 @@ export function stations(a: LineInput): Station[] {
   // A withdrawn application shows only the way it really went.
   if (status === 'withdrawn') keys = keys.filter((k) => k === 'draft' || k === 'decision' || !!dates[k as Status]);
 
-  // Nobody posted anything, or there was no interview after all: what was passed over is not shown as done.
+  // Nobody posted anything, there was no interview after all, or the student did not wait for our check: what was passed over is not shown as done.
   const at = keys.indexOf(here);
-  keys = keys.filter((k, i) => i >= at || (k !== 'mailed' && k !== 'interview') || !!dates[k]);
+  const maybe: StationKey[] = own ? ['submitted', 'preparing', 'mailed', 'interview'] : ['mailed', 'interview'];
+  keys = keys.filter((k, i) => i >= at || !maybe.includes(k) || !!dates[k as Status]);
   const now = keys.indexOf(here);
   return keys.map((key, i): Station => {
     const state = i < now ? 'done' : i === now ? 'now' : 'next';
@@ -116,11 +143,12 @@ export function stations(a: LineInput): Station[] {
     const due =
       state === 'done' ? undefined
       : key === 'submitted' ? (status === 'preparing' ? a.send_due : status === 'fix' ? null : a.check_due)
+      : key === 'preparing' ? a.close_on
       : key === 'sent' ? (state === 'next' && status !== 'fix' ? a.send_due : null) // counted anew when it is sent again
       : key === 'interview' ? a.interview_at
       : key === 'review' ? (state !== 'now' || status === 'fix' ? null : status === 'preparing' ? a.send_due : status === 'submitted' ? a.check_due : a.expected)
       : key === 'decision' ? (state === 'next' || status === 'waitlist' ? a.expected : null)
       : null;
-    return { key, status: st, state, tone: state === 'now' ? (TONE[status] ?? 'plain') : 'plain', ...(at ? { at } : {}), ...(due ? { due } : {}) };
+    return { key, status: st, state, tone: state === 'now' ? (TONE[status] ?? 'plain') : 'plain', ...(at ? { at } : {}), ...(due ? { due } : {}), ...(due && key === 'preparing' && !a.close_sure ? { about: true } : {}) };
   });
 }

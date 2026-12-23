@@ -28,6 +28,7 @@ export const applications = dict({
   w_papers: ['Yana {n}\u00a0ta hujjat kerak', '{n:Нужен|Нужны|Нужно} ещё {n}\u00a0{n:документ|документа|документов}', '{n}\u00a0more {n:document|documents} needed'],
   w_send: ['Hujjatlar tayyor, arizani yuboring', 'Документы готовы, отправьте заявку', 'Documents ready, send the application'],
   w_fix: ['Tuzatib, qayta yuboring', 'Исправьте и отправьте снова', 'Fix it and send it again'],
+  w_own: ["Endi o'zingiz topshiring", 'Теперь подайте её сами', 'Submit it yourself'],
   w_interview: ['Suhbatga tayyorlaning', 'Готовьтесь к собеседованию', 'Get ready for the interview'],
   w_offer: ['Taklifga javob bering', 'Ответьте на предложение', 'Answer the offer'],
   w_closed: ['Keyingi qabulni kutyapmiz', 'Ждём следующего набора', 'Waiting for the next intake'],
@@ -127,6 +128,15 @@ export const applications = dict({
   prepare_text: ['Hujjatlaringiz tekshirildi. Arizani universitetga {day}gacha topshiramiz. Sizdan hozir hech narsa kerak emas.', 'Документы проверены. Подадим заявку в университет до {day}. От вас сейчас ничего не нужно.', 'Your documents are checked. We submit the application to the university by {day}. You do not need to do anything now.'],
   again_text: ['Tuzatilgan arizani universitetga {day}gacha yetkazamiz. Sizdan hozir hech narsa kerak emas.', 'Передадим исправленную заявку в университет до {day}. От вас сейчас ничего не нужно.', 'We pass the corrected application on to the university by {day}. You do not need to do anything now.'],
   ours_late: ["Buni {day}gacha tugatishimiz kerak edi, lekin cho'zildi. Sababini so'rang, javob beramiz.", 'Мы должны были закончить до {day}, но не успели. Спросите нас о причине, мы ответим.', 'We should have finished by {day}, but it is taking longer. Ask us why and we will answer.'],
+
+  // --- checked, and theirs to submit
+  own_big: ["Endi arizani o'zingiz topshiring", 'Теперь подайте заявку сами', 'Now submit the application yourself'],
+  own_text: [
+    "Hujjatlaringiz tekshirildi. Bu universitet arizani talabaning o'zidan oladi, shuning uchun oxirgi qadam sizda.",
+    'Документы проверены. Этот университет принимает заявки от самих студентов, поэтому последний шаг за вами.',
+    'Your documents are checked. This university takes applications from the students themselves, so the last step is yours.',
+  ],
+  own_open: ['Rasmiy sahifani ochish', 'Открыть официальную страницу', 'Open the official page'],
 
   // --- the university's turn
   sent_uni_big: ['Universitetga topshirildi', 'Заявка подана в университет', 'Submitted to the university'],
@@ -233,13 +243,6 @@ export const applications = dict({
   ask: ['Savol berish', 'Задать вопрос', 'Ask a question'],
   ask_about: ['{uni} arizasi haqida', 'О заявке в {uni}', 'About your application to {uni}'],
   ask_empty: ["Savolingizni yozing. Javob shu yerga va «Xabarlar» bo'limiga keladi.", 'Напишите свой вопрос. Ответ придёт сюда и в раздел «Сообщения».', 'Write your question. The answer comes here and to Messages.'],
-  portal: ['Universitet kabineti', 'Личный кабинет университета', 'University portal'],
-  portal_text: ["Arizangiz holatini universitet saytida ham ko'ra olasiz. Parolni o'zgartirsangiz, bizga yozing.", 'Состояние заявки видно и на сайте университета. Если смените пароль, напишите нам.', "You can also follow your application on the university's site. If you change the password, tell us."],
-  portal_open: ['Kabinetni ochish', 'Открыть кабинет', 'Open the portal'],
-  login: ['Login', 'Логин', 'Login'],
-  password: ['Parol', 'Пароль', 'Password'],
-  show: ["Ko'rsatish", 'Показать', 'Show'],
-  hide: ['Parolni yashirish', 'Скрыть пароль', 'Hide the password'],
   post: ['Asl hujjatlar pochtasi', 'Отправка оригиналов', 'Post with the originals'],
   courier: ['Yetkazib berish xizmati', 'Служба доставки', 'Courier'],
   tracking: ['Trek raqami', 'Трек-номер', 'Tracking number'],

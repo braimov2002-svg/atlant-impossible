@@ -40,7 +40,8 @@ async function ready(over: Parameters<typeof person>[0] | object = {}, profile =
   for (const [type, part, lang] of NEEDED) docs[`${type}:${part}`] = await doc(s.id, type, part, lang);
   return { ...s, docs };
 }
-const uni = (over = {}) => addUniversity({ slug: `u${++n}`, name: `University ${n}`, programs: [live()], ...over });
+/** A partner: we hand the application in. */
+const uni = (over = {}) => addUniversity({ slug: `u${++n}`, name: `University ${n}`, submit: 'cabinet', programs: [live()], ...over });
 const apply = async (c: Client, university_id: number, program_code = 'bachelor-en') => (await c('POST', '/applications', { university_id, program_code })).body.id as number;
 const get = async (c: Client, id: number) => (await c('GET', `/applications/${id}`)).body as AppDetail;
 
@@ -425,13 +426,13 @@ describe('our staff', () => {
     const s = await sent();
     expect((await step(s.app, { status: 'preparing' })).status).toBe(200);
     expect(await get(s.c, s.app)).toMatchObject({ status: 'preparing', staff: { id: staff.id } });
-    await step(s.app, { status: 'sent', expected_on: addDays(today, 40), number: 'A-77', portal_url: 'https://apply.example.edu', portal_login: 'malika', portal_password: 'maxfiy-parol' });
+    await step(s.app, { status: 'sent', expected_on: addDays(today, 40), number: 'A-77' });
     await step(s.app, { status: 'review' });
     await step(s.app, { status: 'interview', interview_at: '2027-02-10T06:00:00.000Z', interview_place: 'Zoom' });
     expect(await get(s.c, s.app)).toMatchObject({ interview_at: '2027-02-10 06:00:00', interview_place: 'Zoom', turn: 'student' });
     await step(s.app, { status: 'accepted', offer_until: addDays(today, 100), note: '100% grant' });
     const a = await get(s.c, s.app);
-    expect(a).toMatchObject({ status: 'accepted', offer_until: addDays(today, 100), portal: { url: 'https://apply.example.edu', login: 'malika', number: 'A-77', has_password: true } });
+    expect(a).toMatchObject({ status: 'accepted', offer_until: addDays(today, 100), number: 'A-77', marks: [] });
     expect(a.events.filter((e) => e.kind === 'status').map((e) => e.status)).toEqual(['submitted', 'preparing', 'sent', 'review', 'interview', 'accepted']);
     const told = await many(`SELECT json_extract(params, '$.status') s, json_extract(params, '$.date') date, link FROM notifications WHERE user_id = ? AND kind = 'status' ORDER BY id`, s.id);
     expect(told.map((x) => [x.s, x.date])).toEqual([['submitted', null], ['preparing', null], ['sent', addDays(today, 40)], ['review', null], ['interview', null], ['accepted', addDays(today, 100)]]);
@@ -496,11 +497,10 @@ describe('our staff', () => {
     expect((await get(s.c, s.app)).status).toBe('preparing');
   });
 
-  it('an interview needs a time; a wrong link or day is refused', async () => {
+  it('an interview needs a time; a wrong day is refused', async () => {
     const s = await sent();
     await step(s.app, { status: 'sent' });
     expect((await step(s.app, { status: 'interview' })).body.error).toBe('required:interview_at');
-    expect((await step(s.app, { status: 'review', portal_url: 'javascript:alert(1)' })).body.error).toBe('invalid:portal_url');
     expect((await step(s.app, { status: 'review', expected_on: '2027-02-31' })).body.error).toBe('invalid:expected_on');
   });
 
@@ -523,28 +523,6 @@ describe('our staff', () => {
     await addLetter(env, { studentId: s.id, applicationId: s.app, source: 'mail', from: 'office@example.edu', subject: 'Result', body: 'Dear Malika', files: [], suggested: 'accepted' });
     expect((await get(s.c, s.app)).letters).toMatchObject([{ suggested: null }]);
     expect((await get(staff.c, s.app)).letters).toMatchObject([{ suggested: 'accepted' }]);
-  });
-
-  it('portal password is sealed, shown to owner and staff, every look is logged', async () => {
-    const s = await sent();
-    await step(s.app, { status: 'sent', portal_password: 'maxfiy-parol' });
-    expect((await one('SELECT portal_secret s FROM applications WHERE id = ?', s.app)).s).not.toContain('maxfiy');
-    expect(JSON.stringify(await get(s.c, s.app))).not.toContain('maxfiy');
-    expect((await s.c('GET', `/applications/${s.app}/portal`)).body.password).toBe('maxfiy-parol');
-    expect((await staff.c('GET', `/applications/${s.app}/portal`)).body.password).toBe('maxfiy-parol');
-    expect(await many(`SELECT user_id, ref FROM access_log WHERE student_id = ? AND action = 'portal_password'`, s.id)).toEqual([{ user_id: staff.id, ref: String(s.app) }]);
-  });
-
-  it('the portal password is for whoever keeps the application, and for the admin', async () => {
-    const s = await sent();
-    await step(s.app, { status: 'sent', portal_password: 'maxfiy-parol' });
-    // The keeper has left the team: everybody may see the application and take it.
-    await env.DB.prepare('UPDATE applications SET staff_id = NULL WHERE id = ?').bind(s.app).run();
-    const next = await person({ email: `x${++n}@example.com`, role: 'staff' });
-    expect(await next.c('GET', `/applications/${s.app}/portal`)).toEqual({ status: 403, body: { error: 'take_first' } });
-    expect((await admin.c('GET', `/applications/${s.app}/portal`)).body.password).toBe('maxfiy-parol');
-    expect((await next.c('PATCH', `/applications/${s.app}/work`, { staff_id: next.id })).status).toBe(200);
-    expect((await next.c('GET', `/applications/${s.app}/portal`)).body.password).toBe('maxfiy-parol');
   });
 
   it('fields change without a step, and the keeper changes hands', async () => {
@@ -598,6 +576,261 @@ describe('our staff', () => {
   });
 });
 
+describe('to a university the student applies to themselves', () => {
+  const own = (over = {}) => uni({ submit: 'portal', ...over });
+  const mark = (c: Client, id: number, from: string, to: string, more = {}) => c('POST', `/applications/${id}/mark`, { from, to, ...more });
+  const step = (id: number, body: object) => staff.c('POST', `/applications/${id}/status`, body);
+  /** Our staff have checked it: now it is up to the student. */
+  const checked = async (over = {}, u = own()) => {
+    const s = await ready(over);
+    const id = await apply(s.c, await u);
+    await s.c('POST', `/applications/${id}/submit`);
+    expect((await step(id, { status: 'preparing' })).status).toBe(200);
+    return { ...s, app: id };
+  };
+  const sent = async (over = {}) => {
+    const s = await checked(over);
+    expect(await mark(s.c, s.app, 'preparing', 'sent')).toEqual({ status: 200, body: { ok: true, status: 'sent' } });
+    return s;
+  };
+  const row = (id: number) => one('SELECT * FROM applications WHERE id = ?', id);
+
+  it('a draft says who sends it, where and what that costs, as the catalog has it today', async () => {
+    const s = await ready();
+    const u = await own({ programs: [live({
+      apply_url: 'https://apply.example.edu/ba', fees: [{ kind: 'application', min: 70_000, max: 70_000, currency: 'KRW', per: 'once', year: 2027, proof: sure() }],
+      docs: [{ type: 'passport', required: true }, { type: 'school_diploma', required: true, original: true }],
+    })] });
+    const id = await apply(s.c, u);
+    expect(await get(s.c, id)).toMatchObject({
+      university: { submit: 'portal' }, program: { method: 'portal' }, turn: 'student', blocks: [], number: '', marks: ['sent'],
+      apply: { url: 'https://apply.example.edu/ba', fee: { amount: 70_000, currency: 'KRW' }, originals: true },
+    });
+    await env.DB.prepare(`UPDATE institutions SET submit = 'cabinet' WHERE id = ?`).bind(u).run();
+    expect(await get(s.c, id)).toMatchObject({ university: { submit: 'cabinet' }, marks: [] });
+    // Where the programme names no page of its own there is the one of the university; what is not known is not said to be free.
+    const plain = await apply(s.c, await own());
+    expect((await get(s.c, plain)).apply).toEqual({ url: 'https://example.edu', fee: null, originals: false });
+  });
+
+  it('goes the whole way by the student’s own marks, with our check in between', async () => {
+    const s = await ready({ manager: staff.id });
+    const id = await apply(s.c, await own({ programs: [live({ docs: [{ type: 'passport', required: true }, { type: 'school_diploma', required: true, original: true }] })] }));
+    expect((await s.c('POST', `/applications/${id}/submit`)).body).toEqual({ ok: true, status: 'submitted' });
+    // We check it, and that is all we do: there is no day by which we would submit it.
+    expect(await row(id)).toMatchObject({ status: 'submitted', check_due: addWorkDays(today, 2), send_due: null, sent_at: null });
+    await step(id, { status: 'preparing' });
+    expect(await row(id)).toMatchObject({ status: 'preparing', send_due: null });
+    const a = await get(s.c, id);
+    expect(a).toMatchObject({ status: 'preparing', turn: 'student', marks: ['sent'] });
+    expect(a.line.find((x) => x.state === 'now')).toMatchObject({ key: 'preparing', due: addDays(today, 60) });
+    expect((await get(staff.c, id)).due).toBeNull();
+
+    expect((await mark(s.c, id, 'preparing', 'sent', { number: ' A-77 ' })).body).toEqual({ ok: true, status: 'sent' });
+    expect(await get(s.c, id)).toMatchObject({ status: 'sent', turn: 'university', number: 'A-77', expected_on: addDays(today, 90), marks: ['sent', 'mailed', 'review', 'fix', 'interview', 'waitlist', 'accepted', 'rejected'] });
+    await mark(s.c, id, 'sent', 'mailed', { courier: 'EMS', tracking: 'EE123' });
+    await mark(s.c, id, 'mailed', 'review');
+    expect((await mark(s.c, id, 'review', 'fix')).body.error).toBe('required:asked');
+    await mark(s.c, id, 'review', 'fix', { note: 'Yangi bank ma’lumotnomasi' });
+    // It lies with the student and the university: nothing of it is sent to us.
+    expect(await get(s.c, id)).toMatchObject({ status: 'fix', blocks: [] });
+    expect((await s.c('POST', `/applications/${id}/submit`)).body.error).toBe('you_send');
+    await mark(s.c, id, 'fix', 'review');
+    await mark(s.c, id, 'review', 'interview', { interview_at: `${addDays(today, 20)}T06:00:00.000Z`, interview_place: 'Zoom' });
+    expect(await get(s.c, id)).toMatchObject({ status: 'interview', interview_at: `${addDays(today, 20)} 06:00:00`, interview_place: 'Zoom' });
+    await mark(s.c, id, 'interview', 'accepted', { offer_until: addDays(today, 100) });
+    expect(await get(s.c, id)).toMatchObject({ status: 'accepted', offer_until: addDays(today, 100), post: { courier: 'EMS', tracking: 'EE123' } });
+    expect((await row(id)).decided_at).toBeTruthy();
+    expect((await s.c('POST', `/applications/${id}/offer`, { accept: true })).status).toBe(200);
+    expect(await get(s.c, id)).toMatchObject({ status: 'enrolled', marks: [] });
+
+    const steps = (await get(staff.c, id)).events.filter((e) => e.kind === 'status').map((e) => [e.status, e.by?.id === s.id, e.note]);
+    expect(steps).toEqual([
+      ['submitted', true, ''], ['preparing', false, ''], ['sent', true, ''], ['mailed', true, ''], ['review', true, ''], ['fix', true, 'Yangi bank ma’lumotnomasi'],
+      ['review', true, ''], ['interview', true, ''], ['accepted', true, ''], ['enrolled', true, ''],
+    ]);
+    // Nobody is told what they have done themselves; whoever takes care of the student is, without a mail.
+    const told = (who: number, kind: string) => many(`SELECT json_extract(params, '$.status') s, mail FROM notifications WHERE user_id = ? AND kind = ? AND link LIKE '%/${id}' ORDER BY id`, who, kind);
+    expect((await told(s.id, 'status')).map((x) => x.s)).toEqual(['submitted', 'preparing']);
+    const heard = await told(staff.id, 'student_step');
+    expect(heard.map((x) => x.s)).toEqual(['sent', 'mailed', 'review', 'fix', 'review', 'interview', 'accepted', 'enrolled']);
+    expect(heard.slice(0, -1).every((x) => x.mail === 0)).toBe(true);
+  });
+
+  it('is told, when it is ready, that and by when they have to submit it', async () => {
+    const told = async (id: number) => JSON.parse((await one(`SELECT params FROM notifications WHERE user_id = ? AND kind = 'status' ORDER BY id DESC`, id)).params);
+    expect(await told((await checked()).id)).toMatchObject({ status: 'preparing', own: 2, date: addDays(today, 60) });
+    // By post, and nobody has announced the day yet.
+    const by = own({ programs: [live({ method: 'post', intakes: [{ term: month(200), open: null, close: addDays(today, 60), sure: false, proof: sure() }] })] });
+    expect(await told((await checked({}, by)).id)).toMatchObject({ status: 'preparing', own: 1, date: addDays(today, 60), about: 1 });
+    // To a partner nothing is left to the student.
+    const s = await ready();
+    const id = await apply(s.c, await uni());
+    await s.c('POST', `/applications/${id}/submit`);
+    await step(id, { status: 'preparing' });
+    expect(await told(s.id)).toEqual({ uni: expect.any(String), status: 'preparing' });
+  });
+
+  it('may have been submitted without us and without all the papers: what stood here then is kept', async () => {
+    const s = await person({ email: `s${++n}@example.com`, name: 'Malika Karimova', manager: staff.id });
+    await (await profileStmt(env, s.id, sampleStudent())).run();
+    await doc(s.id, 'passport');
+    const u = await own();
+    const id = await apply(s.c, u);
+    expect((await get(s.c, id)).blocks).toEqual(['documents']);
+    expect((await mark(s.c, id, 'draft', 'sent', { day: addDays(today, -3), number: 'B-1' })).status).toBe(200);
+    const a = await row(id);
+    expect(a).toMatchObject({ status: 'sent', sent_at: `${addDays(today, -3)} 07:00:00`, submitted_at: null, app_number: 'B-1', staff_id: staff.id, close_on: addDays(today, 60), expected_on: addDays(today, 90) });
+    expect(a.snapshot).toBeTruthy();
+    expect(a.snapshot).not.toContain('KARIMOVA');
+    expect(JSON.parse(a.uni)).toMatchObject({ submit: 'portal' });
+    expect(await many('SELECT key FROM application_docs WHERE application_id = ?', id)).toHaveLength(1);
+    const line = (await get(s.c, id)).line;
+    expect(line.slice(0, 2)).toMatchObject([{ key: 'draft', state: 'done' }, { key: 'sent', state: 'now', at: `${addDays(today, -3)} 07:00:00` }]);
+    // Later changes are changes here only: of the catalog, of the papers, of the profile.
+    await env.DB.prepare(`UPDATE institutions SET submit = 'cabinet', data = json_remove(data, '$.programs[0].docs') WHERE id = ?`).bind(u).run();
+    await doc(s.id, 'photo');
+    expect(await get(s.c, id)).toMatchObject({ docs: { done: 1, total: 7 }, university: { submit: 'portal' } });
+    await (await profileStmt(env, s.id, sampleStudent({ certs: [] }))).run();
+    expect((await get(staff.c, id)).changed).toEqual(['certs']);
+  });
+
+  it('belongs to the start and the round that were open on the day it was sent, also when that is marked later', async () => {
+    const round = (term: string, close: number) => ({ term, open: null, close: addDays(today, close), result: addDays(today, close + 30), sure: true });
+    const [spring, autumn] = [month(100), month(300)];
+    const intakes = [round(spring, -20), round(spring, -5), round(autumn, 200)];
+    const late = async (day: number, list = intakes, from: string | null = spring) => {
+      const s = await ready();
+      const id = await apply(s.c, await own({ programs: [live({ intakes: list })] }));
+      expect((await get(s.c, id)).term).toBe(list === intakes ? autumn : spring);
+      // Its start had closed, and it went on to the next one by itself.
+      await env.DB.prepare('UPDATE applications SET moved_from = ? WHERE id = ?').bind(from, id).run();
+      expect((await mark(s.c, id, 'draft', 'sent', { day: addDays(today, day) })).status).toBe(200);
+      return row(id);
+    };
+    expect(await late(-8)).toMatchObject({ term: spring, moved_from: null, close_on: addDays(today, -5), expected_on: addDays(today, 25) });
+    expect(await late(-30)).toMatchObject({ term: spring, close_on: addDays(today, -20), expected_on: addDays(today, 10) });
+    expect(await late(-4)).toMatchObject({ term: autumn, close_on: addDays(today, 200) });
+    expect(await late(-8, [round(spring, -5), round(spring, 40)], null)).toMatchObject({ term: spring, close_on: addDays(today, -5), expected_on: addDays(today, 25) });
+    // Too late for our check, and in time for the university.
+    expect(await late(0, [round(spring, 1), round(spring, 40)], null)).toMatchObject({ term: spring, close_on: addDays(today, 1), expected_on: addDays(today, 31) });
+  });
+
+  it('takes along what was brought while something was being corrected', async () => {
+    const s = await ready();
+    const id = await apply(s.c, await own());
+    await s.c('POST', `/applications/${id}/submit`);
+    await step(id, { status: 'fix', ask: [{ type: 'medical' }] });
+    const before = (await row(id)).snapshot;
+    const medical = await doc(s.id, 'medical');
+    expect((await mark(s.c, id, 'fix', 'sent')).status).toBe(200);
+    expect(await many('SELECT document_id AS id FROM application_docs WHERE application_id = ? AND replaced_at IS NULL', id)).toContainEqual({ id: medical });
+    // Nobody waited for us to look at it again.
+    expect((await row(id)).snapshot).not.toBe(before);
+    const other = await ready();
+    const waits = await apply(other.c, await own());
+    await other.c('POST', `/applications/${waits}/submit`);
+    expect((await mark(other.c, waits, 'submitted', 'sent')).status).toBe(200);
+  });
+
+  it('whatever was marked can be put right, and the history keeps it', async () => {
+    const s = await sent();
+    const id = s.app;
+    expect((await mark(s.c, id, 'sent', 'sent', { day: addDays(today, -5), number: 'C-9' })).status).toBe(200);
+    expect(await row(id)).toMatchObject({ status: 'sent', sent_at: `${addDays(today, -5)} 07:00:00`, app_number: 'C-9' });
+    expect((await get(s.c, id)).events.at(-1)).toMatchObject({ kind: 'edit', status: null, note: 'app_number,sent_at', public: true });
+    // The same once more changes nothing, and nobody hears of it.
+    const all = (await get(s.c, id)).events.length;
+    expect((await mark(s.c, id, 'sent', 'sent', { number: 'C-9' })).body).toEqual({ ok: true, status: 'sent' });
+    expect((await get(s.c, id)).events).toHaveLength(all);
+
+    await mark(s.c, id, 'sent', 'interview', { interview_at: `${addDays(today, 9)}T06:00:00.000Z`, interview_place: 'Zoom' });
+    await mark(s.c, id, 'interview', 'accepted', { offer_until: addDays(today, 30) });
+    await mark(s.c, id, 'accepted', 'rejected', { note: 'Adashib bosdim' });
+    await mark(s.c, id, 'rejected', 'review');
+    // Admitted after all: the day of the first time is not the day of this one.
+    await mark(s.c, id, 'review', 'accepted');
+    expect(await row(id)).toMatchObject({ status: 'accepted', offer_until: null });
+    await mark(s.c, id, 'accepted', 'interview');
+    // It is still ahead. Nobody has named the day of another one yet.
+    expect(await row(id)).toMatchObject({ interview_at: `${addDays(today, 9)} 06:00:00`, interview_place: 'Zoom' });
+    await env.DB.prepare('UPDATE applications SET interview_at = ? WHERE id = ?').bind(`${addDays(today, -9)} 06:00:00`, id).run();
+    await mark(s.c, id, 'interview', 'review');
+    await mark(s.c, id, 'review', 'interview');
+    expect(await row(id)).toMatchObject({ status: 'interview', interview_at: null, interview_place: '' });
+    // One thing more is asked for while the first is still looked for.
+    await mark(s.c, id, 'interview', 'fix', { note: 'Diplom ilovasi' });
+    expect((await mark(s.c, id, 'fix', 'fix', { note: 'Tavsiyanoma ham' })).status).toBe(200);
+    expect((await get(s.c, id)).events.filter((e) => e.status === 'fix').map((e) => e.note)).toEqual(['Diplom ilovasi', 'Tavsiyanoma ham']);
+  });
+
+  it('refuses what cannot be, and says why', async () => {
+    const s = await checked();
+    const why = async (from: string, to: string, more = {}) => {
+      const r = await mark(s.c, s.app, from, to, more);
+      return [r.status, r.body.error];
+    };
+    for (const to of ['enrolled', 'declined', 'withdrawn', 'draft', 'preparing', 'king', undefined as never]) expect(await why('preparing', to), to).toEqual([400, 'invalid:to']);
+    expect(await why('submitted', 'sent')).toEqual([409, 'changed']);
+    // The university has not had it: it cannot have answered.
+    for (const to of ['review', 'fix', 'accepted']) expect(await why('preparing', to, { note: 'x' }), to).toEqual([409, 'not_sent']);
+    for (const day of [addDays(today, 1), addDays(today, -400), '2026-02-31', 'kecha']) expect(await why('preparing', 'sent', { day }), day).toEqual([400, 'invalid:day']);
+    expect((await get(s.c, s.app)).status).toBe('preparing');
+    expect(await why('preparing', 'sent')).toEqual([200, undefined]);
+    expect(await why('sent', 'interview', { interview_at: 'ertaga' })).toEqual([400, 'invalid:interview_at']);
+    expect(await why('sent', 'interview', { interview_at: '2099-01-01T06:00:00.000Z' })).toEqual([400, 'invalid:interview_at']);
+    expect(await why('sent', 'accepted', { offer_until: '2099-01-01' })).toEqual([400, 'invalid:offer_until']);
+    expect(await why('sent', 'fix', { note: '  ' })).toEqual([400, 'required:asked']);
+    // Long words are cut, not refused.
+    expect(await why('sent', 'review', { note: 'a'.repeat(5000), number: 'b'.repeat(500) })).toEqual([200, undefined]);
+    expect((await get(s.c, s.app)).events.at(-1)!.note.length).toBeLessThanOrEqual(1000);
+    expect((await get(s.c, s.app)).number).toHaveLength(80);
+    // What has an ending of its own is over.
+    await s.c('POST', `/applications/${s.app}/withdraw`);
+    expect(await why('withdrawn', 'review')).toEqual([409, 'app_over']);
+    // To a partner we hand it in, and its answer comes to us; so it is with the draft.
+    const p = await ready();
+    const id = await apply(p.c, await uni());
+    expect((await mark(p.c, id, 'draft', 'sent')).body).toEqual({ error: 'we_send' });
+    await p.c('POST', `/applications/${id}/submit`);
+    expect(await mark(p.c, id, 'submitted', 'sent')).toEqual({ status: 409, body: { error: 'we_send' } });
+  });
+
+  it('two marks at the same moment: one of them counts', async () => {
+    const s = await sent();
+    const res = await meanwhile(() => mark(s.c, s.app, 'sent', 'review'), () => mark(s.c, s.app, 'sent', 'rejected'));
+    expect(res).toEqual({ status: 409, body: { error: 'changed' } });
+    expect(await get(s.c, s.app)).toMatchObject({ status: 'review' });
+    // Our staff may be faster as well.
+    const t = await sent();
+    expect((await meanwhile(() => step(t.app, { status: 'accepted', note: 'Universitet qo‘ng‘iroq qildi' }), () => mark(t.c, t.app, 'sent', 'review'))).status).toBe(409);
+    expect((await get(t.c, t.app)).status).toBe('accepted');
+  });
+
+  it('no more than 60 in an hour', async () => {
+    const s = await sent();
+    let [status, from, to] = [200, 'sent', 'review'];
+    let count = 1;
+    while (status === 200 && count < 100) {
+      status = (await mark(s.c, s.app, from, to)).status;
+      [from, to] = [to, from];
+      count++;
+    }
+    expect([status, count]).toEqual([429, 61]);
+  });
+
+  it('our staff can put it right by hand, also a «sent» that never was', async () => {
+    const s = await sent();
+    expect((await step(s.app, { status: 'preparing', note: 'Hali topshirmagan ekan' })).status).toBe(200);
+    expect(await row(s.app)).toMatchObject({ status: 'preparing', sent_at: null, send_due: null });
+    expect(await get(s.c, s.app)).toMatchObject({ turn: 'student', marks: ['sent'] });
+    await mark(s.c, s.app, 'preparing', 'sent');
+    expect((await step(s.app, { status: 'accepted', offer_until: addDays(today, -2) })).status).toBe(200);
+    // The student confirms the place at the university itself: whether it was in time is between the two.
+    expect((await s.c('POST', `/applications/${s.app}/offer`, { accept: true })).status).toBe(200);
+  });
+});
+
 describe('who may', () => {
   it('an application of another student is not found', async () => {
     const [a, b] = [await ready(), await ready()];
@@ -605,7 +838,7 @@ describe('who may', () => {
     await a.c('POST', `/applications/${id}/submit`);
     for (const [m, p, body] of [
       ['GET', '', undefined], ['PATCH', '', { major: 'x' }], ['DELETE', '', undefined], ['POST', '/submit', undefined], ['POST', '/withdraw', undefined],
-      ['POST', '/offer', { accept: true }], ['GET', '/portal', undefined],
+      ['POST', '/offer', { accept: true }], ['POST', '/mark', { from: 'submitted', to: 'sent' }],
     ] as const) expect(await b.c(m, `/applications/${id}${p}`, body), `${m} ${p}`).toEqual({ status: 404, body: { error: 'not_found' } });
     expect((await b.c('GET', '/applications')).body.applications).toEqual([]);
     expect(((await a.c('GET', '/applications')).body.applications as unknown[]).length).toBe(1);
@@ -621,6 +854,7 @@ describe('who may', () => {
       expect((await s.c(m, `/applications/${id}${p}`, { status: 'accepted', note: 'men' })).status).toBe(403);
     }
     expect((await staff.c('POST', '/applications', { university_id: 1, program_code: 'bachelor-en' })).status).toBe(403);
+    for (const c of [staff.c, admin.c]) expect((await c('POST', `/applications/${id}/mark`, { from: 'submitted', to: 'sent' })).status).toBe(403);
   });
 
   it('lists are quick to read and complete', async () => {
@@ -629,7 +863,7 @@ describe('who may', () => {
     await s.c('POST', `/applications/${id}/submit`);
     const [row] = await appRows(env, { id: admin.id, role: 'admin' } as never, 'a.id = ?', [id]);
     expect(row).toMatchObject({
-      id, status: 'submitted', university: { name: 'Zeta University', city: 'Busan', country: 'KR' }, program: { code: 'bachelor-en', level: 'bachelor' },
+      id, status: 'submitted', university: { name: 'Zeta University', city: 'Busan', country: 'KR' }, program: { code: 'bachelor-en', level: 'bachelor', method: 'portal' },
       student: { id: s.id, name: 'Malika Karimova' }, due: { what: 'check', on: addWorkDays(today, 2), late: false }, docs: { done: 7, total: 7 },
     });
     const [own] = (await s.c('GET', '/applications')).body.applications;

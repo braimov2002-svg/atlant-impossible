@@ -1,8 +1,9 @@
 // The words of every notification: the same in the app, in the mail and on the
 // phone's lock screen. Uzbek is typed with plain apostrophes and set by uzText.
-import { daysBetween } from './dates.ts';
+import type { Program, University } from './catalog.ts';
+import { daysBetween, tashkentToday } from './dates.ts';
 import { DOC_TYPES, LANGS, nameOf, uzText, type DocType, type Lang, type Names } from './names.ts';
-import { STATUSES, type Status } from './status.ts';
+import { senderOf, STATUSES, type Status } from './status.ts';
 import type { Hours } from './types.ts';
 
 export interface NoticeParams {
@@ -27,6 +28,14 @@ export interface NoticeParams {
   late?: number;
   /** 1: the university has not announced its day yet, `date` and `days` go by last year. */
   about?: number;
+  /** Set where the student submits the application themselves (`senderOf`); 2: on the university's own site. */
+  own?: number;
+}
+/** `own` for an application that has reached `to`; once we have checked it, also by when the student has to submit it. */
+export function ownParams(submit: University['submit'] | undefined, method: Program['method'], to: Status, close?: { on: string | null; sure: boolean } | null): NoticeParams {
+  if (senderOf(submit) === 'us') return {};
+  const by = to === 'preparing' && close?.on && close.on >= tashkentToday() ? close : null;
+  return { own: method === 'portal' ? 2 : 1, ...(by && { date: by.on!, ...(by.sure ? {} : { about: 1 }) }) };
 }
 
 const MONTHS: Record<Lang, string[]> = {
@@ -91,7 +100,7 @@ const STATUS_BODY: Record<Status, Names> = {
   draft: ['', '', ''],
   submitted: ['Hujjatlaringiz bizga yetib keldi, ularni tekshiryapmiz.', 'Документы получены, мы их проверяем.', 'We have your documents and are checking them.'],
   fix: ["Arizada tuzatish kerak bo'lgan joy bor. Ochib ko'ring.", 'В заявке нужно кое-что исправить. Откройте её.', 'Something in the application needs a fix. Open it to see what.'],
-  preparing: ["Hujjatlar joyida. Arizani universitetga topshirishga tayyorlayapmiz.", 'Документы в порядке. Готовим заявку к подаче.', 'Your documents are fine. We are preparing the submission.'],
+  preparing: ['Hujjatlar joyida. Endi arizani universitetga biz topshiramiz.', 'Документы в порядке. Теперь мы подадим заявку в университет.', 'Your documents are fine. We will now submit the application to the university.'],
   sent: ['Arizangiz universitetga topshirildi. Endi javobini kutamiz.', 'Заявка подана в университет. Ждём ответа.', 'Your application is with the university. Now we wait for the answer.'],
   mailed: ["Asl hujjatlaringiz universitetga pochta orqali jo'natildi.", 'Оригиналы документов отправлены в университет почтой.', 'Your original documents are on their way to the university.'],
   review: ["Universitet arizangizni ko'rib chiqmoqda.", 'Университет рассматривает вашу заявку.', 'The university is reviewing your application.'],
@@ -118,14 +127,52 @@ const STATUS_NEXT: Partial<Record<Status, readonly [Line, Line, Line]>> = {
   ),
 };
 
+const EXACT: Names = [" Aniq muddatni universitet hali e'lon qilmagan.", ' Точный срок университет ещё не объявил.', ' The university has not announced the exact day yet.'];
+/** Checked by us, and now it is up to the student: where, if it has a site for that, and by when, if anybody knows. */
+const HAND_IN = t(
+  (p) => `Hujjatlaringiz tekshirildi. Endi arizani${p.own === 2 ? ' universitet saytida' : ''}${p.date ? ` ${p.dateText} kunigacha` : ''} o'zingiz topshiring va buni ilovada belgilang.${p.about ? EXACT[0] : ''}`,
+  (p) => `Документы проверены. Теперь подайте заявку сами${p.own === 2 ? ' на сайте университета' : ''}${p.date ? ` до ${p.dateText}` : ''} и отметьте это в приложении.${p.about ? EXACT[1] : ''}`,
+  (p) => `Your documents are checked. Now submit the application yourself${p.own === 2 ? ' on the university website' : ''}${p.date ? ` by ${p.dateText}` : ''}, then mark it in the app.${p.about ? EXACT[2] : ''}`,
+);
+/** Instead of the two above where the student submits it themselves: the university deals with them and not with us. */
+const OWN_STATUS: Partial<Record<Status, readonly [Line, Line, Line]>> = {
+  submitted: t(
+    () => "Hujjatlaringiz bizga yetib keldi, ularni tekshiryapmiz. Shundan keyin arizani o'zingiz topshirasiz.",
+    () => 'Документы получены, мы их проверяем. После этого вы сами подадите заявку.',
+    () => 'We have your documents and are checking them. After that you submit the application yourself.',
+  ),
+  preparing: HAND_IN,
+  sent: t(
+    (p) => `Arizangiz universitetda. Javob to'g'ridan-to'g'ri sizga keladi: uni ilovada belgilang.${p.date ? ` Javob ${p.dateText} atrofida kutiladi.` : ''}`,
+    (p) => `Заявка в университете. Ответ придёт вам: отметьте его в приложении.${p.date ? ` Его ждут примерно ${p.dateText}.` : ''}`,
+    (p) => `Your application is with the university. It will answer you: mark the answer in the app.${p.date ? ` It is expected around ${p.dateText}.` : ''}`,
+  ),
+  waitlist: t(
+    () => "Siz kutish ro'yxatidasiz. O'rin bo'shasa, universitet sizga yozadi.",
+    () => 'Вы в листе ожидания. Если появится место, университет напишет вам.',
+    () => 'You are on the waiting list. The university will write to you if a place opens.',
+  ),
+  accepted: t(
+    (p) => `Tabriklaymiz, siz qabul qilindingiz! ${p.date ? `O'rinni universitetda ${p.dateText} kunigacha tasdiqlang, aks holda u boshqaga berilishi mumkin. Keyin buni ilovada belgilang.` : "Endi o'rinni universitetda tasdiqlang va buni ilovada belgilang."}`,
+    (p) => `Поздравляем, вы приняты! ${p.date ? `Подтвердите место в университете до ${p.dateText}, иначе его могут отдать другому. Затем отметьте это в приложении.` : 'Теперь подтвердите место в университете и отметьте это в приложении.'}`,
+    (p) => `Congratulations, you are admitted! ${p.date ? `Confirm your place with the university by ${p.dateText}, or it may go to someone else. Then mark that in the app.` : 'Now confirm your place with the university, then mark that in the app.'}`,
+  ),
+};
+/** What to do when the last day has gone by with it. */
+const CLOSED: Partial<Record<Status, Names>> = {
+  draft: ["Keyingi qabul e'lon qilinishi bilan arizangizni o'zimiz o'tkazamiz va xabar beramiz.", 'Как только объявят следующий набор, мы сами перенесём заявку и сообщим вам.', 'As soon as the next intake is announced we will move your application and tell you.'],
+  fix: ["Arizani ochib, keyingi qabulni tanlang yoki «Xabarlar» bo'limida bizga yozing.", 'Откройте заявку и выберите следующий набор или напишите нам в разделе «Сообщения».', 'Open the application and choose the next intake, or write to us in Messages.'],
+  preparing: ["Ulgurmagan bo'lsangiz, «Xabarlar» bo'limida bizga yozing: keyingi qabulni birga tanlaymiz.", 'Если не успели, напишите нам в разделе «Сообщения»: вместе выберем следующий набор.', 'If you did not make it, write to us in Messages and we will choose the next intake together.'],
+};
+const statusLine = (i: 0 | 1 | 2, clock: string): Line => (p) => {
+  const own = p.own ? OWN_STATUS[p.status]?.[i](p) : '';
+  return (own ? [own, p.note] : [STATUS_BODY[p.status][i], p.at && `${p.atText} (${clock}).`, STATUS_NEXT[p.status]?.[i](p), p.note]).filter(Boolean).join(' ');
+};
+
 const TEXTS = {
   status: {
     title: t((p) => `${p.uni}: ${p.statusText.toLowerCase()}`, (p) => `${p.uni}: ${p.statusText.toLowerCase()}`, (p) => `${p.uni}: ${p.statusText.toLowerCase()}`),
-    body: t(
-      (p) => [STATUS_BODY[p.status][0], p.at && `${p.atText} (Toshkent vaqti).`, STATUS_NEXT[p.status]?.[0](p), p.note].filter(Boolean).join(' '),
-      (p) => [STATUS_BODY[p.status][1], p.at && `${p.atText} (по Ташкенту).`, STATUS_NEXT[p.status]?.[1](p), p.note].filter(Boolean).join(' '),
-      (p) => [STATUS_BODY[p.status][2], p.at && `${p.atText} (Tashkent time).`, STATUS_NEXT[p.status]?.[2](p), p.note].filter(Boolean).join(' '),
-    ),
+    body: t(statusLine(0, 'Toshkent vaqti'), statusLine(1, 'по Ташкенту'), statusLine(2, 'Tashkent time')),
   },
   note: {
     title: t((p) => `${p.uni}: yangi izoh`, (p) => `${p.uni}: новый комментарий`, (p) => `${p.uni}: a new note`),
@@ -151,15 +198,24 @@ const TEXTS = {
     ),
     body: t(
       (p) => (p.late
-        ? `Bizga yuborish muddati o'tdi, universitet esa ${p.dateText} kunigacha qabul qiladi. Ulgurishga harakat qilamiz, lekin ulgurmasligimiz ham mumkin.`
-        : `Arizani bizga ${p.dateText} kunigacha yuboring, shunda universitetga vaqtida topshiramiz.${p.about ? " Aniq muddatni universitet hali e'lon qilmagan." : ''}`),
+        ? `Bizga yuborish muddati o'tdi, universitet esa ${p.dateText} kunigacha qabul qiladi. ${p.own ? "Bugunoq yuboring, tezda tekshiramiz, yoki kutmasdan universitetga o'zingiz topshiring." : 'Ulgurishga harakat qilamiz, lekin ulgurmasligimiz ham mumkin.'}`
+        : `Arizani bizga ${p.dateText} kunigacha yuboring, shunda ${p.own ? "uni tekshirib beramiz va universitetga o'zingiz vaqtida topshirasiz" : 'universitetga vaqtida topshiramiz'}.${p.about ? EXACT[0] : ''}`),
       (p) => (p.late
-        ? `Срок отправки нам прошёл, но университет принимает заявки до ${p.dateText}. Мы постараемся успеть, но можем и не успеть.`
-        : `Отправьте нам заявку до ${p.dateText}, чтобы мы успели подать её в университет.${p.about ? ' Точный срок университет ещё не объявил.' : ''}`),
+        ? `Срок отправки нам прошёл, но университет принимает заявки до ${p.dateText}. ${p.own ? 'Отправьте её нам сегодня, мы быстро проверим, или подайте сами, не дожидаясь нас.' : 'Мы постараемся успеть, но можем и не успеть.'}`
+        : `Отправьте нам заявку до ${p.dateText}, чтобы мы успели ${p.own ? 'её проверить, а вы вовремя подали её в университет' : 'подать её в университет'}.${p.about ? EXACT[1] : ''}`),
       (p) => (p.late
-        ? `It was due to us already, but the university takes applications until ${p.dateText}. We will try to make it, but we may not.`
-        : `Send us the application by ${p.dateText} so that we can submit it in time.${p.about ? ' The university has not announced the exact day yet.' : ''}`),
+        ? `It was due to us already, but the university takes applications until ${p.dateText}. ${p.own ? 'Send it to us today for a quick check, or submit it yourself without waiting for us.' : 'We will try to make it, but we may not.'}`
+        : `Send us the application by ${p.dateText} so that we can ${p.own ? 'check it and you can submit it in time' : 'submit it in time'}.${p.about ? EXACT[2] : ''}`),
     ),
+  },
+  // Where the student submits it themselves, once we have checked it.
+  submit: {
+    title: t(
+      (p) => (p.about && !p.days ? `${p.uni}: topshirish vaqti keldi` : p.days ? `${p.uni}: topshirishga ${p.daysText} qoldi` : `${p.uni}: topshirish uchun oxirgi kun bugun`),
+      (p) => (p.about && !p.days ? `${p.uni}: пора подавать` : p.days ? `${p.uni}: на подачу ${p.daysText}` : `${p.uni}: сегодня последний день подачи`),
+      (p) => (p.about && !p.days ? `${p.uni}: time to submit` : p.days ? `${p.uni}: ${p.daysText} left to submit` : `${p.uni}: today is the last day to submit`),
+    ),
+    body: HAND_IN,
   },
   intake: {
     title: t((p) => `${p.uni}: keyingi qabul`, (p) => `${p.uni}: следующий набор`, (p) => `${p.uni}: the next intake`),
@@ -177,9 +233,15 @@ const TEXTS = {
       (p) => (p.about ? `${p.uni}: the expected closing day has passed` : `${p.uni}: applications have closed`),
     ),
     body: t(
-      (p) => (p.student ? `${p.student}: ariza topshirilmay qoldi. Talaba bilan keyingi qabulni kelishing.` : `Oxirgi kun ${p.dateText} edi. ${p.status === 'fix' ? "Arizani ochib, keyingi qabulni tanlang yoki «Xabarlar» bo'limida bizga yozing." : "Keyingi qabul e'lon qilinishi bilan arizangizni o'zimiz o'tkazamiz va xabar beramiz."}`),
-      (p) => (p.student ? `${p.student}: заявка осталась неподанной. Договоритесь со студентом о следующем наборе.` : `Последний день был ${p.dateText}. ${p.status === 'fix' ? 'Откройте заявку и выберите следующий набор или напишите нам в разделе «Сообщения».' : 'Как только объявят следующий набор, мы сами перенесём заявку и сообщим вам.'}`),
-      (p) => (p.student ? `${p.student}: the application was not submitted. Agree on the next intake with the student.` : `The last day was ${p.dateText}. ${p.status === 'fix' ? 'Open the application and choose the next intake, or write to us in Messages.' : 'As soon as the next intake is announced we will move your application and tell you.'}`),
+      (p) => (p.student
+        ? `${p.student}: ${p.own ? "ariza topshirilgani belgilanmagan. Talabadan so'rang, topshirmagan bo'lsa, keyingi qabulni kelishing." : 'ariza topshirilmay qoldi. Talaba bilan keyingi qabulni kelishing.'}`
+        : `Oxirgi kun ${p.dateText} edi. ${CLOSED[p.status]?.[0] ?? CLOSED.draft![0]}${p.own ? " Uni o'zingiz topshirib bo'lgan bo'lsangiz, buni ilovada belgilang." : ''}`),
+      (p) => (p.student
+        ? `${p.student}: ${p.own ? 'заявка не отмечена как поданная. Спросите студента и, если он её не подал, договоритесь о следующем наборе.' : 'заявка осталась неподанной. Договоритесь со студентом о следующем наборе.'}`
+        : `Последний день был ${p.dateText}. ${CLOSED[p.status]?.[1] ?? CLOSED.draft![1]}${p.own ? ' Если вы уже подали её сами, отметьте это в приложении.' : ''}`),
+      (p) => (p.student
+        ? `${p.student}: ${p.own ? 'the application is not marked as submitted. Ask the student, and if it was not, agree on the next intake.' : 'the application was not submitted. Agree on the next intake with the student.'}`
+        : `The last day was ${p.dateText}. ${CLOSED[p.status]?.[2] ?? CLOSED.draft![2]}${p.own ? ' If you have already submitted it yourself, mark that in the app.' : ''}`),
     ),
   },
   gone: {
@@ -192,14 +254,14 @@ const TEXTS = {
   },
   waiting: {
     title: t(
-      (p) => (p.student ? `${p.uni}: talaba hali javob bermadi` : `${p.uni}: tuzatishingizni kutyapmiz`),
-      (p) => (p.student ? `${p.uni}: от студента пока нет ответа` : `${p.uni}: ждём вашего исправления`),
-      (p) => (p.student ? `${p.uni}: no answer from the student yet` : `${p.uni}: we are waiting for your fix`),
+      (p) => (p.student ? `${p.uni}: talaba hali javob bermadi` : p.own ? `${p.uni}: universitet sizdan javob kutyapti` : `${p.uni}: tuzatishingizni kutyapmiz`),
+      (p) => (p.student ? `${p.uni}: от студента пока нет ответа` : p.own ? `${p.uni}: университет ждёт от вас ответа` : `${p.uni}: ждём вашего исправления`),
+      (p) => (p.student ? `${p.uni}: no answer from the student yet` : p.own ? `${p.uni}: the university is waiting for you` : `${p.uni}: we are waiting for your fix`),
     ),
     body: t(
-      (p) => (p.student ? `${p.student}: tuzatish ${p.daysText} oldin so'ralgan.` : `Tuzatishni ${p.daysText} oldin so'ragan edik. Arizani ochsangiz, nima kerakligi yozilgan.`),
-      (p) => (p.student ? `${p.student}: исправление запрошено ${p.daysText} назад.` : `Мы попросили об исправлении ${p.daysText} назад. Откройте заявку, там написано, что нужно.`),
-      (p) => (p.student ? `${p.student}: the fix was asked for ${p.daysText} ago.` : `We asked for a fix ${p.daysText} ago. Open the application to see what is needed.`),
+      (p) => (p.student ? `${p.student}: tuzatish ${p.daysText} oldin so'ralgan.` : p.own ? `U ${p.daysText} oldin yana bir narsa so'ragan. Yuborgan bo'lsangiz, buni ilovada belgilang.` : `Tuzatishni ${p.daysText} oldin so'ragan edik. Arizani ochsangiz, nima kerakligi yozilgan.`),
+      (p) => (p.student ? `${p.student}: исправление запрошено ${p.daysText} назад.` : p.own ? `Он попросил кое-что ещё ${p.daysText} назад. Если вы это уже отправили, отметьте в приложении.` : `Мы попросили об исправлении ${p.daysText} назад. Откройте заявку, там написано, что нужно.`),
+      (p) => (p.student ? `${p.student}: the fix was asked for ${p.daysText} ago.` : p.own ? `It asked for something more ${p.daysText} ago. If you have sent it, mark that in the app.` : `We asked for a fix ${p.daysText} ago. Open the application to see what is needed.`),
     ),
   },
   interview: {
@@ -217,17 +279,17 @@ const TEXTS = {
       (p) => (p.days ? `${p.uni}: ${p.daysText} left to answer` : `${p.uni}: today is the last day to answer`),
     ),
     body: t(
-      (p) => (p.student ? `${p.student} taklifga hali javob bermadi. Oxirgi kun ${p.dateText}.` : `O'rningizni ${p.dateText} kunigacha tasdiqlang, aks holda u boshqaga berilishi mumkin.`),
-      (p) => (p.student ? `Ответа на предложение пока нет: ${p.student}. Последний день ${p.dateText}.` : `Подтвердите место до ${p.dateText}, иначе его могут отдать другому.`),
-      (p) => (p.student ? `${p.student} has not answered the offer yet. The last day is ${p.dateText}.` : `Confirm your place by ${p.dateText}, or it may go to someone else.`),
+      (p) => (p.student ? `${p.student} taklifga hali javob bermadi. Oxirgi kun ${p.dateText}.` : `O'rningizni ${p.own ? 'universitetda ' : ''}${p.dateText} kunigacha tasdiqlang, aks holda u boshqaga berilishi mumkin.${p.own ? ' Keyin buni ilovada belgilang.' : ''}`),
+      (p) => (p.student ? `Ответа на предложение пока нет: ${p.student}. Последний день ${p.dateText}.` : `Подтвердите место ${p.own ? 'в университете ' : ''}до ${p.dateText}, иначе его могут отдать другому.${p.own ? ' Затем отметьте это в приложении.' : ''}`),
+      (p) => (p.student ? `${p.student} has not answered the offer yet. The last day is ${p.dateText}.` : `Confirm your place ${p.own ? 'with the university ' : ''}by ${p.dateText}, or it may go to someone else.${p.own ? ' Then mark that in the app.' : ''}`),
     ),
   },
   unanswered: {
     title: t((p) => `${p.uni}: taklif javob kutyapti`, (p) => `${p.uni}: предложение ждёт ответа`, (p) => `${p.uni}: the offer waits for an answer`),
     body: t(
-      (p) => (p.student ? `${p.student} taklifga ${p.daysText}dan beri javob bermadi.` : `Sizga o'rin ${p.daysText} oldin taklif qilingan. Ilovada tasdiqlang yoki rad eting.`),
-      (p) => (p.student ? `${p.student}: ответа на предложение нет уже ${p.daysText}.` : `Место предложили ${p.daysText} назад. Подтвердите его в приложении или откажитесь.`),
-      (p) => (p.student ? `${p.student} has not answered the offer for ${p.daysText}.` : `You were offered a place ${p.daysText} ago. Confirm it in the app or decline it.`),
+      (p) => (p.student ? `${p.student} taklifga ${p.daysText}dan beri javob bermadi.` : `Sizga o'rin ${p.daysText} oldin taklif qilingan. ${p.own ? 'Universitetga javob bering va javobingizni ilovada belgilang.' : 'Ilovada tasdiqlang yoki rad eting.'}`),
+      (p) => (p.student ? `${p.student}: ответа на предложение нет уже ${p.daysText}.` : `Место предложили ${p.daysText} назад. ${p.own ? 'Ответьте университету и отметьте свой ответ в приложении.' : 'Подтвердите его в приложении или откажитесь.'}`),
+      (p) => (p.student ? `${p.student} has not answered the offer for ${p.daysText}.` : `You were offered a place ${p.daysText} ago. ${p.own ? 'Answer the university, then mark your answer in the app.' : 'Confirm it in the app or decline it.'}`),
     ),
   },
   no_day: {
@@ -289,17 +351,17 @@ const TEXTS = {
   closing: {
     title: t((p) => `${p.uni}: oxirgi kun ${p.dateText}`, (p) => `${p.uni}: последний день ${p.dateText}`, (p) => `${p.uni}: closes ${p.about ? '' : 'on '}${p.dateText}`),
     body: t(
-      (p) => `${p.student}: ariza ${p.dateText} kunigacha topshirilishi kerak.`,
-      (p) => `${p.student}: заявку нужно подать до ${p.dateText}.`,
-      (p) => `${p.student}: the application has to be submitted by ${p.dateText}.`,
+      (p) => `${p.student}: ${p.own ? `tezroq tekshiring, talaba arizani ${p.dateText} kunigacha o'zi topshirishi kerak` : `ariza ${p.dateText} kunigacha topshirilishi kerak`}.`,
+      (p) => `${p.student}: ${p.own ? `проверьте поскорее, студент должен сам подать заявку до ${p.dateText}` : `заявку нужно подать до ${p.dateText}`}.`,
+      (p) => `${p.student}: ${p.own ? `check it soon, the student has to submit it by ${p.dateText}` : `the application has to be submitted by ${p.dateText}`}.`,
     ),
   },
   no_answer: {
     title: t((p) => `${p.uni}: javob kelmadi`, (p) => `${p.uni}: ответа нет`, (p) => `${p.uni}: no answer yet`),
     body: t(
-      (p) => `${p.student}: javob ${p.dateText} kunigacha kutilgan edi. Universitetdan so'rang.`,
-      (p) => `${p.student}: ответ ждали до ${p.dateText}. Спросите университет.`,
-      (p) => `${p.student}: the answer was expected by ${p.dateText}. Ask the university.`,
+      (p) => (p.own ? `Javob ${p.dateText} kunigacha kutilgan edi. ${p.own === 2 ? "Universitet saytidagi sahifangizni ko'ring yoki universitetdan so'rang" : "Universitetdan so'rang"}, javobini esa ilovada belgilang.` : `${p.student}: javob ${p.dateText} kunigacha kutilgan edi. Universitetdan so'rang.`),
+      (p) => (p.own ? `Ответ ждали до ${p.dateText}. ${p.own === 2 ? 'Загляните в свой кабинет на сайте университета или спросите его' : 'Спросите университет'}, а ответ отметьте в приложении.` : `${p.student}: ответ ждали до ${p.dateText}. Спросите университет.`),
+      (p) => (p.own ? `The answer was expected by ${p.dateText}. ${p.own === 2 ? 'Look into your account on the university website or ask the university' : 'Ask the university'}, then mark the answer in the app.` : `${p.student}: the answer was expected by ${p.dateText}. Ask the university.`),
     ),
   },
   student_step: {
@@ -354,7 +416,7 @@ export function noticeText(kind: NoticeKind, params: NoticeParams, lang: Lang): 
   const i = LANGS.indexOf(lang);
   const about = params.about ? ['taxminan ', 'примерно ', 'about '][i] : '';
   const p = {
-    uni: '', note: '', reason: '', date: '', days: 0, at: '', place: '', subject: '', name: '', student: '', text: '', count: 0, term: '', late: 0, about: 0, ...params,
+    uni: '', note: '', reason: '', date: '', days: 0, at: '', place: '', subject: '', name: '', student: '', text: '', count: 0, term: '', late: 0, about: 0, own: 0, ...params,
     status: params.status ?? 'draft', doc: params.doc ?? 'other',
     docName: nameOf((DOC_TYPES[params.doc!] ?? DOC_TYPES.other).names, lang),
     dateText: about + dayText(params.date, lang),

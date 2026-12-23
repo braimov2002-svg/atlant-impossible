@@ -97,7 +97,9 @@ function NextPanel({ now }: { now: Now }) {
       case 'offer': return [t('offer'), app.offer_until ? t(app.offer_until < today ? 'offer_late' : 'offer_text', { uni, day: f.day(app.offer_until) }) : t('offer_text_no_day', { uni })];
       case 'won': return [a('won'), t('won_text', { uni })];
       case 'fix': return [t('fix'), t('fix_text', { uni })];
-      case 'interview': return [t('interview'), t('interview_text', { uni, when: f.moment(app.interview_at) })];
+      case 'interview': return [t('interview'), app.interview_at ? t('interview_text', { uni, when: f.moment(app.interview_at) }) : t('interview_text_no_day', { uni })];
+      case 'submit':
+        return [t('submit'), [t(app.program.method === 'portal' ? 'submit_text' : 'submit_text_else', { uni }), app.close_on && t(app.close_sure ? 'submit_by' : 'submit_by_about', { day: f.day(app.close_on) })].filter(Boolean).join(' ')];
       case 'papers': return [t('papers', { n: app.docs.total - app.docs.done }), by('papers_text'), 'upload-simple'];
       case 'fields': return [t('fields', { n: now.fields }), by('send_text'), 'note-pencil'];
       case 'send': return [t('send'), by('send_text'), 'paper-plane-tilt'];
@@ -111,7 +113,7 @@ function NextPanel({ now }: { now: Now }) {
       <h2 className="answer">{title}</h2>
       <p className="lead">{text}</p>
       {!top && <Route line={app.line} shape="mini" />}
-      <Btn size="l" to={`/apps/${app.id}`} icon={icon}>{t(kind === 'won' ? 'send_btn' : `${kind}_btn`)}</Btn>
+      <Btn size="l" to={`/apps/${app.id}`} icon={icon}>{t(kind === 'won' || kind === 'submit' ? 'send_btn' : `${kind}_btn`)}</Btn>
     </section>
   );
 }

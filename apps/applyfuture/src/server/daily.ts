@@ -5,7 +5,7 @@ import type { Rates } from '../shared/rounds';
 import { CURRENCIES, type Currency } from '../shared/names';
 import type { NoticeKind } from '../shared/notify';
 import { eraseStudent } from './accounts';
-import { refreshDrafts, startsFor } from './apps';
+import { byStudent, ownParam, refreshDrafts, startsFor, withUs } from './apps';
 import { outdateStmts, renewLate } from './catalog';
 import { all, first, parse, run, stamp, stmt, type Bindings } from './db';
 import { dropFiles, type FileRow } from './files';
@@ -165,11 +165,15 @@ const LAST = `CASE WHEN x.send_by < p.today THEN x.close_on ELSE x.send_by END`;
 const toSend = countdown(`(${LAST})`, [1, 3, 7, 14]);
 const toAnswer = countdown('x.offer_until', [1, 3, 7]);
 const toHandIn = countdown('x.close_on', [0, 1, 3]);
+const toSubmit = countdown('x.close_on', [0, 1, 3, 7, 14]);
 const toStart = countdown(`(x.term || '-01')`, [45, 60, 90, 120]);
 const valid = countdown('x.expires_on', [7, 30, 90]);
 
 const UNI = `'uni', json_extract(x.uni, '$.name')`;
 const ABOUT = `'about', CASE x.close_sure WHEN 0 THEN 1 END`;
+/** The student deals with the university themselves: they hear of it in other words, and once we have checked it nobody of us does. */
+const own = byStudent('x');
+const HAND = ownParam('x');
 const PAGE = `'/apps/' || x.id`;
 const OWNER = 'JOIN users u ON u.id = x.user_id AND u.active = 1';
 /** The same reminder for whoever keeps the application, with the name of the student. */
@@ -184,6 +188,7 @@ const waited = `CAST(julianday(p.today) - julianday(date(${ASKED}, '+5 hours')) 
 const asked = `${ASKED} || ':' || CASE WHEN ${waited} >= 14 THEN 14 WHEN ${waited} >= 7 THEN 7 ELSE 3 END`;
 /** When the university should have answered. */
 const ANSWER = `coalesce(x.expected_on, date(x.sent_at, '+60 days'))`;
+const silent = `x.status IN ('sent', 'mailed', 'review', 'interview', 'waitlist') AND ${ANSWER} < p.today AND ${ANSWER} >= date(p.today, '-60 days') AND NOT (x.status = 'interview' AND x.interview_at > p.now)`;
 /** The last day has passed and the university never had it. */
 const missed = `x.sent_at IS NULL AND x.close_on < p.today AND x.close_on >= date(p.today, '-14 days')`;
 /** The programme of the application is in the catalog today (as `p`, which hides the one of today and now: there ?1 is the day). */
@@ -199,37 +204,42 @@ const REMINDERS: Reminder[] = [
     from: `applications x ${OWNER} WHERE x.status = 'interview' AND x.interview_at > p.now AND date(x.interview_at, '+5 hours') <= date(p.today, '+1 day') ORDER BY x.interview_at`,
   },
   {
-    kind: 'offer', params: `${UNI}, 'days', ${toAnswer.left}, 'date', x.offer_until`, link: PAGE, once: `x.id || ':' || ${toAnswer.step}`,
+    kind: 'offer', params: `${UNI}, 'days', ${toAnswer.left}, 'date', x.offer_until, ${HAND}`, link: PAGE, once: `x.id || ':' || ${toAnswer.step}`,
     from: `applications x ${OWNER} WHERE x.status = 'accepted' AND ${toAnswer.soon} ORDER BY x.offer_until`,
-    keeper: keeper(`${UNI}, 'days', ${toAnswer.left}, 'date', x.offer_until`, toAnswer.step, `x.status = 'accepted' AND ${toAnswer.soon} ORDER BY x.offer_until`),
+    keeper: keeper(`${UNI}, 'days', ${toAnswer.left}, 'date', x.offer_until`, toAnswer.step, `x.status = 'accepted' AND NOT ${own} AND ${toAnswer.soon} ORDER BY x.offer_until`),
   },
   {
     // Not every university names a last day.
-    kind: 'unanswered', params: `${UNI}, 'days', ${waited}`, link: PAGE, once: `x.id || ':' || ${asked}`,
+    kind: 'unanswered', params: `${UNI}, 'days', ${waited}, ${HAND}`, link: PAGE, once: `x.id || ':' || ${asked}`,
     from: `applications x ${OWNER} WHERE x.status = 'accepted' AND x.offer_until IS NULL AND ${waited} BETWEEN 3 AND 60`,
-    keeper: keeper(`${UNI}, 'days', ${waited}`, asked, `x.status = 'accepted' AND x.offer_until IS NULL AND ${waited} BETWEEN 3 AND 60`),
+    keeper: keeper(`${UNI}, 'days', ${waited}`, asked, `x.status = 'accepted' AND NOT ${own} AND x.offer_until IS NULL AND ${waited} BETWEEN 3 AND 60`),
   },
   {
     // It lies with us while the last day of the university comes near.
-    kind: 'closing', ...keeper(`${UNI}, 'date', x.close_on, ${ABOUT}`, toHandIn.step, `x.status IN ('submitted', 'preparing') AND x.sent_at IS NULL AND ${toHandIn.soon} ORDER BY x.close_on`),
+    kind: 'closing', ...keeper(`${UNI}, 'date', x.close_on, ${ABOUT}, ${HAND}`, toHandIn.step, `${withUs('x')} AND x.sent_at IS NULL AND ${toHandIn.soon} ORDER BY x.close_on`),
   },
   {
-    kind: 'deadline', params: `${UNI}, 'days', ${toSend.left}, 'date', ${LAST}, 'late', CASE WHEN x.send_by < p.today THEN 1 END, ${ABOUT}`, link: PAGE, once: `x.id || ':' || ${toSend.step}`,
+    // It is checked, and the student submits it themselves.
+    kind: 'submit', params: `${UNI}, 'days', ${toSubmit.left}, 'date', x.close_on, ${ABOUT}, ${HAND}`, link: PAGE, once: `x.id || ':' || ${toSubmit.step}`,
+    from: `applications x ${OWNER} WHERE x.status = 'preparing' AND x.sent_at IS NULL AND ${own} AND ${toSubmit.soon} ORDER BY x.close_on`,
+  },
+  {
+    kind: 'deadline', params: `${UNI}, 'days', ${toSend.left}, 'date', ${LAST}, 'late', CASE WHEN x.send_by < p.today THEN 1 END, ${ABOUT}, ${HAND}`, link: PAGE, once: `x.id || ':' || ${toSend.step}`,
     // Not for a draft that cannot be sent: its start comes before the student has finished school or university.
     from: `applications x ${OWNER} LEFT JOIN profiles s ON s.user_id = x.user_id
             WHERE ((x.status = 'draft' AND x.term >= ${readySql(`json_extract(x.program, '$.level')`)}) OR (x.status = 'fix' AND x.sent_at IS NULL)) AND ${toSend.soon} ORDER BY ${LAST}`,
   },
   {
-    // What was asked for and has not come. Close to the last day the reminder above says it.
-    kind: 'waiting', params: `${UNI}, 'days', ${waited}`, link: PAGE, once: `x.id || ':' || ${asked}`,
+    // What was asked for and has not come. Close to the last day the reminder above says it. What the university asks for goes to whoever has applied there.
+    kind: 'waiting', params: `${UNI}, 'days', ${waited}, 'own', CASE WHEN x.sent_at IS NOT NULL AND ${own} THEN 1 END`, link: PAGE, once: `x.id || ':' || ${asked}`,
     from: `applications x ${OWNER} WHERE x.status = 'fix' AND ${waited} BETWEEN 3 AND 30 AND (x.sent_at IS NOT NULL OR x.send_by IS NULL OR x.send_by > date(p.today, '+14 days'))`,
-    keeper: keeper(`${UNI}, 'days', ${waited}`, asked, `x.status = 'fix' AND ${waited} BETWEEN 7 AND 30 AND (x.sent_at IS NOT NULL OR x.close_on IS NULL OR x.close_on >= p.today)`),
+    keeper: keeper(`${UNI}, 'days', ${waited}`, asked, `x.status = 'fix' AND ${waited} BETWEEN 7 AND 30 AND (CASE WHEN x.sent_at IS NOT NULL THEN NOT ${own} ELSE x.close_on IS NULL OR x.close_on >= p.today END)`),
   },
   {
     // Drafts with another start to go to have gone there already, or go tomorrow (refreshDrafts).
-    kind: 'closed', params: `${UNI}, 'date', x.close_on, 'status', x.status, ${ABOUT}`, link: PAGE, once: `x.id || ':' || x.close_on`,
-    from: `applications x ${OWNER} LEFT JOIN profiles s ON s.user_id = x.user_id WHERE x.status IN ('draft', 'fix') AND ${missed} AND NOT (x.status = 'draft' AND NOT ${twin} AND ${listed(goes)})`,
-    keeper: keeper(`${UNI}, 'date', x.close_on, 'status', x.status, ${ABOUT}`, 'x.close_on', `x.status IN ('fix', 'submitted', 'preparing') AND ${missed}`),
+    kind: 'closed', params: `${UNI}, 'date', x.close_on, 'status', x.status, ${ABOUT}, ${HAND}`, link: PAGE, once: `x.id || ':' || x.close_on`,
+    from: `applications x ${OWNER} LEFT JOIN profiles s ON s.user_id = x.user_id WHERE (x.status IN ('draft', 'fix') OR (x.status = 'preparing' AND ${own})) AND ${missed} AND NOT (x.status = 'draft' AND NOT ${twin} AND ${listed(goes)})`,
+    keeper: keeper(`${UNI}, 'date', x.close_on, 'status', x.status, ${ABOUT}, ${HAND}`, 'x.close_on', `(x.status = 'fix' OR ${withUs('x')}) AND ${missed}`),
   },
   {
     // A start whose last day nobody has announced: nothing above speaks of it.
@@ -246,9 +256,10 @@ const REMINDERS: Reminder[] = [
     from: `documents x ${OWNER} WHERE x.replaced_by IS NULL AND ${valid.soon} ORDER BY x.expires_on, x.part != 'main', x.id`,
   },
   {
-    // The day the university named, or two months: after that somebody has to ask it.
-    kind: 'no_answer', ...keeper(`${UNI}, 'date', ${ANSWER}`, ANSWER, `x.status IN ('sent', 'mailed', 'review', 'interview', 'waitlist')
-            AND ${ANSWER} < p.today AND ${ANSWER} >= date(p.today, '-60 days') AND NOT (x.status = 'interview' AND x.interview_at > p.now)`),
+    // The day the university named, or two months: after that whoever has applied there has to ask it.
+    kind: 'no_answer', params: `${UNI}, 'date', ${ANSWER}, ${HAND}`, link: PAGE, once: `x.id || ':' || ${ANSWER}`,
+    from: `applications x ${OWNER} WHERE ${silent} AND ${own}`,
+    keeper: keeper(`${UNI}, 'date', ${ANSWER}`, ANSWER, `${silent} AND NOT ${own}`),
   },
   {
     kind: 'overdue', params: `'count', count(*)`, link: `'/staff/queue'`, once: `u.id || ':' || p.today`,

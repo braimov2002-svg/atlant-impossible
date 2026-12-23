@@ -22,7 +22,7 @@ const sql = (q: string, ...p: (string | number | null)[]) => env.DB.prepare(q).b
 beforeAll(async () => {
   await startDb();
   // One programme for each addApp below; this job asks for nothing but their codes.
-  uni = await addUniversity({ programs: [program(), ...Array.from({ length: 300 }, (_, i) => ({ code: `p${i + 1}` }) as Program)] });
+  uni = await addUniversity({ submit: 'cabinet', programs: [program(), ...Array.from({ length: 300 }, (_, i) => ({ code: `p${i + 1}` }) as Program)] });
   admin = await addUser({ email: 'admin@example.com', role: 'admin' });
   keeper = await addUser({ email: 'keeper@example.com', role: 'staff' });
   other = await addUser({ email: 'other@example.com', role: 'staff' });
@@ -49,8 +49,11 @@ async function insert(table: string, row: Record<string, string | number | null>
   return res.meta.last_row_id;
 }
 let n = 0;
+/** To a partner, unless it is told otherwise: we hand it in. */
 const insertApp = (row: Record<string, string | number | null>) =>
-  insert('applications', { user_id: student, university_id: uni, uni: '{"name":"Sejong University"}', program: '{}', close_sure: 1, ...row });
+  insert('applications', { user_id: student, university_id: uni, uni: '{"name":"Sejong University","submit":"cabinet"}', program: '{}', close_sure: 1, ...row });
+/** On the university's own site, by the student. */
+const OWN = { uni: '{"name":"Sejong University","submit":"portal"}', program: '{"method":"portal"}' };
 /** Each for another programme of the university. */
 const addApp = (row: Record<string, string | number | null>) => insertApp({ program_code: `p${++n}`, ...row });
 async function addDoc(row: Record<string, string | number | null>) {
@@ -321,6 +324,86 @@ describe('reminders', () => {
       { user_id: student, params: { uni: 'Sejong University', date: close_on, status: 'draft' }, link: `/apps/${draft}`, mail: 1 },
       { user_id: student, params: { uni: 'Sejong University', date: close_on, status: 'fix' }, link: `/apps/${fix}`, mail: 1 },
     ]);
+  });
+
+  it('what the student submits themselves, once it is checked: 14, 7, 3 and 1 days before the last day, and on that day', async () => {
+    const close_on = '2027-02-10';
+    const id = await addApp({ ...OWN, status: 'preparing', close_on, staff_id: keeper });
+    // From before it was written down who submits it, and in what way.
+    const old = await addApp({ uni: '{"name":"Sejong University"}', status: 'preparing', close_on });
+    // We submit it; it is not checked yet; the university has it.
+    await addApp({ status: 'preparing', close_on });
+    for (const status of ['submitted', 'fix', 'sent', 'withdrawn']) await addApp({ ...OWN, status, close_on });
+    await addApp({ ...OWN, status: 'preparing', close_on, sent_at: '2027-01-02 08:00:00' });
+    for (let left = 16; left >= -1; left--) {
+      await run(addDays(close_on, -left));
+      await run(addDays(close_on, -left), '09:07');
+    }
+    const told = await given('submit');
+    const word = (app: number, own: number) => [14, 7, 3, 1, 0].map((days) => ({ user_id: student, params: { uni: 'Sejong University', days, date: close_on, own }, link: `/apps/${app}`, mail: 1 }));
+    expect(told.filter((x) => x.link === `/apps/${id}`)).toEqual(word(id, 2));
+    expect(told.filter((x) => x.link !== `/apps/${id}`)).toEqual(word(old, 1));
+    expect(noticeText('submit', told[0].params, 'en')).toEqual({
+      title: 'Sejong University: 14 days left to submit',
+      body: 'Your documents are checked. Now submit the application yourself on the university website by 10 February 2027, then mark it in the app.',
+    });
+  });
+
+  it('and again when that day is published only later, or moves', async () => {
+    const id = await addApp({ ...OWN, status: 'preparing', close_on: null });
+    const move = (close_on: string, close_sure = 1) => sql('UPDATE applications SET close_on = ?, close_sure = ? WHERE id = ?', close_on, close_sure, id);
+    await run();
+    expect(await given('submit')).toEqual([]);
+    await move(addDays(DAY, 6), 0);
+    await run(addDays(DAY, 1));
+    await run(addDays(DAY, 2));
+    expect((await given('submit')).map((x) => [x.params.days, x.params.about])).toEqual([[5, 1]]);
+    await move(addDays(DAY, 16));
+    await run(addDays(DAY, 2));
+    await run(addDays(DAY, 3));
+    expect((await given('submit')).map((x) => [x.params.days, x.params.about])).toEqual([[5, 1], [14, undefined]]);
+  });
+
+  it('what the student has in their own hands is no work of ours: they hear of it, and nobody else', async () => {
+    const mine = (row: object) => addApp({ ...OWN, staff_id: keeper, ...row });
+    const since = async (row: { status: string }, days: number) => {
+      const id = await mine(row);
+      await insert('events', { application_id: id, kind: 'status', status: row.status, created_at: `${addDays(DAY, -days)} 08:00:00` });
+      return id;
+    };
+    const sent_at = '2027-01-02 08:00:00';
+    const of = {
+      closed: await mine({ status: 'preparing', close_on: addDays(DAY, -1), send_due: null }),
+      offer: await mine({ status: 'accepted', sent_at, offer_until: addDays(DAY, 3) }),
+      unanswered: await since({ status: 'accepted', sent_at } as never, 7),
+      waiting: await since({ status: 'fix', sent_at } as never, 7),
+      no_answer: await mine({ status: 'review', sent_at, expected_on: addDays(DAY, -1) }),
+      submit: await mine({ status: 'preparing', close_on: addDays(DAY, 3) }),
+    };
+    await run();
+    expect(await many('SELECT kind, link FROM notifications WHERE user_id = ? ORDER BY link', student)).toEqual(Object.entries(of).map(([kind, id]) => ({ kind, link: `/apps/${id}` })).sort((a, b) => a.link.localeCompare(b.link)));
+    expect(await many('SELECT kind FROM notifications WHERE user_id != ?', student)).toEqual([]);
+    for (const kind of Object.keys(of)) expect((await given(kind))[0].params.own, kind).toBeGreaterThan(0);
+    expect(noticeText('no_answer', (await given('no_answer'))[0].params, 'en').body).toContain('Look into your account on the university website');
+
+    // Until we have checked it, that is work of ours like any other.
+    await sql('DELETE FROM applications');
+    await sql('DELETE FROM notifications');
+    await mine({ status: 'submitted', close_on: addDays(DAY, 1), check_due: addDays(DAY, -1) });
+    await mine({ status: 'submitted', close_on: addDays(DAY, -1), check_due: addDays(DAY, -1) });
+    await since({ status: 'fix' }, 7);
+    await run();
+    expect((await many('SELECT kind FROM notifications WHERE user_id = ? ORDER BY kind', keeper)).map((x) => x.kind)).toEqual(['closed', 'closing', 'overdue', 'waiting']);
+    expect(noticeText('closing', (await given('closing'))[0].params, 'en').body).toBe('s1: check it soon, the student has to submit it by 21 January 2027.');
+    // For our own fix it is us they keep waiting.
+    expect((await given('waiting')).map((x) => x.params.own)).toEqual([undefined, undefined]);
+  });
+
+  it('a draft goes by who submits it today, whatever it was when it was begun', async () => {
+    const there = await addUniversity({ slug: 'own-hand', submit: 'portal' });
+    const [ours, own] = [await addApp({ ...OWN, send_by: DAY }), await insertApp({ university_id: there, program_code: 'bachelor-en', send_by: DAY, program: '{"method":"portal"}' })];
+    await run();
+    expect((await given('deadline')).map((x) => [x.link, x.params.own])).toEqual([[`/apps/${ours}`, undefined], [`/apps/${own}`, 2]]);
   });
 
   it('a programme taken off the list is told to those who have a draft for it, once', async () => {
@@ -604,6 +687,7 @@ it('one part failing does not stop the others', async () => {
   await addApp({ close_on: addDays(DAY, -1) });
   await insertApp({ program_code: 'phd-ko' });
   await addApp({ status: 'preparing', close_on: DAY });
+  await addApp({ ...OWN, status: 'preparing', close_on: DAY });
   await insert('events', { application_id: await addApp({ status: 'accepted' }), kind: 'status', status: 'accepted', created_at: `${addDays(DAY, -3)} 08:00:00` });
   await addApp({ status: 'sent', sent_at: '2027-01-02 08:00:00', expected_on: addDays(DAY, -1) });
   const announced = await addUniversity({ slug: 'no-day-either', programs: [program({ intakes: [intake({ term: '2027-04', close: null, result: null, start: null })] })] });
@@ -617,7 +701,7 @@ it('one part failing does not stop the others', async () => {
     ...((await many('SELECT 1 FROM attempts')).length ? {} : { cleaned: true }),
     ...((await many(`SELECT 1 FROM files WHERE name = 'left.pdf'`)).length ? {} : { leftovers: true }),
   });
-  const kinds = ['interview', 'offer', 'unanswered', 'closing', 'deadline', 'waiting', 'closed', 'no_day', 'gone', 'doc_expiring', 'no_answer', 'overdue'];
+  const kinds = ['interview', 'offer', 'unanswered', 'closing', 'submit', 'deadline', 'waiting', 'closed', 'no_day', 'gone', 'doc_expiring', 'no_answer', 'overdue'];
   const everything: Record<string, true> = { ...Object.fromEntries(kinds.map((k) => [k, true as const])), rates: true, cleaned: true, leftovers: true };
 
   await work();

@@ -6,7 +6,7 @@ import { fold } from '../../shared/search';
 import { FINAL, STATUSES, type Status } from '../../shared/status';
 import type { Dashboard, LogAction, StudentDetail, StudentRow, Thread } from '../../shared/types';
 import { inCare, logAccess, logLook, needStudent, openable, visible } from '../access';
-import { appRows } from '../apps';
+import { appRows, LETTER_WAITS, withUs } from '../apps';
 import { staffOnly } from '../auth';
 import { queueStmt } from '../catalog';
 import { all, bad, body, first, paramId, stmt, text, type Ctx, type Env, type P, type User } from '../db';
@@ -20,7 +20,7 @@ app.use(staffOnly);
 // `a` is an application and `u` its student in all the SQL below. The database allows so many rows a day, and what goes
 // through all applications is written with them in mind: NOT IN a list counts every row twice, IN a list does not.
 const among = (list: readonly Status[]) => `a.status IN (${list.map((s) => `'${s}'`).join(', ')})`;
-const WORK = among(['submitted', 'preparing']);
+const WORK = withUs('a');
 const AWAY = among(['sent', 'mailed', 'review', 'interview', 'waitlist']);
 const DONE = among(FINAL);
 const BUSY = among((Object.keys(STATUSES) as Status[]).filter((s) => s !== 'draft' && !FINAL.includes(s)));
@@ -151,7 +151,7 @@ app.get('/dashboard', async (c) => {
                 (SELECT count(DISTINCT m.student_id) FROM messages m JOIN users u ON u.id = m.student_id
                   WHERE +u.role = 'student' AND m.staff = 0 AND m.read_at IS NULL AND ${see.sql}) AS threads,
                 (SELECT count(*) FROM letters l JOIN users u ON u.id = l.user_id LEFT JOIN applications a ON a.id = l.application_id
-                  WHERE l.handled_at IS NULL AND l.body != '' AND ${see.sql} AND (a.id IS NULL OR ${open.sql})) AS letters`,
+                  WHERE ${LETTER_WAITS} AND l.body != '' AND ${see.sql} AND (a.id IS NULL OR ${open.sql})) AS letters`,
         ...see.params, ...see.params, ...open.params,
       ),
       queueStmt(db),
@@ -185,8 +185,8 @@ app.get('/dashboard', async (c) => {
 const PAGE = 50;
 
 /** Our own work first, then the student's step, then the university; drafts and finished ones last. */
-const ATTENTION = `CASE WHEN ${WORK} THEN 0 WHEN ${among(['fix', 'interview', 'accepted'])} THEN 1 WHEN a.status = 'draft' THEN 3 WHEN ${DONE} THEN 4 ELSE 2 END,
-  coalesce(${DUE}, CASE a.status WHEN 'fix' THEN a.send_by WHEN 'interview' THEN a.interview_at WHEN 'accepted' THEN a.offer_until ELSE a.expected_on END) NULLS LAST, a.id`;
+const ATTENTION = `CASE WHEN ${WORK} THEN 0 WHEN ${among(['fix', 'preparing', 'interview', 'accepted'])} THEN 1 WHEN a.status = 'draft' THEN 3 WHEN ${DONE} THEN 4 ELSE 2 END,
+  coalesce(${DUE}, CASE a.status WHEN 'fix' THEN a.send_by WHEN 'preparing' THEN a.close_on WHEN 'interview' THEN a.interview_at WHEN 'accepted' THEN a.offer_until ELSE a.expected_on END) NULLS LAST, a.id`;
 
 interface Row {
   id: number;

@@ -28,6 +28,7 @@ export interface Acts {
   send: () => void;
 }
 export function Answer({ just, fixed, acts, ...frame }: Frame & { /** Sent a moment ago. */ just: boolean; /** Something was changed since it came back. */ fixed: boolean; acts: Acts }) {
+  if (frame.a.status === 'preparing' && frame.a.turn === 'student') return <Own {...frame} />;
   switch (frame.a.status) {
     case 'draft':
     case 'fix': return <Working {...frame} fixed={fixed} acts={acts} />;
@@ -149,6 +150,13 @@ function Starts({ a }: { a: AppDetail }) {
       <ErrorLine error={error} />
     </div>
   );
+}
+
+/** Checked by us: where the university takes it only from the students themselves. */
+function Own(frame: Frame) {
+  const t = useT(applications);
+  const { url } = frame.a.apply;
+  return <Panel {...frame} title={t('own_big')} text={t('own_text')}>{url && <div className="ap-do"><Btn size="l" icon="globe-simple" href={url}>{t('own_open')}</Btn></div>}</Panel>;
 }
 
 /** The turn is ours or the university's: what goes on, and until when silence is nothing to worry about. */

@@ -1,22 +1,21 @@
 import { Hono } from 'hono';
 import type { Program, University } from '../../shared/catalog';
 import { askFor, type Need } from '../../shared/checklist';
-import { tashkentToday } from '../../shared/dates';
+import { addDays, dayOf, tashkentToday } from '../../shared/dates';
 import { DOC_TYPES, type DocType } from '../../shared/names';
-import { aimFor, openIntakes } from '../../shared/rounds';
-import { canMove, isDecision, STATUSES, type Status } from '../../shared/status';
-import { limit, logAccess, logStmt, needApplication } from '../access';
-import { appDetail, appRows, AT_UNIVERSITY, briefOf, datesOf, docReplaced, dueDay, move, neededBy, programOf, sendDay, setSql, snapshotOf, useDocs, type Fields } from '../apps';
+import { ownParams } from '../../shared/notify';
+import { aimFor, openIntakes, type Rules } from '../../shared/rounds';
+import { canMove, isDecision, MARKS, marksFrom, senderOf, STATUSES, type Mark, type Status } from '../../shared/status';
+import { limit, logStmt, needApplication } from '../access';
+import { appDetail, appRows, AT_UNIVERSITY, briefOf, datesOf, docReplaced, dueDay, frozen, move, neededBy, programOf, sendDay, setSql, uniOf, useDocs, type Fields } from '../apps';
 import { share, staffOnly, studentOnly } from '../auth';
-import { openMaybe, sealText } from '../crypto';
-import { all, bad, badWith, body, cut, day, first, idOf, link, longText, paramId, parse, stamp, stmt, text, type Body, type Ctx, type Env } from '../db';
+import { all, bad, badWith, body, cut, day, first, idOf, longText, paramId, parse, stamp, stmt, text, type Body, type Env } from '../db';
 import { deliver, noticeStmt, staffFor, type NewNotice } from '../notices';
 import { readStudies } from '../profiles';
 import { getSettings } from '../settings';
 
 const app = new Hono<Env>();
-const uniName = (a: { uni: string }) => parse<{ name: string }>(a.uni, { name: '' }).name;
-const secretOf = (id: number) => `portal:${id}`;
+const uniName = (a: { uni: string }) => uniOf(a).name ?? '';
 
 app.get('/', studentOnly, async (c) => {
   const me = c.get('user');
@@ -115,7 +114,10 @@ app.post('/:id/submit', studentOnly, async (c) => {
   const a = await needApplication(c, paramId(c));
   const b = (await c.req.json().catch(() => ({}))) as Body;
   if (a.status !== 'draft' && a.status !== 'fix') bad('changed', 409);
-  const { detail, needs, starts, profile } = await appDetail(c.env, me, a.id);
+  const x = await appDetail(c.env, me, a.id);
+  const { detail, starts } = x;
+  const own = senderOf(detail.university.submit) === 'student';
+  if (own && a.sent_at) bad('you_send', 409);
   // The draft has gone on to another start since the page was opened: they have to see it first.
   if (b?.term !== undefined && b.term !== detail.term) bad('changed', 409);
   if (detail.blocks.length) badWith('blocked', 409, { blocks: detail.blocks, missing: detail.missing });
@@ -125,31 +127,81 @@ app.post('/:id/submit', studentOnly, async (c) => {
   // Something the university itself asked for need not be checked from the beginning.
   const to: Status = a.sent_at ? 'preparing' : 'submitted';
   const open = a.sent_at ? null : { program: starts, term: detail.term, close_on: detail.close_on };
-  const manager = await first<{ manager_id: number | null }>(db, 'SELECT manager_id FROM users WHERE id = ?', me.id);
-  const keeper = a.staff_id ?? manager?.manager_id ?? null;
   const set: Fields = {
-    uni: JSON.stringify(detail.university),
-    program: JSON.stringify(detail.full_program),
-    needs: JSON.stringify(needs),
-    // What the university has is what was sent to it, not what stands in the profile when it asks for one paper more.
-    ...(a.sent_at ? {} : { snapshot: await sealText(c.env, JSON.stringify({ at: stamp(), profile }), snapshotOf(a.id)) }),
-    term: detail.term,
-    close_on: detail.close_on,
-    close_sure: detail.close_sure ? 1 : 0,
-    send_by: detail.send_by,
-    expected_on: detail.expected_on,
+    ...(await frozen(c.env, x)),
     check_due: dueDay(rules.check_days, open, rules, today),
-    send_due: sendDay(a.sent_at ? rules.portal_days : rules.check_days + rules.portal_days, open, rules, today),
+    // Once we have checked it, the rest is up to the student.
+    send_due: own ? null : sendDay(a.sent_at ? rules.portal_days : rules.check_days + rules.portal_days, open, rules, today),
     submitted_at: stamp(),
-    staff_id: keeper,
   };
   const student = { uni: detail.university.name, student: me.name };
   const notices: NewNotice[] = [
-    ...(await staffFor(db, me.id, keeper)).map((id): NewNotice => ({ to: id, kind: a.status === 'fix' ? 'fixed' : 'new_application', params: student, link: `/staff/queue/${a.id}` })),
+    ...(await staffFor(db, me.id, a.staff_id)).map((id): NewNotice => ({ to: id, kind: a.status === 'fix' ? 'fixed' : 'new_application', params: student, link: `/staff/queue/${a.id}` })),
     // Also when it goes on to «preparing»: nobody has looked at it yet.
-    { to: me.id, kind: 'status', params: { uni: student.uni, status: 'submitted' }, link: `/apps/${a.id}` },
+    { to: me.id, kind: 'status', params: { uni: student.uni, status: 'submitted', ...ownParams(detail.university.submit, detail.program.method, 'submitted') }, link: `/apps/${a.id}` },
   ];
   await move(c, a, to, { set, more: useDocs(db, a.id, detail.items), notices });
+  return c.json({ ok: true, status: to });
+});
+
+/** What goes straight to the university is in the first round open on that day: nobody needs days for it here. */
+const NO_DAYS: Rules = { check_days: 0, portal_days: 0, post_days: 0, prep_days: 0 };
+/**
+ * Where the student submits it themselves, they write down here that they have, and then what the university answers:
+ * it answers them and not us. A paper that is missing here, or a start that has closed, stands in nobody's way.
+ */
+app.post('/:id/mark', studentOnly, async (c) => {
+  const db = c.env.DB;
+  const me = c.get('user');
+  const a = await needApplication(c, paramId(c));
+  const b = await body(c);
+  await limit(db, `mark:${me.id}`, 60, 60);
+  const to = b.to as Mark;
+  if (!MARKS.includes(to)) bad('invalid:to');
+  if (b.from !== a.status) bad('changed', 409);
+  // As it stands with the student right now; what has left them keeps what it left with.
+  let x = a.status === 'draft' || a.status === 'fix' ? await appDetail(c.env, me, a.id) : null;
+  if (senderOf((x?.detail.university ?? uniOf(a)).submit) === 'us') bad('we_send', 409);
+  const can = marksFrom(a.status, !!a.sent_at);
+  if (!can.includes(to)) bad(can.length ? 'not_sent' : 'app_over', 409);
+  const note = longText(b.note, 1000);
+  const moves = to !== a.status;
+  if (to === 'fix' && moves && !note) bad('required:asked');
+
+  const today = tashkentToday();
+  const longAgo = addDays(today, -366);
+  const set = factsOf({ ...b, expected_on: undefined });
+  for (const k of ['interview_at', 'offer_until'] as const) if (set[k] && (String(set[k]) < longAgo || String(set[k]) > addDays(today, 730))) bad(`invalid:${k}`);
+  const on = to === 'sent' ? day(b.day, 'day') : null;
+  if (on && (on > today || on < longAgo)) bad('invalid:day');
+  if (!a.sent_at || (on && on !== dayOf(a.sent_at))) set.sent_at = !on || on === today ? stamp() : `${on} 07:00:00`; // noon in Tashkent
+  if (moves) {
+    // What was written down about the one before is not true of this one.
+    if (to === 'accepted') set.offer_until ??= null;
+    if (to === 'interview' && !set.interview_at && !(a.interview_at && a.interview_at > stamp())) Object.assign(set, { interview_at: null, interview_place: set.interview_place ?? '' });
+    if (isDecision(to)) set.decided_at = stamp();
+    if (x && !a.sent_at) {
+      const at = on ?? today;
+      // A draft goes on to the next start by itself once its own has closed. Sent before that, it belongs to the one it had.
+      if (a.status === 'draft' && a.moved_from && (datesOf(x.starts, a.moved_from, NO_DAYS, at).close_on ?? '') >= at) {
+        await stmt(db, `UPDATE OR IGNORE applications SET term = moved_from, moved_from = NULL WHERE id = ? AND status = 'draft'`, a.id).run();
+        x = await appDetail(c.env, me, a.id);
+      }
+      const { close_on, close_sure, expected_on } = datesOf(x.starts, x.detail.term, NO_DAYS, at);
+      Object.assign(set, await frozen(c.env, x), { close_on, close_sure: close_sure ? 1 : 0, expected_on });
+    }
+  }
+
+  const changed = (Object.keys(set) as (keyof Fields)[]).filter((k) => set[k] !== a[k]);
+  if (!moves && !note) {
+    if (changed.length) await move(c, a, to, { set, edit: changed.join() });
+  } else {
+    await move(c, a, to, {
+      set, note,
+      more: x && to !== 'fix' ? useDocs(db, a.id, x.detail.items) : [],
+      notices: (await staffFor(db, me.id, a.staff_id)).map((id): NewNotice => ({ to: id, kind: 'student_step', params: { uni: x?.detail.university.name ?? uniName(a), status: to, student: me.name }, link: `/staff/queue/${a.id}`, mail: false })),
+    });
+  }
   return c.json({ ok: true, status: to });
 });
 
@@ -172,25 +224,14 @@ app.post('/:id/offer', studentOnly, async (c) => {
   const b = await body(c);
   if (typeof b.accept !== 'boolean') bad('required:accept');
   if (a.status !== 'accepted') bad('changed', 409);
-  // Our staff can still write it down when the university agrees.
-  if (b.accept && a.offer_until && a.offer_until < tashkentToday()) bad('offer_over', 409);
+  // Our staff can still write it down when the university agrees. Where the student deals with it themselves, they know.
+  if (b.accept && a.offer_until && a.offer_until < tashkentToday() && senderOf(uniOf(a).submit) === 'us') bad('offer_over', 409);
   const to: Status = b.accept ? 'enrolled' : 'declined';
   const notices = (await staffFor(c.env.DB, me.id, a.staff_id)).map(
     (id): NewNotice => ({ to: id, kind: 'student_step', params: { uni: uniName(a), status: to, student: me.name }, link: `/staff/queue/${a.id}` }),
   );
   await move(c, a, to, { notices });
   return c.json({ ok: true });
-});
-
-/** The password of the university's portal: opened only on request, and staff looks are logged. */
-app.get('/:id/portal', async (c) => {
-  const me = c.get('user');
-  const a = await needApplication(c, paramId(c));
-  // With it the application at the university itself can be changed.
-  if (me.role === 'staff' && a.staff_id !== me.id) bad('take_first', 403);
-  const password = await openMaybe(c.env, a.portal_secret, secretOf(a.id));
-  if (password) await logAccess(c, 'portal_password', { student: a.user_id, ref: String(a.id) });
-  return c.json({ url: a.portal_url, login: a.portal_login, number: a.app_number, password });
 });
 
 // --- our staff -----------------------------------------------------------
@@ -202,16 +243,10 @@ function moment(v: unknown, field: string): string | null {
   return Number.isNaN(t) ? bad(`invalid:${field}`) : stamp(new Date(t));
 }
 
-/** The facts staff write down; only the ones that were sent. */
-async function factsOf(c: Ctx, id: number, b: Body): Promise<Fields> {
+/** The facts that are written down; only the ones that were sent. */
+function factsOf(b: Body): Fields {
   const set: Fields = {};
   if (b.number !== undefined) set.app_number = text(b.number, 80);
-  if (b.portal_url !== undefined) set.portal_url = link(b.portal_url, 'portal_url');
-  if (b.portal_login !== undefined) set.portal_login = text(b.portal_login, 120);
-  if (b.portal_password !== undefined) {
-    const s = typeof b.portal_password === 'string' ? b.portal_password.slice(0, 200) : '';
-    set.portal_secret = s ? await sealText(c.env, s, secretOf(id)) : null;
-  }
   if (b.courier !== undefined) set.courier = text(b.courier, 60);
   if (b.tracking !== undefined) set.tracking = text(b.tracking, 80);
   if (b.expected_on !== undefined) set.expected_on = day(b.expected_on, 'expected_on');
@@ -246,12 +281,13 @@ app.post('/:id/status', staffOnly, async (c) => {
   const silent = !note || b.public === false;
   if ((!note && !usual) || (silent && (to === 'rejected' || (to === 'fix' && !ask.length)))) bad('required:note');
 
-  const set = await factsOf(c, a.id, b);
+  const set = factsOf(b);
   // A second interview is on another day than the first.
   if (to === 'interview' && !set.interview_at && !(a.interview_at && a.interview_at > stamp())) bad('required:interview_at');
   const { rules } = await getSettings(db);
   const today = tashkentToday();
   const program = parse<Program>(a.program, {} as Program);
+  const { submit } = uniOf(a);
   if (!a.sent_at && AT_UNIVERSITY.includes(to)) set.sent_at = stamp();
   // Taken back from the very step that set the day, while the university is still open: it was not there after all.
   const back = !!a.sent_at && AT_UNIVERSITY.includes(a.status) && (to === 'submitted' || to === 'preparing') && (!a.close_on || a.close_on >= today)
@@ -261,7 +297,7 @@ app.post('/:id/status', staffOnly, async (c) => {
   if (back) Object.assign(set, { sent_at: null, expected_on: datesOf(program, a.term, rules, today).expected_on });
   const open = a.sent_at && !back ? null : { program, term: a.term, close_on: a.close_on };
   if (to === 'submitted') set.check_due = dueDay(rules.check_days, open, rules, today);
-  if (to === 'preparing') set.send_due = sendDay(rules.portal_days, open, rules, today);
+  if (to === 'preparing') set.send_due = senderOf(submit) === 'student' ? null : sendDay(rules.portal_days, open, rules, today);
   if (isDecision(to)) set.decided_at = stamp();
   const items = a.status === 'fix' && to !== 'withdrawn' ? (await appDetail(c.env, me, a.id)).detail.items : null;
   if (ask.length) {
@@ -292,7 +328,7 @@ app.post('/:id/status', staffOnly, async (c) => {
   await move(c, a, to, {
     set, note, public: shown, unusual: !usual,
     more: [...brought, ...since.flatMap((v) => docReplaced(db, v.old, v.now)), logStmt(c, 'status', { student: a.user_id, ref: `${a.id}: ${a.status} > ${to}` })],
-    notices: [{ to: a.user_id, kind: 'status', params: { uni: uniName(a), status: to, ...(at ? { at } : {}), ...(until && String(until) >= today ? { date: String(until) } : {}), ...(shown && note ? { note: cut(note, 600) } : {}) }, link: `/apps/${a.id}` }],
+    notices: [{ to: a.user_id, kind: 'status', params: { uni: uniName(a), status: to, ...ownParams(submit, program.method, to, open && { on: a.close_on, sure: !!a.close_sure }), ...(at ? { at } : {}), ...(until && String(until) >= today ? { date: String(until) } : {}), ...(shown && note ? { note: cut(note, 600) } : {}) }, link: `/apps/${a.id}` }],
   });
   return c.json({ ok: true });
 });
@@ -303,7 +339,7 @@ app.patch('/:id/work', staffOnly, async (c) => {
   const a = await needApplication(c, paramId(c));
   const b = await body(c);
   if (a.status === 'draft') bad('changed', 409);
-  const set = await factsOf(c, a.id, b);
+  const set = factsOf(b);
   const notices: NewNotice[] = [];
   if (b.staff_id !== undefined) {
     const to = b.staff_id === null ? null : Number(b.staff_id);
@@ -314,7 +350,7 @@ app.patch('/:id/work', staffOnly, async (c) => {
       notices.push({ to, kind: 'new_application', params: { uni: uniName(a), student: student?.name }, link: `/staff/queue/${a.id}` });
     }
   }
-  const changed = (Object.keys(set) as (keyof Fields)[]).filter((k) => k === 'portal_secret' || set[k] !== a[k]);
+  const changed = (Object.keys(set) as (keyof Fields)[]).filter((k) => set[k] !== a[k]);
   if (!changed.length) return c.json({ ok: true });
   // Another time or place for an interview already announced must not be missed.
   const at = set.interview_at === undefined ? a.interview_at : set.interview_at;

@@ -1,6 +1,7 @@
 // Letters from universities, for the student and for our staff.
 import { Hono } from 'hono';
 import { logLook, needApplication, needStudent, visible } from '../access';
+import { LETTER_WAITS } from '../apps';
 import { staffOnly } from '../auth';
 import { bad, body, first, idOf, longText, need, paramId, parse, run, stmt, text, type Ctx, type Env, type P, type User } from '../db';
 import { fileResponse, sentFile, type FileRow } from '../files';
@@ -22,10 +23,10 @@ async function needLetter(c: Ctx, id: number) {
 /** The same for a list: students see all their own, staff those that still wait for somebody. */
 function waiting(me: User): { sql: string; params: P[] } {
   if (me.role === 'student') return { sql: 'l.user_id = ?', params: [me.id] };
-  if (me.role === 'admin') return { sql: 'l.handled_at IS NULL', params: [] };
+  if (me.role === 'admin') return { sql: LETTER_WAITS, params: [] };
   const see = visible(me);
   return {
-    sql: `l.handled_at IS NULL AND ${see.sql} AND (a.id IS NULL OR a.staff_id = ? OR u.manager_id = ? OR (a.staff_id IS NULL AND a.status NOT IN ('draft', 'withdrawn')))`,
+    sql: `${LETTER_WAITS} AND ${see.sql} AND (a.id IS NULL OR a.staff_id = ? OR u.manager_id = ? OR (a.staff_id IS NULL AND a.status NOT IN ('draft', 'withdrawn')))`,
     params: [...see.params, me.id, me.id],
   };
 }

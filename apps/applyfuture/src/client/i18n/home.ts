@@ -12,6 +12,7 @@ export const home = dict({
   fix_btn: ["Nimani tuzatishni ko'rish", 'Посмотреть, что исправить', 'See what to fix'],
   interview: ['Suhbatga tayyorlaning', 'Готовьтесь к собеседованию', 'Get ready for the interview'],
   interview_text: ['{uni}: {when}, Toshkent vaqti.', '{uni}: {when}, время ташкентское.', '{uni}: {when}, Tashkent time.'],
+  interview_text_no_day: ['{uni}: kuni va soati hali aniqlanmagan.', '{uni}: день и время ещё не уточнены.', '{uni}: the day and time are not confirmed yet.'],
   interview_btn: ["Tafsilotlarni ko'rish", 'Подробности', 'See the details'],
   papers: ['{n}\u00a0ta hujjat qoldi', '{n:Остался|Осталось|Осталось} {n}\u00a0{n:документ|документа|документов}', '{n}\u00a0{n:document|documents} to go'],
   papers_text: ['{uni} arizasi uchun. Uni bizga {day}gacha yuboring.', 'Для заявки в {uni}. Отправьте её нам до {day}.', 'For the {uni} application. Send it to us by {day}.'],
@@ -37,6 +38,12 @@ export const home = dict({
     '{uni}: it was due to us on {day}. Send it today: we will try to make it, but we may not.',
   ],
   send_btn: ['Arizani ochish', 'Открыть заявку', 'Open the application'],
+  // Checked by us, and the university takes it only from the students themselves.
+  submit: ["Endi arizani o'zingiz topshiring", 'Теперь подайте заявку сами', 'Now submit the application yourself'],
+  submit_text: ['{uni} uchun hujjatlaringiz tekshirildi. Ariza universitetning saytida topshiriladi.', 'Документы для {uni} проверены. Заявка подаётся на сайте университета.', "Your documents for {uni} are checked. The application is submitted on the university's site."],
+  submit_text_else: ['{uni} uchun hujjatlaringiz tekshirildi.', 'Документы для {uni} проверены.', 'Your documents for {uni} are checked.'],
+  submit_by: ['Oxirgi kun: {day}.', 'Последний день: {day}.', 'The last day is {day}.'],
+  submit_by_about: ["Oxirgi kun taxminan {day}: aniq kunni universitet hali e'lon qilmagan.", 'Последний день примерно {day}: точный университет ещё не объявил.', 'The last day is around {day}: the university has not announced the exact day yet.'],
   // The same sentence stands under it: the documents are complete.
   fields: ["Profilda yana {n}\u00a0ta ma'lumot kerak", 'Осталось заполнить {n}\u00a0{n:поле|поля|полей} профиля', '{n}\u00a0more {n:detail|details} needed in your profile'],
   fields_btn: ["Nima yetishmayotganini ko'rish", 'Посмотреть, чего не хватает', 'See what is missing'],

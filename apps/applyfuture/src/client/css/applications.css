@@ -99,7 +99,6 @@ button.ap-whole:not(.btn) { font: inherit; text-align: left; }
 .ap-copy { display: inline-flex; align-items: center; gap: 4px; max-width: 100%; }
 .ap-copy > span { min-width: 0; overflow-wrap: anywhere; }
 .ap-copy > .icon-btn { margin-block: -10px; }
-.ap-secret { font-family: ui-monospace, monospace; font-weight: 500; }
 .ap-person { display: flex; align-items: flex-start; gap: 12px; line-height: 1.35; }
 .ap-person > span:last-child { display: grid; min-width: 0; }
 .ap-list-plain { display: grid; gap: 12px; max-width: 65ch; }

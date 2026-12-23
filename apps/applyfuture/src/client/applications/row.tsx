@@ -11,7 +11,7 @@ import { Route } from '../ui/line';
 import { Tile } from '../ui/tile';
 import { Day, turnOf, useWhen } from './when';
 
-const WHAT: Partial<Record<Status, keyof typeof applications>> = { fix: 'w_fix', interview: 'w_interview', accepted: 'w_offer' };
+const WHAT: Partial<Record<Status, keyof typeof applications>> = { fix: 'w_fix', preparing: 'w_own', interview: 'w_interview', accepted: 'w_offer' };
 
 export function AppLine({ a }: { a: AppRow }) {
   const t = useT(applications);

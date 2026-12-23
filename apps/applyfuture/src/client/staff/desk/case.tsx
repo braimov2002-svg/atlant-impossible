@@ -1,6 +1,7 @@
 // One application: who and where, the next step, and everything one needs for it.
 import { useEffect, useRef, useState } from 'react';
 import { daysBetween, tashkentToday } from '../../../shared/dates';
+import { senderOf } from '../../../shared/status';
 import type { AppDetail, Letter, StudentDetail } from '../../../shared/types';
 import { useFmt, useT } from '../../context';
 import { useGet } from '../../data';
@@ -46,7 +47,7 @@ export function Case({ a, split }: { a: AppDetail; split?: boolean }) {
     last.current = null;
     next.current?.focus({ preventScroll: true });
   });
-  const preparing = a.status === 'preparing';
+  const preparing = a.status === 'preparing' && a.turn === 'staff';
   /** It is with the university: how one applies is over, and what it writes comes first. */
   const out = !isOurs(a) && a.status !== 'fix';
   const answered = out && a.letters.length > 0;
@@ -141,7 +142,7 @@ function useDays() {
     const closes = day(t(a.full_program.intakes.find((x) => x.term === a.term)?.soft ? 'w_soft' : 'w_closes'), a.close_on, true, !a.close_sure);
     switch (a.status) {
       case 'draft': return a.shut || a.blocks.includes('too_early') ? [] : [closes];
-      case 'submitted': return [day(t('w_send'), at('sent')?.due), closes];
+      case 'submitted': return [...(senderOf(a.university.submit) === 'us' ? [day(t('w_send'), at('sent')?.due)] : []), closes];
       case 'fix':
       case 'preparing': return [closes];
       default: return [];

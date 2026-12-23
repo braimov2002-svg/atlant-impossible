@@ -185,8 +185,8 @@ export default {
     await m.press('Holatni tuzatish');
     await inSheet(m, 'Universitet ko‘rib chiqmoqda');
     await save(m);
-    await m.sees('Bu qadam nega kerakligini yozing.');
-    await field(m, 'Bu qadam nega kerak?').fill('Adashib belgilangan ekan');
+    await m.sees('Nega tuzatayotganingizni yozing.');
+    await field(m, 'Nega tuzatyapsiz?').fill('Adashib belgilangan ekan');
     const promised = await told(m);
     await save(m);
     await m.sees('Saqlandi, talabaga xabar berildi');
@@ -197,7 +197,7 @@ export default {
     // It has never been submitted at all: they still have to, and are told until when.
     await m.press('Holatni tuzatish');
     await inSheet(m, 'Topshirishga tayyor');
-    await field(m, 'Bu qadam nega kerak?').fill('Hali topshirmagan ekan');
+    await field(m, 'Nega tuzatyapsiz?').fill('Hali topshirmagan ekan');
     const again = await told(m);
     await save(m);
     await m.sees('Hali topshirildi deb belgilanmagan.');

@@ -74,7 +74,7 @@ export function StepSheet({ a, who, to, letter, onClose }: { a: AppDetail; who: 
     ...past,
     interview_at: names.includes('interview_at') && !form.interview_at ? t('need_moment') : past.interview_at,
   };
-  const noNote = mustNote && !words && t(isFix ? 'need_fix' : to === 'rejected' ? 'need_reason' : 'need_why');
+  const noNote = mustNote && !words && t(isFix ? 'need_fix' : to === 'rejected' ? 'need_reason' : right ? 'own_need_why' : 'need_why');
   const badAsk = (x: Ask) => (!x.type ? t('need_type') : x.type === 'other' && !x.note.trim() ? t('need_name') : undefined);
   const { id, early, stops, close } = useForm(!!words || asks.length > 0 || names.some((k) => form[k] !== first[k]), onClose);
 
@@ -133,7 +133,7 @@ export function StepSheet({ a, who, to, letter, onClose }: { a: AppDetail; who: 
           names={names} form={form} set={setForm} bad={early ? bad : undefined}
           hint={{ expected_on: t(result && form.expected_on === result ? 'h_result' : 'h_expected'), offer_until: t(right ? 'h_expected' : 'h_offer'), interview_at: clock, interview_place: t('h_place') }}
         />
-        <TextArea label={t(isFix ? 'l_fix' : to === 'rejected' ? 'l_reason' : mustNote ? 'l_why' : 'l_note')} optional={!mustNote} error={(early && noNote) || undefined} value={note} onChange={setNote} maxLength={2000} rows={3} />
+        <TextArea label={t(isFix ? 'l_fix' : to === 'rejected' ? 'l_reason' : right ? 'own_why' : mustNote ? 'l_why' : 'l_note')} optional={!mustNote} error={(early && noNote) || undefined} value={note} onChange={setNote} maxLength={2000} rows={3} />
         {isFix && !right && <Asks list={asks} set={setAsks} bad={early ? badAsk : undefined} />}
         {!told && words && <Choice label={t('who_sees')} options={[{ value: 'staff', label: t('see_staff') }, { value: 'student', label: t('see_student') }]} value={open} onChange={setOpen} />}
         <Told lang={lang} {...noticeText('status', { uni: a.university.name, status: to, ...ownParams(a.university.submit, a.program.method, to, { on: a.close_on, sure: a.close_sure }), note: shown ? words.slice(0, 600) : '', at: to === 'interview' ? form.interview_at : '', ...(until >= tashkentToday() && { date: until }) }, lang)} />

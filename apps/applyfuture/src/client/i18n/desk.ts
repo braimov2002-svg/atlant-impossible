@@ -184,6 +184,8 @@ export const desk = dict({
   n_own_help: ["Bizdan hozir hech narsa kutilmaydi. Yordam kerak bo'lsa, talabaga yozing, holat xato belgilangan bo'lsa, uni tuzating.", 'От нас сейчас ничего не ждут. Если нужна помощь, напишите студенту, а если статус отмечен неверно, исправьте его.', 'Nothing is waiting for us. Write to the student if they need help, and correct the status if it is wrong.'],
   own_correct: ['Holatni tuzatish', 'Исправить статус', 'Correct the status'],
   own_text: ["Buni odatda talabaning o'zi belgilaydi. U xato qilgan yoki sizdan so'ragan bo'lsa, to'g'ri holatni tanlang.", 'Обычно это отмечает сам студент. Если он ошибся или попросил вас, выберите верный статус.', 'The student usually marks this. If they made a mistake or asked you to, choose the right status.'],
+  own_why: ['Nega tuzatyapsiz?', 'Почему исправляете?', 'Why are you correcting it?'],
+  own_need_why: ['Nega tuzatayotganingizni yozing.', 'Напишите, почему исправляете.', 'Write why you are correcting it.'],
   own_back: ["Ariza topshirilmagan hisoblanadi, uni talabaning o'zi topshirishi kerak.", 'Заявка будет считаться неподанной, подать её должен сам студент.', 'It then counts as not submitted, and the student still has to submit it.'],
   own_fix: ["Universitet nima so'raganini yozing, talaba buni o'z sahifasida ko'radi.", 'Напишите, что просит университет: студент увидит это на своей странице.', 'Write what the university asks for. The student sees it on their page.'],
   own_withdrawn: ['U universitetda turibdi, talaba uni u yerdan ham qaytarib olishi kerak.', 'Она уже в университете, студенту нужно отозвать её и там.', 'It is at the university already, so the student has to withdraw it there too.'],

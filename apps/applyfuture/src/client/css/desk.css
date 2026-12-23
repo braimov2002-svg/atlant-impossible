@@ -101,22 +101,8 @@
 .dk-why { font-size: 0.9375rem; line-height: 1.4; overflow-wrap: anywhere; }
 .dk-acts { position: relative; display: flex; flex: none; margin: -2px -10px -2px 0; }
 
-/* What goes into the university's form. */
-.dk-hint { margin: -4px 0 14px; }
-/* Read like a page of a book: down the first column, then the second. */
-.dk-forms { columns: 320px 2; column-gap: 36px; }
-.dk-forms > section { break-inside: avoid; padding-bottom: 26px; }
-.dk-lines { margin-top: 6px; }
-.dk-lines > div { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 12px; align-items: center; border-top: 1px solid var(--line); }
-.dk-lines dt { padding: 9px 0; color: var(--muted); font-size: 0.9375rem; line-height: 1.35; }
-.dk-lines dd { display: flex; flex-wrap: wrap; gap: 0 4px; min-width: 0; }
-.dk-lines dd > span { max-width: calc(100% + 8px); margin-left: -8px; }
-.dk-lines dd > .dk-blank { margin: 0; }
-.dk-lines .btn { justify-content: flex-start; max-width: 100%; min-height: 44px; padding: 6px 8px; font-weight: 600; text-align: left; overflow-wrap: anywhere; color: var(--ink); }
-.dk-lines .btn > .icon:first-child { flex: none; color: var(--muted); }
-.dk-lines .btn > .icon:not(:first-child) { flex: none; color: var(--ok); }
-.dk-blank { padding: 9px 0 9px 29px; /* under the words that can be copied, not under their icons */ color: var(--warn); font-weight: 600; }
-@media (min-width: 1024px) { .dk-lines .btn { min-height: 38px; } }
+/* What goes into the university's form (typing.css). A mouse needs less than a thumb, and many lines are to be seen at once. */
+@media (min-width: 1024px) { .dk-case .ty-lines .btn { min-height: 38px; } }
 
 /* Beside it: people and facts. */
 .dk-side { container-type: inline-size; }
@@ -183,7 +169,7 @@
 .dk-match > div { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 12px; align-items: baseline; padding: 8px 0; border-top: 1px solid var(--line); }
 .dk-match dt { color: var(--muted); font-size: 0.9375rem; line-height: 1.35; }
 .dk-match dd { font-size: 1.0625rem; font-weight: 700; line-height: 1.35; overflow-wrap: anywhere; }
-.dk-match .dk-blank { padding: 0; }
+.dk-match .ty-blank { padding: 0; }
 .dk-wish { display: grid; gap: 4px; padding: 14px 16px; border-radius: 12px; background: var(--tint); }
 .dk-judge { display: grid; gap: 12px; }
 .dk-judged { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }

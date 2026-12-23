@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { daysBetween, tashkentToday } from '../../../shared/dates';
 import { senderOf } from '../../../shared/status';
 import type { AppDetail, Letter, StudentDetail } from '../../../shared/types';
+import { TypingPart } from '../../applications/typing';
 import { useFmt, useT } from '../../context';
 import { useGet } from '../../data';
 import { desk } from '../../i18n/desk';
@@ -20,7 +21,7 @@ import { PapersPart } from './papers';
 import { KeeperPart, KeeperSheet, StudentPart, useThread } from './people';
 import { StandPart, useStand } from './stand';
 import { StepSheet } from './step';
-import { HowPart, TypingPart } from './typing';
+import { HowPart } from './typing';
 import { isOurs, mustPost } from './words';
 import { WorkPart, WorkSheet } from './work';
 

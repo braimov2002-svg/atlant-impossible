@@ -4,7 +4,9 @@ import { blockers } from '../../../shared/checklist';
 import { daysBetween, tashkentToday } from '../../../shared/dates';
 import { senderOf } from '../../../shared/status';
 import type { AppDetail, StudentDetail } from '../../../shared/types';
+import { Lines } from '../../applications/typing';
 import { isOver, msOf, wasSent } from '../../applications/when';
+import { papersOf } from '../../applications/zip';
 import { useFmt, useT } from '../../context';
 import { desk } from '../../i18n/desk';
 import { useSay as useJudge } from '../../say';
@@ -16,9 +18,8 @@ import type { Step } from './choose';
 import { useChanged } from './details';
 import { isUrl } from './form';
 import { Site } from './letters';
-import { isListed, papersOf, useCheckLink, useItemName } from './papers';
+import { isListed, useCheckLink, useItemName } from './papers';
 import { factsOf, type Stand } from './stand';
-import { Lines } from './typing';
 import { isOurs, mustPost } from './words';
 
 interface Say {

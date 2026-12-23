@@ -1,9 +1,14 @@
 // All papers of an application as one ZIP, named so that anybody at the university finds their way.
-import { DOC_TYPES, TESTS, type TestKey } from '../../../shared/names';
-import type { Item } from '../../../shared/checklist';
-import type { AppDetail, DocInfo, StudentDetail } from '../../../shared/types';
-import { ApiError, offline } from '../../api';
-import { download, give } from '../../files';
+import { useState } from 'react';
+import type { Item } from '../../shared/checklist';
+import { DOC_TYPES, TESTS, type TestKey } from '../../shared/names';
+import type { AppDetail, DocInfo, StudentDetail } from '../../shared/types';
+import { ApiError, offline } from '../api';
+import { useT } from '../context';
+import { useAction } from '../data';
+import { download, give } from '../files';
+import { typing } from '../i18n/typing';
+import { Btn, ErrorLine, Icon, type BtnProps } from '../ui/kit';
 
 const EXT: Record<string, string> = { 'application/pdf': 'pdf', 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' };
 /** Latin letters and digits only: other letters do not survive every system. */
@@ -19,8 +24,16 @@ function fileName(i: Item, n: number, doc: DocInfo | undefined, whose: string) {
   return [String(n).padStart(2, '0'), what, i.part === 'main' ? '' : i.part, i.part === 'translation' ? doc?.lang : '', whose].filter(Boolean).join('_');
 }
 
+/** Each paper once, in the order of the list: one may stand at two lines. */
+export function papersOf(items: Item[]) {
+  const seen = new Set<number>();
+  return items.filter((i) => i.doc_id !== null && !seen.has(i.doc_id) && seen.add(i.doc_id));
+}
+
+/** Whose papers they are. */
+type Whose = Pick<StudentDetail, 'name' | 'profile' | 'documents'>;
 /** `items`: each paper once, in the order of the list. `step` hears how many are here. */
-export async function zipOf(a: AppDetail, who: StudentDetail, items: Item[], step: (n: number) => void) {
+async function zipOf(a: AppDetail, who: Whose, items: Item[], step: (n: number) => void) {
   const { zipSync } = await import('fflate');
   const whose = nameOf(who.profile, who.name);
   const out: Record<string, Uint8Array> = {};
@@ -34,4 +47,18 @@ export async function zipOf(a: AppDetail, who: StudentDetail, items: Item[], ste
   }
   // Scans are packed already; doing it again only takes time.
   give(new Blob([zipSync(out, { level: 0 }) as BlobPart], { type: 'application/zip' }), `${whose}_${latin(a.university.slug)}_${a.term}.zip`);
+}
+
+/** The button for it, and what to say when it did not work; `name` calls a paper as the page around does. */
+export function useZip(a: AppDetail, who: Whose | undefined, name: (i: Item) => string) {
+  const t = useT(typing);
+  const { busy, error, run } = useAction();
+  const [n, setN] = useState(0);
+  const here = papersOf(a.items);
+  // Which paper it was says more than that something went wrong.
+  const failed = error instanceof ApiError && error.code === 'zip_file' && t('zip_failed', { doc: name(error.data.item as Item) });
+  return {
+    button: (look: Pick<BtnProps, 'kind' | 'size'>) => here.length > 0 && <Btn {...look} icon="download-simple" busy={busy} disabled={!who} onClick={() => void (who && run(() => zipOf(a, who, here, setN)))}>{busy ? t('zip_busy', { n: n + 1, total: here.length }) : t('zip')}</Btn>,
+    failed: failed ? <p className="field-error" role="alert"><Icon name="warning-circle/fill" size={18} />{failed}</p> : <ErrorLine error={error} />,
+  };
 }

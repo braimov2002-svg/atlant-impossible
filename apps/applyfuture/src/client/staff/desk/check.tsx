@@ -5,6 +5,9 @@ import type { Item } from '../../../shared/checklist';
 import { TESTS, type DocType, type TestKey } from '../../../shared/names';
 import type { AppDetail, StudentDetail } from '../../../shared/types';
 import { api, ApiError } from '../../api';
+import { useDetails } from '../../applications/details';
+import { Blank } from '../../applications/typing';
+import { papersOf } from '../../applications/zip';
 import { makeFmt, useErrorText, useFmt, useT } from '../../context';
 import { invalidate, put, useAction, useGet, type Query } from '../../data';
 import { translator } from '../../i18n';
@@ -15,8 +18,8 @@ import { confirm, toast, useUnsaved } from '../../ui/float';
 import { Banner, Btn, Empty, ErrorLine, Icon, IconBtn, Page, Show, TextArea } from '../../ui/kit';
 import { useMedia } from '../../ui/media';
 import { FileView } from '../../ui/viewer';
-import { standsIn, useDetails } from './details';
-import { papersOf, PaperState, useItemName, useWish } from './papers';
+import { standsIn } from './details';
+import { PaperState, useItemName, useWish } from './papers';
 
 type Why = 'blur' | 'edge' | 'pages' | 'other' | 'name' | 'data' | 'old' | 'soon' | 'stale' | 'sign' | 'sum' | 'uni' | 'photo' | 'apostille' | 'seal' | 'lang';
 const SCAN: Why[] = ['blur', 'edge', 'pages', 'other'];
@@ -243,7 +246,7 @@ function Against({ head, a, i, who, about, expires }: { head: RefObject<HTMLHead
       {bare ? <p>{t(i.type === 'photo' ? 'look_photo' : 'look_only')}</p> : (
         <dl className="dk-match">
           {/* As it stands in papers: 12.04.2008 */}
-          {lines.map((l) => <div key={l.key}><dt>{l.label}</dt><dd>{l.values?.at(-1) ?? <span className="dk-blank">{t('not_filled')}</span>}</dd></div>)}
+          {lines.map((l) => <div key={l.key}><dt>{l.label}</dt><dd>{l.values?.at(-1) ?? <Blank />}</dd></div>)}
           {more.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
         </dl>
       )}

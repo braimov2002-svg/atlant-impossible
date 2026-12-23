@@ -3,24 +3,16 @@ import { useState } from 'react';
 import type { Item } from '../../../shared/checklist';
 import { tashkentToday } from '../../../shared/dates';
 import type { AppDetail, DocInfo, StudentDetail } from '../../../shared/types';
-import { ApiError } from '../../api';
+import { useZip } from '../../applications/zip';
 import { useFmt, useT } from '../../context';
-import { useAction } from '../../data';
 import { desk } from '../../i18n/desk';
 import { useNeedName } from '../../papers/needed';
 import { isOpen, titleOf } from '../../papers/plan';
 import { Link, useRoute } from '../../router';
 import { DOC_ICON, DocState } from '../../ui/docs';
-import { Btn, ErrorLine, Icon, IconBtn, Section } from '../../ui/kit';
+import { Btn, Icon, IconBtn, Section } from '../../ui/kit';
 import { UploadSheet, type UploadWhat } from '../../ui/upload';
 import { isOurs } from './words';
-import { zipOf } from './zip';
-
-/** Each paper once, in the order of the list: one may stand at two lines. */
-export function papersOf(items: Item[]) {
-  const seen = new Set<number>();
-  return items.filter((i) => i.doc_id !== null && !seen.has(i.doc_id) && seen.add(i.doc_id));
-}
 
 /** The address of the checking view, at a paper or at the first that nobody has looked at. */
 export function useCheckLink() {
@@ -71,17 +63,12 @@ export function PapersPart({ a, who }: { a: AppDetail; who: StudentDetail | unde
   const name = useItemName(who?.documents);
   const wish = useWish();
   const link = useCheckLink();
-  const { busy, error, run } = useAction();
-  const [n, setN] = useState(0);
+  const zip = useZip(a, who, name);
   const [adding, setAdding] = useState<Item | null>(null);
-  const here = papersOf(a.items);
   const [all, setAll] = useState(false);
   const state = (i: Item) => ({ i, gone: went(a, i, who?.documents) });
   // Once the application is out, only what is still to come, or came later, asks for anything.
   const few = isOurs(a) || a.status === 'fix' || all ? a.items : a.items.filter((i) => takes(a, i) || (i.state === 'uploaded' && !state(i).gone));
-  const zip = () => who && run(() => zipOf(a, who, here, setN));
-  // Which paper it was says more than that something went wrong.
-  const failed = error instanceof ApiError && error.code === 'zip_file' ? t('zip_failed', { doc: name(error.data.item as Item) }) : null;
   const what = (i: Item): UploadWhat => {
     const old = who?.documents.find((d) => d.id === i.doc_id);
     const ended = old?.expires_on && old.expires_on < tashkentToday() ? old.expires_on : undefined;
@@ -94,9 +81,9 @@ export function PapersPart({ a, who }: { a: AppDetail; who: StudentDetail | unde
   return (
     <Section
       id="dk-papers" title={t('papers')}
-      action={here.length > 0 && <Btn kind="soft" size="s" icon="download-simple" busy={busy} disabled={!who} onClick={() => void zip()}>{busy ? t('zip_busy', { n: n + 1, total: here.length }) : t('zip')}</Btn>}
+      action={zip.button({ kind: 'soft', size: 's' })}
     >
-      {failed ? <p className="field-error" role="alert"><Icon name="warning-circle/fill" size={18} />{failed}</p> : <ErrorLine error={error} />}
+      {zip.failed}
       {/* While it is being submitted, this is the first thing to do «before»; afterwards it is too late. */}
       {!isListed(a) && ['draft', 'submitted', 'fix'].includes(a.status) && <p className="muted">{t('unlisted')}</p>}
       <ul className="rows">

@@ -6,10 +6,10 @@ import { useFmt, useMe, useT } from '../../context';
 import { invalidate, useAction, useGet, type Query } from '../../data';
 import { desk } from '../../i18n/desk';
 import { go, Link } from '../../router';
+import { address } from '../../ui/address';
 import { confirm, Menu, Sheet, toast } from '../../ui/float';
 import type { IconName } from '../../ui/icons';
 import { Avatar, Btn, CopyBtn, ErrorLine, Icon, Section, Select, Show } from '../../ui/kit';
-import { address } from '../address';
 import type { Open } from './case';
 
 /** The conversation with a student, without opening it; null where there is none, undefined until that is known. */

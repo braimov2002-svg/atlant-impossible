@@ -1,5 +1,5 @@
 // A fact beside the words of the page it was taken from: what a moderator compares, hundreds of times a day.
-import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
+import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type ReactNode, type Ref } from 'react';
 import { cleanFact, type FactRow, type FactTable } from '../../../../shared/facts';
 import type { DataFact, DataSource } from '../../../../shared/types';
 import { useMe } from '../../../context';
@@ -210,7 +210,7 @@ export function byPage(desk: Pick<Desk, 'sources' | 'waiting'>, facts: DataFact[
  * What was taken from one page: its head with the way to it, then every fact, by programme. The ticked ones are confirmed together.
  * `only` 'open': those that wait for somebody; the ones dealt with here stay until the page is left.
  */
-export function FactGroup({ source, facts, only, onSource }: FromPage & { only?: 'open'; /** Correct the page itself. */ onSource?: () => void }) {
+export function FactGroup({ ref, source, facts, only, onSource }: FromPage & { ref?: Ref<HTMLElement>; only?: 'open'; /** Correct the page itself. */ onSource?: () => void }) {
   const desk = useDesk();
   const { words: w } = desk;
   const { t, f } = w;
@@ -271,7 +271,7 @@ export function FactGroup({ source, facts, only, onSource }: FromPage & { only?:
   }, []);
 
   return (
-    <section className="da-group" aria-labelledby={`${id}t`}>
+    <section ref={ref} className="da-group" aria-labelledby={`${id}t`}>
       <SourceBar source={source} titleId={`${id}t`} whyId={`${id}w`} onCorrect={source ? onSource : undefined} calm={!left.length} />
       <p className="da-left small">
         {left.length ? <b>{t('facts_left', { n: left.length })}</b> : <span className="muted">{t('facts_none')}</span>}

@@ -249,6 +249,12 @@ export default {
     };
     const { page, rules } = await mine();
     t.check(rules.length === 1 && rules[0].state === 'draft', `added: ${rules.map((x) => x.state)}`);
+    // The queue leads to this very page among all those of the country.
+    await p.open('/staff/data/queue?country=KR');
+    await p.press(new RegExp(`^Visa ${slug}`));
+    await p.at(new RegExp(`^/staff/data/KR\\?part=visa&source=${page.id}$`));
+    const top = await p.page.locator('.da-group').filter({ hasText: `Visa ${slug}` }).evaluate((el) => el.getBoundingClientRect().top / innerHeight);
+    t.check(top >= 0 && top < 0.5, `the page one came for stands ${top} screens down`);
     await p.api('DELETE', `/data/facts/country_visa_rules/${rules[0].id}`, { was: rules[0].updated_at });
     await p.api('DELETE', `/data/sources/${page.id}`);
     t.check(!(await mine()).page, 'the page of the walk is still there');

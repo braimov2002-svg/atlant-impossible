@@ -47,7 +47,7 @@ export default {
     await has(t, g, 'costs', /KRW a semester/, /≈ \$[\d,]+ a year/, 'Application fee', 'Not determined yet:', 'Grants');
     await has(t, g, 'dates', `Studies from ${monthOf(movedTerm('2027-03'))}`, 'Applications close', `Studies from ${monthOf(movedTerm('2027-09'))}`, 'Not published yet');
     await has(t, g, 'how', 'You send it yourself', 'External portal', "An online form on the university's site");
-    await has(t, g, 'visa', 'asked by the country, not by the university', 'Proof of language', '20,000,000 KRW');
+    await has(t, g, 'visa', 'asked by the country, not by the university', 'Proof of language', '20,000,000 KRW', 'DEMO visa rules');
     await has(t, g, 'sources', /oldest fact on this page was checked on/, 'Admission guide');
 
     await g.press('Answer the questions');

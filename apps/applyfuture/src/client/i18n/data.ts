@@ -280,7 +280,7 @@ export const data = dict({
   'f_sources.language': ['Sahifa tili', 'Язык страницы', 'Language of the page'],
   f_seen_at: ["Ko'rilgan kun", 'День просмотра', 'Day it was read'],
   'v_kind.official': ['Muassasaning o\'zi', 'Само учебное заведение', 'The institution itself'],
-  'v_kind.official:country': ['Davlat idorasi yoki elchixona', 'Госорган или посольство', 'A government body or an embassy'],
+  'v_kind.official:country': ['Davlat idorasi, elchixona yoki universitet', 'Госорган, посольство или университет', 'A government body, an embassy or a university'],
   'v_kind.register': ["Rasmiy ro'yxat yoki vazirlik", 'Официальный реестр или министерство', 'An official register or a ministry'],
   'v_kind.portal': ['Rasmiy qabul portali', 'Официальный портал приёма', 'An official admissions portal'],
   'v_kind.other': ['Boshqa sayt', 'Другой сайт', 'Another site'],

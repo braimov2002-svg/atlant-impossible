@@ -20,11 +20,11 @@ export function Verdict({ j, big }: { j: Pick<Judged, 'group' | 'via' | 'steps'>
 }
 
 /** Where a fact comes from: a link to the page, and the day somebody last looked. */
-export function Origin({ proof, sources, term }: { proof: Proof | null | undefined; sources: Source[]; term?: Fact['term'] }) {
+export function Origin({ proof, sources, term, named }: { proof: Proof | null | undefined; sources: Source[]; term?: Fact['term']; /** It need not be the page of whom it is about: its title stands there. */ named?: boolean }) {
   const { text, state, href, link } = useSay().told(proof, sources, term);
   return (
     <span className={`origin ${state}`}>
-      {href && <a href={href} target="_blank" rel="noreferrer">{link}<Icon name="arrow-up-right" size={14} /></a>}
+      {href && <a href={href} target="_blank" rel="noreferrer">{(named && sources[proof!.src]?.title) || link}<Icon name="arrow-up-right" size={14} /></a>}
       <span>{text}</span>
     </span>
   );

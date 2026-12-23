@@ -1,5 +1,5 @@
 // One country: its official list and how much of it is entered, what students see of it, its institutions, its visa rules.
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { tashkentToday } from '../../../shared/dates';
 import { findUniversities } from '../../../shared/search';
 import type { DataCountry, DataDesk, DataPlace, DataSource } from '../../../shared/types';
@@ -14,6 +14,7 @@ import { NumberField } from '../../ui/fields';
 import { Btn, Empty, ErrorLine, Flag, Input, Meter, Page, Row, Rows, SearchBox, Select, Show, Tabs, Tag } from '../../ui/kit';
 import { useMedia } from '../../ui/media';
 import { AddFact, byPage, FactGroup, FactsDesk, hostOf, SourceSheet, useCountry, useDesk, useWords } from './facts';
+import { NOWHERE } from './institution/way';
 import { StateMark } from './lists/country';
 import { CountrySheet, settle } from './lists/country-form';
 import { useForm } from './lists/form';
@@ -259,6 +260,10 @@ function Visa() {
   const desk = useDesk();
   const { facts, sources, words: { t } } = desk;
   const [page, setPage] = useState<DataSource | 'new' | null>(null);
+  /** The queue leads to one page of the many that stand here. */
+  const asked = useRoute().query.get('source');
+  const came = useRef<HTMLElement>(null);
+  useEffect(() => void came.current?.scrollIntoView(), [asked]);
   const some = byPage(desk, facts);
   // A page nothing is entered from yet has its place in the list too: it was added to be read.
   const groups = [...some, ...sources.filter((s) => !some.some((g) => g.source === s)).map((source) => ({ source, facts: [] }))];
@@ -269,7 +274,10 @@ function Visa() {
         <>
           <p className="muted">{t('dl_visa_text')}</p>
           {add}
-          {groups.map((g) => <FactGroup key={g.source?.id ?? 0} {...g} onSource={() => setPage(g.source)} />)}
+          {groups.map((g) => {
+            const key = g.source ? String(g.source.id) : NOWHERE;
+            return <FactGroup key={key} ref={key === asked ? came : undefined} {...g} onSource={() => setPage(g.source)} />;
+          })}
         </>
       ) : <Empty icon="identification-card" title={t('dl_no_visa')} action={add}>{t('dl_no_visa_text')}</Empty>}
       {page && <SourceSheet source={page === 'new' ? undefined : page} onClose={() => setPage(null)} />}

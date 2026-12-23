@@ -135,7 +135,7 @@ b, strong { font-weight: 650; }
 .count {
   display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px; background: #b91c1c; color: #fff; font: 700 0.75rem/1 var(--text); font-variant-numeric: tabular-nums;
 }
-.icon-btn .count, .nav-item .icon + .count { position: absolute; top: 2px; left: 50%; margin-left: 4px; translate: min(0px, 25px - 100%) 0; box-shadow: 0 0 0 2px var(--paper); } /* «99+» too ends inside the screen */
+.icon-btn .count { position: absolute; top: 2px; right: 2px; box-shadow: 0 0 0 2px var(--paper); } /* «99+» too ends inside the column of the page */
 
 /* --- icons, tiles, flags ------------------------------------------------ */
 .icon { flex: none; fill: currentColor; }
@@ -408,6 +408,8 @@ dialog.sheet > .toasts { top: calc(12px + env(safe-area-inset-top)); bottom: aut
 .page-head .back { margin-left: -12px; }
 /* The words of a button beside a title say enough: without its picture “Applications” has room for all its letters. */
 @media (max-width: 389px) { .page-head .btn { padding-inline: 12px; } .page-head .btn .icon { display: none; } }
+/* Only a round button may stand further out: its picture ends where the column does. */
+@media (max-width: 1023px) { .page-head > .btn:last-child { margin-right: 8px; } }
 /* It stays on top while the page moves: a long name must not take half the phone. */
 @media (max-width: 1023px) { .page-head h1 { display: -webkit-box; margin-block: -2px; padding-block: 2px; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; } }
 .page-lead { color: var(--muted); max-width: 62ch; }
@@ -418,10 +420,10 @@ dialog.sheet > .toasts { top: calc(12px + env(safe-area-inset-top)); bottom: aut
 
 .nav { position: fixed; z-index: 30; left: 0; right: 0; bottom: 0; display: flex; height: calc(var(--bar) + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom); background: var(--card); border-top: 1px solid var(--line); }
 .nav-ring { position: absolute; z-index: 1; top: -1px; left: calc((100% / var(--n)) * (var(--i) + 0.5) - 16px); width: 32px; height: 3px; border-radius: 0 0 3px 3px; background: var(--path); transition: left 0.22s ease-out; }
-.nav-item { position: relative; flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; padding-top: 4px; color: var(--muted); text-decoration: none; font-size: 0.6875rem; font-weight: 550; line-height: 1.25; }
+.nav-item { position: relative; flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; padding-top: 4px; color: var(--muted); text-decoration: none; font-size: 0.6875rem; font-weight: 500; line-height: 1.25; }
 .nav-item > span:not(.count) { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .nav-item[aria-current='page'] { color: var(--link); font-weight: 650; }
-.nav-item .icon + .count { top: 6px; }
+.nav-item .icon + .count { position: absolute; top: 6px; left: 50%; margin-left: 4px; box-shadow: 0 0 0 2px var(--paper); }
 .side-top, .side-end { display: none; }
 
 @media (min-width: 1024px) {
@@ -434,12 +436,12 @@ dialog.sheet > .toasts { top: calc(12px + env(safe-area-inset-top)); bottom: aut
   .nav-ring { display: none; }
   .nav-item { flex: none; flex-direction: row; justify-content: flex-start; gap: 12px; height: 48px; padding: 0 14px; border-radius: var(--r); color: var(--muted); font-size: 0.9375rem; font-weight: 600; }
   .nav-item[aria-current='page'] { background: var(--soft); color: var(--on-soft); }
-  .nav-item .icon + .count { position: static; order: 3; margin-left: auto; translate: none; box-shadow: none; }
+  .nav-item .icon + .count { position: static; order: 3; margin-left: auto; box-shadow: none; }
   .page { max-width: 1240px; margin-inline: auto; padding: 0 clamp(28px, 4vw, 56px) 72px; }
   .page.narrow { max-width: 860px; }
   .page.full { max-width: none; }
-  .page-head { position: static; min-height: 0; margin: 0; padding: 32px 0 6px; background: none; }
-  .page-head h1 { font-size: 2rem; line-height: 1.15; letter-spacing: -0.028em; }
+  .page-head { position: static; min-height: 82px; margin: 0; padding: 28px 0 6px; background: none; }
+  .page-head h1 { font-size: 1.625rem; line-height: 1.2; letter-spacing: -0.024em; }
   .page-body { gap: 36px; padding-top: 16px; }
   .toasts { bottom: 24px; }
 }

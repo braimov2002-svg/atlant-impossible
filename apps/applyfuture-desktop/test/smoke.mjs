@@ -203,5 +203,5 @@ try {
   await app.close().catch(() => {});
   site.closeAllConnections();
   site.close();
-  rmSync(home, { recursive: true, force: true });
+  rmSync(home, { recursive: true, force: true, maxRetries: 20, retryDelay: 250 }); // Windows holds the files a little longer
 }

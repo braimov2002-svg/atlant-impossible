@@ -388,6 +388,23 @@ export default {
     await a.press('Rad etish');
   },
 
+  'words are not cut in two on a narrow phone, neither in a title nor over a table': async (t) => {
+    if (!t.phone) return;
+    const [s, m] = [await t.student({ lang: 'en', profile: true }), await t.member('staff')];
+    await t.application(s, { sent: true });
+    for (const [p, path, where] of [[s, '/apps', '.page-head h1'], [m, '/staff', '.dk-results thead th']]) {
+      await p.page.setViewportSize({ width: 360, height: 640 });
+      await p.open(path);
+      await p.page.locator(where).first().waitFor();
+      const cut = await p.page.locator(where).evaluateAll((all) => all.filter((x) => {
+        const r = document.createRange();
+        r.selectNodeContents(x);
+        return !x.textContent.includes(' ') && new Set([...r.getClientRects()].map((y) => Math.round(y.top))).size > 1;
+      }).map((x) => x.textContent));
+      t.check(!cut.length, `${path}: cut in two: ${cut}`);
+    }
+  },
+
   'the administrator lets a student in again, and erases one who asks for it': async (t) => {
     t.allow(/^400 POST \/api\/admin\/students\/\d+\/erase/);
     const s = await t.student({ name: named('Otabek') });

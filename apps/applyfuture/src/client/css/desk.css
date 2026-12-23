@@ -232,7 +232,7 @@ li.dk-more { margin-left: 0; padding-left: 23px; }
 /* Columns of one width: the same number is a bar of the same length everywhere. */
 .dk-results { table-layout: fixed; }
 .dk-results td { padding-right: 24px; }
-@media (max-width: 599px) { .dk-results td { padding-right: 18px; } }
+@media (max-width: 599px) { .dk-results td { padding-right: 18px; } .dk-results thead th { padding-right: 4px; } }
 .dk-results th { white-space: normal; vertical-align: bottom; }
 .dk-results :is(tbody, tfoot) th { padding-block: 10px; border-top: 1px solid var(--line); vertical-align: middle; }
 .dk-bar { display: grid; grid-template-columns: 2.2ch minmax(0, 1fr); align-items: center; gap: 10px; }

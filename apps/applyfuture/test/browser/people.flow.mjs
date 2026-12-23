@@ -331,6 +331,16 @@ export default {
     }
   },
 
+  'the address of an application, sent to the other side, opens it there': async (t) => {
+    const s = await t.student({ profile: true });
+    const a = await t.application(s, { sent: true });
+    const m = await t.member();
+    await m.open(`/apps/${a.id}`);
+    await m.at(`/staff/queue/${a.id}`);
+    await s.open(`/staff/queue/${a.id}`);
+    await s.at(`/apps/${a.id}`);
+  },
+
   'the beginning of a long conversation is one press away': async (t) => {
     const [s, m] = [await t.student({ profile: true }), await t.member('admin')];
     const student_id = await idOf(s);

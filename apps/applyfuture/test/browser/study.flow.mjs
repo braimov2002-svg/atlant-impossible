@@ -550,6 +550,9 @@ export default {
     await s.page.route('**/api/requests', async (r) => (r.request().method() === 'POST' && left-- > 0 ? (await r.fetch(), await r.abort()) : r.fallback()));
     await s.open('/requests');
     await s.type('Universitet nomi', NOWHERE);
+    // A tap on another page does not take what is typed with it.
+    await s.press('Hujjatlar');
+    await s.press('Qolish');
     await s.press('So‘rov yuborish');
     await s.sees('1 ta so‘rovingizga javob kutyapsiz');
     const again = s.page.getByRole('button', { name: 'So‘rov yuborish' }).filter({ visible: true });

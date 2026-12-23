@@ -12,7 +12,7 @@ import { hourOf } from '../people/when';
 import { useInstitution, useWords } from './facts';
 import { deskOf } from './institution/way';
 import { useDataDesk, useLand } from './lists/country';
-import { byDay, Details, isGone, tellOf, type Deed } from './lists/deeds';
+import { byDay, byProgram, Details, isGone, tellOf, type Deed } from './lists/deeds';
 
 export default function Log() {
   const { t, f } = useWords();
@@ -110,7 +110,7 @@ function Line({ deed }: { deed: Deed }) {
   return (
     <li>
       <time dateTime={`${x.at.replace(' ', 'T')}Z`}>{at}</time>
-      <b>{x.by ?? w.t('dl_nobody')}</b>
+      <b>{x.by ?? w.t(byProgram(x) ? 'dl_program' : 'dl_nobody')}</b>
       <div className="dl-deed">{text}{small && <small>{small}</small>}<Details deed={deed} /></div>
     </li>
   );

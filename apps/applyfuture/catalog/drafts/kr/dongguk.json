@@ -32,6 +32,7 @@
   "ru": "Частный университет в центре Сеула, у подножия горы Намсан, основан в 1906 году буддийским орденом Чоге. Кроме буддологии преподают гуманитарные науки, бизнес, инженерию, естественные науки и искусство. Эта страница о кампусе в Сеуле и его кампусе Bio-Medi в городе Коян."
  },
  "sources": {
+    "register": {"url": "https://www.korea.kr/common/download.do?fileId=198358744&tblKey=GMN", "title": "교육국제화역량 인증대학 및 유학생 유치‧관리 실태조사 결과: list of certified universities, 12 February 2026 (PDF), p. 9", "kind": "register", "language": "ko", "seen_at": "2026-12-24"},
   "guide": {
    "url": "https://www.dongguk.edu/cmmn/fileDown.do?filename=%EB%B6%99%EC%9E%841.%2027-1%20%EA%B8%80%EB%A1%9C%EB%B2%8C%ED%95%99%EC%83%9D%ED%8C%80%20%ED%95%99%EB%B6%80%20%EC%99%B8%EA%B5%AD%EC%9D%B8%20%EB%AA%A8%EC%A7%91%EC%9A%94%EA%B0%95%28%ED%95%9C%2C%EC%A4%91%2C%EC%98%81%29%202%EC%B0%A8%EB%AA%A8%EC%A7%91_compressed.pdf&filepath=/files/article/INTSTUNOTICE/26767141/&filerealname=12018285DE3D491690DAB34DC543C8D0.pdf",
    "title": "2027 Spring undergraduate admission guide for international students, 2nd track",
@@ -138,7 +139,7 @@
    "seen_at": "2026-12-23"
   }
  },
- "accreditations": [],
+ "accreditations": [{"body": "Ministry of Education and Ministry of Justice of the Republic of Korea (IEQAS)", "source": "register", "quote": "인증대학 – 학위과정(181교) … 동국대학교", "note": {"en": "Certified by the two ministries to admit and look after international students in degree programmes. It is checked every year and can be withdrawn.", "uz": "Ikki vazirlik xorijiy talabalarni diplom dasturlariga qabul qilish va ular bilan ishlash uchun sertifikat bergan. U har yili tekshiriladi va bekor qilinishi mumkin.", "ru": "Сертифицирован двумя министерствами для приёма и сопровождения иностранных студентов на программах с дипломом. Проверяется ежегодно и может быть отозван."}}],
  "programs": [
   {
    "code": "language",

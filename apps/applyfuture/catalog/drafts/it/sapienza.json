@@ -27,6 +27,7 @@
     "ru": "Крупный государственный университет в Риме, столице Италии."
   },
   "sources": {
+    "register": {"url": "https://www.mur.gov.it/it/aree-tematiche/universita/le-universita/universita-statali", "title": "Università statali: the ministry's list of state universities", "kind": "register", "language": "it", "seen_at": "2026-12-24"},
     "eng": {
       "url": "https://www.uniroma1.it/en/en/admissions",
       "title": "Programmes in English: pre-selection 2027/28",
@@ -91,7 +92,7 @@
       "seen_at": "2026-12-23"
     }
   },
-  "accreditations": [],
+  "accreditations": [{"body": "Ministero dell'Università e della Ricerca (MUR)", "source": "register", "quote": "Università degli Studi di Roma “La Sapienza”", "note": {"en": "On the ministry's list of state universities.", "uz": "Vazirlikning davlat universitetlari ro‘yxatida bor.", "ru": "В списке государственных университетов министерства."}}],
   "programs": [
     {
       "code": "bachelor-acsai",

@@ -1,32 +1,16 @@
 // Draft files: what somebody, or a machine, has found on the official pages. Coming in, every fact becomes
-// a row that waits for a moderator. Where the catalog has the institution already, only what the file says
+// a row that waits to be compared: by a moderator, or by a program (auto.ts). Where the catalog has the institution already, only what the file says
 // differently is put beside the rows that are there; nothing confirmed is ever overwritten, and what our
 // staff have corrected or thrown away does not come back with a file from before that day.
 import type { University } from '../shared/catalog';
 import { tashkentToday } from '../shared/dates';
-import { columnsOf, FACT_TABLES, isCountryDraft, PROGRAM_TABLES, readCountryDraft, readDraft, toColumns, type Draft, type DraftFact, type FactRow, type FactTable } from '../shared/facts';
+import { columnsOf, FACT_TABLES, isCountryDraft, PROGRAM_TABLES, readCountryDraft, readDraft, says, toColumns, topicOf, type Draft, type DraftFact, type FactRow, type FactTable } from '../shared/facts';
 import { compile, type CatalogRecord, type ProgramFacts, type Stored, type StoredSource } from '../shared/publish';
 import type { DataFact, DataImport, Role } from '../shared/types';
 import { fits, insertRows, LATER, lift, packs, PAGE_OF, parentOf, renew, stopWhen, touch, unchanged, visaOf, wasStopped, whole, type NewRow } from './catalog';
 import { all, bad, first, parse, stmt, type Ctx, type P } from './db';
 
 type Own = Exclude<FactTable, 'country_visa_rules'>;
-/** What a row is about: another row of the same is its newer version, not a further one. */
-function topic(table: FactTable, r: FactRow): string {
-  const words = (v: unknown) => (v as { en?: string; uz: string } | null)?.en ?? (v as { uz: string } | null)?.uz ?? '';
-  const own: Partial<Record<FactTable, unknown[]>> = {
-    accreditations: [r.body], programs: [r.code], admission_requirements: [r.kind, r.kind === 'exam' ? r.test : '', r.kind === 'other' ? words(r.note) : r.kind === 'interview' && r.form === 'exam' ? 'exam' : ''], language_routes: [r.kind, r.test, r.language],
-    tuition_fees: [r.kind], scholarships: [words(r.name)], required_documents: [r.type, r.type === 'other' ? words(r.note) : ''],
-    country_visa_rules: [r.kind, [...((r.levels as string[] | null) ?? [])].sort().join(), r.kind === 'document' || r.kind === 'other' ? words(r.note) : ''],
-  };
-  return JSON.stringify([...(own[table] ?? []), r.term ?? '', r.citizenship ?? '']);
-}
-/** Everything a row says, without the words it quotes. */
-const says = (table: FactTable, r: FactRow) => {
-  const at = columnsOf(table).indexOf('quote');
-  return JSON.stringify(toColumns(table, r).filter((_, n) => n !== at));
-};
-
 interface Plan {
   add: NewRow[];
   /** Drafts of a machine that get the newer values; `beside`: the row whose place they want. */
@@ -37,7 +21,7 @@ interface Plan {
 /** What to do with the rows of a file, given those that are there. */
 function plan(table: FactTable, there: DataFact[], news: NewRow[], refused: (n: NewRow) => boolean): Plan {
   const out: Plan = { add: [], redo: [], same: 0, kept: 0 };
-  const known = there.map((x) => ({ x, says: says(table, x.row), topic: topic(table, x.row) }));
+  const known = there.map((x) => ({ x, says: says(table, x.row), topic: topicOf(table, x.row) }));
   const beside = new Map(known.map((y) => [y.x.replaces_id, y]));
   const left = new Set(known.filter((y) => y.x.replaces_id === null));
   const take = (fits: (y: (typeof known)[number]) => boolean) => {
@@ -55,8 +39,8 @@ function plan(table: FactTable, there: DataFact[], news: NewRow[], refused: (n: 
   });
   const over = (r: FactRow) => !!r.term && (r.term as string) < tashkentToday().slice(0, 7);
   /** What was said of a start that is over makes room for the start after it, as it does when somebody corrects it by hand. */
-  const before = (n: NewRow) => (over(n.row) ? undefined : take((y) => over(y.x.row) && y.topic === topic(table, { ...n.row, term: y.x.row.term })));
-  for (const { n, x = before(n) } of rest.map((r) => ({ n: r, x: take((y) => y.topic === topic(table, r.row)) }))) {
+  const before = (n: NewRow) => (over(n.row) ? undefined : take((y) => over(y.x.row) && y.topic === topicOf(table, { ...n.row, term: y.x.row.term })));
+  for (const { n, x = before(n) } of rest.map((r) => ({ n: r, x: take((y) => y.topic === topicOf(table, r.row)) }))) {
     if (!x) { out.add.push(n); continue; }
     const draft = x.state === 'draft' ? x : beside.get(x.id)?.x;
     if (draft?.drafted_by === 'staff') out.kept++;

@@ -28,6 +28,7 @@
   "ru": "Частный университет в Инчхоне. Это кампус в Корее, а не Университет Инха в Ташкенте; его выпускники могут получить здесь полную стипендию на магистратуру и докторантуру."
  },
  "sources": {
+    "register": {"url": "https://www.korea.kr/common/download.do?fileId=198358744&tblKey=GMN", "title": "교육국제화역량 인증대학 및 유학생 유치‧관리 실태조사 결과: list of certified universities, 12 February 2026 (PDF), p. 9", "kind": "register", "language": "ko", "seen_at": "2026-12-24"},
   "handbook-fall": {
    "url": "https://apply.inha.ac.kr/bbs/apply/148681/185118/download.do",
    "title": "Fall 2027 Undergraduate International Student Admission: Application Handbook",
@@ -4714,5 +4715,5 @@
    ]
   }
  ],
- "accreditations": []
+ "accreditations": [{"body": "Ministry of Education and Ministry of Justice of the Republic of Korea (IEQAS)", "source": "register", "quote": "인증대학 – 학위과정(181교) … 인하대학교", "note": {"en": "Certified by the two ministries to admit and look after international students in degree programmes. It is checked every year and can be withdrawn.", "uz": "Ikki vazirlik xorijiy talabalarni diplom dasturlariga qabul qilish va ular bilan ishlash uchun sertifikat bergan. U har yili tekshiriladi va bekor qilinishi mumkin.", "ru": "Сертифицирован двумя министерствами для приёма и сопровождения иностранных студентов на программах с дипломом. Проверяется ежегодно и может быть отозван."}}]
 }

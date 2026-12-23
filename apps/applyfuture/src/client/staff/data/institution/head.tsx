@@ -7,7 +7,7 @@ import { Link } from '../../../router';
 import { Btn, Flag, Icon, Tag } from '../../../ui/kit';
 import { spoken } from '../../../ui/spoken';
 import { Tile } from '../../../ui/tile';
-import { AddFact, isOpen, keyOf, useDesk } from '../facts';
+import { AddFact, AutoCount, isAutoOnly, isOpen, keyOf, useDesk } from '../facts';
 import { PlaceMark, stateOf } from '../lists/place';
 import { usePublishing } from './publish';
 import { deskOf, needsOf, NOWHERE, type Need } from './way';
@@ -19,6 +19,7 @@ export function Head() {
   const { place, blocks, reports } = institution!;
   const state = stateOf(place, !blocks.includes('country'));
   const waiting = facts.filter(isOpen);
+  const auto = facts.filter(isAutoOnly).length;
   const old = waiting.filter((x) => x.state !== 'draft').length;
   return (
     <div className="di-head">
@@ -32,7 +33,8 @@ export function Head() {
         <PlaceMark state={state} />
         {/* One that is published and not seen says so in its mark. */}
         {state !== 'unseen' && <p>{t(place.active ? 'i_seen' : 'i_unseen')}{place.active && place.checked_at && ` ${t('i_oldest', { day: f.day(place.checked_at) })}`}</p>}
-        {facts.length > 0 && <p>{!waiting.length ? t('facts_none') : old ? t('i_left_old', { n: waiting.length, m: old }) : t('facts_left', { n: waiting.length })}</p>}
+        {facts.length > 0 && (waiting.length > 0 || !auto) && <p>{!waiting.length ? t('facts_none') : old ? t('i_left_old', { n: waiting.length, m: old }) : t('facts_left', { n: waiting.length })}</p>}
+        {auto > 0 && <p><AutoCount n={auto} /></p>}
         {/* On a phone their tab is out of sight. */}
         {reports.length > 0 && <Link className="link" to={deskOf(place.id, { view: 'reports' })}>{t('i_reports_wait', { n: reports.length })}</Link>}
         {place.state === 'published' && (

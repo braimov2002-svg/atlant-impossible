@@ -293,22 +293,24 @@ export function makeWords(lang: Lang) {
 
   // --- how it stands --------------------------------------------------------------
 
-  function standing(x: Dated & Pick<DataFact, 'row' | 'checked_by' | 'replaces_id'>, today = tashkentToday()): Standing {
+  function standing(x: Dated & Pick<DataFact, 'row' | 'checked_by' | 'replaces_id'> & Partial<Pick<DataFact, 'auto'>>, today = tashkentToday()): Standing {
     const day = x.checked_at ? f.day(x.checked_at) : '';
     const by = (one: 'on_day' | 'checked') => (!day ? '' : x.checked_by ? t(`${one}_by`, { day, name: x.checked_by }) : t(one, { day }));
+    const compared = t(x.auto ? 'compared_auto' : 'compared', { day });
     switch (x.state) {
       case 'draft':
         return x.replaces_id
           ? { text: t('s_change'), detail: t('s_change_text'), tone: 'warn', icon: 'pencil-simple' }
           : { text: t(x.row.said === false ? 's_unsaid_draft' : 's_draft'), detail: t('s_draft_text'), tone: 'warn', icon: 'pencil-simple' };
       case 'outdated': {
-        const why = isOver(x, today) ? t('term_over', { term: f.term(x.row.term as string) }) : day && isOld({ state: 'confirmed', checked_at: x.checked_at }, today) ? t('compared', { day }) : t('marked_old');
+        const why = isOver(x, today) ? t('term_over', { term: f.term(x.row.term as string) }) : day && isOld({ state: 'confirmed', checked_at: x.checked_at }, today) ? compared : t('marked_old');
         return { text: t('s_outdated'), detail: why, tone: 'bad', icon: 'calendar-x' };
       }
       default: {
         const last = endOf(x, today);
         if (last) return { text: t(last < today ? 's_ended' : 's_ends'), detail: t('until_day', { day: f.day(last) }), tone: last < today ? 'bad' : 'warn', icon: last < today ? 'calendar-x' : 'clock-countdown' };
-        if (isOld(x, today)) return { text: t(hasNoDays(x) ? 's_again' : 's_soon'), detail: t('compared', { day }), tone: 'warn', icon: 'clock-countdown' };
+        if (isOld(x, today)) return { text: t(hasNoDays(x) ? 's_again' : 's_soon'), detail: compared, tone: 'warn', icon: 'clock-countdown' };
+        if (x.auto) return x.state === 'confirmed' ? { text: t('s_auto'), detail: t('s_auto_text', { day }), tone: 'plain', icon: 'gear' } : { text: t('s_unknown'), detail: t('auto_unsaid_text', { day }), tone: 'off', icon: 'gear' };
         return x.state === 'confirmed' ? { text: t('s_confirmed'), detail: by('on_day'), tone: 'ok', icon: 'check-circle' } : { text: t('s_unknown'), detail: by('checked'), tone: 'off', icon: 'question' };
       }
     }

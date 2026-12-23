@@ -93,7 +93,7 @@ describe('a draft file before it comes in', () => {
 });
 
 const fact = (table: DataFact['table'], id: number, more: Partial<DataFact> = {}, row: FactRow = {}): DataFact => ({
-  table, id, row: { said: true, ...row }, source_id: 1, state: 'confirmed', checked_at: TODAY, checked_by: null, drafted_by: 'staff', replaces_id: null, updated_at: '1', ...more,
+  table, id, row: { said: true, ...row }, source_id: 1, state: 'confirmed', checked_at: TODAY, checked_by: null, auto: false, drafted_by: 'staff', replaces_id: null, updated_at: '1', ...more,
 });
 const program = (id: number, more: Partial<DataFact> = {}, facts: DataFact[] = []): DataProgram => ({ ...fact('programs', id, more), facts });
 

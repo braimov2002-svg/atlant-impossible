@@ -80,6 +80,25 @@ export const judge = dict({
   old: ["{day}da tekshirilgan, eskirgan bo'lishi mumkin", 'проверено {day}, могло устареть', 'checked on {day}, may be outdated'],
   old_term: ["{term} qabuli uchun edi, yangisi hali e'lon qilinmagan", 'относится к набору на {term}, нового ещё нет', 'was for {term}, nothing newer is published'],
   other_term: ['{term} qabuli, {day}da tekshirilgan', 'для набора на {term}, проверено {day}', 'for {term}, checked on {day}'],
+  // the same where only a program has looked, and no person yet
+  auto_checked: ['{day}da avtomatik tekshirilgan', 'проверено автоматически {day}', 'checked automatically on {day}'],
+  auto_old: ["{day}da avtomatik tekshirilgan, eskirgan bo'lishi mumkin", 'проверено автоматически {day}, могло устареть', 'checked automatically on {day}, may be outdated'],
+  auto_other_term: ['{term} qabuli, {day}da avtomatik tekshirilgan', 'для набора на {term}, проверено автоматически {day}', 'for {term}, checked automatically on {day}'],
+  auto_unsaid: [
+    "Aniqlanmagan: rasmiy sahifada topa olmadik (sahifa {day}da avtomatik ochilgan). Universitetdan so'rang",
+    'Не определено: на официальной странице мы этого не нашли (страница открыта автоматически {day}). Спросите в университете',
+    'Not determined: we did not find it on the official page (opened automatically on {day}). Ask the university',
+  ],
+  auto_note_all: [
+    "Bu ma'lumotlar rasmiy sahifa bilan avtomatik solishtirilgan, ularni hali odam tekshirmagan. Pul to'lash yoki hujjat yuborishdan oldin rasmiy sahifani oching.",
+    'Эти данные сверены с официальной страницей автоматически, человек их ещё не проверял. Прежде чем платить или отправлять документы, откройте официальную страницу.',
+    'These facts were compared with the official page automatically, and no person has checked them yet. Open the official page before you pay or send anything.',
+  ],
+  auto_note_some: [
+    "Bu ma'lumotlarning bir qismi rasmiy sahifa bilan avtomatik solishtirilgan, ularni hali odam tekshirmagan. Pul to'lash yoki hujjat yuborishdan oldin rasmiy sahifani oching.",
+    'Часть этих данных сверена с официальной страницей автоматически, человек их ещё не проверял. Прежде чем платить или отправлять документы, откройте официальную страницу.',
+    'Some of these facts were compared with the official page automatically, and no person has checked those yet. Open the official page before you pay or send anything.',
+  ],
   unsaid: ['Aniqlanmagan: rasmiy sahifada yozilmagan ({day}da tekshirilgan)', 'Не определено: на официальной странице этого нет (проверено {day})', 'Not determined: the official page does not say (checked on {day})'],
   unsaid_there: ['Aniqlanmagan: rasmiy sahifada yozilmagan', 'Не определено: на официальной странице этого нет', 'Not determined: the official page does not say'],
   unchecked: ['Aniqlanmagan: rasmiy sahifa bilan hali solishtirmadik', 'Не определено: мы ещё не сверили это с официальной страницей', 'Not determined: we have not compared this with the official page yet'],
@@ -356,9 +375,9 @@ export const judge = dict({
   t_wait: ['Qabul ochilishini kuting', 'Дождитесь начала приёма', 'Wait until applications open'],
   t_next_round: ['Keyingi qabulni kuting', 'Дождитесь следующего набора', 'Wait for the next intake'],
   t_next_round_text: [
-    "Yangi kunlar rasmiy sahifada chiqib, biz tekshirganimizdan keyin shu yerda ko'rinadi.",
-    'Новые даты появятся здесь, когда их опубликует официальная страница и мы их проверим.',
-    'The new dates appear here once the official page has published them and we have checked them.',
+    "Yangi kunlar rasmiy sahifada chiqib, tekshirilgandan keyin shu yerda ko'rinadi.",
+    'Новые даты появятся здесь, когда их опубликует официальная страница и они будут проверены.',
+    'The new dates appear here once the official page has published them and they have been checked.',
   ],
   t_exam_site: ["Imtihonning rasmiy sayti", 'Официальный сайт экзамена', 'Official site of the exam'],
   t_open_page: ['Rasmiy sahifani ochish', 'Открыть официальную страницу', 'Open the official page'],

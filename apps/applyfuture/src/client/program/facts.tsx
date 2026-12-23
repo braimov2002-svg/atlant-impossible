@@ -1,6 +1,6 @@
 // What it is: the line under the title, the programme in names and numbers, and where all of it is written.
 import type { ReactNode } from 'react';
-import { isStale, type Program, type Proof, type University } from '../../shared/catalog';
+import { isAuto, isStale, type Program, type Proof, type University } from '../../shared/catalog';
 import type { CatalogUniversity } from '../../shared/types';
 import { useFmt, useT } from '../context';
 import { program as words } from '../i18n/program';
@@ -130,11 +130,6 @@ export function About({ u, p, today }: { u: CatalogUniversity; p: Program; today
 
 // --- where it comes from ---------------------------------------------------
 
-/** Everything a card says of a programme, with where it is from. */
-export const proofsOf = (p: Program): Proof[] => [
-  p.checked, ...[...p.intakes, ...p.needs, ...p.routes, ...p.fees, ...p.grants].map((x) => x.proof), ...p.docs.flatMap((d) => d.proof ?? []),
-];
-
 /**
  * The pages these facts were taken from and the day each was last looked at; how old the oldest fact is, and how much is open.
  * `children`: what to do when something is wrong. On a phone it stays in sight below the closed list.
@@ -144,24 +139,30 @@ export function Sources({ u, proofs, today, children }: { u: University; proofs:
   const narrow = useNarrow();
   const say = useSay();
   const { f } = say;
-  const days = proofs.filter((x) => x.state !== 'unknown' && x.at).map((x) => x.at).sort();
+  const told = proofs.filter((x) => x.state !== 'unknown' && x.at);
+  const days = told.map((x) => x.at).sort();
+  const auto = told.some((x) => x.at === days[0] && isAuto(x));
   const open = proofs.filter((x) => x.state === 'unknown').length;
   const used = u.sources
-    .map((s, i) => ({ ...s, at: proofs.filter((x) => x.src === i && x.at).map((x) => x.at).sort().at(-1) }))
+    .map((s, i) => {
+      const from = proofs.filter((x) => x.src === i && x.at);
+      const at = from.map((x) => x.at).sort().at(-1);
+      return { ...s, at, auto: from.some((x) => x.at === at && isAuto(x)) };
+    })
     .filter((_, i) => proofs.some((x) => x.src === i));
   return (
     <>
-      <Part id="sources" title={t('sources')} brief={days.length ? t('b_sources', { n: used.length, day: f.day(days[0]) }) : t('never_checked')}>
+      <Part id="sources" title={t('sources')} brief={days.length ? t(auto ? 'b_sources_auto' : 'b_sources', { n: used.length, day: f.day(days[0]) }) : t('never_checked')}>
         <div className="stack">
           <p className={days[0] && isStale({ state: 'confirmed', src: -1, at: days[0] }, today) ? 'pg-old' : undefined}>
-            {days.length ? t('oldest', { day: f.day(days[0]) }) : t('never_checked')}{days.length > 0 && open > 0 && ` ${t('open_points', { n: open })}`}
+            {days.length ? t(auto ? 'oldest_auto' : 'oldest', { day: f.day(days[0]) }) : t('never_checked')}{days.length > 0 && open > 0 && ` ${t('open_points', { n: open })}`}
           </p>
           {used.length ? (
             <ul className="pg-sources">
               {used.map((s) => (
                 <li key={s.url}>
                   <a className="link" href={s.url} target="_blank" rel="noreferrer">{<Spoken text={s.title || new URL(s.url).hostname} country={u.country} />}{'\u2060'}<Icon name="arrow-up-right" size={16} /></a>
-                  <span className="small muted">{f.upper([say.t(s.kind === 'official' ? 'source' : s.kind === 'other' ? 'other_page' : s.kind), s.at && say.t('checked', { day: f.day(s.at) })].filter(Boolean).join(', '))}</span>
+                  <span className="small muted">{f.upper([say.t(s.kind === 'official' ? 'source' : s.kind === 'other' ? 'other_page' : s.kind), s.at && say.t(s.auto ? 'auto_checked' : 'checked', { day: f.day(s.at) })].filter(Boolean).join(', '))}</span>
                 </li>
               ))}
             </ul>

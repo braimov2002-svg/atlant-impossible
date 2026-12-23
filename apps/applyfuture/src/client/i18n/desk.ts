@@ -46,9 +46,9 @@ export const desk = dict({
   first_team_btn: ["Xodim qo'shish", 'Добавить сотрудника', 'Add a colleague'],
   first_data: ["Universitetlar ma'lumotini tasdiqlang", 'Подтвердите данные университетов', "Confirm the universities' data"],
   first_data_text: [
-    "Talabalar faqat biz rasmiy sahifa bilan solishtirib tasdiqlagan ma'lumotni ko'radi. Hozircha katalog ular uchun bo'sh.",
-    'Студенты видят только то, что мы сверили с официальной страницей. Пока каталог для них пуст.',
-    'Students only see what we have compared with the official page and confirmed. For now the catalog is empty for them.',
+    "Talabalar faqat rasmiy sahifa bilan solishtirilgan ma'lumotni ko'radi: avtomatik yoki xodim tomonidan. Hozircha katalog ular uchun bo'sh.",
+    'Студенты видят только то, что сверено с официальной страницей: автоматически или сотрудником. Пока каталог для них пуст.',
+    'Students only see what has been compared with the official page, automatically or by our staff. For now the catalog is empty for them.',
   ],
   first_data_done: ["Talabalar {n} ta universitetni ko'radi", 'Студенты видят {n} {n:университет|университета|университетов}', 'Students see {n} {n:university|universities}'],
   first_data_btn: ['Katalogni ochish', 'Открыть каталог', 'Open the catalog'],

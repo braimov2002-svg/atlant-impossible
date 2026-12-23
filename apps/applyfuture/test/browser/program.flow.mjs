@@ -36,7 +36,37 @@ const letter = async (p) => (await p.page.locator('.pg-answer .letter').first().
 const heading = (p, name) => p.page.getByRole('heading', { name, level: 1 }).waitFor();
 const tells = (p, told) => p.page.evaluate((x) => localStorage.setItem('apply_guest', JSON.stringify(x)), told);
 
+/** Every proof in it, however deep. */
+const proofs = (x) => (x && typeof x === 'object' ? [...('src' in x && 'at' in x ? [x] : []), ...Object.values(x).flatMap(proofs)] : []);
+
 export default {
+  'what only a program has compared is never told as checked by a person, and that is said once': async (t) => {
+    const words = {
+      en: [/checked automatically on \d+/, 'no person has checked', 'was checked automatically on'],
+      uz: [/avtomatik tekshirilgan/, 'hali odam tekshirmagan', 'avtomatik tekshirilgan'],
+      ru: [/проверено автоматически \d+/, 'человек их ещё не проверял', 'проверены автоматически'],
+    };
+    for (const [lang, [mark, note, oldest]] of Object.entries(words)) {
+      const g = await t.guest(lang);
+      await alter(g, (u) => proofs(u).filter((x) => x.at).forEach((x) => (x.auto = true)));
+      await g.open(ENGLISH);
+      await g.page.locator('.auto-note').waitFor();
+      t.check((await g.page.locator('.auto-note').count()) === 1, `${lang}: the sentence stands more than once`);
+      t.check((await g.page.locator('.auto-note').innerText()).includes(note), `${lang}: ${await g.page.locator('.auto-note').innerText()}`);
+      await has(t, g, 'requirements', mark);
+      await has(t, g, 'sources', oldest);
+      if (lang === 'en') t.check(!/(?<!automatically )(?:checked on \d)/.test(await part(g, 'requirements')), 'a fact is still told as if a person had checked it');
+      await g.open(PLACE);
+      await g.page.locator('.auto-note').waitFor();
+      t.check((await g.page.locator('.auto-note').count()) === 1, `${lang}: the sentence stands more than once at the university`);
+    }
+    // Where people have checked it all there is no such sentence.
+    const g = await t.guest('en');
+    await g.open(ENGLISH);
+    await heading(g, "Bachelor's in English");
+    t.check(!(await count(g, '.auto-note')), 'the sentence stands where people have checked everything');
+  },
+
   'a guest reads what is asked, answers the questions and finds the verdict on the card': async (t) => {
     const g = await t.guest('en');
     await g.open(ENGLISH);

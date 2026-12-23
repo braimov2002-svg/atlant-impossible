@@ -576,6 +576,43 @@ export default {
     await (await t.member('admin')).api('DELETE', `/data/institutions/${id}`);
   },
 
+  'what a program has checked waits for nobody, says so, and a person can still confirm it': async (t) => {
+    const { a, id } = await stands(t);
+    const p = await member(t, 'staff');
+    // The server knows these rows as confirmed by a person; until one of them is confirmed here they come as a program would leave them.
+    let price = true;
+    await p.page.route(`**/api/data/institutions/${id}`, async (route) => {
+      const response = await route.fetch();
+      const json = await response.json();
+      for (const x of json.programs.flatMap((y) => y.facts)) if (x.table === 'tuition_fees' && x.state === 'confirmed' && price) Object.assign(x, { auto: true, checked_by: null });
+      await route.fulfill({ response, json });
+    });
+    await p.open(`/staff/data/u/${id}`);
+    await p.sees(/checked automatically, not confirmed by a person yet/);
+    t.check(!(await p.page.getByText(/facts? to compare$/).count()), 'they are counted among what must still be compared');
+    // Nothing waits on this page: it shows all it has.
+    await p.open(`/staff/data/u/${id}?source=${(await facts(a, id)).find((x) => x.table === 'tuition_fees').source_id}`);
+    const fee = p.page.locator('.da-card').filter({ hasText: 'Checked automatically' }).first();
+    await fee.getByText(/by no person yet/).waitFor();
+    t.check(!(await fee.getByText('Confirmed', { exact: true }).count()), 'it is called confirmed');
+    const mark = await fee.locator('.mark').count();
+    t.check(mark && (await fee.locator('.mark svg').count()), 'the mark has no picture: only its colour would tell');
+    const button = fee.getByRole('button', { name: 'Confirm', exact: true });
+    t.check((await button.boundingBox()).height >= 48, 'the button is too small for a finger');
+    // Like everybody else's: not before the page has been opened.
+    await button.click();
+    await fee.getByRole('alert').waitFor();
+    await looks(p);
+    const sent = p.page.waitForResponse((r) => r.url().endsWith('/api/data/confirm') && r.request().method() === 'POST');
+    price = false;
+    await button.click();
+    const { facts: asked } = (await sent).request().postDataJSON();
+    t.check((await sent).ok() && asked.length >= 1 && asked.every((x) => x.table === 'tuition_fees'), `sent: ${JSON.stringify(asked)}`);
+    await p.page.getByText(/by no person yet/).first().waitFor({ state: 'detached' });
+    t.check((await facts(a, id)).every((x) => !x.auto), 'a row a person has confirmed is still marked');
+    await a.api('DELETE', `/data/institutions/${id}`);
+  },
+
   'an address of something that is not there, and a server that does not answer': async (t) => {
     const p = await member(t, 'staff');
     t.allow(/^404 GET \/api\/data\/institutions\//);

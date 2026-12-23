@@ -75,7 +75,7 @@ export default function Preview() {
 /** How far the reading is, what could not be read, and how much of it nobody has checked. */
 function State({ e: { all, done, made, failed, retry, catalog } }: { e: Entered }) {
   const { t, f } = useWords();
-  const sum = useMemo(() => [...made.values()].reduce((n, x) => ({ rows: n.rows + x.rows, drafts: n.drafts + x.drafts, old: n.old + x.old }), { rows: 0, drafts: 0, old: 0 }), [made]);
+  const sum = useMemo(() => [...made.values()].reduce((n, x) => ({ rows: n.rows + x.rows, drafts: n.drafts + x.drafts, auto: n.auto + x.auto }), { rows: 0, drafts: 0, auto: 0 }), [made]);
   if (catalog.error) return null; // the page says so
   const names = [...failed.countries.map((k) => f.text(k.name)), ...failed.places.map((x) => x.name)];
   return (
@@ -85,7 +85,7 @@ function State({ e: { all, done, made, failed, retry, catalog } }: { e: Entered 
           <p>{all === undefined ? t('pv_lists') : t('pv_read', { x: done, n: all })}</p>
           <Meter value={done} max={all ?? 1} label={t('pv_reading')} />
         </div>
-      ) : made.size > 0 && <p className="muted">{t('pv_sum', { n: sum.rows, x: f.num(sum.drafts) })} {t('pv_left_out')}</p>}
+      ) : made.size > 0 && <p className="muted">{t('pv_sum', { n: sum.rows, x: f.num(sum.drafts) })} {sum.auto > 0 && `${t('pv_sum_auto', { x: f.num(sum.auto) })} `}{t('pv_left_out')}</p>}
       <p className="sr" role="status">{catalog.loading ? t('pv_reading') : t('pv_ready')}</p>
       {!catalog.loading && names.length > 0 && (
         <Banner tone="bad" title={t('pv_failed', { n: names.length })} action={<Btn kind="line" size="s" icon="arrow-clockwise" onClick={retry}>{t('retry')}</Btn>}>
@@ -139,7 +139,11 @@ function Unchecked({ u, made }: { u: CatalogUniversity; made: Entered['made'] })
   if (!x) return null;
   return (
     <div className="pv-end">
-      <span className={x.drafts ? 'warn' : undefined}><Icon name={x.drafts ? 'warning/fill' : 'check-circle/fill'} size={18} />{x.drafts ? t('pv_unchecked', { n: x.rows, x: f.num(x.drafts) }) : t('pv_checked')}</span>
+      <div className="pv-counts">
+        {x.drafts > 0 && <span className="warn"><Icon name="warning/fill" size={18} />{t('pv_unchecked', { n: x.rows, x: f.num(x.drafts) })}</span>}
+        {x.auto > 0 && <span className="auto"><Icon name="gear" size={18} />{t('pv_auto', { n: x.rows, x: f.num(x.auto) })}</span>}
+        {!x.drafts && !x.auto && <span><Icon name="check-circle/fill" size={18} />{t('pv_checked')}</span>}
+      </div>
       <Btn kind="line" size="s" to={deskOf(u.id)} aria-label={`${t('pv_open')}: ${u.name}`}>{t('pv_open')}</Btn>
     </div>
   );

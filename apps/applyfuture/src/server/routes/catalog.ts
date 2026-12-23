@@ -92,7 +92,7 @@ app.get('/', async (c) => {
         list: k.list_url && k.list_count !== null && k.list_checked_at ? { name: k.list_name, url: k.list_url, count: k.list_count, at: k.list_checked_at } : null,
         entered: unis.filter((u) => u.country === k.code).length,
         ...compileVisa(
-          (visa.results as FactDb[]).filter((r) => r.country === k.code).map((r) => ({ id: r.id, row: fromColumns('country_visa_rules', r), state: r.state, source_id: r.source_id, checked_at: r.checked_at, replaces_id: r.replaces_id })),
+          (visa.results as FactDb[]).filter((r) => r.country === k.code).map((r) => ({ id: r.id, row: fromColumns('country_visa_rules', r), state: r.state, source_id: r.source_id, checked_at: r.checked_at, auto: !!r.auto, replaces_id: r.replaces_id })),
           (sources.results as (StoredSource & { country: string })[]).filter((s) => s.country === k.code),
         ),
       })),

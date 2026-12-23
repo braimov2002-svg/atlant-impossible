@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { CountryInfo } from '../../../../shared/catalog';
 import { tashkentToday } from '../../../../shared/dates';
-import { previewOf, previewVisa, recordOf, type Preview } from '../../../../shared/publish';
+import { previewOf, previewVisa, recordOf, stateNow, type CatalogRecord, type Preview } from '../../../../shared/publish';
 import type { Catalog, CatalogHead, DataCountry, DataCountryDetail, DataPlace, DataRows } from '../../../../shared/types';
 import { api, offline } from '../../../api';
 import { stillHere, useMany, type Query } from '../../../data';
@@ -12,7 +12,11 @@ import { useDataDesk } from '../lists/country';
 
 /** So many are read at the same time. */
 const AT_ONCE = 3;
-interface Kept { rev: number; day: string; made: Preview }
+/** `auto`: the rows only a program has compared with their pages, and that are not out of date. */
+export type Made = Preview & { auto: number };
+interface Kept { rev: number; day: string; made: Made }
+const autoIn = (r: CatalogRecord, day: string) =>
+  [...r.accreditations, ...r.programs, ...r.programs.flatMap((p) => Object.values(p.facts).flat())].filter((x) => x.auto && ['confirmed', 'unknown'].includes(stateNow(x, day))).length;
 const kept = new Map<number, Kept>();
 /** Whoever has signed in since finds nothing of it. */
 let here = stillHere();
@@ -21,7 +25,7 @@ export interface Entered {
   head: Query<CatalogHead>;
   catalog: Query<Catalog>;
   /** How each institution stands, by its number. */
-  made: ReadonlyMap<number, Preview>;
+  made: ReadonlyMap<number, Made>;
   /** Institutions there are and those read so far; undefined until the lists are here. */
   all: number | undefined;
   done: number;
@@ -68,7 +72,8 @@ export function useEntered(): Entered {
         try {
           const rows = await api<DataRows>('GET', `/data/institutions/${x.id}/rows`);
           if (!mine()) return;
-          kept.set(x.id, { rev: rows.rev, day, made: previewOf(recordOf(rows), day) });
+          const record = recordOf(rows);
+          kept.set(x.id, { rev: rows.rev, day, made: { ...previewOf(record, day), auto: autoIn(record, day) } });
         } catch (e) {
           // Without a connection the others need not be tried one after the other.
           for (const y of offline(e) ? [x, ...left.splice(0)] : [x]) errors.current.set(y.id, e);

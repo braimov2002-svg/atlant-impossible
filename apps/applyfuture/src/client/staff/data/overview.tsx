@@ -137,7 +137,7 @@ function Table({ list }: { list: DataCountry[] }) {
       <table className="table" aria-label={t('countries')}>
         <thead>
           <tr>
-            <th>{t('countries')}</th><th className="dl-room">{t('f_state')}</th><th>{t('dl_h_list')}</th><th className="right dl-room">{t('dl_h_published')}</th><th className="right">{t('all_programs')}</th><th className="right">{t('s_confirmed')}</th>
+            <th>{t('countries')}</th><th className="dl-room">{t('f_state')}</th><th>{t('dl_h_list')}</th><th className="right dl-room">{t('dl_h_published')}</th><th className="right">{t('all_programs')}</th><th className="right">{t('dl_h_checked')}</th>
             <th className="dl-lack">{t('dl_lacks')}</th><th className="right dl-room">{t('dl_h_watching')}</th>
           </tr>
         </thead>

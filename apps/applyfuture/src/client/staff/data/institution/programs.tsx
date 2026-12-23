@@ -6,7 +6,7 @@ import type { Level, Text3 } from '../../../../shared/names';
 import type { DataFact, DataProgram, DataSource } from '../../../../shared/types';
 import { Link, useRoute } from '../../../router';
 import { Btn, Icon } from '../../../ui/kit';
-import { AddFact, byPage, FactCard, isOpen, keyOf, OpenedLine, OpenPage, sameRows, useDesk } from '../facts';
+import { AddFact, AutoCount, byPage, FactCard, isAutoOnly, isOpen, keyOf, OpenedLine, OpenPage, sameRows, useDesk } from '../facts';
 import { Two, useTwo } from './two';
 import { deskOf, gapsOf, WHOLE } from './way';
 
@@ -35,7 +35,8 @@ export function Programs({ split }: { split: boolean }) {
 
   const left = (some: DataFact[]) => {
     const n = some.filter(isOpen).length;
-    return n > 0 && <b className="di-left">{t('facts_left', { n })}</b>;
+    const auto = some.filter(isAutoOnly).length;
+    return (n > 0 || auto > 0) && <>{n > 0 && <b className="di-left">{t('facts_left', { n })}</b>}{auto > 0 && <AutoCount n={auto} />}</>;
   };
   const items = programs.map((p) => {
     const told = shown.programs.find((x) => x.code === p.row.code);

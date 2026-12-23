@@ -11,6 +11,7 @@
   "submit": "portal",
   "about": { "en": "Private university in the Seongdong district of Seoul. This page is about the Seoul campus only. For a bachelor's, the ERICA campus in Ansan admits separately; for a master's or a doctorate you apply to it in the same way, by the same guide.", "uz": "Seulning Seongdong tumanidagi xususiy universitet. Bu yerda faqat Seul kampusi haqida yozilgan. Ansan shahridagi ERICA kampusi bakalavrga alohida qabul qiladi, magistratura va doktoranturaga esa ariza shu yerdagi kabi, bitta qo'llanma bo'yicha beriladi.", "ru": "Частный университет в районе Сондон города Сеул. Здесь описан только сеульский кампус. Кампус ERICA в городе Ансан на бакалавриат принимает отдельно, а в магистратуру и докторантуру заявку подают так же, по общим правилам." },
   "sources": {
+    "register": {"url": "https://www.korea.kr/common/download.do?fileId=198358744&tblKey=GMN", "title": "교육국제화역량 인증대학 및 유학생 유치‧관리 실태조사 결과: list of certified universities, 12 February 2026 (PDF), p. 9", "kind": "register", "language": "ko", "seen_at": "2026-12-24"},
     "guide": { "url": "https://oia.hanyang.ac.kr/files/attach/filebox/2026/08/24/4bad55cf33436519f06a243547ec2a6e.pdf", "title": "2027 Spring Admission Guidelines for International Students: Undergraduate (PDF of 24 August 2026)", "kind": "official", "language": "en", "seen_at": "2026-12-22" },
     "guide-graduate": { "url": "https://oia.hanyang.ac.kr/files/attach/filebox/2026/08/26/5698db4e4547aff8187ba031baa09257.pdf", "title": "2027 Spring Admission Guidelines for International Students: Graduate (PDF, version of 26 August 2026)", "kind": "official", "language": "en", "seen_at": "2026-12-22" },
     "guide-graduate-ko": { "url": "https://oia.hanyang.ac.kr/files/attach/filebox/2026/08/26/11889a7102bf3859004568a6532da059.pdf", "title": "2027학년도 1학기 외국인 모집요강: 대학원 (the graduate guide for spring 2027 in Korean, which prevails over the translations; PDF of 26 August 2026)", "kind": "official", "language": "ko", "seen_at": "2026-12-22" },
@@ -37,7 +38,7 @@
     "iie-scholarships": { "url": "https://iie.hanyang.ac.kr/front/regular/scholarship-activities/scholarship?passedIntro=true&lang=eng", "title": "Hanyang Institute of International Education (Seoul): Scholarships", "kind": "official", "language": "en", "seen_at": "2026-12-23" },
     "iie-leaflet": { "url": "https://iie.hanyang.ac.kr/front/community/notice/view?id=261", "title": "Korean Language Program of HYU IIE 2025~2026 (Revised), notice of 16 September 2025 (pictures)", "kind": "official", "language": "en", "seen_at": "2026-12-23" }
   },
-  "accreditations": [],
+  "accreditations": [{"body": "Ministry of Education and Ministry of Justice of the Republic of Korea (IEQAS)", "source": "register", "quote": "인증대학 – 학위과정(181교) … 한양대학교", "note": {"en": "Certified by the two ministries to admit and look after international students in degree programmes. It is checked every year and can be withdrawn.", "uz": "Ikki vazirlik xorijiy talabalarni diplom dasturlariga qabul qilish va ular bilan ishlash uchun sertifikat bergan. U har yili tekshiriladi va bekor qilinishi mumkin.", "ru": "Сертифицирован двумя министерствами для приёма и сопровождения иностранных студентов на программах с дипломом. Проверяется ежегодно и может быть отозван."}}],
   "programs": [
     {
       "code": "language",

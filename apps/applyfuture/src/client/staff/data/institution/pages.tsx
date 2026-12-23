@@ -5,7 +5,7 @@ import { FACT_TABLES, TABLES } from '../../../../shared/facts';
 import type { DataSource } from '../../../../shared/types';
 import { useRoute } from '../../../router';
 import { Btn, Empty, Icon } from '../../../ui/kit';
-import { AddFact, byPage, FactGroup, isOpen, isOpened, keyOf, sameRows, SourceSheet, useDesk, type FromPage } from '../facts';
+import { AddFact, AutoCount, byPage, FactGroup, isAutoOnly, isOpen, isOpened, keyOf, sameRows, SourceSheet, useDesk, type FromPage } from '../facts';
 import { useSteps } from './head';
 import { Two, useTwo } from './two';
 import { deskOf, NOWHERE } from './way';
@@ -14,6 +14,8 @@ interface Group extends FromPage {
   key: string;
   /** How many of its facts wait for somebody. */
   left: number;
+  /** How many only a program has checked. */
+  auto: number;
 }
 
 export function Pages({ split }: { split: boolean }) {
@@ -27,7 +29,7 @@ export function Pages({ split }: { split: boolean }) {
   const groups = useMemo((): Group[] => {
     const some = byPage(desk, facts);
     const all = [...sources.map((source) => some.find((g) => g.source === source) ?? { source, facts: [] }), ...some.filter((g) => !g.source)];
-    return all.map((g) => ({ ...g, key: g.source ? String(g.source.id) : NOWHERE, left: g.facts.filter(isOpen).length }));
+    return all.map((g) => ({ ...g, key: g.source ? String(g.source.id) : NOWHERE, left: g.facts.filter(isOpen).length, auto: g.facts.filter(isAutoOnly).length }));
   }, [facts, sources]); // eslint-disable-line react-hooks/exhaustive-deps
   // A page that waited when one came keeps its place at the top once it is done.
   const waited = useRef(new Set<string>());
@@ -55,7 +57,8 @@ export function Pages({ split }: { split: boolean }) {
     key: g.key, to: to(g), title: g.source?.title ?? t('no_source'),
     sub: (
       <>
-        {g.left ? <b className="di-left">{t('facts_left', { n: g.left })}</b> : !g.facts.length ? t('i_no_facts') : waited.current.has(g.key) ? <span className="di-done"><Icon name="check-circle/fill" size={18} />{t('facts_none')}</span> : t('i_n_facts', { n: g.facts.length })}
+        {g.left ? <b className="di-left">{t('facts_left', { n: g.left })}</b> : !g.facts.length ? t('i_no_facts') : g.auto ? null : waited.current.has(g.key) ? <span className="di-done"><Icon name="check-circle/fill" size={18} />{t('facts_none')}</span> : t('i_n_facts', { n: g.facts.length })}
+        {g.auto > 0 && <AutoCount n={g.auto} />}
         {g.left > 0 && g.source && isOpened(g.source) && <span>{t('i_opened')}</span>}
       </>
     ),
@@ -150,7 +153,7 @@ function OnePage({ box, group: { source, facts, left }, fact, next, onNext, onSo
         <div className="panel ok di-after" role="status">
           <Icon name="check-circle/fill" size={26} />
           <div className="stack g4">
-            <b>{t(next ? 'i_page_done' : 'i_all_done')}</b>
+            <b>{t(next ? 'i_page_done' : desk.facts.some(isAutoOnly) ? 'i_all_auto' : 'i_all_done')}</b>
             {next ? <p className="small">{next.source?.title ?? t('no_source')}: {t('facts_left', { n: next.left })}</p> : step && <p className="small">{step.key !== 'publish' && t('i_still_need', { x: step.title.toLowerCase() })} {step.text}</p>}
           </div>
           {next ? <Btn size="s" onClick={onNext}>{t('i_next_page')}</Btn> : step?.way}

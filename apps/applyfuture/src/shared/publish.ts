@@ -1,7 +1,7 @@
 // From the rows of the database to what students read (catalog.ts). A draft never gets out: where
 // one waits, the document says that this is not determined yet, not what the draft says.
 import {
-  accredited, FRESH_MONTHS, mergeRows,
+  accredited, FRESH_MONTHS, mergeRows, proofsOf,
   type Accreditation, type DocNeed, type Fee, type Grant, type Intake, type Program, type Proof, type Requirement, type RequirementKind, type Route, type Source, type Terms, type University, type VisaRule,
 } from './catalog.ts';
 import { addMonths } from './dates.ts';
@@ -16,6 +16,8 @@ export interface Stored {
   state: FactState;
   source_id: number | null;
   checked_at: string | null;
+  /** A program has checked it, no person. */
+  auto?: boolean;
   replaces_id: number | null;
 }
 /** The state as it is today: what was compared more than half a year ago, or holds for a start that is over, is out of date whatever the column says. */
@@ -44,7 +46,7 @@ const read = <T>(v: unknown, none: T): T => (typeof v === 'string' && v ? (JSON.
 export function recordOf({ institution, sources, accreditations, programs, tables }: RawRecord): CatalogRecord {
   const i = institution as Record<string, never>;
   const raw = (table: FactTable, r: Record<string, unknown>): Stored => ({
-    id: r.id as number, row: fromColumns(table, r), state: r.state as FactState, source_id: r.source_id as number | null, checked_at: r.checked_at as string | null, replaces_id: r.replaces_id as number | null,
+    id: r.id as number, row: fromColumns(table, r), state: r.state as FactState, source_id: r.source_id as number | null, checked_at: r.checked_at as string | null, auto: !!r.auto, replaces_id: r.replaces_id as number | null,
   });
   return {
     institution: {
@@ -60,11 +62,11 @@ export function recordOf({ institution, sources, accreditations, programs, table
 /** Collects the sources that are really used, in the order they first are. */
 function sourcing(all: StoredSource[]) {
   const used: StoredSource[] = [];
-  const proof = (x: Pick<Stored, 'state' | 'source_id' | 'checked_at'>): Proof => {
+  const proof = (x: Pick<Stored, 'state' | 'source_id' | 'checked_at' | 'auto'>): Proof => {
     const source = all.find((s) => s.id === x.source_id);
     if (source && !used.includes(source)) used.push(source);
     const state = x.state === 'draft' ? 'unknown' : x.state;
-    return { state, src: source ? used.indexOf(source) : -1, at: x.state === 'draft' ? '' : (x.checked_at ?? '') };
+    return { state, src: source ? used.indexOf(source) : -1, at: x.state === 'draft' ? '' : (x.checked_at ?? ''), ...(x.auto && x.state !== 'draft' ? { auto: true as const } : {}) };
   };
   return { proof, list: (): Source[] => used.map(({ url, title, kind }) => ({ url, title, kind })) };
 }
@@ -73,9 +75,9 @@ const term = (r: FactRow) => (r.term ? { term: r.term as string } : {});
 const day = (v: unknown) => (v as string | null) ?? null;
 const drop = <T extends object>(o: T): T => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== null && v !== undefined && v !== false)) as T;
 
-/** Has a moderator found it on the page? Then its values may be told; else only that they are not known. */
+/** Was it found on the page? Then its values may be told; else only that they are not known. */
 const isTold = (x: Stored) => (x.state === 'confirmed' || x.state === 'outdated') && x.row.said !== false;
-/** What a moderator let pass as a note; the page may say something useful without saying the thing itself. */
+/** A note that was let pass; the page may say something useful without saying the thing itself. */
 const seenNote = (x: Stored) => (x.state === 'draft' ? {} : note(x.row));
 
 function requirement(x: Stored, proof: Proof): Requirement {
@@ -122,7 +124,7 @@ const doc = (x: Stored, proof: Proof): DocNeed => {
   }) as DocNeed;
 };
 
-/** A moderator has looked for what is needed here, and the page does not say it. */
+/** What is needed here was looked for, and the page does not say it. */
 const isUnlisted = (x: Stored) => x.state !== 'draft' && !isTold(x) && x.row.required !== false && !x.row.later;
 const unlisted = (x: Stored, proof: Proof): DocNeed => ({ type: x.row.type as DocType, required: true, unlisted: true, proof, ...term(x.row), ...note(x.row) });
 /** What is not known of the papers stands apart from those that are listed: nobody can prepare it. `clear`: there may be some of it for everybody else. */
@@ -164,7 +166,8 @@ function program(x: CatalogRecord['programs'][number], proof: (x: Stored) => Pro
   const r = x.row;
   // "Nothing is missing here" cannot be said while anything still waits for a moderator.
   const waiting = [...own(f.admission_requirements), ...own(f.language_routes), ...own(f.required_documents)].some((y) => y.state === 'draft');
-  const checked = waiting ? { ...proof(x), state: 'unknown' as const, at: '' } : proof(x);
+  const mine = proof(x);
+  const checked: Proof = waiting ? { state: 'unknown', src: mine.src, at: '' } : mine;
   const asked = all.needs.find((n) => n.kind === 'interview' && n.value && n.value.form !== 'exam');
   const interview = asked ? (asked.soft ? 'maybe' : 'yes') : all.routes.some((y) => y.kind === 'interview') ? 'maybe' : checked.state === 'confirmed' ? 'no' : '';
   return {
@@ -174,7 +177,7 @@ function program(x: CatalogRecord['programs'][number], proof: (x: Stored) => Pro
   };
 }
 
-/** What students see of an institution. A programme is in it once a moderator has confirmed its own row. */
+/** What students see of an institution. A programme is in it once its own row is confirmed. */
 export function compile(record: CatalogRecord): University {
   const { proof, list } = sourcing(record.sources);
   const i = record.institution;
@@ -214,10 +217,7 @@ export function briefOf(u: University): University {
 
 /** The day of the oldest check among what students see: from then on half a year may pass. null: nothing is confirmed. */
 export function oldestCheck(u: University): string | null {
-  const of = (list: { proof?: Proof }[]) => list.flatMap((x) => (x.proof?.state === 'confirmed' && x.proof.at ? [x.proof.at] : []));
-  const terms = (t: Partial<Terms>) => (Object.values(t) as unknown[]).flatMap((v) => (Array.isArray(v) ? of(v as { proof?: Proof }[]) : []));
-  const all = [...of(u.accreditations), ...u.programs.flatMap((p) => [...of([{ proof: p.checked }]), ...terms(p), ...Object.values(p.only ?? {}).flatMap((x) => terms(x ?? {}))])];
-  return all.sort()[0] ?? null;
+  return proofsOf(u).flatMap((p) => (p.state === 'confirmed' && p.at ? [p.at] : [])).sort()[0] ?? null;
 }
 
 // --- the preview for our staff ---------------------------------------------------
@@ -231,7 +231,7 @@ function asConfirmed(rows: Stored[], today: string): Stored[] {
   return own(rows).flatMap((x) => {
     const now = better.get(x.id) ?? x;
     if (now.state !== 'draft') return stateNow(now, today) === 'outdated' ? [] : [now];
-    const sure: Stored = { ...now, id: x.id, replaces_id: null, state: now.row.said === false ? 'unknown' : 'confirmed', checked_at: today };
+    const sure: Stored = { ...now, id: x.id, replaces_id: null, state: now.row.said === false ? 'unknown' : 'confirmed', checked_at: today, auto: false };
     return stateNow(sure, today) === 'outdated' ? [] : [sure];
   });
 }

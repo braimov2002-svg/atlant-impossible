@@ -1,7 +1,7 @@
 // What students read of the catalog: one document for each institution. The truth stands in the
-// tables of the database (shared/facts.ts); whenever a moderator confirms or changes a row there,
+// tables of the database (shared/facts.ts); whenever a row is confirmed or changed there,
 // the document is put together anew (shared/publish.ts). Drafts never get in: where one is still
-// waiting for a moderator, the document says "not determined", never the drafted value.
+// waiting to be checked, the document says "not determined", never the drafted value.
 import { addMonths } from './dates.ts';
 import type { Country, Currency, DocType, Field, Level, Section, TeachLang, TestKey, Text3 } from './names.ts';
 import { gradePercent, type Scale } from './profile.ts';
@@ -21,12 +21,14 @@ export interface Source {
 
 /** How far a fact can be trusted, and where it comes from. */
 export interface Proof {
-  /** `unknown`: a moderator has looked and the page does not say, or (`at` is empty) nobody has looked yet. */
+  /** `unknown`: the page was looked at and does not say, or (`at` is empty) nobody has looked yet. */
   state: 'confirmed' | 'unknown' | 'outdated';
   /** Which of the institution's `sources` it is from; -1: none is named. */
   src: number;
-  /** The day a moderator compared it with that page. */
+  /** The day it was compared with that page. */
   at: string;
+  /** A program compared it, no person: whoever shows the day has to say so. */
+  auto?: true;
   /** Said of another start than the one it is shown for, which has nothing of its own yet (`forTerm`): that other one. */
   term?: string;
 }
@@ -184,7 +186,7 @@ export interface Program extends Terms {
   notes?: Text3 | null;
   /** Papers it needs, but the page does not say more of them; nobody can tell then that the list is complete. */
   unlisted?: DocNeed[];
-  /** A moderator has compared the whole programme with the official page: nothing it asks for is missing here. */
+  /** The whole programme was compared with the official page: nothing it asks for is missing here. */
   checked: Proof;
   /** For citizens of these countries, whatever differs from the above: whole lists. */
   only?: Partial<Record<Country, Partial<Terms> & Pick<Program, 'unlisted'>>>;
@@ -260,6 +262,17 @@ export const isStale = (p: Proof, today: string) => p.state === 'outdated' || (!
 /** Confirmed, and lately enough to rely on. */
 export const isSolid = (p: Proof, today: string) => p.state === 'confirmed' && !isStale(p, today);
 
+/** Checked by a program only. */
+export const isAuto = (p: Proof) => p.auto === true;
+/** Every proof behind what students see of an institution. */
+export function proofsOf(u: Pick<University, 'accreditations' | 'programs'>): Proof[] {
+  const of = (list: { proof?: Proof }[]) => list.flatMap((x) => x.proof ?? []);
+  const terms = (t: Partial<Terms> & Pick<Program, 'unlisted'>) => [t.intakes, t.needs, t.routes, t.fees, t.grants, t.docs, t.unlisted].flatMap((list) => of(list ?? []));
+  return [...of(u.accreditations), ...u.programs.flatMap((p) => [p.checked, ...terms(p), ...Object.values(p.only ?? {}).flatMap((t) => terms(t ?? {}))])];
+}
+/** Has a program alone checked any of what students see of it? */
+export const autoChecked = (u: University): boolean => proofsOf(u).some(isAuto);
+
 /** The rows of the same thing: a more special one takes the place of the general one. `null`: each stands for itself. Alternatives are replaced all together. */
 const topic = {
   intakes: (x: Intake) => x.term,
@@ -310,8 +323,8 @@ export function programFor(p: Program, citizenship: Country = '', term = ''): Pr
   };
 }
 
-/** Both name the same page, compared on the same day, for the same intake. */
-export const sameProof = (a?: Proof | null, b?: Proof | null) => !!a && !!b && a.state === b.state && a.src === b.src && a.at === b.at && a.term === b.term;
+/** Both name the same page, compared on the same day and by the same (a person or a program), for the same intake. */
+export const sameProof = (a?: Proof | null, b?: Proof | null) => !!a && !!b && a.state === b.state && a.src === b.src && a.at === b.at && a.term === b.term && isAuto(a) === isAuto(b);
 /** What more than half of a list rests on: it can be said once for all of them. */
 export const commonProof = (list: (Proof | undefined)[]): Proof | null => list.find((a) => list.filter((b) => sameProof(a, b)).length * 2 > list.length) ?? null;
 

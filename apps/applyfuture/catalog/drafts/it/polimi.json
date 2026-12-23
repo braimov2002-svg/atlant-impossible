@@ -26,6 +26,7 @@
     "ru": "Государственный университет инженерии, архитектуры и дизайна в Милане, с кампусами в Лекко, Кремоне, Мантуе и Пьяченце."
   },
   "sources": {
+    "register": {"url": "https://www.mur.gov.it/it/aree-tematiche/universita/le-universita/universita-statali", "title": "Università statali: the ministry's list of state universities", "kind": "register", "language": "it", "seen_at": "2026-12-24"},
     "req": {
       "url": "https://www.polimi.it/en/prospective-students/how-to-apply/admission-to-laurea-magistrale/foreign-qualification/requirements",
       "title": "Master of Science, foreign qualification: requirements",
@@ -216,7 +217,7 @@
       "seen_at": "2026-12-23"
     }
   },
-  "accreditations": [],
+  "accreditations": [{"body": "Ministero dell'Università e della Ricerca (MUR)", "source": "register", "quote": "Politecnico di Milano", "note": {"en": "On the ministry's list of state universities.", "uz": "Vazirlikning davlat universitetlari ro‘yxatida bor.", "ru": "В списке государственных университетов министерства."}}],
   "programs": [
     {
       "code": "bachelor-engineering-en",

@@ -2,7 +2,7 @@
 // the list, the card, the application and our staff read the same thing about the same programme.
 import { useMemo } from 'react';
 import type { Fact, Proof, Source, University } from '../shared/catalog';
-import { isStale } from '../shared/catalog';
+import { isAuto, isStale } from '../shared/catalog';
 import { tashkentToday } from '../shared/dates';
 import { EXAM_SITES } from '../shared/exams';
 import { lacking, metBefore, reasons } from '../shared/find';
@@ -128,7 +128,7 @@ export function makeSay(lang: Lang) {
 
   /** Why we do not rely on what the catalog says. */
   const doubt = (c: Pick<Check, 'doubt' | 'proof'>) =>
-    c.doubt === 'unsaid' ? (c.proof?.at ? t('unsaid', { day: f.day(c.proof.at) }) : t('unsaid_there')) : c.doubt === 'old' ? f.upper(told(c.proof).text) : t('unchecked');
+    c.doubt === 'unsaid' ? (c.proof?.at ? t(isAuto(c.proof) ? 'auto_unsaid' : 'unsaid', { day: f.day(c.proof.at) }) : t('unsaid_there')) : c.doubt === 'old' ? f.upper(told(c.proof).text) : t('unchecked');
 
   /** How it stands with this person; '' where there is nothing to add. `unsure`: what they have answered with «I don't know». */
   function have(c: Check, unsure: Question[] = []): string {
@@ -299,10 +299,10 @@ export function makeSay(lang: Lang) {
   function told(p: Proof | null | undefined, sources: Source[] = [], term?: Fact['term'], today = tashkentToday()): Told {
     const s = sourceOf(p, sources);
     const base = { href: s?.url ?? null, link: t(s ? (s.kind === 'official' ? 'source' : s.kind === 'other' ? 'other_page' : s.kind) : 'source') };
-    if (!p || p.state === 'unknown') return { ...base, state: 'open', text: p?.at ? t('unsaid', { day: f.day(p.at) }) : t('unchecked') };
-    if (p.term) return { ...base, state: 'before', text: t('other_term', { term: f.term(p.term), day: f.day(p.at) }) };
-    if (isStale(p, today)) return { ...base, state: 'old', text: term && term <= today.slice(0, 7) ? t('old_term', { term: f.term(term) }) : t('old', { day: f.day(p.at) }) };
-    return { ...base, state: 'solid', text: t('checked', { day: f.day(p.at) }) };
+    if (!p || p.state === 'unknown') return { ...base, state: 'open', text: p?.at ? t(isAuto(p) ? 'auto_unsaid' : 'unsaid', { day: f.day(p.at) }) : t('unchecked') };
+    if (p.term) return { ...base, state: 'before', text: t(isAuto(p) ? 'auto_other_term' : 'other_term', { term: f.term(p.term), day: f.day(p.at) }) };
+    if (isStale(p, today)) return { ...base, state: 'old', text: term && term <= today.slice(0, 7) ? t('old_term', { term: f.term(term) }) : t(isAuto(p) ? 'auto_old' : 'old', { day: f.day(p.at) }) };
+    return { ...base, state: 'solid', text: t(isAuto(p) ? 'auto_checked' : 'checked', { day: f.day(p.at) }) };
   }
 
   return {

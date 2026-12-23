@@ -7,6 +7,7 @@ import type { Catalog } from '../../shared/types';
 import type { Country } from '../../shared/names';
 import type { Profile } from '../../shared/profile';
 import { coursesOf, universitiesFor, universitiesOf, type UniversityFound } from '../../shared/standing';
+import { AutoNote, proofsIn } from '../auto';
 import { useApp, useT } from '../context';
 import { useGiven } from '../given';
 import { study } from '../i18n/study';
@@ -86,6 +87,7 @@ export function Results({ all, catalog, profile, told }: { all: Found[]; catalog
   const pool = useMemo(() => poolOf(view), [all, view.saved, unlock, ids]);
   const { groups, total } = useMemo(() => results(pool, f), [pool, f]);
   const found = useMemo(() => Object.values(groups).flat(), [groups]);
+  const proofs = useMemo(() => proofsIn(found), [found]);
   // The start they wish for stands in no filter, but keeps programmes away like one: what there is with any other.
   const { term } = profile.goals;
   const free = useMemo(() => ({ ...profile, goals: { ...profile.goals, term: '' } }), [profile]);
@@ -281,6 +283,7 @@ export function Results({ all, catalog, profile, told }: { all: Found[]; catalog
           {!plain && group && <p className="muted">{say.t(`${group}_text`)}</p>}
           {!plain && total > 0 && !q && ways}
           <div className="rs-hits" role="status">{hits && <h2 className="h2 rs-answer">{hits}</h2>}</div>
+          <AutoNote proofs={proofs} />
           {!total ? (q && !outside ? <Missing name={q} /> : ways) : (
             <>
               {shown > 0 && (

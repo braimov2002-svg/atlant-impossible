@@ -101,9 +101,9 @@ export const applications = dict({
   gone_text: ['Boshqasini tanlang: yuklagan hujjatlaringiz joyida qoladi.', 'Выберите другую: загруженные документы останутся.', 'Choose another one: your uploaded documents stay.'],
   gone_btn: ['Shu universitetning dasturlari', 'Программы этого университета', "This university's programmes"],
   hidden_text: [
-    "Universitetni faqat ma'lumoti tasdiqlangan paytda ko'rsatamiz. Arizangiz va hujjatlaringiz saqlangan: universitet qaytishi bilan shu yerdan davom etasiz.",
-    'Мы показываем университет, только пока данные о нём подтверждены. Заявка и документы сохранены: когда он вернётся, вы продолжите отсюда.',
-    'We show a university only while its details are confirmed. Your application and documents are kept: when it is back, you go on from here.',
+    "Universitetni faqat ma'lumoti tekshirilgan va eskirmagan paytda ko'rsatamiz. Arizangiz va hujjatlaringiz saqlangan: universitet qaytishi bilan shu yerdan davom etasiz.",
+    'Мы показываем университет, только пока данные о нём проверены и не устарели. Заявка и документы сохранены: когда он вернётся, вы продолжите отсюда.',
+    'We show a university only while its details are checked and up to date. Your application and documents are kept: when it is back, you go on from here.',
   ],
   others_btn: ["Boshqa universitetlarni ko'rish", 'Другие университеты', 'See other universities'],
   closed_big: ['Bu qabul yopilgan', 'Этот набор закрыт', 'This intake is closed'],

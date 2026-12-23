@@ -7,7 +7,7 @@ import { Btn } from '../../../ui/kit';
 import { DeskContext, useDesk, useDeskOf, type Place } from './desk';
 import { FactForm } from './form';
 
-export { byPage, ChangeList, FactCard, FactGroup, FactLine, isOpen, Quote, sameRows, Standing, type FromPage } from './card';
+export { AutoCount, byPage, ChangeList, FactCard, FactGroup, FactLine, isAutoOnly, isOpen, Quote, sameRows, Standing, type FromPage } from './card';
 export { factsOf, isOpened, keyOf, pathOf, useCountry, useDesk, useInstitution, type Desk, type NewSource, type Place } from './desk';
 export { hostOf, OpenedLine, OpenPage, SourceBar, SourceSheet } from './source';
 export { Cell, FactField, FactFields, fieldsFor, Langs, Lines, Months, Words3, type Control } from './fields';

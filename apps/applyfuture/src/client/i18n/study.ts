@@ -169,9 +169,9 @@ export const study = dict({
   // --- countries: what is in the list, and what is not yet
   wait_title: ['Birinchi dasturlarni tekshiryapmiz', 'Мы проверяем первые программы', 'We are checking the first programmes'],
   wait_text: [
-    "Har bir talabni universitetning rasmiy sahifasi bilan solishtiramiz va shundan keyingina bu yerda ko'rsatamiz. Hozircha bu tekshiruvdan bitta ham dastur o'tmagan.",
-    'Каждое требование мы сверяем с официальной страницей университета и только потом показываем здесь. Пока эту проверку не прошла ни одна программа.',
-    "We check every requirement against the university's official page before we show it here. No programme has passed that check yet.",
+    "Har bir talab bu yerda ko'rinishidan oldin universitetning rasmiy sahifasi bilan solishtiriladi: avtomatik yoki xodimimiz tomonidan. Hozircha bu tekshiruvdan bitta ham dastur o'tmagan.",
+    'Прежде чем появиться здесь, каждое требование сверяется с официальной страницей университета: автоматически или нашим сотрудником. Пока эту проверку не прошла ни одна программа.',
+    "Before it is shown here, every requirement is compared with the university's official page, automatically or by our staff. No programme has passed that check yet.",
   ],
   wait_which: ['Qayerga topshira olasiz?', 'Куда вы сможете подать заявку?', 'Where will you be able to apply?'],
   wait_ask: [
@@ -206,7 +206,11 @@ export const study = dict({
     'The message comes to your account. Create one or sign in, and you will come back to this page.',
   ],
   cover: ["Ro'yxatimizda nima bor", 'Что уже есть в списке', 'What is on the list so far'],
-  cover_text: ["Universitetlarni birma-bir, har birini tekshirib qo'shamiz.", 'Мы добавляем университеты по одному и каждый проверяем.', 'We add universities one by one and check each of them.'],
+  cover_text: [
+    "Universitetlar birma-bir, ma'lumoti rasmiy sahifasi bilan solishtirilgach qo'shiladi.",
+    'Университеты появляются по одному, после сверки данных с официальными страницами.',
+    'Universities are added one by one, once their details have been compared with the official pages.',
+  ],
   cover_n: ["Rasmiy ro'yxatdagi {total}\u00a0ta o'quv yurtidan {n}\u00a0tasi kiritilgan", 'Здесь уже {n} из {total}\u00a0{total:учебного заведения|учебных заведений|учебных заведений} официального списка', '{n} of the {total}\u00a0institutions on the official list {n:is|are} here so far'],
   cover_none: ["Rasmiy ro'yxatdagi {total}\u00a0ta o'quv yurtidan hali birortasi kiritilmagan", 'Из {total}\u00a0{total:учебного заведения|учебных заведений|учебных заведений} официального списка здесь пока нет ни одного', 'None of the {total}\u00a0institutions on the official list is here yet'],
   cover_own: ["Hozircha {n}\u00a0ta o'quv yurti", 'Пока {n}\u00a0{n:учебное заведение|учебных заведения|учебных заведений}', '{n}\u00a0{n:institution|institutions} so far'],
@@ -224,9 +228,9 @@ export const study = dict({
     '{n}\u00a0{n:university you saved is|universities you saved are} not shown at the moment',
   ],
   away_text: [
-    "Universitetni ma'lumoti tasdiqlangan paytdagina ko'rsatamiz. U qaytishi bilan yana shu yerda turadi.",
-    'Мы показываем университет, только пока данные о нём подтверждены. Когда он вернётся, он снова будет здесь.',
-    'We show a university only while its details are confirmed. When it is back, you will find it here again.',
+    "Universitetni ma'lumoti tekshirilgan va eskirmagan paytdagina ko'rsatamiz. U qaytishi bilan yana shu yerda turadi.",
+    'Мы показываем университет, только пока данные о нём проверены и не устарели. Когда он вернётся, он снова будет здесь.',
+    'We show a university only while its details are checked and up to date. When it is back, you will find it here again.',
   ],
   no_saved: ['Hali hech narsa saqlamagansiz', 'Вы пока ничего не сохранили', 'Nothing saved yet'],
   no_saved_text: ["Universitet yonidagi yulduzchani bossangiz, u shu yerda turadi.", 'Нажмите на звёздочку рядом с университетом, и он появится здесь.', 'Press the star next to a university and it will be kept here.'],

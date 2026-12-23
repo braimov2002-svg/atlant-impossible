@@ -26,6 +26,7 @@
     "ru": "Государственный университет инженерии, архитектуры и дизайна в Турине, на северо-западе Италии."
   },
   "sources": {
+    "register": {"url": "https://www.mur.gov.it/it/aree-tematiche/universita/le-universita/universita-statali", "title": "Università statali: the ministry's list of state universities", "kind": "register", "language": "it", "seen_at": "2026-12-24"},
     "bando": {
       "url": "https://www.polito.it/sites/default/files/2026-12/Bando%20Ingegneria%20comunitari_Extra%20UE%20a.a.%202027-28_def.pdf",
       "title": "Bando di ammissione ai corsi di laurea dell'area dell'Ingegneria, a.a. 2027/28",
@@ -104,7 +105,7 @@
       "seen_at": "2026-12-23"
     }
   },
-  "accreditations": [],
+  "accreditations": [{"body": "Ministero dell'Università e della Ricerca (MUR)", "source": "register", "quote": "Politecnico di Torino", "note": {"en": "On the ministry's list of state universities.", "uz": "Vazirlikning davlat universitetlari ro‘yxatida bor.", "ru": "В списке государственных университетов министерства."}}],
   "programs": [
     {
       "code": "bachelor-en",

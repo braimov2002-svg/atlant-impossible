@@ -47,18 +47,24 @@ export function ChangeList({ changes, plain, heads }: { changes: Change[]; /** T
 
 /**
  * Draft, confirmed on … by …, the page does not say, out of date: in words, and who wrote it down. What waits for
- * somebody stands out; what is settled is told quietly (`plain`: always as a sign with its picture).
+ * somebody stands out, and so does what only a program has checked; what is settled is told quietly (`plain`: always as a sign with its picture).
  */
 export function Standing({ fact, plain }: { fact: DataFact; plain?: boolean }) {
   const w = useWords();
   const s = w.standing(fact);
-  if (!plain && !isOpen(fact)) return <p className="small muted">{s.text}{fact.state === 'confirmed' || !s.detail ? ' ' : ', '}{s.detail}</p>;
+  if (!plain && !isOpen(fact) && !fact.auto) return <p className="small muted">{s.text}{fact.state === 'confirmed' || !s.detail ? ' ' : ', '}{s.detail}</p>;
   return (
     <p className="da-standing">
       <Mark tone={s.tone} icon={s.icon}>{s.text}</Mark>
       <span className="small muted">{fact.state === 'draft' && `${w.drafted(fact.drafted_by)}, `}{s.detail}</span>
     </p>
   );
+}
+
+/** How many of them no person has confirmed yet, apart from those that wait to be compared. */
+export function AutoCount({ n }: { n: number }) {
+  const { t } = useWords();
+  return <span className="da-auto"><Icon name="gear" size={18} />{t('facts_auto', { n })}</span>;
 }
 
 export function Quote({ text, lang }: { text: string; lang?: string | null }) {
@@ -70,6 +76,8 @@ export function Quote({ text, lang }: { text: string; lang?: string | null }) {
 
 /** A row waits for somebody: it is a draft, or has grown old. */
 export const isOpen = (x: DataFact) => x.state === 'draft' || isOld(x);
+/** Only a program has compared it: it waits for nobody, and a person may still confirm it. */
+export const isAutoOnly = (x: DataFact) => x.auto && !isOpen(x);
 /** Whether "the page does not say" makes sense of it: of a way beside others, or of a scholarship, one only says that it is gone. */
 export const canBeSilent = (x: DataFact, desk: Pick<Desk, 'program'>) =>
   x.table !== 'programs' && x.table !== 'scholarships' && !(x.table === 'language_routes' && (desk.program(x)?.facts.filter((y) => y.table === 'language_routes' && y.id !== x.replaces_id && y.replaces_id !== x.id && y.id !== x.id && y.row.term === x.row.term && y.row.citizenship === x.row.citizenship).length ?? 0) > 0);
@@ -109,6 +117,7 @@ export function FactCard({ facts, quiet, mixed = true, tick, current, onFocus, o
   const draft = x.state === 'draft';
   const mayDrop = x.table !== 'programs' || draft || me?.role === 'admin';
   const open = isOpen(x);
+  const auto = isAutoOnly(x);
   const stands = w.standing(x);
   const blocked = !!trouble;
   /** Something was asked of a settled row that has to wait for its page. */
@@ -149,7 +158,7 @@ export function FactCard({ facts, quiet, mixed = true, tick, current, onFocus, o
   const erase = mayDrop && { label: t(old ? 'drop_change' : 'drop_fact'), icon: 'trash' as const, run: drop, bad: true };
   /** Beside "confirm" and "correct" a waiting row shows the third answer there is: the page does not say it, or it has no place here. */
   const third = !open ? null : say || (draft || trouble === 'past' ? erase : null);
-  const rest = [!open && again, third !== say && say, outdate, third !== erase && erase].filter((i) => !!i);
+  const rest = [!open && !auto && again, third !== say && say, outdate, third !== erase && erase].filter((i) => !!i);
   return (
     <article
       ref={box} className={open ? 'da-card open' : 'da-card'} tabIndex={current === false ? -1 : 0} aria-labelledby={`${id}n`} aria-describedby={`${id}s`} aria-busy={busy || undefined}
@@ -172,9 +181,10 @@ export function FactCard({ facts, quiet, mixed = true, tick, current, onFocus, o
             {why && <p className="small da-why" role={nudged ? 'alert' : undefined}><Icon name="lock-simple" size={16} />{why}</p>}
             {refused && <p className="field-error" role="alert"><Icon name="warning-circle/fill" size={18} />{refused}</p>}
           </div>
-          <div className="da-actions">
+          <div className={auto ? 'da-actions three' : 'da-actions'}>
             {open && <Btn size="s" icon="check" busy={busy} disabled={blocked && !busy} onClick={confirm} aria-describedby={blocked ? [quiet, `${id}s`].filter(Boolean).join(' ') : undefined}>{draft ? t('confirm') : again.label}</Btn>}
-            <Btn size="s" kind={open ? 'line' : 'quiet'} icon="pencil-simple" busy={!open && busy} disabled={open && busy} onClick={correct}>{t('correct')}</Btn>
+            {auto && <Btn size="s" kind="line" icon="check" busy={busy} onClick={confirm}>{t('confirm')}</Btn>}
+            <Btn size="s" kind={open || auto ? 'line' : 'quiet'} icon="pencil-simple" busy={!open && !auto && busy} disabled={(open || auto) && busy} onClick={correct}>{t('correct')}</Btn>
             {third && <Btn size="s" kind="line" icon={third === erase ? 'trash' : undefined} disabled={(third === say && blocked) || busy} onClick={third.run}>{third.label}</Btn>}
             {rest.length > 0 && <Menu label={`${t('more_actions')}: ${name}`} items={rest} />}
           </div>
@@ -190,7 +200,7 @@ export function FactCard({ facts, quiet, mixed = true, tick, current, onFocus, o
 export function sameRows(facts: DataFact[]): DataFact[][] {
   const sets = new Map<string, DataFact[]>();
   for (const x of facts) {
-    const key = x.table === 'programs' || x.replaces_id ? keyOf(x) : JSON.stringify([x.table, x.source_id, x.state, x.checked_at, x.row]);
+    const key = x.table === 'programs' || x.replaces_id ? keyOf(x) : JSON.stringify([x.table, x.source_id, x.state, x.checked_at, x.auto, x.row]);
     sets.set(key, [...(sets.get(key) ?? []), x]);
   }
   return [...sets.values()];
@@ -236,6 +246,7 @@ export function FactGroup({ ref, source, facts, only, onSource }: FromPage & { r
     parts.set(key, { title, sets: [...(parts.get(key)?.sets ?? []), set] });
   }
   const left = facts.filter((x) => isOpen(x) && !desk.isBusy(x));
+  const auto = facts.filter(isAutoOnly).length;
   const ready = left.filter((x) => !desk.trouble(x));
   const chosen = ready.filter((x) => ticked.has(keyOf(x)));
   const past = !source || isOpened(source) ? left.filter(desk.past) : [];
@@ -275,7 +286,10 @@ export function FactGroup({ ref, source, facts, only, onSource }: FromPage & { r
     <section ref={ref} className="da-group" aria-labelledby={`${id}t`}>
       <SourceBar source={source} titleId={`${id}t`} whyId={`${id}w`} onCorrect={source ? onSource : undefined} calm={!left.length} />
       <p className="da-left small">
-        {left.length ? <b>{t('facts_left', { n: left.length })}</b> : <span className="muted">{t('facts_none')}</span>}
+        <span className="da-counts">
+          {left.length ? <b>{t('facts_left', { n: left.length })}</b> : !auto && <span className="muted">{t('facts_none')}</span>}
+          {auto > 0 && <AutoCount n={auto} />}
+        </span>
         {left.length > 0 && source && (
           <span className="da-keys" aria-hidden>
             <span>{t('keys')}:</span> <kbd>↓</kbd> {t('key_next')}{' '}

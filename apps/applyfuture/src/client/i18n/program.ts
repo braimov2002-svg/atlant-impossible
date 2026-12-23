@@ -45,6 +45,11 @@ export const program = dict({
   b_portal: ["O'zingiz topshirasiz, biz yordam beramiz", 'Подаёте сами, мы помогаем', 'You submit it yourself, we help'],
   b_visa: ['Davlat belgilaydi, universitet emas: {n}\u00a0ta qoida', 'Устанавливает страна, а не университет: {n}\u00a0{n:правило|правила|правил}', 'Set by the country, not by the university: {n}\u00a0{n:rule|rules}'],
   b_sources: ["{n}\u00a0ta sahifa, eng eski ma'lumot {day}da tekshirilgan", '{n}\u00a0{n:страница|страницы|страниц}, самые старые данные проверены {day}', '{n}\u00a0{n:page|pages}, the oldest fact checked on {day}'],
+  b_sources_auto: [
+    "{n}\u00a0ta sahifa, eng eski ma'lumot {day}da avtomatik tekshirilgan",
+    '{n}\u00a0{n:страница|страницы|страниц}, самые старые данные проверены автоматически {day}',
+    '{n}\u00a0{n:page|pages}, the oldest fact checked automatically on {day}',
+  ],
 
   // the programme
   f_level: ['Daraja', 'Уровень', 'Level'],
@@ -71,9 +76,9 @@ export const program = dict({
   programs: ['Dasturlar', 'Программы', 'Programmes'],
   no_programs: ['Dasturlari hali kiritilmagan', 'Программы ещё не внесены', 'Its programmes are not listed yet'],
   no_programs_text: [
-    "Har birini rasmiy sahifa bilan solishtirganimizdan keyin shu yerda ko'rinadi.",
-    'Они появятся здесь, когда мы сверим каждую с официальной страницей.',
-    'They appear here once we have compared each one with the official page.',
+    "Har biri rasmiy sahifa bilan solishtirilgandan keyin shu yerda ko'rinadi.",
+    'Они появятся здесь, когда каждая будет сверена с официальной страницей.',
+    'They appear here once each one has been compared with the official page.',
   ],
 
   // asked for besides what the rules weigh
@@ -259,6 +264,11 @@ export const program = dict({
     "Sahifadagi eng eski ma'lumot {day}da tekshirilgan.",
     'Самые старые данные на странице проверены {day}.',
     'The oldest fact on this page was checked on {day}.',
+  ],
+  oldest_auto: [
+    "Sahifadagi eng eski ma'lumot {day}da avtomatik tekshirilgan.",
+    'Самые старые данные на странице проверены автоматически {day}.',
+    'The oldest fact on this page was checked automatically on {day}.',
   ],
   open_points: [
     "{n} ta ma'lumot hali aniqlanmagan, yonida shunday deb yozilgan.",

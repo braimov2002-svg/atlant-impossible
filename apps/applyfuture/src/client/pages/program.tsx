@@ -1,5 +1,6 @@
 // The card of one programme: can I get in, what does it take, what does it cost, until when, and where is that written.
 import type { PageProps } from '../app';
+import { AutoNote, proofsOf } from '../auto';
 import { useApp, useFmt, useT } from '../context';
 import type { Found } from '../../shared/find';
 import { todayIn } from '../../shared/dates';
@@ -8,10 +9,10 @@ import { Star, useSaved } from '../places/saved';
 import { Answer, Dock, useStart } from '../program/answer';
 import { Costs } from '../program/costs';
 import { Dates, roundsOf } from '../program/dates';
-import { About, Identity, Outline, proofsOf, Sources } from '../program/facts';
+import { About, Identity, Outline, Sources } from '../program/facts';
 import { How } from '../program/how';
 import { Jump } from '../program/jump';
-import { Needs, Visa } from '../program/needs';
+import { Needs, Visa, visaRules } from '../program/needs';
 import { Papers } from '../program/papers';
 import { useNarrow } from '../program/part';
 import { useMine, usePlace, type Here, type Mine } from '../program/place';
@@ -61,6 +62,7 @@ function One({ x, here: { catalog, place, profile, told }, mine }: { x: Found; h
   return (
     <div className="pg">
       <Identity u={u} link />
+      <AutoNote proofs={[...proofs, ...visaRules(country.visa, p.level, profile.extra.citizenship).map((r) => r.proof)]} />
       <div className="pg-frame">
         <Answer {...answer} />
         <div className={narrow ? 'pg-main folded' : 'pg-main'}>

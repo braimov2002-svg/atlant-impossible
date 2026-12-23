@@ -6,6 +6,7 @@ import { activeKeys, results, unlocks, wishesOf, type Found, type Results } from
 import type { Fee, Proof } from '../../shared/catalog';
 import type { Profile } from '../../shared/profile';
 import { askedBy, isDone, NOTHING, ORDER, type Asked } from '../answers/steps';
+import { AutoNote, proofsIn } from '../auto';
 import { useApp, useFmt, useT } from '../context';
 import '../css/landing.css';
 import { desktop } from '../desktop';
@@ -151,6 +152,7 @@ function Nearest({ found }: { found: Results }) {
   return (
     <Part title={t('nearest')}>
       <FoundList label={t('nearest')}>{best.map((x) => <FoundRow key={x.university.id} f={x} />)}</FoundList>
+      <AutoNote proofs={proofsIn(best)} />
       <Estimate />
     </Part>
   );

@@ -60,9 +60,9 @@ export const landing = dict({
   none_wishes: ["Hamma xohishingizga birdan mos keladigan dastur yo'q. Natijalar sahifasida qaysi biri xalaqit berayotgani yozilgan.", 'Нет программы, которая отвечала бы сразу всем пожеланиям. На странице результатов видно, какое из них мешает.', 'No programme matches all your wishes at once. The results page shows which one stands in the way.'],
   first: ['Birinchi dasturlar tekshirilmoqda', 'Первые программы сейчас сверяются', 'The first programmes are being checked'],
   first_text: [
-    "Har bir talabni universitetning rasmiy sahifasi bilan solishtiryapmiz, shuning uchun hozircha ko'rsatadigan dastur yo'q. Savollarga hozir ham javob bersangiz bo'ladi: birinchi universitetlar qo'shilishi bilan harflar yonida sonlar paydo bo'ladi.",
-    'Мы сверяем каждое требование с официальной страницей университета, поэтому показать пока нечего. Ответить можно уже сейчас: как только появятся первые университеты, рядом с буквами будут числа.',
-    "We are checking every requirement against the university's official page, so there is nothing to show yet. You can answer the questions now: the letters get their numbers as soon as the first universities are in.",
+    "Har bir talab universitetning rasmiy sahifasi bilan solishtirilmoqda, shuning uchun hozircha ko'rsatadigan dastur yo'q. Savollarga hozir ham javob bersangiz bo'ladi: birinchi universitetlar qo'shilishi bilan harflar yonida sonlar paydo bo'ladi.",
+    'Каждое требование сверяется с официальной страницей университета, поэтому показать пока нечего. Ответить можно уже сейчас: как только появятся первые университеты, рядом с буквами будут числа.',
+    "Every requirement is being compared with the university's official page, so there is nothing to show yet. You can answer the questions now: the letters get their numbers as soon as the first universities are in.",
   ],
   go_all: ['Barcha savollarga javob berish', 'Ответить на все вопросы', 'Answer all the questions'],
   go_rest: ['Qolgan savollarga javob berish', 'Ответить на остальные вопросы', 'Answer the other questions'],
@@ -97,9 +97,9 @@ export const landing = dict({
   // --- where the data comes from
   trust: ["Ma'lumot qayerdan olinadi", 'Откуда данные', 'Where the data comes from'],
   trust_lead: [
-    "Tasdiqlangan har bir ma'lumot yonida rasmiy sahifa havolasi va biz uni tekshirgan kun turadi.",
-    'Рядом с каждым подтверждённым фактом стоят ссылка на официальную страницу и день проверки.',
-    'Every confirmed fact comes with its official page and the day we checked it.',
+    "Har bir ma'lumot yonida rasmiy sahifa havolasi va u bilan solishtirilgan kun turadi. Uni hali odam tekshirmagan bo'lsa, «avtomatik tekshirilgan» deb yozilgan.",
+    'Рядом с каждым фактом стоят ссылка на официальную страницу и день сверки. Если человек его ещё не проверял, там написано «проверено автоматически».',
+    'Every fact comes with its official page and the day it was compared with it. Where no person has checked it yet, it says “checked automatically”.',
   ],
   trust_unknown: ["Sahifada yozilmagan narsani o'zimizdan qo'shmaymiz: «aniqlanmagan» deb yozamiz.", 'Чего на странице нет, мы не додумываем, а пишем «не определено».', 'What the page does not say, we do not guess: it reads “not determined”.'],
   trust_old: ["Olti oydan oshgan ma'lumot eskirgan hisoblanadi. Unga bog'liq dastur A guruhiga kirmaydi.", 'Данные старше полугода считаются устаревшими, и программа, которая от них зависит, не получит букву A.', 'A fact older than six months counts as outdated, and a programme that depends on it cannot be an A.'],

@@ -1,5 +1,6 @@
 // The database online already holds applications when a migration comes.
 import { afterAll, beforeAll, expect, it } from 'vitest';
+import { FACT_TABLES } from '../src/shared/facts';
 import { env, many, migrate, one, startDb, stopDb } from './helpers';
 
 beforeAll(() => startDb({}, '0003'), 60_000);
@@ -52,7 +53,14 @@ it('0006: every round goes by the day of arrival until somebody says that it is 
   await env.DB.prepare(`INSERT INTO programs (id, institution_id, code) VALUES (1, 1, 'x')`).run();
   await env.DB.prepare(`INSERT INTO intakes (program_id, term, docs_by) VALUES (1, '2027-03', '2027-01-06')`).run();
   await env.DB.prepare('UPDATE institutions SET data_rev = rev').run();
-  await migrate('0006');
+  await migrate('0006', '0006');
   expect(await one('SELECT term, docs_by, postmark FROM intakes')).toEqual({ term: '2027-03', docs_by: '2027-01-06', postmark: 0 });
   expect(await one('SELECT data_rev FROM institutions')).toEqual({ data_rev: 0 });
+});
+
+it('0007: nothing that is there already counts as checked by a program', async () => {
+  await env.DB.prepare(`UPDATE programs SET state = 'confirmed', checked_at = '2026-12-01', checked_by = 2`).run();
+  await migrate('0007');
+  for (const t of FACT_TABLES) expect((await many<{ name: string }>(`PRAGMA table_info(${t})`)).map((x) => x.name), t).toContain('auto');
+  expect(await one('SELECT state, checked_at, checked_by, auto FROM programs')).toEqual({ state: 'confirmed', checked_at: '2026-12-01', checked_by: 2, auto: 0 });
 });

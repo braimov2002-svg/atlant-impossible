@@ -26,6 +26,7 @@
     "ru": "Большой государственный университет в Неаполе: от инженерии и медицины до гуманитарных наук; часть программ на английском."
   },
   "sources": {
+    "register": {"url": "https://www.mur.gov.it/it/aree-tematiche/universita/le-universita/universita-statali", "title": "Università statali: the ministry's list of state universities", "kind": "register", "language": "it", "seen_at": "2026-12-24"},
     "digisoc": {
       "url": "https://www.unina.it/documents/d/guest/digisoc_2027_28_call",
       "title": "DIGISOC joint master: call for applications 2027/28 (PDF)",
@@ -118,7 +119,7 @@
       "seen_at": "2026-12-23"
     }
   },
-  "accreditations": [],
+  "accreditations": [{"body": "Ministero dell'Università e della Ricerca (MUR)", "source": "register", "quote": "Università degli Studi “Federico II” – Napoli", "note": {"en": "On the ministry's list of state universities.", "uz": "Vazirlikning davlat universitetlari ro‘yxatida bor.", "ru": "В списке государственных университетов министерства."}}],
   "programs": [
     {
       "code": "master-digisoc",

@@ -16,6 +16,17 @@ const placeOf = (x: DataLine) => JSON.stringify([x.institution?.id ?? isGone(x),
 const isWhole = (x: DataLine) => x.action === 'delete' && (x.table === 'institutions' || (x.table === 'programs' && x.row_id === null));
 const deedOf = (x: DataLine) =>
   (isWhole(x) ? JSON.stringify([x.by, x.note]) : isFact(x.table) || x.action === 'open' ? JSON.stringify([placeOf(x), x.by, x.action, x.source?.url ?? x.note]) : String(x.id));
+/** What a program did by itself: its note says so, and how many rows it was. */
+interface ByProgram { by: 'program'; rows?: number; left?: number }
+export function byProgram(x: DataLine): ByProgram | null {
+  if (x.by !== null || !x.note.startsWith('{')) return null;
+  try {
+    const n = JSON.parse(x.note) as ByProgram;
+    return n.by === 'program' ? n : null;
+  } catch {
+    return null;
+  }
+}
 /** It was about an institution that has been deleted since: only those lines have lost theirs. */
 export const isGone = (x: DataLine) => !x.institution && (x.table === 'institutions' || x.table === 'reports' || (isFact(x.table) && x.table !== 'country_visa_rules'));
 
@@ -74,6 +85,9 @@ export function tellOf(deed: Deed, w: RowWords): { text: string; notes: string[]
     return { text: t('dl_l_place_delete', { x: nameOf(before) || note }), notes: n > 1 ? [t('dl_l_with', { n: n - 1 })] : [] };
   }
   if (x.action === 'open') return { text: t('dl_l_open', { x: pageOf(x) }), notes: n > 1 ? [t('dl_l_times', { n })] : [] };
+  const auto = byProgram(x);
+  if (auto && x.action === 'confirm') return { text: t('dl_l_auto', { n: auto.rows ?? 0, m: auto.left ?? 0 }), notes: [] };
+  if (auto && x.action === 'outdate') return { text: t('dl_l_auto_undone', { n: auto.rows ?? 0 }), notes: [] };
   if (isFact(x.table)) {
     const act = x.action as 'create' | 'edit' | 'confirm' | 'unknown' | 'outdate' | 'delete';
     // A programme itself is named already.

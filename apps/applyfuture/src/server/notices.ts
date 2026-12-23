@@ -8,7 +8,10 @@ import { countStmt } from './access';
 import { all, later, parse, run, stamp, stmt, type Bindings, type Ctx, type P } from './db';
 import { withKeys } from './keys';
 import { FULL, mailOn, REFUSED, sendMail } from './mail';
+import { noticesFor, ways } from './noticesql';
 import { wake } from './push';
+
+export { noticesFor };
 
 export interface NewNotice {
   to: number;
@@ -24,10 +27,6 @@ export interface NewNotice {
   ifChanged?: boolean;
 }
 
-/** mail, mail_next, push: by mail to whoever wants that and has a proven address, and on their devices (`wake`). */
-const ways = (mail = true) =>
-  `${mail ? 'CASE WHEN u.mail_on = 1 AND u.email_verified = 1 THEN 1 ELSE 0 END' : '0'}, datetime('now'), EXISTS (SELECT 1 FROM push_subs ps WHERE ps.user_id = u.id)`;
-
 /**
  * The INSERT for a notification, to put in the same batch as the change it tells about:
  * either both happen or neither. Afterwards call `deliver(c, ids)`.
@@ -40,17 +39,6 @@ export const noticeStmt = (db: D1Database, n: NewNotice) =>
        FROM users u WHERE u.id = ? AND u.active = 1${n.ifChanged ? ' AND changes() = 1' : ''}
      ON CONFLICT (once) DO NOTHING`,
     n.kind, JSON.stringify(n.params), n.link, n.once ?? null, n.to,
-  );
-
-/** The same for everybody a query finds, each time only once. All pieces are SQL; `u` is who hears of it, and a word that is NULL is left out. Answers their ids. */
-export const noticesFor = (db: D1Database, n: { kind: NoticeKind; params: string; link: string; once: string; from: string }, ...values: P[]) =>
-  stmt(
-    db,
-    `INSERT INTO notifications (user_id, kind, params, link, once, mail, mail_next, push)
-     SELECT u.id, '${n.kind}', json_patch('{}', json_object(${n.params})), ${n.link}, '${n.kind}:' || ${n.once}, ${ways()}
-       FROM ${n.from}
-     ON CONFLICT (once) DO NOTHING RETURNING user_id`,
-    ...values,
   );
 
 const ofUs = (id: string) => `(SELECT id FROM users WHERE id = ${id} AND active = 1 AND role IN ('staff', 'admin'))`;

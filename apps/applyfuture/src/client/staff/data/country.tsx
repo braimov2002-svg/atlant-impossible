@@ -222,7 +222,7 @@ function Places({ list, country }: { list: DataPlace[]; country: DataCountry }) 
       ) : table ? (
         <div className="dl-table">
           <table className="table" aria-label={t('dl_places')}>
-            <thead><tr><th>{t('institutions')}</th><th>{t('f_state')}</th><th className="right">{t('all_programs')}</th><th className="right">{t('s_confirmed')}</th><th className="dl-lack dl-room">{t('dl_h_oldest')}</th><th className="dl-lack">{t('dl_h_todo')}</th></tr></thead>
+            <thead><tr><th>{t('institutions')}</th><th>{t('f_state')}</th><th className="right">{t('all_programs')}</th><th className="right">{t('dl_h_checked')}</th><th className="dl-lack dl-room">{t('dl_h_oldest')}</th><th className="dl-lack">{t('dl_h_todo')}</th></tr></thead>
             <tbody>
               {part.map((x) => (
                 <tr key={x.id} onClick={press(`/staff/data/u/${x.id}`)}>

@@ -6,9 +6,9 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { anyScore, TESTS } from '../src/shared/names.ts';
 import { compile } from '../src/shared/publish.ts';
 import { isCountryDraft, PROGRAM_TABLES, readCountryDraft, readDraft } from '../src/shared/facts.ts';
+import { plain, stands, unquoted } from './quotes.mjs';
 
 const args = process.argv.slice(2);
 const at = args.indexOf('--texts');
@@ -18,49 +18,14 @@ const root = fileURLToPath(new URL('../catalog/drafts', import.meta.url));
 const walk = (p) => (statSync(p).isDirectory() ? readdirSync(p).sort().flatMap((n) => walk(join(p, n))) : p.endsWith('.json') ? [p] : []);
 const files = (args.length ? args : [root]).flatMap(walk);
 
-/** Line breaks, columns, soft hyphens and the control signs of a PDF do not count; the words and figures of a page do. */
-const plain = (s) => s.normalize('NFKC').replace(/[\u0000-\u001f\u00ad\u200b-\u200f\ufeff]/g, '').replace(/[‘’ʼ`´]/g, "'").replace(/[“”„]/g, '"').replace(/[‐-―−]/g, '-').replace(/\s+/g, '').toLowerCase();
 function misquoted(name, facts) {
   const pages = {};
   return facts.flatMap(({ where, row, source }) => {
     if (!row.quote) return [];
     pages[source] ??= [`${source}.txt`].map((f) => join(texts, name, f)).filter(existsSync).map((f) => plain(readFileSync(f, 'utf8')))[0] ?? null;
     if (pages[source] === null) return [`${where}: no text of the page "${source}" to compare with`];
-    // " … " joins two places of the same page; what stands in [English: …] is our translation for the moderator.
-    const parts = row.quote.replace(/\[English:[^\]]*\]/g, '').split(/\s*(?:…|\[\.\.\.\])\s*/).filter((x) => x.trim());
-    return parts.length && parts.every((part) => pages[source].includes(plain(part))) ? [] : [`${where}: the quote is not on the page "${source}": ${row.quote.slice(0, 90)}`];
+    return stands(row.quote, pages[source]) ? [] : [`${where}: the quote is not on the page "${source}": ${row.quote.slice(0, 90)}`];
   });
-}
-
-const UNITS = { 만: 1e4, 천: 1e3, 억: 1e8, thousand: 1e3, million: 1e6 };
-/** All figures of a text, however it writes thousands: "4,300,000", "4 300 000", "4.300.000", "430만". */
-function figures(text) {
-  const found = new Set();
-  const add = (s) => found.add(Number(s));
-  for (const [all] of text.matchAll(/\d{1,3}(?:[,. '’]\d{3})+(?!\d)|\d+(?:[.,]\d+)?/g)) {
-    add(all.replace(/[,. '’]/g, ''));
-    add(all.replace(',', '.'));
-    all.split(/[,. '’]/).forEach(add);
-  }
-  for (const [, n, unit] of text.matchAll(/(\d[\d,.]*)\s*(만|천|억|thousand|million)/gi)) found.add(Math.round(Number(n.replace(/,/g, '')) * UNITS[unit.toLowerCase()]));
-  ['one|first', 'two|second', 'three|third', 'four|fourth', 'five|fifth', 'six|sixth', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'].forEach((w, i) => new RegExp(`\\b(${w})\\b`, 'i').test(text) && found.add(i + 1));
-  return found;
-}
-const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
-/** Scores, sums and days of a row that its own quote does not show: mistyped, or proved elsewhere on the page. (0: "free", "no lowest score".) */
-function unquoted({ row }) {
-  if (!row.quote) return [];
-  const quote = row.quote.normalize('NFKC');
-  const known = figures(quote);
-  const levels = row.test && (row.test.startsWith('cefr_') || row.test === 'jlpt' || TESTS[row.test]?.levels);
-  const any = row.test && [row.min_total, row.min].some((n) => typeof n === 'number' && anyScore(row.test, n));
-  const numbers = levels || any ? [] : [row.min_total, row.min, row.max, row.years, row.amount, row.amount_min, row.amount_max, ...Object.values(row.sections ?? {}), ...Object.values(row.on ?? {})];
-  const days = ['opens', 'closes', 'docs_by', 'result_on', 'starts_on', 'valid_from', 'valid_until', 'issued_from'].map((k) => row[k]).filter((d) => typeof d === 'string');
-  const shown = (day) => {
-    const [, m, d] = day.split('-').map(Number);
-    return known.has(d) && (known.has(m) || quote.toLowerCase().includes(MONTHS[m - 1])) || new RegExp(`(^|\\D)0?${m}[./-]\\s?0?${d}(?!\\d)`).test(quote);
-  };
-  return [...numbers.filter((n) => typeof n === 'number' && n && !known.has(n)), ...days.filter((d) => !shown(d))];
 }
 
 /** The document students would read if a moderator confirmed every row of the file today. */

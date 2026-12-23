@@ -5,11 +5,12 @@ import type { Found } from '../../shared/find';
 import type { Group } from '../../shared/judge';
 import type { CatalogUniversity } from '../../shared/types';
 import type { PageProps } from '../app';
+import { AutoNote, proofsOf } from '../auto';
 import { useApp, useFmt, useT } from '../context';
 import { program as words } from '../i18n/program';
 import { Star, useSaved } from '../places/saved';
 import { askAll } from '../program/answer';
-import { Identity, Out, Outline, proofsOf, Sources, useInstitution } from '../program/facts';
+import { Identity, Out, Outline, Sources, useInstitution } from '../program/facts';
 import { roundsOf } from '../program/dates';
 import { usePlace, type Here } from '../program/place';
 import { Report } from '../program/report';
@@ -50,6 +51,7 @@ function One({ u, here }: { u: CatalogUniversity; here: Here }) {
   return (
     <div className="pg">
       <Identity u={u} />
+      <AutoNote proofs={proofs} />
       <div className="pg-frame">
         <div className="pg-side">
           {about && <p className="prose">{about}</p>}

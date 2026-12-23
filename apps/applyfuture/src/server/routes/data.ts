@@ -1,5 +1,6 @@
 // The data desk. Everybody of our staff is a moderator: they add, change and confirm facts. A fact can only
-// be confirmed from an official page, by somebody who has opened that page within the last day. Publishing,
+// be confirmed from an official page, by somebody who has opened that page within the last day; what a program has
+// checked (auto.ts) is marked as such until one of them confirms it. Publishing,
 // hiding and deleting an institution, and everything about countries, is for the admin.
 import { Hono } from 'hono';
 import { tashkentToday } from '../../shared/dates';
@@ -9,11 +10,12 @@ import type { DataCountry, DataDesk, DataGroup, DataLine, DataReport, FactRef, F
 import { refreshDrafts } from '../apps';
 import { adminOnly, staffOnly } from '../auth';
 import {
-  activeStmt, blocksOf, changeRow, detail, FACTS, factOf, LATER, lift, LOOK, OLD, packs, parentOf, placesOf, queueStmt, READY, renew, rowsOf, stopWhen, touch, unchanged, visaOf, wasStopped, whole, type FactDb,
+  activeStmt, blocksOf, changeRow, checkedStmt, detail, FACTS, factOf, LATER, lift, LOOK, moveStmts, OLD, packs, parentOf, placesOf, queueStmt, READY, renew, rowsOf, stopWhen, touch, unchanged, visaOf, wasStopped, whole, type FactDb,
 } from '../catalog';
 import { all, bad, badWith, body, first, idOf, later, link, longText, need, paramId, parse, stmt, text, triedSince, type Ctx, type Env, type P } from '../db';
 import { draftFile, importDraft } from '../drafts';
-import { deliver, noticesFor, noticeStmt } from '../notices';
+import { deliver, noticeStmt } from '../notices';
+import { openedFor } from '../noticesql';
 import { pageOf } from './staff';
 
 const app = new Hono<Env>();
@@ -180,19 +182,6 @@ app.post('/countries', adminOnly, async (c) => {
   return c.json({ ok: true });
 });
 
-/** To whoever waits for a country: it is open and there is an institution to see. Then they wait no longer: should it close once more, they can ask again. */
-const openedFor = (db: D1Database, code: string) => [
-  noticesFor(
-    db,
-    {
-      kind: 'country_open', params: `'name', CASE u.lang WHEN 'uz' THEN k.name_uz WHEN 'ru' THEN k.name_ru ELSE k.name_en END`, link: `'/study?country=' || k.code`, once: `k.code || ':' || u.id || ':' || w.created_at`,
-      from: `country_watch w JOIN countries k ON k.code = w.country AND k.state = 'open' JOIN users u ON u.id = w.user_id AND u.active = 1
-        WHERE w.country = ? AND EXISTS (SELECT 1 FROM institutions i WHERE i.country = k.code AND i.active = 1)`,
-    },
-    code,
-  ),
-  stmt(db, 'DELETE FROM country_watch WHERE country = ?1 AND EXISTS (SELECT 1 FROM institutions WHERE country = ?1 AND active = 1)', code),
-];
 /** The same once an institution there may have become visible. */
 async function tellOpened(c: Ctx, code: string) {
   const [told] = await c.env.DB.batch<{ user_id: number }>(openedFor(c.env.DB, code));
@@ -616,23 +605,10 @@ app.post('/confirm', async (c) => {
       ),
       ...tables.flatMap((t) => {
         const mine = good.filter((g) => g.ref.table === t);
-        const moved = JSON.stringify(mine.filter(old).map((g) => g.ref.id));
-        const final = JSON.stringify(mine.map((g) => old(g)?.id ?? g.ref.id));
-        const cols = [...columnsOf(t), 'source_id', 'drafted_by'];
         return [
           unchanged(db, t, mine.map((g) => g.ref)),
-          ...(mine.some(old)
-            ? [
-                stmt(db, `UPDATE ${t} SET ${cols.map((k) => `${k} = d.${k}`).join(', ')} FROM ${t} AS d WHERE d.replaces_id = ${t}.id AND d.id IN (SELECT value FROM json_each(?))`, moved),
-                stmt(db, `DELETE FROM ${t} WHERE id IN (SELECT value FROM json_each(?))`, moved),
-              ]
-            : []),
-          stmt(
-            db,
-            `UPDATE ${t} SET state = CASE ${columnsOf(t).includes('term') ? `WHEN term <> '' AND term < ?1 THEN 'outdated' ` : ''}WHEN said = 0 THEN 'unknown' ELSE 'confirmed' END, checked_at = ?2, checked_by = ?3, replaces_id = NULL, updated_at = ${LATER}
-              WHERE id IN (SELECT value FROM json_each(?4))`,
-            today.slice(0, 7), today, c.get('user').id, final,
-          ),
+          ...moveStmts(db, t, mine.filter(old).map((g) => g.ref.id)),
+          checkedStmt(db, t, mine.map((g) => old(g)?.id ?? g.ref.id), today, c.get('user').id),
         ];
       }),
       ...logLines(c, good.map((g) => {

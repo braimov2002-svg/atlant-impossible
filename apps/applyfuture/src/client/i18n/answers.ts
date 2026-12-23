@@ -46,15 +46,15 @@ export const answers = dict({
   tally_failed_text: ['Javoblaringiz joyida.', 'Ваши ответы на месте.', 'Your answers are safe.'],
   empty: ["Tekshirilgan universitet hali yo'q", 'Проверенных университетов пока нет', 'No checked universities yet'],
   empty_text: [
-    "Har bir talabni universitetning rasmiy sahifasi bilan solishtiryapmiz. Birinchi universitetlar qo'shilishi bilan natijangiz shu yerda chiqadi.",
-    'Мы сверяем каждое требование с официальной страницей университета. Как только появятся первые университеты, здесь будет ваш результат.',
-    'We check every requirement against the official page of the university. Your results appear here with the first universities.',
+    "Har bir talab universitetning rasmiy sahifasi bilan solishtirilmoqda. Birinchi universitetlar qo'shilishi bilan natijangiz shu yerda chiqadi.",
+    'Каждое требование сверяется с официальной страницей университета. Как только появятся первые университеты, здесь будет ваш результат.',
+    'Every requirement is being compared with the official page of the university. Your results appear here with the first universities.',
   ],
   none_there: ["U yerda tekshirilgan universitet hali yo'q", 'Проверенных университетов там пока нет', 'No checked universities there yet'],
   none_there_text: [
     "Tanlaganingiz: {names}. Natijani hozir ko'rish uchun boshqa davlatni ham qo'shing. U yerdagi universitetlar tekshirilgach, shu yerda chiqadi.",
-    'Вы выбрали: {names}. Чтобы увидеть результат сейчас, добавьте ещё одну страну. Когда мы проверим университеты там, они появятся здесь.',
-    'You chose: {names}. Add another country to see results now. Once we have checked universities there, they appear here.',
+    'Вы выбрали: {names}. Чтобы увидеть результат сейчас, добавьте ещё одну страну. Когда университеты там будут проверены, они появятся здесь.',
+    'You chose: {names}. Add another country to see results now. Once universities there have been checked, they appear here.',
   ],
 
   // answers for every question
@@ -112,8 +112,8 @@ export const answers = dict({
   soon_countries: ['Tez orada ochiladigan {n} ta davlat', 'Скоро {n:откроется|откроются|откроются} ещё {n} {n:страна|страны|стран}', '{n} more {n:country|countries}, coming soon'],
   soon_hint: [
     "Tez orada ochiladigan davlatni ham tanlashingiz mumkin: universitetlari tekshirilgach, natijalaringizga qo'shiladi.",
-    'Страну, которая откроется скоро, тоже можно выбрать: когда мы проверим её университеты, они появятся в ваших результатах.',
-    'You can choose a country that is coming soon too: its universities join your results once we have checked them.',
+    'Страну, которая откроется скоро, тоже можно выбрать: когда её университеты будут проверены, они появятся в ваших результатах.',
+    'You can choose a country that is coming soon too: its universities join your results once they have been checked.',
   ],
   q_term: ['Qachon boshlamoqchisiz?', 'Когда хотите начать?', 'When do you want to start?'],
   more_terms: ['Keyingi muddatlar', 'Более поздние сроки', 'Later starts'],

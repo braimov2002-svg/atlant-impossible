@@ -352,7 +352,7 @@ export default {
     await catalog(g, bare);
     await g.open('/study/answers');
     await g.sees('No checked universities yet');
-    if (!t.phone) await g.sees('We check every requirement against the official page of the university. Your results appear here with the first universities.');
+    if (!t.phone) await g.sees('Every requirement is being compared with the official page of the university. Your results appear here with the first universities.');
     t.check(!(await g.page.locator('.an-n').count()), 'there is nothing to count');
     await answer(g, 'citizenship', 'Uzbekistan');
     await g.sees('Saved on this device');

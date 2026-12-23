@@ -209,10 +209,10 @@ export interface DataCountry {
   published: number;
   active: number;
   ready: number;
-  /** Programmes entered, and those whose own row a moderator has confirmed. */
+  /** Programmes entered, and those whose own row is confirmed. */
   programs: number;
   confirmed: number;
-  /** Rows that wait for a moderator. */
+  /** Rows that wait to be compared; those a program has checked are not among them. */
   drafts: number;
   /** Students who want to be told when it opens. */
   watching: number;
@@ -264,6 +264,8 @@ export interface DataFact {
   state: FactState;
   checked_at: string | null;
   checked_by: string | null;
+  /** A program has compared it with its page, no person: `checked_by` is empty then. Somebody may still confirm it. */
+  auto: boolean;
   drafted_by: 'ai' | 'staff' | 'institution';
   /** The confirmed row this draft would take the place of. */
   replaces_id: number | null;
@@ -349,6 +351,11 @@ export interface DataReport {
 }
 export const DATA_ACTIONS = ['open', 'create', 'edit', 'confirm', 'unknown', 'outdate', 'delete', 'publish', 'hide', 'import', 'answer'] as const;
 /** GET /data/log?institution=&country=&before= → { lines, more } */
+/**
+ * What a program did stands in one line about the whole institution (or country): `by` null, and `note` is JSON.
+ * confirm { by: 'program', rows, left, checked_at } – so many rows checked, so many left as drafts; outdate { by: 'program', rows } – they
+ * are drafts again; publish and hide { by: 'program' }.
+ */
 export interface DataLine {
   id: number;
   at: string;

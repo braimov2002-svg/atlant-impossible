@@ -96,12 +96,12 @@ export const placesOf = async (db: D1Database, country: string): Promise<DataPla
 // --- one institution with everything it has -------------------------------------
 
 export type FactDb = Record<string, unknown> & {
-  id: number; state: FactState; source_id: number | null; checked_at: string | null; checked_by: number | null; checker: string | null; drafted_by: DataFact['drafted_by']; replaces_id: number | null; updated_at: string;
+  id: number; state: FactState; source_id: number | null; checked_at: string | null; checked_by: number | null; checker: string | null; auto: number; drafted_by: DataFact['drafted_by']; replaces_id: number | null; updated_at: string;
 };
 export const factOf = (table: FactTable, r: FactDb, today: string): DataFact => {
   const row = fromColumns(table, r);
   return {
-    table, id: r.id, row, source_id: r.source_id, state: stateNow({ ...r, row }, today), checked_at: r.checked_at, checked_by: r.checker, drafted_by: r.drafted_by, replaces_id: r.replaces_id, updated_at: r.updated_at,
+    table, id: r.id, row, source_id: r.source_id, state: stateNow({ ...r, row }, today), checked_at: r.checked_at, checked_by: r.checker, auto: !!r.auto, drafted_by: r.drafted_by, replaces_id: r.replaces_id, updated_at: r.updated_at,
   };
 };
 const CHECKER = '(SELECT u.name FROM users u WHERE u.id = f.checked_by) AS checker';
@@ -154,7 +154,7 @@ export async function whole(db: D1Database, id: number, me = 0): Promise<Whole |
 }
 
 /** What the preview reads of a row: neither the words of its page nor who has worked on it. */
-const bare = (t: FactTable) => ['id', 'state', 'source_id', 'checked_at', 'replaces_id', ...(spec(t).parent === 'program' ? ['program_id'] : []), ...columnsOf(t).filter((c) => c !== 'quote')].map((c) => `f.${c}`).join(', ');
+const bare = (t: FactTable) => ['id', 'state', 'source_id', 'checked_at', 'auto', 'replaces_id', ...(spec(t).parent === 'program' ? ['program_id'] : []), ...columnsOf(t).filter((c) => c !== 'quote')].map((c) => `f.${c}`).join(', ');
 /**
  * The rows of one institution as they lie here, for the preview of our staff: their browser puts them together (shared/publish.ts),
  * because the largest ones would take more time than a request has.
@@ -243,7 +243,7 @@ export async function visaOf(db: D1Database, country: string, me = 0): Promise<{
   ])).map((r) => r.results as FactDb[]);
   return {
     facts: rows.map((r) => factOf('country_visa_rules', r, today)),
-    stored: rows.map((r) => ({ id: r.id, row: fromColumns('country_visa_rules', r), state: r.state, source_id: r.source_id, checked_at: r.checked_at, replaces_id: r.replaces_id })),
+    stored: rows.map((r) => ({ id: r.id, row: fromColumns('country_visa_rules', r), state: r.state, source_id: r.source_id, checked_at: r.checked_at, auto: !!r.auto, replaces_id: r.replaces_id })),
     sources: sources as unknown as DataSource[],
   };
 }
@@ -280,6 +280,26 @@ export const insertRows = (db: D1Database, table: Exclude<FactTable, 'country_vi
 /** New values for a row, whose state the caller decides. */
 export const changeRow = (db: D1Database, table: FactTable, id: number, row: FactRow, source: number | null, more = `drafted_by = 'staff'`) =>
   stmt(db, `UPDATE ${table} SET ${columnsOf(table).map((c) => `${c} = ?`).join(', ')}, source_id = ?, ${more}, updated_at = ${LATER} WHERE id = ?`, ...toColumns(table, row), source, id);
+
+/** Rows a draft wants to take the place of get its values and keep their number; `ids`: the drafts, which are gone then. */
+export const moveStmts = (db: D1Database, table: FactTable, ids: number[]) =>
+  ids.length
+    ? [
+        stmt(
+          db, `UPDATE ${table} SET ${[...columnsOf(table), 'source_id', 'drafted_by'].map((k) => `${k} = d.${k}`).join(', ')} FROM ${table} AS d WHERE d.replaces_id = ${table}.id AND d.id IN (SELECT value FROM json_each(?))`,
+          JSON.stringify(ids),
+        ),
+        stmt(db, `DELETE FROM ${table} WHERE id IN (SELECT value FROM json_each(?))`, JSON.stringify(ids)),
+      ]
+    : [];
+/** These rows were compared with their pages on `day`: by this user, or (null) by a program. */
+export const checkedStmt = (db: D1Database, table: FactTable, ids: number[], day: string, by: number | null) =>
+  stmt(
+    db,
+    `UPDATE ${table} SET state = CASE ${hasTerm(table) ? `WHEN term <> '' AND term < ?1 THEN 'outdated' ` : ''}WHEN said = 0 THEN 'unknown' ELSE 'confirmed' END, checked_at = ?2, checked_by = ?3, auto = ?3 IS NULL, replaces_id = NULL, updated_at = ${LATER}
+      WHERE id IN (SELECT value FROM json_each(?4))`,
+    tashkentToday().slice(0, 7), day, by, JSON.stringify(ids),
+  );
 
 const ALL = Object.keys(TABLES) as FactTable[];
 const hasTerm = (table: FactTable) => columnsOf(table).includes('term');

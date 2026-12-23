@@ -11,6 +11,7 @@
   "submit": "portal",
   "about": { "en": "A private university in Asan, a city south of Seoul. It teaches humanities, social sciences, engineering, arts and sport, and has its own Korean Language Institute.", "uz": "Seuldan janubdagi Asan shahrida joylashgan xususiy universitet. Gumanitar va ijtimoiy fanlar, muhandislik, san'at va sport yo'nalishlari hamda o'zining koreys tili instituti bor.", "ru": "Частный университет в городе Асан, к югу от Сеула. Есть гуманитарные и социальные науки, инженерия, искусство и спорт, а также свой институт корейского языка." },
   "sources": {
+    "register": {"url": "https://www.korea.kr/common/download.do?fileId=198358744&tblKey=GMN", "title": "교육국제화역량 인증대학 및 유학생 유치‧관리 실태조사 결과: list of certified universities, 12 February 2026 (PDF), p. 9", "kind": "register", "language": "ko", "seen_at": "2026-12-24"},
     "admission": { "url": "https://global.sunmoon.ac.kr/pages/admission", "title": "입학안내 (admission by kind of course)", "kind": "official", "language": "ko", "seen_at": "2026-12-22" },
     "extension": { "url": "https://global.sunmoon.ac.kr/board/notice-source-1219", "title": "[선문대 학부] 2027-1학기 외국인 입학 지원 기간 연장 안내", "kind": "official", "language": "ko", "seen_at": "2026-12-22" },
     "guidebook": { "url": "https://global.sunmoon.ac.kr/api/files/86eef69f-c011-4d66-9f5b-57428dbdc174", "title": "2026-2 학사업무 안내(학생용), Academic Affairs Guide Book", "kind": "official", "language": "ko", "seen_at": "2026-12-22" },
@@ -31,7 +32,7 @@
     "grad-no-second": { "url": "https://graduate.sunmoon.ac.kr/graduate/na/ntt/selectNttInfo.do?nttSn=1326715&bbsId=5249&mi=", "title": "2027학년도 전기 대학원 신(편)입생 2차 모집 미실시 안내 (no second round, 25 November 2026)", "kind": "official", "language": "ko", "seen_at": "2026-12-23" },
     "status-2027": { "url": "https://global.sunmoon.ac.kr/board/de451fc1-1886-4bf7-801f-db72f99d7e68", "title": "2027-1학기 신편입생 체류자격 변경 신청 안내 (change of status, spring 2027)", "kind": "official", "language": "ko", "seen_at": "2026-12-23" }
   },
-  "accreditations": [],
+  "accreditations": [{"body": "Ministry of Education and Ministry of Justice of the Republic of Korea (IEQAS)", "source": "register", "quote": "인증대학 – 학위과정(181교) … 선문대학교", "note": {"en": "Certified by the two ministries to admit and look after international students in degree programmes. It is checked every year and can be withdrawn.", "uz": "Ikki vazirlik xorijiy talabalarni diplom dasturlariga qabul qilish va ular bilan ishlash uchun sertifikat bergan. U har yili tekshiriladi va bekor qilinishi mumkin.", "ru": "Сертифицирован двумя министерствами для приёма и сопровождения иностранных студентов на программах с дипломом. Проверяется ежегодно и может быть отозван."}}],
   "programs": [
     {
       "code": "language",

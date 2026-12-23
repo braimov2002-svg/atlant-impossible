@@ -35,6 +35,7 @@
     "ru": "Национальный университет в Кванджу на юго-западе Кореи, второй кампус в портовом городе Ёсу. Для бакалавриата достаточно корейского или английского сертификата, но без TOPIK 4 сначала проходят обязательную программу корейского."
   },
   "sources": {
+    "register": {"url": "https://www.korea.kr/common/download.do?fileId=198358744&tblKey=GMN", "title": "교육국제화역량 인증대학 및 유학생 유치‧관리 실태조사 결과: list of certified universities, 12 February 2026 (PDF), p. 9", "kind": "register", "language": "ko", "seen_at": "2026-12-24"},
     "guide": {
       "url": "https://international.jnu.ac.kr/Data/tmpfiles/download/2027/260911-ad-en.pdf",
       "title": "2027 Admission Guidelines of Undergraduate Course for International Students, September 2026: spring and fall 2027 (PDF)",
@@ -57,7 +58,7 @@
       "seen_at": "2026-12-23"
     }
   },
-  "accreditations": [],
+  "accreditations": [{"body": "Ministry of Education and Ministry of Justice of the Republic of Korea (IEQAS)", "source": "register", "quote": "인증대학 – 학위과정(181교) … 전남대학교", "note": {"en": "Certified by the two ministries to admit and look after international students in degree programmes. It is checked every year and can be withdrawn.", "uz": "Ikki vazirlik xorijiy talabalarni diplom dasturlariga qabul qilish va ular bilan ishlash uchun sertifikat bergan. U har yili tekshiriladi va bekor qilinishi mumkin.", "ru": "Сертифицирован двумя министерствами для приёма и сопровождения иностранных студентов на программах с дипломом. Проверяется ежегодно и может быть отозван."}}],
   "programs": [
     {
       "code": "bachelor",

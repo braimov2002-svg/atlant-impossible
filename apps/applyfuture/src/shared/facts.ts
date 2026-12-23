@@ -333,6 +333,22 @@ export function fromColumns(table: FactTable, r: Record<string, unknown>): FactR
   return out;
 }
 
+/** What a row is about: another row of the same is its newer version, not a further one. The results of scripts/auto-check.mjs name a row by it. */
+export function topicOf(table: FactTable, r: FactRow): string {
+  const words = (v: unknown) => (v as { en?: string; uz: string } | null)?.en ?? (v as { uz: string } | null)?.uz ?? '';
+  const own: Partial<Record<FactTable, unknown[]>> = {
+    accreditations: [r.body], programs: [r.code], admission_requirements: [r.kind, r.kind === 'exam' ? r.test : '', r.kind === 'other' ? words(r.note) : r.kind === 'interview' && r.form === 'exam' ? 'exam' : ''], language_routes: [r.kind, r.test, r.language],
+    tuition_fees: [r.kind], scholarships: [words(r.name)], required_documents: [r.type, r.type === 'other' ? words(r.note) : ''],
+    country_visa_rules: [r.kind, [...((r.levels as string[] | null) ?? [])].sort().join(), r.kind === 'document' || r.kind === 'other' ? words(r.note) : ''],
+  };
+  return JSON.stringify([...(own[table] ?? []), r.term ?? '', r.citizenship ?? '']);
+}
+/** Everything a row says, without the words it quotes. */
+export const says = (table: FactTable, r: FactRow) => {
+  const at = columnsOf(table).indexOf('quote');
+  return JSON.stringify(toColumns(table, r).filter((_, n) => n !== at));
+};
+
 // --- draft files ---------------------------------------------------------------
 
 export interface Draft {

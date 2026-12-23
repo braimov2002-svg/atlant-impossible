@@ -11,6 +11,7 @@
   "submit": "portal",
   "about": { "en": "A private university in the Sasang district of Busan. Most majors are taught in Korean; in English, first-year bachelor's students are taken for two majors only.", "uz": "Busan (Pusan) shahrining Sasang tumanidagi xususiy universitet. Yo'nalishlarning ko'pi koreys tilida; ingliz tilida bakalavrning birinchi kursiga faqat ikki yo'nalishga qabul qilinadi.", "ru": "Частный университет в районе Сасан города Пусан. Большинство направлений на корейском; на английском на первый курс бакалавриата берут только на два направления." },
   "sources": {
+    "register": {"url": "https://www.korea.kr/common/download.do?fileId=198358744&tblKey=GMN", "title": "교육국제화역량 인증대학 및 유학생 유치‧관리 실태조사 결과: list of certified universities, 12 February 2026 (PDF), p. 9", "kind": "register", "language": "ko", "seen_at": "2026-12-24"},
     "guide": { "url": "https://uni.dongseo.ac.kr/iec/index.php?pCode=admission&mode=fdn&idx=799&num=1", "title": "2027 Spring Semester Guidelines for International Admission (Undergraduate, Graduate), version of 17 December 2026 (PDF)", "kind": "official", "language": "en", "seen_at": "2026-12-22" },
     "guide-ko": { "url": "https://uni.dongseo.ac.kr/iec/index.php?pCode=admission&mode=fdn&idx=798&num=1", "title": "2027학년도 1학기 외국인 모집요강 (the guide for spring 2027 in Korean, version of 17 December 2026; names the currency of the bank certificate and how papers are counted) (PDF)", "kind": "official", "language": "ko", "seen_at": "2026-12-22" },
     "statute": { "url": "https://uni.dongseo.ac.kr/graduategeneral/index.php?pCode=MN8000066&mode=fdn&idx=1292&num=1", "title": "대학원학칙 (rules of the graduate schools, version of 5 June 2026; length of studies in Article 15) (PDF)", "kind": "official", "language": "ko", "seen_at": "2026-12-22" },
@@ -26,7 +27,7 @@
     "institute-papers": { "url": "https://uni.dongseo.ac.kr/ikle/index.php?pCode=MN3000036", "title": "Institute of Korean Language Education: required papers and notes (제출서류 및 유의사항)", "kind": "official", "language": "ko", "seen_at": "2026-12-22" },
     "institute-fees": { "url": "https://uni.dongseo.ac.kr/ikle/index.php?pCode=MN3000039", "title": "Institute of Korean Language Education: tuition and scholarships (등록금 및 장학금)", "kind": "official", "language": "ko", "seen_at": "2026-12-22" }
   },
-  "accreditations": [],
+  "accreditations": [{"body": "Ministry of Education and Ministry of Justice of the Republic of Korea (IEQAS)", "source": "register", "quote": "인증대학 – 학위과정(181교) … 동서대학교", "note": {"en": "Certified by the two ministries to admit and look after international students in degree programmes. It is checked every year and can be withdrawn.", "uz": "Ikki vazirlik xorijiy talabalarni diplom dasturlariga qabul qilish va ular bilan ishlash uchun sertifikat bergan. U har yili tekshiriladi va bekor qilinishi mumkin.", "ru": "Сертифицирован двумя министерствами для приёма и сопровождения иностранных студентов на программах с дипломом. Проверяется ежегодно и может быть отозван."}}],
   "programs": [
     {
       "code": "language",

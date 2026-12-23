@@ -68,6 +68,7 @@ async function keepPage(res) {
   const had = (await box.keys()).map((r) => new URL(r.url).pathname);
   const html = await res.clone().text();
   const need = [...new Set(html.match(/\/(assets\/[^"]+|theme\.js)/g))];
+  if (!need.length) return; // not ours: the wifi of a school or a hotel wants something first
   const files = await Promise.all(need.filter((n) => !had.includes(n)).map(async (n) => [n, await fetch(n)]));
   if (files.some(([, f]) => !f.ok || isPage(f))) return; // the server is between two versions: next time
   const before = await (await box.match('/'))?.text();

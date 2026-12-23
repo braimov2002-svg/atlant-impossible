@@ -183,11 +183,12 @@ export default {
       await s.open(ENGLISH);
       return (await Promise.all(['.pg-answer', '#dates'].map((x) => s.page.locator(x).innerText()))).join('\n').replace(/\u00a0/g, ' ');
     };
-    for (const [days, words] of [[-1, /Open until [^\n]*tomorrow/], [0, /Open until [^\n]*today/]]) {
-      const said = await on(days);
-      t.check(words.test(said) && /You can apply now/.test(said), `${days}: ${said}`);
-    }
-    await s.press('Start an application');
+    const before = await on(-1);
+    t.check(/Open until [^\n]*tomorrow/.test(before) && /You can apply now/.test(before), `the day before: ${before}`);
+    // The hour it closes at stands only on the page of the university: that day it is a question, and one may apply all the same.
+    const last = await on(0);
+    t.check(!/You can apply now/.test(last) && /last day/i.test(last), `on the day: ${JSON.stringify(last)}`);
+    await s.press('Start an application anyway');
     await s.at(/^\/apps\/\d+$/);
     const { applications: [made] } = await s.api('GET', '/applications');
     t.check(made.program.code === 'bachelor-en' && made.term === round.term, `applied for ${made.program.code}, ${made.term}`);

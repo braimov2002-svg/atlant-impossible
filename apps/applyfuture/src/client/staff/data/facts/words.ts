@@ -177,6 +177,7 @@ export function makeWords(lang: Lang) {
         const on = marks((r.on ?? {}) as Record<string, number>);
         return on.length ? t('n_grade', { x: list(on, 'w_or') }) : t('n_grade_none');
       }
+      case 'ordinary': return need({ key: 'ordinary' });
       case 'years': return need({ key: 'years', need: n('min') });
       case 'foreign': return country ? need({ key: 'foreign', why: r.parents ? 'parents' : 'fine' }, country) : t(r.parents ? 'w_foreign_parents' : 'w_foreign');
       case 'funds': return need({ key: 'funds', need: n('amount'), currency: r.currency as Currency });

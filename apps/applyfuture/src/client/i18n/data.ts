@@ -32,6 +32,7 @@ export const data = dict({
   // their kinds, as names
   'k_admission_requirements.education': ["Ma'lumot", 'Образование', 'Education'],
   'k_admission_requirements.grade': ["O'rtacha baho", 'Средний балл', 'Average mark'],
+  'k_admission_requirements.ordinary': ['Faqat oddiy maktab', 'Только обычная школа', 'Ordinary schools only'],
   'k_admission_requirements.years': ["Maktabda o'qilgan yillar", 'Годы обучения в школе', 'Years of schooling'],
   'k_admission_requirements.foreign': ['Fuqarolik', 'Гражданство', 'Citizenship'],
   'k_admission_requirements.funds': ["Bankdagi pul", 'Деньги на счёте', 'Money in the bank'],

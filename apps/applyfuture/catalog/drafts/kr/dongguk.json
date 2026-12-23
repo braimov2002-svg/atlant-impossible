@@ -316,12 +316,18 @@
      "expected": true,
      "term": "2027-03",
      "note": {
-      "en": "A school that lasts less than 12 years is accepted where that is the system of the country. Exams taken instead of school, home schooling and online schools are not accepted.",
-      "uz": "Mamlakatda maktab 12 yildan kam bo'lsa ham, attestat qabul qilinadi. Maktab o'rniga topshirilgan imtihonlar, uyda o'qish va onlayn maktab qabul qilinmaydi.",
-      "ru": "Если в стране учатся в школе меньше 12 лет, аттестат всё равно принимают. Экзамены вместо школы, домашнее обучение и онлайн-школы не принимают."
+      "en": "A school that lasts less than 12 years is accepted where that is the system of the country.",
+      "uz": "Mamlakatda maktab 12 yildan kam bo'lsa ham, attestat qabul qilinadi.",
+      "ru": "Если в стране учатся в школе меньше 12 лет, аттестат всё равно принимают."
      },
      "source": "guide",
      "quote": "Graduates of regular high school or expected to graduate by February 2027 … with an education system … that extends less than 12 years are recognized as having the equivalent academic background"
+    },
+    {
+     "kind": "ordinary",
+     "term": "2027-03",
+     "source": "guide",
+     "quote": "Academic credentials obtained through domestic or international School Qualification exams, homeschooling, cyber (online) education, or lifelong education are not accepted as academic ability."
     },
     {
      "kind": "foreign",
@@ -785,12 +791,18 @@
      "expected": true,
      "term": "2027-03",
      "note": {
-      "en": "A school that lasts less than 12 years is accepted where that is the system of the country. Exams taken instead of school, home schooling and online schools are not accepted.",
-      "uz": "Mamlakatda maktab 12 yildan kam bo'lsa ham, attestat qabul qilinadi. Maktab o'rniga topshirilgan imtihonlar, uyda o'qish va onlayn maktab qabul qilinmaydi.",
-      "ru": "Если в стране учатся в школе меньше 12 лет, аттестат всё равно принимают. Экзамены вместо школы, домашнее обучение и онлайн-школы не принимают."
+      "en": "A school that lasts less than 12 years is accepted where that is the system of the country.",
+      "uz": "Mamlakatda maktab 12 yildan kam bo'lsa ham, attestat qabul qilinadi.",
+      "ru": "Если в стране учатся в школе меньше 12 лет, аттестат всё равно принимают."
      },
      "source": "guide-1",
      "quote": "Graduates of regular high school or expected to graduate by February 2027 … with an education system … that extends less than 12 years are recognized as having the equivalent academic background"
+    },
+    {
+     "kind": "ordinary",
+     "term": "2027-03",
+     "source": "guide-1",
+     "quote": "Academic credentials obtained through domestic or international School Qualification exams, homeschooling, cyber (online) education, or lifelong education are not accepted as academic ability."
     },
     {
      "kind": "foreign",
@@ -821,9 +833,9 @@
      "kind": "other",
      "term": "2027-03",
      "note": {
-      "en": "A practical exam at the university in Seoul decides everything: three hours of drawing, painting or clay in fine arts, a scene given on the day and a song or dance of up to two minutes in theatre, an interview and a performance in Korean music.",
-      "uz": "Hammasini Seulda, universitetning o'zidagi amaliy imtihon hal qiladi: tasviriy san'atda uch soat rasm yoki loy bilan ish, teatrda o'sha kuni berilgan sahna va ikki daqiqagacha qo'shiq yoki raqs, koreys musiqasida suhbat va ijro.",
-      "ru": "Всё решает практический экзамен в самом университете в Сеуле: в изобразительном искусстве три часа рисунка, живописи или лепки, в театре заданная в этот день сцена и песня или танец до двух минут, в корейской музыке собеседование и исполнение."
+      "en": "A practical exam at the university in Seoul decides everything. In fine arts: three hours of drawing, painting or clay; in theatre: a scene given on the day and a song or dance of up to two minutes; in Korean music: an interview and a performance.",
+      "uz": "Hammasini Seulda, universitetning o'zidagi amaliy imtihon hal qiladi. Tasviriy san'atda: uch soat rasm yoki loy bilan ish; teatrda: o'sha kuni berilgan sahna va ikki daqiqagacha qo'shiq yoki raqs; koreys musiqasida: suhbat va ijro.",
+      "ru": "Всё решает практический экзамен в самом университете в Сеуле. В изобразительном искусстве: три часа рисунка, живописи или лепки; в театре: заданная в этот день сцена и песня или танец до двух минут; в корейской музыке: собеседование и исполнение."
      },
      "source": "guide-1",
      "quote": "Practical Test 2026.11.18.(Wed) … Recruitment … Practical Test(100%)"

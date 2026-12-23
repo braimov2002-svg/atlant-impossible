@@ -55,8 +55,8 @@ export interface Family {
   sponsor: '' | 'parents' | 'self' | 'other';
 }
 export interface School {
-  /** What they finished or attend; it matters where the ordinary school certificate is not enough. */
-  kind: '' | 'school' | 'lyceum' | 'college';
+  /** What they finished or attend; `extern`: by an exam for externs, at home or online. It matters where not every school counts. */
+  kind: '' | 'school' | 'lyceum' | 'college' | 'extern';
   name: string;
   city: string;
   end_year: number | null;
@@ -204,7 +204,7 @@ const cleanFamily = (r: Raw): Family => ({
   sponsor: oneOf(r.sponsor, ['', 'parents', 'self', 'other'] as const, ''),
 });
 const cleanSchool = (r: Raw): School => ({
-  kind: oneOf(r.kind, ['', 'school', 'lyceum', 'college'] as const, ''),
+  kind: oneOf(r.kind, ['', 'school', 'lyceum', 'college', 'extern'] as const, ''),
   name: txt(r.name, 160),
   city: txt(r.city, 80),
   end_year: int(r.end_year),

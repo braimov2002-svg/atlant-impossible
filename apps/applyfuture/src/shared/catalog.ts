@@ -61,6 +61,8 @@ interface Values {
   education: { need: 'school' | 'bachelor' | 'master'; rule?: 'foundation' | 'lyceum'; expected?: boolean };
   /** The lowest average, on each scale the page names it on. Empty: the page asks for none. */
   grade: { on: Partial<Record<Scale, number>> };
+  /** Only an ordinary school, lyceum or college counts: none finished by an exam for externs, at home or online. */
+  ordinary: object;
   /** Years of schooling behind them. */
   years: { min: number };
   /** Only for people who are not citizens of the country; `parents`: nor may either of their parents be. */

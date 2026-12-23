@@ -223,12 +223,12 @@
           "quote": "Applicants who have graduated or will graduate from high school by August 31, 2027."
         },
         {
-          "kind": "other",
+          "kind": "ordinary",
           "term": "2027-09",
           "note": {
-            "en": "Home schooling, online schools and the GED are not accepted. There is no age limit, and a year off after school does no harm.",
-            "uz": "Uyda o'qitish, onlayn maktab va GED qabul qilinmaydi. Yosh chegarasi yo'q, maktabdan keyin bir yil o'qimagan bo'lsangiz ham topshira olasiz.",
-            "ru": "Домашнее обучение, онлайн-школы и GED не принимают. Возраст не ограничен, перерыв после школы не мешает."
+            "en": "There is no age limit, and a year off after school does no harm.",
+            "uz": "Yosh chegarasi yo'q, maktabdan keyin bir yil o'qimagan bo'lsangiz ham topshira olasiz.",
+            "ru": "Возраст не ограничен, перерыв после школы не мешает."
           },
           "source": "faq-ug",
           "quote": "Is there an age limit? Can I apply after taking a gap year? … There's no specific age limit as long as the applicants meet the requirements … Homeschooling, Online schooling and GED are not accepted."
@@ -272,9 +272,9 @@
           "kind": "other",
           "term": "2027-09",
           "note": {
-            "en": "If you study at another university now, you must have left it by the time studies at KAIST begin, or the admission is revoked.",
-            "uz": "Hozir boshqa universitetda o'qiyotgan bo'lsangiz, KAISTda o'qish boshlanguncha u yerdan chiqqan bo'lishingiz shart, aks holda qabul bekor qilinadi.",
-            "ru": "Если вы сейчас учитесь в другом вузе, к началу учёбы в KAIST нужно оттуда отчислиться, иначе зачисление отменят."
+            "en": "You may not be enrolled at two universities. If you study elsewhere now, you must have left it by the time studies at KAIST begin, or the admission is revoked.",
+            "uz": "Ikki universitetda birga o'qib bo'lmaydi. Hozir boshqa universitetda o'qiyotgan bo'lsangiz, KAISTda o'qish boshlanguncha u yerdan chiqqan bo'lishingiz shart, aks holda qabul bekor qilinadi.",
+            "ru": "Учиться сразу в двух вузах нельзя. Если вы сейчас учитесь в другом вузе, к началу учёбы в KAIST нужно оттуда отчислиться, иначе зачисление отменят."
           },
           "source": "eligibility-ug",
           "quote": "By the time of your enrollment at KAIST, you must not be holding any degree-seeking status from other universities otherwise your admission shall be revoked."
@@ -1394,6 +1394,7 @@
         },
         {
           "kind": "other",
+          "mandatory": false,
           "term": "2027-09",
           "note": {
             "en": "KAIST warns that the way into this professional programme may differ from the ordinary one. Ask the business school before you apply: mychoi@kaist.ac.kr.",

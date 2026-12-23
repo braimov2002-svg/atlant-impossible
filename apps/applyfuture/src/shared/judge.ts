@@ -24,7 +24,7 @@ import { byPost, cefrOf, certEnds, certValid, closeOf, hasBachelor, inUsd, isOpe
 export type State = 'met' | 'way' | 'ask' | 'lack' | 'never';
 const RANK: Record<State, number> = { met: 0, way: 1, ask: 2, lack: 3, never: 4 };
 export type Group = 'a' | 'b' | 'c' | 'no';
-export type CheckKey = 'accreditation' | 'window' | 'papers' | 'education' | 'grade' | 'years' | 'language' | 'foreign' | 'funds' | 'age' | 'gap' | 'work' | 'exam' | 'other' | 'complete';
+export type CheckKey = 'accreditation' | 'window' | 'papers' | 'education' | 'ordinary' | 'grade' | 'years' | 'language' | 'foreign' | 'funds' | 'age' | 'gap' | 'work' | 'exam' | 'other' | 'complete';
 
 /** Why we do not rely on what the catalog says. */
 export type Doubt =
@@ -44,7 +44,7 @@ export type Why =
   // papers
   | 'to_prepare' | 'too_late'
   // education
-  | 'expected' | 'expected_no' | 'finish_first' | 'degree_first' | 'foundation' | 'lyceum'
+  | 'expected' | 'expected_no' | 'finish_first' | 'degree_first' | 'foundation' | 'lyceum' | 'extern'
   // numbers: average, years of school, money, age, years without studies, years of work
   | 'below' | 'near' | 'above'
   // language, one for each way
@@ -230,7 +230,7 @@ function education(program: Program, i: Intake | null, p: Profile, s: Setting): 
   if (rule === 'foundation') return p.uni ? out('ask', 'foundation') : out('lack', 'foundation');
   if (rule === 'lyceum') {
     if (!p.school.kind) return { ...base, state: 'ask', why: 'untold', question: 'education' };
-    if (p.school.kind === 'school') return out('lack', 'lyceum');
+    if (p.school.kind === 'school' || p.school.kind === 'extern') return out('lack', 'lyceum');
   }
   return p.school.finished ? good() : finishing(p.school.end_year);
 
@@ -403,6 +403,14 @@ function rest(program: Program, country: Country, i: Intake | null, p: Profile, 
       switch (row.kind) {
         case 'education': case 'interview': case 'contest': case 'women': return null;
         case 'grade': return grade(row, program, p, s);
+        case 'ordinary': {
+          if (!row.value) return vague('ordinary');
+          const { kind, finished } = p.school;
+          if (!kind) return untold('ordinary', row.proof, 'education');
+          const it = { key: 'ordinary' as const, proof: row.proof };
+          // Over is over; whoever is still at it can go to an ordinary school yet.
+          return settle(kind !== 'extern' ? { ...it, state: 'met', why: 'fine' } : { ...it, state: finished ? 'never' : 'lack', why: 'extern' }, row, s.today);
+        }
         case 'years': return row.value ? years(row, row.value.min) : vague('years');
         case 'funds': {
           if (!row.value) return vague('funds');
@@ -455,7 +463,7 @@ function rest(program: Program, country: Country, i: Intake | null, p: Profile, 
   }
 }
 
-const ORDER: CheckKey[] = ['foreign', 'education', 'years', 'grade', 'language', 'exam', 'funds', 'age', 'gap', 'work', 'other', 'papers', 'window', 'complete', 'accreditation'];
+const ORDER: CheckKey[] = ['foreign', 'education', 'ordinary', 'years', 'grade', 'language', 'exam', 'funds', 'age', 'gap', 'work', 'other', 'papers', 'window', 'complete', 'accreditation'];
 
 function groupOf(checks: Check[]): Group {
   const worst = Math.max(...checks.filter((c) => !c.soft).map((c) => RANK[c.state]));

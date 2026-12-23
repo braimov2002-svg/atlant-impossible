@@ -252,9 +252,9 @@
           "kind": "other",
           "citizenship": "UZ",
           "note": {
-            "en": "By a notice that came with the guide of 2026, people from Uzbekistan cannot simply apply on their own. Ask first whether you may apply and whether a partner organisation has to recommend you.",
-            "uz": "2026-yilgi qo'llanma bilan chiqqan e'longa ko'ra, O'zbekistondan yakka tartibda topshirib bo'lmaydi. Avval so'rang: topshirsangiz bo'ladimi va hamkor tashkilotning tavsiyasi kerakmi.",
-            "ru": "По объявлению, вышедшему с руководством 2026 года, из Узбекистана нельзя просто подать заявку самому. Сначала спросите, можно ли вам подавать и нужна ли рекомендация организации-партнёра."
+            "en": "From Uzbekistan you need the university's consent before you apply. By a notice that came with the guide of 2026 people cannot simply apply on their own: ask whether you may, and whether a partner organisation has to recommend you.",
+            "uz": "O'zbekistondan topshirish uchun avval universitetning roziligi kerak. 2026-yilgi qo'llanma bilan chiqqan e'longa ko'ra yakka tartibda topshirib bo'lmaydi: topshirsangiz bo'ladimi va hamkor tashkilotning tavsiyasi kerakmi, shuni so'rang.",
+            "ru": "Из Узбекистана до подачи нужно согласие университета. По объявлению, вышедшему с руководством 2026 года, просто подать самому нельзя: спросите, можно ли вам подавать и нужна ли рекомендация организации-партнёра."
           },
           "source": "lc-countries",
           "quote": "법무부장관 고시 21개국 … 우즈베키스탄 … 해당 국가 출신자는 지원 전 반드시 사전 상담 및 지원 가능 여부를 문의해 주시기 바랍니다. … 일부 국가는 지원이 제한되거나 협약 기관 추천을 통해서만 지원이 가능합니다. … OECD 국가 및 중화권 국적 지원자는 개인 지원이 가능합니다. … 그 외 개인 지원은 접수되지 않습니다. [English: 21 countries named by the Minister of Justice, Uzbekistan among them: applicants from there must ask before applying whether they may apply; for some countries applications are limited or possible only with the recommendation of a partner organisation. Citizens of OECD and Chinese-speaking countries may apply on their own; other individual applications are not accepted.]"
@@ -578,12 +578,18 @@
           "expected": true,
           "term": "2027-03",
           "note": {
-            "en": "Ten or eleven years of school are enough if the certificate lets you enter a university at home and you did all of them in one country. School finished by an equivalency exam, at home or online is not accepted.",
-            "uz": "Attestat o'z davlatingizda universitetga kirish huquqini bersa va hamma sinflar bitta davlatda o'qilgan bo'lsa, 10 yoki 11 yillik maktab yetarli. Ekvivalentlik imtihoni, uy ta'limi yoki onlayn maktab orqali olingan attestat qabul qilinmaydi.",
-            "ru": "Достаточно 10 или 11 лет школы, если аттестат даёт право поступать в вузы вашей страны и все классы пройдены в одной стране. Аттестат, полученный через экзамен на эквивалентность, на дому или онлайн, не принимают."
+            "en": "Ten or eleven years of school are enough if the certificate lets you enter a university at home and you did all of them in one country.",
+            "uz": "Attestat o'z davlatingizda universitetga kirish huquqini bersa va hamma sinflar bitta davlatda o'qilgan bo'lsa, 10 yoki 11 yillik maktab yetarli.",
+            "ru": "Достаточно 10 или 11 лет школы, если аттестат даёт право поступать в вузы вашей страны и все классы пройдены в одной стране."
           },
           "source": "ug",
           "quote": "Graduation (or expected graduation) from a regular high school, or recognition of an equivalent or higher … a 10- or 11-year school system may be exceptionally recognized if the applicant holds … an academic qualification that permits admission to a regular university in that country. … Academic qualifications obtained through domestic or overseas equivalency examinations, homeschooling, cyber learning"
+        },
+        {
+          "kind": "ordinary",
+          "term": "2027-03",
+          "source": "ug",
+          "quote": "Academic qualifications obtained through domestic or overseas equivalency examinations, homeschooling, cyber learning, correspondence education, or lifelong education programs are not recognized for elementary, middle, or high school education."
         },
         {
           "kind": "foreign",
@@ -1109,12 +1115,18 @@
           "expected": true,
           "term": "2027-03",
           "note": {
-            "en": "Ten or eleven years of school are enough if the certificate lets you enter a university at home and you did all of them in one country. School finished by an equivalency exam, at home or online is not accepted.",
-            "uz": "Attestat o'z davlatingizda universitetga kirish huquqini bersa va hamma sinflar bitta davlatda o'qilgan bo'lsa, 10 yoki 11 yillik maktab yetarli. Ekvivalentlik imtihoni, uy ta'limi yoki onlayn maktab orqali olingan attestat qabul qilinmaydi.",
-            "ru": "Достаточно 10 или 11 лет школы, если аттестат даёт право поступать в вузы вашей страны и все классы пройдены в одной стране. Аттестат, полученный через экзамен на эквивалентность, на дому или онлайн, не принимают."
+            "en": "Ten or eleven years of school are enough if the certificate lets you enter a university at home and you did all of them in one country.",
+            "uz": "Attestat o'z davlatingizda universitetga kirish huquqini bersa va hamma sinflar bitta davlatda o'qilgan bo'lsa, 10 yoki 11 yillik maktab yetarli.",
+            "ru": "Достаточно 10 или 11 лет школы, если аттестат даёт право поступать в вузы вашей страны и все классы пройдены в одной стране."
           },
           "source": "ug",
           "quote": "Graduation (or expected graduation) from a regular high school, or recognition of an equivalent or higher … a 10- or 11-year school system may be exceptionally recognized if the applicant holds … an academic qualification that permits admission to a regular university in that country. … Academic qualifications obtained through domestic or overseas equivalency examinations, homeschooling, cyber learning"
+        },
+        {
+          "kind": "ordinary",
+          "term": "2027-03",
+          "source": "ug",
+          "quote": "Academic qualifications obtained through domestic or overseas equivalency examinations, homeschooling, cyber learning, correspondence education, or lifelong education programs are not recognized for elementary, middle, or high school education."
         },
         {
           "kind": "foreign",
@@ -1639,12 +1651,18 @@
           "expected": true,
           "term": "2027-03",
           "note": {
-            "en": "Ten or eleven years of school are enough if the certificate lets you enter a university at home and you did all of them in one country. School finished by an equivalency exam, at home or online is not accepted.",
-            "uz": "Attestat o'z davlatingizda universitetga kirish huquqini bersa va hamma sinflar bitta davlatda o'qilgan bo'lsa, 10 yoki 11 yillik maktab yetarli. Ekvivalentlik imtihoni, uy ta'limi yoki onlayn maktab orqali olingan attestat qabul qilinmaydi.",
-            "ru": "Достаточно 10 или 11 лет школы, если аттестат даёт право поступать в вузы вашей страны и все классы пройдены в одной стране. Аттестат, полученный через экзамен на эквивалентность, на дому или онлайн, не принимают."
+            "en": "Ten or eleven years of school are enough if the certificate lets you enter a university at home and you did all of them in one country.",
+            "uz": "Attestat o'z davlatingizda universitetga kirish huquqini bersa va hamma sinflar bitta davlatda o'qilgan bo'lsa, 10 yoki 11 yillik maktab yetarli.",
+            "ru": "Достаточно 10 или 11 лет школы, если аттестат даёт право поступать в вузы вашей страны и все классы пройдены в одной стране."
           },
           "source": "ug",
           "quote": "Graduation (or expected graduation) from a regular high school, or recognition of an equivalent or higher … a 10- or 11-year school system may be exceptionally recognized if the applicant holds … an academic qualification that permits admission to a regular university in that country. … Academic qualifications obtained through domestic or overseas equivalency examinations, homeschooling, cyber learning"
+        },
+        {
+          "kind": "ordinary",
+          "term": "2027-03",
+          "source": "ug",
+          "quote": "Academic qualifications obtained through domestic or overseas equivalency examinations, homeschooling, cyber learning, correspondence education, or lifelong education programs are not recognized for elementary, middle, or high school education."
         },
         {
           "kind": "foreign",
@@ -2149,9 +2167,9 @@
           "source": "vn-notice",
           "quote": "베트남 국적 지원자 위주로 상담이 이루어질 예정 … 상담운영일시: 2026년 12월 23일(수) ~ 2027년 1월 6일(수) 13시-16시 … 주말 및 공휴일 미운영 … 상담문의: 02-760-8098 … 서류제출마감: 2027년 1월 6일(수) 17시 마감 … 상상관 1010호 … 제출 서류가 완벽하다면 반드시 상담하실 필요는 없습니다 [English: the talks are held mainly for applicants with Vietnamese citizenship; 23 December 2026 to 6 January 2027, 13:00 to 16:00, not on weekends and holidays; questions: 02-760-8098; papers by 6 January 2027, 17:00, Sangsang-gwan room 1010; if the papers are complete, a talk is not necessary]",
           "note": {
-            "en": "For people from Vietnam the graduate school holds talks from 23 December to 6 January, on working days from 13:00 to 16:00 Korean time (11:00 to 14:00 in Vietnam): +82-2-760-8098. If your papers are complete, no talk is needed; if you bring them yourself, take them to room 1010 of Sangsang-gwan by 17:00 on 6 January.",
-            "uz": "Vyetnamdan topshirayotganlar bilan magistratura bo'limi 23-dekabrdan 6-yanvargacha, ish kunlari Koreya vaqti bilan 13:00 dan 16:00 gacha (Vyetnamda 11:00–14:00) suhbatlashadi: +82-2-760-8098. Hujjatlaringiz to'liq bo'lsa, suhbat shart emas; ularni o'zingiz olib borsangiz, 6-yanvar soat 17:00 gacha Sangsang-gwan binosining 1010-xonasiga topshiring.",
-            "ru": "С поступающими из Вьетнама отдел магистратуры беседует с 23 декабря по 6 января, по рабочим дням с 13:00 до 16:00 по корейскому времени (с 11:00 до 14:00 во Вьетнаме): +82-2-760-8098. Если документы в полном порядке, беседа не нужна; если приносите их сами, сдайте их до 17:00 6 января в кабинет 1010 корпуса Sangsang-gwan."
+            "en": "People from Vietnam are invited to a talk before they hand in their papers. From 23 December to 6 January, on working days from 13:00 to 16:00 Korean time (11:00 to 14:00 in Vietnam): +82-2-760-8098. If your papers are complete, no talk is needed; if you bring them yourself, take them to room 1010 of Sangsang-gwan by 17:00 on 6 January.",
+            "uz": "Vyetnamdan topshirayotganlar hujjat topshirishdan oldin suhbatga chaqiriladi. 23-dekabrdan 6-yanvargacha, ish kunlari Koreya vaqti bilan 13:00 dan 16:00 gacha (Vyetnamda 11:00–14:00): +82-2-760-8098. Hujjatlaringiz to'liq bo'lsa, suhbat shart emas; ularni o'zingiz olib borsangiz, 6-yanvar soat 17:00 gacha Sangsang-gwan binosining 1010-xonasiga topshiring.",
+            "ru": "Поступающих из Вьетнама зовут на беседу до подачи документов. С 23 декабря по 6 января, по рабочим дням с 13:00 до 16:00 по корейскому времени (с 11:00 до 14:00 во Вьетнаме): +82-2-760-8098. Если документы в полном порядке, беседа не нужна; если приносите их сами, сдайте их до 17:00 6 января в кабинет 1010 корпуса Sangsang-gwan."
           }
         },
         {
@@ -2173,9 +2191,9 @@
           "source": "grad",
           "quote": "Short-term stay (B, C series) and D-3/E-9/E-10/G-1 holders are generally restricted from … changing to D-2; ask the Immigration Office about exceptional changes … Immigration Contact Center: 1345",
           "note": {
-            "en": "If you already live in Korea: a D-3, E-9, E-10 or G-1 visa, or one for a short stay (B, C), can as a rule not be changed to a student visa there. Ask the immigration office before you apply, telephone 1345.",
-            "uz": "Agar hozir Koreyada yashayotgan bo'lsangiz: D-3, E-9, E-10, G-1 va qisqa muddatli (B, C) vizalar odatda u yerda talaba vizasiga almashtirilmaydi. Topshirishdan oldin migratsiya idorasidan so'rang, telefon 1345.",
-            "ru": "Если вы уже живёте в Корее: визы D-3, E-9, E-10, G-1 и краткосрочные (B, C) там, как правило, не меняют на студенческую. До подачи спросите в миграционной службе, телефон 1345."
+            "en": "If you already live in Korea, not every visa can be changed to a student visa there. As a rule this cannot be done with D-3, E-9, E-10 and G-1 or with a visa for a short stay (B, C). Ask the immigration office before you apply, telephone 1345.",
+            "uz": "Hozir Koreyada yashayotgan bo'lsangiz, har qanday viza u yerda talaba vizasiga almashtirilmaydi. D-3, E-9, E-10, G-1 va qisqa muddatli (B, C) vizalar odatda almashtirilmaydi. Topshirishdan oldin migratsiya idorasidan so'rang, telefon 1345.",
+            "ru": "Если вы уже живёте в Корее, не всякую визу можно там сменить на студенческую. Как правило, нельзя сменить D-3, E-9, E-10, G-1 и краткосрочные (B, C). До подачи спросите в миграционной службе, телефон 1345."
           }
         }
       ],
@@ -2683,9 +2701,9 @@
           "source": "vn-notice",
           "quote": "베트남 국적 지원자 위주로 상담이 이루어질 예정 … 상담운영일시: 2026년 12월 23일(수) ~ 2027년 1월 6일(수) 13시-16시 … 주말 및 공휴일 미운영 … 상담문의: 02-760-8098 … 서류제출마감: 2027년 1월 6일(수) 17시 마감 … 상상관 1010호 … 제출 서류가 완벽하다면 반드시 상담하실 필요는 없습니다 [English: the talks are held mainly for applicants with Vietnamese citizenship; 23 December 2026 to 6 January 2027, 13:00 to 16:00, not on weekends and holidays; questions: 02-760-8098; papers by 6 January 2027, 17:00, Sangsang-gwan room 1010; if the papers are complete, a talk is not necessary]",
           "note": {
-            "en": "For people from Vietnam the graduate school holds talks from 23 December to 6 January, on working days from 13:00 to 16:00 Korean time (11:00 to 14:00 in Vietnam): +82-2-760-8098. If your papers are complete, no talk is needed; if you bring them yourself, take them to room 1010 of Sangsang-gwan by 17:00 on 6 January.",
-            "uz": "Vyetnamdan topshirayotganlar bilan magistratura bo'limi 23-dekabrdan 6-yanvargacha, ish kunlari Koreya vaqti bilan 13:00 dan 16:00 gacha (Vyetnamda 11:00–14:00) suhbatlashadi: +82-2-760-8098. Hujjatlaringiz to'liq bo'lsa, suhbat shart emas; ularni o'zingiz olib borsangiz, 6-yanvar soat 17:00 gacha Sangsang-gwan binosining 1010-xonasiga topshiring.",
-            "ru": "С поступающими из Вьетнама отдел магистратуры беседует с 23 декабря по 6 января, по рабочим дням с 13:00 до 16:00 по корейскому времени (с 11:00 до 14:00 во Вьетнаме): +82-2-760-8098. Если документы в полном порядке, беседа не нужна; если приносите их сами, сдайте их до 17:00 6 января в кабинет 1010 корпуса Sangsang-gwan."
+            "en": "People from Vietnam are invited to a talk before they hand in their papers. From 23 December to 6 January, on working days from 13:00 to 16:00 Korean time (11:00 to 14:00 in Vietnam): +82-2-760-8098. If your papers are complete, no talk is needed; if you bring them yourself, take them to room 1010 of Sangsang-gwan by 17:00 on 6 January.",
+            "uz": "Vyetnamdan topshirayotganlar hujjat topshirishdan oldin suhbatga chaqiriladi. 23-dekabrdan 6-yanvargacha, ish kunlari Koreya vaqti bilan 13:00 dan 16:00 gacha (Vyetnamda 11:00–14:00): +82-2-760-8098. Hujjatlaringiz to'liq bo'lsa, suhbat shart emas; ularni o'zingiz olib borsangiz, 6-yanvar soat 17:00 gacha Sangsang-gwan binosining 1010-xonasiga topshiring.",
+            "ru": "Поступающих из Вьетнама зовут на беседу до подачи документов. С 23 декабря по 6 января, по рабочим дням с 13:00 до 16:00 по корейскому времени (с 11:00 до 14:00 во Вьетнаме): +82-2-760-8098. Если документы в полном порядке, беседа не нужна; если приносите их сами, сдайте их до 17:00 6 января в кабинет 1010 корпуса Sangsang-gwan."
           }
         },
         {
@@ -2707,9 +2725,9 @@
           "source": "grad",
           "quote": "Short-term stay (B, C series) and D-3/E-9/E-10/G-1 holders are generally restricted from … changing to D-2; ask the Immigration Office about exceptional changes … Immigration Contact Center: 1345",
           "note": {
-            "en": "If you already live in Korea: a D-3, E-9, E-10 or G-1 visa, or one for a short stay (B, C), can as a rule not be changed to a student visa there. Ask the immigration office before you apply, telephone 1345.",
-            "uz": "Agar hozir Koreyada yashayotgan bo'lsangiz: D-3, E-9, E-10, G-1 va qisqa muddatli (B, C) vizalar odatda u yerda talaba vizasiga almashtirilmaydi. Topshirishdan oldin migratsiya idorasidan so'rang, telefon 1345.",
-            "ru": "Если вы уже живёте в Корее: визы D-3, E-9, E-10, G-1 и краткосрочные (B, C) там, как правило, не меняют на студенческую. До подачи спросите в миграционной службе, телефон 1345."
+            "en": "If you already live in Korea, not every visa can be changed to a student visa there. As a rule this cannot be done with D-3, E-9, E-10 and G-1 or with a visa for a short stay (B, C). Ask the immigration office before you apply, telephone 1345.",
+            "uz": "Hozir Koreyada yashayotgan bo'lsangiz, har qanday viza u yerda talaba vizasiga almashtirilmaydi. D-3, E-9, E-10, G-1 va qisqa muddatli (B, C) vizalar odatda almashtirilmaydi. Topshirishdan oldin migratsiya idorasidan so'rang, telefon 1345.",
+            "ru": "Если вы уже живёте в Корее, не всякую визу можно там сменить на студенческую. Как правило, нельзя сменить D-3, E-9, E-10, G-1 и краткосрочные (B, C). До подачи спросите в миграционной службе, телефон 1345."
           }
         }
       ],
@@ -3175,9 +3193,9 @@
           "source": "vn-notice",
           "quote": "베트남 국적 지원자 위주로 상담이 이루어질 예정 … 상담운영일시: 2026년 12월 23일(수) ~ 2027년 1월 6일(수) 13시-16시 … 주말 및 공휴일 미운영 … 상담문의: 02-760-8098 … 서류제출마감: 2027년 1월 6일(수) 17시 마감 … 상상관 1010호 … 제출 서류가 완벽하다면 반드시 상담하실 필요는 없습니다 [English: the talks are held mainly for applicants with Vietnamese citizenship; 23 December 2026 to 6 January 2027, 13:00 to 16:00, not on weekends and holidays; questions: 02-760-8098; papers by 6 January 2027, 17:00, Sangsang-gwan room 1010; if the papers are complete, a talk is not necessary]",
           "note": {
-            "en": "For people from Vietnam the graduate school holds talks from 23 December to 6 January, on working days from 13:00 to 16:00 Korean time (11:00 to 14:00 in Vietnam): +82-2-760-8098. If your papers are complete, no talk is needed; if you bring them yourself, take them to room 1010 of Sangsang-gwan by 17:00 on 6 January.",
-            "uz": "Vyetnamdan topshirayotganlar bilan magistratura bo'limi 23-dekabrdan 6-yanvargacha, ish kunlari Koreya vaqti bilan 13:00 dan 16:00 gacha (Vyetnamda 11:00–14:00) suhbatlashadi: +82-2-760-8098. Hujjatlaringiz to'liq bo'lsa, suhbat shart emas; ularni o'zingiz olib borsangiz, 6-yanvar soat 17:00 gacha Sangsang-gwan binosining 1010-xonasiga topshiring.",
-            "ru": "С поступающими из Вьетнама отдел магистратуры беседует с 23 декабря по 6 января, по рабочим дням с 13:00 до 16:00 по корейскому времени (с 11:00 до 14:00 во Вьетнаме): +82-2-760-8098. Если документы в полном порядке, беседа не нужна; если приносите их сами, сдайте их до 17:00 6 января в кабинет 1010 корпуса Sangsang-gwan."
+            "en": "People from Vietnam are invited to a talk before they hand in their papers. From 23 December to 6 January, on working days from 13:00 to 16:00 Korean time (11:00 to 14:00 in Vietnam): +82-2-760-8098. If your papers are complete, no talk is needed; if you bring them yourself, take them to room 1010 of Sangsang-gwan by 17:00 on 6 January.",
+            "uz": "Vyetnamdan topshirayotganlar hujjat topshirishdan oldin suhbatga chaqiriladi. 23-dekabrdan 6-yanvargacha, ish kunlari Koreya vaqti bilan 13:00 dan 16:00 gacha (Vyetnamda 11:00–14:00): +82-2-760-8098. Hujjatlaringiz to'liq bo'lsa, suhbat shart emas; ularni o'zingiz olib borsangiz, 6-yanvar soat 17:00 gacha Sangsang-gwan binosining 1010-xonasiga topshiring.",
+            "ru": "Поступающих из Вьетнама зовут на беседу до подачи документов. С 23 декабря по 6 января, по рабочим дням с 13:00 до 16:00 по корейскому времени (с 11:00 до 14:00 во Вьетнаме): +82-2-760-8098. Если документы в полном порядке, беседа не нужна; если приносите их сами, сдайте их до 17:00 6 января в кабинет 1010 корпуса Sangsang-gwan."
           }
         },
         {
@@ -3199,9 +3217,9 @@
           "source": "grad",
           "quote": "Short-term stay (B, C series) and D-3/E-9/E-10/G-1 holders are generally restricted from … changing to D-2; ask the Immigration Office about exceptional changes … Immigration Contact Center: 1345",
           "note": {
-            "en": "If you already live in Korea: a D-3, E-9, E-10 or G-1 visa, or one for a short stay (B, C), can as a rule not be changed to a student visa there. Ask the immigration office before you apply, telephone 1345.",
-            "uz": "Agar hozir Koreyada yashayotgan bo'lsangiz: D-3, E-9, E-10, G-1 va qisqa muddatli (B, C) vizalar odatda u yerda talaba vizasiga almashtirilmaydi. Topshirishdan oldin migratsiya idorasidan so'rang, telefon 1345.",
-            "ru": "Если вы уже живёте в Корее: визы D-3, E-9, E-10, G-1 и краткосрочные (B, C) там, как правило, не меняют на студенческую. До подачи спросите в миграционной службе, телефон 1345."
+            "en": "If you already live in Korea, not every visa can be changed to a student visa there. As a rule this cannot be done with D-3, E-9, E-10 and G-1 or with a visa for a short stay (B, C). Ask the immigration office before you apply, telephone 1345.",
+            "uz": "Hozir Koreyada yashayotgan bo'lsangiz, har qanday viza u yerda talaba vizasiga almashtirilmaydi. D-3, E-9, E-10, G-1 va qisqa muddatli (B, C) vizalar odatda almashtirilmaydi. Topshirishdan oldin migratsiya idorasidan so'rang, telefon 1345.",
+            "ru": "Если вы уже живёте в Корее, не всякую визу можно там сменить на студенческую. Как правило, нельзя сменить D-3, E-9, E-10, G-1 и краткосрочные (B, C). До подачи спросите в миграционной службе, телефон 1345."
           }
         }
       ],
@@ -3655,9 +3673,9 @@
           "source": "grad",
           "quote": "Short-term stay (B, C series) and D-3/E-9/E-10/G-1 holders are generally restricted from … changing to D-2; ask the Immigration Office about exceptional changes … Immigration Contact Center: 1345",
           "note": {
-            "en": "If you already live in Korea: a D-3, E-9, E-10 or G-1 visa, or one for a short stay (B, C), can as a rule not be changed to a student visa there. Ask the immigration office before you apply, telephone 1345.",
-            "uz": "Agar hozir Koreyada yashayotgan bo'lsangiz: D-3, E-9, E-10, G-1 va qisqa muddatli (B, C) vizalar odatda u yerda talaba vizasiga almashtirilmaydi. Topshirishdan oldin migratsiya idorasidan so'rang, telefon 1345.",
-            "ru": "Если вы уже живёте в Корее: визы D-3, E-9, E-10, G-1 и краткосрочные (B, C) там, как правило, не меняют на студенческую. До подачи спросите в миграционной службе, телефон 1345."
+            "en": "If you already live in Korea, not every visa can be changed to a student visa there. As a rule this cannot be done with D-3, E-9, E-10 and G-1 or with a visa for a short stay (B, C). Ask the immigration office before you apply, telephone 1345.",
+            "uz": "Hozir Koreyada yashayotgan bo'lsangiz, har qanday viza u yerda talaba vizasiga almashtirilmaydi. D-3, E-9, E-10, G-1 va qisqa muddatli (B, C) vizalar odatda almashtirilmaydi. Topshirishdan oldin migratsiya idorasidan so'rang, telefon 1345.",
+            "ru": "Если вы уже живёте в Корее, не всякую визу можно там сменить на студенческую. Как правило, нельзя сменить D-3, E-9, E-10, G-1 и краткосрочные (B, C). До подачи спросите в миграционной службе, телефон 1345."
           }
         }
       ],
@@ -4092,9 +4110,9 @@
           "source": "grad",
           "quote": "Short-term stay (B, C series) and D-3/E-9/E-10/G-1 holders are generally restricted from … changing to D-2; ask the Immigration Office about exceptional changes … Immigration Contact Center: 1345",
           "note": {
-            "en": "If you already live in Korea: a D-3, E-9, E-10 or G-1 visa, or one for a short stay (B, C), can as a rule not be changed to a student visa there. Ask the immigration office before you apply, telephone 1345.",
-            "uz": "Agar hozir Koreyada yashayotgan bo'lsangiz: D-3, E-9, E-10, G-1 va qisqa muddatli (B, C) vizalar odatda u yerda talaba vizasiga almashtirilmaydi. Topshirishdan oldin migratsiya idorasidan so'rang, telefon 1345.",
-            "ru": "Если вы уже живёте в Корее: визы D-3, E-9, E-10, G-1 и краткосрочные (B, C) там, как правило, не меняют на студенческую. До подачи спросите в миграционной службе, телефон 1345."
+            "en": "If you already live in Korea, not every visa can be changed to a student visa there. As a rule this cannot be done with D-3, E-9, E-10 and G-1 or with a visa for a short stay (B, C). Ask the immigration office before you apply, telephone 1345.",
+            "uz": "Hozir Koreyada yashayotgan bo'lsangiz, har qanday viza u yerda talaba vizasiga almashtirilmaydi. D-3, E-9, E-10, G-1 va qisqa muddatli (B, C) vizalar odatda almashtirilmaydi. Topshirishdan oldin migratsiya idorasidan so'rang, telefon 1345.",
+            "ru": "Если вы уже живёте в Корее, не всякую визу можно там сменить на студенческую. Как правило, нельзя сменить D-3, E-9, E-10, G-1 и краткосрочные (B, C). До подачи спросите в миграционной службе, телефон 1345."
           }
         }
       ],
@@ -4501,9 +4519,9 @@
           "source": "grad",
           "quote": "Short-term stay (B, C series) and D-3/E-9/E-10/G-1 holders are generally restricted from … changing to D-2; ask the Immigration Office about exceptional changes … Immigration Contact Center: 1345",
           "note": {
-            "en": "If you already live in Korea: a D-3, E-9, E-10 or G-1 visa, or one for a short stay (B, C), can as a rule not be changed to a student visa there. Ask the immigration office before you apply, telephone 1345.",
-            "uz": "Agar hozir Koreyada yashayotgan bo'lsangiz: D-3, E-9, E-10, G-1 va qisqa muddatli (B, C) vizalar odatda u yerda talaba vizasiga almashtirilmaydi. Topshirishdan oldin migratsiya idorasidan so'rang, telefon 1345.",
-            "ru": "Если вы уже живёте в Корее: визы D-3, E-9, E-10, G-1 и краткосрочные (B, C) там, как правило, не меняют на студенческую. До подачи спросите в миграционной службе, телефон 1345."
+            "en": "If you already live in Korea, not every visa can be changed to a student visa there. As a rule this cannot be done with D-3, E-9, E-10 and G-1 or with a visa for a short stay (B, C). Ask the immigration office before you apply, telephone 1345.",
+            "uz": "Hozir Koreyada yashayotgan bo'lsangiz, har qanday viza u yerda talaba vizasiga almashtirilmaydi. D-3, E-9, E-10, G-1 va qisqa muddatli (B, C) vizalar odatda almashtirilmaydi. Topshirishdan oldin migratsiya idorasidan so'rang, telefon 1345.",
+            "ru": "Если вы уже живёте в Корее, не всякую визу можно там сменить на студенческую. Как правило, нельзя сменить D-3, E-9, E-10, G-1 и краткосрочные (B, C). До подачи спросите в миграционной службе, телефон 1345."
           }
         }
       ],
@@ -5015,9 +5033,9 @@
           "source": "vn-notice",
           "quote": "베트남 국적 지원자 위주로 상담이 이루어질 예정 … 상담운영일시: 2026년 12월 23일(수) ~ 2027년 1월 6일(수) 13시-16시 … 주말 및 공휴일 미운영 … 상담문의: 02-760-8098 … 서류제출마감: 2027년 1월 6일(수) 17시 마감 … 상상관 1010호 … 제출 서류가 완벽하다면 반드시 상담하실 필요는 없습니다 [English: the talks are held mainly for applicants with Vietnamese citizenship; 23 December 2026 to 6 January 2027, 13:00 to 16:00, not on weekends and holidays; questions: 02-760-8098; papers by 6 January 2027, 17:00, Sangsang-gwan room 1010; if the papers are complete, a talk is not necessary]",
           "note": {
-            "en": "For people from Vietnam the graduate school holds talks from 23 December to 6 January, on working days from 13:00 to 16:00 Korean time (11:00 to 14:00 in Vietnam): +82-2-760-8098. If your papers are complete, no talk is needed; if you bring them yourself, take them to room 1010 of Sangsang-gwan by 17:00 on 6 January.",
-            "uz": "Vyetnamdan topshirayotganlar bilan magistratura bo'limi 23-dekabrdan 6-yanvargacha, ish kunlari Koreya vaqti bilan 13:00 dan 16:00 gacha (Vyetnamda 11:00–14:00) suhbatlashadi: +82-2-760-8098. Hujjatlaringiz to'liq bo'lsa, suhbat shart emas; ularni o'zingiz olib borsangiz, 6-yanvar soat 17:00 gacha Sangsang-gwan binosining 1010-xonasiga topshiring.",
-            "ru": "С поступающими из Вьетнама отдел магистратуры беседует с 23 декабря по 6 января, по рабочим дням с 13:00 до 16:00 по корейскому времени (с 11:00 до 14:00 во Вьетнаме): +82-2-760-8098. Если документы в полном порядке, беседа не нужна; если приносите их сами, сдайте их до 17:00 6 января в кабинет 1010 корпуса Sangsang-gwan."
+            "en": "People from Vietnam are invited to a talk before they hand in their papers. From 23 December to 6 January, on working days from 13:00 to 16:00 Korean time (11:00 to 14:00 in Vietnam): +82-2-760-8098. If your papers are complete, no talk is needed; if you bring them yourself, take them to room 1010 of Sangsang-gwan by 17:00 on 6 January.",
+            "uz": "Vyetnamdan topshirayotganlar hujjat topshirishdan oldin suhbatga chaqiriladi. 23-dekabrdan 6-yanvargacha, ish kunlari Koreya vaqti bilan 13:00 dan 16:00 gacha (Vyetnamda 11:00–14:00): +82-2-760-8098. Hujjatlaringiz to'liq bo'lsa, suhbat shart emas; ularni o'zingiz olib borsangiz, 6-yanvar soat 17:00 gacha Sangsang-gwan binosining 1010-xonasiga topshiring.",
+            "ru": "Поступающих из Вьетнама зовут на беседу до подачи документов. С 23 декабря по 6 января, по рабочим дням с 13:00 до 16:00 по корейскому времени (с 11:00 до 14:00 во Вьетнаме): +82-2-760-8098. Если документы в полном порядке, беседа не нужна; если приносите их сами, сдайте их до 17:00 6 января в кабинет 1010 корпуса Sangsang-gwan."
           }
         },
         {
@@ -5039,9 +5057,9 @@
           "source": "grad",
           "quote": "Short-term stay (B, C series) and D-3/E-9/E-10/G-1 holders are generally restricted from … changing to D-2; ask the Immigration Office about exceptional changes … Immigration Contact Center: 1345",
           "note": {
-            "en": "If you already live in Korea: a D-3, E-9, E-10 or G-1 visa, or one for a short stay (B, C), can as a rule not be changed to a student visa there. Ask the immigration office before you apply, telephone 1345.",
-            "uz": "Agar hozir Koreyada yashayotgan bo'lsangiz: D-3, E-9, E-10, G-1 va qisqa muddatli (B, C) vizalar odatda u yerda talaba vizasiga almashtirilmaydi. Topshirishdan oldin migratsiya idorasidan so'rang, telefon 1345.",
-            "ru": "Если вы уже живёте в Корее: визы D-3, E-9, E-10, G-1 и краткосрочные (B, C) там, как правило, не меняют на студенческую. До подачи спросите в миграционной службе, телефон 1345."
+            "en": "If you already live in Korea, not every visa can be changed to a student visa there. As a rule this cannot be done with D-3, E-9, E-10 and G-1 or with a visa for a short stay (B, C). Ask the immigration office before you apply, telephone 1345.",
+            "uz": "Hozir Koreyada yashayotgan bo'lsangiz, har qanday viza u yerda talaba vizasiga almashtirilmaydi. D-3, E-9, E-10, G-1 va qisqa muddatli (B, C) vizalar odatda almashtirilmaydi. Topshirishdan oldin migratsiya idorasidan so'rang, telefon 1345.",
+            "ru": "Если вы уже живёте в Корее, не всякую визу можно там сменить на студенческую. Как правило, нельзя сменить D-3, E-9, E-10, G-1 и краткосрочные (B, C). До подачи спросите в миграционной службе, телефон 1345."
           }
         }
       ],

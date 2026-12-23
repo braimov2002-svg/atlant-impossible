@@ -299,12 +299,18 @@
           "expected": true,
           "term": "2027-03",
           "note": {
-            "en": "A certificate gained by an equivalency exam, home schooling or online school is not accepted. After one year at a university you can also apply for the second year, after two years for the third.",
-            "uz": "Ekvivalentlik imtihoni, uy ta'limi yoki onlayn maktab orqali olingan attestat qabul qilinmaydi. Universitetda bir yil o'qiganlar 2-kursga, ikki yil o'qiganlar 3-kursga ham topshirishi mumkin.",
-            "ru": "Аттестат, полученный через экзамен на эквивалентность, домашнее обучение или онлайн-школу, не принимают. После года в вузе можно подать и на второй курс, после двух лет – на третий."
+            "en": "After one year at a university you can also apply for the second year, after two years for the third.",
+            "uz": "Universitetda bir yil o'qiganlar 2-kursga, ikki yil o'qiganlar 3-kursga ham topshirishi mumkin.",
+            "ru": "После года в вузе можно подать и на второй курс, после двух лет – на третий."
           },
           "source": "ug",
           "quote": "Completed (or will be completed prior to Admission) primary and secondary school either in or outside Korea"
+        },
+        {
+          "kind": "ordinary",
+          "term": "2027-03",
+          "source": "ug",
+          "quote": "If the final education credential of a Freshman applicant is from a GED program, domestic or international school qualification exam, home-schooling, cyber learning, language institute programs, etc., it will not be recognized as regular education."
         },
         {
           "kind": "foreign",
@@ -846,12 +852,18 @@
           "expected": true,
           "term": "2027-03",
           "note": {
-            "en": "A certificate gained by an equivalency exam, home schooling or online school is not accepted. After one year at a university you can also apply for the second year, after two years for the third.",
-            "uz": "Ekvivalentlik imtihoni, uy ta'limi yoki onlayn maktab orqali olingan attestat qabul qilinmaydi. Universitetda bir yil o'qiganlar 2-kursga, ikki yil o'qiganlar 3-kursga ham topshirishi mumkin.",
-            "ru": "Аттестат, полученный через экзамен на эквивалентность, домашнее обучение или онлайн-школу, не принимают. После года в вузе можно подать и на второй курс, после двух лет – на третий."
+            "en": "After one year at a university you can also apply for the second year, after two years for the third.",
+            "uz": "Universitetda bir yil o'qiganlar 2-kursga, ikki yil o'qiganlar 3-kursga ham topshirishi mumkin.",
+            "ru": "После года в вузе можно подать и на второй курс, после двух лет – на третий."
           },
           "source": "ug",
           "quote": "Completed (or will be completed prior to Admission) primary and secondary school either in or outside Korea"
+        },
+        {
+          "kind": "ordinary",
+          "term": "2027-03",
+          "source": "ug",
+          "quote": "If the final education credential of a Freshman applicant is from a GED program, domestic or international school qualification exam, home-schooling, cyber learning, language institute programs, etc., it will not be recognized as regular education."
         },
         {
           "kind": "foreign",

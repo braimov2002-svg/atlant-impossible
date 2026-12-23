@@ -11,6 +11,11 @@ export const papers = dict({
   send_by_about: ["Arizani bizga taxminan {day}gacha yuboring, aniq kun hali e'lon qilinmagan.", 'Отправьте нам заявку примерно до {day}, точный срок ещё не объявлен.', 'Send us the application by around {day}; the exact day has not been announced yet.'],
   send_was_day: ['Arizani yuborish muddati {day} edi, shoshiling.', 'Срок отправки заявки был {day}, поторопитесь.', 'The application was due on {day}, so please hurry.'],
   send_was_about: ['Arizani yuborish muddati taxminan {day} edi, shoshiling.', 'Срок отправки заявки был примерно {day}, поторопитесь.', 'The application was due around {day}, so please hurry.'],
+  send_tight: [
+    "Oxirgi kungacha tekshirib ulgurmasligimiz mumkin. Arizani bugunoq yuboring yoki bizni kutmay, o'zingiz topshiring.",
+    'Мы можем не успеть проверить заявку до последнего дня. Отправьте её сегодня же или подайте сами, не дожидаясь нас.',
+    'We may not have time to check the application before the last day. Send it today, or submit it yourself without waiting for us.',
+  ],
   send_no_day: ['Yuborish muddati hali aniqlanmagan.', 'Срок отправки пока не определён.', 'The day to send it is not determined yet.'],
   send_again: ['Arizani bizga imkon qadar tez qayta yuboring.', 'Отправьте нам заявку снова как можно скорее.', 'Send us the application again as soon as you can.'],
   send_done: ['Ariza allaqachon yuborilgan, shuning uchun kechiktirmang.', 'Заявка уже отправлена, поэтому не откладывайте.', 'The application has already been sent, so please do not put this off.'],

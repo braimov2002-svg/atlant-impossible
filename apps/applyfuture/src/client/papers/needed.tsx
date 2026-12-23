@@ -3,13 +3,14 @@ import { daysBetween } from '../../shared/dates';
 import { senderOf, type Sender } from '../../shared/status';
 import type { AppRow, Needed } from '../../shared/types';
 import { useFmt, useT } from '../context';
+import { own } from '../i18n/own';
 import { papers } from '../i18n/papers';
 import { Link, useRoute } from '../router';
 import { small } from '../say';
 import { DOC_ICON, DocState, OthersSend, useDocName, useExams } from '../ui/docs';
 import { Btn, Fold, Icon, Row, Rows, Section } from '../ui/kit';
 import { Tile } from '../ui/tile';
-import { isBroken, isMust, isRush, isUnsent, isWanted, keyOf, lineOf, soonest, split, type Plan, type Stop } from './plan';
+import { isBroken, isMust, isRush, isTight, isUnsent, isWanted, keyOf, lineOf, soonest, split, type Plan, type Stop } from './plan';
 
 interface Acts {
   apps: AppRow[];
@@ -39,11 +40,13 @@ const unisOf = (list: Needed['for']) => [...new Map(list.map((x) => [x.from.univ
 /** Our own last day for an application: «8-yanvargacha», «taxminan …» while the university has not announced its day, «imkon qadar tez» once it has been sent. */
 export function useDue(apps: AppRow[], today: string) {
   const t = useT(papers);
+  const o = useT(own);
   const f = useFmt();
   /** `send`: as a sentence that asks for it. */
   return ({ id, send_by: on }: { id: number; send_by: string | null }, send?: boolean) => {
     const a = apps.find((x) => x.id === id);
     if (a && isRush(a)) return t(!send ? 'soon' : isUnsent(a) ? 'send_again' : 'send_done');
+    if (a && isTight(a, today)) return send ? t('send_tight') : small(o(a.close_sure ? 'd_close' : 'd_close_about', { day: f.day(a.close_on) }));
     const key = on ? (`${on < today ? 'was' : 'by'}_${a?.close_sure ? 'day' : 'about'}` as const) : 'no_day';
     return t(`${send ? 'send_' : ''}${key}`, { day: f.day(on) });
   };
@@ -106,7 +109,7 @@ function useStop({ apps, today }: Pick<Acts, 'apps' | 'today'>, all: Stop[]) {
     const a = apps.find((x) => x.id === s.id);
     const twin = all.some((x) => x !== s && x.university.id === s.university.id);
     const rush = !!a && isRush(a);
-    const by = !rush && s.send_by;
+    const by = !rush && (a && isTight(a, today) ? a.close_on : s.send_by);
     return {
       which: a && twin && `${f.text(a.program.name)}, ${f.term(a.term)}`,
       when: <>{cap(due(s))}{by && by >= today && <>, <span className="nowrap">{f.until(by)}</span></>}</>,

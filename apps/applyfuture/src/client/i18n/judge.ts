@@ -150,6 +150,11 @@ export const judge = dict({
   h_after_course: ['Kursdan keyingi qabulga topshiriladi', 'Подают в следующий набор, после курса', 'For a later intake, after the course'],
   h_to_prepare: ['Tayyorlash kerak: {list}', 'Нужно подготовить: {list}', 'Still to prepare: {list}'],
   h_too_late: ["{day}gacha vaqt kam qoldi. Tayyor emas: {list}", 'До {day} осталось мало времени. Не готово: {list}', 'Little time is left until {day}. Not ready: {list}'],
+  h_too_late_post: [
+    "Hujjatlarning asli universitetga {day}gacha yetib borishi kerak, vaqt kam qoldi. Tayyor emas: {list}",
+    'Оригиналы документов должны прийти в университет до {day}, времени осталось мало. Не готово: {list}',
+    'The original documents have to reach the university by {day}, and little time is left. Not ready: {list}',
+  ],
   h_expected: ["{year}-yilda tugatiladi, tugatmay turib topshirish mumkin", 'Окончание в {year} году, подавать можно заранее', 'Finishing in {year}, and applying before that is allowed'],
   h_expected_ask: ['{year}-yilda tugatiladi (tugatmay turib topshirish mumkinligi sahifada yozilmagan)', 'Окончание в {year} году (можно ли подать раньше, на странице не сказано)', 'Finishing in {year} (the page does not say whether applying before that is allowed)'],
   h_expected_no: ["{year}-yilda tugatiladi, ariza faqat diplom bilan qabul qilinadi", 'Окончание в {year} году, заявку принимают только с дипломом', 'Finishing in {year}, but applications are taken only with the diploma'],

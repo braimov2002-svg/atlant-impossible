@@ -142,7 +142,7 @@ export function makeSay(lang: Lang) {
       case 'rolling': case 'closes_unknown': case 'no_dates': case 'after_course': return t(`h_${c.why}`);
       case 'closed': return day ? t('h_closed', { day }) : t('h_closed_no_day');
       case 'to_prepare': return t('h_to_prepare', { list: papers(c.docs) });
-      case 'too_late': return t('h_too_late', { day, list: papers(c.docs) });
+      case 'too_late': return t(c.post ? 'h_too_late_post' : 'h_too_late', { day, list: papers(c.docs) });
       case 'expected': return t(c.state === 'ask' ? 'h_expected_ask' : 'h_expected', { year });
       case 'expected_no': case 'finish_first': return t(`h_${c.why}`, { year });
       case 'degree_first': case 'lyceum': return c.course ? t('h_year') : t(`h_${c.why}`);

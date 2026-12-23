@@ -155,9 +155,9 @@ export default {
 
   'a day the university has not announced is called an estimate': async (t) => {
     const s = await t.student({ profile: true });
-    await t.application(s);
+    await t.application(s, { by: 'student' });
     let sure = false;
-    const by = moved('2027-02-05');
+    let by = moved('2027-02-05');
     const said = `${+by.slice(8)}.${['yanvar', 'fevral', 'mart', 'aprel', 'may', 'iyun', 'iyul', 'avgust', 'sentabr', 'oktabr', 'noyabr', 'dekabr'][by.slice(5, 7) - 1]}gacha`;
     await s.page.route(/\/api\/applications(\/needed)?$/, async (r) => {
       const response = await r.fetch();
@@ -171,6 +171,12 @@ export default {
     await s.open('/docs');
     await s.sees(new RegExp(`Arizani bizga ${said} yuboring\\.`));
     await s.seesNot(/taxminan/i);
+    // Our own day has passed: whoever submits it themselves is told the day of the university, as in the application.
+    by = '2026-01-10';
+    await s.open('/docs');
+    await s.sees(/tekshirib ulgurmasligimiz mumkin\. Arizani bugunoq yuboring yoki bizni kutmay, o‘zingiz topshiring\./);
+    await s.sees(/^Universitet \d+.\S+gacha qabul qiladi/);
+    await s.seesNot(/muddati .* edi/);
   },
 
   'with many applications each one is on the page, two to one university can be told apart': async (t) => {

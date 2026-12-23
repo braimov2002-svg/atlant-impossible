@@ -387,6 +387,8 @@ dialog.sheet::backdrop { background: var(--veil); }
 }
 .toasts { position: fixed; z-index: 60; left: 50%; bottom: calc(var(--bar) + 16px + env(safe-area-inset-bottom)); translate: -50% 0; display: grid; gap: 8px; width: min(440px, calc(100vw - 32px)); pointer-events: none; }
 dialog.sheet > .toasts { top: calc(12px + env(safe-area-inset-top)); bottom: auto; /* the foot of the sheet has its buttons */ }
+/* Some pages have a bar with buttons at their foot as well: what we say stands above it. */
+@media (max-width: 1199.98px) { html:has(.pg-dock, .of-dock.on, .dk-judge:not(form)) :not(dialog) > .toasts { bottom: calc(var(--bar) + 92px + env(safe-area-inset-bottom)); } }
 .toast { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 4px 16px; border-radius: 12px; background: var(--ink); color: var(--paper); font-weight: 600; box-shadow: var(--lift); pointer-events: auto; animation: rise 0.2s ease-out; }
 .toast > span { padding: 9px 0; }
 .toast button { margin-left: auto; min-height: 48px; padding: 0 6px; font-weight: 700; text-decoration: underline; }

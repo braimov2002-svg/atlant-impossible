@@ -592,6 +592,22 @@ export default {
     }
   },
 
+  'what went wrong is said above the button at the foot of a phone, not over it': async (t) => {
+    if (!t.phone) return;
+    const s = await t.student({ profile: true, lang: 'en' });
+    await s.open(ENGLISH);
+    await s.page.locator('.pg-dock .btn').first().waitFor();
+    await s.ctx.setOffline(true);
+    await s.page.locator('.rs-star').first().click();
+    const said = s.page.locator('.toast').filter({ hasText: 'No connection' });
+    await said.waitFor();
+    // It rises into its place.
+    await said.evaluate((e) => Promise.all(e.getAnimations().map((a) => a.finished)));
+    const [message, foot] = [await said.boundingBox(), await s.page.locator('.pg-dock').boundingBox()];
+    t.check(message.y + message.height <= foot.y, `the message ends at ${message.y + message.height}, the bar begins at ${foot.y}`);
+    await s.ctx.setOffline(false);
+  },
+
   'on a phone each part says in one line what is in it, opens by a press and stays open in the next programme': async (t) => {
     if (!t.phone) return;
     const g = await t.guest('en');

@@ -1,4 +1,5 @@
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
+import { mailHtml } from '../src/server/mail';
 import { flushMail, noticeStmt, staffFor } from '../src/server/notices';
 import { pushEndpoint, wake } from '../src/server/push';
 import { toBase64Url } from '../src/server/crypto';
@@ -153,6 +154,46 @@ describe('mail', () => {
     expect(await flushMail(env, 'https://x')).toBe(2);
     expect(sent).toEqual(['full1@example.com', 'full2@example.com', 'full3@example.com']);
     vi.restoreAllMocks();
+  });
+
+  it('a service that does not know us any more is asked for one mail only, and the others lose nothing', async () => {
+    let asked = 0;
+    vi.stubGlobal('fetch', async () => (asked++, Response.json({ statusCode: 401, name: 'validation_error', message: 'API key is invalid' }, { status: 401 })));
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    const three = [await addUser({ email: 'key1@example.com' }), await addUser({ email: 'key2@example.com' }), await addUser({ email: 'key3@example.com' })];
+    for (const to of three) await noticeStmt(env.DB, { to, kind: 'message', params: { name: 'A', text: 'B' }, link: '/messages' }).run();
+    await flushMail(env, 'https://x');
+    expect(asked).toBe(1);
+    expect(await many('SELECT mail, mail_tries AS tries FROM notifications WHERE user_id IN (?, ?, ?) ORDER BY id', ...three)).toEqual([{ mail: 1, tries: 1 }, { mail: 1, tries: 0 }, { mail: 1, tries: 0 }]);
+    await env.DB.prepare('DELETE FROM notifications WHERE user_id IN (?, ?, ?)').bind(...three).run();
+    vi.restoreAllMocks();
+  });
+
+  it('a service that takes only a few a second is given that second', async () => {
+    let asked = 0;
+    const sent: string[] = [];
+    vi.stubGlobal('fetch', async (_url: string, init: RequestInit) => {
+      if (asked++ % 2 === 1) return Response.json({ statusCode: 429, name: 'rate_limit_exceeded', message: 'Too many requests. You can only make 2 requests per second.' }, { status: 429, headers: { 'retry-after': '0' } });
+      sent.push(JSON.parse(String(init.body)).to[0]);
+      return Response.json({ id: '1' });
+    });
+    const two = [await addUser({ email: 'quick1@example.com' }), await addUser({ email: 'quick2@example.com' })];
+    for (const to of two) await noticeStmt(env.DB, { to, kind: 'message', params: { name: 'A', text: 'B' }, link: '/messages' }).run();
+    expect(await flushMail(env, 'https://x')).toBe(2);
+    expect(sent).toEqual(['quick1@example.com', 'quick2@example.com']);
+    expect(asked).toBe(3);
+    vi.restoreAllMocks();
+  });
+
+  it('looks like the app: its name, its blue, a button one can hit with a thumb', () => {
+    const html = mailHtml({ to: 'a@example.com', subject: 'Sejong & co: a place is offered', lines: ['Answer by 5 January.', ''], button: { label: 'Open in the app', url: 'https://apply.example/apps/1?a=1&b=2' }, lang: 'en' });
+    expect(html).toContain('>ApplyFuture<');
+    expect(html).toContain('background:#1d4ed8');
+    expect(html).toContain('href="https://apply.example/apps/1?a=1&#38;b=2"');
+    // What a phone shows under the subject is the news, not the subject once more.
+    expect(html.indexOf('Answer by 5 January.')).toBeLessThan(html.indexOf('>ApplyFuture<'));
+    // The colours of the time before.
+    expect(html).not.toMatch(/#1b2e8c|#2db7b0|#eff6f6|#121c4a|#5a6488/i);
   });
 
   it('what strangers make our staff hear of does not take the mails of the students', async () => {

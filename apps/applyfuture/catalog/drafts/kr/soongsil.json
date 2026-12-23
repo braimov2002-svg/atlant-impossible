@@ -164,12 +164,18 @@
           "expected": true,
           "term": "2027-03",
           "note": {
-            "en": "A certificate gained by an exam for externs (like the GED), home schooling or an online school is not accepted. After a year or more at a university, or after a junior college (전문대학, higher education), you may also transfer, except into Architecture, Electronic Engineering and AI Software.",
-            "uz": "Eksternat imtihoni (masalan GED) bilan olingan attestat, uyda yoki onlayn maktabda o'qish qabul qilinmaydi. Universitetda kamida bir yil o'qigan yoki junior college (전문대학, oliy ta'lim bosqichi) bitirganlar o'qishini ko'chirishi ham mumkin, faqat Architecture, Electronic Engineering va AI Software yo'nalishlariga emas.",
-            "ru": "Аттестат, полученный экстерном (например, GED), домашнее и онлайн-обучение не принимают. После года и более в вузе или после junior college (전문대학, ступень высшего образования) можно и перевестись, но не на Architecture, Electronic Engineering и AI Software."
+            "en": "After a year or more at a university, or after a junior college (전문대학, higher education), you may also transfer, except into Architecture, Electronic Engineering and AI Software.",
+            "uz": "Universitetda kamida bir yil o'qigan yoki junior college (전문대학, oliy ta'lim bosqichi) bitirganlar o'qishini ko'chirishi ham mumkin, faqat Architecture, Electronic Engineering va AI Software yo'nalishlariga emas.",
+            "ru": "После года и более в вузе или после junior college (전문대학, ступень высшего образования) можно и перевестись, но не на Architecture, Electronic Engineering и AI Software."
           },
           "source": "guide-ko",
           "quote": "평생교육과정 등의 학력으로는 지원이 불가함 … 국내외 검정고시(미국, 캐나다의 GED, 중국의 자학고시 등)를 통해 취득한 학력으로는 지원이 불가함 … 국내·외에서 대한민국 초, 중, 고, 전(全) 교육에 상응하는 교육과정을 전부 이수한 외국인 … 사이버학습의 학력은 인정하지 않음 … 고등학교 졸업(예정)증명서 … 국내·외 전문대학 졸업(예정)자 … 해외 소재 정규대학(학사학위과정)에서 1학년 이상을 이수하고 … 신입학만 모집 [English: education gained by home schooling, life-long learning and the like does not entitle to apply … nor does one gained by an equivalency exam (GED, Chinese self-study exam …) … foreigners who have completed all schooling that corresponds to primary, middle and high school in Korea … online schooling is not recognised … certificate of (expected) graduation from high school … (transfer) graduates of a junior college in or outside Korea … or who have completed the first year or more at a regular university abroad … (some departments) new students only]"
+        },
+        {
+          "kind": "ordinary",
+          "term": "2027-03",
+          "source": "guide-ko",
+          "quote": "평생교육과정 등의 학력으로는 지원이 불가함 … 국내외 검정고시(미국, 캐나다의 GED, 중국의 자학고시 등)를 통해 취득한 학력으로는 지원이 불가함 … 사이버학습의 학력은 인정하지 않음 [English: education gained by home schooling, life-long learning and the like does not entitle to apply … nor does one gained by an equivalency exam (GED, Chinese self-study exam …) … education gained by online learning is not recognised]"
         },
         {
           "kind": "foreign",
@@ -649,12 +655,18 @@
           "expected": true,
           "term": "2027-03",
           "note": {
-            "en": "A certificate gained by an exam for externs (like the GED), home schooling or an online school is not accepted. Nobody can transfer into Film Arts from another university.",
-            "uz": "Eksternat imtihoni (masalan GED) bilan olingan attestat, uyda yoki onlayn maktabda o'qish qabul qilinmaydi. Film Arts yo'nalishiga boshqa universitetdan o'qishni ko'chirib bo'lmaydi.",
-            "ru": "Аттестат, полученный экстерном (например, GED), домашнее и онлайн-обучение не принимают. Перевестись на Film Arts из другого вуза нельзя."
+            "en": "Nobody can transfer into Film Arts from another university.",
+            "uz": "Film Arts yo'nalishiga boshqa universitetdan o'qishni ko'chirib bo'lmaydi.",
+            "ru": "Перевестись на Film Arts из другого вуза нельзя."
           },
           "source": "guide-ko",
           "quote": "평생교육과정 등의 학력으로는 지원이 불가함 … 국내외 검정고시(미국, 캐나다의 GED, 중국의 자학고시 등)를 통해 취득한 학력으로는 지원이 불가함 … 국내·외에서 대한민국 초, 중, 고, 전(全) 교육에 상응하는 교육과정을 전부 이수한 외국인 … 사이버학습의 학력은 인정하지 않음 … 고등학교 졸업(예정)증명서 … 신입학만 모집 [English: education gained by home schooling, life-long learning and the like does not entitle to apply … nor does one gained by an equivalency exam (GED, Chinese self-study exam …) … foreigners who have completed all schooling that corresponds to primary, middle and high school in Korea … online schooling is not recognised … certificate of (expected) graduation from high school … (Film Arts) new students only]"
+        },
+        {
+          "kind": "ordinary",
+          "term": "2027-03",
+          "source": "guide-ko",
+          "quote": "평생교육과정 등의 학력으로는 지원이 불가함 … 국내외 검정고시(미국, 캐나다의 GED, 중국의 자학고시 등)를 통해 취득한 학력으로는 지원이 불가함 … 사이버학습의 학력은 인정하지 않음 [English: education gained by home schooling, life-long learning and the like does not entitle to apply … nor does one gained by an equivalency exam (GED, Chinese self-study exam …) … education gained by online learning is not recognised]"
         },
         {
           "kind": "foreign",

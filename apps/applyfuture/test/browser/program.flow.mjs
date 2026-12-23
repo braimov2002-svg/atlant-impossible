@@ -322,8 +322,7 @@ export default {
     t.check((await letter(s)) === 'A', `both suit, and the verdict is ${await letter(s)}`);
 
     // It is kept with the account, and may be taken back.
-    await s.page.waitForLoadState('networkidle');
-    t.check(Object.values((await s.api('GET', '/profile')).profile.extra.conditions).join() === 'true,true', 'the answers should be on the server');
+    await t.until(async () => Object.values((await s.api('GET', '/profile')).profile.extra.conditions).join() === 'true,true', 'the answers should be on the server');
     await s.page.reload();
     await s.ready();
     t.check((await letter(s)) === 'A', `after a reload the verdict is ${await letter(s)}`);
@@ -332,6 +331,34 @@ export default {
     await s.sees('Does not suit, by the answer given');
     await s.sees(/whether it makes exceptions/);
     t.check((await letter(s)) === 'C', `one does not suit, and the verdict is ${await letter(s)}`);
+  },
+
+  'where only an ordinary school counts, an extern is told so, and everybody else is asked nothing': async (t) => {
+    const s = await t.student({ profile: true, lang: 'en' });
+    const place = programOf((await t.catalog(s)).universities.find((u) => u.slug === 'demo-hangang'), ENGLISH);
+    const RULE = 'Ordinary schools only: not as an extern, at home or online';
+    const finished = (kind) => s.api('PATCH', '/profile', { school: { kind } });
+    await s.api('PATCH', '/profile', { extra: { citizenship: 'UZ', parents: 'same', ready: [...new Set(place.docs.map((d) => d.type))] } });
+    await alter(s, (u) => {
+      const p = programOf(u, ENGLISH);
+      p.needs = [...p.needs, { kind: 'ordinary', value: {}, proof: p.checked }];
+    });
+    await s.open(ENGLISH);
+    await s.sees(RULE);
+    t.check((await letter(s)) === 'A', `after a school like others the verdict is ${await letter(s)}`);
+
+    await finished('extern');
+    await s.page.reload();
+    await s.ready();
+    await s.sees('As an extern, at home or online');
+    await s.sees(/whether it makes exceptions/);
+    t.check(!['A', 'B'].includes(await letter(s)), `after an exam for externs the verdict is ${await letter(s)}`);
+
+    // Nobody has said: the question stands where the rule is.
+    await finished('');
+    await s.page.reload();
+    await s.ready();
+    t.check((await letter(s)) === 'C', `nobody has said, and the verdict is ${await letter(s)}`);
   },
 
   'the papers a student has uploaded are ticked off, in the list and in the verdict': async (t) => {

@@ -59,7 +59,7 @@ function requirement(x: Stored, proof: Proof): Requirement {
   const { need, rule, expected, on, min, max, parents, amount, currency, years, test } = r as Record<string, never>;
   const values: { [K in RequirementKind]: object } = {
     education: drop({ need, rule }), grade: { on: on ?? {} }, years: { min }, foreign: drop({ parents }), funds: { amount, currency }, age: drop({ min, max }), gap: { max }, work: { years }, exam: { test, min },
-    interview: {}, contest: {}, women: {}, other: {},
+    ordinary: {}, interview: {}, contest: {}, women: {}, other: {},
   };
   const value = kind === 'education' && typeof expected === 'boolean' ? { ...values.education, expected } : values[kind];
   return { kind, value: isTold(x) ? value : null, proof, ...term(r), ...seenNote(x), ...(x.state !== 'draft' && r.mandatory === false ? { soft: true } : {}) } as Requirement;

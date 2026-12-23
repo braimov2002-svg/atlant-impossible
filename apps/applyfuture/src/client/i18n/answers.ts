@@ -81,6 +81,7 @@ export const answers = dict({
   k_school: ['Maktab', 'Школа', 'School'],
   k_lyceum: ['Akademik litsey', 'Академический лицей', 'Academic lyceum'],
   k_college: ['Kollej yoki texnikum', 'Колледж или техникум', 'Vocational college'],
+  k_extern: ['Eksternat, uyda yoki onlayn', 'Экстернат, дома или онлайн', 'As an extern, at home or online'],
   k_bachelor: ['Universitet, bakalavriat', 'Университет, бакалавриат', "University, bachelor's"],
   k_master: ['Universitet, magistratura', 'Университет, магистратура', "University, master's"],
   q_finished: ["O'qishni tugatganmisiz?", 'Вы уже окончили учёбу?', 'Have you finished there?'],

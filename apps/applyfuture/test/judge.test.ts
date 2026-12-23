@@ -275,6 +275,24 @@ describe('school, marks, money and the rest', () => {
     expect(at(rule('lyceum'), school({ kind: 'lyceum' }))).toEqual(['a', 'met', 'fine']);
     expect(at(rule('lyceum'), school({ kind: '' }))).toEqual(['c', 'ask', 'untold']);
   });
+  it('an ordinary school: not as an extern, at home or online', () => {
+    const ordinary = { kind: 'ordinary' as const, value: {} };
+    for (const kind of ['school', 'lyceum', 'college']) expect(at(ordinary, school({ kind }))).toEqual(['a', 'met', 'fine']);
+    // It cannot be made up for once school is over; before that one can still change to an ordinary one.
+    expect(at(ordinary, school({ kind: 'extern' }))).toEqual(['no', 'never', 'extern']);
+    expect(at(ordinary, school({ kind: 'extern', finished: false, end_year: 2027 }), { intakes: [{ ...NOW, term: '2027-09', start: null, result: null }] })).toEqual(['c', 'lack', 'extern']);
+    // Nobody is taken for something they have not said.
+    expect(at(ordinary, school({ kind: '' }))).toEqual(['c', 'ask', 'untold']);
+    expect(at(ordinary, school({ kind: 'extern', finished: null }))).toEqual(['c', 'lack', 'extern']);
+    // Whoever has been to a university had a school before it.
+    const uni = { uni: { name: 'U', degree: 'bachelor', end_year: 2025, finished: true, grade: 80, scale: '100' } };
+    expect(at(ordinary, { ...school({ kind: 'extern' }), ...uni })).toEqual(['no', 'never', 'extern']);
+    expect(at(ordinary, { ...school({ kind: '' }), ...uni })).toEqual(['c', 'ask', 'untold']);
+    expect(at({ ...ordinary, value: null }, school({ kind: 'school' }))).toEqual(['c', 'ask', 'doubt']);
+    // Where a lyceum is wanted, an extern has none; where nothing is said, it is a school like others.
+    expect(at({ kind: 'education', value: { need: 'school', rule: 'lyceum' } }, school({ kind: 'extern' }))).toEqual(['c', 'lack', 'lyceum']);
+    expect(at({ kind: 'education', value: { need: 'school' } }, school({ kind: 'extern' }))).toEqual(['a', 'met', 'fine']);
+  });
   it('the average: on the same scale a miss is a miss, between two a near one is a question', () => {
     const on = (o: object) => ({ kind: 'grade' as const, value: { on: o } });
     expect(at(on({ '5': 4.5 }))).toEqual(['a', 'met', 'fine']);
@@ -392,8 +410,8 @@ describe('group a against a second opinion', () => {
   };
   const aNeed = (): Requirement => {
     const p = proof();
-    const kind = pick(['grade', 'years', 'funds', 'age', 'gap', 'work', 'foreign', 'other'] as const);
-    const value = p.state === 'unknown' ? null : { grade: { on: pick([{}, { '5': pick([3.5, 4, 4.5]) }, { '100': pick([60, 75, 90]) }]) }, years: { min: pick([11, 12]) }, funds: { amount: pick([5000, 20000]), currency: 'USD' }, age: { min: 17, max: pick([18, 30]) }, gap: { max: pick([1, 3]) }, work: { years: 1 }, foreign: { parents: maybe(0.5) }, other: {} }[kind];
+    const kind = pick(['grade', 'years', 'funds', 'age', 'gap', 'work', 'foreign', 'ordinary', 'other'] as const);
+    const value = p.state === 'unknown' ? null : { grade: { on: pick([{}, { '5': pick([3.5, 4, 4.5]) }, { '100': pick([60, 75, 90]) }]) }, years: { min: pick([11, 12]) }, funds: { amount: pick([5000, 20000]), currency: 'USD' }, age: { min: 17, max: pick([18, 30]) }, gap: { max: pick([1, 3]) }, work: { years: 1 }, foreign: { parents: maybe(0.5) }, ordinary: {}, other: {} }[kind];
     return { kind, value, proof: p, ...(maybe(0.15) ? { soft: true } : {}) } as Requirement;
   };
   const aProgram = (): Program => program({
@@ -409,7 +427,7 @@ describe('group a against a second opinion', () => {
   });
   const aPerson = (): Profile => cleanProfile({
     person: { birth_date: pick(['2008-04-12', '1995-01-01', '']) },
-    school: { kind: pick(['school', 'lyceum', '']), end_year: pick([2026, 2024, 2027, null]), years: pick([11, null]), finished: pick([true, true, false, null]), grade: pick([3.6, 4, 4.5, null]), scale: '5' },
+    school: { kind: pick(['school', 'school', 'lyceum', 'extern', '']), end_year: pick([2026, 2024, 2027, null]), years: pick([11, null]), finished: pick([true, true, false, null]), grade: pick([3.6, 4, 4.5, null]), scale: '5' },
     certs: maybe(0.7) ? [{ test: pick(['ielts', 'toefl', 'topik']), score: 0, date: pick(['2026-10-10', '2025-01-05', '2024-06-01', '']), sections: maybe(0.5) ? { writing: pick([5, 6]) } : {} }].map((c) => ({ ...c, score: c.test === 'ielts' ? pick([5, 5.5, 6.5]) : c.test === 'toefl' ? pick([60, 90]) : pick([2, 3, 5]) })) : [],
     no_certs: maybe(0.5),
     extra: {
@@ -471,6 +489,7 @@ describe('group a against a second opinion', () => {
         if (min5 !== undefined || min100 !== undefined) bad('average', g === null || (min5 !== undefined ? g < min5 : Math.min(((g - 1) / 4) * 100, g * 20) < min100! - 1e-9));
       }
       if (n.kind === 'years') bad('years of school', (who.school.years ?? (x.citizenship === 'UZ' && who.school.kind === 'school' ? 11 : 0)) < n.value.min);
+      if (n.kind === 'ordinary') bad('no ordinary school', !['school', 'lyceum', 'college'].includes(who.school.kind));
       if (n.kind === 'funds') bad('money', x.savings === null || x.savings < n.value.amount);
       if (n.kind === 'age') {
         const born = who.person.birth_date;

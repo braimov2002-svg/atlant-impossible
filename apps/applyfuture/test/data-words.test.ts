@@ -43,6 +43,7 @@ const FULL: [FactTable, Raw][] = [
   ['scholarships', { name: T('New student'), covers: 'part' }],
   ['required_documents', { type: 'school_diploma', required: false, apostille: 'after', translate: ['en', 'ko'], original: 'yes', later: true, direct: true }],
   ...(['funds', 'language', 'interview', 'document', 'fee', 'work', 'other'].map((kind) => ['country_visa_rules', { kind, levels: ['bachelor', 'master'], amount: 10_000_000, currency: 'KRW', note: T('For a year') }]) as [FactTable, Raw][]),
+  ['admission_requirements', { kind: 'ordinary' }],
 ];
 const scoped = (table: FactTable, raw: Raw): Raw => ({ ...raw, note: raw.note ?? T('Closes at 18:00 there'), quote: 'As the page has it', ...(spec(table).term ? { term: '2027-03' } : {}), ...(spec(table).citizenship ? { citizenship: 'UZ' } : {}) });
 const BROKEN = /undefined|null|NaN|\{|\}|\[object|, ,|\s,|: *$|^[^\p{L}\d]*$/u;

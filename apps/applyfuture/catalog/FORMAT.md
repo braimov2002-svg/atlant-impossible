@@ -81,6 +81,7 @@ page looked at again after a month. Rounds that are over are left out.
 | --- | --- |
 | `education` | `need`: `school`, `bachelor` or `master`; `expected: true` those who finish before studies begin may apply, `false` they may not, left out: the page does not say; `rule`: `foundation` (the ordinary school certificate is not enough) or `lyceum` |
 | `grade` | `on`: the lowest average on each scale the page names: `{ "100": 70, "4.5": 2.5 }`; scales `5 100 4 4.3 4.5 10 12 20`. The page says that no minimum is asked: `"on": {}`. The page is silent: no row at all |
+| `ordinary` | nothing: a school finished by an exam for externs (GED and the like), at home or online does not count |
 | `years` | `min`: years of schooling |
 | `foreign` | not a citizen of that country; `parents: true`: neither may the parents be |
 | `funds` | `amount`, `currency`: money to be shown to the *institution* (what the visa asks for goes into `country.json`) |

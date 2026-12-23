@@ -94,6 +94,7 @@ export function makeSay(lang: Lang) {
       case 'window': return j?.intake ? t('n_window_term', { term: f.term(j.intake.term) }) : t('n_window');
       case 'papers': return t('n_papers');
       case 'education': return t(c.why === 'foundation' ? 'n_foundation' : c.why === 'lyceum' ? 'n_lyceum' : `n_${c.degree ?? 'school'}`);
+      case 'ordinary': return t('n_ordinary');
       case 'grade': return known ? t('n_grade', { x: f.mark(c.need!, c.scale!) }) : t(c.why === 'fine' ? 'n_grade_none' : 'n_grade_unknown');
       case 'years': return known ? t('n_years', { n: c.need! }) : t('n_years_unknown');
       case 'foreign': return c.why === 'doubt' ? t('n_foreign_unknown') : t(c.why === 'parents' || c.question === 'parents' || c.parents ? 'n_foreign_parents' : 'n_foreign', { country: where });
@@ -140,6 +141,7 @@ export function makeSay(lang: Lang) {
       case 'expected_no': case 'finish_first': return t(`h_${c.why}`, { year });
       case 'degree_first': case 'lyceum': return c.course ? t('h_year') : t(`h_${c.why}`);
       case 'foundation': return t(c.course ? 'h_year' : c.state === 'ask' ? 'h_foundation_ask' : 'h_foundation');
+      case 'extern': return t('h_extern');
       case 'cert': return day ? t('h_cert_until', { x: held(c.cert!), day }) : t('h_cert', { x: held(c.cert!) });
       case 'cert_low': case 'cert_parts_untold': case 'cert_day_untold': case 'cert_other': return t(`h_${c.why}`, { x: held(c.cert!) });
       case 'cert_ended': case 'cert_ends': return t(`h_${c.why}`, { x: held(c.cert!), day });
@@ -160,7 +162,7 @@ export function makeSay(lang: Lang) {
   /** The same in a few words, for a list. */
   function brief(c: Check): string {
     const l = c.lang ? f.teach(c.lang) : '';
-    const topic = small(c.key === 'language' ? t('n_language') : c.key === 'education' ? t('n_education') : c.key === 'window' ? t('n_window') : need({ ...c, need: undefined, most: undefined, test: undefined, why: 'doubt' }));
+    const topic = small(c.key === 'language' ? t('n_language') : c.key === 'education' ? t('n_education') : c.key === 'ordinary' ? t('s_ordinary') : c.key === 'window' ? t('n_window') : need({ ...c, need: undefined, most: undefined, test: undefined, why: 'doubt' }));
     if (c.key === 'complete') return t('s_not_all');
     if (c.why === 'doubt') return t('s_unknown', { x: topic });
     if (c.why === 'untold') return t('s_untold', { x: topic });
@@ -173,6 +175,7 @@ export function makeSay(lang: Lang) {
       case 'education': return c.state === 'met' ? (c.why === 'expected' ? small(have(c)) : t(`s_${c.degree ?? 'school'}`)) : small(c.why === 'expected' ? have(c) : need(c));
       case 'grade': return c.state === 'met' ? (c.have === undefined ? t('s_grade_none') : t('s_grade', { x: f.mark(c.have, c.own ?? c.scale!) })) : t('s_grade_need', { x: f.mark(c.need!, c.scale!) });
       case 'funds': return c.state === 'met' ? t('s_funds') : small(need(c));
+      case 'ordinary': return t('s_ordinary');
       case 'foreign': return t(c.why === 'parents' ? 's_foreign_parents' : 's_foreigners');
       case 'exam': return c.state === 'met' ? t('s_cert', { x: held(c.cert!) }) : wanted(c);
       case 'language':
@@ -198,7 +201,7 @@ export function makeSay(lang: Lang) {
 
   /** One question for the institution, as the end of the sentence "Find out …". */
   function question(c: Check): string {
-    if (c.state === 'never' || c.why === 'refused') return t('a_exception');
+    if (c.state === 'never' || c.why === 'refused' || c.why === 'extern') return t('a_exception');
     switch (c.key) {
       case 'window': return t(c.why === 'soft_passed' ? 'a_window_late' : 'a_window');
       case 'education': return t(c.why === 'expected' ? 'a_expected' : c.why === 'foundation' ? 'a_foundation' : 'a_education');

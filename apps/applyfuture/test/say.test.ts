@@ -60,6 +60,8 @@ const REST: Judged[] = [
   ...(['foundation', 'lyceum'] as const).flatMap((rule) => [null, { degree: 'bachelor', finished: false, end_year: 2028 }].map((uni) => one({ needs: [{ kind: 'education', value: { need: 'school', rule }, proof: sure() }] }, student({ uni })))),
   ...[true, false, undefined].flatMap((expected) => [2027, 2029, null].map((end_year) =>
     one({ needs: [{ kind: 'education', value: { need: 'school', ...(expected === undefined ? {} : { expected }) }, proof: sure() }], intakes: [intake({ open: '2026-12-01', close: '2027-03-01', term: '2027-09' })] }, student({ school: { finished: false, end_year } })))),
+  ...['school', 'extern', ''].flatMap((kind) => [true, false, null].map((finished) => one({ needs: [{ kind: 'ordinary', value: {}, proof: sure() }] }, student({ school: { kind: kind as 'extern', finished, end_year: 2026 } })))),
+  one({ needs: [{ kind: 'ordinary', value: null, proof: at('unknown', TODAY) }] }, student()),
   one({ level: 'phd' }, student()),
   // every way with every doubt
   ...([['unknown', TODAY], ['draft', ''], ['confirmed', '2026-01-10'], ['confirmed', TODAY]] as [FactState, string][]).flatMap(([state, day]) => (['own_exam', 'interview', 'moi', 'conditional', 'none', 'any'] as const).flatMap((kind) =>
@@ -77,7 +79,7 @@ const everything = [...all, ...REST.map((j) => ({ j, u: university(), p: nobody 
 
 const WHYS: Record<Why, true> = {
   fine: true, doubt: true, untold: true, open: true, rolling: true, opens: true, opens_unknown: true, closes_unknown: true, soft_passed: true, closed: true, no_dates: true, after_course: true, to_prepare: true, too_late: true,
-  expected: true, expected_no: true, finish_first: true, degree_first: true, foundation: true, lyceum: true, below: true, near: true, above: true,
+  expected: true, expected_no: true, finish_first: true, degree_first: true, foundation: true, lyceum: true, extern: true, below: true, near: true, above: true,
   cert: true, cert_low: true, cert_part_low: true, cert_parts_untold: true, cert_day_untold: true, cert_ended: true, cert_ends: true, cert_other: true, cert_course: true, cert_none: true,
   own_exam: true, interview: true, interview_no: true, moi: true, moi_no: true, conditional: true, not_asked: true, lang_none: true, course: true, citizen: true, parents: true, note: true, agreed: true, refused: true,
 };

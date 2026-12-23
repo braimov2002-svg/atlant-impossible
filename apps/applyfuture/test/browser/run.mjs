@@ -180,6 +180,13 @@ function tools(size, trouble) {
     check: (ok, what) => {
       if (!ok) throw new Error(what);
     },
+    /** For what comes true a little later: the screen shows an answer before the server has it. */
+    async until(ask, what) {
+      for (let i = 0; !(await ask()); i++) {
+        if (i === 100) throw new Error(what);
+        await new Promise((ok) => setTimeout(ok, 100));
+      }
+    },
     guest: (lang) => browserOf('guest', lang),
     /** Somebody new. `profile`: true – filled in, or sections to change in it. */
     async student({ name = 'Malika Karimova', profile, lang = 'uz' } = {}) {

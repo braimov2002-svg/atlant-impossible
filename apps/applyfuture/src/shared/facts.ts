@@ -47,6 +47,7 @@ const MONEY = 1e10;
 const REQUIREMENTS: Record<RequirementKind, Record<string, FieldSpec>> = {
   education: { need: one(['school', 'bachelor', 'master'], true), rule: one(['foundation', 'lyceum']), expected: { kind: 'yesno' } },
   grade: { on: { kind: 'marks' } },
+  ordinary: {},
   years: { min: number(1, 25, true) },
   foreign: { parents: flag },
   funds: { amount: number(0, MONEY, true), currency: one(CURRENCIES, true) },

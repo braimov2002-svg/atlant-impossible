@@ -429,6 +429,11 @@ export default {
     t.check((await g.page.getByLabel('Which year will you finish?').inputValue()) === `${LEFT_SCHOOL + 1}`, 'the year of the university');
     t.check(await g.page.getByLabel('Average grade at university').isVisible(), 'its average');
     t.check(!(await g.page.getByLabel('Average grade at school').count()), 'for a master’s nobody asks for the average at school');
+    // How they finished school is asked under it, and takes nothing away.
+    await question(g, 'education').getByText('As an extern, at home or online', { exact: true }).last().click();
+    await g.sees('Saved on this device');
+    const both = await guestSays(g);
+    t.check(both.school.kind === 'extern' && both.uni.degree === 'bachelor', 'the school before the university');
     await question(g, 'education').getByText('Vocational college', { exact: true }).first().click();
     await g.sees('Delete your answers about the university?');
     await g.press('Cancel');

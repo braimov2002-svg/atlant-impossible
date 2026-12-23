@@ -175,7 +175,7 @@ function Birth() {
   );
 }
 
-const KINDS = ['school', 'lyceum', 'college'] as const;
+const KINDS = ['school', 'lyceum', 'college', 'extern'] as const;
 type Kind = (typeof KINDS)[number];
 type Degree = Exclude<Uni['degree'], ''>;
 /** Where they study or studied last, whether that is over, and what only some rules ask about the years before. `whole`: in the profile, where the school has fields of its own. */

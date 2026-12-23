@@ -41,9 +41,18 @@ it('0004: the access to the universities\u2019 own sites is gone, everything els
 it('0005 comes after it: the applications stay as they are, and every institution is put together anew', async () => {
   const before = await many('SELECT * FROM applications ORDER BY id');
   await env.DB.prepare('UPDATE institutions SET data_rev = rev').run();
-  await migrate('0005');
+  await migrate('0005', '0005');
   expect(await many('SELECT * FROM applications ORDER BY id')).toEqual(before);
   expect(await one('SELECT data_rev FROM institutions')).toEqual({ data_rev: 0 });
   expect(await many('SELECT * FROM briefs')).toEqual([]);
   expect(await one('PRAGMA foreign_key_check')).toBeNull();
+});
+
+it('0006: every round goes by the day of arrival until somebody says that it is the postmark, and every institution is put together anew', async () => {
+  await env.DB.prepare(`INSERT INTO programs (id, institution_id, code) VALUES (1, 1, 'x')`).run();
+  await env.DB.prepare(`INSERT INTO intakes (program_id, term, docs_by) VALUES (1, '2027-03', '2027-01-06')`).run();
+  await env.DB.prepare('UPDATE institutions SET data_rev = rev').run();
+  await migrate('0006');
+  expect(await one('SELECT term, docs_by, postmark FROM intakes')).toEqual({ term: '2027-03', docs_by: '2027-01-06', postmark: 0 });
+  expect(await one('SELECT data_rev FROM institutions')).toEqual({ data_rev: 0 });
 });

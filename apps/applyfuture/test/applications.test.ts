@@ -203,6 +203,21 @@ describe('a start that has closed', () => {
     expect(await days()).toEqual([[next, addDays(today, 250)], [soon, addDays(today, 50)]]);
   });
 
+  it('is counted the same way as at the start where the papers go by post, and the postmark decides', async () => {
+    const s = await ready();
+    const term = month(300);
+    const offer = (postmark?: true) => [live({ method: 'post', intakes: [{ term, open: addDays(today, -5), close: addDays(today, 60), docs_by: addDays(today, 50), sure: true, ...(postmark ? { postmark } : {}) }] })];
+    const u = await uni({ programs: offer() });
+    const id = await apply(s.c, u);
+    const { send_by } = await get(s.c, id);
+    await refreshDrafts(env, u);
+    expect((await get(s.c, id)).send_by).toBe(send_by);
+    await put(u, offer(true));
+    await refreshDrafts(env, u);
+    // No week on the way any more.
+    expect((await get(s.c, id)).send_by! > send_by!).toBe(true);
+  });
+
   it('does not make a second application for the same start', async () => {
     const s = await ready();
     const shut = { term: month(100), close: addDays(today, 5), sure: true };

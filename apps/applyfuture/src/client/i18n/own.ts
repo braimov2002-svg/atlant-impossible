@@ -76,6 +76,7 @@ export const own = dict({
   mail_copy: ['Matnni nusxalash', 'Скопировать текст', 'Copy the text'],
   s_parcel: ['Hujjatlarni pochta orqali yuboring', 'Отправьте документы почтой', 'Send the documents by post'],
   s_parcel_text: ['Trek raqami beriladigan xizmatni tanlang.', 'Выберите доставку с трек-номером.', 'Choose a service that gives you a tracking number.'],
+  posted_by: ['{day} pochtaga topshirishning oxirgi kuni.', '{day}: последний день отправки почтой.', '{day} is the last day to post it.'],
   arrive_by: ["Jo'natma {day}gacha yetib borishi kerak.", 'Посылка должна дойти до {day}.', 'The parcel has to arrive by {day}.'],
   no_fee_text: ["Ariza uchun to'lov yo'q.", 'За заявку платить не нужно.', 'There is nothing to pay.'],
   then_post: ["Keyin bularning aslini pochta orqali yuborasiz: {docs}. Manzil rasmiy sahifada.", 'После этого отправьте почтой оригиналы: {docs}. Адрес есть на официальной странице.', 'After that, post the originals of these: {docs}. The address is on the official page.'],

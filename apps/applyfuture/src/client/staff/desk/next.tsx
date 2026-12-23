@@ -157,10 +157,10 @@ function useSay({ a, who, open }: Props): Say {
     case 'review':
     case 'waitlist': {
       if (mustPost(a)) {
-        const until = a.full_program.intakes.find((i) => i.term === a.term)?.docs_by;
+        const { docs_by: until, postmark } = a.full_program.intakes.find((i) => i.term === a.term) ?? {};
         return {
           act: true, title: t('n_post'), btns: <>{step('mailed', t('n_post_btn'))}{answer('line')}</>,
-          text: <><p>{a.items.filter((i) => i.original).map(name).join(', ')}</p><p>{by(until, 'mail')}</p></>,
+          text: <><p>{a.items.filter((i) => i.original).map(name).join(', ')}</p><p>{postmark && until ? t('mail_marked', { day: f.day(until) }) : by(until, 'mail')}</p></>,
         };
       }
       const late = !!a.expected_on && a.expected_on < today;

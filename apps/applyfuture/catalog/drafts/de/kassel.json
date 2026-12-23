@@ -265,6 +265,13 @@
       "kind": "official",
       "language": "en",
       "seen_at": "2026-12-23"
+    },
+    "b-oa": {
+      "url": "https://www.uni-kassel.de/uni/en/study/organic-agriculture-bachelor.html",
+      "title": "Organic Agriculture (Bachelor)",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
     }
   },
   "accreditations": [],
@@ -318,6 +325,17 @@
         }
       ],
       "admission_requirements": [
+        {
+          "kind": "education",
+          "need": "school",
+          "source": "deutsch",
+          "quote": "Für die Teilnahme an diesen Angeboten müssen Sie sich auf einen Studiengang bewerben und eine bedingte Zulassung der Universität Kassel erhalten haben. [English: To take part you must apply for a degree programme and have received a conditional admission of the University of Kassel.]",
+          "note": {
+            "en": "Your school certificate is judged together with the conditional admission, not by the course.",
+            "uz": "Attestatingizni kurs emas, shartli qabul paytida universitet baholaydi.",
+            "ru": "Аттестат оценивают при условном зачислении, а не на курсе."
+          }
+        },
         {
           "kind": "other",
           "source": "kurse",
@@ -444,6 +462,17 @@
       ],
       "admission_requirements": [
         {
+          "kind": "education",
+          "need": "school",
+          "source": "deutsch",
+          "quote": "Für die Teilnahme an diesen Angeboten müssen Sie sich auf einen Studiengang bewerben und eine bedingte Zulassung der Universität Kassel erhalten haben. [English: To take part you must apply for a degree programme and have received a conditional admission of the University of Kassel.]",
+          "note": {
+            "en": "Your school certificate is judged together with the conditional admission, not by the course.",
+            "uz": "Attestatingizni kurs emas, shartli qabul paytida universitet baholaydi.",
+            "ru": "Аттестат оценивают при условном зачислении, а не на курсе."
+          }
+        },
+        {
           "kind": "other",
           "source": "kurse",
           "quote": "Für die Teilnahme an einem der beiden Kurse benötigen Sie eine aktuelle bedingte Zulassung der Universität Kassel sowie den entsprechenden Sprachnachweis. [English: To take part in either course you need a current conditional admission of the University of Kassel and the matching proof of language.]",
@@ -454,13 +483,15 @@
           }
         },
         {
-          "kind": "contest",
+          "kind": "interview",
+          "form": "exam",
+          "place": "onsite",
           "source": "kurse",
           "quote": "Das Sprachniveau wird vorab in einer Aufnahmeprüfung überprüft. [English: The level of language is checked beforehand in an admission test.]",
           "note": {
-            "en": "Admission test on site in Kassel: listening, reading, grammar and writing a text at level B2.",
-            "uz": "Kasselda joyida kirish testi: B2 darajasida tinglash, o'qish, grammatika va matn yozish.",
-            "ru": "Вступительный тест на месте в Касселе: аудирование, чтение, грамматика и письмо на уровне B2."
+            "en": "In Kassel, on 8 April 2027: the admission test in listening, reading, grammar and writing at level B2.",
+            "uz": "Kasselda, 2027-yil 8-aprelda: B2 darajasida tinglash, o'qish, grammatika va yozish bo'yicha kirish testi.",
+            "ru": "В Касселе, 8 апреля 2027 года: вступительный тест на уровне B2 – аудирование, чтение, грамматика и письмо."
           }
         }
       ],
@@ -573,6 +604,17 @@
       ],
       "admission_requirements": [
         {
+          "kind": "education",
+          "need": "school",
+          "source": "deutsch",
+          "quote": "Für die Teilnahme an diesen Angeboten müssen Sie sich auf einen Studiengang bewerben und eine bedingte Zulassung der Universität Kassel erhalten haben. [English: To take part you must apply for a degree programme and have received a conditional admission of the University of Kassel.]",
+          "note": {
+            "en": "Your school certificate is judged together with the conditional admission, not by the course.",
+            "uz": "Attestatingizni kurs emas, shartli qabul paytida universitet baholaydi.",
+            "ru": "Аттестат оценивают при условном зачислении, а не на курсе."
+          }
+        },
+        {
           "kind": "other",
           "source": "train",
           "quote": "Sie benötigen eine aktuelle bedingte Zulassung der Universität Kassel. [English: You need a current conditional admission of the University of Kassel.]",
@@ -658,31 +700,18 @@
         "social",
         "science",
         "humanities",
-        "education",
-        "agriculture"
+        "education"
       ],
       "method": "portal",
       "apply_url": "https://www.uni-assist.de/en/how-to-apply/apply-online/",
       "note": {
-        "en": "If your school certificate is not enough for Germany, go first to a Studienkolleg of another university: Kassel has none, but takes its final exam. Architecture, urban planning and psychology have limited places; the school of art has rules of its own.",
-        "uz": "Attestatingiz Germaniya uchun yetmasa, avval boshqa universitetning Studienkollegiga boring: Kasselda bunday kollej yo'q, lekin uning yakuniy imtihoni qabul qilinadi. Arxitektura, shaharsozlik va psixologiyada joylar cheklangan; san'at maktabining qoidalari alohida.",
-        "ru": "Если аттестата для Германии мало, сначала поступайте в Studienkolleg другого вуза: в Касселе его нет, но выпускной экзамен засчитывают. В архитектуре, градостроительстве и психологии места ограничены; у художественной школы свои правила."
+        "en": "If your school certificate is not enough for Germany, go first to a Studienkolleg of another university: Kassel has none, but takes its final exam. Architecture, urban planning and psychology have limited places; the school of art has rules of its own. Subjects that also begin in April are a programme of their own here. uni-assist has rules of its own for certificates and translations from Uzbekistan. Read them on www.uni-assist.de before you order translations.",
+        "uz": "Attestatingiz Germaniya uchun yetmasa, avval boshqa universitetning Studienkollegiga boring: Kasselda bunday kollej yo'q, lekin uning yakuniy imtihoni qabul qilinadi. Arxitektura, shaharsozlik va psixologiyada joylar cheklangan; san'at maktabining qoidalari alohida. Aprelda ham boshlanadigan yo'nalishlar bu yerda alohida dastur. O'zbekistonda berilgan hujjat va tarjimalar uchun uni-assistning o'z qoidalari bor. Tarjima buyurtma qilishdan oldin ularni www.uni-assist.de saytida o'qing.",
+        "ru": "Если аттестата для Германии мало, сначала поступайте в Studienkolleg другого вуза: в Касселе его нет, но выпускной экзамен засчитывают. В архитектуре, градостроительстве и психологии места ограничены; у художественной школы свои правила. Направления, которые начинаются и в апреле, стоят здесь отдельной программой. У uni-assist свои правила для документов и переводов из Узбекистана. Прочитайте их на www.uni-assist.de до заказа переводов."
       },
       "source": "b-inf",
       "quote": "Duration/scope: 6 semesters Language of instruction: German",
       "intakes": [
-        {
-          "term": "2027-04",
-          "opens": "2026-09-01",
-          "closes": "2027-01-15",
-          "source": "b-et",
-          "quote": "Start: Summer and winter semester … Application and enrollment procedure for the summer semester … with foreign certificates: annually 01.09. - 15.01.",
-          "note": {
-            "en": "Only Electrical Engineering, Organic Agriculture, Fine Arts and vocational education in electrical engineering start in summer too; Organic Agriculture asks for 13 weeks of practical work before. The page gives these days for every year, without naming 2027, and uni-assist takes four to six weeks.",
-            "uz": "Yozgi semestrda faqat Elektrotexnika, Organik qishloq xo'jaligi, Tasviriy san'at va elektrotexnika bo'yicha kasb pedagogikasi ham boshlanadi; Organik qishloq xo'jaligi oldindan 13 hafta amaliyot so'raydi. Sahifa bu kunlarni har yil uchun beradi, 2027-yil alohida yozilmagan; uni-assist tekshiruvi to'rt-olti hafta oladi.",
-            "ru": "Летом начинаются также только электротехника, органическое сельское хозяйство, изобразительное искусство и профессиональная педагогика по электротехнике; для органического сельского хозяйства заранее нужны 13 недель практики. Страница называет эти дни для каждого года, 2027 год отдельно не указан; проверка в uni-assist занимает четыре–шесть недель."
-          }
-        },
         {
           "term": "2027-10",
           "opens": "2027-03-01",
@@ -690,9 +719,9 @@
           "source": "b-inf",
           "quote": "with foreign certificates: annually 01.03. - 15.07.",
           "note": {
-            "en": "Nearly all bachelor's programmes start in winter. The page gives these days for every year, without naming 2027. Send the application to uni-assist about eight weeks earlier: checking takes four to six weeks.",
-            "uz": "Bakalavr dasturlarining deyarli hammasi qishda boshlanadi. Sahifa bu kunlarni har yil uchun beradi, 2027-yil alohida yozilmagan. Arizani uni-assistga taxminan sakkiz hafta oldin yuboring: tekshiruv to'rt-olti hafta oladi.",
-            "ru": "Почти весь бакалавриат начинается зимой. Страница называет эти дни для каждого года, 2027 год отдельно не указан. Отправьте заявление в uni-assist недель за восемь: проверка занимает четыре–шесть недель."
+            "en": "The page gives these days for every year, without naming 2027. Send the application to uni-assist about eight weeks earlier: checking takes four to six weeks.",
+            "uz": "Sahifa bu kunlarni har yil uchun beradi, 2027-yil alohida yozilmagan. Arizani uni-assistga taxminan sakkiz hafta oldin yuboring: tekshiruv to'rt-olti hafta oladi.",
+            "ru": "Страница называет эти дни для каждого года, 2027 год отдельно не указан. Отправьте заявление в uni-assist недель за восемь: проверка занимает четыре–шесть недель."
           }
         }
       ],
@@ -708,8 +737,8 @@
           "source": "guide-de",
           "quote": "Wenn Ihr Schulabschluss nicht für ein Bachelorstudium in Deutschland ausreicht, kann ein Studienkolleg der richtige Weg sein. [English: If your school certificate is not enough for a bachelor's programme in Germany, a Studienkolleg can be the right way.]",
           "note": {
-            "en": "Your school certificate gives direct entry to a German university, or you have passed the final exam of a Studienkolleg. If it does not, the Studienkolleg comes first.",
-            "uz": "Attestatingiz Germaniya universitetiga to'g'ridan-to'g'ri kirish huquqini beradi yoki Studienkolleg yakuniy imtihonini topshirgansiz. Bermasa, avval Studienkolleg o'qiladi.",
+            "en": "Your certificate gives direct entry in Germany, or you passed the final exam of a Studienkolleg. If it does not, the Studienkolleg comes first.",
+            "uz": "Attestatingiz Germaniyada to'g'ridan-to'g'ri qabulga yetadi yoki Studienkolleg imtihonidan o'tgansiz. Yetmasa, avval Studienkolleg o'qiladi.",
             "ru": "Ваш аттестат даёт прямой доступ в вуз Германии, или вы сдали выпускной экзамен Studienkolleg. Если не даёт, сначала идёт Studienkolleg."
           }
         }
@@ -722,9 +751,9 @@
           "source": "deutsch",
           "quote": "Für die Aufnahme des Studiums ist die DSH-2 erforderlich. [English: DSH-2 is required to begin studies.]",
           "note": {
-            "en": "Also accepted: telc Deutsch C1 Hochschule, Goethe-Zertifikat C2, DSD II with three times C1 and once B2. The university holds the DSH itself in March and September.",
-            "uz": "Yana qabul qilinadi: telc Deutsch C1 Hochschule, Goethe-Zertifikat C2, uchta C1 va bitta B2 bilan DSD II. DSH imtihonini universitet mart va sentabrda o'zi o'tkazadi.",
-            "ru": "Принимаются также telc Deutsch C1 Hochschule, Goethe-Zertifikat C2, DSD II с тремя C1 и одним B2. Вуз сам проводит DSH в марте и сентябре."
+            "en": "The university holds the DSH itself in March and September.",
+            "uz": "DSH imtihonini universitet mart va sentabrda o'zi o'tkazadi.",
+            "ru": "Вуз сам проводит DSH в марте и сентябре."
           }
         },
         {
@@ -741,9 +770,34 @@
           "quote": "TestDaF mit mindestens der Niveaustufe 4 in allen Teilprüfungen - 4 x4 oder besser [English: TestDaF with at least level 4 in all parts]"
         },
         {
+          "kind": "certificate",
+          "test": "cefr_de",
+          "min_total": 5,
+          "only": true,
+          "source": "nachweis-pdf",
+          "quote": "1. Berechtigt zum Studium … Deutsches Sprachdiplom der KMK DSD II mit mind. 3xC1 und 1xB2 … Prüfung 'telc Deutsch C1 Hochschule' [English: Entitles you to study: DSD II with at least three times C1 and once B2, the exam telc Deutsch C1 Hochschule]",
+          "note": {
+            "en": "Only telc Deutsch C1 Hochschule, or DSD II with three times C1 and once B2. Goethe C1 is not enough.",
+            "uz": "Faqat telc Deutsch C1 Hochschule yoki uchta C1 va bitta B2 bilan DSD II. Goethe C1 yetmaydi.",
+            "ru": "Только telc Deutsch C1 Hochschule или DSD II с тремя C1 и одним B2. Goethe C1 недостаточно."
+          }
+        },
+        {
+          "kind": "certificate",
+          "test": "cefr_de",
+          "min_total": 6,
+          "only": true,
+          "source": "nachweis-pdf",
+          "quote": "1. Berechtigt zum Studium … Goethe-Zertifikat C2 (www.goethe.de) mit C2 in allen vier Modulteilen [English: Entitles you to study: Goethe-Zertifikat C2 with C2 in all four modules]",
+          "note": {
+            "en": "Only the Goethe-Zertifikat C2, with C2 in all four modules.",
+            "uz": "Faqat Goethe-Zertifikat C2, to'rttala modulda ham C2.",
+            "ru": "Только Goethe-Zertifikat C2, причём C2 во всех четырёх модулях."
+          }
+        },
+        {
           "kind": "conditional",
           "language": "de",
-          "course": "german-b1-b2",
           "test": "cefr_de",
           "min_total": 3,
           "source": "nachweis-pdf",
@@ -809,13 +863,226 @@
       ],
       "required_documents": [
         {
-          "type": "other",
+          "type": "school_diploma",
+          "source": "b-inf",
+          "said": false,
+          "note": {
+            "en": "The pages of the university name no full list of papers. Ask before you order translations.",
+            "uz": "Universitet sahifalarida hujjatlarning to'liq ro'yxati yo'q. Tarjima buyurtma qilishdan oldin so'rang.",
+            "ru": "На страницах университета нет полного списка документов. Спросите до заказа переводов."
+          }
+        }
+      ]
+    },
+    {
+      "code": "bachelor-de-april",
+      "level": "bachelor",
+      "name": {
+        "en": "Bachelor in German: subjects that also begin in April",
+        "uz": "Nemis tilidagi bakalavr: aprelda ham boshlanadigan yo'nalishlar",
+        "ru": "Бакалавриат на немецком: направления, которые начинаются и в апреле"
+      },
+      "teach": [
+        "de"
+      ],
+      "fields": [
+        "engineering",
+        "agriculture"
+      ],
+      "majors": [
+        "Electrical Engineering",
+        "Organic Agriculture"
+      ],
+      "method": "portal",
+      "apply_url": "https://www.uni-assist.de/en/how-to-apply/apply-online/",
+      "note": {
+        "en": "If your school certificate is not enough for Germany, go first to a Studienkolleg of another university: Kassel has none, but takes its final exam. Fine Arts and vocational education in electrical engineering begin in April too; their days are on their own pages. uni-assist has rules of its own for certificates and translations from Uzbekistan. Read them on www.uni-assist.de before you order translations.",
+        "uz": "Attestatingiz Germaniya uchun yetmasa, avval boshqa universitetning Studienkollegiga boring: Kasselda bunday kollej yo'q, lekin uning yakuniy imtihoni qabul qilinadi. Tasviriy san'at va elektrotexnika bo'yicha kasb pedagogikasi ham aprelda boshlanadi; ularning kunlari o'z sahifalarida. O'zbekistonda berilgan hujjat va tarjimalar uchun uni-assistning o'z qoidalari bor. Tarjima buyurtma qilishdan oldin ularni www.uni-assist.de saytida o'qing.",
+        "ru": "Если аттестата для Германии мало, сначала поступайте в Studienkolleg другого вуза: в Касселе его нет, но выпускной экзамен засчитывают. Изобразительное искусство и профессиональная педагогика по электротехнике тоже начинаются в апреле; их дни указаны на их страницах. У uni-assist свои правила для документов и переводов из Узбекистана. Прочитайте их на www.uni-assist.de до заказа переводов."
+      },
+      "source": "bachelors",
+      "quote": "Our Bachelor's degree programs always start in the winter semester. Exceptions are the degree programmes in Fine Arts, Organic Agriculture, Electrical Engineering and Vocational Education",
+      "intakes": [
+        {
+          "term": "2027-04",
+          "opens": "2026-09-01",
+          "closes": "2027-01-15",
+          "source": "b-et",
+          "quote": "Start: Summer and winter semester … Application and enrollment procedure for the summer semester … with foreign certificates: annually 01.09. - 15.01.",
+          "note": {
+            "en": "The page gives these days for every year, without naming 2027, and uni-assist takes four to six weeks.",
+            "uz": "Sahifa bu kunlarni har yil uchun beradi, 2027-yil alohida yozilmagan; uni-assist tekshiruvi to'rt-olti hafta oladi.",
+            "ru": "Страница называет эти дни для каждого года, 2027 год отдельно не указан; проверка в uni-assist занимает четыре–шесть недель."
+          }
+        },
+        {
+          "term": "2027-10",
+          "opens": "2027-03-01",
+          "closes": "2027-07-15",
+          "source": "b-et",
+          "quote": "with foreign certificates: annually 01.03. - 15.07.",
+          "note": {
+            "en": "The page gives these days for every year, without naming 2027. Send the application to uni-assist about eight weeks earlier: checking takes four to six weeks.",
+            "uz": "Sahifa bu kunlarni har yil uchun beradi, 2027-yil alohida yozilmagan. Arizani uni-assistga taxminan sakkiz hafta oldin yuboring: tekshiruv to'rt-olti hafta oladi.",
+            "ru": "Страница называет эти дни для каждого года, 2027 год отдельно не указан. Отправьте заявление в uni-assist недель за восемь: проверка занимает четыре–шесть недель."
+          }
+        }
+      ],
+      "admission_requirements": [
+        {
+          "kind": "education",
+          "need": "school",
+          "source": "ug-guide",
+          "quote": "As a prospective student (including Germans and EU citizens) with a school-leaving qualification from abroad, you must always apply via uni-assist."
+        },
+        {
+          "kind": "other",
+          "source": "guide-de",
+          "quote": "Wenn Ihr Schulabschluss nicht für ein Bachelorstudium in Deutschland ausreicht, kann ein Studienkolleg der richtige Weg sein. [English: If your school certificate is not enough for a bachelor's programme in Germany, a Studienkolleg can be the right way.]",
+          "note": {
+            "en": "Your certificate gives direct entry in Germany, or you passed the final exam of a Studienkolleg. If it does not, the Studienkolleg comes first.",
+            "uz": "Attestatingiz Germaniyada to'g'ridan-to'g'ri qabulga yetadi yoki Studienkolleg imtihonidan o'tgansiz. Yetmasa, avval Studienkolleg o'qiladi.",
+            "ru": "Ваш аттестат даёт прямой доступ в вуз Германии, или вы сдали выпускной экзамен Studienkolleg. Если не даёт, сначала идёт Studienkolleg."
+          }
+        },
+        {
+          "kind": "other",
+          "source": "b-oa",
+          "quote": "13-week pre-study work placement necessary before beginning studies",
+          "note": {
+            "en": "You choose Electrical Engineering, or you have done 13 weeks of practical work before the studies. Organic Agriculture asks for them.",
+            "uz": "Elektrotexnikani tanlaysiz yoki o'qishdan oldin 13 hafta amaliyot o'tagansiz. Uni Organik qishloq xo'jaligi so'raydi.",
+            "ru": "Вы выбираете электротехнику или уже прошли до учёбы 13 недель практики. Её требует органическое сельское хозяйство."
+          }
+        }
+      ],
+      "language_routes": [
+        {
+          "kind": "certificate",
+          "test": "dsh",
+          "min_total": 2,
+          "source": "deutsch",
+          "quote": "Für die Aufnahme des Studiums ist die DSH-2 erforderlich. [English: DSH-2 is required to begin studies.]",
+          "note": {
+            "en": "The university holds the DSH itself in March and September.",
+            "uz": "DSH imtihonini universitet mart va sentabrda o'zi o'tkazadi.",
+            "ru": "Вуз сам проводит DSH в марте и сентябре."
+          }
+        },
+        {
+          "kind": "certificate",
+          "test": "testdaf",
+          "min_total": 4,
+          "sections": {
+            "listening": 4,
+            "reading": 4,
+            "writing": 4,
+            "speaking": 4
+          },
+          "source": "nachweis-pdf",
+          "quote": "TestDaF mit mindestens der Niveaustufe 4 in allen Teilprüfungen - 4 x4 oder besser [English: TestDaF with at least level 4 in all parts]"
+        },
+        {
+          "kind": "certificate",
+          "test": "cefr_de",
+          "min_total": 5,
+          "only": true,
+          "source": "nachweis-pdf",
+          "quote": "1. Berechtigt zum Studium … Deutsches Sprachdiplom der KMK DSD II mit mind. 3xC1 und 1xB2 … Prüfung 'telc Deutsch C1 Hochschule' [English: Entitles you to study: DSD II with at least three times C1 and once B2, the exam telc Deutsch C1 Hochschule]",
+          "note": {
+            "en": "Only telc Deutsch C1 Hochschule, or DSD II with three times C1 and once B2. Goethe C1 is not enough.",
+            "uz": "Faqat telc Deutsch C1 Hochschule yoki uchta C1 va bitta B2 bilan DSD II. Goethe C1 yetmaydi.",
+            "ru": "Только telc Deutsch C1 Hochschule или DSD II с тремя C1 и одним B2. Goethe C1 недостаточно."
+          }
+        },
+        {
+          "kind": "certificate",
+          "test": "cefr_de",
+          "min_total": 6,
+          "only": true,
+          "source": "nachweis-pdf",
+          "quote": "1. Berechtigt zum Studium … Goethe-Zertifikat C2 (www.goethe.de) mit C2 in allen vier Modulteilen [English: Entitles you to study: Goethe-Zertifikat C2 with C2 in all four modules]",
+          "note": {
+            "en": "Only the Goethe-Zertifikat C2, with C2 in all four modules.",
+            "uz": "Faqat Goethe-Zertifikat C2, to'rttala modulda ham C2.",
+            "ru": "Только Goethe-Zertifikat C2, причём C2 во всех четырёх модулях."
+          }
+        },
+        {
+          "kind": "conditional",
+          "language": "de",
+          "test": "cefr_de",
+          "min_total": 3,
+          "source": "nachweis-pdf",
+          "quote": "3. Mindestvoraussetzung für eine Bewerbung für einen Deutschkurs … Goethe-Zertifikat B1 (www.goethe.de) [English: Minimum for applying to a German course]",
+          "note": {
+            "en": "With B1 and proof of 600 lessons you can be admitted conditionally, learn German in the courses of the university first and begin once you have passed the DSH-2.",
+            "uz": "B1 va 600 dars haqidagi hujjat bilan shartli qabul olish, avval universitet kurslarida nemis tilini o'rganish va DSH-2 ni topshirgach o'qishni boshlash mumkin.",
+            "ru": "С B1 и подтверждением 600 уроков можно получить условное зачисление, сначала учить немецкий на курсах вуза и начать учёбу после DSH-2."
+          }
+        }
+      ],
+      "tuition_fees": [
+        {
+          "kind": "tuition",
+          "amount_min": 0,
+          "amount_max": 0,
+          "currency": "EUR",
+          "per": "semester",
+          "source": "after",
+          "quote": "There are no tuition fees in Kassel."
+        },
+        {
+          "kind": "other",
+          "amount_min": 423.27,
+          "amount_max": 423.27,
+          "currency": "EUR",
+          "per": "semester",
+          "year": 2027,
+          "source": "semfee",
+          "quote": "Sommersemester 2027 … Gesamt | | 423,27 € [English: Summer semester 2027, total]",
+          "note": {
+            "en": "Semester fee, paid by every student; the ticket for regional trains and buses is included. The sum is for summer 2027; later semesters are not named yet.",
+            "uz": "Semestr badali, har bir talaba to'laydi; mintaqa poyezd va avtobuslari chiptasi ichida. Bu 2027-yil yozgi semestr summasi; keyingi semestrlar hali e'lon qilinmagan.",
+            "ru": "Семестровый взнос, его платит каждый студент; в него входит проездной на региональный транспорт. Это сумма на летний семестр 2027 года; следующие семестры пока не указаны."
+          }
+        },
+        {
+          "kind": "application",
           "said": false,
           "source": "b-inf",
           "note": {
-            "en": "uni-assist has rules of its own for certificates and translations from Uzbekistan. Read them on www.uni-assist.de before you order translations.",
-            "uz": "O'zbekistonda berilgan hujjat va tarjimalar uchun uni-assistning o'z qoidalari bor. Tarjima buyurtma qilishdan oldin ularni www.uni-assist.de saytida o'qing.",
-            "ru": "У uni-assist свои правила для документов и переводов из Узбекистана. Прочитайте их на www.uni-assist.de до заказа переводов."
+            "en": "The papers are checked by uni-assist, which takes a fee of its own. See the sum on www.uni-assist.de before you pay.",
+            "uz": "Hujjatlarni uni-assist tekshiradi va buning uchun alohida haq oladi. To'lashdan oldin summani www.uni-assist.de saytidan ko'ring.",
+            "ru": "Документы проверяет uni-assist и берёт за это отдельную плату. Сумму смотрите на www.uni-assist.de до оплаты."
+          }
+        }
+      ],
+      "scholarships": [
+        {
+          "name": {
+            "en": "Deutschlandstipendium",
+            "uz": "Deutschlandstipendium",
+            "ru": "Deutschlandstipendium"
+          },
+          "source": "finance",
+          "quote": "The sponsored students receive a scholarship of 300 euros per month.",
+          "note": {
+            "en": "300 euros a month for talented students, awarded each winter semester after you have enrolled. Another page of the university says that it offers no scholarships except a small grant for finishing studies: do not count on it.",
+            "uz": "Iqtidorli talabalarga oyiga 300 yevro, har qishki semestrda, o'qishga kirgandan keyin. Universitetning boshqa sahifasida diplom bosqichidagi kichik yordamdan tashqari stipendiya yo'q deyilgan: bunga umid bog'lamang.",
+            "ru": "300 евро в месяц талантливым студентам, присуждается каждый зимний семестр уже зачисленным. На другой странице сказано, что стипендий, кроме небольшой помощи на завершение учёбы, нет: не рассчитывайте на неё."
+          }
+        }
+      ],
+      "required_documents": [
+        {
+          "type": "school_diploma",
+          "source": "b-et",
+          "said": false,
+          "note": {
+            "en": "The pages of the university name no full list of papers. Ask before you order translations.",
+            "uz": "Universitet sahifalarida hujjatlarning to'liq ro'yxati yo'q. Tarjima buyurtma qilishdan oldin so'rang.",
+            "ru": "На страницах университета нет полного списка документов. Спросите до заказа переводов."
           }
         }
       ]
@@ -836,6 +1103,11 @@
       ],
       "method": "portal",
       "apply_url": "https://www.uni-assist.de/en/how-to-apply/apply-online/",
+      "note": {
+        "en": "uni-assist has rules of its own for certificates and translations from Uzbekistan. Read them on www.uni-assist.de before you order translations.",
+        "uz": "O'zbekistonda berilgan hujjat va tarjimalar uchun uni-assistning o'z qoidalari bor. Tarjima buyurtma qilishdan oldin ularni www.uni-assist.de saytida o'qing.",
+        "ru": "У uni-assist свои правила для документов и переводов из Узбекистана. Прочитайте их на www.uni-assist.de до заказа переводов."
+      },
       "source": "b-psy-a",
       "quote": "Admission to the bachelor’s program in psychology is restricted (NC). Only a limited number of spots are available.",
       "intakes": [
@@ -894,9 +1166,9 @@
           "source": "deutsch",
           "quote": "Für die Aufnahme des Studiums ist die DSH-2 erforderlich. [English: DSH-2 is required to begin studies.]",
           "note": {
-            "en": "Also accepted: telc Deutsch C1 Hochschule, Goethe-Zertifikat C2, DSD II with three times C1 and once B2. The university holds the DSH itself in March and September.",
-            "uz": "Yana qabul qilinadi: telc Deutsch C1 Hochschule, Goethe-Zertifikat C2, uchta C1 va bitta B2 bilan DSD II. DSH imtihonini universitet mart va sentabrda o'zi o'tkazadi.",
-            "ru": "Принимаются также telc Deutsch C1 Hochschule, Goethe-Zertifikat C2, DSD II с тремя C1 и одним B2. Вуз сам проводит DSH в марте и сентябре."
+            "en": "The university holds the DSH itself in March and September.",
+            "uz": "DSH imtihonini universitet mart va sentabrda o'zi o'tkazadi.",
+            "ru": "Вуз сам проводит DSH в марте и сентябре."
           }
         },
         {
@@ -911,6 +1183,32 @@
           },
           "source": "nachweis-pdf",
           "quote": "TestDaF mit mindestens der Niveaustufe 4 in allen Teilprüfungen - 4 x4 oder besser [English: TestDaF with at least level 4 in all parts]"
+        },
+        {
+          "kind": "certificate",
+          "test": "cefr_de",
+          "min_total": 5,
+          "only": true,
+          "source": "nachweis-pdf",
+          "quote": "1. Berechtigt zum Studium … Deutsches Sprachdiplom der KMK DSD II mit mind. 3xC1 und 1xB2 … Prüfung 'telc Deutsch C1 Hochschule' [English: Entitles you to study: DSD II with at least three times C1 and once B2, the exam telc Deutsch C1 Hochschule]",
+          "note": {
+            "en": "Only telc Deutsch C1 Hochschule, or DSD II with three times C1 and once B2. Goethe C1 is not enough.",
+            "uz": "Faqat telc Deutsch C1 Hochschule yoki uchta C1 va bitta B2 bilan DSD II. Goethe C1 yetmaydi.",
+            "ru": "Только telc Deutsch C1 Hochschule или DSD II с тремя C1 и одним B2. Goethe C1 недостаточно."
+          }
+        },
+        {
+          "kind": "certificate",
+          "test": "cefr_de",
+          "min_total": 6,
+          "only": true,
+          "source": "nachweis-pdf",
+          "quote": "1. Berechtigt zum Studium … Goethe-Zertifikat C2 (www.goethe.de) mit C2 in allen vier Modulteilen [English: Entitles you to study: Goethe-Zertifikat C2 with C2 in all four modules]",
+          "note": {
+            "en": "Only the Goethe-Zertifikat C2, with C2 in all four modules.",
+            "uz": "Faqat Goethe-Zertifikat C2, to'rttala modulda ham C2.",
+            "ru": "Только Goethe-Zertifikat C2, причём C2 во всех четырёх модулях."
+          }
         }
       ],
       "tuition_fees": [
@@ -967,13 +1265,13 @@
       ],
       "required_documents": [
         {
-          "type": "other",
-          "said": false,
+          "type": "school_diploma",
           "source": "b-psy-a",
+          "said": false,
           "note": {
-            "en": "uni-assist has rules of its own for certificates and translations from Uzbekistan. Read them on www.uni-assist.de before you order translations.",
-            "uz": "O'zbekistonda berilgan hujjat va tarjimalar uchun uni-assistning o'z qoidalari bor. Tarjima buyurtma qilishdan oldin ularni www.uni-assist.de saytida o'qing.",
-            "ru": "У uni-assist свои правила для документов и переводов из Узбекистана. Прочитайте их на www.uni-assist.de до заказа переводов."
+            "en": "The pages of the university name no full list of papers. Ask before you order translations.",
+            "uz": "Universitet sahifalarida hujjatlarning to'liq ro'yxati yo'q. Tarjima buyurtma qilishdan oldin so'rang.",
+            "ru": "На страницах университета нет полного списка документов. Спросите до заказа переводов."
           }
         }
       ]
@@ -996,6 +1294,11 @@
       "months": 24,
       "method": "portal",
       "apply_url": "https://www.uni-assist.de/en/how-to-apply/apply-online/",
+      "note": {
+        "en": "uni-assist has rules of its own for certificates and translations from Uzbekistan. Read them on www.uni-assist.de before you order translations.",
+        "uz": "O'zbekistonda berilgan hujjat va tarjimalar uchun uni-assistning o'z qoidalari bor. Tarjima buyurtma qilishdan oldin ularni www.uni-assist.de saytida o'qing.",
+        "ru": "У uni-assist свои правила для документов и переводов из Узбекистана. Прочитайте их на www.uni-assist.de до заказа переводов."
+      },
       "source": "m-ece",
       "quote": "Beginning of study: Summer and Winter semester Period of study: 4 semesters Language of instruction: English",
       "intakes": [
@@ -1030,6 +1333,16 @@
           "need": "bachelor",
           "source": "a-ece",
           "quote": "Bachelor of Science (B.Sc.) degree in Electrical Engineering, Communications, or a related field with a final grade of 2.5 or higher."
+        },
+        {
+          "kind": "other",
+          "source": "a-ece",
+          "quote": "Bachelor of Science (B.Sc.) degree in Electrical Engineering, Communications, or a related field",
+          "note": {
+            "en": "Your bachelor's is in electrical engineering, communications or a related field. In well-founded exceptional cases the committee decides.",
+            "uz": "Bakalavringiz elektrotexnika, aloqa yoki yaqin sohada. Asosli istisno holatlarda komissiya qaror qiladi.",
+            "ru": "Ваш бакалавриат – по электротехнике, связи или близкой области. В обоснованных исключительных случаях решает комиссия."
+          }
         },
         {
           "kind": "other",
@@ -1162,13 +1475,13 @@
           }
         },
         {
-          "type": "other",
-          "said": false,
+          "type": "uni_diploma",
           "source": "m-ece",
+          "said": false,
           "note": {
-            "en": "uni-assist has rules of its own for certificates and translations from Uzbekistan. Read them on www.uni-assist.de before you order translations.",
-            "uz": "O'zbekistonda berilgan hujjat va tarjimalar uchun uni-assistning o'z qoidalari bor. Tarjima buyurtma qilishdan oldin ularni www.uni-assist.de saytida o'qing.",
-            "ru": "У uni-assist свои правила для документов и переводов из Узбекистана. Прочитайте их на www.uni-assist.de до заказа переводов."
+            "en": "The pages of the university name no full list of papers. Ask before you order translations.",
+            "uz": "Universitet sahifalarida hujjatlarning to'liq ro'yxati yo'q. Tarjima buyurtma qilishdan oldin so'rang.",
+            "ru": "На страницах университета нет полного списка документов. Спросите до заказа переводов."
           }
         }
       ]
@@ -1190,6 +1503,11 @@
       "months": 24,
       "method": "portal",
       "apply_url": "https://www.uni-assist.de/en/how-to-apply/apply-online/",
+      "note": {
+        "en": "uni-assist has rules of its own for certificates and translations from Uzbekistan. Read them on www.uni-assist.de before you order translations.",
+        "uz": "O'zbekistonda berilgan hujjat va tarjimalar uchun uni-assistning o'z qoidalari bor. Tarjima buyurtma qilishdan oldin ularni www.uni-assist.de saytida o'qing.",
+        "ru": "У uni-assist свои правила для документов и переводов из Узбекистана. Прочитайте их на www.uni-assist.de до заказа переводов."
+      },
       "source": "m-ebgo",
       "quote": "Beginning of study: Summer and Winter semester Period of study: 4 semesters Language of instruction: English",
       "intakes": [
@@ -1223,11 +1541,26 @@
           "kind": "education",
           "need": "bachelor",
           "source": "a-ebgo",
+          "quote": "Bachelor degree in Economics, Business Studies or a similar field of study."
+        },
+        {
+          "kind": "other",
+          "source": "a-ebgo",
           "quote": "Bachelor degree in Economics, Business Studies or a similar field of study.",
           "note": {
-            "en": "The bachelor's degree must comprise at least 180 credits.",
-            "uz": "Bakalavr kamida 180 kredit bo'lishi kerak.",
-            "ru": "Бакалавриат должен быть не меньше 180 кредитов."
+            "en": "Your bachelor's is in economics, business or a similar field.",
+            "uz": "Bakalavringiz iqtisodiyot, biznes yoki yaqin sohada.",
+            "ru": "Ваш бакалавриат – по экономике, бизнесу или близкой области."
+          }
+        },
+        {
+          "kind": "other",
+          "source": "a-ebgo",
+          "quote": "acquired a minimum of 180 ECTS-credits (equivalent) in total",
+          "note": {
+            "en": "Your bachelor's has at least 180 ECTS credits, or as many hours counted in another way.",
+            "uz": "Bakalavringiz kamida 180 ECTS kredit yoki boshqa hisobda shuncha hajmga ega.",
+            "ru": "В вашем бакалавриате не меньше 180 кредитов ECTS или столько же в другой системе."
           }
         },
         {
@@ -1242,6 +1575,7 @@
         },
         {
           "kind": "interview",
+          "place": "online",
           "source": "a-ebgo",
           "quote": "Students who pass requirements 1 to 3 but hold a degree from outside the EU are invited to an online interview.",
           "note": {
@@ -1351,13 +1685,13 @@
       ],
       "required_documents": [
         {
-          "type": "other",
-          "said": false,
+          "type": "uni_diploma",
           "source": "m-ebgo",
+          "said": false,
           "note": {
-            "en": "uni-assist has rules of its own for certificates and translations from Uzbekistan. Read them on www.uni-assist.de before you order translations.",
-            "uz": "O'zbekistonda berilgan hujjat va tarjimalar uchun uni-assistning o'z qoidalari bor. Tarjima buyurtma qilishdan oldin ularni www.uni-assist.de saytida o'qing.",
-            "ru": "У uni-assist свои правила для документов и переводов из Узбекистана. Прочитайте их на www.uni-assist.de до заказа переводов."
+            "en": "The pages of the university name no full list of papers. Ask before you order translations.",
+            "uz": "Universitet sahifalarida hujjatlarning to'liq ro'yxati yo'q. Tarjima buyurtma qilishdan oldin so'rang.",
+            "ru": "На страницах университета нет полного списка документов. Спросите до заказа переводов."
           }
         }
       ]
@@ -1380,9 +1714,9 @@
       "method": "portal",
       "apply_url": "https://www.uni-assist.de/en/how-to-apply/apply-online/",
       "note": {
-        "en": "Basic German is helpful but not required.",
-        "uz": "Boshlang'ich nemis tili foydali, lekin shart emas.",
-        "ru": "Начальный немецкий полезен, но не обязателен."
+        "en": "Basic German is helpful but not required. uni-assist has rules of its own for certificates and translations from Uzbekistan. Read them on www.uni-assist.de before you order translations.",
+        "uz": "Boshlang'ich nemis tili foydali, lekin shart emas. O'zbekistonda berilgan hujjat va tarjimalar uchun uni-assistning o'z qoidalari bor. Tarjima buyurtma qilishdan oldin ularni www.uni-assist.de saytida o'qing.",
+        "ru": "Начальный немецкий полезен, но не обязателен. У uni-assist свои правила для документов и переводов из Узбекистана. Прочитайте их на www.uni-assist.de до заказа переводов."
       },
       "source": "m-nano",
       "quote": "Beginning of study: Summer and Winter semester Language of instruction: mainly English Period of study: 4 semesters",
@@ -1418,6 +1752,26 @@
           "need": "bachelor",
           "source": "a-nano",
           "quote": "A bachelor's degree of at least 180 credits (ECTS) in nanoscience or a related field."
+        },
+        {
+          "kind": "other",
+          "source": "a-nano",
+          "quote": "A bachelor's degree of at least 180 credits (ECTS) in nanoscience or a related field.",
+          "note": {
+            "en": "Your bachelor's is in nanoscience or a related field. After physics, chemistry or biology alone you prove courses in the other two; an engineering degree is harder to fit.",
+            "uz": "Bakalavringiz nanofan yoki yaqin sohada. Faqat fizika, kimyo yoki biologiyadan keyin qolgan ikkitasidan kurslar isbotlanadi; muhandislik diplomi bilan qiyinroq.",
+            "ru": "Ваш бакалавриат – по нанонаукам или близкой области. После одной физики, химии или биологии нужно подтвердить курсы по двум другим; с инженерным дипломом труднее."
+          }
+        },
+        {
+          "kind": "other",
+          "source": "a-nano",
+          "quote": "A bachelor's degree of at least 180 credits (ECTS)",
+          "note": {
+            "en": "Your bachelor's has at least 180 ECTS credits, or as many hours counted in another way.",
+            "uz": "Bakalavringiz kamida 180 ECTS kredit yoki boshqa hisobda shuncha hajmga ega.",
+            "ru": "В вашем бакалавриате не меньше 180 кредитов ECTS или столько же в другой системе."
+          }
         },
         {
           "kind": "other",
@@ -1541,13 +1895,13 @@
       ],
       "required_documents": [
         {
-          "type": "other",
-          "said": false,
+          "type": "uni_diploma",
           "source": "m-nano",
+          "said": false,
           "note": {
-            "en": "uni-assist has rules of its own for certificates and translations from Uzbekistan. Read them on www.uni-assist.de before you order translations.",
-            "uz": "O'zbekistonda berilgan hujjat va tarjimalar uchun uni-assistning o'z qoidalari bor. Tarjima buyurtma qilishdan oldin ularni www.uni-assist.de saytida o'qing.",
-            "ru": "У uni-assist свои правила для документов и переводов из Узбекистана. Прочитайте их на www.uni-assist.de до заказа переводов."
+            "en": "The pages of the university name no full list of papers. Ask before you order translations.",
+            "uz": "Universitet sahifalarida hujjatlarning to'liq ro'yxati yo'q. Tarjima buyurtma qilishdan oldin so'rang.",
+            "ru": "На страницах университета нет полного списка документов. Спросите до заказа переводов."
           }
         }
       ]
@@ -1571,9 +1925,9 @@
       "method": "portal",
       "apply_url": "https://www.uni-assist.de/en/how-to-apply/apply-online/",
       "note": {
-        "en": "Lectures are held in Witzenhausen, a small town near Kassel, and on the main campus in Kassel.",
-        "uz": "Darslar Kassel yaqinidagi Witzenhausen shaharchasida va Kasseldagi asosiy kampusda o'tadi.",
-        "ru": "Лекции идут в Витценхаузене, небольшом городе рядом с Касселем, и в главном кампусе в Касселе."
+        "en": "Lectures are held in Witzenhausen, a small town near Kassel, and on the main campus in Kassel. uni-assist has rules of its own for certificates and translations from Uzbekistan. Read them on www.uni-assist.de before you order translations.",
+        "uz": "Darslar Kassel yaqinidagi Witzenhausen shaharchasida va Kasseldagi asosiy kampusda o'tadi. O'zbekistonda berilgan hujjat va tarjimalar uchun uni-assistning o'z qoidalari bor. Tarjima buyurtma qilishdan oldin ularni www.uni-assist.de saytida o'qing.",
+        "ru": "Лекции идут в Витценхаузене, небольшом городе рядом с Касселем, и в главном кампусе в Касселе. У uni-assist свои правила для документов и переводов из Узбекистана. Прочитайте их на www.uni-assist.de до заказа переводов."
       },
       "source": "m-ages",
       "quote": "Beginning of study: Winter semester Period of study: 4 semester Language of instruction: English",
@@ -1601,6 +1955,26 @@
         {
           "kind": "other",
           "source": "a-ages",
+          "quote": "Bachelor degree in Agricultural Sciences, Economics, Social Sciences, Humanities or a similar field of study",
+          "note": {
+            "en": "Your bachelor's is in agriculture, economics, social sciences, humanities or a similar field.",
+            "uz": "Bakalavringiz qishloq xo'jaligi, iqtisodiyot, ijtimoiy, gumanitar fanlar yoki yaqin sohada.",
+            "ru": "Ваш бакалавриат – аграрный, экономический, социальный, гуманитарный или близкий."
+          }
+        },
+        {
+          "kind": "other",
+          "source": "a-ages",
+          "quote": "with a minimum of 180 ECTS-credit or equivalent",
+          "note": {
+            "en": "Your bachelor's has at least 180 ECTS credits, or as many hours counted in another way.",
+            "uz": "Bakalavringiz kamida 180 ECTS kredit yoki boshqa hisobda shuncha hajmga ega.",
+            "ru": "В вашем бакалавриате не меньше 180 кредитов ECTS или столько же в другой системе."
+          }
+        },
+        {
+          "kind": "other",
+          "source": "a-ages",
           "quote": "Grade B (2.4 according to the German grading system) or better",
           "note": {
             "en": "Your final grade is 2.4 or better on the German scale, where 1.0 is the best grade.",
@@ -1610,13 +1984,12 @@
         },
         {
           "kind": "other",
-          "mandatory": false,
           "source": "a-ages",
           "quote": "Students with a Bachelor degree in a related field must have passed professional and methodological courses worth (at least) 60 ECTS-credits in Agricultural Sciences, Economics, Social Sciences or Humanities.",
           "note": {
-            "en": "60 credits in agriculture, economics, social sciences or humanities; what is missing may be made up in extra courses.",
-            "uz": "Qishloq xo'jaligi, iqtisod, ijtimoiy yoki gumanitar fanlardan 60 kredit; yetishmagani qo'shimcha kurslarda to'ldirilishi mumkin.",
-            "ru": "60 кредитов по сельскому хозяйству, экономике, социальным или гуманитарным наукам; недостающее можно добрать на доп. курсах."
+            "en": "You have 60 ECTS in agriculture, economics, social sciences or humanities, or a degree in them. Who falls short may be admitted with preparatory courses, case by case.",
+            "uz": "Qishloq xo'jaligi, iqtisodiyot, ijtimoiy yoki gumanitar fanlardan 60 ECTS yoki diplomingiz bor. Yetmasa, har bir holat alohida ko'rilib, tayyorlov kurslari bilan qabul qilinishi mumkin.",
+            "ru": "У вас 60 ECTS по аграрным, экономическим, социальным или гуманитарным наукам либо диплом по ним. Если не хватает, могут принять с подготовительными курсами, решают по каждому случаю."
           }
         }
       ],
@@ -1730,13 +2103,13 @@
           }
         },
         {
-          "type": "other",
-          "said": false,
+          "type": "uni_diploma",
           "source": "m-ages",
+          "said": false,
           "note": {
-            "en": "uni-assist has rules of its own for certificates and translations from Uzbekistan. Read them on www.uni-assist.de before you order translations.",
-            "uz": "O'zbekistonda berilgan hujjat va tarjimalar uchun uni-assistning o'z qoidalari bor. Tarjima buyurtma qilishdan oldin ularni www.uni-assist.de saytida o'qing.",
-            "ru": "У uni-assist свои правила для документов и переводов из Узбекистана. Прочитайте их на www.uni-assist.de до заказа переводов."
+            "en": "The pages of the university name no full list of papers. Ask before you order translations.",
+            "uz": "Universitet sahifalarida hujjatlarning to'liq ro'yxati yo'q. Tarjima buyurtma qilishdan oldin so'rang.",
+            "ru": "На страницах университета нет полного списка документов. Спросите до заказа переводов."
           }
         }
       ]
@@ -1760,9 +2133,9 @@
       "method": "portal",
       "apply_url": "https://www.uni-assist.de/en/how-to-apply/apply-online/",
       "note": {
-        "en": "A joint degree with Fulda University of Applied Sciences; lectures are in Witzenhausen and Fulda. The page of its conditions did not open.",
-        "uz": "Fulda amaliy fanlar universiteti bilan qo'shma diplom; darslar Witzenhausen va Fuldada. Shartlar sahifasi ochilmadi.",
-        "ru": "Совместный диплом с Высшей школой Фульды; занятия в Витценхаузене и Фульде. Страница с условиями не открылась."
+        "en": "A joint degree with Fulda University of Applied Sciences; lectures are in Witzenhausen and Fulda. The page of its conditions did not open. uni-assist has rules of its own for certificates and translations from Uzbekistan. Read them on www.uni-assist.de before you order translations.",
+        "uz": "Fulda amaliy fanlar universiteti bilan qo'shma diplom; darslar Witzenhausen va Fuldada. Shartlar sahifasi ochilmadi. O'zbekistonda berilgan hujjat va tarjimalar uchun uni-assistning o'z qoidalari bor. Tarjima buyurtma qilishdan oldin ularni www.uni-assist.de saytida o'qing.",
+        "ru": "Совместный диплом с Высшей школой Фульды; занятия в Витценхаузене и Фульде. Страница с условиями не открылась. У uni-assist свои правила для документов и переводов из Узбекистана. Прочитайте их на www.uni-assist.de до заказа переводов."
       },
       "source": "m-ifbc",
       "quote": "Beginning of study: Winter semester Period of study: 4 semester Language of instruction: English",
@@ -1848,13 +2221,13 @@
       ],
       "required_documents": [
         {
-          "type": "other",
-          "said": false,
+          "type": "uni_diploma",
           "source": "m-ifbc",
+          "said": false,
           "note": {
-            "en": "uni-assist has rules of its own for certificates and translations from Uzbekistan. Read them on www.uni-assist.de before you order translations.",
-            "uz": "O'zbekistonda berilgan hujjat va tarjimalar uchun uni-assistning o'z qoidalari bor. Tarjima buyurtma qilishdan oldin ularni www.uni-assist.de saytida o'qing.",
-            "ru": "У uni-assist свои правила для документов и переводов из Узбекистана. Прочитайте их на www.uni-assist.de до заказа переводов."
+            "en": "The pages of the university name no full list of papers. Ask before you order translations.",
+            "uz": "Universitet sahifalarida hujjatlarning to'liq ro'yxati yo'q. Tarjima buyurtma qilishdan oldin so'rang.",
+            "ru": "На страницах университета нет полного списка документов. Спросите до заказа переводов."
           }
         }
       ]
@@ -1877,6 +2250,11 @@
       "months": 24,
       "method": "portal",
       "apply_url": "https://www.uni-assist.de/en/how-to-apply/apply-online/",
+      "note": {
+        "en": "uni-assist has rules of its own for certificates and translations from Uzbekistan. Read them on www.uni-assist.de before you order translations.",
+        "uz": "O'zbekistonda berilgan hujjat va tarjimalar uchun uni-assistning o'z qoidalari bor. Tarjima buyurtma qilishdan oldin ularni www.uni-assist.de saytida o'qing.",
+        "ru": "У uni-assist свои правила для документов и переводов из Узбекистана. Прочитайте их на www.uni-assist.de до заказа переводов."
+      },
       "source": "m-gped",
       "quote": "Beginning of study: Winter semester Period of study: 4 semesters Language of instruction: English",
       "intakes": [
@@ -1899,6 +2277,26 @@
           "need": "bachelor",
           "source": "a-gped",
           "quote": "A bachelor's degree in social sciences, political science, economics, law, or a related field with a program duration of at least 6 semesters;"
+        },
+        {
+          "kind": "other",
+          "source": "a-gped",
+          "quote": "A bachelor's degree in social sciences, political science, economics, law, or a related field",
+          "note": {
+            "en": "Your bachelor's is in social sciences, politics, economics, law or a related field.",
+            "uz": "Bakalavringiz ijtimoiy fanlar, siyosatshunoslik, iqtisodiyot, huquq yoki yaqin sohada.",
+            "ru": "Ваш бакалавриат – по социальным наукам, политологии, экономике, праву или близкой области."
+          }
+        },
+        {
+          "kind": "other",
+          "source": "a-gped",
+          "quote": "with a program duration of at least 6 semesters",
+          "note": {
+            "en": "Your bachelor's lasts at least six semesters.",
+            "uz": "Bakalavringiz kamida olti semestr davom etadi.",
+            "ru": "Ваш бакалавриат длится не меньше шести семестров."
+          }
         },
         {
           "kind": "other",
@@ -2042,13 +2440,13 @@
           }
         },
         {
-          "type": "other",
-          "said": false,
+          "type": "uni_diploma",
           "source": "m-gped",
+          "said": false,
           "note": {
-            "en": "uni-assist has rules of its own for certificates and translations from Uzbekistan. Read them on www.uni-assist.de before you order translations.",
-            "uz": "O'zbekistonda berilgan hujjat va tarjimalar uchun uni-assistning o'z qoidalari bor. Tarjima buyurtma qilishdan oldin ularni www.uni-assist.de saytida o'qing.",
-            "ru": "У uni-assist свои правила для документов и переводов из Узбекистана. Прочитайте их на www.uni-assist.de до заказа переводов."
+            "en": "The pages of the university name no full list of papers. Ask before you order translations.",
+            "uz": "Universitet sahifalarida hujjatlarning to'liq ro'yxati yo'q. Tarjima buyurtma qilishdan oldin so'rang.",
+            "ru": "На страницах университета нет полного списка документов. Спросите до заказа переводов."
           }
         }
       ]
@@ -2071,9 +2469,9 @@
       "method": "portal",
       "apply_url": "https://www.uni-assist.de/en/how-to-apply/apply-online/",
       "note": {
-        "en": "Meant for people who work in trade unions and labour movements.",
-        "uz": "Kasaba uyushmalari va mehnat harakatida ishlaydiganlar uchun.",
-        "ru": "Для тех, кто работает в профсоюзах и рабочем движении."
+        "en": "Meant for people who work in trade unions and labour movements. uni-assist has rules of its own for certificates and translations from Uzbekistan. Read them on www.uni-assist.de before you order translations.",
+        "uz": "Kasaba uyushmalari va mehnat harakatida ishlaydiganlar uchun. O'zbekistonda berilgan hujjat va tarjimalar uchun uni-assistning o'z qoidalari bor. Tarjima buyurtma qilishdan oldin ularni www.uni-assist.de saytida o'qing.",
+        "ru": "Для тех, кто работает в профсоюзах и рабочем движении. У uni-assist свои правила для документов и переводов из Узбекистана. Прочитайте их на www.uni-assist.de до заказа переводов."
       },
       "source": "m-lpg",
       "quote": "Beginning of study: Winter semester Language of instruction: English Period of study: 2 semesters",
@@ -2101,6 +2499,16 @@
             "en": "240 credits are asked for; with fewer you are admitted on condition that you earn the rest.",
             "uz": "240 kredit so'raladi; kam bo'lsa, qolganini to'plash sharti bilan qabul qilinadi.",
             "ru": "Нужно 240 кредитов; с меньшим числом принимают при условии добрать остальное."
+          }
+        },
+        {
+          "kind": "other",
+          "source": "lpg-f",
+          "quote": "Bachelor degree or equivalent in economics, law, pedagogy or social sciences;",
+          "note": {
+            "en": "Your bachelor's is in economics, law, pedagogy or social sciences.",
+            "uz": "Bakalavringiz iqtisodiyot, huquq, pedagogika yoki ijtimoiy fanlar bo'yicha.",
+            "ru": "Ваш бакалавриат – по экономике, праву, педагогике или социальным наукам."
           }
         },
         {
@@ -2230,13 +2638,13 @@
           }
         },
         {
-          "type": "other",
-          "said": false,
+          "type": "uni_diploma",
           "source": "m-lpg",
+          "said": false,
           "note": {
-            "en": "uni-assist has rules of its own for certificates and translations from Uzbekistan. Read them on www.uni-assist.de before you order translations.",
-            "uz": "O'zbekistonda berilgan hujjat va tarjimalar uchun uni-assistning o'z qoidalari bor. Tarjima buyurtma qilishdan oldin ularni www.uni-assist.de saytida o'qing.",
-            "ru": "У uni-assist свои правила для документов и переводов из Узбекистана. Прочитайте их на www.uni-assist.de до заказа переводов."
+            "en": "The pages of the university name no full list of papers. Ask before you order translations.",
+            "uz": "Universitet sahifalarida hujjatlarning to'liq ro'yxati yo'q. Tarjima buyurtma qilishdan oldin so'rang.",
+            "ru": "На страницах университета нет полного списка документов. Спросите до заказа переводов."
           }
         }
       ]
@@ -2260,9 +2668,9 @@
       "method": "portal",
       "apply_url": "https://www.uni-assist.de/en/how-to-apply/apply-online/",
       "note": {
-        "en": "The page says that the programme was still being accredited, to be finished in October 2026: ask about the result.",
-        "uz": "Sahifada dastur hali akkreditatsiyada, 2026-yil oktabrda tugashi kerak deyilgan: natijasini so'rang.",
-        "ru": "На странице сказано, что программа ещё проходит аккредитацию, завершение – октябрь 2026 года: уточните результат."
+        "en": "The page says that the programme was still being accredited, to be finished in October 2026: ask about the result. uni-assist has rules of its own for certificates and translations from Uzbekistan. Read them on www.uni-assist.de before you order translations.",
+        "uz": "Sahifada dastur hali akkreditatsiyada, 2026-yil oktabrda tugashi kerak deyilgan: natijasini so'rang. O'zbekistonda berilgan hujjat va tarjimalar uchun uni-assistning o'z qoidalari bor. Tarjima buyurtma qilishdan oldin ularni www.uni-assist.de saytida o'qing.",
+        "ru": "На странице сказано, что программа ещё проходит аккредитацию, завершение – октябрь 2026 года: уточните результат. У uni-assist свои правила для документов и переводов из Узбекистана. Прочитайте их на www.uni-assist.de до заказа переводов."
       },
       "source": "m-sps",
       "quote": "Start: Winter semester Duration/scope: 4 semesters Language of instruction: English",
@@ -2285,11 +2693,26 @@
           "kind": "education",
           "need": "bachelor",
           "source": "sps-a",
+          "quote": "Passed Bachelor's examination in Sustainability Studies or in a social, socio-cultural or humanities degree program"
+        },
+        {
+          "kind": "other",
+          "source": "sps-a",
           "quote": "Passed Bachelor's examination in Sustainability Studies or in a social, socio-cultural or humanities degree program",
           "note": {
-            "en": "At least 6 semesters and 180 credits.",
-            "uz": "Kamida 6 semestr va 180 kredit.",
-            "ru": "Не меньше 6 семестров и 180 кредитов."
+            "en": "Your bachelor's is in sustainability, or in a social, socio-cultural or humanities subject.",
+            "uz": "Bakalavringiz barqaror rivojlanish, ijtimoiy, ijtimoiy-madaniy yoki gumanitar yo'nalishda.",
+            "ru": "Ваш бакалавриат – по устойчивому развитию, социальным, культурным или гуманитарным наукам."
+          }
+        },
+        {
+          "kind": "other",
+          "source": "sps-a",
+          "quote": "with proof of a standard period of study of at least 6 semesters and 180 credits",
+          "note": {
+            "en": "Your bachelor's has a standard length of at least six semesters and 180 credits.",
+            "uz": "Bakalavringizning belgilangan muddati kamida olti semestr va 180 kredit.",
+            "ru": "Нормативный срок вашего бакалавриата – не меньше шести семестров и 180 кредитов."
           }
         }
       ],
@@ -2393,13 +2816,13 @@
       ],
       "required_documents": [
         {
-          "type": "other",
-          "said": false,
+          "type": "uni_diploma",
           "source": "m-sps",
+          "said": false,
           "note": {
-            "en": "uni-assist has rules of its own for certificates and translations from Uzbekistan. Read them on www.uni-assist.de before you order translations.",
-            "uz": "O'zbekistonda berilgan hujjat va tarjimalar uchun uni-assistning o'z qoidalari bor. Tarjima buyurtma qilishdan oldin ularni www.uni-assist.de saytida o'qing.",
-            "ru": "У uni-assist свои правила для документов и переводов из Узбекистана. Прочитайте их на www.uni-assist.de до заказа переводов."
+            "en": "The pages of the university name no full list of papers. Ask before you order translations.",
+            "uz": "Universitet sahifalarida hujjatlarning to'liq ro'yxati yo'q. Tarjima buyurtma qilishdan oldin so'rang.",
+            "ru": "На страницах университета нет полного списка документов. Спросите до заказа переводов."
           }
         }
       ]
@@ -2428,9 +2851,9 @@
       "method": "portal",
       "apply_url": "https://www.uni-assist.de/en/how-to-apply/apply-online/",
       "note": {
-        "en": "First find a professor who agrees to supervise you and sign the supervision agenda; only then apply. The formal check takes about four weeks. The page names no closing day and no language of the thesis.",
-        "uz": "Avval rahbarlikka rozi professorni toping va rahbarlik kelishuvini imzolang, ariza shundan keyin. Rasmiy tekshiruv taxminan to'rt hafta. Sahifada muddat va dissertatsiya tili ko'rsatilmagan.",
-        "ru": "Сначала найдите профессора, согласного руководить, и подпишите с ним соглашение; только потом подавайте. Формальная проверка занимает около четырёх недель. Срок и язык диссертации на странице не названы."
+        "en": "First find a professor who agrees to supervise you and sign the supervision agenda; only then apply. The formal check takes about four weeks. The page names no closing day and no language of the thesis. uni-assist has rules of its own for certificates and translations from Uzbekistan. Read them on www.uni-assist.de before you order translations.",
+        "uz": "Avval rahbarlikka rozi professorni toping va rahbarlik kelishuvini imzolang, ariza shundan keyin. Rasmiy tekshiruv taxminan to'rt hafta. Sahifada muddat va dissertatsiya tili ko'rsatilmagan. O'zbekistonda berilgan hujjat va tarjimalar uchun uni-assistning o'z qoidalari bor. Tarjima buyurtma qilishdan oldin ularni www.uni-assist.de saytida o'qing.",
+        "ru": "Сначала найдите профессора, согласного руководить, и подпишите с ним соглашение; только потом подавайте. Формальная проверка занимает около четырёх недель. Срок и язык диссертации на странице не названы. У uni-assist свои правила для документов и переводов из Узбекистана. Прочитайте их на www.uni-assist.de до заказа переводов."
       },
       "source": "phd-foreign",
       "quote": "From May 2025, prospective doctoral candidates with international certificates must apply via the employment and service center for international applications, uni-assist.",
@@ -2473,9 +2896,9 @@
           "source": "phd-foreign",
           "quote": "All doctoral candidates at the University of Kassel must sign an agreement with their supervisor, what is known as the supervision agenda.",
           "note": {
-            "en": "A professor in Kassel has agreed to supervise you, or you are ready to look for one first.",
-            "uz": "Kasseldagi professor rahbarlikka rozi bo'lgan yoki avval izlashga tayyorsiz.",
-            "ru": "Профессор в Касселе согласился руководить вами, или вы готовы сначала его искать."
+            "en": "A professor in Kassel has agreed to supervise you. If nobody has yet, look for a supervisor first.",
+            "uz": "Kasseldagi professor sizga rahbarlik qilishga rozi bo'lgan. Hali hech kim rozi bo'lmagan bo'lsa, avval rahbar izlang.",
+            "ru": "Профессор в Касселе согласился руководить вами. Если ещё никто не согласился, сначала найдите руководителя."
           }
         }
       ],
@@ -2599,16 +3022,6 @@
           "type": "passport",
           "source": "phd-foreign",
           "quote": "Copy of identity card or passport"
-        },
-        {
-          "type": "other",
-          "said": false,
-          "source": "phd-foreign",
-          "note": {
-            "en": "uni-assist has rules of its own for certificates and translations from Uzbekistan. Read them on www.uni-assist.de before you order translations.",
-            "uz": "O'zbekistonda berilgan hujjat va tarjimalar uchun uni-assistning o'z qoidalari bor. Tarjima buyurtma qilishdan oldin ularni www.uni-assist.de saytida o'qing.",
-            "ru": "У uni-assist свои правила для документов и переводов из Узбекистана. Прочитайте их на www.uni-assist.de до заказа переводов."
-          }
         }
       ]
     }

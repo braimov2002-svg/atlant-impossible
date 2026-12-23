@@ -44,6 +44,12 @@ const FULL: [FactTable, Raw][] = [
   ['required_documents', { type: 'school_diploma', required: false, apostille: 'after', translate: ['en', 'ko'], original: 'yes', later: true, direct: true }],
   ...(['funds', 'language', 'interview', 'document', 'fee', 'work', 'other'].map((kind) => ['country_visa_rules', { kind, levels: ['bachelor', 'master'], amount: 10_000_000, currency: 'KRW', note: T('For a year') }]) as [FactTable, Raw][]),
   ['admission_requirements', { kind: 'ordinary' }],
+  ['intakes', { term: '2027-03', closes: '2026-11-15', docs_by: '2026-11-20', postmark: true }],
+  ['admission_requirements', { kind: 'years', min: 12, foundation: true }],
+  ['admission_requirements', { kind: 'exam', test: 'sat', min: 960, issued_from: '2024-01-01', group: 'aptitude' }],
+  ['admission_requirements', { kind: 'other', group: 'aptitude', note: T('A TestAS result') }],
+  ...(['interview', 'exam'].flatMap((form) => ['online', 'onsite'].map((place) => ['admission_requirements', { kind: 'interview', form, place }])) as [FactTable, Raw][]),
+  ['language_routes', { kind: 'certificate', test: 'cefr_de', min_total: 6, issued_from: '2024-09-15', max_months: 24, only: true, note: T('Only the Goethe-Zertifikat C2') }],
 ];
 const scoped = (table: FactTable, raw: Raw): Raw => ({ ...raw, note: raw.note ?? T('Closes at 18:00 there'), quote: 'As the page has it', ...(spec(table).term ? { term: '2027-03' } : {}), ...(spec(table).citizenship ? { citizenship: 'UZ' } : {}) });
 const BROKEN = /undefined|null|NaN|\{|\}|\[object|, ,|\s,|: *$|^[^\p{L}\d]*$/u;
@@ -59,6 +65,16 @@ describe('a row in words', () => {
     expect(say('admission_requirements', FULL[6][1], { country: 'KR' })).not.toContain('that country');
     expect(say('scholarships', FULL.find(([t]) => t === 'scholarships')![1])).toBe('New student: covers a part of the tuition');
     expect(say('country_visa_rules', { kind: 'funds', amount: 10_000_000, currency: 'KRW', levels: ['bachelor'] })).toBe('Money for the visa: 10,000,000 KRW, only for these levels: bachelor\'s');
+  });
+  it('says which certificates count, what stands in for what, and what is still ahead', () => {
+    const at = (table: FactTable, raw: Raw) => say(table, raw);
+    expect(at('intakes', { term: '2027-03', closes: '2026-11-15', docs_by: '2026-11-20', postmark: true })).toContain('documents posted by 20 November');
+    expect(at('admission_requirements', { kind: 'years', min: 12, foundation: true })).toContain('a foundation year makes up for one missing year');
+    expect(at('admission_requirements', { kind: 'exam', test: 'sat', min: 960, issued_from: '2024-01-01', group: 'aptitude' })).toMatch(/SAT 960.*1 January 2024.*one of the group “aptitude” is enough/);
+    expect(at('language_routes', { kind: 'certificate', test: 'ielts', min_total: 6, issued_from: '2025-02-04', max_months: 24, only: true, note: T('x') })).toMatch(/4 February 2025.*24 months.*not every one counts/);
+    const [talk, exam] = ['interview', 'exam'].map((form) => at('admission_requirements', { kind: 'interview', form, place: 'onsite' }));
+    expect(talk).not.toBe(exam);
+    expect(exam).toMatch(/exam/);
   });
   it('a year is written once while it stays the same, and never left out', () => {
     expect(say('intakes', { term: '2027-03', opens: '2026-12-10', closes: '2027-01-20', result_on: '2027-02-05' })).toBe('Applications for March 2027: 10 December 2026 – 20 January 2027, the answer on 5 February');
@@ -191,9 +207,14 @@ describe('what is wrong with a row', () => {
     expect(wrong('language_routes', { kind: 'conditional', test: 'topik' })).toEqual(['Lowest total: The exam and the score go together.']);
     expect(wrong('programs', { code: 'b', name: T('B'), level: 'bachelor' })).toEqual(['Language of teaching: Choose at least one.', 'Fields of study: Choose at least one.']);
   });
+  it('a certificate of some kinds only says in its note which, and only a certificate can be too old', () => {
+    expect(wrong('language_routes', { kind: 'certificate', test: 'ielts', min_total: 6, only: true })).toEqual(['Note for the student: Say in the note which certificates count.']);
+    expect(wrong('language_routes', { kind: 'conditional', language: 'de', max_months: 24 })).toEqual(['Exam: This is about a certificate: choose the exam.']);
+  });
   it('every rule of the catalog has its sentence, in every language', () => {
     const rules: [AnyTable, string][] = [
-      ['accreditations', 'valid_until:order'], ['programs', 'code:invalid'], ['programs', 'code:fixed'], ['intakes', 'closes:order'], ['intakes', 'closes:required'], ['intakes', 'result_on:order'], ['intakes', 'starts_on:order'], ['intakes', 'term:required'],
+      ['accreditations', 'valid_until:order'], ['programs', 'code:invalid'], ['programs', 'code:fixed'], ['intakes', 'closes:order'], ['intakes', 'closes:required'], ['intakes', 'result_on:order'], ['intakes', 'starts_on:order'], ['intakes', 'term:required'], ['intakes', 'docs_by:required'],
+      ['admission_requirements', 'group:invalid'], ['language_routes', 'note:required'], ['language_routes', 'issued_from:invalid'], ['language_routes', 'max_months:invalid'],
       ['admission_requirements', 'note:required'], ['admission_requirements', 'on:invalid'], ['language_routes', 'kind:invalid'], ['language_routes', 'min_total:required'], ['language_routes', 'min_total:score'], ['language_routes', 'sections:invalid'],
       ['tuition_fees', 'amount_min:required'], ['tuition_fees', 'amount_max:order'], ['country_visa_rules', 'currency:required'], ['sources', 'url:invalid'], ['sources', 'title:required'], ['institutions', 'slug:invalid'], ['institutions', 'submit:later'], ['programs', 'source_id:required'],
     ];

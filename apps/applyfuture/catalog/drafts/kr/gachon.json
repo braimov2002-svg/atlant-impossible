@@ -235,11 +235,10 @@
     },
     {
      "kind": "other",
-     "mandatory": false,
      "note": {
-      "en": "Video of your work for art and music: applicants to Arts and Design or Music upload a clip of up to 2 minutes with the online form. Other majors need none.",
-      "uz": "San'at va musiqa uchun ish videosi: Arts and Design yoki Music yo'nalishiga topshirganlar onlayn arizaga 2 daqiqagacha video yuklaydi. Boshqa yo'nalishlarga kerak emas.",
-      "ru": "Видео работы для искусства и музыки: поступающие на Arts and Design или Music загружают с заявкой ролик до 2 минут. Для других направлений он не нужен."
+      "en": "You do not choose Arts and Design or Music, or you will upload a video of your work with the online form, up to 2 minutes long.",
+      "uz": "Siz Arts and Design yoki Music yo'nalishini tanlamaysiz yoki onlayn arizaga ishingizning 2 daqiqagacha videosini yuklaysiz.",
+      "ru": "Вы не выбираете Arts and Design или Music или загрузите с онлайн-заявкой видео своей работы до 2 минут."
      },
      "source": "guide",
      "quote": "Arts & Design(Fine arts, Sculpture, Visual design, Industrial design), Music(All)  Document Screening(100%) + Portfolio(100%) … All the portfolio has to be uploaded",
@@ -684,11 +683,10 @@
     },
     {
      "kind": "other",
-     "mandatory": false,
      "note": {
-      "en": "Interview for the four health majors, held online by video: dental hygiene, radiology, physical therapy and emergency medical technology. The other majors have none.",
-      "uz": "To'rtta sog'liqni saqlash yo'nalishi uchun suhbat, onlayn video orqali: tish gigiyenasi, radiologiya, fizioterapiya va shoshilinch tibbiy yordam. Qolganlarida suhbat yo'q.",
-      "ru": "Собеседование для четырёх медицинских направлений, онлайн по видео: гигиена зубов, радиология, физиотерапия и скорая помощь. У остальных его нет."
+      "en": "You do not choose dental hygiene, radiology, physical therapy or emergency medical technology, or you will take part in an online interview by video. The other majors have none.",
+      "uz": "Siz tish gigiyenasi, radiologiya, fizioterapiya yoki shoshilinch tibbiy yordamni tanlamaysiz yoki video orqali onlayn suhbatda qatnashasiz. Qolgan yo'nalishlarda suhbat yo'q.",
+      "ru": "Вы не выбираете гигиену зубов, радиологию, физиотерапию или скорую помощь или пройдёте онлайн-собеседование по видео. На других направлениях его нет."
      },
      "source": "guide-ko",
      "quote": "치위생학과 … 응급구조학과 … 물리치료학과 … 방사선학과 … 면접심사는 비대면(화상) 방식으로 진행하며 종합적으로 고려하여 심사합니다. [English: Dental Hygiene, Emergency Medical Technology, Physical Therapy, Radiology; the interview is held remotely (by video) and judged as a whole]",
@@ -1046,13 +1044,14 @@
      "test": "cefr_en",
      "min_total": 4,
      "note": {
-      "en": "Only an official result of Cambridge counts.",
-      "uz": "Faqat Cambridge rasmiy natijasi hisobga olinadi.",
-      "ru": "Считается только официальный результат Cambridge."
+      "en": "Only an official result of a Cambridge exam counts.",
+      "uz": "Faqat Cambridge imtihonining rasmiy natijasi hisobga olinadi.",
+      "ru": "Считается только официальный результат экзамена Cambridge."
      },
      "source": "guide",
      "quote": "CEFR B2 or higher achieved(only the official score by Cambridge institution is allowed)",
-     "term": "2027-03"
+     "term": "2027-03",
+     "only": true
     }
    ],
    "tuition_fees": [

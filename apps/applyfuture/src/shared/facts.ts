@@ -42,27 +42,31 @@ const unlessNot: FieldSpec = { kind: 'flag', yes: true };
 const lang = one(keys(TEACH_LANGS));
 const place = one(['online', 'onsite']);
 const exam = one(keys(TESTS), true);
+/** A short word: the rows that share it are alternatives, one of them is enough. */
+const group: FieldSpec = { kind: 'text', max: 24 };
+/** Which certificates of a kind count: taken since a day, not older than so many months on the day of applying, or only some, which the note names. */
+const LIMITS = { issued_from: day, max_months: number(1, 120), only: flag };
 const MONEY = 1e10;
 
 const REQUIREMENTS: Record<RequirementKind, Record<string, FieldSpec>> = {
   education: { need: one(['school', 'bachelor', 'master'], true), rule: one(['foundation', 'lyceum']), expected: { kind: 'yesno' } },
   grade: { on: { kind: 'marks' } },
   ordinary: {},
-  years: { min: number(1, 25, true) },
+  years: { min: number(1, 25, true), foundation: flag },
   foreign: { parents: flag },
   funds: { amount: number(0, MONEY, true), currency: one(CURRENCIES, true) },
   age: { min: number(0, 99), max: number(0, 99) },
   gap: { max: number(0, 60, true) },
   work: { years: number(0, 60, true) },
-  exam: { test: exam, min: number(0, 2000, true) },
-  interview: {}, contest: {}, women: {}, other: {},
+  exam: { test: exam, min: number(0, 2000, true), issued_from: day, group },
+  interview: { form: one(['interview', 'exam']), place }, contest: {}, women: {}, other: { group },
 };
 const ROUTES: Record<RouteKind | 'any', Record<string, FieldSpec>> = {
-  certificate: { test: exam, min_total: number(0, 2000, true), sections: { kind: 'parts' }, to_start: flag },
+  certificate: { test: exam, min_total: number(0, 2000, true), sections: { kind: 'parts' }, to_start: flag, ...LIMITS },
   own_exam: { language: lang, place },
   interview: { language: lang, place },
   moi: { language: { ...lang, must: true } },
-  conditional: { language: lang, course: { kind: 'text', max: 60 }, test: one(keys(TESTS)), min_total: number(0, 2000) },
+  conditional: { language: lang, course: { kind: 'text', max: 60 }, test: one(keys(TESTS)), min_total: number(0, 2000), ...LIMITS },
   none: {},
   any: {},
 };
@@ -81,7 +85,7 @@ export const TABLES = {
   },
   intakes: {
     parent: 'program', term: 'must', citizenship: true,
-    fields: { opens: day, closes: day, docs_by: day, result_on: day, starts_on: day, rolling: flag, soft: flag },
+    fields: { opens: day, closes: day, docs_by: day, result_on: day, starts_on: day, rolling: flag, soft: flag, postmark: flag },
   },
   admission_requirements: {
     parent: 'program', term: 'may', citizenship: true,
@@ -264,6 +268,7 @@ function sense(table: FactTable, r: FactRow): string[] {
       order('opens', 'closes'); order('closes', 'result_on');
       if (r.closes && r.term && (r.closes as string).slice(0, 7) > (r.term as string) && !r.rolling) out.push('closes:order');
       if (!r.opens && !r.closes && !r.rolling) out.push('closes:required');
+      if (r.postmark && !r.docs_by) out.push('docs_by:required');
       if (r.starts_on && r.term && Math.abs(Number((r.starts_on as string).slice(0, 4)) * 12 + Number((r.starts_on as string).slice(5, 7)) - Number((r.term as string).slice(0, 4)) * 12 - Number((r.term as string).slice(5))) > 1) out.push('starts_on:order');
       break;
     case 'admission_requirements':
@@ -271,11 +276,14 @@ function sense(table: FactTable, r: FactRow): string[] {
       if (r.kind === 'age' && r.min === null && r.max === null) out.push('min:required');
       if (r.kind === 'age' && r.min !== null && r.max !== null && r.min! > r.max!) out.push('max:order');
       if (r.kind === 'other' && !r.note) out.push('note:required');
+      if (r.group && !/^[a-z0-9][a-z0-9-]*$/.test(r.group as string)) out.push('group:invalid');
       break;
     case 'language_routes':
       if (r.kind === 'any') out.push('kind:invalid');
       if (r.kind === 'certificate' || (r.kind === 'conditional' && r.test)) test('min_total');
       if (r.kind === 'conditional' && !!r.test !== (r.min_total !== null)) out.push('min_total:required');
+      if (!r.test && (r.issued_from || r.max_months || r.only)) out.push('test:required');
+      if (r.only && !r.note) out.push('note:required');
       break;
     case 'tuition_fees':
       if (r.amount_min === null) out.push('amount_min:required');

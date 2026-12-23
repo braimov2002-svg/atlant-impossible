@@ -607,12 +607,13 @@
           "quote": "Successful applicants will be selected in descending order of total score"
         },
         {
-          "kind": "other",
+          "kind": "interview",
+          "form": "exam",
           "term": "2027-03",
           "note": {
-            "en": "Your drawings or videos pass the first stage: five hand-made A4 drawings for art and design, videos for film and for music. Without a pass the papers are not looked at.",
-            "uz": "Rasmlaringiz yoki videolaringiz birinchi bosqichdan o'tadi: san'at va dizaynga A4 da qo'lda chizilgan beshta rasm, kino va musiqaga videolar. O'tmasa, hujjatlar ko'rilmaydi.",
-            "ru": "Ваши рисунки или видео проходят первый этап: пять рисунков от руки формата А4 для искусства и дизайна, видео для кино и музыки. Без этого документы не смотрят."
+            "en": "Your drawings or videos are judged first: five hand-made A4 drawings for art and design, videos for film and for music. Without a pass the papers are not looked at.",
+            "uz": "Avval rasmlaringiz yoki videolaringiz baholanadi: san'at va dizaynga A4 da qo'lda chizilgan beshta rasm, kino va musiqaga videolar. O'tmasa, hujjatlar ko'rilmaydi.",
+            "ru": "Сначала оценивают ваши рисунки или видео: пять рисунков от руки формата А4 для искусства и дизайна, видео для кино и музыки. Без этого документы не смотрят."
           },
           "source": "guide",
           "quote": "Submitted works will be evaluated as either pass or non-pass. Applicants receiving a non-pass will be disqualified in … the first stage."
@@ -2263,6 +2264,18 @@
           },
           "source": "language",
           "quote": "Original bank statement of over 10,000 US dollars … The applicant's or his/her parents' bank balance certificate can be submitted."
+        },
+        {
+          "kind": "other",
+          "citizenship": "UZ",
+          "mandatory": true,
+          "note": {
+            "en": "You or your parents can keep the needed sum, more than 10,000 US dollars, on deposit at the bank for twelve months. The English page says twelve, the Korean one at least six: if you can only do six, ask first.",
+            "uz": "Siz yoki ota-onangiz kerakli pulni, 10 000 AQSh dollaridan ortig'ini, bankda o'n ikki oy omonatda saqlay olasiz. Inglizcha sahifada o'n ikki oy, koreyschasida kamida olti oy yozilgan: faqat olti oyga qo'ya olsangiz, avval so'rang.",
+            "ru": "Вы или ваши родители можете держать нужную сумму, больше 10 000 долларов США, на вкладе в банке двенадцать месяцев. На английской странице сказано двенадцать, на корейской – не меньше шести: если можете только на шесть, сначала спросите."
+          },
+          "source": "language",
+          "quote": "Other countries (Southeast Asia, Central Asia, Africa, etc.) … Original bank statement of over 10,000 US dollars (It should prove that the balance will stay there for 12 months)"
         },
         {
           "kind": "interview",

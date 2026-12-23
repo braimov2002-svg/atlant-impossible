@@ -414,14 +414,16 @@
           "quote": "A school leaving certificate that enables the student to apply for a bachelor programme in the country it was issued in."
         },
         {
-          "kind": "other",
-          "note": {
-            "en": "Entrance test of Gisma: language, thinking skills and basics of your subject, 45 minutes each, online or on campus. Those who finish the Foundation Programme here do not need it.",
-            "uz": "Gisma kirish testi: til, fikrlash va sohangiz asoslari, har biri 45 daqiqa, onlayn yoki kampusda. Shu yerdagi Foundation Programme'ni bitirganlarga kerak emas.",
-            "ru": "Вступительный тест Gisma: язык, мышление и основы вашего предмета, по 45 минут, онлайн или в кампусе. Окончившим здешнюю Foundation Programme он не нужен."
-          },
+          "kind": "interview",
+          "form": "exam",
+          "place": "online",
           "source": "u-bsc-business-management",
-          "quote": "International students must conduct an entrance test."
+          "quote": "International students must conduct an entrance test.",
+          "note": {
+            "en": "Online or on campus in Berlin (the day is not named): a written entrance test of language, thinking skills and basics of your subject, 45 minutes each. Those who finish the Foundation Programme here do not need it.",
+            "uz": "Onlayn yoki Berlindagi kampusda (kuni aytilmagan): til, fikrlash va sohangiz asoslaridan yozma kirish testi, har biri 45 daqiqa. Shu yerdagi Foundation Programme'ni bitirganlarga kerak emas.",
+            "ru": "Онлайн или в кампусе в Берлине (день не назван): письменный вступительный тест – язык, мышление и основы вашего предмета, по 45 минут. Окончившим здешнюю Foundation Programme он не нужен."
+          }
         },
         {
           "kind": "other",
@@ -1128,12 +1130,22 @@
           "need": "bachelor",
           "expected": true,
           "note": {
-            "en": "In business, economics, social sciences, psychology, law, engineering or computer science. With another field you show the basics or take the pre-master's first. In the last year you may already apply. MEng Computer Science wants engineering, computing, science or mathematics.",
-            "uz": "Biznes, iqtisod, ijtimoiy fanlar, psixologiya, huquq, muhandislik yoki informatika bo'yicha. Boshqa soha bo'lsa, asoslarni bilishingizni ko'rsatasiz yoki avval premasterni o'qiysiz. Oxirgi kursda ham topshirsa bo'ladi. MEng Computer Science uchun muhandislik, informatika, tabiiy fanlar yoki matematika kerak.",
-            "ru": "По бизнесу, экономике, общественным наукам, психологии, праву, инженерии или информатике. С другой специальностью нужно показать основы или сначала пройти премастер. На последнем курсе уже можно подавать. Для MEng Computer Science нужны инженерия, информатика, естественные науки или математика."
+            "en": "In the last year you may already apply.",
+            "uz": "Oxirgi kursda ham topshirsa bo'ladi.",
+            "ru": "На последнем курсе уже можно подавать."
           },
           "source": "reg-ma",
           "quote": "if the Bachelor's degree has not yet been obtained due to the absence of individual examination results … it can be expected that the Bachelor's degree will be obtained in good time before the start"
+        },
+        {
+          "kind": "other",
+          "source": "reg-ma",
+          "quote": "should have a university degree in an undergraduate Bachelor's programme in economics or social sciences, psychology, law, engineering, computer science, or closely related sciences. … Applicants from other disciplines or degree programmes must prove that they have sufficient basic knowledge",
+          "note": {
+            "en": "Your bachelor's is in a field that this master's takes, or you show its basics another way. Fields: business, economics, social sciences, psychology, law, engineering or computer science; for MEng Computer Science engineering, computing, science or mathematics. With another field the pre-master's comes first.",
+            "uz": "Bakalavr diplomingiz shu magistratura oladigan sohada yoki asoslarini boshqa yo'l bilan ko'rsatasiz. Sohalar: biznes, iqtisod, ijtimoiy fanlar, psixologiya, huquq, muhandislik yoki informatika; MEng Computer Science uchun muhandislik, informatika, tabiiy fanlar yoki matematika. Boshqa soha bo'lsa, avval premaster o'qiladi.",
+            "ru": "Ваш бакалавриат по области, которую берёт эта магистратура, или вы покажете её основы иначе. Области: бизнес, экономика, общественные науки, психология, право, инженерия или информатика; для MEng Computer Science – инженерия, информатика, естественные науки или математика. С другой специальностью сначала идёт премастер."
+          }
         },
         {
           "kind": "other",
@@ -1147,11 +1159,10 @@
         },
         {
           "kind": "other",
-          "mandatory": false,
           "note": {
-            "en": "For Computer Science only: you can show enough mathematics from your studies.",
-            "uz": "Faqat Computer Science uchun: o'qishingizda matematika yetarli bo'lganini ko'rsata olasiz.",
-            "ru": "Только для Computer Science: вы можете подтвердить достаточную математику."
+            "en": "You can show enough mathematics from your studies, or you do not choose Computer Science.",
+            "uz": "O'qishingizda matematika yetarli bo'lganini ko'rsata olasiz yoki Computer Science'ni tanlamaysiz.",
+            "ru": "Вы можете подтвердить достаточную математику, или вы выбираете не Computer Science."
           },
           "source": "p-meng-computer-science",
           "quote": "Ability to prove required mathematical skills"
@@ -1452,12 +1463,22 @@
           "need": "bachelor",
           "expected": true,
           "note": {
-            "en": "In business, economics, social sciences, psychology, law, engineering or computer science. With another field you show the basics or take the pre-master's first. In the last year you may already apply. MEng Computer Science wants engineering, computing, science or mathematics.",
-            "uz": "Biznes, iqtisod, ijtimoiy fanlar, psixologiya, huquq, muhandislik yoki informatika bo'yicha. Boshqa soha bo'lsa, asoslarni bilishingizni ko'rsatasiz yoki avval premasterni o'qiysiz. Oxirgi kursda ham topshirsa bo'ladi. MEng Computer Science uchun muhandislik, informatika, tabiiy fanlar yoki matematika kerak.",
-            "ru": "По бизнесу, экономике, общественным наукам, психологии, праву, инженерии или информатике. С другой специальностью нужно показать основы или сначала пройти премастер. На последнем курсе уже можно подавать. Для MEng Computer Science нужны инженерия, информатика, естественные науки или математика."
+            "en": "In the last year you may already apply.",
+            "uz": "Oxirgi kursda ham topshirsa bo'ladi.",
+            "ru": "На последнем курсе уже можно подавать."
           },
           "source": "reg-ma",
           "quote": "if the Bachelor's degree has not yet been obtained due to the absence of individual examination results … it can be expected that the Bachelor's degree will be obtained in good time before the start"
+        },
+        {
+          "kind": "other",
+          "source": "reg-ma",
+          "quote": "should have a university degree in an undergraduate Bachelor's programme in economics or social sciences, psychology, law, engineering, computer science, or closely related sciences. … Applicants from other disciplines or degree programmes must prove that they have sufficient basic knowledge",
+          "note": {
+            "en": "Your bachelor's is in a field that this master's takes, or you show its basics another way. Fields: business, economics, social sciences, psychology, law, engineering or computer science; for MEng Computer Science engineering, computing, science or mathematics. With another field the pre-master's comes first.",
+            "uz": "Bakalavr diplomingiz shu magistratura oladigan sohada yoki asoslarini boshqa yo'l bilan ko'rsatasiz. Sohalar: biznes, iqtisod, ijtimoiy fanlar, psixologiya, huquq, muhandislik yoki informatika; MEng Computer Science uchun muhandislik, informatika, tabiiy fanlar yoki matematika. Boshqa soha bo'lsa, avval premaster o'qiladi.",
+            "ru": "Ваш бакалавриат по области, которую берёт эта магистратура, или вы покажете её основы иначе. Области: бизнес, экономика, общественные науки, психология, право, инженерия или информатика; для MEng Computer Science – инженерия, информатика, естественные науки или математика. С другой специальностью сначала идёт премастер."
+          }
         },
         {
           "kind": "other",
@@ -1471,11 +1492,10 @@
         },
         {
           "kind": "other",
-          "mandatory": false,
           "note": {
-            "en": "For Computer Science only: you can show enough mathematics from your studies.",
-            "uz": "Faqat Computer Science uchun: o'qishingizda matematika yetarli bo'lganini ko'rsata olasiz.",
-            "ru": "Только для Computer Science: вы можете подтвердить достаточную математику."
+            "en": "You can show enough mathematics from your studies, or you do not choose Computer Science.",
+            "uz": "O'qishingizda matematika yetarli bo'lganini ko'rsata olasiz yoki Computer Science'ni tanlamaysiz.",
+            "ru": "Вы можете подтвердить достаточную математику, или вы выбираете не Computer Science."
           },
           "source": "p-meng-computer-science",
           "quote": "Ability to prove required mathematical skills"
@@ -1776,12 +1796,22 @@
           "need": "bachelor",
           "expected": true,
           "note": {
-            "en": "In business, economics, social sciences, psychology, law, engineering or computer science. With another field you show the basics or take the pre-master's first. In the last year you may already apply. MEng Computer Science wants engineering, computing, science or mathematics.",
-            "uz": "Biznes, iqtisod, ijtimoiy fanlar, psixologiya, huquq, muhandislik yoki informatika bo'yicha. Boshqa soha bo'lsa, asoslarni bilishingizni ko'rsatasiz yoki avval premasterni o'qiysiz. Oxirgi kursda ham topshirsa bo'ladi. MEng Computer Science uchun muhandislik, informatika, tabiiy fanlar yoki matematika kerak.",
-            "ru": "По бизнесу, экономике, общественным наукам, психологии, праву, инженерии или информатике. С другой специальностью нужно показать основы или сначала пройти премастер. На последнем курсе уже можно подавать. Для MEng Computer Science нужны инженерия, информатика, естественные науки или математика."
+            "en": "In the last year you may already apply.",
+            "uz": "Oxirgi kursda ham topshirsa bo'ladi.",
+            "ru": "На последнем курсе уже можно подавать."
           },
           "source": "reg-ma",
           "quote": "if the Bachelor's degree has not yet been obtained due to the absence of individual examination results … it can be expected that the Bachelor's degree will be obtained in good time before the start"
+        },
+        {
+          "kind": "other",
+          "source": "reg-ma",
+          "quote": "should have a university degree in an undergraduate Bachelor's programme in economics or social sciences, psychology, law, engineering, computer science, or closely related sciences. … Applicants from other disciplines or degree programmes must prove that they have sufficient basic knowledge",
+          "note": {
+            "en": "Your bachelor's is in a field that this master's takes, or you show its basics another way. Fields: business, economics, social sciences, psychology, law, engineering or computer science; for MEng Computer Science engineering, computing, science or mathematics. With another field the pre-master's comes first.",
+            "uz": "Bakalavr diplomingiz shu magistratura oladigan sohada yoki asoslarini boshqa yo'l bilan ko'rsatasiz. Sohalar: biznes, iqtisod, ijtimoiy fanlar, psixologiya, huquq, muhandislik yoki informatika; MEng Computer Science uchun muhandislik, informatika, tabiiy fanlar yoki matematika. Boshqa soha bo'lsa, avval premaster o'qiladi.",
+            "ru": "Ваш бакалавриат по области, которую берёт эта магистратура, или вы покажете её основы иначе. Области: бизнес, экономика, общественные науки, психология, право, инженерия или информатика; для MEng Computer Science – инженерия, информатика, естественные науки или математика. С другой специальностью сначала идёт премастер."
+          }
         },
         {
           "kind": "other",
@@ -1795,11 +1825,10 @@
         },
         {
           "kind": "other",
-          "mandatory": false,
           "note": {
-            "en": "For Computer Science only: you can show enough mathematics from your studies.",
-            "uz": "Faqat Computer Science uchun: o'qishingizda matematika yetarli bo'lganini ko'rsata olasiz.",
-            "ru": "Только для Computer Science: вы можете подтвердить достаточную математику."
+            "en": "You can show enough mathematics from your studies, or you do not choose Computer Science.",
+            "uz": "O'qishingizda matematika yetarli bo'lganini ko'rsata olasiz yoki Computer Science'ni tanlamaysiz.",
+            "ru": "Вы можете подтвердить достаточную математику, или вы выбираете не Computer Science."
           },
           "source": "p-meng-computer-science",
           "quote": "Ability to prove required mathematical skills"

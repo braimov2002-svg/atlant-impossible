@@ -210,9 +210,9 @@
           "kind": "other",
           "term": "2027-03",
           "note": {
-            "en": "If you already study at another university, you have to leave it before enrolling here. Being enrolled at two universities in the same semester costs you the place.",
-            "uz": "Boshqa universitetda o'qiyotganlar bu yerga yozilishdan oldin u yerdan chiqishi kerak. Bir semestrda ikki universitetda hisobda turgan odam joyini yo'qotadi.",
-            "ru": "Кто уже учится в другом вузе, должен уйти оттуда до зачисления сюда. Кто в одном семестре числится в двух вузах, теряет место."
+            "en": "You do not study at another university, or you will leave it before enrolling here. Being enrolled at two universities in the same semester costs you the place.",
+            "uz": "Siz boshqa universitetda o'qimaysiz yoki bu yerga yozilishdan oldin u yerdan chiqasiz. Bir semestrda ikki universitetda hisobda turgan odam joyini yo'qotadi.",
+            "ru": "Вы не учитесь в другом вузе или уйдёте оттуда до зачисления сюда. Кто в одном семестре числится в двух вузах, теряет место."
           },
           "source": "guide-ug-en",
           "quote": "• As Jeonbuk National University does not recognize dual enrollment, admitted applicants who are currently enrolled at another university must withdraw from their previous institution before enrollment … • Applicant who is enrolled in two or more universities on the same semester or fail to pay their tuition fee before the designated deadline is disqualified for Admission."
@@ -279,7 +279,8 @@
             "ru": "Законченный в языковом центре в Корее не больше двух лет назад. Засчитывают ли онлайн-курсы, в правилах не сказано."
           },
           "source": "guide-ug-en",
-          "quote": "- Applicants who have completed Level 4 or above at the Korean Language Education Center in Korea … • JBNU will only accept the official language certificates and Language course completion certificate that were issued within the last two years."
+          "quote": "- Applicants who have completed Level 4 or above at the Korean Language Education Center in Korea … • JBNU will only accept the official language certificates and Language course completion certificate that were issued within the last two years.",
+          "max_months": 24
         },
         {
           "kind": "conditional",
@@ -749,9 +750,9 @@
           "kind": "other",
           "term": "2027-03",
           "note": {
-            "en": "If you already study at another university, you have to leave it before enrolling here. Being enrolled at two universities in the same semester costs you the place.",
-            "uz": "Boshqa universitetda o'qiyotganlar bu yerga yozilishdan oldin u yerdan chiqishi kerak. Bir semestrda ikki universitetda hisobda turgan odam joyini yo'qotadi.",
-            "ru": "Кто уже учится в другом вузе, должен уйти оттуда до зачисления сюда. Кто в одном семестре числится в двух вузах, теряет место."
+            "en": "You do not study at another university, or you will leave it before enrolling here. Being enrolled at two universities in the same semester costs you the place.",
+            "uz": "Siz boshqa universitetda o'qimaysiz yoki bu yerga yozilishdan oldin u yerdan chiqasiz. Bir semestrda ikki universitetda hisobda turgan odam joyini yo'qotadi.",
+            "ru": "Вы не учитесь в другом вузе или уйдёте оттуда до зачисления сюда. Кто в одном семестре числится в двух вузах, теряет место."
           },
           "source": "guide-ug-en",
           "quote": "• As Jeonbuk National University does not recognize dual enrollment, admitted applicants who are currently enrolled at another university must withdraw from their previous institution before enrollment … • Applicant who is enrolled in two or more universities on the same semester or fail to pay their tuition fee before the designated deadline is disqualified for Admission."
@@ -1270,9 +1271,9 @@
           "kind": "other",
           "term": "2027-03",
           "note": {
-            "en": "If you already study at another university, you have to leave it before enrolling here. Being enrolled at two universities in the same semester costs you the place.",
-            "uz": "Boshqa universitetda o'qiyotganlar bu yerga yozilishdan oldin u yerdan chiqishi kerak. Bir semestrda ikki universitetda hisobda turgan odam joyini yo'qotadi.",
-            "ru": "Кто уже учится в другом вузе, должен уйти оттуда до зачисления сюда. Кто в одном семестре числится в двух вузах, теряет место."
+            "en": "You do not study at another university, or you will leave it before enrolling here. Being enrolled at two universities in the same semester costs you the place.",
+            "uz": "Siz boshqa universitetda o'qimaysiz yoki bu yerga yozilishdan oldin u yerdan chiqasiz. Bir semestrda ikki universitetda hisobda turgan odam joyini yo'qotadi.",
+            "ru": "Вы не учитесь в другом вузе или уйдёте оттуда до зачисления сюда. Кто в одном семестре числится в двух вузах, теряет место."
           },
           "source": "guide-ug-en",
           "quote": "• As Jeonbuk National University does not recognize dual enrollment, admitted applicants who are currently enrolled at another university must withdraw from their previous institution before enrollment … • Applicant who is enrolled in two or more universities on the same semester or fail to pay their tuition fee before the designated deadline is disqualified for Admission."
@@ -1339,7 +1340,8 @@
             "ru": "Законченный в языковом центре в Корее не больше двух лет назад. Засчитывают ли онлайн-курсы, в правилах не сказано."
           },
           "source": "guide-ug-en",
-          "quote": "1. Applicants to Namwon Glocal Campus … - Applicants who have completed Level 3 or above at the Korean Language Education Center in Korea … • JBNU will only accept the official language certificates and Language course completion certificate that were issued within the last two years."
+          "quote": "1. Applicants to Namwon Glocal Campus … - Applicants who have completed Level 3 or above at the Korean Language Education Center in Korea … • JBNU will only accept the official language certificates and Language course completion certificate that were issued within the last two years.",
+          "max_months": 24
         },
         {
           "kind": "own_exam",
@@ -1750,9 +1752,9 @@
           "kind": "other",
           "term": "2027-03",
           "note": {
-            "en": "If you already study at another university, you have to leave it before enrolling here. Being enrolled at two universities in the same semester costs you the place.",
-            "uz": "Boshqa universitetda o'qiyotganlar bu yerga yozilishdan oldin u yerdan chiqishi kerak. Bir semestrda ikki universitetda hisobda turgan odam joyini yo'qotadi.",
-            "ru": "Кто уже учится в другом вузе, должен уйти оттуда до зачисления сюда. Кто в одном семестре числится в двух вузах, теряет место."
+            "en": "You do not study at another university, or you will leave it before enrolling here. Being enrolled at two universities in the same semester costs you the place.",
+            "uz": "Siz boshqa universitetda o'qimaysiz yoki bu yerga yozilishdan oldin u yerdan chiqasiz. Bir semestrda ikki universitetda hisobda turgan odam joyini yo'qotadi.",
+            "ru": "Вы не учитесь в другом вузе или уйдёте оттуда до зачисления сюда. Кто в одном семестре числится в двух вузах, теряет место."
           },
           "source": "guide-ug-en",
           "quote": "• As Jeonbuk National University does not recognize dual enrollment, admitted applicants who are currently enrolled at another university must withdraw from their previous institution before enrollment … • Applicant who is enrolled in two or more universities on the same semester or fail to pay their tuition fee before the designated deadline is disqualified for Admission."
@@ -3365,7 +3367,8 @@
             "ru": "Свидетельство не старше двух лет. Засчитывают ли онлайн-курсы, в правилах не сказано."
           },
           "source": "guide-grad-ko",
-          "quote": "TOPIK3급, 국내대학 한국어연수과정 3급 이상 수료, KIIP 3단계 이상 이수 : K3 … 공인언어성적과 한국어학당 수료증은 입학 원서 제출일 당일까지 성적이 유효한 경우만 인정 (최근 2년 이내 발급, 단 JLPT 자격증 예외) [English: TOPIK level 3, or level 3 or higher finished in a Korean language course at a university in Korea, or level 3 or higher of KIIP: K3 … language scores and certificates of a Korean course count only if they are still valid on the day of the application (issued in the last two years, except JLPT)]"
+          "quote": "TOPIK3급, 국내대학 한국어연수과정 3급 이상 수료, KIIP 3단계 이상 이수 : K3 … 공인언어성적과 한국어학당 수료증은 입학 원서 제출일 당일까지 성적이 유효한 경우만 인정 (최근 2년 이내 발급, 단 JLPT 자격증 예외) [English: TOPIK level 3, or level 3 or higher finished in a Korean language course at a university in Korea, or level 3 or higher of KIIP: K3 … language scores and certificates of a Korean course count only if they are still valid on the day of the application (issued in the last two years, except JLPT)]",
+          "max_months": 24
         },
         {
           "kind": "certificate",
@@ -3378,7 +3381,8 @@
             "ru": "Программа интеграции Министерства юстиции Кореи, проходит в Корее."
           },
           "source": "guide-grad-en",
-          "quote": "TOPIK L.3, Completion of a Korean Language Course L.3, KIIP L3 … Only language proficiency test scores issued within the past two (2) years will be accepted. … Comma(,) Mark : Applicant can apply for the department with any one of language requirements the department has requested. (ex) (K3, E1) … French and African Studies | M O | D O | C O | T O(2,3,4) | K, E, F | K3, E1, F1 … French DELF B1 : F1"
+          "quote": "TOPIK L.3, Completion of a Korean Language Course L.3, KIIP L3 … Only language proficiency test scores issued within the past two (2) years will be accepted. … Comma(,) Mark : Applicant can apply for the department with any one of language requirements the department has requested. (ex) (K3, E1) … French and African Studies | M O | D O | C O | T O(2,3,4) | K, E, F | K3, E1, F1 … French DELF B1 : F1",
+          "max_months": 24
         },
         {
           "kind": "certificate",
@@ -3909,7 +3913,8 @@
             "ru": "Свидетельство не старше двух лет. Засчитывают ли онлайн-курсы, в правилах не сказано."
           },
           "source": "guide-grad-ko",
-          "quote": "TOPIK3급, 국내대학 한국어연수과정 3급 이상 수료, KIIP 3단계 이상 이수 : K3 … 공인언어성적과 한국어학당 수료증은 입학 원서 제출일 당일까지 성적이 유효한 경우만 인정 (최근 2년 이내 발급, 단 JLPT 자격증 예외) [English: TOPIK level 3, or level 3 or higher finished in a Korean language course at a university in Korea, or level 3 or higher of KIIP: K3 … language scores and certificates of a Korean course count only if they are still valid on the day of the application (issued in the last two years, except JLPT)]"
+          "quote": "TOPIK3급, 국내대학 한국어연수과정 3급 이상 수료, KIIP 3단계 이상 이수 : K3 … 공인언어성적과 한국어학당 수료증은 입학 원서 제출일 당일까지 성적이 유효한 경우만 인정 (최근 2년 이내 발급, 단 JLPT 자격증 예외) [English: TOPIK level 3, or level 3 or higher finished in a Korean language course at a university in Korea, or level 3 or higher of KIIP: K3 … language scores and certificates of a Korean course count only if they are still valid on the day of the application (issued in the last two years, except JLPT)]",
+          "max_months": 24
         },
         {
           "kind": "certificate",
@@ -3922,7 +3927,8 @@
             "ru": "Программа интеграции Министерства юстиции Кореи, проходит в Корее."
           },
           "source": "guide-grad-en",
-          "quote": "TOPIK L.3, Completion of a Korean Language Course L.3, KIIP L3 … Only language proficiency test scores issued within the past two (2) years will be accepted. … Comma(,) Mark : Applicant can apply for the department with any one of language requirements the department has requested. (ex) (K3, E1) … French and African Studies | M O | D O | C O | T O(2,3,4) | K, E, F | K3, E1, F1 … French DELF B1 : F1"
+          "quote": "TOPIK L.3, Completion of a Korean Language Course L.3, KIIP L3 … Only language proficiency test scores issued within the past two (2) years will be accepted. … Comma(,) Mark : Applicant can apply for the department with any one of language requirements the department has requested. (ex) (K3, E1) … French and African Studies | M O | D O | C O | T O(2,3,4) | K, E, F | K3, E1, F1 … French DELF B1 : F1",
+          "max_months": 24
         },
         {
           "kind": "certificate",
@@ -4438,7 +4444,8 @@
             "ru": "Свидетельство не старше двух лет. Засчитывают ли онлайн-курсы, в правилах не сказано."
           },
           "source": "guide-grad-ko",
-          "quote": "TOPIK4급, 국내대학 한국어연수과정 4급 이상 수료, KIIP 4단계 이상 이수 : K4 … 공인언어성적과 한국어학당 수료증은 입학 원서 제출일 당일까지 성적이 유효한 경우만 인정 (최근 2년 이내 발급, 단 JLPT 자격증 예외) [English: TOPIK level 4, or level 4 or higher finished in a Korean language course at a university in Korea, or level 4 or higher of KIIP: K4 … language scores and certificates of a Korean course count only if they are still valid on the day of the application (issued in the last two years, except JLPT)]"
+          "quote": "TOPIK4급, 국내대학 한국어연수과정 4급 이상 수료, KIIP 4단계 이상 이수 : K4 … 공인언어성적과 한국어학당 수료증은 입학 원서 제출일 당일까지 성적이 유효한 경우만 인정 (최근 2년 이내 발급, 단 JLPT 자격증 예외) [English: TOPIK level 4, or level 4 or higher finished in a Korean language course at a university in Korea, or level 4 or higher of KIIP: K4 … language scores and certificates of a Korean course count only if they are still valid on the day of the application (issued in the last two years, except JLPT)]",
+          "max_months": 24
         },
         {
           "kind": "certificate",
@@ -4451,7 +4458,8 @@
             "ru": "Программа интеграции Министерства юстиции Кореи, проходит в Корее."
           },
           "source": "guide-grad-en",
-          "quote": "TOPIK L.4, Completion of a Korean Language Course L.4, KIIP L4 … Only language proficiency test scores issued within the past two (2) years will be accepted. … Comma(,) Mark : Applicant can apply for the department with any one of language requirements the department has requested. (ex) (K3, E1)"
+          "quote": "TOPIK L.4, Completion of a Korean Language Course L.4, KIIP L4 … Only language proficiency test scores issued within the past two (2) years will be accepted. … Comma(,) Mark : Applicant can apply for the department with any one of language requirements the department has requested. (ex) (K3, E1)",
+          "max_months": 24
         },
         {
           "kind": "certificate",
@@ -4967,7 +4975,8 @@
             "ru": "Свидетельство не старше двух лет. Засчитывают ли онлайн-курсы, в правилах не сказано."
           },
           "source": "guide-grad-ko",
-          "quote": "TOPIK4급, 국내대학 한국어연수과정 4급 이상 수료, KIIP 4단계 이상 이수 : K4 … 공인언어성적과 한국어학당 수료증은 입학 원서 제출일 당일까지 성적이 유효한 경우만 인정 (최근 2년 이내 발급, 단 JLPT 자격증 예외) [English: TOPIK level 4, or level 4 or higher finished in a Korean language course at a university in Korea, or level 4 or higher of KIIP: K4 … language scores and certificates of a Korean course count only if they are still valid on the day of the application (issued in the last two years, except JLPT)]"
+          "quote": "TOPIK4급, 국내대학 한국어연수과정 4급 이상 수료, KIIP 4단계 이상 이수 : K4 … 공인언어성적과 한국어학당 수료증은 입학 원서 제출일 당일까지 성적이 유효한 경우만 인정 (최근 2년 이내 발급, 단 JLPT 자격증 예외) [English: TOPIK level 4, or level 4 or higher finished in a Korean language course at a university in Korea, or level 4 or higher of KIIP: K4 … language scores and certificates of a Korean course count only if they are still valid on the day of the application (issued in the last two years, except JLPT)]",
+          "max_months": 24
         },
         {
           "kind": "certificate",
@@ -4980,7 +4989,8 @@
             "ru": "Программа интеграции Министерства юстиции Кореи, проходит в Корее."
           },
           "source": "guide-grad-en",
-          "quote": "TOPIK L.4, Completion of a Korean Language Course L.4, KIIP L4 … Only language proficiency test scores issued within the past two (2) years will be accepted. … Comma(,) Mark : Applicant can apply for the department with any one of language requirements the department has requested. (ex) (K3, E1)"
+          "quote": "TOPIK L.4, Completion of a Korean Language Course L.4, KIIP L4 … Only language proficiency test scores issued within the past two (2) years will be accepted. … Comma(,) Mark : Applicant can apply for the department with any one of language requirements the department has requested. (ex) (K3, E1)",
+          "max_months": 24
         },
         {
           "kind": "certificate",
@@ -5489,7 +5499,8 @@
             "ru": "Sociology требует 5-й уровень. Свидетельство не старше двух лет. Засчитывают ли онлайн-курсы, в правилах не сказано."
           },
           "source": "guide-grad-ko",
-          "quote": "TOPIK4급, 국내대학 한국어연수과정 4급 이상 수료, KIIP 4단계 이상 이수 : K4 … TOPIK5급, 국내대학 한국어연수과정 5급 이상 수료, KIIP 5단계 이상 이수 : K5 … 사회학과 | 석사 O | 박사 O | 통합 O | K | K5, E2 … 공인언어성적과 한국어학당 수료증은 입학 원서 제출일 당일까지 성적이 유효한 경우만 인정 (최근 2년 이내 발급, 단 JLPT 자격증 예외) [English: TOPIK level 4, or level 4 or higher finished in a Korean language course at a university in Korea, or level 4 or higher of KIIP: K4 … the same at level 5: K5 … Sociology: K5 or E2 … language scores and certificates of a Korean course count only if they are still valid on the day of the application (issued in the last two years, except JLPT)]"
+          "quote": "TOPIK4급, 국내대학 한국어연수과정 4급 이상 수료, KIIP 4단계 이상 이수 : K4 … TOPIK5급, 국내대학 한국어연수과정 5급 이상 수료, KIIP 5단계 이상 이수 : K5 … 사회학과 | 석사 O | 박사 O | 통합 O | K | K5, E2 … 공인언어성적과 한국어학당 수료증은 입학 원서 제출일 당일까지 성적이 유효한 경우만 인정 (최근 2년 이내 발급, 단 JLPT 자격증 예외) [English: TOPIK level 4, or level 4 or higher finished in a Korean language course at a university in Korea, or level 4 or higher of KIIP: K4 … the same at level 5: K5 … Sociology: K5 or E2 … language scores and certificates of a Korean course count only if they are still valid on the day of the application (issued in the last two years, except JLPT)]",
+          "max_months": 24
         },
         {
           "kind": "certificate",
@@ -5502,7 +5513,8 @@
             "ru": "Sociology требует 5-й уровень. Программа интеграции Министерства юстиции Кореи, проходит в Корее."
           },
           "source": "guide-grad-en",
-          "quote": "TOPIK L.4, Completion of a Korean Language Course L.4, KIIP L4 … Only language proficiency test scores issued within the past two (2) years will be accepted. … Comma(,) Mark : Applicant can apply for the department with any one of language requirements the department has requested. (ex) (K3, E1) … Sociology | M O | D O | C O | K | K5, E2 … TOPIK L.5, Completion of a Korean Language Course L.5, KIIP L5 : K5"
+          "quote": "TOPIK L.4, Completion of a Korean Language Course L.4, KIIP L4 … Only language proficiency test scores issued within the past two (2) years will be accepted. … Comma(,) Mark : Applicant can apply for the department with any one of language requirements the department has requested. (ex) (K3, E1) … Sociology | M O | D O | C O | K | K5, E2 … TOPIK L.5, Completion of a Korean Language Course L.5, KIIP L5 : K5",
+          "max_months": 24
         },
         {
           "kind": "certificate",
@@ -5993,7 +6005,8 @@
             "ru": "Sociology требует 5-й уровень. Свидетельство не старше двух лет. Засчитывают ли онлайн-курсы, в правилах не сказано."
           },
           "source": "guide-grad-ko",
-          "quote": "TOPIK4급, 국내대학 한국어연수과정 4급 이상 수료, KIIP 4단계 이상 이수 : K4 … TOPIK5급, 국내대학 한국어연수과정 5급 이상 수료, KIIP 5단계 이상 이수 : K5 … 사회학과 | 석사 O | 박사 O | 통합 O | K | K5, E2 … 공인언어성적과 한국어학당 수료증은 입학 원서 제출일 당일까지 성적이 유효한 경우만 인정 (최근 2년 이내 발급, 단 JLPT 자격증 예외) [English: TOPIK level 4, or level 4 or higher finished in a Korean language course at a university in Korea, or level 4 or higher of KIIP: K4 … the same at level 5: K5 … Sociology: K5 or E2 … language scores and certificates of a Korean course count only if they are still valid on the day of the application (issued in the last two years, except JLPT)]"
+          "quote": "TOPIK4급, 국내대학 한국어연수과정 4급 이상 수료, KIIP 4단계 이상 이수 : K4 … TOPIK5급, 국내대학 한국어연수과정 5급 이상 수료, KIIP 5단계 이상 이수 : K5 … 사회학과 | 석사 O | 박사 O | 통합 O | K | K5, E2 … 공인언어성적과 한국어학당 수료증은 입학 원서 제출일 당일까지 성적이 유효한 경우만 인정 (최근 2년 이내 발급, 단 JLPT 자격증 예외) [English: TOPIK level 4, or level 4 or higher finished in a Korean language course at a university in Korea, or level 4 or higher of KIIP: K4 … the same at level 5: K5 … Sociology: K5 or E2 … language scores and certificates of a Korean course count only if they are still valid on the day of the application (issued in the last two years, except JLPT)]",
+          "max_months": 24
         },
         {
           "kind": "certificate",
@@ -6006,7 +6019,8 @@
             "ru": "Sociology требует 5-й уровень. Программа интеграции Министерства юстиции Кореи, проходит в Корее."
           },
           "source": "guide-grad-en",
-          "quote": "TOPIK L.4, Completion of a Korean Language Course L.4, KIIP L4 … Only language proficiency test scores issued within the past two (2) years will be accepted. … Comma(,) Mark : Applicant can apply for the department with any one of language requirements the department has requested. (ex) (K3, E1) … Sociology | M O | D O | C O | K | K5, E2 … TOPIK L.5, Completion of a Korean Language Course L.5, KIIP L5 : K5"
+          "quote": "TOPIK L.4, Completion of a Korean Language Course L.4, KIIP L4 … Only language proficiency test scores issued within the past two (2) years will be accepted. … Comma(,) Mark : Applicant can apply for the department with any one of language requirements the department has requested. (ex) (K3, E1) … Sociology | M O | D O | C O | K | K5, E2 … TOPIK L.5, Completion of a Korean Language Course L.5, KIIP L5 : K5",
+          "max_months": 24
         },
         {
           "kind": "certificate",
@@ -6503,7 +6517,8 @@
             "ru": "Свидетельство не старше двух лет. Засчитывают ли онлайн-курсы, в правилах не сказано."
           },
           "source": "guide-grad-ko",
-          "quote": "TOPIK3급, 국내대학 한국어연수과정 3급 이상 수료, KIIP 3단계 이상 이수 : K3 … 공인언어성적과 한국어학당 수료증은 입학 원서 제출일 당일까지 성적이 유효한 경우만 인정 (최근 2년 이내 발급, 단 JLPT 자격증 예외) [English: TOPIK level 3, or level 3 or higher finished in a Korean language course at a university in Korea, or level 3 or higher of KIIP: K3 … language scores and certificates of a Korean course count only if they are still valid on the day of the application (issued in the last two years, except JLPT)]"
+          "quote": "TOPIK3급, 국내대학 한국어연수과정 3급 이상 수료, KIIP 3단계 이상 이수 : K3 … 공인언어성적과 한국어학당 수료증은 입학 원서 제출일 당일까지 성적이 유효한 경우만 인정 (최근 2년 이내 발급, 단 JLPT 자격증 예외) [English: TOPIK level 3, or level 3 or higher finished in a Korean language course at a university in Korea, or level 3 or higher of KIIP: K3 … language scores and certificates of a Korean course count only if they are still valid on the day of the application (issued in the last two years, except JLPT)]",
+          "max_months": 24
         },
         {
           "kind": "certificate",
@@ -6516,7 +6531,8 @@
             "ru": "Программа интеграции Министерства юстиции Кореи, проходит в Корее."
           },
           "source": "guide-grad-en",
-          "quote": "TOPIK L.3, Completion of a Korean Language Course L.3, KIIP L3 … Only language proficiency test scores issued within the past two (2) years will be accepted. … German Studies | M O | D O | C O | T O(2) | K, G | K3, G1 … Zertifikat Deutsch B1 : G1"
+          "quote": "TOPIK L.3, Completion of a Korean Language Course L.3, KIIP L3 … Only language proficiency test scores issued within the past two (2) years will be accepted. … German Studies | M O | D O | C O | T O(2) | K, G | K3, G1 … Zertifikat Deutsch B1 : G1",
+          "max_months": 24
         }
       ],
       "tuition_fees": [
@@ -6974,7 +6990,8 @@
             "ru": "Свидетельство не старше двух лет. Засчитывают ли онлайн-курсы, в правилах не сказано."
           },
           "source": "guide-grad-ko",
-          "quote": "TOPIK3급, 국내대학 한국어연수과정 3급 이상 수료, KIIP 3단계 이상 이수 : K3 … 공인언어성적과 한국어학당 수료증은 입학 원서 제출일 당일까지 성적이 유효한 경우만 인정 (최근 2년 이내 발급, 단 JLPT 자격증 예외) [English: TOPIK level 3, or level 3 or higher finished in a Korean language course at a university in Korea, or level 3 or higher of KIIP: K3 … language scores and certificates of a Korean course count only if they are still valid on the day of the application (issued in the last two years, except JLPT)]"
+          "quote": "TOPIK3급, 국내대학 한국어연수과정 3급 이상 수료, KIIP 3단계 이상 이수 : K3 … 공인언어성적과 한국어학당 수료증은 입학 원서 제출일 당일까지 성적이 유효한 경우만 인정 (최근 2년 이내 발급, 단 JLPT 자격증 예외) [English: TOPIK level 3, or level 3 or higher finished in a Korean language course at a university in Korea, or level 3 or higher of KIIP: K3 … language scores and certificates of a Korean course count only if they are still valid on the day of the application (issued in the last two years, except JLPT)]",
+          "max_months": 24
         },
         {
           "kind": "certificate",
@@ -6987,7 +7004,8 @@
             "ru": "Программа интеграции Министерства юстиции Кореи, проходит в Корее."
           },
           "source": "guide-grad-en",
-          "quote": "TOPIK L.3, Completion of a Korean Language Course L.3, KIIP L3 … Only language proficiency test scores issued within the past two (2) years will be accepted. … German Studies | M O | D O | C O | T O(2) | K, G | K3, G1 … Zertifikat Deutsch B1 : G1"
+          "quote": "TOPIK L.3, Completion of a Korean Language Course L.3, KIIP L3 … Only language proficiency test scores issued within the past two (2) years will be accepted. … German Studies | M O | D O | C O | T O(2) | K, G | K3, G1 … Zertifikat Deutsch B1 : G1",
+          "max_months": 24
         }
       ],
       "tuition_fees": [
@@ -7463,7 +7481,8 @@
             "ru": "History требует 5-й уровень. Свидетельство не старше двух лет. Засчитывают ли онлайн-курсы, в правилах не сказано."
           },
           "source": "guide-grad-ko",
-          "quote": "TOPIK4급, 국내대학 한국어연수과정 4급 이상 수료, KIIP 4단계 이상 이수 : K4 … TOPIK5급, 국내대학 한국어연수과정 5급 이상 수료, KIIP 5단계 이상 이수 : K5 … 사학과 | 석사 O | 박사 O | K | K5 … 공인언어성적과 한국어학당 수료증은 입학 원서 제출일 당일까지 성적이 유효한 경우만 인정 (최근 2년 이내 발급, 단 JLPT 자격증 예외) [English: TOPIK level 4, or level 4 or higher finished in a Korean language course at a university in Korea, or level 4 or higher of KIIP: K4 … the same at level 5: K5 … History: K5 … language scores and certificates of a Korean course count only if they are still valid on the day of the application (issued in the last two years, except JLPT)]"
+          "quote": "TOPIK4급, 국내대학 한국어연수과정 4급 이상 수료, KIIP 4단계 이상 이수 : K4 … TOPIK5급, 국내대학 한국어연수과정 5급 이상 수료, KIIP 5단계 이상 이수 : K5 … 사학과 | 석사 O | 박사 O | K | K5 … 공인언어성적과 한국어학당 수료증은 입학 원서 제출일 당일까지 성적이 유효한 경우만 인정 (최근 2년 이내 발급, 단 JLPT 자격증 예외) [English: TOPIK level 4, or level 4 or higher finished in a Korean language course at a university in Korea, or level 4 or higher of KIIP: K4 … the same at level 5: K5 … History: K5 … language scores and certificates of a Korean course count only if they are still valid on the day of the application (issued in the last two years, except JLPT)]",
+          "max_months": 24
         },
         {
           "kind": "certificate",
@@ -7476,7 +7495,8 @@
             "ru": "History требует 5-й уровень. Программа интеграции Министерства юстиции Кореи, проходит в Корее."
           },
           "source": "guide-grad-en",
-          "quote": "TOPIK L.4, Completion of a Korean Language Course L.4, KIIP L4 … Only language proficiency test scores issued within the past two (2) years will be accepted. … History | M O | D O | K | K5 … TOPIK L.5, Completion of a Korean Language Course L.5, KIIP L5 : K5 … Japanese Studies | M O | D O | C O | T O(2,3,4) | K, J | K4, J1 … JLPT 2 : J1"
+          "quote": "TOPIK L.4, Completion of a Korean Language Course L.4, KIIP L4 … Only language proficiency test scores issued within the past two (2) years will be accepted. … History | M O | D O | K | K5 … TOPIK L.5, Completion of a Korean Language Course L.5, KIIP L5 : K5 … Japanese Studies | M O | D O | C O | T O(2,3,4) | K, J | K4, J1 … JLPT 2 : J1",
+          "max_months": 24
         }
       ],
       "tuition_fees": [
@@ -7953,7 +7973,8 @@
             "ru": "History и Korean Language and Literature требуют 5-й уровень. Свидетельство не старше двух лет. Засчитывают ли онлайн-курсы, в правилах не сказано."
           },
           "source": "guide-grad-ko",
-          "quote": "TOPIK4급, 국내대학 한국어연수과정 4급 이상 수료, KIIP 4단계 이상 이수 : K4 … TOPIK5급, 국내대학 한국어연수과정 5급 이상 수료, KIIP 5단계 이상 이수 : K5 … 사학과 | 석사 O | 박사 O | K | K5 … 국어국문학과 | 석사 O | 박사 O | K | 석사: K4 박사: K5 … 공인언어성적과 한국어학당 수료증은 입학 원서 제출일 당일까지 성적이 유효한 경우만 인정 (최근 2년 이내 발급, 단 JLPT 자격증 예외) [English: TOPIK level 4, or level 4 or higher finished in a Korean language course at a university in Korea, or level 4 or higher of KIIP: K4 … the same at level 5: K5 … History: K5 … Korean Language and Literature: K4 for the master's, K5 for the PhD … language scores and certificates of a Korean course count only if they are still valid on the day of the application (issued in the last two years, except JLPT)]"
+          "quote": "TOPIK4급, 국내대학 한국어연수과정 4급 이상 수료, KIIP 4단계 이상 이수 : K4 … TOPIK5급, 국내대학 한국어연수과정 5급 이상 수료, KIIP 5단계 이상 이수 : K5 … 사학과 | 석사 O | 박사 O | K | K5 … 국어국문학과 | 석사 O | 박사 O | K | 석사: K4 박사: K5 … 공인언어성적과 한국어학당 수료증은 입학 원서 제출일 당일까지 성적이 유효한 경우만 인정 (최근 2년 이내 발급, 단 JLPT 자격증 예외) [English: TOPIK level 4, or level 4 or higher finished in a Korean language course at a university in Korea, or level 4 or higher of KIIP: K4 … the same at level 5: K5 … History: K5 … Korean Language and Literature: K4 for the master's, K5 for the PhD … language scores and certificates of a Korean course count only if they are still valid on the day of the application (issued in the last two years, except JLPT)]",
+          "max_months": 24
         },
         {
           "kind": "certificate",
@@ -7966,7 +7987,8 @@
             "ru": "History и Korean Language and Literature требуют 5-й уровень. Программа интеграции Министерства юстиции Кореи, проходит в Корее."
           },
           "source": "guide-grad-en",
-          "quote": "TOPIK L.4, Completion of a Korean Language Course L.4, KIIP L4 … Only language proficiency test scores issued within the past two (2) years will be accepted. … History | M O | D O | K | K5 … Korean Language and Literature | M O | D O | K | M: K4 D: K5 … TOPIK L.5, Completion of a Korean Language Course L.5, KIIP L5 : K5 … Japanese Studies | M O | D O | C O | T O(2,3,4) | K, J | K4, J1 … JLPT 2 : J1"
+          "quote": "TOPIK L.4, Completion of a Korean Language Course L.4, KIIP L4 … Only language proficiency test scores issued within the past two (2) years will be accepted. … History | M O | D O | K | K5 … Korean Language and Literature | M O | D O | K | M: K4 D: K5 … TOPIK L.5, Completion of a Korean Language Course L.5, KIIP L5 : K5 … Japanese Studies | M O | D O | C O | T O(2,3,4) | K, J | K4, J1 … JLPT 2 : J1",
+          "max_months": 24
         }
       ],
       "tuition_fees": [
@@ -10226,7 +10248,8 @@
             "ru": "Одного его мало: нужен и второй сертификат, смотрите требования. Свидетельство не старше двух лет. Засчитывают ли онлайн-курсы, в правилах не сказано."
           },
           "source": "guide-grad-ko",
-          "quote": "TOPIK3급, 국내대학 한국어연수과정 3급 이상 수료, KIIP 3단계 이상 이수 : K3 … 공인언어성적과 한국어학당 수료증은 입학 원서 제출일 당일까지 성적이 유효한 경우만 인정 (최근 2년 이내 발급, 단 JLPT 자격증 예외) [English: TOPIK level 3, or level 3 or higher finished in a Korean language course at a university in Korea, or level 3 or higher of KIIP: K3 … language scores and certificates of a Korean course count only if they are still valid on the day of the application (issued in the last two years, except JLPT)]"
+          "quote": "TOPIK3급, 국내대학 한국어연수과정 3급 이상 수료, KIIP 3단계 이상 이수 : K3 … 공인언어성적과 한국어학당 수료증은 입학 원서 제출일 당일까지 성적이 유효한 경우만 인정 (최근 2년 이내 발급, 단 JLPT 자격증 예외) [English: TOPIK level 3, or level 3 or higher finished in a Korean language course at a university in Korea, or level 3 or higher of KIIP: K3 … language scores and certificates of a Korean course count only if they are still valid on the day of the application (issued in the last two years, except JLPT)]",
+          "max_months": 24
         },
         {
           "kind": "certificate",
@@ -10239,7 +10262,8 @@
             "ru": "Одного его мало: нужен и второй сертификат, смотрите требования. Программа интеграции Министерства юстиции Кореи, проходит в Корее."
           },
           "source": "guide-grad-en",
-          "quote": "TOPIK L.3, Completion of a Korean Language Course L.3, KIIP L3 … Only language proficiency test scores issued within the past two (2) years will be accepted."
+          "quote": "TOPIK L.3, Completion of a Korean Language Course L.3, KIIP L3 … Only language proficiency test scores issued within the past two (2) years will be accepted.",
+          "max_months": 24
         }
       ],
       "tuition_fees": [
@@ -10689,7 +10713,8 @@
             "ru": "Одного его мало: нужен и второй сертификат, смотрите требования. Свидетельство не старше двух лет. Засчитывают ли онлайн-курсы, в правилах не сказано."
           },
           "source": "guide-grad-ko",
-          "quote": "TOPIK3급, 국내대학 한국어연수과정 3급 이상 수료, KIIP 3단계 이상 이수 : K3 … 공인언어성적과 한국어학당 수료증은 입학 원서 제출일 당일까지 성적이 유효한 경우만 인정 (최근 2년 이내 발급, 단 JLPT 자격증 예외) [English: TOPIK level 3, or level 3 or higher finished in a Korean language course at a university in Korea, or level 3 or higher of KIIP: K3 … language scores and certificates of a Korean course count only if they are still valid on the day of the application (issued in the last two years, except JLPT)]"
+          "quote": "TOPIK3급, 국내대학 한국어연수과정 3급 이상 수료, KIIP 3단계 이상 이수 : K3 … 공인언어성적과 한국어학당 수료증은 입학 원서 제출일 당일까지 성적이 유효한 경우만 인정 (최근 2년 이내 발급, 단 JLPT 자격증 예외) [English: TOPIK level 3, or level 3 or higher finished in a Korean language course at a university in Korea, or level 3 or higher of KIIP: K3 … language scores and certificates of a Korean course count only if they are still valid on the day of the application (issued in the last two years, except JLPT)]",
+          "max_months": 24
         },
         {
           "kind": "certificate",
@@ -10702,7 +10727,8 @@
             "ru": "Одного его мало: нужен и второй сертификат, смотрите требования. Программа интеграции Министерства юстиции Кореи, проходит в Корее."
           },
           "source": "guide-grad-en",
-          "quote": "TOPIK L.3, Completion of a Korean Language Course L.3, KIIP L3 … Only language proficiency test scores issued within the past two (2) years will be accepted."
+          "quote": "TOPIK L.3, Completion of a Korean Language Course L.3, KIIP L3 … Only language proficiency test scores issued within the past two (2) years will be accepted.",
+          "max_months": 24
         }
       ],
       "tuition_fees": [

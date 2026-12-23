@@ -23,8 +23,9 @@ export function Needs({ x, profile, blank, staff }: { x: Found; profile: Profile
   const say = useSay();
   const { f } = say;
   const u = x.university;
-  const told = x.program.needs.filter((n): n is Told => (TOLD as readonly string[]).includes(n.kind));
-  const name = (n: Told) => (!n.value ? t(n.kind) : n.kind === 'women' ? t('women_yes') : t(`${n.kind}_${n.soft ? 'maybe' : 'yes'}`));
+  // An interview that is a must stands in the list above.
+  const told = x.program.needs.filter((n): n is Told => (TOLD as readonly string[]).includes(n.kind) && (n.kind !== 'interview' || !!n.soft));
+  const name = (n: Told) => (!n.value ? t(n.kind) : n.kind === 'women' ? t('women_yes') : n.kind === 'interview' && n.value.form === 'exam' ? t('exam_maybe') : t(`${n.kind}_${n.soft ? 'maybe' : 'yes'}`));
   // Whose terms are these? Nobody's yet, as long as nobody has said where they are from.
   const others = profile.extra.citizenship ? [] : (Object.keys(x.base.only ?? {}) as Country[]);
   // What this intake asks for is not all published: the page says so once, and every line which intake it is of.
@@ -46,8 +47,8 @@ export function Needs({ x, profile, blank, staff }: { x: Found; profile: Profile
         <ErrorLine error={error} />
         {told.length > 0 && (
           <ul className="checks">
-            {told.map((n) => (
-              <li key={n.kind} className="plain">
+            {told.map((n, i) => (
+              <li key={i} className="plain">
                 <span className="check-dot" />
                 <span className="check-body"><b>{name(n)}</b>{n.note && <span className="check-note">{f.text(n.note)}</span>}<Origin proof={n.proof} sources={u.sources} term={n.term} /></span>
               </li>

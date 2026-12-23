@@ -220,6 +220,7 @@ export const desk = dict({
   write: ['Xabar yozish', 'Написать', 'Write a message'],
   write_student: ['Talabaga yozish', 'Написать студенту', 'Write to the student'],
   n_post: ["Asl hujjatlarni pochta bilan jo'nating", 'Отправьте оригиналы почтой', 'Send the originals by post'],
+  mail_marked: ['Pochtaga topshirishning oxirgi kuni: {day}.', 'Последний день отправки почтой: {day}.', 'The last day to post them is {day}.'],
   mail_by: ['Universitetga {day}gacha yetib borishi kerak, {n}\u00a0kun qoldi.', 'Они должны прийти в университет до {day}, {n:остался|осталось|осталось} {n}\u00a0{n:день|дня|дней}.', 'They have to reach the university by {day}, {n}\u00a0{n:day|days} left.'],
   mail_today: ['Universitetga bugun yetib borishi kerak.', 'Они должны прийти в университет сегодня.', 'They have to reach the university today.'],
   mail_late: ['Universitetga {day}gacha yetib borishi kerak edi, {n}\u00a0kun kechikdi.', 'Они должны были прийти в университет до {day}, опоздание {n}\u00a0{n:день|дня|дней}.', 'They had to reach the university by {day}, {n}\u00a0{n:day|days} ago.'],

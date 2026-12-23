@@ -193,9 +193,9 @@
           "kind": "other",
           "term": "2027-03",
           "note": {
-            "en": "If you already study at another university, you have to leave it before the first day here. If you are enrolled at two universities, the admission may be withdrawn.",
-            "uz": "Boshqa universitetda o'qiyotganlar bu yerdagi birinchi kungacha u yerdan chiqishi kerak. Ikki universitetda hisobda tursangiz, qabul bekor qilinishi mumkin.",
-            "ru": "Кто уже учится в другом вузе, должен уйти оттуда до первого дня учёбы здесь. Если вы числитесь в двух вузах, зачисление могут отменить."
+            "en": "You do not study at another university, or you will leave it before the first day here. If you are enrolled at two universities, the admission may be withdrawn.",
+            "uz": "Siz boshqa universitetda o'qimaysiz yoki bu yerdagi birinchi kungacha u yerdan chiqasiz. Ikki universitetda hisobda tursangiz, qabul bekor qilinishi mumkin.",
+            "ru": "Вы не учитесь в другом вузе или уйдёте оттуда до первого дня учёбы здесь. Если вы числитесь в двух вузах, зачисление могут отменить."
           },
           "source": "guide-en",
           "quote": "If you are already enrolled in a university and accepted to this school, you must drop out of the previous university before the entrance date. If you enroll in more than one university, your admission to this school may be canceled."
@@ -226,6 +226,19 @@
           },
           "source": "guide-ko",
           "quote": "국가별 추가기준 … 우즈벡 … USD 20,000 이상 KDB BANK 30일 이상 예치 … 본인 또는 부모 명의로 국내외 은행에서 … 제출기간: 등록금 납부 개시 후부터 (은행잔고증명서를 제출해야 표준입학허가서 발급) … 2027.01.04.(월) ~ 02.22.(월) 17:00까지 … 2027.02.03.(수) ~ … e-mail 수령을 원할 경우, … iphak@ssu.ac.kr로 신청 [English: additional conditions by country … Uzbekistan: USD 20,000 or more deposited in KDB BANK for 30 days or more … in the applicant's or a parent's name … to be handed in from the start of the tuition payment on (the letter of admission is issued only after the bank statement is there) … until 22 February (Mon) 17:00 … (third round) the letters of admission are given out from 3 February 2027 … whoever wants to get it by e-mail asks iphak@ssu.ac.kr]"
+        },
+        {
+          "kind": "other",
+          "term": "2027-03",
+          "citizenship": "UZ",
+          "mandatory": true,
+          "note": {
+            "en": "The needed sum, 20,000 US dollars, is at KDB Bank, or will be put there in time to have lain 30 days when the bank paper is asked for after admission; or you do not need a study visa.",
+            "uz": "Kerakli pul, 20 000 AQSh dollari, KDB Bankda turibdi yoki qabuldan keyin bank hujjati so'ralguncha 30 kun turadigan qilib qo'yiladi; yoki sizga o'quv vizasi kerak emas.",
+            "ru": "Нужная сумма, 20 000 долларов США, лежит в KDB Bank или будет положена так, чтобы пролежать 30 дней к тому времени, когда после зачисления спросят справку; или учебная виза вам не нужна."
+          },
+          "source": "guide-ko",
+          "quote": "국가별 추가기준 … 우즈벡 … USD 20,000 이상 KDB BANK 30일 이상 예치 … 본인 또는 부모 명의로 국내외 은행에서 … 제출기간: 등록금 납부 개시 후부터 (은행잔고증명서를 제출해야 표준입학허가서 발급) … 2027.01.04.(월) ~ 02.22.(월) 17:00까지 … 2027.02.03.(수) ~ … e-mail 수령을 원할 경우, … iphak@ssu.ac.kr로 신청 [English: additional conditions by country … Uzbekistan: USD 20,000 or more deposited in KDB BANK for 30 days or more … in the applicant's or a parent's name … to be handed in from the start of the tuition payment on (the letter of admission is issued only after the bank statement is there) … until 22 February (Mon) 17:00 … (third round) the letters of admission are given out from 3 February 2027 … whoever wants to get it by e-mail asks iphak@ssu.ac.kr]"
         }
       ],
       "language_routes": [
@@ -253,7 +266,8 @@
             "ru": "Только основной курс Института корейского языка самого Сунсиля, законченный за последние два года. Курс другого вуза не подходит."
           },
           "source": "guide-ko",
-          "quote": "아래 자격요건 중 1가지 이상의 조건을 만족하는 자 … 2) 숭실대학교 한국어교육원 한국어과정 정규 3급 이상 수료자 … 어학능력 입증서류는 원서접수 기간 내 유효한 증서(한국어교육과정은 2년 이내 수료) [English: whoever meets at least one of these conditions … whoever has finished level 3 or higher of the regular Korean course at Soongsil's Korean Language Institute … language papers have to be valid within the application period (a language course finished within 2 years)]"
+          "quote": "아래 자격요건 중 1가지 이상의 조건을 만족하는 자 … 2) 숭실대학교 한국어교육원 한국어과정 정규 3급 이상 수료자 … 어학능력 입증서류는 원서접수 기간 내 유효한 증서(한국어교육과정은 2년 이내 수료) [English: whoever meets at least one of these conditions … whoever has finished level 3 or higher of the regular Korean course at Soongsil's Korean Language Institute … language papers have to be valid within the application period (a language course finished within 2 years)]",
+          "max_months": 24
         },
         {
           "kind": "certificate",
@@ -266,7 +280,8 @@
             "ru": "На основном курсе Института короля Седжона за пределами Кореи, законченном за последние два года. Онлайн-курсы не считаются."
           },
           "source": "guide-ko",
-          "quote": "아래 자격요건 중 1가지 이상의 조건을 만족하는 자 … 3) 해외 세종학당 기본 교육과정 한국어 중급 1 이상 이수자(온라인 과정 불인정) … 어학능력 입증서류는 원서접수 기간 내 유효한 증서(한국어교육과정은 2년 이내 수료) [English: whoever meets at least one of these conditions … whoever has completed Intermediate 1 or higher of the standard Korean course of a King Sejong Institute abroad (online courses do not count) … language papers have to be valid within the application period (a language course finished within 2 years)]"
+          "quote": "아래 자격요건 중 1가지 이상의 조건을 만족하는 자 … 3) 해외 세종학당 기본 교육과정 한국어 중급 1 이상 이수자(온라인 과정 불인정) … 어학능력 입증서류는 원서접수 기간 내 유효한 증서(한국어교육과정은 2년 이내 수료) [English: whoever meets at least one of these conditions … whoever has completed Intermediate 1 or higher of the standard Korean course of a King Sejong Institute abroad (online courses do not count) … language papers have to be valid within the application period (a language course finished within 2 years)]",
+          "max_months": 24
         }
       ],
       "tuition_fees": [
@@ -684,9 +699,9 @@
           "kind": "other",
           "term": "2027-03",
           "note": {
-            "en": "If you already study at another university, you have to leave it before the first day here. If you are enrolled at two universities, the admission may be withdrawn.",
-            "uz": "Boshqa universitetda o'qiyotganlar bu yerdagi birinchi kungacha u yerdan chiqishi kerak. Ikki universitetda hisobda tursangiz, qabul bekor qilinishi mumkin.",
-            "ru": "Кто уже учится в другом вузе, должен уйти оттуда до первого дня учёбы здесь. Если вы числитесь в двух вузах, зачисление могут отменить."
+            "en": "You do not study at another university, or you will leave it before the first day here. If you are enrolled at two universities, the admission may be withdrawn.",
+            "uz": "Siz boshqa universitetda o'qimaysiz yoki bu yerdagi birinchi kungacha u yerdan chiqasiz. Ikki universitetda hisobda tursangiz, qabul bekor qilinishi mumkin.",
+            "ru": "Вы не учитесь в другом вузе или уйдёте оттуда до первого дня учёбы здесь. Если вы числитесь в двух вузах, зачисление могут отменить."
           },
           "source": "guide-en",
           "quote": "If you are already enrolled in a university and accepted to this school, you must drop out of the previous university before the entrance date. If you enroll in more than one university, your admission to this school may be canceled."
@@ -714,6 +729,19 @@
             "en": "For citizens of Uzbekistan the money, USD 20,000 or more, has to lie in KDB Bank for at least 30 days, in your own or a parent's name, so open the account early. The bank certificate is asked for only after admission, for March by 17:00 on 22 February 2027 in Korea (13:00 in Tashkent); without it no letter for the visa is issued.",
             "uz": "O'zbekiston fuqarolari uchun pul, kamida 20 000 AQSH dollari, KDB Bankda, o'zingiz yoki ota-onangizdan birining nomida kamida 30 kun turishi kerak, shuning uchun hisobni oldindan oching. Bank ma'lumotnomasi faqat qabuldan keyin so'raladi, mart uchun Koreya vaqti bilan 2027-yil 22-fevral 17:00 gacha (Toshkentda 13:00); usiz viza uchun xat berilmaydi.",
             "ru": "Для граждан Узбекистана деньги, от 20 000 долларов США, должны лежать в KDB Bank не меньше 30 дней, на ваше имя или имя родителя, поэтому откройте счёт заранее. Справку банка просят только после зачисления, для марта до 17:00 22 февраля 2027 года по Корее (13:00 по Ташкенту); без неё не выдадут письмо для визы."
+          },
+          "source": "guide-ko",
+          "quote": "국가별 추가기준 … 우즈벡 … USD 20,000 이상 KDB BANK 30일 이상 예치 … 본인 또는 부모 명의로 국내외 은행에서 … 제출기간: 등록금 납부 개시 후부터 (은행잔고증명서를 제출해야 표준입학허가서 발급) … 2027.01.04.(월) ~ 02.22.(월) 17:00까지 [English: additional conditions by country … Uzbekistan: USD 20,000 or more deposited in KDB BANK for 30 days or more … in the applicant's or a parent's name … to be handed in from the start of the tuition payment on (the letter of admission is issued only after the bank statement is there) … until 22 February (Mon) 17:00]"
+        },
+        {
+          "kind": "other",
+          "term": "2027-03",
+          "citizenship": "UZ",
+          "mandatory": true,
+          "note": {
+            "en": "The needed sum, 20,000 US dollars, is at KDB Bank, or will be put there in time to have lain 30 days when the bank paper is asked for after admission; or you do not need a study visa.",
+            "uz": "Kerakli pul, 20 000 AQSh dollari, KDB Bankda turibdi yoki qabuldan keyin bank hujjati so'ralguncha 30 kun turadigan qilib qo'yiladi; yoki sizga o'quv vizasi kerak emas.",
+            "ru": "Нужная сумма, 20 000 долларов США, лежит в KDB Bank или будет положена так, чтобы пролежать 30 дней к тому времени, когда после зачисления спросят справку; или учебная виза вам не нужна."
           },
           "source": "guide-ko",
           "quote": "국가별 추가기준 … 우즈벡 … USD 20,000 이상 KDB BANK 30일 이상 예치 … 본인 또는 부모 명의로 국내외 은행에서 … 제출기간: 등록금 납부 개시 후부터 (은행잔고증명서를 제출해야 표준입학허가서 발급) … 2027.01.04.(월) ~ 02.22.(월) 17:00까지 [English: additional conditions by country … Uzbekistan: USD 20,000 or more deposited in KDB BANK for 30 days or more … in the applicant's or a parent's name … to be handed in from the start of the tuition payment on (the letter of admission is issued only after the bank statement is there) … until 22 February (Mon) 17:00]"

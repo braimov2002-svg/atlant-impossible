@@ -186,8 +186,8 @@ export function makeWords(lang: Lang) {
       case 'age': return need({ key: 'age', need: n('min'), most: n('max') });
       case 'gap': return need({ key: 'gap', most: n('max') });
       case 'work': return need({ key: 'work', need: n('years') });
-      case 'exam': return need({ key: 'exam', test: r.test as TestKey, need: n('min') });
-      case 'interview': return t('w_interview');
+      case 'exam': return need({ key: 'exam', test: r.test as TestKey, need: n('min'), since: (r.issued_from as string | null) ?? undefined });
+      case 'interview': return r.form === 'exam' ? need({ key: 'ahead', form: 'own_exam', place: (r.place as Check['place'] | null) ?? undefined }) : t('w_interview') + (r.place ? `, ${t(r.place as 'online')}` : '');
       case 'contest': return t('w_contest');
       default: return option('admission_requirements', 'kind', r.kind as string);
     }
@@ -198,6 +198,7 @@ export function makeWords(lang: Lang) {
     return say.way({
       route: r.kind as Check['route'], test: (r.test as TestKey | null) ?? undefined, need: (r.min_total as number | null) ?? undefined, parts: (r.sections as Check['parts'] | null) ?? undefined,
       lang: (r.language as TeachLang | null) ?? undefined, place: (r.place as Check['place'] | null) ?? undefined,
+      since: (r.issued_from as string | null) ?? undefined, months: (r.max_months as number | null) ?? undefined,
     });
   }
   function dates(r: FactRow): string[] {
@@ -206,7 +207,7 @@ export function makeWords(lang: Lang) {
     const span = a && b ? day.range(a, b) : a ? (r.rolling ? t('w_valid_from', { x: day.at(a) }) : t('w_from', { x: day.at(a) })) : b ? t('w_until', { x: day.at(b) }) : '';
     return [
       r.rolling ? t('w_rolling') : '', r.rolling && a && !b ? '' : span, r.soft ? t('w_soft') : '',
-      ...(['docs_by', 'result_on', 'starts_on'] as const).map((k) => (r[k] ? t(`w_${k}`, { x: day.at(r[k] as string) }) : '')),
+      ...(['docs_by', 'result_on', 'starts_on'] as const).map((k) => (r[k] ? t(k === 'docs_by' && r.postmark ? 'w_posted_by' : `w_${k}`, { x: day.at(r[k] as string) }) : '')),
     ];
   }
   function fee(r: FactRow): string[] {
@@ -235,8 +236,8 @@ export function makeWords(lang: Lang) {
         case 'programs': return [topic(table, r), f.level(r.level as Level), list(((r.teach as TeachLang[] | null) ?? []).map(f.inLang), 'w_and'), r.months ? t('w_months', { n: r.months as number }) : ''];
         case 'intakes': return [topic(table, r), ...dates(r)];
         case 'admission_requirements':
-          return [requirement(r, country), r.mandatory === false ? t('soft') : '', r.kind === 'education' ? t(r.expected === true ? 'w_expected_yes' : r.expected === false ? 'w_expected_no' : 'w_expected_unsaid') : ''];
-        case 'language_routes': return [route(r), r.to_start ? t('w_to_start') : '', r.course ? t('w_course', { x: courses[r.course as string] ?? (r.course as string) }) : ''];
+          return [requirement(r, country), r.mandatory === false ? t('soft') : '', r.foundation ? t('w_foundation') : '', r.group ? t('w_group', { x: r.group as string }) : '', r.kind === 'education' ? t(r.expected === true ? 'w_expected_yes' : r.expected === false ? 'w_expected_no' : 'w_expected_unsaid') : ''];
+        case 'language_routes': return [route(r), r.to_start ? t('w_to_start') : '', r.only ? t('w_only') : '', r.course ? t('w_course', { x: courses[r.course as string] ?? (r.course as string) }) : ''];
         case 'tuition_fees': return [topic(table, r), ...fee(r)];
         case 'scholarships': return [topic(table, r), r.covers ? t(`w_covers_${r.covers as 'full'}`) : ''];
         case 'required_documents': return [topic(table, r), ...paper(r)];

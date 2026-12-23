@@ -149,6 +149,7 @@
         {
           "kind": "years",
           "min": 12,
+          "foundation": true,
           "note": {
             "en": "After 11 years of school you also need a finished first year at a university with all its exams passed, or a foundation year.",
             "uz": "11 yillik maktabdan keyin universitetning birinchi kursini hamma imtihonlari bilan tugatish yoki tayyorlov yili (Foundation Year) kerak.",
@@ -174,13 +175,26 @@
           "kind": "exam",
           "test": "sat",
           "min": 960,
+          "issued_from": "2025-01-01",
+          "group": "entry-test",
           "note": {
-            "en": "Needed before you apply. Instead of the SAT the CEnT-S of the Italian consortium CISIA counts too, with 0 points or more. The SAT must have been taken on or after 1 January 2025.",
-            "uz": "Ariza berishdan oldin kerak. SAT o'rniga Italiyaning CISIA konsorsiumi o'tkazadigan CEnT-S ham bo'ladi, 0 ball yoki undan yuqori. SAT 2025-yil 1-yanvardan keyin topshirilgan bo'lishi kerak.",
-            "ru": "Нужен до подачи заявки. Вместо SAT подходит и CEnT-S итальянского консорциума CISIA, от 0 баллов. SAT должен быть сдан не раньше 1 января 2025."
+            "en": "Needed before you apply. The SAT must have been taken on or after 1 January 2025.",
+            "uz": "Ariza berishdan oldin kerak. SAT 2025-yil 1-yanvardan boshlab topshirilgan bo'lishi kerak.",
+            "ru": "Нужен до подачи заявки. SAT должен быть сдан не раньше 1 января 2025."
           },
           "source": "admreq",
           "quote": "SAT (College Board): with an overall score of at least 960/1600, obtained after January … 1st, 2025"
+        },
+        {
+          "kind": "other",
+          "group": "entry-test",
+          "note": {
+            "en": "You have a CEnT-S result of 0 points or more. CEnT-S is a test of the Italian consortium CISIA; you need it before you apply.",
+            "uz": "Sizda CEnT-S natijasi bor, 0 ball yoki undan yuqori. CEnT-S – Italiyaning CISIA konsorsiumi testi; u ariza berishdan oldin kerak.",
+            "ru": "У вас есть результат CEnT-S, от 0 баллов. CEnT-S – тест итальянского консорциума CISIA; он нужен до подачи заявки."
+          },
+          "source": "admreq",
+          "quote": "CEnT-S (CISIA English Test-Sciences): with a non-negative (≥ 0) overall score"
         },
         {
           "kind": "other",
@@ -409,6 +423,7 @@
         {
           "kind": "years",
           "min": 12,
+          "foundation": true,
           "note": {
             "en": "After 11 years of school you also need a finished first year at a university with all its exams passed, or a foundation year.",
             "uz": "11 yillik maktabdan keyin universitetning birinchi kursini hamma imtihonlari bilan tugatish yoki tayyorlov yili (Foundation Year) kerak.",
@@ -434,13 +449,26 @@
           "kind": "exam",
           "test": "sat",
           "min": 960,
+          "issued_from": "2024-01-01",
+          "group": "entry-test",
           "note": {
-            "en": "Needed before you apply. Instead of the SAT the CEnT-S of the Italian consortium CISIA counts too, with 18 points of 55. The SAT must have been taken on or after 1 January 2024.",
-            "uz": "Ariza berishdan oldin kerak. SAT o'rniga Italiyaning CISIA konsorsiumi o'tkazadigan CEnT-S ham bo'ladi, 55 dan 18 ball. SAT 2024-yil 1-yanvardan keyin topshirilgan bo'lishi kerak.",
-            "ru": "Нужен до подачи заявки. Вместо SAT подходит и CEnT-S итальянского консорциума CISIA, 18 баллов из 55. SAT должен быть сдан не раньше 1 января 2024."
+            "en": "Needed before you apply. The SAT must have been taken on or after 1 January 2024.",
+            "uz": "Ariza berishdan oldin kerak. SAT 2024-yil 1-yanvardan boshlab topshirilgan bo'lishi kerak.",
+            "ru": "Нужен до подачи заявки. SAT должен быть сдан не раньше 1 января 2024."
           },
           "source": "admreq",
-          "quote": "SAT (College Board): 960 or higher (acquired from the 1st of January 2024) … CEnT-S (CISIA English Test-Sciences): an overall converted score of 18 of 55"
+          "quote": "SAT (College Board): 960 or higher (acquired from the 1st of January 2024)"
+        },
+        {
+          "kind": "other",
+          "group": "entry-test",
+          "note": {
+            "en": "You have a CEnT-S result of at least 18 points of 55. CEnT-S is a test of the Italian consortium CISIA; you need it before you apply.",
+            "uz": "Sizda CEnT-S natijasi bor, 55 dan kamida 18 ball. CEnT-S – Italiyaning CISIA konsorsiumi testi; u ariza berishdan oldin kerak.",
+            "ru": "У вас есть результат CEnT-S, не меньше 18 баллов из 55. CEnT-S – тест итальянского консорциума CISIA; он нужен до подачи заявки."
+          },
+          "source": "admreq",
+          "quote": "CEnT-S (CISIA English Test-Sciences): an overall converted score of 18 of 55"
         },
         {
           "kind": "other",
@@ -667,6 +695,7 @@
         {
           "kind": "years",
           "min": 12,
+          "foundation": true,
           "note": {
             "en": "After 11 years of school you also need a finished first year at a university with all its exams passed, or a foundation year.",
             "uz": "11 yillik maktabdan keyin universitetning birinchi kursini hamma imtihonlari bilan tugatish yoki tayyorlov yili (Foundation Year) kerak.",
@@ -692,13 +721,26 @@
           "kind": "exam",
           "test": "sat",
           "min": 960,
+          "issued_from": "2024-01-01",
+          "group": "entry-test",
           "note": {
-            "en": "Needed before you apply. Instead of the SAT the CEnT-S of the Italian consortium CISIA counts too, with more than 0 points. The SAT must have been taken on or after 1 January 2024.",
-            "uz": "Ariza berishdan oldin kerak. SAT o'rniga Italiyaning CISIA konsorsiumi o'tkazadigan CEnT-S ham bo'ladi, 0 dan yuqori ball. SAT 2024-yil 1-yanvardan keyin topshirilgan bo'lishi kerak.",
-            "ru": "Нужен до подачи заявки. Вместо SAT подходит и CEnT-S итальянского консорциума CISIA, больше 0 баллов. SAT должен быть сдан не раньше 1 января 2024."
+            "en": "Needed before you apply. The SAT must have been taken on or after 1 January 2024.",
+            "uz": "Ariza berishdan oldin kerak. SAT 2024-yil 1-yanvardan boshlab topshirilgan bo'lishi kerak.",
+            "ru": "Нужен до подачи заявки. SAT должен быть сдан не раньше 1 января 2024."
           },
           "source": "admreq",
-          "quote": "BSc Economics and Finance … SAT (College Board): 960 or higher (acquired from the 1st of January 2024) … CEnT-S (CISIA English Test-Sciences): an overall converted score higher than zero"
+          "quote": "BSc Economics and Finance … SAT (College Board): 960 or higher (acquired from the 1st of January 2024)"
+        },
+        {
+          "kind": "other",
+          "group": "entry-test",
+          "note": {
+            "en": "You have a CEnT-S result above 0 points. CEnT-S is a test of the Italian consortium CISIA; you need it before you apply.",
+            "uz": "Sizda CEnT-S natijasi bor, 0 dan yuqori ball. CEnT-S – Italiyaning CISIA konsorsiumi testi; u ariza berishdan oldin kerak.",
+            "ru": "У вас есть результат CEnT-S, больше 0 баллов. CEnT-S – тест итальянского консорциума CISIA; он нужен до подачи заявки."
+          },
+          "source": "admreq",
+          "quote": "BSc Economics and Finance … CEnT-S (CISIA English Test-Sciences): an overall converted score higher than zero"
         },
         {
           "kind": "other",
@@ -931,6 +973,7 @@
         {
           "kind": "years",
           "min": 12,
+          "foundation": true,
           "note": {
             "en": "After 11 years of school you also need a finished first year at a university with all its exams passed, or a foundation year.",
             "uz": "11 yillik maktabdan keyin universitetning birinchi kursini hamma imtihonlari bilan tugatish yoki tayyorlov yili (Foundation Year) kerak.",
@@ -956,7 +999,7 @@
           "kind": "other",
           "note": {
             "en": "Entrance test, one of two: the SAT or the CEnT-Hum of the Italian consortium CISIA. You may apply without the result, but without it you cannot enrol. Below 960 in the SAT or 12 of 30 in the CEnT-Hum you get extra courses. The SAT must have been taken on or after 1 January 2023.",
-            "uz": "Kirish testi, ikkitadan biri: SAT yoki Italiyaning CISIA konsorsiumi o'tkazadigan CEnT-Hum. Natijasiz ham ariza berish mumkin, lekin busiz o'qishga yozilmaysiz. SAT'da 960 yoki CEnT-Hum'da 30 dan 12 dan past ball olsangiz, qo'shimcha kurslar belgilanadi. SAT 2023-yil 1-yanvardan keyin topshirilgan bo'lishi kerak.",
+            "uz": "Kirish testi, ikkitadan biri: SAT yoki Italiyaning CISIA konsorsiumi o'tkazadigan CEnT-Hum. Natijasiz ham ariza berish mumkin, lekin busiz o'qishga yozilmaysiz. SAT'da 960 yoki CEnT-Hum'da 30 dan 12 dan past ball olsangiz, qo'shimcha kurslar belgilanadi. SAT 2023-yil 1-yanvardan boshlab topshirilgan bo'lishi kerak.",
             "ru": "Вступительный тест, один из двух: SAT или CEnT-Hum итальянского консорциума CISIA. Подать можно и без результата, но без него не зачислят. Если в SAT меньше 960 или в CEnT-Hum меньше 12 из 30, назначат дополнительные курсы. SAT должен быть сдан не раньше 1 января 2023."
           },
           "source": "admreq",
@@ -1193,6 +1236,7 @@
         {
           "kind": "years",
           "min": 12,
+          "foundation": true,
           "note": {
             "en": "After 11 years of school you also need a finished first year at a university with all its exams passed, or a foundation year.",
             "uz": "11 yillik maktabdan keyin universitetning birinchi kursini hamma imtihonlari bilan tugatish yoki tayyorlov yili (Foundation Year) kerak.",
@@ -1218,7 +1262,7 @@
           "kind": "other",
           "note": {
             "en": "Entrance test, one of two: the SAT or the CEnT-Hum of the Italian consortium CISIA. You may apply without the result, but without it you cannot enrol. Below 960 in the SAT or 12 of 30 in the CEnT-Hum you get extra courses. The SAT must have been taken on or after 1 January 2022.",
-            "uz": "Kirish testi, ikkitadan biri: SAT yoki Italiyaning CISIA konsorsiumi o'tkazadigan CEnT-Hum. Natijasiz ham ariza berish mumkin, lekin busiz o'qishga yozilmaysiz. SAT'da 960 yoki CEnT-Hum'da 30 dan 12 dan past ball olsangiz, qo'shimcha kurslar belgilanadi. SAT 2022-yil 1-yanvardan keyin topshirilgan bo'lishi kerak.",
+            "uz": "Kirish testi, ikkitadan biri: SAT yoki Italiyaning CISIA konsorsiumi o'tkazadigan CEnT-Hum. Natijasiz ham ariza berish mumkin, lekin busiz o'qishga yozilmaysiz. SAT'da 960 yoki CEnT-Hum'da 30 dan 12 dan past ball olsangiz, qo'shimcha kurslar belgilanadi. SAT 2022-yil 1-yanvardan boshlab topshirilgan bo'lishi kerak.",
             "ru": "Вступительный тест, один из двух: SAT или CEnT-Hum итальянского консорциума CISIA. Подать можно и без результата, но без него не зачислят. Если в SAT меньше 960 или в CEnT-Hum меньше 12 из 30, назначат дополнительные курсы. SAT должен быть сдан не раньше 1 января 2022."
           },
           "source": "admreq",
@@ -1454,6 +1498,7 @@
         {
           "kind": "years",
           "min": 12,
+          "foundation": true,
           "note": {
             "en": "After 11 years of school you also need a finished first year at a university with all its exams passed, or a foundation year.",
             "uz": "11 yillik maktabdan keyin universitetning birinchi kursini hamma imtihonlari bilan tugatish yoki tayyorlov yili (Foundation Year) kerak.",
@@ -1479,7 +1524,7 @@
           "kind": "other",
           "note": {
             "en": "Entrance test, one of two: the SAT taken from 1 January 2025 on, or the CEnT-S of CISIA. Any score above zero is enough.",
-            "uz": "Kirish testi, ikkitadan biri: 2025-yil 1-yanvardan keyin topshirilgan SAT yoki CISIA'ning CEnT-S testi. Noldan yuqori har qanday ball yetadi.",
+            "uz": "Kirish testi, ikkitadan biri: 2025-yil 1-yanvardan boshlab topshirilgan SAT yoki CEnT-S (CISIA). Noldan yuqori har qanday ball yetadi.",
             "ru": "Вступительный тест, один из двух: SAT, сданный с 1 января 2025, или CEnT-S от CISIA. Достаточно любого балла выше нуля."
           },
           "source": "admreq",
@@ -1487,11 +1532,7 @@
         },
         {
           "kind": "interview",
-          "note": {
-            "en": "Online.",
-            "uz": "Onlayn.",
-            "ru": "Онлайн."
-          },
+          "place": "online",
           "source": "admreq",
           "quote": "BSc Molecular Biology, Medicinal Chemistry … Selected students will be invited for an online interview for an assessment of their … skills and background."
         },
@@ -1746,7 +1787,7 @@
           "kind": "other",
           "note": {
             "en": "Entrance test, one of two: the SAT taken from 1 January 2023 on, for which no lowest score is named, or the CEnT-S of CISIA with more than 0 points.",
-            "uz": "Kirish testi, ikkitadan biri: 2023-yil 1-yanvardan keyin topshirilgan SAT (eng past ball aytilmagan) yoki CISIA'ning CEnT-S testi, 0 dan yuqori ball.",
+            "uz": "Kirish testi, ikkitadan biri: 2023-yil 1-yanvardan boshlab topshirilgan SAT (eng past ball aytilmagan) yoki CISIA'ning CEnT-S testi, 0 dan yuqori ball.",
             "ru": "Вступительный тест, один из двух: SAT, сданный с 1 января 2023 (минимальный балл не назван), или CEnT-S от CISIA, больше 0 баллов."
           },
           "source": "admreq",
@@ -1966,13 +2007,18 @@
         {
           "kind": "education",
           "need": "bachelor",
-          "note": {
-            "en": "Your bachelor's degree has to be in the field of the programme or near it; the document lists the subjects and credits for each one.",
-            "uz": "Bakalavringiz yo'nalish sohasida yoki unga yaqin bo'lishi kerak; hujjatda har biri uchun fanlar va kreditlar yozilgan.",
-            "ru": "Бакалавриат должен быть по профилю программы или близко к нему; в документе для каждой указаны предметы и кредиты."
-          },
           "source": "quals",
           "quote": "UZBEKISTAN … 4-year Bakalavr Darajasi or Bakalavr Diplomi"
+        },
+        {
+          "kind": "other",
+          "note": {
+            "en": "Your bachelor's degree is in architecture.",
+            "uz": "Bakalavringiz arxitektura bo'yicha.",
+            "ru": "Ваш бакалавриат – по архитектуре."
+          },
+          "source": "admreq",
+          "quote": "At least a three-year university degree (bachelor's degree) in Architecture."
         },
         {
           "kind": "grade",
@@ -2206,13 +2252,18 @@
         {
           "kind": "education",
           "need": "bachelor",
-          "note": {
-            "en": "Your bachelor's degree has to be in the field of the programme or near it; the document lists the subjects and credits for each one.",
-            "uz": "Bakalavringiz yo'nalish sohasida yoki unga yaqin bo'lishi kerak; hujjatda har biri uchun fanlar va kreditlar yozilgan.",
-            "ru": "Бакалавриат должен быть по профилю программы или близко к нему; в документе для каждой указаны предметы и кредиты."
-          },
           "source": "quals",
           "quote": "UZBEKISTAN … 4-year Bakalavr Darajasi or Bakalavr Diplomi"
+        },
+        {
+          "kind": "other",
+          "note": {
+            "en": "Your bachelor's degree is in environmental or industrial engineering or a related field. Information engineering and other scientific and engineering fields may be considered too, if your subjects fit.",
+            "uz": "Bakalavringiz ekologiya yoki sanoat muhandisligi yoxud yaqin soha bo'yicha. Fanlaringiz mos kelsa, axborot muhandisligi va boshqa ilmiy, muhandislik sohalari ham ko'rib chiqilishi mumkin.",
+            "ru": "Ваш бакалавриат – по экологической или промышленной инженерии или в близкой области. Могут рассмотреть и информационную инженерию, другие научные и инженерные направления, если предметы подходят."
+          },
+          "source": "admreq",
+          "quote": "Applicants must hold a Bachelor's degree (or an equivalent recognized qualification) in Environmental Engineering, Industrial Engineering, or a related field."
         },
         {
           "kind": "grade",
@@ -2465,13 +2516,18 @@
         {
           "kind": "education",
           "need": "bachelor",
-          "note": {
-            "en": "Your bachelor's degree has to be in the field of the programme or near it; the document lists the subjects and credits for each one.",
-            "uz": "Bakalavringiz yo'nalish sohasida yoki unga yaqin bo'lishi kerak; hujjatda har biri uchun fanlar va kreditlar yozilgan.",
-            "ru": "Бакалавриат должен быть по профилю программы или близко к нему; в документе для каждой указаны предметы и кредиты."
-          },
           "source": "quals",
           "quote": "UZBEKISTAN … 4-year Bakalavr Darajasi or Bakalavr Diplomi"
+        },
+        {
+          "kind": "other",
+          "note": {
+            "en": "Which bachelor's degrees count stands only on the website of the course. The document links to it; we have not read it.",
+            "uz": "Qaysi bakalavr to'g'ri kelishi faqat yo'nalish saytida yozilgan. Hujjatda unga havola bor; uni o'qimaganmiz.",
+            "ru": "Какой бакалавриат подходит, сказано только на сайте программы. В документе есть ссылка на него; мы его не читали."
+          },
+          "source": "admreq",
+          "said": false
         },
         {
           "kind": "grade",
@@ -2690,19 +2746,14 @@
         "Cybersecurity",
         "Mechanical Engineering",
         "Cognitive Forensic Sciences",
-        "Control Engineering",
         "Cultural Heritage in the Near and Middle East, and in Africa",
         "Design, Multimedia and Visual Communication",
         "Electrical Engineering",
         "Genetics and Molecular Biology",
         "Landscape Architecture",
-        "Mediterranean Archeology",
         "Nanotechnology Engineering",
         "Safety and Civil Protection Engineering",
-        "Science and Technology for the Conservation of Cultural Heritage",
-        "Space and Astronautical Engineering",
-        "Statistical Methods and Applications",
-        "Telecommunication Engineering"
+        "Statistical Methods and Applications"
       ],
       "months": 24,
       "method": "portal",
@@ -2727,13 +2778,18 @@
         {
           "kind": "education",
           "need": "bachelor",
-          "note": {
-            "en": "Your bachelor's degree has to be in the field of the programme or near it; the document lists the subjects and credits for each one.",
-            "uz": "Bakalavringiz yo'nalish sohasida yoki unga yaqin bo'lishi kerak; hujjatda har biri uchun fanlar va kreditlar yozilgan.",
-            "ru": "Бакалавриат должен быть по профилю программы или близко к нему; в документе для каждой указаны предметы и кредиты."
-          },
           "source": "quals",
           "quote": "UZBEKISTAN … 4-year Bakalavr Darajasi or Bakalavr Diplomi"
+        },
+        {
+          "kind": "other",
+          "note": {
+            "en": "Your bachelor's degree is in a field that the course you choose accepts. Computer Science: computer science or computer engineering, 90 credits in its subjects. Cybersecurity: computing, mathematics, physics, statistics, telecommunications. Mechanical, and Safety and Civil Protection: engineering of that kind. Electrical: electrical, electronic, energy or another industrial or information engineering. Nanotechnology: engineering, chemistry, physics or other STEM. Genetics: biology, or 90 credits in physics, mathematics, chemistry and biology. Statistical Methods: calculus, probability, statistics and programming. Landscape: architecture, planning, building, farming or forestry, 90 credits and a portfolio. Design: design, or 40 credits in the subjects named. Near East: history, archaeology, philology or arts. Cognitive Forensic: any degree with 40 credits in one of six fields, such as psychology, sciences, medicine or law.",
+            "uz": "Bakalavringiz siz tanlagan yo'nalish qabul qiladigan sohada. Computer Science: informatika yoki kompyuter muhandisligi, fanlaridan 90 kredit. Cybersecurity: informatika, matematika, fizika, statistika, telekommunikatsiya. Mechanical hamda Safety and Civil Protection: shu turdagi muhandislik. Electrical: elektr, elektronika, energetika yoki boshqa sanoat yoxud axborot muhandisligi. Nanotechnology: muhandislik, kimyo, fizika yoki boshqa STEM. Genetics: biologiya yoki fizika, matematika, kimyo va biologiyadan 90 kredit. Statistical Methods: matematik analiz, ehtimollar nazariyasi, statistika va dasturlash. Landscape: arxitektura, shaharsozlik, qurilish, qishloq yoki o'rmon xo'jaligi, 90 kredit va portfolio. Design: dizayn yoki aytilgan fanlardan 40 kredit. Near East: tarix, arxeologiya, filologiya yoki san'at. Cognitive Forensic: olti sohadan birida (masalan psixologiya, tabiiy fanlar, tibbiyot, huquq) 40 krediti bor har qanday bakalavr.",
+            "ru": "Ваш бакалавриат – в области, которую принимает выбранная вами программа. Computer Science: информатика или компьютерная инженерия, 90 кредитов по её предметам. Cybersecurity: информатика, математика, физика, статистика, телекоммуникации. Mechanical, а также Safety and Civil Protection: инженерия этого профиля. Electrical: электротехника, электроника, энергетика или другая промышленная либо информационная инженерия. Nanotechnology: инженерия, химия, физика или другие STEM. Genetics: биология или 90 кредитов по физике, математике, химии и биологии. Statistical Methods: анализ, теория вероятностей, статистика и программирование. Landscape: архитектура, планирование, строительство, сельское или лесное хозяйство, 90 кредитов и портфолио. Design: дизайн или 40 кредитов по названным предметам. Near East: история, археология, филология или искусство. Cognitive Forensic: любой бакалавриат с 40 кредитами в одной из шести областей (психология, науки, медицина, право и другие)."
+          },
+          "source": "admreq",
+          "quote": "A Bachelor's degree in Computer Science, Computer Science Engineering, or equivalent. … Bachelor's Degree in Computer Science, Computer Engineering, Mathematics, Physics, Statistics, Telecommunication Engineering, or a related field. … Bachelor's in Mechanical Engineering or related … Degree Courses in Industrial or Civil Engineering … Bachelor's degree in Electrical, Electronic or Energy Engineering are preferred … Chemistry, Physics and other STEM … Bachelor's Degree in Biological Science (L-13) … a solid foundation in Calculus, Probability and Statistics … in the fields of landscape architecture, architectural sciences … at least 40 ECTS in following disciplinary sectors … a Bachelor's degree in History, Archaeology, Philology, or the Arts … at least 40 ECTS in one of the following educational fields"
         },
         {
           "kind": "grade",
@@ -2752,12 +2808,12 @@
           "kind": "interview",
           "mandatory": false,
           "note": {
-            "en": "Interview for Control Engineering, Mediterranean Archeology, Science and Technology for the Conservation of Cultural Heritage and Space and Astronautical Engineering, for those whose papers pass. Others may invite you: Cognitive Forensic Sciences, Electrical and Telecommunication Engineering.",
-            "uz": "Suhbat Control Engineering, Mediterranean Archeology, Science and Technology for the Conservation of Cultural Heritage va Space and Astronautical Engineering'da hujjatlari o'tganlar uchun bor. Boshqalari chaqirishi mumkin: Cognitive Forensic Sciences, Electrical va Telecommunication Engineering.",
-            "ru": "Собеседование проводят Control Engineering, Mediterranean Archeology, Science and Technology for the Conservation of Cultural Heritage и Space and Astronautical Engineering – для тех, чьи документы прошли. Могут пригласить и Cognitive Forensic Sciences, Electrical и Telecommunication Engineering."
+            "en": "Only some are invited: Electrical Engineering, where outstanding applicants get in without it, and Cognitive Forensic Sciences, depending on your CV.",
+            "uz": "Faqat ayrimlar chaqiriladi: Electrical Engineering'da (juda kuchlilar suhbatsiz qabul qilinadi) va Cognitive Forensic Sciences'da (CV'ga qarab).",
+            "ru": "Приглашают только некоторых: в Electrical Engineering, где самых сильных берут без него, и в Cognitive Forensic Sciences, в зависимости от CV."
           },
           "source": "admreq",
-          "quote": "Highly qualified students will be admitted to an online interview to verify the … Selected students will be invited for an online interview for an assessment of their personal … II step. Interview. The interview aims to verify the basic knowledge that the candidates got … Admission is based on the evaluation of academic requirements and an interview for all"
+          "quote": "outstanding candidates will be directly admitted. Highly qualified students will be admitted to an online interview … Such skills will be assessed through interviews, depending on the candidates' CV."
         },
         {
           "kind": "other",
@@ -2950,6 +3006,267 @@
       ]
     },
     {
+      "code": "master-en-75-interview",
+      "level": "master",
+      "name": {
+        "en": "Master's in English, average of 75, with an interview",
+        "uz": "Ingliz tilidagi magistratura, o'rtacha ball 75, suhbat bilan",
+        "ru": "Магистратура на английском, средний балл 75, с собеседованием"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "engineering",
+        "science",
+        "humanities"
+      ],
+      "majors": [
+        "Control Engineering",
+        "Mediterranean Archeology",
+        "Science and Technology for the Conservation of Cultural Heritage",
+        "Space and Astronautical Engineering",
+        "Telecommunication Engineering"
+      ],
+      "months": 24,
+      "method": "portal",
+      "apply_url": "https://sapienza.gomovein.com/",
+      "source": "admreq",
+      "quote": "MSc Control Engineering … MINIMUM GPA: 75/100",
+      "intakes": [
+        {
+          "term": "2027-09",
+          "opens": "2026-12-15",
+          "closes": "2027-04-30",
+          "note": {
+            "en": "This day is for those who need a visa; the page gives no hour. Whoever is accepted has to register on Universitaly by 15 June 2027 and then enrol by the call of the programme, so do not wait for the last weeks.",
+            "uz": "Bu kun viza kerak bo'lganlar uchun; sahifada soat aytilmagan. Qabul qilinganlar 2027-yil 15-iyungacha Universitaly'da ro'yxatdan o'tishi, keyin yo'nalish e'loniga ko'ra o'qishga yozilishi kerak, shuning uchun oxirgi haftalarni kutmang.",
+            "ru": "Этот день для тех, кому нужна виза; час не указан. Принятые должны до 15 июня 2027 записаться на Universitaly и потом зачислиться по объявлению программы, так что не ждите последних недель."
+          },
+          "source": "eng",
+          "quote": "December 15, 2026 - April 30, 2027: pre-selection procedure on MoveIn platform … By June 15th, 2027: pre-accepted students will have to register on the Universitaly platform"
+        }
+      ],
+      "admission_requirements": [
+        {
+          "kind": "education",
+          "need": "bachelor",
+          "source": "quals",
+          "quote": "UZBEKISTAN … 4-year Bakalavr Darajasi or Bakalavr Diplomi"
+        },
+        {
+          "kind": "other",
+          "note": {
+            "en": "Your bachelor's degree is in a field that the course you choose accepts. Control: information, industrial or automation engineering, computer science, mathematics or physics. Archeology: archaeology, cultural heritage, ancient history or arts. Conservation: a science degree with 54 credits in sciences and 6 in humanities. Space: aerospace or another industrial engineering. Telecommunication: ICT engineering. Space and Telecommunication consider other engineers and physicists only if they are outstanding.",
+            "uz": "Bakalavringiz siz tanlagan yo'nalish qabul qiladigan sohada. Control: axborot, sanoat yoki avtomatika muhandisligi, informatika, matematika yoki fizika. Archeology: arxeologiya, madaniy meros, qadimgi tarix yoki san'at. Conservation: tabiiy fanlar bakalavri, 54 kredit tabiiy va 6 kredit gumanitar fanlardan. Space: aviatsiya-kosmik yoki boshqa sanoat muhandisligi. Telecommunication: AKT muhandisligi. Space va Telecommunication boshqa muhandis va fiziklarni faqat juda kuchli bo'lsa ko'rib chiqadi.",
+            "ru": "Ваш бакалавриат – в области, которую принимает выбранная вами программа. Control: информационная, промышленная инженерия или автоматика, информатика, математика, физика. Archeology: археология, культурное наследие, древняя история или искусство. Conservation: естественные науки, 54 кредита по наукам и 6 по гуманитарным предметам. Space: авиакосмическая или другая промышленная инженерия. Telecommunication: ИКТ-инженерия. Space и Telecommunication других инженеров и физиков рассматривают, только если они очень сильные."
+          },
+          "source": "admreq",
+          "quote": "must hold a three- or four-year Bachelor's degree in information engineering, industrial or automation engineering, computer science, mathematics, or physics … with a background in Archaeology, Cultural Heritage, Ancient History and/or Arts … applicants must have earned at least 54 ECTS credits in scientific subjects … Bachelor in Aeronautical/Aerospace Engineering is preferred, other industrial engineering bachelors are accepted … in the fields of ICT Engineering is preferred"
+        },
+        {
+          "kind": "grade",
+          "on": {
+            "100": 75
+          },
+          "note": {
+            "en": "The university turns your marks into this scale itself. The lowest average is no promise of a place.",
+            "uz": "Baholaringizni bu shkalaga universitetning o'zi o'giradi. Eng past o'rtacha ball joyni kafolatlamaydi.",
+            "ru": "Перевод оценок в эту шкалу делает сам вуз. Минимальный балл не гарантирует место."
+          },
+          "source": "admreq",
+          "quote": "MSc Control Engineering … MINIMUM GPA: 75/100"
+        },
+        {
+          "kind": "interview",
+          "note": {
+            "en": "After your papers have passed. It is online for Telecommunication Engineering, online or in person for Mediterranean Archeology; for the others the document does not say. Science and Technology for the Conservation of Cultural Heritage names an online pre-selection as the other way.",
+            "uz": "Hujjatlaringiz o'tgandan keyin. Telecommunication Engineering'da onlayn, Mediterranean Archeology'da onlayn yoki yuzma-yuz; qolganlari haqida hujjatda aytilmagan. Science and Technology for the Conservation of Cultural Heritage ikkinchi yo'l sifatida onlayn saralashni ham aytadi.",
+            "ru": "После того как пройдут документы. В Telecommunication Engineering онлайн, в Mediterranean Archeology онлайн или лично; об остальных в документе не сказано. Science and Technology for the Conservation of Cultural Heritage называет другим путём онлайн-отбор."
+          },
+          "source": "admreq",
+          "quote": "Applicants whose bachelor's curriculum meets the minimum requirements in Systems Theory, Automatic Control, and Automation Engineering are then invited to an interview … will be interviewed for admission. … Admission is based on the evaluation of academic requirements and an interview for all applicants, or through an online pre-selection process. … II step. Interview. The interview aims to verify the basic knowledge … Selected students will be invited for an online interview for an assessment of their personal preparation."
+        },
+        {
+          "kind": "other",
+          "mandatory": false,
+          "note": {
+            "en": "You may apply for at most two programmes a year.",
+            "uz": "Yiliga ko'pi bilan ikki yo'nalishga ariza berish mumkin.",
+            "ru": "В год можно подать не больше чем на две программы."
+          },
+          "source": "eng",
+          "quote": "Each student can apply for a maximum of 2 programmes per academic year."
+        },
+        {
+          "kind": "other",
+          "mandatory": false,
+          "note": {
+            "en": "Pre-enrolment on Universitaly by 15 June 2027: once Sapienza has accepted you, you also register on the national portal universitaly.it. Without it there is no student visa.",
+            "uz": "2027-yil 15-iyungacha Universitaly'da oldindan ro'yxatdan o'tish: Sapienza sizni qabul qilgach, milliy universitaly.it portalida ham ro'yxatdan o'tasiz. Busiz talaba vizasi berilmaydi.",
+            "ru": "Предварительная запись на Universitaly до 15 июня 2027: когда Sapienza вас приняла, вы регистрируетесь ещё и на национальном портале universitaly.it. Без этого нет студенческой визы."
+          },
+          "source": "eng",
+          "quote": "Apply for a study visa on Universitaly (NON-UE STUDENTS ONLY) by June 15th, 2027."
+        }
+      ],
+      "language_routes": [
+        {
+          "kind": "certificate",
+          "test": "ielts",
+          "min_total": 5.5,
+          "source": "admreq",
+          "quote": "MSc Control Engineering … IELTS 5.5 or higher"
+        },
+        {
+          "kind": "certificate",
+          "test": "toefl6",
+          "min_total": 4,
+          "note": {
+            "en": "On the scale of 1 to 6 that the TOEFL iBT has used since January 2026.",
+            "uz": "TOEFL iBT 2026-yil yanvardan qo'llayotgan 1 dan 6 gacha shkala bo'yicha.",
+            "ru": "По шкале от 1 до 6, которую TOEFL iBT использует с января 2026."
+          },
+          "source": "admreq",
+          "quote": "MSc Control Engineering … TOEFL iBT 4.0 or higher"
+        },
+        {
+          "kind": "certificate",
+          "test": "cefr_en",
+          "min_total": 4,
+          "note": {
+            "en": "Cambridge B2 First or higher; for most programmes also Trinity ISE II.",
+            "uz": "Cambridge B2 First yoki undan yuqori; ko'pchilik yo'nalishda Trinity ISE II ham.",
+            "ru": "Cambridge B2 First или выше; на большинстве программ и Trinity ISE II."
+          },
+          "source": "admreq",
+          "quote": "MSc Control Engineering … Cambridge English B2 First or higher"
+        }
+      ],
+      "tuition_fees": [
+        {
+          "kind": "application",
+          "amount_min": 30,
+          "currency": "EUR",
+          "per": "once",
+          "year": 2027,
+          "note": {
+            "en": "For each programme you apply for.",
+            "uz": "Har bir yo'nalish uchun alohida.",
+            "ru": "За каждую программу отдельно."
+          },
+          "source": "eng",
+          "quote": "All pre‑selection candidates are required to pay a €30 application fee for each submitted application"
+        },
+        {
+          "kind": "tuition",
+          "amount_min": 300,
+          "currency": "EUR",
+          "per": "year",
+          "note": {
+            "en": "The fixed price for families with income in Uzbekistan, in three parts. A proof of income is not taken instead: Sapienza does not accept an 'ISEE parificato' for income abroad. The table still shows the days of an earlier year; the page on 2027/28 names 300 to 1,500 euro by country.",
+            "uz": "Daromadi O'zbekistonda bo'lgan oilalar uchun qat'iy narx, uch qismda to'lanadi. Daromad hujjati bilan kamaytirib bo'lmaydi: Sapienza chet eldagi daromad uchun 'ISEE parificato' qabul qilmaydi. Jadvalda hali oldingi yil kunlari turibdi; 2027/28 sahifasida davlatga qarab 300 dan 1 500 yevrogacha deyilgan.",
+            "ru": "Твёрдая цена для семей с доходом в Узбекистане, платят тремя частями. Снизить её справкой о доходе нельзя: ISEE parificato для дохода за границей Sapienza не принимает. В таблице ещё сроки прошлого года; на странице о 2027/28 названо от 300 до 1 500 евро в зависимости от страны."
+          },
+          "source": "feeamt",
+          "quote": "Countries in Band A … Total €300 … First instalment €90 … Second instalment €105 … Third instalment €105 … Uzbekistan"
+        }
+      ],
+      "scholarships": [
+        {
+          "name": {
+            "en": "DiSCo Lazio regional scholarship and housing",
+            "uz": "DiSCo Lazio viloyat granti va yotoqxona",
+            "ru": "Региональная стипендия и жильё DiSCo Lazio"
+          },
+          "note": {
+            "en": "For families with a low income, by a call of the agency. Whoever gets it, or meets its conditions, pays the university only 30 euro a year.",
+            "uz": "Daromadi past oilalar uchun, agentlik e'loni bo'yicha. Uni olgan yoki shartlariga mos kelganlar universitetga yiliga atigi 30 yevro to'laydi.",
+            "ru": "Для семей с низким доходом, по объявлению агентства. Кто её получил или подходит под условия, платит вузу только 30 евро в год."
+          },
+          "source": "schol",
+          "quote": "Disco Lazio—the Ente Regionale per il Diritto allo Studio e alla Conoscenza—is the regional agency in charge of scholarships and housing assignments."
+        },
+        {
+          "name": {
+            "en": "Scholarship of the Italian foreign ministry",
+            "uz": "Italiya Tashqi ishlar vazirligi granti",
+            "ru": "Стипендия МИД Италии"
+          },
+          "note": {
+            "en": "You apply to the ministry, not to the university. Its holders pay the university 30 euro a year.",
+            "uz": "Ariza universitetga emas, vazirlikka beriladi. Uni olganlar universitetga yiliga 30 yevro to'laydi.",
+            "ru": "Подают в министерство, а не в вуз. Её обладатели платят вузу 30 евро в год."
+          },
+          "source": "exempt",
+          "quote": "If you are the recipient of an Italian government grant (provided by the Ministry of Foreign Affairs) or a foreign grant of at least nine months' duration … you are only required to pay an annual fixed fee of 30 euros."
+        }
+      ],
+      "required_documents": [
+        {
+          "type": "passport",
+          "required": true,
+          "source": "eng",
+          "quote": "Passport … High School and University Diploma"
+        },
+        {
+          "type": "uni_diploma",
+          "required": true,
+          "apostille": "after",
+          "translate": [
+            "it",
+            "en"
+          ],
+          "note": {
+            "en": "The apostille is needed for enrolment. An apostille that can be checked on apostille.davxizmat.uz makes the check faster.",
+            "uz": "Apostil o'qishga yozilishda kerak. apostille.davxizmat.uz saytida tekshirib bo'ladigan apostil tekshiruvni tezlashtiradi.",
+            "ru": "Апостиль нужен к зачислению. Апостиль, который проверяется на apostille.davxizmat.uz, ускоряет проверку."
+          },
+          "source": "quals",
+          "quote": "UZBEKISTAN … 4-year Bakalavr Darajasi or Bakalavr Diplomi … affixed apostilles in the Republic of Uzbekistan"
+        },
+        {
+          "type": "uni_transcript",
+          "required": true,
+          "translate": [
+            "it",
+            "en"
+          ],
+          "note": {
+            "en": "The supplement to the diploma, Diplomga ilova, for all years.",
+            "uz": "Diplomga ilova, barcha yillar uchun.",
+            "ru": "Приложение к диплому (Diplomga ilova) за все годы."
+          },
+          "source": "quals",
+          "quote": "Provide also the official Transcript of Records (Diplomga ilova)"
+        },
+        {
+          "type": "language_cert",
+          "required": true,
+          "source": "eng",
+          "quote": "Language Certificate"
+        },
+        {
+          "type": "recommendation",
+          "required": false,
+          "source": "eng",
+          "quote": "Reference Letter (optional)"
+        },
+        {
+          "type": "other",
+          "required": true,
+          "later": true,
+          "note": {
+            "en": "Proof of what your diploma is worth in Italy: the Statement of Comparability of CIMEA or the Declaration of Value of the Italian Embassy in Tashkent.",
+            "uz": "Diplomingizning Italiyadagi qiymati haqida hujjat: CIMEA'ning Statement of Comparability hujjati yoki Italiyaning Toshkentdagi elchixonasi beradigan Dichiarazione di Valore.",
+            "ru": "Документ о том, чему ваш диплом соответствует в Италии: Statement of Comparability от CIMEA или Dichiarazione di Valore посольства Италии в Ташкенте."
+          },
+          "source": "iso",
+          "quote": "Declaration of Value (DoV) issued by the competent Italian Diplomatic Mission, with legalisation/Apostille on all versions of the degree and transcript."
+        }
+      ]
+    },
+    {
       "code": "master-aeronautical",
       "level": "master",
       "name": {
@@ -2990,13 +3307,18 @@
         {
           "kind": "education",
           "need": "bachelor",
-          "note": {
-            "en": "Your bachelor's degree has to be in the field of the programme or near it; the document lists the subjects and credits for each one.",
-            "uz": "Bakalavringiz yo'nalish sohasida yoki unga yaqin bo'lishi kerak; hujjatda har biri uchun fanlar va kreditlar yozilgan.",
-            "ru": "Бакалавриат должен быть по профилю программы или близко к нему; в документе для каждой указаны предметы и кредиты."
-          },
           "source": "quals",
           "quote": "UZBEKISTAN … 4-year Bakalavr Darajasi or Bakalavr Diplomi"
+        },
+        {
+          "kind": "other",
+          "note": {
+            "en": "Your bachelor's degree is in aerospace or another industrial engineering. Mechanical and energy engineers are welcome above all; other engineers and physicists are considered only if they are outstanding.",
+            "uz": "Bakalavringiz aviatsiya-kosmik yoki boshqa sanoat muhandisligi bo'yicha. Mashinasozlik va energetika muhandislari ayniqsa mos; boshqa muhandis va fiziklar faqat juda kuchli bo'lsa ko'rib chiqiladi.",
+            "ru": "Ваш бакалавриат – по авиакосмической или другой промышленной инженерии. Особенно подходят машиностроители и энергетики; других инженеров и физиков рассматривают, только если они очень сильные."
+          },
+          "source": "admreq",
+          "quote": "MSc Aeronautical Engineering … Bachelor in Aeronautical/Aerospace Engineering is preferred, other industrial engineering bachelors are accepted (especially mechanical/energy engineering)."
         },
         {
           "kind": "grade",
@@ -3019,12 +3341,12 @@
         {
           "kind": "other",
           "note": {
-            "en": "Italian at B2 is needed as well as English, although the programme counts as taught in English.",
-            "uz": "Yo'nalish ingliz tilida hisoblansa ham, ingliz tilidan tashqari italyan tilidan B2 ham kerak.",
-            "ru": "Кроме английского нужен итальянский B2, хотя программа числится англоязычной."
+            "en": "Italian at B2 as well as English: you have a certificate or will take the Italian test. CILS, CELI, CERT.IT of Roma Tre and PLIDA count. The programme counts as taught in English all the same.",
+            "uz": "Ingliz tilidan tashqari italyan tili B2: sizda sertifikat bor yoki italyan tili testini topshirasiz. CILS, CELI, Roma Tre'ning CERT.IT va PLIDA sertifikatlari hisobga olinadi. Shunday bo'lsa ham yo'nalish ingliz tilida hisoblanadi.",
+            "ru": "Кроме английского итальянский B2: у вас есть сертификат или вы сдадите тест по итальянскому. Подходят CILS, CELI, CERT.IT от Roma Tre и PLIDA. Программа при этом числится англоязычной."
           },
           "source": "admreq",
-          "quote": "MSc Aeronautical Engineering … MINIMUM ITALIAN LANGUAGE REQUIREMENTS"
+          "quote": "MSc Aeronautical Engineering … MINIMUM ITALIAN LANGUAGE REQUIREMENTS … In the absence of certification, a test may be taken"
         },
         {
           "kind": "other",
@@ -3245,13 +3567,18 @@
         {
           "kind": "education",
           "need": "bachelor",
-          "note": {
-            "en": "Your bachelor's degree has to be in the field of the programme or near it; the document lists the subjects and credits for each one.",
-            "uz": "Bakalavringiz yo'nalish sohasida yoki unga yaqin bo'lishi kerak; hujjatda har biri uchun fanlar va kreditlar yozilgan.",
-            "ru": "Бакалавриат должен быть по профилю программы или близко к нему; в документе для каждой указаны предметы и кредиты."
-          },
           "source": "quals",
           "quote": "UZBEKISTAN … 4-year Bakalavr Darajasi or Bakalavr Diplomi"
+        },
+        {
+          "kind": "other",
+          "note": {
+            "en": "Your bachelor's degree is in chemical engineering. It has at least 42 ECTS credits in basic sciences, 42 in chemical engineering and 15 in industrial engineering.",
+            "uz": "Bakalavringiz kimyo muhandisligi bo'yicha. Unda kamida 42 ECTS kredit asosiy fanlardan, 42 tasi kimyo muhandisligidan, 15 tasi sanoat muhandisligidan bor.",
+            "ru": "Ваш бакалавриат – по химической инженерии. В нём не меньше 42 кредитов ECTS по базовым наукам, 42 по химической и 15 по промышленной инженерии."
+          },
+          "source": "admreq",
+          "quote": "Bachelor's Degree in Chemical Engineering. … not less than 42 ECTS in Basic Scientific subjects … not less than 42 ECTS in Chemical engineering subjects … not less than 15 ECTS in industrial engineering"
         },
         {
           "kind": "grade",
@@ -3474,9 +3801,9 @@
       "method": "portal",
       "apply_url": "https://sapienza.gomovein.com/",
       "note": {
-        "en": "Without a certificate at C1 the application may be refused. You need 84 credits of your bachelor's degree in the subjects the document names, and Italian at B1 before classes begin.",
-        "uz": "C1 darajali sertifikatsiz ariza rad etilishi mumkin. Bakalavrda hujjatda aytilgan fanlardan 84 kredit va dars boshlanguncha italyan tilidan B1 kerak.",
-        "ru": "Без сертификата уровня C1 заявку могут отклонить. Нужны 84 кредита бакалавриата по указанным в документе предметам и итальянский B1 к началу занятий."
+        "en": "Without a certificate at C1 the application may be refused.",
+        "uz": "C1 darajali sertifikatsiz ariza rad etilishi mumkin.",
+        "ru": "Без сертификата уровня C1 заявку могут отклонить."
       },
       "source": "admreq",
       "quote": "MA English and Anglo-American Studies … MINIMUM GPA: 75/100",
@@ -3498,13 +3825,28 @@
         {
           "kind": "education",
           "need": "bachelor",
-          "note": {
-            "en": "Your bachelor's degree has to be in the field of the programme or near it; the document lists the subjects and credits for each one.",
-            "uz": "Bakalavringiz yo'nalish sohasida yoki unga yaqin bo'lishi kerak; hujjatda har biri uchun fanlar va kreditlar yozilgan.",
-            "ru": "Бакалавриат должен быть по профилю программы или близко к нему; в документе для каждой указаны предметы и кредиты."
-          },
           "source": "quals",
           "quote": "UZBEKISTAN … 4-year Bakalavr Darajasi or Bakalavr Diplomi"
+        },
+        {
+          "kind": "other",
+          "note": {
+            "en": "84 credits of your bachelor's degree fit, 54 of them in English language and literature. At least 24 have to be in the language itself. Answer yes too if you will make up what is missing with single courses before you enrol.",
+            "uz": "Bakalavringizning 84 krediti mos, shundan 54 tasi ingliz tili va adabiyotidan. Kamida 24 tasi tilning o'zidan bo'lishi kerak. Yetishmaganini o'qishga yozilishdan oldin alohida kurslar bilan to'ldirsangiz ham, ha deb javob bering.",
+            "ru": "84 кредита вашего бакалавриата подходят, из них 54 – по английскому языку и литературе. Не меньше 24 должно быть по самому языку. Отвечайте «да» и если доберёте недостающее отдельными курсами до зачисления."
+          },
+          "source": "admreq",
+          "quote": "Admission is dependent upon possession of entry requirements and personal competences: 84 credits in various disciplines at BA degree level, of which 54 in English and/or Anglo-American Language and Literature (24 in Language). Students, however, can enrol in single modules prior to full enrolment, so as to make up for missing credits."
+        },
+        {
+          "kind": "other",
+          "note": {
+            "en": "Italian at B1 before classes begin: you have it or will reach it by then.",
+            "uz": "Darslar boshlanguncha italyan tili B1: sizda bor yoki shu vaqtgacha erishasiz.",
+            "ru": "Итальянский B1 до начала занятий: он у вас есть или вы успеете его достичь."
+          },
+          "source": "admreq",
+          "quote": "Students also need to have reached a B1 level in Italian before the beginning of classes."
         },
         {
           "kind": "grade",
@@ -3726,13 +4068,18 @@
         {
           "kind": "education",
           "need": "bachelor",
-          "note": {
-            "en": "Your bachelor's degree has to be in the field of the programme or near it; the document lists the subjects and credits for each one.",
-            "uz": "Bakalavringiz yo'nalish sohasida yoki unga yaqin bo'lishi kerak; hujjatda har biri uchun fanlar va kreditlar yozilgan.",
-            "ru": "Бакалавриат должен быть по профилю программы или близко к нему; в документе для каждой указаны предметы и кредиты."
-          },
           "source": "quals",
           "quote": "UZBEKISTAN … 4-year Bakalavr Darajasi or Bakalavr Diplomi"
+        },
+        {
+          "kind": "other",
+          "note": {
+            "en": "Your bachelor's degree is in biological sciences or biotechnology. Chemistry and physics count too if you have studied cell biology, biochemistry and molecular biology.",
+            "uz": "Bakalavringiz biologiya fanlari yoki biotexnologiya bo'yicha. Hujayra biologiyasi, biokimyo va molekulyar biologiyani o'qigan bo'lsangiz, kimyo va fizika ham to'g'ri keladi.",
+            "ru": "Ваш бакалавриат – по биологическим наукам или биотехнологии. Химия и физика тоже подходят, если вы изучали клеточную биологию, биохимию и молекулярную биологию."
+          },
+          "source": "admreq",
+          "quote": "a Bachelor degree in the areas of Biological Sciences or Biotechnology, with a basic background in Mathematics and Physics, is required. The degree program is also open to students with a Bachelor degree in the areas of Chemistry and Physics, conditioned to the possession of a background in biological disciplines"
         },
         {
           "kind": "grade",
@@ -3949,21 +4296,298 @@
         "en"
       ],
       "fields": [
-        "it",
         "engineering",
         "science",
         "social"
       ],
       "majors": [
-        "Artificial Intelligence and Robotics",
-        "Data Science",
         "European Studies",
         "Astrophysics and Cosmology",
         "Physics",
         "Electronics Engineering",
-        "Engineering in Computer Science and Artificial Intelligence",
         "Environmental and Sustainable Building Engineering",
         "Environmental Engineering"
+      ],
+      "months": 24,
+      "method": "portal",
+      "apply_url": "https://sapienza.gomovein.com/",
+      "source": "admreq",
+      "quote": "MSc European Studies … MINIMUM GPA: 80/100",
+      "intakes": [
+        {
+          "term": "2027-09",
+          "opens": "2026-12-15",
+          "closes": "2027-04-30",
+          "note": {
+            "en": "This day is for those who need a visa; the page gives no hour. Whoever is accepted has to register on Universitaly by 15 June 2027 and then enrol by the call of the programme, so do not wait for the last weeks.",
+            "uz": "Bu kun viza kerak bo'lganlar uchun; sahifada soat aytilmagan. Qabul qilinganlar 2027-yil 15-iyungacha Universitaly'da ro'yxatdan o'tishi, keyin yo'nalish e'loniga ko'ra o'qishga yozilishi kerak, shuning uchun oxirgi haftalarni kutmang.",
+            "ru": "Этот день для тех, кому нужна виза; час не указан. Принятые должны до 15 июня 2027 записаться на Universitaly и потом зачислиться по объявлению программы, так что не ждите последних недель."
+          },
+          "source": "eng",
+          "quote": "December 15, 2026 - April 30, 2027: pre-selection procedure on MoveIn platform … By June 15th, 2027: pre-accepted students will have to register on the Universitaly platform"
+        }
+      ],
+      "admission_requirements": [
+        {
+          "kind": "education",
+          "need": "bachelor",
+          "source": "quals",
+          "quote": "UZBEKISTAN … 4-year Bakalavr Darajasi or Bakalavr Diplomi"
+        },
+        {
+          "kind": "other",
+          "note": {
+            "en": "Your bachelor's degree is in a field that the course you choose accepts. European Studies: economics, law, political science, international studies, public policy or administration. Astrophysics and Physics: physics or a similar subject. Electronics: strong mathematics, physics, electronics and programming. Environmental and Sustainable Building: building, environmental or civil engineering. Environmental Engineering: science or engineering, with 33 credits in basic sciences and 40 in engineering subjects.",
+            "uz": "Bakalavringiz siz tanlagan yo'nalish qabul qiladigan sohada. European Studies: iqtisodiyot, huquq, siyosatshunoslik, xalqaro munosabatlar, davlat siyosati yoki boshqaruvi. Astrophysics va Physics: fizika yoki shunga o'xshash soha. Electronics: kuchli matematika, fizika, elektronika va dasturlash. Environmental and Sustainable Building: bino qurilishi, ekologiya yoki qurilish muhandisligi. Environmental Engineering: tabiiy fanlar yoki muhandislik, 33 kredit asosiy fanlardan va 40 kredit muhandislik fanlaridan.",
+            "ru": "Ваш бакалавриат – в области, которую принимает выбранная вами программа. European Studies: экономика, право, политология, международные отношения, госполитика или госуправление. Astrophysics и Physics: физика или близкий предмет. Electronics: сильная математика, физика, электроника и программирование. Environmental and Sustainable Building: инженерия зданий, экологическая или строительная инженерия. Environmental Engineering: естественные науки или инженерия, 33 кредита по базовым наукам и 40 по инженерным предметам."
+          },
+          "source": "admreq",
+          "quote": "Applicants must hold a bachelor's degree in Economics, Law, Political Science, International studies, public policy, public administration, or a closely related field. … BSc Physics, Astronomy, Astrophysics or in a similar subject. … BSc Physics or in a similar subject. … a strong background in mathematics (calculus, algebra, analysis) and physics (classical and modern), chemistry and electrical measurements … Bachelor's Degree in Building or Environmental Engineering or Civil Engineering … year) Bachelor degree in science, applied science or engineering."
+        },
+        {
+          "kind": "grade",
+          "on": {
+            "100": 80
+          },
+          "note": {
+            "en": "The university turns your marks into this scale itself. The lowest average is no promise of a place.",
+            "uz": "Baholaringizni bu shkalaga universitetning o'zi o'giradi. Eng past o'rtacha ball joyni kafolatlamaydi.",
+            "ru": "Перевод оценок в эту шкалу делает сам вуз. Минимальный балл не гарантирует место."
+          },
+          "source": "admreq",
+          "quote": "MSc European Studies … MINIMUM GPA: 80/100 … MSc Physics … MINIMUM GPA: 80/100 … MSc Environmental Engineering … MINIMUM GPA: 80/100"
+        },
+        {
+          "kind": "interview",
+          "mandatory": false,
+          "note": {
+            "en": "Online, only if the committee asks: Electronics Engineering, Environmental Engineering.",
+            "uz": "Onlayn, faqat komissiya so'rasa: Electronics Engineering, Environmental Engineering.",
+            "ru": "Онлайн, только если попросит комиссия: Electronics Engineering, Environmental Engineering."
+          },
+          "source": "admreq",
+          "quote": "The MDEE Selection Committee may request an online interview with the prospective students … Students may also be interviewed remotely in view of the final pre-screening decision."
+        },
+        {
+          "kind": "other",
+          "mandatory": false,
+          "note": {
+            "en": "You may apply for at most two programmes a year.",
+            "uz": "Yiliga ko'pi bilan ikki yo'nalishga ariza berish mumkin.",
+            "ru": "В год можно подать не больше чем на две программы."
+          },
+          "source": "eng",
+          "quote": "Each student can apply for a maximum of 2 programmes per academic year."
+        },
+        {
+          "kind": "other",
+          "mandatory": false,
+          "note": {
+            "en": "Pre-enrolment on Universitaly by 15 June 2027: once Sapienza has accepted you, you also register on the national portal universitaly.it. Without it there is no student visa.",
+            "uz": "2027-yil 15-iyungacha Universitaly'da oldindan ro'yxatdan o'tish: Sapienza sizni qabul qilgach, milliy universitaly.it portalida ham ro'yxatdan o'tasiz. Busiz talaba vizasi berilmaydi.",
+            "ru": "Предварительная запись на Universitaly до 15 июня 2027: когда Sapienza вас приняла, вы регистрируетесь ещё и на национальном портале universitaly.it. Без этого нет студенческой визы."
+          },
+          "source": "eng",
+          "quote": "Apply for a study visa on Universitaly (NON-UE STUDENTS ONLY) by June 15th, 2027."
+        }
+      ],
+      "language_routes": [
+        {
+          "kind": "certificate",
+          "test": "ielts",
+          "min_total": 5.5,
+          "source": "admreq",
+          "quote": "MSc European Studies … IELTS 5.5 or higher"
+        },
+        {
+          "kind": "certificate",
+          "test": "toefl6",
+          "min_total": 4,
+          "note": {
+            "en": "On the scale of 1 to 6 that the TOEFL iBT has used since January 2026.",
+            "uz": "TOEFL iBT 2026-yil yanvardan qo'llayotgan 1 dan 6 gacha shkala bo'yicha.",
+            "ru": "По шкале от 1 до 6, которую TOEFL iBT использует с января 2026."
+          },
+          "source": "admreq",
+          "quote": "MSc European Studies … TOEFL iBT 4.0 or higher"
+        },
+        {
+          "kind": "certificate",
+          "test": "cefr_en",
+          "min_total": 4,
+          "note": {
+            "en": "Cambridge B2 First or higher; for most programmes also Trinity ISE II.",
+            "uz": "Cambridge B2 First yoki undan yuqori; ko'pchilik yo'nalishda Trinity ISE II ham.",
+            "ru": "Cambridge B2 First или выше; на большинстве программ и Trinity ISE II."
+          },
+          "source": "admreq",
+          "quote": "MSc European Studies … Cambridge English B2 First or higher"
+        }
+      ],
+      "tuition_fees": [
+        {
+          "kind": "application",
+          "amount_min": 30,
+          "currency": "EUR",
+          "per": "once",
+          "year": 2027,
+          "note": {
+            "en": "For each programme you apply for.",
+            "uz": "Har bir yo'nalish uchun alohida.",
+            "ru": "За каждую программу отдельно."
+          },
+          "source": "eng",
+          "quote": "All pre‑selection candidates are required to pay a €30 application fee for each submitted application"
+        },
+        {
+          "kind": "tuition",
+          "amount_min": 300,
+          "currency": "EUR",
+          "per": "year",
+          "note": {
+            "en": "The fixed price for families with income in Uzbekistan, in three parts. A proof of income is not taken instead: Sapienza does not accept an 'ISEE parificato' for income abroad. The table still shows the days of an earlier year; the page on 2027/28 names 300 to 1,500 euro by country.",
+            "uz": "Daromadi O'zbekistonda bo'lgan oilalar uchun qat'iy narx, uch qismda to'lanadi. Daromad hujjati bilan kamaytirib bo'lmaydi: Sapienza chet eldagi daromad uchun 'ISEE parificato' qabul qilmaydi. Jadvalda hali oldingi yil kunlari turibdi; 2027/28 sahifasida davlatga qarab 300 dan 1 500 yevrogacha deyilgan.",
+            "ru": "Твёрдая цена для семей с доходом в Узбекистане, платят тремя частями. Снизить её справкой о доходе нельзя: ISEE parificato для дохода за границей Sapienza не принимает. В таблице ещё сроки прошлого года; на странице о 2027/28 названо от 300 до 1 500 евро в зависимости от страны."
+          },
+          "source": "feeamt",
+          "quote": "Countries in Band A … Total €300 … First instalment €90 … Second instalment €105 … Third instalment €105 … Uzbekistan"
+        }
+      ],
+      "scholarships": [
+        {
+          "name": {
+            "en": "DiSCo Lazio regional scholarship and housing",
+            "uz": "DiSCo Lazio viloyat granti va yotoqxona",
+            "ru": "Региональная стипендия и жильё DiSCo Lazio"
+          },
+          "note": {
+            "en": "For families with a low income, by a call of the agency. Whoever gets it, or meets its conditions, pays the university only 30 euro a year.",
+            "uz": "Daromadi past oilalar uchun, agentlik e'loni bo'yicha. Uni olgan yoki shartlariga mos kelganlar universitetga yiliga atigi 30 yevro to'laydi.",
+            "ru": "Для семей с низким доходом, по объявлению агентства. Кто её получил или подходит под условия, платит вузу только 30 евро в год."
+          },
+          "source": "schol",
+          "quote": "Disco Lazio—the Ente Regionale per il Diritto allo Studio e alla Conoscenza—is the regional agency in charge of scholarships and housing assignments."
+        },
+        {
+          "name": {
+            "en": "Scholarship of the Italian foreign ministry",
+            "uz": "Italiya Tashqi ishlar vazirligi granti",
+            "ru": "Стипендия МИД Италии"
+          },
+          "note": {
+            "en": "You apply to the ministry, not to the university. Its holders pay the university 30 euro a year.",
+            "uz": "Ariza universitetga emas, vazirlikka beriladi. Uni olganlar universitetga yiliga 30 yevro to'laydi.",
+            "ru": "Подают в министерство, а не в вуз. Её обладатели платят вузу 30 евро в год."
+          },
+          "source": "exempt",
+          "quote": "If you are the recipient of an Italian government grant (provided by the Ministry of Foreign Affairs) or a foreign grant of at least nine months' duration … you are only required to pay an annual fixed fee of 30 euros."
+        }
+      ],
+      "required_documents": [
+        {
+          "type": "passport",
+          "required": true,
+          "source": "eng",
+          "quote": "Passport … High School and University Diploma"
+        },
+        {
+          "type": "uni_diploma",
+          "required": true,
+          "apostille": "after",
+          "translate": [
+            "it",
+            "en"
+          ],
+          "note": {
+            "en": "The apostille is needed for enrolment. An apostille that can be checked on apostille.davxizmat.uz makes the check faster.",
+            "uz": "Apostil o'qishga yozilishda kerak. apostille.davxizmat.uz saytida tekshirib bo'ladigan apostil tekshiruvni tezlashtiradi.",
+            "ru": "Апостиль нужен к зачислению. Апостиль, который проверяется на apostille.davxizmat.uz, ускоряет проверку."
+          },
+          "source": "quals",
+          "quote": "UZBEKISTAN … 4-year Bakalavr Darajasi or Bakalavr Diplomi … affixed apostilles in the Republic of Uzbekistan"
+        },
+        {
+          "type": "uni_transcript",
+          "required": true,
+          "translate": [
+            "it",
+            "en"
+          ],
+          "note": {
+            "en": "The supplement to the diploma, Diplomga ilova, for all years.",
+            "uz": "Diplomga ilova, barcha yillar uchun.",
+            "ru": "Приложение к диплому (Diplomga ilova) за все годы."
+          },
+          "source": "quals",
+          "quote": "Provide also the official Transcript of Records (Diplomga ilova)"
+        },
+        {
+          "type": "language_cert",
+          "required": true,
+          "source": "eng",
+          "quote": "Language Certificate"
+        },
+        {
+          "type": "cv",
+          "required": false,
+          "note": {
+            "en": "For Astrophysics and Cosmology and for Physics.",
+            "uz": "Astrophysics and Cosmology va Physics uchun.",
+            "ru": "Для Astrophysics and Cosmology и для Physics."
+          },
+          "source": "admreq",
+          "quote": "Students should also submit a CV and a motivational letter."
+        },
+        {
+          "type": "motivation",
+          "required": false,
+          "note": {
+            "en": "For Astrophysics and Cosmology and for Physics.",
+            "uz": "Astrophysics and Cosmology va Physics uchun.",
+            "ru": "Для Astrophysics and Cosmology и для Physics."
+          },
+          "source": "admreq",
+          "quote": "Students should also submit a CV and a motivational letter."
+        },
+        {
+          "type": "recommendation",
+          "required": false,
+          "source": "eng",
+          "quote": "Reference Letter (optional)"
+        },
+        {
+          "type": "other",
+          "required": true,
+          "later": true,
+          "note": {
+            "en": "Proof of what your diploma is worth in Italy: the Statement of Comparability of CIMEA or the Declaration of Value of the Italian Embassy in Tashkent.",
+            "uz": "Diplomingizning Italiyadagi qiymati haqida hujjat: CIMEA'ning Statement of Comparability hujjati yoki Italiyaning Toshkentdagi elchixonasi beradigan Dichiarazione di Valore.",
+            "ru": "Документ о том, чему ваш диплом соответствует в Италии: Statement of Comparability от CIMEA или Dichiarazione di Valore посольства Италии в Ташкенте."
+          },
+          "source": "iso",
+          "quote": "Declaration of Value (DoV) issued by the competent Italian Diplomatic Mission, with legalisation/Apostille on all versions of the degree and transcript."
+        }
+      ]
+    },
+    {
+      "code": "master-en-80-interview",
+      "level": "master",
+      "name": {
+        "en": "Master's in English, average of 80, with an interview",
+        "uz": "Ingliz tilidagi magistratura, o'rtacha ball 80, suhbat bilan",
+        "ru": "Магистратура на английском, средний балл 80, с собеседованием"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "it",
+        "engineering"
+      ],
+      "majors": [
+        "Artificial Intelligence and Robotics",
+        "Data Science",
+        "Engineering in Computer Science and Artificial Intelligence"
       ],
       "months": 24,
       "method": "portal",
@@ -3988,13 +4612,18 @@
         {
           "kind": "education",
           "need": "bachelor",
-          "note": {
-            "en": "Your bachelor's degree has to be in the field of the programme or near it; the document lists the subjects and credits for each one.",
-            "uz": "Bakalavringiz yo'nalish sohasida yoki unga yaqin bo'lishi kerak; hujjatda har biri uchun fanlar va kreditlar yozilgan.",
-            "ru": "Бакалавриат должен быть по профилю программы или близко к нему; в документе для каждой указаны предметы и кредиты."
-          },
           "source": "quals",
           "quote": "UZBEKISTAN … 4-year Bakalavr Darajasi or Bakalavr Diplomi"
+        },
+        {
+          "kind": "other",
+          "note": {
+            "en": "Your bachelor's degree is in a field that the course you choose accepts. Artificial Intelligence and Engineering in Computer Science: computer science or computer engineering; other sciences are looked at case by case. Data Science: computing, statistics, mathematics, physics, engineering or economics.",
+            "uz": "Bakalavringiz siz tanlagan yo'nalish qabul qiladigan sohada. Artificial Intelligence va Engineering in Computer Science: informatika yoki kompyuter muhandisligi; boshqa fanlar alohida ko'rib chiqiladi. Data Science: informatika, statistika, matematika, fizika, muhandislik yoki iqtisodiyot.",
+            "ru": "Ваш бакалавриат – в области, которую принимает выбранная вами программа. Artificial Intelligence и Engineering in Computer Science: информатика или компьютерная инженерия; другие науки смотрят отдельно. Data Science: информатика, статистика, математика, физика, инженерия или экономика."
+          },
+          "source": "admreq",
+          "quote": "Bachelor's degree in Computer Engineering, Computer Science, or other scientific disciplines … in the fields of Computer Science, Computer Engineering, Statistics, Mathematics, Physics, Engineering, Economic Science or a related field. … Computer Engineering, Computer Science, or other scientific areas (the latter will be analysed and approved on a case-by-case basis)"
         },
         {
           "kind": "grade",
@@ -4007,18 +4636,18 @@
             "ru": "Перевод оценок в эту шкалу делает сам вуз. Минимальный балл не гарантирует место."
           },
           "source": "admreq",
-          "quote": "MSc Artificial Intelligence and Robotics … MINIMUM GPA: 80/100 … MSc Data Science … MINIMUM GPA: 80/100 … MSc European Studies … MINIMUM GPA: 80/100"
+          "quote": "MSc Artificial Intelligence and Robotics … MINIMUM GPA: 80/100 … MSc Data Science … MINIMUM GPA: 80/100"
         },
         {
           "kind": "interview",
-          "mandatory": false,
+          "place": "online",
           "note": {
-            "en": "Interview online, not for all: Artificial Intelligence and Robotics, Data Science, Engineering in Computer Science and AI, Electronics Engineering, Environmental Engineering. Data Science holds an online test before it, in mathematics, probability and programming.",
-            "uz": "Onlayn suhbat, hammasida emas: Artificial Intelligence and Robotics, Data Science, Engineering in Computer Science and AI, Electronics Engineering, Environmental Engineering. Data Science undan oldin matematika, ehtimollar nazariyasi va dasturlashdan onlayn test o'tkazadi.",
-            "ru": "Онлайн-собеседование, не у всех: Artificial Intelligence and Robotics, Data Science, Engineering in Computer Science and AI, Electronics Engineering, Environmental Engineering. Data Science перед ним проводит онлайн-тест по математике, теории вероятностей и программированию."
+            "en": "Online, with questions on the subject, for those whose papers pass. Data Science holds an online test before it, in mathematics, probability and programming.",
+            "uz": "Onlayn, soha bo'yicha savollar bilan, hujjatlari o'tganlar uchun. Data Science undan oldin matematika, ehtimollar nazariyasi va dasturlashdan onlayn test o'tkazadi.",
+            "ru": "Онлайн, с вопросами по специальности, для тех, чьи документы прошли. Data Science перед ним проводит онлайн-тест по математике, теории вероятностей и программированию."
           },
           "source": "admreq",
-          "quote": "MSc Artificial Intelligence and Robotics … Selected students will be invited for an online interview for an assessment of their skills and … Students passing (APP-a) evaluation will have an on-line test to verify the (APP-b)"
+          "quote": "Selected students will be invited for an online interview for an assessment of their skills and background. … Students passing (APP-a) evaluation will have an on-line test to verify the (APP-b) mentioned knowledge and then through an online interview with a Master's Committee."
         },
         {
           "kind": "other",
@@ -4180,28 +4809,6 @@
           "quote": "Language Certificate"
         },
         {
-          "type": "cv",
-          "required": false,
-          "note": {
-            "en": "For Astrophysics and Cosmology and for Physics.",
-            "uz": "Astrophysics and Cosmology va Physics uchun.",
-            "ru": "Для Astrophysics and Cosmology и для Physics."
-          },
-          "source": "admreq",
-          "quote": "Students should also submit a CV and a motivational letter."
-        },
-        {
-          "type": "motivation",
-          "required": false,
-          "note": {
-            "en": "For Astrophysics and Cosmology and for Physics.",
-            "uz": "Astrophysics and Cosmology va Physics uchun.",
-            "ru": "Для Astrophysics and Cosmology и для Physics."
-          },
-          "source": "admreq",
-          "quote": "Students should also submit a CV and a motivational letter."
-        },
-        {
           "type": "recommendation",
           "required": false,
           "source": "eng",
@@ -4269,13 +4876,18 @@
         {
           "kind": "education",
           "need": "bachelor",
-          "note": {
-            "en": "Your bachelor's degree has to be in the field of the programme or near it; the document lists the subjects and credits for each one.",
-            "uz": "Bakalavringiz yo'nalish sohasida yoki unga yaqin bo'lishi kerak; hujjatda har biri uchun fanlar va kreditlar yozilgan.",
-            "ru": "Бакалавриат должен быть по профилю программы или близко к нему; в документе для каждой указаны предметы и кредиты."
-          },
           "source": "quals",
           "quote": "UZBEKISTAN … 4-year Bakalavr Darajasi or Bakalavr Diplomi"
+        },
+        {
+          "kind": "other",
+          "note": {
+            "en": "Your bachelor's degree is in a field that the course you choose accepts. Economics: economics, business or finance, 90 credits, 18 of them in economics itself. Management Engineering: that or a related science. Health Economics: economics or business, 60 credits, at least 12 in economics and 9 in mathematics and statistics. Finance and Insurance: 72 credits, at least 36 in business and economics and 21 in mathematics and statistics. Development: politics or development, or another degree that fits. Product and Service Design: design, architecture, industrial engineering, computer engineering with robotics, IoT or AI, marketing and management.",
+            "uz": "Bakalavringiz siz tanlagan yo'nalish qabul qiladigan sohada. Economics: iqtisodiyot, biznes yoki moliya, 90 kredit, shundan 18 tasi iqtisodiyotning o'zidan. Management Engineering: shu soha yoki yaqin fan. Health Economics: iqtisodiyot yoki biznes, 60 kredit, kamida 12 tasi iqtisodiyotdan, 9 tasi matematika va statistikadan. Finance and Insurance: 72 kredit, kamida 36 tasi biznes va iqtisodiyotdan, 21 tasi matematika va statistikadan. Development: siyosatshunoslik, taraqqiyot yoki mos keladigan boshqa soha. Product and Service Design: dizayn, arxitektura, sanoat muhandisligi, kompyuter muhandisligi (robototexnika, IoT yoki AI bilan), marketing va menejment.",
+            "ru": "Ваш бакалавриат – в области, которую принимает выбранная вами программа. Economics: экономика, бизнес или финансы, 90 кредитов, из них 18 по самой экономике. Management Engineering: эта или близкая наука. Health Economics: экономика или бизнес, 60 кредитов, не меньше 12 по экономике и 9 по математике и статистике. Finance and Insurance: 72 кредита, не меньше 36 по бизнесу и экономике и 21 по математике и статистике. Development: политология, развитие или другое подходящее направление. Product and Service Design: дизайн, архитектура, промышленная инженерия, компьютерная инженерия с робототехникой, IoT или ИИ, маркетинг и менеджмент."
+          },
+          "source": "admreq",
+          "quote": "in Economics, Business Administration, Finance with adequate academic background (overall 90 ECTS) … (e.g. Bachelor's) in Management Engineering or related scientific areas. … comprising at least 60 ECTS … Bachelor in Economics, Finance or other first cycle Degree with adequate academic background (72 ECTS overall) … a bachelor's degree in Political Science or Development Studies. … the valid degrees are in: Design (any field of Design), Industrial Engineering, Computer Science Engineering"
         },
         {
           "kind": "grade",
@@ -4515,13 +5127,18 @@
         {
           "kind": "education",
           "need": "bachelor",
-          "note": {
-            "en": "Your bachelor's degree has to be in the field of the programme or near it; the document lists the subjects and credits for each one.",
-            "uz": "Bakalavringiz yo'nalish sohasida yoki unga yaqin bo'lishi kerak; hujjatda har biri uchun fanlar va kreditlar yozilgan.",
-            "ru": "Бакалавриат должен быть по профилю программы или близко к нему; в документе для каждой указаны предметы и кредиты."
-          },
           "source": "quals",
           "quote": "UZBEKISTAN … 4-year Bakalavr Darajasi or Bakalavr Diplomi"
+        },
+        {
+          "kind": "other",
+          "note": {
+            "en": "Your bachelor's degree is in economics, business administration or an equivalent field. It has 72 ECTS credits in business (at least 18), economics, mathematics and statistics, quantitative analysis and law.",
+            "uz": "Bakalavringiz iqtisodiyot, biznes boshqaruvi yoki shunga teng soha bo'yicha. Unda biznes (kamida 18), iqtisodiyot, matematika va statistika, miqdoriy tahlil va huquqdan 72 ECTS kredit bor.",
+            "ru": "Ваш бакалавриат – по экономике, бизнесу или равноценному направлению. В нём 72 кредита ECTS по бизнесу (не меньше 18), экономике, математике и статистике, количественному анализу и праву."
+          },
+          "source": "admreq",
+          "quote": "First Cycle Degree at least a three-year Bachelor degree (EQF Level 6) in Economics, Business Administration or equivalent with adequate academic background (overall 72 ECTS) in: … Business (minimum 18 ECTS or equivalent credit hours)"
         },
         {
           "kind": "grade",
@@ -4766,13 +5383,18 @@
         {
           "kind": "education",
           "need": "bachelor",
-          "note": {
-            "en": "Your bachelor's degree has to be in the field of the programme or near it; the document lists the subjects and credits for each one.",
-            "uz": "Bakalavringiz yo'nalish sohasida yoki unga yaqin bo'lishi kerak; hujjatda har biri uchun fanlar va kreditlar yozilgan.",
-            "ru": "Бакалавриат должен быть по профилю программы или близко к нему; в документе для каждой указаны предметы и кредиты."
-          },
           "source": "quals",
           "quote": "UZBEKISTAN … 4-year Bakalavr Darajasi or Bakalavr Diplomi"
+        },
+        {
+          "kind": "other",
+          "note": {
+            "en": "Your bachelor's degree is in economics or business administration. It has 72 ECTS credits in at least three of four areas, 18 of them or more in business: business, economics, mathematics and statistics, law.",
+            "uz": "Bakalavringiz iqtisodiyot yoki biznes boshqaruvi bo'yicha. Unda to'rt yo'nalishdan (biznes, iqtisodiyot, matematika va statistika, huquq) kamida uchtasida 72 ECTS kredit bor, shundan kamida 18 tasi biznesdan.",
+            "ru": "Ваш бакалавриат – по экономике или бизнесу. В нём 72 кредита ECTS не меньше чем в трёх из четырёх областей (бизнес, экономика, математика и статистика, право), из них не меньше 18 по бизнесу."
+          },
+          "source": "admreq",
+          "quote": "or equivalent) in Economics or Business Administration with adequate academic background (overall 72 ECTS) in at least three of the following four areas, including a minimum of 18 ECTS (or equivalent credit hours) in Business"
         },
         {
           "kind": "grade",
@@ -4984,12 +5606,10 @@
       "fields": [
         "architecture",
         "engineering",
-        "science",
         "design"
       ],
       "majors": [
         "Architecture - Urban regeneration",
-        "Cognitive Neuroscience",
         "Energy and Nuclear Engineering",
         "Fashion Theory and Practices"
       ],
@@ -4997,12 +5617,12 @@
       "method": "portal",
       "apply_url": "https://sapienza.gomovein.com/",
       "note": {
-        "en": "Look at the document again before you apply. Fashion Theory and Practices, run with Unitelma Sapienza, has a price of its own, 1,600 euro a year. For Cognitive Neuroscience the letter from MoveIn serves the visa only: places, at most 40 a year, go by a separate call in spring 2027 with a test and a fee of 35 euro.",
-        "uz": "Ariza berishdan oldin hujjatni yana bir bor qarang. Unitelma Sapienza bilan birga o'tkaziladigan Fashion Theory and Practices'ning narxi boshqa, yiliga 1 600 yevro. Cognitive Neuroscience uchun MoveIn xati faqat vizaga yaraydi: joylar (yiliga ko'pi bilan 40 ta) 2027-yil bahoridagi alohida e'lon bo'yicha, test va 35 yevro to'lov bilan beriladi.",
-        "ru": "Перед подачей посмотрите документ ещё раз. У Fashion Theory and Practices, которую ведут вместе с Unitelma Sapienza, своя цена – 1 600 евро в год. Для Cognitive Neuroscience письмо из MoveIn нужно только для визы: места, не больше 40 в год, дают по отдельному объявлению весной 2027, с тестом и сбором 35 евро."
+        "en": "Look at the document again before you apply. Fashion Theory and Practices, run with Unitelma Sapienza, has a price of its own, 1,600 euro a year.",
+        "uz": "Ariza berishdan oldin hujjatni yana bir bor qarang. Unitelma Sapienza bilan birga o'tkaziladigan Fashion Theory and Practices'ning narxi boshqa, yiliga 1 600 yevro.",
+        "ru": "Перед подачей посмотрите документ ещё раз. У Fashion Theory and Practices, которую ведут вместе с Unitelma Sapienza, своя цена – 1 600 евро в год."
       },
       "source": "admreq",
-      "quote": "MSc Architecture - Urban regeneration … Information will be soon updated … The pre-acceptance does not represent full acceptance … The Master course is open to … a maximum of 40 students per year. … you’ll need to pay a tax fee of 35 euros",
+      "quote": "MSc Architecture - Urban regeneration … Information will be soon updated",
       "intakes": [
         {
           "term": "2027-09",
@@ -5021,13 +5641,18 @@
         {
           "kind": "education",
           "need": "bachelor",
-          "note": {
-            "en": "Your bachelor's degree has to be in the field of the programme or near it; the document lists the subjects and credits for each one.",
-            "uz": "Bakalavringiz yo'nalish sohasida yoki unga yaqin bo'lishi kerak; hujjatda har biri uchun fanlar va kreditlar yozilgan.",
-            "ru": "Бакалавриат должен быть по профилю программы или близко к нему; в документе для каждой указаны предметы и кредиты."
-          },
           "source": "quals",
           "quote": "UZBEKISTAN … 4-year Bakalavr Darajasi or Bakalavr Diplomi"
+        },
+        {
+          "kind": "other",
+          "note": {
+            "en": "Which bachelor's degrees count is not published yet: 'will be soon updated'.",
+            "uz": "Qaysi bakalavr to'g'ri kelishi hali e'lon qilinmagan: 'will be soon updated'.",
+            "ru": "Какой бакалавриат подходит, ещё не объявлено: 'will be soon updated'."
+          },
+          "source": "admreq",
+          "said": false
         },
         {
           "kind": "grade",
@@ -5219,6 +5844,270 @@
       ]
     },
     {
+      "code": "master-neuroscience",
+      "level": "master",
+      "name": {
+        "en": "Master's in Cognitive Neuroscience",
+        "uz": "Cognitive Neuroscience magistraturasi",
+        "ru": "Магистратура Cognitive Neuroscience"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "science",
+        "health"
+      ],
+      "majors": [
+        "Cognitive Neuroscience"
+      ],
+      "months": 24,
+      "method": "portal",
+      "apply_url": "https://sapienza.gomovein.com/",
+      "source": "admreq",
+      "quote": "MSc Cognitive Neuroscience … MINIMUM GPA: Information will be soon updated",
+      "intakes": [
+        {
+          "term": "2027-09",
+          "opens": "2026-12-15",
+          "closes": "2027-04-30",
+          "note": {
+            "en": "This day is for those who need a visa; the page gives no hour. Whoever is accepted has to register on Universitaly by 15 June 2027 and then enrol by the call of the programme, so do not wait for the last weeks.",
+            "uz": "Bu kun viza kerak bo'lganlar uchun; sahifada soat aytilmagan. Qabul qilinganlar 2027-yil 15-iyungacha Universitaly'da ro'yxatdan o'tishi, keyin yo'nalish e'loniga ko'ra o'qishga yozilishi kerak, shuning uchun oxirgi haftalarni kutmang.",
+            "ru": "Этот день для тех, кому нужна виза; час не указан. Принятые должны до 15 июня 2027 записаться на Universitaly и потом зачислиться по объявлению программы, так что не ждите последних недель."
+          },
+          "source": "eng",
+          "quote": "December 15, 2026 - April 30, 2027: pre-selection procedure on MoveIn platform … By June 15th, 2027: pre-accepted students will have to register on the Universitaly platform"
+        }
+      ],
+      "admission_requirements": [
+        {
+          "kind": "education",
+          "need": "bachelor",
+          "source": "quals",
+          "quote": "UZBEKISTAN … 4-year Bakalavr Darajasi or Bakalavr Diplomi"
+        },
+        {
+          "kind": "other",
+          "note": {
+            "en": "Your bachelor's degree is in psychology or has psychology as its major.",
+            "uz": "Bakalavringiz psixologiya bo'yicha yoki asosiy yo'nalishi psixologiya.",
+            "ru": "Ваш бакалавриат – по психологии или с психологией как основной специальностью."
+          },
+          "source": "admreq",
+          "quote": "Bachelor Degree in Psychology or a Bachelor Degree with a major in Psychology."
+        },
+        {
+          "kind": "grade",
+          "note": {
+            "en": "The lowest average is not published yet: 'will be soon updated'.",
+            "uz": "Eng past o'rtacha ball hali e'lon qilinmagan: 'tez orada yangilanadi'.",
+            "ru": "Минимальный средний балл ещё не опубликован: «скоро обновится»."
+          },
+          "source": "admreq",
+          "said": false
+        },
+        {
+          "kind": "contest",
+          "note": {
+            "en": "At most 40 people a year, by one list. The letter from MoveIn serves the visa only: places are given by a separate call in spring 2027, where you upload your papers again and pay 35 euro.",
+            "uz": "Yiliga ko'pi bilan 40 kishi, bitta ro'yxat bo'yicha. MoveIn xati faqat vizaga yaraydi: joylar 2027-yil bahoridagi alohida e'lon bo'yicha beriladi, unda hujjatlar qayta yuklanadi va 35 yevro to'lanadi.",
+            "ru": "Не больше 40 человек в год, по одному списку. Письмо из MoveIn нужно только для визы: места дают по отдельному объявлению весной 2027, там документы загружают заново и платят 35 евро."
+          },
+          "source": "admreq",
+          "quote": "The Master course is open to a maximum of 40 students per year. … The pre-acceptance does not represent full acceptance … Upon publication of the call you'll need to pay a tax fee of 35 euros"
+        },
+        {
+          "kind": "interview",
+          "form": "exam",
+          "note": {
+            "en": "Admission test of the programme. Its day stands in the call of spring 2027; the document does not say where it is held.",
+            "uz": "Yo'nalishning o'z kirish testi. Kuni 2027-yil bahoridagi e'londa bo'ladi; qayerda o'tishi hujjatda aytilmagan.",
+            "ru": "Вступительный тест программы. День назовут в объявлении весной 2027; где он проходит, в документе не сказано."
+          },
+          "source": "admreq",
+          "quote": "your score at the admission test which will both establish your position in the ranking as specified in the official call of the program"
+        },
+        {
+          "kind": "other",
+          "mandatory": false,
+          "note": {
+            "en": "You may apply for at most two programmes a year.",
+            "uz": "Yiliga ko'pi bilan ikki yo'nalishga ariza berish mumkin.",
+            "ru": "В год можно подать не больше чем на две программы."
+          },
+          "source": "eng",
+          "quote": "Each student can apply for a maximum of 2 programmes per academic year."
+        },
+        {
+          "kind": "other",
+          "mandatory": false,
+          "note": {
+            "en": "Pre-enrolment on Universitaly by 15 June 2027: once Sapienza has accepted you, you also register on the national portal universitaly.it. Without it there is no student visa.",
+            "uz": "2027-yil 15-iyungacha Universitaly'da oldindan ro'yxatdan o'tish: Sapienza sizni qabul qilgach, milliy universitaly.it portalida ham ro'yxatdan o'tasiz. Busiz talaba vizasi berilmaydi.",
+            "ru": "Предварительная запись на Universitaly до 15 июня 2027: когда Sapienza вас приняла, вы регистрируетесь ещё и на национальном портале universitaly.it. Без этого нет студенческой визы."
+          },
+          "source": "eng",
+          "quote": "Apply for a study visa on Universitaly (NON-UE STUDENTS ONLY) by June 15th, 2027."
+        }
+      ],
+      "language_routes": [
+        {
+          "kind": "certificate",
+          "test": "ielts",
+          "min_total": 5.5,
+          "source": "admreq",
+          "quote": "MSc Cognitive Neuroscience … IELTS 5.5 or higher"
+        },
+        {
+          "kind": "certificate",
+          "test": "toefl6",
+          "min_total": 4,
+          "note": {
+            "en": "On the scale of 1 to 6 that the TOEFL iBT has used since January 2026.",
+            "uz": "TOEFL iBT 2026-yil yanvardan qo'llayotgan 1 dan 6 gacha shkala bo'yicha.",
+            "ru": "По шкале от 1 до 6, которую TOEFL iBT использует с января 2026."
+          },
+          "source": "admreq",
+          "quote": "MSc Cognitive Neuroscience … TOEFL iBT 4.0 or higher"
+        },
+        {
+          "kind": "certificate",
+          "test": "cefr_en",
+          "min_total": 4,
+          "note": {
+            "en": "Cambridge B2 First or higher; for most programmes also Trinity ISE II.",
+            "uz": "Cambridge B2 First yoki undan yuqori; ko'pchilik yo'nalishda Trinity ISE II ham.",
+            "ru": "Cambridge B2 First или выше; на большинстве программ и Trinity ISE II."
+          },
+          "source": "admreq",
+          "quote": "MSc Cognitive Neuroscience … Cambridge English B2 First or higher"
+        }
+      ],
+      "tuition_fees": [
+        {
+          "kind": "application",
+          "amount_min": 30,
+          "currency": "EUR",
+          "per": "once",
+          "year": 2027,
+          "note": {
+            "en": "For each programme you apply for.",
+            "uz": "Har bir yo'nalish uchun alohida.",
+            "ru": "За каждую программу отдельно."
+          },
+          "source": "eng",
+          "quote": "All pre‑selection candidates are required to pay a €30 application fee for each submitted application"
+        },
+        {
+          "kind": "tuition",
+          "amount_min": 300,
+          "currency": "EUR",
+          "per": "year",
+          "note": {
+            "en": "The fixed price for families with income in Uzbekistan, in three parts. A proof of income is not taken instead: Sapienza does not accept an 'ISEE parificato' for income abroad. The table still shows the days of an earlier year; the page on 2027/28 names 300 to 1,500 euro by country.",
+            "uz": "Daromadi O'zbekistonda bo'lgan oilalar uchun qat'iy narx, uch qismda to'lanadi. Daromad hujjati bilan kamaytirib bo'lmaydi: Sapienza chet eldagi daromad uchun 'ISEE parificato' qabul qilmaydi. Jadvalda hali oldingi yil kunlari turibdi; 2027/28 sahifasida davlatga qarab 300 dan 1 500 yevrogacha deyilgan.",
+            "ru": "Твёрдая цена для семей с доходом в Узбекистане, платят тремя частями. Снизить её справкой о доходе нельзя: ISEE parificato для дохода за границей Sapienza не принимает. В таблице ещё сроки прошлого года; на странице о 2027/28 названо от 300 до 1 500 евро в зависимости от страны."
+          },
+          "source": "feeamt",
+          "quote": "Countries in Band A … Total €300 … First instalment €90 … Second instalment €105 … Third instalment €105 … Uzbekistan"
+        }
+      ],
+      "scholarships": [
+        {
+          "name": {
+            "en": "DiSCo Lazio regional scholarship and housing",
+            "uz": "DiSCo Lazio viloyat granti va yotoqxona",
+            "ru": "Региональная стипендия и жильё DiSCo Lazio"
+          },
+          "note": {
+            "en": "For families with a low income, by a call of the agency. Whoever gets it, or meets its conditions, pays the university only 30 euro a year.",
+            "uz": "Daromadi past oilalar uchun, agentlik e'loni bo'yicha. Uni olgan yoki shartlariga mos kelganlar universitetga yiliga atigi 30 yevro to'laydi.",
+            "ru": "Для семей с низким доходом, по объявлению агентства. Кто её получил или подходит под условия, платит вузу только 30 евро в год."
+          },
+          "source": "schol",
+          "quote": "Disco Lazio—the Ente Regionale per il Diritto allo Studio e alla Conoscenza—is the regional agency in charge of scholarships and housing assignments."
+        },
+        {
+          "name": {
+            "en": "Scholarship of the Italian foreign ministry",
+            "uz": "Italiya Tashqi ishlar vazirligi granti",
+            "ru": "Стипендия МИД Италии"
+          },
+          "note": {
+            "en": "You apply to the ministry, not to the university. Its holders pay the university 30 euro a year.",
+            "uz": "Ariza universitetga emas, vazirlikka beriladi. Uni olganlar universitetga yiliga 30 yevro to'laydi.",
+            "ru": "Подают в министерство, а не в вуз. Её обладатели платят вузу 30 евро в год."
+          },
+          "source": "exempt",
+          "quote": "If you are the recipient of an Italian government grant (provided by the Ministry of Foreign Affairs) or a foreign grant of at least nine months' duration … you are only required to pay an annual fixed fee of 30 euros."
+        }
+      ],
+      "required_documents": [
+        {
+          "type": "passport",
+          "required": true,
+          "source": "eng",
+          "quote": "Passport … High School and University Diploma"
+        },
+        {
+          "type": "uni_diploma",
+          "required": true,
+          "apostille": "after",
+          "translate": [
+            "it",
+            "en"
+          ],
+          "note": {
+            "en": "The apostille is needed for enrolment. An apostille that can be checked on apostille.davxizmat.uz makes the check faster.",
+            "uz": "Apostil o'qishga yozilishda kerak. apostille.davxizmat.uz saytida tekshirib bo'ladigan apostil tekshiruvni tezlashtiradi.",
+            "ru": "Апостиль нужен к зачислению. Апостиль, который проверяется на apostille.davxizmat.uz, ускоряет проверку."
+          },
+          "source": "quals",
+          "quote": "UZBEKISTAN … 4-year Bakalavr Darajasi or Bakalavr Diplomi … affixed apostilles in the Republic of Uzbekistan"
+        },
+        {
+          "type": "uni_transcript",
+          "required": true,
+          "translate": [
+            "it",
+            "en"
+          ],
+          "note": {
+            "en": "The supplement to the diploma, Diplomga ilova, for all years.",
+            "uz": "Diplomga ilova, barcha yillar uchun.",
+            "ru": "Приложение к диплому (Diplomga ilova) за все годы."
+          },
+          "source": "quals",
+          "quote": "Provide also the official Transcript of Records (Diplomga ilova)"
+        },
+        {
+          "type": "language_cert",
+          "required": true,
+          "source": "eng",
+          "quote": "Language Certificate"
+        },
+        {
+          "type": "recommendation",
+          "required": false,
+          "source": "eng",
+          "quote": "Reference Letter (optional)"
+        },
+        {
+          "type": "other",
+          "required": true,
+          "later": true,
+          "note": {
+            "en": "Proof of what your diploma is worth in Italy: the Statement of Comparability of CIMEA or the Declaration of Value of the Italian Embassy in Tashkent.",
+            "uz": "Diplomingizning Italiyadagi qiymati haqida hujjat: CIMEA'ning Statement of Comparability hujjati yoki Italiyaning Toshkentdagi elchixonasi beradigan Dichiarazione di Valore.",
+            "ru": "Документ о том, чему ваш диплом соответствует в Италии: Statement of Comparability от CIMEA или Dichiarazione di Valore посольства Италии в Ташкенте."
+          },
+          "source": "iso",
+          "quote": "Declaration of Value (DoV) issued by the competent Italian Diplomatic Mission, with legalisation/Apostille on all versions of the degree and transcript."
+        }
+      ]
+    },
+    {
       "code": "master-psychology",
       "level": "master",
       "name": {
@@ -5259,13 +6148,18 @@
         {
           "kind": "education",
           "need": "bachelor",
-          "note": {
-            "en": "Your bachelor's degree has to be in the field of the programme or near it; the document lists the subjects and credits for each one.",
-            "uz": "Bakalavringiz yo'nalish sohasida yoki unga yaqin bo'lishi kerak; hujjatda har biri uchun fanlar va kreditlar yozilgan.",
-            "ru": "Бакалавриат должен быть по профилю программы или близко к нему; в документе для каждой указаны предметы и кредиты."
-          },
           "source": "quals",
           "quote": "UZBEKISTAN … 4-year Bakalavr Darajasi or Bakalavr Diplomi"
+        },
+        {
+          "kind": "other",
+          "note": {
+            "en": "Your bachelor's degree is in psychology.",
+            "uz": "Bakalavringiz psixologiya bo'yicha.",
+            "ru": "Ваш бакалавриат – по психологии."
+          },
+          "source": "admreq",
+          "quote": "MSc Applied Dynamic and Clinical Psychology … Bachelor's Degree in Psychology"
         },
         {
           "kind": "grade",
@@ -5286,6 +6180,18 @@
           },
           "source": "admreq",
           "quote": "Admission is decided exclusively through the official Call for Applications of the programme, … which will be published in spring 2027 on the programme website … register on Infostud and pay the participation fee for the selection (€35 in 2026/2027; … of which 15 reserved for non-EU candidates residing"
+        },
+        {
+          "kind": "interview",
+          "form": "exam",
+          "place": "online",
+          "note": {
+            "en": "A written test online, 30 questions on all areas of psychology; you need at least 10 right. The call names the day; in 2026 it was in July.",
+            "uz": "Onlayn yozma test, psixologiyaning barcha sohalaridan 30 savol; kamida 10 tasi to'g'ri bo'lishi kerak. Kunini e'lon aytadi; 2026-yilda iyulda bo'lgan.",
+            "ru": "Письменный тест онлайн, 30 вопросов по всем областям психологии; нужно не меньше 10 верных ответов. День назовёт объявление; в 2026 году он был в июле."
+          },
+          "source": "admreq",
+          "quote": "Written admission test (up to 30 points): 30 multiple-choice questions … The test is held online on the date set in the call (in 2026 it took place in July). … The minimum score required is 10/30"
         },
         {
           "kind": "other",
@@ -5481,14 +6387,13 @@
         "architecture"
       ],
       "majors": [
-        "Architettura - Restauro",
-        "Architettura - Rigenerazione urbana"
+        "Architettura - Restauro"
       ],
       "months": 24,
       "method": "portal",
       "apply_url": "https://sapienza.gomovein.com/",
       "source": "admreq",
-      "quote": "LM Architettura - Restauro … GPA MINIMO: 70/100 … LM Architettura – Rigenerazione urbana … GPA MINIMO: 70/100 … corrispondenti al possesso dei 108 CFU … aver superato il test di ammissione obbligatorio [English: lowest average 70/100]",
+      "quote": "LM Architettura - Restauro … GPA MINIMO: 70/100 [English: lowest average 70/100]",
       "intakes": [
         {
           "term": "2027-09",
@@ -5507,13 +6412,18 @@
         {
           "kind": "education",
           "need": "bachelor",
-          "note": {
-            "en": "Your bachelor's degree has to be in the field of the programme or near it; the document lists the subjects and credits for each one.",
-            "uz": "Bakalavringiz yo'nalish sohasida yoki unga yaqin bo'lishi kerak; hujjatda har biri uchun fanlar va kreditlar yozilgan.",
-            "ru": "Бакалавриат должен быть по профилю программы или близко к нему; в документе для каждой указаны предметы и кредиты."
-          },
           "source": "quals",
           "quote": "UZBEKISTAN … 4-year Bakalavr Darajasi or Bakalavr Diplomi"
+        },
+        {
+          "kind": "other",
+          "note": {
+            "en": "Your bachelor's degree is in architecture, civil engineering or project management. Environmental engineering and engineering with architecture count as well.",
+            "uz": "Bakalavringiz arxitektura, qurilish muhandisligi yoki loyiha boshqaruvi bo'yicha. Ekologiya muhandisligi va muhandislik-arxitektura ham to'g'ri keladi.",
+            "ru": "Ваш бакалавриат – по архитектуре, строительной инженерии или управлению проектами. Подходят и экологическая инженерия, инженерия с архитектурой."
+          },
+          "source": "admreq",
+          "quote": "Possesso di una Laurea di primo livello di tre anni (Bachelor) o del Diploma Universitario in architettura, ingegneria civile e ambientale, ingegneria architettura, project management e scienze dell'architettura [English: a three-year bachelor's degree or a university diploma in architecture, civil and environmental engineering, engineering with architecture, project management and architectural sciences]"
         },
         {
           "kind": "grade",
@@ -5526,7 +6436,7 @@
             "ru": "Перевод оценок в эту шкалу делает сам вуз. Минимальный балл не гарантирует место."
           },
           "source": "admreq",
-          "quote": "LM Architettura - Restauro … GPA MINIMO: 70/100 … LM Architettura – Rigenerazione urbana … GPA MINIMO: 70/100 [English: lowest average 70/100]"
+          "quote": "LM Architettura - Restauro … GPA MINIMO: 70/100 [English: lowest average 70/100]"
         },
         {
           "kind": "other",
@@ -5681,12 +6591,7 @@
         },
         {
           "type": "portfolio",
-          "required": false,
-          "note": {
-            "en": "Named for Restauro.",
-            "uz": "Restauro yo'nalishi uchun aytilgan.",
-            "ru": "Указано для Restauro."
-          },
+          "required": true,
           "source": "admreq",
           "quote": "LM Architettura - Restauro … Portfolio"
         },
@@ -5708,12 +6613,254 @@
           "source": "iso",
           "quote": "Declaration of Value (DoV) issued by the competent Italian Diplomatic Mission, with legalisation/Apostille on all versions of the degree and transcript."
         }
+      ]
+    },
+    {
+      "code": "master-it-70-urban",
+      "level": "master",
+      "name": {
+        "en": "Master's in Italian: urban regeneration (Rigenerazione urbana)",
+        "uz": "Italyan tilidagi magistratura: shaharni yangilash (Rigenerazione urbana)",
+        "ru": "Магистратура на итальянском: обновление города (Rigenerazione urbana)"
+      },
+      "teach": [
+        "it"
       ],
-      "note": {
-        "en": "Rigenerazione urbana also asks that you have passed the national entrance test for architecture courses and have 108 credits in its subjects.",
-        "uz": "Rigenerazione urbana arxitektura kurslariga davlat kirish testidan o'tgan bo'lishni va uning fanlaridan 108 kreditni ham talab qiladi.",
-        "ru": "Rigenerazione urbana требует ещё сданный государственный вступительный тест на архитектуру и 108 кредитов по её предметам."
-      }
+      "fields": [
+        "architecture"
+      ],
+      "majors": [
+        "Architettura - Rigenerazione urbana"
+      ],
+      "months": 24,
+      "method": "portal",
+      "apply_url": "https://sapienza.gomovein.com/",
+      "source": "admreq",
+      "quote": "LM Architettura – Rigenerazione urbana … GPA MINIMO: 70/100 [English: lowest average 70/100]",
+      "intakes": [
+        {
+          "term": "2027-09",
+          "opens": "2026-12-15",
+          "closes": "2027-04-30",
+          "note": {
+            "en": "This day is for those who need a visa; the page gives no hour. Whoever is accepted has to register on Universitaly by 15 June 2027 and then enrol by the call of the programme, so do not wait for the last weeks.",
+            "uz": "Bu kun viza kerak bo'lganlar uchun; sahifada soat aytilmagan. Qabul qilinganlar 2027-yil 15-iyungacha Universitaly'da ro'yxatdan o'tishi, keyin yo'nalish e'loniga ko'ra o'qishga yozilishi kerak, shuning uchun oxirgi haftalarni kutmang.",
+            "ru": "Этот день для тех, кому нужна виза; час не указан. Принятые должны до 15 июня 2027 записаться на Universitaly и потом зачислиться по объявлению программы, так что не ждите последних недель."
+          },
+          "source": "eng",
+          "quote": "December 15, 2026 - April 30, 2027: pre-selection procedure on MoveIn platform … By June 15th, 2027: pre-accepted students will have to register on the Universitaly platform"
+        }
+      ],
+      "admission_requirements": [
+        {
+          "kind": "education",
+          "need": "bachelor",
+          "source": "quals",
+          "quote": "UZBEKISTAN … 4-year Bakalavr Darajasi or Bakalavr Diplomi"
+        },
+        {
+          "kind": "other",
+          "note": {
+            "en": "108 credits of your bachelor's degree are in the subjects of architectural sciences. The page means the table of the Italian class L-17.",
+            "uz": "Bakalavringizning 108 krediti arxitektura fanlari bo'yicha. Sahifa Italiyaning L-17 sinfi jadvalini nazarda tutadi.",
+            "ru": "108 кредитов вашего бакалавриата – по предметам архитектурных наук. Страница имеет в виду таблицу итальянского класса L-17."
+          },
+          "source": "admreq",
+          "quote": "aver adempiuto alle attività formative indispensabili corrispondenti al possesso dei 108 CFU definite nella tabella relativa alla Laurea in \"Scienze dell'Architettura\" L17 [English: having done the studies worth the 108 credits set in the table of the degree in Architectural Sciences, L17]"
+        },
+        {
+          "kind": "other",
+          "note": {
+            "en": "You have passed the national entrance test for courses that train architects. It is the test of the Italian ministry for a bachelor's or a five-year degree in architecture.",
+            "uz": "Arxitektor tayyorlaydigan kurslarning davlat kirish testidan o'tgansiz. Bu Italiya vazirligining arxitektura bakalavri yoki besh yillik kursi uchun testi.",
+            "ru": "Вы сдали государственный вступительный тест на курсы, где готовят архитекторов. Это тест министерства Италии для бакалавриата или пятилетнего курса по архитектуре."
+          },
+          "source": "admreq",
+          "quote": "aver superato il test di ammissione obbligatorio per l'iscrizione a un CdL o CdLm a ciclo unico, con la finalizzazione diretta \"alla formazione di architetto\", come definito annualmente dal Ministero a livello nazionale [English: having passed the compulsory entrance test for a bachelor's or single-cycle course that trains architects, as set every year by the ministry]"
+        },
+        {
+          "kind": "grade",
+          "on": {
+            "100": 70
+          },
+          "note": {
+            "en": "The university turns your marks into this scale itself. The lowest average is no promise of a place.",
+            "uz": "Baholaringizni bu shkalaga universitetning o'zi o'giradi. Eng past o'rtacha ball joyni kafolatlamaydi.",
+            "ru": "Перевод оценок в эту шкалу делает сам вуз. Минимальный балл не гарантирует место."
+          },
+          "source": "admreq",
+          "quote": "LM Architettura – Rigenerazione urbana … GPA MINIMO: 70/100 [English: lowest average 70/100]"
+        },
+        {
+          "kind": "other",
+          "mandatory": false,
+          "note": {
+            "en": "You may apply for at most two programmes a year.",
+            "uz": "Yiliga ko'pi bilan ikki yo'nalishga ariza berish mumkin.",
+            "ru": "В год можно подать не больше чем на две программы."
+          },
+          "source": "eng",
+          "quote": "Each student can apply for a maximum of 2 programmes per academic year."
+        },
+        {
+          "kind": "other",
+          "mandatory": false,
+          "note": {
+            "en": "Pre-enrolment on Universitaly by 15 June 2027: once Sapienza has accepted you, you also register on the national portal universitaly.it. Without it there is no student visa.",
+            "uz": "2027-yil 15-iyungacha Universitaly'da oldindan ro'yxatdan o'tish: Sapienza sizni qabul qilgach, milliy universitaly.it portalida ham ro'yxatdan o'tasiz. Busiz talaba vizasi berilmaydi.",
+            "ru": "Предварительная запись на Universitaly до 15 июня 2027: когда Sapienza вас приняла, вы регистрируетесь ещё и на национальном портале universitaly.it. Без этого нет студенческой визы."
+          },
+          "source": "eng",
+          "quote": "Apply for a study visa on Universitaly (NON-UE STUDENTS ONLY) by June 15th, 2027."
+        }
+      ],
+      "language_routes": [
+        {
+          "kind": "certificate",
+          "test": "cefr_it",
+          "min_total": 4,
+          "note": {
+            "en": "CILS, CELI, CERT.IT of Roma Tre or PLIDA.",
+            "uz": "CILS, CELI, Roma Tre'ning CERT.IT yoki PLIDA sertifikati.",
+            "ru": "CILS, CELI, CERT.IT от Roma Tre или PLIDA."
+          },
+          "source": "admreq",
+          "quote": "Livello B2 o superiore con possesso di una delle seguenti certificazioni: … CILS – Università per Stranieri di Siena [English: Level B2 or higher with one of the following certificates: CILS, University for Foreigners of Siena]"
+        },
+        {
+          "kind": "own_exam",
+          "language": "it",
+          "note": {
+            "en": "Without a certificate you can take the Italian test of Sapienza and CISIA; see the page on the Italian language test for its days and form.",
+            "uz": "Sertifikat bo'lmasa, Sapienza va CISIA'ning italyan tili testini topshirsa bo'ladi; kuni va shakli italyan tili testi sahifasida.",
+            "ru": "Без сертификата можно сдать тест Sapienza и CISIA по итальянскому; дни и форма – на странице теста."
+          },
+          "source": "admreq",
+          "quote": "In assenza di certificazione, sarà possibile sostenere un test secondo le modalità e le [English: Without a certificate it will be possible to take a test in the manner and at the times]"
+        }
+      ],
+      "tuition_fees": [
+        {
+          "kind": "application",
+          "amount_min": 30,
+          "currency": "EUR",
+          "per": "once",
+          "year": 2027,
+          "note": {
+            "en": "For each programme you apply for.",
+            "uz": "Har bir yo'nalish uchun alohida.",
+            "ru": "За каждую программу отдельно."
+          },
+          "source": "eng",
+          "quote": "All pre‑selection candidates are required to pay a €30 application fee for each submitted application"
+        },
+        {
+          "kind": "tuition",
+          "amount_min": 300,
+          "currency": "EUR",
+          "per": "year",
+          "note": {
+            "en": "The fixed price for families with income in Uzbekistan, in three parts. A proof of income is not taken instead: Sapienza does not accept an 'ISEE parificato' for income abroad. The table still shows the days of an earlier year; the page on 2027/28 names 300 to 1,500 euro by country.",
+            "uz": "Daromadi O'zbekistonda bo'lgan oilalar uchun qat'iy narx, uch qismda to'lanadi. Daromad hujjati bilan kamaytirib bo'lmaydi: Sapienza chet eldagi daromad uchun 'ISEE parificato' qabul qilmaydi. Jadvalda hali oldingi yil kunlari turibdi; 2027/28 sahifasida davlatga qarab 300 dan 1 500 yevrogacha deyilgan.",
+            "ru": "Твёрдая цена для семей с доходом в Узбекистане, платят тремя частями. Снизить её справкой о доходе нельзя: ISEE parificato для дохода за границей Sapienza не принимает. В таблице ещё сроки прошлого года; на странице о 2027/28 названо от 300 до 1 500 евро в зависимости от страны."
+          },
+          "source": "feeamt",
+          "quote": "Countries in Band A … Total €300 … First instalment €90 … Second instalment €105 … Third instalment €105 … Uzbekistan"
+        }
+      ],
+      "scholarships": [
+        {
+          "name": {
+            "en": "DiSCo Lazio regional scholarship and housing",
+            "uz": "DiSCo Lazio viloyat granti va yotoqxona",
+            "ru": "Региональная стипендия и жильё DiSCo Lazio"
+          },
+          "note": {
+            "en": "For families with a low income, by a call of the agency. Whoever gets it, or meets its conditions, pays the university only 30 euro a year.",
+            "uz": "Daromadi past oilalar uchun, agentlik e'loni bo'yicha. Uni olgan yoki shartlariga mos kelganlar universitetga yiliga atigi 30 yevro to'laydi.",
+            "ru": "Для семей с низким доходом, по объявлению агентства. Кто её получил или подходит под условия, платит вузу только 30 евро в год."
+          },
+          "source": "schol",
+          "quote": "Disco Lazio—the Ente Regionale per il Diritto allo Studio e alla Conoscenza—is the regional agency in charge of scholarships and housing assignments."
+        },
+        {
+          "name": {
+            "en": "Scholarship of the Italian foreign ministry",
+            "uz": "Italiya Tashqi ishlar vazirligi granti",
+            "ru": "Стипендия МИД Италии"
+          },
+          "note": {
+            "en": "You apply to the ministry, not to the university. Its holders pay the university 30 euro a year.",
+            "uz": "Ariza universitetga emas, vazirlikka beriladi. Uni olganlar universitetga yiliga 30 yevro to'laydi.",
+            "ru": "Подают в министерство, а не в вуз. Её обладатели платят вузу 30 евро в год."
+          },
+          "source": "exempt",
+          "quote": "If you are the recipient of an Italian government grant (provided by the Ministry of Foreign Affairs) or a foreign grant of at least nine months' duration … you are only required to pay an annual fixed fee of 30 euros."
+        }
+      ],
+      "required_documents": [
+        {
+          "type": "passport",
+          "required": true,
+          "source": "eng",
+          "quote": "Passport … High School and University Diploma"
+        },
+        {
+          "type": "uni_diploma",
+          "required": true,
+          "apostille": "after",
+          "translate": [
+            "it",
+            "en"
+          ],
+          "note": {
+            "en": "The apostille is needed for enrolment. An apostille that can be checked on apostille.davxizmat.uz makes the check faster.",
+            "uz": "Apostil o'qishga yozilishda kerak. apostille.davxizmat.uz saytida tekshirib bo'ladigan apostil tekshiruvni tezlashtiradi.",
+            "ru": "Апостиль нужен к зачислению. Апостиль, который проверяется на apostille.davxizmat.uz, ускоряет проверку."
+          },
+          "source": "quals",
+          "quote": "UZBEKISTAN … 4-year Bakalavr Darajasi or Bakalavr Diplomi … affixed apostilles in the Republic of Uzbekistan"
+        },
+        {
+          "type": "uni_transcript",
+          "required": true,
+          "translate": [
+            "it",
+            "en"
+          ],
+          "note": {
+            "en": "The supplement to the diploma, Diplomga ilova, for all years.",
+            "uz": "Diplomga ilova, barcha yillar uchun.",
+            "ru": "Приложение к диплому (Diplomga ilova) за все годы."
+          },
+          "source": "quals",
+          "quote": "Provide also the official Transcript of Records (Diplomga ilova)"
+        },
+        {
+          "type": "language_cert",
+          "required": true,
+          "source": "eng",
+          "quote": "Language Certificate"
+        },
+        {
+          "type": "recommendation",
+          "required": false,
+          "source": "eng",
+          "quote": "Reference Letter (optional)"
+        },
+        {
+          "type": "other",
+          "required": true,
+          "later": true,
+          "note": {
+            "en": "Proof of what your diploma is worth in Italy: the Statement of Comparability of CIMEA or the Declaration of Value of the Italian Embassy in Tashkent.",
+            "uz": "Diplomingizning Italiyadagi qiymati haqida hujjat: CIMEA'ning Statement of Comparability hujjati yoki Italiyaning Toshkentdagi elchixonasi beradigan Dichiarazione di Valore.",
+            "ru": "Документ о том, чему ваш диплом соответствует в Италии: Statement of Comparability от CIMEA или Dichiarazione di Valore посольства Италии в Ташкенте."
+          },
+          "source": "iso",
+          "quote": "Declaration of Value (DoV) issued by the competent Italian Diplomatic Mission, with legalisation/Apostille on all versions of the degree and transcript."
+        }
+      ]
     },
     {
       "code": "master-it-75",
@@ -5728,24 +6875,15 @@
       ],
       "fields": [
         "architecture",
-        "design",
-        "engineering",
-        "science"
+        "design"
       ],
       "majors": [
         "Architettura del Paesaggio",
-        "Design, Comunicazione visiva e multimediale",
-        "Ingegneria delle Nanotecnologie",
-        "Scienze e Tecnologie per la Conservazione dei Beni Culturali"
+        "Design, Comunicazione visiva e multimediale"
       ],
       "months": 24,
       "method": "portal",
       "apply_url": "https://sapienza.gomovein.com/",
-      "note": {
-        "en": "Scienze e Tecnologie per la Conservazione dei Beni Culturali holds an interview.",
-        "uz": "Scienze e Tecnologie per la Conservazione dei Beni Culturali suhbat o'tkazadi.",
-        "ru": "Scienze e Tecnologie per la Conservazione dei Beni Culturali проводит собеседование."
-      },
       "source": "admreq",
       "quote": "LM Architettura del Paesaggio … GPA MINIMO: 75/100 … LM Design, Comunicazione visiva e … GPA MINIMO: 75/100 [English: lowest average 75/100]",
       "intakes": [
@@ -5766,13 +6904,18 @@
         {
           "kind": "education",
           "need": "bachelor",
-          "note": {
-            "en": "Your bachelor's degree has to be in the field of the programme or near it; the document lists the subjects and credits for each one.",
-            "uz": "Bakalavringiz yo'nalish sohasida yoki unga yaqin bo'lishi kerak; hujjatda har biri uchun fanlar va kreditlar yozilgan.",
-            "ru": "Бакалавриат должен быть по профилю программы или близко к нему; в документе для каждой указаны предметы и кредиты."
-          },
           "source": "quals",
           "quote": "UZBEKISTAN … 4-year Bakalavr Darajasi or Bakalavr Diplomi"
+        },
+        {
+          "kind": "other",
+          "note": {
+            "en": "Your bachelor's degree is in a field that the course you choose accepts. Architettura del Paesaggio: landscape, architecture, planning, building, farming or forestry, with 90 credits in the subjects named and a portfolio. Design: industrial design, or 40 credits in the subjects named.",
+            "uz": "Bakalavringiz siz tanlagan yo'nalish qabul qiladigan sohada. Architettura del Paesaggio: landshaft, arxitektura, shaharsozlik, qurilish, qishloq yoki o'rmon xo'jaligi, aytilgan fanlardan 90 kredit va portfolio. Design: sanoat dizayni yoki aytilgan fanlardan 40 kredit.",
+            "ru": "Ваш бакалавриат – в области, которую принимает выбранная вами программа. Architettura del Paesaggio: ландшафт, архитектура, планирование, строительство, сельское или лесное хозяйство, 90 кредитов по названным предметам и портфолио. Design: промышленный дизайн или 40 кредитов по названным предметам."
+          },
+          "source": "admreq",
+          "quote": "nei settori dell'architettura del paesaggio, delle scienze architettoniche, delle scienze della pianificazione territoriale … Gli studenti devono aver acquisito almeno 90 CFU … laurea in Disegno Industriale classe L-4 … almeno 40 CFU complessivamente conseguiti nei settori [English: in landscape architecture, architectural sciences, planning; at least 90 credits; a degree in industrial design, class L-4; at least 40 credits in the subjects]"
         },
         {
           "kind": "grade",
@@ -5816,9 +6959,9 @@
           "test": "cefr_it",
           "min_total": 4,
           "note": {
-            "en": "CILS, CELI, CERT.IT of Roma Tre or PLIDA. Nanotechnology engineering wants English at B2 as well.",
-            "uz": "CILS, CELI, Roma Tre'ning CERT.IT yoki PLIDA sertifikati. Ingegneria delle Nanotecnologie ingliz tilidan ham B2 so'raydi.",
-            "ru": "CILS, CELI, CERT.IT от Roma Tre или PLIDA. Ingegneria delle Nanotecnologie требует ещё английский B2."
+            "en": "CILS, CELI, CERT.IT of Roma Tre or PLIDA.",
+            "uz": "CILS, CELI, Roma Tre'ning CERT.IT yoki PLIDA sertifikati.",
+            "ru": "CILS, CELI, CERT.IT от Roma Tre или PLIDA."
           },
           "source": "admreq",
           "quote": "Livello B2 o superiore con possesso di una delle seguenti certificazioni: … CILS – Università per Stranieri di Siena [English: Level B2 or higher with one of the following certificates: CILS, University for Foreigners of Siena]"
@@ -5970,6 +7113,513 @@
       ]
     },
     {
+      "code": "master-it-75-nano",
+      "level": "master",
+      "name": {
+        "en": "Master's in Italian: nanotechnology engineering (Ingegneria delle Nanotecnologie)",
+        "uz": "Italyan tilidagi magistratura: nanotexnologiya muhandisligi (Ingegneria delle Nanotecnologie)",
+        "ru": "Магистратура на итальянском: инженерия нанотехнологий (Ingegneria delle Nanotecnologie)"
+      },
+      "teach": [
+        "it"
+      ],
+      "fields": [
+        "engineering",
+        "science"
+      ],
+      "majors": [
+        "Ingegneria delle Nanotecnologie"
+      ],
+      "months": 24,
+      "method": "portal",
+      "apply_url": "https://sapienza.gomovein.com/",
+      "source": "admreq",
+      "quote": "LM Ingegneria delle Nanotecnologie … GPA MINIMO: 75/100 [English: lowest average 75/100]",
+      "intakes": [
+        {
+          "term": "2027-09",
+          "opens": "2026-12-15",
+          "closes": "2027-04-30",
+          "note": {
+            "en": "This day is for those who need a visa; the page gives no hour. Whoever is accepted has to register on Universitaly by 15 June 2027 and then enrol by the call of the programme, so do not wait for the last weeks.",
+            "uz": "Bu kun viza kerak bo'lganlar uchun; sahifada soat aytilmagan. Qabul qilinganlar 2027-yil 15-iyungacha Universitaly'da ro'yxatdan o'tishi, keyin yo'nalish e'loniga ko'ra o'qishga yozilishi kerak, shuning uchun oxirgi haftalarni kutmang.",
+            "ru": "Этот день для тех, кому нужна виза; час не указан. Принятые должны до 15 июня 2027 записаться на Universitaly и потом зачислиться по объявлению программы, так что не ждите последних недель."
+          },
+          "source": "eng",
+          "quote": "December 15, 2026 - April 30, 2027: pre-selection procedure on MoveIn platform … By June 15th, 2027: pre-accepted students will have to register on the Universitaly platform"
+        }
+      ],
+      "admission_requirements": [
+        {
+          "kind": "education",
+          "need": "bachelor",
+          "source": "quals",
+          "quote": "UZBEKISTAN … 4-year Bakalavr Darajasi or Bakalavr Diplomi"
+        },
+        {
+          "kind": "other",
+          "note": {
+            "en": "Your bachelor's degree is in engineering, chemistry, physics or another STEM field. Industrial engineering fits best.",
+            "uz": "Bakalavringiz muhandislik, kimyo, fizika yoki boshqa STEM sohasida. Sanoat muhandisligi eng mos.",
+            "ru": "Ваш бакалавриат – по инженерии, химии, физике или другому направлению STEM. Лучше всего подходит промышленная инженерия."
+          },
+          "source": "admreq",
+          "quote": "corsi di laurea in Ingegneria (in particolare Ingegneria Industriale) oppure in Chimica, Fisica e altre discipline STEM [English: degrees in engineering, industrial above all, or in chemistry, physics and other STEM subjects]"
+        },
+        {
+          "kind": "other",
+          "note": {
+            "en": "English at B2 as well as Italian: you have a certificate, or the page exempts you. IELTS 5.5, TOEFL iBT 4.0, Cambridge B2 First, Trinity ISE II or TOEIC 785 (listening and reading) count. Exempt are native speakers and those with an International Baccalaureate, a GCSE or a degree taught in English in the EU, EEA or Schengen countries, Australia, Canada, New Zealand, the UK or the USA.",
+            "uz": "Italyan tilidan tashqari ingliz tili B2: sizda sertifikat bor yoki sahifa sizni undan ozod qiladi. IELTS 5.5, TOEFL iBT 4.0, Cambridge B2 First, Trinity ISE II yoki TOEIC 785 (tinglash va o'qish) hisobga olinadi. Ingliz tili ona tili bo'lganlar, International Baccalaureate yoki GCSE diplomi borlar, Yevropa Ittifoqi, EEA yoki Shengen davlatlari, Avstraliya, Kanada, Yangi Zelandiya, Buyuk Britaniya yoki AQShda ingliz tilida o'qib diplom olganlar ozod.",
+            "ru": "Кроме итальянского английский B2: у вас есть сертификат или страница освобождает вас от него. Подходят IELTS 5.5, TOEFL iBT 4.0, Cambridge B2 First, Trinity ISE II, TOEIC 785 (аудирование и чтение). Освобождены носители языка, обладатели International Baccalaureate, GCSE или диплома на английском из ЕС, ЕЭЗ, Шенгена, Австралии, Канады, Новой Зеландии, Великобритании или США."
+          },
+          "source": "admreq",
+          "quote": "LM Ingegneria delle Nanotecnologie … È richiesta anche una buona conoscenza della lingua Inglese e in particolare un livello Upper Intermediate (CEFR Livello B2). [English: A good knowledge of English is required too, at level B2]"
+        },
+        {
+          "kind": "grade",
+          "on": {
+            "100": 75
+          },
+          "note": {
+            "en": "The university turns your marks into this scale itself. The lowest average is no promise of a place.",
+            "uz": "Baholaringizni bu shkalaga universitetning o'zi o'giradi. Eng past o'rtacha ball joyni kafolatlamaydi.",
+            "ru": "Перевод оценок в эту шкалу делает сам вуз. Минимальный балл не гарантирует место."
+          },
+          "source": "admreq",
+          "quote": "LM Ingegneria delle Nanotecnologie … GPA MINIMO: 75/100 [English: lowest average 75/100]"
+        },
+        {
+          "kind": "other",
+          "mandatory": false,
+          "note": {
+            "en": "You may apply for at most two programmes a year.",
+            "uz": "Yiliga ko'pi bilan ikki yo'nalishga ariza berish mumkin.",
+            "ru": "В год можно подать не больше чем на две программы."
+          },
+          "source": "eng",
+          "quote": "Each student can apply for a maximum of 2 programmes per academic year."
+        },
+        {
+          "kind": "other",
+          "mandatory": false,
+          "note": {
+            "en": "Pre-enrolment on Universitaly by 15 June 2027: once Sapienza has accepted you, you also register on the national portal universitaly.it. Without it there is no student visa.",
+            "uz": "2027-yil 15-iyungacha Universitaly'da oldindan ro'yxatdan o'tish: Sapienza sizni qabul qilgach, milliy universitaly.it portalida ham ro'yxatdan o'tasiz. Busiz talaba vizasi berilmaydi.",
+            "ru": "Предварительная запись на Universitaly до 15 июня 2027: когда Sapienza вас приняла, вы регистрируетесь ещё и на национальном портале universitaly.it. Без этого нет студенческой визы."
+          },
+          "source": "eng",
+          "quote": "Apply for a study visa on Universitaly (NON-UE STUDENTS ONLY) by June 15th, 2027."
+        }
+      ],
+      "language_routes": [
+        {
+          "kind": "certificate",
+          "test": "cefr_it",
+          "min_total": 4,
+          "note": {
+            "en": "CILS, CELI, CERT.IT of Roma Tre or PLIDA.",
+            "uz": "CILS, CELI, Roma Tre'ning CERT.IT yoki PLIDA sertifikati.",
+            "ru": "CILS, CELI, CERT.IT от Roma Tre или PLIDA."
+          },
+          "source": "admreq",
+          "quote": "Livello B2 o superiore con possesso di una delle seguenti certificazioni: … CILS – Università per Stranieri di Siena [English: Level B2 or higher with one of the following certificates: CILS, University for Foreigners of Siena]"
+        },
+        {
+          "kind": "own_exam",
+          "language": "it",
+          "note": {
+            "en": "Without a certificate you can take the Italian test of Sapienza and CISIA; see the page on the Italian language test for its days and form.",
+            "uz": "Sertifikat bo'lmasa, Sapienza va CISIA'ning italyan tili testini topshirsa bo'ladi; kuni va shakli italyan tili testi sahifasida.",
+            "ru": "Без сертификата можно сдать тест Sapienza и CISIA по итальянскому; дни и форма – на странице теста."
+          },
+          "source": "admreq",
+          "quote": "In assenza di certificazione, sarà possibile sostenere un test secondo le modalità e le [English: Without a certificate it will be possible to take a test in the manner and at the times]"
+        }
+      ],
+      "tuition_fees": [
+        {
+          "kind": "application",
+          "amount_min": 30,
+          "currency": "EUR",
+          "per": "once",
+          "year": 2027,
+          "note": {
+            "en": "For each programme you apply for.",
+            "uz": "Har bir yo'nalish uchun alohida.",
+            "ru": "За каждую программу отдельно."
+          },
+          "source": "eng",
+          "quote": "All pre‑selection candidates are required to pay a €30 application fee for each submitted application"
+        },
+        {
+          "kind": "tuition",
+          "amount_min": 300,
+          "currency": "EUR",
+          "per": "year",
+          "note": {
+            "en": "The fixed price for families with income in Uzbekistan, in three parts. A proof of income is not taken instead: Sapienza does not accept an 'ISEE parificato' for income abroad. The table still shows the days of an earlier year; the page on 2027/28 names 300 to 1,500 euro by country.",
+            "uz": "Daromadi O'zbekistonda bo'lgan oilalar uchun qat'iy narx, uch qismda to'lanadi. Daromad hujjati bilan kamaytirib bo'lmaydi: Sapienza chet eldagi daromad uchun 'ISEE parificato' qabul qilmaydi. Jadvalda hali oldingi yil kunlari turibdi; 2027/28 sahifasida davlatga qarab 300 dan 1 500 yevrogacha deyilgan.",
+            "ru": "Твёрдая цена для семей с доходом в Узбекистане, платят тремя частями. Снизить её справкой о доходе нельзя: ISEE parificato для дохода за границей Sapienza не принимает. В таблице ещё сроки прошлого года; на странице о 2027/28 названо от 300 до 1 500 евро в зависимости от страны."
+          },
+          "source": "feeamt",
+          "quote": "Countries in Band A … Total €300 … First instalment €90 … Second instalment €105 … Third instalment €105 … Uzbekistan"
+        }
+      ],
+      "scholarships": [
+        {
+          "name": {
+            "en": "DiSCo Lazio regional scholarship and housing",
+            "uz": "DiSCo Lazio viloyat granti va yotoqxona",
+            "ru": "Региональная стипендия и жильё DiSCo Lazio"
+          },
+          "note": {
+            "en": "For families with a low income, by a call of the agency. Whoever gets it, or meets its conditions, pays the university only 30 euro a year.",
+            "uz": "Daromadi past oilalar uchun, agentlik e'loni bo'yicha. Uni olgan yoki shartlariga mos kelganlar universitetga yiliga atigi 30 yevro to'laydi.",
+            "ru": "Для семей с низким доходом, по объявлению агентства. Кто её получил или подходит под условия, платит вузу только 30 евро в год."
+          },
+          "source": "schol",
+          "quote": "Disco Lazio—the Ente Regionale per il Diritto allo Studio e alla Conoscenza—is the regional agency in charge of scholarships and housing assignments."
+        },
+        {
+          "name": {
+            "en": "Scholarship of the Italian foreign ministry",
+            "uz": "Italiya Tashqi ishlar vazirligi granti",
+            "ru": "Стипендия МИД Италии"
+          },
+          "note": {
+            "en": "You apply to the ministry, not to the university. Its holders pay the university 30 euro a year.",
+            "uz": "Ariza universitetga emas, vazirlikka beriladi. Uni olganlar universitetga yiliga 30 yevro to'laydi.",
+            "ru": "Подают в министерство, а не в вуз. Её обладатели платят вузу 30 евро в год."
+          },
+          "source": "exempt",
+          "quote": "If you are the recipient of an Italian government grant (provided by the Ministry of Foreign Affairs) or a foreign grant of at least nine months' duration … you are only required to pay an annual fixed fee of 30 euros."
+        }
+      ],
+      "required_documents": [
+        {
+          "type": "passport",
+          "required": true,
+          "source": "eng",
+          "quote": "Passport … High School and University Diploma"
+        },
+        {
+          "type": "uni_diploma",
+          "required": true,
+          "apostille": "after",
+          "translate": [
+            "it",
+            "en"
+          ],
+          "note": {
+            "en": "The apostille is needed for enrolment. An apostille that can be checked on apostille.davxizmat.uz makes the check faster.",
+            "uz": "Apostil o'qishga yozilishda kerak. apostille.davxizmat.uz saytida tekshirib bo'ladigan apostil tekshiruvni tezlashtiradi.",
+            "ru": "Апостиль нужен к зачислению. Апостиль, который проверяется на apostille.davxizmat.uz, ускоряет проверку."
+          },
+          "source": "quals",
+          "quote": "UZBEKISTAN … 4-year Bakalavr Darajasi or Bakalavr Diplomi … affixed apostilles in the Republic of Uzbekistan"
+        },
+        {
+          "type": "uni_transcript",
+          "required": true,
+          "translate": [
+            "it",
+            "en"
+          ],
+          "note": {
+            "en": "The supplement to the diploma, Diplomga ilova, for all years.",
+            "uz": "Diplomga ilova, barcha yillar uchun.",
+            "ru": "Приложение к диплому (Diplomga ilova) за все годы."
+          },
+          "source": "quals",
+          "quote": "Provide also the official Transcript of Records (Diplomga ilova)"
+        },
+        {
+          "type": "language_cert",
+          "required": true,
+          "source": "eng",
+          "quote": "Language Certificate"
+        },
+        {
+          "type": "portfolio",
+          "note": {
+            "en": "Taken into account if you have one.",
+            "uz": "Bo'lsa, hisobga olinadi.",
+            "ru": "Учитывают, если он есть."
+          },
+          "source": "admreq",
+          "quote": "La valutazione sarà effettuata considerando il voto finale della laurea triennale, il CV e l'eventuale portfolio [English: The final mark of the bachelor's degree, the CV and a portfolio, if there is one, are weighed]",
+          "required": false
+        },
+        {
+          "type": "recommendation",
+          "required": false,
+          "source": "eng",
+          "quote": "Reference Letter (optional)"
+        },
+        {
+          "type": "other",
+          "required": true,
+          "later": true,
+          "note": {
+            "en": "Proof of what your diploma is worth in Italy: the Statement of Comparability of CIMEA or the Declaration of Value of the Italian Embassy in Tashkent.",
+            "uz": "Diplomingizning Italiyadagi qiymati haqida hujjat: CIMEA'ning Statement of Comparability hujjati yoki Italiyaning Toshkentdagi elchixonasi beradigan Dichiarazione di Valore.",
+            "ru": "Документ о том, чему ваш диплом соответствует в Италии: Statement of Comparability от CIMEA или Dichiarazione di Valore посольства Италии в Ташкенте."
+          },
+          "source": "iso",
+          "quote": "Declaration of Value (DoV) issued by the competent Italian Diplomatic Mission, with legalisation/Apostille on all versions of the degree and transcript."
+        }
+      ]
+    },
+    {
+      "code": "master-it-75-interview",
+      "level": "master",
+      "name": {
+        "en": "Master's in Italian: conservation of cultural heritage, with an interview",
+        "uz": "Italyan tilidagi magistratura: madaniy merosni asrash, suhbat bilan",
+        "ru": "Магистратура на итальянском: сохранение культурного наследия, с собеседованием"
+      },
+      "teach": [
+        "it"
+      ],
+      "fields": [
+        "science",
+        "humanities"
+      ],
+      "majors": [
+        "Scienze e Tecnologie per la Conservazione dei Beni Culturali"
+      ],
+      "months": 24,
+      "method": "portal",
+      "apply_url": "https://sapienza.gomovein.com/",
+      "source": "admreq",
+      "quote": "LM Scienze e Tecnologie per la … GPA MINIMO: 75/100 [English: lowest average 75/100]",
+      "intakes": [
+        {
+          "term": "2027-09",
+          "opens": "2026-12-15",
+          "closes": "2027-04-30",
+          "note": {
+            "en": "This day is for those who need a visa; the page gives no hour. Whoever is accepted has to register on Universitaly by 15 June 2027 and then enrol by the call of the programme, so do not wait for the last weeks.",
+            "uz": "Bu kun viza kerak bo'lganlar uchun; sahifada soat aytilmagan. Qabul qilinganlar 2027-yil 15-iyungacha Universitaly'da ro'yxatdan o'tishi, keyin yo'nalish e'loniga ko'ra o'qishga yozilishi kerak, shuning uchun oxirgi haftalarni kutmang.",
+            "ru": "Этот день для тех, кому нужна виза; час не указан. Принятые должны до 15 июня 2027 записаться на Universitaly и потом зачислиться по объявлению программы, так что не ждите последних недель."
+          },
+          "source": "eng",
+          "quote": "December 15, 2026 - April 30, 2027: pre-selection procedure on MoveIn platform … By June 15th, 2027: pre-accepted students will have to register on the Universitaly platform"
+        }
+      ],
+      "admission_requirements": [
+        {
+          "kind": "education",
+          "need": "bachelor",
+          "source": "quals",
+          "quote": "UZBEKISTAN … 4-year Bakalavr Darajasi or Bakalavr Diplomi"
+        },
+        {
+          "kind": "other",
+          "note": {
+            "en": "Your bachelor's degree has at least 54 credits in sciences and 6 in humanities. Sciences are mathematics, chemistry, physics, geology, biology, computer science and engineering. An Italian degree of class L-43 is enough by itself.",
+            "uz": "Bakalavringizda tabiiy fanlardan kamida 54, gumanitar fanlardan 6 kredit bor. Tabiiy fanlar: matematika, kimyo, fizika, geologiya, biologiya, informatika va muhandislik. Italiyaning L-43 sinfi diplomi o'zi yetarli.",
+            "ru": "В вашем бакалавриате не меньше 54 кредитов по наукам и 6 по гуманитарным предметам. Науки: математика, химия, физика, геология, биология, информатика и инженерия. Итальянского диплома класса L-43 достаточно самого по себе."
+          },
+          "source": "admreq",
+          "quote": "almeno 54 CFU nell'ambito disciplinare delle materie di base (matematica, chimica, fisica, geologia, biologia, informatica ingegneria) … 6 CFU negli insegnamenti umanistici [English: at least 54 credits in basic sciences, 6 credits in humanities]"
+        },
+        {
+          "kind": "grade",
+          "on": {
+            "100": 75
+          },
+          "note": {
+            "en": "The university turns your marks into this scale itself. The lowest average is no promise of a place.",
+            "uz": "Baholaringizni bu shkalaga universitetning o'zi o'giradi. Eng past o'rtacha ball joyni kafolatlamaydi.",
+            "ru": "Перевод оценок в эту шкалу делает сам вуз. Минимальный балл не гарантирует место."
+          },
+          "source": "admreq",
+          "quote": "LM Scienze e Tecnologie per la … GPA MINIMO: 75/100 [English: lowest average 75/100]"
+        },
+        {
+          "kind": "interview",
+          "note": {
+            "en": "For everybody who applies; the document names an online pre-selection as the other way. It does not say where the interview is held.",
+            "uz": "Hamma uchun; hujjat ikkinchi yo'l sifatida onlayn saralashni ham aytadi. Suhbat qayerda o'tishi yozilmagan.",
+            "ru": "Для всех, кто подаёт; другим путём документ называет онлайн-отбор. Где проходит собеседование, не сказано."
+          },
+          "source": "admreq",
+          "quote": "L'ammissione si svolgerà in base alla verifica dei requisiti curriculari e un colloquio per tutti gli studenti e studentesse, ovvero attraverso la procedura di preselezione online. [English: Admission goes by a check of the required subjects and an interview for all students, or through the online pre-selection]"
+        },
+        {
+          "kind": "other",
+          "mandatory": false,
+          "note": {
+            "en": "You may apply for at most two programmes a year.",
+            "uz": "Yiliga ko'pi bilan ikki yo'nalishga ariza berish mumkin.",
+            "ru": "В год можно подать не больше чем на две программы."
+          },
+          "source": "eng",
+          "quote": "Each student can apply for a maximum of 2 programmes per academic year."
+        },
+        {
+          "kind": "other",
+          "mandatory": false,
+          "note": {
+            "en": "Pre-enrolment on Universitaly by 15 June 2027: once Sapienza has accepted you, you also register on the national portal universitaly.it. Without it there is no student visa.",
+            "uz": "2027-yil 15-iyungacha Universitaly'da oldindan ro'yxatdan o'tish: Sapienza sizni qabul qilgach, milliy universitaly.it portalida ham ro'yxatdan o'tasiz. Busiz talaba vizasi berilmaydi.",
+            "ru": "Предварительная запись на Universitaly до 15 июня 2027: когда Sapienza вас приняла, вы регистрируетесь ещё и на национальном портале universitaly.it. Без этого нет студенческой визы."
+          },
+          "source": "eng",
+          "quote": "Apply for a study visa on Universitaly (NON-UE STUDENTS ONLY) by June 15th, 2027."
+        }
+      ],
+      "language_routes": [
+        {
+          "kind": "certificate",
+          "test": "cefr_it",
+          "min_total": 4,
+          "note": {
+            "en": "CILS, CELI, CERT.IT of Roma Tre or PLIDA.",
+            "uz": "CILS, CELI, Roma Tre'ning CERT.IT yoki PLIDA sertifikati.",
+            "ru": "CILS, CELI, CERT.IT от Roma Tre или PLIDA."
+          },
+          "source": "admreq",
+          "quote": "Livello B2 o superiore con possesso di una delle seguenti certificazioni: … CILS – Università per Stranieri di Siena [English: Level B2 or higher with one of the following certificates: CILS, University for Foreigners of Siena]"
+        },
+        {
+          "kind": "own_exam",
+          "language": "it",
+          "note": {
+            "en": "Without a certificate you can take the Italian test of Sapienza and CISIA; see the page on the Italian language test for its days and form.",
+            "uz": "Sertifikat bo'lmasa, Sapienza va CISIA'ning italyan tili testini topshirsa bo'ladi; kuni va shakli italyan tili testi sahifasida.",
+            "ru": "Без сертификата можно сдать тест Sapienza и CISIA по итальянскому; дни и форма – на странице теста."
+          },
+          "source": "admreq",
+          "quote": "In assenza di certificazione, sarà possibile sostenere un test secondo le modalità e le [English: Without a certificate it will be possible to take a test in the manner and at the times]"
+        }
+      ],
+      "tuition_fees": [
+        {
+          "kind": "application",
+          "amount_min": 30,
+          "currency": "EUR",
+          "per": "once",
+          "year": 2027,
+          "note": {
+            "en": "For each programme you apply for.",
+            "uz": "Har bir yo'nalish uchun alohida.",
+            "ru": "За каждую программу отдельно."
+          },
+          "source": "eng",
+          "quote": "All pre‑selection candidates are required to pay a €30 application fee for each submitted application"
+        },
+        {
+          "kind": "tuition",
+          "amount_min": 300,
+          "currency": "EUR",
+          "per": "year",
+          "note": {
+            "en": "The fixed price for families with income in Uzbekistan, in three parts. A proof of income is not taken instead: Sapienza does not accept an 'ISEE parificato' for income abroad. The table still shows the days of an earlier year; the page on 2027/28 names 300 to 1,500 euro by country.",
+            "uz": "Daromadi O'zbekistonda bo'lgan oilalar uchun qat'iy narx, uch qismda to'lanadi. Daromad hujjati bilan kamaytirib bo'lmaydi: Sapienza chet eldagi daromad uchun 'ISEE parificato' qabul qilmaydi. Jadvalda hali oldingi yil kunlari turibdi; 2027/28 sahifasida davlatga qarab 300 dan 1 500 yevrogacha deyilgan.",
+            "ru": "Твёрдая цена для семей с доходом в Узбекистане, платят тремя частями. Снизить её справкой о доходе нельзя: ISEE parificato для дохода за границей Sapienza не принимает. В таблице ещё сроки прошлого года; на странице о 2027/28 названо от 300 до 1 500 евро в зависимости от страны."
+          },
+          "source": "feeamt",
+          "quote": "Countries in Band A … Total €300 … First instalment €90 … Second instalment €105 … Third instalment €105 … Uzbekistan"
+        }
+      ],
+      "scholarships": [
+        {
+          "name": {
+            "en": "DiSCo Lazio regional scholarship and housing",
+            "uz": "DiSCo Lazio viloyat granti va yotoqxona",
+            "ru": "Региональная стипендия и жильё DiSCo Lazio"
+          },
+          "note": {
+            "en": "For families with a low income, by a call of the agency. Whoever gets it, or meets its conditions, pays the university only 30 euro a year.",
+            "uz": "Daromadi past oilalar uchun, agentlik e'loni bo'yicha. Uni olgan yoki shartlariga mos kelganlar universitetga yiliga atigi 30 yevro to'laydi.",
+            "ru": "Для семей с низким доходом, по объявлению агентства. Кто её получил или подходит под условия, платит вузу только 30 евро в год."
+          },
+          "source": "schol",
+          "quote": "Disco Lazio—the Ente Regionale per il Diritto allo Studio e alla Conoscenza—is the regional agency in charge of scholarships and housing assignments."
+        },
+        {
+          "name": {
+            "en": "Scholarship of the Italian foreign ministry",
+            "uz": "Italiya Tashqi ishlar vazirligi granti",
+            "ru": "Стипендия МИД Италии"
+          },
+          "note": {
+            "en": "You apply to the ministry, not to the university. Its holders pay the university 30 euro a year.",
+            "uz": "Ariza universitetga emas, vazirlikka beriladi. Uni olganlar universitetga yiliga 30 yevro to'laydi.",
+            "ru": "Подают в министерство, а не в вуз. Её обладатели платят вузу 30 евро в год."
+          },
+          "source": "exempt",
+          "quote": "If you are the recipient of an Italian government grant (provided by the Ministry of Foreign Affairs) or a foreign grant of at least nine months' duration … you are only required to pay an annual fixed fee of 30 euros."
+        }
+      ],
+      "required_documents": [
+        {
+          "type": "passport",
+          "required": true,
+          "source": "eng",
+          "quote": "Passport … High School and University Diploma"
+        },
+        {
+          "type": "uni_diploma",
+          "required": true,
+          "apostille": "after",
+          "translate": [
+            "it",
+            "en"
+          ],
+          "note": {
+            "en": "The apostille is needed for enrolment. An apostille that can be checked on apostille.davxizmat.uz makes the check faster.",
+            "uz": "Apostil o'qishga yozilishda kerak. apostille.davxizmat.uz saytida tekshirib bo'ladigan apostil tekshiruvni tezlashtiradi.",
+            "ru": "Апостиль нужен к зачислению. Апостиль, который проверяется на apostille.davxizmat.uz, ускоряет проверку."
+          },
+          "source": "quals",
+          "quote": "UZBEKISTAN … 4-year Bakalavr Darajasi or Bakalavr Diplomi … affixed apostilles in the Republic of Uzbekistan"
+        },
+        {
+          "type": "uni_transcript",
+          "required": true,
+          "translate": [
+            "it",
+            "en"
+          ],
+          "note": {
+            "en": "The supplement to the diploma, Diplomga ilova, for all years.",
+            "uz": "Diplomga ilova, barcha yillar uchun.",
+            "ru": "Приложение к диплому (Diplomga ilova) за все годы."
+          },
+          "source": "quals",
+          "quote": "Provide also the official Transcript of Records (Diplomga ilova)"
+        },
+        {
+          "type": "language_cert",
+          "required": true,
+          "source": "eng",
+          "quote": "Language Certificate"
+        },
+        {
+          "type": "recommendation",
+          "required": false,
+          "source": "eng",
+          "quote": "Reference Letter (optional)"
+        },
+        {
+          "type": "other",
+          "required": true,
+          "later": true,
+          "note": {
+            "en": "Proof of what your diploma is worth in Italy: the Statement of Comparability of CIMEA or the Declaration of Value of the Italian Embassy in Tashkent.",
+            "uz": "Diplomingizning Italiyadagi qiymati haqida hujjat: CIMEA'ning Statement of Comparability hujjati yoki Italiyaning Toshkentdagi elchixonasi beradigan Dichiarazione di Valore.",
+            "ru": "Документ о том, чему ваш диплом соответствует в Италии: Statement of Comparability от CIMEA или Dichiarazione di Valore посольства Италии в Ташкенте."
+          },
+          "source": "iso",
+          "quote": "Declaration of Value (DoV) issued by the competent Italian Diplomatic Mission, with legalisation/Apostille on all versions of the degree and transcript."
+        }
+      ]
+    },
+    {
       "code": "master-it-80",
       "level": "master",
       "name": {
@@ -6009,13 +7659,18 @@
         {
           "kind": "education",
           "need": "bachelor",
-          "note": {
-            "en": "Your bachelor's degree has to be in the field of the programme or near it; the document lists the subjects and credits for each one.",
-            "uz": "Bakalavringiz yo'nalish sohasida yoki unga yaqin bo'lishi kerak; hujjatda har biri uchun fanlar va kreditlar yozilgan.",
-            "ru": "Бакалавриат должен быть по профилю программы или близко к нему; в документе для каждой указаны предметы и кредиты."
-          },
           "source": "quals",
           "quote": "UZBEKISTAN … 4-year Bakalavr Darajasi or Bakalavr Diplomi"
+        },
+        {
+          "kind": "other",
+          "note": {
+            "en": "Your bachelor's degree has 72 credits in business, economics, mathematics and law. They cover at least three of these four areas, and 18 or more are in business.",
+            "uz": "Bakalavringizda biznes, iqtisodiyot, matematika va huquqdan 72 kredit bor. Ular shu to'rt yo'nalishdan kamida uchtasini qamraydi, 18 tasi yoki ko'prog'i biznesdan.",
+            "ru": "В вашем бакалавриате 72 кредита по бизнесу, экономике, математике и праву. Они охватывают не меньше трёх из этих четырёх областей, и не меньше 18 – по бизнесу."
+          },
+          "source": "admreq",
+          "quote": "preparazione accademica (complessivamente 72 CFU) in almeno tre delle seguenti quattro aree, con un minimo di 18 CFU/ECTS (o crediti/ore equivalenti) in Studi aziendali e management [English: 72 credits in all in at least three of these four areas, at least 18 of them in business studies and management]"
         },
         {
           "kind": "grade",
@@ -6213,19 +7868,17 @@
         "it"
       ],
       "fields": [
-        "engineering",
-        "business",
-        "social"
+        "social",
+        "business"
       ],
       "majors": [
-        "Ingegneria gestionale",
         "Scienze dello sviluppo e della cooperazione internazionale"
       ],
       "months": 24,
       "method": "portal",
       "apply_url": "https://sapienza.gomovein.com/",
       "source": "admreq",
-      "quote": "LM Ingegneria gestionale … GPA MINIMO: 85/100 … LM Scienze dello sviluppo e della … GPA MINIMO: 85/100 [English: lowest average 85/100]",
+      "quote": "LM Scienze dello sviluppo e della … GPA MINIMO: 85/100 [English: lowest average 85/100]",
       "intakes": [
         {
           "term": "2027-09",
@@ -6244,13 +7897,18 @@
         {
           "kind": "education",
           "need": "bachelor",
-          "note": {
-            "en": "Your bachelor's degree has to be in the field of the programme or near it; the document lists the subjects and credits for each one.",
-            "uz": "Bakalavringiz yo'nalish sohasida yoki unga yaqin bo'lishi kerak; hujjatda har biri uchun fanlar va kreditlar yozilgan.",
-            "ru": "Бакалавриат должен быть по профилю программы или близко к нему; в документе для каждой указаны предметы и кредиты."
-          },
           "source": "quals",
           "quote": "UZBEKISTAN … 4-year Bakalavr Darajasi or Bakalavr Diplomi"
+        },
+        {
+          "kind": "other",
+          "note": {
+            "en": "Your bachelor's degree covers economics, law and socio-political subjects. Answer yes too if you will make up missing credits with single courses at an Italian university before you enrol.",
+            "uz": "Bakalavringizda iqtisodiyot, huquq va ijtimoiy-siyosiy fanlar bor. Yetishmagan kreditlarni o'qishga yozilishdan oldin Italiya universitetida alohida kurslar bilan to'ldirsangiz ham, ha deb javob bering.",
+            "ru": "В вашем бакалавриате есть экономика, право и социально-политические предметы. Отвечайте «да» и если доберёте недостающие кредиты отдельными курсами в итальянском вузе до зачисления."
+          },
+          "source": "admreq",
+          "quote": "competenze relative all'area economica, giuridica e socio-politica … saranno tenuti ad integrare il proprio profilo pregresso mediante corsi singoli di insegnamento [English: knowledge in economics, law and socio-political subjects; they will have to complete their earlier studies with single courses]"
         },
         {
           "kind": "grade",
@@ -6263,7 +7921,7 @@
             "ru": "Перевод оценок в эту шкалу делает сам вуз. Минимальный балл не гарантирует место."
           },
           "source": "admreq",
-          "quote": "LM Ingegneria gestionale … GPA MINIMO: 85/100 … LM Scienze dello sviluppo e della … GPA MINIMO: 85/100 [English: lowest average 85/100]"
+          "quote": "LM Scienze dello sviluppo e della … GPA MINIMO: 85/100 [English: lowest average 85/100]"
         },
         {
           "kind": "other",
@@ -6294,9 +7952,257 @@
           "test": "cefr_it",
           "min_total": 4,
           "note": {
-            "en": "CILS, CELI, CERT.IT of Roma Tre or PLIDA. Management engineering wants English at B2 as well.",
-            "uz": "CILS, CELI, Roma Tre'ning CERT.IT yoki PLIDA sertifikati. Ingegneria gestionale ingliz tilidan ham B2 so'raydi.",
-            "ru": "CILS, CELI, CERT.IT от Roma Tre или PLIDA. Ingegneria gestionale требует ещё английский B2."
+            "en": "CILS, CELI, CERT.IT of Roma Tre or PLIDA.",
+            "uz": "CILS, CELI, Roma Tre'ning CERT.IT yoki PLIDA sertifikati.",
+            "ru": "CILS, CELI, CERT.IT от Roma Tre или PLIDA."
+          },
+          "source": "admreq",
+          "quote": "Livello B2 o superiore con possesso di una delle seguenti certificazioni: … CILS – Università per Stranieri di Siena [English: Level B2 or higher with one of the following certificates: CILS, University for Foreigners of Siena]"
+        },
+        {
+          "kind": "own_exam",
+          "language": "it",
+          "note": {
+            "en": "Without a certificate you can take the Italian test of Sapienza and CISIA; see the page on the Italian language test for its days and form.",
+            "uz": "Sertifikat bo'lmasa, Sapienza va CISIA'ning italyan tili testini topshirsa bo'ladi; kuni va shakli italyan tili testi sahifasida.",
+            "ru": "Без сертификата можно сдать тест Sapienza и CISIA по итальянскому; дни и форма – на странице теста."
+          },
+          "source": "admreq",
+          "quote": "In assenza di certificazione, sarà possibile sostenere un test secondo le modalità e le [English: Without a certificate it will be possible to take a test in the manner and at the times]"
+        }
+      ],
+      "tuition_fees": [
+        {
+          "kind": "application",
+          "amount_min": 30,
+          "currency": "EUR",
+          "per": "once",
+          "year": 2027,
+          "note": {
+            "en": "For each programme you apply for.",
+            "uz": "Har bir yo'nalish uchun alohida.",
+            "ru": "За каждую программу отдельно."
+          },
+          "source": "eng",
+          "quote": "All pre‑selection candidates are required to pay a €30 application fee for each submitted application"
+        },
+        {
+          "kind": "tuition",
+          "amount_min": 300,
+          "currency": "EUR",
+          "per": "year",
+          "note": {
+            "en": "The fixed price for families with income in Uzbekistan, in three parts. A proof of income is not taken instead: Sapienza does not accept an 'ISEE parificato' for income abroad. The table still shows the days of an earlier year; the page on 2027/28 names 300 to 1,500 euro by country.",
+            "uz": "Daromadi O'zbekistonda bo'lgan oilalar uchun qat'iy narx, uch qismda to'lanadi. Daromad hujjati bilan kamaytirib bo'lmaydi: Sapienza chet eldagi daromad uchun 'ISEE parificato' qabul qilmaydi. Jadvalda hali oldingi yil kunlari turibdi; 2027/28 sahifasida davlatga qarab 300 dan 1 500 yevrogacha deyilgan.",
+            "ru": "Твёрдая цена для семей с доходом в Узбекистане, платят тремя частями. Снизить её справкой о доходе нельзя: ISEE parificato для дохода за границей Sapienza не принимает. В таблице ещё сроки прошлого года; на странице о 2027/28 названо от 300 до 1 500 евро в зависимости от страны."
+          },
+          "source": "feeamt",
+          "quote": "Countries in Band A … Total €300 … First instalment €90 … Second instalment €105 … Third instalment €105 … Uzbekistan"
+        }
+      ],
+      "scholarships": [
+        {
+          "name": {
+            "en": "DiSCo Lazio regional scholarship and housing",
+            "uz": "DiSCo Lazio viloyat granti va yotoqxona",
+            "ru": "Региональная стипендия и жильё DiSCo Lazio"
+          },
+          "note": {
+            "en": "For families with a low income, by a call of the agency. Whoever gets it, or meets its conditions, pays the university only 30 euro a year.",
+            "uz": "Daromadi past oilalar uchun, agentlik e'loni bo'yicha. Uni olgan yoki shartlariga mos kelganlar universitetga yiliga atigi 30 yevro to'laydi.",
+            "ru": "Для семей с низким доходом, по объявлению агентства. Кто её получил или подходит под условия, платит вузу только 30 евро в год."
+          },
+          "source": "schol",
+          "quote": "Disco Lazio—the Ente Regionale per il Diritto allo Studio e alla Conoscenza—is the regional agency in charge of scholarships and housing assignments."
+        },
+        {
+          "name": {
+            "en": "Scholarship of the Italian foreign ministry",
+            "uz": "Italiya Tashqi ishlar vazirligi granti",
+            "ru": "Стипендия МИД Италии"
+          },
+          "note": {
+            "en": "You apply to the ministry, not to the university. Its holders pay the university 30 euro a year.",
+            "uz": "Ariza universitetga emas, vazirlikka beriladi. Uni olganlar universitetga yiliga 30 yevro to'laydi.",
+            "ru": "Подают в министерство, а не в вуз. Её обладатели платят вузу 30 евро в год."
+          },
+          "source": "exempt",
+          "quote": "If you are the recipient of an Italian government grant (provided by the Ministry of Foreign Affairs) or a foreign grant of at least nine months' duration … you are only required to pay an annual fixed fee of 30 euros."
+        }
+      ],
+      "required_documents": [
+        {
+          "type": "passport",
+          "required": true,
+          "source": "eng",
+          "quote": "Passport … High School and University Diploma"
+        },
+        {
+          "type": "uni_diploma",
+          "required": true,
+          "apostille": "after",
+          "translate": [
+            "it",
+            "en"
+          ],
+          "note": {
+            "en": "The apostille is needed for enrolment. An apostille that can be checked on apostille.davxizmat.uz makes the check faster.",
+            "uz": "Apostil o'qishga yozilishda kerak. apostille.davxizmat.uz saytida tekshirib bo'ladigan apostil tekshiruvni tezlashtiradi.",
+            "ru": "Апостиль нужен к зачислению. Апостиль, который проверяется на apostille.davxizmat.uz, ускоряет проверку."
+          },
+          "source": "quals",
+          "quote": "UZBEKISTAN … 4-year Bakalavr Darajasi or Bakalavr Diplomi … affixed apostilles in the Republic of Uzbekistan"
+        },
+        {
+          "type": "uni_transcript",
+          "required": true,
+          "translate": [
+            "it",
+            "en"
+          ],
+          "note": {
+            "en": "The supplement to the diploma, Diplomga ilova, for all years.",
+            "uz": "Diplomga ilova, barcha yillar uchun.",
+            "ru": "Приложение к диплому (Diplomga ilova) за все годы."
+          },
+          "source": "quals",
+          "quote": "Provide also the official Transcript of Records (Diplomga ilova)"
+        },
+        {
+          "type": "language_cert",
+          "required": true,
+          "source": "eng",
+          "quote": "Language Certificate"
+        },
+        {
+          "type": "recommendation",
+          "required": false,
+          "source": "eng",
+          "quote": "Reference Letter (optional)"
+        },
+        {
+          "type": "other",
+          "required": true,
+          "later": true,
+          "note": {
+            "en": "Proof of what your diploma is worth in Italy: the Statement of Comparability of CIMEA or the Declaration of Value of the Italian Embassy in Tashkent.",
+            "uz": "Diplomingizning Italiyadagi qiymati haqida hujjat: CIMEA'ning Statement of Comparability hujjati yoki Italiyaning Toshkentdagi elchixonasi beradigan Dichiarazione di Valore.",
+            "ru": "Документ о том, чему ваш диплом соответствует в Италии: Statement of Comparability от CIMEA или Dichiarazione di Valore посольства Италии в Ташкенте."
+          },
+          "source": "iso",
+          "quote": "Declaration of Value (DoV) issued by the competent Italian Diplomatic Mission, with legalisation/Apostille on all versions of the degree and transcript."
+        }
+      ]
+    },
+    {
+      "code": "master-it-85-english",
+      "level": "master",
+      "name": {
+        "en": "Master's in Italian: management engineering (Ingegneria gestionale)",
+        "uz": "Italyan tilidagi magistratura: boshqaruv muhandisligi (Ingegneria gestionale)",
+        "ru": "Магистратура на итальянском: инженерный менеджмент (Ingegneria gestionale)"
+      },
+      "teach": [
+        "it"
+      ],
+      "fields": [
+        "engineering",
+        "business"
+      ],
+      "majors": [
+        "Ingegneria gestionale"
+      ],
+      "months": 24,
+      "method": "portal",
+      "apply_url": "https://sapienza.gomovein.com/",
+      "source": "admreq",
+      "quote": "LM Ingegneria gestionale … GPA MINIMO: 85/100 [English: lowest average 85/100]",
+      "intakes": [
+        {
+          "term": "2027-09",
+          "opens": "2026-12-15",
+          "closes": "2027-04-30",
+          "note": {
+            "en": "This day is for those who need a visa; the page gives no hour. Whoever is accepted has to register on Universitaly by 15 June 2027 and then enrol by the call of the programme, so do not wait for the last weeks.",
+            "uz": "Bu kun viza kerak bo'lganlar uchun; sahifada soat aytilmagan. Qabul qilinganlar 2027-yil 15-iyungacha Universitaly'da ro'yxatdan o'tishi, keyin yo'nalish e'loniga ko'ra o'qishga yozilishi kerak, shuning uchun oxirgi haftalarni kutmang.",
+            "ru": "Этот день для тех, кому нужна виза; час не указан. Принятые должны до 15 июня 2027 записаться на Universitaly и потом зачислиться по объявлению программы, так что не ждите последних недель."
+          },
+          "source": "eng",
+          "quote": "December 15, 2026 - April 30, 2027: pre-selection procedure on MoveIn platform … By June 15th, 2027: pre-accepted students will have to register on the Universitaly platform"
+        }
+      ],
+      "admission_requirements": [
+        {
+          "kind": "education",
+          "need": "bachelor",
+          "source": "quals",
+          "quote": "UZBEKISTAN … 4-year Bakalavr Darajasi or Bakalavr Diplomi"
+        },
+        {
+          "kind": "other",
+          "note": {
+            "en": "Your bachelor's degree is in management engineering or a related science.",
+            "uz": "Bakalavringiz boshqaruv muhandisligi yoki yaqin fan bo'yicha.",
+            "ru": "Ваш бакалавриат – по инженерному менеджменту или близкой науке."
+          },
+          "source": "admreq",
+          "quote": "Laurea (Bachelor's Degree) in Ingegneria Gestionale o in aree scientifiche correlate. [English: A bachelor's degree in management engineering or related scientific areas]"
+        },
+        {
+          "kind": "other",
+          "note": {
+            "en": "English at B2 as well as Italian: you have a certificate, or the page exempts you. IELTS 5.5, TOEFL iBT 4.0, Cambridge B2 First, Trinity ISE II or TOEIC 785 (listening and reading) count. Exempt are native speakers and those with an International Baccalaureate, a GCSE or a degree taught in English in the EU, EEA or Schengen countries, Australia, Canada, New Zealand, the UK or the USA.",
+            "uz": "Italyan tilidan tashqari ingliz tili B2: sizda sertifikat bor yoki sahifa sizni undan ozod qiladi. IELTS 5.5, TOEFL iBT 4.0, Cambridge B2 First, Trinity ISE II yoki TOEIC 785 (tinglash va o'qish) hisobga olinadi. Ingliz tili ona tili bo'lganlar, International Baccalaureate yoki GCSE diplomi borlar, Yevropa Ittifoqi, EEA yoki Shengen davlatlari, Avstraliya, Kanada, Yangi Zelandiya, Buyuk Britaniya yoki AQShda ingliz tilida o'qib diplom olganlar ozod.",
+            "ru": "Кроме итальянского английский B2: у вас есть сертификат или страница освобождает вас от него. Подходят IELTS 5.5, TOEFL iBT 4.0, Cambridge B2 First, Trinity ISE II, TOEIC 785 (аудирование и чтение). Освобождены носители языка, обладатели International Baccalaureate, GCSE или диплома на английском из ЕС, ЕЭЗ, Шенгена, Австралии, Канады, Новой Зеландии, Великобритании или США."
+          },
+          "source": "admreq",
+          "quote": "LM Ingegneria gestionale … È richiesta anche una buona conoscenza della lingua Inglese e in particolare un livello Upper Intermediate (CEFR Livello B2). [English: A good knowledge of English is required too, at level B2]"
+        },
+        {
+          "kind": "grade",
+          "on": {
+            "100": 85
+          },
+          "note": {
+            "en": "The university turns your marks into this scale itself. The lowest average is no promise of a place.",
+            "uz": "Baholaringizni bu shkalaga universitetning o'zi o'giradi. Eng past o'rtacha ball joyni kafolatlamaydi.",
+            "ru": "Перевод оценок в эту шкалу делает сам вуз. Минимальный балл не гарантирует место."
+          },
+          "source": "admreq",
+          "quote": "LM Ingegneria gestionale … GPA MINIMO: 85/100 [English: lowest average 85/100]"
+        },
+        {
+          "kind": "other",
+          "mandatory": false,
+          "note": {
+            "en": "You may apply for at most two programmes a year.",
+            "uz": "Yiliga ko'pi bilan ikki yo'nalishga ariza berish mumkin.",
+            "ru": "В год можно подать не больше чем на две программы."
+          },
+          "source": "eng",
+          "quote": "Each student can apply for a maximum of 2 programmes per academic year."
+        },
+        {
+          "kind": "other",
+          "mandatory": false,
+          "note": {
+            "en": "Pre-enrolment on Universitaly by 15 June 2027: once Sapienza has accepted you, you also register on the national portal universitaly.it. Without it there is no student visa.",
+            "uz": "2027-yil 15-iyungacha Universitaly'da oldindan ro'yxatdan o'tish: Sapienza sizni qabul qilgach, milliy universitaly.it portalida ham ro'yxatdan o'tasiz. Busiz talaba vizasi berilmaydi.",
+            "ru": "Предварительная запись на Universitaly до 15 июня 2027: когда Sapienza вас приняла, вы регистрируетесь ещё и на национальном портале universitaly.it. Без этого нет студенческой визы."
+          },
+          "source": "eng",
+          "quote": "Apply for a study visa on Universitaly (NON-UE STUDENTS ONLY) by June 15th, 2027."
+        }
+      ],
+      "language_routes": [
+        {
+          "kind": "certificate",
+          "test": "cefr_it",
+          "min_total": 4,
+          "note": {
+            "en": "CILS, CELI, CERT.IT of Roma Tre or PLIDA.",
+            "uz": "CILS, CELI, Roma Tre'ning CERT.IT yoki PLIDA sertifikati.",
+            "ru": "CILS, CELI, CERT.IT от Roma Tre или PLIDA."
           },
           "source": "admreq",
           "quote": "Livello B2 o superiore con possesso di una delle seguenti certificazioni: … CILS – Università per Stranieri di Siena [English: Level B2 or higher with one of the following certificates: CILS, University for Foreigners of Siena]"
@@ -6436,9 +8342,9 @@
         }
       ],
       "note": {
-        "en": "Ingegneria gestionale may invite you to an online test with technical questions.",
-        "uz": "Ingegneria gestionale texnik savollardan iborat onlayn testga chaqirishi mumkin.",
-        "ru": "Ingegneria gestionale может пригласить на онлайн-тест с вопросами по специальности."
+        "en": "You may be invited to an online test with technical questions.",
+        "uz": "Texnik savollardan iborat onlayn testga chaqirishlari mumkin.",
+        "ru": "Могут пригласить на онлайн-тест с вопросами по специальности."
       }
     },
     {
@@ -6498,6 +8404,7 @@
         {
           "kind": "years",
           "min": 12,
+          "foundation": true,
           "note": {
             "en": "After 11 years of school you also need a finished first year at a university with all its exams passed, or a foundation year.",
             "uz": "11 yillik maktabdan keyin universitetning birinchi kursini hamma imtihonlari bilan tugatish yoki tayyorlov yili (Foundation Year) kerak.",
@@ -6738,7 +8645,7 @@
       "scholarships": [],
       "required_documents": [
         {
-          "type": "other",
+          "type": "school_diploma",
           "note": {
             "en": "Which papers are asked for is written in the call, not on this page.",
             "uz": "Qaysi hujjatlar kerakligi bu sahifada emas, e'londa yozilgan.",
@@ -6854,7 +8761,7 @@
       "scholarships": [],
       "required_documents": [
         {
-          "type": "other",
+          "type": "uni_diploma",
           "note": {
             "en": "Which papers are asked for is written in the call, not on this page.",
             "uz": "Qaysi hujjatlar kerakligi bu sahifada emas, e'londa yozilgan.",

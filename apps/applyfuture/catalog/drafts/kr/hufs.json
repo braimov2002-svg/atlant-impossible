@@ -1838,6 +1838,18 @@
           },
           "source": "grad",
           "quote": "Minimum 20,000,000 KRW … the bank balance certificate is to be submitted only by successful applicants."
+        },
+        {
+          "kind": "other",
+          "term": "2027-03",
+          "mandatory": true,
+          "note": {
+            "en": "The university has told you that you can get a student visa for these studies, or you do not need one. Classes are in the evening, so ask before you pay: +82-2-2173-2938.",
+            "uz": "Universitet bu o'qish uchun talaba vizasi olish mumkinligini sizga aytgan yoki sizga viza kerak emas. Darslar kechqurun, shuning uchun pul to'lashdan oldin so'rang: +82-2-2173-2938.",
+            "ru": "Университет подтвердил вам, что на эту учёбу можно получить студенческую визу, или виза вам не нужна. Занятия вечером, поэтому спросите до оплаты: +82-2-2173-2938."
+          },
+          "source": "grad",
+          "quote": "(GS TESOL) is a flexible evening program"
         }
       ],
       "language_routes": [

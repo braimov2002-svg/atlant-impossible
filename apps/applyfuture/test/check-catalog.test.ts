@@ -99,6 +99,17 @@ describe('a file', () => {
     expect(round('2027-04-05', 'until 4 May 2027, results in April')).toEqual(['bachelor-hospitality.intakes.0: 2027-04-05 is not in its quote']);
   });
 
+  it('the first day a certificate counts from has to stand in its quote as well, and papers nobody could list are told', () => {
+    const { status, lines } = check({ [HERE]: draft('demo-haedong', (f) => {
+      const p = f.programs[0];
+      Object.assign(p.language_routes.find((r) => r.kind === 'certificate')!, { issued_from: '2025-02-04' });
+      p.required_documents.push({ type: 'uni_diploma', said: false, source: p.required_documents[0].source });
+    }) });
+    expect(status).toBe(0);
+    expect(lines.join('\n')).toMatch(/2025-02-04 is not in its quote/);
+    expect(lines.join('\n')).toMatch(/bachelor-hospitality: not determined: papers/);
+  });
+
   it('one without a proof of recognition may come in, and the list of what is missing begins with it', () => {
     const { status, lines } = check({ [HERE]: draft('demo-haedong', (f) => {
       f.accreditations = [];

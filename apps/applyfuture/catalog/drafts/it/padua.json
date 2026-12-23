@@ -200,11 +200,13 @@
           "quote": "High school diploma, obtained after at least 11 years of prior education"
         },
         {
-          "kind": "other",
+          "kind": "interview",
+          "form": "exam",
+          "place": "online",
           "note": {
-            "en": "Entry test of the university: you will take it online and in English.",
-            "uz": "Universitetning kirish testi: uni onlayn va ingliz tilida topshirasiz.",
-            "ru": "Вступительный тест университета: вы сдадите его онлайн на английском."
+            "en": "Entry test of the university, in English.",
+            "uz": "Universitetning kirish testi, ingliz tilida.",
+            "ru": "Вступительный тест университета, на английском."
           },
           "source": "fy-apply",
           "quote": "Dedicated entry test, which will be held online in English."
@@ -349,13 +351,14 @@
         {
           "kind": "years",
           "min": 12,
+          "foundation": true,
           "note": {
-            "en": "After 11 years of school you also need a finished first year at a university with all its exams passed, or a foundation year. This university has a Foundation Year of its own.",
-            "uz": "11 yillik maktabdan keyin universitetning birinchi kursini hamma imtihonlari bilan tugatish yoki tayyorlov yili (Foundation Year) kerak. Bu universitetning o'z tayyorlov yili bor.",
-            "ru": "После 11 лет школы нужен ещё законченный первый курс вуза со всеми экзаменами или подготовительный год (Foundation Year). У этого университета есть свой подготовительный год."
+            "en": "After 11 years of school you also need a finished first year at a university with all its exams passed, or a foundation year. This university has a Foundation Year of its own. A pre-school year may count, but only if it was compulsory, part of the national school system, and taught reading, writing and first arithmetic.",
+            "uz": "11 yillik maktabdan keyin universitetning birinchi kursini hamma imtihonlari bilan tugatish yoki tayyorlov yili (Foundation Year) kerak. Bu universitetning o'z tayyorlov yili bor. Maktabgacha tayyorlov yili ham hisobga olinishi mumkin, lekin faqat majburiy, davlat ta'lim tizimining qismi bo'lsa va o'qish, yozish, hisoblash o'rgatilgan bo'lsa.",
+            "ru": "После 11 лет школы нужен ещё законченный первый курс вуза со всеми экзаменами или подготовительный год (Foundation Year). У этого университета есть свой подготовительный год. Дошкольный год может засчитаться, но только если он был обязательным, входил в государственную систему образования и там учили читать, писать и считать."
           },
           "source": "intl",
-          "quote": "you must hold an upper-secondary school-leaving diploma obtained after at least 12 years of schooling. … have completed at least one year (in the case of 11 years of schooling) or two years (in the case of 10 years of schooling) of university studies and passed all the required examinations. … have completed one or two years of Foundation course at an Italian university"
+          "quote": "you must hold an upper-secondary school-leaving diploma obtained after at least 12 years of schooling. … have completed at least one year (in the case of 11 years of schooling) or two years (in the case of 10 years of schooling) of university studies and passed all the required examinations. … have completed one or two years of Foundation course at an Italian university … The pre-school year may be counted among the 12 years of schooling if it is officially recognised as an integral part of the school system at national level, provided that attendance is compulsory"
         },
         {
           "kind": "other",
@@ -395,13 +398,14 @@
           "kind": "certificate",
           "test": "cefr_en",
           "min_total": 4,
+          "issued_from": "2024-09-15",
           "note": {
             "en": "The list of certificates with the lowest score of each (IELTS, TOEFL and others) is a file on this page that we could not open; look there. The certificate may follow until 31 July 2027. One without an expiry date must not be older than two years on 15 September 2026.",
             "uz": "Sertifikatlar va har birining eng past bali (IELTS, TOEFL va boshqalar) shu sahifadagi faylda, biz uni ocha olmadik; o'sha yerdan qarang. Sertifikatni 2027-yil 31-iyulgacha keyin topshirsa bo'ladi. Amal qilish muddati yozilmagan sertifikat 2026-yil 15-sentabrda ikki yildan eski bo'lmasligi kerak.",
             "ru": "Список сертификатов с минимальным баллом каждого (IELTS, TOEFL и другие) – в файле на этой странице, открыть его мы не смогли; посмотрите там. Сертификат можно донести до 31 июля 2027. Сертификат без срока действия должен быть не старше двух лет на 15 сентября 2026."
           },
           "source": "lang",
-          "quote": "must be able to demonstrate an adequate knowledge of the English language, equivalent to at least B2 level … no later than 31/07/2027"
+          "quote": "must be able to demonstrate an adequate knowledge of the English language, equivalent to at least B2 level … where the certificate does not provide for an expiry date, certificates obtained within the last two years from the opening date of the selection process for international students (15/09/2026) … no later than 31/07/2027"
         }
       ],
       "tuition_fees": [
@@ -632,13 +636,14 @@
         {
           "kind": "years",
           "min": 12,
+          "foundation": true,
           "note": {
-            "en": "After 11 years of school you also need a finished first year at a university with all its exams passed, or a foundation year. This university has a Foundation Year of its own.",
-            "uz": "11 yillik maktabdan keyin universitetning birinchi kursini hamma imtihonlari bilan tugatish yoki tayyorlov yili (Foundation Year) kerak. Bu universitetning o'z tayyorlov yili bor.",
-            "ru": "После 11 лет школы нужен ещё законченный первый курс вуза со всеми экзаменами или подготовительный год (Foundation Year). У этого университета есть свой подготовительный год."
+            "en": "After 11 years of school you also need a finished first year at a university with all its exams passed, or a foundation year. This university has a Foundation Year of its own. A pre-school year may count, but only if it was compulsory, part of the national school system, and taught reading, writing and first arithmetic.",
+            "uz": "11 yillik maktabdan keyin universitetning birinchi kursini hamma imtihonlari bilan tugatish yoki tayyorlov yili (Foundation Year) kerak. Bu universitetning o'z tayyorlov yili bor. Maktabgacha tayyorlov yili ham hisobga olinishi mumkin, lekin faqat majburiy, davlat ta'lim tizimining qismi bo'lsa va o'qish, yozish, hisoblash o'rgatilgan bo'lsa.",
+            "ru": "После 11 лет школы нужен ещё законченный первый курс вуза со всеми экзаменами или подготовительный год (Foundation Year). У этого университета есть свой подготовительный год. Дошкольный год может засчитаться, но только если он был обязательным, входил в государственную систему образования и там учили читать, писать и считать."
           },
           "source": "intl",
-          "quote": "you must hold an upper-secondary school-leaving diploma obtained after at least 12 years of schooling. … have completed at least one year (in the case of 11 years of schooling) or two years (in the case of 10 years of schooling) of university studies and passed all the required examinations. … have completed one or two years of Foundation course at an Italian university"
+          "quote": "you must hold an upper-secondary school-leaving diploma obtained after at least 12 years of schooling. … have completed at least one year (in the case of 11 years of schooling) or two years (in the case of 10 years of schooling) of university studies and passed all the required examinations. … have completed one or two years of Foundation course at an Italian university … The pre-school year may be counted among the 12 years of schooling if it is officially recognised as an integral part of the school system at national level, provided that attendance is compulsory"
         },
         {
           "kind": "contest",
@@ -683,13 +688,14 @@
           "kind": "certificate",
           "test": "cefr_en",
           "min_total": 4,
+          "issued_from": "2024-09-15",
           "note": {
             "en": "The list of certificates with the lowest score of each (IELTS, TOEFL and others) is a file on this page that we could not open; look there. The certificate may follow until 31 July 2027. One without an expiry date must not be older than two years on 15 September 2026.",
             "uz": "Sertifikatlar va har birining eng past bali (IELTS, TOEFL va boshqalar) shu sahifadagi faylda, biz uni ocha olmadik; o'sha yerdan qarang. Sertifikatni 2027-yil 31-iyulgacha keyin topshirsa bo'ladi. Amal qilish muddati yozilmagan sertifikat 2026-yil 15-sentabrda ikki yildan eski bo'lmasligi kerak.",
             "ru": "Список сертификатов с минимальным баллом каждого (IELTS, TOEFL и другие) – в файле на этой странице, открыть его мы не смогли; посмотрите там. Сертификат можно донести до 31 июля 2027. Сертификат без срока действия должен быть не старше двух лет на 15 сентября 2026."
           },
           "source": "lang",
-          "quote": "must be able to demonstrate an adequate knowledge of the English language, equivalent to at least B2 level … no later than 31/07/2027"
+          "quote": "must be able to demonstrate an adequate knowledge of the English language, equivalent to at least B2 level … where the certificate does not provide for an expiry date, certificates obtained within the last two years from the opening date of the selection process for international students (15/09/2026) … no later than 31/07/2027"
         }
       ],
       "tuition_fees": [
@@ -906,12 +912,22 @@
           "need": "bachelor",
           "expected": true,
           "note": {
-            "en": "The committee of each programme also looks at which subjects you studied. If you have not finished yet, a provisional certificate is enough to apply.",
-            "uz": "Har bir yo'nalish komissiyasi qaysi fanlarni o'qiganingizni ham ko'radi. Hali bitirmagan bo'lsangiz, ariza uchun vaqtinchalik ma'lumotnoma yetarli.",
-            "ru": "Комиссия каждой программы смотрит и на то, какие предметы вы изучали. Если вы ещё не закончили, для заявки достаточно предварительной справки."
+            "en": "If you have not finished yet, a provisional certificate is enough to apply.",
+            "uz": "Hali bitirmagan bo'lsangiz, ariza uchun vaqtinchalik ma'lumotnoma yetarli.",
+            "ru": "Если вы ещё не закончили, для заявки достаточно предварительной справки."
           },
           "source": "intl",
           "quote": "it is necessary to hold a three-year bachelor's degree or an equivalent foreign qualification that meets the specific curricular requirements requested"
+        },
+        {
+          "kind": "other",
+          "note": {
+            "en": "Your bachelor's degree meets the subject requirements of the programme you choose. apply.unipd.it shows them for each programme, and its committee checks them.",
+            "uz": "Bakalavringiz siz tanlagan yo'nalishning fanlar bo'yicha talablariga mos. Ular har bir yo'nalish uchun apply.unipd.it saytida yozilgan, komissiya ularni tekshiradi.",
+            "ru": "Ваш бакалавриат отвечает требованиям выбранной программы к изученным предметам. Они указаны для каждой программы на apply.unipd.it, их проверяет комиссия."
+          },
+          "source": "intl",
+          "quote": "meets the specific curricular requirements requested"
         },
         {
           "kind": "other",
@@ -941,13 +957,14 @@
           "kind": "certificate",
           "test": "cefr_en",
           "min_total": 4,
+          "issued_from": "2024-09-15",
           "note": {
             "en": "The list of certificates with the lowest score of each (IELTS, TOEFL and others) is a file on this page that we could not open; look there. The certificate may follow until 31 July 2027. One without an expiry date must not be older than two years on 15 September 2026.",
             "uz": "Sertifikatlar va har birining eng past bali (IELTS, TOEFL va boshqalar) shu sahifadagi faylda, biz uni ocha olmadik; o'sha yerdan qarang. Sertifikatni 2027-yil 31-iyulgacha keyin topshirsa bo'ladi. Amal qilish muddati yozilmagan sertifikat 2026-yil 15-sentabrda ikki yildan eski bo'lmasligi kerak.",
             "ru": "Список сертификатов с минимальным баллом каждого (IELTS, TOEFL и другие) – в файле на этой странице, открыть его мы не смогли; посмотрите там. Сертификат можно донести до 31 июля 2027. Сертификат без срока действия должен быть не старше двух лет на 15 сентября 2026."
           },
           "source": "lang",
-          "quote": "must be able to demonstrate an adequate knowledge of the English language, equivalent to at least B2 level … no later than 31/07/2027"
+          "quote": "must be able to demonstrate an adequate knowledge of the English language, equivalent to at least B2 level … where the certificate does not provide for an expiry date, certificates obtained within the last two years from the opening date of the selection process for international students (15/09/2026) … no later than 31/07/2027"
         }
       ],
       "tuition_fees": [
@@ -1159,12 +1176,22 @@
           "need": "bachelor",
           "expected": true,
           "note": {
-            "en": "The committee of each programme also looks at which subjects you studied. If you have not finished yet, a provisional certificate is enough to apply.",
-            "uz": "Har bir yo'nalish komissiyasi qaysi fanlarni o'qiganingizni ham ko'radi. Hali bitirmagan bo'lsangiz, ariza uchun vaqtinchalik ma'lumotnoma yetarli.",
-            "ru": "Комиссия каждой программы смотрит и на то, какие предметы вы изучали. Если вы ещё не закончили, для заявки достаточно предварительной справки."
+            "en": "If you have not finished yet, a provisional certificate is enough to apply.",
+            "uz": "Hali bitirmagan bo'lsangiz, ariza uchun vaqtinchalik ma'lumotnoma yetarli.",
+            "ru": "Если вы ещё не закончили, для заявки достаточно предварительной справки."
           },
           "source": "intl",
           "quote": "it is necessary to hold a three-year bachelor's degree or an equivalent foreign qualification that meets the specific curricular requirements requested"
+        },
+        {
+          "kind": "other",
+          "note": {
+            "en": "Your bachelor's degree meets the subject requirements of the programme you choose. apply.unipd.it shows them for each programme, and its committee checks them.",
+            "uz": "Bakalavringiz siz tanlagan yo'nalishning fanlar bo'yicha talablariga mos. Ular har bir yo'nalish uchun apply.unipd.it saytida yozilgan, komissiya ularni tekshiradi.",
+            "ru": "Ваш бакалавриат отвечает требованиям выбранной программы к изученным предметам. Они указаны для каждой программы на apply.unipd.it, их проверяет комиссия."
+          },
+          "source": "intl",
+          "quote": "meets the specific curricular requirements requested"
         },
         {
           "kind": "contest",
@@ -1209,13 +1236,14 @@
           "kind": "certificate",
           "test": "cefr_en",
           "min_total": 4,
+          "issued_from": "2024-09-15",
           "note": {
             "en": "The list of certificates with the lowest score of each (IELTS, TOEFL and others) is a file on this page that we could not open; look there. The certificate may follow until 31 July 2027. One without an expiry date must not be older than two years on 15 September 2026.",
             "uz": "Sertifikatlar va har birining eng past bali (IELTS, TOEFL va boshqalar) shu sahifadagi faylda, biz uni ocha olmadik; o'sha yerdan qarang. Sertifikatni 2027-yil 31-iyulgacha keyin topshirsa bo'ladi. Amal qilish muddati yozilmagan sertifikat 2026-yil 15-sentabrda ikki yildan eski bo'lmasligi kerak.",
             "ru": "Список сертификатов с минимальным баллом каждого (IELTS, TOEFL и другие) – в файле на этой странице, открыть его мы не смогли; посмотрите там. Сертификат можно донести до 31 июля 2027. Сертификат без срока действия должен быть не старше двух лет на 15 сентября 2026."
           },
           "source": "lang",
-          "quote": "must be able to demonstrate an adequate knowledge of the English language, equivalent to at least B2 level … no later than 31/07/2027"
+          "quote": "must be able to demonstrate an adequate knowledge of the English language, equivalent to at least B2 level … where the certificate does not provide for an expiry date, certificates obtained within the last two years from the opening date of the selection process for international students (15/09/2026) … no later than 31/07/2027"
         }
       ],
       "tuition_fees": [
@@ -1446,13 +1474,14 @@
         {
           "kind": "years",
           "min": 12,
+          "foundation": true,
           "note": {
-            "en": "After 11 years of school you also need a finished first year at a university with all its exams passed, or a foundation year. This university has a Foundation Year of its own.",
-            "uz": "11 yillik maktabdan keyin universitetning birinchi kursini hamma imtihonlari bilan tugatish yoki tayyorlov yili (Foundation Year) kerak. Bu universitetning o'z tayyorlov yili bor.",
-            "ru": "После 11 лет школы нужен ещё законченный первый курс вуза со всеми экзаменами или подготовительный год (Foundation Year). У этого университета есть свой подготовительный год."
+            "en": "After 11 years of school you also need a finished first year at a university with all its exams passed, or a foundation year. This university has a Foundation Year of its own. A pre-school year may count, but only if it was compulsory, part of the national school system, and taught reading, writing and first arithmetic.",
+            "uz": "11 yillik maktabdan keyin universitetning birinchi kursini hamma imtihonlari bilan tugatish yoki tayyorlov yili (Foundation Year) kerak. Bu universitetning o'z tayyorlov yili bor. Maktabgacha tayyorlov yili ham hisobga olinishi mumkin, lekin faqat majburiy, davlat ta'lim tizimining qismi bo'lsa va o'qish, yozish, hisoblash o'rgatilgan bo'lsa.",
+            "ru": "После 11 лет школы нужен ещё законченный первый курс вуза со всеми экзаменами или подготовительный год (Foundation Year). У этого университета есть свой подготовительный год. Дошкольный год может засчитаться, но только если он был обязательным, входил в государственную систему образования и там учили читать, писать и считать."
           },
           "source": "intl",
-          "quote": "you must hold an upper-secondary school-leaving diploma obtained after at least 12 years of schooling. … have completed at least one year (in the case of 11 years of schooling) or two years (in the case of 10 years of schooling) of university studies and passed all the required examinations. … have completed one or two years of Foundation course at an Italian university"
+          "quote": "you must hold an upper-secondary school-leaving diploma obtained after at least 12 years of schooling. … have completed at least one year (in the case of 11 years of schooling) or two years (in the case of 10 years of schooling) of university studies and passed all the required examinations. … have completed one or two years of Foundation course at an Italian university … The pre-school year may be counted among the 12 years of schooling if it is officially recognised as an integral part of the school system at national level, provided that attendance is compulsory"
         },
         {
           "kind": "other",
@@ -1492,13 +1521,14 @@
           "kind": "certificate",
           "test": "cefr_it",
           "min_total": 4,
+          "issued_from": "2024-09-15",
           "note": {
             "en": "Certificates of the CLIQ system count (CILS, CELI, Roma Tre, PLIDA of the Dante Alighieri society), not older than two years on 15 September 2026. The master's degree in Linguistics asks for C1.",
             "uz": "CLIQ tizimi sertifikatlari qabul qilinadi (CILS, CELI, Roma Tre, Dante Alighieri jamiyatining PLIDA'si); 2026-yil 15-sentabrda ikki yildan eski bo'lmasligi kerak. Linguistica magistraturasi C1 so'raydi.",
             "ru": "Принимают сертификаты системы CLIQ (CILS, CELI, Roma Tre, PLIDA общества Данте Алигьери), на 15 сентября 2026 не старше двух лет. Магистратура Linguistica требует C1."
           },
           "source": "lang",
-          "quote": "must demonstrate adequate knowledge of the Italian language, equivalent to at least level B2. … by and no later than 31/07/2027"
+          "quote": "must demonstrate adequate knowledge of the Italian language, equivalent to at least level B2. … Only certifications obtained within the last two years from the opening date of the selection process for international students (15/09/2026) … by and no later than 31/07/2027"
         }
       ],
       "tuition_fees": [
@@ -1703,13 +1733,14 @@
         {
           "kind": "years",
           "min": 12,
+          "foundation": true,
           "note": {
-            "en": "After 11 years of school you also need a finished first year at a university with all its exams passed, or a foundation year. This university has a Foundation Year of its own.",
-            "uz": "11 yillik maktabdan keyin universitetning birinchi kursini hamma imtihonlari bilan tugatish yoki tayyorlov yili (Foundation Year) kerak. Bu universitetning o'z tayyorlov yili bor.",
-            "ru": "После 11 лет школы нужен ещё законченный первый курс вуза со всеми экзаменами или подготовительный год (Foundation Year). У этого университета есть свой подготовительный год."
+            "en": "After 11 years of school you also need a finished first year at a university with all its exams passed, or a foundation year. This university has a Foundation Year of its own. A pre-school year may count, but only if it was compulsory, part of the national school system, and taught reading, writing and first arithmetic.",
+            "uz": "11 yillik maktabdan keyin universitetning birinchi kursini hamma imtihonlari bilan tugatish yoki tayyorlov yili (Foundation Year) kerak. Bu universitetning o'z tayyorlov yili bor. Maktabgacha tayyorlov yili ham hisobga olinishi mumkin, lekin faqat majburiy, davlat ta'lim tizimining qismi bo'lsa va o'qish, yozish, hisoblash o'rgatilgan bo'lsa.",
+            "ru": "После 11 лет школы нужен ещё законченный первый курс вуза со всеми экзаменами или подготовительный год (Foundation Year). У этого университета есть свой подготовительный год. Дошкольный год может засчитаться, но только если он был обязательным, входил в государственную систему образования и там учили читать, писать и считать."
           },
           "source": "intl",
-          "quote": "you must hold an upper-secondary school-leaving diploma obtained after at least 12 years of schooling. … have completed at least one year (in the case of 11 years of schooling) or two years (in the case of 10 years of schooling) of university studies and passed all the required examinations. … have completed one or two years of Foundation course at an Italian university"
+          "quote": "you must hold an upper-secondary school-leaving diploma obtained after at least 12 years of schooling. … have completed at least one year (in the case of 11 years of schooling) or two years (in the case of 10 years of schooling) of university studies and passed all the required examinations. … have completed one or two years of Foundation course at an Italian university … The pre-school year may be counted among the 12 years of schooling if it is officially recognised as an integral part of the school system at national level, provided that attendance is compulsory"
         },
         {
           "kind": "contest",
@@ -1754,13 +1785,14 @@
           "kind": "certificate",
           "test": "cefr_it",
           "min_total": 4,
+          "issued_from": "2024-09-15",
           "note": {
             "en": "Certificates of the CLIQ system count (CILS, CELI, Roma Tre, PLIDA of the Dante Alighieri society), not older than two years on 15 September 2026. The master's degree in Linguistics asks for C1.",
             "uz": "CLIQ tizimi sertifikatlari qabul qilinadi (CILS, CELI, Roma Tre, Dante Alighieri jamiyatining PLIDA'si); 2026-yil 15-sentabrda ikki yildan eski bo'lmasligi kerak. Linguistica magistraturasi C1 so'raydi.",
             "ru": "Принимают сертификаты системы CLIQ (CILS, CELI, Roma Tre, PLIDA общества Данте Алигьери), на 15 сентября 2026 не старше двух лет. Магистратура Linguistica требует C1."
           },
           "source": "lang",
-          "quote": "must demonstrate adequate knowledge of the Italian language, equivalent to at least level B2. … by and no later than 31/07/2027"
+          "quote": "must demonstrate adequate knowledge of the Italian language, equivalent to at least level B2. … Only certifications obtained within the last two years from the opening date of the selection process for international students (15/09/2026) … by and no later than 31/07/2027"
         }
       ],
       "tuition_fees": [
@@ -1940,12 +1972,22 @@
           "need": "bachelor",
           "expected": true,
           "note": {
-            "en": "The committee of each programme also looks at which subjects you studied. If you have not finished yet, a provisional certificate is enough to apply.",
-            "uz": "Har bir yo'nalish komissiyasi qaysi fanlarni o'qiganingizni ham ko'radi. Hali bitirmagan bo'lsangiz, ariza uchun vaqtinchalik ma'lumotnoma yetarli.",
-            "ru": "Комиссия каждой программы смотрит и на то, какие предметы вы изучали. Если вы ещё не закончили, для заявки достаточно предварительной справки."
+            "en": "If you have not finished yet, a provisional certificate is enough to apply.",
+            "uz": "Hali bitirmagan bo'lsangiz, ariza uchun vaqtinchalik ma'lumotnoma yetarli.",
+            "ru": "Если вы ещё не закончили, для заявки достаточно предварительной справки."
           },
           "source": "intl",
           "quote": "it is necessary to hold a three-year bachelor's degree or an equivalent foreign qualification that meets the specific curricular requirements requested"
+        },
+        {
+          "kind": "other",
+          "note": {
+            "en": "Your bachelor's degree meets the subject requirements of the programme you choose. apply.unipd.it shows them for each programme, and its committee checks them.",
+            "uz": "Bakalavringiz siz tanlagan yo'nalishning fanlar bo'yicha talablariga mos. Ular har bir yo'nalish uchun apply.unipd.it saytida yozilgan, komissiya ularni tekshiradi.",
+            "ru": "Ваш бакалавриат отвечает требованиям выбранной программы к изученным предметам. Они указаны для каждой программы на apply.unipd.it, их проверяет комиссия."
+          },
+          "source": "intl",
+          "quote": "meets the specific curricular requirements requested"
         },
         {
           "kind": "other",
@@ -1975,13 +2017,14 @@
           "kind": "certificate",
           "test": "cefr_it",
           "min_total": 4,
+          "issued_from": "2024-09-15",
           "note": {
             "en": "Certificates of the CLIQ system count (CILS, CELI, Roma Tre, PLIDA of the Dante Alighieri society), not older than two years on 15 September 2026. The master's degree in Linguistics asks for C1.",
             "uz": "CLIQ tizimi sertifikatlari qabul qilinadi (CILS, CELI, Roma Tre, Dante Alighieri jamiyatining PLIDA'si); 2026-yil 15-sentabrda ikki yildan eski bo'lmasligi kerak. Linguistica magistraturasi C1 so'raydi.",
             "ru": "Принимают сертификаты системы CLIQ (CILS, CELI, Roma Tre, PLIDA общества Данте Алигьери), на 15 сентября 2026 не старше двух лет. Магистратура Linguistica требует C1."
           },
           "source": "lang",
-          "quote": "must demonstrate adequate knowledge of the Italian language, equivalent to at least level B2. … by and no later than 31/07/2027"
+          "quote": "must demonstrate adequate knowledge of the Italian language, equivalent to at least level B2. … Only certifications obtained within the last two years from the opening date of the selection process for international students (15/09/2026) … by and no later than 31/07/2027"
         }
       ],
       "tuition_fees": [
@@ -2156,13 +2199,14 @@
         {
           "kind": "years",
           "min": 12,
+          "foundation": true,
           "note": {
-            "en": "After 11 years of school you also need a finished first year at a university with all its exams passed, or a foundation year. This university has a Foundation Year of its own.",
-            "uz": "11 yillik maktabdan keyin universitetning birinchi kursini hamma imtihonlari bilan tugatish yoki tayyorlov yili (Foundation Year) kerak. Bu universitetning o'z tayyorlov yili bor.",
-            "ru": "После 11 лет школы нужен ещё законченный первый курс вуза со всеми экзаменами или подготовительный год (Foundation Year). У этого университета есть свой подготовительный год."
+            "en": "After 11 years of school you also need a finished first year at a university with all its exams passed, or a foundation year. This university has a Foundation Year of its own. A pre-school year may count, but only if it was compulsory, part of the national school system, and taught reading, writing and first arithmetic.",
+            "uz": "11 yillik maktabdan keyin universitetning birinchi kursini hamma imtihonlari bilan tugatish yoki tayyorlov yili (Foundation Year) kerak. Bu universitetning o'z tayyorlov yili bor. Maktabgacha tayyorlov yili ham hisobga olinishi mumkin, lekin faqat majburiy, davlat ta'lim tizimining qismi bo'lsa va o'qish, yozish, hisoblash o'rgatilgan bo'lsa.",
+            "ru": "После 11 лет школы нужен ещё законченный первый курс вуза со всеми экзаменами или подготовительный год (Foundation Year). У этого университета есть свой подготовительный год. Дошкольный год может засчитаться, но только если он был обязательным, входил в государственную систему образования и там учили читать, писать и считать."
           },
           "source": "intl",
-          "quote": "you must hold an upper-secondary school-leaving diploma obtained after at least 12 years of schooling. … have completed at least one year (in the case of 11 years of schooling) or two years (in the case of 10 years of schooling) of university studies and passed all the required examinations. … have completed one or two years of Foundation course at an Italian university"
+          "quote": "you must hold an upper-secondary school-leaving diploma obtained after at least 12 years of schooling. … have completed at least one year (in the case of 11 years of schooling) or two years (in the case of 10 years of schooling) of university studies and passed all the required examinations. … have completed one or two years of Foundation course at an Italian university … The pre-school year may be counted among the 12 years of schooling if it is officially recognised as an integral part of the school system at national level, provided that attendance is compulsory"
         },
         {
           "kind": "contest",
@@ -2351,6 +2395,17 @@
         },
         {
           "kind": "contest",
+          "source": "phd",
+          "quote": "passing an admission examination, which is announced annually"
+        },
+        {
+          "kind": "interview",
+          "form": "exam",
+          "note": {
+            "en": "Admission examination, held every year. The call says how and where.",
+            "uz": "Har yili o'tadigan kirish imtihoni. Qanday va qayerda o'tishi e'londa yoziladi.",
+            "ru": "Вступительный экзамен, проходит каждый год. Как и где, сказано в объявлении."
+          },
           "source": "phd",
           "quote": "passing an admission examination, which is announced annually"
         }

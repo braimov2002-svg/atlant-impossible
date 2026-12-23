@@ -44,9 +44,10 @@ export function Papers({ x, profile, docs, today }: { x: Found; profile: Profile
     return i.state === 'optional' || i.state === 'staff' || later ? <DocState state={i.state} direct={i.direct} {...{ later, own }} /> : null;
   };
   return (
-    <Part id="papers" title={t('papers')} brief={!p.docs.length ? t('undetermined') : student && total > 0 ? t('papers_have', { done, total }) : t('b_papers', { n: papers.size })}>
+    <Part id="papers" title={t('papers')} brief={!p.docs.length ? t('undetermined') : [student && total > 0 ? t('papers_have', { done, total }) : t('b_papers', { n: papers.size }), p.unlisted?.length && t('papers_short')].filter(Boolean).join(', ')}>
       <div className="stack">
         {!p.docs.length && <p className="pg-hint">{t('papers_unknown')}</p>}
+        {p.docs.length > 0 && !!p.unlisted?.length && <p className="pg-hint">{[t('papers_gap'), ...p.unlisted.map((d) => f.text(d.note))].filter(Boolean).join(' ')}</p>}
         {student && total > 0 && (
           <div className="pg-ready"><Meter value={done} max={total} label={t('papers')} /><span className="small muted">{t('papers_have', { done, total })}</span></div>
         )}

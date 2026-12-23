@@ -252,9 +252,9 @@
           "kind": "other",
           "citizenship": "UZ",
           "note": {
-            "en": "From Uzbekistan you need the university's consent before you apply. By a notice that came with the guide of 2026 people cannot simply apply on their own: ask whether you may, and whether a partner organisation has to recommend you.",
-            "uz": "O'zbekistondan topshirish uchun avval universitetning roziligi kerak. 2026-yilgi qo'llanma bilan chiqqan e'longa ko'ra yakka tartibda topshirib bo'lmaydi: topshirsangiz bo'ladimi va hamkor tashkilotning tavsiyasi kerakmi, shuni so'rang.",
-            "ru": "Из Узбекистана до подачи нужно согласие университета. По объявлению, вышедшему с руководством 2026 года, просто подать самому нельзя: спросите, можно ли вам подавать и нужна ли рекомендация организации-партнёра."
+            "en": "The university has told you that you may apply from Uzbekistan. By a notice that came with the guide of 2026 people cannot simply apply on their own: ask whether you may, and whether a partner organisation has to recommend you.",
+            "uz": "Universitet sizga O'zbekistondan topshirish mumkinligini aytgan. 2026-yilgi qo'llanma bilan chiqqan e'longa ko'ra yakka tartibda topshirib bo'lmaydi: topshirsangiz bo'ladimi va hamkor tashkilotning tavsiyasi kerakmi, shuni so'rang.",
+            "ru": "Университет сказал вам, что из Узбекистана можно подавать. По объявлению, вышедшему с руководством 2026 года, просто подать самому нельзя: спросите, можно ли вам подавать и нужна ли рекомендация организации-партнёра."
           },
           "source": "lc-countries",
           "quote": "법무부장관 고시 21개국 … 우즈베키스탄 … 해당 국가 출신자는 지원 전 반드시 사전 상담 및 지원 가능 여부를 문의해 주시기 바랍니다. … 일부 국가는 지원이 제한되거나 협약 기관 추천을 통해서만 지원이 가능합니다. … OECD 국가 및 중화권 국적 지원자는 개인 지원이 가능합니다. … 그 외 개인 지원은 접수되지 않습니다. [English: 21 countries named by the Minister of Justice, Uzbekistan among them: applicants from there must ask before applying whether they may apply; for some countries applications are limited or possible only with the recommendation of a partner organisation. Citizens of OECD and Chinese-speaking countries may apply on their own; other individual applications are not accepted.]"
@@ -2084,6 +2084,7 @@
           "opens": "2026-12-23",
           "closes": "2027-01-04",
           "docs_by": "2027-01-06",
+          "postmark": true,
           "result_on": "2027-02-02",
           "note": {
             "en": "Opens at 10:00 and closes at 17:00 Korean time (06:00 and 13:00 in Tashkent). The documents go by registered mail with a postmark of 6 January at the latest, or are handed in by 17:00 that day. You pay between 5 and 11 February.",
@@ -2150,13 +2151,12 @@
         },
         {
           "kind": "other",
-          "mandatory": false,
           "source": "grad-steps",
           "quote": "외국인유학생은 접수 전에 반드시 대학원교학팀에서 입시 상담 후 접수 [English: international students apply only after they have talked about the admission with the Academic Affairs Team of the graduate school]",
           "note": {
-            "en": "Before you apply, talk to the office of the graduate school: its page asks this of every foreigner. +82-2-760-4271.",
-            "uz": "Topshirishdan oldin magistratura bo'limi bilan gaplashing: uning sahifasida bu har bir xorijlikdan talab qilingan. +82-2-760-4271.",
-            "ru": "До подачи поговорите с отделом магистратуры: на его странице этого требуют от каждого иностранца. +82-2-760-4271."
+            "en": "Before applying you have talked with the office of the graduate school: +82-2-760-4271. Its page asks this of every foreigner.",
+            "uz": "Topshirishdan oldin magistratura bo'limi bilan gaplashgansiz: +82-2-760-4271. Uning sahifasida bu har bir xorijlikdan talab qilingan.",
+            "ru": "До подачи вы поговорили с отделом магистратуры: +82-2-760-4271. На его странице этого требуют от каждого иностранца."
           }
         },
         {
@@ -2618,6 +2618,7 @@
           "opens": "2026-12-23",
           "closes": "2027-01-04",
           "docs_by": "2027-01-06",
+          "postmark": true,
           "result_on": "2027-02-02",
           "note": {
             "en": "Opens at 10:00 and closes at 17:00 Korean time (06:00 and 13:00 in Tashkent). The documents go by registered mail with a postmark of 6 January at the latest, or are handed in by 17:00 that day. You pay between 5 and 11 February.",
@@ -2684,13 +2685,12 @@
         },
         {
           "kind": "other",
-          "mandatory": false,
           "source": "grad-steps",
           "quote": "외국인유학생은 접수 전에 반드시 대학원교학팀에서 입시 상담 후 접수 [English: international students apply only after they have talked about the admission with the Academic Affairs Team of the graduate school]",
           "note": {
-            "en": "Before you apply, talk to the office of the graduate school: its page asks this of every foreigner. +82-2-760-4271.",
-            "uz": "Topshirishdan oldin magistratura bo'limi bilan gaplashing: uning sahifasida bu har bir xorijlikdan talab qilingan. +82-2-760-4271.",
-            "ru": "До подачи поговорите с отделом магистратуры: на его странице этого требуют от каждого иностранца. +82-2-760-4271."
+            "en": "Before applying you have talked with the office of the graduate school: +82-2-760-4271. Its page asks this of every foreigner.",
+            "uz": "Topshirishdan oldin magistratura bo'limi bilan gaplashgansiz: +82-2-760-4271. Uning sahifasida bu har bir xorijlikdan talab qilingan.",
+            "ru": "До подачи вы поговорили с отделом магистратуры: +82-2-760-4271. На его странице этого требуют от каждого иностранца."
           }
         },
         {
@@ -3110,6 +3110,7 @@
           "opens": "2026-12-23",
           "closes": "2027-01-04",
           "docs_by": "2027-01-06",
+          "postmark": true,
           "result_on": "2027-02-02",
           "note": {
             "en": "Opens at 10:00 and closes at 17:00 Korean time (06:00 and 13:00 in Tashkent). The documents go by registered mail with a postmark of 6 January at the latest, or are handed in by 17:00 that day. You pay between 5 and 11 February.",
@@ -3176,13 +3177,12 @@
         },
         {
           "kind": "other",
-          "mandatory": false,
           "source": "grad-steps",
           "quote": "외국인유학생은 접수 전에 반드시 대학원교학팀에서 입시 상담 후 접수 [English: international students apply only after they have talked about the admission with the Academic Affairs Team of the graduate school]",
           "note": {
-            "en": "Before you apply, talk to the office of the graduate school: its page asks this of every foreigner. +82-2-760-4271.",
-            "uz": "Topshirishdan oldin magistratura bo'limi bilan gaplashing: uning sahifasida bu har bir xorijlikdan talab qilingan. +82-2-760-4271.",
-            "ru": "До подачи поговорите с отделом магистратуры: на его странице этого требуют от каждого иностранца. +82-2-760-4271."
+            "en": "Before applying you have talked with the office of the graduate school: +82-2-760-4271. Its page asks this of every foreigner.",
+            "uz": "Topshirishdan oldin magistratura bo'limi bilan gaplashgansiz: +82-2-760-4271. Uning sahifasida bu har bir xorijlikdan talab qilingan.",
+            "ru": "До подачи вы поговорили с отделом магистратуры: +82-2-760-4271. На его странице этого требуют от каждого иностранца."
           }
         },
         {
@@ -4950,6 +4950,7 @@
           "opens": "2026-12-23",
           "closes": "2027-01-04",
           "docs_by": "2027-01-06",
+          "postmark": true,
           "result_on": "2027-02-02",
           "note": {
             "en": "Opens at 10:00 and closes at 17:00 Korean time (06:00 and 13:00 in Tashkent). The documents go by registered mail with a postmark of 6 January at the latest, or are handed in by 17:00 that day. You pay between 5 and 11 February.",
@@ -5016,13 +5017,12 @@
         },
         {
           "kind": "other",
-          "mandatory": false,
           "source": "grad-steps",
           "quote": "외국인유학생은 접수 전에 반드시 대학원교학팀에서 입시 상담 후 접수 [English: international students apply only after they have talked about the admission with the Academic Affairs Team of the graduate school]",
           "note": {
-            "en": "Before you apply, talk to the office of the graduate school: its page asks this of every foreigner. +82-2-760-4271.",
-            "uz": "Topshirishdan oldin magistratura bo'limi bilan gaplashing: uning sahifasida bu har bir xorijlikdan talab qilingan. +82-2-760-4271.",
-            "ru": "До подачи поговорите с отделом магистратуры: на его странице этого требуют от каждого иностранца. +82-2-760-4271."
+            "en": "Before applying you have talked with the office of the graduate school: +82-2-760-4271. Its page asks this of every foreigner.",
+            "uz": "Topshirishdan oldin magistratura bo'limi bilan gaplashgansiz: +82-2-760-4271. Uning sahifasida bu har bir xorijlikdan talab qilingan.",
+            "ru": "До подачи вы поговорили с отделом магистратуры: +82-2-760-4271. На его странице этого требуют от каждого иностранца."
           }
         },
         {

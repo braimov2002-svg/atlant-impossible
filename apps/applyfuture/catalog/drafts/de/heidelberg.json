@@ -313,13 +313,15 @@
           "quote": "If, by the end of the application deadline, you do not have your certificate of higher education entrance qualification or one of the B2+ language certificates, or if the results do not meet the requirements listed below, you will unfortunately not be able to apply."
         },
         {
-          "kind": "contest",
+          "kind": "interview",
+          "form": "exam",
+          "place": "onsite",
           "source": "stk",
           "quote": "Applicants who have been admitted to the Studienkolleg at Heidelberg University must take a compulsory entrance examination (German language test).",
           "note": {
-            "en": "Entrance test in German, compulsory for everybody, no exemptions.",
-            "uz": "Nemis tilidan kirish testi, hamma uchun majburiy, istisno yo'q.",
-            "ru": "Вступительный тест по немецкому, обязателен для всех, без исключений."
+            "en": "In Heidelberg, as a rule one week before lectures begin: the entrance test in German. It is compulsory for everybody, without exemptions.",
+            "uz": "Heidelbergda, odatda ma'ruzalar boshlanishidan bir hafta oldin: nemis tilidan kirish testi. U hamma uchun majburiy, istisno yo'q.",
+            "ru": "В Гейдельберге, как правило за неделю до начала лекций: вступительный тест по немецкому. Он обязателен для всех, без исключений."
           }
         },
         {
@@ -512,6 +514,7 @@
           "term": "2027-04",
           "opens": "2026-11-01",
           "closes": "2026-12-31",
+          "docs_by": "2026-12-31",
           "starts_on": "2027-04-12",
           "source": "isz-ksk",
           "quote": "Dates for the summer semester 2027 … Beginning of classes | Mon, | 12 Apr 2027 … Please send us your application documents by post. It is not possible to apply by e-mail. … Summer semester courses … Application period: 01 Nov to 31 Dec * … * Receipt of the application at the ISZ",
@@ -525,6 +528,7 @@
           "term": "2027-10",
           "opens": "2027-05-01",
           "closes": "2027-06-30",
+          "docs_by": "2027-06-30",
           "source": "isz-ksk",
           "quote": "Winter semester courses … Application period: 01 May to 30 June * … * Receipt of the application at the ISZ",
           "note": {
@@ -546,7 +550,7 @@
           "source": "isz-ksk",
           "quote": "Participation is possible for prospective students with foreign direct university entrance qualifications (\"direct HZB\") or with foreign indirect university entrance qualifications (\"indirect HZB\"), i.e. without direct university access.",
           "note": {
-            "en": "Your school certificate opens the way to a university in Germany, directly or through a Studienkolleg. The page names no countries: look up your certificate in the database anabin.",
+            "en": "Your school certificate opens German universities, directly or through a Studienkolleg. The page names no countries: look up your certificate in the database anabin.",
             "uz": "Attestatingiz Germaniya universitetiga yo'l ochadi, to'g'ridan-to'g'ri yoki Studienkolleg orqali. Sahifada davlatlar yozilmagan: attestatingizni anabin bazasidan qidiring.",
             "ru": "Ваш аттестат открывает путь в вуз Германии, прямо или через Studienkolleg. Страны на странице не названы: найдите свой аттестат в базе anabin."
           }
@@ -560,9 +564,9 @@
           "source": "isz-ksk",
           "quote": "starting with absolute beginners' courses for students with no knowledge of German (CEFR A1) up to DSH preparation courses for advanced learners (CEFR C1). If you apply successfully, you will first take a placement test. This test determines the course level you will be starting at",
           "note": {
-            "en": "The test comes after admission and only decides which level you join; there are courses for people with no German at all.",
-            "uz": "Test qabuldan keyin bo'ladi va faqat qaysi darajadan boshlashingizni belgilaydi; nemis tilini umuman bilmaydiganlar uchun ham kurs bor.",
-            "ru": "Тест проходит после зачисления и лишь определяет ваш уровень; есть курсы и для тех, кто совсем не знает немецкого."
+            "en": "In Heidelberg, about a week before lessons begin: the placement test. It comes after admission and only decides which level you join; there are courses for people with no German at all.",
+            "uz": "Heidelbergda, darslardan taxminan bir hafta oldin: daraja testi. U qabuldan keyin bo'ladi va faqat qaysi darajadan boshlashingizni belgilaydi; nemis tilini umuman bilmaydiganlar uchun ham kurs bor.",
+            "ru": "В Гейдельберге, примерно за неделю до занятий: тест на уровень. Он проходит после зачисления и лишь определяет вашу группу; есть курсы и для тех, кто совсем не знает немецкого."
           }
         }
       ],
@@ -617,7 +621,7 @@
           }
         },
         {
-          "type": "other",
+          "type": "school_diploma",
           "source": "isz-ksk",
           "said": false,
           "note": {
@@ -657,6 +661,7 @@
           "term": "2027-04",
           "opens": "2026-11-15",
           "closes": "2027-01-15",
+          "docs_by": "2027-01-15",
           "source": "isz-biomed",
           "quote": "You can apply from November 15 to January 15 (deadline for receipt of applications) for the next summer semester.",
           "note": {
@@ -678,7 +683,7 @@
           "source": "isz-biomed",
           "quote": "You have a direct university entrance qualification for the intended degree programme at Heidelberg University.",
           "note": {
-            "en": "Your school certificate gives direct entry to this subject at a German university, without a Studienkolleg. The page names no countries: look up your certificate in the database anabin.",
+            "en": "Your school certificate gives direct entry to this subject in Germany, without a Studienkolleg. The page names no countries: look up your certificate in the database anabin.",
             "uz": "Attestatingiz shu yo'nalishga Studienkollegsiz, to'g'ridan-to'g'ri kirish huquqini beradi. Sahifada davlatlar yozilmagan: attestatingizni anabin bazasidan qidiring.",
             "ru": "Ваш аттестат даёт прямой доступ к этому направлению в вузе Германии, без Studienkolleg. Страны на странице не названы: найдите свой аттестат в базе anabin."
           }
@@ -695,6 +700,45 @@
             "en": "An equal certificate counts too; the page leads to the list of the university.",
             "uz": "Teng sertifikat ham qabul qilinadi; sahifa universitet ro'yxatiga olib boradi.",
             "ru": "Подходит и равный сертификат; страница ведёт к списку вуза."
+          }
+        },
+        {
+          "kind": "certificate",
+          "test": "testdaf",
+          "min_total": 4,
+          "sections": {
+            "listening": 4,
+            "reading": 4,
+            "writing": 4,
+            "speaking": 4
+          },
+          "source": "lang-req",
+          "quote": "the following examinations/certificates will be accepted: … Test Deutsch als Fremdsprache (Test German as a Foreign Language), TestDaF, if all test components were passed with minimum the result TDN 4"
+        },
+        {
+          "kind": "certificate",
+          "test": "cefr_de",
+          "min_total": 5,
+          "only": true,
+          "source": "lang-req",
+          "quote": "the following examinations/certificates will be accepted: … Deutsches Sprachdiplom der Kultusministerkonferenz (German Language Diploma of the Conference of German Ministers of Education and Cultural Affairs), Level 2 … telc Deutsch C1 Hochschule certificate",
+          "note": {
+            "en": "Only telc Deutsch C1 Hochschule or DSD II. Goethe C1 is not on the list.",
+            "uz": "Faqat telc Deutsch C1 Hochschule yoki DSD II. Goethe C1 ro'yxatda yo'q.",
+            "ru": "Только telc Deutsch C1 Hochschule или DSD II. Goethe C1 в списке нет."
+          }
+        },
+        {
+          "kind": "certificate",
+          "test": "cefr_de",
+          "min_total": 6,
+          "only": true,
+          "source": "lang-req",
+          "quote": "the following examinations/certificates will be accepted: … Goethe-Zertifikat C2 … Österreichisches Sprachdiplom ÖSD C2",
+          "note": {
+            "en": "Only the Goethe-Zertifikat C2 or the ÖSD C2.",
+            "uz": "Faqat Goethe-Zertifikat C2 yoki ÖSD C2.",
+            "ru": "Только Goethe-Zertifikat C2 или ÖSD C2."
           }
         }
       ],
@@ -744,7 +788,7 @@
           }
         },
         {
-          "type": "other",
+          "type": "school_diploma",
           "source": "isz-biomed",
           "said": false,
           "note": {
@@ -784,6 +828,7 @@
           "term": "2027-04",
           "opens": "2026-11-15",
           "closes": "2027-01-15",
+          "docs_by": "2027-01-15",
           "source": "isz-geistwiss",
           "quote": "For the summer semester: 15 November till 15 January (mail receipt deadline)",
           "note": {
@@ -796,6 +841,7 @@
           "term": "2027-10",
           "opens": "2027-05-15",
           "closes": "2027-07-15",
+          "docs_by": "2027-07-15",
           "source": "isz-geistwiss",
           "quote": "For the winter semester: 15 May till 15 July (mail receipt deadline)",
           "note": {
@@ -817,7 +863,7 @@
           "source": "isz-geistwiss",
           "quote": "You are in possession of a direct university entrance qualification (\"direkte Hochschulzugangsberechtigung/HZB\") for the intended degree programme at Heidelberg University.",
           "note": {
-            "en": "Your school certificate gives direct entry to this subject at a German university, without a Studienkolleg. The page names no countries: look up your certificate in the database anabin.",
+            "en": "Your school certificate gives direct entry to this subject in Germany, without a Studienkolleg. The page names no countries: look up your certificate in the database anabin.",
             "uz": "Attestatingiz shu yo'nalishga Studienkollegsiz, to'g'ridan-to'g'ri kirish huquqini beradi. Sahifada davlatlar yozilmagan: attestatingizni anabin bazasidan qidiring.",
             "ru": "Ваш аттестат даёт прямой доступ к этому направлению в вузе Германии, без Studienkolleg. Страны на странице не названы: найдите свой аттестат в базе anabin."
           }
@@ -890,7 +936,7 @@
           }
         },
         {
-          "type": "other",
+          "type": "school_diploma",
           "source": "isz-geistwiss",
           "said": false,
           "note": {
@@ -967,9 +1013,20 @@
           "source": "req",
           "quote": "If a foreign academic qualification is considered to be only partially comparable to the German university entrance requirements (usually Abitur), in accordance with the evaluation framework of the ZAB, it is possible to apply for participation in an assessment test (Feststellungsprüfung) in the University's preparatory course (Studienkolleg).",
           "note": {
-            "en": "Your school certificate gives direct entry to a German university, or you have passed the final exam of a Studienkolleg. If it is only partly comparable, the Studienkolleg comes first.",
-            "uz": "Attestatingiz Germaniya universitetiga to'g'ridan-to'g'ri kirish huquqini beradi yoki Studienkolleg yakuniy imtihonini topshirgansiz. Qisman mos kelsa, avval Studienkolleg o'qiladi.",
+            "en": "Your certificate gives direct entry in Germany, or you passed the final exam of a Studienkolleg. If it is only partly comparable, the Studienkolleg comes first.",
+            "uz": "Attestatingiz Germaniyada to'g'ridan-to'g'ri qabulga yetadi yoki Studienkolleg imtihonidan o'tgansiz. Qisman mos kelsa, avval Studienkolleg o'qiladi.",
             "ru": "Ваш аттестат даёт прямой доступ в вуз Германии, или вы сдали выпускной экзамен Studienkolleg. Если он сопоставим лишь частично, сначала идёт Studienkolleg."
+          }
+        },
+        {
+          "kind": "other",
+          "term": "2027-04",
+          "source": "dl-ug",
+          "said": false,
+          "note": {
+            "en": "The subject you choose begins in April too. Not every subject does; this page gives no list, look at the page of the subject.",
+            "uz": "Tanlagan yo'nalishingiz aprelda ham boshlanadi. Hammasi emas; bu sahifada ro'yxat yo'q, yo'nalish sahifasiga qarang.",
+            "ru": "Выбранное направление начинается и в апреле. Так не у всех; списка на этой странице нет, смотрите страницу направления."
           }
         }
       ],
@@ -982,9 +1039,9 @@
           "source": "lang-req",
           "quote": "the following examinations/certificates will be accepted: … Deutsche Sprachprüfung für den Hochschulzugang (German language test for the admission to universities (DSH)), Level 2",
           "note": {
-            "en": "The university holds the DSH itself at the end of March and September for admitted applicants (100 euros). Also accepted: Goethe-Zertifikat C2 and telc Deutsch C1 Hochschule. Some subjects want the certificate already with the application.",
-            "uz": "Universitet DSH imtihonini qabul qilinganlar uchun mart va sentabr oxirida o'zi o'tkazadi (100 yevro). Goethe-Zertifikat C2 va telc Deutsch C1 Hochschule ham qabul qilinadi. Ayrim yo'nalishlar sertifikatni ariza bilan birga so'raydi.",
-            "ru": "Вуз сам проводит DSH в конце марта и сентября для принятых (100 евро). Принимаются также Goethe-Zertifikat C2 и telc Deutsch C1 Hochschule. Некоторые направления требуют сертификат уже при подаче."
+            "en": "The university holds the DSH itself at the end of March and September for admitted applicants (100 euros). Some subjects want the certificate already with the application.",
+            "uz": "Universitet DSH imtihonini qabul qilinganlar uchun mart va sentabr oxirida o'zi o'tkazadi (100 yevro). Ayrim yo'nalishlar sertifikatni ariza bilan birga so'raydi.",
+            "ru": "Вуз сам проводит DSH в конце марта и сентября для принятых (100 евро). Некоторые направления требуют сертификат уже при подаче."
           }
         },
         {
@@ -1000,6 +1057,34 @@
           "to_start": true,
           "source": "lang-req",
           "quote": "TestDaF, if all test components were passed with minimum the result TDN 4"
+        },
+        {
+          "kind": "certificate",
+          "test": "cefr_de",
+          "min_total": 5,
+          "to_start": true,
+          "only": true,
+          "source": "lang-req",
+          "quote": "the following examinations/certificates will be accepted: … Deutsches Sprachdiplom der Kultusministerkonferenz (German Language Diploma of the Conference of German Ministers of Education and Cultural Affairs), Level 2 … telc Deutsch C1 Hochschule certificate",
+          "note": {
+            "en": "Only telc Deutsch C1 Hochschule or DSD II. Goethe C1 is not on the list.",
+            "uz": "Faqat telc Deutsch C1 Hochschule yoki DSD II. Goethe C1 ro'yxatda yo'q.",
+            "ru": "Только telc Deutsch C1 Hochschule или DSD II. Goethe C1 в списке нет."
+          }
+        },
+        {
+          "kind": "certificate",
+          "test": "cefr_de",
+          "min_total": 6,
+          "to_start": true,
+          "only": true,
+          "source": "lang-req",
+          "quote": "the following examinations/certificates will be accepted: … Goethe-Zertifikat C2 … Österreichisches Sprachdiplom ÖSD C2",
+          "note": {
+            "en": "Only the Goethe-Zertifikat C2 or the ÖSD C2.",
+            "uz": "Faqat Goethe-Zertifikat C2 yoki ÖSD C2.",
+            "ru": "Только Goethe-Zertifikat C2 или ÖSD C2."
+          }
         }
       ],
       "tuition_fees": [
@@ -1066,7 +1151,7 @@
       ],
       "required_documents": [
         {
-          "type": "other",
+          "type": "school_diploma",
           "source": "f-1",
           "said": false,
           "note": {
@@ -1142,8 +1227,8 @@
           "source": "req",
           "quote": "If a foreign academic qualification is considered to be only partially comparable to the German university entrance requirements (usually Abitur), in accordance with the evaluation framework of the ZAB, it is possible to apply for participation in an assessment test (Feststellungsprüfung) in the University's preparatory course (Studienkolleg).",
           "note": {
-            "en": "Your school certificate gives direct entry to a German university, or you have passed the final exam of a Studienkolleg. If it is only partly comparable, the Studienkolleg comes first.",
-            "uz": "Attestatingiz Germaniya universitetiga to'g'ridan-to'g'ri kirish huquqini beradi yoki Studienkolleg yakuniy imtihonini topshirgansiz. Qisman mos kelsa, avval Studienkolleg o'qiladi.",
+            "en": "Your certificate gives direct entry in Germany, or you passed the final exam of a Studienkolleg. If it is only partly comparable, the Studienkolleg comes first.",
+            "uz": "Attestatingiz Germaniyada to'g'ridan-to'g'ri qabulga yetadi yoki Studienkolleg imtihonidan o'tgansiz. Qisman mos kelsa, avval Studienkolleg o'qiladi.",
             "ru": "Ваш аттестат даёт прямой доступ в вуз Германии, или вы сдали выпускной экзамен Studienkolleg. Если он сопоставим лишь частично, сначала идёт Studienkolleg."
           }
         },
@@ -1156,6 +1241,17 @@
             "uz": "Joylarning atigi 8–10 foizi xorijiy talabalarga beriladi; talabgor ko'p bo'lsa, universitet tanlab oladi.",
             "ru": "Иностранцам отводят лишь 8–10% мест; если желающих больше, вуз проводит отбор."
           }
+        },
+        {
+          "kind": "other",
+          "term": "2027-04",
+          "source": "dl-ug",
+          "said": false,
+          "note": {
+            "en": "The subject you choose begins in April too. Not every subject does; this page gives no list, look at the page of the subject.",
+            "uz": "Tanlagan yo'nalishingiz aprelda ham boshlanadi. Hammasi emas; bu sahifada ro'yxat yo'q, yo'nalish sahifasiga qarang.",
+            "ru": "Выбранное направление начинается и в апреле. Так не у всех; списка на этой странице нет, смотрите страницу направления."
+          }
         }
       ],
       "language_routes": [
@@ -1167,9 +1263,9 @@
           "source": "lang-req",
           "quote": "the following examinations/certificates will be accepted: … Deutsche Sprachprüfung für den Hochschulzugang (German language test for the admission to universities (DSH)), Level 2",
           "note": {
-            "en": "The university holds the DSH itself at the end of March and September for admitted applicants (100 euros). Also accepted: Goethe-Zertifikat C2 and telc Deutsch C1 Hochschule. Some subjects want the certificate already with the application. Psychology, physiotherapy and law ask for DSH-3.",
-            "uz": "Universitet DSH imtihonini qabul qilinganlar uchun mart va sentabr oxirida o'zi o'tkazadi (100 yevro). Goethe-Zertifikat C2 va telc Deutsch C1 Hochschule ham qabul qilinadi. Ayrim yo'nalishlar sertifikatni ariza bilan birga so'raydi. Psixologiya, fizioterapiya va huquq DSH-3 ni talab qiladi.",
-            "ru": "Вуз сам проводит DSH в конце марта и сентября для принятых (100 евро). Принимаются также Goethe-Zertifikat C2 и telc Deutsch C1 Hochschule. Некоторые направления требуют сертификат уже при подаче. Для психологии, физиотерапии и права нужен DSH-3."
+            "en": "The university holds the DSH itself at the end of March and September for admitted applicants (100 euros). Some subjects want the certificate already with the application. Psychology, physiotherapy and law ask for DSH-3.",
+            "uz": "Universitet DSH imtihonini qabul qilinganlar uchun mart va sentabr oxirida o'zi o'tkazadi (100 yevro). Ayrim yo'nalishlar sertifikatni ariza bilan birga so'raydi. Psixologiya, fizioterapiya va huquq DSH-3 ni talab qiladi.",
+            "ru": "Вуз сам проводит DSH в конце марта и сентября для принятых (100 евро). Некоторые направления требуют сертификат уже при подаче. Для психологии, физиотерапии и права нужен DSH-3."
           }
         },
         {
@@ -1189,6 +1285,34 @@
             "en": "Not enough for psychology, physiotherapy and law: they ask for DSH-3 or an equal level.",
             "uz": "Psixologiya, fizioterapiya va huquq uchun yetmaydi: ular DSH-3 yoki teng darajani so'raydi.",
             "ru": "Мало для психологии, физиотерапии и права: там нужен DSH-3 или равный уровень."
+          }
+        },
+        {
+          "kind": "certificate",
+          "test": "cefr_de",
+          "min_total": 5,
+          "to_start": true,
+          "only": true,
+          "source": "lang-req",
+          "quote": "the following examinations/certificates will be accepted: … Deutsches Sprachdiplom der Kultusministerkonferenz (German Language Diploma of the Conference of German Ministers of Education and Cultural Affairs), Level 2 … telc Deutsch C1 Hochschule certificate",
+          "note": {
+            "en": "Only telc Deutsch C1 Hochschule or DSD II. Goethe C1 is not on the list. Psychology, physiotherapy and law ask for DSH-3 or an equal level.",
+            "uz": "Faqat telc Deutsch C1 Hochschule yoki DSD II. Goethe C1 ro'yxatda yo'q. Psixologiya, fizioterapiya va huquq DSH-3 yoki teng darajani so'raydi.",
+            "ru": "Только telc Deutsch C1 Hochschule или DSD II. Goethe C1 в списке нет. Для психологии, физиотерапии и права нужен DSH-3 или равный уровень."
+          }
+        },
+        {
+          "kind": "certificate",
+          "test": "cefr_de",
+          "min_total": 6,
+          "to_start": true,
+          "only": true,
+          "source": "lang-req",
+          "quote": "the following examinations/certificates will be accepted: … Goethe-Zertifikat C2 … Österreichisches Sprachdiplom ÖSD C2",
+          "note": {
+            "en": "Only the Goethe-Zertifikat C2 or the ÖSD C2. Psychology, physiotherapy and law ask for DSH-3 or an equal level.",
+            "uz": "Faqat Goethe-Zertifikat C2 yoki ÖSD C2. Psixologiya, fizioterapiya va huquq DSH-3 yoki teng darajani so'raydi.",
+            "ru": "Только Goethe-Zertifikat C2 или ÖSD C2. Для психологии, физиотерапии и права нужен DSH-3 или равный уровень."
           }
         }
       ],
@@ -1256,7 +1380,7 @@
       ],
       "required_documents": [
         {
-          "type": "other",
+          "type": "school_diploma",
           "source": "int-neu",
           "said": false,
           "note": {
@@ -1321,8 +1445,8 @@
           "source": "req",
           "quote": "If a foreign academic qualification is considered to be only partially comparable to the German university entrance requirements (usually Abitur), in accordance with the evaluation framework of the ZAB, it is possible to apply for participation in an assessment test (Feststellungsprüfung) in the University's preparatory course (Studienkolleg).",
           "note": {
-            "en": "Your school certificate gives direct entry to a German university, or you have passed the final exam of a Studienkolleg. If it is only partly comparable, the Studienkolleg comes first.",
-            "uz": "Attestatingiz Germaniya universitetiga to'g'ridan-to'g'ri kirish huquqini beradi yoki Studienkolleg yakuniy imtihonini topshirgansiz. Qisman mos kelsa, avval Studienkolleg o'qiladi.",
+            "en": "Your certificate gives direct entry in Germany, or you passed the final exam of a Studienkolleg. If it is only partly comparable, the Studienkolleg comes first.",
+            "uz": "Attestatingiz Germaniyada to'g'ridan-to'g'ri qabulga yetadi yoki Studienkolleg imtihonidan o'tgansiz. Qisman mos kelsa, avval Studienkolleg o'qiladi.",
             "ru": "Ваш аттестат даёт прямой доступ в вуз Германии, или вы сдали выпускной экзамен Studienkolleg. Если он сопоставим лишь частично, сначала идёт Studienkolleg."
           }
         },
@@ -1377,6 +1501,7 @@
           "kind": "certificate",
           "test": "cefr_de",
           "min_total": 6,
+          "only": true,
           "source": "lang-med",
           "quote": "Nachweis des Goethe-Zertifikats C 2: Großes Deutsches Sprachdiplom des Goetheinstituts (ab 01.01.2012), sofern in zwei der vier Teilprüfungen mindestens 82 Punkte erreicht wurden. [English: Goethe-Zertifikat C2, if at least 82 points were reached in two of the four parts.]",
           "note": {
@@ -1450,7 +1575,7 @@
       ],
       "required_documents": [
         {
-          "type": "other",
+          "type": "school_diploma",
           "source": "nat-0",
           "said": false,
           "note": {
@@ -1513,8 +1638,8 @@
           "source": "req",
           "quote": "If a foreign academic qualification is considered to be only partially comparable to the German university entrance requirements (usually Abitur), in accordance with the evaluation framework of the ZAB, it is possible to apply for participation in an assessment test (Feststellungsprüfung) in the University's preparatory course (Studienkolleg).",
           "note": {
-            "en": "Your school certificate gives direct entry to a German university, or you have passed the final exam of a Studienkolleg. If it is only partly comparable, the Studienkolleg comes first.",
-            "uz": "Attestatingiz Germaniya universitetiga to'g'ridan-to'g'ri kirish huquqini beradi yoki Studienkolleg yakuniy imtihonini topshirgansiz. Qisman mos kelsa, avval Studienkolleg o'qiladi.",
+            "en": "Your certificate gives direct entry in Germany, or you passed the final exam of a Studienkolleg. If it is only partly comparable, the Studienkolleg comes first.",
+            "uz": "Attestatingiz Germaniyada to'g'ridan-to'g'ri qabulga yetadi yoki Studienkolleg imtihonidan o'tgansiz. Qisman mos kelsa, avval Studienkolleg o'qiladi.",
             "ru": "Ваш аттестат даёт прямой доступ в вуз Германии, или вы сдали выпускной экзамен Studienkolleg. Если он сопоставим лишь частично, сначала идёт Studienkolleg."
           }
         }
@@ -1528,9 +1653,9 @@
           "source": "lang-req",
           "quote": "the following examinations/certificates will be accepted: … Deutsche Sprachprüfung für den Hochschulzugang (German language test for the admission to universities (DSH)), Level 2",
           "note": {
-            "en": "The university holds the DSH itself at the end of March and September for admitted applicants (100 euros). Also accepted: Goethe-Zertifikat C2 and telc Deutsch C1 Hochschule. Some subjects want the certificate already with the application.",
-            "uz": "Universitet DSH imtihonini qabul qilinganlar uchun mart va sentabr oxirida o'zi o'tkazadi (100 yevro). Goethe-Zertifikat C2 va telc Deutsch C1 Hochschule ham qabul qilinadi. Ayrim yo'nalishlar sertifikatni ariza bilan birga so'raydi.",
-            "ru": "Вуз сам проводит DSH в конце марта и сентября для принятых (100 евро). Принимаются также Goethe-Zertifikat C2 и telc Deutsch C1 Hochschule. Некоторые направления требуют сертификат уже при подаче."
+            "en": "The university holds the DSH itself at the end of March and September for admitted applicants (100 euros). Some subjects want the certificate already with the application.",
+            "uz": "Universitet DSH imtihonini qabul qilinganlar uchun mart va sentabr oxirida o'zi o'tkazadi (100 yevro). Ayrim yo'nalishlar sertifikatni ariza bilan birga so'raydi.",
+            "ru": "Вуз сам проводит DSH в конце марта и сентября для принятых (100 евро). Некоторые направления требуют сертификат уже при подаче."
           }
         },
         {
@@ -1546,6 +1671,34 @@
           "to_start": true,
           "source": "lang-req",
           "quote": "TestDaF, if all test components were passed with minimum the result TDN 4"
+        },
+        {
+          "kind": "certificate",
+          "test": "cefr_de",
+          "min_total": 5,
+          "to_start": true,
+          "only": true,
+          "source": "lang-req",
+          "quote": "the following examinations/certificates will be accepted: … Deutsches Sprachdiplom der Kultusministerkonferenz (German Language Diploma of the Conference of German Ministers of Education and Cultural Affairs), Level 2 … telc Deutsch C1 Hochschule certificate",
+          "note": {
+            "en": "Only telc Deutsch C1 Hochschule or DSD II. Goethe C1 is not on the list.",
+            "uz": "Faqat telc Deutsch C1 Hochschule yoki DSD II. Goethe C1 ro'yxatda yo'q.",
+            "ru": "Только telc Deutsch C1 Hochschule или DSD II. Goethe C1 в списке нет."
+          }
+        },
+        {
+          "kind": "certificate",
+          "test": "cefr_de",
+          "min_total": 6,
+          "to_start": true,
+          "only": true,
+          "source": "lang-req",
+          "quote": "the following examinations/certificates will be accepted: … Goethe-Zertifikat C2 … Österreichisches Sprachdiplom ÖSD C2",
+          "note": {
+            "en": "Only the Goethe-Zertifikat C2 or the ÖSD C2.",
+            "uz": "Faqat Goethe-Zertifikat C2 yoki ÖSD C2.",
+            "ru": "Только Goethe-Zertifikat C2 или ÖSD C2."
+          }
         }
       ],
       "tuition_fees": [
@@ -1612,7 +1765,7 @@
       ],
       "required_documents": [
         {
-          "type": "other",
+          "type": "school_diploma",
           "source": "f-1",
           "said": false,
           "note": {
@@ -1687,13 +1840,12 @@
         },
         {
           "kind": "other",
-          "mandatory": false,
           "source": "start-ma",
           "quote": "Restrictions might require for example, that students have successfully completed an undergraduate degree programme and achieved an above-average grade.",
           "note": {
-            "en": "Lowest grade and subjects of the first degree: each programme sets them in its admission regulations; an above-average grade is usual.",
-            "uz": "Birinchi diplomning eng past bahosi va fanlari: har bir dastur o'z qabul nizomida belgilaydi; odatda o'rtachadan yuqori baho kerak.",
-            "ru": "Низшая оценка и предметы первого диплома: их устанавливает каждая программа в правилах приёма; обычно нужна оценка выше средней."
+            "en": "You meet the lowest grade and the subjects that your programme sets in its admission regulations. An above-average grade is usual.",
+            "uz": "Dasturingiz qabul qoidalarida belgilangan eng past baho va fanlar talabiga javob berasiz. Odatda o'rtachadan yuqori baho so'raladi.",
+            "ru": "У вас есть нижний балл и предметы, которые программа указала в своих правилах приёма. Обычно нужен балл выше среднего."
           }
         }
       ],
@@ -1773,7 +1925,7 @@
       ],
       "required_documents": [
         {
-          "type": "other",
+          "type": "uni_diploma",
           "source": "start-ma",
           "said": false,
           "note": {
@@ -1833,13 +1985,12 @@
         },
         {
           "kind": "other",
-          "mandatory": false,
           "source": "start-ma",
           "quote": "Restrictions might require for example, that students have successfully completed an undergraduate degree programme and achieved an above-average grade.",
           "note": {
-            "en": "Lowest grade and subjects of the first degree: each programme sets them in its admission regulations; an above-average grade is usual.",
-            "uz": "Birinchi diplomning eng past bahosi va fanlari: har bir dastur o'z qabul nizomida belgilaydi; odatda o'rtachadan yuqori baho kerak.",
-            "ru": "Низшая оценка и предметы первого диплома: их устанавливает каждая программа в правилах приёма; обычно нужна оценка выше средней."
+            "en": "You meet the lowest grade and the subjects that your programme sets in its admission regulations. An above-average grade is usual.",
+            "uz": "Dasturingiz qabul qoidalarida belgilangan eng past baho va fanlar talabiga javob berasiz. Odatda o'rtachadan yuqori baho so'raladi.",
+            "ru": "У вас есть нижний балл и предметы, которые программа указала в своих правилах приёма. Обычно нужен балл выше среднего."
           }
         }
       ],
@@ -1919,7 +2070,7 @@
       ],
       "required_documents": [
         {
-          "type": "other",
+          "type": "uni_diploma",
           "source": "start-ma",
           "said": false,
           "note": {
@@ -1987,13 +2138,12 @@
         },
         {
           "kind": "other",
-          "mandatory": false,
           "source": "start-ma",
           "quote": "Restrictions might require for example, that students have successfully completed an undergraduate degree programme and achieved an above-average grade.",
           "note": {
-            "en": "Lowest grade and subjects of the first degree: each programme sets them in its admission regulations; an above-average grade is usual.",
-            "uz": "Birinchi diplomning eng past bahosi va fanlari: har bir dastur o'z qabul nizomida belgilaydi; odatda o'rtachadan yuqori baho kerak.",
-            "ru": "Низшая оценка и предметы первого диплома: их устанавливает каждая программа в правилах приёма; обычно нужна оценка выше средней."
+            "en": "You meet the lowest grade and the subjects that your programme sets in its admission regulations. An above-average grade is usual.",
+            "uz": "Dasturingiz qabul qoidalarida belgilangan eng past baho va fanlar talabiga javob berasiz. Odatda o'rtachadan yuqori baho so'raladi.",
+            "ru": "У вас есть нижний балл и предметы, которые программа указала в своих правилах приёма. Обычно нужен балл выше среднего."
           }
         },
         {
@@ -2078,7 +2228,7 @@
       ],
       "required_documents": [
         {
-          "type": "other",
+          "type": "uni_diploma",
           "source": "start-ma",
           "said": false,
           "note": {
@@ -2136,13 +2286,12 @@
         },
         {
           "kind": "other",
-          "mandatory": false,
           "source": "start-ma",
           "quote": "Restrictions might require for example, that students have successfully completed an undergraduate degree programme and achieved an above-average grade.",
           "note": {
-            "en": "Lowest grade and subjects of the first degree: each programme sets them in its admission regulations; an above-average grade is usual.",
-            "uz": "Birinchi diplomning eng past bahosi va fanlari: har bir dastur o'z qabul nizomida belgilaydi; odatda o'rtachadan yuqori baho kerak.",
-            "ru": "Низшая оценка и предметы первого диплома: их устанавливает каждая программа в правилах приёма; обычно нужна оценка выше средней."
+            "en": "You meet the lowest grade and the subjects that your programme sets in its admission regulations. An above-average grade is usual.",
+            "uz": "Dasturingiz qabul qoidalarida belgilangan eng past baho va fanlar talabiga javob berasiz. Odatda o'rtachadan yuqori baho so'raladi.",
+            "ru": "У вас есть нижний балл и предметы, которые программа указала в своих правилах приёма. Обычно нужен балл выше среднего."
           }
         }
       ],
@@ -2222,7 +2371,7 @@
       ],
       "required_documents": [
         {
-          "type": "other",
+          "type": "uni_diploma",
           "source": "start-ma",
           "said": false,
           "note": {
@@ -2352,7 +2501,7 @@
       ],
       "required_documents": [
         {
-          "type": "other",
+          "type": "uni_diploma",
           "source": "start-ma",
           "said": false,
           "note": {
@@ -2430,9 +2579,9 @@
           "source": "docoral-enrol",
           "quote": "You need to have completed a university degree and have been accepted as a doctoral candidate by a faculty at Heidelberg University.",
           "note": {
-            "en": "A faculty in Heidelberg has accepted you as a doctoral candidate, or you are ready to look for a supervisor first.",
-            "uz": "Heidelbergdagi fakultet sizni doktorant sifatida qabul qilgan yoki avval ilmiy rahbar izlashga tayyorsiz.",
-            "ru": "Факультет в Гейдельберге принял вас докторантом, или вы готовы сначала искать руководителя."
+            "en": "A faculty in Heidelberg has accepted you as a doctoral candidate. If none has yet, look for a supervisor there first.",
+            "uz": "Heidelbergdagi fakultet sizni doktorant sifatida qabul qilgan. Hali qabul qilmagan bo'lsa, avval u yerdan ilmiy rahbar izlang.",
+            "ru": "Факультет в Гейдельберге принял вас докторантом. Если ещё нет, сначала найдите там научного руководителя."
           }
         }
       ],

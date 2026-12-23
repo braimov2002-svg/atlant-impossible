@@ -56,20 +56,20 @@ const seenNote = (x: Stored) => (x.state === 'draft' ? {} : note(x.row));
 function requirement(x: Stored, proof: Proof): Requirement {
   const r = x.row;
   const kind = r.kind as RequirementKind;
-  const { need, rule, expected, on, min, max, parents, amount, currency, years, test } = r as Record<string, never>;
+  const { need, rule, expected, on, min, max, parents, amount, currency, years, test, foundation, issued_from, group, form, place } = r as Record<string, never>;
   const values: { [K in RequirementKind]: object } = {
-    education: drop({ need, rule }), grade: { on: on ?? {} }, years: { min }, foreign: drop({ parents }), funds: { amount, currency }, age: drop({ min, max }), gap: { max }, work: { years }, exam: { test, min },
-    ordinary: {}, interview: {}, contest: {}, women: {}, other: {},
+    education: drop({ need, rule }), grade: { on: on ?? {} }, years: drop({ min, foundation }), foreign: drop({ parents }), funds: { amount, currency }, age: drop({ min, max }), gap: { max }, work: { years }, exam: drop({ test, min, issued_from }),
+    ordinary: {}, interview: drop({ form, place }), contest: {}, women: {}, other: {},
   };
   const value = kind === 'education' && typeof expected === 'boolean' ? { ...values.education, expected } : values[kind];
-  return { kind, value: isTold(x) ? value : null, proof, ...term(r), ...seenNote(x), ...(x.state !== 'draft' && r.mandatory === false ? { soft: true } : {}) } as Requirement;
+  return { kind, value: isTold(x) ? value : null, proof, ...term(r), ...seenNote(x), ...(x.state !== 'draft' && r.mandatory === false ? { soft: true } : {}), ...(x.state !== 'draft' && group ? { group } : {}) } as Requirement;
 }
 function route(x: Stored, proof: Proof): Route {
   const r = x.row;
   if (!isTold(x)) return { kind: 'any', proof, ...term(r), ...seenNote(x) };
   return drop({
     kind: r.kind as Route['kind'], test: r.test as TestKey, min: (r.min_total ?? undefined) as number | undefined, sections: (r.sections ?? undefined) as Partial<Record<Section, number>> | undefined,
-    to_start: (r.to_start || undefined) as true | undefined, lang: r.language as TeachLang, course: r.course as string, place: r.place as Route['place'], proof, ...term(r), ...note(r),
+    to_start: (r.to_start || undefined) as true | undefined, issued_from: r.issued_from as string, max_months: r.max_months as number, only: (r.only || undefined) as true | undefined, lang: r.language as TeachLang, course: r.course as string, place: r.place as Route['place'], proof, ...term(r), ...note(r),
   });
 }
 const fee = (x: Stored, proof: Proof): Fee => {
@@ -84,7 +84,7 @@ const intake = (x: Stored, proof: Proof): Intake => {
   const r: FactRow = isTold(x) ? x.row : { term: x.row.term, note: x.row.note };
   return {
     term: r.term as string, open: day(r.opens), close: day(r.closes), docs_by: day(r.docs_by), result: day(r.result_on), start: day(r.starts_on),
-    ...(r.rolling ? { rolling: true } : {}), ...(r.soft ? { soft: true } : {}), sure: x.state === 'confirmed', proof, ...note(r),
+    ...(r.rolling ? { rolling: true } : {}), ...(r.soft ? { soft: true } : {}), ...(r.postmark ? { postmark: true } : {}), sure: x.state === 'confirmed', proof, ...note(r),
   };
 };
 const grant = (x: Stored, proof: Proof): Grant => ({ name: x.row.name as unknown as Text3, covers: (x.row.covers ?? '') as Grant['covers'], proof, ...term(x.row), ...note(x.row) });
@@ -96,6 +96,16 @@ const doc = (x: Stored, proof: Proof): DocNeed => {
     later: (r.later || undefined) as boolean | undefined, direct: (r.direct || undefined) as true | undefined, proof, ...term(r), ...note(r),
   }) as DocNeed;
 };
+
+/** A moderator has looked for what is needed here, and the page does not say it. */
+const isUnlisted = (x: Stored) => x.state !== 'draft' && !isTold(x) && x.row.required !== false && !x.row.later;
+const unlisted = (x: Stored, proof: Proof): DocNeed => ({ type: x.row.type as DocType, required: true, unlisted: true, proof, ...term(x.row), ...note(x.row) });
+/** What is not known of the papers stands apart from those that are listed: nobody can prepare it. `clear`: there may be some of it for everybody else. */
+function apart(t: Partial<Terms>, clear = false): Partial<Terms> & Pick<Program, 'unlisted'> {
+  if (!t.docs) return t;
+  const vague = t.docs.filter((d) => d.unlisted);
+  return { ...t, docs: t.docs.filter((d) => !d.unlisted), ...(vague.length || clear ? { unlisted: vague } : {}) };
+}
 
 /** Without the drafts that would only take the place of a row students see already. */
 const own = (list: Stored[]) => list.filter((x) => x.replaces_id === null);
@@ -115,21 +125,22 @@ function program(x: CatalogRecord['programs'][number], proof: (x: Stored) => Pro
       routes: [...routes.filter(isTold), ...drafts.slice(0, 1)].map((r) => route(r, proof(r))),
       fees: of('tuition_fees').map((r) => fee(r, proof(r))),
       grants: of('scholarships').filter(isTold).map((r) => grant(r, proof(r))),
-      docs: of('required_documents').filter(isTold).map((r) => doc(r, proof(r))),
+      docs: of('required_documents').filter((r) => isTold(r) || isUnlisted(r)).map((r) => (isTold(r) ? doc(r, proof(r)) : unlisted(r, proof(r)))),
     };
   };
-  const all = pick('');
+  const every = pick('');
   const special = [...new Set(Object.values(f).flat().map((r) => (r.row.citizenship ?? '') as Country).filter(Boolean))].sort();
   const only = Object.fromEntries(special.map((code) => {
     const theirs = pick(code);
-    return [code, Object.fromEntries((Object.keys(theirs) as (keyof Terms)[]).filter((k) => theirs[k].length).map((k) => [k, mergeRows(k, all[k] as never, theirs[k] as never)]))];
-  }).filter(([, v]) => Object.keys(v as object).length));
+    return [code, Object.fromEntries((Object.keys(theirs) as (keyof Terms)[]).filter((k) => theirs[k].length).map((k) => [k, mergeRows(k, every[k] as never, theirs[k] as never)]))];
+  }).filter(([, v]) => Object.keys(v as object).length).map(([code, v]) => [code, apart(v as Partial<Terms>, true)]));
+  const all = apart(every) as Terms;
 
   const r = x.row;
   // "Nothing is missing here" cannot be said while anything still waits for a moderator.
   const waiting = [...own(f.admission_requirements), ...own(f.language_routes), ...own(f.required_documents)].some((y) => y.state === 'draft');
   const checked = waiting ? { ...proof(x), state: 'unknown' as const, at: '' } : proof(x);
-  const asked = all.needs.find((n) => n.kind === 'interview' && n.value);
+  const asked = all.needs.find((n) => n.kind === 'interview' && n.value && n.value.form !== 'exam');
   const interview = asked ? (asked.soft ? 'maybe' : 'yes') : all.routes.some((y) => y.kind === 'interview') ? 'maybe' : checked.state === 'confirmed' ? 'no' : '';
   return {
     code: r.code as string, level: r.level as Level, name: r.name as unknown as Text3, teach: r.teach as TeachLang[], fields: r.fields as Field[], ...(r.majors ? { majors: r.majors as string[] } : {}),
@@ -155,7 +166,7 @@ export function compile(record: CatalogRecord): University {
 /**
  * The institution as the lists need it. Notes are the long part of it: in three languages, and once more for every
  * citizenship with terms of its own. They are read on its page. A note stays where it is itself what is asked for,
- * or where the rules look at whether there is one (judge.ts, a finished course).
+ * or where the answer of the person is kept by it (judge.ts: a finished course, some certificates only, a test on the spot).
  */
 export function briefOf(u: University): University {
   const bare = <T extends { note?: Text3 }>(list: T[], stays: (x: T) => boolean = () => false): T[] =>
@@ -164,10 +175,11 @@ export function briefOf(u: University): University {
       const { note: _, ...rest } = x;
       return rest as T;
     });
-  const terms = (t: Partial<Terms>): Partial<Terms> =>
+  const terms = (t: Partial<Terms> & Pick<Program, 'unlisted'>): Partial<Terms> =>
     Object.fromEntries(Object.entries({
-      intakes: t.intakes && bare(t.intakes), needs: t.needs && bare(t.needs, (x) => x.kind === 'other'), routes: t.routes && bare(t.routes, (x) => !!x.test && !!TESTS[x.test].course),
-      fees: t.fees && bare(t.fees), grants: t.grants && bare(t.grants), docs: t.docs && bare(t.docs),
+      intakes: t.intakes && bare(t.intakes), needs: t.needs && bare(t.needs, (x) => x.kind === 'other' || (x.kind === 'interview' && !x.soft && x.value?.place === 'onsite')),
+      routes: t.routes && bare(t.routes, (x) => (!!x.test && !!TESTS[x.test].course) || !!x.only || x.place === 'onsite'),
+      fees: t.fees && bare(t.fees), grants: t.grants && bare(t.grants), docs: t.docs && bare(t.docs), unlisted: t.unlisted && bare(t.unlisted),
     }).filter(([, v]) => v));
   return {
     ...u, about: null, accreditations: bare(u.accreditations), brief: true,

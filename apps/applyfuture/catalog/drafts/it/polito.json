@@ -164,6 +164,7 @@
         {
           "kind": "years",
           "min": 12,
+          "foundation": true,
           "note": {
             "en": "After 11 years of school you also need a finished first year at a university with all its exams passed, or a foundation year. A finished college course in a near subject counts too.",
             "uz": "11 yillik maktabdan keyin universitetning birinchi kursini hamma imtihonlari bilan tugatish yoki tayyorlov yili (Foundation Year) kerak. Yaqin soha bo'yicha tugatilgan kollej ham hisobga olinadi.",
@@ -431,6 +432,7 @@
         {
           "kind": "years",
           "min": 12,
+          "foundation": true,
           "note": {
             "en": "After 11 years of school you also need a finished first year at a university with all its exams passed, or a foundation year. A finished college course in a near subject counts too.",
             "uz": "11 yillik maktabdan keyin universitetning birinchi kursini hamma imtihonlari bilan tugatish yoki tayyorlov yili (Foundation Year) kerak. Yaqin soha bo'yicha tugatilgan kollej ham hisobga olinadi.",
@@ -735,9 +737,9 @@
         {
           "kind": "other",
           "note": {
-            "en": "Your bachelor's degree has to be in a field the programme accepts: engineering for most, for some also computer science, mathematics or physics. The table of the university lists them one by one. A GRE result is not required, but highly valued for computer, cybersecurity, data science and mechatronic engineering. Engineering and Management turns down some engineers, among them biomedical, chemical, materials, electrical, electronic and energy ones. For Energy and Nuclear Engineering ask whether Italian at B2 is needed too: the table is not clear.",
-            "uz": "Bakalavringiz yo'nalish qabul qiladigan sohada bo'lishi kerak: ko'pida muhandislik, ba'zilarida informatika, matematika yoki fizika ham. Universitet jadvalida har biri alohida yozilgan. GRE majburiy emas, lekin kompyuter, kiberxavfsizlik, data science va mexatronika muhandisligida yuqori baholanadi. Engineering and Management ba'zi muhandislarni olmaydi: biotibbiyot, kimyo, materiallar, elektr, elektronika va energetika. Energy and Nuclear Engineering uchun italyan tilidan B2 ham kerakligini so'rang: jadval aniq emas.",
-            "ru": "Ваш бакалавриат должен быть по направлению, которое программа принимает: чаще всего инженерия, на некоторых и информатика, математика или физика. В таблице вуза всё расписано по программам. GRE не обязателен, но высоко ценится на компьютерной инженерии, кибербезопасности, data science и мехатронике. Engineering and Management не берёт часть инженеров, в том числе биомедицинских, химиков, материаловедов, электриков, электронщиков и энергетиков. Для Energy and Nuclear Engineering спросите, нужен ли ещё итальянский B2: таблица неясна."
+            "en": "Your bachelor's degree is in a field that the programme you choose accepts. It is engineering for most, for some also computer science, mathematics or physics. The table of the university lists them one by one. A GRE result is not required, but highly valued for computer, cybersecurity, data science and mechatronic engineering. Engineering and Management turns down some engineers, among them biomedical, chemical, materials, electrical, electronic and energy ones. For Energy and Nuclear Engineering ask whether Italian at B2 is needed too: the table is not clear.",
+            "uz": "Bakalavringiz siz tanlagan yo'nalish qabul qiladigan sohada. Ko'pida muhandislik, ba'zilarida informatika, matematika yoki fizika ham. Universitet jadvalida har biri alohida yozilgan. GRE majburiy emas, lekin kompyuter, kiberxavfsizlik, data science va mexatronika muhandisligida yuqori baholanadi. Engineering and Management ba'zi muhandislarni olmaydi: biotibbiyot, kimyo, materiallar, elektr, elektronika va energetika. Energy and Nuclear Engineering uchun italyan tilidan B2 ham kerakligini so'rang: jadval aniq emas.",
+            "ru": "Ваш бакалавриат – в области, которую принимает выбранная вами программа. Чаще всего это инженерия, на некоторых и информатика, математика или физика. В таблице вуза всё расписано по программам. GRE не обязателен, но высоко ценится на компьютерной инженерии, кибербезопасности, data science и мехатронике. Engineering and Management не берёт часть инженеров, в том числе биомедицинских, химиков, материаловедов, электриков, электронщиков и энергетиков. Для Energy and Nuclear Engineering спросите, нужен ли ещё итальянский B2: таблица неясна."
           },
           "source": "reqlm",
           "quote": "AUTOMOTIVE ENGINEERING English English B2 Automotive Engineering … MECHATRONIC ENGINEERING English English B2 Any field of Engineering"
@@ -1004,9 +1006,9 @@
         {
           "kind": "other",
           "note": {
-            "en": "For the three architecture programmes the bachelor's degree has to be in architecture; planning also takes geography, civil and environmental engineering and near fields. A portfolio and the syllabus are both required.",
-            "uz": "Uchta arxitektura yo'nalishi uchun bakalavr arxitektura bo'yicha bo'lishi kerak; shaharsozlik geografiya, qurilish va atrof-muhit muhandisligi va yaqin sohalarni ham oladi. Portfolio va syllabus ikkalasi ham majburiy.",
-            "ru": "На три архитектурные программы нужен бакалавриат по архитектуре; планирование берёт и географию, строительную, экологическую инженерию и близкие направления. Портфолио и syllabus обязательны оба."
+            "en": "Your bachelor's degree is in a field that the programme you choose accepts. The three architecture programmes take architecture only; planning also takes geography, civil and environmental engineering and near fields.",
+            "uz": "Bakalavringiz siz tanlagan yo'nalish qabul qiladigan sohada. Uchta arxitektura yo'nalishi faqat arxitekturani oladi; shaharsozlik geografiya, qurilish va atrof-muhit muhandisligi va yaqin sohalarni ham oladi.",
+            "ru": "Ваш бакалавриат – в области, которую принимает выбранная вами программа. Три архитектурные программы берут только архитектуру; планирование – и географию, строительную, экологическую инженерию и близкие направления."
           },
           "source": "reqlm",
           "quote": "(ARCHITECTURE CONSTRUCTION CITY) … English English B2 Architecture Both required"
@@ -1228,7 +1230,6 @@
         "Ingegneria chimica e dei processi sostenibili",
         "Ingegneria dei materiali per l'industria 4.0",
         "Ingegneria energetica e nucleare",
-        "Ingegneria elettrica",
         "Ingegneria gestionale",
         "Ingegneria matematica"
       ],
@@ -1292,12 +1293,22 @@
         {
           "kind": "other",
           "note": {
-            "en": "Your bachelor's degree has to be in a field the programme accepts, as a rule engineering; the table of the university lists them one by one. The Italian track of electrical engineering also holds an online interview. Engineering and Management turns down some engineers, among them biomedical, chemical, materials, electrical, electronic and energy ones.",
-            "uz": "Bakalavringiz yo'nalish qabul qiladigan sohada bo'lishi kerak, odatda muhandislik; universitet jadvalida har biri alohida yozilgan. Elektr muhandisligining italyancha yo'nalishida onlayn suhbat ham bor. Engineering and Management ba'zi muhandislarni olmaydi: biotibbiyot, kimyo, materiallar, elektr, elektronika va energetika.",
-            "ru": "Ваш бакалавриат должен быть по направлению, которое программа принимает, обычно инженерия; в таблице вуза всё расписано. На итальянском треке электротехники есть ещё онлайн-собеседование. Engineering and Management не берёт часть инженеров, в том числе биомедицинских, химиков, материаловедов, электриков, электронщиков и энергетиков."
+            "en": "Your bachelor's degree is in a field that the programme you choose accepts. As a rule it is engineering; the table of the university lists them one by one. Engineering and Management turns down some engineers, among them biomedical, chemical, materials, electrical, electronic and energy ones.",
+            "uz": "Bakalavringiz siz tanlagan yo'nalish qabul qiladigan sohada. Odatda bu muhandislik; universitet jadvalida har biri alohida yozilgan. Engineering and Management ba'zi muhandislarni olmaydi: biotibbiyot, kimyo, materiallar, elektr, elektronika va energetika.",
+            "ru": "Ваш бакалавриат – в области, которую принимает выбранная вами программа. Обычно это инженерия; в таблице вуза всё расписано. Engineering and Management не берёт часть инженеров, в том числе биомедицинских, химиков, материаловедов, электриков, электронщиков и энергетиков."
           },
           "source": "reqlm",
           "quote": "BIOMEDICAL INGEGNERIA BIOMEDICA partially in Italian/ Italian B2 and"
+        },
+        {
+          "kind": "other",
+          "note": {
+            "en": "English at B2 as well: you have a certificate besides the Italian one, or the page exempts you. It exempts some who studied entirely in English; step 3 of the page lists them.",
+            "uz": "Ingliz tilidan ham B2: italyanchadan tashqari inglizcha sertifikatingiz bor yoki undan ozodsiz. To'liq ingliz tilida o'qiganlarning bir qismi ozod; ular sahifaning 3-qadamida sanab o'tilgan.",
+            "ru": "Нужен и английский B2: кроме итальянского у вас есть английский сертификат или освобождение от него. Освобождены некоторые из тех, кто учился полностью на английском; они перечислены в шаге 3 страницы."
+          },
+          "source": "ma",
+          "quote": "Programs taught in Italian or partially in Italian/English | ENGLISH LEVEL B2 or higher + ITALIAN LEVEL B2 or higher"
         },
         {
           "kind": "other",
@@ -1454,9 +1465,297 @@
             "en"
           ],
           "note": {
-            "en": "Syllabus: what each subject of your bachelor's degree covered. Required for Ingegneria meccanica, biomedica, edile, civile, informatica, del cinema e dei media digitali, energetica e nucleare, elettrica, matematica.",
-            "uz": "Syllabus: bakalavrdagi har bir fanning mazmuni. Majburiy: Ingegneria meccanica, biomedica, edile, civile, informatica, del cinema e dei media digitali, energetica e nucleare, elettrica, matematica.",
-            "ru": "Syllabus: содержание предметов вашего бакалавриата. Обязателен для Ingegneria meccanica, biomedica, edile, civile, informatica, del cinema e dei media digitali, energetica e nucleare, elettrica, matematica."
+            "en": "Syllabus: what each subject of your bachelor's degree covered. Required for Ingegneria meccanica, biomedica, edile, civile, informatica, del cinema e dei media digitali, energetica e nucleare, matematica.",
+            "uz": "Syllabus: bakalavrdagi har bir fanning mazmuni. Majburiy: Ingegneria meccanica, biomedica, edile, civile, informatica, del cinema e dei media digitali, energetica e nucleare, matematica.",
+            "ru": "Syllabus: содержание предметов вашего бакалавриата. Обязателен для Ingegneria meccanica, biomedica, edile, civile, informatica, del cinema e dei media digitali, energetica e nucleare, matematica."
+          },
+          "source": "ma",
+          "quote": "Course syllabi | Depending on the chosen program"
+        },
+        {
+          "type": "motivation",
+          "required": false,
+          "source": "ma",
+          "quote": "Motivation letter and other documents | Optional"
+        },
+        {
+          "type": "other",
+          "required": true,
+          "later": true,
+          "note": {
+            "en": "Proof of what your diploma is worth in Italy: the Statement of Comparability of CIMEA or the Declaration of Value of the Italian Embassy in Tashkent.",
+            "uz": "Diplomingizning Italiyadagi qiymati haqida hujjat: CIMEA'ning Statement of Comparability hujjati yoki Italiyaning Toshkentdagi elchixonasi beradigan Dichiarazione di Valore.",
+            "ru": "Документ о том, чему ваш диплом соответствует в Италии: Statement of Comparability от CIMEA или Dichiarazione di Valore посольства Италии в Ташкенте."
+          },
+          "source": "ma",
+          "quote": "Declaration of Value / Diploma Supplement / CIMEA Statement of Comparability / ARDI Statement of Correspondence + CIMEA Statement of Verification | Not mandatory at the application stage"
+        }
+      ]
+    },
+    {
+      "code": "master-it-electrical",
+      "level": "master",
+      "name": {
+        "en": "Master's of electrical engineering in Italian and English",
+        "uz": "Italyan-ingliz tilidagi elektr muhandisligi magistraturasi",
+        "ru": "Магистратура по электротехнике на итальянском и английском"
+      },
+      "teach": [
+        "it",
+        "en"
+      ],
+      "fields": [
+        "engineering"
+      ],
+      "majors": [
+        "Ingegneria elettrica"
+      ],
+      "months": 24,
+      "method": "portal",
+      "apply_url": "https://didattica.polito.it/pls/portal30/sviluppo.pkg_apply.registrazione",
+      "source": "reqlm",
+      "quote": "Electrical and Electronic Engineering, ICT Engineering, Mechanical Engineering, Industrial Engineering* Required Online interview",
+      "intakes": [
+        {
+          "term": "2027-09",
+          "opens": "2026-12-18",
+          "closes": "2027-01-28",
+          "result_on": "2027-04-07",
+          "note": {
+            "en": "First call; closes at 18:00 Tashkent time. You may take part in only one of the two calls a year: a refusal here closes the second one too.",
+            "uz": "Birinchi davr; Toshkent vaqti bilan 18:00 da yopiladi. Yiliga ikki davrdan faqat bittasida qatnashish mumkin: bu yerda rad javobi olsangiz, ikkinchisiga ham ariza bera olmaysiz.",
+            "ru": "Первый приём; закрывается в 18:00 по Ташкенту. В году можно участвовать только в одном из двух: после отказа здесь второй для вас закрыт."
+          },
+          "source": "ma",
+          "quote": "1st Call … Applications open | December 18, 2026 … Applications close | January 28, 2027, at 2:00 PM (Italian time) … Results published | April 7, 2027"
+        },
+        {
+          "term": "2027-09",
+          "opens": "2027-03-01",
+          "closes": "2027-03-31",
+          "result_on": "2027-06-04",
+          "note": {
+            "en": "Second call; closes at 17:00 Tashkent time. Only for those who did not apply in the first one.",
+            "uz": "Ikkinchi davr; Toshkent vaqti bilan 17:00 da yopiladi. Faqat birinchisida ariza bermaganlar uchun.",
+            "ru": "Второй приём; закрывается в 17:00 по Ташкенту. Только для тех, кто не подавал в первый."
+          },
+          "source": "ma",
+          "quote": "2nd Call … Applications open | March 1, 2027 … Applications close | March 31, 2027, at 2:00 PM (Italian time) … Results published | June 4, 2027"
+        }
+      ],
+      "admission_requirements": [
+        {
+          "kind": "education",
+          "need": "bachelor",
+          "expected": true,
+          "note": {
+            "en": "Those in their last year may apply. If you are admitted that way, the diploma and transcript have to be uploaded by 4 October 2027.",
+            "uz": "Oxirgi kursda o'qiyotganlar ham ariza bera oladi. Shunday qabul qilinsangiz, diplom va baholarni 2027-yil 4-oktabrgacha yuklash kerak.",
+            "ru": "Студенты последнего курса тоже могут подать. Если вас приняли так, диплом и список оценок надо загрузить до 4 октября 2027."
+          },
+          "source": "ma",
+          "quote": "First-level degree (EQF 6) or an equivalent academic qualification corresponding to the Italian Laurea … certificate of expected graduation (if the degree has not yet been awarded) … If you received a conditional admission: upload your final Bachelor's Degree Diploma and Transcript of Records … by October 4, 2027"
+        },
+        {
+          "kind": "other",
+          "mandatory": false,
+          "note": {
+            "en": "From Uzbekistan: the diploma of Bakalavr with its supplement (Diplomga ilova), which has to show the grading system.",
+            "uz": "O'zbekistondan: bakalavr diplomi va ilovasi (Diplomga ilova), unda baholash tizimi ko'rsatilgan bo'lishi kerak.",
+            "ru": "Из Узбекистана: диплом бакалавра с приложением (Diplomga ilova), где указана система оценок."
+          },
+          "source": "country",
+          "quote": "UZBEKISTAN Bakalavr (Degree of Bachelor)(3-4 years)"
+        },
+        {
+          "kind": "other",
+          "note": {
+            "en": "Your bachelor's degree is in electrical, electronic, ICT, mechanical or industrial engineering.",
+            "uz": "Bakalavringiz elektr, elektronika, AKT, mashinasozlik yoki sanoat muhandisligi bo'yicha.",
+            "ru": "Ваш бакалавриат – по электротехнике, электронике, ИКТ, механике или промышленной инженерии."
+          },
+          "source": "reqlm",
+          "quote": "Electrical and Electronic Engineering, ICT Engineering, Mechanical Engineering, Industrial Engineering* Required Online interview"
+        },
+        {
+          "kind": "other",
+          "note": {
+            "en": "English at B2 as well: you have a certificate besides the Italian one, or the page exempts you. It exempts some who studied entirely in English; step 3 of the page lists them.",
+            "uz": "Ingliz tilidan ham B2: italyanchadan tashqari inglizcha sertifikatingiz bor yoki undan ozodsiz. To'liq ingliz tilida o'qiganlarning bir qismi ozod; ular sahifaning 3-qadamida sanab o'tilgan.",
+            "ru": "Нужен и английский B2: кроме итальянского у вас есть английский сертификат или освобождение от него. Освобождены некоторые из тех, кто учился полностью на английском; они перечислены в шаге 3 страницы."
+          },
+          "source": "ma",
+          "quote": "Programs taught in Italian or partially in Italian/English | ENGLISH LEVEL B2 or higher + ITALIAN LEVEL B2 or higher"
+        },
+        {
+          "kind": "interview",
+          "place": "online",
+          "note": {
+            "en": "Only this track, partly in Italian, holds it; the English one of electrical engineering does not.",
+            "uz": "Suhbat faqat qisman italyan tilidagi shu yo'nalishda bor, elektr muhandisligining inglizchasida yo'q.",
+            "ru": "Его проводят только на этом треке, частично на итальянском; на английском треке электротехники его нет."
+          },
+          "source": "reqlm",
+          "quote": "Electrical and Electronic Engineering, ICT Engineering, Mechanical Engineering, Industrial Engineering* Required Online interview"
+        },
+        {
+          "kind": "other",
+          "mandatory": false,
+          "note": {
+            "en": "You may choose at most two programmes.",
+            "uz": "Ko'pi bilan ikki yo'nalish tanlash mumkin.",
+            "ru": "Можно выбрать не больше двух программ."
+          },
+          "source": "ma",
+          "quote": "you can select a maximum of two Master of Science programs, in order of preference"
+        },
+        {
+          "kind": "other",
+          "mandatory": false,
+          "note": {
+            "en": "Pre-enrolment on Universitaly: once the university has accepted you, you also register on the national portal universitaly.it. Without it there is no student visa. The days for 2027/28 are not published yet.",
+            "uz": "Universitaly'da oldindan ro'yxatdan o'tish: universitet sizni qabul qilgach, milliy universitaly.it portalida ham ro'yxatdan o'tasiz. Busiz talaba vizasi berilmaydi. 2027/28 yil sanalari hali e'lon qilinmagan.",
+            "ru": "Предварительная запись на Universitaly: когда вуз вас принял, вы регистрируетесь ещё и на национальном портале universitaly.it. Без этого нет студенческой визы. Сроки на 2027/28 год ещё не опубликованы."
+          },
+          "source": "ma",
+          "quote": "STEP 6 – You have been admitted: do you need a study visa?"
+        }
+      ],
+      "language_routes": [
+        {
+          "kind": "certificate",
+          "test": "cefr_it",
+          "min_total": 4,
+          "note": {
+            "en": "You need English at B2 as well: two certificates.",
+            "uz": "Ingliz tilidan ham B2 kerak: ikkita sertifikat.",
+            "ru": "Нужен ещё и английский B2: два сертификата."
+          },
+          "source": "ma",
+          "quote": "Programs taught in Italian or partially in Italian/English | ENGLISH LEVEL B2 or higher + ITALIAN LEVEL B2 or higher"
+        }
+      ],
+      "tuition_fees": [
+        {
+          "kind": "application",
+          "amount_min": 50,
+          "currency": "EUR",
+          "per": "once",
+          "year": 2027,
+          "note": {
+            "en": "Paid by Visa or MasterCard before you can send the application; it is not given back.",
+            "uz": "Ariza yuborishdan oldin Visa yoki MasterCard bilan to'lanadi, qaytarilmaydi.",
+            "ru": "Платят картой Visa или MasterCard до отправки заявки; не возвращается."
+          },
+          "source": "ma",
+          "quote": "Pay the non-refundable €50 application fee online by credit card (VISA or MasterCard)"
+        },
+        {
+          "kind": "tuition",
+          "amount_min": 761,
+          "currency": "EUR",
+          "per": "year",
+          "year": 2026,
+          "note": {
+            "en": "One price for people from Uzbekistan whose family lives abroad, whatever the programme. 161 euro of it are paid when you enrol, the rest in two parts, in December and April. Prices of 2026/27.",
+            "uz": "Oilasi chet elda yashaydigan o'zbekistonliklar uchun yo'nalishdan qat'i nazar bitta narx. Shundan 161 yevro ro'yxatdan o'tishda, qolgani dekabr va aprelda ikki qismda to'lanadi. 2026/27 yil narxlari.",
+            "ru": "Единая цена для граждан Узбекистана, чья семья живёт за границей, на любой программе. 161 евро из неё платят при зачислении, остальное двумя частями, в декабре и апреле. Цены 2026/27 года."
+          },
+          "source": "feeregpdf",
+          "quote": "Annex 2 – Tuition Fee Amounts for Non-EU Students Whose Family Income … and Assets Are Abroad … Uzbekistan 761 €"
+        }
+      ],
+      "scholarships": [
+        {
+          "name": {
+            "en": "EDISU Piemonte scholarship",
+            "uz": "EDISU Piemonte granti",
+            "ru": "Стипендия EDISU Piemonte"
+          },
+          "covers": "full",
+          "note": {
+            "en": "The scholarship of the region for families with a low income. Whoever gets it, or is on its list, pays no fees at the Politecnico either. The agency sets sums and days itself.",
+            "uz": "Daromadi past oilalar uchun viloyat granti. Uni olgan yoki ro'yxatiga kirganlar Politexnikaga ham to'lamaydi. Summa va kunlarni agentlik belgilaydi.",
+            "ru": "Стипендия региона для семей с низким доходом. Кто её получил или вошёл в список, не платит и Политехникуму. Суммы и сроки задаёт само агентство."
+          },
+          "source": "feeregpdf",
+          "quote": "Students who are eligible for or awarded an EDISU scholarship are exempt from paying both the all- … inclusive contribution and the regional tax"
+        },
+        {
+          "name": {
+            "en": "Scholarship of the Italian foreign ministry (MAECI)",
+            "uz": "Italiya Tashqi ishlar vazirligi granti (MAECI)",
+            "ru": "Стипендия МИД Италии (MAECI)"
+          },
+          "note": {
+            "en": "Look on the ministry's 'Study in Italy' site whether Uzbekistan is on this year's list. The call shown on this page is an old one.",
+            "uz": "O'zbekiston bu yilgi ro'yxatda bor-yo'qligini vazirlikning 'Study in Italy' saytidan qarang. Bu sahifadagi e'lon eski.",
+            "ru": "Посмотрите на сайте министерства Study in Italy, есть ли Узбекистан в списке этого года. Объявление на этой странице старое."
+          },
+          "source": "aid",
+          "quote": "The Ministry of Foreign Affairs and International Cooperation (MAECI) offers grants in favor of foreign citizens"
+        }
+      ],
+      "required_documents": [
+        {
+          "type": "passport",
+          "required": true,
+          "source": "ma",
+          "quote": "Passport (non-EU applicants) / ID card (EU applicants) | Yes"
+        },
+        {
+          "type": "cv",
+          "required": true,
+          "source": "ma",
+          "quote": "Curriculum Vitae | Yes"
+        },
+        {
+          "type": "uni_diploma",
+          "required": true,
+          "translate": [
+            "it",
+            "en"
+          ],
+          "note": {
+            "en": "If you have not finished yet: an official paper of the university with the expected day of graduation.",
+            "uz": "Hali bitirmagan bo'lsangiz: universitetning bitirish kutilayotgan kun ko'rsatilgan rasmiy hujjati.",
+            "ru": "Если вы ещё не закончили: официальная бумага вуза с ожидаемой датой выпуска."
+          },
+          "source": "ma",
+          "quote": "Bachelor's degree diploma or certificate of expected graduation (if the degree has not yet been awarded) | Yes"
+        },
+        {
+          "type": "uni_transcript",
+          "required": true,
+          "translate": [
+            "it",
+            "en"
+          ],
+          "note": {
+            "en": "With the grading system: lowest and highest mark, average. Seal and signature, or a QR code.",
+            "uz": "Baholash tizimi bilan: eng past va eng yuqori baho, o'rtacha ball. Muhr va imzo yoki QR kod bo'lsin.",
+            "ru": "С системой оценок: низшая и высшая оценка, средний балл. Печать и подпись или QR-код."
+          },
+          "source": "ma",
+          "quote": "Transcript of records | Yes … Grading system | Yes"
+        },
+        {
+          "type": "language_cert",
+          "required": true,
+          "source": "ma",
+          "quote": "Language certificate | Yes"
+        },
+        {
+          "type": "other",
+          "required": true,
+          "translate": [
+            "it",
+            "en"
+          ],
+          "note": {
+            "en": "Syllabus: what each subject of your bachelor's degree covered.",
+            "uz": "Syllabus: bakalavrdagi har bir fanning mazmuni.",
+            "ru": "Syllabus: содержание предметов вашего бакалавриата."
           },
           "source": "ma",
           "quote": "Course syllabi | Depending on the chosen program"
@@ -1485,25 +1784,23 @@
       "code": "master-arch-it",
       "level": "master",
       "name": {
-        "en": "Master's of architecture, planning and design in Italian, or in Italian and English",
-        "uz": "Italyan yoki italyan-ingliz tilidagi arxitektura, shaharsozlik va dizayn magistraturasi",
-        "ru": "Магистратура по архитектуре, планированию и дизайну на итальянском или на двух языках"
+        "en": "Master's of architecture and planning in Italian, or in Italian and English",
+        "uz": "Italyan yoki italyan-ingliz tilidagi arxitektura va shaharsozlik magistraturasi",
+        "ru": "Магистратура по архитектуре и планированию на итальянском или на двух языках"
       },
       "teach": [
         "it",
         "en"
       ],
       "fields": [
-        "architecture",
-        "design"
+        "architecture"
       ],
       "majors": [
         "Architettura costruzione città",
         "Architettura per la sostenibilità",
         "Architettura per il patrimonio",
         "Architettura del paesaggio",
-        "Pianificazione urbanistica e territoriale",
-        "Design sistemico"
+        "Pianificazione urbanistica e territoriale"
       ],
       "months": 24,
       "method": "portal",
@@ -1565,9 +1862,313 @@
         {
           "kind": "other",
           "note": {
-            "en": "The three architecture programmes ask for a bachelor's degree in architecture, the others take near fields too. A portfolio and the syllabus are both required; systemic design also holds an online interview.",
-            "uz": "Uchta arxitektura yo'nalishi arxitektura bakalavrini so'raydi, qolganlari yaqin sohalarni ham oladi. Portfolio va syllabus ikkalasi ham majburiy; Design sistemico onlayn suhbat ham o'tkazadi.",
-            "ru": "Три архитектурные программы требуют бакалавриат по архитектуре, остальные берут и близкие направления. Портфолио и syllabus обязательны оба; Design sistemico проводит ещё онлайн-собеседование."
+            "en": "Your bachelor's degree is in a field that the programme you choose accepts. The three architecture programmes take architecture only; landscape and planning also take near fields.",
+            "uz": "Bakalavringiz siz tanlagan yo'nalish qabul qiladigan sohada. Uchta arxitektura yo'nalishi faqat arxitekturani oladi; landshaft va shaharsozlik yaqin sohalarni ham oladi.",
+            "ru": "Ваш бакалавриат – в области, которую принимает выбранная вами программа. Три архитектурные программы берут только архитектуру; ландшафт и планирование – и близкие направления."
+          },
+          "source": "reqlm",
+          "quote": "ARCHITETTURA DEL PAESAGGIO Italian B2 and … Agricultural science, Agronomy, Agronomy and crop science, Architectural Engineering, Architecture, Building"
+        },
+        {
+          "kind": "other",
+          "note": {
+            "en": "English at B2 as well: you have a certificate besides the Italian one, or the page exempts you. It exempts some who studied entirely in English; step 3 of the page lists them.",
+            "uz": "Ingliz tilidan ham B2: italyanchadan tashqari inglizcha sertifikatingiz bor yoki undan ozodsiz. To'liq ingliz tilida o'qiganlarning bir qismi ozod; ular sahifaning 3-qadamida sanab o'tilgan.",
+            "ru": "Нужен и английский B2: кроме итальянского у вас есть английский сертификат или освобождение от него. Освобождены некоторые из тех, кто учился полностью на английском; они перечислены в шаге 3 страницы."
+          },
+          "source": "ma",
+          "quote": "Programs taught in Italian or partially in Italian/English | ENGLISH LEVEL B2 or higher + ITALIAN LEVEL B2 or higher"
+        },
+        {
+          "kind": "other",
+          "mandatory": false,
+          "note": {
+            "en": "You may choose at most two programmes.",
+            "uz": "Ko'pi bilan ikki yo'nalish tanlash mumkin.",
+            "ru": "Можно выбрать не больше двух программ."
+          },
+          "source": "ma",
+          "quote": "you can select a maximum of two Master of Science programs, in order of preference"
+        },
+        {
+          "kind": "other",
+          "mandatory": false,
+          "note": {
+            "en": "Pre-enrolment on Universitaly: once the university has accepted you, you also register on the national portal universitaly.it. Without it there is no student visa. The days for 2027/28 are not published yet.",
+            "uz": "Universitaly'da oldindan ro'yxatdan o'tish: universitet sizni qabul qilgach, milliy universitaly.it portalida ham ro'yxatdan o'tasiz. Busiz talaba vizasi berilmaydi. 2027/28 yil sanalari hali e'lon qilinmagan.",
+            "ru": "Предварительная запись на Universitaly: когда вуз вас принял, вы регистрируетесь ещё и на национальном портале universitaly.it. Без этого нет студенческой визы. Сроки на 2027/28 год ещё не опубликованы."
+          },
+          "source": "ma",
+          "quote": "STEP 6 – You have been admitted: do you need a study visa?"
+        }
+      ],
+      "language_routes": [
+        {
+          "kind": "certificate",
+          "test": "cefr_it",
+          "min_total": 4,
+          "note": {
+            "en": "You need English at B2 as well: two certificates.",
+            "uz": "Ingliz tilidan ham B2 kerak: ikkita sertifikat.",
+            "ru": "Нужен ещё и английский B2: два сертификата."
+          },
+          "source": "ma",
+          "quote": "Programs taught in Italian or partially in Italian/English | ENGLISH LEVEL B2 or higher + ITALIAN LEVEL B2 or higher"
+        }
+      ],
+      "tuition_fees": [
+        {
+          "kind": "application",
+          "amount_min": 50,
+          "currency": "EUR",
+          "per": "once",
+          "year": 2027,
+          "note": {
+            "en": "Paid by Visa or MasterCard before you can send the application; it is not given back.",
+            "uz": "Ariza yuborishdan oldin Visa yoki MasterCard bilan to'lanadi, qaytarilmaydi.",
+            "ru": "Платят картой Visa или MasterCard до отправки заявки; не возвращается."
+          },
+          "source": "ma",
+          "quote": "Pay the non-refundable €50 application fee online by credit card (VISA or MasterCard)"
+        },
+        {
+          "kind": "tuition",
+          "amount_min": 761,
+          "currency": "EUR",
+          "per": "year",
+          "year": 2026,
+          "note": {
+            "en": "One price for people from Uzbekistan whose family lives abroad, whatever the programme. 161 euro of it are paid when you enrol, the rest in two parts, in December and April. Prices of 2026/27.",
+            "uz": "Oilasi chet elda yashaydigan o'zbekistonliklar uchun yo'nalishdan qat'i nazar bitta narx. Shundan 161 yevro ro'yxatdan o'tishda, qolgani dekabr va aprelda ikki qismda to'lanadi. 2026/27 yil narxlari.",
+            "ru": "Единая цена для граждан Узбекистана, чья семья живёт за границей, на любой программе. 161 евро из неё платят при зачислении, остальное двумя частями, в декабре и апреле. Цены 2026/27 года."
+          },
+          "source": "feeregpdf",
+          "quote": "Annex 2 – Tuition Fee Amounts for Non-EU Students Whose Family Income … and Assets Are Abroad … Uzbekistan 761 €"
+        }
+      ],
+      "scholarships": [
+        {
+          "name": {
+            "en": "EDISU Piemonte scholarship",
+            "uz": "EDISU Piemonte granti",
+            "ru": "Стипендия EDISU Piemonte"
+          },
+          "covers": "full",
+          "note": {
+            "en": "The scholarship of the region for families with a low income. Whoever gets it, or is on its list, pays no fees at the Politecnico either. The agency sets sums and days itself.",
+            "uz": "Daromadi past oilalar uchun viloyat granti. Uni olgan yoki ro'yxatiga kirganlar Politexnikaga ham to'lamaydi. Summa va kunlarni agentlik belgilaydi.",
+            "ru": "Стипендия региона для семей с низким доходом. Кто её получил или вошёл в список, не платит и Политехникуму. Суммы и сроки задаёт само агентство."
+          },
+          "source": "feeregpdf",
+          "quote": "Students who are eligible for or awarded an EDISU scholarship are exempt from paying both the all- … inclusive contribution and the regional tax"
+        },
+        {
+          "name": {
+            "en": "Scholarship of the Italian foreign ministry (MAECI)",
+            "uz": "Italiya Tashqi ishlar vazirligi granti (MAECI)",
+            "ru": "Стипендия МИД Италии (MAECI)"
+          },
+          "note": {
+            "en": "Look on the ministry's 'Study in Italy' site whether Uzbekistan is on this year's list. The call shown on this page is an old one.",
+            "uz": "O'zbekiston bu yilgi ro'yxatda bor-yo'qligini vazirlikning 'Study in Italy' saytidan qarang. Bu sahifadagi e'lon eski.",
+            "ru": "Посмотрите на сайте министерства Study in Italy, есть ли Узбекистан в списке этого года. Объявление на этой странице старое."
+          },
+          "source": "aid",
+          "quote": "The Ministry of Foreign Affairs and International Cooperation (MAECI) offers grants in favor of foreign citizens"
+        }
+      ],
+      "required_documents": [
+        {
+          "type": "passport",
+          "required": true,
+          "source": "ma",
+          "quote": "Passport (non-EU applicants) / ID card (EU applicants) | Yes"
+        },
+        {
+          "type": "cv",
+          "required": true,
+          "source": "ma",
+          "quote": "Curriculum Vitae | Yes"
+        },
+        {
+          "type": "uni_diploma",
+          "required": true,
+          "translate": [
+            "it",
+            "en"
+          ],
+          "note": {
+            "en": "If you have not finished yet: an official paper of the university with the expected day of graduation.",
+            "uz": "Hali bitirmagan bo'lsangiz: universitetning bitirish kutilayotgan kun ko'rsatilgan rasmiy hujjati.",
+            "ru": "Если вы ещё не закончили: официальная бумага вуза с ожидаемой датой выпуска."
+          },
+          "source": "ma",
+          "quote": "Bachelor's degree diploma or certificate of expected graduation (if the degree has not yet been awarded) | Yes"
+        },
+        {
+          "type": "uni_transcript",
+          "required": true,
+          "translate": [
+            "it",
+            "en"
+          ],
+          "note": {
+            "en": "With the grading system: lowest and highest mark, average. Seal and signature, or a QR code.",
+            "uz": "Baholash tizimi bilan: eng past va eng yuqori baho, o'rtacha ball. Muhr va imzo yoki QR kod bo'lsin.",
+            "ru": "С системой оценок: низшая и высшая оценка, средний балл. Печать и подпись или QR-код."
+          },
+          "source": "ma",
+          "quote": "Transcript of records | Yes … Grading system | Yes"
+        },
+        {
+          "type": "language_cert",
+          "required": true,
+          "source": "ma",
+          "quote": "Language certificate | Yes"
+        },
+        {
+          "type": "other",
+          "required": true,
+          "translate": [
+            "it",
+            "en"
+          ],
+          "note": {
+            "en": "Syllabus: what each subject of your bachelor's degree covered.",
+            "uz": "Syllabus: bakalavrdagi har bir fanning mazmuni.",
+            "ru": "Syllabus: содержание предметов вашего бакалавриата."
+          },
+          "source": "ma",
+          "quote": "Course syllabi | Depending on the chosen program"
+        },
+        {
+          "type": "portfolio",
+          "required": true,
+          "source": "ma",
+          "quote": "Portfolio: A document containing examples of work completed during your Bachelor's degree."
+        },
+        {
+          "type": "motivation",
+          "required": false,
+          "source": "ma",
+          "quote": "Motivation letter and other documents | Optional"
+        },
+        {
+          "type": "other",
+          "required": true,
+          "later": true,
+          "note": {
+            "en": "Proof of what your diploma is worth in Italy: the Statement of Comparability of CIMEA or the Declaration of Value of the Italian Embassy in Tashkent.",
+            "uz": "Diplomingizning Italiyadagi qiymati haqida hujjat: CIMEA'ning Statement of Comparability hujjati yoki Italiyaning Toshkentdagi elchixonasi beradigan Dichiarazione di Valore.",
+            "ru": "Документ о том, чему ваш диплом соответствует в Италии: Statement of Comparability от CIMEA или Dichiarazione di Valore посольства Италии в Ташкенте."
+          },
+          "source": "ma",
+          "quote": "Declaration of Value / Diploma Supplement / CIMEA Statement of Comparability / ARDI Statement of Correspondence + CIMEA Statement of Verification | Not mandatory at the application stage"
+        }
+      ]
+    },
+    {
+      "code": "master-arch-it-design",
+      "level": "master",
+      "name": {
+        "en": "Master's of systemic design in Italian and English",
+        "uz": "Italyan-ingliz tilidagi tizimli dizayn magistraturasi (Design sistemico)",
+        "ru": "Магистратура по системному дизайну на итальянском и английском (Design sistemico)"
+      },
+      "teach": [
+        "it",
+        "en"
+      ],
+      "fields": [
+        "design"
+      ],
+      "majors": [
+        "Design sistemico"
+      ],
+      "months": 24,
+      "method": "portal",
+      "apply_url": "https://didattica.polito.it/pls/portal30/sviluppo.pkg_apply.registrazione",
+      "source": "reqlm",
+      "quote": "DESIGN SISTEMICO partially in Italian/ Italian B2 and Architecture, Virtual & Graphic Design … Both required Online interview",
+      "intakes": [
+        {
+          "term": "2027-09",
+          "opens": "2026-12-18",
+          "closes": "2027-01-28",
+          "result_on": "2027-04-07",
+          "note": {
+            "en": "First call; closes at 18:00 Tashkent time. You may take part in only one of the two calls a year: a refusal here closes the second one too.",
+            "uz": "Birinchi davr; Toshkent vaqti bilan 18:00 da yopiladi. Yiliga ikki davrdan faqat bittasida qatnashish mumkin: bu yerda rad javobi olsangiz, ikkinchisiga ham ariza bera olmaysiz.",
+            "ru": "Первый приём; закрывается в 18:00 по Ташкенту. В году можно участвовать только в одном из двух: после отказа здесь второй для вас закрыт."
+          },
+          "source": "ma",
+          "quote": "1st Call … Applications open | December 18, 2026 … Applications close | January 28, 2027, at 2:00 PM (Italian time) … Results published | April 7, 2027"
+        },
+        {
+          "term": "2027-09",
+          "opens": "2027-03-01",
+          "closes": "2027-03-31",
+          "result_on": "2027-06-04",
+          "note": {
+            "en": "Second call; closes at 17:00 Tashkent time. Only for those who did not apply in the first one.",
+            "uz": "Ikkinchi davr; Toshkent vaqti bilan 17:00 da yopiladi. Faqat birinchisida ariza bermaganlar uchun.",
+            "ru": "Второй приём; закрывается в 17:00 по Ташкенту. Только для тех, кто не подавал в первый."
+          },
+          "source": "ma",
+          "quote": "2nd Call … Applications open | March 1, 2027 … Applications close | March 31, 2027, at 2:00 PM (Italian time) … Results published | June 4, 2027"
+        }
+      ],
+      "admission_requirements": [
+        {
+          "kind": "education",
+          "need": "bachelor",
+          "expected": true,
+          "note": {
+            "en": "Those in their last year may apply. If you are admitted that way, the diploma and transcript have to be uploaded by 4 October 2027.",
+            "uz": "Oxirgi kursda o'qiyotganlar ham ariza bera oladi. Shunday qabul qilinsangiz, diplom va baholarni 2027-yil 4-oktabrgacha yuklash kerak.",
+            "ru": "Студенты последнего курса тоже могут подать. Если вас приняли так, диплом и список оценок надо загрузить до 4 октября 2027."
+          },
+          "source": "ma",
+          "quote": "First-level degree (EQF 6) or an equivalent academic qualification corresponding to the Italian Laurea … certificate of expected graduation (if the degree has not yet been awarded) … If you received a conditional admission: upload your final Bachelor's Degree Diploma and Transcript of Records … by October 4, 2027"
+        },
+        {
+          "kind": "other",
+          "mandatory": false,
+          "note": {
+            "en": "From Uzbekistan: the diploma of Bakalavr with its supplement (Diplomga ilova), which has to show the grading system.",
+            "uz": "O'zbekistondan: bakalavr diplomi va ilovasi (Diplomga ilova), unda baholash tizimi ko'rsatilgan bo'lishi kerak.",
+            "ru": "Из Узбекистана: диплом бакалавра с приложением (Diplomga ilova), где указана система оценок."
+          },
+          "source": "country",
+          "quote": "UZBEKISTAN Bakalavr (Degree of Bachelor)(3-4 years)"
+        },
+        {
+          "kind": "other",
+          "note": {
+            "en": "Your bachelor's degree is in architecture, design, ecology or engineering of certain kinds. The table names mechanical, electronic, computer, media and environmental engineering.",
+            "uz": "Bakalavringiz arxitektura, dizayn, ekologiya yoki ba'zi muhandislik sohalarida. Jadvalda mashinasozlik, elektronika, kompyuter, media va atrof-muhit muhandisligi aytilgan.",
+            "ru": "Ваш бакалавриат – по архитектуре, дизайну, экологии или некоторым видам инженерии. В таблице названы механика, электроника, компьютерная, медиа- и экологическая инженерия."
+          },
+          "source": "reqlm",
+          "quote": "DESIGN SISTEMICO partially in Italian/ Italian B2 and Architecture, Virtual & Graphic Design … Both required Online interview"
+        },
+        {
+          "kind": "other",
+          "note": {
+            "en": "English at B2 as well: you have a certificate besides the Italian one, or the page exempts you. It exempts some who studied entirely in English; step 3 of the page lists them.",
+            "uz": "Ingliz tilidan ham B2: italyanchadan tashqari inglizcha sertifikatingiz bor yoki undan ozodsiz. To'liq ingliz tilida o'qiganlarning bir qismi ozod; ular sahifaning 3-qadamida sanab o'tilgan.",
+            "ru": "Нужен и английский B2: кроме итальянского у вас есть английский сертификат или освобождение от него. Освобождены некоторые из тех, кто учился полностью на английском; они перечислены в шаге 3 страницы."
+          },
+          "source": "ma",
+          "quote": "Programs taught in Italian or partially in Italian/English | ENGLISH LEVEL B2 or higher + ITALIAN LEVEL B2 or higher"
+        },
+        {
+          "kind": "interview",
+          "place": "online",
+          "note": {
+            "en": "It is held for this programme only.",
+            "uz": "Faqat shu yo'nalishda bor.",
+            "ru": "Его проводят только на этой программе."
           },
           "source": "reqlm",
           "quote": "DESIGN SISTEMICO partially in Italian/ Italian B2 and Architecture, Virtual & Graphic Design … Both required Online interview"
@@ -1866,7 +2467,7 @@
           "min_total": 4,
           "note": {
             "en": "For tests from 21 January 2026 on.",
-            "uz": "2026-yil 21-yanvardan keyingi testlar uchun.",
+            "uz": "2026-yil 21-yanvardan boshlab topshirilgan testlar uchun.",
             "ru": "Для тестов с 21 января 2026."
           },
           "source": "phdbando",

@@ -1519,7 +1519,8 @@
      "quote": "The applicant and both parents must hold foreign nationality as of the application date. … An applicant or parent holding multiple nationalities including Korean nationality is not recognized as a foreign national."
     },
     {
-     "kind": "contest",
+     "kind": "interview",
+     "form": "exam",
      "term": "2027-03",
      "note": {
       "en": "Half of the score is for documents, half for your works or the exam. The scores are not told.",
@@ -1531,12 +1532,11 @@
     },
     {
      "kind": "other",
-     "mandatory": false,
      "term": "2027-03",
      "note": {
-      "en": "Theatre, film, photography, singing, orchestra and Korean stage arts have a practical exam in person in Korea, so you have to come. They take people only in the first round.",
-      "uz": "Teatr, kino, fotografiya, vokal, orkestr va koreys sahna san'atida amaliy imtihon Koreyada shaxsan topshiriladi, ya'ni borish kerak. Ular faqat birinchi bosqichda qabul qiladi.",
-      "ru": "В театре, кино, фотографии, вокале, оркестре и корейском сценическом искусстве практический экзамен сдают лично в Корее, то есть нужно приехать. Они набирают только в первом туре."
+      "en": "You do not choose theatre, film, photography, singing, orchestra or Korean stage arts, or you can come to Korea for the practical exam. They take people only in the first round.",
+      "uz": "Siz teatr, kino, fotografiya, vokal, orkestr yoki koreys sahna san'atini tanlamaysiz yoki amaliy imtihonga Koreyaga kela olasiz. Ular faqat birinchi bosqichda qabul qiladi.",
+      "ru": "Вы не выбираете театр, кино, фотографию, вокал, оркестр или корейское сценическое искусство или сможете приехать в Корею на практический экзамен. Они набирают только в первом туре."
      },
      "source": "ug",
      "quote": "Departments requiring an in-person practical test recruit only during the first round for March admission (September) and the first round for September admission (March)."
@@ -2805,15 +2805,26 @@
     },
     {
      "kind": "other",
-     "mandatory": false,
      "term": "2027-03",
      "note": {
-      "en": "Some departments give an exam of their own: psychology statistics and English, statistics and data science mathematical statistics, sociology and social welfare English. Arts ask for works or a practical exam.",
-      "uz": "Ayrim kafedralarning o'z imtihoni bor: psixologiyada statistika va ingliz tili, statistika va data scienceda matematik statistika, sotsiologiya va ijtimoiy ishda ingliz tili. San'at yo'nalishlari ishlar yoki amaliy imtihon so'raydi.",
-      "ru": "У некоторых кафедр свой экзамен: в психологии статистика и английский, в статистике и data science математическая статистика, в социологии и социальной работе английский. В искусстве нужны работы или практический экзамен."
+      "en": "You do not choose psychology, statistics and data science, sociology or social welfare, or you are ready for the department's own exam. In psychology it is statistics and English, in statistics and data science mathematical statistics, in sociology and social welfare English.",
+      "uz": "Siz psixologiya, statistika va data science, sotsiologiya yoki ijtimoiy ishni tanlamaysiz yoki kafedraning o'z imtihoniga tayyorsiz. Psixologiyada bu statistika va ingliz tili, statistika va data scienceda matematik statistika, sotsiologiya va ijtimoiy ishda ingliz tili.",
+      "ru": "Вы не выбираете психологию, статистику и data science, социологию или социальную работу или готовы к собственному экзамену кафедры. В психологии это статистика и английский, в статистике и data science математическая статистика, в социологии и социальной работе английский."
      },
      "source": "grad",
      "quote": "Psychology O O O Statistics, English exam … English exam, Research plan … O O O Mathematical statistics exam"
+    },
+    {
+     "kind": "other",
+     "term": "2027-03",
+     "mandatory": true,
+     "note": {
+      "en": "You do not choose an art department, or you will send your works or take its practical exam. The exam is in Music, Korean Music and Dance (Practice); design, fine arts, photography and others ask for a portfolio.",
+      "uz": "Siz san'at kafedrasini tanlamaysiz yoki ishlaringizni yuborasiz yoxud uning amaliy imtihonini topshirasiz. Imtihon Music, Korean Music va Dance (Practice) yo'nalishida bor; dizayn, tasviriy san'at, fotografiya va boshqalar portfolio so'raydi.",
+      "ru": "Вы не выбираете художественную кафедру или пришлёте свои работы либо сдадите её практический экзамен. Экзамен есть на Music, Korean Music и Dance (Practice); дизайн, изобразительное искусство, фотография и другие просят портфолио."
+     },
+     "source": "grad",
+     "quote": "Departments requiring a practical test: Department of Music (Master’s and Ph.D.), Department of … Korean Music (Master’s), Department of Dance Performance (Master’s) … 07. Portfolio Submission … Prepare a work portfolio"
     },
     {
      "kind": "funds",
@@ -3792,15 +3803,26 @@
     },
     {
      "kind": "other",
-     "mandatory": false,
      "term": "2027-03",
      "note": {
-      "en": "Some departments give an exam of their own: psychology statistics and English, statistics and data science mathematical statistics, sociology and social welfare English. Arts ask for works or a practical exam.",
-      "uz": "Ayrim kafedralarning o'z imtihoni bor: psixologiyada statistika va ingliz tili, statistika va data scienceda matematik statistika, sotsiologiya va ijtimoiy ishda ingliz tili. San'at yo'nalishlari ishlar yoki amaliy imtihon so'raydi.",
-      "ru": "У некоторых кафедр свой экзамен: в психологии статистика и английский, в статистике и data science математическая статистика, в социологии и социальной работе английский. В искусстве нужны работы или практический экзамен."
+      "en": "You do not choose psychology, statistics and data science, sociology or social welfare, or you are ready for the department's own exam. In psychology it is statistics and English, in statistics and data science mathematical statistics, in sociology and social welfare English.",
+      "uz": "Siz psixologiya, statistika va data science, sotsiologiya yoki ijtimoiy ishni tanlamaysiz yoki kafedraning o'z imtihoniga tayyorsiz. Psixologiyada bu statistika va ingliz tili, statistika va data scienceda matematik statistika, sotsiologiya va ijtimoiy ishda ingliz tili.",
+      "ru": "Вы не выбираете психологию, статистику и data science, социологию или социальную работу или готовы к собственному экзамену кафедры. В психологии это статистика и английский, в статистике и data science математическая статистика, в социологии и социальной работе английский."
      },
      "source": "grad",
      "quote": "Psychology O O O Statistics, English exam … English exam, Research plan … O O O Mathematical statistics exam"
+    },
+    {
+     "kind": "other",
+     "term": "2027-03",
+     "mandatory": true,
+     "note": {
+      "en": "You do not choose an art department, or you will send your works or take its practical exam. The exam is in Music; design, fine arts, photography and others ask for a portfolio.",
+      "uz": "Siz san'at kafedrasini tanlamaysiz yoki ishlaringizni yuborasiz yoxud uning amaliy imtihonini topshirasiz. Imtihon Music yo'nalishida bor; dizayn, tasviriy san'at, fotografiya va boshqalar portfolio so'raydi.",
+      "ru": "Вы не выбираете художественную кафедру или пришлёте свои работы либо сдадите её практический экзамен. Экзамен есть на Music; дизайн, изобразительное искусство, фотография и другие просят портфолио."
+     },
+     "source": "grad",
+     "quote": "Departments requiring a practical test: Department of Music (Master’s and Ph.D.), Department of … Korean Music (Master’s), Department of Dance Performance (Master’s) … 07. Portfolio Submission … Prepare a work portfolio"
     },
     {
      "kind": "funds",
@@ -4779,6 +4801,18 @@
     {
      "kind": "other",
      "citizenship": "UZ",
+     "mandatory": true,
+     "note": {
+      "en": "By the day you apply, the needed sum, 10,000,000 won, has been for more than three months at a Korean bank in Uzbekistan, in your own or a parent's account.",
+      "uz": "Ariza topshiradigan kuningizgacha kerakli pul, 10 000 000 von, O'zbekistondagi Koreya bankida, o'zingiz yoki ota-onangizdan birining hisobida, uch oydan ortiq turgan bo'ladi.",
+      "ru": "Ко дню подачи заявки нужная сумма, 10 000 000 вон, лежит в корейском банке в Узбекистане, на вашем счёте или на счёте одного из родителей, больше трёх месяцев."
+     },
+     "source": "lang-docs",
+     "quote": "Uzbekistan: a bank statement issued by a Korean financial institution in Uzbekistan and the balance of KRW 10,000,000 (or more) must have been maintained for more than 3 months."
+    },
+    {
+     "kind": "other",
+     "citizenship": "UZ",
      "note": {
       "en": "You register for four terms, a whole year, and pay for all four in one sum once you are accepted. Only who already has a visa to stay in Korea may take one term.",
       "uz": "Birdaniga to'rt mavsumga, ya'ni bir yilga yozilasiz va qabul qilingach, to'rttasining pulini bir yo'la to'laysiz. Faqat Koreyada yashash vizasi borlar bitta mavsumga yozilishi mumkin.",
@@ -5152,6 +5186,18 @@
       "en": "The account must be at a Korean bank in Uzbekistan, and the money must have been there for more than three months. A parent's account will do.",
       "uz": "Hisob O'zbekistondagi Koreya bankida bo'lishi, pul esa unda uch oydan ko'proq turgan bo'lishi kerak. Ota-onangizning hisobi ham bo'ladi.",
       "ru": "Счёт должен быть в корейском банке в Узбекистане, а деньги – пролежать там больше трёх месяцев. Подойдёт и счёт родителя."
+     },
+     "source": "lang-docs",
+     "quote": "Uzbekistan: a bank statement issued by a Korean financial institution in Uzbekistan and the balance of KRW 10,000,000 (or more) must have been maintained for more than 3 months."
+    },
+    {
+     "kind": "other",
+     "citizenship": "UZ",
+     "mandatory": true,
+     "note": {
+      "en": "By the day you apply, the needed sum, 10,000,000 won, has been for more than three months at a Korean bank in Uzbekistan, in your own or a parent's account.",
+      "uz": "Ariza topshiradigan kuningizgacha kerakli pul, 10 000 000 von, O'zbekistondagi Koreya bankida, o'zingiz yoki ota-onangizdan birining hisobida, uch oydan ortiq turgan bo'ladi.",
+      "ru": "Ко дню подачи заявки нужная сумма, 10 000 000 вон, лежит в корейском банке в Узбекистане, на вашем счёте или на счёте одного из родителей, больше трёх месяцев."
      },
      "source": "lang-docs",
      "quote": "Uzbekistan: a bank statement issued by a Korean financial institution in Uzbekistan and the balance of KRW 10,000,000 (or more) must have been maintained for more than 3 months."

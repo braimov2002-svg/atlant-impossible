@@ -15,7 +15,7 @@ type Own = Exclude<FactTable, 'country_visa_rules'>;
 function topic(table: FactTable, r: FactRow): string {
   const words = (v: unknown) => (v as { en?: string; uz: string } | null)?.en ?? (v as { uz: string } | null)?.uz ?? '';
   const own: Partial<Record<FactTable, unknown[]>> = {
-    accreditations: [r.body], programs: [r.code], admission_requirements: [r.kind, r.kind === 'exam' ? r.test : '', r.kind === 'other' ? words(r.note) : ''], language_routes: [r.kind, r.test, r.language],
+    accreditations: [r.body], programs: [r.code], admission_requirements: [r.kind, r.kind === 'exam' ? r.test : '', r.kind === 'other' ? words(r.note) : r.kind === 'interview' && r.form === 'exam' ? 'exam' : ''], language_routes: [r.kind, r.test, r.language],
     tuition_fees: [r.kind], scholarships: [words(r.name)], required_documents: [r.type, r.type === 'other' ? words(r.note) : ''],
     country_visa_rules: [r.kind, [...((r.levels as string[] | null) ?? [])].sort().join(), r.kind === 'document' || r.kind === 'other' ? words(r.note) : ''],
   };

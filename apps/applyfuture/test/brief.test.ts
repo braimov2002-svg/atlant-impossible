@@ -27,7 +27,7 @@ const bare = (x: unknown) => JSON.parse(JSON.stringify(x, (k, v) => (['note', 'n
 
 describe('the short form of an institution', () => {
   it('there are programmes to compare', () => {
-    expect(korea).toHaveLength(10);
+    expect(korea).toHaveLength(25);
     expect(whole.universities.flatMap((u) => u.programs).length).toBeGreaterThan(80);
   });
 
@@ -42,9 +42,10 @@ describe('the short form of an institution', () => {
     }
   });
 
-  it('is a third of the whole, and nothing in it is lost but notes', () => {
+  // The conditions in words stay in it: the person answers them, and the answer is kept by their wording.
+  it('is far below half of the whole, and nothing in it is lost but notes', () => {
     const size = (x: unknown) => JSON.stringify(x).length;
-    expect(size(korea.map(briefOf)) / size(korea)).toBeLessThan(0.35);
+    expect(size(korea.map(briefOf)) / size(korea)).toBeLessThan(0.4);
     expect(bare(short)).toEqual(bare(whole));
   });
 });

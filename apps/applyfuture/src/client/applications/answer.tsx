@@ -239,9 +239,9 @@ function Waiting({ just, ...frame }: Frame & { just: boolean }) {
   }
   const quietly = a.expected_on && daysBetween(today, a.expected_on) >= 0;
   // Submitted online or by email, and the originals are still at home.
-  const { items, until } = postOf(a);
+  const { items, until, marked } = postOf(a);
   const post = a.status === 'sent' && a.marks.includes('mailed') && items.length > 0;
-  const text = post && [t('post_now', { docs: items.map((i) => name(i)).join(', ') }), until && until >= today && t('arrive_by', { day: f.day(until) })];
+  const text = post && [t('post_now', { docs: items.map((i) => name(i)).join(', ') }), until && until >= today && t(marked ? 'posted_by' : 'arrive_by', { day: f.day(until) })];
   return (
     <Panel {...frame} title={t(a.status === 'sent' ? 'sent_uni_big' : a.status === 'mailed' ? 'mailed_big' : 'review_big')} text={text ? text.filter(Boolean).join(' ') : answer}>
       {a.status === 'mailed' && a.post && (

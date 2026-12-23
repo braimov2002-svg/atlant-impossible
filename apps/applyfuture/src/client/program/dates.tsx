@@ -44,7 +44,7 @@ export function Dates({ x, today }: { x: Found; today: string }) {
                   [t('d_open'), !(i.rolling && !i.open) && day(i.open)],
                   [t(i.soft && i.close ? 'd_soft' : 'd_close'), close(i)],
                   // Where scans are enough there is no such day to wait for.
-                  [t('d_docs'), (i.docs_by || byPost(p)) && day(i.docs_by)],
+                  [t(i.postmark ? 'd_posted' : 'd_docs'), (i.docs_by || byPost(p)) && day(i.docs_by)],
                   [t('d_result'), day(i.result)],
                   [t('d_start'), i.start ? f.day(i.start) : <span className="pg-open">{f.upper(t('start_month', { term: f.term(i.term) }))}</span>],
                 ]} />

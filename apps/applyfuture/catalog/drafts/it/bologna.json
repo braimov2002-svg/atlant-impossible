@@ -849,11 +849,12 @@
      "kind": "exam",
      "test": "sat",
      "min": 400,
+     "issued_from": "2025-02-01",
      "source": "how-management",
-     "quote": "The selection of applicants is based on the SAT test … No minimum score is required but if you obtain a score lower than 500/800 in the Math section of the SAT",
+     "quote": "The selection of applicants is based on the SAT test … No minimum score is required but if you obtain a score lower than 500/800 in the Math section of the SAT … The SAT score is considered valid if: … you took it starting from February 1st 2025",
      "note": {
       "en": "No lowest score, but places go by the score. The SAT counts if taken from 1 February 2025; the College Board has to send the result to Bologna, code 6993, before the closing day. With less than 500 in Math you get extra tasks in the first year.",
-      "uz": "Eng past ball yo'q, lekin joylar ball bo'yicha beriladi. SAT 2025-yil 1-fevraldan keyin topshirilgan bo'lsa o'tadi; natijani College Board oxirgi kungacha Bolonyaga, 6993 kodi bilan yuborishi kerak. Matematikadan 500 dan kam bo'lsa, birinchi kursda qo'shimcha vazifa beriladi.",
+      "uz": "Eng past ball yo'q, lekin joylar ball bo'yicha beriladi. SAT 2025-yil 1-fevraldan boshlab topshirilgan bo'lsa o'tadi; natijani College Board oxirgi kungacha Bolonyaga, 6993 kodi bilan yuborishi kerak. Matematikadan 500 dan kam bo'lsa, birinchi kursda qo'shimcha vazifa beriladi.",
       "ru": "Наименьшего балла нет, но места дают по баллам. SAT засчитывают, если он сдан с 1 февраля 2025 года; College Board должен прислать результат в Болонью, код 6993, до последнего дня. С баллом ниже 500 по математике будут дополнительные задания на первом курсе."
      }
     },
@@ -1188,11 +1189,12 @@
      "kind": "exam",
      "test": "sat",
      "min": 900,
+     "issued_from": "2026-01-01",
      "source": "call-genomics",
-     "quote": "The first selection requires a minimum SAT score of 900/1600.",
+     "quote": "The first selection requires a minimum SAT score of 900/1600. … will be considered only if the relevant tests were taken on or after 1 January 2026",
      "note": {
       "en": "The SAT must be taken on or after 1 January 2026; of several results the latest counts. With less than 900 you get no place, even if some stay free.",
-      "uz": "SAT 2026-yil 1-yanvardan keyin topshirilgan bo'lishi kerak; bir nechta natijadan oxirgisi olinadi. 900 dan kam bo'lsa, bo'sh joy qolsa ham joy berilmaydi.",
+      "uz": "SAT 2026-yil 1-yanvardan boshlab topshirilgan bo'lishi kerak; bir nechta natijadan oxirgisi olinadi. 900 dan kam bo'lsa, bo'sh joy qolsa ham joy berilmaydi.",
       "ru": "SAT нужно сдать не раньше 1 января 2026 года; из нескольких результатов берут последний. С баллом ниже 900 места не дадут, даже если они останутся."
      }
     },
@@ -1900,6 +1902,7 @@
      "kind": "certificate",
      "test": "cefr_en",
      "min_total": 4,
+     "issued_from": "2023-02-01",
      "source": "how-intstudies",
      "quote": "English language certificate (B2 or higher) … Obtained on or after 1 February 2023",
      "note": {
@@ -7242,6 +7245,7 @@
      "kind": "certificate",
      "test": "ielts",
      "min_total": 5.5,
+     "max_months": 36,
      "source": "call-lmec",
      "quote": "no older than 3 years from the issuing date … IELTS min. 5.5",
      "note": {
@@ -7254,15 +7258,17 @@
      "kind": "certificate",
      "test": "toefl",
      "min_total": 80,
+     "max_months": 36,
      "source": "call-lmec",
-     "quote": "TOEFL iBT min. 80 points"
+     "quote": "no older than 3 years from the issuing date … TOEFL iBT min. 80 points"
     },
     {
      "kind": "certificate",
      "test": "cefr_en",
      "min_total": 4,
+     "max_months": 36,
      "source": "call-lmec",
-     "quote": "the level must be at least B2 … FIRST min. grade C, CAE, CPE (Cambridge) … Cambridge English Certificate min. 160 points",
+     "quote": "no older than 3 years from the issuing date … the level must be at least B2 … FIRST min. grade C, CAE, CPE (Cambridge) … Cambridge English Certificate min. 160 points",
      "note": {
       "en": "Cambridge First with grade C, or at least 160 points in a Cambridge exam. An English exam passed at your university counts too, if the paper names level B2.",
       "uz": "Cambridge First, kamida C baho, yoki Cambridge imtihonidan kamida 160 ball. Universitetingizda topshirilgan ingliz tili imtihoni ham o'tadi, hujjatda B2 darajasi yozilgan bo'lsa.",
@@ -7624,6 +7630,7 @@
      "kind": "certificate",
      "test": "ielts",
      "min_total": 5.5,
+     "max_months": 36,
      "source": "call-pae",
      "quote": "no older than 3 years from the issuing date … IELTS min. 5.5",
      "note": {
@@ -7636,15 +7643,17 @@
      "kind": "certificate",
      "test": "toefl",
      "min_total": 80,
+     "max_months": 36,
      "source": "call-pae",
-     "quote": "TOEFL iBT min. 80 points"
+     "quote": "no older than 3 years from the issuing date … TOEFL iBT min. 80 points"
     },
     {
      "kind": "certificate",
      "test": "cefr_en",
      "min_total": 4,
+     "max_months": 36,
      "source": "call-pae",
-     "quote": "the level must be at least B2 … FIRST min. grade C, CAE, CPE (Cambridge) … Cambridge English Certificate min. 160 points",
+     "quote": "no older than 3 years from the issuing date … the level must be at least B2 … FIRST min. grade C, CAE, CPE (Cambridge) … Cambridge English Certificate min. 160 points",
      "note": {
       "en": "Cambridge First with grade C, or at least 160 points in a Cambridge exam. An English exam passed at your university counts too, if the paper names level B2.",
       "uz": "Cambridge First, kamida C baho, yoki Cambridge imtihonidan kamida 160 ball. Universitetingizda topshirilgan ingliz tili imtihoni ham o'tadi, hujjatda B2 darajasi yozilgan bo'lsa.",
@@ -8005,6 +8014,7 @@
      "kind": "certificate",
      "test": "ielts",
      "min_total": 5.5,
+     "max_months": 36,
      "source": "call-aem",
      "quote": "no older than 3 years from the issuing date … IELTS min. 5.5",
      "note": {
@@ -8017,15 +8027,17 @@
      "kind": "certificate",
      "test": "toefl",
      "min_total": 80,
+     "max_months": 36,
      "source": "call-aem",
-     "quote": "TOEFL iBT min. 80 points"
+     "quote": "no older than 3 years from the issuing date … TOEFL iBT min. 80 points"
     },
     {
      "kind": "certificate",
      "test": "cefr_en",
      "min_total": 4,
+     "max_months": 36,
      "source": "call-aem",
-     "quote": "the level must be at least B2 … FIRST min. grade C, CAE, CPE (Cambridge) … Cambridge English Certificate min. 160 points",
+     "quote": "no older than 3 years from the issuing date … the level must be at least B2 … FIRST min. grade C, CAE, CPE (Cambridge) … Cambridge English Certificate min. 160 points",
      "note": {
       "en": "Cambridge First with grade C, or at least 160 points in a Cambridge exam. An English exam passed at your university counts too, if the paper names level B2.",
       "uz": "Cambridge First, kamida C baho, yoki Cambridge imtihonidan kamida 160 ball. Universitetingizda topshirilgan ingliz tili imtihoni ham o'tadi, hujjatda B2 darajasi yozilgan bo'lsa.",
@@ -8321,12 +8333,22 @@
      "need": "bachelor",
      "expected": true,
      "source": "call-grenfin",
-     "quote": "Candidates who are about to graduate may also apply. … provided they obtain their undergraduate degree by and no later than July 23, 2027 … Mathematics, Physics, Economics, Statistical Sciences, Information Technology, Engineering",
+     "quote": "Candidates who are about to graduate may also apply. … provided they obtain their undergraduate degree by and no later than July 23, 2027",
      "note": {
-      "en": "In mathematics, physics, economics, statistics, IT or engineering. Those about to finish may apply too, but the diploma must be there by 23 July 2027.",
-      "uz": "Matematika, fizika, iqtisodiyot, statistika, IT yoki muhandislik bo'yicha. Bitirayotganlar ham ariza bera oladi, lekin diplom 2027-yil 23-iyulgacha olingan bo'lishi kerak.",
-      "ru": "По математике, физике, экономике, статистике, IT или инженерии. Могут подать и те, кто ещё заканчивает, но диплом нужен до 23 июля 2027 года."
+      "en": "Those about to finish may apply too, but the diploma must be there by 23 July 2027.",
+      "uz": "Bitirayotganlar ham ariza bera oladi, lekin diplom 2027-yil 23-iyulgacha olingan bo'lishi kerak.",
+      "ru": "Могут подать и те, кто ещё заканчивает, но диплом нужен до 23 июля 2027 года."
      }
+    },
+    {
+     "kind": "other",
+     "note": {
+      "en": "Your bachelor's degree is in mathematics, physics, economics, statistics, IT or engineering.",
+      "uz": "Bakalavringiz matematika, fizika, iqtisodiyot, statistika, IT yoki muhandislik bo'yicha.",
+      "ru": "Ваш бакалавриат – по математике, физике, экономике, статистике, IT или инженерии."
+     },
+     "source": "call-grenfin",
+     "quote": "Mathematics, Physics, Economics, Statistical Sciences, Information Technology, Engineering"
     },
     {
      "kind": "other",
@@ -8336,16 +8358,6 @@
       "en": "The right to a master's at home: your diploma lets you go on to a master's in the country that issued it.",
       "uz": "O'z davlatingizda magistraturaga kirish huquqi: diplomingiz u berilgan davlatda magistraturada o'qishga huquq beradi.",
       "ru": "Право на магистратуру у себя: ваш диплом позволяет поступать в магистратуру в стране, где он выдан."
-     }
-    },
-    {
-     "kind": "other",
-     "source": "enrol-2nd",
-     "quote": "Degree programmes always require verification of the requirements and adequacy of personal preparation.",
-     "note": {
-      "en": "Subjects that fit: your earlier studies match what the programme asks for. Each programme has its own list on its website and checks your knowledge as well.",
-      "uz": "Mos fanlar: oldingi o'qishingiz yo'nalish talablariga to'g'ri keladi. Har bir yo'nalishning o'z ro'yxati saytida bor, bilimingiz ham tekshiriladi.",
-      "ru": "Подходящие предметы: ваша прежняя учёба отвечает тому, что требует программа. Свой список есть на сайте каждой программы, знания тоже проверяют."
      }
     },
     {
@@ -8396,6 +8408,7 @@
      "kind": "certificate",
      "test": "cefr_en",
      "min_total": 4,
+     "max_months": 36,
      "source": "call-grenfin",
      "quote": "English language skills are required to at least CEFR level B2. … Certificates are considered valid for THREE years",
      "note": {
@@ -9135,6 +9148,8 @@
     },
     {
      "kind": "interview",
+     "form": "exam",
+     "place": "online",
      "source": "call-mcb",
      "quote": "Mandatory Online Meeting for the Oral Test … 16/02/2027 at 1 pm … From 18/02/2027 … minimum score of 24 points overall",
      "note": {
@@ -9499,6 +9514,8 @@
     },
     {
      "kind": "interview",
+     "form": "exam",
+     "place": "online",
      "source": "call-pib",
      "quote": "Mandatory Online Meeting for the Oral Test … 22/02/2027 at 1:00 pm … From 24/02/2027 … minimum score required to pass the oral examination is 18/30",
      "note": {
@@ -10213,6 +10230,7 @@
     },
     {
      "kind": "interview",
+     "place": "online",
      "source": "call-mes",
      "quote": "ONLINE INTERVIEWS (Section 4.4.a) … 1–2–3–5 February 2027 … 26–27–28–29–30 April 2027",
      "note": {
@@ -10238,11 +10256,12 @@
      "kind": "certificate",
      "test": "ielts",
      "min_total": 5.5,
+     "issued_from": "2022-01-01",
      "source": "call-mes",
      "quote": "valid only if obtained starting from 1 January 2022 … IELTS of at least 5.5 points",
      "note": {
       "en": "The certificate must have been issued on or after 1 January 2022.",
-      "uz": "Sertifikat 2022-yil 1-yanvardan keyin olingan bo'lishi kerak.",
+      "uz": "Sertifikat 2022-yil 1-yanvardan boshlab olingan bo'lishi kerak.",
       "ru": "Сертификат должен быть получен не раньше 1 января 2022 года."
      }
     },
@@ -10250,11 +10269,12 @@
      "kind": "certificate",
      "test": "toefl",
      "min_total": 80,
+     "issued_from": "2022-01-01",
      "source": "call-mes",
-     "quote": "TOEFL Internet-based of at least 80 points",
+     "quote": "valid only if obtained starting from 1 January 2022 … TOEFL Internet-based of at least 80 points",
      "note": {
       "en": "The certificate must have been issued on or after 1 January 2022.",
-      "uz": "Sertifikat 2022-yil 1-yanvardan keyin olingan bo'lishi kerak.",
+      "uz": "Sertifikat 2022-yil 1-yanvardan boshlab olingan bo'lishi kerak.",
       "ru": "Сертификат должен быть получен не раньше 1 января 2022 года."
      }
     },
@@ -10262,11 +10282,12 @@
      "kind": "certificate",
      "test": "cefr_en",
      "min_total": 4,
+     "issued_from": "2022-01-01",
      "source": "call-mes",
-     "quote": "FCE – C … Cambridge English Certificate Level B2",
+     "quote": "valid only if obtained starting from 1 January 2022 … FCE – C … Cambridge English Certificate Level B2",
      "note": {
       "en": "The certificate must have been issued on or after 1 January 2022.",
-      "uz": "Sertifikat 2022-yil 1-yanvardan keyin olingan bo'lishi kerak.",
+      "uz": "Sertifikat 2022-yil 1-yanvardan boshlab olingan bo'lishi kerak.",
       "ru": "Сертификат должен быть получен не раньше 1 января 2022 года."
      }
     }
@@ -12128,17 +12149,28 @@
      }
     },
     {
+     "kind": "other",
+     "note": {
+      "en": "At least 60 points of 100 for your papers. Up to 60 are for your studies and CV, up to 40 for international experience, the form and how well you fit. With less you are not called to the interview.",
+      "uz": "Hujjatlaringiz uchun 100 dan kamida 60 ball. 60 gacha ball o'qish va CV uchun, 40 gacha xalqaro tajriba, ariza shakli va yo'nalishga mosligingiz uchun. Kamroq bo'lsa, suhbatga chaqirilmaysiz.",
+      "ru": "Не меньше 60 баллов из 100 за ваши документы. До 60 дают за учёбу и CV, до 40 – за международный опыт, анкету и то, насколько вы подходите. Если меньше, на собеседование не зовут."
+     },
+     "source": "call-aero",
+     "quote": "academic merit and curriculum: up to 60 points … internationalization, application form, and alignment with the learning outcomes … up to 40 points … the minimum score to access the qualifying interview is 60/100"
+    },
+    {
      "kind": "contest",
      "source": "call-aero",
      "quote": "NO. 15 PLACES FOR NON-EU CITIZENS RESIDING ABROAD.",
      "note": {
-      "en": "15 places for people from outside the EU living abroad. At least 60 points of 100 are needed for the papers.",
-      "uz": "Yevropa Ittifoqidan tashqarida yashovchi chet elliklarga 15 joy. Hujjatlar uchun 100 dan kamida 60 ball kerak.",
-      "ru": "15 мест для граждан стран вне ЕС, живущих за границей. За документы нужно не менее 60 баллов из 100."
+      "en": "15 places for people from outside the EU living abroad.",
+      "uz": "Yevropa Ittifoqidan tashqarida yashovchi chet elliklarga 15 joy.",
+      "ru": "15 мест для граждан стран вне ЕС, живущих за границей."
      }
     },
     {
      "kind": "interview",
+     "place": "online",
      "source": "call-aero",
      "quote": "ONLINE INTERVIEW (Section 6) … 18–19 February 2027",
      "note": {
@@ -12164,11 +12196,12 @@
      "kind": "certificate",
      "test": "ielts",
      "min_total": 5.5,
+     "issued_from": "2023-01-01",
      "source": "call-aero",
      "quote": "valid only if obtained starting from 1 January 2023 … IELTS of at least 5.5 points",
      "note": {
       "en": "The certificate must have been issued on or after 1 January 2023.",
-      "uz": "Sertifikat 2023-yil 1-yanvardan keyin olingan bo'lishi kerak.",
+      "uz": "Sertifikat 2023-yil 1-yanvardan boshlab olingan bo'lishi kerak.",
       "ru": "Сертификат должен быть получен не раньше 1 января 2023 года."
      }
     },
@@ -12176,11 +12209,12 @@
      "kind": "certificate",
      "test": "toefl",
      "min_total": 80,
+     "issued_from": "2023-01-01",
      "source": "call-aero",
-     "quote": "TOEFL Internet-based of at least 80 points",
+     "quote": "valid only if obtained starting from 1 January 2023 … TOEFL Internet-based of at least 80 points",
      "note": {
       "en": "The certificate must have been issued on or after 1 January 2023.",
-      "uz": "Sertifikat 2023-yil 1-yanvardan keyin olingan bo'lishi kerak.",
+      "uz": "Sertifikat 2023-yil 1-yanvardan boshlab olingan bo'lishi kerak.",
       "ru": "Сертификат должен быть получен не раньше 1 января 2023 года."
      }
     },
@@ -12188,11 +12222,12 @@
      "kind": "certificate",
      "test": "cefr_en",
      "min_total": 4,
+     "issued_from": "2023-01-01",
      "source": "call-aero",
-     "quote": "Cambridge English Language Assessment B2",
+     "quote": "valid only if obtained starting from 1 January 2023 … Cambridge English Language Assessment B2",
      "note": {
       "en": "The certificate must have been issued on or after 1 January 2023.",
-      "uz": "Sertifikat 2023-yil 1-yanvardan keyin olingan bo'lishi kerak.",
+      "uz": "Sertifikat 2023-yil 1-yanvardan boshlab olingan bo'lishi kerak.",
       "ru": "Сертификат должен быть получен не раньше 1 января 2023 года."
      }
     },
@@ -12537,17 +12572,28 @@
      }
     },
     {
+     "kind": "other",
+     "note": {
+      "en": "At least 25 points of 40 for your papers. Up to 23 are for your studies in law, up to 15 for grades, up to 2 for English at C1 or C2. With less you are not called to the interview.",
+      "uz": "Hujjatlaringiz uchun 40 dan kamida 25 ball. 23 gacha ball huquq bo'yicha o'qiganingiz, 15 gacha baholar, 2 gacha ingliz tili C1 yoki C2 uchun. Kamroq bo'lsa, suhbatga chaqirilmaysiz.",
+      "ru": "Не меньше 25 баллов из 40 за ваши документы. До 23 дают за изучение права, до 15 – за оценки, до 2 – за английский C1 или C2. Если меньше, на собеседование не зовут."
+     },
+     "source": "call-legs",
+     "quote": "Academic Merit (degree final mark/GPA): up to 15 points … Candidates who obtain a minimum score of 25 out of 40 available points in the first phase will be admitted to the interview (Phase 2)."
+    },
+    {
      "kind": "contest",
      "source": "call-legs",
      "quote": "n. 75 for non-EU citizens with residency abroad",
      "note": {
-      "en": "75 places for people from outside the EU living abroad. You need 25 points of 40 for your papers to be called to the interview, and 60 of 100 in all.",
-      "uz": "Yevropa Ittifoqidan tashqarida yashovchi chet elliklarga 75 joy. Suhbatga chaqirilish uchun hujjatlardan 40 dan 25 ball, jami 100 dan 60 ball kerak.",
-      "ru": "75 мест для граждан стран вне ЕС, живущих за границей. Чтобы позвали на собеседование, нужно 25 баллов из 40 за документы, а всего 60 из 100."
+      "en": "75 places for people from outside the EU living abroad. With the interview you need 60 points of 100 in all.",
+      "uz": "Yevropa Ittifoqidan tashqarida yashovchi chet elliklarga 75 joy. Suhbat bilan birga jami 100 dan 60 ball kerak.",
+      "ru": "75 мест для граждан стран вне ЕС, живущих за границей. Вместе с собеседованием нужно 60 баллов из 100."
      }
     },
     {
      "kind": "interview",
+     "place": "online",
      "source": "call-legs",
      "quote": "FIRST INTAKE: 16-17-18-19-22-23-24-25 March 2027 … SECOND INTAKE: 3-4-7-8-9-10-11-14 June 2027",
      "note": {
@@ -12584,11 +12630,12 @@
      "kind": "certificate",
      "test": "ielts",
      "min_total": 5.5,
+     "issued_from": "2023-01-01",
      "source": "call-legs",
-     "quote": "IELTS (International English Language Testing B2 (5.5-7.0), C1 (7.0-8.0), C2 (8.0-9.0)",
+     "quote": "certifications dated no earlier than January 2023 … IELTS (International English Language Testing B2 (5.5-7.0), C1 (7.0-8.0), C2 (8.0-9.0)",
      "note": {
       "en": "The call accepts certificates dated January 2023 or later.",
-      "uz": "E'londa 2023-yil yanvardan keyin olingan sertifikatlar qabul qilinadi.",
+      "uz": "E'londa 2023-yil yanvardan boshlab olingan sertifikatlar qabul qilinadi.",
       "ru": "По объявлению принимают сертификаты не раньше января 2023 года."
      }
     },
@@ -12596,11 +12643,12 @@
      "kind": "certificate",
      "test": "toefl",
      "min_total": 72,
+     "issued_from": "2023-01-01",
      "source": "call-legs",
-     "quote": "TOEFL iBT (Test of English as a Foreign B2 (72-94), C1 (95-113), C2 (114-120)",
+     "quote": "certifications dated no earlier than January 2023 … TOEFL iBT (Test of English as a Foreign B2 (72-94), C1 (95-113), C2 (114-120)",
      "note": {
       "en": "The call accepts certificates dated January 2023 or later.",
-      "uz": "E'londa 2023-yil yanvardan keyin olingan sertifikatlar qabul qilinadi.",
+      "uz": "E'londa 2023-yil yanvardan boshlab olingan sertifikatlar qabul qilinadi.",
       "ru": "По объявлению принимают сертификаты не раньше января 2023 года."
      }
     },
@@ -12608,11 +12656,12 @@
      "kind": "certificate",
      "test": "pte",
      "min_total": 59,
+     "issued_from": "2023-01-01",
      "source": "call-legs",
-     "quote": "Pearson Edexcel - Test of English Academic From GSE score 59",
+     "quote": "certifications dated no earlier than January 2023 … Pearson Edexcel - Test of English Academic From GSE score 59",
      "note": {
       "en": "The call accepts certificates dated January 2023 or later.",
-      "uz": "E'londa 2023-yil yanvardan keyin olingan sertifikatlar qabul qilinadi.",
+      "uz": "E'londa 2023-yil yanvardan boshlab olingan sertifikatlar qabul qilinadi.",
       "ru": "По объявлению принимают сертификаты не раньше января 2023 года."
      }
     },
@@ -12620,11 +12669,12 @@
      "kind": "certificate",
      "test": "cefr_en",
      "min_total": 4,
+     "issued_from": "2023-01-01",
      "source": "call-legs",
-     "quote": "FCE, CAE, CPE: from level B2 to level C2",
+     "quote": "certifications dated no earlier than January 2023 … FCE, CAE, CPE: from level B2 to level C2",
      "note": {
       "en": "The call accepts certificates dated January 2023 or later.",
-      "uz": "E'londa 2023-yil yanvardan keyin olingan sertifikatlar qabul qilinadi.",
+      "uz": "E'londa 2023-yil yanvardan boshlab olingan sertifikatlar qabul qilinadi.",
       "ru": "По объявлению принимают сертификаты не раньше января 2023 года."
      }
     },
@@ -12954,13 +13004,23 @@
      }
     },
     {
+     "kind": "other",
+     "note": {
+      "en": "At least 35 points of 100 for your papers. Up to 60 are for your grades. With less you are not on the list.",
+      "uz": "Hujjatlaringiz uchun 100 dan kamida 35 ball. 60 gacha ball baholar uchun beriladi. Kamroq bo'lsa, ro'yxatga kirmaysiz.",
+      "ru": "Не меньше 35 баллов из 100 за ваши документы. До 60 дают за оценки. Если меньше, в список вы не попадёте."
+     },
+     "source": "how-bas",
+     "quote": "Mimimum score: 35/100. … (weighted average - 18) x 60/12 … who achieve the minimum score in the asessment of personal preparation, will be ranked in descending order"
+    },
+    {
      "kind": "contest",
      "source": "how-bas",
-     "quote": "30 positions are reserved for non-EU citizens resident abroad … Mimimum score: 35/100.",
+     "quote": "30 positions are reserved for non-EU citizens resident abroad",
      "note": {
-      "en": "30 places for people from outside the EU living abroad. Points go mostly to grades, up to 60 of 100; at least 35 are needed.",
-      "uz": "Yevropa Ittifoqidan tashqarida yashovchi chet elliklarga 30 joy. Ball asosan baholarga beriladi, 100 dan 60 gacha; kamida 35 kerak.",
-      "ru": "30 мест для граждан стран вне ЕС, живущих за границей. Баллы дают в основном за оценки, до 60 из 100; нужно не менее 35."
+      "en": "30 places for people from outside the EU living abroad, by the points for your papers.",
+      "uz": "Yevropa Ittifoqidan tashqarida yashovchi chet elliklarga 30 joy, hujjatlar uchun ball bo'yicha.",
+      "ru": "30 мест для граждан стран вне ЕС, живущих за границей, по баллам за документы."
      }
     },
     {
@@ -14098,6 +14158,7 @@
     },
     {
      "kind": "interview",
+     "form": "exam",
      "source": "phd-noneu",
      "quote": "you can apply to take the oral electronically via the Microsoft Teams platform, in accordance with the procedures described in the individual PhD programme overviews",
      "note": {
@@ -14381,6 +14442,7 @@
     },
     {
      "kind": "interview",
+     "form": "exam",
      "source": "phd-noneu",
      "quote": "you can apply to take the oral electronically via the Microsoft Teams platform, in accordance with the procedures described in the individual PhD programme overviews",
      "note": {

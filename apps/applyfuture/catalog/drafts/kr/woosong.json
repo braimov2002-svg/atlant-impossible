@@ -1442,6 +1442,17 @@
           },
           "source": "guide",
           "quote": "Applicants residing overseas: Online interview … Totaling 70 points or higher will be"
+        },
+        {
+          "kind": "other",
+          "mandatory": true,
+          "note": {
+            "en": "The university has told you that you can get a student visa for these studies, or you do not need one. The first four semesters are online, and the pages do not say: woosongadmissions@wsu.ac.kr.",
+            "uz": "Universitet bu o'qish uchun talaba vizasi olish mumkinligini sizga aytgan yoki sizga viza kerak emas. Birinchi to'rt semestr onlayn, sahifalarda bu aytilmagan: woosongadmissions@wsu.ac.kr.",
+            "ru": "Университет подтвердил вам, что на эту учёбу можно получить студенческую визу, или виза вам не нужна. Первые четыре семестра онлайн, на страницах об этом не сказано: woosongadmissions@wsu.ac.kr."
+          },
+          "source": "fees",
+          "quote": "This tuition is relevant only for the first 4 online semesters of the IDegree program."
         }
       ],
       "language_routes": [
@@ -3348,6 +3359,17 @@
           "term": "2027-03",
           "source": "guide-graduate",
           "quote": "Applicants will be selected for admission based on their overall ranking"
+        },
+        {
+          "kind": "other",
+          "mandatory": true,
+          "note": {
+            "en": "The university has told you that you can get a student visa for these studies, or you do not need one. It is an online degree, and the guide does not say.",
+            "uz": "Universitet bu o'qish uchun talaba vizasi olish mumkinligini sizga aytgan yoki sizga viza kerak emas. Bu onlayn dastur, qo'llanmada bu aytilmagan.",
+            "ru": "Университет подтвердил вам, что на эту учёбу можно получить студенческую визу, или виза вам не нужна. Это онлайн-программа, в правилах об этом не сказано."
+          },
+          "source": "guide-graduate",
+          "quote": "Online degree programs available to international students : … Endicott Global School : Global and Human Studies major."
         }
       ],
       "language_routes": [
@@ -4652,15 +4674,15 @@
         },
         {
           "kind": "funds",
-          "amount": 10000000,
-          "currency": "KRW",
+          "amount": 10000,
+          "currency": "USD",
           "note": {
-            "en": "The registration page of the institute and its brochure ask for 10,000 US dollars or more instead. Ask which sum holds, and be ready for the higher one.",
-            "uz": "Institutning ro'yxatdan o'tish sahifasi va risolasida esa 10 000 AQSH dollari yoki undan ko'p deyilgan. Qaysi summa to'g'riligini so'rang va kattarog'iga tayyor turing.",
-            "ru": "На странице института о записи и в его брошюре вместо этого указано 10 000 долларов США или больше. Спросите, какая сумма верна, и готовьтесь к большей."
+            "en": "Two other pages of the institute ask for 10,000,000 won, which is less. Ask which sum holds, and be ready for this higher one.",
+            "uz": "Institutning boshqa ikki sahifasida 10 000 000 von yozilgan, bu kamroq. Qaysi summa to'g'riligini so'rang va shu kattasiga tayyor turing.",
+            "ru": "На двух других страницах института указано 10 000 000 вон, это меньше. Спросите, какая сумма верна, и готовьтесь к этой, большей."
           },
-          "source": "wkli",
-          "quote": "Bank Statement (KRW 10,000,000)"
+          "source": "wkli-apply-ko",
+          "quote": "은행잔고 증명서(USD 10,000이상) [English: bank balance certificate (USD 10,000 or more)]"
         },
         {
           "kind": "interview",
@@ -4675,14 +4697,14 @@
       ],
       "language_routes": [
         {
-          "kind": "none",
+          "kind": "certificate",
+          "said": false,
           "note": {
-            "en": "No certificate is among the papers. A placement test, 50 minutes in writing and 10 of talk, decides your level.",
-            "uz": "Hujjatlar orasida til sertifikati yo'q. 50 daqiqalik yozma va 10 daqiqalik og'zaki test darajangizni belgilaydi.",
-            "ru": "Сертификата среди документов нет. Уровень определит тест: 50 минут письменно и 10 минут беседы."
+            "en": "No certificate is among the papers, and there are classes for beginners: a placement test, 50 minutes in writing and 10 of talk, decides your level. The page does not say outright that none is needed: ask whether it is.",
+            "uz": "Hujjatlar orasida til sertifikati yo'q, boshlovchilar uchun guruh ham bor: 50 daqiqalik yozma va 10 daqiqalik og'zaki test darajangizni belgilaydi. Sertifikat kerak emasligi sahifada ochiq aytilmagan: kerakmi, shuni so'rang.",
+            "ru": "Сертификата среди документов нет, есть группы для начинающих: уровень определит тест, 50 минут письменно и 10 минут беседы. Прямо, что он не нужен, страница не говорит: спросите, нужен ли он."
           },
-          "source": "wkli-ko",
-          "quote": "지원자는 지정된 날짜에 분반시험(필기시험 50분, 면접 10분)를 보고 반을 배정받아야 한다. 한국어실력에 따라 1급에서 6급으로 나뉘어 교육이 이루어진다. [English: on a set day applicants take a placement test (50 minutes in writing, 10 minutes of interview) and are put into a class; by their Korean they are taught in levels 1 to 6]"
+          "source": "wkli-ko"
         }
       ],
       "tuition_fees": [
@@ -4787,6 +4809,11 @@
         },
         {
           "type": "bank_statement",
+          "note": {
+            "en": "The pages of the institute differ: 10,000,000 won here, 10,000 US dollars or more on the registration page. Have the higher sum on the paper.",
+            "uz": "Institut sahifalari farq qiladi: bu yerda 10 000 000 von, ro'yxatdan o'tish sahifasida 10 000 AQSH dollari yoki undan ko'p. Hujjatda kattaroq summa bo'lsin.",
+            "ru": "Страницы института расходятся: здесь 10 000 000 вон, на странице о записи 10 000 долларов США или больше. Пусть в справке будет большая сумма."
+          },
           "source": "wkli",
           "quote": "Bank Statement (KRW 10,000,000)"
         },

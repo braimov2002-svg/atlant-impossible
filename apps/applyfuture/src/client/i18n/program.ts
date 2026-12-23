@@ -79,6 +79,7 @@ export const program = dict({
   // asked for besides what the rules weigh
   interview_yes: ["Suhbat o'tkaziladi", 'Проводится собеседование', 'There is an interview'],
   interview_maybe: ["Suhbat bo'lishi mumkin", 'Возможно собеседование', 'There may be an interview'],
+  exam_maybe: ["Universitetning kirish imtihoni bo'lishi mumkin", 'Возможен вступительный экзамен университета', 'There may be an entrance exam of the university'],
   interview: ['Suhbat', 'Собеседование', 'Interview'],
   contest_yes: [
     "O'rinlar tanlov bilan beriladi: talablarga javob berishning o'zi yetmaydi",
@@ -102,6 +103,12 @@ export const program = dict({
     'Список этой программы мы ещё не определили. Эти документы просят почти везде.',
     "This programme's list of documents is not determined yet. These are asked for nearly everywhere.",
   ],
+  papers_gap: [
+    "Rasmiy sahifa hujjatlarning hammasini aytmagan. Yana nima kerakligini universitetdan so'rang.",
+    'Официальная страница называет не все документы. Спросите университет, что ещё нужно.',
+    'The official page does not name all the documents. Ask the university what else it needs.',
+  ],
+  papers_short: ["ro'yxat to'liq emas", 'список неполный', 'the list is incomplete'],
   papers_rest: ['Qolgan hujjatlar:', 'Остальные документы:', 'The other documents:'],
   papers_have: ['{total}\u00a0ta hujjatdan {done}\u00a0tasi tayyor', 'Готово {done}\u00a0из {total}', '{done}\u00a0of {total}\u00a0are ready'],
   papers_upload: ['Hujjatlarni yuklash', 'Загрузить документы', 'Upload documents'],
@@ -143,6 +150,7 @@ export const program = dict({
   d_open: ['Qabul boshlanishi', 'Начало приёма', 'Applications open'],
   d_close: ['Qabul tugashi', 'Конец приёма', 'Applications close'],
   d_soft: ['Universitet tavsiya qilgan oxirgi kun', 'Последний рекомендуемый день', 'Last day the university recommends'],
+  d_posted: ['Hujjatlarni pochtaga topshirishning oxirgi kuni', 'Последний день отправки документов почтой', 'Last day to post the documents'],
   d_docs: ['Hujjatlar universitetga yetib borishi kerak', 'Документы должны быть в университете', 'Documents must reach the university'],
   d_result: ['Universitet javobi', 'Ответ университета', "The university's answer"],
   d_start: ["O'qish boshlanishi", 'Начало учёбы', 'Studies start'],

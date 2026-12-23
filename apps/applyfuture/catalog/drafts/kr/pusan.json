@@ -249,9 +249,9 @@
           "kind": "other",
           "citizenship": "UZ",
           "note": {
-            "en": "From Uzbekistan you first ask by e-mail whether you may apply at all: kha7575@pusan.ac.kr. Do it before you pay for any papers.",
-            "uz": "O'zbekistondan avval e-pochta orqali umuman topshirish mumkinligini so'raysiz: kha7575@pusan.ac.kr. Buni hujjatlarga pul sarflashdan oldin qiling.",
-            "ru": "Из Узбекистана сначала спрашивают по почте, можно ли вообще подать: kha7575@pusan.ac.kr. Сделайте это до того, как тратиться на документы."
+            "en": "The centre has told you by e-mail that you may apply from Uzbekistan: kha7575@pusan.ac.kr. Ask before you pay for any papers.",
+            "uz": "Markaz O'zbekistondan topshirish mumkinligini sizga e-pochta orqali aytgan: kha7575@pusan.ac.kr. Hujjatlarga pul sarflashdan oldin so'rang.",
+            "ru": "Центр ответил вам по почте, что из Узбекистана можно подавать: kha7575@pusan.ac.kr. Спросите до того, как тратиться на документы."
           },
           "source": "lei-apply",
           "quote": "아프리카, 베트남, 몽골, 우즈베키스탄 국적자는 신청 가능 여부를 각 지역 담당자에게 사전에 이메일로 문의해주시기 바랍니다. … kha7575@pusan.ac.kr [English: citizens of African countries, Vietnam, Mongolia and Uzbekistan: please ask the person in charge of your region by e-mail beforehand whether you can apply]"
@@ -604,6 +604,19 @@
             "en": "For citizens of Uzbekistan only KDB Bank in Uzbekistan counts; for those already in Korea, the NH Bank branch at the university. The money has to stay there until 15 January 2027, and a statement of the same account follows after admission.",
             "uz": "O'zbekiston fuqarolari uchun faqat O'zbekistondagi KDB Bank hisoblanadi; Koreyada bo'lganlar uchun universitet yonidagi NH Bank filiali. Pul 2027-yil 15-yanvargacha hisobda turishi, qabuldan keyin shu hisobdan ko'chirma topshirilishi kerak.",
             "ru": "Для граждан Узбекистана подходит только KDB Bank в Узбекистане; для тех, кто уже в Корее, отделение NH Bank при вузе. Деньги должны лежать там до 15 января 2027 года, а после зачисления сдают выписку с того же счёта."
+          },
+          "source": "guide-open",
+          "quote": "KRW 16,000,000 or more in the name of the applicant … Applicant must submit a bank balance certificate issued by KDB Bank in Uzbekistan and … deposit the same amount by Jan 15 Fri 2027. … Applicant must submit a transaction history of the same account by Jan 18 Mon 2027"
+        },
+        {
+          "kind": "other",
+          "term": "2027-03",
+          "citizenship": "UZ",
+          "mandatory": true,
+          "note": {
+            "en": "The needed sum, 16,000,000 won, is at KDB Bank in Uzbekistan (if you already live in Korea: at the NH Bank branch at the university), or will be there before you send your papers.",
+            "uz": "Kerakli pul, 16 000 000 von, O'zbekistondagi KDB Bankda turibdi (Koreyada yashayotgan bo'lsangiz, universitetdagi NH Bank filialida) yoki hujjat yuborguningizcha o'sha yerda bo'ladi.",
+            "ru": "Нужная сумма, 16 000 000 вон, лежит в KDB Bank в Узбекистане (если вы уже живёте в Корее, в отделении NH Bank при университете) или будет там до того, как вы отправите документы."
           },
           "source": "guide-open",
           "quote": "KRW 16,000,000 or more in the name of the applicant … Applicant must submit a bank balance certificate issued by KDB Bank in Uzbekistan and … deposit the same amount by Jan 15 Fri 2027. … Applicant must submit a transaction history of the same account by Jan 18 Mon 2027"
@@ -1219,6 +1232,19 @@
           "quote": "KRW 16,000,000 or more in the name of the applicant … Uzbek applicants: … Applicants must submit a bank balance certificate issued by KDB Bank in Uzbekistan and deposit the same amount … by Dec 18, Fri 2026. In addition, a transaction history of the same account must be submitted by Dec 21, Mon 2026"
         },
         {
+          "kind": "other",
+          "term": "2027-03",
+          "citizenship": "UZ",
+          "mandatory": true,
+          "note": {
+            "en": "The needed sum, 16,000,000 won, is at KDB Bank in Uzbekistan (if you already live in Korea: at the NH Bank branch at the university), or will be there before you send your papers.",
+            "uz": "Kerakli pul, 16 000 000 von, O'zbekistondagi KDB Bankda turibdi (Koreyada yashayotgan bo'lsangiz, universitetdagi NH Bank filialida) yoki hujjat yuborguningizcha o'sha yerda bo'ladi.",
+            "ru": "Нужная сумма, 16 000 000 вон, лежит в KDB Bank в Узбекистане (если вы уже живёте в Корее, в отделении NH Bank при университете) или будет там до того, как вы отправите документы."
+          },
+          "source": "guide",
+          "quote": "KRW 16,000,000 or more in the name of the applicant … Uzbek applicants: … Applicants must submit a bank balance certificate issued by KDB Bank in Uzbekistan and deposit the same amount … by Dec 18, Fri 2026. In addition, a transaction history of the same account must be submitted by Dec 21, Mon 2026"
+        },
+        {
           "kind": "interview",
           "mandatory": false,
           "term": "2027-03",
@@ -1723,6 +1749,19 @@
             "en": "For citizens of Uzbekistan only KDB Bank in Uzbekistan counts; for those already in Korea, the NH Bank branch at the university. The money has to stay there until results day, and a statement of the same account follows after admission.",
             "uz": "O'zbekiston fuqarolari uchun faqat O'zbekistondagi KDB Bank hisoblanadi; Koreyada bo'lganlar uchun universitet yonidagi NH Bank filiali. Pul natijalar kunigacha hisobda turishi, qabuldan keyin shu hisobdan ko'chirma topshirilishi kerak.",
             "ru": "Для граждан Узбекистана подходит только KDB Bank в Узбекистане; для тех, кто уже в Корее, отделение NH Bank при вузе. Деньги должны лежать там до дня результатов, а после зачисления сдают выписку с того же счёта."
+          },
+          "source": "guide",
+          "quote": "KRW 16,000,000 or more in the name of the applicant … Uzbek applicants: … Applicants must submit a bank balance certificate issued by KDB Bank in Uzbekistan and deposit the same amount … by Dec 18, Fri 2026. In addition, a transaction history of the same account must be submitted by Dec 21, Mon 2026"
+        },
+        {
+          "kind": "other",
+          "term": "2027-03",
+          "citizenship": "UZ",
+          "mandatory": true,
+          "note": {
+            "en": "The needed sum, 16,000,000 won, is at KDB Bank in Uzbekistan (if you already live in Korea: at the NH Bank branch at the university), or will be there before you send your papers.",
+            "uz": "Kerakli pul, 16 000 000 von, O'zbekistondagi KDB Bankda turibdi (Koreyada yashayotgan bo'lsangiz, universitetdagi NH Bank filialida) yoki hujjat yuborguningizcha o'sha yerda bo'ladi.",
+            "ru": "Нужная сумма, 16 000 000 вон, лежит в KDB Bank в Узбекистане (если вы уже живёте в Корее, в отделении NH Bank при университете) или будет там до того, как вы отправите документы."
           },
           "source": "guide",
           "quote": "KRW 16,000,000 or more in the name of the applicant … Uzbek applicants: … Applicants must submit a bank balance certificate issued by KDB Bank in Uzbekistan and deposit the same amount … by Dec 18, Fri 2026. In addition, a transaction history of the same account must be submitted by Dec 21, Mon 2026"
@@ -2238,12 +2277,38 @@
           "quote": "KRW 16,000,000 or more in the name of the applicant … Uzbek applicants: … Applicants must submit a bank balance certificate issued by KDB Bank in Uzbekistan and deposit the same amount … by Dec 18, Fri 2026. In addition, a transaction history of the same account must be submitted by Dec 21, Mon 2026"
         },
         {
+          "kind": "other",
+          "term": "2027-03",
+          "citizenship": "UZ",
+          "mandatory": true,
+          "note": {
+            "en": "The needed sum, 16,000,000 won, is at KDB Bank in Uzbekistan (if you already live in Korea: at the NH Bank branch at the university), or will be there before you send your papers.",
+            "uz": "Kerakli pul, 16 000 000 von, O'zbekistondagi KDB Bankda turibdi (Koreyada yashayotgan bo'lsangiz, universitetdagi NH Bank filialida) yoki hujjat yuborguningizcha o'sha yerda bo'ladi.",
+            "ru": "Нужная сумма, 16 000 000 вон, лежит в KDB Bank в Узбекистане (если вы уже живёте в Корее, в отделении NH Bank при университете) или будет там до того, как вы отправите документы."
+          },
+          "source": "guide",
+          "quote": "KRW 16,000,000 or more in the name of the applicant … Uzbek applicants: … Applicants must submit a bank balance certificate issued by KDB Bank in Uzbekistan and deposit the same amount … by Dec 18, Fri 2026. In addition, a transaction history of the same account must be submitted by Dec 21, Mon 2026"
+        },
+        {
           "kind": "interview",
           "term": "2027-03",
           "note": {
-            "en": "An essay in English and an interview in English (the guide calls this tentative); from abroad by phone or Zoom.",
-            "uz": "Ingliz tilida insho va ingliz tilida suhbat (qo'llanmada: dastlabki reja); xorijdan telefon yoki Zoom orqali.",
-            "ru": "Эссе на английском и собеседование на английском (в руководстве: предварительно); из-за границы по телефону или Zoom."
+            "en": "In English, from abroad by phone or Zoom. The guide calls it tentative.",
+            "uz": "Ingliz tilida, xorijdan telefon yoki Zoom orqali. Qo'llanmada bu dastlabki reja deyilgan.",
+            "ru": "На английском, из-за границы по телефону или Zoom. В руководстве это названо предварительным."
+          },
+          "source": "guide",
+          "quote": "Department of Global Studies: English essay test and Interview in English (Tentative)"
+        },
+        {
+          "kind": "interview",
+          "form": "exam",
+          "term": "2027-03",
+          "mandatory": true,
+          "note": {
+            "en": "An essay in English. The guide calls it tentative and does not say how people abroad write it.",
+            "uz": "Ingliz tilida insho. Qo'llanmada bu dastlabki reja deyilgan, xorijdagilar uni qanday yozishi aytilmagan.",
+            "ru": "Эссе на английском. В руководстве оно названо предварительным и не сказано, как его пишут из-за границы."
           },
           "source": "guide",
           "quote": "Department of Global Studies: English essay test and Interview in English (Tentative)"
@@ -2821,7 +2886,20 @@
             "ru": "Для граждан Узбекистана подходит только местный KDB Bank; для тех, кто уже в Корее, – отделение Nonghyup (NH) при вузе. Деньги должны лежать до окончательного зачисления, потом сдают выписку."
           },
           "source": "guide-graduate",
-          "quote": "he financial guarantee amount already submitted must be deposited by the final admission date. … Applicants holding Uzbek, Vietnamese, Nepalese, or Mongolian nationality must submit the following … KDB Bank branch in Uzbekistan. … The account balance must be KRW 16,000,000 or more"
+          "quote": "financial guarantee amount already submitted must be deposited by the final admission date. … Applicants holding Uzbek, Vietnamese, Nepalese, or Mongolian nationality must submit the following … KDB Bank branch in Uzbekistan. … The account balance must be KRW 16,000,000 or more"
+        },
+        {
+          "kind": "other",
+          "term": "2027-03",
+          "citizenship": "UZ",
+          "mandatory": true,
+          "note": {
+            "en": "The needed sum, 16,000,000 won, is at KDB Bank in Uzbekistan (if you already live in Korea: at the NH Bank branch at the university), or will be there before you send your papers; or a professor of this university or a scholarship vouches for you.",
+            "uz": "Kerakli pul, 16 000 000 von, O'zbekistondagi KDB Bankda turibdi (Koreyada yashayotgan bo'lsangiz, universitetdagi NH Bank filialida) yoki hujjat yuborguningizcha o'sha yerda bo'ladi; yoki sizga shu universitet professori yoki stipendiya kafil bo'ladi.",
+            "ru": "Нужная сумма, 16 000 000 вон, лежит в KDB Bank в Узбекистане (если вы уже живёте в Корее, в отделении NH Bank при университете) или будет там до того, как вы отправите документы; или за вас ручается профессор этого университета либо стипендия."
+          },
+          "source": "guide-graduate",
+          "quote": "financial guarantee amount already submitted must be deposited by the final admission date. … Applicants holding Uzbek, Vietnamese, Nepalese, or Mongolian nationality must submit the following … KDB Bank branch in Uzbekistan. … The account balance must be KRW 16,000,000 or more"
         }
       ],
       "language_routes": [
@@ -3375,7 +3453,20 @@
             "ru": "Для граждан Узбекистана подходит только местный KDB Bank; для тех, кто уже в Корее, – отделение Nonghyup (NH) при вузе. Деньги должны лежать до окончательного зачисления, потом сдают выписку."
           },
           "source": "guide-graduate",
-          "quote": "he financial guarantee amount already submitted must be deposited by the final admission date. … Applicants holding Uzbek, Vietnamese, Nepalese, or Mongolian nationality must submit the following … KDB Bank branch in Uzbekistan. … The account balance must be KRW 16,000,000 or more"
+          "quote": "financial guarantee amount already submitted must be deposited by the final admission date. … Applicants holding Uzbek, Vietnamese, Nepalese, or Mongolian nationality must submit the following … KDB Bank branch in Uzbekistan. … The account balance must be KRW 16,000,000 or more"
+        },
+        {
+          "kind": "other",
+          "term": "2027-03",
+          "citizenship": "UZ",
+          "mandatory": true,
+          "note": {
+            "en": "The needed sum, 16,000,000 won, is at KDB Bank in Uzbekistan (if you already live in Korea: at the NH Bank branch at the university), or will be there before you send your papers; or a professor of this university or a scholarship vouches for you.",
+            "uz": "Kerakli pul, 16 000 000 von, O'zbekistondagi KDB Bankda turibdi (Koreyada yashayotgan bo'lsangiz, universitetdagi NH Bank filialida) yoki hujjat yuborguningizcha o'sha yerda bo'ladi; yoki sizga shu universitet professori yoki stipendiya kafil bo'ladi.",
+            "ru": "Нужная сумма, 16 000 000 вон, лежит в KDB Bank в Узбекистане (если вы уже живёте в Корее, в отделении NH Bank при университете) или будет там до того, как вы отправите документы; или за вас ручается профессор этого университета либо стипендия."
+          },
+          "source": "guide-graduate",
+          "quote": "financial guarantee amount already submitted must be deposited by the final admission date. … Applicants holding Uzbek, Vietnamese, Nepalese, or Mongolian nationality must submit the following … KDB Bank branch in Uzbekistan. … The account balance must be KRW 16,000,000 or more"
         },
         {
           "kind": "interview",
@@ -3882,7 +3973,20 @@
             "ru": "Для граждан Узбекистана подходит только местный KDB Bank; для тех, кто уже в Корее, – отделение Nonghyup (NH) при вузе. Деньги должны лежать до окончательного зачисления, потом сдают выписку."
           },
           "source": "guide-graduate",
-          "quote": "he financial guarantee amount already submitted must be deposited by the final admission date. … Applicants holding Uzbek, Vietnamese, Nepalese, or Mongolian nationality must submit the following … KDB Bank branch in Uzbekistan. … The account balance must be KRW 16,000,000 or more"
+          "quote": "financial guarantee amount already submitted must be deposited by the final admission date. … Applicants holding Uzbek, Vietnamese, Nepalese, or Mongolian nationality must submit the following … KDB Bank branch in Uzbekistan. … The account balance must be KRW 16,000,000 or more"
+        },
+        {
+          "kind": "other",
+          "term": "2027-03",
+          "citizenship": "UZ",
+          "mandatory": true,
+          "note": {
+            "en": "The needed sum, 16,000,000 won, is at KDB Bank in Uzbekistan (if you already live in Korea: at the NH Bank branch at the university), or will be there before you send your papers; or a professor of this university or a scholarship vouches for you.",
+            "uz": "Kerakli pul, 16 000 000 von, O'zbekistondagi KDB Bankda turibdi (Koreyada yashayotgan bo'lsangiz, universitetdagi NH Bank filialida) yoki hujjat yuborguningizcha o'sha yerda bo'ladi; yoki sizga shu universitet professori yoki stipendiya kafil bo'ladi.",
+            "ru": "Нужная сумма, 16 000 000 вон, лежит в KDB Bank в Узбекистане (если вы уже живёте в Корее, в отделении NH Bank при университете) или будет там до того, как вы отправите документы; или за вас ручается профессор этого университета либо стипендия."
+          },
+          "source": "guide-graduate",
+          "quote": "financial guarantee amount already submitted must be deposited by the final admission date. … Applicants holding Uzbek, Vietnamese, Nepalese, or Mongolian nationality must submit the following … KDB Bank branch in Uzbekistan. … The account balance must be KRW 16,000,000 or more"
         }
       ],
       "language_routes": [
@@ -4447,7 +4551,20 @@
             "ru": "Для граждан Узбекистана подходит только местный KDB Bank; для тех, кто уже в Корее, – отделение Nonghyup (NH) при вузе. Деньги должны лежать до окончательного зачисления, потом сдают выписку."
           },
           "source": "guide-graduate",
-          "quote": "he financial guarantee amount already submitted must be deposited by the final admission date. … Applicants holding Uzbek, Vietnamese, Nepalese, or Mongolian nationality must submit the following … KDB Bank branch in Uzbekistan. … The account balance must be KRW 16,000,000 or more"
+          "quote": "financial guarantee amount already submitted must be deposited by the final admission date. … Applicants holding Uzbek, Vietnamese, Nepalese, or Mongolian nationality must submit the following … KDB Bank branch in Uzbekistan. … The account balance must be KRW 16,000,000 or more"
+        },
+        {
+          "kind": "other",
+          "term": "2027-03",
+          "citizenship": "UZ",
+          "mandatory": true,
+          "note": {
+            "en": "The needed sum, 16,000,000 won, is at KDB Bank in Uzbekistan (if you already live in Korea: at the NH Bank branch at the university), or will be there before you send your papers; or a professor of this university or a scholarship vouches for you.",
+            "uz": "Kerakli pul, 16 000 000 von, O'zbekistondagi KDB Bankda turibdi (Koreyada yashayotgan bo'lsangiz, universitetdagi NH Bank filialida) yoki hujjat yuborguningizcha o'sha yerda bo'ladi; yoki sizga shu universitet professori yoki stipendiya kafil bo'ladi.",
+            "ru": "Нужная сумма, 16 000 000 вон, лежит в KDB Bank в Узбекистане (если вы уже живёте в Корее, в отделении NH Bank при университете) или будет там до того, как вы отправите документы; или за вас ручается профессор этого университета либо стипендия."
+          },
+          "source": "guide-graduate",
+          "quote": "financial guarantee amount already submitted must be deposited by the final admission date. … Applicants holding Uzbek, Vietnamese, Nepalese, or Mongolian nationality must submit the following … KDB Bank branch in Uzbekistan. … The account balance must be KRW 16,000,000 or more"
         },
         {
           "kind": "interview",
@@ -4936,7 +5053,20 @@
             "ru": "Для граждан Узбекистана подходит только местный KDB Bank; для тех, кто уже в Корее, – отделение Nonghyup (NH) при вузе. Деньги должны лежать до окончательного зачисления, потом сдают выписку."
           },
           "source": "guide-graduate",
-          "quote": "he financial guarantee amount already submitted must be deposited by the final admission date. … Applicants holding Uzbek, Vietnamese, Nepalese, or Mongolian nationality must submit the following … KDB Bank branch in Uzbekistan. … The account balance must be KRW 16,000,000 or more"
+          "quote": "financial guarantee amount already submitted must be deposited by the final admission date. … Applicants holding Uzbek, Vietnamese, Nepalese, or Mongolian nationality must submit the following … KDB Bank branch in Uzbekistan. … The account balance must be KRW 16,000,000 or more"
+        },
+        {
+          "kind": "other",
+          "term": "2027-03",
+          "citizenship": "UZ",
+          "mandatory": true,
+          "note": {
+            "en": "The needed sum, 16,000,000 won, is at KDB Bank in Uzbekistan (if you already live in Korea: at the NH Bank branch at the university), or will be there before you send your papers; or a professor of this university or a scholarship vouches for you.",
+            "uz": "Kerakli pul, 16 000 000 von, O'zbekistondagi KDB Bankda turibdi (Koreyada yashayotgan bo'lsangiz, universitetdagi NH Bank filialida) yoki hujjat yuborguningizcha o'sha yerda bo'ladi; yoki sizga shu universitet professori yoki stipendiya kafil bo'ladi.",
+            "ru": "Нужная сумма, 16 000 000 вон, лежит в KDB Bank в Узбекистане (если вы уже живёте в Корее, в отделении NH Bank при университете) или будет там до того, как вы отправите документы; или за вас ручается профессор этого университета либо стипендия."
+          },
+          "source": "guide-graduate",
+          "quote": "financial guarantee amount already submitted must be deposited by the final admission date. … Applicants holding Uzbek, Vietnamese, Nepalese, or Mongolian nationality must submit the following … KDB Bank branch in Uzbekistan. … The account balance must be KRW 16,000,000 or more"
         }
       ],
       "language_routes": [

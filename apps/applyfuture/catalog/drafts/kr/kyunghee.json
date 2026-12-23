@@ -198,9 +198,9 @@
           "kind": "funds",
           "term": "2027-03",
           "note": {
-            "en": "A bank certificate that is good enough for the student visa is asked for after admission; the guide names no amount.",
-            "uz": "Qabuldan keyin talabalik vizasiga yaraydigan bank ma'lumotnomasi so'raladi; qo'llanmada summa yozilmagan.",
-            "ru": "После зачисления просят справку банка, подходящую для студенческой визы; сумма в правилах не названа."
+            "en": "A bank certificate that is good enough for the student visa is asked for after admission; the guide names no amount. The guide for graduate students asks for 20,000,000 won: ask whether it is the same for you.",
+            "uz": "Qabuldan keyin talabalik vizasiga yaraydigan bank ma'lumotnomasi so'raladi; qo'llanmada summa yozilmagan. Magistratura qo'llanmasida 20 000 000 von so'ralgan: sizga ham shundaymi, shuni so'rang.",
+            "ru": "После зачисления просят справку банка, подходящую для студенческой визы; сумма в правилах не названа. В правилах для магистрантов это 20 000 000 вон: спросите, так ли это и для вас."
           },
           "source": "guide",
           "said": false
@@ -231,7 +231,8 @@
             "ru": "Засчитывают только курсы языковых институтов этого вуза, законченные не раньше чем за два года до начала приёма."
           },
           "source": "guide",
-          "quote": "b) Enrolled in and completed Intermediate 2 Korean Language Course through KHU-affiliated language institutes … ② Having completed Level 4(Intermediate 2) from the KHU affiliated language institutes"
+          "quote": "b) Enrolled in and completed Intermediate 2 Korean Language Course through KHU-affiliated language institutes (Applicants must have … completed the courses less than 2 years from the beginning date of the online application) … ② Having completed Level 4(Intermediate 2) from the KHU affiliated language institutes",
+          "max_months": 24
         },
         {
           "kind": "own_exam",
@@ -689,9 +690,9 @@
           "kind": "funds",
           "term": "2027-03",
           "note": {
-            "en": "A bank certificate that is good enough for the student visa is asked for after admission; the guide names no amount.",
-            "uz": "Qabuldan keyin talabalik vizasiga yaraydigan bank ma'lumotnomasi so'raladi; qo'llanmada summa yozilmagan.",
-            "ru": "После зачисления просят справку банка, подходящую для студенческой визы; сумма в правилах не названа."
+            "en": "A bank certificate that is good enough for the student visa is asked for after admission; the guide names no amount. The guide for graduate students asks for 20,000,000 won: ask whether it is the same for you.",
+            "uz": "Qabuldan keyin talabalik vizasiga yaraydigan bank ma'lumotnomasi so'raladi; qo'llanmada summa yozilmagan. Magistratura qo'llanmasida 20 000 000 von so'ralgan: sizga ham shundaymi, shuni so'rang.",
+            "ru": "После зачисления просят справку банка, подходящую для студенческой визы; сумма в правилах не названа. В правилах для магистрантов это 20 000 000 вон: спросите, так ли это и для вас."
           },
           "source": "guide",
           "said": false
@@ -1105,15 +1106,16 @@
           "kind": "funds",
           "term": "2027-03",
           "note": {
-            "en": "A bank certificate that is good enough for the student visa is asked for after admission; the guide names no amount.",
-            "uz": "Qabuldan keyin talabalik vizasiga yaraydigan bank ma'lumotnomasi so'raladi; qo'llanmada summa yozilmagan.",
-            "ru": "После зачисления просят справку банка, подходящую для студенческой визы; сумма в правилах не названа."
+            "en": "A bank certificate that is good enough for the student visa is asked for after admission; the guide names no amount. The guide for graduate students asks for 20,000,000 won: ask whether it is the same for you.",
+            "uz": "Qabuldan keyin talabalik vizasiga yaraydigan bank ma'lumotnomasi so'raladi; qo'llanmada summa yozilmagan. Magistratura qo'llanmasida 20 000 000 von so'ralgan: sizga ham shundaymi, shuni so'rang.",
+            "ru": "После зачисления просят справку банка, подходящую для студенческой визы; сумма в правилах не названа. В правилах для магистрантов это 20 000 000 вон: спросите, так ли это и для вас."
           },
           "source": "guide",
           "said": false
         },
         {
-          "kind": "contest",
+          "kind": "interview",
+          "form": "exam",
           "term": "2027-03",
           "note": {
             "en": "Half of the points are for a practical test. For music and dance in Seoul you have to come and perform there; dancers also send a video beforehand.",
@@ -1122,6 +1124,18 @@
           },
           "source": "guide",
           "quote": "•College of Music, College of Fine Arts, School of Dance … 50%  50%  100% … Offline Practical Test … Offline Practical Test (Advance Video Submission)"
+        },
+        {
+          "kind": "other",
+          "term": "2027-03",
+          "mandatory": true,
+          "note": {
+            "en": "You do not choose composition, opera, piano or dance, or you can come to Seoul for the practical test. Dancers also send a video beforehand; in fine arts and Postmodern Music a video is enough.",
+            "uz": "Siz kompozitsiya, opera, fortepiano yoki raqsni tanlamaysiz yoki amaliy sinovga Seulga kela olasiz. Raqsga topshirganlar oldindan video ham yuboradi; tasviriy san'at va Postmodern Musicda videoning o'zi yetadi.",
+            "ru": "Вы не выбираете композицию, оперу, фортепиано или танец или сможете приехать в Сеул на практический экзамен. На танец ещё заранее присылают видео; в изобразительном искусстве и Postmodern Music видео достаточно."
+          },
+          "source": "guide",
+          "quote": "1) College of Music … - Offline Practical Test … 2) School of Dance … - Offline Practical Test (Advance Video Submission)"
         }
       ],
       "language_routes": [
@@ -1149,7 +1163,8 @@
             "ru": "Засчитывают только курсы языковых институтов этого вуза, законченные не раньше чем за два года до начала приёма."
           },
           "source": "guide",
-          "quote": "b) Enrolled in and completed Intermediate 2 Korean Language Course through KHU-affiliated language institutes … ② Having completed Level 4(Intermediate 2) from the KHU affiliated language institutes"
+          "quote": "b) Enrolled in and completed Intermediate 2 Korean Language Course through KHU-affiliated language institutes (Applicants must have … completed the courses less than 2 years from the beginning date of the online application) … ② Having completed Level 4(Intermediate 2) from the KHU affiliated language institutes",
+          "max_months": 24
         },
         {
           "kind": "own_exam",
@@ -1589,9 +1604,9 @@
           "kind": "funds",
           "term": "2027-03",
           "note": {
-            "en": "A bank certificate that is good enough for the student visa is asked for after admission; the guide names no amount.",
-            "uz": "Qabuldan keyin talabalik vizasiga yaraydigan bank ma'lumotnomasi so'raladi; qo'llanmada summa yozilmagan.",
-            "ru": "После зачисления просят справку банка, подходящую для студенческой визы; сумма в правилах не названа."
+            "en": "A bank certificate that is good enough for the student visa is asked for after admission; the guide names no amount. The guide for graduate students asks for 20,000,000 won: ask whether it is the same for you.",
+            "uz": "Qabuldan keyin talabalik vizasiga yaraydigan bank ma'lumotnomasi so'raladi; qo'llanmada summa yozilmagan. Magistratura qo'llanmasida 20 000 000 von so'ralgan: sizga ham shundaymi, shuni so'rang.",
+            "ru": "После зачисления просят справку банка, подходящую для студенческой визы; сумма в правилах не названа. В правилах для магистрантов это 20 000 000 вон: спросите, так ли это и для вас."
           },
           "source": "guide",
           "said": false
@@ -2078,12 +2093,11 @@
         },
         {
           "kind": "other",
-          "mandatory": false,
           "term": "2027-03",
           "note": {
-            "en": "Only for Nursing: a bachelor's in nursing.",
-            "uz": "Faqat Nursing uchun: hamshiralik bakalavri.",
-            "ru": "Только для Nursing: бакалавр сестринского дела."
+            "en": "You do not choose Nursing, or you have a bachelor's degree in nursing.",
+            "uz": "Siz Nursing yo'nalishini tanlamaysiz yoki hamshiralik bakalavri darajangiz bor.",
+            "ru": "Вы не выбираете Nursing или у вас степень бакалавра по сестринскому делу."
           },
           "source": "graduate",
           "quote": "Applicants must hold a Bachelor’s degree from nursing college … Nursing  Bachelor’s degree before 2027.02.28.(Sun)"
@@ -2958,6 +2972,18 @@
           },
           "source": "graduate",
           "quote": "※ Departments with (remote or in-person) interview and audition will be informed at website after"
+        },
+        {
+          "kind": "other",
+          "term": "2027-03",
+          "mandatory": true,
+          "note": {
+            "en": "You do not choose Integrated Korean Studies, or you do not need a student visa: it is held only online, and the university gives no visa papers for it.",
+            "uz": "Siz Integrated Korean Studies yo'nalishini tanlamaysiz yoki sizga talaba vizasi kerak emas: u faqat onlayn o'tadi, universitet unga viza hujjati bermaydi.",
+            "ru": "Вы не выбираете Integrated Korean Studies или студенческая виза вам не нужна: оно идёт только онлайн, и университет не даёт на него документов для визы."
+          },
+          "source": "graduate",
+          "quote": "Integrated Korean Studies  ※ All classes will be conducted online, no student visa (D-2) issued"
         }
       ],
       "language_routes": [
@@ -3436,6 +3462,18 @@
           },
           "source": "graduate",
           "quote": "※ Departments with (remote or in-person) interview and audition will be informed at website after"
+        },
+        {
+          "kind": "other",
+          "term": "2027-03",
+          "mandatory": true,
+          "note": {
+            "en": "You do not choose Integrated Korean Studies, or you do not need a student visa: it is held only online, and the university gives no visa papers for it.",
+            "uz": "Siz Integrated Korean Studies yo'nalishini tanlamaysiz yoki sizga talaba vizasi kerak emas: u faqat onlayn o'tadi, universitet unga viza hujjati bermaydi.",
+            "ru": "Вы не выбираете Integrated Korean Studies или студенческая виза вам не нужна: оно идёт только онлайн, и университет не даёт на него документов для визы."
+          },
+          "source": "graduate",
+          "quote": "Integrated Korean Studies  ※ All classes will be conducted online, no student visa (D-2) issued"
         }
       ],
       "language_routes": [

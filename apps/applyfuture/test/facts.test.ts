@@ -4,7 +4,7 @@ import { DatabaseSync } from 'node:sqlite';
 import { describe, expect, it } from 'vitest';
 import { programFor, type University } from '../src/shared/catalog';
 import { cleanFact, cleanInstitution, columnsOf, FACT_TABLES, fromColumns, PROGRAM_TABLES, readDraft, toColumns, type FactTable, type Raw } from '../src/shared/facts';
-import { compile, compileVisa, oldestCheck, type FactState } from '../src/shared/publish';
+import { briefOf, compile, compileVisa, oldestCheck, type FactState } from '../src/shared/publish';
 import { demoDrafts, demoFiles, recordOf } from './demo';
 import { TODAY } from './sample';
 
@@ -35,6 +35,21 @@ describe('one fact', () => {
     expect(one('programs', { code: 'x', level: 'bachelor', name: { en: 'X' }, teach: ['en'], fields: ['it'], apply_url: 'javascript:alert(1)' })).toBe('apply_url:invalid');
     expect(problems('required_documents', { type: 'passport', requierd: true })).toEqual(['requierd:unknown']);
   });
+  it('which certificates count, what is one of several, and which day the post has to be out', () => {
+    const cert = { kind: 'certificate', test: 'ielts', min_total: 5.5 };
+    const note = { en: 'Only the one taken on paper' };
+    expect(problems('language_routes', { ...cert, issued_from: '2025-02-04', max_months: 24, only: true, note })).toEqual([]);
+    expect(problems('language_routes', { ...cert, only: true })).toEqual(['note:required']);
+    expect(problems('language_routes', { ...cert, issued_from: '2025-02-30', max_months: 0 })).toEqual(['issued_from:invalid', 'max_months:invalid']);
+    expect(problems('language_routes', { kind: 'conditional', language: 'de', max_months: 24 })).toEqual(['test:required']);
+    expect(problems('admission_requirements', { kind: 'exam', test: 'sat', min: 960, issued_from: '2024-01-01', group: 'aptitude' })).toEqual([]);
+    expect(problems('admission_requirements', { kind: 'other', note, group: 'Two words' })).toEqual(['group:invalid']);
+    expect(problems('admission_requirements', { kind: 'years', min: 12, foundation: true })).toEqual([]);
+    expect(problems('admission_requirements', { kind: 'interview', form: 'exam', place: 'onsite' })).toEqual([]);
+    expect(problems('admission_requirements', { kind: 'interview', form: 'talk' })).toEqual(['form:invalid']);
+    expect(problems('intakes', { term: '2027-03', closes: '2027-01-01', docs_by: '2027-01-06', postmark: true })).toEqual([]);
+    expect(problems('intakes', { term: '2027-03', closes: '2027-01-01', postmark: true })).toEqual(['docs_by:required']);
+  });
   it('what the page does not say has nothing but its kind', () => {
     expect(problems('language_routes', { kind: 'any', said: false })).toEqual([]);
     expect(problems('language_routes', { kind: 'any' })).toEqual(['kind:invalid']);
@@ -53,7 +68,7 @@ describe('one fact', () => {
 
 describe('in the database', () => {
   const db = new DatabaseSync(':memory:');
-  for (const f of ['0001_init.sql', '0002_moves.sql']) db.exec(readFileSync(new URL(`../migrations/${f}`, import.meta.url), 'utf8'));
+  for (const f of ['0001_init.sql', '0002_moves.sql', '0006_postmark.sql']) db.exec(readFileSync(new URL(`../migrations/${f}`, import.meta.url), 'utf8'));
 
   it('has every column the rows are written to', () => {
     for (const table of FACT_TABLES) {
@@ -86,7 +101,10 @@ describe('in the database', () => {
     expect(n).toBeGreaterThan(80);
     for (const [table, row] of [
       ['language_routes', { kind: 'conditional', test: 'ielts', min_total: 4.5, course: 'language-en', language: 'en' }], ['language_routes', { kind: 'certificate', test: 'ielts', min_total: 6, sections: { writing: 5.5 }, to_start: true }],
-      ['admission_requirements', { kind: 'education', need: 'school', expected: false }], ['admission_requirements', { kind: 'foreign' }], ['country_visa_rules', { kind: 'funds', amount: 20000, currency: 'USD', citizenship: 'UZ', levels: ['language'] }],
+      ['admission_requirements', { kind: 'education', need: 'school', expected: false }],
+      ['language_routes', { kind: 'certificate', test: 'cefr_de', min_total: 6, issued_from: '2024-09-15', max_months: 24, only: true, note: { en: 'x' } }], ['intakes', { term: '2027-03', docs_by: '2027-01-06', postmark: true }],
+      ['admission_requirements', { kind: 'exam', test: 'sat', min: 960, issued_from: '2024-01-01', group: 'aptitude' }], ['admission_requirements', { kind: 'years', min: 12, foundation: true }], ['admission_requirements', { kind: 'interview', form: 'exam', place: 'onsite' }],
+      ['admission_requirements', { kind: 'foreign' }], ['country_visa_rules', { kind: 'funds', amount: 20000, currency: 'USD', citizenship: 'UZ', levels: ['language'] }],
     ] as [FactTable, Raw][]) {
       const { clean, back } = put(table, row);
       expect(back).toEqual(clean);
@@ -176,6 +194,45 @@ describe('what students read', () => {
     expect(silent('unknown')[0]).toMatchObject({ min: null, max: null });
     // What nobody has looked at yet stays inside, its note too.
     expect(JSON.stringify(silent('draft'))).not.toContain('January');
+  });
+
+  /** The programme taught in Korean, with rows written over or added. */
+  const written = (table: 'admission_requirements' | 'language_routes' | 'required_documents' | 'intakes', rows: (Raw & { state?: FactState })[], keep = false) => {
+    const r = recordOf(draft());
+    const facts = r.programs[1].facts;
+    const [first] = facts[table];
+    facts[table] = [...(keep ? facts[table] : []), ...rows.map(({ state = 'confirmed', ...raw }, n) => ({ ...first, id: 2000 + n, state, row: { ...cleanFact(table, raw).row } }))];
+    return compile(r);
+  };
+  it('the newer fields come out where the rules look for them', () => {
+    const needs = ko(written('admission_requirements', [
+      { kind: 'years', min: 12, foundation: true }, { kind: 'interview', form: 'exam', place: 'onsite' },
+      { kind: 'exam', test: 'sat', min: 960, issued_from: '2024-01-01', group: 'aptitude' }, { kind: 'other', group: 'aptitude', note: { en: 'TestAS' }, said: false, state: 'unknown' },
+    ])).needs;
+    expect(needs.map((n) => [n.kind, n.value, n.group])).toEqual([
+      ['years', { min: 12, foundation: true }, undefined], ['interview', { form: 'exam', place: 'onsite' }, undefined], ['exam', { test: 'sat', min: 960, issued_from: '2024-01-01' }, 'aptitude'], ['other', null, 'aptitude'],
+    ]);
+    const u = written('language_routes', [{ kind: 'certificate', test: 'cefr_de', min_total: 6, issued_from: '2024-09-15', max_months: 24, only: true, note: { en: 'Goethe' } }]);
+    expect(ko(u).routes[0]).toMatchObject({ issued_from: '2024-09-15', max_months: 24, only: true });
+    // The lists have to know which note was answered.
+    expect(ko(briefOf(u)).routes[0].note).toMatchObject({ en: 'Goethe' });
+    expect(ko(written('intakes', [{ term: '2027-03', closes: '2027-01-01', docs_by: '2027-01-06', postmark: true }])).intakes[0]).toMatchObject({ docs_by: '2027-01-06', postmark: true });
+  });
+  it('an entrance exam is no interview', () => {
+    const asked = (row: Raw) => ko(written('admission_requirements', [row])).interview;
+    expect(asked({ kind: 'interview', form: 'exam' })).toBe(asked({ kind: 'contest' }));
+    expect(asked({ kind: 'interview' })).toBe('yes');
+  });
+  it('papers the page does not name stand apart from those it does', () => {
+    const gap = { type: 'uni_diploma', said: false, note: { en: 'The list could not be opened' } };
+    const p = ko(written('required_documents', [{ ...gap, state: 'unknown' }], true));
+    expect(p.docs.some((d) => d.type === 'uni_diploma')).toBe(false);
+    expect(p.unlisted).toMatchObject([{ type: 'uni_diploma', note: { en: 'The list could not be opened' }, proof: { state: 'unknown', at: TODAY } }]);
+    // One nobody has looked at yet stays inside, and one only some have to bring is no gap.
+    for (const more of [{ state: 'draft' as const }, { state: 'unknown' as const, required: false }, { state: 'unknown' as const, later: true }]) expect(ko(written('required_documents', [{ ...gap, ...more }], true)).unlisted).toBeUndefined();
+    // It may hold for the citizens of one country alone.
+    const uz = ko(written('required_documents', [{ ...gap, state: 'unknown', citizenship: 'UZ' }], true));
+    expect([programFor(uz, 'UZ').unlisted?.length, programFor(uz, 'KZ').unlisted]).toEqual([1, undefined]);
   });
 
   it('terms of their own for citizens of one country', () => {

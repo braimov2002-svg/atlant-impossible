@@ -265,6 +265,19 @@
     },
     {
      "kind": "other",
+     "term": "2027-09",
+     "citizenship": "UZ",
+     "mandatory": true,
+     "note": {
+      "en": "The needed sum, 16,000 US dollars, is at KDB Bank in Uzbekistan, or will be there by the time the bank paper is asked for after admission.",
+      "uz": "Kerakli pul, 16 000 AQSh dollari, O'zbekistondagi KDB Bankda turibdi yoki qabuldan keyin bank hujjati so'ralguncha o'sha yerda bo'ladi.",
+      "ru": "Нужная сумма, 16 000 долларов США, лежит в KDB Bank в Узбекистане или будет там к тому времени, когда после зачисления спросят банковскую справку."
+     },
+     "source": "handbook-fall",
+     "quote": "Applicants with Uzbekistan nationality must submit a bank balance certificate of at least USD 16,000 issued by a KDB Bank … Both foreign currency accounts (USD) and local currency accounts (UZS/soum) are accepted."
+    },
+    {
+     "kind": "other",
      "mandatory": false,
      "citizenship": "UZ",
      "note": {
@@ -278,11 +291,10 @@
     },
     {
      "kind": "other",
-     "mandatory": false,
      "note": {
-      "en": "Portfolio for arts, sports, physical education and design technology: works or a video. Other majors need none.",
-      "uz": "San'at, sport, jismoniy tarbiya va dizayn texnologiyasi uchun portfolio: ishlar yoki video. Boshqa yo'nalishlarga kerak emas.",
-      "ru": "Портфолио для искусства, спорта, физкультуры и дизайн-технологий: работы или видео. Для других направлений не нужно."
+      "en": "You do not choose arts, sports, physical education or design technology, or you will hand in a portfolio: works or a video.",
+      "uz": "Siz san'at, sport, jismoniy tarbiya yoki dizayn texnologiyasini tanlamaysiz yoki portfolio topshirasiz: ishlar yoki video.",
+      "ru": "Вы не выбираете искусство, спорт, физкультуру или дизайн-технологии или сдадите портфолио: работы или видео."
      },
      "source": "handbook-fall",
      "quote": "Applicants to the College of Arts & Sports, Department of Physical Education, and Department of … Design Technology are required to submit performance evaluation materials (portfolio).",
@@ -320,8 +332,9 @@
       "ru": "Программа корейского языка при университете в Корее, законченная не более 2 лет назад."
      },
      "source": "handbook-fall",
-     "quote": "Level 4 or higher from a Korean language … program at a university in Korea",
-     "term": "2027-09"
+     "quote": "Level 4 or higher from a Korean language … program at a university in Korea … certificate of Korean language program completion within the last 2 years",
+     "term": "2027-09",
+     "max_months": 24
     },
     {
      "kind": "certificate",
@@ -333,8 +346,9 @@
       "ru": "Институт короля Седжона: закончен курс Intermediate 4A или выше. Об онлайн-курсах в правилах не сказано. Сертификату не больше 2 лет."
      },
      "source": "handbook-fall",
-     "quote": "program at a university in Korea or King Sejong institute intermediate-4A course … completed or higher",
-     "term": "2027-09"
+     "quote": "program at a university in Korea or King Sejong institute intermediate-4A course … completed or higher … certificate of Korean language program completion within the last 2 years",
+     "term": "2027-09",
+     "max_months": 24
     }
    ],
    "tuition_fees": [
@@ -683,6 +697,19 @@
     },
     {
      "kind": "other",
+     "term": "2027-09",
+     "citizenship": "UZ",
+     "mandatory": true,
+     "note": {
+      "en": "The needed sum, 16,000 US dollars, is at KDB Bank in Uzbekistan, or will be there by the time the bank paper is asked for after admission.",
+      "uz": "Kerakli pul, 16 000 AQSh dollari, O'zbekistondagi KDB Bankda turibdi yoki qabuldan keyin bank hujjati so'ralguncha o'sha yerda bo'ladi.",
+      "ru": "Нужная сумма, 16 000 долларов США, лежит в KDB Bank в Узбекистане или будет там к тому времени, когда после зачисления спросят банковскую справку."
+     },
+     "source": "handbook-fall",
+     "quote": "Applicants with Uzbekistan nationality must submit a bank balance certificate of at least USD 16,000 issued by a KDB Bank … Both foreign currency accounts (USD) and local currency accounts (UZS/soum) are accepted."
+    },
+    {
+     "kind": "other",
      "mandatory": false,
      "citizenship": "UZ",
      "note": {
@@ -743,8 +770,9 @@
       "ru": "Программа корейского языка при университете в Корее, законченная не более 2 лет назад."
      },
      "source": "handbook-fall",
-     "quote": "TOPIK Level 2 or completion of … Level 3 Korean language course … at a Korean university language",
-     "term": "2027-09"
+     "quote": "TOPIK Level 2 or completion of … Level 3 Korean language course … at a Korean university language … certificate of Korean language program completion within the last 2 years",
+     "term": "2027-09",
+     "max_months": 24
     },
     {
      "kind": "certificate",
@@ -756,8 +784,9 @@
       "ru": "Институт короля Седжона: закончен курс Intermediate 4A или выше. Об онлайн-курсах в правилах не сказано. Сертификату не больше 2 лет."
      },
      "source": "handbook-fall",
-     "quote": "program at a university in Korea or King Sejong institute intermediate-4A course … completed or higher",
-     "term": "2027-09"
+     "quote": "program at a university in Korea or King Sejong institute intermediate-4A course … completed or higher … certificate of Korean language program completion within the last 2 years",
+     "term": "2027-09",
+     "max_months": 24
     }
    ],
    "tuition_fees": [
@@ -1089,6 +1118,19 @@
     },
     {
      "kind": "other",
+     "term": "2027-09",
+     "citizenship": "UZ",
+     "mandatory": true,
+     "note": {
+      "en": "The needed sum, 16,000 US dollars, is at KDB Bank in Uzbekistan, or will be there by the time the bank paper is asked for after admission.",
+      "uz": "Kerakli pul, 16 000 AQSh dollari, O'zbekistondagi KDB Bankda turibdi yoki qabuldan keyin bank hujjati so'ralguncha o'sha yerda bo'ladi.",
+      "ru": "Нужная сумма, 16 000 долларов США, лежит в KDB Bank в Узбекистане или будет там к тому времени, когда после зачисления спросят банковскую справку."
+     },
+     "source": "handbook-fall",
+     "quote": "Applicants with Uzbekistan nationality must submit a bank balance certificate of at least USD 16,000 issued by a KDB Bank … Both foreign currency accounts (USD) and local currency accounts (UZS/soum) are accepted."
+    },
+    {
+     "kind": "other",
      "mandatory": false,
      "citizenship": "UZ",
      "note": {
@@ -1120,26 +1162,28 @@
      "test": "toefl",
      "min_total": 71,
      "note": {
-      "en": "For tests taken before 21 January 2026. MyBest scores are accepted, the Home Edition is not.",
-      "uz": "2026-yil 21-yanvargacha topshirilgan testlar uchun. MyBest qabul qilinadi, Home Edition qabul qilinmaydi.",
-      "ru": "Для тестов до 21 января 2026 года. MyBest принимают, Home Edition нет."
+      "en": "Only the TOEFL iBT taken at a test centre counts, not the Home Edition. This is the old scale, for tests taken up to 20 January 2026. MyBest scores are accepted.",
+      "uz": "Faqat test markazida topshirilgan TOEFL iBT hisobga olinadi, Home Edition emas. Bu eski shkala, 2026-yil 20-yanvargacha topshirilgan testlar uchun. MyBest natijasi qabul qilinadi.",
+      "ru": "Считается только TOEFL iBT, сданный в центре тестирования, но не Home Edition. Это старая шкала, для тестов по 20 января 2026 года. MyBest принимают."
      },
      "source": "handbook-fall",
-     "quote": "TOEFL iBT 71",
-     "term": "2027-09"
+     "quote": "TOEFL iBT 71 … Online-based tests such as TOEFL iBT Home Edition and IELTS Indicator are not … accepted.",
+     "term": "2027-09",
+     "only": true
     },
     {
      "kind": "certificate",
      "test": "toefl6",
      "min_total": 4,
      "note": {
-      "en": "The new scale, for tests taken from 21 January 2026. The Home Edition is not accepted.",
-      "uz": "Yangi shkala, 2026-yil 21-yanvardan topshirilgan testlar uchun. Home Edition qabul qilinmaydi.",
-      "ru": "Новая шкала, для тестов с 21 января 2026 года. Home Edition не принимают."
+      "en": "Only the TOEFL iBT taken at a test centre counts, not the Home Edition. This is the new scale, for tests taken from 21 January 2026.",
+      "uz": "Faqat test markazida topshirilgan TOEFL iBT hisobga olinadi, Home Edition emas. Bu yangi shkala, 2026-yil 21-yanvardan topshirilgan testlar uchun.",
+      "ru": "Считается только TOEFL iBT, сданный в центре тестирования, но не Home Edition. Это новая шкала, для тестов с 21 января 2026 года."
      },
      "source": "handbook-fall",
-     "quote": "TOEFL iBT 4(for applicants who took the test … after January 21,2026) or above",
-     "term": "2027-09"
+     "quote": "TOEFL iBT 4(for applicants who took the test … after January 21,2026) or above … Online-based tests such as TOEFL iBT Home Edition and IELTS Indicator are not … accepted.",
+     "term": "2027-09",
+     "only": true
     }
    ],
    "tuition_fees": [
@@ -1515,6 +1559,19 @@
     },
     {
      "kind": "other",
+     "term": "2027-03",
+     "citizenship": "UZ",
+     "mandatory": true,
+     "note": {
+      "en": "The needed sum, 16,000 US dollars, is at KDB Bank in Uzbekistan, or will be put there after admission, on a deposit of at least one month.",
+      "uz": "Kerakli pul, 16 000 AQSh dollari, O'zbekistondagi KDB Bankda kamida bir oylik omonatda turibdi yoki qabuldan keyin shunday qo'yiladi.",
+      "ru": "Нужная сумма, 16 000 долларов США, лежит в KDB Bank в Узбекистане на вкладе не меньше чем на месяц или будет положена так после зачисления."
+     },
+     "source": "grad",
+     "quote": "[Additional notes for Uzbek nationals] … Only bank balance certificates issued by a local branch of a Korean bank (KDB) are … accepted. The certificate must state a deposit period of at least one month. … Minimum balance: KRW 20,000,000 or USD 16,000"
+    },
+    {
+     "kind": "other",
      "mandatory": false,
      "note": {
       "en": "Interview: each department decides whether it holds one, in person, by video or by telephone.",
@@ -1562,8 +1619,9 @@
       "ru": "Языковая программа университета в Корее, законченная не более двух лет назад. Кафедрам с TOPIK 4 или 5 нужен здесь 5-й или 6-й уровень."
      },
      "source": "grad",
-     "quote": "Applicants who have completed Level 4 or higher of a Korean university language program",
-     "term": "2027-03"
+     "quote": "Applicants who have completed Level 4 or higher of a Korean university language program … Only courses completed within two years as of November 30, 2026 will be accepted.",
+     "term": "2027-03",
+     "issued_from": "2024-11-30"
     },
     {
      "kind": "certificate",
@@ -1575,8 +1633,9 @@
       "ru": "Институт короля Седжона: Intermediate 4A и выше, закончен не более двух лет назад. Об онлайн-курсах не сказано."
      },
      "source": "grad",
-     "quote": "Applicants who have completed Intermediate Level 4A or higher at a King Sejong Institute",
-     "term": "2027-03"
+     "quote": "Applicants who have completed Intermediate Level 4A or higher at a King Sejong Institute … Only courses completed within two years as of November 30, 2026 will be accepted.",
+     "term": "2027-03",
+     "issued_from": "2024-11-30"
     }
    ],
    "tuition_fees": [
@@ -1979,6 +2038,19 @@
     },
     {
      "kind": "other",
+     "term": "2027-03",
+     "citizenship": "UZ",
+     "mandatory": true,
+     "note": {
+      "en": "The needed sum, 16,000 US dollars, is at KDB Bank in Uzbekistan, or will be put there after admission, on a deposit of at least one month.",
+      "uz": "Kerakli pul, 16 000 AQSh dollari, O'zbekistondagi KDB Bankda kamida bir oylik omonatda turibdi yoki qabuldan keyin shunday qo'yiladi.",
+      "ru": "Нужная сумма, 16 000 долларов США, лежит в KDB Bank в Узбекистане на вкладе не меньше чем на месяц или будет положена так после зачисления."
+     },
+     "source": "grad",
+     "quote": "[Additional notes for Uzbek nationals] … Only bank balance certificates issued by a local branch of a Korean bank (KDB) are … accepted. The certificate must state a deposit period of at least one month. … Minimum balance: KRW 20,000,000 or USD 16,000"
+    },
+    {
+     "kind": "other",
      "mandatory": false,
      "note": {
       "en": "Interview: each department decides whether it holds one, in person, by video or by telephone.",
@@ -2003,11 +2075,10 @@
     },
     {
      "kind": "other",
-     "mandatory": false,
      "note": {
-      "en": "Medicine only: find your future supervisor in the Department of Medicine before you apply and add a letter from a member of it.",
-      "uz": "Faqat tibbiyot uchun: arizadan oldin tibbiyot kafedrasidan ilmiy rahbar toping va uning a'zosidan tavsiyanoma qo'shing.",
-      "ru": "Только для медицины: до подачи найдите научного руководителя на кафедре медицины и приложите письмо её сотрудника."
+      "en": "You do not choose Medicine, or you have found your future supervisor in the Department of Medicine and a member of it writes a letter for you.",
+      "uz": "Siz tibbiyotni tanlamaysiz yoki tibbiyot kafedrasidan bo'lajak ilmiy rahbarni topgansiz va uning a'zosi sizga tavsiyanoma yozadi.",
+      "ru": "Вы не выбираете медицину или уже нашли научного руководителя на кафедре медицины, и её сотрудник напишет вам письмо."
      },
      "source": "grad",
      "quote": "being assigned an academic advisor … applicants must also submit one letter of recommendation from a",
@@ -2033,8 +2104,9 @@
       "ru": "Языковая программа университета в Корее, законченная не более двух лет назад."
      },
      "source": "grad",
-     "quote": "Applicants who have completed Level 4 or higher of a Korean university language program",
-     "term": "2027-03"
+     "quote": "Applicants who have completed Level 4 or higher of a Korean university language program … Only courses completed within two years as of November 30, 2026 will be accepted.",
+     "term": "2027-03",
+     "issued_from": "2024-11-30"
     },
     {
      "kind": "certificate",
@@ -2046,60 +2118,65 @@
       "ru": "Институт короля Седжона: Intermediate 4A и выше, закончен не более двух лет назад. Об онлайн-курсах не сказано."
      },
      "source": "grad",
-     "quote": "Applicants who have completed Intermediate Level 4A or higher at a King Sejong Institute",
-     "term": "2027-03"
+     "quote": "Applicants who have completed Intermediate Level 4A or higher at a King Sejong Institute … Only courses completed within two years as of November 30, 2026 will be accepted.",
+     "term": "2027-03",
+     "issued_from": "2024-11-30"
     },
     {
      "kind": "certificate",
      "test": "ielts",
      "min_total": 5.5,
      "note": {
-      "en": "Only the Academic module on site. IELTS Online and General are not accepted.",
-      "uz": "Faqat Academic moduli, joyida topshirilgan. IELTS Online va General qabul qilinmaydi.",
-      "ru": "Только модуль Academic, сданный очно. IELTS Online и General не принимают."
+      "en": "Only the Academic module taken on site counts, not IELTS Online and not General.",
+      "uz": "Faqat joyida topshirilgan Academic moduli hisobga olinadi, IELTS Online va General emas.",
+      "ru": "Считается только модуль Academic, сданный очно, но не IELTS Online и не General."
      },
      "source": "grad",
-     "quote": "Applicants who hold TOEFL iBT 4(or 71), TOEIC 700, IELTS 5.5, or TEPS 327 or higher",
-     "term": "2027-03"
+     "quote": "Applicants who hold TOEFL iBT 4(or 71), TOEIC 700, IELTS 5.5, or TEPS 327 or higher … Documents other than the language test scores specified above will not be accepted … TOEFL iBT Home Edition, IELTS General Module, IELTS Online, TOEIC … Special Test",
+     "term": "2027-03",
+     "only": true
     },
     {
      "kind": "certificate",
      "test": "toefl",
      "min_total": 71,
      "note": {
-      "en": "For tests taken up to 20 January 2026. The Home Edition is not accepted, MyBest is.",
-      "uz": "2026-yil 20-yanvargacha topshirilgan testlar uchun. Home Edition qabul qilinmaydi, MyBest qabul qilinadi.",
-      "ru": "Для тестов до 20 января 2026 года. Home Edition не принимают, MyBest принимают."
+      "en": "Only the TOEFL iBT taken at a test centre counts, not the Home Edition. This is the old scale, for tests taken up to 20 January 2026. MyBest scores are accepted.",
+      "uz": "Faqat test markazida topshirilgan TOEFL iBT hisobga olinadi, Home Edition emas. Bu eski shkala, 2026-yil 20-yanvargacha topshirilgan testlar uchun. MyBest natijasi qabul qilinadi.",
+      "ru": "Считается только TOEFL iBT, сданный в центре тестирования, но не Home Edition. Это старая шкала, для тестов по 20 января 2026 года. MyBest принимают."
      },
      "source": "grad",
-     "quote": "Applicants who hold TOEFL iBT 4(or 71), TOEIC 700, IELTS 5.5, or TEPS 327 or higher",
-     "term": "2027-03"
+     "quote": "Applicants who hold TOEFL iBT 4(or 71), TOEIC 700, IELTS 5.5, or TEPS 327 or higher … Documents other than the language test scores specified above will not be accepted … TOEFL iBT Home Edition, IELTS General Module, IELTS Online, TOEIC … Special Test",
+     "term": "2027-03",
+     "only": true
     },
     {
      "kind": "certificate",
      "test": "toefl6",
      "min_total": 4,
      "note": {
-      "en": "The new scale, for tests taken from 21 January 2026.",
-      "uz": "Yangi shkala, 2026-yil 21-yanvardan topshirilgan testlar uchun.",
-      "ru": "Новая шкала, для тестов с 21 января 2026 года."
+      "en": "Only the TOEFL iBT taken at a test centre counts, not the Home Edition. This is the new scale, for tests taken from 21 January 2026.",
+      "uz": "Faqat test markazida topshirilgan TOEFL iBT hisobga olinadi, Home Edition emas. Bu yangi shkala, 2026-yil 21-yanvardan topshirilgan testlar uchun.",
+      "ru": "Считается только TOEFL iBT, сданный в центре тестирования, но не Home Edition. Это новая шкала, для тестов с 21 января 2026 года."
      },
      "source": "grad",
-     "quote": "Applicants who hold TOEFL iBT 4(or 71), TOEIC 700, IELTS 5.5, or TEPS 327 or higher",
-     "term": "2027-03"
+     "quote": "Applicants who hold TOEFL iBT 4(or 71), TOEIC 700, IELTS 5.5, or TEPS 327 or higher … Documents other than the language test scores specified above will not be accepted … TOEFL iBT Home Edition, IELTS General Module, IELTS Online, TOEIC … Special Test",
+     "term": "2027-03",
+     "only": true
     },
     {
      "kind": "certificate",
      "test": "toeic",
      "min_total": 700,
      "note": {
-      "en": "Only the regular test, not the institutional one. A result from abroad comes in a sealed envelope from ETS.",
-      "uz": "Faqat oddiy test, institutsional emas. Chet eldagi natija ETS dan muhrlangan konvertda keladi.",
-      "ru": "Только обычный тест, не институциональный. Результат из-за границы нужен в запечатанном конверте от ETS."
+      "en": "Only the regular TOEIC counts, not the institutional one. A result from abroad comes in a sealed envelope from ETS.",
+      "uz": "Faqat oddiy TOEIC hisobga olinadi, institutsional emas. Chet eldagi natija ETS dan muhrlangan konvertda keladi.",
+      "ru": "Считается только обычный TOEIC, не институциональный. Результат из-за границы нужен в запечатанном конверте от ETS."
      },
      "source": "grad",
-     "quote": "Applicants who hold TOEFL iBT 4(or 71), TOEIC 700, IELTS 5.5, or TEPS 327 or higher",
-     "term": "2027-03"
+     "quote": "Applicants who hold TOEFL iBT 4(or 71), TOEIC 700, IELTS 5.5, or TEPS 327 or higher … Documents other than the language test scores specified above will not be accepted … TOEFL iBT Home Edition, IELTS General Module, IELTS Online, TOEIC … Special Test",
+     "term": "2027-03",
+     "only": true
     },
     {
      "kind": "certificate",
@@ -2492,6 +2569,19 @@
     },
     {
      "kind": "other",
+     "term": "2027-03",
+     "citizenship": "UZ",
+     "mandatory": true,
+     "note": {
+      "en": "The needed sum, 16,000 US dollars, is at KDB Bank in Uzbekistan, or will be put there after admission, on a deposit of at least one month.",
+      "uz": "Kerakli pul, 16 000 AQSh dollari, O'zbekistondagi KDB Bankda kamida bir oylik omonatda turibdi yoki qabuldan keyin shunday qo'yiladi.",
+      "ru": "Нужная сумма, 16 000 долларов США, лежит в KDB Bank в Узбекистане на вкладе не меньше чем на месяц или будет положена так после зачисления."
+     },
+     "source": "grad",
+     "quote": "[Additional notes for Uzbek nationals] … Only bank balance certificates issued by a local branch of a Korean bank (KDB) are … accepted. The certificate must state a deposit period of at least one month. … Minimum balance: KRW 20,000,000 or USD 16,000"
+    },
+    {
+     "kind": "other",
      "mandatory": false,
      "note": {
       "en": "Interview: each department decides whether it holds one, in person, by video or by telephone.",
@@ -2521,52 +2611,56 @@
      "test": "ielts",
      "min_total": 5.5,
      "note": {
-      "en": "Only the Academic module on site. IELTS Online and General are not accepted.",
-      "uz": "Faqat Academic moduli, joyida topshirilgan. IELTS Online va General qabul qilinmaydi.",
-      "ru": "Только модуль Academic, сданный очно. IELTS Online и General не принимают."
+      "en": "Only the Academic module taken on site counts, not IELTS Online and not General.",
+      "uz": "Faqat joyida topshirilgan Academic moduli hisobga olinadi, IELTS Online va General emas.",
+      "ru": "Считается только модуль Academic, сданный очно, но не IELTS Online и не General."
      },
      "source": "grad",
-     "quote": "Applicants who hold TOEFL iBT 4(or 71), TOEIC 700, IELTS 5.5, or TEPS 327 or higher",
-     "term": "2027-03"
+     "quote": "Applicants who hold TOEFL iBT 4(or 71), TOEIC 700, IELTS 5.5, or TEPS 327 or higher … Documents other than the language test scores specified above will not be accepted … TOEFL iBT Home Edition, IELTS General Module, IELTS Online, TOEIC … Special Test",
+     "term": "2027-03",
+     "only": true
     },
     {
      "kind": "certificate",
      "test": "toefl",
      "min_total": 71,
      "note": {
-      "en": "For tests taken up to 20 January 2026. The Home Edition is not accepted, MyBest is.",
-      "uz": "2026-yil 20-yanvargacha topshirilgan testlar uchun. Home Edition qabul qilinmaydi, MyBest qabul qilinadi.",
-      "ru": "Для тестов до 20 января 2026 года. Home Edition не принимают, MyBest принимают."
+      "en": "Only the TOEFL iBT taken at a test centre counts, not the Home Edition. This is the old scale, for tests taken up to 20 January 2026. MyBest scores are accepted.",
+      "uz": "Faqat test markazida topshirilgan TOEFL iBT hisobga olinadi, Home Edition emas. Bu eski shkala, 2026-yil 20-yanvargacha topshirilgan testlar uchun. MyBest natijasi qabul qilinadi.",
+      "ru": "Считается только TOEFL iBT, сданный в центре тестирования, но не Home Edition. Это старая шкала, для тестов по 20 января 2026 года. MyBest принимают."
      },
      "source": "grad",
-     "quote": "Applicants who hold TOEFL iBT 4(or 71), TOEIC 700, IELTS 5.5, or TEPS 327 or higher",
-     "term": "2027-03"
+     "quote": "Applicants who hold TOEFL iBT 4(or 71), TOEIC 700, IELTS 5.5, or TEPS 327 or higher … Documents other than the language test scores specified above will not be accepted … TOEFL iBT Home Edition, IELTS General Module, IELTS Online, TOEIC … Special Test",
+     "term": "2027-03",
+     "only": true
     },
     {
      "kind": "certificate",
      "test": "toefl6",
      "min_total": 4,
      "note": {
-      "en": "The new scale, for tests taken from 21 January 2026.",
-      "uz": "Yangi shkala, 2026-yil 21-yanvardan topshirilgan testlar uchun.",
-      "ru": "Новая шкала, для тестов с 21 января 2026 года."
+      "en": "Only the TOEFL iBT taken at a test centre counts, not the Home Edition. This is the new scale, for tests taken from 21 January 2026.",
+      "uz": "Faqat test markazida topshirilgan TOEFL iBT hisobga olinadi, Home Edition emas. Bu yangi shkala, 2026-yil 21-yanvardan topshirilgan testlar uchun.",
+      "ru": "Считается только TOEFL iBT, сданный в центре тестирования, но не Home Edition. Это новая шкала, для тестов с 21 января 2026 года."
      },
      "source": "grad",
-     "quote": "Applicants who hold TOEFL iBT 4(or 71), TOEIC 700, IELTS 5.5, or TEPS 327 or higher",
-     "term": "2027-03"
+     "quote": "Applicants who hold TOEFL iBT 4(or 71), TOEIC 700, IELTS 5.5, or TEPS 327 or higher … Documents other than the language test scores specified above will not be accepted … TOEFL iBT Home Edition, IELTS General Module, IELTS Online, TOEIC … Special Test",
+     "term": "2027-03",
+     "only": true
     },
     {
      "kind": "certificate",
      "test": "toeic",
      "min_total": 700,
      "note": {
-      "en": "Only the regular test, not the institutional one. A result from abroad comes in a sealed envelope from ETS.",
-      "uz": "Faqat oddiy test, institutsional emas. Chet eldagi natija ETS dan muhrlangan konvertda keladi.",
-      "ru": "Только обычный тест, не институциональный. Результат из-за границы нужен в запечатанном конверте от ETS."
+      "en": "Only the regular TOEIC counts, not the institutional one. A result from abroad comes in a sealed envelope from ETS.",
+      "uz": "Faqat oddiy TOEIC hisobga olinadi, institutsional emas. Chet eldagi natija ETS dan muhrlangan konvertda keladi.",
+      "ru": "Считается только обычный TOEIC, не институциональный. Результат из-за границы нужен в запечатанном конверте от ETS."
      },
      "source": "grad",
-     "quote": "Applicants who hold TOEFL iBT 4(or 71), TOEIC 700, IELTS 5.5, or TEPS 327 or higher",
-     "term": "2027-03"
+     "quote": "Applicants who hold TOEFL iBT 4(or 71), TOEIC 700, IELTS 5.5, or TEPS 327 or higher … Documents other than the language test scores specified above will not be accepted … TOEFL iBT Home Edition, IELTS General Module, IELTS Online, TOEIC … Special Test",
+     "term": "2027-03",
+     "only": true
     },
     {
      "kind": "certificate",
@@ -2995,6 +3089,19 @@
     },
     {
      "kind": "other",
+     "term": "2027-03",
+     "citizenship": "UZ",
+     "mandatory": true,
+     "note": {
+      "en": "The needed sum, 16,000 US dollars, is at KDB Bank in Uzbekistan, or will be put there after admission, on a deposit of at least one month.",
+      "uz": "Kerakli pul, 16 000 AQSh dollari, O'zbekistondagi KDB Bankda kamida bir oylik omonatda turibdi yoki qabuldan keyin shunday qo'yiladi.",
+      "ru": "Нужная сумма, 16 000 долларов США, лежит в KDB Bank в Узбекистане на вкладе не меньше чем на месяц или будет положена так после зачисления."
+     },
+     "source": "grad",
+     "quote": "[Additional notes for Uzbek nationals] … Only bank balance certificates issued by a local branch of a Korean bank (KDB) are … accepted. The certificate must state a deposit period of at least one month. … Minimum balance: KRW 20,000,000 or USD 16,000"
+    },
+    {
+     "kind": "other",
      "mandatory": false,
      "note": {
       "en": "Interview: each department decides whether it holds one, in person, by video or by telephone.",
@@ -3042,8 +3149,9 @@
       "ru": "Языковая программа университета в Корее, законченная не более двух лет назад. Кафедрам с TOPIK 4 или 5 нужен здесь 5-й или 6-й уровень."
      },
      "source": "grad",
-     "quote": "Applicants who have completed Level 4 or higher of a Korean university language program",
-     "term": "2027-03"
+     "quote": "Applicants who have completed Level 4 or higher of a Korean university language program … Only courses completed within two years as of November 30, 2026 will be accepted.",
+     "term": "2027-03",
+     "issued_from": "2024-11-30"
     },
     {
      "kind": "certificate",
@@ -3055,8 +3163,9 @@
       "ru": "Институт короля Седжона: Intermediate 4A и выше, закончен не более двух лет назад. Об онлайн-курсах не сказано."
      },
      "source": "grad",
-     "quote": "Applicants who have completed Intermediate Level 4A or higher at a King Sejong Institute",
-     "term": "2027-03"
+     "quote": "Applicants who have completed Intermediate Level 4A or higher at a King Sejong Institute … Only courses completed within two years as of November 30, 2026 will be accepted.",
+     "term": "2027-03",
+     "issued_from": "2024-11-30"
     }
    ],
    "tuition_fees": [
@@ -3459,6 +3568,19 @@
     },
     {
      "kind": "other",
+     "term": "2027-03",
+     "citizenship": "UZ",
+     "mandatory": true,
+     "note": {
+      "en": "The needed sum, 16,000 US dollars, is at KDB Bank in Uzbekistan, or will be put there after admission, on a deposit of at least one month.",
+      "uz": "Kerakli pul, 16 000 AQSh dollari, O'zbekistondagi KDB Bankda kamida bir oylik omonatda turibdi yoki qabuldan keyin shunday qo'yiladi.",
+      "ru": "Нужная сумма, 16 000 долларов США, лежит в KDB Bank в Узбекистане на вкладе не меньше чем на месяц или будет положена так после зачисления."
+     },
+     "source": "grad",
+     "quote": "[Additional notes for Uzbek nationals] … Only bank balance certificates issued by a local branch of a Korean bank (KDB) are … accepted. The certificate must state a deposit period of at least one month. … Minimum balance: KRW 20,000,000 or USD 16,000"
+    },
+    {
+     "kind": "other",
      "mandatory": false,
      "note": {
       "en": "Interview: each department decides whether it holds one, in person, by video or by telephone.",
@@ -3483,11 +3605,10 @@
     },
     {
      "kind": "other",
-     "mandatory": false,
      "note": {
-      "en": "Medicine only: find your future supervisor in the Department of Medicine before you apply and add a letter from a member of it.",
-      "uz": "Faqat tibbiyot uchun: arizadan oldin tibbiyot kafedrasidan ilmiy rahbar toping va uning a'zosidan tavsiyanoma qo'shing.",
-      "ru": "Только для медицины: до подачи найдите научного руководителя на кафедре медицины и приложите письмо её сотрудника."
+      "en": "You do not choose Medicine, or you have found your future supervisor in the Department of Medicine and a member of it writes a letter for you.",
+      "uz": "Siz tibbiyotni tanlamaysiz yoki tibbiyot kafedrasidan bo'lajak ilmiy rahbarni topgansiz va uning a'zosi sizga tavsiyanoma yozadi.",
+      "ru": "Вы не выбираете медицину или уже нашли научного руководителя на кафедре медицины, и её сотрудник напишет вам письмо."
      },
      "source": "grad",
      "quote": "being assigned an academic advisor … applicants must also submit one letter of recommendation from a",
@@ -3513,8 +3634,9 @@
       "ru": "Языковая программа университета в Корее, законченная не более двух лет назад."
      },
      "source": "grad",
-     "quote": "Applicants who have completed Level 4 or higher of a Korean university language program",
-     "term": "2027-03"
+     "quote": "Applicants who have completed Level 4 or higher of a Korean university language program … Only courses completed within two years as of November 30, 2026 will be accepted.",
+     "term": "2027-03",
+     "issued_from": "2024-11-30"
     },
     {
      "kind": "certificate",
@@ -3526,60 +3648,65 @@
       "ru": "Институт короля Седжона: Intermediate 4A и выше, закончен не более двух лет назад. Об онлайн-курсах не сказано."
      },
      "source": "grad",
-     "quote": "Applicants who have completed Intermediate Level 4A or higher at a King Sejong Institute",
-     "term": "2027-03"
+     "quote": "Applicants who have completed Intermediate Level 4A or higher at a King Sejong Institute … Only courses completed within two years as of November 30, 2026 will be accepted.",
+     "term": "2027-03",
+     "issued_from": "2024-11-30"
     },
     {
      "kind": "certificate",
      "test": "ielts",
      "min_total": 5.5,
      "note": {
-      "en": "Only the Academic module on site. IELTS Online and General are not accepted.",
-      "uz": "Faqat Academic moduli, joyida topshirilgan. IELTS Online va General qabul qilinmaydi.",
-      "ru": "Только модуль Academic, сданный очно. IELTS Online и General не принимают."
+      "en": "Only the Academic module taken on site counts, not IELTS Online and not General.",
+      "uz": "Faqat joyida topshirilgan Academic moduli hisobga olinadi, IELTS Online va General emas.",
+      "ru": "Считается только модуль Academic, сданный очно, но не IELTS Online и не General."
      },
      "source": "grad",
-     "quote": "Applicants who hold TOEFL iBT 4(or 71), TOEIC 700, IELTS 5.5, or TEPS 327 or higher",
-     "term": "2027-03"
+     "quote": "Applicants who hold TOEFL iBT 4(or 71), TOEIC 700, IELTS 5.5, or TEPS 327 or higher … Documents other than the language test scores specified above will not be accepted … TOEFL iBT Home Edition, IELTS General Module, IELTS Online, TOEIC … Special Test",
+     "term": "2027-03",
+     "only": true
     },
     {
      "kind": "certificate",
      "test": "toefl",
      "min_total": 71,
      "note": {
-      "en": "For tests taken up to 20 January 2026. The Home Edition is not accepted, MyBest is.",
-      "uz": "2026-yil 20-yanvargacha topshirilgan testlar uchun. Home Edition qabul qilinmaydi, MyBest qabul qilinadi.",
-      "ru": "Для тестов до 20 января 2026 года. Home Edition не принимают, MyBest принимают."
+      "en": "Only the TOEFL iBT taken at a test centre counts, not the Home Edition. This is the old scale, for tests taken up to 20 January 2026. MyBest scores are accepted.",
+      "uz": "Faqat test markazida topshirilgan TOEFL iBT hisobga olinadi, Home Edition emas. Bu eski shkala, 2026-yil 20-yanvargacha topshirilgan testlar uchun. MyBest natijasi qabul qilinadi.",
+      "ru": "Считается только TOEFL iBT, сданный в центре тестирования, но не Home Edition. Это старая шкала, для тестов по 20 января 2026 года. MyBest принимают."
      },
      "source": "grad",
-     "quote": "Applicants who hold TOEFL iBT 4(or 71), TOEIC 700, IELTS 5.5, or TEPS 327 or higher",
-     "term": "2027-03"
+     "quote": "Applicants who hold TOEFL iBT 4(or 71), TOEIC 700, IELTS 5.5, or TEPS 327 or higher … Documents other than the language test scores specified above will not be accepted … TOEFL iBT Home Edition, IELTS General Module, IELTS Online, TOEIC … Special Test",
+     "term": "2027-03",
+     "only": true
     },
     {
      "kind": "certificate",
      "test": "toefl6",
      "min_total": 4,
      "note": {
-      "en": "The new scale, for tests taken from 21 January 2026.",
-      "uz": "Yangi shkala, 2026-yil 21-yanvardan topshirilgan testlar uchun.",
-      "ru": "Новая шкала, для тестов с 21 января 2026 года."
+      "en": "Only the TOEFL iBT taken at a test centre counts, not the Home Edition. This is the new scale, for tests taken from 21 January 2026.",
+      "uz": "Faqat test markazida topshirilgan TOEFL iBT hisobga olinadi, Home Edition emas. Bu yangi shkala, 2026-yil 21-yanvardan topshirilgan testlar uchun.",
+      "ru": "Считается только TOEFL iBT, сданный в центре тестирования, но не Home Edition. Это новая шкала, для тестов с 21 января 2026 года."
      },
      "source": "grad",
-     "quote": "Applicants who hold TOEFL iBT 4(or 71), TOEIC 700, IELTS 5.5, or TEPS 327 or higher",
-     "term": "2027-03"
+     "quote": "Applicants who hold TOEFL iBT 4(or 71), TOEIC 700, IELTS 5.5, or TEPS 327 or higher … Documents other than the language test scores specified above will not be accepted … TOEFL iBT Home Edition, IELTS General Module, IELTS Online, TOEIC … Special Test",
+     "term": "2027-03",
+     "only": true
     },
     {
      "kind": "certificate",
      "test": "toeic",
      "min_total": 700,
      "note": {
-      "en": "Only the regular test, not the institutional one. A result from abroad comes in a sealed envelope from ETS.",
-      "uz": "Faqat oddiy test, institutsional emas. Chet eldagi natija ETS dan muhrlangan konvertda keladi.",
-      "ru": "Только обычный тест, не институциональный. Результат из-за границы нужен в запечатанном конверте от ETS."
+      "en": "Only the regular TOEIC counts, not the institutional one. A result from abroad comes in a sealed envelope from ETS.",
+      "uz": "Faqat oddiy TOEIC hisobga olinadi, institutsional emas. Chet eldagi natija ETS dan muhrlangan konvertda keladi.",
+      "ru": "Считается только обычный TOEIC, не институциональный. Результат из-за границы нужен в запечатанном конверте от ETS."
      },
      "source": "grad",
-     "quote": "Applicants who hold TOEFL iBT 4(or 71), TOEIC 700, IELTS 5.5, or TEPS 327 or higher",
-     "term": "2027-03"
+     "quote": "Applicants who hold TOEFL iBT 4(or 71), TOEIC 700, IELTS 5.5, or TEPS 327 or higher … Documents other than the language test scores specified above will not be accepted … TOEFL iBT Home Edition, IELTS General Module, IELTS Online, TOEIC … Special Test",
+     "term": "2027-03",
+     "only": true
     },
     {
      "kind": "certificate",
@@ -3969,6 +4096,19 @@
     },
     {
      "kind": "other",
+     "term": "2027-03",
+     "citizenship": "UZ",
+     "mandatory": true,
+     "note": {
+      "en": "The needed sum, 16,000 US dollars, is at KDB Bank in Uzbekistan, or will be put there after admission, on a deposit of at least one month.",
+      "uz": "Kerakli pul, 16 000 AQSh dollari, O'zbekistondagi KDB Bankda kamida bir oylik omonatda turibdi yoki qabuldan keyin shunday qo'yiladi.",
+      "ru": "Нужная сумма, 16 000 долларов США, лежит в KDB Bank в Узбекистане на вкладе не меньше чем на месяц или будет положена так после зачисления."
+     },
+     "source": "grad",
+     "quote": "[Additional notes for Uzbek nationals] … Only bank balance certificates issued by a local branch of a Korean bank (KDB) are … accepted. The certificate must state a deposit period of at least one month. … Minimum balance: KRW 20,000,000 or USD 16,000"
+    },
+    {
+     "kind": "other",
      "mandatory": false,
      "note": {
       "en": "Interview: each department decides whether it holds one, in person, by video or by telephone.",
@@ -3998,52 +4138,56 @@
      "test": "ielts",
      "min_total": 5.5,
      "note": {
-      "en": "Only the Academic module on site. IELTS Online and General are not accepted.",
-      "uz": "Faqat Academic moduli, joyida topshirilgan. IELTS Online va General qabul qilinmaydi.",
-      "ru": "Только модуль Academic, сданный очно. IELTS Online и General не принимают."
+      "en": "Only the Academic module taken on site counts, not IELTS Online and not General.",
+      "uz": "Faqat joyida topshirilgan Academic moduli hisobga olinadi, IELTS Online va General emas.",
+      "ru": "Считается только модуль Academic, сданный очно, но не IELTS Online и не General."
      },
      "source": "grad",
-     "quote": "Applicants who hold TOEFL iBT 4(or 71), TOEIC 700, IELTS 5.5, or TEPS 327 or higher",
-     "term": "2027-03"
+     "quote": "Applicants who hold TOEFL iBT 4(or 71), TOEIC 700, IELTS 5.5, or TEPS 327 or higher … Documents other than the language test scores specified above will not be accepted … TOEFL iBT Home Edition, IELTS General Module, IELTS Online, TOEIC … Special Test",
+     "term": "2027-03",
+     "only": true
     },
     {
      "kind": "certificate",
      "test": "toefl",
      "min_total": 71,
      "note": {
-      "en": "For tests taken up to 20 January 2026. The Home Edition is not accepted, MyBest is.",
-      "uz": "2026-yil 20-yanvargacha topshirilgan testlar uchun. Home Edition qabul qilinmaydi, MyBest qabul qilinadi.",
-      "ru": "Для тестов до 20 января 2026 года. Home Edition не принимают, MyBest принимают."
+      "en": "Only the TOEFL iBT taken at a test centre counts, not the Home Edition. This is the old scale, for tests taken up to 20 January 2026. MyBest scores are accepted.",
+      "uz": "Faqat test markazida topshirilgan TOEFL iBT hisobga olinadi, Home Edition emas. Bu eski shkala, 2026-yil 20-yanvargacha topshirilgan testlar uchun. MyBest natijasi qabul qilinadi.",
+      "ru": "Считается только TOEFL iBT, сданный в центре тестирования, но не Home Edition. Это старая шкала, для тестов по 20 января 2026 года. MyBest принимают."
      },
      "source": "grad",
-     "quote": "Applicants who hold TOEFL iBT 4(or 71), TOEIC 700, IELTS 5.5, or TEPS 327 or higher",
-     "term": "2027-03"
+     "quote": "Applicants who hold TOEFL iBT 4(or 71), TOEIC 700, IELTS 5.5, or TEPS 327 or higher … Documents other than the language test scores specified above will not be accepted … TOEFL iBT Home Edition, IELTS General Module, IELTS Online, TOEIC … Special Test",
+     "term": "2027-03",
+     "only": true
     },
     {
      "kind": "certificate",
      "test": "toefl6",
      "min_total": 4,
      "note": {
-      "en": "The new scale, for tests taken from 21 January 2026.",
-      "uz": "Yangi shkala, 2026-yil 21-yanvardan topshirilgan testlar uchun.",
-      "ru": "Новая шкала, для тестов с 21 января 2026 года."
+      "en": "Only the TOEFL iBT taken at a test centre counts, not the Home Edition. This is the new scale, for tests taken from 21 January 2026.",
+      "uz": "Faqat test markazida topshirilgan TOEFL iBT hisobga olinadi, Home Edition emas. Bu yangi shkala, 2026-yil 21-yanvardan topshirilgan testlar uchun.",
+      "ru": "Считается только TOEFL iBT, сданный в центре тестирования, но не Home Edition. Это новая шкала, для тестов с 21 января 2026 года."
      },
      "source": "grad",
-     "quote": "Applicants who hold TOEFL iBT 4(or 71), TOEIC 700, IELTS 5.5, or TEPS 327 or higher",
-     "term": "2027-03"
+     "quote": "Applicants who hold TOEFL iBT 4(or 71), TOEIC 700, IELTS 5.5, or TEPS 327 or higher … Documents other than the language test scores specified above will not be accepted … TOEFL iBT Home Edition, IELTS General Module, IELTS Online, TOEIC … Special Test",
+     "term": "2027-03",
+     "only": true
     },
     {
      "kind": "certificate",
      "test": "toeic",
      "min_total": 700,
      "note": {
-      "en": "Only the regular test, not the institutional one. A result from abroad comes in a sealed envelope from ETS.",
-      "uz": "Faqat oddiy test, institutsional emas. Chet eldagi natija ETS dan muhrlangan konvertda keladi.",
-      "ru": "Только обычный тест, не институциональный. Результат из-за границы нужен в запечатанном конверте от ETS."
+      "en": "Only the regular TOEIC counts, not the institutional one. A result from abroad comes in a sealed envelope from ETS.",
+      "uz": "Faqat oddiy TOEIC hisobga olinadi, institutsional emas. Chet eldagi natija ETS dan muhrlangan konvertda keladi.",
+      "ru": "Считается только обычный TOEIC, не институциональный. Результат из-за границы нужен в запечатанном конверте от ETS."
      },
      "source": "grad",
-     "quote": "Applicants who hold TOEFL iBT 4(or 71), TOEIC 700, IELTS 5.5, or TEPS 327 or higher",
-     "term": "2027-03"
+     "quote": "Applicants who hold TOEFL iBT 4(or 71), TOEIC 700, IELTS 5.5, or TEPS 327 or higher … Documents other than the language test scores specified above will not be accepted … TOEFL iBT Home Edition, IELTS General Module, IELTS Online, TOEIC … Special Test",
+     "term": "2027-03",
+     "only": true
     },
     {
      "kind": "certificate",

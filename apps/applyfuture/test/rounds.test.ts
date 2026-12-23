@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { Intake, Program } from '../src/shared/catalog';
 import { addDays, addMonths, addWorkDays, setClock, tashkentToday, todayIn } from '../src/shared/dates';
-import { aimFor, certEnds, certValid, closeOf, DEFAULT_RULES, isOpen, openIntakes, outBy, sendByOf, yearlyUsd } from '../src/shared/rounds';
+import { aimFor, certEnds, certValid, closeOf, DEFAULT_RULES, isOpen, openIntakes, outBy, postBy, sendByOf, yearlyUsd } from '../src/shared/rounds';
 import { intake, program, RATES, student, sure, TODAY } from './sample';
 
 const R = DEFAULT_RULES;
@@ -48,8 +48,30 @@ describe('the calendar of an institution', () => {
     // The form is filled in online, but a paper has to come as it is.
     const docs: Program['docs'] = [{ type: 'school_diploma', required: true, original: true }];
     expect(at({ docs_by: '2027-06-01' }, { docs })).toEqual(['2027-05-18', '2027-05-25']);
+    // One that only some have to bring sends nobody to the post.
+    expect(at({ docs_by: '2027-06-01' }, { docs: [{ ...docs[0], required: false }] })).toEqual(['2027-05-21', '2027-05-28']);
     // Handed in after the arrival: nothing goes by post.
     expect(at({ docs_by: '2027-06-01' }, { docs: [{ ...docs[0], later: true }] })).toEqual(['2027-05-21', '2027-05-28']);
+  });
+
+  it('where the postmark counts, they may leave on that very day', () => {
+    const p = (over: Partial<Intake>) => program({ method: 'post', intakes: [round('2027-09', '2027-05-28', over)] });
+    const by = (over: Partial<Intake>) => { const x = p(over); return postBy(x, x.intakes[0], TODAY, R); };
+    expect([by({}), by({ docs_by: '2027-06-04' }), by({ docs_by: '2027-06-04', postmark: true })]).toEqual(['2027-05-21', '2027-05-28', '2027-06-04']);
+    // Where nothing goes by post there is no such day.
+    expect(postBy(program(), p({}).intakes[0], TODAY, R)).toBeNull();
+    // Our own calendar: the closing day comes first here.
+    const posted = p({ docs_by: '2027-05-20', postmark: true });
+    expect(outBy(posted, posted.intakes[0], TODAY, R)).toBe('2027-05-20');
+  });
+
+  it('a round that is open today and can be made goes before one that opens later', () => {
+    const list = [round('2027-03', '2027-02-26', { open: '2027-01-10' }), round('2027-03', '2027-01-29', { open: '2026-12-01' })];
+    for (const intakes of [list, [...list].reverse()]) {
+      expect(aim(intakes)?.close).toBe('2027-01-29');
+      // Our staff cannot make the open one any more.
+      expect(aim(intakes, { today: '2027-01-28' })?.close).toBe('2027-02-26');
+    }
   });
 
   it('takes the next open start, or the one the student wants', () => {

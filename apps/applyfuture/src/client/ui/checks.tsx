@@ -66,7 +66,8 @@ export function Checks({ j, u, unsure, blank, staff, onFit }: ChecksProps) {
     // And what is only recommended in words asks for nothing.
     const plain = (blank && c.key !== 'window' && c.why !== 'doubt') || (c.soft && c.why === 'note');
     const asks = !plain && !!onFit && !!c.seal && !c.soft;
-    const open = asks && (c.why === 'note' || c.why === 'cert_course');
+    const open = asks && (c.why === 'note' || c.why === 'cert_course' || c.why === 'onsite');
+    const there = c.why === 'onsite';
     const have = plain || (open && c.why === 'note') ? '' : say.have(c, unsure);
     // A condition of no usual kind has taken its name from the note.
     const note = c.key === 'other' ? named(say.f.text(c.note))[1] : say.f.text(c.note);
@@ -85,8 +86,8 @@ export function Checks({ j, u, unsure, blank, staff, onFit }: ChecksProps) {
             <span className="check-fit" data-fit={c.seal}>
               {open ? (
                 <>
-                  <span>{t('fit_ask')}</span>
-                  <Btn kind="soft" size="s" onClick={() => fit(c.seal!, true)}>{t('fit_yes')}</Btn>
+                  <span>{t(there ? 'there_ask' : 'fit_ask')}</span>
+                  <Btn kind="soft" size="s" onClick={() => fit(c.seal!, true)}>{t(there ? 'there_yes' : 'fit_yes')}</Btn>
                   <Btn kind="line" size="s" onClick={() => fit(c.seal!, false)}>{t('fit_no')}</Btn>
                 </>
               ) : <button type="button" className="link" onClick={() => fit(c.seal!)}>{t('fit_change')}</button>}
@@ -104,13 +105,13 @@ export function Checks({ j, u, unsure, blank, staff, onFit }: ChecksProps) {
   return (
     <ul className="checks" aria-label={t('list')}>
       {shownOf(j).map((c, i) => {
-        const ways = c.key === 'language' ? c.ways ?? [] : [];
+        const ways = c.ways ?? [];
         if (ways.length < 2) return point(c, i, say.need(c, j, u.country));
         // Several ways lead in: they stand together, the nearest first, each with its own page. Whoever has one needs no other.
         const has = blank || c.state !== 'met' ? ways : ways.filter((w) => w.state === 'met');
         const other = ways.filter((w) => !has.includes(w));
-        const list = (some: Check[]) => <ul className="checks inner">{some.map((w, n) => point(w, n, say.way(w)))}</ul>;
-        return point({ ...c, why: 'fine', question: undefined, proof: null, note: undefined, seal: undefined }, i, t('n_language'), (
+        const list = (some: Check[]) => <ul className="checks inner">{some.map((w, n) => point(w, n, c.key === 'language' ? say.way(w) : say.need(w, j, u.country)))}</ul>;
+        return point({ ...c, key: 'language', why: 'fine', question: undefined, proof: null, note: undefined, seal: undefined }, i, t(c.key === 'language' ? 'n_language' : 'n_group'), (
           <>
             <span className="check-have">{t('or_ways')}</span>
             {list(has)}

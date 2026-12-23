@@ -1,9 +1,9 @@
 // The sentences on the screens: for everybody and every programme they are whole, in three languages.
 import { describe, expect, it } from 'vitest';
-import type { Program } from '../src/shared/catalog';
+import type { Intake, Program, Route } from '../src/shared/catalog';
 import { findAll } from '../src/shared/find';
 import type { FactState } from '../src/shared/publish';
-import { judge, sealOf, type Judged, type StepKind, type Why } from '../src/shared/judge';
+import { judge, judgeAll, sealOf, type Judged, type StepKind, type Why } from '../src/shared/judge';
 import { LANGS } from '../src/shared/names';
 import type { Profile } from '../src/shared/profile';
 import { DEFAULT_RULES } from '../src/shared/rounds';
@@ -69,6 +69,31 @@ const REST: Judged[] = [
       one({ routes: [{ kind, lang: 'en', place: kind === 'interview' ? 'online' : undefined, proof: at(state, day) }] }, student({ extra }))))),
 ];
 
+/** Something of theirs is held on the spot; one of several; a certificate that has to be new, or one of some. */
+const THERE = { uz: 'Seulda, 20-fevralda.', ru: 'В Сеуле, 20 февраля.', en: 'In Seoul, on 20 February.' };
+const doors = [intake({ open: '2026-12-01', close: '2027-03-01' })];
+const NEWER: Judged[] = [
+  one({ intakes: [intake({ open: '2026-12-01', close: TODAY })] }, student()),
+  ...[undefined, '2026-12-24'].flatMap((docs_by) => [undefined, true as const].map((postmark) => one({ method: 'post', intakes: [intake({ open: '2026-12-01', close: '2026-12-24', ...(docs_by ? { docs_by } : {}), postmark })] }, student()))),
+  one({ method: 'post', intakes: [intake({ open: '2026-12-01', close: '2027-01-24', docs_by: '2026-12-20', postmark: true })] }, student()),
+  ...[{ issued_from: '2026-11-01' }, { max_months: 1 }, { max_months: 1, issued_from: '2026-11-01' }, { max_months: 3 }, { only: true as const, note: THERE }].flatMap((x) =>
+    (['certificate', 'conditional'] as const).map((kind) => one({ intakes: doors, routes: [cert('ielts', 6, { ...x, kind, lang: 'en' })] }, student()))),
+  ...[student(), student({ certs: [], no_certs: true })].map((who) => one({ intakes: doors, routes: [cert('cefr_en', 4)] }, who)),
+  ...([undefined, 'online', 'onsite'] as const).flatMap((place) => (['interview', 'exam'] as const).flatMap((form) => [null, true, false].flatMap((fits) => [undefined, THERE].map((note) =>
+    one({ intakes: doors, needs: [{ kind: 'interview', value: { form, place }, note, proof: sure() }] }, student({ extra: { conditions: fits === null || !note ? {} : { [sealOf('sample', note)]: fits } } })))))),
+  ...(['unknown', 'outdated', 'confirmed'] as const).map((state) => one({ intakes: doors, needs: [{ kind: 'interview', value: state === 'unknown' ? null : {}, proof: { state, src: 0, at: state === 'confirmed' ? '2026-01-10' : TODAY } }] }, student())),
+  ...(['own_exam', 'interview'] as const).flatMap((kind) => [undefined, THERE].flatMap((note) => [{}, { [sealOf('sample', THERE)]: true }, { [sealOf('sample', THERE)]: false }].map((conditions) =>
+    one({ intakes: doors, routes: [{ kind, lang: 'ko', place: 'onsite', note, proof: sure() }] }, student({ certs: [], no_certs: true, extra: { levels: { ko: 2 }, interview: ['ko'], conditions } }))))),
+  ...[{ certs: [] }, { certs: [{ test: 'sat', score: 1300, date: '2026-06-01' }] }, { certs: [{ test: 'sat', score: 1300, date: '2023-06-01' }] }].map((x) =>
+    one({ intakes: doors, needs: [{ kind: 'exam', value: { test: 'sat', min: 1240, issued_from: '2024-01-01' }, group: 'aptitude', proof: sure() }, { ...TERMS[0], group: 'aptitude' }] }, student({ ...x, no_certs: true }))),
+  ...[null, { degree: 'bachelor', finished: false, end_year: 2029 }].map((uni) => one({ intakes: doors, needs: [{ kind: 'years', value: { min: 12, foundation: true }, proof: sure() }] }, student({ uni }))),
+  ...[undefined, THERE].map((note) => one({ intakes: doors, unlisted: [{ type: 'cv', required: true, unlisted: true, note, proof: at('unknown', TODAY) }] }, student())),
+  ...[[cert('cefr_ko', 3)], [{ kind: 'any' as const, proof: at('unknown', TODAY) }]].flatMap((routes) => judgeAll(university({ programs: [
+    program({ code: 'ba', intakes: doors, routes: [{ kind: 'conditional', lang: 'ko', course: 'ko', proof: sure() }] }), program({ code: 'ko', level: 'language', teach: ['ko'], routes }),
+  ] }), student(), setting).slice(0, 1)),
+  ...judgeAll(university({ programs: [program({ intakes: doors, needs: [{ kind: 'years', value: { min: 12, foundation: true }, proof: sure() }] }), program({ code: 'year', level: 'foundation', intakes: doors })] }), student(), setting),
+];
+
 /** What the person met at the last intake, while nothing of the next one is published. */
 const next = intake({ term: '2027-09', open: null, close: null, result: null, start: null, sure: false, proof: at('unknown', TODAY) });
 const now = intake({ open: '2026-12-01', close: '2027-03-01' });
@@ -87,16 +112,17 @@ const all = doubts.flatMap((d) => {
   return Object.values(PEOPLE).flatMap((p) => findAll(catalog, p, NOW).map((j) => ({ j: j as Judged, u: j.university, p })));
 });
 const nobody = person({ goals: {} });
-const everything = [...all, ...[...REST, ...Object.values(BEFORE)].map((j) => ({ j, u: university(), p: nobody }))];
+const everything = [...all, ...[...REST, ...NEWER, ...Object.values(BEFORE)].map((j) => ({ j, u: university(), p: nobody }))];
 
 const WHYS: Record<Why, true> = {
   fine: true, doubt: true, last: true, untold: true, open: true, rolling: true, opens: true, opens_unknown: true, closes_unknown: true, soft_passed: true, closed: true, no_dates: true, after_course: true, to_prepare: true, too_late: true,
   expected: true, expected_no: true, finish_first: true, degree_first: true, foundation: true, lyceum: true, extern: true, below: true, near: true, above: true,
   cert: true, cert_low: true, cert_part_low: true, cert_parts_untold: true, cert_day_untold: true, cert_ended: true, cert_ends: true, cert_other: true, cert_course: true, cert_none: true,
   own_exam: true, interview: true, interview_no: true, moi: true, moi_no: true, conditional: true, not_asked: true, lang_none: true, course: true, citizen: true, parents: true, note: true, agreed: true, refused: true,
+  last_day: true, post_late: true, cert_old: true, level_only: true, course_first: true, onsite: true, onsite_no: true,
 };
 const KINDS: Record<StepKind, true> = {
-  apply: true, papers: true, tell: true, certificate: true, learn: true, practise: true, letter: true, finish: true, foundation: true, grade: true, funds: true, work: true, ask_them: true, read: true, wait: true, next_round: true,
+  apply: true, papers: true, tell: true, certificate: true, learn: true, practise: true, letter: true, finish: true, foundation: true, grade: true, funds: true, work: true, ask_them: true, read: true, course: true, wait: true, next_round: true,
 };
 const broken = /[{}]|undefined|null|NaN|\bobject\b|Infinity|\.\.|(^|\s),|\s\s|^\s|\s$|: *\.$|\(\)|\s\)|\b[a-z]_[a-z]+/;
 
@@ -113,6 +139,35 @@ describe('what the screens say', () => {
     expect(say.lacks(one({ intakes: [now], routes: [cert('ielts', 6)] }, student({ certs: [{ test: 'ielts', score: 6.5, date: '2024-01-10' }] })))).toEqual(['IELTS 6.0 (yours has expired)']);
     expect(say.lacks(one({ intakes: [now], needs: [{ kind: 'foreign', value: { parents: true }, proof: sure() }] }, student({ extra: { citizenship: 'UZ', parents: '' } })))).toContain("your parents' citizenship (no answer yet)");
     expect(['CV', 'IELTS 6.0', 'School transcript'].map(small)).toEqual(['CV', 'IELTS 6.0', 'school transcript']);
+  });
+
+  it('says what each of the newer findings means for them', () => {
+    const say = makeSay('en');
+    const text = (j: Judged) => say.acts(j, university()).map((a) => `${a.title}. ${a.text}`).join(' ').replaceAll('\u00a0', ' ');
+    const got = (over: Partial<Program>, who = student()) => text(one({ intakes: doors, ...over }, who));
+    // Not their papers are missing: the page is silent.
+    expect(got({ routes: [{ kind: 'any', proof: at('unknown', TODAY) }] })).toMatch(/whether/i);
+    expect(got({ routes: [cert('cefr_en', 4)] })).toMatch(/B2/);
+    expect(got({ intakes: [intake({ open: '2026-12-01', close: TODAY })] })).toMatch(/hour|time/i);
+    expect(got({ method: 'post', intakes: [intake({ open: '2026-12-01', close: '2026-12-24' })] })).toMatch(/post/i);
+    // A certificate that is too old here has not expired, and none but a course is called a course.
+    const newer = (over: Partial<Route>, who = student()) => one({ intakes: doors, routes: [cert('ielts', 6, over)] }, who);
+    const about = (j: Judged) => say.have(j.checks.find((c) => c.key === 'language')!);
+    expect(about(newer({ max_months: 3 }))).toMatch(/too old/);
+    expect(about(newer({}, student({ certs: [{ test: 'ielts', score: 6.5, date: '2025-01-10' }] })))).toMatch(/expires/);
+    expect(say.lacks(newer({ issued_from: '2026-11-01' }))).toEqual(['IELTS 6.0 (yours is too old)']);
+    expect(about(newer({ only: true, note: THERE }))).not.toMatch(/course/);
+    // The next step says what has to be attended, not only where.
+    const onsite = one({ intakes: doors, needs: [{ kind: 'interview', value: { form: 'exam', place: 'onsite' }, note: THERE, proof: sure() }] }, student());
+    expect(say.acts(onsite, university())[0].text).toMatch(/entrance exam, on site: can you be there in person\? \S/);
+    // Nobody says that the papers have to be there by a day the page does not name.
+    const late = (over: Partial<Intake>) => say.have(one({ method: 'post', intakes: [intake({ open: '2026-12-01', close: '2026-12-24', ...over })] }, student()).checks.find((c) => c.key === 'papers')!);
+    expect([late({}), late({ docs_by: '2026-12-24' }), late({ close: '2027-02-01', docs_by: '2026-12-20', postmark: true })].map((x) => x.replaceAll('\u00a0', ' '))).toEqual([
+      expect.stringMatching(/close on 24 December/), expect.stringMatching(/reach the university by 24 December/), expect.stringMatching(/last day to post the documents was 20 December/),
+    ]);
+    // What comes after applying is told on the way in.
+    const j = one({ intakes: doors, needs: [...program().needs, { kind: 'interview', value: { form: 'exam' }, proof: sure() }] }, student({ extra: { ready: ['passport', 'photo', 'school_diploma', 'school_transcript', 'language_cert'] } }));
+    expect([j.group, say.fits(j).join(' ')]).toEqual(['b', expect.stringMatching(/exam/)]);
   });
 
   describe('of the intake before, while nothing of the next one is published', () => {

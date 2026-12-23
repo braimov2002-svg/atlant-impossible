@@ -92,6 +92,8 @@ export function usePapers(a: AppDetail) {
 export const postOf = (a: Pick<AppDetail, 'items' | 'term' | 'full_program' | 'close_on'>) => ({
   items: a.items.filter((i) => i.original && !i.direct),
   until: a.full_program.intakes.find((i) => i.term === a.term)?.docs_by ?? a.close_on,
+  /** That day is the one to post them. */
+  marked: !!a.full_program.intakes.find((i) => i.term === a.term)?.postmark,
 });
 
 const twin = (i: Item) => i.key.split(':')[0];

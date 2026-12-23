@@ -55,7 +55,7 @@ function unquoted({ row }) {
   const levels = row.test && (row.test.startsWith('cefr_') || row.test === 'jlpt' || TESTS[row.test]?.levels);
   const any = row.test && [row.min_total, row.min].some((n) => typeof n === 'number' && anyScore(row.test, n));
   const numbers = levels || any ? [] : [row.min_total, row.min, row.max, row.years, row.amount, row.amount_min, row.amount_max, ...Object.values(row.sections ?? {}), ...Object.values(row.on ?? {})];
-  const days = ['opens', 'closes', 'docs_by', 'result_on', 'starts_on', 'valid_from', 'valid_until'].map((k) => row[k]).filter((d) => typeof d === 'string');
+  const days = ['opens', 'closes', 'docs_by', 'result_on', 'starts_on', 'valid_from', 'valid_until', 'issued_from'].map((k) => row[k]).filter((d) => typeof d === 'string');
   const shown = (day) => {
     const [, m, d] = day.split('-').map(Number);
     return known.has(d) && (known.has(m) || quote.toLowerCase().includes(MONTHS[m - 1])) || new RegExp(`(^|\\D)0?${m}[./-]\\s?0?${d}(?!\\d)`).test(quote);
@@ -113,7 +113,7 @@ for (const file of files) {
           const lacks = [
             !p.intakes.some((i) => i.sure) && 'dates', p.routes.some((r) => r.kind === 'any' || r.proof.state !== 'confirmed') && 'language', !p.needs.some((n) => n.kind === 'education') && 'education',
             !p.fees.some((f) => f.kind === 'tuition' && f.min !== null) && 'price', !p.fees.some((f) => f.kind === 'application' && f.min !== null) && 'application fee',
-            !p.docs.length && 'papers', !p.apply_url && 'where to apply',
+            (!p.docs.length || p.unlisted) && 'papers', !p.apply_url && 'where to apply',
           ].filter(Boolean);
           if (lacks.length) open.push(`${p.code}: not determined: ${lacks.join(', ')}`);
         }

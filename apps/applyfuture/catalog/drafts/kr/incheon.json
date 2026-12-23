@@ -199,22 +199,48 @@
     {
      "kind": "interview",
      "note": {
-      "en": "Whoever misses it is not admitted. The performing arts have a practical test as well. From the guide for September 2026.",
-      "uz": "Kelmaganlar qabul qilinmaydi. Sahna san'atida amaliy sinov ham bor. 2026-yil sentabr qo'llanmasidan.",
-      "ru": "Кто не явился, не проходит. На сценическом искусстве есть и практический экзамен. Из правил на сентябрь 2026 года."
+      "en": "Whoever misses it is not admitted. From the guide for September 2026.",
+      "uz": "Kelmaganlar qabul qilinmaydi. 2026-yil sentabr qo'llanmasidan.",
+      "ru": "Кто не явился, не проходит. Из правил на сентябрь 2026 года."
      },
      "source": "ug",
      "quote": "applicants will be selected through an interview that comprehensively evaluates academic ability, aptitude, … and language proficiency"
     },
     {
-     "kind": "funds",
+     "kind": "other",
+     "mandatory": true,
      "note": {
-      "en": "A bank certificate is asked for after admission. The sum for 2027 is not published yet.",
-      "uz": "Bank ma'lumotnomasi qabuldan keyin so'raladi. 2027-yil summasi hali e'lon qilinmagan.",
-      "ru": "Справку из банка просят после зачисления. Сумма на 2027 год ещё не опубликована."
+      "en": "You do not choose Performing Arts, or you are ready for its practical test, which counts for half. From the guide for September 2026.",
+      "uz": "Siz Performing Arts yo'nalishini tanlamaysiz yoki uning amaliy sinoviga tayyorsiz, u bahoning yarmini beradi. 2026-yil sentabr qo'llanmasidan.",
+      "ru": "Вы не выбираете Performing Arts или готовы к его практическому экзамену, он даёт половину оценки. Из правил на сентябрь 2026 года."
      },
      "source": "ug",
-     "said": false
+     "quote": "Dept. of Performing Arts … 2nd Stage … 50% … 50%"
+    },
+    {
+     "kind": "funds",
+     "amount": 20000000,
+     "currency": "KRW",
+     "term": "2026-09",
+     "note": {
+      "en": "Asked for after admission. This is the sum for September 2026; the one for 2027 is not published yet.",
+      "uz": "Qabuldan keyin so'raladi. Bu 2026-yil sentabr summasi, 2027-yilniki hali e'lon qilinmagan.",
+      "ru": "Просят после зачисления. Это сумма на сентябрь 2026 года, на 2027 год её ещё не опубликовали."
+     },
+     "source": "ug",
+     "quote": "The certificate must show a minimum balance equivalent to KRW 20,000,000"
+    },
+    {
+     "kind": "other",
+     "citizenship": "UZ",
+     "mandatory": true,
+     "note": {
+      "en": "The money for the bank paper is at KDB Bank in Uzbekistan (if you live in Korea: at a bank there), or will be there by the time the paper is asked for after admission.",
+      "uz": "Bank hujjati uchun pul O'zbekistondagi KDB Bankda turibdi (Koreyada yashasangiz, Koreya bankida) yoki qabuldan keyin hujjat so'ralguncha o'sha yerda bo'ladi.",
+      "ru": "Деньги для банковской справки лежат в KDB Bank в Узбекистане (если вы живёте в Корее, в корейском банке) или будут там к тому времени, когда после зачисления спросят справку."
+     },
+     "source": "ug",
+     "quote": "Applicants with Uzbek nationality must submit a Bank Balance Certificate issued … by a Korean financial institution (KDB) located in Uzbekistan. … applicants … residing in Korea may submit a certificate issued by a Korean financial institution."
     },
     {
      "kind": "other",
@@ -571,22 +597,37 @@
     {
      "kind": "interview",
      "note": {
-      "en": "Whoever misses it is not admitted. The performing arts have a practical test as well. From the guide for September 2026.",
-      "uz": "Kelmaganlar qabul qilinmaydi. Sahna san'atida amaliy sinov ham bor. 2026-yil sentabr qo'llanmasidan.",
-      "ru": "Кто не явился, не проходит. На сценическом искусстве есть и практический экзамен. Из правил на сентябрь 2026 года."
+      "en": "Whoever misses it is not admitted. From the guide for September 2026.",
+      "uz": "Kelmaganlar qabul qilinmaydi. 2026-yil sentabr qo'llanmasidan.",
+      "ru": "Кто не явился, не проходит. Из правил на сентябрь 2026 года."
      },
      "source": "ug",
      "quote": "applicants will be selected through an interview that comprehensively evaluates academic ability, aptitude, … and language proficiency"
     },
     {
      "kind": "funds",
+     "amount": 20000000,
+     "currency": "KRW",
+     "term": "2026-09",
      "note": {
-      "en": "A bank certificate is asked for after admission. The sum for 2027 is not published yet.",
-      "uz": "Bank ma'lumotnomasi qabuldan keyin so'raladi. 2027-yil summasi hali e'lon qilinmagan.",
-      "ru": "Справку из банка просят после зачисления. Сумма на 2027 год ещё не опубликована."
+      "en": "Asked for after admission. This is the sum for September 2026; the one for 2027 is not published yet.",
+      "uz": "Qabuldan keyin so'raladi. Bu 2026-yil sentabr summasi, 2027-yilniki hali e'lon qilinmagan.",
+      "ru": "Просят после зачисления. Это сумма на сентябрь 2026 года, на 2027 год её ещё не опубликовали."
      },
      "source": "ug",
-     "said": false
+     "quote": "The certificate must show a minimum balance equivalent to KRW 20,000,000"
+    },
+    {
+     "kind": "other",
+     "citizenship": "UZ",
+     "mandatory": true,
+     "note": {
+      "en": "The money for the bank paper is at KDB Bank in Uzbekistan (if you live in Korea: at a bank there), or will be there by the time the paper is asked for after admission.",
+      "uz": "Bank hujjati uchun pul O'zbekistondagi KDB Bankda turibdi (Koreyada yashasangiz, Koreya bankida) yoki qabuldan keyin hujjat so'ralguncha o'sha yerda bo'ladi.",
+      "ru": "Деньги для банковской справки лежат в KDB Bank в Узбекистане (если вы живёте в Корее, в корейском банке) или будут там к тому времени, когда после зачисления спросят справку."
+     },
+     "source": "ug",
+     "quote": "Applicants with Uzbek nationality must submit a Bank Balance Certificate issued … by a Korean financial institution (KDB) located in Uzbekistan. … applicants … residing in Korea may submit a certificate issued by a Korean financial institution."
     },
     {
      "kind": "other",
@@ -961,22 +1002,25 @@
     {
      "kind": "other",
      "note": {
-      "en": "A future supervisor at the university who agrees and writes a recommendation before you apply. From the guide for September 2026.",
-      "uz": "Arizadan oldin rozilik berib tavsiyanoma yozadigan bo'lajak ilmiy rahbar. 2026-yil sentabr qo'llanmasidan.",
-      "ru": "Будущий руководитель в вузе, который до подачи согласился и написал рекомендацию. Из правил на сентябрь 2026 года."
+      "en": "A professor of the department has agreed to supervise you and writes a recommendation before you apply. From the guide for September 2026.",
+      "uz": "Kafedra professori sizga ilmiy rahbar bo'lishga rozi bo'lgan va arizadan oldin tavsiyanoma yozadi. 2026-yil sentabr qo'llanmasidan.",
+      "ru": "Профессор кафедры согласился быть вашим руководителем и до подачи пишет рекомендацию. Из правил на сентябрь 2026 года."
      },
      "source": "grad",
      "quote": "Applicants should find a professor(expected academic … advisor) of the Department to apply to on the INU"
     },
     {
      "kind": "funds",
+     "amount": 20000000,
+     "currency": "KRW",
+     "term": "2026-09",
      "note": {
-      "en": "A bank certificate of your own, a parent or a sponsor is asked for with the application. The sum for 2027 is not published yet.",
-      "uz": "Ariza bilan o'zingiz, ota-ona yoki homiyning bank ma'lumotnomasi so'raladi. 2027-yil summasi hali e'lon qilinmagan.",
-      "ru": "С заявкой просят справку из банка: вашу, родителя или спонсора. Сумма на 2027 год ещё не опубликована."
+      "en": "Shown with the application, on your own, a parent's or a sponsor's account. This is the sum for September 2026; the one for 2027 is not published yet.",
+      "uz": "Ariza bilan ko'rsatiladi: o'zingiz, ota-ona yoki homiyning hisobida. Bu 2026-yil sentabr summasi, 2027-yilniki hali e'lon qilinmagan.",
+      "ru": "Показывают вместе с заявкой: на вашем счёте, счёте родителя или спонсора. Это сумма на сентябрь 2026 года, на 2027 год её ещё не опубликовали."
      },
      "source": "grad",
-     "said": false
+     "quote": "bank balance: KRW 20 million"
     }
    ],
    "language_routes": [
@@ -1354,22 +1398,25 @@
     {
      "kind": "other",
      "note": {
-      "en": "A future supervisor at the university who agrees and writes a recommendation before you apply. From the guide for September 2026.",
-      "uz": "Arizadan oldin rozilik berib tavsiyanoma yozadigan bo'lajak ilmiy rahbar. 2026-yil sentabr qo'llanmasidan.",
-      "ru": "Будущий руководитель в вузе, который до подачи согласился и написал рекомендацию. Из правил на сентябрь 2026 года."
+      "en": "A professor of the department has agreed to supervise you and writes a recommendation before you apply. From the guide for September 2026.",
+      "uz": "Kafedra professori sizga ilmiy rahbar bo'lishga rozi bo'lgan va arizadan oldin tavsiyanoma yozadi. 2026-yil sentabr qo'llanmasidan.",
+      "ru": "Профессор кафедры согласился быть вашим руководителем и до подачи пишет рекомендацию. Из правил на сентябрь 2026 года."
      },
      "source": "grad",
      "quote": "Applicants should find a professor(expected academic … advisor) of the Department to apply to on the INU"
     },
     {
      "kind": "funds",
+     "amount": 20000000,
+     "currency": "KRW",
+     "term": "2026-09",
      "note": {
-      "en": "A bank certificate of your own, a parent or a sponsor is asked for with the application. The sum for 2027 is not published yet.",
-      "uz": "Ariza bilan o'zingiz, ota-ona yoki homiyning bank ma'lumotnomasi so'raladi. 2027-yil summasi hali e'lon qilinmagan.",
-      "ru": "С заявкой просят справку из банка: вашу, родителя или спонсора. Сумма на 2027 год ещё не опубликована."
+      "en": "Shown with the application, on your own, a parent's or a sponsor's account. This is the sum for September 2026; the one for 2027 is not published yet.",
+      "uz": "Ariza bilan ko'rsatiladi: o'zingiz, ota-ona yoki homiyning hisobida. Bu 2026-yil sentabr summasi, 2027-yilniki hali e'lon qilinmagan.",
+      "ru": "Показывают вместе с заявкой: на вашем счёте, счёте родителя или спонсора. Это сумма на сентябрь 2026 года, на 2027 год её ещё не опубликовали."
      },
      "source": "grad",
-     "said": false
+     "quote": "bank balance: KRW 20 million"
     }
    ],
    "language_routes": [

@@ -299,9 +299,9 @@
      "kind": "other",
      "term": "2027-03",
      "note": {
-      "en": "In music, dance, art and design, and sports studies you also send works or recordings by post or bring them. For singing you must come to Seoul for an exam; there is no video exam.",
-      "uz": "Musiqa, raqs, san'at va dizayn, sport yo'nalishlarida ishlaringiz yoki yozuvlaringizni ham pochta orqali yuborasiz yoki olib borasiz. Vokal uchun imtihonga Seulga kelish shart, video orqali topshirib bo'lmaydi.",
-      "ru": "В музыке, танце, искусстве и дизайне, спорте нужны ещё работы или записи: по почте или лично. На вокал надо приехать на экзамен в Сеул, по видео его не сдают."
+      "en": "You do not choose music, dance, art and design or sports studies, or you will send or bring your works or recordings in time or, for singing, come to Seoul for the exam. Singing has no video exam.",
+      "uz": "Siz musiqa, raqs, san'at va dizayn, sport yo'nalishini tanlamaysiz yoki ishlaringiz yoki yozuvlaringizni vaqtida yuborasiz yoki olib borasiz, vokal uchun esa Seulga imtihonga borasiz. Vokal imtihonini video orqali topshirib bo'lmaydi.",
+      "ru": "Вы не выбираете музыку, танец, искусство и дизайн, спорт или вовремя пришлёте либо привезёте свои работы или записи, а на вокал приедете на экзамен в Сеул. По видео экзамен по вокалу не сдают."
      },
      "source": "guide",
      "quote": "materials showing artistic or athletic ability must be submitted to the International Student Affairs Team in person or by post within the application period, or applicants must take the in-person interview and practical exam"
@@ -1464,9 +1464,9 @@
      "kind": "other",
      "term": "2027-03",
      "note": {
-      "en": "In music, dance, art and design, and sports studies you also send works or recordings by post or bring them. For singing you must come to Seoul for an exam; there is no video exam.",
-      "uz": "Musiqa, raqs, san'at va dizayn, sport yo'nalishlarida ishlaringiz yoki yozuvlaringizni ham pochta orqali yuborasiz yoki olib borasiz. Vokal uchun imtihonga Seulga kelish shart, video orqali topshirib bo'lmaydi.",
-      "ru": "В музыке, танце, искусстве и дизайне, спорте нужны ещё работы или записи: по почте или лично. На вокал надо приехать на экзамен в Сеул, по видео его не сдают."
+      "en": "You do not choose music, dance, art and design or sports studies, or you will send or bring your works or recordings in time or, for singing, come to Seoul for the exam. Singing has no video exam.",
+      "uz": "Siz musiqa, raqs, san'at va dizayn, sport yo'nalishini tanlamaysiz yoki ishlaringiz yoki yozuvlaringizni vaqtida yuborasiz yoki olib borasiz, vokal uchun esa Seulga imtihonga borasiz. Vokal imtihonini video orqali topshirib bo'lmaydi.",
+      "ru": "Вы не выбираете музыку, танец, искусство и дизайн, спорт или вовремя пришлёте либо привезёте свои работы или записи, а на вокал приедете на экзамен в Сеул. По видео экзамен по вокалу не сдают."
      },
      "source": "guide",
      "quote": "materials showing artistic or athletic ability must be submitted to the International Student Affairs Team in person or by post within the application period, or applicants must take the in-person interview and practical exam"
@@ -2137,23 +2137,22 @@
     },
     {
      "kind": "other",
-     "mandatory": false,
      "term": "2027-03",
      "note": {
-      "en": "Clinical medicine, dentistry, dental medicine and dental hygiene take only those who studied the same field. Musicology asks for a master's degree in musicology. The combined master's and doctorate in law asks for 3 years of legal practice.",
-      "uz": "Klinik tibbiyot, stomatologiya va tish gigiyenasiga faqat shu sohada o'qiganlar olinadi. Musicology uchun shu soha magistri kerak. Huquq bo'yicha birlashgan magistratura-doktorantura 3 yillik yuridik amaliyot so'raydi.",
-      "ru": "В клиническую медицину, стоматологию и гигиену зубов берут только тех, кто учился по этому профилю. Для Musicology нужна степень магистра по ней. Объединённая магистратура-докторантура по праву требует 3 года юридической практики."
+      "en": "You do not choose clinical medicine, dentistry, dental medicine, dental hygiene, musicology or the combined master's and doctorate in law, or you have what they ask for. The medical and dental ones take only those who studied the same field, musicology asks for a master's degree in musicology, the combined course in law for 3 years of legal practice.",
+      "uz": "Siz klinik tibbiyot, stomatologiya, tish gigiyenasi, Musicology yoki huquq bo'yicha birlashgan magistratura-doktoranturani tanlamaysiz yoki ular so'ragan narsa sizda bor. Tibbiyot va stomatologiyaga faqat shu sohada o'qiganlar olinadi, Musicology shu soha magistrini, huquqdagi birlashgan dastur 3 yillik yuridik amaliyotni so'raydi.",
+      "ru": "Вы не выбираете клиническую медицину, стоматологию, гигиену зубов, Musicology или объединённую магистратуру-докторантуру по праву или у вас есть то, что они требуют. В медицину и стоматологию берут только тех, кто учился по этому профилю, Musicology требует степень магистра по ней, объединённая программа по праву – 3 года юридической практики."
      },
      "source": "guide",
-     "quote": "Only open to applicants who have majored in Dentistry, Dental Hygiene, or Dental Technology … Only open to applicants who have majored in Medicine … Only open to applicants who have a Master’s degree in Musicology"
+     "quote": "Only open to applicants with at least 3 years of legal practice experience … Only open to applicants who have majored in Dentistry, Dental Hygiene, or Dental Technology … Only open to applicants who have majored in Medicine … Only open to applicants who have a Master’s degree in Musicology"
     },
     {
      "kind": "other",
      "term": "2027-03",
      "note": {
-      "en": "In music, dance, art and design, and sports studies and in media design you also send works or recordings by post or bring them. For singing you must come to Seoul for an exam; there is no video exam.",
-      "uz": "Musiqa, raqs, san'at va dizayn, sport hamda media dizayn yo'nalishlarida ishlaringiz yoki yozuvlaringizni ham pochta orqali yuborasiz yoki olib borasiz. Vokal uchun imtihonga Seulga kelish shart, video orqali topshirib bo'lmaydi.",
-      "ru": "В музыке, танце, искусстве и дизайне, спорте и медиадизайне нужны ещё работы или записи: по почте или лично. На вокал надо приехать на экзамен в Сеул, по видео его не сдают."
+      "en": "You do not choose music, dance, art and design, sports studies or media design, or you will send or bring your works or recordings in time or, for singing, come to Seoul for the exam. Singing has no video exam.",
+      "uz": "Siz musiqa, raqs, san'at va dizayn, sport yoki media dizayn yo'nalishini tanlamaysiz yoki ishlaringiz yoki yozuvlaringizni vaqtida yuborasiz yoki olib borasiz, vokal uchun esa Seulga imtihonga borasiz. Vokal imtihonini video orqali topshirib bo'lmaydi.",
+      "ru": "Вы не выбираете музыку, танец, искусство и дизайн, спорт или медиадизайн или вовремя пришлёте либо привезёте свои работы или записи, а на вокал приедете на экзамен в Сеул. По видео экзамен по вокалу не сдают."
      },
      "source": "guide",
      "quote": "materials showing artistic or athletic ability must be submitted to the International Student Affairs Team in person or by post within the application period, or applicants must take the in-person interview and practical exam"
@@ -2807,12 +2806,11 @@
     },
     {
      "kind": "other",
-     "mandatory": false,
      "term": "2027-03",
      "note": {
-      "en": "Clinical medicine, dentistry, dental medicine and dental hygiene take only those who studied the same field. Administration of early childhood education asks for work in that field, musicology for a master's degree in it.",
-      "uz": "Klinik tibbiyot, stomatologiya va tish gigiyenasiga faqat shu sohada o'qiganlar olinadi. Maktabgacha ta'lim boshqaruvi shu sohada ish tajribasini, Musicology esa shu soha magistrini so'raydi.",
-      "ru": "В клиническую медицину, стоматологию и гигиену зубов берут только тех, кто учился по этому профилю. Управление дошкольным образованием требует опыта работы в этой сфере, Musicology – степени магистра по ней."
+      "en": "You do not choose clinical medicine, dentistry, dental medicine, dental hygiene, administration of early childhood education or musicology, or you have what they ask for. The medical and dental ones take only those who studied the same field, early childhood education asks for work in that field, musicology for a master's degree in it.",
+      "uz": "Siz klinik tibbiyot, stomatologiya, tish gigiyenasi, maktabgacha ta'lim boshqaruvi yoki Musicologyni tanlamaysiz yoki ular so'ragan narsa sizda bor. Tibbiyot va stomatologiyaga faqat shu sohada o'qiganlar olinadi, maktabgacha ta'lim boshqaruvi shu sohada ish tajribasini, Musicology shu soha magistrini so'raydi.",
+      "ru": "Вы не выбираете клиническую медицину, стоматологию, гигиену зубов, управление дошкольным образованием или Musicology или у вас есть то, что они требуют. В медицину и стоматологию берут только тех, кто учился по этому профилю, управление дошкольным образованием требует опыта работы в этой сфере, Musicology – степени магистра по ней."
      },
      "source": "guide",
      "quote": "Only open to applicants who have majored in Medicine … Only open to applicants who have work experience in a field related to early childhood education … Only open to applicants who have a Master’s degree in Musicology"
@@ -2821,9 +2819,9 @@
      "kind": "other",
      "term": "2027-03",
      "note": {
-      "en": "In music, dance, art and design, and sports studies and in media design you also send works or recordings by post or bring them. For singing you must come to Seoul for an exam; there is no video exam.",
-      "uz": "Musiqa, raqs, san'at va dizayn, sport hamda media dizayn yo'nalishlarida ishlaringiz yoki yozuvlaringizni ham pochta orqali yuborasiz yoki olib borasiz. Vokal uchun imtihonga Seulga kelish shart, video orqali topshirib bo'lmaydi.",
-      "ru": "В музыке, танце, искусстве и дизайне, спорте и медиадизайне нужны ещё работы или записи: по почте или лично. На вокал надо приехать на экзамен в Сеул, по видео его не сдают."
+      "en": "You do not choose music, dance, art and design, sports studies or media design, or you will send or bring your works or recordings in time or, for singing, come to Seoul for the exam. Singing has no video exam.",
+      "uz": "Siz musiqa, raqs, san'at va dizayn, sport yoki media dizayn yo'nalishini tanlamaysiz yoki ishlaringiz yoki yozuvlaringizni vaqtida yuborasiz yoki olib borasiz, vokal uchun esa Seulga imtihonga borasiz. Vokal imtihonini video orqali topshirib bo'lmaydi.",
+      "ru": "Вы не выбираете музыку, танец, искусство и дизайн, спорт или медиадизайн или вовремя пришлёте либо привезёте свои работы или записи, а на вокал приедете на экзамен в Сеул. По видео экзамен по вокалу не сдают."
      },
      "source": "guide",
      "quote": "materials showing artistic or athletic ability must be submitted to the International Student Affairs Team in person or by post within the application period, or applicants must take the in-person interview and practical exam"
@@ -3340,11 +3338,12 @@
      "term": "2027-03",
      "opens": "2026-12-07",
      "closes": "2027-01-26",
+     "docs_by": "2027-01-12",
      "starts_on": "2027-03-05",
      "note": {
-      "en": "New students also have to pay the tuition by this last day. For a D-4 visa the original papers must be at the centre at least two weeks before it. If many apply, it closes early.",
-      "uz": "Yangi talabalar o'qish pulini ham shu oxirgi kungacha to'laydi. D-4 vizasi uchun hujjatlarning asl nusxalari undan kamida ikki hafta oldin markazga yetib borishi kerak. Ariza ko'p bo'lsa, qabul oldinroq yopiladi.",
-      "ru": "До этого же последнего дня новички должны и оплатить учёбу. Для визы D-4 оригиналы документов должны быть в центре минимум за две недели до него. Если заявок много, приём закрывают раньше."
+      "en": "New students also have to pay the tuition by the closing day. The original papers must be at the centre by 12 January: that is the closing day less the two weeks the page asks for. It says so for the D-4 visa. If many apply, it closes early.",
+      "uz": "Yangi talabalar o'qish pulini ham yopilish kunigacha to'laydi. Hujjatlarning asli 12-yanvardan kechikmay markazda bo'lishi kerak: bu yopilish kunidan sahifada aytilgan ikki hafta oldin. Bu D-4 vizasi uchun aytilgan. Ariza ko'p bo'lsa, qabul erta yopiladi.",
+      "ru": "До последнего дня новичкам нужно ещё и оплатить учёбу. Оригиналы документов должны быть в центре не позже 12 января: это последний день минус две недели, которых требует страница. Сказано это о визе D-4. Если заявок много, приём закроют раньше."
      },
      "source": "lang",
      "quote": "2027 Spring 2027.03.05(Fri) ~ 2027.05.18(Tue) 2026.12.07(Mon) ~ 2027.01.26(Tue) 2027.01.26(Tue) … the original documents must arrive at the Ewha Language Center at least 2 weeks before the new student tuition payment deadline. … If there are many registrants, the registration may close early."
@@ -3353,11 +3352,12 @@
      "term": "2027-06",
      "opens": "2027-03-08",
      "closes": "2027-04-27",
+     "docs_by": "2027-04-13",
      "starts_on": "2027-06-03",
      "note": {
-      "en": "New students also have to pay the tuition by this last day. For a D-4 visa the original papers must be at the centre at least two weeks before it. If many apply, it closes early.",
-      "uz": "Yangi talabalar o'qish pulini ham shu oxirgi kungacha to'laydi. D-4 vizasi uchun hujjatlarning asl nusxalari undan kamida ikki hafta oldin markazga yetib borishi kerak. Ariza ko'p bo'lsa, qabul oldinroq yopiladi.",
-      "ru": "До этого же последнего дня новички должны и оплатить учёбу. Для визы D-4 оригиналы документов должны быть в центре минимум за две недели до него. Если заявок много, приём закрывают раньше."
+      "en": "New students also have to pay the tuition by the closing day. The original papers must be at the centre by 13 April: that is the closing day less the two weeks the page asks for. It says so for the D-4 visa. If many apply, it closes early.",
+      "uz": "Yangi talabalar o'qish pulini ham yopilish kunigacha to'laydi. Hujjatlarning asli 13-apreldan kechikmay markazda bo'lishi kerak: bu yopilish kunidan sahifada aytilgan ikki hafta oldin. Bu D-4 vizasi uchun aytilgan. Ariza ko'p bo'lsa, qabul erta yopiladi.",
+      "ru": "До последнего дня новичкам нужно ещё и оплатить учёбу. Оригиналы документов должны быть в центре не позже 13 апреля: это последний день минус две недели, которых требует страница. Сказано это о визе D-4. Если заявок много, приём закроют раньше."
      },
      "source": "lang",
      "quote": "2027 Summer 2027.06.03(Thu) ~ 2027.08.12(Thu) 2027.03.08(Mon) ~ 2027.04.27(Tue) 2027.04.27(Tue) … the original documents must arrive at the Ewha Language Center at least 2 weeks before the new student tuition payment deadline. … If there are many registrants, the registration may close early."
@@ -3366,11 +3366,12 @@
      "term": "2027-09",
      "opens": "2027-06-07",
      "closes": "2027-07-27",
+     "docs_by": "2027-07-13",
      "starts_on": "2027-09-02",
      "note": {
-      "en": "New students also have to pay the tuition by this last day. For a D-4 visa the original papers must be at the centre at least two weeks before it. If many apply, it closes early.",
-      "uz": "Yangi talabalar o'qish pulini ham shu oxirgi kungacha to'laydi. D-4 vizasi uchun hujjatlarning asl nusxalari undan kamida ikki hafta oldin markazga yetib borishi kerak. Ariza ko'p bo'lsa, qabul oldinroq yopiladi.",
-      "ru": "До этого же последнего дня новички должны и оплатить учёбу. Для визы D-4 оригиналы документов должны быть в центре минимум за две недели до него. Если заявок много, приём закрывают раньше."
+      "en": "New students also have to pay the tuition by the closing day. The original papers must be at the centre by 13 July: that is the closing day less the two weeks the page asks for. It says so for the D-4 visa. If many apply, it closes early.",
+      "uz": "Yangi talabalar o'qish pulini ham yopilish kunigacha to'laydi. Hujjatlarning asli 13-iyuldan kechikmay markazda bo'lishi kerak: bu yopilish kunidan sahifada aytilgan ikki hafta oldin. Bu D-4 vizasi uchun aytilgan. Ariza ko'p bo'lsa, qabul erta yopiladi.",
+      "ru": "До последнего дня новичкам нужно ещё и оплатить учёбу. Оригиналы документов должны быть в центре не позже 13 июля: это последний день минус две недели, которых требует страница. Сказано это о визе D-4. Если заявок много, приём закроют раньше."
      },
      "source": "lang",
      "quote": "2027 Fall 2027.09.02(Thu) ~ 2027.11.17(Wed) 2027.06.07(Mon) ~ 2027.07.27(Tue) 2027.07.27(Tue) … the original documents must arrive at the Ewha Language Center at least 2 weeks before the new student tuition payment deadline. … If there are many registrants, the registration may close early."
@@ -3379,11 +3380,12 @@
      "term": "2027-12",
      "opens": "2027-09-06",
      "closes": "2027-10-26",
+     "docs_by": "2027-10-12",
      "starts_on": "2027-12-02",
      "note": {
-      "en": "New students also have to pay the tuition by this last day. For a D-4 visa the original papers must be at the centre at least two weeks before it. If many apply, it closes early.",
-      "uz": "Yangi talabalar o'qish pulini ham shu oxirgi kungacha to'laydi. D-4 vizasi uchun hujjatlarning asl nusxalari undan kamida ikki hafta oldin markazga yetib borishi kerak. Ariza ko'p bo'lsa, qabul oldinroq yopiladi.",
-      "ru": "До этого же последнего дня новички должны и оплатить учёбу. Для визы D-4 оригиналы документов должны быть в центре минимум за две недели до него. Если заявок много, приём закрывают раньше."
+      "en": "New students also have to pay the tuition by the closing day. The original papers must be at the centre by 12 October: that is the closing day less the two weeks the page asks for. It says so for the D-4 visa. If many apply, it closes early.",
+      "uz": "Yangi talabalar o'qish pulini ham yopilish kunigacha to'laydi. Hujjatlarning asli 12-oktabrdan kechikmay markazda bo'lishi kerak: bu yopilish kunidan sahifada aytilgan ikki hafta oldin. Bu D-4 vizasi uchun aytilgan. Ariza ko'p bo'lsa, qabul erta yopiladi.",
+      "ru": "До последнего дня новичкам нужно ещё и оплатить учёбу. Оригиналы документов должны быть в центре не позже 12 октября: это последний день минус две недели, которых требует страница. Сказано это о визе D-4. Если заявок много, приём закроют раньше."
      },
      "source": "lang",
      "quote": "2027 Winter 2027.12.02(Thu) ~ 2028.02.15(Tue) 2027.09.06(Mon) ~ 2027.10.26(Tue) 2027.10.26(Tue) … the original documents must arrive at the Ewha Language Center at least 2 weeks before the new student tuition payment deadline. … If there are many registrants, the registration may close early."
@@ -3417,10 +3419,22 @@
     {
      "kind": "other",
      "citizenship": "UZ",
+     "mandatory": true,
      "note": {
-      "en": "You need a sponsor in Korea: a Korean citizen with a job there who signs a guarantee for you before a notary.",
-      "uz": "Koreyada kafil kerak: o'sha yerda ishlaydigan, siz uchun notarial kafillik xatini imzolaydigan Koreya fuqarosi.",
-      "ru": "Нужен поручитель в Корее: гражданин Кореи, который там работает и подпишет за вас поручительство у нотариуса."
+      "en": "By the day you apply, the needed sum, 10,000,000 won, has been for three months or more at a Korean bank in Uzbekistan, in your own or a parent's account.",
+      "uz": "Ariza topshiradigan kuningizgacha kerakli pul, 10 000 000 von, O'zbekistondagi Koreya bankida, o'zingiz yoki ota-onangizdan birining hisobida, uch oy yoki undan ko'p turgan bo'ladi.",
+      "ru": "Ко дню подачи заявки нужная сумма, 10 000 000 вон, лежит в корейском банке в Узбекистане, на вашем счёте или на счёте одного из родителей, три месяца или дольше."
+     },
+     "source": "lang-apply",
+     "quote": "Uzbekistan … at least 10,000,000 KRW balance, per two terms. … It has to prove that the balance have been over 10,000,000 KRW for the last 3 months or more. *Consular confirmation required * Issued by a local branch of a Korean financial institution."
+    },
+    {
+     "kind": "other",
+     "citizenship": "UZ",
+     "note": {
+      "en": "You have a sponsor in Korea: a Korean citizen with a job there who will sign a guarantee for you before a notary.",
+      "uz": "Koreyada kafilingiz bor: o'sha yerda ishlaydigan, siz uchun notarial kafillik xatini imzolaydigan Koreya fuqarosi.",
+      "ru": "У вас есть поручитель в Корее: гражданин Кореи, который там работает и подпишет за вас поручительство у нотариуса."
      },
      "source": "lang-apply",
      "quote": "Required Documents - Uzbekistan … A copy of Certificate of Korean Sponsorship Original Korean nationality, employed in Korea; Notarization needed"
@@ -3785,12 +3799,12 @@
     {
      "kind": "none",
      "note": {
-      "en": "A test before the start, in writing and by talk, decides your level.",
-      "uz": "Boshlanishidan oldingi yozma va og'zaki test darajangizni belgilaydi.",
-      "ru": "Уровень определит письменный и устный тест до начала."
+      "en": "You can start from the alphabet. A test before the start, in writing and by talk, decides your level.",
+      "uz": "Alifbodan boshlash mumkin. Boshlanishidan oldingi yozma va og'zaki test darajangizni belgilaydi.",
+      "ru": "Можно начать с алфавита. Уровень определит письменный и устный тест до начала."
      },
-     "source": "lang-short",
-     "quote": "According to their Korean proficiency, students will be assigned to the beginning, intermediate levels each."
+     "source": "lang-faq",
+     "quote": "can I take courses even when I do not speak any Korean? … Even if you don’t know any Korean, you can start from learning Korean alphabets under ELC’s systematic curriculum."
     }
    ],
    "tuition_fees": [

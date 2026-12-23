@@ -51,6 +51,8 @@ export interface Intake extends Fact {
   rolling?: true;
   /** `close` is the day the institution recommends; it looks at later applications too. */
   soft?: true;
+  /** `docs_by` is the last day to post the papers, not the one they have to be there by. */
+  postmark?: true;
   /** The days are confirmed and not outdated. */
   sure: boolean;
 }
@@ -65,8 +67,8 @@ interface Values {
   grade: { on: Partial<Record<Scale, number>> };
   /** Only an ordinary school, lyceum or college counts: none finished by an exam for externs, at home or online. */
   ordinary: object;
-  /** Years of schooling behind them. */
-  years: { min: number };
+  /** Years of schooling behind them. `foundation`: a preparatory year, or a finished first year at a university, makes up for one that is missing. */
+  years: { min: number; foundation?: true };
   /** Only for people who are not citizens of the country; `parents`: nor may either of their parents be. */
   foreign: { parents?: boolean };
   /** Money to show in a bank account. */
@@ -75,10 +77,10 @@ interface Values {
   /** Years since they last studied, at most. */
   gap: { max: number };
   work: { years: number };
-  /** Another exam, besides the language. */
-  exam: { test: TestKey; min: number };
-  /** The choice is made after an interview. */
-  interview: object;
+  /** Another exam, besides the language. `issued_from`: taken on that day or later. */
+  exam: { test: TestKey; min: number; issued_from?: string };
+  /** The choice is made after an interview or, `form`, an entrance exam of the institution's own. */
+  interview: { form?: 'interview' | 'exam'; place?: 'online' | 'onsite' };
   /** Whoever meets the requirements is not yet in: the places are won. */
   contest: object;
   /** Admits women only. Told on the card; it decides nothing here. */
@@ -89,7 +91,8 @@ interface Values {
 export type RequirementKind = keyof Values;
 export type RequirementValue<K extends RequirementKind> = Values[K];
 /** `value` is null while it is not determined. `soft`: recommended, not a must. */
-export type Requirement = { [K in RequirementKind]: Fact & { kind: K; value: Values[K] | null; soft?: true } }[RequirementKind];
+/** `group`: of the requirements that share this word one is enough. */
+export type Requirement = { [K in RequirementKind]: Fact & { kind: K; value: Values[K] | null; soft?: true; group?: string } }[RequirementKind];
 
 /**
  * The ways to show that one knows the language; any one is enough.
@@ -108,6 +111,12 @@ export interface Route extends Fact {
   sections?: Partial<Record<Section, number>>;
   /** The certificate must still hold on the day studies begin. */
   to_start?: true;
+  /** Taken on that day or later. */
+  issued_from?: string;
+  /** Not older than so many months on the day one applies. */
+  max_months?: number;
+  /** Not every certificate of this kind counts: the note says which do. */
+  only?: true;
   lang?: TeachLang;
   /** The language course or preparatory year of the same institution that comes first, by its code. */
   course?: string;
@@ -145,6 +154,8 @@ export interface DocNeed extends Partial<Fact> {
   later?: boolean;
   /** Whoever writes it sends it to the institution themselves: there is nothing to upload, and the note says who and how. */
   direct?: true;
+  /** The page says that papers are needed and not which: it stands in `Program.unlisted`. */
+  unlisted?: true;
 }
 
 /** What may differ from one citizenship to another. */
@@ -171,10 +182,12 @@ export interface Program extends Terms {
   /** Is there an interview? Worked out from the requirements and the ways to show the language. */
   interview: 'yes' | 'maybe' | 'no' | '';
   notes?: Text3 | null;
+  /** Papers it needs, but the page does not say more of them; nobody can tell then that the list is complete. */
+  unlisted?: DocNeed[];
   /** A moderator has compared the whole programme with the official page: nothing it asks for is missing here. */
   checked: Proof;
   /** For citizens of these countries, whatever differs from the above: whole lists. */
-  only?: Partial<Record<Country, Partial<Terms>>>;
+  only?: Partial<Record<Country, Partial<Terms> & Pick<Program, 'unlisted'>>>;
 }
 
 export const INSTITUTION_TYPES = ['university', 'institute', 'college', 'language_school'] as const;
@@ -247,10 +260,10 @@ export const isStale = (p: Proof, today: string) => p.state === 'outdated' || (!
 /** Confirmed, and lately enough to rely on. */
 export const isSolid = (p: Proof, today: string) => p.state === 'confirmed' && !isStale(p, today);
 
-/** The rows of the same thing: a more special one takes the place of the general one. `null`: each stands for itself. */
+/** The rows of the same thing: a more special one takes the place of the general one. `null`: each stands for itself. Alternatives are replaced all together. */
 const topic = {
   intakes: (x: Intake) => x.term,
-  needs: (x: Requirement) => (x.kind === 'other' || x.kind === 'exam' ? null : x.kind),
+  needs: (x: Requirement) => (x.group ? `group:${x.group}` : x.kind === 'other' || x.kind === 'exam' ? null : x.kind === 'interview' && x.value?.form === 'exam' ? 'entrance' : x.kind),
   routes: (x: Route) => `${x.kind}:${x.test ?? ''}:${x.lang ?? ''}`,
   fees: (x: Fee) => x.kind,
   grants: () => null,
@@ -287,10 +300,13 @@ function forTerm<K extends 'needs' | 'routes' | 'fees' | 'grants' | 'docs'>(key:
 export function programFor(p: Program, citizenship: Country = '', term = ''): Program {
   const { only, ...rest } = p;
   const x: Program = { ...rest, ...(citizenship ? only?.[citizenship] : {}) };
+  // Papers nobody could list are weighed together with those that are: either may be said of one start only.
+  const docs = forTerm('docs', [...x.docs, ...(x.unlisted ?? [])], term);
+  const unlisted = docs.filter((d) => d.unlisted);
   return {
-    ...x,
+    ...x, unlisted: unlisted.length ? unlisted : undefined,
     needs: forTerm('needs', x.needs, term), routes: forTerm('routes', x.routes, term), fees: forTerm('fees', x.fees, term),
-    grants: forTerm('grants', x.grants, term), docs: forTerm('docs', x.docs, term),
+    grants: forTerm('grants', x.grants, term), docs: unlisted.length ? docs.filter((d) => !d.unlisted) : docs,
   };
 }
 

@@ -72,7 +72,8 @@ closing goes into the `note`.
 
 ### `intakes` – one row for each round of applications
 `term` (start of studies), `opens`, `closes`, `docs_by` (papers have to be there), `result_on`, `starts_on`, `rolling: true` (taken all
-the time), `soft: true` (`closes` is only recommended). Write only days the institution has published for that intake. If none are
+the time), `soft: true` (`closes` is only recommended), `postmark: true` (the page goes by the date of the postmark: `docs_by` is the last day
+to post the papers, not the one they have to be there by). Write only days the institution has published for that intake. If none are
 published yet: `{ "term": "2027-09", "said": false, "source": … }` – students see that this start has no days yet, and the desk has the
 page looked at again after a month. Rounds that are over are left out.
 
@@ -82,23 +83,50 @@ page looked at again after a month. Rounds that are over are left out.
 | `education` | `need`: `school`, `bachelor` or `master`; `expected: true` those who finish before studies begin may apply, `false` they may not, left out: the page does not say; `rule`: `foundation` (the ordinary school certificate is not enough) or `lyceum` |
 | `grade` | `on`: the lowest average on each scale the page names: `{ "100": 70, "4.5": 2.5 }`; scales `5 100 4 4.3 4.5 10 12 20`. The page says that no minimum is asked: `"on": {}`. The page is silent: no row at all |
 | `ordinary` | nothing: a school finished by an exam for externs (GED and the like), at home or online does not count |
-| `years` | `min`: years of schooling |
+| `years` | `min`: years of schooling; `foundation: true`: the page itself says that a preparatory year, or a finished first year at a university, makes up for a missing year |
 | `foreign` | not a citizen of that country; `parents: true`: neither may the parents be |
 | `funds` | `amount`, `currency`: money to be shown to the *institution* (what the visa asks for goes into `country.json`) |
 | `age`, `gap`, `work` | `min`/`max`; `max` years since the last studies; `years` |
-| `exam` | `test`, `min`: another exam than the language (SAT …) |
-| `interview`, `contest`, `women` | nothing: there is an interview / places are won in a contest / women only |
-| `other` | `note` says what. The student answers it with yes or no ("Does this suit you?"), and as long as they have not, the programme stays out of groups A and B: so one condition in each row, worded so that a plain yes means it is met or does not concern them. What only informs and stops nobody is `"mandatory": false`. When the English words change, the student is asked again |
+| `exam` | `test`, `min`: another exam than the language (SAT …); `issued_from`: only results from that day on count; `group`: see below |
+| `interview` | something of the institution is still ahead of whoever applies. `form`: `interview` (left out: the same) or `exam`, its own entrance exam, written or oral – not a national or general one (SAT, TestAS, TOLC, IMAT); `place`: `online` or `onsite` |
+| `contest`, `women` | nothing: places are won in a contest / women only. They are told and decide nothing |
+| `other` | `group`: see below. `note` says what. The student answers it with yes or no ("Does this suit you?"), and as long as they have not, the programme stays out of groups A and B: so one condition in each row, worded so that a plain yes means it is met or does not concern them. What only informs and stops nobody is `"mandatory": false`. When the English words change, the student is asked again |
+
+A mandatory `interview` row puts the programme into group B: it can be applied for, on that condition. With `onsite` the student is asked first
+whether they can be there. An interview that is only possible is `"mandatory": false`; one about the language alone belongs to `language_routes`.
+
+`group`: a short word (small Latin letters, digits, hyphens) that several `exam` and `other` rows of a programme share, where the page asks for
+**one of them**. "SAT 1240, ACT 25 or TestAS" is three rows:
+
+```json
+{ "kind": "exam", "test": "sat", "min": 1240, "group": "aptitude", "source": "guide", "quote": "…" },
+{ "kind": "exam", "test": "act", "min": 25, "group": "aptitude", "source": "guide", "quote": "…" },
+{ "kind": "other", "group": "aptitude", "note": { "en": "You have a TestAS result.", "uz": "…", "ru": "…" }, "source": "guide", "quote": "…" }
+```
+
+Rows without a `group` are all asked for. A group with a `term` or a `citizenship` takes the place of the whole general group of that word: write all of its
+alternatives there again.
 
 ### `language_routes` – one row for every way to show the language; any one of them is enough
 | `kind` | besides |
 | --- | --- |
-| `certificate` | `test`, `min_total`, `sections` (lowest parts: `listening reading writing speaking`), `to_start: true` (must still hold when studies begin). One row for each exam and each minimum. The exam is a must, but no lowest score is asked: the lowest value of its scale (`0` for IELTS); the app then says "any score", and the `note` names a recommended one |
+| `certificate` | `test`, `min_total`, `sections` (lowest parts: `listening reading writing speaking`), `to_start: true` (must still hold when studies begin), and which certificates count: `issued_from`, `max_months`, `only` (below). One row for each exam and each minimum. The exam is a must, but no lowest score is asked: the lowest value of its scale (`0` for IELTS); the app then says "any score", and the `note` names a recommended one |
 | `own_exam` | `language`, `place`: `online` or `onsite` – the institution's own language test |
 | `interview` | `language`, `place` – the language is judged in an interview, no certificate is needed |
 | `moi` | `language` – a letter that earlier studies were in that language |
-| `conditional` | `language`, `course` (code of the language programme here), `test` and `min_total` if a lower certificate is still needed – admitted first, a language course comes before the studies |
+| `conditional` | `language`, `course` (code of the language programme here), `test` and `min_total` if a lower certificate is still needed (with `issued_from`, `max_months`, `only` as above) – admitted first, a language course comes before the studies |
 | `none` | the page says that no proof is asked for |
+
+Which certificates count, each only where the page says so:
+- `issued_from`: a day; older results do not count (`"issued_from": "2025-02-04"`).
+- `max_months`: how old it may be on the day of applying (`"max_months": 24` for "not older than two years"). The two years IELTS, TOEFL and
+  TOPIK hold anyway are known to the app.
+- `only: true`: not every certificate of this kind is accepted, and the `note`, which is a must then, names those that are ("Only the
+  Goethe-Zertifikat C2"). The student reads it and says whether theirs is one.
+
+`own_exam` and `interview` with `"place": "onsite"`: the student is asked whether they can be there; begin the `note`, if there is one, with where
+and when. `course` of a `conditional` row: the student is then held against what that course asks for. Leave it out where the course itself asks for
+this conditional admission, or the two wait for each other.
 
 The page says nothing about the language: one row `{ "kind": "certificate", "said": false, "source": … }` – never `none`.
 Another certificate that is accepted but has no code here goes into the `note` of the nearest row.
@@ -120,6 +148,10 @@ is of. Exactly what the page charges: no conversion, no adding up. No fee at all
 `type` (codes in `names.ts`), `required`, `apostille`: `yes` or `after` (only once admitted), `translate`: any ONE of these languages, `original`: `yes`
 (the paper goes there by post with the application) or `after`, `later: true` (asked for only after admission), `direct: true` (its
 author sends it). `other` needs a `note`.
+
+The list of papers could not be found, or the page names only some of them: one row `{ "type": "school_diploma", "said": false, "source": … }`
+(`uni_diploma` for a master's) with a `note` that says so. Every mandatory row with `"said": false` keeps the programme out of groups A and B until
+the institution has been asked, however many papers are known; a paper only some have to bring is `"required": false`.
 
 ### `accreditations`
 Who recognises the institution: `body`, `number`, `valid_from`, `valid_until`. Source: the register of the ministry or the accreditation

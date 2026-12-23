@@ -193,6 +193,18 @@
      },
      "source": "language",
      "quote": "Bank balance certificate (The account balance must exceed 10,000,000 KRW, and the document must be issued within 1 month from the application date.)"
+    },
+    {
+     "kind": "other",
+     "citizenship": "UZ",
+     "mandatory": true,
+     "note": {
+      "en": "By the day you apply, the needed sum, more than 10,000,000 won, has been for at least three months at a Korean bank in Uzbekistan.",
+      "uz": "Ariza topshiradigan kuningizgacha kerakli pul, 10 000 000 vondan ortiq, O'zbekistondagi Koreya bankida kamida uch oy turgan bo'ladi.",
+      "ru": "Ко дню подачи заявки нужная сумма, больше 10 000 000 вон, лежит в корейском банке в Узбекистане не меньше трёх месяцев."
+     },
+     "source": "language",
+     "quote": "The account balance must exceed 10,000,000 KRW … *Applicants of Uzbek nationality must submit a bank balance certificate issued by a Korean financial institution located in Uzbekistan. The required balance must have been maintained for at least three months."
     }
    ],
    "language_routes": [
@@ -336,7 +348,7 @@
       "ru": "Для граждан Узбекистана только от корейского банка в Узбекистане, и деньги должны пролежать на счёте не меньше трёх месяцев: откройте счёт заранее. Самой справке должно быть меньше месяца."
      },
      "source": "language",
-     "quote": "*Applicants of Uzbek nationality must submit a bank balance certificate issued by a Korean financial institution located in Uzbekistan. The required balance must have been maintained for at least three months."
+     "quote": "The account balance must exceed 10,000,000 KRW … *Applicants of Uzbek nationality must submit a bank balance certificate issued by a Korean financial institution located in Uzbekistan. The required balance must have been maintained for at least three months."
     },
     {
      "type": "parents_income",

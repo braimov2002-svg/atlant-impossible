@@ -246,9 +246,9 @@
      "kind": "other",
      "citizenship": "UZ",
      "note": {
-      "en": "You need a guarantor in Korea: a Korean with a job or a business who signs a letter for you. The page asks this of applicants from Uzbekistan who need a visa.",
-      "uz": "Koreyada kafil kerak: siz uchun xatga imzo chekadigan, ishi yoki biznesi bor koreys. Sahifa buni O'zbekistondan viza bilan boradiganlardan so'raydi.",
-      "ru": "Нужен поручитель в Корее: кореец с работой или своим делом, который подпишет за вас письмо. Страница требует этого от поступающих из Узбекистана, которым нужна виза."
+      "en": "You have a guarantor in Korea: a Korean with a job or a business who will sign a letter for you. The page asks this of applicants from Uzbekistan who need a visa.",
+      "uz": "Koreyada kafilingiz bor: siz uchun xatga imzo chekadigan, ishi yoki biznesi bor koreys. Sahifa buni O'zbekistondan viza bilan boradiganlardan so'raydi.",
+      "ru": "У вас есть поручитель в Корее: кореец с работой или своим делом, который подпишет за вас письмо. Страница требует этого от поступающих из Узбекистана, которым нужна виза."
      },
      "source": "lang-apply",
      "quote": "Uzbekistan … 1. Final school Graduation certificate - Apostille in English, or Korean consulate authentication … 7. Letter of Korean guarantor 8. Employment certificate(or business registration certificate) of Korean guarantor 9. Income certificate(or tax certificate) of Korean guarantor"
@@ -256,14 +256,14 @@
    ],
    "language_routes": [
     {
-     "kind": "none",
+     "kind": "certificate",
+     "said": false,
      "note": {
-      "en": "You can start from zero. An online test before the start decides which level you join; for spring 2027 it is from 20 to 26 February.",
-      "uz": "Noldan boshlash mumkin. Dars boshlanishidan oldingi onlayn test qaysi darajaga tushishingizni belgilaydi; 2027-yil bahori uchun u 20–26-fevralda.",
-      "ru": "Можно начать с нуля. Онлайн-тест до начала занятий определяет ваш уровень; для весны 2027 года он с 20 по 26 февраля."
+      "en": "The list of papers has no language certificate, and there are classes from level 1; an online test before the start decides which you join, for spring 2027 from 20 to 26 February. The page does not say outright that no certificate is needed: ask whether it is.",
+      "uz": "Hujjatlar ro'yxatida til sertifikati yo'q, guruhlar 1-darajadan boshlanadi; qaysi biriga tushishingizni dars boshlanishidan oldingi onlayn test belgilaydi, 2027-yil bahori uchun 20–26-fevralda. Sertifikat kerak emasligi sahifada ochiq aytilmagan: kerakmi, shuni so'rang.",
+      "ru": "В списке документов языкового сертификата нет, занятия идут с 1-го уровня; какой у вас, решит онлайн-тест до начала, для весны 2027 года с 20 по 26 февраля. Прямо, что сертификат не нужен, страница не говорит: спросите, нужен ли он."
      },
-     "source": "lang-brochure",
-     "quote": "Foreign nationals or overseas Koreans with a high school diploma or higher. … Take online level test"
+     "source": "lang-apply"
     }
    ],
    "tuition_fees": [
@@ -617,6 +617,18 @@
      },
      "source": "guide",
      "quote": "Certificate of applicant’s or applicant’s parents’ bank balance … 1. Only successful candidates need to submit the certificate after the tuition fee made in full. … At least KRW20,000,000(USD15,000, RMB(CNY)120,000)"
+    },
+    {
+     "kind": "other",
+     "term": "2027-03",
+     "mandatory": true,
+     "note": {
+      "en": "Your TOPIK certificate is still valid on 8 January 2027, or you apply without TOPIK.",
+      "uz": "TOPIK sertifikatingiz 2027-yil 8-yanvarda hali amalda bo'ladi yoki TOPIKsiz topshirasiz.",
+      "ru": "Ваш сертификат TOPIK 8 января 2027 года ещё действует, или вы подаёте без TOPIK."
+     },
+     "source": "guide",
+     "quote": "TOPIK or IBT TOPIK score is valid only if it expires from 2027.01.08. to 2029.01.07."
     }
    ],
    "language_routes": [
@@ -1094,12 +1106,14 @@
      "quote": "Certificate of applicant’s or applicant’s parents’ bank balance … 1. Only successful candidates need to submit the certificate after the tuition fee made in full. … At least KRW20,000,000(USD15,000, RMB(CNY)120,000)"
     },
     {
-     "kind": "other",
+     "kind": "interview",
+     "form": "exam",
+     "place": "onsite",
      "term": "2027-03",
      "note": {
-      "en": "A practical exam at the university in Seoul decides everything. In fine arts: three hours of drawing, painting or clay; in theatre: a scene given on the day and a song or dance of up to two minutes; in Korean music: an interview and a performance.",
-      "uz": "Hammasini Seulda, universitetning o'zidagi amaliy imtihon hal qiladi. Tasviriy san'atda: uch soat rasm yoki loy bilan ish; teatrda: o'sha kuni berilgan sahna va ikki daqiqagacha qo'shiq yoki raqs; koreys musiqasida: suhbat va ijro.",
-      "ru": "Всё решает практический экзамен в самом университете в Сеуле. В изобразительном искусстве: три часа рисунка, живописи или лепки; в театре: заданная в этот день сцена и песня или танец до двух минут; в корейской музыке: собеседование и исполнение."
+      "en": "At the university in Seoul; for March 2027 it was on 18 November 2026. It decides everything. In fine arts: three hours of drawing, painting or clay; in theatre: a scene given on the day and a song or dance of up to two minutes; in Korean music: an interview and a performance.",
+      "uz": "Seulda, universitetning o'zida; 2027-yil mart uchun 2026-yil 18-noyabrda bo'lgan. Hammasini shu imtihon hal qiladi. Tasviriy san'atda: uch soat rasm yoki loy bilan ish; teatrda: o'sha kuni berilgan sahna va ikki daqiqagacha qo'shiq yoki raqs; koreys musiqasida: suhbat va ijro.",
+      "ru": "В самом университете в Сеуле; на март 2027 года он был 18 ноября 2026 года. Он решает всё. В изобразительном искусстве: три часа рисунка, живописи или лепки; в театре: заданная в этот день сцена и песня или танец до двух минут; в корейской музыке: собеседование и исполнение."
      },
      "source": "guide-1",
      "quote": "Practical Test 2026.11.18.(Wed) … Recruitment … Practical Test(100%)"
@@ -2154,9 +2168,9 @@
      "kind": "interview",
      "term": "2027-03",
      "note": {
-      "en": "In the first round the university announces the day; in the second you agree on it with the department yourself and bring a second set of documents (application form, study plan, diploma, marks). In the first round Pharmacy, Electronics & Electrical Engineering and Future Battery decided without an interview, System Biochemistry and Technology Entrepreneurship met applicants only in person, the others also online or by phone.",
-      "uz": "Birinchi bosqichda suhbat kunini universitet e'lon qiladi, ikkinchisida uni kafedra bilan o'zingiz kelishasiz va hujjatlarning ikkinchi to'plamini (ariza, o'quv reja, diplom, baholar) olib borasiz. Birinchi bosqichda Pharmacy, Electronics & Electrical Engineering va Future Battery suhbatsiz qaror qilgan, System Biochemistry va Technology Entrepreneurship faqat yuzma-yuz, qolganlari onlayn yoki telefon orqali ham suhbatlashgan.",
-      "ru": "В первом туре день собеседования объявляет университет, во втором вы сами договариваетесь о нём с кафедрой и приносите второй комплект документов (заявка, план учёбы, диплом, оценки). В первом туре Pharmacy, Electronics & Electrical Engineering и Future Battery решали без собеседования, System Biochemistry и Technology Entrepreneurship проводили его только лично, остальные также онлайн или по телефону."
+      "en": "Most departments hold one. In the first round only Pharmacy, Electronics & Electrical Engineering and Future Battery decided without one, the others held it online, by phone or in person, System Biochemistry and Technology Entrepreneurship only in person. In the second round you agree on the day with the department yourself and bring a second set of documents (application form, study plan, diploma, marks).",
+      "uz": "Ko'pchilik kafedralarda bor. Birinchi bosqichda faqat Pharmacy, Electronics & Electrical Engineering va Future Battery suhbatsiz qaror qilgan, qolganlari onlayn, telefon orqali yoki yuzma-yuz suhbatlashgan, System Biochemistry va Technology Entrepreneurship faqat yuzma-yuz. Ikkinchi bosqichda kunni kafedra bilan o'zingiz kelishasiz va hujjatlarning ikkinchi to'plamini (ariza, o'quv reja, diplom, baholar) olib borasiz.",
+      "ru": "Есть на большинстве кафедр. В первом туре только Pharmacy, Electronics & Electrical Engineering и Future Battery решали без собеседования, остальные проводили его онлайн, по телефону или лично, System Biochemistry и Technology Entrepreneurship только лично. Во втором туре вы сами договариваетесь о дне с кафедрой и приносите второй комплект документов (заявка, план учёбы, диплом, оценки)."
      },
      "source": "grad-notice",
      "quote": "※ The evaluation documents required for the interview must be prepared by the applicant and brought on the day of the interview. … 3. Interview : 2026. 12. 16.(Wed) ~ 2026. 12. 30.(Wed) … ※ Applicants must contact applicable department to arrange their interview schedule individually"
@@ -3177,9 +3191,9 @@
      "kind": "interview",
      "term": "2027-03",
      "note": {
-      "en": "In the first round the university announces the day; in the second you agree on it with the department yourself and bring a second set of documents (application form, study plan, diploma, marks). In the first round Pharmacy, Electronics & Electrical Engineering and Future Battery decided without an interview, System Biochemistry and Technology Entrepreneurship met applicants only in person, the others also online or by phone.",
-      "uz": "Birinchi bosqichda suhbat kunini universitet e'lon qiladi, ikkinchisida uni kafedra bilan o'zingiz kelishasiz va hujjatlarning ikkinchi to'plamini (ariza, o'quv reja, diplom, baholar) olib borasiz. Birinchi bosqichda Pharmacy, Electronics & Electrical Engineering va Future Battery suhbatsiz qaror qilgan, System Biochemistry va Technology Entrepreneurship faqat yuzma-yuz, qolganlari onlayn yoki telefon orqali ham suhbatlashgan.",
-      "ru": "В первом туре день собеседования объявляет университет, во втором вы сами договариваетесь о нём с кафедрой и приносите второй комплект документов (заявка, план учёбы, диплом, оценки). В первом туре Pharmacy, Electronics & Electrical Engineering и Future Battery решали без собеседования, System Biochemistry и Technology Entrepreneurship проводили его только лично, остальные также онлайн или по телефону."
+      "en": "Most departments hold one. In the first round only Pharmacy, Electronics & Electrical Engineering and Future Battery decided without one, the others held it online, by phone or in person, System Biochemistry and Technology Entrepreneurship only in person. In the second round you agree on the day with the department yourself and bring a second set of documents (application form, study plan, diploma, marks).",
+      "uz": "Ko'pchilik kafedralarda bor. Birinchi bosqichda faqat Pharmacy, Electronics & Electrical Engineering va Future Battery suhbatsiz qaror qilgan, qolganlari onlayn, telefon orqali yoki yuzma-yuz suhbatlashgan, System Biochemistry va Technology Entrepreneurship faqat yuzma-yuz. Ikkinchi bosqichda kunni kafedra bilan o'zingiz kelishasiz va hujjatlarning ikkinchi to'plamini (ariza, o'quv reja, diplom, baholar) olib borasiz.",
+      "ru": "Есть на большинстве кафедр. В первом туре только Pharmacy, Electronics & Electrical Engineering и Future Battery решали без собеседования, остальные проводили его онлайн, по телефону или лично, System Biochemistry и Technology Entrepreneurship только лично. Во втором туре вы сами договариваетесь о дне с кафедрой и приносите второй комплект документов (заявка, план учёбы, диплом, оценки)."
      },
      "source": "grad-notice",
      "quote": "※ The evaluation documents required for the interview must be prepared by the applicant and brought on the day of the interview. … 3. Interview : 2026. 12. 16.(Wed) ~ 2026. 12. 30.(Wed) … ※ Applicants must contact applicable department to arrange their interview schedule individually"

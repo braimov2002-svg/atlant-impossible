@@ -1944,12 +1944,11 @@
         },
         {
           "kind": "other",
-          "mandatory": false,
           "term": "2027-03",
           "note": {
-            "en": "Only for Medical Science: a diploma in medicine and spoken Korean.",
-            "uz": "Faqat Medical Science uchun: tibbiyot diplomi va koreyscha so'zlashish.",
-            "ru": "Только для Medical Science: диплом врача и разговорный корейский."
+            "en": "You do not choose Medical Science, or you have a diploma in medicine and speak Korean.",
+            "uz": "Siz Medical Science yo'nalishini tanlamaysiz yoki tibbiyot diplomingiz bor va koreyscha gaplashasiz.",
+            "ru": "Вы не выбираете Medical Science или у вас диплом по медицине и вы говорите по-корейски."
           },
           "source": "graduate",
           "quote": "Medical Science | Must satisfy both of the following conditions; 1. [FORM-1] Confirmation of Academic Capability 2. Korean : Those who hold a medical license Non-Korean : Those who hold a Medical Science diploma (Capable of speaking in Korean)"
@@ -2415,12 +2414,11 @@
         },
         {
           "kind": "other",
-          "mandatory": false,
           "term": "2027-03",
           "note": {
-            "en": "Only for Medical Science: a diploma in medicine and spoken Korean.",
-            "uz": "Faqat Medical Science uchun: tibbiyot diplomi va koreyscha so'zlashish.",
-            "ru": "Только для Medical Science: диплом врача и разговорный корейский."
+            "en": "You do not choose Medical Science, or you have a diploma in medicine and speak Korean.",
+            "uz": "Siz Medical Science yo'nalishini tanlamaysiz yoki tibbiyot diplomingiz bor va koreyscha gaplashasiz.",
+            "ru": "Вы не выбираете Medical Science или у вас диплом по медицине и вы говорите по-корейски."
           },
           "source": "graduate",
           "quote": "Medical Science | Must satisfy both of the following conditions; 1. [FORM-1] Confirmation of Academic Capability 2. Korean : Those who hold a medical license Non-Korean : Those who hold a Medical Science diploma (Capable of speaking in Korean)"
@@ -7402,12 +7400,11 @@
         },
         {
           "kind": "other",
-          "mandatory": false,
           "term": "2027-03",
           "note": {
-            "en": "Only for Nursing: a licence as a nurse.",
-            "uz": "Faqat Nursing uchun: hamshiralik litsenziyasi.",
-            "ru": "Только для Nursing: лицензия медсестры."
+            "en": "You do not choose Nursing, or you have a licence as a nurse.",
+            "uz": "Siz Nursing yo'nalishini tanlamaysiz yoki hamshiralik litsenziyangiz bor.",
+            "ru": "Вы не выбираете Nursing или у вас есть лицензия медсестры или медбрата."
           },
           "source": "graduate",
           "quote": "Nursing | Must satisfy all of the following conditions; … 3. Holder of a nursing license"
@@ -7911,12 +7908,11 @@
         },
         {
           "kind": "other",
-          "mandatory": false,
           "term": "2027-03",
           "note": {
-            "en": "Only for Nursing: a licence as a nurse.",
-            "uz": "Faqat Nursing uchun: hamshiralik litsenziyasi.",
-            "ru": "Только для Nursing: лицензия медсестры."
+            "en": "You do not choose Nursing, or you have a licence as a nurse.",
+            "uz": "Siz Nursing yo'nalishini tanlamaysiz yoki hamshiralik litsenziyangiz bor.",
+            "ru": "Вы не выбираете Nursing или у вас есть лицензия медсестры или медбрата."
           },
           "source": "graduate",
           "quote": "Nursing | Must satisfy all of the following conditions; … 3. Holder of a nursing license"

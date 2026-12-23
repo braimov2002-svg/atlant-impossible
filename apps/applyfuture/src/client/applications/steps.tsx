@@ -67,7 +67,7 @@ export function useSteps({ a, acts, ask, sent, tick, beside }: {
   const blanks = a.items.filter((i) => i.staff && !i.direct);
   const parcel = postOf(a);
   const post = originals ? names(parcel.items) : '';
-  const { until } = parcel;
+  const { until, marked } = parcel;
   const usd = fee && fee.currency !== 'USD' && inUsd(fee.amount, fee.currency, rates);
   const notes = f.text(a.full_program.notes);
 
@@ -139,8 +139,8 @@ export function useSteps({ a, acts, ask, sent, tick, beside }: {
     {
       key: 'submit', title: t(method === 'email' ? 's_send' : method === 'post' ? 's_parcel' : 's_submit'),
       says: [
-        some(fee?.amount === 0 && t('no_fee_text'), t(method === 'email' ? 's_send_text' : method === 'post' ? 's_parcel_text' : 's_submit_text'), method === 'post' && until && t('arrive_by', { day: f.day(until) })),
-        method !== 'post' && post && some(t('then_post', { docs: post }), until && t('arrive_by', { day: f.day(until) })), again, !online && t('online_only'),
+        some(fee?.amount === 0 && t('no_fee_text'), t(method === 'email' ? 's_send_text' : method === 'post' ? 's_parcel_text' : 's_submit_text'), method === 'post' && until && t(marked ? 'posted_by' : 'arrive_by', { day: f.day(until) })),
+        method !== 'post' && post && some(t('then_post', { docs: post }), until && t(marked ? 'posted_by' : 'arrive_by', { day: f.day(until) })), again, !online && t('online_only'),
       ],
       ready: method === 'email' && who && <Letter a={a} profile={who.profile} titled={beside} />,
       end: <Btn size="l" icon="check" disabled={!online} onClick={sent}>{t('sent_btn')}</Btn>,

@@ -346,6 +346,7 @@
         {
           "kind": "years",
           "min": 12,
+          "foundation": true,
           "note": {
             "en": "After 11 years of school you also need a finished first year at a university with all its exams passed, or a foundation year. This university has a foundation course of its own.",
             "uz": "11 yillik maktabdan keyin universitetning birinchi kursini hamma imtihonlari bilan tugatish yoki tayyorlov yili (Foundation Year) kerak. Bu universitetning o'z tayyorlov kursi bor.",
@@ -673,6 +674,7 @@
         {
           "kind": "years",
           "min": 12,
+          "foundation": true,
           "note": {
             "en": "After 11 years of school you also need a finished first year at a university with all its exams passed, or a foundation year. This university has a foundation course of its own.",
             "uz": "11 yillik maktabdan keyin universitetning birinchi kursini hamma imtihonlari bilan tugatish yoki tayyorlov yili (Foundation Year) kerak. Bu universitetning o'z tayyorlov kursi bor.",
@@ -1001,9 +1003,9 @@
         {
           "kind": "other",
           "note": {
-            "en": "What you studied before must fit the programme: a commission of the department compares your subjects with its list, which stands on the page of each programme.",
-            "uz": "Oldin o'qigan sohangiz yo'nalishga mos bo'lishi kerak: kafedra komissiyasi fanlaringizni yo'nalish sahifasidagi ro'yxat bilan solishtiradi.",
-            "ru": "То, что вы изучали, должно подходить программе: комиссия департамента сверяет предметы со списком на странице программы."
+            "en": "What you studied before fits the programme you choose. A commission of the department compares your subjects with its list, which stands on the page of each programme.",
+            "uz": "Oldin o'qigan sohangiz siz tanlagan yo'nalishga mos. Kafedra komissiyasi fanlaringizni yo'nalish sahifasidagi ro'yxat bilan solishtiradi.",
+            "ru": "То, что вы изучали, подходит выбранной программе. Комиссия департамента сверяет ваши предметы со списком на странице программы."
           },
           "source": "adm",
           "quote": "Applications will be assessed by a Departmental Commission assigned to evaluate candidates’ previous qualifications considering the entry requirements of the selected course."
@@ -1307,9 +1309,9 @@
         {
           "kind": "other",
           "note": {
-            "en": "What you studied before must fit the programme: a commission of the department compares your subjects with its list, which stands on the page of each programme.",
-            "uz": "Oldin o'qigan sohangiz yo'nalishga mos bo'lishi kerak: kafedra komissiyasi fanlaringizni yo'nalish sahifasidagi ro'yxat bilan solishtiradi.",
-            "ru": "То, что вы изучали, должно подходить программе: комиссия департамента сверяет предметы со списком на странице программы."
+            "en": "What you studied before fits the programme you choose. A commission of the department compares your subjects with its list, which stands on the page of each programme.",
+            "uz": "Oldin o'qigan sohangiz siz tanlagan yo'nalishga mos. Kafedra komissiyasi fanlaringizni yo'nalish sahifasidagi ro'yxat bilan solishtiradi.",
+            "ru": "То, что вы изучали, подходит выбранной программе. Комиссия департамента сверяет ваши предметы со списком на странице программы."
           },
           "source": "adm",
           "quote": "Applications will be assessed by a Departmental Commission assigned to evaluate candidates’ previous qualifications considering the entry requirements of the selected course."
@@ -1574,6 +1576,7 @@
         {
           "kind": "years",
           "min": 12,
+          "foundation": true,
           "note": {
             "en": "After 11 years of school you also need a finished first year at a university with all its exams passed, or a foundation year. This university has a foundation course of its own.",
             "uz": "11 yillik maktabdan keyin universitetning birinchi kursini hamma imtihonlari bilan tugatish yoki tayyorlov yili (Foundation Year) kerak. Bu universitetning o'z tayyorlov kursi bor.",
@@ -1810,6 +1813,17 @@
           "kind": "contest",
           "source": "phd",
           "quote": "The PhD course positions are limited in number and the admission is based on a competitive exam."
+        },
+        {
+          "kind": "interview",
+          "form": "exam",
+          "note": {
+            "en": "Entrance exam of the doctorate. The call says how and where.",
+            "uz": "Doktoranturaning kirish imtihoni. Qanday va qayerda o'tishi e'londa yoziladi.",
+            "ru": "Вступительный экзамен в докторантуру. Как и где, сказано в объявлении."
+          },
+          "source": "phd",
+          "quote": "the admission is based on a competitive exam"
         }
       ],
       "language_routes": [

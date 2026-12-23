@@ -136,12 +136,12 @@
         {
           "term": "2027-09",
           "opens": "2026-12-14",
-          "closes": "2027-03-31",
+          "closes": "2027-03-25",
           "result_on": "2027-05-28",
           "note": {
-            "en": "'12:00 a.m.' can mean the first minute of the day, 03:00 in Tashkent: send the application by 30 March. The fee has to be paid before that, by 25 March to be safe (04:00 on 26 March in Tashkent). This is the only round for those who need a visa.",
-            "uz": "'12:00 a.m.' kunning birinchi daqiqasi bo'lishi mumkin, Toshkentda 03:00: arizani 30-martgacha yuboring. To'lov undan oldin qilinadi, ishonchlisi 25-martgacha (Toshkentda 26-mart 04:00). Viza kerak bo'lganlar uchun boshqa davr yo'q.",
-            "ru": "'12:00 a.m.' может означать первую минуту дня, 03:00 по Ташкенту: подайте заявку до 30 марта. Сбор платят раньше, надёжнее до 25 марта (04:00 26 марта по Ташкенту). Для тех, кому нужна виза, это единственный приём."
+            "en": "Pay the fee by 25 March: the page closes payments on 26 March at 12:00 a.m., which can mean the first minute of that day (04:00 in Tashkent). If you have paid by then, you can still send the application until 30 March; it closes on 31 March at 12:00 a.m. This is the only round for those who need a visa.",
+            "uz": "To'lovni 25-martgacha qiling: sahifaga ko'ra to'lov 26-mart soat 12:00 a.m. da yopiladi, bu shu kunning birinchi daqiqasi bo'lishi mumkin (Toshkentda 04:00). Shu vaqtgacha to'lagan bo'lsangiz, arizani 30-martgacha yuborsa bo'ladi; u 31-mart 12:00 a.m. da yopiladi. Viza kerak bo'lganlar uchun boshqa davr yo'q.",
+            "ru": "Оплатите сбор до 25 марта: по странице оплату закрывают 26 марта в 12:00 a.m., это может быть первая минута дня (04:00 по Ташкенту). Если вы успели оплатить, саму заявку можно отправить до 30 марта; её закрывают 31 марта в 12:00 a.m. Для тех, кому нужна виза, это единственный приём."
           },
           "source": "ugapply",
           "quote": "Fall session - selection for visa applicant students | 14th December 2026 | … Payments: 26th March 2027, 12:00 a.m. (Rome time CET/CEST) … Application submissions: 31st March 2027, 12:00 a.m. (Rome time CET/CEST) … Fall session – visa applicant selection: 28th May 2027."
@@ -429,16 +429,15 @@
         "Engineering for Natural Risk Management",
         "Engineering Technology for Strategy and Security",
         "International Relations - Security and International Relations",
-        "Safe Transport and Logistics Engineering",
-        "Ingegneria Edile - Building Retrofitting"
+        "Safe Transport and Logistics Engineering"
       ],
       "months": 24,
       "method": "portal",
       "apply_url": "https://servizionline.unige.it/web-sol/en/#/",
       "note": {
-        "en": "Safe Transport takes engineers only and wants the syllabus. Building Retrofitting wants a finished degree, the syllabus, a motivation letter and the English certificate at once. International Relations holds an interview after you arrive.",
-        "uz": "Safe Transport faqat muhandislarni oladi va syllabus so'raydi. Building Retrofitting tugallangan diplom, syllabus, motivatsion xat va ingliz tili sertifikatini darhol so'raydi. International Relations siz kelganingizdan keyin suhbat o'tkazadi.",
-        "ru": "Safe Transport берёт только инженеров и требует syllabus. Building Retrofitting сразу требует законченный диплом, syllabus, мотивационное письмо и сертификат по английскому. International Relations проводит собеседование после приезда."
+        "en": "International Relations holds an interview after you arrive.",
+        "uz": "International Relations siz kelganingizdan keyin suhbat o'tkazadi.",
+        "ru": "International Relations проводит собеседование после приезда."
       },
       "source": "ms-en",
       "quote": "access to Master’s degree taught in English … Minimum CGPA required … COMPUTER ENG | no | no | 75% … ENGINEERING FOR NATURAL RISK MANAGEMENT | no | no | 75%",
@@ -446,12 +445,12 @@
         {
           "term": "2027-09",
           "opens": "2026-12-14",
-          "closes": "2027-03-31",
+          "closes": "2027-03-25",
           "result_on": "2027-05-28",
           "note": {
-            "en": "'12:00 a.m.' can mean the first minute of the day, 03:00 in Tashkent: send the application by 30 March. The fee has to be paid before that, by 25 March to be safe (04:00 on 26 March in Tashkent). This is the only round for those who need a visa.",
-            "uz": "'12:00 a.m.' kunning birinchi daqiqasi bo'lishi mumkin, Toshkentda 03:00: arizani 30-martgacha yuboring. To'lov undan oldin qilinadi, ishonchlisi 25-martgacha (Toshkentda 26-mart 04:00). Viza kerak bo'lganlar uchun boshqa davr yo'q.",
-            "ru": "'12:00 a.m.' может означать первую минуту дня, 03:00 по Ташкенту: подайте заявку до 30 марта. Сбор платят раньше, надёжнее до 25 марта (04:00 26 марта по Ташкенту). Для тех, кому нужна виза, это единственный приём."
+            "en": "Pay the fee by 25 March: the page closes payments on 26 March at 12:00 a.m., which can mean the first minute of that day (04:00 in Tashkent). If you have paid by then, you can still send the application until 30 March; it closes on 31 March at 12:00 a.m. This is the only round for those who need a visa.",
+            "uz": "To'lovni 25-martgacha qiling: sahifaga ko'ra to'lov 26-mart soat 12:00 a.m. da yopiladi, bu shu kunning birinchi daqiqasi bo'lishi mumkin (Toshkentda 04:00). Shu vaqtgacha to'lagan bo'lsangiz, arizani 30-martgacha yuborsa bo'ladi; u 31-mart 12:00 a.m. da yopiladi. Viza kerak bo'lganlar uchun boshqa davr yo'q.",
+            "ru": "Оплатите сбор до 25 марта: по странице оплату закрывают 26 марта в 12:00 a.m., это может быть первая минута дня (04:00 по Ташкенту). Если вы успели оплатить, саму заявку можно отправить до 30 марта; её закрывают 31 марта в 12:00 a.m. Для тех, кому нужна виза, это единственный приём."
           },
           "source": "ugapply",
           "quote": "Fall session - selection for visa applicant students | 14th December 2026 | … Payments: 26th March 2027, 12:00 a.m. (Rome time CET/CEST) … Application submissions: 31st March 2027, 12:00 a.m. (Rome time CET/CEST) … Fall session – visa applicant selection: 28th May 2027."
@@ -463,12 +462,22 @@
           "need": "bachelor",
           "expected": true,
           "note": {
-            "en": "Those who finish by 15 August 2027 may apply. Building Retrofitting is the exception: it takes only those who already have the degree, final or provisional.",
-            "uz": "2027-yil 15-avgustgacha bitiradiganlar ham ariza bera oladi. Building Retrofitting bundan mustasno: faqat diplomi (asosiy yoki vaqtinchalik) bor nomzodlarni oladi.",
-            "ru": "Могут подать и те, кто закончит до 15 августа 2027. Исключение – Building Retrofitting: туда берут только тех, у кого диплом уже есть, постоянный или временный."
+            "en": "Those who finish by 15 August 2027 may apply.",
+            "uz": "2027-yil 15-avgustgacha bitiradiganlar ham ariza bera oladi.",
+            "ru": "Могут подать и те, кто закончит до 15 августа 2027."
           },
           "source": "ms-en",
-          "quote": "Bachelor's degree, university degree lasting at least 3 years. … Achievement of the qualification (completion of exams and final discussion) by 15th August 2027. … Only candidates with a final or provisional degree can apply (no title in the course of achievement)"
+          "quote": "Bachelor's degree, university degree lasting at least 3 years. … Achievement of the qualification (completion of exams and final discussion) by 15th August 2027."
+        },
+        {
+          "kind": "other",
+          "note": {
+            "en": "You do not choose Safe Transport and Logistics Engineering, or your degree is in engineering. The other programmes here name no field.",
+            "uz": "Safe Transport and Logistics Engineering'ni tanlamaysiz yoki bakalavringiz muhandislik bo'yicha. Bu yerdagi boshqa yo'nalishlarda soha aytilmagan.",
+            "ru": "Вы не выбираете Safe Transport and Logistics Engineering, или ваш бакалавриат – по инженерии. Для остальных программ здесь область не названа."
+          },
+          "source": "ms-en",
+          "quote": "SAFE TRANSPORT AND LOGISTICS ENGINEERING | Syllabus | no | 75% | Only Bachelor in the field of engineering"
         },
         {
           "kind": "grade",
@@ -658,9 +667,9 @@
             "pt"
           ],
           "note": {
-            "en": "Syllabus: what each subject of your bachelor's degree covered. Required for Safe Transport and Logistics Engineering and Building Retrofitting.",
-            "uz": "Syllabus: bakalavrdagi har bir fanning mazmuni. Safe Transport and Logistics Engineering va Building Retrofitting uchun majburiy.",
-            "ru": "Syllabus: содержание предметов вашего бакалавриата. Обязателен для Safe Transport and Logistics Engineering и Building Retrofitting."
+            "en": "Syllabus: what each subject of your bachelor's degree covered. Required for Safe Transport and Logistics Engineering.",
+            "uz": "Syllabus: bakalavrdagi har bir fanning mazmuni. Safe Transport and Logistics Engineering uchun majburiy.",
+            "ru": "Syllabus: содержание предметов вашего бакалавриата. Обязателен для Safe Transport and Logistics Engineering."
           },
           "source": "ms-en",
           "quote": "Syllabus: description of the program of the exams."
@@ -670,6 +679,294 @@
           "required": false,
           "source": "ms-en",
           "quote": "English Language Proficiency Certificate level B2 or Medium of Instruction (MOI)"
+        },
+        {
+          "type": "other",
+          "required": true,
+          "later": true,
+          "note": {
+            "en": "Proof of what your diploma is worth in Italy: the Statement of Comparability of CIMEA or the Declaration of Value of the Italian Embassy in Tashkent. A Diploma Supplement serves too, and no paper is needed if your degree stands in the ARDI database of CIMEA.",
+            "uz": "Diplomingizning Italiyadagi qiymati haqida hujjat: CIMEA'ning Statement of Comparability hujjati yoki Italiyaning Toshkentdagi elchixonasi beradigan Dichiarazione di Valore. Diploma Supplement ham bo'ladi; diplomingiz CIMEA'ning ARDI bazasida bo'lsa, bu hujjat kerak emas.",
+            "ru": "Документ о том, чему ваш диплом соответствует в Италии: Statement of Comparability от CIMEA или Dichiarazione di Valore посольства Италии в Ташкенте. Подходит и Diploma Supplement, а если ваш диплом есть в базе ARDI от CIMEA, документ не нужен."
+          },
+          "source": "docs",
+          "quote": "Declaration of Value (DOV), alternatively: Statement of Comparability issued by CIMEA or Diploma Supplement."
+        },
+        {
+          "type": "passport",
+          "required": true,
+          "note": {
+            "en": "Needed already for the application, with a photo, both as jpg. For enrolment you also upload the visa with the stamp of entry and the receipt for the residence permit.",
+            "uz": "Ariza berishdayoq kerak, fotosurat bilan, ikkalasi jpg formatida. O'qishga yozilishda kirish muhri bor viza va yashash ruxsatnomasi kvitansiyasi ham yuklanadi.",
+            "ru": "Нужен уже при подаче заявки, вместе с фото, оба в формате jpg. При зачислении загружают ещё визу со штампом въезда и квитанцию о виде на жительство."
+          },
+          "source": "ugapply",
+          "quote": "For non-EU students: passport (compulsory, only document that can be submitted). … Passport and photo: jpg format."
+        }
+      ]
+    },
+    {
+      "code": "master-en-75-retrofitting",
+      "level": "master",
+      "name": {
+        "en": "Master's in English: Building Retrofitting",
+        "uz": "Ingliz tilidagi magistratura: Building Retrofitting",
+        "ru": "Магистратура на английском: Building Retrofitting"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "engineering",
+        "architecture"
+      ],
+      "majors": [
+        "Ingegneria Edile - Building Retrofitting"
+      ],
+      "months": 24,
+      "method": "portal",
+      "apply_url": "https://servizionline.unige.it/web-sol/en/#/",
+      "source": "ms-en",
+      "quote": "INGEGNERIA EDILE - BUILDING RETROFITTING | Syllabus; motivation letter (no template provided); English certificate (or MOI) - optional language certificate for students from countries with ongoing conflicts (load self-certification) | no | 75%",
+      "intakes": [
+        {
+          "term": "2027-09",
+          "opens": "2026-12-14",
+          "closes": "2027-03-25",
+          "result_on": "2027-05-28",
+          "note": {
+            "en": "Pay the fee by 25 March: the page closes payments on 26 March at 12:00 a.m., which can mean the first minute of that day (04:00 in Tashkent). If you have paid by then, you can still send the application until 30 March; it closes on 31 March at 12:00 a.m. This is the only round for those who need a visa.",
+            "uz": "To'lovni 25-martgacha qiling: sahifaga ko'ra to'lov 26-mart soat 12:00 a.m. da yopiladi, bu shu kunning birinchi daqiqasi bo'lishi mumkin (Toshkentda 04:00). Shu vaqtgacha to'lagan bo'lsangiz, arizani 30-martgacha yuborsa bo'ladi; u 31-mart 12:00 a.m. da yopiladi. Viza kerak bo'lganlar uchun boshqa davr yo'q.",
+            "ru": "Оплатите сбор до 25 марта: по странице оплату закрывают 26 марта в 12:00 a.m., это может быть первая минута дня (04:00 по Ташкенту). Если вы успели оплатить, саму заявку можно отправить до 30 марта; её закрывают 31 марта в 12:00 a.m. Для тех, кому нужна виза, это единственный приём."
+          },
+          "source": "ugapply",
+          "quote": "Fall session - selection for visa applicant students | 14th December 2026 | … Payments: 26th March 2027, 12:00 a.m. (Rome time CET/CEST) … Application submissions: 31st March 2027, 12:00 a.m. (Rome time CET/CEST) … Fall session – visa applicant selection: 28th May 2027."
+        }
+      ],
+      "admission_requirements": [
+        {
+          "kind": "education",
+          "need": "bachelor",
+          "expected": false,
+          "note": {
+            "en": "Only for those who already have the degree. A provisional paper that has been issued counts too.",
+            "uz": "Faqat diplomi bor nomzodlar uchun. Berilgan vaqtinchalik diplom ham hisobga olinadi.",
+            "ru": "Только для тех, у кого диплом уже есть. Подходит и выданный временный."
+          },
+          "source": "ms-en",
+          "quote": "Bachelor's degree, university degree lasting at least 3 years. … INGEGNERIA EDILE - BUILDING RETROFITTING … Only candidates with a final or provisional degree can apply (no title in the course of achievement)"
+        },
+        {
+          "kind": "grade",
+          "on": {
+            "100": 75
+          },
+          "note": {
+            "en": "You enter your average yourself, in line with your final mark and the highest possible one. It covers the transcript up to the last semester.",
+            "uz": "O'rtacha ballingizni o'zingiz, yakuniy baho va eng yuqori bahoga mos qilib kiritasiz. U oxirgi semestrgacha bo'lgan baholardan olinadi.",
+            "ru": "Средний балл вы вписываете сами, в соответствии с итоговой оценкой и высшей возможной. Берут оценки до последнего семестра."
+          },
+          "source": "ms-en",
+          "quote": "INGEGNERIA EDILE - BUILDING RETROFITTING | Syllabus; motivation letter (no template provided); English certificate (or MOI) - optional language certificate for students from countries with ongoing conflicts (load self-certification) | no | 75%"
+        },
+        {
+          "kind": "other",
+          "mandatory": false,
+          "note": {
+            "en": "You may ask for at most two programmes.",
+            "uz": "Ko'pi bilan ikki yo'nalishga ariza berish mumkin.",
+            "ru": "Можно подать не больше чем на две программы."
+          },
+          "source": "ugapply",
+          "quote": "Number of applications per candidate: 1 to 2 (maximum) assessment requests."
+        },
+        {
+          "kind": "other",
+          "mandatory": false,
+          "note": {
+            "en": "Pre-enrolment on Universitaly: once the university has accepted you, you also register on the national portal universitaly.it. Without it there is no student visa. The days for 2027/28 are not published yet.",
+            "uz": "Universitaly'da oldindan ro'yxatdan o'tish: universitet sizni qabul qilgach, milliy universitaly.it portalida ham ro'yxatdan o'tasiz. Busiz talaba vizasi berilmaydi. 2027/28 yil sanalari hali e'lon qilinmagan.",
+            "ru": "Предварительная запись на Universitaly: когда вуз вас принял, вы регистрируетесь ещё и на национальном портале universitaly.it. Без этого нет студенческой визы. Сроки на 2027/28 год ещё не опубликованы."
+          },
+          "source": "docs",
+          "quote": "UniGeApply and Universitaly (if required, only for visa-applying students)"
+        }
+      ],
+      "language_routes": [
+        {
+          "kind": "certificate",
+          "test": "cefr_en",
+          "min_total": 4,
+          "note": {
+            "en": "The page names the level and no scores of single exams; the list of accepted certificates is on another site of the university. Where the certificate is not mandatory, you can bring it later.",
+            "uz": "Sahifada faqat daraja aytilgan, imtihon ballari yo'q; qabul qilinadigan sertifikatlar ro'yxati universitetning boshqa saytida. Sertifikat majburiy bo'lmagan yo'nalishlarda uni keyin topshirsa bo'ladi.",
+            "ru": "Назван только уровень, баллов экзаменов нет; список принимаемых сертификатов – на другом сайте вуза. Где сертификат не обязателен, его можно донести позже."
+          },
+          "source": "ms-en",
+          "quote": "The English language proficiency level is B2 or a certificate attesting that English has been the medium of instruction (MOI)."
+        },
+        {
+          "kind": "moi",
+          "language": "en",
+          "source": "ms-en",
+          "quote": "If you have a bachelor's degree in English, alternatively upload the certificate certifying that English has been the medium of instruction for the duration of your undergraduate studies."
+        }
+      ],
+      "tuition_fees": [
+        {
+          "kind": "application",
+          "amount_min": 30,
+          "currency": "EUR",
+          "per": "once",
+          "year": 2027,
+          "note": {
+            "en": "Pay it before you send the application; one payment covers two programmes.",
+            "uz": "Arizani yuborishdan oldin to'lanadi; bitta to'lov ikki yo'nalish uchun yetadi.",
+            "ru": "Платят до отправки заявки; один платёж покрывает две программы."
+          },
+          "source": "ugapply",
+          "quote": "Student visa applicants (fall session): … 30 euros (fixed fee for a maximum of two applications)"
+        },
+        {
+          "kind": "tuition",
+          "amount_min": 3025,
+          "amount_max": 3300,
+          "currency": "EUR",
+          "per": "year",
+          "year": 2026,
+          "note": {
+            "en": "The highest price, for those who prove no income. With an 'ISEE parificato', made in Italy from your family's translated papers, it falls with the income: up to 13,000 euro of it nothing is paid but the first instalment, up to 24,000 at most 1,020 euro. Prices of 2026/27.",
+            "uz": "Daromadini isbotlamaganlar uchun eng yuqori narx. Oilangizning tarjima qilingan hujjatlari asosida Italiyada tayyorlanadigan 'ISEE parificato' bilan daromadga qarab kamayadi: 13 000 yevrogacha faqat birinchi to'lov, 24 000 gacha ko'pi bilan 1 020 yevro. 2026/27 yil narxlari.",
+            "ru": "Самая высокая цена – для тех, кто не подтвердил доход. С ISEE parificato (его делают в Италии по переведённым бумагам семьи) она падает: при доходе до 13 000 евро платят только первый взнос, до 24 000 – не больше 1 020 евро. Цены 2026/27 года."
+          },
+          "source": "feecalc",
+          "quote": "Over € 100,000 or in the absence of ISEE-U | € 3,025 | € 3,300 | … 1st fee band - Degree programmes in the Humanities and Social Sciences … 2nd class contribution-based - Degree programmes in the classes of the Medical, Health and Scientific-Technical Area"
+        },
+        {
+          "kind": "other",
+          "amount_min": 136,
+          "currency": "EUR",
+          "per": "year",
+          "year": 2026,
+          "note": {
+            "en": "First instalment, paid when you enrol; the regional tax grows a little with the income.",
+            "uz": "Birinchi to'lov, ro'yxatdan o'tishda to'lanadi; hudud solig'i daromadga qarab biroz oshadi.",
+            "ru": "Первый взнос при зачислении; региональный налог немного растёт с доходом."
+          },
+          "source": "feecalc",
+          "quote": "First instalment: €136, of which €16 is stamp duty + €120 regional tax (minimum amount)"
+        }
+      ],
+      "scholarships": [
+        {
+          "name": {
+            "en": "ALISEO scholarship (Liguria)",
+            "uz": "ALISEO granti (Liguriya)",
+            "ru": "Стипендия ALISEO (Лигурия)"
+          },
+          "note": {
+            "en": "The scholarship of the region for families with a low income. You need an 'ISEE parificato', and the agency sets the days of its call.",
+            "uz": "Daromadi past oilalar uchun viloyat granti. 'ISEE parificato' kerak, ariza kunlarini agentlik belgilaydi.",
+            "ru": "Стипендия региона для семей с низким доходом. Нужен ISEE parificato, сроки задаёт само агентство."
+          },
+          "source": "feecalc",
+          "quote": "If you have applied for a scholarship from ALISEO Liguria, you only pay €16 in stamp duty: access the Scholarship service of the Regional Agency for the Right to University Education"
+        },
+        {
+          "name": {
+            "en": "Merit award of the first year",
+            "uz": "Birinchi yil uchun a'lo o'qish mukofoti",
+            "ru": "Скидка за отличный диплом"
+          },
+          "covers": "part",
+          "note": {
+            "en": "200 euro off the last instalment if you finished school or your bachelor's degree with the highest marks. No application is needed.",
+            "uz": "Maktab yoki bakalavrni eng yuqori baho bilan bitirgan bo'lsangiz, oxirgi to'lovdan 200 yevro chegiriladi. Ariza kerak emas.",
+            "ru": "200 евро скидки с последнего взноса, если школа или бакалавриат закончены с высшими оценками. Заявка не нужна."
+          },
+          "source": "benefits",
+          "quote": "€200.00 reduction in the university fee (applied to the 3rd instalment of the student fee) for students enrolled on a degree programme … who have obtained the qualification required for enrolment with the highest marks"
+        }
+      ],
+      "required_documents": [
+        {
+          "type": "cv",
+          "required": true,
+          "source": "ms-en",
+          "quote": "Curriculum vitae et studiorum: provide information about your educational background, additional courses, work activities, or internships"
+        },
+        {
+          "type": "uni_diploma",
+          "required": true,
+          "apostille": "after",
+          "translate": [
+            "it",
+            "en",
+            "fr",
+            "es",
+            "pt"
+          ],
+          "note": {
+            "en": "A provisional diploma is enough to apply, a letter that you are about to finish is not. The original with an apostille, or a verification by CIMEA, is asked for when you enrol.",
+            "uz": "Ariza uchun vaqtinchalik diplom yetarli, lekin bitirish arafasida ekaningiz haqidagi xat yetmaydi. Apostilli asli yoki CIMEA tekshiruvi ro'yxatdan o'tishda so'raladi.",
+            "ru": "Для заявки достаточно временного диплома, но письма о скором окончании мало. Оригинал с апостилем или проверка CIMEA нужны при зачислении."
+          },
+          "source": "ms-en",
+          "quote": "Bachelor's degree: final or provisional certificate."
+        },
+        {
+          "type": "uni_transcript",
+          "required": true,
+          "translate": [
+            "it",
+            "en",
+            "fr",
+            "es",
+            "pt"
+          ],
+          "apostille": "after",
+          "note": {
+            "en": "For enrolment the list of marks needs an apostille, unless you hand in a Diploma Supplement.",
+            "uz": "O'qishga yozilish uchun baholar ro'yxatiga apostil kerak, Diploma Supplement topshirsangiz kerak emas.",
+            "ru": "Для зачисления на список оценок нужен апостиль, если вы не сдаёте Diploma Supplement."
+          },
+          "source": "ms-en",
+          "quote": "Transcript of records: list of exams taken with number of credits and grades. … Document Translation: if the documents provided are not in Italian, English, French, Spanish or Portuguese, remember to also provide a translation."
+        },
+        {
+          "type": "other",
+          "required": true,
+          "translate": [
+            "it",
+            "en",
+            "fr",
+            "es",
+            "pt"
+          ],
+          "note": {
+            "en": "Syllabus: what each subject of your bachelor's degree covered.",
+            "uz": "Syllabus: bakalavrdagi har bir fanning mazmuni.",
+            "ru": "Syllabus: содержание предметов вашего бакалавриата."
+          },
+          "source": "ms-en",
+          "quote": "INGEGNERIA EDILE - BUILDING RETROFITTING | Syllabus; motivation letter (no template provided); English certificate (or MOI) - optional language certificate for students from countries with ongoing conflicts (load self-certification) | no | 75%"
+        },
+        {
+          "type": "motivation",
+          "required": true,
+          "note": {
+            "en": "There is no template for it.",
+            "uz": "Namunasi yo'q.",
+            "ru": "Образца для него нет."
+          },
+          "source": "ms-en",
+          "quote": "INGEGNERIA EDILE - BUILDING RETROFITTING | Syllabus; motivation letter (no template provided); English certificate (or MOI) - optional language certificate for students from countries with ongoing conflicts (load self-certification) | no | 75%"
+        },
+        {
+          "type": "language_cert",
+          "required": true,
+          "source": "ms-en",
+          "quote": "INGEGNERIA EDILE - BUILDING RETROFITTING | Syllabus; motivation letter (no template provided); English certificate (or MOI) - optional language certificate for students from countries with ongoing conflicts (load self-certification) | no | 75%"
         },
         {
           "type": "other",
@@ -728,9 +1025,9 @@
       "method": "portal",
       "apply_url": "https://servizionline.unige.it/web-sol/en/#/",
       "note": {
-        "en": "Internet and Multimedia Engineering and Electronic Engineering take engineers and IT graduates only, Yacht Design engineers only, the biotechnologies graduates of biology and near fields. MEET also wants a text of up to 250 words on your preparation. Computer Science has one more test after you arrive in Italy; it can be repeated.",
-        "uz": "Internet and Multimedia Engineering va Electronic Engineering faqat muhandislik yoki IT bitiruvchilarini, Yacht Design faqat muhandislarni, biotexnologiya biologiya va yaqin sohalarni oladi. MEET tayyorgarligingiz haqida 250 so'zgacha matn ham so'raydi. Computer Science'da Italiyaga kelganingizdan keyin yana bir test bor, uni qayta topshirsa bo'ladi.",
-        "ru": "Internet and Multimedia Engineering и Electronic Engineering берут только инженеров и айтишников, Yacht Design – только инженеров, биотехнологии – биологов и близкие специальности. MEET просит ещё текст до 250 слов о вашей подготовке. На Computer Science после приезда в Италию есть ещё один тест, его можно пересдавать."
+        "en": "MEET wants a text of up to 250 words on your preparation. Computer Science has one more test after you arrive in Italy; it can be repeated.",
+        "uz": "MEET tayyorgarligingiz haqida 250 so'zgacha matn so'raydi. Computer Science'da Italiyaga kelganingizdan keyin yana bir test bor, uni qayta topshirsa bo'ladi.",
+        "ru": "MEET просит текст до 250 слов о вашей подготовке. На Computer Science после приезда в Италию есть ещё один тест, его можно пересдавать."
       },
       "source": "ms-en",
       "quote": "access to Master’s degree taught in English … Remote interview/test (during the pre-selection) | Minimum CGPA required … COMPUTER SCIENCE | no | yes | 75% … ECONOMICS AND DATA SCIENCE | no | yes | 75%",
@@ -738,12 +1035,12 @@
         {
           "term": "2027-09",
           "opens": "2026-12-14",
-          "closes": "2027-03-31",
+          "closes": "2027-03-25",
           "result_on": "2027-05-28",
           "note": {
-            "en": "'12:00 a.m.' can mean the first minute of the day, 03:00 in Tashkent: send the application by 30 March. The fee has to be paid before that, by 25 March to be safe (04:00 on 26 March in Tashkent). This is the only round for those who need a visa.",
-            "uz": "'12:00 a.m.' kunning birinchi daqiqasi bo'lishi mumkin, Toshkentda 03:00: arizani 30-martgacha yuboring. To'lov undan oldin qilinadi, ishonchlisi 25-martgacha (Toshkentda 26-mart 04:00). Viza kerak bo'lganlar uchun boshqa davr yo'q.",
-            "ru": "'12:00 a.m.' может означать первую минуту дня, 03:00 по Ташкенту: подайте заявку до 30 марта. Сбор платят раньше, надёжнее до 25 марта (04:00 26 марта по Ташкенту). Для тех, кому нужна виза, это единственный приём."
+            "en": "Pay the fee by 25 March: the page closes payments on 26 March at 12:00 a.m., which can mean the first minute of that day (04:00 in Tashkent). If you have paid by then, you can still send the application until 30 March; it closes on 31 March at 12:00 a.m. This is the only round for those who need a visa.",
+            "uz": "To'lovni 25-martgacha qiling: sahifaga ko'ra to'lov 26-mart soat 12:00 a.m. da yopiladi, bu shu kunning birinchi daqiqasi bo'lishi mumkin (Toshkentda 04:00). Shu vaqtgacha to'lagan bo'lsangiz, arizani 30-martgacha yuborsa bo'ladi; u 31-mart 12:00 a.m. da yopiladi. Viza kerak bo'lganlar uchun boshqa davr yo'q.",
+            "ru": "Оплатите сбор до 25 марта: по странице оплату закрывают 26 марта в 12:00 a.m., это может быть первая минута дня (04:00 по Ташкенту). Если вы успели оплатить, саму заявку можно отправить до 30 марта; её закрывают 31 марта в 12:00 a.m. Для тех, кому нужна виза, это единственный приём."
           },
           "source": "ugapply",
           "quote": "Fall session - selection for visa applicant students | 14th December 2026 | … Payments: 26th March 2027, 12:00 a.m. (Rome time CET/CEST) … Application submissions: 31st March 2027, 12:00 a.m. (Rome time CET/CEST) … Fall session – visa applicant selection: 28th May 2027."
@@ -763,6 +1060,16 @@
           "quote": "Bachelor's degree, university degree lasting at least 3 years. … Achievement of the qualification (completion of exams and final discussion) by 15th August 2027."
         },
         {
+          "kind": "other",
+          "note": {
+            "en": "Your bachelor's degree is in the field that your programme names, or it names none. Internet and Multimedia Engineering and Electronic Engineering: engineering, computer science or ICT. Yacht Design: engineering. Medical-Pharmaceutical Biotechnologies: biology, microbiology or biotechnology. The other programmes here name none.",
+            "uz": "Bakalavringiz yo'nalishingiz aytgan sohada yoki unda soha aytilmagan. Internet and Multimedia Engineering va Electronic Engineering: muhandislik, informatika yoki AKT. Yacht Design: muhandislik. Medical-Pharmaceutical Biotechnologies: biologiya, mikrobiologiya yoki biotexnologiya. Bu yerdagi boshqa yo'nalishlarda soha aytilmagan.",
+            "ru": "Ваш бакалавриат – в области, которую называет программа, или она её не называет. Internet and Multimedia Engineering и Electronic Engineering: инженерия, информатика или ИКТ. Yacht Design: инженерия. Medical-Pharmaceutical Biotechnologies: биология, микробиология или биотехнология. Для остальных программ здесь она не названа."
+          },
+          "source": "ms-en",
+          "quote": "INTERNET AND MULTIMEDIA ENGINEERING | no | yes | 75% | Bachelor in the field of engineering, computer science, ICT area … MEDICAL-PHARMACEUTICAL BIOTECHNOLOGIES | no | yes | 75% | Required bachelors in the field of biology, microbiology, biological sciences, biotechnology … YACHT DESIGN | no | yes | 75% | Only Bachelor in the field of engineering"
+        },
+        {
           "kind": "grade",
           "on": {
             "100": 75
@@ -777,6 +1084,7 @@
         },
         {
           "kind": "interview",
+          "place": "online",
           "source": "ms-en",
           "quote": "Remote interview/test (during the pre-selection) | Minimum CGPA required … COMPUTER SCIENCE | no | yes | 75% … ECONOMICS AND DATA SCIENCE | no | yes | 75%"
         },
@@ -1016,9 +1324,9 @@
       "method": "portal",
       "apply_url": "https://servizionline.unige.it/web-sol/en/#/",
       "note": {
-        "en": "Bioengineering and Energy Engineering take bachelors of engineering only. Energy Engineering has one more test after you arrive in Italy.",
-        "uz": "Bioengineering va Energy Engineering faqat muhandislik bakalavrlarini oladi. Energy Engineering'da Italiyaga kelganingizdan keyin yana bir test bor.",
-        "ru": "Bioengineering и Energy Engineering берут только бакалавров инженерии. На Energy Engineering после приезда есть ещё один тест."
+        "en": "Energy Engineering has one more test after you arrive in Italy; it can be repeated.",
+        "uz": "Energy Engineering'da Italiyaga kelganingizdan keyin yana bir test bor, uni qayta topshirsa bo'ladi.",
+        "ru": "На Energy Engineering после приезда в Италию есть ещё один тест, его можно пересдавать."
       },
       "source": "ms-en",
       "quote": "access to Master’s degree taught in English … Minimum CGPA required … BIOENGINEERING | no | no | 80% | Only Bachelor in the field of engineering",
@@ -1026,12 +1334,12 @@
         {
           "term": "2027-09",
           "opens": "2026-12-14",
-          "closes": "2027-03-31",
+          "closes": "2027-03-25",
           "result_on": "2027-05-28",
           "note": {
-            "en": "'12:00 a.m.' can mean the first minute of the day, 03:00 in Tashkent: send the application by 30 March. The fee has to be paid before that, by 25 March to be safe (04:00 on 26 March in Tashkent). This is the only round for those who need a visa.",
-            "uz": "'12:00 a.m.' kunning birinchi daqiqasi bo'lishi mumkin, Toshkentda 03:00: arizani 30-martgacha yuboring. To'lov undan oldin qilinadi, ishonchlisi 25-martgacha (Toshkentda 26-mart 04:00). Viza kerak bo'lganlar uchun boshqa davr yo'q.",
-            "ru": "'12:00 a.m.' может означать первую минуту дня, 03:00 по Ташкенту: подайте заявку до 30 марта. Сбор платят раньше, надёжнее до 25 марта (04:00 26 марта по Ташкенту). Для тех, кому нужна виза, это единственный приём."
+            "en": "Pay the fee by 25 March: the page closes payments on 26 March at 12:00 a.m., which can mean the first minute of that day (04:00 in Tashkent). If you have paid by then, you can still send the application until 30 March; it closes on 31 March at 12:00 a.m. This is the only round for those who need a visa.",
+            "uz": "To'lovni 25-martgacha qiling: sahifaga ko'ra to'lov 26-mart soat 12:00 a.m. da yopiladi, bu shu kunning birinchi daqiqasi bo'lishi mumkin (Toshkentda 04:00). Shu vaqtgacha to'lagan bo'lsangiz, arizani 30-martgacha yuborsa bo'ladi; u 31-mart 12:00 a.m. da yopiladi. Viza kerak bo'lganlar uchun boshqa davr yo'q.",
+            "ru": "Оплатите сбор до 25 марта: по странице оплату закрывают 26 марта в 12:00 a.m., это может быть первая минута дня (04:00 по Ташкенту). Если вы успели оплатить, саму заявку можно отправить до 30 марта; её закрывают 31 марта в 12:00 a.m. Для тех, кому нужна виза, это единственный приём."
           },
           "source": "ugapply",
           "quote": "Fall session - selection for visa applicant students | 14th December 2026 | … Payments: 26th March 2027, 12:00 a.m. (Rome time CET/CEST) … Application submissions: 31st March 2027, 12:00 a.m. (Rome time CET/CEST) … Fall session – visa applicant selection: 28th May 2027."
@@ -1049,6 +1357,16 @@
           },
           "source": "ms-en",
           "quote": "Bachelor's degree, university degree lasting at least 3 years. … Achievement of the qualification (completion of exams and final discussion) by 15th August 2027."
+        },
+        {
+          "kind": "other",
+          "note": {
+            "en": "You do not choose Bioengineering or Energy Engineering, or your degree is in engineering. Environmental Engineering names no field.",
+            "uz": "Bioengineering yoki Energy Engineering'ni tanlamaysiz yoki bakalavringiz muhandislik bo'yicha. Environmental Engineering uchun soha aytilmagan.",
+            "ru": "Вы не выбираете Bioengineering и Energy Engineering, или ваш бакалавриат – по инженерии. Для Environmental Engineering область не названа."
+          },
+          "source": "ms-en",
+          "quote": "BIOENGINEERING | no | no | 80% | Only Bachelor in the field of engineering … ENERGY ENGINEERING | no | no | 80% (65% only for Algeria, Morocco, Tunisia) | Only Bachelor in the field of engineering"
         },
         {
           "kind": "grade",
@@ -1301,12 +1619,12 @@
         {
           "term": "2027-09",
           "opens": "2026-12-14",
-          "closes": "2027-03-31",
+          "closes": "2027-03-25",
           "result_on": "2027-05-28",
           "note": {
-            "en": "'12:00 a.m.' can mean the first minute of the day, 03:00 in Tashkent: send the application by 30 March. The fee has to be paid before that, by 25 March to be safe (04:00 on 26 March in Tashkent). This is the only round for those who need a visa.",
-            "uz": "'12:00 a.m.' kunning birinchi daqiqasi bo'lishi mumkin, Toshkentda 03:00: arizani 30-martgacha yuboring. To'lov undan oldin qilinadi, ishonchlisi 25-martgacha (Toshkentda 26-mart 04:00). Viza kerak bo'lganlar uchun boshqa davr yo'q.",
-            "ru": "'12:00 a.m.' может означать первую минуту дня, 03:00 по Ташкенту: подайте заявку до 30 марта. Сбор платят раньше, надёжнее до 25 марта (04:00 26 марта по Ташкенту). Для тех, кому нужна виза, это единственный приём."
+            "en": "Pay the fee by 25 March: the page closes payments on 26 March at 12:00 a.m., which can mean the first minute of that day (04:00 in Tashkent). If you have paid by then, you can still send the application until 30 March; it closes on 31 March at 12:00 a.m. This is the only round for those who need a visa.",
+            "uz": "To'lovni 25-martgacha qiling: sahifaga ko'ra to'lov 26-mart soat 12:00 a.m. da yopiladi, bu shu kunning birinchi daqiqasi bo'lishi mumkin (Toshkentda 04:00). Shu vaqtgacha to'lagan bo'lsangiz, arizani 30-martgacha yuborsa bo'ladi; u 31-mart 12:00 a.m. da yopiladi. Viza kerak bo'lganlar uchun boshqa davr yo'q.",
+            "ru": "Оплатите сбор до 25 марта: по странице оплату закрывают 26 марта в 12:00 a.m., это может быть первая минута дня (04:00 по Ташкенту). Если вы успели оплатить, саму заявку можно отправить до 30 марта; её закрывают 31 марта в 12:00 a.m. Для тех, кому нужна виза, это единственный приём."
           },
           "source": "ugapply",
           "quote": "Fall session - selection for visa applicant students | 14th December 2026 | … Payments: 26th March 2027, 12:00 a.m. (Rome time CET/CEST) … Application submissions: 31st March 2027, 12:00 a.m. (Rome time CET/CEST) … Fall session – visa applicant selection: 28th May 2027."
@@ -1318,12 +1636,22 @@
           "need": "bachelor",
           "expected": true,
           "note": {
-            "en": "Only a bachelor's degree in engineering counts. Those who finish by 15 August 2027 may apply.",
-            "uz": "Faqat muhandislik bakalavri qabul qilinadi. 2027-yil 15-avgustgacha bitiradiganlar ham ariza bera oladi.",
-            "ru": "Подходит только бакалавриат по инженерии. Могут подать и те, кто закончит до 15 августа 2027."
+            "en": "Those who finish by 15 August 2027 may apply.",
+            "uz": "2027-yil 15-avgustgacha bitiradiganlar ham ariza bera oladi.",
+            "ru": "Могут подать и те, кто закончит до 15 августа 2027."
           },
           "source": "ms-en",
           "quote": "Bachelor's degree, university degree lasting at least 3 years. … Achievement of the qualification (completion of exams and final discussion) by 15th August 2027."
+        },
+        {
+          "kind": "other",
+          "note": {
+            "en": "Your bachelor's degree is in engineering.",
+            "uz": "Bakalavringiz muhandislik bo'yicha.",
+            "ru": "Ваш бакалавриат – по инженерии."
+          },
+          "source": "ms-en",
+          "quote": "ELECTRICAL ENGINEERING FOR ENERGY TRANSITION | no | yes | 80% (60% only for Algeria, Morocco, Tunisia) | Only Bachelor in the field of engineering"
         },
         {
           "kind": "grade",
@@ -1340,6 +1668,7 @@
         },
         {
           "kind": "interview",
+          "place": "online",
           "source": "ms-en",
           "quote": "Remote interview/test (during the pre-selection) | Minimum CGPA required … ELECTRICAL ENGINEERING FOR ENERGY TRANSITION | no | yes | 80%"
         },
@@ -1581,12 +1910,12 @@
         {
           "term": "2027-09",
           "opens": "2026-12-14",
-          "closes": "2027-03-31",
+          "closes": "2027-03-25",
           "result_on": "2027-05-28",
           "note": {
-            "en": "'12:00 a.m.' can mean the first minute of the day, 03:00 in Tashkent: send the application by 30 March. The fee has to be paid before that, by 25 March to be safe (04:00 on 26 March in Tashkent). This is the only round for those who need a visa.",
-            "uz": "'12:00 a.m.' kunning birinchi daqiqasi bo'lishi mumkin, Toshkentda 03:00: arizani 30-martgacha yuboring. To'lov undan oldin qilinadi, ishonchlisi 25-martgacha (Toshkentda 26-mart 04:00). Viza kerak bo'lganlar uchun boshqa davr yo'q.",
-            "ru": "'12:00 a.m.' может означать первую минуту дня, 03:00 по Ташкенту: подайте заявку до 30 марта. Сбор платят раньше, надёжнее до 25 марта (04:00 26 марта по Ташкенту). Для тех, кому нужна виза, это единственный приём."
+            "en": "Pay the fee by 25 March: the page closes payments on 26 March at 12:00 a.m., which can mean the first minute of that day (04:00 in Tashkent). If you have paid by then, you can still send the application until 30 March; it closes on 31 March at 12:00 a.m. This is the only round for those who need a visa.",
+            "uz": "To'lovni 25-martgacha qiling: sahifaga ko'ra to'lov 26-mart soat 12:00 a.m. da yopiladi, bu shu kunning birinchi daqiqasi bo'lishi mumkin (Toshkentda 04:00). Shu vaqtgacha to'lagan bo'lsangiz, arizani 30-martgacha yuborsa bo'ladi; u 31-mart 12:00 a.m. da yopiladi. Viza kerak bo'lganlar uchun boshqa davr yo'q.",
+            "ru": "Оплатите сбор до 25 марта: по странице оплату закрывают 26 марта в 12:00 a.m., это может быть первая минута дня (04:00 по Ташкенту). Если вы успели оплатить, саму заявку можно отправить до 30 марта; её закрывают 31 марта в 12:00 a.m. Для тех, кому нужна виза, это единственный приём."
           },
           "source": "ugapply",
           "quote": "Fall session - selection for visa applicant students | 14th December 2026 | … Payments: 26th March 2027, 12:00 a.m. (Rome time CET/CEST) … Application submissions: 31st March 2027, 12:00 a.m. (Rome time CET/CEST) … Fall session – visa applicant selection: 28th May 2027."
@@ -1620,6 +1949,7 @@
         },
         {
           "kind": "interview",
+          "place": "online",
           "source": "ms-en",
           "quote": "Remote interview/test (during the pre-selection) | Minimum CGPA required … SMART) | no | yes | 82%"
         },
@@ -1850,21 +2180,13 @@
         "engineering",
         "humanities",
         "business",
-        "science",
-        "design",
-        "architecture",
-        "languages"
+        "science"
       ],
       "majors": [
         "Amministrazione, finanza e controllo",
-        "Architettura",
-        "Design navale nautico",
-        "Design prodotto evento",
         "Filologia e scienze dell'antichità",
-        "Ingegneria gestionale",
         "Ingegneria meccanica - energia ed aeronautica",
         "Letterature moderne e spettacolo",
-        "Management",
         "Metodologie filosofiche",
         "Metodologie per la conservazione e il restauro dei beni culturali",
         "Scienze chimiche"
@@ -1878,12 +2200,12 @@
         {
           "term": "2027-09",
           "opens": "2026-12-14",
-          "closes": "2027-03-31",
+          "closes": "2027-03-25",
           "result_on": "2027-05-28",
           "note": {
-            "en": "'12:00 a.m.' can mean the first minute of the day, 03:00 in Tashkent: send the application by 30 March. The fee has to be paid before that, by 25 March to be safe (04:00 on 26 March in Tashkent). This is the only round for those who need a visa.",
-            "uz": "'12:00 a.m.' kunning birinchi daqiqasi bo'lishi mumkin, Toshkentda 03:00: arizani 30-martgacha yuboring. To'lov undan oldin qilinadi, ishonchlisi 25-martgacha (Toshkentda 26-mart 04:00). Viza kerak bo'lganlar uchun boshqa davr yo'q.",
-            "ru": "'12:00 a.m.' может означать первую минуту дня, 03:00 по Ташкенту: подайте заявку до 30 марта. Сбор платят раньше, надёжнее до 25 марта (04:00 26 марта по Ташкенту). Для тех, кому нужна виза, это единственный приём."
+            "en": "Pay the fee by 25 March: the page closes payments on 26 March at 12:00 a.m., which can mean the first minute of that day (04:00 in Tashkent). If you have paid by then, you can still send the application until 30 March; it closes on 31 March at 12:00 a.m. This is the only round for those who need a visa.",
+            "uz": "To'lovni 25-martgacha qiling: sahifaga ko'ra to'lov 26-mart soat 12:00 a.m. da yopiladi, bu shu kunning birinchi daqiqasi bo'lishi mumkin (Toshkentda 04:00). Shu vaqtgacha to'lagan bo'lsangiz, arizani 30-martgacha yuborsa bo'ladi; u 31-mart 12:00 a.m. da yopiladi. Viza kerak bo'lganlar uchun boshqa davr yo'q.",
+            "ru": "Оплатите сбор до 25 марта: по странице оплату закрывают 26 марта в 12:00 a.m., это может быть первая минута дня (04:00 по Ташкенту). Если вы успели оплатить, саму заявку можно отправить до 30 марта; её закрывают 31 марта в 12:00 a.m. Для тех, кому нужна виза, это единственный приём."
           },
           "source": "ugapply",
           "quote": "Fall session - selection for visa applicant students | 14th December 2026 | … Payments: 26th March 2027, 12:00 a.m. (Rome time CET/CEST) … Application submissions: 31st March 2027, 12:00 a.m. (Rome time CET/CEST) … Fall session – visa applicant selection: 28th May 2027."
@@ -1907,13 +2229,8 @@
           "on": {
             "100": 75
           },
-          "note": {
-            "en": "Management asks for 80%, product and event design for 82%.",
-            "uz": "Management 80%, mahsulot va tadbir dizayni (Design prodotto evento) 82% so'raydi.",
-            "ru": "Management требует 80%, дизайн продукта и событий (Design prodotto evento) – 82%."
-          },
           "source": "ms-it",
-          "quote": "Visa applicant selection - fall session … Minimum CGPA required … All courses: 75% … Exception … Management: 80% … Design prodotto evento: 82%"
+          "quote": "Visa applicant selection - fall session … Minimum CGPA required … All courses: 75%"
         },
         {
           "kind": "other",
@@ -1943,13 +2260,14 @@
           "kind": "certificate",
           "test": "cefr_it",
           "min_total": 4,
+          "issued_from": "2024-01-01",
           "note": {
-            "en": "The programmes listed here want the Italian certificate with the application; for others it may follow. Vessel design, Management and management engineering also want English at B2, architecture and product design at B1. Some courses in languages ask for more Italian.",
-            "uz": "Bu yerda sanalgan yo'nalishlar italyan tili sertifikatini ariza bilan so'raydi, boshqalariga keyin topshirsa bo'ladi. Kemasozlik dizayni, Management va boshqaruv muhandisligi ingliz tilidan B2, arxitektura va mahsulot dizayni B1 ham so'raydi. Til yo'nalishlarida talab yuqoriroq bo'lishi mumkin.",
-            "ru": "Перечисленные здесь программы требуют сертификат по итальянскому сразу, для других его можно донести. Дизайн судов, Management и инженерный менеджмент требуют ещё английский B2, архитектура и дизайн продукта – B1. На языковых программах итальянский может быть нужен выше."
+            "en": "You send it with the application. CILS, CELI, PLIDA, Roma Tre, the university of Reggio Calabria or Centro di Studi Italiani; for 2026/27 the exam had to be of 1 January 2024 or later.",
+            "uz": "Uni ariza bilan yuborasiz. CILS, CELI, PLIDA, Roma Tre, Reggio Calabria universiteti yoki Centro di Studi Italiani; 2026/27 yil uchun imtihon 2024-yil 1-yanvardan boshlab topshirilgan bo'lishi kerak edi.",
+            "ru": "Его отправляют вместе с заявкой. CILS, CELI, PLIDA, Roma Tre, университет Реджо-Калабрии или Centro di Studi Italiani; для 2026/27 года экзамен должен был быть не раньше 1 января 2024."
           },
-          "source": "ms-it",
-          "quote": "B2 level of knowledge of the Italian language is required for courses taught in Italian."
+          "source": "itacert",
+          "quote": "Certifications of Italian at least level B2 … CILS (Università per Stranieri di Siena), CELI (Università per Stranieri di Perugia), PLIDA (Società \"Dante Alighieri\"), Università degli Studi Roma Tre … Must have been issued on or after 1 January 2024"
         }
       ],
       "tuition_fees": [
@@ -2084,24 +2402,1115 @@
             "pt"
           ],
           "note": {
-            "en": "Syllabus: what each subject of your bachelor's degree covered. Required for Architettura and Design prodotto evento.",
-            "uz": "Syllabus: bakalavrdagi har bir fanning mazmuni. Architettura va Design prodotto evento uchun majburiy.",
-            "ru": "Syllabus: содержание предметов вашего бакалавриата. Обязателен для Architettura и Design prodotto evento."
+            "en": "Syllabus: what each subject of your bachelor's degree covered. Not required for these programmes, but you may add it.",
+            "uz": "Syllabus: bakalavrdagi har bir fanning mazmuni. Bu yo'nalishlar uchun majburiy emas, lekin qo'shsa bo'ladi.",
+            "ru": "Syllabus: содержание предметов вашего бакалавриата. Для этих программ не обязателен, но приложить можно."
           },
           "source": "ms-it",
           "quote": "Syllabus: description of the programs of the exams taken."
-        },
-        {
-          "type": "portfolio",
-          "required": false,
-          "source": "ms-it",
-          "quote": "Portfolio: for architecture courses only."
         },
         {
           "type": "language_cert",
           "required": true,
           "source": "ms-it",
           "quote": "LETTERATURE MODERNE E SPETTACOLO (modern literature and performing arts) | mandatory | optional"
+        },
+        {
+          "type": "other",
+          "required": true,
+          "later": true,
+          "note": {
+            "en": "Proof of what your diploma is worth in Italy: the Statement of Comparability of CIMEA or the Declaration of Value of the Italian Embassy in Tashkent. A Diploma Supplement serves too, and no paper is needed if your degree stands in the ARDI database of CIMEA.",
+            "uz": "Diplomingizning Italiyadagi qiymati haqida hujjat: CIMEA'ning Statement of Comparability hujjati yoki Italiyaning Toshkentdagi elchixonasi beradigan Dichiarazione di Valore. Diploma Supplement ham bo'ladi; diplomingiz CIMEA'ning ARDI bazasida bo'lsa, bu hujjat kerak emas.",
+            "ru": "Документ о том, чему ваш диплом соответствует в Италии: Statement of Comparability от CIMEA или Dichiarazione di Valore посольства Италии в Ташкенте. Подходит и Diploma Supplement, а если ваш диплом есть в базе ARDI от CIMEA, документ не нужен."
+          },
+          "source": "docs",
+          "quote": "Declaration of Value (DOV), alternatively: Statement of Comparability issued by CIMEA or Diploma Supplement."
+        },
+        {
+          "type": "passport",
+          "required": true,
+          "note": {
+            "en": "Needed already for the application, with a photo, both as jpg. For enrolment you also upload the visa with the stamp of entry and the receipt for the residence permit.",
+            "uz": "Ariza berishdayoq kerak, fotosurat bilan, ikkalasi jpg formatida. O'qishga yozilishda kirish muhri bor viza va yashash ruxsatnomasi kvitansiyasi ham yuklanadi.",
+            "ru": "Нужен уже при подаче заявки, вместе с фото, оба в формате jpg. При зачислении загружают ещё визу со штампом въезда и квитанцию о виде на жительство."
+          },
+          "source": "ugapply",
+          "quote": "For non-EU students: passport (compulsory, only document that can be submitted). … Passport and photo: jpg format."
+        }
+      ]
+    },
+    {
+      "code": "master-it-management",
+      "level": "master",
+      "name": {
+        "en": "Master's in Italian: Management",
+        "uz": "Italyan tilidagi magistratura: Management",
+        "ru": "Магистратура на итальянском: Management"
+      },
+      "teach": [
+        "it"
+      ],
+      "fields": [
+        "business"
+      ],
+      "majors": [
+        "Management"
+      ],
+      "months": 24,
+      "method": "portal",
+      "apply_url": "https://servizionline.unige.it/web-sol/en/#/",
+      "source": "ms-it",
+      "quote": "access to Master's degree taught in Italian … Visa applicant selection - fall session … MANAGEMENT | mandatory | mandatory",
+      "intakes": [
+        {
+          "term": "2027-09",
+          "opens": "2026-12-14",
+          "closes": "2027-03-25",
+          "result_on": "2027-05-28",
+          "note": {
+            "en": "Pay the fee by 25 March: the page closes payments on 26 March at 12:00 a.m., which can mean the first minute of that day (04:00 in Tashkent). If you have paid by then, you can still send the application until 30 March; it closes on 31 March at 12:00 a.m. This is the only round for those who need a visa.",
+            "uz": "To'lovni 25-martgacha qiling: sahifaga ko'ra to'lov 26-mart soat 12:00 a.m. da yopiladi, bu shu kunning birinchi daqiqasi bo'lishi mumkin (Toshkentda 04:00). Shu vaqtgacha to'lagan bo'lsangiz, arizani 30-martgacha yuborsa bo'ladi; u 31-mart 12:00 a.m. da yopiladi. Viza kerak bo'lganlar uchun boshqa davr yo'q.",
+            "ru": "Оплатите сбор до 25 марта: по странице оплату закрывают 26 марта в 12:00 a.m., это может быть первая минута дня (04:00 по Ташкенту). Если вы успели оплатить, саму заявку можно отправить до 30 марта; её закрывают 31 марта в 12:00 a.m. Для тех, кому нужна виза, это единственный приём."
+          },
+          "source": "ugapply",
+          "quote": "Fall session - selection for visa applicant students | 14th December 2026 | … Payments: 26th March 2027, 12:00 a.m. (Rome time CET/CEST) … Application submissions: 31st March 2027, 12:00 a.m. (Rome time CET/CEST) … Fall session – visa applicant selection: 28th May 2027."
+        }
+      ],
+      "admission_requirements": [
+        {
+          "kind": "education",
+          "need": "bachelor",
+          "expected": true,
+          "note": {
+            "en": "Those who finish by 15 August 2027 may apply.",
+            "uz": "2027-yil 15-avgustgacha bitiradiganlar ham ariza bera oladi.",
+            "ru": "Могут подать и те, кто закончит до 15 августа 2027."
+          },
+          "source": "ms-it",
+          "quote": "Bachelor's degree, university degree lasting at least 3 years. … Achievement of the qualification (completion of exams and final discussion) by 15th August 2027."
+        },
+        {
+          "kind": "grade",
+          "on": {
+            "100": 80
+          },
+          "source": "ms-it",
+          "quote": "Visa applicant selection - fall session … Minimum CGPA required … Management: 80%"
+        },
+        {
+          "kind": "other",
+          "note": {
+            "en": "English at B2 as well as Italian: you have a certificate for it. A paper that your bachelor's degree was taught in English counts too. You send it with the application.",
+            "uz": "Italyan tilidan tashqari ingliz tili B2: sizda sertifikat bor. Bakalavringiz ingliz tilida o'tilgani haqidagi hujjat ham bo'ladi. Uni ariza bilan yuborasiz.",
+            "ru": "Кроме итальянского английский B2: у вас есть сертификат. Подходит и справка о том, что бакалавриат шёл на английском. Его отправляют вместе с заявкой."
+          },
+          "source": "ms-it",
+          "quote": "Courses | Italian language certificate | English language certificate (or MOI) … MANAGEMENT | mandatory | mandatory"
+        },
+        {
+          "kind": "other",
+          "mandatory": false,
+          "note": {
+            "en": "You may ask for at most two programmes.",
+            "uz": "Ko'pi bilan ikki yo'nalishga ariza berish mumkin.",
+            "ru": "Можно подать не больше чем на две программы."
+          },
+          "source": "ugapply",
+          "quote": "Number of applications per candidate: 1 to 2 (maximum) assessment requests."
+        },
+        {
+          "kind": "other",
+          "mandatory": false,
+          "note": {
+            "en": "Pre-enrolment on Universitaly: once the university has accepted you, you also register on the national portal universitaly.it. Without it there is no student visa. The days for 2027/28 are not published yet.",
+            "uz": "Universitaly'da oldindan ro'yxatdan o'tish: universitet sizni qabul qilgach, milliy universitaly.it portalida ham ro'yxatdan o'tasiz. Busiz talaba vizasi berilmaydi. 2027/28 yil sanalari hali e'lon qilinmagan.",
+            "ru": "Предварительная запись на Universitaly: когда вуз вас принял, вы регистрируетесь ещё и на национальном портале universitaly.it. Без этого нет студенческой визы. Сроки на 2027/28 год ещё не опубликованы."
+          },
+          "source": "docs",
+          "quote": "UniGeApply and Universitaly (if required, only for visa-applying students)"
+        }
+      ],
+      "language_routes": [
+        {
+          "kind": "certificate",
+          "test": "cefr_it",
+          "min_total": 4,
+          "issued_from": "2024-01-01",
+          "note": {
+            "en": "You send it with the application. CILS, CELI, PLIDA, Roma Tre, the university of Reggio Calabria or Centro di Studi Italiani; for 2026/27 the exam had to be of 1 January 2024 or later.",
+            "uz": "Uni ariza bilan yuborasiz. CILS, CELI, PLIDA, Roma Tre, Reggio Calabria universiteti yoki Centro di Studi Italiani; 2026/27 yil uchun imtihon 2024-yil 1-yanvardan boshlab topshirilgan bo'lishi kerak edi.",
+            "ru": "Его отправляют вместе с заявкой. CILS, CELI, PLIDA, Roma Tre, университет Реджо-Калабрии или Centro di Studi Italiani; для 2026/27 года экзамен должен был быть не раньше 1 января 2024."
+          },
+          "source": "itacert",
+          "quote": "Certifications of Italian at least level B2 … CILS (Università per Stranieri di Siena), CELI (Università per Stranieri di Perugia), PLIDA (Società \"Dante Alighieri\"), Università degli Studi Roma Tre … Must have been issued on or after 1 January 2024"
+        }
+      ],
+      "tuition_fees": [
+        {
+          "kind": "application",
+          "amount_min": 30,
+          "currency": "EUR",
+          "per": "once",
+          "year": 2027,
+          "note": {
+            "en": "Pay it before you send the application; one payment covers two programmes.",
+            "uz": "Arizani yuborishdan oldin to'lanadi; bitta to'lov ikki yo'nalish uchun yetadi.",
+            "ru": "Платят до отправки заявки; один платёж покрывает две программы."
+          },
+          "source": "ugapply",
+          "quote": "Student visa applicants (fall session): … 30 euros (fixed fee for a maximum of two applications)"
+        },
+        {
+          "kind": "tuition",
+          "amount_min": 3025,
+          "amount_max": 3300,
+          "currency": "EUR",
+          "per": "year",
+          "year": 2026,
+          "note": {
+            "en": "The highest price, for those who prove no income. With an 'ISEE parificato', made in Italy from your family's translated papers, it falls with the income: up to 13,000 euro of it nothing is paid but the first instalment, up to 24,000 at most 1,020 euro. Prices of 2026/27.",
+            "uz": "Daromadini isbotlamaganlar uchun eng yuqori narx. Oilangizning tarjima qilingan hujjatlari asosida Italiyada tayyorlanadigan 'ISEE parificato' bilan daromadga qarab kamayadi: 13 000 yevrogacha faqat birinchi to'lov, 24 000 gacha ko'pi bilan 1 020 yevro. 2026/27 yil narxlari.",
+            "ru": "Самая высокая цена – для тех, кто не подтвердил доход. С ISEE parificato (его делают в Италии по переведённым бумагам семьи) она падает: при доходе до 13 000 евро платят только первый взнос, до 24 000 – не больше 1 020 евро. Цены 2026/27 года."
+          },
+          "source": "feecalc",
+          "quote": "Over € 100,000 or in the absence of ISEE-U | € 3,025 | € 3,300 | … 1st fee band - Degree programmes in the Humanities and Social Sciences … 2nd class contribution-based - Degree programmes in the classes of the Medical, Health and Scientific-Technical Area"
+        },
+        {
+          "kind": "other",
+          "amount_min": 136,
+          "currency": "EUR",
+          "per": "year",
+          "year": 2026,
+          "note": {
+            "en": "First instalment, paid when you enrol; the regional tax grows a little with the income.",
+            "uz": "Birinchi to'lov, ro'yxatdan o'tishda to'lanadi; hudud solig'i daromadga qarab biroz oshadi.",
+            "ru": "Первый взнос при зачислении; региональный налог немного растёт с доходом."
+          },
+          "source": "feecalc",
+          "quote": "First instalment: €136, of which €16 is stamp duty + €120 regional tax (minimum amount)"
+        }
+      ],
+      "scholarships": [
+        {
+          "name": {
+            "en": "ALISEO scholarship (Liguria)",
+            "uz": "ALISEO granti (Liguriya)",
+            "ru": "Стипендия ALISEO (Лигурия)"
+          },
+          "note": {
+            "en": "The scholarship of the region for families with a low income. You need an 'ISEE parificato', and the agency sets the days of its call.",
+            "uz": "Daromadi past oilalar uchun viloyat granti. 'ISEE parificato' kerak, ariza kunlarini agentlik belgilaydi.",
+            "ru": "Стипендия региона для семей с низким доходом. Нужен ISEE parificato, сроки задаёт само агентство."
+          },
+          "source": "feecalc",
+          "quote": "If you have applied for a scholarship from ALISEO Liguria, you only pay €16 in stamp duty: access the Scholarship service of the Regional Agency for the Right to University Education"
+        },
+        {
+          "name": {
+            "en": "Merit award of the first year",
+            "uz": "Birinchi yil uchun a'lo o'qish mukofoti",
+            "ru": "Скидка за отличный диплом"
+          },
+          "covers": "part",
+          "note": {
+            "en": "200 euro off the last instalment if you finished school or your bachelor's degree with the highest marks. No application is needed.",
+            "uz": "Maktab yoki bakalavrni eng yuqori baho bilan bitirgan bo'lsangiz, oxirgi to'lovdan 200 yevro chegiriladi. Ariza kerak emas.",
+            "ru": "200 евро скидки с последнего взноса, если школа или бакалавриат закончены с высшими оценками. Заявка не нужна."
+          },
+          "source": "benefits",
+          "quote": "€200.00 reduction in the university fee (applied to the 3rd instalment of the student fee) for students enrolled on a degree programme … who have obtained the qualification required for enrolment with the highest marks"
+        }
+      ],
+      "required_documents": [
+        {
+          "type": "cv",
+          "required": true,
+          "source": "ms-it",
+          "quote": "Curriculum vitae et studiorum: provide information about your educational background, additional courses, work activities, or internships"
+        },
+        {
+          "type": "uni_diploma",
+          "required": true,
+          "apostille": "after",
+          "translate": [
+            "it",
+            "en",
+            "fr",
+            "es",
+            "pt"
+          ],
+          "note": {
+            "en": "A provisional paper is enough to apply. The original with an apostille, or a verification by CIMEA, is asked for when you enrol.",
+            "uz": "Ariza uchun vaqtinchalik hujjat ham yetarli. Apostilli asli yoki CIMEA tekshiruvi ro'yxatdan o'tishda so'raladi.",
+            "ru": "Для заявки достаточно предварительного документа. Оригинал с апостилем или проверка CIMEA нужны при зачислении."
+          },
+          "source": "ms-it",
+          "quote": "Bachelor's degree: final or provisional certificate. If you have not yet completed your studies, request a letter from your university with the expected date of achievement of the degree and the Cumulative Grade Point Average (CGPA)"
+        },
+        {
+          "type": "uni_transcript",
+          "required": true,
+          "translate": [
+            "it",
+            "en",
+            "fr",
+            "es",
+            "pt"
+          ],
+          "apostille": "after",
+          "note": {
+            "en": "For enrolment the list of marks needs an apostille, unless you hand in a Diploma Supplement.",
+            "uz": "O'qishga yozilish uchun baholar ro'yxatiga apostil kerak, Diploma Supplement topshirsangiz kerak emas.",
+            "ru": "Для зачисления на список оценок нужен апостиль, если вы не сдаёте Diploma Supplement."
+          },
+          "source": "ms-it",
+          "quote": "Transcript of records: list of exams taken with number of credits and grades. … Document Translation: if the documents provided are not in Italian, English, French, Spanish or Portuguese, remember to also provide a translation."
+        },
+        {
+          "type": "language_cert",
+          "required": true,
+          "note": {
+            "en": "For Italian and for English.",
+            "uz": "Italyan va ingliz tili uchun.",
+            "ru": "По итальянскому и по английскому."
+          },
+          "source": "ms-it",
+          "quote": "MANAGEMENT | mandatory | mandatory"
+        },
+        {
+          "type": "other",
+          "required": true,
+          "later": true,
+          "note": {
+            "en": "Proof of what your diploma is worth in Italy: the Statement of Comparability of CIMEA or the Declaration of Value of the Italian Embassy in Tashkent. A Diploma Supplement serves too, and no paper is needed if your degree stands in the ARDI database of CIMEA.",
+            "uz": "Diplomingizning Italiyadagi qiymati haqida hujjat: CIMEA'ning Statement of Comparability hujjati yoki Italiyaning Toshkentdagi elchixonasi beradigan Dichiarazione di Valore. Diploma Supplement ham bo'ladi; diplomingiz CIMEA'ning ARDI bazasida bo'lsa, bu hujjat kerak emas.",
+            "ru": "Документ о том, чему ваш диплом соответствует в Италии: Statement of Comparability от CIMEA или Dichiarazione di Valore посольства Италии в Ташкенте. Подходит и Diploma Supplement, а если ваш диплом есть в базе ARDI от CIMEA, документ не нужен."
+          },
+          "source": "docs",
+          "quote": "Declaration of Value (DOV), alternatively: Statement of Comparability issued by CIMEA or Diploma Supplement."
+        },
+        {
+          "type": "passport",
+          "required": true,
+          "note": {
+            "en": "Needed already for the application, with a photo, both as jpg. For enrolment you also upload the visa with the stamp of entry and the receipt for the residence permit.",
+            "uz": "Ariza berishdayoq kerak, fotosurat bilan, ikkalasi jpg formatida. O'qishga yozilishda kirish muhri bor viza va yashash ruxsatnomasi kvitansiyasi ham yuklanadi.",
+            "ru": "Нужен уже при подаче заявки, вместе с фото, оба в формате jpg. При зачислении загружают ещё визу со штампом въезда и квитанцию о виде на жительство."
+          },
+          "source": "ugapply",
+          "quote": "For non-EU students: passport (compulsory, only document that can be submitted). … Passport and photo: jpg format."
+        }
+      ]
+    },
+    {
+      "code": "master-it-75-english",
+      "level": "master",
+      "name": {
+        "en": "Master's in Italian with English at B2",
+        "uz": "Italyan tilidagi magistratura, ingliz tili B2 bilan",
+        "ru": "Магистратура на итальянском, с английским B2"
+      },
+      "teach": [
+        "it"
+      ],
+      "fields": [
+        "engineering",
+        "design",
+        "business"
+      ],
+      "majors": [
+        "Design navale nautico",
+        "Ingegneria gestionale"
+      ],
+      "months": 24,
+      "method": "portal",
+      "apply_url": "https://servizionline.unige.it/web-sol/en/#/",
+      "source": "ms-it",
+      "quote": "access to Master's degree taught in Italian … Visa applicant selection - fall session … DESIGN NAVALE NAUTICO (vessel and yacht design) | mandatory | mandatory … INGEGNERIA GESTIONALE (management engineering) | mandatory | mandatory",
+      "intakes": [
+        {
+          "term": "2027-09",
+          "opens": "2026-12-14",
+          "closes": "2027-03-25",
+          "result_on": "2027-05-28",
+          "note": {
+            "en": "Pay the fee by 25 March: the page closes payments on 26 March at 12:00 a.m., which can mean the first minute of that day (04:00 in Tashkent). If you have paid by then, you can still send the application until 30 March; it closes on 31 March at 12:00 a.m. This is the only round for those who need a visa.",
+            "uz": "To'lovni 25-martgacha qiling: sahifaga ko'ra to'lov 26-mart soat 12:00 a.m. da yopiladi, bu shu kunning birinchi daqiqasi bo'lishi mumkin (Toshkentda 04:00). Shu vaqtgacha to'lagan bo'lsangiz, arizani 30-martgacha yuborsa bo'ladi; u 31-mart 12:00 a.m. da yopiladi. Viza kerak bo'lganlar uchun boshqa davr yo'q.",
+            "ru": "Оплатите сбор до 25 марта: по странице оплату закрывают 26 марта в 12:00 a.m., это может быть первая минута дня (04:00 по Ташкенту). Если вы успели оплатить, саму заявку можно отправить до 30 марта; её закрывают 31 марта в 12:00 a.m. Для тех, кому нужна виза, это единственный приём."
+          },
+          "source": "ugapply",
+          "quote": "Fall session - selection for visa applicant students | 14th December 2026 | … Payments: 26th March 2027, 12:00 a.m. (Rome time CET/CEST) … Application submissions: 31st March 2027, 12:00 a.m. (Rome time CET/CEST) … Fall session – visa applicant selection: 28th May 2027."
+        }
+      ],
+      "admission_requirements": [
+        {
+          "kind": "education",
+          "need": "bachelor",
+          "expected": true,
+          "note": {
+            "en": "Those who finish by 15 August 2027 may apply.",
+            "uz": "2027-yil 15-avgustgacha bitiradiganlar ham ariza bera oladi.",
+            "ru": "Могут подать и те, кто закончит до 15 августа 2027."
+          },
+          "source": "ms-it",
+          "quote": "Bachelor's degree, university degree lasting at least 3 years. … Achievement of the qualification (completion of exams and final discussion) by 15th August 2027."
+        },
+        {
+          "kind": "grade",
+          "on": {
+            "100": 75
+          },
+          "source": "ms-it",
+          "quote": "Visa applicant selection - fall session … Minimum CGPA required … All courses: 75%"
+        },
+        {
+          "kind": "other",
+          "note": {
+            "en": "English at B2 as well as Italian: you have a certificate for it. A paper that your bachelor's degree was taught in English counts too. You send it with the application.",
+            "uz": "Italyan tilidan tashqari ingliz tili B2: sizda sertifikat bor. Bakalavringiz ingliz tilida o'tilgani haqidagi hujjat ham bo'ladi. Uni ariza bilan yuborasiz.",
+            "ru": "Кроме итальянского английский B2: у вас есть сертификат. Подходит и справка о том, что бакалавриат шёл на английском. Его отправляют вместе с заявкой."
+          },
+          "source": "ms-it",
+          "quote": "Courses | Italian language certificate | English language certificate (or MOI) … DESIGN NAVALE NAUTICO (vessel and yacht design) | mandatory | mandatory … INGEGNERIA GESTIONALE (management engineering) | mandatory | mandatory"
+        },
+        {
+          "kind": "other",
+          "mandatory": false,
+          "note": {
+            "en": "You may ask for at most two programmes.",
+            "uz": "Ko'pi bilan ikki yo'nalishga ariza berish mumkin.",
+            "ru": "Можно подать не больше чем на две программы."
+          },
+          "source": "ugapply",
+          "quote": "Number of applications per candidate: 1 to 2 (maximum) assessment requests."
+        },
+        {
+          "kind": "other",
+          "mandatory": false,
+          "note": {
+            "en": "Pre-enrolment on Universitaly: once the university has accepted you, you also register on the national portal universitaly.it. Without it there is no student visa. The days for 2027/28 are not published yet.",
+            "uz": "Universitaly'da oldindan ro'yxatdan o'tish: universitet sizni qabul qilgach, milliy universitaly.it portalida ham ro'yxatdan o'tasiz. Busiz talaba vizasi berilmaydi. 2027/28 yil sanalari hali e'lon qilinmagan.",
+            "ru": "Предварительная запись на Universitaly: когда вуз вас принял, вы регистрируетесь ещё и на национальном портале universitaly.it. Без этого нет студенческой визы. Сроки на 2027/28 год ещё не опубликованы."
+          },
+          "source": "docs",
+          "quote": "UniGeApply and Universitaly (if required, only for visa-applying students)"
+        }
+      ],
+      "language_routes": [
+        {
+          "kind": "certificate",
+          "test": "cefr_it",
+          "min_total": 4,
+          "issued_from": "2024-01-01",
+          "note": {
+            "en": "You send it with the application. CILS, CELI, PLIDA, Roma Tre, the university of Reggio Calabria or Centro di Studi Italiani; for 2026/27 the exam had to be of 1 January 2024 or later.",
+            "uz": "Uni ariza bilan yuborasiz. CILS, CELI, PLIDA, Roma Tre, Reggio Calabria universiteti yoki Centro di Studi Italiani; 2026/27 yil uchun imtihon 2024-yil 1-yanvardan boshlab topshirilgan bo'lishi kerak edi.",
+            "ru": "Его отправляют вместе с заявкой. CILS, CELI, PLIDA, Roma Tre, университет Реджо-Калабрии или Centro di Studi Italiani; для 2026/27 года экзамен должен был быть не раньше 1 января 2024."
+          },
+          "source": "itacert",
+          "quote": "Certifications of Italian at least level B2 … CILS (Università per Stranieri di Siena), CELI (Università per Stranieri di Perugia), PLIDA (Società \"Dante Alighieri\"), Università degli Studi Roma Tre … Must have been issued on or after 1 January 2024"
+        }
+      ],
+      "tuition_fees": [
+        {
+          "kind": "application",
+          "amount_min": 30,
+          "currency": "EUR",
+          "per": "once",
+          "year": 2027,
+          "note": {
+            "en": "Pay it before you send the application; one payment covers two programmes.",
+            "uz": "Arizani yuborishdan oldin to'lanadi; bitta to'lov ikki yo'nalish uchun yetadi.",
+            "ru": "Платят до отправки заявки; один платёж покрывает две программы."
+          },
+          "source": "ugapply",
+          "quote": "Student visa applicants (fall session): … 30 euros (fixed fee for a maximum of two applications)"
+        },
+        {
+          "kind": "tuition",
+          "amount_min": 3025,
+          "amount_max": 3300,
+          "currency": "EUR",
+          "per": "year",
+          "year": 2026,
+          "note": {
+            "en": "The highest price, for those who prove no income. With an 'ISEE parificato', made in Italy from your family's translated papers, it falls with the income: up to 13,000 euro of it nothing is paid but the first instalment, up to 24,000 at most 1,020 euro. Prices of 2026/27.",
+            "uz": "Daromadini isbotlamaganlar uchun eng yuqori narx. Oilangizning tarjima qilingan hujjatlari asosida Italiyada tayyorlanadigan 'ISEE parificato' bilan daromadga qarab kamayadi: 13 000 yevrogacha faqat birinchi to'lov, 24 000 gacha ko'pi bilan 1 020 yevro. 2026/27 yil narxlari.",
+            "ru": "Самая высокая цена – для тех, кто не подтвердил доход. С ISEE parificato (его делают в Италии по переведённым бумагам семьи) она падает: при доходе до 13 000 евро платят только первый взнос, до 24 000 – не больше 1 020 евро. Цены 2026/27 года."
+          },
+          "source": "feecalc",
+          "quote": "Over € 100,000 or in the absence of ISEE-U | € 3,025 | € 3,300 | … 1st fee band - Degree programmes in the Humanities and Social Sciences … 2nd class contribution-based - Degree programmes in the classes of the Medical, Health and Scientific-Technical Area"
+        },
+        {
+          "kind": "other",
+          "amount_min": 136,
+          "currency": "EUR",
+          "per": "year",
+          "year": 2026,
+          "note": {
+            "en": "First instalment, paid when you enrol; the regional tax grows a little with the income.",
+            "uz": "Birinchi to'lov, ro'yxatdan o'tishda to'lanadi; hudud solig'i daromadga qarab biroz oshadi.",
+            "ru": "Первый взнос при зачислении; региональный налог немного растёт с доходом."
+          },
+          "source": "feecalc",
+          "quote": "First instalment: €136, of which €16 is stamp duty + €120 regional tax (minimum amount)"
+        }
+      ],
+      "scholarships": [
+        {
+          "name": {
+            "en": "ALISEO scholarship (Liguria)",
+            "uz": "ALISEO granti (Liguriya)",
+            "ru": "Стипендия ALISEO (Лигурия)"
+          },
+          "note": {
+            "en": "The scholarship of the region for families with a low income. You need an 'ISEE parificato', and the agency sets the days of its call.",
+            "uz": "Daromadi past oilalar uchun viloyat granti. 'ISEE parificato' kerak, ariza kunlarini agentlik belgilaydi.",
+            "ru": "Стипендия региона для семей с низким доходом. Нужен ISEE parificato, сроки задаёт само агентство."
+          },
+          "source": "feecalc",
+          "quote": "If you have applied for a scholarship from ALISEO Liguria, you only pay €16 in stamp duty: access the Scholarship service of the Regional Agency for the Right to University Education"
+        },
+        {
+          "name": {
+            "en": "Merit award of the first year",
+            "uz": "Birinchi yil uchun a'lo o'qish mukofoti",
+            "ru": "Скидка за отличный диплом"
+          },
+          "covers": "part",
+          "note": {
+            "en": "200 euro off the last instalment if you finished school or your bachelor's degree with the highest marks. No application is needed.",
+            "uz": "Maktab yoki bakalavrni eng yuqori baho bilan bitirgan bo'lsangiz, oxirgi to'lovdan 200 yevro chegiriladi. Ariza kerak emas.",
+            "ru": "200 евро скидки с последнего взноса, если школа или бакалавриат закончены с высшими оценками. Заявка не нужна."
+          },
+          "source": "benefits",
+          "quote": "€200.00 reduction in the university fee (applied to the 3rd instalment of the student fee) for students enrolled on a degree programme … who have obtained the qualification required for enrolment with the highest marks"
+        }
+      ],
+      "required_documents": [
+        {
+          "type": "cv",
+          "required": true,
+          "source": "ms-it",
+          "quote": "Curriculum vitae et studiorum: provide information about your educational background, additional courses, work activities, or internships"
+        },
+        {
+          "type": "uni_diploma",
+          "required": true,
+          "apostille": "after",
+          "translate": [
+            "it",
+            "en",
+            "fr",
+            "es",
+            "pt"
+          ],
+          "note": {
+            "en": "A provisional paper is enough to apply. The original with an apostille, or a verification by CIMEA, is asked for when you enrol.",
+            "uz": "Ariza uchun vaqtinchalik hujjat ham yetarli. Apostilli asli yoki CIMEA tekshiruvi ro'yxatdan o'tishda so'raladi.",
+            "ru": "Для заявки достаточно предварительного документа. Оригинал с апостилем или проверка CIMEA нужны при зачислении."
+          },
+          "source": "ms-it",
+          "quote": "Bachelor's degree: final or provisional certificate. If you have not yet completed your studies, request a letter from your university with the expected date of achievement of the degree and the Cumulative Grade Point Average (CGPA)"
+        },
+        {
+          "type": "uni_transcript",
+          "required": true,
+          "translate": [
+            "it",
+            "en",
+            "fr",
+            "es",
+            "pt"
+          ],
+          "apostille": "after",
+          "note": {
+            "en": "For enrolment the list of marks needs an apostille, unless you hand in a Diploma Supplement.",
+            "uz": "O'qishga yozilish uchun baholar ro'yxatiga apostil kerak, Diploma Supplement topshirsangiz kerak emas.",
+            "ru": "Для зачисления на список оценок нужен апостиль, если вы не сдаёте Diploma Supplement."
+          },
+          "source": "ms-it",
+          "quote": "Transcript of records: list of exams taken with number of credits and grades. … Document Translation: if the documents provided are not in Italian, English, French, Spanish or Portuguese, remember to also provide a translation."
+        },
+        {
+          "type": "language_cert",
+          "required": true,
+          "note": {
+            "en": "For Italian and for English.",
+            "uz": "Italyan va ingliz tili uchun.",
+            "ru": "По итальянскому и по английскому."
+          },
+          "source": "ms-it",
+          "quote": "DESIGN NAVALE NAUTICO (vessel and yacht design) | mandatory | mandatory … INGEGNERIA GESTIONALE (management engineering) | mandatory | mandatory"
+        },
+        {
+          "type": "other",
+          "required": true,
+          "later": true,
+          "note": {
+            "en": "Proof of what your diploma is worth in Italy: the Statement of Comparability of CIMEA or the Declaration of Value of the Italian Embassy in Tashkent. A Diploma Supplement serves too, and no paper is needed if your degree stands in the ARDI database of CIMEA.",
+            "uz": "Diplomingizning Italiyadagi qiymati haqida hujjat: CIMEA'ning Statement of Comparability hujjati yoki Italiyaning Toshkentdagi elchixonasi beradigan Dichiarazione di Valore. Diploma Supplement ham bo'ladi; diplomingiz CIMEA'ning ARDI bazasida bo'lsa, bu hujjat kerak emas.",
+            "ru": "Документ о том, чему ваш диплом соответствует в Италии: Statement of Comparability от CIMEA или Dichiarazione di Valore посольства Италии в Ташкенте. Подходит и Diploma Supplement, а если ваш диплом есть в базе ARDI от CIMEA, документ не нужен."
+          },
+          "source": "docs",
+          "quote": "Declaration of Value (DOV), alternatively: Statement of Comparability issued by CIMEA or Diploma Supplement."
+        },
+        {
+          "type": "passport",
+          "required": true,
+          "note": {
+            "en": "Needed already for the application, with a photo, both as jpg. For enrolment you also upload the visa with the stamp of entry and the receipt for the residence permit.",
+            "uz": "Ariza berishdayoq kerak, fotosurat bilan, ikkalasi jpg formatida. O'qishga yozilishda kirish muhri bor viza va yashash ruxsatnomasi kvitansiyasi ham yuklanadi.",
+            "ru": "Нужен уже при подаче заявки, вместе с фото, оба в формате jpg. При зачислении загружают ещё визу со штампом въезда и квитанцию о виде на жительство."
+          },
+          "source": "ugapply",
+          "quote": "For non-EU students: passport (compulsory, only document that can be submitted). … Passport and photo: jpg format."
+        }
+      ]
+    },
+    {
+      "code": "master-it-architecture",
+      "level": "master",
+      "name": {
+        "en": "Master's in Italian: architecture (Architettura)",
+        "uz": "Italyan tilidagi magistratura: arxitektura (Architettura)",
+        "ru": "Магистратура на итальянском: архитектура (Architettura)"
+      },
+      "teach": [
+        "it"
+      ],
+      "fields": [
+        "architecture"
+      ],
+      "majors": [
+        "Architettura"
+      ],
+      "months": 24,
+      "method": "portal",
+      "apply_url": "https://servizionline.unige.it/web-sol/en/#/",
+      "source": "ms-it",
+      "quote": "access to Master's degree taught in Italian … Visa applicant selection - fall session … ARCHITETTURA (architecture) | mandatory | mandatory (B1)",
+      "intakes": [
+        {
+          "term": "2027-09",
+          "opens": "2026-12-14",
+          "closes": "2027-03-25",
+          "result_on": "2027-05-28",
+          "note": {
+            "en": "Pay the fee by 25 March: the page closes payments on 26 March at 12:00 a.m., which can mean the first minute of that day (04:00 in Tashkent). If you have paid by then, you can still send the application until 30 March; it closes on 31 March at 12:00 a.m. This is the only round for those who need a visa.",
+            "uz": "To'lovni 25-martgacha qiling: sahifaga ko'ra to'lov 26-mart soat 12:00 a.m. da yopiladi, bu shu kunning birinchi daqiqasi bo'lishi mumkin (Toshkentda 04:00). Shu vaqtgacha to'lagan bo'lsangiz, arizani 30-martgacha yuborsa bo'ladi; u 31-mart 12:00 a.m. da yopiladi. Viza kerak bo'lganlar uchun boshqa davr yo'q.",
+            "ru": "Оплатите сбор до 25 марта: по странице оплату закрывают 26 марта в 12:00 a.m., это может быть первая минута дня (04:00 по Ташкенту). Если вы успели оплатить, саму заявку можно отправить до 30 марта; её закрывают 31 марта в 12:00 a.m. Для тех, кому нужна виза, это единственный приём."
+          },
+          "source": "ugapply",
+          "quote": "Fall session - selection for visa applicant students | 14th December 2026 | … Payments: 26th March 2027, 12:00 a.m. (Rome time CET/CEST) … Application submissions: 31st March 2027, 12:00 a.m. (Rome time CET/CEST) … Fall session – visa applicant selection: 28th May 2027."
+        }
+      ],
+      "admission_requirements": [
+        {
+          "kind": "education",
+          "need": "bachelor",
+          "expected": true,
+          "note": {
+            "en": "Those who finish by 15 August 2027 may apply.",
+            "uz": "2027-yil 15-avgustgacha bitiradiganlar ham ariza bera oladi.",
+            "ru": "Могут подать и те, кто закончит до 15 августа 2027."
+          },
+          "source": "ms-it",
+          "quote": "Bachelor's degree, university degree lasting at least 3 years. … Achievement of the qualification (completion of exams and final discussion) by 15th August 2027."
+        },
+        {
+          "kind": "grade",
+          "on": {
+            "100": 75
+          },
+          "source": "ms-it",
+          "quote": "Visa applicant selection - fall session … Minimum CGPA required … All courses: 75%"
+        },
+        {
+          "kind": "other",
+          "note": {
+            "en": "English at B1 as well as Italian: you have a certificate for it. A paper that your bachelor's degree was taught in English counts too. You send it with the application.",
+            "uz": "Italyan tilidan tashqari ingliz tili B1: sizda sertifikat bor. Bakalavringiz ingliz tilida o'tilgani haqidagi hujjat ham bo'ladi. Uni ariza bilan yuborasiz.",
+            "ru": "Кроме итальянского английский B1: у вас есть сертификат. Подходит и справка о том, что бакалавриат шёл на английском. Его отправляют вместе с заявкой."
+          },
+          "source": "ms-it",
+          "quote": "Courses | Italian language certificate | English language certificate (or MOI) … ARCHITETTURA (architecture) | mandatory | mandatory (B1)"
+        },
+        {
+          "kind": "other",
+          "mandatory": false,
+          "note": {
+            "en": "You may ask for at most two programmes.",
+            "uz": "Ko'pi bilan ikki yo'nalishga ariza berish mumkin.",
+            "ru": "Можно подать не больше чем на две программы."
+          },
+          "source": "ugapply",
+          "quote": "Number of applications per candidate: 1 to 2 (maximum) assessment requests."
+        },
+        {
+          "kind": "other",
+          "mandatory": false,
+          "note": {
+            "en": "Pre-enrolment on Universitaly: once the university has accepted you, you also register on the national portal universitaly.it. Without it there is no student visa. The days for 2027/28 are not published yet.",
+            "uz": "Universitaly'da oldindan ro'yxatdan o'tish: universitet sizni qabul qilgach, milliy universitaly.it portalida ham ro'yxatdan o'tasiz. Busiz talaba vizasi berilmaydi. 2027/28 yil sanalari hali e'lon qilinmagan.",
+            "ru": "Предварительная запись на Universitaly: когда вуз вас принял, вы регистрируетесь ещё и на национальном портале universitaly.it. Без этого нет студенческой визы. Сроки на 2027/28 год ещё не опубликованы."
+          },
+          "source": "docs",
+          "quote": "UniGeApply and Universitaly (if required, only for visa-applying students)"
+        }
+      ],
+      "language_routes": [
+        {
+          "kind": "certificate",
+          "test": "cefr_it",
+          "min_total": 4,
+          "issued_from": "2024-01-01",
+          "note": {
+            "en": "You send it with the application. CILS, CELI, PLIDA, Roma Tre, the university of Reggio Calabria or Centro di Studi Italiani; for 2026/27 the exam had to be of 1 January 2024 or later.",
+            "uz": "Uni ariza bilan yuborasiz. CILS, CELI, PLIDA, Roma Tre, Reggio Calabria universiteti yoki Centro di Studi Italiani; 2026/27 yil uchun imtihon 2024-yil 1-yanvardan boshlab topshirilgan bo'lishi kerak edi.",
+            "ru": "Его отправляют вместе с заявкой. CILS, CELI, PLIDA, Roma Tre, университет Реджо-Калабрии или Centro di Studi Italiani; для 2026/27 года экзамен должен был быть не раньше 1 января 2024."
+          },
+          "source": "itacert",
+          "quote": "Certifications of Italian at least level B2 … CILS (Università per Stranieri di Siena), CELI (Università per Stranieri di Perugia), PLIDA (Società \"Dante Alighieri\"), Università degli Studi Roma Tre … Must have been issued on or after 1 January 2024"
+        }
+      ],
+      "tuition_fees": [
+        {
+          "kind": "application",
+          "amount_min": 30,
+          "currency": "EUR",
+          "per": "once",
+          "year": 2027,
+          "note": {
+            "en": "Pay it before you send the application; one payment covers two programmes.",
+            "uz": "Arizani yuborishdan oldin to'lanadi; bitta to'lov ikki yo'nalish uchun yetadi.",
+            "ru": "Платят до отправки заявки; один платёж покрывает две программы."
+          },
+          "source": "ugapply",
+          "quote": "Student visa applicants (fall session): … 30 euros (fixed fee for a maximum of two applications)"
+        },
+        {
+          "kind": "tuition",
+          "amount_min": 3025,
+          "amount_max": 3300,
+          "currency": "EUR",
+          "per": "year",
+          "year": 2026,
+          "note": {
+            "en": "The highest price, for those who prove no income. With an 'ISEE parificato', made in Italy from your family's translated papers, it falls with the income: up to 13,000 euro of it nothing is paid but the first instalment, up to 24,000 at most 1,020 euro. Prices of 2026/27.",
+            "uz": "Daromadini isbotlamaganlar uchun eng yuqori narx. Oilangizning tarjima qilingan hujjatlari asosida Italiyada tayyorlanadigan 'ISEE parificato' bilan daromadga qarab kamayadi: 13 000 yevrogacha faqat birinchi to'lov, 24 000 gacha ko'pi bilan 1 020 yevro. 2026/27 yil narxlari.",
+            "ru": "Самая высокая цена – для тех, кто не подтвердил доход. С ISEE parificato (его делают в Италии по переведённым бумагам семьи) она падает: при доходе до 13 000 евро платят только первый взнос, до 24 000 – не больше 1 020 евро. Цены 2026/27 года."
+          },
+          "source": "feecalc",
+          "quote": "Over € 100,000 or in the absence of ISEE-U | € 3,025 | € 3,300 | … 1st fee band - Degree programmes in the Humanities and Social Sciences … 2nd class contribution-based - Degree programmes in the classes of the Medical, Health and Scientific-Technical Area"
+        },
+        {
+          "kind": "other",
+          "amount_min": 136,
+          "currency": "EUR",
+          "per": "year",
+          "year": 2026,
+          "note": {
+            "en": "First instalment, paid when you enrol; the regional tax grows a little with the income.",
+            "uz": "Birinchi to'lov, ro'yxatdan o'tishda to'lanadi; hudud solig'i daromadga qarab biroz oshadi.",
+            "ru": "Первый взнос при зачислении; региональный налог немного растёт с доходом."
+          },
+          "source": "feecalc",
+          "quote": "First instalment: €136, of which €16 is stamp duty + €120 regional tax (minimum amount)"
+        }
+      ],
+      "scholarships": [
+        {
+          "name": {
+            "en": "ALISEO scholarship (Liguria)",
+            "uz": "ALISEO granti (Liguriya)",
+            "ru": "Стипендия ALISEO (Лигурия)"
+          },
+          "note": {
+            "en": "The scholarship of the region for families with a low income. You need an 'ISEE parificato', and the agency sets the days of its call.",
+            "uz": "Daromadi past oilalar uchun viloyat granti. 'ISEE parificato' kerak, ariza kunlarini agentlik belgilaydi.",
+            "ru": "Стипендия региона для семей с низким доходом. Нужен ISEE parificato, сроки задаёт само агентство."
+          },
+          "source": "feecalc",
+          "quote": "If you have applied for a scholarship from ALISEO Liguria, you only pay €16 in stamp duty: access the Scholarship service of the Regional Agency for the Right to University Education"
+        },
+        {
+          "name": {
+            "en": "Merit award of the first year",
+            "uz": "Birinchi yil uchun a'lo o'qish mukofoti",
+            "ru": "Скидка за отличный диплом"
+          },
+          "covers": "part",
+          "note": {
+            "en": "200 euro off the last instalment if you finished school or your bachelor's degree with the highest marks. No application is needed.",
+            "uz": "Maktab yoki bakalavrni eng yuqori baho bilan bitirgan bo'lsangiz, oxirgi to'lovdan 200 yevro chegiriladi. Ariza kerak emas.",
+            "ru": "200 евро скидки с последнего взноса, если школа или бакалавриат закончены с высшими оценками. Заявка не нужна."
+          },
+          "source": "benefits",
+          "quote": "€200.00 reduction in the university fee (applied to the 3rd instalment of the student fee) for students enrolled on a degree programme … who have obtained the qualification required for enrolment with the highest marks"
+        }
+      ],
+      "required_documents": [
+        {
+          "type": "cv",
+          "required": true,
+          "source": "ms-it",
+          "quote": "Curriculum vitae et studiorum: provide information about your educational background, additional courses, work activities, or internships"
+        },
+        {
+          "type": "uni_diploma",
+          "required": true,
+          "apostille": "after",
+          "translate": [
+            "it",
+            "en",
+            "fr",
+            "es",
+            "pt"
+          ],
+          "note": {
+            "en": "A provisional paper is enough to apply. The original with an apostille, or a verification by CIMEA, is asked for when you enrol.",
+            "uz": "Ariza uchun vaqtinchalik hujjat ham yetarli. Apostilli asli yoki CIMEA tekshiruvi ro'yxatdan o'tishda so'raladi.",
+            "ru": "Для заявки достаточно предварительного документа. Оригинал с апостилем или проверка CIMEA нужны при зачислении."
+          },
+          "source": "ms-it",
+          "quote": "Bachelor's degree: final or provisional certificate. If you have not yet completed your studies, request a letter from your university with the expected date of achievement of the degree and the Cumulative Grade Point Average (CGPA)"
+        },
+        {
+          "type": "uni_transcript",
+          "required": true,
+          "translate": [
+            "it",
+            "en",
+            "fr",
+            "es",
+            "pt"
+          ],
+          "apostille": "after",
+          "note": {
+            "en": "For enrolment the list of marks needs an apostille, unless you hand in a Diploma Supplement.",
+            "uz": "O'qishga yozilish uchun baholar ro'yxatiga apostil kerak, Diploma Supplement topshirsangiz kerak emas.",
+            "ru": "Для зачисления на список оценок нужен апостиль, если вы не сдаёте Diploma Supplement."
+          },
+          "source": "ms-it",
+          "quote": "Transcript of records: list of exams taken with number of credits and grades. … Document Translation: if the documents provided are not in Italian, English, French, Spanish or Portuguese, remember to also provide a translation."
+        },
+        {
+          "type": "other",
+          "required": true,
+          "translate": [
+            "it",
+            "en",
+            "fr",
+            "es",
+            "pt"
+          ],
+          "note": {
+            "en": "Syllabus: what each subject of your bachelor's degree covered.",
+            "uz": "Syllabus: bakalavrdagi har bir fanning mazmuni.",
+            "ru": "Syllabus: содержание предметов вашего бакалавриата."
+          },
+          "source": "ms-it",
+          "quote": "Courses | Syllabus … ARCHITETTURA (architecture) | mandatory"
+        },
+        {
+          "type": "portfolio",
+          "required": true,
+          "source": "ms-it",
+          "quote": "Portfolio: for architecture courses only."
+        },
+        {
+          "type": "language_cert",
+          "required": true,
+          "note": {
+            "en": "For Italian and for English.",
+            "uz": "Italyan va ingliz tili uchun.",
+            "ru": "По итальянскому и по английскому."
+          },
+          "source": "ms-it",
+          "quote": "ARCHITETTURA (architecture) | mandatory | mandatory (B1)"
+        },
+        {
+          "type": "other",
+          "required": true,
+          "later": true,
+          "note": {
+            "en": "Proof of what your diploma is worth in Italy: the Statement of Comparability of CIMEA or the Declaration of Value of the Italian Embassy in Tashkent. A Diploma Supplement serves too, and no paper is needed if your degree stands in the ARDI database of CIMEA.",
+            "uz": "Diplomingizning Italiyadagi qiymati haqida hujjat: CIMEA'ning Statement of Comparability hujjati yoki Italiyaning Toshkentdagi elchixonasi beradigan Dichiarazione di Valore. Diploma Supplement ham bo'ladi; diplomingiz CIMEA'ning ARDI bazasida bo'lsa, bu hujjat kerak emas.",
+            "ru": "Документ о том, чему ваш диплом соответствует в Италии: Statement of Comparability от CIMEA или Dichiarazione di Valore посольства Италии в Ташкенте. Подходит и Diploma Supplement, а если ваш диплом есть в базе ARDI от CIMEA, документ не нужен."
+          },
+          "source": "docs",
+          "quote": "Declaration of Value (DOV), alternatively: Statement of Comparability issued by CIMEA or Diploma Supplement."
+        },
+        {
+          "type": "passport",
+          "required": true,
+          "note": {
+            "en": "Needed already for the application, with a photo, both as jpg. For enrolment you also upload the visa with the stamp of entry and the receipt for the residence permit.",
+            "uz": "Ariza berishdayoq kerak, fotosurat bilan, ikkalasi jpg formatida. O'qishga yozilishda kirish muhri bor viza va yashash ruxsatnomasi kvitansiyasi ham yuklanadi.",
+            "ru": "Нужен уже при подаче заявки, вместе с фото, оба в формате jpg. При зачислении загружают ещё визу со штампом въезда и квитанцию о виде на жительство."
+          },
+          "source": "ugapply",
+          "quote": "For non-EU students: passport (compulsory, only document that can be submitted). … Passport and photo: jpg format."
+        }
+      ]
+    },
+    {
+      "code": "master-it-event-design",
+      "level": "master",
+      "name": {
+        "en": "Master's in Italian: product and event design (Design prodotto evento)",
+        "uz": "Italyan tilidagi magistratura: mahsulot va tadbir dizayni (Design prodotto evento)",
+        "ru": "Магистратура на итальянском: дизайн продукта и событий (Design prodotto evento)"
+      },
+      "teach": [
+        "it"
+      ],
+      "fields": [
+        "design"
+      ],
+      "majors": [
+        "Design prodotto evento"
+      ],
+      "months": 24,
+      "method": "portal",
+      "apply_url": "https://servizionline.unige.it/web-sol/en/#/",
+      "source": "ms-it",
+      "quote": "access to Master's degree taught in Italian … Visa applicant selection - fall session … DESIGN PRODOTTO EVENTO (product and event design) | mandatory | mandatory (B1)",
+      "intakes": [
+        {
+          "term": "2027-09",
+          "opens": "2026-12-14",
+          "closes": "2027-03-25",
+          "result_on": "2027-05-28",
+          "note": {
+            "en": "Pay the fee by 25 March: the page closes payments on 26 March at 12:00 a.m., which can mean the first minute of that day (04:00 in Tashkent). If you have paid by then, you can still send the application until 30 March; it closes on 31 March at 12:00 a.m. This is the only round for those who need a visa.",
+            "uz": "To'lovni 25-martgacha qiling: sahifaga ko'ra to'lov 26-mart soat 12:00 a.m. da yopiladi, bu shu kunning birinchi daqiqasi bo'lishi mumkin (Toshkentda 04:00). Shu vaqtgacha to'lagan bo'lsangiz, arizani 30-martgacha yuborsa bo'ladi; u 31-mart 12:00 a.m. da yopiladi. Viza kerak bo'lganlar uchun boshqa davr yo'q.",
+            "ru": "Оплатите сбор до 25 марта: по странице оплату закрывают 26 марта в 12:00 a.m., это может быть первая минута дня (04:00 по Ташкенту). Если вы успели оплатить, саму заявку можно отправить до 30 марта; её закрывают 31 марта в 12:00 a.m. Для тех, кому нужна виза, это единственный приём."
+          },
+          "source": "ugapply",
+          "quote": "Fall session - selection for visa applicant students | 14th December 2026 | … Payments: 26th March 2027, 12:00 a.m. (Rome time CET/CEST) … Application submissions: 31st March 2027, 12:00 a.m. (Rome time CET/CEST) … Fall session – visa applicant selection: 28th May 2027."
+        }
+      ],
+      "admission_requirements": [
+        {
+          "kind": "education",
+          "need": "bachelor",
+          "expected": true,
+          "note": {
+            "en": "Those who finish by 15 August 2027 may apply.",
+            "uz": "2027-yil 15-avgustgacha bitiradiganlar ham ariza bera oladi.",
+            "ru": "Могут подать и те, кто закончит до 15 августа 2027."
+          },
+          "source": "ms-it",
+          "quote": "Bachelor's degree, university degree lasting at least 3 years. … Achievement of the qualification (completion of exams and final discussion) by 15th August 2027."
+        },
+        {
+          "kind": "grade",
+          "on": {
+            "100": 82
+          },
+          "source": "ms-it",
+          "quote": "Visa applicant selection - fall session … Minimum CGPA required … Design prodotto evento: 82%"
+        },
+        {
+          "kind": "other",
+          "note": {
+            "en": "English at B1 as well as Italian: you have a certificate for it. A paper that your bachelor's degree was taught in English counts too. You send it with the application.",
+            "uz": "Italyan tilidan tashqari ingliz tili B1: sizda sertifikat bor. Bakalavringiz ingliz tilida o'tilgani haqidagi hujjat ham bo'ladi. Uni ariza bilan yuborasiz.",
+            "ru": "Кроме итальянского английский B1: у вас есть сертификат. Подходит и справка о том, что бакалавриат шёл на английском. Его отправляют вместе с заявкой."
+          },
+          "source": "ms-it",
+          "quote": "Courses | Italian language certificate | English language certificate (or MOI) … DESIGN PRODOTTO EVENTO (product and event design) | mandatory | mandatory (B1)"
+        },
+        {
+          "kind": "other",
+          "mandatory": false,
+          "note": {
+            "en": "You may ask for at most two programmes.",
+            "uz": "Ko'pi bilan ikki yo'nalishga ariza berish mumkin.",
+            "ru": "Можно подать не больше чем на две программы."
+          },
+          "source": "ugapply",
+          "quote": "Number of applications per candidate: 1 to 2 (maximum) assessment requests."
+        },
+        {
+          "kind": "other",
+          "mandatory": false,
+          "note": {
+            "en": "Pre-enrolment on Universitaly: once the university has accepted you, you also register on the national portal universitaly.it. Without it there is no student visa. The days for 2027/28 are not published yet.",
+            "uz": "Universitaly'da oldindan ro'yxatdan o'tish: universitet sizni qabul qilgach, milliy universitaly.it portalida ham ro'yxatdan o'tasiz. Busiz talaba vizasi berilmaydi. 2027/28 yil sanalari hali e'lon qilinmagan.",
+            "ru": "Предварительная запись на Universitaly: когда вуз вас принял, вы регистрируетесь ещё и на национальном портале universitaly.it. Без этого нет студенческой визы. Сроки на 2027/28 год ещё не опубликованы."
+          },
+          "source": "docs",
+          "quote": "UniGeApply and Universitaly (if required, only for visa-applying students)"
+        }
+      ],
+      "language_routes": [
+        {
+          "kind": "certificate",
+          "test": "cefr_it",
+          "min_total": 4,
+          "issued_from": "2024-01-01",
+          "note": {
+            "en": "You send it with the application. CILS, CELI, PLIDA, Roma Tre, the university of Reggio Calabria or Centro di Studi Italiani; for 2026/27 the exam had to be of 1 January 2024 or later.",
+            "uz": "Uni ariza bilan yuborasiz. CILS, CELI, PLIDA, Roma Tre, Reggio Calabria universiteti yoki Centro di Studi Italiani; 2026/27 yil uchun imtihon 2024-yil 1-yanvardan boshlab topshirilgan bo'lishi kerak edi.",
+            "ru": "Его отправляют вместе с заявкой. CILS, CELI, PLIDA, Roma Tre, университет Реджо-Калабрии или Centro di Studi Italiani; для 2026/27 года экзамен должен был быть не раньше 1 января 2024."
+          },
+          "source": "itacert",
+          "quote": "Certifications of Italian at least level B2 … CILS (Università per Stranieri di Siena), CELI (Università per Stranieri di Perugia), PLIDA (Società \"Dante Alighieri\"), Università degli Studi Roma Tre … Must have been issued on or after 1 January 2024"
+        }
+      ],
+      "tuition_fees": [
+        {
+          "kind": "application",
+          "amount_min": 30,
+          "currency": "EUR",
+          "per": "once",
+          "year": 2027,
+          "note": {
+            "en": "Pay it before you send the application; one payment covers two programmes.",
+            "uz": "Arizani yuborishdan oldin to'lanadi; bitta to'lov ikki yo'nalish uchun yetadi.",
+            "ru": "Платят до отправки заявки; один платёж покрывает две программы."
+          },
+          "source": "ugapply",
+          "quote": "Student visa applicants (fall session): … 30 euros (fixed fee for a maximum of two applications)"
+        },
+        {
+          "kind": "tuition",
+          "amount_min": 3025,
+          "amount_max": 3300,
+          "currency": "EUR",
+          "per": "year",
+          "year": 2026,
+          "note": {
+            "en": "The highest price, for those who prove no income. With an 'ISEE parificato', made in Italy from your family's translated papers, it falls with the income: up to 13,000 euro of it nothing is paid but the first instalment, up to 24,000 at most 1,020 euro. Prices of 2026/27.",
+            "uz": "Daromadini isbotlamaganlar uchun eng yuqori narx. Oilangizning tarjima qilingan hujjatlari asosida Italiyada tayyorlanadigan 'ISEE parificato' bilan daromadga qarab kamayadi: 13 000 yevrogacha faqat birinchi to'lov, 24 000 gacha ko'pi bilan 1 020 yevro. 2026/27 yil narxlari.",
+            "ru": "Самая высокая цена – для тех, кто не подтвердил доход. С ISEE parificato (его делают в Италии по переведённым бумагам семьи) она падает: при доходе до 13 000 евро платят только первый взнос, до 24 000 – не больше 1 020 евро. Цены 2026/27 года."
+          },
+          "source": "feecalc",
+          "quote": "Over € 100,000 or in the absence of ISEE-U | € 3,025 | € 3,300 | … 1st fee band - Degree programmes in the Humanities and Social Sciences … 2nd class contribution-based - Degree programmes in the classes of the Medical, Health and Scientific-Technical Area"
+        },
+        {
+          "kind": "other",
+          "amount_min": 136,
+          "currency": "EUR",
+          "per": "year",
+          "year": 2026,
+          "note": {
+            "en": "First instalment, paid when you enrol; the regional tax grows a little with the income.",
+            "uz": "Birinchi to'lov, ro'yxatdan o'tishda to'lanadi; hudud solig'i daromadga qarab biroz oshadi.",
+            "ru": "Первый взнос при зачислении; региональный налог немного растёт с доходом."
+          },
+          "source": "feecalc",
+          "quote": "First instalment: €136, of which €16 is stamp duty + €120 regional tax (minimum amount)"
+        }
+      ],
+      "scholarships": [
+        {
+          "name": {
+            "en": "ALISEO scholarship (Liguria)",
+            "uz": "ALISEO granti (Liguriya)",
+            "ru": "Стипендия ALISEO (Лигурия)"
+          },
+          "note": {
+            "en": "The scholarship of the region for families with a low income. You need an 'ISEE parificato', and the agency sets the days of its call.",
+            "uz": "Daromadi past oilalar uchun viloyat granti. 'ISEE parificato' kerak, ariza kunlarini agentlik belgilaydi.",
+            "ru": "Стипендия региона для семей с низким доходом. Нужен ISEE parificato, сроки задаёт само агентство."
+          },
+          "source": "feecalc",
+          "quote": "If you have applied for a scholarship from ALISEO Liguria, you only pay €16 in stamp duty: access the Scholarship service of the Regional Agency for the Right to University Education"
+        },
+        {
+          "name": {
+            "en": "Merit award of the first year",
+            "uz": "Birinchi yil uchun a'lo o'qish mukofoti",
+            "ru": "Скидка за отличный диплом"
+          },
+          "covers": "part",
+          "note": {
+            "en": "200 euro off the last instalment if you finished school or your bachelor's degree with the highest marks. No application is needed.",
+            "uz": "Maktab yoki bakalavrni eng yuqori baho bilan bitirgan bo'lsangiz, oxirgi to'lovdan 200 yevro chegiriladi. Ariza kerak emas.",
+            "ru": "200 евро скидки с последнего взноса, если школа или бакалавриат закончены с высшими оценками. Заявка не нужна."
+          },
+          "source": "benefits",
+          "quote": "€200.00 reduction in the university fee (applied to the 3rd instalment of the student fee) for students enrolled on a degree programme … who have obtained the qualification required for enrolment with the highest marks"
+        }
+      ],
+      "required_documents": [
+        {
+          "type": "cv",
+          "required": true,
+          "source": "ms-it",
+          "quote": "Curriculum vitae et studiorum: provide information about your educational background, additional courses, work activities, or internships"
+        },
+        {
+          "type": "uni_diploma",
+          "required": true,
+          "apostille": "after",
+          "translate": [
+            "it",
+            "en",
+            "fr",
+            "es",
+            "pt"
+          ],
+          "note": {
+            "en": "A provisional paper is enough to apply. The original with an apostille, or a verification by CIMEA, is asked for when you enrol.",
+            "uz": "Ariza uchun vaqtinchalik hujjat ham yetarli. Apostilli asli yoki CIMEA tekshiruvi ro'yxatdan o'tishda so'raladi.",
+            "ru": "Для заявки достаточно предварительного документа. Оригинал с апостилем или проверка CIMEA нужны при зачислении."
+          },
+          "source": "ms-it",
+          "quote": "Bachelor's degree: final or provisional certificate. If you have not yet completed your studies, request a letter from your university with the expected date of achievement of the degree and the Cumulative Grade Point Average (CGPA)"
+        },
+        {
+          "type": "uni_transcript",
+          "required": true,
+          "translate": [
+            "it",
+            "en",
+            "fr",
+            "es",
+            "pt"
+          ],
+          "apostille": "after",
+          "note": {
+            "en": "For enrolment the list of marks needs an apostille, unless you hand in a Diploma Supplement.",
+            "uz": "O'qishga yozilish uchun baholar ro'yxatiga apostil kerak, Diploma Supplement topshirsangiz kerak emas.",
+            "ru": "Для зачисления на список оценок нужен апостиль, если вы не сдаёте Diploma Supplement."
+          },
+          "source": "ms-it",
+          "quote": "Transcript of records: list of exams taken with number of credits and grades. … Document Translation: if the documents provided are not in Italian, English, French, Spanish or Portuguese, remember to also provide a translation."
+        },
+        {
+          "type": "other",
+          "required": true,
+          "translate": [
+            "it",
+            "en",
+            "fr",
+            "es",
+            "pt"
+          ],
+          "note": {
+            "en": "Syllabus: what each subject of your bachelor's degree covered.",
+            "uz": "Syllabus: bakalavrdagi har bir fanning mazmuni.",
+            "ru": "Syllabus: содержание предметов вашего бакалавриата."
+          },
+          "source": "ms-it",
+          "quote": "Courses | Syllabus … DESIGN PRODOTTO EVENTO (product and event design) | mandatory"
+        },
+        {
+          "type": "language_cert",
+          "required": true,
+          "note": {
+            "en": "For Italian and for English.",
+            "uz": "Italyan va ingliz tili uchun.",
+            "ru": "По итальянскому и по английскому."
+          },
+          "source": "ms-it",
+          "quote": "DESIGN PRODOTTO EVENTO (product and event design) | mandatory | mandatory (B1)"
         },
         {
           "type": "other",
@@ -2160,12 +3569,12 @@
         {
           "term": "2027-09",
           "opens": "2026-12-14",
-          "closes": "2027-03-31",
+          "closes": "2027-03-25",
           "result_on": "2027-05-28",
           "note": {
-            "en": "'12:00 a.m.' can mean the first minute of the day, 03:00 in Tashkent: send the application by 30 March. The fee has to be paid before that, by 25 March to be safe (04:00 on 26 March in Tashkent). This is the only round for those who need a visa.",
-            "uz": "'12:00 a.m.' kunning birinchi daqiqasi bo'lishi mumkin, Toshkentda 03:00: arizani 30-martgacha yuboring. To'lov undan oldin qilinadi, ishonchlisi 25-martgacha (Toshkentda 26-mart 04:00). Viza kerak bo'lganlar uchun boshqa davr yo'q.",
-            "ru": "'12:00 a.m.' может означать первую минуту дня, 03:00 по Ташкенту: подайте заявку до 30 марта. Сбор платят раньше, надёжнее до 25 марта (04:00 26 марта по Ташкенту). Для тех, кому нужна виза, это единственный приём."
+            "en": "Pay the fee by 25 March: the page closes payments on 26 March at 12:00 a.m., which can mean the first minute of that day (04:00 in Tashkent). If you have paid by then, you can still send the application until 30 March; it closes on 31 March at 12:00 a.m. This is the only round for those who need a visa.",
+            "uz": "To'lovni 25-martgacha qiling: sahifaga ko'ra to'lov 26-mart soat 12:00 a.m. da yopiladi, bu shu kunning birinchi daqiqasi bo'lishi mumkin (Toshkentda 04:00). Shu vaqtgacha to'lagan bo'lsangiz, arizani 30-martgacha yuborsa bo'ladi; u 31-mart 12:00 a.m. da yopiladi. Viza kerak bo'lganlar uchun boshqa davr yo'q.",
+            "ru": "Оплатите сбор до 25 марта: по странице оплату закрывают 26 марта в 12:00 a.m., это может быть первая минута дня (04:00 по Ташкенту). Если вы успели оплатить, саму заявку можно отправить до 30 марта; её закрывают 31 марта в 12:00 a.m. Для тех, кому нужна виза, это единственный приём."
           },
           "source": "ugapply",
           "quote": "Fall session - selection for visa applicant students | 14th December 2026 | … Payments: 26th March 2027, 12:00 a.m. (Rome time CET/CEST) … Application submissions: 31st March 2027, 12:00 a.m. (Rome time CET/CEST) … Fall session – visa applicant selection: 28th May 2027."
@@ -2182,6 +3591,7 @@
         {
           "kind": "years",
           "min": 12,
+          "foundation": true,
           "note": {
             "en": "After 11 years of school you also need a finished first year at a university with all its exams passed, or a foundation year. This university has no foundation year; other Italian ones do.",
             "uz": "11 yillik maktabdan keyin universitetning birinchi kursini hamma imtihonlari bilan tugatish yoki tayyorlov yili (Foundation Year) kerak. Bu universitetda tayyorlov yili yo'q, Italiyaning boshqa universitetlarida bor.",
@@ -2455,12 +3865,12 @@
         {
           "term": "2027-09",
           "opens": "2026-12-14",
-          "closes": "2027-03-31",
+          "closes": "2027-03-25",
           "result_on": "2027-05-28",
           "note": {
-            "en": "'12:00 a.m.' can mean the first minute of the day, 03:00 in Tashkent: send the application by 30 March. The fee has to be paid before that, by 25 March to be safe (04:00 on 26 March in Tashkent). This is the only round for those who need a visa.",
-            "uz": "'12:00 a.m.' kunning birinchi daqiqasi bo'lishi mumkin, Toshkentda 03:00: arizani 30-martgacha yuboring. To'lov undan oldin qilinadi, ishonchlisi 25-martgacha (Toshkentda 26-mart 04:00). Viza kerak bo'lganlar uchun boshqa davr yo'q.",
-            "ru": "'12:00 a.m.' может означать первую минуту дня, 03:00 по Ташкенту: подайте заявку до 30 марта. Сбор платят раньше, надёжнее до 25 марта (04:00 26 марта по Ташкенту). Для тех, кому нужна виза, это единственный приём."
+            "en": "Pay the fee by 25 March: the page closes payments on 26 March at 12:00 a.m., which can mean the first minute of that day (04:00 in Tashkent). If you have paid by then, you can still send the application until 30 March; it closes on 31 March at 12:00 a.m. This is the only round for those who need a visa.",
+            "uz": "To'lovni 25-martgacha qiling: sahifaga ko'ra to'lov 26-mart soat 12:00 a.m. da yopiladi, bu shu kunning birinchi daqiqasi bo'lishi mumkin (Toshkentda 04:00). Shu vaqtgacha to'lagan bo'lsangiz, arizani 30-martgacha yuborsa bo'ladi; u 31-mart 12:00 a.m. da yopiladi. Viza kerak bo'lganlar uchun boshqa davr yo'q.",
+            "ru": "Оплатите сбор до 25 марта: по странице оплату закрывают 26 марта в 12:00 a.m., это может быть первая минута дня (04:00 по Ташкенту). Если вы успели оплатить, саму заявку можно отправить до 30 марта; её закрывают 31 марта в 12:00 a.m. Для тех, кому нужна виза, это единственный приём."
           },
           "source": "ugapply",
           "quote": "Fall session - selection for visa applicant students | 14th December 2026 | … Payments: 26th March 2027, 12:00 a.m. (Rome time CET/CEST) … Application submissions: 31st March 2027, 12:00 a.m. (Rome time CET/CEST) … Fall session – visa applicant selection: 28th May 2027."
@@ -2477,6 +3887,7 @@
         {
           "kind": "years",
           "min": 12,
+          "foundation": true,
           "note": {
             "en": "After 11 years of school you also need a finished first year at a university with all its exams passed, or a foundation year. This university has no foundation year; other Italian ones do.",
             "uz": "11 yillik maktabdan keyin universitetning birinchi kursini hamma imtihonlari bilan tugatish yoki tayyorlov yili (Foundation Year) kerak. Bu universitetda tayyorlov yili yo'q, Italiyaning boshqa universitetlarida bor.",
@@ -2523,9 +3934,10 @@
           "kind": "certificate",
           "test": "cefr_it",
           "min_total": 4,
+          "issued_from": "2024-01-01",
           "note": {
             "en": "CILS, CELI, PLIDA, Roma Tre, the university of Reggio Calabria or Centro di Studi Italiani; for 2026/27 the exam had to be of 1 January 2024 or later. If you do not have it yet, you can bring it later, but without it there is no enrolment.",
-            "uz": "CILS, CELI, PLIDA, Roma Tre, Reggio Calabria universiteti yoki Centro di Studi Italiani; 2026/27 yil uchun imtihon 2024-yil 1-yanvardan keyin topshirilgan bo'lishi kerak edi. Hali yo'q bo'lsa, keyin topshirsa bo'ladi, lekin busiz o'qishga qabul qilinmaysiz.",
+            "uz": "CILS, CELI, PLIDA, Roma Tre, Reggio Calabria universiteti yoki Centro di Studi Italiani; 2026/27 yil uchun imtihon 2024-yil 1-yanvardan boshlab topshirilgan bo'lishi kerak edi. Hali yo'q bo'lsa, keyin topshirsa bo'ladi, lekin busiz o'qishga qabul qilinmaysiz.",
             "ru": "CILS, CELI, PLIDA, Roma Tre, университет Реджо-Калабрии или Centro di Studi Italiani; для 2026/27 года экзамен должен был быть не раньше 1 января 2024. Если его ещё нет, можно донести позже, но без него не зачислят."
           },
           "source": "itacert",
@@ -2764,6 +4176,17 @@
         },
         {
           "kind": "contest",
+          "source": "phd",
+          "quote": "which can be joined by passing an entry examination"
+        },
+        {
+          "kind": "interview",
+          "form": "exam",
+          "note": {
+            "en": "Entrance exam, in some programmes an interview. The call says which.",
+            "uz": "Kirish imtihoni, ayrim yo'nalishlarda suhbat. Qaysi biri ekani e'londa yoziladi.",
+            "ru": "Вступительный экзамен, на некоторых программах собеседование. Что именно, сказано в объявлении."
+          },
           "source": "phd",
           "quote": "which can be joined by passing an entry examination"
         }

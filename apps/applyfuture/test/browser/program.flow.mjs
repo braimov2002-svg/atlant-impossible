@@ -298,6 +298,34 @@ export default {
     t.check(!(await count(s, 'text=See that course')), 'a course that is not there is led to');
   },
 
+  'an exam on the spot is asked about, and what the page does not say is told': async (t) => {
+    const s = await t.student({ profile: true, lang: 'en' });
+    const text = (en) => ({ en, uz: en, ru: en });
+    await alter(s, (u) => {
+      const p = programOf(u, ENGLISH);
+      const ahead = (value, more) => ({ kind: 'interview', value, proof: p.checked, ...more });
+      p.needs = [...p.needs.filter((n) => n.kind !== 'interview'), ahead({ form: 'exam', place: 'onsite' }, { note: text('In Seoul, on 20 February.') }), ahead({}, { soft: true }), ahead({ form: 'exam' }, { soft: true })];
+    });
+    await s.open(ENGLISH);
+    // The next step says what it is about, not only where.
+    await s.sees(/entrance exam, on site: can you be there in person\? In Seoul, on 20\sFebruary/);
+    await has(t, s, 'requirements', 'Can you be there in person?', 'There may be an interview', 'There may be an entrance exam of the university');
+    await s.press('Yes, I can');
+    await s.sees('Change the answer');
+    t.check((await letter(s)) === 'B', `with an exam ahead the verdict is ${await letter(s)}`);
+    await s.press('Change the answer');
+    await s.sees('Yes, I can');
+
+    await alter(s, (u) => {
+      const p = programOf(u, ENGLISH);
+      p.unlisted = [{ type: 'school_diploma', required: true, unlisted: true, proof: { ...p.checked, state: 'unknown' } }];
+    });
+    await s.open(ENGLISH);
+    await s.sees('it is not your papers that are missing');
+    await has(t, s, 'papers', 'The official page does not name all the documents');
+    t.check((await letter(s)) === 'C', `with an unknown list of papers the verdict is ${await letter(s)}`);
+  },
+
   'what is of no usual kind bears a name of its own, and long lists are opened by a press': async (t) => {
     const g = await t.guest('en');
     const text = (en) => ({ en, uz: en, ru: en });

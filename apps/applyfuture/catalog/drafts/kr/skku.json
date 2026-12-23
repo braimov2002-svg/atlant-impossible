@@ -191,10 +191,21 @@
     },
     {
      "kind": "other",
+     "mandatory": true,
      "note": {
-      "en": "If you finished your last studies more than a year ago, you can show official papers on what you did since.",
-      "uz": "Oxirgi o'qishni bitirganingizga bir yildan oshgan bo'lsa, shu vaqtda nima qilganingizni rasmiy hujjat bilan ko'rsata olasiz.",
-      "ru": "Если после последней учёбы прошло больше года, вы можете официально подтвердить, чем занимались."
+      "en": "By the day you apply, the needed sum, 10,000,000 won, has been in your own or a parent's account for the last 30 days.",
+      "uz": "Ariza topshiradigan kuningizgacha kerakli pul, 10 000 000 von, o'zingiz yoki ota-onangizdan birining hisobida oxirgi 30 kun turgan bo'ladi.",
+      "ru": "Ко дню подачи заявки нужная сумма, 10 000 000 вон, лежит на вашем счёте или на счёте одного из родителей последние 30 дней."
+     },
+     "source": "apply",
+     "quote": "Must hold minimum amount KRW10,000,000 or equivalent in past 30 days from application date … Account holder must be the applicant oneself or parents name"
+    },
+    {
+     "kind": "other",
+     "note": {
+      "en": "You finished your last studies no more than a year ago, or you can show official papers on what you did since.",
+      "uz": "Oxirgi o'qishni bitirganingizga bir yildan oshmagan yoki shu vaqtda nima qilganingizni rasmiy hujjat bilan ko'rsata olasiz.",
+      "ru": "После вашей последней учёбы прошло не больше года, или вы можете официально подтвердить, чем занимались."
      },
      "source": "apply",
      "quote": "Applicants who have a gap of more than one year after obtaining their most recent academic … degree must submit official documents verifying their activities during the gap period."
@@ -487,10 +498,21 @@
     },
     {
      "kind": "other",
+     "mandatory": true,
      "note": {
-      "en": "If you finished your last studies more than a year ago, you can show official papers on what you did since.",
-      "uz": "Oxirgi o'qishni bitirganingizga bir yildan oshgan bo'lsa, shu vaqtda nima qilganingizni rasmiy hujjat bilan ko'rsata olasiz.",
-      "ru": "Если после последней учёбы прошло больше года, вы можете официально подтвердить, чем занимались."
+      "en": "By the day you apply, the needed sum, 10,000,000 won, has been in your own or a parent's account for the last 30 days.",
+      "uz": "Ariza topshiradigan kuningizgacha kerakli pul, 10 000 000 von, o'zingiz yoki ota-onangizdan birining hisobida oxirgi 30 kun turgan bo'ladi.",
+      "ru": "Ко дню подачи заявки нужная сумма, 10 000 000 вон, лежит на вашем счёте или на счёте одного из родителей последние 30 дней."
+     },
+     "source": "apply",
+     "quote": "Must hold minimum amount KRW10,000,000 or equivalent in past 30 days from application date … Account holder must be the applicant oneself or parents name"
+    },
+    {
+     "kind": "other",
+     "note": {
+      "en": "You finished your last studies no more than a year ago, or you can show official papers on what you did since.",
+      "uz": "Oxirgi o'qishni bitirganingizga bir yildan oshmagan yoki shu vaqtda nima qilganingizni rasmiy hujjat bilan ko'rsata olasiz.",
+      "ru": "После вашей последней учёбы прошло не больше года, или вы можете официально подтвердить, чем занимались."
      },
      "source": "apply",
      "quote": "Applicants who have a gap of more than one year after obtaining their most recent academic … degree must submit official documents verifying their activities during the gap period."

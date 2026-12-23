@@ -35,7 +35,7 @@ export const inUsd = (amount: number, currency: Currency, rates: Rates) => (rate
 
 export type Rounds = Pick<Program, 'intakes'> & Partial<Pick<Program, 'docs' | 'method'>>;
 /** Does the university want the papers themselves before it decides? Then they go by courier. */
-export const byPost = (p: Partial<Pick<Program, 'docs' | 'method'>>) => p.method === 'post' || !!p.docs?.some((d) => d.original === true && !d.later);
+export const byPost = (p: Partial<Pick<Program, 'docs' | 'method'>>) => p.method === 'post' || !!p.docs?.some((d) => d.original === true && d.required && !d.later);
 const begins = (i: Pick<Intake, 'term' | 'start'>) => i.start ?? `${i.term}-01`;
 /**
  * Without a closing day, or with a merely recommended one, a start is over at the latest when the papers have to
@@ -52,12 +52,16 @@ export const isSilent = (i: Intake) => !i.rolling && ![i.open, i.close, i.docs_b
 export const closeOf = (i: Pick<Intake, 'close' | 'soft'> | null | undefined, today: string) => (!i?.close || (i.soft && i.close < today) ? null : i.close);
 /** Its days are confirmed, and somebody has looked at them lately enough: else they are told as days that may have changed. */
 export const isSure = (i: Pick<Intake, 'sure' | 'proof'> | null | undefined, today: string) => !!i?.sure && !isStale(i.proof, today);
+/** The last day to post the papers, where they go by post: a week before they have to be there, or the day of the postmark. */
+export function postBy(program: Partial<Pick<Program, 'docs' | 'method'>>, i: Pick<Intake, 'close' | 'soft' | 'docs_by' | 'postmark'> | null | undefined, today: string, rules: Rules): string | null {
+  const day = i?.docs_by ?? closeOf(i, today);
+  return !day || !byPost(program) ? null : i!.postmark && i!.docs_by ? day : addDays(day, -rules.post_days);
+}
 /** The last day an application may leave us: the closing day, or earlier where the papers themselves have to arrive. */
-export function outBy(program: Partial<Pick<Program, 'docs' | 'method'>>, i: Pick<Intake, 'close' | 'soft' | 'docs_by'> | null | undefined, today: string, rules: Rules): string | null {
+export function outBy(program: Partial<Pick<Program, 'docs' | 'method'>>, i: Pick<Intake, 'close' | 'soft' | 'docs_by' | 'postmark'> | null | undefined, today: string, rules: Rules): string | null {
   const close = closeOf(i, today);
-  if (!close || !byPost(program)) return close;
-  const papers = addDays(i!.docs_by ?? close, -rules.post_days);
-  return papers < close ? papers : close;
+  const papers = close && postBy(program, i, today, rules);
+  return papers && papers < close ? papers : close;
 }
 /** Our own last day for the student: from then on our staff still have the days they need. */
 export function sendByOf(program: Rounds, i: Intake | null | undefined, today: string, rules: Rules): string | null {
@@ -67,12 +71,14 @@ export function sendByOf(program: Rounds, i: Intake | null | undefined, today: s
 
 /**
  * A start as it stands today. Some universities take applications several times for one
- * start: then it is the nearest round our staff can still make, else one still open, else the last.
+ * start: then it is the nearest round our staff can still make, one that takes applications today before
+ * one that is yet to open; else one still open, else the last.
  */
 export function intakeOf(program: Rounds, term: string, today: string, rules: Rules): Intake | null {
   const rounds = program.intakes.filter((i) => i.term === term).sort((a, b) => (a.close ?? '9999').localeCompare(b.close ?? '9999'));
   const open = rounds.filter((i) => isOpen(i, today));
-  return open.find((i) => !i.close || (sendByOf(program, i, today, rules) ?? '') >= today) ?? open[0] ?? rounds.at(-1) ?? null;
+  const made = open.filter((i) => !i.close || (sendByOf(program, i, today, rules) ?? '') >= today);
+  return made.find((i) => (i.open ? i.open <= today : i.rolling)) ?? made[0] ?? open[0] ?? rounds.at(-1) ?? null;
 }
 const terms = (list: Intake[]) => [...new Set(list.map((i) => i.term))].sort();
 /** The starts one can still apply for, each once, the nearest first. */

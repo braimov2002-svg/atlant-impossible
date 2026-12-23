@@ -200,7 +200,7 @@ export function openQuestions(list: Found[]): { question: Question; count: numbe
 
 /** What speaks for it: the requirements that are met, the ones that say most first. */
 export const reasons = (j: Judged): Check[] =>
-  j.checks.filter((c) => !c.soft && (c.state === 'met' || c.state === 'way') && ['language', 'grade', 'education', 'funds', 'exam', 'window'].includes(c.key) && c.why !== 'after_course');
+  j.checks.filter((c) => !c.soft && (c.state === 'met' || c.state === 'way') && ['language', 'grade', 'education', 'funds', 'exam', 'ahead', 'window'].includes(c.key) && c.why !== 'after_course');
 export const lacking = (j: Judged): Check[] => j.checks.filter((c) => !c.soft && c.state !== 'met' && c.state !== 'way');
 /** The intake before this one, where this person met all it asked for and only the next is still to be published; '' otherwise. */
 export function metBefore(j: Judged): string {

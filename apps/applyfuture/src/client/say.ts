@@ -6,9 +6,10 @@ import { isStale } from '../shared/catalog';
 import { tashkentToday } from '../shared/dates';
 import { EXAM_SITES } from '../shared/exams';
 import { lacking, metBefore, reasons } from '../shared/find';
-import type { Check, Judged, Step } from '../shared/judge';
+import { conditionOf, type Check, type Judged, type Step } from '../shared/judge';
 import { anyScore, scoreText, TESTS, type DocType, type Lang, type Section, type TestKey } from '../shared/names';
 import type { Cert, Question } from '../shared/profile';
+import { certEnds } from '../shared/rounds';
 import { useApp, makeFmt } from './context';
 import { translator } from './i18n';
 import { common } from './i18n/common';
@@ -32,7 +33,7 @@ export interface Told {
   /** 'Official page' */
   link: string;
 }
-type Where = Pick<University, 'sources' | 'website' | 'country'>;
+type Where = Pick<University, 'sources' | 'website' | 'country'> & Partial<Pick<University, 'slug'>>;
 
 /** The questionnaire, opened at one question; it leads back to the page that lacked the answer. */
 export const askFor = (q: Question) => `/study/answers?${new URLSearchParams({ q, ...(typeof location === 'undefined' ? {} : { next: location.pathname + location.search }) })}`;
@@ -73,21 +74,29 @@ export function makeSay(lang: Lang) {
     if (keys.length === 4 && all.every((n) => n === all[0])) return t('w_each', { n: scoreText(test, all[0], lang) });
     return keys.map((k) => `${small(f.section(k))} ${scoreText(test, list[k]!, lang)}`).join(', ');
   }
+  /** "…, taken on 1 January 2025 or later, at most 24 months old on the day of applying" */
+  function recent(c: Pick<Check, 'since' | 'months'>, x: string): string {
+    const since = c.since ? t('w_since', { x, day: f.day(c.since) }) : x;
+    return c.months ? t('w_months', { x: since, n: c.months }) : since;
+  }
   /** One way to show the language: "IELTS 6.0 or higher (each part at least 5.5)", "An interview in English, online" */
-  function way(c: Pick<Check, 'route' | 'test' | 'need' | 'parts' | 'lang' | 'place'>): string {
+  function way(c: Pick<Check, 'route' | 'test' | 'need' | 'parts' | 'lang' | 'place' | 'since' | 'months'>): string {
     const at = c.place ? `, ${t(c.place)}` : '';
     const l = c.lang ? f.teach(c.lang) : '';
     const x = c.test && c.need !== undefined ? f.result(c.test, c.need) : '';
     switch (c.route) {
-      case 'certificate': return c.parts ? t('w_parts', { x, parts: parts(c.test!, c.parts) }) : any(c) ? t('w_any_score', { x: f.test(c.test!) }) : t('w_certificate', { x });
+      case 'certificate': return recent(c, c.parts ? t('w_parts', { x, parts: parts(c.test!, c.parts) }) : any(c) ? t('w_any_score', { x: f.test(c.test!) }) : t('w_certificate', { x }));
       case 'own_exam': return t('w_own_exam', { lang: l }) + at;
       case 'interview': return f.upper(t('w_interview', { in: within(c) })) + at;
       case 'moi': return t('w_moi', { in: within(c) });
-      case 'conditional': return x ? t('w_conditional_test', { x }) : t('w_conditional', { lang: l });
+      case 'conditional': return x ? t('w_conditional_test', { x: recent(c, x) }) : t('w_conditional', { lang: l });
       case 'none': return t('w_none');
       default: return t('w_any');
     }
   }
+
+  /** It holds on, and only gets too old for this page. */
+  const ages = (c: Check) => c.why === 'cert_ends' && certEnds(c.cert!) !== c.day;
 
   /** What the page asks for. */
   function need(c: Check, j?: Pick<Judged, 'intake'>, country = ''): string {
@@ -109,7 +118,8 @@ export function makeSay(lang: Lang) {
         return known && c.most !== undefined ? t('n_age', { a: c.need!, b: c.most }) : known ? t('n_age_min', { a: c.need! }) : c.most !== undefined ? t('n_age_max', { b: c.most }) : t('n_age_unknown');
       case 'gap': return c.most !== undefined ? t('n_gap', { n: c.most }) : t('n_gap_unknown');
       case 'work': return known ? t('n_work', { n: c.need! }) : t('n_work_unknown');
-      case 'exam': return c.test ? t(any(c) ? 'w_any_score' : 'w_certificate', { x: wanted(c) }) : t('n_exam_unknown');
+      case 'exam': return c.test ? recent(c, t(any(c) ? 'w_any_score' : 'w_certificate', { x: wanted(c) })) : t('n_exam_unknown');
+      case 'ahead': return !c.form ? t('n_ahead') : t(`n_ahead_${c.form}`) + (c.place ? `, ${t(c.place)}` : '');
       case 'complete': return t('n_complete');
       case 'other': return named(f.text(c.note))[0] || t('n_other');
       case 'language': return c.route ? way(c) : t('n_language');
@@ -140,27 +150,35 @@ export function makeSay(lang: Lang) {
           default: return '';
         }
       case 'open': case 'opens': case 'opens_unknown': case 'soft_passed': return t(`h_${c.why}`, { day });
+      case 'last_day': return t('h_last_day');
       case 'rolling': case 'closes_unknown': case 'no_dates': case 'after_course': return t(`h_${c.why}`);
       case 'closed': return day ? t('h_closed', { day }) : t('h_closed_no_day');
       case 'to_prepare': return t('h_to_prepare', { list: papers(c.docs) });
       case 'too_late': return t(c.post ? 'h_too_late_post' : 'h_too_late', { day, list: papers(c.docs) });
+      case 'post_late': return [t(c.marked ? 'h_posted_late' : c.post ? 'h_post_late' : 'h_post_late_close', { day }), ...(c.docs?.length ? [t('h_to_prepare', { list: papers(c.docs) })] : [])].join('. ');
       case 'expected': return t(c.state === 'ask' ? 'h_expected_ask' : 'h_expected', { year });
       case 'expected_no': case 'finish_first': return t(`h_${c.why}`, { year });
       case 'degree_first': case 'lyceum': return c.course ? t('h_year') : t(`h_${c.why}`);
-      case 'foundation': return t(c.course ? 'h_year' : c.state === 'ask' ? 'h_foundation_ask' : 'h_foundation');
+      case 'foundation':
+        if (c.key === 'years' && !c.course) return t(c.state === 'ask' ? 'h_years_foundation_ask' : 'h_years_foundation', { n: c.have! });
+        return t(c.course ? 'h_year' : c.state === 'ask' ? 'h_foundation_ask' : 'h_foundation');
       case 'extern': return t('h_extern');
       case 'cert': return day ? t('h_cert_until', { x: held(c.cert!), day }) : t('h_cert', { x: held(c.cert!) });
       case 'cert_low': case 'cert_parts_untold': case 'cert_day_untold': case 'cert_other': return t(`h_${c.why}`, { x: held(c.cert!) });
-      case 'cert_ended': case 'cert_ends': return t(`h_${c.why}`, { x: held(c.cert!), day });
+      case 'cert_ends': return t(ages(c) ? 'h_cert_ages' : 'h_cert_ends', { x: held(c.cert!), day });
+      case 'cert_ended': case 'cert_old': return t(`h_${c.why}`, { x: held(c.cert!), day });
       case 'cert_part_low': {
         const low = (Object.keys(c.parts ?? {}) as Section[]).filter((k) => (c.cert!.sections?.[k] ?? Infinity) < c.parts![k]!);
         return t('h_cert_part_low', { x: held(c.cert!), parts: parts(c.test!, c.cert!.sections ?? {}, low) });
       }
-      case 'cert_none': case 'own_exam': case 'interview': case 'interview_no': case 'moi': case 'moi_no': case 'conditional': case 'lang_none': case 'course': return t(`h_${c.why}`);
+      case 'level_only': return t('h_level_only', { x: held(c.cert!), y: wanted(c) });
+      case 'course_first': return t('h_course_first', { x: f.text(c.name), y: brief(c.blocker!) });
+      case 'onsite': case 'onsite_no': return t(`h_${c.why}`);
+      case 'cert_none': case 'own_exam': case 'interview': case 'interview_no': case 'moi': case 'moi_no': case 'conditional': case 'lang_none': case 'course': return t(c.key === 'ahead' ? 'h_ahead' : `h_${c.why}`);
       case 'not_asked': return '';
       case 'citizen': return t('h_citizen_there');
       case 'parents': return c.state === 'ask' ? t('h_parents') : '';
-      case 'cert_course': return t('h_cert_course', { x: held(c.cert!) });
+      case 'cert_course': return t(TESTS[c.cert!.test].course ? 'h_cert_course' : 'h_cert_only', { x: held(c.cert!) });
       case 'note': return t('h_read');
       case 'agreed': case 'refused': return t(`h_${c.why}`);
     }
@@ -174,13 +192,15 @@ export function makeSay(lang: Lang) {
     if (c.why === 'last') return t('s_last', { term: f.term(c.proof!.term!) });
     if (c.why === 'doubt') return t(c.doubt === 'old' ? 's_old' : 's_unknown', { x: topic });
     if (c.why === 'untold') return t('s_untold', { x: c.question === 'parents' ? t('s_parents') : topic });
-    if (c.why === 'cert_ended') return t('s_ended', { x: wanted(c) });
+    if (c.why === 'cert_ended' || c.why === 'cert_old') return t(c.why === 'cert_old' ? 's_too_old' : 's_ended', { x: wanted(c) });
     if (c.why === 'note') return t('s_fit');
     if (c.why === 'refused') return t('s_unfit');
+    if (c.why === 'onsite' || c.why === 'onsite_no') return t(`s_${c.why}`);
+    if (c.why === 'course_first') return t('s_course_first', { y: brief(c.blocker!) });
     switch (c.key) {
       case 'window':
-        return c.why === 'open' ? t('s_open', { day: f.day(c.day) }) : c.why === 'rolling' ? t('s_rolling') : c.why === 'opens' ? t('s_opens', { day: f.day(c.day) }) : c.why === 'closed' ? t('s_closed') : c.why === 'no_dates' ? t('s_no_dates') : small(have(c));
-      case 'papers': return t('s_papers', { n: c.docs?.length ?? 0 });
+        return c.why === 'open' ? t('s_open', { day: f.day(c.day) }) : c.why === 'rolling' ? t('s_rolling') : c.why === 'opens' ? t('s_opens', { day: f.day(c.day) }) : c.why === 'closed' ? t('s_closed') : c.why === 'no_dates' ? t('s_no_dates') : c.why === 'last_day' ? t('s_last_day') : small(have(c));
+      case 'papers': return c.why === 'post_late' ? t('s_post_late') : t('s_papers', { n: c.docs?.length ?? 0 });
       case 'education': return c.state === 'met' ? (c.why === 'expected' ? small(have(c)) : t(`s_${c.degree ?? 'school'}`)) : small(c.why === 'expected' ? have(c) : need(c));
       case 'grade': return c.state === 'met' ? (c.have === undefined ? t('s_grade_none') : t('s_grade', { x: f.mark(c.have, c.own ?? c.scale!) })) : t('s_grade_need', { x: f.mark(c.need!, c.scale!) });
       case 'funds': return c.state === 'met' ? t('s_funds') : small(need(c));
@@ -215,13 +235,15 @@ export function makeSay(lang: Lang) {
   function question(c: Check): string {
     if (c.state === 'never' || c.why === 'refused' || c.why === 'extern') return t('a_exception');
     if (c.why === 'last') return t('a_last', { term: f.term(c.proof!.term!) });
+    if (c.why === 'onsite_no') return t('a_onsite');
+    if (c.why === 'level_only') return t('a_level', { x: held(c.cert!), y: wanted(c) });
     switch (c.key) {
-      case 'window': return t(c.why === 'soft_passed' ? 'a_window_late' : 'a_window');
+      case 'window': return t(c.why === 'soft_passed' ? 'a_window_late' : c.why === 'last_day' ? 'a_window_hour' : 'a_window');
       case 'education': return t(c.why === 'expected' ? 'a_expected' : c.why === 'foundation' ? 'a_foundation' : 'a_education');
       case 'grade': return t(c.why === 'near' ? 'a_grade_near' : 'a_grade');
-      case 'years': return c.have !== undefined ? t('a_years', { n: c.have }) : t('a_years_unknown');
-      case 'language': return c.why === 'cert_other' ? t('a_cert', { x: held(c.cert!) }) : c.why === 'cert_ends' ? t('a_cert_ends', { x: held(c.cert!) }) : t('a_language');
-      case 'exam': return c.why === 'cert_other' ? t('a_cert', { x: held(c.cert!) }) : c.why === 'cert_ends' ? t('a_cert_ends', { x: held(c.cert!) }) : t('a_exam');
+      case 'years': return c.why === 'foundation' ? t('a_years_foundation') : c.have !== undefined ? t('a_years', { n: c.have }) : t('a_years_unknown');
+      case 'language': return c.why === 'cert_other' ? t('a_cert', { x: held(c.cert!) }) : c.why === 'cert_ends' ? t(ages(c) ? 'a_cert_ages' : 'a_cert_ends', { x: held(c.cert!) }) : t(c.route && c.route !== 'any' ? 'a_language' : 'a_language_any');
+      case 'exam': return c.why === 'cert_other' ? t('a_cert', { x: held(c.cert!) }) : c.why === 'cert_ends' ? t(ages(c) ? 'a_cert_ages' : 'a_cert_ends', { x: held(c.cert!) }) : t('a_exam');
       case 'foreign': return t(c.why === 'parents' ? 'a_parents' : 'a_foreign');
       case 'accreditation': case 'complete': return t('a_complete');
       default: return t(`a_${c.key}`);
@@ -239,14 +261,14 @@ export function makeSay(lang: Lang) {
     const make = (title: string, text = '', more: Partial<Act> = {}): Act => ({ kind: s.kind, title: f.upper(title), text, ...more });
     switch (s.kind) {
       case 'apply': return make(t('t_apply'));
-      case 'papers': return make(t('t_papers', { n: s.docs?.length ?? 0 }), c?.why === 'too_late' ? have(c) : `${f.upper(papers(s.docs))}`);
+      case 'papers': return c?.why === 'post_late' ? make(t('t_post_late'), `${have(c)}.`, open) : make(t('t_papers', { n: s.docs?.length ?? 0 }), c?.why === 'too_late' ? have(c) : `${f.upper(papers(s.docs))}`);
       case 'tell': return make(t(`q_${s.question!}`), '', { to: askFor(s.question!), label: t('t_answer') });
       case 'certificate': {
         const site = c!.test && EXAM_SITES[c!.test];
         // Other certificates that would do as well.
         const also = (c!.ways ?? []).filter((w) => w.route === 'certificate' && w.test !== c!.test && w.state === 'lack').map((w) => way(w));
         const text = [c!.why === 'cert_none' ? '' : `${have(c!)}.`, also.length ? t('t_or', { list: also.join('; ') }) : ''].filter(Boolean).join(' ');
-        return make(c!.why === 'cert_ended' ? t('t_certificate_new', { x: f.test(c!.test!) }) : t(TESTS[c!.test!].course ? 't_course' : any(c!) ? 't_any_score' : 't_certificate', { x: wanted(c!) }), text, site ? { href: site, label: t('t_exam_site') } : {});
+        return make(c!.why === 'cert_ended' || c!.why === 'cert_old' ? t('t_certificate_new', { x: f.test(c!.test!) }) : t(TESTS[c!.test!].course ? 't_course' : any(c!) ? 't_any_score' : 't_certificate', { x: wanted(c!) }), text, site ? { href: site, label: t('t_exam_site') } : {});
       }
       case 'learn': return make(t('t_learn', { lang: l }), t('t_learn_text', { way: small(way(c!)) }));
       case 'practise': return make(t('t_practise', { in: within(c!) }), c!.place ? `${way(c!)}.` : '');
@@ -256,17 +278,21 @@ export function makeSay(lang: Lang) {
       case 'grade': return make(t('t_grade', { x: f.mark(c!.need!, c!.scale!) }), `${have(c!)}.`);
       case 'funds': return make(t('t_funds', { x: money(c!) }), `${have(c!)}.`);
       case 'work': return make(t('t_work', { n: c!.need! }), `${have(c!)}.`);
-      case 'ask_them': return make(t('t_ask'), t('t_ask_text', { list: [...new Set(s.checks.map(question))].join('; ') }), open);
-      case 'read': return make(s.checks.length > 1 ? t('t_read_n', { n: s.checks.length }) : t('t_read'), s.checks.map((x) => heading(f.text(x.note))).join(' '), open);
+      case 'course': return make(t('t_course_first', { x: f.text(c!.name) }), `${have(c!)}.`, u?.slug ? { to: `/u/${u.slug}/${c!.course}`, label: t('t_open_course') } : open);
+      case 'ask_them': {
+        const text = t('t_ask_text', { list: [...new Set(s.checks.map(question))].join('; ') });
+        return make(t('t_ask'), s.checks.some((x) => x.doubt === 'unsaid') ? `${text} ${t('t_ask_unsaid')}` : text, open);
+      }
+      case 'read': return make(s.checks.length > 1 ? t('t_read_n', { n: s.checks.length }) : t('t_read'), s.checks.map((x) => [x.why === 'onsite' && t('t_read_onsite', { x: x.key === 'language' ? f.upper(way(x)) : need(x) }), x.note && heading(f.text(x.note))].filter(Boolean).join(' ')).join(' '), open);
       case 'wait': return make(t('t_wait'), `${t('h_opens', { day: f.day(s.day) })}.`);
       case 'next_round': return make(t('t_next_round'), `${have(c!)}. ${t('t_next_round_text')}`, open);
     }
   }
 
-  /** What the condition of group b means once they have applied. */
+  /** What the conditions of group b mean once they have applied. */
   function after(j: Judged): string {
-    const c = j.checks.find((x) => x.state === 'way');
-    return c ? t(`then_${j.via!}`, { in: within(c), lang: c.lang ? f.teach(c.lang) : '' }) : '';
+    const all = j.checks.filter((x) => x.state === 'way').map((c) => (c.key === 'ahead' ? t(`then_ahead_${c.form!}`) : t(`then_${conditionOf(c)}`, { in: within(c), lang: c.lang ? f.teach(c.lang) : '' })));
+    return [...new Set(all)].join(' ');
   }
 
   /** The source of a fact and the day of the last look, as one line. */

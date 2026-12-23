@@ -29,13 +29,13 @@ export interface Control {
 /** In this order one fills them in; those not named follow as the table has them. */
 const ORDER: Partial<Record<AnyTable, string[]>> = {
   programs: ['name', 'level', 'months', 'teach', 'fields', 'majors', 'method', 'apply_url', 'code'],
-  intakes: ['term', 'opens', 'closes', 'rolling', 'soft', 'docs_by', 'result_on', 'starts_on'],
+  intakes: ['term', 'opens', 'closes', 'rolling', 'soft', 'docs_by', 'postmark', 'result_on', 'starts_on'],
   tuition_fees: ['kind', 'amount_min', 'amount_max', 'currency', 'year', 'per'],
   country_visa_rules: ['kind', 'amount', 'currency', 'levels'],
 };
 /** Short enough to stand two in a row. */
-const HALF = new Set(['level', 'months', 'opens', 'closes', 'docs_by', 'result_on', 'starts_on', 'valid_from', 'valid_until', 'amount', 'amount_min', 'amount_max', 'currency', 'year', 'test', 'min_total', 'qs_rank', 'city', 'country']);
-const UNITS: Record<string, 'u_months' | 'u_years'> = { 'programs.months': 'u_months', 'years.min': 'u_years', 'age.min': 'u_years', 'age.max': 'u_years', 'gap.max': 'u_years', 'work.years': 'u_years' };
+const HALF = new Set(['level', 'months', 'opens', 'closes', 'docs_by', 'result_on', 'starts_on', 'valid_from', 'valid_until', 'amount', 'amount_min', 'amount_max', 'currency', 'year', 'test', 'min_total', 'issued_from', 'max_months', 'qs_rank', 'city', 'country']);
+const UNITS: Record<string, 'u_months' | 'u_years'> = { 'programs.months': 'u_months', 'years.min': 'u_years', 'age.min': 'u_years', 'age.max': 'u_years', 'gap.max': 'u_years', 'work.years': 'u_years', 'certificate.max_months': 'u_months', 'conditional.max_months': 'u_months' };
 /** The table's own fields; of a page that does not say it only what tells the row apart. */
 export function fieldsFor(table: AnyTable, raw: Raw): string[] {
   const all = Object.keys(specOf(table, raw.kind)).filter((k) => !['note', 'quote', 'said', 'citizenship'].includes(k) && (k !== 'term' || table === 'intakes') && k !== 'seen_at' && k !== 'demo');
@@ -114,9 +114,9 @@ export function FactField({ k, control }: { k: string; control: Control }) {
       const options = arrange(k, of.filter((x) => x && (x !== 'any' || raw.said === false) && (x !== 'api' || x === text)), near).map((x) => ({ value: x, label: f.upper(w.option(table, k, x)) }));
       // A few short ones are seen at once; many, and long ones, are quicker to find in a list.
       if (options.length > 6 || options.map((o) => o.label).join('').length > 130 || k === 'level' || k === 'currency' || k === 'language' || k === 'test') return <Select {...p} empty={s.must ? undefined : t('v_unsaid')} value={text} onChange={choose} options={options} />;
-      // Who submits is never open: where nobody has said, it is the student.
-      const none = s.must || k === 'submit' ? [] : [{ value: '', label: w.value(table, k, { ...raw, [k]: null }) || t('v_unsaid') }];
-      return <Choice {...base} value={text} onChange={choose} options={k === 'covers' || k === 'place' || k === 'method' ? [...options, ...none] : [...none, ...options]} />;
+      // Who submits is never open: where nobody has said, it is the student. And what is no exam is an interview.
+      const none = s.must || k === 'submit' || k === 'form' ? [] : [{ value: '', label: w.value(table, k, { ...raw, [k]: null }) || t('v_unsaid') }];
+      return <Choice {...base} value={k === 'form' ? text || 'interview' : text} onChange={choose} options={k === 'covers' || k === 'place' || k === 'method' ? [...options, ...none] : [...none, ...options]} />;
     }
   }
 }

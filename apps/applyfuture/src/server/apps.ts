@@ -610,11 +610,12 @@ export async function refreshDrafts(env: Bindings, universityId?: number): Promi
   // What has left the student stays in the round it was sent for, also when its day is moved, until that has closed.
   const round = (now: string, x = '') => `CASE WHEN ${x}status != 'draft' AND ${x}close_on >= ${now} THEN ${x}close_on END`;
   // One line per round of the chosen start; a start no longer in the catalog has one empty line.
-  const lines = await all<{ university_id: number; program_code: string; term: string; round: string | null; land: string; ours: number; close: string | null; sure: number | null; at: string | null; soft: number | null; docs_by: string | null; result: string | null; start: string | null; post: number | null }>(
+  const lines = await all<{ university_id: number; program_code: string; term: string; round: string | null; land: string; ours: number; close: string | null; sure: number | null; at: string | null; soft: number | null; docs_by: string | null; postmark: number | null; open: string | null; rolling: number | null; result: string | null; start: string | null; post: number | null }>(
     db,
     `SELECT a.*, json_extract(i.value, '$.close') AS close, json_extract(i.value, '$.sure') AS sure, json_extract(i.value, '$.proof.at') AS at, json_extract(i.value, '$.soft') AS soft, json_extract(i.value, '$.docs_by') AS docs_by,
+            json_extract(i.value, '$.postmark') AS postmark, json_extract(i.value, '$.open') AS open, json_extract(i.value, '$.rolling') AS rolling,
             json_extract(i.value, '$.result') AS result, json_extract(i.value, '$.start') AS start,
-            json_extract(p.value, '$.method') = 'post' OR EXISTS (SELECT 1 FROM json_each(${listOf('docs', 'a.land')}) d WHERE json_extract(d.value, '$.original') = 1 AND json_extract(d.value, '$.later') IS NOT 1) AS post
+            json_extract(p.value, '$.method') = 'post' OR EXISTS (SELECT 1 FROM json_each(${listOf('docs', 'a.land')}) d WHERE json_extract(d.value, '$.original') = 1 AND json_extract(d.value, '$.required') = 1 AND json_extract(d.value, '$.later') IS NOT 1) AS post
        FROM (SELECT university_id, program_code, term, ${round('?')} AS round, ${landOf('applications')} AS land, max(status IN ('submitted', 'preparing')) AS ours FROM applications
               WHERE sent_at IS NULL AND (status = 'draft' OR status IN ${OURS}) ${universityId ? 'AND university_id = ?' : ''} GROUP BY 1, 2, 3, 4, 5) a
        JOIN institutions n ON n.id = a.university_id
@@ -630,7 +631,7 @@ export async function refreshDrafts(env: Bindings, universityId?: number): Promi
   await write([...starts.values()].flatMap((rounds) => {
     const [g] = rounds;
     const program: Rounds = {
-      intakes: rounds.map((r) => ({ term: r.term, open: null, close: r.close, sure: !!r.sure, ...(r.soft ? { soft: true } : {}), docs_by: r.docs_by, result: r.result, start: r.start, proof: { state: 'unknown', src: -1, at: r.at ?? '' } })),
+      intakes: rounds.map((r) => ({ term: r.term, open: r.open, close: r.close, sure: !!r.sure, ...(r.soft ? { soft: true } : {}), ...(r.rolling ? { rolling: true } : {}), ...(r.postmark ? { postmark: true } : {}), docs_by: r.docs_by, result: r.result, start: r.start, proof: { state: 'unknown', src: -1, at: r.at ?? '' } })),
       method: g.post ? 'post' : '',
     };
     const away = (day: string) => Math.abs(daysBetween(g.round!, day));

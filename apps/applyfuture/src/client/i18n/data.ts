@@ -384,6 +384,7 @@ export const data = dict({
   tick_all: ['Hammasini belgilash', 'Отметить все', 'Tick all'],
   tick_one: ['Belgilash: {x}', 'Отметить: {x}', 'Tick: {x}'],
   confirm_ticked: ["Belgilangan {n} tasini tasdiqlash", 'Подтвердить {n} {n:отмеченный|отмеченных|отмеченных}', 'Confirm {n} ticked'],
+  past_left: ["Tugagan qabul haqidagilari endi kerak emas", 'Записи о прошедшем наборе больше не нужны', 'Those about the intake that is over are no longer needed'],
   facts_left: ["{n} tasi solishtirilishi kerak", '{n} {n:запись|записи|записей} нужно сверить', '{n} {n:fact|facts} to compare'],
   facts_none: ['Hammasi solishtirilgan', 'Всё сверено', 'Everything is compared'],
   same_in: ['{n} dasturda bir xil', 'Одинаково в {n} {n:программе|программах|программах}', 'The same in {n} {n:programme|programmes}'],
@@ -424,6 +425,9 @@ export const data = dict({
     'Студенты перестанут это видеть. Если на странице этого больше нет, не удаляйте, а нажмите «На странице этого нет».',
     'Students no longer see it. If the page has stopped saying it, do not delete it: press “The page does not say”.',
   ],
+  drop_past: ["Eski {n} tasini o'chirish", 'Удалить {n} {n:старую|старые|старых}', 'Delete the {n} old {n:one|ones}'],
+  drop_past_ask: ["Tugagan qabul haqidagi {n} ta ma'lumot o'chirilsinmi?", 'Удалить {n} {n:запись|записи|записей} о прошедшем наборе?', 'Delete {n} {n:fact|facts} about the intake that is over?'],
+  drop_past_text: ["Keyingi qabul haqidagilari joyida qoladi. Nima o'chirilgani jurnalda turadi.", 'Записи о следующем наборе останутся. Что удалено, будет видно в журнале.', 'Those about the next intake stay. The log keeps what was deleted.'],
   drop_text_program: ["Dasturning barcha ma'lumotlari ham o'chadi.", 'Вместе с программой удалятся все её данные.', 'All facts of the programme go with it.'],
 
   // why something cannot be done with it
@@ -436,6 +440,7 @@ export const data = dict({
     'An accreditation can be confirmed only from an official register or a ministry',
   ],
   why_over: ["«Tuzatish»ni bosib, keyingi qabul haqida nima yozilganini kiriting", 'Нажмите «Исправить» и внесите, что сказано о следующем наборе', 'Press Correct and enter what the page says of the next intake'],
+  why_past: ["Keyingi qabul haqidagisi solishtirilgan, bunisi endi kerak emas", 'Для следующего набора это уже сверено, эта запись больше не нужна', 'The same has been compared for the next intake: this one is no longer needed'],
   why_wrong: ['Avval xatosini tuzating', 'Сначала исправьте ошибку', 'Correct the mistake first'],
   why_changed: ["Uni bu orada kimdir o'zgartirgan. Yana bir ko'ring.", 'Тем временем кто-то это изменил. Посмотрите ещё раз.', 'Somebody changed it in the meantime. Look at it once more.'],
   why_gone: ["Uni bu orada hamkasbingiz tasdiqlagan yoki o'chirgan.", 'Тем временем коллега это подтвердил или удалил.', 'A colleague has confirmed or deleted it in the meantime.'],

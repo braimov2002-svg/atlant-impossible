@@ -2,7 +2,7 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { PROGRAM_TABLES, type FactTable } from '../src/shared/facts';
 import type { DataCountryDetail, DataFact, DataImport, DataLine } from '../src/shared/types';
-import { between, brings, checks, confirm, day, detailOf, does, draft, enters, looks, ofTable, programme, rowsOf, TODAY } from './desk';
+import { between, brings, checks, confirm, day, detailOf, does, draft, enters, looks, ofTable, programme, rowsOf, TERM, TODAY } from './desk';
 import { env, many, one, person, startDb, stopDb, type Client } from './helpers';
 
 let admin: Client, staff: Client;
@@ -171,6 +171,23 @@ describe('a file that comes in again', () => {
     expect(await loads(newer)).toMatchObject({ added: 1, changed: 1, same: 8, kept: 0 });
     const list = await of(id, 'intakes');
     expect(list.map((f) => [f.row.closes, f.replaces_id])).toEqual([[day(60), null], [day(90), null], [day(95), list[1].id]]);
+  });
+
+  it('what was said of a start that is over makes room for the start after it', async () => {
+    const file = draft('next-start') as File;
+    const [p] = file.programs as Record<string, any>[];
+    p.tuition_fees = [{ ...p.tuition_fees[0], term: TERM }, { ...p.tuition_fees[0], kind: 'application', per: 'once' }];
+    const { id } = await loads(file);
+    await checks(staff, await rows(id));
+    for (const t of ['intakes', 'tuition_fees']) await sql(`UPDATE ${t} SET term = '2020-03' WHERE term <> '' AND program_id IN (SELECT id FROM programs WHERE institution_id = ?)`, id);
+    const last = await does(staff)<File>('GET', `/data/institutions/${id}/file`);
+    expect(await loads(file)).toMatchObject({ added: 2, changed: 2, same: 7, kept: 0 });
+    await checks(staff, (await rows(id)).filter((f) => f.replaces_id));
+    expect((await of(id, 'tuition_fees')).map((f) => [f.row.kind, f.row.term, f.state])).toEqual([['tuition', TERM, 'confirmed'], ['application', '', 'confirmed']]);
+    expect((await of(id, 'intakes')).map((f) => [f.row.term, f.state])).toEqual([[TERM, 'confirmed']]);
+    // The file of the start before takes none of it back.
+    Object.assign(last.programs[0].intakes[0], { opens: '2020-01-01', closes: '2020-02-01' });
+    expect(await loads(last)).toMatchObject({ changed: 0, same: 7, kept: 1 });
   });
 
   it('what our staff have begun to change is left alone', async () => {

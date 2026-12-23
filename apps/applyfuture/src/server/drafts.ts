@@ -53,9 +53,10 @@ function plan(table: FactTable, there: DataFact[], news: NewRow[], refused: (n: 
     else return true;
     return false;
   });
-  for (const n of rest) {
-    const about = topic(table, n.row);
-    const x = take((y) => y.topic === about);
+  const over = (r: FactRow) => !!r.term && (r.term as string) < tashkentToday().slice(0, 7);
+  /** What was said of a start that is over makes room for the start after it, as it does when somebody corrects it by hand. */
+  const before = (n: NewRow) => (over(n.row) ? undefined : take((y) => over(y.x.row) && y.topic === topic(table, { ...n.row, term: y.x.row.term })));
+  for (const { n, x = before(n) } of rest.map((r) => ({ n: r, x: take((y) => y.topic === topic(table, r.row)) }))) {
     if (!x) { out.add.push(n); continue; }
     const draft = x.state === 'draft' ? x : beside.get(x.id)?.x;
     if (draft?.drafted_by === 'staff') out.kept++;

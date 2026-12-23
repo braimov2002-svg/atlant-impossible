@@ -1,6 +1,6 @@
 // One institution on the desk, from its draft file to the visitor who finds it: /staff/data/import and /staff/data/u/:id.
 // Each walk brings in something of its own and takes it away again at the end.
-import { moved } from '../../scripts/calendar.mjs';
+import { moved, movedTerm } from '../../scripts/calendar.mjs';
 import { demoFiles } from '../../scripts/invent.mjs';
 
 const PRICE = 'Tuition 3100000 KRW per semester';
@@ -298,6 +298,28 @@ export default {
     const now = await read(p, id);
     const typed = now.sources.find((s) => s.title === 'DEMO register 2027');
     t.check(typed?.kind === 'register' && now.accreditations.some((x) => x.source_id === typed.id), `the page that was typed is lost: ${JSON.stringify(typed)}`);
+    await (await member(t, 'admin')).api('DELETE', `/data/institutions/${id}`);
+  },
+
+  'what was said of an intake that is over goes in one press, once the next one is compared': async (t) => {
+    const p = await member(t, 'staff');
+    const id = await enters(p, college());
+    const { programs } = await read(p, id);
+    const old = programs.flatMap((of) => of.facts.filter((x) => x.table === 'tuition_fees' && x.row.kind === 'tuition').map((x) => ({ ...x, parent: of.id })));
+    for (const x of old) {
+      await p.api('POST', `/data/facts/${x.table}`, { parent: x.parent, source_id: x.source_id, row: { ...x.row, term: movedTerm('2027-03') } });
+      await p.api('PUT', `/data/facts/${x.table}/${x.id}`, { was: x.updated_at, source_id: x.source_id, row: { ...x.row, term: '2026-03' } });
+    }
+    await confirms(p, id);
+    const before = (await facts(p, id)).length;
+    await p.open(`/staff/data/u/${id}?source=${old[0].source_id}`);
+    await p.sees('The same has been compared for the next intake: this one is no longer needed');
+    await p.press('Delete the 2 old ones');
+    await p.sees('Delete 2 facts about the intake that is over?');
+    await answers(p, 'Delete');
+    await p.sees('Deleted');
+    const left = await facts(p, id);
+    t.check(left.length === before - 2 && !left.some((x) => x.row.term === '2026-03'), `${before} facts, now ${left.length}`);
     await (await member(t, 'admin')).api('DELETE', `/data/institutions/${id}`);
   },
 

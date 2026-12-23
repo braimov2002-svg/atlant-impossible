@@ -72,6 +72,8 @@ export interface Desk {
   old: (x: DataFact) => DataFact | null;
   /** The draft that waits to take the place of this one. */
   waiting: (x: DataFact) => DataFact | null;
+  /** Its start is over, and the same has been compared for a later one: nobody needs it any more. */
+  past: (x: DataFact) => boolean;
   /** What stands in the way of confirming it now. */
   trouble: (x: DataFact) => Refusal | null;
   /** Why the last thing done with it did not work, in words; '' when all is well. */
@@ -132,6 +134,10 @@ export function useDeskOf(of: Place): Desk {
     const programs = all.filter((p) => !p.replaces_id);
     const byKey = new Map(facts.map((x) => [keyOf(x), x]));
     const program = new Map(all.flatMap((p) => [p, ...p.facts].map((x) => [keyOf(x), programs.find((q) => q.id === (p.replaces_id ?? p.id)) ?? p] as const)));
+    /** The last start each thing has been compared for. */
+    const latest = new Map<string, string>();
+    const topic = (x: DataFact) => [x.table, program.get(keyOf(x))?.id, ...['kind', 'type', 'test', 'language', 'citizenship'].map((k) => x.row[k])].join();
+    for (const x of facts) if (x.state !== 'draft' && x.row.term && (x.row.term as string) > (latest.get(topic(x)) ?? '')) latest.set(topic(x), x.row.term as string);
     return {
       facts, institution, programs, sources: of.sources,
       country: institution ? institution.place.country : (of as DataCountryDetail).country.code,
@@ -141,6 +147,7 @@ export function useDeskOf(of: Place): Desk {
       program: (x: DataFact) => program.get(keyOf(x)) ?? null,
       old: (x: DataFact) => (x.replaces_id ? (byKey.get(keyOf({ table: x.table, id: x.replaces_id })) ?? null) : null),
       waiting: (x: DataFact) => facts.find((y) => y.table === x.table && y.replaces_id === x.id) ?? null,
+      past: (x: DataFact) => isOver(x) && (x.row.term as string) < (latest.get(topic(x)) ?? ''),
     };
   }, [of, words]);
 
@@ -235,9 +242,10 @@ export function useDeskOf(of: Place): Desk {
   async function drop(facts: DataFact[]) {
     const [first] = facts;
     const change = !!first.replaces_id;
-    const text = first.state === 'draft' ? words.t(change ? 's_change_text' : 'drop_text_draft') : words.t('drop_text');
+    const past = facts.every(known.past);
+    const text = first.state === 'draft' ? words.t(change ? 's_change_text' : 'drop_text_draft') : words.t(past ? 'drop_past_text' : 'drop_text');
     const sure = await ask({
-      title: words.t('drop_ask', { x: words.words(first.table, first.row, known.around).name }),
+      title: past ? words.t('drop_past_ask', { n: facts.length }) : words.t('drop_ask', { x: words.words(first.table, first.row, known.around).name }),
       text: first.table === 'programs' && !change ? `${text} ${words.t('drop_text_program')}` : text,
       yes: words.t(change ? 'drop_change' : 'drop_fact'), danger: true,
     });
@@ -311,6 +319,7 @@ export function useDeskOf(of: Place): Desk {
   return {
     ...known, words, path, editing, said, renew, confirm, unsaid, outdate, drop, save, addSource, opened,
     trouble: (x) => {
+      if (known.past(x)) return 'past';
       const s = known.source(x);
       if (!s) return 'no_source';
       const lacks = lacksProof(x.table, s.kind);

@@ -43,6 +43,17 @@ describe('the programme for one start', () => {
     expect(at('2027-09').needs).toHaveLength(1);
   });
 
+  it('of what there may be several it has its own, or, while it has none, what the last one had', () => {
+    const three = (en: string) => ({ uz: en, en });
+    const grant = (en: string, term: string) => ({ name: three(en), covers: 'part' as const, term, proof: sure() });
+    const other = (en: string, term: string): Requirement => ({ kind: 'other', value: {}, note: three(en), term, proof: sure() });
+    const doc = (en: string, term: string): DocNeed => ({ type: 'other', required: true, note: three(en), term, proof: sure() });
+    const several = program({ grants: [grant('Half', '2027-03'), grant('Half', '2027-09')], needs: [other('A portfolio', '2027-03')], docs: [doc('A form', '2027-03'), doc('A form', '2027-09'), doc('A receipt', '2027-09')] });
+    const told = (term: string) => { const x = programFor(several, '', term); return [x.grants.map((g) => g.term), x.needs.map((n) => [n.term, n.proof.state]), x.docs.map((d) => d.note!.en)]; };
+    expect(told('2027-09')).toEqual([['2027-09'], [['2027-03', 'outdated']], ['A form', 'A receipt']]);
+    expect(told('2027-03')).toEqual([['2027-03'], [['2027-03', 'confirmed']], ['A form']]);
+  });
+
   it('what was said only for others comes from the last of them, as something to ask about', () => {
     expect(at('2027-03').fees).toEqual([fee({ min: 110, term: '2027-03' })]);
     // Its start stays with it: the page tells which one the price was for.

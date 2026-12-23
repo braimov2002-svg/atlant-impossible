@@ -53,7 +53,7 @@ export interface Standing {
 }
 /** Tables with fields of ours that are no facts: they stand in the log and have forms too. */
 export type AnyTable = FactTable | 'institutions' | 'sources' | 'countries';
-export type Refusal = FactsDone['refused'][number]['why'] | 'no_source' | 'over';
+export type Refusal = FactsDone['refused'][number]['why'] | 'no_source' | 'over' | 'past';
 /** From then on a fact waits among those that grow old; a start that had no days yet is looked at again sooner (server/catalog.ts). */
 const OLD_MONTHS = 5;
 const NO_DAYS_MONTHS = 1;

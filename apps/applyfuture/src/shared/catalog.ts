@@ -271,7 +271,10 @@ function forTerm<K extends 'needs' | 'routes' | 'fees' | 'grants' | 'docs'>(key:
   const of = topicOf(key);
   const here = mergeRows(key, list.filter((x) => !x.term) as Terms[K], list.filter((x) => x.term && x.term === term) as Terms[K]);
   const known = new Set((here as unknown[]).map(of));
-  const others = list.filter((x) => x.term && x.term !== term && (of(x) === null || !known.has(of(x))));
+  // Of what there may be several (grants, other conditions, other papers) those of this start are all there are, once it has some.
+  const sort = (x: object) => ('kind' in x ? x.kind : 'type' in x ? x.type : '');
+  const own = new Set(list.filter((x) => x.term === term).map(sort));
+  const others = list.filter((x) => x.term && x.term !== term && (of(x) === null ? !own.has(sort(x)) : !known.has(of(x))));
   const last = others.map((x) => x.term!).sort().at(-1);
   return [...here, ...others.filter((x) => x.term === last).map((x) => (x.proof?.state === 'confirmed' ? { ...x, proof: { ...x.proof, state: 'outdated' } } : x))] as Terms[K];
 }

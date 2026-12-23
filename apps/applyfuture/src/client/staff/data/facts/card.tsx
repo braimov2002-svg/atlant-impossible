@@ -144,11 +144,11 @@ export function FactCard({ facts, quiet, mixed = true, tick, current, onFocus, o
     run();
   };
   const again = { label: t(x.row.said === false ? 'confirm_unsaid' : 'confirm_again'), icon: 'check' as const, run: confirm };
-  const say = silent && x.row.said !== false && { label: t('unsaid'), icon: 'question' as const, run: unsaid };
+  const say = silent && x.row.said !== false && trouble !== 'past' && { label: t('unsaid'), icon: 'question' as const, run: unsaid };
   const outdate = !draft && x.state !== 'outdated' && { label: t('outdate'), icon: 'calendar-x' as const, run: () => void desk.outdate(facts) };
   const erase = mayDrop && { label: t(old ? 'drop_change' : 'drop_fact'), icon: 'trash' as const, run: drop, bad: true };
   /** Beside "confirm" and "correct" a waiting row shows the third answer there is: the page does not say it, or it has no place here. */
-  const third = !open ? null : say || (draft ? erase : null);
+  const third = !open ? null : say || (draft || trouble === 'past' ? erase : null);
   const rest = [!open && again, third !== say && say, outdate, third !== erase && erase].filter((i) => !!i);
   return (
     <article
@@ -238,6 +238,7 @@ export function FactGroup({ ref, source, facts, only, onSource }: FromPage & { r
   const left = facts.filter((x) => isOpen(x) && !desk.isBusy(x));
   const ready = left.filter((x) => !desk.trouble(x));
   const chosen = ready.filter((x) => ticked.has(keyOf(x)));
+  const past = !source || isOpened(source) ? left.filter(desk.past) : [];
   const flip = (set: DataFact[], on: boolean) => setTicked((old) => new Set(on ? [...old, ...set.map(keyOf)] : [...old].filter((k) => !set.some((x) => keyOf(x) === k))));
   const first = sets[0] ? keyOf(sets[0][0]) : '';
   const here = sets.some((s) => keyOf(s[0]) === at) ? at : first;
@@ -302,6 +303,12 @@ export function FactGroup({ ref, source, facts, only, onSource }: FromPage & { r
         <div className={`da-foot ${chosen.length ? 'on' : ''}`}>
           <label className="tick"><input type="checkbox" checked={chosen.length === ready.length} onChange={(e) => flip(ready, e.target.checked)} /><span className="tick-body">{t('tick_all')}</span></label>
           <Btn size="s" icon="check" disabled={!chosen.length} onClick={() => (setTicked(new Set()), void desk.confirm(chosen))}>{chosen.length ? t('confirm_ticked', { n: chosen.length }) : t('confirm')}</Btn>
+        </div>
+      )}
+      {past.length > 1 && ready.length < 2 && (
+        <div className="da-foot">
+          <span className="small">{t('past_left')}</span>
+          <Btn size="s" kind="line" icon="trash" onClick={() => void desk.drop(past)}>{t('drop_past', { n: past.length })}</Btn>
         </div>
       )}
     </section>

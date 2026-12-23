@@ -40,6 +40,9 @@ describe('the answer to a report', () => {
     expect((await s.c('GET', '/notifications')).body.notifications.filter((n: { kind: string }) => n.kind === 'report')).toHaveLength(1);
     // Another answer is none: neither a correction nor the same once more.
     for (const [c, over] of [[staff.c, { answer: words }], [admin.c, { state: 'right', answer: 'No.' }]] as const) expect(await answers(report, c, over)).toEqual({ status: 409, body: { error: 'changed' } });
+    // Unless only the word that it has arrived was lost: then it is one's own.
+    expect(await answers(report, staff.c, { answer: words, tried: 3 })).toEqual(OK);
+    for (const [c, over] of [[staff.c, { answer: 'Another one', tried: 3 }], [admin.c, { answer: words, tried: 3 }]] as const) expect(await answers(report, c, over)).toEqual({ status: 409, body: { error: 'changed' } });
     expect(await heard(s.id)).toHaveLength(1);
     expect(await heard(other.id)).toEqual([]);
     expect(await one('SELECT state, answer, answered_by FROM reports WHERE id = ?', report)).toEqual({ state: 'fixed', answer: words, answered_by: staff.id });

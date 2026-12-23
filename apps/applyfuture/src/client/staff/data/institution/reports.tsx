@@ -76,11 +76,11 @@ function Answer({ report }: { report: DataReport }) {
   const { busy, error, run } = useAction();
   const body = useRef<HTMLFormElement>(null);
   const send = () =>
-    run(async () => {
+    run(async (since) => {
       flushSync(() => setTried(true));
       if (stopAtWrong(body.current!) || !state || !text.trim()) return;
       try {
-        await api('POST', `/data/reports/${report.id}`, { state, answer: text.trim() });
+        await api('POST', `/data/reports/${report.id}`, { state, answer: text.trim(), tried: since });
         toast(t(report.student ? 'i_answer_sent' : 'i_answer_kept'), { tone: 'ok' });
       } catch (e) {
         if (!(e instanceof ApiError && e.code === 'changed')) throw e;

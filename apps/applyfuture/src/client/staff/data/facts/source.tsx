@@ -9,7 +9,7 @@ import { useAction } from '../../../data';
 import { api, ApiError } from '../../../api';
 import { confirm as ask, Sheet, toast, useUnsaved } from '../../../ui/float';
 import { Btn, Choice, ErrorLine, Icon, Input, Select, stopAtWrong } from '../../../ui/kit';
-import { isOpened, useDesk, type NewSource } from './desk';
+import { isOpened, unlessGone, useDesk, type NewSource } from './desk';
 
 /** 'www.example.com/guide.pdf' → 'example.com' */
 export const hostOf = (url: string) => {
@@ -144,14 +144,14 @@ export function SourceSheet({ source, onClose }: { source?: DataSource; onClose:
   const used = source ? facts.filter((x) => x.source_id === source.id) : [];
   const held = used.filter((x) => x.state !== 'draft');
   const save = () =>
-    run(async () => {
+    run(async (tried) => {
       const page = state.check();
       if (!page) return void requestAnimationFrame(() => stopAtWrong(body.current!));
       try {
         if (source) {
-          await api('PATCH', `/data/sources/${source.id}`, { was: source, ...page, moved: held.length > 0 });
+          await api('PATCH', `/data/sources/${source.id}`, { was: source, ...page, moved: held.length > 0, tried });
           await renew();
-        } else await addSource(page);
+        } else await addSource(page, tried);
       } catch (e) {
         if (state.take(e)) return;
         // Somebody has corrected it meanwhile: the list behind this sheet shows how it is now.
@@ -164,7 +164,7 @@ export function SourceSheet({ source, onClose }: { source?: DataSource; onClose:
   const drop = async () => {
     if (!source || !(await ask({ title: t('drop_ask', { x: source.title }), yes: t('drop_fact'), danger: true }))) return;
     try {
-      await api('DELETE', `/data/sources/${source.id}`);
+      await api('DELETE', `/data/sources/${source.id}`).catch(unlessGone);
       await renew();
       onClose();
     } catch (e) {

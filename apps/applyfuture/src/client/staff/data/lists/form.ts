@@ -24,7 +24,8 @@ export function useForm<T extends object>(start: T, wrong: (value: T) => Partial
     bad: (k: keyof T) => (tried && bad[k]) || undefined,
     /** Asks first when something would be lost. */
     leave: (close: () => void) => void free().then((may) => may && close()),
-    send: (fn: () => Promise<void>) => {
+    /** `fn` is told what `run` tells it (client/data.ts). */
+    send: (fn: Parameters<typeof run>[0]) => {
       setTried(true);
       if (Object.values(bad).some(Boolean)) requestAnimationFrame(() => stopAtWrong(body.current!));
       else void run(fn);

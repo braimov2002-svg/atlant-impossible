@@ -104,13 +104,13 @@ export function FactForm({ editing }: { editing: Editing }) {
   const shown = new Set([...fieldsFor(table, full), ...scope, 'quote', 'note']);
   const elsewhere = tried ? wrong.filter((p) => !shown.has(p.split(':')[0])).map((p) => w.problem(table, p, full)) : [];
   const save = (confirm: boolean) =>
-    run(async () => {
+    run(async (since) => {
       flushSync(() => (setTried(true), setTold([])));
       if (stopAtWrong(body.current!) || problems.length || (ofProgram && !facts.length && !parents.length)) return;
-      const from = typing ? await addPage() : source;
+      const from = typing ? await addPage(since) : source;
       if (from === undefined) return;
       try {
-        await desk.save({ table, facts, parents, source_id: from, row, confirm });
+        await desk.save({ table, facts, parents, source_id: from, row, confirm, tried: since });
       } catch (e) {
         if (!(e instanceof Stopped)) throw e;
         if (!facts.length && ofProgram) setPrograms(e.parents as number[]);
@@ -155,11 +155,11 @@ export function FactForm({ editing }: { editing: Editing }) {
     if (e.target === body.current) void save(ready);
   };
   /** Answers the new page; nothing, where something in its fields is wrong. */
-  async function addPage() {
+  async function addPage(since?: number) {
     const page = fresh.check();
     if (!page) return void requestAnimationFrame(() => stopAtWrong(body.current!));
     try {
-      const id = await desk.addSource(page);
+      const id = await desk.addSource(page, since);
       setSource(id);
       fresh.reset();
       setAdding(false);

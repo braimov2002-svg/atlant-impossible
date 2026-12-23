@@ -11,7 +11,7 @@ import { adminOnly, staffOnly } from '../auth';
 import {
   activeStmt, blocksOf, changeRow, detail, FACTS, factOf, LATER, lift, LOOK, OLD, packs, parentOf, placesOf, queueStmt, RECOGNISED, renew, stopWhen, touch, unchanged, visaOf, wasStopped, whole, type FactDb,
 } from '../catalog';
-import { all, bad, badWith, body, first, idOf, later, link, longText, need, paramId, parse, stmt, text, type Ctx, type Env, type P } from '../db';
+import { all, bad, badWith, body, first, idOf, later, link, longText, need, paramId, parse, stmt, text, triedSince, type Ctx, type Env, type P } from '../db';
 import { draftFile, importDraft } from '../drafts';
 import { deliver, noticesFor, noticeStmt } from '../notices';
 import { pageOf } from './staff';
@@ -60,6 +60,9 @@ async function together(c: Ctx, list: D1PreparedStatement[], held = 'changed') {
     throw err;
   }
 }
+/** Sent once more because its answer was lost: the row that says just this already, where a refusal would speak of somebody else. */
+const isThere = async (c: Ctx, b: Raw, table: string, row: [string, P][]) =>
+  triedSince(b) === null ? null : first<{ id: number }>(c.env.DB, `SELECT * FROM ${table} WHERE ${row.map(([k]) => `${k} IS ?`).join(' AND ')}`, ...row.map(([, v]) => v));
 
 // --- the desk ----------------------------------------------------------------
 
@@ -167,6 +170,7 @@ app.post('/countries', adminOnly, async (c) => {
   const code = need(b.code, 'code', 2).toUpperCase();
   if (!CITIZENSHIPS.includes(code)) bad('invalid:code');
   const values = Object.fromEntries(pick({ wave: 9, state: 'soon', name_en: '', name_uz: '', name_ru: '', currency: '', zone: '', ...b }));
+  if (await isThere(c, b, 'countries', [['code', code], ...Object.entries(values)])) return c.json({ ok: true });
   if (await first(c.env.DB, 'SELECT 1 FROM countries WHERE code = ?', code)) bad('country_twice', 409);
   const keys = Object.keys(values);
   await together(c, [
@@ -202,8 +206,8 @@ app.patch('/countries/:code', adminOnly, async (c) => {
   const now = await first<CountryDb>(db, 'SELECT * FROM countries WHERE code = ?', code);
   if (!now) return bad('not_found', 404);
   const was = need(b.was, 'was', 30);
-  if (was !== now.updated_at) bad('changed', 409);
   const values = pick(b);
+  if (was !== now.updated_at) return (await isThere(c, b, 'countries', [['code', code], ...values])) ? c.json({ ok: true }) : bad('changed', 409);
   if (!values.length) return c.json({ ok: true });
   const listed = values.some(([k]) => k.startsWith('list_'));
   const turns = values.find(([k, v]) => k === 'state' && v !== now.state);
@@ -252,7 +256,10 @@ function placeRow(b: Raw, now?: Raw): [string, P][] {
   return Object.entries(row).map(([k, v]) => [k, v !== null && typeof v === 'object' ? JSON.stringify(v) : typeof v === 'boolean' ? Number(v) : v]);
 }
 app.post('/institutions', async (c) => {
-  const row = placeRow(await body(c));
+  const b = await body(c);
+  const row = placeRow(b);
+  const there = await isThere(c, b, 'institutions', row);
+  if (there) return c.json({ id: there.id });
   const country = row.find(([k]) => k === 'country')![1];
   if (!(await first(c.env.DB, 'SELECT 1 FROM countries WHERE code = ?', country))) bad('invalid:country');
   const [res] = await together(c, [
@@ -350,6 +357,8 @@ function sourceRow(b: Raw) {
   if (problems.length) badWith('invalid_fact', 400, { problems });
   return row as Record<string, P>;
 }
+/** What makes a page this one. */
+const cellsOf = (row: Record<string, P>) => (['url', 'title', 'kind', 'language'] as const).map((k): [string, P] => [k, row[k]]);
 app.post('/sources', async (c) => {
   const db = c.env.DB;
   const b = await body(c);
@@ -358,6 +367,8 @@ app.post('/sources', async (c) => {
     ? await first<{ id: number | null; country: string }>(db, 'SELECT id, country FROM institutions WHERE id = ?', idOf(b.institution))
     : await first<{ id: number | null; country: string }>(db, 'SELECT NULL AS id, code AS country FROM countries WHERE code = ?', codeOf(b.country));
   if (!at) return bad('not_found', 404);
+  const there = await isThere(c, b, 'sources', [['institution_id', at.id], ['country', at.country], ...cellsOf(row)]);
+  if (there) return c.json({ id: there.id });
   const [res] = await together(c, [
     stmt(db, `INSERT INTO sources (institution_id, country, url, title, kind, language, seen_at) VALUES (?, ?, ?, ?, ?, ?, ?)`, at.id, at.country, row.url, row.title, row.kind, row.language, tashkentToday()),
     ...logLines(c, [{ action: 'create', table: 'sources', institution: at.id, country: at.country, after: row }]),
@@ -370,8 +381,8 @@ app.patch('/sources/:id', async (c) => {
   const s = await needSource(c, paramId(c));
   const { was, moved, ...b } = await body(c);
   if (!was || typeof was !== 'object') bad('required:was');
-  if ((['url', 'title', 'kind', 'language'] as const).some((k) => ((was as Raw)[k] ?? null) !== s[k])) bad('changed', 409);
   const row = sourceRow({ ...s, ...b });
+  if ((['url', 'title', 'kind', 'language'] as const).some((k) => ((was as Raw)[k] ?? null) !== s[k])) return (await isThere(c, b, 'sources', [['id', s.id], ...cellsOf(row)])) ? c.json({ ok: true }) : bad('changed', 409);
   const other = row.url !== s.url || row.kind !== s.kind;
   // What was confirmed was compared with that very page: another page is another source. The same page at a new address stays one, and is compared again.
   const again = moved === true && row.kind === s.kind;
@@ -489,9 +500,14 @@ app.put('/facts/:table/:id', async (c) => {
   const b = await body(c);
   const now = await one(c, table, id);
   const was = need(b.was, 'was', 30);
-  if (was !== now.updated_at) bad('changed', 409);
   const row = factRow(table, b.row);
   const source = await sourceFor(c, b.source_id, now.place, now.land);
+  if (was !== now.updated_at) {
+    const cells = toColumns(table, row);
+    // The row itself, or the change that waits beside it.
+    const there = await isThere(c, b, table, [[now.state === 'draft' ? 'id' : 'replaces_id', id], ['source_id', source], ...columnsOf(table).map((k, n): [string, P] => [k, cells[n]])]);
+    return there ? c.json({ id: there.id }) : bad('changed', 409);
+  }
   const today = tashkentToday();
   const before = factOf(table, now, today).row;
   // Applications and links find a programme by its code.
@@ -662,7 +678,7 @@ app.post('/reports/:id', async (c) => {
     db, 'SELECT r.user_id, r.institution_id, r.state, i.country, i.slug, i.name FROM reports r JOIN institutions i ON i.id = r.institution_id WHERE r.id = ?', id,
   );
   if (!r) return bad('not_found', 404);
-  if (r.state !== 'open') bad('changed', 409);
+  if (r.state !== 'open') return (await isThere(c, b, 'reports', [['id', id], ['state', b.state as string], ['answer', answer], ['answered_by', c.get('user').id]])) ? c.json({ ok: true }) : bad('changed', 409);
   await together(c, [
     stopWhen(db, `(SELECT state FROM reports WHERE id = ?) IS NOT 'open'`, id),
     stmt(db, `UPDATE reports SET state = ?, answer = ?, answered_by = ?, answered_at = datetime('now') WHERE id = ?`, b.state as string, answer, c.get('user').id, id),

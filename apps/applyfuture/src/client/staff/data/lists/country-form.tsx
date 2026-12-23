@@ -62,9 +62,9 @@ export function CountrySheet({ all, country, code = '', onClose }: { /** Those t
     return { value: String(n), label: `${t('dl_wave', { n })}: ${names.length > 3 ? `${names.slice(0, 3).join(', ')}…` : names.length ? names.join(', ') : t('dl_wave_new')}` };
   });
   const save = () =>
-    send(async () => {
+    send(async (tried) => {
       const { code: chosen, wave, ...rest } = value;
-      const row = { ...rest, wave: Number(wave) };
+      const row = { ...rest, wave: Number(wave), tried };
       if (country) await api('PATCH', `/data/countries/${chosen}`, { was: country.updated_at, ...row });
       else await api('POST', '/data/countries', { code: chosen, ...row });
       await settle();

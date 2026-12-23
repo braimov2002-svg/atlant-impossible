@@ -4,7 +4,7 @@ import { noticeStmt } from '../src/server/notices';
 import { pulseSql } from '../src/server/routes/notifications';
 import { putSetting } from '../src/server/settings';
 import type { Message, Notice, Pulse } from '../src/shared/types';
-import { addUniversity, addUser, env, holding, many, one, person, startDb, stopDb } from './helpers';
+import { addUniversity, env, holding, many, one, person, startDb, stopDb } from './helpers';
 
 type Someone = Awaited<ReturnType<typeof person>>;
 let admin: Someone, keeper: Someone, manager: Someone, other: Someone;

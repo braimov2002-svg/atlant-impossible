@@ -1,6 +1,6 @@
 // One step of an application: what has to be written down with it, and what the student will be told.
 import { useEffect, useRef, useState } from 'react';
-import { tashkentToday } from '../../../shared/dates';
+import { serverNow, tashkentToday } from '../../../shared/dates';
 import { DOC_TYPES, type DocType } from '../../../shared/names';
 import { noticeText, ownParams } from '../../../shared/notify';
 import { canMove, needsWhy, senderOf } from '../../../shared/status';
@@ -28,7 +28,7 @@ function guess(a: AppDetail, to: Step): Form {
   const form = known(a);
   const today = tashkentToday();
   if (form.expected_on < today) form.expected_on = '';
-  if (form.interview_at && msOf(form.interview_at) < Date.now()) form.interview_at = '';
+  if (form.interview_at && msOf(form.interview_at) < +serverNow()) form.interview_at = '';
   return form;
 }
 

@@ -1,7 +1,7 @@
 // What our staff write down about an application, the same fields in every step and when correcting them.
 import { useId, useState } from 'react';
 import { flushSync } from 'react-dom';
-import { tashkentToday } from '../../../shared/dates';
+import { serverNow, tashkentToday } from '../../../shared/dates';
 import type { Country, Lang } from '../../../shared/names';
 import type { AppDetail, WorkChange } from '../../../shared/types';
 import { msOf } from '../../applications/when';
@@ -32,7 +32,7 @@ export function usePast() {
   const said = (over: boolean) => over && t('need_future');
   return (form: Form, first: Form): Bad => {
     const day = (k: 'expected_on' | 'offer_until') => said(!!form[k] && form[k] !== first[k] && form[k] < tashkentToday());
-    return { expected_on: day('expected_on'), offer_until: day('offer_until'), interview_at: said(!!form.interview_at && form.interview_at !== first.interview_at && msOf(form.interview_at) < Date.now()) };
+    return { expected_on: day('expected_on'), offer_until: day('offer_until'), interview_at: said(!!form.interview_at && form.interview_at !== first.interview_at && msOf(form.interview_at) < +serverNow()) };
   };
 }
 

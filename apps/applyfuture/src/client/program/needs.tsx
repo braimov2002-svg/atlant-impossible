@@ -10,8 +10,9 @@ import { program as words } from '../i18n/program';
 import { usePerson } from '../matches';
 import { Link } from '../router';
 import { askFor, named, useSay } from '../say';
-import { Checks, Origin } from '../ui/checks';
-import { ErrorLine, Fold, Icon, Section } from '../ui/kit';
+import { Checks, Origin, shownOf } from '../ui/checks';
+import { ErrorLine, Fold, Icon } from '../ui/kit';
+import { Part, useNarrow } from './part';
 
 /** They decide nothing by themselves, so the rules do not weigh them: they are told. */
 const TOLD = ['interview', 'contest', 'women'] as const;
@@ -34,8 +35,11 @@ export function Needs({ x, profile, blank, staff }: { x: Found; profile: Profile
     const { [seal]: _, ...rest } = profile.extra.conditions;
     void tell({ extra: { conditions: fits === undefined ? rest : { ...rest, [seal]: fits } } }).then(() => setError(null), setError);
   };
+  const list = shownOf(x);
+  const met = list.filter((c) => c.state === 'met').length;
   return (
-    <Section id="requirements" title={say.t('list')}>
+    // Of an intake that is not published yet nobody can say how many are met.
+    <Part id="requirements" title={say.t('list')} brief={blank || staff || before ? t('b_needs', { n: list.length }) : t('b_met', { n: list.length, met })}>
       <div className="stack g20">
         {before && x.intake && <p className="pg-hint">{t('before', { next: f.term(x.intake.term), term: f.term(before) })}</p>}
         <Checks j={x} u={u} unsure={profile.extra.unsure} blank={blank} staff={staff} onFit={staff ? undefined : onFit} />
@@ -57,7 +61,7 @@ export function Needs({ x, profile, blank, staff }: { x: Found; profile: Profile
           </p>
         )}
       </div>
-    </Section>
+    </Part>
   );
 }
 
@@ -73,6 +77,7 @@ export function visaRules(rules: VisaRule[], level: Program['level'], citizenshi
 export function Visa({ p, country, citizenship, rates }: { p: Program; country: CountryInfo; citizenship: Country; rates: Rates }) {
   const t = useT(words);
   const f = useFmt();
+  const narrow = useNarrow();
   const rules = visaRules(country.visa, p.level, citizenship);
   const free = p.routes.some((r) => r.kind === 'none') && rules.some((r) => r.kind === 'language');
   const usd = (r: VisaRule) => (r.amount && r.currency && r.currency !== 'USD' ? inUsd(r.amount, r.currency, rates) : null);
@@ -94,9 +99,8 @@ export function Visa({ p, country, citizenship, rates }: { p: Program; country: 
   };
   // Many of them are opened by a press: the money and the language come first.
   const first = rules.length > 7 ? 5 : rules.length;
-  return (
-    <section id="visa" className="panel pg-visa">
-      <h2 className="h2"><Icon name="airplane-tilt" size={26} />{t('visa')}</h2>
+  const body = (
+    <>
       <p>{t('visa_text', { country: f.country(country.code) })}</p>
       {free && <p><b>{t('visa_language')}</b></p>}
       {rules.length > 0 ? (
@@ -105,6 +109,8 @@ export function Visa({ p, country, citizenship, rates }: { p: Program; country: 
           {rules.length > first && <Fold title={t('visa_more', { n: rules.length - first })}><ul className="checks">{rules.slice(first).map(rule)}</ul></Fold>}
         </>
       ) : <p className="pg-hint">{t('visa_none')}</p>}
-    </section>
+    </>
   );
+  if (narrow) return <Part id="visa" title={t('j_visa')} brief={rules.length ? t('b_visa', { n: rules.length }) : t('undetermined')}><div className="pg-visa">{body}</div></Part>;
+  return <section id="visa" className="panel pg-visa"><h2 className="h2"><Icon name="airplane-tilt" size={26} />{t('visa')}</h2>{body}</section>;
 }

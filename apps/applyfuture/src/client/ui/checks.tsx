@@ -44,7 +44,9 @@ export interface ChecksProps {
   /** Takes what the person says of a condition in words; undefined: they take their answer back. */
   onFit?: (seal: string, fits: boolean | undefined) => void;
 }
-/** Every requirement, met or not. That the list is complete, and the institution recognised, is worth a line only where it is in doubt. */
+/** That the list is complete, and the institution recognised, is worth a line only where it is in doubt. */
+export const shownOf = (j: Judged) => j.checks.filter((c) => (c.key !== 'complete' && c.key !== 'accreditation') || c.state !== 'met');
+/** Every requirement, met or not. */
 export function Checks({ j, u, unsure, blank, staff, onFit }: ChecksProps) {
   const say = useSay();
   const { t } = say;
@@ -93,10 +95,9 @@ export function Checks({ j, u, unsure, blank, staff, onFit }: ChecksProps) {
       </li>
     );
   };
-  const shown = j.checks.filter((c) => (c.key !== 'complete' && c.key !== 'accreditation') || c.state !== 'met');
   return (
     <ul className="checks" aria-label={t('list')}>
-      {shown.map((c, i) => {
+      {shownOf(j).map((c, i) => {
         const ways = c.key === 'language' ? c.ways ?? [] : [];
         if (ways.length < 2) return point(c, i, say.need(c, j, u.country));
         // Several ways lead in: they stand together, the nearest first, each with its own page. Whoever has one needs no other.

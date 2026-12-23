@@ -35,6 +35,16 @@ export const program = dict({
   visa: ["Viza talablari: ularni davlat qo'yadi, universitet emas", 'Требования для визы: их ставит страна, а не университет', 'For the visa: asked by the country, not by the university'],
   j_visa: ['Viza', 'Виза', 'Visa'],
   sources: ['Manbalar', 'Источники', 'Sources'],
+  // on a phone: what is in a part that is still closed
+  b_needs: ['{n}\u00a0ta talab', '{n}\u00a0{n:требование|требования|требований}', '{n}\u00a0{n:requirement|requirements}'],
+  b_met: ['{n}\u00a0ta talabdan {met}\u00a0tasi bajarilgan', 'Выполнено {met}\u00a0из {n}', '{met}\u00a0of {n}\u00a0are met'],
+  b_papers: ['{n}\u00a0ta hujjat', '{n}\u00a0{n:документ|документа|документов}', '{n}\u00a0{n:document|documents}'],
+  b_grants: ['{n}\u00a0ta grant', '{n}\u00a0{n:грант|гранта|грантов}', '{n}\u00a0{n:grant|grants}'],
+  b_api: ['Shu yerdan yuborasiz', 'Отправляете здесь', 'You send it here'],
+  b_cabinet: ['Shu yerdan yuborasiz', 'Отправляете здесь', 'You send it here'],
+  b_portal: ["O'zingiz yuborasiz, biz yordam beramiz", 'Отправляете сами, мы помогаем', 'You send it yourself, we help'],
+  b_visa: ["Davlat so'raydi, universitet emas: {n}\u00a0ta qoida", 'Требует страна, а не университет: {n}\u00a0{n:правило|правила|правил}', 'Asked by the country, not by the university: {n}\u00a0{n:rule|rules}'],
+  b_sources: ["{n}\u00a0ta sahifa, eng eski ma'lumot {day}da tekshirilgan", '{n}\u00a0{n:страница|страницы|страниц}, самые старые данные проверены {day}', '{n}\u00a0{n:page|pages}, the oldest fact checked on {day}'],
 
   // the programme
   f_level: ['Daraja', 'Уровень', 'Level'],
@@ -80,7 +90,7 @@ export const program = dict({
   women_yes: ['Faqat ayollar qabul qilinadi', 'Принимают только женщин', 'Admits women only'],
   women: ['Kimlarni qabul qiladi', 'Кого принимают', 'Who is admitted'],
   before: [
-    "{next} qabuli talablari hali to'liq e'lon qilinmagan. «{term} qabuliniki» deb belgilanganlari o'zgarishi mumkin.",
+    "{next} qabuli talablari hali to'liq e'lon qilinmagan. «{term} qabuli» deb belgilanganlari o'zgarishi mumkin.",
     'Требования набора {next} опубликованы ещё не полностью. То, что отмечено «для набора {term}», может измениться.',
     'The requirements for {next} are not fully published yet. What is marked “for {term}” may change.',
   ],

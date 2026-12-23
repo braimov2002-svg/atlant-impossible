@@ -160,6 +160,13 @@ function tools(size, trouble) {
         await page.waitForTimeout(150);
         if (await page.getByText(text).filter({ visible: true }).count()) throw new Error(`"${text}" should not be there`);
       },
+      /** On a phone the parts of a programme's page are lines that open by a press: opens these, or all of them. */
+      unfold: async (...ids) => {
+        await page.locator('#sources').waitFor();
+        for (const line of await page.locator('details.pg-fold:not([open])').all().then((all) => Promise.all(all.map((d) => d.getAttribute('id'))))) {
+          if (!ids.length || ids.includes(line)) await page.locator(`#${line} > summary`).click();
+        }
+      },
       at: (path) => page.waitForURL((u) => (path instanceof RegExp ? path.test(u.pathname + u.search) : u.pathname === path)),
     };
     people.push(p);

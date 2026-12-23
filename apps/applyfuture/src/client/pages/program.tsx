@@ -14,6 +14,7 @@ import { How } from '../program/how';
 import { Jump } from '../program/jump';
 import { Needs, Visa } from '../program/needs';
 import { Papers } from '../program/papers';
+import { useNarrow } from '../program/part';
 import { useMine, usePlace, type Here, type Mine } from '../program/place';
 import { Report } from '../program/report';
 import { Btn, Empty, Page, Show } from '../ui/kit';
@@ -50,6 +51,7 @@ function One({ x, here: { catalog, place, profile, told }, mine }: { x: Found; h
   const t = useT(words);
   const say = useSay();
   const start = useStart(x, catalog!);
+  const narrow = useNarrow();
   const { university: u, program: p } = x;
   const country = catalog!.countries.find((c) => c.code === u.country)!;
   const today = todayIn(country.zone);
@@ -63,11 +65,13 @@ function One({ x, here: { catalog, place, profile, told }, mine }: { x: Found; h
       <Identity u={u} link />
       <div className="pg-frame">
         <Answer {...answer} />
-        <div className="pg-main">
-          <Jump parts={[
-            { id: 'requirements', label: t('j_needs') }, { id: 'papers', label: t('j_papers') }, { id: 'costs', label: t('costs') }, { id: 'dates', label: t('j_dates') },
-            { id: 'how', label: t('j_how') }, { id: 'visa', label: t('j_visa') }, { id: 'sources', label: t('sources') },
-          ]} />
+        <div className={narrow ? 'pg-main folded' : 'pg-main'}>
+          {!narrow && (
+            <Jump parts={[
+              { id: 'requirements', label: t('j_needs') }, { id: 'papers', label: t('j_papers') }, { id: 'costs', label: t('costs') }, { id: 'dates', label: t('j_dates') },
+              { id: 'how', label: t('j_how') }, { id: 'visa', label: t('j_visa') }, { id: 'sources', label: t('sources') },
+            ]} />
+          )}
           <About u={u} p={p} today={today} />
           <Needs x={x} profile={profile} blank={blank} staff={staff} />
           <Papers x={x} profile={profile} docs={mine.docs} today={today} />

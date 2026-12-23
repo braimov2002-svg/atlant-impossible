@@ -140,7 +140,7 @@ export default {
     await found.locator('.fr-title').click();
     await v.at(`/u/${file.slug}/bachelor-hospitality`);
     await v.ready();
-    const page = async (who) => flat(await who.page.locator('main').innerText());
+    const page = async (who) => (await who.unfold(), flat(await who.page.locator('main').innerText()));
     t.check(/3,200,000/.test(await page(v)) && !/3,100,000/.test(await page(v)), 'the corrected price is not the one that is read');
 
     // The page says another price now: what is confirmed stays until somebody has compared the new one.
@@ -296,6 +296,7 @@ export default {
     t.check(letters.join() === '1,0', `the letter belongs to ${letters}`);
     await p.press('See the programme as students do');
     await p.at(`/u/${file.slug}/bachelor-hospitality`);
+    await p.unfold('papers');
     await p.sees('Recommendation letter');
     await a.api('DELETE', `/data/institutions/${id}`);
   },

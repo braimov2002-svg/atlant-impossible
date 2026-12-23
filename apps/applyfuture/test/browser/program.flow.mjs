@@ -20,7 +20,10 @@ const alter = (p, change, slug = 'demo-hangang') =>
 const programOf = (u, path) => u.programs.find((x) => x.code === path.split('/').at(-1));
 
 /** What stands in one part of the page. */
-const part = (p, id) => p.page.locator(`#${id}`).innerText();
+const part = async (p, id) => {
+  await p.unfold(id);
+  return p.page.locator(`#${id}`).innerText();
+};
 const has = async (t, p, id, ...words) => {
   const text = (await part(p, id)).replace(/\u00a0/g, ' ');
   for (const w of words) t.check(w instanceof RegExp ? w.test(text) : text.includes(w), `"${w}" is not in ${id}: ${text.slice(0, 600)}`);
@@ -47,7 +50,7 @@ export default {
     await has(t, g, 'costs', /KRW a semester/, /≈ \$[\d,]+ a year/, 'Application fee', 'Not determined yet:', 'Grants');
     await has(t, g, 'dates', `Studies from ${monthOf(movedTerm('2027-03'))}`, 'Applications close', `Studies from ${monthOf(movedTerm('2027-09'))}`, 'Not published yet');
     await has(t, g, 'how', 'You send it yourself', 'External portal', "An online form on the university's site");
-    await has(t, g, 'visa', 'asked by the country, not by the university', 'Proof of language', '20,000,000 KRW');
+    await has(t, g, 'visa', /asked by the country, not by the university/i, 'Proof of language', '20,000,000 KRW');
     await has(t, g, 'sources', /oldest fact on this page was checked on/, 'Admission guide');
 
     await g.press('Answer the questions');
@@ -326,6 +329,7 @@ export default {
     await s.page.reload();
     await s.ready();
     t.check((await letter(s)) === 'A', `after a reload the verdict is ${await letter(s)}`);
+    await s.unfold('requirements');
     await say(HOME, 'Change the answer');
     await say(HOME, 'No');
     await s.sees('Does not suit, by the answer given');
@@ -344,12 +348,14 @@ export default {
       p.needs = [...p.needs, { kind: 'ordinary', value: {}, proof: p.checked }];
     });
     await s.open(ENGLISH);
+    await s.unfold('requirements');
     await s.sees(RULE);
     t.check((await letter(s)) === 'A', `after a school like others the verdict is ${await letter(s)}`);
 
     await finished('extern');
     await s.page.reload();
     await s.ready();
+    await s.unfold('requirements');
     await s.sees('As an extern, at home or online');
     await s.sees(/whether it makes exceptions/);
     t.check(!['A', 'B'].includes(await letter(s)), `after an exam for externs the verdict is ${await letter(s)}`);
@@ -377,6 +383,7 @@ export default {
     t.check((await letter(s)) === 'C', `nothing of the next intake is published, and the verdict is ${await letter(s)}`);
     await s.sees(`all requirements of ${name(LAST)} are met`);
     await s.sees('the days and requirements of the next intake (not published yet)');
+    await s.unfold('requirements');
     await s.sees(`The requirements for ${name(NEXT)} are not fully published yet. What is marked “for ${name(LAST)}” may change.`);
     const steps = await s.page.locator('.pg-answer .todo > li').allInnerTexts();
     t.check(steps.length === 1 && steps[0].includes('Wait for the next intake'), `there is more to do than to wait: ${steps.join(' | ')}`);
@@ -563,7 +570,58 @@ export default {
     }
   },
 
+  'on a phone each part says in one line what is in it, opens by a press and stays open in the next programme': async (t) => {
+    if (!t.phone) return;
+    const g = await t.guest('en');
+    await g.open(ENGLISH);
+    await g.sees('Is this programme for you?');
+    const line = (id) => g.page.locator(`#${id} > summary`);
+    const says = async (id, ...words) => {
+      const text = (await line(id).innerText()).replace(/\u00a0/g, ' ');
+      for (const w of words) t.check(w instanceof RegExp ? w.test(text) : text.includes(w), `the line of ${id} says: ${text}`);
+    };
+    const open = () => g.page.locator('details.pg-fold[open]').evaluateAll((all) => all.map((d) => d.id).join());
+    await says('programme', "Bachelor's, English, 4 years");
+    await says('requirements', /\d+ requirements/);
+    await says('papers', /\d+ documents/);
+    await says('costs', /≈ \$[\d,]+ a year$/);
+    await says('dates', /Open until \d+/);
+    await says('how', 'You send it yourself');
+    await says('visa', 'Asked by the country, not by the university', /\d+ rules/);
+    await says('sources', /\d+ pages?, the oldest fact checked on/);
+    t.check((await open()) === '', `open by themselves: ${await open()}`);
+    // The whole of the page is seen in a few looks, and a mistake can be told without opening anything.
+    const looks = await g.page.evaluate(() => document.documentElement.scrollHeight / innerHeight);
+    t.check(looks < 3, `the closed page is ${looks.toFixed(1)} screens long`);
+    await g.page.getByRole('button', { name: 'Something is wrong here' }).waitFor();
+
+    await line('papers').click();
+    await g.sees('School leaving certificate');
+    // Far down in it the line is still there, below the head of the page, and closes it from where one is.
+    await g.page.locator('#papers li').last().scrollIntoViewIfNeeded();
+    const at = async (id) => g.page.evaluate((x) => {
+      const box = document.querySelector(`#${x} > summary`).getBoundingClientRect();
+      return { y: box.y, seen: !!document.elementFromPoint(box.x + 30, box.y + box.height / 2)?.closest(`#${x} > summary`) };
+    }, id);
+    t.check((await at('papers')).seen, `the line of the open part is gone: ${JSON.stringify(await at('papers'))}`);
+    await line('papers').click();
+    await t.until(async () => (await open()) === '', 'the part closes');
+    t.check((await at('papers')).seen, `closed, its line is out of sight: ${JSON.stringify(await at('papers'))}`);
+
+    // Whoever compares prices finds them open in the next one.
+    await line('costs').press('Enter');
+    await g.sees('Application fee');
+    await g.page.locator('.pg').getByRole('link', { name: /Hangang/ }).first().click();
+    await g.at(PLACE);
+    await g.press(/Bachelor's in Korean/);
+    await g.at(KOREAN);
+    await g.sees('Application fee');
+    t.check((await open()) === 'costs', `open in the next programme: ${await open()}`);
+    await says('costs', /≈ \$[\d,]+( – [\d,]+)? a year, 1 grant$/);
+  },
+
   'a long page: one press leads to a part of it, and back leaves the page': async (t) => {
+    if (t.phone) return; // there its parts are lines that open
     const g = await t.guest('en');
     await g.open(PLACE);
     await g.press(/Bachelor's in English/);
@@ -580,7 +638,6 @@ export default {
         return { y: head.y, seen: !!top?.closest(`#${x}`) };
       }, id);
       t.check(at.seen && at.y < 400, `${name}: the heading is at ${Math.round(at.y)}, ${at.seen ? 'seen' : 'covered'}`);
-      if (t.phone) await g.page.evaluate(() => document.querySelector('.pg-jump').scrollIntoView({ block: 'center' }));
     }
     t.check(new URL(g.page.url()).hash === '', 'the address must not change');
     await g.page.goBack();

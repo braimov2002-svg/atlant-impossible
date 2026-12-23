@@ -5,8 +5,9 @@ import { useT } from '../context';
 import { program as words } from '../i18n/program';
 import { useSay } from '../say';
 import type { IconName } from '../ui/icons';
-import { Btn, Facts, Icon, Section } from '../ui/kit';
+import { Btn, Facts, Icon } from '../ui/kit';
 import { Out } from './facts';
+import { Part } from './part';
 
 export function How({ u, p }: { u: University; p: Program }) {
   const t = useT(words);
@@ -15,7 +16,7 @@ export function How({ u, p }: { u: University; p: Program }) {
   const fee = applicationFee(p);
   const partner = u.submit !== 'portal';
   return (
-    <Section id="how" title={t('how')}>
+    <Part id="how" title={t('how')} brief={t(`b_${u.submit}`)}>
       <div className="stack g20">
         <div className="stack g8">
           <h3 className="h3">{t(`s_${u.submit}`)}</h3>
@@ -44,7 +45,7 @@ export function How({ u, p }: { u: University; p: Program }) {
           <Btn kind="line" size="s" icon="arrow-up-right" href={official}>{t('open_official')}</Btn>
         </div>
       </div>
-    </Section>
+    </Part>
   );
 }
 const Side = ({ title, does }: { title: string; does: [IconName, string][] }) => (

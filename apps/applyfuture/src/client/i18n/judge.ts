@@ -69,7 +69,7 @@ export const judge = dict({
   checked: ['{day}da tekshirilgan', 'проверено {day}', 'checked on {day}'],
   old: ["{day}da tekshirilgan, eskirgan bo'lishi mumkin", 'проверено {day}, могло устареть', 'checked on {day}, may be out of date'],
   old_term: ["{term} qabuli uchun edi, yangisi hali e'lon qilinmagan", 'относится к набору {term}, нового ещё нет', 'was for {term}, nothing newer is published'],
-  other_term: ['{term} qabuliniki, {day}da tekshirilgan', 'для набора {term}, проверено {day}', 'for {term}, checked on {day}'],
+  other_term: ['{term} qabuli, {day}da tekshirilgan', 'для набора {term}, проверено {day}', 'for {term}, checked on {day}'],
   unsaid: ["Aniqlanmagan: rasmiy sahifada yozilmagan ({day}da qaraldi)", 'Не определено: на официальной странице этого нет (смотрели {day})', 'Not determined: the official page does not say (looked on {day})'],
   unchecked: ['Aniqlanmagan: rasmiy sahifa bilan hali solishtirmadik', 'Не определено: мы ещё не сверили это с официальной страницей', 'Not determined: we have not compared this with the official page yet'],
 

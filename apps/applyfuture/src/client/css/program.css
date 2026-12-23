@@ -47,6 +47,23 @@
 @media (hover: hover) { .pg-jump a:hover { background: var(--tint-2); } }
 .pg-main > section > .section-head > h2:focus, .pg-visa > h2:focus { outline: none; }
 
+/* --- on a phone: every part a line that opens ------------------------------ */
+.pg-main.folded { gap: 0; }
+.pg-fold { border-top: 1px solid var(--line); }
+.pg-fold:last-of-type { border-bottom: 1px solid var(--line); }
+/* While one reads in it, its line stays in sight: a press closes it from anywhere. */
+.pg-fold > summary { position: sticky; z-index: 5; top: var(--top); display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 68px; margin-inline: calc(var(--gap) * -1); padding: 12px var(--gap); background: var(--paper); line-height: 1.35; cursor: pointer; list-style: none; }
+.pg-fold > summary::-webkit-details-marker { display: none; }
+.pg-fold > summary > .icon { flex: none; color: var(--muted); transition: rotate 0.15s; }
+.pg-fold[open] > summary > .icon { rotate: 180deg; }
+.pg-fold[open] > summary { border-bottom: 1px solid var(--line); }
+.pg-fold-line { display: grid; gap: 2px; min-width: 0; }
+.pg-fold-line > .muted { font-size: 0.9375rem; }
+.pg-fold-body { padding: 18px 0 32px; }
+.folded > .pg-report { margin-top: 24px; }
+/* Prices have words of explanation: they need the whole width. */
+.pg-fold[id='costs'] .facts > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+
 /* --- the facts ------------------------------------------------------------- */
 .pg-main .checks:not(.inner) { margin-top: 4px; }
 .pg-value { display: grid; gap: 3px; justify-items: start; }

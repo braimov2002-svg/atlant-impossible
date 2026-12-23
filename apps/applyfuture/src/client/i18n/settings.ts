@@ -26,7 +26,7 @@ export const settings = dict({
   google_sub: ['Shu hisob orqali ham kirasiz', 'Через этот аккаунт тоже можно войти', 'You can also sign in with this account'],
 
   // where notifications come
-  tell_student: ['Muddatlar, arizangiz holati va universitet xatlari haqida xabar beramiz.', 'Сообщаем о сроках, статусе заявки и письмах университетов.', 'We tell you about deadlines, your applications and letters from universities.'],
+  tell_student: ['Muddatlar va arizangiz holati haqida xabar beramiz.', 'Сообщаем о сроках и статусе заявки.', 'We tell you about deadlines and your applications.'],
   tell_staff: ['Yangi arizalar, xatlar va muddatlar haqida xabar beramiz.', 'Сообщаем о новых заявках, письмах и сроках.', 'We tell you about new applications, letters and deadlines.'],
   in_app: ["Ular ilovaning o'zida, qo'ng'iroqcha belgisi ostida turadi.", 'Они собираются в самом приложении, под значком колокольчика.', 'They are kept in the app itself, under the bell.'],
   in_app_open: ["Bildirishnomalarni ko'rish", 'Открыть уведомления', 'See the notifications'],

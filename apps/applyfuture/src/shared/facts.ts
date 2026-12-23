@@ -4,7 +4,7 @@
 import { FEE_KINDS, FEE_PER, INSTITUTION_TYPES, METHODS, ROUTE_KINDS, SOURCE_KINDS, SUBMITS, VISA_KINDS, type RequirementKind, type RouteKind } from './catalog.ts';
 import { addDays, isDay, tashkentToday } from './dates.ts';
 import { CITIZENSHIPS, CURRENCIES, DOC_TYPES, FIELDS, isCountry, LEVELS, SECTIONS, TEACH_LANGS, TESTS, type Section, type TestKey, type Text3 } from './names.ts';
-import { SCALES, type Scale } from './profile.ts';
+import { SCALES, UNSEEN, type Scale } from './profile.ts';
 
 /**
  * text – one line; long – several; words – a list of lines; text3 – in three languages, English at least;
@@ -147,8 +147,8 @@ export const columnsOf = (table: FactTable): string[] => [
 export type Raw = Record<string, unknown>;
 export type Value = string | number | boolean | string[] | Text3 | Record<string, number> | null;
 export type FactRow = Record<string, Value>;
-/** What nobody can have typed: control characters, half of an emoji. */
-const STRAY = /[\ud800-\udfff\0-\x08\x0e-\x1f\x7f]/gu;
+/** What nobody can have typed: half of an emoji, and signs nobody sees. They come along from a page, and the name is not found any more. */
+const STRAY = new RegExp(`[\\ud800-\\udfff]|${UNSEEN.source}`, 'gu');
 /** At most so many signs, not ending inside an emoji or in a gap: cleaned once more it is the same. */
 const cut = (s: string, max: number) => s.trim().slice(0, max).replace(/[\ud800-\udbff]$/, '').trim();
 const line = (v: unknown, max: number) => cut((typeof v === 'string' || typeof v === 'number' ? String(v) : '').replace(STRAY, '').replace(/\s+/g, ' '), max);

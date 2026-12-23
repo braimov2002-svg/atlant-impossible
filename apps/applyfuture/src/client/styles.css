@@ -427,7 +427,7 @@ dialog.sheet > .toasts { top: calc(12px + env(safe-area-inset-top)); bottom: aut
   .page-head.long:not(.low) > h1 { margin-block: 0; -webkit-line-clamp: none; }
   .page-head.low { margin-bottom: calc(var(--whole) - var(--head) - env(safe-area-inset-top)); }
 }
-@media (min-width: 22.01em) and (max-width: 599px) { .page-head.long > h1 { font-size: 1.0625rem; line-height: 1.25; letter-spacing: -0.012em; } }
+@media (max-width: 599px) { .page-head.long > h1 { font-size: min(1.0625rem, 7.5vw); line-height: 1.25; letter-spacing: -0.012em; } }
 .page-lead { color: var(--muted); max-width: 62ch; }
 .page-body { display: grid; gap: 28px; grid-template-columns: minmax(0, 1fr); padding-top: 10px; }
 .with-aside { display: grid; gap: 28px; grid-template-columns: minmax(0, 1fr); align-items: start; }

@@ -135,7 +135,7 @@
   .rs-chips { flex-wrap: nowrap; margin-inline: calc(var(--gap) * -1); padding: 4px var(--gap); overflow-x: auto; overscroll-behavior-x: contain; scroll-padding-inline: var(--gap); scrollbar-width: none; }
   .rs-chips > li { flex: none; }
   .rs-chip { white-space: nowrap; }
-  .rs-active > .split { --g: 0px; margin-block: -8px; }
+  .rs-active > .split { --g: 0px; z-index: 1; margin-block: -8px -4px; } /* a finger finds the whole button */
   .rs-active > .split .btn { padding-left: 5px; }
   .rs-body { gap: 14px; }
 }

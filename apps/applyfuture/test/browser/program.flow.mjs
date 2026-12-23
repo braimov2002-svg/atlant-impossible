@@ -322,8 +322,7 @@ export default {
     t.check((await letter(s)) === 'A', `both suit, and the verdict is ${await letter(s)}`);
 
     // It is kept with the account, and may be taken back.
-    await s.page.waitForLoadState('networkidle');
-    t.check(Object.values((await s.api('GET', '/profile')).profile.extra.conditions).join() === 'true,true', 'the answers should be on the server');
+    await t.until(async () => Object.values((await s.api('GET', '/profile')).profile.extra.conditions).join() === 'true,true', 'the answers should be on the server');
     await s.page.reload();
     await s.ready();
     t.check((await letter(s)) === 'A', `after a reload the verdict is ${await letter(s)}`);

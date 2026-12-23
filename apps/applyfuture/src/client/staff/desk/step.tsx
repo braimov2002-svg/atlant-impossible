@@ -100,6 +100,7 @@ export function StepSheet({ a, who, to, letter, onClose }: { a: AppDetail; who: 
     });
   };
 
+  const clock = useTheirClock()(a, form.interview_at);
   // Something more can still be asked for.
   if (moved && a.status === to && !isFix) {
     return <Sheet title={t(`t_${to}`)} onClose={onClose} foot={<Btn onClick={onClose}>{t('close')}</Btn>}><Banner tone="ok" title={t('done_already')}>{t('done_already_text', { status: f.status(to) })}</Banner></Sheet>;
@@ -108,7 +109,6 @@ export function StepSheet({ a, who, to, letter, onClose }: { a: AppDetail; who: 
   /** Checked, and theirs to submit. */
   const handed = to === 'preparing' && senderOf(a.university.submit) === 'student' && !theirs;
   const about = !right ? t(to === a.status ? 's_fix_more' : handed ? 'n_right_own' : `s_${to}`) : to === 'preparing' ? t('own_back') : isFix ? t('own_fix') : to === 'interview' && t('s_interview');
-  const clock = useTheirClock()(a, form.interview_at);
   /** The day the university's page names for its answers. */
   const result = a.full_program.intakes.find((i) => i.term === a.term)?.result;
   // The day the student is told as well: until when to answer, or when the university will.

@@ -34,6 +34,9 @@ export function fail(status: number, data: Record<string, any>, path: string): n
   throw new ApiError(code, status, data);
 }
 
+/** Longer than any answer takes: a line that is dead without saying so must not leave a button turning for ever. */
+const PATIENCE = 60_000;
+
 /** Calls /api. Throws ApiError with the server's code; 'network' when there is no answer. */
 export async function api<T = any>(method: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE', path: string, body?: unknown): Promise<T> {
   let res: Response;
@@ -46,6 +49,7 @@ export async function api<T = any>(method: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'D
       credentials: 'same-origin',
       // The browser may keep the list of universities, but asks each time whether it is still right.
       cache: 'no-cache',
+      signal: AbortSignal.timeout?.(PATIENCE), // older phones have none
     });
   } catch {
     throw new ApiError('network', 0);

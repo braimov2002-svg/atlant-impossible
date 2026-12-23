@@ -212,11 +212,14 @@ export function App() {
       desktop?.badge(p.notices + p.messages);
       if (stamp.current && stamp.current !== p.stamp) outdate();
       stamp.current = p.stamp;
+      setOnline(true);
       mend(); // the server answers again: no phone says so when it was only out of reach
-    } catch {
-      // Offline or signed out: the pages say so themselves.
+    } catch (e) {
+      // A phone calls itself online as soon as there is a wifi, whether anything comes through it or not. Signed out: the pages say so.
+      if (offline(e)) setOnline(false);
     }
   }, [uid, leave, reload]);
+  useEffect(() => (uid !== null && !online ? keepAsking(ask) : undefined), [uid, online, ask]);
   useEffect(() => {
     if (uid !== null && student) moveGuest().catch(() => {}); // kept on the device, tried again next time
   }, [uid, student]);

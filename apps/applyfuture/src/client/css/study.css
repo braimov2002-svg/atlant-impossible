@@ -123,7 +123,9 @@
 .rs-order > .btn { padding-inline: 16px; }
 /* On a phone the order needs the room more than the button its picture. */
 @container (max-width: 400px) { .rs-order > .btn > .icon { display: none; } }
-@container (max-width: 17.5em) { .rs-order { grid-template-columns: minmax(0, 1fr); } }
+/* The name of the order is read whole on a phone of 360 px too; on a smaller one it has the line for itself. */
+@container (max-width: 21em) { .rs-order { gap: 8px; } .rs-order > .btn { padding-inline: 12px; } .rs-order select.input { padding-inline: 12px 34px; } }
+@container (max-width: 20em) { .rs-order { grid-template-columns: minmax(0, 1fr); } }
 @container (min-width: 540px) {
   .rs-line { grid-template-columns: minmax(0, 1fr) auto; }
   .rs-order { grid-template-columns: 236px auto; }

@@ -31,8 +31,8 @@
 .pg-next > .pg-quiet { margin-top: 4px; padding-top: 16px; border-top: 1px solid var(--line); }
 .pg-own { display: grid; gap: 8px; justify-items: start; margin-top: 6px; }
 .pg-under { display: grid; gap: 6px; justify-items: start; padding-inline: 2px; }
-.pg-under > .link { position: relative; }
-.pg-under > .link::after { content: ''; position: absolute; inset: -12px -6px; }
+.pg-under > .link, .pg-mine > p > .link { position: relative; }
+:is(.pg-under > .link, .pg-mine > p > .link)::after { content: ''; position: absolute; inset: -12px -6px; }
 
 /* It takes the place that .page leaves free below: at the end of the page it still stands on the menu. */
 .pg-dock { position: sticky; z-index: 10; bottom: calc(var(--bar) + env(safe-area-inset-bottom)); display: grid; margin: 4px calc(var(--gap) * -1) -40px; padding: 10px var(--gap) 12px; border-top: 1px solid var(--line); background: var(--paper); }

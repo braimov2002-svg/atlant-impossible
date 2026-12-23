@@ -67,6 +67,14 @@ function stumbles({ touch, letters }) {
       if (a.n !== b.n && a.at === b.at && wide > 2 && high > Math.min(a.r.height, b.r.height) * 0.35) say(`lies on "${flat(b.n.data).slice(0, 20)}"`, a.e, a.n.data);
     }
   });
+  // A number, and what was chosen from a list, are seen whole in their field.
+  const pen = document.createElement('canvas').getContext('2d');
+  for (const e of all(letters ? 'input[inputmode]' : 'input[inputmode], select')) {
+    const s = style(e);
+    const text = e.selectedOptions ? e.selectedOptions[0]?.text ?? '' : e.value;
+    pen.font = `${s.fontWeight} ${s.fontSize} ${s.fontFamily}`;
+    if (pen.measureText(text).width > e.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight) + 1) say('does not fit its field', e, text);
+  }
   if (letters) return [...out];
 
   // --- what is read out
@@ -255,6 +263,11 @@ export default {
   },
   'somebody new: every page can be read, heard and pressed': long(async (t) => every(t, await t.guest('ru'), 'guest')),
   'a student: every page can be read, heard and pressed': long(async (t) => every(t, await t.student({ profile: true }), 'student')),
+  'a student with an application: so can the pages that speak of it': async (t) => {
+    const s = await t.student({ profile: true });
+    const { slug, program_code } = await t.application(s);
+    await through(t, s, [`/u/${slug}/${program_code}`, '/study', '/docs', '/docs?tab=mine'], () => look(t, s));
+  },
   'our staff: every page can be read, heard and pressed': long(async (t) => every(t, await t.member('staff', 'en'), 'staff')),
   'what opens on top of a page takes the focus, gives it back, and can be read, heard and pressed': long(async (t) => {
     await sheets(t, await t.guest('en'), 'guest');

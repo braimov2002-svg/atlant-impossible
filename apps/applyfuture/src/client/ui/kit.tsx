@@ -409,7 +409,7 @@ export function Switch({ checked, onChange, label, hint, disabled }: { checked: 
 /** The heading that has just gone had the focus: a page that has loaded takes the place of itself loading. */
 let handed = false;
 /** For the heading of a page: whoever listens or uses the keys and has waited for the page goes on from here (see app.tsx). */
-export function useArrival() {
+export function useHeading() {
   const head = useRef<HTMLHeadingElement>(null);
   useLayoutEffect(() => {
     if (document.activeElement?.matches(handed ? 'body, #main' : '#main')) head.current!.focus({ preventScroll: true });
@@ -438,7 +438,7 @@ export function Page({ title, tab, back, actions, lead, width, aside, children }
 }) {
   const t = useT(common);
   const app = useApp();
-  const head = useArrival();
+  const head = useHeading();
   useEffect(() => {
     if (typeof title === 'string') document.title = `${tab ?? title} — ApplyFuture`;
   }, [title, tab]);

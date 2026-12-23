@@ -20,13 +20,13 @@ import { Link } from '../router';
 import { useSay } from '../say';
 import { FoundList, FoundRow, programPath } from '../study/row';
 import { GroupLetter, Origin } from '../ui/checks';
-import { Banner, Btn, ErrorLine, Estimate, Flag, Fold, Icon, Skeleton, Tag, useArrival, useCalm } from '../ui/kit';
+import { Banner, Btn, ErrorLine, Estimate, Flag, Fold, Icon, Skeleton, Tag, useHeading, useCalm } from '../ui/kit';
 import { Steps } from '../ui/line';
 
 export default function Landing() {
   const { online } = useApp();
   const t = useT(landing);
-  const head = useArrival();
+  const head = useHeading();
   const { profile, told, tell } = usePerson();
   // A pressed answer shows at once, the count follows it.
   const later = useDeferredValue(profile);

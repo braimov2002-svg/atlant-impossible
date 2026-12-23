@@ -310,7 +310,7 @@ export function App() {
   const before = useRef(path);
   useEffect(() => {
     if (before.current !== path && document.activeElement?.matches('body, .side *, .public-head *, .public-foot *')) {
-      // A page that is still on its way takes the focus from there (useArrival).
+      // A page that is still on its way takes the focus from there (useHeading).
       document.querySelector<HTMLElement>('#main h1[tabindex], #main:not(:has(h1[tabindex]))')?.focus({ preventScroll: true });
     }
     before.current = path;

@@ -82,4 +82,12 @@ jobs:
           }
           process.exit(0);
           JS
-          node diag.mjs ${{ matrix.browser }}
+          if [ ${{ matrix.browser }} = webkit ]; then
+            # The same stops while the machine is as busy as in the walks.
+            node apps/applyfuture/test/browser/run.mjs --web 5174 --browser webkit --size desktop --only study,data,people,journey --jobs 3 > load.log 2>&1 &
+            sleep 5; node diag.mjs webkit; tail -5 load.log
+          else
+            sed -i 's|^    await p.open(path);$|    console.log(`   ${path} after ${((Date.now() - (globalThis.t0 ??= Date.now())) / 1000).toFixed(1)} s`); await p.open(path);|; s|^          if (!at) out++;$|          if (!at) (out++, console.log(`      out of it at ${n}`));|' apps/applyfuture/test/browser/everyone.flow.mjs
+            git diff --stat
+            node apps/applyfuture/test/browser/run.mjs --web 5174 --browser firefox --size desktop --only everyone --flow "keys alone"
+          fi

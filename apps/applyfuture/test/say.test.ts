@@ -147,7 +147,7 @@ describe('what the screens say', () => {
       expect(say.acts(BEFORE.open, university())[0].text).toBe('Find out whether the requirements of the September 2026 intake still hold.');
     });
     it('a fact of this intake that is merely old is called old, and not «not determined»', () => {
-      expect(say.lacks(BEFORE.stale)).toEqual(['proof of language (out of date)']);
+      expect(say.lacks(BEFORE.stale)).toEqual(['proof of language (outdated)']);
       expect(say.need(of(BEFORE.stale, 'language'))).toBe('IELTS 6.0 or higher');
     });
   });

@@ -102,7 +102,7 @@ describe('reminders', () => {
       await run(addDays('2027-02-10', -left), '09:07');
     }
     expect(await given('deadline')).toEqual([14, 7, 3, 1].map((left) => ({ user_id: student, params: { uni: 'Sejong University', days: left, date: '2027-02-10' }, link: `/apps/${id}`, mail: 1 })));
-    expect(noticeText('deadline', (await given('deadline'))[1].params, 'en')).toEqual({ title: 'Sejong University: 7 days left to send', body: 'Send us the application by 10 February 2027 so that we can submit it in time.' });
+    expect(noticeText('deadline', (await given('deadline'))[1].params, 'en')).toEqual({ title: 'Sejong University: 7 days left to send', body: 'Send us the application by 10 February 2027 so that we can hand it over in time.' });
   });
 
   it('a missed day does not lose the reminder, and only the nearest one is given', async () => {
@@ -137,7 +137,7 @@ describe('reminders', () => {
     expect(params).toEqual({ uni: 'Sejong University', days: 3, date: addDays(DAY, 3), about: 1 });
     expect(noticeText('deadline', params, 'en')).toEqual({
       title: 'Sejong University: about 3 days left to send',
-      body: 'Send us the application by about 23 January 2027 so that we can submit it in time. The university has not announced the exact day yet.',
+      body: 'Send us the application by about 23 January 2027 so that we can hand it over in time. The university has not announced the exact day yet.',
     });
     expect(noticeText('deadline', params, 'uz')).toEqual({
       title: 'Sejong University: yuborishga taxminan 3 kun qoldi',
@@ -350,11 +350,11 @@ describe('reminders', () => {
     expect(told).toHaveLength(13);
     expect(noticeText('submit', of(id)[0].params, 'en')).toEqual({
       title: 'Sejong University: 14 days left to submit',
-      body: 'Your documents are checked. Now submit the application yourself on the university website by 10 February 2027, then mark it in the app.',
+      body: 'Your documents are checked. Now submit the application yourself on the university’s own site by 10 February 2027, then mark it in the app.',
     });
     expect(noticeText('submit', of(early)[2].params, 'en')).toEqual({
       title: 'Sejong University: today is the last day to submit',
-      body: 'We are still checking your documents, but there is little time left. Do not wait for us: submit the application yourself on the university website by 10 February 2027, then mark it in the app.',
+      body: 'We are still checking your documents, but there is little time left. Do not wait for us: submit the application yourself on the university’s own site by 10 February 2027, then mark it in the app.',
     });
   });
 
@@ -393,7 +393,7 @@ describe('reminders', () => {
     expect(await many('SELECT kind, link FROM notifications WHERE user_id = ? ORDER BY link', student)).toEqual(Object.entries(of).map(([kind, id]) => ({ kind, link: `/apps/${id}` })).sort((a, b) => a.link.localeCompare(b.link)));
     expect(await many('SELECT kind FROM notifications WHERE user_id != ?', student)).toEqual([]);
     for (const kind of Object.keys(of)) expect((await given(kind))[0].params.own, kind).toBeGreaterThan(0);
-    expect(noticeText('no_answer', (await given('no_answer'))[0].params, 'en').body).toContain('Look into your account on the university website');
+    expect(noticeText('no_answer', (await given('no_answer'))[0].params, 'en').body).toContain('Look into your account on the university’s own site');
 
     // Until we have checked it, that is work of ours like any other.
     await sql('DELETE FROM applications');

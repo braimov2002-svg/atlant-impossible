@@ -55,8 +55,8 @@ describe('texts', () => {
 
   it('a new status says what comes next, and until when', () => {
     const say = (status: Status, date?: string, note?: string) => noticeText('status', { uni: 'Sejong', status, date, note }, 'uz').body;
-    expect(say('accepted', '2027-01-03', '100% grant.')).toBe('Tabriklaymiz, siz qabul qilindingiz! O‘rinni ilovada 2027-yil 3-yanvar kunigacha tasdiqlang, aks holda u boshqaga berilishi mumkin. 100% grant.');
-    expect(say('accepted')).toBe('Tabriklaymiz, siz qabul qilindingiz! Endi o‘rinni ilovada tasdiqlang.');
+    expect(say('accepted', '2027-01-03', '100% grant.')).toBe('Tabriklaymiz, siz qabul qilindingiz. O‘rinni ilovada 2027-yil 3-yanvar kunigacha tasdiqlang, aks holda u boshqaga berilishi mumkin. 100% grant.');
+    expect(say('accepted')).toBe('Tabriklaymiz, siz qabul qilindingiz. Endi o‘rinni ilovada tasdiqlang.');
     expect(say('sent', '2027-01-15')).toBe('Arizangiz universitetga topshirildi. Endi javobini kutamiz. Javob 2027-yil 15-yanvar atrofida kutiladi.');
     expect(say('sent')).toBe('Arizangiz universitetga topshirildi. Endi javobini kutamiz.');
   });
@@ -70,7 +70,7 @@ describe('texts', () => {
   it('where the student submits it themselves, they are told so, and nobody says that we do', () => {
     const day = { uni: 'Sejong', own: 2, date: '2027-01-15' };
     const step = (status: Status, more: object = {}) => noticeText('status', { ...day, status, ...more }, 'en').body;
-    const ready = 'Your documents are checked. Now submit the application yourself on the university website by 15 January 2027, then mark it in the app.';
+    const ready = 'Your documents are checked. Now submit the application yourself on the university’s own site by 15 January 2027, then mark it in the app.';
     expect(step('preparing')).toBe(ready);
     expect(step('preparing', { own: 1, date: undefined })).toBe('Your documents are checked. Now submit the application yourself, then mark it in the app.');
     // Our check came too late: nobody is told to submit it to a closed door.
@@ -85,7 +85,7 @@ describe('texts', () => {
     expect(step('submitted')).toBe('We have your documents and are checking them. After that you submit the application yourself.');
     expect(step('sent')).toBe('Your application is with the university. It will answer you: mark the answer in the app. It is expected around 15 January 2027.');
     expect(step('waitlist')).toBe('You are on the waiting list. The university will write to you if a place opens.');
-    expect(step('accepted')).toBe('Congratulations, you are admitted! Confirm your place with the university by 15 January 2027, or it may go to someone else. Then mark that in the app.');
+    expect(step('accepted')).toBe('Congratulations, you have been admitted. Confirm your place with the university by 15 January 2027, or it may go to someone else. Then mark that in the app.');
     for (const kind of ['deadline', 'offer', 'unanswered', 'no_answer', 'waiting', 'closed'] as const) {
       for (const lang of LANGS) {
         const own = noticeText(kind, { ...day, status: 'fix', days: 3 }, lang).body;
@@ -93,7 +93,7 @@ describe('texts', () => {
       }
     }
     // Whoever has applied by e-mail or by post has no account there to look into.
-    expect(noticeText('no_answer', day, 'en').body).toBe('The answer was expected by 15 January 2027. Look into your account on the university website or ask the university, then mark the answer in the app.');
+    expect(noticeText('no_answer', day, 'en').body).toBe('The answer was expected by 15 January 2027. Look into your account on the university’s own site or ask the university, then mark the answer in the app.');
     expect(noticeText('no_answer', { ...day, own: 1 }, 'en').body).toBe('The answer was expected by 15 January 2027. Ask the university, then mark the answer in the app.');
     // A colleague hears what is left to do for us, and that is to check it.
     expect(noticeText('closing', { ...day, student: 'Malika' }, 'en').body).toBe('Malika: check it soon, the student has to submit it by 15 January 2027.');

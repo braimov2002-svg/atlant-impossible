@@ -1,5 +1,5 @@
 /* The first page for visitors. Prefixes: la-, and qk- for its questions. */
-.la { max-width: calc(1376px + 2 * var(--gap)); margin: 0 auto; padding: 0 var(--gap); }
+.la { padding: 0 var(--col); }
 .la-title { font: 700 clamp(2.375rem, 1.5rem + 3.7vw, 4.25rem)/1.04 var(--text); letter-spacing: -0.04em; text-wrap: balance; }
 /* As high as a thumb, without pushing anything away. */
 .la .link { padding-block: 12px; margin-block: -12px; }

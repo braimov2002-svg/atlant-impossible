@@ -124,5 +124,6 @@ button.ap-whole:not(.btn) { font: inherit; text-align: left; }
 @keyframes ap-on { from { top: -62px; } }
 @keyframes ap-along { from { left: calc(-100% - 3px); } }
 
-/* admitted: the sign with the way up stands behind the words */
+/* admitted: the sign with the way up stands behind the words, and the way crosses none of them */
 .ap-won > .ap-in { position: relative; z-index: 1; }
+@media (min-width: 600px) { .ap-won :is(.ap-do, .ap-strip) { max-width: calc(100% - 100px); } }

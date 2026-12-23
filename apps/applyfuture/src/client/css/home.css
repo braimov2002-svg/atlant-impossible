@@ -7,7 +7,6 @@
   .home-next > .summit { width: min(300px, 42%); }
   .home-next:has(> .summit) > :not(.summit, .btn) { max-width: 62%; }
 }
-@media (max-width: 599px) { .home-next > .summit { width: 176px; right: -66px; bottom: -44px; } }
 
 /* How far this application has come, in white on the blue. */
 .home-next > .route { width: min(100%, 420px); margin-top: 6px; }

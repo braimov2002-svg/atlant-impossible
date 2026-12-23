@@ -167,6 +167,24 @@ export default {
     await s.seesNot('Ariza raqamini qo‘shish');
   },
 
+  'on the good news the way up behind the words crosses none of them': async (t) => {
+    const s = await t.student({ profile: true });
+    const a = await apply(t, s);
+    await mark(s, a.id, 'draft', 'sent', { number: 'KR-2027-0003117' });
+    await mark(s, a.id, 'sent', 'accepted');
+    for (const width of [360, 820, 1440]) {
+      await s.page.setViewportSize({ width, height: 900 });
+      await s.open(`/apps/${a.id}`);
+      await says(s, 'Qabul qilindingiz!');
+      const crossed = await s.page.locator('.ap-won').evaluate((panel) => {
+        const way = panel.querySelector('.summit-way').getBoundingClientRect();
+        const lies = (r) => r.right > way.left && r.left < way.right && r.bottom > way.top;
+        return [...panel.querySelectorAll('.btn, .ap-strip b, .ap-strip span')].filter((x) => lies(x.getBoundingClientRect())).map((x) => x.textContent);
+      });
+      t.check(!crossed.length, `at ${width} it crosses: ${crossed.join(', ')}`);
+    }
+  },
+
   'a wrong answer is put right, also when it was changed in another window meanwhile': async (t) => {
     t.allow(/409 POST/);
     const s = await t.student({ profile: true });

@@ -290,6 +290,21 @@ export default {
     }
   },
 
+  'the beginning of a long conversation is one press away': async (t) => {
+    const [s, m] = [await t.student({ profile: true }), await t.member('admin')];
+    const student_id = await idOf(s);
+    for (let i = 1; i <= 203; i++) await m.api('POST', '/messages', { student_id, body: `Xabar ${i}.` });
+    await s.open('/messages');
+    await s.sees('Xabar 203.');
+    await s.seesNot('Xabar 3.');
+    await s.press('Yana ko‘rsatish');
+    await s.page.getByText('Xabar 1.', { exact: true }).waitFor();
+    const list = await s.page.getByRole('log').boundingBox();
+    const first = await s.page.getByText('Xabar 4.', { exact: true }).boundingBox();
+    t.check(first.y > list.y && first.y < list.y + list.height, 'what was read before is no longer in sight');
+    await s.seesNot('Yana ko‘rsatish');
+  },
+
   'a reminder goes out in the language of the student, who then gets somebody of their own': async (t) => {
     t.allow(/^404 GET \/api\/(staff\/students\/|messages\?student=)\d+$/);
     const name = named('Kamila');
@@ -341,6 +356,36 @@ export default {
     await a.sees('Hujjat o‘chirildi');
     await a.sees('Hali hujjat yo‘q');
     t.check(!(await papers(s)).length, 'the paper should be gone');
+  },
+
+  'whatever a stranger sends us stays text and fits the page, and a picture that does not open says so': async (t) => {
+    const s = await t.student({ name: `${'A'.repeat(60)} Z`, profile: true });
+    const tag = '"><img src=x onerror="document.title=1"><svg/onload="document.title=2">';
+    const broken = Buffer.concat([Buffer.from([0xff, 0xd8, 0xff, 0xe0]), Buffer.alloc(300, 7)]);
+    const send = async (title) => {
+      const { id } = await s.api('POST', '/files', broken, { 'x-name': encodeURIComponent(`${tag}.jpg`), 'x-size': String(broken.length), 'content-type': 'application/octet-stream' });
+      await s.api('POST', '/documents', { type: 'other', title, file: id });
+    };
+    await send('A'.repeat(80));
+    await send(tag);
+    await s.api('POST', '/messages', { body: `${tag} javascript:alert(1) ${'A'.repeat(300)}` });
+    await s.api('POST', '/requests', { name: `${tag} ${'A'.repeat(100)}`, note: tag });
+    const { id: sent } = await t.application(s, { sent: true });
+    await s.open('/docs');
+    const a = await t.member('admin');
+    for (const page of ['/staff/students', `/staff/queue/${sent}`]) await a.open(page);
+    for (const page of ['/staff/requests', '/notifications', '/staff/messages', `/staff/messages?student=${await idOf(s)}`, await pageOf(s)]) {
+      await a.open(page);
+      await a.page.locator('main').getByText('onerror=').filter({ visible: true }).first().waitFor();
+      t.check(!(await a.page.locator('img[src="x"], a[href^="javascript"]').count()), `${page}: what was sent has become a part of the page`);
+    }
+    await a.open(`/staff/log?student=${await idOf(s)}`);
+    // A link pasted into the search is as long.
+    await a.open(`/staff/messages?q=${'A'.repeat(80)}`);
+    await a.open(await pageOf(s));
+    await row(a, /^A{80}/).click();
+    await a.sees('Rasm ochilmadi. Fayl buzilgan bo‘lishi mumkin.');
+    await a.press('Rad etish');
   },
 
   'the administrator lets a student in again, and erases one who asks for it': async (t) => {

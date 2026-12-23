@@ -1,14 +1,15 @@
 // One conversation: a student and our staff.
-import { Fragment, useEffect, useLayoutEffect, useRef, type ReactNode } from 'react';
+import { Fragment, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { flushSync } from 'react-dom';
 import { tashkentToday } from '../../shared/dates';
 import type { Message, Person } from '../../shared/types';
 import { api, qs } from '../api';
 import { useApp, useErrorText, useFmt, useT } from '../context';
-import { put, useGet, useKept } from '../data';
+import { put, useAction, useGet, useKept } from '../data';
 import { dict } from '../i18n';
 import { Link } from '../router';
 import { toast } from './float';
-import { Btn, Icon, IconBtn, Show } from './kit';
+import { Btn, ErrorLine, Icon, IconBtn, Show } from './kit';
 
 const texts = dict({
   write: ['Xabar yozing', 'Напишите сообщение', 'Write a message'],
@@ -23,6 +24,8 @@ const texts = dict({
 interface Talk { student: Person; messages: Message[] }
 interface Waiting { key: number; body: string; error: unknown }
 const LONGEST = 4000;
+/** As many as the server gives at once: a shorter answer is the last one. */
+const PAGE = 200;
 /** The day it was written, in Tashkent. */
 const dayOf = (m: Message) => tashkentToday(new Date(`${m.created_at.replace(' ', 'T')}Z`));
 let last = 0;
@@ -51,6 +54,19 @@ export function Chat({ student, application, empty }: { student?: number; applic
   const box = useRef<HTMLDivElement>(null);
   const list = q.data?.messages;
   const newest = list?.at(-1)?.id ?? 0;
+  /** Everything shown when older ones were asked for, and those. */
+  const [past, setPast] = useState<{ list: Message[]; end: boolean }>({ list: [], end: false });
+  const messages = [...new Map([...past.list, ...(list ?? [])].map((m) => [m.id, m])).values()].sort((a, b) => a.id - b.id);
+  const older = useAction();
+  const more = () =>
+    older.run(async () => {
+      const { messages: rest } = await api<Talk>('GET', `/messages${qs({ student, before: messages[0].id })}`);
+      const el = box.current!;
+      const below = el.scrollHeight - el.scrollTop;
+      flushSync(() => setPast({ list: [...rest, ...messages], end: rest.length < PAGE }));
+      // What was being read stays where it was.
+      el.scrollTop = el.scrollHeight - below;
+    });
 
   // While somebody looks at it, a conversation is asked more often than the rest of the app.
   const known = useRef(0);
@@ -100,9 +116,11 @@ export function Chat({ student, application, empty }: { student?: number; applic
     <div className="chat">
       <div className="chat-list" ref={box} tabIndex={0} role="log" aria-label={t('list')} onScroll={(e) => { const el = e.currentTarget; near.current = el.scrollHeight - el.scrollTop - el.clientHeight < 80; }}>
         <Show q={q}>
-          {({ messages }) => (
+          {() => (
             <>
               {!messages.length && !waiting.length && empty}
+              {!past.end && messages.length >= PAGE && <p className="chat-day"><Btn kind="line" size="s" busy={older.busy} onClick={() => void more()}>{t('show_more')}</Btn></p>}
+              <ErrorLine error={older.error} />
               {messages.map((m, i) => {
                 const on = dayOf(m);
                 const head = i && on === dayOf(messages[i - 1]) ? null : <p className="chat-day">{f.day(on)}</p>;

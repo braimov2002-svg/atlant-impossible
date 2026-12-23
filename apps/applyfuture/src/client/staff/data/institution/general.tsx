@@ -148,6 +148,8 @@ function EditGeneral({ onClose }: { onClose: () => void }) {
             <ChangeList changes={w.changes('institutions', clash, { ...clash, ...Object.fromEntries(changed.map((k) => [k, row[k]])) })} plain />
           </Banner>
         )}
+        {/* Unlike a fact, it waits for nobody to confirm it. */}
+        {x.place.active && <p>{t('i_about_now')}</p>}
         <div className="da-fields">
           <div className="da-fields-in">
             {fieldsFor('institutions', raw).filter((k) => k !== 'country' && k !== 'slug').map((k) => <Cell key={k} k={k} control={control} />)}

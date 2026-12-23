@@ -8,6 +8,7 @@ import { eraseStudent, findLink, mailCheck, mailReset } from '../accounts';
 import { callerKey, checkPassword, currentUser, endSession, hashPassword, justSignedIn, knownAs, LAST, otherSessions, phoneOrigin, signedIn, startSession, studentOnly, validEmail, validPassword, welcome } from '../auth';
 import { canSeal, same, sha256 } from '../crypto';
 import { bad, body, first, later, need, parse, run, stmt, text, type Bindings, type Body, type Ctx, type Env } from '../db';
+import { exportOf } from '../export';
 import { desktopLogin, googleCallback, googleOn, googleStart, phoneLogin } from '../google';
 import { mailOn } from '../mail';
 import { deliver, noticeStmt } from '../notices';
@@ -224,6 +225,8 @@ app.post('/me', signedIn, async (c) => {
   if (fresh) await deliver(c, [me.id]);
   return c.json({ ok: true });
 });
+
+app.get('/export', signedIn, studentOnly, async (c) => c.json(await exportOf(c.env, c.get('user'))));
 
 app.post('/delete', signedIn, studentOnly, async (c) => {
   const me = c.get('user');

@@ -221,6 +221,23 @@ export default {
     await c.leave();
   },
 
+  'what is said of an institution itself waits for nobody to confirm it, and the form says so': async (t) => {
+    const [m, g] = [await t.member('staff', 'en'), await t.guest('en')];
+    const { id, slug } = (await m.api('GET', '/data/institutions?country=KR')).institutions.find((x) => x.active);
+    const was = await m.api('GET', `/data/institutions/${id}`);
+    await m.open(`/staff/data/u/${id}`);
+    await m.press('General');
+    await m.press('Edit');
+    await m.sees('Students see this as soon as you save it.');
+    const words = `It stands by the sea ${Date.now()}.`;
+    await m.page.getByRole('dialog').locator('textarea[lang=en]').fill(words);
+    await m.press('Save');
+    await m.sees('Saved');
+    await g.open(`/u/${slug}`);
+    await g.sees(words);
+    await m.api('PATCH', `/data/institutions/${id}`, { was: (await m.api('GET', `/data/institutions/${id}`)).updated_at, about: was.about });
+  },
+
   'the keyboard alone is enough': async (t) => {
     if (t.phone) return;
     const c = await college(t);

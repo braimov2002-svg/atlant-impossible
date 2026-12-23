@@ -405,6 +405,11 @@ export default {
     await s.sees('Yakunlangan arizalar: 1 ta');
     await s.press(new RegExp(a.name));
     await s.at(`/apps/${a.id}`);
+    // A university that is not shown has no page to begin at.
+    await stands(s, a.id, { listed: false });
+    await s.open(`/apps/${a.id}`);
+    await s.press('Yangi ariza boshlash');
+    await s.at('/study');
   },
 
   'a question about an application is answered in the messages': async (t) => {

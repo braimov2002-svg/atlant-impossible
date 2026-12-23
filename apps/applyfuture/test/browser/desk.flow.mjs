@@ -137,8 +137,27 @@ export default {
     t.check(await m.page.evaluate(() => { const box = document.querySelector('.dk-check img').closest('div'); return box.scrollLeft > 0 && box.scrollTop > 0; }), 'the photo should open at the place that was pressed');
   },
 
-  'an application is submitted, and its number and password are kept': async (t) => {
-    t.allow(/^403 GET \/api\/applications\/\d+\/portal/);
+  'what the student submits goes back to them after the check, and nothing more of it waits for us': async (t) => {
+    const s = await t.student({ name: named('Nilufar'), profile: true });
+    const a = await t.application(s, { sent: true, by: 'student' });
+    const m = await t.member();
+    await check(m, a);
+    await m.open(caseOf(a));
+    await m.press('Tekshirildi: talabaga qaytarish');
+    const promised = await told(m);
+    await save(m);
+    await m.sees('Arizani talabaning o‘zi topshiradi va universitet javobini shu yerda belgilaydi.');
+    await m.seesNot('Arizani universitetga topshiring');
+    await m.seesNot('Topshirildi');
+    const now = await read(m, a);
+    t.check(now.status === 'preparing' && now.turn === 'student' && !now.due && !now.send_due, `it stands as ${now.status}, turn ${now.turn}, due ${JSON.stringify(now.due)}`);
+    const has = async (filter) => (await m.api('GET', `/staff/queue?filter=${filter}`)).applications.some((x) => x.id === a.id);
+    t.check(!(await has('work')) && (await has('mine')) && (await has('all')), 'it should not be a task of ours, and still be found');
+    await s.open('/notifications');
+    await s.sees(promised);
+  },
+
+  'an application is submitted to a partner, and its number is kept': async (t) => {
     const name = named('Kamila');
     const s = await t.student({ name, profile: true });
     const a = await t.application(s, { sent: true });
@@ -150,34 +169,11 @@ export default {
     await m.press(new RegExp(`^${family} `));
     t.check((await m.page.evaluate(() => navigator.clipboard.readText())) === family, 'the surname should be ready to be pasted');
     await m.press('Topshirildi');
-    const [number, secret] = [`KR-${letters()}`, `sir ${letters()}`];
-    t.check(!(await field(m, 'Kabinet manzili').inputValue()), 'the page about applying is not the portal: only a person knows its address');
+    const number = `KR-${letters()}`;
     await field(m, 'Universitetdagi ariza raqami').fill(number);
-    await field(m, 'Kabinet manzili').fill('kabinet');
-    await field(m, 'Kabinet logini').fill('dongseo-7');
-    await field(m, 'Kabinet paroli').fill(secret);
-    await save(m);
-    await m.sees('Havola https:// bilan boshlanadi.');
-    await field(m, 'Kabinet manzili').fill('https://apply.example.ac.kr');
     const promised = await told(m);
     await save(m);
     await m.sees(number);
-    await m.seesNot(secret);
-    await m.press('Ko‘rsatish');
-    await m.sees(secret);
-
-    // Whoever does not keep it cannot look at the password.
-    await m.press('Boshqaga berish');
-    await sheet(m).getByLabel('Mas’ul xodim').selectOption({ label: 'Hech kim, navbatga qaytsin' });
-    await inSheet(m, 'Navbatga qaytarish');
-    await m.sees('Ariza navbatga qaytdi');
-    await m.page.reload();
-    await m.press('Ko‘rsatish');
-    await m.sees(/^Parolni faqat ariza mas’uli ko‘radi/);
-    await m.press('O‘zimga olish');
-    await m.sees('Endi bu ariza sizda');
-    await m.press('Ko‘rsatish');
-    await m.sees(secret);
 
     await m.open('/staff/queue?filter=all');
     await m.type('Arizani qidirish', number.slice(5).toUpperCase());
@@ -209,6 +205,7 @@ export default {
   },
 
   'a colleague was quicker: nothing typed is lost, and the new state is shown': async (t) => {
+    t.allow(/^409 POST \/api\/applications\/\d+\/status/);
     const s = await t.student({ name: named('Umida'), profile: true });
     const a = await t.application(s, { sent: true });
     const [m, admin] = [await t.member(), await t.member('admin')];
@@ -228,7 +225,7 @@ export default {
     await save(m);
     await m.sees('Saqlandi, talabaga xabar berildi');
     const now = await read(m, a);
-    t.check(now.status === 'sent' && now.portal.number === 'A-2027' && now.events.at(-1).unusual, 'the step should be saved and marked as unusual');
+    t.check(now.status === 'sent' && now.number === 'A-2027' && now.events.at(-1).unusual, 'the step should be saved and marked as unusual');
   },
 
   'the university invites, admits, and the student takes the place': async (t) => {
@@ -468,7 +465,7 @@ export default {
   'what nobody has confirmed is named before submitting, and leads to the facts': async (t) => {
     const m = await t.member();
     const { universities } = await t.catalog(m);
-    const nth = t.openPlaces(universities).findIndex((x) => programOf(universities, x).checked.state === 'unknown');
+    const nth = t.openPlaces(universities, 'bachelor', 'us').findIndex((x) => programOf(universities, x).checked.state === 'unknown');
     t.check(nth >= 0, 'the demo should have a programme whose requirements nobody has confirmed');
     const s = await t.student({ name: named('Shahnoza'), profile: true });
     const a = await t.application(s, { sent: true, nth });
@@ -486,10 +483,10 @@ export default {
     const s = await t.student({ name: named('Shoira'), profile: { certs: [], no_certs: true } });
     const m = await t.member('admin');
     const { universities } = await t.catalog(m);
-    const nth = t.openPlaces(universities).findIndex((x) => programOf(universities, x).code === 'bachelor-en');
-    const a = await t.application(s, { nth });
-    // The papers are as if they were there: this is about what the student can do.
-    await pretend(m, `**/api/applications/${a.id}`, (x) => ({ ...x, status: 'preparing', items: x.items.map((i) => (i.staff ? i : { ...i, state: 'verified', doc_id: 1 })) }));
+    const nth = t.openPlaces(universities, 'bachelor', 'student').findIndex((x) => programOf(universities, x).code === 'bachelor-en');
+    const a = await t.application(s, { nth, by: 'student' });
+    // As if the papers were there and this were a partner: this is about what the student can do.
+    await pretend(m, `**/api/applications/${a.id}`, (x) => ({ ...x, status: 'preparing', turn: 'staff', university: { ...x.university, submit: 'cabinet' }, items: x.items.map((i) => (i.staff ? i : { ...i, state: 'verified', doc_id: 1 })) }));
     await m.open(caseOf(a));
     const warned = m.page.locator('.dk-before li').filter({ hasText: 'hamma talabga mos emas' });
     await warned.waitFor();
@@ -503,13 +500,15 @@ export default {
     const today = new Date().toISOString().slice(0, 10);
     const m = await t.member();
     const { universities } = await t.catalog(m);
-    const nth = t.openPlaces(universities).findIndex((x) => programOf(universities, x).intakes.every((i) => i.open > today));
-    t.check(nth >= 0, 'the demo should have a programme whose admission opens later');
+    const later = t.openPlaces(universities, 'bachelor', 'us').map((x) => programOf(universities, x).intakes.find((i) => i.open > today));
+    const nth = later.findIndex(Boolean);
+    t.check(nth >= 0, 'the demo should have a partner whose admission opens later');
+    const { term, open } = later[nth];
     const s = await t.student({ name: named('Mohira'), profile: true });
-    const a = await t.application(s, { sent: true, nth });
+    const a = await t.application(s, { sent: true, nth, term });
     await bring(m, a, 'preparing');
-    const { due, full_program } = await read(m, a);
-    t.check(due.on > full_program.intakes[0].open, `submitting is due on ${due.on}, but the admission opens on ${full_program.intakes[0].open}`);
+    const { due } = await read(m, a);
+    t.check(due.on > open, `submitting is due on ${due.on}, but the admission opens on ${open}`);
     await m.open(caseOf(a));
     await m.page.getByRole('heading', { name: /^Qabul \d+.\S+da ochiladi$/, level: 2 }).waitFor();
     t.check(!(await m.page.locator('.dk-next.brand').count()), 'there is nothing to do before that day');

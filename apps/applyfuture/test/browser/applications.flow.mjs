@@ -23,7 +23,7 @@ const uploads = async (p, title, file) => {
 const moves = async (staff, id, ...steps) => {
   for (const [status, more] of steps) await staff.api('POST', `/applications/${id}/status`, { status, ...more });
 };
-const atUni = [['preparing'], ['sent', { number: 'HS-27-0091', portal_url: 'https://example.edu/apply', portal_login: 'malika', portal_password: 'maxfiy-parol' }]];
+const atUni = [['preparing'], ['sent', { number: 'HS-27-0091' }]];
 /** What the page asks of the server from now on. */
 const asked = (p, what) => {
   const seen = [];
@@ -113,7 +113,7 @@ export default {
     await says(s, 'Arizangizni tekshiryapmiz');
     await s.seesNot('Ariza yuborilmadi');
 
-    const b = await t.application(s, { papers: true, nth: 1 });
+    const b = await t.application(s, { papers: true, by: 'student' });
     await s.page.route('**/submit', async (r) => (await r.fetch(), await r.abort()));
     await s.open(`/apps/${b.id}`);
     await s.press('Arizani yuborish');
@@ -238,7 +238,7 @@ export default {
     await s.press('Yangi ariza boshlash');
     await s.at(`/u/${a.slug}`);
     // Beside an open one it lies folded away, and stays unfolded for whoever comes back from it.
-    await t.application(s, { nth: 1 });
+    await t.application(s, { by: 'student' });
     await s.open('/apps');
     await s.seesNot(a.name);
     await s.page.getByText('Yakunlangan arizalar: 1 ta').click();
@@ -249,7 +249,7 @@ export default {
     await s.sees(a.name);
   },
 
-  'an interview goes into the calendar, and the portal shows its password only on a press': async (t) => {
+  'an interview goes into the calendar': async (t) => {
     const [s, staff] = [await t.student({ profile: true }), await t.member()];
     const a = await t.application(s, { sent: true });
     await moves(staff, a.id, ...atUni, ['interview', { interview_at: `${day(4)} 05:00:00`, interview_place: 'https://example.com/zoom' }]);
@@ -259,11 +259,6 @@ export default {
     const [file] = await Promise.all([s.page.waitForEvent('download'), s.press('Taqvimga qo‘shish')]);
     const text = await readFile(await file.path(), 'utf8');
     t.check(file.suggestedFilename().endsWith('.ics') && text.includes(`DTSTART:${day(4).replaceAll('-', '')}T050000Z\r\n`) && text.includes('LOCATION:https://example.com/zoom'), `the calendar file is ${file.suggestedFilename()}:\n${text}`);
-    await s.seesNot('maxfiy-parol');
-    await s.press('Parol: Ko‘rsatish');
-    await s.sees('maxfiy-parol');
-    await s.press('Parolni yashirish');
-    await s.seesNot('maxfiy-parol');
   },
 
   'a draft is changed, kept and at last deleted': async (t) => {

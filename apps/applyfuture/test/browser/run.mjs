@@ -202,10 +202,13 @@ function tools(size, trouble) {
       await p.api('POST', '/auth/me', { lang });
       return p;
     },
-    /** An application of this student at the first open university; `sent`: with all papers, handed in. */
-    async application(student, { sent = false, papers = sent, nth = 0 } = {}) {
-      const place = openPlaces((await catalog(student)).universities)[nth];
-      const { id } = await student.api('POST', '/applications', { university_id: place.university_id, program_code: place.program_code });
+    /**
+     * An application of this student at the first open university where our team submits it; `by`: 'student' – where they do it
+     * themselves, '' – at any; `term`: for this start and not the next one; `sent`: with all papers, handed in.
+     */
+    async application(student, { sent = false, papers = sent, nth = 0, by = 'us', term } = {}) {
+      const place = openPlaces((await catalog(student)).universities, 'bachelor', by)[nth];
+      const { id } = await student.api('POST', '/applications', { university_id: place.university_id, program_code: place.program_code, term });
       if (papers) await hands(student.api, id, student.person);
       if (sent) await student.api('POST', `/applications/${id}/submit`);
       return { id, ...place };
@@ -244,6 +247,8 @@ const next = async () => {
     }
     console.log(`${trouble.length ? '✗' : '✓'} ${f.area}, ${f.size}: ${f.name} (${((Date.now() - start) / 1000).toFixed(1)} s)${[...new Set(trouble)].slice(0, 6).map((x) => `\n    ${x}`).join('')}`);
     for (const p of t.people) if (p.free) await p.session().then((s) => p.free.push(s), () => {});
+    // A page that asks for something at this very moment, on a route a flow answers, would end all the others too.
+    await Promise.all(t.people.flatMap((p) => [p.page, p.ctx]).map((x) => x.unrouteAll({ behavior: 'ignoreErrors' }).catch(() => {})));
     await Promise.all(t.people.map((p) => p.ctx.close()));
   }
 };

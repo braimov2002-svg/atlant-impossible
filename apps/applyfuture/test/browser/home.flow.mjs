@@ -99,7 +99,7 @@ export default {
     await staff.api('POST', `/documents/${documents.find((d) => d.type === 'photo').id}/review`, { status: 'rejected', reason: 'Yuz ko‘rinmayapti' });
     const { student } = await s.api('GET', '/messages');
     await staff.api('POST', '/messages', { student_id: student.id, body: 'Rasmni almashtiring.' });
-    const b = await t.application(s, { nth: 1 });
+    const b = await t.application(s, { by: 'student' });
     await s.open('/');
     await s.sees('Yana nimalar kutyapti');
     await s.sees('1 ta yangi xabar');

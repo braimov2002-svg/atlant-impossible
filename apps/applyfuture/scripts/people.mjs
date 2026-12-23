@@ -2,6 +2,7 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { isOpen } from '../src/shared/rounds.ts';
+import { senderOf } from '../src/shared/status.ts';
 import { LEFT_SCHOOL, moved } from './calendar.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
@@ -57,11 +58,12 @@ export async function hands(who, id, name) {
     await sends(who, { type: i.type, part: i.part, ...(i.langs ? { lang: i.langs[0] } : {}), file: i.type === 'photo' ? photo() : pdf(`${i.type.replaceAll('_', ' ')}${i.part === 'main' ? '' : ` (${i.part})`}`, name) });
   }
 }
-/** Open programmes of this level, one of each university first, Korean ones before the others. */
-export function openPlaces(universities, level = 'bachelor') {
+/** Open programmes of this level, one of each university first, Korean ones before the others. `by`: only where this one submits the application, 'student' or 'us'. */
+export function openPlaces(universities, level = 'bachelor', by = '') {
   const today = new Date().toISOString().slice(0, 10);
   const open = (p) => p.intakes.some((n) => isOpen(n, today));
   return universities
+    .filter((u) => !by || senderOf(u.submit) === by)
     .flatMap((u) => u.programs.filter((p) => p.level === level && open(p)).map((p, n) => ({ n, university_id: u.id, slug: u.slug, name: u.name, program_code: p.code, country: u.country })))
     .sort((a, b) => a.n - b.n || (a.country === 'KR' ? 0 : 1) - (b.country === 'KR' ? 0 : 1));
 }

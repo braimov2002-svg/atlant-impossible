@@ -153,11 +153,11 @@ async function fill() {
     fix: ['fix'], interview: ['preparing', 'sent', 'review', 'interview'], accepted: ['preparing', 'sent', 'review', 'accepted'], rejected: ['preparing', 'sent', 'review', 'rejected'], waitlist: ['preparing', 'sent', 'review', 'waitlist'],
   };
   const MORE = {
-    preparing: {}, sent: { number: '2027-08412', portal_url: 'https://example.edu/apply', portal_login: 'namuna', portal_password: 'maxfiy-parol', expected_on: day(45) }, review: {},
+    preparing: {}, sent: { number: '2027-08412', expected_on: day(45) }, review: {},
     interview: { interview_at: `${day(6)} 05:00:00`, interview_place: 'https://example.com/zoom' }, accepted: { offer_until: day(12) }, waitlist: {},
     rejected: { note: "Bu mavsumda joylar tugagan. Kuzgi qabulga qayta topshirsa bo'ladi." }, fix: { note: "Attestat ilovasi o'qilmayapti: yangi, tiniq skan yuklang." },
   };
-  /** An application brought to `status` by the staff, the way it really goes. */
+  /** An application brought to `status` the way it really goes: our staff check it; then they submit it to a partner, elsewhere the student does and marks what comes back. */
   const applies = async (who, name, where, status) => {
     const { id } = await who('POST', '/applications', { university_id: where.university_id, program_code: where.program_code });
     if (status === 'draft') return id;
@@ -165,17 +165,23 @@ async function fill() {
     const { blocks } = await who('GET', `/applications/${id}`);
     if (blocks.length) return console.log(`  ${name}: ${where.program_code} stays a draft (${blocks})`), id;
     await who('POST', `/applications/${id}/submit`);
-    for (const s of STEPS[status]) await staff('POST', `/applications/${id}/status`, { status: s, ...MORE[s] });
+    let from = 'submitted';
+    for (const to of STEPS[status]) {
+      if (where.by === 'student' && from !== 'submitted') await who('POST', `/applications/${id}/mark`, { from, to, ...MORE[to] });
+      else await staff('POST', `/applications/${id}/status`, { status: to, ...MORE[to] });
+      from = to;
+    }
     return id;
   };
 
-  const all = openPlaces(universities);
-  // Has everything and is somewhere on every part of the way.
+  const [own, ours] = ['student', 'us'].map((by) => openPlaces(universities, 'bachelor', by).map((x) => ({ ...x, by })));
+  // Has everything and is somewhere on every part of the way, on both ways.
   const malika = await registers('talaba@example.com', 'Malika Karimova');
   people.student = 'talaba@example.com';
   await malika('PATCH', '/profile', profile('KARIMOVA', 'MALIKA'));
-  for (const [i, s] of ['review', 'accepted', 'fix', 'submitted', 'draft'].entries()) if (all[i]) await applies(malika, 'Malika Karimova', all[i], s);
-  for (const u of all.slice(5, 8)) await malika('PUT', `/favorites/${u.university_id}`);
+  for (const [i, s] of ['preparing', 'accepted', 'preparing', 'interview', 'draft', 'submitted'].entries()) if (own[i]) await applies(malika, 'Malika Karimova', own[i], s);
+  for (const [i, s] of ['review', 'fix'].entries()) if (ours[i]) await applies(malika, 'Malika Karimova', ours[i], s);
+  for (const u of own.slice(6, 9)) await malika('PUT', `/favorites/${u.university_id}`);
   await malika('POST', '/requests', { name: 'Dongseo University', country: 'KR', note: 'Dizayn yo‘nalishi bormi?' });
   await malika('POST', '/messages', { body: 'Assalomu alaykum! Apostilni qayerda qo‘ydirsam bo‘ladi?' });
   const { students } = await staff('GET', '/staff/students');
@@ -189,16 +195,20 @@ async function fill() {
   people.no_certificate = 'sertifikatsiz@example.com';
   await dilnoza('PATCH', '/profile', profile('YUSUPOVA', 'DILNOZA', { certs: [], no_certs: true, family: { father_name: '', mother_name: '' } }));
   // The rest fill the staff's lists.
-  const REST = [['Sardor Nazarov', 'preparing'], ['Kamola Ergasheva', 'submitted'], ['Otabek Rustamov', 'interview'], ['Zarina Hamidova', 'waitlist'], ['Farrux Qodirov', 'rejected'], ['Laylo Mirzayeva', 'accepted']];
-  for (const [i, [name, status]] of REST.entries()) {
+  const REST = [
+    ['Sardor Nazarov', 'preparing', ours], ['Kamola Ergasheva', 'submitted', own], ['Otabek Rustamov', 'interview', ours], ['Zarina Hamidova', 'waitlist', own],
+    ['Farrux Qodirov', 'rejected', own], ['Laylo Mirzayeva', 'accepted', ours], ['Jamshid Umarov', 'sent', own],
+  ];
+  for (const [i, [name, status, places]] of REST.entries()) {
     const [given, surname] = name.toUpperCase().split(' ');
     const b = await registers(`${given.toLowerCase()}@example.com`, name);
     await b('PATCH', '/profile', profile(surname, given));
-    if (all.length) await applies(b, name, all[(i * 3 + 1) % all.length], status);
+    if (places.length) await applies(b, name, places[(i * 3 + 1) % places.length], status);
   }
   // Everything has happened in the last minute; spread it over the past weeks.
   sql(`UPDATE events SET created_at = datetime(created_at, '-' || ((SELECT count(*) FROM events e WHERE e.application_id = events.application_id AND e.id > events.id) * 6 + 1) || ' days');
-UPDATE applications SET created_at = coalesce((SELECT min(e.created_at) FROM events e WHERE e.application_id = applications.id), created_at);`);
+UPDATE applications SET created_at = coalesce((SELECT min(e.created_at) FROM events e WHERE e.application_id = applications.id), created_at),
+  sent_at = (SELECT max(e.created_at) FROM events e WHERE e.application_id = applications.id AND e.status = 'sent');`);
   return save();
 }
 

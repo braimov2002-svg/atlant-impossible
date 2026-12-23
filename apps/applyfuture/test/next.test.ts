@@ -31,6 +31,11 @@ describe('the next step', () => {
     expect(next([over, app('review')])).toEqual(['offer', over.id]);
     expect(next([app('accepted', { offer_until: '2026-12-01' }, 'us')])).toEqual(['choose']);
   });
+  it('of two drafts with the same day it is the older one, whichever was changed last', () => {
+    const [first, second] = [app('draft', { docs: { done: 1, total: 5 } }), app('draft', { docs: { done: 2, total: 5 } })];
+    expect(next([second, first])).toEqual(['papers', first.id]);
+    expect(next([first, second])).toEqual(['papers', first.id]);
+  });
   it('an interview in three days goes before a fix, a later one after it', () => {
     const fix = app('fix');
     const near = app('interview', { interview_at: '2026-12-24 05:00:00' });

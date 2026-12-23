@@ -17,7 +17,8 @@ const isOwn = (a: AppRow) => senderOf(a.university.submit) === 'student';
 /** Still with us when the university closed: only the student can say whether they have submitted it all the same. */
 export const isMissed = (a: AppRow, today: string) => a.status === 'submitted' && isOwn(a) && a.close_sure && !!a.close_on && a.close_on < today;
 
-const soonest = (list: AppRow[], day: (a: AppRow) => string | null) => [...list].sort((a, b) => (day(a) ?? '9').localeCompare(day(b) ?? '9'))[0];
+/** Of two with the same day the older one, as in the list of papers; they come in the order in which they were changed last. */
+const soonest = (list: AppRow[], day: (a: AppRow) => string | null) => [...list].sort((a, b) => (day(a) ?? '9').localeCompare(day(b) ?? '9') || a.id - b.id)[0];
 
 export function nextStep(o: { apps: AppRow[]; percent: number; today: string; profile?: Profile }): Next {
   const { apps, today } = o;

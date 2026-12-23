@@ -328,6 +328,16 @@ export default {
     await answers(p, 'Save');
     await gone(p);
     t.check((await read(p, id)).place.city === 'Daegu', 'mine was not saved');
+    // Who submits: our team or the student, and nothing we cannot do yet.
+    await p.press('Edit');
+    const who = p.page.getByRole('group', { name: /^Who submits the application/ }).getByRole('radio');
+    t.check((await who.count()) === 2, 'two ways are offered');
+    t.check(await who.nth(0).isChecked(), 'the file calls it a partner');
+    await who.nth(1).check();
+    await answers(p, 'Save');
+    await gone(p);
+    await p.sees('The student themselves');
+    t.check((await read(p, id)).submit === 'portal', 'it is no partner any more');
 
     const saved = await p.file(() => p.press('Download the file'));
     const out = JSON.parse(saved.bytes.toString('utf8'));

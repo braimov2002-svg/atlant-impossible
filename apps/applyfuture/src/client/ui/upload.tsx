@@ -226,7 +226,7 @@ export function UploadSheet({ what, student, files, about, next, onClose, onDone
       }
     }
     setOpening(false);
-    setTrouble([others.length && t('wrong_kind', { names: names(others) }), closed.length && t('unreadable', { names: names(closed) })].filter(Boolean).join(' '));
+    setTrouble([others.length && t(picture ? 'picture_only' : 'wrong_kind', { names: names(others) }), closed.length && t('unreadable', { names: names(closed) })].filter(Boolean).join(' '));
     if (!shots.length) return;
     setPdf(null);
     setPages((old) => (picture ? shots : [...old, ...shots]));
@@ -267,7 +267,7 @@ export function UploadSheet({ what, student, files, about, next, onClose, onDone
           expires_on: (asksDay && expires) || undefined, replaces: strange ? undefined : what.replaces, student,
         }, (part, waits) => setWay({ part, waits }), signal);
         invalidate();
-        toast(t('uploaded'), { action: renewed && !student ? { label: t('profile'), run: () => void go('/profile/person') } : next });
+        toast(t('uploaded'), { action: renewed && !student && expires !== known ? { label: t('profile'), run: () => void go('/profile/person') } : next });
         if (!live.current) return;
         leaving.current = async () => true;
         onDone?.(id);

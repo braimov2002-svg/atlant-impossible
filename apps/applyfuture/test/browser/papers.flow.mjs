@@ -315,6 +315,10 @@ export default {
     await s.press('Yuklash');
     await s.sees('Hujjat yuklandi');
     t.check((await papers(s)).length === 1, 'one paper should be there');
+    // A PDF will not do for the portrait: nobody is sent to make one.
+    await s.press('Keyingisi');
+    await choose(s, file('Foto.docx', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', Buffer.from('PK')));
+    await s.sees('Bu yerga PDF emas, JPG yoki PNG rasm kerak.');
   },
 
   'when the connection is lost it goes on by itself; after a refusal the chosen file stays, and a second try sends it once': async (t) => {
@@ -411,6 +415,14 @@ export default {
     await s.press('Profilni ochish');
     await s.at('/profile/person');
     await s.sees('Pasport raqami');
+    // The same passport, only photographed better, changes nothing there: on to the next paper.
+    await s.api('PATCH', '/profile', { person: { passport_expires: day(3600) } });
+    await s.open(`/docs?${t.phone ? 'tab=mine&' : ''}doc=${(await papers(s))[0].id}`);
+    await s.press('Almashtirish');
+    await choose(s, await pdfFile('Passport'));
+    await sent(s);
+    await s.press('Keyingisi');
+    await sheet(s, 'Foto');
   },
 
   'an application already sent asks for nothing, one that the university sent back comes before all others': async (t) => {

@@ -1,7 +1,7 @@
 // One programme in a list: where it is, how it stands with this person and why, what it costs, until when.
 // The results, the first page, an institution's page and the pages of our staff all show it this way.
 import type { ReactNode } from 'react';
-import type { Found } from '../../shared/find';
+import { metBefore, type Found } from '../../shared/find';
 import { useSay } from '../say';
 import { Link } from '../router';
 import { Verdict } from '../ui/checks';
@@ -35,7 +35,8 @@ export function FoundRow({ f, plain, inside, end }: FoundRowProps) {
   const lines: [string, string][] = plain
     ? [[t('n_language'), [...new Set(ways.map(say.asks))].join(', ')]]
     : f.group === 'c'
-      ? [[t('what_lacks'), say.lacks(f).join(', ')], [t('next_step'), first.title]]
+      // Whoever met it all last time has nothing to do but wait: that they did says more than the waiting.
+      ? [...(metBefore(f) ? [[t('why_fits'), say.fits(f).join(', ')] as [string, string]] : []), [t('what_lacks'), say.lacks(f).join(', ')], [t('next_step'), metBefore(f) ? '' : first.title]]
       : f.group === 'no'
         ? [[t('why_not'), say.lacks(f).join(', ')]]
         : [[t('why_fits'), say.fits(f, ['window']).join(', ')], [t('next_step'), first.kind === 'papers' ? first.title : '']];

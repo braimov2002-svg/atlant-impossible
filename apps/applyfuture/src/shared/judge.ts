@@ -39,6 +39,8 @@ export const doubtOf = (p: Proof, today: string): Doubt | null => (p.state === '
 /** The sentence a check is told with; the screens have the words (src/client/i18n/judge.ts). */
 export type Why =
   | 'fine' | 'doubt' | 'untold'
+  /** Enough for the intake before this one; what this one asks for is not published yet. */
+  | 'last'
   // window
   | 'open' | 'rolling' | 'opens' | 'opens_unknown' | 'closes_unknown' | 'soft_passed' | 'closed' | 'no_dates' | 'after_course'
   // papers
@@ -62,6 +64,8 @@ export interface Check {
   /** The fact it rests on; null where the catalog has none. */
   proof: Proof | null;
   doubt?: Doubt;
+  /** Of `doubt` and `last`: how it would stand if one could rely on the catalog. */
+  was?: Why;
   /** Recommended, not a must: it never decides. */
   soft?: true;
   /** What the person has not told yet. */
@@ -159,7 +163,7 @@ function settle(check: Check, fact: Pick<Fact, 'proof' | 'note'> | null, today: 
   const out = { ...check, ...(fact?.note ? { note: fact.note } : {}) };
   if (!doubt) return out;
   const good = check.state === 'met' || check.state === 'way';
-  return { ...out, doubt, ...(good ? { state: 'ask' as const, why: 'doubt' as const } : {}) };
+  return { ...out, doubt, ...(good ? { state: 'ask' as const, why: fact.proof.term ? ('last' as const) : ('doubt' as const), was: check.why } : {}) };
 }
 /** Told as «I don't know», or not told at all. */
 const untold = (key: CheckKey, proof: Proof, question: Question): Check => ({ key, state: 'ask', why: 'untold', proof, question });
@@ -189,7 +193,9 @@ export const papersFor = (p: Pick<Program, 'docs'>): DocType[] => [
 ];
 function papers(program: Program, i: Intake | null, p: Profile, s: Setting): Check {
   const docs = papersFor(program);
-  const doubtful = program.docs.find((d) => d.required && !d.later && d.proof && doubtOf(d.proof, s.today));
+  const doubts = program.docs.filter((d) => d.required && !d.later && d.proof && doubtOf(d.proof, s.today));
+  // What is simply not known weighs more than what is known of the intake before.
+  const doubtful = doubts.find((d) => !d.proof!.term) ?? doubts[0];
   const proof = (doubtful ?? program.docs.find((d) => d.proof))?.proof ?? null;
   const base = { key: 'papers' as const, proof };
   if (!program.docs.length) return { ...base, state: 'ask', why: 'doubt', doubt: 'unchecked' };
@@ -382,13 +388,14 @@ function farness(c: Check, p: Profile): number {
   return 3 + 2 * Math.max(0, level - known) + (known ? 0 : 3) + (c.test && TESTS[c.test].course ? 10 : 0);
 }
 const WAYS: (RouteKind | 'any')[] = ['none', 'certificate', 'moi', 'interview', 'own_exam', 'conditional', 'any'];
+/** Of what is open: first what the person can answer and so settle, then what was enough last time. */
+const openness = (c: Check) => (c.question && !c.doubt ? 0 : c.why === 'last' ? 1 : c.question ? 2 : 3);
 
 function language(program: Program, i: Intake | null, p: Profile, s: At): Check {
   if (!program.routes.length) return { key: 'language', state: 'ask', why: 'doubt', doubt: 'unchecked', proof: null, ways: [] };
   const ways = program.routes.map((r) => wayOf(r, i, program, p, s)).sort((a, b) =>
     RANK[a.state] - RANK[b.state]
-    // Of what is open, first what the person can answer themselves; of what is missing, the shortest way.
-    || (a.state === 'ask' ? Number(!a.question) - Number(!b.question) : a.state === 'lack' ? farness(a, p) - farness(b, p) : 0)
+    || (a.state === 'ask' ? openness(a) - openness(b) : a.state === 'lack' ? farness(a, p) - farness(b, p) : 0)
     || WAYS.indexOf(a.route!) - WAYS.indexOf(b.route!));
   return { ...ways[0], ways };
 }
@@ -504,9 +511,12 @@ function stepsFor(group: Group, checks: Check[]): Step[] {
   }
   // Where something cannot be got any more, nothing else is worth the trouble.
   const last = open.filter((c) => c.state === 'never');
+  // Until the next intake is published there is nobody to ask what it will want: it comes with the days.
+  const waits = open.some((c) => c.why === 'no_dates' || c.why === 'closed');
+  const must = last.length ? last : waits ? open.filter((c) => c.why !== 'last') : open;
   // One answer may settle several requirements, and one letter may ask about several.
   const one = new Map<string, Step>();
-  for (const step of (last.length ? last : open).map(stepOf)) {
+  for (const step of must.map(stepOf)) {
     const key = step.kind === 'tell' ? `tell:${step.question}` : step.kind === 'ask_them' || step.kind === 'read' ? step.kind : `${step.kind}:${step.checks[0].key}`;
     const same = one.get(key);
     if (same) same.checks.push(...step.checks);

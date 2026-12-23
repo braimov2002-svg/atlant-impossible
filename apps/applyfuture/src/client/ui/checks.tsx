@@ -66,9 +66,9 @@ export function Checks({ j, u, unsure, blank, staff, onFit }: ChecksProps) {
     const prepare = c.why === 'to_prepare';
     return (
       <li key={key} className={plain ? 'plain' : prepare ? 'prepare' : c.state}>
-        <span className="check-dot">{!plain && <Icon name={prepare ? 'files' : LOOK[c.state]} size={16} />}</span>
+        <span className="check-dot">{!plain && <Icon name={prepare ? 'files' : c.why === 'last' ? 'clock' : LOOK[c.state]} size={16} />}</span>
         <span className="check-body">
-          <b>{name}{!plain && !prepare && <span className="sr">, {t(c.state)}</span>}</b>
+          <b>{name}{!plain && !prepare && <span className="sr">, {t(c.why === 'last' ? 'last' : c.state)}</span>}</b>
           {c.soft && <span className="check-have">{say.f.upper(t('soft'))}</span>}
           {note && <span className="check-note">{note}</span>}
           {have && <span className="check-have">{have}</span>}

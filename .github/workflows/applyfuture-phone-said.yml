@@ -1,0 +1,42 @@
+name: What a phone run left behind
+
+# A machine that is given up loses its log, but not the files it has kept. This writes them into a log of its own:
+# the steps of the walk, the ends of the other logs, and the pictures (apps/applyfuture-mobile/test/pictures.mjs).
+# Put the number of the run below and push.
+
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['.github/workflows/applyfuture-phone-said.yml']
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  said:
+    name: Its files
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      RUN: '51202218631'
+      NAME: iphone
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: gh run download "$RUN" --name "$NAME" --dir out && find out -type f | head -40
+      - run: cat out/shots/steps.txt
+        if: always()
+      - run: tail -60 out/finger.log | cut -c1-300
+        if: always()
+      - run: tail -25 out/demo.log | cut -c1-300
+        if: always()
+      - run: wc -l out/app.log; grep -iE "error|fault|jetsam|terminat|memory" out/app.log | tail -40 | cut -c1-300
+        if: always()
+      - run: node apps/applyfuture-mobile/test/pictures.mjs out/shots
+        if: always()

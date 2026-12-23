@@ -1,6 +1,6 @@
 // How the document of an institution is read: whose terms, for which start, how old, and what is not said there.
 import { describe, expect, it } from 'vitest';
-import { accredited, applicationFee, certNeeded, certsFor, gradeNeeded, isSolid, isStale, mergeRows, needOf, programFor, tuitionOf, type DocNeed, type Fee, type Proof, type Requirement } from '../src/shared/catalog';
+import { accredited, applicationFee, certNeeded, certsFor, commonProof, gradeNeeded, isSolid, isStale, mergeRows, needOf, programFor, tuitionOf, type DocNeed, type Fee, type Proof, type Requirement } from '../src/shared/catalog';
 import { cert, program, sure, TODAY, university } from './sample';
 
 const grade = (min: number, over: Partial<Requirement> = {}) => ({ kind: 'grade', value: { on: { '100': min } }, proof: sure(), ...over }) as Requirement;
@@ -46,10 +46,23 @@ describe('the programme for one start', () => {
   it('what was said only for others comes from the last of them, as something to ask about', () => {
     expect(at('2027-03').fees).toEqual([fee({ min: 110, term: '2027-03' })]);
     // Its start stays with it: the page tells which one the price was for.
-    expect(at('2027-09').fees).toEqual([fee({ min: 110, term: '2027-03', proof: { ...sure(), state: 'outdated' } })]);
+    expect(at('2027-09').fees).toEqual([fee({ min: 110, term: '2027-03', proof: { ...sure(), state: 'outdated', term: '2027-03' } })]);
     // One that is not known does not become an old one.
     const nobody = { state: 'unknown' as const, src: -1, at: '' };
     expect(programFor(program({ fees: [fee({ min: null, term: '2026-09', proof: nobody })] }), '', '2027-09').fees[0].proof).toEqual(nobody);
+  });
+});
+
+describe('where most of a list comes from', () => {
+  const [a, b] = [sure(), sure(1)];
+  it('is the page more than half of it was compared with', () => {
+    expect(commonProof([a, { ...a }, b])).toEqual(a);
+    expect(commonProof([a])).toEqual(a);
+    expect(commonProof([a, b])).toBeNull();
+    expect(commonProof([])).toBeNull();
+    // Another day, another intake or nothing known is not the same.
+    expect(commonProof([a, { ...a, at: '2026-12-01' }, { ...a, term: '2027-03' }])).toBeNull();
+    expect(commonProof([a, undefined, undefined])).toBeNull();
   });
 });
 

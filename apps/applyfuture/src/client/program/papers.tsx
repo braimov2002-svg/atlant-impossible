@@ -1,4 +1,5 @@
 // The papers: which ones, in what form, and which of them the student has already.
+import { commonProof, sameProof } from '../../shared/catalog';
 import { matchNeeds, needsOf, placeOf, progress, type Item } from '../../shared/checklist';
 import type { Found } from '../../shared/find';
 import type { Profile } from '../../shared/profile';
@@ -26,9 +27,8 @@ export function Papers({ x, profile, docs, today }: { x: Found; profile: Profile
     const key = i.key.split(':')[0];
     papers.set(key, [...(papers.get(key) ?? []), i]);
   }
-  // Mostly the whole list is from one page and one day: then that is said once, below it.
-  const proofs = p.docs.map((d) => d.proof);
-  const one = proofs.length > 0 && proofs.every((q) => q && q.state === proofs[0]!.state && q.src === proofs[0]!.src && q.at === proofs[0]!.at) ? proofs[0]! : null;
+  // Most of the list is from one page and one day: then that is said once, below it.
+  const most = commonProof(p.docs.map((d) => d.proof));
   const nth = (i: Item, list: Item[]) => list.filter((y) => y.type === i.type && y.part === 'main').indexOf(i);
 
   /** `said`: the words beside it tell already that it comes later. */
@@ -71,13 +71,13 @@ export function Papers({ x, profile, docs, today }: { x: Found; profile: Profile
                   {main.usual && p.docs.length > 0 && <p className="small muted">{t('usual')}</p>}
                   {main.ends && <p className="small pg-old">{t('ends', { day: f.day(main.ends) })}</p>}
                   {note && <p className="small">{note}</p>}
-                  {!one && own?.proof && <Origin proof={own.proof} sources={u.sources} term={own.term} />}
+                  {own?.proof && !sameProof(own.proof, most) && <Origin proof={own.proof} sources={u.sources} term={own.term} />}
                 </div>
               </li>
             );
           })}
         </ul>
-        {one && <Origin proof={one} sources={u.sources} />}
+        {most && <p className="pg-rest">{!p.docs.every((d) => sameProof(d.proof, most)) && <span className="small muted">{t('papers_rest')}</span>}<Origin proof={most} sources={u.sources} /></p>}
         {student && done < total && <div><Btn kind="line" size="s" icon="upload-simple" to="/docs">{t('papers_upload')}</Btn></div>}
       </div>
     </Section>

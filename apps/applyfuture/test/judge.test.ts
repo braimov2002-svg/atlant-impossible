@@ -157,11 +157,43 @@ describe('the calendar', () => {
     const late = go(two, me({ certs: [], no_certs: true, extra: { ready: ['passport'] } }), '2027-01-23');
     expect([late.intake!.term, late.steps.map((s) => s.kind)]).toEqual(['2027-09', ['certificate', 'next_round']]);
   });
-  it('what was said for another start is not relied on for this one', () => {
-    const old = go({ routes: [cert('ielts', 5.5, { term: '2026-09' })] });
-    expect([old.group, check(old, 'language').doubt]).toEqual(['c', 'old']);
-    expect(go({ routes: [cert('ielts', 6, { term: '2027-03' }), cert('ielts', 7)] }).group).toBe('a');
-    expect(go({ routes: [cert('ielts', 7, { term: '2027-03' }), cert('ielts', 6)] }).group).toBe('c');
+  describe('what was said for another start', () => {
+    const LAST = { term: '2026-09' };
+    /** The next intake, of which nothing is published yet. */
+    const SOON: Intake = { term: '2027-09', open: null, close: null, docs_by: null, result: null, start: null, sure: false, proof: off('unknown') };
+    const same = { extra: { citizenship: 'UZ', parents: 'same' } };
+
+    it('is not relied on for this one: whoever would have been admitted then is told so, and not that they may apply', () => {
+      const old = go({ routes: [cert('ielts', 5.5, LAST)] });
+      expect(old.group).toBe('c');
+      expect(check(old, 'language')).toMatchObject({ state: 'ask', why: 'last', was: 'cert', doubt: 'old', proof: { state: 'outdated', term: '2026-09' } });
+      // The days of this start are known and what it asks for is not: that can be asked.
+      expect(old.steps.map((s) => s.kind)).toEqual(['ask_them']);
+      expect(go({ routes: [cert('ielts', 6, { term: '2027-03' }), cert('ielts', 7)] }).group).toBe('a');
+      expect(go({ routes: [cert('ielts', 7, { term: '2027-03' }), cert('ielts', 6)] }).group).toBe('c');
+    });
+    it('while not even the days of the next one are published there is one thing to do, and that is to wait', () => {
+      const j = go({ routes: [cert('ielts', 5.5, LAST)], needs: [{ ...EDU, ...LAST }, need({ kind: 'foreign', value: { parents: true }, ...LAST })], docs: [{ type: 'passport', required: true, proof: sure(), ...LAST }], intakes: [SOON] }, me(same));
+      expect([j.group, j.steps.map((s) => s.kind)]).toEqual(['c', ['next_round']]);
+      expect(['education', 'language', 'foreign', 'papers'].map((k) => check(j, k as CheckKey).why)).toEqual(['last', 'last', 'last', 'last']);
+      // What the rule was is still told.
+      expect(check(j, 'foreign')).toMatchObject({ was: 'parents' });
+    });
+    it('what was not enough then is something to get, and what cannot be got is said to be so', () => {
+      const low = go({ routes: [cert('ielts', 7, LAST)], intakes: [SOON] });
+      expect(check(low, 'language')).toMatchObject({ state: 'lack', why: 'cert_low', doubt: 'old' });
+      expect(low.steps.map((s) => s.kind)).toEqual(['certificate', 'next_round']);
+      expect(go({ needs: [EDU, need({ kind: 'ordinary', value: {}, ...LAST })], intakes: [SOON] }, me({ school: { kind: 'extern', finished: true } })).group).toBe('no');
+    });
+    it('a certificate that was enough goes before the ways one could still ask about', () => {
+      const j = go({ routes: [{ kind: 'interview', lang: 'en', proof: off('unknown') }, cert('ielts', 5.5, LAST)], intakes: [SOON] });
+      expect(check(j, 'language')).toMatchObject({ why: 'last', was: 'cert' });
+    });
+    it('what was compared too long ago is another matter: it was for this start', () => {
+      const j = go({ routes: [cert('ielts', 5.5, { proof: off('confirmed', '2026-05-20') })] });
+      expect(check(j, 'language')).toMatchObject({ why: 'doubt', was: 'cert', doubt: 'old' });
+      expect(check(j, 'language').proof!.term).toBeUndefined();
+    });
   });
 });
 

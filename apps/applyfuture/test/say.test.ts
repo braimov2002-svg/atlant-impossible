@@ -7,7 +7,7 @@ import { judge, sealOf, type Judged, type StepKind, type Why } from '../src/shar
 import { LANGS } from '../src/shared/names';
 import type { Profile } from '../src/shared/profile';
 import { DEFAULT_RULES } from '../src/shared/rounds';
-import { makeSay } from '../src/client/say';
+import { makeSay, type Say } from '../src/client/say';
 import { demoCatalog, type Fate } from './demo';
 import { NOW, PEOPLE, person } from './people';
 import { cert, intake, program, RATES, student, sure, TODAY, university } from './sample';
@@ -69,16 +69,28 @@ const REST: Judged[] = [
       one({ routes: [{ kind, lang: 'en', place: kind === 'interview' ? 'online' : undefined, proof: at(state, day) }] }, student({ extra }))))),
 ];
 
+/** What the person met at the last intake, while nothing of the next one is published. */
+const next = intake({ term: '2027-09', open: null, close: null, result: null, start: null, sure: false, proof: at('unknown', TODAY) });
+const now = intake({ open: '2026-12-01', close: '2027-03-01' });
+const before = { proof: sure(), term: '2026-09' };
+const BEFORE = {
+  all: one({ intakes: [next], routes: [cert('ielts', 6, { term: '2026-09' })], needs: [{ kind: 'education', value: { need: 'school' }, ...before }, { kind: 'foreign', value: { parents: true }, ...before }] }, student()),
+  low: one({ intakes: [next], routes: [cert('ielts', 8, { term: '2026-09' })], needs: [{ kind: 'education', value: { need: 'school' }, ...before }] }, student()),
+  open: one({ intakes: [now], routes: [cert('ielts', 6, { term: '2026-09' })] }, student()),
+  /** Of this very intake, but compared too long ago. */
+  stale: one({ intakes: [now], routes: [cert('ielts', 6, { proof: at('confirmed', '2026-02-01') })] }, student()),
+};
+
 const doubts: (Fate | undefined)[] = [undefined, { state: 'unknown', checked_at: '2026-12-01' }, { state: 'draft' }, { state: 'confirmed', checked_at: '2026-02-01' }];
 const all = doubts.flatMap((d) => {
   const catalog = demoCatalog(d && ((table) => (table === 'accreditations' ? {} : d)));
   return Object.values(PEOPLE).flatMap((p) => findAll(catalog, p, NOW).map((j) => ({ j: j as Judged, u: j.university, p })));
 });
 const nobody = person({ goals: {} });
-const everything = [...all, ...REST.map((j) => ({ j, u: university(), p: nobody }))];
+const everything = [...all, ...[...REST, ...Object.values(BEFORE)].map((j) => ({ j, u: university(), p: nobody }))];
 
 const WHYS: Record<Why, true> = {
-  fine: true, doubt: true, untold: true, open: true, rolling: true, opens: true, opens_unknown: true, closes_unknown: true, soft_passed: true, closed: true, no_dates: true, after_course: true, to_prepare: true, too_late: true,
+  fine: true, doubt: true, last: true, untold: true, open: true, rolling: true, opens: true, opens_unknown: true, closes_unknown: true, soft_passed: true, closed: true, no_dates: true, after_course: true, to_prepare: true, too_late: true,
   expected: true, expected_no: true, finish_first: true, degree_first: true, foundation: true, lyceum: true, extern: true, below: true, near: true, above: true,
   cert: true, cert_low: true, cert_part_low: true, cert_parts_untold: true, cert_day_untold: true, cert_ended: true, cert_ends: true, cert_other: true, cert_course: true, cert_none: true,
   own_exam: true, interview: true, interview_no: true, moi: true, moi_no: true, conditional: true, not_asked: true, lang_none: true, course: true, citizen: true, parents: true, note: true, agreed: true, refused: true,
@@ -94,6 +106,38 @@ describe('what the screens say', () => {
     expect(Object.keys(WHYS).filter((w) => !seen.has(w as Why))).toEqual([]);
     const kinds = new Set(everything.flatMap(({ j }) => j.steps.map((s) => s.kind)));
     expect(Object.keys(KINDS).filter((k) => !kinds.has(k as StepKind))).toEqual([]);
+  });
+
+  describe('of the intake before, while nothing of the next one is published', () => {
+    /** A month and its year are never torn apart on the screen; here an ordinary space reads better. */
+    const plain = <T,>(x: T): T => JSON.parse(JSON.stringify(x).replaceAll('\u00a0', ' '));
+    const say = Object.fromEntries(Object.entries(makeSay('en')).map(([k, f]) => [k, typeof f === 'function' ? (...x: unknown[]) => plain((f as (...x: unknown[]) => unknown)(...x)) : f])) as Say;
+    const of = (j: Judged, key: string) => j.checks.find((c) => c.key === key)!;
+    it('whoever met it all is told so, and that the next one is to be waited for', () => {
+      expect(say.fits(BEFORE.all)).toEqual(['all requirements of September 2026 are met']);
+      expect(say.lacks(BEFORE.all)).toEqual(['the days and requirements of the next intake (not published yet)']);
+      expect(say.acts(BEFORE.all, university()).map((a) => a.title)).toEqual(['Wait for the next intake']);
+    });
+    it('the rule itself is still told, with the intake it was for', () => {
+      expect(say.need(of(BEFORE.all, 'foreign'), BEFORE.all, 'KR')).toBe(say.need({ key: 'foreign', state: 'met', why: 'parents', proof: null }, BEFORE.all, 'KR'));
+      expect(say.need(of(BEFORE.all, 'language'))).toBe('IELTS 6.0 or higher');
+      expect(say.have(of(BEFORE.all, 'language'))).toMatch(/^IELTS 6\.5/);
+      expect(say.told(of(BEFORE.all, 'language').proof, university().sources).text).toBe('for September 2026, checked on 22 December');
+      // Whoever has foreign parents has nothing to ask about them.
+      expect(say.have(of(BEFORE.all, 'foreign'))).toBe('');
+    });
+    it('what was not enough then is named, and nobody is told that they met everything', () => {
+      expect(say.fits(BEFORE.low)).toEqual([]);
+      expect(say.lacks(BEFORE.low)).toEqual(['IELTS 8.0', 'the days and requirements of the next intake (not published yet)']);
+    });
+    it('where the days are known already, one question to the university is enough', () => {
+      expect(say.lacks(BEFORE.open)).toEqual(['the requirements (only known for September 2026)']);
+      expect(say.acts(BEFORE.open, university())[0].text).toBe('Find out whether the requirements of September 2026 still hold.');
+    });
+    it('a fact of this intake that is merely old is called old, and not «not determined»', () => {
+      expect(say.lacks(BEFORE.stale)).toEqual(['proof of language (out of date)']);
+      expect(say.need(of(BEFORE.stale, 'language'))).toBe('IELTS 6.0 or higher');
+    });
   });
 
   for (const lang of LANGS)

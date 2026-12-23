@@ -206,7 +206,8 @@ export async function detail(db: D1Database, id: number, me: number, reports: Da
   const [[r], [n]] = (await db.batch([
     stmt(db, `SELECT ${LIST} WHERE i.id = ?`, id),
     stmt(db, `SELECT (SELECT count(*) FROM applications WHERE university_id = i.id) AS applications, (SELECT state FROM countries WHERE code = i.country) AS country FROM institutions i WHERE i.id = ?`, id),
-  ])).map((x) => x.results as never[]) as unknown as [[PlaceDb], [{ applications: number; country: string }]];
+  ])).map((x) => x.results as never[]) as unknown as [[PlaceDb?], [{ applications: number; country: string }?]];
+  if (!r || !n) return null; // deleted in this moment
   const { institution } = w.record;
   return {
     place: place(r), website: institution.website, qs_rank: institution.qs_rank ?? null, qs_url: institution.qs_url ?? null, about: institution.about ?? null, submit: institution.submit,

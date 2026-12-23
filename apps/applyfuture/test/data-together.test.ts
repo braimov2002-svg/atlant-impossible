@@ -1,5 +1,6 @@
 // Several moderators at once: nothing one of them has written is ever lost without a word, and nobody reaches rows by the numbers of others.
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
+import { detail } from '../src/server/catalog';
 import type { FactTable } from '../src/shared/facts';
 import type { DataCountryDetail, DataFact, DataInstitution, DataLine, DataSource } from '../src/shared/types';
 import { between, brings, checks, confirm, detailOf, does, draft, looks, ofTable, programme, ref, rowsOf } from './desk';
@@ -369,5 +370,20 @@ describe('the same request twice', () => {
     const done = both.map((r) => r.body.done ?? 0).sort();
     expect(done).toEqual([0, 8]);
     expect(await many(`SELECT id FROM verification_log WHERE institution_id = ? AND action = 'confirm'`, id)).toHaveLength(8);
+  });
+
+  it('an institution that a colleague deletes while it is being read is not there, and nothing breaks', async () => {
+    const id = await fresh();
+    let batches = 0;
+    const db = new Proxy(env.DB, {
+      get: (d, k) => (k === 'batch'
+        ? async (list: D1PreparedStatement[]) => {
+          if (++batches === 2) await does(admin)('DELETE', `/data/institutions/${id}`);
+          return d.batch(list);
+        }
+        : (d[k as keyof D1Database] as (...a: never[]) => unknown).bind(d)),
+    });
+    expect(await detail(db, id, 0, [])).toBeNull();
+    expect(batches).toBe(2);
   });
 });

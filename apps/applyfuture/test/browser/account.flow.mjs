@@ -385,7 +385,7 @@ export default {
     t.allow(/applyfuture/);
     const g = await t.guest();
     await g.open('/desktop-login?code=a%2Bb');
-    const button = g.page.getByRole('link', { name: 'Dasturni ochish' });
+    const button = g.page.getByRole('link', { name: 'Ilovani ochish' });
     t.check((await button.getAttribute('href')) === 'applyfuture://login?code=a%2Bb', 'the code does not reach the program');
     // Refused at Google: the program is waiting for an answer as well.
     await g.open('/desktop-login?error=google_denied');
@@ -394,7 +394,7 @@ export default {
     // In a window of its own: the browser's question whether to open the program takes every press in this one.
     const h = await t.guest();
     await h.open('/desktop-login');
-    await h.sees('Kirishni dasturdan boshlang');
+    await h.sees('Kirishni ilovadan boshlang');
     await h.press('Brauzerda davom etish');
     await h.at('/');
   },

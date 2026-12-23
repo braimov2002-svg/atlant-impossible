@@ -244,6 +244,7 @@ a.row, button.row { border-radius: 8px; }
 @media (pointer: coarse) { .check-body > .link, .origin > a { padding: 12px 0; margin: -12px 0; } }
 .checks > .met > .check-dot { background: var(--ok); color: var(--paper); }
 .checks > .way > .check-dot { background: var(--path); color: var(--paper); }
+.checks > .prepare > .check-dot { background: var(--info-soft); color: var(--link); }
 .checks > .ask > .check-dot { background: var(--info-soft); color: var(--link); box-shadow: inset 0 0 0 1.5px var(--path); }
 .checks > .lack > .check-dot { background: var(--warn-soft); color: var(--warn); box-shadow: inset 0 0 0 1.5px var(--warn-mark); }
 .checks > .never > .check-dot { background: var(--bad-soft); color: var(--bad); }

@@ -330,9 +330,8 @@ export default {
     await s.press('Show all');
     await s.ready();
     const [name] = await titles(s);
-    await star(s, name).click();
+    await Promise.all([s.page.waitForResponse((r) => r.request().method() === 'PUT' && r.url().includes('/api/favorites/')), star(s, name).click()]);
     await star(s, name, true).waitFor();
-    await s.page.waitForLoadState('networkidle');
     await s.page.reload();
     await s.ready();
     await star(s, name, true).waitFor();
@@ -378,7 +377,7 @@ export default {
     t.check((await answer(s)) === 'Coming soon: Japan', await answer(s));
     await s.press('Japan: tell me when it opens');
     await s.sees('We will tell you');
-    await s.page.waitForLoadState('networkidle');
+    await s.sees('Japan: we will tell you when it opens');
     t.check(String((await s.api('GET', '/catalog/notify')).countries) === 'JP', 'the server does not know');
     await s.open('/study');
     const bell = (p, name) => p.page.locator('.rs-soon').getByRole('button', { name: `${name}: tell me when it opens` });
@@ -388,7 +387,6 @@ export default {
     await s.sees('Austria: we will tell you when it opens');
     await bell(s, 'Japan').click();
     await s.sees('Japan: we will not write to you about it');
-    await s.page.waitForLoadState('networkidle');
     t.check(String((await s.api('GET', '/catalog/notify')).countries) === 'AT', 'the server knows another country');
 
     const g = await t.guest('en');
@@ -399,7 +397,7 @@ export default {
     await signUp(t, g);
     await g.at('/study');
     await until(g, () => [...document.querySelectorAll('.rs-soon [aria-pressed=true]')].some((x) => x.textContent === 'Canada'));
-    await g.page.waitForLoadState('networkidle');
+    await g.sees('Canada: we will tell you when it opens');
     t.check(String((await g.api('GET', '/catalog/notify')).countries) === 'CA', 'nobody will tell them');
 
     // Whoever closes the sheet again has asked for nothing, whatever they sign up for later.

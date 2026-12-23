@@ -10,6 +10,8 @@ const DEVICES = {
   iphone: `Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) ${APPLE} Version/26.1 Mobile/15E148 Safari/604.1`,
   chromeOnIphone: `Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) ${APPLE} CriOS/143.0.0.0 Mobile/15E148 Safari/604.1`,
 };
+/** Whoever is in the app for a phone has nothing to install. */
+const web = (run) => Object.assign(run, { app: false });
 /** A visitor whose browser says it is this one. */
 const on = async (t, device) => {
   const p = await t.guest();
@@ -257,7 +259,7 @@ export default {
     }
   },
 
-  'this device comes first with one way, and the others open below it': async (t) => {
+  'this device comes first with one way, and the others open below it': web(async (t) => {
     const ways = t.phone
       ? [['android', 'Brauzer menyusidan o‘rnating', 'Windows kompyuter'], ['iphone', 'Safari’dan bosh ekranga qo‘shing', 'Mac kompyuter']]
       : [['windows', 'Windows uchun dastur', 'Mac kompyuter', 'ApplyFuture-Windows-Setup.exe', 'ApplyFuture-Mac.dmg'], ['mac', 'Mac uchun dastur', 'Windows kompyuter', 'ApplyFuture-Mac.dmg', 'ApplyFuture-Windows-Setup.exe']];
@@ -276,9 +278,9 @@ export default {
       t.check((await p.page.getByRole('img', { name: /QR-kodi$/ }).count()) === (t.phone ? 0 : 1), `${device}: the code for a phone`);
       await p.ready();
     }
-  },
+  }),
 
-  'a browser that can install does it with one press, and says so afterwards': async (t) => {
+  'a browser that can install does it with one press, and says so afterwards': web(async (t) => {
     const p = await on(t, t.phone ? 'android' : 'windows');
     await p.open('/');
     // Chrome makes its offer once, on the first page, long before the way to the app is opened.
@@ -301,9 +303,9 @@ export default {
     await press();
     await heading(p, 'Ilova o‘rnatildi');
     await p.seesNot('Qanday o‘rnatiladi');
-  },
+  }),
 
-  'a browser that cannot install says which one can, and gives the address': async (t) => {
+  'a browser that cannot install says which one can, and gives the address': web(async (t) => {
     if (!t.phone) return;
     for (const [device, title] of [['telegram', 'Avval sahifani Chrome’da oching'], ['chromeOnIphone', 'Avval sahifani Safari’da oching']]) {
       const p = await on(t, device);
@@ -314,7 +316,7 @@ export default {
       t.check(copied === p.page.url(), `copied: ${copied}`);
       await p.seesNot('Qanday o‘rnatiladi');
     }
-  },
+  }),
 
   'the program itself says whether there is a newer one': async (t) => {
     if (t.phone) return;

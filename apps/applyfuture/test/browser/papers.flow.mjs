@@ -357,15 +357,16 @@ export default {
     t.check(there.sort().join() === '1,2,3,4,files', `pieces: ${there}`);
     const [paper] = await papers(s);
     // As the page opens it, piece by piece.
-    const back = await s.page.evaluate(async ([id, size, part]) => {
+    const [server, who] = [s.around?.site ?? '', s.around && { authorization: `Bearer ${s.around.safe.key}` }];
+    const back = await s.page.evaluate(async ([id, size, part, server, who]) => {
       const all = [];
       for (let at = 0; at < size; at += part) {
-        const res = await fetch(`/api/documents/${id}/file`, { headers: { range: `bytes=${at}-${at + part - 1}` } });
+        const res = await fetch(`${server}/api/documents/${id}/file`, { headers: { ...who, range: `bytes=${at}-${at + part - 1}` } });
         all.push(res.status, await res.arrayBuffer());
       }
       const sum = await crypto.subtle.digest('SHA-256', await new Blob(all.filter((x) => typeof x !== 'number')).arrayBuffer());
       return { sum: [...new Uint8Array(sum)].map((b) => b.toString(16).padStart(2, '0')).join(''), answers: all.filter((x) => typeof x === 'number').join() };
-    }, [paper.id, paper.size, 512 * 1024]);
+    }, [paper.id, paper.size, 512 * 1024, server, who]);
     t.check(paper.size === scan.length && back.sum === createHash('sha256').update(scan).digest('hex') && back.answers === '206,206,206,206,206', `it came back as ${JSON.stringify(back)}`);
   },
 

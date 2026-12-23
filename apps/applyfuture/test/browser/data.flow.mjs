@@ -1,6 +1,5 @@
 // One institution on the desk, from its draft file to the visitor who finds it: /staff/data/import and /staff/data/u/:id.
 // Each walk brings in something of its own and takes it away again at the end.
-import { readFileSync } from 'node:fs';
 import { demoFiles } from '../../scripts/invent.mjs';
 
 const PRICE = 'Tuition 3100000 KRW per semester';
@@ -329,8 +328,8 @@ export default {
     await gone(p);
     t.check((await read(p, id)).place.city === 'Daegu', 'mine was not saved');
 
-    const [saved] = await Promise.all([p.page.waitForEvent('download'), p.press('Download the file')]);
-    const out = JSON.parse(readFileSync(await saved.path(), 'utf8'));
+    const saved = await p.file(() => p.press('Download the file'));
+    const out = JSON.parse(saved.bytes.toString('utf8'));
     t.check(out.slug === file.slug && out.city === 'Daegu' && out.programs.length === 2, 'the file is about something else');
     await p.press('Import a newer file');
     await p.at('/staff/data/import');

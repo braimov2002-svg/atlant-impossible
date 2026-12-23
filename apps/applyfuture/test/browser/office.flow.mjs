@@ -17,9 +17,9 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 /** The admin signs in once for all of these flows: the server counts how often an address does. */
 let session;
 async function admin(t) {
-  session ??= t.member('admin').then((p) => p.ctx.cookies());
+  session ??= t.member('admin').then((p) => p.session());
   const p = await t.guest();
-  await p.ctx.addCookies(await session);
+  await p.as(await session);
   return p;
 }
 /** Newly let in by an admin, without having opened the link yet. */

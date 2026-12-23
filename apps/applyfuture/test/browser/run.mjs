@@ -63,6 +63,7 @@ async function phoneAround(ctx, ip) {
   };
   await ctx.exposeFunction('phoneDoes', (what, ...rest) => does[what](...rest));
   await ctx.addInitScript(({ site }) => {
+    if (window !== window.top || location.protocol === 'about:') return; // a letter inside the page, or no page at all
     const base64 = (file) => new Promise((done) => {
       const r = new FileReader();
       r.onload = () => done(r.result.slice(r.result.indexOf(',') + 1));

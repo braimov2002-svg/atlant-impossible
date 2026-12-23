@@ -250,6 +250,22 @@ export default {
     await s.seesNot('Bu dastur endi yo‘q');
   },
 
+  'when the answers have changed, the draft says what they do not meet any more, before it is sent': async (t) => {
+    const s = await t.student({ profile: true });
+    // One that nothing but a certificate opens.
+    const u = (await t.catalog(s)).universities.find((x) => x.programs.some((p) => p.code === 'bachelor-en'));
+    const { id } = await s.api('POST', '/applications', { university_id: u.id, program_code: 'bachelor-en' });
+    await s.open(`/apps/${id}`);
+    await s.sees('Talablar va manbalar');
+    await s.seesNot(/Javoblaringizga ko‘ra/);
+    await s.api('PATCH', '/profile', { certs: [], no_certs: true });
+    await s.open(`/apps/${id}`);
+    await s.sees(/Javoblaringizga ko‘ra, hali bajarilmagan: IELTS \d/);
+    await s.press('Talablar va manbalar');
+    await s.at(`/u/${u.slug}/bachelor-en`);
+    await s.sees(/Nima yetishmaydi/);
+  },
+
   'a place is offered and accepted': async (t) => {
     const [s, staff] = [await t.student({ profile: true }), await t.member()];
     const a = await t.application(s, { sent: true });

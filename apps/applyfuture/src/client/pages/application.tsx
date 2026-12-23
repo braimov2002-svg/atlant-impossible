@@ -16,6 +16,7 @@ import { OwedPapers, Papers, SentPapers, usePapers } from '../applications/paper
 import { Ask, People } from '../applications/people';
 import { SendSheet } from '../applications/send';
 import { Sure, type Step } from '../applications/sure';
+import { Unmet } from '../applications/unmet';
 import { isOut, isPressing, msOf } from '../applications/when';
 import { useWords } from '../applications/words';
 import { useT } from '../context';
@@ -134,6 +135,7 @@ function One({ a, reload }: { a: AppDetail; reload: () => Promise<void> }) {
       <div className={`stack g24 ${just ? 'ap-moved' : ''}`}>
         {a.listed ? <Link className="ap-head" to={cardOf(a)}><Programme a={a} /></Link> : <div className="ap-head"><Programme a={a} /></div>}
         {failed === a.status && <Banner tone="bad" title={t('not_sent')}>{t('not_sent_text')}</Banner>}
+        {open && !a.shut && a.listed && <Unmet a={a} />}
         {guide ? <SubmitGuide a={a} heading={heading} line ask={ask} tell={setOver} acts={acts} /> : (
           <Answer
             a={a} heading={heading} line={!wide} just={just} fixed={fixed} ask={ask} sure={setOver} tell={setOver} done={moved}

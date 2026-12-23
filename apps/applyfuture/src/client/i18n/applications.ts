@@ -84,6 +84,8 @@ export const applications = dict({
   ],
   no_day: ["Universitet qabul muddatini hali e'lon qilmagan. Hujjatlarni hozirdan tayyorlab turing.", 'Университет ещё не объявил сроки приёма. Готовьте документы уже сейчас.', 'The university has not announced its deadline yet. Get your documents ready now.'],
   no_day_ready: ["Universitet qabul muddatini hali e'lon qilmagan, lekin kutish shart emas.", 'Университет ещё не объявил сроки приёма, но ждать их не нужно.', 'The university has not announced its deadline yet, but there is no need to wait.'],
+  unmet: ["Javoblaringizga ko'ra, hali bajarilmagan: {list}", 'По вашим ответам пока не выполнено: {list}', 'By your answers you do not meet this yet: {list}'],
+  unmet_text: ["Shu sabab universitet arizani rad etishi mumkin. Javobingiz eskirgan bo'lsa, uni to'g'rilang.", 'Из-за этого университет может отказать. Если ответ устарел, исправьте его.', 'The university may turn the application down because of it. If your answer is out of date, correct it.'],
   fill_in: ["Profilni to'ldirish", 'Заполнить профиль', 'Fill in the profile'],
   send_btn: ['Arizani yuborish', 'Отправить заявку', 'Send the application'],
 

@@ -1,7 +1,7 @@
 // Who opened, confirmed or changed what in the catalog, and when: students rely on it, so nothing changes without a trace.
 import { useRef, useState } from 'react';
 import { addDays, tashkentToday } from '../../../shared/dates';
-import type { DataDesk, DataLine, DataPlace } from '../../../shared/types';
+import type { DataLine, DataPlace } from '../../../shared/types';
 import { api, qs } from '../../api';
 import { useApp } from '../../context';
 import { useAction, useGet } from '../../data';
@@ -11,6 +11,7 @@ import { Btn, Empty, ErrorLine, Flag, Page, Select, Show } from '../../ui/kit';
 import { hourOf } from '../people/when';
 import { useInstitution, useWords } from './facts';
 import { deskOf } from './institution/way';
+import { useDataDesk, useLand } from './lists/country';
 import { byDay, Details, isGone, tellOf, type Deed } from './lists/deeds';
 
 export default function Log() {
@@ -22,7 +23,7 @@ export default function Log() {
   // From the page of an institution one comes without the country.
   const own = useInstitution(institution && !asked ? String(institution) : null).data?.place.country;
   const country = asked ?? own ?? '';
-  const countries = useGet<DataDesk>('/data').data?.countries ?? [];
+  const countries = useDataDesk().data?.countries ?? [];
   const places = useGet<{ institutions: DataPlace[] }>(country ? `/data/institutions?country=${country}` : null).data?.institutions ?? [];
   return (
     <Page title={t('dl_log')} back="/staff/data" lead={t('dl_log_why')}>
@@ -89,7 +90,8 @@ function List({ country, institution }: { country: string; institution: number |
 /** Which institution, or which country: it stands once above what was done there. `alone`: the lines are all of one country. */
 function Where({ line: x, alone }: { line: DataLine; alone: boolean }) {
   const { t, f } = useWords();
-  const country = x.country && <><Flag country={x.country} />{f.country(x.country)}</>;
+  const land = useLand();
+  const country = x.country && <><Flag country={x.country} />{land(x.country)}</>;
   if (!x.institution && !isGone(x)) return x.country ? <Link className="dl-name" to={`/staff/data/${x.country}`}>{country}</Link> : null;
   return (
     <span className="dl-at">

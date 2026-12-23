@@ -17,9 +17,9 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 /** The admin signs in once for all of these flows: the server counts how often an address does. */
 let session;
 async function admin(t) {
-  session ??= t.member('admin').then((p) => p.ctx.cookies());
+  session ??= t.member('admin').then((p) => p.session());
   const p = await t.guest();
-  await p.ctx.addCookies(await session);
+  await p.as(await session);
   return p;
 }
 /** Newly let in by an admin, without having opened the link yet. */
@@ -344,7 +344,7 @@ export default {
       await yes(a, 'Yoqish');
       await a.sees('Yoqildi. Kurslar ertalab 8 dan keyin yangilanadi.');
       await ringgit.waitFor({ state: 'detached' });
-      await a.sees(/^4,37 MYR$/);
+      await a.sees(/^\d+,\d+ MYR$/); // the bank is asked at once; where it does not answer, the one typed stays
     } finally {
       if (!t.phone) await a.api('PUT', '/admin/settings', { rates: { MYR: rates.MYR }, rates_auto: true });
     }

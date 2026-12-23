@@ -1,5 +1,5 @@
 // Walks through the app like a person: a real browser, on a phone and on a computer.
-//   node apps/applyfuture/scripts/demo.mjs --port 8790 --web 5174 --dir <folder> --fresh     (leave it running)
+//   node apps/applyfuture/scripts/demo.mjs --port 8790 --web 5174 --dir <folder> --fresh --many     (leave it running)
 //   node apps/applyfuture/test/browser/run.mjs --web 5174 [--only papers,account] [--flow "a forgotten password|somebody leaves"] [--size phone,desktop] [--jobs 2] [--shots <folder>]
 // --app http://127.0.0.1:8790  the pages believe they are in the app for iPhone and Android: they speak to this server as to
 //                              another site, with a key instead of cookies, and a stand-in for the phone notes what it is given
@@ -63,6 +63,7 @@ async function phoneAround(ctx, ip) {
   };
   await ctx.exposeFunction('phoneDoes', (what, ...rest) => does[what](...rest));
   await ctx.addInitScript(({ site }) => {
+    if (window !== window.top || location.protocol === 'about:') return; // a letter inside the page, or no page at all
     const base64 = (file) => new Promise((done) => {
       const r = new FileReader();
       r.onload = () => done(r.result.slice(r.result.indexOf(',') + 1));
@@ -200,6 +201,17 @@ function tools(size, trouble) {
       if (!kept || !(await p.api('GET', '/auth/state')).user) await p.api('POST', '/auth/login', { email: p.email, password: PASSWORD });
       await p.api('POST', '/auth/consent', {});
       await p.api('POST', '/auth/me', { lang });
+      // Others walk with the same account at the same time, in a language of their own: here it stays the one asked for.
+      let mine = lang;
+      p.page.on('request', (r) => {
+        if (r.method() === 'POST' && r.url().endsWith('/api/auth/me')) mine = r.postDataJSON()?.lang ?? mine;
+      });
+      await p.ctx.route('**/api/auth/state', async (route) => {
+        const res = await route.fetch().catch(() => null);
+        if (!res) return route.abort();
+        const state = await res.json().catch(() => null);
+        return route.fulfill(state?.user ? { response: res, json: { ...state, user: { ...state.user, lang: mine } } } : { response: res });
+      });
       return p;
     },
     /**
@@ -219,6 +231,8 @@ function tools(size, trouble) {
 /** Sessions of our staff that no flow uses at the moment: the server lets the same person sign in only so many times an hour. */
 const free = {};
 const flows = [];
+/** Those that enter, publish and delete institutions go last: the others count what is in the catalog. */
+const CHANGE = ['data', 'desklists', 'facts'];
 for (const file of readdirSync(here).filter((f) => f.endsWith('.flow.mjs')).sort()) {
   const area = file.replace('.flow.mjs', '');
   if (only.length && !only.includes(area)) continue;
@@ -229,7 +243,7 @@ for (const file of readdirSync(here).filter((f) => f.endsWith('.flow.mjs')).sort
 
 let failed = 0;
 const began = Date.now();
-const next = async () => {
+const next = async (flows) => {
   for (let f = flows.shift(); f; f = flows.shift()) {
     const trouble = [];
     const t = tools(f.size, trouble);
@@ -247,12 +261,17 @@ const next = async () => {
     }
     console.log(`${trouble.length ? '✗' : '✓'} ${f.area}, ${f.size}: ${f.name} (${((Date.now() - start) / 1000).toFixed(1)} s)${[...new Set(trouble)].slice(0, 6).map((x) => `\n    ${x}`).join('')}`);
     for (const p of t.people) if (p.free) await p.session().then((s) => p.free.push(s), () => {});
-    // A page that asks for something at this very moment, on a route a flow answers, would end all the others too.
-    await Promise.all(t.people.flatMap((p) => [p.page, p.ctx]).map((x) => x.unrouteAll({ behavior: 'ignoreErrors' }).catch(() => {})));
-    await Promise.all(t.people.map((p) => p.ctx.close()));
+    // What a walk answers itself may still be under way: left alone, that would end all the others with it.
+    await Promise.all(t.people.map(async (p) => {
+      for (const x of [p.ctx, ...p.ctx.pages()]) await x.unrouteAll({ behavior: 'ignoreErrors' }).catch(() => {});
+      await p.ctx.close();
+    }));
   }
 };
-await Promise.all(Array.from({ length: Number(opt('jobs', '2')) }, next));
+for (const last of [false, true]) {
+  const round = flows.filter((f) => CHANGE.includes(f.area) === last);
+  await Promise.all(Array.from({ length: Number(opt('jobs', '2')) }, () => next(round)));
+}
 await browser.close();
 console.log(`${failed ? `${failed} failed` : 'all passed'} in ${Math.round((Date.now() - began) / 1000)} s`);
 process.exit(failed ? 1 : 0);

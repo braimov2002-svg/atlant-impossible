@@ -50,11 +50,13 @@ export function Checks({ j, u, unsure, blank, staff }: ChecksProps) {
     // The calendar and what nobody has determined are the same for everybody.
     const plain = blank && c.key !== 'window' && c.why !== 'doubt';
     const have = plain ? '' : say.have(c, unsure);
+    // There is time enough for these papers, but they are not there: nothing to put a tick at.
+    const prepare = c.why === 'to_prepare';
     return (
-      <li key={key} className={plain ? 'plain' : c.state}>
-        <span className="check-dot">{!plain && <Icon name={LOOK[c.state]} size={16} />}</span>
+      <li key={key} className={plain ? 'plain' : prepare ? 'prepare' : c.state}>
+        <span className="check-dot">{!plain && <Icon name={prepare ? 'files' : LOOK[c.state]} size={16} />}</span>
         <span className="check-body">
-          <b>{name}{!plain && <span className="sr">, {t(c.state)}</span>}</b>
+          <b>{name}{!plain && !prepare && <span className="sr">, {t(c.state)}</span>}</b>
           {c.soft && <span className="check-have">{say.f.upper(t('soft'))}</span>}
           {c.note && <span className="check-note">{say.f.text(c.note)}</span>}
           {have && <span className="check-have">{have}</span>}

@@ -1,4 +1,3 @@
-import { readFileSync } from 'node:fs';
 import { unzipSync } from 'fflate';
 import { photo, sends } from '../../scripts/people.mjs';
 
@@ -535,8 +534,8 @@ export default {
     const a = await t.application(s, { sent: true });
     const m = await t.member();
     await m.open(caseOf(a));
-    const [file] = await Promise.all([m.page.waitForEvent('download'), m.press('Hammasini yuklab olish')]);
-    const inside = Object.entries(unzipSync(new Uint8Array(readFileSync(await file.path()))));
+    const file = await m.file(() => m.press('Hammasini yuklab olish'));
+    const inside = Object.entries(unzipSync(new Uint8Array(file.bytes)));
     const docs = new Set((await read(m, a)).items.map((i) => i.doc_id).filter(Boolean));
     t.check(inside.length === docs.size, `${docs.size} papers, but ${inside.length} in the ZIP`);
     t.check(inside.every(([name, bytes]) => /^[\w .()-]+\.(pdf|png)$/.test(name.split('/').at(-1)) && bytes.length > 100), `names: ${inside.map(([name]) => name).join(', ')}`);

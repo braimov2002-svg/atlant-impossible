@@ -227,7 +227,7 @@ export default {
     await away();
     await s.sees('Yuborilmadi.');
     await s.page.unroute('**/api/messages');
-    await s.press('Qayta urinish');
+    await Promise.all([s.page.waitForResponse((r) => r.request().method() === 'POST' && r.url().endsWith('/api/messages') && r.ok()), s.press('Qayta urinish')]);
     await s.page.getByText('Yuborilmadi.').waitFor({ state: 'detached' });
     const { messages } = await s.api('GET', '/messages');
     t.check(messages.length === 1 && messages[0].body === 'Pasportim qachon kerak?', `our staff should have the message once, not ${messages.length} times`);

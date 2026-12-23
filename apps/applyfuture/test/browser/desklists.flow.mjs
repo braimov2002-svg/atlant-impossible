@@ -24,10 +24,11 @@ const NOTHING = { institutions: 0, published: 0, active: 0, programs: 0, confirm
 export default {
   'the first page says how far we are in all and country by country, also as a text to send on': async (t) => {
     const a = await t.member('admin', 'en');
-    const { countries, queue } = await a.api('GET', '/data');
+    // What the page itself was told: others enter and delete institutions meanwhile.
+    const [told] = await Promise.all([a.page.waitForResponse((r) => r.url().endsWith('/api/data')), a.open('/staff/data')]);
+    const { countries, queue } = await told.json();
     const sum = (of) => countries.reduce((n, c) => n + of(c), 0);
     const [entered, programs] = [sum((c) => c.institutions), sum((c) => c.programs)];
-    await a.open('/staff/data');
     const far = await a.page.locator('.dl-far').innerText();
     t.check(far.replace(/\s+/g, ' ').includes(`${entered} institution`) && far.replace(/\s+/g, ' ').includes(`${programs} programme`), `it does not say ${entered} and ${programs}: ${far}`);
     await a.press('Copy the report');
@@ -75,15 +76,11 @@ export default {
       await sheet.getByText('Choose one.').first().waitFor();
       await choose(sheet, 'Country', code);
       t.check((await sheet.getByLabel('Name in English').inputValue()) === name, 'the name should be there already');
-      // A browser knows few names in Uzbek; an English one in its place would only be overlooked.
-      const uz = sheet.getByLabel('Name in Uzbek');
-      t.check((await uz.inputValue()) !== name, 'an English name should not stand for the Uzbek one');
-      if (!(await uz.inputValue())) await uz.fill({ LV: 'Latviya', LT: 'Litva', EE: 'Estoniya' }[code]);
       await choose(sheet, 'Currency', 'EUR');
       await button(sheet, 'Add a country').click();
       await a.at(`/staff/data/${code}`);
       await a.sees(`${name} added`);
-    } else if (before.state !== 'soon') await a.api('PATCH', `/data/countries/${code}`, { was: before.updated_at, state: 'soon' });
+    } else if (before.state !== 'soon' || before.name.en !== name) await a.api('PATCH', `/data/countries/${code}`, { was: before.updated_at, state: 'soon', name_en: name });
     await a.open(`/staff/data/${code}`);
     await a.page.getByRole('heading', { name, level: 1 }).waitFor();
     await a.sees('Coming soon');
@@ -139,6 +136,18 @@ export default {
     await button(dialog(a), 'Hide').click();
     await a.sees(`${name} is hidden`);
     await a.api('DELETE', `/data/institutions/${id}`);
+
+    // Another name for it holds wherever the desk speaks of it.
+    const full = `Republic of ${name}`;
+    if (t.size === 'phone' || t.size === 'small') await a.press('More actions');
+    await a.press('Edit');
+    await dialog(a).getByLabel('Name in English').fill(full);
+    await button(dialog(a), 'Save').click();
+    await a.page.getByRole('heading', { name: full, level: 1 }).waitFor();
+    await a.open(`/staff/data/log?country=${code}`);
+    await a.page.getByRole('main').getByRole('link', { name: full, exact: true }).first().waitFor();
+    const { country } = await a.api('GET', `/data/countries/${code}`);
+    await a.api('PATCH', `/data/countries/${code}`, { was: country.updated_at, name_en: name });
   },
 
   'what is new waits by institution and page, and leads to the page it is compared with': async (t) => {
@@ -180,7 +189,7 @@ export default {
     await m.open('/staff/data/reports');
     const place = region(m, file.name);
     // The longest waiting come first.
-    while (!(await place.count())) await m.press(/^Show \d+ more$/);
+    while (!(await place.count())) await m.press(/^Show \d+\smore$/);
     await place.getByText(said).waitFor();
     await place.getByText('Zilola Yusupova').first().waitFor();
     await place.locator('.da-card').filter({ hasText: /156/ }).first().waitFor();
@@ -201,6 +210,7 @@ export default {
     await m.at(/show=done/);
     const answered = m.page.locator('.dl-answered > li').filter({ hasText: said });
     await answered.getByText('Corrected').waitFor();
+    await answered.getByText('Price, Data and Management', { exact: true }).waitFor(); // by its name, not by its code
     await answered.getByText('Thank you. The page says 200 euros now, and so do we.').waitFor();
     await s.open('/notifications');
     await s.sees('Thank you. The page says 200 euros now, and so do we.');
@@ -216,7 +226,7 @@ export default {
     await m.api('PATCH', `/data/institutions/${id}`, { was, city: 'Newtown' });
 
     await m.open('/staff/data');
-    await m.press('Log');
+    await m.press('Change history');
     await m.at('/staff/data/log');
     await m.page.getByLabel('Country', { exact: true }).selectOption('IT');
     await m.page.getByLabel('Institution', { exact: true }).selectOption(String(id));
@@ -227,10 +237,11 @@ export default {
     await changed.getByText('What changed').click();
     const change = (await changed.locator('.da-changes').innerText()).replace(/\s+/g, ' ');
     t.check(/City.*Valfiorita.*Newtown/.test(change), `the city before and after: ${change}`);
-    await m.sees(/^Entered from a file: \d+ new, 0 changed/);
+    await m.sees(/^Entered from a file: \d+\snew, 0\schanged/);
     await m.sees('Written by AI');
-    await m.sees(/^Confirmed \d+ facts/);
-    const many = line(/Confirmed \d+ facts/);
+    await m.sees(/^Confirmed \d+\sfacts/);
+    const many = line(/Confirmed \d+\sfacts/);
+    t.check(!/master-data|bachelor-economia/.test(await m.page.locator('.dl-log').innerText()), 'a programme is called by its code');
     await many.getByText('One by one').click();
     t.check((await many.locator('li').filter({ visible: true }).count()) > 5, 'what was confirmed is not named');
     // Everybody by name.
@@ -240,7 +251,7 @@ export default {
 
     // It is gone with its programmes: one deed, told by the name it had.
     await m.open('/staff/data/log');
-    await m.page.locator('.dl-log > li').filter({ hasText: `Deleted the institution ${file.name}` }).filter({ hasText: /with its \d+ programmes/i }).first().waitFor();
+    await m.page.locator('.dl-log > li').filter({ hasText: `Deleted the institution ${file.name}` }).filter({ hasText: /with its \d+\sprogrammes/i }).first().waitFor();
 
     // Older ones come when they are asked for.
     const count = () => m.page.locator('.dl-log > li').count();
@@ -378,6 +389,7 @@ export default {
     await a.at('/staff/data');
     await dialog(a).getByText('Add a country').first().waitFor();
     t.check((await dialog(a).getByLabel('Name in English').inputValue()) === 'Iceland', 'the country they asked for should be chosen');
+    t.check((await dialog(a).getByLabel('Name in Uzbek').inputValue()) === 'Islandiya', 'a browser knows no Uzbek names: we do');
     await a.page.keyboard.press('Escape');
     await dialog(a).waitFor({ state: 'detached' });
     await s.api('DELETE', `/requests/${id}`);

@@ -62,7 +62,7 @@ jobs:
         run: |
           id=$(npx wrangler d1 list --json | node -e 'const l=JSON.parse(require("fs").readFileSync(0,"utf8"));console.log(l.find(d=>d.name==="applyfuture")?.uuid??"")')
           test -n "$id" || { echo "::error::There is no database called applyfuture; see apps/applyfuture/README.md."; exit 1; }
-          sed -i "s/00000000-0000-0000-0000-000000000000/$id/" wrangler.jsonc
+          sed -i -E "s/(\"database_id\": \")[0-9a-f-]{36}/\1$id/" wrangler.jsonc
       - name: Update the database structure and the universities
         if: steps.ready.outputs.ok
         working-directory: apps/applyfuture

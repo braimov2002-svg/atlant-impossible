@@ -5,7 +5,7 @@ import {
   cleanFact, cleanInstitution, cleanSource, columnsOf, COMMON_FIELDS, FACT_TABLES, fieldsOf, fromColumns, INSTITUTION_FIELDS, readDraft, SOURCE_FIELDS, toColumns, type FactRow, type FactTable, type Raw,
 } from '../src/shared/facts';
 import { CITIZENSHIPS } from '../src/shared/names';
-import type { CatalogCountry, DataFact } from '../src/shared/types';
+import type { CatalogCountry, CatalogOne, DataFact } from '../src/shared/types';
 import { brings, checks, day, detailOf, does, draft, enters, programme, ref, rowsOf, TERM, TODAY } from './desk';
 import { client, env, many, one, person, startDb, stopDb, type Client } from './helpers';
 
@@ -255,7 +255,7 @@ describe('a file nobody would write', () => {
         for (const x of [d.institution, ...Object.values(d.sources), ...d.accreditations.map((f) => f.row), ...d.programs.flatMap((q) => [q.row, ...Object.values(q.facts).flat().map((f) => f.row)])]) sound(x);
       }
     }
-  });
+  }, 180_000); // thousands of files, one after the other
 
   it('is refused as a whole, and nothing of it is there', async () => {
     const before = await rows();
@@ -317,14 +317,14 @@ describe('a file nobody would write', () => {
     });
     const id = await enters(admin, file);
     expect(await brings(staff, file)).toMatchObject({ added: 0, changed: 0, same: 8, kept: 0 });
-    const text = await (await student.raw('GET', '/catalog/KR')).text();
-    const u = (JSON.parse(text) as CatalogCountry).universities.find((x) => x.id === id)!;
+    const text = await (await student.raw('GET', '/catalog/KR/words')).text();
+    const u = (JSON.parse(text) as CatalogOne).university;
     const line = (x: Record<string, string>) => Object.fromEntries(Object.entries(x).map(([k, v]) => [k, v.replace('\u2028', ' ').replace(/ +/g, ' ')]));
-    expect(u).toMatchObject({ name: name.slice(0, 159), name_local: '한국어 대학교', about: line(three) });
+    expect(u).toMatchObject({ id, name: name.slice(0, 159), name_local: '한국어 대학교', about: line(three) });
     expect(u.programs[0]).toMatchObject({ name: line(three), majors: ['컴퓨터공학 😀', '<i>x</i>'] });
     expect(text).not.toContain('\ufffd');
     // It is told as data, never as a page.
-    for (const path of ['/catalog', '/catalog/KR', `/data/institutions/${id}`, `/data/institutions/${id}/file`]) {
+    for (const path of ['/catalog', '/catalog/KR', '/catalog/KR/words', `/data/institutions/${id}`, `/data/institutions/${id}/file`]) {
       const { headers } = await admin.raw('GET', path);
       expect([headers.get('content-type'), headers.get('x-content-type-options')], path).toEqual(['application/json', 'nosniff']);
     }

@@ -6,6 +6,7 @@ import type { DocInfo } from '../../shared/types';
 import { useApp, useFmt, useT } from '../context';
 import { program as words } from '../i18n/program';
 import { Origin } from '../ui/checks';
+import { split } from '../papers/plan';
 import { DOC_ICON, DocState, useDocName } from '../ui/docs';
 import { Btn, Icon, Meter, Section } from '../ui/kit';
 
@@ -50,6 +51,8 @@ export function Papers({ x, profile, docs, today }: { x: Found; profile: Profile
           {[...papers].map(([key, parts]) => {
             const main = parts[0];
             const own = p.docs.filter((d) => d.type === main.type)[nth(main, items)];
+            // A paper of no usual kind is called what the university calls it, here as in the student's own list.
+            const [title, note] = main.type === 'other' && main.note ? split(f.text(main.note)) : [undefined, f.text(main.note)];
             return (
               <li key={key}>
                 <Icon name={DOC_ICON[main.type]} size={24} />
@@ -58,7 +61,7 @@ export function Papers({ x, profile, docs, today }: { x: Found; profile: Profile
                     const after = i.part === 'apostille' && own?.apostille === 'after';
                     return (
                       <p key={i.key} className="pg-part">
-                        <span>{i.part === 'main' ? <b>{name(i)}</b> : name(i, true)}{after && `, ${t('apostille_after')}`}</span>
+                        <span>{i.part === 'main' ? <b>{name({ ...i, title })}</b> : name(i, true)}{after && `, ${t('apostille_after')}`}</span>
                         {state(i, after)}
                       </p>
                     );
@@ -67,7 +70,7 @@ export function Papers({ x, profile, docs, today }: { x: Found; profile: Profile
                   {main.after && <p className="small muted">{t('after')}</p>}
                   {main.usual && p.docs.length > 0 && <p className="small muted">{t('usual')}</p>}
                   {main.ends && <p className="small pg-old">{t('ends', { day: f.day(main.ends) })}</p>}
-                  {main.note && <p className="small">{f.text(main.note)}</p>}
+                  {note && <p className="small">{note}</p>}
                   {!one && own?.proof && <Origin proof={own.proof} sources={u.sources} term={own.term} />}
                 </div>
               </li>

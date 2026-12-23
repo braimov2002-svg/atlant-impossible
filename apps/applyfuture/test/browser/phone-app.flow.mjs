@@ -57,7 +57,7 @@ export default {
     await s.press('Yuklash');
     await s.sees('Hujjat yuklandi');
     const { id } = (await s.api('GET', '/documents')).documents[0];
-    await s.open(`/docs/${id}`);
+    await s.open(`/docs?doc=${id}`);
     const shown = await s.file(() => s.press('Ochish'));
     t.check(!shown.keep && shown.name === 'Pasport nusxasi.pdf' && shown.bytes.equals(bytes), `opened ${shown.name}, ${shown.bytes.length} of ${bytes.length} bytes, keep ${shown.keep}`);
     const kept = await s.file(() => s.press('Yuklab olish'));

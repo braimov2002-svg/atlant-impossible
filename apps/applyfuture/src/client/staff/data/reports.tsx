@@ -1,6 +1,6 @@
 // What students and guests say is wrong, from all institutions: the longest waiting first, each beside the facts it is about.
 import { useState } from 'react';
-import { REPORT_PARTS, type DataDesk, type DataReport } from '../../../shared/types';
+import { REPORT_PARTS, type DataReport } from '../../../shared/types';
 import { qs } from '../../api';
 import { useT } from '../../context';
 import { useGet } from '../../data';
@@ -11,6 +11,7 @@ import { Btn, Empty, Mark, Page, Pager, Show, Tabs } from '../../ui/kit';
 import { FactsDesk, useInstitution, useWords } from './facts';
 import { OneReport } from './institution/reports';
 import { deskOf } from './institution/way';
+import { useDataDesk } from './lists/country';
 
 /** So many with their facts at once: each brings its whole institution along. */
 const PART = 5;
@@ -21,7 +22,7 @@ export default function Reports() {
   const { query } = useRoute();
   const done = query.get('show') === 'done';
   const page = pageOf(query);
-  const desk = useGet<DataDesk>('/data');
+  const desk = useDataDesk();
   const q = useGet<Answer>(`/data/reports${qs({ state: done ? 'done' : 'open', page: page > 1 ? page : undefined })}`);
   return (
     <Page title={t('dl_reports')} back="/staff/data">
@@ -59,8 +60,8 @@ function OfPlace({ reports }: { reports: DataReport[] }) {
   const { institution } = reports[0];
   const q = useInstitution(institution.id);
   return (
-    <section className="stack g12" aria-label={institution.name}>
-      <div className="split"><h2 className="h2">{institution.name}</h2><Link className="link" to={deskOf(institution.id)}>{t('dl_w_open')}</Link></div>
+    <section className="stack g12 dl-reports" aria-label={institution.name}>
+      <div className="split"><h2 className="h2">{institution.name}</h2><Link className="link nowrap" to={deskOf(institution.id)}>{t('dl_w_open')}</Link></div>
       <Show q={q} lines={6}>{(x) => <FactsDesk of={x}><div className="stack g20">{reports.map((r) => <OneReport key={r.id} report={r} />)}</div></FactsDesk>}</Show>
     </section>
   );

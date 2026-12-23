@@ -157,7 +157,7 @@ export function FactForm({ editing }: { editing: Editing }) {
       fresh.reset();
       setAdding(false);
     });
-  const title = first ? t('correct_x', { x: w.words(table, first.row, desk.around).name }) : tables.length > 1 ? t('add_fact') : t('add_x', { x: t(table) });
+  const title = first ? t('correct_x', { x: w.words(table, first.row, desk.around).name }) : tables.length > 1 ? t('add_fact') : t(`add_${table}`);
   const foot = (
     <>
       {ready && <Btn kind="line" disabled={busy} onClick={() => void save(false)}>{t('save_draft')}</Btn>}

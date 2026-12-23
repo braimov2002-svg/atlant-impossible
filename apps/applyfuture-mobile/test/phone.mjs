@@ -243,7 +243,7 @@ const steps = {
     await app('sees', { text: 'Saved' });
     const [sizes, where] = KIND === 'ios'
       ? [await say('find', `${process.env.HOME}/Library/Developer/CoreSimulator/Devices`, '-path', '*File Provider Storage*', '-name', 'Passport*.pdf', '-exec', 'stat', '-f', '%z', '{}', ';'), 'on the iPhone']
-      : [await adb('shell', 'find', '/sdcard', '-name', "'Passport*.pdf'", '-exec', 'stat', '-c', '%s', '{}', '\\;'), 'on the phone'];
+      : [await adb('shell', 'find', '/sdcard/', '-name', "'Passport*.pdf'", '-exec', 'stat', '-c', '%s', '{}', '\\;'), 'on the phone'];
     check(sizes.trim() === `${PAPER.size}`, `${where}: ${sizes.trim() || 'nothing'} instead of ${PAPER.size} bytes`);
   },
   async 'a picture shared by another app asks which paper it is'() {

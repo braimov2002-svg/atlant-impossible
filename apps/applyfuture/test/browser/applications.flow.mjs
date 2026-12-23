@@ -1,4 +1,3 @@
-import { readFile } from 'node:fs/promises';
 import { pdf } from '../../scripts/people.mjs';
 
 const pdfFile = async (title, name = 'MALIKA KARIMOVA') => {
@@ -256,9 +255,9 @@ export default {
     await s.open(`/apps/${a.id}`);
     await says(s, /^Suhbat .*10:00$/);
     await s.sees('Suhbatga kirish');
-    const [file] = await Promise.all([s.page.waitForEvent('download'), s.press('Taqvimga qo‘shish')]);
-    const text = await readFile(await file.path(), 'utf8');
-    t.check(file.suggestedFilename().endsWith('.ics') && text.includes(`DTSTART:${day(4).replaceAll('-', '')}T050000Z\r\n`) && text.includes('LOCATION:https://example.com/zoom'), `the calendar file is ${file.suggestedFilename()}:\n${text}`);
+    const file = await s.file(() => s.press('Taqvimga qo‘shish'));
+    const text = file.bytes.toString('utf8');
+    t.check(file.name.endsWith('.ics') && text.includes(`DTSTART:${day(4).replaceAll('-', '')}T050000Z\r\n`) && text.includes('LOCATION:https://example.com/zoom'), `the calendar file is ${file.name}:\n${text}`);
   },
 
   'a draft is changed, kept and at last deleted': async (t) => {

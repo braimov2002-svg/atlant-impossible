@@ -23,7 +23,7 @@ it('0004: the access to the universities\u2019 own sites is gone, everything els
   await run(`INSERT INTO events (id, application_id, user_id, kind, note) VALUES (7, 1, 2, 'note', ?)`, `${url} yozildi`);
   await run(`INSERT INTO access_log (user_id, student_id, action, ref) VALUES (2, 1, 'portal_' || 'password', '1'), (2, 1, 'take', '1')`);
 
-  await migrate('0004');
+  await migrate('0004', '0004');
 
   const names = (await many<{ name: string }>('PRAGMA table_info(applications)')).map((x) => x.name);
   expect(names.filter((x) => x.startsWith('portal'))).toEqual([]);
@@ -35,5 +35,15 @@ it('0004: the access to the universities\u2019 own sites is gone, everything els
     { id: 1, note: 'app_number,expected_on' }, { id: 4, note: 'courier,tracking' }, { id: 5, note: '' }, { id: 6, note: '' }, { id: 7, note: `${url} yozildi` },
   ]);
   expect(await many('SELECT action FROM access_log')).toEqual([{ action: 'take' }]);
+  expect(await one('PRAGMA foreign_key_check')).toBeNull();
+});
+
+it('0005 comes after it: the applications stay as they are, and every institution is put together anew', async () => {
+  const before = await many('SELECT * FROM applications ORDER BY id');
+  await env.DB.prepare('UPDATE institutions SET data_rev = rev').run();
+  await migrate('0005');
+  expect(await many('SELECT * FROM applications ORDER BY id')).toEqual(before);
+  expect(await one('SELECT data_rev FROM institutions')).toEqual({ data_rev: 0 });
+  expect(await many('SELECT * FROM briefs')).toEqual([]);
   expect(await one('PRAGMA foreign_key_check')).toBeNull();
 });

@@ -151,7 +151,12 @@ export interface CatalogHead {
   rates_on: string;
   rules: Rules;
 }
-/** GET /catalog/:country. */
+/** GET /catalog/:country/:slug, with everything there is to say about it. */
+export interface CatalogOne {
+  version: string;
+  university: CatalogUniversity;
+}
+/** GET /catalog/:country, each as the lists need it (`University.brief`). */
 export interface CatalogCountry {
   version: string;
   universities: CatalogUniversity[];

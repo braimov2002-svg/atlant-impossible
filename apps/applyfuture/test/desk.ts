@@ -2,7 +2,7 @@
 // or get in between of. The days are counted from today: what is out of date is worked out by the database's own clock.
 import { addDays, addMonths, tashkentToday } from '../src/shared/dates';
 import type { FactTable } from '../src/shared/facts';
-import type { DataFact, DataInstitution, DataProgram, FactRef, FactsDone } from '../src/shared/types';
+import type { CatalogCountry, CatalogOne, CatalogUniversity, DataFact, DataInstitution, DataProgram, FactRef, FactsDone } from '../src/shared/types';
 import { env, withDb, type Client } from './helpers';
 
 export const TODAY = tashkentToday();
@@ -41,6 +41,9 @@ export const draft = (slug: string, over: Record<string, unknown> = {}) => ({
   ...over,
 });
 
+/** The institutions of a country as their own pages tell them: with everything there is to say. */
+export const wholes = async (c: Client, country = 'KR'): Promise<CatalogUniversity[]> =>
+  Promise.all((await does(c)<CatalogCountry>('GET', `/catalog/${country}`)).universities.map(async (u) => (await does(c)<CatalogOne>('GET', `/catalog/${country}/${u.slug}`)).university));
 export const detailOf = async (c: Client, id: number): Promise<DataInstitution> => does(c)('GET', `/data/institutions/${id}`);
 /** Every row of an institution. */
 export const rowsOf = (d: Pick<DataInstitution, 'accreditations' | 'programs'>): DataFact[] => [...d.accreditations, ...d.programs.flatMap((p: DataProgram) => [p, ...p.facts])];

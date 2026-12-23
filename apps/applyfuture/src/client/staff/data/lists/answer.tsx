@@ -16,6 +16,7 @@ import { Btn, Choice, ErrorLine, Icon, Row, Rows, SearchBox, stopAtWrong, TextAr
 import { Tile } from '../../../ui/tile';
 import { useWords } from '../facts';
 import { deskOf } from '../institution/way';
+import { useLand } from './country';
 import { askers, requestsAt, type Wish } from './wishes';
 
 const WHY_NOT = ['dl_say_soon', 'dl_say_not_listed', 'dl_say_no_foreign', 'dl_say_not_found'] as const;
@@ -31,7 +32,8 @@ const Wrong = ({ children }: { children: string }) => <p className="field-error"
 
 /** `places`: what is entered, of which students see the active ones. `land`: the country they asked for, if we have it. */
 export function Answer({ wish, places, land, onClose }: { wish: Wish; places: DataPlace[]; land: DataCountry | undefined; onClose: () => void }) {
-  const { t, f } = useWords();
+  const { t } = useWords();
+  const called = useLand();
   const { lang: mine } = useApp();
   const act = useAction();
   const [first] = wish.requests;
@@ -134,14 +136,14 @@ export function Answer({ wish, places, land, onClose }: { wish: Wish; places: Da
             {place ? (
               <div className="dl-picked">
                 <Tile word={place.slug} size={44} />
-                <span className="row-main"><b>{place.name}</b><span className="row-sub">{line([place.city, f.country(place.country)])}</span></span>
+                <span className="row-main"><b>{place.name}</b><span className="row-sub">{line([place.city, called(place.country)])}</span></span>
                 <Btn kind="quiet" size="s" onClick={() => pick(null)}>{t('dl_a_other')}</Btn>
               </div>
             ) : (
               <>
                 <form onSubmit={(e) => { e.preventDefault(); form.current!.querySelector<HTMLElement>('.dl-which .row')?.focus(); }}><SearchBox label={t('dl_a_which')} value={words} onChange={setWords} /></form>
                 {tried && <Wrong>{t('dl_a_x_which')}</Wrong>}
-                {hits.length > 0 && <Rows label={t('dl_a_which')}>{hits.map((p) => <Row key={p.id} onClick={() => { setWords(''); pick(p.id); }} lead={<Tile word={p.slug} size={44} />} title={p.name} sub={line([p.city, f.country(p.country)])} />)}</Rows>}
+                {hits.length > 0 && <Rows label={t('dl_a_which')}>{hits.map((p) => <Row key={p.id} onClick={() => { setWords(''); pick(p.id); }} lead={<Tile word={p.slug} size={44} />} title={p.name} sub={line([p.city, called(p.country)])} />)}</Rows>}
                 {words.trim() && !hits.length && <p role="status">{t('dl_a_no_hit')}</p>}
                 <p className="muted">{wish.here && !wish.here.active ? <>{t('dl_a_unseen', { name: wish.here.name })} <Link className="link" to={deskOf(wish.here.id)}>{t('dl_w_open')}</Link></> : t('dl_a_first')}</p>
               </>

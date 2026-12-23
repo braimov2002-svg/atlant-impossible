@@ -119,7 +119,7 @@ export default {
     await s.press('Tahrirlash');
     const [edit, again] = ['Arizani o‘zgartirish', 'Qayta kiring'].map((name) => s.page.getByRole('dialog', { name }));
     await edit.getByLabel(/^Xodimimizga izoh/).fill('Yotoqxona ham kerak');
-    await s.ctx.clearCookies();
+    await s.api('POST', '/auth/logout');
     await edit.getByRole('button', { name: 'Saqlash' }).click();
     await again.getByLabel(/uchun parol$/).fill('boshqa-parol');
     await again.getByRole('button', { name: 'Kirish', exact: true }).click();
@@ -133,7 +133,8 @@ export default {
     await s.sees('Yotoqxona ham kerak');
   },
 
-  'whoever signs in in another window does not get the page of the last one': async (t) => {
+  // The app for a phone has one window.
+  'whoever signs in in another window does not get the page of the last one': Object.assign(async (t) => {
     const [s, other] = [await t.student({ name: 'Malika Karimova', profile: true }), await t.student({ name: 'Dilnoza Yusupova', profile: true })];
     await s.open('/settings');
     await s.sees('Malika Karimova');
@@ -145,7 +146,7 @@ export default {
     await s.press('Sozlamalar');
     await s.sees('Dilnoza Yusupova');
     await s.seesNot('Malika Karimova');
-  },
+  }, { app: false }),
 
   'an answer that breaks off on the way leaves a message and a way to try again': async (t) => {
     const g = await t.guest();
@@ -251,9 +252,13 @@ export default {
     await g.page.getByText('Shartlarga va shaxsiy').click({ position: { x: 12, y: 12 } });
     t.check((await agree.isChecked()) && g.ctx.pages().length === 1, 'the words beside the box have to tick it and nothing else');
     await agree.uncheck();
-    const [terms] = await Promise.all([g.ctx.waitForEvent('page'), g.page.getByRole('link', { name: /^Shartlar \(/ }).click()]);
-    await terms.getByRole('heading', { name: 'Foydalanish shartlari' }).waitFor();
-    await terms.close();
+    const terms = g.page.getByRole('link', { name: /^Shartlar \(/ });
+    if (t.app) await terms.click(); // over the app: phone-app.flow.mjs
+    else {
+      const [tab] = await Promise.all([g.ctx.waitForEvent('page'), terms.click()]);
+      await tab.getByRole('heading', { name: 'Foydalanish shartlari' }).waitFor();
+      await tab.close();
+    }
     t.check((await field(g, 'Parol').inputValue()) === t.PASSWORD && !(await agree.isChecked()), 'what was typed got lost');
     // A phone short of memory drops the page while the text is being read.
     await g.page.reload();
@@ -282,8 +287,8 @@ export default {
     await g.press('Kirish');
     await g.sees('Email yoki parol noto‘g‘ri.');
     await g.seesNot('Google orqali kirish bekor qilindi.');
-    const button = g.page.getByRole('link', { name: 'Google orqali davom etish' });
-    t.check((await button.getAttribute('href')) === '/api/auth/google/start?next=%2Fapps&lang=uz', `Google is asked with ${await button.getAttribute('href')}`);
+    const button = g.page.getByRole(t.app ? 'button' : 'link', { name: 'Google orqali davom etish' });
+    t.check(t.app || (await button.getAttribute('href')) === '/api/auth/google/start?next=%2Fapps&lang=uz', `Google is asked with ${await button.getAttribute('href')}`);
     t.check((await button.boundingBox()).y < (await field(g, 'Email').boundingBox()).y, 'Google should stand above the form');
     await g.open(new URL(g.page.url()).pathname + new URL(g.page.url()).search);
     await g.seesNot('Google orqali kirish bekor qilindi.');
@@ -384,7 +389,7 @@ export default {
     t.allow(/applyfuture/);
     const g = await t.guest();
     await g.open('/desktop-login?code=a%2Bb');
-    const button = g.page.getByRole('link', { name: 'Dasturni ochish' });
+    const button = g.page.getByRole('link', { name: 'Ilovani ochish' });
     t.check((await button.getAttribute('href')) === 'applyfuture://login?code=a%2Bb', 'the code does not reach the program');
     // Refused at Google: the program is waiting for an answer as well.
     await g.open('/desktop-login?error=google_denied');
@@ -393,7 +398,7 @@ export default {
     // In a window of its own: the browser's question whether to open the program takes every press in this one.
     const h = await t.guest();
     await h.open('/desktop-login');
-    await h.sees('Kirishni dasturdan boshlang');
+    await h.sees('Kirishni ilovadan boshlang');
     await h.press('Brauzerda davom etish');
     await h.at('/');
   },

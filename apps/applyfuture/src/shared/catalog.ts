@@ -203,6 +203,8 @@ export interface University {
   sources: Source[];
   accreditations: Accreditation[];
   programs: Program[];
+  /** As the lists have it, without the notes (publish.ts `briefOf`). The whole of it is read when somebody opens its page. */
+  brief?: true;
 }
 
 export const VISA_KINDS = ['funds', 'language', 'interview', 'document', 'fee', 'work', 'other'] as const;

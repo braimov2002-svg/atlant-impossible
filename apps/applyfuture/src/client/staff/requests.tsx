@@ -9,6 +9,7 @@ import { Btn, Empty, Flag, Mark, Page, Pager, Show, Tabs } from '../ui/kit';
 import { useWords } from './data/facts';
 import { deskOf } from './data/institution/way';
 import { Answer } from './data/lists/answer';
+import { useLand } from './data/lists/country';
 import { useNext } from './data/lists/next';
 import { PlaceSheet } from './data/lists/place-form';
 import { askers, keyOf, requestsAt, useEntered, useWishes, type Wish } from './data/lists/wishes';
@@ -85,9 +86,9 @@ function List({ requests: all, more, countries, places }: { requests: UniRequest
 /** The country the first of them named: a code of two letters, in requests of long ago whatever was typed. */
 const whereOf = (list: UniRequest[]) => list.find((r) => r.country)?.country ?? '';
 function Where({ country }: { country: string }) {
-  const { f } = useWords();
+  const land = useLand();
   if (!country) return null;
-  return <span className="dl-land">{isCountry(country) ? <><Flag country={country} />{f.country(country)}</> : country}</span>;
+  return <span className="dl-land">{isCountry(country) ? <><Flag country={country} />{land(country)}</> : country}</span>;
 }
 
 function Waiting({ wish, land, onAdd, onAnswer }: { wish: Wish; land: DataCountry | undefined; onAdd: (() => void) | undefined; onAnswer: () => void }) {

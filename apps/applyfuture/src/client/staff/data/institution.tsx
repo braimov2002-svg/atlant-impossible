@@ -12,10 +12,12 @@ import { Pages } from './institution/pages';
 import { Programs } from './institution/programs';
 import { Reports } from './institution/reports';
 import { deskOf, isThere, VIEWS, type View } from './institution/way';
+import { useDataDesk } from './lists/country';
 
 export default function Institution({ params }: PageProps) {
   const { t } = useWords();
   const q = useInstitution(params.id);
+  useDataDesk();
   const { query } = useRoute();
   const split = useMedia('(min-width: 1200px)');
   const view = VIEWS.find((v) => v === query.get('view')) ?? 'pages';

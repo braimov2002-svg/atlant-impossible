@@ -2,13 +2,12 @@
 import { useState } from 'react';
 import type { DataCountry, DataDesk } from '../../../shared/types';
 import { useApp, useMe } from '../../context';
-import { useGet } from '../../data';
 import { line } from '../../places/words';
 import { Link, setQuery, useRoute } from '../../router';
 import { Btn, CopyBtn, Empty, Flag, Icon, Meter, Page, Row, Rows, Section, Show } from '../../ui/kit';
 import { useMedia } from '../../ui/media';
 import { useWords } from './facts';
-import { allLack, coverOf, isEmpty, lacksOf, reportOf, StateMark, sumOf } from './lists/country';
+import { allLack, coverOf, isEmpty, lacksOf, reportOf, StateMark, sumOf, useDataDesk } from './lists/country';
 import { CountrySheet } from './lists/country-form';
 import { None, press } from './lists/table';
 
@@ -16,13 +15,13 @@ export default function Overview() {
   const { t } = useWords();
   const admin = useMe().role === 'admin';
   const { query } = useRoute();
-  const q = useGet<DataDesk>('/data');
+  const q = useDataDesk();
   /** Somebody comes from a wish of a student with the country it needs. */
   const asked = query.get('add');
   const [adding, setAdding] = useState(false);
   const code = asked && !q.data?.countries.some((c) => c.code === asked) ? asked : '';
   return (
-    <Page title={t('catalog')} actions={<Btn kind="line" size="s" icon="clipboard-text" to="/staff/data/log">{t('log')}</Btn>}>
+    <Page title={t('catalog')} actions={<Btn kind="line" size="s" icon="clipboard-text" to="/staff/data/log">{t('dl_log')}</Btn>}>
       <Show q={q} lines={10}>
         {({ countries, queue }) => (!countries.length ? (
           <Empty icon="globe" title={t('dl_no_countries')} action={admin && <Btn icon="plus" onClick={() => setAdding(true)}>{t('dl_add_country')}</Btn>}>{t(admin ? 'dl_no_countries_text' : 'dl_ask_admin')}</Empty>

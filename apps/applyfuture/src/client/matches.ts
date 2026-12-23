@@ -2,31 +2,31 @@
 import { useCallback, useMemo } from 'react';
 import { ABOUT } from '../shared/checklist';
 import { tashkentToday } from '../shared/dates';
-import type { Country, DocType } from '../shared/names';
+import type { DocType } from '../shared/names';
 import { cleanProfile, emptyProfile, type Profile } from '../shared/profile';
 import { findAll, type Found } from '../shared/find';
-import type { Catalog, CatalogCountry, CatalogHead, DocInfo, ProfileInfo } from '../shared/types';
-import { api } from './api';
-import { useApp } from './context';
+import type { Catalog, CatalogCountry, CatalogHead, CatalogOne, DocInfo, Place, ProfileInfo } from '../shared/types';
+import { api, ApiError } from './api';
+import { callCountries, useApp } from './context';
 import { invalidate, put, stillHere, useGet, useMany, type Query } from './data';
 import { tellGuest, useGuest, type Answers } from './guest';
 
 /** Large and seldom changed: asked again after ten minutes, or by `reload()` when an institution is not found in it. */
 const FRESH = 600_000;
 /** Which countries there are, open and coming, and the names of all institutions. */
-export const useHead = () => useGet<CatalogHead>('/catalog', FRESH);
+export function useHead() {
+  const head = useGet<CatalogHead>('/catalog', FRESH);
+  callCountries(head.data?.countries);
+  return head;
+}
 
 /**
- * The institutions of all open countries, or of those in `only`. There is something to show as soon as every
- * country has answered; one that could not be read is left out, and `error` says why.
+ * The institutions of all open countries, in short: what lists, filters and counts need. There is something to show as
+ * soon as every country has answered; one that could not be read is left out, and `error` says why.
  */
-export function useCatalog(only?: Country[]): Query<Catalog> {
+export function useCatalog(): Query<Catalog> {
   const head = useHead();
-  const wanted = only?.join();
-  const paths = useMemo(() => {
-    const open = head.data?.countries.filter((k) => k.state === 'open').map((k) => k.code) ?? [];
-    return open.filter((code) => wanted === undefined || wanted.split(',').includes(code)).map((code) => `/catalog/${code}`);
-  }, [head.data, wanted]);
+  const paths = useMemo(() => (head.data?.countries ?? []).filter((k) => k.state === 'open').map((k) => `/catalog/${k.code}`), [head.data]);
   const parts = useMany<CatalogCountry>(paths, FRESH);
   const come = parts.data.every((d, i) => d || parts.errors[i]);
   const some = !paths.length || parts.data.some(Boolean);
@@ -37,6 +37,19 @@ export function useCatalog(only?: Country[]): Query<Catalog> {
   const error = head.data ? parts.errors.find(Boolean) ?? null : head.error;
   const { reload: again } = head;
   const { reload: rest } = parts;
+  return { data, error, loading: !data && !error, reload: useCallback(async () => void (await Promise.all([again(), rest()])), [again, rest]) };
+}
+
+/** One institution with everything there is to say about it. Without `place`, and when students do not see it (any more), there is none in `data`. */
+export function useWhole(place?: Pick<Place, 'country' | 'slug'>): Query<Catalog> {
+  const head = useHead();
+  const one = useGet<CatalogOne>(place ? `/catalog/${place.country}/${place.slug}` : null, FRESH);
+  const none = !place || (one.error instanceof ApiError && one.error.status === 404);
+  const u = none ? undefined : one.data?.university;
+  const data = useMemo(() => (head.data && (none || u) ? { ...head.data, universities: u ? [u] : [] } : undefined), [head.data, none, u]);
+  const error = head.data ? (none ? null : one.error ?? null) : head.error;
+  const { reload: again } = head;
+  const { reload: rest } = one;
   return { data, error, loading: !data && !error, reload: useCallback(async () => void (await Promise.all([again(), rest()])), [again, rest]) };
 }
 
@@ -107,10 +120,11 @@ function papersHere(docs: DocInfo[] = []): DocType[] {
   const good = docs.filter((d) => d.part === 'main' && d.status !== 'rejected' && !(d.expires_on && d.expires_on < today) && (d.type === 'language_cert' || !ABOUT.includes(d.type)));
   return good.map((d) => d.type);
 }
-/** `about`: somebody else than who looks (our staff see a student's chances). `only`: these countries. */
-export function useChances(about?: Profile, only?: Country[]): Chances {
+/** `about`: somebody else than who looks (our staff see a student's chances). */
+export const useChances = (about?: Profile): Chances => useChancesIn(useCatalog(), about);
+/** In a part of the catalog. */
+export function useChancesIn(cat: Query<Catalog>, about?: Profile): Chances {
   const { user } = useApp();
-  const cat = useCatalog(only);
   const me = usePerson();
   // A student sees nobody's chances but their own, also while an answer is still being typed.
   const docs = useGet<{ documents: DocInfo[] }>(user?.role === 'student' ? '/documents' : null);

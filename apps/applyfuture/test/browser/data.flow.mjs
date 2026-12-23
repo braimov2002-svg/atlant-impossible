@@ -1,6 +1,6 @@
 // One institution on the desk, from its draft file to the visitor who finds it: /staff/data/import and /staff/data/u/:id.
-// Each walk brings in an institution of its own and deletes it at the end.
-import { readFileSync } from 'node:fs';
+// Each walk brings in something of its own and takes it away again at the end.
+import { moved } from '../../scripts/calendar.mjs';
 import { demoFiles } from '../../scripts/invent.mjs';
 
 const PRICE = 'Tuition 3100000 KRW per semester';
@@ -227,7 +227,7 @@ export default {
   'the visa rules of a country come in the same way': async (t) => {
     const { slug } = college();
     const rule = { source: 'visa', kind: 'document', citizenship: 'UZ', levels: ['phd'], note: { uz: `Hujjat ${slug}`, ru: `Документ ${slug}`, en: `A paper ${slug}` }, quote: 'One more paper is needed' };
-    const file = { country: 'KR', sources: { visa: { url: `https://${slug}.example/visa`, title: `Visa ${slug}`, kind: 'official', lang: 'en', seen_at: '2026-12-01' } }, country_visa_rules: [rule, { ...rule, quote: '' }] };
+    const file = { country: 'KR', sources: { visa: { url: `https://${slug}.example/visa`, title: `Visa ${slug}`, kind: 'official', lang: 'en', seen_at: moved('2026-12-01') } }, country_visa_rules: [rule, { ...rule, quote: '' }] };
     const p = await member(t, 'staff');
     await p.open('/staff/data/import');
     await chooses(p, ['country.json', file]);
@@ -285,7 +285,7 @@ export default {
     await press(p, PRICE, 'Confirm');
     await p.sees('Students read everything they need about this programme.');
     // What is added here belongs to this programme.
-    await p.press('Add: Document');
+    await p.press('Add a document');
     const form = p.page.locator('.da-form');
     await form.getByLabel('Document', { exact: true }).selectOption({ label: 'Recommendation letter' });
     await p.type(/^Words of the page/, 'A letter of recommendation');
@@ -329,8 +329,8 @@ export default {
     await gone(p);
     t.check((await read(p, id)).place.city === 'Daegu', 'mine was not saved');
 
-    const [saved] = await Promise.all([p.page.waitForEvent('download'), p.press('Download the file')]);
-    const out = JSON.parse(readFileSync(await saved.path(), 'utf8'));
+    const saved = await p.file(() => p.press('Download the file'));
+    const out = JSON.parse(saved.bytes.toString('utf8'));
     t.check(out.slug === file.slug && out.city === 'Daegu' && out.programs.length === 2, 'the file is about something else');
     await p.press('Import a newer file');
     await p.at('/staff/data/import');

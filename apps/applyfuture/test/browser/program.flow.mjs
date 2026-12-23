@@ -477,7 +477,7 @@ export default {
   },
 
   'a mistake is reported in a sheet, and our staff get it': async (t) => {
-    t.allow(/net::ERR_FAILED/);
+    t.allow(/net::ERR_FAILED|^429 POST/);
     const s = await t.student({ profile: true, lang: 'en' });
     await s.open(ENGLISH);
     await s.press('Report a mistake');
@@ -493,11 +493,13 @@ export default {
     await s.page.keyboard.press('Escape');
     await s.sees('You have unsaved changes');
     await s.press('Stay');
-    // It arrives, only its answer is lost: the second press does not make it two.
-    let left = 1;
-    await s.page.route('**/api/catalog/reports', async (r) => (left-- > 0 ? (await r.fetch(), await r.abort()) : r.fallback()));
+    // It arrives, only its answer is lost: pressing again does not make it two, not even after a refusal in between.
+    const first = [async (r) => (await r.fetch(), await r.abort()), (r) => r.fulfill({ status: 429, json: { error: 'too_many' } })];
+    await s.page.route('**/api/catalog/reports', (r) => (first.shift() ?? (() => r.fallback()))(r));
     await s.press('Send the report');
     await s.sees(/^No connection/);
+    await s.press('Send the report');
+    await s.sees(/^Too many attempts/);
     await s.press('Send the report');
     await s.sees('Thank you, your report is sent');
     await s.sees(/You will find our answer in your notifications/);

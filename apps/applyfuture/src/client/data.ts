@@ -237,8 +237,11 @@ export function useAction() {
       if (live.current) set({ busy: false, error: null });
       return out;
     } catch (error) {
-      lost.current = unsure(error) ? lost.current || now : 0;
-      if (unsure(error)) void invalidate(); // the page shows whether it has arrived
+      // Kept through refusals too: the first one may still have arrived.
+      if (unsure(error)) {
+        lost.current ||= now;
+        void invalidate(); // the page shows whether it has arrived
+      }
       if (live.current) set({ busy: false, error });
       return undefined;
     } finally {

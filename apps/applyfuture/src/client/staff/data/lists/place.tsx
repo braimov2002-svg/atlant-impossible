@@ -17,6 +17,9 @@ export function PlaceMark({ state }: { state: PlaceState }) {
   return <Mark tone={tone} icon={icon}>{t(`dl_p_${state}`)}</Mark>;
 }
 
+/** Everything of it is compared; only an administrator has to publish it. */
+export const isReady = (x: DataPlace) => x.state === 'draft' && x.recognised && x.confirmed > 0 && !x.drafts;
+
 /** What waits to be done about it, in words; nothing for one that is hidden on purpose. */
 export const todoOf = (x: DataPlace, open: boolean, { t }: RowWords): string[] =>
   x.state === 'hidden' ? [] : [
@@ -26,5 +29,5 @@ export const todoOf = (x: DataPlace, open: boolean, { t }: RowWords): string[] =
     x.reports > 0 && t('dl_t_reports', { n: x.reports }),
     !x.recognised && t('dl_t_recognition'),
     (x.state === 'draft' ? x.programs > 0 && !x.drafts && !x.confirmed : stateOf(x, open) === 'unseen' && (x.recognised || !x.confirmed)) && t('dl_t_confirm'),
-    x.state === 'draft' && x.recognised && x.confirmed > 0 && !x.drafts && t('dl_t_publish'),
+    isReady(x) && t('dl_t_publish'),
   ].filter((s) => s !== false);

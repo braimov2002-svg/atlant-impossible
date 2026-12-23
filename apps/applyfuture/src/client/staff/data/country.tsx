@@ -18,7 +18,7 @@ import { NOWHERE } from './institution/way';
 import { StateMark } from './lists/country';
 import { CountrySheet, settle } from './lists/country-form';
 import { useForm } from './lists/form';
-import { PlaceMark, stateOf, todoOf } from './lists/place';
+import { isReady, PlaceMark, stateOf, todoOf } from './lists/place';
 import { PlaceSheet } from './lists/place-form';
 import { None, press } from './lists/table';
 
@@ -97,6 +97,7 @@ function OfficialList({ country }: { country: DataCountry }) {
         <>
           <p className="dl-sum"><b className="figure">{f.num(institutions)}</b> {t('dl_of_list', { n: list.count })}</p>
           <Meter value={Math.min(institutions, list.count)} max={list.count} label={t('dl_cover', { n: list.count, x: institutions })} />
+          {institutions > list.count && <p>{t('dl_list_less')}</p>}
         </>
       ) : institutions > 0 && <p className="dl-sum"><b className="figure">{f.num(institutions)}</b> {t('dl_sum_places', { n: institutions })}</p>}
       {institutions > 0 && <p>{t('dl_published_seen', { n: published, m: active })}</p>}
@@ -189,7 +190,7 @@ function Seen({ country }: { country: DataCountry }) {
 // --- its institutions ----------------------------------------------------------------
 
 const AT_ONCE = 50;
-const SHOWN = ['todo', 'published', 'draft', 'hidden'] as const;
+const SHOWN = ['todo', 'ready', 'published', 'draft', 'hidden'] as const;
 type Shown = (typeof SHOWN)[number];
 
 function Places({ list, country }: { list: DataPlace[]; country: DataCountry }) {
@@ -202,7 +203,7 @@ function Places({ list, country }: { list: DataPlace[]; country: DataCountry }) 
   const open = country.state === 'open';
   const typed = query.get('q') ?? '';
   const show = SHOWN.find((k) => k === query.get('show'));
-  const is = (x: DataPlace, k: Shown) => (k === 'todo' ? todoOf(x, open, words).length > 0 : x.state === k);
+  const is = (x: DataPlace, k: Shown) => (k === 'todo' ? todoOf(x, open, words).length > 0 : k === 'ready' ? isReady(x) : x.state === k);
   const some = SHOWN.map((k) => ({ value: k, n: list.filter((x) => is(x, k)).length })).filter((o) => o.n || o.value === show);
   const found = findUniversities(typed, show ? list.filter((x) => is(x, show)) : list);
   const part = found.slice(0, most);

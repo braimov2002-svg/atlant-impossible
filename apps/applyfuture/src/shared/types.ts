@@ -204,10 +204,11 @@ export interface DataCountry {
   state: 'soon' | 'open' | 'hidden';
   /** The official list of recognised institutions, and how many are on it. */
   list: { name: string; url: string; count: number | null; at: string | null };
-  /** Entered here, whatever their state / published / really seen by students. */
+  /** Entered here, whatever their state / published / really seen by students / with everything compared, only not published yet. */
   institutions: number;
   published: number;
   active: number;
+  ready: number;
   /** Programmes entered, and those whose own row a moderator has confirmed. */
   programs: number;
   confirmed: number;

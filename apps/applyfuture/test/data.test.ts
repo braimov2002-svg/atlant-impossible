@@ -34,4 +34,13 @@ describe('the whole way', () => {
     expect(head.places).toHaveLength(4);
     expect(env).toBeTruthy();
   });
+
+  it('counts what only waits for an administrator to publish it', async () => {
+    const italy = async () => (await does(admin)('GET', '/data')).countries.find((k: { code: string }) => k.code === 'IT');
+    expect(await italy()).toMatchObject({ published: 1, ready: 0 });
+    await env.DB.prepare(`UPDATE institutions SET state = 'draft' WHERE country = 'IT'`).run();
+    expect(await italy()).toMatchObject({ published: 0, ready: 1 });
+    await env.DB.prepare(`UPDATE accreditations SET state = 'draft' WHERE institution_id IN (SELECT id FROM institutions WHERE country = 'IT')`).run();
+    expect(await italy()).toMatchObject({ published: 0, ready: 0 });
+  });
 });

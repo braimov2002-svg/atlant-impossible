@@ -46,7 +46,7 @@ export function packs(list: unknown[]): string[] {
 // --- which are seen, and in what state ---------------------------------------
 
 /** SQL: the recognition of `place` is confirmed, not too long ago, and has not run out. (The plus: of its own rows only, not of all in this state.) */
-const RECOGNISED = (place: string) => `EXISTS (SELECT 1 FROM accreditations a WHERE a.institution_id = ${place}.id AND +a.state = 'confirmed' AND a.said = 1 AND a.checked_at >= date('now', '+5 hours', '-${FRESH_MONTHS} months')
+export const RECOGNISED = (place: string) => `EXISTS (SELECT 1 FROM accreditations a WHERE a.institution_id = ${place}.id AND +a.state = 'confirmed' AND a.said = 1 AND a.checked_at >= date('now', '+5 hours', '-${FRESH_MONTHS} months')
     AND (a.valid_until IS NULL OR a.valid_until >= date('now', '+5 hours')))`;
 /** Students see an institution when it is published, its country is open, and it is recognised. */
 const SEEN = `(state = 'published' AND EXISTS (SELECT 1 FROM countries c WHERE c.code = institutions.country AND c.state = 'open') AND ${RECOGNISED('institutions')}

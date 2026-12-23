@@ -9,7 +9,7 @@ import { REPORT_PARTS, type DataCountry, type DataDesk, type DataGroup, type Dat
 import { refreshDrafts } from '../apps';
 import { adminOnly, staffOnly } from '../auth';
 import {
-  activeStmt, blocksOf, changeRow, detail, FACTS, factOf, LATER, lift, LOOK, OLD, packs, parentOf, placesOf, queueStmt, renew, stopWhen, touch, unchanged, visaOf, wasStopped, whole, type FactDb,
+  activeStmt, blocksOf, changeRow, detail, FACTS, factOf, LATER, lift, LOOK, OLD, packs, parentOf, placesOf, queueStmt, RECOGNISED, renew, stopWhen, touch, unchanged, visaOf, wasStopped, whole, type FactDb,
 } from '../catalog';
 import { all, bad, badWith, body, first, idOf, later, link, longText, need, paramId, parse, stmt, text, type Ctx, type Env, type P } from '../db';
 import { draftFile, importDraft } from '../drafts';
@@ -64,19 +64,20 @@ async function together(c: Ctx, list: D1PreparedStatement[], held = 'changed') {
 // --- the desk ----------------------------------------------------------------
 
 type CountryDb = Record<'code' | 'name_en' | 'name_uz' | 'name_ru' | 'currency' | 'time_zone' | 'state' | 'list_name' | 'list_url' | 'updated_at', string> & {
-  wave: number; list_count: number | null; list_checked_at: string | null; institutions: number; published: number; active: number; programs: number; confirmed: number; drafts: number; watching: number;
+  wave: number; list_count: number | null; list_checked_at: string | null; institutions: number; published: number; active: number; ready: number; programs: number; confirmed: number; drafts: number; watching: number;
 };
 const countries = async (db: D1Database, where = '1 = 1', ...p: P[]): Promise<DataCountry[]> =>
   (await all<CountryDb>(
     db,
     `SELECT c.*, count(i.id) AS institutions, count(i.id) FILTER (WHERE i.state = 'published') AS published, coalesce(sum(i.active), 0) AS active, coalesce(sum(i.programs), 0) AS programs,
+            count(i.id) FILTER (WHERE i.state = 'draft' AND i.confirmed > 0 AND i.drafts = 0 AND ${RECOGNISED('i')}) AS ready,
             coalesce(sum(i.confirmed), 0) AS confirmed, coalesce(sum(i.drafts), 0) + (SELECT count(*) FROM country_visa_rules v WHERE v.country = c.code AND v.state = 'draft') AS drafts,
             (SELECT count(*) FROM country_watch w WHERE w.country = c.code) AS watching
        FROM countries c LEFT JOIN institutions i ON i.country = c.code WHERE ${where} GROUP BY c.code ORDER BY c.wave, c.name_en`,
     ...p,
   )).map((r) => ({
     code: r.code, name: { uz: r.name_uz, ru: r.name_ru, en: r.name_en }, currency: r.currency as DataCountry['currency'], zone: r.time_zone, wave: r.wave, state: r.state as DataCountry['state'],
-    list: { name: r.list_name, url: r.list_url, count: r.list_count, at: r.list_checked_at }, institutions: r.institutions, published: r.published, active: r.active, programs: r.programs, confirmed: r.confirmed,
+    list: { name: r.list_name, url: r.list_url, count: r.list_count, at: r.list_checked_at }, institutions: r.institutions, published: r.published, active: r.active, ready: r.ready, programs: r.programs, confirmed: r.confirmed,
     drafts: r.drafts, watching: r.watching, updated_at: r.updated_at,
   }));
 

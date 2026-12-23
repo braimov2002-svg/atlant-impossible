@@ -757,6 +757,8 @@ export const data = dict({
 
   // the overview
   dl_waits: ['Hozir kutayotgan ishlar', 'Что ждёт сейчас', 'Waiting now'],
+  dl_wait_ready: ["{n:ta muassasa} e'lon qilishga tayyor", '{n:заведение готово|заведения готовы|заведений готовы} к публикации', '{n:institution|institutions} ready to be published'],
+  dl_wait_ready_text: ["Hammasi solishtirilgan, faqat e'lon qilish qoldi ({x}).", 'Всё сверено, осталось только опубликовать ({x}).', 'Everything is compared, only publishing is left ({x}).'],
   dl_wait_drafts: ["{n:ta ma'lumotni} sahifasi bilan solishtirish kerak", '{n:запись|записи|записей} нужно сверить со страницей', '{n:fact|facts} to compare with the page'],
   dl_wait_drafts_text: ["Tasdiqlanmaguncha talabalarga ko'rinmaydi.", 'До подтверждения студенты этого не видят.', 'Hidden from students until confirmed.'],
   dl_wait_old: ["{n:ta ma'lumot} eskirgan yoki tez orada eskiradi", '{n:запись устарела|записи устарели|записей устарели} или скоро устареют', '{n:fact is|facts are} out of date or will be soon'],
@@ -861,6 +863,7 @@ export const data = dict({
     'No official list is named yet. Without it nobody can say how many institutions are left.',
   ],
   dl_list_no_count: ["Ro'yxatda nechta muassasa borligi yozilmagan, shuning uchun qancha qolgani ma'lum emas.", 'Не указано, сколько заведений в списке, поэтому неизвестно, сколько осталось.', 'It is not said how many are on the list, so nobody knows how many are left.'],
+  dl_list_less: ["Kiritilgani ro'yxatdagidan ko'p. Ro'yxatdagi sonni tekshiring.", 'Внесено больше, чем в списке. Проверьте число в списке.', 'More are entered than the list has. Check the number on the list.'],
   dl_list_name: ["Ro'yxatni ko'rsatish", 'Указать список', 'Name the list'],
   dl_list_admin: ["Uni administrator ko'rsatadi.", 'Его указывает администратор.', 'An administrator names it.'],
   dl_list_still: ["Ro'yxatda hamon {n}\u00a0ta", 'В списке по-прежнему\u00a0{n}', 'The list still says\u00a0{n}'],
@@ -921,6 +924,7 @@ export const data = dict({
   dl_filter: ["Ko'rsatish", 'Показать', 'Show'],
   dl_show_all: ['Hammasi ({n})', 'Все ({n})', 'All ({n})'],
   dl_show_todo: ['Ish kutayotganlari ({n})', 'Ждут работы ({n})', 'With something to do ({n})'],
+  dl_show_ready: ["E'lon qilishga tayyorlari ({n})", 'Готовые к публикации ({n})', 'Ready to be published ({n})'],
   dl_show_published: ["E'lon qilinganlari ({n})", 'Опубликованные ({n})', 'Published ({n})'],
   dl_show_draft: ["E'lon qilinmaganlari ({n})", 'Неопубликованные ({n})', 'Not published ({n})'],
   dl_show_hidden: ['Yashirilganlari ({n})', 'Скрытые ({n})', 'Hidden ({n})'],

@@ -2,7 +2,6 @@
    sign of the app on the other. */
 .ac { --ac-head: 64px; display: grid; min-height: calc(100dvh - var(--ac-head)); margin-bottom: -64px; /* the panel stands on the foot of the page */ }
 .ac-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; align-content: start; width: 100%; max-width: 560px; margin-inline: auto; padding: 20px var(--gap) 64px; }
-.ac-title:focus { outline: none; /* no control: the cursor only rests here when the page has changed */ }
 .ac-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
 .ac-link { justify-self: start; padding: 12px 0; margin: -12px 0; /* as high as a thumb, without pushing anything away */ }
 .ac-texts { display: flex; flex-wrap: wrap; column-gap: 20px; padding-left: 36px; /* under the words of the tick */ }

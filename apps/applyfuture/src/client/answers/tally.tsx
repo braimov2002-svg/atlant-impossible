@@ -1,6 +1,6 @@
 // The numbers A, B and C, which move with every answer: beside the questions on a computer, above the
 // menu on a phone. Where there is nothing to count yet it says so instead.
-import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useMemo, type ReactNode } from 'react';
 import { results, wishesOf, type Found } from '../../shared/find';
 import type { Group } from '../../shared/judge';
 import { QUESTIONS } from '../../shared/profile';
@@ -11,7 +11,7 @@ import { useChances } from '../matches';
 import { useDraft } from '../profile/draft';
 import { awaited } from '../study/countries';
 import { GroupLetter } from '../ui/checks';
-import { Btn, IconBtn } from '../ui/kit';
+import { Btn, IconBtn, useCalm } from '../ui/kit';
 import { answered, askedBy, NOTHING, type Asked } from './steps';
 import '../css/answers.css';
 
@@ -44,15 +44,6 @@ export function useTally(): Tally {
   }, [all, catalog, error, reload, p, f]);
 }
 
-/** What stood there for a moment without a change: a screen reader need not hear every number on the way. */
-function useCalm(text: string) {
-  const [calm, setCalm] = useState(text);
-  useEffect(() => {
-    const id = setTimeout(setCalm, 1200, text);
-    return () => clearTimeout(id);
-  }, [text]);
-  return calm;
-}
 /** All of it in one sentence, for whoever does not see it. Once on a page. */
 function Spoken({ tally: { is, groups: g, soon } }: { tally: Tally }) {
   const t = useT(answers);

@@ -1,11 +1,12 @@
 // The frame around the pages: the menu line, and the head and foot of the public pages.
-import type { ReactNode } from 'react';
+import { useEffect, type ReactNode } from 'react';
 import { uzText, type Lang } from '../../shared/names';
 import type { Role } from '../../shared/types';
 import { useApp, useFmt, useT } from '../context';
+import { desktop } from '../desktop';
 import { common } from '../i18n/common';
 import { dict } from '../i18n';
-import { Link, useRoute } from '../router';
+import { go, Link, useRoute } from '../router';
 import { Avatar, Btn, Count, Icon } from './kit';
 import type { IconName } from './icons';
 import { Logo } from './logo';
@@ -66,16 +67,28 @@ function here(places: Place[], path: string) {
   return best;
 }
 
+/** In the program for computers a number with Ctrl (⌘ on a Mac) opens the places of the menu, counted from the top. */
+const keys = (n: number) => (desktop!.platform === 'darwin' ? { 'aria-keyshortcuts': `Meta+${n}`, 'data-keys': `⌘${n}` } : { 'aria-keyshortcuts': `Control+${n}`, 'data-keys': `Ctrl+${n}` });
+
 function Bar({ places, kind }: { places: Place[]; kind: 'slim' | 'wide' }) {
   const { pulse } = useApp();
   const t = useT(common);
   const { path } = useRoute();
   const at = here(places, path);
+  useEffect(() => {
+    if (!desktop || kind === 'slim') return;
+    const press = (e: KeyboardEvent) => {
+      const to = places[Number(e.key) - 1]?.to;
+      if (to && (e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && !document.querySelector('dialog[open]')) void go(to);
+    };
+    window.addEventListener('keydown', press);
+    return () => window.removeEventListener('keydown', press);
+  }, [places, kind]);
   return (
     <nav className="nav" aria-label={t('menu')} style={{ '--n': places.length, '--i': Math.max(0, at) } as React.CSSProperties}>
       {at >= 0 && <span className="nav-ring" aria-hidden="true" />}
       {places.map((p, i) => (
-        <Link key={p.to} to={p.to} className="nav-item" aria-current={i === at ? 'page' : undefined}>
+        <Link key={p.to} to={p.to} className="nav-item" aria-current={i === at ? 'page' : undefined} {...(desktop && kind === 'wide' && keys(i + 1))} aria-label={p.count && pulse?.[p.count] ? `${t(p.label)}: ${pulse[p.count]}` : undefined}>
           <Icon name={(i === at && ['house', 'buildings', 'paper-plane-tilt', 'files', 'user-circle', 'chat-circle-text', 'gear', 'squares-four', 'tray', 'graduation-cap', 'users-three', 'question'].includes(p.icon) ? `${p.icon}/fill` : p.icon) as IconName} size={kind === 'slim' ? 25 : 22} />
           {p.count && <Count n={pulse?.[p.count]} />}
           <span>{t(kind === 'slim' && p.label === 'study' ? 'explore' : p.label)}</span>

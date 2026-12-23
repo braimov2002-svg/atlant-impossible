@@ -1,5 +1,5 @@
 // One conversation: a student and our staff.
-import { Fragment, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { Fragment, useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { flushSync } from 'react-dom';
 import { tashkentToday } from '../../shared/dates';
 import type { Message, Person } from '../../shared/types';
@@ -14,6 +14,7 @@ import { Btn, ErrorLine, Icon, IconBtn, Show } from './kit';
 const texts = dict({
   write: ['Xabar yozing', 'Напишите сообщение', 'Write a message'],
   list: ['Yozishma', 'Переписка', 'The conversation'],
+  you: ['Siz', 'Вы', 'You'],
   read: ["o'qildi", 'прочитано', 'read'],
   sending: ['yuborilmoqda', 'отправляем', 'sending'],
   not_sent: ['Yuborilmadi.', 'Не отправлено.', 'Not sent.'],
@@ -113,6 +114,16 @@ export function Chat({ student, application, empty }: { student?: number; applic
   useEffect(() => {
     if (waiting.some(there)) setWaiting((w) => w.filter((x) => !there(x)));
   }, [newest, waiting]);
+  // Only what comes from now on is read aloud, not everything that was there.
+  const [aloud, setAloud] = useState(false);
+  useEffect(() => {
+    setAloud(false);
+    if (!list) return;
+    const timer = setTimeout(setAloud, 500, true);
+    return () => clearTimeout(timer);
+  }, [!list, past]);
+
+  const id = useId();
   const over = text.trim().length - LONGEST;
   const submit = () => {
     const body = text.trim();
@@ -123,7 +134,7 @@ export function Chat({ student, application, empty }: { student?: number; applic
 
   return (
     <div className="chat">
-      <div className="chat-list" ref={box} tabIndex={0} role="log" aria-label={t('list')} onScroll={(e) => { const el = e.currentTarget; near.current = el.scrollHeight - el.scrollTop - el.clientHeight < 80; }}>
+      <div className="chat-list" ref={box} tabIndex={0} role="log" aria-live={aloud && !older.busy ? 'polite' : 'off'} aria-label={t('list')} onScroll={(e) => { const el = e.currentTarget; near.current = el.scrollHeight - el.scrollTop - el.clientHeight < 80; }}>
         <Show q={q}>
           {() => (
             <>
@@ -138,7 +149,7 @@ export function Chat({ student, application, empty }: { student?: number; applic
                   <Fragment key={m.id}>
                     {head}
                     <div className={`chat-msg ${mine ? 'mine' : ''}`}>
-                      {!mine && <b className="chat-who">{m.author}</b>}
+                      <b className={mine ? 'sr' : 'chat-who'}>{mine ? t('you') : m.author}</b>
                       <p>{withLinks(m.body)}</p>
                       <small>
                         {m.application_id && m.application_id !== application && <Link to={staff ? `/staff/queue/${m.application_id}` : `/apps/${m.application_id}`}>{t('about_app')}</Link>}
@@ -154,7 +165,8 @@ export function Chat({ student, application, empty }: { student?: number; applic
           )}
         </Show>
         {waiting.map((w) => (
-          <div key={w.key} className={`chat-msg mine ${w.error ? 'failed' : 'going'}`}>
+          <div key={w.key} aria-live="off" className={`chat-msg mine ${w.error ? 'failed' : 'going'}`}>
+            <b className="sr">{t('you')}</b>
             <p>{w.body}</p>
             {w.error ? <small role="alert">{t('not_sent')} {errorText(w.error)} <button type="button" className="link" onClick={() => void send(w.body, w)}>{t('retry')}</button></small> : <small>{t('sending')}</small>}
           </div>
@@ -162,7 +174,7 @@ export function Chat({ student, application, empty }: { student?: number; applic
       </div>
       <form className="chat-form" onSubmit={(e) => { e.preventDefault(); submit(); }}>
         <textarea
-          className="input" rows={1} data-first aria-label={t('write')} placeholder={t('write')} value={text} onChange={(e) => setText(e.target.value)}
+          className="input" rows={1} data-first aria-invalid={over > 0} aria-describedby={over > 0 ? id : undefined} aria-label={t('write')} placeholder={t('write')} value={text} onChange={(e) => setText(e.target.value)}
           onKeyDown={(e) => {
             // On a computer Enter sends and Shift+Enter begins a new line; a phone's Enter is only a new line.
             if (e.key !== 'Enter' || e.shiftKey || e.nativeEvent.isComposing || window.matchMedia('(pointer: coarse)').matches) return;
@@ -170,9 +182,9 @@ export function Chat({ student, application, empty }: { student?: number; applic
             submit();
           }}
         />
-        <IconBtn icon="paper-plane-tilt/fill" label={t('send')} disabled={!text.trim() || over > 0} onClick={submit} className="chat-send" />
+        <IconBtn icon="paper-plane-tilt/fill" label={t('send')} aria-disabled={!text.trim() || over > 0} onClick={submit} className="chat-send" />
       </form>
-      {over > 0 && <p className="field-error">{t('too_long', { n: over })}</p>}
+      {over > 0 && <p className="field-error" id={id}>{t('too_long', { n: over })}</p>}
     </div>
   );
 }

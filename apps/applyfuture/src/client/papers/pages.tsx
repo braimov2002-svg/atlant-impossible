@@ -9,6 +9,7 @@ import { Zoom } from '../ui/viewer';
 const texts = dict({
   pages: ['Sahifalar', 'Страницы', 'Pages'],
   page_n: ['{n}-sahifa', 'Страница {n}', 'Page {n}'],
+  page_of: ['{n}-sahifa, jami {all} ta', 'Страница {n} из {all}', 'Page {n} of {all}'],
   page_small: ['{n}-sahifa, rasm kichik', 'Страница {n}, фото маленькое', 'Page {n}, the picture is small'],
   small: ["Bu rasm kichik, yozuvni o'qib bo'lmasligi mumkin. Yaxshisi, yaqinroqdan qayta suratga oling.", 'Это фото маленькое, текст может не читаться. Лучше переснимите поближе.', 'This picture is small, so the text may be hard to read. It is better to take it again, closer up.'],
   turn: ['Burish', 'Повернуть', 'Turn'],
@@ -60,6 +61,7 @@ export function Pages({ pages, onChange, off, children }: { pages: PageShot[]; o
   };
   return (
     <div className="stack g12">
+      <p className="sr" role="status">{many && t('page_of', { n: i + 1, all: pages.length })}</p>
       <Zoom key={page.id} name={t('page_n', { n: i + 1 })}><Look shot={page} /></Zoom>
       {many && (
         <ol ref={strip} className="pa-strip" aria-label={t('pages')}>
@@ -74,8 +76,8 @@ export function Pages({ pages, onChange, off, children }: { pages: PageShot[]; o
       )}
       <div className="pa-tools">
         <button type="button" disabled={off} onClick={() => onChange(pages.map((p) => (p === page ? { ...p, turns: (p.turns + 1) % 4 } : p)))}><Icon name="arrow-clockwise" />{t('turn')}</button>
-        {many && <button type="button" disabled={off || i === 0} onClick={() => move(-1)}><Icon name="arrow-left" />{t('earlier')}</button>}
-        {many && <button type="button" disabled={off || i === pages.length - 1} onClick={() => move(1)}><Icon name="arrow-right" />{t('later')}</button>}
+        {many && <button type="button" disabled={off} aria-disabled={i === 0} onClick={() => i > 0 && move(-1)}><Icon name="arrow-left" />{t('earlier')}</button>}
+        {many && <button type="button" disabled={off} aria-disabled={i === pages.length - 1} onClick={() => i < pages.length - 1 && move(1)}><Icon name="arrow-right" />{t('later')}</button>}
         <button type="button" disabled={off} onClick={remove}><Icon name="trash" />{t('drop')}</button>
       </div>
       {page.small && <Banner tone="warn">{t('small')}</Banner>}

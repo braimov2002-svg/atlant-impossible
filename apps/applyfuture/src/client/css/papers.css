@@ -62,6 +62,7 @@
 .pa-mine { width: calc(100% + 20px); margin-inline: -10px; padding: 9px 10px; }
 .pa-mine > .row-main { min-height: 0; padding-block: 3px; }
 .pa-mine[aria-current] { background: var(--tint); }
+@media (forced-colors: active) { .pa-mine[aria-current] { outline: 2px solid; } }
 /* Stays beside the list and ends where the window does, over the empty space below the page too. */
 .pa-shelf { max-height: calc(100dvh - 86px); margin: 14px -12px -72px; padding: 0 12px 20px; overflow-y: auto; scrollbar-width: thin; }
 .section-head + .pa-all { margin-top: 18px; }
@@ -89,7 +90,7 @@
 .pa-tools { display: flex; justify-content: center; gap: 4px; }
 .pa-tools button { flex: 0 1 112px; display: grid; justify-items: center; align-content: start; gap: 4px; min-height: 56px; padding: 6px 2px; border-radius: 8px; font-size: 0.875rem; font-weight: 600; line-height: 1.2; text-align: center; }
 @media (hover: hover) { .pa-tools button:hover { background: var(--tint); } }
-.pa-tools button:disabled { opacity: 0.4; cursor: not-allowed; }
+.pa-tools :is(:disabled, [aria-disabled='true']) { opacity: 0.4; cursor: not-allowed; }
 .pa-file { flex-wrap: wrap; padding: 12px 14px; border-radius: var(--r); background: var(--tint); overflow-wrap: anywhere; }
 /* A name too long for one line beside the button gets the line to itself. */
 .pa-file > .row-main { flex-basis: 180px; }

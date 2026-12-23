@@ -296,18 +296,19 @@ export function UploadSheet({ what, student, files, about, next, onClose, onDone
   leaving.current = leave;
   const close = async () => void ((await leave()) && onClose());
 
+  const going = (part: number) => (!way ? t('making') : way.waits ? t('waiting') : part < 1 ? t('uploading', { n: Math.round(part * 100) }) : t('saving'));
   const kinds = t(picture ? 'picture_kinds' : 'file_kinds');
   const camera = <Pick camera icon="camera" kind={picture ? 'line' : 'main'} onPick={take}>{t('photo')}</Pick>;
   const folder = <Pick first icon="folder-simple" kind={touch && !picture ? 'line' : 'main'} many={!picture} pdf={!picture} onPick={take}>{t('file')}</Pick>;
   // Each with a key: a «stop» that turns into the «upload» button under the finger would send everything again.
   const foot = busy ? (
-    <div key="going" ref={now} className="pa-going" role="status">
-      <span>{!way ? t('making') : way.waits ? t('waiting') : way.part < 1 ? t('uploading', { n: Math.round(way.part * 100) }) : t('saving')}</span>
-      {(way?.part !== 1 || way.waits) && <Btn kind="quiet" size="s" onClick={halt}>{t('stop')}</Btn>}
+    <div key="going" ref={now} className="pa-going">
+      <span>{going(way?.part ?? 0)}</span>
+      <Btn kind="quiet" size="s" busy={way?.part === 1 && !way.waits} onClick={halt}>{t('stop')}</Btn>
       <Meter value={Math.round((way?.part ?? 0) * 100)} label={t('upload')} />
     </div>
   ) : opening ? (
-    <p className="pa-wait" role="status"><Spinner />{t('opening')}</p>
+    <p className="pa-wait"><Spinner />{t('opening')}</p>
   ) : chosen ? (
     <div key="send" ref={now} className="pa-foot"><ErrorLine error={error} /><Btn icon="upload-simple" type="submit" form={form}>{t(error ? 'retry' : 'upload')}</Btn></div>
   ) : touch ? (
@@ -317,6 +318,8 @@ export function UploadSheet({ what, student, files, about, next, onClose, onDone
   return (
     <Sheet title={name(paper)} onClose={() => void close()} foot={foot}>
       {(busy || pages.length > 0) && <Keep ask={leaving} />}
+      {/* Said at every quarter, not at every number. */}
+      <p className="sr" role="status">{busy ? going(Math.floor((way?.part ?? 0) * 4) / 4) : opening && t('opening')}</p>
       <form id={form} ref={body} className="stack g20" onSubmit={(e) => { e.preventDefault(); void send(); }}>
         {what.reason && <Banner tone="bad" title={t('why')}>{what.reason}</Banner>}
         {what.note && <Banner>{f.text(what.note)}</Banner>}

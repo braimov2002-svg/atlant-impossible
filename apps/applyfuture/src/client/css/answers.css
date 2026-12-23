@@ -35,14 +35,15 @@
 .an-way li { position: relative; }
 .an-way li + li::before { content: ''; position: absolute; top: 21px; left: calc(-50% + 22px); right: calc(50% + 22px); height: 2px; background: var(--tint-2); }
 .an-way a { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; align-content: start; gap: 5px; min-height: 64px; padding: 6px 2px; border-radius: 10px; color: var(--muted); font-size: 0.8125rem; font-weight: 600; line-height: 1.25; text-align: center; text-decoration: none; }
-.an-name { white-space: nowrap; }
-@container (max-width: 345px) { .an-name { font-size: 0.75rem; } }
-.an-dot { display: grid; place-items: center; width: 32px; height: 32px; border: 2px solid var(--edge); border-radius: 50%; background: var(--card); color: var(--ink); font-size: 0.9375rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+/* Five names in one line: they grow with the letters of the reader only as far as there is room. */
+.an-name { font-size: min(1em, 3.75cqi); white-space: nowrap; }
+@container (max-width: 345px) { .an-name { font-size: min(0.75rem, 3.75cqi); } }
+.an-dot { display: grid; place-items: center; width: 32px; height: 32px; border: 2px solid var(--edge); border-radius: 50%; background: var(--card); color: var(--ink); font-size: min(0.9375rem, 21px); font-weight: 700; font-variant-numeric: tabular-nums; }
 .an-way .done .an-dot { border-color: transparent; background: var(--soft); color: var(--on-soft); }
 .an-way [aria-current] { color: var(--ink); }
-.an-way [aria-current] .an-dot { border-color: var(--main); background: var(--main); color: var(--on-main); }
+.an-way [aria-current] .an-dot { border-color: var(--main); background: var(--main); color: var(--on-main); forced-color-adjust: none; }
 @media (hover: hover) { .an-way a:hover .an-name { text-decoration: underline; text-underline-offset: 0.18em; } }
-@container (min-width: 560px) {
+@container (min-width: 35em) {
   .an-way > ol { display: flex; gap: 10px; }
   .an-way li { display: flex; flex: 1 1 auto; align-items: center; gap: 10px; }
   .an-way li:last-child { flex: none; }
@@ -77,6 +78,21 @@ html:has(.public) .an-bar { bottom: 0; padding-bottom: calc(8px + env(safe-area-
   .page:has(.an-bar) { padding-bottom: calc(var(--bar) + var(--an-bar) + 32px); }
   html:has(.an-bar) .public-foot { margin-top: 0; padding-bottom: calc(var(--an-bar) + 24px); }
 }
+@media (max-width: 22em) {
+  html:has(.an-fail) { --an-bar: calc(205px + env(safe-area-inset-bottom)); }
+  .an-line, .an-bar .an-three { gap: 8px; }
+  .an-line > .btn { padding-inline: 10px; }
+}
+/* With large letters its button goes below the numbers, and there is room either for them or for what went wrong. */
+@media (max-width: 18em) {
+  html:has(.an-bar) { --an-bar: calc(121px + env(safe-area-inset-bottom)); }
+  html:has(.an-fail) { --an-bar: calc(260px + env(safe-area-inset-bottom)); }
+  .an-line, .an-fail { flex-wrap: wrap; }
+  .an-line > .btn, .an-fail > .btn { flex: 1 1 100%; }
+  .an-fail > .grow { flex-basis: 70%; }
+  .an-fail ~ .an-line { display: none; }
+}
+@media (max-width: 1023px) and (max-height: 20em) { .an-bar { position: static; margin-inline: calc(var(--gap) * -1); } html:has(.an-bar) { --an-bar: 0px; scroll-padding-bottom: 16px; } }
 @media (max-width: 599px) { .an-onward > .pf-next { flex: 1 1 auto; } }
 @media (min-width: 1024px) {
   .an { gap: 48px; grid-template-columns: minmax(0, 1fr) 304px; }

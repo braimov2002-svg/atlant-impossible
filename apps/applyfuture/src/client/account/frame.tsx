@@ -3,12 +3,13 @@
 import { useEffect, useRef, type ReactNode } from 'react';
 import { useT } from '../context';
 import { common } from '../i18n/common';
+import { useHeading } from '../ui/kit';
 import { Summit } from '../ui/logo';
 import '../css/account.css';
 
 export function Frame({ title, lead, children }: { title: string; lead?: ReactNode; children?: ReactNode }) {
   const t = useT(common);
-  const head = useRef<HTMLHeadingElement>(null);
+  const head = useHeading();
   const said = useRef(title);
   useEffect(() => {
     document.title = `${title} — ApplyFuture`;

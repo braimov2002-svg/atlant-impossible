@@ -192,7 +192,13 @@ function Results({ all, catalog, profile, told }: { all: Found[]; catalog: Catal
           </Active>
           {outside > 0 && <p>{t('outside', { n: outside })} <button type="button" className="link" onClick={() => change({ f: { ...NO_FILTER, q: f.q }, saved: false, unlock: null })}>{t('search_all')}</button></p>}
         </div>
-        {beside && <aside className="rs-side" aria-label={t('filters')}>{controls}</aside>}
+        {beside && (
+          <aside className="rs-side" aria-label={t('filters')}>
+            {/* Whoever uses the keys need not go through all of them. */}
+            {part.length > 0 && <Btn size="s" className="rs-past" onClick={() => document.querySelector<HTMLElement>(`#${LIST} .fr-title`)?.focus()}>{t('to_results')}</Btn>}
+            {controls}
+          </aside>
+        )}
         <div id={LIST} className="rs-list" {...(plain || !total ? {} : { role: 'tabpanel', 'aria-labelledby': tabOf(group) })}>
           {plain && <div className="rs-hits" role="status">{hits && <h2 className="h2 rs-answer">{hits}</h2>}</div>}
           {!total ? (q && !outside ? <Missing name={q} /> : ways) : (
@@ -219,7 +225,10 @@ function Results({ all, catalog, profile, told }: { all: Found[]; catalog: Catal
       {coming}
       {telling.sheet}
       {sheet && !beside && (
-        <Sheet tall title={t('filters')} onClose={() => setSheet(false)} foot={<Btn full disabled={!total} onClick={() => setSheet(false)}>{total ? t('show_n', { n: total }) : t('show_none')}</Btn>}>{controls}</Sheet>
+        <Sheet tall title={t('filters')} onClose={() => setSheet(false)} foot={<Btn full disabled={!total} onClick={() => setSheet(false)}>{total ? t('show_n', { n: total }) : t('show_none')}</Btn>}>
+          <p className="sr" role="status">{total ? t('found', { n: total }) : t('show_none')}</p>
+          {controls}
+        </Sheet>
       )}
     </>
   );

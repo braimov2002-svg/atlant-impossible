@@ -68,6 +68,8 @@ export interface BtnProps {
   className?: string;
   'aria-label'?: string;
   'aria-describedby'?: string;
+  /** Where a press switches the button off: `disabled` would take the focus away from under the finger. */
+  'aria-disabled'?: boolean;
 }
 export function Btn({ children, kind = 'main', size = 'm', icon, busy, full, disabled, to, href, download, type = 'button', form, onClick, className, ...aria }: BtnProps) {
   const cls = cx('btn', kind !== 'main' && kind, size !== 'm' && size, full && 'full', className);
@@ -78,7 +80,7 @@ export function Btn({ children, kind = 'main', size = 'm', icon, busy, full, dis
 }
 /** A round button with only a picture; `label` is read aloud and shown on hover. */
 export function IconBtn({ icon, label, to, href, download, onClick, count, disabled, size = 24, className, ...rest }: {
-  icon: IconName; label: string; to?: string; href?: string; /** `href` is a file to keep: no window opens for it. */ download?: boolean; onClick?: () => void; count?: number; disabled?: boolean; size?: number; className?: string; 'aria-expanded'?: boolean; 'aria-pressed'?: boolean;
+  icon: IconName; label: string; to?: string; href?: string; /** `href` is a file to keep: no window opens for it. */ download?: boolean; onClick?: () => void; count?: number; disabled?: boolean; size?: number; className?: string; 'aria-expanded'?: boolean; 'aria-pressed'?: boolean; 'aria-haspopup'?: 'menu'; 'aria-disabled'?: boolean;
 }) {
   const inside = <><Icon name={icon} size={size} /><Count n={count} /></>;
   const props = { className: cx('icon-btn', className), 'aria-label': count ? `${label}: ${count}` : label, title: label, ...rest };
@@ -120,12 +122,10 @@ export function Banner({ tone = 'plain', title, children, icon, action }: { tone
     </div>
   );
 }
-/** What went wrong with a change, next to its button; at the end of a long form it comes into sight. */
+/** What went wrong with a change, next to its button. */
 export function ErrorLine({ error }: { error: unknown }) {
   const text = useErrorText();
-  const line = useRef<HTMLParagraphElement>(null);
-  useEffect(() => void line.current?.scrollIntoView({ block: 'nearest' }), [error]);
-  return error ? <p className="field-error" role="alert" ref={line}><Icon name="warning-circle/fill" size={18} />{text(error)}</p> : null;
+  return error ? <p className="field-error" role="alert"><Icon name="warning-circle/fill" size={18} />{text(error)}</p> : null;
 }
 export function Empty({ icon, title, children, action }: { icon: IconName; title: ReactNode; children?: ReactNode; action?: ReactNode }) {
   return (
@@ -146,6 +146,15 @@ export function Skeleton({ lines = 3, rows }: { lines?: number; rows?: number })
       {rows ? Array.from({ length: rows }, (_, i) => <div key={i} className="row"><span className="skeleton pic" /><span className="stack g8 grow">{words(2, i)}</span></div>) : words(lines)}
     </div>
   );
+}
+/** What stood there for a moment without a change: a screen reader need not hear every number on the way. */
+export function useCalm<T extends string>(text: T) {
+  const [calm, setCalm] = useState(text);
+  useEffect(() => {
+    const id = setTimeout(setCalm, 1200, text);
+    return () => clearTimeout(id);
+  }, [text]);
+  return calm;
 }
 /** Loading, trouble or the content of useGet. What was loaded before stays on screen when a refresh fails. `wait` is the outline of a page that is more than `lines` of words. */
 export function Show<T>({ q, children, lines, wait }: { q: Query<T>; children: (data: T) => ReactNode; lines?: number; wait?: ReactNode }) {
@@ -274,15 +283,16 @@ export function Password({ label, hint, error, optional, value, onChange, ...res
 /** Search box; `label` is only read aloud. */
 export function SearchBox({ value, onChange, label, placeholder, autoFocus }: { value: string; onChange: (v: string) => void; label: string; placeholder?: string; autoFocus?: boolean }) {
   const t = useT(common);
+  const field = useRef<HTMLInputElement>(null);
   return (
     <div className="with-icon" role="search">
       <Icon name="magnifying-glass" />
       <input
-        className="input" type="text" inputMode="search" enterKeyHint="search" aria-label={label} placeholder={placeholder ?? label} value={value} onChange={(e) => onChange(e.target.value)} autoFocus={autoFocus} autoComplete="off" spellCheck={false}
+        ref={field} className="input" type="text" inputMode="search" enterKeyHint="search" aria-label={label} placeholder={placeholder ?? label} value={value} onChange={(e) => onChange(e.target.value)} autoFocus={autoFocus} autoComplete="off" spellCheck={false}
         // What was found is there already, behind the keyboard of the phone.
         onKeyDown={(e) => e.key === 'Enter' && window.matchMedia('(pointer: coarse)').matches && e.currentTarget.blur()}
       />
-      {value && <IconBtn icon="x" size={18} label={t('clear')} onClick={() => onChange('')} />}
+      {value && <IconBtn icon="x" size={18} label={t('clear')} onClick={() => { onChange(''); field.current!.focus(); }} />}
     </div>
   );
 }
@@ -393,11 +403,23 @@ export function Tick({ checked, onChange, children, hint, error }: { checked: bo
   );
 }
 export function Switch({ checked, onChange, label, hint, disabled }: { checked: boolean; onChange: (v: boolean) => void; label: ReactNode; hint?: ReactNode; disabled?: boolean }) {
-  return <label className="switch"><span className="stack g4"><b>{label}</b>{hint && <span className="field-hint">{hint}</span>}</span><input type="checkbox" role="switch" checked={checked} disabled={disabled} onChange={(e) => onChange(e.target.checked)} /></label>;
+  return <label className="switch"><span className="stack g4"><b>{label}</b>{hint && <span className="field-hint">{hint}</span>}</span><input type="checkbox" role="switch" checked={checked} aria-disabled={disabled} onChange={(e) => disabled || onChange(e.target.checked)} /></label>;
 }
 
 // --- the page ------------------------------------------------------------
 
+/** The heading that has just gone had the focus: a page that has loaded takes the place of itself loading. */
+let handed = false;
+/** For the heading of a page: whoever listens or uses the keys and has waited for the page goes on from here (see app.tsx). */
+export function useHeading() {
+  const head = useRef<HTMLHeadingElement>(null);
+  useLayoutEffect(() => {
+    if (document.activeElement?.matches(handed ? 'body, #main' : '#main')) head.current!.focus({ preventScroll: true });
+    handed = false;
+    return () => void (handed = document.activeElement === head.current);
+  }, []);
+  return head;
+}
 /** A long name is all there at the top of its page. While the page moves two lines of it stay, and nothing below jumps. */
 const folds = (head: HTMLElement | null) => {
   if (!head) return;
@@ -413,8 +435,10 @@ const folds = (head: HTMLElement | null) => {
  * Every page inside the app. `title` is its only h1. On a phone the head stays on top
  * with «back»; on a computer it is a large heading.
  */
-export function Page({ title, back, actions, lead, width, aside, children }: {
+export function Page({ title, tab, back, actions, lead, width, aside, children }: {
   title: ReactNode;
+  /** For the tab of the browser, where the title alone does not say which page it is. */
+  tab?: string;
   /** Where «back» leads when the page was opened directly. Leave out on pages of the menu. */
   back?: string;
   actions?: ReactNode;
@@ -426,16 +450,18 @@ export function Page({ title, back, actions, lead, width, aside, children }: {
 }) {
   const t = useT(common);
   const app = useApp();
+  const head = useHeading();
   useEffect(() => {
-    if (typeof title === 'string') document.title = `${title} — ApplyFuture`;
-  }, [title]);
+    if (typeof title === 'string') document.title = `${tab ?? title} — ApplyFuture`;
+  }, [title, tab]);
   // More may not fit on the two lines that a phone has beside the buttons.
   const long = typeof title === 'string' && title.length > 32;
   return (
     <div className={cx('page', width)}>
       <header ref={long ? folds : null} className={cx('page-head', long && 'long')}>
         {back && <span className="back"><IconBtn icon="arrow-left" label={t('back')} onClick={() => goBack(back)} /></span>}
-        <h1>{title}</h1>
+        {/* Its words may come later than the page itself. */}
+        <h1 ref={head} tabIndex={-1} aria-live="polite">{title}</h1>
         {actions}
         {app.user && <span className="page-bell"><IconBtn icon="bell" label={t('notifications')} to="/notifications" count={app.pulse?.notices} /></span>}
       </header>
@@ -461,14 +487,13 @@ export function Pager({ page, more, at, onTurn }: { page: number; more: boolean;
   if (page < 2 && !more) return null;
   return (
     <nav className="pager" aria-label={t('pages')}>
-      <Btn kind="line" size="s" icon="caret-left" disabled={page < 2} onClick={() => onTurn(page - 1)}>{t('page_prev')}</Btn>
+      <Btn kind="line" size="s" icon="caret-left" aria-disabled={page < 2} onClick={() => page > 1 && onTurn(page - 1)}>{t('page_prev')}</Btn>
       {at && <span className="tab-num">{at}</span>}
-      <Btn kind="line" size="s" className="on" icon="caret-right" disabled={!more} onClick={() => onTurn(page + 1)}>{t('page_next')}</Btn>
+      <Btn kind="line" size="s" className="on" icon="caret-right" aria-disabled={!more} onClick={() => more && onTurn(page + 1)}>{t('page_next')}</Btn>
     </nav>
   );
 }
 export function Tabs<K extends string>({ tabs, value, onChange, label }: { tabs: { key: K; label: ReactNode; count?: number }[]; value: K; onChange: (k: K) => void; label: string }) {
-  const { num } = useFmt();
   const bar = useRef<HTMLDivElement>(null);
   const counted = tabs.some((x) => x.count !== undefined);
   // They may be wider than a phone: the chosen one is moved into sight, also after a reload, and again once the numbers have come.
@@ -490,7 +515,7 @@ export function Tabs<K extends string>({ tabs, value, onChange, label }: { tabs:
   return (
     <div ref={bar} className="tabs" role="tablist" aria-label={label} onKeyDown={onKeyDown}>
       {tabs.map((x) => (
-        <button key={x.key} type="button" role="tab" tabIndex={x.key === value ? 0 : -1} aria-selected={x.key === value} onClick={() => onChange(x.key)}>{x.label}{x.count !== undefined && <small>{num(x.count)}</small>}</button>
+        <button key={x.key} type="button" role="tab" tabIndex={x.key === value ? 0 : -1} aria-selected={x.key === value} onClick={() => onChange(x.key)}>{x.label}{x.count !== undefined && <small>{x.count}</small>}</button>
       ))}
     </div>
   );

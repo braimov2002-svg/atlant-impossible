@@ -60,7 +60,7 @@ export function Sheet({ title, onClose, children, foot, wide, tall, routed }: { 
         if (e.clientY < r.top || e.clientY > r.bottom || e.clientX < r.left || e.clientX > r.right) close.current();
       }}
     >
-      <div className="sheet-head"><h2 className="h2" id={id} tabIndex={-1}>{title}</h2><IconBtn icon="x" label={t('close')} onClick={onClose} /></div>
+      <div className="sheet-head"><h2 className="h2" id={id} tabIndex={-1} aria-live="polite">{title}</h2><IconBtn icon="x" label={t('close')} onClick={onClose} /></div>
       <div className="sheet-body">{children}</div>
       {foot && <div className="sheet-foot">{foot}</div>}
     </dialog>
@@ -88,18 +88,45 @@ export const confirm = (q: Omit<Ask, 'answer'>) =>
 /** Takes the question back: it has answered itself meanwhile. */
 export const unask = () => state.ask?.answer(false);
 
-/** A short message that leaves by itself; said again, it stands there once. */
+/** A short message that leaves by itself, later where something can be pressed in it; said again, it stands there once. */
 export function toast(text: string, o: { tone?: Tone; action?: Told['action'] } = {}) {
   const id = ++last;
   set({ told: [...state.told.filter((x) => x.text !== text).slice(-2), { id, text, tone: o.tone ?? 'ok', action: o.action }] });
-  setTimeout(() => set({ told: state.told.filter((x) => x.id !== id) }), o.action ? 8000 : 3500);
+  // Not from under the keyboard.
+  const leave = () => (document.querySelector('.toasts :focus') ? void setTimeout(leave, 1000) : set({ told: state.told.filter((x) => x.id !== id) }));
+  setTimeout(leave, o.action ? 8000 : 5000);
+}
+
+/** The last message that stood long enough to be read out. */
+let heard = 0;
+/** A screen reader says only what comes into a place that is there already: in a new one, what it has not said yet waits for a moment. */
+function Toasts({ told }: { told: Told[] }) {
+  const icon: Record<Tone, IconName> = { ok: 'check-circle/fill', plain: 'info/fill', off: 'info/fill', warn: 'warning/fill', bad: 'warning-circle/fill' };
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    const timer = setTimeout(setReady, 100, true);
+    return () => clearTimeout(timer);
+  }, []);
+  useEffect(() => {
+    if (ready) heard = last;
+  }, [ready, told]);
+  return (
+    <div className="toasts" aria-live="polite">
+      {told.filter((x) => ready || x.id <= heard).map((x) => (
+        <div key={x.id} className="toast">
+          <Icon name={icon[x.tone]} />
+          <span>{x.text}</span>
+          {x.action && <button type="button" onClick={() => { x.action!.run(); set({ told: state.told.filter((y) => y.id !== x.id) }); }}>{x.action.label}</button>}
+        </div>
+      ))}
+    </div>
+  );
 }
 
 /** Stands once at the top of the app and shows what confirm() and toast() ask for. */
 export function Floats() {
   const t = useT(common);
   const { ask, told, sheets } = useSyncExternalStore((fn) => (listeners.add(fn), () => void listeners.delete(fn)), () => state);
-  const icon: Record<Tone, IconName> = { ok: 'check-circle/fill', plain: 'info/fill', off: 'info/fill', warn: 'warning/fill', bad: 'warning-circle/fill' };
   return (
     <>
       {ask && (
@@ -111,18 +138,7 @@ export function Floats() {
         </Sheet>
       )}
       {/* Outside an open sheet everything lies under its veil and is deaf: there the messages belong inside. */}
-      {createPortal(
-        <div className="toasts" aria-live="polite">
-          {told.map((x) => (
-            <div key={x.id} className="toast">
-              <Icon name={icon[x.tone]} />
-              <span>{x.text}</span>
-              {x.action && <button type="button" onClick={() => { x.action!.run(); set({ told: state.told.filter((y) => y.id !== x.id) }); }}>{x.action.label}</button>}
-            </div>
-          ))}
-        </div>,
-        sheets.at(-1) ?? document.body,
-      )}
+      {createPortal(<Toasts told={told} />, sheets.at(-1) ?? document.body)}
     </>
   );
 }
@@ -160,11 +176,12 @@ export function Menu({ label, icon = 'dots-three', items }: { label: string; ico
     const key = (e: KeyboardEvent) => {
       const list = buttons();
       const at = list.indexOf(document.activeElement as HTMLElement);
-      if (e.key === 'Escape') shut();
-      else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
-        e.preventDefault();
-        list[(at + (e.key === 'ArrowDown' ? 1 : -1) + list.length) % list.length]?.focus();
-      }
+      // Tab goes on from the button.
+      if (e.key === 'Escape' || e.key === 'Tab') return shut();
+      const to = { ArrowDown: at + 1, ArrowUp: at - 1, Home: 0, End: -1 }[e.key];
+      if (to === undefined) return;
+      e.preventDefault();
+      list[(to + list.length) % list.length]?.focus();
     };
     document.addEventListener('pointerdown', away);
     document.addEventListener('keydown', key);
@@ -175,9 +192,9 @@ export function Menu({ label, icon = 'dots-three', items }: { label: string; ico
   }, [open]);
   return (
     <div className="menu" ref={box}>
-      <IconBtn icon={icon} label={label} aria-expanded={open} onClick={() => setOpen(!open)} />
+      <IconBtn icon={icon} label={label} aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen(!open)} />
       {open && (
-        <div className="menu-list" role="menu">
+        <div className="menu-list" role="menu" aria-label={label}>
           {items.map((x) => x && (
             <button key={x.label} type="button" role="menuitem" className={x.bad ? 'bad' : ''} onClick={() => { shut(); x.run(); }}>
               {x.icon && <Icon name={x.icon} size={20} />}{x.label}

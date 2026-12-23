@@ -86,7 +86,7 @@ function PersonForm() {
       <h2 className="h2 pf-whole pf-head">{t('contact')}</h2>
       <Phone at="person.phone" autoComplete="tel" placeholder="+998 90 123 45 67" hint={t('phone_hint')} />
       <Words optional at="person.telegram" placeholder="@" autoCapitalize="none" spellCheck={false} show={(v) => (v ? `@${v}` : '')} />
-      <Select optional label={name('person.region')} options={regions.some((r) => r.value === a.region) || !a.region ? regions : [{ value: a.region, label: a.region }, ...regions]} value={a.region} onChange={(region) => tell({ person: { region } })} />
+      <Select optional label={name('person.region')} autoComplete="address-level1" options={regions.some((r) => r.value === a.region) || !a.region ? regions : [{ value: a.region, label: a.region }, ...regions]} value={a.region} onChange={(region) => tell({ person: { region } })} />
       <Words at="person.address" autoComplete="street-address" placeholder={t('address_eg')} hint={t('address_hint')} />
       {!student && <p className="pf-whole pf-text small muted">{t('private')} <Link className="link" to="/privacy">{t('private_more')}</Link></p>}
     </>

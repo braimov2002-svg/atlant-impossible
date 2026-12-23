@@ -319,10 +319,13 @@ export function App() {
   }, [lang, theme]);
   useEffect(() => desktop?.onOpen((link) => void go(link)), []);
   usePhone(lang, theme, back);
-  // What was pressed has gone with its page: the keyboard and the screen reader go on at the top of the new one.
+  // What was pressed has gone with its page or stands around it: the keyboard and the screen reader go on at the heading of the new one.
   const before = useRef(path);
   useEffect(() => {
-    if (before.current !== path && document.activeElement === document.body) document.getElementById('main')?.focus({ preventScroll: true });
+    if (before.current !== path && document.activeElement?.matches('body, .side *, .public-head *, .public-foot *')) {
+      // A page that is still on its way takes the focus from there (useHeading).
+      document.querySelector<HTMLElement>('#main h1[tabindex], #main:not(:has(h1[tabindex]))')?.focus({ preventScroll: true });
+    }
     before.current = path;
   }, [path]);
 
@@ -363,6 +366,7 @@ export function App() {
 
   return (
     <Ctx.Provider value={ctx}>
+      <p className="sr" role="status">{online ? stale && t('new_version') : t('offline')}</p>
       {stale && <div className="update"><span>{t('new_version')}</span><Btn size="s" onClick={() => location.reload()}>{t('update_now')}</Btn></div>}
       {user && user.consent && !mine?.bare ? <Shell slim={slim}>{body}</Shell> : <PublicShell bare={mine?.bare}>{body}</PublicShell>}
       {over && user && <Suspense><Again user={user} onDone={back} onLeave={leave} /></Suspense>}

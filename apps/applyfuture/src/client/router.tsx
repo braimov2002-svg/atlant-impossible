@@ -43,16 +43,20 @@ export function cover(close: () => void) {
 /** Waits until the history is back where the page is: closing may change the address. */
 let closing: (() => void) | null = null;
 
-// Where the reader was on each page of the history, to return there with «back».
-const spots = new Map<number, number>();
+// Where the reader was on each page of the history, to return there with «back»: how far down, and at which link.
+interface Spot { y: number; link: string | null }
+const spots = new Map<number, Spot>();
+const spot = (): Spot => ({ y: window.scrollY, link: document.activeElement?.getAttribute('href') ?? null });
 let at: number = typeof history === 'undefined' ? 0 : (history.state?.n ?? 0);
 let here = typeof location === 'undefined' ? '/' : location.pathname + location.search;
 
-function scrollTo(y: number) {
+function returnTo({ y, link }: Spot) {
   // The page may still be loading and too short: try for a moment.
   let left = 20;
   const step = () => {
     window.scrollTo(0, y);
+    // Whoever has gone on meanwhile is left alone.
+    if (link && document.activeElement?.matches('body, #main, h1')) document.querySelector<HTMLElement>(`#main a[href="${CSS.escape(link)}"]`)?.focus({ preventScroll: true });
     if (y > 0 && Math.abs(window.scrollY - y) > 2 && left-- > 0) setTimeout(step, 40);
   };
   requestAnimationFrame(step);
@@ -62,7 +66,7 @@ function scrollTo(y: number) {
 export async function go(path: string, o: { replace?: boolean; force?: boolean } = {}) {
   if (path === here) return void window.scrollTo({ top: 0 });
   if (guards.size && !o.force && !(await free())) return;
-  spots.set(at, window.scrollY);
+  spots.set(at, spot());
   if (!o.replace) at++;
   history[o.replace ? 'replaceState' : 'pushState']({ n: at }, '', path);
   here = path;
@@ -114,11 +118,11 @@ if (typeof window !== 'undefined') {
       if (now !== at) history.go(at - now);
       return;
     }
-    spots.set(at, window.scrollY);
+    spots.set(at, spot());
     at = n;
     here = location.pathname + location.search;
     tell();
-    scrollTo(spots.get(n) ?? 0);
+    returnTo(spots.get(n) ?? { y: 0, link: null });
   });
 }
 

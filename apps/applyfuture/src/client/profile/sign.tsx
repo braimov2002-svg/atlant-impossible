@@ -7,7 +7,7 @@ import { sections } from '../i18n/fields';
 import { profile } from '../i18n/profile';
 import { Link } from '../router';
 import { SECTIONS, type Section } from '../sections';
-import { Banner, Btn, Icon, Spinner } from '../ui/kit';
+import { Banner, Btn, Icon, Spinner, useCalm } from '../ui/kit';
 import { save, stay, useDraft, type Draft } from './draft';
 
 const leftIn = (left: Draft['left'], s: Section) => left[s].open.length + left[s].wrong.length;
@@ -65,8 +65,10 @@ export function Sign({ open, title, children }: { open?: Section; title: ReactNo
 export function Saved({ calm, saved }: { calm: ReactNode; saved?: string }) {
   const { state } = useDraft();
   const t = useT(profile);
+  /** Not said anew after every answer. */
+  const said = useCalm(state) === state;
   return (
-    <p className={`pf-saved ${state}`} role="status">
+    <p className={`pf-saved ${state}`} role="status" aria-live={said ? 'off' : 'polite'}>
       {state === 'calm' && calm}
       {state === 'saving' && <span aria-hidden="true"><Spinner size={15} />{t('saving')}</span>}
       {state === 'saved' && <span><Icon name="check" size={18} />{saved ?? t('saved')}</span>}

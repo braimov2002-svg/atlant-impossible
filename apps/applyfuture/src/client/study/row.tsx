@@ -1,6 +1,6 @@
 // One programme in a list: where it is, how it stands with this person and why, what it costs, until when.
 // The results, the first page, an institution's page and the pages of our staff all show it this way.
-import type { ReactNode } from 'react';
+import { useId, type ReactNode } from 'react';
 import { metBefore, type Found } from '../../shared/find';
 import { useSay } from '../say';
 import { Link } from '../router';
@@ -21,6 +21,7 @@ export interface FoundRowProps {
   end?: ReactNode;
 }
 export function FoundRow({ f, plain, inside, end }: FoundRowProps) {
+  const id = useId();
   const say = useSay();
   const { t, f: fmt } = say;
   const u = f.university;
@@ -45,8 +46,8 @@ export function FoundRow({ f, plain, inside, end }: FoundRowProps) {
       {!inside && <Tile word={u.slug} size={56} plain={!plain && f.group === 'no'} />}
       <div className="fr-who">
         {/* The link covers the whole line; what stands at its end lies above it. */}
-        <Link className="fr-title" to={programPath(f)}>{inside ? name : u.name}</Link>
-        {!inside && <span className="fr-program">{name}{u.demo && <Tag>DEMO</Tag>}</span>}
+        <Link className="fr-title" to={programPath(f)} aria-describedby={inside ? undefined : id}>{inside ? name : u.name}</Link>
+        {!inside && <span id={id} className="fr-program">{name}{u.demo && <Tag>DEMO</Tag>}</span>}
         {!inside && <span className="fr-where"><Flag country={u.country} />{u.city}, {fmt.country(u.country)}</span>}
       </div>
       <div className="fr-terms">

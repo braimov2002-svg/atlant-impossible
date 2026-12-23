@@ -19,6 +19,7 @@ export const study = dict({
   groups: ['Dasturlar guruhlari', 'Группы программ', 'Groups of programmes'],
   none_here: ["Bu guruhda hozircha dastur yo'q.", 'В этой группе пока нет программ.', 'There is no programme in this group yet.'],
   see_group: ["{x} guruhini ko'rish", 'Показать группу {x}', 'Show group {x}'],
+  to_results: ["Natijalarga o'tish", 'Перейти к результатам', 'Go to the results'],
 
   // --- before anything is answered
   ask_title: ['Qaysi biriga topshira olasiz?', 'Куда вы можете подать заявку?', 'Which of these can you apply to?'],

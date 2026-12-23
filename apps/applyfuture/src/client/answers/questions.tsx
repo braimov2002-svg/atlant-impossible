@@ -122,6 +122,8 @@ const usePrograms = (): Program[] => useCatalog().data?.universities.flatMap((u)
 const awaits = (Ask: ComponentType) => function Awaited() {
   return useCatalog().loading ? <div className="an-q"><Skeleton lines={3} /></div> : <Ask />;
 };
+/** The button that shows the rest goes with its press: the keys go on at the first answer it has brought. */
+const onward = (place: string, n: number) => void setTimeout(() => document.querySelectorAll<HTMLElement>(`${place} input`)[n]?.focus({ preventScroll: true }));
 /** Of the wanted level, if there are any. */
 const wanted = (programs: Program[], level: Level | '') => {
   const at = programs.filter((x) => x.level === level);
@@ -327,7 +329,7 @@ function Term() {
   const shown = all ? list : list.filter((x, i) => i < 5 || x === term);
   return (
     <One q="term" at="goals.term" label={t('q_term')} unsure={t('any')} value={term} options={shown.map((value) => ({ value, label: f.upper(f.term(value)) }))} onChange={(v) => ({ goals: { term: v } })}>
-      {shown.length < list.length && <Btn kind="quiet" size="s" icon="plus" className="an-more" onClick={() => setAll(true)}>{t('more_terms')}</Btn>}
+      {shown.length < list.length && <Btn kind="quiet" size="s" icon="plus" className="an-more" onClick={() => { setAll(true); onward("[data-q='term']", shown.length); }}>{t('more_terms')}</Btn>}
     </One>
   );
 }
@@ -344,7 +346,7 @@ export const Teach = awaits(function Teach() {
   return (
     <div className="an-q" data-at="goals.teach">
       <Choice many optional label={t('q_teach')} options={list.map((value) => ({ value, label: f.upper(f.teach(value)) }))} value={teach} onChange={(v) => tell({ goals: { teach: v } })} />
-      {!all && <Btn kind="quiet" size="s" icon="plus" className="an-more" onClick={() => setAll(true)}>{t('more_langs')}</Btn>}
+      {!all && <Btn kind="quiet" size="s" icon="plus" className="an-more" onClick={() => { setAll(true); onward("[data-at='goals.teach']", list.length); }}>{t('more_langs')}</Btn>}
     </div>
   );
 });

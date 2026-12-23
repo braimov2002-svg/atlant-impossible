@@ -167,6 +167,7 @@ html:has(.da-group) :not(dialog) > .toasts { top: calc(var(--top) + 12px); botto
 .di-read { container: da-group / inline-size; gap: 28px; }
 .di-read-head { display: grid; gap: 12px; justify-items: start; }
 .di-gaps { display: flex; gap: 10px; }
+.di-from { display: inline-block; padding-block: 3px; }
 .di-gaps > .icon { flex: none; margin-top: 2px; color: var(--link); }
 .di-gaps.ok > .icon { color: var(--ok); }
 .di-open { border-block: 1px solid var(--line); }

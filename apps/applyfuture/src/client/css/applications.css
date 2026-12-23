@@ -57,7 +57,7 @@
 .ap-number { display: flex; align-items: center; gap: 2px; }
 .ap-number > .icon-btn { margin-block: -12px; }
 @media (max-width: 599px) {
-  .ap-do > .btn { width: 100%; }
+  .ap-do > .btn { width: 100%; padding-inline: 12px; }
 }
 
 /* papers */

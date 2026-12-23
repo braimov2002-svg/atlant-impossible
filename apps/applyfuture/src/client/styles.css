@@ -131,6 +131,7 @@ b, strong { font-weight: 650; }
 .btn.danger { --bg: var(--bad-soft); --fg: var(--bad); --over: var(--bad-soft); border-color: var(--bad-mark); }
 .btn.s { padding: 6px 16px; font-size: 0.9375rem; }
 .btn.l { min-height: 56px; padding: 10px 26px; font-size: 1.125rem; }
+@media (max-width: 429px) { .btn.l { padding-inline: 16px; } }
 .btn.full { width: 100%; }
 .btn[aria-disabled='true'], .btn:disabled { opacity: 0.55; cursor: not-allowed; }
 .btn .spin { width: 1.1em; height: 1.1em; }
@@ -206,6 +207,8 @@ a.row, button.row { border-radius: 8px; }
 @media (max-width: 22em) { .facts > div { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
 .facts dt { color: var(--muted); }
 .facts dd { font-weight: 600; min-width: 0; }
+.facts dd > .link { position: relative; display: inline-block; padding-block: 2px; }
+@media (pointer: coarse) { .facts dd > .link::after { content: ''; position: absolute; inset: 50% -10px auto; height: 44px; translate: 0 -50%; } }
 .facts dd small { font-weight: 400; color: var(--muted); font-size: 0.875rem; }
 .table { width: 100%; border-collapse: collapse; font-size: 0.9375rem; }
 .table th { padding: 8px 12px 8px 0; text-align: left; font-weight: 600; color: var(--muted); font-size: 0.875rem; white-space: nowrap; }

@@ -146,7 +146,7 @@ function stumbles({ touch, letters }) {
   const was = scrollY;
   for (const e of controls) {
     const s = style(e);
-    if (off(e) || e.matches('.skip') || (s.display === 'inline' && flat(e.parentElement.textContent).length > flat(e.textContent).length + 3 && !/flex|grid/.test(style(e.parentElement).display))) continue;
+    if (off(e) || e.matches('.skip') || s.clipPath !== 'none' || (s.display === 'inline' && flat(e.parentElement.textContent).length > flat(e.textContent).length + 3 && !/flex|grid/.test(style(e.parentElement).display))) continue;
     const box = e.matches('input') && s.opacity === '0' ? e.closest('label') ?? e : e;
     box.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' });
     const r = [...box.getClientRects()].sort((a, b) => b.width - a.width)[0];
@@ -321,6 +321,10 @@ export default {
     await on('h1');
     await s.page.goBack();
     await on(`a[href="${to}"]`);
+    if (!t.phone) {
+      await s.page.getByRole('button', { name: 'Natijalarga o‘tish' }).press('Enter');
+      await on('.fr-title');
+    }
 
     await sends(s.api, { type: 'passport', part: 'main', file: pdf('Passport', 'MALIKA KARIMOVA') });
     await sends(s.api, { type: 'photo', part: 'main', file: photo() });
@@ -332,5 +336,19 @@ export default {
     await s.press('O‘chirish');
     await t.until(async () => (await s.page.locator('.pa-mine').count()) === 1, 'the document is still in the list');
     await on(t.phone ? '.pa-mine' : '#main h2');
+  },
+
+  'in the program for Windows Ctrl and a number open the places of the menu': async (t) => {
+    if (t.phone) return;
+    const s = await t.student({ profile: true });
+    await s.ctx.addInitScript(() => (window.applyFuture = { platform: 'win32', version: '1.0.0', google() {}, notify() {}, badge() {}, look() {}, onOpen() {} }));
+    await s.open('/study');
+    const places = await s.page.locator('.nav-item').evaluateAll((all) => all.map((e) => [e.getAttribute('href'), e.getAttribute('aria-keyshortcuts')]));
+    for (const [to, keys] of places) {
+      await s.page.keyboard.press(keys);
+      await s.at(new RegExp(`^${to}$`));
+      await s.ready();
+    }
+    t.check(places.length === 7, `places of the menu: ${places.length}`);
   },
 };

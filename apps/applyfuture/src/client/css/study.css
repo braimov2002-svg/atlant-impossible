@@ -101,6 +101,8 @@
 /* --- the list and what narrows it */
 .rs-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
 .rs-body.beside { grid-template-columns: minmax(0, 1fr) 288px; grid-template-rows: auto 1fr; column-gap: 48px; }
+.rs-past { position: absolute; z-index: 1; inset: 6px auto auto 6px; }
+.rs-past:not(:focus) { clip-path: inset(50%); }
 .rs-side { grid-column: 2; grid-row: 1 / span 2; position: sticky; top: calc(var(--top) + 24px); align-self: start; max-height: calc(100dvh - var(--top) - 48px); margin-right: -12px; padding: 2px 12px 40px 2px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; mask-image: linear-gradient(#000 calc(100% - 40px), transparent); }
 .rs-list { display: grid; align-content: start; gap: 20px; grid-template-columns: minmax(0, 1fr); }
 /* What was found is read aloud from here; with nothing to say it takes no room. */

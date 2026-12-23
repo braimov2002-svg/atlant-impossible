@@ -320,6 +320,7 @@ a.row, button.row { border-radius: 8px; }
   width: 100%; min-height: 48px; padding: 10px 14px; border: 1.5px solid var(--edge); border-radius: var(--r); background: var(--card); color: var(--ink); font-size: 1rem; line-height: 1.4; appearance: none;
 }
 .input::placeholder { color: var(--muted); opacity: 0.8; }
+.input:placeholder-shown { text-overflow: ellipsis; }
 .input:focus { outline: 3px solid var(--focus); outline-offset: 0; border-color: var(--link); }
 .input[aria-invalid='true'] { border-color: var(--bad-mark); }
 .input:disabled { opacity: 0.6; background: var(--tint); }
@@ -354,7 +355,6 @@ select.input {
 .tick input:checked { border-color: var(--main); background: var(--main); }
 .tick input:checked::before { scale: 1; }
 .tick input[aria-invalid='true'] { border-color: var(--bad-mark); }
-@media (forced-colors: active) { .tick input, .switch input { appearance: auto; } .tick input::before, .switch input::before { content: none; } }
 .tick-body { display: grid; gap: 2px; padding-top: 1px; }
 .switch { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 48px; cursor: pointer; }
 .switch input { flex: none; appearance: none; width: 50px; height: 30px; margin: 0; border-radius: 15px; background: var(--edge); cursor: pointer; transition: background-color 0.15s; }
@@ -446,6 +446,9 @@ dialog.sheet > .toasts { top: calc(12px + env(safe-area-inset-top)); bottom: aut
   .nav-item { flex: none; flex-direction: row; justify-content: flex-start; gap: 12px; height: 48px; padding: 0 14px; border-radius: var(--r); color: var(--muted); font-size: 0.9375rem; font-weight: 600; }
   .nav-item[aria-current='page'] { background: var(--soft); color: var(--on-soft); }
   .nav-item .icon + .count { position: static; order: 3; margin-left: auto; translate: none; box-shadow: none; }
+  /* The keys that do the same are shown to whoever is on the line. */
+  .nav-item[data-keys]:is(:hover, :focus-visible)::after { content: attr(data-keys) / ''; order: 2; margin-left: auto; font-size: 0.8125rem; font-weight: 500; }
+  .nav-item[data-keys]:is(:hover, :focus-visible) .count { margin-left: 0; }
   .page { max-width: 1240px; margin-inline: auto; padding: 0 clamp(28px, 4vw, 56px) 72px; }
   .page.narrow { max-width: 860px; }
   .page.full { max-width: none; }
@@ -577,7 +580,10 @@ dialog.sheet > .toasts { top: calc(12px + env(safe-area-inset-top)); bottom: aut
 /* They take away every ground and shadow: what is chosen or lies on top would look like all the rest. */
 @media (forced-colors: active) {
   .icon { color: inherit !important; }
+  .tick input, .switch input { appearance: auto; }
+  .tick input::before, .switch input::before { content: none; }
   .choice label:has(:checked) { forced-color-adjust: none; }
   .tabs > ::after, .meter > i { background: Highlight !important; }
+  .nav-item[aria-current='page'] { outline: 2px solid Highlight; outline-offset: -3px; }
   .sheet, .menu-list, .toast { outline: 1px solid; }
 }

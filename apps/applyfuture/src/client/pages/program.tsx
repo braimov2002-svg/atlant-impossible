@@ -34,7 +34,7 @@ function Card({ slug, code }: { slug: string; code: string }) {
   const x = here.list?.find((y) => y.base.code === code);
   const { u } = here;
   return (
-    <Page title={x ? f.text(x.program.name) : t('programme')} back={u ? `/u/${slug}` : '/study'} actions={u && saved && <Star id={u.id} name={u.name} saved={saved} />}>
+    <Page title={x ? f.text(x.program.name) : t('programme')} tab={x && `${f.text(x.program.name)}, ${x.university.name}`} back={u ? `/u/${slug}` : '/study'} actions={u && saved && <Star id={u.id} name={u.name} saved={saved} />}>
       {!here.gone || x ? (
         <Show q={{ data: mine.wait ? undefined : x, error: here.error, loading: !here.error, reload: here.reload }} lines={10}>{(y) => <One x={y} here={here} mine={mine} />}</Show>
       ) : u ? (

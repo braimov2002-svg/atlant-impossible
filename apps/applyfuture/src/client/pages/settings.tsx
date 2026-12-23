@@ -27,6 +27,7 @@ export default function Settings() {
   const out = useAction();
   const take = useAction();
   const [at, setAt] = useState<[n: number, total: number]>();
+  const far = (n: number) => (take.busy && at ? t('mine_busy', { n, total: at[1] }) : '');
   const student = me.role === 'student';
   const close = () => setSheet(null);
   const leave = () =>
@@ -62,9 +63,11 @@ export default function Settings() {
               ? <Row to={renewable(versions) ? '/install' : undefined} title={t('version_app')} sub={renewable(versions) ? t('newer', { v: phone.version, next: versions!.newest }) : t('newest', { v: phone.version })} />
               : <Row to="/install" title={t('install')} sub={t('install_sub')} />}
             <Row to="/privacy" title={t('privacy')} sub={t('privacy_sub')} />
-            {student && <Row onClick={() => void take.run(() => takeAll((...x) => setAt(x)))} title={t('mine')} sub={take.busy && at ? t('mine_busy', { n: at[0], total: at[1] }) : t('mine_sub')} end={take.busy && <Spinner />} />}
+            {student && <Row onClick={() => void take.run(() => takeAll((...x) => setAt(x)))} title={t('mine')} sub={at && far(at[0]) || t('mine_sub')} end={take.busy && <Spinner />} />}
             <Row to="/terms" title={t('terms')} />
           </Rows>
+          {/* Read aloud it says four times at most how far it is. */}
+          <p className="sr" role="status">{at && far(at[0] - ((at[0] - 1) % Math.ceil(at[1] / 4)))}</p>
           <ErrorLine error={take.error} />
         </Group>
         <Group title={t('leaving')}>

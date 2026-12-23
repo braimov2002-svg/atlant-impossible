@@ -423,8 +423,10 @@ export function useArrival() {
  * Every page inside the app. `title` is its only h1. On a phone the head stays on top
  * with «back»; on a computer it is a large heading.
  */
-export function Page({ title, back, actions, lead, width, aside, children }: {
+export function Page({ title, tab, back, actions, lead, width, aside, children }: {
   title: ReactNode;
+  /** For the tab of the browser, where the title alone does not say which page it is. */
+  tab?: string;
   /** Where «back» leads when the page was opened directly. Leave out on pages of the menu. */
   back?: string;
   actions?: ReactNode;
@@ -438,8 +440,8 @@ export function Page({ title, back, actions, lead, width, aside, children }: {
   const app = useApp();
   const head = useArrival();
   useEffect(() => {
-    if (typeof title === 'string') document.title = `${title} — ApplyFuture`;
-  }, [title]);
+    if (typeof title === 'string') document.title = `${tab ?? title} — ApplyFuture`;
+  }, [title, tab]);
   return (
     <div className={cx('page', width)}>
       <header className="page-head">

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { atDesk, Consent, NewPassword, useEnter, useForm, useKept, useWay, wrongEmail, wrongPassword } from '../account/form';
+import { atDesk, Consent, NewPassword, orIn, useEnter, useForm, useKept, useWay, wrongEmail, wrongPassword } from '../account/form';
 import { Frame } from '../account/frame';
 import { Google } from '../account/google';
 import { api } from '../api';
@@ -20,8 +20,8 @@ export default function Register() {
   const [email, setEmail] = useKept('email');
   const [password, setPassword] = useState('');
   const [consent, setConsent] = useState(false);
-  const f = useForm({ name: !name.trim() && 'required:name', email: wrongEmail(email), password: wrongPassword(password), consent: !consent && 'consent' }, async () => {
-    await api('POST', '/auth/register', { name, email, password, lang, consent });
+  const f = useForm({ name: !name.trim() && 'required:name', email: wrongEmail(email), password: wrongPassword(password), consent: !consent && 'consent' }, async (tried) => {
+    await api('POST', '/auth/register', { name, email, password, lang, consent }).catch(orIn(tried, 'email_taken', email, password));
     await enter();
     if (features.mail) toast(t('reg_mail'));
   });

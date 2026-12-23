@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { PASSWORD_MAX, PASSWORD_MIN, passwordProblem } from '../../shared/limits';
 import { nextOf } from '../app';
-import { ApiError } from '../api';
+import { api, ApiError } from '../api';
 import { useApp, useErrorText, useT } from '../context';
 import { useAction } from '../data';
 import { account } from '../i18n/account';
@@ -43,11 +43,20 @@ export function useWay() {
 export function useEnter() {
   const { reload } = useApp();
   return async () => {
-    if (!(await reload())) throw new ApiError('network', 0);
+    const now = await reload();
+    if (!now) throw new ApiError('network', 0);
+    // The server has let them in, and the browser has kept nothing of it.
+    if (!now.user) throw new ApiError('no_cookies', 0);
     keep('name', '');
     keep('email', '');
   };
 }
+
+/** Sent once more because no answer came, and refused: the first time had arrived after all. So one signs in with the password chosen then. */
+export const orIn = (tried: number | undefined, code: string, email: string, password: string) => (e: unknown) => {
+  if (!tried || !(e instanceof ApiError) || e.code !== code) throw e;
+  return api('POST', '/auth/login', { email, password }).catch(() => { throw e; });
+};
 
 /** A keyboard is at hand: the cursor may stand in the first field. On a phone it would bring up the keys over half the page. */
 export const atDesk = () => window.matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -64,7 +73,7 @@ const fieldOf = (e: unknown) => (e instanceof ApiError ? (FIELD[e.code] ?? e.cod
  * first press on the button; then it stands at the field until that is put right, and
  * the first such field gets the cursor. What the server finds wrong is shown the same way.
  */
-export function useForm(wrong: Record<string, string | false>, send: () => Promise<unknown>) {
+export function useForm(wrong: Record<string, string | false>, send: (tried?: number) => Promise<unknown>) {
   const say = useErrorText();
   const { run, busy, error, clear } = useAction();
   const [tries, setTries] = useState(0);

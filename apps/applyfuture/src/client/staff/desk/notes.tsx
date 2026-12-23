@@ -16,8 +16,8 @@ export function NotesPart({ a }: { a: AppDetail }) {
   const [to, setTo] = useState<'staff' | 'student'>('staff');
   const words = note.trim();
   useUnsaved(!!words);
-  const save = () => words && run(async () => {
-    await api('POST', `/applications/${a.id}/notes`, { note: words, public: to === 'student' });
+  const save = () => words && run(async (tried) => {
+    await api('POST', `/applications/${a.id}/notes`, { note: words, public: to === 'student', tried });
     invalidate();
     setNote('');
     setTo('staff');

@@ -3,7 +3,7 @@ import type { Lang } from '../shared/names';
 import type { AuthState, Pulse, Role } from '../shared/types';
 import { api, ApiError, NEEDS_CONSENT, offline, SIGNED_OUT } from './api';
 import { Ctx, type AppCtx, type Theme } from './context';
-import { CHANGED, forget, forgetShared, hasNewVersion, keepAsking, mend, outdate } from './data';
+import { CHANGED, forget, forgetShared, hasNewVersion, keepAsking, mend, outdate, unsent } from './data';
 import { desktop } from './desktop';
 import { Renew, tooOld, usePhone } from './phone-app';
 import { moveGuest } from './guest';
@@ -160,19 +160,22 @@ export function App() {
   }, [reload]);
   useEffect(() => {
     void reload();
-    const out = (e: Event) => ((e as CustomEvent).detail !== 'gone' && unsaved() ? setOver(true) : leave());
+    const out = (e: Event) => ((e as CustomEvent).detail !== 'gone' && (unsaved() || unsent()) ? setOver(true) : leave());
     const consent = () => void reload();
     const net = () => {
       setOnline(navigator.onLine);
       if (navigator.onLine) mend();
     };
     const size = () => setSlim(!wide.matches);
+    const stop = (e: BeforeUnloadEvent) => void (unsent() && e.preventDefault());
+    window.addEventListener('beforeunload', stop);
     window.addEventListener(SIGNED_OUT, out);
     window.addEventListener(NEEDS_CONSENT, consent);
     window.addEventListener('online', net);
     window.addEventListener('offline', net);
     wide.addEventListener('change', size);
     return () => {
+      window.removeEventListener('beforeunload', stop);
       window.removeEventListener(SIGNED_OUT, out);
       window.removeEventListener(NEEDS_CONSENT, consent);
       window.removeEventListener('online', net);
@@ -373,9 +376,15 @@ class Guarded extends Component<{ children: ReactNode }, { error: unknown }> {
     if (!isGone(error)) return;
     // Starting anew without a connection would end in the browser's own page.
     if (!navigator.onLine) window.addEventListener('online', () => location.reload(), { once: true });
-    // After an update the old page asks for files that are gone: load the new version, once.
-    else if (sessionStorage.getItem('apply_reloaded') !== location.pathname) {
-      sessionStorage.setItem('apply_reloaded', location.pathname);
+    else {
+      // After an update the old page asks for files that are gone: load the new version, once for each version.
+      const now = `${location.pathname} ${import.meta.url}`;
+      try {
+        if (sessionStorage.getItem('apply_reloaded') === now) return;
+        sessionStorage.setItem('apply_reloaded', now);
+      } catch {
+        return; // without a memory it could go round and round: they press the button
+      }
       location.reload();
     }
   }

@@ -89,6 +89,12 @@ export async function body(c: Ctx): Promise<Body> {
   return b as Body;
 }
 
+/**
+ * Sent once more because no answer came: `tried` tells how many seconds ago it was sent first (useAction in client/data.ts).
+ * The moment for datetime('now', ?) since when it may have arrived all the same; a minute more, for lines as slow as that.
+ */
+export const triedSince = (b: Body) => (typeof b.tried === 'number' && b.tried >= 0 ? `-${Math.ceil(b.tried) + 60} seconds` : null);
+
 /** The beginning of a text, never ending in half an emoji. */
 export const cut = (s: string, max: number) => s.slice(0, max).replace(/[\ud800-\udbff]$/, '');
 

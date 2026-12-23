@@ -2,7 +2,7 @@
 // once and brings it up to date: when the page opens, when something changed on the
 // server (the app asks every half minute), and after invalidate('/applications').
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
-import { api, offline } from './api';
+import { api, offline, unsure } from './api';
 import { phone } from './phone';
 
 interface Snap {
@@ -207,7 +207,15 @@ export function useKept<T>(name: string, first: T) {
   return [data, set] as const;
 }
 
-/** Runs a change: `busy` while it goes on, `error` when it failed. Answers what `fn` answered. */
+/** Somebody has written something that has not gone, and it is kept nowhere but here. */
+export const unsent = () => [...store].some(([key, x]) => /^kept:(text|waiting|report) /.test(key) && x.snap.data?.length > 0);
+
+/** Sent `at` this moment, and nobody knows whether it arrived: how many seconds ago that was, for the server to look (triedSince in server/db.ts). */
+export const secondsSince = (at: number) => Math.max(0, (Date.now() - at) / 1000);
+/**
+ * Runs a change: `busy` while it goes on, `error` when it failed. Answers what `fn` answered. What is run once more because
+ * no answer came is told how many seconds ago it was tried first: it may have arrived all the same.
+ */
 export function useAction() {
   const [state, set] = useState<{ busy: boolean; error: unknown }>({ busy: false, error: null });
   const live = useRef(true);
@@ -216,16 +224,20 @@ export function useAction() {
     return () => void (live.current = false);
   }, []);
   const running = useRef(false);
-  const run = useCallback(async <T>(fn: () => Promise<T>): Promise<T | undefined> => {
+  const lost = useRef(0);
+  const run = useCallback(async <T>(fn: (tried?: number) => Promise<T>): Promise<T | undefined> => {
     // A second tap while the first is on its way does nothing.
     if (running.current) return undefined;
     running.current = true;
     set({ busy: true, error: null });
+    const now = Date.now();
     try {
-      const out = await fn();
+      const out = await fn(lost.current ? secondsSince(lost.current) : undefined);
+      lost.current = 0;
       if (live.current) set({ busy: false, error: null });
       return out;
     } catch (error) {
+      lost.current = unsure(error) ? lost.current || now : 0;
       if (live.current) set({ busy: false, error });
       return undefined;
     } finally {

@@ -10,7 +10,7 @@ import { limit } from '../access';
 import { agreed, callerKey, currentUser, LAST, signedIn, studentOnly } from '../auth';
 import type { FactDb } from '../catalog';
 import { sha256 } from '../crypto';
-import { all, bad, body, cut, first, longText, parse, run, stmt, text, type Ctx, type Env } from '../db';
+import { all, bad, body, cut, first, longText, parse, run, stmt, text, triedSince, type Ctx, type Env } from '../db';
 import { deliver, noticeStmt } from '../notices';
 import { DEFAULTS, getSettings } from '../settings';
 
@@ -134,6 +134,8 @@ app.post('/reports', async (c) => {
   await limit(db, await callerKey(c, 'report'), 10, 24 * 60);
   const place = await first<{ id: number; name: string }>(db, 'SELECT id, name FROM institutions WHERE slug = ? AND active = 1', text(b.university, 60));
   if (!place) return bad('not_found', 404);
+  const since = triedSince(b);
+  if (since && (await first(db, `SELECT 1 FROM reports WHERE institution_id = ? AND program_code = ? AND part = ? AND text = ? AND created_at >= datetime('now', ?)`, place.id, text(b.program, 60), b.part as string, words, since))) return c.json({ ok: true });
   const me = await currentUser(c);
   // Strangers have as many addresses as they like; the database takes 100,000 rows a day from all of us together.
   if (!me) await limit(db, 'report', 200, 24 * 60);

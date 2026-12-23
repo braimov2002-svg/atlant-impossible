@@ -91,6 +91,28 @@ describe('the conversation', () => {
     expect((await get(`?before=${list[0].id}`)).map((m) => m.body)).toEqual(['m1', 'm2', 'm3', 'm4', 'm5']);
   });
 
+  it('what is sent once more because no answer came stands there once', async () => {
+    const { body: { id } } = await say(student, 'Salom!  Pasportim tayyor.', { application_id: app });
+    expect(await say(student, 'Salom! Pasportim tayyor.', { application_id: app, tried: 4.2 })).toEqual({ status: 200, body: { id } });
+    // Another text, another place and another author are something new, and so is the same word of last week.
+    expect((await say(student, 'Salom! Pasportim tayyor', { application_id: app, tried: 4 })).body.id).toBeGreaterThan(id);
+    expect((await say(student, 'Salom! Pasportim tayyor.', { tried: 4 })).body.id).toBeGreaterThan(id);
+    expect((await answer('Salom! Pasportim tayyor.', { application_id: app, tried: 4 })).body.id).toBeGreaterThan(id);
+    await sql(`UPDATE messages SET created_at = datetime('now', '-3 minutes')`);
+    expect((await say(student, 'Salom! Pasportim tayyor.', { application_id: app, tried: 4 })).body.id).toBeGreaterThan(id + 3);
+    expect(await many('SELECT 1 FROM messages')).toHaveLength(5);
+  });
+
+  it('a note that is kept once more because no answer came is there once, and the student hears of it once', async () => {
+    const note = (more: object) => keeper.c('POST', `/applications/${app}/notes`, { note: 'Diplom keldi.', ...more });
+    const kept = () => many(`SELECT public FROM events WHERE application_id = ? AND kind = 'note' AND note = 'Diplom keldi.' ORDER BY id`, app);
+    for (const more of [{ public: true }, { public: true, tried: 9 }]) expect((await note(more)).status).toBe(200);
+    expect(await kept()).toEqual([{ public: 1 }]);
+    expect(await notices(student.id)).toMatchObject([{ kind: 'note' }]);
+    expect((await note({ tried: 9 })).status).toBe(200);
+    expect(await kept()).toEqual([{ public: 1 }, { public: 0 }]);
+  });
+
   it('needs words, and from our staff also a student', async () => {
     expect(await say(student, ' \n ')).toEqual({ status: 400, body: { error: 'required:body' } });
     expect(await student.c('POST', '/messages', { body: { a: 1 } })).toEqual({ status: 400, body: { error: 'required:body' } });

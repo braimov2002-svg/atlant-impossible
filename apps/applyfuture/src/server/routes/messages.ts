@@ -3,7 +3,7 @@ import { Hono } from 'hono';
 import type { Message } from '../../shared/types';
 import { limit, needApplication, needStudent, type StudentRowDb } from '../access';
 import { share } from '../auth';
-import { bad, body, first, idOf, longText, stmt, text, type Env } from '../db';
+import { bad, body, first, idOf, longText, stmt, text, triedSince, type Env } from '../db';
 import { deliver, staffFor } from '../notices';
 import { getSettings } from '../settings';
 
@@ -56,6 +56,12 @@ app.post('/', async (c) => {
   if (!words) bad('required:body');
   const a = b.application_id == null ? null : await needApplication(c, idOf(b.application_id));
   if (a && a.user_id !== student.id) bad('not_found', 404);
+  const since = triedSince(b);
+  const there = since && (await first<{ id: number }>(
+    db, `SELECT id FROM messages WHERE student_id = ? AND author_id = ? AND body = ? AND application_id IS ? AND created_at >= datetime('now', ?)`,
+    student.id, me.id, words, a?.id ?? null, since,
+  ));
+  if (there) return c.json({ id: there.id });
   if (!staff) {
     await limit(db, `message:${me.id}`, 60, 60);
     await share(c, words);

@@ -557,6 +557,15 @@ describe('«something is wrong here»', () => {
     expect(await kept(id)).toMatchObject([{ program_code: 'gone' }]);
   });
 
+  it('sent once more because no answer came, it is there once and nobody hears of it twice', async () => {
+    const u = doc();
+    const id = await addUniversity(u);
+    const before = (await notices(admin.id, 'new_report')).length;
+    for (const more of [{}, { tried: 12 }, { tried: 12, part: 'dates' }]) expect(await report(guest, { university: u.slug, ...more })).toEqual(OK);
+    expect((await kept(id)).map((r) => r.part)).toEqual(['price', 'dates']);
+    expect(await notices(admin.id, 'new_report')).toHaveLength(before + 2);
+  });
+
   it('comes at most ten times a day from one address, whoever is signed in there', async () => {
     const s = await student();
     const u = doc();

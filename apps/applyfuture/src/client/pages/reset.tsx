@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Contacts } from '../account/contacts';
-import { atDesk, NewPassword, useEnter, useForm, wrongPassword } from '../account/form';
+import { atDesk, NewPassword, orIn, useEnter, useForm, wrongPassword } from '../account/form';
 import { Frame } from '../account/frame';
 import { api, ApiError } from '../api';
 import type { PageProps } from '../app';
@@ -22,8 +22,8 @@ export default function Reset({ params: { token } }: PageProps) {
   const [whose, setWhose] = useState('');
   const look = () => void run(async () => setWhose((await api<{ email: string }>('POST', '/auth/reset/check', { token })).email));
   useEffect(look, [token]);
-  const f = useForm({ password: wrongPassword(password) }, async () => {
-    await api('POST', '/auth/reset', { token, password });
+  const f = useForm({ password: wrongPassword(password) }, async (tried) => {
+    await api('POST', '/auth/reset', { token, password }).catch(orIn(tried, 'link_expired', whose, password));
     // Perhaps somebody else was signed in here; and the used link is no page to come back to.
     forget();
     pushForget(); // the server wakes no device any more until it is told again

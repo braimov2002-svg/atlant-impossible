@@ -136,9 +136,9 @@ function Ask({ wish, onChange, waiting, focus, onSent }: { wish: typeof BLANK; o
     const bad = !name ? 'r_no_name' : waiting.some((r) => fold(r.name) === fold(name)) ? 'r_twice' : null;
     setWrong(bad);
     if (bad) return toName();
-    void act.run(async () => {
-      await api('POST', '/requests', { ...wish, name });
-      invalidate('/requests');
+    void act.run(async (tried) => {
+      // Also when no answer came: it may have arrived all the same.
+      await api('POST', '/requests', { ...wish, name, tried }).finally(() => void invalidate('/requests'));
       toast(t('asked'));
       onSent();
     });

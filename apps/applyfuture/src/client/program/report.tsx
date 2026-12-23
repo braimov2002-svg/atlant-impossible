@@ -50,8 +50,9 @@ function Tell({ university, program, onClose }: { university: string; program: s
           setTried(true);
           const form = e.currentTarget;
           if (!part || short) return void setTimeout(() => stopAtWrong(form));
-          void run(async () => {
-            await api('POST', '/catalog/reports', { university, program, part, text: text.trim() } satisfies NewReport);
+          void run(async (ago) => {
+            const report: NewReport = { university, program, part, text: text.trim() };
+            await api('POST', '/catalog/reports', { ...report, tried: ago });
             setSent(true);
           });
         }}

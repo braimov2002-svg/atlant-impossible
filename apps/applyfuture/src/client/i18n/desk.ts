@@ -25,6 +25,7 @@ export const desk = dict({
   wait_talks: ['{n} ta talabadan yangi xabar', 'Новые сообщения от {n} {n:студента|студентов|студентов}', 'New messages from {n} {n:student|students}'],
   wait_asks: ["{n} ta so'rov javob kutyapti", '{n} {n:запрос ждёт|запроса ждут|запросов ждут} ответа', '{n} {n:request is|requests are} waiting for an answer'],
   data: ["Katalog ma'lumotlari", 'Данные каталога', 'Catalog data'],
+  data_ready: ["{n:ta muassasa} e'lon qilishga tayyor", '{n:заведение готово|заведения готовы|заведений готовы} к публикации', '{n:institution|institutions} ready to be published'],
   data_drafts: ["{n} ta ma'lumot tasdiqlanishini kutyapti", '{n} {n:факт ждёт|факта ждут|фактов ждут} подтверждения', '{n} {n:fact is|facts are} waiting to be confirmed'],
   data_old: ["{n} ta ma'lumotni qayta tekshirish kerak", '{n} {n:факт|факта|фактов} нужно проверить ещё раз', '{n} {n:fact needs|facts need} another look'],
   data_reports: ['Xato haqida {n} ta xabar', '{n} {n:сообщение|сообщения|сообщений} об ошибке', '{n} {n:report|reports} of a mistake'],

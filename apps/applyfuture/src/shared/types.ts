@@ -630,6 +630,8 @@ export interface Dashboard {
   students?: number;
   /** What waits at the data desk. */
   data: DataDesk['queue'];
+  /** Told to an admin only, who alone can publish: a country where universities are ready for it. */
+  ready?: { country: Country; n: number };
   /** Closing days in the next 30 days of applications not sent yet, drafts included. `ours`: it is our turn, not the student's. */
   closing: { id: number; university: string; slug: string; student: string; status: Status; ours: boolean; send_by: string | null; close_on: string; close_sure: boolean }[];
   /** Last twelve months. */

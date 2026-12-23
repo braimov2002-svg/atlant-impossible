@@ -48,6 +48,8 @@ export function packs(list: unknown[]): string[] {
 /** SQL: the recognition of `place` is confirmed, not too long ago, and has not run out. (The plus: of its own rows only, not of all in this state.) */
 export const RECOGNISED = (place: string) => `EXISTS (SELECT 1 FROM accreditations a WHERE a.institution_id = ${place}.id AND +a.state = 'confirmed' AND a.said = 1 AND a.checked_at >= date('now', '+5 hours', '-${FRESH_MONTHS} months')
     AND (a.valid_until IS NULL OR a.valid_until >= date('now', '+5 hours')))`;
+/** SQL: a draft (`place`) of which everything is confirmed: only an administrator still has to publish it. */
+export const READY = (place: string) => `${place}.state = 'draft' AND ${place}.confirmed > 0 AND ${place}.drafts = 0 AND ${RECOGNISED(place)}`;
 /** Students see an institution when it is published, its country is open, and it is recognised. */
 const SEEN = `(state = 'published' AND EXISTS (SELECT 1 FROM countries c WHERE c.code = institutions.country AND c.state = 'open') AND ${RECOGNISED('institutions')}
   AND EXISTS (SELECT 1 FROM programs p WHERE p.institution_id = institutions.id AND p.replaces_id IS NULL AND p.said = 1 AND p.state IN ('confirmed', 'outdated')))`;

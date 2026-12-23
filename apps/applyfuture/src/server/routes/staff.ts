@@ -8,7 +8,7 @@ import type { Dashboard, LogAction, StudentDetail, StudentRow, Thread } from '..
 import { inCare, logAccess, logLook, needStudent, openable, visible } from '../access';
 import { appRows, LETTER_WAITS, withUs } from '../apps';
 import { staffOnly } from '../auth';
-import { queueStmt } from '../catalog';
+import { queueStmt, READY } from '../catalog';
 import { all, bad, body, first, paramId, stmt, text, type Ctx, type Env, type P, type User } from '../db';
 import { readProfile } from '../profiles';
 import { docsOf } from './documents';
@@ -135,7 +135,7 @@ app.get('/dashboard', async (c) => {
   const months = monthsTo(today);
   const [may, open] = [openable(me, true), openable(me)];
   const see = visible(me);
-  const [urgent, [work, rest, data, closing]] = await Promise.all([
+  const [urgent, [work, rest, data, closing, ready]] = await Promise.all([
     firstRows(c, 'applications a', `${WORK} AND ${may.sql}`, may.params, SOONEST, 10),
     db.batch([
       // All applications in one go, each of them read once. Each counts in the month it was sent and in the month of the answer.
@@ -168,6 +168,8 @@ app.get('/dashboard', async (c) => {
           ORDER BY a.close_on, a.id LIMIT 50`,
         today, addDays(today, 30), ...open.params,
       ),
+      // One country after the other, as at the data desk.
+      ...(me.role === 'admin' ? [stmt(db, `SELECT c.code AS country, count(*) AS n FROM countries c JOIN institutions i ON i.country = c.code WHERE ${READY('i')} GROUP BY c.code ORDER BY c.wave, c.name_en LIMIT 1`)] : []),
     ]),
   ]);
   const { waiting, late, student, at_university, ...by } = work.results[0] as Dashboard['counts'] & Record<string, string>;
@@ -177,6 +179,7 @@ app.get('/dashboard', async (c) => {
     counts: { waiting, late, student, at_university, requests, threads, letters },
     students,
     data: data.results[0] as Dashboard['data'],
+    ready: ready?.results[0] as Dashboard['ready'],
     closing: (closing.results as Dashboard['closing']).map((x) => ({ ...x, ours: !!x.ours, close_sure: !!x.close_sure })),
     results: months.map((month) => {
       const [sent, taken, rejected] = JSON.parse(by[month]) as number[];

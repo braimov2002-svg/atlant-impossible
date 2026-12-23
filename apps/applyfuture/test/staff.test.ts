@@ -343,6 +343,19 @@ describe('the dashboard', () => {
     await sql('DELETE FROM country_visa_rules');
   });
 
+  it('tells an administrator, who alone can do it, that a university is ready to be published', async () => {
+    const { id } = await uni();
+    const ready = async (who: Who) => (await board(who.c)).ready;
+    expect(await ready(admin)).toBeUndefined();
+    await sql(`UPDATE institutions SET state = 'draft' WHERE id = ?`, id);
+    await renew(env.DB, id);
+    expect(await ready(admin)).toEqual({ country: 'KR', n: 1 });
+    expect(await ready(staff)).toBeUndefined();
+    await sql(`UPDATE programs SET state = 'draft' WHERE institution_id = ?`, id);
+    await renew(env.DB, id);
+    expect(await ready(admin)).toBeUndefined();
+  });
+
   it('names the closing days of the next 30 days', async () => {
     const place = await uni('Sejong University');
     const s = await learner('Malika Karimova', { manager: staff.id });

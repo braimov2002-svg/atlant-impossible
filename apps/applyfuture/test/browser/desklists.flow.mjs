@@ -165,6 +165,10 @@ export default {
     await m.open('/staff/data');
     await m.sees('Countries');
     t.check(!(await m.page.getByText(/ready to be published/).count()), 'staff cannot publish it');
+    // The day of an administrator begins on another page: it says so as well.
+    await a.open('/staff');
+    await a.press(/ready to be published/);
+    await a.at(/^\/staff\/data\/[A-Z]{2}\?show=ready$/);
     // Others may be ready too, in another country.
     await pretend(a, '/data', (d) => ({ ...d, countries: d.countries.map((c) => (c.code === 'IT' ? c : { ...c, ready: 0 })) }));
     await a.open('/staff/data');

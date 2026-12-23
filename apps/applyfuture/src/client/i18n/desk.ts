@@ -460,7 +460,7 @@ export const desk = dict({
   r_old: ["Muddati o'tgan", 'Просрочен', 'Expired'],
   r_old_text: ["Hujjatning muddati o'tgan. Yangisini olib, shu yerga yuklang.", 'Срок документа истёк. Получите новый и загрузите его здесь.', 'The document has expired. Get a new one and upload it here.'],
   r_soon: ['Muddati yetmaydi', 'Срока не хватит', 'Runs out too early'],
-  r_soon_text: ["Hujjatning muddati o'qish boshlanishidan oldin tugaydi. Yangisini olib, shu yerga yuklang.", 'Срок документа закончится раньше, чем начнётся учёба. Получите новый и загрузите его здесь.', 'The document runs out before your studies begin. Get a new one and upload it here.'],
+  r_soon_text: ["Hujjatning muddati o'qishingiz uchun yetmaydi. Yangisini olib, shu yerga yuklang.", 'Срока документа не хватит на вашу учёбу. Получите новый и загрузите его здесь.', 'The document runs out too early for your studies. Get a new one and upload it here.'],
   r_stale: ['Sanasi eski', 'Старая дата', 'Too old'],
   r_stale_text: ["Ma'lumotnoma ancha oldin berilgan. Yangi sana bilan qaytadan oling.", 'Справка выдана слишком давно. Возьмите новую, со свежей датой.', 'The certificate was issued too long ago. Get a new one with a recent date.'],
   r_sign: ["Imzo yoki muhr yo'q", 'Нет подписи или печати', 'No signature or stamp'],

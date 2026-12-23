@@ -30,6 +30,8 @@ export interface NoticeParams {
   about?: number;
   /** Set where the student submits the application themselves (`senderOf`); 2: on the university's own site. */
   own?: number;
+  /** 1: the student has taken their «submitted» back. */
+  back?: number;
   /** 1: the programme is still there, only its university is not shown for a while. */
   hidden?: number;
 }
@@ -386,7 +388,7 @@ const TEXTS = {
     ),
   },
   student_step: {
-    title: t((p) => `${p.uni}: ${p.statusText.toLowerCase()}`, (p) => `${p.uni}: ${p.statusText.toLowerCase()}`, (p) => `${p.uni}: ${p.statusText.toLowerCase()}`),
+    title: t((p) => `${p.uni}: ${p.back ? 'hali topshirilmagan ekan' : p.statusText.toLowerCase()}`, (p) => `${p.uni}: ${p.back ? 'всё-таки ещё не подана' : p.statusText.toLowerCase()}`, (p) => `${p.uni}: ${p.back ? 'not submitted after all' : p.statusText.toLowerCase()}`),
     // What the university has answered, students write down themselves.
     body: t((p) => (p.own ? `Talaba belgilagan: ${p.student}` : p.student), (p) => (p.own ? `Отметка студента: ${p.student}` : p.student), (p) => (p.own ? `Marked by the student: ${p.student}` : p.student)),
   },
@@ -438,7 +440,7 @@ export function noticeText(kind: NoticeKind, params: NoticeParams, lang: Lang): 
   const i = LANGS.indexOf(lang);
   const about = params.about ? ['taxminan ', 'примерно ', 'about '][i] : '';
   const p = {
-    uni: '', note: '', reason: '', date: '', days: 0, at: '', place: '', subject: '', name: '', student: '', text: '', count: 0, term: '', late: 0, about: 0, own: 0, hidden: 0, ...params,
+    uni: '', note: '', reason: '', date: '', days: 0, at: '', place: '', subject: '', name: '', student: '', text: '', count: 0, term: '', late: 0, about: 0, own: 0, back: 0, hidden: 0, ...params,
     status: params.status ?? 'draft', doc: params.doc ?? 'other',
     docName: nameOf((DOC_TYPES[params.doc!] ?? DOC_TYPES.other).names, lang),
     dateText: about + dayText(params.date, lang),

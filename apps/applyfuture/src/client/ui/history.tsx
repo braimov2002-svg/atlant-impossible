@@ -19,6 +19,7 @@ const texts = dict({
   system: ['Tizim', 'Система', 'The system'],
   by_student: ['Talaba belgilagan', 'Отметка студента', 'Marked by the student'],
   by_you: ['Siz belgilagansiz', 'Ваша отметка', 'Marked by you'],
+  undone: ['Hali topshirilmagan ekan', 'Всё-таки ещё не подана', 'Not submitted after all'],
   earlier: ["Oldingilarini ko'rsatish ({n})", 'Показать более ранние ({n})', 'Show earlier ones ({n})'],
   f_staff_id: ["mas'ul xodim", 'ответственный', 'staff member in charge'],
   f_app_number: ['ariza raqami', 'номер заявки', 'application number'],
@@ -36,9 +37,15 @@ const texts = dict({
 });
 type Key = keyof typeof texts;
 
+/** The student has taken their own «sent» back. Our staff never do so without a word. */
+const isUndone = (steps: AppEvent[], i: number) => {
+  const [was, e] = [steps[i - 1], steps[i]];
+  return !!e?.unusual && !e.note && was?.status === 'sent' && !!e.by && e.by.id === was.by?.id;
+};
+
 /** The words with which an application came to where it stands, and those that were added there. The reason of a refused paper may have been put better since. */
 export function lastWord(a: AppDetail): AppEvent | undefined {
-  const steps = a.events.filter((e) => e.kind === 'status');
+  const steps = a.events.filter((e) => e.kind === 'status').filter((_, i, all) => !isUndone(all, i) && !isUndone(all, i + 1));
   const here = steps.slice(steps.map((e) => e.status !== a.status).lastIndexOf(true) + 1);
   const last = here.at(-1);
   if (last && here.length > 1) return { ...last, note: here.filter((e) => e.note && !e.doc).map((e) => e.note).join('\n') };
@@ -53,7 +60,7 @@ export function useWho(student?: number) {
   const staff = user!.role !== 'student';
   const theirs = staff ? student : user!.id;
   return (e: AppEvent) =>
-    e.by && e.by.id === theirs && e.kind === 'status' && (MARKS as readonly string[]).includes(e.status!) ? t(staff ? 'by_student' : 'by_you') : e.by?.name ?? (staff ? t('system') : '');
+    e.by && e.by.id === theirs && e.kind === 'status' && (e.unusual || (MARKS as readonly string[]).includes(e.status!)) ? t(staff ? 'by_student' : 'by_you') : e.by?.name ?? (staff ? t('system') : '');
 }
 
 /** Newest first. The student sees no private notes: the server leaves them out. */
@@ -65,11 +72,13 @@ export function History({ events, student, first = 5 }: { events: AppEvent[]; st
   const whose = useWho(student);
   const [all, setAll] = useState(false);
   const list = [...events].reverse();
+  const steps = events.filter((e) => e.kind === 'status');
   const look = (e: AppEvent): { icon: IconName; tone: string; title: string } => {
     if (e.kind === 'letter') return { icon: 'envelope-simple', tone: 'plain', title: t('letter_came') };
     if (e.kind === 'note') return { icon: 'note-pencil', tone: 'off', title: '' };
     if (e.kind === 'edit' && e.doc) return { icon: 'file-text', tone: 'plain', title: t('new_paper', { doc: f.doc(e.doc) }) };
     if (e.kind === 'edit') return { icon: 'pencil-simple', tone: 'off', title: t('changed', { what: e.note.split(',').map((k) => (`f_${k}` in texts ? t(`f_${k}` as Key) : k)).join(', ') }) };
+    if (isUndone(steps, steps.indexOf(e))) return { icon: 'arrow-counter-clockwise', tone: 'off', title: t('undone') };
     const tone = STATUS_TONE[e.status!];
     return { icon: tone === 'ok' ? 'check-circle/fill' : tone === 'warn' ? 'warning/fill' : tone === 'bad' ? 'x-circle/fill' : 'flag', tone, title: f.name(STATUSES[e.status!]) + (e.doc ? `: ${f.doc(e.doc)}` : '') };
   };

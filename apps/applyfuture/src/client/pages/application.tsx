@@ -64,7 +64,7 @@ function One({ a, reload }: { a: AppDetail; reload: () => Promise<void> }) {
   const offered = a.status === 'accepted';
   const can: Record<Over, boolean> = {
     ask: true, send: open, sent: a.marks.includes('sent'), mailed: a.marks.includes('mailed'), answer: out, change: out,
-    drop: a.status === 'draft', withdraw: CAN_WITHDRAW.includes(a.status), accept: offered, decline: offered,
+    drop: a.status === 'draft', withdraw: CAN_WITHDRAW.includes(a.status), accept: offered, decline: offered, back: !!a.undo,
   };
   const now = over && can[over] ? over : null;
   // From the card of the programme they come with this one question; whoever comes back later does not.
@@ -132,6 +132,7 @@ function One({ a, reload }: { a: AppDetail; reload: () => Promise<void> }) {
     out && { label: t(a.number ? 'number_btn' : 'number_add'), icon: 'pencil-simple' as const, run: () => setOver('sent') },
     can.mailed && { label: t(!a.post && a.status !== 'mailed' ? 'posted_btn' : a.post?.tracking ? 'posted_change' : 'posted_add'), icon: 'package' as const, run: () => setOver('mailed') },
     out && a.status !== 'sent' && a.status !== 'mailed' && { label: t('change_btn'), icon: 'envelope-simple' as const, run: () => setOver('change') },
+    can.back && { label: t('back_btn'), icon: 'arrow-counter-clockwise' as const, run: () => setOver('back') },
     can.drop && { label: t('drop'), icon: 'trash' as const, bad: true, run: () => setOver('drop') },
     can.withdraw && { label: t('withdraw'), icon: 'x-circle' as const, bad: true, run: () => setOver('withdraw') },
   ];
@@ -172,7 +173,7 @@ function One({ a, reload }: { a: AppDetail; reload: () => Promise<void> }) {
       {/* Not inside the page: that is built anew when its side column comes, and an open question would forget what was asked. */}
       {now === 'send' ? <SendSheet a={a} onClose={close} onSent={moved} onRefused={refused} />
         : now === 'ask' ? <Ask a={a} onClose={close} />
-        : now === 'sent' || now === 'mailed' || now === 'answer' || now === 'change' ? <TellSheet a={a} what={now} onClose={close} onDone={told} />
+        : now === 'sent' || now === 'mailed' || now === 'answer' || now === 'change' ? <TellSheet a={a} what={now} onClose={close} onDone={told} onBack={() => setOver('back')} />
         : now && <Sure a={a} step={now} onClose={close} onDone={now === 'drop' ? dropped : moved} />}
     </>
   );

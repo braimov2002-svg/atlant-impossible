@@ -105,7 +105,7 @@ function Gmail({ done }: { done: () => void }) {
         <Step say={t('gm_2')}><Out to="https://myaccount.google.com/signinoptions/twosv">{t('open_twosv')}</Out></Step>
         <Step say={t('gm_3')}><Value text="ApplyFuture" /><Out to="https://myaccount.google.com/apppasswords">{t('open_app_pass')}</Out><p>{t('gm_3_after')}</p></Step>
         <Step say={t('gm_4', { email: me.email })}>
-          <Input label={t('gm_user')} type="email" placeholder="applyfuture.uz@gmail.com" {...input('user')} />
+          <Input label={t('gm_user')} type="email" placeholder="name@gmail.com" {...input('user')} />
           <Input label={t('gm_password')} placeholder="abcd efgh ijkl mnop" {...input('password')} />
           {button}
         </Step>

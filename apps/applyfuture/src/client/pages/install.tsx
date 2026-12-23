@@ -26,7 +26,7 @@ const RELEASE = 'https://github.com/braimov2002-svg/atlant-impossible/releases/d
 const FILES = {
   windows: { file: 'ApplyFuture-Windows-Setup.exe', system: 'Windows', from: 'Windows 10', mb: 115 },
   mac: { file: 'ApplyFuture-Mac.dmg', system: 'macOS', from: 'macOS 12', mb: 220 },
-  android: { file: 'ApplyFuture-Android.apk', system: 'Android', from: 'Android 8', mb: 3 },
+  android: { file: 'ApplyFuture-Android.apk', system: 'Android', from: 'Android 8', mb: 2 },
 };
 const isProgram = (kind?: Kind): kind is 'windows' | 'mac' => kind === 'windows' || kind === 'mac';
 

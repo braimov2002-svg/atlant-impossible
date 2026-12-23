@@ -127,7 +127,7 @@ const alone = async (t) => {
   await inside(s, ANSWER, 'Saqlash');
   await says(s, 'Suhbat vaqti o‘tdi');
   await answers(s, 'Qabul qildi', (box) => dated(box, day(20)));
-  await says(s, 'Qabul qilindingiz!');
+  await says(s, 'Siz qabul qilindingiz');
   await s.open('/');
   await s.sees(/Uni .+gacha universitetning o‘zida tasdiqlang/);
   await s.open(`/apps/${a.id}`);
@@ -208,7 +208,7 @@ export default {
     for (const width of [360, 820, 1440]) {
       await s.page.setViewportSize({ width, height: 900 });
       await s.open(`/apps/${a.id}`);
-      await says(s, 'Qabul qilindingiz!');
+      await says(s, 'Siz qabul qilindingiz');
       const crossed = await s.page.locator('.ap-won').evaluate((panel) => {
         const way = panel.querySelector('.summit-way').getBoundingClientRect();
         const lies = (r) => r.right > way.left && r.left < way.right && r.bottom > way.top;
@@ -494,7 +494,7 @@ export default {
 
     const land = await ready(t, s, 'national');
     await s.open(`/apps/${land.id}`);
-    await step(s, 'Milliy qabul portalini oching');
+    await step(s, 'Davlatning umumiy qabul portalini oching');
     const { apply: { url } } = await one(s, land.id);
     await s.sees(new RegExp(new URL(url).host));
 

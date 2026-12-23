@@ -22,7 +22,7 @@ export const legal = dict({
   // --- personal data -----------------------------------------------------
 
   p_title: ["Shaxsiy ma'lumotlaringiz", 'Ваши персональные данные', 'Your personal data'],
-  p_answer: ["Ularni xodimlarimiz va siz tanlagan universitetlar ko'radi", 'Их видим мы и выбранные вами университеты', 'Seen by our staff and the universities you choose'],
+  p_answer: ["Ularni xodimlarimiz va siz tanlagan universitetlar ko'radi", 'Их видят наши сотрудники и выбранные вами университеты', 'Seen by our staff and the universities you choose'],
 
   p_who: ['Kim javob beradi', 'Кто отвечает за данные', 'Who is responsible'],
   p_who_text: [
@@ -87,7 +87,7 @@ Ma'lumotlaringizni sotmaymiz va reklama uchun ishlatmaymiz. Ilovada reklama ham,
 Мы не продаём ваши данные и не используем их для рекламы. В приложении нет ни рекламы, ни программ слежения.`,
     `- To show which universities' requirements you meet.
 - To check your documents, get the application ready and hand it over to partner universities.
-- To tell you about deadlines, missing documents and answers.
+- To tell you about closing days, missing documents and answers.
 
 We do not sell your data or use it for advertising. The app has no ads and no trackers.`,
   ],
@@ -289,11 +289,11 @@ A university can change its requirements at any time. Every university page link
     `- Give true details. A mistake can get an application rejected.
 - Send genuine documents. We do not work on an application with forged or altered documents. A university can withdraw an admission even if it finds out later.
 - Where you submit the application yourself, do it by the last day and mark the university's answers in the app: then we can remind you of the dates that follow.
-- Read messages and notifications in time. A late answer can mean a missed deadline.
+- Read messages and notifications in time. If you answer late, the last day may pass.
 - Tell nobody your password. Our staff never ask for it.`,
   ],
 
-  t_days: ['Muddatlar', 'Сроки', 'Deadlines'],
+  t_days: ['Muddatlar', 'Сроки', 'Closing days'],
   t_days_short: ["Arizani bizga ko'rsatilgan kundan kechikmay yuboring", 'Отправляйте заявку нам не позже указанного дня', 'Send us the application by the day shown'],
   t_days_text: [
     `Universitet muddati ma'lum bo'lsa, arizani bizga qaysi kungacha yuborish kerakligi ham yoziladi. Bu kun universitet muddatidan oldinroq, chunki tekshirish va topshirishga vaqt kerak. Kechroq yuborsangiz, tekshirib ulgurmasligimiz mumkin.
@@ -302,7 +302,7 @@ Yonida «taxminan» deb yozilgan sanani universitet hali e'lon qilmagan. U o'zga
     `Если срок университета известен, в заявке указано и то, до какого дня её нужно отправить нам. Этот день раньше срока университета, потому что на проверку и подачу нужно время. Если отправить позже, мы можем не успеть её проверить.
 
 Дату с пометкой «примерно» университет ещё не объявил. Она может измениться.`,
-    `When the university's deadline is known, the application also shows the day by which you have to send it to us. That day is earlier than the deadline, because checking and submitting take time. If you send it later, we may not have time to check it.
+    `When the university's closing day is known, the application also shows the day by which you have to send it to us. That day is earlier, because checking and submitting take time. If you send it later, we may not have time to check it.
 
 A date marked “approximately” has not been announced by the university yet. It may change.`,
   ],
@@ -312,7 +312,7 @@ A date marked “approximately” has not been announced by the university yet. 
   t_money_text: [
     `Ilova orqali pul to'lanmaydi. Xizmatimiz narxi, uni to'lash va qaytarish tartibi siz bilan alohida kelishiladi. To'lashdan oldin shularni yozma shaklda so'rang.
 
-Universitetning ariza to'lovi, o'qish puli, tarjima, viza va yo'l alohida xarajatlar. Qaysi biri bizning narxga kirishini ham oldindan so'rang.`,
+Universitetning ariza to'lovi, o'qish narxi, tarjima, viza va yo'l alohida xarajatlar. Qaysi biri bizning narxga kirishini ham oldindan so'rang.`,
     `Через приложение деньги не платят. Цена наших услуг, порядок оплаты и возврата оговариваются с вами отдельно. До оплаты попросите всё это в письменном виде.
 
 Сбор университета за заявку, плата за учёбу, перевод, виза и дорога оплачиваются отдельно. Заранее спросите, что из этого входит в нашу цену.`,
@@ -338,7 +338,7 @@ The university's application fee, tuition, translation, visa and travel are sepa
   t_fault_text: [
     "Internet yoki tashqi xizmatlar tufayli ilova ba'zan ochilmasligi mumkin. Muddat yaqin bo'lsa, kutib o'tirmang, darhol biz bilan bog'laning.",
     'Иногда приложение может не открываться из-за интернета или внешних служб. Если срок близко, не ждите, сразу свяжитесь с нами.',
-    'The app may sometimes fail to open because of the internet or outside services. If a deadline is near, do not wait: contact us at once.',
+    'The app may sometimes fail to open because of the internet or outside services. If the closing day is near, do not wait: contact us at once.',
   ],
 
   t_dispute: ["Kelishmovchilik bo'lsa", 'Если возник спор', 'If we disagree'],

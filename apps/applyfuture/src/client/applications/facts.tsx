@@ -51,7 +51,7 @@ export function About({ a }: { a: AppDetail }) {
         [t('f_program'), f.text(a.program.name)],
         [t('f_major'), a.major],
         [t('f_start'), f.term(a.term) || t('unknown')],
-        [t('f_close'), (canEdit(a) || a.marks.includes('sent')) && !wasSent(a) && !a.shut && (a.close_on ? t(a.close_sure ? 'until' : 'until_about', { day: f.day(a.close_on) }) : t('unknown'))],
+        [t('f_close'), (canEdit(a) || a.marks.includes('sent')) && !wasSent(a) && !a.shut && (!a.close_on ? t('unknown') : a.close_sure ? f.day(a.close_on) : t('around', { day: f.day(a.close_on) }))],
         [t('f_tuition'), price('tuition', year && year.max > 0 && say.price(year))],
         [t('f_fee'), price('application', !!once && f.usd(once))],
         [t('f_note'), a.student_note && <span className="ap-note">{a.student_note}</span>],

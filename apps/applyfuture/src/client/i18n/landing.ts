@@ -102,7 +102,7 @@ export const landing = dict({
     'Every confirmed fact comes with its official page and the day we checked it.',
   ],
   trust_unknown: ["Sahifada yozilmagan narsani o'zimizdan qo'shmaymiz: «aniqlanmagan» deb yozamiz.", 'Чего на странице нет, мы не додумываем, а пишем «не определено».', 'What the page does not say, we do not guess: it reads “not determined”.'],
-  trust_old: ["Olti oydan oshgan ma'lumot eskirgan hisoblanadi. Unga bog'liq dastur A ga tushmaydi.", 'Данные старше полугода считаются устаревшими, и программа, которая от них зависит, не получит букву A.', 'A fact older than six months counts as out of date, and a programme that depends on it cannot be an A.'],
+  trust_old: ["Olti oydan oshgan ma'lumot eskirgan hisoblanadi. Unga bog'liq dastur A ga tushmaydi.", 'Данные старше полугода считаются устаревшими, и программа, которая от них зависит, не получит букву A.', 'A fact older than six months counts as outdated, and a programme that depends on it cannot be an A.'],
   trust_wrong: ["Xato topsangiz, dastur sahifasidan xabar bering: rasmiy sahifani yana ochib ko'ramiz.", 'Заметили ошибку? Сообщите со страницы программы: мы снова откроем официальную страницу.', "Found a mistake? Report it on the programme's page, and we will check the official page again."],
   example: ["Ro'yxatimizdan bir misol", 'Пример из нашего списка', 'One example from our list'],
   tuition: ["O'qish narxi", 'Стоимость обучения', 'Tuition'],
@@ -134,7 +134,7 @@ export const landing = dict({
   way_submit_text: [
     "Universitet qanday so'rasa, shunday: saytida, email orqali yoki pochta bilan. Qadamlar, ma'lumotlaringiz va hujjatlaringizni bitta sahifaga yig'ib beramiz. Hamkor universitetlarga arizani biz topshiramiz.",
     'Так, как просит университет: на его сайте, по электронной почте или обычной почтой. Шаги, ваши данные и документы мы собираем на одной странице. В университеты-партнёры заявку передаём мы.',
-    'The way the university asks for it: on its website, by email or by post. We put the steps, your details and your documents on one page for you. To our partner universities we hand it over.',
+    'The way the university asks for it: on its own site, by email or by post. We put the steps, your details and your documents on one page for you. To our partner universities we hand it over.',
   ],
   way_review: ["Universitet ko'rib chiqadi", 'Университет рассматривает заявку', 'The university reviews it'],
   way_review_text: ["Ba'zilari suhbatga ham chaqiradi. Uning kuni ilovaga yozilgach, bir kun oldin eslatamiz.", 'Некоторые приглашают на собеседование. Когда его день записан в приложении, мы напоминаем накануне.', 'Some also invite you to an interview. Once its day is in the app, we remind you the day before.'],
@@ -145,7 +145,7 @@ export const landing = dict({
     'The answer goes to whoever submitted the application. You mark yours in the app, and we write down what our partners say.',
   ],
   way_place: ["Siz o'rinni tasdiqlaysiz", 'Вы подтверждаете место', 'You confirm your place'],
-  way_place_text: ["Qabul qilinsangiz, o'rinni ma'lum kungacha tasdiqlash kerak. Ilova shu kunni ko'rsatadi va eslatadi.", 'Если вас приняли, место нужно подтвердить до определённого дня. Приложение покажет этот день и напомнит о нём.', 'If you are accepted, the place has to be confirmed by a certain day. The app shows that day and reminds you of it.'],
+  way_place_text: ["Qabul qilinsangiz, o'rinni ma'lum kungacha tasdiqlash kerak. Ilova shu kunni ko'rsatadi va eslatadi.", 'Если вас приняли, место нужно подтвердить до определённого дня. Приложение покажет этот день и напомнит о нём.', 'If you are admitted, the place has to be confirmed by a certain day. The app shows that day and reminds you of it.'],
 
   // --- the app
   app: ['Telefonda ham, kompyuterda ham', 'На телефоне и на компьютере', 'On your phone and your computer'],

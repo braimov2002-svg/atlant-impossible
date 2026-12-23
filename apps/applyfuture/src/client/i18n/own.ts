@@ -18,9 +18,9 @@ export const own = dict({
   over_text: [
     "O'z vaqtida topshirgan bo'lsangiz, buni belgilang. Ulgurmagan bo'lsangiz, rasmiy sahifaga qarang: ba'zan muddat uzaytiriladi. Yoki bizga yozing, keyingi qabulga tayyorlanishda yordam beramiz.",
     'Если вы успели подать заявку, отметьте это. Если нет, загляните на официальную страницу: иногда срок продлевают. Или напишите нам, мы поможем со следующим набором.',
-    'If you submitted it in time, mark that here. If not, look at the official page: deadlines are sometimes extended. Or write to us, and we will help you with the next intake.',
+    'If you submitted it in time, mark that here. If not, look at the official page: the closing day is sometimes extended. Or write to us, and we will help you with the next intake.',
   ],
-  over_steps: ["Muddat uzaytirilgan bo'lsa: qanday topshiriladi", 'Если срок продлили: как подать заявку', 'If the deadline was extended: how to submit it'],
+  over_steps: ["Muddat uzaytirilgan bo'lsa: qanday topshiriladi", 'Если срок продлили: как подать заявку', 'If the closing day was extended: how to submit it'],
 
   // --- the guide: who does it, and where
   lead_portal: ["Hujjatlaringiz tekshirildi. Endi arizani universitet saytida o'zingiz topshiring.", 'Документы проверены. Теперь подайте заявку сами, на сайте университета.', "Your documents are checked. Now submit the application yourself, on the university's site."],
@@ -35,7 +35,7 @@ export const own = dict({
   s_page: ['Rasmiy sahifani oching', 'Откройте официальную страницу', 'Open the official page'],
   s_page_text: ["{host} alohida oynada ochiladi. Bu sahifani yopmang: qolgan hamma narsa shu yerda.", '{host} откроется в отдельном окне. Эту страницу не закрывайте: всё остальное здесь.', '{host} opens in a window of its own. Keep this page open: everything else is here.'],
   s_page_site: ["Bu universitetning bosh sahifasi: undan «Admissions» yoki «Apply» bo'limini toping.", 'Это главная страница университета: найдите на ней раздел «Admissions» или «Apply».', 'It is the main page of the university: look for “Admissions” or “Apply” there.'],
-  s_national: ['Milliy qabul portalini oching', 'Откройте национальный портал приёма', 'Open the national admissions portal'],
+  s_national: ['Davlatning umumiy qabul portalini oching', 'Откройте общий государственный портал приёма', 'Open the national admissions portal'],
   s_national_text: ['Bu universitetga ariza {host} portali orqali topshiriladi. Bu sahifani yopmang: qolgan hamma narsa shu yerda.', 'Заявки в этот университет подают через портал {host}. Эту страницу не закрывайте: всё остальное здесь.', 'Applications to this university go through {host}. Keep this page open: everything else is here.'],
   s_address: ['Rasmiy sahifadan manzilni toping', 'Найдите адрес на официальной странице', 'Find the address on the official page'],
   s_address_email: ["{host}: qabul bo'limining emaili va to'ldiriladigan shakllar shu yerda bo'ladi.", '{host}: здесь указаны email приёмной комиссии и бланки, которые нужно заполнить.', '{host}: look there for the email of the admissions office and the forms to fill in.'],
@@ -46,7 +46,7 @@ export const own = dict({
   open_here: ['Sahifani ochish', 'Открыть страницу', 'Open the page'],
   open_page: ['Rasmiy sahifani ochish', 'Открыть официальную страницу', 'Open the official page'],
   open_portal: ['Portalni ochish', 'Открыть портал', 'Open the portal'],
-  s_account: ["O'zingizga hisob oching", 'Заведите там свой аккаунт', 'Make an account of your own'],
+  s_account: ["O'zingizga hisob oching", 'Заведите там свой аккаунт', 'Create your own account there'],
   s_account_text: ["O'z emailingizni yozing: universitet shu manzilga yozadi. Parolni o'zingiz o'ylab toping va hech kimga, bizga ham aytmang.", 'Укажите свой email: университет будет писать на него. Пароль придумайте сами и никому не сообщайте, нам тоже.', 'Use your own email: the university writes to it. Choose the password yourself and tell it to nobody, us included.'],
   s_form: ["Ariza shaklini to'ldiring", 'Заполните анкету', 'Fill in the form'],
   s_forms: ["Universitet shakllarini to'ldiring", 'Заполните бланки университета', "Fill in the university's forms"],
@@ -63,12 +63,12 @@ export const own = dict({
   s_zip_big: ["Hammasi birga {size}. Ko'p pochta qutilari bunday katta xatni olmaydi, shuning uchun ikkita xat yuboring.", 'Вместе они занимают {size}. Многие почтовые ящики не принимают такие большие письма, поэтому отправьте два.', 'Together they are {size}. Many mailboxes do not take such a large email, so send two.'],
   s_originals: ["Bularning asli ham so'raladi: {docs}.", 'Нужны и оригиналы: {docs}.', 'The originals of these are asked for too: {docs}.'],
   s_fee: ["Ariza to'lovini to'lang: {fee}", 'Оплатите сбор за заявку: {fee}', 'Pay the application fee: {fee}'],
-  s_fee_open: ["Ariza to'lovi bor-yo'qligini biling", 'Узнайте, есть ли сбор за заявку', 'Find out if there is an application fee'],
-  s_fee_open_text: ["Buni aniqlay olmadik, rasmiy sahifada yozilgan bo'ladi.", 'Нам не удалось это уточнить, ответ есть на официальной странице.', 'We could not determine this; the official page will say.'],
+  s_fee_open: ["Ariza to'lovi bor-yo'qligini bilib oling", 'Узнайте, есть ли сбор за заявку', 'Find out if there is an application fee'],
+  s_fee_open_text: ['Bizda bu aniqlanmagan: rasmiy sahifadan qarang.', 'У нас это не определено: посмотрите на официальной странице.', 'We have not determined this: look for it on the official page.'],
   s_fee_term: ["Bu {term} qabulidagi summa edi, hozirgisini sahifadan ko'ring.", 'Это сумма набора «{term}», нынешнюю смотрите на странице.', 'This was the amount for {term}; see the page for the current one.'],
   s_fee_text: ["Sahifada ko'rsatilgan usulda to'lang va chekni saqlang. Pulni hech kimning shaxsiy kartasiga o'tkazmang.", 'Платите так, как указано на странице, и сохраните чек. Не переводите деньги на чьи-то личные карты.', "Pay the way the page tells you and keep the receipt. Never send money to somebody's private card."],
-  s_submit: ['Arizani topshirib, raqamini yozib oling', 'Отправьте заявку и запишите её номер', 'Submit it and write down the number'],
-  s_submit_text: ["Hammasini yana bir marta tekshirib, tugmani o'zingiz bosing. Keyin shu yerga qaytib, topshirganingizni belgilang.", 'Проверьте всё ещё раз и нажмите кнопку сами. Потом вернитесь сюда и отметьте, что заявка подана.', 'Check everything once more and press the button yourself. Then come back here and mark it.'],
+  s_submit: ['Arizani topshirib, raqamini yozib oling', 'Подайте заявку и запишите её номер', 'Submit it and write down the number'],
+  s_submit_text: ["Hammasini yana bir marta tekshirib, tugmani o'zingiz bosing. Keyin shu yerga qaytib, topshirganingizni belgilang.", 'Проверьте всё ещё раз и нажмите кнопку сами. Потом вернитесь сюда и отметьте, что заявка подана.', 'Check everything once more and press the button yourself. Then come back here and mark it as submitted.'],
   s_send: ["Xatni o'z emailingizdan yuboring", 'Отправьте письмо со своего email', 'Send the email from your own address'],
   s_send_text: ["Tayyor matnni nusxalab, hujjatlarni biriktiring. Javob shu emailingizga keladi.", 'Скопируйте готовый текст и прикрепите документы. Ответ придёт на этот же email.', 'Copy the text below and attach the documents. The answer comes to the same address.'],
   mail: ['Xat matni', 'Текст письма', 'The email'],
@@ -97,7 +97,7 @@ export const own = dict({
   at_post: ['pochta orqali', 'обычной почтой', 'by post'],
   at_open: ['universitetga', 'в университет', 'to the university'],
   w_send: ['Hujjatlar tayyor, tekshiruvga yuboring', 'Документы готовы, отправьте на проверку', 'Documents ready, send them for checking'],
-  ready_text: ["Avval xodimimiz tekshiradi. Keyin arizani {where} o'zingiz topshirasiz: hamma qadamlar shu yerda chiqadi.", 'Сначала заявку проверит наш сотрудник. Потом вы сами подадите её {where}: все шаги появятся здесь.', 'Our staff check it first. Then you submit it {where} yourself, and all the steps will be here.'],
+  ready_text: ["Avval xodimimiz tekshiradi. Keyin arizani {where} o'zingiz topshirasiz: hamma qadamlar shu yerda chiqadi.", 'Сначала заявку проверит наш сотрудник. Потом вы сами подадите её {where}: все шаги появятся здесь.', 'Our staff check the application first. Then you submit it {where} yourself, and all the steps will be here.'],
   send_btn: ['Tekshiruvga yuborish', 'Отправить на проверку', 'Send for checking'],
   send_late: [
     "Oxirgi kungacha tekshirib ulgurmasligimiz mumkin. Bugunoq yuboring yoki bizni kutmay, o'zingiz topshiring.",
@@ -133,7 +133,7 @@ export const own = dict({
   sent_not: ["Aslida hali topshirmagan bo'lsangiz, bizga yozing: belgini olib tashlaymiz.", 'Если на самом деле вы ещё не подали заявку, напишите нам: мы снимем отметку.', 'If you have not submitted it after all, write to us and we will take this mark back.'],
   back_btn: ['Hali topshirmaganman', 'Заявка ещё не подана', 'I have not submitted it yet'],
   back_q: ['Ariza hali topshirilmaganmi?', 'Заявка ещё не подана?', 'Not submitted yet?'],
-  back_text: ["Belgi olib tashlanadi va ariza avvalgi holatiga qaytadi. Xodimlarimiz bundan xabar topadi, tarixda ham yozib qo'yiladi.", 'Мы снимем отметку, и заявка вернётся в прежнее состояние. Наши сотрудники узнают об этом, и в истории это останется.', 'We take the mark back, and the application returns to where it was. Our staff will be told, and the history keeps it.'],
+  back_text: ["Belgi olib tashlanadi va ariza avvalgi holatiga qaytadi. Xodimlarimiz bundan xabar topadi, tarixda ham yozib qo'yiladi.", 'Мы снимем отметку, и заявка вернётся в прежнее состояние. Наши сотрудники узнают об этом, и в истории это останется.', 'The mark is removed, and the application returns to where it was. Our staff will be told, and it stays in the history.'],
   back_yes: ['Belgini olib tashlash', 'Снять отметку', 'Take the mark back'],
 
   // --- the originals
@@ -176,10 +176,10 @@ export const own = dict({
   asked: ["Aniq nima so'radi?", 'Что именно он просит?', 'What exactly does it ask for?'],
   asked_hint: ['Masalan: diplomning apostilli tarjimasi, 15-yanvargacha', 'Например: перевод диплома с апостилем до 15 января', 'For example: a translation of the diploma with an apostille, by 15 January'],
   interview_day: ['Suhbat kuni', 'День собеседования', 'Day of the interview'],
-  interview_day_hint: ["Hali noma'lum bo'lsa, keyinroq qo'shasiz. Bir kun oldin eslatamiz.", 'Если ещё не известен, добавите позже. Мы напомним за день.', 'If it is not known yet, add it later. We will remind you the day before.'],
+  interview_day_hint: ["Hali noma'lum bo'lsa, keyinroq qo'shasiz. Bir kun oldin eslatamiz.", 'Если он ещё неизвестен, добавьте позже. Мы напомним за день.', 'If it is not known yet, add it later. We will remind you the day before.'],
   interview_place_hint: ['Manzil yoki havola', 'Адрес или ссылка', 'An address or a link'],
   confirm_by: ["O'rinni qaysi kungacha tasdiqlash kerak", 'До какого дня нужно подтвердить место', 'Confirm the place by'],
-  confirm_by_hint: ["Qabul xatida yozilgan bo'ladi. Muddat tugashidan oldin eslatamiz.", 'Указано в письме о приёме. Мы напомним заранее.', 'It is in the letter of admission. We will remind you before it comes.'],
+  confirm_by_hint: ["Qabul xatida yozilgan bo'ladi. Muddat tugashidan oldin eslatamiz.", 'Указано в письме о приёме. Мы напомним заранее.', 'It is in the letter of admission. We will remind you in time.'],
   rejected_why_hint: ["Universitet aytgan bo'lsa", 'Если университет её назвал', 'If the university gave one'],
   change_btn: ["Javobni o'zgartirish", 'Изменить ответ', 'Change the answer'],
 
@@ -225,7 +225,7 @@ export const own = dict({
   decline_text: [
     "Voz kechganingizni universitetga o'zingiz yozing. Bu yerda ariza yopiladi va buni ilovada qaytarib bo'lmaydi.",
     'Напишите в университет сами, что отказываетесь от места. Здесь заявка закроется, и отменить это в приложении нельзя.',
-    'Write to the university yourself that you are turning the place down. Here the application will be closed, and that cannot be taken back in the app.',
+    'Write to the university yourself that you decline the place. Here the application will be closed, and that cannot be taken back in the app.',
   ],
   withdraw_out: [
     "Ariza bu yerda yopiladi va qayta ochilmaydi. Universitetga biz xabar bermaymiz: fikringiz o'zgargan bo'lsa, unga o'zingiz yozing.",
@@ -233,7 +233,7 @@ export const own = dict({
     'The application will be closed here and cannot be opened again. We do not tell the university: if you have changed your mind, write to it yourself.',
   ],
   enrolled_big: ["O'rningiz tasdiqlandi", 'Ваше место подтверждено', 'Your place is confirmed'],
-  enrolled_text: ["Tabriklaymiz! Keyingi qadamlarni universitet sizga yozadi. Savol chiqsa, bizdan so'rang.", 'Поздравляем! О следующих шагах университет напишет вам. Если появятся вопросы, спросите нас.', 'Congratulations! The university will write to you about the next steps. If you have questions, ask us.'],
+  enrolled_text: ["Tabriklaymiz. Keyingi qadamlarni universitet sizga yozadi. Savol chiqsa, bizdan so'rang.", 'Поздравляем. О следующих шагах университет напишет вам. Если появятся вопросы, спросите нас.', 'Congratulations. The university will write to you about the next steps. If you have questions, ask us.'],
 
   // --- who helps
   keeper: ['Arizangizga yordam beradi', 'Помогает вам с заявкой', 'Helps you with this application'],

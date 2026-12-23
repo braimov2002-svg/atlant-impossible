@@ -130,7 +130,7 @@ const journey = async (t) => {
   await inSheet(m, /^Qabul qildi/);
   await day(sheet(m), new Date(Date.now() + 20 * 864e5).toISOString().slice(0, 10));
   await inSheet(m, 'Saqlash va talabaga aytish');
-  await m.sees('Talaba bu o‘rinni oladimi?');
+  await m.sees('Talaba o‘rinni tasdiqlaydimi?');
 
   // --- the news arrives, and the place is taken
   await s.open('/');
@@ -138,11 +138,11 @@ const journey = async (t) => {
   await s.at('/notifications');
   await s.press(new RegExp(`${place}: qabul qilindi`));
   await s.at(at);
-  await answer('Qabul qilindingiz!');
+  await answer('Siz qabul qilindingiz');
   await s.sees('KR-2027-0091');
-  await s.press('O‘rinni qabul qilaman');
-  await inSheet(s, 'Ha, qabul qilaman');
-  await answer('Siz o‘rinni qabul qildingiz');
+  await s.press('O‘rinni tasdiqlash');
+  await inSheet(s, 'Ha, tasdiqlayman');
+  await answer('O‘rningiz tasdiqlandi');
   await m.open(new URL(m.page.url()).pathname);
   await m.sees('O‘rin tasdiqlandi');
 };

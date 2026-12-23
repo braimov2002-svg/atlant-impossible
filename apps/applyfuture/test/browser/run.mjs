@@ -258,7 +258,11 @@ const next = async (flows) => {
     }
     console.log(`${trouble.length ? '✗' : '✓'} ${f.area}, ${f.size}: ${f.name} (${((Date.now() - start) / 1000).toFixed(1)} s)${[...new Set(trouble)].slice(0, 6).map((x) => `\n    ${x}`).join('')}`);
     for (const p of t.people) if (p.free) await p.session().then((s) => p.free.push(s), () => {});
-    await Promise.all(t.people.map((p) => p.ctx.close()));
+    // What a walk answers itself may still be under way: left alone, that would end all the others with it.
+    await Promise.all(t.people.map(async (p) => {
+      for (const x of [p.ctx, ...p.ctx.pages()]) await x.unrouteAll({ behavior: 'ignoreErrors' }).catch(() => {});
+      await p.ctx.close();
+    }));
   }
 };
 for (const last of [false, true]) {

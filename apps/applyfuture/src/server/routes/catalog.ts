@@ -1,5 +1,6 @@
 // The catalog as students read it, open to everybody. The head tells which countries there are, what is
-// searched and what is coming, and names every institution; the institutions themselves come by country.
+// searched and what is coming, and names every institution; the institutions themselves come by country, in
+// short, and one by one with everything there is to say about them.
 import { Hono } from 'hono';
 import type { CountryInfo } from '../../shared/catalog';
 import { fromColumns } from '../../shared/facts';
@@ -24,7 +25,8 @@ const kept = new Map<string, { version: string; body: Uint8Array }>();
 /** A longer one is not kept, and never as a whole in our hands: a Worker has 128 MB for everything. */
 const SHORT = 4_000_000;
 const FRESH = (at: string) => `CASE WHEN ${at} >= datetime('now') THEN random() END`;
-async function answer(c: Ctx, key: string, state: object | null, make: (version: string) => AsyncGenerator<string>) {
+/** `key`: under which it is kept; null – not worth it, a single row is soon read. */
+async function answer(c: Ctx, key: string | null, state: object | null, make: (version: string) => AsyncGenerator<string>) {
   const version = (await sha256(JSON.stringify([state, DEFAULTS]))).slice(0, 16);
   const etag = `"${version}"`;
   // Handed over with the answer: set on `c` they would go out with an error too, and browsers would keep it.
@@ -33,7 +35,7 @@ async function answer(c: Ctx, key: string, state: object | null, make: (version:
   const known = (c.req.header('if-none-match') ?? '').split(',').map((t) => t.trim().replace(/^W\//, ''));
   if (known.includes(etag)) return c.body(null, 304, headers);
   const told = { ...headers, 'content-type': 'application/json' };
-  const have = kept.get(key);
+  const have = key === null ? undefined : kept.get(key);
   if (have?.version === version) return c.body(have.body as Uint8Array<ArrayBuffer>, 200, told);
 
   const parts = make(version);
@@ -48,10 +50,12 @@ async function answer(c: Ctx, key: string, state: object | null, make: (version:
   }
   if (done) {
     const body = new Uint8Array(await new Blob(read as BlobPart[]).arrayBuffer());
-    kept.delete(key);
-    kept.set(key, { version, body });
-    // A few countries are enough to remember; the longest unused goes first.
-    if (kept.size > 6) kept.delete(kept.keys().next().value!);
+    if (key !== null) {
+      kept.delete(key);
+      kept.set(key, { version, body });
+      // A few countries are enough to remember; the longest unused goes first.
+      if (kept.size > 6) kept.delete(kept.keys().next().value!);
+    }
     return c.body(body, 200, told);
   }
   return c.body(new ReadableStream<Uint8Array>({
@@ -163,7 +167,9 @@ app.get('/:country', async (c) => {
     let last: (typeof rows)[number] | undefined;
     do {
       rows = await all(
-        db, `SELECT id, data, name FROM institutions WHERE country = ?1 AND active = 1 ${last ? 'AND name >= ?3 COLLATE NOCASE AND (name > ?3 COLLATE NOCASE OR id > ?4)' : ''} ORDER BY name COLLATE NOCASE, id LIMIT ?2`,
+        db,
+        `SELECT i.id, i.name, coalesce(b.data, i.data) AS data FROM institutions i LEFT JOIN briefs b ON b.institution_id = i.id
+          WHERE i.country = ?1 AND i.active = 1 ${last ? 'AND i.name >= ?3 COLLATE NOCASE AND (i.name > ?3 COLLATE NOCASE OR i.id > ?4)' : ''} ORDER BY i.name COLLATE NOCASE, i.id LIMIT ?2`,
         country, most, ...(last ? [last.name, last.id] : []),
       );
       // Joined as they are: parsing and writing every document again would double the work.
@@ -173,6 +179,23 @@ app.get('/:country', async (c) => {
       last = rows.at(-1);
     } while (rows.length === most);
     yield ']}';
+  });
+});
+
+// --- one institution ---------------------------------------------------------------
+
+app.get('/:country/:slug', async (c) => {
+  const db = c.env.DB;
+  const state = await first<{ id: number }>(
+    db, `SELECT i.id, i.rev, i.data_rev, i.updated_at, ${FRESH('i.updated_at')} AS f1
+           FROM institutions i JOIN countries k ON k.code = i.country AND k.state <> 'hidden' WHERE i.country = ? AND i.slug = ? AND i.active = 1`,
+    c.req.param('country'), c.req.param('slug'),
+  );
+  if (!state) return bad('not_found', 404);
+  return answer(c, null, state, async function* (version) {
+    const row = await first<{ data: string }>(db, 'SELECT data FROM institutions WHERE id = ?', state.id);
+    if (!row) return bad('not_found', 404);
+    yield `{"version":"${version}","university":{"id":${state.id},${row.data.slice(1)}}`;
   });
 });
 

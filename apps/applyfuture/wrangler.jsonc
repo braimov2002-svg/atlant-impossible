@@ -21,7 +21,7 @@
     {
       "binding": "DB",
       "database_name": "applyfuture",
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "bdaa84f8-2d20-4aa4-94ce-056fed322218",
       "migrations_dir": "migrations"
     }
   ]

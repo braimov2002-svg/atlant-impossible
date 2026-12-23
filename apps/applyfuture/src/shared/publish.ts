@@ -6,7 +6,7 @@ import {
 } from './catalog.ts';
 import { addMonths } from './dates.ts';
 import type { FactRow, FactTable } from './facts.ts';
-import type { Country, Currency, DocType, Field, Level, Section, TeachLang, TestKey, Text3 } from './names.ts';
+import { TESTS, type Country, type Currency, type DocType, type Field, type Level, type Section, type TeachLang, type TestKey, type Text3 } from './names.ts';
 
 export type FactState = 'draft' | 'confirmed' | 'unknown' | 'outdated';
 /** A fact as it lies in the database, read by `fromColumns`. */
@@ -149,6 +149,29 @@ export function compile(record: CatalogRecord): University {
   return {
     slug: i.slug, name: i.name, ...(i.name_local ? { name_local: i.name_local } : {}), country: i.country, city: i.city, kind: i.kind, type: i.type, website: i.website, aliases: i.aliases,
     qs_rank: i.qs_rank ?? null, ...(i.qs_rank && i.qs_url ? { qs_url: i.qs_url } : {}), about: i.about ?? null, submit: i.submit, ...(i.demo ? { demo: true } : {}), sources: list(), accreditations, programs,
+  };
+}
+
+/**
+ * The institution as the lists need it. Notes are the long part of it: in three languages, and once more for every
+ * citizenship with terms of its own. They are read on its page. A note stays where it is itself what is asked for,
+ * or where the rules look at whether there is one (judge.ts, a finished course).
+ */
+export function briefOf(u: University): University {
+  const bare = <T extends { note?: Text3 }>(list: T[], stays: (x: T) => boolean = () => false): T[] =>
+    list.map((x) => {
+      if (!x.note || stays(x)) return x;
+      const { note: _, ...rest } = x;
+      return rest as T;
+    });
+  const terms = (t: Partial<Terms>): Partial<Terms> =>
+    Object.fromEntries(Object.entries({
+      intakes: t.intakes && bare(t.intakes), needs: t.needs && bare(t.needs, (x) => x.kind === 'other'), routes: t.routes && bare(t.routes, (x) => !!x.test && !!TESTS[x.test].course),
+      fees: t.fees && bare(t.fees), grants: t.grants && bare(t.grants), docs: t.docs && bare(t.docs),
+    }).filter(([, v]) => v));
+  return {
+    ...u, about: null, accreditations: bare(u.accreditations), brief: true,
+    programs: u.programs.map((p) => ({ ...p, ...terms(p), notes: null, ...(p.only ? { only: Object.fromEntries(Object.entries(p.only).map(([code, t]) => [code, terms(t!)])) } : {}) })),
   };
 }
 

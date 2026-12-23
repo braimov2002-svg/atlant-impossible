@@ -6,8 +6,8 @@ import { addMonths } from '../src/shared/dates';
 import type { FactTable } from '../src/shared/facts';
 import { findAll } from '../src/shared/find';
 import { cleanProfile } from '../src/shared/profile';
-import type { Catalog, CatalogUniversity, DataCountryDetail, DataFact, DataInstitution, DataLine } from '../src/shared/types';
-import { brings, checks, confirm, day, detailOf, does, draft, enters, looks, ofTable, programme, ref, rowsOf, TERM, TODAY } from './desk';
+import type { Catalog, CatalogHead, DataCountryDetail, DataFact, DataInstitution, DataLine } from '../src/shared/types';
+import { brings, checks, confirm, day, detailOf, does, draft, enters, looks, ofTable, programme, ref, rowsOf, TERM, TODAY, wholes } from './desk';
 import { env, many, one, person, startDb, stopDb, type Client } from './helpers';
 
 let admin: Client, staff: Client, student: Client;
@@ -22,11 +22,12 @@ beforeAll(async () => {
 });
 afterAll(stopDb);
 
-const korea = async (): Promise<CatalogUniversity[]> => (await does(student)('GET', '/catalog/KR')).universities;
+const korea = () => wholes(student);
 const seen = async (slug: string) => (await korea()).find((u) => u.slug === slug);
 /** Everything a student can ask for that has to do with the catalog. */
 async function read(): Promise<string> {
-  const paths = ['/catalog', '/catalog/KR', '/catalog/DE', '/favorites', '/applications', '/notifications', '/requests', '/catalog/notify'];
+  const places = (await does(student)<CatalogHead>('GET', '/catalog')).places.map((p) => `/catalog/${p.country}/${p.slug}`);
+  const paths = ['/catalog', '/catalog/KR', '/catalog/DE', ...places, '/favorites', '/applications', '/notifications', '/requests', '/catalog/notify'];
   const apps = await many<{ id: number }>('SELECT id FROM applications WHERE user_id = ?', me);
   const out: string[] = [];
   for (const p of [...paths, ...apps.map((a) => `/applications/${a.id}`)]) out.push(JSON.stringify((await student('GET', p)).body));

@@ -2,11 +2,12 @@
 // into it, and which of them may be seen at all, is tested in data*.test.ts.
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { toBase64Url } from '../src/server/crypto';
+import { renewLate } from '../src/server/catalog';
 import { dailyJobs } from '../src/server/daily';
 import { DEFAULTS, putSetting } from '../src/server/settings';
 import { programFor, type University } from '../src/shared/catalog';
 import { addDays, addMonths, tashkentToday } from '../src/shared/dates';
-import type { CatalogCountry, CatalogHead } from '../src/shared/types';
+import type { CatalogCountry, CatalogHead, CatalogOne } from '../src/shared/types';
 import { checks, day, detailOf, does, draft, enters, looks, ofTable, programme, ref, TERM } from './desk';
 import { addUniversity, client, env, many, meanwhile, one, person, startDb, stopDb, withDb, type Client } from './helpers';
 import { university } from './sample';
@@ -191,8 +192,74 @@ describe('one country', () => {
   });
 });
 
+describe('one institution', () => {
+  const one_ = async (path: string) => (await guest('GET', path)).body as CatalogOne;
+  const said = { uz: 'Faqat shu dasturga', ru: 'Только для этой программы', en: 'For this programme only' };
+  /** Everything of it has something to say beside its value. */
+  const talks = () => {
+    const file = draft(`talks-${++n}`, { about: said }) as Record<string, any>;
+    const p = file.programs[0];
+    p.note = said;
+    for (const list of Object.values(p)) if (Array.isArray(list)) for (const x of list) if (x && typeof x === 'object') x.note = said;
+    p.admission_requirements.push({ kind: 'other', note: { uz: 'Ikki yil ish', en: 'Two years of work' }, source: 'guide', quote: 'x' });
+    p.language_routes.push({ kind: 'certificate', test: 'ko_course', min_total: 3, note: { uz: "O'z kursimiz", en: 'Only our own course' }, source: 'guide', quote: 'x' });
+    return file;
+  };
+
+  it('is told with its notes; the list of its country leaves them out', async () => {
+    const file = talks();
+    const id = await enters(admin.c, file);
+    const { university: whole, version } = await one_(`/catalog/KR/${file.slug}`);
+    const short = (await country('KR')).universities.find((u) => u.id === id)!;
+    expect(version).toMatch(/^\w{16}$/);
+    expect(whole).toMatchObject({ id, slug: file.slug, about: said });
+    expect(whole.brief).toBeUndefined();
+    const [p] = whole.programs;
+    for (const list of [p.intakes, p.needs, p.routes, p.fees, p.grants, p.docs]) for (const x of list) expect(x.note).toBeTruthy();
+    // What is left is itself what is asked for, or decides about the answer.
+    expect(short).toMatchObject({ brief: true, about: null });
+    expect(JSON.stringify(short).match(/"note":\{[^}]*\}/g)).toEqual(['"note":{"uz":"Ikki yil ish","en":"Two years of work"}', `"note":{"uz":"O'z kursimiz","en":"Only our own course"}`]);
+    const bare = (x: unknown) => JSON.parse(JSON.stringify(x, (k, v) => (['note', 'notes', 'about', 'brief'].includes(k) ? undefined : v)));
+    expect(bare(short)).toEqual(bare(whole));
+  });
+
+  it('follows every change, in the list as well', async () => {
+    const file = talks();
+    const id = await enters(admin.c, file);
+    await edit(id, { city: 'Busan' });
+    expect((await one_(`/catalog/KR/${file.slug}`)).university.city).toBe('Busan');
+    expect((await country('KR')).universities.find((u) => u.id === id)!.city).toBe('Busan');
+    // What waits beside a fact is seen in neither.
+    const [fee] = ofTable(await detailOf(admin.c, id), 'tuition_fees');
+    await does(staff.c)('PUT', `/data/facts/tuition_fees/${fee.id}`, { was: fee.updated_at, source_id: fee.source_id, row: { ...fee.row, note: { en: 'Not confirmed by anybody' } } });
+    for (const path of ['/catalog/KR', `/catalog/KR/${file.slug}`]) expect(JSON.stringify(await one_(path))).not.toContain('Not confirmed');
+    await checks(staff.c, ofTable(await detailOf(admin.c, id), 'tuition_fees').filter((f) => f.replaces_id));
+    expect((await one_(`/catalog/KR/${file.slug}`)).university.programs[0].fees[0].note).toMatchObject({ en: 'Not confirmed by anybody' });
+    // Without its short form the list tells the whole of it, until the hourly job has made one.
+    await sql('DELETE FROM briefs WHERE institution_id = ?', id);
+    await sql('UPDATE institutions SET data_rev = 0 WHERE id = ?', id);
+    expect((await country('KR')).universities.find((u) => u.id === id)!.about).toEqual(said);
+    await renewLate(env.DB, 100);
+    expect((await country('KR')).universities.find((u) => u.id === id)).toMatchObject({ brief: true, about: null });
+  });
+
+  it('is not there under another country, hidden, or when it is gone', async () => {
+    const file = talks();
+    const id = await enters(admin.c, file);
+    const path = `/catalog/KR/${file.slug}`;
+    for (const other of [`/catalog/DE/${file.slug}`, `/catalog/kr/${file.slug}`, '/catalog/KR/nobody']) expect((await guest('GET', other)).status, other).toBe(404);
+    expect((await guest('GET', path)).status).toBe(200);
+    await hide(id);
+    expect(await guest('GET', path)).toEqual(no(404, 'not_found'));
+    await does(admin.c)('DELETE', `/data/institutions/${id}`);
+    expect(await guest('GET', path)).toEqual(no(404, 'not_found'));
+    expect(await one('SELECT 1 AS n FROM briefs WHERE institution_id = ?', id)).toBeNull();
+  });
+});
+
 describe('versions', () => {
-  it.each(['/catalog', '/catalog/KR'])('%s: whoever has it already hears so after one question to the database', async (path) => {
+  it.each(['/catalog', '/catalog/KR', '/catalog/KR/has-a-page'])('%s: whoever has it already hears so after one question to the database', async (path) => {
+    if (path.endsWith('page')) await uni({ slug: 'has-a-page' });
     await uni();
     await settle();
     const res = await guest.raw('GET', path);

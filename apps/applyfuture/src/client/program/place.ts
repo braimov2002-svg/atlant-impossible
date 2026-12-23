@@ -4,27 +4,24 @@ import type { Found } from '../../shared/find';
 import type { AppRow, CatalogUniversity, DocInfo, Place } from '../../shared/types';
 import { useApp } from '../context';
 import { useGet } from '../data';
-import { useChances, useHead, type Chances } from '../matches';
+import { useChancesIn, useHead, useWhole, type Chances } from '../matches';
 
 export interface Here extends Omit<Chances, 'all'> {
-  /** The institution, once its country has been read. */
+  /** The institution, once it has been read. */
   u: CatalogUniversity | undefined;
   /** Its programmes with what each says to whoever looks; undefined while something is still being read. */
   list: Found[] | undefined;
   place: Place | undefined;
-  /** The catalog has been read twice and it is not there: the institution, or the programme asked for. */
+  /** Asked for twice and not there: the institution, or the programme. */
   gone: boolean;
 }
 
-/** Only its own country is read: the page opens quickly from a link. */
+/** Only the institution itself is read: the page opens quickly from a link. */
 export function usePlace(slug: string, code?: string): Here {
   const head = useHead();
   const place = head.data?.places.find((p) => p.slug === slug);
-  const country = place?.country;
-  const only = useMemo(() => (country ? [country] : []), [country]);
-  const { all, ...rest } = useChances(undefined, only);
-  const u = rest.catalog?.universities.find((x) => x.slug === slug);
-  const list = useMemo(() => all?.filter((x) => x.university.slug === slug), [all, slug]);
+  const { all, ...rest } = useChancesIn(useWhole(place));
+  const u = rest.catalog?.universities[0];
 
   // It may have been added after this device read the list: read it once more before saying no.
   const absent = !!rest.catalog && !(u && (!code || u.programs.some((p) => p.code === code)));
@@ -39,7 +36,7 @@ export function usePlace(slug: string, code?: string): Here {
 
   // Out of reach it could not be read again: that is a reason to try once more, not to say it is gone.
   const missed = absent && sure ? head.error : null;
-  return { ...rest, u, list, place, gone: absent && sure && !missed, error: rest.error ?? missed };
+  return { ...rest, u, list: all, place, gone: absent && sure && !missed, error: rest.error ?? missed };
 }
 
 /** Over: they may begin anew. */

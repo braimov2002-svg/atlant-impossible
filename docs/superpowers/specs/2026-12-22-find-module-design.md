@@ -44,8 +44,9 @@ The visa is shown apart from admission: the country asks for it, not the institu
 
 ## API
 
-Public: `GET /catalog` (countries, names of institutions, exchange rates, rules), `GET /catalog/:country` (its institutions),
-`POST /catalog/reports`. Students: `GET /catalog/notify`, `PUT|DELETE /catalog/notify/:country`. Answers: `GET|PATCH /profile`.
+Public: `GET /catalog` (countries, names of institutions, exchange rates, rules), `GET /catalog/:country` (its institutions
+in short, without notes: what lists, filters and verdicts need; table `briefs`), `GET /catalog/:country/:slug` (one of them with everything
+there is to say), `POST /catalog/reports`. Students: `GET /catalog/notify`, `PUT|DELETE /catalog/notify/:country`. Answers: `GET|PATCH /profile`.
 Desk (staff; countries, publishing and deleting only for administrators): everything under `/data`, see `src/server/routes/data.ts`;
 types in `src/shared/types.ts` (`Data*`, `FactRef`, `FactsDone`, `NewReport`).
 

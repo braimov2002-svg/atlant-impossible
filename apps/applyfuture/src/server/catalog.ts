@@ -5,7 +5,7 @@
 import { FRESH_MONTHS, type University } from '../shared/catalog';
 import { tashkentToday } from '../shared/dates';
 import { columnsOf, fromColumns, PROGRAM_TABLES, spec, TABLES, toColumns, type FactRow, type FactTable } from '../shared/facts';
-import { compile, oldestCheck, stateNow, type CatalogRecord, type FactState, type ProgramFacts, type Stored, type StoredSource } from '../shared/publish';
+import { briefOf, compile, oldestCheck, stateNow, type CatalogRecord, type FactState, type ProgramFacts, type Stored, type StoredSource } from '../shared/publish';
 import type { DataFact, DataInstitution, DataPlace, DataProgram, DataSource } from '../shared/types';
 import { all, bad, parse, stmt, type P } from './db';
 
@@ -178,6 +178,10 @@ export async function renew(db: D1Database, id: number, me = 0): Promise<{ whole
   await db.batch([
     // Whoever changed something since then puts it together after us.
     stmt(db, 'UPDATE institutions SET data = ?, checked_at = ?, data_rev = rev WHERE id = ? AND rev = ?', JSON.stringify(shown), oldestCheck(shown), id, w.rev),
+    stmt(
+      db, 'INSERT INTO briefs (institution_id, data) SELECT id, ? FROM institutions WHERE id = ? AND rev = ? ON CONFLICT (institution_id) DO UPDATE SET data = excluded.data',
+      JSON.stringify(briefOf(shown)), id, w.rev,
+    ),
     countStmt(db, id),
     activeStmt(db, 'id = ?', id),
   ]);

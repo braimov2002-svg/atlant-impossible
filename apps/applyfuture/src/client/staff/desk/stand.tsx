@@ -8,7 +8,7 @@ import type { AppDetail, StudentDetail } from '../../../shared/types';
 import { useT } from '../../context';
 import type { Query } from '../../data';
 import { desk } from '../../i18n/desk';
-import { useCatalog } from '../../matches';
+import { useWhole } from '../../matches';
 import { useSay } from '../../say';
 import { Checks, Origin, Steps, Verdict } from '../../ui/checks';
 import { Btn, Fold, Icon, Section, Show } from '../../ui/kit';
@@ -34,12 +34,11 @@ const asApplied = (p: Profile, a: AppDetail): Profile => ({
 
 /** null: students do not find this programme in the catalog. Once the application has gone to the university, nothing is read. */
 export function useStand(a: AppDetail, read: Query<StudentDetail>): Query<Stand | null> {
-  const cat = useCatalog(isOurs(a) ? [a.university.country] : []);
+  const cat = useWhole(isOurs(a) ? a.university : undefined);
   const who = read.data;
   const data = useMemo(() => {
     if (!cat.data || !who) return undefined;
-    const uni = cat.data.universities.find((u) => u.id === a.university.id);
-    const found = uni && findAll({ ...cat.data, universities: [uni] }, asApplied(who.profile, a)).find((x) => x.base.code === a.program.code);
+    const found = findAll(cat.data, asApplied(who.profile, a)).find((x) => x.base.code === a.program.code);
     if (!found) return null;
     const facts = found.checks.flatMap((c) => (c.ways?.length ? c.ways : [c]));
     return { found, same: (found.intake?.term ?? '') === a.term, doubts: facts.filter((c) => c.doubt || c.why === 'doubt') };

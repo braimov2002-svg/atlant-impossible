@@ -11,10 +11,10 @@ const NO_TEST = { certs: [], no_certs: true, extra: { citizenship: 'UZ', parents
 
 /** The institution, changed on its way to this browser: what the sample data has no example of. */
 const alter = (p, change, slug = 'demo-hangang') =>
-  p.page.route('**/api/catalog/KR', async (route) => {
+  p.page.route(`**/api/catalog/KR/${slug}`, async (route) => {
     const response = await route.fetch();
     const json = await response.json();
-    change(json.universities.find((u) => u.slug === slug), json);
+    change(json.university);
     await route.fulfill({ response, json });
   });
 const programOf = (u, path) => u.programs.find((x) => x.code === path.split('/').at(-1));
@@ -317,7 +317,7 @@ export default {
   'what nobody has determined, and what is over, is said to be so': async (t) => {
     const g = await t.guest('en');
     let change;
-    await alter(g, (u, all) => change(u, programOf(u, ENGLISH), all));
+    await alter(g, (u) => change(u, programOf(u, ENGLISH)));
     change = (u, p) => {
       Object.assign(p, { fees: [], grants: [], docs: [], months: null, interview: '', intakes: p.intakes.map((i) => ({ ...i, open: '2026-01-10', close: '2026-02-10', docs_by: null })) });
       Object.assign(u, { accreditations: [], qs_rank: null, type: 'college' });
@@ -330,7 +330,7 @@ export default {
     await has(t, g, 'dates', 'The rounds we know of are over.');
     t.check(!(await g.page.getByRole('link', { name: 'Start an application' }).count()), 'one can apply to a round that is over');
     // No rule is entered for these studies: that is no promise that there is none.
-    await g.page.unroute('**/api/catalog/KR');
+    await g.page.unroute('**/api/catalog/KR/demo-hangang');
     await g.page.route('**/api/catalog', async (route) => {
       const response = await route.fetch();
       const json = await response.json();
@@ -430,7 +430,7 @@ export default {
     t.allow(/503 GET \/api\/catalog/);
     const g = await t.guest('en');
     let broken = true;
-    await g.page.route('**/api/catalog/KR', (route) => (broken ? route.fulfill({ status: 503, contentType: 'application/json', body: '{"error":"server"}' }) : route.continue()));
+    await g.page.route('**/api/catalog/KR/*', (route) => (broken ? route.fulfill({ status: 503, contentType: 'application/json', body: '{"error":"server"}' }) : route.continue()));
     for (const path of [ENGLISH, PLACE]) {
       broken = true;
       await g.open(path);

@@ -137,6 +137,8 @@ async function copies(id: number, n: number) {
   const own = await cols('institutions', 'slug', 'name', 'data');
   await sql(`WITH RECURSIVE k(i) AS (SELECT 2 UNION ALL SELECT i + 1 FROM k WHERE i < ?2) INSERT INTO institutions (slug, name, data, ${own.join()})
     SELECT slug || '-' || k.i, name || ' ' || k.i, replace(data, '"' || slug || '"', '"' || slug || '-' || k.i || '"'), ${own.join()} FROM k, institutions WHERE id = ?1`, id, n);
+  await sql(`INSERT INTO briefs (institution_id, data) SELECT i.id, replace(b.data, '"' || f.slug || '"', '"' || i.slug || '"')
+    FROM briefs b JOIN institutions f ON f.id = b.institution_id JOIN institutions i ON i.id > f.id AND i.slug LIKE f.slug || '-%' WHERE f.id = ?1`, id);
   const news = `institutions i ON i.id > ?1 AND i.slug LIKE (SELECT slug FROM institutions WHERE id = ?1) || '-%'`;
   const sources = await cols('sources', 'institution_id');
   await sql(`INSERT INTO sources (institution_id, ${sources.join()}) SELECT i.id, ${f(sources)} FROM sources f JOIN ${news} WHERE f.institution_id = ?1`, id);
@@ -182,11 +184,14 @@ describe('a country with 300 institutions of 10 programmes', () => {
   }, 120_000);
 
   it('one that breaks off in the middle is no answer: whoever reads it hears of it', async () => {
-    const some = (db: D1Database) => {
+    // Up to 4 MB it is read before anything is sent, and what fails by then is told as an error.
+    const some = (after: number) => (db: D1Database) => {
       let n = 0;
-      return { prepare: (q: string) => { if (/^SELECT id, data/.test(q) && ++n > 5) throw new Error('D1_ERROR: Network connection lost.'); return db.prepare(q); } };
+      return { prepare: (q: string) => { if (/^SELECT i\.id, i\.name, coalesce/.test(q) && ++n > after) throw new Error('D1_ERROR: Network connection lost.'); return db.prepare(q); } };
     };
-    await expect(withDb(some, async () => (await student.raw('GET', '/catalog/KR')).text())).rejects.toThrow('connection lost');
+    const reads = (after: number) => withDb(some(after), async () => { const r = await student.raw('GET', '/catalog/KR'); return [r.status, await r.text()]; });
+    expect(await reads(2)).toEqual([500, '{"error":"server_error"}']);
+    await expect(reads(14)).rejects.toThrow('connection lost');
     // And none that others get.
     expect((await does(student)('GET', '/catalog/KR')).universities).toHaveLength(300);
   }, 120_000);

@@ -166,10 +166,12 @@ export function useDeskOf(of: Place): Desk {
     if (same()) put(path, next);
     return next;
   };
-  /** Which of them were changed although the answer was lost on the way: that is seen at the rows, if they can be read. */
+  /** With which of them it was done although the answer was lost on the way: that is seen at the rows, if they can be read. */
   const arrived = async (rows: FactRef[]) => {
     const now = await renew().then(factsOf, () => null);
-    return now ? rows.filter((x) => !now.some((y) => keyOf(y) === keyOf(x) && y.updated_at === x.was)).map(keyOf) : [];
+    // It is not as before, and no draft waits for the second half, in its place or beside it.
+    const open = (x: FactRef, y: DataFact) => (keyOf(y) === keyOf(x) ? y.updated_at === x.was || y.state === 'draft' : y.table === x.table && y.replaces_id === x.id);
+    return now ? rows.filter((x) => !now.some((y) => open(x, y))).map(keyOf) : [];
   };
   /** Everything that counts or shows facts is out of date after a change, this page too: it is waited for. */
   const settle = () => {
@@ -187,7 +189,10 @@ export function useDeskOf(of: Place): Desk {
     if (!mine.length) return null;
     const keys = mine.map(keyOf);
     mark(keys, true);
-    setTroubles((old) => Object.fromEntries(Object.entries(old).filter(([k]) => !keys.includes(k))));
+    // A change takes the place of its row, and with it what was said there.
+    const about = mine.flatMap((x) => [x, known.old(x) ?? x]).map(keyOf);
+    const others = (old: Record<string, Trouble>) => Object.fromEntries(Object.entries(old).filter(([k]) => !about.includes(k)));
+    setTroubles(others);
     line.current.left++;
     const turn = line.current.last.then(async (): Promise<Record<string, Trouble>> => {
       try {
@@ -201,7 +206,7 @@ export function useDeskOf(of: Place): Desk {
     const wrong = await turn;
     if (!--line.current.left) await settle();
     mark(keys, false);
-    if (Object.keys(wrong).length) setTroubles((old) => ({ ...old, ...wrong }));
+    setTroubles((old) => ({ ...others(old), ...wrong }));
     // It is no longer on the page, so nothing beside it can say so.
     if (Object.values(wrong).some((x) => x.why === 'gone')) toast(words.refusal('gone'), { tone: 'warn' });
     return mine.filter((x) => !wrong[keyOf(x)]);

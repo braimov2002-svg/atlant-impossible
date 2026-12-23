@@ -4,14 +4,14 @@ import { flushSync } from 'react-dom';
 import type { FactTable } from '../../../../shared/facts';
 import type { Text3 } from '../../../../shared/names';
 import type { DataReport, ReportPart } from '../../../../shared/types';
-import { api, ApiError } from '../../../api';
+import { api, ApiError, unsure } from '../../../api';
 import { useT } from '../../../context';
 import { useAction, useKept } from '../../../data';
 import { program as reported } from '../../../i18n/program';
 import { Link } from '../../../router';
 import { toast } from '../../../ui/float';
 import { Btn, Choice, Empty, ErrorLine, stopAtWrong, TextArea } from '../../../ui/kit';
-import { AddFact, byPage, FactCard, isOpen, keyOf, OpenedLine, OpenPage, sameRows, useDesk, useWords } from '../facts';
+import { AddFact, byPage, FactCard, isOpen, keyOf, OpenedLine, OpenPage, sameRows, useDesk } from '../facts';
 import { settle } from './publish';
 import { deskOf } from './way';
 
@@ -69,7 +69,7 @@ export function OneReport({ report }: { report: DataReport }) {
 
 /** Closes a report: corrected, or right as it stands. Whoever has an account gets the answer; a guest cannot. */
 function Answer({ report }: { report: DataReport }) {
-  const { t } = useWords();
+  const { renew, words: { t } } = useDesk();
   const [state, setState] = useKept<'fixed' | 'right' | ''>(`report ${report.id} state`, '');
   const [text, setText] = useKept(`report ${report.id}`, '');
   const [tried, setTried] = useState(false);
@@ -79,13 +79,17 @@ function Answer({ report }: { report: DataReport }) {
     run(async (since) => {
       flushSync(() => setTried(true));
       if (stopAtWrong(body.current!) || !state || !text.trim()) return;
+      let late = false;
       try {
         await api('POST', `/data/reports/${report.id}`, { state, answer: text.trim(), tried: since });
-        toast(t(report.student ? 'i_answer_sent' : 'i_answer_kept'), { tone: 'ok' });
       } catch (e) {
-        if (!(e instanceof ApiError && e.code === 'changed')) throw e;
-        toast(t('i_answer_late'), { tone: 'warn' });
+        late = e instanceof ApiError && e.code === 'changed';
+        // Perhaps only the word that it has arrived was lost: then the report waits no longer, and goes from this page.
+        const gone = unsure(e) && (await renew().then((x) => 'place' in x && !x.reports.some((r) => r.id === report.id), () => false));
+        if (!late && !gone) throw e;
       }
+      if (late) toast(t('i_answer_late'), { tone: 'warn' });
+      else toast(t(report.student ? 'i_answer_sent' : 'i_answer_kept'), { tone: 'ok' });
       setText('');
       setState('');
       await settle();

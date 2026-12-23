@@ -326,6 +326,10 @@ export default {
     const still = () => document.documentElement.scrollHeight <= innerHeight && document.querySelector('.chat textarea').getBoundingClientRect().bottom <= innerHeight;
     t.check(await a.page.evaluate(still), 'however long the talk, the window should stand still with the field in it');
     if (t.phone) await a.page.goBack();
+    else {
+      await a.page.reload(); // as from a notice: the conversation stands in the address
+      await a.page.locator('.chat textarea:focus').waitFor();
+    }
     await keeps(t, a.page.getByLabel('Ism bo‘yicha topish').first(), surname(name));
     if (t.phone) await line.click();
     await a.press(name);

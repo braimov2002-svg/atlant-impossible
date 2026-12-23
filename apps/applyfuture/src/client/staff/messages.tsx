@@ -36,11 +36,12 @@ export default function Messages() {
   useEffect(() => {
     if (id && !wide && name) document.title = `${name} — ApplyFuture`;
   }, [id, wide, name]);
-  // Pressed in the list, to be answered: on a computer one can write at once.
+  // Opened to be answered, from the list or from a notice: on a computer one can write at once.
   const beside = useRef<HTMLElement>(null);
+  const shown = !!threads.data;
   useEffect(() => {
-    if (id && window.matchMedia('(pointer: fine)').matches) beside.current?.querySelector('textarea')?.focus();
-  }, [id]);
+    if (id && shown && window.matchMedia('(pointer: fine)').matches) beside.current?.querySelector('textarea')?.focus();
+  }, [id, shown]);
   // Whoever was unread stays on top for as long as the page is open: a line does not run away from under the hand that pressed it.
   const top = useRef(new Set<number>()).current;
   threads.data?.threads.forEach((x) => x.unread && top.add(x.student.id));

@@ -173,6 +173,11 @@ const ios = {
     const seen = async () => (all = await this.screen().catch((e) => told(`  ${e.message.slice(0, 300)}`) ?? [])).findLast((n) => names.some((name) => n.names.some((x) => x.toLowerCase() === name.toLowerCase())));
     return until(`${names}`, seen, seconds).catch((e) => Promise.reject(new Error(`${e.message}. On the screen: ${JSON.stringify(all.flatMap((n) => n.names)).slice(0, 1500)}`)));
   },
+  /** What the phone has put over the app is gone. The words of the app's own pages are not among those that can be read here. */
+  uncovered: () => until('the app again', async () => {
+    const all = await ios.screen().catch(() => []);
+    return all.length && !all.some((n) => n.names.some((x) => ['Done', 'Close', 'Save'].includes(x)));
+  }, 60),
   /** Should the button have no name that can be read, it stands in this corner. */
   async tapsOr([right, down], ...names) {
     const place = await this.waits(names, 8).catch(async (e) => {
@@ -230,8 +235,8 @@ const steps = {
         await phone.returns();
         continue;
       }
-      await phone.tapsOr([0.09, 0.09], 'Close', 'Done');
-      await phone.waits(['Create an account']);
+      await phone.tapsOr([0.1, 0.125], 'Close', 'Done');
+      await phone.uncovered();
     }
     await shot('beside-the-app-closed');
     await app('at', { path: '/register' });
@@ -289,9 +294,9 @@ const steps = {
       const reader = await phone.waits(['Done', 'Close'], 40).catch((e) => told(`  ${e.message}`));
       await sleep(2500);
       await shot('reader');
-      if (!reader) await phone.tapsOr([0.09, 0.09], 'Done', 'Close');
+      if (!reader) await phone.tapsOr([0.1, 0.09], 'Done', 'Close');
       else await axe('tap', '-x', String(Math.round(reader.x)), '-y', String(Math.round(reader.y)));
-      return void (await phone.waits(['Download']));
+      return void (await phone.uncovered());
     }
     // A phone without a program for such files is told so.
     const what = await Promise.any([

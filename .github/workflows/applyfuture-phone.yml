@@ -155,6 +155,8 @@ jobs:
       cancel-in-progress: true
     env:
       APPLY_SITE: http://127.0.0.1:8790
+      # The newest one paints more than a machine without a graphics card can bear: it opens the app, then its pages fall over.
+      IOS: '18'
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -166,9 +168,8 @@ jobs:
           name: app-for-iphone
       - run: npm ci --no-audit --no-fund
       - run: npm run build -w @applyfuture/app
-      - name: The newest phone this machine has
+      - name: The phones this machine has
         run: |
-          ls -d /Applications/Xcode_*.app
           sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)"
           xcodebuild -version
           xcrun simctl list runtimes | grep -i ios
@@ -193,19 +194,25 @@ jobs:
         timeout-minutes: 6
       - name: Switch a phone on
         run: |
-          id=$(xcrun simctl list devices available -j | node -e 'const d = JSON.parse(require("fs").readFileSync(0)).devices; const all = Object.entries(d).filter(([k]) => k.includes("iOS")).sort(([a], [b]) => a.localeCompare(b, "en", { numeric: true })).at(-1)[1].filter((x) => /^iPhone \d+$/.test(x.name)); console.log((all.at(-1) ?? Object.values(d).flat().find((x) => x.name.startsWith("iPhone"))).udid)')
+          id=$(xcrun simctl list devices available -j | node -e 'const d = JSON.parse(require("fs").readFileSync(0)).devices; const all = Object.entries(d).filter(([k]) => k.includes(`iOS-${process.env.IOS}`)).sort(([a], [b]) => a.localeCompare(b, "en", { numeric: true })).at(-1)[1].filter((x) => /^iPhone \d+$/.test(x.name)); console.log(all.at(-1).udid)')
           echo "PHONE=$id" >> "$GITHUB_ENV"
           xcrun simctl boot "$id"
-          xcrun simctl bootstatus "$id"
+          xcrun simctl bootstatus "$id" | grep -v Waiting
           tar -xzf App.tgz -C "$RUNNER_TEMP"
           xcrun simctl install "$id" "$RUNNER_TEMP/App.app"
+          # A new phone is busy with itself for minutes. Whoever uses it then sees pages that fall over and answers that never come.
+          for i in $(seq 40); do
+            load=$(sysctl -n vm.loadavg | awk '{print int($2)}'); echo "load $load"
+            [ "$load" -lt 10 ] && break
+            sleep 15
+          done
           echo "::notice title=The machine with server and phone::$(memory_pressure -Q | tail -1), load $(sysctl -n vm.loadavg), disk $(df -h / | tail -1 | awk '{print $4}') free"
+        timeout-minutes: 25
       # The walk goes on beside these steps, and each waits for some of it: how far it has come
       # can be read in the list of steps while the machine is still working.
       - name: Use the app
         run: |
           mkdir -p shots
-          xcrun simctl spawn "$PHONE" log stream --predicate 'process == "App"' > app.log 2>&1 &
           (while true; do date; memory_pressure -Q | tail -1; sysctl -n vm.loadavg vm.swapusage; ps -Aceo pcpu,rss,comm -r | head -8; sleep 30; done) > machine.log 2>&1 &
           nohup node apps/applyfuture-mobile/test/phone.mjs ios --shots shots > walk.log 2>&1 &
           echo $! > walk.pid
@@ -248,6 +255,9 @@ jobs:
         if: '!cancelled()'
         run: apps/applyfuture-mobile/test/waits.sh 9 13
         timeout-minutes: 8
+      - run: node apps/applyfuture-mobile/test/crashes.mjs > crashes.log 2>&1
+        if: always()
+        timeout-minutes: 2
       - uses: actions/upload-artifact@v7
         if: always()
         with:
@@ -263,7 +273,6 @@ jobs:
         run: |
           pkill -f test/phone.mjs || true
           pkill -f scripts/demo.mjs || true
-          pkill -f 'log stream' || true
           xcrun simctl shutdown all || true
         timeout-minutes: 3
 
@@ -291,7 +300,7 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - run: cat iphone/shots/steps.txt || cat iphone/walk.log
         if: always()
-      - run: tail -40 iphone/walk.log | cut -c1-600; tail -60 iphone/machine.log
+      - run: cat iphone/crashes.log; tail -40 iphone/walk.log | cut -c1-600; tail -60 iphone/machine.log
         if: always()
       - run: node apps/applyfuture-mobile/test/pictures.mjs iphone/shots
         if: always()

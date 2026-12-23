@@ -2,6 +2,11 @@
 
 Sana: 2026-12-20. Ishchi nom: **Atlant Apply** *(mening qarorim; nom keyin o'zgartiriladi)*.
 
+> **Bu birinchi reja, tarix uchun turibdi.** 2026-12-22 dan beri ilova **ApplyFuture**: amaldagi reja
+> `docs/applyfuture/reja.html`, universitet topish moduli `2026-12-22-find-module-design.md`. Eng muhim farq:
+> universitetning o'z saytida arizani endi talaba **o'zi** topshiradi va holatni o'zi belgilaydi; xodim faqat hamkor
+> universitetga topshiradi. Talaba nomiga hisob ochilmaydi, universitet saytining paroli so'ralmaydi va saqlanmaydi.
+
 ## Nima uchun
 
 O'zbekistonlik talaba Koreya, Yevropa va Amerika universitetlariga hujjat
@@ -171,20 +176,16 @@ Mavjud `apps/dizel` va `apps/ombor` bilan bir xil:
 - **Bir nechta ariza**: talaba bir vaqtda bir nechta universitetga ariza
   bera oladi (Koreyada odatiy hol). Har arizaning o'z hujjat ro'yxati va
   yuborilgan paytdagi hujjatlar nusxasi (snapshot) bo'ladi.
-- **Portal hisoblari va kontakt email**: xodim universitet portalida hisobni
-  talaba nomiga, lekin **platforma manzili** (`ali-7k2@inbox.<domen>`) bilan
-  ochadi. Shunda universitet xatlari o'zi platformaga keladi; talaba hech narsa
-  yo'naltirmaydi. Portal talaba shaxsiy emailini talab qilsa, talabaga
-  yo'naltirish yo'riqnomasi ko'rsatiladi.
-- **Portal parollari** platformada shifrlangan holda saqlanadi; faqat shu
-  arizaga biriktirilgan xodim va admin ochadi; har ochish jurnalga yoziladi.
-  Talaba ham o'z portal login-parolini ko'ra oladi (hisob unga tegishli).
+- **Portal hisoblari va parollari**: *bekor qilingan (2026-12-23)*. Universitet
+  saytidagi hisobni talaba o'zi ochadi va o'zi kiradi. Platforma unga tekshirilgan
+  hujjatlar paketi va qadamma-qadam yo'riqnoma beradi, parolni esa so'ramaydi va
+  saqlamaydi; avval saqlangani bazadan o'chirilgan.
 - **Kiruvchi xatlar**: xat tegishli ariza tarixiga tushadi. Matnda «congratulations /
   admitted / 합격», «unfortunately / 불합격», «interview / 면접» kabi so'zlar
   bo'lsa, xodimga holatni yangilash **taklifi** chiqadi; holatni xodim tasdiqlaydi.
 - **Kutilayotgan vaqt**: katalogda har universitet uchun natija e'lon qilinadigan
   sana (yoki «yuborilgandan ~N hafta»). Ichki muddatlar: hujjat tekshiruvi —
-  2 ish kuni, «Yuborish»dan portalga kiritish — 3 ish kuni. Muddat o'tsa adminga
+  2 ish kuni, hamkor universitetga topshirish — 3 ish kuni. Muddat o'tsa adminga
   ogohlantirish; talabaga «kutilayotgan sana» doim ko'rinadi.
 - **Baholarni solishtirish**: talaba bahoni o'z shkalasida kiritadi (5 ballik,
   100 ballik, 4.0 GPA, foiz). Tizim hammasini 0–100 foizga aylantiradi

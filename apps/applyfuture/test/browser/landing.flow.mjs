@@ -89,9 +89,9 @@ export default {
       const now = await counted(p);
       t.check(now.a + now.b > before.a + before.b, `after ${await told(p)}: ${JSON.stringify(now)}, before ${JSON.stringify(before)}`);
       before = now;
-      // Whoever does not see the numbers hears them.
-      const said = flat(await p.page.locator('.la-board [role=status]').textContent());
-      t.check(said === `Hozir topshirish mumkin: ${now.a}. Shart bilan mumkin: ${now.b}. Bir qadam qoldi: ${now.c}.`, said);
+      // Whoever does not see the numbers hears them, once they have come to rest.
+      const say = `Hozir topshirish mumkin: ${now.a}. Shart bilan mumkin: ${now.b}. Bir qadam qoldi: ${now.c}.`;
+      await t.until(async () => flat(await p.page.locator('.la-board [role=status]').textContent()) === say, `not said: ${say}`);
       // Three programmes, each at another institution, and every one says how it stands.
       const near = await p.page.locator('.la .fr-title').allTextContents();
       t.check(near.length === 3 && new Set(near).size === 3 && (await p.page.locator('.la .fr .verdict').count()) === 3, `nearest: ${near}`);

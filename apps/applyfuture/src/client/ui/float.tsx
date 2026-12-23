@@ -94,7 +94,7 @@ export function toast(text: string, o: { tone?: Tone; action?: Told['action'] } 
   set({ told: [...state.told.filter((x) => x.text !== text).slice(-2), { id, text, tone: o.tone ?? 'ok', action: o.action }] });
   // Not from under the keyboard.
   const leave = () => (document.querySelector('.toasts :focus') ? void setTimeout(leave, 1000) : set({ told: state.told.filter((x) => x.id !== id) }));
-  setTimeout(leave, o.action ? 12_000 : 5000);
+  setTimeout(leave, o.action ? 8000 : 5000);
 }
 
 /** The last message that stood long enough to be read out. */

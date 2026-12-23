@@ -353,10 +353,10 @@ export function App() {
 
   return (
     <Ctx.Provider value={ctx}>
+      <p className="sr" role="status">{online ? stale && t('new_version') : t('offline')}</p>
       {stale && <div className="update"><span>{t('new_version')}</span><Btn size="s" onClick={() => location.reload()}>{t('update_now')}</Btn></div>}
       {user && user.consent && !mine?.bare ? <Shell slim={slim}>{body}</Shell> : <PublicShell bare={mine?.bare}>{body}</PublicShell>}
       {over && user && <Suspense><Again user={user} onDone={back} onLeave={leave} /></Suspense>}
-      <p className="sr" role="status">{online ? stale && t('new_version') : t('offline')}</p>
       <Floats />
     </Ctx.Provider>
   );

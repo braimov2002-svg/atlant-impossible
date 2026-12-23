@@ -50,7 +50,7 @@
   --gap: clamp(16px, 4vw, 32px); /* page margins */
   color-scheme: light;
 }
-@media (prefers-color-scheme: dark) {
+@media screen and (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
     --ink: #f1f5f9; --muted: #a9b6c9; --paper: #0f172a; --card: #1a2438; --tint: #243044; --tint-2: #33415a; --line: #2f3d55; --edge: #8295b0;
     --main: #2563eb; --main-over: #1d4ed8; --on-main: #ffffff; --link: #93c5fd; --soft: #1c3059; --soft-over: #26407a; --on-soft: #bfdbfe;
@@ -60,14 +60,16 @@
     color-scheme: dark;
   }
 }
-:root[data-theme='dark'] {
+@media screen { :root[data-theme='dark'] {
   --ink: #f1f5f9; --muted: #a9b6c9; --paper: #0f172a; --card: #1a2438; --tint: #243044; --tint-2: #33415a; --line: #2f3d55; --edge: #8295b0;
   --main: #2563eb; --main-over: #1d4ed8; --on-main: #ffffff; --link: #93c5fd; --soft: #1c3059; --soft-over: #26407a; --on-soft: #bfdbfe;
   --brand: #1d4ed8; --brand-2: #3663de; --on-brand-2: #dbeafe; --path: #60a5fa; --path-2: #1c3059; --logo: #60a5fa;
   --ok: #6ee7a0; --ok-soft: #12372b; --warn: #fcd34d; --warn-mark: #f59e0b; --warn-soft: #3d2f12;
   --bad: #fca5a5; --bad-mark: #f87171; --bad-soft: #45202a; --info-soft: #17294d; --veil: rgb(2 6 23 / 0.7); --lift: 0 16px 48px rgb(0 0 0 / 0.5); --focus: #93c5fd;
   color-scheme: dark;
-}
+} }
+/* Asked for in the settings of the device. */
+@media screen and (prefers-contrast: more) { :root:root { --muted: var(--ink); --line: var(--edge); --edge: var(--ink); } }
 
 /* --- base --------------------------------------------------------------- */
 *, *::before, *::after { box-sizing: border-box; }
@@ -352,7 +354,7 @@ select.input {
 .tick input:checked { border-color: var(--main); background: var(--main); }
 .tick input:checked::before { scale: 1; }
 .tick input[aria-invalid='true'] { border-color: var(--bad-mark); }
-@media (forced-colors: active) { .tick input { appearance: auto; } .tick input::before { content: none; } }
+@media (forced-colors: active) { .tick input, .switch input { appearance: auto; } .tick input::before, .switch input::before { content: none; } }
 .tick-body { display: grid; gap: 2px; padding-top: 1px; }
 .switch { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 48px; cursor: pointer; }
 .switch input { flex: none; appearance: none; width: 50px; height: 30px; margin: 0; border-radius: 15px; background: var(--edge); cursor: pointer; transition: background-color 0.15s; }
@@ -494,7 +496,20 @@ dialog.sheet > .toasts { top: calc(12px + env(safe-area-inset-top)); bottom: aut
   .pager { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .pager > span { order: -1; grid-column: 1 / -1; text-align: center; }
 }
-@media print { .nav, .side, .toasts, .page-head .icon-btn { display: none !important; } .page { padding: 0; } }
+/* On paper every part is open, and what can only be pressed is left out. */
+@media print {
+  :root { --brand: #fff; --brand-2: var(--edge); --on-brand: var(--ink); --on-brand-2: var(--muted); }
+  .nav, .side, .toasts, .skip, .btn, .icon-btn, .back, .update, .an-bar, .public-foot nav { display: none !important; }
+  * { animation: none !important; }
+  .page { padding: 0; }
+  .page-head { position: static; margin-inline: 0; padding-inline: 0; }
+  .page-head h1 { display: block; }
+  .chat { height: auto; }
+  .letter, .check-dot, .st-dot { print-color-adjust: exact; }
+  h2, h3 { break-after: avoid; }
+  li, tr, .facts > div { break-inside: avoid; }
+  ::details-content { content-visibility: visible; block-size: auto; }
+}
 
 .logo { display: inline-flex; align-items: center; gap: 0 9px; font: 700 1.3125rem/1 var(--text); letter-spacing: -0.035em; color: var(--ink); white-space: nowrap; }
 .logo > svg { flex: none; }
@@ -556,3 +571,12 @@ dialog.sheet > .toasts { top: calc(12px + env(safe-area-inset-top)); bottom: aut
   .fold > summary:hover > span, .side-me:hover b, a.row:hover .row-title, button.row:hover .row-title { text-decoration: underline; text-decoration-thickness: 0.08em; text-underline-offset: 0.18em; }
 }
 @media (hover: hover) and (min-width: 1024px) { .nav-item:not([aria-current]):hover { background: var(--tint); color: var(--ink); } }
+
+/* --- the contrast themes of a system -------------------------------------- */
+/* They take away every ground and shadow: what is chosen or lies on top would look like all the rest. */
+@media (forced-colors: active) {
+  .icon { color: inherit !important; }
+  .choice label:has(:checked) { forced-color-adjust: none; }
+  .tabs > ::after, .meter > i { background: Highlight !important; }
+  .sheet, .menu-list, .toast { outline: 1px solid; }
+}

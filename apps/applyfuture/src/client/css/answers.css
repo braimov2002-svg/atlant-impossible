@@ -39,7 +39,7 @@
 .an-dot { display: grid; place-items: center; width: 32px; height: 32px; border: 2px solid var(--edge); border-radius: 50%; background: var(--card); color: var(--ink); font-size: min(0.9375rem, 21px); font-weight: 700; font-variant-numeric: tabular-nums; }
 .an-way .done .an-dot { border-color: transparent; background: var(--soft); color: var(--on-soft); }
 .an-way [aria-current] { color: var(--ink); }
-.an-way [aria-current] .an-dot { border-color: var(--main); background: var(--main); color: var(--on-main); }
+.an-way [aria-current] .an-dot { border-color: var(--main); background: var(--main); color: var(--on-main); forced-color-adjust: none; }
 @media (hover: hover) { .an-way a:hover .an-name { text-decoration: underline; text-underline-offset: 0.18em; } }
 @container (min-width: 560px) {
   .an-way > ol { display: flex; gap: 10px; }

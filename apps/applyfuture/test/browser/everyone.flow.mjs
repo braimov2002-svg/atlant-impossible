@@ -202,6 +202,8 @@ async function through(t, p, paths, look) {
   const found = new Map();
   for (const path of paths) {
     await p.open(path);
+    // Not while a link is still being looked up.
+    await p.page.waitForFunction(() => !document.querySelector("#main :is(.spin, [aria-busy='true'])"));
     for (const x of await look(path)) found.set(x, [...(found.get(x) ?? []), path]);
   }
   t.check(!found.size, [`${found.size} in all`, ...[...found].map(([x, at]) => `${x}, on ${at.slice(0, 2).join(', ')}${at.length > 2 ? ` and ${at.length - 2} more` : ''}`)].join('\n'));

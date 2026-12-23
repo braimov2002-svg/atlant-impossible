@@ -14,7 +14,7 @@ export const ROLES = ['student', 'staff', 'admin'] as const;
 export type Role = (typeof ROLES)[number];
 
 /** The version of the privacy text a student agrees to; a new text means asking again. */
-export const CONSENT_VERSION = '2026-12-22';
+export const CONSENT_VERSION = '2026-12-23';
 
 // --- account -------------------------------------------------------------
 

@@ -48,9 +48,9 @@ export default {
     await has(t, g, 'requirements', 'like their parents, are not citizens', 'IELTS 5.5', 'TOEFL iBT 71', /checked on \d+/);
     await has(t, g, 'papers', 'Passport', 'School leaving certificate', 'Its apostille');
     await has(t, g, 'costs', /KRW a semester/, /≈ \$[\d,]+ a year/, 'Application fee', 'Not determined yet:', 'Grants');
-    await has(t, g, 'dates', `Studies from ${monthOf(movedTerm('2027-03'))}`, 'Applications close', `Studies from ${monthOf(movedTerm('2027-09'))}`, 'Not published yet');
-    await has(t, g, 'how', 'You send it yourself', 'External portal', "An online form on the university's site");
-    await has(t, g, 'visa', /asked by the country, not by the university/i, 'Proof of language', '20,000,000 KRW');
+    await has(t, g, 'dates', `Studies start: ${monthOf(movedTerm('2027-03'))}`, 'Applications close', `Studies start: ${monthOf(movedTerm('2027-09'))}`, 'Not published yet');
+    await has(t, g, 'how', 'You submit it yourself', 'External portal', "An online form on the university's site");
+    await has(t, g, 'visa', /set by the country, not by the university/i, 'Proof of language', '20,000,000 KRW');
     await has(t, g, 'sources', /oldest fact on this page was checked on/, 'Admission guide');
 
     await g.press('Answer the questions');
@@ -217,7 +217,7 @@ export default {
     const s = await t.student({ profile: true, lang: 'en' });
     await s.open(MASTER);
     await s.sees('Not possible for now');
-    await s.sees(/Why not:/);
+    await s.sees(/Requirement not met:/);
     await s.sees(/one requirement of the official page cannot be met/);
     await s.press('Start an application anyway');
     await s.at(/^\/apps\/\d+$/);
@@ -228,7 +228,7 @@ export default {
     await s.open(KOREAN);
     t.check((await letter(s)) === 'B', `with a course of its own the verdict is ${await letter(s)}`);
     await s.sees('The language course here first');
-    await s.sees('Applied for later, after the course');
+    await s.sees('For a later intake, after the course');
     await s.sees(/You can prepare that application already/);
     await s.sees('Start an application');
     const main = await s.page.locator(MAIN).locator('visible=true').allInnerTexts();
@@ -317,7 +317,7 @@ export default {
     await s.page.locator('.pg-answer').getByRole('button', { name: 'Answer', exact: true }).click();
     t.check(await line(HOME).evaluate((el) => el.contains(document.activeElement)), 'the step should lead to the first condition');
     await say(HOME, 'Yes, it does');
-    await line(HOME).getByText('Suits, by the answer given').waitFor();
+    await line(HOME).getByText('Suits, according to the answer given').waitFor();
     t.check(await line(HOME).evaluate((el) => el.contains(document.activeElement)), 'whoever answers should stay in the same place');
     await s.sees('Say whether the condition suits you');
     await say(LEAVE, 'Yes, it does');
@@ -332,7 +332,7 @@ export default {
     await s.unfold('requirements');
     await say(HOME, 'Change the answer');
     await say(HOME, 'No');
-    await s.sees('Does not suit, by the answer given');
+    await s.sees('Does not suit, according to the answer given');
     await s.sees(/whether it makes exceptions/);
     t.check((await letter(s)) === 'C', `one does not suit, and the verdict is ${await letter(s)}`);
   },
@@ -340,7 +340,7 @@ export default {
   'where only an ordinary school counts, an extern is told so, and everybody else is asked nothing': async (t) => {
     const s = await t.student({ profile: true, lang: 'en' });
     const place = programOf((await t.catalog(s)).universities.find((u) => u.slug === 'demo-hangang'), ENGLISH);
-    const RULE = 'Ordinary schools only: not as an extern, at home or online';
+    const RULE = 'Ordinary schools only: external, home and online schooling do not count';
     const finished = (kind) => s.api('PATCH', '/profile', { school: { kind } });
     await s.api('PATCH', '/profile', { extra: { citizenship: 'UZ', parents: 'same', ready: [...new Set(place.docs.map((d) => d.type))] } });
     await alter(s, (u) => {
@@ -356,7 +356,7 @@ export default {
     await s.page.reload();
     await s.ready();
     await s.unfold('requirements');
-    await s.sees('As an extern, at home or online');
+    await s.sees('External, home or online schooling');
     await s.sees(/whether it makes exceptions/);
     t.check(!['A', 'B'].includes(await letter(s)), `after an exam for externs the verdict is ${await letter(s)}`);
 
@@ -381,10 +381,10 @@ export default {
     });
     await s.open(ENGLISH);
     t.check((await letter(s)) === 'C', `nothing of the next intake is published, and the verdict is ${await letter(s)}`);
-    await s.sees(`all requirements of ${name(LAST)} are met`);
-    await s.sees('the days and requirements of the next intake (not published yet)');
+    await s.sees(`all requirements of the ${name(LAST)} intake are met`);
+    await s.sees('the dates and requirements of the next intake (not published yet)');
     await s.unfold('requirements');
-    await s.sees(`The requirements for ${name(NEXT)} are not fully published yet. What is marked “for ${name(LAST)}” may change.`);
+    await s.sees(`The requirements for the ${name(NEXT)} intake are not fully published yet. What is marked “for ${name(LAST)}” may change.`);
     const steps = await s.page.locator('.pg-answer .todo > li').allInnerTexts();
     t.check(steps.length === 1 && steps[0].includes('Wait for the next intake'), `there is more to do than to wait: ${steps.join(' | ')}`);
     // The rule itself is still told, with the intake it is of; nothing of it is called unknown.
@@ -434,9 +434,9 @@ export default {
     await look((u) => (u.submit = 'api'), "straight into the university's system", 'Partner, straight into its system', /If you apply without us\s+An online form/);
     // There who does what is no question: all of it happens here, and nothing loud leads past it.
     t.check(!(await count(s, '.pg-shared, #how .btn.soft')), 'a partner looks like a stranger');
-    await look((u) => (u.submit = 'cabinet'), 'the university reads it here', 'through its cabinet on ApplyFuture');
-    await look((u, p) => ((p.method = 'national'), (p.interview = 'yes')), 'fill in the application on the national portal and send it', 'The national admissions portal', /Interview\s+Yes/);
-    await look((u, p) => ((p.method = 'email'), (p.fees = p.fees.map((f) => (f.kind === 'application' ? { ...f, min: 0, max: 0 } : f)))), 'send the application to the university', 'Outside ApplyFuture', 'By email');
+    await look((u) => (u.submit = 'cabinet'), 'You send it here, and we hand it over to the university', 'Partner, we hand the application over');
+    await look((u, p) => ((p.method = 'national'), (p.interview = 'yes')), 'fill in the application on the national portal and submit it', 'mark here that it is submitted', 'The national admissions portal', /Interview\s+Yes/);
+    await look((u, p) => ((p.method = 'email'), (p.fees = p.fees.map((f) => (f.kind === 'application' ? { ...f, min: 0, max: 0 } : f)))), 'submit the application to the university', 'Outside ApplyFuture', 'By email');
     t.check(!(await part(s, 'how')).includes('pay the application fee'), 'there is nothing to pay');
     await look((u, p) => ((p.method = ''), (p.interview = '')), /Interview\s+Not determined/, /How applications are taken\s+Not determined/);
   },
@@ -452,9 +452,9 @@ export default {
     await g.open(ENGLISH);
     await has(t, g, 'programme', /Length\s+Not determined/, 'None in force on');
     t.check(!(await part(g, 'programme')).includes('Ranking'), 'a ranking that is not there');
-    await has(t, g, 'papers', 'We have not determined the list of this programme yet');
+    await has(t, g, 'papers', "This programme's list of documents is not determined yet.");
     await has(t, g, 'costs', /Tuition\s+Not determined/, /Application fee\s+Not determined/, 'We have no confirmed information about grants');
-    await has(t, g, 'dates', 'The rounds we know of are over.');
+    await has(t, g, 'dates', 'The intakes we know of are over.');
     t.check(!(await g.page.getByRole('link', { name: 'Start an application' }).count()), 'one can apply to a round that is over');
     // No rule is entered for these studies: that is no promise that there is none.
     await g.page.unroute('**/api/catalog/KR/demo-hangang');
@@ -471,8 +471,8 @@ export default {
   'a mistake is reported in a sheet, and our staff get it': async (t) => {
     const s = await t.student({ profile: true, lang: 'en' });
     await s.open(ENGLISH);
-    await s.press('Something is wrong here');
-    const box = s.page.getByRole('dialog', { name: 'Something is wrong here' });
+    await s.press('Report a mistake');
+    const box = s.page.getByRole('dialog', { name: 'Report a mistake' });
     await box.waitFor();
     await s.press('Send the report');
     await s.sees('Choose which part is wrong.');
@@ -485,7 +485,7 @@ export default {
     await s.sees('You have unsaved changes');
     await s.press('Stay');
     await s.press('Send the report');
-    await s.sees('Thank you, we have your report');
+    await s.sees('Thank you, your report is sent');
     await s.sees(/You will find our answer in your notifications/);
     await s.press('Close');
     await box.waitFor({ state: 'hidden' });
@@ -502,7 +502,7 @@ export default {
     await m.open(ENGLISH);
     await m.sees('The page students see');
     t.check(!(await count(m, '.pg .letter, .pg-dock')), 'a verdict or a button for somebody who does not apply');
-    await m.seesNot('Something is wrong here');
+    await m.seesNot('Report a mistake');
     await m.seesNot('Start an application');
     t.check(!(await m.page.getByRole('button', { name: /^Keep|^Save/ }).count()), 'our staff keep no universities');
     const [{ id }] = (await m.api('GET', '/catalog')).places.filter((x) => x.slug === 'demo-hangang');
@@ -529,9 +529,9 @@ export default {
 
     const g = await t.guest('en');
     await g.open(PLACE);
-    await g.sees('Which of these could you get into?');
+    await g.sees('Which of these can you apply to?');
     t.check(!(await count(g, '.pg .letter')) && (await count(g, '.pg-main .fr')) === 4, 'a guest sees all four, without letters');
-    await g.press('Something is wrong here');
+    await g.press('Report a mistake');
     await g.page.getByRole('dialog').waitFor();
     await g.press('Close');
     await g.press('Answer the questions');
@@ -624,14 +624,14 @@ export default {
     await says('papers', /\d+ documents/);
     await says('costs', /≈ \$[\d,]+ a year$/);
     await says('dates', /Open until \d+/);
-    await says('how', 'You send it yourself');
-    await says('visa', 'Asked by the country, not by the university', /\d+ rules/);
+    await says('how', 'You submit it yourself, we help');
+    await says('visa', 'Set by the country, not by the university', /\d+ rules/);
     await says('sources', /\d+ pages?, the oldest fact checked on/);
     t.check((await open()) === '', `open by themselves: ${await open()}`);
     // The whole of the page is seen in a few looks, and a mistake can be told without opening anything.
     const looks = await g.page.evaluate(() => document.documentElement.scrollHeight / innerHeight);
     t.check(looks < 3, `the closed page is ${looks.toFixed(1)} screens long`);
-    await g.page.getByRole('button', { name: 'Something is wrong here' }).waitFor();
+    await g.page.getByRole('button', { name: 'Report a mistake' }).waitFor();
 
     await line('papers').click();
     await g.sees('School leaving certificate');

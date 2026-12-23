@@ -141,7 +141,7 @@ export default {
     await tell(p, 'Bakalavr', 'Hali yo‘q', 'Maktabni tugatganman', '4,5', 'O‘zbekiston', 'Ha');
     const none = await counted(p);
     const said = flat(await p.page.locator('.la-said').textContent());
-    const promise = said.match(/Ulardan (\d+)\stasiga faqat (.+?) ([\d.]+) yetishmayapti/);
+    const promise = said.match(/Ulardan (\d+)\stasi uchun faqat (.+?) ([\d.]+) yetishmayapti/);
     t.check(promise, `nothing about a certificate: ${said}`);
     const [, many, test, least] = promise;
     await tell(p, test);
@@ -277,7 +277,7 @@ export default {
   'this device comes first with one way, and the others open below it': web(async (t) => {
     const ways = t.phone
       ? [['android', 'Brauzer menyusidan o‘rnating', 'Windows kompyuter'], ['iphone', 'Safari’dan bosh ekranga qo‘shing', 'Mac kompyuter']]
-      : [['windows', 'Windows uchun dastur', 'Mac kompyuter', 'ApplyFuture-Windows-Setup.exe', 'ApplyFuture-Mac.dmg'], ['mac', 'Mac uchun dastur', 'Windows kompyuter', 'ApplyFuture-Mac.dmg', 'ApplyFuture-Windows-Setup.exe']];
+      : [['windows', 'Windows uchun ilova', 'Mac kompyuter', 'ApplyFuture-Windows-Setup.exe', 'ApplyFuture-Mac.dmg'], ['mac', 'Mac uchun ilova', 'Windows kompyuter', 'ApplyFuture-Mac.dmg', 'ApplyFuture-Windows-Setup.exe']];
     for (const [device, title, other, its, others] of ways) {
       const p = await on(t, device);
       await p.open('/install');
@@ -336,9 +336,9 @@ export default {
   'the program itself says whether there is a newer one': async (t) => {
     if (t.phone) return;
     for (const [device, version, title, button, to] of [
-      ['windows', '1.0.0', 'Dastur o‘rnatilgan', 'Bosh sahifaga o‘tish', '/'],
-      ['windows', '0.9.0', 'Dasturning yangisi chiqdi', 'Yangisini yuklab olish', `${RELEASE}ApplyFuture-Windows-Setup.exe`],
-      ['mac', '0.9.0', 'Dasturning yangisi chiqdi', 'Yangisini yuklab olish', `${RELEASE}ApplyFuture-Mac.dmg`],
+      ['windows', '1.0.0', 'Ilova o‘rnatilgan', 'Asosiy sahifaga o‘tish', '/'],
+      ['windows', '0.9.0', 'Ilovaning yangi versiyasi chiqdi', 'Yangisini yuklab olish', `${RELEASE}ApplyFuture-Windows-Setup.exe`],
+      ['mac', '0.9.0', 'Ilovaning yangi versiyasi chiqdi', 'Yangisini yuklab olish', `${RELEASE}ApplyFuture-Mac.dmg`],
     ]) {
       const p = await on(t, device);
       await p.ctx.addInitScript((v) => (window.applyFuture = { platform: 'win32', version: v, google() {}, notify() {}, badge() {}, look() {}, onOpen() {} }), version);
@@ -347,7 +347,7 @@ export default {
       const href = await p.page.getByRole('link', { name: button, exact: true }).getAttribute('href');
       t.check(href === to, `${button}: ${href}`);
       // A Mac does not replace a program that is open.
-      const quit = await p.page.getByText(/^Avval eski dasturdan chiqing/).filter({ visible: true }).count();
+      const quit = await p.page.getByText(/^Avval eski ilovadan chiqing/).filter({ visible: true }).count();
       t.check(quit === (device === 'mac' ? 1 : 0), `${device} ${version}: ${quit} times told to quit the old one`);
     }
   },

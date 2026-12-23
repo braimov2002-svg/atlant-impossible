@@ -28,7 +28,7 @@
  "submit": "portal",
  "about": {
   "en": "A private university in Seongbuk-gu in the north of Seoul, founded in 1946. It teaches design, engineering, business, software, natural sciences, humanities and the arts, mostly in Korean; its KMU International Business School teaches entirely in English.",
-  "uz": "Seul shimolidagi Songbuk tumanida joylashgan xususiy universitet, 1946-yilda tashkil etilgan. Dizayn, muhandislik, biznes, dasturlash, tabiiy va gumanitar fanlar hamda san'at asosan koreys tilida o'qitiladi; KMU International Business School esa to'liq ingliz tilida dars beradi.",
+  "uz": "Seul shimolidagi Seongbuk tumanida joylashgan xususiy universitet, 1946-yilda tashkil etilgan. Dizayn, muhandislik, biznes, dasturlash, tabiiy va gumanitar fanlar hamda san'at asosan koreys tilida o'qitiladi; KMU International Business School esa to'liq ingliz tilida dars beradi.",
   "ru": "Частный университет в районе Сонбук на севере Сеула, основан в 1946 году. Дизайн, инженерию, бизнес, программирование, естественные и гуманитарные науки и искусство преподают в основном на корейском; школа KMU International Business School ведёт занятия полностью на английском."
  },
  "sources": {
@@ -141,8 +141,8 @@
     "languages"
    ],
    "note": {
-    "en": "By the leaflet of October 2022 a term has ten weeks with five classes of four hours a week, and there are six levels. The days, the price and the papers of 2027 are not on the pages we could open: ask klc_admission@kookmin.ac.kr or look at iie.kookmin.ac.kr.",
-    "uz": "2022-yil oktyabrdagi varaqaga ko'ra mavsum o'n hafta, haftasiga to'rt soatdan besh marta dars, olti daraja bor. 2027-yil sanalari, narxi va hujjatlari biz ocha olgan sahifalarda yo'q: klc_admission@kookmin.ac.kr dan so'rang yoki iie.kookmin.ac.kr saytiga qarang.",
+    "en": "By the leaflet of October 2022 a term has ten weeks with five classes of four hours a week, and there are six levels. The days, the price and the documents of 2027 are not on the pages we could open: ask klc_admission@kookmin.ac.kr or look at iie.kookmin.ac.kr.",
+    "uz": "2022-yil oktabrdagi varaqaga ko'ra mavsum o'n hafta, haftasiga to'rt soatdan besh marta dars, olti daraja bor. 2027-yil sanalari, narxi va hujjatlari biz ocha olgan sahifalarda yo'q: klc_admission@kookmin.ac.kr dan so'rang yoki iie.kookmin.ac.kr saytiga qarang.",
     "ru": "По буклету октября 2022 года семестр длится десять недель, по пять занятий в неделю по четыре часа, уровней шесть. Дат, цены и списка документов на 2027 год нет на страницах, которые нам удалось открыть: спросите по адресу klc_admission@kookmin.ac.kr или посмотрите на сайте iie.kookmin.ac.kr."
    },
    "source": "leaflet",
@@ -153,7 +153,7 @@
      "said": false,
      "note": {
       "en": "By the leaflet of October 2022 this term begins in late March and applications close in late December: ask klc_admission@kookmin.ac.kr now.",
-      "uz": "2022-yil oktyabrdagi varaqaga ko'ra bu mavsum mart oxirida boshlanadi, ariza qabuli dekabr oxirida yopiladi: hoziroq klc_admission@kookmin.ac.kr dan so'rang.",
+      "uz": "2022-yil oktabrdagi varaqaga ko'ra bu mavsum mart oxirida boshlanadi, ariza qabuli dekabr oxirida yopiladi: hoziroq klc_admission@kookmin.ac.kr dan so'rang.",
       "ru": "По буклету октября 2022 года этот семестр начинается в конце марта, а приём заявок закрывается в конце декабря: спросите по адресу klc_admission@kookmin.ac.kr уже сейчас."
      },
      "source": "leaflet"
@@ -163,7 +163,7 @@
      "said": false,
      "note": {
       "en": "By the leaflet of October 2022 this term begins in late June and applications close in late March.",
-      "uz": "2022-yil oktyabrdagi varaqaga ko'ra bu mavsum iyun oxirida boshlanadi, ariza qabuli mart oxirida yopiladi.",
+      "uz": "2022-yil oktabrdagi varaqaga ko'ra bu mavsum iyun oxirida boshlanadi, ariza qabuli mart oxirida yopiladi.",
       "ru": "По буклету октября 2022 года этот семестр начинается в конце июня, а приём заявок закрывается в конце марта."
      },
      "source": "leaflet"
@@ -173,7 +173,7 @@
      "said": false,
      "note": {
       "en": "By the leaflet of October 2022 this term begins in mid-September and applications close in late June.",
-      "uz": "2022-yil oktyabrdagi varaqaga ko'ra bu mavsum sentyabr o'rtasida boshlanadi, ariza qabuli iyun oxirida yopiladi.",
+      "uz": "2022-yil oktabrdagi varaqaga ko'ra bu mavsum sentabr o'rtasida boshlanadi, ariza qabuli iyun oxirida yopiladi.",
       "ru": "По буклету октября 2022 года этот семестр начинается в середине сентября, а приём заявок закрывается в конце июня."
      },
      "source": "leaflet"
@@ -183,7 +183,7 @@
      "said": false,
      "note": {
       "en": "By the leaflet of October 2022 this term begins in late December and applications close in late September.",
-      "uz": "2022-yil oktyabrdagi varaqaga ko'ra bu mavsum dekabr oxirida boshlanadi, ariza qabuli sentyabr oxirida yopiladi.",
+      "uz": "2022-yil oktabrdagi varaqaga ko'ra bu mavsum dekabr oxirida boshlanadi, ariza qabuli sentabr oxirida yopiladi.",
       "ru": "По буклету октября 2022 года этот семестр начинается в конце декабря, а приём заявок закрывается в конце сентября."
      },
      "source": "leaflet"
@@ -290,7 +290,7 @@
    "apply_url": "https://ipsi3.uwayapply.com/2027/foreign/kookmin/?CHA=1",
    "note": {
     "en": "The subjects are those of the guide of spring 2025, the newest one we could open; check yours in the guide attached to the notice of 21 September 2026.",
-    "uz": "Yo'nalishlar 2025-yil bahorgi qo'llanmadan, biz ocha olganlarning eng yangisi; o'zingiznikini 2026-yil 21-sentyabrdagi e'longa ilova qilingan qo'llanmadan tekshiring.",
+    "uz": "Yo'nalishlar 2025-yil bahorgi qo'llanmadan, biz ocha olganlarning eng yangisi; o'zingiznikini 2026-yil 21-sentabrdagi e'longa ilova qilingan qo'llanmadan tekshiring.",
     "ru": "Направления взяты из руководства на весну 2025 года, самого нового из тех, что нам удалось открыть; проверьте своё в руководстве, приложенном к объявлению от 21 сентября 2026 года."
    },
    "source": "guide-2025",
@@ -302,7 +302,7 @@
      "docs_by": "2026-12-29",
      "term": "2027-03",
      "note": {
-      "en": "The last round for March closes at 16:00 in Korea, 12:00 in Tashkent, and by then the papers have to be in room 203 of the Global Center too, by post or in person. The notice does not name the day of the results; last winter they came on 27 January and the tuition was due from 4 to 6 February.",
+      "en": "The last round for March closes at 16:00 in Korea, 12:00 in Tashkent, and by then the documents have to be in room 203 of the Global Center too, by post or in person. The notice does not name the day of the results; last winter they came on 27 January and the tuition was due from 4 to 6 February.",
       "uz": "Mart uchun oxirgi bosqich Koreya vaqti bilan 16:00 da, Toshkentda 12:00 da yopiladi, hujjatlar ham shu vaqtgacha pochta orqali yoki shaxsan Global Center binosining 203-xonasiga yetib borishi kerak. Natijalar kuni e'londa aytilmagan; o'tgan qishda ular 27-yanvarda chiqqan, o'qish puli esa 4–6-fevralda to'langan.",
       "ru": "Последний тур на март закрывается в 16:00 по Корее, в 12:00 по Ташкенту; к этому времени и документы должны быть в комнате 203 здания Global Center, почтой или лично. День объявления результатов не указан; прошлой зимой их объявили 27 января, а обучение оплачивали 4–6 февраля."
      },
@@ -314,7 +314,7 @@
      "said": false,
      "note": {
       "en": "For September 2026 there were three rounds: 26 March to 16 April, 27 April to 29 May and 8 June to 9 July (notice of 16 March 2026).",
-      "uz": "2026-yil sentyabr uchun uch bosqich bo'lgan: 26-mart – 16-aprel, 27-aprel – 29-may va 8-iyun – 9-iyul (2026-yil 16-martdagi e'lon).",
+      "uz": "2026-yil sentabr uchun uch bosqich bo'lgan: 26-mart – 16-aprel, 27-aprel – 29-may va 8-iyun – 9-iyul (2026-yil 16-martdagi e'lon).",
       "ru": "На сентябрь 2026 года было три тура: 26 марта – 16 апреля, 27 апреля – 29 мая и 8 июня – 9 июля (объявление от 16 марта 2026 года)."
      },
      "source": "notices"
@@ -340,8 +340,8 @@
      "kind": "certificate",
      "said": false,
      "note": {
-      "en": "In spring 2025 TOPIK, the university's own Korean test, the Sejong Korean Assessment (SKA) or a certificate of a Korean course counted as proof (Global Business Administration asked for none), and whoever had less than level 4 first took Korean courses there. What counts for 2027, and from which level, stands only in the guide attached to the notice of 21 September 2026, which we could not open: ask enterkmu@kookmin.ac.kr before you apply.",
-      "uz": "2025-yil bahorida TOPIK, universitetning o'z koreys tili imtihoni, Sejong Korean Assessment (SKA) yoki koreys tili kursi sertifikati isbot bo'lgan (Global Business Administration hech qanday isbot so'ramagan), 4-darajadan past bo'lganlar esa avval u yerda koreys tili darslarini o'tagan. 2027-yil uchun nima o'tishi va qaysi darajadan boshlab faqat 2026-yil 21-sentyabrdagi e'longa ilova qilingan qo'llanmada yozilgan, uni ocha olmadik: ariza topshirishdan oldin enterkmu@kookmin.ac.kr dan so'rang.",
+      "en": "In spring 2025 TOPIK, the university's own Korean test, the Sejong Korean Assessment (SKA) or a certificate of a Korean course counted as proof (Global Business Administration asked for none), and those with less than level 4 first took Korean courses there. What counts for 2027, and from which level, is only in the guide attached to the notice of 21 September 2026, which we could not open: ask enterkmu@kookmin.ac.kr before you apply.",
+      "uz": "2025-yil bahorida TOPIK, universitetning o'z koreys tili imtihoni, Sejong Korean Assessment (SKA) yoki koreys tili kursi sertifikati isbot bo'lgan (Global Business Administration hech qanday isbot so'ramagan), 4-darajadan past bo'lganlar esa avval u yerda koreys tili darslarini o'tagan. 2027-yil uchun nima o'tishi va qaysi darajadan boshlab faqat 2026-yil 21-sentabrdagi e'longa ilova qilingan qo'llanmada yozilgan, uni ocha olmadik: ariza topshirishdan oldin enterkmu@kookmin.ac.kr dan so'rang.",
       "ru": "Весной 2025 года подтверждением служили TOPIK, собственный тест университета, Sejong Korean Assessment (SKA) или сертификат курса корейского (Global Business Administration не требовал никакого), а те, у кого был уровень ниже 4, сначала проходили там курсы корейского. Что подойдёт на 2027 год и с какого уровня, сказано только в руководстве, приложенном к объявлению от 21 сентября 2026 года, открыть его мы не смогли: до подачи спросите по адресу enterkmu@kookmin.ac.kr."
      },
      "source": "notice-ug"
@@ -482,7 +482,7 @@
      "type": "parents_passport",
      "note": {
       "en": "Copies of the ID cards of you and both parents, with a notarised translation if they are not in Korean or English; the parents' passports are optional (guide of spring 2025).",
-      "uz": "O'zingiz va ota-onangizning ID kartalari nusxasi, koreys yoki ingliz tilida bo'lmasa notarial tarjimasi bilan; ota-ona pasporti ixtiyoriy (2025-yil bahorgi qo'llanma).",
+      "uz": "O'zingiz va ota-onangizning ID-kartalari nusxasi, koreys yoki ingliz tilida bo'lmasa notarial tarjimasi bilan; ota-ona pasporti ixtiyoriy (2025-yil bahorgi qo'llanma).",
       "ru": "Копии удостоверений личности ваших и обоих родителей, с нотариальным переводом, если они не на корейском или английском; паспорта родителей по желанию (руководство на весну 2025 года)."
      },
      "source": "guide-2025",
@@ -495,7 +495,7 @@
       "en"
      ],
      "note": {
-      "en": "A birth certificate or an official paper on your relation to your parents; if they are divorced or one has died, also the paper about it (guide of spring 2025).",
+      "en": "A birth certificate or an official document on your relation to your parents; if they are divorced or one has died, also the document about it (guide of spring 2025).",
       "uz": "Tug'ilganlik guvohnomasi yoki ota-onangiz bilan qarindoshlik haqida rasmiy hujjat; ular ajrashgan yoki biri vafot etgan bo'lsa, shu haqdagi hujjat ham (2025-yil bahorgi qo'llanma).",
       "ru": "Свидетельство о рождении или официальный документ о родстве с родителями; если они в разводе или один из них умер, также документ об этом (руководство на весну 2025 года)."
      },
@@ -527,7 +527,7 @@
      ],
      "original": "yes",
      "note": {
-      "en": "If you are still at school, a certificate of expected graduation; a confirmation of the Korean embassy can replace the apostille (guide of spring 2025). Papers are not given back, so ask before you send your only original.",
+      "en": "If you are still at school, a certificate of expected graduation; a confirmation of the Korean embassy can replace the apostille (guide of spring 2025). Documents are not given back, so ask before you send your only original.",
       "uz": "Hali maktabda o'qiyotgan bo'lsangiz, kutilayotgan bitiruv haqida ma'lumotnoma; apostil o'rniga Koreya elchixonasi tasdig'i ham bo'ladi (2025-yil bahorgi qo'llanma). Hujjatlar qaytarilmaydi, shuning uchun yagona asl nusxani yuborishdan oldin so'rang.",
       "ru": "Если вы ещё учитесь, справка об ожидаемом окончании; вместо апостиля подойдёт заверение посольства Кореи (руководство на весну 2025 года). Документы не возвращают, поэтому спросите, прежде чем отправлять единственный оригинал."
      },
@@ -540,7 +540,7 @@
      "term": "2027-03",
      "note": {
       "en": "Only if you finished a secondary vocational school (college): a form about the school, attached to the notice of 21 September 2026. Ask enterkmu@kookmin.ac.kr who has to fill it in.",
-      "uz": "Faqat o'rta kasb-hunar maktabi (kollej) bitirganlar uchun: maktab haqidagi shakl, 2026-yil 21-sentyabrdagi e'longa ilova qilingan. Uni kim to'ldirishini enterkmu@kookmin.ac.kr dan so'rang.",
+      "uz": "Faqat o'rta kasb-hunar maktabi (kollej) bitirganlar uchun: maktab haqidagi shakl, 2026-yil 21-sentabrdagi e'longa ilova qilingan. Uni kim to'ldirishini enterkmu@kookmin.ac.kr dan so'rang.",
       "ru": "Только для окончивших среднее профессиональное училище (колледж): бланк сведений об училище, приложен к объявлению от 21 сентября 2026 года. Кто должен его заполнить, спросите по адресу enterkmu@kookmin.ac.kr."
      },
      "source": "notice-ug",
@@ -621,7 +621,7 @@
      "said": false,
      "note": {
       "en": "For September 2026 design and the arts took applications only in the second round, 27 April to 29 May (notice of 16 March 2026).",
-      "uz": "2026-yil sentyabr uchun dizayn va san'at arizani faqat ikkinchi bosqichda, 27-apreldan 29-maygacha qabul qilgan (2026-yil 16-martdagi e'lon).",
+      "uz": "2026-yil sentabr uchun dizayn va san'at arizani faqat ikkinchi bosqichda, 27-apreldan 29-maygacha qabul qilgan (2026-yil 16-martdagi e'lon).",
       "ru": "На сентябрь 2026 года дизайн и искусство принимали заявки только во втором туре, с 27 апреля по 29 мая (объявление от 16 марта 2026 года)."
      },
      "source": "notices"
@@ -657,8 +657,8 @@
      "kind": "certificate",
      "said": false,
      "note": {
-      "en": "In spring 2025 TOPIK, the university's own Korean test, the Sejong Korean Assessment (SKA) or a certificate of a Korean course counted as proof, and whoever had less than level 4 first took Korean courses there. What counts for 2027, and from which level, stands only in the guide attached to the notice of 21 September 2026, which we could not open: ask enterkmu@kookmin.ac.kr before you apply.",
-      "uz": "2025-yil bahorida TOPIK, universitetning o'z koreys tili imtihoni, Sejong Korean Assessment (SKA) yoki koreys tili kursi sertifikati isbot bo'lgan, 4-darajadan past bo'lganlar esa avval u yerda koreys tili darslarini o'tagan. 2027-yil uchun nima o'tishi va qaysi darajadan boshlab faqat 2026-yil 21-sentyabrdagi e'longa ilova qilingan qo'llanmada yozilgan, uni ocha olmadik: ariza topshirishdan oldin enterkmu@kookmin.ac.kr dan so'rang.",
+      "en": "In spring 2025 TOPIK, the university's own Korean test, the Sejong Korean Assessment (SKA) or a certificate of a Korean course counted as proof, and those with less than level 4 first took Korean courses there. What counts for 2027, and from which level, is only in the guide attached to the notice of 21 September 2026, which we could not open: ask enterkmu@kookmin.ac.kr before you apply.",
+      "uz": "2025-yil bahorida TOPIK, universitetning o'z koreys tili imtihoni, Sejong Korean Assessment (SKA) yoki koreys tili kursi sertifikati isbot bo'lgan, 4-darajadan past bo'lganlar esa avval u yerda koreys tili darslarini o'tagan. 2027-yil uchun nima o'tishi va qaysi darajadan boshlab faqat 2026-yil 21-sentabrdagi e'longa ilova qilingan qo'llanmada yozilgan, uni ocha olmadik: ariza topshirishdan oldin enterkmu@kookmin.ac.kr dan so'rang.",
       "ru": "Весной 2025 года подтверждением служили TOPIK, собственный тест университета, Sejong Korean Assessment (SKA) или сертификат курса корейского, а те, у кого был уровень ниже 4, сначала проходили там курсы корейского. Что подойдёт на 2027 год и с какого уровня, сказано только в руководстве, приложенном к объявлению от 21 сентября 2026 года, открыть его мы не смогли: до подачи спросите по адресу enterkmu@kookmin.ac.kr."
      },
      "source": "notice-ug"
@@ -768,7 +768,7 @@
      "original": "yes",
      "note": {
       "en": "Written in Korean, together with a study plan (guide of spring 2025). For March 2027 those who are interviewed had a form of their own, attached to the notice of 21 September 2026: look for the new one when your round opens.",
-      "uz": "Koreys tilida, o'quv reja bilan birga yoziladi (2025-yil bahorgi qo'llanma). 2027-yil mart uchun suhbatdan o'tadiganlarning alohida shakli bo'lgan, u 2026-yil 21-sentyabrdagi e'longa ilova qilingan: o'z bosqichingiz ochilganda yangisini qidiring.",
+      "uz": "Koreys tilida, o'quv reja bilan birga yoziladi (2025-yil bahorgi qo'llanma). 2027-yil mart uchun suhbatdan o'tadiganlarning alohida shakli bo'lgan, u 2026-yil 21-sentabrdagi e'longa ilova qilingan: o'z bosqichingiz ochilganda yangisini qidiring.",
       "ru": "Пишут на корейском вместе с планом учёбы (руководство на весну 2025 года). На март 2027 года для тех, кто проходит собеседование, был отдельный бланк, он приложен к объявлению от 21 сентября 2026 года: когда откроется ваш тур, найдите новый."
      },
      "source": "guide-2025",
@@ -799,7 +799,7 @@
      "type": "parents_passport",
      "note": {
       "en": "Copies of the ID cards of you and both parents, with a notarised translation if they are not in Korean or English; the parents' passports are optional (guide of spring 2025).",
-      "uz": "O'zingiz va ota-onangizning ID kartalari nusxasi, koreys yoki ingliz tilida bo'lmasa notarial tarjimasi bilan; ota-ona pasporti ixtiyoriy (2025-yil bahorgi qo'llanma).",
+      "uz": "O'zingiz va ota-onangizning ID-kartalari nusxasi, koreys yoki ingliz tilida bo'lmasa notarial tarjimasi bilan; ota-ona pasporti ixtiyoriy (2025-yil bahorgi qo'llanma).",
       "ru": "Копии удостоверений личности ваших и обоих родителей, с нотариальным переводом, если они не на корейском или английском; паспорта родителей по желанию (руководство на весну 2025 года)."
      },
      "source": "guide-2025",
@@ -812,7 +812,7 @@
       "en"
      ],
      "note": {
-      "en": "A birth certificate or an official paper on your relation to your parents; if they are divorced or one has died, also the paper about it (guide of spring 2025).",
+      "en": "A birth certificate or an official document on your relation to your parents; if they are divorced or one has died, also the document about it (guide of spring 2025).",
       "uz": "Tug'ilganlik guvohnomasi yoki ota-onangiz bilan qarindoshlik haqida rasmiy hujjat; ular ajrashgan yoki biri vafot etgan bo'lsa, shu haqdagi hujjat ham (2025-yil bahorgi qo'llanma).",
       "ru": "Свидетельство о рождении или официальный документ о родстве с родителями; если они в разводе или один из них умер, также документ об этом (руководство на весну 2025 года)."
      },
@@ -844,7 +844,7 @@
      ],
      "original": "yes",
      "note": {
-      "en": "If you are still at school, a certificate of expected graduation; a confirmation of the Korean embassy can replace the apostille (guide of spring 2025). Papers are not given back, so ask before you send your only original.",
+      "en": "If you are still at school, a certificate of expected graduation; a confirmation of the Korean embassy can replace the apostille (guide of spring 2025). Documents are not given back, so ask before you send your only original.",
       "uz": "Hali maktabda o'qiyotgan bo'lsangiz, kutilayotgan bitiruv haqida ma'lumotnoma; apostil o'rniga Koreya elchixonasi tasdig'i ham bo'ladi (2025-yil bahorgi qo'llanma). Hujjatlar qaytarilmaydi, shuning uchun yagona asl nusxani yuborishdan oldin so'rang.",
       "ru": "Если вы ещё учитесь, справка об ожидаемом окончании; вместо апостиля подойдёт заверение посольства Кореи (руководство на весну 2025 года). Документы не возвращают, поэтому спросите, прежде чем отправлять единственный оригинал."
      },
@@ -857,7 +857,7 @@
      "term": "2027-03",
      "note": {
       "en": "Only if you finished a secondary vocational school (college): a form about the school, attached to the notice of 21 September 2026. Ask enterkmu@kookmin.ac.kr who has to fill it in.",
-      "uz": "Faqat o'rta kasb-hunar maktabi (kollej) bitirganlar uchun: maktab haqidagi shakl, 2026-yil 21-sentyabrdagi e'longa ilova qilingan. Uni kim to'ldirishini enterkmu@kookmin.ac.kr dan so'rang.",
+      "uz": "Faqat o'rta kasb-hunar maktabi (kollej) bitirganlar uchun: maktab haqidagi shakl, 2026-yil 21-sentabrdagi e'longa ilova qilingan. Uni kim to'ldirishini enterkmu@kookmin.ac.kr dan so'rang.",
       "ru": "Только для окончивших среднее профессиональное училище (колледж): бланк сведений об училище, приложен к объявлению от 21 сентября 2026 года. Кто должен его заполнить, спросите по адресу enterkmu@kookmin.ac.kr."
      },
      "source": "notice-ug",
@@ -919,7 +919,7 @@
      "docs_by": "2026-12-29",
      "term": "2027-03",
      "note": {
-      "en": "The last round for March closes at 16:00 in Korea, 12:00 in Tashkent, and by then the papers have to be in room 203 of the Global Center too, by post or in person. The notice does not name the day of the results; last winter they came on 27 January and the tuition was due from 4 to 6 February.",
+      "en": "The last round for March closes at 16:00 in Korea, 12:00 in Tashkent, and by then the documents have to be in room 203 of the Global Center too, by post or in person. The notice does not name the day of the results; last winter they came on 27 January and the tuition was due from 4 to 6 February.",
       "uz": "Mart uchun oxirgi bosqich Koreya vaqti bilan 16:00 da, Toshkentda 12:00 da yopiladi, hujjatlar ham shu vaqtgacha pochta orqali yoki shaxsan Global Center binosining 203-xonasiga yetib borishi kerak. Natijalar kuni e'londa aytilmagan; o'tgan qishda ular 27-yanvarda chiqqan, o'qish puli esa 4–6-fevralda to'langan.",
       "ru": "Последний тур на март закрывается в 16:00 по Корее, в 12:00 по Ташкенту; к этому времени и документы должны быть в комнате 203 здания Global Center, почтой или лично. День объявления результатов не указан; прошлой зимой их объявили 27 января, а обучение оплачивали 4–6 февраля."
      },
@@ -931,7 +931,7 @@
      "said": false,
      "note": {
       "en": "For September 2026 there were three rounds: 26 March to 16 April, 27 April to 29 May and 8 June to 9 July (notice of 16 March 2026).",
-      "uz": "2026-yil sentyabr uchun uch bosqich bo'lgan: 26-mart – 16-aprel, 27-aprel – 29-may va 8-iyun – 9-iyul (2026-yil 16-martdagi e'lon).",
+      "uz": "2026-yil sentabr uchun uch bosqich bo'lgan: 26-mart – 16-aprel, 27-aprel – 29-may va 8-iyun – 9-iyul (2026-yil 16-martdagi e'lon).",
       "ru": "На сентябрь 2026 года было три тура: 26 марта – 16 апреля, 27 апреля – 29 мая и 8 июня – 9 июля (объявление от 16 марта 2026 года)."
      },
      "source": "notices"
@@ -957,8 +957,8 @@
      "kind": "certificate",
      "said": false,
      "note": {
-      "en": "In spring 2025 IELTS, TOEFL iBT, a school taught entirely in English or a reference letter of a state body or an international organisation counted as proof. What counts for 2027, and from which level, stands only in the guide attached to the notice of 21 September 2026, which we could not open: ask enterkmu@kookmin.ac.kr before you apply.",
-      "uz": "2025-yil bahorida IELTS, TOEFL iBT, to'liq ingliz tilida o'qitiladigan maktab yoki davlat idorasi yoxud xalqaro tashkilotning tavsiya xati isbot bo'lgan. 2027-yil uchun nima o'tishi va qaysi darajadan boshlab faqat 2026-yil 21-sentyabrdagi e'longa ilova qilingan qo'llanmada yozilgan, uni ocha olmadik: ariza topshirishdan oldin enterkmu@kookmin.ac.kr dan so'rang.",
+      "en": "In spring 2025 IELTS, TOEFL iBT, a school taught entirely in English or a reference letter of a state body or an international organisation counted as proof. What counts for 2027, and from which level, is only in the guide attached to the notice of 21 September 2026, which we could not open: ask enterkmu@kookmin.ac.kr before you apply.",
+      "uz": "2025-yil bahorida IELTS, TOEFL iBT, to'liq ingliz tilida o'qitiladigan maktab yoki davlat idorasi yoxud xalqaro tashkilotning tavsiya xati isbot bo'lgan. 2027-yil uchun nima o'tishi va qaysi darajadan boshlab faqat 2026-yil 21-sentabrdagi e'longa ilova qilingan qo'llanmada yozilgan, uni ocha olmadik: ariza topshirishdan oldin enterkmu@kookmin.ac.kr dan so'rang.",
       "ru": "Весной 2025 года подтверждением служили IELTS, TOEFL iBT, школа с обучением полностью на английском или рекомендательное письмо государственного органа либо международной организации. Что подойдёт на 2027 год и с какого уровня, сказано только в руководстве, приложенном к объявлению от 21 сентября 2026 года, открыть его мы не смогли: до подачи спросите по адресу enterkmu@kookmin.ac.kr."
      },
      "source": "notice-ug"
@@ -1084,7 +1084,7 @@
      "type": "parents_passport",
      "note": {
       "en": "Copies of the ID cards of you and both parents, with a notarised translation if they are not in Korean or English; the parents' passports are optional (guide of spring 2025).",
-      "uz": "O'zingiz va ota-onangizning ID kartalari nusxasi, koreys yoki ingliz tilida bo'lmasa notarial tarjimasi bilan; ota-ona pasporti ixtiyoriy (2025-yil bahorgi qo'llanma).",
+      "uz": "O'zingiz va ota-onangizning ID-kartalari nusxasi, koreys yoki ingliz tilida bo'lmasa notarial tarjimasi bilan; ota-ona pasporti ixtiyoriy (2025-yil bahorgi qo'llanma).",
       "ru": "Копии удостоверений личности ваших и обоих родителей, с нотариальным переводом, если они не на корейском или английском; паспорта родителей по желанию (руководство на весну 2025 года)."
      },
      "source": "guide-2025",
@@ -1097,7 +1097,7 @@
       "en"
      ],
      "note": {
-      "en": "A birth certificate or an official paper on your relation to your parents; if they are divorced or one has died, also the paper about it (guide of spring 2025).",
+      "en": "A birth certificate or an official document on your relation to your parents; if they are divorced or one has died, also the document about it (guide of spring 2025).",
       "uz": "Tug'ilganlik guvohnomasi yoki ota-onangiz bilan qarindoshlik haqida rasmiy hujjat; ular ajrashgan yoki biri vafot etgan bo'lsa, shu haqdagi hujjat ham (2025-yil bahorgi qo'llanma).",
       "ru": "Свидетельство о рождении или официальный документ о родстве с родителями; если они в разводе или один из них умер, также документ об этом (руководство на весну 2025 года)."
      },
@@ -1129,7 +1129,7 @@
      ],
      "original": "yes",
      "note": {
-      "en": "If you are still at school, a certificate of expected graduation; a confirmation of the Korean embassy can replace the apostille (guide of spring 2025). Papers are not given back, so ask before you send your only original.",
+      "en": "If you are still at school, a certificate of expected graduation; a confirmation of the Korean embassy can replace the apostille (guide of spring 2025). Documents are not given back, so ask before you send your only original.",
       "uz": "Hali maktabda o'qiyotgan bo'lsangiz, kutilayotgan bitiruv haqida ma'lumotnoma; apostil o'rniga Koreya elchixonasi tasdig'i ham bo'ladi (2025-yil bahorgi qo'llanma). Hujjatlar qaytarilmaydi, shuning uchun yagona asl nusxani yuborishdan oldin so'rang.",
       "ru": "Если вы ещё учитесь, справка об ожидаемом окончании; вместо апостиля подойдёт заверение посольства Кореи (руководство на весну 2025 года). Документы не возвращают, поэтому спросите, прежде чем отправлять единственный оригинал."
      },
@@ -1142,7 +1142,7 @@
      "term": "2027-03",
      "note": {
       "en": "Only if you finished a secondary vocational school (college): a form about the school, attached to the notice of 21 September 2026. Ask enterkmu@kookmin.ac.kr who has to fill it in.",
-      "uz": "Faqat o'rta kasb-hunar maktabi (kollej) bitirganlar uchun: maktab haqidagi shakl, 2026-yil 21-sentyabrdagi e'longa ilova qilingan. Uni kim to'ldirishini enterkmu@kookmin.ac.kr dan so'rang.",
+      "uz": "Faqat o'rta kasb-hunar maktabi (kollej) bitirganlar uchun: maktab haqidagi shakl, 2026-yil 21-sentabrdagi e'longa ilova qilingan. Uni kim to'ldirishini enterkmu@kookmin.ac.kr dan so'rang.",
       "ru": "Только для окончивших среднее профессиональное училище (колледж): бланк сведений об училище, приложен к объявлению от 21 сентября 2026 года. Кто должен его заполнить, спросите по адресу enterkmu@kookmin.ac.kr."
      },
      "source": "notice-ug",
@@ -1257,7 +1257,7 @@
    "method": "portal",
    "apply_url": "https://ipsi3.uwayapply.com/gradu1/iat_kookmin/?CHA=1&UM",
    "note": {
-    "en": "Electronics Engineering is taught mostly in English. The tuition for 2027 was still being decided in December 2026 and will stand on the bill in January.",
+    "en": "Electronics Engineering is taught mostly in English. The tuition for 2027 was still being decided in December 2026 and will be on the bill in January.",
     "uz": "Elektronika muhandisligi asosan ingliz tilida o'qitiladi. 2027-yil o'qish puli 2026-yil dekabrda hali belgilanmagan edi, u yanvarda to'lov varaqasida ko'rinadi.",
     "ru": "Электронную инженерию преподают в основном на английском. Плату на 2027 год в декабре 2026 года ещё утверждали, она будет указана в счёте в январе."
    },
@@ -1271,7 +1271,7 @@
      "result_on": "2027-01-27",
      "term": "2027-03",
      "note": {
-      "en": "An extra round, only in some departments: on 22 December their list was not out and the days could still change, so call +82-2-910-5838 before you send papers. It closes at 16:00 in Korea, 12:00 in Tashkent, and by then the originals must have arrived in Seoul too. Classes begin on 2 March 2027 (notice of 9 December 2026).",
+      "en": "An extra round, only in some departments: on 22 December their list was not out and the days could still change, so call +82-2-910-5838 before you send documents. It closes at 16:00 in Korea, 12:00 in Tashkent, and by then the originals must have arrived in Seoul too. Classes begin on 2 March 2027 (notice of 9 December 2026).",
       "uz": "Qo'shimcha bosqich, faqat ayrim kafedralarda: 22-dekabrda ularning ro'yxati hali chiqmagan, sanalar ham o'zgarishi mumkin edi, shuning uchun hujjat yuborishdan oldin +82-2-910-5838 ga qo'ng'iroq qiling. Koreya vaqti bilan 16:00 da, Toshkentda 12:00 da yopiladi, hujjatlarning asli ham shu vaqtgacha Seulga yetib borgan bo'lishi kerak. Darslar 2027-yil 2-martda boshlanadi (2026-yil 9-dekabrdagi e'lon).",
       "ru": "Дополнительный тур, только на некоторых кафедрах: на 22 декабря их список ещё не вышел, а даты могли измениться, поэтому до отправки документов позвоните +82-2-910-5838. Закрывается в 16:00 по Корее, в 12:00 по Ташкенту, к этому времени в Сеул должны прийти и оригиналы. Занятия начинаются 2 марта 2027 года (объявление от 9 декабря 2026 года)."
      },
@@ -1283,7 +1283,7 @@
      "said": false,
      "note": {
       "en": "For September 2026 applications were taken from 11 to 22 May and, in some departments, again from 6 to 16 July.",
-      "uz": "2026-yil sentyabr uchun arizalar 11–22-mayda, ayrim kafedralarda yana 6–16-iyulda qabul qilingan.",
+      "uz": "2026-yil sentabr uchun arizalar 11–22-mayda, ayrim kafedralarda yana 6–16-iyulda qabul qilingan.",
       "ru": "На сентябрь 2026 года заявки принимали с 11 по 22 мая, а на некоторых кафедрах ещё раз с 6 по 16 июля."
      },
      "source": "notices"
@@ -1330,7 +1330,7 @@
      "term": "2027-03",
      "note": {
       "en": "Shown only after you are admitted; the money has to stay in the account until at least September 2027.",
-      "uz": "Faqat qabul qilingandan keyin ko'rsatiladi; pul kamida 2027-yil sentyabrgacha hisobda turishi kerak.",
+      "uz": "Faqat qabul qilingandan keyin ko'rsatiladi; pul kamida 2027-yil sentabrgacha hisobda turishi kerak.",
       "ru": "Показывают только после зачисления; деньги должны лежать на счёте как минимум до сентября 2027 года."
      },
      "source": "notice-steps",
@@ -1342,7 +1342,7 @@
      "kind": "interview",
      "language": "ko",
      "note": {
-      "en": "Not every department tests the language, and the notice for March 2027 too asks for TOPIK only from those who have it. To graduate you need TOPIK 4 in the humanities and social sciences, TOPIK 3 in the other fields.",
+      "en": "Not every department tests the language, and the notice for March 2027 also asks for TOPIK only from those who have it. To graduate you need TOPIK 4 in the humanities and social sciences, TOPIK 3 in the other fields.",
       "uz": "Tilni hamma kafedra ham tekshirmaydi, 2027-yil mart uchun e'londa ham TOPIK faqat bor bo'lsa so'raladi. Bitirish uchun gumanitar va ijtimoiy fanlarda TOPIK 4, boshqa sohalarda TOPIK 3 kerak.",
       "ru": "Язык проверяют не на всех кафедрах, и в объявлении на март 2027 года TOPIK просят только у тех, у кого он есть. Чтобы окончить, нужен TOPIK 4 в гуманитарных и социальных науках и TOPIK 3 в остальных областях."
      },
@@ -1429,7 +1429,7 @@
      "original": "yes",
      "term": "2027-03",
      "note": {
-      "en": "Fill it in online, print it and send it with the other originals to room 202 of the Global Center; all papers are uploaded in colour as PDF too.",
+      "en": "Fill it in online, print it and send it with the other originals to room 202 of the Global Center; all documents are uploaded in colour as PDF too.",
       "uz": "Onlayn to'ldiring, chop eting va boshqa asl hujjatlar bilan Global Center binosining 202-xonasiga yuboring; hamma hujjat rangli PDF holida ham yuklanadi.",
       "ru": "Заполните онлайн, распечатайте и отправьте вместе с другими оригиналами в комнату 202 здания Global Center; все документы загружают ещё и в цветном PDF."
      },
@@ -1442,7 +1442,7 @@
      "term": "2027-03",
      "note": {
       "en": "A study plan on the university's form, which is attached to the notice of 14 October 2026.",
-      "uz": "Universitet shaklidagi o'quv reja, shakl 2026-yil 14-oktyabrdagi e'longa ilova qilingan.",
+      "uz": "Universitet shaklidagi o'quv reja, shakl 2026-yil 14-oktabrdagi e'longa ilova qilingan.",
       "ru": "План учёбы на бланке университета, бланк приложен к объявлению от 14 октября 2026 года."
      },
      "source": "notice-grad",
@@ -1500,7 +1500,7 @@
      "type": "parents_passport",
      "note": {
       "en": "Both sides of the ID cards of you and both parents; the leaflet also names copies of the parents' passports.",
-      "uz": "O'zingiz va ota-onangiz ID kartalarining ikkala tomoni; varaqada ota-ona pasporti nusxasi ham aytilgan.",
+      "uz": "O'zingiz va ota-onangiz ID-kartalarining ikkala tomoni; varaqada ota-ona pasporti nusxasi ham aytilgan.",
       "ru": "Обе стороны удостоверений личности, вашего и обоих родителей; в буклете названы и копии паспортов родителей."
      },
      "source": "grad-leaflet",
@@ -1514,8 +1514,8 @@
      ],
      "original": "yes",
      "note": {
-      "en": "A family relation certificate will do as well; the notice for March 2027 wants it on paper, not only as a scan. The leaflet asks for one \"valid within 1 year from the admission date\", so ask whether an old birth certificate is accepted; if the parents are divorced or married again, add the paper about it.",
-      "uz": "Oila tarkibi haqida ma'lumotnoma ham bo'ladi; 2027-yil mart uchun e'londa uning faqat skani emas, qog'ozdagi asli so'ralgan. Varaqada hujjat \"qabul sanasidan bir yil ichida amalda\" bo'lishi so'ralgan, shuning uchun eski guvohnoma o'tadimi, deb so'rang; ota-ona ajrashgan yoki qayta turmush qurgan bo'lsa, shu haqdagi hujjatni ham qo'shing.",
+      "en": "A family relation certificate will do as well; the notice for March 2027 wants it on paper, not only as a scan. The leaflet asks for one “valid within 1 year from the admission date”, so ask whether an old birth certificate is accepted; if the parents are divorced or married again, add the document about it.",
+      "uz": "Oila tarkibi haqida ma'lumotnoma ham bo'ladi; 2027-yil mart uchun e'londa uning faqat skani emas, qog'ozdagi asli so'ralgan. Varaqada hujjat «qabul sanasidan bir yil ichida amalda» bo'lishi so'ralgan, shuning uchun eski guvohnoma o'tadimi, deb so'rang; ota-ona ajrashgan yoki qayta turmush qurgan bo'lsa, shu haqdagi hujjatni ham qo'shing.",
       "ru": "Подойдёт и справка о составе семьи; по объявлению на март 2027 года её нужно прислать на бумаге, а не только в скане. В буклете просят документ, «действительный в пределах 1 года от даты поступления», поэтому спросите, примут ли старое свидетельство; если родители в разводе или в новом браке, добавьте документ об этом."
      },
      "source": "grad-leaflet",
@@ -1538,7 +1538,7 @@
      "required": false,
      "note": {
       "en": "From a professor, in English or Korean: in any form, or on the form attached to the notice of 14 October 2026.",
-      "uz": "Professordan, ingliz yoki koreys tilida: erkin shaklda yoki 2026-yil 14-oktyabrdagi e'longa ilova qilingan shaklda.",
+      "uz": "Professordan, ingliz yoki koreys tilida: erkin shaklda yoki 2026-yil 14-oktabrdagi e'longa ilova qilingan shaklda.",
       "ru": "От профессора, на английском или корейском: в свободной форме или на бланке, приложенном к объявлению от 14 октября 2026 года."
      },
      "source": "grad-leaflet",
@@ -1574,8 +1574,8 @@
      "term": "2027-03",
      "note": {
       "en": "At least 20 million won, issued not more than two weeks before you get the certificate of admission.",
-      "uz": "Kamida 20 million von, qabul haqidagi sertifikat olinishidan ko'pi bilan ikki hafta oldin berilgan.",
-      "ru": "Не меньше 20 миллионов вон, выдана не раньше чем за две недели до получения сертификата о зачислении."
+      "uz": "Kamida 20 million von, qabul guvohnomasi olinishidan ko'pi bilan ikki hafta oldin berilgan.",
+      "ru": "Не меньше 20 миллионов вон, выдана не раньше чем за две недели до получения свидетельства о приёме."
      },
      "source": "notice-steps",
      "quote": "■ Bank Balance Certificate Requirements: … Minimum Balance: KRW 20,000,000 or more. … Issuance Date: The certificate must be issued within two weeks prior to the date of CoA receipt."
@@ -1667,7 +1667,7 @@
    "method": "portal",
    "apply_url": "https://ipsi3.uwayapply.com/gradu1/iat_kookmin/?CHA=1&UM",
    "note": {
-    "en": "Global Management is taught in Chinese, Electronics Engineering mostly in English. The tuition for 2027 was still being decided in December 2026 and will stand on the bill in January.",
+    "en": "Global Management is taught in Chinese, Electronics Engineering mostly in English. The tuition for 2027 was still being decided in December 2026 and will be on the bill in January.",
     "uz": "Global Management xitoy tilida, elektronika muhandisligi asosan ingliz tilida o'qitiladi. 2027-yil o'qish puli 2026-yil dekabrda hali belgilanmagan edi, u yanvarda to'lov varaqasida ko'rinadi.",
     "ru": "Global Management преподают на китайском, электронную инженерию в основном на английском. Плату на 2027 год в декабре 2026 года ещё утверждали, она будет указана в счёте в январе."
    },
@@ -1681,7 +1681,7 @@
      "result_on": "2027-01-27",
      "term": "2027-03",
      "note": {
-      "en": "An extra round, only in some departments: on 22 December their list was not out and the days could still change, so call +82-2-910-5838 before you send papers. It closes at 16:00 in Korea, 12:00 in Tashkent, and by then the originals must have arrived in Seoul too. Classes begin on 2 March 2027 (notice of 9 December 2026).",
+      "en": "An extra round, only in some departments: on 22 December their list was not out and the days could still change, so call +82-2-910-5838 before you send documents. It closes at 16:00 in Korea, 12:00 in Tashkent, and by then the originals must have arrived in Seoul too. Classes begin on 2 March 2027 (notice of 9 December 2026).",
       "uz": "Qo'shimcha bosqich, faqat ayrim kafedralarda: 22-dekabrda ularning ro'yxati hali chiqmagan, sanalar ham o'zgarishi mumkin edi, shuning uchun hujjat yuborishdan oldin +82-2-910-5838 ga qo'ng'iroq qiling. Koreya vaqti bilan 16:00 da, Toshkentda 12:00 da yopiladi, hujjatlarning asli ham shu vaqtgacha Seulga yetib borgan bo'lishi kerak. Darslar 2027-yil 2-martda boshlanadi (2026-yil 9-dekabrdagi e'lon).",
       "ru": "Дополнительный тур, только на некоторых кафедрах: на 22 декабря их список ещё не вышел, а даты могли измениться, поэтому до отправки документов позвоните +82-2-910-5838. Закрывается в 16:00 по Корее, в 12:00 по Ташкенту, к этому времени в Сеул должны прийти и оригиналы. Занятия начинаются 2 марта 2027 года (объявление от 9 декабря 2026 года)."
      },
@@ -1693,7 +1693,7 @@
      "said": false,
      "note": {
       "en": "For September 2026 applications were taken from 11 to 22 May and, in some departments, again from 6 to 16 July.",
-      "uz": "2026-yil sentyabr uchun arizalar 11–22-mayda, ayrim kafedralarda yana 6–16-iyulda qabul qilingan.",
+      "uz": "2026-yil sentabr uchun arizalar 11–22-mayda, ayrim kafedralarda yana 6–16-iyulda qabul qilingan.",
       "ru": "На сентябрь 2026 года заявки принимали с 11 по 22 мая, а на некоторых кафедрах ещё раз с 6 по 16 июля."
      },
      "source": "notices"
@@ -1745,7 +1745,7 @@
      "term": "2027-03",
      "note": {
       "en": "Shown only after you are admitted; the money has to stay in the account until at least September 2027.",
-      "uz": "Faqat qabul qilingandan keyin ko'rsatiladi; pul kamida 2027-yil sentyabrgacha hisobda turishi kerak.",
+      "uz": "Faqat qabul qilingandan keyin ko'rsatiladi; pul kamida 2027-yil sentabrgacha hisobda turishi kerak.",
       "ru": "Показывают только после зачисления; деньги должны лежать на счёте как минимум до сентября 2027 года."
      },
      "source": "notice-steps",
@@ -1757,7 +1757,7 @@
      "kind": "interview",
      "language": "ko",
      "note": {
-      "en": "Not every department tests the language, and the notice for March 2027 too asks for TOPIK only from those who have it. To graduate you need TOPIK 4 in the humanities and social sciences, TOPIK 3 in the other fields.",
+      "en": "Not every department tests the language, and the notice for March 2027 also asks for TOPIK only from those who have it. To graduate you need TOPIK 4 in the humanities and social sciences, TOPIK 3 in the other fields.",
       "uz": "Tilni hamma kafedra ham tekshirmaydi, 2027-yil mart uchun e'londa ham TOPIK faqat bor bo'lsa so'raladi. Bitirish uchun gumanitar va ijtimoiy fanlarda TOPIK 4, boshqa sohalarda TOPIK 3 kerak.",
       "ru": "Язык проверяют не на всех кафедрах, и в объявлении на март 2027 года TOPIK просят только у тех, у кого он есть. Чтобы окончить, нужен TOPIK 4 в гуманитарных и социальных науках и TOPIK 3 в остальных областях."
      },
@@ -1844,7 +1844,7 @@
      "original": "yes",
      "term": "2027-03",
      "note": {
-      "en": "Fill it in online, print it and send it with the other originals to room 202 of the Global Center; all papers are uploaded in colour as PDF too.",
+      "en": "Fill it in online, print it and send it with the other originals to room 202 of the Global Center; all documents are uploaded in colour as PDF too.",
       "uz": "Onlayn to'ldiring, chop eting va boshqa asl hujjatlar bilan Global Center binosining 202-xonasiga yuboring; hamma hujjat rangli PDF holida ham yuklanadi.",
       "ru": "Заполните онлайн, распечатайте и отправьте вместе с другими оригиналами в комнату 202 здания Global Center; все документы загружают ещё и в цветном PDF."
      },
@@ -1857,7 +1857,7 @@
      "term": "2027-03",
      "note": {
       "en": "A study plan on the university's form, which is attached to the notice of 14 October 2026.",
-      "uz": "Universitet shaklidagi o'quv reja, shakl 2026-yil 14-oktyabrdagi e'longa ilova qilingan.",
+      "uz": "Universitet shaklidagi o'quv reja, shakl 2026-yil 14-oktabrdagi e'longa ilova qilingan.",
       "ru": "План учёбы на бланке университета, бланк приложен к объявлению от 14 октября 2026 года."
      },
      "source": "notice-grad",
@@ -1915,7 +1915,7 @@
      "type": "parents_passport",
      "note": {
       "en": "Both sides of the ID cards of you and both parents; the leaflet also names copies of the parents' passports.",
-      "uz": "O'zingiz va ota-onangiz ID kartalarining ikkala tomoni; varaqada ota-ona pasporti nusxasi ham aytilgan.",
+      "uz": "O'zingiz va ota-onangiz ID-kartalarining ikkala tomoni; varaqada ota-ona pasporti nusxasi ham aytilgan.",
       "ru": "Обе стороны удостоверений личности, вашего и обоих родителей; в буклете названы и копии паспортов родителей."
      },
      "source": "grad-leaflet",
@@ -1929,8 +1929,8 @@
      ],
      "original": "yes",
      "note": {
-      "en": "A family relation certificate will do as well; the notice for March 2027 wants it on paper, not only as a scan. The leaflet asks for one \"valid within 1 year from the admission date\", so ask whether an old birth certificate is accepted; if the parents are divorced or married again, add the paper about it.",
-      "uz": "Oila tarkibi haqida ma'lumotnoma ham bo'ladi; 2027-yil mart uchun e'londa uning faqat skani emas, qog'ozdagi asli so'ralgan. Varaqada hujjat \"qabul sanasidan bir yil ichida amalda\" bo'lishi so'ralgan, shuning uchun eski guvohnoma o'tadimi, deb so'rang; ota-ona ajrashgan yoki qayta turmush qurgan bo'lsa, shu haqdagi hujjatni ham qo'shing.",
+      "en": "A family relation certificate will do as well; the notice for March 2027 wants it on paper, not only as a scan. The leaflet asks for one “valid within 1 year from the admission date”, so ask whether an old birth certificate is accepted; if the parents are divorced or married again, add the document about it.",
+      "uz": "Oila tarkibi haqida ma'lumotnoma ham bo'ladi; 2027-yil mart uchun e'londa uning faqat skani emas, qog'ozdagi asli so'ralgan. Varaqada hujjat «qabul sanasidan bir yil ichida amalda» bo'lishi so'ralgan, shuning uchun eski guvohnoma o'tadimi, deb so'rang; ota-ona ajrashgan yoki qayta turmush qurgan bo'lsa, shu haqdagi hujjatni ham qo'shing.",
       "ru": "Подойдёт и справка о составе семьи; по объявлению на март 2027 года её нужно прислать на бумаге, а не только в скане. В буклете просят документ, «действительный в пределах 1 года от даты поступления», поэтому спросите, примут ли старое свидетельство; если родители в разводе или в новом браке, добавьте документ об этом."
      },
      "source": "grad-leaflet",
@@ -1953,7 +1953,7 @@
      "required": false,
      "note": {
       "en": "From a professor, in English or Korean: in any form, or on the form attached to the notice of 14 October 2026.",
-      "uz": "Professordan, ingliz yoki koreys tilida: erkin shaklda yoki 2026-yil 14-oktyabrdagi e'longa ilova qilingan shaklda.",
+      "uz": "Professordan, ingliz yoki koreys tilida: erkin shaklda yoki 2026-yil 14-oktabrdagi e'longa ilova qilingan shaklda.",
       "ru": "От профессора, на английском или корейском: в свободной форме или на бланке, приложенном к объявлению от 14 октября 2026 года."
      },
      "source": "grad-leaflet",
@@ -1989,8 +1989,8 @@
      "term": "2027-03",
      "note": {
       "en": "At least 20 million won, issued not more than two weeks before you get the certificate of admission.",
-      "uz": "Kamida 20 million von, qabul haqidagi sertifikat olinishidan ko'pi bilan ikki hafta oldin berilgan.",
-      "ru": "Не меньше 20 миллионов вон, выдана не раньше чем за две недели до получения сертификата о зачислении."
+      "uz": "Kamida 20 million von, qabul guvohnomasi olinishidan ko'pi bilan ikki hafta oldin berilgan.",
+      "ru": "Не меньше 20 миллионов вон, выдана не раньше чем за две недели до получения свидетельства о приёме."
      },
      "source": "notice-steps",
      "quote": "■ Bank Balance Certificate Requirements: … Minimum Balance: KRW 20,000,000 or more. … Issuance Date: The certificate must be issued within two weeks prior to the date of CoA receipt."

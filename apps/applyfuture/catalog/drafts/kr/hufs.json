@@ -94,7 +94,7 @@
         "languages"
       ],
       "note": {
-        "en": "The admission pages of the university name neither days nor papers for this course; they point to the centre's own site, www.korean.ac.kr. Look there before you plan.",
+        "en": "The admission pages of the university name neither days nor documents for this course; they point to the centre's own site, www.korean.ac.kr. Look there before you plan.",
         "uz": "Universitetning qabul sahifalarida bu kursning kunlari ham, hujjatlari ham yozilmagan; ular markazning o'z saytiga, www.korean.ac.kr ga yo'naltiradi. Reja tuzishdan oldin o'sha yerga qarang.",
         "ru": "На страницах приёма вуза нет ни дней, ни документов для этого курса; они отсылают к собственному сайту центра, www.korean.ac.kr. Посмотрите там, прежде чем планировать."
       },
@@ -410,7 +410,7 @@
           "term": "2027-03",
           "note": {
             "en": "The first semester. Seoul majors except AI, Songdo open majors, and languages, humanities and business on the Global Campus 4,496,000; natural sciences and Climate Changes 5,129,000; Ingenium College 5,339,000; digital contents, tourism and sport 5,360,000; engineering, AI and Global Biosciences & Business 5,592,000. A student fee of 21,000 comes on top; prices of autumn 2026.",
-            "uz": "Birinchi semestr. AI dan boshqa Seul yo'nalishlari, Songdodagi ochiq yo'nalishlar, Global kampusdagi tillar, gumanitar fanlar va biznes 4 496 000; tabiiy fanlar va iqlim o'zgarishi (Climate Changes) 5 129 000; Ingenium fakulteti 5 339 000; raqamli kontent, turizm va sport 5 360 000; muhandislik, AI va Global Biosciences & Business 5 592 000. Ustiga 21 000 talabalar badali qo'shiladi; 2026-yil kuzgi narxlar.",
+            "uz": "Birinchi semestr. AI'dan boshqa Seul yo'nalishlari, Songdodagi ochiq yo'nalishlar, Global kampusdagi tillar, gumanitar fanlar va biznes 4 496 000; tabiiy fanlar va iqlim o'zgarishi (Climate Changes) 5 129 000; Ingenium fakulteti 5 339 000; raqamli kontent, turizm va sport 5 360 000; muhandislik, AI va Global Biosciences & Business 5 592 000. Ustiga 21 000 talabalar badali qo'shiladi; 2026-yil kuzgi narxlar.",
             "ru": "Первый семестр. Направления в Сеуле кроме AI, открытые направления в Сондо, языки, гуманитарные науки и бизнес на кампусе Global – 4 496 000; естественные науки и изменение климата (Climate Changes) 5 129 000; факультет Ingenium 5 339 000; цифровой контент, туризм и спорт 5 360 000; инженерия, AI и Global Biosciences & Business 5 592 000. Плюс студенческий взнос 21 000; цены осени 2026 года."
           },
           "source": "ug",
@@ -598,7 +598,7 @@
         },
         {
           "name": {
-            "en": "Later, for good grades: KRW 700,000 to 1,000,000",
+            "en": "Later, for good marks: KRW 700,000 to 1,000,000",
             "uz": "Keyinroq, yaxshi baholar uchun: 700 000 – 1 000 000 von",
             "ru": "Потом, за хорошие оценки: от 700 000 до 1 000 000 вон"
           },
@@ -618,7 +618,7 @@
           "original": "yes",
           "term": "2027-03",
           "note": {
-            "en": "Fill it in on Uway Apply, print it and send it with the papers. They must have arrived by the closing day, the postmark does not count: OIAM, #102 Minerva Complex, Hankuk University of Foreign Studies, 107 Imun-ro, Dongdaemun-gu, Seoul 02450.",
+            "en": "Fill it in on Uway Apply, print it and send it with the documents. They must have arrived by the closing day, the postmark does not count: OIAM, #102 Minerva Complex, Hankuk University of Foreign Studies, 107 Imun-ro, Dongdaemun-gu, Seoul 02450.",
             "uz": "Uway Applyda to'ldirib, chop eting va hujjatlar bilan birga yuboring. Hujjatlar oxirgi kungacha yetib borishi kerak, pochta muhri sanasi hisobga olinmaydi: OIAM, #102 Minerva Complex, Hankuk University of Foreign Studies, 107 Imun-ro, Dongdaemun-gu, Seoul 02450.",
             "ru": "Заполните на Uway Apply, распечатайте и отправьте с документами. Они должны прийти до последнего дня, дата на штемпеле не считается: OIAM, #102 Minerva Complex, Hankuk University of Foreign Studies, 107 Imun-ro, Dongdaemun-gu, Seoul 02450."
           },
@@ -647,7 +647,7 @@
           "original": "yes",
           "term": "2027-03",
           "note": {
-            "en": "Scans go into the online form first, then the originals by registered mail or in person. No paper may be older than a year; an apostille that is late may follow after the results.",
+            "en": "Scans go into the online form first, then the originals by registered mail or in person. No document may be older than a year; an apostille that is late may follow after the results.",
             "uz": "Avval skanlar onlayn arizaga yuklanadi, keyin asl nusxalar buyurtma xat bilan yoki shaxsan topshiriladi. Hujjat bir yildan eski bo'lmasin; kechikkan apostilni natijalardan keyin ham yuborsa bo'ladi.",
             "ru": "Сначала сканы в онлайн-заявку, потом оригиналы заказным письмом или лично. Документ не старше года; если апостиль опаздывает, его можно дослать после результатов."
           },
@@ -690,7 +690,7 @@
           "source": "ug",
           "quote": "- Submit a copy of a valid passport. … If the name on any documents is different from the legal name on your passport, the applicant must submit an additional legal document verifying that he or she is the same person",
           "note": {
-            "en": "If your name is written differently in other papers, add an official paper which says that it is the same person.",
+            "en": "If your name is written differently in other documents, add an official document which says that it is the same person.",
             "uz": "Boshqa hujjatlarda ismingiz boshqacha yozilgan bo'lsa, bu bir odam ekanini tasdiqlaydigan rasmiy hujjatni ham qo'shing.",
             "ru": "Если в других документах имя написано иначе, приложите официальную бумагу о том, что это один и тот же человек."
           }
@@ -711,7 +711,7 @@
           "type": "parents_passport",
           "term": "2027-03",
           "note": {
-            "en": "Of both parents; another official paper that shows their citizenship is accepted too.",
+            "en": "Of both parents; another official document that shows their citizenship is accepted too.",
             "uz": "Ikkala ota-onaniki; fuqaroligini ko'rsatadigan boshqa rasmiy hujjat ham o'tadi.",
             "ru": "Обоих родителей; подойдёт и другой официальный документ, где указано их гражданство."
           },
@@ -727,7 +727,7 @@
           "original": "yes",
           "term": "2027-03",
           "note": {
-            "en": "Any official paper that shows who your parents are. If they are divorced or one of them has died, add the paper about that.",
+            "en": "Any official document that shows who your parents are. If they are divorced or one of them has died, add the document about that.",
             "uz": "Ota-onangiz kimligini ko'rsatadigan istalgan rasmiy hujjat. Ular ajrashgan yoki biri vafot etgan bo'lsa, shu haqdagi hujjatni ham qo'shing.",
             "ru": "Любой официальный документ, из которого видно, кто ваши родители. Если они в разводе или один из них умер, приложите документ об этом."
           },
@@ -751,7 +751,7 @@
           "original": "yes",
           "term": "2027-03",
           "note": {
-            "en": "A form on Uway Apply: you allow the university to check your school papers.",
+            "en": "A form on Uway Apply: you allow the university to check your school documents.",
             "uz": "Uway Applydagi shakl: maktab hujjatlaringizni tekshirishga rozilik.",
             "ru": "Форма на Uway Apply: согласие на проверку ваших школьных документов."
           },
@@ -1121,7 +1121,7 @@
         },
         {
           "name": {
-            "en": "Later, for good grades: KRW 700,000 to 1,000,000",
+            "en": "Later, for good marks: KRW 700,000 to 1,000,000",
             "uz": "Keyinroq, yaxshi baholar uchun: 700 000 – 1 000 000 von",
             "ru": "Потом, за хорошие оценки: от 700 000 до 1 000 000 вон"
           },
@@ -1141,7 +1141,7 @@
           "original": "yes",
           "term": "2027-03",
           "note": {
-            "en": "Fill it in on Uway Apply, print it and send it with the papers. They must have arrived by the closing day, the postmark does not count: OIAM, #102 Minerva Complex, Hankuk University of Foreign Studies, 107 Imun-ro, Dongdaemun-gu, Seoul 02450.",
+            "en": "Fill it in on Uway Apply, print it and send it with the documents. They must have arrived by the closing day, the postmark does not count: OIAM, #102 Minerva Complex, Hankuk University of Foreign Studies, 107 Imun-ro, Dongdaemun-gu, Seoul 02450.",
             "uz": "Uway Applyda to'ldirib, chop eting va hujjatlar bilan birga yuboring. Hujjatlar oxirgi kungacha yetib borishi kerak, pochta muhri sanasi hisobga olinmaydi: OIAM, #102 Minerva Complex, Hankuk University of Foreign Studies, 107 Imun-ro, Dongdaemun-gu, Seoul 02450.",
             "ru": "Заполните на Uway Apply, распечатайте и отправьте с документами. Они должны прийти до последнего дня, дата на штемпеле не считается: OIAM, #102 Minerva Complex, Hankuk University of Foreign Studies, 107 Imun-ro, Dongdaemun-gu, Seoul 02450."
           },
@@ -1170,7 +1170,7 @@
           "original": "yes",
           "term": "2027-03",
           "note": {
-            "en": "Scans go into the online form first, then the originals by registered mail or in person. No paper may be older than a year; an apostille that is late may follow after the results.",
+            "en": "Scans go into the online form first, then the originals by registered mail or in person. No document may be older than a year; an apostille that is late may follow after the results.",
             "uz": "Avval skanlar onlayn arizaga yuklanadi, keyin asl nusxalar buyurtma xat bilan yoki shaxsan topshiriladi. Hujjat bir yildan eski bo'lmasin; kechikkan apostilni natijalardan keyin ham yuborsa bo'ladi.",
             "ru": "Сначала сканы в онлайн-заявку, потом оригиналы заказным письмом или лично. Документ не старше года; если апостиль опаздывает, его можно дослать после результатов."
           },
@@ -1213,7 +1213,7 @@
           "source": "ug",
           "quote": "- Submit a copy of a valid passport. … If the name on any documents is different from the legal name on your passport, the applicant must submit an additional legal document verifying that he or she is the same person",
           "note": {
-            "en": "If your name is written differently in other papers, add an official paper which says that it is the same person.",
+            "en": "If your name is written differently in other documents, add an official document which says that it is the same person.",
             "uz": "Boshqa hujjatlarda ismingiz boshqacha yozilgan bo'lsa, bu bir odam ekanini tasdiqlaydigan rasmiy hujjatni ham qo'shing.",
             "ru": "Если в других документах имя написано иначе, приложите официальную бумагу о том, что это один и тот же человек."
           }
@@ -1234,7 +1234,7 @@
           "type": "parents_passport",
           "term": "2027-03",
           "note": {
-            "en": "Of both parents; another official paper that shows their citizenship is accepted too.",
+            "en": "Of both parents; another official document that shows their citizenship is accepted too.",
             "uz": "Ikkala ota-onaniki; fuqaroligini ko'rsatadigan boshqa rasmiy hujjat ham o'tadi.",
             "ru": "Обоих родителей; подойдёт и другой официальный документ, где указано их гражданство."
           },
@@ -1250,7 +1250,7 @@
           "original": "yes",
           "term": "2027-03",
           "note": {
-            "en": "Any official paper that shows who your parents are. If they are divorced or one of them has died, add the paper about that.",
+            "en": "Any official document that shows who your parents are. If they are divorced or one of them has died, add the document about that.",
             "uz": "Ota-onangiz kimligini ko'rsatadigan istalgan rasmiy hujjat. Ular ajrashgan yoki biri vafot etgan bo'lsa, shu haqdagi hujjatni ham qo'shing.",
             "ru": "Любой официальный документ, из которого видно, кто ваши родители. Если они в разводе или один из них умер, приложите документ об этом."
           },
@@ -1274,7 +1274,7 @@
           "original": "yes",
           "term": "2027-03",
           "note": {
-            "en": "A form on Uway Apply: you allow the university to check your school papers.",
+            "en": "A form on Uway Apply: you allow the university to check your school documents.",
             "uz": "Uway Applydagi shakl: maktab hujjatlaringizni tekshirishga rozilik.",
             "ru": "Форма на Uway Apply: согласие на проверку ваших школьных документов."
           },
@@ -1369,7 +1369,7 @@
           "opens": "2026-12-14",
           "closes": "2026-12-28",
           "note": {
-            "en": "An extra third round, open until 14:00 Korean time (10:00 in Tashkent). By the guide the papers must be in by then as well, by post or in person; ask first which majors still have places: +82-2-2173-2938.",
+            "en": "An extra third round, open until 14:00 Korean time (10:00 in Tashkent). By the guide the documents must be in by then as well, by post or in person; ask first which majors still have places: +82-2-2173-2938.",
             "uz": "Qo'shimcha uchinchi qabul, Koreya vaqti bilan soat 14:00 gacha (Toshkentda 10:00). Qo'llanmaga ko'ra hujjatlar ham shu vaqtgacha pochta orqali yoki shaxsan topshirilishi kerak; avval qaysi yo'nalishlarda joy borligini so'rang: +82-2-2173-2938.",
             "ru": "Дополнительный третий приём, до 14:00 по корейскому времени (10:00 в Ташкенте). По руководству к этому сроку нужны и сами документы, почтой или лично; сначала спросите, на каких направлениях ещё есть места: +82-2-2173-2938."
           },
@@ -1401,7 +1401,7 @@
           "parents": true,
           "term": "2027-03",
           "note": {
-            "en": "Nobody with two citizenships can apply. Whoever has changed citizenship must have done so before applications opened.",
+            "en": "Nobody with two citizenships can apply. If you have changed citizenship, you must have done so before applications opened.",
             "uz": "Ikki fuqaroligi borlar topshira olmaydi. Fuqaroligini o'zgartirganlar buni ariza qabuli boshlanishidan oldin qilgan bo'lishi kerak.",
             "ru": "Людям с двумя гражданствами подать заявку нельзя. Кто сменил гражданство, должен был сделать это до начала приёма заявок."
           },
@@ -1577,7 +1577,7 @@
           "original": "yes",
           "term": "2027-03",
           "note": {
-            "en": "Filled in online, printed and sent with the papers to: International Admissions and Management Team, #102 Minerva Complex, Hankuk University of Foreign Studies, 107 Imun-ro, Dongdaemun-gu, Seoul 02450.",
+            "en": "Filled in online, printed and sent with the documents to: International Admissions and Management Team, #102 Minerva Complex, Hankuk University of Foreign Studies, 107 Imun-ro, Dongdaemun-gu, Seoul 02450.",
             "uz": "Onlayn to'ldiriladi, chop etiladi va hujjatlar bilan shu manzilga yuboriladi: International Admissions and Management Team, #102 Minerva Complex, Hankuk University of Foreign Studies, 107 Imun-ro, Dongdaemun-gu, Seoul 02450.",
             "ru": "Заполняется онлайн, распечатывается и отправляется с документами по адресу: International Admissions and Management Team, #102 Minerva Complex, Hankuk University of Foreign Studies, 107 Imun-ro, Dongdaemun-gu, Seoul 02450."
           },
@@ -1606,7 +1606,7 @@
           "original": "yes",
           "term": "2027-03",
           "note": {
-            "en": "The certificate of graduation and, if it is a separate paper, the diploma (degree certificate); not older than two years, and not given back. A late apostille may follow after the results; a translation certified by a notary in Korea is not accepted.",
+            "en": "The certificate of graduation and, if it is a separate document, the diploma (degree certificate); not older than two years, and not given back. A late apostille may follow after the results; a translation certified by a notary in Korea is not accepted.",
             "uz": "Bitirganlik haqidagi ma'lumotnoma va, alohida hujjat bo'lsa, diplom (degree certificate); ikki yildan eski bo'lmasin, qaytarilmaydi. Kechikkan apostilni natijalardan keyin ham yuborsa bo'ladi; Koreyadagi notarius tasdiqlagan tarjima qabul qilinmaydi.",
             "ru": "Справка об окончании вуза и, если это отдельный документ, диплом (degree certificate); не старше двух лет, не возвращают. Опоздавший апостиль можно дослать после результатов; перевод, заверенный нотариусом в Корее, не принимают."
           },
@@ -1623,7 +1623,7 @@
           "original": "yes",
           "term": "2027-03",
           "note": {
-            "en": "For all semesters; if you changed university, also the papers of the earlier one. If the grading scale is not shown, a paper about it may be asked for.",
+            "en": "For all semesters; if you changed university, also the documents of the earlier one. If the grading scale is not shown, a document about it may be asked for.",
             "uz": "Barcha semestrlar bo'yicha; universitetni almashtirgan bo'lsangiz, oldingisining hujjatlari ham. Baholash shkalasi ko'rsatilmagan bo'lsa, u haqda ma'lumotnoma so'ralishi mumkin.",
             "ru": "За все семестры; если вы переводились, то и документы прежнего вуза. Если шкала оценок не указана, могут попросить справку о ней."
           },
@@ -1677,7 +1677,7 @@
           "type": "parents_passport",
           "term": "2027-03",
           "note": {
-            "en": "Of both parents; an ID card or another state paper is accepted too. A certificate about their citizenship must not be older than a year.",
+            "en": "Of both parents; an ID card or another state document is accepted too. A certificate about their citizenship must not be older than a year.",
             "uz": "Ikkala ota-onaniki; ID-karta yoki boshqa davlat hujjati ham o'tadi. Fuqaroligi haqidagi ma'lumotnoma bir yildan eski bo'lmasin.",
             "ru": "Обоих родителей; подойдёт и ID-карта или другой государственный документ. Справка об их гражданстве – не старше года."
           },
@@ -1693,7 +1693,7 @@
           "original": "yes",
           "term": "2027-03",
           "note": {
-            "en": "Not older than a year. If your parents are divorced or one of them has died, add the state paper about that.",
+            "en": "Not older than a year. If your parents are divorced or one of them has died, add the state document about that.",
             "uz": "Bir yildan eski bo'lmasin. Ota-onangiz ajrashgan yoki biri vafot etgan bo'lsa, shu haqdagi davlat hujjatini ham qo'shing.",
             "ru": "Не старше года. Если родители в разводе или один из них умер, приложите государственный документ об этом."
           },
@@ -1762,7 +1762,7 @@
           "opens": "2026-12-14",
           "closes": "2026-12-28",
           "note": {
-            "en": "An extra third round, open until 14:00 Korean time (10:00 in Tashkent). By the guide the papers must be in by then as well, by post or in person; ask first which majors still have places: +82-2-2173-2938.",
+            "en": "An extra third round, open until 14:00 Korean time (10:00 in Tashkent). By the guide the documents must be in by then as well, by post or in person; ask first which majors still have places: +82-2-2173-2938.",
             "uz": "Qo'shimcha uchinchi qabul, Koreya vaqti bilan soat 14:00 gacha (Toshkentda 10:00). Qo'llanmaga ko'ra hujjatlar ham shu vaqtgacha pochta orqali yoki shaxsan topshirilishi kerak; avval qaysi yo'nalishlarda joy borligini so'rang: +82-2-2173-2938.",
             "ru": "Дополнительный третий приём, до 14:00 по корейскому времени (10:00 в Ташкенте). По руководству к этому сроку нужны и сами документы, почтой или лично; сначала спросите, на каких направлениях ещё есть места: +82-2-2173-2938."
           },
@@ -1794,7 +1794,7 @@
           "parents": true,
           "term": "2027-03",
           "note": {
-            "en": "Nobody with two citizenships can apply. Whoever has changed citizenship must have done so before applications opened.",
+            "en": "Nobody with two citizenships can apply. If you have changed citizenship, you must have done so before applications opened.",
             "uz": "Ikki fuqaroligi borlar topshira olmaydi. Fuqaroligini o'zgartirganlar buni ariza qabuli boshlanishidan oldin qilgan bo'lishi kerak.",
             "ru": "Людям с двумя гражданствами подать заявку нельзя. Кто сменил гражданство, должен был сделать это до начала приёма заявок."
           },
@@ -1978,7 +1978,7 @@
           "original": "yes",
           "term": "2027-03",
           "note": {
-            "en": "Filled in online, printed and sent with the papers to: International Admissions and Management Team, #102 Minerva Complex, Hankuk University of Foreign Studies, 107 Imun-ro, Dongdaemun-gu, Seoul 02450.",
+            "en": "Filled in online, printed and sent with the documents to: International Admissions and Management Team, #102 Minerva Complex, Hankuk University of Foreign Studies, 107 Imun-ro, Dongdaemun-gu, Seoul 02450.",
             "uz": "Onlayn to'ldiriladi, chop etiladi va hujjatlar bilan shu manzilga yuboriladi: International Admissions and Management Team, #102 Minerva Complex, Hankuk University of Foreign Studies, 107 Imun-ro, Dongdaemun-gu, Seoul 02450.",
             "ru": "Заполняется онлайн, распечатывается и отправляется с документами по адресу: International Admissions and Management Team, #102 Minerva Complex, Hankuk University of Foreign Studies, 107 Imun-ro, Dongdaemun-gu, Seoul 02450."
           },
@@ -2007,7 +2007,7 @@
           "original": "yes",
           "term": "2027-03",
           "note": {
-            "en": "The certificate of graduation and, if it is a separate paper, the diploma (degree certificate); not older than two years, and not given back. A late apostille may follow after the results; a translation certified by a notary in Korea is not accepted.",
+            "en": "The certificate of graduation and, if it is a separate document, the diploma (degree certificate); not older than two years, and not given back. A late apostille may follow after the results; a translation certified by a notary in Korea is not accepted.",
             "uz": "Bitirganlik haqidagi ma'lumotnoma va, alohida hujjat bo'lsa, diplom (degree certificate); ikki yildan eski bo'lmasin, qaytarilmaydi. Kechikkan apostilni natijalardan keyin ham yuborsa bo'ladi; Koreyadagi notarius tasdiqlagan tarjima qabul qilinmaydi.",
             "ru": "Справка об окончании вуза и, если это отдельный документ, диплом (degree certificate); не старше двух лет, не возвращают. Опоздавший апостиль можно дослать после результатов; перевод, заверенный нотариусом в Корее, не принимают."
           },
@@ -2024,7 +2024,7 @@
           "original": "yes",
           "term": "2027-03",
           "note": {
-            "en": "For all semesters; if you changed university, also the papers of the earlier one. If the grading scale is not shown, a paper about it may be asked for.",
+            "en": "For all semesters; if you changed university, also the documents of the earlier one. If the grading scale is not shown, a document about it may be asked for.",
             "uz": "Barcha semestrlar bo'yicha; universitetni almashtirgan bo'lsangiz, oldingisining hujjatlari ham. Baholash shkalasi ko'rsatilmagan bo'lsa, u haqda ma'lumotnoma so'ralishi mumkin.",
             "ru": "За все семестры; если вы переводились, то и документы прежнего вуза. Если шкала оценок не указана, могут попросить справку о ней."
           },
@@ -2078,7 +2078,7 @@
           "type": "parents_passport",
           "term": "2027-03",
           "note": {
-            "en": "Of both parents; an ID card or another state paper is accepted too. A certificate about their citizenship must not be older than a year.",
+            "en": "Of both parents; an ID card or another state document is accepted too. A certificate about their citizenship must not be older than a year.",
             "uz": "Ikkala ota-onaniki; ID-karta yoki boshqa davlat hujjati ham o'tadi. Fuqaroligi haqidagi ma'lumotnoma bir yildan eski bo'lmasin.",
             "ru": "Обоих родителей; подойдёт и ID-карта или другой государственный документ. Справка об их гражданстве – не старше года."
           },
@@ -2094,7 +2094,7 @@
           "original": "yes",
           "term": "2027-03",
           "note": {
-            "en": "Not older than a year. If your parents are divorced or one of them has died, add the state paper about that.",
+            "en": "Not older than a year. If your parents are divorced or one of them has died, add the state document about that.",
             "uz": "Bir yildan eski bo'lmasin. Ota-onangiz ajrashgan yoki biri vafot etgan bo'lsa, shu haqdagi davlat hujjatini ham qo'shing.",
             "ru": "Не старше года. Если родители в разводе или один из них умер, приложите государственный документ об этом."
           },

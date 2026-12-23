@@ -424,7 +424,7 @@ function rest(program: Program, country: Country, i: Intake | null, p: Profile, 
           const usd = inUsd(row.value.amount, row.value.currency, s.rates);
           const money = { currency: row.value.currency, need: row.value.amount };
           if (usd === null) return { ...vague('funds'), ...money };
-          return { ...amount('funds', row, 'savings', p.extra.savings, { need: Math.ceil(usd) }, s), ...money, usd: Math.ceil(usd) };
+          return { ...amount('funds', row, 'savings', p.extra.savings, { need: Math.ceil(usd) }, s), ...money, usd };
         }
         case 'age': {
           if (!row.value) return vague('age');

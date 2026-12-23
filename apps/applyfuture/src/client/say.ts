@@ -114,7 +114,7 @@ export function makeSay(lang: Lang) {
 
   /** Why we do not rely on what the catalog says. */
   const doubt = (c: Pick<Check, 'doubt' | 'proof'>) =>
-    c.doubt === 'unsaid' ? t('unsaid', { day: f.day(c.proof?.at) }) : c.doubt === 'old' ? f.upper(told(c.proof).text) : t('unchecked');
+    c.doubt === 'unsaid' ? (c.proof?.at ? t('unsaid', { day: f.day(c.proof.at) }) : t('unsaid_there')) : c.doubt === 'old' ? f.upper(told(c.proof).text) : t('unchecked');
 
   /** How it stands with this person; '' where there is nothing to add. `unsure`: what they have answered with «I don't know». */
   function have(c: Check, unsure: Question[] = []): string {
@@ -131,8 +131,8 @@ export function makeSay(lang: Lang) {
           case 'years': return t('h_years', { n: c.have });
           case 'funds': return c.why === 'below' ? t('h_money_low', { x: usd(c.have), y: usd(c.usd! - c.have) }) : t('h_money', { x: usd(c.have) });
           case 'age': return t('h_age', { n: c.have });
-          case 'gap': return t('h_gap', { n: c.have });
-          case 'work': return t('h_work', { n: c.have });
+          case 'gap': return c.have ? t('h_gap', { n: c.have }) : t('h_no_gap');
+          case 'work': return c.have ? t('h_work', { n: c.have }) : t('h_no_work');
           default: return '';
         }
       case 'open': case 'opens': case 'opens_unknown': case 'soft_passed': return t(`h_${c.why}`, { day });
@@ -196,11 +196,14 @@ export function makeSay(lang: Lang) {
     }
   }
 
-  /** What one way to show the language asks for, in a few words, whoever reads it: "IELTS 5.5", "an interview in English". */
-  function asks(w: Check): string {
-    if (w.why === 'doubt' && w.doubt !== 'old') return brief(w);
+  /** The ways to show the language in a few words, whoever reads them, after the words "Proof of language": "IELTS 5.5 or an interview in English". */
+  function asks(ways: Check[]): string {
+    const known = ways.filter((w) => w.route !== 'any' && (w.why !== 'doubt' || w.doubt === 'old'));
+    if (known.some((w) => w.route === 'none')) return t('s_not_needed');
     const why = { own_exam: 'own_exam', interview: 'interview', moi: 'moi', conditional: 'conditional', none: 'not_asked', certificate: 'cert_none', any: 'doubt' } as const;
-    return brief({ ...w, why: why[w.route ?? 'any'] });
+    const said = [...new Set(known.map((w) => brief({ ...w, why: why[w.route ?? 'any'] })))];
+    const last = said.pop() ?? t('unknown');
+    return said.length ? said.join(', ') + t('s_or') + last : last;
   }
 
   /** One question for the institution, as the end of the sentence "Find out …". */

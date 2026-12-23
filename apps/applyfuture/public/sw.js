@@ -85,7 +85,8 @@ async function takeShared(request) {
 }
 
 // The push itself is empty (nothing personal passes through Google or Apple); what
-// happened is asked from our own server.
+// happened is asked from our own server. Without an answer we only know the language of the device.
+const NEWS = { uz: 'Yangi xabar bor', ru: 'Есть новое уведомление', en: 'There is something new' };
 self.addEventListener('push', (e) => {
   e.waitUntil(
     fetch('/api/notifications/latest', { credentials: 'same-origin' })
@@ -93,7 +94,7 @@ self.addEventListener('push', (e) => {
       .catch(() => null)
       .then((n) =>
         self.registration.showNotification(n?.title || 'ApplyFuture', {
-          body: n?.body || 'Yangi xabar bor',
+          body: n?.id ? n.body : (NEWS[navigator.language.slice(0, 2)] ?? NEWS.en),
           icon: '/icon-192.png',
           badge: '/badge.png',
           tag: n?.id ? `n${n.id}` : 'n',

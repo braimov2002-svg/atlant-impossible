@@ -151,7 +151,7 @@
       "amount": 20000000,
       "currency": "KRW",
       "note": {
-        "en": "Universities in the Seoul area name this sum. The certificate is in your own name or a parent's and not older than 30 days when you apply for the visa; the embassy may ask for more papers about money.",
+        "en": "Universities in the Seoul area name this sum. The certificate is in your own name or a parent's and not older than 30 days when you apply for the visa; the embassy may ask for more documents about money.",
         "uz": "Seul va uning atrofidagi universitetlar shu summani aytadi. Ma'lumotnoma o'zingizning yoki ota-onangizdan birining nomida bo'ladi va viza so'raladigan kuni 30 kundan eski bo'lmasligi kerak; elchixona pul haqida yana hujjat so'rashi mumkin.",
         "ru": "Эту сумму называют вузы Сеула и его окрестностей. Справка – на ваше имя или имя родителя и не старше 30 дней на день подачи на визу; посольство может попросить и другие бумаги о деньгах."
       },
@@ -167,7 +167,7 @@
       "amount": 20000000,
       "currency": "KRW",
       "note": {
-        "en": "Universities in the Seoul area name this sum, and the embassy looks at the paper again. Konkuk University takes only a deposit that stays frozen for at least six months; others have other terms, so ask yours before you go to the bank.",
+        "en": "Universities in the Seoul area name this sum, and the embassy looks at the document again. Konkuk University takes only a deposit that stays frozen for at least six months; others have other terms, so ask yours before you go to the bank.",
         "uz": "Seul va uning atrofidagi universitetlar shu summani aytadi, elchixona esa hujjatni yana bir bor tekshiradi. Konkuk universiteti faqat kamida olti oyga muzlatilgan omonatni qabul qiladi; boshqalarning sharti boshqacha, bankka borishdan oldin o'z universitetingizdan so'rang.",
         "ru": "Эту сумму называют вузы Сеула и его окрестностей, а посольство проверяет справку ещё раз. Университет Конкук принимает только вклад, замороженный не меньше чем на полгода; у других условия иные, спросите свой вуз до похода в банк."
       },
@@ -212,7 +212,7 @@
         "bachelor"
       ],
       "note": {
-        "en": "You hand in the papers yourself at the Korean embassy or consulate: the form, the certificate of admission, a copy of the university's business registration, your passport, a copy of your ID card, a photo of 3.5 × 4.5 cm and a paper about your family. The embassy may also want your school certificate and the bank certificate.",
+        "en": "You hand in the documents yourself at the Korean embassy or consulate: the form, the certificate of admission, a copy of the university's business registration, your passport, a copy of your ID card, a photo of 3.5 × 4.5 cm and a document about your family. The embassy may also want your school certificate and the bank certificate.",
         "uz": "Hujjatlarni Koreya elchixonasi yoki konsulligiga o'zingiz topshirasiz: anketa, qabul guvohnomasi, universitet ro'yxatdan o'tganligi guvohnomasining nusxasi, pasport, shaxsni tasdiqlovchi hujjat nusxasi, 3,5 × 4,5 sm surat va oila haqidagi hujjat. Elchixona attestat va bank ma'lumotnomasini ham so'rashi mumkin.",
         "ru": "Документы вы подаёте лично в посольство или консульство Кореи: анкету, свидетельство о приёме, копию регистрационного свидетельства вуза, паспорт, копию удостоверения личности, фото 3,5 × 4,5 см и документ о семье. Посольство может попросить ещё аттестат и справку из банка."
       },
@@ -226,7 +226,7 @@
         "phd"
       ],
       "note": {
-        "en": "At the embassy you hand in the form, a photo not older than six months, your passport, the certificate of admission, the university's business registration and the receipt for the tuition. It may also ask for diplomas with transcripts, a paper about your family and a tuberculosis test.",
+        "en": "At the embassy you hand in the form, a photo not older than six months, your passport, the certificate of admission, the university's business registration and the receipt for the tuition. It may also ask for diplomas with transcripts, a document about your family and a tuberculosis test.",
         "uz": "Elchixonaga anketa, olti oydan eski bo'lmagan surat, pasport, qabul guvohnomasi, universitet ro'yxatdan o'tganligi guvohnomasi va o'qish puli to'langani haqidagi kvitansiya topshiriladi. U diplomlarni baholari bilan, oila haqidagi hujjat va sil testi natijasini ham so'rashi mumkin.",
         "ru": "В посольство сдают анкету, фото не старше полугода, паспорт, свидетельство о приёме, регистрационное свидетельство вуза и квитанцию об оплате учёбы. Там могут попросить и дипломы с оценками, документ о семье и результат теста на туберкулёз."
       },
@@ -308,7 +308,7 @@
         "bachelor"
       ],
       "note": {
-        "en": "Kyung Hee University advises everyone who needs a visa to have papers about the parents' work and income ready. What is asked differs from office to office, so ask the embassy.",
+        "en": "Kyung Hee University advises everyone who needs a visa to have documents about the parents' work and income ready. What is asked differs from office to office, so ask the embassy.",
         "uz": "Kyung Hee universiteti viza kerak bo'lganlarga ota-onaning ish joyi va daromadi haqidagi ma'lumotnomalarni oldindan tayyorlab qo'yishni maslahat beradi. Talablar idoraga qarab farq qiladi, elchixonadan so'rang.",
         "ru": "Университет Кёнхи советует всем, кому нужна виза, заранее подготовить справки о работе и доходах родителей. Требования в разных ведомствах отличаются, спросите в посольстве."
       },
@@ -323,7 +323,7 @@
         "phd"
       ],
       "note": {
-        "en": "Citizens of 35 countries, Uzbekistan among them, also hand in a tuberculosis test. Ask the embassy which clinic's paper it takes.",
+        "en": "Citizens of 35 countries, Uzbekistan among them, also hand in a tuberculosis test. Ask the embassy which clinic's certificate it takes.",
         "uz": "35 mamlakat, jumladan O'zbekiston fuqarolari sil testi natijasini ham topshiradi. Qaysi shifoxona ma'lumotnomasi qabul qilinishini elchixonadan so'rang.",
         "ru": "Граждане 35 стран, в том числе Узбекистана, сдают и справку о тесте на туберкулёз. Спросите в посольстве, справку какой клиники оно принимает."
       },
@@ -333,7 +333,7 @@
     {
       "kind": "document",
       "note": {
-        "en": "Papers that have to be confirmed for the visa get an apostille instead of the consul's stamp if they come from a country of the Apostille Convention. Uzbekistan is one of these.",
+        "en": "Documents that have to be confirmed for the visa get an apostille instead of the consul's stamp if they come from a country of the Apostille Convention. Uzbekistan is one of these.",
         "uz": "Viza uchun tasdiqlanishi kerak bo'lgan hujjat Apostil konvensiyasiga a'zo mamlakatdan bo'lsa, unga konsul tasdig'i o'rniga apostil qo'yiladi. O'zbekiston shu konvensiyaga a'zo.",
         "ru": "На документы, которые нужно заверить для визы, вместо заверения консула ставят апостиль, если они выданы в стране Конвенции об апостиле. Узбекистан в неё входит."
       },
@@ -343,7 +343,7 @@
     {
       "kind": "document",
       "note": {
-        "en": "For Uzbekistan, Kazakhstan, Kyrgyzstan, Ukraine and Thailand the paper about your family is the birth certificate.",
+        "en": "For Uzbekistan, Kazakhstan, Kyrgyzstan, Ukraine and Thailand the document about your family is the birth certificate.",
         "uz": "O'zbekiston, Qozog'iston, Qirg'iziston, Ukraina va Tailand uchun oila haqidagi hujjat – tug'ilganlik guvohnomasi.",
         "ru": "Для Узбекистана, Казахстана, Кыргызстана, Украины и Таиланда документ о семье – свидетельство о рождении."
       },
@@ -356,7 +356,7 @@
         "language"
       ],
       "note": {
-        "en": "You pay for the course first; only then comes the certificate of admission for the visa. From the papers to the visa it can take more than a month. Ask the school what you get back if the visa is refused.",
+        "en": "You pay for the course first; only then comes the certificate of admission for the visa. From the documents to the visa it can take more than a month. Ask the school what you get back if the visa is refused.",
         "uz": "Avval kurs puli to'lanadi, viza uchun qabul guvohnomasi shundan keyingina beriladi. Hujjat topshirishdan vizagacha bir oydan ko'proq vaqt ketishi mumkin. Viza rad etilsa, qancha pul qaytarilishini so'rang.",
         "ru": "Сначала оплачивают курс, и только потом выдают свидетельство о приёме для визы. От подачи документов до визы может пройти больше месяца. Спросите, сколько вернут, если в визе откажут."
       },
@@ -444,7 +444,7 @@
         "language"
       ],
       "note": {
-        "en": "Uzbekistan is on a list of 21 countries of the Korean Minister of Justice. For a language course, applications from some of them are limited or need the recommendation of a partner institution, says Hansung University: ask your university whether you can apply before you prepare papers.",
+        "en": "Uzbekistan is on a list of 21 countries of the Korean Minister of Justice. For a language course, applications from some of them are limited or need the recommendation of a partner institution, says Hansung University: ask your university whether you can apply before you prepare documents.",
         "uz": "O'zbekiston Koreya Adliya vaziri e'lon qilgan 21 mamlakat ro'yxatida. Hansung universiteti yozishicha, ulardan ba'zilariga til kursi uchun topshirish cheklangan yoki hamkor tashkilot tavsiyasi kerak: hujjat yig'ishdan oldin topshira olasizmi, universitetingizdan so'rang.",
         "ru": "Узбекистан входит в список 21 страны, объявленный министром юстиции Кореи. На языковой курс заявки из некоторых таких стран ограничены или требуют рекомендации партнёра, пишет университет Хансон: до сбора документов спросите в своём вузе, можете ли вы подать заявку."
       },

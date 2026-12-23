@@ -304,7 +304,7 @@ Yonida «taxminan» deb yozilgan sanani universitet hali e'lon qilmagan. U o'zga
 Дату с пометкой «примерно» университет ещё не объявил. Она может измениться.`,
     `When the university's closing day is known, the application also shows the day by which you have to send it to us. That day is earlier, because checking and submitting take time. If you send it later, we may not have time to check it.
 
-A date marked “approximately” has not been announced by the university yet. It may change.`,
+A date marked “around” or “about” has not been announced by the university yet. It may change.`,
   ],
 
   t_money: ["To'lovlar", 'Оплата', 'Payments'],
@@ -315,7 +315,7 @@ A date marked “approximately” has not been announced by the university yet. 
 Universitetning ariza to'lovi, o'qish narxi, tarjima, viza va yo'l alohida xarajatlar. Qaysi biri bizning narxga kirishini ham oldindan so'rang.`,
     `Через приложение деньги не платят. Цена наших услуг, порядок оплаты и возврата оговариваются с вами отдельно. До оплаты попросите всё это в письменном виде.
 
-Сбор университета за заявку, плата за учёбу, перевод, виза и дорога оплачиваются отдельно. Заранее спросите, что из этого входит в нашу цену.`,
+Сбор университета за заявку, стоимость обучения, перевод, виза и дорога оплачиваются отдельно. Заранее спросите, что из этого входит в нашу цену.`,
     `No money is paid through the app. The price of our service, and how it is paid and refunded, are agreed with you separately. Ask for all of it in writing before you pay.
 
 The university's application fee, tuition, translation, visa and travel are separate costs. Ask in advance which of them our price includes.`,

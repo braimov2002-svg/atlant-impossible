@@ -81,7 +81,7 @@ export const common = dict({
 
   // unknown values
   unknown: ['aniqlanmagan', 'не определено', 'not determined'],
-  about_date: ['taxminan', 'примерно', 'approximately'],
+  about_date: ['taxminan', 'примерно', 'around'],
   estimate: [
     "Biz javoblaringizni rasmiy talablar bilan solishtiramiz. Qabul qilish yoki qilmaslikni universitet hal qiladi.",
     'Мы сравниваем ваши ответы с официальными требованиями. Решение о приёме принимает университет.',

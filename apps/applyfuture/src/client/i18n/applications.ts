@@ -233,7 +233,7 @@ export const applications = dict({
   f_major: ["Yo'nalish", 'Направление', 'Major'],
   f_note: ['Xodimimizga izoh', 'Заметка для сотрудника', 'Note to our staff'],
   f_close: ['Qabulning oxirgi kuni', 'Последний день приёма', 'Closing day'],
-  f_tuition: ["O'qish narxi", 'Стоимость учёбы', 'Tuition'],
+  f_tuition: ["O'qish narxi", 'Стоимость обучения', 'Tuition'],
   f_fee: ["Ariza to'lovi", 'Сбор за заявку', 'Application fee'],
   no_fee: ["to'lov yo'q", 'нет', 'none'],
   sources: ['Talablar va manbalar', 'Требования и источники', 'Requirements and sources'],

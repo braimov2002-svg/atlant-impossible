@@ -234,7 +234,7 @@ export default {
     await stands(s, a.id, { offer_until: day(-2) });
     await s.open(`/apps/${a.id}`);
     await says(s, 'Javob muddati o‘tgan');
-    await s.seesNot('O‘rinni tasdiqlash');
+    await s.page.locator('.answer').getByRole('button', { name: 'O‘rinni tasdiqlash' }).waitFor({ state: 'detached' });
     await s.press('Savol berish');
     await dialog(s, 'Savol berish').waitFor();
   },
@@ -245,13 +245,13 @@ export default {
     const gone = { shut: 'gone', blocks: ['program_gone'] };
     await stands(s, a.id, gone);
     await s.open(`/apps/${a.id}`);
-    await says(s, 'Bu dastur endi yo‘q');
+    await says(s, 'Bu dastur endi ro‘yxatimizda yo‘q');
     await s.sees('Boshqa universitetlarni ko‘rish');
     await s.sees('Shu universitetning dasturlari');
     await s.page.unrouteAll();
     await stands(s, a.id, { ...gone, listed: false });
     await s.open(`/apps/${a.id}`);
-    await says(s, 'Bu dastur endi yo‘q');
+    await says(s, 'Bu dastur endi ro‘yxatimizda yo‘q');
     // The programmes that can be had stand below as soon as the catalog has come.
     await s.page.getByRole('link', { name: 'Hammasini ko‘rish' }).waitFor();
     await s.seesNot('Shu universitetning dasturlari');
@@ -273,7 +273,7 @@ export default {
     // Its own page would only say that it is not on the list.
     await s.seesNot('Talablar va manbalar');
     t.check(!(await s.page.locator('a.ap-head').count()), 'the head leads to a page that is not there');
-    await s.seesNot('Bu dastur endi yo‘q');
+    await s.seesNot('Bu dastur endi ro‘yxatimizda yo‘q');
   },
 
   'when the answers have changed, the draft says what they do not meet any more, before it is sent': async (t) => {

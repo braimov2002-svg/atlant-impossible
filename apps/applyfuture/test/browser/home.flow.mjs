@@ -101,11 +101,11 @@ export default {
     await now(s).getByText(`${a.name} arizasi uchun hujjatni almashtiring: xorijga chiqish pasporti.`, { exact: true }).waitFor();
     await s.press('Nimani tuzatishni ko‘rish');
     await s.at(`/apps/${a.id}`);
-    const b = await t.application(s, { sent: true });
-    await s.api('POST', `/applications/${a.id}/withdraw`);
+    const other = await t.student({ profile: true });
+    const b = await t.application(other, { sent: true });
     await staff.api('POST', `/applications/${b.id}/status`, { status: 'fix', note: 'Ismingizni pasportdagidek yozing' });
-    await s.open('/');
-    await now(s).getByText(`${b.name} arizasida o‘zgartirish kerak bo‘lgan joy bor.`, { exact: true }).waitFor();
+    await other.open('/');
+    await now(other).getByText(`${b.name} arizasida o‘zgartirish kerak bo‘lgan joy bor.`, { exact: true }).waitFor();
   },
 
   'on a waiting list nobody is told that everything is on track': async (t) => {

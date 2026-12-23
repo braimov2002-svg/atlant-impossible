@@ -47,7 +47,7 @@ export const landing = dict({
   board: ['Natija', 'Результат', 'Your result'],
   over: ['{k}\u00a0ta davlatda {n}\u00a0ta dastur', '{n}\u00a0{n:программа|программы|программ} в\u00a0{k}\u00a0{k:стране|странах|странах}', '{n}\u00a0{n:programme|programmes} in {k}\u00a0{k:country|countries}'],
   start: [
-    "Siz haqingizda hali hech narsa ma'lum emas, shuning uchun hammasi C da. Har bir javobdan keyin harflar o'zgarishi mumkin.",
+    "Siz haqingizda hali hech narsa ma'lum emas, shuning uchun hammasi C guruhida. Har bir javobdan keyin harflar o'zgarishi mumkin.",
     'О вас пока ничего не известно, поэтому у всех программ буква C. С каждым ответом буквы могут меняться.',
     'We know nothing about you yet, so all of them are at C. Each answer can change that.',
   ],
@@ -102,7 +102,7 @@ export const landing = dict({
     'Every confirmed fact comes with its official page and the day we checked it.',
   ],
   trust_unknown: ["Sahifada yozilmagan narsani o'zimizdan qo'shmaymiz: «aniqlanmagan» deb yozamiz.", 'Чего на странице нет, мы не додумываем, а пишем «не определено».', 'What the page does not say, we do not guess: it reads “not determined”.'],
-  trust_old: ["Olti oydan oshgan ma'lumot eskirgan hisoblanadi. Unga bog'liq dastur A ga tushmaydi.", 'Данные старше полугода считаются устаревшими, и программа, которая от них зависит, не получит букву A.', 'A fact older than six months counts as outdated, and a programme that depends on it cannot be an A.'],
+  trust_old: ["Olti oydan oshgan ma'lumot eskirgan hisoblanadi. Unga bog'liq dastur A guruhiga kirmaydi.", 'Данные старше полугода считаются устаревшими, и программа, которая от них зависит, не получит букву A.', 'A fact older than six months counts as outdated, and a programme that depends on it cannot be an A.'],
   trust_wrong: ["Xato topsangiz, dastur sahifasidan xabar bering: rasmiy sahifani yana ochib ko'ramiz.", 'Заметили ошибку? Сообщите со страницы программы: мы снова откроем официальную страницу.', "Found a mistake? Report it on the programme's page, and we will check the official page again."],
   example: ["Ro'yxatimizdan bir misol", 'Пример из нашего списка', 'One example from our list'],
   tuition: ["O'qish narxi", 'Стоимость обучения', 'Tuition'],
